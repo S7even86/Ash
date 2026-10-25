@@ -2463,3 +2463,49 @@ S7even: „einen mit den Anim_PS_ … powerfulSword“. Gleicher Bau wie §52.1,
   Versucht: Laufen 300 mit Raten als Mittel aus Wurzel- und Fuß-Tempo. S7even: „das Joggen ist so komisch“ -> wieder eigenes
   Tempo 350 mit Wurzel-Raten (der Stand, der ihm gefiel); Richtungs-Glättung bleibt 0,1 s. Ganz weg ginge es nur mit Fuß-IK (die Clips haben bewegte `ik_foot_l/r`; Stride Warping bräuchte das Plugin Animation
   Warping, im Lager aus) oder mit anderen Lauf-Clips.
+
+## 53. Kleidung am MetaHuman – wo stelle ich was ein? (Kleidungs-Kapitel, 25.10.)
+
+Entwurf `docs/superpowers/specs/2026-10-25-kleidung-design.md`, Plan `docs/superpowers/plans/2026-10-25-kleidung.md`. Alles Eigene liegt unter
+`/Game/Ash/Characters/Player/Kleidung`.
+
+**So hängt es zusammen**
+- `BP_AshPlayerCharacter` → Bauteile **AshCloth_Body**, **AshCloth_Legs**, **AshCloth_Feet** (Skelett-Bauteile unter `CharacterMesh0`, ohne
+  Modell) und das Bauteil **AshKleidung** (`AC_AshKleidung`). Beim Start setzt `AC_AshKleidung.Finden` die Leader Pose der drei Bauteile auf den
+  Körper und legt eine dynamische Materialinstanz des Körpers an; danach liest `Aktualisieren` alle 0,5 s die ESRPG-Ausrüstung
+  (Plätze Body/Pants/Feet) und zieht bei Wechsel an oder aus. Keine Replikation nötig: die Ausrüstung ist schon repliziert, jeder Rechner baut selbst.
+- **Zuordnung Gegenstand → Modell** steht in `Tools/ash_tables/ash_kleidung.csv` (row, slot, mesh, mask, material, note) und wird mit
+  `ue_remote.py "G:/Game/Tools/ash_tables/apply_kleidung.py" --project Ash` in die Vorgaben von `AC_AshKleidung` geschrieben (fünf Listen
+  Zeilen/Plaetze/Modelle/Masken/Materialien; `--check` prüft, `--dry` zeigt nur). Im Bauteil selbst nichts von Hand ändern.
+- **Körper**: `SKM_MH_Ash_M_BodyMesh` ist seit 25.10. der vollständige MetaHuman-Körper (mit Rumpf), der alte ausgeschnittene liegt daneben als
+  `SKM_MH_Ash_M_BodyMesh_Ausgeschnitten`. Sockel (Griffe, Halter) sitzen am neuen Körper, gleicher Pfad wie immer.
+- **Ausblenden unter der Kleidung**: Körpermaterial-Kette `MI_Body_Baked → MI_AshBody_Base → M_AshSkinBaked` (Kopie des Epic-Hautmaterials,
+  Masked). Drei Textur-Parameter **AshMask_Body / AshMask_Legs / AshMask_Feet**: schwarz = Haut weg. Die Masken liegen als
+  `T_AshClothMask_<Bereich>` im Kleidungs-Ordner (Forearms, UpperArms, Torso, Thighs, Calves, Feet, dazu Kombinationen TorsoUpperArms,
+  TorsoArms, Legs; White = nichts weg). Sie kommen aus Blender nach Knochen-Bereichen: `blender -b -P Tools/blender/kleidung_masken.py --
+  <Körper-FBX> <Ausgabeordner>`, dann `ue_remote.py "G:/Game/Tools/kleidung_setup.py masken_import"`. Kombinationen rechnet man mit PIL
+  (Multiplikation) zusammen, siehe Plan-Stand.
+- **Unterkleidung**: Standardstück `MH_Ash_M_Outfits` (Bauteil `MH_Outfit`) trägt `MI_AshUnderwear_Short` (Leinen-Bruche) und auf den Hemd-Plätzen
+  `M_AshUnsichtbar`. Farbe der Bruche: `MI_AshUnderwear_Short` → `diffuse_color_1/2`. Bei angelegter Hose schaltet `AC_AshKleidung` die
+  Bruche-Plätze (0/2/4/6) auf `M_AshUnsichtbar`.
+
+**Neues Kleidungsstück in sechs Schritten**
+1. Modell als Skelett-Modell mit MetaHuman-Knochennamen (ROG-Teile vom UE5-Manny gehen direkt; Prüfung `kleidung_setup.py skelett`). Liegt es
+   als FBX mit mehreren Skeletten vor (Lederrüstung), erst in Blender zerlegen (`Tools/blender/kleidung_leder_export.py` als Muster) und per
+   Interchange mit `metahuman_base_skel` importieren (`kleidung_setup.py leder_import` als Muster).
+2. Gegenstand in `ash_items_slice.csv` (Vorlage mit passendem ESRPG-Platz: Equipment_TShirt/Body, Equipment_Pants, Equipment_LeatherShoes),
+   Rezept in `ash_recipes_slice.csv` + `ash_recipe_info.csv`, Beute in `ash_loot_slice.csv`; `apply_items.py Zeile`, `apply_recipes.py Zeile`,
+   `apply_loot.py Ash_Debug_Kleidung`, `apply_crafting_lists.py`.
+3. Zeile in `ash_kleidung.csv`: Platz, Modell, Maske (welche Körperbereiche das Stück bedeckt), eigene Materialinstanz, falls Farbe abweicht.
+4. `apply_kleidung.py`, dann `--check`.
+5. Play-Prüfung `ue_remote.py "G:/Game/Tools/check_kleidung.py alle" --project Ash` (Ergebnis in `Ash/Saved/Logs/Ash.log`, Zeile
+   `ASH-KLEIDUNGCHECK PASSED alle`). Falle: direkt nach neuen DT_Items-Zeilen kennt der erste Play-Lauf die Zeile noch nicht – zweiter Lauf.
+6. Bild im Spiel (Vorlage `scratchpad/play_bild.py` im Plan-Stand) und Eintrag in STAND.
+
+**Fallen**
+- Der einzelne Opacity-Mask-Pin des Epic-Hautmaterials wirkt nicht (Materialattribute gebündelt); `M_AshSkinBaked` bündelt mit Break/Make neu.
+- Masken-Texturen als TC_MASKS, Sampler „Masks“, sonst nimmt UE die Standardtextur. Körper-UV liegt in Kachel 1002.
+- `SkeletalMesh.skeleton` und `sockets` sind per Python nicht schreibbar; Sockel kopieren über `new_object` + `set_socket_parent` + `add_socket`
+  + `rename_socket` + `set_socket_local_transform`.
+- `export_geometry` des MetaHuman-Plugins immer mit `project_path`, sonst schreibt es nach `/Game/MetaHumans` und überschreibt.
+
