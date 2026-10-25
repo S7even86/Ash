@@ -1,6 +1,6 @@
 # Kleidung 25.10.: Prüfseite „Kleidung Lager-Sichtung“ zur Karte /Game/Sichtung/L_Sichtung_12_Kleidung (Rogue männlich, Cultist,
 # ROG-Hemden und leichte Brust). Quellen: Index G:/AshLager/AshLager/Saved/ressourcen_kleidung.json (lager_ressourcen_karte.py kleidung)
-# und die Fotos G:/AshLager/AshLager/Saved/Screenshots/WindowsEditor/kleidung_<reihe>_<n>.png (sichtung_kleidung_bilder.py, 4 Modelle je Bild).
+# und die Fotos G:/AshLager/AshLager/Saved/Screenshots/WindowsEditor/kleidung_<reihe>_<n>.png (sichtung_kleidung_bilder.py, ein Modell je Bild).
 # Je Bild die vier Nummern mit Name und Paket und je Nummer Urteils-Knöpfe (gut / geht so / nein + Notiz) in der Sammlung `bewertung`.
 # Ausgabe: docs/tests/seiten/kleidung-lager-sichtung.html. Aufruf: python Tools/build_kleidung_lager_sichtung.py
 import base64
@@ -15,7 +15,7 @@ from PIL import Image
 INDEX = "G:/AshLager/AshLager/Saved/ressourcen_kleidung.json"
 FOTOS = "G:/AshLager/AshLager/Saved/Screenshots/WindowsEditor"
 ZIEL = "G:/Game/docs/tests/seiten/kleidung-lager-sichtung.html"
-JE_BILD = 4
+JE_BILD = 1
 KURZ = {"rogue": "Rogue männlich", "cultist": "Cultist", "rog": "ROG Hemden und leichte Brust"}
 
 eintraege = json.load(open(INDEX, encoding="utf-8"))
@@ -29,7 +29,7 @@ def kurz_von(pack):
     return {"Rogue": "rogue", "Cultist": "cultist"}.get(w, "rog")
 
 
-def uri(p, breite=1400, q=78):
+def uri(p, breite=900, q=74):
     im = Image.open(p).convert("RGB")
     im = im.resize((breite, int(im.height * breite / im.width)))
     b = io.BytesIO()
@@ -45,7 +45,7 @@ for pack, liste in reihen.items():
     for n in range(0, len(liste), JE_BILD):
         teil = liste[n:n + JE_BILD]
         foto = f"{FOTOS}/kleidung_{kurz}_{n // JE_BILD + 1}.png"
-        bild = f'<img src="{uri(foto)}" alt="{pack}, Nummern {teil[0]["nr"]} bis {teil[-1]["nr"]}" width="1400" height="583">' if os.path.exists(foto) else '<p class="fehlt">Foto fehlt</p>'
+        bild = f'<img src="{uri(foto)}" alt="{pack}, Nummern {teil[0]["nr"]} bis {teil[-1]["nr"]}" width="900" height="375">' if os.path.exists(foto) else '<p class="fehlt">Foto fehlt</p>'
         if not os.path.exists(foto):
             fehlende.append(foto)
         zeilen = "".join(f'''
@@ -100,7 +100,7 @@ figcaption {{ font-size: 13px; color: var(--mute); }}
 <main>
   <h1>Kleidung Lager-Sichtung</h1>
   <div class="vorwort">
-    <p>Lager-Karte <b>L_Sichtung_12_Kleidung</b> (25.10.): {len(eintraege)} Teile in drei Reihen, je Bild vier Modelle mit blauen Nummern-Schildern. Die Stücke stehen ohne Körper in ihrer Ruhehaltung; wie sie am MetaHuman sitzen, zeigt erst der Einbau.</p>
+    <p>Lager-Karte <b>L_Sichtung_12_Kleidung</b> (25.10.): {len(eintraege)} Teile in drei Reihen, je Bild ein Modell mit blauem Nummern-Schild. Die Stücke stehen ohne Körper in ihrer Ruhehaltung; wie sie am MetaHuman sitzen, zeigt erst der Einbau.</p>
     <p>Bitte je Nummer ein Urteil. „Gefällt mir“ heißt: kommt als Kleidungsstück ins Spiel (Zuordnung zu Leinen/Wolle/Leder mache ich dann vorschlagsweise). Notiz, wenn dir eine Farbe oder ein Einsatz vorschwebt.</p>
   </div>
   {uebersicht}

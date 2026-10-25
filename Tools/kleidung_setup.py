@@ -570,13 +570,14 @@ elif PART == "bruche_import":
     mel = unreal.MaterialEditingLibrary
     mi = unreal.load_asset(f"{ORDNER}/MI_AshUnderwear_Short")
     # Lumpen-Stoff: zwei ungleiche Leinentöne, starke Abnutzung, Schmutz-Overlay, grobe Bindung
-    mel.set_material_instance_vector_parameter_value(mi, "diffuse_color_1", unreal.LinearColor(0.46, 0.36, 0.23, 1.0))
-    mel.set_material_instance_vector_parameter_value(mi, "diffuse_color_2", unreal.LinearColor(0.34, 0.27, 0.18, 1.0))
-    mel.set_material_instance_scalar_parameter_value(mi, "WearMaskStrength", 1.0)
-    mel.set_material_instance_scalar_parameter_value(mi, "MacroTexStrength", 0.35)
+    # S7even 25.10.: „Wieso ist sie grau-weiß? Das soll einfach eine Leinenunterhose sein“ -> kräftiges, ungefärbtes Leinen, wenig Abnutzung
+    mel.set_material_instance_vector_parameter_value(mi, "diffuse_color_1", unreal.LinearColor(0.50, 0.37, 0.21, 1.0))
+    mel.set_material_instance_vector_parameter_value(mi, "diffuse_color_2", unreal.LinearColor(0.42, 0.31, 0.18, 1.0))
+    mel.set_material_instance_scalar_parameter_value(mi, "WearMaskStrength", 0.3)
+    mel.set_material_instance_scalar_parameter_value(mi, "MacroTexStrength", 0.2)
     mel.set_material_instance_scalar_parameter_value(mi, "DetailTex_UVTtiling", 45.0)
-    mel.set_material_instance_scalar_parameter_value(mi, "detailColor_txOverlay", 0.7)
-    mel.set_material_instance_scalar_parameter_value(mi, "DetailTex_VariationStrength", 1.0)
+    mel.set_material_instance_scalar_parameter_value(mi, "detailColor_txOverlay", 0.25)
+    mel.set_material_instance_scalar_parameter_value(mi, "DetailTex_VariationStrength", 0.6)
     mel.update_material_instance(mi)
     eal.save_loaded_asset(mi, only_if_is_dirty=False)
     mesh.modify()

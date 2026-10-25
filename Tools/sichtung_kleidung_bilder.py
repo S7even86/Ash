@@ -11,7 +11,7 @@ import re
 import unreal
 
 MAP = "/Game/Sichtung/L_Sichtung_12_Kleidung"
-JE_BILD, FOV, TAKT = 4, 90.0, 1.2   # Editor-Ansicht hat 90° Sichtfeld; 3 Modelle je Bild, sonst sind die Schilder unlesbar
+JE_BILD, FOV, TAKT = 1, 90.0, 1.2   # 25.10.: ein Kleidungsstück je Bild, näher und flacher (Kleidung ist klein, Vierergruppen waren winzig)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -58,11 +58,11 @@ for reihe, actors in reihen.items():
     kurz = {"Rogue": "rogue", "Cultist": "cultist"}.get(reihe.split("/")[-1].split(" ")[0], "rog")
     for n in range(0, len(actors), JE_BILD):
         lo, hi = grenzen(actors[n:n + JE_BILD])
-        lo.y -= 260   # Textschilder liegen vor den Modellen (−y) mit im Bild
-        cx, cy, breite = (lo.x + hi.x) / 2, (lo.y + hi.y) / 2, max(hi.x - lo.x, 600)
-        dist = (breite / 2) / math.tan(math.radians(FOV / 2)) * 1.15
-        pos = unreal.Vector(cx, cy + dist * math.cos(math.radians(50)), lo.z + dist * math.sin(math.radians(50)))
-        plan.append((f"kleidung_{kurz}_{n // JE_BILD + 1}", pos, blick(pos, unreal.Vector(cx, cy, lo.z))))
+        lo.y -= 120   # Nummern-Schild liegt vor dem Modell (−y) mit im Bild
+        cx, cy, breite = (lo.x + hi.x) / 2, (lo.y + hi.y) / 2, max(hi.x - lo.x, hi.z - lo.z, 200)
+        dist = (breite / 2) / math.tan(math.radians(FOV / 2)) * 1.3
+        pos = unreal.Vector(cx, cy + dist * math.cos(math.radians(22)), (lo.z + hi.z) / 2 + dist * math.sin(math.radians(22)))
+        plan.append((f"kleidung_{kurz}_{n // JE_BILD + 1}", pos, blick(pos, unreal.Vector(cx, cy, (lo.z + hi.z) / 2))))
 alle_lo, alle_hi = grenzen([a for r in reihen.values() for a in r])
 cx, cy = (alle_lo.x + alle_hi.x) / 2, (alle_lo.y + alle_hi.y) / 2
 spanne = max(alle_hi.x - alle_lo.x, (alle_hi.y - alle_lo.y) * 1600 / 700)

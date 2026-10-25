@@ -171,7 +171,7 @@ elif PART == "ich_sicht":
     def fp(an):
         def fn():
             cm = next(c for c in pawn().get_components_by_class(unreal.ActorComponent) if c.get_name() == "AshCameraMode")
-            cm.call_method("SetFirstPerson", (an,)) if hasattr(cm, "call_method") else None
+            cm.call_method("SetFirstPerson", (an, False))   # wie Tools/check_first_person.py set_fp
         return fn
 
     def sichtbar():

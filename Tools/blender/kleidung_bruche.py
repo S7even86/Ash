@@ -4,7 +4,7 @@
 #   - Hemd weg; Bund- und Nahtkanten bleiben, aber der Saum wird schief und ungleich lang (Rauschen je Bein, rechts länger als links),
 #   - Beine um ca. 6–10 cm verlängert (Saum-Ring nach unten gezogen, Gewichte bleiben Oberschenkel),
 #   - Oberfläche leicht verbeult (kleines Rauschen auf allen Punkten außer dem Bund), damit nichts wie frisch gebügelt wirkt,
-#   - eine Vertex-Farbe „Riss“ (R) am Saum für die Riss-Maske im Material.
+#   - keine Punktfarben (das Epic-Material verrechnet sie; Risse kämen über eine eigene Maske im Material).
 # Aufruf: "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b -P Tools/blender/kleidung_bruche.py -- <ein.fbx> <aus.fbx> [laenge_cm=8] [staerke=1.0]
 import math
 import random
@@ -76,12 +76,9 @@ for v in bm.verts:
         continue
     d = noise.noise(Vector((v.co.x * 25.0, v.co.y * 25.0, v.co.z * 25.0)))
     v.co += v.normal * (0.004 * einheit * d * STAERKE)
-# 4) Vertex-Farbe „Riss“: Saum rot, nach oben ausblendend
-farbe = bm.loops.layers.color.get("Riss") or bm.loops.layers.color.new("Riss")
-for f in bm.faces:
-    for l in f.loops:
-        t = max(0.0, 1.0 - (l.vert.co.z - z_min) / (hoehe * 0.3))
-        l[farbe] = (t, 0.0, 0.0, 1.0)
+# 4) Punktfarben neutral lassen: das Epic-Kleidungsmaterial verrechnet die Punktfarbe (rote Riss-Markierung erschien als Blutflecken, 25.10.)
+for layer in list(bm.loops.layers.color.keys()):
+    bm.loops.layers.color.remove(bm.loops.layers.color[layer])
 bm.to_mesh(hose.data)
 bm.free()
 hose.data.update()
@@ -98,5 +95,5 @@ for o in bpy.data.objects:
     o.select_set(o in (hose, arm))
 bpy.context.view_layer.objects.active = arm
 bpy.ops.export_scene.fbx(filepath=aus, use_selection=True, object_types={"ARMATURE", "MESH"}, add_leaf_bones=False, bake_anim=False,
-                         apply_unit_scale=True, mesh_smooth_type="FACE", use_armature_deform_only=False, colors_type="SRGB")
+                         apply_unit_scale=True, mesh_smooth_type="FACE", use_armature_deform_only=False, colors_type="NONE")
 print("BRUCHE geschrieben", aus, "Punkte", len(hose.data.vertices), "Skelett", arm.name, "Knochen", len(arm.data.bones))
