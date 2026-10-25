@@ -13,7 +13,7 @@ AL = unreal.AnimationLibrary
 if unreal.EditorLevelLibrary.get_pie_worlds(False):
     raise RuntimeError("Play läuft")
 N, PART = sys.argv[1], sys.argv[2]
-CM = "/Game/CombatMasterAnimBundle/"
+CM = "/Game/Vendor/CombatMasterAnimBundle/"   # 25.10.: Paket headless nach Vendor sortiert (Faust-Chat); Figuren danach mit Play prüfen
 MESHES = CM + "Demo/Characters/Mannequin_UE4/Meshes/"
 DSS = CM + "Animations/DynamicSwordAndShieldV3/Root/"
 TAG = "PS" if N == "PS" else f"HS{N}"

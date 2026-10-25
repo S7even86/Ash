@@ -1,7 +1,10 @@
-"""Unbewaffneter Kampf (Plan docs/superpowers/plans/2026-10-14-unbewaffneter-kampf.md, Task 1): Faust-Animationen aus dem Fight Animations
-Pack (Ash/Content/Vendor/FightAnimations, git-ignoriert; Auswahl Tools/kampf_auswahl.txt) auf den MetaHuman, Zeilen, Treffer-Marken.
-Aufruf: ue_remote.py "G:/Game/Tools/kampf_setup.py <teil>" --project Ash   (kein Play)
-Teile: pruefen | umrechner | umrechnen | zeilen | marken | werte (AC_AshKampf, Task 2) | strg (Strg duckt nicht mehr) | speichern"""
+"""Unbewaffneter Kampf (Plan docs/superpowers/plans/2026-10-14-unbewaffneter-kampf.md, Task 1): Faust-Animationen (Auswahl Tools/kampf_auswahl.txt;
+seit 25.10. Combat Master Hand-to-Hand aus Ash/Content/Vendor/CombatMasterAnimBundle, Block aus Fight Animations; beide git-ignoriert)
+auf den MetaHuman, Zeilen, Treffer-Marken.
+Aufruf: ue_remote.py "G:/Game/Tools/kampf_setup.py <teil> [Rollen,Komma]" --project Ash   (kein Play; 2. Parameter = NUR, z. B. L1,L2,Konter)
+Teile: pruefen | umrechner | umrechnen | zeilen | marken | werte (AC_AshKampf, Task 2) | strg (Strg duckt nicht mehr) | speichern
+Tausch der Faust-Clips (25.10.): umrechnen -> zeilen -> marken <10 Faust-Rollen> -> werte <10 Faust-Rollen> -> einstieg (Bogen-Zeilen zurück)
+-> schwert_kampf.py werte (Rollen 19+) -> stand (Stand-Punkte des Kampf-Bewegungssatzes) -> pruefen"""
 import csv
 import io
 import re
@@ -15,6 +18,7 @@ PART = sys.argv[1] if len(sys.argv) > 1 else "pruefen"
 eal = unreal.EditorAssetLibrary
 AL = unreal.AnimationLibrary
 V = "/Game/Vendor/FightAnimations"
+CM = "/Game/Vendor/CombatMasterAnimBundle"   # 25.10.: Hand-to-Hand-Clips (kampf_auswahl.txt), eigenes UE4-Mannequin SK_Mannequin_DHTH
 ZIEL = "/Game/Ash/Characters/Animations/Kampf/Faust"
 RTG = "/Game/Ash/Characters/Animations/Kampf/RTG_AshAuto_Fight_To_MH"
 IK_MH = "/Game/Ash/Characters/Animations/GASP/IK_AshAuto_MH"   # automatischer MH-Rig aus der Grundbewegung
@@ -28,7 +32,8 @@ def neu(name):
 SCHLAEGE = ["L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter", "B1", "B2", "B3", "B4", "B5", "S1", "S2", "S3"]   # S1..S3 = Schuss-Kombo (Essential Attack_10/13/14, Linksklick ohne Zielen, 19.10.)   # B1..B5 = Bogen-Schlag (Bogen-Kapitel Task 7, 17.10.: Rollen 11..15, Linksklick ohne Zielen)
 SCHLEIFEN = ["Block", "Haltung"]   # fürs ABP (Oberkörper-Schicht), keine Zeile, Root Lock
 SCHLAG_RATE_BOGEN = 1.3   # Bogen-Kapitel 17.10.: Mocap-Bogen-Schläge sind 1,7–2,3 s lang (mit Ausklang) -> schneller, sonst wirkt die Kombo träge
-SCHLAG_RATE_SCHUSS = 1.0   # Schuss-Kombo S1..S3 (Paket-Abgleich 19.10. abends): das Paket spielt Attack_10/13/14 mit 1,0 (Zustandsautomat, Sequence Player Rate 1.0)
+SCHLAG_RATE_DHTH = 1.0   # 25.10.: Hand-to-Hand-Clips in Paketlänge (D-Schläge 0,57–0,65 s); 0,8 galt für Fight Animations – Knopf für den Handtest
+SCHLAG_RATE_SCHUSS = 1.0  # Schuss-Kombo S1..S3 (Paket-Abgleich 19.10. abends): das Paket spielt Attack_10/13/14 mit 1,0 (Zustandsautomat, Sequence Player Rate 1.0)
 SCHLAG_RATE = 0.8   # S7even 14.10.: „Schlag- und Tritt-Animationen zu schnell“ -> alle Faust-Schläge/Tritte mit 80 % Tempo (Zeilen InPlayRate)   # Handtest 14.10.: echter Schritt, gekürzt auf etwa so viele cm
 OBEN = ["L1", "L2", "L3", "L4", "Konter"]
 # S7even 18.10. mittags: auch die Bogen-Schläge im Laufen nur mit dem Oberkörper (sonst stoppte die Root Motion die Figur schlagartig)
@@ -53,6 +58,8 @@ def auswahl():
 
 def mh(pfad):
     n = pfad.split('/')[-1]
+    if n.startswith("Anim_DHTH_"):   # 25.10. Hand-to-Hand: A_Ash_Fist_<Rest>, z. B. A_Ash_Fist_Combo_D1_RM (Namensordnung 20.10.)
+        return f"{ZIEL}/A_Ash_Fist_{n[10:]}"
     # Bogen-Schläge (Rollen B1..B5) liegen bei den Bogen-Kopien (Bogen-Kapitel, bogen_setup.py umrechnen2)
     # Essential Bow (19.10., Aufgabe 7): Bogen-Schläge aus dem Paket liegen unter MH/EssentialBow
     if n.startswith("UE5_"):
@@ -61,6 +68,8 @@ def mh(pfad):
 
 
 def rate(rolle):
+    if "DHTH" in A.get(rolle, ""):
+        return SCHLAG_RATE_DHTH
     if rolle[0] == "S":
         return SCHLAG_RATE_SCHUSS
     return SCHLAG_RATE_BOGEN if rolle[0] == "B" else SCHLAG_RATE
@@ -110,13 +119,15 @@ A.update({"B1": "UE5_Attack_05_Seq", "B3": "UE5_Attack_04_Seq"})
 def oben(quelle):
     # Oberkörper-Kopie eines Clips: seit der Namensordnung 20.10. heißen sie …_Upper (Zuordnung anim_namen.json), neue Kopien ebenso
     n = quelle.split('/')[-1]
+    if n.startswith("Anim_DHTH_"):
+        return mh(quelle) + "_Upper"
     kopie = _NAMEN.get(n + "_MH_Oben", n + "_MH_Oben")   # nicht neu(): in "einstieg" heißt eine Liste so
     if kopie != n + "_MH_Oben":
         return mh(quelle).rsplit('/', 1)[0] + '/' + kopie
     return mh(quelle) + "_Oben"
 SCHUSS_ZEIT = {"S1": 0.34, "S2": 0.16, "S3": 0.15}   # Paket-Marke Shoot_Arrow (Animationssekunden; im Spiel / SCHLAG_RATE_SCHUSS = 1,0 -> gleich)
 import os
-NUR = [r for r in os.environ.get("ASH_KAMPF_NUR", "").split(",") if r]   # z. B. ASH_KAMPF_NUR=B1,B2,B3,B4,B5: marken/werte nur für diese Rollen
+NUR = [r for r in (sys.argv[2] if len(sys.argv) > 2 else os.environ.get("ASH_KAMPF_NUR", "")).split(",") if r]   # 25.10.: auch als 2. Parameter (Fernsteuerung kennt die Umgebung der Shell nicht)   # z. B. ASH_KAMPF_NUR=B1,B2,B3,B4,B5: marken/werte nur für diese Rollen
 # S7even 18.10. morgens: „Wenn ich nur links klicke, zielt er zuerst kurz“ – die Mocap-Bogen-Schläge beginnen in der Zielhaltung, Bow_Melee01
 # hält die Zughand 0,27 s am Gesicht (gemessen: Zughand relativ zum Becken erst ab 0,27 s vor der Schulterlinie). Der erste Schlag startet
 # deshalb dort (Zeilen-Feld InTimeToStartMontageAt, Animations-Sekunden); Fenster und Abbruch rechnen ab dem Startpunkt.
@@ -139,7 +150,7 @@ BOGEN_EIN = 0.2   # Prüfer 18.10.: Bogen-Schläge mit 0,1 s Einblenden – Hand
 
 if PART == "pruefen":
     bad = []
-    if len(A) != 13:
+    if len(auswahl()) != 13:   # 25.10.: A enthält zusätzlich die Bogen-/Schuss-Rollen (A.update), die Datei bleibt bei 13
         bad.append(f"Auswahl hat {len(A)} statt 13 Rollen")
     _, rows = dt_rows()
     zeilen = {r[0]: r for r in rows}
@@ -155,7 +166,7 @@ if PART == "pruefen":
         z = zeilen.get(f"Faust_{rolle}")
         if not z or mh(pfad).split("/")[-1] not in z[2]:
             bad.append(f"Zeile Faust_{rolle} fehlt/falsche Animation")
-        if rolle in SCHLAEGE:
+        if rolle in SCHLAEGE and not rolle.startswith("S"):   # Schuss-Kombo trifft nicht (Pfeil), keine Treffer-Marken
             n = sum(1 for e in AL.get_animation_notify_events(s) if (e.get_editor_property("notify") and "TraceDamage" in e.get_editor_property("notify").get_class().get_name()))
             if n != 1:
                 bad.append(f"{rolle}: {n} Treffer-Marken")
@@ -208,21 +219,33 @@ if PART == "umrechner":
 
 if PART == "umrechnen":
     reg = unreal.AssetRegistryHelpers.get_asset_registry()
-    reg.scan_paths_synchronous([V], True)
-    data = []
-    for rolle, pfad in A.items():
-        hit = reg.get_assets_by_package_name(pfad)
-        if not hit:
-            fail(f"{rolle}: {pfad} fehlt in Ash")
-        data.append(hit[0])
-    res = unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, unreal.load_asset(V + "/Mannequin/Character/Mesh/SK_Mannequin"),
-        unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"), unreal.load_asset(RTG), "", "", "", "_MH", ZIEL, False, False, True)
+    reg.scan_paths_synchronous([V, CM], True)
+    # 25.10.: zwei Quell-Mannequins (Fight Animations, Combat Master Hand-to-Hand) über denselben Umrechner; nur noch fehlende Ziele
+    res = []
+    for mesh, dhth, such, ersatz, suffix in ((V + "/Mannequin/Character/Mesh/SK_Mannequin", False, "", "", "_MH"),
+                                              (CM + "/Demo/Characters/Mannequin_UE4/Meshes/SK_Mannequin_DHTH", True, "Anim_DHTH_", "A_Ash_Fist_", "")):
+        data = []
+        for rolle, pfad in A.items():
+            if ("DHTH" in pfad) != dhth or eal.does_asset_exist(mh(pfad)):
+                continue
+            hit = reg.get_assets_by_package_name(pfad)
+            if not hit:
+                fail(f"{rolle}: {pfad} fehlt in Ash")
+            data.append(hit[0])
+        if data:
+            res += list(unreal.IKRetargetBatchOperation.duplicate_and_retarget(data, unreal.load_asset(mesh),
+                unreal.load_asset("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"), unreal.load_asset(RTG), such, ersatz, "", suffix, ZIEL, False, False, True))
     for rolle in SCHLEIFEN:
         s = unreal.load_asset(mh(A[rolle]))
         if s and not s.get_editor_property("force_root_lock"):
             s.set_editor_property("force_root_lock", True)
+    for rolle in SCHLAEGE[:10]:   # 25.10.: Hand-to-Hand-Kopien kommen ohne Root Motion an; die Ganzkörper-Schläge brauchen sie (Schritt, werte staucht ihn)
+        s = unreal.load_asset(mh(A[rolle]))
+        if s and not s.get_editor_property("enable_root_motion"):
+            s.set_editor_property("enable_root_motion", True)
+            res.append(eal.find_asset_data(mh(A[rolle])))
     unreal.EditorLoadingAndSavingUtils.save_packages([unreal.load_package(str(r.package_name)) for r in res], True)
-    print(TAG, "umrechnen", len(res), "von", len(data))
+    print(TAG, "umrechnen neu:", [str(r.asset_name) for r in res], "RootMotion:", [(r_, unreal.load_asset(mh(A[r_])).get_editor_property("enable_root_motion")) for r_ in SCHLAEGE[:10]])
 
 if PART == "zeilen":
     dt, rows = dt_rows()
@@ -231,7 +254,7 @@ if PART == "zeilen":
     if not os.path.exists(bk):
         open(bk, "w", encoding="utf-8", newline="").write(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(dt))
     namen = [r[0] for r in rows]
-    neu = []
+    neue = []   # 25.10.: hieß „neu“ und verdeckte die Namensfunktion neu() (TypeError bei den Bogen-Kopien)
     # Oberkörper-Kopien (ohne Root Motion, Root Lock): einmal anlegen. Nach `marken` die *_Oben-Dateien löschen und `zeilen` neu laufen lassen.
     for rolle in OBEN_ALLE:
         if not eal.does_asset_exist(oben(A[rolle])):
@@ -243,7 +266,7 @@ if PART == "zeilen":
     for rolle in SCHLAEGE + ["BlockTreffer"] + [r + "_Oben" for r in OBEN_ALLE] + ["Drehen_" + d for d in DREH_ZEILEN]:
         zeile = f"Faust_{rolle}"
         vorlage = next(r for r in rows if r[0] == VORLAGE.get(rolle, "Attack_Common_A1"))
-        ziel = (f"{ZIEL}/{DREH_ZEILEN[rolle[7:]]}_MH" if rolle.startswith("Drehen_") else
+        ziel = (f"{ZIEL}/{neu(DREH_ZEILEN[rolle[7:]] + chr(95) + chr(77) + chr(72))}" if rolle.startswith("Drehen_") else
                 mh(A[rolle]) if not rolle.endswith("_Oben") else oben(A[rolle[:-5]]))
         name = ziel.split("/")[-1]
         r = [zeile] + list(vorlage[1:])
@@ -266,12 +289,12 @@ if PART == "zeilen":
             rows[namen.index(zeile)] = r
         else:
             rows.append(r)
-        neu.append(zeile)
+        neue.append(zeile)
     out = io.StringIO()
     csv.writer(out, lineterminator=chr(10)).writerows(rows)
     unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, out.getvalue())
     eal.save_loaded_asset(dt, only_if_is_dirty=False)
-    print(TAG, "zeilen", neu)
+    print(TAG, "zeilen", neue)
 
 if PART == "marken":
     # ESRPG-Marken des heutigen Faustschlags (AS_BH_Attack_01) kopieren (Python kommt nicht an ihre Einstellungen), nur Zustand
@@ -283,8 +306,10 @@ if PART == "marken":
     def obj(e):
         return e.get_editor_property("notify") or e.get_editor_property("notify_state_class")
     fertig = []
-    for rolle in [r_ for r_ in SCHLAEGE if (not NUR or r_ in NUR) and not r_.startswith("S")]:   # Schuss-Kombo trifft nicht (Pfeil), keine Treffer-Marken
-        n = unreal.load_asset(mh(A[rolle]))
+    rollen = [r_ for r_ in SCHLAEGE if (not NUR or r_ in NUR) and not r_.startswith("S")]   # Schuss-Kombo trifft nicht (Pfeil), keine Treffer-Marken
+    # 25.10.: auch die Oberkörper-Kopien (…_Oben/_Upper) markieren, statt sie nach „marken“ zu löschen und „zeilen“ zu wiederholen
+    for rolle, pfad in [(r_, mh(A[r_])) for r_ in rollen] + [(r_ + "_Oben", oben(A[r_])) for r_ in rollen if r_ in OBEN_ALLE and eal.does_asset_exist(oben(A[r_]))]:
+        n = unreal.load_asset(pfad)
         if "AshKampf" in [str(t) for t in AL.get_animation_notify_track_names(n)]:
             AL.remove_animation_notify_events_by_track(n, "AshKampf")
         else:
@@ -310,6 +335,11 @@ if PART == "marken":
             else:
                 AL.add_animation_notify_event_object(n, t2, o, "AshKampf")
             gesetzt.append((c.replace("BP_Notify", "").replace("_C", ""), round(t2, 2)))
+        if not any("TraceDamage" in g[0] for g in gesetzt):
+            # 25.10.: der 0,38-s-Konter (Hand-to-Hand C3) nahm das kopierte Marken-Objekt still nicht an -> Marke neu aus der Klasse
+            tr = next((o_ for o_, *_ in items if "TraceDamage" in o_.get_class().get_name()), None)
+            if tr and AL.add_animation_notify_event(n, "AshKampf", treffer, tr.get_class()):
+                gesetzt.append(("TraceDamage(neu)", round(treffer, 2)))
         n.modify()
         eal.save_loaded_asset(n, only_if_is_dirty=False)
         fertig.append((rolle, round(Ln, 2), round(treffer, 2), len(gesetzt)))
@@ -376,10 +406,15 @@ if PART == "werte":
     cdo.set_editor_property("ObenTempo", 150.0)
     cdo.set_editor_property("BlockAnim", unreal.load_asset(mh(A["Block"])))   # Task 4: Oberkörper-Schleife beim Faust-Block
     cdo.set_editor_property("HaltungAnim", unreal.load_asset(mh(A["Haltung"])))   # Task 5: Kampfhaltung (nur Arme, Variante 4 vom 14.10.)
+    for feld in ("BlockAnimFaust", "HaltungAnimFaust"):   # 25.10.: KameraTick wählt je Waffe aus diesen Feldern (add_kampf.mjs schwert); schwert_kampf.py füllt sie nur, wenn leer
+        try:
+            cdo.set_editor_property(feld, cdo.get_editor_property(feld[:-5]))
+        except Exception as e:
+            print(TAG, "Hinweis:", feld, "fehlt noch", e)
     cdo.set_editor_property("HaltungDauer", 8.0)
     # Drehen auf der Stelle (14.10.): Zeilen in der Reihenfolge L45 R45 L90 R90 180, Länge je Dreh-Schritt, Grenze 60°
     cdo.set_editor_property("DrehZeilen", [unreal.DataTableRowHandle(data_table=dt, row_name=f"Faust_Drehen_{d}") for d in DREH_ZEILEN])
-    cdo.set_editor_property("DrehLaenge", [unreal.load_asset(f"{ZIEL}/{n}_MH").get_play_length() for n in DREH_ZEILEN.values()])
+    cdo.set_editor_property("DrehLaenge", [unreal.load_asset(f"{ZIEL}/{neu(n + chr(95) + chr(77) + chr(72))}").get_play_length() for n in DREH_ZEILEN.values()])
     cdo.set_editor_property("DrehAb", 60.0)
     cdo.set_editor_property("BogenDrehAb", 45.0)   # S7even 19.10. abends: mit Bogen im Stand früher mitdrehen (Dreh-Schritt 90° ab 45° statt 60°)   # Task 5: so lange nach dem letzten Schlag/Block bleibt die Kampfhaltung (s)
     # Task 4: Block-Treffer ohne Waffe (ESRPG HitBlocked spielt BlockHitReactionAnims[Stance]; COMMON fehlte)
@@ -668,6 +703,21 @@ if PART == "idle_aufrecht":
     unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets([bs])
     eal.save_loaded_asset(bs, only_if_is_dirty=False)
     print(TAG, "idle_aufrecht: Stand-Punkte ->", ziel.get_name())
+
+if PART == "stand":
+    # 25.10.: die fünf Stand-Punkte des Kampf-Bewegungssatzes auf die Kampfhaltung aus kampf_auswahl.txt (Hand-to-Hand Idle), ohne
+    # Aufricht-Kopie (A_Ash_Fist_Idle_Upright gehörte zum alten Fight-Animations-Stehen). Blend-Space-Falle: erst öffnen, dann wirkt es.
+    bs = unreal.load_asset(BS_KAMPF)
+    ziel = unreal.load_asset(mh(A["Haltung"]))
+    smp = list(bs.get_editor_property("sample_data"))
+    for x in smp:
+        if x.get_editor_property("sample_value").y < 1.0:
+            x.set_editor_property("animation", ziel)
+    bs.set_editor_property("sample_data", smp)
+    bs.modify()
+    unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets([bs])
+    eal.save_loaded_asset(bs, only_if_is_dirty=False)
+    print(TAG, "stand: Stand-Punkte ->", ziel.get_name())
 
 # ---- Rollen in 8 Richtungen (S7even 14.10.: „rückwärts rollen buggt, andere Animation, in alle Richtungen“ -> Survival-Pack-Rollen)
 # Reihenfolge = AC_AshDodge.DodgeDir: 0 vorn, 1 zurück, 2 links, 3 rechts, 4 vorn-links, 5 vorn-rechts, 6 hinten-links, 7 hinten-rechts.

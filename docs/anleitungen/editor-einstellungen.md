@@ -1169,27 +1169,32 @@ Ohne Waffe in der Hand (leeres Schnellleisten-Fach):
 
 ### 43.1 Welche Animation ist welcher Schlag?
 
-Ordner im Content Browser: **`/Game/Ash/Characters/Animations/Kampf/Faust`**. Die Dateien heißen wie im Fight Animations Pack, mit
-`_MH` am Ende (Liste auch in `Tools/kampf_auswahl.txt`).
+Ordner im Content Browser: **`/Game/Ash/Characters/Animations/Kampf/Faust`**. Seit 25.10. kommen Schläge, Tritte, Lauf-Schlag, Konter und
+Kampfhaltung aus **Combat Master Hand-to-Hand** (S7even: „wechsele die animation im nahkampfmodus zu den neuen aus dem handtohand“; Zuordnung in
+`Tools/kampf_auswahl.txt`). Nur Block und Block-Treffer sind noch aus dem Fight Animations Pack, Hand-to-Hand hat keinen Block. Die alten
+Fight-Animations-Clips `A_Ash_Fist_Light_*`, `Heavy_*`, `Run`, `Counter`, `Idle` liegen noch im Ordner, werden aber nicht mehr gespielt.
 
-| Schlag | Datei | Länge | Treffer (Schadens-Marker) | Rolle bricht ab ab |
-|---|---|---|---|---|
-| L1 | `A_Ash_Fist_Light_1` | 0,73 s | 0,33 s | 0,44 s |
-| L2 | `A_Ash_Fist_Light_2` | 0,73 s | 0,33 s | 0,44 s |
-| L3 | `A_Ash_Fist_Light_3` | 0,73 s | 0,33 s | 0,44 s |
-| L4 | `A_Ash_Fist_Light_4` | 0,67 s | 0,29 s | 0,40 s |
-| H0 | `A_Ash_Fist_Heavy_0` | 1,00 s | 0,34 s | 0,60 s |
-| H1 | `A_Ash_Fist_Heavy_1` | 0,77 s | 0,21 s | 0,46 s |
-| H2 | `A_Ash_Fist_Heavy_2` | 0,77 s | 0,25 s | 0,46 s |
-| H3 | `A_Ash_Fist_Heavy_3` | 1,00 s | 0,38 s | 0,60 s |
-| Lauf | `A_Ash_Fist_Run` | 0,90 s | 0,38 s | 0,54 s |
-| Konter | `A_Ash_Fist_Counter` | 0,67 s | 0,26 s | 0,40 s |
-| Block (Schleife) | `A_Ash_Fist_Block_Idle` | – | – | – |
-| Block-Treffer | `A_Ash_Fist_BlockHit` | – | – | – |
-| Kampfhaltung (Schleife) | `A_Ash_Fist_Idle` | – | – | – |
+| Schlag | Datei | Paket-Clip | Länge | Treffer (Schadens-Marker) | Rolle bricht ab ab |
+|---|---|---|---|---|---|
+| L1 | `A_Ash_Fist_Combo_D1_RM` | Combo D1 | 0,57 s | 0,16 s | 0,34 s |
+| L2 | `A_Ash_Fist_Combo_D2_RM` | Combo D2 | 0,65 s | 0,16 s | 0,39 s |
+| L3 | `A_Ash_Fist_Combo_D3_RM` | Combo D3 | 0,57 s | 0,16 s | 0,34 s |
+| L4 | `A_Ash_Fist_Combo_C1_RM` | Combo C1 (Ausfall) | 0,72 s | 0,33 s | 0,43 s |
+| H0 | `A_Ash_Fist_CommonATK2_RM` | Tritt im Stand | 0,90 s | 0,48 s | 0,54 s |
+| H1 | `A_Ash_Fist_Combo_B1_RM` | Combo B1 (Tritt) | 1,02 s | 0,40 s | 0,61 s |
+| H2 | `A_Ash_Fist_Combo_B2_RM` | Combo B2 (Tritt) | 0,75 s | 0,19 s | 0,45 s |
+| H3 | `A_Ash_Fist_Combo_B3_RM` | Combo B3 (Tritt) | 0,80 s | 0,14 s | 0,48 s |
+| Lauf | `A_Ash_Fist_CommonATK1_RM` | Sprint-Schlag (398 cm, gestaucht auf 330) | 1,27 s | 0,40 s | 0,76 s |
+| Konter | `A_Ash_Fist_Combo_C3_RM` | Combo C3 (schnellster Schlag) | 0,38 s | 0,10 s | 0,23 s |
+| Block (Schleife) | `A_Ash_Fist_Block_Idle` | Fight Animations | – | – | – |
+| Block-Treffer | `A_Ash_Fist_BlockHit` | Fight Animations | – | – | – |
+| Kampfhaltung (Schleife) | `A_Ash_Fist_Idle_RM` | Hand-to-Hand Idle | – | – | – |
 
-Die Zeiten oben sind **Animations-Zeit**. Im Spiel laufen alle Schläge mit 80 % Tempo (S7even 14.10., `SCHLAG_RATE`): echte Zeit =
-Wert ÷ 0,8 – z. B. L1 trifft nach 0,41 s, Rolle bricht ab 0,55 s ab (Review 15.10.).
+Die Hand-to-Hand-Clips laufen im Spiel mit **Paket-Tempo 1,0** (`SCHLAG_RATE_DHTH`; die 80 % galten für die alten Fight-Animations-Clips),
+Animations-Zeit = Spielzeit. L1–L4 und Konter haben eine Lauf-Kopie `…_Upper` (nur Oberkörper, §43.10); `kampf_setup.py marken` setzt die
+Marker auch dort. Schritt nach vorn wie bisher gestaucht (`SCHRITT_CM`: L 30, H 70, Lauf 330 cm). Die fünf Stand-Punkte des Kampf-Bewegungssatzes
+`BS_Ash_Fist_Combat` zeigen auf `A_Ash_Fist_Idle_RM` (Teil `stand`); die aufgerichtete Kopie `A_Ash_Fist_Idle_Upright` gehört zum alten Stehen.
+Alte Tabelle (Fight Animations, 14.10.): `git show f499c7c2a:docs/anleitungen/editor-einstellungen.md`.
 
 ### 43.2 Schadens-Marker verschieben (wann der Schlag trifft)
 

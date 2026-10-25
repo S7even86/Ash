@@ -1,14 +1,19 @@
-# Faustkampf-Auswahl (S7even 14.10.: „Vorschlag 1“, alle Hauptvorschläge) – Rolle = Nr (Ash/Saved/faust_sichtung.txt) | Lager-Pfad
-L1 = 176 | /Game/FightAnimations/Animations/Punch/Move/Head/A_JabHead_L_M
-L2 = 177 | /Game/FightAnimations/Animations/Punch/Move/Head/A_PunchHead_R_M
-L3 = 174 | /Game/FightAnimations/Animations/Punch/Move/Head/A_HookHead_L_M
-L4 = 169 | /Game/FightAnimations/Animations/Punch/InPlace/Head/A_UppercutHead_R_IP
-H0 = 136 | /Game/FightAnimations/Animations/Kick/A_FrontKick_Havy
-H1 = 148 | /Game/FightAnimations/Animations/Kick/A_MiddleKick_R
-H2 = 139 | /Game/FightAnimations/Animations/Kick/A_HightKick_L
-H3 = 153 | /Game/FightAnimations/Animations/Kick/A_SideKick_Havy
-Lauf = 181 | /Game/FightAnimations/Animations/Punch/Special/A_SuperMan_Punch_R
-Konter = 168 | /Game/FightAnimations/Animations/Punch/InPlace/Head/A_UppercutHead_L_IP
+# Faustkampf-Auswahl – Rolle = Kennung | Pfad in Ash (Vendor). auswahl() in kampf_setup.py liest die Spalte nach dem Strich.
+# 25.10. (S7even: „wechsele die animation im nahkampfmodus zu den neuen aus dem handtohand“): Schläge, Tritte, Lauf-Schlag, Konter und
+# Kampfhaltung aus Combat Master Hand-to-Hand (Messung Chat „Kampfsteuerung Nahkampf“: D1–D3 Fäuste ~20–36 cm, C1 Ausfall 108 cm,
+# C3 schnellster Schlag 0,38 s, B1–B3 Tritte im Stand, CommonATK1 Sprint-Schlag 398 cm, CommonATK2 Tritt im Stand).
+# Block und Block-Treffer bleiben Fight Animations: Hand-to-Hand hat keinen Block.
+# Alte Zuordnung (14.10., Fight Animations Pack, Nummern aus Ash/Saved/faust_sichtung.txt): git show f499c7c2a:Tools/kampf_auswahl.txt
+L1 = D1 | /Game/Vendor/CombatMasterAnimBundle/Animations/DynamicHandtoHandAnims/RootMotion/Attack/ComboAttack/Anim_DHTH_Combo_D1_RM
+L2 = D2 | /Game/Vendor/CombatMasterAnimBundle/Animations/DynamicHandtoHandAnims/RootMotion/Attack/ComboAttack/Anim_DHTH_Combo_D2_RM
+L3 = D3 | /Game/Vendor/CombatMasterAnimBundle/Animations/DynamicHandtoHandAnims/RootMotion/Attack/ComboAttack/Anim_DHTH_Combo_D3_RM
+L4 = C1 | /Game/Vendor/CombatMasterAnimBundle/Animations/DynamicHandtoHandAnims/RootMotion/Attack/ComboAttack/Anim_DHTH_Combo_C1_RM
+H0 = ATK2 | /Game/Vendor/CombatMasterAnimBundle/Animations/DynamicHandtoHandAnims/RootMotion/Attack/CommonAttack/Anim_DHTH_CommonATK2_RM
+H1 = B1 | /Game/Vendor/CombatMasterAnimBundle/Animations/DynamicHandtoHandAnims/RootMotion/Attack/ComboAttack/Anim_DHTH_Combo_B1_RM
+H2 = B2 | /Game/Vendor/CombatMasterAnimBundle/Animations/DynamicHandtoHandAnims/RootMotion/Attack/ComboAttack/Anim_DHTH_Combo_B2_RM
+H3 = B3 | /Game/Vendor/CombatMasterAnimBundle/Animations/DynamicHandtoHandAnims/RootMotion/Attack/ComboAttack/Anim_DHTH_Combo_B3_RM
+Lauf = ATK1 | /Game/Vendor/CombatMasterAnimBundle/Animations/DynamicHandtoHandAnims/RootMotion/Attack/CommonAttack/Anim_DHTH_CommonATK1_RM
+Konter = C3 | /Game/Vendor/CombatMasterAnimBundle/Animations/DynamicHandtoHandAnims/RootMotion/Attack/ComboAttack/Anim_DHTH_Combo_C3_RM
 Block = 113 | /Game/FightAnimations/Animations/Block/A_Block_Idle
 BlockTreffer = 115 | /Game/FightAnimations/Animations/Block/InPlace/A_BlockHit_F_IP
-Haltung = - | /Game/FightAnimations/Animations/Base/A_Idle_Active
+Haltung = Idle | /Game/Vendor/CombatMasterAnimBundle/Animations/DynamicHandtoHandAnims/RootMotion/Idle/Anim_DHTH_Idle_RM
