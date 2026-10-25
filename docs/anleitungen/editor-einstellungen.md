@@ -2438,7 +2438,7 @@ S7even: „einen mit den Anim_PS_ … powerfulSword“. Gleicher Bau wie §52.1,
   (bei (0, 0) stand eine Schaufigur im Weg, die Figur erschien nicht).
 - Figur, Spielmodus, Logik: `/Game/BCD_Spieler/PS/BP_PS_Player`, `BP_PS_Modus`, `ABP_PS`; Modell `SK_Mannequin_PowerfulSword`,
   Schwert `SM_PowerfulSword` am Sockel `S_SwordR`.
-- Stehen `PS_Idle`, Gehen 150 cm/s und Laufen 300 cm/s je in 8 Richtungen (`PS_Hit_Walk`, `PS_Hit_Run`). **Sprint 750 cm/s = 9CG
+- Stehen `PS_Idle`, Gehen 150 cm/s und Laufen (Joggen) 350 cm/s je in 8 Richtungen (`PS_Hit_Walk`, `PS_Hit_Run`). **Sprint 750 cm/s = 9CG
   `Run_Fast_Combat_Loop`** mit Schwert (S7even 25.10.; Powerful Sword hat keinen Sprint), Rate 0,96 (9CG ist für 780 cm/s gemacht);
   das 9CG-Skelett steht dafür unter Compatible Skeletons. Der 9CG-Griff kann vom Powerful-Sword-Sockel abweichen (Handtest Punkt 15).
 - Linksklick `PS_Combo_A1`–`A4`, Rechtsklick `PS_Combo_C1`–`C4`. Nicht belegt: `Combo_B1`/`B2`, `NormalAttack`.
@@ -2455,6 +2455,6 @@ S7even: „einen mit den Anim_PS_ … powerfulSword“. Gleicher Bau wie §52.1,
   am Fußballen je Bodenphase: Die Powerful-Sword-Laufclips haben **ungleich lange Schritte** – vorwärts sitzt bei Rate 0,85 der rechte
   Fuß sauber (~40 cm/s, so viel wie beim sauberen DSS3-Laufen), der linke gleitet über 100; bei Rate 1,05 umgekehrt. Ihr Wurzelweg
   ist außerdem zu lang (vorwärts Wurzel 352, Füße ~240 cm/s; schräg Wurzel ~500). Keine einzelne Rate passt für beide Füße.
-  Jetzt: Laufen 300, Rate je Lauf-Probe = Mittel aus Wurzel- und Fuß-Rate (`fuss_tempo` im Skript), Richtungs-Glättung
-  0,1 s. Ganz weg ginge es nur mit Fuß-IK (die Clips haben bewegte `ik_foot_l/r`; Stride Warping bräuchte das Plugin Animation
+  Versucht: Laufen 300 mit Raten als Mittel aus Wurzel- und Fuß-Tempo. S7even: „das Joggen ist so komisch“ -> wieder eigenes
+  Tempo 350 mit Wurzel-Raten (der Stand, der ihm gefiel); Richtungs-Glättung bleibt 0,1 s. Ganz weg ginge es nur mit Fuß-IK (die Clips haben bewegte `ik_foot_l/r`; Stride Warping bräuchte das Plugin Animation
   Warping, im Lager aus) oder mit anderen Lauf-Clips.

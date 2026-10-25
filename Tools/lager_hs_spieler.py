@@ -52,7 +52,7 @@ SK_9CG = "/Game/Vendor/SwordAnimations9CG/Demo/Mannequin_UE4/Character/Mesh/UE4_
 KAT = CM + "Animations/KatanaAnims/Evade/"
 AUSWEICHEN = {"Vor": KAT + "Anim_Katana_Dodge", "Links": DSS + "Dodge/Anim_DSS3_Dodge_L_RM", "Rechts": DSS + "Dodge/Anim_DSS3_Dodge_R_RM", "Zurueck": KAT + "Anim_Katana_Evade"}
 AUSW_NAME = lambda k: f"M_Ausweichen_{k}" + ("_Katana" if "Katana" in AUSWEICHEN[k] else "")   # neuer Name statt alte Montage löschen
-LAUF, RENN = (300.0, 750.0) if N == "PS" else (400.0, 600.0)   # Rasterlinien wie GEH (50er Linien); PS-Füße laufen nur ~240–370 cm/s, DSS3 ~430
+LAUF, RENN = (350.0, 750.0) if N == "PS" else (400.0, 600.0)   # Rasterlinien wie GEH (50er Linien); PS-Füße laufen nur ~240–370 cm/s, DSS3 ~430
 KUBOLD_SKELETT = "/Game/Vendor/SwordAnimsetPro/UE4_Mannequin/Mesh/UE4_Mannequin_Skeleton"
 
 
@@ -122,8 +122,7 @@ if PART == "vorbereiten":
         s.set_editor_property("animation", seq)
         s.set_editor_property("sample_value", unreal.Vector(float(d), v, 0.0))
         r = round(v / (tempo(seq) or 780.0), 2) if v else 1.0   # 9CG-Sprint liegt auf der Stelle, gemacht für 780 cm/s (wie BCD-Figur, Tools/lager_bcd_spieler.py)
-        if N == "PS" and LAUF <= v < RENN:   # PS-Laufen: linker und rechter Schritt ungleich lang, Wurzelweg passt zum einen, Fuß-Tempo zum anderen -> Mittelweg
-            r = round((r + v / fuss_tempo(seq)) / 2, 2)
+        # PS-Laufen: linker und rechter Schritt ungleich lang (fuss_tempo); Mittelweg-Raten bei 300 cm/s gefielen S7even nicht (25.10.) -> wieder eigenes Tempo 350, Wurzel-Raten
         s.set_editor_property("rate_scale", r)
         smp.append(s)
         raten.append((seq.get_name()[5:], d, int(v), r))
