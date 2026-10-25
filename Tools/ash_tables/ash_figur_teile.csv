@@ -1,0 +1,7 @@
+art,row,name_de,name_en,geschlecht,asset,reihenfolge
+Kopf,Kopf_K1,Kopf 1,Head 1,M,/Game/MetaHumans/MH_Ash_M/Face/SKM_MH_Ash_M_FaceMesh,1
+Haar,Haar_Keins,Kahl,Bald,MF,,1
+Haar,Haar_BrushCut,Bürstenschnitt,Brush cut,M,/Game/MetaHumans/MH_Ash_M/Grooms/GroomAsset_0,2
+Bart,Bart_Keiner,Rasiert,Shaved,M,,1
+Bart,Bart_Curly,Vollbart,Full beard,M,/Game/MetaHumans/MH_Ash_M/Grooms/Beard_S_Curly,2
+Brauen,Brauen_FlatThick,Kräftig,Thick,MF,/Game/MetaHumans/MH_Ash_M/Grooms/Eyebrows_M_FlatThick,1

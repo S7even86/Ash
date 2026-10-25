@@ -1,0 +1,151 @@
+# Charakter-Erstellung (Plan docs/superpowers/plans/2026-10-25-charakter-erstellung-teil1.md, Aufgabe 0/1/2): Teile, Farben und
+# Groom-Bindungen in die Listen des Bauteils AC_AshFigur einspielen (Muster apply_kleidung.py; Listen statt eigener Strukturen,
+# weil Struktur-Glieder nur über die Oberfläche anlegbar sind).
+# Quellen (Tools/ash_tables):
+#   ash_figur_teile.csv     art,row,name_de,name_en,geschlecht,asset,reihenfolge   art ∈ Kopf/Haar/Bart/Brauen; asset leer = „keins“
+#   ash_figur_farben.csv    art,row,name_de,name_en,hex,p1,p2                      art ∈ Hautton/Haarfarbe/Augenfarbe
+#   ash_figur_bindungen.csv kopf,groom,binding                                     Bindung je Kopf × Groom
+# Ziel: gleichlange Listen am Vorgabe-Objekt von AC_AshFigur:
+#   TeileArt/TeileZeile (Name), TeileName (String, Deutsch), TeileGeschlecht (Name), TeileAsset (Object)
+#   FarbenArt/FarbenZeile (Name), FarbenName (String), FarbenFarbe (LinearColor), FarbenP1/FarbenP2 (float)
+#   BindKopf/BindGroom (Name), BindAsset (Object)
+# Feldfolge der Wahl (Index = Feld), gleichlautend in check_figur.py, add_figur.mjs, add_figur_menu.mjs:
+FELDER = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augenfarbe", "Narbe", "Taetowierung", "Sommersprossen", "Alter", "Schmutz"]
+# Material-Parameter (Aufgabe 3 Schritt 1 prüft die Namen am Haar-Material):
+HAAR_PARAM = {"p1": "Melanin", "p2": "Redness"}
+AUGEN_PARAM = {"p1": "Iris Primary Color Hue", "p2": "Iris Primary Color Value"}
+HAUT_PARAM = "AshSkinTint"
+# Aufruf im laufenden Editor (kein Play): ue_remote.py "G:/Game/Tools/ash_tables/apply_figur.py [--dry] [--check]"
+#   --dry:   zeigt je Zeile, was eingespielt würde, ändert nichts (geht auch ohne Bauteil).
+#   --check: prüft nur (Dateien vorhanden, Listen im Bauteil = CSV) -> ASH-FIGUR PASSED/FAILED.
+import csv
+import os
+import sys
+
+import unreal
+
+TAG = "ASH-FIGUR"
+HERE = os.path.dirname(os.path.abspath(__file__))
+FOLDER = "/Game/Ash/Characters/Player/Figur"
+AC = f"{FOLDER}/AC_AshFigur"
+ARTEN_TEILE = ("Kopf", "Haar", "Bart", "Brauen")
+ARTEN_FARBEN = ("Hautton", "Haarfarbe", "Augenfarbe")
+eal = unreal.EditorAssetLibrary
+dry, check = "--dry" in sys.argv, "--check" in sys.argv
+
+if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
+    raise RuntimeError(f"{TAG}: Play läuft – erst beenden")
+
+
+def lies(name):
+    return list(csv.DictReader(open(os.path.join(HERE, name), encoding="utf-8")))
+
+
+def hex_farbe(h):
+    h = h.strip().lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
+    # sRGB -> linear, damit die Kachel im Fenster so aussieht wie der Hex-Wert
+    lin = lambda c: c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    return unreal.LinearColor(lin(r), lin(g), lin(b), 1.0)
+
+
+teile = sorted(lies("ash_figur_teile.csv"), key=lambda r: (ARTEN_TEILE.index(r["art"]), int(r["reihenfolge"] or 0)))
+farben = lies("ash_figur_farben.csv")
+bind = lies("ash_figur_bindungen.csv")
+bad = [r["row"] for r in teile if r["art"] not in ARTEN_TEILE or r["geschlecht"] not in ("M", "F", "MF")]
+bad += [r["row"] for r in farben if r["art"] not in ARTEN_FARBEN]
+if bad:
+    raise RuntimeError(f"{TAG}: Zeilen mit falscher art/geschlecht: {bad}")
+zeilen_teile = {r["row"] for r in teile}
+bad = [(b["kopf"], b["groom"]) for b in bind if b["kopf"] not in zeilen_teile or b["groom"] not in zeilen_teile]
+if bad:
+    raise RuntimeError(f"{TAG}: Bindungen mit unbekannten Zeilen: {bad}")
+fehlt = [(r["row"], r["asset"]) for r in teile if r["asset"] and not eal.does_asset_exist(r["asset"])]
+fehlt += [(f"{b['kopf']}×{b['groom']}", b["binding"]) for b in bind if not eal.does_asset_exist(b["binding"])]
+
+if dry:
+    for r in teile:
+        print(f"{TAG} {r['art']:6} {r['row']:22} {r['name_de']:16} {r['geschlecht']:2} -> {r['asset'] or '-'}")
+    for r in farben:
+        print(f"{TAG} {r['art']:10} {r['row']:22} {r['name_de']:12} {r['hex']} p1={r['p1']} p2={r['p2']}")
+    for b in bind:
+        print(f"{TAG} Bindung {b['kopf']} × {b['groom']} -> {b['binding']}")
+    print(f"{TAG} dry: {len(teile)} Teile, {len(farben)} Farben, {len(bind)} Bindungen, fehlende Dateien: {fehlt or 'keine'}")
+    sys.exit(0)
+
+bp = eal.load_asset(AC) if eal.does_asset_exist(AC) else None
+if bp is None:
+    print(f"{TAG} {'FAILED: ' if check else ''}AC_AshFigur fehlt – erst setup_combat_components.py AC_AshFigur und add_figur.mjs vars")
+    sys.exit(0 if check else 1)
+cdo = unreal.get_default_object(bp.generated_class())
+soll = {
+    "TeileArt": [r["art"] for r in teile],
+    "TeileZeile": [r["row"] for r in teile],
+    "TeileName": [r["name_de"] for r in teile],
+    "TeileGeschlecht": [r["geschlecht"] for r in teile],
+    "TeileAsset": [r["asset"] for r in teile],
+    "FarbenArt": [r["art"] for r in farben],
+    "FarbenZeile": [r["row"] for r in farben],
+    "FarbenName": [r["name_de"] for r in farben],
+    "FarbenP1": [float(r["p1"]) for r in farben],
+    "FarbenP2": [float(r["p2"]) for r in farben],
+    "BindKopf": [b["kopf"] for b in bind],
+    "BindGroom": [b["groom"] for b in bind],
+    "BindAsset": [b["binding"] for b in bind],
+}
+farbwerte = [hex_farbe(r["hex"]) for r in farben]
+
+
+def ist(name):
+    v = cdo.get_editor_property(name)
+    out = []
+    for x in v:
+        if hasattr(x, "get_path_name"):
+            out.append(x.get_path_name().split(".")[0])
+        elif isinstance(x, float):
+            out.append(round(x, 4))
+        else:
+            out.append(str(x) if x is not None else "")
+    return out
+
+
+def gleich(k):
+    a, b = ist(k), soll[k]
+    if k in ("FarbenP1", "FarbenP2"):
+        return [round(x, 4) for x in b] == a
+    return a == b
+
+
+if check:
+    probleme = [f"fehlt: {m}" for m in fehlt]
+    for k in soll:
+        try:
+            if not gleich(k):
+                probleme.append(f"{k}: {ist(k)[:6]}… ≠ CSV")
+        except Exception as e:
+            probleme.append(f"{k}: {str(e)[:60]}")
+    try:
+        fv = cdo.get_editor_property("FarbenFarbe")
+        if len(fv) != len(farbwerte) or any(abs(a.r - b.r) + abs(a.g - b.g) + abs(a.b - b.b) > 0.01 for a, b in zip(fv, farbwerte)):
+            probleme.append("FarbenFarbe ≠ CSV")
+    except Exception as e:
+        probleme.append(f"FarbenFarbe: {str(e)[:60]}")
+    print(f"{TAG} {'FAILED: ' + '; '.join(probleme) if probleme else 'PASSED'}")
+    sys.exit(0)
+
+if fehlt:
+    raise RuntimeError(f"{TAG}: Dateien fehlen: {fehlt}")
+bp.modify()
+for k in ("TeileArt", "TeileZeile", "TeileGeschlecht", "FarbenArt", "FarbenZeile", "BindKopf", "BindGroom"):
+    cdo.set_editor_property(k, [unreal.Name(x) for x in soll[k]])
+for k in ("TeileName", "FarbenName"):
+    cdo.set_editor_property(k, list(soll[k]))
+for k in ("FarbenP1", "FarbenP2"):
+    cdo.set_editor_property(k, list(soll[k]))
+for k in ("TeileAsset", "BindAsset"):
+    cdo.set_editor_property(k, [eal.load_asset(x) if x else None for x in soll[k]])
+cdo.set_editor_property("FarbenFarbe", farbwerte)
+unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+eal.save_loaded_asset(bp, only_if_is_dirty=False)
+print(f"{TAG} AC_AshFigur: {len(teile)} Teile, {len(farben)} Farben, {len(bind)} Bindungen eingespielt; Abgleich",
+      "gleich" if all(gleich(k) for k in soll) else "ABWEICHUNG")
