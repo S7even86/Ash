@@ -595,6 +595,7 @@ elif PART == "bruche_import":
         mel.set_material_instance_static_switch_parameter_value(mi, n, False)
     mel.update_material_instance(mi)
     eal.save_loaded_asset(mi, only_if_is_dirty=False)
+    # (25.10.: der dunkle Bund kam aus keiner dieser Stellen, sondern aus der AO-Textur des Stücks, Rot-Kanal 0 am Bund -> Teil bruche_ao)
     mesh.modify()
     mesh.set_editor_property("materials", [unreal.SkeletalMaterial(material_interface=mi, material_slot_name=m.get_editor_property("material_slot_name")) for m in mesh.get_editor_property("materials")])
     eal.save_loaded_asset(mesh, only_if_is_dirty=False)
@@ -611,6 +612,45 @@ elif PART == "bruche_import":
     ss = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
     print(TAG, "bruche_import", "Verts", ss.get_num_verts(mesh, 0), "Skelett", mesh.get_editor_property("skeleton").get_name(), "Knochen", len(bones(mesh)),
           "Material", [m.get_editor_property("material_interface").get_name() for m in mesh.get_editor_property("materials")], "MH_Outfit umgesetzt in beiden BPs")
+
+elif PART == "bruche_ao":
+    # Bund der Bruche war dunkel (S7even 25.10.: „Was soll der graue Rand?“): die AO-Textur DG_bodyShapeA_Short_AO des Epic-Stücks hat im
+    # Rot-Kanal (= AO) am Bund den Wert 0, Farbe/Zweig B/C/Druck/Normalen waren es nicht. Ersatz: einfarbige Textur (R 255, G 255, B 0) wie das
+    # Original (TC_DEFAULT, sRGB), aus Tools/kleidung_bruche_ao.py, als AO-Parameter in MI_AshUnderwear_Short.
+    ORDNER = "/Game/Ash/Characters/Player/Kleidung"
+    t = unreal.AssetImportTask()
+    for k, v in (("filename", "G:/Game/Tools/blender/out/kleidung/T_AshBruche_AO.png"), ("destination_path", ORDNER), ("automated", True), ("save", True), ("replace_existing", True)):
+        t.set_editor_property(k, v)
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([t])
+    tex = unreal.load_asset(f"{ORDNER}/T_AshBruche_AO")
+    if not tex:
+        raise RuntimeError(f"{TAG}: T_AshBruche_AO nicht importiert")
+    tex.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+    eal.save_loaded_asset(tex, only_if_is_dirty=False)
+    mel = unreal.MaterialEditingLibrary
+    mi = unreal.load_asset(f"{ORDNER}/MI_AshUnderwear_Short")
+    mel.set_material_instance_texture_parameter_value(mi, "AO", tex)
+    mel.update_material_instance(mi)
+    eal.save_loaded_asset(mi, only_if_is_dirty=False)
+    print(TAG, "bruche_ao: AO =", mel.get_material_instance_texture_parameter_value(mi, "AO").get_name())
+
+elif PART == "koerper_rt":
+    # Bund der Bruche blieb dunkel, obwohl er vor der Haut lag (25.10.): Lumens Hardware-Strahlverfolgung nimmt die per Maske ausgeblendete
+    # Haut als festen Körper und schluckt das indirekte Licht davor (ohne Lumen-HWRT bzw. ohne Skelettmodelle in der RT-Szene war der Bund hell).
+    # Darum der Spielerkörper (CharacterMesh0) raus aus der Strahlverfolgungs-Szene; Gesicht und Kleidung bleiben drin.
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    lib = unreal.SubobjectDataBlueprintFunctionLibrary
+    for bp_pfad in (PLAYER, PLAYER + "_F"):
+        bp = eal.load_asset(bp_pfad)
+        if not bp:
+            continue
+        for h in sds.k2_gather_subobject_data_for_blueprint(bp):
+            o = lib.get_object(lib.get_data(h))
+            if o and isinstance(o, unreal.SkeletalMeshComponent) and o.get_name().replace("_GEN_VARIABLE", "") == "CharacterMesh0":
+                o.set_editor_property("visible_in_ray_tracing", False)
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        eal.save_loaded_asset(bp, only_if_is_dirty=False)
+        print(TAG, "koerper_rt", bp_pfad.rsplit("/", 1)[1], "CharacterMesh0 visible_in_ray_tracing = False")
 
 elif PART == "leeren":
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)

@@ -2513,9 +2513,13 @@ Entwurf `docs/superpowers/specs/2026-10-25-kleidung-design.md`, Plan `docs/super
   TorsoArms, Legs; White = nichts weg). Sie kommen aus Blender nach Knochen-Bereichen: `blender -b -P Tools/blender/kleidung_masken.py --
   <Körper-FBX> <Ausgabeordner>`, dann `ue_remote.py "G:/Game/Tools/kleidung_setup.py masken_import"`. Kombinationen rechnet man mit PIL
   (Multiplikation) zusammen, siehe Plan-Stand.
-- **Unterkleidung**: Standardstück `MH_Ash_M_Outfits` (Bauteil `MH_Outfit`) trägt `MI_AshUnderwear_Short` (Leinen-Bruche) und auf den Hemd-Plätzen
-  `M_AshUnsichtbar`. Farbe der Bruche: `MI_AshUnderwear_Short` → `diffuse_color_1/2`. Bei angelegter Hose schaltet `AC_AshKleidung` die
-  Bruche-Plätze (0/2/4/6) auf `M_AshUnsichtbar`.
+- **Unterkleidung**: Bauteil `MH_Outfit` trägt seit 25.10. `SK_AshBruche` (nur Hose, ein Materialplatz, aus `Tools/blender/kleidung_bruche.py`
+  + `kleidung_setup.py bruche_import`) mit `MI_AshUnderwear_Short` (Leinen). Farbe: `diffuse_color_1/2`; AO-Textur ist `T_AshBruche_AO`
+  (neutral, `kleidung_bruche_ao.py` + `bruche_ao`). Bei angelegter Hose schaltet `AC_AshKleidung` Platz 0 auf `M_AshUnsichtbar`; ohne Hose
+  legt es die Becken-Maske `T_AshClothMask_Pelvis` auf `AshMask_Legs` (gemalte Haut-Unterwäsche weg).
+- **Körper nicht in der Strahlverfolgung**: `CharacterMesh0` in beiden Spieler-BPs hat `Visible in Ray Tracing` aus (`kleidung_setup.py
+  koerper_rt`). Sonst nimmt Lumens Hardware-Strahlverfolgung per Maske ausgeblendete Haut als festen Körper und Kleidung direkt davor
+  (der Bund der Bruche) wird dunkel.
 
 **Neues Kleidungsstück in sechs Schritten**
 1. Modell als Skelett-Modell mit MetaHuman-Knochennamen (ROG-Teile vom UE5-Manny gehen direkt; Prüfung `kleidung_setup.py skelett`). Liegt es
@@ -2536,4 +2540,7 @@ Entwurf `docs/superpowers/specs/2026-10-25-kleidung-design.md`, Plan `docs/super
 - `SkeletalMesh.skeleton` und `sockets` sind per Python nicht schreibbar; Sockel kopieren über `new_object` + `set_socket_parent` + `add_socket`
   + `rename_socket` + `set_socket_local_transform`.
 - `export_geometry` des MetaHuman-Plugins immer mit `project_path`, sonst schreibt es nach `/Game/MetaHumans` und überschreibt.
+- Dunkle Kleidung dicht vor maskierter Haut = Lumen-Hardware-RT (Probe: `r.Lumen.HardwareRayTracing 0` oder `r.RayTracing.Geometry.SkeletalMeshes 0`
+  im Play, dann ist es hell). Nicht Material, Normalen, AO oder Tiefen-Vorlauf; `r.EarlyZPass` wirkt erst bei neuer Szene.
+- In Play lädt `EditorAssetLibrary.load_asset` nichts (gibt None zurück, ohne Fehler): für Proben `unreal.load_object(None, "Pfad.Name")` nehmen.
 

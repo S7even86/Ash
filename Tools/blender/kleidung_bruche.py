@@ -44,7 +44,8 @@ arm = next(m.object for m in hose.modifiers if m.type == "ARMATURE" and m.object
 bm = bmesh.new()
 bm.from_mesh(hose.data)
 bm.verts.ensure_lookup_table()
-# Bund bleibt: der graue Rand war nicht der Bund, sondern die auf die MetaHuman-Haut gemalte Unterwäsche (Becken-Maske in AC_AshKleidung).
+# Bund bleibt: der graue Rand war nicht der Bund, sondern die auf die MetaHuman-Haut gemalte Unterwäsche (Becken-Maske in AC_AshKleidung);
+# der dunkle Bund kam aus der AO-Textur des Epic-Stücks (kleidung_setup.py bruche_ao), die Normalen waren in Ordnung.
 zs = [v.co.z for v in bm.verts]
 z_min, z_max = min(zs), max(zs)
 hoehe = z_max - z_min
@@ -52,11 +53,21 @@ hoehe = z_max - z_min
 einheit = 100.0 if hoehe > 3.0 else 1.0
 LAENGE = LAENGE * einheit
 mitte_x = sum(v.co.x for v in bm.verts) / len(bm.verts)
+mitte_y = sum(v.co.y for v in bm.verts) / len(bm.verts)
 # Saum = offene Kanten im unteren Drittel; Bund = offene Kanten im oberen Drittel
 saum = [v for v in bm.verts if v.is_boundary and v.co.z < z_min + hoehe * 0.35]
 bund = {v.index for v in bm.verts if v.is_boundary and v.co.z > z_max - hoehe * 0.3}
 print("BRUCHE Höhe", round(hoehe, 3), "Saumpunkte", len(saum), "Bundpunkte", len(bund))
 
+# 0) Bund nach außen: in der Ruhelage liegt der Bund nur 2–6 mm vor der Haut; in der Play-Haltung schob sich die Haut darüber und der
+#    Bund verschwand hinter der (maskierten) Haut (25.10., „Was soll der graue Rand?“). Oberes Viertel radial nach außen, oben 1,2 cm, auslaufend.
+BUND_AUSSEN = 0.012 * einheit
+z0 = z_max - hoehe * 0.25
+for v in bm.verts:
+    if v.co.z > z0:
+        r = Vector((v.co.x - mitte_x, v.co.y - mitte_y, 0.0))
+        if r.length > 1e-6:
+            v.co += r.normalized() * (BUND_AUSSEN * min(1.0, 1.5 * (v.co.z - z0) / (hoehe * 0.25)))
 # 1) Verlängern + schiefer Saum: jedes Bein für sich (links/rechts über x), Rauschen entlang des Umfangs
 for v in saum:
     seite = 1.0 if v.co.x > mitte_x else -1.0
