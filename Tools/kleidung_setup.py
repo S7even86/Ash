@@ -491,6 +491,60 @@ elif PART == "unterkleidung_probe":
     st["h"] = unreal.register_slate_post_tick_callback(tick)
     print(TAG, "unterkleidung_probe aufgebaut")
 
+elif PART == "unsichtbar":
+    # Standard = nur Bruche (S7even 25.10.: „Es soll nur eine Hose da sein“): Hemd-Plätze (1/3/5/7) des Standardstücks bekommen ein
+    # unsichtbares Material; die Bruche (0/2/4/6) schaltet AC_AshKleidung bei angelegter Hose auf dasselbe Material.
+    ORDNER = "/Game/Ash/Characters/Player/Kleidung"
+    mel = unreal.MaterialEditingLibrary
+    if not eal.does_asset_exist(f"{ORDNER}/M_AshUnsichtbar"):
+        m = unreal.AssetToolsHelpers.get_asset_tools().create_asset("M_AshUnsichtbar", ORDNER, unreal.Material, unreal.MaterialFactoryNew())
+        m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_MASKED)
+        m.set_editor_property("two_sided", False)
+        k = mel.create_material_expression(m, unreal.MaterialExpressionConstant, -300, 0)
+        k.set_editor_property("r", 0.0)
+        mel.connect_material_property(k, "", unreal.MaterialProperty.MP_OPACITY_MASK)
+        mel.recompile_material(m)
+        eal.save_loaded_asset(m, only_if_is_dirty=False)
+    unsichtbar = unreal.load_asset(f"{ORDNER}/M_AshUnsichtbar")
+    outfit = unreal.load_asset(OUTFIT)
+    mats = outfit.get_editor_property("materials")
+    neu_ = [unreal.SkeletalMaterial(material_interface=(unsichtbar if "Shirt" in str(m.get_editor_property("material_slot_name")) else m.get_editor_property("material_interface")),
+                                    material_slot_name=m.get_editor_property("material_slot_name")) for m in mats]
+    outfit.modify()
+    outfit.set_editor_property("materials", neu_)
+    eal.save_loaded_asset(outfit, only_if_is_dirty=False)
+    print(TAG, "unsichtbar", [(str(m.get_editor_property("material_slot_name")), m.get_editor_property("material_interface").get_name()) for m in unreal.load_asset(OUTFIT).get_editor_property("materials")][:4])
+
+elif PART == "koerper_tausch":
+    # Vollständiger Körper (Kleidung/Probe/MH_Ash_M_Body, Sockel/Physik/LODs übertragen) ersetzt den ausgeschnittenen am alten Pfad.
+    # Rename speichert Verweisende direkt (Lehre 20.10.); danach zeigen die Spieler-BPs mit CharacterMesh0 auf den neuen Körper.
+    ALT_NEU = "/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh_Ausgeschnitten"
+    VOLL = "/Game/Ash/Characters/Player/Kleidung/Probe/MH_Ash_M_Body"
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    lib = unreal.SubobjectDataBlueprintFunctionLibrary
+    if eal.does_asset_exist(VOLL) and not eal.does_asset_exist(ALT_NEU):
+        alt = eal.load_asset(BODY)
+        voll = eal.load_asset(VOLL)
+        if alt.num_sockets() != voll.num_sockets():
+            raise RuntimeError(f"{TAG}: Sockelzahl alt {alt.num_sockets()} ≠ neu {voll.num_sockets()} – erst Sockel übertragen")
+        ok1 = eal.rename_asset(BODY, ALT_NEU)
+        ok2 = eal.rename_asset(VOLL, BODY)
+        print(TAG, "koerper_tausch rename", ok1, ok2)
+    neu_body = eal.load_asset(BODY)
+    for bp_pfad in (PLAYER, PLAYER + "_F"):
+        bp = eal.load_asset(bp_pfad)
+        if not bp:
+            continue
+        for h in sds.k2_gather_subobject_data_for_blueprint(bp):
+            o = lib.get_object(lib.get_data(h))
+            if o and isinstance(o, unreal.SkeletalMeshComponent) and o.get_name().replace("_GEN_VARIABLE", "") == "CharacterMesh0":
+                o.set_editor_property("skeletal_mesh_asset", neu_body)
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        eal.save_loaded_asset(bp, only_if_is_dirty=False)
+        print(TAG, "koerper_tausch", bp_pfad.rsplit("/", 1)[1], "CharacterMesh0 ->", neu_body.get_name())
+    ss = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
+    print(TAG, "koerper_tausch fertig: Verts LOD0", ss.get_num_verts(neu_body, 0), "Sockel", neu_body.num_sockets(), "alt liegt unter", ALT_NEU if eal.does_asset_exist(ALT_NEU) else "-")
+
 elif PART == "leeren":
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     n = 0

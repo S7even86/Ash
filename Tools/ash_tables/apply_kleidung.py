@@ -1,16 +1,15 @@
-# Kleidung (Plan docs/superpowers/plans/2026-10-25-kleidung.md, Aufgabe 0/3): Zuordnung Gegenstand -> sichtbares Modell am MetaHuman.
+# Kleidung (Plan docs/superpowers/plans/2026-10-25-kleidung.md, Aufgabe 3): Zuordnung Gegenstand -> sichtbares Modell am MetaHuman.
 # Quelle: Tools/ash_tables/ash_kleidung.csv (row, slot, mesh, mask, material, note)
-#   row      = Gegenstands-Zeile in DT_Items (z. B. Ash_Cloth_Leather_Body), wird Zeilenname in DT_AshKleidung
+#   row      = Gegenstands-Zeile in DT_Items (z. B. Ash_Cloth_Leather_Body)
 #   slot     = Body | Legs | Feet  (Bauteile AshCloth_Body/Legs/Feet; ESRPG-Slots Body/Pants/Feet)
 #   mesh     = Skelett-Modell (/Game/...), mask = Ausblend-Maske in der Körper-UV (Texture2D, leer = weiß), material = eigene
 #              Material-Instanz fürs Modell (leer = Material des Modells), note = nur für Menschen
-# Ziel: Struktur S_AshKleidung (Glieder Slot:Name, Mesh:SoftObject SkeletalMesh, Mask:SoftObject Texture2D, Material:SoftObject
-#   MaterialInterface – legt add_kleidung.mjs struktur an, hier entsteht nur die leere Struktur) und Tabelle DT_AshKleidung unter
-#   /Game/Ash/Characters/Player/Kleidung. Gefüllt per fill_data_table_from_csv_string, die Tabelle wird jedes Mal ganz neu geschrieben
-#   (Quelle der Wahrheit ist die CSV).
+# Ziel: die fünf gleichlangen Listen Zeilen/Plaetze/Modelle/Masken/Materialien in den Vorgaben von AC_AshKleidung (Entscheidung
+#   Aufgabe 3: Listen im Bauteil statt DataTable + eigener Struktur – Struktur-Glieder ließen sich nur per Oberflächen-Automatik anlegen),
+#   dazu Weiss = T_AshClothMask_White, Unsichtbar = M_AshUnsichtbar, Bruche = MI_AshUnderwear_Short.
 # Aufruf im laufenden Editor (kein Play): ue_remote.py "G:/Game/Tools/ash_tables/apply_kleidung.py [--dry] [--check]"
-#   --dry:   zeigt je Zeile, was eingespielt würde, legt nichts an.
-#   --check: prüft nur (Struktur hat alle Glieder, Modelle/Masken/Materialien vorhanden, Tabelle = CSV) -> ASH-KLEIDUNG PASSED/FAILED.
+#   --dry:   zeigt je Zeile, was eingespielt würde, ändert nichts.
+#   --check: prüft nur (Dateien vorhanden, Listen im Bauteil = CSV) -> ASH-KLEIDUNG PASSED/FAILED.
 import csv
 import os
 import sys
@@ -20,10 +19,9 @@ import unreal
 TAG = "ASH-KLEIDUNG"
 HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDER = "/Game/Ash/Characters/Player/Kleidung"
-STRUCT = f"{FOLDER}/S_AshKleidung"
-TABLE = f"{FOLDER}/DT_AshKleidung"
+AC = f"{FOLDER}/AC_AshKleidung"
+FEST = {"Weiss": f"{FOLDER}/T_AshClothMask_White", "Unsichtbar": f"{FOLDER}/M_AshUnsichtbar", "Bruche": f"{FOLDER}/MI_AshUnderwear_Short"}
 SLOTS = ("Body", "Legs", "Feet")
-COLUMNS = ("Slot", "Mesh", "Mask", "Material")
 eal = unreal.EditorAssetLibrary
 dry, check = "--dry" in sys.argv, "--check" in sys.argv
 
@@ -39,79 +37,62 @@ def rows():
     return out
 
 
-def ref(path):
-    """Soft-Verweis als Text für den CSV-Import; leer bleibt leer (= None)."""
-    return f"{path}.{path.rsplit('/', 1)[1]}" if path else ""
-
-
-def csv_text(rs):
-    lines = ["---," + ",".join(COLUMNS)]
-    for r in rs:
-        lines.append(",".join([r["row"], r["slot"], ref(r["mesh"]), ref(r["mask"]), ref(r["material"])]))
-    return "\n".join(lines) + "\n"
-
-
-def missing_assets(rs):
-    return [(r["row"], k, r[k]) for r in rs for k in ("mesh", "mask", "material") if r[k] and not eal.does_asset_exist(r[k])]
-
-
-def table_matches(dt, rs):
-    names = sorted(str(n) for n in unreal.DataTableFunctionLibrary.get_data_table_row_names(dt))
-    if names != sorted(r["row"] for r in rs):
-        return False, f"Zeilen {names} ≠ CSV"
-    live = unreal.DataTableFunctionLibrary.get_data_table_as_csv_string(dt) if hasattr(unreal.DataTableFunctionLibrary, "get_data_table_as_csv_string") else ""
-    for r in rs:
-        for k in ("mesh", "mask", "material"):
-            if r[k] and live and r[k].rsplit("/", 1)[1] not in live:
-                return False, f"{r['row']}: {k} {r[k]} nicht in der Tabelle"
-    return True, "gleich"
-
-
 rs = rows()
-fehlt = missing_assets(rs)
+fehlt = [(r["row"], k, r[k]) for r in rs for k in ("mesh", "mask", "material") if r[k] and not eal.does_asset_exist(r[k])]
+fehlt += [(n, "fest", p) for n, p in FEST.items() if not eal.does_asset_exist(p)]
 if dry:
     for r in rs:
         print(f"{TAG} {r['row']}: {r['slot']} -> {r['mesh']} | Maske {r['mask'] or '-'} | Material {r['material'] or '-'}")
     print(f"{TAG} dry: {len(rs)} Zeilen, fehlende Dateien: {fehlt or 'keine'}")
     sys.exit(0)
 
-struct = eal.load_asset(STRUCT) if eal.does_asset_exist(STRUCT) else None
-dt = eal.load_asset(TABLE) if eal.does_asset_exist(TABLE) else None
+bp = eal.load_asset(AC) if eal.does_asset_exist(AC) else None
+if bp is None:
+    print(f"{TAG} {'FAILED: ' if check else ''}AC_AshKleidung fehlt – erst setup_combat_components.py AC_AshKleidung und add_kleidung.mjs vars")
+    sys.exit(0 if check else 1)
+cdo = unreal.get_default_object(bp.generated_class())
+soll = {
+    "Zeilen": [r["row"] for r in rs],
+    "Plaetze": [r["slot"] for r in rs],
+    "Modelle": [r["mesh"] for r in rs],
+    "Masken": [r["mask"] for r in rs],
+    "Materialien": [r["material"] for r in rs],
+}
+
+
+def ist(name):
+    v = cdo.get_editor_property(name)
+    return [(x.get_path_name().split(".")[0] if hasattr(x, "get_path_name") else str(x)) if x else "" for x in v]
+
 
 if check:
     probleme = [f"fehlt: {m}" for m in fehlt]
-    if struct is None:
-        probleme.append("S_AshKleidung fehlt")
-    if dt is None:
-        probleme.append("DT_AshKleidung fehlt")
-    else:
-        cols = [str(c) for c in unreal.DataTableFunctionLibrary.get_data_table_column_export_names(dt)]
-        if not set(COLUMNS) <= set(cols):
-            probleme.append(f"Spalten {cols} ohne {COLUMNS}")
-        ok, grund = table_matches(dt, rs)
-        if not ok:
-            probleme.append(grund)
+    for k, v in soll.items():
+        try:
+            if ist(k) != v:
+                probleme.append(f"{k}: {ist(k)} ≠ CSV")
+        except Exception as e:
+            probleme.append(f"{k}: {str(e)[:60]}")
+    for n, p in FEST.items():
+        try:
+            w = cdo.get_editor_property(n)
+            if not w or w.get_path_name().split(".")[0] != p:
+                probleme.append(f"{n} nicht gesetzt")
+        except Exception as e:
+            probleme.append(f"{n}: {str(e)[:60]}")
     print(f"{TAG} {'FAILED: ' + '; '.join(probleme) if probleme else 'PASSED'}")
     sys.exit(0)
 
 if fehlt:
-    raise RuntimeError(f"{TAG}: Dateien fehlen (erst Umzug/Aufgabe 1): {fehlt}")
-tools = unreal.AssetToolsHelpers.get_asset_tools()
-if struct is None:
-    struct = tools.create_asset("S_AshKleidung", FOLDER, unreal.UserDefinedStruct, unreal.StructureFactory())
-    eal.save_loaded_asset(struct, only_if_is_dirty=False)
-    print(f"{TAG} S_AshKleidung leer angelegt – jetzt `node Tools/add_kleidung.mjs struktur`, dann dieses Skript noch einmal")
-    sys.exit(0)
-if dt is None:
-    fac = unreal.DataTableFactory()
-    fac.set_editor_property("struct", struct)
-    dt = tools.create_asset("DT_AshKleidung", FOLDER, unreal.DataTable, fac)
-cols = [str(c) for c in unreal.DataTableFunctionLibrary.get_data_table_column_export_names(dt)]
-if not set(COLUMNS) <= set(cols):
-    raise RuntimeError(f"{TAG}: S_AshKleidung hat noch nicht alle Glieder ({cols}); erst add_kleidung.mjs struktur")
-dt.modify()
-if not unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(dt, csv_text(rs)):
-    raise RuntimeError(f"{TAG}: DT_AshKleidung nicht gefüllt")
-eal.save_loaded_asset(dt, only_if_is_dirty=False)
-ok, grund = table_matches(dt, rs)
-print(f"{TAG} DT_AshKleidung: {len(unreal.DataTableFunctionLibrary.get_data_table_row_names(dt))} Zeilen, Abgleich {grund}")
+    raise RuntimeError(f"{TAG}: Dateien fehlen: {fehlt}")
+bp.modify()
+cdo.set_editor_property("Zeilen", [unreal.Name(x) for x in soll["Zeilen"]])
+cdo.set_editor_property("Plaetze", [unreal.Name(x) for x in soll["Plaetze"]])
+cdo.set_editor_property("Modelle", [eal.load_asset(x) for x in soll["Modelle"]])
+cdo.set_editor_property("Masken", [eal.load_asset(x) if x else None for x in soll["Masken"]])
+cdo.set_editor_property("Materialien", [eal.load_asset(x) if x else None for x in soll["Materialien"]])
+for n, p in FEST.items():
+    cdo.set_editor_property(n, eal.load_asset(p))
+unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+eal.save_loaded_asset(bp, only_if_is_dirty=False)
+print(f"{TAG} AC_AshKleidung: {len(rs)} Zeilen eingespielt; Abgleich", "gleich" if all(ist(k) == v for k, v in soll.items()) else "ABWEICHUNG")
