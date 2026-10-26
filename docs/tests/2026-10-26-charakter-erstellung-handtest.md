@@ -6,7 +6,7 @@ Urteile: passt / falsch / später. Interaktive Seite: https://claude.ai/artifact
 
 | Nr | Ort | So geht's | Erwartet |
 |---|---|---|---|
-| 1 | Hauptmenü → Neues Spiel | Fenster „Deine Figur“ öffnet | Siegelbild weg, die Figur steht beleuchtet vor dunklem Grund, rechts acht Zeilen Kopf · Haut · Haar · Haarfarbe · Bart · Bartfarbe · Brauen · Augen, darunter Drehen ‹ ›, Gesicht, Zufall; Kachel „Frau“ grau |
+| 1 | Hauptmenü → Neues Spiel | Fenster „Deine Figur“ öffnet | Siegelbild weg, schmaler Kasten links, die Figur steht beleuchtet rechts vor dunklem Grund; im Kasten neun Zeilen Geschlecht (Mann, fest) · Kopf · Haut · Haar · Haarfarbe · Bart · Bartfarbe · Brauen · Augen, darunter Drehen ‹ ›, Gesicht, Zufall, Zurück, Ins Tal |
 | 2 | Fenster | Zeile Haar mit ‹ › durchschalten | Jede der 8 Frisuren sitzt auf dem Kopf (keine schwebenden oder verschobenen Haare), Kamera fährt ans Gesicht, Wert-Text wechselt |
 | 3 | Fenster | Zeile Bart und Brauen durchschalten | Bärte und Brauen sitzen; „Rasiert“ = kein Bart |
 | 4 | Fenster | Haarfarbe und Bartfarbe durchschalten | Farben ändern sich sichtbar an Haar und Bart (Schwarz bis Grau, Rot deutlich) |

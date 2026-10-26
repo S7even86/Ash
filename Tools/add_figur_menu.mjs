@@ -149,8 +149,20 @@ const SIZE = (w, h) => ({ ...(w !== null ? { widthOverride: w, bOverride_WidthOv
 if (step("widgets")) {
   // Kasten breiter (883 -> 1240), rechts neben den Kacheln die Zeilen-Spalte, darunter die Knöpfe
   await build(B, [
-    ["SizeBox", "Box", "Frame", SIZE(1240, null)],
-    ["VerticalBox", "FigurCol", "Tiles", NOHIT, PAD(28, 0, 0, 0, MID_V)],
+    // Aussehen 26.10. (S7even „bauen wir erstmal das Aussehen“): schmaler Kasten links, Figur frei rechts; die großen Kacheln sind zu,
+    // das Geschlecht ist die erste Zeile. FigurInit schiebt den Kasten nach links (ShowSub zentriert ihn).
+    ["SizeBox", "Box", "Frame", SIZE(520, null)],
+    ["Button", "Tile0", "Tiles", { visibility: "Collapsed" }],
+    ["Button", "Tile1", "Tiles", { visibility: "Collapsed" }],
+    ["VerticalBox", "FigurCol", "Tiles", NOHIT, PAD(0, 0, 0, 0, { ...MID_V, ...GROW })],
+    ["HorizontalBox", "FRow8", "FigurCol", NOHIT, PAD(0, 4, 0, 10)],
+    ["Button", "FPrev8", "FRow8", null, MID_V, true],
+    ["TextBlock", "FPrevText8", "FPrev8", { text: "‹", ...DECO }, PAD(10, 2, 10, 2), true],
+    ["TextBlock", "FLabel8", "FRow8", { text: "GESCHLECHT", ...DECO }, PAD(10, 0, 10, 0, MID_V), true],
+    ["SizeBox", "FLabelBox8", "FRow8", { ...SIZE(150, null), ...DECO }, MID_V],
+    ["TextBlock", "FVal8", "FRow8", { text: "MANN", ...DECO }, PAD(10, 0, 10, 0, { ...MID_V, ...GROW }), true],
+    ["Button", "FNext8", "FRow8", null, MID_V, true],
+    ["TextBlock", "FNextText8", "FNext8", { text: "›", ...DECO }, PAD(10, 2, 10, 2), true],
     ...ZEILEN.map((z, i) => [
       ["HorizontalBox", `FRow${i}`, "FigurCol", NOHIT, PAD(0, 4, 0, 4)],
       ["Button", `FPrev${i}`, `FRow${i}`, null, MID_V, true],
@@ -164,6 +176,12 @@ if (step("widgets")) {
     ...[["FDreheL", "‹ DREHEN"], ["FDreheR", "DREHEN ›"], ["FGesicht", "GESICHT"], ["FZufall", "ZUFALL"]].map(([n, t]) => [
       ["Button", n, "FigurBtns", null, PAD(0, 0, 10, 0), true],
       ["TextBlock", `${n}Text`, n, { text: t, ...DECO }, PAD(14, 6, 14, 6), true]]).flat()]);
+  // Reihenfolge (26.10.): Geschlecht als erste Zeile; der Spielername rückt unter den Titel, im schmalen Kasten überlappte er ihn
+  const ws = await tree(B);
+  const W = n => ws.find(w => w.widgetName === n).widget;
+  await call("MoveWidget", { widgetBlueprint: { refPath: B }, widget: W("FRow8"), newParent: W("FigurCol"), childIndex: 0 }, UMG);
+  await call("MoveWidget", { widgetBlueprint: { refPath: B }, widget: W("PlayerText"), newParent: W("Root"), childIndex: 1 }, UMG);
+  await build(B, [["HorizontalBox", "Head", "Root", NOHIT, PAD(0, 0, 0, 2)], ["TextBlock", "PlayerText", "Root", null, PAD(0, 0, 0, 16)]]);
 }
 
 if (step("ac")) {
@@ -221,13 +239,13 @@ if (step("funktionen")) {
   ${SETV("FigurGesichtAn", "An")}
   (bind cam (Actor|GetActorOfClass :ActorClass "/Script/Engine.CameraActor"))
   (if ${OK("cam")}
-    (Transformation|SetActorLocation :self cam :NewLocation (select An (Math|Vector|MakeVector :X -95.0 :Y 0.0 :Z 158.0) (Math|Vector|MakeVector :X -420.0 :Y 0.0 :Z 100.0)) :bSweep false :bTeleport true)
+    (Transformation|SetActorLocation :self cam :NewLocation (select An (Math|Vector|MakeVector :X -95.0 :Y -30.0 :Z 158.0) (Math|Vector|MakeVector :X -420.0 :Y -110.0 :Z 100.0)) :bSweep false :bTeleport true)
     (Class|CameraComponent|SetFieldOfView :self (Class|CameraActor|GetCameraComponent :self cam) :FieldOfView (select An 30.0 50.0))
     (Widget|SetText(Text) :self ${E("FGesichtText")} :InText ${TXT(`(select An "GANZ" "GESICHT")`)})))`);
   await writeFn(B, "FigurWechsel", [["Zeile", "int"], ["Richtung", "int"]], `(fn FigurWechsel (Zeile Richtung)
   ; Zeile ‹ › : nächsten/vorigen Eintrag der Liste wählen (mit Umlauf), anwenden, anzeigen; Gesichts-Zeilen zoomen aufs Gesicht
   (bind ac (CallFunction|FigurAC))
-  (if ${OK("ac")}
+  (if (and ${OK("ac")} (< Zeile 8))
     (bind liste (Class|ACAshFigur|ListeVon :self ac :Zeile Zeile))
     (bind n (Utilities|Array|Length liste))
     (if (> n 0)
@@ -263,6 +281,15 @@ if (step("funktionen")) {
   ${["FDreheL", "FDreheR", "FGesicht", "FZufall"].map(n => `${STYLE_TEXT(E(`${n}Text`), "Titel", "17.0", "sText")}
   (Class|BFLAshUI|RestyleButton :Button ${E(n)})`).join("\n  ")}
   (Widget|SetIsEnabled :self ${E("Tile1")} :bInIsEnabled false)
+  ${CLEARBTN(E("FPrev8"))}
+  ${CLEARBTN(E("FNext8"))}
+  ${STYLE_TEXT(E("FPrevText8"), "Titel", "23.0", "sTextDim")}
+  ${STYLE_TEXT(E("FNextText8"), "Titel", "23.0", "sTextDim")}
+  ${STYLE_TEXT(E("FLabel8"), "Fliess", "17.0", "sText")}
+  ${STYLE_TEXT(E("FVal8"), "FliessFett", "19.0", "sGold")}
+  (Widget|SetText(Text) :self ${E("FVal8")} :InText ${TXT('"MANN"')})
+  ; Kasten nach links, die Figur steht rechts davon frei (ShowSub zentriert den Kasten; Feintuning je Auflösung später)
+  (Widget|Transform|SetRenderTranslation :self ${E("Frame")} :Translation (Math|Vector2D|MakeVector2D -560.0 0.0))
   (bind band (Class|WBPAshMainMenu|GetBand :self ${MENU}))
   (Widget|SetVisibility :self (Class|WBPAshMenuBand|GetBg :self band) :InVisibility ${VISLIT("Collapsed")})
   (Widget|SetVisibility :self (Class|WBPAshMenuBand|GetVignette :self band) :InVisibility ${VISLIT("Collapsed")})
@@ -270,10 +297,11 @@ if (step("funktionen")) {
   (if ${OK("cam")}
     (Game|Player|SetViewTargetwithBlend :self (Widget|GetOwningPlayer) :NewViewTarget cam :BlendTime 0.4 :BlendFunc "VTBlend_Cubic" :BlendExp 2.0 :bLockOutgoing false))
   (Utilities|Array|Clear ${HV("FigurWahl")})
-  (for _ (range 8)
-    (Utilities|Array|Add ${HV("FigurWahl")} ""))
   (bind ac (CallFunction|FigurAC))
   (if ${OK("ac")}
+    ; Standard = erster Eintrag jeder Liste (Index 0), damit die Zeilen von Anfang an Namen zeigen
+    ${ZEILEN.map((z, i) => `(bind s${i} (Class|ACAshFigur|ListeVon :self ac :Zeile ${i}))
+    (Utilities|Array|Add ${HV("FigurWahl")} (Utilities|Array|Get(acopy) s${i} 0))`).join("\n    ")}
     (bind (w name gefunden) (Class|ACAshFigur|LadeFigurDatei :self ac))
     (if (and gefunden (>= (Utilities|Array|Length w) 8))
       ${SETV("FigurWahl", "w")}))
@@ -308,7 +336,7 @@ if (step("funktionen")) {
       (else
         (Class|WBPAshMainMenu|StartGame :self ${MENU})))))`);
   // Knöpfe der Zeilen: je ein Mini-Funktion (bindEv kann nur parameterlose Aufrufe)
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 9; i++) {
     await writeFn(B, `FPrevClick${i}`, [], `(fn FPrevClick${i} ()
   (CallFunction|FigurWechsel :Zeile ${i} :Richtung -1))`);
     await writeFn(B, `FNextClick${i}`, [], `(fn FNextClick${i} ()
@@ -322,7 +350,7 @@ if (step("funktionen")) {
   (CallFunction|FigurGesicht :An (not ${HV("FigurGesichtAn")})))`);
   await compile(B);
   const binds = [["FDreheL", "FDreheLClick"], ["FDreheR", "FDreheRClick"], ["FGesicht", "FGesichtClick"], ["FZufall", "FigurZufall"]];
-  for (let i = 0; i < 8; i++) binds.push([`FPrev${i}`, `FPrevClick${i}`], [`FNext${i}`, `FNextClick${i}`]);
+  for (let i = 0; i < 9; i++) binds.push([`FPrev${i}`, `FPrevClick${i}`], [`FNext${i}`, `FNextClick${i}`]);
   for (const [w, f] of binds) await bindEv(B, w, f);
   await compile(B);
   console.log(`${TAG} funktionen fertig`);
