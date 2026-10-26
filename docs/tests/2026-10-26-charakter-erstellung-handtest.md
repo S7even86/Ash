@@ -23,14 +23,18 @@ Urteile: passt / falsch / später. Interaktive Seite: https://claude.ai/artifact
 | 15 | Welt laden | Spielstand laden | Figur aus der Figur-Datei (nicht aus dem Spielstand) |
 | 16 | Fenster | Hautton „Dunkel“ und „Braun“ | Farbton prüfen: zu rötlich? Werte in `Tools/ash_tables/ash_figur_farben.csv` (p1 Rot, p2 Helligkeit) nachstellen, dann `apply_figur.py` |
 | 17 | Fenster | Zeile Narbe: Braue, Wange, Lippe | Je eine feine rötliche Linie an der Stelle; „Keine“ = glatt |
-| 18 | Fenster | Zeile Tätowierung: Stirnband, Wangenstriche, Halsrune | Dunkle Zeichen an Stirn, unter dem Auge, am Hals; mit Bart und Haar kombinierbar |
+| 18 | Fenster | Zeile Tätowierung (neu 27.10.): Stirnknoten, Krallen, Halsknoten, Rabenschwinge, Runenkreis, Spirale, Kinnrunen | Wie echte Tinte (leicht ungleichmäßig), sitzt an Stirn, Wange, rund um den Hals, am linken Auge, rechter Schläfe, linker Wange, Kinn; mit Bart und Haar kombinierbar |
 | 19 | Fenster | Zeile Sommersprossen: Leicht, Stark | Punkte auf Wangen und Nase, Stark deutlich dichter, nicht fleckig |
 | 20 | Fenster | Zeile Alter: Mittel, Reif, Alt | Haar graut erst bei Reif an, Alt weiß; Haut bei Alt blasser und matter, nicht leichenhaft |
 | 21 | Fenster | Zeile Schmutz: Leicht, Stark | Dunkle Flecken an Stirn, Wangen, Hals und am Körper (Brust, Arme), Stark deutlich |
 | 22 | Fenster → Ins Tal, Koop | Auflagen gewählt, Spiel starten; Gast tritt bei | Narben, Tätowierung, Sommersprossen, Alter und Schmutz im Tal wie im Fenster, auch beim Gast (braucht das Server-Ereignis ServerSetzeFigur) |
-| 23 | Fenster „Deine Figur“ | Mit gedrückter linker Maustaste rechts im Bild (neben der Figur, nicht über dem Kasten) nach links und rechts ziehen | Figur dreht sich mit der Maus (ein halber Bildschirm ≈ eine ganze Drehung), Knöpfe ‹ DREHEN › gehen weiter; Ziehen über dem Kasten links dreht nicht |
+| 23 | Fenster „Deine Figur“ (27.10. repariert) | Mit gedrückter linker Maustaste rechts im Bild (neben der Figur, nicht über dem Kasten) nach links und rechts ziehen | Figur dreht sich mit der Maus (ein halber Bildschirm ≈ eine ganze Drehung), Knöpfe ‹ DREHEN › gehen weiter; Ziehen über dem Kasten links dreht nicht |
 | 24 | Fenster „Deine Figur“, Zeile NAME | Namen eintippen (z. B. Ragnar), Ins Tal; danach Pausemenü öffnen | Feld zeigt beim nächsten Öffnen den Namen; Gruppe im Pausemenü zeigt „Ragnar · Host“ statt des Steam-Namens; leeres Feld = Steam-Name (steht als Hinweis im Feld) |
 | 25 | Fenster „Deine Figur“, Kulisse | Fenster öffnen, Figur drehen, Gesicht/Ganz | Waldlichtung in der Dämmerung: Waldweg, Laub, Farne, Eichen, Stamm, Felsen, Lagerfeuer vorn rechts mit warmem Schein, blauer Nebel; Figur nicht überstrahlt, Gesicht und Körper gleicher Hautton |
+| 26 | Fenster, Zeile Tätowierung | Armbänder, Runenärmel, Krieger durchschalten, ganze Figur | Zopfbänder um beide Oberarme und Handgelenke; Runenreihe den Unterarm entlang; Krieger = Stirnknoten + Armbänder; „Keine“ = Arme frei |
+| 27 | Fenster | Tätowierung, Alter, Schmutz umschalten | Kamera bleibt, wo sie ist (kein Sprung aufs Gesicht); Haar/Bart/Augen zoomen weiter aufs Gesicht |
+| 28 | Fenster | Schmutz Stark, ganze Figur und Gesicht | Hals genauso fleckig wie Gesicht und Brust, keine saubere Kante am Hals |
+| 29 | Fenster und Editor | Fenster öffnen; im Editor L_AshMainMenu ansehen | Figur nicht überstrahlt (Belichtung 27.10. dunkler); im Editor steht kein Platzhalter „Jess“ mehr |
 
 Bekannt und offen: Frau kommt als eigener Abend; Narben/Tätowierungen/Sommersprossen/Alter/Schmutz = Teil 2;
 Köpfe K2–K4 erst nach der Gesichtswahl im Creator.

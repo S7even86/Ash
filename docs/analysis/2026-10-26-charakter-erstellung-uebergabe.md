@@ -13,7 +13,14 @@ Entwürfe: [Teil 1/2](../superpowers/specs/2026-10-25-charakter-erstellung-desig
   sein Urteil (passt / noch ändern) steht aus. Nichts weiter gebaut.
 - Letzte Commits: d94b18a47 (Aufgabe 0, Koop), 9d66e5d46 (Frau gebacken), 80b007605 (Kulisse, Gesichts-Schalter), 2f1fa3b42 (Namensfeld). Nicht gepusht.
 
+- **27.10. Verfeinerung (Chat „Charakter-Creator verfeinerung“, Nachtmodus am Ende):** Hals bekommt Schmutz, Jess im Editor weg,
+  Alter verstärkt und dann geparkt (S7even: noch nicht gut), zehn Tätowierungen neu inkl. Arme (Körpermaske in Spalte `material`),
+  Belichtung 0,9, Kamera bleibt bei Tätowierung/Alter/Schmutz, Maus-Drehen über Eingabemodus Spiel und Oberfläche.
+  Commits f06bf6027, 5481717ef, cc742dd43 und der Nacht-Commit. Teile-Prüfung testet jetzt „Krieger“ mit Arm-Tattoo (grün).
+  Körpermaterial `M_AshSkinBaked` (Alter + Arm-Tattoo-Schicht) weiter nicht committet, weil Kleidungs-Änderungen darin stecken.
+
 ## Was der nächste Chat zuerst tut
+0. Handtest-Seite (jetzt 29 Punkte) lesen; Punkt 23 Maus-Drehen ist nur von Hand prüfbar, Punkte 18 und 26–29 neu.
 1. S7evens Handtest-Urteile lesen: https://claude.ai/artifact/GYqohVKzbxcYXo9CeEZAno (25 Punkte, Sammlung `handtest`), Punkte 23–25 sind neu.
 2. Frage zur Frau klären (passt sie so?), dann den Frau-Entwurf abarbeiten: Grooms für F_K1 (`figur_grooms_build.py`, höchstens ~15 Builds je
    Editor-Sitzung), Wimpern-Zeilen Kopf_F1, `BP_AshPlayerCharacter_F` mit ihren Meshes, Geschlechts-Pfeile im Fenster, Kleidung an den Kleidung-Chat.

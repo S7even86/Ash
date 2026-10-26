@@ -33,7 +33,7 @@ figcaption { font-size: 13px; color: var(--mute); }
 <main>
   <h1>Figur Handtest</h1>
   <div class="vorwort">
-    <p>25 Punkte zur Charakter-Erstellung vor Spielbeginn (Fenster „Deine Figur“ im Hauptmenü, Ins Tal, Koop, Teil 2 Auflagen). Die Play-Prüfungen vom 26.10. waren grün; hier urteilt ein Mensch über Aussehen, Sitz der Haare, Farben und Bedienung.</p>
+    <p>29 Punkte zur Charakter-Erstellung vor Spielbeginn (Fenster „Deine Figur“ im Hauptmenü, Ins Tal, Koop, Auflagen). Die Play-Prüfungen waren grün; hier urteilt ein Mensch über Aussehen, Sitz der Haare, Farben und Bedienung. Neu am 27.10.: Punkte 18, 23 und 26–29.</p>
     <p>Je Punkt ein Urteil, Notiz nur wenn etwas auffällt.</p>
   </div>
   <div class="bilder"></div>
@@ -244,8 +244,8 @@ figcaption { font-size: 13px; color: var(--mute); }
 </section>
 <section class="punkt" data-key="p18" id="p18">
   <header><span class="schild">18</span><h2>Fenster</h2></header>
-  <p><b>So geht's:</b> Zeile Tätowierung: Stirnband, Wangenstriche, Halsrune</p>
-  <p><b>Erwartet:</b> Dunkle Zeichen an Stirn, unter dem Auge, am Hals; mit Bart und Haar kombinierbar</p>
+  <p><b>So geht's:</b> Zeile Tätowierung (neu 27.10.): Stirnknoten, Krallen, Halsknoten, Rabenschwinge, Runenkreis, Spirale, Kinnrunen</p>
+  <p><b>Erwartet:</b> Wie echte Tinte (leicht ungleichmäßig), sitzt an Stirn, Wange, rund um den Hals, am linken Auge, rechter Schläfe, linker Wange, Kinn; mit Bart und Haar kombinierbar</p>
   <div class="urteil" role="group" aria-label="Urteil 18">
     <button type="button" data-wert="passt">passt</button>
     <button type="button" data-wert="falsch">falsch</button>
@@ -303,7 +303,7 @@ figcaption { font-size: 13px; color: var(--mute); }
   </div>
 </section>
 <section class="punkt" data-key="p23" id="p23">
-  <header><span class="schild">23</span><h2>Fenster „Deine Figur“: Drehen mit der Maus</h2></header>
+  <header><span class="schild">23</span><h2>Fenster „Deine Figur“ (27.10. repariert)</h2></header>
   <p><b>So geht's:</b> Mit gedrückter linker Maustaste rechts im Bild (neben der Figur, nicht über dem Kasten) nach links und rechts ziehen</p>
   <p><b>Erwartet:</b> Figur dreht sich mit der Maus (ein halber Bildschirm ≈ eine ganze Drehung), Knöpfe ‹ DREHEN › gehen weiter; Ziehen über dem Kasten links dreht nicht</p>
   <div class="urteil" role="group" aria-label="Urteil 23">
@@ -315,7 +315,7 @@ figcaption { font-size: 13px; color: var(--mute); }
   </div>
 </section>
 <section class="punkt" data-key="p24" id="p24">
-  <header><span class="schild">24</span><h2>Fenster „Deine Figur“: Name</h2></header>
+  <header><span class="schild">24</span><h2>Fenster „Deine Figur“, Zeile NAME</h2></header>
   <p><b>So geht's:</b> Namen eintippen (z. B. Ragnar), Ins Tal; danach Pausemenü öffnen</p>
   <p><b>Erwartet:</b> Feld zeigt beim nächsten Öffnen den Namen; Gruppe im Pausemenü zeigt „Ragnar · Host“ statt des Steam-Namens; leeres Feld = Steam-Name (steht als Hinweis im Feld)</p>
   <div class="urteil" role="group" aria-label="Urteil 24">
@@ -327,7 +327,7 @@ figcaption { font-size: 13px; color: var(--mute); }
   </div>
 </section>
 <section class="punkt" data-key="p25" id="p25">
-  <header><span class="schild">25</span><h2>Fenster „Deine Figur“: Kulisse</h2></header>
+  <header><span class="schild">25</span><h2>Fenster „Deine Figur“, Kulisse</h2></header>
   <p><b>So geht's:</b> Fenster öffnen, Figur drehen, Gesicht/Ganz</p>
   <p><b>Erwartet:</b> Waldlichtung in der Dämmerung: Waldweg, Laub, Farne, Eichen, Stamm, Felsen, Lagerfeuer vorn rechts mit warmem Schein, blauer Nebel; Figur nicht überstrahlt, Gesicht und Körper gleicher Hautton</p>
   <div class="urteil" role="group" aria-label="Urteil 25">
@@ -335,6 +335,54 @@ figcaption { font-size: 13px; color: var(--mute); }
     <button type="button" data-wert="falsch">falsch</button>
     <button type="button" data-wert="spaeter">später</button>
     <input type="text" id="notiz-p25" placeholder="Notiz" aria-label="Notiz 25">
+    <span class="stand" aria-live="polite"></span>
+  </div>
+</section>
+<section class="punkt" data-key="p26" id="p26">
+  <header><span class="schild">26</span><h2>Fenster, Zeile Tätowierung</h2></header>
+  <p><b>So geht's:</b> Armbänder, Runenärmel, Krieger durchschalten, ganze Figur</p>
+  <p><b>Erwartet:</b> Zopfbänder um beide Oberarme und Handgelenke; Runenreihe den Unterarm entlang; Krieger = Stirnknoten + Armbänder; „Keine“ = Arme frei</p>
+  <div class="urteil" role="group" aria-label="Urteil 26">
+    <button type="button" data-wert="passt">passt</button>
+    <button type="button" data-wert="falsch">falsch</button>
+    <button type="button" data-wert="spaeter">später</button>
+    <input type="text" id="notiz-p26" placeholder="Notiz" aria-label="Notiz 26">
+    <span class="stand" aria-live="polite"></span>
+  </div>
+</section>
+<section class="punkt" data-key="p27" id="p27">
+  <header><span class="schild">27</span><h2>Fenster</h2></header>
+  <p><b>So geht's:</b> Tätowierung, Alter, Schmutz umschalten</p>
+  <p><b>Erwartet:</b> Kamera bleibt, wo sie ist (kein Sprung aufs Gesicht); Haar/Bart/Augen zoomen weiter aufs Gesicht</p>
+  <div class="urteil" role="group" aria-label="Urteil 27">
+    <button type="button" data-wert="passt">passt</button>
+    <button type="button" data-wert="falsch">falsch</button>
+    <button type="button" data-wert="spaeter">später</button>
+    <input type="text" id="notiz-p27" placeholder="Notiz" aria-label="Notiz 27">
+    <span class="stand" aria-live="polite"></span>
+  </div>
+</section>
+<section class="punkt" data-key="p28" id="p28">
+  <header><span class="schild">28</span><h2>Fenster</h2></header>
+  <p><b>So geht's:</b> Schmutz Stark, ganze Figur und Gesicht</p>
+  <p><b>Erwartet:</b> Hals genauso fleckig wie Gesicht und Brust, keine saubere Kante am Hals</p>
+  <div class="urteil" role="group" aria-label="Urteil 28">
+    <button type="button" data-wert="passt">passt</button>
+    <button type="button" data-wert="falsch">falsch</button>
+    <button type="button" data-wert="spaeter">später</button>
+    <input type="text" id="notiz-p28" placeholder="Notiz" aria-label="Notiz 28">
+    <span class="stand" aria-live="polite"></span>
+  </div>
+</section>
+<section class="punkt" data-key="p29" id="p29">
+  <header><span class="schild">29</span><h2>Fenster und Editor</h2></header>
+  <p><b>So geht's:</b> Fenster öffnen; im Editor L_AshMainMenu ansehen</p>
+  <p><b>Erwartet:</b> Figur nicht überstrahlt (Belichtung 27.10. dunkler); im Editor steht kein Platzhalter „Jess“ mehr</p>
+  <div class="urteil" role="group" aria-label="Urteil 29">
+    <button type="button" data-wert="passt">passt</button>
+    <button type="button" data-wert="falsch">falsch</button>
+    <button type="button" data-wert="spaeter">später</button>
+    <input type="text" id="notiz-p29" placeholder="Notiz" aria-label="Notiz 29">
     <span class="stand" aria-live="polite"></span>
   </div>
 </section>

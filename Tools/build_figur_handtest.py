@@ -77,8 +77,8 @@ figcaption {{ font-size: 13px; color: var(--mute); }}
 <main>
   <h1>Figur Handtest</h1>
   <div class="vorwort">
-    <p>18 Punkte auf L_AshTests an der Test-Kiste „Kleidung“. Die Play-Prüfungen vom 25.10. (anlegen, fremd, alle acht Stücke) waren grün; hier geht es um Aussehen, Bewegung, Kampf, Ich-Sicht, Koop.</p>
-    <p>Je Punkt ein Urteil, Notiz nur wenn etwas auffällt. Die Tunika-Wahl bleibt auf der Seite „Kleidung Passform“.</p>
+    <p>{len(punkte)} Punkte zur Charakter-Erstellung vor Spielbeginn (Fenster „Deine Figur“ im Hauptmenü, Ins Tal, Koop, Auflagen). Die Play-Prüfungen waren grün; hier urteilt ein Mensch über Aussehen, Sitz der Haare, Farben und Bedienung. Neu am 27.10.: Punkte 18, 23 und 26–29.</p>
+    <p>Je Punkt ein Urteil, Notiz nur wenn etwas auffällt.</p>
   </div>
   <div class="bilder">{bilder}</div>
   {karten}

@@ -119,7 +119,7 @@ elif PART == "teile":
     # Aufgabe 3: SetzeFigurLokal mit Testwahl -> Kopf, Grooms (angepasste Kopie je Kopf), Bindung, Farben; Haar_Keins -> Groom leer
     TESTWAHL = dict(Kopf="Kopf_K1", Hautton="Haut_Dunkel", Haar="Haar_BuzzCut", Haarfarbe="Haarfarbe_Rot", Bart="Bart_Kurz",
                     Bartfarbe="Haarfarbe_Schwarz", Brauen="Brauen_Dense", Augenfarbe="Augen_Blau",
-                    Narbe="Narbe_Braue", Taetowierung="Taetowierung_Stirn", Sommersprossen="Sommersprossen_Stark", Alter="Alter_Jung", Schmutz="Schmutz_Stark")
+                    Narbe="Narbe_Braue", Taetowierung="Taetowierung_Krieger", Sommersprossen="Sommersprossen_Stark", Alter="Alter_Jung", Schmutz="Schmutz_Stark")
     ROT_P1 = float(zeile("Haarfarbe_Rot")["p1"]); BLAU_HUE = float(zeile("Augen_Blau")["p1"])   # Sollwerte aus der Farbtabelle (26.10.: hairMelanin, eigene Augen-Instanz)
 
     def param_skalar(comp, slot_name, param):
@@ -162,17 +162,21 @@ elif PART == "teile":
         if not isinstance(hm, unreal.MaterialInstanceDynamic) or "MI_AshFace_K1" not in hm.get_name():
             err(f"Haut: Material {hm.get_name() if hm else None}, erwartet Instanz von MI_AshFace_K1")
         else:
-            for pn, soll in (("AshScarStrength", float(zeile("Narbe_Braue")["staerke"])), ("AshTattooStrength", float(zeile("Taetowierung_Stirn")["staerke"])),
+            for pn, soll in (("AshScarStrength", float(zeile("Narbe_Braue")["staerke"])), ("AshTattooStrength", float(zeile("Taetowierung_Krieger")["staerke"])),
                              ("AshFrecklesStrength", float(zeile("Sommersprossen_Stark")["staerke"])), ("AshDirtStrength", float(zeile("Schmutz_Stark")["staerke"])), ("AshAge", 0.0)):
                 v = hm.get_scalar_parameter_value(pn)
                 if abs(v - soll) > 0.02:
                     err(f"Auflage {pn} = {v}, erwartet {soll}")
-            for pn, row in (("AshScar", "Narbe_Braue"), ("AshTattoo", "Taetowierung_Stirn"), ("AshFreckles", "Sommersprossen_Stark"), ("AshDirt", "Schmutz_Stark")):
+            for pn, row in (("AshScar", "Narbe_Braue"), ("AshTattoo", "Taetowierung_Krieger"), ("AshFreckles", "Sommersprossen_Stark"), ("AshDirt", "Schmutz_Stark")):
                 t = hm.get_texture_parameter_value(pn)
                 if not t or t.get_name() != name_of(zeile(row)["asset"]):
                     err(f"Auflage {pn}: Maske {t.get_name() if t else None}, erwartet {name_of(zeile(row)['asset'])}")
         if not isinstance(bm, unreal.MaterialInstanceDynamic) or abs(bm.get_scalar_parameter_value("AshDirtStrength") - float(zeile("Schmutz_Stark")["staerke"])) > 0.02:
             err("Körper: AshDirtStrength nicht gesetzt")
+        # Arm-Tätowierung (27.10.): Krieger trägt die Körpermaske aus der Spalte material
+        bt = bm.get_texture_parameter_value("AshTattoo") if isinstance(bm, unreal.MaterialInstanceDynamic) else None
+        if not bt or bt.get_name() != name_of(zeile("Taetowierung_Krieger")["material"]) or abs(bm.get_scalar_parameter_value("AshTattooStrength") - 1.0) > 0.02:
+            err(f"Körper: Arm-Tätowierung fehlt (Maske {bt.get_name() if bt else None})")
 
     def pruefe_kahl():
         g = teil("MH_Hair", pawn())
