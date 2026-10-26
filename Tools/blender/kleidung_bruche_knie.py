@@ -1,7 +1,7 @@
 # Kleidung 25.10. abends: Standard-Unterhose = Cultist-Stoffhose (SK_ma_meta_tal_nrw_caster_pants_02, MetaHuman-Maß, Mannequin-Skelett)
 # auf Knielänge geschnitten (S7even: keine lange Hose, keine Risse, Leinen). Eingabe: FBX-Export aus dem Lager (Tools/blender/out/kleidung/
 # cultist_caster_02.fbx), Ausgabe: SK_AshBruche_Knie.fbx (nur Punkte oberhalb des Schnitts, Gewichte bleiben, Saum offen – Stoff ist zweiseitig).
-# Aufruf: "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b -P Tools/blender/kleidung_bruche_knie.py -- <ein.fbx> <aus.fbx> [schnitt_cm=47]
+# Aufruf: "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b -P Tools/blender/kleidung_bruche_knie.py -- <ein.fbx> <aus.fbx> [schnitt_cm=47] [koerper.fbx]
 import sys
 
 import bmesh
@@ -27,21 +27,40 @@ bmesh.ops.delete(bm, geom=weg, context="FACES")
 for v in bm.verts:
     if v.is_boundary and v.co.z < schnitt + 1.5 * einheit:
         v.co.z = schnitt
-# Bund (oberste 6 cm) 2 cm höher und nur HINTEN bis 1,2 cm nach außen (vorn 1 mm): hinten stieß der Rücken in der Spielhaltung über den
-# Bund (Maske Knee endet bei z 109,5), vorn stand der Bund mit 1,2 cm rundum zu weit vom Bauch ab (S7even 25.10. abends: „sitzt zu weit vorne“).
-# Vorn/hinten: der MetaHuman-Körper schaut im Modellraum nach -Y (gemessen: Zehen minus Fußwurzel = (0, -1, 0)), hinten ist also +Y.
+# Bund (oberste 6 cm) 2 cm höher und dann auf die Haut gelegt: jeder Bundpunkt wird auf den nächsten Hautpunkt des Rumpfs gesetzt,
+# vorn/seitlich 3 mm, hinten 12 mm davor (hinten stieß der Rücken in der Spielhaltung über den Bund; Maske Knee endet bei z 109,5).
+# Ein reines Anheben ließ den Bund vorn vom Bauch abstehen, weil der Bauch über der Hüfte nach innen geht (S7even 26.10.: „sitzt generell
+# zu weit vorne“). Hinten = +Y (der MetaHuman schaut im Modellraum nach -Y, an den Zehen gemessen). Körper-FBX = 4. Argument.
+from mathutils.bvhtree import BVHTree
+KOERPER = args[3] if len(args) > 3 else "G:/Game/Tools/blender/out/kleidung/MH_Ash_M_Body_voll.fbx"
+bpy.ops.import_scene.fbx(filepath=KOERPER)
+koerper = max((o for o in bpy.data.objects if o.type == "MESH" and o is not hose), key=lambda o: len(o.data.vertices))
+vg = {g.index: g.name for g in koerper.vertex_groups}
+def rumpf(v):
+    b = max(v.groups, key=lambda g: g.weight, default=None); n = vg.get(b.group, "") if b else ""
+    return n == "pelvis" or n.startswith("spine") or n.startswith("thigh")
+kme = koerper.data
+ok = [rumpf(v) for v in kme.vertices]
+polys = [list(p.vertices) for p in kme.polygons if all(ok[i] for i in p.vertices)]   # nur Rumpf/Becken/Oberschenkel, keine Hände
+bvh = BVHTree.FromPolygons([v.co.copy() for v in kme.vertices], polys)
+print("KNIE Haut-Flächen für den Bund", len(polys))
 mx = sum(v.co.x for v in bm.verts) / len(bm.verts); my = sum(v.co.y for v in bm.verts) / len(bm.verts)
 z_top = max(v.co.z for v in bm.verts)
 hinten = Vector((0.0, 1.0, 0.0))
 for v in bm.verts:
     if v.co.z > z_top - 6.0 * einheit:
         t = min(1.0, (v.co.z - (z_top - 6.0 * einheit)) / (4.0 * einheit))
-        r = Vector((v.co.x - mx, v.co.y - my, 0.0))
-        if r.length > 1e-6:
-            rn = r.normalized()
-            anteil = max(0.0, rn.dot(hinten))          # 1 = genau hinten, 0 = Seite/vorn
-            v.co += rn * ((0.1 + 1.1 * anteil) * einheit * t)
         v.co.z += 2.0 * einheit * t
+        ort, nrm, idx, dist = bvh.find_nearest(v.co)
+        if ort is None:
+            continue
+        r = Vector((v.co.x - mx, v.co.y - my, 0.0))
+        anteil = max(0.0, r.normalized().dot(hinten)) if r.length > 1e-6 else 0.0
+        ziel = ort + nrm * ((0.3 + 0.9 * anteil) * einheit)
+        v.co = v.co.lerp(ziel, t)                       # unten weich, oben ganz auf der Haut
+for o in list(bpy.data.objects):
+    if o is koerper or (o.type == "ARMATURE" and o is not arm):
+        bpy.data.objects.remove(o, do_unlink=True)
 bm.to_mesh(hose.data); bm.free(); hose.data.update()
 hose.name = hose.data.name = "SK_AshBruche_Knie"
 for o in bpy.data.objects:
