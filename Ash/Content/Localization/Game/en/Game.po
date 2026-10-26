@@ -2,7 +2,7 @@
 # S7even
 # 
 msgid ""
-msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-10-18 22:35\nPO-Revision-Date: 2026-10-18 22:35\nLanguage-Team: \nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-10-26 18:19\nPO-Revision-Date: 2026-10-26 18:19\nLanguage-Team: \nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Key:	2BCE47CC4D7AD13081859C83FF9CE7C4
 #. SourceLocation:	/Game/Ash/Core/E_AshFontRole.E_AshFontRole.DisplayNameMap(0 - Value).DisplayNameMap
@@ -507,6 +507,559 @@ msgstr ""
 msgctxt "ST_Ash_UI,eq_seal_later"
 msgid "Kommt mit der Siegelkette."
 msgstr "Arrives with the seal chain."
+
+#. Key:	fig_alter
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_alter"
+msgid "ALTER"
+msgstr "AGE"
+
+#. Key:	fig_augen
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_augen"
+msgid "AUGEN"
+msgstr "EYES"
+
+#. Key:	fig_bart
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_bart"
+msgid "BART"
+msgstr "BEARD"
+
+#. Key:	fig_bartfarbe
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_bartfarbe"
+msgid "BARTFARBE"
+msgstr "BEARD COLOR"
+
+#. Key:	fig_brauen
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_brauen"
+msgid "BRAUEN"
+msgstr "BROWS"
+
+#. Key:	fig_drehen_l
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_drehen_l"
+msgid "‹ DREHEN"
+msgstr "‹ TURN"
+
+#. Key:	fig_drehen_r
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_drehen_r"
+msgid "DREHEN ›"
+msgstr "TURN ›"
+
+#. Key:	fig_ganz
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_ganz"
+msgid "GANZ"
+msgstr "FULL"
+
+#. Key:	fig_geschlecht
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_geschlecht"
+msgid "GESCHLECHT"
+msgstr "GENDER"
+
+#. Key:	fig_gesicht
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_gesicht"
+msgid "GESICHT"
+msgstr "FACE"
+
+#. Key:	fig_haar
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_haar"
+msgid "HAAR"
+msgstr "HAIR"
+
+#. Key:	fig_haarfarbe
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_haarfarbe"
+msgid "HAARFARBE"
+msgstr "HAIR COLOR"
+
+#. Key:	fig_hautton
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_hautton"
+msgid "HAUT"
+msgstr "SKIN"
+
+#. Key:	fig_kopf
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_kopf"
+msgid "KOPF"
+msgstr "HEAD"
+
+#. Key:	fig_mann
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_mann"
+msgid "MANN"
+msgstr "MAN"
+
+#. Key:	fig_narbe
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_narbe"
+msgid "NARBE"
+msgstr "SCAR"
+
+#. Key:	fig_schmutz
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_schmutz"
+msgid "SCHMUTZ"
+msgstr "GRIME"
+
+#. Key:	fig_sommersprossen
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_sommersprossen"
+msgid "SOMMERSPROSSEN"
+msgstr "FRECKLES"
+
+#. Key:	fig_taetowierung
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_taetowierung"
+msgid "TÄTOWIERUNG"
+msgstr "TATTOO"
+
+#. Key:	fig_zufall
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,fig_zufall"
+msgid "ZUFALL"
+msgstr "RANDOM"
+
+#. Key:	figv_Alter_Alt
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Alter_Alt"
+msgid "Alt"
+msgstr "Old"
+
+#. Key:	figv_Alter_Jung
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Alter_Jung"
+msgid "Jung"
+msgstr "Young"
+
+#. Key:	figv_Alter_Mittel
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Alter_Mittel"
+msgid "Mittel"
+msgstr "Medium"
+
+#. Key:	figv_Alter_Reif
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Alter_Reif"
+msgid "Reif"
+msgstr "Mature"
+
+#. Key:	figv_Augen_Blau
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Augen_Blau"
+msgid "Blau"
+msgstr "Blue"
+
+#. Key:	figv_Augen_Braun
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Augen_Braun"
+msgid "Braun"
+msgstr "Brown"
+
+#. Key:	figv_Augen_Dunkel
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Augen_Dunkel"
+msgid "Dunkel"
+msgstr "Dark"
+
+#. Key:	figv_Augen_Grau
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Augen_Grau"
+msgid "Grau"
+msgstr "Grey"
+
+#. Key:	figv_Augen_Gruen
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Augen_Gruen"
+msgid "Grün"
+msgstr "Green"
+
+#. Key:	figv_Augen_Haselnuss
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Augen_Haselnuss"
+msgid "Haselnuss"
+msgstr "Hazel"
+
+#. Key:	figv_Bart_Curly
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Bart_Curly"
+msgid "Lockig"
+msgstr "Curly"
+
+#. Key:	figv_Bart_Keiner
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Bart_Keiner"
+msgid "Rasiert"
+msgstr "Shaved"
+
+#. Key:	figv_Bart_Kinn
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Bart_Kinn"
+msgid "Kinnbart"
+msgstr "Goatee"
+
+#. Key:	figv_Bart_Kurz
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Bart_Kurz"
+msgid "Kurz"
+msgstr "Short"
+
+#. Key:	figv_Bart_Stoppeln
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Bart_Stoppeln"
+msgid "Stoppeln"
+msgstr "Buzz cut"
+
+#. Key:	figv_Bart_Voll
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Bart_Voll"
+msgid "Vollbart"
+msgstr "Full beard"
+
+#. Key:	figv_Brauen_Dense
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Brauen_Dense"
+msgid "Dicht"
+msgstr "Dense"
+
+#. Key:	figv_Brauen_FlatThick
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Brauen_FlatThick"
+msgid "Kräftig"
+msgstr "Thick"
+
+#. Key:	figv_Brauen_Shaded
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Brauen_Shaded"
+msgid "Fein"
+msgstr "Fine"
+
+#. Key:	figv_Haar_Balding
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haar_Balding"
+msgid "Schütter"
+msgstr "Balding"
+
+#. Key:	figv_Haar_BrushCut
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haar_BrushCut"
+msgid "Bürstenschnitt"
+msgstr "Brush cut"
+
+#. Key:	figv_Haar_BuzzCut
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haar_BuzzCut"
+msgid "Stoppeln"
+msgstr "Buzz cut"
+
+#. Key:	figv_Haar_Keins
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haar_Keins"
+msgid "Kahl"
+msgstr "Bald"
+
+#. Key:	figv_Haar_Lang
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haar_Lang"
+msgid "Lang"
+msgstr "Long"
+
+#. Key:	figv_Haar_Layered
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haar_Layered"
+msgid "Halblang"
+msgstr "Layered"
+
+#. Key:	figv_Haar_Messy
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haar_Messy"
+msgid "Zerzaust"
+msgstr "Messy"
+
+#. Key:	figv_Haar_PulledBack
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haar_PulledBack"
+msgid "Zurückgekämmt"
+msgstr "Pulled back"
+
+#. Key:	figv_Haarfarbe_Blond
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haarfarbe_Blond"
+msgid "Blond"
+msgstr ""
+
+#. Key:	figv_Haarfarbe_Braun
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haarfarbe_Braun"
+msgid "Braun"
+msgstr "Brown"
+
+#. Key:	figv_Haarfarbe_Dunkelblond
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haarfarbe_Dunkelblond"
+msgid "Dunkelblond"
+msgstr "Dark blond"
+
+#. Key:	figv_Haarfarbe_Dunkelbraun
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haarfarbe_Dunkelbraun"
+msgid "Dunkelbraun"
+msgstr "Dark brown"
+
+#. Key:	figv_Haarfarbe_Grau
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haarfarbe_Grau"
+msgid "Grau"
+msgstr "Grey"
+
+#. Key:	figv_Haarfarbe_Kastanie
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haarfarbe_Kastanie"
+msgid "Kastanie"
+msgstr "Chestnut"
+
+#. Key:	figv_Haarfarbe_Rot
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haarfarbe_Rot"
+msgid "Rot"
+msgstr "Red"
+
+#. Key:	figv_Haarfarbe_Schwarz
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haarfarbe_Schwarz"
+msgid "Schwarz"
+msgstr "Black"
+
+#. Key:	figv_Haut_Blass
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haut_Blass"
+msgid "Blass"
+msgstr "Pale"
+
+#. Key:	figv_Haut_Braun
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haut_Braun"
+msgid "Braun"
+msgstr "Brown"
+
+#. Key:	figv_Haut_Dunkel
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haut_Dunkel"
+msgid "Dunkel"
+msgstr "Dark"
+
+#. Key:	figv_Haut_Gebraeunt
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haut_Gebraeunt"
+msgid "Gebräunt"
+msgstr "Tanned"
+
+#. Key:	figv_Haut_Hell
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haut_Hell"
+msgid "Hell"
+msgstr "Fair"
+
+#. Key:	figv_Haut_Mittel
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Haut_Mittel"
+msgid "Mittel"
+msgstr "Medium"
+
+#. Key:	figv_Kopf_K1
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Kopf_K1"
+msgid "Kopf 1"
+msgstr "Head 1"
+
+#. Key:	figv_Kopf_K2
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Kopf_K2"
+msgid "Kopf 2"
+msgstr "Head 2"
+
+#. Key:	figv_Kopf_K3
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Kopf_K3"
+msgid "Kopf 3"
+msgstr "Head 3"
+
+#. Key:	figv_Kopf_K4
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Kopf_K4"
+msgid "Kopf 4"
+msgstr "Head 4"
+
+#. Key:	figv_Narbe_Braue
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Narbe_Braue"
+msgid "Braue"
+msgstr "Brow"
+
+#. Key:	figv_Narbe_Keine
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Narbe_Keine"
+msgid "Keine"
+msgstr "None"
+
+#. Key:	figv_Narbe_Lippe
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Narbe_Lippe"
+msgid "Lippe"
+msgstr "Lip"
+
+#. Key:	figv_Narbe_Wange
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Narbe_Wange"
+msgid "Wange"
+msgstr "Cheek"
+
+#. Key:	figv_Schmutz_Leicht
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Schmutz_Leicht"
+msgid "Leicht"
+msgstr "Light"
+
+#. Key:	figv_Schmutz_Sauber
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Schmutz_Sauber"
+msgid "Sauber"
+msgstr "Clean"
+
+#. Key:	figv_Schmutz_Stark
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Schmutz_Stark"
+msgid "Stark"
+msgstr "Strong"
+
+#. Key:	figv_Sommersprossen_Keine
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Sommersprossen_Keine"
+msgid "Keine"
+msgstr "None"
+
+#. Key:	figv_Sommersprossen_Leicht
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Sommersprossen_Leicht"
+msgid "Leicht"
+msgstr "Light"
+
+#. Key:	figv_Sommersprossen_Stark
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Sommersprossen_Stark"
+msgid "Stark"
+msgstr "Strong"
+
+#. Key:	figv_Taetowierung_Hals
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Hals"
+msgid "Halsrune"
+msgstr "Neck rune"
+
+#. Key:	figv_Taetowierung_Keine
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Keine"
+msgid "Keine"
+msgstr "None"
+
+#. Key:	figv_Taetowierung_Stirn
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Stirn"
+msgid "Stirnband"
+msgstr "Brow band"
+
+#. Key:	figv_Taetowierung_Wange
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Wange"
+msgid "Wangenstriche"
+msgstr "Cheek marks"
 
 #. Key:	fire_ignite
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
@@ -1961,8 +2514,8 @@ msgstr "Language"
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 #: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 msgctxt "ST_Ash_UI,set_lang_help"
-msgid "Deutsch. Weitere Sprachen folgen später."
-msgstr "German. More languages later."
+msgid "Deutsch oder Englisch. Wirkt im Spiel sofort; offene Fenster wechseln beim nächsten Öffnen."
+msgstr "German or English. Applies in game at once; open windows switch the next time they open."
 
 #. Key:	set_later
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
@@ -3461,6 +4014,335 @@ msgstr "100 / 100"
 msgctxt ",BE41B2124CAC8761A12455A6C5BA3EEA"
 msgid "ZURÜCK"
 msgstr "BACK"
+
+#. Key:	E6F4501642C7E54DC18FE8A019C0A4A1
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FDreheLText.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FDreheLText.Text
+msgctxt ",E6F4501642C7E54DC18FE8A019C0A4A1"
+msgid "‹ DREHEN"
+msgstr "‹ TURN"
+
+#. Key:	3FF830CE43C97265A4C599A2ECB13E72
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FDreheRText.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FDreheRText.Text
+msgctxt ",3FF830CE43C97265A4C599A2ECB13E72"
+msgid "DREHEN ›"
+msgstr "TURN ›"
+
+#. Key:	1CDF7ED34C059443BEE42FAEF96B74EF
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FGesichtText.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FGesichtText.Text
+msgctxt ",1CDF7ED34C059443BEE42FAEF96B74EF"
+msgid "GESICHT"
+msgstr "FACE"
+
+#. Key:	2821E470487699A116FADFB3EE20122C
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel0.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel0.Text
+msgctxt ",2821E470487699A116FADFB3EE20122C"
+msgid "KOPF"
+msgstr "HEAD"
+
+#. Key:	B978586B4B0BE19CEC918A8875216EF1
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel1.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel1.Text
+msgctxt ",B978586B4B0BE19CEC918A8875216EF1"
+msgid "HAUT"
+msgstr "SKIN"
+
+#. Key:	3B616C314133184B2D59769BAF9F6C35
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel10.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel10.Text
+msgctxt ",3B616C314133184B2D59769BAF9F6C35"
+msgid "SOMMERSPROSSEN"
+msgstr "FRECKLES"
+
+#. Key:	090645004C46355C9DD0708396B8EAF9
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel11.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel11.Text
+msgctxt ",090645004C46355C9DD0708396B8EAF9"
+msgid "ALTER"
+msgstr "AGE"
+
+#. Key:	0079A79B4D835FCDC34E8AA796634A62
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel12.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel12.Text
+msgctxt ",0079A79B4D835FCDC34E8AA796634A62"
+msgid "SCHMUTZ"
+msgstr "GRIME"
+
+#. Key:	49C2343D4496A97F647745AB39915EAA
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel2.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel2.Text
+msgctxt ",49C2343D4496A97F647745AB39915EAA"
+msgid "HAAR"
+msgstr "HAIR"
+
+#. Key:	B4EC3387428B7ABE15B65E91551AEC21
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel3.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel3.Text
+msgctxt ",B4EC3387428B7ABE15B65E91551AEC21"
+msgid "HAARFARBE"
+msgstr "HAIR COLOR"
+
+#. Key:	D4DD31C64766DF3E50F23B9CED805CF0
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel4.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel4.Text
+msgctxt ",D4DD31C64766DF3E50F23B9CED805CF0"
+msgid "BART"
+msgstr "BEARD"
+
+#. Key:	4C3D00574935C8534B39D39CE0A01B77
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel5.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel5.Text
+msgctxt ",4C3D00574935C8534B39D39CE0A01B77"
+msgid "BARTFARBE"
+msgstr "BEARD COLOR"
+
+#. Key:	7A740D964332A39F02709698A7674B5E
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel6.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel6.Text
+msgctxt ",7A740D964332A39F02709698A7674B5E"
+msgid "BRAUEN"
+msgstr "BROWS"
+
+#. Key:	1EC005F6474617302C2CB5B367BCDA57
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel7.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel7.Text
+msgctxt ",1EC005F6474617302C2CB5B367BCDA57"
+msgid "AUGEN"
+msgstr "EYES"
+
+#. Key:	156345064E689B7A833C1F8C0F9DD574
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel8.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel8.Text
+msgctxt ",156345064E689B7A833C1F8C0F9DD574"
+msgid "NARBE"
+msgstr "SCAR"
+
+#. Key:	6BD8D5A5465D131D94516399EF6C23F9
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel9.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel9.Text
+msgctxt ",6BD8D5A5465D131D94516399EF6C23F9"
+msgid "TÄTOWIERUNG"
+msgstr "TATTOO"
+
+#. Key:	CEC4F1BE495BC756A22149B495916637
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabelG.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabelG.Text
+msgctxt ",CEC4F1BE495BC756A22149B495916637"
+msgid "GESCHLECHT"
+msgstr "GENDER"
+
+#. Key:	278891454DB4B120E0223FBD91491E88
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText0.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText0.Text
+msgctxt ",278891454DB4B120E0223FBD91491E88"
+msgid "›"
+msgstr "›"
+
+#. Key:	C5F275974B5CB03EB51F1C9351C21783
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText1.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText1.Text
+msgctxt ",C5F275974B5CB03EB51F1C9351C21783"
+msgid "›"
+msgstr "›"
+
+#. Key:	7B8365144D309753B16CF69491980B1A
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText10.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText10.Text
+msgctxt ",7B8365144D309753B16CF69491980B1A"
+msgid "›"
+msgstr "›"
+
+#. Key:	6F2A0AE9430567293F28B390429F3457
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText11.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText11.Text
+msgctxt ",6F2A0AE9430567293F28B390429F3457"
+msgid "›"
+msgstr "›"
+
+#. Key:	C8EF1787466222BEE650FC93F4B2029D
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText12.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText12.Text
+msgctxt ",C8EF1787466222BEE650FC93F4B2029D"
+msgid "›"
+msgstr "›"
+
+#. Key:	44964F4C4D880E3F748AB0BE7A5A1B3D
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText2.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText2.Text
+msgctxt ",44964F4C4D880E3F748AB0BE7A5A1B3D"
+msgid "›"
+msgstr "›"
+
+#. Key:	4F44371145A15103AEFCADBE564488A4
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText3.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText3.Text
+msgctxt ",4F44371145A15103AEFCADBE564488A4"
+msgid "›"
+msgstr "›"
+
+#. Key:	4AB1DDB6417355258B72289E09BA7E44
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText4.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText4.Text
+msgctxt ",4AB1DDB6417355258B72289E09BA7E44"
+msgid "›"
+msgstr "›"
+
+#. Key:	12318D0D406514A095375284665BDC16
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText5.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText5.Text
+msgctxt ",12318D0D406514A095375284665BDC16"
+msgid "›"
+msgstr "›"
+
+#. Key:	8A9333CA400C2E7374AC9198D2E5BEBA
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText6.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText6.Text
+msgctxt ",8A9333CA400C2E7374AC9198D2E5BEBA"
+msgid "›"
+msgstr "›"
+
+#. Key:	BC7E8A0B4E167509A2003688947B8C10
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText7.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText7.Text
+msgctxt ",BC7E8A0B4E167509A2003688947B8C10"
+msgid "›"
+msgstr "›"
+
+#. Key:	962C1ACE46654DD1A5774EA46C163ECB
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText8.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText8.Text
+msgctxt ",962C1ACE46654DD1A5774EA46C163ECB"
+msgid "›"
+msgstr "›"
+
+#. Key:	60740CDE401BCFA5EF1A098121599E52
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText9.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextText9.Text
+msgctxt ",60740CDE401BCFA5EF1A098121599E52"
+msgid "›"
+msgstr "›"
+
+#. Key:	299E57BB47D482F17BDD3A926BD4D3F9
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextTextG.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FNextTextG.Text
+msgctxt ",299E57BB47D482F17BDD3A926BD4D3F9"
+msgid "›"
+msgstr "›"
+
+#. Key:	6B92B2CD4E9A587C4B59AF8C5BE48D17
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText0.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText0.Text
+msgctxt ",6B92B2CD4E9A587C4B59AF8C5BE48D17"
+msgid "‹"
+msgstr "‹"
+
+#. Key:	F98F01B447786BAA1CF037ADEE34341F
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText1.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText1.Text
+msgctxt ",F98F01B447786BAA1CF037ADEE34341F"
+msgid "‹"
+msgstr "‹"
+
+#. Key:	6BC5F0C24F5573F09D89DC8CD433F114
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText10.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText10.Text
+msgctxt ",6BC5F0C24F5573F09D89DC8CD433F114"
+msgid "‹"
+msgstr "‹"
+
+#. Key:	107BAB8B47C16DD5151593BF3260D8B3
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText11.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText11.Text
+msgctxt ",107BAB8B47C16DD5151593BF3260D8B3"
+msgid "‹"
+msgstr "‹"
+
+#. Key:	C91C899540830572B8FAEDBA8EDE5095
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText12.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText12.Text
+msgctxt ",C91C899540830572B8FAEDBA8EDE5095"
+msgid "‹"
+msgstr "‹"
+
+#. Key:	74811A034F72FA0C520BA4A124887E6B
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText2.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText2.Text
+msgctxt ",74811A034F72FA0C520BA4A124887E6B"
+msgid "‹"
+msgstr "‹"
+
+#. Key:	B2445DF44349252D8F534E9227626283
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText3.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText3.Text
+msgctxt ",B2445DF44349252D8F534E9227626283"
+msgid "‹"
+msgstr "‹"
+
+#. Key:	A1C17ADA463923EBDABB01BAE1791C9B
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText4.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText4.Text
+msgctxt ",A1C17ADA463923EBDABB01BAE1791C9B"
+msgid "‹"
+msgstr "‹"
+
+#. Key:	35C9C25F45C011D60ED67D97077B58CA
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText5.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText5.Text
+msgctxt ",35C9C25F45C011D60ED67D97077B58CA"
+msgid "‹"
+msgstr "‹"
+
+#. Key:	43E501FC4CCCB7CB2B5427A00837C9C5
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText6.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText6.Text
+msgctxt ",43E501FC4CCCB7CB2B5427A00837C9C5"
+msgid "‹"
+msgstr "‹"
+
+#. Key:	C07F2A2D473A438094E9109981E53E3A
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText7.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText7.Text
+msgctxt ",C07F2A2D473A438094E9109981E53E3A"
+msgid "‹"
+msgstr "‹"
+
+#. Key:	57B604DD46C989D85787D983A785FE75
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText8.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText8.Text
+msgctxt ",57B604DD46C989D85787D983A785FE75"
+msgid "‹"
+msgstr "‹"
+
+#. Key:	AC38D9024189FA402C226684A2E9984E
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText9.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevText9.Text
+msgctxt ",AC38D9024189FA402C226684A2E9984E"
+msgid "‹"
+msgstr "‹"
+
+#. Key:	585692134DDD07BE3D6E7C8353A43961
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevTextG.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FPrevTextG.Text
+msgctxt ",585692134DDD07BE3D6E7C8353A43961"
+msgid "‹"
+msgstr "‹"
+
+#. Key:	4534563942CE1AC7C3BCCE978CAF5BB1
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FValG.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FValG.Text
+msgctxt ",4534563942CE1AC7C3BCCE978CAF5BB1"
+msgid "MANN"
+msgstr "MAN"
+
+#. Key:	ED265E244864A4F503B3DDBC153C6FFD
+#. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FZufallText.Text
+#: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FZufallText.Text
+msgctxt ",ED265E244864A4F503B3DDBC153C6FFD"
+msgid "ZUFALL"
+msgstr "RANDOM"
 
 #. Key:	FD4629EE43F880B5BE284D8CEE143332
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.GoBtnText.Text
@@ -7561,43 +8443,43 @@ msgstr ""
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HunterBow.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HunterBow.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_HunterBow.Desc"
-msgid "Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher."
-msgstr "A short wooden bow with a sinew wrap. Handy and accurate."
+msgid "Bogen aus zähem Hartholz mit Sehnenwicklung. Spannt sich straffer und trifft härter als der Holzbogen."
+msgstr "A bow of tough hardwood with a sinew wrap. Draws stiffer and hits harder than the wooden bow."
 
 #. Key:	Ash_Recipe_HunterBow.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HunterBow.Name_5_632E02094B28A246B04C2CA5B804E37C
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HunterBow.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt "AshItems,Ash_Recipe_HunterBow.Name"
-msgid "Jagdbogen"
-msgstr "Hunting Bow"
+msgid "Hartholzbogen"
+msgstr "Hardwood Bow"
 
 #. Key:	Ash_Recipe_HunterBow_Gut.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HunterBow_Gut.Name_5_632E02094B28A246B04C2CA5B804E37C
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HunterBow_Gut.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt "AshItems,Ash_Recipe_HunterBow_Gut.Name"
-msgid "Jagdbogen (gut)"
-msgstr "Hunting Bow (Fine)"
+msgid "Hartholzbogen (gut)"
+msgstr "Hardwood Bow (Fine)"
 
 #. Key:	Ash_Recipe_HunterBow_Meister.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HunterBow_Meister.Name_5_632E02094B28A246B04C2CA5B804E37C
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HunterBow_Meister.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt "AshItems,Ash_Recipe_HunterBow_Meister.Name"
-msgid "Jagdbogen (meisterhaft)"
-msgstr "Hunting Bow (Masterwork)"
+msgid "Hartholzbogen (meisterhaft)"
+msgstr "Hardwood Bow (Masterwork)"
 
 #. Key:	Ash_Recipe_HunterBow_Pflanzenschnur.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HunterBow_Pflanzenschnur.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HunterBow_Pflanzenschnur.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_HunterBow_Pflanzenschnur.Desc"
-msgid "Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher."
-msgstr "A short wooden bow with a sinew wrap. Handy and accurate."
+msgid "Bogen aus zähem Hartholz mit Sehnenwicklung. Spannt sich straffer und trifft härter als der Holzbogen."
+msgstr "A bow of tough hardwood with a sinew wrap. Draws stiffer and hits harder than the wooden bow."
 
 #. Key:	Ash_Recipe_HunterBow_Pflanzenschnur.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HunterBow_Pflanzenschnur.Name_5_632E02094B28A246B04C2CA5B804E37C
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HunterBow_Pflanzenschnur.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt "AshItems,Ash_Recipe_HunterBow_Pflanzenschnur.Name"
-msgid "Jagdbogen"
-msgstr "Hunting Bow"
+msgid "Hartholzbogen"
+msgstr "Hardwood Bow"
 
 #. Key:	Ash_Recipe_IronHammer.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_IronHammer.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -7851,6 +8733,20 @@ msgctxt "AshItems,Ash_Recipe_Leather_Body.Name"
 msgid "Lederwams"
 msgstr "Leather Doublet"
 
+#. Key:	Ash_Recipe_Leather_Feet.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Leather_Feet.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Leather_Feet.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+msgctxt "AshItems,Ash_Recipe_Leather_Feet.Desc"
+msgid "Feste Stiefel aus gegerbtem Leder. Trocken und warm."
+msgstr "Feste Stiefel aus gegerbtem Leder. Trocken und warm."
+
+#. Key:	Ash_Recipe_Leather_Feet.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Leather_Feet.Name_5_632E02094B28A246B04C2CA5B804E37C
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Leather_Feet.Name_5_632E02094B28A246B04C2CA5B804E37C
+msgctxt "AshItems,Ash_Recipe_Leather_Feet.Name"
+msgid "Lederstiefel"
+msgstr "Lederstiefel"
+
 #. Key:	Ash_Recipe_Leather_Legs.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Leather_Legs.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Leather_Legs.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -7907,6 +8803,20 @@ msgctxt "AshItems,Ash_Recipe_Linen_Body_Meister.Name"
 msgid "Leinenhemd (meisterhaft)"
 msgstr "Linen Shirt (Masterwork)"
 
+#. Key:	Ash_Recipe_Linen_Feet.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Linen_Feet.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Linen_Feet.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+msgctxt "AshItems,Ash_Recipe_Linen_Feet.Desc"
+msgid "Einfache Schuhe aus Leinen und Leder."
+msgstr "Einfache Schuhe aus Leinen und Leder."
+
+#. Key:	Ash_Recipe_Linen_Feet.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Linen_Feet.Name_5_632E02094B28A246B04C2CA5B804E37C
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Linen_Feet.Name_5_632E02094B28A246B04C2CA5B804E37C
+msgctxt "AshItems,Ash_Recipe_Linen_Feet.Name"
+msgid "Schuhe"
+msgstr "Schuhe"
+
 #. Key:	Ash_Recipe_Linen_Flax.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Linen_Flax.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Linen_Flax.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -7948,48 +8858,6 @@ msgstr "Linen Trousers (Fine)"
 msgctxt "AshItems,Ash_Recipe_Linen_Legs_Meister.Name"
 msgid "Leinenhose (meisterhaft)"
 msgstr "Linen Trousers (Masterwork)"
-
-#. Key:	Ash_Recipe_Longbow.Desc
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Longbow.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Longbow.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-msgctxt "AshItems,Ash_Recipe_Longbow.Desc"
-msgid "Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart."
-msgstr "A man-high bow of hardwood. Hard to draw, hits hard."
-
-#. Key:	Ash_Recipe_Longbow.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Longbow.Name_5_632E02094B28A246B04C2CA5B804E37C
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Longbow.Name_5_632E02094B28A246B04C2CA5B804E37C
-msgctxt "AshItems,Ash_Recipe_Longbow.Name"
-msgid "Langbogen"
-msgstr "Longbow"
-
-#. Key:	Ash_Recipe_Longbow_Gut.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Longbow_Gut.Name_5_632E02094B28A246B04C2CA5B804E37C
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Longbow_Gut.Name_5_632E02094B28A246B04C2CA5B804E37C
-msgctxt "AshItems,Ash_Recipe_Longbow_Gut.Name"
-msgid "Langbogen (gut)"
-msgstr "Longbow (Fine)"
-
-#. Key:	Ash_Recipe_Longbow_Meister.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Longbow_Meister.Name_5_632E02094B28A246B04C2CA5B804E37C
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Longbow_Meister.Name_5_632E02094B28A246B04C2CA5B804E37C
-msgctxt "AshItems,Ash_Recipe_Longbow_Meister.Name"
-msgid "Langbogen (meisterhaft)"
-msgstr "Longbow (Masterwork)"
-
-#. Key:	Ash_Recipe_Longbow_Pflanzenschnur.Desc
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Longbow_Pflanzenschnur.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Longbow_Pflanzenschnur.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-msgctxt "AshItems,Ash_Recipe_Longbow_Pflanzenschnur.Desc"
-msgid "Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart."
-msgstr "A man-high bow of hardwood. Hard to draw, hits hard."
-
-#. Key:	Ash_Recipe_Longbow_Pflanzenschnur.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Longbow_Pflanzenschnur.Name_5_632E02094B28A246B04C2CA5B804E37C
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Longbow_Pflanzenschnur.Name_5_632E02094B28A246B04C2CA5B804E37C
-msgctxt "AshItems,Ash_Recipe_Longbow_Pflanzenschnur.Name"
-msgid "Langbogen"
-msgstr "Longbow"
 
 #. Key:	Ash_Recipe_MossBandage.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_MossBandage.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -8257,6 +9125,34 @@ msgctxt "AshItems,Ash_Recipe_SteelShovel_Meister.Name"
 msgid "Stahlschaufel (meisterhaft)"
 msgstr "Steel Shovel (Masterwork)"
 
+#. Key:	Ash_Recipe_SteelSword.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelSword.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelSword.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+msgctxt "AshItems,Ash_Recipe_SteelSword.Desc"
+msgid "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh."
+msgstr "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh."
+
+#. Key:	Ash_Recipe_SteelSword.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelSword.Name_5_632E02094B28A246B04C2CA5B804E37C
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelSword.Name_5_632E02094B28A246B04C2CA5B804E37C
+msgctxt "AshItems,Ash_Recipe_SteelSword.Name"
+msgid "Stahlschwert"
+msgstr "Stahlschwert"
+
+#. Key:	Ash_Recipe_SteelSword_Gut.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelSword_Gut.Name_5_632E02094B28A246B04C2CA5B804E37C
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelSword_Gut.Name_5_632E02094B28A246B04C2CA5B804E37C
+msgctxt "AshItems,Ash_Recipe_SteelSword_Gut.Name"
+msgid "Stahlschwert (gut)"
+msgstr "Stahlschwert (gut)"
+
+#. Key:	Ash_Recipe_SteelSword_Meister.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelSword_Meister.Name_5_632E02094B28A246B04C2CA5B804E37C
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelSword_Meister.Name_5_632E02094B28A246B04C2CA5B804E37C
+msgctxt "AshItems,Ash_Recipe_SteelSword_Meister.Name"
+msgid "Stahlschwert (meisterhaft)"
+msgstr "Stahlschwert (meisterhaft)"
+
 #. Key:	Ash_Recipe_Straw.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Straw.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Straw.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -8284,6 +9180,20 @@ msgstr "A leather skin for water. Holds 3 sips and slowly leaks."
 msgctxt "AshItems,Ash_Recipe_Waterskin.Name"
 msgid "Trinkschlauch"
 msgstr "Waterskin"
+
+#. Key:	Ash_Recipe_WoodSword.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_WoodSword.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_WoodSword.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+msgctxt "AshItems,Ash_Recipe_WoodSword.Desc"
+msgid "Übungsschwert aus Hartholz. Schlägt stumpf, aber besser als die bloße Faust."
+msgstr "Übungsschwert aus Hartholz. Schlägt stumpf, aber besser als die bloße Faust."
+
+#. Key:	Ash_Recipe_WoodSword.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_WoodSword.Name_5_632E02094B28A246B04C2CA5B804E37C
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_WoodSword.Name_5_632E02094B28A246B04C2CA5B804E37C
+msgctxt "AshItems,Ash_Recipe_WoodSword.Name"
+msgid "Holzschwert"
+msgstr "Holzschwert"
 
 #. Key:	Ash_Recipe_Wool_Body.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Wool_Body.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -12807,17 +13717,17 @@ msgctxt ",DE0BA63241E89BFFBCB63CB6D933C93B"
 msgid "- Hoho, great! I'll shake my bones! I'm so tired of standing here waiting for the right time. Come on, let's go deal with these bastards!"
 msgstr ""
 
-#. Key:	146F6E8B46A56876036C9599916624D7
+#. Key:	9BB8C5364E11BD8D90C2769F9A0BB8FD
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ammo_Arrow.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ammo_Arrow.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",146F6E8B46A56876036C9599916624D7"
+msgctxt ",9BB8C5364E11BD8D90C2769F9A0BB8FD"
 msgid "A basic arrow with a flint arrowhead. If it doesn't break, you can recover your ammo."
 msgstr "A basic arrow with a flint arrowhead. If it doesn't break, you can pick it up again."
 
-#. Key:	0448DA294D259FB6F78E88A4B6563880
+#. Key:	1434BADF493950CE5BAC3EBFEB0E050E
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ammo_Arrow.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ammo_Arrow.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",0448DA294D259FB6F78E88A4B6563880"
+msgctxt ",1434BADF493950CE5BAC3EBFEB0E050E"
 msgid "Flint Arrow"
 msgstr ""
 
@@ -12891,17 +13801,17 @@ msgctxt ",40875ACB403248C57DA8B9AEEA94E75D"
 msgid "Blunderbuss Ammo"
 msgstr ""
 
-#. Key:	478756FB4BD036DD56EC7F9474100A23
+#. Key:	0C025F424A485AA5AF0966BCD4C98239
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ammo_Bolt.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ammo_Bolt.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",478756FB4BD036DD56EC7F9474100A23"
+msgctxt ",0C025F424A485AA5AF0966BCD4C98239"
 msgid "A basic bolt with a metal arrowhead. If it doesn't break, you can recover your ammo."
 msgstr ""
 
-#. Key:	DF1480F34ADA9C098203E8AC60B8CE59
+#. Key:	179A6139489AAE782E3248A6501637E5
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ammo_Bolt.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ammo_Bolt.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",DF1480F34ADA9C098203E8AC60B8CE59"
+msgctxt ",179A6139489AAE782E3248A6501637E5"
 msgid "Bolt"
 msgstr ""
 
@@ -13056,43 +13966,43 @@ msgstr "Bone"
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Hunter.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Hunter.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Bow_Hunter.Desc"
-msgid "Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher."
-msgstr "A short wooden bow with a sinew wrap. Handy and accurate."
+msgid "Bogen aus zähem Hartholz mit Sehnenwicklung. Spannt sich straffer und trifft härter als der Holzbogen."
+msgstr "A bow of tough hardwood with a sinew wrap. Draws stiffer and hits harder than the wooden bow."
 
 #. Key:	Ash_Bow_Hunter.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Hunter.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Hunter.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Bow_Hunter.Name"
-msgid "Jagdbogen"
-msgstr "Hunting Bow"
+msgid "Hartholzbogen"
+msgstr "Hardwood Bow"
 
 #. Key:	Ash_Bow_Hunter_Gut.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Hunter_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Hunter_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Bow_Hunter_Gut.Desc"
-msgid "Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher. Qualität: gut."
-msgstr "A short wooden bow with a sinew wrap. Handy and accurate. Quality: fine."
+msgid "Bogen aus zähem Hartholz mit Sehnenwicklung. Spannt sich straffer und trifft härter als der Holzbogen. Qualität: gut."
+msgstr "A bow of tough hardwood with a sinew wrap. Draws stiffer and hits harder than the wooden bow. Quality: fine."
 
 #. Key:	Ash_Bow_Hunter_Gut.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Hunter_Gut.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Hunter_Gut.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Bow_Hunter_Gut.Name"
-msgid "Jagdbogen (gut)"
-msgstr "Hunting Bow (Fine)"
+msgid "Hartholzbogen (gut)"
+msgstr "Hardwood Bow (Fine)"
 
 #. Key:	Ash_Bow_Hunter_Meister.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Hunter_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Hunter_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Bow_Hunter_Meister.Desc"
-msgid "Kurzer Holzbogen mit Sehnenwicklung. Handlich und treffsicher. Qualität: meisterhaft."
-msgstr "A short wooden bow with a sinew wrap. Handy and accurate. Quality: masterwork."
+msgid "Bogen aus zähem Hartholz mit Sehnenwicklung. Spannt sich straffer und trifft härter als der Holzbogen. Qualität: meisterhaft."
+msgstr "A bow of tough hardwood with a sinew wrap. Draws stiffer and hits harder than the wooden bow. Quality: masterwork."
 
 #. Key:	Ash_Bow_Hunter_Meister.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Hunter_Meister.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Hunter_Meister.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Bow_Hunter_Meister.Name"
-msgid "Jagdbogen (meisterhaft)"
-msgstr "Hunting Bow (Masterwork)"
+msgid "Hartholzbogen (meisterhaft)"
+msgstr "Hardwood Bow (Masterwork)"
 
 #. Key:	Ash_Bow_Legend.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Legend.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -13107,48 +14017,6 @@ msgstr "An ancient bow of unknown origin. Its arrows fly far and strike deep."
 msgctxt "AshItems,Ash_Bow_Legend.Name"
 msgid "Legendärer Bogen"
 msgstr "Legendary Bow"
-
-#. Key:	Ash_Bow_Long.Desc
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Long.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Long.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt "AshItems,Ash_Bow_Long.Desc"
-msgid "Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart."
-msgstr "A man-high bow of hardwood. Hard to draw, hits hard."
-
-#. Key:	Ash_Bow_Long.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Long.Name_6_4BDAD3B24B564228353D28A42C703448
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Long.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt "AshItems,Ash_Bow_Long.Name"
-msgid "Langbogen"
-msgstr "Longbow"
-
-#. Key:	Ash_Bow_Long_Gut.Desc
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Long_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Long_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt "AshItems,Ash_Bow_Long_Gut.Desc"
-msgid "Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart. Qualität: gut."
-msgstr "A man-high bow of hardwood. Hard to draw, hits hard. Quality: fine."
-
-#. Key:	Ash_Bow_Long_Gut.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Long_Gut.Name_6_4BDAD3B24B564228353D28A42C703448
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Long_Gut.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt "AshItems,Ash_Bow_Long_Gut.Name"
-msgid "Langbogen (gut)"
-msgstr "Longbow (Fine)"
-
-#. Key:	Ash_Bow_Long_Meister.Desc
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Long_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Long_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt "AshItems,Ash_Bow_Long_Meister.Desc"
-msgid "Mannshoher Bogen aus Hartholz. Schwer zu spannen und trifft hart. Qualität: meisterhaft."
-msgstr "A man-high bow of hardwood. Hard to draw, hits hard. Quality: masterwork."
-
-#. Key:	Ash_Bow_Long_Meister.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Long_Meister.Name_6_4BDAD3B24B564228353D28A42C703448
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Long_Meister.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt "AshItems,Ash_Bow_Long_Meister.Name"
-msgid "Langbogen (meisterhaft)"
-msgstr "Longbow (Masterwork)"
 
 #. Key:	Ash_Build_Anvil.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Anvil.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -13682,6 +14550,20 @@ msgctxt "AshItems,Ash_Cloth_Leather_Body.Name"
 msgid "Lederwams"
 msgstr "Leather Doublet"
 
+#. Key:	Ash_Cloth_Leather_Feet.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Feet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Feet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+msgctxt "AshItems,Ash_Cloth_Leather_Feet.Desc"
+msgid "Feste Stiefel aus gegerbtem Leder. Trocken und warm."
+msgstr "Feste Stiefel aus gegerbtem Leder. Trocken und warm."
+
+#. Key:	Ash_Cloth_Leather_Feet.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Feet.Name_6_4BDAD3B24B564228353D28A42C703448
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Feet.Name_6_4BDAD3B24B564228353D28A42C703448
+msgctxt "AshItems,Ash_Cloth_Leather_Feet.Name"
+msgid "Lederstiefel"
+msgstr "Lederstiefel"
+
 #. Key:	Ash_Cloth_Leather_Legs.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Legs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Legs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -13737,6 +14619,20 @@ msgstr "A simple linen shirt. Airy and hardly warm. Quality: masterwork."
 msgctxt "AshItems,Ash_Cloth_Linen_Body_Meister.Name"
 msgid "Leinenhemd (meisterhaft)"
 msgstr "Linen Shirt (Masterwork)"
+
+#. Key:	Ash_Cloth_Linen_Feet.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Feet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Feet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+msgctxt "AshItems,Ash_Cloth_Linen_Feet.Desc"
+msgid "Einfache Schuhe aus Leinen und Leder."
+msgstr "Einfache Schuhe aus Leinen und Leder."
+
+#. Key:	Ash_Cloth_Linen_Feet.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Feet.Name_6_4BDAD3B24B564228353D28A42C703448
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Feet.Name_6_4BDAD3B24B564228353D28A42C703448
+msgctxt "AshItems,Ash_Cloth_Linen_Feet.Name"
+msgid "Schuhe"
+msgstr "Schuhe"
 
 #. Key:	Ash_Cloth_Linen_Legs.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Legs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -14337,8 +15233,8 @@ msgstr "Read once, craft forever. Use it to learn the recipe."
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Ash_Recipe_HunterBow_Meister.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Ash_Recipe_HunterBow_Meister.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Plan_Ash_Recipe_HunterBow_Meister.Name"
-msgid "Bauplan: Jagdbogen (meisterhaft)"
-msgstr "Blueprint: Hunting Bow (Masterwork)"
+msgid "Bauplan: Hartholzbogen (meisterhaft)"
+msgstr "Blueprint: Hardwood Bow (Masterwork)"
 
 #. Key:	Ash_Plan_Ash_Recipe_IronHammer_Meister.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Ash_Recipe_IronHammer_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -14466,20 +15362,6 @@ msgctxt "AshItems,Ash_Plan_Ash_Recipe_Linen_Legs_Meister.Name"
 msgid "Bauplan: Leinenhose (meisterhaft)"
 msgstr "Blueprint: Linen Trousers (Masterwork)"
 
-#. Key:	Ash_Plan_Ash_Recipe_Longbow_Meister.Desc
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Ash_Recipe_Longbow_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Ash_Recipe_Longbow_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt "AshItems,Ash_Plan_Ash_Recipe_Longbow_Meister.Desc"
-msgid "Einmal gelesen, immer herstellbar. Benutzen, um das Rezept zu lernen."
-msgstr "Read once, craft forever. Use it to learn the recipe."
-
-#. Key:	Ash_Plan_Ash_Recipe_Longbow_Meister.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Ash_Recipe_Longbow_Meister.Name_6_4BDAD3B24B564228353D28A42C703448
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Ash_Recipe_Longbow_Meister.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt "AshItems,Ash_Plan_Ash_Recipe_Longbow_Meister.Name"
-msgid "Bauplan: Langbogen (meisterhaft)"
-msgstr "Blueprint: Longbow (Masterwork)"
-
 #. Key:	Ash_Plan_Ash_Recipe_SteelHammer_Meister.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Ash_Recipe_SteelHammer_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Ash_Recipe_SteelHammer_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -14563,6 +15445,20 @@ msgstr "Read once, craft forever. Use it to learn the recipe."
 msgctxt "AshItems,Ash_Plan_Ash_Recipe_SteelShovel_Meister.Name"
 msgid "Bauplan: Stahlschaufel (meisterhaft)"
 msgstr "Blueprint: Steel Shovel (Masterwork)"
+
+#. Key:	Ash_Plan_Ash_Recipe_SteelSword_Meister.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Ash_Recipe_SteelSword_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Ash_Recipe_SteelSword_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+msgctxt "AshItems,Ash_Plan_Ash_Recipe_SteelSword_Meister.Desc"
+msgid "Einmal gelesen, immer herstellbar. Benutzen, um das Rezept zu lernen."
+msgstr "Read once, craft forever. Use it to learn the recipe."
+
+#. Key:	Ash_Plan_Ash_Recipe_SteelSword_Meister.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Ash_Recipe_SteelSword_Meister.Name_6_4BDAD3B24B564228353D28A42C703448
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Ash_Recipe_SteelSword_Meister.Name_6_4BDAD3B24B564228353D28A42C703448
+msgctxt "AshItems,Ash_Plan_Ash_Recipe_SteelSword_Meister.Name"
+msgid "Bauplan: Stahlschwert (meisterhaft)"
+msgstr "Bauplan: Stahlschwert (meisterhaft)"
 
 #. Key:	Ash_Plan_Building_Decoration_Carpet_001.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Carpet_001.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -18204,17 +19100,17 @@ msgctxt "AshItems,Tool_IronHoe_Meister.Name"
 msgid "Eisenhacke (meisterhaft)"
 msgstr "Iron Hoe (Masterwork)"
 
-#. Key:	E2F9FC604186632DD6C9B398C62C1B5C
+#. Key:	544CE344443B93020D89889BE6552318
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Mallet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Mallet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",E2F9FC604186632DD6C9B398C62C1B5C"
+msgctxt ",544CE344443B93020D89889BE6552318"
 msgid "Sturdy wooden mallet. Used for repairing and improving buildings."
 msgstr ""
 
-#. Key:	A13BD6214E62CC32E0E853927969A397
+#. Key:	1F62B3774D7CC8DC67839AAFF1B429EB
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Mallet.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Mallet.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",A13BD6214E62CC32E0E853927969A397"
+msgctxt ",1F62B3774D7CC8DC67839AAFF1B429EB"
 msgid "Mallet"
 msgstr ""
 
@@ -18246,17 +19142,17 @@ msgctxt "AshItems,Tool_Mallet_Meister.Name"
 msgid "Mallet (meisterhaft)"
 msgstr "Mallet (Masterwork)"
 
-#. Key:	9DF0DFF6443EE42A19ADD6A546043616
+#. Key:	02C926D746056F0F517541A6B2FD31B0
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalHatchet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalHatchet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",9DF0DFF6443EE42A19ADD6A546043616"
+msgctxt ",02C926D746056F0F517541A6B2FD31B0"
 msgid "A sharp metal hatchet for harvesting wood from trees."
 msgstr ""
 
-#. Key:	1086F57A4091D6F958D259927F408D86
+#. Key:	0F311EAC49A1C91ED7CE71B91361591C
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalHatchet.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalHatchet.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",1086F57A4091D6F958D259927F408D86"
+msgctxt ",0F311EAC49A1C91ED7CE71B91361591C"
 msgid "Metal Hatchet"
 msgstr ""
 
@@ -18288,17 +19184,17 @@ msgctxt "AshItems,Tool_MetalHatchet_Meister.Name"
 msgid "Metal Hatchet (meisterhaft)"
 msgstr "Metal Hatchet (Masterwork)"
 
-#. Key:	CAC45FFD480B555FBEE532A577E33AE7
+#. Key:	9B106E4145AE9C1C765E61A9B1C497D4
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalPickaxe.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalPickaxe.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",CAC45FFD480B555FBEE532A577E33AE7"
+msgctxt ",9B106E4145AE9C1C765E61A9B1C497D4"
 msgid "A large metal pickaxe for harvesting stone, flint, ore and etc."
 msgstr "A large metal pickaxe for mining stone, flint, ore and more."
 
-#. Key:	D5C7212B474D67782F635A865E4D8890
+#. Key:	AD0E5E114CB51083C2CD4F94D590AD91
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalPickaxe.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalPickaxe.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",D5C7212B474D67782F635A865E4D8890"
+msgctxt ",AD0E5E114CB51083C2CD4F94D590AD91"
 msgid "Metal Pickaxe"
 msgstr ""
 
@@ -18330,31 +19226,31 @@ msgctxt "AshItems,Tool_MetalPickaxe_Meister.Name"
 msgid "Metal Pickaxe (meisterhaft)"
 msgstr "Metal Pickaxe (Masterwork)"
 
-#. Key:	6FABF1FE4CF07BDD2A7FE98FF669C65F
+#. Key:	AC6681BE4E85E8BF6F7A77B12DCBBE18
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SharpStone.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SharpStone.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",6FABF1FE4CF07BDD2A7FE98FF669C65F"
+msgctxt ",AC6681BE4E85E8BF6F7A77B12DCBBE18"
 msgid "A sharp stone for harvesting resources."
 msgstr ""
 
-#. Key:	107CA2814D5EAF6C5D069CBE15ED5F8A
+#. Key:	14B4452B4D60E6D3F07705ADDAAB9CCF
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SharpStone.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SharpStone.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",107CA2814D5EAF6C5D069CBE15ED5F8A"
+msgctxt ",14B4452B4D60E6D3F07705ADDAAB9CCF"
 msgid "Sharp Stone"
 msgstr ""
 
-#. Key:	486A994E44A98679087253905A6C5B20
+#. Key:	A3DACE264B99EB515F4D5088BEB151B0
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Shovel.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Shovel.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",486A994E44A98679087253905A6C5B20"
+msgctxt ",A3DACE264B99EB515F4D5088BEB151B0"
 msgid "Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand."
 msgstr ""
 
-#. Key:	C07205EF494239425E9C54A21874BA3C
+#. Key:	2C2280584DE4E9A54C254A9E6786E302
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Shovel.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Shovel.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",C07205EF494239425E9C54A21874BA3C"
+msgctxt ",2C2280584DE4E9A54C254A9E6786E302"
 msgid "Shovel"
 msgstr ""
 
@@ -18596,17 +19492,17 @@ msgctxt "AshItems,Tool_SteelShovel_Meister.Name"
 msgid "Stahlschaufel (meisterhaft)"
 msgstr "Steel Shovel (Masterwork)"
 
-#. Key:	24879CBF4C63DC1C182F9F93685132AB
+#. Key:	D6DFF27443EEC168AF1D9CAFB0C626FA
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneHatchet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneHatchet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",24879CBF4C63DC1C182F9F93685132AB"
+msgctxt ",D6DFF27443EEC168AF1D9CAFB0C626FA"
 msgid "A sharp stone hatchet for harvesting wood from trees."
 msgstr ""
 
-#. Key:	C21355BA4CA6ABBE399986AAD5CE5D4C
+#. Key:	5B5DFB5643EBE218DFD9F4AB092183F0
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneHatchet.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneHatchet.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",C21355BA4CA6ABBE399986AAD5CE5D4C"
+msgctxt ",5B5DFB5643EBE218DFD9F4AB092183F0"
 msgid "Stone Hatchet"
 msgstr ""
 
@@ -18638,17 +19534,17 @@ msgctxt "AshItems,Tool_StoneHatchet_Meister.Name"
 msgid "Stone Hatchet (meisterhaft)"
 msgstr "Stone Hatchet (Masterwork)"
 
-#. Key:	2720DC1D45EB03A1505C77805D01FEEF
+#. Key:	F5A61C914ADDCC062706FCB744F0A411
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StonePickaxe.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StonePickaxe.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",2720DC1D45EB03A1505C77805D01FEEF"
+msgctxt ",F5A61C914ADDCC062706FCB744F0A411"
 msgid "A large stone pickaxe for harvesting stone, flint, ore and etc."
 msgstr "A large stone pickaxe for mining stone, flint, ore and more."
 
-#. Key:	E4D3C7C24AB289604DE9519B42255A40
+#. Key:	B21FC73345004348D94359B134849302
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StonePickaxe.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StonePickaxe.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",E4D3C7C24AB289604DE9519B42255A40"
+msgctxt ",B21FC73345004348D94359B134849302"
 msgid "Stone Pickaxe"
 msgstr ""
 
@@ -18680,17 +19576,17 @@ msgctxt "AshItems,Tool_StonePickaxe_Meister.Name"
 msgid "Stone Pickaxe (meisterhaft)"
 msgstr "Stone Pickaxe (Masterwork)"
 
-#. Key:	9850C75041B36152C0971DABCDAADF3D
+#. Key:	F8D7AF464B1BF3D1A2FF46BE866E4C9D
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneShovel.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneShovel.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",9850C75041B36152C0971DABCDAADF3D"
+msgctxt ",F8D7AF464B1BF3D1A2FF46BE866E4C9D"
 msgid "Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand."
 msgstr ""
 
-#. Key:	B2A197EA4A2DBACD481813AD8E14E2C9
+#. Key:	3D3EB78B42B1BF5F87CFC2B99C3029D1
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneShovel.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneShovel.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",B2A197EA4A2DBACD481813AD8E14E2C9"
+msgctxt ",3D3EB78B42B1BF5F87CFC2B99C3029D1"
 msgid "Stone Shovel"
 msgstr ""
 
@@ -19282,17 +20178,17 @@ msgctxt ",B01A0956461B7C1D2492B68D007DFF39"
 msgid "Remote Bomb"
 msgstr ""
 
-#. Key:	EB86B8204D885412C239609659AC8426
+#. Key:	32A840594BF9821A50240C8682C7FA08
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bone_Hammer.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bone_Hammer.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",EB86B8204D885412C239609659AC8426"
+msgctxt ",32A840594BF9821A50240C8682C7FA08"
 msgid "Sometimes you can use someone's skull and a rotten stick to defend against enemies."
 msgstr ""
 
-#. Key:	3F15779F4EA3CF97B3991C9E266C2F0F
+#. Key:	D3A3E18245B44DB0E96E329244C30CCD
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bone_Hammer.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bone_Hammer.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",3F15779F4EA3CF97B3991C9E266C2F0F"
+msgctxt ",D3A3E18245B44DB0E96E329244C30CCD"
 msgid "Bone Hammer"
 msgstr ""
 
@@ -19310,17 +20206,17 @@ msgctxt "AshItems,Weapon_Bone_Hammer_Meister.Desc"
 msgid "Sometimes you can use someone\\'s skull and a rotten stick to defend against enemies. Qualität: meisterhaft."
 msgstr "Sometimes someone's skull and a rotten stick are enough to defend yourself. Quality: masterwork."
 
-#. Key:	9B0DC5AB4905A5F913D56C99D14A011E
+#. Key:	FF517F6044E16EDD39917CA67B23DE69
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bone_Polearm.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bone_Polearm.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",9B0DC5AB4905A5F913D56C99D14A011E"
+msgctxt ",FF517F6044E16EDD39917CA67B23DE69"
 msgid "It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power."
 msgstr ""
 
-#. Key:	B0D338E74CB4CC9CE73435B5BA8E3B01
+#. Key:	7AF5CCCF4E2EA32AF514F3A3226BA7FB
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bone_Polearm.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bone_Polearm.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",B0D338E74CB4CC9CE73435B5BA8E3B01"
+msgctxt ",7AF5CCCF4E2EA32AF514F3A3226BA7FB"
 msgid "Bone Polearm"
 msgstr ""
 
@@ -19338,45 +20234,45 @@ msgctxt "AshItems,Weapon_Bone_Polearm_Meister.Desc"
 msgid "It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power. Qualität: meisterhaft."
 msgstr "It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power. Quality: masterwork."
 
-#. Key:	A9A382E64234E60395F0D4B646075266
+#. Key:	77B40A874005BE4920F53A90106A72BC
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_BoneWeapon_001.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_BoneWeapon_001.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",A9A382E64234E60395F0D4B646075266"
+msgctxt ",77B40A874005BE4920F53A90106A72BC"
 msgid "This is someone's bone leg. Why it did not fall apart? Could be used as a weapon."
 msgstr "Someone's bone leg. Why hasn't it fallen apart? Could be used as a weapon."
 
-#. Key:	D1BEAD734384D2EBF6AE83A6F90520BA
+#. Key:	D39185364AFC570A2178A19AA6EA49F6
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_BoneWeapon_001.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_BoneWeapon_001.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",D1BEAD734384D2EBF6AE83A6F90520BA"
+msgctxt ",D39185364AFC570A2178A19AA6EA49F6"
 msgid "Bone Leg"
 msgstr ""
 
-#. Key:	1FF0F8AB4A24FF740FC2B49981813753
+#. Key:	150144C6444C1C67AC3B1DB343E07461
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_BoneWeapon_002.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_BoneWeapon_002.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",1FF0F8AB4A24FF740FC2B49981813753"
+msgctxt ",150144C6444C1C67AC3B1DB343E07461"
 msgid "This is someone's bone arm. Why it did not fall apart? Could be used as a weapon."
 msgstr "Someone's bone arm. Why hasn't it fallen apart? Could be used as a weapon."
 
-#. Key:	B4DA711D410AE42B47CBFBA9E2FCC27F
+#. Key:	D714D24C45374327CDF2609B07DCDCDB
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_BoneWeapon_002.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_BoneWeapon_002.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",B4DA711D410AE42B47CBFBA9E2FCC27F"
+msgctxt ",D714D24C45374327CDF2609B07DCDCDB"
 msgid "Bone Arm"
 msgstr ""
 
-#. Key:	A4643D524751394763A46D9BDF3AC952
+#. Key:	12E95C7C4F2134720DC3C18633BC098A
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bow.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bow.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",A4643D524751394763A46D9BDF3AC952"
+msgctxt ",12E95C7C4F2134720DC3C18633BC098A"
 msgid "Masters of the bow often is more dangerous than a man with a rifle."
 msgstr "A master of the bow is often more dangerous than a man with a rifle."
 
-#. Key:	539CF2D74418E0D337262B8BF4FB5C7C
+#. Key:	851BDE7D4569919E84F68D9988A01E75
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bow.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bow.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",539CF2D74418E0D337262B8BF4FB5C7C"
+msgctxt ",851BDE7D4569919E84F68D9988A01E75"
 msgid "Bow"
 msgstr ""
 
@@ -19408,17 +20304,17 @@ msgctxt ",5CC372954BD73DADB153F7A680F142C5"
 msgid "Broken Shovel"
 msgstr ""
 
-#. Key:	B124879A46BD44161E5F79AF073CEE17
+#. Key:	2161FEC94C115E7E44E3C687E4C8C4C6
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Club_001.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Club_001.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",B124879A46BD44161E5F79AF073CEE17"
+msgctxt ",2161FEC94C115E7E44E3C687E4C8C4C6"
 msgid "Simple wooden club."
 msgstr ""
 
-#. Key:	D4E2BBEA44FBEE0095024DBDF59A7B05
+#. Key:	E426B3ED430D90F4D41C70A1376F07BE
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Club_001.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Club_001.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",D4E2BBEA44FBEE0095024DBDF59A7B05"
+msgctxt ",E426B3ED430D90F4D41C70A1376F07BE"
 msgid "Wooden Club"
 msgstr ""
 
@@ -19450,31 +20346,31 @@ msgctxt "AshItems,Weapon_Club_001_Meister.Name"
 msgid "Wooden Club (meisterhaft)"
 msgstr "Wooden Club (Masterwork)"
 
-#. Key:	8C3CC152456C142E0108BDACEB991BB7
+#. Key:	85B321DB48F1B1EDC8D474B92EBE5BE3
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Crossbow.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Crossbow.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",8C3CC152456C142E0108BDACEB991BB7"
+msgctxt ",85B321DB48F1B1EDC8D474B92EBE5BE3"
 msgid "Heavy metal Crossbow. Cannot be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly."
 msgstr "Heavy metal crossbow. Cannot be reloaded while moving. Much stronger than a bow, but slow to fire."
 
-#. Key:	A9C2AC524B02962D727935872D3E64D8
+#. Key:	DEE6250A454AF437915F63861AE36AFA
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Crossbow.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Crossbow.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",A9C2AC524B02962D727935872D3E64D8"
+msgctxt ",DEE6250A454AF437915F63861AE36AFA"
 msgid "Heavy Crossbow"
 msgstr ""
 
-#. Key:	BADBFFFD48F8C08581E5CE973177FF57
+#. Key:	80C8F20E4DA56CF922224FB8F7B0ADF0
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Crossbow_002.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Crossbow_002.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",BADBFFFD48F8C08581E5CE973177FF57"
+msgctxt ",80C8F20E4DA56CF922224FB8F7B0ADF0"
 msgid "Light bone Crossbow. Can be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly."
 msgstr "Light bone crossbow. Can be reloaded while moving. Much stronger than a bow, but slow to fire."
 
-#. Key:	45105C294EF6A36CA1CE84B59E122947
+#. Key:	A7E537F746C1CB7E7361EAA24D8C07F9
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Crossbow_002.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Crossbow_002.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",45105C294EF6A36CA1CE84B59E122947"
+msgctxt ",A7E537F746C1CB7E7361EAA24D8C07F9"
 msgid "Bone Crossbow"
 msgstr ""
 
@@ -19534,17 +20430,17 @@ msgctxt ",27DC098D48B0994C6D153595806DA44D"
 msgid "Grenade Launcher"
 msgstr ""
 
-#. Key:	E9410F0D4CC14E459093EC8BAB184785
+#. Key:	A9311D414FD40CC835EF64B2DF01D45F
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Axe.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Axe.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",E9410F0D4CC14E459093EC8BAB184785"
+msgctxt ",A9311D414FD40CC835EF64B2DF01D45F"
 msgid "Reliable and very heavy metal boarding axe."
 msgstr ""
 
-#. Key:	947B5DE14B8CFED564242B9255AF5162
+#. Key:	73E3FF5F451D9BC949AE53945350871E
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Axe.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Axe.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",947B5DE14B8CFED564242B9255AF5162"
+msgctxt ",73E3FF5F451D9BC949AE53945350871E"
 msgid "Metal Axe"
 msgstr ""
 
@@ -19562,17 +20458,17 @@ msgctxt "AshItems,Weapon_Metal_Axe_Meister.Desc"
 msgid "Reliable and very heavy metal boarding axe. Qualität: meisterhaft."
 msgstr "Reliable and very heavy metal boarding axe. Quality: masterwork."
 
-#. Key:	54C4B6284AB74D571F6546A7902F83AC
+#. Key:	86DE78AE4897883750B4F9B19337B658
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Hammer.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Hammer.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",54C4B6284AB74D571F6546A7902F83AC"
+msgctxt ",86DE78AE4897883750B4F9B19337B658"
 msgid "Heavy metal hammer. Can drive large nails. Or smash skeletal skulls."
 msgstr ""
 
-#. Key:	01EE10214BEC33B40023D692957A9C7E
+#. Key:	C463EDAB4C4FD4E37C62E4BEABD5791D
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Hammer.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Hammer.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",01EE10214BEC33B40023D692957A9C7E"
+msgctxt ",C463EDAB4C4FD4E37C62E4BEABD5791D"
 msgid "Metal Hammer"
 msgstr ""
 
@@ -19590,17 +20486,17 @@ msgctxt "AshItems,Weapon_Metal_Hammer_Meister.Desc"
 msgid "Heavy metal hammer. Can drive large nails. Or smash skeletal skulls. Qualität: meisterhaft."
 msgstr "Heavy metal hammer. Can drive large nails. Or smash skeletal skulls. Quality: masterwork."
 
-#. Key:	D5CDFA3141AD60AC065A13BB7D8A0D8E
+#. Key:	2145F90B4907323EBB52478AE4736C16
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Polearm.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Polearm.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",D5CDFA3141AD60AC065A13BB7D8A0D8E"
+msgctxt ",2145F90B4907323EBB52478AE4736C16"
 msgid "A dangerous and sharp weapon. A rarity in the hands of a pirate."
 msgstr ""
 
-#. Key:	2CABED0640A7EB4BC25462897BA95691
+#. Key:	B1415BA341ACE2ECA9F1E999C75C2EF7
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Polearm.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Polearm.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",2CABED0640A7EB4BC25462897BA95691"
+msgctxt ",B1415BA341ACE2ECA9F1E999C75C2EF7"
 msgid "Metal Polearm"
 msgstr ""
 
@@ -19618,17 +20514,17 @@ msgctxt "AshItems,Weapon_Metal_Polearm_Meister.Desc"
 msgid "A dangerous and sharp weapon. A rarity in the hands of a pirate. Qualität: meisterhaft."
 msgstr "A dangerous and sharp weapon. A rarity in the hands of a pirate. Quality: masterwork."
 
-#. Key:	5AE859EE42B40B561AB269927D6D37D8
+#. Key:	A57E65114BB5CEE7F82FDAA9A8762B1F
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_MetalSpear.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_MetalSpear.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",5AE859EE42B40B561AB269927D6D37D8"
+msgctxt ",A57E65114BB5CEE7F82FDAA9A8762B1F"
 msgid "A powerful spear tipped with metal."
 msgstr ""
 
-#. Key:	038BD7ED425923DCAC34979693FBA95E
+#. Key:	B2B224D34CA0F5EC8197BFA1442E3B6E
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_MetalSpear.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_MetalSpear.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",038BD7ED425923DCAC34979693FBA95E"
+msgctxt ",B2B224D34CA0F5EC8197BFA1442E3B6E"
 msgid "Metal Spear"
 msgstr ""
 
@@ -19702,59 +20598,59 @@ msgctxt ",BD119D484DB3EBEDD1586B956DC3AF2A"
 msgid "Long Rifle"
 msgstr ""
 
-#. Key:	AAC65D7447F8091B94F7EDBC9BCFF8E9
+#. Key:	F0A1C59147EAE28321BD11B57B137E40
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Starfish_Axe.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Starfish_Axe.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",AAC65D7447F8091B94F7EDBC9BCFF8E9"
+msgctxt ",F0A1C59147EAE28321BD11B57B137E40"
 msgid "A dangerous and makeshift weapon made of wood, cloth and starfish."
 msgstr ""
 
-#. Key:	2D8E31254214ADFE44C9E289D1A32807
+#. Key:	8A39ECFA4BE07F372596A4B0DE1322E3
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Starfish_Axe.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Starfish_Axe.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",2D8E31254214ADFE44C9E289D1A32807"
+msgctxt ",8A39ECFA4BE07F372596A4B0DE1322E3"
 msgid "Starfish Axe"
 msgstr ""
 
-#. Key:	939F98154A7EF9930482658D4CB8D29E
+#. Key:	DC01E4CC40D1D8F4BC76E4904E943617
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",939F98154A7EF9930482658D4CB8D29E"
+msgctxt ",DC01E4CC40D1D8F4BC76E4904E943617"
 msgid "Metal curved sword. The undisputed ruler of short-range combat."
 msgstr ""
 
-#. Key:	F0C251984A42F86A0F25CCB1700671E0
+#. Key:	F5DD47E643D4A4008198DBBDEF0893CB
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",F0C251984A42F86A0F25CCB1700671E0"
+msgctxt ",F5DD47E643D4A4008198DBBDEF0893CB"
 msgid "Curved Sword"
 msgstr ""
 
-#. Key:	FE1C502849FA40882F51E1889A418AF6
+#. Key:	8FD3E42D48C9FE1A278FB69CFF45F7E9
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_002.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_002.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",FE1C502849FA40882F51E1889A418AF6"
+msgctxt ",8FD3E42D48C9FE1A278FB69CFF45F7E9"
 msgid "Rapier. The undisputed ruler of short-range combat."
 msgstr ""
 
-#. Key:	D7F533B6460705EB47788E88B9B887FE
+#. Key:	75A6CDFB4AE5FB4542F7B090B76D2498
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_002.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_002.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",D7F533B6460705EB47788E88B9B887FE"
+msgctxt ",75A6CDFB4AE5FB4542F7B090B76D2498"
 msgid "Rapier"
 msgstr ""
 
-#. Key:	7F56142D461AB7C3C0E19E8CEE81100C
+#. Key:	0AB5334F4AFDB815C2A103B537A40F59
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_003.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_003.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",7F56142D461AB7C3C0E19E8CEE81100C"
+msgctxt ",0AB5334F4AFDB815C2A103B537A40F59"
 msgid "Reliable metal sword adorned with gold. The undisputed ruler of short-range combat."
 msgstr ""
 
-#. Key:	D4900E244C161791BB3885A37B12D493
+#. Key:	783C051F44F7DF3844B589958CFC1F07
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_003.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_003.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",D4900E244C161791BB3885A37B12D493"
+msgctxt ",783C051F44F7DF3844B589958CFC1F07"
 msgid "Sword"
 msgstr ""
 
@@ -19772,6 +20668,20 @@ msgctxt "AshItems,Weapon_Sword_Gut.Name"
 msgid "Curved Sword (gut)"
 msgstr "Curved Sword (Fine)"
 
+#. Key:	Weapon_Sword_Legend.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Legend.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Legend.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+msgctxt "AshItems,Weapon_Sword_Legend.Desc"
+msgid "Uralte Klinge mit Bronzegriff und dunkelrotem Stein. Wer sie führt, schlägt mit dem Gewicht vieler Hände."
+msgstr "Uralte Klinge mit Bronzegriff und dunkelrotem Stein. Wer sie führt, schlägt mit dem Gewicht vieler Hände."
+
+#. Key:	Weapon_Sword_Legend.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Legend.Name_6_4BDAD3B24B564228353D28A42C703448
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Legend.Name_6_4BDAD3B24B564228353D28A42C703448
+msgctxt "AshItems,Weapon_Sword_Legend.Name"
+msgid "Ahnenklinge"
+msgstr "Ahnenklinge"
+
 #. Key:	Weapon_Sword_Meister.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -19786,45 +20696,101 @@ msgctxt "AshItems,Weapon_Sword_Meister.Name"
 msgid "Curved Sword (meisterhaft)"
 msgstr "Curved Sword (Masterwork)"
 
-#. Key:	2FEA1A2546951C5C19EEF4B5284AAD41
+#. Key:	Weapon_Sword_Steel.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+msgctxt "AshItems,Weapon_Sword_Steel.Desc"
+msgid "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh."
+msgstr "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh."
+
+#. Key:	Weapon_Sword_Steel.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel.Name_6_4BDAD3B24B564228353D28A42C703448
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel.Name_6_4BDAD3B24B564228353D28A42C703448
+msgctxt "AshItems,Weapon_Sword_Steel.Name"
+msgid "Stahlschwert"
+msgstr "Stahlschwert"
+
+#. Key:	Weapon_Sword_Steel_Gut.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+msgctxt "AshItems,Weapon_Sword_Steel_Gut.Desc"
+msgid "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh. Qualität: gut."
+msgstr "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh. Qualität: gut."
+
+#. Key:	Weapon_Sword_Steel_Gut.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel_Gut.Name_6_4BDAD3B24B564228353D28A42C703448
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel_Gut.Name_6_4BDAD3B24B564228353D28A42C703448
+msgctxt "AshItems,Weapon_Sword_Steel_Gut.Name"
+msgid "Stahlschwert (gut)"
+msgstr "Stahlschwert (gut)"
+
+#. Key:	Weapon_Sword_Steel_Meister.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+msgctxt "AshItems,Weapon_Sword_Steel_Meister.Desc"
+msgid "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh. Qualität: meisterhaft."
+msgstr "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh. Qualität: meisterhaft."
+
+#. Key:	Weapon_Sword_Steel_Meister.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel_Meister.Name_6_4BDAD3B24B564228353D28A42C703448
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel_Meister.Name_6_4BDAD3B24B564228353D28A42C703448
+msgctxt "AshItems,Weapon_Sword_Steel_Meister.Name"
+msgid "Stahlschwert (meisterhaft)"
+msgstr "Stahlschwert (meisterhaft)"
+
+#. Key:	Weapon_Sword_Wood.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Wood.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Wood.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+msgctxt "AshItems,Weapon_Sword_Wood.Desc"
+msgid "Übungsschwert aus Hartholz. Schlägt stumpf, aber besser als die bloße Faust."
+msgstr "Übungsschwert aus Hartholz. Schlägt stumpf, aber besser als die bloße Faust."
+
+#. Key:	Weapon_Sword_Wood.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Wood.Name_6_4BDAD3B24B564228353D28A42C703448
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Wood.Name_6_4BDAD3B24B564228353D28A42C703448
+msgctxt "AshItems,Weapon_Sword_Wood.Name"
+msgid "Holzschwert"
+msgstr "Holzschwert"
+
+#. Key:	D3F5D0AF4DDF0FA1F13AE8B8460FE1AC
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_ThrowingBlade.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_ThrowingBlade.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",2FEA1A2546951C5C19EEF4B5284AAD41"
+msgctxt ",D3F5D0AF4DDF0FA1F13AE8B8460FE1AC"
 msgid "The taverns tell that the first such blade was brought from somewhere far away, from a land of high green mountains."
 msgstr ""
 
-#. Key:	9388F6DE480D6394EBADCB84D867D2F9
+#. Key:	BE8574AF43C1C17FB3A4C282492F4157
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_ThrowingBlade.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_ThrowingBlade.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",9388F6DE480D6394EBADCB84D867D2F9"
+msgctxt ",BE8574AF43C1C17FB3A4C282492F4157"
 msgid "Throwing Blade"
 msgstr ""
 
-#. Key:	6BCA159142BE3DDDEA35CEA91D9C8860
+#. Key:	459420CD45B90F56335AA69D31C297A5
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Torch.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Torch.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",6BCA159142BE3DDDEA35CEA91D9C8860"
+msgctxt ",459420CD45B90F56335AA69D31C297A5"
 msgid "Your best friend in the dark. Handmade one. Provides light."
 msgstr "Your best friend in the dark. Handmade. Gives light."
 
-#. Key:	AC2FADC94CA3FA367467A2B6C5DCAC23
+#. Key:	E0F67A9A47044A1C33A843988EAB845C
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Torch.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Torch.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",AC2FADC94CA3FA367467A2B6C5DCAC23"
+msgctxt ",E0F67A9A47044A1C33A843988EAB845C"
 msgid "Torch"
 msgstr ""
 
-#. Key:	59A5D91C4C8EF8217B0182B3AE65E689
+#. Key:	129F64944A1A97F6AB425A868AA45377
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_WoodenSpear.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_WoodenSpear.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",59A5D91C4C8EF8217B0182B3AE65E689"
+msgctxt ",129F64944A1A97F6AB425A868AA45377"
 msgid "Simple wooden spear. An easily made melee weapon."
 msgstr ""
 
-#. Key:	286F3067485E0BC9DDF1588F8199B434
+#. Key:	41603DC34662AA7DF8B4C191FF8EF08E
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_WoodenSpear.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_WoodenSpear.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",286F3067485E0BC9DDF1588F8199B434"
+msgctxt ",41603DC34662AA7DF8B4C191FF8EF08E"
 msgid "Wooden Spear"
 msgstr ""
 

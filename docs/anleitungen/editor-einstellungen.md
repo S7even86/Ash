@@ -2609,5 +2609,8 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
   `staerke`); `Anwenden` setzt Texturen über die dynamischen Instanzen (`SetzeMaske`), weil es `SetTextureParameterValueOnMaterials` am Mesh nicht gibt.
   Alter: Haar-Melanin/Rötung aller Schichten mit Stufe³ Richtung 0,12/0 (halbe Werte wirken blond), Haut `AshAge` + „Micro Skin Normal Strength“.
   Die Geschlechts-Zeile heißt im Fenster `FRowG` (Zeile 8 ist Narbe).
+- **Texte des Figur-Fensters:** `python Tools/figur_texte.py` schreibt `fig_*` (Beschriftungen, Knöpfe) und `figv_<row>` (alle Teile-/Farben-Zeilen, name_de/name_en)
+  nach `ash_ui_strings.csv`; dann `setup_ui_style.py`, `lokalisierung.sh sammeln`, `po_fuellen.py`, `lokalisierung.sh uebersetzen`. Neue Zeile in der
+  Teile-/Farben-Tabelle = figur_texte.py erneut laufen lassen, sonst zeigt das Fenster „MISSING STRING TABLE ENTRY“.
 - **DSL-Lehren:** Funktionen mit Ablauf-Pin immer `bind`en, nie inline; eine positionale Rückgabe-Liste; `MakeArray` nur ein Pin (Clear+Add);
   kein `%` (Floor + Differenz); eigene Ereignisse ohne typisierte Parameter; `Set*ParameterValueonMaterials` statt MID-Casts.

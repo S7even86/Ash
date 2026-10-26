@@ -390,3 +390,82 @@ opt_r100,100 %,100 %
 opt_r85,85 %,85 %
 opt_r70,70 %,70 %
 opt_r50,50 %,50 %
+fig_geschlecht,GESCHLECHT,GENDER
+fig_mann,MANN,MAN
+fig_kopf,KOPF,HEAD
+fig_hautton,HAUT,SKIN
+fig_haar,HAAR,HAIR
+fig_haarfarbe,HAARFARBE,HAIR COLOR
+fig_bart,BART,BEARD
+fig_bartfarbe,BARTFARBE,BEARD COLOR
+fig_brauen,BRAUEN,BROWS
+fig_augen,AUGEN,EYES
+fig_narbe,NARBE,SCAR
+fig_taetowierung,TÄTOWIERUNG,TATTOO
+fig_sommersprossen,SOMMERSPROSSEN,FRECKLES
+fig_alter,ALTER,AGE
+fig_schmutz,SCHMUTZ,GRIME
+fig_drehen_l,‹ DREHEN,‹ TURN
+fig_drehen_r,DREHEN ›,TURN ›
+fig_gesicht,GESICHT,FACE
+fig_ganz,GANZ,FULL
+fig_zufall,ZUFALL,RANDOM
+figv_Kopf_K1,Kopf 1,Head 1
+figv_Kopf_K2,Kopf 2,Head 2
+figv_Kopf_K3,Kopf 3,Head 3
+figv_Kopf_K4,Kopf 4,Head 4
+figv_Haar_Keins,Kahl,Bald
+figv_Haar_BrushCut,Bürstenschnitt,Brush cut
+figv_Haar_BuzzCut,Stoppeln,Buzz cut
+figv_Haar_Messy,Zerzaust,Messy
+figv_Haar_PulledBack,Zurückgekämmt,Pulled back
+figv_Haar_Layered,Halblang,Layered
+figv_Haar_Lang,Lang,Long
+figv_Haar_Balding,Schütter,Balding
+figv_Bart_Keiner,Rasiert,Shaved
+figv_Bart_Stoppeln,Stoppeln,Stubble
+figv_Bart_Kurz,Kurz,Short
+figv_Bart_Curly,Lockig,Curly
+figv_Bart_Voll,Vollbart,Full beard
+figv_Bart_Kinn,Kinnbart,Goatee
+figv_Brauen_FlatThick,Kräftig,Thick
+figv_Brauen_Dense,Dicht,Dense
+figv_Brauen_Shaded,Fein,Fine
+figv_Narbe_Keine,Keine,None
+figv_Narbe_Braue,Braue,Brow
+figv_Narbe_Wange,Wange,Cheek
+figv_Narbe_Lippe,Lippe,Lip
+figv_Taetowierung_Keine,Keine,None
+figv_Taetowierung_Stirn,Stirnband,Brow band
+figv_Taetowierung_Wange,Wangenstriche,Cheek marks
+figv_Taetowierung_Hals,Halsrune,Neck rune
+figv_Sommersprossen_Keine,Keine,None
+figv_Sommersprossen_Leicht,Leicht,Light
+figv_Sommersprossen_Stark,Stark,Strong
+figv_Alter_Jung,Jung,Young
+figv_Alter_Mittel,Mittel,Middle-aged
+figv_Alter_Reif,Reif,Mature
+figv_Alter_Alt,Alt,Old
+figv_Schmutz_Sauber,Sauber,Clean
+figv_Schmutz_Leicht,Leicht,Light
+figv_Schmutz_Stark,Stark,Heavy
+figv_Haut_Hell,Hell,Fair
+figv_Haut_Blass,Blass,Pale
+figv_Haut_Mittel,Mittel,Medium
+figv_Haut_Gebraeunt,Gebräunt,Tanned
+figv_Haut_Braun,Braun,Brown
+figv_Haut_Dunkel,Dunkel,Dark
+figv_Haarfarbe_Schwarz,Schwarz,Black
+figv_Haarfarbe_Dunkelbraun,Dunkelbraun,Dark brown
+figv_Haarfarbe_Braun,Braun,Brown
+figv_Haarfarbe_Kastanie,Kastanie,Chestnut
+figv_Haarfarbe_Rot,Rot,Red
+figv_Haarfarbe_Dunkelblond,Dunkelblond,Dark blond
+figv_Haarfarbe_Blond,Blond,Blond
+figv_Haarfarbe_Grau,Grau,Grey
+figv_Augen_Braun,Braun,Brown
+figv_Augen_Haselnuss,Haselnuss,Hazel
+figv_Augen_Gruen,Grün,Green
+figv_Augen_Blau,Blau,Blue
+figv_Augen_Grau,Grau,Grey
+figv_Augen_Dunkel,Dunkel,Dark

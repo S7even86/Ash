@@ -1,4 +1,113 @@
 quelle,en,de,ort
+A warm thread of world mana closes fresh wounds. The land gives up a little of its strength for it.,,fehlt,/Game/Ash/Core/Localization/ST_AshSpellInfo.ST_AshSpellInfo
+Seal by the River,,fehlt,/Game/Ash/Core/Localization/ST_AshSpellInfo.ST_AshSpellInfo
+Healing and Warding,,fehlt,/Game/Ash/Core/Localization/ST_AshSpellInfo.ST_AshSpellInfo
+Not found yet. A seal somewhere in the valley knows this spell.,,fehlt,/Game/Ash/Core/Localization/ST_AshSpellInfo.ST_AshSpellInfo
+Host your own world,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Friends list and invite code follow after the co-op test.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Your backpack,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+In backpack: {0},,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+from {0} level {1},,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+{0} is working here,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Feedback opens the test page in the browser · code ASH-07,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+The leader has fallen. The village breathes again – but the seal is not yet whole.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+The valley has grown quieter. The seal waits for its remaining runes.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+You let the leader go. The village breathes again – but the seal is not yet whole.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Thank you for testing.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+End of the slice,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Arrives with the seal chain.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Doors and windows,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Host a world,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Torch or lantern,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+{0} · {1} of {2} ingredients,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+You are asleep · {0} of {1} · WASD to get up,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Take it out of the hotbar first.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+On the map,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Sleep · skips the night,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Group · {0} of 4,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Group · {0} of {1},,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Invite via the Steam friends list,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Back to the main menu?,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+host only,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Quit the game?,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+The world ends for everyone.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Save rule arrives with package 8,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Skills and professions,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+has left the world,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Skills arrive with package 9,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+sleeping · {0} of {1},,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+The host has closed the world.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+{0} has left the world.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+The connection to the host was lost.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+On,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Character follows – same body for now,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Into the valley,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Your character,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+in the valley,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Wood and building,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Leather and tailoring,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+{0} cannot be repaired here.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Click a damaged item in the workbench slots.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+{0} is not damaged.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Only the host saves. Saved; timed saving arrives with package 8.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Saved; the HUD reads this setting from package 14.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Show the compass at the top centre.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Full shows all bars and hints. Slim keeps only the essentials. Off hides the HUD except messages.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Floating numbers on hits. Saved; takes effect from package 14.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Rain drops on the camera. Saved; takes effect with the weather rework.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Esc Back · F Defaults (this page only),,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Field of view first person,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+How wide the first-person view is (70 to 110 degrees). Applies at once.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Field of view third person,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+How wide the shoulder camera is (70 to 110 degrees). Saved.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Saved; key hints read this setting from package 14.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+"Full, slim or off.",,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+This page follows in the next step; until then the ESRPG settings apply.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Soft ambient light. Off saves a lot of GPU time.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Global illumination on or off (off is faster).,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Numbers on bars,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+"The world is rendered smaller and upscaled sharply; HUD and text stay sharp. Lower = more frames per second (100 % ≈ 63, 85 % ≈ 70, 70 % ≈ 78, 50 % ≈ 88 in the editor). Applies at once.",,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Saved; subtitles arrive with dialogues (package 14).,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Size of all text in the game.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Small · Medium · Large. Saved; takes effect on windows and HUD from package 14.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Low halves the rain drops. Saved; takes effect with the weather rework.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+By hand,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Ruin of the order,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Drink regularly: river and lake water is drinkable – filling a bottle or waterskin saves trips.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+No flag no building: place your flag first – bedroll and campfire work anywhere.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+The hotbar sits on 1 to 9 – F takes the torch in hand.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+"Tab opens the inventory, J the journal, M the map and K the skills.",,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Q and E page through the tabs of open windows.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Every tree can be felled – you need the wood for workbench and house.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Wet clothes chill you: fire and a roof keep you warm.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Level {0} of 10 · {1} / {2} experience · grows by {3},,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Skills unchanged · grave on map and compass,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Your grave lies {0}.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+You wake up at your bedroll,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+You wake up at your bed,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+You wake up {0},,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+You wake up at the starting point,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+You wake up in the village,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+A companion can help you up (hold E),,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+A companion can help you up (hold E) · Hold Space: give up,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Draws from the area,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+decays in {0} min,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Without a flag only bedroll and campfire,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+{0} left in the stack,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+arrives with package 9,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Put on slot 6,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+Everyone has to agree. No vote counts as no.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+for,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+You died,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+The spellbook arrives with package 10.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+You are asleep,,fehlt,/Game/Ash/UI/HUD/WBP_AshSleepHint.WBP_AshSleepHint_C:WidgetTree.SleepText.Text
+INTO THE VALLEY,,fehlt,/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.GoBtnText.Text
+YOUR CHARACTER,,fehlt,/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.TitleText.Text
+The night passes …,,fehlt,/Game/Ash/UI/WBP_AshSleepFade.WBP_AshSleepFade_C:WidgetTree.SleepText.Text
+"Fill every water container in inventory and hotbar (waterskin, clay jug, glass bottle; empty jars become glass bottles)",,fehlt,/Game/Ash/UI/WBP_AshWaterStorageContainer.WBP_AshWaterStorageContainer_C:WidgetTree.BtnFill.ToolTipText
+"Repair the selected item: click it in the slot first (frame), the cost is shown above",,fehlt,/Game/Ash/UI/WBP_AshWorkbenchContainer.WBP_AshWorkbenchContainer_C:WidgetTree.BtnRepair.ToolTipText
+"Repair everything damaged in the workbench slots (costs half the missing material, first from the workbench, then from the inventory)",,fehlt,/Game/Ash/UI/WBP_AshWorkbenchContainer.WBP_AshWorkbenchContainer_C:WidgetTree.BtnRepairAll.ToolTipText
+Click an item in the slot to repair it on its own.,,fehlt,/Game/Ash/UI/WBP_AshWorkbenchContainer.WBP_AshWorkbenchContainer_C:WidgetTree.RepairInfo.Text
 Kasten mit ESRPG-Rahmen,fehlt,,/Game/Ash/UI/Windows/WBP_AshStyleProbe.WBP_AshStyleProbe_C:WidgetTree.FrameText.Text
 "Fließtext mit Umlauten: Größe, Übung (19 px)",fehlt,,/Game/Ash/UI/Windows/WBP_AshStyleProbe.WBP_AshStyleProbe_C:WidgetTree.Txt19.Text
 Überschrift (28 px),fehlt,,/Game/Ash/UI/Windows/WBP_AshStyleProbe.WBP_AshStyleProbe_C:WidgetTree.Txt28.Text
@@ -19,6 +128,297 @@ Auto Start Build Mode: {AutoStartBuildMode}
 Grid Mode: {GridMode}
 Props Grid Mode: {PropsGridMode}
 Displayed Floor: {DisplayedFloor}",,fehlt,/Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent.BP_BuildingComponent_C:GetDebugInformation [Script Bytecode]
+Building requirements are not met.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent.BP_BuildingComponent_C:TryStartBuildObject [Script Bytecode]
+Protection from heat through the clothing you wear.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Attributes.DT_Attributes.Ash.Attributes.HeatResist.Description_7_A8FAF2DE45BB5DF0BA26E5AD96ECEE1F
+Protection from cold through the clothing you wear.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Attributes.DT_Attributes.Ash.Attributes.Insulation.Description_7_A8FAF2DE45BB5DF0BA26E5AD96ECEE1F
+Maximum number of inventory slots.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Attributes.DT_Attributes.EasyRPG.Attributes.Base.InventorySlots.Description_7_A8FAF2DE45BB5DF0BA26E5AD96ECEE1F
+The radius in which explosion damage is dealt.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Attributes.DT_Attributes.EasyRPG.Attributes.Weapon.ExplosiveFalloffRadius.Description_7_A8FAF2DE45BB5DF0BA26E5AD96ECEE1F
+The radius in which full explosion damage is dealt.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Attributes.DT_Attributes.EasyRPG.Attributes.Weapon.ExplosiveInnerRadius.Description_7_A8FAF2DE45BB5DF0BA26E5AD96ECEE1F
+Organic fertilizer for crop plots so plants grow.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.AlchemicalCauldron_Fertilizer.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Small round death balls. Ammunition for the blunderbuss.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ammo_Blunderbuss.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Small round death balls. Ammunition for pistols.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ammo_Pistol.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Small round death balls. Ammunition for the rifle.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ammo_Rifle.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A heavy iron anvil. Here lumps become ingots and ingots become tools.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Anvil.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+An arrow with a forged iron tip.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_ArrowIron.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+An arrow with a hardened steel tip. Pierces almost anything.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_ArrowSteel.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A sharpened stick. Cheap and weak.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_ArrowWood.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Linen strips with yarrow. Stops bleeding.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Bandage.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"Rolled-up hides. Sleep and save in the wild, but no fixed return point after death.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Bedroll.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Fans the fire. Next to the anvil: steel tier.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Bellows.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Ceiling and floor for the upper storey.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Ceiling.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A wall with an opening for a door.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_DoorFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A low railing for edges and stairs.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Fence.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+The load-bearing floor of every house. Needs firm ground.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Foundation.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A sloped way up onto a foundation.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Ramp.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A sloped roof of wood and straw.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Roof.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A triangular wall under the ridge of the roof.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofWall.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Stairs to the next storey.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stairs.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A solid ceiling and floor for the upper storey.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Ceiling.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A stone wall with an opening for a door.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_DoorFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A low parapet of stone.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Fence.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"A masonry floor, far sturdier than wood.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Foundation.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A masonry way up onto a foundation.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Ramp.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"A sloped roof of planks, tighter than straw.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Roof.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A triangular stone wall under the ridge of the roof.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofWall.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Masonry stairs to the next storey.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Stairs.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A flat half roof of planks.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TopRoof.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Half a stone ceiling for corners.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleCeiling.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Half a stone foundation for corners.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleFoundation.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"Stone wall under a sloped roof, left side.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleWall_Left.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"Stone wall under a sloped roof, right side.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleWall_Right.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A masonry wall with wooden beams.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Wall.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A stone wall with an opening for a window.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_WindowFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A flat half roof of wood and straw.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TopRoof.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Half a ceiling for corners.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleCeiling.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Half a foundation for corners and bay windows.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleFoundation.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"Wall under a sloped roof, left side.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleWall_Left.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"Wall under a sloped roof, right side.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleWall_Right.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A full wall of planks.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Wall.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A wall with an opening for a window.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_WindowFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A fired clay jug. Holds 5 sips.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_ClayJug.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Shaped from clay. Fire it at a campfire or in a kiln.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_ClayJugRaw.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A hammer with a copper head for building and repairing.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_CopperHammer.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A hatchet with a copper blade. Fells trees faster than stone.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_CopperHatchet.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A hoe with a copper blade. Loosens the soil.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_CopperHoe.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Forged copper for copper-tier tools.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_CopperIngot.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A knife with a copper blade. Sharper and more durable than the stone knife.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_CopperKnife.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Smelted from copper ore in the furnace. Forge it into an ingot at the anvil.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_CopperLump.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A pickaxe with a copper head. Breaks stone and ore faster than stone.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_CopperPickaxe.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Hot embers for steel. Next to the furnace: steel lumps.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Forge.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Sharpens blades: +10 % damage for the next 50 hits.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Grindstone.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A tough ash-wood handle for steel-tier tools.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HandleAsh.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A hard oak handle for iron-tier tools.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HandleOak.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A carved handle for copper-tier tools.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HandleWood.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A heavy hammer with an iron head for building and repairing.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_IronHammer.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A hoe with an iron blade. Loosens the soil.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_IronHoe.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A knife with an iron blade.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_IronKnife.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Smelted from iron ore in the furnace. Forge it into an ingot at the anvil.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_IronLump.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"A large metal pickaxe for mining stone, flint, ore and more.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_IronPickaxe.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A sharpened stone on a wooden handle. For butchering hunted animals.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Knife.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Tanned hide. Tough and weatherproof.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Leather.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"A doublet of tanned leather. Warms, protects and keeps out the rain.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Leather_Body.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Feste Stiefel aus gegerbtem Leder. Trocken und warm.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Leather_Feet.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Trousers of tanned leather. Tough and weatherproof.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Leather_Legs.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Coarse linen woven from plant fiber.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Linen.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A simple linen shirt. Airy and hardly warm.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Linen_Body.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Einfache Schuhe aus Leinen und Leder.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Linen_Feet.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Simple linen trousers. Airy and hardly warm.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Linen_Legs.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Twisted string of hemp or flax. Replaces animal sinew for bows and bindings.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_PlantString.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A tub of water for quenching. Next to the anvil: iron tier.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_QuenchTrough.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A hammer with a steel head for building and repairing.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelHammer.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A hatchet with a steel blade. Fells trees fastest.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelHatchet.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A hoe with a steel blade. Loosens the soil.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelHoe.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Hard steel for the best tools.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelIngot.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A knife with a steel blade. Sharp and hard to dull.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelKnife.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Iron smelted with charcoal. Forge it into an ingot at the anvil.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelLump.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A pickaxe with a steel head. Breaks stone and ore fastest.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelPickaxe.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A shovel with a steel blade.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelShovel.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh.",fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelSword.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Bundled dry stalks. Thatches roofs and burns well.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Straw.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A leather skin for water. Holds 3 sips and slowly leaks.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Waterskin.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"Übungsschwert aus Hartholz. Schlägt stumpf, aber besser als die bloße Faust.",fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_WoodSword.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A thick wool doublet. Keeps you warm even on cold nights.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Wool_Body.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Wool trousers. Keep you warm.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Wool_Legs.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Wooden chicken coop. This is where eggs turn into chickens.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Building_Farming_ChickenCoop.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Put food in here to feed the pigs. Pigs eat beets.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Building_Farming_PigFeeder.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+The usual wooden gate.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Building_SpikedWall_Gate.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Fills water bottles on its own.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Building_WaterStorage.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+The building plan is used to build twig structures.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Character_BuildingPlan.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"Needs wood, palm leaves or similar to run. Put unrefined resources in to refine them.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Character_Furnace.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"This opens and closes the door lock. If you lose it, you lose access to the door.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Character_Key.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"For personal use only. You need a key to open it. Don't lose the key, or craft a new one!",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Character_SimpleDoorLock.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"A large stone pickaxe for mining stone, flint, ore and more.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Character_StonePickaxe.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"Your flag. Within its radius the land is yours, and only there can you build. Bedroll and campfire work anywhere.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Character_Totem.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"You didn't say 'best-dressed buccaneer', but if people say it about you, let them.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Equipment_Body.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Hands that do dark deeds need gloves to match.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Equipment_Hands.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"Getting your hands dirty is for dishonourable types, so wear these gloves and feign innocence.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Equipment_LightLeatherGloves.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A half inclined roof made of wood and palm leaves.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Modular_Half_Roof.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+An inclined roof made of wood and palm leaves.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Modular_Roof.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A half inclined roof made of wooden planks.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Modular_Stone_Half_Roof.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+An inclined roof made of wooden planks.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Modular_Stone_Roof.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Sophisticated device. Must be some kind of voodoo. Or is it? Use it with the Remote Bomb and give your enemies a feast!,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Tool_Detonator.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A watering can for your plant pots.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Usable_WateringCan.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A bomb never changes. The best gift for your enemy!,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Weapon_Bomb.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+A master of the bow is often more dangerous than a man with a rifle.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Weapon_Bow.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"Heavy metal crossbow. Cannot be reloaded while moving. Much stronger than a bow, but slow to fire.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Weapon_Crossbow.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"Light bone crossbow. Can be reloaded while moving. Much stronger than a bow, but slow to fire.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Weapon_Crossbow_002.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Handmade grenade launcher. Fires grenades that can explode on impact.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Weapon_GrenadeLauncher.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Your best friend in the dark. Handmade. Gives light.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Weapon_Torch.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"This bed may not be the most comfortable, but it serves as your respawn point.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Workbench_Bed.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Restricts the door to authorized players. Better than a simple lock.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Workbench_MetalDoorLock.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Ordinary worms. Voodoo pirates use them for the most horrible spells (but that's just a rumour).,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ammo_Worms.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Sweet blackberries from the forest edge. Ease hunger a little and spoil quickly.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Berries.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Small blue berries from the undergrowth. Ease hunger a little and spoil quickly.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Berries_Blueberry.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Soft red berries on thorny canes. Ease hunger a little and spoil quickly.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Berries_Raspberry.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Mushy and sour. Better not eat it.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Berries_Spoiled.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Animal bone. Material for knives and tools.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bone.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+An ancient bow of unknown origin. Its arrows fly far and strike deep.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Legend.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A simple linen shirt. Airy and hardly warm. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Body_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A simple linen shirt. Airy and hardly warm. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Body_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Simple linen trousers. Airy and hardly warm. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Legs_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Simple linen trousers. Airy and hardly warm. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Legs_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Long, tough stalks. Made into linen and string.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Flax.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"A thick animal hide. Warm, but must be tanned for leather.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Fur.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A hard hardwood handle for iron-tier tools.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Handle_Oak.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Tough hemp stalks. Their fibres make strong strings and ropes.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Hemp.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A tall plant with violet hooded flowers. Highly poisonous – the base for poison arrows.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Herb_Aconite.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Soft forest moss. Soaks up blood and water.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Herb_Moss.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Stings the skin but strengthens the body. Its fibres can be spun.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Herb_Nettle.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A healing herb with white umbels. Stops bleeding.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Herb_Yarrow.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A knife with a copper blade. Sharper and more durable than the stone knife. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Knife_Copper_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A knife with a copper blade. Sharper and more durable than the stone knife. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Knife_Copper_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A sharpened stone on a wooden handle. For butchering hunted animals. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Knife_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A knife with an iron blade. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Knife_Iron_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A knife with an iron blade. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Knife_Iron_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A sharpened stone on a wooden handle. For butchering hunted animals. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Knife_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A knife with a steel blade. Sharp and hard to dull. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Knife_Steel_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A knife with a steel blade. Sharp and hard to dull. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Knife_Steel_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A red cap with white spots. Poisonous – do not eat. An ingredient for potions and poisons.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Mushroom_FlyAgaric.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Honey-yellow mushrooms in clusters on deadwood. Edible, but spoils soon.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Mushroom_Honey.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"A firm, nutty edible mushroom from the conifer forest. Filling, but spoils soon.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Mushroom_Porcini.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Slimy and foul-smelling. Better not eat it.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Mushroom_Spoiled.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Greenish tarnished ore. Smelted in the furnace.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Ore_Copper.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Read once, craft forever. Use it to learn the recipe.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Ash_Recipe_CopperHammer_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Sticky spruce resin. Holds arrowheads fast and burns long – the base for fire arrows.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Resin.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A bronze seal rune on a braided leather cord. A faint blue-green light flows in the grooves of the old sign.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Siegelkette.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Tough animal sinew. For bowstrings and bindings.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Sinew.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"A straight, dry branch from the bushes. For tool handles, torches and making fire.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Stick.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"The tough, pale wood of the ash tree. Does not splinter and makes good tool handles.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Wood_Ash.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+The hard wood of oak and beech. Oak tannins turn hide into leather.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Wood_Oak.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Spun wool. Keeps you warm even when damp.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Wool.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+The building plan is used to build twig structures. Hold the right mouse button for the ring menu of buildable structures. You can build in unclaimed areas.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_BuildingPlan.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A vitamin-rich vegetable. The least favourite treat of little pirates!,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Cabbage.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Fresh clay. Take a shovel and dig up grass to get clay.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Clay.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Ordinary sand. Use it to make glass: put sand in the furnace and wait.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Sand.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Lets you place pictures.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Debug_PicturesPlan.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Lets you build secret chests with secret loot.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Debug_SecretPlan.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"A heavy two-handed piece of wood. Use it! If that fails, run away! Quality: fine.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_BigClub_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"A heavy two-handed piece of wood. Use it! If that fails, run away! Quality: masterwork.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_BigClub_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Rats nested in these, but after a quick wipe you'd hardly tell.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_BluePants.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+An elegant two-handed cutlass. This one will cut through pirates like a knife through butter (or banana). Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_ElegantCutlass_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+An elegant two-handed cutlass. This one will cut through pirates like a knife through butter (or banana). Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_ElegantCutlass_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"This one is as stylish as your effortless kills. Plus, it keeps blood off your hair. Quality: fine.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_MetalHat_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"This one is as stylish as your effortless kills. Plus, it keeps blood off your hair. Quality: masterwork.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_MetalHat_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Fastened tight against the cold sea air, this armor is practical and reliable. Quality: fine.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_MetalJacket_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Fastened tight against the cold sea air, this armor is practical and reliable. Quality: masterwork.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_MetalJacket_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Years of not-so-honest hard work has worn away these once pristine gloves. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_RopeGloves_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Years of not-so-honest hard work has worn away these once pristine gloves. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_RopeGloves_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+These pants are an indicator of carelessness and laziness. But they look stylish. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_RopePants_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+These pants are an indicator of carelessness and laziness. But they look stylish. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_RopePants_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+For those that like to feel the deck beneath their feet and the sand between their toes. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_RopeShoes_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+For those that like to feel the deck beneath their feet and the sand between their toes. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_RopeShoes_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A massive two-handed sword. Peel back for a mighty swing and take a bite out of your enemies. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_RoughIronSword_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A massive two-handed sword. Peel back for a mighty swing and take a bite out of your enemies. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_RoughIronSword_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Not too trendy a hat. But protecting your head matters more, doesn't it? Quality: fine.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_WoodenHat_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Not too trendy a hat. But protecting your head matters more, doesn't it? Quality: masterwork.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Equipment_WoodenHat_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Recipe for the magical bone mechanism. Quest item.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Quest_BoneMechanism_Blueprint.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A very ancient-looking bone. It must have been used for something!,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Quest_Bones.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Greg's Bag of Things,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Quest_GregStuff_1.Name_6_4BDAD3B24B564228353D28A42C703448
+An ancient stone tablet covered in strange symbols. Quest item.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Quest_StonePlate.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A hammer with a copper head for building and repairing. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_CopperHammer_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A hammer with a copper head for building and repairing. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_CopperHammer_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A hatchet with a copper blade. Fells trees faster than stone. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_CopperHatchet_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A hatchet with a copper blade. Fells trees faster than stone. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_CopperHatchet_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A hoe with a copper blade. Loosens the soil. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_CopperHoe_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A hoe with a copper blade. Loosens the soil. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_CopperHoe_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A pickaxe with a copper head. Breaks stone and ore faster than stone. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_CopperPickaxe_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A pickaxe with a copper head. Breaks stone and ore faster than stone. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_CopperPickaxe_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A heavy hammer with an iron head for building and repairing. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_IronHammer_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A heavy hammer with an iron head for building and repairing. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_IronHammer_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A hoe with an iron blade. Loosens the soil. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_IronHoe_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A hoe with an iron blade. Loosens the soil. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_IronHoe_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Sturdy wooden mallet. Used for repairing and improving buildings. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Mallet_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Sturdy wooden mallet. Used for repairing and improving buildings. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Mallet_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A sharp metal hatchet for harvesting wood from trees. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalHatchet_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A sharp metal hatchet for harvesting wood from trees. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalHatchet_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"A large metal pickaxe for mining stone, flint, ore and more. Quality: fine.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalPickaxe_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"A large metal pickaxe for mining stone, flint, ore and more. Quality: masterwork.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalPickaxe_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Quality: fine.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Shovel_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Quality: masterwork.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Shovel_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A hammer with a steel head for building and repairing. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SteelHammer_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A hammer with a steel head for building and repairing. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SteelHammer_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A hatchet with a steel blade. Fells trees fastest. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SteelHatchet_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A hatchet with a steel blade. Fells trees fastest. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SteelHatchet_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A hoe with a steel blade. Loosens the soil. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SteelHoe_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A hoe with a steel blade. Loosens the soil. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SteelHoe_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A pickaxe with a steel head. Breaks stone and ore fastest. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SteelPickaxe_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A pickaxe with a steel head. Breaks stone and ore fastest. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SteelPickaxe_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A shovel with a steel blade. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SteelShovel_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A shovel with a steel blade. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SteelShovel_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A sharp stone hatchet for harvesting wood from trees. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneHatchet_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A sharp stone hatchet for harvesting wood from trees. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneHatchet_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"A large stone pickaxe for mining stone, flint, ore and more. Quality: fine.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StonePickaxe_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"A large stone pickaxe for mining stone, flint, ore and more. Quality: masterwork.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StonePickaxe_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Quality: fine.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneShovel_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand. Quality: masterwork.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneShovel_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Yellow and tasty.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Banana.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Half a Coconut,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_HalfCoconut.Name_6_4BDAD3B24B564228353D28A42C703448
+Eww... do not eat. Surely it's good for something?,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_SpoiledCrabMeat.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Spoiled banana. Better not eat it.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Spoiledbanana.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Spoiled coconut. Better not eat it.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Spoiledcoconut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A glass bottle. Holds 8 sips.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_WaterJar.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Sometimes someone's skull and a rotten stick are enough to defend yourself. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bone_Hammer_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Sometimes someone's skull and a rotten stick are enough to defend yourself. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bone_Hammer_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power. Quality: fine.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bone_Polearm_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power. Quality: masterwork.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bone_Polearm_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A master of the bow is often more dangerous than a man with a rifle. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bow_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A master of the bow is often more dangerous than a man with a rifle. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bow_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Heavy metal crossbow. Cannot be reloaded while moving. Much stronger than a bow, but slow to fire. Quality: fine.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Crossbow_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Heavy metal crossbow. Cannot be reloaded while moving. Much stronger than a bow, but slow to fire. Quality: masterwork.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Crossbow_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A powerful spear tipped with metal. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_MetalSpear_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A powerful spear tipped with metal. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_MetalSpear_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Reliable and very heavy metal boarding axe. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Axe_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Reliable and very heavy metal boarding axe. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Axe_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Heavy metal hammer. Can drive large nails. Or smash skeletal skulls. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Hammer_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Heavy metal hammer. Can drive large nails. Or smash skeletal skulls. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Hammer_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A dangerous and sharp weapon. A rarity in the hands of a pirate. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Polearm_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+A dangerous and sharp weapon. A rarity in the hands of a pirate. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Polearm_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Metal curved sword. The undisputed ruler of short-range combat. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Uralte Klinge mit Bronzegriff und dunkelrotem Stein. Wer sie führt, schlägt mit dem Gewicht vieler Hände.",fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Legend.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Metal curved sword. The undisputed ruler of short-range combat. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh. Qualität: gut.",fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh. Qualität: meisterhaft.",fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Simple wooden spear. An easily made melee weapon. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_WoodenSpear_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Simple wooden spear. An easily made melee weapon. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_WoodenSpear_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+"Fire Bombs are not a common spell among Voodoo Pirates, as they damage too wide an area.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items_Abilities.DT_Items_Abilities.Spell_Firebomb.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Increases max weight by 100.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Carrying.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(0).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases critical chance by 2.5%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Crit.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(0).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases critical chance by 5%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Crit.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(1).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases critical chance by 10%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Crit.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(2).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Lets you break trees and rock with your bare hands.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Destroyer.Description_7_D10772344EAEC7A186CF9491DD0BB03C
+Increases damage to trees and rock by 5 points.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Destroyer.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(0).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Requires Lumberjack 3 and Miner 3,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Destroyer.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(0).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.RequiredDescription_13_56A242A242968381FA4BEFB03372FEAE
+Increases critical damage by 100%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Executioner.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(0).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Lets you cast level 1 spells.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Magic.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(0).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Lets you cast level 2 spells.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Magic.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(1).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Lets you cast level 3 spells.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Magic.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(2).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Grants extra damage with melee weapons.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Melee.Description_7_D10772344EAEC7A186CF9491DD0BB03C
+Increases melee damage by 20%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Melee.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(0).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases melee damage by 40%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Melee.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(1).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases melee damage by 60%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Melee.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(2).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+You deal extra damage when mining.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Mining.Description_7_D10772344EAEC7A186CF9491DD0BB03C
+Increases mining damage by 50%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Mining.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(0).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases mining damage by 100%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Mining.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(1).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases mining damage by 150%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Mining.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(2).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases fire damage by 50%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Pyromancer.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(0).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases ranged damage by 10%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Ranged.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(0).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases ranged damage by 20%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Ranged.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(1).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases ranged damage by 30%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Ranged.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(2).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Experience is the way to become a legendary fighter who is hard to kill.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Strongman.Description_7_D10772344EAEC7A186CF9491DD0BB03C
+Increases max health by 25.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Strongman.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(0).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases max health by 50.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Strongman.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(1).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases max health by 100.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Strongman.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(2).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Adds 5 mana and 0.5 mana regeneration per second.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Wizard.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(0).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Adds 25 mana and 1 mana regeneration per second.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Wizard.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(1).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Adds 50 mana and 3 mana regeneration per second.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Wizard.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(2).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases damage to trees by 50%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Woodcutting.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(0).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases damage to trees by 100%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Woodcutting.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(1).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+Increases damage to trees by 150%.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Skills.DT_Skills.Woodcutting.SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC(2).SkillLevels_26_2680CBDC440DFBD81E0819A0D9E1E2DC.Description_11_E2C3B5DF4F3ED4A86EE64F8A74AE8BF1
+"You are cold: you move slowly. Warm up at a fire, dress warmer or get under a roof.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects.Ash_Cold.Description_41_A50A7AD448554E7357F8ED99787E7923
+You are overtired: 30 less stamina until you have slept.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects.Ash_Exhausted.Description_41_A50A7AD448554E7357F8ED99787E7923
+You are freezing to death: you lose 1 health per second until you are warmer.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects.Ash_Freezing.Description_41_A50A7AD448554E7357F8ED99787E7923
+Freshly sharpened blade: +10 % melee damage for the next 50 hits.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects.Effect_AshSharpened.Description_41_A50A7AD448554E7357F8ED99787E7923
+Lets you breathe under water.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects.Effect_UnderwaterBreathing.Description_41_A50A7AD448554E7357F8ED99787E7923
 Island... this is our home for now. A kind of pause before the big journey. Your journey…,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
 "You've had some rest, now take time to meet the locals. There's no rush.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
 I don't have any new tasks for you right now.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
@@ -474,12 +874,17 @@ Start Respawn On Any Death,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface
 Respawn To Max,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugSpawnMenu.UI_DebugSpawnMenu_C:WidgetTree.TextBlock_8.Text
 Start Respawn On Count,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Debug/UI_DebugSpawnMenu.UI_DebugSpawnMenu_C:WidgetTree.TextBlock_9.Text
 Player long text message for testing auto wrap mode.,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_ChatMessage.UI_ChatMessage_C:WidgetTree.MessageTextLabel.Text
+"Drag onto an item to repair it.
+Repairs {Value} durability.",,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_ItemToolTip.UI_ItemToolTip_C:UpdateRepairKitText [Script Bytecode]
+"Drag onto an item to repair it.
+Repairs {Ratio}% of the item.",,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_ItemToolTip.UI_ItemToolTip_C:UpdateRepairKitText [Script Bytecode]
 Long text description of effect,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_StatusEffectToolTip.UI_StatusEffectToolTip_C:WidgetTree.EffectDescriptionText.Text
 The long text of tip description.,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_ToolTip.UI_ToolTip_C:WidgetTree.DescriptionLabel.Text
 "Hello stranger, do you need something for the rest?
 ",,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_Dialogue.UI_Dialogue_C:WidgetTree.SpeakerReply.Text
 1. I need your clothes,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_Dialogue.UI_Dialogue_C:WidgetTree.TextBlock_320.Text
 Selected description with long text for testing,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_EmoteMenu.UI_EmoteMenu_C:WidgetTree.SelectedDescriptionText.Text
+There are no notes yet.,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_Journal.UI_Journal_C:UpdateNoteCategory [Script Bytecode]
 Note text. Very long text blah blah blah for wrap testing. Attention and warning.,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_Journal.UI_Journal_C:WidgetTree.NoteText.Text
 "Visit our Discord (see the link in the menu) to access a large library of tutorial videos, 300+ pages of documentation, and tips and solutions from the team and community.",,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_LoadingScreen.Default__UI_LoadingScreen_C.RandomTips(0).RandomTips
 Find step-by-step answers to common questions on our Discord (see the link in the menu).,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_LoadingScreen.Default__UI_LoadingScreen_C.RandomTips(2).RandomTips
@@ -487,3 +892,5 @@ Easy Survival RPG includes many gameplay systems. Want to see more? Explore the 
 Enjoying Easy Survival RPG? Please leave a review and share your feedback!,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_LoadingScreen.Default__UI_LoadingScreen_C.RandomTips(7).RandomTips
 "This product is the result of five years of continuous work, testing, and improvements, bringing together everything we’ve learned along the way.",,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_LoadingScreen.Default__UI_LoadingScreen_C.RandomTips(8).RandomTips
 Never ask devs about the next update eta.,,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_LoadingScreen.UI_LoadingScreen_C:WidgetTree.TipTextLabel.Text
+"Load the game?
+Current progress will be lost!",,fehlt,/Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_PauseMenu.UI_PauseMenu_C:ExecuteUbergraph_UI_PauseMenu [Script Bytecode]

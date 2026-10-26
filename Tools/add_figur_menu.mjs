@@ -125,6 +125,10 @@ const STYLE = `(bind style (Class|BFLAshUI|GetStyle))
   (bind (${STYLE_FIELDS.map(f => "s" + f).join(" ")}) (Utilities|Struct|BreakSAshUiStyle style))`;
 const STYLE_TEXT = (t, role, px, color) => `(Class|BFLAshUI|StyleText :Text ${t} :Role "${ROLE[role]}" :SizePx ${px} :Color ${color})`;
 const TXT = s => `(Utilities|Text|ToText(String) ${s})`;
+// Zweisprachig (26.10.): Texte aus der Zeichenketten-Tabelle ST_Ash_UI (Schlüssel aus Tools/figur_texte.py), Übersetzung über Game.po
+const ST_ID = "/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI";
+const ST = key => `(Utilities|Text|MakeTextfromStringTable(Advanced) :TableId "${ST_ID}" :Key "${key}")`;
+const STK = keyExpr => `(Utilities|Text|MakeTextfromStringTable(Advanced) :TableId "${ST_ID}" :Key ${keyExpr})`;
 const E = n => `(Variables|WBP_AshCharacterPick|Get${n})`;
 const HV = n => `(Variables|Default|Get${n})`;
 const SETV = (n, v) => `(Variables|Default|Set${n} ${v})`;
@@ -244,8 +248,7 @@ if (step("funktionen")) {
   await writeFn(B, "FigurAnzeigen", [], `(fn FigurAnzeigen ()
   (bind ac (CallFunction|FigurAC))
   (if ${OK("ac")}
-    ${ZEILEN.map((z, i) => `(bind n${i} (Class|ACAshFigur|NameVon :self ac :Zeile (Utilities|Array|Get(acopy) ${HV("FigurWahl")} ${i})))
-    (Widget|SetText(Text) :self ${E(`FVal${i}`)} :InText ${TXT(`n${i}`)})`).join("\n    ")}))`);
+    ${ZEILEN.map((z, i) => `(Widget|SetText(Text) :self ${E(`FVal${i}`)} :InText ${STK(`(Utilities|String|Append "figv_" (Utilities|String|ToString(Name) (Utilities|Array|Get(acopy) ${HV("FigurWahl")} ${i})))`)})`).join("\n    ")}))`);
   await writeFn(B, "FigurAnwenden", [], `(fn FigurAnwenden ()
   ; Wahl -> ESRPG-Zahlen ins Hauptmenü (GetNewPlayerData nimmt sie mit ins Spiel) und sofort auf die Vorschau-Figur
   (bind ac (CallFunction|FigurAC))
@@ -282,7 +285,7 @@ if (step("funktionen") || step("gesicht")) {
   (if ${OK("cam")}
     (Transformation|SetActorLocation :self cam :NewLocation (select An (Math|Vector|MakeVector :X -150.0 :Y -16.0 :Z 84.0) (Math|Vector|MakeVector :X -420.0 :Y -110.0 :Z 10.0)) :bSweep false :bTeleport true)
     (Class|CameraComponent|SetFieldOfView :self (Class|CameraActor|GetCameraComponent :self cam) :FieldOfView (select An 30.0 50.0))
-    (Widget|SetText(Text) :self ${E("FGesichtText")} :InText ${TXT(`(select An "GANZ" "GESICHT")`)})))`);
+    (Widget|SetText(Text) :self ${E("FGesichtText")} :InText (select An ${ST("fig_ganz")} ${ST("fig_gesicht")}))))`);
   await compile(B);
 }
 if (step("funktionen")) {
@@ -331,7 +334,12 @@ if (step("funktionen")) {
   ${STYLE_TEXT(E("FNextTextG"), "Titel", "23.0", "sTextDim")}
   ${STYLE_TEXT(E("FLabelG"), "Fliess", "17.0", "sText")}
   ${STYLE_TEXT(E("FValG"), "FliessFett", "19.0", "sGold")}
-  (Widget|SetText(Text) :self ${E("FValG")} :InText ${TXT('"MANN"')})
+  (Widget|SetText(Text) :self ${E("FValG")} :InText ${ST("fig_mann")})
+  (Widget|SetText(Text) :self ${E("FLabelG")} :InText ${ST("fig_geschlecht")})
+  ${ZEILEN.map((z, i) => `(Widget|SetText(Text) :self ${E(`FLabel${i}`)} :InText ${ST(`fig_${z.toLowerCase()}`)})`).join("\n  ")}
+  (Widget|SetText(Text) :self ${E("FDreheLText")} :InText ${ST("fig_drehen_l")})
+  (Widget|SetText(Text) :self ${E("FDreheRText")} :InText ${ST("fig_drehen_r")})
+  (Widget|SetText(Text) :self ${E("FZufallText")} :InText ${ST("fig_zufall")})
   ; Kasten nach links, die Figur steht rechts davon frei (ShowSub zentriert den Kasten; Feintuning je Auflösung später)
   (Widget|Transform|SetRenderTranslation :self ${E("Frame")} :Translation (Math|Vector2D|MakeVector2D -560.0 0.0))
   (bind band (Class|WBPAshMainMenu|GetBand :self ${MENU}))
@@ -348,7 +356,11 @@ if (step("funktionen")) {
     (Utilities|Array|Add ${HV("FigurWahl")} (Utilities|Array|Get(acopy) s${i} 0))`).join("\n    ")}
     (bind (w name gefunden) (Class|ACAshFigur|LadeFigurDatei :self ac))
     (if (and gefunden (>= (Utilities|Array|Length w) 8))
-      ${SETV("FigurWahl", "w")}))
+      ${SETV("FigurWahl", "w")}
+      ; fehlende oder unbekannte Einträge (Dateien aus Teil 1 mit 8 Feldern, Prüf-Dateien mit „None“) auf den ersten Listeneintrag setzen,
+      ; sonst zeigt die Zeile „MISSING STRING TABLE ENTRY“ (26.10.)
+      ${ZEILEN.map((z, i) => `(if (or (< (Utilities|Array|Length ${HV("FigurWahl")}) ${i + 1}) (< (Utilities|Array|FindItem s${i} (Utilities|Array|Get(acopy) ${HV("FigurWahl")} ${i})) 0))
+        (Utilities|Array|SetArrayElem :TargetArray ${HV("FigurWahl")} :Index ${i} :Item (Utilities|Array|Get(acopy) s${i} 0) :bSizeToFit true))`).join("\n      ")}))
   (CallFunction|FigurGesicht :An false)
   (CallFunction|FigurAnwenden)
   (CallFunction|FigurAnzeigen))`);
