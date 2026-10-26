@@ -25,9 +25,16 @@ Narbe,Narbe_Braue,Braue,Brow,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshSc
 Narbe,Narbe_Wange,Wange,Cheek,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshScar_Wange,2,1.0,
 Narbe,Narbe_Lippe,Lippe,Lip,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshScar_Lippe,3,1.0,
 Taetowierung,Taetowierung_Keine,Keine,None,MF,,4,,
-Taetowierung,Taetowierung_Stirn,Stirnband,Brow band,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Stirn,5,1.0,
-Taetowierung,Taetowierung_Wange,Wangenstriche,Cheek marks,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Wange,6,1.0,
-Taetowierung,Taetowierung_Hals,Halsrune,Neck rune,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Hals,7,1.0,
+Taetowierung,Taetowierung_Stirn,Stirnknoten,Brow knot,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Stirn,5,1.0,
+Taetowierung,Taetowierung_Wange,Krallen,Claws,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Wange,6,1.0,
+Taetowierung,Taetowierung_Hals,Halsknoten,Neck knot,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Hals,7,1.0,
+Taetowierung,Taetowierung_Rabe,Rabenschwinge,Raven wing,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Rabe,7,1.0,
+Taetowierung,Taetowierung_Runenkreis,Runenkreis,Rune circle,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Runenkreis,7,1.0,
+Taetowierung,Taetowierung_Triskele,Spirale,Spiral,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Triskele,7,1.0,
+Taetowierung,Taetowierung_Kinn,Kinnrunen,Chin runes,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Kinn,7,1.0,
+Taetowierung,Taetowierung_Armbaender,Armbänder,Arm bands,MF,,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Armbaender_Body
+Taetowierung,Taetowierung_Runenaermel,Runenärmel,Rune sleeves,MF,,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Runen_Body
+Taetowierung,Taetowierung_Krieger,Krieger,Warrior,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Stirn,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Armbaender_Body
 Sommersprossen,Sommersprossen_Keine,Keine,None,MF,,8,,
 Sommersprossen,Sommersprossen_Leicht,Leicht,Light,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshFreckles_Leicht,9,0.35,
 Sommersprossen,Sommersprossen_Stark,Stark,Strong,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshFreckles_Stark,10,0.6,

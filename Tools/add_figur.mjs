@@ -241,6 +241,12 @@ if (step("logik")) {
     ; (SetTextureParameterValueOnMaterials gibt es am Mesh nicht), Stärke aus TeileStaerke; leere Zeile (Keine) = Stärke 0
     ${AUFLAGE(8, "AshScar", "AshScarStrength")}
     ${AUFLAGE(9, "AshTattoo", "AshTattooStrength")}
+    ; Arm-Tätowierung (27.10.): Körpermaske steht bei Tattoo-Zeilen in der Spalte material (TeileMaterial), leer = Arme frei
+    (if (>= i9 0)
+      (bind bt9 ${AT("TeileMaterial", "i9")})
+      (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Body")} :ParameterName "AshTattooStrength" :ParameterValue (select ${OK("bt9")} 1.0 0.0))
+      (if ${OK("bt9")}
+        (CallFunction|SetzeMaske :Comp ${V("Body")} :Param "AshTattoo" :Tex bt9)))
     ${AUFLAGE(10, "AshFreckles", "AshFrecklesStrength")}
     ${AUFLAGE(12, "AshDirt", "AshDirtStrength")}
     (if (>= i12 0)

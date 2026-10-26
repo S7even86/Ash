@@ -436,9 +436,9 @@ figv_Narbe_Braue,Braue,Brow
 figv_Narbe_Wange,Wange,Cheek
 figv_Narbe_Lippe,Lippe,Lip
 figv_Taetowierung_Keine,Keine,None
-figv_Taetowierung_Stirn,Stirnband,Brow band
-figv_Taetowierung_Wange,Wangenstriche,Cheek marks
-figv_Taetowierung_Hals,Halsrune,Neck rune
+figv_Taetowierung_Stirn,Stirnknoten,Brow knot
+figv_Taetowierung_Wange,Krallen,Claws
+figv_Taetowierung_Hals,Halsknoten,Neck knot
 figv_Sommersprossen_Keine,Keine,None
 figv_Sommersprossen_Leicht,Leicht,Light
 figv_Sommersprossen_Stark,Stark,Strong
@@ -470,3 +470,10 @@ figv_Augen_Blau,Blau,Blue
 figv_Augen_Grau,Grau,Grey
 figv_Augen_Dunkel,Dunkel,Dark
 fig_name,NAME,NAME
+figv_Taetowierung_Rabe,Rabenschwinge,Raven wing
+figv_Taetowierung_Runenkreis,Runenkreis,Rune circle
+figv_Taetowierung_Triskele,Spirale,Spiral
+figv_Taetowierung_Kinn,Kinnrunen,Chin runes
+figv_Taetowierung_Armbaender,Armbänder,Arm bands
+figv_Taetowierung_Runenaermel,Runenärmel,Rune sleeves
+figv_Taetowierung_Krieger,Krieger,Warrior

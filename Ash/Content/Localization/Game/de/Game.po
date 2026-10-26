@@ -2,7 +2,7 @@
 # S7even
 # 
 msgid ""
-msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-10-26 19:33\nPO-Revision-Date: 2026-10-26 19:33\nLanguage-Team: \nLanguage: de\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-10-26 22:46\nPO-Revision-Date: 2026-10-26 22:46\nLanguage-Team: \nLanguage: de\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Key:	2077806E425A2F6CFB8F58AFA8D39F45
 #. SourceLocation:	/Game/Ash/Core/E_AshFontRole.E_AshFontRole.DisplayNameMap(0 - Value).DisplayNameMap
@@ -1040,11 +1040,18 @@ msgctxt "ST_Ash_UI,figv_Sommersprossen_Stark"
 msgid "Strong"
 msgstr ""
 
+#. Key:	figv_Taetowierung_Armbaender
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Armbaender"
+msgid "Armbänder"
+msgstr ""
+
 #. Key:	figv_Taetowierung_Hals
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 #: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 msgctxt "ST_Ash_UI,figv_Taetowierung_Hals"
-msgid "Neck rune"
+msgid "Halsknoten"
 msgstr ""
 
 #. Key:	figv_Taetowierung_Keine
@@ -1054,18 +1061,60 @@ msgctxt "ST_Ash_UI,figv_Taetowierung_Keine"
 msgid "None"
 msgstr ""
 
+#. Key:	figv_Taetowierung_Kinn
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Kinn"
+msgid "Kinnrunen"
+msgstr ""
+
+#. Key:	figv_Taetowierung_Krieger
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Krieger"
+msgid "Krieger"
+msgstr ""
+
+#. Key:	figv_Taetowierung_Rabe
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Rabe"
+msgid "Rabenschwinge"
+msgstr ""
+
+#. Key:	figv_Taetowierung_Runenaermel
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Runenaermel"
+msgid "Runenärmel"
+msgstr ""
+
+#. Key:	figv_Taetowierung_Runenkreis
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Runenkreis"
+msgid "Runenkreis"
+msgstr ""
+
 #. Key:	figv_Taetowierung_Stirn
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 #: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 msgctxt "ST_Ash_UI,figv_Taetowierung_Stirn"
-msgid "Brow band"
+msgid "Stirnknoten"
+msgstr ""
+
+#. Key:	figv_Taetowierung_Triskele
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Triskele"
+msgid "Spirale"
 msgstr ""
 
 #. Key:	figv_Taetowierung_Wange
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 #: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 msgctxt "ST_Ash_UI,figv_Taetowierung_Wange"
-msgid "Cheek marks"
+msgid "Krallen"
 msgstr ""
 
 #. Key:	fire_ignite
@@ -4026,119 +4075,119 @@ msgstr ""
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FDreheLText.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FDreheLText.Text
 msgctxt ",C0AE4C5D4AADC5B92A684CB5604EAC05"
-msgid "‹ DREHEN"
+msgid "‹ TURN"
 msgstr ""
 
 #. Key:	DA25E17E414CDCC38F103DBCB83DD8BB
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FDreheRText.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FDreheRText.Text
 msgctxt ",DA25E17E414CDCC38F103DBCB83DD8BB"
-msgid "DREHEN ›"
+msgid "TURN ›"
 msgstr ""
 
 #. Key:	F7A06F444CCD977753CC3B93D8D277BF
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FGesichtText.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FGesichtText.Text
 msgctxt ",F7A06F444CCD977753CC3B93D8D277BF"
-msgid "GESICHT"
+msgid "FACE"
 msgstr ""
 
 #. Key:	09A4FA9341B1201E1A082DAF153A76BF
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel0.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel0.Text
 msgctxt ",09A4FA9341B1201E1A082DAF153A76BF"
-msgid "KOPF"
+msgid "HEAD"
 msgstr ""
 
 #. Key:	34E6ECF4484FEBE2D76A52AC48D01901
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel1.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel1.Text
 msgctxt ",34E6ECF4484FEBE2D76A52AC48D01901"
-msgid "HAUT"
+msgid "SKIN"
 msgstr ""
 
 #. Key:	E10A714B4E73BB5C872A299586809B75
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel10.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel10.Text
 msgctxt ",E10A714B4E73BB5C872A299586809B75"
-msgid "SOMMERSPROSSEN"
+msgid "FRECKLES"
 msgstr ""
 
 #. Key:	C34C530447A890A3440A5F94B6480D22
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel11.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel11.Text
 msgctxt ",C34C530447A890A3440A5F94B6480D22"
-msgid "ALTER"
+msgid "AGE"
 msgstr ""
 
 #. Key:	AFDC5F464943A433FEF53F92BB190091
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel12.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel12.Text
 msgctxt ",AFDC5F464943A433FEF53F92BB190091"
-msgid "SCHMUTZ"
+msgid "GRIME"
 msgstr ""
 
 #. Key:	7914BB2748F24379CCB4469FA0293E02
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel2.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel2.Text
 msgctxt ",7914BB2748F24379CCB4469FA0293E02"
-msgid "HAAR"
+msgid "HAIR"
 msgstr ""
 
 #. Key:	312C28424994545ACA2EC1A89975523B
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel3.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel3.Text
 msgctxt ",312C28424994545ACA2EC1A89975523B"
-msgid "HAARFARBE"
+msgid "HAIR COLOR"
 msgstr ""
 
 #. Key:	81210B684F595366AFD4E19593D8DE17
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel4.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel4.Text
 msgctxt ",81210B684F595366AFD4E19593D8DE17"
-msgid "BART"
+msgid "BEARD"
 msgstr ""
 
 #. Key:	D22D34F94128410A752803AC92F66127
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel5.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel5.Text
 msgctxt ",D22D34F94128410A752803AC92F66127"
-msgid "BARTFARBE"
+msgid "BEARD COLOR"
 msgstr ""
 
 #. Key:	AF745BA54DA1EEA98A2C01A9C698ED73
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel6.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel6.Text
 msgctxt ",AF745BA54DA1EEA98A2C01A9C698ED73"
-msgid "BRAUEN"
+msgid "BROWS"
 msgstr ""
 
 #. Key:	A06572E945180BDB45E807902BA2288F
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel7.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel7.Text
 msgctxt ",A06572E945180BDB45E807902BA2288F"
-msgid "AUGEN"
+msgid "EYES"
 msgstr ""
 
 #. Key:	44A203B04A7117CE6C3D5BA928827541
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel8.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel8.Text
 msgctxt ",44A203B04A7117CE6C3D5BA928827541"
-msgid "NARBE"
+msgid "SCAR"
 msgstr ""
 
 #. Key:	542B83A148CCA9269D8C5EB880F5D0ED
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel9.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabel9.Text
 msgctxt ",542B83A148CCA9269D8C5EB880F5D0ED"
-msgid "TÄTOWIERUNG"
+msgid "TATTOO"
 msgstr ""
 
 #. Key:	629CD65A4AC042E3EA6DC38F30D3F565
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabelG.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FLabelG.Text
 msgctxt ",629CD65A4AC042E3EA6DC38F30D3F565"
-msgid "GESCHLECHT"
+msgid "GENDER"
 msgstr ""
 
 #. Key:	3CB8F70647C780134E99C78E4EC5AD40
@@ -4348,14 +4397,14 @@ msgstr ""
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FValG.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FValG.Text
 msgctxt ",22FE75F54BB8689247484EBC582EC912"
-msgid "MANN"
+msgid "MAN"
 msgstr ""
 
 #. Key:	87889E184824DEF354C2FB8A7899047B
 #. SourceLocation:	/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FZufallText.Text
 #: /Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick_C:WidgetTree.FZufallText.Text
 msgctxt ",87889E184824DEF354C2FB8A7899047B"
-msgid "ZUFALL"
+msgid "RANDOM"
 msgstr ""
 
 #. Key:	FD4629EE43F880B5BE284D8CEE143332

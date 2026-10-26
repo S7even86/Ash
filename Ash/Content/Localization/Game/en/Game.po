@@ -2,7 +2,7 @@
 # S7even
 # 
 msgid ""
-msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-10-26 19:33\nPO-Revision-Date: 2026-10-26 19:33\nLanguage-Team: \nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-10-26 22:46\nPO-Revision-Date: 2026-10-26 22:46\nLanguage-Team: \nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Key:	2077806E425A2F6CFB8F58AFA8D39F45
 #. SourceLocation:	/Game/Ash/Core/E_AshFontRole.E_AshFontRole.DisplayNameMap(0 - Value).DisplayNameMap
@@ -1040,12 +1040,19 @@ msgctxt "ST_Ash_UI,figv_Sommersprossen_Stark"
 msgid "Stark"
 msgstr "Strong"
 
+#. Key:	figv_Taetowierung_Armbaender
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Armbaender"
+msgid "Armbänder"
+msgstr "Arm bands"
+
 #. Key:	figv_Taetowierung_Hals
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 #: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 msgctxt "ST_Ash_UI,figv_Taetowierung_Hals"
-msgid "Halsrune"
-msgstr "Neck rune"
+msgid "Halsknoten"
+msgstr "Neck knot"
 
 #. Key:	figv_Taetowierung_Keine
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
@@ -1054,19 +1061,61 @@ msgctxt "ST_Ash_UI,figv_Taetowierung_Keine"
 msgid "Keine"
 msgstr "None"
 
+#. Key:	figv_Taetowierung_Kinn
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Kinn"
+msgid "Kinnrunen"
+msgstr "Chin runes"
+
+#. Key:	figv_Taetowierung_Krieger
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Krieger"
+msgid "Krieger"
+msgstr "Warrior"
+
+#. Key:	figv_Taetowierung_Rabe
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Rabe"
+msgid "Rabenschwinge"
+msgstr "Raven wing"
+
+#. Key:	figv_Taetowierung_Runenaermel
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Runenaermel"
+msgid "Runenärmel"
+msgstr "Rune sleeves"
+
+#. Key:	figv_Taetowierung_Runenkreis
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Runenkreis"
+msgid "Runenkreis"
+msgstr "Rune circle"
+
 #. Key:	figv_Taetowierung_Stirn
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 #: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 msgctxt "ST_Ash_UI,figv_Taetowierung_Stirn"
-msgid "Stirnband"
-msgstr "Brow band"
+msgid "Stirnknoten"
+msgstr "Brow knot"
+
+#. Key:	figv_Taetowierung_Triskele
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,figv_Taetowierung_Triskele"
+msgid "Spirale"
+msgstr "Spiral"
 
 #. Key:	figv_Taetowierung_Wange
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 #: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 msgctxt "ST_Ash_UI,figv_Taetowierung_Wange"
-msgid "Wangenstriche"
-msgstr "Cheek marks"
+msgid "Krallen"
+msgstr "Claws"
 
 #. Key:	fire_ignite
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI

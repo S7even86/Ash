@@ -5,6 +5,7 @@
 #   koepfe   – je Kopf MI_AshFace_K<n>: Kopie von <Kopf>/Face/Materials/MI_Face_Skin_Baked_LOD1 mit Elternmaterial M_AshFaceBaked
 #   koerper  – M_AshSkinBaked (Kleidung) bekommt die Schmutz-Schicht (AshDirt, AshDirtStrength) zwischen Break und Make
 #   alter    – Alter voll an Gesicht und Körper: fahler, Altersflecken (AshAgeSpots), matter (27.10.; nach gesicht/koerper)
+#   tattoo_koerper – Körper bekommt die Tattoo-Schicht (Arm-Motive, 27.10.; nach alter)
 #   check    – Parameter vorhanden, Instanzen kompiliert -> ASH-FIGURMAT PASSED | FAILED
 # Mehrfach ausführbar (Vorhandenes bleibt). Aufruf: ue_remote.py "G:/Game/Tools/figur_material.py gesicht" --timeout 300  (Editor offen, kein Play)
 # Muster: Tools/kleidung_setup.py Teil material (Break/Make, weil das Epic-Material gebündelte Materialattribute nutzt).
@@ -287,6 +288,33 @@ elif TEIL == "alter":
         ok = alter_kette(m, mk, bei(m, unreal.MaterialExpressionLinearInterpolate, -1200, -1400),
                          bei(m, unreal.MaterialExpressionLinearInterpolate, -1200, -1180), age, "T_AshAgeSpots_Body", True, -1400)
         print(TAG, "Körper: Alter gebaut", ok)
+    mel.recompile_material(m)
+    print(TAG, "Körper gespeichert", eal.save_loaded_asset(m, only_if_is_dirty=False))
+    for p in ("/Game/Ash/Characters/Player/Kleidung/MI_AshBody_Base", "/Game/MetaHumans/MH_Ash_M/Body/Materials/MI_Body_Baked"):
+        mi = unreal.load_asset(p)
+        if mi:
+            mel.update_material_instance(mi); eal.save_loaded_asset(mi, only_if_is_dirty=False)
+elif TEIL == "tattoo_koerper":
+    # 27.10. Arm-Tätowierungen: Körper bekommt AshTattoo/AshTattooStrength/AshTattooColor hinter der Alters-Schicht (Teil alter, Lerp -550,-1400)
+    m = unreal.load_asset(KOERPER_M)
+    vorh = vorhandene(m)
+    if "AshTattoo" in vorh:
+        print(TAG, "Körper: Tattoo-Schicht schon vorhanden")
+    else:
+        mk = next(e for e in mel.get_material_expressions(m) if isinstance(e, unreal.MaterialExpressionMakeMaterialAttributes))
+        bc = next(e for e in mel.get_material_expressions(m) if isinstance(e, unreal.MaterialExpressionLinearInterpolate)
+                  and e.get_editor_property("material_expression_editor_x") == -550 and e.get_editor_property("material_expression_editor_y") == -1400)
+        tex = expr(m, unreal.MaterialExpressionTextureSampleParameter2D, -550, -2000, parameter_name="AshTattoo", group=GRUPPE,
+                   sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS, texture=unreal.load_asset(SCHWARZ))
+        st = expr(m, unreal.MaterialExpressionScalarParameter, -550, -1800, parameter_name="AshTattooStrength", group=GRUPPE, default_value=0.0)
+        col = expr(m, unreal.MaterialExpressionVectorParameter, -300, -1800, parameter_name="AshTattooColor", group=GRUPPE,
+                   default_value=unreal.LinearColor(0.03, 0.04, 0.08, 1.0))
+        a = expr(m, unreal.MaterialExpressionMultiply, -300, -1950)
+        mel.connect_material_expressions(tex, "R", a, "A"); mel.connect_material_expressions(st, "", a, "B")
+        l = expr(m, unreal.MaterialExpressionLinearInterpolate, -150, -1400)
+        mel.connect_material_expressions(bc, "", l, "A"); mel.connect_material_expressions(col, "", l, "B")
+        mel.connect_material_expressions(a, "", l, "Alpha")
+        print(TAG, "Körper: Tattoo-Schicht gebaut", mel.connect_material_expressions(l, "", mk, "BaseColor"))
     mel.recompile_material(m)
     print(TAG, "Körper gespeichert", eal.save_loaded_asset(m, only_if_is_dirty=False))
     for p in ("/Game/Ash/Characters/Player/Kleidung/MI_AshBody_Base", "/Game/MetaHumans/MH_Ash_M/Body/Materials/MI_Body_Baked"):
