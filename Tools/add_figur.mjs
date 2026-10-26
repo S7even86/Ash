@@ -130,8 +130,8 @@ const GROOM = (comp, feld, farbfeld) => `
     ; Haarfarbe auf alle Material-Plätze des Grooms (Strähnen, Karten, Helm); legt dynamische Instanzen selbst an.
     ; Epics M_hair_v4 heißt die Parameter hairMelanin/hairRedness (26.10.: "Melanin"/"Redness" griffen ins Leere, alle Farben sahen gleich aus);
     ; Ombre/Highlights/Region sind Schichten mit eigenem Melanin, die folgen derselben Farbe, sonst bleiben Spitzen und Strähnchen braun.
-    ${["hair", "Ombre", "Highlights", "Region"].map(pre => `(Rendering|Material|SetScalarParameterValueonMaterials :self ${V(comp)} :ParameterName "${pre}Melanin" :ParameterValue (* ${AT("FarbenP1", `f${comp}`)} grau))
-    (Rendering|Material|SetScalarParameterValueonMaterials :self ${V(comp)} :ParameterName "${pre}Redness" :ParameterValue ${AT("FarbenP2", `f${comp}`)})`).join("\n    ")})`;
+    ${["hair", "Ombre", "Highlights", "Region"].map(pre => `(Rendering|Material|SetScalarParameterValueonMaterials :self ${V(comp)} :ParameterName "${pre}Melanin" :ParameterValue (+ (* ${AT("FarbenP1", `f${comp}`)} grau) (* 0.12 alterA)))
+    (Rendering|Material|SetScalarParameterValueonMaterials :self ${V(comp)} :ParameterName "${pre}Redness" :ParameterValue (* ${AT("FarbenP2", `f${comp}`)} grau))`).join("\n    ")})`;
 
 // Teil 2: eine Auflage (Feld der Wahl) auf das Gesicht legen: Index -> Maske (TeileAsset) + Stärke (TeileStaerke); i<feld>/t<feld>/s<feld> bleiben gebunden
 const AUFLAGE = (feld, maske, staerke) => `
@@ -214,7 +214,10 @@ if (step("logik")) {
     (bind alterZ ${WAHL(11)})
     (bind alterI (CallFunction|FindeTeilIndex :Zeile alterZ))
     (bind alterS (select (>= alterI 0) ${AT("TeileStaerke", "alterI")} 0.0))
-    (bind grau (- 1.0 (* alterS 0.6)))
+    ; Grau = Melanin und Rötung aller Schichten Richtung 0,12/0 ziehen (gemessen 26.10.: 0,15 ohne Rötung = weißgrau; halbe Werte wirken blond)
+    ; nichtlinear (Stufe³): Mittel kaum, Reif angegraut, Alt weiß; dazwischen wirkt gleichmäßig gesenktes Melanin sonst blond
+    (bind alterA (* alterS (* alterS alterS)))
+    (bind grau (- 1.0 alterA))
     ${GROOM("Hair", 2, 3)}
     ${GROOM("Beard", 4, 5)}
     ${GROOM("Brows", 6, 3)}
