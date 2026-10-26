@@ -2577,7 +2577,7 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
 ## 55. Charakter-Erstellung – wo stelle ich was ein? (25./26.10.)
 
 - **Teile und Farben:** `Tools/ash_tables/ash_figur_teile.csv` (Kopf/Haar/Bart/Brauen; Reihenfolge = Index, 0 = Standardfigur),
-  `ash_figur_farben.csv` (Hautton p1 Rot/p2 Helligkeit, Haarfarbe Melanin/Rötung, Augen Hue/Value), `ash_figur_grooms.csv` und
+  `ash_figur_farben.csv` (Hautton p1 Rot/p2 Helligkeit als Multiplikator „Basecolor Global Multiply Post-Bake“; Haarfarbe p1 = `hairMelanin`, p2 = `hairRedness` von Epics `M_hair_v4`, dieselben Werte gehen auf Ombre/Highlights/Region; Augen Hue/Value), `ash_figur_grooms.csv` und
   `ash_figur_bindungen.csv` (von `figur_grooms_build.py` geschrieben). Einspielen: `ue_remote.py "Tools/ash_tables/apply_figur.py"`, prüfen `--check`.
 - **Neue Frisur/Bart/Brauen:** Zeile in `ash_figur_teile.csv` (Plugin-Groom `/MetaHumanCharacter/Optional/Grooms/GroomAssets/…`), dann je Kopf
   `ue_remote.py "Tools/figur_grooms_build.py K1 Haar_Neu" --timeout 900` (Creator-Build ≈ 2 min, Editor-Speicher beachten), dann `apply_figur.py`.

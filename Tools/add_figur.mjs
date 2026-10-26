@@ -125,9 +125,11 @@ const GROOM = (comp, feld, farbfeld) => `
           (Groom|SetGroomAsset :self ${V(comp)})))))
   (bind f${comp} (CallFunction|FindeFarbeIndex :Zeile ${WAHL(farbfeld)}))
   (if (>= f${comp} 0)
-    ; Haarfarbe auf alle Material-Plätze des Grooms (Strähnen, Karten, Helm); legt dynamische Instanzen selbst an
-    (Rendering|Material|SetScalarParameterValueonMaterials :self ${V(comp)} :ParameterName "Melanin" :ParameterValue ${AT("FarbenP1", `f${comp}`)})
-    (Rendering|Material|SetScalarParameterValueonMaterials :self ${V(comp)} :ParameterName "Redness" :ParameterValue ${AT("FarbenP2", `f${comp}`)}))`;
+    ; Haarfarbe auf alle Material-Plätze des Grooms (Strähnen, Karten, Helm); legt dynamische Instanzen selbst an.
+    ; Epics M_hair_v4 heißt die Parameter hairMelanin/hairRedness (26.10.: "Melanin"/"Redness" griffen ins Leere, alle Farben sahen gleich aus);
+    ; Ombre/Highlights/Region sind Schichten mit eigenem Melanin, die folgen derselben Farbe, sonst bleiben Spitzen und Strähnchen braun.
+    ${["hair", "Ombre", "Highlights", "Region"].map(pre => `(Rendering|Material|SetScalarParameterValueonMaterials :self ${V(comp)} :ParameterName "${pre}Melanin" :ParameterValue ${AT("FarbenP1", `f${comp}`)})
+    (Rendering|Material|SetScalarParameterValueonMaterials :self ${V(comp)} :ParameterName "${pre}Redness" :ParameterValue ${AT("FarbenP2", `f${comp}`)})`).join("\n    ")})`;
 
 if (step("logik")) {
   await writeFn(AC, "Init", [], `(fn Init ()
