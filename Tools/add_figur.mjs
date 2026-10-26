@@ -83,6 +83,8 @@ if (step("vars")) {
     ["Vorschau", "bool", { category: "Ash|Figur" }],
     // Listen aus den CSV (apply_figur.py), gleiche Reihenfolge je Gruppe
     ["TeileArt", "name", AR(daten)], ["TeileZeile", "name", AR(daten)], ["TeileName", "string", AR(daten)], ["TeileGeschlecht", "name", AR(daten)], ["TeileAsset", OBJ, AR(daten)],
+    ["TeileStaerke", "float", AR(daten)], ["TeileMaterial", OBJ, AR(daten)],   // Teil 2: Stärke der Auflage, Gesichts-Instanz je Kopf
+    ["NarbeZeilen", "name", AR(daten)], ["TaetowierungZeilen", "name", AR(daten)], ["SommersprossenZeilen", "name", AR(daten)], ["AlterZeilen", "name", AR(daten)], ["SchmutzZeilen", "name", AR(daten)],
     ["FarbenArt", "name", AR(daten)], ["FarbenZeile", "name", AR(daten)], ["FarbenName", "string", AR(daten)], ["FarbenFarbe", COLOR, AR(daten)], ["FarbenP1", "float", AR(daten)], ["FarbenP2", "float", AR(daten)],
     ["BindKopf", "name", AR(daten)], ["BindGroom", "name", AR(daten)], ["BindAsset", OBJ, AR(daten)], ["BindGroomAsset", OBJ, AR(daten)], ["BindSchluessel", "name", AR(daten)],
     ["KopfZeilen", "name", AR(daten)], ["HaarZeilen", "name", AR(daten)], ["BartZeilen", "name", AR(daten)], ["BrauenZeilen", "name", AR(daten)], ["HauttonZeilen", "name", AR(daten)], ["HaarfarbeZeilen", "name", AR(daten)], ["AugenZeilen", "name", AR(daten)],
@@ -128,10 +130,27 @@ const GROOM = (comp, feld, farbfeld) => `
     ; Haarfarbe auf alle Material-Plätze des Grooms (Strähnen, Karten, Helm); legt dynamische Instanzen selbst an.
     ; Epics M_hair_v4 heißt die Parameter hairMelanin/hairRedness (26.10.: "Melanin"/"Redness" griffen ins Leere, alle Farben sahen gleich aus);
     ; Ombre/Highlights/Region sind Schichten mit eigenem Melanin, die folgen derselben Farbe, sonst bleiben Spitzen und Strähnchen braun.
-    ${["hair", "Ombre", "Highlights", "Region"].map(pre => `(Rendering|Material|SetScalarParameterValueonMaterials :self ${V(comp)} :ParameterName "${pre}Melanin" :ParameterValue ${AT("FarbenP1", `f${comp}`)})
+    ${["hair", "Ombre", "Highlights", "Region"].map(pre => `(Rendering|Material|SetScalarParameterValueonMaterials :self ${V(comp)} :ParameterName "${pre}Melanin" :ParameterValue (* ${AT("FarbenP1", `f${comp}`)} grau))
     (Rendering|Material|SetScalarParameterValueonMaterials :self ${V(comp)} :ParameterName "${pre}Redness" :ParameterValue ${AT("FarbenP2", `f${comp}`)})`).join("\n    ")})`;
 
+// Teil 2: eine Auflage (Feld der Wahl) auf das Gesicht legen: Index -> Maske (TeileAsset) + Stärke (TeileStaerke); i<feld>/t<feld>/s<feld> bleiben gebunden
+const AUFLAGE = (feld, maske, staerke) => `
+    (bind z${feld} ${WAHL(feld)})
+    (bind i${feld} (CallFunction|FindeTeilIndex :Zeile z${feld}))
+    (bind t${feld} (select (>= i${feld} 0) ${AT("TeileAsset", `i${feld}`)} ${AT("TeileAsset", "0")}))
+    (bind s${feld} (select (and (>= i${feld} 0) ${OK(`t${feld}`)}) ${AT("TeileStaerke", `i${feld}`)} 0.0))
+    (if (>= i${feld} 0)
+      (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Face")} :ParameterName "${staerke}" :ParameterValue s${feld})
+      (if ${OK(`t${feld}`)}
+        (CallFunction|SetzeMaske :Comp ${V("Face")} :Param "${maske}" :Tex t${feld})))`;
+
 if (step("logik")) {
+  await writeFn(AC, "SetzeMaske", [["Comp", SKC], ["Param", "name"], ["Tex", OBJ]], `(fn SetzeMaske (Comp Param Tex)
+  ; Textur-Parameter auf alle dynamischen Instanzen eines Meshes (die legt SetScalarParameterValueOnMaterials vorher an)
+  (for i (range (Rendering|Material|GetNumMaterials :self Comp))
+    (bind mid (Utilities|Casting|CastToMaterialInstanceDynamic :Object (Rendering|Material|GetMaterial :self Comp :ElementIndex i)))
+    (if ${OK("mid")}
+      (Rendering|Material|SetTextureParameterValue :self mid :ParameterName Param :Value (Utilities|Casting|CastToTexture :Object Tex)))))`);
   await writeFn(AC, "Init", [], `(fn Init ()
   ; Bauteile des Besitzers nach Namen merken (Spielfigur und Vorschau-Aktor)
   (for c (Actor|GetComponentsByClass :self (Components|GetOwner) :ComponentClass "/Script/Engine.ActorComponent")
@@ -175,6 +194,10 @@ if (step("logik")) {
       (bind km ${AT("TeileAsset", "ik")})
       (if ${OK("km")}
         (Components|SkeletalMesh|SetSkeletalMeshAsset :self ${V("Face")} :NewMesh (Utilities|Casting|CastToSkeletalMesh :Object km))
+        ; Teil 2: Gesichts-Instanz des Kopfes (MI_AshFace_K<n>, Elternmaterial M_AshFaceBaked mit Ash-Schicht) auf den Haut-Platz
+        (bind kmat ${AT("TeileMaterial", "ik")})
+        (if ${OK("kmat")}
+          (Rendering|Material|SetMaterialbyName :self ${V("Face")} :MaterialSlotName "head_LOD1_shader_shader" :Material (Utilities|Casting|CastToMaterialInterface :Object kmat)))
         (bind skin0 (Rendering|Material|GetMaterial :self ${V("Face")} :ElementIndex (Rendering|Material|GetMaterialIndex :self ${V("Face")} :MaterialSlotName "head_LOD1_shader_shader")))
         (Rendering|Material|SetMaterialbyName :self ${V("Face")} :MaterialSlotName "head_LOD3_shader_shader" :Material skin0)
         (Rendering|Material|SetMaterialbyName :self ${V("Face")} :MaterialSlotName "head_LOD57_shader_shader" :Material skin0)))
@@ -187,6 +210,11 @@ if (step("logik")) {
       ; (die Instanz von AshKleidung mit den Masken wird weiterverwendet)
       (Rendering|Material|SetVectorParameterValueonMaterials :self ${V("Face")} :ParameterName ${SKIN} :ParameterValue tint)
       (Rendering|Material|SetVectorParameterValueonMaterials :self ${V("Body")} :ParameterName ${SKIN} :ParameterValue tint))
+    ; Teil 2, Alter (Feld 11): Stufe 0–1 aus TeileStaerke; Haar-, Bart- und Brauen-Melanin werden Richtung Grau gezogen
+    (bind alterZ ${WAHL(11)})
+    (bind alterI (CallFunction|FindeTeilIndex :Zeile alterZ))
+    (bind alterS (select (>= alterI 0) ${AT("TeileStaerke", "alterI")} 0.0))
+    (bind grau (- 1.0 (* alterS 0.6)))
     ${GROOM("Hair", 2, 3)}
     ${GROOM("Beard", 4, 5)}
     ${GROOM("Brows", 6, 3)}
@@ -205,7 +233,20 @@ if (step("logik")) {
       (Rendering|Material|SetMaterialbyName :self ${V("Face")} :MaterialSlotName "eyeLeft_shader_shader" :Material "/Game/Ash/Characters/Player/Figur/MI_AshEye_L.MI_AshEye_L")
       (Rendering|Material|SetMaterialbyName :self ${V("Face")} :MaterialSlotName "eyeRight_shader_shader" :Material "/Game/Ash/Characters/Player/Figur/MI_AshEye_R.MI_AshEye_R")
       (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Face")} :ParameterName "Iris Primary Color Hue" :ParameterValue ${AT("FarbenP1", "fa")})
-      (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Face")} :ParameterName "Iris Primary Color Value" :ParameterValue ${AT("FarbenP2", "fa")}))))`);
+      (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Face")} :ParameterName "Iris Primary Color Value" :ParameterValue ${AT("FarbenP2", "fa")}))
+    ; Teil 2: Auflagen (Felder 8 Narbe, 9 Tätowierung, 10 Sommersprossen, 12 Schmutz): Maske aus TeileAsset über die dynamischen Instanzen
+    ; (SetTextureParameterValueOnMaterials gibt es am Mesh nicht), Stärke aus TeileStaerke; leere Zeile (Keine) = Stärke 0
+    ${AUFLAGE(8, "AshScar", "AshScarStrength")}
+    ${AUFLAGE(9, "AshTattoo", "AshTattooStrength")}
+    ${AUFLAGE(10, "AshFreckles", "AshFrecklesStrength")}
+    ${AUFLAGE(12, "AshDirt", "AshDirtStrength")}
+    (if (>= i12 0)
+      (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Body")} :ParameterName "AshDirtStrength" :ParameterValue s12)
+      (if ${OK("t12")}
+        (CallFunction|SetzeMaske :Comp ${V("Body")} :Param "AshDirt" :Tex "/Game/Ash/Characters/Player/Figur/Masken/T_AshDirt_Body.T_AshDirt_Body")))
+    ; Alter: Haut entsättigen (AshAge) und Hautdetail-Normalen verstärken
+    (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Face")} :ParameterName "AshAge" :ParameterValue alterS)
+    (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Face")} :ParameterName "Micro Skin Normal Strength" :ParameterValue (+ 1.0 (* alterS 2.0)))))`);
 
   await writeFn(AC, "SetzeFigurLokal", [["NeueWahl", "name", "in", "ARRAY"], ["NeuerName", "string", "in"]], `(fn SetzeFigurLokal (NeueWahl NeuerName)
   ; Wahl und Name setzen und sofort anwenden (Server, Vorschau)
@@ -274,7 +315,8 @@ if (step("datei")) {
       (bind pc (Class|BPCharacterPlayer|GetPantsColorIndex :self ch))
       (bind sc (Class|BPCharacterPlayer|GetSkinColorIndex :self ch))
       (bind alt ${V("LetzteKodierung")})
-      (if (or (or (!= h (Utilities|Array|Get(acopy) alt 0)) (!= hc (Utilities|Array|Get(acopy) alt 1))) (or (!= pc (Utilities|Array|Get(acopy) alt 2)) (!= sc (Utilities|Array|Get(acopy) alt 3))))
+      ; Teil 2: sobald eine volle Wahl (13 Felder, Server-Ereignis/Replikation) da ist, nicht mehr aus den vier ESRPG-Zahlen überschreiben
+      (if (and (< (Utilities|Array|Length ${F("Wahl")}) 13) (or (or (!= h (Utilities|Array|Get(acopy) alt 0)) (!= hc (Utilities|Array|Get(acopy) alt 1))) (or (!= pc (Utilities|Array|Get(acopy) alt 2)) (!= sc (Utilities|Array|Get(acopy) alt 3)))))
         (Utilities|Array|Clear ${V("LetzteKodierung")})
         (Utilities|Array|Add ${V("LetzteKodierung")} h)
         (Utilities|Array|Add ${V("LetzteKodierung")} hc)

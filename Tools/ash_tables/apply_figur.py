@@ -29,7 +29,7 @@ TAG = "ASH-FIGUR"
 HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDER = "/Game/Ash/Characters/Player/Figur"
 AC = f"{FOLDER}/AC_AshFigur"
-ARTEN_TEILE = ("Kopf", "Haar", "Bart", "Brauen")
+ARTEN_TEILE = ("Kopf", "Haar", "Bart", "Brauen", "Narbe", "Taetowierung", "Sommersprossen", "Alter", "Schmutz")  # Teil 2: Auflagen (asset = Maske, staerke)
 ARTEN_FARBEN = ("Hautton", "Haarfarbe", "Augenfarbe")
 eal = unreal.EditorAssetLibrary
 dry, check = "--dry" in sys.argv, "--check" in sys.argv
@@ -64,6 +64,7 @@ bad = [(b["kopf"], b["groom"]) for b in bind if b["kopf"] not in zeilen_teile or
 if bad:
     raise RuntimeError(f"{TAG}: Bindungen mit unbekannten Zeilen: {bad}")
 fehlt = [(r["row"], r["asset"]) for r in teile if r["asset"] and not eal.does_asset_exist(r["asset"])]
+fehlt += [(r["row"], r["material"]) for r in teile if r.get("material") and not eal.does_asset_exist(r["material"])]
 fehlt += [(f"{b['kopf']}×{b['groom']}", b["binding"]) for b in bind if not eal.does_asset_exist(b["binding"])]
 fehlt += [(f"{k}×{g}", a) for (k, g), a in grooms_kopf.items() if not eal.does_asset_exist(a)]
 
@@ -88,6 +89,8 @@ soll = {
     "TeileName": [r["name_de"] for r in teile],
     "TeileGeschlecht": [r["geschlecht"] for r in teile],
     "TeileAsset": [r["asset"] for r in teile],
+    "TeileStaerke": [float(r.get("staerke") or 0.0) for r in teile],
+    "TeileMaterial": [r.get("material", "") for r in teile],
     "FarbenArt": [r["art"] for r in farben],
     "FarbenZeile": [r["row"] for r in farben],
     "FarbenName": [r["name_de"] for r in farben],
@@ -107,6 +110,12 @@ soll = {
     "HauttonZeilen": [r["row"] for r in farben if r["art"] == "Hautton"],
     "HaarfarbeZeilen": [r["row"] for r in farben if r["art"] == "Haarfarbe"],
     "AugenZeilen": [r["row"] for r in farben if r["art"] == "Augenfarbe"],
+    # Teil 2 (Felder 8–12 der Wahl)
+    "NarbeZeilen": [r["row"] for r in teile if r["art"] == "Narbe"],
+    "TaetowierungZeilen": [r["row"] for r in teile if r["art"] == "Taetowierung"],
+    "SommersprossenZeilen": [r["row"] for r in teile if r["art"] == "Sommersprossen"],
+    "AlterZeilen": [r["row"] for r in teile if r["art"] == "Alter"],
+    "SchmutzZeilen": [r["row"] for r in teile if r["art"] == "Schmutz"],
 }
 farbwerte = [hex_farbe(r["hex"]) for r in farben]
 
@@ -126,7 +135,7 @@ def ist(name):
 
 def gleich(k):
     a, b = ist(k), soll[k]
-    if k in ("FarbenP1", "FarbenP2"):
+    if k in ("FarbenP1", "FarbenP2", "TeileStaerke"):
         return [round(x, 4) for x in b] == a
     return a == b
 
@@ -151,13 +160,13 @@ if check:
 if fehlt:
     raise RuntimeError(f"{TAG}: Dateien fehlen: {fehlt}")
 bp.modify()
-for k in ("TeileArt", "TeileZeile", "TeileGeschlecht", "FarbenArt", "FarbenZeile", "BindKopf", "BindGroom", "BindSchluessel", "KopfZeilen", "HaarZeilen", "BartZeilen", "BrauenZeilen", "HauttonZeilen", "HaarfarbeZeilen", "AugenZeilen"):
+for k in ("TeileArt", "TeileZeile", "TeileGeschlecht", "FarbenArt", "FarbenZeile", "BindKopf", "BindGroom", "BindSchluessel", "KopfZeilen", "HaarZeilen", "BartZeilen", "BrauenZeilen", "HauttonZeilen", "HaarfarbeZeilen", "AugenZeilen", "NarbeZeilen", "TaetowierungZeilen", "SommersprossenZeilen", "AlterZeilen", "SchmutzZeilen"):
     cdo.set_editor_property(k, [unreal.Name(x) for x in soll[k]])
 for k in ("TeileName", "FarbenName"):
     cdo.set_editor_property(k, list(soll[k]))
-for k in ("FarbenP1", "FarbenP2"):
+for k in ("FarbenP1", "FarbenP2", "TeileStaerke"):
     cdo.set_editor_property(k, list(soll[k]))
-for k in ("TeileAsset", "BindAsset", "BindGroomAsset"):
+for k in ("TeileAsset", "TeileMaterial", "BindAsset", "BindGroomAsset"):
     cdo.set_editor_property(k, [eal.load_asset(x) if x else None for x in soll[k]])
 cdo.set_editor_property("FarbenFarbe", farbwerte)
 unreal.BlueprintEditorLibrary.compile_blueprint(bp)

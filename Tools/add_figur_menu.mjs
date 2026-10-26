@@ -136,9 +136,9 @@ const MENU = HV("Menu");
 // Vorschau-Figur (ESRPG CharacterReference) und ihr Figur-Bauteil
 const VORSCHAU = `(Class|UIMainMenu|GetCharacterReference :self ${MENU})`;
 const AC_OF = ch => `(Utilities|Casting|CastToAC_AshFigur :Object (Actor|GetComponentbyClass :self ${ch} :ComponentClass "${AC_C}"))`;
-const ZEILEN = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augen"];
-const LISTE = ["KopfZeilen", "HauttonZeilen", "HaarZeilen", "HaarfarbeZeilen", "BartZeilen", "HaarfarbeZeilen", "BrauenZeilen", "AugenZeilen"];
-const LABEL = ["KOPF", "HAUT", "HAAR", "HAARFARBE", "BART", "BARTFARBE", "BRAUEN", "AUGEN"];
+const ZEILEN = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augen", "Narbe", "Taetowierung", "Sommersprossen", "Alter", "Schmutz"];  // Teil 2: 8–12
+const LISTE = ["KopfZeilen", "HauttonZeilen", "HaarZeilen", "HaarfarbeZeilen", "BartZeilen", "HaarfarbeZeilen", "BrauenZeilen", "AugenZeilen", "NarbeZeilen", "TaetowierungZeilen", "SommersprossenZeilen", "AlterZeilen", "SchmutzZeilen"];
+const LABEL = ["KOPF", "HAUT", "HAAR", "HAARFARBE", "BART", "BARTFARBE", "BRAUEN", "AUGEN", "NARBE", "TÄTOWIERUNG", "SOMMERSPROSSEN", "ALTER", "SCHMUTZ"];
 const PAD = (l, t, r, b, extra = {}) => ({ padding: { left: l, top: t, right: r, bottom: b }, ...extra });
 const DECO = { visibility: "HitTestInvisible" };
 const NOHIT = { visibility: "SelfHitTestInvisible" };
@@ -147,6 +147,15 @@ const GROW = { size: { value: 1.0, sizeRule: "Fill" } };
 const SIZE = (w, h) => ({ ...(w !== null ? { widthOverride: w, bOverride_WidthOverride: true } : {}), ...(h !== null ? { heightOverride: h, bOverride_HeightOverride: true } : {}) });
 
 if (step("widgets")) {
+  // Teil 2 (26.10.): die Geschlechts-Zeile hieß FRow8; Zeile 8 ist jetzt NARBE. Alte Geschlechts-Elemente einmalig auf *G umbenennen.
+  {
+    const ws0 = await tree(B); const W0 = n => ws0.find(w => w.widgetName === n);
+    if (W0("FRow8") && !W0("FRowG") && W0("FLabel8")) {
+      for (const n of ["FRow8", "FPrev8", "FPrevText8", "FLabel8", "FLabelBox8", "FVal8", "FNext8", "FNextText8"])
+        await call("RenameWidget", { widgetBlueprint: { refPath: B }, widget: W0(n).widget, newDisplayName: n.replace(/8$/, "G") }, UMG);
+      console.log(`${TAG} Geschlechts-Zeile umbenannt (FRow8 -> FRowG)`);
+    }
+  }
   // Kasten breiter (883 -> 1240), rechts neben den Kacheln die Zeilen-Spalte, darunter die Knöpfe
   await build(B, [
     // Aussehen 26.10. (S7even „bauen wir erstmal das Aussehen“): schmaler Kasten links, Figur frei rechts; die großen Kacheln sind zu,
@@ -155,14 +164,14 @@ if (step("widgets")) {
     ["Button", "Tile0", "Tiles", { visibility: "Collapsed" }],
     ["Button", "Tile1", "Tiles", { visibility: "Collapsed" }],
     ["VerticalBox", "FigurCol", "Tiles", NOHIT, PAD(0, 0, 0, 0, { ...MID_V, ...GROW })],
-    ["HorizontalBox", "FRow8", "FigurCol", NOHIT, PAD(0, 4, 0, 10)],
-    ["Button", "FPrev8", "FRow8", null, MID_V, true],
-    ["TextBlock", "FPrevText8", "FPrev8", { text: "‹", ...DECO }, PAD(10, 2, 10, 2), true],
-    ["TextBlock", "FLabel8", "FRow8", { text: "GESCHLECHT", ...DECO }, PAD(10, 0, 10, 0, MID_V), true],
-    ["SizeBox", "FLabelBox8", "FRow8", { ...SIZE(150, null), ...DECO }, MID_V],
-    ["TextBlock", "FVal8", "FRow8", { text: "MANN", ...DECO }, PAD(10, 0, 10, 0, { ...MID_V, ...GROW }), true],
-    ["Button", "FNext8", "FRow8", null, MID_V, true],
-    ["TextBlock", "FNextText8", "FNext8", { text: "›", ...DECO }, PAD(10, 2, 10, 2), true],
+    ["HorizontalBox", "FRowG", "FigurCol", NOHIT, PAD(0, 4, 0, 10)],
+    ["Button", "FPrevG", "FRowG", null, MID_V, true],
+    ["TextBlock", "FPrevTextG", "FPrevG", { text: "‹", ...DECO }, PAD(10, 2, 10, 2), true],
+    ["TextBlock", "FLabelG", "FRowG", { text: "GESCHLECHT", ...DECO }, PAD(10, 0, 10, 0, MID_V), true],
+    ["SizeBox", "FLabelBoxG", "FRowG", { ...SIZE(150, null), ...DECO }, MID_V],
+    ["TextBlock", "FValG", "FRowG", { text: "MANN", ...DECO }, PAD(10, 0, 10, 0, { ...MID_V, ...GROW }), true],
+    ["Button", "FNextG", "FRowG", null, MID_V, true],
+    ["TextBlock", "FNextTextG", "FNextG", { text: "›", ...DECO }, PAD(10, 2, 10, 2), true],
     ...ZEILEN.map((z, i) => [
       ["HorizontalBox", `FRow${i}`, "FigurCol", NOHIT, PAD(0, 4, 0, 4)],
       ["Button", `FPrev${i}`, `FRow${i}`, null, MID_V, true],
@@ -179,12 +188,13 @@ if (step("widgets")) {
   // Reihenfolge (26.10.): Geschlecht als erste Zeile; der Spielername rückt unter den Titel, im schmalen Kasten überlappte er ihn
   const ws = await tree(B);
   const W = n => ws.find(w => w.widgetName === n).widget;
-  await call("MoveWidget", { widgetBlueprint: { refPath: B }, widget: W("FRow8"), newParent: W("FigurCol"), childIndex: 0 }, UMG);
+  await call("MoveWidget", { widgetBlueprint: { refPath: B }, widget: W("FRowG"), newParent: W("FigurCol"), childIndex: 0 }, UMG);
+  await call("MoveWidget", { widgetBlueprint: { refPath: B }, widget: W("FigurBtns"), newParent: W("FigurCol"), childIndex: 99 }, UMG);   // Knöpfe unter die Zeilen (Teil 2 hängt neue Zeilen hinten an)
   await call("MoveWidget", { widgetBlueprint: { refPath: B }, widget: W("PlayerText"), newParent: W("Root"), childIndex: 1 }, UMG);
   // Pfeile direkt am Wert (S7even 26.10. abends: „‹ MANN ›“ statt Pfeil links neben der Beschriftung). Zeilenfolge je Zeile:
   // Beschriftung im 150-px-Kasten, dann ‹, Wert (zentriert), ›. Jedes Element wird der Reihe nach ans Ende gehängt (eindeutig, egal wie
   // MoveWidget den Index zählt).
-  for (let i = 0; i < 9; i++) {
+  for (const i of [...ZEILEN.keys(), "G"]) {
     let ws3 = await tree(B); const W3 = n => ws3.find(w => w.widgetName === n);
     if (!String(JSON.stringify(W3(`FLabel${i}`).parent)).includes(`FLabelBox${i}`))
       await call("MoveWidget", { widgetBlueprint: { refPath: B }, widget: W3(`FLabel${i}`).widget, newParent: W3(`FLabelBox${i}`).widget, childIndex: 0 }, UMG);
@@ -246,7 +256,9 @@ if (step("funktionen")) {
     (Class|UIMainMenu|SetPantsColorIndex :self ${MENU} :PantsColorIndex pc)
     (Class|UIMainMenu|SetSkinColorIndex :self ${MENU} :SkinColorIndex sc)
     (CharacterSettings|UpdateCharacterCustomisation :self ${MENU})
-    (Class|ACAshFigur|Dekodieren :self ac :H h :HC hc :PC pc :SC sc)))`);
+    (Class|ACAshFigur|Dekodieren :self ac :H h :HC hc :PC pc :SC sc)
+    ; Teil 2: die volle Wahl (13 Felder) direkt auf die Vorschau-Figur, die vier Zahlen tragen nur die ersten acht
+    (Class|ACAshFigur|SetzeFigurLokal :self ac :NeueWahl ${HV("FigurWahl")} :NeuerName "")))`);
 }
 if (step("funktionen") || step("gesicht")) {
   // Gesichtskamera 26.10.: seitlicher Versatz Y -30 bei 95 cm Abstand und 30° Sichtfeld warf den Kopf aus dem Bild (S7even: „man sieht den
@@ -266,7 +278,7 @@ if (step("funktionen")) {
   await writeFn(B, "FigurWechsel", [["Zeile", "int"], ["Richtung", "int"]], `(fn FigurWechsel (Zeile Richtung)
   ; Zeile ‹ › : nächsten/vorigen Eintrag der Liste wählen (mit Umlauf), anwenden, anzeigen; Gesichts-Zeilen zoomen aufs Gesicht
   (bind ac (CallFunction|FigurAC))
-  (if (and ${OK("ac")} (< Zeile 8))
+  (if (and ${OK("ac")} (< Zeile ${ZEILEN.length}))
     (bind liste (Class|ACAshFigur|ListeVon :self ac :Zeile Zeile))
     (bind n (Utilities|Array|Length liste))
     (if (> n 0)
@@ -302,13 +314,13 @@ if (step("funktionen")) {
   ${["FDreheL", "FDreheR", "FGesicht", "FZufall"].map(n => `${STYLE_TEXT(E(`${n}Text`), "Titel", "17.0", "sText")}
   (Class|BFLAshUI|RestyleButton :Button ${E(n)})`).join("\n  ")}
   (Widget|SetIsEnabled :self ${E("Tile1")} :bInIsEnabled false)
-  ${CLEARBTN(E("FPrev8"))}
-  ${CLEARBTN(E("FNext8"))}
-  ${STYLE_TEXT(E("FPrevText8"), "Titel", "23.0", "sTextDim")}
-  ${STYLE_TEXT(E("FNextText8"), "Titel", "23.0", "sTextDim")}
-  ${STYLE_TEXT(E("FLabel8"), "Fliess", "17.0", "sText")}
-  ${STYLE_TEXT(E("FVal8"), "FliessFett", "19.0", "sGold")}
-  (Widget|SetText(Text) :self ${E("FVal8")} :InText ${TXT('"MANN"')})
+  ${CLEARBTN(E("FPrevG"))}
+  ${CLEARBTN(E("FNextG"))}
+  ${STYLE_TEXT(E("FPrevTextG"), "Titel", "23.0", "sTextDim")}
+  ${STYLE_TEXT(E("FNextTextG"), "Titel", "23.0", "sTextDim")}
+  ${STYLE_TEXT(E("FLabelG"), "Fliess", "17.0", "sText")}
+  ${STYLE_TEXT(E("FValG"), "FliessFett", "19.0", "sGold")}
+  (Widget|SetText(Text) :self ${E("FValG")} :InText ${TXT('"MANN"')})
   ; Kasten nach links, die Figur steht rechts davon frei (ShowSub zentriert den Kasten; Feintuning je Auflösung später)
   (Widget|Transform|SetRenderTranslation :self ${E("Frame")} :Translation (Math|Vector2D|MakeVector2D -560.0 0.0))
   (bind band (Class|WBPAshMainMenu|GetBand :self ${MENU}))
@@ -357,7 +369,7 @@ if (step("funktionen")) {
       (else
         (Class|WBPAshMainMenu|StartGame :self ${MENU})))))`);
   // Knöpfe der Zeilen: je ein Mini-Funktion (bindEv kann nur parameterlose Aufrufe)
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < ZEILEN.length; i++) {
     await writeFn(B, `FPrevClick${i}`, [], `(fn FPrevClick${i} ()
   (CallFunction|FigurWechsel :Zeile ${i} :Richtung -1))`);
     await writeFn(B, `FNextClick${i}`, [], `(fn FNextClick${i} ()
@@ -371,7 +383,13 @@ if (step("funktionen")) {
   (CallFunction|FigurGesicht :An (not ${HV("FigurGesichtAn")})))`);
   await compile(B);
   const binds = [["FDreheL", "FDreheLClick"], ["FDreheR", "FDreheRClick"], ["FGesicht", "FGesichtClick"], ["FZufall", "FigurZufall"]];
-  for (let i = 0; i < 9; i++) binds.push([`FPrev${i}`, `FPrevClick${i}`], [`FNext${i}`, `FNextClick${i}`]);
+  // Geschlechts-Zeile: Pfeile ohne Wirkung (Zeile 99 wird von FigurWechsel ignoriert), bis die Frau kommt
+  await writeFn(B, "FPrevClickG", [], `(fn FPrevClickG ()
+  (CallFunction|FigurWechsel :Zeile 99 :Richtung -1))`);
+  await writeFn(B, "FNextClickG", [], `(fn FNextClickG ()
+  (CallFunction|FigurWechsel :Zeile 99 :Richtung 1))`);
+  for (let i = 0; i < ZEILEN.length; i++) binds.push([`FPrev${i}`, `FPrevClick${i}`], [`FNext${i}`, `FNextClick${i}`]);
+  binds.push(["FPrevG", "FPrevClickG"], ["FNextG", "FNextClickG"]);
   for (const [w, f] of binds) await bindEv(B, w, f);
   await compile(B);
   console.log(`${TAG} funktionen fertig`);
