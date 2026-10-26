@@ -317,7 +317,9 @@ if (step("funktionen")) {
       (Utilities|Array|SetArrayElem :TargetArray ${HV("FigurWahl")} :Index Zeile :Item (Utilities|Array|Get(acopy) liste k) :bSizeToFit true)
       (CallFunction|FigurAnwenden)
       (CallFunction|FigurAnzeigen)
-      (CallFunction|FigurGesicht :An (!= Zeile 1)))))`);
+      ; Kamera: Hautton = ganze Figur; Tätowierung (Arme), Alter, Schmutz (Körper) lassen sie stehen (S7even 27.10.); sonst Gesicht
+      (if (not (or (== Zeile 9) (or (== Zeile 11) (== Zeile 12))))
+        (CallFunction|FigurGesicht :An (!= Zeile 1))))))`);
   await writeFn(B, "FigurZufall", [], `(fn FigurZufall ()
   (bind ac (CallFunction|FigurAC))
   (if ${OK("ac")}
@@ -391,9 +393,13 @@ if (step("funktionen")) {
   (if ${VALID(MENU)}
     (Class|WBPAshMainMenu|PickClass :self ${MENU} :Index Index))
   (if (not ${HV("FigurBereit")})
-    (CallFunction|FigurInit)))`);
+    (CallFunction|FigurInit))
+  ; Drehen mit der Maus braucht Mausklicks beim Spieler-Controller: im Hauptmenü gilt „nur Oberfläche“, dort kommt die linke
+  ; Maustaste nie an (S7even 27.10. „drehen mit maus geht nicht“). Solange das Fenster offen ist: Spiel und Oberfläche, Zeiger bleibt.
+  (Input|SetInputModeGameAndUI (Widget|GetOwningPlayer) :bHideCursorDuringCapture false))`);
   // Zurück: Siegelbild und Sicht zurück; Ins Tal/Beitreten: Figur-Datei schreiben, dann wie bisher
   await writeFn(B, "ClickBack", [], `(fn ClickBack ()
+  (Input|SetInputModeUIOnly (Widget|GetOwningPlayer))
   (if ${VALID(MENU)}
     (bind band (Class|WBPAshMainMenu|GetBand :self ${MENU}))
     (Widget|SetVisibility :self (Class|WBPAshMenuBand|GetBg :self band) :InVisibility ${VISLIT("HitTestInvisible")})

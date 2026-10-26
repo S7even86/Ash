@@ -131,7 +131,8 @@ elif TEIL == "buehne":
     ppv = spawn("BelichtungFigur", unreal.PostProcessVolume, (0, 0, 0), (0, 0))
     ppv.set_editor_property("unbound", True)
     pps = ppv.get_editor_property("settings")
-    for k, v in (("auto_exposure_min_brightness", 0.5), ("auto_exposure_max_brightness", 0.5)):
+    # 27.10. S7even „der char ist noch etwas überlichtet“: 0,9 statt 0,5 (≈ drei Viertel so hell)
+    for k, v in (("auto_exposure_min_brightness", 0.9), ("auto_exposure_max_brightness", 0.9)):
         pps.set_editor_property(f"override_{k}", True)
         pps.set_editor_property(k, v)
     ppv.set_editor_property("settings", pps)

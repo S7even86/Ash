@@ -138,6 +138,8 @@ Beim Wechsel Bogen → Schwert: Archiv-Umzug fertiger Unterlagen nach `docs/arch
 
 ## Fertig (kurz, neueste oben)
 
+- 27.10. **Figur-Fenster: Licht, Kamera, Maus** (S7even): feste Belichtung EV100 0,9 statt 0,5 (`setup_figur.py`); Tätowierung/Alter/Schmutz lassen die Kamera stehen; Maus-Drehen ging nie, weil das Hauptmenü „nur Oberfläche“ setzt – Fenster schaltet beim Öffnen auf Spiel und Oberfläche, Zurück wieder auf nur Oberfläche (`add_figur_menu.mjs`). Fenster-Prüfung grün; Maus-Drehen nur von Hand prüfbar (Handtest 23).
+
 - 27.10. **Tätowierungen neu** (S7even „paar coolere tattos“): zehn Wahlen, Tinten-Optik (`figur_masken_bauen.py`): Stirnknoten, Krallen, Halsknoten, Rabenschwinge, Runenkreis, Spirale, Kinnrunen, dazu Arme (Armbänder, Runenärmel, Krieger = Stirn + Arme). Körper hat eine Tattoo-Schicht (`figur_material.py tattoo_koerper`), Körpermaske steht in der Spalte `material` der Tattoo-Zeile. Prüfungen grün; Körpermaterial nicht committet (Kleidungs-Änderungen). S7evens Blumen-Ärmel (Download `arm-for-tattoo.zip`) nicht genutzt: Stil, fremde UV, Lizenz unbekannt.
 
 - 27.10. **Figur-Fenster verfeinert** (S7even): Hals bekommt Schmutz (Halsband in `figur_masken_bauen.py`); Jess auch im Editor unsichtbar (`setup_figur.py`); Alter wirkt voll an Gesicht und Körper (fahler, Altersflecken `T_AshAgeSpots_*`, matter; `figur_material.py alter`, `Anwenden` setzt AshAge am Körper). Prüfungen Fenster/Teile/Material grün. `M_AshSkinBaked`, `MI_AshBody_Base`, `MI_Body_Baked` nicht committet (Kleidungs-Änderungen darin).
