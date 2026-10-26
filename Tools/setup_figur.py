@@ -75,13 +75,17 @@ elif TEIL == "buehne":
     cc = cam.get_editor_property("camera_component")
     cc.set_editor_property("field_of_view", 50.0)
     cc.set_editor_property("constrain_aspect_ratio", False)
-    key = spawn("LichtFigurHaupt", unreal.DirectionalLight, (0, 0, 300), (-35, 150))
-    key.get_editor_property("light_component").set_editor_property("intensity", 6.0)
-    fill = spawn("LichtFigurAusgleich", unreal.DirectionalLight, (0, 0, 300), (-20, 220))
-    fill.get_editor_property("light_component").set_editor_property("intensity", 1.5)
+    # Lichter von vorn (26.10., S7even „wirkt alles zu dunkel“: mit Gierwinkel 150/220 standen beide hinter der Figur, Gesicht im Schatten).
+    # Die Figur schaut nach -X; Hauptlicht von vorn links, Ausgleich von vorn rechts, Himmel heller. Drehung wird auch bei Vorhandenen gesetzt.
+    key = spawn("LichtFigurHaupt", unreal.DirectionalLight, (0, 0, 300), (-30, -40))
+    key.set_actor_rotation(unreal.Rotator(roll=0, pitch=-30, yaw=-40), False)
+    key.get_editor_property("light_component").set_editor_property("intensity", 5.0)
+    fill = spawn("LichtFigurAusgleich", unreal.DirectionalLight, (0, 0, 300), (-20, 45))
+    fill.set_actor_rotation(unreal.Rotator(roll=0, pitch=-20, yaw=45), False)
+    fill.get_editor_property("light_component").set_editor_property("intensity", 2.0)
     fill.get_editor_property("light_component").set_editor_property("cast_shadows", False)
     sky = spawn("LichtFigurHimmel", unreal.SkyLight, (0, 0, 300), (0, 0))
-    sky.get_editor_property("light_component").set_editor_property("intensity", 0.6)
+    sky.get_editor_property("light_component").set_editor_property("intensity", 1.2)
     print(f"{TAG} Karte gespeichert:", les.save_current_level())
     if vorher != KARTE:
         les.load_level(vorher)
