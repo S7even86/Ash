@@ -15,7 +15,7 @@ LABELS = {
     "fig_brauen": ("BRAUEN", "BROWS"), "fig_augen": ("AUGEN", "EYES"), "fig_narbe": ("NARBE", "SCAR"), "fig_taetowierung": ("TÄTOWIERUNG", "TATTOO"),
     "fig_sommersprossen": ("SOMMERSPROSSEN", "FRECKLES"), "fig_alter": ("ALTER", "AGE"), "fig_schmutz": ("SCHMUTZ", "GRIME"),
     "fig_drehen_l": ("‹ DREHEN", "‹ TURN"), "fig_drehen_r": ("DREHEN ›", "TURN ›"), "fig_gesicht": ("GESICHT", "FACE"), "fig_ganz": ("GANZ", "FULL"),
-    "fig_zufall": ("ZUFALL", "RANDOM"),
+    "fig_zufall": ("ZUFALL", "RANDOM"), "fig_name": ("NAME", "NAME"), "fig_name": ("NAME", "NAME"),
 }
 neu = dict(LABELS)
 for datei, name_de, name_en in (("ash_figur_teile.csv", "name_de", "name_en"), ("ash_figur_farben.csv", "name_de", "name_en")):

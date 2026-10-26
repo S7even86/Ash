@@ -137,6 +137,12 @@ const OK = x => `(Utilities|String|NotEqualExactly(String) (Utilities|GetObjectN
 const VISLIT = v => `(Utilities|Enum|LiteralenumESlateVisibility "${v}")`;
 const CLEARBTN = b => `(Button|Appearance|SetBackgroundColor :self ${b} :InBackgroundColor "(R=1.0,G=1.0,B=1.0,A=0.0)")`;
 const MENU = HV("Menu");
+const STEAM = `(GameLibrary|Utility|GetNetworkedPlayerName :PlayerController (Widget|GetOwningPlayer))`;
+const STR = t => `(Utilities|String|ToString(Text) ${t})`;
+const CAT = (...p) => p.reduce((a, b) => `(Utilities|String|Append ${a} ${b})`);
+const ISTR = i => `(Utilities|String|ToString(Integer) ${i})`;
+const FMT = (key, ...args) => args.reduce((acc, a, i) => `(Utilities|String|Replace :SourceString ${acc} :From "{${i}}" :To ${a})`, STR(ST(key)));
+const PAUSE = `${MENUDIR}/WBP_AshPauseMenu.WBP_AshPauseMenu`;
 // Vorschau-Figur (ESRPG CharacterReference) und ihr Figur-Bauteil
 const VORSCHAU = `(Class|UIMainMenu|GetCharacterReference :self ${MENU})`;
 const AC_OF = ch => `(Utilities|Casting|CastToAC_AshFigur :Object (Actor|GetComponentbyClass :self ${ch} :ComponentClass "${AC_C}"))`;
@@ -185,6 +191,11 @@ if (step("widgets")) {
       ["TextBlock", `FVal${i}`, `FRow${i}`, { text: "", ...DECO }, PAD(10, 0, 10, 0, { ...MID_V, ...GROW }), true],
       ["Button", `FNext${i}`, `FRow${i}`, null, MID_V, true],
       ["TextBlock", `FNextText${i}`, `FNext${i}`, { text: "›", ...DECO }, PAD(10, 2, 10, 2), true]]).flat(),
+    // Name (26.10.): Feld unter den Zeilen; leer = Steam-Name (Hinweistext). Schrift/Hintergrund setzt setup_figur.py namensfeld.
+    ["HorizontalBox", "FRowN", "FigurCol", NOHIT, PAD(0, 8, 0, 4)],
+    ["SizeBox", "FLabelBoxN", "FRowN", { ...SIZE(150, null), ...DECO }, MID_V],
+    ["TextBlock", "FLabelN", "FLabelBoxN", { text: "NAME", ...DECO }, PAD(10, 0, 10, 0, MID_V), true],
+    ["EditableTextBox", "NameFeld", "FRowN", { minimumDesiredWidth: 200.0 }, PAD(10, 0, 10, 0, { ...MID_V, ...GROW }), true],
     ["HorizontalBox", "FigurBtns", "FigurCol", NOHIT, PAD(0, 14, 0, 0)],
     ...[["FDreheL", "‹ DREHEN"], ["FDreheR", "DREHEN ›"], ["FGesicht", "GESICHT"], ["FZufall", "ZUFALL"]].map(([n, t]) => [
       ["Button", n, "FigurBtns", null, PAD(0, 0, 10, 0), true],
@@ -249,6 +260,10 @@ if (step("funktionen")) {
   (bind ac (CallFunction|FigurAC))
   (if ${OK("ac")}
     ${ZEILEN.map((z, i) => `(Widget|SetText(Text) :self ${E(`FVal${i}`)} :InText ${STK(`(Utilities|String|Append "figv_" (Utilities|String|ToString(Name) (Utilities|Array|Get(acopy) ${HV("FigurWahl")} ${i})))`)})`).join("\n    ")}))`);
+  await writeFn(B, "FigurName", [["Name", "string", "out"]], `(fn FigurName ()
+  ; Name aus dem Feld: Leerzeichen weg, höchstens 16 Zeichen; leer = Steam-Name (ESRPG)
+  (bind t (Utilities|String|Left (Utilities|String|TrimTrailing (Utilities|String|Trim (Utilities|String|ToString(Text) (Widget|GetText(TextBox) :self ${E("NameFeld")})))) 16))
+  (return (select (> (Utilities|String|Len t) 0) t ${STEAM})))`);
   await writeFn(B, "FigurAnwenden", [], `(fn FigurAnwenden ()
   ; Wahl -> ESRPG-Zahlen ins Hauptmenü (GetNewPlayerData nimmt sie mit ins Spiel) und sofort auf die Vorschau-Figur
   (bind ac (CallFunction|FigurAC))
@@ -261,7 +276,7 @@ if (step("funktionen")) {
     (CharacterSettings|UpdateCharacterCustomisation :self ${MENU})
     (Class|ACAshFigur|Dekodieren :self ac :H h :HC hc :PC pc :SC sc)
     ; Teil 2: die volle Wahl (13 Felder) direkt auf die Vorschau-Figur, die vier Zahlen tragen nur die ersten acht
-    (Class|ACAshFigur|SetzeFigurLokal :self ac :NeueWahl ${HV("FigurWahl")} :NeuerName "")))`);
+    (Class|ACAshFigur|SetzeFigurLokal :self ac :NeueWahl ${HV("FigurWahl")} :NeuerName (CallFunction|FigurName))))`);
 }
 if (step("startgame")) {
   // Hauptmenü StartGame (Einzelspieler „Ins Tal“): Ladebildschirm vorher anlegen, sonst öffnet ESRPG die Karte nie (Befund 26.10., Ins-Tal-Prüfung).
@@ -327,6 +342,8 @@ if (step("funktionen")) {
   ${STYLE_TEXT(E(`FVal${i}`), "FliessFett", "19.0", "sGold")}`).join("\n  ")}
   ${["FDreheL", "FDreheR", "FGesicht", "FZufall"].map(n => `${STYLE_TEXT(E(`${n}Text`), "Titel", "17.0", "sText")}
   (Class|BFLAshUI|RestyleButton :Button ${E(n)})`).join("\n  ")}
+  ${STYLE_TEXT(E("FLabelN"), "Fliess", "17.0", "sText")}
+  (Widget|SetHintText(TextBox) :self ${E("NameFeld")} :InText ${TXT(STEAM)})
   (Widget|SetIsEnabled :self ${E("Tile1")} :bInIsEnabled false)
   ${CLEARBTN(E("FPrevG"))}
   ${CLEARBTN(E("FNextG"))}
@@ -357,6 +374,7 @@ if (step("funktionen")) {
     (bind (w name gefunden) (Class|ACAshFigur|LadeFigurDatei :self ac))
     (if (and gefunden (>= (Utilities|Array|Length w) 8))
       ${SETV("FigurWahl", "w")}
+      (Widget|SetText(TextBox) :self ${E("NameFeld")} :InText ${TXT("name")})
       ; fehlende oder unbekannte Einträge (Dateien aus Teil 1 mit 8 Feldern, Prüf-Dateien mit „None“) auf den ersten Listeneintrag setzen,
       ; sonst zeigt die Zeile „MISSING STRING TABLE ENTRY“ (26.10.)
       ${ZEILEN.map((z, i) => `(if (or (< (Utilities|Array|Length ${HV("FigurWahl")}) ${i + 1}) (< (Utilities|Array|FindItem s${i} (Utilities|Array|Get(acopy) ${HV("FigurWahl")} ${i})) 0))
@@ -385,7 +403,7 @@ if (step("funktionen")) {
   await writeFn(B, "ClickGo", [], `(fn ClickGo ()
   (bind ac (CallFunction|FigurAC))
   (if ${OK("ac")}
-    (Class|ACAshFigur|SpeichereFigurDatei :self ac :W ${HV("FigurWahl")} :Name (GameLibrary|Utility|GetNetworkedPlayerName :PlayerController (Widget|GetOwningPlayer))))
+    (Class|ACAshFigur|SpeichereFigurDatei :self ac :W ${HV("FigurWahl")} :Name (CallFunction|FigurName)))
   (if ${VALID(MENU)}
     (if ${HV("Host")}
       (Class|WBPAshMainMenu|HostWorld :self ${MENU})
@@ -416,6 +434,36 @@ if (step("funktionen")) {
   for (const [w, f] of binds) await bindEv(B, w, f);
   await compile(B);
   console.log(`${TAG} funktionen fertig`);
+}
+if (step("spielerliste")) {
+  // Pausemenü, Gruppe: gewählter Figur-Name statt Steam-Name, wenn die Figur einen hat (Spiegel von add_menus.mjs RefreshGroup, 26.10.)
+  await writeFn(PAUSE, "RefreshGroup", [], `(fn RefreshGroup ()
+  ; Gruppe · n von m: Name, Host-Zeichen, Ort (BFL_AshUI.GetPlaceName); freie Plätze bis zur Spielerzahl der Welt
+  ; (BP_AshGameState.AshMaxPlayers, vom Host gesetzt; 0 = unbekannt -> 4). Name: AC_AshFigur.FigurName, sonst Steam-Name (26.10.)
+  (Utilities|Array|Clear ${HV("GroupText")})
+  (bind players (Class|GameStateBase|GetPlayerArray :self (Game|GetGameState)))
+  (Variables|Default|SetTmpMax 4)
+  (for i (range (Utilities|Array|Length players))
+    (bind ps (Utilities|Array|Get(acopy) players i))
+    (bind pawn (PlayerState|GetPawn :self ps))
+    (bind fig (select ${VALID("pawn")} (Class|ACAshFigur|GetFigurName :self ${AC_OF("pawn")}) ""))
+    (bind name (select (> (Utilities|String|Len fig) 0) fig (PlayerState|GetPlayerName :self ps)))
+    (bind who ${CAT("name", `(select (== i 0) ${CAT('" · "', STR(ST("me_host")))} "")`)})
+    (if ${VALID("pawn")}
+      (Utilities|Array|Add ${HV("GroupText")} ${TXT(CAT("who", '"  —  "', STR("(Class|BFLAshUI|GetPlaceName :Location (Transformation|GetActorLocation :self pawn))")))})
+      (else
+        (Utilities|Array|Add ${HV("GroupText")} ${TXT("who")}))))
+  ; Spielerzahl zuletzt (der Typ-Test verzweigt; danach darf nichts mehr folgen)
+  (bind gs (Utilities|Casting|CastToBP_AshGameState :Object (Game|GetGameState))
+    (:then
+      (if (> (Class|BPAshGameState|GetAshMaxPlayers :self gs) 0)
+        (Variables|Default|SetTmpMax (Class|BPAshGameState|GetAshMaxPlayers :self gs)))
+      (for j (range (Utilities|Array|Length players) (Variables|Default|GetTmpMax))
+        (Utilities|Array|Add ${HV("GroupText")} ${ST("me_free")}))
+      (Class|WBPAshMenuBand|SetGroup :self ${HV("Band")} :Rows ${HV("GroupText")} :Title ${TXT(FMT("me_group_n", ISTR("(Utilities|Array|Length players)"), ISTR("(Variables|Default|GetTmpMax)")))}))
+    (:CastFailed)))`);
+  await compile(PAUSE);
+  console.log(`${TAG} spielerliste fertig`);
 }
 if (step("maus")) {
   // Figur mit gedrückter linker Maustaste drehen (rechte Bildhälfte, dort steht die Figur; links liegt der Rahmen)

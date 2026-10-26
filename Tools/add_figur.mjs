@@ -324,7 +324,11 @@ if (step("datei")) {
         (Utilities|Array|Add ${V("LetzteKodierung")} hc)
         (Utilities|Array|Add ${V("LetzteKodierung")} pc)
         (Utilities|Array|Add ${V("LetzteKodierung")} sc)
-        (CallFunction|Dekodieren :H h :HC hc :PC pc :SC sc)))
+        (CallFunction|Dekodieren :H h :HC hc :PC pc :SC sc)
+        ; Name der eigenen Figur aus der Figur-Datei (die vier Zahlen tragen ihn nicht); Gäste: bis zum Server-Ereignis nur örtlich
+        (if (Pawn|IsLocallyControlled :self ch)
+          (bind (w n g) (CallFunction|LadeFigurDatei))
+          (if g (Variables|Ash|Figur|SetFigurName n)))))
     (:CastFailed)))`);
 
   await writeFn(AC, "SpeichereFigurDatei", [["W", "name", "in", "ARRAY"], ["Name", "string"]], `(fn SpeichereFigurDatei (W Name)

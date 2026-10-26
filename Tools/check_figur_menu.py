@@ -139,6 +139,30 @@ def s_back():
     st["pick"].call_method("ClickBack")
 
 
+def s_name():
+    # Namensfeld (26.10.): FigurName kürzt auf 16 Zeichen und nimmt Leerzeichen weg; leer = Steam-Name; Anwenden gibt den Namen ans Bauteil
+    p = st["pick"]
+    feld = p.get_editor_property("NameFeld")
+    feld.set_text(unreal.Text("  Ragnar Lodbrok von Ashfeld  "))
+    r = p.call_method("FigurName")
+    n = str(r[0] if isinstance(r, tuple) else r)
+    if n != "Ragnar Lodbrok v":
+        err(f"FigurName gekürzt: {n!r}, erwartet 'Ragnar Lodbrok v'")
+    feld.set_text(unreal.Text(""))
+    r = p.call_method("FigurName")
+    leer = str(r[0] if isinstance(r, tuple) else r)
+    if not leer:
+        err("FigurName leer: Steam-Name fehlt")
+    feld.set_text(unreal.Text("Ragnar"))
+    p.call_method("FigurAnwenden")
+    ch = st["main"].get_editor_property("CharacterReference")
+    ac = next((c for c in ch.get_components_by_class(unreal.ActorComponent) if c.get_class().get_name().startswith("AC_AshFigur")), None)
+    fn = str(ac.get_editor_property("FigurName")) if ac else None
+    if fn != "Ragnar":
+        err(f"Bauteil FigurName {fn!r}, erwartet 'Ragnar'")
+    print(f"{TAG} Name: gekürzt {n!r}, leer -> {leer!r}, Bauteil {fn!r}")
+
+
 def s_check_back():
     m = st["main"]
     if m.get_editor_property("SubOpen"):
@@ -149,7 +173,7 @@ def s_check_back():
 
 
 STEPS = [(8.0, s_open), (11.0, s_check_open), (11.5, s_next_hair), (13.0, s_check_hair), (13.5, s_zufall), (15.0, s_check_zufall),
-         (15.5, s_back), (16.5, s_check_back), (17.0, None)]
+         (15.3, s_name), (15.8, s_back), (16.8, s_check_back), (17.3, None)]
 
 
 def tick(dt):

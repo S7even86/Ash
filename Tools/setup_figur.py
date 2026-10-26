@@ -42,8 +42,29 @@ elif TEIL == "speichern":
             a = unreal.load_asset(p)
             unreal.BlueprintEditorLibrary.compile_blueprint(a)
             print(f"{TAG} gespeichert {p}:", eal.save_loaded_asset(a, only_if_is_dirty=False))
+elif TEIL == "namensfeld":
+    # Eingabefeld NameFeld: Schrift wie die Werte (FVal0), dunkler Hintergrund, Goldton; die DSL kann am Textfeld keine Schrift setzen (26.10.)
+    WBP = "/Game/Ash/UI/Menus/WBP_AshCharacterPick"
+    wbp = unreal.load_asset(WBP)
+    # Designer-Elemente sind Unterobjekte des WidgetTree (widget_tree ist in Python nicht sichtbar)
+    feld = unreal.load_object(None, f"{WBP}.WBP_AshCharacterPick:WidgetTree.NameFeld")
+    val = unreal.load_object(None, f"{WBP}.WBP_AshCharacterPick:WidgetTree.FVal0")
+    st = feld.get_editor_property("widget_style")
+    ts = st.get_editor_property("text_style")
+    ts.set_editor_property("font", val.get_editor_property("font"))
+    ts.set_editor_property("color_and_opacity", val.get_editor_property("color_and_opacity"))
+    st.set_editor_property("text_style", ts)
+    for k in ("background_image_normal", "background_image_hovered", "background_image_focused", "background_image_read_only"):
+        br = st.get_editor_property(k)
+        br.set_editor_property("tint_color", unreal.SlateColor(unreal.LinearColor(0.0, 0.0, 0.0, 0.35)))
+        st.set_editor_property(k, br)
+    st.set_editor_property("foreground_color", val.get_editor_property("color_and_opacity"))
+    st.set_editor_property("focused_foreground_color", val.get_editor_property("color_and_opacity"))
+    feld.set_editor_property("widget_style", st)
+    unreal.BlueprintEditorLibrary.compile_blueprint(wbp)
+    print(f"{TAG} namensfeld gestylt, gespeichert:", eal.save_loaded_asset(wbp, only_if_is_dirty=False))
 elif TEIL == "speichern_menu":
-    for p in (f"{FOLDER}/AC_AshFigur", "/Game/Ash/UI/Menus/WBP_AshCharacterPick"):
+    for p in (f"{FOLDER}/AC_AshFigur", "/Game/Ash/UI/Menus/WBP_AshCharacterPick", "/Game/Ash/UI/Menus/WBP_AshPauseMenu"):
         a = unreal.load_asset(p)
         unreal.BlueprintEditorLibrary.compile_blueprint(a)
         print(f"{TAG} gespeichert {p}:", eal.save_loaded_asset(a, only_if_is_dirty=False))

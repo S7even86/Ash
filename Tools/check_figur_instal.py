@@ -54,7 +54,8 @@ def s_waehlen():
     for zeile, richtung in SCHRITTE:
         p.call_method("FigurWechsel", (zeile, richtung))
     st["wahl"] = [str(x) for x in p.get_editor_property("FigurWahl")]
-    print(f"{TAG} Fensterwahl: {st['wahl']}")
+    p.get_editor_property("NameFeld").set_text(unreal.Text("Ragnar"))   # Namensfeld (26.10.): kommt über die Figur-Datei ins Tal
+    print(f"{TAG} Fensterwahl: {st['wahl']}, Name Ragnar")
 
 
 def s_go():
@@ -102,6 +103,11 @@ def s_pruefen():
         datei = [str(x) for x in r[0]] if r and len(r) >= 1 else []
         if datei[:8] != soll:
             err(f"Figur-Datei {datei[:8]} ≠ Fenster {soll}")
+        if r and len(r) > 1 and str(r[1]) != "Ragnar":
+            err(f"Figur-Datei Name {str(r[1])!r}, erwartet 'Ragnar'")
+        fn = str(ac.get_editor_property("FigurName"))
+        if fn != "Ragnar":
+            err(f"Figur im Tal FigurName {fn!r}, erwartet 'Ragnar' (Abgleich lädt die Datei)")
         print(f"{TAG} Figur-Datei: {datei}, gefunden {r[2] if r and len(r) > 2 else '?'}")
         return True
     except Exception as e:

@@ -1097,7 +1097,10 @@ if (step("menus")) {
   (for i (range (Utilities|Array|Length players))
     (bind ps (Utilities|Array|Get(acopy) players i))
     (bind pawn (PlayerState|GetPawn :self ps))
-    (bind who ${CAT("(PlayerState|GetPlayerName :self ps)", `(select (== i 0) ${CAT('" · "', STR(ST("me_host")))} "")`)})
+    ; Name: AC_AshFigur.FigurName der Figur, sonst Steam-Name (26.10., Spiegel in add_figur_menu.mjs spielerliste)
+    (bind fig (select ${VALID("pawn")} (Class|ACAshFigur|GetFigurName :self (Utilities|Casting|CastToAC_AshFigur :Object (Actor|GetComponentbyClass :self pawn :ComponentClass "/Game/Ash/Characters/Player/Figur/AC_AshFigur.AC_AshFigur_C"))) ""))
+    (bind name (select (> (Utilities|String|Len fig) 0) fig (PlayerState|GetPlayerName :self ps)))
+    (bind who ${CAT("name", `(select (== i 0) ${CAT('" · "', STR(ST("me_host")))} "")`)})
     (if ${VALID("pawn")}
       (Utilities|Array|Add ${HV("GroupText")} ${TXT(CAT("who", '"  —  "', STR("(Class|BFLAshUI|GetPlaceName :Location (Transformation|GetActorLocation :self pawn))")))})
       (else
