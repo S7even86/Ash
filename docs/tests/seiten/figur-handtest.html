@@ -33,7 +33,7 @@ figcaption { font-size: 13px; color: var(--mute); }
 <main>
   <h1>Figur Handtest</h1>
   <div class="vorwort">
-    <p>23 Punkte zur Charakter-Erstellung vor Spielbeginn (Fenster „Deine Figur“ im Hauptmenü, Ins Tal, Koop, Teil 2 Auflagen). Die Play-Prüfungen vom 26.10. waren grün; hier urteilt ein Mensch über Aussehen, Sitz der Haare, Farben und Bedienung.</p>
+    <p>25 Punkte zur Charakter-Erstellung vor Spielbeginn (Fenster „Deine Figur“ im Hauptmenü, Ins Tal, Koop, Teil 2 Auflagen). Die Play-Prüfungen vom 26.10. waren grün; hier urteilt ein Mensch über Aussehen, Sitz der Haare, Farben und Bedienung.</p>
     <p>Je Punkt ein Urteil, Notiz nur wenn etwas auffällt.</p>
   </div>
   <div class="bilder"></div>
@@ -311,6 +311,30 @@ figcaption { font-size: 13px; color: var(--mute); }
     <button type="button" data-wert="falsch">falsch</button>
     <button type="button" data-wert="spaeter">später</button>
     <input type="text" id="notiz-p23" placeholder="Notiz" aria-label="Notiz 23">
+    <span class="stand" aria-live="polite"></span>
+  </div>
+</section>
+<section class="punkt" data-key="p24" id="p24">
+  <header><span class="schild">24</span><h2>Fenster „Deine Figur“: Name</h2></header>
+  <p><b>So geht's:</b> Namen eintippen (z. B. Ragnar), Ins Tal; danach Pausemenü öffnen</p>
+  <p><b>Erwartet:</b> Feld zeigt beim nächsten Öffnen den Namen; Gruppe im Pausemenü zeigt „Ragnar · Host“ statt des Steam-Namens; leeres Feld = Steam-Name (steht als Hinweis im Feld)</p>
+  <div class="urteil" role="group" aria-label="Urteil 24">
+    <button type="button" data-wert="passt">passt</button>
+    <button type="button" data-wert="falsch">falsch</button>
+    <button type="button" data-wert="spaeter">später</button>
+    <input type="text" id="notiz-p24" placeholder="Notiz" aria-label="Notiz 24">
+    <span class="stand" aria-live="polite"></span>
+  </div>
+</section>
+<section class="punkt" data-key="p25" id="p25">
+  <header><span class="schild">25</span><h2>Fenster „Deine Figur“: Kulisse</h2></header>
+  <p><b>So geht's:</b> Fenster öffnen, Figur drehen, Gesicht/Ganz</p>
+  <p><b>Erwartet:</b> Waldlichtung in der Dämmerung: Waldweg, Laub, Farne, Eichen, Stamm, Felsen, Lagerfeuer vorn rechts mit warmem Schein, blauer Nebel; Figur nicht überstrahlt, Gesicht und Körper gleicher Hautton</p>
+  <div class="urteil" role="group" aria-label="Urteil 25">
+    <button type="button" data-wert="passt">passt</button>
+    <button type="button" data-wert="falsch">falsch</button>
+    <button type="button" data-wert="spaeter">später</button>
+    <input type="text" id="notiz-p25" placeholder="Notiz" aria-label="Notiz 25">
     <span class="stand" aria-live="polite"></span>
   </div>
 </section>

@@ -29,6 +29,8 @@ Urteile: passt / falsch / später. Interaktive Seite: https://claude.ai/artifact
 | 21 | Fenster | Zeile Schmutz: Leicht, Stark | Dunkle Flecken an Stirn, Wangen, Hals und am Körper (Brust, Arme), Stark deutlich |
 | 22 | Fenster → Ins Tal, Koop | Auflagen gewählt, Spiel starten; Gast tritt bei | Narben, Tätowierung, Sommersprossen, Alter und Schmutz im Tal wie im Fenster, auch beim Gast (braucht das Server-Ereignis ServerSetzeFigur) |
 | 23 | Fenster „Deine Figur“ | Mit gedrückter linker Maustaste rechts im Bild (neben der Figur, nicht über dem Kasten) nach links und rechts ziehen | Figur dreht sich mit der Maus (ein halber Bildschirm ≈ eine ganze Drehung), Knöpfe ‹ DREHEN › gehen weiter; Ziehen über dem Kasten links dreht nicht |
+| 24 | Fenster „Deine Figur“, Zeile NAME | Namen eintippen (z. B. Ragnar), Ins Tal; danach Pausemenü öffnen | Feld zeigt beim nächsten Öffnen den Namen; Gruppe im Pausemenü zeigt „Ragnar · Host“ statt des Steam-Namens; leeres Feld = Steam-Name (steht als Hinweis im Feld) |
+| 25 | Fenster „Deine Figur“, Kulisse | Fenster öffnen, Figur drehen, Gesicht/Ganz | Waldlichtung in der Dämmerung: Waldweg, Laub, Farne, Eichen, Stamm, Felsen, Lagerfeuer vorn rechts mit warmem Schein, blauer Nebel; Figur nicht überstrahlt, Gesicht und Körper gleicher Hautton |
 
-Bekannt und offen: Name = Steam-Name (kein Name-Feld); Frau kommt als eigener Abend; Narben/Tätowierungen/Sommersprossen/Alter/Schmutz = Teil 2;
+Bekannt und offen: Frau kommt als eigener Abend; Narben/Tätowierungen/Sommersprossen/Alter/Schmutz = Teil 2;
 Köpfe K2–K4 erst nach der Gesichtswahl im Creator.

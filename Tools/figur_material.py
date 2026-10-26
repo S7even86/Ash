@@ -160,6 +160,17 @@ elif TEIL == "koepfe":
         mi = unreal.load_asset(ziel)
         if mi.get_editor_property("parent") != m:
             mel.set_material_instance_parent(mi, m)
+        # Schalter der Epic-Quelle übernehmen (26.10., „Kopf hat andere Farbe als Körper“): die Quelle erbt „Use Baked Material“, „Use Animated
+        # Maps“, „Use Delta Maps“ von MI_Head_Baked_LOD0; nach dem Umhängen auf unser Material standen sie auf den Material-Standards (aus),
+        # die Haut lief ungebacken und blass, die Tönung „Post-Bake“ griff nicht.
+        quelle = unreal.load_asset(src)
+        geaendert = []
+        for name in mel.get_static_switch_parameter_names(quelle):
+            soll = mel.get_material_instance_static_switch_parameter_value(quelle, name)
+            if mel.get_material_instance_static_switch_parameter_value(mi, name) != soll:
+                mel.set_material_instance_static_switch_parameter_value(mi, name, soll); geaendert.append(f"{name}={soll}")
+        if geaendert:
+            print(TAG, f"MI_AshFace_K{n} Schalter gesetzt:", geaendert)
         mel.update_material_instance(mi)
         print(TAG, f"MI_AshFace_K{n}", "eltern", mi.get_editor_property("parent").get_name(), "gespeichert", eal.save_loaded_asset(mi, only_if_is_dirty=False))
 elif TEIL == "koerper":

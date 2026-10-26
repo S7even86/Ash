@@ -4,6 +4,8 @@
 #   speichern – alle Figur-Blueprints und die Spielfigur speichern (nach add_figur.mjs)
 #   speichern_menu – AC_AshFigur und WBP_AshCharacterPick speichern (nach add_figur_menu.mjs)
 #   buehne    – Vorschau-Bühne in L_AshMainMenu: ESRPG-Vorschau-Platz, Kamera CamFigur, Lichter (Aufgabe 5)
+#   kulisse   – Waldlichtung hinter der Figur (Boden, Eichen, Feuer, Nebel; 26.10.); kulisse_weg entfernt alle „Kulisse_…“-Actors
+#   namensfeld – Schrift und Hintergrund des Eingabefelds NameFeld im Fenster (nach add_figur_menu.mjs widgets)
 # Mehrfach ausführbar (Vorhandenes bleibt). Aufruf: ue_remote.py "G:/Game/Tools/setup_figur.py sg" --timeout 120   (Editor offen, kein Play)
 import sys
 
@@ -123,5 +125,114 @@ elif TEIL == "buehne":
     if vorher != KARTE:
         les.load_level(vorher)
         print(f"{TAG} Karte zurück: {vorher}")
+elif TEIL in ("kulisse", "kulisse_weg"):
+    # Kulisse hinter der Vorschau-Figur (26.10., S7even: „nicht nur schwarz, zauber etwas“): Waldlichtung in der Dämmerung –
+    # Waldweg-Kacheln als Boden, Laub und Farne, Eichen als Silhouetten, moosiger Stamm und Felsen, Lagerfeuer vorn rechts mit warmem
+    # Licht, kühles Kantenlicht von hinten, Höhennebel (gibt dem schwarzen Hintergrund einen blaugrauen Verlauf). Alle Actors heißen
+    # „Kulisse_…“; „kulisse_weg“ entfernt sie wieder. Figur am Ursprung, Boden bei z = -97, Kamera bei (-420, -110, 10) schaut nach +X.
+    import random
+    les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+    ED = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
+    KARTE = "/Game/Ash/World/Maps/L_AshMainMenu"
+    vorher = ED.get_editor_world().get_path_name().split(".")[0]
+    les.load_level(KARTE)
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    vorhanden = {a.get_actor_label(): a for a in eas.get_all_level_actors()}
+    if TEIL == "kulisse_weg":
+        n = 0
+        for label, a in vorhanden.items():
+            if label.startswith("Kulisse_"):
+                eas.destroy_actor(a); n += 1
+        print(f"{TAG} Kulisse entfernt: {n} Actors; Karte gespeichert:", les.save_current_level())
+    else:
+        MAE = "/Game/Vendor/MAEOakForest/Meshes/Environments"
+        M = {"weg": f"{MAE}/Road/SM_Road_Mesh_01", "eicheA": f"{MAE}/Trees/SM_Oak_Tree_a", "eicheB": f"{MAE}/Trees/SM_Oak_Tree_b",
+             "stamm": f"{MAE}/Logs/SM_Mossy_Log_a", "fels": f"{MAE}/Rocks/SM_Mossy_Rock_a", "farn": f"{MAE}/GroundPlants/Male_Fern/SM_Male_Fern_a",
+             "laub": f"{MAE}/Covers/SM_Dried_Oak_Leaves_a", "busch": f"{MAE}/GroundPlants/DownyOak/SM_Downy_Oak_a",
+             "feuer": "/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_Campfire_001"}
+        BODEN = -97.0
+        rnd = random.Random(7)   # feste Saat: gleiche Kulisse bei jedem Lauf
+
+        def mesh(label, key, loc, yaw=0.0, scale=1.0, pitch=0.0):
+            if label in vorhanden:
+                return vorhanden[label]
+            a = eas.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(*loc), unreal.Rotator(roll=0, pitch=pitch, yaw=yaw))
+            a.set_actor_label(label)
+            c = a.get_editor_property("static_mesh_component")
+            c.set_editor_property("static_mesh", unreal.load_asset(M[key]))
+            a.set_actor_scale3d(unreal.Vector(scale, scale, scale))
+            a.set_mobility(unreal.ComponentMobility.STATIC)
+            return a
+
+        def actor(label, cls, loc, rot=(0, 0)):
+            if label in vorhanden:
+                return vorhanden[label]
+            a = eas.spawn_actor_from_class(cls, unreal.Vector(*loc), unreal.Rotator(roll=0, pitch=rot[0], yaw=rot[1]))
+            a.set_actor_label(label)
+            return a
+
+        # Boden: 5 x 5 Waldweg-Kacheln (je 6 m), Oberkante auf -97
+        for ix in range(-2, 3):
+            for iy in range(-2, 3):
+                mesh(f"Kulisse_Boden_{ix+2}{iy+2}", "weg", (ix * 600, iy * 600, BODEN - 10), yaw=rnd.choice((0, 90, 180, 270)))
+        # Laub und Farne rund um die Figur (vorn frei: x > -150 oder weit seitlich)
+        for i in range(14):
+            r, w = rnd.uniform(180, 520), rnd.uniform(0, 360)
+            x, y = r * unreal.MathLibrary.cos(unreal.MathLibrary.degrees_to_radians(w)), r * unreal.MathLibrary.sin(unreal.MathLibrary.degrees_to_radians(w))
+            if x < -120 and abs(y) < 200:
+                x = 150 + abs(x)
+            mesh(f"Kulisse_Laub_{i}", "laub", (x, y, BODEN + 1), yaw=rnd.uniform(0, 360), scale=rnd.uniform(0.9, 1.4))
+        for i, (x, y) in enumerate(((320, -380), (420, 120), (260, 460), (-60, -520), (560, -160), (180, 640), (-260, 560), (700, 420))):
+            mesh(f"Kulisse_Farn_{i}", "farn", (x, y, BODEN), yaw=rnd.uniform(0, 360), scale=rnd.uniform(0.8, 1.2))
+        for i, (x, y) in enumerate(((520, -620), (-420, 760), (820, 760))):
+            mesh(f"Kulisse_Busch_{i}", "busch", (x, y, BODEN), yaw=rnd.uniform(0, 360), scale=rnd.uniform(1.0, 1.4))
+        # Stamm und Felsen hinter der Figur
+        mesh("Kulisse_Stamm", "stamm", (300, -230, BODEN), yaw=35, scale=1.3)
+        mesh("Kulisse_Fels_0", "fels", (340, 330, BODEN), yaw=120, scale=1.6)
+        mesh("Kulisse_Fels_1", "fels", (-40, 380, BODEN), yaw=10, scale=1.1)
+        mesh("Kulisse_Fels_2", "fels", (520, -40, BODEN), yaw=200, scale=2.2)
+        # Eichen als Waldrand (Höhe ~ 22–28 m), Kronen über dem Bild, Stämme hinter der Figur
+        for i, (k, x, y, yaw, s) in enumerate((("eicheA", 950, 520, 20, 1.0), ("eicheB", 1150, -720, 140, 1.1), ("eicheA", 620, -1350, 260, 0.9),
+                                               ("eicheB", 780, 1400, 60, 1.0), ("eicheA", 1900, 150, 300, 1.3), ("eicheB", 1700, -1500, 10, 1.2),
+                                               ("eicheA", 1500, 1300, 190, 1.2), ("eicheB", -300, -1600, 80, 1.0), ("eicheA", -500, 1500, 240, 1.0))):
+            mesh(f"Kulisse_Eiche_{i}", k, (x, y, BODEN), yaw=yaw, scale=s)
+        # Lagerfeuer vorn rechts am Bildrand, warmes Licht auf die Figur, Flammen (Megascans-Niagara)
+        mesh("Kulisse_Feuer", "feuer", (-140, 100, BODEN), yaw=0)
+        fl = actor("Kulisse_FeuerLicht", unreal.PointLight, (-140, 100, BODEN + 55))
+        lc = fl.get_editor_property("light_component")
+        lc.set_editor_property("intensity", 10.0)   # Bühne ist auf EV100 0,5 und 5 lx Hauptlicht geeicht: 600 cd überstrahlten die Figur
+        lc.set_editor_property("light_color", unreal.Color(255, 150, 70, 255))
+        lc.set_editor_property("attenuation_radius", 900.0)
+        lc.set_editor_property("source_radius", 25.0)
+        lc.set_editor_property("cast_shadows", True)
+        fx = actor("Kulisse_Flammen", unreal.NiagaraActor, (-140, 100, BODEN + 12))
+        fx.get_editor_property("niagara_component").set_editor_property("asset", unreal.load_asset("/Game/Vendor/MedievalGameEnvironment/Effects/Flames/NS_Fire"))
+        # Kühles Kantenlicht von hinten links (trennt die Figur vom dunklen Wald)
+        rim = actor("Kulisse_Kantenlicht", unreal.SpotLight, (320, -260, 160), (-25, 140))
+        rc = rim.get_editor_property("light_component")
+        rc.set_editor_property("intensity", 80.0)
+        rc.set_editor_property("light_color", unreal.Color(150, 190, 255, 255))
+        rc.set_editor_property("attenuation_radius", 900.0)
+        rc.set_editor_property("outer_cone_angle", 32.0)
+        rc.set_editor_property("inner_cone_angle", 12.0)
+        rc.set_editor_property("cast_shadows", False)
+        # Höhennebel: blaugrauer Verlauf statt Schwarz, leicht volumetrisch
+        fog = actor("Kulisse_Nebel", unreal.ExponentialHeightFog, (0, 0, BODEN))
+        fc = fog.get_editor_property("component")
+        # erster Wurf (Dichte 0,035, Leuchten 0,045) war weiß überstrahlt – jetzt dünn, dunkelblau, erst ab 3 m
+        fc.set_editor_property("fog_density", 0.006)
+        fc.set_editor_property("fog_height_falloff", 0.3)
+        fc.set_editor_property("fog_inscattering_luminance", unreal.LinearColor(0.012, 0.018, 0.03, 1.0))
+        fc.set_editor_property("start_distance", 300.0)
+        fc.set_editor_property("enable_volumetric_fog", True)
+        fc.set_editor_property("volumetric_fog_scattering_distribution", 0.5)
+        fc.set_editor_property("volumetric_fog_extinction_scale", 0.5)
+        # Volumen-Nebel: nur das Hauptlicht darf die „eine“ Richtungslichtquelle sein (sonst Warnung „Multiple directional lights…“)
+        for label, prio in (("LichtFigurHaupt", 1), ("LichtFigurAusgleich", 0)):
+            if label in vorhanden:
+                vorhanden[label].get_editor_property("light_component").set_editor_property("forward_shading_priority", prio)
+        print(f"{TAG} Kulisse gesetzt; Karte gespeichert:", les.save_current_level())
+    if vorher != KARTE:
+        les.load_level(vorher)
 else:
     raise RuntimeError(f"{TAG}: unbekannter Teil {TEIL}")
