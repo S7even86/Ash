@@ -360,3 +360,8 @@ Free Anims Mix wie eingetragen. Genutzt nur von der Test-Figur (`/Game/Ash/Dev/A
 |---|---|---|---|
 | `CombatMasterAnimBundle` (`/Game/CombatMasterAnimBundle`, 578 Assets: 502 Animationen, 12 UE4-Mannequins mit eigenen Skeletten, 9 Waffen, 12 Schau-Karten; Engine 5.1) | Download `Downloads/Combat Master Combat Anims Bundle 5.1`, offenbar derselbe Hersteller wie BCD (gleiche Namensmuster) | ❓ kein Kaufnachweis – vor Verwendung im Spiel klären | Sichtung; Unterpakete Handsome Sword (V1, V2), Powerful Sword, Dynamic Sword & Shield (V1–V3), Katana (V1–V3), Twin Sword, Hand-to-Hand. 25.10. headless als ganzes Paket nach `Vendor/CombatMasterAnimBundle` sortiert (Lager; Ash ohne Demo-Karten, 559 Dateien) – im Spiel: Hand-to-Hand = Faustkampf (Chat „Kampfsteuerung Nahkampf“), Powerful Sword = Schwert-Steuerung (geplant); keine Verweise nach außerhalb, alle Modelle/Skelette laden |
 
+## Nachtrag 26.10.2026 (Himmel und Wetter, S7even: „ab jetzt nutzen wir“ Ultra Dynamic Sky)
+
+| Ordner | Herkunft | Lizenz | Verwendung |
+|---|---|---|---|
+| `UltraDynamicSky` (Ash `/Game/UltraDynamicSky`, 848 Dateien, 543 MB, gebaut für UE 5.5; Pfad wie vom Hersteller vorgesehen, nicht unter `Vendor/`) | Ultra Dynamic Sky v9.7 / Everett Gunther, ZIP `Downloads/Neuer Ordner/Ok/Ultra Dynamic Sky v9.7 5.5.zip`, direkt nach Ash entpackt (nicht über das Lager) | ❓ nicht im Fab-Export vom 02.10. – Kaufnachweis nennen oder vor Release kaufen | Himmel, Wolken, Nebel und Wetter; ersetzt `Vendor/DynamicVolumetricSky` und `BP_AshWeatherManager` |
