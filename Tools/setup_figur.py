@@ -50,7 +50,7 @@ elif TEIL == "speichern_menu":
 elif TEIL == "buehne":
     # Vorschau-Bühne in L_AshMainMenu (die Karte ist leer, das Siegelbild deckt alles): ESRPGs Vorschau-Platz BP_PreviewCharacterMesh
     # (CreateDefaultPreviewCharacter setzt die Spielfigur dorthin), Kamera CamFigur (Ganzfigur), zwei Richtungslichter. Die Figur steht
-    # am Ursprung und schaut nach -X zur Kamera. Ganzfigur: Kamera (-420, 0, 100) FOV 50; Gesicht: (-95, 0, 158) FOV 30 (Fenster schaltet).
+    # am Ursprung (Mesh -97, Kopf z ≈ 72) und schaut nach -X zur Kamera. Ganzfigur: Kamera (-420, -110, 10) FOV 50; Gesicht: (-150, -16, 84) FOV 30 (Fenster schaltet).
     les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     ED = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
     KARTE = "/Game/Ash/World/Maps/L_AshMainMenu"
@@ -86,6 +86,15 @@ elif TEIL == "buehne":
     fill.get_editor_property("light_component").set_editor_property("cast_shadows", False)
     sky = spawn("LichtFigurHimmel", unreal.SkyLight, (0, 0, 300), (0, 0))
     sky.get_editor_property("light_component").set_editor_property("intensity", 1.2)
+    # Feste Belichtung (26.10., S7even: „zuerst hell, dann scharf“): die Augenanpassung startet beim Kamerawechsel vom schwarzen Menü weit
+    # aufgeblendet. Gemessen (ShowFlag.VisualizeHDR) pendelt die Bühne bei EV100 0,5 ein; Min = Max = 0,5 schaltet die Anpassung ab.
+    ppv = spawn("BelichtungFigur", unreal.PostProcessVolume, (0, 0, 0), (0, 0))
+    ppv.set_editor_property("unbound", True)
+    pps = ppv.get_editor_property("settings")
+    for k, v in (("auto_exposure_min_brightness", 0.5), ("auto_exposure_max_brightness", 0.5)):
+        pps.set_editor_property(f"override_{k}", True)
+        pps.set_editor_property(k, v)
+    ppv.set_editor_property("settings", pps)
     print(f"{TAG} Karte gespeichert:", les.save_current_level())
     if vorher != KARTE:
         les.load_level(vorher)

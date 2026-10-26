@@ -118,7 +118,7 @@ def s_check_hair():
     if not p.get_editor_property("FigurGesichtAn"):
         err("Haar-Zeile hat nicht aufs Gesicht gezoomt")
     cam = pc().get_view_target()
-    if cam and abs(cam.get_actor_location().z - 158.0) > 1.0:
+    if cam and abs(cam.get_actor_location().z - 84.0) > 1.0:
         err(f"Kamera nicht am Gesicht (z {cam.get_actor_location().z:.0f})")
 
 

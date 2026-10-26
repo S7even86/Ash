@@ -5,7 +5,7 @@
 // blendet das Siegelbild aus, schaltet die Sicht auf CamFigur und schreibt die Wahl als ESRPG-Zahlen in UI_MainMenu
 // (Class|UIMainMenu|Set…Index + UpdateCharacterCustomisation) – denselben Weg nimmt „Ins Tal“ (GetNewPlayerData). Figur-Datei über
 // AC_AshFigur der Vorschau-Figur (LadeFigurDatei beim Öffnen, SpeichereFigurDatei bei Ins Tal).
-// Teile: widgets | funktionen | ac (NameVon in AC_AshFigur) | alles.  Danach: ue_remote.py "Tools/setup_figur.py speichern_menu".
+// Teile: widgets | funktionen | gesicht (nur FigurGesicht) | ac (NameVon in AC_AshFigur) | alles.  Danach: ue_remote.py "Tools/setup_figur.py speichern_menu".
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_figur_menu.mjs alles [--only Fn1,Fn2]   (Editor offen, kein Play, Englisch)
 const url = "http://127.0.0.1:8000/mcp";
 const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
@@ -234,14 +234,22 @@ if (step("funktionen")) {
     (Class|UIMainMenu|SetSkinColorIndex :self ${MENU} :SkinColorIndex sc)
     (CharacterSettings|UpdateCharacterCustomisation :self ${MENU})
     (Class|ACAshFigur|Dekodieren :self ac :H h :HC hc :PC pc :SC sc)))`);
+}
+if (step("funktionen") || step("gesicht")) {
+  // Gesichtskamera 26.10.: seitlicher Versatz Y -30 bei 95 cm Abstand und 30° Sichtfeld warf den Kopf aus dem Bild (S7even: „man sieht den
+  // Char nicht, bis man auf Ganz schaltet“). Gemessen im Play: Kopfknochen z 72, Figur -97…87 (Vorschau-Actor am Ursprung, Mesh -97).
+  // Jetzt Gesicht (-150, -16, 84), ganze Figur (-420, -110, 10): Kopf bzw. Figur rechts der Bildmitte neben dem Kasten, bei 16:9 ganz im Bild.
   await writeFn(B, "FigurGesicht", [["An", "bool"]], `(fn FigurGesicht (An)
   ; Kamera CamFigur: Gesicht (nah) oder ganze Figur
   ${SETV("FigurGesichtAn", "An")}
   (bind cam (Actor|GetActorOfClass :ActorClass "/Script/Engine.CameraActor"))
   (if ${OK("cam")}
-    (Transformation|SetActorLocation :self cam :NewLocation (select An (Math|Vector|MakeVector :X -95.0 :Y -30.0 :Z 158.0) (Math|Vector|MakeVector :X -420.0 :Y -110.0 :Z 100.0)) :bSweep false :bTeleport true)
+    (Transformation|SetActorLocation :self cam :NewLocation (select An (Math|Vector|MakeVector :X -150.0 :Y -16.0 :Z 84.0) (Math|Vector|MakeVector :X -420.0 :Y -110.0 :Z 10.0)) :bSweep false :bTeleport true)
     (Class|CameraComponent|SetFieldOfView :self (Class|CameraActor|GetCameraComponent :self cam) :FieldOfView (select An 30.0 50.0))
     (Widget|SetText(Text) :self ${E("FGesichtText")} :InText ${TXT(`(select An "GANZ" "GESICHT")`)})))`);
+  await compile(B);
+}
+if (step("funktionen")) {
   await writeFn(B, "FigurWechsel", [["Zeile", "int"], ["Richtung", "int"]], `(fn FigurWechsel (Zeile Richtung)
   ; Zeile ‹ › : nächsten/vorigen Eintrag der Liste wählen (mit Umlauf), anwenden, anzeigen; Gesichts-Zeilen zoomen aufs Gesicht
   (bind ac (CallFunction|FigurAC))
