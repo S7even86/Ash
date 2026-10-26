@@ -78,7 +78,7 @@ Grundlage sind [Konzept V1](konzept/2026-09-28-ash-konzept-v1.md) und die Stufen
 - Hardcore-Modus und Vertonung.
 
 **Begleitend, ohne feste Stelle**
-- Himmel und Wetter neu, ganz am Schluss (S7even 07.10.).
+- Himmel und Wetter neu, ganz am Schluss (S7even 07.10.). Seit 26.10. mit Ultra Dynamic Sky, [Plan](superpowers/plans/2026-10-27-himmel-wetter-uds.md) liegt bereit, Zeitpunkt offen.
 - ESRPG schrittweise ablösen nach [Entscheidung 0009](decisions/0009-esrpg-abbau.md).
 - Schild zum Schwert, Kirschholz als Endgame-Holz, Halterungen auf drei Platz-Sockel am Körper, englische Übersetzung vollständig.
 - Kleinere Ideen und Wünsche stehen in STAND unter „Später / geparkt“ und im Ordner `brainstorming/`.
