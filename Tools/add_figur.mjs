@@ -88,7 +88,7 @@ if (step("vars")) {
     ["KopfZeilen", "name", AR(daten)], ["HaarZeilen", "name", AR(daten)], ["BartZeilen", "name", AR(daten)], ["BrauenZeilen", "name", AR(daten)], ["HauttonZeilen", "name", AR(daten)], ["HaarfarbeZeilen", "name", AR(daten)], ["AugenZeilen", "name", AR(daten)],
     ["LetzteKodierung", "int", AR({})], ["LeerNamen", "name", AR({})],
     // Laufzeit-Verweise (Init)
-    ["Face", SKC], ["Body", SKC], ["Hair", GRC], ["Beard", GRC], ["Brows", GRC], ["Bereit", "bool"]]);
+    ["Face", SKC], ["Body", SKC], ["Hair", GRC], ["Beard", GRC], ["Brows", GRC], ["Lashes", GRC], ["Mustache", GRC], ["Bereit", "bool"]]);
   await call("compile_blueprint", { blueprint: { refPath: AC }, warnings_as_errors: false });
   await ensureVars(SG, [["Wahl", "name", AR({})], ["FigurName", "string"], ["Version", "int"]]);
   await call("compile_blueprint", { blueprint: { refPath: SG }, warnings_as_errors: false });
@@ -143,7 +143,11 @@ if (step("logik")) {
     (if (Utilities|String|EqualExactly(String) n "MH_Beard")
       (Variables|Default|SetBeard (Utilities|Casting|CastToGroomComponent :Object c)))
     (if (Utilities|String|EqualExactly(String) n "MH_Eyebrows")
-      (Variables|Default|SetBrows (Utilities|Casting|CastToGroomComponent :Object c))))
+      (Variables|Default|SetBrows (Utilities|Casting|CastToGroomComponent :Object c)))
+    (if (Utilities|String|EqualExactly(String) n "MH_Eyelashes")
+      (Variables|Default|SetLashes (Utilities|Casting|CastToGroomComponent :Object c)))
+    (if (Utilities|String|EqualExactly(String) n "MH_Mustache")
+      (Variables|Default|SetMustache (Utilities|Casting|CastToGroomComponent :Object c))))
   (Variables|Default|SetBereit (and ${OK(V("Face"))} ${OK(V("Body"))})))`);
 
   await writeFn(AC, "FindeTeilIndex", [["Zeile", "name"], ["Index", "int", "out"]], `(fn FindeTeilIndex (Zeile)
@@ -184,6 +188,14 @@ if (step("logik")) {
     ${GROOM("Hair", 2, 3)}
     ${GROOM("Beard", 4, 5)}
     ${GROOM("Brows", 6, 3)}
+    ; Wimpern je Kopf aus dem Kopf-Bake (Schlüssel "<Kopf>+Wimpern", Tabellen); Schnurrbart der Standardfigur aus: er ist an das
+    ; K1-Gesicht gebunden und zerrte auf K2–K4 Strähnen über die Wange (26.10.), die Bärte des Fensters decken die Oberlippe selbst ab
+    (bind jl (CallFunction|FindeBindungIndex :Kopf kopf :Groom "Wimpern"))
+    (if (and (>= jl 0) ${OK(V("Lashes"))})
+      (Groom|SetGroomAsset :self ${V("Lashes")} :Asset (Utilities|Casting|CastToGroomAsset :Object ${AT("BindGroomAsset", "jl")}))
+      (Groom|SetBindingAsset :self ${V("Lashes")} :InBinding (Utilities|Casting|CastToGroomBindingAsset :Object ${AT("BindAsset", "jl")})))
+    (if ${OK(V("Mustache"))}
+      (Groom|SetGroomAsset :self ${V("Mustache")}))
     (bind fa (CallFunction|FindeFarbeIndex :Zeile ${WAHL(7)}))
     (if (>= fa 0)
       (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Face")} :ParameterName "Iris Primary Color Hue" :ParameterValue ${AT("FarbenP1", "fa")})

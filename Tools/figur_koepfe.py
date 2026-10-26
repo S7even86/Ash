@@ -98,6 +98,18 @@ eal.save_loaded_asset(mh, only_if_is_dirty=False)
 # Der Creator legt die gebauten Dateien neben das Character-Asset unter Koepfe/Unpacked/<Name>/… – nur im Speicher, deshalb speichern
 unpacked = f"{ORDNER}/Unpacked/{name}"
 print(TAG, "gespeichert:", eal.save_directory(unpacked, only_if_is_dirty=False, recursive=True))
+# Wimpern je Kopf (26.10.): der Bake liefert Eyelashes_S_Sparse + Binding auf dieses Gesicht; AC_AshFigur.Anwenden sucht "<Kopf>+Wimpern".
+# Der Schnurrbart der Standardfigur bleibt an K1 gebunden und wird bei jeder Wahl abgeschaltet (zerrte auf K2–K4 Strähnen über die Wange).
+import csv, os
+HERE = "G:/Game/Tools/ash_tables"
+for fn, fields, row in (("ash_figur_bindungen.csv", ["kopf", "groom", "binding"], {"kopf": f"Kopf_{arg}", "groom": "Wimpern", "binding": f"{unpacked}/Grooms/Eyelashes_S_Sparse_Binding"}),
+                        ("ash_figur_grooms.csv", ["kopf", "groom", "asset", "materialien"], {"kopf": f"Kopf_{arg}", "groom": "Wimpern", "asset": f"{unpacked}/Grooms/Eyelashes_S_Sparse", "materialien": f"{unpacked}/Grooms/MI_WI_Eyelashes_S_Sparse_Hair"})):
+    fp = os.path.join(HERE, fn)
+    rows = [r for r in csv.DictReader(open(fp, encoding="utf-8"))] if os.path.exists(fp) else []
+    rows = [r for r in rows if not (r["kopf"] == row["kopf"] and r["groom"] == "Wimpern")] + [row]
+    with open(fp, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
+    print(TAG, "Wimpern-Zeile", fn, row["kopf"])
 gebaut = [p.split(".")[0] for p in eal.list_assets(unpacked, recursive=True, include_folder=False) if "FaceMesh" in p and "DNA" not in p]
 print(TAG, "gesichts-mesh:", gebaut)
 print(TAG, "fertig" if gebaut else "FAILED", name)

@@ -59,7 +59,8 @@ bad += [r["row"] for r in farben if r["art"] not in ARTEN_FARBEN]
 if bad:
     raise RuntimeError(f"{TAG}: Zeilen mit falscher art/geschlecht: {bad}")
 zeilen_teile = {r["row"] for r in teile}
-bad = [(b["kopf"], b["groom"]) for b in bind if b["kopf"] not in zeilen_teile or b["groom"] not in zeilen_teile]
+# "Wimpern" ist keine Teile-Zeile: feste Wimpern je Kopf aus dem Kopf-Bake (AC_AshFigur.Anwenden sucht "<Kopf>+Wimpern")
+bad = [(b["kopf"], b["groom"]) for b in bind if b["kopf"] not in zeilen_teile or (b["groom"] not in zeilen_teile and b["groom"] != "Wimpern")]
 if bad:
     raise RuntimeError(f"{TAG}: Bindungen mit unbekannten Zeilen: {bad}")
 fehlt = [(r["row"], r["asset"]) for r in teile if r["asset"] and not eal.does_asset_exist(r["asset"])]

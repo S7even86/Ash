@@ -2582,10 +2582,12 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
 - **Neue Frisur/Bart/Brauen:** Zeile in `ash_figur_teile.csv` (Plugin-Groom `/MetaHumanCharacter/Optional/Grooms/GroomAssets/…`), dann je Kopf
   `ue_remote.py "Tools/figur_grooms_build.py K1 Haar_Neu" --timeout 900` (Creator-Build ≈ 2 min, Editor-Speicher beachten), dann `apply_figur.py`.
 - **Neuer Kopf:** Kopie `Koepfe/MH_Ash_M_K<n>`, Gesicht im Creator wählen (Remove Rig → Presets → Create Full Rig → speichern), dann
-  `figur_koepfe.py K<n>` (Optimized/High, ohne Haar), Zeile `Kopf_K<n>` in die Teile-Tabelle, alle Grooms per `figur_grooms_build.py K<n>`.
+  `figur_koepfe.py K<n>` (Optimized/High, ohne Haar; schreibt die Wimpern-Zeile „Kopf_K<n>+Wimpern“ in Bindungs- und Groom-Tabelle), Zeile `Kopf_K<n>` in die Teile-Tabelle,
+  alle Grooms per `figur_grooms_build.py K<n>` (15 Builds ≈ 22 min). **Höchstens ~15 Creator-Builds je Editor-Sitzung**, danach Editor neu starten: bei Build 28 war am 26.10.
+  der Grafik- und virtuelle Speicher voll (Absturz). Vorher Opera/Lager-Editor schließen. Der Schnurrbart der Standardfigur bleibt K1-gebunden und wird bei jeder Wahl abgeschaltet.
 - **Standardfigur:** `Tools/figur_standard_kahl.py` (K1-Gesicht, Grooms aus `MH_Ash_M/Grooms` mit Bindungen `Std_*_K1`).
 - **Fenster:** `Tools/add_figur_menu.mjs alles` (Elemente, Bauteil-Helfer, Funktionen) + `setup_figur.py speichern_menu`; Bühne in der
-  Menü-Karte `setup_figur.py buehne` (FigurPlatz, CamFigur, Lichter). Kamera-Stellungen stehen in `FigurGesicht` (Ganz −420/0/100 FOV 50, Gesicht −95/0/158 FOV 30).
+  Menü-Karte `setup_figur.py buehne` (FigurPlatz, CamFigur, Lichter). Kamera-Stellungen stehen in `FigurGesicht` (Ganz −420/−110/10 FOV 50, Gesicht −150/−16/84 FOV 30; Kopfknochen z ≈ 72); feste Belichtung EV100 0,5 über `BelichtungFigur` in der Menü-Karte.
 - **Übergabe ins Spiel:** keine eigene Replikation. Das Fenster schreibt die Wahl in ESRPGs `UI_MainMenu.HairTypeIndex/HairColorIndex/PantsColorIndex/SkinColorIndex`
   (je zwei Felder: Index·100+Index), ESRPG trägt sie in die Spielerdaten, repliziert und speichert sie; `AC_AshFigur.Abgleich` liest sie alle 0,5 s.
   Die vier ESRPG-Listen an `BP_AshPlayerCharacter` haben 800 Einträge (`figur_esrpg_listen.py`), sonst verwirft ESRPG die Indizes.

@@ -1,5 +1,8 @@
 art,row,name_de,name_en,geschlecht,asset,reihenfolge
 Kopf,Kopf_K1,Kopf 1,Head 1,M,/Game/Ash/Characters/MetaHumans/Koepfe/Unpacked/MH_Ash_M_K1/Face/SKM_MH_Ash_M_K1_FaceMesh,1
+Kopf,Kopf_K2,Kopf 2,Head 2,M,/Game/Ash/Characters/MetaHumans/Koepfe/Unpacked/MH_Ash_M_K2/Face/SKM_MH_Ash_M_K2_FaceMesh,2
+Kopf,Kopf_K3,Kopf 3,Head 3,M,/Game/Ash/Characters/MetaHumans/Koepfe/Unpacked/MH_Ash_M_K3/Face/SKM_MH_Ash_M_K3_FaceMesh,3
+Kopf,Kopf_K4,Kopf 4,Head 4,M,/Game/Ash/Characters/MetaHumans/Koepfe/Unpacked/MH_Ash_M_K4/Face/SKM_MH_Ash_M_K4_FaceMesh,4
 Haar,Haar_Keins,Kahl,Bald,MF,,2
 Haar,Haar_BrushCut,Bürstenschnitt,Brush cut,M,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Hair/Hair_S_BrushCut/Hair_S_BrushCut,1
 Haar,Haar_BuzzCut,Stoppeln,Buzz cut,MF,/MetaHumanCharacter/Optional/Grooms/GroomAssets/Hair/Hair_S_BuzzCut/Hair_S_BuzzCut,3
