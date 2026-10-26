@@ -24,6 +24,7 @@ Erst werden die Grundsysteme auf Crimson-Desert-Niveau gebracht, ein Kapitel nac
 | 8 | Kapitel Schaden (alle Werte an einer Stelle) | – | – | – |
 | 9 | Klettern und Überspringen | – | – | [Bewegung Runde B](superpowers/plans/2026-10-15-bewegung-runde-b.md) §9 |
 | 10 | Eigene Figuren / MetaHuman-Stufen, danach Gegner-KI | – | – | [KI-Ideen](analysis/2026-10-11-ki-verbesserung-ideen.md) |
+| 11 | Charakter-Erstellung vor Spielbeginn (Fenster „Deine Figur“, Figur-Datei, Koop; Frau als eigener Abend) | Mann fertig, Teil 1 + 2 (13 Zeilen, Name, Kulisse, Server-Ereignis), Skript-Prüfungen grün 26.10.; Frau: Grundfigur gebacken, Rest offen | offen (25 Punkte, [Seite](tests/seiten/figur-handtest.html)) | [Übergabe](analysis/2026-10-26-charakter-erstellung-uebergabe.md), [Entwurf](superpowers/specs/2026-10-25-charakter-erstellung-design.md), [Frau](superpowers/specs/2026-10-26-charakter-erstellung-frau-design.md) |
 
 Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Block 8, Gegenstands-BPs, Pakete 7c–7e. Alte Roadmap: [08.10.](archiv/2026-10-08-gesamtueberblick-roadmap.md)
 
