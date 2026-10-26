@@ -200,6 +200,10 @@ if (step("logik")) {
       (Groom|SetGroomAsset :self ${V("Mustache")}))
     (bind fa (CallFunction|FindeFarbeIndex :Zeile ${WAHL(7)}))
     (if (>= fa 0)
+      ; Augen: Epics gebackene Augen-Instanzen (MI_Eye*_Baked, Schalter "Use Baked Material") ignorieren Hue/Value. Deshalb eigene
+      ; Instanzen ohne Bake-Schalter (MI_AshEye_L/R unter Player/Figur, prozedurale Iris) auf die Augen-Slots, dann Hue/Value (26.10.)
+      (Rendering|Material|SetMaterialbyName :self ${V("Face")} :MaterialSlotName "eyeLeft_shader_shader" :Material "/Game/Ash/Characters/Player/Figur/MI_AshEye_L.MI_AshEye_L")
+      (Rendering|Material|SetMaterialbyName :self ${V("Face")} :MaterialSlotName "eyeRight_shader_shader" :Material "/Game/Ash/Characters/Player/Figur/MI_AshEye_R.MI_AshEye_R")
       (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Face")} :ParameterName "Iris Primary Color Hue" :ParameterValue ${AT("FarbenP1", "fa")})
       (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Face")} :ParameterName "Iris Primary Color Value" :ParameterValue ${AT("FarbenP2", "fa")}))))`);
 

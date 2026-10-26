@@ -70,7 +70,10 @@ elif TEIL == "buehne":
         print(f"{TAG} gesetzt {label} ({a.get_class().get_name()})")
         return a
 
-    spawn("FigurPlatz", "/Game/EasySurvivalRPG/Blueprints/Misc/Other/BP_PreviewCharacterMesh", (0, 0, 0), (0, 180))
+    platz = spawn("FigurPlatz", "/Game/EasySurvivalRPG/Blueprints/Misc/Other/BP_PreviewCharacterMesh", (0, 0, 0), (0, 180))
+    # Platzhalter-Mesh (ESRPGs SK_Jess) im Spiel verstecken: es blitzte beim Schließen des Fensters kurz auf (S7even 26.10.)
+    for c in platz.get_components_by_class(unreal.SkeletalMeshComponent):
+        c.set_editor_property("hidden_in_game", True)
     cam = spawn("CamFigur", unreal.CameraActor, (-420, 0, 100), (-2, 0))
     cc = cam.get_editor_property("camera_component")
     cc.set_editor_property("field_of_view", 50.0)

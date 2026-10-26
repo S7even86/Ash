@@ -181,6 +181,19 @@ if (step("widgets")) {
   const W = n => ws.find(w => w.widgetName === n).widget;
   await call("MoveWidget", { widgetBlueprint: { refPath: B }, widget: W("FRow8"), newParent: W("FigurCol"), childIndex: 0 }, UMG);
   await call("MoveWidget", { widgetBlueprint: { refPath: B }, widget: W("PlayerText"), newParent: W("Root"), childIndex: 1 }, UMG);
+  // Pfeile direkt am Wert (S7even 26.10. abends: „‹ MANN ›“ statt Pfeil links neben der Beschriftung). Zeilenfolge je Zeile:
+  // Beschriftung im 150-px-Kasten, dann ‹, Wert (zentriert), ›. Jedes Element wird der Reihe nach ans Ende gehängt (eindeutig, egal wie
+  // MoveWidget den Index zählt).
+  for (let i = 0; i < 9; i++) {
+    let ws3 = await tree(B); const W3 = n => ws3.find(w => w.widgetName === n);
+    if (!String(JSON.stringify(W3(`FLabel${i}`).parent)).includes(`FLabelBox${i}`))
+      await call("MoveWidget", { widgetBlueprint: { refPath: B }, widget: W3(`FLabel${i}`).widget, newParent: W3(`FLabelBox${i}`).widget, childIndex: 0 }, UMG);
+    for (const n of [`FLabelBox${i}`, `FPrev${i}`, `FVal${i}`, `FNext${i}`]) {
+      ws3 = await tree(B);
+      await call("MoveWidget", { widgetBlueprint: { refPath: B }, widget: W3(n).widget, newParent: W3(`FRow${i}`).widget, childIndex: 9 }, UMG);
+    }
+    await call("set_properties", { instance: W3(`FVal${i}`).widget, values: JSON.stringify({ justification: "Center" }) }, OT);
+  }
   await build(B, [["HorizontalBox", "Head", "Root", NOHIT, PAD(0, 0, 0, 2)], ["TextBlock", "PlayerText", "Root", null, PAD(0, 0, 0, 16)]]);
 }
 
