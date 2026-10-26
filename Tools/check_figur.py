@@ -6,7 +6,7 @@ Teile (jeder Teil ein eigener Play-Lauf):
   ich_sicht      – Ich-Sicht an, nach Anwenden Kopf und Grooms unsichtbar, Körper sichtbar.
   datei          – SpeichereFigurDatei -> Ash/Saved/SaveGames/AshFigur.sav; LadeFigurDatei liefert dieselben Werte.
   name           – NamePruefen kürzt auf 16 Zeichen, entfernt Umbrüche; leer -> Spielername.
-  respawn        – Figur-Datei -> Start -> Figur gesetzt (BeginPlay-Weg); Tod -> Wiedererscheinen -> gleiche Figur ohne erneutes Senden.
+  respawn        – Figur-Datei mit Testwahl schreiben und anwenden; Tod -> neue Figur trägt die Datei (Abgleich schickt sie an den Server, 26.10.).
   koop           – zwei Fenster: Gast-Figur beim Host, Host-Figur beim Gast (siehe Plan Aufgabe 4 Schritt 5).
   koop_ohne_datei– Gast ohne Datei -> Standardfigur, AshFigurGesetzt false, keine Fehler.
   koop_spaet     – Host setzt Figur, Gast tritt danach bei -> Gast sieht die Host-Figur.
@@ -248,16 +248,24 @@ elif PART == "datei":
 
     STEPS = [(6.0, speichern), (7.0, laden), (8.0, None)]
 elif PART == "respawn":
-    # ESRPG-Zahlen am Server setzen (wie nach Übergabe/Laden) -> Abgleich wendet an; Tod -> neue Figur trägt dieselben Zahlen -> gleiche Figur
-    def zahlen_setzen():
-        p = pawn()
-        h, hc, pc, sc = tuple(figur(p).call_method("Kodieren", (wahl(Kopf="Kopf_K1", Hautton="Haut_Dunkel", Haar="Haar_Messy", Haarfarbe="Haarfarbe_Rot", Bart="Bart_Voll", Bartfarbe="Haarfarbe_Schwarz", Brauen="Brauen_Dense", Augenfarbe="Augen_Blau"),)))[-4:]
-        # nicht instanz-editierbar -> über ESRPGs eigene Setzer (CustomizeHead = Frisur-Index, …), wie es Spielerdaten/Laden tun
-        for fn, v in (("CustomizeHead", h), ("CustomizeHairColor", hc), ("CustomizePantsColor", pc), ("CustomizeSkinColor", sc)):
-            p.call_method(fn, (v,))
-        st["zahlen"] = (h, hc, pc, sc)
-        z = tuple(p.get_editor_property(k) for k in ("HairTypeIndex", "HairColorIndex", "PantsColorIndex", "SkinColorIndex"))
-        print(f"{TAG} ESRPG-Zahlen gesetzt: {z} (Soll {st['zahlen']})")
+    # Seit Aufgabe 0 (26.10.) ist die Figur-Datei die Wahrheit: der Abgleich jeder neuen Figur schickt sie einmal an den Server
+    # (ServerSetzeFigur, 13 Felder + Name). Prüfung: Testwahl als Figur-Datei schreiben und anwenden, Tod -> neue Figur trägt die Datei.
+    # Die vier ESRPG-Zahlen sind nur noch Rückfall ohne Datei. Die echte Figur-Datei wird gesichert und am Ende zurückgelegt.
+    import shutil
+    TESTW = wahl(Kopf="Kopf_K1", Hautton="Haut_Dunkel", Haar="Haar_Messy", Haarfarbe="Haarfarbe_Rot", Bart="Bart_Voll", Bartfarbe="Haarfarbe_Schwarz", Brauen="Brauen_Dense", Augenfarbe="Augen_Blau")
+    SICHER = SAVE + ".respawn_sicherung"
+
+    def datei_setzen():
+        if os.path.exists(SAVE):
+            shutil.copyfile(SAVE, SICHER)
+        figur().call_method("SpeichereFigurDatei", (TESTW, "Prüfling"))
+        figur().call_method("SetzeFigurLokal", (TESTW, "Prüfling"))
+        print(f"{TAG} Figur-Datei mit Testwahl geschrieben und angewendet")
+
+    def datei_zurueck():
+        if os.path.exists(SICHER):
+            shutil.copyfile(SICHER, SAVE); os.remove(SICHER)
+            print(f"{TAG} Figur-Datei zurückgelegt")
 
     def pruefe_figur(label):
         def f():
@@ -268,9 +276,9 @@ elif PART == "respawn":
             b = teil("MH_Beard", p); ba = b.get_editor_property("groom_asset") if b else None
             if not ba or "Beard_L_Full" not in ba.get_name():
                 err(f"{label}: Bart {ba.get_name() if ba else None}, erwartet Beard_L_Full")
-            z = tuple(p.get_editor_property(k) for k in ("HairTypeIndex", "HairColorIndex", "PantsColorIndex", "SkinColorIndex"))
-            if z != st.get("zahlen"):
-                err(f"{label}: ESRPG-Zahlen {z} statt {st.get('zahlen')}")
+            fn = str(figur(p).get_editor_property("FigurName"))
+            if fn != "Prüfling":
+                err(f"{label}: FigurName {fn!r} statt 'Prüfling'")
         return f
 
     def toeten():
@@ -281,7 +289,7 @@ elif PART == "respawn":
         if pawn() is st.get("tot"):
             err("nach dem Tod keine neue Figur")
 
-    STEPS = [(6.0, zahlen_setzen), (8.0, pruefe_figur("nach Setzen")), (8.5, toeten), (24.0, neue_figur), (25.0, pruefe_figur("nach Wiedererscheinen")), (25.5, None)]   # Todesbildschirm weckt nach 13 s selbst (check_tod_grab)
+    STEPS = [(6.0, datei_setzen), (8.0, pruefe_figur("nach Setzen")), (8.5, toeten), (24.0, neue_figur), (25.0, pruefe_figur("nach Wiedererscheinen")), (25.2, datei_zurueck), (25.5, None)]   # Todesbildschirm weckt nach 13 s selbst (check_tod_grab)
 elif PART == "name":
     STEPS = [(6.0, nicht_gebaut("name")), (6.5, None)]
 elif PART == "respawn":

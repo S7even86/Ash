@@ -1,7 +1,7 @@
 // Charakter-Erstellung (Plan docs/superpowers/plans/2026-10-25-charakter-erstellung-teil1.md): Logik von AC_AshFigur (Bauteil
 // „AshFigur“ an BP_AshPlayerCharacter, angelegt mit Tools/setup_combat_components.py AC_AshFigur), SG_AshFigur (setup_figur.py sg)
 // und die Felder in BP_AshPlayerState. Muster Tools/add_kleidung.mjs.
-// Teile: vars (Aufgabe 1) | logik (Aufgabe 3: Init, FindeTeil, FindeFarbe, FindeBindung, Anwenden, SetzeFigurLokal, OnRep)
+// Teile: vars (Aufgabe 1) | rpc (Aufgabe 0 Teil 2: Körper von ServerSetzeFigur, Ereignis von Hand) | logik (Aufgabe 3: Init, FindeTeil, FindeFarbe, FindeBindung, Anwenden, SetzeFigurLokal, OnRep)
 //        | datei (Aufgabe 4: Figur-Datei, Kodieren/Dekodieren über ESRPGs vier Anpassungszahlen, Abgleich-Timer)
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_figur.mjs <vars|logik|datei ...> [--only Funktion1,Funktion2]   (Editor offen, kein Play)
 // Feldfolge der Wahl (Index = Feld), gleich in apply_figur.py / check_figur.py / add_figur_menu.mjs:
@@ -88,7 +88,7 @@ if (step("vars")) {
     ["FarbenArt", "name", AR(daten)], ["FarbenZeile", "name", AR(daten)], ["FarbenName", "string", AR(daten)], ["FarbenFarbe", COLOR, AR(daten)], ["FarbenP1", "float", AR(daten)], ["FarbenP2", "float", AR(daten)],
     ["BindKopf", "name", AR(daten)], ["BindGroom", "name", AR(daten)], ["BindAsset", OBJ, AR(daten)], ["BindGroomAsset", OBJ, AR(daten)], ["BindSchluessel", "name", AR(daten)],
     ["KopfZeilen", "name", AR(daten)], ["HaarZeilen", "name", AR(daten)], ["BartZeilen", "name", AR(daten)], ["BrauenZeilen", "name", AR(daten)], ["HauttonZeilen", "name", AR(daten)], ["HaarfarbeZeilen", "name", AR(daten)], ["AugenZeilen", "name", AR(daten)],
-    ["LetzteKodierung", "int", AR({})], ["LeerNamen", "name", AR({})],
+    ["LetzteKodierung", "int", AR({})], ["LeerNamen", "name", AR({})], ["DateiGesendet", "bool"],   // DateiGesendet: eigene Figur-Datei einmal an den Server (26.10.)
     // Laufzeit-Verweise (Init)
     ["Face", SKC], ["Body", SKC], ["Hair", GRC], ["Beard", GRC], ["Brows", GRC], ["Lashes", GRC], ["Mustache", GRC], ["Bereit", "bool"]]);
   await call("compile_blueprint", { blueprint: { refPath: AC }, warnings_as_errors: false });
@@ -316,6 +316,13 @@ if (step("datei")) {
       (bind hc (Class|BPCharacterPlayer|GetHairColorIndex :self ch))
       (bind pc (Class|BPCharacterPlayer|GetPantsColorIndex :self ch))
       (bind sc (Class|BPCharacterPlayer|GetSkinColorIndex :self ch))
+      ; einmal je Figur: die eigene Figur-Datei (13 Felder + Name) an den Server, Gast wie Host (Aufgabe 0, Teil 2). Nicht an die vier
+      ; ESRPG-Zahlen gekoppelt: ein Gast mit Standardfigur hat vier Nullen, die sich nie „ändern“ (Koop-Prüfung 26.10.). Wartet, bis die Figur
+      ; dem eigenen Spieler gehört (sonst verwirft der Server den Aufruf).
+      (if (and (not ${V("DateiGesendet")}) (Pawn|IsLocallyControlled :self ch))
+        (Variables|Default|SetDateiGesendet true)
+        (bind (w n g) (CallFunction|LadeFigurDatei))
+        (if g (CallFunction|ServerSetzeFigur :NeueWahl w :NeuerName n)))
       (bind alt ${V("LetzteKodierung")})
       ; Teil 2: sobald eine volle Wahl (13 Felder, Server-Ereignis/Replikation) da ist, nicht mehr aus den vier ESRPG-Zahlen überschreiben
       (if (and (< (Utilities|Array|Length ${F("Wahl")}) 13) (or (or (!= h (Utilities|Array|Get(acopy) alt 0)) (!= hc (Utilities|Array|Get(acopy) alt 1))) (or (!= pc (Utilities|Array|Get(acopy) alt 2)) (!= sc (Utilities|Array|Get(acopy) alt 3)))))
@@ -324,11 +331,7 @@ if (step("datei")) {
         (Utilities|Array|Add ${V("LetzteKodierung")} hc)
         (Utilities|Array|Add ${V("LetzteKodierung")} pc)
         (Utilities|Array|Add ${V("LetzteKodierung")} sc)
-        (CallFunction|Dekodieren :H h :HC hc :PC pc :SC sc)
-        ; Name der eigenen Figur aus der Figur-Datei (die vier Zahlen tragen ihn nicht); Gäste: bis zum Server-Ereignis nur örtlich
-        (if (Pawn|IsLocallyControlled :self ch)
-          (bind (w n g) (CallFunction|LadeFigurDatei))
-          (if g (Variables|Ash|Figur|SetFigurName n)))))
+        (CallFunction|Dekodieren :H h :HC hc :PC pc :SC sc)))
     (:CastFailed)))`);
 
   await writeFn(AC, "SpeichereFigurDatei", [["W", "name", "in", "ARRAY"], ["Name", "string"]], `(fn SpeichereFigurDatei (W Name)
@@ -359,4 +362,14 @@ if (step("datei")) {
     (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "Abgleich" :Time 0.5 :bLooping true)))` });
   await call("compile_blueprint", { blueprint: { refPath: AC }, warnings_as_errors: true });
   console.log(`${TAG} datei geschrieben und kompiliert`);
+}
+
+if (step("rpc")) {
+  // Aufgabe 0 (Teil 2): Ereignis ServerSetzeFigur (NeueWahl Name[], NeuerName String; Run on Server, Reliable) hat S7even von Hand angelegt
+  // (Anleitung §55, 26.10.) – Werkzeuge und DSL können keine typisierten Pins/Server-Flags. Hier nur den Körper: Wahl + Name setzen und anwenden;
+  // Wahl ist RepNotify, OnRep_Wahl wendet bei allen Mitspielern an.
+  await call("write_graph_dsl", { graph: { refPath: `${AC}:EventGraph` }, code: `(event Custom|ServerSetzeFigur (NeueWahl NeuerName)
+  (CallFunction|SetzeFigurLokal :NeueWahl NeueWahl :NeuerName NeuerName))` });
+  await call("compile_blueprint", { blueprint: { refPath: AC }, warnings_as_errors: true });
+  console.log(`${TAG} rpc geschrieben und kompiliert`);
 }

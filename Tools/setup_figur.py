@@ -4,6 +4,7 @@
 #   speichern – alle Figur-Blueprints und die Spielfigur speichern (nach add_figur.mjs)
 #   speichern_menu – AC_AshFigur und WBP_AshCharacterPick speichern (nach add_figur_menu.mjs)
 #   buehne    – Vorschau-Bühne in L_AshMainMenu: ESRPG-Vorschau-Platz, Kamera CamFigur, Lichter (Aufgabe 5)
+#   replikation – AC_AshFigur: „Component Replicates“ an (Koop, 26.10.)
 #   kulisse   – Waldlichtung hinter der Figur (Boden, Eichen, Feuer, Nebel; 26.10.); kulisse_weg entfernt alle „Kulisse_…“-Actors
 #   namensfeld – Schrift und Hintergrund des Eingabefelds NameFeld im Fenster (nach add_figur_menu.mjs widgets)
 # Mehrfach ausführbar (Vorhandenes bleibt). Aufruf: ue_remote.py "G:/Game/Tools/setup_figur.py sg" --timeout 120   (Editor offen, kein Play)
@@ -38,6 +39,17 @@ def blueprint(path, parent):
 if TEIL == "sg":
     blueprint(f"{FOLDER}/SG_AshFigur", unreal.SaveGame)
     print(f"{TAG} sg fertig")
+elif TEIL == "replikation":
+    # Bauteil muss replizieren (Class Defaults „Component Replicates“), sonst gehen weder Wahl/FigurName zum Gast noch das Server-Ereignis
+    # ServerSetzeFigur zum Server (Koop-Prüfung 26.10.: Gast-Wahl blieb örtlich, Host-Wahl kam beim Gast nie an).
+    bp = unreal.load_asset(f"{FOLDER}/AC_AshFigur")
+    cdo = unreal.get_default_object(bp.generated_class())
+    if not cdo.get_editor_property("replicates"):
+        cdo.set_editor_property("replicates", True)
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        print(f"{TAG} AC_AshFigur repliziert jetzt, gespeichert:", eal.save_loaded_asset(bp, only_if_is_dirty=False))
+    else:
+        print(f"{TAG} AC_AshFigur repliziert schon")
 elif TEIL == "speichern":
     for p in (f"{FOLDER}/AC_AshFigur", f"{FOLDER}/SG_AshFigur", PLAYER, PSTATE):
         if eal.does_asset_exist(p):

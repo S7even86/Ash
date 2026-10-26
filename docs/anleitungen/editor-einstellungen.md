@@ -2600,7 +2600,11 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
   Editor: `AC_AshFigur` öffnen (Content Browser `/Game/Ash/Characters/Player/Figur/`, Doppelklick) → Reiter *Event Graph* → Rechtsklick auf freie
   Fläche → *Add Custom Event…* → Name `ServerSetzeFigur` → Knoten anklicken, rechts im *Details*-Fenster: unter *Inputs* mit **+** zwei Eingänge:
   `NeueWahl` Typ **Name**, Container auf **Array** (Symbol neben dem Typ), und `NeuerName` Typ **String**; unter *Graph*: **Replicates = Run on Server**,
-  **Reliable** anhaken. Oben *Compile*, dann *Save*. Den Knotenkörper leer lassen, den füllt `add_figur.mjs rpc`.
+  **Reliable** anhaken. Oben *Compile*, dann *Save*. Den Knotenkörper leer lassen, den füllt `add_figur.mjs rpc`. **Danach Blueprint-Fenster
+  schließen und den Editor neu starten (`Tools/editor_neustart.sh`), erst dann die Werkzeuge laufen lassen:** nach einem Handgriff mit Speichern
+  halten die Werkzeuge das alte Objekt, können keine Knoten mehr anlegen und leeren dabei die Funktion, die sie neu schreiben wollten (26.10.,
+  Ereignisgraph und Abgleich verloren, Datei aus dem Commit geholt). Außerdem muss das Bauteil replizieren (Class Defaults → *Component
+  Replicates*, `setup_figur.py replikation`), sonst kommen weder Wahl noch Server-Aufruf beim anderen an. Koop-Prüfung: `check_figur_koop.py`.
 - **Teil 2, Auflagen (26.10.):** Gesichtsmaterial `Figur/Material/M_AshFaceBaked` (Kopie von Epics `M_skin_unified_baked`, Ash-Schicht nach Break/Make:
   Masken `AshFreckles/AshTattoo/AshScar/AshDirt` + Stärken, `AshTattooColor`, `AshAge`), je Kopf `MI_AshFace_K<n>` (Spalte `material` in der Teile-Tabelle);
   Körper `M_AshSkinBaked` hat `AshDirt`. Masken: `Tools/figur_masken.py export` (Epics Regionen/Rauschen/Sommersprossen als PNG), `Tools/figur_masken_bauen.py`
