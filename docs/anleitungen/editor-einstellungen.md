@@ -2596,5 +2596,10 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
   Die vier ESRPG-Listen an `BP_AshPlayerCharacter` haben 800 Einträge (`figur_esrpg_listen.py`), sonst verwirft ESRPG die Indizes.
 - **Prüfungen:** `bash Tools/run_check.sh "Tools/check_figur.py <standard|teile|unbekannt|ich_sicht|datei|respawn>" ASH-FIGURCHECK`,
   `bash Tools/run_check.sh Tools/check_figur_menu.py ASH-FIGURMENU` (lädt die Menü-Karte, danach zurück), `check_player_hair.py`.
+- **Server-Ereignis von Hand (Teil 2, 26.10.):** Werkzeuge und DSL können kein Custom Event mit typisierten Pins oder Server-Flag anlegen. Einmalig im
+  Editor: `AC_AshFigur` öffnen (Content Browser `/Game/Ash/Characters/Player/Figur/`, Doppelklick) → Reiter *Event Graph* → Rechtsklick auf freie
+  Fläche → *Add Custom Event…* → Name `ServerSetzeFigur` → Knoten anklicken, rechts im *Details*-Fenster: unter *Inputs* mit **+** zwei Eingänge:
+  `NeueWahl` Typ **Name**, Container auf **Array** (Symbol neben dem Typ), und `NeuerName` Typ **String**; unter *Graph*: **Replicates = Run on Server**,
+  **Reliable** anhaken. Oben *Compile*, dann *Save*. Den Knotenkörper leer lassen, den füllt `add_figur.mjs rpc`.
 - **DSL-Lehren:** Funktionen mit Ablauf-Pin immer `bind`en, nie inline; eine positionale Rückgabe-Liste; `MakeArray` nur ein Pin (Clear+Add);
   kein `%` (Floor + Differenz); eigene Ereignisse ohne typisierte Parameter; `Set*ParameterValueonMaterials` statt MID-Casts.
