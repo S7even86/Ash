@@ -104,6 +104,8 @@ Beim Wechsel Bogen → Schwert: Archiv-Umzug fertiger Unterlagen nach `docs/arch
 
 ## Später / geparkt
 
+- **Alter im Figur-Fenster** (S7even 27.10.: „noch nicht so gut, nach hinten“): Stand 27.10. fahler, Altersflecken, matter an Gesicht und Körper (`figur_material.py alter`, Werte dort); überzeugt noch nicht. Möglicher Weg später: echte alte Gesichter je Kopf aus dem Creator.
+
 - Abstand mit Lock-on verändert sich bei der Seitrolle (Handtest 07.10., offen) und Rollen-Feinschliff → Animations-Kapitel; Messharness `Tools/check_dodge_release.py`
 - Kampf-Seite Gruppe 5 Rest (Regen in der Ferne, Starkregen, Spritzer-Fotos) erst mit dem Wetter am Schluss → [Seite](https://claude.ai/artifact/7BFFmG3sMHoD9njgYtWoih)
 - Lage der neuen Werkzeuge in der Hand (Kupfer-/Eisen-/Stahl-Hacken und -Hämmer, Stahlwerkzeuge, Drehungen nur geschätzt in `Tools/ash_tables/ash_meshes.csv`) im Animations-/Werkzeug-Kapitel einstellen (S7even 12.10.). → [Sitzungsbericht](analysis/2026-10-17-asset-wechsel-sitzungsbericht.md) „Offen“ (Chat „Asset-Wechsel“)
