@@ -123,7 +123,8 @@ Weltraum-Ebene mit Planeten und Nebeln, Fahrzeugfenster und Scheibenwischer, San
 
 Bericht in `docs/analysis/`, STAND und ROADMAP nachtragen, Lizenz von UDS vor dem Release klären (in `lager-lizenzen.md` mit ❓ vermerkt). Die Zeile „Himmel und Wetter neu, ganz am Schluss“ in der Roadmap entfällt dann.
 
+**Entschieden 27.10.** (S7even: „Oke“ auf den Vorschlag): Unser Wettermanager führt das Wetter, UDS liefert Bild und Ton.
+
 **Offene Fragen an S7even:**
-1. Wer führt das Wetter? Vorschlag laut Z2: unser Wettermanager. Die andere Möglichkeit: Zufallswetter und Temperatur von UDW, und unser Manager reicht nur noch die Werte weiter.
-2. Wann bauen? Die Handtests der Kapitel 2 (Schwert) und 11 (Charakter-Erstellung) sind noch offen.
-3. Pfützen in Mulden (Aufgabe 5) statt „wie heute“ (D2)?
+1. Wann bauen? Die Handtests der Kapitel 2 (Schwert) und 11 (Charakter-Erstellung) sind noch offen.
+2. Pfützen in Mulden (Aufgabe 5) statt „wie heute“ (D2)? Entscheidung nach den Bildern.
