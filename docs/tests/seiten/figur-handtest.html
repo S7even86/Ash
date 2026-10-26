@@ -33,8 +33,8 @@ figcaption { font-size: 13px; color: var(--mute); }
 <main>
   <h1>Figur Handtest</h1>
   <div class="vorwort">
-    <p>18 Punkte auf L_AshTests an der Test-Kiste „Kleidung“. Die Play-Prüfungen vom 25.10. (anlegen, fremd, alle acht Stücke) waren grün; hier geht es um Aussehen, Bewegung, Kampf, Ich-Sicht, Koop.</p>
-    <p>Je Punkt ein Urteil, Notiz nur wenn etwas auffällt. Die Tunika-Wahl bleibt auf der Seite „Kleidung Passform“.</p>
+    <p>23 Punkte zur Charakter-Erstellung vor Spielbeginn (Fenster „Deine Figur“ im Hauptmenü, Ins Tal, Koop, Teil 2 Auflagen). Die Play-Prüfungen vom 26.10. waren grün; hier urteilt ein Mensch über Aussehen, Sitz der Haare, Farben und Bedienung.</p>
+    <p>Je Punkt ein Urteil, Notiz nur wenn etwas auffällt.</p>
   </div>
   <div class="bilder"></div>
   
@@ -299,6 +299,18 @@ figcaption { font-size: 13px; color: var(--mute); }
     <button type="button" data-wert="falsch">falsch</button>
     <button type="button" data-wert="spaeter">später</button>
     <input type="text" id="notiz-p22" placeholder="Notiz" aria-label="Notiz 22">
+    <span class="stand" aria-live="polite"></span>
+  </div>
+</section>
+<section class="punkt" data-key="p23" id="p23">
+  <header><span class="schild">23</span><h2>Fenster „Deine Figur“: Drehen mit der Maus</h2></header>
+  <p><b>So geht's:</b> Mit gedrückter linker Maustaste rechts im Bild (neben der Figur, nicht über dem Kasten) nach links und rechts ziehen</p>
+  <p><b>Erwartet:</b> Figur dreht sich mit der Maus (ein halber Bildschirm ≈ eine ganze Drehung), Knöpfe ‹ DREHEN › gehen weiter; Ziehen über dem Kasten links dreht nicht</p>
+  <div class="urteil" role="group" aria-label="Urteil 23">
+    <button type="button" data-wert="passt">passt</button>
+    <button type="button" data-wert="falsch">falsch</button>
+    <button type="button" data-wert="spaeter">später</button>
+    <input type="text" id="notiz-p23" placeholder="Notiz" aria-label="Notiz 23">
     <span class="stand" aria-live="polite"></span>
   </div>
 </section>

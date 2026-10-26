@@ -417,4 +417,29 @@ if (step("funktionen")) {
   await compile(B);
   console.log(`${TAG} funktionen fertig`);
 }
+if (step("maus")) {
+  // Figur mit gedrückter linker Maustaste drehen (rechte Bildhälfte, dort steht die Figur; links liegt der Rahmen)
+  await ensureVars(B, [["MausX", "float"], ["MausAn", "bool"]]);
+  const eg = { refPath: `${B}:EventGraph` };
+  const keep = new Set();
+  for (const n of await call("find_nodes", { graph: eg, title: "" })) {
+    if (/ComponentBoundEvent/.test(n.refPath)) {
+      keep.add(n.refPath);
+      for (const p of (await call("get_node_infos", { nodes: [n] }))[0].output_pins) for (const c of p.connected_pins ?? []) keep.add(c.node.refPath);
+    }
+  }
+  for (const n of await call("find_nodes", { graph: eg, title: "" })) if (!keep.has(n.refPath)) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph: eg, code: `(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (bind pc (Widget|GetOwningPlayer))
+  (if ${OK("pc")}
+    (bind (mx my ok) (Game|Player|GetMousePosition :self pc))
+    (bind down (Game|Player|IsInputKeyDown :self pc :Key "LeftMouseButton"))
+    (bind (vx vy) (Math|Vector2D|BreakVector2D (Viewport|GetViewportSize)))
+    (if (and down (and ${HV("MausAn")} (> mx (* vx 0.5))))
+      (CallFunction|FigurDrehe :Delta (* (- mx ${HV("MausX")}) 0.5)))
+    ${SETV("MausAn", "down")}
+    ${SETV("MausX", "mx")}))` });
+  await compile(B);
+  console.log(`${TAG} maus fertig`);
+}
 console.log(`${TAG} fertig`);

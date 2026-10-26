@@ -28,6 +28,7 @@ Urteile: passt / falsch / später. Interaktive Seite: https://claude.ai/artifact
 | 20 | Fenster | Zeile Alter: Mittel, Reif, Alt | Haar graut erst bei Reif an, Alt weiß; Haut bei Alt blasser und matter, nicht leichenhaft |
 | 21 | Fenster | Zeile Schmutz: Leicht, Stark | Dunkle Flecken an Stirn, Wangen, Hals und am Körper (Brust, Arme), Stark deutlich |
 | 22 | Fenster → Ins Tal, Koop | Auflagen gewählt, Spiel starten; Gast tritt bei | Narben, Tätowierung, Sommersprossen, Alter und Schmutz im Tal wie im Fenster, auch beim Gast (braucht das Server-Ereignis ServerSetzeFigur) |
+| 23 | Fenster „Deine Figur“ | Mit gedrückter linker Maustaste rechts im Bild (neben der Figur, nicht über dem Kasten) nach links und rechts ziehen | Figur dreht sich mit der Maus (ein halber Bildschirm ≈ eine ganze Drehung), Knöpfe ‹ DREHEN › gehen weiter; Ziehen über dem Kasten links dreht nicht |
 
 Bekannt und offen: Name = Steam-Name (kein Name-Feld); Frau kommt als eigener Abend; Narben/Tätowierungen/Sommersprossen/Alter/Schmutz = Teil 2;
-Übersetzung der Zeilen-Texte (fest deutsch); Maus-Drehen (nur Knöpfe); Köpfe K2–K4 erst nach der Gesichtswahl im Creator.
+Köpfe K2–K4 erst nach der Gesichtswahl im Creator.
