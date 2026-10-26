@@ -249,6 +249,7 @@ if (step("logik")) {
         (CallFunction|SetzeMaske :Comp ${V("Body")} :Param "AshDirt" :Tex "/Game/Ash/Characters/Player/Figur/Masken/T_AshDirt_Body.T_AshDirt_Body")))
     ; Alter: Haut entsättigen (AshAge) und Hautdetail-Normalen verstärken
     (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Face")} :ParameterName "AshAge" :ParameterValue alterS)
+    (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Body")} :ParameterName "AshAge" :ParameterValue alterS)
     (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Face")} :ParameterName "Micro Skin Normal Strength" :ParameterValue (+ 1.0 (* alterS 2.0)))))`);
 
   await writeFn(AC, "SetzeFigurLokal", [["NeueWahl", "name", "in", "ARRAY"], ["NeuerName", "string", "in"]], `(fn SetzeFigurLokal (NeueWahl NeuerName)

@@ -4,6 +4,7 @@
 #              Ash-Schicht (Masken AshFreckles/AshTattoo/AshScar/AshDirt, Stärken, AshTattooColor, AshAge) auf BaseColor/Roughness, neu bündeln
 #   koepfe   – je Kopf MI_AshFace_K<n>: Kopie von <Kopf>/Face/Materials/MI_Face_Skin_Baked_LOD1 mit Elternmaterial M_AshFaceBaked
 #   koerper  – M_AshSkinBaked (Kleidung) bekommt die Schmutz-Schicht (AshDirt, AshDirtStrength) zwischen Break und Make
+#   alter    – Alter voll an Gesicht und Körper: fahler, Altersflecken (AshAgeSpots), matter (27.10.; nach gesicht/koerper)
 #   check    – Parameter vorhanden, Instanzen kompiliert -> ASH-FIGURMAT PASSED | FAILED
 # Mehrfach ausführbar (Vorhandenes bleibt). Aufruf: ue_remote.py "G:/Game/Tools/figur_material.py gesicht" --timeout 300  (Editor offen, kein Play)
 # Muster: Tools/kleidung_setup.py Teil material (Break/Make, weil das Epic-Material gebündelte Materialattribute nutzt).
@@ -203,6 +204,89 @@ elif TEIL == "koerper":
         mel.connect_material_expressions(a, "", lr, "Alpha")
         ok1 = mel.connect_material_expressions(lerp, "", mk, "BaseColor"); ok2 = mel.connect_material_expressions(lr, "", mk, "Roughness")
         print(TAG, "Körper: Schmutz-Schicht gebaut", ok1, ok2)
+    mel.recompile_material(m)
+    print(TAG, "Körper gespeichert", eal.save_loaded_asset(m, only_if_is_dirty=False))
+    for p in ("/Game/Ash/Characters/Player/Kleidung/MI_AshBody_Base", "/Game/MetaHumans/MH_Ash_M/Body/Materials/MI_Body_Baked"):
+        mi = unreal.load_asset(p)
+        if mi:
+            mel.update_material_instance(mi); eal.save_loaded_asset(mi, only_if_is_dirty=False)
+elif TEIL == "alter":
+    # 27.10. (S7even „beim alter ändert sich nur die haarfarbe“): Alter wirkte nur mit 35 % und nur im Gesicht. Jetzt voll (Alt = 1),
+    # an Gesicht UND Körper: Haut fahler, Altersflecken (Masken T_AshAgeSpots_*, Stärke AshAge²), Haut matter. Hängt sich hinter die
+    # vorhandenen Schichten (Knoten über ihre feste Lage aus den Teilen gesicht/koerper gefunden). Mehrfach ausführbar.
+    def bei(m, cls, x, y):
+        for e in mel.get_material_expressions(m):
+            if isinstance(e, cls) and e.get_editor_property("material_expression_editor_x") == x \
+                    and e.get_editor_property("material_expression_editor_y") == y:
+                return e
+        raise RuntimeError(f"{TAG}: kein {cls.__name__} bei {x},{y} in {m.get_name()}")
+
+    def alter_kette(m, mk, bc, rg, age, flecken, mit_haut, y):
+        if mit_haut:
+            des = expr(m, unreal.MaterialExpressionDesaturation, -1000, y)
+            mel.connect_material_expressions(bc, "", des, "")
+            mel.connect_material_expressions(expr(m, unreal.MaterialExpressionConstant, -1200, y - 120, r=0.3), "", des, "Fraction")
+            hell = expr(m, unreal.MaterialExpressionMultiply, -850, y)
+            mel.connect_material_expressions(des, "", hell, "A")
+            mel.connect_material_expressions(expr(m, unreal.MaterialExpressionConstant, -1000, y + 120, r=0.95), "", hell, "B")
+            l0 = expr(m, unreal.MaterialExpressionLinearInterpolate, -700, y)
+            mel.connect_material_expressions(bc, "", l0, "A"); mel.connect_material_expressions(hell, "", l0, "B")
+            mel.connect_material_expressions(age, "", l0, "Alpha")
+            bc = l0
+        tex = expr(m, unreal.MaterialExpressionTextureSampleParameter2D, -1000, y + 260, parameter_name="AshAgeSpots", group=GRUPPE,
+                   sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS, texture=unreal.load_asset(f"{MASKEN}/{flecken}"))
+        a2 = expr(m, unreal.MaterialExpressionMultiply, -850, y + 400)          # AshAge², Flecken erst ab Reif deutlich
+        mel.connect_material_expressions(age, "", a2, "A"); mel.connect_material_expressions(age, "", a2, "B")
+        a = expr(m, unreal.MaterialExpressionMultiply, -700, y + 300)
+        mel.connect_material_expressions(tex, "R", a, "A"); mel.connect_material_expressions(a2, "", a, "B")
+        braun = expr(m, unreal.MaterialExpressionMultiply, -700, y + 160)
+        mel.connect_material_expressions(bc, "", braun, "A")
+        mel.connect_material_expressions(expr(m, unreal.MaterialExpressionConstant3Vector, -850, y + 160,
+                                              constant=unreal.LinearColor(0.62, 0.48, 0.36, 1.0)), "", braun, "B")
+        l1 = expr(m, unreal.MaterialExpressionLinearInterpolate, -550, y)
+        mel.connect_material_expressions(bc, "", l1, "A"); mel.connect_material_expressions(braun, "", l1, "B")
+        mel.connect_material_expressions(a, "", l1, "Alpha")
+        ah = expr(m, unreal.MaterialExpressionMultiply, -700, y + 560)
+        mel.connect_material_expressions(age, "", ah, "A")
+        mel.connect_material_expressions(expr(m, unreal.MaterialExpressionConstant, -850, y + 600, r=0.5), "", ah, "B")
+        lr = expr(m, unreal.MaterialExpressionLinearInterpolate, -550, y + 500)
+        mel.connect_material_expressions(rg, "", lr, "A")
+        mel.connect_material_expressions(expr(m, unreal.MaterialExpressionConstant, -700, y + 680, r=0.85), "", lr, "B")
+        mel.connect_material_expressions(ah, "", lr, "Alpha")
+        return mel.connect_material_expressions(l1, "", mk, "BaseColor"), mel.connect_material_expressions(lr, "", mk, "Roughness")
+
+    # Gesicht: vorhandene Alters-Schicht auf volle Stärke, dann Flecken + Rauheit dahinter
+    m = unreal.load_asset(f"{MATDIR}/M_AshFaceBaked")
+    vorh = vorhandene(m)
+    if "AshAgeSpots" in vorh:
+        print(TAG, "Gesicht: Alter schon verstärkt")
+    else:
+        ya = vorh["AshAge"].get_editor_property("material_expression_editor_y")
+        yd = vorh["AshDirt"].get_editor_property("material_expression_editor_y")
+        for (x, y, alt, neu) in ((-2000, ya - 120, 0.6, 0.3), (-1700, ya + 120, 0.88, 0.95), (-2000, ya + 240, 0.35, 1.0)):
+            k = bei(m, unreal.MaterialExpressionConstant, x, y)
+            assert abs(k.get_editor_property("r") - alt) < 1e-3, (x, y, k.get_editor_property("r"))
+            k.set_editor_property("r", neu)
+        ok = alter_kette(m, vorh["__make"], bei(m, unreal.MaterialExpressionLinearInterpolate, -1200, ya),
+                         bei(m, unreal.MaterialExpressionLinearInterpolate, -1200, yd + 220), vorh["AshAge"], "T_AshAgeSpots_Face", False, ya)
+        print(TAG, "Gesicht: Alter verstärkt", ok)
+    mel.recompile_material(m)
+    print(TAG, "Gesicht gespeichert", eal.save_loaded_asset(m, only_if_is_dirty=False))
+    for n in (1, 2, 3, 4):
+        mi = unreal.load_asset(f"{MATDIR}/MI_AshFace_K{n}")
+        if mi:
+            mel.update_material_instance(mi); eal.save_loaded_asset(mi, only_if_is_dirty=False)
+    # Körper: neue Schicht hinter Schmutz (Lagen aus Teil koerper)
+    m = unreal.load_asset(KOERPER_M)
+    vorh = vorhandene(m)
+    if "AshAgeSpots" in vorh:
+        print(TAG, "Körper: Alter schon vorhanden")
+    else:
+        mk = next(e for e in mel.get_material_expressions(m) if isinstance(e, unreal.MaterialExpressionMakeMaterialAttributes))
+        age = expr(m, unreal.MaterialExpressionScalarParameter, -1200, -700, parameter_name="AshAge", group=GRUPPE, default_value=0.0)
+        ok = alter_kette(m, mk, bei(m, unreal.MaterialExpressionLinearInterpolate, -1200, -1400),
+                         bei(m, unreal.MaterialExpressionLinearInterpolate, -1200, -1180), age, "T_AshAgeSpots_Body", True, -1400)
+        print(TAG, "Körper: Alter gebaut", ok)
     mel.recompile_material(m)
     print(TAG, "Körper gespeichert", eal.save_loaded_asset(m, only_if_is_dirty=False))
     for p in ("/Game/Ash/Characters/Player/Kleidung/MI_AshBody_Base", "/Game/MetaHumans/MH_Ash_M/Body/Materials/MI_Body_Baked"):

@@ -65,7 +65,10 @@ rausch_k = kanal("noises", "R", "1002")
 
 ergebnis = {}
 # Schmutz Gesicht: Rauschen × Regionen (Stirn, Wangen, Kiefer, Hals stärker, Rest schwach), weich
-zonen = summe(skal(stirn, 0.9), skal(wangen, 1.0), skal(kiefer, 0.7), skal(hals, 0.8), skal(gesicht, 0.35))
+# Halsband: unterer Kachelteil (unter dem Kinn, ab v 0.62 weich auf 0.8 bei v 0.75) = Hals des Gesichts-Meshes; ohne das endet der
+# Körper-Schmutz an der Naht (S7even 27.10. „der hals wird nicht bemalt“). 0.8 × Rauschen 1.6 ≈ Körper (Rauschen 1.3).
+halsband = Image.linear_gradient("L").resize((N, N)).point(lambda v: int(204 * min(1.0, max(0.0, (v / 255 - 0.62) / 0.13))))
+zonen = summe(skal(stirn, 0.9), skal(wangen, 1.0), skal(kiefer, 0.7), skal(hals, 0.8), skal(gesicht, 0.35), halsband)
 dreck = ImageChops.multiply(zonen, rausch.point(lambda v: min(255, int(v * 1.6))))
 ergebnis["T_AshDirt_Face"] = weich(dreck, 2)
 # Schmutz Körper: Rauschen der Körperkachel, leicht angehoben
@@ -115,6 +118,27 @@ for quelle, name in (("freckles_1", "T_AshFreckles_Leicht"), ("freckles_3", "T_A
     # Epics Bild: weißer Grund, Punkte dunkel im G-Kanal -> invertieren (26.10.: R 248, G 168, B/A 255)
     g = im.split()[1]
     ergebnis[name] = g.point(lambda v: 255 - v).resize((N, N), Image.LANCZOS)
+# Altersflecken (27.10., S7even „beim alter ändert sich nur die haarfarbe“): unregelmäßige weiche Flecken, im Gesicht an Stirn, Schläfen,
+# Wangenknochen und Hals, am Körper locker verstreut. Eigener Zufall, damit Narben/Tätowierungen gleich bleiben.
+zz = random.Random(11)
+def flecken(anzahl, gewicht=None):
+    im = Image.new("L", (N, N), 0); d = ImageDraw.Draw(im)
+    gw = gewicht.resize((256, 256)).load() if gewicht else None
+    gesetzt = 0
+    while gesetzt < anzahl:
+        x, y = zz.uniform(0, N), zz.uniform(0, N)
+        if gw and zz.random() * 255 > gw[int(x / 8), int(y / 8)]: continue
+        r = zz.uniform(6, 22)
+        d.ellipse((x - r * zz.uniform(0.7, 1.3), y - r, x + r * zz.uniform(0.7, 1.3), y + r), fill=zz.randint(140, 255))
+        gesetzt += 1
+    return weich(im, 4)
+orte = Image.new("L", (N, N), 0); d = ImageDraw.Draw(orte)
+for (x, y, rx, ry, w) in ((0.50, 0.20, 0.17, 0.07, 255), (0.25, 0.30, 0.07, 0.09, 255), (0.75, 0.30, 0.07, 0.09, 255),
+                          (0.30, 0.47, 0.07, 0.05, 200), (0.70, 0.47, 0.07, 0.05, 200), (0.50, 0.86, 0.30, 0.08, 70)):
+    d.ellipse(((x - rx) * N, (y - ry) * N, (x + rx) * N, (y + ry) * N), fill=w)
+orte = ImageChops.subtract(weich(orte, 40), skal(augen, 3.0))
+ergebnis["T_AshAgeSpots_Face"] = flecken(160, orte)
+ergebnis["T_AshAgeSpots_Body"] = flecken(900)
 ergebnis["T_AshMask_Black"] = Image.new("L", (4, 4), 0)
 for name, im in ergebnis.items():
     im.save(f"{OUT}/{name}.png")
