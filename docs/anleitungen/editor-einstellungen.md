@@ -2581,7 +2581,10 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
   `ash_figur_bindungen.csv` (von `figur_grooms_build.py` geschrieben). Einspielen: `ue_remote.py "Tools/ash_tables/apply_figur.py"`, prüfen `--check`.
 - **Neue Frisur/Bart/Brauen:** Zeile in `ash_figur_teile.csv` (Plugin-Groom `/MetaHumanCharacter/Optional/Grooms/GroomAssets/…`), dann je Kopf
   `ue_remote.py "Tools/figur_grooms_build.py K1 Haar_Neu" --timeout 900` (Creator-Build ≈ 2 min, Editor-Speicher beachten), dann `apply_figur.py`.
-- **Neuer Kopf:** Kopie `Koepfe/MH_Ash_M_K<n>`, Gesicht im Creator wählen (Remove Rig → Presets → Create Full Rig → speichern), dann
+- **Neuer Kopf (DNA-Weg, 26.10.):** Im Creator bringt eine Vorlage ihren **Körper** mit, der Hals des gebackenen Gesichts passt dann nicht an den
+  gemeinsamen Körper (Absatz/Kragen an der Schulter). Deshalb: Vorlagen-Kopie `Koepfe/MH_Ash_M_K<n>_alt` (Gesicht im Creator wählen: Remove Rig →
+  Presets → Create Full Rig → speichern), dann `ue_remote.py "Tools/figur_kopf_dna.py K<n>_alt K<n>"` (exportiert die Kopf-DNA, legt K<n> als Kopie von K1
+  an, importiert nur die Gesichtsform, riggt automatisch). Prüfmaß: `SKM_…_FaceMesh` Halsansatz (Bounds unten) = 146,79 wie K1. Danach wie bisher:
   `figur_koepfe.py K<n>` (Optimized/High, ohne Haar; schreibt die Wimpern-Zeile „Kopf_K<n>+Wimpern“ in Bindungs- und Groom-Tabelle), Zeile `Kopf_K<n>` in die Teile-Tabelle,
   alle Grooms per `figur_grooms_build.py K<n>` (15 Builds ≈ 22 min). **Höchstens ~15 Creator-Builds je Editor-Sitzung**, danach Editor neu starten: bei Build 28 war am 26.10.
   der Grafik- und virtuelle Speicher voll (Absturz). Vorher Opera/Lager-Editor schließen. Der Schnurrbart der Standardfigur bleibt K1-gebunden und wird bei jeder Wahl abgeschaltet.
