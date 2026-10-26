@@ -2601,5 +2601,13 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
   Fläche → *Add Custom Event…* → Name `ServerSetzeFigur` → Knoten anklicken, rechts im *Details*-Fenster: unter *Inputs* mit **+** zwei Eingänge:
   `NeueWahl` Typ **Name**, Container auf **Array** (Symbol neben dem Typ), und `NeuerName` Typ **String**; unter *Graph*: **Replicates = Run on Server**,
   **Reliable** anhaken. Oben *Compile*, dann *Save*. Den Knotenkörper leer lassen, den füllt `add_figur.mjs rpc`.
+- **Teil 2, Auflagen (26.10.):** Gesichtsmaterial `Figur/Material/M_AshFaceBaked` (Kopie von Epics `M_skin_unified_baked`, Ash-Schicht nach Break/Make:
+  Masken `AshFreckles/AshTattoo/AshScar/AshDirt` + Stärken, `AshTattooColor`, `AshAge`), je Kopf `MI_AshFace_K<n>` (Spalte `material` in der Teile-Tabelle);
+  Körper `M_AshSkinBaked` hat `AshDirt`. Masken: `Tools/figur_masken.py export` (Epics Regionen/Rauschen/Sommersprossen als PNG), `Tools/figur_masken_bauen.py`
+  (PIL; feste UV-Lagen, Epics Regionsbilder haben weiße Eckmarken), `figur_masken.py import` nach `Figur/Masken` (TC_Masks). Material bauen:
+  `Tools/figur_material.py gesicht|koepfe|koerper|check`. Zeilen Narbe/Tätowierung/Sommersprossen/Alter/Schmutz = Teile-Tabelle (`asset` = Maske,
+  `staerke`); `Anwenden` setzt Texturen über die dynamischen Instanzen (`SetzeMaske`), weil es `SetTextureParameterValueOnMaterials` am Mesh nicht gibt.
+  Alter: Haar-Melanin/Rötung aller Schichten mit Stufe³ Richtung 0,12/0 (halbe Werte wirken blond), Haut `AshAge` + „Micro Skin Normal Strength“.
+  Die Geschlechts-Zeile heißt im Fenster `FRowG` (Zeile 8 ist Narbe).
 - **DSL-Lehren:** Funktionen mit Ablauf-Pin immer `bind`en, nie inline; eine positionale Rückgabe-Liste; `MakeArray` nur ein Pin (Clear+Add);
   kein `%` (Floor + Differenz); eigene Ereignisse ohne typisierte Parameter; `Set*ParameterValueonMaterials` statt MID-Casts.

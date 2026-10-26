@@ -1,4 +1,4 @@
-# Handtest: Charakter-Erstellung vor Spielbeginn (26.10.2026)
+# Handtest: Charakter-Erstellung vor Spielbeginn (26.10.2026, Teil 1 und 2)
 
 Gebaut im Chat „Charakter-Erstellung“ (25./26.10.), Plan Teil 1 Aufgaben 0–5. Prüfungen per Skript grün: `check_figur.py` (standard, teile,
 unbekannt, ich_sicht, datei, respawn), `check_figur_menu.py`, `check_player_hair.py`. Was hier steht, hat noch kein Mensch gesehen.
@@ -22,6 +22,12 @@ Urteile: passt / falsch / später. Interaktive Seite: https://claude.ai/artifact
 | 14 | Koop (2 Fenster oder Freund) | Gast wählt eine andere Figur und tritt bei | Host sieht die Gast-Figur, Gast sieht die Host-Figur; Spätbeitritt ebenso |
 | 15 | Welt laden | Spielstand laden | Figur aus der Figur-Datei (nicht aus dem Spielstand) |
 | 16 | Fenster | Hautton „Dunkel“ und „Braun“ | Farbton prüfen: zu rötlich? Werte in `Tools/ash_tables/ash_figur_farben.csv` (p1 Rot, p2 Helligkeit) nachstellen, dann `apply_figur.py` |
+| 17 | Fenster | Zeile Narbe: Braue, Wange, Lippe | Je eine feine rötliche Linie an der Stelle; „Keine“ = glatt |
+| 18 | Fenster | Zeile Tätowierung: Stirnband, Wangenstriche, Halsrune | Dunkle Zeichen an Stirn, unter dem Auge, am Hals; mit Bart und Haar kombinierbar |
+| 19 | Fenster | Zeile Sommersprossen: Leicht, Stark | Punkte auf Wangen und Nase, Stark deutlich dichter, nicht fleckig |
+| 20 | Fenster | Zeile Alter: Mittel, Reif, Alt | Haar graut erst bei Reif an, Alt weiß; Haut bei Alt blasser und matter, nicht leichenhaft |
+| 21 | Fenster | Zeile Schmutz: Leicht, Stark | Dunkle Flecken an Stirn, Wangen, Hals und am Körper (Brust, Arme), Stark deutlich |
+| 22 | Fenster → Ins Tal, Koop | Auflagen gewählt, Spiel starten; Gast tritt bei | Narben, Tätowierung, Sommersprossen, Alter und Schmutz im Tal wie im Fenster, auch beim Gast (braucht das Server-Ereignis ServerSetzeFigur) |
 
 Bekannt und offen: Name = Steam-Name (kein Name-Feld); Frau kommt als eigener Abend; Narben/Tätowierungen/Sommersprossen/Alter/Schmutz = Teil 2;
 Übersetzung der Zeilen-Texte (fest deutsch); Maus-Drehen (nur Knöpfe); Köpfe K2–K4 erst nach der Gesichtswahl im Creator.
