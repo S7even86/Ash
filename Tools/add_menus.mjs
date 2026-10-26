@@ -946,6 +946,9 @@ if (step("menus")) {
   (Variables|Customization|Class|SetClassIndex Index)
   (CharacterSettings|UpdateClass))`);
     await writeFn(BPP(B), "StartGame", `(fn StartGame ()
+  ; Ladebildschirm vorher anlegen (26.10., Charakter-Erstellung): ESRPGs AddLoadingScreen legt ihn beim ersten Aufruf nur an, zeigt ihn nicht;
+  ; StartNewGame öffnet die Karte aber erst auf OnShow -> Einzelspieler-Start blieb im Menü hängen
+  (bind ls0 (Interfaces|BPIGameInstance|Game|AddLoadingScreenBPI(Message) :self ${GI} :PlayShowAnimation false :AnimationSpeed 1.0))
   (Interfaces|BPIGameInstance|SaveAndLoad|CreateNewGameSaveSlotBPI(Message) :self ${GI} :SlotName "New Game" :IsMultiplayer false :NewPlayerData (CharacterSettings|GetNewPlayerData))
   (Interfaces|BPIGameInstance|LevelTransitions|StartNewGameBPI(Message) :self ${GI} :IsMultiplayer false))`);
     await writeFn(BPP(B), "HostWorld", `(fn HostWorld ()

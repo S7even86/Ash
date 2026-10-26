@@ -261,9 +261,8 @@ if (step("logik")) {
   ; Replikation angekommen (auch Spätbeitritt) -> anwenden
   (CallFunction|Anwenden))`);
 
-  if (!ONLY) await call("write_graph_dsl", { graph: { refPath: `${AC}:EventGraph` }, code: `(event EventBeginPlay
-  (CallFunction|Init)
-  (if (> (Utilities|Array|Length ${F("Wahl")}) 0) (CallFunction|Anwenden)))` });
+  // BeginPlay schreibt nur Schritt „datei“ (mit Abgleich-Timer). 26.10.: ein späterer „logik“-Lauf hatte den Timer überschrieben,
+  // im Tal kam keine Figur mehr an (Ins-Tal-Prüfung). Darum hier nichts mehr am Ereignisgraphen.
   await call("compile_blueprint", { blueprint: { refPath: AC }, warnings_as_errors: true });
   console.log(`${TAG} logik geschrieben und kompiliert`);
 }

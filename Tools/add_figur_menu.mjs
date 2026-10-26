@@ -260,6 +260,17 @@ if (step("funktionen")) {
     ; Teil 2: die volle Wahl (13 Felder) direkt auf die Vorschau-Figur, die vier Zahlen tragen nur die ersten acht
     (Class|ACAshFigur|SetzeFigurLokal :self ac :NeueWahl ${HV("FigurWahl")} :NeuerName "")))`);
 }
+if (step("startgame")) {
+  // Hauptmenü StartGame (Einzelspieler „Ins Tal“): Ladebildschirm vorher anlegen, sonst öffnet ESRPG die Karte nie (Befund 26.10., Ins-Tal-Prüfung).
+  // Gleicher Text wie in Tools/add_menus.mjs; hier als eigener Schritt, weil add_menus.mjs „menus“ auch das Figur-Fenster überschreiben würde.
+  const MM = `${MENUDIR}/WBP_AshMainMenu.WBP_AshMainMenu`;
+  await writeFn(MM, "StartGame", [], `(fn StartGame ()
+  (bind ls0 (Interfaces|BPIGameInstance|Game|AddLoadingScreenBPI(Message) :self (Game|GetGameInstance) :PlayShowAnimation false :AnimationSpeed 1.0))
+  (Interfaces|BPIGameInstance|SaveAndLoad|CreateNewGameSaveSlotBPI(Message) :self (Game|GetGameInstance) :SlotName "New Game" :IsMultiplayer false :NewPlayerData (CharacterSettings|GetNewPlayerData))
+  (Interfaces|BPIGameInstance|LevelTransitions|StartNewGameBPI(Message) :self (Game|GetGameInstance) :IsMultiplayer false))`);
+  await compile(MM);
+  console.log(`${TAG} StartGame geschrieben`);
+}
 if (step("funktionen") || step("gesicht")) {
   // Gesichtskamera 26.10.: seitlicher Versatz Y -30 bei 95 cm Abstand und 30° Sichtfeld warf den Kopf aus dem Bild (S7even: „man sieht den
   // Char nicht, bis man auf Ganz schaltet“). Gemessen im Play: Kopfknochen z 72, Figur -97…87 (Vorschau-Actor am Ursprung, Mesh -97).

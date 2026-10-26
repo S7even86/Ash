@@ -118,7 +118,9 @@ if PART == "standard":
 elif PART == "teile":
     # Aufgabe 3: SetzeFigurLokal mit Testwahl -> Kopf, Grooms (angepasste Kopie je Kopf), Bindung, Farben; Haar_Keins -> Groom leer
     TESTWAHL = dict(Kopf="Kopf_K1", Hautton="Haut_Dunkel", Haar="Haar_BuzzCut", Haarfarbe="Haarfarbe_Rot", Bart="Bart_Kurz",
-                    Bartfarbe="Haarfarbe_Schwarz", Brauen="Brauen_Dense", Augenfarbe="Augen_Blau")
+                    Bartfarbe="Haarfarbe_Schwarz", Brauen="Brauen_Dense", Augenfarbe="Augen_Blau",
+                    Narbe="Narbe_Braue", Taetowierung="Taetowierung_Stirn", Sommersprossen="Sommersprossen_Stark", Alter="Alter_Jung", Schmutz="Schmutz_Stark")
+    ROT_P1 = float(zeile("Haarfarbe_Rot")["p1"]); BLAU_HUE = float(zeile("Augen_Blau")["p1"])   # Sollwerte aus der Farbtabelle (26.10.: hairMelanin, eigene Augen-Instanz)
 
     def param_skalar(comp, slot_name, param):
         idx = comp.get_material_index(slot_name)
@@ -146,12 +148,31 @@ elif PART == "teile":
         except Exception as e:
             err(f"Körper: AshSkinTint nicht lesbar ({e})")
         hair = teil("MH_Hair", p)
-        mel = hair.get_material(0).get_scalar_parameter_value("Melanin") if hair and isinstance(hair.get_material(0), unreal.MaterialInstanceDynamic) else None
-        if mel is None or abs(mel - 0.45) > 0.02:
-            err(f"Haarfarbe: Melanin {mel}, erwartet 0,45 (Rot)")
+        mel = hair.get_material(0).get_scalar_parameter_value("hairMelanin") if hair and isinstance(hair.get_material(0), unreal.MaterialInstanceDynamic) else None
+        if mel is None or abs(mel - ROT_P1) > 0.02:
+            err(f"Haarfarbe: hairMelanin {mel}, erwartet {ROT_P1} (Rot)")
         hue = param_skalar(face, "eyeLeft_shader_shader", "Iris Primary Color Hue")
-        if hue is None or abs(hue - 0.60) > 0.02:
-            err(f"Augenfarbe: Hue {hue}, erwartet 0,60 (Blau)")
+        if hue is None or abs(hue - BLAU_HUE) > 0.02:
+            err(f"Augenfarbe: Hue {hue}, erwartet {BLAU_HUE} (Blau)")
+        em = face.get_material(face.get_material_index("eyeLeft_shader_shader"))
+        if not isinstance(em, unreal.MaterialInstanceDynamic) or "MI_AshEye_L" not in em.get_name():
+            err(f"Augen: Material {em.get_name() if em else None}, erwartet Instanz von MI_AshEye_L")
+        # Teil 2: Kopf-Instanz und Auflagen am Haut-Platz (dynamische Instanz), Schmutz auch am Körper
+        hm = face.get_material(face.get_material_index("head_LOD1_shader_shader"))
+        if not isinstance(hm, unreal.MaterialInstanceDynamic) or "MI_AshFace_K1" not in hm.get_name():
+            err(f"Haut: Material {hm.get_name() if hm else None}, erwartet Instanz von MI_AshFace_K1")
+        else:
+            for pn, soll in (("AshScarStrength", float(zeile("Narbe_Braue")["staerke"])), ("AshTattooStrength", float(zeile("Taetowierung_Stirn")["staerke"])),
+                             ("AshFrecklesStrength", float(zeile("Sommersprossen_Stark")["staerke"])), ("AshDirtStrength", float(zeile("Schmutz_Stark")["staerke"])), ("AshAge", 0.0)):
+                v = hm.get_scalar_parameter_value(pn)
+                if abs(v - soll) > 0.02:
+                    err(f"Auflage {pn} = {v}, erwartet {soll}")
+            for pn, row in (("AshScar", "Narbe_Braue"), ("AshTattoo", "Taetowierung_Stirn"), ("AshFreckles", "Sommersprossen_Stark"), ("AshDirt", "Schmutz_Stark")):
+                t = hm.get_texture_parameter_value(pn)
+                if not t or t.get_name() != name_of(zeile(row)["asset"]):
+                    err(f"Auflage {pn}: Maske {t.get_name() if t else None}, erwartet {name_of(zeile(row)['asset'])}")
+        if not isinstance(bm, unreal.MaterialInstanceDynamic) or abs(bm.get_scalar_parameter_value("AshDirtStrength") - float(zeile("Schmutz_Stark")["staerke"])) > 0.02:
+            err("Körper: AshDirtStrength nicht gesetzt")
 
     def pruefe_kahl():
         g = teil("MH_Hair", pawn())
