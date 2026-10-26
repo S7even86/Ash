@@ -26,7 +26,13 @@ if arg == "liste":
     print(TAG, "Vorlagen:", sorted(p.split("/")[-1].split(".")[0] for p in eal.list_assets(PRESETS, recursive=False, include_folder=False)))
     sys.exit(0)
 
-name = f"MH_Ash_M_{arg}"
+# Frau (26.10.): Argument F1 -> Kopie von MH_Ash_F als MH_Ash_F_K1 (eigener Körper bleibt im Unpacked-Ordner), Tabellenzeile Kopf_F1
+if arg.startswith("F"):
+    QUELLE = "/Game/Ash/Characters/MetaHumans/MH_Ash_F"
+    name = f"MH_Ash_F_K{arg[1:]}"
+else:
+    name = f"MH_Ash_M_{arg}"
+kopfzeile = f"Kopf_{arg}"
 ziel = f"{ORDNER}/{name}"
 sub = unreal.get_editor_subsystem(unreal.MetaHumanCharacterEditorSubsystem)
 if not eal.does_asset_exist(ziel):
@@ -90,6 +96,21 @@ params.set_editor_property("pipeline_type", getattr(PT, "OPTIMIZED"))
 params.set_editor_property("pipeline_quality", unreal.MetaHumanQualityLevel.HIGH)   # High = Stufen 1/3/5/7 wie MH_Ash_M; Medium ließe LOD1 weg (3 Stufen)
 print(TAG, "params:", params.export_text() if hasattr(params, "export_text") else params)
 print(TAG, "kann bauen:", sub.can_build_meta_human(mh, True))
+if not sub.can_build_meta_human(mh, True):
+    # „Dem Charakter fehlen Texturen“ (MH_Ash_F, 26.10.): Texturquellen blockierend herunterladen (Creator-Knopf „Texturquellen herunterladen“)
+    tp = unreal.MetaHumanCharacterTextureRequestParams()
+    tp.set_editor_property("blocking", True)
+    t0 = time.time()
+    sub.request_texture_sources(mh, tp)
+    print(TAG, "texturquellen nach", round(time.time() - t0, 1), "s; kann bauen:", sub.can_build_meta_human(mh, True))
+if not sub.can_build_meta_human(mh, True):
+    # unrigged (z. B. MH_Ash_F): blockierend riggen wie figur_kopf_dna.py, dann bauen
+    p = unreal.MetaHumanCharacterAutoRiggingRequestParams()
+    p.set_editor_property("blocking", True)
+    p.set_editor_property("rig_type", unreal.MetaHumanRigType.JOINTS_AND_BLEND_SHAPES)
+    t0 = time.time()
+    sub.request_auto_rigging(mh, p)
+    print(TAG, "gerigged nach", round(time.time() - t0, 1), "s; kann bauen:", sub.can_build_meta_human(mh, True))
 t0 = time.time()
 sub.build_meta_human(mh, params)
 print(TAG, "build_meta_human zurück nach", round(time.time() - t0, 1), "s")
@@ -102,8 +123,8 @@ print(TAG, "gespeichert:", eal.save_directory(unpacked, only_if_is_dirty=False, 
 # Der Schnurrbart der Standardfigur bleibt an K1 gebunden und wird bei jeder Wahl abgeschaltet (zerrte auf K2–K4 Strähnen über die Wange).
 import csv, os
 HERE = "G:/Game/Tools/ash_tables"
-for fn, fields, row in (("ash_figur_bindungen.csv", ["kopf", "groom", "binding"], {"kopf": f"Kopf_{arg}", "groom": "Wimpern", "binding": f"{unpacked}/Grooms/Eyelashes_S_Sparse_Binding"}),
-                        ("ash_figur_grooms.csv", ["kopf", "groom", "asset", "materialien"], {"kopf": f"Kopf_{arg}", "groom": "Wimpern", "asset": f"{unpacked}/Grooms/Eyelashes_S_Sparse", "materialien": f"{unpacked}/Grooms/MI_WI_Eyelashes_S_Sparse_Hair"})):
+for fn, fields, row in (("ash_figur_bindungen.csv", ["kopf", "groom", "binding"], {"kopf": kopfzeile, "groom": "Wimpern", "binding": f"{unpacked}/Grooms/Eyelashes_S_Sparse_Binding"}),
+                        ("ash_figur_grooms.csv", ["kopf", "groom", "asset", "materialien"], {"kopf": kopfzeile, "groom": "Wimpern", "asset": f"{unpacked}/Grooms/Eyelashes_S_Sparse", "materialien": f"{unpacked}/Grooms/MI_WI_Eyelashes_S_Sparse_Hair"})):
     fp = os.path.join(HERE, fn)
     rows = [r for r in csv.DictReader(open(fp, encoding="utf-8"))] if os.path.exists(fp) else []
     rows = [r for r in rows if not (r["kopf"] == row["kopf"] and r["groom"] == "Wimpern")] + [row]
