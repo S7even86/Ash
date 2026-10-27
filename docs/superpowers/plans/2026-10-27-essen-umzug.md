@@ -142,3 +142,52 @@ Commit: Handtest-Liste.
 
 STAND.md: Eintrag „Essen-Umzug“ unter Handtests; ROADMAP-Kapitel nachziehen; Landkarte `docs/README.md`. Stationen-Modelle (Mörser, Mühlstein, Kessel,
 Pressfass, Vorrat) und das Kapitel Landwirtschaft (Beete, Ställe, Futter) als eigene nächste Schritte eintragen.
+
+## Fortsetzung ohne S7even (Auftrag 28.10.: „das klingt gut“)
+
+Stand vorher: Aufgaben 1–5 eingespielt, Handtest-Seite https://claude.ai/artifact/5YtwT3BhUmBP11xbhdcnGa (Urteile in `bewertung` lesen),
+Bereich „Essen und Feld“ auf `L_AshTests` (Anleitung §57), wilde Feldfrüchte `BP_AshCollectable_Crop_*`. Alles unten ohne S7even;
+jede eigene Entscheidung (Größen, Zeiten, Werte, Namen) in STAND.md als „Vorschlag, S7even kann ändern“ notieren.
+
+**Regeln dafür:** Ash nur, wenn kein anderer Chat dort baut (ListAgents/STAND prüfen); vor jedem Skript Play und ungespeicherte Pakete
+prüfen (`get_dirty_content_packages`), fremde Pakete nie speichern. Nach jedem Tabellen-Skript prüfen, ob die `.uasset` wirklich
+geschrieben wurde (Änderungszeit) – `apply_loot.py` meldete am 27.10. einmal „gespeichert“ ohne zu schreiben. Tabellen-`.uasset` mit
+committen; in CSV/JSON-Exporten nur eigene Zeilen (HEAD + eigene Zeilen, fremde stehen oft nur nicht im alten Export). Keine Play-Prüfketten
+(Bluescreen-Gefahr bei ausgeschaltetem Bildschirm), höchstens einzelne kurze Proben. `L_AshTests` ist eine Datei für alle Objekte:
+vor dem Speichern prüfen, ob dort fremde ungespeicherte Änderungen liegen (dann nicht speichern, in STAND notieren).
+Lager-Karte Essen: neue Reihen nur hinten anhängen (Nummern bleiben). Vendor-Änderungen (git-ignoriert) in esrpg-changes.md und im Skript festhalten.
+
+**A · Modelle und Symbole**
+1. Zu große Bodenmodelle auf echte Größe: Mais 52 cm (→ etwa 22), Kürbis 59 (→ etwa 35), Maisschrot-Sack 59 (→ etwa 40), gekochtes Ei 30 (→ etwa 13),
+   Rübe 32 (→ etwa 18). Verkleinerte Kopien in `Ash/Items/Food/<Gegenstand>/` (Eckpunkte verkleinern wie bei den Pilzen, Kollision neu),
+   `ash_meshes.csv` + `apply_meshes.py --nur … --nur-drop`, Symbole neu (`render_icons.py`), Bereich neu setzen (`place_essen_bereich.py`).
+2. Samen (`Building_Farming_Seeds_*`, 5 Sorten): Bodenmodell kleines Saatsäckchen aus Viking `SM_FoodBagSeed_*` (verkleinert, Korn je Sorte eingefärbt), eigene Symbole.
+3. Beete `BP_Building_CropPlot_Small/Medium/Large`: Ultimate-Farming-Beet statt ESRPG-Kasten (Muster Gegenstands-BPs/Stationen, `setup_item_bps.py --stations`
+   bzw. Bau-Modell in DT_BuildingObjects), Größe zu den Pflanzen-Sockeln passend; Bau-Symbole.
+4. Dünger, Gießkanne, Hühner- und Schweine-Futterstelle: Modelle aus vorhandenen Paketen (in Ash: Ultimate Farming, Dungeon, Food Pack 01), Symbole.
+5. Bau-Symbole der Pflanzen (Saat-Symbole in DT_BuildingObjects `Building_Farming_Plant_*`) aus den neuen Pflanzenmodellen.
+
+**B · Werte und Texte (Vorschläge, einspielen, in STAND als Vorschlag markieren)**
+6. Verderben je Sorte (heute Fleisch/Fisch 5 min, Gemüse nie): Vorschlag Fleisch/Fisch roh 20 min, gebraten 40 min, Ei 60 min, Gemüse 1–2 h, Kürbis/Kohl 3 h;
+   Gemüse verdirbt zu einem passenden Gegenstand (prüfen, ob es einen verdorbenen gibt, sonst verdorbenes Fleisch nicht verwenden – dann ohne Verderben lassen).
+7. Nährwert-Tabelle (Hunger/Durst/Leben je Essen, ESRPG `UseAbilityClass` bzw. DT_Abilities/DT_UsableItems): roh ungesund, gebraten am besten, verbrannt nicht
+   essbar, verdorben macht krank; Tabelle als Nachschlagewerk in `docs/reference/` (Skill unterlagen-ablage), dann einspielen.
+8. Deutsch: „Spoiled Meat“ → „Verdorbenes Fleisch“, Kohl-Beschreibung (Übersetzungsdatei `Content/Localization/Game/de/Game.po`, Übersetzung neu bauen wie in der
+   Sprach-Arbeit); zwei Fischnamen vorschlagen (z. B. Forelle, Barsch) und eintragen; alle Bau-/Pflanzennamen auf Deutsch prüfen.
+
+**C · Testbereich „Essen und Feld“**
+9. Lagerfeuer und Kiste mit allen Zutaten und Samen in den Bereich (Platz: Westhälfte Raum Bauen, Durchgang vor der Südtür frei lassen).
+10. Echtes Beet mit allen fünf Pflanzen, die nach Play-Start schnell reifen (z. B. MaxGrowthTime je Instanz kürzen, falls einstellbar; sonst eigene Test-Kinder der Pflanzen-BPs).
+
+**D · Prüfen und aufräumen**
+11. Prüfskript `Tools/check_essen.py`: je Essenszeile eigenes Bodenmodell + Symbol, Rezepte, Beute, Sperrliste (`check_disabled.mjs`), Pflanzen-Kollision „Complex as Simple“,
+    wilde Feldfrüchte (`pflanzen_setup.py pruefen`).
+12. Leistung der Pflanzen fürs Tal: Dreiecke, Nanite, Ausblend-Abstände der `FT_AshCollectable_Crop_*`; Ergebnis in die Anleitung §57.
+13. Lizenzen Food Pack 01 und Food and Feast gegen den Fab-Export (`docs/fab-library/`) prüfen, `lager-lizenzen.md` nachtragen.
+14. Kapitel-Bericht `docs/analysis/2026-10-28-essen-umzug-bericht.md` (Gebaut mit Commits, Entscheidungen, Gelernt, Fehler, Offen), STAND und ROADMAP aufräumen.
+
+**E · Zur Auswahl vorbereiten (S7even wählt nur)**
+15. Neue Reihen hinten an die Lager-Karte Essen: Getränke (Flaschen, Krüge, Fläschchen), Stationen (Mörser, Mühlstein, Alchemie-Kessel, Pressfass, Vorrat),
+    Kochstelle als Lagerfeuer-Ausbau. Danach Nummern in STAND unter „Wartet auf S7even“.
+
+Bleibt bei S7even: Handtest im Spiel, wilde Feldfrüchte ins Tal malen (Tal am Schluss).
