@@ -2519,7 +2519,7 @@ Entwurf `docs/superpowers/specs/2026-10-25-kleidung-design.md`, Plan `docs/super
   (`Tools/blender/kleidung_bruche_knie.py`, Einbau `kleidung_setup.py bruche_knie`). Material `MI_AshBruche_Leinen`: Albedo neutral weiß +
   „R: Primary“ = Leinen linear 0,50/0,37/0,21 (die Paket-Albedo ist fast schwarz, Tönung darauf gäbe nur Schlamm). Bei angelegter Hose
   schaltet `AC_AshKleidung` Platz 0 auf `M_AshUnsichtbar`; ohne Hose liegt die Maske `T_AshClothMask_Knee` (Becken, Oberschenkel, Bauch
-  z 49–110 der Ruhelage, Bund reicht bis 111–115) auf `AshMask_Legs`. Ungenutzt daneben: `SK_AshBruche` (Epic-Umbau), `MI_AshBruche_Cultist`.
+  z 49 bis vorn 110 / seitlich 111,5 / hinten 113 der Ruhelage, je 1 cm unter der Bundkante) auf `AshMask_Legs`. Ungenutzt daneben: `SK_AshBruche` (Epic-Umbau), `MI_AshBruche_Cultist`.
 - **Hautfarbe ohne gemalte Unterwäsche**: `MI_Body_Baked` → „Basecolor Baked“ = `T_AshBody_BC` (Kopie von `T_Body_BC`, Unterwäsche mit
   Hautfarbe übermalt: `kleidung_setup.py haut_export` → `python Tools/kleidung_haut_unterwaesche.py` → `kleidung_setup.py haut_import`).
   Das Epic-Original bleibt unangetastet. Die Bereichsmasken bleiben für richtige Kleidung und Rüstung.

@@ -55,8 +55,10 @@ for v in bm.verts:
         if ort is None:
             continue
         r = Vector((v.co.x - mx, v.co.y - my, 0.0))
-        anteil = max(0.0, r.normalized().dot(hinten)) if r.length > 1e-6 else 0.0
-        ziel = ort + nrm * ((0.3 + 0.9 * anteil) * einheit)
+        rn = r.normalized() if r.length > 1e-6 else Vector((0.0, 0.0, 0.0))
+        anteil = max(0.0, rn.dot(hinten))
+        seite = abs(rn.x)                               # Hüften: 4 mm mehr Luft (27.10.: Haut wölbte sich seitlich über den Bund)
+        ziel = ort + nrm * ((0.3 + 0.9 * anteil + 0.4 * seite) * einheit)
         v.co = v.co.lerp(ziel, t)                       # unten weich, oben ganz auf der Haut
 # Hose an das MetaHuman-Skelett binden (S7even 27.10.: Hose steht vorn ab und sitzt hinten im Rücken – in Ruhelage passt sie, in der
 # Spielhaltung wandert sie, weil sie am Skelett des Pakets hängt und dessen Bindepose nicht die des MetaHuman ist). Alle Knochengruppen der
