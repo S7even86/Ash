@@ -66,22 +66,6 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Usable_Banana"
-				},
-				"MinAmount": 1,
-				"MaxAmount": 1,
-				"UseCustomCost": false,
-				"CustomCost":
-				{
-					"BarterValue": 0,
-					"CostItems": [],
-					"CostResources": []
-				}
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Component_CanningSalt"
 				},
 				"MinAmount": 1,
@@ -354,22 +338,6 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Usable_Sugar"
-				},
-				"MinAmount": 1,
-				"MaxAmount": 1,
-				"UseCustomCost": false,
-				"CustomCost":
-				{
-					"BarterValue": 0,
-					"CostItems": [],
-					"CostResources": []
-				}
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Component_Wood"
 				},
 				"MinAmount": 1,
@@ -500,39 +468,6 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Usable_Spoiledbanana"
-				},
-				"Amount": 1,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Usable_Spoiledcoconut"
-				},
-				"Amount": 1,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Usable_SpoiledCrabMeat"
-				},
-				"Amount": 1,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Usable_SpoiledMeat"
 				},
 				"Amount": 1,
@@ -633,17 +568,6 @@
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Component_ShreddedRedFlowers"
-				},
-				"Amount": 1,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Usable_BurnedCrabMeat"
 				},
 				"Amount": 1,
 				"Charges": -1,

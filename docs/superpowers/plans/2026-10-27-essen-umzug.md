@@ -121,7 +121,8 @@ Schritte: Drop-Modelle der Essenszeilen in `Tools/ash_tables/ash_meshes.csv` (Sp
 `Ash_Egg_Cooked`; Anzeige „Rübe“ für `Component_Beet`; Verderben von Fisch 1/2 roh und gebraten auf `Usable_SpoiledMeat`; Fisch 3/4 und Inselkram in `Tools/disabled_items.csv`; Trank-Nummern aus 735–747 festlegen.
 Prüfung: Tabellen-Diff gegenlesen; im Spiel jedes Essen fallen lassen und ansehen (beide Spieler). Commit: Tabellen + Skripte.
 
-### Aufgabe 4 – Rezepte und Beute
+### Aufgabe 4 – Rezepte und Beute – ✅ eingespielt 27.10. nachts (ohne Spiel-Ansicht)
+**Stand:** Rezept `Ash_Recipe_CookedEgg` am Lagerfeuer, Fisch 3/4 aus Feuer-Liste und Angeln, Inselkram aus Beute, Händler und Dünger-Rezept (Dünger jetzt aus 3 verdorbenem Fleisch + 5 Fasern, Zauber „Nahrung erschaffen“ gibt Brombeeren – beides meine Wahl, S7even kann es ändern). `check_disabled.mjs` PASSED. Aufträge in `Tools/ash_tables/ash_essen_streichen.csv`.
 Schritte: `Campfire_CookedEgg` in `DT_Blueprints` und der Campfire-Liste in `DT_CraftingLists`; `Usable_CookedFish_3/4` aus der Campfire-Liste,
 `Usable_Fish_3/4` aus `Fishing_Common` und `Fishing_Place` streichen.
 Prüfung: Am Lagerfeuer Fleisch, Fisch 1/2 und Ei braten; angeln gibt nur Fisch 1/2. Commit.

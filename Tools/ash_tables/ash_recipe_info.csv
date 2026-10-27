@@ -237,8 +237,9 @@ Campfire_CookedMeat,1,,0,Start,0.0,Einfach,Campfire,g21
 Campfire_BurnedMeat,1,,0,Start,0.0,Einfach,Campfire,g21
 Usable_CookedFish_1,1,,0,Start,0.0,Einfach,Campfire,g21
 Usable_CookedFish_2,1,,0,Start,0.0,Einfach,Campfire,g21
-Usable_CookedFish_3,1,,0,Start,0.0,Einfach,Campfire,g21
-Usable_CookedFish_4,1,,0,Start,0.0,Einfach,Campfire,g21
+Ash_Recipe_CookedEgg,1,,0,Start,0.0,Einfach,Campfire,g21
+Usable_CookedFish_3,1,,0,Raus,0.0,Einfach,,g21
+Usable_CookedFish_4,1,,0,Raus,0.0,Einfach,,g21
 Campfire_CookedCrabMeat,1,,0,Raus,0.0,Einfach,,g21
 Campfire_BurnedCrabMeat,1,,0,Raus,0.0,Einfach,,g21
 Ash_Recipe_Bandage,1,,0,Start,0.0,Einfach,Character,g22
