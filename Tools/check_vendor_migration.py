@@ -6,7 +6,7 @@ import unreal
 
 TAG = "ASH-MIGCHECK"
 KNOWN_TOP = {"Ash", "Collections", "Developers", "EasySurvivalRPG", "Localization", "FreeAnimsMixPack", "MetaHumans", "Splash", "Vendor",
-             "__ExternalActors__", "__ExternalObjects__"}
+             "UltraDynamicSky", "__ExternalActors__", "__ExternalObjects__"}
 
 
 def fail(msg):
@@ -20,7 +20,8 @@ if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor
     fail("PIE läuft – erst beenden")
 
 pack = sys.argv[1]
-root = f"/Game/Vendor/{pack}"
+SUB = sys.argv[2] if len(sys.argv) > 2 else ""   # Kapitel Bauen 28.10.: nur /Game/Vendor/<Pack>/<SUB> laden (Speicher, 131 Nanite-Modelle)
+root = f"/Game/Vendor/{pack}" + (f"/{SUB}" if SUB else "")
 eal = unreal.EditorAssetLibrary
 ar = unreal.AssetRegistryHelpers.get_asset_registry()
 ar.scan_paths_synchronous([root], True)
