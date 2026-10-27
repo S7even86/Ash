@@ -9862,6 +9862,118 @@
 				"MaxDurability": -1,
 				"MinDecay": -1,
 				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_Egg"
+				},
+				"LootChance": 1,
+				"MinAmount": 10,
+				"MaxAmount": 10,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Building_Farming_Seeds_Corn"
+				},
+				"LootChance": 1,
+				"MinAmount": 10,
+				"MaxAmount": 10,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Building_Farming_Seeds_Beet"
+				},
+				"LootChance": 1,
+				"MinAmount": 10,
+				"MaxAmount": 10,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Building_Farming_Seeds_Pumpkin"
+				},
+				"LootChance": 1,
+				"MinAmount": 10,
+				"MaxAmount": 10,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Building_Farming_Seeds_Pepper"
+				},
+				"LootChance": 1,
+				"MinAmount": 10,
+				"MaxAmount": 10,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Building_Farming_Seeds_Cabbage"
+				},
+				"LootChance": 1,
+				"MinAmount": 10,
+				"MaxAmount": 10,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fertilizer"
+				},
+				"LootChance": 1,
+				"MinAmount": 5,
+				"MaxAmount": 5,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
 			}
 		]
 	}

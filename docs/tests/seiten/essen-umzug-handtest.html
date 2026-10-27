@@ -1,0 +1,235 @@
+<title>Ash Essen-Umzug Handtest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: Prüfprotokoll wie die übrigen Ash-Prüfseiten – Kopf mit Zählern, Gruppen A–F, je Punkt eine Zeile mit Urteils-Knöpfen */
+:root {
+  --bg: #eef1f5;
+  --card: #ffffff;
+  --fg: #1c2430;
+  --muted: #5b6676;
+  --line: #d3d9e2;
+  --accent: #2456a6;
+  --accent-soft: #dfe8f7;
+  --ok: #1f7a4a; --ok-soft: #dcf1e5;
+  --bad: #b3322b; --bad-soft: #f8e0de;
+  --later: #8a6512; --later-soft: #f6ecd2;
+  --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161d; --card: #1a2029; --fg: #e3e8ef; --muted: #98a3b3; --line: #2c3542;
+  --accent: #7fa8ec; --accent-soft: #1f2d45;
+  --ok: #5fcf91; --ok-soft: #173326; --bad: #f08a83; --bad-soft: #3a1d1c; --later: #e2bb5e; --later-soft: #352a12;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161d; --card: #1a2029; --fg: #e3e8ef; --muted: #98a3b3; --line: #2c3542;
+  --accent: #7fa8ec; --accent-soft: #1f2d45;
+  --ok: #5fcf91; --ok-soft: #173326; --bad: #f08a83; --bad-soft: #3a1d1c; --later: #e2bb5e; --later-soft: #352a12;
+  color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--f-body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px; }
+h1, h2 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: .01em; }
+h1 { font-size: 2.4rem; line-height: 1.05; font-weight: 700; }
+h2 { font-size: 1.5rem; font-weight: 600; }
+.eyebrow { font: 600 .78rem var(--f-body); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+header { display: grid; gap: 10px; }
+header p { margin: 0; color: var(--muted); max-width: 65ch; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.count { display: flex; gap: 6px; align-items: baseline; padding: 6px 12px; border-radius: 6px; background: var(--card); border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums; }
+.count b { font: 700 1.3rem var(--f-display); }
+.count.ok b { color: var(--ok); } .count.bad b { color: var(--bad); } .count.later b { color: var(--later); }
+.filter { margin-left: auto; display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: .92rem; }
+.status { font-size: .85rem; color: var(--muted); min-height: 1.3em; }
+.prep { background: var(--accent-soft); border-radius: 8px; padding: 12px 16px; max-width: 75ch; display: grid; gap: 6px; }
+.prep p { margin: 0; }
+section.grp { display: grid; gap: 12px; }
+.grp-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+.grp-head .hint { color: var(--muted); font-size: .92rem; }
+.item { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px;
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 14px; border-left: 5px solid var(--line); }
+.item[data-u="passt"] { border-left-color: var(--ok); }
+.item[data-u="falsch"] { border-left-color: var(--bad); }
+.item[data-u="später"] { border-left-color: var(--later); }
+.nr { font: 700 1.4rem var(--f-display); color: var(--accent); grid-row: span 4; }
+.ort { font: 500 .78rem var(--f-mono); color: var(--muted); }
+.lbl { font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 6px; }
+.txt { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.bek { color: var(--later); }
+code { font: .85em var(--f-mono); background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+.lnr { font: 600 .82em var(--f-mono); color: var(--accent); }
+.act { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; margin-top: 8px; }
+.act button { font: 600 .92rem var(--f-body); padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+.act button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.act button.on[data-v="passt"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.act button.on[data-v="falsch"] { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.act button.on[data-v="später"] { background: var(--later-soft); border-color: var(--later); color: var(--later); }
+.act textarea { flex: 1 1 260px; min-width: 0; min-height: 38px; resize: vertical; font: .92rem var(--f-body); padding: 6px 10px;
+  border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.hide-done .item[data-u="passt"] { display: none; }
+@media (max-width: 520px) { .item { grid-template-columns: minmax(0,1fr); } .nr { grid-row: auto; } .filter { margin-left: 0; } }
+@media (prefers-reduced-motion: no-preference) { .item { transition: border-color .15s; } }
+</style>
+
+<div class="wrap" id="app">
+  <header>
+    <div class="eyebrow">Ash · Prüfprotokoll · Essen-Umzug · 27.10.2026</div>
+    <h1>Essen-Umzug Handtest</h1>
+    <p>Neue Modelle für Fleisch, Fisch, Ei und Feldfrüchte, das Rezept „Gekochtes Ei“, Verderben und die Feldpflanzen mit ihren Wachstumsstufen. Nummern wie <span class="lnr">729</span> sind die Nummern der Lager-Karte Essen. Je Punkt ein Urteil, bei „falsch“ bitte kurz notieren, was nicht stimmt. Alles wird sofort gespeichert und vom nächsten Chat ausgelesen.</p>
+    <div class="bar" id="counts"></div>
+    <div class="status" id="status" role="status">Urteile werden geladen …</div>
+  </header>
+  <div class="prep">
+    <p><b>Vorher:</b> In Ash Play im Editor mit 1 Spieler auf <code>L_AshTests</code>. Die Kiste <b>„Zutaten aller Stationen“</b> im Raum Herstellen enthält jetzt auch Ei, die fünf Samensorten und Dünger.</p>
+    <p>Feldpflanzen brauchen 5 Minuten bis zur Reife, mit Dünger auf dem Beet geht es schneller. Gelb markiert ist, was schon bekannt ist und nicht als Fehler zählt.</p>
+  </div>
+  <div id="groups"></div>
+</div>
+
+<script>
+const N = n => `<span class="lnr">${n}</span>`;
+const B = t => `<span class="bek">Bekannt: ${t}</span>`;
+const GRUPPEN = [
+  { id: "A", titel: "A · Essen ansehen", hint: "Raum Herstellen, Kiste „Zutaten aller Stationen“", punkte: [
+    { nr: "A1", ort: "Raum Herstellen, Kiste", so: "Rohes Fleisch, gebratenes Fleisch, Fisch 1, Fisch 2, Ei, Mais, Maisschrot und Rübe je einmal auf den Boden fallen lassen.",
+      erw: `Neue Modelle: Fleisch roh ${N(729)} und gebraten ${N(730)}, Fisch ${N(556)} und ${N(558)}, ein einzelnes Ei ${N(749)}, Maiskolben ${N(199)}, Sack mit gelbem Korn ${N(759)}, Rübe ${N(217)}. Nichts schwebt oder steckt im Boden. ${B("Mais (52 cm) und Maissack (59 cm) sind zu groß.")}` },
+    { nr: "A2", ort: "Inventar", so: "Namen der Essenssachen lesen.",
+      erw: `Deutsch: „Rohes Fleisch“, „Gebratenes Fleisch“, „Ei“, „Mais“, „Geschroteter Mais“, „Rübe“. ${B("Die Fische heißen noch „Blauer“ und „Orangefarbener Fisch“, verdorbenes Fleisch heißt noch „Spoiled Meat“.")}` },
+  ]},
+  { id: "B", titel: "B · Lagerfeuer", hint: "Raum Herstellen", punkte: [
+    { nr: "B1", ort: "Lagerfeuer", so: "Rohes Fleisch braten, das Ergebnis noch einmal ins Feuer legen.",
+      erw: `Erst gebratenes Fleisch ${N(730)}, dann verbranntes Fleisch, dunkel verkohlt ${N(748)}.` },
+    { nr: "B2", ort: "Lagerfeuer", so: "Fisch 1 und Fisch 2 braten, beide fallen lassen.",
+      erw: `Fisch 1 wird zum gebratenen Fisch ${N(701)}, Fisch 2 zum goldbraunen Fisch ${N(754)}.` },
+    { nr: "B3", ort: "Lagerfeuer", so: "Ei braten, „Gekochtes Ei“ fallen lassen und danach essen.",
+      erw: `Das Rezept „Gekochtes Ei“ steht in der Liste. Das Ergebnis ist das aufgeschlagene Ei ${N(172)}, Essen stillt den Hunger. ${B("Das Ei ist 30 cm groß.")}` },
+    { nr: "B4", ort: "Lagerfeuer", so: "Die Rezeptliste ansehen.",
+      erw: "Nur noch zwei Fisch-Rezepte, keins für Fisch 3 oder 4 und keins für Krabbe." },
+  ]},
+  { id: "C", titel: "C · Verderben", hint: "dauert 5 Minuten", punkte: [
+    { nr: "C1", ort: "Inventar", so: "Rohes Fleisch und einen Fisch 5 Minuten im Inventar lassen, dann fallen lassen.",
+      erw: `Beides wird zu verdorbenem Fleisch, grau-grün mit Schimmelflecken ${N(752)}. Der Fisch verschwindet nicht mehr einfach.` },
+  ]},
+  { id: "D", titel: "D · Feld", hint: "Raum Bauen; Bauen braucht eine Fahne in der Nähe", punkte: [
+    { nr: "D1", ort: "Werkbank, Raum Bauen", so: "Ein kleines Beet herstellen (Bretter, Leinen und Lehm liegen in der Kiste) und im Raum Bauen setzen.",
+      erw: "Das Beet lässt sich setzen." },
+    { nr: "D2", ort: "Beet", so: "Mais, Rübe, Kürbis, Paprika und Kohl säen.",
+      erw: `Die Bau-Vorschau zeigt je die reife Pflanze: Mais ${N(326)}, Rübe ${N(521)}, Kürbis ${N(460)}, Paprika ${N(437)}, Kohl ${N(294)}.` },
+    { nr: "D3", ort: "Beet", so: "Beim Wachsen zusehen (5 Minuten, mit Dünger schneller).",
+      erw: `Mais: Setzling ${N(330)} → kleiner Mais ${N(328)} → reif ${N(326)}. Rübe: ${N(524)} → ${N(523)} → ${N(521)}. Kürbis: Ranke ohne Frucht ${N(461)} → ${N(461)} → mit Kürbis ${N(460)}. Paprika: Setzling ${N(446)} → Blüte ${N(438)} → reif ${N(437)}. Kohl: ${N(297)} → ${N(296)} → ${N(294)}.` },
+    { nr: "D4", ort: "Beet", so: "Die reifen Pflanzen ernten (E).",
+      erw: `Mais gibt Mais, Kürbis gibt Kürbis, Paprika gibt Paprika, Rübe gibt Rübe, Kohl gibt den Kohlkopf ${N(753)}.` },
+    { nr: "D5", ort: "Beet nach der Ernte", so: "Ansehen, dann 2,5 Minuten warten.",
+      erw: `Mais, Kürbis und Paprika bleiben als abgeerntete Pflanze stehen ${N(327)} ${N(461)} ${N(439)} und wachsen nach 150 Sekunden wieder. Rübe und Kohl verschwinden.` },
+    { nr: "D6", ort: "Beet", so: "Größe der reifen Pflanzen neben der Figur ansehen.",
+      erw: `Passt zum Beet und zur Figur. ${B("Der reife Mais ist 3,6 m hoch – bitte in der Notiz sagen, ob das zu groß ist.")}` },
+  ]},
+  { id: "E", titel: "E · Koop in zwei Fenstern", hint: "Pfeil neben ▶ → Standalone Game, 2 Spieler", punkte: [
+    { nr: "E1", ort: "Raum Bauen, zwei Fenster", so: "Ein Spieler sät und erntet, der zweite sieht zu.",
+      erw: "Der zweite Spieler sieht dieselben Wachstumsstufen und danach das Geerntet-Modell." },
+  ]},
+  { id: "F", titel: "F · Angeln", hint: "nur, wenn ein Angelplatz da ist", punkte: [
+    { nr: "F1", ort: "Angelplatz", so: "Ein paar Mal angeln.",
+      erw: "Es kommen nur Fisch 1 und Fisch 2. Die Prüfung, dass Inselkram und Fisch 3/4 nirgends mehr erreichbar sind, hat Claude schon gemacht (grün)." },
+  ]},
+];
+const ALLE = GRUPPEN.flatMap(g => g.punkte);
+const state = {};           // nr -> {urteil, notiz}
+let db = null;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const statusEl = document.getElementById("status");
+
+function render() {
+  document.getElementById("groups").innerHTML = GRUPPEN.map(g => `
+    <section class="grp" aria-labelledby="g-${g.id}">
+      <div class="grp-head"><h2 id="g-${g.id}">${g.titel}</h2><span class="hint">${g.hint}</span></div>
+      ${g.punkte.map(p => `
+      <article class="item" id="p-${p.nr}" data-u="${esc(state[p.nr]?.urteil || "")}">
+        <div class="nr">${p.nr}</div>
+        <div class="ort">${esc(p.ort)}</div>
+        <p class="txt"><span class="lbl">So geht's</span>${p.so}</p>
+        <p class="txt"><span class="lbl">Erwartet</span>${p.erw}</p>
+        <div class="act">
+          ${["passt", "falsch", "später"].map(v => `<button type="button" data-nr="${p.nr}" data-v="${v}" aria-pressed="${state[p.nr]?.urteil === v}" class="${state[p.nr]?.urteil === v ? "on" : ""}">${v}</button>`).join("")}
+          <textarea id="n-${p.nr}" data-nr="${p.nr}" placeholder="Notiz (was war falsch, welche Nummer, welcher Moment)" aria-label="Notiz zu ${p.nr}">${esc(state[p.nr]?.notiz || "")}</textarea>
+        </div>
+      </article>`).join("")}
+    </section>`).join("");
+  counts();
+}
+
+function counts() {
+  const n = v => ALLE.filter(p => state[p.nr]?.urteil === v).length;
+  const offen = ALLE.length - n("passt") - n("falsch") - n("später");
+  const hide = document.getElementById("app").classList.contains("hide-done");
+  document.getElementById("counts").innerHTML = `
+    <span class="count"><b>${offen}</b> offen</span>
+    <span class="count ok"><b>${n("passt")}</b> passt</span>
+    <span class="count bad"><b>${n("falsch")}</b> falsch</span>
+    <span class="count later"><b>${n("später")}</b> später</span>
+    <label class="filter"><input type="checkbox" id="hide" ${hide ? "checked" : ""}> „passt“ ausblenden</label>`;
+}
+
+function paint(nr) {
+  const el = document.getElementById("p-" + nr);
+  if (!el) return;
+  el.dataset.u = state[nr]?.urteil || "";
+  el.querySelectorAll("button").forEach(b => { const on = b.dataset.v === state[nr]?.urteil; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  const ta = el.querySelector("textarea");
+  if (document.activeElement !== ta) ta.value = state[nr]?.notiz || "";
+  counts();
+}
+
+const busy = {};
+async function save(nr) {
+  if (!db) { statusEl.textContent = "Speicher nicht erreichbar – Urteil nur in dieser Ansicht."; return; }
+  if (busy[nr]) { busy[nr] = "again"; return; }
+  busy[nr] = true;
+  try {
+    const s = state[nr] || {};
+    await db.doc("bewertung/" + nr).set({ urteil: s.urteil || "", notiz: s.notiz || "", zeit: new Date().toISOString() });
+    statusEl.textContent = "Gespeichert: " + nr;
+  } catch (e) {
+    statusEl.textContent = "Nicht gespeichert (" + (e?.code || "Fehler") + "). Bitte später noch einmal klicken.";
+  }
+  const again = busy[nr] === "again"; busy[nr] = false;
+  if (again) save(nr);
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest(".act button");
+  if (!b) return;
+  const nr = b.dataset.nr;
+  state[nr] = { ...(state[nr] || {}), urteil: state[nr]?.urteil === b.dataset.v ? "" : b.dataset.v };
+  paint(nr); save(nr);
+});
+const timers = {};
+document.addEventListener("input", e => {
+  if (e.target.id === "hide") return;
+  const nr = e.target.dataset?.nr; if (!nr) return;
+  state[nr] = { ...(state[nr] || {}), notiz: e.target.value };
+  clearTimeout(timers[nr]); timers[nr] = setTimeout(() => save(nr), 800);
+});
+document.addEventListener("change", e => {
+  if (e.target.id !== "hide") return;
+  document.getElementById("app").classList.toggle("hide-done", e.target.checked);
+  try { localStorage.setItem("hide", e.target.checked ? "1" : ""); } catch {}
+});
+try { if (localStorage.getItem("hide")) document.getElementById("app").classList.add("hide-done"); } catch {}
+
+render();
+(async () => {
+  db = await window.claude?.use?.("db");
+  if (!db) { statusEl.textContent = "Speicher in dieser Ansicht nicht verfügbar – Urteile werden nicht gesichert."; return; }
+  db.collection("bewertung").onSnapshot(snap => {
+    snap.docs.forEach(d => { const v = d.data(); if (!busy[d.id]) { state[d.id] = { urteil: v.urteil, notiz: v.notiz }; paint(d.id); } });
+    statusEl.textContent = "Urteile werden gespeichert.";
+  }, e => { statusEl.textContent = "Verbindung zum Speicher verloren (" + e.code + "). Seite neu laden."; });
+})();
+</script>

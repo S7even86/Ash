@@ -133,7 +133,8 @@ Schritte: Stufen-Modelle in `BP_Building_Plant_Corn/Beet/Pumpkin/Pepper/Cabbage`
 Kürbis-Stufen 1/2 über Skalierung.
 Prüfung: je Pflanze säen, wachsen lassen (Testzeit verkürzen), ernten; Koop: zweiter Spieler sieht dieselbe Stufe. Commit.
 
-### Aufgabe 6 – Handtest
+### Aufgabe 6 – Handtest – Seite gebaut 27.10. nachts, wartet auf S7even
+**Stand:** Seite https://claude.ai/artifact/5YtwT3BhUmBP11xbhdcnGa, Liste `docs/tests/2026-10-27-essen-umzug-handtest.md`; Kiste „Zutaten aller Stationen“ (`Ash_Debug_Werkbereich`) um Ei, fünf Samen und Dünger ergänzt.
 Schritte: Handtest-Seite (Artifact mit Urteils-Knöpfen) mit je einem Punkt pro Gegenstand, Rezept und Pflanze; Ergebnis in `docs/tests/`.
 Commit: Handtest-Liste.
 

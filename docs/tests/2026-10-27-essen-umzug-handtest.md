@@ -1,0 +1,28 @@
+# Handtest Essen-Umzug (27.10.2026)
+
+Gebaut im Chat „Essen-Packs“ nach Plan `docs/superpowers/plans/2026-10-27-essen-umzug.md`, Aufgaben 1–5. Nummern in Klammern
+sind die Nummern der Lager-Karte `L_Sichtung_13_Essen`. Interaktive Seite mit Urteils-Knöpfen: https://claude.ai/artifact/5YtwT3BhUmBP11xbhdcnGa (Quelle `docs/tests/seiten/essen-umzug-handtest.html`, Urteile in der Sammlung `bewertung`).
+
+**Vorher:** In Ash Play im Editor mit 1 Spieler auf `L_AshTests`. Die **Kiste „Zutaten aller Stationen“** im Raum **Herstellen**
+enthält jetzt auch Ei, die fünf Samensorten und Dünger. Alle Pflanzen brauchen 5 min zum Reifen, mit Dünger auf dem Beet schneller.
+
+Urteile: passt / falsch / später
+
+| Nr. | Ort | So geht's | Erwartet | Urteil |
+|---|---|---|---|---|
+| A1 | Raum Herstellen, Kiste | Rohes Fleisch, gebratenes Fleisch, Fisch 1, Fisch 2, Ei, Mais, Maisschrot und Rübe je einmal auf den Boden fallen lassen | Neue Modelle: Fleisch (729/730), Fisch (556/558), einzelnes Ei (749), Maiskolben (199), Sack mit gelbem Korn (759), Rübe (217). Nichts schwebt oder steckt im Boden. Bekannt: Mais 52 cm und Maissack 59 cm sind zu groß | |
+| A2 | Inventar | Namen der Essenssachen lesen | Deutsch: „Rohes Fleisch“, „Gebratenes Fleisch“, „Ei“, „Mais“, „Geschroteter Mais“, „Rübe“. Bekannt: Fische heißen noch „Blauer“/„Orangefarbener Fisch“, verdorbenes Fleisch noch „Spoiled Meat“ | |
+| B1 | Raum Herstellen, Lagerfeuer | Rohes Fleisch braten, das Ergebnis noch einmal ins Feuer legen | Erst gebratenes Fleisch (730), dann verbranntes Fleisch: dunkel verkohlt (748) | |
+| B2 | Lagerfeuer | Fisch 1 und Fisch 2 braten, beide fallen lassen | Fisch 1 wird zum gebratenen Fisch (701), Fisch 2 zum goldbraunen Fisch (754) | |
+| B3 | Lagerfeuer | Ei braten, „Gekochtes Ei“ fallen lassen und dann essen | Rezept „Gekochtes Ei“ in der Liste; Ergebnis ist das aufgeschlagene Ei (172, bekannt: 30 cm groß); Essen stillt den Hunger | |
+| B4 | Lagerfeuer | Rezeptliste ansehen | Nur noch zwei Fisch-Rezepte, keins für Fisch 3/4 und keins für Krabbe | |
+| C1 | Inventar | Rohes Fleisch und einen Fisch 5 min im Inventar lassen, dann fallen lassen | Beides wird zu verdorbenem Fleisch: grau-grün mit Schimmelflecken (752); Fisch verschwindet nicht mehr einfach | |
+| D1 | Raum Bauen, Werkbank | Kleines Beet herstellen (Bretter, Leinen, Lehm aus der Kiste) und im Raum Bauen setzen | Beet lässt sich setzen (Bauen braucht eine Fahne in der Nähe) | |
+| D2 | Beet | Mais, Rübe, Kürbis, Paprika und Kohl säen | Die Bau-Vorschau zeigt je die reife Pflanze: Mais (326), Rübe (521), Kürbis (460), Paprika (437), Kohl (294) | |
+| D3 | Beet | Beim Wachsen zusehen (5 min, mit Dünger schneller) | Mais: Setzling (330) → kleiner Mais (328) → reif (326). Rübe: 524 → 523 → 521. Kürbis: Ranke ohne Frucht (461) → 461 → mit Kürbis (460). Paprika: Setzling (446) → Blüte (438) → reif (437). Kohl: 297 → 296 → 294 | |
+| D4 | Beet | Reife Pflanzen ernten (E) | Mais gibt Mais, Kürbis gibt Kürbis, Paprika gibt Paprika, Rübe gibt Rübe, Kohl gibt den Kohlkopf (753) | |
+| D5 | Beet nach der Ernte | Ansehen, dann 2,5 min warten | Mais, Kürbis und Paprika bleiben als abgeerntete Pflanze stehen (327/461/439) und wachsen nach 150 s wieder; Rübe und Kohl verschwinden | |
+| D6 | Beet | Größe der reifen Pflanzen neben der Figur | Passt zum Beet und zur Figur. Bekannt: Mais B ist 3,6 m hoch – bitte sagen, ob zu groß | |
+| E1 | Zwei Fenster (Standalone, 2 Spieler) | Ein Spieler sät und erntet, der zweite sieht zu | Der zweite Spieler sieht dieselben Wachstumsstufen und das Geerntet-Modell | |
+| F1 | Angelplatz (falls vorhanden) | Ein paar Mal angeln | Nur Fisch 1 und Fisch 2 | |
+| F2 | Beliebig | Prüfung `node Tools/check_disabled.mjs` (macht Claude) | DISABLED CHECK PASSED: kein Inselkram, kein Fisch 3/4 mehr über Rezepte, Beute oder Händler | passt (27.10., Claude) |
