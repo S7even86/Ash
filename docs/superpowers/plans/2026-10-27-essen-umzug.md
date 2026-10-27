@@ -15,7 +15,7 @@ Beute und Futter laufen weiter über die ESRPG-Tabellen, nur mit den Ash-Entsche
 1. **Fragen an S7even (je eine Runde):**
    - a) ✅ **Beantwortet 27.10.: Ja, Fleisch und Getränke dürfen nach Ash, Herkunft steht in der Lizenzliste.** Frage war: **Lizenz Scavengers Loot Pack.** `docs/reference/lager-lizenzen.md` sagt „❌-Ordner nie migrieren“. CLAUDE.md erlaubt Festplatten-Assets ohne
      Kaufnachweis, wenn die Herkunft eingetragen ist. Betroffen: Fleisch 729/730/748/752 und die Getränke 735–747. Ohne Ja bleibt das Fleisch beim ESRPG-Modell.
-   - b) **Ordner.** Vorschlag nach der Regel vom 07.10. („Ordner pro Gegenstand, englischer Name“): eigene Bauten nach `Content/Ash/Items/<Gegenstand>/`,
+   - b) ✅ **Beantwortet 27.10.: gesammelt unter `Content/Ash/Items/Food/<Gegenstand>/`** (englischer Name). Frage war: **Ordner.** Vorschlag nach der Regel vom 07.10. („Ordner pro Gegenstand, englischer Name“): eigene Bauten nach `Content/Ash/Items/<Gegenstand>/`,
      fremde Modelle bleiben in `Content/Vendor/<Paket>/`. Alternative: alle Essensordner gesammelt unter `Content/Ash/Items/Food/<Gegenstand>/`.
    - c) **Verderben von Fisch.** ESRPG lässt Fisch nach 300 s ersatzlos verschwinden. Vorschlag: Fisch verdirbt zu verdorbenem Fleisch 752.
 2. Lager und Ash laufen nicht gleichzeitig mit offenen, ungespeicherten Karten. Für die Migration ist Ash zu (Ablauf `ash-lager`), andere Chats vorher fragen.
@@ -32,21 +32,21 @@ Legende Lager-Paket: **in Ash** = Paket liegt schon unter `Ash/Content/Vendor/`,
 |---|---|---|---|---|---|
 | `Usable_RawMeat` | rohes Fleisch | 729 | `SM_Meat` | Scavengers (❌, Frage a) | `Vendor/ScavengersLootPack` (nur Food) |
 | `Usable_CookedMeat` | gebratenes Fleisch | 730 | `SM_Meat_02` | Scavengers (❌, Frage a) | wie oben |
-| `Usable_BurnedMeat` | verbranntes Fleisch | 748 | `SM_Meat_Burned` + `MI_/T_Meat_Burned` | Eigenbau (aus 730) | `Ash/Items/BurnedMeat/` |
-| `Usable_SpoiledMeat` | verdorbenes Fleisch | 752 | `SM_Meat_Spoiled` + `MI_/T_Meat_Spoiled` | Eigenbau (aus 729) | `Ash/Items/SpoiledMeat/` |
+| `Usable_BurnedMeat` | verbranntes Fleisch | 748 | `SM_Meat_Burned` + `MI_/T_Meat_Burned` | Eigenbau (aus 730) | `Ash/Items/Food/BurnedMeat/` |
+| `Usable_SpoiledMeat` | verdorbenes Fleisch | 752 | `SM_Meat_Spoiled` + `MI_/T_Meat_Spoiled` | Eigenbau (aus 729) | `Ash/Items/Food/SpoiledMeat/` |
 | `Usable_Fish_1` | Fisch | 556 | `SM_Fish_01a` | Viking Village Props, migrieren (nur FishnMeat) | `Vendor/HouseForge_01` |
 | `Usable_CookedFish_1` | gebratener Fisch | 701 | `SM_Food_Fish` | Ultimate Ship Package, migrieren (nur Food) | `Vendor/Ship` |
 | `Usable_Fish_2` | Fisch (zweite Sorte) | 558 | `SM_Fish_01c` | Viking, migrieren | `Vendor/HouseForge_01` |
-| `Usable_CookedFish_2` | gebratener Fisch | 754 | `SM_Fish_01c_Fried` + `MI_FishnMeat_Fried`, `T_FishnMeat_Fried_A` | Eigenbau (aus 558) | `Ash/Items/CookedFish/` |
+| `Usable_CookedFish_2` | gebratener Fisch | 754 | `SM_Fish_01c_Fried` + `MI_FishnMeat_Fried`, `T_FishnMeat_Fried_A` | Eigenbau (aus 558) | `Ash/Items/Food/CookedFish/` |
 | `Usable_Fish_3/4`, `Usable_CookedFish_3/4` | – | – | fallen weg | – | in `Tools/disabled_items.csv` |
-| `Usable_Egg` | Ei | 749 | `SM_Egg_Single` (nutzt `MI_Egg_Shell`) | Eigenbau (aus 173) | `Ash/Items/Egg/`; Material aus `Vendor/Dungeon` (in Ash) |
+| `Usable_Egg` | Ei | 749 | `SM_Egg_Single` (nutzt `MI_Egg_Shell`) | Eigenbau (aus 173) | `Ash/Items/Food/Egg/`; Material aus `Vendor/Dungeon` (in Ash) |
 | **neu** `Ash_Egg_Cooked` | gekochtes Ei / Omelett | 172 | `SM_Egg` | Dungeon (in Ash) | – |
 | `Component_Corn` | Mais | 199 | `SM_Corn` | Ultimate Farming (in Ash) | – |
-| `Component_ShreddedCorn` | Maisschrot | 759 | `SM_FoodBag_ShreddedCorn` + `MI_FoodSeed_Corn`, `T_FoodSeed_Corn_A` (Sack aus Viking 565) | Eigenbau + Viking (FoodBag_01a migrieren) | `Ash/Items/ShreddedCorn/` |
+| `Component_ShreddedCorn` | Maisschrot | 759 | `SM_FoodBag_ShreddedCorn` + `MI_FoodSeed_Corn`, `T_FoodSeed_Corn_A` (Sack aus Viking 565) | Eigenbau + Viking (FoodBag_01a migrieren) | `Ash/Items/Food/ShreddedCorn/` |
 | `Component_Beet` | **Rübe** | 217 | `SM_Turnip` | Ultimate Farming (in Ash) | – (Zeilenname bleibt, nur Anzeige „Rübe“) |
 | `Component_Pumpkin` | Kürbis | 214 | `SM_Pumpkin` | Ultimate Farming (in Ash) | – |
 | `Usable_Pepper` | Paprika | 212 | `SM_Pepper` | Ultimate Farming (in Ash) | – |
-| `Component_Cabbage` | Kohl | 753 | `SM_Cabbage_Head` (nutzt `MI_Cabbage_Leafs`) | Eigenbau (aus 294) | `Ash/Items/Cabbage/` |
+| `Component_Cabbage` | Kohl | 753 | `SM_Cabbage_Head` (nutzt `MI_Cabbage_Leafs`) | Eigenbau (aus 294) | `Ash/Items/Food/Cabbage/` |
 | `Usable_RedDrink`, `Usable_BlueDrink`, `Usable_HerbalDrink`, `Usable_FortifiedHerbalDrink`, `Usable_DistilledEssence` | Tränke | 735–747 (je Trank eine Nummer, Auswahl in Aufgabe 3) | Scavengers Heilung | Scavengers (❌, Frage a) | `Vendor/ScavengersLootPack` (nur Health) |
 | Ash-Zusätze: Beeren, Pilze, Kräuter, Flachs, Hanf, Tonkrug, Wasserschlauch | – | – | bleiben wie gebaut (Pflanzen-Kapitel 17.10.) | – | – |
 | Inselkram: Kokosnuss (ganz, halb, verdorben), Banane (auch verdorben), Zucker, Meerwasser, Krabbe (4), Seestern | – | – | fallen weg | – | in `Tools/disabled_items.csv` |
