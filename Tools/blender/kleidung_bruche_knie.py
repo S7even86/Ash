@@ -27,7 +27,7 @@ bmesh.ops.delete(bm, geom=weg, context="FACES")
 for v in bm.verts:
     if v.is_boundary and v.co.z < schnitt + 1.5 * einheit:
         v.co.z = schnitt
-# Bund (oberste 6 cm) 2 cm höher und dann auf die Haut gelegt: jeder Bundpunkt wird auf den nächsten Hautpunkt des Rumpfs gesetzt,
+# Bund (oberste 6 cm) 4 cm höher und dann auf die Haut gelegt: jeder Bundpunkt wird auf den nächsten Hautpunkt des Rumpfs gesetzt,
 # vorn/seitlich 3 mm, hinten 12 mm davor (hinten stieß der Rücken in der Spielhaltung über den Bund; Maske Knee endet bei z 109,5).
 # Ein reines Anheben ließ den Bund vorn vom Bauch abstehen, weil der Bauch über der Hüfte nach innen geht (S7even 26.10.: „sitzt generell
 # zu weit vorne“). Hinten = +Y (der MetaHuman schaut im Modellraum nach -Y, an den Zehen gemessen). Körper-FBX = 4. Argument.
@@ -50,7 +50,7 @@ hinten = Vector((0.0, 1.0, 0.0))
 for v in bm.verts:
     if v.co.z > z_top - 6.0 * einheit:
         t = min(1.0, (v.co.z - (z_top - 6.0 * einheit)) / (4.0 * einheit))
-        v.co.z += 2.0 * einheit * t
+        v.co.z += 4.0 * einheit * t          # 4 cm (27.10.: mit 2 cm wölbte sich der Bauch in Bewegung gezackt über die Maskenkante)
         ort, nrm, idx, dist = bvh.find_nearest(v.co)
         if ort is None:
             continue
@@ -61,6 +61,26 @@ for v in bm.verts:
 # Hose an das MetaHuman-Skelett binden (S7even 27.10.: Hose steht vorn ab und sitzt hinten im Rücken – in Ruhelage passt sie, in der
 # Spielhaltung wandert sie, weil sie am Skelett des Pakets hängt und dessen Bindepose nicht die des MetaHuman ist). Alle Knochengruppen der
 # Hose gibt es im MetaHuman-Skelett; das Skelett des Pakets fliegt raus, der Import nimmt dann metahuman_base_skel.
+# Skin-Gewichte von der Haut übernehmen (nächster Hautpunkt je Hosenpunkt): mit den Paket-Gewichten rutschte der Bund in Bewegung
+# ~2 cm gegen die Haut (Bauch wölbte sich gezackt über die Maskenkante, 27.10.). So verformt sich die Hose exakt wie die Haut darunter.
+from mathutils.kdtree import KDTree
+kd = KDTree(len(kme.vertices))
+for i, v in enumerate(kme.vertices):
+    kd.insert(v.co, i)
+kd.balance()
+bm.to_mesh(hose.data); bm.free(); hose.data.update()
+gruppen = {g.name: g for g in hose.vertex_groups}
+for g in list(hose.vertex_groups):
+    hose.vertex_groups.remove(g)
+for v in hose.data.vertices:
+    co, idx, dist = kd.find(v.co)
+    for ge in kme.vertices[idx].groups:
+        name = vg[ge.group]
+        if name not in gruppen or gruppen[name].name not in hose.vertex_groups:
+            gruppen[name] = hose.vertex_groups.new(name=name)
+        gruppen[name].add([v.index], ge.weight, "REPLACE")
+print("KNIE Gewichte von der Haut übernommen:", len(hose.vertex_groups), "Gruppen")
+bm = bmesh.new(); bm.from_mesh(hose.data)
 mh_arm = next(o for o in bpy.data.objects if o.type == "ARMATURE" and o is not arm)
 for m in list(hose.modifiers):
     if m.type == "ARMATURE":

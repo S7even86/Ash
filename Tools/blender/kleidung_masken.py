@@ -37,9 +37,9 @@ BEREICHE = {
     # sonst Löcher am Saum und in den Fransen (S7even 25.10.: „Haut clipt noch immer durch“, „keine lange Hose“).
     "Shorts": lambda b, z, y=0.0: (b == "pelvis" or b.startswith("thigh")) and 66.0 <= z <= 99.0,
     # Knielange Leinenhose (Cultist-Stoffhose geschnitten, Saum z 47, Bund bis z 111): Becken, Oberschenkel und Bauch zwischen Saum und Bund
-    # Oberkante vorn 105 (Bund vorn liegt bei 110, in der Spielhaltung rutscht er gegenüber der Haut ~2 cm tiefer – mit 109,5 fehlte ein Stück
-    # Bauch, S7even 27.10.), hinten 109,5 (Rücken stößt sonst über den Bund); dazwischen weich über y (vorn -8 … hinten +8).
-    "Knee": lambda b, z, y=0.0: (b == "pelvis" or b.startswith("thigh") or b.startswith("spine")) and 49.0 <= z <= 105.0 + 4.5 * min(1.0, max(0.0, (y + 8.0) / 16.0)),
+    # Oberkante rundum 110: der Bund reicht in Ruhelage bis 112–116 (4 cm angehoben), so liegt die Maskenkante auch in Bewegung unter dem
+    # Stoff. Vorher: 109,5 → fehlendes Bauchstück (Bund rutscht in Bewegung ~2 cm tiefer), 105 vorn → Bauch wölbt sich gezackt über den Bund.
+    "Knee": lambda b, z, y=0.0: (b == "pelvis" or b.startswith("thigh") or b.startswith("spine")) and 49.0 <= z <= 110.0,
     "Waist": lambda b, z, y=0.0: 95.5 <= z <= 104.0 and not b.startswith(("hand", "wrist", "lowerarm", "upperarm", "index", "middle", "ring", "pinky", "thumb")),
 }
 FARBEN = {"Forearms": (1, 0.3, 0.3), "Calves": (0.3, 0.5, 1), "Feet": (1, 0.9, 0.2), "Thighs": (0.3, 1, 0.4), "UpperArms": (1, 0.5, 1), "Torso": (0.4, 0.9, 0.9), "Neck": (0.6, 0.6, 0.6), "Pelvis": (0.9, 0.4, 0.9), "Waist": (0.2, 0.2, 0.2), "Shorts": (0.9, 0.7, 0.2), "Knee": (0.5, 0.3, 0.9)}

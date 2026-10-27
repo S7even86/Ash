@@ -2514,11 +2514,12 @@ Entwurf `docs/superpowers/specs/2026-10-25-kleidung-design.md`, Plan `docs/super
   <Körper-FBX> <Ausgabeordner>`, dann `ue_remote.py "G:/Game/Tools/kleidung_setup.py masken_import"`. Kombinationen rechnet man mit PIL
   (Multiplikation) zusammen, siehe Plan-Stand.
 - **Unterkleidung**: Bauteil `MH_Outfit` trägt seit 27.10. `SK_AshBruche_Knie_MH`: die Cultist-Stoffhose `caster_pants_02` (MetaHuman-Maß)
-  in Blender unter dem Knie geschnitten und an das MetaHuman-Skelett gebunden (Paket-Skelett ließ sie in der Spielhaltung nach vorn wandern), Bund 2 cm höher und auf die Haut gelegt (vorn/seitlich 3 mm, hinten 12 mm; Körper-FBX nötig)
+  in Blender unter dem Knie geschnitten, an das MetaHuman-Skelett gebunden und mit den Skin-Gewichten der Haut versehen (Paket-Skelett und
+  -Gewichte ließen sie in der Spielhaltung nach vorn wandern und am Bund gegen die Haut rutschen), Bund 2 cm höher und auf die Haut gelegt (vorn/seitlich 3 mm, hinten 12 mm; Körper-FBX nötig)
   (`Tools/blender/kleidung_bruche_knie.py`, Einbau `kleidung_setup.py bruche_knie`). Material `MI_AshBruche_Leinen`: Albedo neutral weiß +
   „R: Primary“ = Leinen linear 0,50/0,37/0,21 (die Paket-Albedo ist fast schwarz, Tönung darauf gäbe nur Schlamm). Bei angelegter Hose
   schaltet `AC_AshKleidung` Platz 0 auf `M_AshUnsichtbar`; ohne Hose liegt die Maske `T_AshClothMask_Knee` (Becken, Oberschenkel, Bauch
-  z 49 bis vorn 105 / hinten 109,5 der Ruhelage, nur unter dem Stoff) auf `AshMask_Legs`. Ungenutzt daneben: `SK_AshBruche` (Epic-Umbau), `MI_AshBruche_Cultist`.
+  z 49–110 der Ruhelage, Bund reicht bis 111–115) auf `AshMask_Legs`. Ungenutzt daneben: `SK_AshBruche` (Epic-Umbau), `MI_AshBruche_Cultist`.
 - **Hautfarbe ohne gemalte Unterwäsche**: `MI_Body_Baked` → „Basecolor Baked“ = `T_AshBody_BC` (Kopie von `T_Body_BC`, Unterwäsche mit
   Hautfarbe übermalt: `kleidung_setup.py haut_export` → `python Tools/kleidung_haut_unterwaesche.py` → `kleidung_setup.py haut_import`).
   Das Epic-Original bleibt unangetastet. Die Bereichsmasken bleiben für richtige Kleidung und Rüstung.
