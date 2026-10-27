@@ -5,6 +5,7 @@
 #   - Klar, 12 Uhr: UDS-Uhrzeit ≈ 1200, UDW Regen ≈ 0, Bewölkung klein.
 #   - Regen, 21 Uhr: UDS-Uhrzeit ≈ 2100, UDW Regen und Bewölkung hoch.
 #   - Morgennebel: Tag 17 um 8 Uhr Nebel (Tageswürfel), Tag 19 nicht; Abendnebel: Tag 24 um 20:30 ja, Tag 27 nicht; Polarlicht Tag 17 ja, Tag 18 nein.
+#   - Schalter „Bildschirmtropfen“: aus → UDW-Bildschirmtropfen aus, an → an (Einstellung ist je Rechner, gilt hier für beide Fenster).
 #   - Echte Sonne: Nacht nach Sonnenauf-/-untergang der Jahreszeit, Aufwachen bei Sonnenaufgang, UDS-Monat je Jahreszeit.
 # Der Test speichert nichts; am Ende Herbst, klar, 12 Uhr.
 import unreal
@@ -171,6 +172,24 @@ def fog_check(label, lo, hi):
     return run
 
 
+BFLS = unreal.load_asset("/Game/Ash/Core/BFL_AshSettings").generated_class()
+
+
+def drops_set(on):
+    # Grafik-Einstellung „Bildschirmtropfen“ (Slot AshSettings, wie die Menüzeile) – am Ende wieder an
+    return lambda: unreal.get_default_object(BFLS).call_method("SetAshValue", (unreal.Name("set_drops"), 1.0 if on else 0.0, worlds()[0]))
+
+
+def drops_check(expected):
+    def run():
+        for i, w in enumerate(worlds()):
+            got = unreal.GameplayStatics.get_actor_of_class(w, udw_cls).get_editor_property("Enable Screen Droplets")
+            print(f"ASH-UDSCHECK Bildschirmtropfen Welt {i}: {got}")
+            if bool(got) != expected:
+                st["errs"].append(f"Bildschirmtropfen Welt {i}: {got}, erwartet {expected}")
+    return run
+
+
 STEPS = [(4, setup), (20, check("klar", 1200, 0.0, 0.5, 0.0, 2.0)), (20.2, month(10)),
          (20.5, host("SetWeather", tag("Ash.Weather.Rain"))), (20.6, host("SetTimeOfDay", 21.0)),
          (45, check("Regen", 2100, 3.0, 10.0, 5.0, 10.0)), (45.5, sun), (48, month(7)),
@@ -181,7 +200,8 @@ STEPS = [(4, setup), (20, check("klar", 1200, 0.0, 0.5, 0.0, 2.0)), (20.2, month
          (82.5, set_day(19)), (82.6, at_time(8.0)), (86.5, fog_check("Tag 19, 8 Uhr (kein Nebeltag)", 0.0, 1.0)),
          (87, set_day(24)), (87.1, at_time(20.5)), (91, fog_check("Abend Tag 24, 20:30", 4.0, 5.5)),
          (91.5, set_day(27)), (91.6, at_time(20.5)), (95.5, fog_check("Abend Tag 27, 20:30 (kein Nebelabend)", 0.0, 1.0)),
-         (96, setup), (96.5, None)]
+         (96, drops_set(False)), (98, drops_check(False)), (98.5, drops_set(True)), (100.5, drops_check(True)),
+         (101, setup), (101.5, None)]
 
 
 def verdict():

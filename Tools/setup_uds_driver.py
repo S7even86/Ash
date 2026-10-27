@@ -20,6 +20,7 @@ DEFAULTS = {
     "SeasonMonth": [4, 7, 10, 1],  # Datum je Jahreszeit (Frühling, Sommer, Herbst, Winter) für echte Sonne und Mond
     "SeasonDay": 15,               # Monatsmitte – passend zu SeasonSunrise/-Sunset im Wettermanager (Tools/setup_sun_times.py)
     "LastSeasonIndex": -1,         # erzwingt das Setzen im ersten Bild
+    "LastScreenDrops": -1,         # ebenso für die Bildschirmtropfen
     "AuroraChance": 0.125,         # Anteil der Nächte ≈ 2/π·asin(Wert) – 0,125 ≈ 8 %, etwa jede zwölfte Nacht (H8: selten)
     "AuroraStrength": 1.0,         # Stärke in UDS (Aurora Intensity)
     "AuroraMaxOvercast": 0.3,      # ab dieser Bewölkung kein Polarlicht

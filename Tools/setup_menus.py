@@ -295,8 +295,6 @@ set_lang|Sprache|Language
 set_lang_help|Die Sprache wechselt sofort; manche Texte erst nach einem Neustart.|The language switches at once; some texts only after a restart.
 set_lumen|Lumen-Beleuchtung|Lumen lighting
 set_lumen_help|Weiches Umgebungslicht. Aus spart viel Grafikleistung.|Soft ambient light. Off saves a lot of GPU time.
-set_weatherfx|Wetter-Effekte|Weather effects
-set_weatherfx_help|Niedrig halbiert die Regentropfen in der Luft.|Low halves the rain drops in the air.
 set_drops|Bildschirmtropfen|Screen drops
 set_drops_help|Regentropfen auf der Kamera.|Rain drops on the camera.
 set_render|Render-Auflösung|Render resolution
@@ -333,8 +331,7 @@ HONEST = {   # Fix-Runde 1: nichts versprechen, was noch nicht wirkt
     "set_dmgnum_help": ("Schwebende Zahlen bei Treffern. Wird gespeichert; wirkt ab Paket 14.", "Floating numbers on hits. Saved; takes effect from package 14."),
     "set_autosave_help": ("Nur der Host speichert. Wird gespeichert; die Zeitsteuerung kommt mit Paket 8.", "Only the host saves. Saved; timed saving arrives with package 8."),
     "set_lang_help": ("Deutsch oder Englisch. Wirkt im Spiel sofort; offene Fenster wechseln beim nächsten Öffnen.", "German or English. Applies in game at once; open windows switch the next time they open."),
-    "set_weatherfx_help": ("Niedrig halbiert die Regentropfen in der Luft. Wird gespeichert; wirkt ab dem Wetter-Umbau.", "Low halves the rain drops. Saved; takes effect with the weather rework."),
-    "set_drops_help": ("Regentropfen auf der Kamera. Wird gespeichert; wirkt ab dem Wetter-Umbau.", "Rain drops on the camera. Saved; takes effect with the weather rework."),
+    "set_drops_help": ("Regentropfen auf der Kamera. Wirkt sofort.", "Rain drops on the camera. Applies at once."),
     "set_fovfp_help": ("Wie weit die Ich-Sicht reicht (70 bis 110 Grad). Wirkt sofort.", "How wide the first-person view is (70 to 110 degrees). Applies at once."),
     "set_fovtp_help": ("Wie weit die Schulterkamera reicht (70 bis 110 Grad). Wird gespeichert.", "How wide the shoulder camera is (70 to 110 degrees). Saved."),
 }

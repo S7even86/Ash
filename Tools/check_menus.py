@@ -228,7 +228,7 @@ def s_settings_check():
           f"FOV {slot_value('AshFovFP')}, Text {slot_value('AshTextSize')}")
     sw.call_method("TabClick2")
     keys2 = [str(r.get_editor_property("Key")) for r in sw.get_editor_property("Rows")]
-    check(keys2 == ["set_render", "set_lumen", "set_weatherfx", "set_drops"], "Reiter Grafik: Render-Auflösung, Lumen, Wetter-Effekte, Bildschirmtropfen", keys2)
+    check(keys2 == ["set_render", "set_lumen", "set_drops"], "Reiter Grafik: Render-Auflösung, Lumen, Bildschirmtropfen (Wetter-Effekte raus, S7even 27.10.)", keys2)
     # Render-Auflösung (19.10.): zwei Schritte = Stufe 2 = 70 %, Standardwerte = 100 %
     rr = row(sw, "set_render")
     if rr:

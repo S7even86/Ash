@@ -105,6 +105,7 @@ async function writeFn(bp, name, code) {
   console.log(`${TAG} ${bp.split(".").pop()}.${name} geschrieben`);
 }
 async function writeEvents(bp, code) {
+  if (ONLYFN && !ONLYFN.includes(`${bp.split(".").pop()}.EventGraph`)) return;   // 27.10.: ONLYFN gilt auch für Ereignisgraphen
   code = desugar(code);
   // Ereignisgraph eines EIGENEN Widgets neu; gebundene Klick-Ereignisse (ComponentBoundEvent) und ihre Aufrufe bleiben stehen
   const graph = { refPath: `${bp}:EventGraph` };
@@ -397,14 +398,13 @@ const SET = {
   set_autosave: { vals: [0, 5, 10, 20], def: 10, field: "AshAutosaveMin", kind: "int" },
   set_lang: { opts: ["opt_de", "opt_en"], def: 0, field: "AshLanguage", kind: "lang" },   // 19.10.: Lokalisierungs-Ziel Game (Tools/sprache)
   set_lumen: { opts: ["opt_off", "opt_on"], def: 1 },
-  set_weatherfx: { opts: ["opt_low", "opt_high"], def: 1, field: "AshWeatherFx", kind: "int" },
   set_drops: { opts: ["opt_off", "opt_on"], def: 1, field: "AshScreenDrops", kind: "bool" },
   set_render: { opts: ["opt_r100", "opt_r85", "opt_r70", "opt_r50"], def: 0, field: "AshRenderScale", kind: "int" },   // 19.10.
 };
 const RENDER_PCT = [100, 85, 70, 50];   // Stufe -> r.ScreenPercentage (TSR rechnet hoch, Oberfläche bleibt scharf)
 // Seiten: Spiel · Anzeige · Grafik · Ton · Steuerung · Barrierefreiheit (leer = ESRPG-Seite folgt, Hinweis set_later)
 const PAGES = [["set_density", "set_compass", "set_numbers", "set_dmgnum", "set_textsize", "set_fovfp", "set_fovtp", "set_subtitles", "set_hints",
-  "set_autosave", "set_lang", "set_lumen"], [], ["set_render", "set_lumen", "set_weatherfx", "set_drops"], [], [], ["set_textsize", "set_subtitles"]];
+  "set_autosave", "set_lang", "set_lumen"], [], ["set_render", "set_lumen", "set_drops"], [], [], ["set_textsize", "set_subtitles"]];
 const TABS = ["set_tab_game", "set_tab_display", "set_tab_gfx", "set_tab_audio", "set_tab_input", "set_tab_access"];
 const LABEL = (k, v) => {   // Anzeige-Text eines Werts v (Ausdruck) für Schlüssel k
   const d = SET[k];
@@ -1400,7 +1400,7 @@ bel.add_function_override(bp, "AddLoadingScreen")
   (CallFunction|ApplyAshValues))`);
   await writeFn(BFLS, "ApplyAshValues", `(fn ApplyAshValues ()
   ; Sichtfeld je Sicht an AC_AshCameraMode der eigenen Figur (wirkt beim nächsten Kamera-Takt)
-  ; ponytail: Kompass/Zahlen/Textgröße/Hinweise/Untertitel/Autospeichern/Wetter-Effekte werden gespeichert; ihre Wirkung hängt an
+  ; ponytail: Kompass/Zahlen/Textgröße/Hinweise/Untertitel/Autospeichern werden gespeichert; ihre Wirkung hängt an
   ; WBP_AshHUD (Task 5), ESRPG-Einstellungen und dem Himmels-Treiber und wird dort nachgezogen (Bericht Task 6, offene Punkte)
   (bind s (CallFunction|LoadSettings))
   ; Render-Auflösung (19.10.): Stufe -> r.ScreenPercentage, je Rechner

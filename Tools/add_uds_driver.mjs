@@ -70,7 +70,7 @@ await ensureVars(DRV, [
   ["CloudScale", "float", tune], ["FogScale", "float", tune], ["FogBase", "float", tune], ["PrecipScale", "float", tune],
   ["SeasonMonth", "int", { container: "ARRAY", ...tune }], ["SeasonDay", "int", tune], ["LastSeasonIndex", "int"],
   ["Manager", { class: MANAGER_C }], ["AuroraChance", "float", tune], ["AuroraStrength", "float", tune], ["AuroraMaxOvercast", "float", tune],
-  ["SkyFog", "float"], ["MorningFogUDS", "float", tune], ["MorningFogRainCut", "float", tune],
+  ["SkyFog", "float"], ["LastScreenDrops", "int"], ["MorningFogUDS", "float", tune], ["MorningFogRainCut", "float", tune],
   ["EveningFogUDS", "float", tune], ["EveningFogChance", "float", tune], ["EveningFogRise", "float", tune], ["EveningFogEnd", "float", tune],
   ["EveningFogFade", "float", tune]]);
 await call("compile_blueprint", { blueprint: { refPath: DRV }, warnings_as_errors: false });
@@ -133,8 +133,12 @@ await writeFn(DRV, "ApplyPrecipitationUDS", [["Rain", "float"], ["Snow", "float"
     (:"Is Valid"
       ${W("Rain", `(* Rain ${T("PrecipScale")})`)}
       ${W("Snow", `(* Snow ${T("PrecipScale")})`)}
-      ; Bildschirmtropfen von UDW nach der Grafik-Einstellung „Bildschirmtropfen“ (D5; BFL_AshSettings, Feld AshScreenDrops)
-      ${W("Enable Screen Droplets", `(> (Class|BFLAshSettings|GetAshValue :Key "AshScreenDrops") 0.5)`)})
+      ; Bildschirmtropfen von UDW nach der Grafik-Einstellung „Bildschirmtropfen“ (D5; GetAshValue will den Zeilen-Schluessel set_drops) –
+      ; nur bei Aenderung setzen (der Setzer von UDW meldet die Aenderung und baut die Tropfen neu auf)
+      (bind drops (select (> (Class|BFLAshSettings|GetAshValue :Key "set_drops") 0.5) 1 0))
+      (if (!= drops ${V("LastScreenDrops")})
+        (Variables|Default|SetLastScreenDrops drops)
+        ${W("Enable Screen Droplets", "(== drops 1)")}))
     (:"Is Not Valid")))`);
 
 // Jahreszeit -> Datum fuer die echte Sonne und den Mond von UDS (S7even 27.10.: „Echte Sonne nach Datum und Breite“).
