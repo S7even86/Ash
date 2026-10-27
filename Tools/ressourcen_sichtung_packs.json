@@ -1271,5 +1271,10 @@
    ],
    "max": 10
   }
+ ],
+ "bauteile": [
+  {"pack": "House Forge: Primitiv", "ordner": ["/Game/Vendor/HouseForge_01/Meshes/Primitive"], "max": 60},
+  {"pack": "House Forge: Holz", "ordner": ["/Game/Vendor/HouseForge_01/Meshes/Wood"], "max": 60},
+  {"pack": "House Forge: Stein", "ordner": ["/Game/Vendor/HouseForge_01/Meshes/Stone"], "max": 60}
  ]
 }

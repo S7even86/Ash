@@ -14,7 +14,8 @@ GRUPPE = ARGS[0] if ARGS else "holz"
 MAP = {"holz": "/Game/Sichtung/L_Sichtung_7_Holz", "stein": "/Game/Sichtung/L_Sichtung_8_Stein", "pflanzen": "/Game/Sichtung/L_Sichtung_9_Pflanzen",
        "bogen": "/Game/Sichtung/L_Sichtung_10_Bogen",   # 19.10.: Bögen/Pfeile/Halter – Einträge mit fester "assets"-Liste statt Ordner+Muster
        "kleidung": "/Game/Sichtung/L_Sichtung_12_Kleidung",   # 25.10.: Rogue männlich, Cultist, ROG-Hemden/Brust (Fab-Käufe 25.10.)
-       "essen": "/Game/Sichtung/L_Sichtung_13_Essen"}[GRUPPE]   # 27.10.: Food Pack 01, Food and Feast, Dungeon-Taverne, Ultimate Farming
+       "essen": "/Game/Sichtung/L_Sichtung_13_Essen",   # 27.10.: Food Pack 01, Food and Feast, Dungeon-Taverne, Ultimate Farming
+       "bauteile": "/Game/Sichtung/L_Sichtung_14_Bauteile"}[GRUPPE]   # 27.10.: House Forge Primitiv/Holz/Stein (Kapitel Bauen)
 PACKS = json.load(open("G:/Game/Tools/ressourcen_sichtung_packs.json", encoding="utf-8"))[GRUPPE]
 # nie als eigenes Modell zeigen: LOD-/Kollisions-/Billboard-Hilfsnetze, Einzelteile von Blättern
 WEG = re.compile(r"(?i)(_LOD[1-9]|UCX_|_Collision|Billboard|Impostor|_Proxy|_Leaf_?Card|_Leaves?$|_Cards?$)")
