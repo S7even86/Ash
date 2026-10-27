@@ -13,7 +13,7 @@ Beute und Futter laufen weiter über die ESRPG-Tabellen, nur mit den Ash-Entsche
 ## Voraussetzungen
 
 1. **Fragen an S7even (je eine Runde):**
-   - a) **Lizenz Scavengers Loot Pack.** `docs/reference/lager-lizenzen.md` sagt „❌-Ordner nie migrieren“. CLAUDE.md erlaubt Festplatten-Assets ohne
+   - a) ✅ **Beantwortet 27.10.: Ja, Fleisch und Getränke dürfen nach Ash, Herkunft steht in der Lizenzliste.** Frage war: **Lizenz Scavengers Loot Pack.** `docs/reference/lager-lizenzen.md` sagt „❌-Ordner nie migrieren“. CLAUDE.md erlaubt Festplatten-Assets ohne
      Kaufnachweis, wenn die Herkunft eingetragen ist. Betroffen: Fleisch 729/730/748/752 und die Getränke 735–747. Ohne Ja bleibt das Fleisch beim ESRPG-Modell.
    - b) **Ordner.** Vorschlag nach der Regel vom 07.10. („Ordner pro Gegenstand, englischer Name“): eigene Bauten nach `Content/Ash/Items/<Gegenstand>/`,
      fremde Modelle bleiben in `Content/Vendor/<Paket>/`. Alternative: alle Essensordner gesammelt unter `Content/Ash/Items/Food/<Gegenstand>/`.
