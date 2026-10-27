@@ -1,0 +1,138 @@
+# Plan: Essen und Feld aus dem Lager nach Ash (27.10.2026)
+
+Auftrag S7even 27.10.: „Schreib den Plan für den Umzug: wo welche Dateien hinkommen, wie es eingebaut wird und welche Quellen und Stationen es nutzt.“
+Grundlage: Auswahl auf der Lager-Karte `/Game/Sichtung/L_Sichtung_13_Essen` (Nummern = Karten-Nummern, Werte in `AshLager/Saved/ressourcen_essen.json`),
+Entscheidungen in `docs/STAND.md` (Handtests, Eintrag „Essen und Landwirtschaft Lager-Sichtung“). Umfang laut S7even: **nur was ESRPG schon hat
+und was Ash schon dazugebaut hat**, keine neuen Pflanzen, kein Inselkram.
+
+## Ziel
+
+Jedes Essen, jede Feldpflanze und jede Koch-Station zeigt in Ash das ausgesuchte Modell statt des ESRPG-Low-Poly-Modells. Rezepte, Verderben,
+Beute und Futter laufen weiter über die ESRPG-Tabellen, nur mit den Ash-Entscheidungen (zwei Fischsorten, Ei roh/gekocht, Rübe statt Rote Bete).
+
+## Voraussetzungen
+
+1. **Fragen an S7even (je eine Runde):**
+   - a) **Lizenz Scavengers Loot Pack.** `docs/reference/lager-lizenzen.md` sagt „❌-Ordner nie migrieren“. CLAUDE.md erlaubt Festplatten-Assets ohne
+     Kaufnachweis, wenn die Herkunft eingetragen ist. Betroffen: Fleisch 729/730/748/752 und die Getränke 735–747. Ohne Ja bleibt das Fleisch beim ESRPG-Modell.
+   - b) **Ordner.** Vorschlag nach der Regel vom 07.10. („Ordner pro Gegenstand, englischer Name“): eigene Bauten nach `Content/Ash/Items/<Gegenstand>/`,
+     fremde Modelle bleiben in `Content/Vendor/<Paket>/`. Alternative: alle Essensordner gesammelt unter `Content/Ash/Items/Food/<Gegenstand>/`.
+   - c) **Verderben von Fisch.** ESRPG lässt Fisch nach 300 s ersatzlos verschwinden. Vorschlag: Fisch verdirbt zu verdorbenem Fleisch 752.
+2. Lager und Ash laufen nicht gleichzeitig mit offenen, ungespeicherten Karten. Für die Migration ist Ash zu (Ablauf `ash-lager`), andere Chats vorher fragen.
+3. Kein Play während der Tabellen-Skripte; Tabellen-Quelle ist `Tools/ash_tables/`.
+
+## Was wohin kommt
+
+Legende Lager-Paket: **in Ash** = Paket liegt schon unter `Ash/Content/Vendor/`, nur prüfen; **migrieren** = per `Tools/lager_migrate.py` holen;
+**Eigenbau** = in diesem Chat in Blender gebaut, liegt im Lager unter `/Game/Eigenbau/Essen`, Quellen in `G:/AshLager/Quellen/`, Skripte in `Tools/`.
+
+### Essen (ESRPG-Tabelle `DT_Items`, Spalte StaticMeshes „Drop“)
+
+| ESRPG-Zeile | Anzeige | Nr. | Modell | Lager-Paket | Ziel in Ash |
+|---|---|---|---|---|---|
+| `Usable_RawMeat` | rohes Fleisch | 729 | `SM_Meat` | Scavengers (❌, Frage a) | `Vendor/ScavengersLootPack` (nur Food) |
+| `Usable_CookedMeat` | gebratenes Fleisch | 730 | `SM_Meat_02` | Scavengers (❌, Frage a) | wie oben |
+| `Usable_BurnedMeat` | verbranntes Fleisch | 748 | `SM_Meat_Burned` + `MI_/T_Meat_Burned` | Eigenbau (aus 730) | `Ash/Items/BurnedMeat/` |
+| `Usable_SpoiledMeat` | verdorbenes Fleisch | 752 | `SM_Meat_Spoiled` + `MI_/T_Meat_Spoiled` | Eigenbau (aus 729) | `Ash/Items/SpoiledMeat/` |
+| `Usable_Fish_1` | Fisch | 556 | `SM_Fish_01a` | Viking Village Props, migrieren (nur FishnMeat) | `Vendor/HouseForge_01` |
+| `Usable_CookedFish_1` | gebratener Fisch | 701 | `SM_Food_Fish` | Ultimate Ship Package, migrieren (nur Food) | `Vendor/Ship` |
+| `Usable_Fish_2` | Fisch (zweite Sorte) | 558 | `SM_Fish_01c` | Viking, migrieren | `Vendor/HouseForge_01` |
+| `Usable_CookedFish_2` | gebratener Fisch | 754 | `SM_Fish_01c_Fried` + `MI_FishnMeat_Fried`, `T_FishnMeat_Fried_A` | Eigenbau (aus 558) | `Ash/Items/CookedFish/` |
+| `Usable_Fish_3/4`, `Usable_CookedFish_3/4` | – | – | fallen weg | – | in `Tools/disabled_items.csv` |
+| `Usable_Egg` | Ei | 749 | `SM_Egg_Single` (nutzt `MI_Egg_Shell`) | Eigenbau (aus 173) | `Ash/Items/Egg/`; Material aus `Vendor/Dungeon` (in Ash) |
+| **neu** `Ash_Egg_Cooked` | gekochtes Ei / Omelett | 172 | `SM_Egg` | Dungeon (in Ash) | – |
+| `Component_Corn` | Mais | 199 | `SM_Corn` | Ultimate Farming (in Ash) | – |
+| `Component_ShreddedCorn` | Maisschrot | 759 | `SM_FoodBag_ShreddedCorn` + `MI_FoodSeed_Corn`, `T_FoodSeed_Corn_A` (Sack aus Viking 565) | Eigenbau + Viking (FoodBag_01a migrieren) | `Ash/Items/ShreddedCorn/` |
+| `Component_Beet` | **Rübe** | 217 | `SM_Turnip` | Ultimate Farming (in Ash) | – (Zeilenname bleibt, nur Anzeige „Rübe“) |
+| `Component_Pumpkin` | Kürbis | 214 | `SM_Pumpkin` | Ultimate Farming (in Ash) | – |
+| `Usable_Pepper` | Paprika | 212 | `SM_Pepper` | Ultimate Farming (in Ash) | – |
+| `Component_Cabbage` | Kohl | 753 | `SM_Cabbage_Head` (nutzt `MI_Cabbage_Leafs`) | Eigenbau (aus 294) | `Ash/Items/Cabbage/` |
+| `Usable_RedDrink`, `Usable_BlueDrink`, `Usable_HerbalDrink`, `Usable_FortifiedHerbalDrink`, `Usable_DistilledEssence` | Tränke | 735–747 (je Trank eine Nummer, Auswahl in Aufgabe 3) | Scavengers Heilung | Scavengers (❌, Frage a) | `Vendor/ScavengersLootPack` (nur Health) |
+| Ash-Zusätze: Beeren, Pilze, Kräuter, Flachs, Hanf, Tonkrug, Wasserschlauch | – | – | bleiben wie gebaut (Pflanzen-Kapitel 17.10.) | – | – |
+| Inselkram: Kokosnuss (ganz, halb, verdorben), Banane (auch verdorben), Zucker, Meerwasser, Krabbe (4), Seestern | – | – | fallen weg | – | in `Tools/disabled_items.csv` |
+
+**Hinweis Kohl:** Ultimate Farming hat auch einen fertigen Kohl-Gegenstand `SM_Cabbage` (52 cm, müsste auf 20 cm). Er fehlte auf der Karte, weil der
+Filter der Reihe „Ernte und Lasten“ alle Namen auf a–f ohne Groß-/Kleinschreibung aussortiert hat (`ohne`-Muster in
+`Tools/ressourcen_sichtung_packs.json`). Betroffen sind auch `SM_Garlic`, `SM_Lettuce`, `SM_Grape`, `SM_Rice`, `SM_Tea`, `SM_Sugarcane`. Abgenommen ist 753.
+Die anderen werden erst gebraucht, wenn neue Pflanzen dazukommen.
+
+### Feldpflanzen (ESRPG `BP_Building_Plant_*`: drei Wachstumsstufen + bei Paprika „gepflückt“)
+
+| ESRPG-Pflanze | Stufe 1 (Setzling) | Stufe 2 | Stufe 3 (reif, erntbar) | nach der Ernte | Quelle |
+|---|---|---|---|---|---|
+| Mais `BP_Building_Plant_Corn` | 330 `SM_Corn_Starter` | 328 `SM_Corn_C` (kleiner) | **326 `SM_Corn_B`** | 327 `SM_Corn_B_Harvested` | Ultimate Farming (in Ash) |
+| Rübe `BP_Building_Plant_Beet` | 524 `SM_Turnip_Starter` | 523 `SM_Turnip_C` | **521 `SM_Turnip_A`** | – verschwindet | Ultimate Farming |
+| Kürbis `BP_Building_Plant_Pumpkin` | 460 verkleinert (kein Setzling im Paket) | 460 halb groß | **460 `SM_Pumpkin_A`** | 461 `SM_Pumpkin_A_Harvested` | Ultimate Farming |
+| Paprika `BP_Building_Plant_Pepper` | 446 `SM_Pepper_Starter` | 438 `SM_Pepper_A_Flower` (Blüte) | **437 `SM_Pepper_A`** | 439 `SM_Pepper_A_Harvested` (= ESRPG „Collected“, wächst nach) | Ultimate Farming |
+| Kohl `BP_Building_Plant_Cabbage` | 297 `SM_Cabbage_Starter` | 296 `SM_Cabbage_C` | **294 `SM_Cabbage_A`** | – verschwindet | Ultimate Farming |
+
+Fett = von S7even entschieden; die Stufen 1 und 2 sind Vorschläge für den Handtest. „Nach der Ernte“ gibt es in ESRPG nur bei Paprika. Für Mais und
+Kürbis braucht es dafür einen Umbau im Pflanzen-BP (Stufe „geerntet“ statt Abbau); Frage an S7even beim Handtest, sonst verschwinden sie wie bisher.
+
+### Stationen und Geräte
+
+| ESRPG | Zweck beim Essen | Modell in Ash | Stand |
+|---|---|---|---|
+| Lagerfeuer (`BP_AshCampfire`) | Braten, Verbrennen, Tonkrug, Leder | schon Ash-BP | bleibt; Kochstelle 143 / Topf-Gestell 156–157 (Food and Feast) als spätere Ausbaustufe |
+| Mörser (`Mortar`) | Kräutertrank, Nesseltrank, Moos-Verband, Maisschrot | ESRPG | Modell später |
+| Mühlstein (`MillStone`) | Maisschrot | ESRPG | Vorbild Windmills 681–690 (Paket in Ash), Auswahl offen |
+| Alchemie-Kessel (`AlchemicalCauldron`) | Rot-/Blau-Trank, Essenz, Kräutertränke | ESRPG | Kessel 646–653 (Medieval Village, migrieren), Auswahl offen |
+| Pressfass (`PressBarrel`) | Kräuter-Grundstoff | ESRPG | Fässer 150–155 (Food and Feast), Auswahl offen |
+| Kühlschrank (`Fridge`, Vorrat) | hält Essen frisch | ESRPG | Vorratskiste 634/635 (Viking), Auswahl offen |
+| Brunnen / Wasserspeicher | Wasserkrug füllen | ESRPG | Krüge 142–157 (Food and Feast), Auswahl offen |
+| Beet (`CropPlot` S/M/L), Futterstellen, Hühner- und Schweinestall | Anbau, Eier, Fleisch | ESRPG | eigenes Kapitel Landwirtschaft, nicht in diesem Umzug |
+
+Die Stationen sind nur aufgelistet. Ihr Modelltausch folgt dem Muster „Gegenstands-BPs“ (`Tools/setup_item_bps.py --stations`) und kommt erst nach dem Essen.
+
+## Quellen und Rezepte (was woraus entsteht)
+
+| Gegenstand | Quelle im Spiel (ESRPG-Tabelle) | Rezept / Station | Verdirbt zu |
+|---|---|---|---|
+| rohes Fleisch | Wolf-Kadaver, Hühner, Schweine (`Ash_Wolf_Carcass`, `Chickens_Loot_*`, `Pigs_Loot_*`) | – | verdorbenes Fleisch (300 s) |
+| gebratenes Fleisch | Lagerfeuer aus rohem Fleisch (`Campfire_CookedMeat`); Beute bei Banditen | Lagerfeuer | verdorbenes Fleisch (300 s) |
+| verbranntes Fleisch | Lagerfeuer aus gebratenem Fleisch (`Campfire_BurnedMeat`) | Lagerfeuer | – |
+| verdorbenes Fleisch | Verderben; Brennstoff im Kessel (`AlchemicalCauldron_Fuel_2`) | – | – |
+| Fisch 1 / 2 | Angeln (`Fishing_Common`, `Fishing_Place`) – **Fisch 3/4 aus beiden Listen streichen** | – | Frage c |
+| gebratener Fisch 1 / 2 | `Usable_CookedFish_1/2` | Lagerfeuer | – |
+| Ei | Hühnerstall (`Chickens_SpawnEgg`) | – | – |
+| gekochtes Ei (neu) | **neues Rezept** `Campfire_CookedEgg`: 1 Ei → 1 gekochtes Ei | Lagerfeuer | – |
+| Mais | Feld; wilder Mais (`Collectable_Corn`) | – | – |
+| Maisschrot | 1 Mais → Maisschrot (`Component_ShreddedCorn`) | Mörser oder Mühlstein | – ; Hühnerfutter |
+| Rübe, Kürbis, Paprika, Kohl | Feld (`Farming_*`); Samen aus Blumen-Sammelobjekten und Menschen-Beute | – | – ; Rübe = Schweinefutter |
+| Tränke | Kessel und Mörser wie bisher | Kessel, Mörser, Pressfass | – |
+
+## Aufgaben
+
+### Aufgabe 1 – Lager vorbereiten (ohne Ash)
+Schritte: Eigenbau-Assets im Lager auf die Zielpfade aus Frage b verschieben (Editor-Move, damit die Migration die Pfade mitnimmt); `Tools/lager_deps.py`
+für `HouseForge_01` (FishnMeat, FoodBag_01a), `Ship` (Food), bei Ja zu Frage a auch `ScavengersLootPack` (Food, Health), dazu die Eigenbau-Ordner.
+Prüfung: Abhängigkeitslisten zeigen nur Pakete, die in Ash schon liegen oder mitwandern. Commit: nur Unterlagen.
+
+### Aufgabe 2 – Migration nach Ash (Ash geschlossen)
+Schritte: `Tools/lager_migrate.py` je Teilordner; danach mit offenem Ash `Tools/check_vendor_migration.py`; Zeilen in `docs/reference/vendor-migrationen.md`
+und Herkunft in `docs/reference/lager-lizenzen.md`.
+Prüfung: PASSED je Paket; die Modelle öffnen sich in Ash mit Material. Commit: die migrierten Assets + Unterlagen.
+
+### Aufgabe 3 – Tabellen: Modelle, Namen, Verderben
+Schritte: Drop-Modelle der Essenszeilen in `Tools/ash_tables/ash_meshes.csv` (Spalte `drop`) und mit `Tools/apply_meshes.py` einspielen; neue Zeile
+`Ash_Egg_Cooked`; Anzeige „Rübe“ für `Component_Beet`; Verderben nach Frage c; Fisch 3/4 und Inselkram in `Tools/disabled_items.csv`; Trank-Nummern aus 735–747 festlegen.
+Prüfung: Tabellen-Diff gegenlesen; im Spiel jedes Essen fallen lassen und ansehen (beide Spieler). Commit: Tabellen + Skripte.
+
+### Aufgabe 4 – Rezepte und Beute
+Schritte: `Campfire_CookedEgg` in `DT_Blueprints` und der Campfire-Liste in `DT_CraftingLists`; `Usable_CookedFish_3/4` aus der Campfire-Liste,
+`Usable_Fish_3/4` aus `Fishing_Common` und `Fishing_Place` streichen.
+Prüfung: Am Lagerfeuer Fleisch, Fisch 1/2 und Ei braten; angeln gibt nur Fisch 1/2. Commit.
+
+### Aufgabe 5 – Feldpflanzen
+Schritte: Stufen-Modelle in `BP_Building_Plant_Corn/Beet/Pumpkin/Pepper/Cabbage` laut Tabelle oben (Skript, keine Handarbeit; vorher Stand der BPs per `git show` sichern);
+Kürbis-Stufen 1/2 über Skalierung.
+Prüfung: je Pflanze säen, wachsen lassen (Testzeit verkürzen), ernten; Koop: zweiter Spieler sieht dieselbe Stufe. Commit.
+
+### Aufgabe 6 – Handtest
+Schritte: Handtest-Seite (Artifact mit Urteils-Knöpfen) mit je einem Punkt pro Gegenstand, Rezept und Pflanze; Ergebnis in `docs/tests/`.
+Commit: Handtest-Liste.
+
+## Abschluss
+
+STAND.md: Eintrag „Essen-Umzug“ unter Handtests; ROADMAP-Kapitel nachziehen; Landkarte `docs/README.md`. Stationen-Modelle (Mörser, Mühlstein, Kessel,
+Pressfass, Vorrat) und das Kapitel Landwirtschaft (Beete, Ställe, Futter) als eigene nächste Schritte eintragen.
