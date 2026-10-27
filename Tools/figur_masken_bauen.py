@@ -335,7 +335,10 @@ for quelle, name in (("freckles_1", "T_AshFreckles_Leicht"), ("freckles_3", "T_A
     im = Image.open(f"{E}/{quelle}.png").convert("RGBA")
     # Epics Bild: weißer Grund, Punkte dunkel im G-Kanal -> invertieren (26.10.: R 248, G 168, B/A 255)
     g = im.split()[1]
-    ergebnis[name] = g.point(lambda v: 255 - v).resize((N, N), Image.LANCZOS)
+    # 27.10. (S7even, Schmutz/Sommersprossen Stark: helle Flächen mit Kante am Hals): Epics Bild füllt alles außerhalb des Gesichts mit
+    # groben grauen Randflächen (Kantenauffüllung); nur im Gesicht behalten und zum Hals hin auslaufen lassen
+    nur_gesicht = ImageChops.multiply(ImageChops.invert(weich(gesicht, 12)), ImageChops.invert(weich(halsband.point(lambda v: 255 if v else 0), 24)))
+    ergebnis[name] = ImageChops.multiply(g.point(lambda v: 255 - v).resize((N, N), Image.LANCZOS), nur_gesicht)
 # Altersflecken (27.10., S7even „beim alter ändert sich nur die haarfarbe“): unregelmäßige weiche Flecken, im Gesicht an Stirn, Schläfen,
 # Wangenknochen und Hals, am Körper locker verstreut. Eigener Zufall, damit Narben/Tätowierungen gleich bleiben.
 zz = random.Random(11)
