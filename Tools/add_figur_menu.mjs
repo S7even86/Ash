@@ -187,12 +187,12 @@ if (step("widgets")) {
     ...ZEILEN.map((z, i) => [
       ["HorizontalBox", `FRow${i}`, "FigurCol", NOHIT, PAD(0, 1, 0, 1)],
       ["Button", `FPrev${i}`, `FRow${i}`, null, MID_V, true],
-      ["TextBlock", `FPrevText${i}`, `FPrev${i}`, { text: "‹", ...DECO }, PAD(10, 2, 10, 2), true],
+      ["TextBlock", `FPrevText${i}`, `FPrev${i}`, { text: "‹", ...DECO }, PAD(10, 0, 10, 0), true],
       ["TextBlock", `FLabel${i}`, `FRow${i}`, { text: LABEL[i], ...DECO }, PAD(10, 0, 10, 0, MID_V), true],
       ["SizeBox", `FLabelBox${i}`, `FRow${i}`, { ...SIZE(150, null), ...DECO }, MID_V],
       ["TextBlock", `FVal${i}`, `FRow${i}`, { text: "", ...DECO }, PAD(10, 0, 10, 0, { ...MID_V, ...GROW }), true],
       ["Button", `FNext${i}`, `FRow${i}`, null, MID_V, true],
-      ["TextBlock", `FNextText${i}`, `FNext${i}`, { text: "›", ...DECO }, PAD(10, 2, 10, 2), true]]).flat(),
+      ["TextBlock", `FNextText${i}`, `FNext${i}`, { text: "›", ...DECO }, PAD(10, 0, 10, 0), true]]).flat(),
     // Name (26.10.): Feld unter den Zeilen; leer = Steam-Name (Hinweistext). Schrift/Hintergrund setzt setup_figur.py namensfeld.
     ["HorizontalBox", "FRowN", "FigurCol", NOHIT, PAD(0, 6, 0, 2)],
     ["SizeBox", "FLabelBoxN", "FRowN", { ...SIZE(150, null), ...DECO }, MID_V],
