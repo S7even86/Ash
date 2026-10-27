@@ -9,6 +9,10 @@ Teile:
   koop_beitritt – 2 Spieler (ListenServer nur für den Lauf): Host legt Lederwams an -> die Host-Figur in der Gast-Welt trägt SK_Leather_Chest;
              Gast legt Lederhose an -> die Gast-Figur in der Host-Welt trägt SK_Leather_Pants (AC_AshKleidung liest die replizierte Ausrüstung).
   respawn  – Host angezogen (Lederwams), Tod (ChangeHealth), Wiederbeleben (RespawnPlayerCharacter_Server) -> neue Figur trägt das Wams wieder.
+  laden    – (L_AshMainMenu geladen) Hauptmenü „Neues Spiel“ -> „Ins Tal“ (schreibt den Spielstand „New Game“ – vorher Ash/Saved/SaveGames sichern!),
+             im Tal Ledersatz anlegen, SaveCurrentGame_Server, Karte in derselben Sitzung neu öffnen (`open L_AshValley`) -> neue Figur trägt
+             den Ledersatz aus dem Spielstand. Play direkt in der Karte speichert und lädt nie (esrpg-intern.md §1), darum über das Menü.
+             „Weiter“ aus einer neuen Play-Sitzung löste im Editor keinen Weltwechsel aus (27.10.). Weltwechsel dauert, bis 4 min.
 Aufruf: ue_remote.py "G:/Game/Tools/check_kleidung.py <Teil>" --project Ash --timeout 180   (Editor offen, kein Play; startet Play selbst)
 Letzte Zeile: ASH-KLEIDUNGCHECK PASSED <Teil> | FAILED <Teil> (n Fehler)"""
 import csv
@@ -191,7 +195,7 @@ elif PART == "ich_sicht":
                 err(f"{n} in der Ich-Sicht ausgeblendet")
     STEPS = [(6.0, anlegen("Ash_Cloth_Leather_Body")), (6.2, anlegen("Ash_Cloth_Leather_Legs")), (6.4, anlegen("Ash_Cloth_Leather_Feet")),
              (8.0, fp(True)), (9.0, sichtbar), (9.5, fp(False)), (10.0, None)]
-elif PART in ("koop_beitritt", "respawn"):
+elif PART in ("koop_beitritt", "respawn", "laden"):
     import json
     LEDER_B, LEDER_L = zeile("Ash_Cloth_Leather_Body"), zeile("Ash_Cloth_Leather_Legs")
 
@@ -265,8 +269,77 @@ elif PART in ("koop_beitritt", "respawn"):
         if mk != (name_of(LEDER_B["mask"]) or WEISS):
             err(f"nach Wiederbeleben: AshMask_Body = {mk}, erwartet {name_of(LEDER_B['mask']) or WEISS}")
 
+    LEDER = ["Ash_Cloth_Leather_Body", "Ash_Cloth_Leather_Legs", "Ash_Cloth_Leather_Feet"]
+    MAIN_CLS = unreal.load_asset("/Game/Ash/UI/Menus/WBP_AshMainMenu").generated_class()
+
+    def menue(punkt):
+        def fn():
+            ws = [w for w in unreal.WidgetLibrary.get_all_widgets_of_class(world(), MAIN_CLS, False) if w.is_in_viewport()]
+            if not ws:
+                err("Hauptmenü nicht im Viewport"); return
+            st["main"] = ws[0]
+            ws[0].call_method("MenuChosen", (unreal.Name(punkt),))
+            print(f"{TAG} Menü: {punkt}")
+        return fn
+
+    def ins_tal():
+        st["main"].get_editor_property("Pick").call_method("ClickGo")
+        print(f"{TAG} „Ins Tal“ geklickt")
+
+    def welt_steht():
+        # wird alle 5 s versucht (Rückgabe False = noch einmal), bis die Spielwelt mit Figur und Kleidungs-Bauteilen steht
+        try:
+            w = world()
+            if "MainMenu" in w.get_name():
+                return False
+            p = pawn()
+            if not p or not teil("AshCloth_Body"):
+                return False
+            print(f"{TAG} Welt {w.get_name()} steht, Figur {p.get_name()}")
+            return True
+        except Exception as e:
+            print(f"{TAG} warte: {str(e)[:80]}")
+            return False
+
+    def leder_anlegen():
+        for it in LEDER:
+            anlegen(it)()
+
+    def speichern():
+        pc, man = pcm()
+        man.call_method("SaveCurrentGame_Server")
+        print(f"{TAG} SaveCurrentGame_Server aufgerufen")
+
+    def neu_oeffnen():
+        st["alt"] = pawn(); st["karte"] = world().get_name()
+        unreal.SystemLibrary.execute_console_command(world(), f"open {st['karte']}")
+        print(f"{TAG} Karte neu öffnen: {st['karte']}")
+
+    def neue_welt_steht():
+        try:
+            p = pawn()
+            if p is None or p == st.get("alt") or not teil("AshCloth_Body"):
+                return False
+            print(f"{TAG} neue Figur {p.get_name()} in {world().get_name()}")
+            return True
+        except Exception as e:
+            print(f"{TAG} warte: {str(e)[:80]}")
+            return False
+
+    def nach_laden():
+        _, eq = behaelter()
+        print(f"{TAG} Ausrüstung nach dem Laden: {[r for r in slots(eq, 8) if r]}")
+        for b, z in (("AshCloth_Body", LEDER_B), ("AshCloth_Legs", LEDER_L), ("AshCloth_Feet", zeile("Ash_Cloth_Leather_Feet"))):
+            pruefe(pawn(), b, name_of(z["mesh"]), "nach dem Laden")
+        mk = maske("AshMask_Body")
+        if mk != (name_of(LEDER_B["mask"]) or WEISS):
+            err(f"nach dem Laden: AshMask_Body = {mk}, erwartet {name_of(LEDER_B['mask']) or WEISS}")
+
     if PART == "koop_beitritt":
         STEPS = [(8.0, anlegen("Ash_Cloth_Leather_Body")), (8.5, gast_anlegen("Ash_Cloth_Leather_Legs")), (11.5, koop_pruefen), (12.0, None)]
+    elif PART == "laden":
+        STEPS = [(6.0, menue("New")), (9.0, ins_tal), (30.0, welt_steht), (33.0, leder_anlegen), (36.0, speichern), (40.0, neu_oeffnen),
+                 (55.0, neue_welt_steht), (62.0, nach_laden), (63.0, None)]
     else:
         STEPS = [(6.0, anlegen("Ash_Cloth_Leather_Body")), (7.5, erwartet("AshCloth_Body", name_of(LEDER_B["mesh"]), "AshMask_Body", name_of(LEDER_B["mask"]) or WEISS, "vor dem Tod")),
                  (8.0, tod), (10.0, wiederbeleben), (15.5, nach_respawn), (16.0, None)]   # 5,5 s nach dem Wiederbeleben: mit 3 s war die Kleidung einmal noch nicht gesetzt (27.10.)
@@ -303,7 +376,14 @@ def tick(dt):
         return
     st["i"] += 1
     try:
-        fn() if fn else les.editor_request_end_play()
+        r = fn() if fn else les.editor_request_end_play()
+        if r is False:   # Warteschritt: in 5 s noch einmal, höchstens bis 240 s
+            if st["t"] > 240.0:
+                err("Zeitgrenze beim Warten auf die Spielwelt"); les.editor_request_end_play()
+            else:
+                st["i"] -= 1; STEPS[st["i"]] = (st["t"] + 5.0, fn)
+                for k in range(st["i"] + 1, len(STEPS)):   # Folgeschritte relativ nachziehen
+                    STEPS[k] = (STEPS[k][0] + 5.0, STEPS[k][1])
     except Exception as e:
         err(f"Ausnahme: {e}")
 

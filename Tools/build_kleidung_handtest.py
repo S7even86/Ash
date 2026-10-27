@@ -42,6 +42,34 @@ karten = "".join(f'''
 
 bilder = "".join(f'<figure><img src="{uri(f"G:/Game/Ash/Saved/KleidungSichtung/{k}.png")}" alt="{t}" width="900" height="506"><figcaption>{t}</figcaption></figure>' for k, t in BILDER)
 
+# Bildserie (Aufgabe 6, 27.10.): Ash/Saved/KleidungSichtung/serie/*.png aus play_serie – Figur mittig ausgeschnitten, 10 m / 30 m ganz
+import glob, os
+SERIE_ORDNER = "G:/Game/Ash/Saved/KleidungSichtung/serie"
+
+
+def uri_serie(p, fern):
+    # nah: Figur mittig ausschneiden; fern (Sichtfeld 147° / 168° = Bildgröße wie aus 10 m / 30 m): Bildmitte stark vergrößert
+    im = Image.open(p).convert("RGB")
+    w, h = im.size
+    if not fern:
+        im = im.crop((int(w * 0.36), int(h * 0.40), int(w * 0.60), int(h * 1.0)))
+    else:
+        f = 0.16 if p.endswith("_10m.png") else 0.07
+        im = im.crop((int(w * (0.5 - f)), int(h * (0.5 - f * 1.6)), int(w * (0.5 + f)), int(h * (0.5 + f * 1.9))))
+    im = im.resize((520, int(im.height * 520 / im.width)))
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=78, optimize=True)
+    return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+
+
+def serie_titel(name):
+    t = name.split("_", 1)[1].replace("_", " ") if "_" in name else name
+    return t.replace("10m", "aus 10 m").replace("30m", "aus 30 m").replace("Satz ", "Satz: ")
+
+
+serie = "".join(f'<figure><img src="{uri_serie(f, f.endswith(("_10m.png", "_30m.png")))}" alt="{serie_titel(os.path.basename(f)[:-4])}" loading="lazy">'
+                f'<figcaption>{serie_titel(os.path.basename(f)[:-4])}</figcaption></figure>' for f in sorted(glob.glob(f"{SERIE_ORDNER}/*.png")))
+
 html = f'''<title>Kleidung Handtest</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -59,6 +87,11 @@ h2 {{ font-family: var(--display); font-size: 22px; margin: 0; font-weight: 600;
 .bilder {{ display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }}
 .bilder figure {{ margin: 0; display: grid; gap: 4px; }}
 .bilder img {{ width: 100%; height: auto; border-radius: 4px; }}
+.serie-titel {{ font-family: var(--display); font-size: 24px; font-weight: 600; margin: 12px 0 0; }}
+.serie {{ display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }}
+.serie figure {{ margin: 0; display: grid; gap: 3px; }}
+.serie img {{ width: 100%; height: auto; border-radius: 4px; background: #333; }}
+.serie figcaption {{ font-size: 12px; color: var(--mute); }}
 figcaption {{ font-size: 13px; color: var(--mute); }}
 .punkt {{ background: var(--karte); border: 1px solid var(--rand); border-radius: 6px; padding: 14px 16px; display: grid; gap: 8px; min-width: 0; }}
 .punkt header {{ display: flex; align-items: center; gap: 12px; }}
@@ -81,6 +114,8 @@ figcaption {{ font-size: 13px; color: var(--mute); }}
     <p>Je Punkt ein Urteil, Notiz nur wenn etwas auffällt. Die Tunika-Wahl bleibt auf der Seite „Kleidung Passform“.</p>
   </div>
   <div class="bilder">{bilder}</div>
+  <h2 class="serie-titel">Bildserie 27.10.: acht Stücke, drei Sätze, 10 m und 30 m</h2>
+  <div class="serie">{serie}</div>
   {karten}
 </main>
 <script>
