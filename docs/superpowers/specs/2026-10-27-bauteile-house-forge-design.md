@@ -106,3 +106,13 @@ Danach ein Handtest als Seite mit Urteils-Knöpfen: je Stufe ein Haus bauen, Dac
 - Stehen auf `L_AshTests` schon gesetzte ESRPG-Bauteile, die nach dem Tausch anders aussehen oder wegfallen (Giebelwand, halbes Strohdach)? (Probe)
 - Namen der V2-Teile (Handtest)
 - Lizenz House Forge: Kaufnachweis nicht geprüft (Zip aus dem Download-Ordner), Eintrag in `reference/lager-lizenzen.md` steht, vor dem Release klären.
+
+## Nachtrag 28.10. aus der Planung
+
+Bindend ist der [Plan](../plans/2026-10-27-bauteile-house-forge.md), Abschnitte „Abweichungen vom Entwurf“ und „Nachträge aus der Gegenlese“. Die wichtigsten Änderungen gegenüber diesem Entwurf:
+- **Klasse je Form statt je Stufe**, Modell je Stufe in der Tabellenzeile. ESRPG tauscht beim Aufwerten nur Zeile und Modell, nie die Klasse. Ort `Content/Ash/Systems/Building/BP_AshBuild_<Teil>`, ohne Stufen-Unterordner.
+- **Raster:** House Forge nutzt genau das ESRPG-Raster von 300 cm, Geschosshöhe 300 (Messung in den Fertighäusern). Der Drehpunkt sitzt an der Ecke, darum wird nur verschoben, nicht skaliert.
+- **Koop:** ESRPG setzt das Modell aus der Tabelle nur auf dem Server. Darum soll die Modell-Komponente der Ash-Klassen replizieren. Eine Probe bestätigt das vorher.
+- Türen und Fenster bekommen neue Ash-Zeilen. Die ESRPG-Tür, die verstärkte Tür und das Fenster kommen auf die Sperrliste (es sind zwei Türen, nicht drei).
+- Das Fenster bekommt zwei neue Gruppen: „Treppen und Rampen“ und „Kleinteile“. Die Stufe trennt sich über den Herstellort.
+- Das „Zaunfundament“ ist ein Balkenrahmen. Doppelte und lange Geländer kosten ½.

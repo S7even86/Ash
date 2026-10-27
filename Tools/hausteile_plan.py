@@ -1,0 +1,351 @@
+# Kapitel Bauen (Plan docs/superpowers/plans/2026-10-27-bauteile-house-forge.md): EINE Quelle für alle 131 House-Forge-Bauteile.
+# Wird per exec() geladen (Editor-Python hat Tools nicht im Pfad) und von gen_build_items.py, setup_hausteile.py,
+# apply_hausteile.py, check_hausteile.py gelesen. Selbstprüfung: python Tools/hausteile_plan.py --pruefen
+# Klasse je FORM, Modell je Stufe in der Tabellenzeile: ESRPG CompleteUpgrade tauscht nur Zeile und Modell, nie die Klasse.
+import math
+
+STUFEN = ("Prim", "Holz", "Stein")
+V = "/Game/Vendor/HouseForge_01/Meshes/"
+ORDNER = {"Prim": "Primitive", "Holz": "Wood", "Stein": "Stone"}
+KLASSEN = "/Game/Ash/Systems/Building/"
+ESRPG = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/"
+ELTERN = {"Foundation": "Modular/BP_Building_Foundation", "FoundationTri": "Modular/BP_Building_Foundation_Triangle",
+          "Ramp": "Modular/BP_Building_Ramp", "Wall": "Modular/BP_Building_Wall", "DoorFrame": "Modular/BP_Building_DoorFrame",
+          "WindowFrame": "Modular/BP_Building_WindowFrame", "Fence": "Modular/BP_Building_Fence", "Ceiling": "Modular/BP_Building_Ceiling",
+          "CeilingTri": "Modular/BP_Building_Ceiling_Triangle", "RoofWallL": "Modular/BP_Building_RoofWall_Left",
+          "RoofWallR": "Modular/BP_Building_RoofWall_Right", "Stairs": "Modular/BP_Building_Stairs", "Roof": "Modular/BP_Building_Roof",
+          "Door": "Placeable/BP_Building_Door", "Window": "Placeable/BP_Building_Window", "Floor": "Base/BP_Building_FloorObject"}
+PREFIX = {"de": {"Prim": "Stroh", "Holz": "Holz", "Stein": "Stein"}, "en": {"Prim": "Thatch", "Holz": "Wooden", "Stein": "Stone"}}
+# Haltbarkeit Holz je ESRPG-Bautyp (DT_BuildingObjects MaxDurability heute), Stein-Faktor; Primitiv = Holz / 2
+HALTBAR = {"Foundation": 2500, "FoundationTri": 2500, "Ramp": 2500, "Wall": 2000, "DoorFrame": 2000, "WindowFrame": 2000,
+           "RoofWallL": 2000, "RoofWallR": 2000, "Ceiling": 1500, "CeilingTri": 1500, "Stairs": 1500, "Fence": 1200, "Roof": 1000,
+           "Door": 1000, "Window": 600, "Floor": 300}
+STEIN_HALTBAR = {"Roof": 2500, "Door": 1500}          # sonst Holz × 2
+GRUPPE_FAKTOR = {1: "ganz", 0.5: "halb", 0.25: "klein", 2: "doppelt"}
+
+# Form: teil (Zeilen-/Klassenname), de, en, gruppe (Fenster), faktor, eltern (ELTERN), dock (SocketName des andockenden Teils)
+# Ash*-Docks sind neu; ihre Andockpunkte trägt ANDOCK an den Zielklassen. dock None = frei setzen (Schmuck).
+FORMEN = {
+    "foundation": dict(teil="Foundation", de="Fundament", en="Foundation", gruppe="boden", faktor=1, eltern="Foundation", dock="FoundationSocket"),
+    "foundationtri": dict(teil="TriangleFoundation", de="Dreieck-Fundament", en="Triangle Foundation", gruppe="boden", faktor=0.5, eltern="FoundationTri", dock="TriangleFoundationSocket"),
+    "ceiling": dict(teil="Ceiling", de="Decke", en="Ceiling", gruppe="dach", faktor=1, eltern="Ceiling", dock="CeilingSocket"),
+    "ceilingtri": dict(teil="TriangleCeiling", de="Dreieck-Decke", en="Triangle Ceiling", gruppe="dach", faktor=0.5, eltern="CeilingTri", dock="TriangleCeilingSocket"),
+    "ramp": dict(teil="Ramp", de="Rampe", en="Ramp", gruppe="treppen", faktor=1, eltern="Ramp", dock="RampSocket"),
+    "ramphalf": dict(teil="RampHalf", de="Rampe halb", en="Half Ramp", gruppe="treppen", faktor=0.5, eltern="Ramp", dock="RampSocket"),
+    "rampdouble": dict(teil="RampDouble", de="Rampe doppelt", en="Double Ramp", gruppe="treppen", faktor=2, eltern="Ramp", dock="RampSocket"),
+    "stairs": dict(teil="Stairs", de="Treppe", en="Stairs", gruppe="treppen", faktor=1, eltern="Stairs", dock="StairsSocket"),
+    "stairshalf": dict(teil="StairsHalf", de="Treppe halb", en="Half Stairs", gruppe="treppen", faktor=0.5, eltern="Stairs", dock="StairsSocket"),
+    "stairsdouble": dict(teil="StairsDouble", de="Treppe doppelt", en="Double Stairs", gruppe="treppen", faktor=2, eltern="Stairs", dock="StairsSocket"),
+    "stairslong": dict(teil="StairsLong", de="Treppe lang", en="Long Stairs", gruppe="treppen", faktor=2, eltern="Stairs", dock="StairsSocket"),
+    "stairsrailings": dict(teil="StairsRailing", de="Treppengeländer", en="Stair Railing", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshStairsRailingSocket"),
+    "stairsrailingshalf": dict(teil="StairsRailingHalf", de="Treppengeländer halb", en="Half Stair Railing", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshStairsRailingSocket"),
+    "stairsrailingshalfv2": dict(teil="StairsRailingHalf2", de="Treppengeländer halb Variante 2", en="Half Stair Railing Variant 2", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshStairsRailingSocket"),
+    "stairsrailingsdouble": dict(teil="StairsRailingDouble", de="Treppengeländer doppelt", en="Double Stair Railing", gruppe="klein", faktor=0.5, eltern="Fence", dock="AshStairsRailingSocket"),
+    "stairsrailingsdoublev2": dict(teil="StairsRailingDouble2", de="Treppengeländer doppelt Variante 2", en="Double Stair Railing Variant 2", gruppe="klein", faktor=0.5, eltern="Fence", dock="AshStairsRailingSocket"),
+    "stairsrailingslong": dict(teil="StairsRailingLong", de="Treppengeländer lang", en="Long Stair Railing", gruppe="klein", faktor=0.5, eltern="Fence", dock="AshStairsRailingSocket"),
+    "wall": dict(teil="Wall", de="Wand", en="Wall", gruppe="waende", faktor=1, eltern="Wall", dock="WallSocket"),
+    "wallv2": dict(teil="Wall2", de="Wand Variante 2", en="Wall Variant 2", gruppe="waende", faktor=1, eltern="Wall", dock="WallSocket"),
+    "wallwindow": dict(teil="WindowFrame", de="Fensterwand", en="Window Wall", gruppe="waende", faktor=1, eltern="WindowFrame", dock="WallSocket"),
+    "wallwindowv2": dict(teil="WindowFrame2", de="Fensterwand Variante 2", en="Window Wall Variant 2", gruppe="waende", faktor=1, eltern="WindowFrame", dock="WallSocket"),
+    "wallwindowlarge": dict(teil="WindowFrameLarge", de="Fensterwand groß", en="Large Window Wall", gruppe="waende", faktor=1, eltern="WindowFrame", dock="WallSocket"),
+    "wallwindowarc": dict(teil="WindowFrameArc", de="Bogen-Fensterwand", en="Arched Window Wall", gruppe="waende", faktor=1, eltern="WindowFrame", dock="WallSocket"),
+    "doorway": dict(teil="DoorFrame", de="Türrahmen", en="Door Frame", gruppe="waende", faktor=1, eltern="DoorFrame", dock="WallSocket"),
+    "doorwayarc": dict(teil="DoorFrameArc", de="Bogen-Türrahmen", en="Arched Door Frame", gruppe="waende", faktor=1, eltern="DoorFrame", dock="WallSocket"),
+    "walltril": dict(teil="TriangleWall_Left", de="Schrägwand links", en="Sloped Wall Left", gruppe="waende", faktor=0.5, eltern="RoofWallL", dock="WallSocket"),
+    "walltrir": dict(teil="TriangleWall_Right", de="Schrägwand rechts", en="Sloped Wall Right", gruppe="waende", faktor=0.5, eltern="RoofWallR", dock="WallSocket"),
+    "fencefoundation": dict(teil="TimberFrame", de="Balkenrahmen", en="Timber Frame", gruppe="klein", faktor=0.25, eltern="Wall", dock="WallSocket"),
+    "railings": dict(teil="Fence", de="Geländer", en="Railing", gruppe="klein", faktor=0.25, eltern="Fence", dock="WallSocket"),
+    "railingsv2": dict(teil="Fence2", de="Geländer Variante 2", en="Railing Variant 2", gruppe="klein", faktor=0.25, eltern="Fence", dock="WallSocket"),
+    "roof": dict(teil="Roof", de="Dach", en="Roof", gruppe="dach", faktor=1, eltern="Roof", dock="RoofSocket"),
+    "roofv2": dict(teil="Roof2", de="Dach Variante 2", en="Roof Variant 2", gruppe="dach", faktor=1, eltern="Roof", dock="RoofSocket"),
+    "rooftri": dict(teil="RoofTriangle", de="Dach Dreieck", en="Triangle Roof", gruppe="dach", faktor=0.5, eltern="Roof", dock="RoofSocket"),
+    "rooftriv2": dict(teil="RoofTriangle2", de="Dach Dreieck Variante 2", en="Triangle Roof Variant 2", gruppe="dach", faktor=0.5, eltern="Roof", dock="RoofSocket"),
+    "rooftriinv": dict(teil="RoofTriangleInv", de="Dach Dreieck umgekehrt", en="Inverted Triangle Roof", gruppe="dach", faktor=0.5, eltern="Roof", dock="RoofSocket"),
+    "rooftriinvv2": dict(teil="RoofTriangleInv2", de="Dach Dreieck umgekehrt Variante 2", en="Inverted Triangle Roof Variant 2", gruppe="dach", faktor=0.5, eltern="Roof", dock="RoofSocket"),
+    "roofcornerin": dict(teil="RoofCornerIn", de="Dachecke innen", en="Roof Corner Inner", gruppe="dach", faktor=0.5, eltern="Roof", dock="AshRoofCornerSocket"),
+    "roofcornerinv2": dict(teil="RoofCornerIn2", de="Dachecke innen Variante 2", en="Roof Corner Inner Variant 2", gruppe="dach", faktor=0.5, eltern="Roof", dock="AshRoofCornerSocket"),
+    "roofcornerout": dict(teil="RoofCornerOut", de="Dachecke außen", en="Roof Corner Outer", gruppe="dach", faktor=0.5, eltern="Roof", dock="AshRoofCornerSocket"),
+    "roofcorneroutv2": dict(teil="RoofCornerOut2", de="Dachecke außen Variante 2", en="Roof Corner Outer Variant 2", gruppe="dach", faktor=0.5, eltern="Roof", dock="AshRoofCornerSocket"),
+    "roofendl": dict(teil="RoofEnd_L", de="Dachende links", en="Roof End Left", gruppe="dach", faktor=0.5, eltern="Fence", dock="AshRoofEndLSocket"),
+    "roofendlv2": dict(teil="RoofEnd_L2", de="Dachende links Variante 2", en="Roof End Left Variant 2", gruppe="dach", faktor=0.5, eltern="Fence", dock="AshRoofEndLSocket"),
+    "roofendr": dict(teil="RoofEnd_R", de="Dachende rechts", en="Roof End Right", gruppe="dach", faktor=0.5, eltern="Fence", dock="AshRoofEndRSocket"),
+    "roofendrv2": dict(teil="RoofEnd_R2", de="Dachende rechts Variante 2", en="Roof End Right Variant 2", gruppe="dach", faktor=0.5, eltern="Fence", dock="AshRoofEndRSocket"),
+    "roofoverhang": dict(teil="RoofOverhang", de="Dachüberstand", en="Roof Overhang", gruppe="dach", faktor=0.5, eltern="Roof", dock="AshRoofOverhangSocket"),
+    "roofoverhangv2": dict(teil="RoofOverhang2", de="Dachüberstand Variante 2", en="Roof Overhang Variant 2", gruppe="dach", faktor=0.5, eltern="Roof", dock="AshRoofOverhangSocket"),
+    "pillar01": dict(teil="Pillar", de="Pfeiler", en="Pillar", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshPillarSocket"),
+    "pillar02": dict(teil="Pillar2", de="Pfeiler Variante 2", en="Pillar Variant 2", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshPillarSocket"),
+    "pillararc01": dict(teil="Brace", de="Kopfband", en="Brace", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBraceSocket"),
+    "pillararc02": dict(teil="Brace2", de="Kopfband Variante 2", en="Brace Variant 2", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBraceSocket"),
+    "border": dict(teil="Border", de="Randleiste", en="Edge Trim", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBorderSocket"),
+    "border01": dict(teil="Border1", de="Randleiste 1", en="Edge Trim 1", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBorderSocket"),
+    "border02": dict(teil="Border2", de="Randleiste 2", en="Edge Trim 2", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBorderSocket"),
+    "thatchclump01": dict(teil="ThatchClump1", de="Strohbüschel 1", en="Thatch Clump 1", gruppe="klein", faktor=0.25, eltern="Floor", dock=None),
+    "thatchclump02": dict(teil="ThatchClump2", de="Strohbüschel 2", en="Thatch Clump 2", gruppe="klein", faktor=0.25, eltern="Floor", dock=None),
+    "thatchclump03": dict(teil="ThatchClump3", de="Strohbüschel 3", en="Thatch Clump 3", gruppe="klein", faktor=0.25, eltern="Floor", dock=None),
+    "door": dict(teil="Door", de="Tür", en="Door", gruppe="tueren", faktor=1, eltern="Door", dock="DoorSocket"),
+    "doorarc": dict(teil="DoorArc", de="Bogen-Tür", en="Arched Door", gruppe="tueren", faktor=1, eltern="Door", dock="DoorSocket"),
+    "window": dict(teil="Window", de="Fenster", en="Window", gruppe="tueren", faktor=0.25, eltern="Window", dock="WindowSocket"),
+    "windowl": dict(teil="WindowShutter_L", de="Fensterladen links", en="Window Shutter Left", gruppe="tueren", faktor=0.25, eltern="Window", dock="AshShutterLSocket"),
+    "windowr": dict(teil="WindowShutter_R", de="Fensterladen rechts", en="Window Shutter Right", gruppe="tueren", faktor=0.25, eltern="Window", dock="AshShutterRSocket"),
+    "windowlarc": dict(teil="WindowShutterArc_L", de="Bogen-Fensterladen links", en="Arched Window Shutter Left", gruppe="tueren", faktor=0.25, eltern="Window", dock="AshShutterLSocket"),
+    "windowrarc": dict(teil="WindowShutterArc_R", de="Bogen-Fensterladen rechts", en="Arched Window Shutter Right", gruppe="tueren", faktor=0.25, eltern="Window", dock="AshShutterRSocket"),
+}
+# Heutige ESRPG-Teile, deren Zeilen weiterleben (Teilname = alter Name): Holz Building_Modular_<teil>, Stein Building_Modular_Stone_<teil>
+ALT = {"Foundation", "TriangleFoundation", "Ramp", "Wall", "DoorFrame", "WindowFrame", "Fence", "Ceiling", "TriangleCeiling",
+       "TriangleWall_Left", "TriangleWall_Right", "Stairs", "Roof"}
+# Aufwertkosten Holz -> Stein der alten Teile (DT_Blueprints, unregelmäßige ESRPG-Namen)
+ALT_AUFWERT = {"Foundation": "Modular_Stone_Foundation", "TriangleFoundation": "Modular_Stone_Triangle_Foundation", "Ramp": "Modular_Stone_Ramp",
+               "Wall": "Modular_Stone_Wall", "DoorFrame": "Modular_Stone_Doorframe", "WindowFrame": "Modular_Stone_Windowframe",
+               "Fence": "Modular_Stone_Fence", "Ceiling": "Modular_Stone_Ceiling", "TriangleCeiling": "Modular_Stone_Triangle_Ceiling",
+               "Stairs": "Modular_Stone_Stairs", "Roof": "Modular_Stone_Roof", "TriangleWall_Left": "Modular_Stone_Sloped_Wall_Left",
+               "TriangleWall_Right": "Modular_Stone_Sloped_Wall_Right"}
+GESPERRT = ["Ash_Build_RoofWall", "Ash_Build_TopRoof", "Ash_Build_Stone_RoofWall", "Ash_Build_Stone_TopRoof",
+            "Building_Door", "Building_Reinforced_Door", "Building_Window"]
+KG = {"Ash_Stick": 0.2, "Ash_Straw": 0.05, "Component_Fiber": 0.01, "Component_Wood": 0.5, "Component_Stone": 0.5,
+      "Component_Plank": 0.25, "Component_IronIngot": 1.0}
+TUER = {"Holz": {"Component_Wood": 10}, "Stein": {"Component_Plank": 5, "Component_IronIngot": 4}}   # ESRPG Character_Door / Workbench_Reinforced_Door
+WAND = {"Prim": {"Ash_Stick": 4, "Ash_Straw": 6, "Component_Fiber": 2},   # Entwurf §1
+        "Holz": {"Component_Wood": 4, "Ash_Straw": 1, "Component_Fiber": 1},  # heutige Holzwand (wood_cost)
+        "Stein": {"Component_Stone": 4, "Component_Wood": 2, "Ash_Straw": 1}}  # heutige Steinwand (stone_cost)
+WAND_KG = 3.0
+MAX_STACK = 20
+MESH = {
+    "border": {"Prim": "SM_Primitive_Border"},
+    "border01": {"Stein": "SM_Stone_Border_01"},
+    "border02": {"Stein": "SM_Stone_Border_02"},
+    "ceiling": {"Prim": "SM_Primitive_Ceiling", "Holz": "SM_Wood_Ceiling", "Stein": "SM_Stone_Ceiling"},
+    "ceilingtri": {"Prim": "SM_Primitive_Ceiling_Tri", "Holz": "SM_Wood_Ceiling_Tri", "Stein": "SM_Stone_Ceiling_Tri"},
+    "door": {"Prim": "SM_Primitive_Door", "Holz": "SM_Wood_Door", "Stein": "SM_Reinforced_Door"},
+    "doorarc": {"Holz": "SM_Wood_Door_Arc", "Stein": "SM_Reinforced_Door_Arc"},
+    "doorway": {"Prim": "SM_Primitive_Doorway", "Holz": "SM_Wood_Doorway", "Stein": "SM_Stone_Doorway"},
+    "doorwayarc": {"Holz": "SM_Wood_Doorway_Arc", "Stein": "SM_Stone_Doorway_Arc"},
+    "fencefoundation": {"Prim": "SM_Primitive_FenceFoundation", "Holz": "SM_Wood_FenceFoundations", "Stein": "SM_Stone_FenceFoundation"},
+    "foundation": {"Prim": "SM_Primitive_Foundation", "Holz": "SM_Wood_Foundation", "Stein": "SM_Stone_Foundation"},
+    "foundationtri": {"Prim": "SM_Primitive_Foundation_Tri", "Holz": "SM_Wood_Foundation_Tri", "Stein": "SM_Stone_Foundation_Tri"},
+    "pillar01": {"Prim": "SM_Primitive_Pillar_01", "Holz": "SM_Wood_Pillar_01", "Stein": "SM_Stone_Pillar_01"},
+    "pillar02": {"Prim": "SM_Primitive_Pillar_02", "Holz": "SM_Wood_Pillar_02", "Stein": "SM_Stone_Pillar_02"},
+    "pillararc01": {"Holz": "SM_Wood_Pillar_Arc_01"},
+    "pillararc02": {"Holz": "SM_Wood_Pillar_Arc_02"},
+    "railings": {"Prim": "SM_Primitive_Railings", "Holz": "SM_Wood_Railings", "Stein": "SM_Stone_Railings"},
+    "railingsv2": {"Prim": "SM_Primitive_Railings_V2"},
+    "ramp": {"Prim": "SM_Primitive_Ramp", "Holz": "SM_Wood_Ramp", "Stein": "SM_Stone_Ramp"},
+    "rampdouble": {"Prim": "SM_Primitive_Ramp_Double", "Holz": "SM_Wood_Ramp_Double", "Stein": "SM_StoneRamp_Double"},
+    "ramphalf": {"Prim": "SM_Primitive_Ramp_Half", "Holz": "SM_Wood_Ramp_Half", "Stein": "SM_StoneRamp_Half"},
+    "roof": {"Prim": "SM_Primitive_Roof", "Holz": "SM_Wood_Roof", "Stein": "SM_Stone_Roof"},
+    "roofcornerin": {"Prim": "SM_Primitive_RoofCorner_In", "Holz": "SM_Wood_RoofCorner_In", "Stein": "SM_Stone_RoofCorner_In"},
+    "roofcornerinv2": {"Prim": "SM_Primitive_RoofCorner_In_V2"},
+    "roofcornerout": {"Prim": "SM_Primitive_RoofCorner_Out", "Holz": "SM_Wood_RoofCorner_Out", "Stein": "SM_Stone_RoofCorner_Out"},
+    "roofcorneroutv2": {"Prim": "SM_Primitive_RoofCorner_Out_V2"},
+    "roofendl": {"Prim": "SM_Primitive_RoofEnd_L", "Holz": "SM_Wood_RoofEnd_L", "Stein": "SM_Stone_Roof_End_L"},
+    "roofendlv2": {"Prim": "SM_Primitive_RoofEnd_L_V2", "Holz": "SM_Wood_RoofEnd_L_V2", "Stein": "SM_Stone_Roof_End_L_V2"},
+    "roofendr": {"Prim": "SM_Primitive_RoofEnd_R", "Holz": "SM_Wood_RoofEnd_R", "Stein": "SM_Stone_Roof_End_R"},
+    "roofendrv2": {"Prim": "SM_Primitive_RoofEnd_R_V2", "Holz": "SM_Wood_RoofEnd_R_V2", "Stein": "SM_Stone_Roof_End_R_V2"},
+    "roofoverhang": {"Prim": "SM_Primitive_RoofOverhang", "Holz": "SM_Wood_RoofOverhang", "Stein": "SM_Stone_RoofOverhang"},
+    "roofoverhangv2": {"Prim": "SM_Primitive_RoofOverhang_V2"},
+    "rooftri": {"Prim": "SM_Primitive_Roof_Tri", "Holz": "SM_Wood_Roof_Tri", "Stein": "SM_Stone_Roof_Tri"},
+    "rooftriinv": {"Prim": "SM_Primitive_Roof_Tri_Inv", "Holz": "SM_Wood_Roof_Tri_Inv", "Stein": "SM_Stone_Roof_Tri_Inv"},
+    "rooftriinvv2": {"Prim": "SM_Primitive_Roof_Tri_Inv_V2"},
+    "rooftriv2": {"Prim": "SM_Primitive_Roof_Tri_V2"},
+    "roofv2": {"Prim": "SM_Primitive_Roof_v2"},
+    "stairs": {"Prim": "SM_Primitive_Stairs", "Holz": "SM_Wood_Stairs", "Stein": "SM_Stone_Stairs"},
+    "stairsdouble": {"Prim": "SM_Primitive_Stairs_Double", "Holz": "SM_Wood_Stairs_Double"},
+    "stairshalf": {"Prim": "SM_Primitive_Stairs_Half", "Holz": "SM_Wood_Stairs_Half", "Stein": "SM_Stone_Stairs_Half"},
+    "stairslong": {"Stein": "SM_Stone_Stairs_Long"},
+    "stairsrailings": {"Prim": "SM_Primitive_StairsRailings", "Holz": "SM_Wood_StairsRailings", "Stein": "SM_Stone_StairsRailings"},
+    "stairsrailingsdouble": {"Prim": "SM_Primitive_Stairs_Railings_Double", "Holz": "SM_Wood_StairsRailings_Double"},
+    "stairsrailingsdoublev2": {"Prim": "SM_Primitive_Stairs_Railings_Double_V2"},
+    "stairsrailingshalf": {"Prim": "SM_Primitive_Stairs_Railings_Half", "Holz": "SM_Wood_StairsRailings_Half", "Stein": "SM_Stone_StairsRailings_Half"},
+    "stairsrailingshalfv2": {"Prim": "SM_Primitive_Stairs_Railings_Half_V2"},
+    "stairsrailingslong": {"Stein": "SM_Stone_StairsRailings_Long"},
+    "thatchclump01": {"Prim": "SM_Primitive_ThatchClump_01"},
+    "thatchclump02": {"Prim": "SM_Primitive_ThatchClump_02"},
+    "thatchclump03": {"Prim": "SM_Primitive_ThatchClump_03"},
+    "wall": {"Prim": "SM_Primitive_Wall", "Holz": "SM_Wood_Wall", "Stein": "SM_Stone_Wall"},
+    "walltril": {"Prim": "SM_Primitive_Wall_Tri_L", "Holz": "SM_Wood_Wall_Tri_L", "Stein": "SM_Wall_Tri_L"},
+    "walltrir": {"Prim": "SM_Primitive_Wall_Tri_R", "Holz": "SM_Wood_Wall_Tri_R", "Stein": "SM_Wall_Tri_R"},
+    "wallv2": {"Prim": "SM_Primitive_Wall_V2"},
+    "wallwindow": {"Prim": "SM_Primitive_WallWindow", "Holz": "SM_Wood_WallWindow", "Stein": "SM_Stone_WallWindow"},
+    "wallwindowarc": {"Holz": "SM_Wood_WallWindow_Arc", "Stein": "SM_Stone_WallWindow_Arc"},
+    "wallwindowlarge": {"Holz": "SM_Wood_WallWindowLarge"},
+    "wallwindowv2": {"Prim": "SM_Primitive_WallWindow_V2"},
+    "window": {"Prim": "SM_Primitive_Window", "Stein": "SM_Reinforced_Window"},
+    "windowl": {"Holz": "SM_Wood_Window_L"},
+    "windowlarc": {"Stein": "SM_Reinforced_Window_L_Arc"},
+    "windowr": {"Holz": "SM_Wood_Window_R"},
+    "windowrarc": {"Stein": "SM_Reinforced_Window_R_Arc"},
+}
+ANDOCK = {}     # laut Vorab (b): Ziel-Form -> {Dockname: [(x, y, z, gier), …]}; Aufgabe 4 Schritt 1 füllt es
+KOLLISION = {}  # Form -> (Mitte (x, y, z), Ausdehnung (x, y, z)) der BuildCollision; Aufgabe 4 Schritt 1
+STUETZE = {}    # Form -> [(x, y, z), …] der SupportChecker; Aufgabe 4 Schritt 1
+
+
+def teile():
+    return [(f, s) for f in FORMEN for s in STUFEN if s in MESH[f]]
+
+
+def _teil(form):
+    return FORMEN[form]["teil"]
+
+
+def gegenstand(form, stufe):
+    return {"Prim": "Ash_Build_Prim_", "Holz": "Ash_Build_", "Stein": "Ash_Build_Stone_"}[stufe] + _teil(form)
+
+
+def bauzeile(form, stufe):
+    t = _teil(form)
+    if t in ALT and stufe != "Prim":
+        return ("Building_Modular_" if stufe == "Holz" else "Building_Modular_Stone_") + t
+    return f"Building_Ash_{stufe}_{t}"
+
+
+def rezept(form, stufe):
+    return "Ash_Recipe_" + gegenstand(form, stufe)[len("Ash_"):]
+
+
+def klasse(form):
+    return f"{KLASSEN}BP_AshBuild_{_teil(form)}"
+
+
+def modell(form, stufe):
+    return f"{V}{ORDNER[stufe]}/{MESH[form][stufe]}"
+
+
+def _basis(form):
+    return form[:-2] if form.endswith("v2") else form
+
+
+def naechste(form, stufe):
+    for s in STUFEN[STUFEN.index(stufe) + 1:]:
+        for f in (form, _basis(form)):
+            if s in MESH.get(f, {}):
+                return (f, s)
+    return None
+
+
+def aufwertzeile(form, stufe):
+    z = naechste(form, stufe)
+    if not z:
+        return None
+    if stufe == "Holz" and _teil(form) in ALT and z == (form, "Stein"):
+        return ALT_AUFWERT[_teil(form)]
+    return f"Ash_Upgrade_{stufe}_{_teil(form)}"
+
+
+def _rund(x):
+    return max(1, math.ceil(x - 1e-9))
+
+
+def kosten(form, stufe):
+    fo = FORMEN[form]
+    if fo["eltern"] == "Door" and stufe != "Prim":
+        return dict(TUER[stufe])
+    k = {i: _rund(n * fo["faktor"]) for i, n in WAND[stufe].items()}   # Entwurf §2: Wand der Stufe x Faktor, je Zutat mindestens 1
+    if fo["eltern"] == "Door":
+        k["Component_Fiber"] += 2
+    return k
+
+
+def aufwertkosten(form, stufe):
+    z = naechste(form, stufe)
+    if not z:
+        return {}
+    alt, neu = kosten(form, stufe), kosten(*z)
+    return {i: n - alt.get(i, 0) for i, n in neu.items() if n - alt.get(i, 0) > 0}
+
+
+def _roh(k):
+    return sum(KG[i] * n for i, n in k.items())
+
+
+def gewicht(form, stufe):
+    return round(_roh(kosten(form, stufe)) * WAND_KG / _roh(kosten("wall", "Holz")), 1)
+
+
+def haltbarkeit(form, stufe):
+    e = FORMEN[form].get("halt", FORMEN[form]["eltern"])   # halt: Bautyp für die Haltbarkeit, falls die Elternklasse wechseln muss
+    h = HALTBAR[e]
+    return {"Prim": h // 2, "Holz": h, "Stein": STEIN_HALTBAR.get(e, 2 * h)}[stufe]
+
+
+def name(form, stufe, sprache="de"):
+    return f"{PREFIX[sprache][stufe]}-{FORMEN[form][sprache]}" if sprache == "de" else f"{PREFIX[sprache][stufe]} {FORMEN[form][sprache]}"
+
+
+def liste(stufe):
+    return "Character" if stufe == "Prim" else "Workbench"
+
+
+def gruppe_rezept(stufe):
+    return "g06" if stufe == "Stein" else "g04"
+
+
+KORREKTUR = {}   # laut Vorab (b): (form, stufe) -> (scale, offset, rot); Aufgabe 4 Schritt 1 füllt es
+
+
+def korrektur(form, stufe):
+    # ESRPG UpdateBuildingVariables setzt CorrectMeshTransform nur, wenn er nicht neutral ist – darum nie neutral,
+    # sonst bliebe nach dem Aufwerten die Korrektur der Vorstufe stehen (Plan, Abweichung 2).
+    s, o, r = KORREKTUR.get((form, stufe), ((1, 1, 1), (0, 0, 0), (0, 0, 0)))
+    if (s, o, r) == ((1, 1, 1), (0, 0, 0), (0, 0, 0)):
+        o = (0, 0, 0.01)
+    return (s, tuple(o), r)
+
+
+def _pruefen():
+    paare = teile()
+    assert len(paare) == 131, len(paare)
+    assert sum(s == "Prim" for _, s in paare) == 49 and sum(s == "Holz" for _, s in paare) == 41 and sum(s == "Stein" for _, s in paare) == 41
+    assert len(FORMEN) == 63 and set(FORMEN) == set(MESH)
+    namen = [gegenstand(f, s) for f, s in paare]
+    assert len(set(namen)) == 131, "doppelte Gegenstandsnamen"
+    assert len({FORMEN[f]["teil"] for f in FORMEN}) == 63, "doppelter Teilname (Klassen)"
+    # Kosten nach Entwurf §1/§2
+    assert kosten("wall", "Prim") == {"Ash_Stick": 4, "Ash_Straw": 6, "Component_Fiber": 2}
+    assert kosten("wall", "Holz") == {"Component_Wood": 4, "Ash_Straw": 1, "Component_Fiber": 1}
+    assert kosten("wall", "Stein") == {"Component_Stone": 4, "Component_Wood": 2, "Ash_Straw": 1}
+    assert kosten("foundation", "Holz") == kosten("wall", "Holz")              # ganz = Wand
+    assert kosten("roofcornerin", "Prim") == {"Ash_Stick": 2, "Ash_Straw": 3, "Component_Fiber": 1}   # halb
+    assert kosten("pillar01", "Prim") == {"Ash_Stick": 1, "Ash_Straw": 2, "Component_Fiber": 1}       # klein, aufgerundet
+    assert kosten("stairsdouble", "Holz")["Component_Wood"] == 8                # doppelt
+    assert kosten("stairsrailingsdouble", "Holz")["Component_Wood"] == 2        # doppeltes Geländer = 1/2
+    assert kosten("door", "Holz") == {"Component_Wood": 10} and kosten("door", "Stein") == {"Component_Plank": 5, "Component_IronIngot": 4}
+    assert kosten("door", "Prim") == {"Ash_Stick": 4, "Ash_Straw": 6, "Component_Fiber": 4}
+    assert all(v >= 1 for f, s in paare for v in kosten(f, s).values())
+    assert kosten("roofcornerin", "Holz") == {"Component_Wood": 2, "Ash_Straw": 1, "Component_Fiber": 1}
+    assert kosten("pillar01", "Stein") == {"Component_Stone": 1, "Component_Wood": 1, "Ash_Straw": 1}
+    assert haltbarkeit("pillar01", "Holz") == 1200 and haltbarkeit("roofcornerin", "Holz") == 1000
+    assert name("wallv2", "Prim") == "Stroh-Wand Variante 2" and name("wall", "Holz", "en") == "Wooden Wall"
+    # V2 -> Grundform: ESRPG tauscht die Klasse nicht, also müssen Andockpunkte/Kollision/Stützen gleich sein (Gegenlese 28.10.)
+    for f, s in paare:
+        z = naechste(f, s)
+        if z and z[0] != f:
+            assert ANDOCK.get(f) == ANDOCK.get(z[0]) and KOLLISION.get(f) == KOLLISION.get(z[0]) and STUETZE.get(f) == STUETZE.get(z[0]), f
+    # Gewicht: Holzwand 3,0 kg
+    assert gewicht("wall", "Holz") == 3.0 and gewicht("foundation", "Holz") == 3.0
+    assert set(k for f, s in paare for k in kosten(f, s)) <= set(KG)
+    # Aufwerten
+    assert naechste("wall", "Prim") == ("wall", "Holz") and naechste("wall", "Holz") == ("wall", "Stein") and naechste("wall", "Stein") is None
+    assert naechste("wallv2", "Prim") == ("wall", "Holz")                        # V2 -> Grundform der nächsten Stufe
+    assert naechste("window", "Prim") == ("window", "Stein")                     # Holz hat kein einfaches Fenster
+    assert naechste("windowl", "Holz") is None and naechste("pillararc01", "Holz") is None
+    assert aufwertkosten("wall", "Prim") == {"Component_Wood": 4}
+    assert aufwertkosten("wall", "Holz") == {"Component_Stone": 4}              # wie heute Modular_Stone_Wall
+    assert aufwertzeile("wall", "Holz") == "Modular_Stone_Wall" and aufwertzeile("wall", "Prim") == "Ash_Upgrade_Prim_Wall"
+    # heutige Zeilen bleiben
+    assert gegenstand("wall", "Holz") == "Ash_Build_Wall" and gegenstand("wall", "Stein") == "Ash_Build_Stone_Wall"
+    assert bauzeile("wall", "Holz") == "Building_Modular_Wall" and bauzeile("wall", "Prim") == "Building_Ash_Prim_Wall"
+    assert gegenstand("railings", "Holz") == "Ash_Build_Fence" and gegenstand("doorway", "Holz") == "Ash_Build_DoorFrame"
+    assert rezept("wall", "Prim") == "Ash_Recipe_Build_Prim_Wall"
+    assert klasse("wall") == "/Game/Ash/Systems/Building/BP_AshBuild_Wall"
+    assert haltbarkeit("wall", "Holz") == 2000 and haltbarkeit("wall", "Stein") == 4000 and haltbarkeit("wall", "Prim") == 1000
+    assert haltbarkeit("roof", "Stein") == 2500
+    assert liste("Prim") == "Character" and liste("Holz") == "Workbench" and liste("Stein") == "Workbench"
+    # Korrektur nie neutral (Abweichung 2)
+    assert all(korrektur(f, s) != ((1, 1, 1), (0, 0, 0), (0, 0, 0)) for f, s in paare)
+    assert set(GESPERRT) == {"Ash_Build_RoofWall", "Ash_Build_TopRoof", "Ash_Build_Stone_RoofWall", "Ash_Build_Stone_TopRoof",
+                             "Building_Door", "Building_Reinforced_Door", "Building_Window"}
+    print("ASH-HAUSPLAN PASSED")
+
+
+if __name__ == "__main__" and "--pruefen" in __import__("sys").argv:
+    _pruefen()

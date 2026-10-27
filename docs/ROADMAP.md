@@ -19,7 +19,7 @@ Erst werden die Grundsysteme auf Crimson-Desert-Niveau gebracht, ein Kapitel nac
 | 3 | Rohstoffe Stein/Erz und Kadaver | – | – | [Kapitel Ressourcen](analysis/2026-10-16-kapitel-ressourcen.md) |
 | 4 | Werkzeuge Teil 2 (Scharfer Stein, Hämmer, Schaufel, Feldhacke, Gießkanne, Angel, Zünder) | – | – | [Kapitel Werkzeuge](analysis/2026-10-15-kapitel-werkzeuge.md) |
 | 5 | Ernte-Animationen Axt/Spitzhacke | – | – | [Abschluss 15.10.](analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md) §5 |
-| 6 | Bauen und Speichern (altes Paket 8) | Vorbereitung seit 27.10. (ohne Editor-Bau): Entwurf Bauteile fertig (House Forge, Primitiv/Holz/Stein, alle 131 Teile, Weg A); Flagge, Speichern und Koop-Laden aus dem Plan vom 10.10. werden ein eigenes Kapitel; Plan Bauteile folgt | – | [Entwurf](superpowers/specs/2026-10-27-bauteile-house-forge-design.md), [Bildbogen](tests/seiten/bauteile-sichtung.html), [Plan 10.10.](superpowers/plans/2026-10-10-paket-8-bauen-speichern.md) |
+| 6 | Bauen und Speichern (altes Paket 8) | Teil Bauteile: Entwurf und Plan fertig (House Forge, Primitiv/Holz/Stein, 131 Teile, Weg A), Bau läuft seit 28.10. (S7even: „Zieh den Plan durch“, vor dem Schwert-Handtest); Flagge, Speichern, Koop-Laden aus dem Plan vom 10.10. werden ein eigenes Kapitel | – | [Entwurf](superpowers/specs/2026-10-27-bauteile-house-forge-design.md), [Plan](superpowers/plans/2026-10-27-bauteile-house-forge.md), [Bildbogen](tests/seiten/bauteile-sichtung.html) |
 | 7 | Ausdauer-Management + Haltung „müde“ | – | – | [Zustands-Haltungen](analysis/2026-10-15-kapitel-zustands-haltungen.md) |
 | 8 | Kapitel Schaden (alle Werte an einer Stelle) | – | – | – |
 | 9 | Klettern und Überspringen | – | – | [Bewegung Runde B](superpowers/plans/2026-10-15-bewegung-runde-b.md) §9 |
