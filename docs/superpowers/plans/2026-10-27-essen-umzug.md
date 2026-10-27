@@ -128,7 +128,7 @@ Schritte: `Campfire_CookedEgg` in `DT_Blueprints` und der Campfire-Liste in `DT_
 Prüfung: Am Lagerfeuer Fleisch, Fisch 1/2 und Ei braten; angeln gibt nur Fisch 1/2. Commit.
 
 ### Aufgabe 5 – Feldpflanzen – ✅ eingespielt 27.10. nachts (ohne Spiel-Ansicht)
-**Stand:** `Tools/essen_pflanzen.py` setzt Stage1/2/3/CollectedMesh in den fünf Pflanzen-BPs und die Vorschau in DT_BuildingObjects (Tabelle oben). ESRPG-Ablauf (gelesen in BP_Building_Plant_Base): Ernte setzt IsCollected, dann CheckRespawn – mit CanRespawn wächst die Pflanze nach RespawnTime neu (nur Paprika, 150 s), sonst verschwindet sie nach 1 s. Das Geerntet-Modell bleibt also nur bei nachwachsenden Pflanzen stehen. **Offen:** ob Mais und Kürbis nachwachsen sollen (dann CanRespawn an); Größen im Handtest (Mais B 3,6 m hoch).
+**Stand:** `Tools/essen_pflanzen.py` setzt Stage1/2/3/CollectedMesh in den fünf Pflanzen-BPs und die Vorschau in DT_BuildingObjects (Tabelle oben). ESRPG-Ablauf (gelesen in BP_Building_Plant_Base): Ernte setzt IsCollected, dann CheckRespawn – mit CanRespawn wächst die Pflanze nach RespawnTime neu (nur Paprika, 150 s), sonst verschwindet sie nach 1 s. Das Geerntet-Modell bleibt also nur bei nachwachsenden Pflanzen stehen. Mais und Kürbis wachsen seit 27.10. wie die Paprika nach 150 s nach (S7even). **Offen:** Größen im Handtest (Mais B 3,6 m hoch).
 Schritte: Stufen-Modelle in `BP_Building_Plant_Corn/Beet/Pumpkin/Pepper/Cabbage` laut Tabelle oben (Skript, keine Handarbeit; vorher Stand der BPs per `git show` sichern);
 Kürbis-Stufen 1/2 über Skalierung.
 Prüfung: je Pflanze säen, wachsen lassen (Testzeit verkürzen), ernten; Koop: zweiter Spieler sieht dieselbe Stufe. Commit.

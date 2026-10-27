@@ -23,6 +23,8 @@ PLAN = {   # Pflanze: (Stufe 1, Stufe 2, Stufe 3, geerntet oder None = bleibt wi
     "Cabbage": ("SM_Cabbage_Starter", "SM_Cabbage_C", "SM_Cabbage_A", None),                             # 297, 296, 294
 }
 FELDER = ("Stage1Mesh", "Stage2Mesh", "Stage3Mesh", "CollectedMesh")
+# S7even 27.10.: Mais und Kürbis wachsen nach wie die Paprika (150 s), so lange bleibt das Geerntet-Modell stehen
+NACHWACHSEN = {"Corn": 150.0, "Pumpkin": 150.0}
 eal = unreal.EditorAssetLibrary
 dirty = {p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()}
 fehler = [f"{UF}{m}" for p in PLAN.values() for m in p if m and not eal.does_asset_exist(UF + m)]
@@ -39,6 +41,12 @@ for n, meshes in PLAN.items():
         print(f"ASH essen_pflanzen {n}.{feld}: {alt.get_name() if alt else None} -> {m}")
         if not dry:
             cdo.set_editor_property(feld, unreal.load_asset(UF + m))
+    if n in NACHWACHSEN:
+        print(f"ASH essen_pflanzen {n}: CanRespawn {cdo.get_editor_property('CanRespawn')} -> True, "
+              f"RespawnTime {cdo.get_editor_property('RespawnTime')} -> {NACHWACHSEN[n]}")
+        if not dry:
+            cdo.set_editor_property("CanRespawn", True)
+            cdo.set_editor_property("RespawnTime", NACHWACHSEN[n])
     if not dry:
         unreal.BlueprintEditorLibrary.compile_blueprint(bp)
         print(f"ASH essen_pflanzen {n}: gespeichert {eal.save_loaded_asset(bp, only_if_is_dirty=False)}")
