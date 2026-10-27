@@ -2513,8 +2513,8 @@ Entwurf `docs/superpowers/specs/2026-10-25-kleidung-design.md`, Plan `docs/super
   TorsoArms, Legs; White = nichts weg). Sie kommen aus Blender nach Knochen-Bereichen: `blender -b -P Tools/blender/kleidung_masken.py --
   <Körper-FBX> <Ausgabeordner>`, dann `ue_remote.py "G:/Game/Tools/kleidung_setup.py masken_import"`. Kombinationen rechnet man mit PIL
   (Multiplikation) zusammen, siehe Plan-Stand.
-- **Unterkleidung**: Bauteil `MH_Outfit` trägt seit 25.10. abends `SK_AshBruche_Knie`: die Cultist-Stoffhose `caster_pants_02` (MetaHuman-Maß,
-  Mannequin-Skelett aus `/Game/Vendor/Cultist`, Leader-Pose) in Blender unter dem Knie geschnitten, Bund 2 cm höher und auf die Haut gelegt (vorn/seitlich 3 mm, hinten 12 mm; Körper-FBX nötig)
+- **Unterkleidung**: Bauteil `MH_Outfit` trägt seit 27.10. `SK_AshBruche_Knie_MH`: die Cultist-Stoffhose `caster_pants_02` (MetaHuman-Maß)
+  in Blender unter dem Knie geschnitten und an das MetaHuman-Skelett gebunden (Paket-Skelett ließ sie in der Spielhaltung nach vorn wandern), Bund 2 cm höher und auf die Haut gelegt (vorn/seitlich 3 mm, hinten 12 mm; Körper-FBX nötig)
   (`Tools/blender/kleidung_bruche_knie.py`, Einbau `kleidung_setup.py bruche_knie`). Material `MI_AshBruche_Leinen`: Albedo neutral weiß +
   „R: Primary“ = Leinen linear 0,50/0,37/0,21 (die Paket-Albedo ist fast schwarz, Tönung darauf gäbe nur Schlamm). Bei angelegter Hose
   schaltet `AC_AshKleidung` Platz 0 auf `M_AshUnsichtbar`; ohne Hose liegt die Maske `T_AshClothMask_Knee` (Becken, Oberschenkel, Bauch

@@ -725,13 +725,15 @@ elif PART == "bruche_cultist":
 elif PART == "bruche_knie":
     # Standard-Unterhose = knielange Leinenhose (S7even 25.10. abends: „ein gutes Ergebnis“ – keine lange Hose, keine Risse, Leinen):
     # Cultist-Stoffhose caster_pants_02 (MetaHuman-Maß) in Blender unter dem Knie geschnitten (Tools/blender/kleidung_bruche_knie.py),
-    # Interchange-Import mit dem Mannequin-Skelett des Pakets, Material: Albedo neutral weiß + Leinen-Tönung (die Paket-Albedo ist fast schwarz,
+    # Interchange-Import mit dem MetaHuman-Skelett (Blender bindet um), Material: Albedo neutral weiß + Leinen-Tönung (die Paket-Albedo ist fast schwarz,
     # 0,05 linear, eine Tönung ×10 würde nur Rauschen verstärken), Normal/ORM des Pakets bleiben. MH_Outfit in beiden Spieler-BPs.
     ORDNER = "/Game/Ash/Characters/Player/Kleidung"
-    QUELLE = "G:/Game/Tools/blender/out/kleidung/SK_AshBruche_Knie.fbx"
-    SKEL = "/Game/Vendor/Cultist/Base/DemoContent/Mannequins/Meshes/SK_Mannequin_UE5"
+    # Dateiname = Modellname. „_MH“ seit 27.10. (MetaHuman-Skelett): ein Neuimport unter dem alten Namen behielt das Paket-Skelett,
+    # SkeletalMesh.skeleton ist per Python nicht schreibbar – darum neues Modell, das alte SK_AshBruche_Knie bleibt ungenutzt liegen.
+    QUELLE = "G:/Game/Tools/blender/out/kleidung/SK_AshBruche_Knie_MH.fbx"
     ELTERN = "/Game/Vendor/Cultist/CharacterParts_Cultist/Materials/MI_cultist_pants_01"
-    skel = eal.load_asset(SKEL)
+    # seit 27.10. am MetaHuman-Skelett des Körpers (Blender bindet die Hose um; das Paket-Skelett ließ sie in der Spielhaltung nach vorn wandern)
+    skel = unreal.load_asset(BODY).get_editor_property("skeleton")
     mgr = unreal.InterchangeManager.get_interchange_manager_scripted()
     pipe = unreal.InterchangeGenericAssetsPipeline()
     pipe.get_editor_property("common_skeletal_meshes_and_animations_properties").set_editor_property("skeleton", skel)
@@ -745,9 +747,9 @@ elif PART == "bruche_knie":
     params.replace_existing = True
     params.override_pipelines = [unreal.SoftObjectPath(pipe.get_path_name())]
     mgr.import_asset(ORDNER, unreal.InterchangeManager.create_source_data(QUELLE), params)
-    mesh = unreal.load_asset(f"{ORDNER}/SK_AshBruche_Knie")
+    mesh = unreal.load_asset(f"{ORDNER}/SK_AshBruche_Knie_MH")
     if not mesh:
-        raise RuntimeError(f"{TAG}: SK_AshBruche_Knie nicht importiert")
+        raise RuntimeError(f"{TAG}: SK_AshBruche_Knie_MH nicht importiert")
     mel = unreal.MaterialEditingLibrary
     mi_pfad = f"{ORDNER}/MI_AshBruche_Leinen"
     if eal.does_asset_exist(mi_pfad):

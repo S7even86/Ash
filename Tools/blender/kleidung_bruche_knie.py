@@ -6,7 +6,7 @@ import sys
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 args = sys.argv[sys.argv.index("--") + 1:]
 ein, aus = args[0], args[1]
@@ -58,9 +58,24 @@ for v in bm.verts:
         anteil = max(0.0, r.normalized().dot(hinten)) if r.length > 1e-6 else 0.0
         ziel = ort + nrm * ((0.3 + 0.9 * anteil) * einheit)
         v.co = v.co.lerp(ziel, t)                       # unten weich, oben ganz auf der Haut
+# Hose an das MetaHuman-Skelett binden (S7even 27.10.: Hose steht vorn ab und sitzt hinten im Rücken – in Ruhelage passt sie, in der
+# Spielhaltung wandert sie, weil sie am Skelett des Pakets hängt und dessen Bindepose nicht die des MetaHuman ist). Alle Knochengruppen der
+# Hose gibt es im MetaHuman-Skelett; das Skelett des Pakets fliegt raus, der Import nimmt dann metahuman_base_skel.
+mh_arm = next(o for o in bpy.data.objects if o.type == "ARMATURE" and o is not arm)
+for m in list(hose.modifiers):
+    if m.type == "ARMATURE":
+        hose.modifiers.remove(m)
+hose.parent = None
+hose.matrix_world = Matrix.Identity(4) if hose.matrix_world.to_scale().x > 0.5 else hose.matrix_world
+mod = hose.modifiers.new("Armature", "ARMATURE"); mod.object = mh_arm
+hose.parent = mh_arm; hose.matrix_parent_inverse = mh_arm.matrix_world.inverted()
+fehlt = sorted({g.name for g in hose.vertex_groups} - {b.name for b in mh_arm.data.bones})
+print("KNIE Bindung an", mh_arm.name, len(mh_arm.data.bones), "Knochen; Gruppen ohne Knochen:", fehlt or "keine")
 for o in list(bpy.data.objects):
-    if o is koerper or (o.type == "ARMATURE" and o is not arm):
+    if o is koerper or o is arm:
         bpy.data.objects.remove(o, do_unlink=True)
+arm = mh_arm
+arm.name = arm.data.name = "root"   # UE macht den Skelett-Objektnamen zum Wurzelknochen
 bm.to_mesh(hose.data); bm.free(); hose.data.update()
 hose.name = hose.data.name = "SK_AshBruche_Knie"
 for o in bpy.data.objects:
