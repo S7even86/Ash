@@ -1230,11 +1230,19 @@
    "max": 30
   },
   {
-   "pack": "Eigenbau (Blender aus 730): verbranntes Fleisch",
-   "ordner": [
-    "/Game/Eigenbau/Essen"
+   "pack": "Eigenbau (Blender): verbranntes Fleisch aus 730, einzelnes Ei aus 173",
+   "assets": [
+    {"pfad": "/Game/Eigenbau/Essen/SM_Meat_Burned.SM_Meat_Burned", "paket": null},
+    {"pfad": "/Game/Eigenbau/Essen/SM_Egg_Single.SM_Egg_Single", "paket": null}
    ],
-   "muster": "^SM_",
+   "max": 10
+  },
+  {
+   "pack": "Fische: Fishing System (lebende Fische, Skelett-Modelle, ❓ Lizenz)",
+   "ordner": [
+    "/Game/Vendor/FishingSystem/Fishing/Fish"
+   ],
+   "muster": "^SK_Fish\\d$",
    "max": 10
   }
  ]
