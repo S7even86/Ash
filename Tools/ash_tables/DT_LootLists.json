@@ -9976,5 +9976,231 @@
 				"MaxDecay": -1
 			}
 		]
+	},
+	{
+		"Name": "Ash_Wild_Corn",
+		"LootHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.DT_LootLists'",
+			"RowName": "Ash_Wild_Corn"
+		},
+		"LootItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Corn"
+				},
+				"LootChance": 1,
+				"MinAmount": 2,
+				"MaxAmount": 4,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Building_Farming_Seeds_Corn"
+				},
+				"LootChance": 0.33,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 4,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			}
+		]
+	},
+	{
+		"Name": "Ash_Wild_Turnip",
+		"LootHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.DT_LootLists'",
+			"RowName": "Ash_Wild_Turnip"
+		},
+		"LootItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Beet"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 2,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Building_Farming_Seeds_Beet"
+				},
+				"LootChance": 0.33,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			}
+		]
+	},
+	{
+		"Name": "Ash_Wild_Pumpkin",
+		"LootHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.DT_LootLists'",
+			"RowName": "Ash_Wild_Pumpkin"
+		},
+		"LootItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Pumpkin"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Building_Farming_Seeds_Pumpkin"
+				},
+				"LootChance": 0.33,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			}
+		]
+	},
+	{
+		"Name": "Ash_Wild_Pepper",
+		"LootHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.DT_LootLists'",
+			"RowName": "Ash_Wild_Pepper"
+		},
+		"LootItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_Pepper"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 2,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Building_Farming_Seeds_Pepper"
+				},
+				"LootChance": 0.33,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			}
+		]
+	},
+	{
+		"Name": "Ash_Wild_Cabbage",
+		"LootHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.DT_LootLists'",
+			"RowName": "Ash_Wild_Cabbage"
+		},
+		"LootItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cabbage"
+				},
+				"LootChance": 1,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Building_Farming_Seeds_Cabbage"
+				},
+				"LootChance": 0.33,
+				"MinAmount": 1,
+				"MaxAmount": 1,
+				"MinCharges": -1,
+				"MaxCharges": -1,
+				"MinDurability": -1,
+				"MaxDurability": -1,
+				"MinDecay": -1,
+				"MaxDecay": -1
+			}
+		]
 	}
 ]

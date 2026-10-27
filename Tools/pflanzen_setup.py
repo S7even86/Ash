@@ -15,6 +15,8 @@ import unreal
 
 TAG = "ASH-PFLANZEN"
 TEIL = next((a for a in sys.argv[1:] if not a.endswith(".py")), "bauen")
+# 27.10.: optional Namensliste (bauen Crop_Corn,Crop_Turnip), damit vorhandene Sammelpflanzen nicht neu gespeichert werden
+NUR = next((a.split(",") for a in sys.argv[1:] if not a.endswith(".py") and a != TEIL), None)
 eal = unreal.EditorAssetLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 smes = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
@@ -58,6 +60,12 @@ PLAN = [
     ("Grass_C", "Grass_C", MGE + "WheatGrassB/SM_WheatGrass01_V1", None, "Ash_GrassTuft", 600, KLEIN, None),
     ("Reed_D", "Reed_D", "/Game/Vendor/PN_giantReed/Meshes/Reed_01_01_SM", None, "Ash_Reed", 900, GROSS, None),
     ("Reed_E", "Reed_E", "/Game/Vendor/PN_giantReed/Meshes/Reed_02_03_SM", None, "Ash_Reed", 900, GROSS, None),
+    # 27.10. (S7even: „die Pflanzen soll es ja auch in der Wildnis geben“): Feldfrüchte wild, reife Stufe wie auf dem Beet (Essen-Umzug)
+    ("Crop_Corn", "Crop_Corn", UF + "SM_Corn_B", UF + "SM_Corn_B_Harvested", "Ash_Wild_Corn", 1200, GROSS, None),
+    ("Crop_Turnip", "Crop_Turnip", UF + "SM_Turnip_A", None, "Ash_Wild_Turnip", 1200, KLEIN, None),
+    ("Crop_Pumpkin", "Crop_Pumpkin", UF + "SM_Pumpkin_A", UF + "SM_Pumpkin_A_Harvested", "Ash_Wild_Pumpkin", 1200, GROSS, None),
+    ("Crop_Pepper", "Crop_Pepper", UF + "SM_Pepper_A", UF + "SM_Pepper_A_Harvested", "Ash_Wild_Pepper", 1200, KLEIN, None),
+    ("Crop_Cabbage", "Crop_Cabbage", UF + "SM_Cabbage_A", None, "Ash_Wild_Cabbage", 1200, KLEIN, None),
 ]
 
 
@@ -121,6 +129,8 @@ def violett(src, name):
 def bauen():
     fehlt, fertig = [], []
     for name, teil, src, collected, loot, respawn, cull_cm, art in PLAN:
+        if NUR and name not in NUR:
+            continue
         if not eal.does_asset_exist(src) or (collected and not eal.does_asset_exist(collected)):
             fehlt.append(name)
             print(TAG, "übersprungen, Modell fehlt (Lager-Paket noch nicht in Ash?)", name, src)
@@ -194,7 +204,8 @@ SCHILD = {"Herb_Yarrow": "Schafgarbe", "Herb_Yarrow_B": "Schafgarbe B", "Herb_Ne
           "Berry_Blueberry": "Heidelbeere", "Berry_Raspberry": "Himbeere", "Mushroom_Porcini": "Steinpilz", "Mushroom_Honey": "Hallimasch",
           "Mushroom_FlyAgaric": "Fliegenpilz", "Flax_A": "Flachs", "Flax_B": "Flachs B", "Hemp_A": "Hanf A", "Hemp_B": "Hanf B",
           "Hemp_C": "Hanf C", "Hemp_Starter": "Hanf Setzling", "Bush_Dead": "Reisig-Busch", "Grass_C": "Faser-Gras C",
-          "Reed_D": "Schilf D", "Reed_E": "Schilf E"}
+          "Reed_D": "Schilf D", "Reed_E": "Schilf E", "Crop_Corn": "Mais", "Crop_Turnip": "Rübe", "Crop_Pumpkin": "Kürbis",
+          "Crop_Pepper": "Paprika", "Crop_Cabbage": "Kohl"}
 
 
 def testreihe():

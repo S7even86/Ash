@@ -23,6 +23,7 @@ Urteile: passt / falsch / später
 | D3 | Bereich „Essen und Feld“, Feld (oder eigenes Beet) | Stufen nebeneinander ansehen; am eigenen Beet beim Wachsen zusehen (5 min, mit Dünger schneller) | Mais: Setzling (330) → kleiner Mais (328) → reif (326). Rübe: 524 → 523 → 521. Kürbis: Ranke ohne Frucht (461) → 461 → mit Kürbis (460). Paprika: Setzling (446) → Blüte (438) → reif (437). Kohl: 297 → 296 → 294 | |
 | D4 | Beet | Reife Pflanzen ernten (E) | Mais gibt Mais, Kürbis gibt Kürbis, Paprika gibt Paprika, Rübe gibt Rübe, Kohl gibt den Kohlkopf (753) | |
 | D5 | Beet nach der Ernte | Ansehen, dann 2,5 min warten | Mais, Kürbis und Paprika bleiben als abgeerntete Pflanze stehen (327/461/439) und wachsen nach 150 s wieder; Rübe und Kohl verschwinden | |
+| D7 | Bereich „Essen und Feld“, Spalte „reif (ernten)“ | Wilde Mais-, Rüben-, Kürbis-, Paprika- und Kohlpflanze mit E ernten | Gibt Mais 2–4 (+ Fasern), Rübe 1–2, Kürbis 1, Paprika 1–2, Kohl 1, manchmal einen Samen; Mais, Kürbis und Paprika bleiben abgeerntet stehen, Rübe und Kohl verschwinden; nach 20 min wieder da | |
 | D6 | Beet | Größe der reifen Pflanzen neben der Figur | Passt zum Beet und zur Figur. Bekannt: Mais B ist 3,6 m hoch – bitte sagen, ob zu groß | |
 | E1 | Zwei Fenster (Standalone, 2 Spieler) | Ein Spieler sät und erntet, der zweite sieht zu | Der zweite Spieler sieht dieselben Wachstumsstufen und das Geerntet-Modell | |
 | F1 | Angelplatz (falls vorhanden) | Ein paar Mal angeln | Nur Fisch 1 und Fisch 2 | |

@@ -33,7 +33,11 @@ BODEN = [   # (x, Behälter oder None, Zeile, Nr., Schild)
     (3100.0, None, "Component_ShreddedCorn", 759, "Maisschrot"),
 ]
 STUFEN_X = [4020.0, 3730.0, 3440.0, 3150.0]        # Blick nach Norden: Osten ist links -> Stufe 1 links (Osten), „geerntet“ rechts
-STUFEN = ["Stufe 1", "Stufe 2", "reif", "geerntet"]
+STUFEN = ["Stufe 1", "Stufe 2", "reif (ernten)", "geerntet"]   # kein Gedankenstrich: fehlt in der Schrift der Schilder
+# 27.10. (S7even: „die Pflanzen soll es ja auch in der Wildnis geben“): Spalte „reif“ = echte wilde Sammelpflanze (pflanzen_setup.py),
+# E erntet, danach Geerntet-Modell bzw. weg, nach 20 min wieder da. Die übrigen Spalten bleiben feste Modelle zum Vergleichen.
+WILD = {"Paprika": "Crop_Pepper", "Rübe": "Crop_Turnip", "Kohl": "Crop_Cabbage", "Kürbis": "Crop_Pumpkin", "Mais": "Crop_Corn"}
+RES = "/Game/Ash/Items/Resources/"
 FELD = [   # (y, Pflanze, [(Modell, Nr.) je Stufe; None = keine Stufe]); vorn niedrig, hinten der hohe Mais
     (2500.0, "Paprika", [("SM_Pepper_Starter", 446), ("SM_Pepper_A_Flower", 438), ("SM_Pepper_A", 437), ("SM_Pepper_A_Harvested", 439)]),
     (2800.0, "Rübe", [("SM_Turnip_Starter", 524), ("SM_Turnip_C", 523), ("SM_Turnip_A", 521), None]),
@@ -126,6 +130,12 @@ for y, pflanze, stufen in FELD:
         mesh = unreal.load_asset(UF + m)
         b = mesh.get_bounding_box()
         yaw = 90.0 if (b.max.y - b.min.y) > (b.max.x - b.min.x) else 0.0   # lange Seite in x, quer zu den Reihen
-        modell(f"Feld_{pflanze}_{i + 1}_{nr}", UF + m, unreal.Vector(STUFEN_X[i], y, 0), yaw)
+        if i == 2:
+            a = eas.spawn_actor_from_class(unreal.load_asset(f"{RES}BP_AshCollectable_{WILD[pflanze]}").generated_class(),
+                                           unreal.Vector(STUFEN_X[i], y, 0), unreal.Rotator(roll=0, pitch=0, yaw=yaw))
+            label(a, f"Feld_{pflanze}_{i + 1}_{nr}_Wild")
+            n["Modell"] += 1
+        else:
+            modell(f"Feld_{pflanze}_{i + 1}_{nr}", UF + m, unreal.Vector(STUFEN_X[i], y, 0), yaw)
         schild(f"Feld_{pflanze}_{i + 1}_Nr", str(nr), unreal.Vector(STUFEN_X[i], y - 110, 15), 18.0)
 print(f"{TAG} entfernt {len(weg)}, neu {n} – Karte NICHT gespeichert")

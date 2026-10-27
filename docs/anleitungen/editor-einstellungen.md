@@ -2657,9 +2657,14 @@ Ort: `L_AshTests`, Raum **Bauen**, Westhälfte (x 2950–4240), gleich hinter de
 - **Drei Tische** mit echten Gegenständen (aufheben möglich, beim nächsten Play-Start wieder da): Fleisch 729/730/748/752, Fisch 556/701/558/754,
   Ei 749, gekochtes Ei 172, Mais 199. Die Nummern (Lager-Karte Essen) stehen an der Tischkante.
 - **Dahinter am Boden:** Rübe, Paprika, Kohl in Körben, Kürbis auf einer Kiste, Maisschrot-Sack.
-- **Feld:** je Pflanze eine Reihe (vorn Paprika, Rübe, Kohl, Kürbis, hinten Mais), von links Stufe 1, Stufe 2, reif, geerntet – feste Modelle zum
+- **Feld:** je Pflanze eine Reihe (vorn Paprika, Rübe, Kohl, Kürbis, hinten Mais), von links Stufe 1, Stufe 2, reif, geerntet. Die Spalte **„reif (ernten)“**
+  sind echte **wilde Sammelpflanzen** (`BP_AshCollectable_Crop_*`, E erntet, nach 20 min wieder da); die übrigen Spalten sind feste Modelle zum
   Vergleichen, sie wachsen nicht. Rübe und Kohl haben kein Geerntet-Modell („verschwindet“).
 
 Ändern: `Tools/place_essen_bereich.py` (Listen `TISCHE`, `BODEN`, `FELD`, Lage `TISCH_Y`, `BODEN_Y`, `STUFEN_X`), dann
 `Tools/ue_remote.py G:/Game/Tools/place_essen_bereich.py --project Ash` (kein Play). Das Skript ersetzt nur `Ash_Test_Essen_*` und speichert die
 Karte **nicht** – danach selbst speichern. Die rote Linie über jedem Gegenstand ist die Bodensuche von ESRPG `BP_Item` im Editor.
+
+**Wilde Feldfrüchte** (Mais, Rübe, Kürbis, Paprika, Kohl) sind Sammelpflanzen wie Flachs und Hanf: `Tools/pflanzen_setup.py` (Einträge `Crop_*`;
+`bauen Crop_Corn,…` baut nur diese), Beute `Ash_Wild_*` in `Tools/ash_tables/ash_loot_slice.csv` (wie ESRPG-Wildmais: 1–2 bzw. 2–4 Stück, 33 % Samen).
+Fürs Tal: Foliage-Typen `FT_AshCollectable_Crop_*` in `Ash/Items/Resources` mit dem Foliage-Werkzeug malen; beim Spielen werden sie zu Sammelpflanzen.
