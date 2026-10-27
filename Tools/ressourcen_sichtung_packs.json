@@ -1244,6 +1244,13 @@
    ],
    "muster": "^SK_Fish\\d$",
    "max": 10
+  },
+  {
+   "pack": "Eigenbau (Blender): verdorbenes Fleisch aus 729",
+   "assets": [
+    {"pfad": "/Game/Eigenbau/Essen/SM_Meat_Spoiled.SM_Meat_Spoiled", "paket": null}
+   ],
+   "max": 10
   }
  ]
 }
