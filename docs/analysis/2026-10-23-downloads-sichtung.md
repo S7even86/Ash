@@ -105,3 +105,78 @@ Vor jedem Einbau: Herkunft und Lizenz in `reference/lager-lizenzen.md` eintragen
 - Welche der direkten Verwendungen zuerst: Bett (klein, fertig in einer Sitzung), BCD-Sichtung (Schwert-Kapitel) oder Bandit/Boss-Clips?
 - Herkunft der Pakete vom 22./23.10. für die Lizenzliste nennen (Fab-Bibliothek oder anderswo).
 - Download-Ordner aufräumen: Zips neben entpackten Ordnern (ACF, Open World, MPSurvival, RPG AIO, UMSE, Moore: rund 38 GB doppelt), drei gleiche Konzept-Kopien, drei gleiche EBS-PDFs. Löschen nur auf Ja.
+
+---
+
+## Nachtrag 27.10.2026: Gesamtkatalog und Neuzugänge vom 24.–26.10.
+
+> Chat „Import Lager“. Wieder nur lesend: Zip-Inhaltsverzeichnisse und Ordner ausgezählt, nichts entpackt, nichts ins Lager oder nach Ash kopiert. Bei Paaren aus Zip und entpacktem Ordner wurde nur eine Seite gelesen. Der Ordner wuchs von rund 80 auf **174 GB**, davon 142 GB in `Neuer Ordner`.
+
+### 7. Katalog nach Kategorien (alles im Download-Ordner)
+
+**Legende Stand:** **Lager** = schon in `G:/AshLager` (meist mit Zeile in `reference/lager-lizenzen.md`), **Ash** = schon im Projekt, **neu** = noch nirgends verzeichnet.
+
+| Kategorie | Paket | Engine | Größe | Stand |
+|---|---|---|---|---|
+| Kleidung/Rüstung | Armor Pack 2 – Fantasy RPG | 4.27 | 1,6 GB | Lager 25.10., ✅ Fab |
+| Kleidung/Rüstung | Asian Armour | 5.3 | 2,3 GB | Lager 25.10., ✅ Fab |
+| Kleidung/Rüstung | Cultist | 5.4 | 1,6 GB | Lager 25.10. |
+| Kleidung/Rüstung | Modular Rogue – MetaHuman | 5.5 | 1,8 GB | Lager 25.10. |
+| Kleidung/Rüstung | ROG Accessories and Robes / ROG Armor and Cloth | 5.3 / 5.0 | 6,5 + 8,6 GB | Lager (Armor_Cloth voll seit 25.10.), Ash: Spielerkleidung |
+| Kleidung/Rüstung | `assets/` (Sketchfab: Gambeson, Kettenhaube, Mäntel, Helm, Hauben) | – | 0,85 GB | Sichtung 07.10., Auswahl offen |
+| Figuren/Gegner | **Cursed Legion Pack** (IronSpear: Dark Paladin, Dark Angel, Cursed Knight, Berserker, Old Knight, 39 Animationen, UE5-Mannequin) | 5.5 | 2,5 GB | **neu** |
+| Figuren/Gegner | Charakter-Hilfe `arm-for-tattoo.zip` (Arm-Modell + Tattoo-Textur) | – | 16 MB | **neu** |
+| Tiere | **Farm Animals Pack** (Kuh, Schaf, Ziege, Schwein, Huhn, je 12–43 Animationen) | 4.27 | 1,2 GB | **neu** |
+| Tiere | **Critters Vol. 2 – Crows & Seagulls** (Krähen 9, Möwen 3, Vertex-Animation, sehr billig) | 5.3 | 0,18 GB | **neu** |
+| Waffen | Medieval Armory (22 Schwerter, Stangenwaffen, Schilde) | 4.27 | 1,1 GB | Lager 25.10., ✅ Fab |
+| Waffen | **Generic Medieval Melee Pack** (29 Waffenarten, dazu `Tools`, `Farming`, `Throwing`, 20 Schilde) | 4.27 | 0,7 GB | **neu** |
+| Waffen | **FPS Medieval Weapons – Ultimate Pack** (30 Modelle: Äxte, Schwerter, Sax, Messer, Hellebarden, Schilde) | 4.27 | 2,2 GB | **neu** |
+| Waffen | `sword_08.zip`, `wooden-sword.zip` | – | klein | bekannt |
+| Requisiten | Blacksmith Props – Forge | 5.0 | 2,1 GB | Lager 25.10. |
+| Requisiten | **Medieval Vol. 6 – Food and Feast** (Käselaibe, Brot, Schüsseln, Krüge, Kochstelle, Topf-Gestell, Fässer, Kisten) | 4.27 | 0,56 GB | **neu** |
+| Requisiten | Medieval Storage Props, ROG Medieval Beds | 4.17 / 4.27 | 0,6 + 0,4 GB | Sichtung 23.10., Betten in Ash |
+| Bauen | House Forge – Modular House Building Kit (4 Materialstufen, 13 Häuser, 242 Wikinger-Requisiten) | 5.8 | 5,2 GB | Lager 26.10. |
+| Animationen | Combat Master, BCD, Survival RPG Anim Set, Bossy Enemy, Enemy Warrior, Free100, Motifect (2), `animations.zip` (1.879 FBX), `run_like_hell_v1.fbx` | div. | ~8 GB | alle im Lager |
+| Systeme | Fishing System | 5.2 | 0,37 GB | Lager |
+| Systeme/Vorlagen | ACF Ultimate 4.5, Moore's RPG, UMSE, Combat Game Sample, Massive RPG, RPG AIO, MPSurvival, Ultimate Open World | div. | ~70 GB | Sichtung 23.10.: Referenz |
+| Welt/Wasser | **Oceanology Legacy 5.9.0** (Galidar, Meer mit Wellen, für 5.8 vorkompiliert) | 5.7 + 5.8 | 32,9 GB (dreifach) | **neu** |
+| Welt/Wasser | **Riverology 2.3.0** (Galidar, Flüsse, für 5.8 vorkompiliert) | 5.7 + 5.8 | 22,3 GB (dreifach) | **neu** |
+| Welt/Gelände | **Voxel Plugin Pro Legacy** (4 Fassungen 5.6–5.8, grabbares Gelände) | 5.6–5.8 | 2,6 GB | **neu** |
+| Welt/Gelände | Sensei Terrain EA | 5.8 | 0,1 GB | Sichtung 23.10. |
+| Himmel | Ultra Dynamic Sky 9.7 | 5.5 | 0,4 GB | **in Benutzung** (Kapitel 12 liest das Zip direkt aus `Neuer Ordner/Ok`) |
+| Unterlagen | ESRPG v4/v5, EBS v10 (3×), ASH_Konzept_V1 (3×), Handoff-Notizen, `fab_library.json` (3×) | – | ~50 MB | bekannt |
+| Nicht Ash | TheLastShift (Spiel, Zip + entpackt), JARVIS-Dateien, Installer (Claude, Git, Python, AnyDesk, Ubisoft, Melty, CPU-Z), Sprachmodell `de_DE-thorsten`, Serien (3 Folgen, 1,6 GB), private PDFs (Rechnungen, Anträge) | – | ~12 GB | nicht angefasst |
+
+### 8. Neuzugänge: was sie uns bringen
+
+| Rang | Paket | Nutzen für Ash | Kapitel | Aufwand |
+|---|---|---|---|---|
+| 1 | **Critters – Krähen** | Krähen über Leichen, Grab, Schlachtfeld und Ruine: billige Stimmung im Stil Crimson Desert. Vertex-Animation, also kaum Rechenlast. | Slice 11 Ruine, Tod/Grab | klein |
+| 2 | **Food and Feast** | Essen als Welt-Requisite und Vorbild für Koch-Rezepte: Käse, Brot, Krüge für Wirt und Dorf, Kochstelle und Topf-Gestell fürs Lager. | Slice 12 Dorf/Wirt, Crafting | klein |
+| 3 | **Generic Medieval Melee** | Breite Waffenleiter aus einer Hand (einheitlicher Stil), dazu Werkzeuge und Feldgeräte. Prüfen, ob `Tools`/`Farming` zu Werkzeuge Teil 2 passen (Schaufel, Feldhacke). | 4 Werkzeuge Teil 2, Waffen später | mittel, erst Bildsichtung |
+| 4 | **Farm Animals** | Nutztiere fürs Dorf (Leben in der Welt) und als Jagd- oder Fleischquelle. Tierhaltung selbst steht erst in Phase 3. | Slice 12 Dorf, Phase 3 | mittel (4.27, eigene Skelette) |
+| 5 | **Cursed Legion – Old Knight** | Nur der „Old Knight“ passt zum glaubwürdigen Stil: Kandidat für den General in der Ruine. Dark Angel/Paladin sind zu fantastisch. | Slice 11 Boss | mittel |
+| 6 | **Riverology** | Flüsse fürs neue Tal. Erst beim Talbau am Schluss, gegen das vorhandene Wasser-System auf Epics Water-Plugin abwägen. | Tal am Schluss | groß |
+| 7 | **FPS Medieval Weapons** | Hochauflösende Einzelwaffen, aber Überschneidung mit Medieval Armory. Nur, wenn Armory optisch nicht reicht. | später | – |
+| – | **Oceanology** | Ash hat kein Meer im Slice. Nur nötig, falls Küste oder Boote (Phase 3) kommen. | Phase 3 | – |
+| – | **Voxel Plugin Pro** | Grabbares Gelände passt nicht zu Ash (ESRPG-Abbau, feste Welt), kostet Leistung. Weglassen. | – | – |
+| – | `arm-for-tattoo` | Vorlage, falls die Charakter-Erstellung Tattoos bekommt. | 11 Charakter | klein |
+
+**Herkunft:** Keines der neuen Pakete steht im Fab-Export vom 02.10. (Käufe danach fehlen dort zwangsläufig). Im Cursed Legion Pack liegen fünf Verknüpfungen „Asset Freaks.url“, ein Hinweis auf eine Weitergabe-Seite. Nach der Regel (Platzhalter erlaubt, Herkunft eintragen, vor Release ersetzen) bei der Lager-Aufnahme als ❓ führen.
+
+### 9. Platz: doppelt oder überflüssig (rund 100 GB)
+
+| Was | GB | Hinweis |
+|---|---|---|
+| Oceanology und Riverology: äußeres Zip enthält genau die beiden inneren Zips, die daneben liegen | 27,5 | reine Dublette |
+| Oceanology und Riverology: Fassung 5.7 (Ash läuft auf 5.8) | 14,7 | nicht nötig |
+| Zip neben entpacktem Ordner: Moore, UMSE, Combat Game Sample, Massive RPG, BCD, Combat Master, Food and Feast, beide Waffen-Pakete, TheLastShift, `files` | ~45 | eine Seite reicht |
+| Gleiche Kopien: Konzept 3×, EBS-PDF 3×, `fab_library.json` 3× (zwei gleich), Kindergeld-PDF 2×, `download.pdf` 2× | <0,1 | Ordnung |
+| Voxel Plugin: drei ältere Fassungen im Zip | ~0,8 | nur wenn Voxel bleibt |
+
+**Nicht löschen:** das UDS-Zip (Kapitel 12 liest es) und die Zips der Pakete ohne Fab-Nachweis, die schon im Lager liegen. Das Lager hat keine Sicherung, und am 04.10. mussten kaputte Pakete neu geholt werden. Bei Fab-Käufen geht das über den Launcher, bei Platten-Paketen ist das Zip die einzige Quelle. Besser auf eine Archiv-Platte verschieben als löschen.
+
+### 10. Offen (S7even)
+- Welche Neuzugänge ins Lager? Vorschlag: Krähen und Food and Feast sofort (klein, klarer Nutzen), Generic Melee und Farm Animals erst nach Bildsichtung.
+- Herkunft der Neuzugänge für die Lizenzliste nennen (Fab-Kauf oder anderswo).
+- Aufräumen: S7even hat am 24.10. entschieden, dass der Ordner bleibt, wie er ist. Abschnitt 9 ist nur ein Angebot für den Fall, dass der Platz knapp wird. Nichts ohne Ja.
