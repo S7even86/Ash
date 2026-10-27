@@ -35,6 +35,19 @@ Taetowierung,Taetowierung_Kinn,Kinnrunen,Chin runes,MF,/Game/Ash/Characters/Play
 Taetowierung,Taetowierung_Armbaender,Armbänder,Arm bands,MF,,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Armbaender_Body
 Taetowierung,Taetowierung_Runenaermel,Runenärmel,Rune sleeves,MF,,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Runen_Body
 Taetowierung,Taetowierung_Krieger,Krieger,Warrior,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Stirn,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Armbaender_Body
+Taetowierung,Taetowierung_Waid,Waidstreifen,Woad stripe,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Waid,7,1.0,
+Taetowierung,Taetowierung_Bartrunen,Kieferrunen,Jaw runes,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Bartrunen,7,1.0,
+Taetowierung,Taetowierung_Schlaefen,Schläfenknoten,Temple knots,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Schlaefen,7,1.0,
+Taetowierung,Taetowierung_AermelRechts,Ärmel rechts,Right sleeve,MF,,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_AermelRechts_Body
+Taetowierung,Taetowierung_AermelLinks,Ärmel links,Left sleeve,MF,,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_AermelLinks_Body
+Taetowierung,Taetowierung_AermelBeide,Beide Ärmel,Both sleeves,MF,,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_AermelBeide_Body
+Taetowierung,Taetowierung_Schulter,Schulterrunen,Shoulder runes,MF,,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Schulter_Body
+Taetowierung,Taetowierung_BrustRabe,Brust-Rabe,Chest raven,MF,,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_BrustRabe_Body
+Taetowierung,Taetowierung_Brustknoten,Brustknoten,Chest knot,MF,,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Brustknoten_Body
+Taetowierung,Taetowierung_Weltenbaum,Weltenbaum (Rücken),World tree (back),MF,,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Weltenbaum_Body
+Taetowierung,Taetowierung_Rippen,Rippenrunen,Rib runes,MF,,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Rippen_Body
+Taetowierung,Taetowierung_RunenGanz,Runenlinien (ganz),Rune lines (full),MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Kinn,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_RunenGanz_Body
+Taetowierung,Taetowierung_Kriegsbemalung,Kriegsbemalung,War paint,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Waid,7,1.0,/Game/Ash/Characters/Player/Figur/Masken/T_AshTattoo_Kriegsbemalung_Body
 Sommersprossen,Sommersprossen_Keine,Keine,None,MF,,8,,
 Sommersprossen,Sommersprossen_Leicht,Leicht,Light,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshFreckles_Leicht,9,0.35,
 Sommersprossen,Sommersprossen_Stark,Stark,Strong,MF,/Game/Ash/Characters/Player/Figur/Masken/T_AshFreckles_Stark,10,0.6,

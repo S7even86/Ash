@@ -21,7 +21,8 @@ import unreal
 
 TAG = "ASH-FIGURCHECK"
 PART = sys.argv[1] if len(sys.argv) > 1 else "teile"
-FELDER = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augenfarbe", "Narbe", "Taetowierung", "Sommersprossen", "Alter", "Schmutz"]
+FELDER = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augenfarbe", "Narbe", "Taetowierung", "Sommersprossen", "Alter", "Schmutz",
+          "Taetowierung2", "Taetowierung3", "Tattoofarbe", "Tattoofarbe2", "Tattoofarbe3"]   # 27.10.
 TEILE = list(csv.DictReader(open("G:/Game/Tools/ash_tables/ash_figur_teile.csv", encoding="utf-8")))
 FARBEN = list(csv.DictReader(open("G:/Game/Tools/ash_tables/ash_figur_farben.csv", encoding="utf-8")))
 GROOMS_KOPF = {(g["kopf"], g["groom"]): g["asset"] for g in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_figur_grooms.csv", encoding="utf-8"))} if os.path.exists("G:/Game/Tools/ash_tables/ash_figur_grooms.csv") else {}
@@ -119,7 +120,9 @@ elif PART == "teile":
     # Aufgabe 3: SetzeFigurLokal mit Testwahl -> Kopf, Grooms (angepasste Kopie je Kopf), Bindung, Farben; Haar_Keins -> Groom leer
     TESTWAHL = dict(Kopf="Kopf_K1", Hautton="Haut_Dunkel", Haar="Haar_BuzzCut", Haarfarbe="Haarfarbe_Rot", Bart="Bart_Kurz",
                     Bartfarbe="Haarfarbe_Schwarz", Brauen="Brauen_Dense", Augenfarbe="Augen_Blau",
-                    Narbe="Narbe_Braue", Taetowierung="Taetowierung_Krieger", Sommersprossen="Sommersprossen_Stark", Alter="Alter_Jung", Schmutz="Schmutz_Stark")
+                    Narbe="Narbe_Braue", Taetowierung="Taetowierung_Krieger", Sommersprossen="Sommersprossen_Stark", Alter="Alter_Jung", Schmutz="Schmutz_Stark",
+                    Taetowierung2="Taetowierung_BrustRabe", Taetowierung3="Taetowierung_Waid",
+                    Tattoofarbe="Tattoo_Schwarz", Tattoofarbe2="Tattoo_Roetel", Tattoofarbe3="Tattoo_Waid")
     ROT_P1 = float(zeile("Haarfarbe_Rot")["p1"]); BLAU_HUE = float(zeile("Augen_Blau")["p1"])   # Sollwerte aus der Farbtabelle (26.10.: hairMelanin, eigene Augen-Instanz)
 
     def param_skalar(comp, slot_name, param):
@@ -177,6 +180,22 @@ elif PART == "teile":
         bt = bm.get_texture_parameter_value("AshTattoo") if isinstance(bm, unreal.MaterialInstanceDynamic) else None
         if not bt or bt.get_name() != name_of(zeile("Taetowierung_Krieger")["material"]) or abs(bm.get_scalar_parameter_value("AshTattooStrength") - 1.0) > 0.02:
             err(f"Körper: Arm-Tätowierung fehlt (Maske {bt.get_name() if bt else None})")
+        # 27.10.: Tattoo 2 (Brust-Rabe, Körper, Rötel), Tattoo 3 (Waidstreifen, Gesicht, Waidblau), Tattoo 1 in Schwarz
+        farb = {r["row"]: r["hex"] for r in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_figur_farben.csv", encoding="utf-8"))}
+        def lin(h):
+            h = h.lstrip("#"); c = [int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+            return [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+        for mat, n, row, maske_spalte, farbe in ((bm, "2", "Taetowierung_BrustRabe", "material", "Tattoo_Roetel"),
+                                                (hm, "3", "Taetowierung_Waid", "asset", "Tattoo_Waid"),
+                                                (hm, "", "Taetowierung_Krieger", "asset", "Tattoo_Schwarz")):
+            if not isinstance(mat, unreal.MaterialInstanceDynamic):
+                err(f"Tattoo {n or 1}: keine dynamische Instanz"); continue
+            t = mat.get_texture_parameter_value(f"AshTattoo{n}")
+            if not t or t.get_name() != name_of(zeile(row)[maske_spalte]) or abs(mat.get_scalar_parameter_value(f"AshTattooStrength{n}") - 1.0) > 0.02:
+                err(f"Tattoo {n or 1}: Maske {t.get_name() if t else None} / Stärke {mat.get_scalar_parameter_value(f'AshTattooStrength{n}')}, erwartet {row}")
+            c = mat.get_vector_parameter_value(f"AshTattooColor{n}")
+            if sum(abs(a - b) for a, b in zip((c.r, c.g, c.b), lin(farb[farbe]))) > 0.02:
+                err(f"Tattoo {n or 1}: Farbe {c.r:.3f},{c.g:.3f},{c.b:.3f}, erwartet {farbe}")
 
     def pruefe_kahl():
         g = teil("MH_Hair", pawn())

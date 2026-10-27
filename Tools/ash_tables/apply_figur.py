@@ -11,7 +11,8 @@
 #   FarbenArt/FarbenZeile (Name), FarbenName (String), FarbenFarbe (LinearColor), FarbenP1/FarbenP2 (float)
 #   BindKopf/BindGroom (Name), BindAsset (Object = Bindung), BindGroomAsset (Object = angepasste Groom-Kopie des Kopfes; leer = Groom aus TeileAsset)
 # Feldfolge der Wahl (Index = Feld), gleichlautend in check_figur.py, add_figur.mjs, add_figur_menu.mjs:
-FELDER = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augenfarbe", "Narbe", "Taetowierung", "Sommersprossen", "Alter", "Schmutz"]
+FELDER = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augenfarbe", "Narbe", "Taetowierung", "Sommersprossen", "Alter", "Schmutz",
+          "Taetowierung2", "Taetowierung3", "Tattoofarbe", "Tattoofarbe2", "Tattoofarbe3"]   # 27.10.: drei Tattoos, je eigene Farbe
 # Material-Parameter (Aufgabe 3 Schritt 1 prüft die Namen am Haar-Material):
 HAAR_PARAM = {"p1": "Melanin", "p2": "Redness"}
 AUGEN_PARAM = {"p1": "Iris Primary Color Hue", "p2": "Iris Primary Color Value"}
@@ -30,7 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDER = "/Game/Ash/Characters/Player/Figur"
 AC = f"{FOLDER}/AC_AshFigur"
 ARTEN_TEILE = ("Kopf", "Haar", "Bart", "Brauen", "Narbe", "Taetowierung", "Sommersprossen", "Alter", "Schmutz")  # Teil 2: Auflagen (asset = Maske, staerke)
-ARTEN_FARBEN = ("Hautton", "Haarfarbe", "Augenfarbe")
+ARTEN_FARBEN = ("Hautton", "Haarfarbe", "Augenfarbe", "Tattoofarbe")
 eal = unreal.EditorAssetLibrary
 dry, check = "--dry" in sys.argv, "--check" in sys.argv
 
@@ -116,6 +117,7 @@ soll = {
     "SommersprossenZeilen": [r["row"] for r in teile if r["art"] == "Sommersprossen"],
     "AlterZeilen": [r["row"] for r in teile if r["art"] == "Alter"],
     "SchmutzZeilen": [r["row"] for r in teile if r["art"] == "Schmutz"],
+    "TattoofarbeZeilen": [r["row"] for r in farben if r["art"] == "Tattoofarbe"],   # 27.10.
 }
 farbwerte = [hex_farbe(r["hex"]) for r in farben]
 
@@ -160,7 +162,7 @@ if check:
 if fehlt:
     raise RuntimeError(f"{TAG}: Dateien fehlen: {fehlt}")
 bp.modify()
-for k in ("TeileArt", "TeileZeile", "TeileGeschlecht", "FarbenArt", "FarbenZeile", "BindKopf", "BindGroom", "BindSchluessel", "KopfZeilen", "HaarZeilen", "BartZeilen", "BrauenZeilen", "HauttonZeilen", "HaarfarbeZeilen", "AugenZeilen", "NarbeZeilen", "TaetowierungZeilen", "SommersprossenZeilen", "AlterZeilen", "SchmutzZeilen"):
+for k in ("TeileArt", "TeileZeile", "TeileGeschlecht", "FarbenArt", "FarbenZeile", "BindKopf", "BindGroom", "BindSchluessel", "KopfZeilen", "HaarZeilen", "BartZeilen", "BrauenZeilen", "HauttonZeilen", "HaarfarbeZeilen", "AugenZeilen", "NarbeZeilen", "TaetowierungZeilen", "SommersprossenZeilen", "AlterZeilen", "SchmutzZeilen", "TattoofarbeZeilen"):
     cdo.set_editor_property(k, [unreal.Name(x) for x in soll[k]])
 for k in ("TeileName", "FarbenName"):
     cdo.set_editor_property(k, list(soll[k]))

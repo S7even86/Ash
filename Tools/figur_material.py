@@ -6,6 +6,7 @@
 #   koerper  – M_AshSkinBaked (Kleidung) bekommt die Schmutz-Schicht (AshDirt, AshDirtStrength) zwischen Break und Make
 #   alter    – Alter voll an Gesicht und Körper: fahler, Altersflecken (AshAgeSpots), matter (27.10.; nach gesicht/koerper)
 #   tattoo_koerper – Körper bekommt die Tattoo-Schicht (Arm-Motive, 27.10.; nach alter)
+#   tattoo3  – Tattoo-Schichten 2 und 3 (Maske, Stärke, Farbe) in Gesicht und Körper (27.10.; nach tattoo_koerper)
 #   check    – Parameter vorhanden, Instanzen kompiliert -> ASH-FIGURMAT PASSED | FAILED
 # Mehrfach ausführbar (Vorhandenes bleibt). Aufruf: ue_remote.py "G:/Game/Tools/figur_material.py gesicht" --timeout 300  (Editor offen, kein Play)
 # Muster: Tools/kleidung_setup.py Teil material (Break/Make, weil das Epic-Material gebündelte Materialattribute nutzt).
@@ -321,6 +322,65 @@ elif TEIL == "tattoo_koerper":
         mi = unreal.load_asset(p)
         if mi:
             mel.update_material_instance(mi); eal.save_loaded_asset(mi, only_if_is_dirty=False)
+elif TEIL == "tattoo3":
+    # 27.10. (S7even: drei Tattoos zum Mischen, jedes einzeln färbbar): Tattoo-Schichten 2 und 3 in Gesicht und Körper, je Maske, Stärke, Farbe.
+    # Gesicht: direkt hinter Schicht 1 (unter Narbe/Schmutz) – Narben-Knoten hängen danach an Schicht 3. Körper: hinter Schicht 1 (Teil tattoo_koerper).
+    def knoten_bei(m, cls, x, y):
+        for e in mel.get_material_expressions(m):
+            if isinstance(e, cls) and e.get_editor_property("material_expression_editor_x") == x \
+                    and e.get_editor_property("material_expression_editor_y") == y:
+                return e
+        raise RuntimeError(f"{TAG}: kein {cls.__name__} bei {x},{y} in {m.get_name()}")
+
+    def tattoo_schicht(m, src, n, x, y):
+        tex = expr(m, unreal.MaterialExpressionTextureSampleParameter2D, x - 700, y, parameter_name=f"AshTattoo{n}", group=GRUPPE,
+                   sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_MASKS, texture=unreal.load_asset(SCHWARZ))
+        st = expr(m, unreal.MaterialExpressionScalarParameter, x - 700, y + 180, parameter_name=f"AshTattooStrength{n}", group=GRUPPE, default_value=0.0)
+        col = expr(m, unreal.MaterialExpressionVectorParameter, x - 450, y - 160, parameter_name=f"AshTattooColor{n}", group=GRUPPE,
+                   default_value=unreal.LinearColor(0.03, 0.04, 0.08, 1.0))
+        a = expr(m, unreal.MaterialExpressionMultiply, x - 450, y + 60)
+        mel.connect_material_expressions(tex, "R", a, "A"); mel.connect_material_expressions(st, "", a, "B")
+        l = expr(m, unreal.MaterialExpressionLinearInterpolate, x, y)
+        mel.connect_material_expressions(src, "", l, "A"); mel.connect_material_expressions(col, "", l, "B")
+        mel.connect_material_expressions(a, "", l, "Alpha")
+        return l
+
+    m = unreal.load_asset(f"{MATDIR}/M_AshFaceBaked")
+    vorh = vorhandene(m)
+    if "AshTattoo2" in vorh:
+        print(TAG, "Gesicht: Tattoo 2/3 schon vorhanden")
+    else:
+        yt = vorh["AshTattoo"].get_editor_property("material_expression_editor_y")
+        ys = vorh["AshScar"].get_editor_property("material_expression_editor_y")
+        t1 = knoten_bei(m, unreal.MaterialExpressionLinearInterpolate, -1200, yt)
+        narbe_mult = knoten_bei(m, unreal.MaterialExpressionMultiply, -1450, ys - 100)
+        narbe_lerp = knoten_bei(m, unreal.MaterialExpressionLinearInterpolate, -1200, ys)
+        t2 = tattoo_schicht(m, t1, "2", -3200, yt)
+        t3 = tattoo_schicht(m, t2, "3", -3200, yt + 260)
+        ok = (mel.connect_material_expressions(t3, "", narbe_mult, "A"), mel.connect_material_expressions(t3, "", narbe_lerp, "A"))
+        print(TAG, "Gesicht: Tattoo 2/3 gebaut, Narbe umgehängt", ok)
+    mel.recompile_material(m)
+    print(TAG, "Gesicht gespeichert", eal.save_loaded_asset(m, only_if_is_dirty=False))
+    for n in (1, 2, 3, 4):
+        mi = unreal.load_asset(f"{MATDIR}/MI_AshFace_K{n}")
+        if mi:
+            mel.update_material_instance(mi); eal.save_loaded_asset(mi, only_if_is_dirty=False)
+    m = unreal.load_asset(KOERPER_M)
+    vorh = vorhandene(m)
+    if "AshTattoo2" in vorh:
+        print(TAG, "Körper: Tattoo 2/3 schon vorhanden")
+    else:
+        mk = next(e for e in mel.get_material_expressions(m) if isinstance(e, unreal.MaterialExpressionMakeMaterialAttributes))
+        t1 = knoten_bei(m, unreal.MaterialExpressionLinearInterpolate, -150, -1400)
+        t2 = tattoo_schicht(m, t1, "2", 400, -1400)
+        t3 = tattoo_schicht(m, t2, "3", 950, -1400)
+        print(TAG, "Körper: Tattoo 2/3 gebaut", mel.connect_material_expressions(t3, "", mk, "BaseColor"))
+    mel.recompile_material(m)
+    print(TAG, "Körper gespeichert", eal.save_loaded_asset(m, only_if_is_dirty=False))
+    for p in ("/Game/Ash/Characters/Player/Kleidung/MI_AshBody_Base", "/Game/MetaHumans/MH_Ash_M/Body/Materials/MI_Body_Baked"):
+        mi = unreal.load_asset(p)
+        if mi:
+            mel.update_material_instance(mi); eal.save_loaded_asset(mi, only_if_is_dirty=False)
 elif TEIL == "check":
     fehler = []
     m = unreal.load_asset(f"{MATDIR}/M_AshFaceBaked")
@@ -340,6 +400,13 @@ elif TEIL == "check":
     k = unreal.load_asset(KOERPER_M)
     if k is None or "AshDirt" not in [str(n) for n in mel.get_texture_parameter_names(k)]:
         fehler.append("Körper ohne AshDirt")
+    # 27.10.: drei Tattoo-Schichten mit Farbe in Gesicht und Körper
+    for mat in (m, k):
+        if mat is None: continue
+        sc = [str(n) for n in mel.get_scalar_parameter_names(mat)]; te = [str(n) for n in mel.get_texture_parameter_names(mat)]; ve = [str(n) for n in mel.get_vector_parameter_names(mat)]
+        for n in ("", "2", "3"):
+            if f"AshTattoo{n}" not in te or f"AshTattooStrength{n}" not in sc or f"AshTattooColor{n}" not in ve:
+                fehler.append(f"{mat.get_name()}: Tattoo-Schicht {n or '1'} unvollständig")
     for n in ("T_AshMask_Black", "T_AshDirt_Face", "T_AshDirt_Body", "T_AshScar_Braue", "T_AshTattoo_Stirn"):
         if not eal.does_asset_exist(f"{MASKEN}/{n}"): fehler.append(f"Maske {n} fehlt")
     for f in fehler: print(TAG, "FEHLER", f)

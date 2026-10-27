@@ -146,9 +146,11 @@ const PAUSE = `${MENUDIR}/WBP_AshPauseMenu.WBP_AshPauseMenu`;
 // Vorschau-Figur (ESRPG CharacterReference) und ihr Figur-Bauteil
 const VORSCHAU = `(Class|UIMainMenu|GetCharacterReference :self ${MENU})`;
 const AC_OF = ch => `(Utilities|Casting|CastToAC_AshFigur :Object (Actor|GetComponentbyClass :self ${ch} :ComponentClass "${AC_C}"))`;
-const ZEILEN = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augen", "Narbe", "Taetowierung", "Sommersprossen", "Alter", "Schmutz"];  // Teil 2: 8–12
-const LISTE = ["KopfZeilen", "HauttonZeilen", "HaarZeilen", "HaarfarbeZeilen", "BartZeilen", "HaarfarbeZeilen", "BrauenZeilen", "AugenZeilen", "NarbeZeilen", "TaetowierungZeilen", "SommersprossenZeilen", "AlterZeilen", "SchmutzZeilen"];
-const LABEL = ["KOPF", "HAUT", "HAAR", "HAARFARBE", "BART", "BARTFARBE", "BRAUEN", "AUGEN", "NARBE", "TÄTOWIERUNG", "SOMMERSPROSSEN", "ALTER", "SCHMUTZ"];
+const ZEILEN = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augen", "Narbe", "Taetowierung", "Sommersprossen", "Alter", "Schmutz",  // Teil 2: 8–12
+  "Taetowierung2", "Taetowierung3", "Tattoofarbe", "Tattoofarbe2", "Tattoofarbe3"];  // 27.10.: 13–17, drei Tattoos je mit Farbe
+const LISTE = ["KopfZeilen", "HauttonZeilen", "HaarZeilen", "HaarfarbeZeilen", "BartZeilen", "HaarfarbeZeilen", "BrauenZeilen", "AugenZeilen", "NarbeZeilen", "TaetowierungZeilen", "SommersprossenZeilen", "AlterZeilen", "SchmutzZeilen",
+  "TaetowierungZeilen", "TaetowierungZeilen", "TattoofarbeZeilen", "TattoofarbeZeilen", "TattoofarbeZeilen"];
+const LABEL = ["KOPF", "HAUT", "HAAR", "HAARFARBE", "BART", "BARTFARBE", "BRAUEN", "AUGEN", "NARBE", "TÄTOWIERUNG", "SOMMERSPROSSEN", "ALTER", "SCHMUTZ", "TÄTOWIERUNG 2", "TÄTOWIERUNG 3", "FARBE", "FARBE", "FARBE"];
 const PAD = (l, t, r, b, extra = {}) => ({ padding: { left: l, top: t, right: r, bottom: b }, ...extra });
 const DECO = { visibility: "HitTestInvisible" };
 const NOHIT = { visibility: "SelfHitTestInvisible" };
@@ -174,7 +176,7 @@ if (step("widgets")) {
     ["Button", "Tile0", "Tiles", { visibility: "Collapsed" }],
     ["Button", "Tile1", "Tiles", { visibility: "Collapsed" }],
     ["VerticalBox", "FigurCol", "Tiles", NOHIT, PAD(0, 0, 0, 0, { ...MID_V, ...GROW })],
-    ["HorizontalBox", "FRowG", "FigurCol", NOHIT, PAD(0, 4, 0, 10)],
+    ["HorizontalBox", "FRowG", "FigurCol", NOHIT, PAD(0, 2, 0, 6)],
     ["Button", "FPrevG", "FRowG", null, MID_V, true],
     ["TextBlock", "FPrevTextG", "FPrevG", { text: "‹", ...DECO }, PAD(10, 2, 10, 2), true],
     ["TextBlock", "FLabelG", "FRowG", { text: "GESCHLECHT", ...DECO }, PAD(10, 0, 10, 0, MID_V), true],
@@ -183,7 +185,7 @@ if (step("widgets")) {
     ["Button", "FNextG", "FRowG", null, MID_V, true],
     ["TextBlock", "FNextTextG", "FNextG", { text: "›", ...DECO }, PAD(10, 2, 10, 2), true],
     ...ZEILEN.map((z, i) => [
-      ["HorizontalBox", `FRow${i}`, "FigurCol", NOHIT, PAD(0, 4, 0, 4)],
+      ["HorizontalBox", `FRow${i}`, "FigurCol", NOHIT, PAD(0, 1, 0, 1)],
       ["Button", `FPrev${i}`, `FRow${i}`, null, MID_V, true],
       ["TextBlock", `FPrevText${i}`, `FPrev${i}`, { text: "‹", ...DECO }, PAD(10, 2, 10, 2), true],
       ["TextBlock", `FLabel${i}`, `FRow${i}`, { text: LABEL[i], ...DECO }, PAD(10, 0, 10, 0, MID_V), true],
@@ -192,11 +194,11 @@ if (step("widgets")) {
       ["Button", `FNext${i}`, `FRow${i}`, null, MID_V, true],
       ["TextBlock", `FNextText${i}`, `FNext${i}`, { text: "›", ...DECO }, PAD(10, 2, 10, 2), true]]).flat(),
     // Name (26.10.): Feld unter den Zeilen; leer = Steam-Name (Hinweistext). Schrift/Hintergrund setzt setup_figur.py namensfeld.
-    ["HorizontalBox", "FRowN", "FigurCol", NOHIT, PAD(0, 8, 0, 4)],
+    ["HorizontalBox", "FRowN", "FigurCol", NOHIT, PAD(0, 6, 0, 2)],
     ["SizeBox", "FLabelBoxN", "FRowN", { ...SIZE(150, null), ...DECO }, MID_V],
     ["TextBlock", "FLabelN", "FLabelBoxN", { text: "NAME", ...DECO }, PAD(10, 0, 10, 0, MID_V), true],
     ["EditableTextBox", "NameFeld", "FRowN", { minimumDesiredWidth: 200.0 }, PAD(10, 0, 10, 0, { ...MID_V, ...GROW }), true],
-    ["HorizontalBox", "FigurBtns", "FigurCol", NOHIT, PAD(0, 14, 0, 0)],
+    ["HorizontalBox", "FigurBtns", "FigurCol", NOHIT, PAD(0, 8, 0, 0)],
     ...[["FDreheL", "‹ DREHEN"], ["FDreheR", "DREHEN ›"], ["FGesicht", "GESICHT"], ["FZufall", "ZUFALL"]].map(([n, t]) => [
       ["Button", n, "FigurBtns", null, PAD(0, 0, 10, 0), true],
       ["TextBlock", `${n}Text`, n, { text: t, ...DECO }, PAD(14, 6, 14, 6), true]]).flat()]);
@@ -218,6 +220,11 @@ if (step("widgets")) {
       await call("MoveWidget", { widgetBlueprint: { refPath: B }, widget: W3(n).widget, newParent: W3(`FRow${i}`).widget, childIndex: 9 }, UMG);
     }
     await call("set_properties", { instance: W3(`FVal${i}`).widget, values: JSON.stringify({ justification: "Center" }) }, OT);
+  }
+  // 27.10.: Reihenfolge der Zeilen (Tattoo 1/2/3 je mit ihrer Farbe darunter), dann Name und Knöpfe. Jedes Element ans Ende hängen.
+  for (const n of ["FRowG", ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 15, 13, 16, 14, 17, 10, 11, 12].map(i => `FRow${i}`), "FRowN", "FigurBtns"]) {
+    const ws4 = await tree(B); const W4 = x => ws4.find(w => w.widgetName === x);
+    await call("MoveWidget", { widgetBlueprint: { refPath: B }, widget: W4(n).widget, newParent: W4("FigurCol").widget, childIndex: 99 }, UMG);
   }
   await build(B, [["HorizontalBox", "Head", "Root", NOHIT, PAD(0, 0, 0, 2)], ["TextBlock", "PlayerText", "Root", null, PAD(0, 0, 0, 16)]]);
 }
@@ -318,13 +325,13 @@ if (step("funktionen")) {
       (CallFunction|FigurAnwenden)
       (CallFunction|FigurAnzeigen)
       ; Kamera: Hautton = ganze Figur; Tätowierung (Arme), Alter, Schmutz (Körper) lassen sie stehen (S7even 27.10.); sonst Gesicht
-      (if (not (or (== Zeile 9) (or (== Zeile 11) (== Zeile 12))))
+      (if (not (or (== Zeile 9) (or (== Zeile 11) (>= Zeile 12))))
         (CallFunction|FigurGesicht :An (!= Zeile 1))))))`);
   await writeFn(B, "FigurZufall", [], `(fn FigurZufall ()
   (bind ac (CallFunction|FigurAC))
   (if ${OK("ac")}
     ${ZEILEN.map((z, i) => `(bind l${i} (Class|ACAshFigur|ListeVon :self ac :Zeile ${i}))
-    (Utilities|Array|SetArrayElem :TargetArray ${HV("FigurWahl")} :Index ${i} :Item (Utilities|Array|Get(acopy) l${i} (Math|Random|RandomIntegerinRange 0 (- (Utilities|Array|Length l${i}) 1))) :bSizeToFit true)`).join("\n    ")}
+    (Utilities|Array|SetArrayElem :TargetArray ${HV("FigurWahl")} :Index ${i} :Item (Utilities|Array|Get(acopy) l${i} ${i === 13 || i === 14 ? `(select (== (Math|Random|RandomIntegerinRange 0 3) 0) (Math|Random|RandomIntegerinRange 0 (- (Utilities|Array|Length l${i}) 1)) 0)` : `(Math|Random|RandomIntegerinRange 0 (- (Utilities|Array|Length l${i}) 1))`}) :bSizeToFit true)`).join("\n    ")}
     (CallFunction|FigurAnwenden)
     (CallFunction|FigurAnzeigen)
     (CallFunction|FigurGesicht :An false)))`);

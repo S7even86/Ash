@@ -211,6 +211,124 @@ for i, rune in enumerate(RUNEN[:6]):
         d.line((x0 + a[0] * s * 0.7, y0 + i * s * 1.15 + a[1] * s, x0 + b[0] * s * 0.7, y0 + i * s * 1.15 + b[1] * s), fill=255, width=9)
 ergebnis["T_AshTattoo_Runen_Body"] = arm_tusche(im, ImageChops.add(oberarm, unterarm))
 
+# ---- 27.10. nachts: mehr Motive (Plan docs/superpowers/plans/2026-10-27-charakter-tattoos.md, Aufgabe 5; Auswahl selbst, S7even) ----
+# Lage in der Körper-UV, gemessen mit Tools/blender/uv_lage.py am vollen Körper (MH_Ash_M_Body_voll.fbx):
+#   Brust/Bauch = obere Mittel-Insel, aufrecht: Schlüsselbein v 0.14 (z 147), Brust v 0.20, Bauch v 0.36 (z 111), Breite x 0.35–0.65.
+#   Rücken = untere Mittel-Insel, KOPFSTEHEND: Kreuz v 0.43 (z 110), Schulterblätter v 0.62, Nacken v 0.70 (z 150).
+#   Linke Bildhälfte = rechter Arm der Figur (Figur schaut nach -Y, rechts = -X).
+torso = bereich("Torso")
+arme = ImageChops.add(oberarm, unterarm)
+def body_tusche(im, maske, spiegeln=False):
+    if spiegeln:
+        im = ImageChops.add(im, im.transpose(Image.FLIP_LEFT_RIGHT))
+    return ImageChops.multiply(ImageChops.multiply(weich(im, 1.6), maske), tinte_k)
+def runenreihe(d, x0, y0, s, anzahl, start=0, dy=1.15, w=9, aufwaerts=False):
+    for i in range(anzahl):
+        rune = RUNEN[(start + i) % len(RUNEN)]
+        for (a, b) in rune:
+            ay, by = (1 - a[1], 1 - b[1]) if aufwaerts else (a[1], b[1])
+            d.line((x0 + a[0] * s * 0.7, y0 + i * s * dy + ay * s, x0 + b[0] * s * 0.7, y0 + i * s * dy + by * s), fill=255, width=w)
+
+# Ärmel: geflochtene Bänder dicht übereinander von der Schulter bis zum Handgelenk (rechter Arm = linke Bildhälfte)
+im, d = neu()
+for k, v in enumerate([0.045 + i * 0.042 for i in range(9)]):
+    zopf(d, *uv(0.0, 0)[:1], uv(0.37, 0)[0], uv(0, v)[1], 18, 52 if k % 2 else 60, 10, rand=(k in (0, 8)))
+aermel_r = ImageChops.multiply(weich(im, 1.6), arme)
+ergebnis["T_AshTattoo_AermelRechts_Body"] = ImageChops.multiply(aermel_r, tinte_k)
+ergebnis["T_AshTattoo_AermelLinks_Body"] = ImageChops.multiply(aermel_r.transpose(Image.FLIP_LEFT_RIGHT), tinte_k)
+ergebnis["T_AshTattoo_AermelBeide_Body"] = ImageChops.multiply(ImageChops.add(aermel_r, aermel_r.transpose(Image.FLIP_LEFT_RIGHT)), tinte_k)
+# Schulterrunen: Runenkreis außen an beiden Schultern
+im, d = neu(); cx, cy = uv(0.17, 0.085); R = 85
+d.ellipse((cx - R, cy - R, cx + R, cy + R), outline=255, width=8); d.ellipse((cx - R + 22, cy - R + 22, cx + R - 22, cy + R - 22), outline=255, width=5)
+for k in range(8):
+    b = k * math.pi / 4 + 0.2
+    rx, ry = cx + (R - 11) * math.cos(b), cy + (R - 11) * math.sin(b)
+    d.line((rx - 9 * math.sin(b), ry + 9 * math.cos(b), rx + 9 * math.sin(b), ry - 9 * math.cos(b)), fill=255, width=6)
+runenreihe(d, cx - 18, cy - 36, 36, 2, start=6, dy=1.05, w=7)
+ergebnis["T_AshTattoo_Schulter_Body"] = body_tusche(im, arme, spiegeln=True)
+# Brust-Rabe: Rumpf mittig, Schwingen über beide Brusthälften, Schwanz zum Bauch
+im, d = neu(); cx, cy = uv(0.5, 0.195)
+d.ellipse((cx - 26, cy - 60, cx + 26, cy + 70), fill=255)                      # Leib
+d.ellipse((cx - 20, cy - 108, cx + 20, cy - 62), fill=255)                     # Kopf
+d.polygon([(cx - 8, cy - 92), (cx + 8, cy - 92), (cx, cy - 132)], fill=255)    # Schnabel nach oben
+for seite in (-1, 1):
+    for k in range(9):
+        b = math.radians(-20 + k * 13)                                         # Federn fächern nach außen/unten
+        l = 260 - k * 16
+        ex, ey = cx + seite * l * math.cos(b), cy - 30 + l * math.sin(b) * 0.9
+        keil(d, (cx + seite * 20, cy - 30 + k * 8), (ex, ey), 14, 2)
+for k in (-1, 0, 1):
+    keil(d, (cx, cy + 60), (cx + k * 34, cy + 190), 14, 3)                       # Schwanzfedern
+d.ellipse((cx - 6, cy - 92, cx + 6, cy - 80), fill=0)                          # Auge
+ergebnis["T_AshTattoo_BrustRabe_Body"] = body_tusche(im, torso)
+# Brustknoten: großer Runenkreis mitten auf der Brust
+im, d = neu(); cx, cy = uv(0.5, 0.215); R = 150
+for r, w in ((R, 10), (R - 28, 6), (46, 8)):
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=255, width=w)
+for k in range(16):
+    b = k * math.pi / 8
+    d.line((cx + 46 * math.cos(b), cy + 46 * math.sin(b), cx + (R - 28) * math.cos(b), cy + (R - 28) * math.sin(b)), fill=255, width=6 if k % 2 else 9)
+for k in range(8):
+    b = k * math.pi / 4 + math.pi / 8; qx, qy = cx + (R - 14) * math.cos(b), cy + (R - 14) * math.sin(b)
+    d.ellipse((qx - 7, qy - 7, qx + 7, qy + 7), fill=255)
+ergebnis["T_AshTattoo_Brustknoten_Body"] = body_tusche(im, torso)
+# Weltenbaum auf dem Rücken: Wurzeln am Kreuz, Krone zwischen den Schulterblättern (Insel kopfstehend: „oben“ am Körper = +v im Bild)
+im, d = neu()
+def ast(x, y, b, l, w, tiefe):
+    ex, ey = x + l * math.sin(b), y + l * math.cos(b)
+    keil(d, (x, y), (ex, ey), w, max(1.5, w * 0.6))
+    if tiefe:
+        for db in (-0.45, 0.4):
+            ast(ex, ey, b + db + tz.uniform(-0.12, 0.12), l * 0.72, w * 0.62, tiefe - 1)
+bx, by = uv(0.5, 0.50)
+keil(d, (bx, by), (bx, uv(0, 0.585)[1]), 22, 15)                                # Stamm
+ast(bx, uv(0, 0.585)[1], 0.0, 70, 15, 5)                                       # Krone nach „oben“ (+v)
+for b in (-2.5, -2.9, 2.9, 2.5, 3.14):
+    ast(bx, by, b, 60, 12, 2)                                                  # Wurzeln nach „unten“ (−v)
+d.ellipse((bx - 150, uv(0, 0.565)[1] - 150, bx + 150, uv(0, 0.565)[1] + 150), outline=255, width=7)
+ergebnis["T_AshTattoo_Weltenbaum_Body"] = body_tusche(im, torso)
+# Rippenrunen: Runenreihe an der rechten Rippenseite (vorn, Inselrand links)
+im, d = neu(); runenreihe(d, uv(0.372, 0)[0], uv(0, 0.215)[1], 50, 6, start=2, dy=1.2, w=8)
+ergebnis["T_AshTattoo_Rippen_Body"] = body_tusche(im, torso)
+# Runenlinien (Ganzkörper): Runen die Brustmitte hinunter, den Rücken entlang (Wirbelsäule) und beide Arme
+im, d = neu()
+runenreihe(d, uv(0.5, 0)[0] - 18, uv(0, 0.14)[1], 44, 8, start=0, dy=1.18, w=8)
+runenreihe(d, uv(0.5, 0)[0] - 18, uv(0, 0.45)[1], 44, 9, start=3, dy=1.18, w=8, aufwaerts=True)
+links = Image.new("L", (N, N), 0); dl = ImageDraw.Draw(links)
+runenreihe(dl, uv(0.205, 0)[0], uv(0, 0.07)[1], 50, 7, start=1, dy=1.1, w=8)
+ganz = ImageChops.add(ImageChops.multiply(weich(im, 1.6), torso), ImageChops.multiply(weich(ImageChops.add(links, links.transpose(Image.FLIP_LEFT_RIGHT)), 1.6), arme))
+ergebnis["T_AshTattoo_RunenGanz_Body"] = ImageChops.multiply(ganz, tinte_k)
+# Kriegsbemalung Körper: breite Waid-Streifen quer über die Brust und um beide Oberarme (zum Gesichts-Waidstreifen)
+im, d = neu()
+for v in (0.175, 0.225):
+    d.line((uv(0.33, 0)[0], uv(0, v)[1], uv(0.67, 0)[0], uv(0, v + 0.012)[1]), fill=255, width=46)
+for v in (0.12, 0.16):
+    d.line((0, uv(0, v)[1], uv(0.37, 0)[0], uv(0, v)[1]), fill=255, width=40)
+krieg = ImageChops.add(ImageChops.multiply(ImageChops.subtract(weich(im, 12), rausch_k.point(lambda v: v // 2)).point(lambda v: min(255, v * 2)), torso),
+                       ImageChops.multiply(ImageChops.subtract(weich(ImageChops.add(im, im.transpose(Image.FLIP_LEFT_RIGHT)), 12), rausch_k.point(lambda v: v // 2)).point(lambda v: min(255, v * 2)), arme))
+ergebnis["T_AshTattoo_Kriegsbemalung_Body"] = ImageChops.multiply(krieg, tinte_k)
+
+# Gesicht, neu: Waidstreifen über die Augen, Bartrunen am Kiefer, Schläfenknoten
+im, d = neu()
+d.line((uv(0.17, 0)[0], uv(0, 0.36)[1], uv(0.83, 0)[0], uv(0, 0.36)[1]), fill=255, width=95)
+def gemalt(im, r=14):
+    # aufgetragene Farbe statt Balken: weich auslaufen lassen, Rauschen abziehen -> ausgefranste Ränder
+    return ImageChops.subtract(weich(im, r), rausch.point(lambda v: v // 2)).point(lambda v: min(255, v * 2))
+ergebnis["T_AshTattoo_Waid"] = ImageChops.multiply(gemalt(im), tinte)
+im, d = neu()
+for seite in (-1, 1):
+    for k in range(4):
+        t = k / 3
+        x, y = uv(0.5 + seite * (0.20 + 0.06 * t), 0.66 - 0.10 * t)
+        rune = RUNEN[(k * 3 + (seite > 0)) % len(RUNEN)]
+        for (a, b) in rune:
+            d.line((x + (a[0] - 0.5) * 30, y + (a[1] - 0.5) * 44, x + (b[0] - 0.5) * 30, y + (b[1] - 0.5) * 44), fill=255, width=7)
+ergebnis["T_AshTattoo_Bartrunen"] = tusche(im)
+im, d = neu()
+for x in (0.22, 0.78):
+    zopf(d, uv(x - 0.05, 0)[0], uv(x + 0.05, 0)[0], uv(0, 0.29)[1], 14, 34, 8)
+ergebnis["T_AshTattoo_Schlaefen"] = tusche(im)
+
 # Sommersprossen: Epics Bilder, Kanal mit dem meisten Inhalt, als eigene Graustufen-Masken (kein Plugin-Verweis zur Laufzeit)
 from PIL import ImageStat
 for quelle, name in (("freckles_1", "T_AshFreckles_Leicht"), ("freckles_3", "T_AshFreckles_Stark")):

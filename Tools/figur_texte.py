@@ -14,6 +14,8 @@ LABELS = {
     "fig_haar": ("HAAR", "HAIR"), "fig_haarfarbe": ("HAARFARBE", "HAIR COLOR"), "fig_bart": ("BART", "BEARD"), "fig_bartfarbe": ("BARTFARBE", "BEARD COLOR"),
     "fig_brauen": ("BRAUEN", "BROWS"), "fig_augen": ("AUGEN", "EYES"), "fig_narbe": ("NARBE", "SCAR"), "fig_taetowierung": ("TÄTOWIERUNG", "TATTOO"),
     "fig_sommersprossen": ("SOMMERSPROSSEN", "FRECKLES"), "fig_alter": ("ALTER", "AGE"), "fig_schmutz": ("SCHMUTZ", "GRIME"),
+    "fig_taetowierung2": ("TÄTOWIERUNG 2", "TATTOO 2"), "fig_taetowierung3": ("TÄTOWIERUNG 3", "TATTOO 3"),   # 27.10. drei Tattoos, je eigene Farbe
+    "fig_tattoofarbe": ("FARBE", "COLOR"), "fig_tattoofarbe2": ("FARBE", "COLOR"), "fig_tattoofarbe3": ("FARBE", "COLOR"),
     "fig_drehen_l": ("‹ DREHEN", "‹ TURN"), "fig_drehen_r": ("DREHEN ›", "TURN ›"), "fig_gesicht": ("GESICHT", "FACE"), "fig_ganz": ("GANZ", "FULL"),
     "fig_zufall": ("ZUFALL", "RANDOM"), "fig_name": ("NAME", "NAME"), "fig_name": ("NAME", "NAME"),
 }

@@ -5,7 +5,8 @@
 //        | datei (Aufgabe 4: Figur-Datei, Kodieren/Dekodieren über ESRPGs vier Anpassungszahlen, Abgleich-Timer)
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_figur.mjs <vars|logik|datei ...> [--only Funktion1,Funktion2]   (Editor offen, kein Play)
 // Feldfolge der Wahl (Index = Feld), gleich in apply_figur.py / check_figur.py / add_figur_menu.mjs:
-export const FELDER = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augenfarbe", "Narbe", "Taetowierung", "Sommersprossen", "Alter", "Schmutz"];
+export const FELDER = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augenfarbe", "Narbe", "Taetowierung", "Sommersprossen", "Alter", "Schmutz",
+  "Taetowierung2", "Taetowierung3", "Tattoofarbe", "Tattoofarbe2", "Tattoofarbe3"];   // 27.10.: drei Tattoos, je eigene Farbe (13–17)
 const url = "http://127.0.0.1:8000/mcp";
 const BT = "editor_toolset.toolsets.blueprint.BlueprintTools";
 const TAG = "ASH-FIGUR";
@@ -84,7 +85,7 @@ if (step("vars")) {
     // Listen aus den CSV (apply_figur.py), gleiche Reihenfolge je Gruppe
     ["TeileArt", "name", AR(daten)], ["TeileZeile", "name", AR(daten)], ["TeileName", "string", AR(daten)], ["TeileGeschlecht", "name", AR(daten)], ["TeileAsset", OBJ, AR(daten)],
     ["TeileStaerke", "float", AR(daten)], ["TeileMaterial", OBJ, AR(daten)],   // Teil 2: Stärke der Auflage, Gesichts-Instanz je Kopf
-    ["NarbeZeilen", "name", AR(daten)], ["TaetowierungZeilen", "name", AR(daten)], ["SommersprossenZeilen", "name", AR(daten)], ["AlterZeilen", "name", AR(daten)], ["SchmutzZeilen", "name", AR(daten)],
+    ["NarbeZeilen", "name", AR(daten)], ["TaetowierungZeilen", "name", AR(daten)], ["SommersprossenZeilen", "name", AR(daten)], ["AlterZeilen", "name", AR(daten)], ["SchmutzZeilen", "name", AR(daten)], ["TattoofarbeZeilen", "name", AR(daten)],
     ["FarbenArt", "name", AR(daten)], ["FarbenZeile", "name", AR(daten)], ["FarbenName", "string", AR(daten)], ["FarbenFarbe", COLOR, AR(daten)], ["FarbenP1", "float", AR(daten)], ["FarbenP2", "float", AR(daten)],
     ["BindKopf", "name", AR(daten)], ["BindGroom", "name", AR(daten)], ["BindAsset", OBJ, AR(daten)], ["BindGroomAsset", OBJ, AR(daten)], ["BindSchluessel", "name", AR(daten)],
     ["KopfZeilen", "name", AR(daten)], ["HaarZeilen", "name", AR(daten)], ["BartZeilen", "name", AR(daten)], ["BrauenZeilen", "name", AR(daten)], ["HauttonZeilen", "name", AR(daten)], ["HaarfarbeZeilen", "name", AR(daten)], ["AugenZeilen", "name", AR(daten)],
@@ -133,6 +134,27 @@ const GROOM = (comp, feld, farbfeld) => `
     ${["hair", "Ombre", "Highlights", "Region"].map(pre => `(Rendering|Material|SetScalarParameterValueonMaterials :self ${V(comp)} :ParameterName "${pre}Melanin" :ParameterValue (+ (* ${AT("FarbenP1", `f${comp}`)} grau) (* 0.12 alterA)))
     (Rendering|Material|SetScalarParameterValueonMaterials :self ${V(comp)} :ParameterName "${pre}Redness" :ParameterValue (* ${AT("FarbenP2", `f${comp}`)} grau))`).join("\n    ")})`;
 
+// 27.10.: ein Tattoo (Zeile feld, Farbe farbfeld) auf Schicht n ("", "2", "3"): Gesichtsmaske (TeileAsset) und Körpermaske (TeileMaterial),
+// Stärke, Farbe aus FarbenFarbe (fehlt die Farbe: Tinte). Felder ab 13 über WahlFeld, alte Figur-Dateien haben nur 13 Felder.
+const TATTOO = (feld, farbfeld, n) => `
+    (bind tz${n} (CallFunction|WahlFeld :I ${feld}))
+    (bind ti${n} (CallFunction|FindeTeilIndex :Zeile tz${n}))
+    (bind tq${n} (Math|Integer|Max(Integer) ti${n} 0))
+    (bind tg${n} ${AT("TeileAsset", `tq${n}`)})
+    (bind tk${n} ${AT("TeileMaterial", `tq${n}`)})
+    (bind og${n} (and (>= ti${n} 0) ${OK(`tg${n}`)}))
+    (bind ok${n} (and (>= ti${n} 0) ${OK(`tk${n}`)}))
+    (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Face")} :ParameterName "AshTattooStrength${n}" :ParameterValue (select og${n} ${AT("TeileStaerke", `tq${n}`)} 0.0))
+    (if og${n} (CallFunction|SetzeMaske :Comp ${V("Face")} :Param "AshTattoo${n}" :Tex tg${n}))
+    (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Body")} :ParameterName "AshTattooStrength${n}" :ParameterValue (select ok${n} 1.0 0.0))
+    (if ok${n} (CallFunction|SetzeMaske :Comp ${V("Body")} :Param "AshTattoo${n}" :Tex tk${n}))
+    (bind cz${n} (CallFunction|WahlFeld :I ${farbfeld}))
+    (bind cf${n} (CallFunction|FindeFarbeIndex :Zeile cz${n}))
+    (bind ci${n} (select (>= cf${n} 0) cf${n} tinte))
+    (if (>= ci${n} 0)
+      (Rendering|Material|SetVectorParameterValueonMaterials :self ${V("Face")} :ParameterName "AshTattooColor${n}" :ParameterValue ${AT("FarbenFarbe", `ci${n}`)})
+      (Rendering|Material|SetVectorParameterValueonMaterials :self ${V("Body")} :ParameterName "AshTattooColor${n}" :ParameterValue ${AT("FarbenFarbe", `ci${n}`)}))`;
+
 // Teil 2: eine Auflage (Feld der Wahl) auf das Gesicht legen: Index -> Maske (TeileAsset) + Stärke (TeileStaerke); i<feld>/t<feld>/s<feld> bleiben gebunden
 const AUFLAGE = (feld, maske, staerke) => `
     (bind z${feld} ${WAHL(feld)})
@@ -170,6 +192,12 @@ if (step("logik")) {
     (if (Utilities|String|EqualExactly(String) n "MH_Mustache")
       (Variables|Default|SetMustache (Utilities|Casting|CastToGroomComponent :Object c))))
   (Variables|Default|SetBereit (and ${OK(V("Face"))} ${OK(V("Body"))})))`);
+
+  await writeFn(AC, "WahlFeld", [["I", "int"], ["Zeile", "name", "out"]], `(fn WahlFeld (I)
+  ; Feld I der Wahl; fehlt es (Figur-Datei mit 13 Feldern von vor dem 27.10.) -> leerer Name statt Zugriff hinter dem Listenende
+  (if (< I (Utilities|Array|Length ${F("Wahl")}))
+    (return (Utilities|Array|Get(acopy) ${F("Wahl")} I)))
+  (return))`);
 
   await writeFn(AC, "FindeTeilIndex", [["Zeile", "name"], ["Index", "int", "out"]], `(fn FindeTeilIndex (Zeile)
   ; Zeilenname -> Index in TeileZeile/TeileAsset, -1 = unbekannt
@@ -240,13 +268,11 @@ if (step("logik")) {
     ; Teil 2: Auflagen (Felder 8 Narbe, 9 Tätowierung, 10 Sommersprossen, 12 Schmutz): Maske aus TeileAsset über die dynamischen Instanzen
     ; (SetTextureParameterValueOnMaterials gibt es am Mesh nicht), Stärke aus TeileStaerke; leere Zeile (Keine) = Stärke 0
     ${AUFLAGE(8, "AshScar", "AshScarStrength")}
-    ${AUFLAGE(9, "AshTattoo", "AshTattooStrength")}
-    ; Arm-Tätowierung (27.10.): Körpermaske steht bei Tattoo-Zeilen in der Spalte material (TeileMaterial), leer = Arme frei
-    (if (>= i9 0)
-      (bind bt9 ${AT("TeileMaterial", "i9")})
-      (Rendering|Material|SetScalarParameterValueonMaterials :self ${V("Body")} :ParameterName "AshTattooStrength" :ParameterValue (select ${OK("bt9")} 1.0 0.0))
-      (if ${OK("bt9")}
-        (CallFunction|SetzeMaske :Comp ${V("Body")} :Param "AshTattoo" :Tex bt9)))
+    ; 27.10.: drei Tattoos (Felder 9/13/14), je Gesicht und Körper, Farbe je Tattoo (Felder 15/16/17); Standardfarbe Tinte
+    (bind tinte (CallFunction|FindeFarbeIndex :Zeile "Tattoo_Tinte"))
+    ${TATTOO(9, 15, "")}
+    ${TATTOO(13, 16, "2")}
+    ${TATTOO(14, 17, "3")}
     ${AUFLAGE(10, "AshFreckles", "AshFrecklesStrength")}
     ${AUFLAGE(12, "AshDirt", "AshDirtStrength")}
     (if (>= i12 0)
