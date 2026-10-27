@@ -106,6 +106,7 @@ Beim Wechsel Bogen → Schwert: Archiv-Umzug fertiger Unterlagen nach `docs/arch
 15. ~~Rezept-Werkzeug `Tools/build_recipe_info.py`: Bauteil-Rezepte in die Quelle~~ erledigt 17.10. (Commit d61fb4ab0), siehe „Fertig“.
 16. Gift-Zustand für Fliegenpilz (essen) und Giftpfeil – zusammen mit den Tränken. → [Abschluss Ressourcen](analysis/2026-10-17-ressourcen-chat-abschluss.md)
 17. Bogen-Reste (21.10.): Koop-Geh-Taste erreicht den Server nicht (`check_bogen.py koop_gehen` rot; am PC „Replicates“ des Ereignisses AshServerGehen mit AshServerDodge vergleichen); Zucken beim ersten Ausrüsten nur umgangen (`AC_AshHolster.ZiehEin` 0, Quelle des Oberkörper-Sprungs offen); 5.15 Rückmeldung je Kombo-Schuss (Einzelheiten von S7even fehlen); Reste von Zustand 7 beim nächsten Umbau streichen; Legendärer Bogen neu (Blender) und Rezept mit dem ersten Boss; Bogenwerte je Bogen → Punkt 8. **Rote Flugspur (DrawDebugLine) ist zum Testen an** – vor einem Build in `BP_AshPfeil` → Class Defaults → Ash › Pfeil → Spur abhaken (Pfeiltempo seit 21.10. abends 7000).
+18. **Rücken-/Umhang-Platz in der Ausrüstung vorsehen** (S7even 27.10.: „Rücken Umhang Slot vorsehen“): eigener Ausrüstungsplatz für Umhang/Rücken neben Körper, Beinen, Füßen und Kopf, beim Kleidungs-Kapitel (Kapitel 13) mit einplanen. Mitdenken: Was am Rücken hängt, kollidiert sonst mit dem Umhang (Köcher und Rücken-Halter `AshHalter_Ruecken_<Name>`, Anleitung §41.1), Masken im Körpermaterial, Koop-Anzeige. Noch nichts gebaut.
 
 ## Später / geparkt
 
