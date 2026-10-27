@@ -100,9 +100,67 @@ def month(expected):
     return run
 
 
+def rate_start(label, hour):
+    # Uhr-Tempo messen (H5: in der Daemmerung langsamer, TwilightSlowdown): Uhrzeit setzen, Spiel- und Uhrzeit merken
+    def run():
+        m = unreal.GameplayStatics.get_actor_of_class(worlds()[0], mgr_cls)
+        m.call_method("SetSeasonIndex", (2,))
+        m.call_method("SetTimeOfDay", (hour,))
+        st[label] = (unreal.GameplayStatics.get_time_seconds(worlds()[0]), hour)
+    return run
+
+
+def rate_end(label):
+    def run():
+        w = worlds()[0]
+        m = unreal.GameplayStatics.get_actor_of_class(w, mgr_cls)
+        t0, h0 = st[label]
+        st[label] = (m.get_editor_property("TimeOfDay") - h0) / max(unreal.GameplayStatics.get_time_seconds(w) - t0, 0.01)
+        print(f"ASH-UDSCHECK Uhr-Tempo {label}: {st[label] * 3600:.1f} Spielminuten je echte Minute / 60")
+    return run
+
+
+def rate_check():
+    ratio = st["Tag"] / max(st["Dämmerung"], 1e-6)
+    print(f"ASH-UDSCHECK Dämmerung langsamer um Faktor {ratio:.2f}")
+    if abs(ratio - 1.35) > 0.1:
+        st["errs"].append(f"Dämmerung Faktor {ratio:.2f} statt 1,35")
+
+
+def aurora(day, expected):
+    # Polarlicht (H8): Nacht des Tages 17 ist eine Polarlicht-Nacht, die des Tages 18 nicht – auf allen Rechnern gleich
+    def run():
+        for i, w in enumerate(worlds()):
+            got = unreal.GameplayStatics.get_actor_of_class(w, uds_cls).get_editor_property("Aurora Intensity")
+            print(f"ASH-UDSCHECK Polarlicht Tag {day} Welt {i}: {got:.2f}")
+            if abs(got - expected) > 0.01:
+                st["errs"].append(f"Polarlicht Tag {day} Welt {i}: {got:.2f} statt {expected}")
+    return run
+
+
+def set_day(day):
+    def run():
+        m = unreal.GameplayStatics.get_actor_of_class(worlds()[0], mgr_cls)
+        # DayCount ist auf Instanzen nicht setzbar: Tage ueber "Schlafen bis zum Morgen" vorspulen (von 23 Uhr: +1 Tag)
+        for _ in range(60):
+            if m.get_editor_property("DayCount") >= day:
+                break
+            m.call_method("SetTimeOfDay", (23.0,))
+            m.call_method("SkipToMorning")
+        if m.get_editor_property("DayCount") != day:
+            st["errs"].append(f"Tag {day} nicht erreicht (steht auf {m.get_editor_property('DayCount')})")
+        m.call_method("SetWeather", (tag("Ash.Weather.Clear"),))
+        m.call_method("SetSeasonIndex", (2,))
+        m.call_method("SetTimeOfDay", (22.0,))
+    return run
+
+
 STEPS = [(4, setup), (20, check("klar", 1200, 0.0, 0.5, 0.0, 2.0)), (20.2, month(10)),
          (20.5, host("SetWeather", tag("Ash.Weather.Rain"))), (20.6, host("SetTimeOfDay", 21.0)),
-         (45, check("Regen", 2100, 3.0, 10.0, 5.0, 10.0)), (45.5, sun), (48, month(7)), (48.5, setup), (49, None)]
+         (45, check("Regen", 2100, 3.0, 10.0, 5.0, 10.0)), (45.5, sun), (48, month(7)),
+         (48.5, rate_start("Tag", 12.0)), (52.5, rate_end("Tag")), (53, rate_start("Dämmerung", 18.4)), (57, rate_end("Dämmerung")),
+         (57.2, rate_check), (57.5, set_day(17)), (75, aurora(17, 1.0)), (75.5, set_day(18)), (78, aurora(18, 0.0)),
+         (78.5, setup), (79, None)]
 
 
 def verdict():

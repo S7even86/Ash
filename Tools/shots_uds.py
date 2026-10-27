@@ -25,7 +25,15 @@ SEC = ("Editor", "LevelEditor", "PlayIn")
 before = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients"])))["PlayNumberOfClients"]
 cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 1})))
 HOURS = (7.7, 12.0, 18.5, 20.0, 0.0)  # Herbst: Sonnenaufgang 7:41, Untergang 18:30 (echte Sonne)
-DIRS = (("ost", 90.0), ("west", 270.0))  # Sonne geht im Osten auf (Yaw 90 = +Y in UDS-Standard; Bildbeschriftung prüfen)
+DIRS = (("ost", 90.0), ("west", 270.0))
+# Polarlicht-Nacht (Datei Ash/Saved/shots_uds_day.txt mit Tageszahl, z. B. 17): nur 22 Uhr, vier Blickrichtungen
+_df = "G:/Game/Ash/Saved/shots_uds_day.txt"
+DAY = int(open(_df, encoding="utf-8").read().strip()) if os.path.exists(_df) else 0
+if os.path.exists(_df):
+    os.remove(_df)
+if DAY:
+    HOURS = (22.0,)
+    DIRS = (("ost", 90.0), ("sued", 180.0), ("west", 270.0), ("nord", 0.0))  # Sonne geht im Osten auf (Yaw 90 = +Y in UDS-Standard; Bildbeschriftung prüfen)
 st = {"t": 0.0, "plan": [], "i": 0, "pending": None}
 
 
@@ -45,8 +53,10 @@ def newest():
     return max(files, key=os.path.getmtime) if files else None
 
 
-# Ablauf: ab 4 s je Bild 3 s Abstand (Uhrzeit setzen, Blick drehen, 2,5 s später Aufnahme, danach kopieren)
-t0 = 4.0
+# Ablauf: ab 4 s je Bild 3 s Abstand (Uhrzeit setzen, Blick drehen, 2,5 s später Aufnahme, danach kopieren).
+# Polarlicht-Nacht: erst nach 25 s (Wolken des Wetters vorher ziehen ab) und steiler nach oben
+t0 = 25.0 if DAY else 4.0
+PITCH = 25.0 if DAY else 12.0
 for h in HOURS:
     for d, yaw in DIRS:
         st["plan"].append((t0, h, d, yaw))
@@ -69,6 +79,11 @@ def tick(dt):
             st["set"] = True
             m.call_method("SetSeasonIndex", (2,))
             m.call_method("SetWeather", (tag("Ash.Weather.Clear"),))
+            for _ in range(60):  # Tage über "Schlafen bis zum Morgen" vorspulen (DayCount ist nicht direkt setzbar)
+                if m.get_editor_property("DayCount") >= DAY:
+                    break
+                m.call_method("SetTimeOfDay", (23.0,))
+                m.call_method("SkipToMorning")
         if st["pending"] and st["t"] >= st["pending"][0]:
             _, label, mark = st["pending"]
             f = newest()
@@ -86,7 +101,7 @@ def tick(dt):
             if st["t"] >= t:
                 m.call_method("SetTimeOfDay", (h,))
                 pc = unreal.GameplayStatics.get_player_controller(w, 0)
-                pc.set_control_rotation(unreal.Rotator(roll=0.0, pitch=12.0, yaw=yaw))
+                pc.set_control_rotation(unreal.Rotator(roll=0.0, pitch=PITCH, yaw=yaw))
                 st["i"] += 1
                 st["shoot"] = (st["t"] + 2.5, f"{NAME}_{int(h):02d}{int(round(h % 1 * 60)):02d}_{d}", h)
         if st.get("shoot") and st["t"] >= st["shoot"][0]:

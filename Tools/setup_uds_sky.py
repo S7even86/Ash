@@ -20,6 +20,7 @@ SKY = {
     "Latitude": 51.0,                           # Mitteldeutschland
     "Longitude": 10.0,
     "Time Zone": 1.0,                           # MEZ, Sommerzeit bleibt an (Standard) – passend zu SeasonSunrise/-Sunset
+    "Use Auroras": True,                        # Polarlicht an; ob es zu sehen ist, stellt der Treiber je Nacht (Aurora Intensity)
     "Month": 10,                                # Slice spielt im Herbst
     "Day": 15,
 }

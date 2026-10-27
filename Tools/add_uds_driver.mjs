@@ -12,6 +12,7 @@ const DRV = `${DIR}/BP_AshSkyDriver_UDS.BP_AshSkyDriver_UDS`;
 const PARENT_C = `${DIR}/BP_AshSkyDriver.BP_AshSkyDriver_C`;
 const UDS_C = "/Game/UltraDynamicSky/Blueprints/Ultra_Dynamic_Sky.Ultra_Dynamic_Sky_C";
 const UDW_C = "/Game/UltraDynamicSky/Blueprints/Ultra_Dynamic_Weather.Ultra_Dynamic_Weather_C";
+const MANAGER_C = "/Game/Ash/Systems/Weather/BP_AshWeatherManager.BP_AshWeatherManager_C";
 const SEARCH = process.argv[2] === "suchen";
 
 async function rpc(body, session) {
@@ -67,7 +68,8 @@ const tune = { category: "Ash|Tuning" };
 await ensureVars(DRV, [
   ["UDS", { class: UDS_C }], ["UDW", { class: UDW_C }],
   ["CloudScale", "float", tune], ["FogScale", "float", tune], ["FogBase", "float", tune], ["PrecipScale", "float", tune],
-  ["SeasonMonth", "int", { container: "ARRAY", ...tune }], ["SeasonDay", "int", tune], ["LastSeasonIndex", "int"]]);
+  ["SeasonMonth", "int", { container: "ARRAY", ...tune }], ["SeasonDay", "int", tune], ["LastSeasonIndex", "int"],
+  ["Manager", { class: MANAGER_C }], ["AuroraChance", "float", tune], ["AuroraStrength", "float", tune], ["AuroraMaxOvercast", "float", tune]]);
 await call("compile_blueprint", { blueprint: { refPath: DRV }, warnings_as_errors: false });
 
 if (SEARCH) {
@@ -87,6 +89,7 @@ await writeFn(DRV, "FindUDS", [], `(fn FindUDS ()
   ; Himmel und Wetter der Karte merken; UDW zeigt ab jetzt nur noch unsere Werte (Manual Override), UDS laeuft nicht selbst
   (Variables|Default|SetUDS (Actor|GetActorOfClass :ActorClass "${UDS_C}"))
   (Variables|Default|SetUDW (Actor|GetActorOfClass :ActorClass "${UDW_C}"))
+  (Variables|Default|SetManager (Actor|GetActorOfClass :ActorClass "${MANAGER_C}"))
   (Utilities|IsValid ${V("UDW")}
     (:"Is Valid"
       ${W("Cloud Coverage - Manual Override", "true")}
@@ -98,12 +101,25 @@ await writeFn(DRV, "FindUDS", [], `(fn FindUDS ()
         (:"Is Not Valid")))
     (:"Is Not Valid")))`);
 
+// Polarlicht (H8: selten): etwa jede zwoelfte klare Nacht (Wurf = Betrag eines Sinus, Anteil ≈ 2/π·asin(AuroraChance)). Ob eine Nacht eine Polarlicht-Nacht ist, folgt
+// aus der Tageszahl des Wettermanagers (Tag, an dem die Nacht beginnt) – gleich auf allen Rechnern ohne Replikation.
+// Bei Bewoelkung ueber AuroraMaxOvercast ist es weg; tagsueber blendet UDS es selbst aus.
+const NIGHTDAY = `(- (Class|BPAshWeatherManager|GetDayCount :self ${V("Manager")}) (select (< TimeOfDay 12.0) 1 0))`;
+const ROLL = `(Math|Float|Absolute(Float) (Math|Trig|Sin(Degrees) (* (Math|Conversions|ToFloat(Integer) ${NIGHTDAY}) 137.508)))`;
+await writeFn(DRV, "ApplyAuroraUDS", [["TimeOfDay", "float"], ["Overcast", "float"]], `(fn ApplyAuroraUDS (TimeOfDay Overcast)
+  (Utilities|IsValid ${V("Manager")}
+    (:"Is Valid"
+      (Class|UltraDynamicSky|SetAuroraIntensity :self ${V("UDS")} :"Aurora Intensity"
+        (select (and (< ${ROLL} ${T("AuroraChance")}) (< Overcast ${T("AuroraMaxOvercast")})) ${T("AuroraStrength")} 0.0)))
+    (:"Is Not Valid")))`);
+
 await writeFn(DRV, "ApplySkyUDS", [["TimeOfDay", "float"], ["FogAdd", "float"], ["Overcast", "float"]], `(fn ApplySkyUDS (TimeOfDay FogAdd Overcast)
   (Utilities|IsValid ${V("UDW")}
     (:"Is Valid"
       (Class|UltraDynamicSky|SetTimeOfDay :self ${V("UDS")} :"Time of Day" (* TimeOfDay 100.0))
       ${W("Cloud Coverage", `(* Overcast ${T("CloudScale")})`)}
-      ${W("Fog", `(Math|Float|Clamp(Float) (+ ${T("FogBase")} (* FogAdd ${T("FogScale")})) 0.0 10.0)`)})
+      ${W("Fog", `(Math|Float|Clamp(Float) (+ ${T("FogBase")} (* FogAdd ${T("FogScale")})) 0.0 10.0)`)}
+      (CallFunction|ApplyAuroraUDS :TimeOfDay TimeOfDay :Overcast Overcast))
     (:"Is Not Valid" (CallFunction|FindUDS))))`);
 
 await writeFn(DRV, "ApplyPrecipitationUDS", [["Rain", "float"], ["Snow", "float"], ["AirTemp", "float"], ["DeltaSeconds", "float"]], `(fn ApplyPrecipitationUDS (Rain Snow AirTemp DeltaSeconds)

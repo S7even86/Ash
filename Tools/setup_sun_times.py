@@ -19,6 +19,8 @@ VALUES = {
     "NightBeforeSunrise": 0.6,
     "MorningLength": 2.3,        # Morgen bis gut zwei Stunden nach Sonnenaufgang (vorher fest 5–10 Uhr)
     "EveningLead": 1.5,          # Abend ab anderthalb Stunden vor Sonnenuntergang (vorher fest 17–22 Uhr)
+    "TwilightSunSide": 0.5,      # Dämmerung reicht eine halbe Stunde auf die Tagseite von Auf-/Untergang
+    "TwilightSlowdown": 1.35,    # Uhr in der Dämmerung langsamer: je 1,1 Spielstunden ≈ 3,7 echte Minuten, zusammen ≈ 7,4 (H5: 6–8)
     "SleepAfterSunset": 1.0,     # Schlafen geht ab einer Stunde nach Sonnenuntergang (vorher fest ab 20 Uhr)
 }
 for k, v in VALUES.items():

@@ -105,3 +105,31 @@ await writeFn(MANAGER, "SkipToMorning", [["Hours", "float", "out"]], `(fn SkipTo
 
 await call("compile_blueprint", { blueprint: { refPath: MANAGER }, warnings_as_errors: true });
 console.log("ASH-SUN kompiliert – jetzt Tools/setup_sun_times.py");
+
+// ---------- Lange Dämmerung (H5: Morgen- und Abenddämmerung zusammen etwa 6–8 echte Minuten) ----------
+// In der Dämmerung (Sonnenaufgang - NightBeforeSunrise bis + TwilightSunSide, Sonnenuntergang - TwilightSunSide bis
+// + NightAfterSunset) läuft die Uhr um TwilightSlowdown langsamer. Server und Mitspieler rechnen gleich.
+// ACHTUNG: schreibt ServerClockStep und ClientClockStep aus Tools/add_paket6.mjs neu (nur der Zeitschritt ist anders).
+await ensureVars(MANAGER, [["TwilightSunSide", "float"], ["TwilightSlowdown", "float"]]);
+await call("compile_blueprint", { blueprint: { refPath: MANAGER }, warnings_as_errors: false });
+const TOD = V("TimeOfDay");
+const TWILIGHT = `(or (and (>= ${TOD} (- ${RISE} ${T("NightBeforeSunrise")})) (< ${TOD} (+ ${RISE} ${T("TwilightSunSide")})))
+                    (and (>= ${TOD} (- ${SET} ${T("TwilightSunSide")})) (< ${TOD} (+ ${SET} ${T("NightAfterSunset")}))))`;
+const STEP = `(/ (* DeltaSeconds (/ 24.0 (* (Math|Float|Max(Float) ${T("DayLengthMinutes")} 0.1) 60.0)))
+               (select ${TWILIGHT} (Math|Float|Max(Float) ${T("TwilightSlowdown")} 0.1) 1.0))`;
+await writeFn(MANAGER, "ServerClockStep", [["DeltaSeconds", "float"]], `(fn ServerClockStep (DeltaSeconds)
+  ; 24 Stunden in DayLengthMinutes Minuten Echtzeit, in der Daemmerung langsamer. Erst den Tag zaehlen, dann die Uhr
+  ; stellen (beides rechnet mit der alten Uhrzeit), dann Stunde und Wetter pruefen.
+  (bind newTime (+ ${TOD} ${STEP}))
+  (Variables|Default|SetDayCount (+ ${V("DayCount")} (select (>= newTime 24.0) 1 0)))
+  (Variables|Default|SetTimeOfDay (Math|Float|%(Float) newTime 24.0))
+  (Variables|Default|SetWeatherSecondsLeft (- ${V("WeatherSecondsLeft")} DeltaSeconds))
+  (CallFunction|CheckHour)
+  (CallFunction|CheckWeather)
+  (CallFunction|UpdateVisuals :DeltaSeconds DeltaSeconds))`);
+await writeFn(MANAGER, "ClientClockStep", [["DeltaSeconds", "float"]], `(fn ClientClockStep (DeltaSeconds)
+  ; Mitspieler: Uhr zwischen zwei Server-Meldungen weiterlaufen lassen (die Meldung ueberschreibt den Wert)
+  (Variables|Default|SetTimeOfDay (Math|Float|%(Float) (+ ${TOD} ${STEP}) 24.0))
+  (CallFunction|UpdateVisuals :DeltaSeconds DeltaSeconds))`);
+await call("compile_blueprint", { blueprint: { refPath: MANAGER }, warnings_as_errors: true });
+console.log("ASH-SUN Daemmerung kompiliert");

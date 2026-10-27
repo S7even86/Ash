@@ -2641,3 +2641,5 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
 
   Aufwachen ist bei Sonnenaufgang. Ändert sich Breite oder Datum, die Sonnenzeiten neu berechnen (Formel im Kommentar von `Tools/setup_sun_times.py`) und beide Stellen gleich halten.
 - **Bilder:** `Tools/run_check.sh Tools/shots_uds.py ASH-UDSSHOTS` → `Ash/Saved/UdsShots`.
+- **Lange Dämmerung:** `BP_AshWeatherManager` → `TwilightSlowdown` (Uhr in der Dämmerung langsamer, 1,35) und `TwilightSunSide` (wie weit die Dämmerung in den Tag reicht, 0,5 h).
+- **Polarlicht:** `BP_AshSkyDriver_UDS` → `AuroraChance` (0,125 ≈ jede zwölfte Nacht), `AuroraStrength`, `AuroraMaxOvercast`. An Ultra Dynamic Sky muss „Use Auroras“ an sein. Stand 27.10.: Der Wert kommt an, das Polarlicht ist aber noch nicht zu sehen.
