@@ -2643,3 +2643,5 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
 - **Bilder:** `Tools/run_check.sh Tools/shots_uds.py ASH-UDSSHOTS` → `Ash/Saved/UdsShots`.
 - **Lange Dämmerung:** `BP_AshWeatherManager` → `TwilightSlowdown` (Uhr in der Dämmerung langsamer, 1,35) und `TwilightSunSide` (wie weit die Dämmerung in den Tag reicht, 0,5 h).
 - **Polarlicht:** `BP_AshSkyDriver_UDS` → `AuroraChance` (0,125 ≈ jede zwölfte Nacht), `AuroraStrength`, `AuroraMaxOvercast`. An Ultra Dynamic Sky muss „Use Auroras“ an sein. Stand 27.10.: Der Wert kommt an, das Polarlicht ist aber noch nicht zu sehen.
+- **Wolken und Nebel:** immer Stufe „hoch“ (Volumenwolken, Volumennebel; S7even 27.10.: keine eigene Einstellung). Auf einer neuen Karte mit `Tools/set_uds_quality.py` stellen.
+- **Morgennebel:** `BP_AshSkyDriver_UDS` → `MorningFogUDS` (Stärke auf dem UDS-Nebel 0–10, 5) und `MorningFogRainCut`. Zeitfenster und Häufigkeit erbt er vom Grund-Treiber (`MorningStart`, `MorningFullFrom`, `MorningFullTo`, `MorningEnd`, `MorningChance`, `MorningSeason` in `BP_AshSkyDriver`).

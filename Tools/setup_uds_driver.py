@@ -23,6 +23,8 @@ DEFAULTS = {
     "AuroraChance": 0.125,         # Anteil der Nächte ≈ 2/π·asin(Wert) – 0,125 ≈ 8 %, etwa jede zwölfte Nacht (H8: selten)
     "AuroraStrength": 1.0,         # Stärke in UDS (Aurora Intensity)
     "AuroraMaxOvercast": 0.3,      # ab dieser Bewölkung kein Polarlicht
+    "MorningFogUDS": 5.0,          # voller Morgennebel = UDW Fog +5 (Nebel-Wetter ≈ 10); Zeitfenster/Würfel: MorningStart … der Elternklasse
+    "MorningFogRainCut": 4.0,      # Regen nimmt den Morgennebel weg (ab Stärke 0,25 ganz)
 }
 for k, v in DEFAULTS.items():
     cdo.set_editor_property(k, v)

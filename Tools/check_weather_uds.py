@@ -4,6 +4,7 @@
 # Geprüft wird in jeder Welt (Host und Mitspieler), dass BP_AshSkyDriver_UDS die Werte des Wettermanagers an UDS/UDW gibt:
 #   - Klar, 12 Uhr: UDS-Uhrzeit ≈ 1200, UDW Regen ≈ 0, Bewölkung klein.
 #   - Regen, 21 Uhr: UDS-Uhrzeit ≈ 2100, UDW Regen und Bewölkung hoch.
+#   - Morgennebel: Tag 17 um 8 Uhr Nebel (Tageswürfel), Tag 19 nicht; Polarlicht Tag 17 ja, Tag 18 nein.
 #   - Echte Sonne: Nacht nach Sonnenauf-/-untergang der Jahreszeit, Aufwachen bei Sonnenaufgang, UDS-Monat je Jahreszeit.
 # Der Test speichert nichts; am Ende Herbst, klar, 12 Uhr.
 import unreal
@@ -155,12 +156,30 @@ def set_day(day):
     return run
 
 
+def at_time(hour):
+    return lambda: unreal.GameplayStatics.get_actor_of_class(worlds()[0], mgr_cls).call_method("SetTimeOfDay", (hour,))
+
+
+def fog_check(label, lo, hi):
+    # Morgennebel (Aufgabe 3): UDW-Nebel aller Rechner im erwarteten Bereich
+    def run():
+        for i, w in enumerate(worlds()):
+            f = unreal.GameplayStatics.get_actor_of_class(w, udw_cls).get_editor_property("Local Weather State").get_editor_property("Fog")
+            print(f"ASH-UDSCHECK Morgennebel {label} Welt {i}: Nebel {f:.2f}")
+            if not lo <= f <= hi:
+                st["errs"].append(f"Morgennebel {label} Welt {i}: Nebel {f:.2f} nicht in {lo}–{hi}")
+    return run
+
+
 STEPS = [(4, setup), (20, check("klar", 1200, 0.0, 0.5, 0.0, 2.0)), (20.2, month(10)),
          (20.5, host("SetWeather", tag("Ash.Weather.Rain"))), (20.6, host("SetTimeOfDay", 21.0)),
          (45, check("Regen", 2100, 3.0, 10.0, 5.0, 10.0)), (45.5, sun), (48, month(7)),
          (48.5, rate_start("Tag", 12.0)), (52.5, rate_end("Tag")), (53, rate_start("Dämmerung", 18.4)), (57, rate_end("Dämmerung")),
-         (57.2, rate_check), (57.5, set_day(17)), (75, aurora(17, 1.0)), (75.5, set_day(18)), (78, aurora(18, 0.0)),
-         (78.5, setup), (79, None)]
+         (57.2, rate_check), (57.5, set_day(17)), (75, aurora(17, 1.0)),
+         (75.2, at_time(8.0)), (79, fog_check("Tag 17, 8 Uhr", 3.5, 5.0)),
+         (79.5, set_day(18)), (82, aurora(18, 0.0)),
+         (82.5, set_day(19)), (82.6, at_time(8.0)), (86.5, fog_check("Tag 19, 8 Uhr (kein Nebeltag)", 0.0, 1.0)),
+         (87, setup), (87.5, None)]
 
 
 def verdict():

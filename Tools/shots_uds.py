@@ -26,13 +26,15 @@ before = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNum
 cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 1})))
 HOURS = (7.7, 12.0, 18.5, 20.0, 0.0)  # Herbst: Sonnenaufgang 7:41, Untergang 18:30 (echte Sonne)
 DIRS = (("ost", 90.0), ("west", 270.0))
-# Polarlicht-Nacht (Datei Ash/Saved/shots_uds_day.txt mit Tageszahl, z. B. 17): nur 22 Uhr, vier Blickrichtungen
+# Bestimmter Tag (Datei Ash/Saved/shots_uds_day.txt: Tageszahl, optional "@Uhrzeit", z. B. "17" = Polarlicht-Nacht 22 Uhr,
+# "17@8" = Morgennebel): eine Uhrzeit, vier Blickrichtungen
 _df = "G:/Game/Ash/Saved/shots_uds_day.txt"
-DAY = int(open(_df, encoding="utf-8").read().strip()) if os.path.exists(_df) else 0
+_dv = open(_df, encoding="utf-8").read().strip().split("@") if os.path.exists(_df) else ["0"]
+DAY = int(_dv[0])
 if os.path.exists(_df):
     os.remove(_df)
 if DAY:
-    HOURS = (22.0,)
+    HOURS = (float(_dv[1]) if len(_dv) > 1 else 22.0,)
     DIRS = (("ost", 90.0), ("sued", 180.0), ("west", 270.0), ("nord", 0.0))  # Sonne geht im Osten auf (Yaw 90 = +Y in UDS-Standard; Bildbeschriftung prüfen)
 st = {"t": 0.0, "plan": [], "i": 0, "pending": None}
 
@@ -56,7 +58,7 @@ def newest():
 # Ablauf: ab 4 s je Bild 3 s Abstand (Uhrzeit setzen, Blick drehen, 2,5 s später Aufnahme, danach kopieren).
 # Polarlicht-Nacht: erst nach 25 s (Wolken des Wetters vorher ziehen ab) und steiler nach oben
 t0 = 25.0 if DAY else 4.0
-PITCH = 25.0 if DAY else 12.0
+PITCH = 25.0 if DAY and HOURS[0] >= 20.0 else 12.0
 for h in HOURS:
     for d, yaw in DIRS:
         st["plan"].append((t0, h, d, yaw))

@@ -69,7 +69,8 @@ await ensureVars(DRV, [
   ["UDS", { class: UDS_C }], ["UDW", { class: UDW_C }],
   ["CloudScale", "float", tune], ["FogScale", "float", tune], ["FogBase", "float", tune], ["PrecipScale", "float", tune],
   ["SeasonMonth", "int", { container: "ARRAY", ...tune }], ["SeasonDay", "int", tune], ["LastSeasonIndex", "int"],
-  ["Manager", { class: MANAGER_C }], ["AuroraChance", "float", tune], ["AuroraStrength", "float", tune], ["AuroraMaxOvercast", "float", tune]]);
+  ["Manager", { class: MANAGER_C }], ["AuroraChance", "float", tune], ["AuroraStrength", "float", tune], ["AuroraMaxOvercast", "float", tune],
+  ["SkyFog", "float"], ["MorningFogUDS", "float", tune], ["MorningFogRainCut", "float", tune]]);
 await call("compile_blueprint", { blueprint: { refPath: DRV }, warnings_as_errors: false });
 
 if (SEARCH) {
@@ -118,7 +119,7 @@ await writeFn(DRV, "ApplySkyUDS", [["TimeOfDay", "float"], ["FogAdd", "float"], 
     (:"Is Valid"
       (Class|UltraDynamicSky|SetTimeOfDay :self ${V("UDS")} :"Time of Day" (* TimeOfDay 100.0))
       ${W("Cloud Coverage", `(* Overcast ${T("CloudScale")})`)}
-      ${W("Fog", `(Math|Float|Clamp(Float) (+ ${T("FogBase")} (* FogAdd ${T("FogScale")})) 0.0 10.0)`)}
+      (Variables|Default|SetSkyFog (+ ${T("FogBase")} (* FogAdd ${T("FogScale")})))
       (CallFunction|ApplyAuroraUDS :TimeOfDay TimeOfDay :Overcast Overcast))
     (:"Is Not Valid" (CallFunction|FindUDS))))`);
 
@@ -142,8 +143,21 @@ await writeFn(DRV, "ApplySeasonUDS", [["SeasonIndex", "int"]], `(fn ApplySeasonU
         (Class|UltraDynamicSky|SetDay :self ${V("UDS")} :Day ${T("SeasonDay")})))
     (:"Is Not Valid")))`);
 
-// Ereignisse der Elternklasse -> eigene Funktionen (Muster Tools/add_dvs_driver.mjs). ApplyGroundFog stellt nur die
-// Jahreszeit: der Bodennebel des Grund-Treibers braucht einen Nebel-Actor, UDS bringt seinen eigenen (Aufgabe 3).
+// Morgennebel (Aufgabe 3, B4): MorningFogFactor der Elternklasse (Zeitfenster MorningStart-MorningEnd, Tageswuerfel aus der
+// Tageszahl, je Jahreszeit) mal MorningFogUDS kommt auf den Wetter-Nebel aus ApplySkyUDS; Regen nimmt ihn weg. Der Wettermanager
+// ruft ApplyGroundFog im selben Bild nach ApplySky, deshalb wird der Nebel erst hier an UDW gegeben.
+await writeFn(DRV, "ApplyGroundFogUDS", [["TimeOfDay", "float"], ["WeatherFog", "float"], ["Rain", "float"], ["SeasonIndex", "int"], ["Day", "int"], ["DeltaSeconds", "float"]],
+  `(fn ApplyGroundFogUDS (TimeOfDay WeatherFog Rain SeasonIndex Day DeltaSeconds)
+  (CallFunction|ApplySeasonUDS :SeasonIndex SeasonIndex)
+  (bind morning (CallFunction|MorningFogFactor :TimeOfDay TimeOfDay :Day Day :SeasonIndex SeasonIndex))
+  (bind dry (Math|Float|Clamp(Float) (- 1.0 (* Rain ${T("MorningFogRainCut")})) 0.0 1.0))
+  (Utilities|IsValid ${V("UDW")}
+    (:"Is Valid"
+      ${W("Fog", `(Math|Float|Clamp(Float) (+ ${V("SkyFog")} (* (* morning dry) ${T("MorningFogUDS")})) 0.0 10.0)`)})
+    (:"Is Not Valid")))`);
+
+// Ereignisse der Elternklasse -> eigene Funktionen (Muster Tools/add_dvs_driver.mjs). ApplyGroundFog -> Jahreszeit und
+// Morgennebel; der Bodennebel des Grund-Treibers (Nebel-Actor, Schwaden) bleibt aus, UDS bringt seinen eigenen Nebel.
 async function wireEvent(eventName, fnName, params) {
   const graph = { refPath: `${DRV}:EventGraph` };
   if (fnName && (await call("find_nodes", { graph, title: fnName })).length) return;
@@ -161,7 +175,11 @@ async function wireEvent(eventName, fnName, params) {
 }
 await wireEvent("ApplySky", "ApplySkyUDS", ["TimeOfDay", "FogAdd", "Overcast"]);
 await wireEvent("ApplyPrecipitation", "ApplyPrecipitationUDS", ["Rain", "Snow", "AirTemp", "DeltaSeconds"]);
-await wireEvent("ApplyGroundFog", "ApplySeasonUDS", ["SeasonIndex"]);
+{ // ApplyGroundFog hing bis 27.10. direkt an ApplySeasonUDS – den Aufruf im Ereignis-Graph entfernen, dann neu verdrahten
+  const graph = { refPath: `${DRV}:EventGraph` };
+  for (const n of await call("find_nodes", { graph, title: "ApplySeasonUDS" })) await call("delete_node", { node: n });
+}
+await wireEvent("ApplyGroundFog", "ApplyGroundFogUDS", ["TimeOfDay", "WeatherFog", "Rain", "SeasonIndex", "Day", "DeltaSeconds"]);
 if ((await graphNames(DRV)).includes("AshUdsProbe")) await call("remove_function_graph", { blueprint: { refPath: DRV }, graph_name: "AshUdsProbe" });
 await call("compile_blueprint", { blueprint: { refPath: DRV }, warnings_as_errors: true });
 console.log("ASH-UDSDRV kompiliert – jetzt Tools/setup_uds_driver.py (Standardwerte, Speichern)");
