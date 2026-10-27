@@ -124,6 +124,8 @@ Vor jedem Einbau: Herkunft und Lizenz in `reference/lager-lizenzen.md` eintragen
 | Kleidung/Rüstung | Modular Rogue – MetaHuman | 5.5 | 1,8 GB | Lager 25.10. |
 | Kleidung/Rüstung | ROG Accessories and Robes / ROG Armor and Cloth | 5.3 / 5.0 | 6,5 + 8,6 GB | Lager (Armor_Cloth voll seit 25.10.), Ash: Spielerkleidung |
 | Kleidung/Rüstung | `assets/` (Sketchfab: Gambeson, Kettenhaube, Mäntel, Helm, Hauben) | – | 0,85 GB | Sichtung 07.10., Auswahl offen |
+| Kleidung/Rüstung | **`assets/4-piece-leather-armor-metahuman-rigged`** (vierteilige Lederrüstung, schon auf MetaHuman geriggt, 1 FBX, 17 MB) | – | klein | **neu**, Kandidat fürs Kleidung-Kapitel |
+| Kleidung/Rüstung | **`assets/womens-1-costume-from-a-traditional-engraving`** (Bluse, Rock, Schürze, 41 MB) | – | klein | **neu**, Kandidat für den Frau-Entwurf |
 | Figuren/Gegner | **Cursed Legion Pack** (IronSpear: Dark Paladin, Dark Angel, Cursed Knight, Berserker, Old Knight, 39 Animationen, UE5-Mannequin) | 5.5 | 2,5 GB | **neu** |
 | Figuren/Gegner | Charakter-Hilfe `arm-for-tattoo.zip` (Arm-Modell + Tattoo-Textur) | – | 16 MB | **neu** |
 | Tiere | **Farm Animals Pack** (Kuh, Schaf, Ziege, Schwein, Huhn, je 12–43 Animationen) | 4.27 | 1,2 GB | **neu** |
@@ -177,6 +179,6 @@ Vor jedem Einbau: Herkunft und Lizenz in `reference/lager-lizenzen.md` eintragen
 **Nicht löschen:** das UDS-Zip (Kapitel 12 liest es) und die Zips der Pakete ohne Fab-Nachweis, die schon im Lager liegen. Das Lager hat keine Sicherung, und am 04.10. mussten kaputte Pakete neu geholt werden. Bei Fab-Käufen geht das über den Launcher, bei Platten-Paketen ist das Zip die einzige Quelle. Besser auf eine Archiv-Platte verschieben als löschen.
 
 ### 10. Offen (S7even)
-- Welche Neuzugänge ins Lager? Vorschlag: Krähen und Food and Feast sofort (klein, klarer Nutzen), Generic Melee und Farm Animals erst nach Bildsichtung.
+- ~~Krähen und Food and Feast ins Lager~~ erledigt 27.10. (S7even: „Ja“), siehe `reference/vendor-migrationen.md`. Generic Melee und Farm Animals erst nach Bildsichtung.
 - Herkunft der Neuzugänge für die Lizenzliste nennen (Fab-Kauf oder anderswo).
 - Aufräumen: S7even hat am 24.10. entschieden, dass der Ordner bleibt, wie er ist. Abschnitt 9 ist nur ein Angebot für den Fall, dass der Platz knapp wird. Nichts ohne Ja.
