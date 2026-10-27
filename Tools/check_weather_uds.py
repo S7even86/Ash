@@ -1,0 +1,107 @@
+# Prüfung UDS-Treiber (Kapitel 12 Aufgabe 1, 27.10.2026), läuft im Editor über Tools/ue_remote.py auf L_AshTests_UDS.
+# Aufruf: Tools/run_check.sh Tools/check_weather_uds.py ASH-UDSCHECK   (Editor offen, kein Play; Play mit den Fenstern der
+# Host und Mitspieler, danach wie vorher)
+# Geprüft wird in jeder Welt (Host und Mitspieler), dass BP_AshSkyDriver_UDS die Werte des Wettermanagers an UDS/UDW gibt:
+#   - Klar, 12 Uhr: UDS-Uhrzeit ≈ 1200, UDW Regen ≈ 0, Bewölkung klein.
+#   - Regen, 21 Uhr: UDS-Uhrzeit ≈ 2100, UDW Regen und Bewölkung hoch.
+# Der Test speichert nichts; am Ende Herbst, klar, 12 Uhr.
+import unreal
+
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_UDS"
+mgr_cls = unreal.load_asset("/Game/Ash/Systems/Weather/BP_AshWeatherManager").generated_class()
+udw_cls = unreal.load_class(None, "/Game/UltraDynamicSky/Blueprints/Ultra_Dynamic_Weather.Ultra_Dynamic_Weather_C")
+uds_cls = unreal.load_class(None, "/Game/UltraDynamicSky/Blueprints/Ultra_Dynamic_Sky.Ultra_Dynamic_Sky_C")
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+if les.is_in_play_in_editor():
+    raise RuntimeError("ASH-UDSCHECK: Play läuft schon")
+if not unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_path_name().startswith(MAP):
+    raise RuntimeError(f"ASH-UDSCHECK: erst {MAP} öffnen")
+st = {"t": 0.0, "step": 0, "errs": []}
+import json
+cfg = unreal.get_default_object(unreal.ConfigSettingsToolset)
+SEC = ("Editor", "LevelEditor", "PlayIn")
+before = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients"])))["PlayNumberOfClients"]
+cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2})))  # Host + Mitspieler
+
+
+def tag(name):
+    t = unreal.GameplayTag()
+    t.import_text(f'(TagName="{name}")')
+    return t
+
+
+def worlds():
+    ws = list(unreal.EditorLevelLibrary.get_pie_worlds(False))
+    return sorted(ws, key=lambda w: unreal.GameplayStatics.get_game_mode(w) is None)
+
+
+def host(fn, *args):
+    return lambda: unreal.GameplayStatics.get_actor_of_class(worlds()[0], mgr_cls).call_method(fn, tuple(args))
+
+
+def setup():
+    for fn, a in (("SetSeasonIndex", 2), ("SetTimeOfDay", 12.0), ("SetWeather", tag("Ash.Weather.Clear"))):
+        host(fn, a)()
+
+
+def check(name, tod, rain_min, rain_max, cloud_min, cloud_max):
+    def run():
+        ws = worlds()
+        if len(ws) < 2:
+            st["errs"].append(f"{name}: nur {len(ws)} Welt(en)")
+        for i, w in enumerate(ws):
+            udw = unreal.GameplayStatics.get_actor_of_class(w, udw_cls)
+            uds = unreal.GameplayStatics.get_actor_of_class(w, uds_cls)
+            if not udw or not uds:
+                st["errs"].append(f"{name} Welt {i}: UDS/UDW fehlt")
+                continue
+            s = udw.get_editor_property("Local Weather State")
+            t, r, c = uds.get_editor_property("Time of Day"), s.get_editor_property("Rain"), s.get_editor_property("Cloud Coverage")
+            print(f"ASH-UDSCHECK {name} Welt {i}: Uhrzeit {t:.0f}, Regen {r:.2f}, Bewölkung {c:.2f}, Nebel {s.get_editor_property('Fog'):.2f}")
+            if abs(t - tod) > 60:
+                st["errs"].append(f"{name} Welt {i}: Uhrzeit {t:.0f} statt ~{tod}")
+            if not rain_min <= r <= rain_max:
+                st["errs"].append(f"{name} Welt {i}: Regen {r:.2f} nicht in {rain_min}–{rain_max}")
+            if not cloud_min <= c <= cloud_max:
+                st["errs"].append(f"{name} Welt {i}: Bewölkung {c:.2f} nicht in {cloud_min}–{cloud_max}")
+    return run
+
+
+STEPS = [(4, setup), (20, check("klar", 1200, 0.0, 0.5, 0.0, 2.0)),
+         (20.5, host("SetWeather", tag("Ash.Weather.Rain"))), (20.6, host("SetTimeOfDay", 21.0)),
+         (45, check("Regen", 2100, 3.0, 10.0, 5.0, 10.0)), (45.5, setup), (46, None)]
+
+
+def verdict():
+    print("ASH-UDSCHECK " + ("PASSED" if not st["errs"] else "FAILED: " + " | ".join(st["errs"])))
+
+
+def tick(dt):
+    # Prüf-Uhr = Spielzeit des Servers (Editor im Hintergrund läuft langsam, Muster Tools/check_weather_fx.py)
+    pw = unreal.EditorLevelLibrary.get_pie_worlds(False) if les.is_in_play_in_editor() else None
+    st["t"] = unreal.GameplayStatics.get_time_seconds(pw[0]) if pw else 0.0
+    if st["step"] >= len(STEPS):
+        if not les.is_in_play_in_editor():
+            unreal.unregister_slate_post_tick_callback(h)
+            cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": before})))
+        return
+    try:
+        t, fn = STEPS[st["step"]]
+        if st["t"] < t:
+            return
+        st["step"] += 1
+        if fn:
+            fn()
+        else:
+            verdict()
+            les.editor_request_end_play()
+    except Exception as e:
+        st["errs"].append(f"Ausnahme in Schritt {st['step']}: {e}")
+        verdict()
+        st["step"] = len(STEPS)
+        les.editor_request_end_play()
+
+
+les.editor_request_begin_play()
+h = unreal.register_slate_post_tick_callback(tick)
+print("ASH-UDSCHECK gestartet")

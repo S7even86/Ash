@@ -2618,3 +2618,17 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
   Teile-/Farben-Tabelle = figur_texte.py erneut laufen lassen, sonst zeigt das Fenster „MISSING STRING TABLE ENTRY“.
 - **DSL-Lehren:** Funktionen mit Ablauf-Pin immer `bind`en, nie inline; eine positionale Rückgabe-Liste; `MakeArray` nur ein Pin (Clear+Add);
   kein `%` (Floor + Differenz); eigene Ereignisse ohne typisierte Parameter; `Set*ParameterValueonMaterials` statt MID-Casts.
+
+## 56. Himmel und Wetter (UDS) – wo stelle ich was ein? (Kapitel 12, 27.10.)
+
+- **Wer führt:** Unser Wettermanager (`BP_AshWeatherManager`) bestimmt Uhrzeit und Wetter und blendet über. Ultra Dynamic Sky zeigt nur, was er sagt. Wetter-Vorlagen, Zufallswetter und die eigene Uhr von UDS bleiben aus.
+- **Auf eine Karte bringen:** `Ultra_Dynamic_Sky`, `Ultra_Dynamic_Weather` und `BP_AshSkyDriver_UDS` setzen und die alten Himmel-Actors (DVS, `BP_AshSkyDriver_DVS`, Höhennebel) entfernen. Probekarte: `L_AshTests_UDS`.
+- **Stärke der Umrechnung:** `BP_AshSkyDriver_UDS` → Klassenstandard, Kategorie Ash|Tuning:
+  - `CloudScale` (Bewölkung → UDS 0–10, Standard 10)
+  - `PrecipScale` (Regen und Schnee → 0–10, Standard 10)
+  - `FogScale` (Wetter-Nebel → 0–10, Standard 100)
+  - `FogBase` (Dunst bei klarem Wetter, Standard 0,5)
+
+  Werte setzt `Tools/setup_uds_driver.py`.
+- **Nicht in UDS umstellen:** „Animate Time of Day“ und die „Manual Override“-Haken an Ultra Dynamic Weather. Beides stellt der Treiber beim Start selbst ein.
+- **Prüfen:** `Tools/run_check.sh Tools/check_weather_uds.py ASH-UDSCHECK` (Host und Mitspieler). Bildzeit je Wetter: `Tools/probe_uds.py`.
