@@ -17,7 +17,7 @@ Beute und Futter laufen weiter über die ESRPG-Tabellen, nur mit den Ash-Entsche
      Kaufnachweis, wenn die Herkunft eingetragen ist. Betroffen: Fleisch 729/730/748/752 und die Getränke 735–747. Ohne Ja bleibt das Fleisch beim ESRPG-Modell.
    - b) ✅ **Beantwortet 27.10.: gesammelt unter `Content/Ash/Items/Food/<Gegenstand>/`** (englischer Name). Frage war: **Ordner.** Vorschlag nach der Regel vom 07.10. („Ordner pro Gegenstand, englischer Name“): eigene Bauten nach `Content/Ash/Items/<Gegenstand>/`,
      fremde Modelle bleiben in `Content/Vendor/<Paket>/`. Alternative: alle Essensordner gesammelt unter `Content/Ash/Items/Food/<Gegenstand>/`.
-   - c) **Verderben von Fisch.** ESRPG lässt Fisch nach 300 s ersatzlos verschwinden. Vorschlag: Fisch verdirbt zu verdorbenem Fleisch 752.
+   - c) ✅ **Beantwortet 27.10.: Fisch 1/2 (roh und gebraten) verdirbt zu verdorbenem Fleisch 752.** Frage war: **Verderben von Fisch.** ESRPG lässt Fisch nach 300 s ersatzlos verschwinden. Vorschlag: Fisch verdirbt zu verdorbenem Fleisch 752.
 2. Lager und Ash laufen nicht gleichzeitig mit offenen, ungespeicherten Karten. Für die Migration ist Ash zu (Ablauf `ash-lager`), andere Chats vorher fragen.
 3. Kein Play während der Tabellen-Skripte; Tabellen-Quelle ist `Tools/ash_tables/`.
 
@@ -92,8 +92,8 @@ Die Stationen sind nur aufgelistet. Ihr Modelltausch folgt dem Muster „Gegenst
 | gebratenes Fleisch | Lagerfeuer aus rohem Fleisch (`Campfire_CookedMeat`); Beute bei Banditen | Lagerfeuer | verdorbenes Fleisch (300 s) |
 | verbranntes Fleisch | Lagerfeuer aus gebratenem Fleisch (`Campfire_BurnedMeat`) | Lagerfeuer | – |
 | verdorbenes Fleisch | Verderben; Brennstoff im Kessel (`AlchemicalCauldron_Fuel_2`) | – | – |
-| Fisch 1 / 2 | Angeln (`Fishing_Common`, `Fishing_Place`) – **Fisch 3/4 aus beiden Listen streichen** | – | Frage c |
-| gebratener Fisch 1 / 2 | `Usable_CookedFish_1/2` | Lagerfeuer | – |
+| Fisch 1 / 2 | Angeln (`Fishing_Common`, `Fishing_Place`) – **Fisch 3/4 aus beiden Listen streichen** | – | verdorbenes Fleisch (300 s) |
+| gebratener Fisch 1 / 2 | `Usable_CookedFish_1/2` | Lagerfeuer | verdorbenes Fleisch (300 s) |
 | Ei | Hühnerstall (`Chickens_SpawnEgg`) | – | – |
 | gekochtes Ei (neu) | **neues Rezept** `Campfire_CookedEgg`: 1 Ei → 1 gekochtes Ei | Lagerfeuer | – |
 | Mais | Feld; wilder Mais (`Collectable_Corn`) | – | – |
@@ -115,7 +115,7 @@ Prüfung: PASSED je Paket; die Modelle öffnen sich in Ash mit Material. Commit:
 
 ### Aufgabe 3 – Tabellen: Modelle, Namen, Verderben
 Schritte: Drop-Modelle der Essenszeilen in `Tools/ash_tables/ash_meshes.csv` (Spalte `drop`) und mit `Tools/apply_meshes.py` einspielen; neue Zeile
-`Ash_Egg_Cooked`; Anzeige „Rübe“ für `Component_Beet`; Verderben nach Frage c; Fisch 3/4 und Inselkram in `Tools/disabled_items.csv`; Trank-Nummern aus 735–747 festlegen.
+`Ash_Egg_Cooked`; Anzeige „Rübe“ für `Component_Beet`; Verderben von Fisch 1/2 roh und gebraten auf `Usable_SpoiledMeat`; Fisch 3/4 und Inselkram in `Tools/disabled_items.csv`; Trank-Nummern aus 735–747 festlegen.
 Prüfung: Tabellen-Diff gegenlesen; im Spiel jedes Essen fallen lassen und ansehen (beide Spieler). Commit: Tabellen + Skripte.
 
 ### Aufgabe 4 – Rezepte und Beute
