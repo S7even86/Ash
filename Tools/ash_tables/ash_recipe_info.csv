@@ -112,6 +112,7 @@ Equipment_RopePants,1,Leder,1,Start,5.0,Einfach,Character,g08
 Equipment_WoodenHat,1,Leder,1,Start,5.0,Einfach,Character/Workbench,g08
 Ash_Recipe_Linen_Body,1,Leder,2,Beruf,10.0,Einfach,Workbench,g08
 Ash_Recipe_Linen_Legs,1,Leder,2,Beruf,10.0,Einfach,Workbench,g08
+Ash_Recipe_Linen_Feet,1,Leder,2,Beruf,10.0,Einfach,Workbench,g08
 Equipment_Pants,1,,0,Raus,0.0,Einfach,,g09
 Equipment_Head,1,,0,Raus,0.0,Einfach,,g09
 Equipment_Hands,1,,0,Raus,0.0,Einfach,,g09
@@ -126,6 +127,7 @@ Ash_Recipe_Leather_Body,2,Leder,3,Beruf,20.0,Einfach,Workbench,g10
 Ash_Recipe_Leather_Legs,2,Leder,3,Beruf,20.0,Einfach,Workbench,g10
 Ash_Recipe_Leather,2,Leder,1,Start,5.0,Einfach,Campfire,g10
 Ash_Recipe_Bedroll,1,Leder,1,Start,5.0,Einfach,Character,g10
+Ash_Recipe_Leather_Feet,2,Leder,3,Beruf,20.0,Einfach,Workbench,g10
 Equipment_LightLeatherBoots,3,,0,Raus,0.0,Einfach,,g11
 Equipment_DarkLeatherBoots,3,,0,Raus,0.0,Einfach,,g11
 Equipment_LightLeatherGloves,3,,0,Raus,0.0,Einfach,,g11
@@ -237,11 +239,11 @@ Campfire_CookedMeat,1,,0,Start,0.0,Einfach,Campfire,g21
 Campfire_BurnedMeat,1,,0,Start,0.0,Einfach,Campfire,g21
 Usable_CookedFish_1,1,,0,Start,0.0,Einfach,Campfire,g21
 Usable_CookedFish_2,1,,0,Start,0.0,Einfach,Campfire,g21
-Ash_Recipe_CookedEgg,1,,0,Start,0.0,Einfach,Campfire,g21
 Usable_CookedFish_3,1,,0,Raus,0.0,Einfach,,g21
 Usable_CookedFish_4,1,,0,Raus,0.0,Einfach,,g21
 Campfire_CookedCrabMeat,1,,0,Raus,0.0,Einfach,,g21
 Campfire_BurnedCrabMeat,1,,0,Raus,0.0,Einfach,,g21
+Ash_Recipe_CookedEgg,1,,0,Start,0.0,Einfach,Campfire,g21
 Ash_Recipe_Bandage,1,,0,Start,0.0,Einfach,Character,g22
 Ash_Recipe_MossBandage,1,,0,Start,0.0,Einfach,Mortar,g22
 Ash_Recipe_HerbalDrink,1,,0,Start,0.0,Einfach,Mortar,g22
@@ -361,10 +363,6 @@ Ash_Recipe_Linen_Body_Gut,1,Leder,3,Beruf,15.0,Gut,Workbench,g08
 Ash_Recipe_Linen_Body_Meister,1,Leder,0,Fund,20.0,Meister,Workbench,g08
 Ash_Recipe_Linen_Legs_Gut,1,Leder,3,Beruf,15.0,Gut,Workbench,g08
 Ash_Recipe_Linen_Legs_Meister,1,Leder,0,Fund,20.0,Meister,Workbench,g08
-Ash_Recipe_Linen_Feet,1,Leder,2,Beruf,10.0,Einfach,Workbench,g08
-Ash_Recipe_Linen_Feet_Gut,1,Leder,3,Beruf,15.0,Gut,Workbench,g08
-Ash_Recipe_Linen_Feet_Meister,1,Leder,0,Fund,20.0,Meister,Workbench,g08
-Ash_Recipe_Leather_Feet,2,Leder,3,Beruf,20.0,Einfach,Workbench,g10
 Workbench_MetalHatchet_Gut,3,,0,Raus,0.0,Gut,,g14
 Workbench_MetalHatchet_Meister,3,,0,Raus,0.0,Meister,,g14
 Workbench_MetalPickaxe_Gut,3,,0,Raus,0.0,Gut,,g14
@@ -427,3 +425,5 @@ Ash_Recipe_SteelHammer_Gut,4,Schmieden,4,Beruf,60.0,Gut,Anvil3,g14
 Ash_Recipe_SteelHammer_Meister,4,Schmieden,0,Fund,80.0,Meister,Anvil3,g14
 Ash_Recipe_SteelSword_Gut,4,Schmieden,4,Beruf,60.0,Gut,Anvil3,g15
 Ash_Recipe_SteelSword_Meister,4,Schmieden,0,Fund,80.0,Meister,Anvil3,g15
+Ash_Recipe_Linen_Feet_Gut,1,Leder,3,Beruf,15.0,Gut,Workbench,g08
+Ash_Recipe_Linen_Feet_Meister,1,Leder,0,Fund,20.0,Meister,Workbench,g08

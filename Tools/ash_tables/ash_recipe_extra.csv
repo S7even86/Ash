@@ -75,3 +75,6 @@ Ash_Recipe_Build_Stone_RoofWall,g06,Workbench
 Ash_Recipe_Build_Stone_TopRoof,g06,Workbench
 Ash_Recipe_WoodSword,g01,Workbench
 Ash_Recipe_SteelSword,g15,Anvil
+Ash_Recipe_CookedEgg,g21,Campfire
+Ash_Recipe_Linen_Feet,g08,Workbench
+Ash_Recipe_Leather_Feet,g10,Workbench

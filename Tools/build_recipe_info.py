@@ -39,6 +39,8 @@ GROUP = {
 }
 # Ausnahmen je Rezept: Name -> (Stufe, Beruf, Freischalt-Art, Berufsstufe); None = Wert der Gruppe behalten
 ONE = {
+    # 28.10. (Kapitel Bauen, Aufgabe 0): Handzeilen aus Essen-Umzug (ba70ecb74) und Kleidung (d3fb60e2a) in die Quelle übernommen, Werte unverändert
+    "Usable_CookedFish_3": (1, "", "Raus", 0), "Usable_CookedFish_4": (1, "", "Raus", 0), "Ash_Recipe_Linen_Feet": (1, "Leder", "Beruf", 2),
     # g05 Palisaden: einfache Zäune sind Start, Palisaden Holz 2, das Tor mit Eisenteil Holz 3
     "Building_SpikedWall": (1, "Holz", "Beruf", 2), "Building_SpikedWall_Fortified": (1, "Holz", "Beruf", 2),
     "Building_SpikedWall_Gate": (1, "Holz", "Beruf", 2), "Building_Farming_Fence_Gate_001": (3, "Holz", "Beruf", 3),
