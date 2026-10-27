@@ -135,6 +135,21 @@ def s_check_zufall():
     print(f"{TAG} Zufall: {w}")
 
 
+def s_reiter():
+    # Reiter (27.10.): je Reiter genau seine Zeilen sichtbar, Kamera bei HAAR auf dem Gesicht
+    p = st["pick"]
+    reiter = [["G", 0, 1, 7, 11], [2, 3, 4, 5, 6], [8, 9, 15, 13, 16, 14, 17, 10, 12]]
+    for k, zeilen in enumerate(reiter):
+        p.call_method("FigurReiter", (k,))
+        an = [z for z in ["G"] + list(range(18)) if p.get_editor_property(f"FRow{z}").get_visibility() != unreal.SlateVisibility.COLLAPSED]
+        if sorted(map(str, an)) != sorted(map(str, zeilen)):
+            err(f"Reiter {k}: sichtbar {an}, erwartet {zeilen}")
+        if bool(p.get_editor_property("FigurGesichtAn")) != (k == 1):
+            err(f"Reiter {k}: Gesichtskamera {p.get_editor_property('FigurGesichtAn')}")
+    p.call_method("FigurReiter", (0,))
+    print(f"{TAG} Reiter: drei Reiter geprüft")
+
+
 def s_back():
     st["pick"].call_method("ClickBack")
 
@@ -173,7 +188,7 @@ def s_check_back():
 
 
 STEPS = [(8.0, s_open), (11.0, s_check_open), (11.5, s_next_hair), (13.0, s_check_hair), (13.5, s_zufall), (15.0, s_check_zufall),
-         (15.3, s_name), (15.8, s_back), (16.8, s_check_back), (17.3, None)]
+         (15.3, s_name), (15.5, s_reiter), (15.8, s_back), (16.8, s_check_back), (17.3, None)]
 
 
 def tick(dt):

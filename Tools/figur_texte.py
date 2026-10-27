@@ -17,6 +17,7 @@ LABELS = {
     "fig_taetowierung2": ("TÄTOWIERUNG 2", "TATTOO 2"), "fig_taetowierung3": ("TÄTOWIERUNG 3", "TATTOO 3"),   # 27.10. drei Tattoos, je eigene Farbe
     "fig_tattoofarbe": ("FARBE", "COLOR"), "fig_tattoofarbe2": ("FARBE", "COLOR"), "fig_tattoofarbe3": ("FARBE", "COLOR"),
     "fig_drehen_l": ("‹ DREHEN", "‹ TURN"), "fig_drehen_r": ("DREHEN ›", "TURN ›"), "fig_gesicht": ("GESICHT", "FACE"), "fig_ganz": ("GANZ", "FULL"),
+    "fig_reiter_koerper": ("KÖRPER", "BODY"), "fig_reiter_haar": ("HAAR", "HAIR"), "fig_reiter_zeichen": ("ZEICHEN", "MARKS"),   # 27.10. Reiter
     "fig_zufall": ("ZUFALL", "RANDOM"), "fig_name": ("NAME", "NAME"), "fig_name": ("NAME", "NAME"),
 }
 neu = dict(LABELS)

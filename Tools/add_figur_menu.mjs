@@ -151,6 +151,9 @@ const ZEILEN = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Br
 const LISTE = ["KopfZeilen", "HauttonZeilen", "HaarZeilen", "HaarfarbeZeilen", "BartZeilen", "HaarfarbeZeilen", "BrauenZeilen", "AugenZeilen", "NarbeZeilen", "TaetowierungZeilen", "SommersprossenZeilen", "AlterZeilen", "SchmutzZeilen",
   "TaetowierungZeilen", "TaetowierungZeilen", "TattoofarbeZeilen", "TattoofarbeZeilen", "TattoofarbeZeilen"];
 const LABEL = ["KOPF", "HAUT", "HAAR", "HAARFARBE", "BART", "BARTFARBE", "BRAUEN", "AUGEN", "NARBE", "TÄTOWIERUNG", "SOMMERSPROSSEN", "ALTER", "SCHMUTZ", "TÄTOWIERUNG 2", "TÄTOWIERUNG 3", "FARBE", "FARBE", "FARBE"];
+// Reiter (S7even 27.10. „nicht alles so voll“): 0 KÖRPER, 1 HAAR, 2 ZEICHEN; Zeilen je Reiter in Anzeigereihenfolge, "G" = Geschlecht
+const REITER = [["G", 0, 1, 7, 11], [2, 3, 4, 5, 6], [8, 9, 15, 13, 16, 14, 17, 10, 12]];
+const REITER_KEY = ["fig_reiter_koerper", "fig_reiter_haar", "fig_reiter_zeichen"];
 const PAD = (l, t, r, b, extra = {}) => ({ padding: { left: l, top: t, right: r, bottom: b }, ...extra });
 const DECO = { visibility: "HitTestInvisible" };
 const NOHIT = { visibility: "SelfHitTestInvisible" };
@@ -176,7 +179,11 @@ if (step("widgets")) {
     ["Button", "Tile0", "Tiles", { visibility: "Collapsed" }],
     ["Button", "Tile1", "Tiles", { visibility: "Collapsed" }],
     ["VerticalBox", "FigurCol", "Tiles", NOHIT, PAD(0, 0, 0, 0, { ...MID_V, ...GROW })],
-    ["HorizontalBox", "FRowG", "FigurCol", NOHIT, PAD(0, 2, 0, 6)],
+    ["HorizontalBox", "FReiter", "FigurCol", NOHIT, PAD(0, 0, 0, 14)],
+    ...REITER.map((r, k) => [
+      ["Button", `FReiter${k}`, "FReiter", null, PAD(0, 0, 10, 0), true],
+      ["TextBlock", `FReiterText${k}`, `FReiter${k}`, { text: REITER_KEY[k], ...DECO }, PAD(14, 6, 14, 6), true]]).flat(),
+    ["HorizontalBox", "FRowG", "FigurCol", NOHIT, PAD(0, 2, 0, 6), true],
     ["Button", "FPrevG", "FRowG", null, MID_V, true],
     ["TextBlock", "FPrevTextG", "FPrevG", { text: "‹", ...DECO }, PAD(10, 2, 10, 2), true],
     ["TextBlock", "FLabelG", "FRowG", { text: "GESCHLECHT", ...DECO }, PAD(10, 0, 10, 0, MID_V), true],
@@ -185,7 +192,7 @@ if (step("widgets")) {
     ["Button", "FNextG", "FRowG", null, MID_V, true],
     ["TextBlock", "FNextTextG", "FNextG", { text: "›", ...DECO }, PAD(10, 2, 10, 2), true],
     ...ZEILEN.map((z, i) => [
-      ["HorizontalBox", `FRow${i}`, "FigurCol", NOHIT, PAD(0, 1, 0, 1)],
+      ["HorizontalBox", `FRow${i}`, "FigurCol", NOHIT, PAD(0, 1, 0, 1), true],
       ["Button", `FPrev${i}`, `FRow${i}`, null, MID_V, true],
       ["TextBlock", `FPrevText${i}`, `FPrev${i}`, { text: "‹", ...DECO }, PAD(10, 0, 10, 0), true],
       ["TextBlock", `FLabel${i}`, `FRow${i}`, { text: LABEL[i], ...DECO }, PAD(10, 0, 10, 0, MID_V), true],
@@ -221,8 +228,9 @@ if (step("widgets")) {
     }
     await call("set_properties", { instance: W3(`FVal${i}`).widget, values: JSON.stringify({ justification: "Center" }) }, OT);
   }
-  // 27.10.: Reihenfolge der Zeilen (Tattoo 1/2/3 je mit ihrer Farbe darunter), dann Name und Knöpfe. Jedes Element ans Ende hängen.
-  for (const n of ["FRowG", ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 15, 13, 16, 14, 17, 10, 11, 12].map(i => `FRow${i}`), "FRowN", "FigurBtns"]) {
+  // 27.10.: Reiterleiste, dann die Zeilen in Reiter-Reihenfolge (Tattoo 1/2/3 je mit ihrer Farbe darunter), dann Name und Knöpfe.
+  // Jedes Element ans Ende hängen.
+  for (const n of ["FReiter", ...REITER.flat().map(i => `FRow${i}`), "FRowN", "FigurBtns"]) {
     const ws4 = await tree(B); const W4 = x => ws4.find(w => w.widgetName === x);
     await call("MoveWidget", { widgetBlueprint: { refPath: B }, widget: W4(n).widget, newParent: W4("FigurCol").widget, childIndex: 99 }, UMG);
   }
@@ -254,7 +262,7 @@ if (step("ac")) {
 }
 
 if (step("funktionen")) {
-  await ensureVars(B, [["FigurWahl", "name", { container: "ARRAY" }], ["FigurBereit", "bool"], ["FigurGesichtAn", "bool"]]);
+  await ensureVars(B, [["FigurWahl", "name", { container: "ARRAY" }], ["FigurBereit", "bool"], ["FigurGesichtAn", "bool"], ["FigurReiterAn", "int"]]);
   await writeFn(B, "FigurAC", [["AC", { class: AC_C }, "out"]], `(fn FigurAC ()
   ; Figur-Bauteil der ESRPG-Vorschau-Figur (CreateDefaultPreviewCharacter läuft vor Setup) über die Spielfigur-Funktion AshFigurBauteil
   ; Funktionen mit Ablauf-Pin immer erst binden: inline im Ausdruck schneidet der Compiler sie ab („pruned because its Exec pin is not connected“)
@@ -339,6 +347,7 @@ if (step("funktionen")) {
   (bind ch ${VORSCHAU})
   (if ${OK("ch")}
     (Transformation|AddActorWorldRotation :self ch :DeltaRotation (Math|Rotator|MakeRotator :Roll 0.0 :Pitch 0.0 :Yaw Delta) :bSweep false :bTeleport true)))`);
+  await ensureFn(B, "FigurReiter", [["Index", "int"]]);   // FigurInit ruft sie, sie wird erst danach geschrieben
   await writeFn(B, "FigurInit", [], `(fn FigurInit ()
   ; einmal nach Setup/Choose: Siegelbild weg, Sicht auf CamFigur, Figur-Datei laden (sonst Standard = 8 leere Namen), anwenden, anzeigen
   ${SETV("FigurBereit", "true")}
@@ -352,6 +361,8 @@ if (step("funktionen")) {
   ${["FDreheL", "FDreheR", "FGesicht", "FZufall"].map(n => `${STYLE_TEXT(E(`${n}Text`), "Titel", "17.0", "sText")}
   (Class|BFLAshUI|RestyleButton :Button ${E(n)})`).join("\n  ")}
   ${STYLE_TEXT(E("FLabelN"), "Fliess", "17.0", "sText")}
+  ${REITER.map((r, k) => `(Class|BFLAshUI|RestyleButton :Button ${E(`FReiter${k}`)})
+  (Widget|SetText(Text) :self ${E(`FReiterText${k}`)} :InText ${ST(REITER_KEY[k])})`).join("\n  ")}
   (Widget|SetHintText(TextBox) :self ${E("NameFeld")} :InText ${TXT(STEAM)})
   (Widget|SetIsEnabled :self ${E("Tile1")} :bInIsEnabled false)
   ${CLEARBTN(E("FPrevG"))}
@@ -388,9 +399,16 @@ if (step("funktionen")) {
       ; sonst zeigt die Zeile „MISSING STRING TABLE ENTRY“ (26.10.)
       ${ZEILEN.map((z, i) => `(if (or (< (Utilities|Array|Length ${HV("FigurWahl")}) ${i + 1}) (< (Utilities|Array|FindItem s${i} (Utilities|Array|Get(acopy) ${HV("FigurWahl")} ${i})) 0))
         (Utilities|Array|SetArrayElem :TargetArray ${HV("FigurWahl")} :Index ${i} :Item (Utilities|Array|Get(acopy) s${i} 0) :bSizeToFit true))`).join("\n      ")}))
-  (CallFunction|FigurGesicht :An false)
   (CallFunction|FigurAnwenden)
-  (CallFunction|FigurAnzeigen))`);
+  (CallFunction|FigurAnzeigen)
+  (CallFunction|FigurReiter :Index 0))`);
+  // Reiter: nur die Zeilen des gewählten Reiters zeigen, Reiter-Schrift hell/gedämpft; HAAR = Gesicht, sonst ganze Figur
+  await writeFn(B, "FigurReiter", [["Index", "int"]], `(fn FigurReiter (Index)
+  ${SETV("FigurReiterAn", "Index")}
+  ${STYLE}
+  ${REITER.map((r, k) => `${STYLE_TEXT(E(`FReiterText${k}`), "Titel", "17.0", `(select (== Index ${k}) sGold sTextDim)`)}
+  ${r.map(i => `(Widget|SetVisibility :self ${E(`FRow${i}`)} :InVisibility (select (== Index ${k}) ${VISLIT("SelfHitTestInvisible")} ${VISLIT("Collapsed")}))`).join("\n  ")}`).join("\n  ")}
+  (CallFunction|FigurGesicht :An (== Index 1)))`);
   // Choose (aus add_menus.mjs, unverändert) + einmaliges FigurInit; Setup ruft Choose 0 am Ende
   await writeFn(B, "Choose", [], `(fn Choose (Index)
   ; gewählte Kachel Goldrahmen; Klasse = Eintrag Index aus PlayerCharacterClasses (ESRPG ClassIndex + Vorschau)
@@ -433,6 +451,9 @@ if (step("funktionen")) {
   (CallFunction|FigurDrehe :Delta -30.0))`);
   await writeFn(B, "FDreheRClick", [], `(fn FDreheRClick ()
   (CallFunction|FigurDrehe :Delta 30.0))`);
+  for (let k = 0; k < REITER.length; k++)
+    await writeFn(B, `FReiterClick${k}`, [], `(fn FReiterClick${k} ()
+  (CallFunction|FigurReiter :Index ${k}))`);
   await writeFn(B, "FGesichtClick", [], `(fn FGesichtClick ()
   (CallFunction|FigurGesicht :An (not ${HV("FigurGesichtAn")})))`);
   await compile(B);
@@ -444,6 +465,7 @@ if (step("funktionen")) {
   (CallFunction|FigurWechsel :Zeile 99 :Richtung 1))`);
   for (let i = 0; i < ZEILEN.length; i++) binds.push([`FPrev${i}`, `FPrevClick${i}`], [`FNext${i}`, `FNextClick${i}`]);
   binds.push(["FPrevG", "FPrevClickG"], ["FNextG", "FNextClickG"]);
+  for (let k = 0; k < REITER.length; k++) binds.push([`FReiter${k}`, `FReiterClick${k}`]);
   for (const [w, f] of binds) await bindEv(B, w, f);
   await compile(B);
   console.log(`${TAG} funktionen fertig`);

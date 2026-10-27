@@ -35,6 +35,9 @@ Urteile: passt / falsch / später. Interaktive Seite: https://claude.ai/artifact
 | 27 | Fenster | Tätowierung, Alter, Schmutz umschalten | Kamera bleibt, wo sie ist (kein Sprung aufs Gesicht); Haar/Bart/Augen zoomen weiter aufs Gesicht |
 | 28 | Fenster | Schmutz Stark, ganze Figur und Gesicht | Hals genauso fleckig wie Gesicht und Brust, keine saubere Kante am Hals |
 | 29 | Fenster und Editor | Fenster öffnen; im Editor L_AshMainMenu ansehen | Figur nicht überstrahlt (Belichtung 27.10. dunkler); im Editor steht kein Platzhalter „Jess“ mehr |
+| 30 | Fenster, Reiter ZEICHEN | Tätowierung 1, 2 und 3 je ein Motiv wählen, jede FARBE darunter umschalten (Schwarz, Rötel, Waid, Ocker, Moos …) | Drei Tattoos gleichzeitig sichtbar, jedes in seiner eigenen Naturfarbe; Körper-Motive (Ärmel, Brust-Rabe, Weltenbaum am Rücken, Rippen, Runenlinien ganz) sitzen sauber |
+| 31 | Fenster | Reiter KÖRPER, HAAR, ZEICHEN anklicken | Jeder Reiter zeigt nur seine Zeilen, der gewählte Reiter ist golden; bei HAAR Kamera aufs Gesicht, sonst ganze Figur; Name, Knöpfe, Zurück und Ins Tal immer sichtbar |
+| 32 | Fenster, Zufall | Mehrmals ZUFALL | Tattoo 2 und 3 nur ab und zu (etwa jedes vierte Mal) |
 
 Bekannt und offen: Frau kommt als eigener Abend; Narben/Tätowierungen/Sommersprossen/Alter/Schmutz = Teil 2;
 Köpfe K2–K4 erst nach der Gesichtswahl im Creator.
