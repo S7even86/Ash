@@ -1131,7 +1131,7 @@
    "muster": ".",
    "max": 100
   },
-{
+  {
    "pack": "Koch-Vorbilder: Medieval Village (Kessel) und Village Props (Tontöpfe, Becher, Teller)",
    "ordner": [
     "/Game/MedievalVillage/Meshes",
@@ -1142,7 +1142,7 @@
    "muster": "(?i)(Cauldron|ClayPot|Cup_|Plate_[AB])",
    "max": 40
   },
-{
+  {
    "pack": "Koch-Vorbilder: Modular Medieval Town (Apfel, Kornsack, Braten, Kartoffel, Töpfe)",
    "ordner": [
     "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props"
@@ -1150,7 +1150,7 @@
    "muster": "(?i)(Apple|GrainBag|Meat|Potato|Pot_)",
    "max": 20
   },
-{
+  {
    "pack": "Koch-Vorbilder: Windmills und MGE (Brot, Apfel, Kartoffel, Möhre, Krug, Holzschalen)",
    "ordner": [
     "/Game/Vendor/Windmills/Meshes",
@@ -1163,7 +1163,7 @@
    "muster": "(?i)^SM_(Apple|Bread|Potato|Carrot|JuteJug|WoodenBowls)",
    "max": 20
   },
-{
+  {
    "pack": "Koch-Vorbilder: Kochstellen (Bitpart, PostDistrict, Survival Island)",
    "assets": [
     {
@@ -1197,7 +1197,7 @@
    ],
    "max": 10
   },
-{
+  {
    "pack": "Koch-Vorbilder: Ultimate Ship Package (Obst, Fisch, Schneidbrett)",
    "ordner": [
     "/Game/Ship/Food/Meshes"
@@ -1205,7 +1205,7 @@
    "muster": ".",
    "max": 10
   },
-{
+  {
    "pack": "Vorrat: Burlap Sacks (Säcke)",
    "ordner": [
     "/Game/Burlap_Sacks/Static_Meshes"
@@ -1221,34 +1221,10 @@
    "muster": "^SM_",
    "max": 30
   },
-{
+  {
    "pack": "Scavengers Loot Pack (F:, ❌ Lizenz): Heilung und Kräuter",
    "ordner": [
     "/Game/ScavengersLootPack/Meshes/Health"
-   ],
-   "muster": "^SM_",
-   "max": 30
-  },
-{
-   "pack": "Scavengers Loot Pack (F:, ❌ Lizenz): Bastelteile",
-   "ordner": [
-    "/Game/ScavengersLootPack/Meshes/CraftParts"
-   ],
-   "muster": "^SM_",
-   "max": 30
-  },
-{
-   "pack": "Scavengers Loot Pack (F:, ❌ Lizenz): Werkzeug",
-   "ordner": [
-    "/Game/ScavengersLootPack/Meshes/Tools"
-   ],
-   "muster": "^SM_",
-   "max": 30
-  },
-{
-   "pack": "Scavengers Loot Pack (F:, ❌ Lizenz): Sonstiges",
-   "ordner": [
-    "/Game/ScavengersLootPack/Meshes/Misc"
    ],
    "muster": "^SM_",
    "max": 30
