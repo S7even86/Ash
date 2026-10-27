@@ -70,7 +70,9 @@ await ensureVars(DRV, [
   ["CloudScale", "float", tune], ["FogScale", "float", tune], ["FogBase", "float", tune], ["PrecipScale", "float", tune],
   ["SeasonMonth", "int", { container: "ARRAY", ...tune }], ["SeasonDay", "int", tune], ["LastSeasonIndex", "int"],
   ["Manager", { class: MANAGER_C }], ["AuroraChance", "float", tune], ["AuroraStrength", "float", tune], ["AuroraMaxOvercast", "float", tune],
-  ["SkyFog", "float"], ["MorningFogUDS", "float", tune], ["MorningFogRainCut", "float", tune]]);
+  ["SkyFog", "float"], ["MorningFogUDS", "float", tune], ["MorningFogRainCut", "float", tune],
+  ["EveningFogUDS", "float", tune], ["EveningFogChance", "float", tune], ["EveningFogRise", "float", tune], ["EveningFogEnd", "float", tune],
+  ["EveningFogFade", "float", tune]]);
 await call("compile_blueprint", { blueprint: { refPath: DRV }, warnings_as_errors: false });
 
 if (SEARCH) {
@@ -143,6 +145,22 @@ await writeFn(DRV, "ApplySeasonUDS", [["SeasonIndex", "int"]], `(fn ApplySeasonU
         (Class|UltraDynamicSky|SetDay :self ${V("UDS")} :Day ${T("SeasonDay")})))
     (:"Is Not Valid")))`);
 
+// Abendnebel (Aufgabe 3, B4): steigt ab Sonnenuntergang (Zeit aus dem Wettermanager, SeasonSunset) ueber EveningFogRise
+// Stunden an, haelt bis EveningFogEnd Stunden nach Sonnenuntergang und ist EveningFogFade Stunden spaeter weg. Eigener Tageswuerfel
+// (anders als beim Morgennebel), Haeufigkeit EveningFogChance x MorningSeason der Jahreszeit (Elternklasse).
+const CLAMP01 = x => `(Math|Float|Clamp(Float) ${x} 0.0 1.0)`;
+await writeFn(DRV, "EveningFogFactor", [["TimeOfDay", "float"], ["Day", "int"], ["SeasonIndex", "int"], ["Factor", "float", "out"]], `(fn EveningFogFactor (TimeOfDay Day SeasonIndex)
+  (Utilities|IsValid ${V("Manager")}
+    (:"Is Valid"
+      (bind sunset (Utilities|Array|Get(acopy) (Class|BPAshWeatherManager|GetSeasonSunset :self ${V("Manager")}) (Math|Integer|Max(Integer) SeasonIndex 0)))
+      (bind up ${CLAMP01(`(/ (- TimeOfDay sunset) (Math|Float|Max(Float) ${T("EveningFogRise")} 0.01))`)})
+      (bind down ${CLAMP01(`(/ (- (+ sunset (+ ${T("EveningFogEnd")} ${T("EveningFogFade")})) TimeOfDay) (Math|Float|Max(Float) ${T("EveningFogFade")} 0.01))`)})
+      (bind roll (Math|Float|Fraction (* (Math|Trig|Sin(Radians) (+ (* (Math|Conversions|ToFloat(Integer) Day) 7.233) 1.3)) 24634.635)))
+      (bind season (Utilities|Array|Get(acopy) ${T("MorningSeason")} (Math|Integer|Clamp(Integer) SeasonIndex 0 (- (Utilities|Array|Length ${T("MorningSeason")}) 1))))
+      (return (* (Math|Float|Min(Float) up down) (select (< roll (* ${T("EveningFogChance")} season)) 1.0 0.0))))
+    (:"Is Not Valid"
+      (return 0.0))))`);
+
 // Morgennebel (Aufgabe 3, B4): MorningFogFactor der Elternklasse (Zeitfenster MorningStart-MorningEnd, Tageswuerfel aus der
 // Tageszahl, je Jahreszeit) mal MorningFogUDS kommt auf den Wetter-Nebel aus ApplySkyUDS; Regen nimmt ihn weg. Der Wettermanager
 // ruft ApplyGroundFog im selben Bild nach ApplySky, deshalb wird der Nebel erst hier an UDW gegeben.
@@ -150,10 +168,12 @@ await writeFn(DRV, "ApplyGroundFogUDS", [["TimeOfDay", "float"], ["WeatherFog", 
   `(fn ApplyGroundFogUDS (TimeOfDay WeatherFog Rain SeasonIndex Day DeltaSeconds)
   (CallFunction|ApplySeasonUDS :SeasonIndex SeasonIndex)
   (bind morning (CallFunction|MorningFogFactor :TimeOfDay TimeOfDay :Day Day :SeasonIndex SeasonIndex))
+  (bind evening (CallFunction|EveningFogFactor :TimeOfDay TimeOfDay :Day Day :SeasonIndex SeasonIndex))
   (bind dry (Math|Float|Clamp(Float) (- 1.0 (* Rain ${T("MorningFogRainCut")})) 0.0 1.0))
+  (bind ground (Math|Float|Max(Float) (* morning ${T("MorningFogUDS")}) (* evening ${T("EveningFogUDS")})))
   (Utilities|IsValid ${V("UDW")}
     (:"Is Valid"
-      ${W("Fog", `(Math|Float|Clamp(Float) (+ ${V("SkyFog")} (* (* morning dry) ${T("MorningFogUDS")})) 0.0 10.0)`)})
+      ${W("Fog", `(Math|Float|Clamp(Float) (+ ${V("SkyFog")} (* ground dry)) 0.0 10.0)`)})
     (:"Is Not Valid")))`);
 
 // Ereignisse der Elternklasse -> eigene Funktionen (Muster Tools/add_dvs_driver.mjs). ApplyGroundFog -> Jahreszeit und

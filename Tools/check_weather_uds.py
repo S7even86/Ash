@@ -4,7 +4,7 @@
 # Geprüft wird in jeder Welt (Host und Mitspieler), dass BP_AshSkyDriver_UDS die Werte des Wettermanagers an UDS/UDW gibt:
 #   - Klar, 12 Uhr: UDS-Uhrzeit ≈ 1200, UDW Regen ≈ 0, Bewölkung klein.
 #   - Regen, 21 Uhr: UDS-Uhrzeit ≈ 2100, UDW Regen und Bewölkung hoch.
-#   - Morgennebel: Tag 17 um 8 Uhr Nebel (Tageswürfel), Tag 19 nicht; Polarlicht Tag 17 ja, Tag 18 nein.
+#   - Morgennebel: Tag 17 um 8 Uhr Nebel (Tageswürfel), Tag 19 nicht; Abendnebel: Tag 24 um 20:30 ja, Tag 27 nicht; Polarlicht Tag 17 ja, Tag 18 nein.
 #   - Echte Sonne: Nacht nach Sonnenauf-/-untergang der Jahreszeit, Aufwachen bei Sonnenaufgang, UDS-Monat je Jahreszeit.
 # Der Test speichert nichts; am Ende Herbst, klar, 12 Uhr.
 import unreal
@@ -179,7 +179,9 @@ STEPS = [(4, setup), (20, check("klar", 1200, 0.0, 0.5, 0.0, 2.0)), (20.2, month
          (75.2, at_time(8.0)), (79, fog_check("Tag 17, 8 Uhr", 3.5, 5.0)),
          (79.5, set_day(18)), (82, aurora(18, 0.0)),
          (82.5, set_day(19)), (82.6, at_time(8.0)), (86.5, fog_check("Tag 19, 8 Uhr (kein Nebeltag)", 0.0, 1.0)),
-         (87, setup), (87.5, None)]
+         (87, set_day(24)), (87.1, at_time(20.5)), (91, fog_check("Abend Tag 24, 20:30", 4.0, 5.5)),
+         (91.5, set_day(27)), (91.6, at_time(20.5)), (95.5, fog_check("Abend Tag 27, 20:30 (kein Nebelabend)", 0.0, 1.0)),
+         (96, setup), (96.5, None)]
 
 
 def verdict():

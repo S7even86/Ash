@@ -24,7 +24,12 @@ DEFAULTS = {
     "AuroraStrength": 1.0,         # Stärke in UDS (Aurora Intensity)
     "AuroraMaxOvercast": 0.3,      # ab dieser Bewölkung kein Polarlicht
     "MorningFogUDS": 5.0,          # voller Morgennebel = UDW Fog +5 (Nebel-Wetter ≈ 10); Zeitfenster/Würfel: MorningStart … der Elternklasse
-    "MorningFogRainCut": 4.0,      # Regen nimmt den Morgennebel weg (ab Stärke 0,25 ganz)
+    "MorningFogRainCut": 4.0,      # Regen nimmt Morgen- und Abendnebel weg (ab Stärke 0,25 ganz)
+    "EveningFogUDS": 4.0,          # voller Abendnebel = UDW Fog +4 (etwas leichter als morgens)
+    "EveningFogChance": 0.4,       # Anteil der Abende mit Nebel × MorningSeason (Herbst 1,0 → 40 %)
+    "EveningFogRise": 1.0,         # steigt in der ersten Stunde nach Sonnenuntergang
+    "EveningFogEnd": 3.0,          # voll bis 3 h nach Sonnenuntergang …
+    "EveningFogFade": 1.5,         # … dann in 1,5 h weg
 }
 for k, v in DEFAULTS.items():
     cdo.set_editor_property(k, v)
