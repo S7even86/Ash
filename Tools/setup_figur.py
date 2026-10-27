@@ -119,13 +119,17 @@ elif TEIL == "buehne":
     # Die Figur schaut nach -X; Hauptlicht von vorn links, Ausgleich von vorn rechts, Himmel heller. Drehung wird auch bei Vorhandenen gesetzt.
     key = spawn("LichtFigurHaupt", unreal.DirectionalLight, (0, 0, 300), (-30, -40))
     key.set_actor_rotation(unreal.Rotator(roll=0, pitch=-30, yaw=-40), False)
-    key.get_editor_property("light_component").set_editor_property("intensity", 5.0)
+    # 27.10. Handtest 29 (S7even „leuchtet noch immer sehr viel, gerne natürliches Licht“): kein Studio-Licht mehr – Hauptlicht halb so
+    # stark und kühl wie Abendhimmel, Ausgleich fast aus, Wärme kommt vom Lagerfeuer (kulisse)
+    key.get_editor_property("light_component").set_editor_property("intensity", 2.5)
+    key.get_editor_property("light_component").set_editor_property("light_color", unreal.Color(255, 228, 205, 255))
     fill = spawn("LichtFigurAusgleich", unreal.DirectionalLight, (0, 0, 300), (-20, 45))
     fill.set_actor_rotation(unreal.Rotator(roll=0, pitch=-20, yaw=45), False)
-    fill.get_editor_property("light_component").set_editor_property("intensity", 2.0)
+    fill.get_editor_property("light_component").set_editor_property("intensity", 0.4)
+    fill.get_editor_property("light_component").set_editor_property("light_color", unreal.Color(170, 195, 255, 255))
     fill.get_editor_property("light_component").set_editor_property("cast_shadows", False)
     sky = spawn("LichtFigurHimmel", unreal.SkyLight, (0, 0, 300), (0, 0))
-    sky.get_editor_property("light_component").set_editor_property("intensity", 1.2)
+    sky.get_editor_property("light_component").set_editor_property("intensity", 1.0)
     # Feste Belichtung (26.10., S7even: „zuerst hell, dann scharf“): die Augenanpassung startet beim Kamerawechsel vom schwarzen Menü weit
     # aufgeblendet. Gemessen (ShowFlag.VisualizeHDR) pendelt die Bühne bei EV100 0,5 ein; Min = Max = 0,5 schaltet die Anpassung ab.
     ppv = spawn("BelichtungFigur", unreal.PostProcessVolume, (0, 0, 0), (0, 0))
@@ -215,7 +219,8 @@ elif TEIL in ("kulisse", "kulisse_weg"):
         mesh("Kulisse_Feuer", "feuer", (-140, 100, BODEN), yaw=0)
         fl = actor("Kulisse_FeuerLicht", unreal.PointLight, (-140, 100, BODEN + 55))
         lc = fl.get_editor_property("light_component")
-        lc.set_editor_property("intensity", 10.0)   # Bühne ist auf EV100 0,5 und 5 lx Hauptlicht geeicht: 600 cd überstrahlten die Figur
+        lc.set_editor_property("intensity", 22.0)   # 27.10.: Feuer trägt jetzt die Wärme (Hauptlicht schwächer)
+        #   # Bühne ist auf EV100 0,5 und 5 lx Hauptlicht geeicht: 600 cd überstrahlten die Figur
         lc.set_editor_property("light_color", unreal.Color(255, 150, 70, 255))
         lc.set_editor_property("attenuation_radius", 900.0)
         lc.set_editor_property("source_radius", 25.0)
@@ -225,7 +230,7 @@ elif TEIL in ("kulisse", "kulisse_weg"):
         # Kühles Kantenlicht von hinten links (trennt die Figur vom dunklen Wald)
         rim = actor("Kulisse_Kantenlicht", unreal.SpotLight, (320, -260, 160), (-25, 140))
         rc = rim.get_editor_property("light_component")
-        rc.set_editor_property("intensity", 80.0)
+        rc.set_editor_property("intensity", 50.0)
         rc.set_editor_property("light_color", unreal.Color(150, 190, 255, 255))
         rc.set_editor_property("attenuation_radius", 900.0)
         rc.set_editor_property("outer_cone_angle", 32.0)
