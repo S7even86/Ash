@@ -21,6 +21,12 @@ SKY = {
     "Longitude": 10.0,
     "Time Zone": 1.0,                           # MEZ, Sommerzeit bleibt an (Standard) – passend zu SeasonSunrise/-Sunset
     "Use Auroras": True,                        # Polarlicht an; ob es zu sehen ist, stellt der Treiber je Nacht (Aurora Intensity)
+    # Morgennebel als Nebelbank am Boden (S7even 27.10.: „dichter, eher eine Nebelbank am Boden“): eigener Bodennebel von UDS
+    # (liegt über den Distanzfeldern in Senken) an, und der Höhennebel bleibt bei Nebel flach statt hoch zu reichen
+    "Render Ground Fog (Fog Above Distance Fields)": True,
+    "Ground Fog Extinction (Foggy)": 3.5,
+    "Ground Fog Extinction (Manual)": 0.0,
+    "Foggy Height Fog Falloff": 0.03,
     "Month": 10,                                # Slice spielt im Herbst
     "Day": 15,
 }
