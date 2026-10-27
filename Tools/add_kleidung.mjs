@@ -1,7 +1,8 @@
 // Kleidung (Plan docs/superpowers/plans/2026-10-25-kleidung.md, Aufgabe 3): Logik von AC_AshKleidung (Bauteil „AshKleidung“ an
 // BP_AshPlayerCharacter, angelegt mit Tools/setup_combat_components.py AC_AshKleidung).
 // Jeder Rechner, alle 0,5 s (Zeitgeber statt Ereignis-Bindung: fängt auch Beitritt, Wiederbelebung und Laden ab):
-//   ESRPG-Ausrüstungs-Container lesen (Plätze Body/Pants/Feet = E_EquipmentSlot NewEnumerator1/2/4), bei Wechsel der Gegenstands-Zeile:
+//   Server: ESRPG-Ausrüstungs-Container lesen und die Zeilen replizieren (RepIdBody/Legs/Feet; Mitspieler haben den Controller nicht);
+//   alle Rechner: replizierte Zeilen lesen (Plätze Body/Pants/Feet = E_EquipmentSlot NewEnumerator1/2/4), bei Wechsel der Gegenstands-Zeile:
 //   Modell aus der Zuordnung (Arrays Zeilen/Modelle/Masken/Materialien/Plaetze, gefüllt von Tools/ash_tables/apply_kleidung.py aus
 //   ash_kleidung.csv) auf das Bauteil AshCloth_Body/Legs/Feet setzen, Ausblend-Maske in die dynamische Körper-Materialinstanz
 //   (M_AshSkinBaked: AshMask_Body/Legs/Feet), Bruche des Standardstücks (MH_Outfit, Materialplätze 0/2/4/6) unsichtbar, sobald eine Hose an ist.
@@ -56,6 +57,7 @@ async function ensureVars(bp, vars) {
     if (typeof type === "string") await call("add_variable", { blueprint, name, type_name: type, container_type });
     else if (type.class) await call("add_object_variable", { blueprint, name, object_class: { refPath: type.class }, container_type });
     else await call("add_struct_variable", { blueprint, name, struct_type: type, container_type });
+    if (opt.rep) await call("set_variable_replication", { blueprint, variable_name: name, replication: opt.rep });
     if (opt.category) await call("set_variable_category", { blueprint, variable_name: name, category: opt.category });
   }
 }
@@ -80,7 +82,10 @@ if (step("vars")) {
     ["Weiss", TEX, daten], ["Unsichtbar", MAT, daten], ["Bruche", MAT, daten], ["BrucheMaske", TEX, daten],
     // jeder Rechner
     ["TeilBody", SKC], ["TeilLegs", SKC], ["TeilFeet", SKC], ["Outfit", SKC], ["KoerperMID", MID],
-    ["IdBody", "name"], ["IdLegs", "name"], ["IdFeet", "name"], ["Bereit", "bool"]]);
+    ["IdBody", "name"], ["IdLegs", "name"], ["IdFeet", "name"], ["Bereit", "bool"],
+    // Koop (27.10.): der ESRPG-Ausrüstungs-Container hängt am Spieler-Controller, den Mitspieler nicht haben -> der Server liest ihn und
+    // repliziert die drei Gegenstands-Zeilen über das Bauteil (SetIsReplicated in BeginPlay, Muster AC_AshBogen)
+    ["RepIdBody", "name", { rep: "Replicated" }], ["RepIdLegs", "name", { rep: "Replicated" }], ["RepIdFeet", "name", { rep: "Replicated" }]]);
   await call("compile_blueprint", { blueprint: { refPath: K }, warnings_as_errors: false });
   console.log(`${TAG} vars`, (await call("list_variables", { blueprint: { refPath: K } })).length);
 }
@@ -135,10 +140,15 @@ if (step("logik")) {
   (if ${V("Bereit")}
     (Utilities|Casting|CastToBP_Character_Player :Object (Components|GetOwner)
       (:then
-        (bind cont (Class|BPCharacterPlayer|GetEquipmentContainer :self ${OWNER}))
-        (bind idb ${ITEM("NewEnumerator1")})
-        (bind idl ${ITEM("NewEnumerator2")})
-        (bind idf ${ITEM("NewEnumerator4")})
+        ; nur der Server kennt den Container; Mitspieler bekommen die Zeilen über RepIdBody/Legs/Feet
+        (if (Networking|HasAuthority :self ${OWNER})
+          (bind cont (Class|BPCharacterPlayer|GetEquipmentContainer :self ${OWNER}))
+          (Variables|Default|SetRepIdBody ${ITEM("NewEnumerator1")})
+          (Variables|Default|SetRepIdLegs ${ITEM("NewEnumerator2")})
+          (Variables|Default|SetRepIdFeet ${ITEM("NewEnumerator4")}))
+        (bind idb ${V("RepIdBody")})
+        (bind idl ${V("RepIdLegs")})
+        (bind idf ${V("RepIdFeet")})
         (if (!= idb ${V("IdBody")})
           (Variables|Default|SetIdBody idb)
           (CallFunction|Anziehen :Teil ${V("TeilBody")} :Id idb :Maske "AshMask_Body"))
@@ -158,6 +168,7 @@ if (step("logik")) {
       (:CastFailed))))`);
 
   if (!ONLY) await call("write_graph_dsl", { graph: { refPath: `${K}:EventGraph` }, code: `(event EventBeginPlay
+  (Components|SetIsReplicated :ShouldReplicate true)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "Aktualisieren" :Time 0.5 :bLooping true))` });
   await call("compile_blueprint", { blueprint: { refPath: K }, warnings_as_errors: true });
   console.log(`${TAG} logik geschrieben und kompiliert`);
