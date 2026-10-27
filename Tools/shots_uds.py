@@ -27,10 +27,15 @@ cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients"
 HOURS = (7.7, 12.0, 18.5, 20.0, 0.0)  # Herbst: Sonnenaufgang 7:41, Untergang 18:30 (echte Sonne)
 DIRS = (("ost", 90.0), ("west", 270.0))
 # Bestimmter Tag (Datei Ash/Saved/shots_uds_day.txt: Tageszahl, optional "@Uhrzeit", z. B. "17" = Polarlicht-Nacht 22 Uhr,
-# "17@8" = Morgennebel): eine Uhrzeit, vier Blickrichtungen
+# "17@8" = Morgennebel, "1@12@Rain" = Regen des Wettermanagers, "1@12@Rain@5370,-700" = dazu Spieler an diese Stelle,
+# "1@12@Rain@-@3" = Jahreszeit 3 = Winter):
+# eine Uhrzeit, vier Blickrichtungen
 _df = "G:/Game/Ash/Saved/shots_uds_day.txt"
 _dv = open(_df, encoding="utf-8").read().strip().split("@") if os.path.exists(_df) else ["0"]
 DAY = int(_dv[0])
+WEATHER = _dv[2] if len(_dv) > 2 else "Clear"
+AT = [float(v) for v in _dv[3].split(",")] if len(_dv) > 3 and _dv[3] != "-" else None
+SEASON = int(_dv[4]) if len(_dv) > 4 else 2  # "1@12@Rain@-@3" = Winter (Niederschlag als Schnee)
 if os.path.exists(_df):
     os.remove(_df)
 if DAY:
@@ -79,8 +84,11 @@ def tick(dt):
         m = unreal.GameplayStatics.get_actor_of_class(w, mgr_cls)
         if st["t"] > 2.0 and not st.get("set"):
             st["set"] = True
-            m.call_method("SetSeasonIndex", (2,))
-            m.call_method("SetWeather", (tag("Ash.Weather.Clear"),))
+            m.call_method("SetSeasonIndex", (SEASON if DAY else 2,))
+            m.call_method("SetWeather", (tag(f"Ash.Weather.{WEATHER if DAY else 'Clear'}"),))
+            if AT:
+                pawn = unreal.GameplayStatics.get_player_pawn(w, 0)
+                pawn.set_actor_location(unreal.Vector(AT[0], AT[1], pawn.get_actor_location().z), False, True)
             for _ in range(60):  # Tage über "Schlafen bis zum Morgen" vorspulen (DayCount ist nicht direkt setzbar)
                 if m.get_editor_property("DayCount") >= DAY:
                     break

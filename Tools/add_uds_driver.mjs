@@ -126,12 +126,15 @@ await writeFn(DRV, "ApplySkyUDS", [["TimeOfDay", "float"], ["FogAdd", "float"], 
     (:"Is Not Valid" (CallFunction|FindUDS))))`);
 
 await writeFn(DRV, "ApplyPrecipitationUDS", [["Rain", "float"], ["Snow", "float"], ["AirTemp", "float"], ["DeltaSeconds", "float"]], `(fn ApplyPrecipitationUDS (Rain Snow AirTemp DeltaSeconds)
-  ; Boden-Naesse wie bisher (unsere MPC, Aufgabe 5 baut die Bruecke zu UDW); Teilchen kommen von UDW
+  ; Boden-Naesse wie bisher (unsere MPC, Aufgabe 5 baut die Bruecke zu UDW); Teilchen, Spritzer, Ringe und Bildschirmtropfen
+  ; kommen von UDW (Teilchen stossen an Daechern an: Particle Collision Mode = Simple Collision)
   (CallFunction|UpdateGround :Rain Rain :Snow Snow :AirTemp AirTemp :DeltaSeconds DeltaSeconds)
   (Utilities|IsValid ${V("UDW")}
     (:"Is Valid"
       ${W("Rain", `(* Rain ${T("PrecipScale")})`)}
-      ${W("Snow", `(* Snow ${T("PrecipScale")})`)})
+      ${W("Snow", `(* Snow ${T("PrecipScale")})`)}
+      ; Bildschirmtropfen von UDW nach der Grafik-Einstellung „Bildschirmtropfen“ (D5; BFL_AshSettings, Feld AshScreenDrops)
+      ${W("Enable Screen Droplets", `(> (Class|BFLAshSettings|GetAshValue :Key "AshScreenDrops") 0.5)`)})
     (:"Is Not Valid")))`);
 
 // Jahreszeit -> Datum fuer die echte Sonne und den Mond von UDS (S7even 27.10.: „Echte Sonne nach Datum und Breite“).
