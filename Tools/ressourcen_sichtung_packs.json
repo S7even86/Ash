@@ -1251,6 +1251,13 @@
     {"pfad": "/Game/Eigenbau/Essen/SM_Meat_Spoiled.SM_Meat_Spoiled", "paket": null}
    ],
    "max": 10
+  },
+  {
+   "pack": "Eigenbau (Blender): Kohlkopf aus 294",
+   "assets": [
+    {"pfad": "/Game/Eigenbau/Essen/SM_Cabbage_Head.SM_Cabbage_Head", "paket": null}
+   ],
+   "max": 10
   }
  ]
 }
