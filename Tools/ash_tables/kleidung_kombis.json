@@ -1,0 +1,223 @@
+{
+ "_zweck": "Kleidung 27.10.: Vorschlags-Kombinationen für die Lager-Sichtungskarte 12 (lager_kleidung_karte.py). Je Vorschlag: Körper (Skelett-Modell im Lager, leer = ohne Körper) und Teile (exakte Modellnamen aus kleidung_erfassung.json). Teile einer Kombination stammen aus einer Skelett-Familie, sonst passen die Ruheposen nicht übereinander.",
+ "familien": {
+  "rog": "/Game/ROG_Modular_Assets/Common/Characters/ROG_CC_CodeSpartan/ROG_Male/SK_ROG_Male",
+  "polyphoria": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Basebody/SK_ma_UE5_meta_body_tal_nrw",
+  "moore": "",
+  "primitive": "/Game/Primitive_Characters_Pack/Mesh/Primitive_01/Mesh_UE4/Separate/SK_Primitive_Charater_01_Body",
+  "sknight": "/Game/SKnight_modular/Skeleton/mesh/SK_Skeleton_base"
+ },
+ "kombis": [
+  {
+   "name": "Bauer (Leinen)",
+   "stufe": "Start",
+   "familie": "rog",
+   "idee": "Einfaches Leinenhemd, leichte Hose, einfache Schuhe – der erste Schritt nach der Unterhose.",
+   "teile": [
+    "SK_Shirt1",
+    "SK_Pants_Light_T1",
+    "SK_Boots3_Light_T1"
+   ]
+  },
+  {
+   "name": "Wanderer mit Umhang",
+   "stufe": "Leinen",
+   "familie": "rog",
+   "idee": "Leinen mit Kapuzenumhang und leichten Handschuhen für Kälte und Regen.",
+   "teile": [
+    "SK_Chest1_Light_T1",
+    "SK_Pants_Light_T2",
+    "SK_Boots1_Light_T3",
+    "SK_Cloak_01_Type1",
+    "SK_Gloves_01_Type1_Light_T1"
+   ]
+  },
+  {
+   "name": "Bürger (Moore)",
+   "stufe": "Leinen/Wolle",
+   "familie": "moore",
+   "idee": "Wams, Beinkleider, Schuhe und Gugel – schon für MetaHuman angepasst.",
+   "teile": [
+    "SKM_Civilian_Jacket_A_Green_MH",
+    "SKM_Civilian_Trousers_A_Green_MH",
+    "SKM_Civilian_Shoes_A_MH",
+    "SKM_Civilian_Bycocket_A_MH"
+   ]
+  },
+  {
+   "name": "Steinzeit-Sammler (Primitive)",
+   "stufe": "Fell/Leder früh",
+   "familie": "primitive",
+   "idee": "Leder- und Wollfetzen, Beutel – wenn es noch kein Leinen gibt.",
+   "teile": [
+    "SK_Primitive_Charater_01_Leather_01",
+    "SK_Primitive_Charater_01_Wool_01",
+    "SK_Primitive_Charater_01_Pants",
+    "SK_Primitive_Charater_01_Shoes",
+    "SK_Primitive_Charater_01_Bag"
+   ]
+  },
+  {
+   "name": "Jäger",
+   "stufe": "Leder",
+   "familie": "rog",
+   "idee": "Jägerwams, Lederhose, Stiefel, Jägerhaube, Fuchsfell-Umhang.",
+   "teile": [
+    "SK_Chest1_Hunt_T3",
+    "SK_Pants_Medium_T2",
+    "SK_Boots2_Medium_T2",
+    "SK_Helm0_Hunt_T3",
+    "SK_Gloves_08_Type3_Medium_T2_m2_set_Forester",
+    "SK_Cloak_07_Type2_Fox"
+   ]
+  },
+  {
+   "name": "Schurke (Rogue)",
+   "stufe": "Leder",
+   "familie": "polyphoria",
+   "idee": "Lederwams, Hose, Schuhe, Handschuhe und Kapuzenumhang – leise Fernkampf-Kleidung.",
+   "teile": [
+    "SK_ma_meta_tal_nrw_rogue_01_a",
+    "SK_ma_pants_03_a",
+    "SK_ma_meta_tal_nrw_shoes_01_a",
+    "SK_ma_meta_tal_nrw_glove_01_c",
+    "SK_ma_tal_nrw_cloak_hood_up",
+    "SK_m_tal_nrw_rogue_bracer_01_a"
+   ]
+  },
+  {
+   "name": "Barbar (Fell)",
+   "stufe": "Fell/Leder",
+   "familie": "rog",
+   "idee": "Barbarenbrust, Lederhose, Stiefel, Fellhaube und Wolfsumhang.",
+   "teile": [
+    "SK_Chest1_Barb_T3",
+    "SK_Pants_Medium_T1",
+    "SK_Boots2_Medium_T1",
+    "SK_Helm0_Barb_T3",
+    "SK_Cloak_06_Type2_Wolf"
+   ]
+  },
+  {
+   "name": "Schmied",
+   "stufe": "Leder",
+   "familie": "rog",
+   "idee": "Schmiedeschurz, Arbeitshose, feste Stiefel, Kappe, Handschuhe.",
+   "teile": [
+    "SK_Chest1_Bsmth_T2",
+    "SK_Pants_Medium_T3",
+    "SK_Boots2_Medium_T3",
+    "SK_Helm1_Bsmth_T2",
+    "SK_Gloves_09_Type3_Medium_T3_m1"
+   ]
+  },
+  {
+   "name": "Söldner (Leder)",
+   "stufe": "Leder voll",
+   "familie": "rog",
+   "idee": "Mittlere Lederrüstung komplett mit Schultern und Handschuhen.",
+   "teile": [
+    "SK_Chest1_Medium_T4",
+    "SK_Pants_Medium_T4",
+    "SK_Boots2_Medium_T4",
+    "SK_Helm0_Medium_T4",
+    "SK_Gloves_10_Type3_Medium_T4_m1"
+   ]
+  },
+  {
+   "name": "Kettenkrieger (Moore)",
+   "stufe": "Kette",
+   "familie": "moore",
+   "idee": "Kettenhemd, Kettenhose, Kettenhaube, Handschuhe und Kapuzenmantel – MetaHuman-Fassung.",
+   "teile": [
+    "SKM_Chain_Torso_A_MH",
+    "SKM_Chain_Trousers_A_MH",
+    "SKM_Chain_Boots_A_MH",
+    "SKM_Chain_Gauntlets_A_MH",
+    "SKM_Chain_Hood_A_MH",
+    "SKM_Cloak_A_ChainmailHauberk_Male_HoodDown_MH"
+   ]
+  },
+  {
+   "name": "Kreuzritter",
+   "stufe": "Kette/Platte",
+   "familie": "rog",
+   "idee": "Wappenrock über Rüstung, schwere Hose und Stiefel, Topfhelm, Panzerhandschuhe.",
+   "teile": [
+    "SK_Chest1_Crus_T5",
+    "SK_Pants_Heavy_T5",
+    "SK_Boots2_Heavy_T5",
+    "SK_Helm0_MOS_T5",
+    "SK_Gloves_17_Type3_Heavy_T5_m1"
+   ]
+  },
+  {
+   "name": "Plattenritter (Moore)",
+   "stufe": "Platte",
+   "familie": "moore",
+   "idee": "Plattenbrust, Beinzeug, Eisenschuhe, Panzerhandschuhe, Barbuta und Umhang.",
+   "teile": [
+    "SKM_Plate_Torso_C_MH",
+    "SKM_Plate_Legs_C2_MH",
+    "SKM_Sabatons_C_MH",
+    "SKM_Gauntlets_C_MH",
+    "SKM_Barbute_A_MH",
+    "SKM_Cape_C_Walking_ForPlateArmour_MH"
+   ]
+  },
+  {
+   "name": "Schwerer Ritter",
+   "stufe": "Platte voll",
+   "familie": "rog",
+   "idee": "Schwerste ROG-Stufe mit Schultern – Endstufe.",
+   "teile": [
+    "SK_Chest1_Heavy_T5",
+    "SK_Pants_Heavy_T6",
+    "SK_Boots2_Heavy_T6",
+    "SK_Helm0_MOS_T6",
+    "SK_Gloves_17_Type3_Heavy_T5_m6_set_Veteran"
+   ]
+  },
+  {
+   "name": "Paladin",
+   "stufe": "Platte (Fab neu)",
+   "familie": "polyphoria",
+   "idee": "Paladin-Set: schwere Brust, Hose, Eisenschuhe, Armschienen, Helm.",
+   "teile": [
+    "SK_ma_tal_nrw_chest_heavy_05_a",
+    "SK_ma_tal_nrw_pants_01_e",
+    "SK_ma_tal_nrw_shoe_heavy_04_e",
+    "SK_ma_tal_nrw_bracers_heavy_04_a",
+    "SK_ma_tal_nrw_heavy_helm_paladin_a"
+   ]
+  },
+  {
+   "name": "Kultist (Gegner)",
+   "stufe": "Gegner",
+   "familie": "polyphoria",
+   "idee": "Robe, Kapuze, Schuhe, Armschienen – für eine Sekte im Tal.",
+   "teile": [
+    "SK_ma_meta_tal_nrw_cultist_dress_c_seperate",
+    "SK_ma_meta_tal_nrw_cultist_hood",
+    "SK_ma_meta_tal_nrw_cultist_shoe_01_a",
+    "SK_ma_meta_tal_nrw_cultist_bracers_a",
+    "SK_ma_meta_tal_nrw_caster_pants_01"
+   ]
+  },
+  {
+   "name": "Skelettritter (Gegner)",
+   "stufe": "Gegner",
+   "familie": "sknight",
+   "idee": "Untoter in rostiger Rüstung.",
+   "teile": [
+    "SK_SKnight_04_Torso",
+    "SK_SKnight_04_Pants",
+    "SK_SKnight_04_Shoes",
+    "SK_SKnight_04_Gloves",
+    "SK_SKnight_04_Helmet",
+    "SK_SKnight_04_ShoulderArmor",
+    "SK_SKnight_04_coat"
+   ]
+  }
+ ]
+}

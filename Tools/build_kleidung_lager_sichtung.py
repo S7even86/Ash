@@ -1,10 +1,10 @@
-# Kleidung 25.10.: Prüfseite „Kleidung Lager-Sichtung“ zur Karte /Game/Sichtung/L_Sichtung_12_Kleidung (Rogue männlich, Cultist,
-# ROG-Hemden und leichte Brust). Quellen: Index G:/AshLager/AshLager/Saved/ressourcen_kleidung.json (lager_ressourcen_karte.py kleidung)
-# und die Fotos G:/AshLager/AshLager/Saved/Screenshots/WindowsEditor/kleidung_<reihe>_<n>.png (sichtung_kleidung_bilder.py, ein Modell je Bild).
-# Je Bild die vier Nummern mit Name und Paket und je Nummer Urteils-Knöpfe (gut / geht so / nein + Notiz) in der Sammlung `bewertung`.
-# Ausgabe: docs/tests/seiten/kleidung-lager-sichtung.html. Aufruf: python Tools/build_kleidung_lager_sichtung.py
+# Kleidung 27.10.: Prüfseite „Kleidung Lager-Sichtung“ zur neuen Karte /Game/Sichtung/L_Sichtung_12_Kleidung – alle Kleidungs- und
+# Rüstungsteile aus dem Lager (Fab, Platte), sortiert nach Paket, Stück und Material, dazu Vorschlags-Kombinationen.
+# Quellen: G:/AshLager/AshLager/Saved/kleidung_karte.json (lager_kleidung_karte.py), Fotos Saved/Screenshots/WindowsEditor/kl_<nr>.png und
+# kombi_<n>.png (sichtung_kleidung_bilder.py). Urteile je Teil in der Sammlung `urteil_teile` (Schlüssel = Modellname), je Kombination in
+# `urteil_kombi`. Ausgabe: docs/tests/seiten/kleidung-lager-sichtung.html. Aufruf: python Tools/build_kleidung_lager_sichtung.py
 import base64
-import glob
+import html
 import io
 import json
 import os
@@ -12,118 +12,199 @@ import re
 
 from PIL import Image
 
-INDEX = "G:/AshLager/AshLager/Saved/ressourcen_kleidung.json"
+INDEX = "G:/AshLager/AshLager/Saved/kleidung_karte.json"
 FOTOS = "G:/AshLager/AshLager/Saved/Screenshots/WindowsEditor"
 ZIEL = "G:/Game/docs/tests/seiten/kleidung-lager-sichtung.html"
-JE_BILD = 1
-KURZ = {"rogue": "Rogue männlich", "cultist": "Cultist", "rog": "ROG Hemden und leichte Brust"}
-
-eintraege = json.load(open(INDEX, encoding="utf-8"))
-reihen = {}
-for e in eintraege:
-    reihen.setdefault(e["pack"], []).append(e)
-
-
-def kurz_von(pack):
-    w = pack.split(" ")[0]
-    return {"Rogue": "rogue", "Cultist": "cultist"}.get(w, "rog")
+STUECKE = ["Kopf", "Umhang", "Schultern", "Brust", "Robe", "Arme", "Hände", "Gürtel & Zubehör", "Hose", "Beinschutz", "Füße", "Komplett", "Sonstiges"]
+MATS = ["Stoff", "Wolle", "Leder", "Fell", "Knochen", "Kette", "Platte", "Gemischt"]
+d = json.load(open(INDEX, encoding="utf-8"))
+teile, kombis = d["teile"], d["kombis"]
+nach_nr = {t["nr"]: t for t in teile}
+fehlend = []
 
 
-def uri(p, breite=900, q=74):
+def uri(p, breite, ausschnitt=0.62, q=70):
+    if not os.path.exists(p):
+        fehlend.append(p)
+        return ""
     im = Image.open(p).convert("RGB")
+    w, h = im.size
+    b = int(w * ausschnitt)
+    im = im.crop(((w - b) // 2, 0, (w + b) // 2, h))
     im = im.resize((breite, int(im.height * breite / im.width)))
-    b = io.BytesIO()
-    im.save(b, "JPEG", quality=q, optimize=True)
-    return "data:image/jpeg;base64;," .replace(";,", ",") + base64.b64encode(b.getvalue()).decode()
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=q, optimize=True)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-karten, fehlende = [], []
-for pack, liste in reihen.items():
-    liste.sort(key=lambda e: e["nr"])
-    kurz = kurz_von(pack)
-    karten.append(f'<h2 class="reihe">{pack}</h2>')
-    for n in range(0, len(liste), JE_BILD):
-        teil = liste[n:n + JE_BILD]
-        foto = f"{FOTOS}/kleidung_{kurz}_{n // JE_BILD + 1}.png"
-        bild = f'<img src="{uri(foto)}" alt="{pack}, Nummern {teil[0]["nr"]} bis {teil[-1]["nr"]}" width="900" height="375">' if os.path.exists(foto) else '<p class="fehlt">Foto fehlt</p>'
-        if not os.path.exists(foto):
-            fehlende.append(foto)
-        zeilen = "".join(f'''
-      <div class="eintrag" data-key="n{e["nr"]}" id="n{e["nr"]}">
-        <span class="schild">{e["nr"]}</span><span class="name">{e["name"]}</span><span class="paket">{e.get("paket") or ""}</span>
-        <span class="urteil" role="group" aria-label="Urteil {e["nr"]}">
-          <button type="button" data-wert="gut">Gefällt mir</button><button type="button" data-wert="geht">Geht so</button><button type="button" data-wert="nein">Nein</button>
-          <input type="text" id="notiz-n{e["nr"]}" placeholder="Notiz" aria-label="Notiz {e["nr"]}"><span class="stand" aria-live="polite"></span>
-        </span>
-      </div>''' for e in teil)
-        karten.append(f'<section class="bild"><figure>{bild}</figure><div class="liste">{zeilen}</div></section>')
+def schluessel(name):
+    return re.sub(r"[^A-Za-z0-9_-]", "_", name)[:120]
 
-ueb = f"{FOTOS}/kleidung_uebersicht.png"
-uebersicht = f'<figure class="ganz"><img src="{uri(ueb, 1600, 72)}" alt="Übersicht der Karte" width="1600" height="700"><figcaption>Ganze Karte von oben</figcaption></figure>' if os.path.exists(ueb) else ""
 
-html = f'''<title>Kleidung Lager-Sichtung</title>
+def kurz(name):
+    return name.replace("SKM_", "").replace("SK_", "")
+
+
+def knoepfe(key, sammlung, etiketten=("Gefällt", "Geht so", "Nein")):
+    return f'''<div class="urteil" data-key="{key}" data-sammlung="{sammlung}" role="group" aria-label="Urteil">
+      <button type="button" data-wert="gut">{etiketten[0]}</button><button type="button" data-wert="geht">{etiketten[1]}</button><button type="button" data-wert="nein">{etiketten[2]}</button>
+      <input type="text" id="n-{sammlung}-{key}" placeholder="Notiz" aria-label="Notiz"><span class="stand" aria-live="polite"></span></div>'''
+
+
+# Vorschläge
+kombi_html = []
+for i, k in enumerate(kombis, 1):
+    bild = uri(f"{FOTOS}/kombi_{i:02d}.png", 420, 0.5)
+    liste = ", ".join(f'<a href="#t{n}">{n}</a>' for n in k["nrs"])
+    teile_namen = " · ".join(html.escape(kurz(nach_nr[n]["name"])) for n in k["nrs"] if n in nach_nr)
+    kombi_html.append(f'''<article class="kombi" id="k{i}">
+  <figure>{f'<img src="{bild}" alt="Vorschlag {html.escape(k["name"])}" loading="lazy">' if bild else '<p class="fehlt">Foto fehlt</p>'}</figure>
+  <div class="kombi-text"><p class="stufe">{html.escape(k["stufe"])}</p><h3>{html.escape(k["name"])}</h3><p>{html.escape(k["idee"])}</p>
+  <p class="nrs">Teile {liste}</p><p class="namen">{teile_namen}</p>{'' if k.get("koerper") else '<p class="hinweis">ohne Körper (keiner im Lager)</p>'}
+  {knoepfe(f"k{i}", "urteil_kombi", ("Gefällt", "Mit Änderungen", "Nein"))}</div></article>''')
+
+# Katalog: Paket -> Stück -> Teile (schon nach Material/Stufe sortiert)
+packs = list(dict.fromkeys(t["pack"] for t in teile))
+kat = []
+inhalt = []
+for pi, pack in enumerate(packs, 1):
+    pt = [t for t in teile if t["pack"] == pack]
+    inhalt.append(f'<li><a href="#p{pi}">{html.escape(pack)}</a> <span class="anz">{len(pt)}</span></li>')
+    kat.append(f'<section class="paket" id="p{pi}"><h2>{html.escape(pack)} <span class="anz">{len(pt)} Teile</span></h2>')
+    for st in STUECKE:
+        sx = [t for t in pt if t["stueck"] == st]
+        if not sx:
+            continue
+        kat.append(f'<div class="stueck" data-stueck="{html.escape(st)}"><h3>{html.escape(st)} <span class="anz">{len(sx)}</span></h3><div class="raster">')
+        for t in sx:
+            bild = uri(f"{FOTOS}/kl_{t['nr']:03d}.png", 300)
+            stufe = f'<span class="chip stufe-chip">T{t["stufe"]}</span>' if t["stufe"] else ""
+            kat.append(f'''<article class="teil" id="t{t["nr"]}" data-material="{t["material"]}" data-stueck="{html.escape(st)}" data-name="{html.escape(t["name"].lower())}">
+  <figure>{f'<img src="{bild}" alt="{html.escape(kurz(t["name"]))}" loading="lazy">' if bild else '<p class="fehlt">Foto fehlt</p>'}<span class="schild">{t["nr"]}</span></figure>
+  <p class="name">{html.escape(kurz(t["name"]))}</p><p class="chips"><span class="chip mat-{t["material"]}">{t["material"]}</span>{stufe}{'<span class="chip">starr</span>' if t.get("starr") else ''}</p>
+  {knoepfe(schluessel(t["name"]), "urteil_teile")}</article>''')
+        kat.append("</div></div>")
+    kat.append("</section>")
+
+zaehl = {m: sum(1 for t in teile if t["material"] == m) for m in MATS}
+mat_chips = "".join(f'<button type="button" class="filter" data-mat="{m}" aria-pressed="false">{m} <span class="anz">{zaehl[m]}</span></button>' for m in MATS if zaehl[m])
+st_opts = "".join(f'<option value="{html.escape(s)}">{html.escape(s)}</option>' for s in STUECKE if any(t["stueck"] == s for t in teile))
+
+seite = f'''<title>Kleidung Lager-Sichtung</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Layout: je Reihe eine Überschrift, je Foto eine Karte: Bild oben, darunter die vier Nummern mit Urteilszeile. */
-:root {{ --bg:#f3efe6; --fg:#2a2420; --mute:#6b5f55; --karte:#fbf8f1; --rand:#d9d0c1; --schild:#1f4e8c; --schild-fg:#ffffff; --gut:#2f6b3a; --geht:#8a6a1c; --nein:#8c2f2f; --akzent:#1f4e8c;
-  --display:"Cormorant Garamond", Georgia, serif; --text:"Source Sans 3", "Segoe UI", system-ui, sans-serif; }}
-@media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ --bg:#1c1917; --fg:#ece4d8; --mute:#a69a8c; --karte:#262220; --rand:#3d3632; --schild:#6fa0dc; --schild-fg:#0e1a2a; --gut:#7ccf8a; --geht:#e0b85a; --nein:#e07a7a; --akzent:#6fa0dc; color-scheme: dark }} }}
-:root[data-theme="dark"] {{ --bg:#1c1917; --fg:#ece4d8; --mute:#a69a8c; --karte:#262220; --rand:#3d3632; --schild:#6fa0dc; --schild-fg:#0e1a2a; --gut:#7ccf8a; --geht:#e0b85a; --nein:#e07a7a; --akzent:#6fa0dc; color-scheme: dark }}
-body {{ background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 16px; line-height: 1.45; padding-block: 24px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }}
-main {{ max-width: 1240px; margin: 0 auto; display: grid; gap: 18px; }}
-h1 {{ font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4vw, 42px); margin: 0; text-wrap: balance; }}
-h2.reihe {{ font-family: var(--display); font-size: 26px; margin: 16px 0 0; font-weight: 600; }}
-.vorwort {{ max-width: 70ch; color: var(--mute); }}
-.vorwort p {{ margin: 0 0 6px; }}
-.bild {{ background: var(--karte); border: 1px solid var(--rand); border-radius: 6px; padding: 12px 14px; display: grid; gap: 10px; min-width: 0; }}
-.bild figure {{ margin: 0; }}
-.bild img {{ width: 100%; height: auto; border-radius: 4px; background: #6d8fb5; }}
-.liste {{ display: grid; gap: 6px; }}
-.eintrag {{ display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 4px 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--rand); }}
-.eintrag .schild {{ grid-row: span 2; background: var(--schild); color: var(--schild-fg); font-weight: 700; height: 32px; border-radius: 4px; display: inline-grid; place-items: center; font-variant-numeric: tabular-nums; }}
-.eintrag .name {{ font-weight: 600; overflow-wrap: anywhere; }}
-.eintrag .paket {{ color: var(--mute); font-size: 13px; grid-column: 2; }}
-.urteil {{ grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }}
-.urteil button {{ font: inherit; font-size: 14px; padding: 4px 10px; border-radius: 4px; border: 1px solid var(--rand); background: transparent; color: var(--fg); cursor: pointer; }}
-.urteil button:focus-visible, .urteil input:focus-visible {{ outline: 2px solid var(--akzent); outline-offset: 2px; }}
-.urteil button[data-wert="gut"].an {{ background: var(--gut); border-color: var(--gut); color: #fff; }}
-.urteil button[data-wert="geht"].an {{ background: var(--geht); border-color: var(--geht); color: #fff; }}
-.urteil button[data-wert="nein"].an {{ background: var(--nein); border-color: var(--nein); color: #fff; }}
-.urteil input {{ font: inherit; font-size: 14px; flex: 1 1 160px; min-width: 0; padding: 4px 8px; border: 1px solid var(--rand); border-radius: 4px; background: var(--bg); color: var(--fg); }}
-.stand {{ font-size: 12px; color: var(--mute); min-width: 7ch; }}
-.fehlt {{ color: var(--nein); }}
-.ganz {{ margin: 0; display: grid; gap: 4px; }}
-.ganz img {{ width: 100%; height: auto; border-radius: 4px; }}
-figcaption {{ font-size: 13px; color: var(--mute); }}
+/* Layout: Kopf mit Filterleiste (klebt oben), Vorschläge als breite Karten, darunter Katalog je Paket -> Stück als Bildraster. */
+:root {{ --bg:#f2efe8; --fg:#29231f; --mute:#6c6157; --karte:#fbf9f4; --rand:#d8cfc1; --schild:#1f4e8c; --schild-fg:#fff; --akzent:#1f4e8c;
+  --gut:#2f6b3a; --geht:#8a6a1c; --nein:#8c2f2f; --stoff:#e6dcc6; --wolle:#d9cbb0; --leder:#c49a6c; --fell:#a98a66; --knochen:#ddd6c8; --kette:#a7adb3; --platte:#8d96a0; --gemischt:#cfc6b8; --chipfg:#2a241f;
+  --display:"Cormorant Garamond", Georgia, serif; --text:"Source Sans 3", "Segoe UI", system-ui, sans-serif; --mono:"IBM Plex Mono", Consolas, monospace; }}
+@media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ --bg:#1b1917; --fg:#ece4d8; --mute:#a69a8c; --karte:#252220; --rand:#3d3632; --schild:#6fa0dc; --schild-fg:#0e1a2a; --akzent:#6fa0dc;
+  --gut:#7ccf8a; --geht:#e0b85a; --nein:#e07a7a; --stoff:#5d5544; --wolle:#5a4d39; --leder:#6e5236; --fell:#5f4c37; --knochen:#57524a; --kette:#4f555b; --platte:#454c55; --gemischt:#4a443d; --chipfg:#f1e9dd; color-scheme: dark }} }}
+:root[data-theme="dark"] {{ --bg:#1b1917; --fg:#ece4d8; --mute:#a69a8c; --karte:#252220; --rand:#3d3632; --schild:#6fa0dc; --schild-fg:#0e1a2a; --akzent:#6fa0dc;
+  --gut:#7ccf8a; --geht:#e0b85a; --nein:#e07a7a; --stoff:#5d5544; --wolle:#5a4d39; --leder:#6e5236; --fell:#5f4c37; --knochen:#57524a; --kette:#4f555b; --platte:#454c55; --gemischt:#4a443d; --chipfg:#f1e9dd; color-scheme: dark }}
+body {{ background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 15px; line-height: 1.45; padding-block: 0 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }}
+body::before {{ content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }}
+main {{ max-width: 1280px; margin: 0 auto; display: grid; gap: 22px; padding-top: 22px; }}
+h1 {{ font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4vw, 44px); margin: 0; text-wrap: balance; }}
+h2 {{ font-family: var(--display); font-weight: 600; font-size: 28px; margin: 6px 0 0; text-wrap: balance; }}
+h3 {{ font-size: 15px; letter-spacing: .06em; text-transform: uppercase; margin: 0; color: var(--mute); }}
+.vorwort {{ max-width: 72ch; color: var(--mute); display: grid; gap: 6px; }} .vorwort p {{ margin: 0; }}
+.anz {{ font-family: var(--mono); font-size: .8em; color: var(--mute); font-variant-numeric: tabular-nums; }}
+.leiste {{ position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--rand); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
+.leiste select, .leiste input {{ font: inherit; padding: 5px 8px; border: 1px solid var(--rand); border-radius: 4px; background: var(--karte); color: var(--fg); min-width: 0; }}
+.filter, .urteil button {{ font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 4px; border: 1px solid var(--rand); background: transparent; color: var(--fg); cursor: pointer; }}
+.filter[aria-pressed="true"] {{ background: var(--akzent); border-color: var(--akzent); color: var(--schild-fg); }}
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {{ outline: 2px solid var(--akzent); outline-offset: 2px; }}
+.inhalt {{ display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0; margin: 0; list-style: none; font-size: 14px; }}
+a {{ color: var(--akzent); }}
+.kombis {{ display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); }}
+.kombi {{ background: var(--karte); border: 1px solid var(--rand); border-radius: 6px; padding: 12px; display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 14px; }}
+.kombi figure, .teil figure {{ margin: 0; position: relative; }}
+.kombi img, .teil img {{ width: 100%; height: auto; border-radius: 4px; display: block; background: #6d8fb5; }}
+.kombi-text {{ display: grid; gap: 6px; align-content: start; min-width: 0; }} .kombi-text p {{ margin: 0; }}
+.kombi h3 {{ font-family: var(--display); font-size: 22px; letter-spacing: 0; text-transform: none; color: var(--fg); }}
+.stufe {{ font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--akzent); font-weight: 600; }}
+.nrs {{ font-family: var(--mono); font-size: 13px; }} .namen {{ font-size: 12px; color: var(--mute); overflow-wrap: anywhere; }} .hinweis {{ font-size: 12px; color: var(--geht); }}
+.paket {{ display: grid; gap: 14px; }} .stueck {{ display: grid; gap: 8px; }}
+.raster {{ display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }}
+.teil {{ background: var(--karte); border: 1px solid var(--rand); border-radius: 6px; padding: 6px; display: grid; gap: 5px; align-content: start; min-width: 0; }}
+.teil .name {{ margin: 0; font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }}
+.schild {{ position: absolute; left: 4px; top: 4px; background: var(--schild); color: var(--schild-fg); font-family: var(--mono); font-size: 12px; padding: 1px 6px; border-radius: 3px; font-variant-numeric: tabular-nums; }}
+.chips {{ margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }}
+.chip {{ font-size: 11px; padding: 1px 6px; border-radius: 10px; background: var(--gemischt); color: var(--chipfg); }}
+.mat-Stoff {{ background: var(--stoff); }} .mat-Wolle {{ background: var(--wolle); }} .mat-Leder {{ background: var(--leder); }} .mat-Fell {{ background: var(--fell); }}
+.mat-Knochen {{ background: var(--knochen); }} .mat-Kette {{ background: var(--kette); }} .mat-Platte {{ background: var(--platte); }} .mat-Gemischt {{ background: var(--gemischt); }}
+.urteil {{ display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }}
+.teil .urteil button {{ font-size: 11px; padding: 2px 6px; }}
+.urteil button[data-wert="gut"].an {{ background: var(--gut); border-color: var(--gut); color: var(--bg); }}
+.urteil button[data-wert="geht"].an {{ background: var(--geht); border-color: var(--geht); color: var(--bg); }}
+.urteil button[data-wert="nein"].an {{ background: var(--nein); border-color: var(--nein); color: var(--bg); }}
+.urteil input {{ font: inherit; font-size: 12px; flex: 1 1 100px; min-width: 0; padding: 2px 6px; border: 1px solid var(--rand); border-radius: 4px; background: var(--bg); color: var(--fg); }}
+.stand {{ font-size: 11px; color: var(--mute); }} .fehlt {{ color: var(--nein); font-size: 12px; }}
+.leer {{ color: var(--mute); }}
+@media (max-width: 560px) {{ .kombi {{ grid-template-columns: 1fr; }} .raster {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@400;600&display=swap">
 <main>
   <h1>Kleidung Lager-Sichtung</h1>
   <div class="vorwort">
-    <p>Lager-Karte <b>L_Sichtung_12_Kleidung</b> (25.10.): {len(eintraege)} Teile in drei Reihen, je Bild ein Modell mit blauem Nummern-Schild. Die Stücke stehen ohne Körper in ihrer Ruhehaltung; wie sie am MetaHuman sitzen, zeigt erst der Einbau.</p>
-    <p>Bitte je Nummer ein Urteil. „Gefällt mir“ heißt: kommt als Kleidungsstück ins Spiel (Zuordnung zu Leinen/Wolle/Leder mache ich dann vorschlagsweise). Notiz, wenn dir eine Farbe oder ein Einsatz vorschwebt.</p>
+    <p>Karte <b>L_Sichtung_12_Kleidung</b> im Lager, neu am 27.10.: <b>{len(teile)} Kleidungs- und Rüstungsteile aus {len(packs)} Paketen</b> (Fab-Käufe und Funde von den Platten), je Paket ein Block, darin eine Reihe je Stück, sortiert nach Material und Stufe. Ganz hinten auf der Karte stehen die {len(kombis)} Vorschläge als Figuren.</p>
+    <p>Je Teil ein Urteil genügt. „Gefällt“ heißt: kommt in die engere Wahl, ich binde es dann an den MetaHuman-Körper (wie die Leinenhose). Teile aus einer Familie (ROG, Polyphoria, Moore) lassen sich frei kombinieren.</p>
+    <p>Vorschlag für die Stufen im Spiel: Unterhose → Leinen (Bauer, Wanderer) → Fell und Leder (Steinzeit, Jäger, Barbar, Schmied, Söldner) → Kette → Platte.</p>
   </div>
-  {uebersicht}
-  {''.join(karten)}
+  <div class="leiste" role="search">
+    {mat_chips}
+    <label for="f-stueck" class="anz">Stück</label><select id="f-stueck"><option value="">alle</option>{st_opts}</select>
+    <input id="f-suche" type="search" placeholder="Name suchen" aria-label="Name suchen">
+    <span class="anz" id="f-zahl" aria-live="polite"></span>
+  </div>
+  <section><h2>Vorschläge</h2><div class="kombis">{"".join(kombi_html)}</div></section>
+  <nav aria-label="Pakete"><h2>Pakete</h2><ul class="inhalt">{"".join(inhalt)}</ul></nav>
+  {"".join(kat)}
+  <p class="leer" id="f-leer" hidden>Keine Teile für diesen Filter.</p>
 </main>
 <script>
+(() => {{
+  const aktiv = new Set();
+  const teile = [...document.querySelectorAll(".teil")];
+  const zeige = () => {{
+    const st = document.getElementById("f-stueck").value, q = document.getElementById("f-suche").value.trim().toLowerCase();
+    let n = 0;
+    for (const t of teile) {{
+      const ok = (!aktiv.size || aktiv.has(t.dataset.material)) && (!st || t.dataset.stueck === st) && (!q || t.dataset.name.includes(q));
+      t.hidden = !ok; if (ok) n++;
+    }}
+    for (const s of document.querySelectorAll(".stueck")) s.hidden = ![...s.querySelectorAll(".teil")].some(t => !t.hidden);
+    for (const p of document.querySelectorAll(".paket")) p.hidden = ![...p.querySelectorAll(".teil")].some(t => !t.hidden);
+    document.getElementById("f-zahl").textContent = n + " von " + teile.length + " Teilen";
+    document.getElementById("f-leer").hidden = n > 0;
+  }};
+  for (const b of document.querySelectorAll(".filter")) b.addEventListener("click", () => {{
+    const m = b.dataset.mat; if (aktiv.has(m)) aktiv.delete(m); else aktiv.add(m);
+    b.setAttribute("aria-pressed", aktiv.has(m)); zeige();
+  }});
+  document.getElementById("f-stueck").addEventListener("change", zeige);
+  document.getElementById("f-suche").addEventListener("input", zeige);
+  zeige();
+}})();
 (async () => {{
   const db = await (window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null));
   const melde = (el, t) => {{ el.textContent = t; }};
-  if (!db) document.querySelectorAll(".stand").forEach(s => melde(s, "Speicher nicht verfügbar"));
-  for (const sec of document.querySelectorAll(".eintrag")) {{
-    const key = sec.dataset.key, stand = sec.querySelector(".stand"), notiz = sec.querySelector("input");
-    const knoepfe = [...sec.querySelectorAll("button[data-wert]")];
-    let aktuell = null;
-    const zeige = (d) => {{ knoepfe.forEach(b => b.classList.toggle("an", d && d.wert === b.dataset.wert)); if (d && typeof d.notiz === "string" && document.activeElement !== notiz) notiz.value = d.notiz; }};
-    if (db) {{
-      try {{ const s = await db.doc("bewertung/" + key).get(); if (s.exists) {{ aktuell = s.data(); zeige(aktuell); melde(stand, "gespeichert"); }} }} catch (e) {{ melde(stand, "Lesen fehlgeschlagen"); }}
-    }}
+  const gruppen = [...document.querySelectorAll(".urteil")];
+  if (!db) {{ gruppen.forEach(g => melde(g.querySelector(".stand"), "Speicher nicht verfügbar")); return; }}
+  const vorhanden = {{}};
+  for (const sammlung of ["urteil_teile", "urteil_kombi"]) {{
+    try {{ const snap = await db.collection(sammlung).limit(1000).get(); for (const doc of snap.docs) if (doc.exists) vorhanden[sammlung + "/" + doc.id] = doc.data(); }} catch (e) {{ }}
+  }}
+  for (const g of gruppen) {{
+    const pfad = g.dataset.sammlung + "/" + g.dataset.key, stand = g.querySelector(".stand"), notiz = g.querySelector("input");
+    const knoepfe = [...g.querySelectorAll("button[data-wert]")];
+    let aktuell = vorhanden[pfad] || null;
+    const zeige = (d) => {{ knoepfe.forEach(b => b.classList.toggle("an", !!d && d.wert === b.dataset.wert)); if (d && typeof d.notiz === "string" && document.activeElement !== notiz) notiz.value = d.notiz; }};
+    if (aktuell) {{ zeige(aktuell); melde(stand, "gespeichert"); }}
     const speichern = async (wert) => {{
-      if (!db) return;
-      const d = {{ wert: wert ?? (aktuell && aktuell.wert) ?? null, notiz: notiz.value, nummer: key, zeit: new Date().toISOString() }};
+      const d = {{ wert: wert ?? (aktuell && aktuell.wert) ?? null, notiz: notiz.value, schluessel: g.dataset.key, zeit: new Date().toISOString() }};
       melde(stand, "speichert …");
-      try {{ await db.doc("bewertung/" + key).set(d); aktuell = d; zeige(d); melde(stand, "gespeichert"); }}
+      try {{ await db.doc(pfad).set(d); aktuell = d; zeige(d); melde(stand, "gespeichert"); }}
       catch (e) {{ melde(stand, e && e.code === "invalid_argument" ? "kein Schreibrecht" : "Fehler beim Speichern"); }}
     }};
     knoepfe.forEach(b => b.addEventListener("click", () => speichern(b.dataset.wert)));
@@ -132,6 +213,5 @@ figcaption {{ font-size: 13px; color: var(--mute); }}
 }})();
 </script>
 '''
-with open(ZIEL, "w", encoding="utf-8") as f:
-    f.write(html)
-print("geschrieben", ZIEL, len(eintraege), "Teile,", round(os.path.getsize(ZIEL) / 1e6, 2), "MB; fehlende Fotos:", len(fehlende))
+open(ZIEL, "w", encoding="utf-8").write(seite)
+print("geschrieben", ZIEL, len(teile), "Teile,", len(kombis), "Vorschläge,", round(os.path.getsize(ZIEL) / 1e6, 2), "MB; fehlende Fotos:", len(fehlend))
