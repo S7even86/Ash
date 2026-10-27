@@ -934,7 +934,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_RawMeat"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"DD572E5445469BE89B6BCC8346861702\", \"Eating raw food will sate hunger, but is unhealthy for humans.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"2ACB2A194796C8C3CDEE3AABF20E2672\", \"Eating raw food will sate hunger, but is unhealthy for humans.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_RawMeat.T_AshIcon_Usable_RawMeat'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -1034,7 +1034,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_CookedMeat"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"709279CF448105192544C3AC532E233B\", \"Sates your hunger and provides health while being digested.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"294375434018CB1742B247BF098D3DF1\", \"Sates your hunger and provides health while being digested.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_CookedMeat.T_AshIcon_Usable_CookedMeat'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -1134,7 +1134,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_SpoiledMeat"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"BAEA527E4FCF3017F2C37498ECC7A6D6\", \"Eww... do not eat.This must have a use, right?\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"83C3E0AF4459B05DBEA4A5B1C6DC4C3F\", \"Eww... do not eat.This must have a use, right?\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_SpoiledMeat.T_AshIcon_Usable_SpoiledMeat'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -1234,7 +1234,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_BurnedMeat"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"58E503E04C3B217992DAFA8F8B1FBBC3\", \"Crispy crust. Inedible.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"A495582E4569D7FE112815B99DB490AE\", \"Crispy crust. Inedible.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_BurnedMeat.T_AshIcon_Usable_BurnedMeat'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -1795,7 +1795,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_Pepper"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"02E4011D4FA86DA4CC3EF2AA93403C3C\", \"Hot red pepper.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"D0F29C364AC116CB0A88CCBB6BF76FE9\", \"Hot red pepper.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_Pepper.T_AshIcon_Usable_Pepper'",
 		"ItemClass": "None",
 		"MaxStack": 50,
@@ -4475,7 +4475,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_StoneHatchet"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"F85363474B90E686C7B1E4B3F6B3ECC1\", \"A sharp stone hatchet for harvesting wood from trees.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"7356CDD34CE211BD55B6A19382053132\", \"A sharp stone hatchet for harvesting wood from trees.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StoneHatchet.T_AshIcon_Tool_StoneHatchet'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -4650,7 +4650,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_StonePickaxe"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"81795C434466C9F3C8AA479E28C19E09\", \"A large stone pickaxe for harvesting stone, flint, ore and etc.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"71D4CFD0400FB362143DDFA28658CFAA\", \"A large stone pickaxe for harvesting stone, flint, ore and etc.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StonePickaxe.T_AshIcon_Tool_StonePickaxe'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -4825,7 +4825,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_MetalHatchet"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"32F36CB94D3446DE231AFC98AEBDD085\", \"A sharp metal hatchet for harvesting wood from trees.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"335761A3492D645A0FC2F797E525E26E\", \"A sharp metal hatchet for harvesting wood from trees.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalHatchet.T_AshIcon_Tool_MetalHatchet'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5000,7 +5000,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_MetalPickaxe"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"A5927663407D24180761358115BD780E\", \"A large metal pickaxe for harvesting stone, flint, ore and etc.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"22F6099E4AEE7DCE04F25984A230D099\", \"A large metal pickaxe for harvesting stone, flint, ore and etc.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalPickaxe.T_AshIcon_Tool_MetalPickaxe'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5175,7 +5175,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_Mallet"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"FAB05B954CB11840D523B992E4E5C5B8\", \"Sturdy wooden mallet. Used for repairing and improving buildings.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"B6D1A7654F9A0D6DCB7949AFAB2AB2F4\", \"Sturdy wooden mallet. Used for repairing and improving buildings.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_Mallet.T_AshIcon_Tool_Mallet'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5339,7 +5339,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_Shovel"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"D4CACCD5442B97341495279219A2E352\", \"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"C4864AB640CE2E09AE14158A6AE0D422\", \"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_Shovel.T_AshIcon_Tool_Shovel'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5481,7 +5481,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_SharpStone"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"1AC7577949ABBA68C8B86DBCB0B4CCFA\", \"A sharp stone for harvesting resources.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"E772A0BA4B2ABDAACBE8F2BB83D6CF35\", \"A sharp stone for harvesting resources.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SharpStone.T_AshIcon_Tool_SharpStone'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5653,7 +5653,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Sword"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"B7CEB8334679EE948084E3BB6C9B3316\", \"Metal curved sword. The undisputed ruler of short-range combat.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"F41A7D214883831CEE6133858C8FD9E4\", \"Metal curved sword. The undisputed ruler of short-range combat.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Sword.T_AshIcon_Weapon_Sword'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5817,7 +5817,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Sword_003"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"43C639584F9C02F0EEC00794A350F4B4\", \"Reliable metal sword adorned with gold. The undisputed ruler of short-range combat.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"79B4C4D7409A61EBD24A3997D3AD65CB\", \"Reliable metal sword adorned with gold. The undisputed ruler of short-range combat.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Sword_001.T_Icon_Sword_001'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5976,7 +5976,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Sword_002"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"5178D5B34C9E86ED16CCD58EA632F27D\", \"Rapier. The undisputed ruler of short-range combat.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"E7095E0D482FFAD28A22CDAC49C19575\", \"Rapier. The undisputed ruler of short-range combat.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Sword_003.T_Icon_Sword_003'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -6135,7 +6135,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Club_001"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"1AC9D6C74D8E5755A09B329BF7127FE0\", \"Simple wooden club.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"F9CEDD214BC3235FA1B3B9A264ECD7B8\", \"Simple wooden club.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Club.T_Icon_Club'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -6294,7 +6294,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_BoneWeapon_001"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"BD2C4E2248368BB7720D778880AE1CE4\", \"This is someone\\'s bone leg. Why it did not fall apart? Could be used as a weapon.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"7022BEF04B63FD6BE7A37FA4FAD7BBFB\", \"This is someone\\'s bone leg. Why it did not fall apart? Could be used as a weapon.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_BoneWeapon_002.T_Icon_BoneWeapon_002'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -6453,7 +6453,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_BoneWeapon_002"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"624539EF42EA24EFE2821FB9AFFB7C0A\", \"This is someone\\'s bone arm. Why it did not fall apart? Could be used as a weapon.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"ACB7AB854E8D7D8BAD40CE96638D8650\", \"This is someone\\'s bone arm. Why it did not fall apart? Could be used as a weapon.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_BoneWeapon_001.T_Icon_BoneWeapon_001'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -10298,7 +10298,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_WoodenSpear"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"257FA5C7486E6E6A39C204B1CDD0D3EF\", \"Simple wooden spear. An easily made melee weapon.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"5D657A01448F550F4C2F8EB16A12FC57\", \"Simple wooden spear. An easily made melee weapon.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_WoodenSpear.T_AshIcon_Weapon_WoodenSpear'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -10462,7 +10462,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_MetalSpear"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"67AB6528464B42622EC33A881766B989\", \"A powerful spear tipped with metal.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"C5E7EC7D458F542F12ADA6B152F4F41E\", \"A powerful spear tipped with metal.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spear_2.T_Icon_Spear_2'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -13765,7 +13765,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_StoneShovel"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"44A3B7A94552D7F1F4F6A1B79C5F9A6C\", \"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"46E5840F41D620F97E07DEB07999B42B\", \"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StoneShovel.T_AshIcon_Tool_StoneShovel'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -17004,7 +17004,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Metal_Axe"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"F8E0140645A09DFE2AEE9C91707241BC\", \"Reliable and very heavy metal boarding axe.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"1F1BD4504ED27CBBAB5E6788D66D85E8\", \"Reliable and very heavy metal boarding axe.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Metal_Axe.T_AshIcon_Weapon_Metal_Axe'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -17168,7 +17168,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Metal_Hammer"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"7162DAC94F192EA06BF792860A98A240\", \"Heavy metal hammer. Can drive large nails. Or smash skeletal skulls.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"0F1A074D46255A823A21439F9C58C32F\", \"Heavy metal hammer. Can drive large nails. Or smash skeletal skulls.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hammer_001.T_Icon_Hammer_001'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -17327,7 +17327,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Metal_Polearm"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"D66E3E0C472594ED0A91D29EE8D4F82C\", \"A dangerous and sharp weapon. A rarity in the hands of a pirate.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"89CB18414D617CDD93B3B897BFA9251D\", \"A dangerous and sharp weapon. A rarity in the hands of a pirate.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Polearm_001.T_Icon_Polearm_001'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -17486,7 +17486,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Starfish_Axe"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"3DE82D2448968A8872EA549246D749E5\", \"A dangerous and makeshift weapon made of wood, cloth and starfish.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"AA2D038A4E455D36B3883DB3B6FA7281\", \"A dangerous and makeshift weapon made of wood, cloth and starfish.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Axe_002.T_Icon_Axe_002'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -17645,7 +17645,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Bone_Hammer"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"622DED5C45CE585A19F414BC54EC3BBD\", \"Sometimes you can use someone\\'s skull and a rotten stick to defend against enemies.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"32FD0BE5493665B9A1FC88A0220664D6\", \"Sometimes you can use someone\\'s skull and a rotten stick to defend against enemies.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hammer_002.T_Icon_Hammer_002'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -17804,7 +17804,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Bone_Polearm"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"3549B1344FA4DEAD7E704D836D48E482\", \"It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"301D53634C33C10709479F81C3BE136B\", \"It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Polearm_002.T_Icon_Polearm_002'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -18157,7 +18157,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Torch"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"A7C9E888465CF436A0C353859AA43AEC\", \"Your best friend in the dark. Handmade one. Provides light.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"A7E9D24C4C161C5E56DD029943350E9C\", \"Your best friend in the dark. Handmade one. Provides light.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Torch.T_AshIcon_Weapon_Torch'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -18584,7 +18584,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Ammo_Bolt"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"07382875437031738D7645823C7645FC\", \"A basic bolt with a metal arrowhead. If it doesn\\'t break, you can recover your ammo.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"9366559E4D780AE690F3A3BFE86A4A07\", \"A basic bolt with a metal arrowhead. If it doesn\\'t break, you can recover your ammo.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bolt.T_Icon_Bolt'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -18681,7 +18681,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Crossbow"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"314B39824276B49CCF32DAB9B041A941\", \"Heavy metal Crossbow. Cannot be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"0FC3BC9A4C35434EDD7B62A3D8CE5F1A\", \"Heavy metal Crossbow. Cannot be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Crossbow.T_Icon_Crossbow'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -18827,7 +18827,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Crossbow_002"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"AC2312A349737A7C3AF332A5F8441475\", \"Light bone Crossbow. Can be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"4737C8DA434A1673FE2CF3BCB55C051F\", \"Light bone Crossbow. Can be reloaded while moving. Has significantly more power than the Bow, but cannot fire rapidly.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_CrossbowBone.T_Icon_CrossbowBone'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -18973,7 +18973,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Bow"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"2CB53266430DC25952662385E73B692E\", \"Masters of the bow often is more dangerous than a man with a rifle.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"143BFA1D4078093EF1E3F6B16D526CED\", \"Masters of the bow often is more dangerous than a man with a rifle.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Bow.T_AshIcon_Weapon_Bow'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -19120,7 +19120,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Ammo_Arrow"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"14AB96D146F83D3F6C65C1B71C5656ED\", \"A basic arrow with a flint arrowhead. If it doesn\\'t break, you can recover your ammo.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"2CD7D98F4B50E27F852FE996FF90FD98\", \"A basic arrow with a flint arrowhead. If it doesn\\'t break, you can recover your ammo.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ammo_Arrow.T_AshIcon_Ammo_Arrow'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -24237,7 +24237,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Component_Corn"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"8100295140EFDC08ED7CCDBFB71DDE26\", \"This grain plant grows best in open, fertile areas. It can be eaten by the cob but more clever chefs will think of other options.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"6EEA73B044F0ABB3AF1354AC6BFC6C50\", \"This grain plant grows best in open, fertile areas. It can be eaten by the cob but more clever chefs will think of other options.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Corn.T_AshIcon_Component_Corn'",
 		"ItemClass": "None",
 		"MaxStack": 50,
@@ -24342,7 +24342,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Component_Beet"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"62D5DCBD4562B02A6F6E9FBDCF977EDE\", \"Juicy and tasty beets that can be eaten raw or cooked.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"4834F36C40F38BFA8F0D529FE995325F\", \"Juicy and tasty beets that can be eaten raw or cooked.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Beet.T_AshIcon_Component_Beet'",
 		"ItemClass": "None",
 		"MaxStack": 50,
@@ -24447,7 +24447,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Component_Pumpkin"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"4F275A2B49C0AD18F66423B2DB7EB824\", \"Comes in handy for Halloween and cooking. But you can also eat it raw.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"E649295343B49F1EC7FBB7873BBBA904\", \"Comes in handy for Halloween and cooking. But you can also eat it raw.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Pumpkin.T_AshIcon_Component_Pumpkin'",
 		"ItemClass": "None",
 		"MaxStack": 50,
@@ -24552,7 +24552,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Component_Cabbage"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"1A088DDD4E9A0844D6B93CB80D053173\", \"A vitamin-rich vegetable. The least favorite treat of little pirates!\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"463EF0E34C59DEF3B0DC968B875F8F90\", \"A vitamin-rich vegetable. The least favorite treat of little pirates!\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Cabbage.T_AshIcon_Component_Cabbage'",
 		"ItemClass": "None",
 		"MaxStack": 50,
@@ -25774,7 +25774,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_Egg"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"C4BDE34D478E9549BACA5CBD513D8D70\", \"Chicken egg. A chicken can grow out of it under certain conditions.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"6FDD1824486D589D2800C994DD840D60\", \"Chicken egg. A chicken can grow out of it under certain conditions.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_Egg.T_AshIcon_Usable_Egg'",
 		"ItemClass": "None",
 		"MaxStack": 5,
@@ -25862,7 +25862,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Component_ShreddedCorn"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"EB0BD956448663ABB276F789A34FCA3C\", \"Shredded corn. Perfect food for chickens.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"03E27A7C4F66A9B434ED118C99FAE772\", \"Shredded corn. Perfect food for chickens.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_ShreddedCorn.T_AshIcon_Component_ShreddedCorn'",
 		"ItemClass": "None",
 		"MaxStack": 1000,
@@ -27602,7 +27602,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_Fish_1"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"6556CAD84292D70D90F53B8A770D6320\", \"Eating raw fish will sate hunger, but is unhealthy for humans.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"4820E69E4985FA31931448A9163808D1\", \"Eating raw fish will sate hunger, but is unhealthy for humans.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_Fish_1.T_AshIcon_Usable_Fish_1'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -27702,7 +27702,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_Fish_2"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"88F1BF654F543818121941ABD132F102\", \"Eating raw fish will sate hunger, but is unhealthy for humans.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"C284210545CEA5DCD5135F80ED276B16\", \"Eating raw fish will sate hunger, but is unhealthy for humans.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_Fish_2.T_AshIcon_Usable_Fish_2'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -28002,7 +28002,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_CookedFish_1"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"B29C179149BFC4785AD06C873D6D4DC4\", \"Sates your hunger and provides health while being digested.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"A519FBDB426D882AA3FEC7A4276D8249\", \"Sates your hunger and provides health while being digested.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_CookedFish_1.T_AshIcon_Usable_CookedFish_1'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -28102,7 +28102,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_CookedFish_2"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"ED395BC146D16749E5F1309EE03864B9\", \"Sates your hunger and provides health while being digested.\")",
+		"Description": "NSLOCTEXT(\"[764D6BBD47E8990F8B3974AF1C019ECF]\", \"C8EAFE1E42B29F11CB930099B4BDFF34\", \"Sates your hunger and provides health while being digested.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_CookedFish_2.T_AshIcon_Usable_CookedFish_2'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -28759,7 +28759,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_ThrowingBlade"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"8B1E12E14C34DEE24527369F16A28B73\", \"The taverns tell that the first such blade was brought from somewhere far away, from a land of high green mountains.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"64FFA242407F0BF3223964A5A21D47AB\", \"The taverns tell that the first such blade was brought from somewhere far away, from a land of high green mountains.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Throwing_Blade.T_Icon_Throwing_Blade'",
 		"ItemClass": "None",
 		"MaxStack": 12,
@@ -31149,7 +31149,7 @@
 			"RowName": "Ash_Cloth_Linen_Body"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Linen_Body.Desc\", \"Einfaches Hemd aus Leinen. Luftig und kaum wärmend.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_TShirt.T_Icon_Equip_TShirt'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Linen_Body.T_AshIcon_Ash_Cloth_Linen_Body'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -31290,7 +31290,7 @@
 			"RowName": "Ash_Cloth_Linen_Legs"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Linen_Legs.Desc\", \"Einfache Hose aus Leinen. Luftig und kaum wärmend.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_Pants.T_Icon_Equip_Pants'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Linen_Legs.T_AshIcon_Ash_Cloth_Linen_Legs'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -31431,7 +31431,7 @@
 			"RowName": "Ash_Cloth_Wool_Body"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Wool_Body.Desc\", \"Dickes Wams aus Wolle. Hält auch in kalten Nächten warm.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_Jacket.T_Icon_Equip_Jacket'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Wool_Body.T_AshIcon_Ash_Cloth_Wool_Body'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -31579,7 +31579,7 @@
 			"RowName": "Ash_Cloth_Wool_Legs"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Wool_Legs.Desc\", \"Hose aus Wolle. Hält warm.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_OldPants.T_Icon_Equip_OldPants'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Wool_Legs.T_AshIcon_Ash_Cloth_Wool_Legs'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -31720,7 +31720,7 @@
 			"RowName": "Ash_Cloth_Leather_Body"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Leather_Body.Desc\", \"Wams aus gegerbtem Leder. Wärmt, schützt und hält Regen ab.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_Jacket.T_Icon_Equip_Jacket'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Leather_Body.T_AshIcon_Ash_Cloth_Leather_Body'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -31868,7 +31868,7 @@
 			"RowName": "Ash_Cloth_Leather_Legs"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Leather_Legs.Desc\", \"Hose aus gegerbtem Leder. Robust und wetterfest.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_LightLeatherPants.T_Icon_Equip_LightLeatherPants'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Leather_Legs.T_AshIcon_Ash_Cloth_Leather_Legs'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -63258,6 +63258,414 @@
 			"RowName": "None"
 		},
 		"Weight": 2.4,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Linen_Feet",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Linen_Feet"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Linen_Feet.Desc\", \"Einfache Schuhe aus Leinen und Leder.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Linen_Feet.T_AshIcon_Ash_Cloth_Linen_Feet'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 100,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_LeatherShoes_001.SM_Dropped_LeatherShoes_001'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_005.SM_Jess_Dummy_Boots_005'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Boots_005.SK_Jess_Boots_005'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Feet.BootDecal"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Feet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 25
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 6
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 10
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 5
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0.8,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Leather_Feet",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Leather_Feet"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Leather_Feet.Desc\", \"Feste Stiefel aus gegerbtem Leder. Trocken und warm.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Leather_Feet.T_AshIcon_Ash_Cloth_Leather_Feet'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 200,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002.SM_Dropped_Boots_002'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_002.SM_Jess_Dummy_Boots_002'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Boots_003.SK_Jess_Boots_003'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Feet.BootDecal"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Feet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 175
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 12
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 8
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 4
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 10
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 1.4,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Linen_Head",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Linen_Head"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Linen_Head.Desc\", \"Haube aus grobem Leinen. Hält Kopf und Ohren warm.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Linen_Head.T_AshIcon_Ash_Cloth_Linen_Head'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 80,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001.SM_Dropped_Hat_001'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_004.SM_Jess_Dummy_Hat_004'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Head_002.SK_Jess_Head_002'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Head"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 1
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 3
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0.3,
 		"UseAbilityClass": "None"
 	},
 	{
