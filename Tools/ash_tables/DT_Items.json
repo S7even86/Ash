@@ -944,7 +944,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Raw_Meat_001.SM_Raw_Meat_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ScavengersLootPack/Meshes/Food/SM_Meat.SM_Meat'"
 			}
 		},
 		"SkeletalMeshes":
@@ -1044,7 +1044,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Coocked_Meat_001.SM_Coocked_Meat_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/ScavengersLootPack/Meshes/Food/SM_Meat_02.SM_Meat_02'"
 			}
 		},
 		"SkeletalMeshes":
@@ -1144,7 +1144,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Spoiled_Meat_001.SM_Spoiled_Meat_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Food/SpoiledMeat/SM_AshSpoiledMeat_001.SM_AshSpoiledMeat_001'"
 			}
 		},
 		"SkeletalMeshes":
@@ -1244,7 +1244,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Burned_Meat_001.SM_Burned_Meat_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Food/BurnedMeat/SM_AshBurnedMeat_001.SM_AshBurnedMeat_001'"
 			}
 		},
 		"SkeletalMeshes":
@@ -1805,7 +1805,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Pepper_001.SM_Pepper_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/UltimateFarming/Meshes/SM_Pepper.SM_Pepper'"
 			}
 		},
 		"SkeletalMeshes":
@@ -24247,7 +24247,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Corn_001.SM_Corn_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/UltimateFarming/Meshes/SM_Corn.SM_Corn'"
 			}
 		},
 		"SkeletalMeshes":
@@ -24352,7 +24352,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Beet_001.SM_Beet_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/UltimateFarming/Meshes/SM_Turnip.SM_Turnip'"
 			}
 		},
 		"SkeletalMeshes":
@@ -24457,7 +24457,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Pumpkin_001.SM_Pumpkin_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/UltimateFarming/Meshes/SM_Pumpkin.SM_Pumpkin'"
 			}
 		},
 		"SkeletalMeshes":
@@ -24562,7 +24562,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Cabbage_001.SM_Cabbage_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Food/Cabbage/SM_AshCabbage_001.SM_AshCabbage_001'"
 			}
 		},
 		"SkeletalMeshes":
@@ -25784,7 +25784,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Egg_001.SM_Egg_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Food/Egg/SM_AshEgg_001.SM_AshEgg_001'"
 			}
 		},
 		"SkeletalMeshes":
@@ -25872,7 +25872,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Corn_Shredded_001.SM_Corn_Shredded_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Food/ShreddedCorn/SM_AshShreddedCorn_001.SM_AshShreddedCorn_001'"
 			}
 		},
 		"SkeletalMeshes":
@@ -27612,7 +27612,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Fishing/SM_Fishing_Fish_1.SM_Fishing_Fish_1'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/FishnMeat/SM_Fish_01a.SM_Fish_01a'"
 			}
 		},
 		"SkeletalMeshes":
@@ -27690,7 +27690,7 @@
 		"DecayItem":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-			"RowName": "None"
+			"RowName": "Usable_SpoiledMeat"
 		},
 		"Weight": 0.1,
 		"UseAbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_RawMeat.BP_Ability_ChangeState_RawMeat_C'"
@@ -27712,7 +27712,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Fishing/SM_Fishing_Fish_2.SM_Fishing_Fish_2'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/FishnMeat/SM_Fish_01c.SM_Fish_01c'"
 			}
 		},
 		"SkeletalMeshes":
@@ -27790,7 +27790,7 @@
 		"DecayItem":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-			"RowName": "None"
+			"RowName": "Usable_SpoiledMeat"
 		},
 		"Weight": 0.1,
 		"UseAbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_RawMeat.BP_Ability_ChangeState_RawMeat_C'"
@@ -28012,7 +28012,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Fishing/SM_Cooked_Fish_1.SM_Cooked_Fish_1'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/Ship/Food/Meshes/SM_Food_Fish.SM_Food_Fish'"
 			}
 		},
 		"SkeletalMeshes":
@@ -28090,7 +28090,7 @@
 		"DecayItem":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-			"RowName": "None"
+			"RowName": "Usable_SpoiledMeat"
 		},
 		"Weight": 0.1,
 		"UseAbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_CookedMeat.BP_Ability_ChangeState_CookedMeat_C'"
@@ -28112,7 +28112,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Fishing/SM_Cooked_Fish_2.SM_Cooked_Fish_2'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Food/CookedFish/SM_AshCookedFish_001.SM_AshCookedFish_001'"
 			}
 		},
 		"SkeletalMeshes":
@@ -28190,7 +28190,7 @@
 		"DecayItem":
 		{
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-			"RowName": "None"
+			"RowName": "Usable_SpoiledMeat"
 		},
 		"Weight": 0.1,
 		"UseAbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_CookedMeat.BP_Ability_ChangeState_CookedMeat_C'"
@@ -63259,5 +63259,105 @@
 		},
 		"Weight": 2.4,
 		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Egg_Cooked",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Egg_Cooked"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Egg_Cooked.Desc\", \"Am Feuer gegartes Ei. Stillt den Hunger und gibt beim Verdauen etwas Leben zurück.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Egg.T_Icon_Egg'",
+		"ItemClass": "None",
+		"MaxStack": 10,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/Dungeon/Medieval_Tavern_Props/Meshes/SM_Egg.SM_Egg'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Food"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 8
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0.1,
+		"UseAbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_CookedMeat.BP_Ability_ChangeState_CookedMeat_C'"
 	}
 ]

@@ -19,3 +19,20 @@ Tool_Detonator,Sprengstoff/Falle (modern)
 Building_Trap_Mine,Sprengstoff/Falle (modern)
 Spell_Teleportation,Magie Teleportation (Fragerunde 1.12b)
 Magic_Teleportation,Magie Teleportation (Fragerunde 1.12b)
+Usable_Fish_3,Essen-Umzug 27.10.: nur zwei Fischsorten (S7even)
+Usable_Fish_4,Essen-Umzug 27.10.: nur zwei Fischsorten (S7even)
+Usable_CookedFish_3,Essen-Umzug 27.10.: nur zwei Fischsorten (S7even)
+Usable_CookedFish_4,Essen-Umzug 27.10.: nur zwei Fischsorten (S7even)
+Usable_Coconut,"Essen-Umzug 27.10.: Inselkram, passt nicht ins Tal"
+Usable_HalfCoconut,"Essen-Umzug 27.10.: Inselkram, passt nicht ins Tal"
+Usable_Spoiledcoconut,"Essen-Umzug 27.10.: Inselkram, passt nicht ins Tal"
+Usable_Banana,"Essen-Umzug 27.10.: Inselkram, passt nicht ins Tal"
+Usable_Spoiledbanana,"Essen-Umzug 27.10.: Inselkram, passt nicht ins Tal"
+Usable_Sugar,"Essen-Umzug 27.10.: Inselkram, passt nicht ins Tal"
+Usable_Seadrink,"Essen-Umzug 27.10.: Inselkram, passt nicht ins Tal"
+Usable_RawCrabMeat,"Essen-Umzug 27.10.: Inselkram, passt nicht ins Tal"
+Usable_CookedCrabMeat,"Essen-Umzug 27.10.: Inselkram, passt nicht ins Tal"
+Usable_SpoiledCrabMeat,"Essen-Umzug 27.10.: Inselkram, passt nicht ins Tal"
+Usable_BurnedCrabMeat,"Essen-Umzug 27.10.: Inselkram, passt nicht ins Tal"
+Component_Starfish,"Essen-Umzug 27.10.: Inselkram, passt nicht ins Tal"
+Component_Starfishfractions,"Essen-Umzug 27.10.: Inselkram, passt nicht ins Tal"

@@ -115,7 +115,8 @@ Schritte: `Tools/lager_migrate.py` je Teilordner; danach mit offenem Ash `Tools/
 und Herkunft in `docs/reference/lager-lizenzen.md`.
 Prüfung: PASSED je Paket; die Modelle öffnen sich in Ash mit Material. Commit: die migrierten Assets + Unterlagen.
 
-### Aufgabe 3 – Tabellen: Modelle, Namen, Verderben
+### Aufgabe 3 – Tabellen: Modelle, Namen, Verderben – ✅ eingespielt 27.10. nachts (ohne Spiel-Ansicht)
+**Stand:** 15 Bodenmodelle (`apply_meshes.py --check` PASSED), `Ash_Egg_Cooked` neu, Fisch 1/2 verderben zu verdorbenem Fleisch, 17 Zeilen in `Tools/disabled_items.csv` (Fisch 3/4, Inselkram). Namen: „Rübe“, „Kohl“ usw. sind in der deutschen Übersetzung schon da. **Offen:** Fischnamen „Blauer/Orangefarbener Fisch“ passen nicht mehr; deutsch fehlen „Spoiled Meat“ und die Kohl-Beschreibung (Übersetzungsdatei `Content/Localization/Game/de/Game.po`); Tränke: 735–747 sind Sanitätsbedarf, keine Flaschen – Getränke bleiben vorerst ESRPG; Größen auffällig: Mais 52 cm, Kürbis 59 cm, Rübe 32 cm, gekochtes Ei 30 cm, Maissack 59 cm (Tabelle kann das Bodenmodell nicht skalieren); `check_disabled.mjs` wird erst nach Aufgabe 4 grün.
 Schritte: Drop-Modelle der Essenszeilen in `Tools/ash_tables/ash_meshes.csv` (Spalte `drop`) und mit `Tools/ash_tables/apply_meshes.py` einspielen; neue Zeile
 `Ash_Egg_Cooked`; Anzeige „Rübe“ für `Component_Beet`; Verderben von Fisch 1/2 roh und gebraten auf `Usable_SpoiledMeat`; Fisch 3/4 und Inselkram in `Tools/disabled_items.csv`; Trank-Nummern aus 735–747 festlegen.
 Prüfung: Tabellen-Diff gegenlesen; im Spiel jedes Essen fallen lassen und ansehen (beide Spieler). Commit: Tabellen + Skripte.
