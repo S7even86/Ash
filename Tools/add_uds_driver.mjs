@@ -40,7 +40,7 @@ async function writeFn(bp, name, params, code) {
   await call("write_graph_dsl", { graph, code });
   // Rücklesen (Peer-Warnung 26.10.: write_graph_dsl kann still leer bleiben)
   const back = await call("read_graph_dsl", { graph });
-  if (!/UltraDynamic|CallFunction/.test(back)) throw new Error(`${name}: nach dem Schreiben leer`);
+  if (!/UltraDynamic|CallFunction|Variables/.test(back)) throw new Error(`${name}: nach dem Schreiben leer`);
   console.log(`ASH-UDSDRV Funktion ${name} geschrieben`);
 }
 async function ensureVars(bp, vars) {
@@ -48,7 +48,7 @@ async function ensureVars(bp, vars) {
   const have = await call("list_variables", { blueprint });
   for (const [name, type, opt = {}] of vars) {
     if (have.includes(name)) continue;
-    if (typeof type === "string") await call("add_variable", { blueprint, name, type_name: type, container_type: null });
+    if (typeof type === "string") await call("add_variable", { blueprint, name, type_name: type, container_type: opt.container ?? null });
     else await call("add_object_variable", { blueprint, name, object_class: { refPath: type.class }, container_type: null });
     if (opt.category) await call("set_variable_category", { blueprint, variable_name: name, category: opt.category });
   }
@@ -66,7 +66,8 @@ if (!JSON.stringify(parent).includes("BP_AshSkyDriver_C")) await call("set_paren
 const tune = { category: "Ash|Tuning" };
 await ensureVars(DRV, [
   ["UDS", { class: UDS_C }], ["UDW", { class: UDW_C }],
-  ["CloudScale", "float", tune], ["FogScale", "float", tune], ["FogBase", "float", tune], ["PrecipScale", "float", tune]]);
+  ["CloudScale", "float", tune], ["FogScale", "float", tune], ["FogBase", "float", tune], ["PrecipScale", "float", tune],
+  ["SeasonMonth", "int", { container: "ARRAY", ...tune }], ["SeasonDay", "int", tune], ["LastSeasonIndex", "int"]]);
 await call("compile_blueprint", { blueprint: { refPath: DRV }, warnings_as_errors: false });
 
 if (SEARCH) {
@@ -114,8 +115,19 @@ await writeFn(DRV, "ApplyPrecipitationUDS", [["Rain", "float"], ["Snow", "float"
       ${W("Snow", `(* Snow ${T("PrecipScale")})`)})
     (:"Is Not Valid")))`);
 
-// Ereignisse der Elternklasse -> eigene Funktionen (Muster Tools/add_dvs_driver.mjs). ApplyGroundFog bleibt ein leeres
-// Ereignis: der Bodennebel des Grund-Treibers braucht einen Nebel-Actor, UDS bringt seinen eigenen (Aufgabe 3).
+// Jahreszeit -> Datum fuer die echte Sonne und den Mond von UDS (S7even 27.10.: „Echte Sonne nach Datum und Breite“).
+// SeasonMonth je Jahreszeit (Fruehling, Sommer, Herbst, Winter), Monatsmitte – passend zu SeasonSunrise/-Sunset im Manager.
+await writeFn(DRV, "ApplySeasonUDS", [["SeasonIndex", "int"]], `(fn ApplySeasonUDS (SeasonIndex)
+  (Utilities|IsValid ${V("UDS")}
+    (:"Is Valid"
+      (if (!= SeasonIndex ${V("LastSeasonIndex")})
+        (Variables|Default|SetLastSeasonIndex SeasonIndex)
+        (Class|UltraDynamicSky|SetMonth :self ${V("UDS")} :Month (Utilities|Array|Get(acopy) ${T("SeasonMonth")} (Math|Integer|Max(Integer) SeasonIndex 0)))
+        (Class|UltraDynamicSky|SetDay :self ${V("UDS")} :Day ${T("SeasonDay")})))
+    (:"Is Not Valid")))`);
+
+// Ereignisse der Elternklasse -> eigene Funktionen (Muster Tools/add_dvs_driver.mjs). ApplyGroundFog stellt nur die
+// Jahreszeit: der Bodennebel des Grund-Treibers braucht einen Nebel-Actor, UDS bringt seinen eigenen (Aufgabe 3).
 async function wireEvent(eventName, fnName, params) {
   const graph = { refPath: `${DRV}:EventGraph` };
   if (fnName && (await call("find_nodes", { graph, title: fnName })).length) return;
@@ -133,7 +145,7 @@ async function wireEvent(eventName, fnName, params) {
 }
 await wireEvent("ApplySky", "ApplySkyUDS", ["TimeOfDay", "FogAdd", "Overcast"]);
 await wireEvent("ApplyPrecipitation", "ApplyPrecipitationUDS", ["Rain", "Snow", "AirTemp", "DeltaSeconds"]);
-await wireEvent("ApplyGroundFog", null, []);
+await wireEvent("ApplyGroundFog", "ApplySeasonUDS", ["SeasonIndex"]);
 if ((await graphNames(DRV)).includes("AshUdsProbe")) await call("remove_function_graph", { blueprint: { refPath: DRV }, graph_name: "AshUdsProbe" });
 await call("compile_blueprint", { blueprint: { refPath: DRV }, warnings_as_errors: true });
 console.log("ASH-UDSDRV kompiliert – jetzt Tools/setup_uds_driver.py (Standardwerte, Speichern)");

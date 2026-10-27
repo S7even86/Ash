@@ -4,6 +4,7 @@
 # Geprüft wird in jeder Welt (Host und Mitspieler), dass BP_AshSkyDriver_UDS die Werte des Wettermanagers an UDS/UDW gibt:
 #   - Klar, 12 Uhr: UDS-Uhrzeit ≈ 1200, UDW Regen ≈ 0, Bewölkung klein.
 #   - Regen, 21 Uhr: UDS-Uhrzeit ≈ 2100, UDW Regen und Bewölkung hoch.
+#   - Echte Sonne: Nacht nach Sonnenauf-/-untergang der Jahreszeit, Aufwachen bei Sonnenaufgang, UDS-Monat je Jahreszeit.
 # Der Test speichert nichts; am Ende Herbst, klar, 12 Uhr.
 import unreal
 
@@ -67,9 +68,41 @@ def check(name, tod, rain_min, rain_max, cloud_min, cloud_max):
     return run
 
 
-STEPS = [(4, setup), (20, check("klar", 1200, 0.0, 0.5, 0.0, 2.0)),
+def sun():
+    # Echte Sonne (S7even 27.10.): Nacht und Aufwachen nach Sonnenauf- und -untergang der Jahreszeit, UDS-Monat dazu
+    m = unreal.GameplayStatics.get_actor_of_class(worlds()[0], mgr_cls)
+    for season, month, hour, night in ((2, 10, 7.0, True), (2, 10, 8.0, False), (2, 10, 18.5, False), (2, 10, 19.3, True),
+                                       (1, 7, 21.0, False), (1, 7, 22.3, True), (3, 1, 7.5, True), (3, 1, 8.5, False), (3, 1, 17.5, True)):
+        m.call_method("SetSeasonIndex", (season,))
+        m.call_method("SetTimeOfDay", (hour,))
+        got = m.call_method("IsNight")
+        print(f"ASH-UDSCHECK Sonne Jahreszeit {season} {hour:.1f} Uhr: Nacht {got}")
+        if bool(got) != night:
+            st["errs"].append(f"Jahreszeit {season} {hour} Uhr: Nacht {got}, erwartet {night}")
+    m.call_method("SetSeasonIndex", (2,))
+    m.call_method("SetTimeOfDay", (23.0,))
+    m.call_method("SkipToMorning")
+    t = m.get_editor_property("TimeOfDay")
+    print(f"ASH-UDSCHECK Aufwachen Herbst: {t:.2f} Uhr")
+    if abs(t - 7.69) > 0.05:
+        st["errs"].append(f"Aufwachen {t:.2f} statt 7,69")
+    m.call_method("SetSeasonIndex", (1,))
+
+
+def month(expected):
+    def run():
+        for i, w in enumerate(worlds()):
+            uds = unreal.GameplayStatics.get_actor_of_class(w, uds_cls)
+            got = uds.get_editor_property("Month")
+            print(f"ASH-UDSCHECK Monat Welt {i}: {got}")
+            if got != expected:
+                st["errs"].append(f"Welt {i}: Monat {got}, erwartet {expected}")
+    return run
+
+
+STEPS = [(4, setup), (20, check("klar", 1200, 0.0, 0.5, 0.0, 2.0)), (20.2, month(10)),
          (20.5, host("SetWeather", tag("Ash.Weather.Rain"))), (20.6, host("SetTimeOfDay", 21.0)),
-         (45, check("Regen", 2100, 3.0, 10.0, 5.0, 10.0)), (45.5, setup), (46, None)]
+         (45, check("Regen", 2100, 3.0, 10.0, 5.0, 10.0)), (45.5, sun), (48, month(7)), (48.5, setup), (49, None)]
 
 
 def verdict():

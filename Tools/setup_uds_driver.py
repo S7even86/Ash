@@ -17,6 +17,9 @@ DEFAULTS = {
     "PrecipScale": 10.0,  # Regen/Schnee 0–1 → UDW 0–10
     "FogScale": 100.0,    # FogAdd des Managers (klar 0, bewölkt 0,02, Regen 0,03, Nebel 0,10) → UDW Fog bis 10
     "FogBase": 0.5,       # leichter Dunst bei klarem Wetter
+    "SeasonMonth": [4, 7, 10, 1],  # Datum je Jahreszeit (Frühling, Sommer, Herbst, Winter) für echte Sonne und Mond
+    "SeasonDay": 15,               # Monatsmitte – passend zu SeasonSunrise/-Sunset im Wettermanager (Tools/setup_sun_times.py)
+    "LastSeasonIndex": -1,         # erzwingt das Setzen im ersten Bild
 }
 for k, v in DEFAULTS.items():
     cdo.set_editor_property(k, v)

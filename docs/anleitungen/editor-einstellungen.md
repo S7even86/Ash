@@ -2632,3 +2632,12 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
   Werte setzt `Tools/setup_uds_driver.py`.
 - **Nicht in UDS umstellen:** „Animate Time of Day“ und die „Manual Override“-Haken an Ultra Dynamic Weather. Beides stellt der Treiber beim Start selbst ein.
 - **Prüfen:** `Tools/run_check.sh Tools/check_weather_uds.py ASH-UDSCHECK` (Host und Mitspieler). Bildzeit je Wetter: `Tools/probe_uds.py`.
+- **Echte Sonne (27.10.):** Ultra Dynamic Sky läuft mit „Simulate Real Sun/Moon/Stars“ (51° N, 10° O, Zeitzone +1, Sommerzeit an). Werte setzt `Tools/setup_uds_sky.py`. Das Datum je Jahreszeit stellt der Treiber ein (`SeasonMonth` 4/7/10/1, `SeasonDay` 15).
+- **Tag und Nacht im Wettermanager:** `BP_AshWeatherManager` → Ash|Tuning:
+  - `SeasonSunrise` / `SeasonSunset` (Frühling, Sommer, Herbst, Winter; Herbst 7,69 / 18,5)
+  - `NightAfterSunset` / `NightBeforeSunrise` (Dämmerung, 0,6 h)
+  - `MorningLength` / `EveningLead` (Tagesabschnitte für den Wetterwechsel)
+  - `SleepAfterSunset` (Schlafen ab 1 h nach Sonnenuntergang)
+
+  Aufwachen ist bei Sonnenaufgang. Ändert sich Breite oder Datum, die Sonnenzeiten neu berechnen (Formel im Kommentar von `Tools/setup_sun_times.py`) und beide Stellen gleich halten.
+- **Bilder:** `Tools/run_check.sh Tools/shots_uds.py ASH-UDSSHOTS` → `Ash/Saved/UdsShots`.
