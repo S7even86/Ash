@@ -1015,5 +1015,109 @@
    ],
    "max": 80
   }
+ ],
+ "essen": [
+  {
+   "pack": "Food Pack 01: Brot und Gebäck",
+   "ordner": [
+    "/Game/Food_Pack_01/Meshes"
+   ],
+   "muster": "^Food_Bread",
+   "max": 40
+  },
+  {
+   "pack": "Food Pack 01: Obst",
+   "ordner": [
+    "/Game/Food_Pack_01/Meshes"
+   ],
+   "muster": "^Food_Fruit",
+   "max": 70
+  },
+  {
+   "pack": "Food Pack 01: Gemüse und Wurzeln",
+   "ordner": [
+    "/Game/Food_Pack_01/Meshes"
+   ],
+   "muster": "^Food_(Veg|Root)",
+   "max": 30
+  },
+  {
+   "pack": "Medieval Vol. 6 Food and Feast: Essen und Geschirr",
+   "ordner": [
+    "/Game/Vendor/MedievalVOL6/Meshes"
+   ],
+   "muster": "(?i)(Basket|Biscuit|Platter|Bowls|Cheese|Corn|Flagon|Jug|Mead|Plate|Tankard)",
+   "max": 40
+  },
+  {
+   "pack": "Medieval Vol. 6 Food and Feast: Kochen und Lager",
+   "ordner": [
+    "/Game/Vendor/MedievalVOL6/Meshes"
+   ],
+   "muster": "(?i)(Cooking|Pots|Crate|Barrel)",
+   "max": 20
+  },
+  {
+   "pack": "Dungeon Environment: Taverne (Essen, Geschirr)",
+   "ordner": [
+    "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Meshes",
+    "/Game/Vendor/Dungeon/Meshes/Props"
+   ],
+   "muster": "(?i)(Beef|Bottle|Bowl|Bread|Egg|Cheese|Cup|Cutlery|Jug|Mug|Pitcher|Plate|Pouch|Spoon|Pot_|Charcoal|Bench$|Table)",
+   "max": 40
+  },
+  {
+   "pack": "Ultimate Farming: Ernte und Lasten",
+   "ordner": [
+    "/Game/Vendor/UltimateFarming/Meshes"
+   ],
+   "muster": "^SM_",
+   "ohne": "(?i)(([A-F]|[A-F]_Flower|[A-F]_Harvested|Starter)$|GreenHouse|Planter|Fence|FertileGround|Crate|Vase|Beehive|^SM_Bee$|Bamboo|Showcase|Sprout)",
+   "max": 70
+  },
+  {
+   "pack": "Ultimate Farming: Geräte, Beete, Bienen",
+   "ordner": [
+    "/Game/Vendor/UltimateFarming/Meshes"
+   ],
+   "muster": "(?i)(GreenHouse|Planter|Fence|FertileGround|Crate|Vase|Beehive|^SM_Bee$|Bamboo)",
+   "max": 40
+  },
+  {
+   "pack": "Ultimate Farming: Pflanzen in Wachstumsstufen A–C",
+   "ordner": [
+    "/Game/Vendor/UltimateFarming/Meshes"
+   ],
+   "muster": "^SM_[A-C].*_([A-F]|[A-F]_Flower|[A-F]_Harvested|Starter)$|^SM_Sprout_",
+   "ohne": "Sprout",
+   "max": 100
+  },
+  {
+   "pack": "Ultimate Farming: Pflanzen in Wachstumsstufen D–L",
+   "ordner": [
+    "/Game/Vendor/UltimateFarming/Meshes"
+   ],
+   "muster": "^SM_[D-L].*_([A-F]|[A-F]_Flower|[A-F]_Harvested|Starter)$|^SM_Sprout_",
+   "ohne": "Sprout",
+   "max": 100
+  },
+  {
+   "pack": "Ultimate Farming: Pflanzen in Wachstumsstufen M–R",
+   "ordner": [
+    "/Game/Vendor/UltimateFarming/Meshes"
+   ],
+   "muster": "^SM_[M-R].*_([A-F]|[A-F]_Flower|[A-F]_Harvested|Starter)$|^SM_Sprout_",
+   "ohne": "Sprout",
+   "max": 100
+  },
+  {
+   "pack": "Ultimate Farming: Pflanzen in Wachstumsstufen S–Z",
+   "ordner": [
+    "/Game/Vendor/UltimateFarming/Meshes"
+   ],
+   "muster": "^SM_[S-Z].*_([A-F]|[A-F]_Flower|[A-F]_Harvested|Starter)$|^SM_Sprout_",
+   "ohne": "^$",
+   "max": 100
+  }
  ]
 }
