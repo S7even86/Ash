@@ -3,7 +3,8 @@
 # (nur diese, CanRespawn/Zeiten bleiben) und in DT_BuildingObjects die Vorschau „StaticMesh“ (reife Stufe).
 # Stufe 3 und „geerntet“ hat S7even gewählt (Lager-Karte L_Sichtung_13_Essen), Stufe 1/2 sind Vorschläge für den Handtest.
 # Kürbis: kein Setzling im Paket -> Stufe 1/2 = Ranke ohne Frucht (SM_Pumpkin_A_Harvested).
-# Aufruf im laufenden Ash-Editor (kein Play): ue_remote.py "G:/Game/Tools/essen_pflanzen.py [--dry]" --project Ash
+# Aufruf im laufenden Ash-Editor (kein Play): ue_remote.py "G:/Game/Tools/essen_pflanzen.py [--dry] [--kollision]" --project Ash
+#   --kollision: nur die Box-Kollision der Pflanzenmodelle ergänzen (BPs und Tabelle bleiben unberührt)
 import os
 import sys
 import time
@@ -26,6 +27,22 @@ FELDER = ("Stage1Mesh", "Stage2Mesh", "Stage3Mesh", "CollectedMesh")
 # S7even 27.10.: Mais und Kürbis wachsen nach wie die Paprika (150 s), so lange bleibt das Geerntet-Modell stehen
 NACHWACHSEN = {"Corn": 150.0, "Pumpkin": 150.0}
 eal = unreal.EditorAssetLibrary
+# 27.10. (S7even: „ich kann die reifen Pflanzen nicht ernten“): die Ultimate-Farming-Modelle haben keine einfache Kollision,
+# ESRPG findet die Pflanze zum Ernten aber über sie (die alten Stufen hatten Box bzw. Hülle) -> Box-Kollision ergänzen.
+# Liegt im git-ignorierten Vendor-Ordner: nach einem Neu-Import von Ultimate Farming „--kollision“ erneut laufen lassen.
+sme = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+for m in sorted({m for p in PLAN.values() for m in p if m}):
+    mesh = unreal.load_asset(UF + m)
+    g = mesh.get_editor_property("body_setup").get_editor_property("agg_geom")
+    einfach = sum(len(g.get_editor_property(k)) for k in ("box_elems", "sphere_elems", "sphyl_elems", "convex_elems"))
+    if einfach:
+        continue
+    print(f"ASH essen_pflanzen Kollision {m}: keine -> Box")
+    if not dry:
+        sme.add_simple_collisions(mesh, unreal.ScriptCollisionShapeType.BOX)
+        eal.save_asset(mesh.get_path_name(), only_if_is_dirty=False)
+if "--kollision" in sys.argv:
+    raise SystemExit(0)
 dirty = {p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()}
 fehler = [f"{UF}{m}" for p in PLAN.values() for m in p if m and not eal.does_asset_exist(UF + m)]
 fehler += [BP + n for n in PLAN if BP + n in dirty]   # fremde ungespeicherte Änderung am BP -> nicht anfassen

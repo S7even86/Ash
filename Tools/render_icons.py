@@ -118,6 +118,9 @@ def shoot(actor, source, fname, zoom=1.0):
     cc.set_editor_property("texture_target", rt)
     cc.set_editor_property("capture_source", source)
     cc.set_editor_property("fov_angle", fov)
+    # 27.10.: kleine Teile (rohes Ei, 6 cm) rücken mit dem Zoom auf ~11 cm heran – die Standard-Schnittebene (10 cm) schnitt sie an
+    cc.set_editor_property("override_custom_near_clipping_plane", True)
+    cc.set_editor_property("custom_near_clipping_plane", 1.0)
     pp = cc.get_editor_property("post_process_settings")
     pp.set_editor_property("override_auto_exposure_method", True)
     pp.set_editor_property("auto_exposure_method", unreal.AutoExposureMethod.AEM_MANUAL)
