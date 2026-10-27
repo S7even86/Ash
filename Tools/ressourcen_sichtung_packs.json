@@ -1228,6 +1228,14 @@
    ],
    "muster": "^SM_",
    "max": 30
+  },
+  {
+   "pack": "Eigenbau (Blender aus 730): verbranntes Fleisch",
+   "ordner": [
+    "/Game/Eigenbau/Essen"
+   ],
+   "muster": "^SM_",
+   "max": 10
   }
  ]
 }
