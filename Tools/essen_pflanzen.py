@@ -4,7 +4,7 @@
 # Stufe 3 und „geerntet“ hat S7even gewählt (Lager-Karte L_Sichtung_13_Essen), Stufe 1/2 sind Vorschläge für den Handtest.
 # Kürbis: kein Setzling im Paket -> Stufe 1/2 = Ranke ohne Frucht (SM_Pumpkin_A_Harvested).
 # Aufruf im laufenden Ash-Editor (kein Play): ue_remote.py "G:/Game/Tools/essen_pflanzen.py [--dry] [--kollision]" --project Ash
-#   --kollision: nur die Box-Kollision der Pflanzenmodelle ergänzen (BPs und Tabelle bleiben unberührt)
+#   --kollision: nur die Kollision der Pflanzenmodelle auf „Complex as Simple“ stellen (BPs und Tabelle bleiben unberührt)
 import os
 import sys
 import time
@@ -28,18 +28,21 @@ FELDER = ("Stage1Mesh", "Stage2Mesh", "Stage3Mesh", "CollectedMesh")
 NACHWACHSEN = {"Corn": 150.0, "Pumpkin": 150.0}
 eal = unreal.EditorAssetLibrary
 # 27.10. (S7even: „ich kann die reifen Pflanzen nicht ernten“): die Ultimate-Farming-Modelle haben keine einfache Kollision,
-# ESRPG findet die Pflanze zum Ernten aber über sie (die alten Stufen hatten Box bzw. Hülle) -> Box-Kollision ergänzen.
+# ESRPG findet die Pflanze zum Ernten aber über sie. Die automatische Box war viel größer als die Pflanze („Kollision passt nicht“);
+# S7even hat SM_Corn_B von Hand auf „Use Complex Collision As Simple“ gestellt -> das gilt jetzt für alle Pflanzenmodelle
+# (Kollision = sichtbares Modell; eine vorhandene Box bleibt liegen, wird damit aber nicht benutzt).
 # Liegt im git-ignorierten Vendor-Ordner: nach einem Neu-Import von Ultimate Farming „--kollision“ erneut laufen lassen.
-sme = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+KOMPLEX = unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE
 for m in sorted({m for p in PLAN.values() for m in p if m}):
     mesh = unreal.load_asset(UF + m)
-    g = mesh.get_editor_property("body_setup").get_editor_property("agg_geom")
-    einfach = sum(len(g.get_editor_property(k)) for k in ("box_elems", "sphere_elems", "sphyl_elems", "convex_elems"))
-    if einfach:
+    bs = mesh.get_editor_property("body_setup")
+    if bs.get_editor_property("collision_trace_flag") == KOMPLEX:
         continue
-    print(f"ASH essen_pflanzen Kollision {m}: keine -> Box")
+    print(f"ASH essen_pflanzen Kollision {m}: {str(bs.get_editor_property('collision_trace_flag')).split('.')[-1]} -> Complex as Simple")
     if not dry:
-        sme.add_simple_collisions(mesh, unreal.ScriptCollisionShapeType.BOX)
+        mesh.modify()
+        bs.modify()
+        bs.set_editor_property("collision_trace_flag", KOMPLEX)
         eal.save_asset(mesh.get_path_name(), only_if_is_dirty=False)
 if "--kollision" in sys.argv:
     raise SystemExit(0)
