@@ -2649,3 +2649,17 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
 - **Nebelbank am Boden:** Ultra Dynamic Sky → „Render Ground Fog (Fog Above Distance Fields)“ an, „Ground Fog Extinction (Foggy)“ 3,5 (Dichte der Bank bei vollem Nebel), „Foggy Height Fog Falloff“ 0,03. **„Ground Fog Extinction (Manual)“ muss 0 bleiben:** Weil der Treiber den Nebel von Hand vorgibt, läge die Bank sonst immer da. Werte setzt `Tools/setup_uds_sky.py`.
 - **Abendnebel:** `BP_AshSkyDriver_UDS` → `EveningFogUDS` (Stärke, 4), `EveningFogChance` (0,4 × Jahreszeit-Faktor `MorningSeason`), `EveningFogRise`, `EveningFogEnd`, `EveningFogFade` (Stunden ab Sonnenuntergang).
 - **Ferne Gewitterzellen** (Ultra Dynamic Weather → „Enable Radial Storm Spawning“) bleiben aus. Sie ziehen auf den Spieler zu, und jeder Rechner würfelt eigene (Probe 27.10.).
+
+## 57. Testgelände: Essens-Bereich „Essen und Feld“ (27.10.)
+
+Ort: `L_AshTests`, Raum **Bauen**, Westhälfte (x 2950–4240), gleich hinter der Südtür aus dem Raum Ernte. Im Outliner Ordner
+`Ash/Test/Essen`, alle Namen `Ash_Test_Essen_*`. Blick von der Südtür nach Norden, alles liest sich von links nach rechts:
+- **Drei Tische** mit echten Gegenständen (aufheben möglich, beim nächsten Play-Start wieder da): Fleisch 729/730/748/752, Fisch 556/701/558/754,
+  Ei 749, gekochtes Ei 172, Mais 199. Die Nummern (Lager-Karte Essen) stehen an der Tischkante.
+- **Dahinter am Boden:** Rübe, Paprika, Kohl in Körben, Kürbis auf einer Kiste, Maisschrot-Sack.
+- **Feld:** je Pflanze eine Reihe (vorn Paprika, Rübe, Kohl, Kürbis, hinten Mais), von links Stufe 1, Stufe 2, reif, geerntet – feste Modelle zum
+  Vergleichen, sie wachsen nicht. Rübe und Kohl haben kein Geerntet-Modell („verschwindet“).
+
+Ändern: `Tools/place_essen_bereich.py` (Listen `TISCHE`, `BODEN`, `FELD`, Lage `TISCH_Y`, `BODEN_Y`, `STUFEN_X`), dann
+`Tools/ue_remote.py G:/Game/Tools/place_essen_bereich.py --project Ash` (kein Play). Das Skript ersetzt nur `Ash_Test_Essen_*` und speichert die
+Karte **nicht** – danach selbst speichern. Die rote Linie über jedem Gegenstand ist die Bodensuche von ESRPG `BP_Item` im Editor.

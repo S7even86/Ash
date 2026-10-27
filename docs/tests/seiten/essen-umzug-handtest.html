@@ -86,6 +86,7 @@ code { font: .85em var(--f-mono); background: var(--accent-soft); padding: 1px 5
   </header>
   <div class="prep">
     <p><b>Vorher:</b> In Ash Play im Editor mit 1 Spieler auf <code>L_AshTests</code>. Die Kiste <b>„Zutaten aller Stationen“</b> im Raum Herstellen enthält jetzt auch Ei, die fünf Samensorten und Dünger.</p>
+    <p><b>Zum Ansehen ohne Warten:</b> Bereich <b>„Essen und Feld“</b> im Raum Bauen, gleich hinter der Südtür aus dem Raum Ernte. Dort liegen alle Gegenstände auf Tischen, in Körben und auf einer Kiste, dazu stehen die Feldpflanzen in allen Stufen nebeneinander.</p>
     <p>Feldpflanzen brauchen 5 Minuten bis zur Reife, mit Dünger auf dem Beet geht es schneller. Gelb markiert ist, was schon bekannt ist und nicht als Fehler zählt.</p>
   </div>
   <div id="groups"></div>
@@ -96,7 +97,7 @@ const N = n => `<span class="lnr">${n}</span>`;
 const B = t => `<span class="bek">Bekannt: ${t}</span>`;
 const GRUPPEN = [
   { id: "A", titel: "A · Essen ansehen", hint: "Raum Herstellen, Kiste „Zutaten aller Stationen“", punkte: [
-    { nr: "A1", ort: "Raum Herstellen, Kiste", so: "Rohes Fleisch, gebratenes Fleisch, Fisch 1, Fisch 2, Ei, Mais, Maisschrot und Rübe je einmal auf den Boden fallen lassen.",
+    { nr: "A1", ort: "Raum Bauen, Bereich „Essen und Feld“", so: "Tische, Körbe, Kiste und Sack ansehen, einzelne Sachen aufheben und wieder fallen lassen.",
       erw: `Neue Modelle: Fleisch roh ${N(729)} und gebraten ${N(730)}, Fisch ${N(556)} und ${N(558)}, ein einzelnes Ei ${N(749)}, Maiskolben ${N(199)}, Sack mit gelbem Korn ${N(759)}, Rübe ${N(217)}. Nichts schwebt oder steckt im Boden. ${B("Mais (52 cm) und Maissack (59 cm) sind zu groß.")}` },
     { nr: "A2", ort: "Inventar", so: "Namen der Essenssachen lesen.",
       erw: `Deutsch: „Rohes Fleisch“, „Gebratenes Fleisch“, „Ei“, „Mais“, „Geschroteter Mais“, „Rübe“. ${B("Die Fische heißen noch „Blauer“ und „Orangefarbener Fisch“, verdorbenes Fleisch heißt noch „Spoiled Meat“.")}` },
@@ -120,7 +121,7 @@ const GRUPPEN = [
       erw: "Das Beet lässt sich setzen." },
     { nr: "D2", ort: "Beet", so: "Mais, Rübe, Kürbis, Paprika und Kohl säen.",
       erw: `Die Bau-Vorschau zeigt je die reife Pflanze: Mais ${N(326)}, Rübe ${N(521)}, Kürbis ${N(460)}, Paprika ${N(437)}, Kohl ${N(294)}.` },
-    { nr: "D3", ort: "Beet", so: "Beim Wachsen zusehen (5 Minuten, mit Dünger schneller).",
+    { nr: "D3", ort: "Bereich „Essen und Feld“, Feld (oder eigenes Beet)", so: "Die Stufen nebeneinander ansehen. Am eigenen Beet beim Wachsen zusehen (5 Minuten, mit Dünger schneller).",
       erw: `Mais: Setzling ${N(330)} → kleiner Mais ${N(328)} → reif ${N(326)}. Rübe: ${N(524)} → ${N(523)} → ${N(521)}. Kürbis: Ranke ohne Frucht ${N(461)} → ${N(461)} → mit Kürbis ${N(460)}. Paprika: Setzling ${N(446)} → Blüte ${N(438)} → reif ${N(437)}. Kohl: ${N(297)} → ${N(296)} → ${N(294)}.` },
     { nr: "D4", ort: "Beet", so: "Die reifen Pflanzen ernten (E).",
       erw: `Mais gibt Mais, Kürbis gibt Kürbis, Paprika gibt Paprika, Rübe gibt Rübe, Kohl gibt den Kohlkopf ${N(753)}.` },
