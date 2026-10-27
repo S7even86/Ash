@@ -64,6 +64,7 @@ async function ensureVars(bp, vars) {
 
 const K = "/Game/Ash/Characters/Player/Kleidung/AC_AshKleidung.AC_AshKleidung";
 const SKC = { class: "/Script/Engine.SkeletalMeshComponent" }, SKM = { class: "/Script/Engine.SkeletalMesh" };
+const GRC = { class: "/Script/HairStrandsCore.GroomComponent" };
 const TEX = { class: "/Script/Engine.Texture2D" }, MAT = { class: "/Script/Engine.MaterialInterface" }, MID = { class: "/Script/Engine.MaterialInstanceDynamic" };
 const AR = o => ({ container: "ARRAY", ...o });
 const daten = { category: "Ash|Kleidung" };
@@ -85,7 +86,9 @@ if (step("vars")) {
     ["IdBody", "name"], ["IdLegs", "name"], ["IdFeet", "name"], ["Bereit", "bool"],
     // Koop (27.10.): der ESRPG-Ausrüstungs-Container hängt am Spieler-Controller, den Mitspieler nicht haben -> der Server liest ihn und
     // repliziert die drei Gegenstands-Zeilen über das Bauteil (SetIsReplicated in BeginPlay, Muster AC_AshBogen)
-    ["RepIdBody", "name", { rep: "Replicated" }], ["RepIdLegs", "name", { rep: "Replicated" }], ["RepIdFeet", "name", { rep: "Replicated" }]]);
+    ["RepIdBody", "name", { rep: "Replicated" }], ["RepIdLegs", "name", { rep: "Replicated" }], ["RepIdFeet", "name", { rep: "Replicated" }],
+    // Kopf (27.10., Test-Helm): Bauteil AshCloth_Head, Haar (Groom MH_Hair) aus, solange ein bekanntes Kopfstück an ist
+    ["TeilHead", SKC], ["IdHead", "name"], ["Haar", GRC], ["RepIdHead", "name", { rep: "Replicated" }]]);
   await call("compile_blueprint", { blueprint: { refPath: K }, warnings_as_errors: false });
   console.log(`${TAG} vars`, (await call("list_variables", { blueprint: { refPath: K } })).length);
 }
@@ -106,8 +109,13 @@ if (step("logik")) {
           (Variables|Default|SetTeilLegs sk))
         (if (Utilities|String|EqualExactly(String) n "AshCloth_Feet")
           (Variables|Default|SetTeilFeet sk))
+        (if (Utilities|String|EqualExactly(String) n "AshCloth_Head")
+          (Variables|Default|SetTeilHead sk))
         (if (Utilities|String|EqualExactly(String) n "MH_Outfit")
           (Variables|Default|SetOutfit sk)))
+      (for g (Actor|GetComponentsByClass :self ch :ComponentClass "/Script/HairStrandsCore.GroomComponent")
+        (if (Utilities|String|EqualExactly(String) (Utilities|GetObjectName g) "MH_Hair")
+          (Variables|Default|SetHaar (Utilities|Casting|CastToGroomComponent :Object g))))
       (if (and (and ${OK(V("TeilBody"))} ${OK(V("TeilLegs"))}) ${OK(V("TeilFeet"))})
         (Components|SkinnedMesh|SetLeaderPoseComponent :self ${V("TeilBody")} :NewLeaderBoneComponent mesh :bForceUpdate true :bInFollowerShouldTickPose false)
         (Components|SkinnedMesh|SetLeaderPoseComponent :self ${V("TeilLegs")} :NewLeaderBoneComponent mesh :bForceUpdate true :bInFollowerShouldTickPose false)
@@ -116,6 +124,9 @@ if (step("logik")) {
         (Variables|Default|SetIdBody "AshNochNie")
         (Variables|Default|SetIdLegs "AshNochNie")
         (Variables|Default|SetIdFeet "AshNochNie")
+        (Variables|Default|SetIdHead "AshNochNie")
+        (if ${OK(V("TeilHead"))}
+          (Components|SkinnedMesh|SetLeaderPoseComponent :self ${V("TeilHead")} :NewLeaderBoneComponent mesh :bForceUpdate true :bInFollowerShouldTickPose false))
         (Variables|Default|SetBereit true)))
     (:CastFailed)))`);
 
@@ -145,7 +156,8 @@ if (step("logik")) {
           (bind cont (Class|BPCharacterPlayer|GetEquipmentContainer :self ${OWNER}))
           (Variables|Default|SetRepIdBody ${ITEM("NewEnumerator1")})
           (Variables|Default|SetRepIdLegs ${ITEM("NewEnumerator2")})
-          (Variables|Default|SetRepIdFeet ${ITEM("NewEnumerator4")}))
+          (Variables|Default|SetRepIdFeet ${ITEM("NewEnumerator4")})
+          (Variables|Default|SetRepIdHead ${ITEM("NewEnumerator0")}))
         (bind idb ${V("RepIdBody")})
         (bind idl ${V("RepIdLegs")})
         (bind idf ${V("RepIdFeet")})
@@ -164,7 +176,15 @@ if (step("logik")) {
             (Rendering|Material|SetMaterial :self ${V("Outfit")} :ElementIndex (* k 2) :Material (select hose ${D("Unsichtbar")} ${D("Bruche")}))))
         (if (!= idf ${V("IdFeet")})
           (Variables|Default|SetIdFeet idf)
-          (CallFunction|Anziehen :Teil ${V("TeilFeet")} :Id idf :Maske "AshMask_Feet")))
+          (CallFunction|Anziehen :Teil ${V("TeilFeet")} :Id idf :Maske "AshMask_Feet"))
+        ; Kopf: Haar jede Runde neu schalten (AC_AshFigur setzt beim Laden/Wiederbeleben die Grooms neu), Bart und Brauen bleiben
+        (if ${OK(V("TeilHead"))}
+          (bind idh ${V("RepIdHead")})
+          (if (!= idh ${V("IdHead")})
+            (Variables|Default|SetIdHead idh)
+            (CallFunction|Anziehen :Teil ${V("TeilHead")} :Id idh :Maske "AshMask_Head"))
+          (if ${OK(V("Haar"))}
+            (Rendering|SetVisibility :self ${V("Haar")} :bNewVisibility (< (Utilities|Array|FindItem ${D("Zeilen")} idh) 0)))))
       (:CastFailed))))`);
 
   if (!ONLY) await call("write_graph_dsl", { graph: { refPath: `${K}:EventGraph` }, code: `(event EventBeginPlay

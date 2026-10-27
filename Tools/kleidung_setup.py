@@ -26,7 +26,7 @@ BODY = "/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"
 OUTFIT = "/Game/MetaHumans/MH_Ash_M/Clothing/MH_Ash_M_Outfits"
 PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
 ROBES = "/Game/Vendor/ROG_Modular_Armor/Accessories_Robes/UE5_Mannequins/Manny/Robes/SkeletalMeshes/"
-SLOTS = {"Body": "AshCloth_Body", "Legs": "AshCloth_Legs", "Feet": "AshCloth_Feet"}
+SLOTS = {"Body": "AshCloth_Body", "Legs": "AshCloth_Legs", "Feet": "AshCloth_Feet", "Head": "AshCloth_Head"}   # Head seit 27.10.
 
 
 def rows():
@@ -58,40 +58,44 @@ if PART == "skelett":
     print(TAG, "skelett", "PASSED" if not schlecht else f"FAILED {schlecht}")
 
 elif PART == "bauteile":
-    bp = unreal.load_asset(PLAYER)
+    # 27.10.: beide Spieler-BPs (Mann und Frau), dazu AshCloth_Head (Test-Helm); vorhandene Bauteile werden nur nachgestellt
     sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
     lib = unreal.SubobjectDataBlueprintFunctionLibrary
+    for bp_pfad in (PLAYER, PLAYER + "_F"):
+        if not eal.does_asset_exist(bp_pfad):
+            continue
+        bp = unreal.load_asset(bp_pfad)
 
-    def comps():
-        out = {}
-        for h in sds.k2_gather_subobject_data_for_blueprint(bp):
-            o = lib.get_object(lib.get_data(h))
-            if o and isinstance(o, unreal.ActorComponent):
-                out.setdefault(o.get_name().replace("_GEN_VARIABLE", ""), (h, o))
-        return out
+        def comps():
+            out = {}
+            for h in sds.k2_gather_subobject_data_for_blueprint(bp):
+                o = lib.get_object(lib.get_data(h))
+                if o and isinstance(o, unreal.ActorComponent):
+                    out.setdefault(o.get_name().replace("_GEN_VARIABLE", ""), (h, o))
+            return out
 
-    have = comps()
-    body_handle = have["CharacterMesh0"][0]
-    neu = []
-    for name in SLOTS.values():
-        if name in have:
-            c = have[name][1]
-        else:
+        have = comps()
+        body_handle = have["CharacterMesh0"][0]
+        neu = []
+        for name in SLOTS.values():
+            if name in have:
+                continue   # vorhandene Bauteile nicht anfassen (andere Chats arbeiten in den Spieler-BPs)
             h, fail = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=body_handle, new_class=unreal.SkeletalMeshComponent, blueprint_context=bp))
             if not lib.is_handle_valid(h):
                 raise RuntimeError(f"{TAG}: {name} nicht angelegt: {fail}")
             sds.rename_subobject(h, unreal.Text(name))
             c = lib.get_object(lib.get_data(h))
+            c.set_editor_property("relative_location", unreal.Vector(0, 0, 0))
+            c.set_editor_property("relative_rotation", unreal.Rotator(0, 0, 0))
+            c.set_editor_property("cast_shadow", True)
+            c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+            c.set_editor_property("animation_mode", unreal.AnimationMode.ANIMATION_BLUEPRINT)
+            c.set_editor_property("anim_class", None)
             neu.append(name)
-        c.set_editor_property("relative_location", unreal.Vector(0, 0, 0))
-        c.set_editor_property("relative_rotation", unreal.Rotator(0, 0, 0))
-        c.set_editor_property("cast_shadow", True)
-        c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
-        c.set_editor_property("animation_mode", unreal.AnimationMode.ANIMATION_BLUEPRINT)
-        c.set_editor_property("anim_class", None)
-    unreal.BlueprintEditorLibrary.compile_blueprint(bp)
-    eal.save_loaded_asset(bp, only_if_is_dirty=False)
-    print(TAG, "bauteile", "neu:", neu or "keine", "vorhanden:", sorted(n for n in SLOTS.values() if n in comps()))
+        if neu:
+            unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+            eal.save_loaded_asset(bp, only_if_is_dirty=False)
+        print(TAG, "bauteile", bp_pfad.rsplit("/", 1)[1], "neu:", neu or "keine", "vorhanden:", sorted(n for n in SLOTS.values() if n in comps()))
 
 elif PART == "probe":
     ZIEL = (sys.argv[2] if len(sys.argv) > 2 else "G:/Game/Ash/Saved/KleidungSichtung").rstrip("/") + "/"
@@ -785,6 +789,94 @@ elif PART == "bruche_knie":
     ss = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
     b = mesh.get_imported_bounds()
     print(TAG, "bruche_knie fertig: Verts", ss.get_num_verts(mesh, 0), "z", round(b.origin.z - b.box_extent.z, 1), "bis", round(b.origin.z + b.box_extent.z, 1), "Skelett", mesh.get_editor_property("skeleton").get_name(), "Material", mi.get_name())
+
+elif PART == "stuecke_2710":
+    # S7even 27.10. (Zuordnungsseite): Leinenhemd/-hose/Schuhe = Teil 650 (CGTrader „Medieval Clothes“, Hose in Originalfarbe),
+    # Wollwams = ROG SK_Chest1_Heavy_T1 (052), Wollhose = ROG SK_Pants_Heavy_T1_Dark (081), Test-Helm = ROG SK_Helm0_Medium_T1 (003).
+    # In Blender auf den MetaHuman umgesetzt und gebunden (Tools/blender/kleidung_umbinden.py), Masken aus dem Stück selbst
+    # (Tools/blender/kleidung_maske_aus_stueck.py). Hier: Import mit dem Körper-Skelett, ROG-Texturen + Material-Instanzen (Eltern
+    # M_Armor_ORM aus Vendor/ROG, Werte wie im Lager), 650 behält sein Material aus Vendor/CGTrader, Masken (Graustufen).
+    ORDNER = "/Game/Ash/Characters/Player/Kleidung"
+    TEXORDNER = ORDNER + "/Texturen"
+    OUT = "G:/Game/Tools/blender/out/kleidung/"
+    ROG_ELTERN = "/Game/Vendor/ROG_Modular_Armor/Common/Materials/M_Armor_ORM"
+    M650 = "/Game/Vendor/CGTrader/medieval_clothes/Material"
+    ROG_MI = {   # Name: (Diffuse, ORM, Normal, Skalare) – Werte aus dem Lager (MI_*_ROG_Male)
+        "MI_AshWool_Chest": ("T_Chest_Heavy_T1_m1_D1", "T_Chest_Heavy_T1_m1_ORM1", "T_Chest_Heavy_T1_m1_N1",
+                             {"Detail Normal Tiling": 15.0, "Detail Normal Texture Power": 0.3, "Swap ORM Roughness to 1": 0.1}),
+        "MI_AshWool_Pants": ("T_Pants_Heavy_1_3_4_5_mat1_D", "T_Pants_Heavy_1_3_4_5_mat1_ORM", "T_Pants_Heavy_1_3_4_5_mat1_N",
+                             {"Normal Texture Power": 1.5, "Swap ORM Roughness to 1": 0.25}),
+        "MI_AshLinen_Helm": ("T_GS_Helm_T1_2_m1_D", "T_GS_Helm_T1_2_m1_ORM", "T_GS_Helm_T1_2_m1_N", {"Swap ORM Roughness to 1": 0.5}),
+    }
+    MODELLE = {"SK_AshLinen_Shirt_MH": M650, "SK_AshLinen_Pants_MH": M650, "SK_AshLinen_Shoes_MH": M650,
+               "SK_AshWool_Chest_MH": "MI_AshWool_Chest", "SK_AshWool_Pants_MH": "MI_AshWool_Pants", "SK_AshLinen_Helm_MH": "MI_AshLinen_Helm"}
+    MASKEN = ["LinenShirt", "LinenPants", "LinenShoes", "WoolChest", "WoolPants"]
+    at = unreal.AssetToolsHelpers.get_asset_tools()
+    mel = unreal.MaterialEditingLibrary
+
+    def bild_import(datei, ziel):
+        t = unreal.AssetImportTask()
+        for k, v in (("filename", datei), ("destination_path", ziel), ("automated", True), ("save", True), ("replace_existing", True)):
+            t.set_editor_property(k, v)
+        at.import_asset_tasks([t])
+        return unreal.load_asset(str(t.get_editor_property("imported_object_paths")[0]))
+
+    # 1. Texturen (Farbe sRGB, ORM als Masken, Normal als Normal-Map)
+    for name, (d, orm, n, _) in ROG_MI.items():
+        for tex_name, art in ((d, "D"), (orm, "ORM"), (n, "N")):
+            datei = OUT + "tex/" + tex_name + (".png" if art == "N" else ".tga")
+            tex = bild_import(datei, TEXORDNER)
+            if art == "ORM":
+                tex.set_editor_property("srgb", False); tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
+            elif art == "N":
+                tex.set_editor_property("srgb", False); tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
+            eal.save_loaded_asset(tex, only_if_is_dirty=False)
+    # 2. Material-Instanzen
+    for name, (d, orm, n, skalare) in ROG_MI.items():
+        pfad = f"{ORDNER}/{name}"
+        mi = eal.load_asset(pfad) if eal.does_asset_exist(pfad) else at.create_asset(name, ORDNER, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        mel.set_material_instance_parent(mi, eal.load_asset(ROG_ELTERN))
+        for param, tex_name in (("Diffuse", d), ("ORM", orm), ("Normal", n)):
+            mel.set_material_instance_texture_parameter_value(mi, param, eal.load_asset(f"{TEXORDNER}/{tex_name}"))
+        for param, wert in skalare.items():
+            mel.set_material_instance_scalar_parameter_value(mi, param, wert)
+        mel.update_material_instance(mi)
+        eal.save_loaded_asset(mi, only_if_is_dirty=False)
+    # 3. Modelle mit dem Körper-Skelett (Interchange, Muster bruche_knie)
+    skel = unreal.load_asset(BODY).get_editor_property("skeleton")
+    mgr = unreal.InterchangeManager.get_interchange_manager_scripted()
+    ss = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
+    for modell, mat in MODELLE.items():
+        pipe = unreal.InterchangeGenericAssetsPipeline()
+        pipe.get_editor_property("common_skeletal_meshes_and_animations_properties").set_editor_property("skeleton", skel)
+        pipe.get_editor_property("common_meshes_properties").set_editor_property("recompute_tangents", True)
+        pipe.get_editor_property("mesh_pipeline").set_editor_property("build_nanite", False)
+        pipe.get_editor_property("mesh_pipeline").set_editor_property("create_physics_asset", False)
+        pipe.get_editor_property("material_pipeline").set_editor_property("import_materials", False)
+        pipe.get_editor_property("animation_pipeline").set_editor_property("import_animations", False)
+        params = unreal.ImportAssetParameters()
+        params.is_automated = True
+        params.replace_existing = True
+        params.override_pipelines = [unreal.SoftObjectPath(pipe.get_path_name())]
+        mgr.import_asset(ORDNER, unreal.InterchangeManager.create_source_data(f"{OUT}{modell}.fbx"), params)
+        mesh = unreal.load_asset(f"{ORDNER}/{modell}")
+        if not mesh:
+            raise RuntimeError(f"{TAG}: {modell} nicht importiert")
+        mi = eal.load_asset(mat if mat.startswith("/Game/") else f"{ORDNER}/{mat}")
+        mesh.modify()
+        mesh.set_editor_property("materials", [unreal.SkeletalMaterial(material_interface=mi, material_slot_name=m.get_editor_property("material_slot_name")) for m in mesh.get_editor_property("materials")])
+        eal.save_loaded_asset(mesh, only_if_is_dirty=False)
+        b = mesh.get_imported_bounds()
+        print(TAG, "stuecke_2710", modell, "Verts", ss.get_num_verts(mesh, 0), "z", round(b.origin.z - b.box_extent.z, 1), "bis", round(b.origin.z + b.box_extent.z, 1),
+              "Skelett", mesh.get_editor_property("skeleton").get_name(), "Plätze", len(mesh.get_editor_property("materials")), "Material", mi.get_name())
+    # 4. Masken aus den Stücken (wie masken_import)
+    for name in MASKEN:
+        tex = bild_import(f"{OUT}masken/T_AshClothMask_{name}.png", ORDNER)
+        tex.set_editor_property("srgb", False)
+        tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
+        tex.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+        eal.save_loaded_asset(tex, only_if_is_dirty=False)
+    print(TAG, "stuecke_2710 fertig: Masken", MASKEN)
 
 elif PART == "leeren":
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)

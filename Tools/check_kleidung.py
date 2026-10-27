@@ -2,7 +2,7 @@
 Teile:
   anlegen  – Lederwams geben und anlegen -> AshCloth_Body trägt SK_Leather_Chest, Körper-Maske AshMask_Body gesetzt; ablegen -> leer, Maske weiß.
              Prüft damit auch die Enum-Zuordnung der ESRPG-Plätze (Body = NewEnumerator1).
-  alle     – alle acht Zeilen aus ash_kleidung.csv nacheinander anlegen (Körper/Beine/Füße), je Zeile Modell und Maske prüfen; Hose -> Bruche unsichtbar,
+  alle     – alle Zeilen aus ash_kleidung.csv nacheinander anlegen (Körper/Beine/Füße/Kopf; Kopf: Haar aus und wieder an), je Zeile Modell und Maske prüfen; Hose -> Bruche unsichtbar,
              Hose ab -> Bruche-Maske (Knee) statt Weiß auf AshMask_Legs.
   fremd    – ESRPG Equipment_TShirt anlegen -> AshCloth_Body bleibt leer, Maske weiß, keine Ausnahme.
   ich_sicht – Ich-Sicht an, Kleidung sichtbar (kein AshHideInFirstPerson, is_visible).
@@ -160,13 +160,27 @@ if PART == "anlegen":
 elif PART == "alle":
     STEPS = [(6.0, bruche_unsichtbar(False))]
     t = 6.5
-    teile = {"Body": "AshCloth_Body", "Legs": "AshCloth_Legs", "Feet": "AshCloth_Feet"}
+    teile = {"Body": "AshCloth_Body", "Legs": "AshCloth_Legs", "Feet": "AshCloth_Feet", "Head": "AshCloth_Head"}
+
+    def haar(soll):   # Kopf (27.10.): Haar (Groom MH_Hair) aus, solange das Kopfstück an ist; ohne Körper-Maske
+        def fn():
+            g = next((c for c in pawn().get_components_by_class(unreal.GroomComponent) if c.get_name() == "MH_Hair"), None)
+            ist = g.is_visible() if g else None
+            print(f"{TAG} Haar sichtbar: {ist}")
+            if ist != soll:
+                err(f"Haar sichtbar = {ist}, erwartet {soll}")
+        return fn
     for z in ZEILEN:
         b, p = teile[z["slot"]], f"AshMask_{z['slot']}"
-        STEPS += [(t, anlegen(z["row"])), (t + 1.5, erwartet(b, name_of(z["mesh"]), p, name_of(z["mask"]) or WEISS, z["row"]))]
+        kopf = z["slot"] == "Head"
+        STEPS += [(t, anlegen(z["row"])), (t + 1.5, erwartet(b, name_of(z["mesh"]), p, None if kopf else (name_of(z["mask"]) or WEISS), z["row"]))]
         if z["slot"] == "Legs":
             STEPS.append((t + 1.6, bruche_unsichtbar(True)))
-        STEPS += [(t + 1.8, ablegen(z["row"])), (t + 3.3, erwartet(b, None, p, BRUCHE_MASKE if z["slot"] == "Legs" else WEISS, z["row"] + " ab"))]
+        if kopf:
+            STEPS.append((t + 1.6, haar(False)))
+        STEPS += [(t + 1.8, ablegen(z["row"])), (t + 3.3, erwartet(b, None, p, None if kopf else (BRUCHE_MASKE if z["slot"] == "Legs" else WEISS), z["row"] + " ab"))]
+        if kopf:
+            STEPS.append((t + 3.4, haar(True)))
         t += 3.6
     STEPS += [(t, bruche_unsichtbar(False)), (t + 0.3, None)]
 

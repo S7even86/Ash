@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDER = "/Game/Ash/Characters/Player/Kleidung"
 AC = f"{FOLDER}/AC_AshKleidung"
 FEST = {"Weiss": f"{FOLDER}/T_AshClothMask_White", "Unsichtbar": f"{FOLDER}/M_AshUnsichtbar", "Bruche": f"{FOLDER}/MI_AshBruche_Leinen", "BrucheMaske": f"{FOLDER}/T_AshClothMask_Knee"}
-SLOTS = ("Body", "Legs", "Feet")
+SLOTS = ("Body", "Legs", "Feet", "Head")   # Head seit 27.10. (Test-Helm)
 eal = unreal.EditorAssetLibrary
 dry, check = "--dry" in sys.argv, "--check" in sys.argv
 

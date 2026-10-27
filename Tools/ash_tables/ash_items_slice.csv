@@ -22,6 +22,7 @@ Ash_Cloth_Leather_Body,Equipment_Body,Lederwams,"Wams aus gegerbtem Leder. Wärm
 Ash_Cloth_Leather_Legs,Equipment_LightLeatherPants,Lederhose,Hose aus gegerbtem Leder. Robust und wetterfest.,T_Icon_Equip_LightLeatherPants,1,1.6,200,,,,,Ash.Attributes.Insulation:10,
 Ash_Cloth_Linen_Feet,Equipment_LeatherShoes,Schuhe,Einfache Schuhe aus Leinen und Leder.,T_Icon_Equip_LeatherShoes,1,0.8,100,,,,,Ash.Attributes.Insulation:5,
 Ash_Cloth_Leather_Feet,Equipment_LightLeatherBoots,Lederstiefel,Feste Stiefel aus gegerbtem Leder. Trocken und warm.,T_Icon_Equip_LightLeatherBoots,1,1.4,200,,,,,Ash.Attributes.Insulation:10,
+Ash_Cloth_Linen_Head,Equipment_Head,Leinenhaube,Haube aus grobem Leinen. Hält Kopf und Ohren warm.,T_Icon_Equip_Hat,1,0.3,80,,,,,Ash.Attributes.Insulation:3,
 Ash_Stick,Component_Wood,Stock,"Gerader, trockener Ast aus dem Gebüsch. Für Werkzeugstiele, Fackeln und zum Feuermachen.",T_Icon_Wood,100,0.2,,,,,,,
 Ash_Straw,Component_PalmLeaf,Stroh,Gebündelte trockene Halme. Deckt Dächer und brennt gut.,T_Icon_PalmLeaf,100,0.05,,,,,,,,,
 Ash_Waterskin,Usable_WaterJar,Trinkschlauch,Lederschlauch für Wasser. Fasst 3 Schlucke und verliert langsam Wasser.,T_Icon_Hotbar_Water,1,0.3,,,,,EasyRPG.Items.Consumable.Rechargeable,,,3,/Game/Vendor/Sketchfab/medieval_water_bag/medieval_water_bag/StaticMeshes/medieval_water_bag

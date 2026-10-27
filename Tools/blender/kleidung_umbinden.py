@@ -1,0 +1,359 @@
+# Kleidung 27.10.: Lager-Kleidung auf den MetaHuman-Körper umsetzen und an das MetaHuman-Skelett binden (S7even: Wams 052, Hose 081,
+# Helm 003 aus ROG; Hemd/Hose/Schuhe aus Teil 650, CGTrader „Medieval Clothes“, starr).
+# 1. Mit Skelett (ROG): jeder Knochen des Pakets bekommt eine Abbildung seines Knochenstücks auf das gleiche Stück am MetaHuman (Drehung +
+#    Streckung längs des Knochens, Ketten Wirbelsäule/Hals/Arme/Beine nach Bogenlänge), die Punkte folgen über die Paket-Gewichte.
+# 2. Starr (650): Punkte bleiben, wo sie sind (Modell steht schon in MetaHuman-Größe).
+# 3. Gewichte von der Haut übernehmen (6 nächste Hautpunkte, nach Abstand gewichtet); Kopfteile ganz an „head“.
+# 4. Aus der Haut drücken: Punkte unter der Haut bzw. näher als ABSTAND auf Abstand schieben (Kopfteile gegen das Gesicht).
+# Aufruf: blender -b -P Tools/blender/kleidung_umbinden.py -- <quelle.fbx> <aus.fbx> <SK_Name> [teile=a,b] [kopf] [abstand=0.004] [weite=1.0]
+import math
+import sys
+
+import bpy
+from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
+
+args = sys.argv[sys.argv.index("--") + 1:]
+QUELLE, AUS, NAME = args[:3]
+opt = dict(a.split("=", 1) if "=" in a else (a, "1") for a in args[3:])
+TEILE = [t.lower() for t in opt["teile"].split(",")] if "teile" in opt else None
+KOPF = "kopf" in opt
+ABSTAND = float(opt.get("abstand", 0.004))   # m
+WEITE = float(opt.get("weite", 1.0))          # Weite quer zum Knochen (1 = wie im Paket)
+OUT = "G:/Game/Tools/blender/out/kleidung/"
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+
+
+def lade(pfad):
+    vor = set(bpy.data.objects)
+    bpy.ops.import_scene.fbx(filepath=pfad)
+    return [o for o in bpy.data.objects if o not in vor]
+
+
+def welt(o):
+    m = o.matrix_world
+    return [m @ v.co for v in o.data.vertices]
+
+
+neu_mh = lade(OUT + "MH_Ash_M_Body_voll.fbx")
+mh_arm = next(o for o in neu_mh if o.type == "ARMATURE")
+koerper = next(o for o in neu_mh if o.type == "MESH")
+gesicht_neu = lade(OUT + "MH_Ash_M_K1_Face.fbx") if KOPF else []
+gesicht = max((o for o in gesicht_neu if o.type == "MESH"), key=lambda o: len(o.data.vertices), default=None)
+
+neu = lade(QUELLE)
+q_arm = next((o for o in neu if o.type == "ARMATURE"), None)
+# Kleidungs-FBX enthalten nur die benutzten Knochen -> Ruhelage der Ketten aus dem vollen Paket-Skelett (skelett=<fbx>, gleiche Ruhelage)
+neu_sk = lade(opt["skelett"]) if "skelett" in opt and q_arm else []
+k_arm = next((o for o in neu_sk if o.type == "ARMATURE"), q_arm)
+meshes = [o for o in neu if o.type == "MESH"]
+lod0 = [o for o in meshes if "_lod" not in o.name.lower() or o.name.lower().endswith("_lod0")]
+stuecke = [o for o in lod0 if not TEILE or o.name.lower().split(".")[0] in TEILE]
+print("UMB Stücke", [o.name for o in stuecke], "Skelett", q_arm.name if q_arm else "keins")
+
+
+def kopf_pos(arm, name):
+    b = arm.data.bones.get(name)
+    return arm.matrix_world @ b.head_local if b else None
+
+
+def kette_pfad(arm, anfang, ende):
+    # Knochennamen von anfang bis ende entlang der Elternkette (ende ist Nachfahre von anfang)
+    b = arm.data.bones.get(ende); pfad = []
+    while b:
+        pfad.append(b.name)
+        if b.name == anfang:
+            return list(reversed(pfad))
+        b = b.parent
+    return None
+
+
+def bogen(punkte):
+    s = [0.0]
+    for a, b in zip(punkte, punkte[1:]):
+        s.append(s[-1] + (b - a).length)
+    return [x / s[-1] for x in s] if s[-1] > 0 else s
+
+
+def an_stelle(punkte, t):
+    s = bogen(punkte)
+    for i in range(len(punkte) - 1):
+        if t <= s[i + 1] or i == len(punkte) - 2:
+            u = (t - s[i]) / max(s[i + 1] - s[i], 1e-9)
+            return punkte[i].lerp(punkte[i + 1], u)
+
+
+def abbildung(s0, s1, t0, t1):
+    ds, dt = s1 - s0, t1 - t0
+    r = ds.normalized().rotation_difference(dt.normalized()).to_matrix().to_4x4()
+    k = dt.length / max(ds.length, 1e-9)
+    a = ds.normalized()
+    st = Matrix.Identity(3) * WEITE
+    for i in range(3):
+        for j in range(3):
+            st[i][j] += (k - WEITE) * a[i] * a[j]
+    return Matrix.Translation(t0) @ r @ st.to_4x4() @ Matrix.Translation(-s0)
+
+
+A = {}
+if q_arm:
+    KETTEN = [("pelvis", "neck_01"), ("neck_01", "head"), ("clavicle_l", "middle_01_l"), ("clavicle_r", "middle_01_r"),
+              ("thigh_l", "ball_l"), ("thigh_r", "ball_r")]
+    for anfang, ende in KETTEN:
+        qp, mp = kette_pfad(k_arm, anfang, ende), kette_pfad(mh_arm, anfang, ende)
+        if not qp or not mp:
+            print("UMB Kette fehlt", anfang, ende, bool(qp), bool(mp)); continue
+        qs = [kopf_pos(k_arm, n) for n in qp]; ms = [kopf_pos(mh_arm, n) for n in mp]
+        ts = [an_stelle(ms, t) for t in bogen(qs)]
+        for i in range(len(qp) - 1):
+            A[qp[i]] = abbildung(qs[i], qs[i + 1], ts[i], ts[i + 1])
+    # Kopf: wie das Halsstück gedreht, ohne Streckung, Gelenk auf Gelenk
+    if "neck_01" in A and k_arm.data.bones.get("head"):
+        h_q, h_m = kopf_pos(k_arm, "head"), kopf_pos(mh_arm, "head")
+        r = A["neck_01"].to_3x3().normalized().to_4x4()
+        A["head"] = Matrix.Translation(h_m) @ r @ Matrix.Translation(-h_q)
+    for b in q_arm.data.bones:   # übrige Knochen: Abbildung des nächsten Vorfahren
+        if b.name not in A:
+            p = b.parent
+            while p and p.name not in A:
+                p = p.parent
+            A[b.name] = A[p.name] if p else Matrix.Identity(4)
+    print("UMB Abbildungen", len(A), "Knochen")
+
+# Kopfteile mit quellkopf=<fbx>: Schädel des Pakets (über dem head-Gelenk) achsweise auf den MetaHuman-Schädel abbilden – das Hals-Stück
+# allein ließ den ROG-Helm zu hoch und zu weit hinten sitzen (Kopfform und Gelenklage verschieden).
+KOPF_ABB = None
+if KOPF and "quellkopf" in opt and gesicht:
+    rk = max((o for o in lade(opt["quellkopf"]) if o.type == "MESH" and ("_lod" not in o.name.lower() or o.name.lower().endswith("_lod0"))),
+             key=lambda o: len(o.data.vertices))
+    def schaedel(punkte, hz):
+        p = [w for w in punkte if w.z >= hz]
+        lo = Vector([min(w[i] for w in p) for i in range(3)]); hi = Vector([max(w[i] for w in p) for i in range(3)])
+        return lo, hi
+    hq, hm = kopf_pos(k_arm, "head").z, kopf_pos(mh_arm, "head").z
+    qlo, qhi = schaedel(welt(rk), hq); mlo, mhi = schaedel(welt(gesicht), hm)
+    qlo.z, mlo.z = hq, hm
+    KOPF_ABB = (qlo, qhi, mlo, mhi)
+    print("UMB Schädel Paket", [round(x, 3) for x in qlo], [round(x, 3) for x in qhi], "MetaHuman", [round(x, 3) for x in mlo], [round(x, 3) for x in mhi])
+
+
+def kopf_abb(p):
+    qlo, qhi, mlo, mhi = KOPF_ABB
+    return Vector([mlo[i] + (p[i] - qlo[i]) * (mhi[i] - mlo[i]) / max(qhi[i] - qlo[i], 1e-6) for i in range(3)])
+
+
+# Starre Modelle ohne Skelett (650): gedachtes Skelett aus der Form schätzen (Beine aus Schuhen, Arme aus den Ärmelenden, Rumpf = MetaHuman),
+# Punkte nach Nähe zu den Knochenstücken gewichten und wie oben auf den MetaHuman abbilden. drehen=180: Modell schaut nach +Y.
+STARR = []   # (Quell-Anfang, Quell-Ende, Abbildung)
+if not q_arm and not KOPF:
+    if "drehen" in opt:
+        dreh = Matrix.Rotation(math.radians(float(opt["drehen"])), 4, "Z")
+        for o in meshes:
+            o.matrix_world = dreh @ o.matrix_world
+    alle = [p for o in lod0 for p in welt(o)]
+    xmax = max(abs(q.x) for q in alle)
+    mp = {n: kopf_pos(mh_arm, n) for n in ("pelvis", "neck_01", "upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r", "hand_l", "hand_r",
+                                         "middle_01_l", "middle_01_r", "thigh_l", "thigh_r", "calf_l", "calf_r", "foot_l", "foot_r", "ball_l", "ball_r")}
+    STARR.append((mp["pelvis"], mp["neck_01"], abbildung(mp["pelvis"], mp["neck_01"], mp["pelvis"], mp["neck_01"])))   # Rumpf: nur Weite
+    for s in ("l", "r"):
+        vz = 1 if mp["foot_" + s].x > 0 else -1
+        schuh = [p for p in alle if p.z < 0.16 and p.x * vz > 0.05]
+        sz = max((q.z for q in schuh), default=0)
+        hand = [p for p in alle if p.x * vz > 0.0 and abs(p.x) > xmax - 0.05]
+        if schuh:
+            oben = [p for p in schuh if p.z > sz - 0.03]
+            f = sum(oben, Vector()) / len(oben); f.z = mp["foot_" + s].z
+            h = mp["thigh_" + s]
+            k = h.lerp(f, (mp["calf_" + s] - h).length / ((mp["calf_" + s] - h).length + (mp["foot_" + s] - mp["calf_" + s]).length))
+            ball = f + (mp["ball_" + s] - mp["foot_" + s])
+            for a, b, ta, tb in ((h, k, mp["thigh_" + s], mp["calf_" + s]), (k, f, mp["calf_" + s], mp["foot_" + s]),
+                                 (f, ball, mp["foot_" + s], mp["ball_" + s])):
+                STARR.append((a, b, abbildung(a, b, ta, tb)))
+            print("UMB Bein", s, "Knöchel Modell", [round(x, 3) for x in f], "MetaHuman", [round(x, 3) for x in mp["foot_" + s]])
+        if hand:
+            w = sum(hand, Vector()) / len(hand)
+            sh = mp["upperarm_" + s]
+            lo, la = (mp["lowerarm_" + s] - sh).length, (mp["hand_" + s] - mp["lowerarm_" + s]).length
+            e = sh.lerp(w, lo / (lo + la))
+            fi = w + (mp["middle_01_" + s] - mp["hand_" + s])
+            for a, b, ta, tb in ((sh, e, sh, mp["lowerarm_" + s]), (e, w, mp["lowerarm_" + s], mp["hand_" + s]),
+                                 (w, fi, mp["hand_" + s], mp["middle_01_" + s])):
+                STARR.append((a, b, abbildung(a, b, ta, tb)))
+            print("UMB Arm", s, "Handgelenk Modell", [round(x, 3) for x in w], "MetaHuman", [round(x, 3) for x in mp["hand_" + s]])
+
+
+def stueck_abstand(p, a, b):
+    ab = b - a
+    t = max(0.0, min(1.0, (p - a).dot(ab) / max(ab.length_squared, 1e-9)))
+    return (p - (a + ab * t)).length
+
+
+# 1. umsetzen
+for o in stuecke:
+    ws = welt(o)
+    if STARR:
+        neu_ws = []
+        for p in ws:
+            d = [stueck_abstand(p, a, b) for a, b, m in STARR]
+            dmin = min(d)
+            gew = [math.exp(-((x - dmin) / 0.04) ** 2) for x in d]
+            s = sum(gew)
+            neu_ws.append(sum(((m @ p) * (g / s) for (a, b, m), g in zip(STARR, gew)), Vector()))
+        ws = neu_ws
+    elif KOPF_ABB:
+        ws = [kopf_abb(p) for p in ws]
+    elif q_arm:
+        gi = {g.index: g.name for g in o.vertex_groups}
+        for i, v in enumerate(o.data.vertices):
+            summe, neu_p = 0.0, Vector()
+            for g in v.groups:
+                m = A.get(gi[g.group])
+                if m is not None and g.weight > 0:
+                    neu_p += (m @ ws[i]) * g.weight; summe += g.weight
+            if summe > 0:
+                ws[i] = neu_p / summe
+    for m in list(o.modifiers):
+        o.modifiers.remove(m)
+    o.parent = None
+    o.matrix_world = Matrix.Identity(4)
+    for i, v in enumerate(o.data.vertices):
+        v.co = ws[i]
+    o.data.update()
+
+# 2. aus der Haut drücken (ueber=<fbx,...>: zusätzlich über diese schon umgebundenen Stücke legen, z. B. Hemd über Hose)
+ziele = [gesicht if KOPF else koerper]
+for d in (opt["ueber"].split(",") if "ueber" in opt else []):
+    ziele += [o for o in lade(d) if o.type == "MESH"]
+geschoben = 0
+import numpy as np
+
+
+def nachbarn(o):
+    e = np.zeros(len(o.data.edges) * 2, dtype=np.int64); o.data.edges.foreach_get("vertices", e)
+    return e.reshape(-1, 2)
+
+
+def glaetten(d, kanten, n, runden):
+    # Verschiebungen über die Nachbarn mitteln (weiches Aufweiten statt Einzelpunkte, die den Stoff aufreißen)
+    for _ in range(runden):
+        summe = np.zeros_like(d); anz = np.zeros(n)
+        np.add.at(summe, kanten[:, 0], d[kanten[:, 1]]); np.add.at(summe, kanten[:, 1], d[kanten[:, 0]])
+        np.add.at(anz, kanten[:, 0], 1); np.add.at(anz, kanten[:, 1], 1)
+        d = 0.5 * d + 0.5 * summe / np.maximum(anz, 1)[:, None]
+    return d
+
+
+for ziel in ziele:
+    zw = welt(ziel)
+    bvh = BVHTree.FromPolygons(zw, [list(p.vertices) for p in ziel.data.polygons])
+    luft = ABSTAND if ziel in (gesicht, koerper) else ABSTAND * 1.5
+    for o in stuecke:
+        kanten, n = nachbarn(o), len(o.data.vertices)
+        for runde in range(6):   # weich: Bedarf je Punkt, geglättet, mit Verstärkung, damit auch die Spitzen herauskommen
+            d = np.zeros((n, 3)); bedarf = 0
+            for v in o.data.vertices:
+                ort, nrm, idx, dist = bvh.find_nearest(v.co)
+                if ort is None or dist > 0.06:
+                    continue
+                sd = (v.co - ort).dot(nrm)
+                if -0.05 < sd < luft:
+                    d[v.index] = tuple(nrm * (luft - sd)); bedarf += 1
+            if not bedarf:
+                break
+            g = glaetten(d, kanten, n, 8)
+            laenge = np.linalg.norm(d, axis=1); gl = np.linalg.norm(g, axis=1)
+            g *= (np.maximum(laenge, gl) / np.maximum(gl, 1e-9))[:, None]   # nie weniger schieben als nötig
+            co = np.zeros(n * 3); o.data.vertices.foreach_get("co", co)
+            o.data.vertices.foreach_set("co", (co.reshape(-1, 3) + g).ravel())
+            o.data.update()
+            print("UMB Runde", runde, ziel.name, "unter der Fläche:", bedarf)
+            geschoben += bedarf
+        for v in o.data.vertices:   # Rest hart
+            ort, nrm, idx, dist = bvh.find_nearest(v.co)
+            if ort is not None and dist < 0.06 and (v.co - ort).dot(nrm) < luft:
+                v.co = ort + nrm * luft
+        o.data.update()
+# unter=<fbx,...>: dieses Stück unter jene legen (Hose unter das Hemd): wo das obere Stück nah ist, Punkt höchstens bis 6 mm unter
+# dessen Höhe über der Haut, notfalls bis 1 cm in die Haut (dort blendet die Körpermaske die Haut aus)
+if "unter" in opt:
+    kb = BVHTree.FromPolygons(welt(koerper), [list(p.vertices) for p in koerper.data.polygons])
+    for d in opt["unter"].split(","):
+        for oben in [o for o in lade(d) if o.type == "MESH"]:
+            ob = BVHTree.FromPolygons(welt(oben), [list(p.vertices) for p in oben.data.polygons])
+            for o in stuecke:
+                kanten, n = nachbarn(o), len(o.data.vertices)
+                d3 = np.zeros((n, 3)); zahl = 0
+                for v in o.data.vertices:
+                    q, qn, qi, qd = ob.find_nearest(v.co)
+                    if q is None or qd > 0.04:
+                        continue
+                    ort, nrm, idx, dist = kb.find_nearest(v.co)
+                    if ort is None or dist > 0.08:
+                        continue
+                    sd_v, sd_q = (v.co - ort).dot(nrm), (q - ort).dot(nrm)
+                    if ((q - ort) - nrm * sd_q).length > 0.012:   # Hemd liegt nicht über diesem Punkt (z. B. am Saum) -> lassen
+                        continue
+                    soll = max(0.002, sd_q - 0.005)
+                    if sd_v > soll:
+                        d3[v.index] = tuple(nrm * (soll - sd_v)); zahl += 1
+                g = glaetten(d3, kanten, n, 3)
+                laenge = np.linalg.norm(d3, axis=1); gl = np.linalg.norm(g, axis=1)
+                g *= (np.maximum(laenge, gl) / np.maximum(gl, 1e-9))[:, None]
+                co = np.zeros(n * 3); o.data.vertices.foreach_get("co", co)
+                o.data.vertices.foreach_set("co", (co.reshape(-1, 3) + g).ravel()); o.data.update()
+                print("UMB unter", oben.name, "gezogen:", zahl)
+print("UMB aus der Haut geschoben:", geschoben, "Punkte, Abstand", ABSTAND)
+
+# 3. Gewichte von der Haut (Kopfteile: alles an head)
+kw = welt(koerper)
+kd = KDTree(len(kw))
+for i, p in enumerate(kw):
+    kd.insert(p, i)
+kd.balance()
+vg = {g.index: g.name for g in koerper.vertex_groups}
+for o in stuecke:
+    for g in list(o.vertex_groups):
+        o.vertex_groups.remove(g)
+    gruppen = {}
+    def gruppe(n):
+        if n not in gruppen:
+            gruppen[n] = o.vertex_groups.new(name=n)
+        return gruppen[n]
+    for v in o.data.vertices:
+        if KOPF:
+            gruppe("head").add([v.index], 1.0, "REPLACE"); continue
+        nahe = kd.find_n(v.co, 6)
+        gw = {}
+        for co, idx, dist in nahe:
+            f = 1.0 / max(dist, 0.002)
+            for ge in koerper.data.vertices[idx].groups:
+                gw[vg[ge.group]] = gw.get(vg[ge.group], 0.0) + ge.weight * f
+        s = sum(gw.values()) or 1.0
+        for n, w in sorted(gw.items(), key=lambda x: -x[1])[:8]:
+            gruppe(n).add([v.index], w / s, "REPLACE")
+    mod = o.modifiers.new("Armature", "ARMATURE"); mod.object = mh_arm
+    o.parent = mh_arm; o.matrix_parent_inverse = mh_arm.matrix_world.inverted()
+
+# 4. aufräumen und schreiben
+# Das MetaHuman-Skelett hängt unter einem Leer-Objekt (Skalierung): Vorfahren behalten, sonst springt es um Faktor 100
+behalten = set(stuecke) | {mh_arm}
+p = mh_arm.parent
+while p:
+    behalten.add(p); p = p.parent
+for o in list(bpy.data.objects):
+    if o not in behalten:
+        bpy.data.objects.remove(o, do_unlink=True)
+mh_arm.name = mh_arm.data.name = "root"
+for i, o in enumerate(stuecke):
+    o.name = o.data.name = NAME if i == 0 else f"{NAME}_{i}"
+for o in bpy.data.objects:
+    o.select_set(True)
+bpy.context.view_layer.objects.active = mh_arm
+bpy.ops.export_scene.fbx(filepath=AUS, use_selection=True, object_types={"ARMATURE", "MESH"}, add_leaf_bones=False, bake_anim=False,
+                         apply_unit_scale=True, mesh_smooth_type="FACE", use_armature_deform_only=False)
+for o in stuecke:
+    ws = welt(o)
+    print("UMB", o.name, len(ws), "lo", [round(min(w[i] for w in ws), 3) for i in range(3)], "hi", [round(max(w[i] for w in ws), 3) for i in range(3)])
+print("UMB geschrieben", AUS)
