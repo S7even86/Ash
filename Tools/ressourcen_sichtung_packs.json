@@ -1118,6 +1118,100 @@
    "muster": "^SM_[S-Z].*_([A-F]|[A-F]_Flower|[A-F]_Harvested|Starter)$|^SM_Sprout_",
    "ohne": "^$",
    "max": 100
+  },
+  {
+   "pack": "Koch-Vorbilder: Viking Village Props (Essen, Fisch, Fleisch, Töpfe, Vorrat)",
+   "ordner": [
+    "/Game/HouseForge_01/Viking_Village_Props/Meshes/Props/FishnMeat",
+    "/Game/HouseForge_01/Viking_Village_Props/Meshes/Props/FoodKit_01a",
+    "/Game/HouseForge_01/Viking_Village_Props/Meshes/Props/FoodStorage",
+    "/Game/HouseForge_01/Viking_Village_Props/Meshes/Props/MetalKitPot",
+    "/Game/HouseForge_01/Viking_Village_Props/Meshes/Props/FoodBag_01a"
+   ],
+   "muster": ".",
+   "max": 100
+  },
+{
+   "pack": "Koch-Vorbilder: Medieval Village (Kessel) und Village Props (Tontöpfe, Becher, Teller)",
+   "ordner": [
+    "/Game/MedievalVillage/Meshes",
+    "/Game/MedievalVillageProps/Clutter/ClayPot/Meshes",
+    "/Game/MedievalVillageProps/Clutter/Cups/Meshes",
+    "/Game/MedievalVillageProps/Clutter/Plates/Meshes"
+   ],
+   "muster": "(?i)(Cauldron|ClayPot|Cup_|Plate_[AB])",
+   "max": 40
+  },
+{
+   "pack": "Koch-Vorbilder: Modular Medieval Town (Apfel, Kornsack, Braten, Kartoffel, Töpfe)",
+   "ordner": [
+    "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props"
+   ],
+   "muster": "(?i)(Apple|GrainBag|Meat|Potato|Pot_)",
+   "max": 20
+  },
+{
+   "pack": "Koch-Vorbilder: Windmills und MGE (Brot, Apfel, Kartoffel, Möhre, Krug, Holzschalen)",
+   "ordner": [
+    "/Game/Vendor/Windmills/Meshes",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/JuteJug",
+    "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBowls",
+    "/Game/Vendor/MedievalGameEnvironment/Meshes/Carrot",
+    "/Game/Vendor/MedievalGameEnvironment/Meshes/PotatoA",
+    "/Game/Vendor/MedievalGameEnvironment/Meshes/PotatoB"
+   ],
+   "muster": "(?i)^SM_(Apple|Bread|Potato|Carrot|JuteJug|WoodenBowls)",
+   "max": 20
+  },
+{
+   "pack": "Koch-Vorbilder: Kochstellen (Bitpart, PostDistrict, Survival Island)",
+   "assets": [
+    {
+     "pfad": "/Game/Bitpart-Medieval/Props/Meshes/SM_CookingPot",
+     "paket": "Bitpart Medieval"
+    },
+    {
+     "pfad": "/Game/Bitpart-Medieval/Props/Meshes/SM_CookingSpoon",
+     "paket": "Bitpart Medieval"
+    },
+    {
+     "pfad": "/Game/Bitpart-Medieval/Props/Meshes/SM_HighCookingTable",
+     "paket": "Bitpart Medieval"
+    },
+    {
+     "pfad": "/Game/PostDistrict/Models/Props/SM_Pot_Set1",
+     "paket": "PostDistrict"
+    },
+    {
+     "pfad": "/Game/PostDistrict/Models/Structure/Furnitures/SM_Oven",
+     "paket": "PostDistrict"
+    },
+    {
+     "pfad": "/Game/SurvivalIsland01/Meshes/SM_Campfire",
+     "paket": "Survival Island"
+    },
+    {
+     "pfad": "/Game/SurvivalIsland01/Meshes/SM_Bowl",
+     "paket": "Survival Island"
+    }
+   ],
+   "max": 10
+  },
+{
+   "pack": "Koch-Vorbilder: Ultimate Ship Package (Obst, Fisch, Schneidbrett)",
+   "ordner": [
+    "/Game/Ship/Food/Meshes"
+   ],
+   "muster": ".",
+   "max": 10
+  },
+{
+   "pack": "Vorrat: Burlap Sacks (Säcke)",
+   "ordner": [
+    "/Game/Burlap_Sacks/Static_Meshes"
+   ],
+   "muster": "^SM_Sack",
+   "max": 20
   }
  ]
 }

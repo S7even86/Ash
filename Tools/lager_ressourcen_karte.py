@@ -85,9 +85,11 @@ def mehr_leistung(m, d):
 
 if eal.does_asset_exist(MAP):
     eal.delete_asset(MAP)
-if eal.does_asset_exist(MAP):   # 16.10.: Löschen im zweiten Lauf scheiterte -> NewLevel/Speichern liefen ins Leere; dann Datei vorher entfernen
-    raise RuntimeError(f"ASH-RES {MAP} lässt sich nicht ersetzen – .umap bei geschlossenem Lager löschen und neu laufen lassen")
-if not les.new_level(MAP):
+if eal.does_asset_exist(MAP):   # 16.10.: Löschen im zweiten Lauf scheiterte; 27.10.: im offenen Lager dann Karte laden und leeren statt abbrechen
+    if not les.load_level(MAP):
+        raise RuntimeError(f"ASH-RES {MAP} lässt sich nicht ersetzen – .umap bei geschlossenem Lager löschen und neu laufen lassen")
+    eas.destroy_actors(eas.get_all_level_actors())
+elif not les.new_level(MAP):
     raise RuntimeError(f"ASH-RES {MAP}: neue Karte nicht angelegt")
 sun = eas.spawn_actor_from_class(unreal.DirectionalLight, V(0, 0, 2000), R(roll=0, pitch=-40, yaw=-60))
 sun.light_component.set_editor_property("atmosphere_sun_light", True)
