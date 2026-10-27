@@ -147,10 +147,11 @@ for p in PACKS:
                       **({"skelett": True} if skel else mehr_leistung(m, eal.find_asset_data(m.get_path_name())))})
         x += (max(sx, 420.0) if paket else sx) + ABSTAND   # mit Textschild braucht jeder Platz mindestens 4,2 m
         tiefe = max(tiefe, sy)
-    s = eas.spawn_actor_from_class(unreal.TextRenderActor, V(-400, y, 120), R(roll=0, pitch=0, yaw=180))
+    # 27.10. (S7even: Reihennamen liefen ineinander): flach vor der Reihe, Leserichtung entlang der Reihe wie die Nummern
+    s = eas.spawn_actor_from_class(unreal.TextRenderActor, V(0, y - max(tiefe / 2, 60) - 260, 5), R(roll=0, pitch=90, yaw=-90))
     s.text_render.set_text(p["pack"])
     s.text_render.set_editor_property("world_size", 90)
-    s.text_render.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_RIGHT)
+    s.text_render.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_LEFT)
     s.text_render.set_editor_property("text_render_color", BLAU)
     s.set_folder_path(p["pack"])
     breite = max(breite, x)

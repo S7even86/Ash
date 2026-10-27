@@ -1212,6 +1212,46 @@
    ],
    "muster": "^SM_Sack",
    "max": 20
+  },
+  {
+   "pack": "Scavengers Loot Pack (F:, ❌ Lizenz): Essen und Wasser",
+   "ordner": [
+    "/Game/ScavengersLootPack/Meshes/Food"
+   ],
+   "muster": "^SM_",
+   "max": 30
+  },
+{
+   "pack": "Scavengers Loot Pack (F:, ❌ Lizenz): Heilung und Kräuter",
+   "ordner": [
+    "/Game/ScavengersLootPack/Meshes/Health"
+   ],
+   "muster": "^SM_",
+   "max": 30
+  },
+{
+   "pack": "Scavengers Loot Pack (F:, ❌ Lizenz): Bastelteile",
+   "ordner": [
+    "/Game/ScavengersLootPack/Meshes/CraftParts"
+   ],
+   "muster": "^SM_",
+   "max": 30
+  },
+{
+   "pack": "Scavengers Loot Pack (F:, ❌ Lizenz): Werkzeug",
+   "ordner": [
+    "/Game/ScavengersLootPack/Meshes/Tools"
+   ],
+   "muster": "^SM_",
+   "max": 30
+  },
+{
+   "pack": "Scavengers Loot Pack (F:, ❌ Lizenz): Sonstiges",
+   "ordner": [
+    "/Game/ScavengersLootPack/Meshes/Misc"
+   ],
+   "muster": "^SM_",
+   "max": 30
   }
  ]
 }
