@@ -1179,3 +1179,131 @@ Erschöpft,Exhausted,Erschöpft
 "Du bist übermüdet: 30 Ausdauer weniger, bis du geschlafen hast.",You are overtired: 30 less stamina until you have slept.,"Du bist übermüdet: 30 Ausdauer weniger, bis du geschlafen hast."
 Geschärft,Sharpened,Geschärft
 Frisch geschärfte Klinge: +10 % Nahkampfschaden für die nächsten 50 Treffer.,Freshly sharpened blade: +10 % melee damage for the next 50 hits.,Frisch geschärfte Klinge: +10 % Nahkampfschaden für die nächsten 50 Treffer.
+Stroh-Fundament,Thatch Foundation,Stroh-Fundament
+Holz-Fundament,Wooden Foundation,Holz-Fundament
+Stein-Fundament,Stone Foundation,Stein-Fundament
+Stroh-Dreieck-Fundament,Thatch Triangle Foundation,Stroh-Dreieck-Fundament
+Holz-Dreieck-Fundament,Wooden Triangle Foundation,Holz-Dreieck-Fundament
+Stein-Dreieck-Fundament,Stone Triangle Foundation,Stein-Dreieck-Fundament
+Stroh-Decke,Thatch Ceiling,Stroh-Decke
+Holz-Decke,Wooden Ceiling,Holz-Decke
+Stein-Decke,Stone Ceiling,Stein-Decke
+Stroh-Dreieck-Decke,Thatch Triangle Ceiling,Stroh-Dreieck-Decke
+Holz-Dreieck-Decke,Wooden Triangle Ceiling,Holz-Dreieck-Decke
+Stein-Dreieck-Decke,Stone Triangle Ceiling,Stein-Dreieck-Decke
+Stroh-Rampe,Thatch Ramp,Stroh-Rampe
+Holz-Rampe,Wooden Ramp,Holz-Rampe
+Stein-Rampe,Stone Ramp,Stein-Rampe
+Stroh-Rampe halb,Thatch Half Ramp,Stroh-Rampe halb
+Holz-Rampe halb,Wooden Half Ramp,Holz-Rampe halb
+Stein-Rampe halb,Stone Half Ramp,Stein-Rampe halb
+Stroh-Rampe doppelt,Thatch Double Ramp,Stroh-Rampe doppelt
+Holz-Rampe doppelt,Wooden Double Ramp,Holz-Rampe doppelt
+Stein-Rampe doppelt,Stone Double Ramp,Stein-Rampe doppelt
+Stroh-Treppe,Thatch Stairs,Stroh-Treppe
+Holz-Treppe,Wooden Stairs,Holz-Treppe
+Stein-Treppe,Stone Stairs,Stein-Treppe
+Stroh-Treppe halb,Thatch Half Stairs,Stroh-Treppe halb
+Holz-Treppe halb,Wooden Half Stairs,Holz-Treppe halb
+Stein-Treppe halb,Stone Half Stairs,Stein-Treppe halb
+Stroh-Treppe doppelt,Thatch Double Stairs,Stroh-Treppe doppelt
+Holz-Treppe doppelt,Wooden Double Stairs,Holz-Treppe doppelt
+Stein-Treppe lang,Stone Long Stairs,Stein-Treppe lang
+Stroh-Treppengeländer,Thatch Stair Railing,Stroh-Treppengeländer
+Holz-Treppengeländer,Wooden Stair Railing,Holz-Treppengeländer
+Stein-Treppengeländer,Stone Stair Railing,Stein-Treppengeländer
+Stroh-Treppengeländer halb,Thatch Half Stair Railing,Stroh-Treppengeländer halb
+Holz-Treppengeländer halb,Wooden Half Stair Railing,Holz-Treppengeländer halb
+Stein-Treppengeländer halb,Stone Half Stair Railing,Stein-Treppengeländer halb
+Stroh-Treppengeländer halb Variante 2,Thatch Half Stair Railing Variant 2,Stroh-Treppengeländer halb Variante 2
+Stroh-Treppengeländer doppelt,Thatch Double Stair Railing,Stroh-Treppengeländer doppelt
+Holz-Treppengeländer doppelt,Wooden Double Stair Railing,Holz-Treppengeländer doppelt
+Stroh-Treppengeländer doppelt Variante 2,Thatch Double Stair Railing Variant 2,Stroh-Treppengeländer doppelt Variante 2
+Stein-Treppengeländer lang,Stone Long Stair Railing,Stein-Treppengeländer lang
+Stroh-Wand,Thatch Wall,Stroh-Wand
+Holz-Wand,Wooden Wall,Holz-Wand
+Stein-Wand,Stone Wall,Stein-Wand
+Stroh-Wand Variante 2,Thatch Wall Variant 2,Stroh-Wand Variante 2
+Stroh-Fensterwand,Thatch Window Wall,Stroh-Fensterwand
+Holz-Fensterwand,Wooden Window Wall,Holz-Fensterwand
+Stein-Fensterwand,Stone Window Wall,Stein-Fensterwand
+Stroh-Fensterwand Variante 2,Thatch Window Wall Variant 2,Stroh-Fensterwand Variante 2
+Holz-Fensterwand groß,Wooden Large Window Wall,Holz-Fensterwand groß
+Holz-Bogen-Fensterwand,Wooden Arched Window Wall,Holz-Bogen-Fensterwand
+Stein-Bogen-Fensterwand,Stone Arched Window Wall,Stein-Bogen-Fensterwand
+Stroh-Türrahmen,Thatch Door Frame,Stroh-Türrahmen
+Holz-Türrahmen,Wooden Door Frame,Holz-Türrahmen
+Holz-Bogen-Türrahmen,Wooden Arched Door Frame,Holz-Bogen-Türrahmen
+Stein-Bogen-Türrahmen,Stone Arched Door Frame,Stein-Bogen-Türrahmen
+Stroh-Schrägwand links,Thatch Sloped Wall Left,Stroh-Schrägwand links
+Holz-Schrägwand links,Wooden Sloped Wall Left,Holz-Schrägwand links
+Stroh-Schrägwand rechts,Thatch Sloped Wall Right,Stroh-Schrägwand rechts
+Holz-Schrägwand rechts,Wooden Sloped Wall Right,Holz-Schrägwand rechts
+Stroh-Balkenrahmen,Thatch Timber Frame,Stroh-Balkenrahmen
+Holz-Balkenrahmen,Wooden Timber Frame,Holz-Balkenrahmen
+Stein-Balkenrahmen,Stone Timber Frame,Stein-Balkenrahmen
+Stroh-Geländer,Thatch Railing,Stroh-Geländer
+Holz-Geländer,Wooden Railing,Holz-Geländer
+Stein-Geländer,Stone Railing,Stein-Geländer
+Stroh-Geländer Variante 2,Thatch Railing Variant 2,Stroh-Geländer Variante 2
+Stroh-Dach,Thatch Roof,Stroh-Dach
+Holz-Dach,Wooden Roof,Holz-Dach
+Stein-Dach,Stone Roof,Stein-Dach
+Stroh-Dach Variante 2,Thatch Roof Variant 2,Stroh-Dach Variante 2
+Stroh-Dach Dreieck,Thatch Triangle Roof,Stroh-Dach Dreieck
+Holz-Dach Dreieck,Wooden Triangle Roof,Holz-Dach Dreieck
+Stein-Dach Dreieck,Stone Triangle Roof,Stein-Dach Dreieck
+Stroh-Dach Dreieck Variante 2,Thatch Triangle Roof Variant 2,Stroh-Dach Dreieck Variante 2
+Stroh-Dach Dreieck umgekehrt,Thatch Inverted Triangle Roof,Stroh-Dach Dreieck umgekehrt
+Holz-Dach Dreieck umgekehrt,Wooden Inverted Triangle Roof,Holz-Dach Dreieck umgekehrt
+Stein-Dach Dreieck umgekehrt,Stone Inverted Triangle Roof,Stein-Dach Dreieck umgekehrt
+Stroh-Dach Dreieck umgekehrt Variante 2,Thatch Inverted Triangle Roof Variant 2,Stroh-Dach Dreieck umgekehrt Variante 2
+Stroh-Dachecke innen,Thatch Roof Corner Inner,Stroh-Dachecke innen
+Holz-Dachecke innen,Wooden Roof Corner Inner,Holz-Dachecke innen
+Stein-Dachecke innen,Stone Roof Corner Inner,Stein-Dachecke innen
+Stroh-Dachecke innen Variante 2,Thatch Roof Corner Inner Variant 2,Stroh-Dachecke innen Variante 2
+Stroh-Dachecke außen,Thatch Roof Corner Outer,Stroh-Dachecke außen
+Holz-Dachecke außen,Wooden Roof Corner Outer,Holz-Dachecke außen
+Stein-Dachecke außen,Stone Roof Corner Outer,Stein-Dachecke außen
+Stroh-Dachecke außen Variante 2,Thatch Roof Corner Outer Variant 2,Stroh-Dachecke außen Variante 2
+Stroh-Dachende links,Thatch Roof End Left,Stroh-Dachende links
+Holz-Dachende links,Wooden Roof End Left,Holz-Dachende links
+Stein-Dachende links,Stone Roof End Left,Stein-Dachende links
+Stroh-Dachende links Variante 2,Thatch Roof End Left Variant 2,Stroh-Dachende links Variante 2
+Holz-Dachende links Variante 2,Wooden Roof End Left Variant 2,Holz-Dachende links Variante 2
+Stein-Dachende links Variante 2,Stone Roof End Left Variant 2,Stein-Dachende links Variante 2
+Stroh-Dachende rechts,Thatch Roof End Right,Stroh-Dachende rechts
+Holz-Dachende rechts,Wooden Roof End Right,Holz-Dachende rechts
+Stein-Dachende rechts,Stone Roof End Right,Stein-Dachende rechts
+Stroh-Dachende rechts Variante 2,Thatch Roof End Right Variant 2,Stroh-Dachende rechts Variante 2
+Holz-Dachende rechts Variante 2,Wooden Roof End Right Variant 2,Holz-Dachende rechts Variante 2
+Stein-Dachende rechts Variante 2,Stone Roof End Right Variant 2,Stein-Dachende rechts Variante 2
+Stroh-Dachüberstand,Thatch Roof Overhang,Stroh-Dachüberstand
+Holz-Dachüberstand,Wooden Roof Overhang,Holz-Dachüberstand
+Stein-Dachüberstand,Stone Roof Overhang,Stein-Dachüberstand
+Stroh-Dachüberstand Variante 2,Thatch Roof Overhang Variant 2,Stroh-Dachüberstand Variante 2
+Stroh-Pfeiler,Thatch Pillar,Stroh-Pfeiler
+Holz-Pfeiler,Wooden Pillar,Holz-Pfeiler
+Stein-Pfeiler,Stone Pillar,Stein-Pfeiler
+Stroh-Pfeiler Variante 2,Thatch Pillar Variant 2,Stroh-Pfeiler Variante 2
+Holz-Pfeiler Variante 2,Wooden Pillar Variant 2,Holz-Pfeiler Variante 2
+Stein-Pfeiler Variante 2,Stone Pillar Variant 2,Stein-Pfeiler Variante 2
+Holz-Kopfband,Wooden Brace,Holz-Kopfband
+Holz-Kopfband Variante 2,Wooden Brace Variant 2,Holz-Kopfband Variante 2
+Stroh-Randleiste,Thatch Edge Trim,Stroh-Randleiste
+Stein-Randleiste 1,Stone Edge Trim 1,Stein-Randleiste 1
+Stein-Randleiste 2,Stone Edge Trim 2,Stein-Randleiste 2
+Stroh-Strohbüschel 1,Thatch Thatch Clump 1,Stroh-Strohbüschel 1
+Stroh-Strohbüschel 2,Thatch Thatch Clump 2,Stroh-Strohbüschel 2
+Stroh-Strohbüschel 3,Thatch Thatch Clump 3,Stroh-Strohbüschel 3
+Stroh-Tür,Thatch Door,Stroh-Tür
+Holz-Tür,Wooden Door,Holz-Tür
+Stein-Tür,Stone Door,Stein-Tür
+Holz-Bogen-Tür,Wooden Arched Door,Holz-Bogen-Tür
+Stein-Bogen-Tür,Stone Arched Door,Stein-Bogen-Tür
+Stroh-Fenster,Thatch Window,Stroh-Fenster
+Stein-Fenster,Stone Window,Stein-Fenster
+Holz-Fensterladen links,Wooden Window Shutter Left,Holz-Fensterladen links
+Holz-Fensterladen rechts,Wooden Window Shutter Right,Holz-Fensterladen rechts
+Stein-Bogen-Fensterladen links,Stone Arched Window Shutter Left,Stein-Bogen-Fensterladen links
+Stein-Bogen-Fensterladen rechts,Stone Arched Window Shutter Right,Stein-Bogen-Fensterladen rechts

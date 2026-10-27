@@ -1,14 +1,15 @@
-# Hausteile als Gegenstände: trägt die Zeilen aus Tools/build_items_plan.py in die Slice-Quellen ein (wiederholbar,
-# vorhandene Zeilen werden ersetzt): ash_items_slice.csv (Gegenstand), ash_recipes_slice.csv (Rezept), ash_recipe_info.csv
-# (Beruf Holz Stufe 1, Start, Figur und Werkbank, Gruppe g04), Bauplan-Rezept Character_BuildingPlan -> Raus,
-# Test-Kiste Ash_Debug_Bauteile (ash_loot_slice.csv): Bauplan raus, Hausteile rein.
-# Aufruf (Engine-Python, ohne Editor): python Tools/gen_build_items.py
+# Hausteile als Gegenstände: trägt die House-Forge-Bauteile aus Tools/hausteile_plan.py (Kapitel Bauen, seit 28.10.; vorher PARTS/STONE
+# aus build_items_plan.py) in die Slice-Quellen ein (wiederholbar, vorhandene Zeilen werden ersetzt): ash_items_slice.csv (Gegenstand),
+# ash_recipes_slice.csv (Rezept), ash_recipe_extra.csv (Gruppe/Liste je Rezept; ash_recipe_info.csv erzeugt danach build_recipe_info.py),
+# Test-Kiste Ash_Debug_Bauteile (ash_loot_slice.csv), build_refund.json/build_pickup.json (Rückgabe).
+# Aufruf (Engine-Python, ohne Editor): python Tools/gen_build_items.py ; danach python Tools/build_recipe_info.py
 import csv
 import io
 import re
 
 T = "G:/Game/Tools/ash_tables/"
 exec(open("G:/Game/Tools/build_items_plan.py", encoding="utf-8").read())
+exec(open("G:/Game/Tools/hausteile_plan.py", encoding="utf-8").read())
 bo = {r["---"]: r for r in csv.DictReader(open(T + "DT_BuildingObjects.csv", encoding="utf-8"))}
 
 
@@ -43,59 +44,39 @@ def rewrite(name, key, rows, change=None):
     print(f"{name}: {len(rows)} Zeilen eingetragen")
 
 
-items, recipes, infos = [], [], []
-for part, (bo_row, _old, name, desc, base, secs) in PARTS.items():
-    cost = wood_cost(base)   # Holz + Stroh + Faser nach ARK
-    ic = re.search(r"'(/Game/[^.']+)\.", bo[bo_row]["Icon"]).group(1)
-    items.append(dict(row=item_row(part), template="Building_Campfire", name_de=name, desc_de=desc, icon=ic,
-                      max_stack=str(MAX_STACK), weight=str(weight(cost)), building=bo_row,
-                      drop_mesh="/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"))
-    recipes.append(dict(row=recipe_row(part), station="Workbench", result=item_row(part), amount="1", required=cost,
-                        time=str(secs), xp="0", result_charges=""))
-    infos.append(dict(Row=recipe_row(part), Tier="1", Profession="Holz", ProfessionLevel="1", Unlock="Start",
-                      ProfessionXP="2.0", Quality="Einfach", List="Character/Workbench", Group="g04"))
+DESC = {"Prim": "Einfaches Bauteil aus Ästen, Seil und Stroh.", "Holz": "Bauteil aus Balken und Brettern.",
+        "Stein": "Gemauertes Bauteil mit Holzbalken."}
+ZEIT = {"Prim": 2, "Holz": 3, "Stein": 5}
+items, recipes, extra = [], [], []
+for form, stufe in teile():
+    i = gegenstand(form, stufe)
+    items.append(dict(row=i, template="Building_Campfire", name_de=name(form, stufe), desc_de=DESC[stufe],
+                      icon=f"/Game/Ash/UI/Icons/T_AshIcon_{i}", max_stack=str(MAX_STACK), weight=str(gewicht(form, stufe)),
+                      building=bauzeile(form, stufe), drop_mesh="/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"))
+    recipes.append(dict(row=rezept(form, stufe), station="Workbench", result=i, amount="1",
+                        required=";".join(f"{k}:{n}" for k, n in kosten(form, stufe).items()), time=str(ZEIT[stufe]), xp="0", result_charges=""))
+    extra.append(dict(Row=rezept(form, stufe), Group=gruppe_rezept(stufe), List=liste(stufe)))   # Stein mit Liste, sonst „Fest“
 
 bps = {r["---"]: r for r in csv.DictReader(open(T + "DT_Blueprints.csv", encoding="utf-8"))}
-
-
-def cost_of(bp_row):
-    return ";".join(f"{n}:{a}" for n, a in re.findall(r'RowName="([A-Za-z0-9_]+)"\),Amount=(\d+)', bps[bp_row]["RequiredItems"]))
-
-
-STONE_ROWS = {}   # Teil -> Stein-Bauzeile (für build_refund.json und die Prüfung)
-for part, (sname, sdesc) in STONE.items():
-    bo_row, _old, _n, _d, base, secs = PARTS[part]
-    up_row = re.findall(r'RowName="([A-Za-z0-9_]+)"', bo[bo_row]["UpgradeObject"])[0]
-    cost = stone_cost(base)
-    sp = stone_part(part)
-    STONE_ROWS[part] = up_row
-    ic = re.search(r"'(/Game/[^.']+)\.", bo[up_row]["Icon"]).group(1)
-    items.append(dict(row=item_row(sp), template="Building_Campfire", name_de=sname, desc_de=sdesc, icon=ic,
-                      max_stack=str(MAX_STACK), weight=str(weight(cost)), building=up_row,
-                      drop_mesh="/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"))
-    recipes.append(dict(row=recipe_row(sp), station="Workbench", result=item_row(sp), amount="1", required=cost,
-                        time=str(secs + 2), xp="0", result_charges=""))
-    infos.append(dict(Row=recipe_row(sp), Tier="2", Profession="Holz", ProfessionLevel="2", Unlock="Beruf",
-                      ProfessionXP="10.0", Quality="Einfach", List="Workbench", Group="g06"))
 
 rewrite("ash_items_slice.csv", "row", items)
 rewrite("ash_recipes_slice.csv", "row", recipes)
 
 
-def no_plan(r):
-    if r["Row"] == "Character_BuildingPlan":
-        r["Unlock"], r["List"] = "Raus", ""
-    return r
-
-
-rewrite("ash_recipe_info.csv", "Row", infos, no_plan)
-chest = ";".join(["Ash_Build_Foundation:1:6-6", "Ash_Build_Wall:1:6-6", "Ash_Build_DoorFrame:1:1-1", "Ash_Build_WindowFrame:1:1-1",
-                  "Ash_Build_Ceiling:1:4-4", "Ash_Build_Roof:1:4-4", "Ash_Build_RoofWall:1:2-2", "Ash_Build_Stairs:1:1-1"])
+rewrite("ash_recipe_extra.csv", "Row", extra)
+HOLZ_KISTE = {"foundation": 6, "wall": 6, "doorway": 1, "door": 1, "wallwindow": 2, "windowl": 2, "windowr": 2, "ceiling": 4, "roof": 4,
+              "roofendl": 2, "roofendr": 2, "roofcornerout": 1, "roofoverhang": 2, "stairs": 1, "stairsrailings": 2, "pillar01": 4, "railings": 2}
+PRIM_KISTE = {"foundation": 4, "wall": 4, "doorway": 1, "door": 1, "roof": 2, "thatchclump01": 3}
+chest = ";".join([f"{gegenstand(f, 'Holz')}:1:{n}-{n}" for f, n in HOLZ_KISTE.items()]
+                 + [f"{gegenstand(f, 'Prim')}:1:{n}-{n}" for f, n in PRIM_KISTE.items()] + [f"{gegenstand('wall', 'Stein')}:1:4-4"])
+WEG = ("Building_BuildingPlan", "Building_Door", "Building_Window", "Ash_Build_")   # alte Bauteile und gesperrte ESRPG-Tür/-Fenster
 
 
 def chest_items(r):
     if r["row"] == "Ash_Debug_Bauteile":
-        r["items"] = r["items"].replace("Building_BuildingPlan:1:1-1", chest)
+        rest = [e for e in r["items"].split(";") if not e.startswith(WEG) or e.split(":")[0] in ("Ash_Build_QuenchTrough", "Ash_Build_Bellows",
+                "Ash_Build_Forge", "Ash_Build_Grindstone", "Ash_Build_Anvil")]
+        r["items"] = ";".join([chest] + rest)
     return r
 
 
@@ -104,8 +85,7 @@ rewrite("ash_loot_slice.csv", "row", [], chest_items)
 # Rückgabe beim Zerstören (S7even 07.10.: Hammer „Aufheben“ = Teil zurück, „Zerstören“ = Rohstoffe zurück):
 # Bauzeile -> Rezept, dessen Zutaten man beim Zerstören zurückbekommt; liest Tools/add_build_refund.mjs
 import json
-refund = {bo_row: recipe_row(part) for part, (bo_row, *_r) in PARTS.items()}
-refund.update({row: recipe_row(stone_part(part)) for part, row in STONE_ROWS.items()})
+refund = {bauzeile(f, s): rezept(f, s) for f, s in teile()}
 for row in PICKUP_ONLY:
     rec = [k for k, r in bps.items() if re.findall(r'RowName="([A-Za-z0-9_]+)"', r["ResultItems"])[:1] == [row]
            and not k.startswith(("Modular_", "Debug"))]

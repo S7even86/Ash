@@ -41,6 +41,10 @@ GROUP = {
 ONE = {
     # 28.10. (Kapitel Bauen, Aufgabe 0): Handzeilen aus Essen-Umzug (ba70ecb74) und Kleidung (d3fb60e2a) in die Quelle übernommen, Werte unverändert
     "Usable_CookedFish_3": (1, "", "Raus", 0), "Usable_CookedFish_4": (1, "", "Raus", 0), "Ash_Recipe_Linen_Feet": (1, "Leder", "Beruf", 2),
+    # 28.10. Kapitel Bauen: ESRPG-Tür/-Fenster und Giebelwand/halbes Strohdach durch House-Forge-Teile ersetzt (Sperrliste)
+    "Character_Door": (1, "", "Raus", 0), "Character_Window": (1, "", "Raus", 0), "Workbench_Reinforced_Door": (1, "", "Raus", 0),
+    "Ash_Recipe_Build_RoofWall": (1, "", "Raus", 0), "Ash_Recipe_Build_TopRoof": (1, "", "Raus", 0),
+    "Ash_Recipe_Build_Stone_RoofWall": (1, "", "Raus", 0), "Ash_Recipe_Build_Stone_TopRoof": (1, "", "Raus", 0),
     # g05 Palisaden: einfache Zäune sind Start, Palisaden Holz 2, das Tor mit Eisenteil Holz 3
     "Building_SpikedWall": (1, "Holz", "Beruf", 2), "Building_SpikedWall_Fortified": (1, "Holz", "Beruf", 2),
     "Building_SpikedWall_Gate": (1, "Holz", "Beruf", 2), "Building_Farming_Fence_Gate_001": (3, "Holz", "Beruf", 3),
