@@ -1258,6 +1258,18 @@
     {"pfad": "/Game/Eigenbau/Essen/SM_Cabbage_Head.SM_Cabbage_Head", "paket": null}
    ],
    "max": 10
+  },
+  {
+   "pack": "Eigenbau (Blender): Fisch 2–4 roh/gebraten, geschroteter Mais",
+   "assets": [
+    {"pfad": "/Game/Eigenbau/Essen/SM_Fish_01c_Fried.SM_Fish_01c_Fried", "paket": null},
+    {"pfad": "/Game/Eigenbau/Essen/SM_Fish0.SM_Fish0", "paket": null},
+    {"pfad": "/Game/Eigenbau/Essen/SM_Fish0_Fried.SM_Fish0_Fried", "paket": null},
+    {"pfad": "/Game/Eigenbau/Essen/SM_Fish1.SM_Fish1", "paket": null},
+    {"pfad": "/Game/Eigenbau/Essen/SM_Fish1_Fried.SM_Fish1_Fried", "paket": null},
+    {"pfad": "/Game/Eigenbau/Essen/SM_FoodBag_ShreddedCorn.SM_FoodBag_ShreddedCorn", "paket": null}
+   ],
+   "max": 10
   }
  ]
 }
