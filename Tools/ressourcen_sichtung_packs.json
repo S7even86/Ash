@@ -1122,11 +1122,11 @@
   {
    "pack": "Koch-Vorbilder: Viking Village Props (Essen, Fisch, Fleisch, Töpfe, Vorrat)",
    "ordner": [
-    "/Game/HouseForge_01/Viking_Village_Props/Meshes/Props/FishnMeat",
-    "/Game/HouseForge_01/Viking_Village_Props/Meshes/Props/FoodKit_01a",
-    "/Game/HouseForge_01/Viking_Village_Props/Meshes/Props/FoodStorage",
-    "/Game/HouseForge_01/Viking_Village_Props/Meshes/Props/MetalKitPot",
-    "/Game/HouseForge_01/Viking_Village_Props/Meshes/Props/FoodBag_01a"
+    "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/FishnMeat",
+    "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/FoodKit_01a",
+    "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/FoodStorage",
+    "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/MetalKitPot",
+    "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/FoodBag_01a"
    ],
    "muster": ".",
    "max": 100
@@ -1200,7 +1200,7 @@
   {
    "pack": "Koch-Vorbilder: Ultimate Ship Package (Obst, Fisch, Schneidbrett)",
    "ordner": [
-    "/Game/Ship/Food/Meshes"
+    "/Game/Vendor/Ship/Food/Meshes"
    ],
    "muster": ".",
    "max": 10
@@ -1216,7 +1216,7 @@
   {
    "pack": "Scavengers Loot Pack (F:, ❌ Lizenz): Essen und Wasser",
    "ordner": [
-    "/Game/ScavengersLootPack/Meshes/Food"
+    "/Game/Vendor/ScavengersLootPack/Meshes/Food"
    ],
    "muster": "^SM_",
    "max": 30
@@ -1224,7 +1224,7 @@
   {
    "pack": "Scavengers Loot Pack (F:, ❌ Lizenz): Heilung und Kräuter",
    "ordner": [
-    "/Game/ScavengersLootPack/Meshes/Health"
+    "/Game/Vendor/ScavengersLootPack/Meshes/Health"
    ],
    "muster": "^SM_",
    "max": 30
@@ -1232,8 +1232,8 @@
   {
    "pack": "Eigenbau (Blender): verbranntes Fleisch aus 730, einzelnes Ei aus 173",
    "assets": [
-    {"pfad": "/Game/Eigenbau/Essen/SM_Meat_Burned.SM_Meat_Burned", "paket": null},
-    {"pfad": "/Game/Eigenbau/Essen/SM_Egg_Single.SM_Egg_Single", "paket": null}
+    {"pfad": "/Game/Ash/Items/Food/BurnedMeat/SM_AshBurnedMeat_001.SM_AshBurnedMeat_001", "paket": null},
+    {"pfad": "/Game/Ash/Items/Food/Egg/SM_AshEgg_001.SM_AshEgg_001", "paket": null}
    ],
    "max": 10
   },
@@ -1248,26 +1248,26 @@
   {
    "pack": "Eigenbau (Blender): verdorbenes Fleisch aus 729",
    "assets": [
-    {"pfad": "/Game/Eigenbau/Essen/SM_Meat_Spoiled.SM_Meat_Spoiled", "paket": null}
+    {"pfad": "/Game/Ash/Items/Food/SpoiledMeat/SM_AshSpoiledMeat_001.SM_AshSpoiledMeat_001", "paket": null}
    ],
    "max": 10
   },
   {
    "pack": "Eigenbau (Blender): Kohlkopf aus 294",
    "assets": [
-    {"pfad": "/Game/Eigenbau/Essen/SM_Cabbage_Head.SM_Cabbage_Head", "paket": null}
+    {"pfad": "/Game/Ash/Items/Food/Cabbage/SM_AshCabbage_001.SM_AshCabbage_001", "paket": null}
    ],
    "max": 10
   },
   {
    "pack": "Eigenbau (Blender): Fisch 2–4 roh/gebraten, geschroteter Mais",
    "assets": [
-    {"pfad": "/Game/Eigenbau/Essen/SM_Fish_01c_Fried.SM_Fish_01c_Fried", "paket": null},
+    {"pfad": "/Game/Ash/Items/Food/CookedFish/SM_AshCookedFish_001.SM_AshCookedFish_001", "paket": null},
     {"pfad": "/Game/Eigenbau/Essen/SM_Fish0.SM_Fish0", "paket": null},
     {"pfad": "/Game/Eigenbau/Essen/SM_Fish0_Fried.SM_Fish0_Fried", "paket": null},
     {"pfad": "/Game/Eigenbau/Essen/SM_Fish1.SM_Fish1", "paket": null},
     {"pfad": "/Game/Eigenbau/Essen/SM_Fish1_Fried.SM_Fish1_Fried", "paket": null},
-    {"pfad": "/Game/Eigenbau/Essen/SM_FoodBag_ShreddedCorn.SM_FoodBag_ShreddedCorn", "paket": null}
+    {"pfad": "/Game/Ash/Items/Food/ShreddedCorn/SM_AshShreddedCorn_001.SM_AshShreddedCorn_001", "paket": null}
    ],
    "max": 10
   }

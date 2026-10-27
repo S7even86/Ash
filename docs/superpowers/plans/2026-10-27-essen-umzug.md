@@ -32,21 +32,21 @@ Legende Lager-Paket: **in Ash** = Paket liegt schon unter `Ash/Content/Vendor/`,
 |---|---|---|---|---|---|
 | `Usable_RawMeat` | rohes Fleisch | 729 | `SM_Meat` | Scavengers (❌, Frage a) | `Vendor/ScavengersLootPack` (nur Food) |
 | `Usable_CookedMeat` | gebratenes Fleisch | 730 | `SM_Meat_02` | Scavengers (❌, Frage a) | wie oben |
-| `Usable_BurnedMeat` | verbranntes Fleisch | 748 | `SM_Meat_Burned` + `MI_/T_Meat_Burned` | Eigenbau (aus 730) | `Ash/Items/Food/BurnedMeat/` |
-| `Usable_SpoiledMeat` | verdorbenes Fleisch | 752 | `SM_Meat_Spoiled` + `MI_/T_Meat_Spoiled` | Eigenbau (aus 729) | `Ash/Items/Food/SpoiledMeat/` |
+| `Usable_BurnedMeat` | verbranntes Fleisch | 748 | `SM_AshBurnedMeat_001` + `MI_AshBurnedMeat`, `T_AshBurnedMeat_BaseColor` | Eigenbau (aus 730) | `Ash/Items/Food/BurnedMeat/` |
+| `Usable_SpoiledMeat` | verdorbenes Fleisch | 752 | `SM_AshSpoiledMeat_001` + `MI_AshSpoiledMeat`, `T_AshSpoiledMeat_BaseColor` | Eigenbau (aus 729) | `Ash/Items/Food/SpoiledMeat/` |
 | `Usable_Fish_1` | Fisch | 556 | `SM_Fish_01a` | Viking Village Props, migrieren (nur FishnMeat) | `Vendor/HouseForge_01` |
 | `Usable_CookedFish_1` | gebratener Fisch | 701 | `SM_Food_Fish` | Ultimate Ship Package, migrieren (nur Food) | `Vendor/Ship` |
 | `Usable_Fish_2` | Fisch (zweite Sorte) | 558 | `SM_Fish_01c` | Viking, migrieren | `Vendor/HouseForge_01` |
-| `Usable_CookedFish_2` | gebratener Fisch | 754 | `SM_Fish_01c_Fried` + `MI_FishnMeat_Fried`, `T_FishnMeat_Fried_A` | Eigenbau (aus 558) | `Ash/Items/Food/CookedFish/` |
+| `Usable_CookedFish_2` | gebratener Fisch | 754 | `SM_AshCookedFish_001` + `MI_AshCookedFish`, `T_AshCookedFish_BaseColor` | Eigenbau (aus 558) | `Ash/Items/Food/CookedFish/` |
 | `Usable_Fish_3/4`, `Usable_CookedFish_3/4` | – | – | fallen weg | – | in `Tools/disabled_items.csv` |
-| `Usable_Egg` | Ei | 749 | `SM_Egg_Single` (nutzt `MI_Egg_Shell`) | Eigenbau (aus 173) | `Ash/Items/Food/Egg/`; Material aus `Vendor/Dungeon` (in Ash) |
+| `Usable_Egg` | Ei | 749 | `SM_AshEgg_001` (nutzt `MI_Egg_Shell`) | Eigenbau (aus 173) | `Ash/Items/Food/Egg/`; Material aus `Vendor/Dungeon` (in Ash) |
 | **neu** `Ash_Egg_Cooked` | gekochtes Ei / Omelett | 172 | `SM_Egg` | Dungeon (in Ash) | – |
 | `Component_Corn` | Mais | 199 | `SM_Corn` | Ultimate Farming (in Ash) | – |
-| `Component_ShreddedCorn` | Maisschrot | 759 | `SM_FoodBag_ShreddedCorn` + `MI_FoodSeed_Corn`, `T_FoodSeed_Corn_A` (Sack aus Viking 565) | Eigenbau + Viking (FoodBag_01a migrieren) | `Ash/Items/Food/ShreddedCorn/` |
+| `Component_ShreddedCorn` | Maisschrot | 759 | `SM_AshShreddedCorn_001` + `MI_AshShreddedCorn`, `T_AshShreddedCorn_BaseColor` (Sack aus Viking 565) | Eigenbau + Viking (FoodBag_01a migrieren) | `Ash/Items/Food/ShreddedCorn/` |
 | `Component_Beet` | **Rübe** | 217 | `SM_Turnip` | Ultimate Farming (in Ash) | – (Zeilenname bleibt, nur Anzeige „Rübe“) |
 | `Component_Pumpkin` | Kürbis | 214 | `SM_Pumpkin` | Ultimate Farming (in Ash) | – |
 | `Usable_Pepper` | Paprika | 212 | `SM_Pepper` | Ultimate Farming (in Ash) | – |
-| `Component_Cabbage` | Kohl | 753 | `SM_Cabbage_Head` (nutzt `MI_Cabbage_Leafs`) | Eigenbau (aus 294) | `Ash/Items/Food/Cabbage/` |
+| `Component_Cabbage` | Kohl | 753 | `SM_AshCabbage_001` (nutzt `MI_Cabbage_Leafs`) | Eigenbau (aus 294) | `Ash/Items/Food/Cabbage/` |
 | `Usable_RedDrink`, `Usable_BlueDrink`, `Usable_HerbalDrink`, `Usable_FortifiedHerbalDrink`, `Usable_DistilledEssence` | Tränke | 735–747 (je Trank eine Nummer, Auswahl in Aufgabe 3) | Scavengers Heilung | Scavengers (❌, Frage a) | `Vendor/ScavengersLootPack` (nur Health) |
 | Ash-Zusätze: Beeren, Pilze, Kräuter, Flachs, Hanf, Tonkrug, Wasserschlauch | – | – | bleiben wie gebaut (Pflanzen-Kapitel 17.10.) | – | – |
 | Inselkram: Kokosnuss (ganz, halb, verdorben), Banane (auch verdorben), Zucker, Meerwasser, Krabbe (4), Seestern | – | – | fallen weg | – | in `Tools/disabled_items.csv` |
@@ -103,12 +103,14 @@ Die Stationen sind nur aufgelistet. Ihr Modelltausch folgt dem Muster „Gegenst
 
 ## Aufgaben
 
-### Aufgabe 1 – Lager vorbereiten (ohne Ash)
+### Aufgabe 1 – Lager vorbereiten (ohne Ash) – ✅ erledigt 27.10. abends
+**Stand:** Scavengers, Ship und Viking im Lager als ganze Pakete nach `/Game/Vendor/` einsortiert (nicht nur Teilordner – Regel vom 04.10.), Eigenbauten mit `Tools/lager_essen_umziehen.py` nach `/Game/Ash/Items/Food/<Gegenstand>/` mit Ash-Namen, Abhängigkeiten mit `Tools/lager_essen_deps.py`. Einzelheiten in `docs/reference/vendor-migrationen.md` (Eintrag Essen-Umzug).
 Schritte: Eigenbau-Assets im Lager auf die Zielpfade aus Frage b verschieben (Editor-Move, damit die Migration die Pfade mitnimmt); `Tools/lager_deps.py`
 für `HouseForge_01` (FishnMeat, FoodBag_01a), `Ship` (Food), bei Ja zu Frage a auch `ScavengersLootPack` (Food, Health), dazu die Eigenbau-Ordner.
 Prüfung: Abhängigkeitslisten zeigen nur Pakete, die in Ash schon liegen oder mitwandern. Commit: nur Unterlagen.
 
-### Aufgabe 2 – Migration nach Ash (Ash geschlossen)
+### Aufgabe 2 – Migration nach Ash – ✅ erledigt 27.10. abends
+**Stand:** Anders als geplant per Datei-Kopie (`Tools/lager_essen_kopie.py`, 101 Dateien, nichts überschrieben); Ash blieb offen. `check_vendor_migration`: alles lädt, keine fehlenden Verweise.
 Schritte: `Tools/lager_migrate.py` je Teilordner; danach mit offenem Ash `Tools/check_vendor_migration.py`; Zeilen in `docs/reference/vendor-migrationen.md`
 und Herkunft in `docs/reference/lager-lizenzen.md`.
 Prüfung: PASSED je Paket; die Modelle öffnen sich in Ash mit Material. Commit: die migrierten Assets + Unterlagen.
