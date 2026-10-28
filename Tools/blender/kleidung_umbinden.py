@@ -19,6 +19,7 @@ QUELLE, AUS, NAME = args[:3]
 opt = dict(a.split("=", 1) if "=" in a else (a, "1") for a in args[3:])
 TEILE = [t.lower() for t in opt["teile"].split(",")] if "teile" in opt else None
 KOPF = "kopf" in opt
+HALS = "hals" in opt   # 28.10.: hoher Kragen (Wollwams) – auch aus dem Gesichtsnetz drücken und dort dessen Gewichte nehmen
 ABSTAND = float(opt.get("abstand", 0.004))   # m
 WEITE = float(opt.get("weite", 1.0))          # Weite quer zum Knochen (1 = wie im Paket)
 OUT = "G:/Game/Tools/blender/out/kleidung/"
@@ -40,7 +41,7 @@ def welt(o):
 neu_mh = lade(OUT + "MH_Ash_M_Body_voll.fbx")
 mh_arm = next(o for o in neu_mh if o.type == "ARMATURE")
 koerper = next(o for o in neu_mh if o.type == "MESH")
-gesicht_neu = lade(OUT + "MH_Ash_M_K1_Face.fbx") if KOPF else []
+gesicht_neu = lade(OUT + "MH_Ash_M_K1_Face.fbx") if KOPF or HALS else []
 gesicht = max((o for o in gesicht_neu if o.type == "MESH"), key=lambda o: len(o.data.vertices), default=None)
 
 neu = lade(QUELLE)
@@ -229,7 +230,7 @@ for o in stuecke:
     o.data.update()
 
 # 2. aus der Haut drücken (ueber=<fbx,...>: zusätzlich über diese schon umgebundenen Stücke legen, z. B. Hemd über Hose)
-ziele = [gesicht, koerper] if KOPF else [koerper]   # 28.10.: Kopfteile auch aus dem Körper-Hals (Nackenlappen steckte darin)
+ziele = [gesicht, koerper] if KOPF or HALS else [koerper]   # 28.10.: Kopfteile auch aus dem Körper-Hals (Nackenlappen steckte darin)
 for d in (opt["ueber"].split(",") if "ueber" in opt else []):
     ziele += [o for o in lade(d) if o.type == "MESH"]
 # Kopfteile: Ohren sind dünne Lappen, find_nearest landet auf der Rückseite und schiebt nicht -> je Ohr eine konvexe Hülle als Ziel
@@ -463,7 +464,7 @@ for i, p in enumerate(kw):
     kd.insert(p, i)
 kd.balance()
 vg = {g.index: g.name for g in koerper.vertex_groups}
-if KOPF:
+if KOPF or HALS:
     gwelt = welt(gesicht); gk = KDTree(len(gwelt))
     for i, p in enumerate(gwelt):
         gk.insert(p, i)
@@ -493,7 +494,7 @@ for o in stuecke:
         o.parent = mh_arm; o.matrix_parent_inverse = mh_arm.matrix_world.inverted()
         continue
     for v in o.data.vertices:
-        if KOPF:
+        if KOPF or (HALS and gk.find(v.co)[2] < kd.find(v.co)[2]):
             # 28.10.: Gewichte von der Haut des Gesichtsnetzes darunter (Nacken kippte sonst durch den Lappen); FACIAL_* fehlen im
             # Körper-Skelett und hängen am Kopf -> zu head
             gw = {}
