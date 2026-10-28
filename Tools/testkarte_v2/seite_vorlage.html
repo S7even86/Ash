@@ -4,12 +4,12 @@
 <style>
 /* Layout: Skizze der Räume oben, darunter je Raum eine Karte mit Inhalt und Auswahl, wer ihn baut; am Ende die unklaren Teile. */
 :root { --bg:#f2efe8; --fg:#29231f; --mute:#6c6157; --karte:#fbf9f4; --rand:#d8cfc1; --akzent:#1f4e8c; --akzent-fg:#fff;
-  --gut:#2f6b3a; --geht:#8a6a1c; --nein:#8c2f2f; --frei:#e6e0d4;
+  --gut:#2f6b3a; --geht:#8a6a1c; --nein:#8c2f2f; --frei:#e6e0d4; --wiese:#dfe3cf; --gasse:#cdbfa6; --wald:#b9c9a4; --wasser:#b7cde0; --wiese2:#d3dbb8; --sand:#e8dcc2;
   --display:"Cormorant Garamond", Georgia, serif; --text:"Source Sans 3", "Segoe UI", system-ui, sans-serif; --mono:"IBM Plex Mono", Consolas, monospace; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1b1917; --fg:#ece4d8; --mute:#a69a8c; --karte:#252220; --rand:#3d3632; --akzent:#6fa0dc; --akzent-fg:#0e1a2a;
-  --gut:#7ccf8a; --geht:#e0b85a; --nein:#e07a7a; --frei:#2e2a27; color-scheme: dark } }
+  --gut:#7ccf8a; --geht:#e0b85a; --nein:#e07a7a; --frei:#2e2a27; --wiese:#22281f; --gasse:#4a4034; --wald:#2c3d27; --wasser:#22384a; --wiese2:#2f3a26; --sand:#3a3228; color-scheme: dark } }
 :root[data-theme="dark"] { --bg:#1b1917; --fg:#ece4d8; --mute:#a69a8c; --karte:#252220; --rand:#3d3632; --akzent:#6fa0dc; --akzent-fg:#0e1a2a;
-  --gut:#7ccf8a; --geht:#e0b85a; --nein:#e07a7a; --frei:#2e2a27; color-scheme: dark }
+  --gut:#7ccf8a; --geht:#e0b85a; --nein:#e07a7a; --frei:#2e2a27; --wiese:#22281f; --gasse:#4a4034; --wald:#2c3d27; --wasser:#22384a; --wiese2:#2f3a26; --sand:#3a3228; color-scheme: dark }
 body { background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 15px; line-height: 1.5; padding-block: 0 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
 main { max-width: 860px; margin: 0 auto; display: grid; gap: 16px; padding-top: 22px; }
@@ -19,18 +19,23 @@ h3 { font-size: 15px; margin: 8px 0 0; }
 .nr { font-family: var(--mono); font-size: 13px; background: var(--akzent); color: var(--akzent-fg); border-radius: 3px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
 .vorwort, .mute { color: var(--mute); max-width: 72ch; margin: 0; }
 svg { width: 100%; font-family: var(--text); }
-svg .boden { fill: var(--frei); stroke: none; }
-svg .draussen { fill: none; stroke: var(--rand); stroke-width: .6; stroke-dasharray: 2 1.5; }
-svg rect { fill: var(--karte); stroke: var(--akzent); stroke-width: .6; }
-svg .tor { fill: var(--frei); stroke: none; }
-svg .mitte > rect:first-child { fill: var(--akzent); }
+svg .boden { fill: var(--wiese); stroke: none; }
+svg .gasse { fill: none; stroke: var(--gasse); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+svg .flaeche { fill: var(--karte); stroke: var(--akzent); stroke-width: .7; }
+svg .beiwerk { fill: var(--karte); stroke: var(--rand); stroke-width: .6; }
+svg .draussen { fill: none; stroke: var(--mute); stroke-width: .6; stroke-dasharray: 2 1.5; }
+svg .mitte .flaeche { fill: var(--akzent); }
+svg .flaeche.wald { fill: var(--wald); }
+svg .flaeche.wasser { fill: var(--wasser); }
+svg .flaeche.wiese { fill: var(--wiese2); }
+svg .flaeche.sand { fill: var(--sand); }
 svg .mitte text { fill: var(--akzent-fg); }
-svg .frei > rect:first-child { fill: var(--bg); stroke: var(--rand); stroke-dasharray: 2 1.5; }
-svg .claude > rect:first-child { stroke: var(--gut); stroke-width: 1.6; }
-svg .selbst > rect:first-child { stroke: var(--geht); stroke-width: 1.6; }
-svg text { fill: var(--fg); font-size: 6.5px; text-anchor: middle; }
-svg text.n { font-family: var(--mono); font-size: 7px; }
-svg text.m, svg text.d { font-size: 4.5px; fill: var(--mute); }
+svg .frei .flaeche { fill: var(--wiese); stroke: var(--mute); stroke-dasharray: 2 1.5; }
+svg .claude .flaeche { stroke: var(--gut); stroke-width: 1.8; }
+svg .selbst .flaeche { stroke: var(--geht); stroke-width: 1.8; }
+svg text { fill: var(--fg); font-size: 6px; text-anchor: middle; }
+svg text.n { font-family: var(--mono); font-size: 6.5px; }
+svg text.m, svg text.d { font-size: 3.8px; fill: var(--mute); }
 svg .mitte text.m { fill: var(--akzent-fg); }
 svg .mass { stroke: var(--fg); stroke-width: .8; }
 svg text.links { text-anchor: start; }
@@ -52,7 +57,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 </style>
 <main>
   <h1>Testkarte V2 Räume</h1>
-  <p class="vorwort">Aufgabe 1 aus dem Plan vom 28.10. Alle {{SUMME}} Teile der alten L_AshTests sind einem neuen Raum zugeordnet. Bitte je Raum wählen: Stelle ich den Rohbau hin, oder baust du ihn selbst? Der Grundriss ist maßstabsgetreu: jeder Raum 40 × 40 m, dazwischen 8 m breite Wege, Norden oben, der kleine Spalt unten an jedem Raum ist das Tor zum Weg. Ein Tipp auf einen Raum springt zu seiner Karte. Die alte Karte bleibt unverändert, gelöscht wird nichts.</p>
+  <p class="vorwort">Aufgabe 1 aus dem Plan vom 28.10. Alle {{SUMME}} Teile der alten L_AshTests sind einem neuen Raum zugeordnet. Bitte je Raum wählen: Stelle ich den Rohbau hin, oder baust du ihn selbst? Der Grundriss ist ein kleines Dorf im Maßstab: Marktplatz in der Mitte, Gassen zu jedem Raum, jeder Raum in seiner eigenen Form (Arena, Teich, Waldstück, Bauwiese). Norden oben. Ein Tipp auf einen Raum springt zu seiner Karte. Die alte Karte bleibt unverändert, gelöscht wird nichts.</p>
   {{SKIZZE}}
   <div class="legende"><span><b style="border-color:var(--gut)"></b>Claude: Rohbau</span><span><b style="border-color:var(--geht)"></b>du baust selbst</span><span><b style="border-color:var(--rand);border-style:dashed"></b>frei für später</span></div>
   <div class="leiste" id="zahl" aria-live="polite"></div>

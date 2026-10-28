@@ -31,29 +31,43 @@ neu = {  # was V2 zusätzlich neu bekommt (aus dem Entwurf)
 }
 e = html.escape
 keys = list(raeume)
-# Grundriss im Maßstab: 1 Einheit = 1 m, Raster aus umzug.json
-gr = umzug["grundriss"]; Z, W = gr["zelle"], gr["weg"]
-spalten = 1 + max(c for c, _ in gr["lage"].values()); zeilen_n = 1 + max(r for _, r in gr["lage"].values())
-oben = max(h for *_, h in gr["draussen"]) + W          # Platz für die Flächen draußen im Norden
-breite, hoehe = spalten * Z + (spalten + 1) * W, oben + zeilen_n * Z + (zeilen_n + 1) * W + 14
-ecke = lambda c, r: (W + c * (Z + W), oben + W + r * (Z + W))
-svg = [f'<svg viewBox="0 0 {breite} {hoehe}" role="img" aria-label="Grundriss der Testkarte V2, Norden oben, Maßstab in Metern">',
-       f'<rect x="0" y="{oben}" width="{breite}" height="{hoehe - oben - 14}" class="boden"/>']
-for k, ziel, b, h in gr["draussen"]:
-    x, y = ecke(*gr["lage"][k])
-    svg.append(f'<rect x="{x}" y="{y - W - h}" width="{b}" height="{h}" class="draussen"/>'
-               f'<text x="{x + b / 2}" y="{y - W - h / 2 + 2}" class="d">{e(ziel)} ↑</text>')
+# Dorf-Grundriss im Maßstab: 1 Einheit = 1 m, Formen aus umzug.json
+gr = umzug["grundriss"]
+def eckpunkte(f):
+    if f["form"] == "kreis": return [(f["x"] + s * f["r"], f["y"] + t * f["r"]) for s in (-1, 1) for t in (-1, 1)]
+    if f["form"] == "poly": return [tuple(p) for p in f["punkte"]]
+    w = max(f["b"], f["h"]) / 2 * 1.1
+    return [(f["x"] + s * w, f["y"] + t * w) for s in (-1, 1) for t in (-1, 1)]
+def form(f, cls=""):
+    if f["form"] == "kreis": return f'<circle cx="{f["x"]}" cy="{f["y"]}" r="{f["r"]}" class="{cls}"/>'
+    if f["form"] == "poly": return f'<polygon points="{" ".join(f"{x},{y}" for x, y in f["punkte"])}" class="{cls}"/>'
+    return (f'<rect x="{f["x"] - f["b"] / 2}" y="{f["y"] - f["h"] / 2}" width="{f["b"]}" height="{f["h"]}" rx="1.5" '
+            f'transform="rotate({f["dreh"]} {f["x"]} {f["y"]})" class="{cls}"/>')
+def gasse(p):  # weiche Kurve durch die Punkte
+    d = f"M{p[0][0]},{p[0][1]}"
+    for i in range(1, len(p) - 1):
+        mx, my = (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2
+        d += f" Q{p[i][0]},{p[i][1]} {mx},{my}"
+    return d + f" L{p[-1][0]},{p[-1][1]}"
+alle = [pt for f in list(gr["raeume"].values()) + gr["beiwerk"] for pt in eckpunkte(f)]
+x0, y0 = min(x for x, _ in alle) - 6, min(y for _, y in alle) - 6
+x1, y1 = max(x for x, _ in alle) + 6, max(y for _, y in alle) + 14
+svg = [f'<svg viewBox="{x0:.0f} {y0:.0f} {x1 - x0:.0f} {y1 - y0:.0f}" role="img" aria-label="Dorf-Grundriss der Testkarte V2, Norden oben, Maßstab in Metern">',
+       f'<rect x="{x0:.0f}" y="{y0:.0f}" width="{x1 - x0:.0f}" height="{y1 - y0:.0f}" class="boden"/>']
+svg += [f'<path d="{gasse(g)}" class="gasse"/>' for g in gr["gassen"]]
+for f in gr["beiwerk"]:
+    svg.append(form(f, "draussen" if f.get("draussen") else "beiwerk") + f'<text x="{f["x"]}" y="{f["y"] + 1.5}" class="d">{e(f["info"])}</text>')
 for i, k in enumerate(keys):
-    x, y = ecke(*gr["lage"][k])
+    f = gr["raeume"][k]
     kurz = raeume[k].replace("frei: ", "").split(",")[0].split(" und ")[0]
     cls = "frei" if k.startswith("frei") else ("mitte" if k == "mitte" else "raum")
-    svg.append(f'<a href="#r-{k}"><g class="{cls}" data-raum="{k}"><rect x="{x}" y="{y}" width="{Z}" height="{Z}" rx="1.5"/>'
-               f'<rect x="{x + Z / 2 - 4}" y="{y + Z - 1}" width="8" height="2" class="tor"/>'
-               f'<text x="{x + Z / 2}" y="{y + 15}" class="n">{i}</text><text x="{x + Z / 2}" y="{y + 23}">{e(kurz)}</text>'
-               f'<text x="{x + Z / 2}" y="{y + 30}" class="m">{Z} × {Z} m</text></g></a>')
-by = hoehe - 6
-svg.append(f'<line x1="{W}" y1="{by}" x2="{W + 20}" y2="{by}" class="mass"/><text x="{W + 24}" y="{by + 1.5}" class="m links">20 m</text>'
-           f'<text x="{breite - W}" y="{by + 1.5}" class="m rechts">gesamt {breite} × {hoehe - oben - 14} m · N ↑</text></svg>')
+    unter = f["info"] if k.startswith("frei") or k == "mitte" else f'{f["info"]}'
+    svg.append(f'<a href="#r-{k}"><g class="{cls}" data-raum="{k}">{form(f, "flaeche " + f.get("art", ""))}'
+               f'<text x="{f["x"]}" y="{f["y"] - 2}" class="n">{i}</text><text x="{f["x"]}" y="{f["y"] + 5}">{e(kurz)}</text>'
+               f'<text x="{f["x"]}" y="{f["y"] + 10}" class="m">{e(unter)}</text></g></a>')
+by = y1 - 6
+svg.append(f'<line x1="{x0 + 6:.0f}" y1="{by:.0f}" x2="{x0 + 26:.0f}" y2="{by:.0f}" class="mass"/><text x="{x0 + 29:.0f}" y="{by + 1.5:.0f}" class="m links">20 m</text>'
+           f'<text x="{x1 - 6:.0f}" y="{by + 1.5:.0f}" class="m rechts">Norden ↑ · etwa {x1 - x0 - 12:.0f} × {y1 - y0 - 20:.0f} m</text></svg>')
 
 def knoepfe(key, werte, label):
     b = "".join(f'<button type="button" data-wert="{w}">{t}</button>' for w, t in werte)

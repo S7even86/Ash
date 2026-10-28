@@ -60,17 +60,15 @@ Eine neue Testkarte `L_AshTests_V2`, die nach den Kapiteln der [Roadmap](../../R
 | 11 | Materialraum | – | Böden, Wände, Blut-Abziehbilder wie bisher |
 | 12–14 | frei | 10 und Phase 2 | Tod/Grab, Dorf, Zauber |
 
-### Grundriss (28.10., auf Wunsch von S7even)
+### Grundriss: kleines Dorf (28.10.)
 
-Raster statt Kreis: jeder Raum ist 40 × 40 m, dazwischen 8 m breite Wege, gesamt 248 × 152 m. Jeder Raum hat ein Tor zur Südseite. Die Mitte liegt am Kartenursprung. Lage je Raum steht in `Tools/testkarte_v2/umzug.json` (Abschnitt `grundriss`), die Zeichnung auf der [Raum-Seite](https://claude.ai/artifact/StH9PxVmaAraMvuFerv1Cu).
+S7even gefiel das erste Raster optisch nicht. Gewählt: „Platz mit Gassen“, dazu „sei kreativ“. Darum sieht V2 aus wie ein kleines Dorf, nicht wie ein Schachbrett:
 
-| | West | | | | Ost |
-|---|---|---|---|---|---|
-| Nord | 12 frei: Tod | 3 Kampf (dahinter draußen Wolfsfeld, Strecke 120 m) | 2 Waffen | 9 Bewegung | 14 frei: Zauber |
-| Mitte | 11 Materialraum | 1 Kleidung | 0 Mitte | 5 Herstellen | 6 Bauen |
-| Süd | 13 frei: Dorf | 8 Wasser | 7 Essen, Tiere, Feld | 4 Rohstoffe | 10 Schlafen und Klima |
-
-Nachbarn mit Absicht: Kampf neben Waffen, Rohstoffe neben Herstellen und Essen, Herstellen neben Bauen, Wasser neben Essen, Kleidung direkt an der Mitte. Die freien Plätze liegen am Rand, damit sie nach außen wachsen können.
+- **Mitte:** runder Marktplatz (36 m) mit Wegweisern. Von dort führen krumme Gassen (6 m breit) zu jedem Raum.
+- **Jeder Raum hat seine eigene Form:** Kampf ist eine runde Arena im Norden, dahinter draußen Wolfsfeld und Kampfstrecke. Wasser ist ein runder Teich, Rohstoffe ein Waldstück mit freiem Umriss, Bauen eine große Bauwiese mit Hang. Herstellen ist eine Werkstatt mit angebauter Schmiede, Waffen eine Waffenkammer mit 30 m langer Schießbahn.
+- **Nachbarn mit Absicht:** Kleidung und Schlafen nah am Platz, Wasser neben dem Bauernhof, Wald neben Werkstatt und Hof, Werkstatt auf dem Weg zur Bauwiese, Waffenkammer auf dem Weg zur Arena.
+- **Freie Plätze am Rand:** Friedhof (Tod und Grab), Steinkreis (Zauber), Dorf. Sie können nach außen wachsen.
+- Gesamt etwa 270 × 300 m. Alle Maße und Formen stehen in `Tools/testkarte_v2/umzug.json` (Abschnitt `grundriss`), die Zeichnung auf der [Raum-Seite](https://claude.ai/artifact/StH9PxVmaAraMvuFerv1Cu). Der Rohbau nutzt später genau diese Zahlen.
 
 ### Bau-Weg (für den späteren Plan)
 
