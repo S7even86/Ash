@@ -380,3 +380,18 @@ Free Anims Mix wie eingetragen. Genutzt nur von der Test-Figur (`/Game/Ash/Dev/A
 | Ordner | Herkunft | Lizenz | Verwendung |
 |---|---|---|---|
 | `UltraDynamicSky` (Ash `/Game/UltraDynamicSky`, 848 Dateien, 543 MB, gebaut für UE 5.5; Pfad wie vom Hersteller vorgesehen, nicht unter `Vendor/`) | Ultra Dynamic Sky v9.7 / Everett Gunther, ZIP `Downloads/Neuer Ordner/Ok/Ultra Dynamic Sky v9.7 5.5.zip`, direkt nach Ash entpackt (nicht über das Lager) | ❓ nicht im Fab-Export vom 02.10. – Kaufnachweis nennen oder vor Release kaufen | Himmel, Wolken, Nebel und Wetter; ersetzt `Vendor/DynamicVolumetricSky` und `BP_AshWeatherManager` |
+
+## Nachtrag 28.10.2026 (Essen-Umzug, Abgleich mit dem Fab-Export vom 06.10.)
+
+Geprüft gegen `docs/fab-library/fab_library_2026-10-06.csv` und `owned-items_2026-09-28.csv`. Alle Essens-Pakete, aus denen Ash Modelle nutzt:
+
+| Ordner in Ash | Titel / Hersteller | Lizenz | Genutzt für |
+|---|---|---|---|
+| `Vendor/Food_Pack_01` | Food Pack 01 / Patchs (Bibliothek seit 22.10.2024) | ✅ UE-Marketplace-Lizenz | Brot, Beeren, Krüge (Paket 5) |
+| `Vendor/UltimateFarming` | Ultimate Farming / CropCraft Studios (Bibliothek seit 22.10.2024) | ✅ Personal, Professional, UEM | Feldpflanzen, Mais, Rübe, Kürbis, Paprika, Kohl, Beete |
+| `Vendor/Dungeon` (`Medieval_Tavern_Props`) | Dungeon Environment / PackDev | ✅ Personal | gekochtes Ei, rohes Ei |
+| `Vendor/Ship` | Ultimate Ship Package / PackDev | ✅ UEFN-Ref, P, Pro, UEM | Fisch 1 |
+| `Vendor/HouseForge_01/Viking_Village_Props` | House Forge 5.8 (ZIP, Hersteller nicht genannt) | ❓ wie Zeile `HouseForge_01` oben | Fisch 2, Saatsäcke, Maisschrot |
+| `Vendor/ScavengersLootPack` | Scavengers Loot Pack / Michał Orzełek (Platte F:) | ❌ nicht in der Bibliothek, Nutzung erlaubt (S7even 27.10.) | Fleisch, verbranntes und verdorbenes Fleisch |
+
+**Medieval – Vol. 6 – Food and Feast** steht in keinem Fab-Export (letzter Export 06.10., die ZIP kam am 26.10.). Es liegt nur im Lager (`Vendor/MedievalVOL6`), Ash nutzt nichts daraus. Es bleibt ❓: Beim nächsten Fab-Export erneut prüfen.
