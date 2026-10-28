@@ -52,6 +52,12 @@ meshes = [o for o in neu if o.type == "MESH"]
 lod0 = [o for o in meshes if "_lod" not in o.name.lower() or o.name.lower().endswith("_lod0")]
 stuecke = [o for o in lod0 if not TEILE or o.name.lower().split(".")[0] in TEILE]
 print("UMB Stücke", [o.name for o in stuecke], "Skelett", q_arm.name if q_arm else "keins")
+if KOPF:   # 28.10.: ROG-Mütze besteht aus zwei Hälften, nur deckungsgleich -> beim Anpassen klaffte die Mittelnaht am Hinterkopf auf
+    import bmesh
+    for o in stuecke:
+        bm = bmesh.new(); bm.from_mesh(o.data); vor = len(bm.verts)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=max(o.dimensions) / max(o.scale) * 1e-4)
+        print("UMB Naht verbunden", o.name, vor - len(bm.verts), "Punkte"); bm.to_mesh(o.data); bm.free()
 
 
 def kopf_pos(arm, name):
@@ -232,7 +238,7 @@ if KOPF and gesicht:
     gw = welt(gesicht)
     for s in ("L", "R"):
         ids = {g.index for g in gesicht.vertex_groups if g.name.startswith(f"FACIAL_{s}_Ear")}
-        pts = [gw[v.index] for v in gesicht.data.vertices if any(g.group in ids and g.weight > 0.3 for g in v.groups)]
+        pts = [gw[v.index] for v in gesicht.data.vertices if any(g.group in ids and g.weight > 0.05 for g in v.groups)]   # 28.10.: mit Ohrläppchen
         if len(pts) < 4:
             continue
         bm = bmesh.new()
@@ -298,6 +304,26 @@ for ziel in ziele:
             if ort is not None and dist < 0.06 and v.co.z <= bis and (v.co - ort).dot(nrm) < luft:
                 v.co = ort + nrm * luft
         o.data.update()
+# Kopfteile: Nackenlappen hinten unten an den Hals legen (S7even 28.10.: „hinten am Nacken steht die Mütze total ab“), Ziel 8 mm über der Haut,
+# fließend ab Kopfgelenk + 6 cm abwärts
+if KOPF:
+    hz = kopf_pos(mh_arm, "head").z
+    hw_, hp_ = welt(gesicht), [list(p.vertices) for p in gesicht.data.polygons]   # Gesicht trägt Hals und Nacken bis zum Kragen
+    hals = BVHTree.FromPolygons(hw_, hp_)
+    for o in stuecke:
+        kanten, n = nachbarn(o), len(o.data.vertices)
+        d = np.zeros((n, 3)); zahl = 0
+        for v in o.data.vertices:
+            f = min(1.0, max(0.0, (hz + 0.06 - v.co.z) / 0.06))
+            if f <= 0 or v.co.y < 0.0:   # nur hinten (+y)
+                continue
+            ort, nrm, idx, dist = hals.find_nearest(v.co)
+            if ort is not None and 0.012 < dist < 0.04:   # nur abstehende Teile in der Nähe, nichts zur Schulter ziehen
+                d[v.index] = tuple((ort + (v.co - ort).normalized() * 0.008 - v.co) * f); zahl += 1
+        g = glaetten(d, kanten, n, 6)
+        co = np.zeros(n * 3); o.data.vertices.foreach_get("co", co)
+        o.data.vertices.foreach_set("co", (co.reshape(-1, 3) + g).ravel()); o.data.update()
+        print("UMB Nackenlappen angelegt", zahl, "Punkte, Kopfgelenk z", round(hz, 3))
 # unter=<fbx,...>: dieses Stück unter jene legen (Hose unter das Hemd): wo das obere Stück nah ist, Punkt höchstens bis 6 mm unter
 # dessen Höhe über der Haut, notfalls bis 1 cm in die Haut (dort blendet die Körpermaske die Haut aus)
 if "unter" in opt:
@@ -460,7 +486,17 @@ for o in stuecke:
         continue
     for v in o.data.vertices:
         if KOPF:
-            gruppe("head").add([v.index], 1.0, "REPLACE"); continue
+            f = min(1.0, max(0.0, (v.co.z - kopf_pos(mh_arm, "head").z) / 0.05))   # unter dem Kopfgelenk: Hals-Gewichte von der Haut
+            if f >= 1.0:
+                gruppe("head").add([v.index], 1.0, "REPLACE"); continue
+            gw = {"head": f}
+            for co, idx, dist in kd.find_n(v.co, 6):
+                for ge in koerper.data.vertices[idx].groups:
+                    gw[vg[ge.group]] = gw.get(vg[ge.group], 0.0) + ge.weight * (1 - f) / 6
+            s_ = sum(gw.values()) or 1.0
+            for n_, w in sorted(gw.items(), key=lambda x: -x[1])[:8]:
+                gruppe(n_).add([v.index], w / s_, "REPLACE")
+            continue
         nahe = kd.find_n(v.co, 6)
         gw = {}
         for co, idx, dist in nahe:
