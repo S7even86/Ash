@@ -8,9 +8,10 @@ Die neue Karte `L_AshTests_V2` mit 15 Räumen nach Kapiteln, dem neuen Himmel au
 
 ## Voraussetzungen
 
-- Kein anderes Kapitel baut gerade im Editor (Entscheidung 0010). Der Bau ist ein eigenes Kapitel.
+- Gebaut wird nebenbei (S7even 28.10.): Aufgabe 1 sofort ohne Editor, die Aufgaben 2–5 nur, wenn kein anderes Kapitel im Editor baut (Entscheidung 0010).
 - Vor jedem Skript: Play aus, `L_AshTests` gespeichert. Nur kleine Stücke, kein Play bei ausgeschaltetem Bildschirm.
-- Antworten von S7even auf die drei offenen Fragen. Bis dahin gelten die Vorschläge unten.
+- Prüfungen laufen bis zum Umstieg ihrer Gruppe weiter auf der alten Karte (S7even 28.10.).
+- Wer welche Räume baut, entscheidet S7even nach Aufgabe 1 an der Raum-Skizze.
 
 ## Aufgaben
 

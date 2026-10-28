@@ -79,5 +79,5 @@ Eine neue Testkarte `L_AshTests_V2`, die nach den Kapiteln der [Roadmap](../../R
 
 1. ~~Himmel~~ – entschieden 28.10.: neuer Himmel aus Kapitel 12 (siehe Vorgaben).
 2. Welche der Räume baut S7even lieber selbst von Hand, welche stellt Claude als Rohbau?
-3. Wann wird gebaut: als eigenes Bau-Kapitel nach dem nächsten Handtest, oder nebenbei, wenn gerade kein Kapitel im Editor arbeitet?
-4. Sollen die Prüfungen weiter auf der alten Karte laufen dürfen, solange V2 wächst, oder nur noch auf V2?
+3. ~~Wann gebaut wird~~ – entschieden 28.10.: nebenbei. Aufgabe 1 läuft ohne Editor sofort, der Rest immer dann, wenn kein anderes Kapitel im Editor baut.
+4. ~~Prüfungen während des Umbaus~~ – entschieden 28.10.: alle Prüfungen laufen weiter auf der alten Karte. Erst wenn eine Gruppe umgestellt und auf V2 grün ist, läuft sie nur noch auf V2.
