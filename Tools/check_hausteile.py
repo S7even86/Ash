@@ -328,6 +328,24 @@ else:
             soll(st["pfeiler"] is not None, "Pfeiler steht am Ash-Andockpunkt (gestützt, nicht entfernt)")
             soll(st["wand"] is not None and mesh(st["wand"]) == MESH["wall"]["Prim"], "Stroh-Wand steht auf dem Holz-Fundament")
 
+        def s_ecke():   # 28.10. Handtest: Wand über Eck/auf Wand gesperrt (dicke House-Forge-Wände trafen das ESRPG-Prüffeld)
+            quer = next(t for t in punkte(st["fund"], "WallSocket")
+                        if abs(((t.rotation.rotator().yaw - st["wand_tf"].rotation.rotator().yaw) % 180) - 90) < 1)
+            b = bau(welten()[0])
+            for name_, tf, frei in (("über Eck", quer, True), ("auf der Wand", punkte(st["wand"], "WallSocket")[0], True), ("doppelt", st["wand_tf"], False)):
+                # echte Bau-Vorschau an den Andockpunkt, dann wie im Spiel CheckBuildStatus (Stütze + Prüffeld gegen Nachbarteile)
+                b.call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile("wall", "Prim")),))
+                v = b.get_editor_property("BuildingObject")
+                v.set_actor_location_and_rotation(tf.translation, tf.rotation.rotator(), False, True)
+                if name_ == "über Eck":   # 28.10. Handtest: Setz-Hinweis zeigte den Zeilennamen statt des Namens
+                    h_ = pc(welten()[0]).get_hud().get_editor_property("HUD").get_editor_property("PlaceHint")   # WBP_AshHUD.PlaceHint
+                    h_.call_method("Refresh")
+                    t_ = str(h_.get_editor_property("NameText").get_text())
+                    soll(t_ in (name("wall", "Prim").upper(), name("wall", "Prim", "en").upper()), f"Setz-Hinweis zeigt {t_}")
+                ok = v.call_method("CheckBuildStatus", (None,))
+                soll(bool(ok) == frei, f"Stroh-Wand {name_} neben Stroh-Wand: setzbar {ok} (erwartet {frei})")
+                b.call_method("CancelBuild")
+
         def s_abriss():
             soll(bool(bau(welten()[0]).call_method("TryDestruct", (st["fund"],))), "TryDestruct Fundament")
 
@@ -336,7 +354,7 @@ else:
             soll(naechstes("pillar01", st["pfeiler_tf"].translation, 5.0) is None, "Pfeiler fällt mit dem Fundament (Ash-Andockpunkt)")
             soll(naechstes("wall", st["wand_tf"].translation, 5.0) is None, "Wand fällt mit dem Fundament")
 
-        STEPS = [(4.0, s_fundament), (5.0, s_punkte), (6.5, s_stehen), (7.0, s_abriss), (8.5, s_weg), (9.0, None)]
+        STEPS = [(4.0, s_fundament), (5.0, s_punkte), (6.5, s_stehen), (7.0, s_ecke), (8.0, s_abriss), (9.5, s_weg), (10.0, None)]
     else:
         raise RuntimeError(f"{TAG}: unbekannter Teil {TEIL}")
     VORHER = cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"]))

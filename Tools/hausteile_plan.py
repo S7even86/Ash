@@ -229,6 +229,10 @@ KOLLISION = {
     'windowlarc': ((-6.7, -19.7, 8.8), (7.7, 17.2, 26.5)),
     'windowrarc': ((-6.7, 19.7, 8.8), (7.7, 17.2, 26.5)),
 }
+# 28.10. Handtest (Wand an Wand nicht setzbar): House-Forge-Wände sind bis 47 cm dick und ragen unten bis 62 cm über ihr Feld –
+# das geerbte ESRPG-Prüffeld (130, 5, 130) traf an jeder Ecke und beim Stapeln die Nachbarwand. Halbe Länge < 150 − 47, halbe Höhe < 150 − 62.
+for _f in ('wall', 'wallv2', 'wallwindow', 'wallwindowv2', 'wallwindowlarge', 'wallwindowarc', 'doorway', 'doorwayarc', 'walltril', 'walltrir', 'fencefoundation'):
+    KOLLISION[_f] = ((0, 0, 0), (95, 5, 80))
 STUETZE = {}    # Form -> [(x, y, z), …] der SupportChecker; alle Formen erben die ESRPG-Stützen (Vorab 28.10.)
 # geerbte Komponenten verschieben: Form -> {Bauteil: (x, y, z, gier oder None)}
 VERSCHIEBEN = {'doorway': {'DoorAxis': (53, 8, -34, None), 'DoorSocket': (0, 0, 0, None)}, 'doorwayarc': {'DoorAxis': (53, 8, -34, None), 'DoorSocket': (0, 0, 0, None)}, 'wallwindow': {'WindowSocket': (24, 7, 3, -90)}, 'wallwindowv2': {'WindowSocket': (24, 7, 3, -90)}, 'ceiling': {'FloorSocket': (0, 0, 3, None)}}

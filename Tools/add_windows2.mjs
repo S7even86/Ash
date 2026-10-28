@@ -23,6 +23,7 @@ const ICON = n => `"/Game/Ash/UI/Icons/T_AshIcon_UI_${n}.T_AshIcon_UI_${n}"`;
 const PROF_C = `"/Game/Ash/Systems/Crafting/AC_AshProfessions.AC_AshProfessions_C"`;
 const BUILD_C = `"/Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent.BP_BuildingComponent_C"`;
 const DT_ITEMS = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items";
+const DT_BUILD = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects";
 const BOOL = '(PinCategory="bool")', INT = '(PinCategory="int")', FLOAT = '(PinCategory="real",PinSubCategory="double")';
 const TEXT = '(PinCategory="text")', NAME = '(PinCategory="name")', STRING = '(PinCategory="string")';
 const arr = t => t.slice(0, -1) + ",ContainerType=Array)";
@@ -633,14 +634,22 @@ add({
   ${SETV("FlagBlocked", "Blocked")}
   ${VISIF(V("FlagText"), "Blocked", "HitTestInvisible")})`],
     ["Refresh", `(fn Refresh ()
-  ; ESRPG-Platzierung: Bauteil am Mauszeiger = BuildingObject der BuildingComponent (am PlayerController); Name aus DT_Items
+  ; ESRPG-Platzierung: Bauteil am Mauszeiger = BuildingObject der BuildingComponent (am PlayerController); Name aus der
+  ; Spalte Name der Bauzeile (DT_BuildingObjects) – 28.10. Handtest: vorher Zeilenname (BUILDING_ASH_PRIM_DOORFRAME)
   (bind bc (Utilities|Casting|CastToBP_BuildingComponent :Object (Actor|GetComponentbyClass :self (Widget|GetOwningPlayer) :ComponentClass ${BUILD_C}))
     (:then
       (bind obj (BuildingComponent|Other|GetBuildingObject :self bc))
       (if (Utilities|IsValidClass (Utilities|GetClass obj))
         (bind (dtbl row) (Utilities|Struct|BreakDataTableRowHandle (Class|BPBuildingBaseObject|GetBuildingObjectHandle obj)))
-        ${SETTEXT(V("NameText"), UP(TXT("(Utilities|String|ToString(Name) row)")))}
-        ${VIS("self", "HitTestInvisible")}
+        (bind info (Utilities|GetDataTableRow :DataTable "${DT_BUILD}" :RowName row)
+          (:then
+            (bind (bHandle bName bClass bIcon bDesc bMesh bDestr bDur bDmg bSockets bCorr bBp bUpObj bUpBp bRepBp bRepF bRot bHandles)
+              (Utilities|Struct|BreakSTRBuildingObjectSettings info))
+            ${SETTEXT(V("NameText"), UP("bName"))}
+            ${VIS("self", "HitTestInvisible")})
+          (:RowNotFound
+            ${SETTEXT(V("NameText"), UP(TXT("(Utilities|String|ToString(Name) row)")))}
+            ${VIS("self", "HitTestInvisible")}))
         (else ${VIS("self", "Collapsed")})))
     (:CastFailed ${VIS("self", "Collapsed")})))`]],
   eventgraph: `(event UserInterface|EventConstruct
