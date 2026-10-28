@@ -10,7 +10,8 @@ TAG = "ASH-KLEIN"
 F = "/Game/Ash/Items/Food/"
 UF = "/Game/Vendor/UltimateFarming/Meshes/"
 # Mais und Rübe verloren hier die Farbe (Neuaufbau aus der Modellbeschreibung). Sie laufen über Blender: UF-Modell als FBX nach
-# G:/AshLager/Quellen/Klein/, Tools/blender_skalieren.py (Mais 28 cm – S7even 28.10.: 22 „etwas zu klein“ –, Rübe 18 cm), Import als SM_AshCorn_002/SM_AshTurnip_002 mit
+# G:/AshLager/Quellen/Klein/, Tools/blender_skalieren.py (Mais 22, Rübe 18 cm; Bau-Skalierung der Modelle muss 1 sein – ein Rest 0,42/0,56 vom
+# Versuch 28.10. früh ließ beide im Spiel auf 9 bzw. 10 cm schrumpfen, get_bounding_box zeigt das nicht), Import als SM_AshCorn_002/SM_AshTurnip_002 mit
 # import_uniform_scale 100 und dem UF-Material. Die alten _001-Kopien sind unbenutzt (Löschen nur mit Ja von S7even).
 PLAN = [   # (Quelle, Ziel, längste Seite in cm)
     (UF + "SM_Pumpkin", F + "Pumpkin/SM_AshPumpkin_001", 35.0),

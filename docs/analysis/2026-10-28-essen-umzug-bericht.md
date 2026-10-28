@@ -16,7 +16,7 @@ Am 28.10. lief die Fortsetzung A–E ohne S7even. Alles daraus ist ein **Vorschl
 - Wilde Feldfrüchte als Sammelpflanzen fürs Tal (0e95b72d4).
 
 **28.10. ohne S7even (Fortsetzung A–E)**
-- **A1:** Bodenmodelle auf echte Größe: Mais 22 cm (nach dem Handtest auf 28 cm, S7even: „etwas zu klein“), Kürbis 35, Rübe 18, gekochtes Ei 13, Maisschrot-Sack 40 (fb52efcaa, 9582f169c). Mais und Rübe liefen über Blender (ce178d526).
+- **A1:** Bodenmodelle auf echte Größe: Mais 22 cm, Kürbis 35, Rübe 18, gekochtes Ei 13, Maisschrot-Sack 40 (fb52efcaa, 9582f169c). Mais und Rübe liefen über Blender (ce178d526).
 - **A2:** fünf Samensäcke, 15 cm, je eigene Kornfarbe (ce178d526).
 - **A3:** Beete klein, mittel und groß aus dem Ultimate-Farming-Pflanzkasten mit Holzrahmen. Die Erde liegt auf Höhe der Pflanzsockel, dazu eine dunklere Dünger-Schicht (5d556ecb5).
 - **A4:** Futterstellen als Holztrog, leer und voll: beim Schwein mit Rüben, beim Huhn mit Körnern. Dünger ist ein Jutesack, die Gießkanne am Boden eine Tonkanne (0d69ba9a4).
@@ -53,9 +53,12 @@ Am 28.10. lief die Fortsetzung A–E ohne S7even. Alles daraus ist ein **Vorschl
 - **Pflanzkasten-Material:** `MI_Planter_D` von Ultimate Farming hebt die Erde über World Position Offset zu Spitzen an. Für die Beete taugt es nicht.
 - **Editor und Spiel:** Bau-Objekte zeigen im Editor ihre Blueprint-Vorlage, im Spiel das Tabellenmodell. Beide sollten gleich sein.
 - **Was ESRPG je Objekt freigibt:** Wachstumszeit, Beet-Verweis und Gieß-Stand sind nur im Blueprint einstellbar. Eine Pflanze lässt sich nicht im Editor vorab ins Beet setzen. Dünger beschleunigt das Wachstum 20-fach.
+- **Bau-Skalierung prüfen:** `get_lod_build_settings(...).build_scale3d` muss 1 sein. Ein Versuch, der „nichts bewirkt“, kann trotzdem im Modell bleiben und beim Zeichnen wirken. Beim Ersetzen per Import bleibt er erhalten.
 - **Probeobjekte:** Wer im Editor ein Objekt setzt und wieder löscht, markiert `L_AshTests` als geändert, obwohl sich nichts geändert hat.
 
 ## Fehler
+
+- Nach dem Handtest (S7even: Maiskolben „etwas zu klein“): Mais und Rübe waren im Spiel nur 9 bzw. 10 cm groß. Grund war ein Rest vom Versuch mit der Bau-Skalierung (0,42 bzw. 0,56) im Modell. Beim Zeichnen wirkte er, `get_bounding_box` zeigte ihn nicht, und der Neu-Import übernahm ihn. Deshalb zielte auch die Symbol-Kamera daneben. Behoben 28.10.: Bau-Skalierung 1, Mais 22 cm, Rübe 18 cm.
 
 - A1: Mais und Rübe waren nach dem Verkleinern grau, erst der Weg über Blender half.
 - A3: Beete kamen erst 100-mal zu groß an. Die Dünger-Schicht war bunt (ESRPG-Palette). Im Editor war zuerst noch das ESRPG-Modell zu sehen.
@@ -73,7 +76,6 @@ Am 28.10. lief die Fortsetzung A–E ohne S7even. Alles daraus ist ein **Vorschl
   - Größe der Bodenmodelle
   - Nährwerte und Verderben
 - **Gießkanne in der Hand:** noch das ESRPG-Modell.
-- **Mais-Symbol:** zeigt den Kolben angeschnitten; `render_icons.py` misst die Bildfüllung beim schmalen Kolben zu klein.
 - **Unbenutzte Kopien:** `SM_AshCorn_001` und `SM_AshTurnip_001` löschen (nur mit Ja von S7even).
 - **Kein Mörser:** Im Lager liegt kein Mörser-Modell, Station Mörser bleibt ESRPG.
 - **Food and Feast:** Lizenz ❓, Ash nutzt nichts daraus.
