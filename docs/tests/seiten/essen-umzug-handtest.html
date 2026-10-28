@@ -98,9 +98,9 @@ const B = t => `<span class="bek">Bekannt: ${t}</span>`;
 const GRUPPEN = [
   { id: "A", titel: "A · Essen ansehen", hint: "Raum Herstellen, Kiste „Zutaten aller Stationen“", punkte: [
     { nr: "A1", ort: "Raum Bauen, Bereich „Essen und Feld“", so: "Tische, Körbe, Kiste und Sack ansehen, einzelne Sachen aufheben und wieder fallen lassen.",
-      erw: `Neue Modelle: Fleisch roh ${N(729)} und gebraten ${N(730)}, Fisch ${N(556)} und ${N(558)}, ein einzelnes Ei ${N(749)}, Maiskolben ${N(199)}, Sack mit gelbem Korn ${N(759)}, Rübe ${N(217)}. Nichts schwebt oder steckt im Boden. ${B("Mais (52 cm) und Maissack (59 cm) sind zu groß.")}` },
+      erw: `Neue Modelle: Fleisch roh ${N(729)} und gebraten ${N(730)}, Fisch ${N(556)} und ${N(558)}, ein einzelnes Ei ${N(749)}, Maiskolben ${N(199)}, Sack mit gelbem Korn ${N(759)}, Rübe ${N(217)}. Nichts schwebt oder steckt im Boden. Seit 28.10. in echter Größe: Mais 22 cm, Kürbis 35, Rübe 18, gekochtes Ei 13, Maissack 40.` },
     { nr: "A2", ort: "Inventar", so: "Namen der Essenssachen lesen.",
-      erw: `Deutsch: „Rohes Fleisch“, „Gebratenes Fleisch“, „Ei“, „Mais“, „Geschroteter Mais“, „Rübe“. ${B("Die Fische heißen noch „Blauer“ und „Orangefarbener Fisch“, verdorbenes Fleisch heißt noch „Spoiled Meat“.")}` },
+      erw: `Deutsch: „Rohes Fleisch“, „Gebratenes Fleisch“, „Ei“, „Mais“, „Geschroteter Mais“, „Rübe“, „Verdorbenes Fleisch“, Fische „Forelle“ und „Barsch“ (gebraten „Gebratene Forelle“, „Gebratener Barsch“). Beim Darüberfahren stehen die Wirkungen auf Deutsch („Sofort: …“).` },
   ]},
   { id: "B", titel: "B · Lagerfeuer", hint: "Raum Herstellen", punkte: [
     { nr: "B1", ort: "Lagerfeuer", so: "Rohes Fleisch braten, das Ergebnis noch einmal ins Feuer legen.",
@@ -108,12 +108,12 @@ const GRUPPEN = [
     { nr: "B2", ort: "Lagerfeuer", so: "Fisch 1 und Fisch 2 braten, beide fallen lassen.",
       erw: `Fisch 1 wird zum gebratenen Fisch ${N(701)}, Fisch 2 zum goldbraunen Fisch ${N(754)}.` },
     { nr: "B3", ort: "Lagerfeuer", so: "Ei braten, „Gekochtes Ei“ fallen lassen und danach essen.",
-      erw: `Das Rezept „Gekochtes Ei“ steht in der Liste. Das Ergebnis ist das aufgeschlagene Ei ${N(172)}, Essen stillt den Hunger. ${B("Das Ei ist 30 cm groß.")}` },
+      erw: `Das Rezept „Gekochtes Ei“ steht in der Liste. Das Ergebnis ist das aufgeschlagene Ei ${N(172)}, Essen stillt den Hunger, das Ei ist jetzt 13 cm groß.` },
     { nr: "B4", ort: "Lagerfeuer", so: "Die Rezeptliste ansehen.",
       erw: "Nur noch zwei Fisch-Rezepte, keins für Fisch 3 oder 4 und keins für Krabbe." },
   ]},
-  { id: "C", titel: "C · Verderben", hint: "dauert 5 Minuten", punkte: [
-    { nr: "C1", ort: "Inventar", so: "Rohes Fleisch und einen Fisch 5 Minuten im Inventar lassen, dann fallen lassen.",
+  { id: "C", titel: "C · Verderben", hint: "dauert 20 Minuten (seit 28.10.)", punkte: [
+    { nr: "C1", ort: "Inventar", so: "Rohes Fleisch und einen Fisch 20 Minuten im Inventar lassen, dann fallen lassen (gebraten: 40 Minuten).",
       erw: `Beides wird zu verdorbenem Fleisch, grau-grün mit Schimmelflecken ${N(752)}. Der Fisch verschwindet nicht mehr einfach.` },
   ]},
   { id: "D", titel: "D · Feld", hint: "Raum Bauen; Bauen braucht eine Fahne in der Nähe", punkte: [
@@ -130,11 +130,25 @@ const GRUPPEN = [
     { nr: "D7", ort: "Bereich „Essen und Feld“, Spalte „reif (ernten)“", so: "Die wilde Mais-, Rüben-, Kürbis-, Paprika- und Kohlpflanze mit E ernten.",
       erw: "Mais gibt 2–4 Kolben und Fasern, Rübe 1–2, Kürbis 1, Paprika 1–2, Kohl 1, manchmal einen Samen. Mais, Kürbis und Paprika bleiben abgeerntet stehen, Rübe und Kohl verschwinden. Nach 20 Minuten sind sie wieder da." },
     { nr: "D6", ort: "Beet", so: "Größe der reifen Pflanzen neben der Figur ansehen.",
-      erw: `Passt zum Beet und zur Figur. ${B("Der reife Mais ist 3,6 m hoch – bitte in der Notiz sagen, ob das zu groß ist.")}` },
+      erw: `Passt zum Beet und zur Figur. ${B("Mais 3,6 m hoch, Kürbis 2,8 m und Kohl 2 m breit, Rübe 1,1 m – im Beet überlappen sie (Pflanzplätze 80 cm auseinander). Vorschlag: im Beet halb so groß. Bitte in der Notiz sagen.")}` },
   ]},
   { id: "E", titel: "E · Koop in zwei Fenstern", hint: "Pfeil neben ▶ → Standalone Game, 2 Spieler", punkte: [
     { nr: "E1", ort: "Raum Bauen, zwei Fenster", so: "Ein Spieler sät und erntet, der zweite sieht zu.",
       erw: "Der zweite Spieler sieht dieselben Wachstumsstufen und danach das Geerntet-Modell." },
+  ]},
+  { id: "G", titel: "G · Neu in der Nacht 28.10.", hint: "Raum Bauen, Ostseite: Ecke „Kochen und Anbau“ (Lagerfeuer, Kiste, drei Beete)", punkte: [
+    { nr: "G1", ort: "Ecke „Kochen und Anbau“", so: "Die drei Beete (klein, mittel, groß) ansehen, im Editor und im Spiel.",
+      erw: "Holzrahmen mit brauner Erde (Ultimate-Farming-Pflanzkasten), Erde etwa auf Rahmenhöhe, außen ein Erdrand. Keine bunten Felder, keine Erdspitzen. Editor und Spiel zeigen dasselbe." },
+    { nr: "G2", ort: "Beet", so: "Samen aus der Kiste säen, mit der Gießkanne gießen (Kanne vorher an Wasser füllen).",
+      erw: "Die Erde wird beim Gießen dunkler und glänzt, nach dem Antrocknen wieder hell. Ohne Dünger reif nach etwa 5 Minuten." },
+    { nr: "G3", ort: "Beet", so: "Dünger aus der Kiste ins Beet legen (E am Beet).",
+      erw: "Eine dunklere Erdschicht blendet ein, die Pflanzen wachsen etwa 20-mal schneller (3 Minuten lang)." },
+    { nr: "G4", ort: "Raum Bauen", so: "Schweine- und Hühnertrog aus der Kiste setzen, Rüben bzw. geschroteten Mais hineinlegen.",
+      erw: "Leer: Holztrog. Voll: Schweinetrog mit Rüben, Hühnertrog mit Körnern. Hühner und Schweine (falls da) gehen zum Trog. Der Hühnertrog steht jetzt am Boden statt als Hängekasten." },
+    { nr: "G5", ort: "Inventar", so: "Samen, Dünger und Gießkanne ansehen und fallen lassen.",
+      erw: "Eigene Symbole; am Boden: Saatsäckchen 15 cm mit Kornfarbe je Sorte, Dünger als verschmutzter Jutesack, Gießkanne als Tonkanne. In der Hand ist die Gießkanne noch die ESRPG-Kanne." },
+    { nr: "G6", ort: "Bau-Menü", so: "Beete, Futterstellen und Pflanzen im Bau-Menü ansehen.",
+      erw: "Eigene Bau-Symbole: Beete mit Holzrahmen, Tröge, reife Pflanzen statt Samentüten." },
   ]},
   { id: "F", titel: "F · Angeln", hint: "nur, wenn ein Angelplatz da ist", punkte: [
     { nr: "F1", ort: "Angelplatz", so: "Ein paar Mal angeln.",

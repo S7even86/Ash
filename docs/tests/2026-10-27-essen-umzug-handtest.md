@@ -11,13 +11,13 @@ Urteile: passt / falsch / später
 
 | Nr. | Ort | So geht's | Erwartet | Urteil |
 |---|---|---|---|---|
-| A1 | Raum Bauen, Bereich „Essen und Feld“ | Tische, Körbe, Kiste und Sack ansehen, einzelne Sachen aufheben und wieder fallen lassen | Neue Modelle: Fleisch (729/730), Fisch (556/558), einzelnes Ei (749), Maiskolben (199), Sack mit gelbem Korn (759), Rübe (217). Nichts schwebt oder steckt im Boden. Bekannt: Mais 52 cm und Maissack 59 cm sind zu groß | |
-| A2 | Inventar | Namen der Essenssachen lesen | Deutsch: „Rohes Fleisch“, „Gebratenes Fleisch“, „Ei“, „Mais“, „Geschroteter Mais“, „Rübe“. Bekannt: Fische heißen noch „Blauer“/„Orangefarbener Fisch“, verdorbenes Fleisch noch „Spoiled Meat“ | |
+| A1 | Raum Bauen, Bereich „Essen und Feld“ | Tische, Körbe, Kiste und Sack ansehen, einzelne Sachen aufheben und wieder fallen lassen | Neue Modelle: Fleisch (729/730), Fisch (556/558), einzelnes Ei (749), Maiskolben (199), Sack mit gelbem Korn (759), Rübe (217). Nichts schwebt oder steckt im Boden. seit 28.10. echte Größe (Mais 22, Kürbis 35, Rübe 18, Ei 13, Maissack 40 cm) | |
+| A2 | Inventar | Namen der Essenssachen lesen | Deutsch: „Rohes Fleisch“, „Gebratenes Fleisch“, „Ei“, „Mais“, „Geschroteter Mais“, „Rübe“. dazu „Verdorbenes Fleisch“, „Forelle“, „Barsch“; Wirkungstexte deutsch | |
 | B1 | Raum Herstellen, Lagerfeuer | Rohes Fleisch braten, das Ergebnis noch einmal ins Feuer legen | Erst gebratenes Fleisch (730), dann verbranntes Fleisch: dunkel verkohlt (748) | |
 | B2 | Lagerfeuer | Fisch 1 und Fisch 2 braten, beide fallen lassen | Fisch 1 wird zum gebratenen Fisch (701), Fisch 2 zum goldbraunen Fisch (754) | |
 | B3 | Lagerfeuer | Ei braten, „Gekochtes Ei“ fallen lassen und dann essen | Rezept „Gekochtes Ei“ in der Liste; Ergebnis ist das aufgeschlagene Ei (172, bekannt: 30 cm groß); Essen stillt den Hunger | |
 | B4 | Lagerfeuer | Rezeptliste ansehen | Nur noch zwei Fisch-Rezepte, keins für Fisch 3/4 und keins für Krabbe | |
-| C1 | Inventar | Rohes Fleisch und einen Fisch 5 min im Inventar lassen, dann fallen lassen | Beides wird zu verdorbenem Fleisch: grau-grün mit Schimmelflecken (752); Fisch verschwindet nicht mehr einfach | |
+| C1 | Inventar | Rohes Fleisch und einen Fisch 20 min im Inventar lassen (gebraten 40 min), dann fallen lassen | Beides wird zu verdorbenem Fleisch: grau-grün mit Schimmelflecken (752); Fisch verschwindet nicht mehr einfach | |
 | D1 | Raum Bauen, Werkbank | Kleines Beet herstellen (Bretter, Leinen, Lehm aus der Kiste) und im Raum Bauen setzen | Beet lässt sich setzen (Bauen braucht eine Fahne in der Nähe) | |
 | D2 | Beet | Mais, Rübe, Kürbis, Paprika und Kohl säen | Die Bau-Vorschau zeigt je die reife Pflanze: Mais (326), Rübe (521), Kürbis (460), Paprika (437), Kohl (294) | |
 | D3 | Bereich „Essen und Feld“, Feld (oder eigenes Beet) | Stufen nebeneinander ansehen; am eigenen Beet beim Wachsen zusehen (5 min, mit Dünger schneller) | Mais: Setzling (330) → kleiner Mais (328) → reif (326). Rübe: 524 → 523 → 521. Kürbis: Ranke ohne Frucht (461) → 461 → mit Kürbis (460). Paprika: Setzling (446) → Blüte (438) → reif (437). Kohl: 297 → 296 → 294 | |
@@ -28,3 +28,9 @@ Urteile: passt / falsch / später
 | E1 | Zwei Fenster (Standalone, 2 Spieler) | Ein Spieler sät und erntet, der zweite sieht zu | Der zweite Spieler sieht dieselben Wachstumsstufen und das Geerntet-Modell | |
 | F1 | Angelplatz (falls vorhanden) | Ein paar Mal angeln | Nur Fisch 1 und Fisch 2 | |
 | F2 | Beliebig | Prüfung `node Tools/check_disabled.mjs` (macht Claude) | DISABLED CHECK PASSED: kein Inselkram, kein Fisch 3/4 mehr über Rezepte, Beute oder Händler | passt (27.10., Claude) |
+| G1 | Raum Bauen, Ostseite, Ecke „Kochen und Anbau“ | Die drei Beete ansehen, im Editor und im Spiel | Holzrahmen mit brauner Erde, keine bunten Felder, keine Erdspitzen; Editor und Spiel gleich | |
+| G2 | Beet | Samen aus der Kiste säen, gießen (Kanne an Wasser füllen) | Erde beim Gießen dunkler und glänzend; reif nach etwa 5 min | |
+| G3 | Beet | Dünger ins Beet legen (E am Beet) | Dunklere Erdschicht blendet ein, Wachstum etwa 20-mal schneller (3 min lang) | |
+| G4 | Raum Bauen | Schweine- und Hühnertrog setzen, Rüben bzw. Maisschrot hineinlegen | Leer Holztrog, voll mit Rüben bzw. Körnern; Tiere gehen zum Trog | |
+| G5 | Inventar | Samen, Dünger, Gießkanne ansehen und fallen lassen | Eigene Symbole; Saatsäckchen 15 cm, Dünger-Jutesack, Tonkanne (in der Hand noch ESRPG-Kanne) | |
+| G6 | Bau-Menü | Beete, Futterstellen, Pflanzen | Eigene Bau-Symbole | |

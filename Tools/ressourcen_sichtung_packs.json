@@ -1272,6 +1272,56 @@
     {"pfad": "/Game/Ash/Items/Food/ShreddedCorn/SM_AshShreddedCorn_001.SM_AshShreddedCorn_001", "paket": null}
    ],
    "max": 10
+  },
+  {
+   "pack": "28.10. Getränke: Flaschen, Krüge, Fläschchen (Viking, Warzone, Modular Town, Lost Ruin, MGE)",
+   "assets": [
+    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_01a.SM_Bottle_01a", "paket": null},
+    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_01b.SM_Bottle_01b", "paket": null},
+    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_02a.SM_Bottle_02a", "paket": null},
+    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_02b.SM_Bottle_02b", "paket": null},
+    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_03a.SM_Bottle_03a", "paket": null},
+    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_03b.SM_Bottle_03b", "paket": null},
+    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_04a.SM_Bottle_04a", "paket": null},
+    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_04b.SM_Bottle_04b", "paket": null},
+    {"pfad": "/Game/Medieval_Warzone/Meshes/SM_Bottle_03.SM_Bottle_03", "paket": null},
+    {"pfad": "/Game/Medieval_Warzone/Meshes/SM_Bottle_04.SM_Bottle_04", "paket": null},
+    {"pfad": "/Game/Medieval_Warzone/Meshes/SM_Mug01.SM_Mug01", "paket": null},
+    {"pfad": "/Game/Medieval_Warzone/Meshes/SM_Mug02.SM_Mug02", "paket": null},
+    {"pfad": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_Bottle_1.SM_Bottle_1", "paket": null},
+    {"pfad": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_Bottle_2.SM_Bottle_2", "paket": null},
+    {"pfad": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_Glass_Wine.SM_Glass_Wine", "paket": null},
+    {"pfad": "/Game/Vendor/ModularLostRuinKit/Models/Props/Treasures/SM_Bottle.SM_Bottle", "paket": null},
+    {"pfad": "/Game/Vendor/ModularLostRuinKit/Models/Props/Treasures/SM_Goblet.SM_Goblet", "paket": null},
+    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenCarafe/SM_OldWoodenCarafe.SM_OldWoodenCarafe", "paket": null}
+   ],
+   "max": 20
+  },
+  {
+   "pack": "28.10. Stationen: Butterfass, Fass mit Hahn, Vorratsfässer, Kessel, Mühle (kein Mörser im Lager)",
+   "assets": [
+    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/MedievalButterChurn/SM_MedievalButterChurn.SM_MedievalButterChurn", "paket": null},
+    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BarrelOnStand/SM_BarrelOnStand.SM_BarrelOnStand", "paket": null},
+    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBarrelA/SM_WoodenBarrelA.SM_WoodenBarrelA", "paket": null},
+    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBarrelB/SM_WoodenBarrelB.SM_WoodenBarrelB", "paket": null},
+    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBarrelC/SM_WoodenBarrelC.SM_WoodenBarrelC", "paket": null},
+    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenContainer/SM_WoodenContainer.SM_WoodenContainer", "paket": null},
+    {"pfad": "/Game/Medieval_Warzone/Meshes/SM_CauldronCookingPot.SM_CauldronCookingPot", "paket": null},
+    {"pfad": "/Game/Vendor/Watermills/Meshes/SM_MillHorizontal.SM_MillHorizontal", "paket": null},
+    {"pfad": "/Game/Vendor/Watermills/Meshes/SM_Mill.SM_Mill", "paket": null}
+   ],
+   "max": 20
+  },
+  {
+   "pack": "28.10. Kochstelle als Lagerfeuer-Ausbau: Topf am Feuer, Töpfe, Feuerkorb",
+   "assets": [
+    {"pfad": "/Game/Medieval_Warzone/Meshes/SM_CookingPotCampFire.SM_CookingPotCampFire", "paket": null},
+    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldMetalPotA/SM_OldMetalPotA.SM_OldMetalPotA", "paket": null},
+    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldMetalPotB/SM_OldMetalPotB.SM_OldMetalPotB", "paket": null},
+    {"pfad": "/Game/BlacksmithCollection/Props/SM_FireBasket/Meshes/FBX/SM_FireBasket.SM_FireBasket", "paket": null},
+    {"pfad": "/Game/Vendor/Medieval_Campfire/Campfire.Campfire", "paket": null}
+   ],
+   "max": 20
   }
  ],
  "bauteile": [

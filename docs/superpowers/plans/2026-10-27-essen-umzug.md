@@ -191,3 +191,5 @@ Lager-Karte Essen: neue Reihen nur hinten anhängen (Nummern bleiben). Vendor-Ä
     Kochstelle als Lagerfeuer-Ausbau. Danach Nummern in STAND unter „Wartet auf S7even“.
 
 Bleibt bei S7even: Handtest im Spiel, wilde Feldfrüchte ins Tal malen (Tal am Schluss).
+
+**Erledigt 28.10.:** A1–A5, B6–B8, C9 (C10 nur leere Beete, siehe Bericht), D11–D14, E15 – Bericht `docs/analysis/2026-10-28-essen-umzug-bericht.md`.
