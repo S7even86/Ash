@@ -332,7 +332,7 @@ print("UMB aus der Haut geschoben:", geschoben, "Punkte, Abstand", ABSTAND)
 # Atlas (dunkler Stoff, hebt sich vom hellen Hemd ab), daher kein eigenes Material.
 if "seil" in opt:
     import bmesh
-    z0, R, r = float(opt["seil"]), 0.0035, 0.0045   # Höhe, Abstand der Stränge zur Mitte, Strangradius
+    z0, R, r = float(opt["seil"]), 0.0045, 0.006   # Höhe, Abstand der Stränge zur Mitte, Strangradius (28.10.: dicker, S7even)
     hose = next(o for o in meshes if "pants" in o.name.lower())
     uvs = [l.uv for l in hose.data.uv_layers.active.data]
     us, vs = sorted(u.x for u in uvs), sorted(u.y for u in uvs)
@@ -361,7 +361,7 @@ if "seil" in opt:
             im = np.abs((ga - t + math.pi) % (2 * math.pi) - math.pi) < math.radians(4)
             if im.any():   # Innenkante des Gürtels = Stoff in der Falte; Seil liegt darauf, leicht eingesunken
                 innen = float(np.percentile(gr[im], 15)); kante = im & (gr < innen + 0.004)   # Schnalle und Zunge liegen außen -> nur Innenkante für die Höhe
-                pfad.append(Vector((c.x, c.y, float(np.median(g[kante, 2])))) + d * (innen + R + r - 0.001))
+                pfad.append(Vector((c.x, c.y, float(np.median(g[kante, 2])))) + d * (innen + R + r + 0.003))   # 3 mm Luft: Stoff wölbt sich in Bewegung über die Falte
                 continue
         hit = hb.ray_cast(c + d * 0.24, -d, 0.24)[0]   # Start innerhalb der Arme
         pfad.append(hit + d * (R + r + 0.002) if hit else c + d * 0.15)
