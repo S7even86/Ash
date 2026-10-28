@@ -143,18 +143,18 @@
     "form": "rect",
     "x": -56,
     "y": 4,
-    "b": 26,
-    "h": 18,
+    "b": 28,
+    "h": 22,
     "dreh": 8,
     "info": "Hütte"
    },
    "material": {
     "form": "rect",
-    "x": 80,
-    "y": -72,
-    "b": 22,
-    "h": 46,
-    "dreh": -10,
+    "x": 98,
+    "y": -80,
+    "b": 74,
+    "h": 52,
+    "dreh": 0,
     "info": "Musterhalle"
    },
    "frei_tod": {
@@ -177,8 +177,8 @@
    },
    "frei_zauber": {
     "form": "kreis",
-    "x": 132,
-    "y": -82,
+    "x": 150,
+    "y": -140,
     "r": 15,
     "info": "Steinkreis"
    }
@@ -188,8 +188,8 @@
     "form": "rect",
     "x": 35,
     "y": -53,
-    "b": 30,
-    "h": 7,
+    "b": 32,
+    "h": 12,
     "dreh": 5,
     "info": "Schießbahn 30 m"
    },
@@ -222,12 +222,22 @@
    },
    {
     "form": "rect",
-    "x": -10,
+    "x": 30,
     "y": -150,
-    "b": 56,
-    "h": 30,
+    "b": 150,
+    "h": 36,
     "dreh": 0,
-    "info": "Wolfsfeld · Strecke 120 m ↑",
+    "info": "Kampfstrecke 140 m",
+    "draussen": true
+   },
+   {
+    "form": "rect",
+    "x": -10,
+    "y": -200,
+    "b": 24,
+    "h": 56,
+    "dreh": 0,
+    "info": "Wolfsfeld",
     "draussen": true
    }
   ],
@@ -332,8 +342,8 @@
      -38
     ],
     [
-     70,
-     -50
+     72,
+     -55
     ]
    ],
    [
@@ -404,16 +414,16 @@
    ],
    [
     [
-     100,
-     -40
+     135,
+     -80
     ],
     [
-     115,
-     -62
+     145,
+     -105
     ],
     [
-     122,
-     -72
+     150,
+     -125
     ]
    ],
    [
@@ -423,7 +433,17 @@
     ],
     [
      -10,
-     -135
+     -132
+    ]
+   ],
+   [
+    [
+     -10,
+     -168
+    ],
+    [
+     -10,
+     -172
     ]
    ]
   ]
@@ -441,8 +461,8 @@
   ],
   [
    "^None/(Ash_SkyDriver|Ash_Sky_DVS)$",
-   "mitte",
-   "Himmels-Treiber, Aufgabe 3"
+   "weg",
+   "alter DVS-Himmel, V2 hat Ultra Dynamic Sky aus Kapitel 12"
   ],
   [
    "^Testgelaende/Waende/",
@@ -564,5 +584,110 @@
    "rohstoffe",
    "Wald, Pflanzenreihe und ihre Schilder"
   ]
- ]
+ ],
+ "ziele": {
+  "_info": "Raum -> {alter Ordner: [x, y]} oder [x, y] für den ganzen Raum. Labels in 'einzeln' bekommen ein eigenes Ziel.",
+  "kleidung": [
+   -30,
+   -16
+  ],
+  "herstellen": [
+   48,
+   -6
+  ],
+  "schlafen": [
+   -56,
+   4
+  ],
+  "material": [
+   98,
+   -80
+  ],
+  "waffen": {
+   "Testgelaende": [
+    8,
+    -50
+   ],
+   "Testgelaende/Schiessstand": [
+    35,
+    -53
+   ],
+   "None": [
+    -1,
+    -58
+   ]
+  },
+  "kampf": {
+   "Kampftest": [
+    -14,
+    -102
+   ],
+   "Uebungsplatz": [
+    6,
+    -92
+   ],
+   "Kampfecke": [
+    30,
+    -150
+   ],
+   "Wolfsrevier": [
+    -10,
+    -200
+   ]
+  },
+  "rohstoffe": {
+   "Testgelaende/Wald": [
+    72,
+    52
+   ],
+   "Testgelaende/Wald/Pflanzen": [
+    64,
+    27
+   ],
+   "Ash/Test": [
+    44,
+    60
+   ],
+   "None": [
+    50,
+    40
+   ]
+  },
+  "bauen": {
+   "Ash/Test": [
+    95,
+    -18
+   ],
+   "Testgelaende": [
+    122,
+    10
+   ]
+  },
+  "essen": {
+   "Ash/Test/Essen": [
+    -4,
+    48
+   ],
+   "Ash/Test": [
+    10,
+    38
+   ]
+  },
+  "wasser": {
+   "Ash/Wasser": [
+    -60,
+    46
+   ],
+   "Ash/Test": [
+    -32,
+    40
+   ]
+  },
+  "einzeln": {
+   "Wolfsrevier_Raum": [
+    -55,
+    -195
+   ]
+  }
+ }
 }
