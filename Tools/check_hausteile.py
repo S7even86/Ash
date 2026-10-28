@@ -332,9 +332,10 @@ else:
             quer = next(t for t in punkte(st["fund"], "WallSocket")
                         if abs(((t.rotation.rotator().yaw - st["wand_tf"].rotation.rotator().yaw) % 180) - 90) < 1)
             b = bau(welten()[0])
-            for name_, tf, frei in (("über Eck", quer, True), ("auf der Wand", punkte(st["wand"], "WallSocket")[0], True), ("doppelt", st["wand_tf"], False)):
+            for name_, form, tf, frei in (("über Eck", "wall", quer, True), ("auf der Wand", "wall", punkte(st["wand"], "WallSocket")[0], True),
+                                          ("doppelt", "wall", st["wand_tf"], False), ("Treppe im Haus", "stairs", punkte(st["fund"], "StairsSocket")[0], True)):
                 # echte Bau-Vorschau an den Andockpunkt, dann wie im Spiel CheckBuildStatus (Stütze + Prüffeld gegen Nachbarteile)
-                b.call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile("wall", "Prim")),))
+                b.call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, "Holz" if form == "stairs" else "Prim")),))
                 v = b.get_editor_property("BuildingObject")
                 v.set_actor_location_and_rotation(tf.translation, tf.rotation.rotator(), False, True)
                 if name_ == "über Eck":   # 28.10. Handtest: Setz-Hinweis zeigte den Zeilennamen statt des Namens
@@ -343,7 +344,7 @@ else:
                     t_ = str(h_.get_editor_property("NameText").get_text())
                     soll(t_ in (name("wall", "Prim").upper(), name("wall", "Prim", "en").upper()), f"Setz-Hinweis zeigt {t_}")
                 ok = v.call_method("CheckBuildStatus", (None,))
-                soll(bool(ok) == frei, f"Stroh-Wand {name_} neben Stroh-Wand: setzbar {ok} (erwartet {frei})")
+                soll(bool(ok) == frei, f"{name_} neben Stroh-Wand: setzbar {ok} (erwartet {frei})")
                 b.call_method("CancelBuild")
 
         def s_abriss():
