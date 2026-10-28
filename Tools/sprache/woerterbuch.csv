@@ -1423,3 +1423,21 @@ Mating,Mating,Paarung
 Load Game,Load Game,Spiel laden
 Save Game,Save Game,Spiel speichern
 Gekochtes Ei,Cooked Egg,Gekochtes Ei
+Starker Heiltrank,Strong Healing Potion,Starker Heiltrank
+Kräftiger Auszug aus roten Blüten. Heilt sofort viel Leben.,A strong extract of red flowers. Heals a lot of health at once.,Kräftiger Auszug aus roten Blüten. Heilt sofort viel Leben.
+Großer Heiltrank,Greater Healing Potion,Großer Heiltrank
+Der stärkste Heiltrank. Schließt fast jede Wunde auf einmal.,The strongest healing potion. Closes almost any wound at once.,Der stärkste Heiltrank. Schließt fast jede Wunde auf einmal.
+Starker Ausdauertrank,Strong Stamina Potion,Starker Ausdauertrank
+Kräftiger Auszug aus blauen Blüten. Gibt sofort viel Ausdauer zurück.,A strong extract of blue flowers. Restores a lot of stamina at once.,Kräftiger Auszug aus blauen Blüten. Gibt sofort viel Ausdauer zurück.
+Großer Ausdauertrank,Greater Stamina Potion,Großer Ausdauertrank
+Der stärkste Ausdauertrank. Füllt die Kraft fast ganz auf.,The strongest stamina potion. Refills your strength almost completely.,Der stärkste Ausdauertrank. Füllt die Kraft fast ganz auf.
+Großer Kräutertrank,Greater Herbal Drink,Großer Kräutertrank
+"Die stärkste Kräutermischung. Heilt, stärkt und stillt den Durst über einige Zeit.","The strongest herbal blend. Heals, strengthens and quenches thirst over time.","Die stärkste Kräutermischung. Heilt, stärkt und stillt den Durst über einige Zeit."
+Instantly: +25% HPs,Instantly: +25% HPs,Sofort: +25 % Leben
+Instantly: +50% HPs,Instantly: +50% HPs,Sofort: +50 % Leben
+Instantly: +75% HPs,Instantly: +75% HPs,Sofort: +75 % Leben
+Instantly: +25% EPs,Instantly: +25% EPs,Sofort: +25 % Ausdauer
+Instantly: +50% EPs,Instantly: +50% EPs,Sofort: +50 % Ausdauer
+Instantly: +75% EPs,Instantly: +75% EPs,Sofort: +75 % Ausdauer
+Over time (10 sec): +30% HPs; +30% EPs; +30% Thirst,Over time (10 sec): +30% HPs; +30% EPs; +30% Thirst,Über Zeit (10 s): +30 % Leben; +30 % Ausdauer; +30 % Durst
+Over time (10 sec): +45% HPs; +45% EPs; +45% Thirst,Over time (10 sec): +45% HPs; +45% EPs; +45% Thirst,Über Zeit (10 s): +45 % Leben; +45 % Ausdauer; +45 % Durst

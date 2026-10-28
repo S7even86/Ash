@@ -16,6 +16,10 @@ dry = "--dry" in sys.argv
 ICONS = "/Game/Ash/UI/Icons/"
 rows_a = [r["row"] for r in read_source("ash_meshes.csv")]
 rows_b = list(PLAN.keys())
+# --nur Zeile1,Zeile2: nur diese Gegenstände und ihre Rezepte (28.10. Tränke: fremde Abweichungen wie der Schlafsack bleiben unberührt)
+_nur = next((x.split("=", 1)[1] for x in sys.argv if x.startswith("--nur=")), None)
+if _nur:
+    rows_a, rows_b = [r for r in rows_a if r in _nur.split(",")], [r for r in rows_b if r in _nur.split(",")]
 items, buildings, bps = Table("DT_Items"), Table("DT_BuildingObjects"), Table("DT_Blueprints")
 changed = {"DT_Items": [], "DT_BuildingObjects": [], "DT_Blueprints": []}
 missing = []
@@ -49,6 +53,7 @@ for name, r in bps.before.items():
             bps.upsert(name, new)
 print(f"ASH apply_icons: {len(changed['DT_Items'])} Gegenstände, {len(changed['DT_BuildingObjects'])} Bauobjekte, {len(changed['DT_Blueprints'])} Rezepte zu ändern; ohne Symbol: {missing}")
 if dry:
+    print(f"ASH apply_icons --dry: {changed}")   # 28.10.: Namen zeigen, damit fremde Zeilen auffallen
     print("ASH apply_icons --dry: nichts eingespielt")
     raise SystemExit(0)
 os.makedirs(os.path.join(HERE, "backup"), exist_ok=True)

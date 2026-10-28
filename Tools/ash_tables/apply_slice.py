@@ -186,6 +186,9 @@ def item_row(before, i):
             row[k] = before[i["row"]].get(k, row[k])
     if g("max_charges"):  # Schlucke/Ladungen (Task 10: Wasserbehälter)
         row["MaxCharges"] = g("max_charges")
+    if g("use_ability"):  # 28.10. Tränke: eigene Wirkung (BP-Pfad ohne Endung) statt der Wirkung der Vorlage
+        n = g("use_ability").rsplit("/", 1)[1]
+        row["UseAbilityClass"] = f"/Script/Engine.BlueprintGeneratedClass'{g('use_ability')}.{n}_C'"
     if g("drop_mesh"):  # Modell am Boden, voller Pfad ohne Endung
         row["StaticMeshes"] = set_drop_mesh(row["StaticMeshes"], g("drop_mesh"))
     return row

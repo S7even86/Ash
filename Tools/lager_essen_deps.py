@@ -2,8 +2,10 @@
 # je Paket gezählt und gegen Ash geprüft (liegt die Datei unter demselben Pfad schon in G:/Game/Ash/Content?).
 # Ändert keine Assets; schreibt die Liste der in Ash fehlenden Pakete nach Saved/lager_essen_umzug.txt.
 # Aufruf: ue_remote.py "lager_essen_deps.py" --project AshLager  oder ohne Fenster per -run=pythonscript
+# 28.10. Tränke: "lager_essen_deps.py <Liste.txt> <Paket> ..." nimmt nur die genannten Startmodelle und schreibt nach Saved/<Liste.txt>
 import collections
 import os
+import sys
 import unreal
 
 ASH = "G:/Game/Ash/Content"
@@ -19,6 +21,8 @@ SEEDS += [a.split(".")[0] for a in eal.list_assets("/Game/Ash/Items/Food", True,
 SEEDS += [a.split(".")[0] for a in eal.list_assets("/Game/Vendor/ScavengersLootPack/Meshes/Health", True, False)]
 SEEDS = sorted(set(SEEDS))
 LISTE = "G:/AshLager/AshLager/Saved/lager_essen_umzug.txt"   # alle Pakete, die nach Ash fehlen (für die Kopie)
+if len(sys.argv) > 2:
+    LISTE, SEEDS = "G:/AshLager/AshLager/Saved/" + sys.argv[1], sys.argv[2:]
 opts = unreal.AssetRegistryDependencyOptions(include_soft_package_references=True, include_hard_package_references=True,
                                              include_searchable_names=False, include_soft_management_references=False,
                                              include_hard_management_references=False)

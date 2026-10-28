@@ -27,7 +27,10 @@ def tabelle(name):
 
 items, bauten, rezepte, beute = tabelle("DT_Items"), tabelle("DT_BuildingObjects"), tabelle("DT_Blueprints"), tabelle("DT_LootLists")
 # 1. Bodenmodell + Symbol
-zeilen = {r["row"]: r["drop"] for r in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_meshes.csv", encoding="utf-8")) if "Essen-Umzug" in r["note"]}
+zeilen = {r["row"]: r["drop"] for r in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_meshes.csv", encoding="utf-8"))
+          if "Essen-Umzug" in r["note"] or "Tränke 28.10." in r["note"]}
+# 28.10. Tränke Stufe 2/3: neue Zeilen mit eigenem Bodenmodell (ash_items_slice.csv, Spalte use_ability)
+zeilen.update({r["row"]: r["drop_mesh"] for r in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_items_slice.csv", encoding="utf-8")) if r.get("use_ability")})
 zeilen["Ash_Egg_Cooked"] = "/Game/Ash/Items/Food/Egg/SM_AshEggCooked_001"
 for z, mesh in zeilen.items():
     r = items.get(z)
@@ -51,6 +54,8 @@ for z, mesh in zeilen.items():
         mitte = (b.min + b.max) * 0.5
         if max(abs(c[0] - mitte.x), abs(c[1] - mitte.y), abs(c[2] - mitte.z)) > 0.1 * max(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z):
             err(f"{z}: Kollisionskiste liegt neben dem Modell (Mitte z {c[2]:.1f} statt {mitte.z:.1f})")
+    if r.get("UseAbilityClass") is not None and z.startswith("Ash_") and "Potion" in z and f"BP_Ability_ChangeState_{z}." not in r["UseAbilityClass"]:
+        err(f"{z}: Wirkung {r['UseAbilityClass'][-60:]} statt BP_Ability_ChangeState_{z}")
 # 2. Rezept und Beute
 if "Ash_Recipe_CookedEgg" not in rezepte or "Ash_Egg_Cooked" not in rezepte["Ash_Recipe_CookedEgg"]["ResultItems"]:
     err("Rezept Ash_Recipe_CookedEgg fehlt oder ergibt kein gekochtes Ei")

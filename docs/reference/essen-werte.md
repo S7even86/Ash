@@ -55,3 +55,21 @@ Eingespielt am 28.10. (`apply_verderben.py`, Sicherungen `backup/DT_Items_Verder
 Ein verdorbenes Gemüse wäre ein neuer Gegenstand mit eigenem Modell. Den gibt es erst, wenn S7even ihn will.
 
 Kisten und Keller können das Verderben bremsen: Spalte `DecayFactor` je Behälter (ESRPG-Doku 3.2).
+
+## Tränke (seit 28.10.2026, S7even: drei Stufen in drei Farben)
+
+Rot heilt, Blau gibt Ausdauer, Grün (Kräuter) heilt, stärkt und stillt den Durst. Stufe 2 wirkt doppelt, Stufe 3 dreifach so stark wie Stufe 1.
+Modelle aus „Medieval Alchemist“ (`Ash/Items/Potions/<Trank>/`), gebaut mit `Tools/traenke_bauen.py`; Wirkungen mit `Tools/traenke_wirkung.py`.
+
+| Stufe, Modell | Rot (Leben) | Blau (Ausdauer) | Grün (Kräuter) |
+|---|---|---|---|
+| 1 Phiole, 12 cm | Roter Trank `Usable_RedDrink`: sofort +25 % Leben (ESRPG) | Blauer Trank `Usable_BlueDrink`: sofort +25 % Ausdauer (ESRPG) | Kräutertrank `Usable_HerbalDrink`: 10 s je +15 % Leben, Ausdauer, Durst (ESRPG) |
+| 2 Kugel mit Hals, 18 cm | Starker Heiltrank `Ash_HealthPotion_2`: sofort +50 % Leben | Starker Ausdauertrank `Ash_StaminaPotion_2`: sofort +50 % Ausdauer | Starker Kräutertrank `Usable_FortifiedHerbalDrink`: 10 s je +30 % (vorher ESRPG +20 % Leben/Ausdauer, −20 % Durst über 15 s) |
+| 3 runde Flasche, 22 cm | Großer Heiltrank `Ash_HealthPotion_3`: sofort +75 % Leben | Großer Ausdauertrank `Ash_StaminaPotion_3`: sofort +75 % Ausdauer | Großer Kräutertrank `Ash_HerbalPotion_3`: 10 s je +45 % |
+
+Außerhalb der Stufen: Destillierte Essenz `Usable_DistilledEssence` (eckige Flasche, fast klare Flüssigkeit, Wirkung ESRPG: 10 s −25 % Leben,
++10 % Ausdauer, −10 % Hunger, −10 % Durst) und die leere Glasflasche `Usable_WaterJar` (Kugel mit Hals ohne Flüssigkeit, fasst 8 Schlucke).
+
+**Noch offen:** Rezepte. Die ESRPG-Alchemie (Kessel, Blüten zerreiben, Roter und Blauer Trank, Essenz) ist seit der Crafting-Stufe 1 (5.10.)
+aus den Listen, bis der Beruf Alchemie gebaut wird; herstellbar ist heute nur der Kräutertrank am Mörser. Rezepte für Stufe 2 und 3
+(mehr Zutaten plus Essenz) gehören zum Kapitel 16 Crafting-Stationen bzw. zum Beruf Alchemie. Handelswert der neuen Tränke wie Stufe 1.
