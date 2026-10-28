@@ -30,14 +30,17 @@ PAKETE = [
      "ohne": r"(?i)mounted|mntd|/SKM_Plate_Legs_C(_Black|_Green)?$"},
     {"key": "combat", "pack": "Combat Game Sample – Melee (Platte)", "ordner": ["/Game/CombatGameSample/Demo/Meshes/Armor"]},
     {"key": "rpginv", "pack": "RPG Inventory & Interaction (Platte F:)", "ordner": ["/Game/RPG_InventorySystem/Meshes/Skeletal/Armor"]},
+    # 28.10.: neu aus dem Download-Ordner (Fab, UE 5.6); je Teil die UE5-Fassung der Einzelteile
+    {"key": "warriors", "pack": "Fantasy Warriors Pack (Fab)", "ordner": ["/Game/Warriors_Pack/Mesh"], "nur": r"/Mesh_UE5/Separate/"},
+    {"key": "enemies", "pack": "Fantasy Enemies Pack (Fab)", "ordner": ["/Game/Fantasy_Enemies_Pack/Meshes"], "nur": r"/Mesh_UE5/Separate/"},
     {"key": "sketchfab", "pack": "Sketchfab & CGTrader (starr, Platte)", "starr": True,
      "ordner": ["/Game/Sketchfab", "/Game/Vendor/Sketchfab/gambeson", "/Game/Vendor/Sketchfab/blacksmith_free", "/Game/Vendor/Sketchfab/medieval_clothing_free",
                 "/Game/Vendor/Sketchfab/leather_armor_mh", "/Game/Vendor/CGTrader"]},
 ]
 
 # kein Kleidungsstück: Körper, Köpfe, Haare, Skelette, Waffen, Kreaturen, Hilfsnetze
-WEG = re.compile(r"(?i)(_lod\d|physicsasset|mannequin|manny|quinn|_base$|basebody|base_body|_body($|_)|meta_body|body_(arms|legs|hands|head|half)|"
-                 r"(^|_)head(_|$)|hair|beard|mustache|brow|eyelash|teeth|(^|_)eyes?(_|$)|skin\d*$|"
+WEG = re.compile(r"(?i)(_lod\d|physicsasset|mannequin|manny|quinn|_base$|basebody|base_body|(?<!armor)_body($|_(?!armors))|meta_body|body_(arms|legs|hands|head|half)|"
+                 r"(^|_)head(_(?!cloth)|$)|hair|beard|mustache|brow|eyelash|teeth|(^|_)eyes?(_|$)|skin\d*$|"
                  r"(^|_)skeleton(_\w*)?$|^sk_skeleton_|_skeleton$|template|cube|sim_plane|knot_sim|combined_rigid|"
                  r"scabbard|sword|arrow|bow$|cudgel|hummer|golem|troll|dwarf|werewolf|orc|^sk_warrior$|flag|"
                  r"(^|_)arms?($|_average|_no_hand)|hands_average|_hands$|torso_upper$)")

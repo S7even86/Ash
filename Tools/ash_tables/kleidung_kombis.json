@@ -5,7 +5,9 @@
   "polyphoria": "/Game/Cultist/CharacterParts_Cultist/Meshes/UE5_Mannequin/Basebody/SK_ma_UE5_meta_body_tal_nrw",
   "moore": "",
   "primitive": "/Game/Primitive_Characters_Pack/Mesh/Primitive_01/Mesh_UE4/Separate/SK_Primitive_Charater_01_Body",
-  "sknight": "/Game/SKnight_modular/Skeleton/mesh/SK_Skeleton_base"
+  "sknight": "/Game/SKnight_modular/Skeleton/mesh/SK_Skeleton_base",
+  "warriors_ritter": "/Game/Warriors_Pack/Mesh/Dark_Knight_02/Mesh_UE5/Separate/SKM_Dark_Knight_02_Body",
+  "warriors_held": "/Game/Warriors_Pack/Mesh/Fantasy_Hero_02/Mesh_UE5/Separate/SKM_Fantasy_Hero_02_Body"
  },
  "kombis": [
   {
@@ -217,6 +219,62 @@
     "SK_SKnight_04_Helmet",
     "SK_SKnight_04_ShoulderArmor",
     "SK_SKnight_04_coat"
+   ]
+  },
+  {
+   "name": "Assassine",
+   "stufe": "Rüstung leicht",
+   "familie": "polyphoria",
+   "idee": "28.10. Rüstungsklasse leicht (Schurke, Dolche): kurzes Lederwams, weite Hose, Armwickel, weiche Stiefel, Kapuze mit Maske – nichts klappert.",
+   "teile": [
+    "SK_ma_meta_tal_nrw_rogue_01_b",
+    "SK_m_tal_nrw_pants_long_wide_combine",
+    "SK_m_tal_nrw_bracer_wraps",
+    "SK_m_tal_nrw_boot_01_a",
+    "SK_ma_tal_nrw_hood_mask"
+   ]
+  },
+  {
+   "name": "Lamellen-Späher",
+   "stufe": "Rüstung mittel",
+   "familie": "polyphoria",
+   "idee": "28.10. Rüstungsklasse mittel (Bogen, Schwert): Lamellenwams aus Leder und Schuppen, Armwickel, Stiefel, Tuchmaske.",
+   "teile": [
+    "SK_m_tal_nrw_asian_chest_02_a",
+    "SK_m_tal_nrw_pants_long_wide_combine",
+    "SK_m_tal_nrw_bracer_wraps",
+    "SK_m_tal_nrw_boot_02_a",
+    "SK_ma_meta_tal_nrw_scarf_mask"
+   ]
+  },
+  {
+   "name": "Krieger-Held (Krieger-Paket)",
+   "stufe": "Rüstung mittel",
+   "familie": "warriors_held",
+   "idee": "28.10. Rüstungsklasse mittel (Bogen, Schwert): Leder mit Schulter-, Arm- und Beinplatten aus dem neuen Fantasy-Warriors-Paket.",
+   "teile": [
+    "SKM_Fantasy_Hero_02_Body_Armors",
+    "SKM_Fantasy_Hero_02_Leather_01",
+    "SKM_Fantasy_Hero_02_Shoulder_Armors",
+    "SKM_Fantasy_Hero_02_Arms_Armors_01",
+    "SKM_Fantasy_Hero_02_Legs_Armors",
+    "SKM_Fantasy_Hero_02_Belt_01",
+    "SKM_Fantasy_Hero_02_Belt_Cloth_01",
+    "SKM_Fantasy_Hero_02_Belt_Details_01",
+    "SKM_Fantasy_Hero_02_Head_Cloth"
+   ]
+  },
+  {
+   "name": "Dunkler Ritter (Krieger-Paket)",
+   "stufe": "Rüstung schwer",
+   "familie": "warriors_ritter",
+   "idee": "28.10. Rüstungsklasse schwer (Tank, Zweihand): geschlossene Platte mit Helm aus dem neuen Fantasy-Warriors-Paket.",
+   "teile": [
+    "SKM_Dark_Knight_02_Armor_Body_01",
+    "SKM_Dark_Knight_02_Armor_Legs_01",
+    "SKM_Dark_Knight_02_Pants",
+    "SKM_Dark_Knight_02_Belt",
+    "SKM_Dark_Knight_02_Helmet"
    ]
   }
  ]

@@ -226,6 +226,27 @@ for o in stuecke:
 ziele = [gesicht if KOPF else koerper]
 for d in (opt["ueber"].split(",") if "ueber" in opt else []):
     ziele += [o for o in lade(d) if o.type == "MESH"]
+# Kopfteile: Ohren sind dünne Lappen, find_nearest landet auf der Rückseite und schiebt nicht -> je Ohr eine konvexe Hülle als Ziel
+if KOPF and gesicht:
+    import bmesh
+    gw = welt(gesicht)
+    for s in ("L", "R"):
+        ids = {g.index for g in gesicht.vertex_groups if g.name.startswith(f"FACIAL_{s}_Ear")}
+        pts = [gw[v.index] for v in gesicht.data.vertices if any(g.group in ids and g.weight > 0.3 for g in v.groups)]
+        if len(pts) < 4:
+            continue
+        bm = bmesh.new()
+        for p in pts:
+            bm.verts.new(p)
+        h = bmesh.ops.convex_hull(bm, input=bm.verts)
+        bmesh.ops.delete(bm, geom=list({v for v in h["geom_interior"] + h["geom_unused"] if isinstance(v, bmesh.types.BMVert)}), context="VERTS")
+        mitte = sum((v.co for v in bm.verts), Vector()) / len(bm.verts)
+        bmesh.ops.reverse_faces(bm, faces=[f for f in bm.faces if (f.calc_center_median() - mitte).dot(f.normal) < 0])   # Normalen nach außen
+        aussen = Vector((mitte.x, 0, 0)).normalized()   # nur die vom Schädel abgewandte Seite behalten, sonst drückt die Innenseite die Haube in den Kopf
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.normal.dot(aussen) < 0.2], context="FACES_ONLY")
+        me = bpy.data.meshes.new(f"Ohr_{s}"); bm.to_mesh(me); bm.free()
+        ob = bpy.data.objects.new(f"Ohr_{s}", me); bpy.context.collection.objects.link(ob)
+        ziele.append(ob); print("UMB Ohrhülle", s, len(pts), "Punkte")
 geschoben = 0
 import numpy as np
 

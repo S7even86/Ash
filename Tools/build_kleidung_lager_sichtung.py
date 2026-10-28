@@ -63,6 +63,17 @@ for i, k in enumerate(kombis, 1):
   <p class="nrs">Teile {liste}</p><p class="namen">{teile_namen}</p>{'' if k.get("koerper") else '<p class="hinweis">ohne Körper (keiner im Lager)</p>'}
   {knoepfe(f"k{i}", "urteil_kombi", ("Gefällt", "Mit Änderungen", "Nein"))}</div></article>''')
 
+# Rüstungsklassen (S7even 28.10.: „3 Rüstungssets – leicht Schurke/Dolche, mittel Bogen/Schwert, schwer Tank/Zweihand, je mindestens 2 Vorlagen“):
+# Vorschläge nach Namen den Klassen zuordnen; Urteil gibt es weiter auf der Vorschlags-Karte (#k<n>)
+KLASSEN = [("Leicht", "Schurke, Dolche", ["Schurke (Rogue)", "Assassine"]),
+           ("Mittel", "Bogen, Schwert", ["Lamellen-Späher", "Kettenkrieger (Moore)", "Söldner (Leder)", "Krieger-Held (Krieger-Paket)"]),
+           ("Schwer", "Tank, Zweihand", ["Paladin", "Plattenritter (Moore)", "Schwerer Ritter", "Dunkler Ritter (Krieger-Paket)"])]
+nr_von = {k["name"]: i for i, k in enumerate(kombis, 1)}
+klassen_html = []
+for titel, rolle, namen in KLASSEN:
+    karten = "".join(f'''<a class="vorlage" href="#k{nr_von[n]}"><img src="{uri(f"{FOTOS}/kombi_{nr_von[n]:02d}.png", 220, 0.4)}" alt="{html.escape(n)}" loading="lazy"><span>{html.escape(n)}</span></a>''' for n in namen if n in nr_von)
+    klassen_html.append(f'<div class="klasse"><h3>{titel} <span class="rolle">{rolle}</span></h3><div class="vorlagen">{karten}</div></div>')
+
 # Katalog: Paket -> Stück -> Teile (schon nach Material/Stufe sortiert)
 packs = list(dict.fromkeys(t["pack"] for t in teile))
 kat = []
@@ -142,6 +153,10 @@ a {{ color: var(--akzent); }}
 .urteil input {{ font: inherit; font-size: 12px; flex: 1 1 100px; min-width: 0; padding: 2px 6px; border: 1px solid var(--rand); border-radius: 4px; background: var(--bg); color: var(--fg); }}
 .stand {{ font-size: 11px; color: var(--mute); }} .fehlt {{ color: var(--nein); font-size: 12px; }}
 .leer {{ color: var(--mute); }}
+.klassen {{ display: grid; gap: 14px; }} .klasse h3 {{ margin: 0 0 6px; }} .rolle {{ font-size: 13px; color: var(--mute); font-weight: 400; }}
+.vorlagen {{ display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }}
+.vorlage {{ display: grid; gap: 4px; background: var(--karte); border: 1px solid var(--rand); border-radius: 6px; padding: 6px; color: var(--fg); text-decoration: none; font-size: 13px; }}
+.vorlage img {{ width: 100%; height: auto; border-radius: 4px; }} .hinweis-text {{ color: var(--mute); max-width: 70ch; }}
 @media (max-width: 560px) {{ .kombi {{ grid-template-columns: 1fr; }} .raster {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
 </style>
 <main>
@@ -157,6 +172,7 @@ a {{ color: var(--akzent); }}
     <input id="f-suche" type="search" placeholder="Name suchen" aria-label="Name suchen">
     <span class="anz" id="f-zahl" aria-live="polite"></span>
   </div>
+  <section id="ruestung"><h2>Rüstungsklassen (28.10.)</h2><p class="hinweis-text">Je Klasse die Vorlagen als Figur; Klick führt zur Vorschlags-Karte mit Urteil. Polyphoria- und Moore-Teile sind schon für MetaHuman gebaut, ROG- und Krieger-Teile müssten umgebunden werden.</p><div class="klassen">{"".join(klassen_html)}</div></section>
   <section><h2>Vorschläge</h2><div class="kombis">{"".join(kombi_html)}</div></section>
   <nav aria-label="Pakete"><h2>Pakete</h2><ul class="inhalt">{"".join(inhalt)}</ul></nav>
   {"".join(kat)}

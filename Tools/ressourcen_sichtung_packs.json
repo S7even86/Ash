@@ -177,7 +177,8 @@
    "muster": "^Tree_",
    "ohne": "(?i)(Skeleton|_Data|PVE|Preset|Physics)",
    "max": 24
-  }
+  },
+  {"pack": "NEU Medieval Warzone (Fab, 28.10.)", "ordner": ["/Game/Medieval_Warzone/Meshes"], "muster": "^SM_(PAD_LV_.*Tree|Log$)", "max": 10}
  ],
  "stein": [
   {
@@ -344,7 +345,8 @@
    ],
    "muster": "(?i)(granite|rock)",
    "max": 20
-  }
+  },
+  {"pack": "NEU Medieval Warzone (Fab, 28.10.)", "ordner": ["/Game/Medieval_Warzone/Meshes"], "muster": "^SM_Rock", "max": 10}
  ],
  "pflanzen": [
   {
@@ -1276,5 +1278,9 @@
   {"pack": "House Forge: Primitiv", "ordner": ["/Game/Vendor/HouseForge_01/Meshes/Primitive"], "max": 60},
   {"pack": "House Forge: Holz", "ordner": ["/Game/Vendor/HouseForge_01/Meshes/Wood"], "max": 60},
   {"pack": "House Forge: Stein", "ordner": ["/Game/Vendor/HouseForge_01/Meshes/Stone"], "max": 60}
+ ],
+ "waffen": [
+  {"pack": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)", "assets": [{"pfad": "/Game/MMW_V1/Weapons/Axe_A/SM_Axe_A", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Axe_B/SM_Axe_B", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Axe_C/SM_Axe_C", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Axe_D/SM_Axe_D", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Dagger/SM_Dagger_A", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Hammer_A/SM_Hammer_A", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Hammer_B/SM_Hammer_B", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Rod/SM_Rod_A", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Sword_A/SM_Sword_A", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Sword_B/SM_Sword_B", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}]},
+  {"pack": "Medieval Warzone – Waffen (Fab, 28.10.)", "ordner": ["/Game/Medieval_Warzone/Meshes"], "muster": "^SM_(Axe|Bow|Arrow|Sword|Spear|Shield|Mace|Dagger|Hammer|Halberd)", "max": 20}
  ]
 }

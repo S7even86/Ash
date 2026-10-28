@@ -811,6 +811,8 @@ elif PART == "stuecke_2710":
     MODELLE = {"SK_AshLinen_Shirt_MH": M650, "SK_AshLinen_Pants_MH": M650, "SK_AshLinen_Shoes_MH": M650,
                "SK_AshWool_Chest_MH": "MI_AshWool_Chest", "SK_AshWool_Pants_MH": "MI_AshWool_Pants", "SK_AshLinen_Helm_MH": "MI_AshLinen_Helm"}
     MASKEN = ["LinenShirt", "LinenPants", "LinenShoes", "WoolChest", "WoolPants"]
+    if len(sys.argv) > 2:   # nur diese Modelle neu (28.10.: Haube über die Ohren), Texturen/Instanzen/Masken bleiben
+        MODELLE = {k: v for k, v in MODELLE.items() if k in sys.argv[2:]}; ROG_MI = {}; MASKEN = []
     at = unreal.AssetToolsHelpers.get_asset_tools()
     mel = unreal.MaterialEditingLibrary
 
