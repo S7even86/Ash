@@ -879,6 +879,8 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   (JSON-Liste [[Kürzel, Animations-Pfad], …]); Bilder dazu mit `Tools/lager_pose_bilder.py <liste.json> <Ordner>`.
 
 
+- **Dorf-Karte** `L_Sichtung_17_Dorf` (29.10.): 467 Häuser, Mauern, Zäune, Tore, Türme, Mühlen, Brücken, Brunnen und Laternen aus 20 Lager-Paketen, je Paket eine Reihe mit Nummern, auch Blueprint-Häuser. Bau: `Tools/lager_ressourcen_karte.py dorf` (Paketliste `Tools/ressourcen_sichtung_packs.json` › `dorf`), Liste mit Größen in `G:/AshLager/AshLager/Saved/ressourcen_dorf.json`. Die House-Forge-Prefabs stehen außerhalb der Bodenplatte.
+
 ## 40. Bewegung: wo stelle ich was ein? (eigene Bewegung, 12.10.)
 
 - **Tempo:** `BP_AshPlayerCharacter` → Klassen-Standards → `WalkSpeed` (250), `RunSpeed` (Joggen, 500), `SprintSpeed` (Rennen, 800),

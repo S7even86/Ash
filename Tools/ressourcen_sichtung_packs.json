@@ -178,7 +178,14 @@
    "ohne": "(?i)(Skeleton|_Data|PVE|Preset|Physics)",
    "max": 24
   },
-  {"pack": "NEU Medieval Warzone (Fab, 28.10.)", "ordner": ["/Game/Medieval_Warzone/Meshes"], "muster": "^SM_(PAD_LV_.*Tree|Log$)", "max": 10}
+  {
+   "pack": "NEU Medieval Warzone (Fab, 28.10.)",
+   "ordner": [
+    "/Game/Medieval_Warzone/Meshes"
+   ],
+   "muster": "^SM_(PAD_LV_.*Tree|Log$)",
+   "max": 10
+  }
  ],
  "stein": [
   {
@@ -346,7 +353,14 @@
    "muster": "(?i)(granite|rock)",
    "max": 20
   },
-  {"pack": "NEU Medieval Warzone (Fab, 28.10.)", "ordner": ["/Game/Medieval_Warzone/Meshes"], "muster": "^SM_Rock", "max": 10}
+  {
+   "pack": "NEU Medieval Warzone (Fab, 28.10.)",
+   "ordner": [
+    "/Game/Medieval_Warzone/Meshes"
+   ],
+   "muster": "^SM_Rock",
+   "max": 10
+  }
  ],
  "pflanzen": [
   {
@@ -1234,8 +1248,14 @@
   {
    "pack": "Eigenbau (Blender): verbranntes Fleisch aus 730, einzelnes Ei aus 173",
    "assets": [
-    {"pfad": "/Game/Ash/Items/Food/BurnedMeat/SM_AshBurnedMeat_001.SM_AshBurnedMeat_001", "paket": null},
-    {"pfad": "/Game/Ash/Items/Food/Egg/SM_AshEgg_001.SM_AshEgg_001", "paket": null}
+    {
+     "pfad": "/Game/Ash/Items/Food/BurnedMeat/SM_AshBurnedMeat_001.SM_AshBurnedMeat_001",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Ash/Items/Food/Egg/SM_AshEgg_001.SM_AshEgg_001",
+     "paket": null
+    }
    ],
    "max": 10
   },
@@ -1250,87 +1270,1311 @@
   {
    "pack": "Eigenbau (Blender): verdorbenes Fleisch aus 729",
    "assets": [
-    {"pfad": "/Game/Ash/Items/Food/SpoiledMeat/SM_AshSpoiledMeat_001.SM_AshSpoiledMeat_001", "paket": null}
+    {
+     "pfad": "/Game/Ash/Items/Food/SpoiledMeat/SM_AshSpoiledMeat_001.SM_AshSpoiledMeat_001",
+     "paket": null
+    }
    ],
    "max": 10
   },
   {
    "pack": "Eigenbau (Blender): Kohlkopf aus 294",
    "assets": [
-    {"pfad": "/Game/Ash/Items/Food/Cabbage/SM_AshCabbage_001.SM_AshCabbage_001", "paket": null}
+    {
+     "pfad": "/Game/Ash/Items/Food/Cabbage/SM_AshCabbage_001.SM_AshCabbage_001",
+     "paket": null
+    }
    ],
    "max": 10
   },
   {
    "pack": "Eigenbau (Blender): Fisch 2–4 roh/gebraten, geschroteter Mais",
    "assets": [
-    {"pfad": "/Game/Ash/Items/Food/CookedFish/SM_AshCookedFish_001.SM_AshCookedFish_001", "paket": null},
-    {"pfad": "/Game/Eigenbau/Essen/SM_Fish0.SM_Fish0", "paket": null},
-    {"pfad": "/Game/Eigenbau/Essen/SM_Fish0_Fried.SM_Fish0_Fried", "paket": null},
-    {"pfad": "/Game/Eigenbau/Essen/SM_Fish1.SM_Fish1", "paket": null},
-    {"pfad": "/Game/Eigenbau/Essen/SM_Fish1_Fried.SM_Fish1_Fried", "paket": null},
-    {"pfad": "/Game/Ash/Items/Food/ShreddedCorn/SM_AshShreddedCorn_001.SM_AshShreddedCorn_001", "paket": null}
+    {
+     "pfad": "/Game/Ash/Items/Food/CookedFish/SM_AshCookedFish_001.SM_AshCookedFish_001",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Eigenbau/Essen/SM_Fish0.SM_Fish0",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Eigenbau/Essen/SM_Fish0_Fried.SM_Fish0_Fried",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Eigenbau/Essen/SM_Fish1.SM_Fish1",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Eigenbau/Essen/SM_Fish1_Fried.SM_Fish1_Fried",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Ash/Items/Food/ShreddedCorn/SM_AshShreddedCorn_001.SM_AshShreddedCorn_001",
+     "paket": null
+    }
    ],
    "max": 10
   },
   {
    "pack": "28.10. Getränke: Flaschen, Krüge, Fläschchen (Viking, Warzone, Modular Town, Lost Ruin, MGE)",
    "assets": [
-    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_01a.SM_Bottle_01a", "paket": null},
-    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_01b.SM_Bottle_01b", "paket": null},
-    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_02a.SM_Bottle_02a", "paket": null},
-    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_02b.SM_Bottle_02b", "paket": null},
-    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_03a.SM_Bottle_03a", "paket": null},
-    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_03b.SM_Bottle_03b", "paket": null},
-    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_04a.SM_Bottle_04a", "paket": null},
-    {"pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_04b.SM_Bottle_04b", "paket": null},
-    {"pfad": "/Game/Medieval_Warzone/Meshes/SM_Bottle_03.SM_Bottle_03", "paket": null},
-    {"pfad": "/Game/Medieval_Warzone/Meshes/SM_Bottle_04.SM_Bottle_04", "paket": null},
-    {"pfad": "/Game/Medieval_Warzone/Meshes/SM_Mug01.SM_Mug01", "paket": null},
-    {"pfad": "/Game/Medieval_Warzone/Meshes/SM_Mug02.SM_Mug02", "paket": null},
-    {"pfad": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_Bottle_1.SM_Bottle_1", "paket": null},
-    {"pfad": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_Bottle_2.SM_Bottle_2", "paket": null},
-    {"pfad": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_Glass_Wine.SM_Glass_Wine", "paket": null},
-    {"pfad": "/Game/Vendor/ModularLostRuinKit/Models/Props/Treasures/SM_Bottle.SM_Bottle", "paket": null},
-    {"pfad": "/Game/Vendor/ModularLostRuinKit/Models/Props/Treasures/SM_Goblet.SM_Goblet", "paket": null},
-    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenCarafe/SM_OldWoodenCarafe.SM_OldWoodenCarafe", "paket": null}
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_01a.SM_Bottle_01a",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_01b.SM_Bottle_01b",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_02a.SM_Bottle_02a",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_02b.SM_Bottle_02b",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_03a.SM_Bottle_03a",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_03b.SM_Bottle_03b",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_04a.SM_Bottle_04a",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BottleKit/SM_Bottle_04b.SM_Bottle_04b",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Medieval_Warzone/Meshes/SM_Bottle_03.SM_Bottle_03",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Medieval_Warzone/Meshes/SM_Bottle_04.SM_Bottle_04",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Medieval_Warzone/Meshes/SM_Mug01.SM_Mug01",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Medieval_Warzone/Meshes/SM_Mug02.SM_Mug02",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_Bottle_1.SM_Bottle_1",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_Bottle_2.SM_Bottle_2",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_Glass_Wine.SM_Glass_Wine",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/ModularLostRuinKit/Models/Props/Treasures/SM_Bottle.SM_Bottle",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/ModularLostRuinKit/Models/Props/Treasures/SM_Goblet.SM_Goblet",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenCarafe/SM_OldWoodenCarafe.SM_OldWoodenCarafe",
+     "paket": null
+    }
    ],
    "max": 20
   },
   {
    "pack": "28.10. Stationen: Butterfass, Fass mit Hahn, Vorratsfässer, Kessel, Mühle (kein Mörser im Lager)",
    "assets": [
-    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/MedievalButterChurn/SM_MedievalButterChurn.SM_MedievalButterChurn", "paket": null},
-    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BarrelOnStand/SM_BarrelOnStand.SM_BarrelOnStand", "paket": null},
-    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBarrelA/SM_WoodenBarrelA.SM_WoodenBarrelA", "paket": null},
-    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBarrelB/SM_WoodenBarrelB.SM_WoodenBarrelB", "paket": null},
-    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBarrelC/SM_WoodenBarrelC.SM_WoodenBarrelC", "paket": null},
-    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenContainer/SM_WoodenContainer.SM_WoodenContainer", "paket": null},
-    {"pfad": "/Game/Medieval_Warzone/Meshes/SM_CauldronCookingPot.SM_CauldronCookingPot", "paket": null},
-    {"pfad": "/Game/Vendor/Watermills/Meshes/SM_MillHorizontal.SM_MillHorizontal", "paket": null},
-    {"pfad": "/Game/Vendor/Watermills/Meshes/SM_Mill.SM_Mill", "paket": null}
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/MedievalButterChurn/SM_MedievalButterChurn.SM_MedievalButterChurn",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BarrelOnStand/SM_BarrelOnStand.SM_BarrelOnStand",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBarrelA/SM_WoodenBarrelA.SM_WoodenBarrelA",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBarrelB/SM_WoodenBarrelB.SM_WoodenBarrelB",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBarrelC/SM_WoodenBarrelC.SM_WoodenBarrelC",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenContainer/SM_WoodenContainer.SM_WoodenContainer",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Medieval_Warzone/Meshes/SM_CauldronCookingPot.SM_CauldronCookingPot",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/Watermills/Meshes/SM_MillHorizontal.SM_MillHorizontal",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/Watermills/Meshes/SM_Mill.SM_Mill",
+     "paket": null
+    }
    ],
    "max": 20
   },
   {
    "pack": "28.10. Kochstelle als Lagerfeuer-Ausbau: Topf am Feuer, Töpfe, Feuerkorb",
    "assets": [
-    {"pfad": "/Game/Medieval_Warzone/Meshes/SM_CookingPotCampFire.SM_CookingPotCampFire", "paket": null},
-    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldMetalPotA/SM_OldMetalPotA.SM_OldMetalPotA", "paket": null},
-    {"pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldMetalPotB/SM_OldMetalPotB.SM_OldMetalPotB", "paket": null},
-    {"pfad": "/Game/BlacksmithCollection/Props/SM_FireBasket/Meshes/FBX/SM_FireBasket.SM_FireBasket", "paket": null},
-    {"pfad": "/Game/Vendor/Medieval_Campfire/Campfire.Campfire", "paket": null}
+    {
+     "pfad": "/Game/Medieval_Warzone/Meshes/SM_CookingPotCampFire.SM_CookingPotCampFire",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldMetalPotA/SM_OldMetalPotA.SM_OldMetalPotA",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldMetalPotB/SM_OldMetalPotB.SM_OldMetalPotB",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/BlacksmithCollection/Props/SM_FireBasket/Meshes/FBX/SM_FireBasket.SM_FireBasket",
+     "paket": null
+    },
+    {
+     "pfad": "/Game/Vendor/Medieval_Campfire/Campfire.Campfire",
+     "paket": null
+    }
    ],
    "max": 20
   }
  ],
  "bauteile": [
-  {"pack": "House Forge: Primitiv", "ordner": ["/Game/Vendor/HouseForge_01/Meshes/Primitive"], "max": 60},
-  {"pack": "House Forge: Holz", "ordner": ["/Game/Vendor/HouseForge_01/Meshes/Wood"], "max": 60},
-  {"pack": "House Forge: Stein", "ordner": ["/Game/Vendor/HouseForge_01/Meshes/Stone"], "max": 60}
+  {
+   "pack": "House Forge: Primitiv",
+   "ordner": [
+    "/Game/Vendor/HouseForge_01/Meshes/Primitive"
+   ],
+   "max": 60
+  },
+  {
+   "pack": "House Forge: Holz",
+   "ordner": [
+    "/Game/Vendor/HouseForge_01/Meshes/Wood"
+   ],
+   "max": 60
+  },
+  {
+   "pack": "House Forge: Stein",
+   "ordner": [
+    "/Game/Vendor/HouseForge_01/Meshes/Stone"
+   ],
+   "max": 60
+  }
  ],
  "waffen": [
-  {"pack": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)", "assets": [{"pfad": "/Game/MMW_V1/Weapons/Axe_A/SM_Axe_A", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Axe_B/SM_Axe_B", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Axe_C/SM_Axe_C", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Axe_D/SM_Axe_D", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Dagger/SM_Dagger_A", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Hammer_A/SM_Hammer_A", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Hammer_B/SM_Hammer_B", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Rod/SM_Rod_A", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Sword_A/SM_Sword_A", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}, {"pfad": "/Game/MMW_V1/Weapons/Sword_B/SM_Sword_B", "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"}]},
-  {"pack": "Medieval Warzone – Waffen (Fab, 28.10.)", "ordner": ["/Game/Medieval_Warzone/Meshes"], "muster": "^SM_(Axe|Bow|Arrow|Sword|Spear|Shield|Mace|Dagger|Hammer|Halberd)", "max": 20}
+  {
+   "pack": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)",
+   "assets": [
+    {
+     "pfad": "/Game/MMW_V1/Weapons/Axe_A/SM_Axe_A",
+     "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"
+    },
+    {
+     "pfad": "/Game/MMW_V1/Weapons/Axe_B/SM_Axe_B",
+     "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"
+    },
+    {
+     "pfad": "/Game/MMW_V1/Weapons/Axe_C/SM_Axe_C",
+     "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"
+    },
+    {
+     "pfad": "/Game/MMW_V1/Weapons/Axe_D/SM_Axe_D",
+     "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"
+    },
+    {
+     "pfad": "/Game/MMW_V1/Weapons/Dagger/SM_Dagger_A",
+     "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"
+    },
+    {
+     "pfad": "/Game/MMW_V1/Weapons/Hammer_A/SM_Hammer_A",
+     "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"
+    },
+    {
+     "pfad": "/Game/MMW_V1/Weapons/Hammer_B/SM_Hammer_B",
+     "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"
+    },
+    {
+     "pfad": "/Game/MMW_V1/Weapons/Rod/SM_Rod_A",
+     "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"
+    },
+    {
+     "pfad": "/Game/MMW_V1/Weapons/Sword_A/SM_Sword_A",
+     "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"
+    },
+    {
+     "pfad": "/Game/MMW_V1/Weapons/Sword_B/SM_Sword_B",
+     "paket": "Medieval Weapons – Magic (Fab, UE 4.27, 28.10.)"
+    }
+   ]
+  },
+  {
+   "pack": "Medieval Warzone – Waffen (Fab, 28.10.)",
+   "ordner": [
+    "/Game/Medieval_Warzone/Meshes"
+   ],
+   "muster": "^SM_(Axe|Bow|Arrow|Sword|Spear|Shield|Mace|Dagger|Hammer|Halberd)",
+   "max": 20
+  }
+ ],
+ "stationen": [
+  {
+   "pack": "Lagerfeuer",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/Medieval_Campfire/Campfire",
+     "paket": "Medieval Campfire"
+    },
+    {
+     "pfad": "/Game/Medieval_Warzone/Meshes/SM_CampFire",
+     "paket": "Medieval Warzone"
+    },
+    {
+     "pfad": "/Game/Vendor/Survival_RPG_Anim_Set/Demo/Models/SM_CampFire",
+     "paket": "Survival RPG Anim Set"
+    },
+    {
+     "pfad": "/Game/Vendor/Sparks_Embers/Meshes/SM_Campfire",
+     "paket": "Sparks & Embers"
+    },
+    {
+     "pfad": "/Game/SurvivalIsland01/Meshes/SM_Campfire",
+     "paket": "Survival Island"
+    },
+    {
+     "pfad": "/Game/Vendor/Dungeon/Candles/Meshes/SM_Fire",
+     "paket": "Dungeon"
+    },
+    {
+     "pfad": "/Game/Vendor/WOODEN_FORT/MESHES/PROP/SM_Fire_pit",
+     "paket": "Wooden Fort (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Campfire_01/S_Campfire_01",
+     "paket": "Brushify"
+    },
+    {
+     "pfad": "/Game/InfinityBladeIceLands/Environments/Ice/EX_EnvAssets/Meshes/SM_EX_EnvAssets_firepit",
+     "paket": "Infinity Blade Ice Lands"
+    },
+    {
+     "pfad": "/Game/InfinityBladeFireLands/Environments/Forge/Env_Forge/StaticMesh/SM_Forge_FirePit",
+     "paket": "Infinity Blade Fire Lands"
+    },
+    {
+     "pfad": "/Game/BlacksmithCollection/Props/SM_FireBasket/Meshes/FBX/SM_FireBasket",
+     "paket": "Blacksmith Collection"
+    },
+    {
+     "pfad": "/Game/MedievalVillage/Meshes/Structure_Components/SM_Fireplace_001",
+     "paket": "Medieval Village"
+    },
+    {
+     "pfad": "/Game/MedievalVillage/Meshes/Structure_Components/SM_Fireplace_002",
+     "paket": "Medieval Village"
+    },
+    {
+     "pfad": "/Game/Medieval_Environment/Asset/Meshes/sm_fireplace_A",
+     "paket": "Medieval Environment"
+    }
+   ]
+  },
+  {
+   "pack": "Kochtopf und Kochstelle",
+   "assets": [
+    {
+     "pfad": "/Game/Medieval_Warzone/Meshes/SM_CookingPotCampFire",
+     "paket": "Medieval Warzone"
+    },
+    {
+     "pfad": "/Game/Medieval_Warzone/Meshes/SM_CauldronCookingPot",
+     "paket": "Medieval Warzone"
+    },
+    {
+     "pfad": "/Game/Vendor/MV_MedievalVillage/MedievalVillageProps/MESHES/SM_CookingPlace_01",
+     "paket": "MV Medieval Village (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/Bitpart-Medieval/Props/Meshes/SM_CookingPot",
+     "paket": "Bitpart Medieval"
+    },
+    {
+     "pfad": "/Game/Bitpart-Medieval/Props/Meshes/SM_HighCookingTable",
+     "paket": "Bitpart Medieval"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalVOL6/Meshes/SM_Cooking_Pot_02a",
+     "paket": "Medieval VOL6"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalVOL6/Meshes/SM_Cooking_Station_01a",
+     "paket": "Medieval VOL6"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalVOL6/Meshes/SM_Hanging_Pots_Rack_01a",
+     "paket": "Medieval VOL6"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalVOL6/Meshes/SM_Hanging_Pots_Rack_02a",
+     "paket": "Medieval VOL6"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/MetalPot/S_MetalPotHanging",
+     "paket": "Brushify"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/MetalPot/S_MetalPotHangingOpen",
+     "paket": "Brushify"
+    },
+    {
+     "pfad": "/Game/MedievalVillage/Meshes/Mesh_Components/SM_Cauldron_001_body",
+     "paket": "Medieval Village"
+    },
+    {
+     "pfad": "/Game/OldWest/VOL3/Meshes/SM_Cookware_01a",
+     "paket": "Old West"
+    },
+    {
+     "pfad": "/Game/OldWest/VOL3/Meshes/SM_Cookware_01b",
+     "paket": "Old West"
+    },
+    {
+     "pfad": "/Game/OldWest/VOL3/Meshes/SM_Cookware_01c",
+     "paket": "Old West"
+    },
+    {
+     "pfad": "/Game/OldWest/VOL3/Meshes/SM_Cookware_01d",
+     "paket": "Old West"
+    },
+    {
+     "pfad": "/Game/PostDistrict/Models/Structure/Furnitures/SM_Oven",
+     "paket": "Post District"
+    }
+   ]
+  },
+  {
+   "pack": "Werkbank (kein fertiges Modell, Tische und Bänke als Grundlage)",
+   "assets": [
+    {
+     "pfad": "/Game/Medieval_Environment/Asset/Meshes/sm_BS_bench",
+     "paket": "Medieval Environment"
+    },
+    {
+     "pfad": "/Game/Bitpart-Medieval/Props/Meshes/SM_Blacksmith_Table",
+     "paket": "Bitpart Medieval"
+    },
+    {
+     "pfad": "/Game/BlacksmithCollection/Props/SM_SmallWoodTable/Meshes/FBX/SM_SmallWoodTable",
+     "paket": "Blacksmith Collection"
+    },
+    {
+     "pfad": "/Game/Vendor/Garden_Potting_Bench/SM_Garden_Potting_Bench",
+     "paket": "Garden Potting Bench"
+    },
+    {
+     "pfad": "/Game/Vendor/Medieval_Street/Meshes/SM_ToolRackArranged",
+     "paket": "Medieval Street (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenTable/SM_OldWoodenTable",
+     "paket": "Medieval Game Environment"
+    },
+    {
+     "pfad": "/Game/Vendor/MV_MedievalVillage/MedievalVillageProps/MESHES/SM_WoodenTable",
+     "paket": "MV Medieval Village (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/Medieval_Environment/Asset/Meshes/sm_wood_table_A",
+     "paket": "Medieval Environment"
+    },
+    {
+     "pfad": "/Game/Medieval_Warzone/Meshes/SM_Table",
+     "paket": "Medieval Warzone"
+    },
+    {
+     "pfad": "/Game/Vendor/WOODEN_FORT/MESHES/PROP/SM_Wooden_table",
+     "paket": "Wooden Fort (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/MedievalVillageProps/Furniture/Table/Meshes/SM_Table_A",
+     "paket": "Medieval Village Props"
+    },
+    {
+     "pfad": "/Game/MedievalVillageProps/Furniture/Table/Meshes/SM_Table_B",
+     "paket": "Medieval Village Props"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/table",
+     "paket": "Medieval Armory"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/tools_a",
+     "paket": "Medieval Armory"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Medieval/Buildings/Geometry/Props/Furniture/Tables/S_TableWooden",
+     "paket": "Brushify"
+    }
+   ]
+  },
+  {
+   "pack": "Schmelzofen",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Meshes/Furnace/SM_Furnace_Low",
+     "paket": "Medieval Game Environment"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Meshes/Furnace/SM_Furnace_ChimneyAddon",
+     "paket": "Medieval Game Environment"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Furnace/S_Furnace",
+     "paket": "Brushify"
+    },
+    {
+     "pfad": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Buildings/SM_Furnace",
+     "paket": "Modular Medieval Town"
+    },
+    {
+     "pfad": "/Game/SurvivalIsland01/Meshes/SM_Furnace",
+     "paket": "Survival Island"
+    },
+    {
+     "pfad": "/Game/SurvivalIsland01/Meshes/SM_WallFurnace",
+     "paket": "Survival Island"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/furnace",
+     "paket": "Medieval Armory"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Spiral_Furnace_001",
+     "paket": "Medieval Alchemist"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Tower_Furnace_001",
+     "paket": "Medieval Alchemist"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Athanor_001",
+     "paket": "Medieval Alchemist"
+    }
+   ]
+  },
+  {
+   "pack": "Esse",
+   "assets": [
+    {
+     "pfad": "/Game/Bitpart-Medieval/Props/Meshes/SM_Blacksmith_Forge",
+     "paket": "Bitpart Medieval"
+    },
+    {
+     "pfad": "/Game/BlacksmithCollection/Props/SM_ForgePropKit/Meshes/FBX/SM_ForgeWorkstation",
+     "paket": "Blacksmith Collection"
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Meshes/Misc/SM_Forge",
+     "paket": "House Forge"
+    },
+    {
+     "pfad": "/Game/InfinityBladeFireLands/Environments/Forge/Env_Forge/StaticMesh/SM_Forge_Coal_Box",
+     "paket": "Infinity Blade Fire Lands"
+    }
+   ]
+  },
+  {
+   "pack": "Amboss",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BlacksmithAnvilA/SM_BlacksmithAnvilA",
+     "paket": "Medieval Game Environment"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BlacksmithAnvilC/SM_BlacksmithAnvilC",
+     "paket": "Medieval Game Environment"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BlacksmithAnvilE/SM_BlacksmithAnvilE",
+     "paket": "Medieval Game Environment"
+    },
+    {
+     "pfad": "/Game/BlacksmithCollection/Props/SM_Anvil/Meshes/FBX/SM_Anvil",
+     "paket": "Blacksmith Collection"
+    },
+    {
+     "pfad": "/Game/Medieval_Warzone/Meshes/SM_Anvil",
+     "paket": "Medieval Warzone"
+    },
+    {
+     "pfad": "/Game/Bitpart-Medieval/Props/Meshes/SM_Blacksmith_Anvil",
+     "paket": "Bitpart Medieval"
+    },
+    {
+     "pfad": "/Game/Vendor/MV_MedievalVillage/MedievalVillageProps/MESHES/SM_MedievalAnvil",
+     "paket": "MV Medieval Village (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/anvil",
+     "paket": "Medieval Armory"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/anvil_stand",
+     "paket": "Medieval Armory"
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BlackSmith/Anvil/sm_Anvil_01a",
+     "paket": "House Forge"
+    },
+    {
+     "pfad": "/Game/Medieval_Environment/Asset/Meshes/sm_bs_anvil",
+     "paket": "Medieval Environment"
+    },
+    {
+     "pfad": "/Game/InfinityBladeFireLands/Environments/Forge/Env_Forge/StaticMesh/SM_Anvil_1",
+     "paket": "Infinity Blade Fire Lands"
+    },
+    {
+     "pfad": "/Game/InfinityBladeIceLands/Environments/Ice/EX_Env_Ice_Artifacts/StaticMesh/SM_Exo_Anvil",
+     "paket": "Infinity Blade Ice Lands"
+    }
+   ]
+  },
+  {
+   "pack": "Blasebalg",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldBellows/SM_OldBellows",
+     "paket": "Medieval Game Environment"
+    }
+   ]
+  },
+  {
+   "pack": "Löschtrog",
+   "assets": [
+    {
+     "pfad": "/Game/Bitpart-Medieval/Props/Meshes/SM_Blacksmith_Trough",
+     "paket": "Bitpart Medieval"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenTrough/SM_OldWoodenTrough",
+     "paket": "Medieval Game Environment"
+    },
+    {
+     "pfad": "/Game/Vendor/MV_MedievalVillage/MedievalVillageProps/MESHES/SM_WoodenTrough",
+     "paket": "MV Medieval Village (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/BlacksmithCollection/Props/SM_ForgePropKit/Meshes/FBX/SM_WaterForgeBucket",
+     "paket": "Blacksmith Collection"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/tub",
+     "paket": "Medieval Armory"
+    }
+   ]
+  },
+  {
+   "pack": "Schleifstein",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/GrindWheel/S_GrindWheel",
+     "paket": "Brushify"
+    },
+    {
+     "pfad": "/Game/BlacksmithCollection/Props/SM_Blacksmith_ShapeningStone/Meshes/FBX/SM_Blacksmith_ShapeningStone",
+     "paket": "Blacksmith Collection"
+    },
+    {
+     "pfad": "/Game/Vendor/Sparks_Embers/Meshes/SM_Grinding_Weel",
+     "paket": "Sparks & Embers"
+    },
+    {
+     "pfad": "/Game/Bitpart-Medieval/Props/Meshes/SKM_Blacksmith_Grinder",
+     "paket": "Bitpart Medieval"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/grinder",
+     "paket": "Medieval Armory"
+    },
+    {
+     "pfad": "/Game/Medieval_Environment/Asset/Meshes/sm_BS_grinder",
+     "paket": "Medieval Environment"
+    },
+    {
+     "pfad": "/Game/InfinityBladeFireLands/Environments/Forge/Env_Forge/StaticMesh/SM_Forge_Sharpening_Stone",
+     "paket": "Infinity Blade Fire Lands"
+    }
+   ]
+  },
+  {
+   "pack": "Mörser",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Mortar_001",
+     "paket": "Medieval Alchemist"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Pestle_001",
+     "paket": "Medieval Alchemist"
+    }
+   ]
+  },
+  {
+   "pack": "Alchemie-Kessel",
+   "assets": [
+    {
+     "pfad": "/Game/MedievalVillage/Meshes/Mesh_Components/SM_Cauldron_001_body_rusty",
+     "paket": "Medieval Village"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Sand_Bath_001",
+     "paket": "Medieval Alchemist"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Alchimist_Table_001",
+     "paket": "Medieval Alchemist"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Alchimist_Table_002",
+     "paket": "Medieval Alchemist"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Alchimist_Table_003",
+     "paket": "Medieval Alchemist"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Alchimist_Table_004",
+     "paket": "Medieval Alchemist"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Alchimist_Table_005",
+     "paket": "Medieval Alchemist"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Alchimist_Table_006",
+     "paket": "Medieval Alchemist"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Alchimist_Table_007",
+     "paket": "Medieval Alchemist"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Alchimist_Table_008",
+     "paket": "Medieval Alchemist"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Alchimist_Table_009",
+     "paket": "Medieval Alchemist"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Alchimist_Table_010",
+     "paket": "Medieval Alchemist"
+    }
+   ]
+  },
+  {
+   "pack": "Mühlstein (kein fertiges Modell, Mühlen und Räder als Grundlage)",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/Watermills/Meshes/SM_Mill",
+     "paket": "Watermills"
+    },
+    {
+     "pfad": "/Game/Vendor/Watermills/Meshes/SM_MillHorizontal",
+     "paket": "Watermills"
+    },
+    {
+     "pfad": "/Game/Vendor/Medieval_Street/Meshes/SM_Gear_Mill_01",
+     "paket": "Medieval Street (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/Vendor/Medieval_Street/Meshes/SM_Gear_Mill_02",
+     "paket": "Medieval Street (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/InfinityBladeIceLands/Environments/Ice/Env_Ice_Rocky/StaticMesh/SM_Env_Ice_Grinder001",
+     "paket": "Infinity Blade Ice Lands"
+    },
+    {
+     "pfad": "/Game/InfinityBladeIceLands/Environments/Ice/Env_Ice_Rocky/StaticMesh/SM_Env_Ice_Grinder002",
+     "paket": "Infinity Blade Ice Lands"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenWheelA/SM_WoodenWheelA",
+     "paket": "Medieval Game Environment"
+    }
+   ]
+  },
+  {
+   "pack": "Pressfass (kein fertiges Modell, Fässer als Grundlage)",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/FishingSystem/Fishing/SFX/Wave/S_PressingARS",
+     "paket": "Fishing System"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BarrelOnStand/SM_BarrelOnStand",
+     "paket": "Medieval Game Environment"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalVOL6/Meshes/SM_Double_Barrel_Stand_01a",
+     "paket": "Medieval VOL6"
+    },
+    {
+     "pfad": "/Game/Medieval_Environment/Asset/Meshes/sm_wood_barrel_container_A",
+     "paket": "Medieval Environment"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBarrelA/SM_WoodenBarrelA",
+     "paket": "Medieval Game Environment"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/barrel_big",
+     "paket": "Medieval Armory"
+    },
+    {
+     "pfad": "/Game/Barrels/Meshes/SM_Barrel_00",
+     "paket": "Barrels"
+    },
+    {
+     "pfad": "/Game/Barrels/Meshes/SM_Barrel_05",
+     "paket": "Barrels"
+    }
+   ]
+  },
+  {
+   "pack": "Brunnen",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Well/S_StoneWell_01",
+     "paket": "Brushify"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Meshes/Well/SM_MainWell",
+     "paket": "Medieval Game Environment"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Meshes/SM_WellBase",
+     "paket": "Medieval Game Environment"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Meshes/SM_WellBase2",
+     "paket": "Medieval Game Environment"
+    },
+    {
+     "pfad": "/Game/MedievalVillageProps/Structures/WaterWell/Meshes/SM_WaterWell_Stone_A",
+     "paket": "Medieval Village Props"
+    },
+    {
+     "pfad": "/Game/MedievalVillageProps/Structures/WaterWell/Meshes/SM_WaterWell_Wood_A",
+     "paket": "Medieval Village Props"
+    },
+    {
+     "pfad": "/Game/MedievalVillage/Meshes/Structure_Components/SM_Well_001",
+     "paket": "Medieval Village"
+    },
+    {
+     "pfad": "/Game/MedievalVillage/Meshes/Structure_Components/SM_Well_002",
+     "paket": "Medieval Village"
+    },
+    {
+     "pfad": "/Game/Bitpart-Medieval/Props/Meshes/SM_Well",
+     "paket": "Bitpart Medieval"
+    },
+    {
+     "pfad": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_Well",
+     "paket": "Modular Medieval Town"
+    },
+    {
+     "pfad": "/Game/Medieval_Environment/Asset/Meshes/sm_well_water_A",
+     "paket": "Medieval Environment"
+    },
+    {
+     "pfad": "/Game/InfinityBladeIceLands/Environments/Ice/EX_EnvAssets/Meshes/SM_EX_EnvAssets_Well",
+     "paket": "Infinity Blade Ice Lands"
+    },
+    {
+     "pfad": "/Game/InfinityBladeIceLands/Environments/Ice/EX_EnvAssets/Meshes/SM_EX_EnvAssets_Well2",
+     "paket": "Infinity Blade Ice Lands"
+    }
+   ]
+  },
+  {
+   "pack": "Wasserspeicher",
+   "assets": [
+    {
+     "pfad": "/Game/SurvivalIsland01/Meshes/SM_WaterContainer",
+     "paket": "Survival Island"
+    },
+    {
+     "pfad": "/Game/Vendor/MV_MedievalVillage/MedievalVillageProps/MESHES/SM_WoodenBathTub",
+     "paket": "MV Medieval Village (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/BlacksmithCollection/Props/SM_WoodenBathtub/Meshes/FBX/SM_WoodenBathtub",
+     "paket": "Blacksmith Collection"
+    },
+    {
+     "pfad": "/Game/Vendor/FantasyBundle/Meshes/SM_Washtub",
+     "paket": "Fantasy Bundle"
+    },
+    {
+     "pfad": "/Game/Vendor/UltimateFarming/Meshes/SM_GreenHouse_Barrel",
+     "paket": "Ultimate Farming"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/WoodenBucket/S_WoodenBucket_Large_01",
+     "paket": "Brushify"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/WoodenBucket/S_WoodenBucketWater_01",
+     "paket": "Brushify"
+    }
+   ]
+  },
+  {
+   "pack": "Vorratskiste und Vorrat",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenChest/SM_OldWoodenChest",
+     "paket": "Medieval Game Environment"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalPropsS01/StaticMeshs/SM_Chest01",
+     "paket": "Medieval Props S01 (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalPropsS01/StaticMeshs/SM_Chest02",
+     "paket": "Medieval Props S01 (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalPropsS01/StaticMeshs/SM_Chest04",
+     "paket": "Medieval Props S01 (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/Medieval_Warzone/Meshes/SM_Chest01",
+     "paket": "Medieval Warzone"
+    },
+    {
+     "pfad": "/Game/Medieval_Warzone/Meshes/SM_Chest02",
+     "paket": "Medieval Warzone"
+    },
+    {
+     "pfad": "/Game/Vendor/Dungeon/Meshes/Props/SM_Dungeon_chest",
+     "paket": "Dungeon"
+    },
+    {
+     "pfad": "/Game/Vendor/YI_BanditCamp/Meshes/Chests/SM_BC_Wooden_Chest_01",
+     "paket": "YI Bandit Camp (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/Vendor/YI_BanditCamp/Meshes/Chests/SM_BC_Wooden_Chest_02",
+     "paket": "YI Bandit Camp (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/chest_01",
+     "paket": "Medieval Armory"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/chest_02",
+     "paket": "Medieval Armory"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/chest_03_",
+     "paket": "Medieval Armory"
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/WoodChest/SM_WoodChest_01a",
+     "paket": "House Forge"
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/WoodChest/SM_WoodChest_01b",
+     "paket": "House Forge"
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BoxStorage/SM_BoxStorage_01a",
+     "paket": "House Forge"
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/BoxStorage/SM_BoxStorage_01b",
+     "paket": "House Forge"
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/FoodStorage/SM_FoodStorage_01a",
+     "paket": "House Forge"
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/FoodStorage/SM_FoodStorage_02a",
+     "paket": "House Forge"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/cupboard",
+     "paket": "Medieval Armory"
+    },
+    {
+     "pfad": "/Game/MedievalVillageProps/Container/Crate/Meshes/SM_Crate_A",
+     "paket": "Medieval Village Props"
+    },
+    {
+     "pfad": "/Game/Medieval_Warzone/Meshes/SM_CrateApples",
+     "paket": "Medieval Warzone"
+    },
+    {
+     "pfad": "/Game/Vendor/Sketchfab/leather_armor_mh/Leather_Chest",
+     "paket": "Sketchfab"
+    }
+   ]
+  },
+  {
+   "pack": "Gerbgestell",
+   "assets": [
+    {
+     "pfad": "/Game/BlacksmithCollection/Props/SM_Blacksmith_TanningRack/Meshes/FBX/SM_Blacksmith_TanningRack",
+     "paket": "Blacksmith Collection"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/TanningWrack/S_TanningRack_01",
+     "paket": "Brushify"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/TanningWrack/S_TanningRack_02",
+     "paket": "Brushify"
+    },
+    {
+     "pfad": "/Game/Medieval_Environment/Asset/Meshes/sm_BS_tanning",
+     "paket": "Medieval Environment"
+    },
+    {
+     "pfad": "/Game/BlacksmithCollection/Props/SM_PeltMat/Meshes/FBX/SM_PeltMat_SM_PeltMat_UV",
+     "paket": "Blacksmith Collection"
+    }
+   ]
+  },
+  {
+   "pack": "Steinmetzbank (kein fertiges Modell, Werkzeug und Bänke als Grundlage)",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/ArtisanToolsPack/Meshes/IronChisel_Mesh",
+     "paket": "Artisan Tools"
+    },
+    {
+     "pfad": "/Game/Vendor/ArtisanToolsPack/Meshes/IronChiselHammer_Mesh",
+     "paket": "Artisan Tools"
+    },
+    {
+     "pfad": "/Game/Vendor/ArtisanToolsPack/Meshes/CopperChisel_Mesh",
+     "paket": "Artisan Tools"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/chisel",
+     "paket": "Medieval Armory"
+    },
+    {
+     "pfad": "/Game/BlacksmithCollection/Props/SM_RockBench/Meshes/FBX/SM_RockBench",
+     "paket": "Blacksmith Collection"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/bench",
+     "paket": "Medieval Armory"
+    }
+   ]
+  },
+  {
+   "pack": "Schneider- und Rüstungsbank (kein fertiges Modell, Ständer und Gestelle als Grundlage)",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Mannequinn",
+     "paket": "House Forge"
+    },
+    {
+     "pfad": "/Game/Vendor/MV_MedievalVillage/MedievalVillageProps/MESHES/SM_WoodenRack_01",
+     "paket": "MV Medieval Village (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/Vendor/MV_MedievalVillage/MedievalVillageProps/MESHES/SM_WoodenRackwithShields",
+     "paket": "MV Medieval Village (neu 28.10.)"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/rack_01",
+     "paket": "Medieval Armory"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/rack_02",
+     "paket": "Medieval Armory"
+    },
+    {
+     "pfad": "/Game/InfinityBladeFireLands/Environments/Forge/Env_Forge/StaticMesh/SM_Forge_Armor_Rack",
+     "paket": "Infinity Blade Fire Lands"
+    },
+    {
+     "pfad": "/Game/Medieval_Armory/Meshes/Props/table_small",
+     "paket": "Medieval Armory"
+    }
+   ]
+  },
+  {
+   "pack": "Köhlerplatz",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/Dungeon/Meshes/Props/SM_Charcoal_Pit",
+     "paket": "Dungeon"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/CoalA/SM_CoalA",
+     "paket": "Medieval Game Environment"
+    },
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/CoalB/SM_CoalB",
+     "paket": "Medieval Game Environment"
+    }
+   ]
+  },
+  {
+   "pack": "Bienenstock",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/UltimateFarming/Meshes/SM_Beehive_Box_Full",
+     "paket": "Ultimate Farming"
+    },
+    {
+     "pfad": "/Game/Vendor/UltimateFarming/Meshes/SM_Beehive_Box_Empty",
+     "paket": "Ultimate Farming"
+    },
+    {
+     "pfad": "/Game/Vendor/UltimateFarming/Meshes/SM_Beehive_Cap",
+     "paket": "Ultimate Farming"
+    },
+    {
+     "pfad": "/Game/Vendor/UltimateFarming/Meshes/SM_Beehive_Frame_Full",
+     "paket": "Ultimate Farming"
+    },
+    {
+     "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Jars/S_HoneyJar",
+     "paket": "Brushify"
+    }
+   ]
+  },
+  {
+   "pack": "Komposter (kein fertiges Modell, Mist und Heu als Grundlage)",
+   "assets": [
+    {
+     "pfad": "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/HorseManure/SM_HorseManure",
+     "paket": "Medieval Game Environment"
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/HayPiles/SM_HayPiles_01a",
+     "paket": "House Forge"
+    },
+    {
+     "pfad": "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/HayStorage/SM_HayStorage_01a",
+     "paket": "House Forge"
+    },
+    {
+     "pfad": "/Game/Medieval_Environment/Asset/Meshes/sm_hay_A",
+     "paket": "Medieval Environment"
+    }
+   ]
+  }
+ ],
+ "dorf": [
+  {
+   "pack": "Medieval Houses Vol 2 – fertige Häuser",
+   "ordner": [
+    "/Game/Vendor/Medieval_Environment/Medieval_Houses_Vol2/Meshes/Merged"
+   ],
+   "max": 30
+  },
+  {
+   "pack": "Medieval Village (Rossi) – Häuser, Stände, Mauern",
+   "ordner": [
+    "/Game/MedievalVillage"
+   ],
+   "muster": "(?i)(house|stall|market|well|fountain|tower|gate|fence|wall_[23]m|lamp|sign|cart|church|tavern|shed|barn)",
+   "ohne": "(?i)(Interior|700m|_Inst$|Glass|Window|Door|Plank|Beam|Debris|Detail|Brick$|Floor|Trim|Part|Piece|Corner|Edge|Rope|Shingle|Nail|Brace)",
+   "max": 60
+  },
+  {
+   "pack": "Medieval Village Props – Brunnen, Laternen",
+   "ordner": [
+    "/Game/MedievalVillageProps"
+   ],
+   "muster": "(?i)(well|lamp|lantern|fence|cart|stall|sign)",
+   "max": 30
+  },
+  {
+   "pack": "MV Medieval Village – Blockhäuser, Zäune, Zelte",
+   "ordner": [
+    "/Game/Vendor/MV_MedievalVillage"
+   ],
+   "muster": "(?i)(house|hut|tent|fence|logwall|wall|gate|tower|well|stall|roof)",
+   "ohne": "(?i)(Interior|700m|_Inst$|Glass|Window|Door|Plank|Beam|Debris|Detail|Brick$|Floor|Trim|Part|Piece|Corner|Edge|Rope|Shingle|Nail|Brace)",
+   "max": 60
+  },
+  {
+   "pack": "Viking Village – Häuser, Türme, Stände",
+   "ordner": [
+    "/Game/Vendor/Viking_Village"
+   ],
+   "muster": "(?i)(House|Tower|StorageMarket|Fence|Palisade|Gate|Wall|Bridge|Torch|Cart)",
+   "ohne": "(?i)(Interior|700m|_Inst$|Glass|Window|Door|Plank|Beam|Debris|Detail|Brick$|Floor|Trim|Part|Piece|Corner|Edge|Rope|Shingle|Nail|Brace)",
+   "max": 45
+  },
+  {
+   "pack": "Medieval Street – Stadthäuser",
+   "ordner": [
+    "/Game/Vendor/Medieval_Street"
+   ],
+   "muster": "(?i)^BP_(House|Clock|Tower|Church|Shop|Tavern)",
+   "ohne": "(?i)Interior",
+   "max": 20
+  },
+  {
+   "pack": "Modular Medieval Town – Häuser, Taverne, Pflaster",
+   "ordner": [
+    "/Game/Vendor/Modular_MedievalTown_WI"
+   ],
+   "muster": "(?i)(^BP_(House|Tavern|Lamp)|Pavement|Well|Stall|Fence)",
+   "max": 30
+  },
+  {
+   "pack": "Wooden Fort – Palisade, Tor, Wachturm",
+   "ordner": [
+    "/Game/Vendor/WOODEN_FORT"
+   ],
+   "muster": "(?i)(palisad|gate|tower|wall|stair|bridge|torch|fence|hut|tent)",
+   "ohne": "(?i)(Interior|700m|_Inst$|Glass|Window|Door|Plank|Beam|Debris|Detail|Brick$|Floor|Trim|Part|Piece|Corner|Edge|Rope|Shingle|Nail|Brace)",
+   "max": 40
+  },
+  {
+   "pack": "Walls & Towers – Mauern, Tore, Brücken",
+   "ordner": [
+    "/Game/Vendor/WallsTowers"
+   ],
+   "muster": "(?i)(wall|tower|gate|bridge|stair|arch)",
+   "ohne": "(?i)(Grass)",
+   "max": 45
+  },
+  {
+   "pack": "Medieval Castle – Burgteile",
+   "ordner": [
+    "/Game/Medieval_Environment/Asset"
+   ],
+   "muster": "(?i)(wall|tower|gate|stair|cabin|keep|bridge|grave|lamp)",
+   "ohne": "(?i)(700m|grass|food|rock|cliff|patch)",
+   "max": 30
+  },
+  {
+   "pack": "Windmühlen und Scheunen",
+   "ordner": [
+    "/Game/Vendor/Windmills"
+   ],
+   "muster": "(?i)(mill|barn|fence|shed|house|hut)",
+   "ohne": "(?i)(Interior|700m|_Inst$|Glass|Window|Door|Plank|Beam|Debris|Detail|Brick$|Floor|Trim|Part|Piece|Corner|Edge|Rope|Shingle|Nail|Brace)",
+   "max": 30
+  },
+  {
+   "pack": "Wassermühlen, Glockenturm, Mauern",
+   "ordner": [
+    "/Game/Vendor/Watermills"
+   ],
+   "muster": "(?i)(mill|tower|wall|arch|house|bridge)",
+   "ohne": "(?i)(Interior|700m|_Inst$|Glass|Window|Door|Plank|Beam|Debris|Detail|Brick$|Floor|Trim|Part|Piece|Corner|Edge|Rope|Shingle|Nail|Brace)",
+   "max": 30
+  },
+  {
+   "pack": "Brushify – Fort, Schuppen, Brücken",
+   "ordner": [
+    "/Game/Vendor/Brushify"
+   ],
+   "muster": "(?i)(fort|shed|bridge|hut|house|tower|fence|wall|gate|platform)",
+   "ohne": "(?i)(Interior|700m|_Inst$|Glass|Window|Door|Plank|Beam|Debris|Detail|Brick$|Floor|Trim|Part|Piece|Corner|Edge|Rope|Shingle|Nail|Brace)",
+   "max": 40
+  },
+  {
+   "pack": "Medieval Game Environment – Zäune, Brunnen, Laternen",
+   "ordner": [
+    "/Game/Vendor/MedievalGameEnvironment/Meshes"
+   ],
+   "muster": "(?i)(fence|well|lantern|townsign|scarecrow|windmill)",
+   "ohne": "(?i)(Detail|Shingle|Hole|Blockout)",
+   "max": 30
+  },
+  {
+   "pack": "Laketown – Pfahlhäuser, Türme, Stege",
+   "ordner": [
+    "/Game/Vendor/LakeTown/Meshes"
+   ],
+   "muster": "(?i)(house|tower|bridge|market|lamp|stair)",
+   "max": 25
+  },
+  {
+   "pack": "Fantasy Bundle – Brücken, Mauern, Zäune",
+   "ordner": [
+    "/Game/Vendor/FantasyBundle/Meshes"
+   ],
+   "muster": "(?i)(bridge|fence|wall|tower|gate|house|torch|well|sign)",
+   "ohne": "(?i)(Cave)",
+   "max": 40
+  },
+  {
+   "pack": "Kleine Dorfteile – Laternen, Zäune, Karren",
+   "ordner": [
+    "/Game/Vendor/MedievalPropsS01",
+    "/Game/Vendor/Ship",
+    "/Game/Vendor/UltimateFarming"
+   ],
+   "muster": "(?i)(lamp|lantern|fence|tent|cart|greenhouse)",
+   "max": 30
+  },
+  {
+   "pack": "Banditenlager",
+   "ordner": [
+    "/Game/Vendor/YI_BanditCamp"
+   ],
+   "muster": "(?i)(tent|palisad|fence|tower|gate|stand|rack|dummy|chest|camp)",
+   "max": 30
+  },
+  {
+   "pack": "Ruinen-Bausatz – Felsmauern, Pflaster",
+   "ordner": [
+    "/Game/Vendor/ModularLostRuinKit"
+   ],
+   "muster": "(?i)(wall_rock_set|cobblestone|arch|stair|torch)",
+   "max": 25
+  },
+  {
+   "pack": "House Forge – fertige Häuser",
+   "ordner": [
+    "/Game/Vendor/HouseForge_01"
+   ],
+   "muster": "(?i)^(P_|BP_).*House",
+   "max": 20
+  }
  ]
 }

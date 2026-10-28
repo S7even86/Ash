@@ -16,7 +16,9 @@ MAP = {"holz": "/Game/Sichtung/L_Sichtung_7_Holz", "stein": "/Game/Sichtung/L_Si
        "kleidung": "/Game/Sichtung/L_Sichtung_12_Kleidung",   # 25.10.: Rogue männlich, Cultist, ROG-Hemden/Brust (Fab-Käufe 25.10.)
        "essen": "/Game/Sichtung/L_Sichtung_13_Essen",   # 27.10.: Food Pack 01, Food and Feast, Dungeon-Taverne, Ultimate Farming
        "bauteile": "/Game/Sichtung/L_Sichtung_14_Bauteile",   # 27.10.: House Forge Primitiv/Holz/Stein (Kapitel Bauen)
-       "waffen": "/Game/Sichtung/L_Sichtung_15_Waffen"}[GRUPPE]   # 28.10.: Waffen-Modelle aus dem Download-Ordner (Magic, Warzone)
+       "waffen": "/Game/Sichtung/L_Sichtung_15_Waffen",   # 28.10.: Waffen-Modelle aus dem Download-Ordner (Magic, Warzone)
+       "stationen": "/Game/Sichtung/L_Sichtung_16_Stationen",   # 28.10.: Crafting-Stationen, je Station eine Reihe (Kapitel 16)
+       "dorf": "/Game/Sichtung/L_Sichtung_17_Dorf"}[GRUPPE]   # 28.10.: Häuser, Mauern, Zäune, Tore, Türme, Brunnen, Laternen für Dorf und Stadt (Testkarte V2)
 PACKS = json.load(open("G:/Game/Tools/ressourcen_sichtung_packs.json", encoding="utf-8"))[GRUPPE]
 # nie als eigenes Modell zeigen: LOD-/Kollisions-/Billboard-Hilfsnetze, Einzelteile von Blättern
 WEG = re.compile(r"(?i)(_LOD[1-9]|UCX_|_Collision|Billboard|Impostor|_Proxy|_Leaf_?Card|_Leaves?$|_Cards?$)")
@@ -113,6 +115,10 @@ for p in PACKS:
             m = unreal.load_asset(a)
             if m:
                 meshes.append((m, next((x["paket"] for x in p.get("assets", []) if x["pfad"] == a), None)))
+        elif str(d.asset_class_path.asset_name) == "Blueprint":   # 28.10.: fertige Häuser, Tore, Türme liegen oft nur als Blueprint vor
+            c = eal.load_blueprint_class(a)
+            if c and isinstance(unreal.get_default_object(c), unreal.Actor):
+                meshes.append((c, next((x["paket"] for x in p.get("assets", []) if x["pfad"] == a), None)))
         else:
             unreal.log_warning(f"ASH-RES {p['pack']}: {a} fehlt oder ist kein Modell")
         if len(meshes) >= p.get("max", 60):
@@ -122,6 +128,25 @@ for p in PACKS:
         continue
     x, tiefe = 0.0, 0.0
     for m, paket in meshes:
+        if isinstance(m, unreal.Class):   # Blueprint: erst setzen, dann an der Platzmarke ausrichten
+            nr += 1
+            a = eas.spawn_actor_from_class(m, V(x, y, 0))
+            o, e = a.get_actor_bounds(False)
+            a.set_actor_location(V(x + (x - (o.x - e.x)), y + (y - o.y), -(o.z - e.z)), False, False)
+            name = m.get_name()[:-2] if m.get_name().endswith("_C") else m.get_name()
+            sx, sy = 2 * e.x, 2 * e.y
+            a.set_actor_label(f"{nr:03d}_{name}"); a.set_folder_path(p["pack"])
+            t = eas.spawn_actor_from_class(unreal.TextRenderActor, V(x + sx / 2, y - max(sy / 2, 60) - 80, 5), R(roll=0, pitch=90, yaw=90))
+            t.text_render.set_text(f"{nr} {name}\n{paket}" if paket else str(nr))
+            t.text_render.set_editor_property("world_size", 22 if paket else 40)
+            t.text_render.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
+            t.text_render.set_editor_property("text_render_color", BLAU)
+            t.set_folder_path(p["pack"])
+            index.append({"nr": nr, "pack": p["pack"], "paket": paket, "pfad": m.get_path_name().split(".")[0], "name": name, "blueprint": True,
+                          "hoehe_cm": round(2 * e.z), "breite_cm": round(max(sx, sy))})
+            x += (max(sx, 420.0) if paket else sx) + ABSTAND
+            tiefe = max(tiefe, sy)
+            continue
         skel = isinstance(m, unreal.SkeletalMesh)
         if skel:
             o = m.get_bounds()
