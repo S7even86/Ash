@@ -38,6 +38,19 @@ for z, mesh in zeilen.items():
         err(f"{z}: Bodenmodell {r['StaticMeshes'][-60:]} statt {mesh.split('/')[-1]}")
     if f"T_AshIcon_{z}." not in r["Icon"] or not eal.does_asset_exist(f"/Game/Ash/UI/Icons/T_AshIcon_{z}"):
         err(f"{z}: Symbol {r['Icon'][-50:]}")
+    # 28.10.: ein Rest Bau-Skalierung (0,42) ließ den Mais im Spiel schrumpfen, seine Kollisionskiste schwebte darüber (nicht aufhebbar)
+    m = unreal.load_asset(mesh)
+    if m is None:
+        continue
+    s = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).get_lod_build_settings(m, 0).get_editor_property("build_scale3d")
+    if max(abs(s.x - 1), abs(s.y - 1), abs(s.z - 1)) > 1e-3:
+        err(f"{z}: Bau-Skalierung {s.x:.2f} statt 1")
+    b = m.get_bounding_box()
+    for k in m.get_editor_property("body_setup").get_editor_property("agg_geom").get_editor_property("box_elems"):
+        c = [float(v) for v in re.search(r"Center=\(X=([-\d.]+),Y=([-\d.]+),Z=([-\d.]+)\)", k.export_text()).groups()]
+        mitte = (b.min + b.max) * 0.5
+        if max(abs(c[0] - mitte.x), abs(c[1] - mitte.y), abs(c[2] - mitte.z)) > 0.1 * max(b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z):
+            err(f"{z}: Kollisionskiste liegt neben dem Modell (Mitte z {c[2]:.1f} statt {mitte.z:.1f})")
 # 2. Rezept und Beute
 if "Ash_Recipe_CookedEgg" not in rezepte or "Ash_Egg_Cooked" not in rezepte["Ash_Recipe_CookedEgg"]["ResultItems"]:
     err("Rezept Ash_Recipe_CookedEgg fehlt oder ergibt kein gekochtes Ei")

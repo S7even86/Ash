@@ -58,7 +58,7 @@ Am 28.10. lief die Fortsetzung A–E ohne S7even. Alles daraus ist ein **Vorschl
 
 ## Fehler
 
-- Nach dem Handtest (S7even: Maiskolben „etwas zu klein“): Mais und Rübe waren im Spiel nur 9 bzw. 10 cm groß. Grund war ein Rest vom Versuch mit der Bau-Skalierung (0,42 bzw. 0,56) im Modell. Beim Zeichnen wirkte er, `get_bounding_box` zeigte ihn nicht, und der Neu-Import übernahm ihn. Deshalb zielte auch die Symbol-Kamera daneben. Behoben 28.10.: Bau-Skalierung 1, Mais 22 cm, Rübe 18 cm.
+- Nach dem Handtest (S7even: Maiskolben „etwas zu klein“): Mais und Rübe waren im Spiel nur 9 bzw. 10 cm groß. Grund war ein Rest vom Versuch mit der Bau-Skalierung (0,42 bzw. 0,56) im Modell. Beim Zeichnen wirkte er, `get_bounding_box` zeigte ihn nicht, und der Neu-Import übernahm ihn. Deshalb zielte auch die Symbol-Kamera daneben. Behoben 28.10.: Bau-Skalierung 1, Mais 22 cm, Rübe 18 cm. Danach ließ sich der Kolben nicht aufheben (S7even: „war auch vorher schon“): Die Kollisionskiste saß 15 cm über dem Kolben, bei der Rübe 7 cm, weil sie unter dem alten Faktor entstanden war. `add_simple_collisions` legte sie immer wieder falsch an. Sie ist jetzt direkt aus den Modellgrenzen gesetzt, S7even bestätigt: geht. `check_essen.py` prüft seitdem Bau-Skalierung und Kistenlage.
 
 - A1: Mais und Rübe waren nach dem Verkleinern grau, erst der Weg über Blender half.
 - A3: Beete kamen erst 100-mal zu groß an. Die Dünger-Schicht war bunt (ESRPG-Palette). Im Editor war zuerst noch das ESRPG-Modell zu sehen.
