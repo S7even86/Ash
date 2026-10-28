@@ -1,7 +1,7 @@
 quelle,en,de
 Corn,Corn,Mais
 Restores 5% health and 15% hunger. Can stack 3 times. Duration: 10 seconds.,Restores 5% health and 15% hunger. Can stack 3 times. Duration: 10 seconds.,Stellt 5 % Leben und 15 % Hunger wieder her. Bis zu 3-mal stapelbar. Dauer: 10 Sekunden.
-Beet,Beet,Rübe
+Beet,Turnip,Rübe
 Restores 10% health and hunger and increase melee damage by 15. Duration: 30 seconds.,Restores 10% health and hunger and increase melee damage by 15. Duration: 30 seconds.,Stellt 10 % Leben und Hunger wieder her und erhöht den Nahkampfschaden um 15. Dauer: 30 Sekunden.
 Pumpkin,Pumpkin,Kürbis
 Restores 30% health and hunger and add 30% melee resistance. Duration: 60 seconds.,Restores 30% health and hunger and add 30% melee resistance. Duration: 60 seconds.,Stellt 30 % Leben und Hunger wieder her und gibt 30 % Nahkampfwiderstand. Dauer: 60 Sekunden.
@@ -456,7 +456,7 @@ Chicken Feeder,Chicken Feeder,Hühnerfutterkrippe
 Pig Coop,Pig Pen,Schweinestall
 "A place where two pigs make three pigs! No, this is not a place for cloning!","A place where two pigs make three pigs! No, this is not a place for cloning!","Hier machen zwei Schweine ein drittes! Nein, das ist kein Klonlabor!"
 Pig Feeder,Pig Feeder,Schweinetrog
-Put some food in here to feed the pig. Pigs eat Beet.,Put food in here to feed the pigs. Pigs eat beets.,"Futter hinein, damit die Schweine fressen. Schweine mögen Rüben."
+Put some food in here to feed the pig. Pigs eat Beet.,Put food in here to feed the pigs. Pigs eat turnips.,"Futter hinein, damit die Schweine fressen. Schweine mögen Rüben."
 Large Fence,Large Fence,Großer Zaun
 A regular wooden fence.,A regular wooden fence.,Ein gewöhnlicher Holzzaun.
 Short Fence,Short Fence,Kurzer Zaun
@@ -891,8 +891,8 @@ Pictures Plan,Pictures Plan,Bilder-Plan
 Allows to place pictures.,Lets you place pictures.,Erlaubt das Aufhängen von Bildern.
 Corn Seeds,Corn Seeds,Maissamen
 Corn seeds. Used in farming.,Corn seeds. Used in farming.,Maissamen. Für den Anbau.
-Beet Seeds,Beet Seeds,Rübensamen
-Beet seeds. Used in farming.,Beet seeds. Used in farming.,Rübensamen. Für den Anbau.
+Beet Seeds,Turnip Seeds,Rübensamen
+Beet seeds. Used in farming.,Turnip seeds. Used in farming.,Rübensamen. Für den Anbau.
 Pumpkin Seeds,Pumpkin Seeds,Kürbissamen
 Pumpkin seeds. Used in farming.,Pumpkin seeds. Used in farming.,Kürbissamen. Für den Anbau.
 Pepper Seeds,Pepper Seeds,Paprikasamen
@@ -900,7 +900,7 @@ Pepper seeds. Used in farming.,Pepper seeds. Used in farming.,Paprikasamen. Für
 Cabbage Seeds,Cabbage Seeds,Kohlsamen
 Cabbage seeds. Used in farming.,Cabbage seeds. Used in farming.,Kohlsamen. Für den Anbau.
 "This grain plant grows best in open, fertile areas. It can be eaten by the cob but more clever chefs will think of other options.","This grain plant grows best in open, fertile areas. It can be eaten by the cob but more clever chefs will think of other options.","Diese Getreidepflanze wächst am besten auf offenem, fruchtbarem Boden. Man kann den Kolben essen, aber klügere Köche wissen mehr damit anzufangen."
-Juicy and tasty beets that can be eaten raw or cooked.,Juicy and tasty beets that can be eaten raw or cooked.,"Saftige, leckere Rüben, roh oder gekocht."
+Juicy and tasty beets that can be eaten raw or cooked.,Juicy and tasty turnips that can be eaten raw or cooked.,"Saftige, leckere Rüben, roh oder gekocht."
 Comes in handy for Halloween and cooking. But you can also eat it raw.,"Keeps for a long time. Best cooked, but it can also be eaten raw.","Hält sich lange. Gekocht am besten, man kann ihn aber auch roh essen."
 A vitamin-rich vegetable. The least favorite treat of little pirates!,A vitamin-rich vegetable that keeps well through the winter.,"Ein vitaminreiches Gemüse, das sich lange über den Winter hält."
 Egg,Egg,Ei
@@ -1422,3 +1422,4 @@ Hatch chick,Hatching,Küken schlüpft
 Mating,Mating,Paarung
 Load Game,Load Game,Spiel laden
 Save Game,Save Game,Spiel speichern
+Gekochtes Ei,Cooked Egg,Gekochtes Ei

@@ -2,7 +2,7 @@
 # S7even
 # 
 msgid ""
-msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-10-28 11:45\nPO-Revision-Date: 2026-10-28 11:45\nLanguage-Team: \nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-10-28 14:38\nPO-Revision-Date: 2026-10-28 14:38\nLanguage-Team: \nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Key:	2077806E425A2F6CFB8F58AFA8D39F45
 #. SourceLocation:	/Game/Ash/Core/E_AshFontRole.E_AshFontRole.DisplayNameMap(0 - Value).DisplayNameMap
@@ -7093,7 +7093,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities.Ability_Beet.Name_58_AF36C5804C21C8FCFE91F98620823F3C
 msgctxt ",226D84D44D30C29F6B7ED59CD33B23E1"
 msgid "Beet"
-msgstr ""
+msgstr "Turnip"
 
 #. Key:	62DEFF5F4267FE288B0870A624E87BBD
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Abilities.DT_Abilities.Ability_Cabbage.Description_49_A50A7AD448554E7357F8ED99787E7923
@@ -10075,7 +10075,7 @@ msgstr "An egg cooked over the fire. Eases hunger and restores a little health w
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_CookedEgg.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt "AshItems,Ash_Recipe_CookedEgg.Name"
 msgid "Gekochtes Ei"
-msgstr "Gekochtes Ei"
+msgstr "Cooked Egg"
 
 #. Key:	Ash_Recipe_CopperHammer.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_CopperHammer.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -12728,7 +12728,7 @@ msgstr "Pig Pen"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Building_Farming_PigFeeder.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt ",CB8A5F814F5C85ED58897AB5DE36A7B1"
 msgid "Put some food in here to feed the pig. Pigs eat Beet."
-msgstr "Put food in here to feed the pigs. Pigs eat beets."
+msgstr "Put food in here to feed the pigs. Pigs eat turnips."
 
 #. Key:	BEDB90FF4BA8A2E5D4BB88805CAD47DC
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Building_Farming_PigFeeder.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -17439,7 +17439,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Farming_Plant_Beet.Name_48_0C2E1CB24B48846B5E49308F12848518
 msgctxt ",806C2373436041421CA4BCAC6B4EE70C"
 msgid "Beet"
-msgstr ""
+msgstr "Turnip"
 
 #. Key:	F95AB62F4D538B42D84A3799C6927402
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Farming_Plant_Cabbage.Name_48_0C2E1CB24B48846B5E49308F12848518
@@ -20694,7 +20694,7 @@ msgstr "An egg cooked over the fire. Eases hunger and restores a little health w
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Egg_Cooked.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Egg_Cooked.Name"
 msgid "Gekochtes Ei"
-msgstr "Gekochtes Ei"
+msgstr "Cooked Egg"
 
 #. Key:	Ash_Flax.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Flax.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -23039,7 +23039,7 @@ msgstr "Pig Pen"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Farming_PigFeeder.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt ",01D2FCC24FB90C4C8D9AACAFA9953C55"
 msgid "Put some food in here to feed the pig. Pigs eat Beet."
-msgstr "Put food in here to feed the pigs. Pigs eat beets."
+msgstr "Put food in here to feed the pigs. Pigs eat turnips."
 
 #. Key:	3EA31E644C5DD66307BD36AC9D99459A
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Farming_PigFeeder.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -23053,14 +23053,14 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Farming_Seeds_Beet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt ",BF796AC8470E958CA9C25B8C482673FA"
 msgid "Beet seeds. Used in farming."
-msgstr ""
+msgstr "Turnip seeds. Used in farming."
 
 #. Key:	0A4BA4084472526A48252D91F0B9C324
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Farming_Seeds_Beet.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Farming_Seeds_Beet.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt ",0A4BA4084472526A48252D91F0B9C324"
 msgid "Beet Seeds"
-msgstr ""
+msgstr "Turnip Seeds"
 
 #. Key:	719A8F63438472500EA541ABD2376B0F
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Farming_Seeds_Cabbage.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -23431,14 +23431,14 @@ msgstr "Ancient Knowledge"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Beet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt ",90BBF7A743DB4327CE681AA40AAEF8B7"
 msgid "Juicy and tasty beets that can be eaten raw or cooked."
-msgstr ""
+msgstr "Juicy and tasty turnips that can be eaten raw or cooked."
 
 #. Key:	9224C9DC438D7108B891F883C83004A4
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Beet.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Beet.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt ",9224C9DC438D7108B891F883C83004A4"
 msgid "Beet"
-msgstr ""
+msgstr "Turnip"
 
 #. Key:	6E4649CB46896E43AC94C1B73F8C3053
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_BlueFlowers.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -27435,7 +27435,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects.Effect_Beet.Name_5_5C314D7A423249582779EBBE2B2E8453
 msgctxt ",D8509515437648BD3F69C8A52D36B0D3"
 msgid "Beet"
-msgstr ""
+msgstr "Turnip"
 
 #. Key:	D80749F6445A636F2A7E298DF7BDEE6B
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StatusEffects.DT_StatusEffects.Effect_Bleeding.Description_41_A50A7AD448554E7357F8ED99787E7923
@@ -30711,7 +30711,7 @@ msgstr "Plant"
 #: /Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_Plant_Beet.Default__BP_Building_Plant_Beet_C.BuildingObjectSettings.Name_48_0C2E1CB24B48846B5E49308F12848518
 msgctxt ",D7BADAAC444817E28B34E9B0216663D2"
 msgid "Beet"
-msgstr ""
+msgstr "Turnip"
 
 #. Key:	EA21EE544E13154136AE88940C6B7F39
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_Plant_Cabbage.Default__BP_Building_Plant_Cabbage_C.BuildingObjectSettings.Name_48_0C2E1CB24B48846B5E49308F12848518
