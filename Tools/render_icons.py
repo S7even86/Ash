@@ -171,7 +171,7 @@ for row, mesh_path in jobs:
         xs = [x for y in range(SIZE) for x in range(SIZE) if depth[y][x * 4] or depth[y][x * 4 + 1] or depth[y][x * 4 + 2]]
         ys = [y for y in range(SIZE) for x in range(0, SIZE, 2) if depth[y][x * 4] or depth[y][x * 4 + 1] or depth[y][x * 4 + 2]]
         fill = max((max(xs) - min(xs) + 1) / SIZE, (max(ys) - min(ys) + 1) / SIZE) if xs and ys else 1.0
-        zoom = max(0.15, min(1.0, fill / 0.85))
+        zoom = max(0.15, min(1.0, fill / float(os.environ.get("ASH_FILL", "0.85"))))  # 28.10.: ASH_FILL kleiner = mehr Rand (Rübe 0.7)
         if zoom < 0.95:
             depth = shoot(act, unreal.SceneCaptureSource.SCS_DEVICE_DEPTH, f"_roh_{row}_tiefe.png", zoom)
         color = shoot(act, unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR, f"_roh_{row}_farbe.png", zoom)
