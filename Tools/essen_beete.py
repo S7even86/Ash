@@ -11,8 +11,8 @@ import unreal
 
 TAG = "ASH-BEETE"
 QUELLE, ZIEL = "G:/AshLager/Quellen/Beete/", "/Game/Ash/Items/Farming/CropPlot"   # 28.10. Ordner Farming (S7even)
-# Die zwei Beet-Materialien liegen noch in Food/CropPlot: L_AshTests verweist auf sie, Umzug mit essen_farming_umzug.py --materialien
-MAT = "/Game/Ash/Items/Food/CropPlot"
+# Die zwei Beet-Materialien liegen seit 28.10. abends auch in Farming/CropPlot (essen_farming_umzug.py --materialien)
+MAT = "/Game/Ash/Items/Farming/CropPlot"
 UF = "/Game/Vendor/UltimateFarming/Materials/"
 BO = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_CropPlot_"
 GROESSEN = ("Small", "Medium", "Large")
