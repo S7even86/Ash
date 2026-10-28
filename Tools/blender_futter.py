@@ -17,9 +17,10 @@ def laden(pfad):
     vorher = set(bpy.data.objects)
     bpy.ops.wm.fbx_import(filepath=pfad)
     neu = [o for o in bpy.data.objects if o not in vorher]
-    for x in [x for x in neu if x.type != "MESH" or x.name.startswith("UCX_")]:
+    netze = [x for x in neu if x.type == "MESH" and not x.name.startswith("UCX_")]
+    o = max(netze, key=lambda x: len(x.data.vertices))   # 28.10.: der Megascans-Trog bringt LOD1–5 als eigene Netze mit – nur LOD0 behalten
+    for x in [x for x in neu if x is not o]:
         bpy.data.objects.remove(x)
-    o = next(x for x in bpy.data.objects if x not in vorher and x.type == "MESH")
     o.data.transform(o.matrix_basis)
     o.matrix_basis.identity()
     return o

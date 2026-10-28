@@ -1,8 +1,8 @@
 # 28.10. Essen-Umzug A3: Beete auf Ultimate Farming. Vorher Tools/blender_beete.py (FBX in G:/AshLager/Quellen/Beete/, Quelle SM_Planter_D_02).
-#   modelle  – sechs FBX nach /Game/Ash/Items/Food/CropPlot/ (Beet: Erde MI_AshCropPlot_Soil – das Pflanzkasten-Material MI_Planter_D schiebt die Erde
+#   modelle  – sechs FBX nach /Game/Ash/Items/Farming/CropPlot/ (Beet: Erde MI_AshCropPlot_Soil – das Pflanzkasten-Material MI_Planter_D schiebt die Erde
 #              über World Position Offset zu Spitzen hoch –, Rahmen MI_WoodenFence_Planters, einfache Kiste als Kollision; *_Fertilized: MI_AshCropPlot_Fertilized, ohne Kollision)
 #   bp       – Bauteil FertilizedMesh der drei ESRPG-Beete (BP_Building_CropPlot_Small/Medium/Large) auf die passende Dünger-Schicht (docs/esrpg-changes.md)
-#   futter   – A4: Futterstellen aus Tools/blender_futter.py (G:/AshLager/Quellen/Futter/) nach /Game/Ash/Items/Food/Feeder/ (Trog MGE MI_OldWoodenTrough,
+#   futter   – A4: Futterstellen aus Tools/blender_futter.py (G:/AshLager/Quellen/Futter/) nach /Game/Ash/Items/Farming/Feeder/ (Trog MGE MI_OldWoodenTrough,
 #              Körner MI_GrainBag_1_Grain, Rüben MI_Turnip_Fruit), dazu EmptyMesh/FoodMesh der ESRPG-Futterstellen BP_Building_PigFeeder/ChickenFeeder
 # Bau-Modell der Tabelle: Tools/building_meshes_plan.py + Tools/ash_tables/apply_building_meshes.py.
 # Aufruf: ue_remote.py "G:/Game/Tools/essen_beete.py modelle|bp|futter" --project Ash   (kein Play)
@@ -10,7 +10,9 @@ import sys
 import unreal
 
 TAG = "ASH-BEETE"
-QUELLE, ZIEL = "G:/AshLager/Quellen/Beete/", "/Game/Ash/Items/Food/CropPlot"
+QUELLE, ZIEL = "G:/AshLager/Quellen/Beete/", "/Game/Ash/Items/Farming/CropPlot"   # 28.10. Ordner Farming (S7even)
+# Die zwei Beet-Materialien liegen noch in Food/CropPlot: L_AshTests verweist auf sie, Umzug mit essen_farming_umzug.py --materialien
+MAT = "/Game/Ash/Items/Food/CropPlot"
 UF = "/Game/Vendor/UltimateFarming/Materials/"
 BO = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_CropPlot_"
 GROESSEN = ("Small", "Medium", "Large")
@@ -40,14 +42,14 @@ def importieren(name, mats, kiste, quelle=QUELLE, ziel=ZIEL):
           f"Material {[(str(x.material_slot_name), x.material_interface.get_name()) for x in m.static_materials]}")
 
 
-DUENGER_MI = ZIEL + "/MI_AshCropPlot_Fertilized"
-ERDE_MI = ZIEL + "/MI_AshCropPlot_Soil"
+DUENGER_MI = MAT + "/MI_AshCropPlot_Fertilized"
+ERDE_MI = MAT + "/MI_AshCropPlot_Soil"
 
 
 def erd_mi(pfad, eltern, helligkeit, ton):
     """Kind eines ESRPG-Beetmaterials mit der Ultimate-Farming-Erde – die ESRPG-Farbe kommt aus der Palette T_Environment und passt nicht auf die neuen UVs"""
     if not eal.does_asset_exist(pfad):
-        unreal.AssetToolsHelpers.get_asset_tools().create_asset(pfad.split("/")[-1], ZIEL, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        unreal.AssetToolsHelpers.get_asset_tools().create_asset(pfad.split("/")[-1], pfad.rsplit("/", 1)[0], unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
     mi = unreal.load_asset(pfad)
     mel = unreal.MaterialEditingLibrary
     mel.set_material_instance_parent(mi, unreal.load_asset(eltern))
@@ -102,7 +104,7 @@ if "bp" in sys.argv:
         print(f"{TAG} {g}: gespeichert {eal.save_loaded_asset(bp, only_if_is_dirty=False)}")
 
 if "futter" in sys.argv:
-    FQ, FZ = "G:/AshLager/Quellen/Futter/", "/Game/Ash/Items/Food/Feeder"
+    FQ, FZ = "G:/AshLager/Quellen/Futter/", "/Game/Ash/Items/Farming/Feeder"
     TROG = ["/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenTrough/MI_OldWoodenTrough",
             "/Game/Vendor/Modular_MedievalTown_WI/Materials/Materialnstances/MI_GrainBag_1_Grain", "/Game/Vendor/UltimateFarming/Materials/MI_Turnip_Fruit"]
     for g in ("PigFeeder", "ChickenFeeder"):

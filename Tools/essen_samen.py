@@ -7,7 +7,7 @@ import unreal
 TAG = "ASH-SAMEN"
 Q = "G:/AshLager/Quellen/Fisch_Mais"
 F = "/Game/Ash/Items/Food/"
-Z = F + "Seeds"
+Z = "/Game/Ash/Items/Farming/Seeds"   # 28.10. S7even: eigener Ordner Farming (vorher Food/Seeds)
 SACK, SACK_MI = F + "ShreddedCorn/SM_AshShreddedCorn_001", F + "ShreddedCorn/MI_AshShreddedCorn"
 SORTEN = {"Corn": F + "ShreddedCorn/T_AshShreddedCorn_BaseColor", "Beet": None, "Pumpkin": None, "Pepper": None, "Cabbage": None}
 ZIEL = 15.0

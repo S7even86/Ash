@@ -41,7 +41,7 @@ Am 28.10. lief die Fortsetzung A–E ohne S7even. Alles daraus ist ein **Vorschl
   - **Größen:** Bodenmodelle wie oben, Samensäcke 15 cm. Beete im Pflanzkasten D_02, Grundfläche wie bei ESRPG. Tröge 122 cm (Schwein) und 68 cm (Huhn, am Boden statt Hängekasten).
   - **Werte:** Nährwerte bleiben wie bei ESRPG. Verderben roh 20 min, gebraten 40 min. Ei und Gemüse verderben nicht.
   - **Texte:** Forelle und Barsch. Verbranntes Fleisch heißt „Verkohlt. Stillt kaum den Hunger und schadet dem Magen.“
-  - **Ablage:** Beete, Futterstellen und Dünger liegen unter `Ash/Items/Food/CropPlot|Feeder|Fertilizer`.
+  - **Ablage:** Beete, Futterstellen und Dünger lagen erst unter `Ash/Items/Food/`. S7even hat am 28.10. einen eigenen Ordner Farming entschieden: Beete, Futtertröge, Dünger und Samen liegen jetzt unter `Ash/Items/Farming/<Gegenstand>/` (die zwei Beet-Materialien folgen, siehe Offen).
   - **Gießkanne:** In der Hand bleibt die ESRPG-Kanne (Skelett-Modell mit eigener Halte-Lage).
 
 ## Gelernt
@@ -67,6 +67,8 @@ Am 28.10. lief die Fortsetzung A–E ohne S7even. Alles daraus ist ein **Vorschl
 
 ## Offen
 
+- **Beet-Materialien umziehen:** `MI_AshCropPlot_Soil` und `MI_AshCropPlot_Fertilized` liegen noch in `Food/CropPlot`, weil `L_AshTests` auf sie verweist. Umzug mit `Tools/essen_farming_umzug.py --materialien`, sobald die Karte ohne fremde Änderungen gespeichert werden kann.
+
 **Handtest 28.10. (S7even):** 17 Punkte passt, G2 falsch (Gießkanne in der Hand verdreht → Kapitel 4), C1/E1/F1/G4 später (G4 gehört zum Kapitel Tiere). Pflanzengröße im Beet passt.
 
 
@@ -76,7 +78,6 @@ Am 28.10. lief die Fortsetzung A–E ohne S7even. Alles daraus ist ein **Vorschl
   - Größe der Bodenmodelle
   - Nährwerte und Verderben
 - **Gießkanne in der Hand:** noch das ESRPG-Modell.
-- **Unbenutzte Kopien:** `SM_AshCorn_001` und `SM_AshTurnip_001` löschen (nur mit Ja von S7even).
 - **Kein Mörser:** Im Lager liegt kein Mörser-Modell, Station Mörser bleibt ESRPG.
 - **Food and Feast:** Lizenz ❓, Ash nutzt nichts daraus.
 - **Neue Reihen auf der Lager-Karte Essen:** S7even wählt Getränke, Stationen und Kochstelle aus.

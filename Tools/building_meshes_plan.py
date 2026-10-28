@@ -81,12 +81,12 @@ PLAN = {
     # ESRPG-Grundfläche (94×94, 94×178, 182×182), Erde in der Mitte bei 19 cm zu den Pflanzsockeln; Dünger-Schicht im BP (FertilizedMesh)
     **{f"Building_Farming_CropPlot_{g}": dict(
         cls=None, parent=None, new=False,
-        mesh=f"/Game/Ash/Items/Food/CropPlot/SM_AshCropPlot_{g}", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
+        mesh=f"/Game/Ash/Items/Farming/CropPlot/SM_AshCropPlot_{g}", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
         comps={}) for g in ("Small", "Medium", "Large")},
     # Essen-Umzug A4 (28.10., Vorschlag): Futterstellen aus dem Megascans-Holztrog (Tools/blender_futter.py), leer als Bau-Modell; voll tauscht der BP (FoodMesh)
     **{f"Building_Farming_{g}": dict(
         cls=None, parent=None, new=False,
-        mesh=f"/Game/Ash/Items/Food/Feeder/SM_Ash{g}_Empty", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
+        mesh=f"/Game/Ash/Items/Farming/Feeder/SM_Ash{g}_Empty", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
         comps={}) for g in ("PigFeeder", "ChickenFeeder")},
     # Essen-Umzug A5 (28.10.): Feldpflanzen nur wegen der Bau-Symbole hier (render_icons/apply_icons); Modell = reife Stufe wie in Tools/essen_pflanzen.py
     **{f"Building_Farming_Plant_{g}": dict(
