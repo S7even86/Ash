@@ -346,6 +346,40 @@ elif PART == "material":
     print(TAG, "material", "Kette:", " -> ".join(kette), "| Blend", m.get_editor_property("blend_mode"), "| Masken:", [str(k.get_editor_property("parameter_name")) for k in knoten],
           "| Gesicht unverändert:", unreal.load_asset(SRC_MI).get_editor_property("parent").get_name())
 
+elif PART == "material_haende":
+    # 28.10. (S7even: „ich will nicht, dass die Hände durchclippen“): vierte Maske AshMask_Hands ins Hautmaterial – nur ein Sampler und
+    # ein Multiply hinter der bestehenden Kette (Body*Legs*Feet), Tattoo-/Schmutz-Schichten des Charakter-Chats bleiben unberührt. Wiederholbar.
+    ORDNER = "/Game/Ash/Characters/Player/Kleidung"
+    mel = unreal.MaterialEditingLibrary
+    m = unreal.load_asset(f"{ORDNER}/M_AshSkinBaked")
+    if "AshMask_Hands" in [str(n) for n in mel.get_texture_parameter_names(m)]:
+        print(TAG, "material_haende: AshMask_Hands schon da")
+    else:
+        alt = mel.get_material_property_input_node(m, unreal.MaterialProperty.MP_OPACITY_MASK)
+        mk = mel.get_material_property_input_node(m, unreal.MaterialProperty.MP_MATERIAL_ATTRIBUTES)
+        if not alt or not (isinstance(mk, unreal.MaterialExpressionMakeMaterialAttributes) and mk.get_editor_property("desc") == "AshKleidung"):
+            raise RuntimeError(f"{TAG}: Maskenkette nicht gefunden")
+        e = mel.create_material_expression(m, unreal.MaterialExpressionTextureSampleParameter2D, -1200, -800 + 3 * 260)
+        e.set_editor_property("parameter_name", "AshMask_Hands")
+        e.set_editor_property("texture", unreal.load_asset(f"{ORDNER}/T_AshClothMask_White"))
+        e.set_editor_property("group", "AshKleidung")
+        e.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_MASKS)
+        mul = mel.create_material_expression(m, unreal.MaterialExpressionMultiply, -500, -600)
+        ok = [mel.connect_material_expressions(alt, "", mul, "A"), mel.connect_material_expressions(e, "R", mul, "B"),
+              mel.connect_material_property(mul, "", unreal.MaterialProperty.MP_OPACITY_MASK), mel.connect_material_expressions(mul, "", mk, "OpacityMask")]
+        mel.recompile_material(m)
+        eal.save_loaded_asset(m, only_if_is_dirty=False)
+        print(TAG, "material_haende: eingebaut", ok)
+    tex = unreal.AssetImportTask()
+    for k, v in (("filename", "G:/Game/Tools/blender/out/kleidung/masken/T_AshClothMask_LeatherGloves.png"), ("destination_path", ORDNER), ("automated", True), ("save", True), ("replace_existing", True)):
+        tex.set_editor_property(k, v)
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([tex])
+    t = unreal.load_asset(f"{ORDNER}/T_AshClothMask_LeatherGloves")
+    t.set_editor_property("srgb", False); t.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
+    t.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+    eal.save_loaded_asset(t, only_if_is_dirty=False)
+    print(TAG, "material_haende: Maske", t.get_path_name(), "| Masken im Material:", [str(n) for n in mel.get_texture_parameter_names(m) if str(n).startswith("AshMask_")])
+
 elif PART == "masken_import":
     # Bereichs-Masken aus Tools/blender/kleidung_masken.py nach /Game/Ash/Characters/Player/Kleidung (Graustufen, kein sRGB)
     import glob

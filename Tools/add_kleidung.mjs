@@ -89,7 +89,7 @@ if (step("vars")) {
     ["RepIdBody", "name", { rep: "Replicated" }], ["RepIdLegs", "name", { rep: "Replicated" }], ["RepIdFeet", "name", { rep: "Replicated" }],
     // Kopf (27.10., Test-Helm): Bauteil AshCloth_Head, Haar (Groom MH_Hair) aus, solange ein bekanntes Kopfstück an ist
     ["TeilHead", SKC], ["IdHead", "name"], ["Haar", GRC], ["RepIdHead", "name", { rep: "Replicated" }],
-    // Hände (28.10., Lederhandschuhe): Bauteil AshCloth_Hands, ESRPG-Platz NewEnumerator3; ohne Hautmaske (Hautmaterial gehört dem Charakter-Chat)
+    // Hände (28.10., Lederhandschuhe): Bauteil AshCloth_Hands, ESRPG-Platz NewEnumerator3, Hautmaske AshMask_Hands (kleidung_setup.py material_haende)
     ["TeilHands", SKC], ["IdHands", "name"], ["RepIdHands", "name", { rep: "Replicated" }]]);
   await call("compile_blueprint", { blueprint: { refPath: K }, warnings_as_errors: false });
   console.log(`${TAG} vars`, (await call("list_variables", { blueprint: { refPath: K } })).length);
@@ -193,7 +193,7 @@ if (step("logik")) {
             (CallFunction|Anziehen :Teil ${V("TeilHead")} :Id idh :Maske "AshMask_Head"))
           (if ${OK(V("Haar"))}
             (Rendering|SetVisibility :self ${V("Haar")} :bNewVisibility (< (Utilities|Array|FindItem ${D("Zeilen")} idh) 0))))
-        ; Hände: Maskenname ohne Gegenstück im Hautmaterial -> keine Ausblendung
+        ; Hände: Haut unter den Handschuhen über AshMask_Hands weg
         (if ${OK(V("TeilHands"))}
           (bind idg ${V("RepIdHands")})
           (if (!= idg ${V("IdHands")})
