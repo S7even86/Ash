@@ -338,32 +338,54 @@ if "seil" in opt:
     us, vs = sorted(u.x for u in uvs), sorted(u.y for u in uvs)
     ua, ub = us[len(us) // 2] - 0.01, us[len(us) // 2] + 0.01   # kleiner Fleck mitten im Hosenstoff
     va, vb = vs[len(vs) // 2] - 0.01, vs[len(vs) // 2] + 0.01
+    # S7even 28.10.: Seil in die Falte, die der Gürtel ins Hemd drückt -> mitgegebener Gürtel („bend“) führt Höhe und Innenkante, wird nicht exportiert
+    fuehrung = next((o for o in stuecke if o.name.lower().split(".")[0] == "bend"), None)
+    if fuehrung:
+        stuecke.remove(fuehrung)
     sw, sp = [], []
     for o in stuecke:
         off = len(sw); sw += welt(o); sp += [[i + off for i in p.vertices] for p in o.data.polygons]
     hb = BVHTree.FromPolygons(sw, sp)
-    nahe = [p for p in sw if abs(p.z - z0) < 0.02 and abs(p.x) < 0.22]   # nur Rumpf (Ärmel hängen in Ruhelage auf Gürtelhöhe)
-    c = Vector((sum(p.x for p in nahe) / len(nahe), sum(p.y for p in nahe) / len(nahe), z0))
+    if fuehrung:
+        g = np.array([tuple(p) for p in welt(fuehrung)])
+        c = Vector((g[:, 0].mean(), g[:, 1].mean(), g[:, 2].mean()))
+        ga = np.arctan2(g[:, 1] - c.y, g[:, 0] - c.x); gr = np.hypot(g[:, 0] - c.x, g[:, 1] - c.y)
+    else:
+        nahe = [p for p in sw if abs(p.z - z0) < 0.02 and abs(p.x) < 0.22]   # nur Rumpf (Ärmel hängen in Ruhelage auf Gürtelhöhe)
+        c = Vector((sum(p.x for p in nahe) / len(nahe), sum(p.y for p in nahe) / len(nahe), z0))
     pfad = []
     for k in range(120):
         t = 2 * math.pi * k / 120
         d = Vector((math.cos(t), math.sin(t), 0))
+        if fuehrung:
+            im = np.abs((ga - t + math.pi) % (2 * math.pi) - math.pi) < math.radians(4)
+            if im.any():   # Innenkante des Gürtels = Stoff in der Falte; Seil liegt darauf, leicht eingesunken
+                innen = float(np.percentile(gr[im], 15)); kante = im & (gr < innen + 0.004)   # Schnalle und Zunge liegen außen -> nur Innenkante für die Höhe
+                pfad.append(Vector((c.x, c.y, float(np.median(g[kante, 2])))) + d * (innen + R + r - 0.001))
+                continue
         hit = hb.ray_cast(c + d * 0.24, -d, 0.24)[0]   # Start innerhalb der Arme
         pfad.append(hit + d * (R + r + 0.002) if hit else c + d * 0.15)
+    if fuehrung:
+        bpy.data.objects.remove(fuehrung, do_unlink=True)
+        # Höhe rund um glatt ziehen (Fourier bis 2. Ordnung): Schnalle und Zunge machen sonst Dellen
+        ts = np.array([2 * math.pi * k / len(pfad) for k in range(len(pfad))])
+        A = np.stack([np.ones_like(ts), np.cos(ts), np.sin(ts), np.cos(2 * ts), np.sin(2 * ts)], 1)
+        kz = np.linalg.lstsq(A, np.array([p.z for p in pfad]), rcond=None)[0]
+        pfad = [Vector((p.x, p.y, float(A[k] @ kz))) for k, p in enumerate(pfad)]
     for _ in range(4):
         pfad = [(pfad[i - 1] + pfad[i] * 2 + pfad[(i + 1) % len(pfad)]) / 4 for i in range(len(pfad))]
     bm = bmesh.new(); uvl = bm.loops.layers.uv.new()
 
-    def rohr(punkte, radius, geschlossen, dreh=0.0):
+    def rohr(punkte, radius, geschlossen, bezug=Vector((0, 0, 1))):
         n, ringe = len(punkte), []
         for i, p in enumerate(punkte):
             vor, nach = punkte[i - 1] if (geschlossen or i) else p, punkte[(i + 1) % n] if (geschlossen or i < n - 1) else p
-            tan = (nach - vor).normalized(); quer = tan.cross(Vector((0, 0, 1)))
+            tan = (nach - vor).normalized(); quer = tan.cross(bezug)   # hängende Enden: Bezug = nach außen, sonst kippt der Ring
             if quer.length < 1e-4:
                 quer = tan.cross(Vector((1, 0, 0)))
             quer.normalize(); hoch = quer.cross(tan)
             rad = radius(i / max(n - 1, 1)) if callable(radius) else radius
-            ringe.append([bm.verts.new(p + (quer * math.cos(a) + hoch * math.sin(a)) * rad) for a in (2 * math.pi * j / 8 + dreh for j in range(8))])
+            ringe.append([bm.verts.new(p + (quer * math.cos(a) + hoch * math.sin(a)) * rad) for a in (2 * math.pi * j / 8 for j in range(8))])
         for i in range(n if geschlossen else n - 1):
             a, b = ringe[i], ringe[(i + 1) % n]
             for j in range(8):
@@ -388,14 +410,14 @@ if "seil" in opt:
     aus = Vector((kn.x - c.x, kn.y - c.y, 0)).normalized()
     bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.013, matrix=Matrix.Translation(kn + aus * 0.006))
     for lang, quer in ((0.17, -0.012), (0.13, 0.012)):
-        ende = []
-        for k in range(14):
-            q = kn + Vector((0, 0, -lang * k / 13)) + aus.cross(Vector((0, 0, 1))) * quer * k / 13
-            ort, nrm, idx, dist = hb.find_nearest(q)
-            ende.append(ort + nrm * (r * 1.3 + 0.003) if ort is not None and (q - ort).dot(nrm) < r * 1.3 + 0.003 else q)
-        for _ in range(6):   # Einrasten auf das Hemd macht Zacken -> glätten, Anfang am Knoten bleibt
-            ende = [ende[0]] + [(ende[i - 1] + ende[i] * 2 + ende[min(i + 1, len(ende) - 1)]) / 4 for i in range(1, len(ende))]
-        rohr(ende, lambda t: r * 1.3 * (1 - 0.35 * t), False)
+        # von außen auf den Stoff legen (Strahl von vorn, erster Treffer = Außenseite; find_nearest erwischte die Innenseite des Schlitzes)
+        def aussen(q):
+            hit = hb.ray_cast(q + aus * 0.15, -aus, 0.3)[0]
+            return hit + aus * (r * 1.3 + 0.003) if hit else q
+        ende = [aussen(kn + Vector((0, 0, -lang * k / 13)) + aus.cross(Vector((0, 0, 1))) * quer * k / 13) for k in range(14)]
+        for _ in range(4):   # glätten, aber nie unter die Außenseite
+            ende = [ende[0]] + [aussen((ende[i - 1] + ende[i] * 2 + ende[min(i + 1, len(ende) - 1)]) / 4) for i in range(1, len(ende))]
+        rohr(ende, lambda t: r * 1.3 * (1 - 0.35 * t), False, aus)
     me = bpy.data.meshes.new("Seil"); bm.to_mesh(me); bm.free()
     seil = bpy.data.objects.new("Seil", me); bpy.context.collection.objects.link(seil)
     seil.data.materials.append(stuecke[0].data.materials[0] if stuecke[0].data.materials else None)
