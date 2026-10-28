@@ -53,15 +53,7 @@
 			},
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Character_Door"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "Character_SimpleDoorLock"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Character_Window"
 			},
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
@@ -125,66 +117,6 @@
 			},
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_Foundation"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_TriangleFoundation"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_Ramp"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_Wall"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_DoorFrame"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_WindowFrame"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_Fence"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_Ceiling"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_TriangleCeiling"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_TriangleWall_Left"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_TriangleWall_Right"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_Stairs"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_Roof"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_RoofWall"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_TopRoof"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "Ash_Recipe_ArrowWood"
 			},
 			{
@@ -198,6 +130,202 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "Weapon_Bow"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_Foundation"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_TriangleFoundation"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_Ceiling"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_TriangleCeiling"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_Ramp"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RampHalf"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RampDouble"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_Stairs"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_StairsHalf"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_StairsDouble"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_StairsRailing"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_StairsRailingHalf"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_StairsRailingHalf2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_StairsRailingDouble"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_StairsRailingDouble2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_Wall"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_Wall2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_WindowFrame"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_WindowFrame2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_DoorFrame"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_TriangleWall_Left"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_TriangleWall_Right"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_TimberFrame"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_Fence"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_Fence2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_Roof"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_Roof2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RoofTriangle"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RoofTriangle2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RoofTriangleInv"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RoofTriangleInv2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RoofCornerIn"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RoofCornerIn2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RoofCornerOut"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RoofCornerOut2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RoofEnd_L"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RoofEnd_L2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RoofEnd_R"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RoofEnd_R2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RoofOverhang"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_RoofOverhang2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_Pillar"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_Pillar2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_Border"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_ThatchClump1"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_ThatchClump2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_ThatchClump3"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_Door"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Prim_Window"
 			}
 		]
 	},
@@ -220,10 +348,6 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "Character_Chest"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Character_Door"
 			},
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
@@ -403,14 +527,6 @@
 			},
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_RoofWall"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Build_TopRoof"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "Ash_Recipe_ArrowWood"
 			},
 			{
@@ -440,6 +556,118 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "Ash_Recipe_WoodSword"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_RampHalf"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_RampDouble"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_StairsHalf"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_StairsDouble"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_StairsRailing"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_StairsRailingHalf"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_StairsRailingDouble"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_WindowFrameLarge"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_WindowFrameArc"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_DoorFrameArc"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_TimberFrame"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_RoofTriangle"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_RoofTriangleInv"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_RoofCornerIn"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_RoofCornerOut"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_RoofEnd_L"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_RoofEnd_L2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_RoofEnd_R"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_RoofEnd_R2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_RoofOverhang"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Pillar"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Pillar2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Brace"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Brace2"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_Door"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_DoorArc"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_WindowShutter_L"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "Ash_Recipe_Build_WindowShutter_R"
 			}
 		]
 	},

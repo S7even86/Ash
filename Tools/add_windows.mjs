@@ -1398,7 +1398,8 @@ const FRAME = w => `(Variables|Default|Get${FRAMEVAR[w]})`;
 const OWNER = "(Widget|GetOwningPlayer)";
 const INV = UIHUD("InventoryContainer");
 const SLOTS_INV = `(Class|UIItemSlotsBox|GetItemSlots :self (Class|UIInventory|GetItemSlotsBox :self ${INV}))`;
-const GROUPS = ["grp_tools", "grp_weapons", "grp_clothes", "grp_survival", "grp_material", "grp_found", "grp_walls", "grp_roofs", "grp_doors", "grp_stations", "grp_furnish"];
+const GROUPS = ["grp_tools", "grp_weapons", "grp_clothes", "grp_survival", "grp_material", "grp_found", "grp_walls", "grp_roofs", "grp_doors", "grp_stations", "grp_furnish",
+  "grp_stairs", "grp_small"];   // 28.10. Kapitel Bauen: 11 Treppen und Rampen, 12 Kleinteile (House Forge)
 const HAS = (s, words) => `(or ${words.map(w => `(Utilities|String|Contains :SearchIn ${s} :Substring "${w}")`).reduce((a, b) => `(or ${a} ${b})`)} false)`;
 const FILLARR = (v, items) => `(Utilities|Array|Clear ${HV(v)})
       ${items.map(x => `(Utilities|Array|Add ${HV(v)} ${x})`).join("\n      ")}`;
@@ -2698,7 +2699,8 @@ if (step("hud")) {
   (Widget|SetText(Text) :self (Class|WBPAshActionButton|GetLabelText :self ${HV("PinButton")}) :InText ${UP(`(select (and valid pinned) ${ST("key_unpin")} ${ST("key_pin")})`)}))`);
   await writeFn(WBP, "GroupOf", `(fn GroupOf (Recipe)
   ; Gruppe eines Rezepts nach dem Ergebnis (DT_Items über ESRPG ItemsLibrary): 0 Werkzeug, 1 Waffen, 2 Kleidung, 3 Überleben,
-  ; 4 Material, Bauteile nach Zeilenname: 5 Fundamente, 6 Wände, 7 Dächer, 8 Türen und Fenster, 9 Stationen, 10 Einrichtung
+  ; 4 Material, Bauteile nach Zeilenname: 5 Fundamente, 6 Wände, 7 Dächer, 8 Türen und Fenster, 9 Stationen, 10 Einrichtung,
+  ; 11 Treppen und Rampen, 12 Kleinteile (Kleinteile vor Treppen: Treppengeländer)
   (bind (rid rname rdesc ricon results required rtime rxp rtags) (Utilities|Struct|BreakSTRBlueprint Recipe))
   (if (== (Utilities|Array|Length results) 0)
     (return 4)
@@ -2708,9 +2710,10 @@ if (step("hud")) {
       (bind n (Utilities|String|ToString(Name) rowName))
       (bind item (ItemsLibrary|Utility|MakeItems|MakeItemByHandle :ItemHandle handle))
       (if (ItemsLibrary|State|ItemIsBuilding :Item item)
-        (return (select ${HAS("n", ["Door", "Window"])} 8 (select ${HAS("n", ["Decoration", "Torch"])} 10 (select ${HAS("n", ["Foundation", "Ramp", "Stairs"])} 5
-          (select ${HAS("n", ["Wall", "Fence"])} 6 (select ${HAS("n", ["Ceiling", "Roof"])} 7
-          (select ${HAS("n", ["Campfire", "Workbench", "Furnace", "Mortar", "MillStone", "Chest", "Totem", "Flag", "Cauldron", "Anvil", "Bed"])} 9 10)))))))
+        (return (select ${HAS("n", ["Door", "Window"])} 8 (select ${HAS("n", ["Railing", "Fence", "Pillar", "Brace", "Border", "Thatch", "Timber"])} 12
+          (select ${HAS("n", ["Decoration", "Torch"])} 10 (select ${HAS("n", ["Stairs", "Ramp"])} 11 (select ${HAS("n", ["Foundation"])} 5
+          (select ${HAS("n", ["Wall"])} 6 (select ${HAS("n", ["Ceiling", "Roof"])} 7
+          (select ${HAS("n", ["Campfire", "Workbench", "Furnace", "Mortar", "MillStone", "Chest", "Totem", "Flag", "Cauldron", "Anvil", "Bed"])} 9 10)))))))))
         (elif (ItemsLibrary|State|ItemIsTool :Item item)
           (return 0)
           (elif (ItemsLibrary|State|ItemIsWeapon :Item item)
