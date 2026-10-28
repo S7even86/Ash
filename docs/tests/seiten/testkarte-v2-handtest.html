@@ -1,0 +1,258 @@
+<title>Testkarte V2 Handtest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;0,600&family=Oswald:wght@500&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: Vorwort, Zähler klebt oben, je Prüfpunkt eine Karte mit Urteil. */
+:root { --bg:#f2efe8; --fg:#29231f; --mute:#6c6157; --karte:#fbf9f4; --rand:#d8cfc1; --akzent:#1f4e8c; --akzent-fg:#fff;
+  --gut:#2f6b3a; --geht:#8a6a1c; --nein:#8c2f2f; --probe:#1d2126; --probe-fg:#efe9dc; --gold:#d9a84a;
+  --display:"Cormorant Garamond", Georgia, serif; --text:"Source Sans 3", "Segoe UI", system-ui, sans-serif; --titel:"Oswald", "Arial Narrow", sans-serif; --mono:"IBM Plex Mono", Consolas, monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1b1917; --fg:#ece4d8; --mute:#a69a8c; --karte:#252220; --rand:#3d3632; --akzent:#6fa0dc; --akzent-fg:#0e1a2a;
+  --gut:#7ccf8a; --geht:#e0b85a; --nein:#e07a7a; --probe:#111417; --probe-fg:#efe9dc; --gold:#d9a84a; color-scheme: dark } }
+:root[data-theme="dark"] { --bg:#1b1917; --fg:#ece4d8; --mute:#a69a8c; --karte:#252220; --rand:#3d3632; --akzent:#6fa0dc; --akzent-fg:#0e1a2a;
+  --gut:#7ccf8a; --geht:#e0b85a; --nein:#e07a7a; --probe:#111417; --probe-fg:#efe9dc; --gold:#d9a84a; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 15px; line-height: 1.5; padding-block: 0 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+main { max-width: 860px; margin: 0 auto; display: grid; gap: 16px; padding-top: 22px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4vw, 42px); margin: 0; text-wrap: balance; }
+h2 { font-size: 16px; margin: 0; display: flex; gap: 10px; align-items: baseline; text-wrap: balance; }
+.nr { font-family: var(--mono); font-size: 13px; background: var(--akzent); color: var(--akzent-fg); border-radius: 3px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
+.vorwort { color: var(--mute); max-width: 72ch; margin: 0; }
+.probe { background: var(--probe); color: var(--probe-fg); border-radius: 6px; padding: 12px 14px; display: grid; gap: 8px; min-width: 0; }
+.probe .zeile { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; min-width: 0; }
+.probe .rolle { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); flex: 0 0 9.5em; }
+.probe .t { font-family: var(--titel); font-weight: 500; font-size: 20px; letter-spacing: .04em; }
+.probe .f { font-family: var(--text); font-size: 17px; }
+.probe .e { font-family: var(--display); font-size: 21px; font-style: italic; }
+.probe .alt { font-size: 13px; opacity: .78; max-width: 60ch; }
+.leiste { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 8px; border-bottom: 1px solid var(--rand); font-family: var(--mono); font-size: 13px; color: var(--mute); }
+.punkt { background: var(--karte); border: 1px solid var(--rand); border-radius: 6px; padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+.punkt p { margin: 0; max-width: 75ch; }
+.urteil { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.urteil button { font: inherit; font-size: 13px; padding: 3px 10px; border-radius: 4px; border: 1px solid var(--rand); background: transparent; color: var(--fg); cursor: pointer; }
+.urteil button[data-wert="passt"].an { background: var(--gut); border-color: var(--gut); color: var(--bg); }
+.urteil button[data-wert="spaeter"].an { background: var(--geht); border-color: var(--geht); color: var(--bg); }
+.urteil button[data-wert="falsch"].an { background: var(--nein); border-color: var(--nein); color: var(--bg); }
+.urteil input { font: inherit; font-size: 13px; flex: 1 1 160px; min-width: 0; padding: 3px 8px; border: 1px solid var(--rand); border-radius: 4px; background: var(--bg); color: var(--fg); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
+.stand { font-size: 12px; color: var(--mute); }
+</style>
+<main>
+  <h1>Testkarte V2 Handtest</h1>
+  <p class="vorwort">Karte L_AshTests_V2 (Ash/Dev/Maps) öffnen, Play mit 2 Spielern als Listen Server. Das Dorf ist nach dem Grundriss vom 28.10. umgebaut: Marktplatz in der Mitte, zwei gepflasterte Hauptstraßen, umzäunte Höfe mit Tor. Häuser und Zäune sind noch Platzhalter, die echten Modelle kommen nach der Wahl auf der Dorf-Sichtungskarte im Lager. Bei „falsch“ bitte kurz notieren, was nicht stimmt.</p>
+  <div class="leiste" id="zahl" aria-live="polite"></div>
+
+  <section class="punkt" id="p1">
+    <h2><span class="nr">1</span> Marktplatz</h2>
+    <p><b>So geht's:</b> Play starten, beide Spieler umsehen</p>
+    <p><b>Erwartet:</b> Beide stehen auf dem Pflaster am Marktplatz, Himmel bei Tag, Boden und Pflaster flackern nicht</p>
+    <div class="urteil" data-key="p1" role="group" aria-label="Urteil Punkt 1">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p1" placeholder="Notiz" aria-label="Notiz Punkt 1"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p2">
+    <h2><span class="nr">2</span> Hauptstraßen</h2>
+    <p><b>So geht's:</b> Einmal die Straße Nord–Süd und einmal West–Ost ablaufen</p>
+    <p><b>Erwartet:</b> Pflaster ohne Löcher und Kanten zum Stolpern, die Erdgassen zwischen den Höfen sind als Wege erkennbar</p>
+    <div class="urteil" data-key="p2" role="group" aria-label="Urteil Punkt 2">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p2" placeholder="Notiz" aria-label="Notiz Punkt 2"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p3">
+    <h2><span class="nr">3</span> Höfe</h2>
+    <p><b>So geht's:</b> An drei Höfen ins Tor und wieder hinaus gehen, einmal gegen einen Zaun laufen</p>
+    <p><b>Erwartet:</b> Tore sind frei, Zäune halten auf, jedes Raumschild ist von der Straße aus lesbar</p>
+    <div class="urteil" data-key="p3" role="group" aria-label="Urteil Punkt 3">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p3" placeholder="Notiz" aria-label="Notiz Punkt 3"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p4">
+    <h2><span class="nr">4</span> 1 Kleidung</h2>
+    <p><b>So geht's:</b> Vor die sieben Holzpuppen stellen, eine Kiste davor öffnen und ein Teil anziehen</p>
+    <p><b>Erwartet:</b> Jede Puppe trägt ihr Set (Leinen, Wolle, Leder, Schurke, Kette, Paladin, Bürger), die Kiste davor enthält genau dieses Set, Anziehen geht</p>
+    <div class="urteil" data-key="p4" role="group" aria-label="Urteil Punkt 4">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p4" placeholder="Notiz" aria-label="Notiz Punkt 4"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p5">
+    <h2><span class="nr">5</span> 1 Kleidung, Spiegel-Ecke</h2>
+    <p><b>So geht's:</b> Im Outliner V2_Kleidung_Kamera_vorn, _seitlich, _hinten mit Rechtsklick › Pilot ansehen, die Figur auf das Holzpodest stellen</p>
+    <p><b>Erwartet:</b> Die drei Kameras zeigen die Figur von vorn, von der Seite und von hinten, gut beleuchtet</p>
+    <div class="urteil" data-key="p5" role="group" aria-label="Urteil Punkt 5">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p5" placeholder="Notiz" aria-label="Notiz Punkt 5"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p6">
+    <h2><span class="nr">6</span> 1 Kleidung, Ecke am Haus</h2>
+    <p><b>So geht's:</b> Alte Kleidungskiste neben dem Schneiderhaus öffnen</p>
+    <p><b>Erwartet:</b> Kiste mit den bisherigen Test-Kleidungsteilen ist da</p>
+    <div class="urteil" data-key="p6" role="group" aria-label="Urteil Punkt 6">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p6" placeholder="Notiz" aria-label="Notiz Punkt 6"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p7">
+    <h2><span class="nr">7</span> 2 Waffen</h2>
+    <p><b>So geht's:</b> Waffen und Werkzeuge von den Tischen aufheben, im Schießstand auf die Scheiben bei 10, 20 und 27 m schießen</p>
+    <p><b>Erwartet:</b> Alles lässt sich aufheben, Pfeile treffen und bleiben stecken</p>
+    <div class="urteil" data-key="p7" role="group" aria-label="Urteil Punkt 7">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p7" placeholder="Notiz" aria-label="Notiz Punkt 7"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p8">
+    <h2><span class="nr">8</span> 2 Waffen, Tor zur Test-Figur</h2>
+    <p><b>So geht's:</b> Durch das Tor der Test-Figur gehen</p>
+    <p><b>Erwartet:</b> Die Test-Figur mit den Schwert-Sätzen startet wie auf der alten Karte</p>
+    <div class="urteil" data-key="p8" role="group" aria-label="Urteil Punkt 8">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p8" placeholder="Notiz" aria-label="Notiz Punkt 8"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p9">
+    <h2><span class="nr">9</span> 3 Kampf</h2>
+    <p><b>So geht's:</b> In die Arena gehen</p>
+    <p><b>Erwartet:</b> Banditen und Puppen erscheinen erst in Spielernähe, Kampf läuft wie auf der alten Karte</p>
+    <div class="urteil" data-key="p9" role="group" aria-label="Urteil Punkt 9">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p9" placeholder="Notiz" aria-label="Notiz Punkt 9"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p10">
+    <h2><span class="nr">10</span> Kampfstrecke und Wolfsfeld</h2>
+    <p><b>So geht's:</b> Durch das Nordtor zur Kampfstrecke und weiter zum Wolfsfeld</p>
+    <p><b>Erwartet:</b> Banditen an der Strecke, Wölfe im Wolfsfeld, beide erscheinen erst in Spielernähe</p>
+    <div class="urteil" data-key="p10" role="group" aria-label="Urteil Punkt 10">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p10" placeholder="Notiz" aria-label="Notiz Punkt 10"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p11">
+    <h2><span class="nr">11</span> 4 Rohstoffe</h2>
+    <p><b>So geht's:</b> Einen Baum fällen, Kräuter und Beeren sammeln, Kupfer abbauen, einen Kadaver zerlegen</p>
+    <p><b>Erwartet:</b> Alles gibt Rohstoffe wie auf der alten Karte, der Waldboden sieht nach Wald aus</p>
+    <div class="urteil" data-key="p11" role="group" aria-label="Urteil Punkt 11">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p11" placeholder="Notiz" aria-label="Notiz Punkt 11"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p12">
+    <h2><span class="nr">12</span> 5 Herstellen</h2>
+    <p><b>So geht's:</b> An Werkbank und Schmiede (Esse, Amboss, Schleifstein) je ein Teil herstellen, Roh-Kisten öffnen</p>
+    <p><b>Erwartet:</b> Stationen funktionieren, Kisten sind gefüllt</p>
+    <div class="urteil" data-key="p12" role="group" aria-label="Urteil Punkt 12">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p12" placeholder="Notiz" aria-label="Notiz Punkt 12"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p13">
+    <h2><span class="nr">13</span> 6 Bauen</h2>
+    <p><b>So geht's:</b> Aus den Bau-Kisten ein Bauteil auf die Bauwiese setzen, eines auf den Hang</p>
+    <p><b>Erwartet:</b> Setzen geht auf der Wiese und am Hang (Landschaft mit Tag IsLandscape)</p>
+    <div class="urteil" data-key="p13" role="group" aria-label="Urteil Punkt 13">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p13" placeholder="Notiz" aria-label="Notiz Punkt 13"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p14">
+    <h2><span class="nr">14</span> 7 Essen</h2>
+    <p><b>So geht's:</b> Beete ansehen und eines bepflanzen, am Lagerfeuer etwas kochen</p>
+    <p><b>Erwartet:</b> Beete sind die neuen Ash-Beete, Kochen geht</p>
+    <div class="urteil" data-key="p14" role="group" aria-label="Urteil Punkt 14">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p14" placeholder="Notiz" aria-label="Notiz Punkt 14"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p15">
+    <h2><span class="nr">15</span> 8 Wasser</h2>
+    <p><b>So geht's:</b> In den Badeteich gehen, schwimmen, an mehreren Stellen ans Ufer, vom Angelsteg aus angeln, Brunnen und Wasserkiste nutzen</p>
+    <p><b>Erwartet:</b> Schwimmen geht, man kommt überall flach heraus, Angeln vom Steg geht, Wasser lässt sich holen</p>
+    <div class="urteil" data-key="p15" role="group" aria-label="Urteil Punkt 15">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p15" placeholder="Notiz" aria-label="Notiz Punkt 15"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p16">
+    <h2><span class="nr">16</span> 9 Bewegung</h2>
+    <p><b>So geht's:</b> Über den Zaun (1 m), die Mauer (1,5 m) und auf die Kante (2 m)</p>
+    <p><b>Erwartet:</b> Überspringen und Klettern verhalten sich wie auf der alten Karte</p>
+    <div class="urteil" data-key="p16" role="group" aria-label="Urteil Punkt 16">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p16" placeholder="Notiz" aria-label="Notiz Punkt 16"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p17">
+    <h2><span class="nr">17</span> 10 Schlafen</h2>
+    <p><b>So geht's:</b> Ins Bett legen, die Schlafrolle nutzen, unter dem Dach am Feuer stehen</p>
+    <p><b>Erwartet:</b> Schlafen und Wärme gehen</p>
+    <div class="urteil" data-key="p17" role="group" aria-label="Urteil Punkt 17">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p17" placeholder="Notiz" aria-label="Notiz Punkt 17"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p18">
+    <h2><span class="nr">18</span> 11 Materialraum</h2>
+    <p><b>So geht's:</b> Durch die Musterhalle gehen</p>
+    <p><b>Erwartet:</b> Bodenproben und Blut-Abziehbilder sind vollständig und an ihrem Platz</p>
+    <div class="urteil" data-key="p18" role="group" aria-label="Urteil Punkt 18">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p18" placeholder="Notiz" aria-label="Notiz Punkt 18"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p19">
+    <h2><span class="nr">19</span> Koop</h2>
+    <p><b>So geht's:</b> Den zweiten Spieler drei der Punkte oben nachmachen lassen</p>
+    <p><b>Erwartet:</b> Für den zweiten Spieler sieht und verhält sich alles gleich</p>
+    <div class="urteil" data-key="p19" role="group" aria-label="Urteil Punkt 19">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p19" placeholder="Notiz" aria-label="Notiz Punkt 19"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p20">
+    <h2><span class="nr">20</span> Leistung</h2>
+    <p><b>So geht's:</b> Auf dem Marktplatz stehen und über das Dorf schauen (Bilder pro Sekunde mit stat fps)</p>
+    <p><b>Erwartet:</b> Flüssig, keine Ruckler beim Umdrehen</p>
+    <div class="urteil" data-key="p20" role="group" aria-label="Urteil Punkt 20">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p20" placeholder="Notiz" aria-label="Notiz Punkt 20"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+  <section class="punkt" id="p21">
+    <h2><span class="nr">21</span> Gesamteindruck</h2>
+    <p><b>So geht's:</b> Einmal durch das ganze Dorf laufen</p>
+    <p><b>Erwartet:</b> Wirkt geordnet wie ein Dorf. Notiz: was an Struktur noch fehlt</p>
+    <div class="urteil" data-key="p21" role="group" aria-label="Urteil Punkt 21">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p21" placeholder="Notiz" aria-label="Notiz Punkt 21"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>
+</main>
+<script>
+(async () => {
+  const gruppen = [...document.querySelectorAll(".urteil")], zahl = document.getElementById("zahl");
+  const zaehle = () => { zahl.textContent = gruppen.filter(g => g.querySelector("button.an")).length + " von " + gruppen.length + " beurteilt"; };
+  zaehle();
+  const db = await (window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null));
+  if (!db) { gruppen.forEach(g => g.querySelector(".stand").textContent = "Speicher nicht verfügbar"); return; }
+  const da = {};
+  try { const s = await db.collection("handtest").limit(200).get(); for (const d of s.docs) if (d.exists) da[d.id] = d.data(); } catch (e) { }
+  for (const g of gruppen) {
+    const key = g.dataset.key, stand = g.querySelector(".stand"), notiz = g.querySelector("input"), kn = [...g.querySelectorAll("button")];
+    let akt = da[key] || null;
+    const zeige = d => { kn.forEach(b => b.classList.toggle("an", !!d && d.wert === b.dataset.wert)); if (d && typeof d.notiz === "string" && document.activeElement !== notiz) notiz.value = d.notiz; zaehle(); };
+    if (akt) { zeige(akt); stand.textContent = "gespeichert"; }
+    const speichern = async wert => {
+      const d = { wert: wert ?? (akt && akt.wert) ?? null, notiz: notiz.value, punkt: key, zeit: new Date().toISOString() };
+      stand.textContent = "speichert …";
+      try { await db.doc("handtest/" + key).set(d); akt = d; zeige(d); stand.textContent = "gespeichert"; }
+      catch (e) { stand.textContent = "Fehler beim Speichern"; }
+    };
+    kn.forEach(b => b.addEventListener("click", () => speichern(b.dataset.wert)));
+    let t; notiz.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => speichern(null), 900); });
+  }
+})();
+</script>
