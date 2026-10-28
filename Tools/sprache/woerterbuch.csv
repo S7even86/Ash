@@ -122,7 +122,6 @@ This table can be used to create scrolls and books.,This table can be used to cr
 Fridge,Fridge,Kühlschrank
 Requires canning salt to run. Keeps perishables from spoiling for a long time.,Requires canning salt to run. Keeps perishables from spoiling for a long time.,Braucht Pökelsalz. Hält Verderbliches lange frisch.
 Compost Bin,Compost Bin,Komposttonne
-A large bin for increasing the rate of food decay.,A large bin for increasing the rate of food decay.,"Große Tonne, in der Essen schneller verrottet."
 Dummy,Dummy,Übungspuppe
 Used for training and weapon damage testing.,Used for training and weapon damage testing.,Zum Üben und zum Testen von Waffenschaden.
 Simple Chest,Simple Chest,Einfache Truhe
@@ -1441,3 +1440,4 @@ Instantly: +50% EPs,Instantly: +50% EPs,Sofort: +50 % Ausdauer
 Instantly: +75% EPs,Instantly: +75% EPs,Sofort: +75 % Ausdauer
 Over time (10 sec): +30% HPs; +30% EPs; +30% Thirst,Over time (10 sec): +30% HPs; +30% EPs; +30% Thirst,Über Zeit (10 s): +30 % Leben; +30 % Ausdauer; +30 % Durst
 Over time (10 sec): +45% HPs; +45% EPs; +45% Thirst,Over time (10 sec): +45% HPs; +45% EPs; +45% Thirst,Über Zeit (10 s): +45 % Leben; +45 % Ausdauer; +45 % Durst
+A large bin for increasing the rate of food decay.,"Turns spoiled meat or fibres into fertiliser over time. Food spoils faster inside.","Macht aus verdorbenem Fleisch oder Fasern mit der Zeit Dünger. Essen verdirbt darin schneller."

@@ -51,7 +51,7 @@ if set(names) != recipes:
     err(f"Zeilen passen nicht zu den Rezepten: fehlt {sorted(recipes - set(names))[:8]}, zu viel {sorted(set(names) - recipes)[:8]}")
 
 UNLOCK = {"Start", "Beruf", "Fund", "Raus", "Fest"}
-PROF = {"", "Holz", "Leder", "Schmieden"}
+PROF = {"", "Holz", "Leder", "Schmieden", "Landwirtschaft"}
 OUT_GROUPS = {"g09", "g11", "g17", "g23", "g28", "g29"}          # ganz raus (Spec §4.7); einzelne Rezepte anderer Gruppen zusätzlich
 levels = {}
 for r in rows:

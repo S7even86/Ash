@@ -822,7 +822,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
 			"RowName": "Building_CompostBin"
 		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_CompostBin.BP_Building_CompostBin_C'",
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshCompostBin.BP_AshCompostBin_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_CompostBin.T_Icon_CompostBin'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_CompostBin_001.SM_CompostBin_001'",
@@ -6164,7 +6164,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
 			"RowName": "Building_Farming_CropPlot_Small"
 		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_CropPlot_Small.BP_Building_CropPlot_Small_C'",
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshCropPlot_Small.BP_AshCropPlot_Small_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_CropPlot_Small.T_AshIcon_Building_Farming_CropPlot_Small'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Farming/CropPlot/SM_AshCropPlot_Small.SM_AshCropPlot_Small'",
@@ -6232,7 +6232,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
 			"RowName": "Building_Farming_CropPlot_Medium"
 		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_CropPlot_Medium.BP_Building_CropPlot_Medium_C'",
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshCropPlot_Medium.BP_AshCropPlot_Medium_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_CropPlot_Medium.T_AshIcon_Building_Farming_CropPlot_Medium'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Farming/CropPlot/SM_AshCropPlot_Medium.SM_AshCropPlot_Medium'",
@@ -6300,7 +6300,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
 			"RowName": "Building_Farming_CropPlot_Large"
 		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_CropPlot_Large.BP_Building_CropPlot_Large_C'",
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshCropPlot_Large.BP_AshCropPlot_Large_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_CropPlot_Large.T_AshIcon_Building_Farming_CropPlot_Large'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Farming/CropPlot/SM_AshCropPlot_Large.SM_AshCropPlot_Large'",
@@ -6368,7 +6368,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
 			"RowName": "Building_Farming_Plant_Corn"
 		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_Plant_Corn.BP_Building_Plant_Corn_C'",
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshPlant_Corn.BP_AshPlant_Corn_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_Plant_Corn.T_AshIcon_Building_Farming_Plant_Corn'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/UltimateFarming/Meshes/SM_Corn_B.SM_Corn_B'",
@@ -6431,7 +6431,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
 			"RowName": "Building_Farming_Plant_Beet"
 		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_Plant_Beet.BP_Building_Plant_Beet_C'",
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshPlant_Beet.BP_AshPlant_Beet_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_Plant_Beet.T_AshIcon_Building_Farming_Plant_Beet'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/UltimateFarming/Meshes/SM_Turnip_A.SM_Turnip_A'",
@@ -6494,7 +6494,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
 			"RowName": "Building_Farming_Plant_Pumpkin"
 		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_Plant_Pumpkin.BP_Building_Plant_Pumpkin_C'",
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshPlant_Pumpkin.BP_AshPlant_Pumpkin_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_Plant_Pumpkin.T_AshIcon_Building_Farming_Plant_Pumpkin'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/UltimateFarming/Meshes/SM_Pumpkin_A.SM_Pumpkin_A'",
@@ -6557,7 +6557,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
 			"RowName": "Building_Farming_Plant_Pepper"
 		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_Plant_Pepper.BP_Building_Plant_Pepper_C'",
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshPlant_Pepper.BP_AshPlant_Pepper_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_Plant_Pepper.T_AshIcon_Building_Farming_Plant_Pepper'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/UltimateFarming/Meshes/SM_Pepper_A.SM_Pepper_A'",
@@ -6620,7 +6620,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
 			"RowName": "Building_Farming_Plant_Cabbage"
 		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_Plant_Cabbage.BP_Building_Plant_Cabbage_C'",
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshPlant_Cabbage.BP_AshPlant_Cabbage_C'",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_Plant_Cabbage.T_AshIcon_Building_Farming_Plant_Cabbage'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/UltimateFarming/Meshes/SM_Cabbage_A.SM_Cabbage_A'",

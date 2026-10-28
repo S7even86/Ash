@@ -52,7 +52,7 @@ DEFAULTS = {
                     # Behälter (Crafting Task 10, 06.10.): Schlucke stehen in DT_Items (MaxCharges: Trinkschlauch 3, Tonkrug 5, Glasflasche 8);
                     # hier nur, welche Gegenstände Wasserbehälter sind, an welchen Stationen der Knopf „Behälter füllen“ wirkt und welche
                     # lecken: gemeinsamer Takt, alle LeakSeconds ein Schluck (40 min -> voll nach 80–120 min leer)
-                    "ContainerIDs": ["Ash_Waterskin", "Ash_ClayJug", "Usable_WaterJar"], "FillStations": ["Well", "WaterStorage"],
+                    "ContainerIDs": ["Ash_Waterskin", "Ash_ClayJug", "Usable_WaterJar", "Usable_WateringCan"], "FillStations": ["Well", "WaterStorage"],
                     "LeakIDs": ["Ash_Waterskin"], "LeakSeconds": 2400.0, "LastLeakPeriod": -1},
     # Unterwasser-Aussehen: Farbe, Sichtweite (m), Abdunkeln je Meter Tauchtiefe – Vorgaben je Wassertyp in Tools/water_presets.py
     "BP_AshWaterVolume": {"WaterType": "Teich", "WaterQuality": "Sauber", "bDrinkable": True, "WaterTemperatureOverride": -999.0,

@@ -198,3 +198,4 @@ Ash_Recipe_Build_WindowShutter_L,Workbench,Ash_Build_WindowShutter_L,1,Component
 Ash_Recipe_Build_WindowShutter_R,Workbench,Ash_Build_WindowShutter_R,1,Component_Wood:1;Ash_Straw:1;Component_Fiber:1,3,0,
 Ash_Recipe_Build_Stone_WindowShutterArc_L,Workbench,Ash_Build_Stone_WindowShutterArc_L,1,Component_Stone:1;Component_Wood:1;Ash_Straw:1,5,0,
 Ash_Recipe_Build_Stone_WindowShutterArc_R,Workbench,Ash_Build_Stone_WindowShutterArc_R,1,Component_Stone:1;Component_Wood:1;Ash_Straw:1,5,0,
+Ash_Recipe_WateringCan,Workbench,Usable_WateringCan,1,Ash_Copper_Ingot:2;Component_Plank:2,10,5,20

@@ -1,0 +1,11 @@
+Name,GrowDays,Regrow,HarvestXP,SowXP,ExtraYieldLevel,SeedRow,FruitRow
+Beet,1.0,False,10,2,3,Building_Farming_Seeds_Beet,Component_Beet
+Cabbage,1.0,False,10,2,3,Building_Farming_Seeds_Cabbage,Component_Cabbage
+Pepper,1.5,True,10,2,3,Building_Farming_Seeds_Pepper,Usable_Pepper
+Corn,1.5,True,10,2,3,Building_Farming_Seeds_Corn,Component_Corn
+Pumpkin,2.0,True,12,2,3,Building_Farming_Seeds_Pumpkin,Component_Pumpkin
+Wheat,1.5,False,10,2,3,Building_Farming_Seeds_Wheat,Ash_Wheat
+Flax,1.5,False,10,2,3,Building_Farming_Seeds_Flax,Component_Fiber
+Carrot,1.0,False,10,2,3,Building_Farming_Seeds_Carrot,Ash_Carrot
+Onion,1.0,False,10,2,3,Building_Farming_Seeds_Onion,Ash_Onion
+Garlic,1.0,False,10,2,3,Building_Farming_Seeds_Garlic,Ash_Garlic

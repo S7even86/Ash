@@ -106,6 +106,11 @@ ONE = {
     "Workbench_ResearchTable": (3, "", "Raus", 0),
     # g02 (07.10.): Bauplan-Rad raus – Hausteile stellt man als Gegenstände her (Tools/gen_build_items.py)
     "Character_BuildingPlan": (1, "", "Raus", 0),
+    # Farming 28.10. (Plan 2026-10-28-farming, Aufgaben 4 und 10): Gießkanne an der Werkbank aus Kupfer statt ESRPG (4 Eisen,
+    # 12 Leinen, 6 Krüge); kleines Beet, Kanne, Komposter Landwirtschaft 1, mittleres Beet 2, großes Beet 3
+    "Usable_WateringCan": (3, "", "Raus", 0), "Ash_Recipe_WateringCan": (2, "Landwirtschaft", "Start", 1),
+    "Building_Farming_CropPlot_Small": (1, "Landwirtschaft", "Start", 1), "Workbench_CompostBin": (1, "Landwirtschaft", "Start", 1),
+    "Building_Farming_CropPlot_Medium": (1, "Landwirtschaft", "Beruf", 2), "Building_Farming_CropPlot_Large": (2, "Landwirtschaft", "Beruf", 3),
 }
 # Hausteile als Gegenstände (S7even 07.10., Tools/gen_build_items.py), Rezepte Ash_Recipe_Build_*: Holzteile frei an Figur und
 # Werkbank, Steinteile Holz 2 an der Werkbank; wenig Erfahrung je Teil, weil man viele baut. Fünfter Wert = Erfahrung statt der Regel.

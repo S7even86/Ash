@@ -12,7 +12,7 @@ import unreal
 TAG = "ASH-CRAFT"
 FOLDER = "/Game/Ash/Systems/Crafting"
 PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
-PROFESSIONS = ["Holz", "Leder", "Schmieden"]                     # Reihenfolge = Reihenfolge der Kennzeichen und der Anzeige
+PROFESSIONS = ["Holz", "Leder", "Schmieden", "Landwirtschaft"]                     # Reihenfolge = Reihenfolge der Kennzeichen und der Anzeige
 THRESHOLDS = [0.0, 100.0, 300.0, 700.0, 1500.0]                  # Erfahrung für Stufe 1..5 (Stufe 2 nach rund 20 einfachen Aufträgen)
 
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
