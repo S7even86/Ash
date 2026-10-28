@@ -124,10 +124,10 @@
    },
    "wasser": {
     "form": "kreis",
-    "x": -52,
-    "y": 40,
-    "r": 15,
-    "info": "Teich",
+    "x": -60,
+    "y": 46,
+    "r": 24,
+    "info": "Teich zum Schwimmen und Angeln",
     "art": "wasser"
    },
    "bewegung": {
@@ -213,6 +213,15 @@
    },
    {
     "form": "rect",
+    "x": -40,
+    "y": 54,
+    "b": 14,
+    "h": 3,
+    "dreh": 20,
+    "info": "Angelsteg"
+   },
+   {
+    "form": "rect",
     "x": -10,
     "y": -150,
     "b": 56,
@@ -257,7 +266,7 @@
      26
     ],
     [
-     -38,
+     -40,
      32
     ]
    ],
