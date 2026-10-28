@@ -88,6 +88,11 @@ PLAN = {
         cls=None, parent=None, new=False,
         mesh=f"/Game/Ash/Items/Food/Feeder/SM_Ash{g}_Empty", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
         comps={}) for g in ("PigFeeder", "ChickenFeeder")},
+    # Essen-Umzug A5 (28.10.): Feldpflanzen nur wegen der Bau-Symbole hier (render_icons/apply_icons); Modell = reife Stufe wie in Tools/essen_pflanzen.py
+    **{f"Building_Farming_Plant_{g}": dict(
+        cls=None, parent=None, new=False,
+        mesh=f"/Game/Vendor/UltimateFarming/Meshes/{m}", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
+        comps={}) for g, m in (("Corn", "SM_Corn_B"), ("Beet", "SM_Turnip_A"), ("Pumpkin", "SM_Pumpkin_A"), ("Pepper", "SM_Pepper_A"), ("Cabbage", "SM_Cabbage_A"))},
 }
 
 
