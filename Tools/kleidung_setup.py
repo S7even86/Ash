@@ -26,7 +26,7 @@ BODY = "/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh"
 OUTFIT = "/Game/MetaHumans/MH_Ash_M/Clothing/MH_Ash_M_Outfits"
 PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
 ROBES = "/Game/Vendor/ROG_Modular_Armor/Accessories_Robes/UE5_Mannequins/Manny/Robes/SkeletalMeshes/"
-SLOTS = {"Body": "AshCloth_Body", "Legs": "AshCloth_Legs", "Feet": "AshCloth_Feet", "Head": "AshCloth_Head"}   # Head seit 27.10.
+SLOTS = {"Body": "AshCloth_Body", "Legs": "AshCloth_Legs", "Feet": "AshCloth_Feet", "Head": "AshCloth_Head", "Hands": "AshCloth_Hands"}   # Head seit 27.10., Hands seit 28.10.
 
 
 def rows():

@@ -88,7 +88,9 @@ if (step("vars")) {
     // repliziert die drei Gegenstands-Zeilen über das Bauteil (SetIsReplicated in BeginPlay, Muster AC_AshBogen)
     ["RepIdBody", "name", { rep: "Replicated" }], ["RepIdLegs", "name", { rep: "Replicated" }], ["RepIdFeet", "name", { rep: "Replicated" }],
     // Kopf (27.10., Test-Helm): Bauteil AshCloth_Head, Haar (Groom MH_Hair) aus, solange ein bekanntes Kopfstück an ist
-    ["TeilHead", SKC], ["IdHead", "name"], ["Haar", GRC], ["RepIdHead", "name", { rep: "Replicated" }]]);
+    ["TeilHead", SKC], ["IdHead", "name"], ["Haar", GRC], ["RepIdHead", "name", { rep: "Replicated" }],
+    // Hände (28.10., Lederhandschuhe): Bauteil AshCloth_Hands, ESRPG-Platz NewEnumerator3; ohne Hautmaske (Hautmaterial gehört dem Charakter-Chat)
+    ["TeilHands", SKC], ["IdHands", "name"], ["RepIdHands", "name", { rep: "Replicated" }]]);
   await call("compile_blueprint", { blueprint: { refPath: K }, warnings_as_errors: false });
   console.log(`${TAG} vars`, (await call("list_variables", { blueprint: { refPath: K } })).length);
 }
@@ -111,6 +113,8 @@ if (step("logik")) {
           (Variables|Default|SetTeilFeet sk))
         (if (Utilities|String|EqualExactly(String) n "AshCloth_Head")
           (Variables|Default|SetTeilHead sk))
+        (if (Utilities|String|EqualExactly(String) n "AshCloth_Hands")
+          (Variables|Default|SetTeilHands sk))
         (if (Utilities|String|EqualExactly(String) n "MH_Outfit")
           (Variables|Default|SetOutfit sk)))
       (for g (Actor|GetComponentsByClass :self ch :ComponentClass "/Script/HairStrandsCore.GroomComponent")
@@ -125,8 +129,11 @@ if (step("logik")) {
         (Variables|Default|SetIdLegs "AshNochNie")
         (Variables|Default|SetIdFeet "AshNochNie")
         (Variables|Default|SetIdHead "AshNochNie")
+        (Variables|Default|SetIdHands "AshNochNie")
         (if ${OK(V("TeilHead"))}
           (Components|SkinnedMesh|SetLeaderPoseComponent :self ${V("TeilHead")} :NewLeaderBoneComponent mesh :bForceUpdate true :bInFollowerShouldTickPose false))
+        (if ${OK(V("TeilHands"))}
+          (Components|SkinnedMesh|SetLeaderPoseComponent :self ${V("TeilHands")} :NewLeaderBoneComponent mesh :bForceUpdate true :bInFollowerShouldTickPose false))
         (Variables|Default|SetBereit true)))
     (:CastFailed)))`);
 
@@ -157,7 +164,8 @@ if (step("logik")) {
           (Variables|Default|SetRepIdBody ${ITEM("NewEnumerator1")})
           (Variables|Default|SetRepIdLegs ${ITEM("NewEnumerator2")})
           (Variables|Default|SetRepIdFeet ${ITEM("NewEnumerator4")})
-          (Variables|Default|SetRepIdHead ${ITEM("NewEnumerator0")}))
+          (Variables|Default|SetRepIdHead ${ITEM("NewEnumerator0")})
+          (Variables|Default|SetRepIdHands ${ITEM("NewEnumerator3")}))
         (bind idb ${V("RepIdBody")})
         (bind idl ${V("RepIdLegs")})
         (bind idf ${V("RepIdFeet")})
@@ -184,7 +192,13 @@ if (step("logik")) {
             (Variables|Default|SetIdHead idh)
             (CallFunction|Anziehen :Teil ${V("TeilHead")} :Id idh :Maske "AshMask_Head"))
           (if ${OK(V("Haar"))}
-            (Rendering|SetVisibility :self ${V("Haar")} :bNewVisibility (< (Utilities|Array|FindItem ${D("Zeilen")} idh) 0)))))
+            (Rendering|SetVisibility :self ${V("Haar")} :bNewVisibility (< (Utilities|Array|FindItem ${D("Zeilen")} idh) 0))))
+        ; Hände: Maskenname ohne Gegenstück im Hautmaterial -> keine Ausblendung
+        (if ${OK(V("TeilHands"))}
+          (bind idg ${V("RepIdHands")})
+          (if (!= idg ${V("IdHands")})
+            (Variables|Default|SetIdHands idg)
+            (CallFunction|Anziehen :Teil ${V("TeilHands")} :Id idg :Maske "AshMask_Hands"))))
       (:CastFailed))))`);
 
   if (!ONLY) await call("write_graph_dsl", { graph: { refPath: `${K}:EventGraph` }, code: `(event EventBeginPlay

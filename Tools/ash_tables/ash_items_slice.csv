@@ -218,3 +218,4 @@ Ash_Cloth_Wool_Feet,Equipment_LightLeatherBoots,Wollstiefel,Hohe Stiefel mit Wol
 Ash_Cloth_Leather_Shoes,Equipment_LeatherShoes,Lederschuhe,Flache Schuhe aus weichem Leder.,/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Leather_Shoes,1,0.7,160,,,,,Ash.Attributes.Insulation:6,
 Ash_Cloth_Wool_Head,Equipment_Head,Wollmütze,Dicke Mütze aus Wolle. Hält Kopf und Ohren warm.,/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Wool_Head,1,0.4,100,,,,,Ash.Attributes.Insulation:6,
 Ash_Cloth_Leather_Head,Equipment_Head,Ledermütze,Lederkappe mit Ohrklappen. Hält Wind und Regen ab.,/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Leather_Head,1,0.6,180,,,,,Ash.Attributes.Insulation:5,
+Ash_Cloth_Leather_Hands,Equipment_LightLeatherGloves,Lederhandschuhe,Lange Handschuhe aus geschwärztem Leder mit Nieten.,/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Leather_Hands,1,0.4,160,,,,,Ash.Attributes.Insulation:4,
