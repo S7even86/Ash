@@ -83,6 +83,11 @@ PLAN = {
         cls=None, parent=None, new=False,
         mesh=f"/Game/Ash/Items/Food/CropPlot/SM_AshCropPlot_{g}", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
         comps={}) for g in ("Small", "Medium", "Large")},
+    # Essen-Umzug A4 (28.10., Vorschlag): Futterstellen aus dem Megascans-Holztrog (Tools/blender_futter.py), leer als Bau-Modell; voll tauscht der BP (FoodMesh)
+    **{f"Building_Farming_{g}": dict(
+        cls=None, parent=None, new=False,
+        mesh=f"/Game/Ash/Items/Food/Feeder/SM_Ash{g}_Empty", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
+        comps={}) for g in ("PigFeeder", "ChickenFeeder")},
 }
 
 

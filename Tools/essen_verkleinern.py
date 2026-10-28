@@ -16,6 +16,7 @@ PLAN = [   # (Quelle, Ziel, längste Seite in cm)
     (UF + "SM_Pumpkin", F + "Pumpkin/SM_AshPumpkin_001", 35.0),
     ("/Game/Vendor/Dungeon/Medieval_Tavern_Props/Meshes/SM_Egg", F + "Egg/SM_AshEggCooked_001", 13.0),
     (F + "ShreddedCorn/SM_AshShreddedCorn_001", F + "ShreddedCorn/SM_AshShreddedCorn_001", 40.0),
+    ("/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_BurlapBag_Dirty", F + "Fertilizer/SM_AshFertilizer_001", 45.0),   # A4 Dünger
 ]
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft")
