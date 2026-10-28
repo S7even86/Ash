@@ -16,7 +16,7 @@ Am 28.10. lief die Fortsetzung A–E ohne S7even. Alles daraus ist ein **Vorschl
 - Wilde Feldfrüchte als Sammelpflanzen fürs Tal (0e95b72d4).
 
 **28.10. ohne S7even (Fortsetzung A–E)**
-- **A1:** Bodenmodelle auf echte Größe: Mais 22 cm, Kürbis 35, Rübe 18, gekochtes Ei 13, Maisschrot-Sack 40 (fb52efcaa, 9582f169c). Mais und Rübe liefen über Blender (ce178d526).
+- **A1:** Bodenmodelle auf echte Größe: Mais 22 cm (nach dem Handtest auf 28 cm, S7even: „etwas zu klein“), Kürbis 35, Rübe 18, gekochtes Ei 13, Maisschrot-Sack 40 (fb52efcaa, 9582f169c). Mais und Rübe liefen über Blender (ce178d526).
 - **A2:** fünf Samensäcke, 15 cm, je eigene Kornfarbe (ce178d526).
 - **A3:** Beete klein, mittel und groß aus dem Ultimate-Farming-Pflanzkasten mit Holzrahmen. Die Erde liegt auf Höhe der Pflanzsockel, dazu eine dunklere Dünger-Schicht (5d556ecb5).
 - **A4:** Futterstellen als Holztrog, leer und voll: beim Schwein mit Rüben, beim Huhn mit Körnern. Dünger ist ein Jutesack, die Gießkanne am Boden eine Tonkanne (0d69ba9a4).
@@ -73,6 +73,7 @@ Am 28.10. lief die Fortsetzung A–E ohne S7even. Alles daraus ist ein **Vorschl
   - Größe der Bodenmodelle
   - Nährwerte und Verderben
 - **Gießkanne in der Hand:** noch das ESRPG-Modell.
+- **Mais-Symbol:** zeigt den Kolben angeschnitten; `render_icons.py` misst die Bildfüllung beim schmalen Kolben zu klein.
 - **Unbenutzte Kopien:** `SM_AshCorn_001` und `SM_AshTurnip_001` löschen (nur mit Ja von S7even).
 - **Kein Mörser:** Im Lager liegt kein Mörser-Modell, Station Mörser bleibt ESRPG.
 - **Food and Feast:** Lizenz ❓, Ash nutzt nichts daraus.
