@@ -6295,7 +6295,7 @@ msgstr "Instantly: +100 EXP"
 #: /Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_Banana.Default__BP_Ability_ChangeState_Banana_C.AbilityText
 msgctxt ",DFE0A0EB43B589E1B99675AEA5FD9711"
 msgid "Over time (5 sec): +5% HPs; +5% EPs; +10% Hunger; +5% Thirst"
-msgstr "Over time (5 sec): +5% HPs; +5% EPs; +10% Hunger; +5% Thirst"
+msgstr ""
 
 #. Key:	73FAC1B247A5D31404EBA88E6FBE6B79
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_BlueDrink.Default__BP_Ability_ChangeState_BlueDrink_C.AbilityText
@@ -6309,7 +6309,7 @@ msgstr "Instantly: +25% EPs"
 #: /Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_BurnedMeat.Default__BP_Ability_ChangeState_BurnedMeat_C.AbilityText
 msgctxt ",D8124D054B2D55636BABF78405E0ED0A"
 msgid "Instantly: -5 HPs; +10 Hunger | Over time (15 sec): -25% Thirst"
-msgstr "Instantly: -5 HPs; +10 Hunger | Over time (15 sec): -25% Thirst"
+msgstr ""
 
 #. Key:	9D971FD540642B4F475B2395B4205BDF
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_Coconut.Default__BP_Ability_ChangeState_Coconut_C.AbilityText
@@ -6323,7 +6323,7 @@ msgstr "Over time (10 sec): +15% HPs; +15% EPs; +5% Hunger; +5% Thirst"
 #: /Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_CookedMeat.Default__BP_Ability_ChangeState_CookedMeat_C.AbilityText
 msgctxt ",82B34A8E4E560E36EF4972B52F90FB33"
 msgid "Instantly: +10 EPs; +10 Hunger | Over time (10 sec): +5% HPs; +15% Hunger"
-msgstr "Instantly: +10 EPs; +10 Hunger | Over time (10 sec): +5% HPs; +15% Hunger"
+msgstr ""
 
 #. Key:	9CCE8CE049123A95AA158596274BAF74
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_DistilledEssence.Default__BP_Ability_ChangeState_DistilledEssence_C.AbilityText
@@ -6358,14 +6358,14 @@ msgstr "Overt time (15 sec): +15% HPs; +15% EPs; +15% Thirst"
 #: /Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_Pepper.Default__BP_Ability_ChangeState_Pepper_C.AbilityText
 msgctxt ",EE487A384552BC15C307E092FE3AF36D"
 msgid "Instantly: +35% EPs | Over time (10 sec): +5% HPs; +5% Hunger; -25% Thirst"
-msgstr "Instantly: +35% EPs | Over time (10 sec): +5% HPs; +5% Hunger; -25% Thirst"
+msgstr ""
 
 #. Key:	B5C2634A4CC14D2AC54018B6CFA95210
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_RawMeat.Default__BP_Ability_ChangeState_RawMeat_C.AbilityText
 #: /Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_RawMeat.Default__BP_Ability_ChangeState_RawMeat_C.AbilityText
 msgctxt ",B5C2634A4CC14D2AC54018B6CFA95210"
 msgid "Instantly: -10 HPs; +10 Hunger | Over time (15 sec): -25% Thirst"
-msgstr "Instantly: -10 HPs; +10 Hunger | Over time (15 sec): -25% Thirst"
+msgstr ""
 
 #. Key:	6DA1010E4683F19582F8119ECC4A7CCF
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_RedDrink.Default__BP_Ability_ChangeState_RedDrink_C.AbilityText
@@ -6386,21 +6386,21 @@ msgstr "Instantly: +45% HPs; +45% EPs | Over time (12 sec): -15% Hunger; -15% Th
 #: /Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_SpoiledBanana.Default__BP_Ability_ChangeState_SpoiledBanana_C.AbilityText
 msgctxt ",6DB5120A4429C14FB4C714967A909DEF"
 msgid "Instantly: -10 HPs; -15% Hunger; -15% Thirst"
-msgstr "Instantly: -10 HPs; -15% Hunger; -15% Thirst"
+msgstr ""
 
 #. Key:	B6AD8D714F29AD9165542795249CA567
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_SpoiledCoconut.Default__BP_Ability_ChangeState_SpoiledCoconut_C.AbilityText
 #: /Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_SpoiledCoconut.Default__BP_Ability_ChangeState_SpoiledCoconut_C.AbilityText
 msgctxt ",B6AD8D714F29AD9165542795249CA567"
 msgid "Instantly: -10 HPs; -15% Hunger; -15% Thirst"
-msgstr "Instantly: -10 HPs; -15% Hunger; -15% Thirst"
+msgstr ""
 
 #. Key:	37D0EF8449288D0E808F25AE0AC13293
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_SpoiledMeat.Default__BP_Ability_ChangeState_SpoiledMeat_C.AbilityText
 #: /Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_SpoiledMeat.Default__BP_Ability_ChangeState_SpoiledMeat_C.AbilityText
 msgctxt ",37D0EF8449288D0E808F25AE0AC13293"
 msgid "Instantly: -25 HPs | Over time (15 sec): -25% Hunger; -50% Thirst"
-msgstr "Instantly: -25 HPs | Over time (15 sec): -25% Hunger; -50% Thirst"
+msgstr ""
 
 #. Key:	8EDEBE2741D9DC5902AA52976F1C6CBC
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_Sugar.Default__BP_Ability_ChangeState_Sugar_C.AbilityText
@@ -6414,7 +6414,7 @@ msgstr "Over time (10 sec): +5% HPs; +5% EPs; +5% Hunger; -15% Thirst"
 #: /Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_WaterJar.Default__BP_Ability_ChangeState_WaterJar_C.AbilityText
 msgctxt ",F8599BDA49E6A72FA6933F881C3DEE85"
 msgid "Instantly: +5% HPs; +5% EPs | Over time (10 sec): +15% Thirst"
-msgstr "Instantly: +5% HPs; +5% EPs | Over time (10 sec): +15% Thirst"
+msgstr ""
 
 #. Key:	3F31876848EECCEBEB3AB0A33A2241A0
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Base.BP_Character_Base_C:DamageTaken [Script Bytecode]
@@ -12840,7 +12840,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Campfire_BurnedCrabMeat.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt ",B4B79CEA4FB4BF87C76CBA89C3E23EBB"
 msgid "Crispy crust. Inedible."
-msgstr ""
+msgstr "Charred. Barely sates hunger and upsets the stomach."
 
 #. Key:	E041967241A02BEDA2FB99905C018016
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Campfire_BurnedCrabMeat.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -12854,7 +12854,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Campfire_BurnedMeat.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt ",8862D2174FE8599CADF174945F050495"
 msgid "Crispy crust. Inedible."
-msgstr ""
+msgstr "Charred. Barely sates hunger and upsets the stomach."
 
 #. Key:	67CD694742B3831E77AD7B9CE57DB74F
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Campfire_BurnedMeat.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -14667,7 +14667,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Usable_CookedFish_1.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt ",243C0CA84E2ED331B0221AB3E27817C0"
 msgid "Cooked Blue Fish"
-msgstr ""
+msgstr "Cooked Trout"
 
 #. Key:	0BA029024CBC961446A42D872A907D53
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Usable_CookedFish_2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -14681,7 +14681,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Usable_CookedFish_2.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt ",1337A5594902E7E4FB3DC284599C6BF6"
 msgid "Cooked Orange Fish"
-msgstr ""
+msgstr "Cooked Perch"
 
 #. Key:	7CE6F7BB44A76965F3BCF8A0B8F6AE41
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Usable_CookedFish_3.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -23459,7 +23459,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Cabbage.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt ",E1ED9A97447D8489E2D278A34DD3C569"
 msgid "A vitamin-rich vegetable. The least favorite treat of little pirates!"
-msgstr "A vitamin-rich vegetable. The least favourite treat of little pirates!"
+msgstr "A vitamin-rich vegetable that keeps well through the winter."
 
 #. Key:	DDAAE78748EC7C49575B87ADF87A12D9
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Cabbage.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -23809,7 +23809,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Pumpkin.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt ",A7D9FAD84AE3D0B80BFD048E521364AF"
 msgid "Comes in handy for Halloween and cooking. But you can also eat it raw."
-msgstr ""
+msgstr "Keeps for a long time. Best cooked, but it can also be eaten raw."
 
 #. Key:	DBA28C1E491BC1D9762BDB81F0216588
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Pumpkin.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -25629,7 +25629,7 @@ msgstr "Book of Knowledge"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_BurnedCrabMeat.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt ",CA32518045EA1239AEA8758F5A7AB0BB"
 msgid "Crispy crust. Inedible."
-msgstr ""
+msgstr "Charred. Barely sates hunger and upsets the stomach."
 
 #. Key:	97DD165241316F0D39FA37839963F34B
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_BurnedCrabMeat.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -25643,7 +25643,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_BurnedMeat.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt ",D74119B644BF01E738B319B27E6C9B1B"
 msgid "Crispy crust. Inedible."
-msgstr ""
+msgstr "Charred. Barely sates hunger and upsets the stomach."
 
 #. Key:	FC46BC3940791FF2F9A93889182C28F2
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_BurnedMeat.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -25692,7 +25692,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedFish_1.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt ",A57665C74FE6035ADA4B8A903F7454DA"
 msgid "Cooked Blue Fish"
-msgstr ""
+msgstr "Cooked Trout"
 
 #. Key:	BF9AC3C043F8FDF23A3FB2A558C91517
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedFish_2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -25706,7 +25706,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedFish_2.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt ",7C92BDB74F0291E36F985C904CFA5DD4"
 msgid "Cooked Orange Fish"
-msgstr ""
+msgstr "Cooked Perch"
 
 #. Key:	0CE76B89485A4E5892E7F4A51392F942
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedFish_3.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -25790,7 +25790,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Fish_1.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt ",A461A1B34669D7ACD6B491B91FAF0DE0"
 msgid "Blue Fish"
-msgstr ""
+msgstr "Trout"
 
 #. Key:	D63BE2BF46DF59598F21A58E686CB11F
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Fish_2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -25804,7 +25804,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Fish_2.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt ",47E338144BF5EDA81908249C28E8B3C5"
 msgid "Orange Fish"
-msgstr ""
+msgstr "Perch"
 
 #. Key:	328EF85A41BC536328B03CBC82E97AD4
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Fish_3.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0

@@ -328,7 +328,7 @@ Rapier,Rapier,Rapier
 Rapier. The undisputed ruler of short-range combat.,Rapier. The undisputed ruler of short-range combat.,Rapier. Unangefochten im Nahkampf.
 Cooked Crab Meat,Cooked Crab Meat,Gebratenes Krabbenfleisch
 Burned Meat,Burned Meat,Verbranntes Fleisch
-Crispy crust. Inedible.,Crispy crust. Inedible.,Knusprige Kruste. Nicht essbar.
+Crispy crust. Inedible.,Charred. Barely sates hunger and upsets the stomach.,Verkohlt. Stillt kaum den Hunger und schadet dem Magen.
 Burned Crab Meat,Burned Crab Meat,Verbranntes Krabbenfleisch
 Gold Ingot,Gold Ingot,Goldbarren
 Created by refining gold ore and gold items in a furnace.,Created by refining gold ore and gold items in a furnace.,Entsteht beim Schmelzen von Golderz und Goldgegenständen im Ofen.
@@ -468,8 +468,8 @@ Mud Pile,Mud Pile,Schlammhaufen
 Pigs' favorite place to be. Make your pigs happy!,Pigs' favorite place to be. Make your pigs happy!,Der Lieblingsplatz der Schweine. Mach deine Schweine glücklich!
 Fishing Rod,Fishing Rod,Angel
 Wooden rod. Use to catch fish. Don't forget to dig up worms!,Wooden rod. Use to catch fish. Don't forget to dig up worms!,"Angelrute aus Holz. Zum Fischen. Vergiss nicht, Würmer auszugraben!"
-Cooked Blue Fish,Cooked Blue Fish,Gebratener blauer Fisch
-Cooked Orange Fish,Cooked Orange Fish,Gebratener orangefarbener Fisch
+Cooked Blue Fish,Cooked Trout,Gebratene Forelle
+Cooked Orange Fish,Cooked Perch,Gebratener Barsch
 Cooked Cyan Fish,Cooked Cyan Fish,Gebratener türkiser Fisch
 Cooked Striped Fish,Cooked Striped Fish,Gebratener gestreifter Fisch
 Throwing Bomb,Throwing Bomb,Wurfbombe
@@ -901,17 +901,17 @@ Cabbage Seeds,Cabbage Seeds,Kohlsamen
 Cabbage seeds. Used in farming.,Cabbage seeds. Used in farming.,Kohlsamen. Für den Anbau.
 "This grain plant grows best in open, fertile areas. It can be eaten by the cob but more clever chefs will think of other options.","This grain plant grows best in open, fertile areas. It can be eaten by the cob but more clever chefs will think of other options.","Diese Getreidepflanze wächst am besten auf offenem, fruchtbarem Boden. Man kann den Kolben essen, aber klügere Köche wissen mehr damit anzufangen."
 Juicy and tasty beets that can be eaten raw or cooked.,Juicy and tasty beets that can be eaten raw or cooked.,"Saftige, leckere Rüben, roh oder gekocht."
-Comes in handy for Halloween and cooking. But you can also eat it raw.,Comes in handy for Halloween and cooking. But you can also eat it raw.,Gut für Halloween und zum Kochen. Man kann ihn aber auch roh essen.
-A vitamin-rich vegetable. The least favorite treat of little pirates!,A vitamin-rich vegetable. The least favourite treat of little pirates!,Ein vitaminreiches Gemüse. Bei kleinen Piraten am wenigsten beliebt!
+Comes in handy for Halloween and cooking. But you can also eat it raw.,"Keeps for a long time. Best cooked, but it can also be eaten raw.","Hält sich lange. Gekocht am besten, man kann ihn aber auch roh essen."
+A vitamin-rich vegetable. The least favorite treat of little pirates!,A vitamin-rich vegetable that keeps well through the winter.,"Ein vitaminreiches Gemüse, das sich lange über den Winter hält."
 Egg,Egg,Ei
 Chicken egg. A chicken can grow out of it under certain conditions.,Chicken egg. A chicken can grow out of it under certain conditions.,Hühnerei. Unter den richtigen Bedingungen schlüpft ein Küken.
 Catched Chick,Caught Chick,Gefangenes Küken
 The chick you put in your pocket. What will you do with it?,The chick you put in your pocket. What will you do with it?,Das Küken in deiner Tasche. Was machst du jetzt damit?
 Worms,Worms,Würmer
 A regular worms. Voodoo pirates use them to create the most horrible spells (but that's just a rumor).,Ordinary worms. Voodoo pirates use them for the most horrible spells (but that's just a rumour).,Gewöhnliche Würmer. Voodoo-Piraten wirken damit die schrecklichsten Zauber (aber das ist nur ein Gerücht).
-Blue Fish,Blue Fish,Blauer Fisch
+Blue Fish,Trout,Forelle
 "Eating raw fish will sate hunger, but is unhealthy for humans.","Eating raw fish will sate hunger, but is unhealthy for humans.","Roher Fisch stillt den Hunger, ist aber ungesund."
-Orange Fish,Orange Fish,Orangefarbener Fisch
+Orange Fish,Perch,Barsch
 Cyan Fish,Cyan Fish,Türkiser Fisch
 Striped Fish,Striped Fish,Gestreifter Fisch
 Eichenholz,Oak Wood,Eichenholz
@@ -1375,3 +1375,11 @@ Aufwerten zu Holz-Tür,Upgrade to Wooden Door,Aufwerten zu Holz-Tür
 Aufwerten zu Stein-Tür,Upgrade to Stone Door,Aufwerten zu Stein-Tür
 Aufwerten zu Stein-Bogen-Tür,Upgrade to Stone Arched Door,Aufwerten zu Stein-Bogen-Tür
 Aufwerten zu Stein-Fenster,Upgrade to Stone Window,Aufwerten zu Stein-Fenster
+Instantly: -10 HPs; +10 Hunger | Over time (15 sec): -25% Thirst,Instantly: -10 HPs; +10 Hunger | Over time (15 sec): -25% Thirst,Sofort: -10 Leben; +10 Hunger | Über Zeit (15 s): -25 % Durst
+Instantly: +10 EPs; +10 Hunger | Over time (10 sec): +5% HPs; +15% Hunger,Instantly: +10 EPs; +10 Hunger | Over time (10 sec): +5% HPs; +15% Hunger,Sofort: +10 Ausdauer; +10 Hunger | Über Zeit (10 s): +5 % Leben; +15 % Hunger
+Instantly: -5 HPs; +10 Hunger | Over time (15 sec): -25% Thirst,Instantly: -5 HPs; +10 Hunger | Over time (15 sec): -25% Thirst,Sofort: -5 Leben; +10 Hunger | Über Zeit (15 s): -25 % Durst
+Instantly: -25 HPs | Over time (15 sec): -25% Hunger; -50% Thirst,Instantly: -25 HPs | Over time (15 sec): -25% Hunger; -50% Thirst,Sofort: -25 Leben | Über Zeit (15 s): -25 % Hunger; -50 % Durst
+Instantly: +35% EPs | Over time (10 sec): +5% HPs; +5% Hunger; -25% Thirst,Instantly: +35% EPs | Over time (10 sec): +5% HPs; +5% Hunger; -25% Thirst,Sofort: +35 % Ausdauer | Über Zeit (10 s): +5 % Leben; +5 % Hunger; -25 % Durst
+Over time (5 sec): +5% HPs; +5% EPs; +10% Hunger; +5% Thirst,Over time (5 sec): +5% HPs; +5% EPs; +10% Hunger; +5% Thirst,Über Zeit (5 s): +5 % Leben; +5 % Ausdauer; +10 % Hunger; +5 % Durst
+Instantly: -10 HPs; -15% Hunger; -15% Thirst,Instantly: -10 HPs; -15% Hunger; -15% Thirst,Sofort: -10 Leben; -15 % Hunger; -15 % Durst
+Instantly: +5% HPs; +5% EPs | Over time (10 sec): +15% Thirst,Instantly: +5% HPs; +5% EPs | Over time (10 sec): +15% Thirst,Sofort: +5 % Leben; +5 % Ausdauer | Über Zeit (10 s): +15 % Durst
