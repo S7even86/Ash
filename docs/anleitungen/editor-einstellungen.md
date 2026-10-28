@@ -2671,6 +2671,8 @@ Karte **nicht** – danach selbst speichern. Die rote Linie über jedem Gegensta
 `bauen Crop_Corn,…` baut nur diese), Beute `Ash_Wild_*` in `Tools/ash_tables/ash_loot_slice.csv` (wie ESRPG-Wildmais: 1–2 bzw. 2–4 Stück, 33 % Samen).
 Fürs Tal: Foliage-Typen `FT_AshCollectable_Crop_*` in `Ash/Items/Resources` mit dem Foliage-Werkzeug malen; beim Spielen werden sie zu Sammelpflanzen.
 
+**Leistung der Feldpflanzen fürs Tal** (gemessen 28.10.): alle Ultimate-Farming-Pflanzen sind Nanite, ein LOD, 540–990 Eckpunkte, 1–3 Materialien. Foliage-Typen ohne Schatten, Ausblenden Mais/Kürbis 80–100 m, Rübe/Paprika/Kohl 60–80 m, Dichte 15. Das ist günstig; mehr sparen nur kleinere Ausblend-Abstände (Foliage-Typ öffnen → Cull Distance). Größe der Modelle: Mais 3,6 m hoch, Kürbis 2,8 m breit, Kohl 2 m breit, Rübe 1,1 m, Paprika 0,6 m.
+
 ## 58. Bauteile House Forge – wo stelle ich was ein? (Kapitel 6 Bauen, 28.10.)
 
 Alle 131 Bauteile (Stroh/Primitiv 49, Holz 41, Stein 41) kommen aus **einer** Quelle: `Tools/hausteile_plan.py` (Formen, Kosten, Gewicht, Haltbarkeit, Aufwerten, Korrektur, Andockpunkte). Plan: `docs/superpowers/plans/2026-10-27-bauteile-house-forge.md`, Messwerte: `docs/analysis/2026-10-28-bauteile-vorabpruefung.md`.
