@@ -43,6 +43,8 @@ for (const v of ["AshRefundRows", "AshRefundRecipes"])
 
 await writeFn(BC, "AshRefundDestruct", [["TargetObject", BASE_C]], `(fn AshRefundDestruct (TargetObject)
   ; Server: Zutaten des Rezepts der zerstörten Bauzeile an den Spieler (Inventar, sonst vor die Füße)
+  ; 28.10. Ziel merken: BP_Building_BaseObject.AshEinsturzErstatten überspringt es (Variable AshLetztesZiel: setup_einsturz_erstattung.py)
+  (Variables|Default|SetAshLetztesZiel TargetObject)
   (bind (dt row) (Utilities|Struct|BreakDataTableRowHandle (Class|BPBuildingBaseObject|GetBuildingObjectHandle :self TargetObject)))
   (bind idx (Utilities|Array|FindItem (Variables|Default|GetAshRefundRows) row))
   (if (>= idx 0)

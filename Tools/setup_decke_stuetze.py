@@ -6,6 +6,7 @@
 #   - RemoveAttachedObjects: beim Abriss einer Decke die Decken im Stützbereich neu prüfen lassen (ESRPG prüft nur direkte Nachbarn;
 #     CheckDestruction wartet kurz, bis die Decke weg ist)
 # Dreieck-Decken behalten die ESRPG-Regel (zählen aber als Decken-Halter). Wiederholbar; speichert nur BP_AshBuild_Ceiling.
+# Vorher setup_einsturz_erstattung.py (Variable AshAbrissSpieler in BP_Building_BaseObject).
 # Aufruf: ue_remote.py "G:/Game/Tools/setup_decke_stuetze.py" --project Ash --timeout 300   (Editor offen, kein Play, Oberfläche Englisch)
 import unreal
 from editor_toolset.toolsets.blueprint import BlueprintTools as BT
@@ -106,11 +107,11 @@ GRAPHEN = {
           (bind bereich (CallFunction|AshImStuetzBereich))
           (return bereich))))))''',
     "RemoveAttachedObjects": f'''(fn RemoveAttachedObjects (Destruct)
-  ; Decken im Stützbereich neu prüfen lassen (ESRPG prüft nach dem Abriss nur direkte Nachbarn); der Spieler-Controller
-  ; von CompleteRemove liegt dort nur als lokale Variable vor – ohne ihn fällt die Decke ebenso
+  ; Decken im Stützbereich neu prüfen lassen (ESRPG prüft nach dem Abriss nur direkte Nachbarn); Spieler des Abrisses aus
+  ; AshAbrissSpieler (setup_einsturz_erstattung.py), damit auch diese Decken ihre Zutaten zurückgeben
   (for d (Actor|GetAllActorsOfClass :ActorClass "{DECKE_C}")
     (if {NAH("d")}
-      (CallFunction|CheckDestruction :self (Utilities|Casting|CastToBP_Building_BaseObject d))))
+      (CallFunction|CheckDestruction :self (Utilities|Casting|CastToBP_Building_BaseObject d) :PlayerController (Variables|Default|GetAshAbrissSpieler))))
   (return false))''',
 }
 with tool_raising_exceptions():

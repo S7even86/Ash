@@ -500,12 +500,34 @@ else:
             soll(not vorschau("ceiling", "Holz", nach(st["d2"], "CeilingSocket", -300, 0)), "3 Felder geradeaus gesperrt")
             soll(not vorschau("ceiling", "Holz", nach(st["d2"], "CeilingSocket", 0, 300)), "2 geradeaus und 1 seitlich gesperrt")
 
+        def inventar():
+            items = pc(welten()[0]).call_method("GetInventoryContainer_BPI").call_method("GetItemList") or {}
+            out = {}
+            for k, v in items.items():
+                out[str(k)] = out.get(str(k), 0) + int(v)
+            return out
+
+        def zuwachs(vorher, erwartet, was):   # erwartet: {Gegenstand: Menge} (Rückgabe wie Zerstören = Rezept-Zutaten)
+            jetzt = inventar()
+            ist = {g: jetzt.get(g, 0) - vorher.get(g, 0) for g in erwartet}
+            soll(ist == erwartet, f"{was}: Inventar {ist} (erwartet {erwartet})")
+
+        def summe(*teile_):
+            out = {}
+            for k_ in teile_:
+                for g, n in k_.items():
+                    out[g] = out.get(g, 0) + n
+            return out
+
         def d_abriss():
+            st["inv"] = inventar()
             soll(bool(bau(welten()[0]).call_method("TryDestruct", (st["wand"],))), "TryDestruct Wand unter der Decke")
 
         def d_weg():
             for k, was in (("d0_tf", "Decke auf der Wand"), ("d1_tf", "Balkon 1"), ("d2_tf", "Balkon 2")):
                 soll(naechstes("ceiling", st[k].translation, 5.0) is None, f"{was} fällt ohne Wand")
+            # 28.10. S7even „wie Zerstören“: Wand (TryDestruct) und die drei eingestürzten Decken geben ihre Zutaten zurück
+            zuwachs(st["inv"], summe(kosten("wall", "Holz"), *[kosten("ceiling", "Holz")] * 3), "Zerstören mit Einsturz (Wand + 3 Decken)")
 
         def d_pfeiler():
             st["pf_tf"] = nach(st["fund"], "AshPillarSocket", 150, 150)
@@ -515,7 +537,18 @@ else:
             pf = naechstes("pillar01", st["pf_tf"].translation, 5.0)
             soll(pf is not None, "Pfeiler an der Fundament-Ecke steht")
             if pf:
-                soll(vorschau("ceiling", "Holz", nach(pf, "CeilingSocket", 150, 150)), "Decke auf dem Pfeiler (außerhalb des Fundaments) setzbar")
+                st["pfd_tf"] = nach(pf, "CeilingSocket", 150, 150)
+                soll(vorschau("ceiling", "Holz", st["pfd_tf"]), "Decke auf dem Pfeiler (außerhalb des Fundaments) setzbar")
+                bauen("ceiling", "Holz", st["pfd_tf"], pf)
+
+        def d_pf_weg():   # Pfeiler abreißen ohne Zerstören (TryRemove): Decke darauf stürzt ein und gibt ihre Zutaten zurück
+            soll(naechstes("ceiling", st["pfd_tf"].translation, 5.0) is not None, "Decke auf dem Pfeiler steht")
+            st["inv"] = inventar()
+            soll(bool(bau(welten()[0]).call_method("TryRemove", (naechstes("pillar01", st["pf_tf"].translation, 5.0),))), "TryRemove Pfeiler")
+
+        def d_pf_pruef():
+            soll(naechstes("ceiling", st["pfd_tf"].translation, 5.0) is None, "Decke fällt mit dem Pfeiler")
+            zuwachs(st["inv"], kosten("ceiling", "Holz"), "Abreißen mit Einsturz (Decke auf dem Pfeiler)")
 
         def d_treppe():
             st["tr_tf"] = punkte(st["fund"], "AshStairsSocket")[0]
@@ -592,7 +625,8 @@ else:
 
         if TEIL == "decke":
             STEPS = [(4.0, d_grund), (5.0, d_wand), (6.0, d_decke0), (7.0, d_balkon1), (8.0, d_balkon2), (9.0, d_balkon3), (9.5, d_abriss),
-                     (12.0, d_weg), (12.5, d_pfeiler), (13.5, d_pfeiler_decke), (14.0, d_treppe), (15.0, d_treppe_decke), (15.5, None)]
+                     (12.0, d_weg), (12.5, d_pfeiler), (13.5, d_pfeiler_decke), (14.5, d_pf_weg), (16.0, d_pf_pruef),
+                     (16.2, d_treppe), (17.2, d_treppe_decke), (17.7, None)]
     elif TEIL == "kisten":   # 28.10. S7even: je Stufe eine Kiste mit allen Teilen, höhere Stückzahlen (place_bau_kisten.py)
         def s_kisten():
             w = welten()[0]
