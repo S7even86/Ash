@@ -140,6 +140,9 @@ if (step("logik")) {
   await writeFn(K, "Anziehen", [["Teil", SKC], ["Id", "name"], ["Maske", "name"]], `(fn Anziehen (Teil Id Maske)
   ; Gegenstands-Zeile -> Modell, Material, Maske; unbekannte Zeile oder leer -> Bauteil leer, Maske weiß
   (bind i (Utilities|Array|FindItem ${D("Zeilen")} Id))
+  ; 28.10.: Ersatzmaterial des vorigen Stücks (z. B. Wollmütze auf der Leinenhauben-Form) nicht auf das nächste Stück übertragen
+  (for k (range 6)
+    (Rendering|Material|SetMaterial :self Teil :ElementIndex k))
   (if (>= i 0)
     (Components|SkeletalMesh|SetSkeletalMeshAsset :self Teil :NewMesh (Utilities|Array|Get(acopy) ${D("Modelle")} i))
     (bind mat (Utilities|Array|Get(acopy) ${D("Materialien")} i))
