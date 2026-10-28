@@ -386,6 +386,11 @@ Workbench_CompostBin,1,Landwirtschaft,1,Start,5.0,Einfach,Workbench,g25
 AlchemicalCauldron_Fertilizer,1,,0,Start,0.0,Einfach,AlchemicalCauldron,g25
 Component_ShreddedCorn,1,,0,Start,0.0,Einfach,Mortar/MillStone,g25
 Ash_Recipe_WateringCan,2,Landwirtschaft,1,Start,5.0,Einfach,Workbench,g25
+Ash_Recipe_Seeds_Beet,1,Landwirtschaft,2,Beruf,2.0,Einfach,Workbench,g25
+Ash_Recipe_Seeds_Cabbage,1,Landwirtschaft,2,Beruf,2.0,Einfach,Workbench,g25
+Ash_Recipe_Seeds_Pepper,1,Landwirtschaft,2,Beruf,2.0,Einfach,Workbench,g25
+Ash_Recipe_Seeds_Corn,1,Landwirtschaft,2,Beruf,2.0,Einfach,Workbench,g25
+Ash_Recipe_Seeds_Pumpkin,1,Landwirtschaft,2,Beruf,2.0,Einfach,Workbench,g25
 RepairKit_Light,3,Schmieden,2,Beruf,30.0,Einfach,Character,g26
 RepairKitAdvanced,3,,0,Raus,0.0,Einfach,,g26
 Weapon_Bone_Hammer,1,Holz,1,Start,5.0,Einfach,Character,g27

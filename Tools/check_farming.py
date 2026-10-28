@@ -65,7 +65,11 @@ def g(name, prop):
 
 
 def bfl(fn, *args):
-    return BFL.call_method(fn, (welt()[0],) + args)
+    # der Welt-Bezug steht je nach Ladeweg der Bibliothek hinten (frisch von der Platte) oder vorn (eben erst angelegt)
+    try:
+        return BFL.call_method(fn, args + (welt()[0],))
+    except Exception:
+        return BFL.call_method(fn, (welt()[0],) + args)
 
 
 def s_summon():
