@@ -1,0 +1,82 @@
+# Testkarte V2 – Entwurf
+
+Stand 28.10.2026. Nur Entwurf, noch kein Bau (S7even 28.10.: „Erst Plan, kein Bau“).
+
+## Ziel
+
+Eine neue Testkarte `L_AshTests_V2`, die nach den Kapiteln der [Roadmap](../../ROADMAP.md) geordnet ist. Jeder Handtest und jede Play-Prüfung soll sagen können: „Raum X, Punkt Y“. Die alte `L_AshTests` bleibt unverändert als Rückfall liegen, bis V2 abgenommen ist.
+
+## Ist-Stand der alten Karte (gelesen 28.10., ohne Play, nichts verändert)
+
+- Rund 550 Teile in 21 Ordnern. Der Rohbau vom 09.10. hat 13 Räume (Wasser, Start, Schlafen, Kampf, Herstellen, Ausrüstung, Ernte, Klima, Bauen, Später 1–4).
+- Seitdem ist viel neben oder quer durch die Räume gewachsen:
+  - Kisten-Reihe bei Y ≈ 1530 läuft durch Herstellen und Ausrüstung.
+  - Essen und Feld (102 Teile) stehen zwischen Bauen und Klima (X 3100–4800, Y 1420–3700), ohne eigenen Raum.
+  - Schmiede (Ordner Werkbereich) steht im Raum Herstellen ohne eigene Ecke.
+  - Wald, Pflanzenreihe, Materialraum und Schießstand liegen außerhalb der Raumwände.
+  - Kampfecke reicht bis X ≈ 13800, Wolfsfeld liegt bei X ≈ 8800. Der Raum „Später 1: Tiere“ enthält nur das Wolfsrevier.
+  - Tor zur Test-Figur (Schwert-Sätze) und Teile von Paket 6 (Bett, Dach, Fackel) stehen frei in der Karte.
+  - Waffenregal mit ESRPG-Low-Poly-Waffen (Armbrust, Knochenwaffen, Wurfklinge), die es in Ash nicht mehr geben soll.
+- 98 Skripte in `Tools/` nennen `L_AshTests` fest, davon 38 Prüfungen (`check_*.py`). Viele davon nutzen feste Koordinaten. Die Startkarte des Editors steht in `Ash/Config/DefaultEngine.ini`.
+- Himmel: Kapitel 12 baut auf der eigenen Karte `L_AshTests_UDS`.
+
+## Vorgaben von S7even
+
+- Testkarte bleibt der Bauplatz, bis das Tal ganz am Ende neu gebaut wird.
+- Räume groß, Rohbau stellt Claude, S7even baut von Hand weiter (08.10.). Darum wird das Rohbau-Skript nie ein zweites Mal über eine Karte laufen, an der S7even gebaut hat.
+- Test-Tische sind einfache Tische mit fest liegenden Gegenständen, keine Nachfüll-Blueprints (09.10.: der nachfüllende Tisch war „totaler Mist“).
+- Gegner und Tiere erscheinen nur in Spielernähe.
+- Geprüft wird im Koop: zwei Spieler als Listen Server.
+- Schilder blau statt weiß (gilt für die Sichtungskarten, hier genauso vorgeschlagen).
+- Kleidung nie „fertig“ ohne Nahbild von vorn.
+
+## Lösung
+
+### Grundsätze
+
+1. **Ein Raum je Kapitelgruppe.** Was zu einem Kapitel gehört, steht in seinem Raum, nicht daneben.
+2. **Feste Prüfpunkte.** Jeder Raum hat einen Startpunkt und nummerierte Punkte (Ziel-Punkte mit Namen wie `V2_Kampf_P1`). Prüfungen und Handtests nennen nur noch diese Namen, keine Koordinaten.
+3. **Nur Ash-Gegenstände.** Keine ESRPG-Low-Poly-Teile auf Tischen und Regalen.
+4. **Mitte mit Wegweisern.** Beide Spieler starten in der Mitte, die Räume liegen im Kreis darum, jeder mit großem Schild.
+5. **Platz zum Wachsen.** Zwischen den Räumen bleibt Luft, und es gibt drei leere Bauplätze für spätere Kapitel.
+6. **Ordner in der Karte = Raum.** `V2/<Raum>/…`, damit Skripte und S7even dasselbe finden.
+
+### Räume
+
+| Nr. | Raum | Kapitel | Inhalt |
+|---|---|---|---|
+| 0 | Mitte | – | 2 Startpunkte, Wegweiser, Kiste Startausrüstung |
+| 1 | Kleidung und Figur | 11, 13 | Kleidungskiste, Spiegel-Ecke mit festem Licht und Kamera-Punkt für Nahbilder von vorn, seitlich, hinten |
+| 2 | Waffen und Werkzeuge | 1, 2, 4 | Tische nach Halter-Ort (Hüfte, Rücken, Hand), Schießstand 10/20/27 m, Tor zur Test-Figur |
+| 3 | Kampf | 2, 8, 10 | Übungspuppen, Banditen-Gruppe (erscheint nur in Spielernähe), Deckung; draußen dahinter Wolfsfeld und lange Kampfstrecke |
+| 4 | Rohstoffe und Ernte | 3, 5 | Bäume je Holzgruppe, Steine, Erz, Kadaver, Pflanzenreihe, kleiner Wald |
+| 5 | Herstellen | 16 | Werkbank, Schmiede als eigene Ecke, Stationen, Roh-Kisten |
+| 6 | Bauen | 6 | große ebene Fläche, Hang 15°, Fahne, Bau-Kisten (Stroh, Holz, Stein, Stationen, Pläne) |
+| 7 | Essen, Tiere, Feld | 14, 15 | Lagerfeuer, Kochstellen, Beete, Ställe, Futtertröge, Essens-Tisch |
+| 8 | Wasser | – | Becken mit flachen Ausstiegen an allen Seiten (die Ecke am alten Becken, an der man nicht herauskommt, fällt weg) |
+| 9 | Bewegung | 7, 9 | Zaun 1 m, Mauer 1,5 m, Kante 2 m, Ausdauer-Strecke |
+| 10 | Schlafen und Klima | 7, 12 | Bett, Schlafrolle, Dach mit Feuer, Kälte-Feld |
+| 11 | Materialraum | – | Böden, Wände, Blut-Abziehbilder wie bisher |
+| 12–14 | frei | 10 und Phase 2 | Tod/Grab, Dorf, Zauber |
+
+### Bau-Weg (für den späteren Plan)
+
+1. Neues Skript legt nur die leere Karte `L_AshTests_V2` mit Boden, Wänden, Schildern und Prüfpunkten an. Es weigert sich, eine vorhandene Karte zu überschreiben.
+2. Inhalte werden aus der alten Karte **kopiert**, nicht neu gebaut: je Raum eine Liste „alte Ordner → neuer Raum“, das Skript setzt die Teile versetzt in den neuen Raum. Die alte Karte bleibt dabei unberührt.
+3. Prüfungen werden auf die Prüfpunkte umgestellt, Raum für Raum, jeweils mit einem Lauf.
+4. Handtest-Runde durch alle Räume. Erst nach S7evens Ja wird V2 Startkarte des Editors.
+5. Die alte Karte bleibt danach als Archiv liegen. Löschen nur mit Ja von S7even.
+
+## Was nicht dazugehört
+
+- Kein Umbau der alten `L_AshTests`.
+- Kein neues Tal, keine Landschaft mit Gelände über den Hang hinaus.
+- Kein neues Spielsystem. Die Räume zeigen nur, was die Kapitel schon gebaut haben.
+- Kein Teleport-Menü. Erst wenn die Wege zu lang werden, wird ein Konsolenbefehl „geh zu Raum X“ erwogen.
+
+## Offene Fragen
+
+1. Soll V2 gleich den Ultra-Dynamic-Sky-Himmel aus Kapitel 12 bekommen oder vorerst den alten Himmel?
+2. Welche der Räume baut S7even lieber selbst von Hand, welche stellt Claude als Rohbau?
+3. Wann wird gebaut: als eigenes Bau-Kapitel nach dem nächsten Handtest, oder nebenbei, wenn gerade kein Kapitel im Editor arbeitet?
+4. Sollen die Prüfungen weiter auf der alten Karte laufen dürfen, solange V2 wächst, oder nur noch auf V2?
