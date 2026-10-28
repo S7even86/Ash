@@ -114,9 +114,9 @@ textarea { flex: 1 1 260px; min-width: 0; min-height: 38px; resize: vertical; fo
 
 <div class="wrap" id="app">
   <header>
-    <div class="eyebrow">Ash · Prüfprotokoll · Essen-Umzug Reste · 28.10.2026</div>
+    <div class="eyebrow">Ash · Prüfprotokoll · Essen-Umzug Reste · Stand 28.10.2026 abends</div>
     <h1>Essen-Reste Handtest</h1>
-    <p>Was nach dem abgenommenen Essen-Handtest noch übrig ist: drei Kleinigkeiten zum Ansehen, die neuen Tränke in drei Stufen, deine Entscheidungen und die Punkte für später. Nummern wie <span class="lnr">768</span> sind die Nummern der Lager-Karte Essen. Alles wird sofort gespeichert und vom nächsten Chat ausgelesen.</p>
+    <p>Was nach dem abgenommenen Essen-Handtest noch übrig ist: drei Kleinigkeiten zum Ansehen, die neuen Tränke in drei Stufen, deine Entscheidungen und die Punkte für später. Erledigt seit dem letzten Stand: Beet-Materialien im Ordner Farming, Testkarte committet, Tränke gebaut. Nummern wie <span class="lnr">768</span> sind die Nummern der Lager-Karte Essen. Alles wird sofort gespeichert und vom nächsten Chat ausgelesen.</p>
     <div class="bar" id="counts"></div>
     <div class="status" id="status" role="status">Urteile werden geladen …</div>
   </header>
@@ -177,11 +177,11 @@ const GRUPPEN = [
       erw: "Bei „anderes Wort“ bitte das Wort in die Notiz (z. B. „Beet“ wie bei ESRPG, „Radish“ für Radieschen)." },
     { nr: "W4", ort: "anderer Chat, L_AshTests", knoepfe: [["erledigt", "ok"], ["später", "later"]],
       so: "Dem Chat, der die Testkarte um 14:25 gespeichert hat, sagen, dass er sie committen soll.",
-      erw: "Danach zieht Claude die zwei Beet-Materialien in den Ordner Farming. Ohne den Commit würde Claudes Commit fremde Änderungen der Karte mitnehmen." },
+      erw: "Erledigt 28.10. abends: Die Speicherung um 14:25 war deine eigene (Editor-Log), der Kleidung-Chat hat das Mitspeichern freigegeben; Karte und Beet-Materialien sind committet (c6e3e6972)." },
   ]},
   { id: "S", titel: "S · Für später", hint: "nicht heute nötig, Knopf „später“ reicht", punkte: [
     { nr: "C1", ort: "Inventar", so: "Rohes Fleisch und einen Fisch 20 Minuten im Inventar lassen, dann fallen lassen (gebraten: 40 Minuten).",
-      erw: `Beides wird zu verdorbenem Fleisch, grau-grün mit Schimmelflecken ${N(752)}. Ei und Gemüse verderben nicht.` },
+      erw: `Beides wird zu verdorbenem Fleisch, grau-grün mit Schimmelflecken ${N(752)}. Ei und Gemüse verderben nicht. ${B("Zum schnellen Testen kann Claude die Zeiten kurz auf 1 und 2 Minuten setzen und danach zurückstellen – einfach in die Notiz schreiben.")}` },
     { nr: "E1", ort: "Raum Bauen, zwei Fenster (Pfeil neben ▶ → Standalone Game, 2 Spieler)", so: "Ein Spieler sät und erntet, der zweite sieht zu.",
       erw: "Der zweite Spieler sieht dieselben Wachstumsstufen und danach das Geerntet-Modell." },
     { nr: "F1", ort: "Angelplatz", so: "Ein paar Mal angeln.",

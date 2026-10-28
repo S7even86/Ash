@@ -54,7 +54,7 @@ Eigene Seite mit Urteils-Knöpfen: https://claude.ai/artifact/2Kah4yMfMRfUFf8Pka
 | T7 | English | Namen der neuen Tränke | Strong/Greater Healing Potion, Strong/Greater Stamina Potion, Greater Herbal Drink | |
 | W2 | ROADMAP 14/15 | Reihenfolge wählen | Farming zuerst oder Tiere zuerst | **Tiere zuerst** (S7even 28.10.) → ROADMAP 14 Tiere, 15 Farming |
 | W3 | Englische Texte | „Turnip“ bestätigen | Turnip passt oder anderes Wort | **Turnip passt** (S7even 28.10.) |
-| W4 | anderer Chat | `L_AshTests` committen lassen | Danach ziehen die Beet-Materialien nach Farming | erledigt (S7even 28.10.), Commit der Karte stand beim Auslesen noch aus |
+| W4 | anderer Chat | `L_AshTests` committen lassen | Danach ziehen die Beet-Materialien nach Farming | erledigt 28.10. abends: Speicherung 14:25 war von S7even, Kleidung-Chat gab das Mitspeichern frei, Karte und Materialien committet (c6e3e6972) |
 | G7 | Alchemie-Kessel, Zauber | Dünger herstellen, „Nahrung erschaffen“ wirken | Dünger aus 3 verdorbenem Fleisch + 5 Fasern; Zauber gibt Brombeeren | später (S7even 28.10.) |
 
 Dazu auf der Seite die offenen Punkte C1, E1, F1 und G4 aus der Tabelle oben (28.10. wieder „später“).
