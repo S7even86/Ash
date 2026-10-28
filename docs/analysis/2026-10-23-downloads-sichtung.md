@@ -209,5 +209,5 @@ Fantasy Warriors (`Warriors_Pack`), Fantasy Enemies, Medieval Weapons – Magic 
 **Empfehlung:** zuerst Wooden Fort und die beiden YI-Pakete ins Lager (klarer Nutzen, schließen Lücken), danach Village Pack und Wolf. NPC Creator erst nach einer Bildsichtung der Kleidung. Burg, Wikinger-Dorf, Straße und Mauern warten auf den Talbau am Schluss. Medieval Castle dann aus der Fab-Bibliothek holen, nicht aus dem Zip.
 
 ### 13. Offen (S7even)
-- Welche der Neuzugänge ins Lager? Vorschlag: Wooden Fort + Weapon Rack + Wooden Chests jetzt.
+- ~~Neuzugänge ins Lager~~ erledigt 28.10. (S7even: „Ja, alle zehn“, dazu Medieval Storage Props): alle außer NPC Creator im Lager, siehe `reference/vendor-migrationen.md`.
 - Herkunft der ❓-Pakete für die Lizenzliste.
