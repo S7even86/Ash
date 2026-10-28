@@ -9,10 +9,11 @@ import unreal
 TAG = "ASH-KLEIN"
 F = "/Game/Ash/Items/Food/"
 UF = "/Game/Vendor/UltimateFarming/Meshes/"
+# Mais und Rübe verloren hier die Farbe (Neuaufbau aus der Modellbeschreibung). Sie laufen über Blender: UF-Modell als FBX nach
+# G:/AshLager/Quellen/Klein/, Tools/blender_skalieren.py (22 bzw. 18 cm), Import als SM_AshCorn_002/SM_AshTurnip_002 mit
+# import_uniform_scale 100 und dem UF-Material. Die alten _001-Kopien sind unbenutzt (Löschen nur mit Ja von S7even).
 PLAN = [   # (Quelle, Ziel, längste Seite in cm)
-    (UF + "SM_Corn", F + "Corn/SM_AshCorn_001", 22.0),
     (UF + "SM_Pumpkin", F + "Pumpkin/SM_AshPumpkin_001", 35.0),
-    (UF + "SM_Turnip", F + "Turnip/SM_AshTurnip_001", 18.0),
     ("/Game/Vendor/Dungeon/Medieval_Tavern_Props/Meshes/SM_Egg", F + "Egg/SM_AshEggCooked_001", 13.0),
     (F + "ShreddedCorn/SM_AshShreddedCorn_001", F + "ShreddedCorn/SM_AshShreddedCorn_001", 40.0),
 ]
