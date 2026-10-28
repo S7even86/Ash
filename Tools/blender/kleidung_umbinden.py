@@ -297,6 +297,8 @@ for ziel in ziele:
     zw = welt(ziel)
     bvh = BVHTree.FromPolygons(zw, [list(p.vertices) for p in ziel.data.polygons])
     luft = ABSTAND if ziel in (gesicht, koerper) else ABSTAND * 1.5
+    if ziel.name.startswith("Ohr_"):   # 28.10.: Ohr clippte im Spiel noch etwas durch -> mehr Luft über der Ohrhülle
+        luft = 0.014
     # ueber_bis=<z>: über andere Stücke nur unterhalb z schieben (28.10.: Hemd über die Bruche nur unter dem Seil, der hohe Bund riss es sonst darüber auf)
     bis = float(opt["ueber_bis"]) if "ueber_bis" in opt and ziel not in (gesicht, koerper) else 99.0
     for o in stuecke:
