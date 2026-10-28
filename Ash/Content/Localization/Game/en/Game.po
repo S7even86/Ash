@@ -2,7 +2,7 @@
 # S7even
 # 
 msgid ""
-msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-10-28 00:28\nPO-Revision-Date: 2026-10-28 00:28\nLanguage-Team: \nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-10-28 10:46\nPO-Revision-Date: 2026-10-28 10:46\nLanguage-Team: \nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Key:	2077806E425A2F6CFB8F58AFA8D39F45
 #. SourceLocation:	/Game/Ash/Core/E_AshFontRole.E_AshFontRole.DisplayNameMap(0 - Value).DisplayNameMap
@@ -3796,7 +3796,7 @@ msgstr "5 s"
 #: /Game/Ash/Core/Localization/ST_AshSpellInfo.ST_AshSpellInfo
 msgctxt "ST_AshSpellInfo,Heilung.Effect"
 msgid "+25 % Leben in 5 s"
-msgstr ""
+msgstr "+25 % health over 5 s"
 
 #. Key:	Heilung.FoundAt
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_AshSpellInfo.ST_AshSpellInfo
@@ -6260,21 +6260,21 @@ msgstr "0 / 60"
 #: /Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_AddBlueprint_BoneDust.Default__BP_Ability_AddBlueprint_BoneDust_C.AbilityText
 msgctxt ",8AB62E214F8E5F64095B48A58474AA8C"
 msgid "Add Bone Dust blueprint to mortar crafting list."
-msgstr "Add Bone Dust blueprint to mortar crafting list."
+msgstr "Adds the Bone Dust blueprint to the mortar recipes."
 
 #. Key:	2F8CE5554929EF672CD6879C5A5F37D8
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_AddBlueprint_BoneMechanism.Default__BP_Ability_AddBlueprint_BoneMechanism_C.AbilityText
 #: /Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_AddBlueprint_BoneMechanism.Default__BP_Ability_AddBlueprint_BoneMechanism_C.AbilityText
 msgctxt ",2F8CE5554929EF672CD6879C5A5F37D8"
 msgid "Add Bone Mechanism blueprint to workbench crafting list."
-msgstr "Add Bone Mechanism blueprint to workbench crafting list."
+msgstr "Adds the Bone Mechanism blueprint to the workbench recipes."
 
 #. Key:	A13B43054B82040ACB1B53AB1DE7DCD1
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_AddBlueprint_StarfishNecklace.Default__BP_Ability_AddBlueprint_StarfishNecklace_C.AbilityText
 #: /Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_AddBlueprint_StarfishNecklace.Default__BP_Ability_AddBlueprint_StarfishNecklace_C.AbilityText
 msgctxt ",A13B43054B82040ACB1B53AB1DE7DCD1"
 msgid "Add Starfish Necklace blueprint to workbench crafting list."
-msgstr "Add Starfish Necklace blueprint to workbench crafting list."
+msgstr "Adds the Starfish Necklace blueprint to the workbench recipes."
 
 #. Key:	7F6014704AE26D0654DF85AE3F7A29C6
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_AddExperience_Book.Default__BP_Ability_AddExperience_Book_C.AbilityText
@@ -8150,7 +8150,7 @@ msgstr "Bellows"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Brace.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Brace.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_Brace.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Brace.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8164,7 +8164,7 @@ msgstr "Wooden Brace"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Brace2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Brace2.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_Brace2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Brace2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8178,7 +8178,7 @@ msgstr "Wooden Brace Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Ceiling.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Ceiling.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_Ceiling.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Ceiling.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8192,7 +8192,7 @@ msgstr "Wooden Ceiling"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Door.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Door.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_Door.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Door.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8206,7 +8206,7 @@ msgstr "Wooden Door"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_DoorArc.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_DoorArc.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_DoorArc.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_DoorArc.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8220,7 +8220,7 @@ msgstr "Wooden Arched Door"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_DoorFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_DoorFrame.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_DoorFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_DoorFrame.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8234,7 +8234,7 @@ msgstr "Wooden Door Frame"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_DoorFrameArc.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_DoorFrameArc.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_DoorFrameArc.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_DoorFrameArc.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8248,7 +8248,7 @@ msgstr "Wooden Arched Door Frame"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Fence.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Fence.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_Fence.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Fence.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8262,7 +8262,7 @@ msgstr "Wooden Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Foundation.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Foundation.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_Foundation.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Foundation.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8276,7 +8276,7 @@ msgstr "Wooden Foundation"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Pillar.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Pillar.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_Pillar.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Pillar.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8290,7 +8290,7 @@ msgstr "Wooden Pillar"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Pillar2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Pillar2.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_Pillar2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Pillar2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8304,7 +8304,7 @@ msgstr "Wooden Pillar Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Border.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_Border.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_Border.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Border.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8318,7 +8318,7 @@ msgstr "Thatch Edge Trim"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Ceiling.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_Ceiling.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_Ceiling.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Ceiling.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8332,7 +8332,7 @@ msgstr "Thatch Ceiling"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Door.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_Door.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_Door.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Door.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8346,7 +8346,7 @@ msgstr "Thatch Door"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_DoorFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_DoorFrame.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_DoorFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_DoorFrame.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8360,7 +8360,7 @@ msgstr "Thatch Door Frame"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Fence.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_Fence.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_Fence.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Fence.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8374,7 +8374,7 @@ msgstr "Thatch Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Fence2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_Fence2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_Fence2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Fence2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8388,7 +8388,7 @@ msgstr "Thatch Railing Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Foundation.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_Foundation.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_Foundation.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Foundation.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8402,7 +8402,7 @@ msgstr "Thatch Foundation"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Pillar.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_Pillar.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_Pillar.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Pillar.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8416,7 +8416,7 @@ msgstr "Thatch Pillar"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Pillar2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_Pillar2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_Pillar2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Pillar2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8430,7 +8430,7 @@ msgstr "Thatch Pillar Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Ramp.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_Ramp.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_Ramp.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Ramp.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8444,7 +8444,7 @@ msgstr "Thatch Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RampDouble.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RampDouble.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RampDouble.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RampDouble.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8458,7 +8458,7 @@ msgstr "Thatch Double Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RampHalf.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RampHalf.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RampHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RampHalf.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8472,7 +8472,7 @@ msgstr "Thatch Half Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Roof.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_Roof.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_Roof.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Roof.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8486,7 +8486,7 @@ msgstr "Thatch Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Roof2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_Roof2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_Roof2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Roof2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8500,7 +8500,7 @@ msgstr "Thatch Roof Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofCornerIn.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RoofCornerIn.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RoofCornerIn.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofCornerIn.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8514,7 +8514,7 @@ msgstr "Thatch Roof Corner Inner"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofCornerIn2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RoofCornerIn2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RoofCornerIn2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofCornerIn2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8528,7 +8528,7 @@ msgstr "Thatch Roof Corner Inner Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofCornerOut.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RoofCornerOut.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RoofCornerOut.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofCornerOut.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8542,7 +8542,7 @@ msgstr "Thatch Roof Corner Outer"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofCornerOut2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RoofCornerOut2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RoofCornerOut2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofCornerOut2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8556,7 +8556,7 @@ msgstr "Thatch Roof Corner Outer Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofEnd_L.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RoofEnd_L.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RoofEnd_L.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofEnd_L.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8570,7 +8570,7 @@ msgstr "Thatch Roof End Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofEnd_L2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RoofEnd_L2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RoofEnd_L2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofEnd_L2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8584,7 +8584,7 @@ msgstr "Thatch Roof End Left Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofEnd_R.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RoofEnd_R.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RoofEnd_R.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofEnd_R.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8598,7 +8598,7 @@ msgstr "Thatch Roof End Right"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofEnd_R2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RoofEnd_R2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RoofEnd_R2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofEnd_R2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8612,7 +8612,7 @@ msgstr "Thatch Roof End Right Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofOverhang.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RoofOverhang.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RoofOverhang.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofOverhang.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8626,7 +8626,7 @@ msgstr "Thatch Roof Overhang"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofOverhang2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RoofOverhang2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RoofOverhang2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofOverhang2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8640,7 +8640,7 @@ msgstr "Thatch Roof Overhang Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofTriangle.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RoofTriangle.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RoofTriangle.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofTriangle.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8654,7 +8654,7 @@ msgstr "Thatch Triangle Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofTriangle2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RoofTriangle2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RoofTriangle2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofTriangle2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8668,7 +8668,7 @@ msgstr "Thatch Triangle Roof Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofTriangleInv.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RoofTriangleInv.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RoofTriangleInv.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofTriangleInv.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8682,7 +8682,7 @@ msgstr "Thatch Inverted Triangle Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofTriangleInv2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_RoofTriangleInv2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_RoofTriangleInv2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_RoofTriangleInv2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8696,7 +8696,7 @@ msgstr "Thatch Inverted Triangle Roof Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Stairs.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_Stairs.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_Stairs.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Stairs.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8710,7 +8710,7 @@ msgstr "Thatch Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_StairsDouble.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_StairsDouble.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_StairsDouble.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_StairsDouble.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8724,7 +8724,7 @@ msgstr "Thatch Double Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_StairsHalf.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_StairsHalf.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_StairsHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_StairsHalf.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8738,7 +8738,7 @@ msgstr "Thatch Half Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_StairsRailing.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_StairsRailing.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_StairsRailing.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_StairsRailing.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8752,7 +8752,7 @@ msgstr "Thatch Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_StairsRailingDouble.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_StairsRailingDouble.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_StairsRailingDouble.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_StairsRailingDouble.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8766,7 +8766,7 @@ msgstr "Thatch Double Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_StairsRailingDouble2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_StairsRailingDouble2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_StairsRailingDouble2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_StairsRailingDouble2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8780,7 +8780,7 @@ msgstr "Thatch Double Stair Railing Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_StairsRailingHalf.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_StairsRailingHalf.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_StairsRailingHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_StairsRailingHalf.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8794,7 +8794,7 @@ msgstr "Thatch Half Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_StairsRailingHalf2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_StairsRailingHalf2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_StairsRailingHalf2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_StairsRailingHalf2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8808,49 +8808,49 @@ msgstr "Thatch Half Stair Railing Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_ThatchClump1.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_ThatchClump1.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_ThatchClump1.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_ThatchClump1.Name_5_632E02094B28A246B04C2CA5B804E37C
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_ThatchClump1.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt "AshItems,Ash_Recipe_Build_Prim_ThatchClump1.Name"
 msgid "Stroh-Strohbüschel 1"
-msgstr "Thatch Thatch Clump 1"
+msgstr "Thatch Clump 1"
 
 #. Key:	Ash_Recipe_Build_Prim_ThatchClump2.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_ThatchClump2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_ThatchClump2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_ThatchClump2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_ThatchClump2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_ThatchClump2.Name_5_632E02094B28A246B04C2CA5B804E37C
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_ThatchClump2.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt "AshItems,Ash_Recipe_Build_Prim_ThatchClump2.Name"
 msgid "Stroh-Strohbüschel 2"
-msgstr "Thatch Thatch Clump 2"
+msgstr "Thatch Clump 2"
 
 #. Key:	Ash_Recipe_Build_Prim_ThatchClump3.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_ThatchClump3.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_ThatchClump3.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_ThatchClump3.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_ThatchClump3.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_ThatchClump3.Name_5_632E02094B28A246B04C2CA5B804E37C
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_ThatchClump3.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt "AshItems,Ash_Recipe_Build_Prim_ThatchClump3.Name"
 msgid "Stroh-Strohbüschel 3"
-msgstr "Thatch Thatch Clump 3"
+msgstr "Thatch Clump 3"
 
 #. Key:	Ash_Recipe_Build_Prim_TimberFrame.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_TimberFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_TimberFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_TimberFrame.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_TimberFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_TimberFrame.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8864,7 +8864,7 @@ msgstr "Thatch Timber Frame"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_TriangleCeiling.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_TriangleCeiling.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_TriangleCeiling.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_TriangleCeiling.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8878,7 +8878,7 @@ msgstr "Thatch Triangle Ceiling"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_TriangleFoundation.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_TriangleFoundation.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_TriangleFoundation.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_TriangleFoundation.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8892,7 +8892,7 @@ msgstr "Thatch Triangle Foundation"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_TriangleWall_Left.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_TriangleWall_Left.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_TriangleWall_Left.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_TriangleWall_Left.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8906,7 +8906,7 @@ msgstr "Thatch Sloped Wall Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_TriangleWall_Right.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_TriangleWall_Right.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_TriangleWall_Right.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_TriangleWall_Right.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8920,7 +8920,7 @@ msgstr "Thatch Sloped Wall Right"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Wall.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_Wall.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_Wall.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Wall.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8934,7 +8934,7 @@ msgstr "Thatch Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Wall2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_Wall2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_Wall2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Wall2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8948,7 +8948,7 @@ msgstr "Thatch Wall Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Window.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_Window.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_Window.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Window.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8962,7 +8962,7 @@ msgstr "Thatch Window"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_WindowFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_WindowFrame.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_WindowFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_WindowFrame.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8976,7 +8976,7 @@ msgstr "Thatch Window Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_WindowFrame2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Prim_WindowFrame2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Recipe_Build_Prim_WindowFrame2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_WindowFrame2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -8990,7 +8990,7 @@ msgstr "Thatch Window Wall Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Ramp.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Ramp.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_Ramp.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Ramp.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9004,7 +9004,7 @@ msgstr "Wooden Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RampDouble.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_RampDouble.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_RampDouble.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RampDouble.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9018,7 +9018,7 @@ msgstr "Wooden Double Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RampHalf.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_RampHalf.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_RampHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RampHalf.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9032,7 +9032,7 @@ msgstr "Wooden Half Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Roof.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Roof.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_Roof.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Roof.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9046,7 +9046,7 @@ msgstr "Wooden Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofCornerIn.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_RoofCornerIn.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_RoofCornerIn.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofCornerIn.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9060,7 +9060,7 @@ msgstr "Wooden Roof Corner Inner"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofCornerOut.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_RoofCornerOut.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_RoofCornerOut.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofCornerOut.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9074,7 +9074,7 @@ msgstr "Wooden Roof Corner Outer"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofEnd_L.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_RoofEnd_L.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_RoofEnd_L.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofEnd_L.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9088,7 +9088,7 @@ msgstr "Wooden Roof End Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofEnd_L2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_RoofEnd_L2.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_RoofEnd_L2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofEnd_L2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9102,7 +9102,7 @@ msgstr "Wooden Roof End Left Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofEnd_R.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_RoofEnd_R.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_RoofEnd_R.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofEnd_R.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9116,7 +9116,7 @@ msgstr "Wooden Roof End Right"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofEnd_R2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_RoofEnd_R2.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_RoofEnd_R2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofEnd_R2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9130,7 +9130,7 @@ msgstr "Wooden Roof End Right Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofOverhang.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_RoofOverhang.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_RoofOverhang.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofOverhang.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9144,7 +9144,7 @@ msgstr "Wooden Roof Overhang"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofTriangle.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_RoofTriangle.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_RoofTriangle.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofTriangle.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9158,7 +9158,7 @@ msgstr "Wooden Triangle Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofTriangleInv.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_RoofTriangleInv.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_RoofTriangleInv.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofTriangleInv.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9186,7 +9186,7 @@ msgstr "Gable Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stairs.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stairs.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_Stairs.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stairs.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9200,7 +9200,7 @@ msgstr "Wooden Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_StairsDouble.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_StairsDouble.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_StairsDouble.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_StairsDouble.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9214,7 +9214,7 @@ msgstr "Wooden Double Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_StairsHalf.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_StairsHalf.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_StairsHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_StairsHalf.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9228,7 +9228,7 @@ msgstr "Wooden Half Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_StairsRailing.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_StairsRailing.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_StairsRailing.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_StairsRailing.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9242,7 +9242,7 @@ msgstr "Wooden Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_StairsRailingDouble.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_StairsRailingDouble.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_StairsRailingDouble.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_StairsRailingDouble.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9256,7 +9256,7 @@ msgstr "Wooden Double Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_StairsRailingHalf.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_StairsRailingHalf.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_StairsRailingHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_StairsRailingHalf.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9270,7 +9270,7 @@ msgstr "Wooden Half Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Border1.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_Border1.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_Border1.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Border1.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9284,7 +9284,7 @@ msgstr "Stone Edge Trim 1"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Border2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_Border2.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_Border2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Border2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9298,7 +9298,7 @@ msgstr "Stone Edge Trim 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Ceiling.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_Ceiling.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_Ceiling.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Ceiling.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9312,7 +9312,7 @@ msgstr "Stone Ceiling"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Door.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_Door.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_Door.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Door.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9326,7 +9326,7 @@ msgstr "Stone Door"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_DoorArc.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_DoorArc.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_DoorArc.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_DoorArc.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9340,7 +9340,7 @@ msgstr "Stone Arched Door"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_DoorFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_DoorFrame.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_DoorFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_DoorFrame.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9354,7 +9354,7 @@ msgstr "Stone Door Frame"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_DoorFrameArc.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_DoorFrameArc.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_DoorFrameArc.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_DoorFrameArc.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9368,7 +9368,7 @@ msgstr "Stone Arched Door Frame"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Fence.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_Fence.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_Fence.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Fence.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9382,7 +9382,7 @@ msgstr "Stone Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Foundation.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_Foundation.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_Foundation.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Foundation.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9396,7 +9396,7 @@ msgstr "Stone Foundation"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Pillar.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_Pillar.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_Pillar.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Pillar.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9410,7 +9410,7 @@ msgstr "Stone Pillar"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Pillar2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_Pillar2.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_Pillar2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Pillar2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9424,7 +9424,7 @@ msgstr "Stone Pillar Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Ramp.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_Ramp.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_Ramp.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Ramp.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9438,7 +9438,7 @@ msgstr "Stone Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RampDouble.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_RampDouble.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_RampDouble.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RampDouble.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9452,7 +9452,7 @@ msgstr "Stone Double Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RampHalf.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_RampHalf.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_RampHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RampHalf.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9466,7 +9466,7 @@ msgstr "Stone Half Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Roof.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_Roof.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_Roof.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Roof.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9480,7 +9480,7 @@ msgstr "Stone Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofCornerIn.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_RoofCornerIn.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_RoofCornerIn.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofCornerIn.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9494,7 +9494,7 @@ msgstr "Stone Roof Corner Inner"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofCornerOut.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_RoofCornerOut.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_RoofCornerOut.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofCornerOut.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9508,7 +9508,7 @@ msgstr "Stone Roof Corner Outer"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofEnd_L.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_RoofEnd_L.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_RoofEnd_L.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofEnd_L.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9522,7 +9522,7 @@ msgstr "Stone Roof End Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofEnd_L2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_RoofEnd_L2.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_RoofEnd_L2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofEnd_L2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9536,7 +9536,7 @@ msgstr "Stone Roof End Left Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofEnd_R.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_RoofEnd_R.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_RoofEnd_R.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofEnd_R.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9550,7 +9550,7 @@ msgstr "Stone Roof End Right"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofEnd_R2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_RoofEnd_R2.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_RoofEnd_R2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofEnd_R2.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9564,7 +9564,7 @@ msgstr "Stone Roof End Right Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofOverhang.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_RoofOverhang.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_RoofOverhang.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofOverhang.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9578,7 +9578,7 @@ msgstr "Stone Roof Overhang"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofTriangle.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_RoofTriangle.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_RoofTriangle.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofTriangle.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9592,7 +9592,7 @@ msgstr "Stone Triangle Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofTriangleInv.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_RoofTriangleInv.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_RoofTriangleInv.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofTriangleInv.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9620,7 +9620,7 @@ msgstr "Stone Gable Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Stairs.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_Stairs.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_Stairs.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Stairs.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9634,7 +9634,7 @@ msgstr "Stone Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_StairsHalf.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_StairsHalf.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_StairsHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_StairsHalf.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9648,7 +9648,7 @@ msgstr "Stone Half Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_StairsLong.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_StairsLong.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_StairsLong.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_StairsLong.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9662,7 +9662,7 @@ msgstr "Stone Long Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_StairsRailing.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_StairsRailing.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_StairsRailing.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_StairsRailing.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9676,7 +9676,7 @@ msgstr "Stone Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_StairsRailingHalf.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_StairsRailingHalf.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_StairsRailingHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_StairsRailingHalf.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9690,7 +9690,7 @@ msgstr "Stone Half Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_StairsRailingLong.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_StairsRailingLong.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_StairsRailingLong.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_StairsRailingLong.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9704,7 +9704,7 @@ msgstr "Stone Long Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TimberFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_TimberFrame.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_TimberFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TimberFrame.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9732,7 +9732,7 @@ msgstr "Half Shingle Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleCeiling.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_TriangleCeiling.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_TriangleCeiling.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleCeiling.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9746,7 +9746,7 @@ msgstr "Stone Triangle Ceiling"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleFoundation.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_TriangleFoundation.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_TriangleFoundation.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleFoundation.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9760,7 +9760,7 @@ msgstr "Stone Triangle Foundation"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleWall_Left.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_TriangleWall_Left.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_TriangleWall_Left.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleWall_Left.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9774,7 +9774,7 @@ msgstr "Stone Sloped Wall Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleWall_Right.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_TriangleWall_Right.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_TriangleWall_Right.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleWall_Right.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9788,7 +9788,7 @@ msgstr "Stone Sloped Wall Right"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Wall.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_Wall.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_Wall.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Wall.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9802,7 +9802,7 @@ msgstr "Stone Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Window.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_Window.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_Window.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Window.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9816,7 +9816,7 @@ msgstr "Stone Window"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_WindowFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_WindowFrame.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_WindowFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_WindowFrame.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9830,7 +9830,7 @@ msgstr "Stone Window Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_WindowFrameArc.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_WindowFrameArc.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_WindowFrameArc.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_WindowFrameArc.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9844,7 +9844,7 @@ msgstr "Stone Arched Window Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_WindowShutterArc_L.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_WindowShutterArc_L.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_WindowShutterArc_L.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_WindowShutterArc_L.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9858,7 +9858,7 @@ msgstr "Stone Arched Window Shutter Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_WindowShutterArc_R.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Stone_WindowShutterArc_R.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Recipe_Build_Stone_WindowShutterArc_R.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_WindowShutterArc_R.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9872,7 +9872,7 @@ msgstr "Stone Arched Window Shutter Right"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TimberFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_TimberFrame.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_TimberFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TimberFrame.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9900,7 +9900,7 @@ msgstr "Half Thatched Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleCeiling.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_TriangleCeiling.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_TriangleCeiling.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleCeiling.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9914,7 +9914,7 @@ msgstr "Wooden Triangle Ceiling"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleFoundation.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_TriangleFoundation.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_TriangleFoundation.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleFoundation.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9928,7 +9928,7 @@ msgstr "Wooden Triangle Foundation"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleWall_Left.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_TriangleWall_Left.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_TriangleWall_Left.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleWall_Left.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9942,7 +9942,7 @@ msgstr "Wooden Sloped Wall Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleWall_Right.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_TriangleWall_Right.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_TriangleWall_Right.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleWall_Right.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9956,7 +9956,7 @@ msgstr "Wooden Sloped Wall Right"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Wall.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_Wall.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_Wall.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Wall.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9970,7 +9970,7 @@ msgstr "Wooden Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_WindowFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_WindowFrame.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_WindowFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_WindowFrame.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9984,7 +9984,7 @@ msgstr "Wooden Window Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_WindowFrameArc.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_WindowFrameArc.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_WindowFrameArc.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_WindowFrameArc.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -9998,7 +9998,7 @@ msgstr "Wooden Arched Window Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_WindowFrameLarge.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_WindowFrameLarge.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_WindowFrameLarge.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_WindowFrameLarge.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -10012,7 +10012,7 @@ msgstr "Wooden Large Window Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_WindowShutter_L.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_WindowShutter_L.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_WindowShutter_L.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_WindowShutter_L.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -10026,7 +10026,7 @@ msgstr "Wooden Window Shutter Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_WindowShutter_R.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Build_WindowShutter_R.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Recipe_Build_WindowShutter_R.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_WindowShutter_R.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -10068,7 +10068,7 @@ msgstr "Unfired Clay Jug"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_CookedEgg.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_CookedEgg.Desc"
 msgid "Am Feuer gegartes Ei. Stillt den Hunger und gibt beim Verdauen etwas Leben zurück."
-msgstr "Am Feuer gegartes Ei. Stillt den Hunger und gibt beim Verdauen etwas Leben zurück."
+msgstr "An egg cooked over the fire. Eases hunger and restores a little health while digesting."
 
 #. Key:	Ash_Recipe_CookedEgg.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_CookedEgg.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -10628,7 +10628,7 @@ msgstr "Leather Doublet"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Leather_Feet.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Leather_Feet.Desc"
 msgid "Feste Stiefel aus gegerbtem Leder. Trocken und warm."
-msgstr "Feste Stiefel aus gegerbtem Leder. Trocken und warm."
+msgstr "Sturdy boots of tanned leather. Dry and warm."
 
 #. Key:	Ash_Recipe_Leather_Feet.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Leather_Feet.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -10698,7 +10698,7 @@ msgstr "Linen Shirt (Masterwork)"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Linen_Feet.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_Linen_Feet.Desc"
 msgid "Einfache Schuhe aus Leinen und Leder."
-msgstr "Einfache Schuhe aus Leinen und Leder."
+msgstr "Simple shoes of linen and leather."
 
 #. Key:	Ash_Recipe_Linen_Feet.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Linen_Feet.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -11020,7 +11020,7 @@ msgstr "Steel Shovel (Masterwork)"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelSword.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_SteelSword.Desc"
 msgid "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh."
-msgstr "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh."
+msgstr "A forged steel blade with a leather grip. Sharp, balanced and tough."
 
 #. Key:	Ash_Recipe_SteelSword.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelSword.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -11076,7 +11076,7 @@ msgstr "Waterskin"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_WoodSword.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_WoodSword.Desc"
 msgid "Übungsschwert aus Hartholz. Schlägt stumpf, aber besser als die bloße Faust."
-msgstr "Übungsschwert aus Hartholz. Schlägt stumpf, aber besser als die bloße Faust."
+msgstr "A hardwood practice sword. Strikes blunt, but better than a bare fist."
 
 #. Key:	Ash_Recipe_WoodSword.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_WoodSword.Name_5_632E02094B28A246B04C2CA5B804E37C
@@ -16480,42 +16480,42 @@ msgstr "Thatch Half Stair Railing Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Ash_Prim_ThatchClump1.Description_30_95D6CFBE48E8219F079748A74ED04478
 msgctxt "AshItems,Building_Ash_Prim_ThatchClump1.Desc"
 msgid "Stroh-Strohbüschel 1"
-msgstr "Thatch Thatch Clump 1"
+msgstr "Thatch Clump 1"
 
 #. Key:	Building_Ash_Prim_ThatchClump1.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Ash_Prim_ThatchClump1.Name_48_0C2E1CB24B48846B5E49308F12848518
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Ash_Prim_ThatchClump1.Name_48_0C2E1CB24B48846B5E49308F12848518
 msgctxt "AshItems,Building_Ash_Prim_ThatchClump1.Name"
 msgid "Stroh-Strohbüschel 1"
-msgstr "Thatch Thatch Clump 1"
+msgstr "Thatch Clump 1"
 
 #. Key:	Building_Ash_Prim_ThatchClump2.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Ash_Prim_ThatchClump2.Description_30_95D6CFBE48E8219F079748A74ED04478
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Ash_Prim_ThatchClump2.Description_30_95D6CFBE48E8219F079748A74ED04478
 msgctxt "AshItems,Building_Ash_Prim_ThatchClump2.Desc"
 msgid "Stroh-Strohbüschel 2"
-msgstr "Thatch Thatch Clump 2"
+msgstr "Thatch Clump 2"
 
 #. Key:	Building_Ash_Prim_ThatchClump2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Ash_Prim_ThatchClump2.Name_48_0C2E1CB24B48846B5E49308F12848518
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Ash_Prim_ThatchClump2.Name_48_0C2E1CB24B48846B5E49308F12848518
 msgctxt "AshItems,Building_Ash_Prim_ThatchClump2.Name"
 msgid "Stroh-Strohbüschel 2"
-msgstr "Thatch Thatch Clump 2"
+msgstr "Thatch Clump 2"
 
 #. Key:	Building_Ash_Prim_ThatchClump3.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Ash_Prim_ThatchClump3.Description_30_95D6CFBE48E8219F079748A74ED04478
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Ash_Prim_ThatchClump3.Description_30_95D6CFBE48E8219F079748A74ED04478
 msgctxt "AshItems,Building_Ash_Prim_ThatchClump3.Desc"
 msgid "Stroh-Strohbüschel 3"
-msgstr "Thatch Thatch Clump 3"
+msgstr "Thatch Clump 3"
 
 #. Key:	Building_Ash_Prim_ThatchClump3.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Ash_Prim_ThatchClump3.Name_48_0C2E1CB24B48846B5E49308F12848518
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Ash_Prim_ThatchClump3.Name_48_0C2E1CB24B48846B5E49308F12848518
 msgctxt "AshItems,Building_Ash_Prim_ThatchClump3.Name"
 msgid "Stroh-Strohbüschel 3"
-msgstr "Thatch Thatch Clump 3"
+msgstr "Thatch Clump 3"
 
 #. Key:	Building_Ash_Prim_TimberFrame.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Ash_Prim_TimberFrame.Description_30_95D6CFBE48E8219F079748A74ED04478
@@ -18517,7 +18517,7 @@ msgstr "Bellows"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Brace.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Brace.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_Brace.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Brace.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18531,7 +18531,7 @@ msgstr "Wooden Brace"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Brace2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Brace2.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_Brace2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Brace2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18545,7 +18545,7 @@ msgstr "Wooden Brace Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Ceiling.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Ceiling.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_Ceiling.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Ceiling.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18559,7 +18559,7 @@ msgstr "Wooden Ceiling"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Door.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Door.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_Door.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Door.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18573,7 +18573,7 @@ msgstr "Wooden Door"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_DoorArc.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_DoorArc.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_DoorArc.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_DoorArc.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18587,7 +18587,7 @@ msgstr "Wooden Arched Door"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_DoorFrame.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_DoorFrame.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_DoorFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_DoorFrame.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18601,7 +18601,7 @@ msgstr "Wooden Door Frame"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_DoorFrameArc.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_DoorFrameArc.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_DoorFrameArc.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_DoorFrameArc.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18615,7 +18615,7 @@ msgstr "Wooden Arched Door Frame"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Fence.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Fence.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_Fence.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Fence.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18643,7 +18643,7 @@ msgstr "Forge"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Foundation.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Foundation.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_Foundation.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Foundation.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18671,7 +18671,7 @@ msgstr "Grindstone"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Pillar.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Pillar.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_Pillar.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Pillar.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18685,7 +18685,7 @@ msgstr "Wooden Pillar"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Pillar2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Pillar2.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_Pillar2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Pillar2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18699,7 +18699,7 @@ msgstr "Wooden Pillar Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Border.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_Border.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_Border.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Border.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18713,7 +18713,7 @@ msgstr "Thatch Edge Trim"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Ceiling.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_Ceiling.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_Ceiling.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Ceiling.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18727,7 +18727,7 @@ msgstr "Thatch Ceiling"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Door.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_Door.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_Door.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Door.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18741,7 +18741,7 @@ msgstr "Thatch Door"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_DoorFrame.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_DoorFrame.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_DoorFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_DoorFrame.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18755,7 +18755,7 @@ msgstr "Thatch Door Frame"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Fence.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_Fence.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_Fence.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Fence.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18769,7 +18769,7 @@ msgstr "Thatch Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Fence2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_Fence2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_Fence2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Fence2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18783,7 +18783,7 @@ msgstr "Thatch Railing Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Foundation.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_Foundation.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_Foundation.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Foundation.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18797,7 +18797,7 @@ msgstr "Thatch Foundation"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Pillar.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_Pillar.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_Pillar.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Pillar.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18811,7 +18811,7 @@ msgstr "Thatch Pillar"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Pillar2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_Pillar2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_Pillar2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Pillar2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18825,7 +18825,7 @@ msgstr "Thatch Pillar Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Ramp.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_Ramp.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_Ramp.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Ramp.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18839,7 +18839,7 @@ msgstr "Thatch Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RampDouble.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RampDouble.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RampDouble.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RampDouble.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18853,7 +18853,7 @@ msgstr "Thatch Double Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RampHalf.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RampHalf.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RampHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RampHalf.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18867,7 +18867,7 @@ msgstr "Thatch Half Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Roof.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_Roof.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_Roof.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Roof.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18881,7 +18881,7 @@ msgstr "Thatch Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Roof2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_Roof2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_Roof2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Roof2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18895,7 +18895,7 @@ msgstr "Thatch Roof Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofCornerIn.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RoofCornerIn.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RoofCornerIn.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofCornerIn.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18909,7 +18909,7 @@ msgstr "Thatch Roof Corner Inner"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofCornerIn2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RoofCornerIn2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RoofCornerIn2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofCornerIn2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18923,7 +18923,7 @@ msgstr "Thatch Roof Corner Inner Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofCornerOut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RoofCornerOut.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RoofCornerOut.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofCornerOut.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18937,7 +18937,7 @@ msgstr "Thatch Roof Corner Outer"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofCornerOut2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RoofCornerOut2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RoofCornerOut2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofCornerOut2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18951,7 +18951,7 @@ msgstr "Thatch Roof Corner Outer Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofEnd_L.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RoofEnd_L.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RoofEnd_L.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofEnd_L.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18965,7 +18965,7 @@ msgstr "Thatch Roof End Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofEnd_L2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RoofEnd_L2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RoofEnd_L2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofEnd_L2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18979,7 +18979,7 @@ msgstr "Thatch Roof End Left Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofEnd_R.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RoofEnd_R.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RoofEnd_R.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofEnd_R.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -18993,7 +18993,7 @@ msgstr "Thatch Roof End Right"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofEnd_R2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RoofEnd_R2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RoofEnd_R2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofEnd_R2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19007,7 +19007,7 @@ msgstr "Thatch Roof End Right Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofOverhang.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RoofOverhang.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RoofOverhang.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofOverhang.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19021,7 +19021,7 @@ msgstr "Thatch Roof Overhang"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofOverhang2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RoofOverhang2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RoofOverhang2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofOverhang2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19035,7 +19035,7 @@ msgstr "Thatch Roof Overhang Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofTriangle.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RoofTriangle.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RoofTriangle.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofTriangle.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19049,7 +19049,7 @@ msgstr "Thatch Triangle Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofTriangle2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RoofTriangle2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RoofTriangle2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofTriangle2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19063,7 +19063,7 @@ msgstr "Thatch Triangle Roof Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofTriangleInv.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RoofTriangleInv.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RoofTriangleInv.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofTriangleInv.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19077,7 +19077,7 @@ msgstr "Thatch Inverted Triangle Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofTriangleInv2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_RoofTriangleInv2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_RoofTriangleInv2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_RoofTriangleInv2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19091,7 +19091,7 @@ msgstr "Thatch Inverted Triangle Roof Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Stairs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_Stairs.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_Stairs.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Stairs.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19105,7 +19105,7 @@ msgstr "Thatch Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_StairsDouble.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_StairsDouble.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_StairsDouble.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_StairsDouble.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19119,7 +19119,7 @@ msgstr "Thatch Double Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_StairsHalf.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_StairsHalf.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_StairsHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_StairsHalf.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19133,7 +19133,7 @@ msgstr "Thatch Half Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_StairsRailing.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_StairsRailing.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_StairsRailing.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_StairsRailing.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19147,7 +19147,7 @@ msgstr "Thatch Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_StairsRailingDouble.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_StairsRailingDouble.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_StairsRailingDouble.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_StairsRailingDouble.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19161,7 +19161,7 @@ msgstr "Thatch Double Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_StairsRailingDouble2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_StairsRailingDouble2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_StairsRailingDouble2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_StairsRailingDouble2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19175,7 +19175,7 @@ msgstr "Thatch Double Stair Railing Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_StairsRailingHalf.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_StairsRailingHalf.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_StairsRailingHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_StairsRailingHalf.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19189,7 +19189,7 @@ msgstr "Thatch Half Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_StairsRailingHalf2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_StairsRailingHalf2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_StairsRailingHalf2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_StairsRailingHalf2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19203,49 +19203,49 @@ msgstr "Thatch Half Stair Railing Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_ThatchClump1.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_ThatchClump1.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_ThatchClump1.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_ThatchClump1.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_ThatchClump1.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Build_Prim_ThatchClump1.Name"
 msgid "Stroh-Strohbüschel 1"
-msgstr "Thatch Thatch Clump 1"
+msgstr "Thatch Clump 1"
 
 #. Key:	Ash_Build_Prim_ThatchClump2.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_ThatchClump2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_ThatchClump2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_ThatchClump2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_ThatchClump2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_ThatchClump2.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_ThatchClump2.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Build_Prim_ThatchClump2.Name"
 msgid "Stroh-Strohbüschel 2"
-msgstr "Thatch Thatch Clump 2"
+msgstr "Thatch Clump 2"
 
 #. Key:	Ash_Build_Prim_ThatchClump3.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_ThatchClump3.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_ThatchClump3.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_ThatchClump3.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_ThatchClump3.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_ThatchClump3.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_ThatchClump3.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Build_Prim_ThatchClump3.Name"
 msgid "Stroh-Strohbüschel 3"
-msgstr "Thatch Thatch Clump 3"
+msgstr "Thatch Clump 3"
 
 #. Key:	Ash_Build_Prim_TimberFrame.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_TimberFrame.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_TimberFrame.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_TimberFrame.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_TimberFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_TimberFrame.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19259,7 +19259,7 @@ msgstr "Thatch Timber Frame"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_TriangleCeiling.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_TriangleCeiling.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_TriangleCeiling.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_TriangleCeiling.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19273,7 +19273,7 @@ msgstr "Thatch Triangle Ceiling"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_TriangleFoundation.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_TriangleFoundation.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_TriangleFoundation.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_TriangleFoundation.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19287,7 +19287,7 @@ msgstr "Thatch Triangle Foundation"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_TriangleWall_Left.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_TriangleWall_Left.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_TriangleWall_Left.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_TriangleWall_Left.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19301,7 +19301,7 @@ msgstr "Thatch Sloped Wall Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_TriangleWall_Right.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_TriangleWall_Right.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_TriangleWall_Right.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_TriangleWall_Right.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19315,7 +19315,7 @@ msgstr "Thatch Sloped Wall Right"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Wall.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_Wall.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_Wall.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Wall.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19329,7 +19329,7 @@ msgstr "Thatch Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Wall2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_Wall2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_Wall2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Wall2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19343,7 +19343,7 @@ msgstr "Thatch Wall Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Window.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_Window.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_Window.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_Window.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19357,7 +19357,7 @@ msgstr "Thatch Window"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_WindowFrame.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_WindowFrame.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_WindowFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_WindowFrame.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19371,7 +19371,7 @@ msgstr "Thatch Window Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_WindowFrame2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Prim_WindowFrame2.Desc"
 msgid "Einfaches Bauteil aus Ästen, Seil und Stroh."
-msgstr "Einfaches Bauteil aus Ästen, Seil und Stroh."
+msgstr "A simple building part of branches, rope and straw."
 
 #. Key:	Ash_Build_Prim_WindowFrame2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Prim_WindowFrame2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19399,7 +19399,7 @@ msgstr "Quench Trough"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Ramp.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Ramp.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_Ramp.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Ramp.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19413,7 +19413,7 @@ msgstr "Wooden Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RampDouble.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_RampDouble.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_RampDouble.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RampDouble.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19427,7 +19427,7 @@ msgstr "Wooden Double Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RampHalf.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_RampHalf.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_RampHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RampHalf.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19441,7 +19441,7 @@ msgstr "Wooden Half Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Roof.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Roof.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_Roof.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Roof.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19455,7 +19455,7 @@ msgstr "Wooden Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofCornerIn.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_RoofCornerIn.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_RoofCornerIn.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofCornerIn.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19469,7 +19469,7 @@ msgstr "Wooden Roof Corner Inner"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofCornerOut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_RoofCornerOut.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_RoofCornerOut.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofCornerOut.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19483,7 +19483,7 @@ msgstr "Wooden Roof Corner Outer"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofEnd_L.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_RoofEnd_L.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_RoofEnd_L.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofEnd_L.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19497,7 +19497,7 @@ msgstr "Wooden Roof End Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofEnd_L2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_RoofEnd_L2.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_RoofEnd_L2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofEnd_L2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19511,7 +19511,7 @@ msgstr "Wooden Roof End Left Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofEnd_R.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_RoofEnd_R.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_RoofEnd_R.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofEnd_R.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19525,7 +19525,7 @@ msgstr "Wooden Roof End Right"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofEnd_R2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_RoofEnd_R2.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_RoofEnd_R2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofEnd_R2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19539,7 +19539,7 @@ msgstr "Wooden Roof End Right Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofOverhang.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_RoofOverhang.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_RoofOverhang.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofOverhang.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19553,7 +19553,7 @@ msgstr "Wooden Roof Overhang"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofTriangle.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_RoofTriangle.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_RoofTriangle.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofTriangle.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19567,7 +19567,7 @@ msgstr "Wooden Triangle Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofTriangleInv.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_RoofTriangleInv.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_RoofTriangleInv.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_RoofTriangleInv.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19595,7 +19595,7 @@ msgstr "Gable Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stairs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stairs.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_Stairs.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stairs.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19609,7 +19609,7 @@ msgstr "Wooden Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_StairsDouble.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_StairsDouble.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_StairsDouble.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_StairsDouble.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19623,7 +19623,7 @@ msgstr "Wooden Double Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_StairsHalf.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_StairsHalf.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_StairsHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_StairsHalf.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19637,7 +19637,7 @@ msgstr "Wooden Half Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_StairsRailing.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_StairsRailing.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_StairsRailing.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_StairsRailing.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19651,7 +19651,7 @@ msgstr "Wooden Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_StairsRailingDouble.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_StairsRailingDouble.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_StairsRailingDouble.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_StairsRailingDouble.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19665,7 +19665,7 @@ msgstr "Wooden Double Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_StairsRailingHalf.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_StairsRailingHalf.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_StairsRailingHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_StairsRailingHalf.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19679,7 +19679,7 @@ msgstr "Wooden Half Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Border1.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_Border1.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_Border1.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Border1.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19693,7 +19693,7 @@ msgstr "Stone Edge Trim 1"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Border2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_Border2.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_Border2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Border2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19707,7 +19707,7 @@ msgstr "Stone Edge Trim 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Ceiling.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_Ceiling.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_Ceiling.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Ceiling.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19721,7 +19721,7 @@ msgstr "Stone Ceiling"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Door.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_Door.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_Door.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Door.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19735,7 +19735,7 @@ msgstr "Stone Door"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_DoorArc.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_DoorArc.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_DoorArc.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_DoorArc.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19749,7 +19749,7 @@ msgstr "Stone Arched Door"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_DoorFrame.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_DoorFrame.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_DoorFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_DoorFrame.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19763,7 +19763,7 @@ msgstr "Stone Door Frame"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_DoorFrameArc.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_DoorFrameArc.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_DoorFrameArc.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_DoorFrameArc.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19777,7 +19777,7 @@ msgstr "Stone Arched Door Frame"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Fence.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_Fence.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_Fence.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Fence.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19791,7 +19791,7 @@ msgstr "Stone Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Foundation.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_Foundation.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_Foundation.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Foundation.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19805,7 +19805,7 @@ msgstr "Stone Foundation"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Pillar.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_Pillar.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_Pillar.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Pillar.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19819,7 +19819,7 @@ msgstr "Stone Pillar"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Pillar2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_Pillar2.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_Pillar2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Pillar2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19833,7 +19833,7 @@ msgstr "Stone Pillar Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Ramp.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_Ramp.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_Ramp.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Ramp.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19847,7 +19847,7 @@ msgstr "Stone Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RampDouble.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_RampDouble.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_RampDouble.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RampDouble.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19861,7 +19861,7 @@ msgstr "Stone Double Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RampHalf.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_RampHalf.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_RampHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RampHalf.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19875,7 +19875,7 @@ msgstr "Stone Half Ramp"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Roof.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_Roof.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_Roof.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Roof.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19889,7 +19889,7 @@ msgstr "Stone Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofCornerIn.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_RoofCornerIn.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_RoofCornerIn.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofCornerIn.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19903,7 +19903,7 @@ msgstr "Stone Roof Corner Inner"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofCornerOut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_RoofCornerOut.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_RoofCornerOut.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofCornerOut.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19917,7 +19917,7 @@ msgstr "Stone Roof Corner Outer"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofEnd_L.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_RoofEnd_L.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_RoofEnd_L.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofEnd_L.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19931,7 +19931,7 @@ msgstr "Stone Roof End Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofEnd_L2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_RoofEnd_L2.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_RoofEnd_L2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofEnd_L2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19945,7 +19945,7 @@ msgstr "Stone Roof End Left Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofEnd_R.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_RoofEnd_R.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_RoofEnd_R.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofEnd_R.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19959,7 +19959,7 @@ msgstr "Stone Roof End Right"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofEnd_R2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_RoofEnd_R2.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_RoofEnd_R2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofEnd_R2.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19973,7 +19973,7 @@ msgstr "Stone Roof End Right Variant 2"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofOverhang.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_RoofOverhang.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_RoofOverhang.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofOverhang.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -19987,7 +19987,7 @@ msgstr "Stone Roof Overhang"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofTriangle.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_RoofTriangle.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_RoofTriangle.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofTriangle.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20001,7 +20001,7 @@ msgstr "Stone Triangle Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofTriangleInv.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_RoofTriangleInv.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_RoofTriangleInv.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_RoofTriangleInv.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20029,7 +20029,7 @@ msgstr "Stone Gable Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Stairs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_Stairs.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_Stairs.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Stairs.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20043,7 +20043,7 @@ msgstr "Stone Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_StairsHalf.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_StairsHalf.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_StairsHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_StairsHalf.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20057,7 +20057,7 @@ msgstr "Stone Half Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_StairsLong.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_StairsLong.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_StairsLong.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_StairsLong.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20071,7 +20071,7 @@ msgstr "Stone Long Stairs"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_StairsRailing.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_StairsRailing.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_StairsRailing.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_StairsRailing.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20085,7 +20085,7 @@ msgstr "Stone Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_StairsRailingHalf.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_StairsRailingHalf.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_StairsRailingHalf.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_StairsRailingHalf.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20099,7 +20099,7 @@ msgstr "Stone Half Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_StairsRailingLong.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_StairsRailingLong.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_StairsRailingLong.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_StairsRailingLong.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20113,7 +20113,7 @@ msgstr "Stone Long Stair Railing"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_TimberFrame.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_TimberFrame.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_TimberFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_TimberFrame.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20141,7 +20141,7 @@ msgstr "Half Shingle Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_TriangleCeiling.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_TriangleCeiling.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_TriangleCeiling.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_TriangleCeiling.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20155,7 +20155,7 @@ msgstr "Stone Triangle Ceiling"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_TriangleFoundation.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_TriangleFoundation.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_TriangleFoundation.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_TriangleFoundation.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20169,7 +20169,7 @@ msgstr "Stone Triangle Foundation"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_TriangleWall_Left.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_TriangleWall_Left.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_TriangleWall_Left.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_TriangleWall_Left.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20183,7 +20183,7 @@ msgstr "Stone Sloped Wall Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_TriangleWall_Right.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_TriangleWall_Right.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_TriangleWall_Right.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_TriangleWall_Right.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20197,7 +20197,7 @@ msgstr "Stone Sloped Wall Right"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Wall.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_Wall.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_Wall.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Wall.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20211,7 +20211,7 @@ msgstr "Stone Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Window.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_Window.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_Window.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_Window.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20225,7 +20225,7 @@ msgstr "Stone Window"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_WindowFrame.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_WindowFrame.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_WindowFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_WindowFrame.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20239,7 +20239,7 @@ msgstr "Stone Window Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_WindowFrameArc.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_WindowFrameArc.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_WindowFrameArc.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_WindowFrameArc.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20253,7 +20253,7 @@ msgstr "Stone Arched Window Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_WindowShutterArc_L.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_WindowShutterArc_L.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_WindowShutterArc_L.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_WindowShutterArc_L.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20267,7 +20267,7 @@ msgstr "Stone Arched Window Shutter Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_WindowShutterArc_R.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Stone_WindowShutterArc_R.Desc"
 msgid "Gemauertes Bauteil mit Holzbalken."
-msgstr "Gemauertes Bauteil mit Holzbalken."
+msgstr "A masonry building part with timber beams."
 
 #. Key:	Ash_Build_Stone_WindowShutterArc_R.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Stone_WindowShutterArc_R.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20281,7 +20281,7 @@ msgstr "Stone Arched Window Shutter Right"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_TimberFrame.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_TimberFrame.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_TimberFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_TimberFrame.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20309,7 +20309,7 @@ msgstr "Half Thatched Roof"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_TriangleCeiling.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_TriangleCeiling.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_TriangleCeiling.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_TriangleCeiling.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20323,7 +20323,7 @@ msgstr "Wooden Triangle Ceiling"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_TriangleFoundation.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_TriangleFoundation.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_TriangleFoundation.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_TriangleFoundation.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20337,7 +20337,7 @@ msgstr "Wooden Triangle Foundation"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_TriangleWall_Left.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_TriangleWall_Left.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_TriangleWall_Left.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_TriangleWall_Left.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20351,7 +20351,7 @@ msgstr "Wooden Sloped Wall Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_TriangleWall_Right.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_TriangleWall_Right.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_TriangleWall_Right.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_TriangleWall_Right.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20365,7 +20365,7 @@ msgstr "Wooden Sloped Wall Right"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Wall.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_Wall.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_Wall.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Wall.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20379,7 +20379,7 @@ msgstr "Wooden Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_WindowFrame.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_WindowFrame.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_WindowFrame.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_WindowFrame.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20393,7 +20393,7 @@ msgstr "Wooden Window Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_WindowFrameArc.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_WindowFrameArc.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_WindowFrameArc.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_WindowFrameArc.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20407,7 +20407,7 @@ msgstr "Wooden Arched Window Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_WindowFrameLarge.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_WindowFrameLarge.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_WindowFrameLarge.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_WindowFrameLarge.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20421,7 +20421,7 @@ msgstr "Wooden Large Window Wall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_WindowShutter_L.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_WindowShutter_L.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_WindowShutter_L.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_WindowShutter_L.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20435,7 +20435,7 @@ msgstr "Wooden Window Shutter Left"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_WindowShutter_R.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Build_WindowShutter_R.Desc"
 msgid "Bauteil aus Balken und Brettern."
-msgstr "Bauteil aus Balken und Brettern."
+msgstr "A building part of beams and planks."
 
 #. Key:	Ash_Build_WindowShutter_R.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_WindowShutter_R.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20491,7 +20491,7 @@ msgstr "Leather Doublet"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Feet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Leather_Feet.Desc"
 msgid "Feste Stiefel aus gegerbtem Leder. Trocken und warm."
-msgstr "Feste Stiefel aus gegerbtem Leder. Trocken und warm."
+msgstr "Sturdy boots of tanned leather. Dry and warm."
 
 #. Key:	Ash_Cloth_Leather_Feet.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Feet.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20561,7 +20561,7 @@ msgstr "Linen Shirt (Masterwork)"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Feet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Linen_Feet.Desc"
 msgid "Einfache Schuhe aus Leinen und Leder."
-msgstr "Einfache Schuhe aus Leinen und Leder."
+msgstr "Simple shoes of linen and leather."
 
 #. Key:	Ash_Cloth_Linen_Feet.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Feet.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20575,7 +20575,7 @@ msgstr "Schuhe"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Head.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Linen_Head.Desc"
 msgid "Haube aus grobem Leinen. Hält Kopf und Ohren warm."
-msgstr "Haube aus grobem Leinen. Hält Kopf und Ohren warm."
+msgstr "A hood of coarse linen. Keeps head and ears warm."
 
 #. Key:	Ash_Cloth_Linen_Head.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Head.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -20687,7 +20687,7 @@ msgstr "Copper Lump"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Egg_Cooked.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Egg_Cooked.Desc"
 msgid "Am Feuer gegartes Ei. Stillt den Hunger und gibt beim Verdauen etwas Leben zurück."
-msgstr "Am Feuer gegartes Ei. Stillt den Hunger und gibt beim Verdauen etwas Leben zurück."
+msgstr "An egg cooked over the fire. Eases hunger and restores a little health while digesting."
 
 #. Key:	Ash_Egg_Cooked.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Egg_Cooked.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21534,7 +21534,7 @@ msgstr "Read once, craft forever. Use it to learn the recipe."
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_001.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Plan_Building_Decoration_Picture_001.Name"
 msgid "Bauplan: "
-msgstr "Bauplan: "
+msgstr "Blueprint: Picture"
 
 #. Key:	Ash_Plan_Building_Decoration_Picture_002.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_002.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21548,7 +21548,7 @@ msgstr "Read once, craft forever. Use it to learn the recipe."
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_002.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Plan_Building_Decoration_Picture_002.Name"
 msgid "Bauplan: "
-msgstr "Bauplan: "
+msgstr "Blueprint: Picture"
 
 #. Key:	Ash_Plan_Building_Decoration_Picture_003.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_003.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21562,7 +21562,7 @@ msgstr "Read once, craft forever. Use it to learn the recipe."
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_003.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Plan_Building_Decoration_Picture_003.Name"
 msgid "Bauplan: "
-msgstr "Bauplan: "
+msgstr "Blueprint: Picture"
 
 #. Key:	Ash_Plan_Building_Decoration_Picture_004.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_004.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21576,7 +21576,7 @@ msgstr "Read once, craft forever. Use it to learn the recipe."
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_004.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Plan_Building_Decoration_Picture_004.Name"
 msgid "Bauplan: "
-msgstr "Bauplan: "
+msgstr "Blueprint: Picture"
 
 #. Key:	Ash_Plan_Building_Decoration_Picture_005.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_005.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21590,7 +21590,7 @@ msgstr "Read once, craft forever. Use it to learn the recipe."
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_005.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Plan_Building_Decoration_Picture_005.Name"
 msgid "Bauplan: "
-msgstr "Bauplan: "
+msgstr "Blueprint: Picture"
 
 #. Key:	Ash_Plan_Building_Decoration_Picture_006.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_006.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21604,7 +21604,7 @@ msgstr "Read once, craft forever. Use it to learn the recipe."
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_006.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Plan_Building_Decoration_Picture_006.Name"
 msgid "Bauplan: "
-msgstr "Bauplan: "
+msgstr "Blueprint: Picture"
 
 #. Key:	Ash_Plan_Building_Decoration_Picture_007.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_007.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21618,7 +21618,7 @@ msgstr "Read once, craft forever. Use it to learn the recipe."
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_007.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Plan_Building_Decoration_Picture_007.Name"
 msgid "Bauplan: "
-msgstr "Bauplan: "
+msgstr "Blueprint: Picture"
 
 #. Key:	Ash_Plan_Building_Decoration_Picture_008.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_008.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21632,7 +21632,7 @@ msgstr "Read once, craft forever. Use it to learn the recipe."
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_008.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Plan_Building_Decoration_Picture_008.Name"
 msgid "Bauplan: "
-msgstr "Bauplan: "
+msgstr "Blueprint: Picture"
 
 #. Key:	Ash_Plan_Building_Decoration_Picture_009.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_009.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21646,7 +21646,7 @@ msgstr "Read once, craft forever. Use it to learn the recipe."
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_009.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Plan_Building_Decoration_Picture_009.Name"
 msgid "Bauplan: "
-msgstr "Bauplan: "
+msgstr "Blueprint: Picture"
 
 #. Key:	Ash_Plan_Building_Decoration_Picture_010.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_010.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21660,7 +21660,7 @@ msgstr "Read once, craft forever. Use it to learn the recipe."
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_010.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Plan_Building_Decoration_Picture_010.Name"
 msgid "Bauplan: "
-msgstr "Bauplan: "
+msgstr "Blueprint: Picture"
 
 #. Key:	Ash_Plan_Building_Decoration_Picture_011.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_011.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21674,7 +21674,7 @@ msgstr "Read once, craft forever. Use it to learn the recipe."
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_011.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Plan_Building_Decoration_Picture_011.Name"
 msgid "Bauplan: "
-msgstr "Bauplan: "
+msgstr "Blueprint: Picture"
 
 #. Key:	Ash_Plan_Building_Decoration_Picture_012.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_012.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21688,7 +21688,7 @@ msgstr "Read once, craft forever. Use it to learn the recipe."
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Building_Decoration_Picture_012.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Plan_Building_Decoration_Picture_012.Name"
 msgid "Bauplan: "
-msgstr "Bauplan: "
+msgstr "Blueprint: Picture"
 
 #. Key:	Ash_Plan_Character_Mallet_Meister.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Plan_Character_Mallet_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -26637,7 +26637,7 @@ msgstr "Curved Sword (Fine)"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Legend.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Weapon_Sword_Legend.Desc"
 msgid "Uralte Klinge mit Bronzegriff und dunkelrotem Stein. Wer sie führt, schlägt mit dem Gewicht vieler Hände."
-msgstr "Uralte Klinge mit Bronzegriff und dunkelrotem Stein. Wer sie führt, schlägt mit dem Gewicht vieler Hände."
+msgstr "An ancient blade with a bronze hilt and a dark red stone. Whoever wields it strikes with the weight of many hands."
 
 #. Key:	Weapon_Sword_Legend.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Legend.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -26665,7 +26665,7 @@ msgstr "Curved Sword (Masterwork)"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Weapon_Sword_Steel.Desc"
 msgid "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh."
-msgstr "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh."
+msgstr "A forged steel blade with a leather grip. Sharp, balanced and tough."
 
 #. Key:	Weapon_Sword_Steel.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -26679,7 +26679,7 @@ msgstr "Stahlschwert"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Weapon_Sword_Steel_Gut.Desc"
 msgid "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh. Qualität: gut."
-msgstr "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh. Qualität: gut."
+msgstr "A forged steel blade with a leather grip. Sharp, balanced and tough. Quality: fine."
 
 #. Key:	Weapon_Sword_Steel_Gut.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel_Gut.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -26693,7 +26693,7 @@ msgstr "Stahlschwert (gut)"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Weapon_Sword_Steel_Meister.Desc"
 msgid "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh. Qualität: meisterhaft."
-msgstr "Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh. Qualität: meisterhaft."
+msgstr "A forged steel blade with a leather grip. Sharp, balanced and tough. Quality: masterwork."
 
 #. Key:	Weapon_Sword_Steel_Meister.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Steel_Meister.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -26707,7 +26707,7 @@ msgstr "Stahlschwert (meisterhaft)"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Wood.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Weapon_Sword_Wood.Desc"
 msgid "Übungsschwert aus Hartholz. Schlägt stumpf, aber besser als die bloße Faust."
-msgstr "Übungsschwert aus Hartholz. Schlägt stumpf, aber besser als die bloße Faust."
+msgstr "A hardwood practice sword. Strikes blunt, but better than a bare fist."
 
 #. Key:	Weapon_Sword_Wood.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword_Wood.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -33924,7 +33924,7 @@ msgstr "Settings"
 #: /Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_ChatMessage.UI_ChatMessage_C:WidgetTree.MessageTextLabel.Text
 msgctxt ",7C98CBB641641BE56E6C58ACA60D1E78"
 msgid "Player long text message for testing auto wrap mode."
-msgstr "Player long text message for testing auto wrap mode."
+msgstr ""
 
 #. Key:	78ED02F34BBB232ACE68ACAAE93A3BEA
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_ChatMessage.UI_ChatMessage_C:WidgetTree.MessageTitleLabel.Text
@@ -34778,7 +34778,7 @@ msgstr "10 sec"
 #: /Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_StatusEffectToolTip.UI_StatusEffectToolTip_C:WidgetTree.EffectDescriptionText.Text
 msgctxt ",894F4EF94AEE92098586FCA8DAD5B1AF"
 msgid "Long text description of effect"
-msgstr "Long text description of effect"
+msgstr ""
 
 #. Key:	99085255454774717F05CAA15FE01B1B
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_StatusEffectToolTip.UI_StatusEffectToolTip_C:WidgetTree.EffectNameText.Text
@@ -34792,7 +34792,7 @@ msgstr "Name"
 #: /Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_ToolTip.UI_ToolTip_C:WidgetTree.DescriptionLabel.Text
 msgctxt ",B053AFFB4C82B69B504D4EA1123648E2"
 msgid "The long text of tip description."
-msgstr "The long text of tip description."
+msgstr ""
 
 #. Key:	EF5775D9451A2AB943A4C8B1D6B93BC5
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_ToolTip.UI_ToolTip_C:WidgetTree.TitleLabel.Text
@@ -35709,7 +35709,7 @@ msgstr "Hello stranger, do you need something for the rest?\r\n"
 #: /Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_Dialogue.UI_Dialogue_C:WidgetTree.TextBlock_320.Text
 msgctxt ",36BBF53C48164C64F23435B5D2FDA1D8"
 msgid "1. I need your clothes"
-msgstr "1. I need your clothes"
+msgstr ""
 
 #. Key:	628A06B745DEE9EB649E29812B0DA463
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_Dialogue.UI_Dialogue_C:WidgetTree.TextBlock_425.Text
@@ -35800,7 +35800,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_EmoteMenu.UI_EmoteMenu_C:WidgetTree.SelectedDescriptionText.Text
 msgctxt ",A8A5AE104BE819C9FC688B80C50331A7"
 msgid "Selected description with long text for testing"
-msgstr "Selected description with long text for testing"
+msgstr ""
 
 #. Key:	0E7FC9254DC7B138BA890F9466DF39F4
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_EmoteMenu.UI_EmoteMenu_C:WidgetTree.SelectedTitleText.Text
@@ -36080,7 +36080,7 @@ msgstr "Active Quests"
 #: /Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_Journal.UI_Journal_C:WidgetTree.NoteText.Text
 msgctxt ",CBDE2B6B45192D8816E73B8212FD789F"
 msgid "Note text. Very long text blah blah blah for wrap testing. Attention and warning."
-msgstr "Note text. Very long text blah blah blah for wrap testing. Attention and warning."
+msgstr ""
 
 #. Key:	60D1C30741C9083EE51936B9AC4C5285
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_Journal.UI_Journal_C:WidgetTree.QuestProgressText.Text
@@ -36262,7 +36262,7 @@ msgstr "Rotate"
 #: /Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_MalletMenu.UI_MalletMenu_C:WidgetTree.SelectedDescriptionText.Text
 msgctxt ",E7835EAE440EA399F5AA638FA8F06696"
 msgid "Selected description with long text for testing"
-msgstr "Selected description with long text for testing"
+msgstr ""
 
 #. Key:	03455634475DB1D040C34EB4A0BAA449
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_MalletMenu.UI_MalletMenu_C:WidgetTree.SelectedTitleText.Text

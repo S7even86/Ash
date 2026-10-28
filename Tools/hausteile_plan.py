@@ -368,7 +368,10 @@ def haltbarkeit(form, stufe):
 
 
 def name(form, stufe, sprache="de"):
-    return f"{PREFIX[sprache][stufe]}-{FORMEN[form][sprache]}" if sprache == "de" else f"{PREFIX[sprache][stufe]} {FORMEN[form][sprache]}"
+    n, p = FORMEN[form][sprache], PREFIX[sprache][stufe]
+    if n.startswith(p):   # „Strohbüschel“ trägt die Stufe schon (vorher „Stroh-Strohbüschel“, Prüfung Texte 28.10.)
+        return n
+    return f"{p}-{n}" if sprache == "de" else f"{p} {n}"
 
 
 def liste(stufe):
@@ -548,6 +551,7 @@ def _pruefen():
     assert kosten("pillar01", "Stein") == {"Component_Stone": 1, "Component_Wood": 1, "Ash_Straw": 1}
     assert haltbarkeit("pillar01", "Holz") == 1200 and haltbarkeit("roofcornerin", "Holz") == 1000
     assert name("wallv2", "Prim") == "Stroh-Wand Variante 2" and name("wall", "Holz", "en") == "Wooden Wall"
+    assert name("thatchclump01", "Prim") == "Strohbüschel 1" and name("thatchclump01", "Prim", "en") == "Thatch Clump 1"
     # V2 -> Grundform: ESRPG tauscht die Klasse nicht, also müssen Andockpunkte/Kollision/Stützen gleich sein (Gegenlese 28.10.)
     for f, s in paare:
         z = naechste(f, s)

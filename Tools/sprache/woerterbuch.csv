@@ -1293,9 +1293,9 @@ Holz-Kopfband Variante 2,Wooden Brace Variant 2,Holz-Kopfband Variante 2
 Stroh-Randleiste,Thatch Edge Trim,Stroh-Randleiste
 Stein-Randleiste 1,Stone Edge Trim 1,Stein-Randleiste 1
 Stein-Randleiste 2,Stone Edge Trim 2,Stein-Randleiste 2
-Stroh-Strohbüschel 1,Thatch Thatch Clump 1,Stroh-Strohbüschel 1
-Stroh-Strohbüschel 2,Thatch Thatch Clump 2,Stroh-Strohbüschel 2
-Stroh-Strohbüschel 3,Thatch Thatch Clump 3,Stroh-Strohbüschel 3
+Stroh-Strohbüschel 1,Thatch Clump 1,Strohbüschel 1
+Stroh-Strohbüschel 2,Thatch Clump 2,Strohbüschel 2
+Stroh-Strohbüschel 3,Thatch Clump 3,Strohbüschel 3
 Stroh-Tür,Thatch Door,Stroh-Tür
 Holz-Tür,Wooden Door,Holz-Tür
 Stein-Tür,Stone Door,Stein-Tür
@@ -1383,3 +1383,35 @@ Instantly: +35% EPs | Over time (10 sec): +5% HPs; +5% Hunger; -25% Thirst,Insta
 Over time (5 sec): +5% HPs; +5% EPs; +10% Hunger; +5% Thirst,Over time (5 sec): +5% HPs; +5% EPs; +10% Hunger; +5% Thirst,Über Zeit (5 s): +5 % Leben; +5 % Ausdauer; +10 % Hunger; +5 % Durst
 Instantly: -10 HPs; -15% Hunger; -15% Thirst,Instantly: -10 HPs; -15% Hunger; -15% Thirst,Sofort: -10 Leben; -15 % Hunger; -15 % Durst
 Instantly: +5% HPs; +5% EPs | Over time (10 sec): +15% Thirst,Instantly: +5% HPs; +5% EPs | Over time (10 sec): +15% Thirst,Sofort: +5 % Leben; +5 % Ausdauer | Über Zeit (10 s): +15 % Durst
+Am Feuer gegartes Ei. Stillt den Hunger und gibt beim Verdauen etwas Leben zurück.,An egg cooked over the fire. Eases hunger and restores a little health while digesting.,Am Feuer gegartes Ei. Stillt den Hunger und gibt beim Verdauen etwas Leben zurück.
+Bauteil aus Balken und Brettern.,A building part of beams and planks.,Bauteil aus Balken und Brettern.
+Einfache Schuhe aus Leinen und Leder.,Simple shoes of linen and leather.,Einfache Schuhe aus Leinen und Leder.
+"Einfaches Bauteil aus Ästen, Seil und Stroh.","A simple building part of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+Feste Stiefel aus gegerbtem Leder. Trocken und warm.,Sturdy boots of tanned leather. Dry and warm.,Feste Stiefel aus gegerbtem Leder. Trocken und warm.
+Gemauertes Bauteil mit Holzbalken.,A masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+"Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh.","A forged steel blade with a leather grip. Sharp, balanced and tough.","Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh."
+"Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh. Qualität: gut.","A forged steel blade with a leather grip. Sharp, balanced and tough. Quality: fine.","Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh. Qualität: gut."
+"Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh. Qualität: meisterhaft.","A forged steel blade with a leather grip. Sharp, balanced and tough. Quality: masterwork.","Geschmiedete Stahlklinge mit Lederwicklung. Scharf, ausgewogen und zäh. Qualität: meisterhaft."
+"Übungsschwert aus Hartholz. Schlägt stumpf, aber besser als die bloße Faust.","A hardwood practice sword. Strikes blunt, but better than a bare fist.","Übungsschwert aus Hartholz. Schlägt stumpf, aber besser als die bloße Faust."
+Haube aus grobem Leinen. Hält Kopf und Ohren warm.,A hood of coarse linen. Keeps head and ears warm.,Haube aus grobem Leinen. Hält Kopf und Ohren warm.
+"Uralte Klinge mit Bronzegriff und dunkelrotem Stein. Wer sie führt, schlägt mit dem Gewicht vieler Hände.",An ancient blade with a bronze hilt and a dark red stone. Whoever wields it strikes with the weight of many hands.,"Uralte Klinge mit Bronzegriff und dunkelrotem Stein. Wer sie führt, schlägt mit dem Gewicht vieler Hände."
++25 % Leben in 5 s,+25 % health over 5 s,+25 % Leben in 5 s
+Strohbüschel 1,Thatch Clump 1,Strohbüschel 1
+Strohbüschel 2,Thatch Clump 2,Strohbüschel 2
+Strohbüschel 3,Thatch Clump 3,Strohbüschel 3
+Ein Mitspieler kann dich aufhelfen (E halten),A companion can help you up (hold E),Ein Mitspieler kann dir aufhelfen (E halten)
+Ein Mitspieler kann dich aufhelfen (E halten) · Leertaste halten: aufgeben,A companion can help you up (hold E) · Hold Space: give up,Ein Mitspieler kann dir aufhelfen (E halten) · Leertaste halten: aufgeben
+Bauplan: ,Blueprint: Picture,Bauplan: Bild
+Add Bone Dust blueprint to mortar crafting list.,Adds the Bone Dust blueprint to the mortar recipes.,Fügt den Bauplan Knochenstaub zu den Mörser-Rezepten hinzu.
+Add Bone Mechanism blueprint to workbench crafting list.,Adds the Bone Mechanism blueprint to the workbench recipes.,Fügt den Bauplan Knochenmechanismus zu den Werkbank-Rezepten hinzu.
+Add Starfish Necklace blueprint to workbench crafting list.,Adds the Starfish Necklace blueprint to the workbench recipes.,Fügt den Bauplan Seestern-Kette zu den Werkbank-Rezepten hinzu.
+Player long text message for testing auto wrap mode.,Player long text message for testing auto wrap mode.,Lange Nachricht eines Spielers zum Testen des Zeilenumbruchs.
+1. I need your clothes,1. I need your clothes,1. Ich brauche deine Kleidung
+"Hello stranger, do you need something for the rest?
+","Hello stranger, do you need something for the rest?
+","Hallo Fremder, brauchst du etwas für die Rast?
+"
+Selected description with long text for testing,Selected description with long text for testing,Gewählte Beschreibung mit langem Testtext
+Note text. Very long text blah blah blah for wrap testing. Attention and warning.,Note text. Very long text blah blah blah for wrap testing. Attention and warning.,Notiztext. Sehr langer Text zum Testen des Zeilenumbruchs. Achtung und Warnung.
+Long text description of effect,Long text description of effect,Lange Beschreibung der Wirkung
+The long text of tip description.,The long text of tip description.,Langer Text der Tipp-Beschreibung.

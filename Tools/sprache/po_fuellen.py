@@ -1,6 +1,8 @@
 # Trägt die Übersetzungen in Ash/Content/Localization/Game/{en,de}/Game.po ein (nach „lokalisierung.sh sammeln“):
 #   Quellen: Tools/sprache/woerterbuch.csv (Tabellentexte: quelle, en, de) und Tools/ash_tables/ash_ui_strings.csv (Menüs: de, en).
-#   Zuordnung über den Ausgangstext (msgid). Nicht gefundene Texte, deren Ausgangssprache nicht zur Ziel-Sprache passt, landen in
+#   Zuordnung über den Ausgangstext: in en/Game.po ist das msgid; in de/Game.po steht als msgid die englische Fassung beim Sammeln,
+#   darum gilt dort der Ausgangstext aus en/Game.po mit gleichem msgctxt (Fix 28.10.: vorher blieben 340 Texte trotz Wörterbuch
+#   englisch, z. B. „Manacost: 15“). Nicht gefundene Texte, deren Ausgangssprache nicht zur Ziel-Sprache passt, landen in
 #   Tools/sprache/offen.csv (Arbeitsliste für die nächste Übersetzungsrunde); in der passenden Sprache bleibt msgstr leer (= Quelle).
 # Aufruf: python Tools/sprache/po_fuellen.py   danach: bash Tools/sprache/lokalisierung.sh uebersetzen
 import csv, os, re, sys
@@ -77,13 +79,14 @@ def main():
                 return {"en": ersetze(en), "de": ersetze(de)}
         return None
     offen, zahl = {}, {}
+    quelle_von = {e["ctxt"]: unesc(e["id"]) for e in po_lesen(PO.format("en"))[0] if e["id"]}
     for kultur in ("en", "de"):
         eintraege, rest = po_lesen(PO.format(kultur))
         n_gesetzt = 0
         for e in eintraege:
             if not e["id"]:
                 continue
-            q = unesc(e["id"])
+            q = quelle_von.get(e["ctxt"], unesc(e["id"])) if kultur == "de" else unesc(e["id"])
             t = w.get(q) or nach_anfang(q)
             if t and t[kultur] and t[kultur] != q:
                 e["str"] = esc(t[kultur])
