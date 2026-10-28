@@ -1,8 +1,8 @@
 # Crafting-Stationen und Rezepte (Ist-Stand)
 
-Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export aus dem Live-Editor, 21.10.2026). `Ash_*` = eigene Rezepte, alles andere ESRPG-Original. Die Listen enthalten nur die Start-Rezepte; alle weiteren Rezepte werden über Baupläne oder Berufsstufen gelernt (siehe `docs/analysis/2026-10-05-crafting-leiter.md`).
+Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export aus dem Live-Editor, 28.10.2026). `Ash_*` = eigene Rezepte, alles andere ESRPG-Original. Die Listen enthalten nur die Start-Rezepte; alle weiteren Rezepte werden über Baupläne oder Berufsstufen gelernt (siehe `docs/analysis/2026-10-05-crafting-leiter.md`).
 
-## Character (49 Start-Rezepte)
+## Character (81 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
@@ -18,9 +18,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Character_Mortar | 1x Building_Mortar | 7 Component_Stone, 5 Component_Fiber, 10 Component_Wood | 10 s | 0 |
 | Character_Totem | 1x Building_Totem | 10 Component_Wood | 6 s | 0 |
 | Character_Chest | 1x Building_Chest | 15 Component_Wood | 7 s | 0 |
-| Character_Door | 1x Building_Door | 10 Component_Wood | 6 s | 0 |
 | Character_SimpleDoorLock | 1x Building_Simpledoorlock | 5 Component_Wood, 10 Component_Fiber | 3 s | 0 |
-| Character_Window | 1x Building_Window | 4 Component_Plank | 4 s | 0 |
 | Character_WoodenClub | 1x Weapon_Club_001 | 8 Component_Wood | 5 s | 0 |
 | Character_WoodenSpear | 1x Weapon_WoodenSpear | 8 Component_Wood | 10 s | 0 |
 | Equipment_BigClub | 1x Equipment_BigClub | 16 Component_Wood | 18 s | 0 |
@@ -36,27 +34,61 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Bedroll | 1x Ash_Bedroll | 2 Ash_Fur, 4 Ash_Linen | 10 s | 0 |
 | Ash_Recipe_Linen | 1x Ash_Linen | 3 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_ClayJugRaw | 1x Ash_ClayJug_Raw | 4 Component_Clay | 5 s | 0 |
-| Ash_Recipe_Build_Foundation | 1x Ash_Build_Foundation | 8 Component_Wood, 2 Ash_Straw, 2 Component_Fiber | 4 s | 0 |
-| Ash_Recipe_Build_TriangleFoundation | 1x Ash_Build_TriangleFoundation | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
-| Ash_Recipe_Build_Ramp | 1x Ash_Build_Ramp | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
-| Ash_Recipe_Build_Wall | 1x Ash_Build_Wall | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
-| Ash_Recipe_Build_DoorFrame | 1x Ash_Build_DoorFrame | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
-| Ash_Recipe_Build_WindowFrame | 1x Ash_Build_WindowFrame | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
-| Ash_Recipe_Build_Fence | 1x Ash_Build_Fence | 2 Component_Wood | 2 s | 0 |
-| Ash_Recipe_Build_Ceiling | 1x Ash_Build_Ceiling | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
-| Ash_Recipe_Build_TriangleCeiling | 1x Ash_Build_TriangleCeiling | 3 Component_Wood, 1 Component_Fiber | 2 s | 0 |
-| Ash_Recipe_Build_TriangleWall_Left | 1x Ash_Build_TriangleWall_Left | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
-| Ash_Recipe_Build_TriangleWall_Right | 1x Ash_Build_TriangleWall_Right | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
-| Ash_Recipe_Build_Stairs | 1x Ash_Build_Stairs | 6 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 4 s | 0 |
-| Ash_Recipe_Build_Roof | 1x Ash_Build_Roof | 5 Component_Wood, 6 Ash_Straw, 1 Component_Fiber | 4 s | 0 |
-| Ash_Recipe_Build_RoofWall | 1x Ash_Build_RoofWall | 3 Component_Wood, 1 Component_Fiber | 2 s | 0 |
-| Ash_Recipe_Build_TopRoof | 1x Ash_Build_TopRoof | 3 Component_Wood, 4 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_ArrowWood | 5x Ammo_Arrow_Wood | 1 Ash_Stick | 5 s | 0 |
 | Ash_Recipe_HandleWood | 1x Ash_Handle_Wood | 2 Component_Wood | 8 s | 0 |
 | Ash_Recipe_Grindstone | 1x Ash_Build_Grindstone | 10 Component_Stone, 5 Component_Wood, 2 Ash_Copper_Ingot | 20 s | 0 |
 | Weapon_Bow | 1x Weapon_Bow | 1 Component_Wood, 1 Ash_PlantString | 30 s | 0 |
+| Ash_Recipe_Build_Prim_Foundation | 1x Ash_Build_Prim_Foundation | 4 Ash_Stick, 6 Ash_Straw, 2 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_TriangleFoundation | 1x Ash_Build_Prim_TriangleFoundation | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_Ceiling | 1x Ash_Build_Prim_Ceiling | 4 Ash_Stick, 6 Ash_Straw, 2 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_TriangleCeiling | 1x Ash_Build_Prim_TriangleCeiling | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_Ramp | 1x Ash_Build_Prim_Ramp | 4 Ash_Stick, 6 Ash_Straw, 2 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RampHalf | 1x Ash_Build_Prim_RampHalf | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RampDouble | 1x Ash_Build_Prim_RampDouble | 8 Ash_Stick, 12 Ash_Straw, 4 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_Stairs | 1x Ash_Build_Prim_Stairs | 4 Ash_Stick, 6 Ash_Straw, 2 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_StairsHalf | 1x Ash_Build_Prim_StairsHalf | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_StairsDouble | 1x Ash_Build_Prim_StairsDouble | 8 Ash_Stick, 12 Ash_Straw, 4 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_StairsRailing | 1x Ash_Build_Prim_StairsRailing | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_StairsRailingHalf | 1x Ash_Build_Prim_StairsRailingHalf | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_StairsRailingHalf2 | 1x Ash_Build_Prim_StairsRailingHalf2 | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_StairsRailingDouble | 1x Ash_Build_Prim_StairsRailingDouble | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_StairsRailingDouble2 | 1x Ash_Build_Prim_StairsRailingDouble2 | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_Wall | 1x Ash_Build_Prim_Wall | 4 Ash_Stick, 6 Ash_Straw, 2 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_Wall2 | 1x Ash_Build_Prim_Wall2 | 4 Ash_Stick, 6 Ash_Straw, 2 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_WindowFrame | 1x Ash_Build_Prim_WindowFrame | 4 Ash_Stick, 6 Ash_Straw, 2 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_WindowFrame2 | 1x Ash_Build_Prim_WindowFrame2 | 4 Ash_Stick, 6 Ash_Straw, 2 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_DoorFrame | 1x Ash_Build_Prim_DoorFrame | 4 Ash_Stick, 6 Ash_Straw, 2 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_TriangleWall_Left | 1x Ash_Build_Prim_TriangleWall_Left | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_TriangleWall_Right | 1x Ash_Build_Prim_TriangleWall_Right | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_TimberFrame | 1x Ash_Build_Prim_TimberFrame | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_Fence | 1x Ash_Build_Prim_Fence | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_Fence2 | 1x Ash_Build_Prim_Fence2 | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_Roof | 1x Ash_Build_Prim_Roof | 4 Ash_Stick, 6 Ash_Straw, 2 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_Roof2 | 1x Ash_Build_Prim_Roof2 | 4 Ash_Stick, 6 Ash_Straw, 2 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RoofTriangle | 1x Ash_Build_Prim_RoofTriangle | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RoofTriangle2 | 1x Ash_Build_Prim_RoofTriangle2 | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RoofTriangleInv | 1x Ash_Build_Prim_RoofTriangleInv | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RoofTriangleInv2 | 1x Ash_Build_Prim_RoofTriangleInv2 | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RoofCornerIn | 1x Ash_Build_Prim_RoofCornerIn | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RoofCornerIn2 | 1x Ash_Build_Prim_RoofCornerIn2 | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RoofCornerOut | 1x Ash_Build_Prim_RoofCornerOut | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RoofCornerOut2 | 1x Ash_Build_Prim_RoofCornerOut2 | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RoofEnd_L | 1x Ash_Build_Prim_RoofEnd_L | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RoofEnd_L2 | 1x Ash_Build_Prim_RoofEnd_L2 | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RoofEnd_R | 1x Ash_Build_Prim_RoofEnd_R | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RoofEnd_R2 | 1x Ash_Build_Prim_RoofEnd_R2 | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RoofOverhang | 1x Ash_Build_Prim_RoofOverhang | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_RoofOverhang2 | 1x Ash_Build_Prim_RoofOverhang2 | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_Pillar | 1x Ash_Build_Prim_Pillar | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_Pillar2 | 1x Ash_Build_Prim_Pillar2 | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_Border | 1x Ash_Build_Prim_Border | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_ThatchClump1 | 1x Ash_Build_Prim_ThatchClump1 | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_ThatchClump2 | 1x Ash_Build_Prim_ThatchClump2 | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_ThatchClump3 | 1x Ash_Build_Prim_ThatchClump3 | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_Door | 1x Ash_Build_Prim_Door | 4 Ash_Stick, 6 Ash_Straw, 4 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_Window | 1x Ash_Build_Prim_Window | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
 
-## Workbench (58 Start-Rezepte)
+## Workbench (84 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
@@ -64,7 +96,6 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Character_Totem | 1x Building_Totem | 10 Component_Wood | 6 s | 0 |
 | Workbench_Bed | 1x Building_Bed | 12 Component_Wood, 5 Ash_Linen | 7 s | 0 |
 | Character_Chest | 1x Building_Chest | 15 Component_Wood | 7 s | 0 |
-| Character_Door | 1x Building_Door | 10 Component_Wood | 6 s | 0 |
 | Building_Farming_CropPlot_Small | 1x Building_Farming_CropPlot_Small | 4 Component_Plank, 12 Ash_Linen, 24 Component_Clay | 18 s | 0 |
 | Building_Farming_CropPlot_Medium | 1x Building_Farming_CropPlot_Medium | 8 Component_Plank, 24 Ash_Linen, 48 Component_Clay | 28 s | 0 |
 | Building_Farming_CropPlot_Large | 1x Building_Farming_CropPlot_Large | 12 Component_Plank, 32 Ash_Linen, 60 Component_Clay | 38 s | 0 |
@@ -96,21 +127,19 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Linen | 1x Ash_Linen | 3 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_Straw | 1x Ash_Straw | 2 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_Waterskin | 1x Ash_Waterskin | 2 Ash_Leather, 1 Ash_Sinew | 10 s | 0 |
-| Ash_Recipe_Build_Foundation | 1x Ash_Build_Foundation | 8 Component_Wood, 2 Ash_Straw, 2 Component_Fiber | 4 s | 0 |
-| Ash_Recipe_Build_TriangleFoundation | 1x Ash_Build_TriangleFoundation | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_Foundation | 1x Ash_Build_Foundation | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_TriangleFoundation | 1x Ash_Build_TriangleFoundation | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_Build_Ramp | 1x Ash_Build_Ramp | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_Build_Wall | 1x Ash_Build_Wall | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_Build_DoorFrame | 1x Ash_Build_DoorFrame | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_Build_WindowFrame | 1x Ash_Build_WindowFrame | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
-| Ash_Recipe_Build_Fence | 1x Ash_Build_Fence | 2 Component_Wood | 2 s | 0 |
+| Ash_Recipe_Build_Fence | 1x Ash_Build_Fence | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_Build_Ceiling | 1x Ash_Build_Ceiling | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
-| Ash_Recipe_Build_TriangleCeiling | 1x Ash_Build_TriangleCeiling | 3 Component_Wood, 1 Component_Fiber | 2 s | 0 |
-| Ash_Recipe_Build_TriangleWall_Left | 1x Ash_Build_TriangleWall_Left | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
-| Ash_Recipe_Build_TriangleWall_Right | 1x Ash_Build_TriangleWall_Right | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
-| Ash_Recipe_Build_Stairs | 1x Ash_Build_Stairs | 6 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 4 s | 0 |
-| Ash_Recipe_Build_Roof | 1x Ash_Build_Roof | 5 Component_Wood, 6 Ash_Straw, 1 Component_Fiber | 4 s | 0 |
-| Ash_Recipe_Build_RoofWall | 1x Ash_Build_RoofWall | 3 Component_Wood, 1 Component_Fiber | 2 s | 0 |
-| Ash_Recipe_Build_TopRoof | 1x Ash_Build_TopRoof | 3 Component_Wood, 4 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_TriangleCeiling | 1x Ash_Build_TriangleCeiling | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_TriangleWall_Left | 1x Ash_Build_TriangleWall_Left | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_TriangleWall_Right | 1x Ash_Build_TriangleWall_Right | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_Stairs | 1x Ash_Build_Stairs | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_Roof | 1x Ash_Build_Roof | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_ArrowWood | 5x Ammo_Arrow_Wood | 1 Ash_Stick | 5 s | 0 |
 | Ash_Recipe_HandleWood | 1x Ash_Handle_Wood | 2 Component_Wood | 8 s | 0 |
 | Ash_Recipe_Grindstone | 1x Ash_Build_Grindstone | 10 Component_Stone, 5 Component_Wood, 2 Ash_Copper_Ingot | 20 s | 0 |
@@ -118,6 +147,35 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_PlantString | 1x Ash_PlantString | 2 Ash_Hemp | 3 s | 0 |
 | Ash_Recipe_PlantString_Flax | 1x Ash_PlantString | 3 Ash_Flax | 3 s | 0 |
 | Weapon_Bow | 1x Weapon_Bow | 1 Component_Wood, 1 Ash_PlantString | 30 s | 0 |
+| Ash_Recipe_WoodSword | 1x Weapon_Sword_Wood | 3 Ash_Wood_Oak, 2 Component_Fiber | 10 s | 0 |
+| Ash_Recipe_Build_RampHalf | 1x Ash_Build_RampHalf | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_RampDouble | 1x Ash_Build_RampDouble | 8 Component_Wood, 2 Ash_Straw, 2 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_StairsHalf | 1x Ash_Build_StairsHalf | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_StairsDouble | 1x Ash_Build_StairsDouble | 8 Component_Wood, 2 Ash_Straw, 2 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_StairsRailing | 1x Ash_Build_StairsRailing | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_StairsRailingHalf | 1x Ash_Build_StairsRailingHalf | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_StairsRailingDouble | 1x Ash_Build_StairsRailingDouble | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_WindowFrameLarge | 1x Ash_Build_WindowFrameLarge | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_WindowFrameArc | 1x Ash_Build_WindowFrameArc | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_DoorFrameArc | 1x Ash_Build_DoorFrameArc | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_TimberFrame | 1x Ash_Build_TimberFrame | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_RoofTriangle | 1x Ash_Build_RoofTriangle | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_RoofTriangleInv | 1x Ash_Build_RoofTriangleInv | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_RoofCornerIn | 1x Ash_Build_RoofCornerIn | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_RoofCornerOut | 1x Ash_Build_RoofCornerOut | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_RoofEnd_L | 1x Ash_Build_RoofEnd_L | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_RoofEnd_L2 | 1x Ash_Build_RoofEnd_L2 | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_RoofEnd_R | 1x Ash_Build_RoofEnd_R | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_RoofEnd_R2 | 1x Ash_Build_RoofEnd_R2 | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_RoofOverhang | 1x Ash_Build_RoofOverhang | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_Pillar | 1x Ash_Build_Pillar | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_Pillar2 | 1x Ash_Build_Pillar2 | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_Brace | 1x Ash_Build_Brace | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_Brace2 | 1x Ash_Build_Brace2 | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_Door | 1x Ash_Build_Door | 10 Component_Wood | 3 s | 0 |
+| Ash_Recipe_Build_DoorArc | 1x Ash_Build_DoorArc | 10 Component_Wood | 3 s | 0 |
+| Ash_Recipe_Build_WindowShutter_L | 1x Ash_Build_WindowShutter_L | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_WindowShutter_R | 1x Ash_Build_WindowShutter_R | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 
 ## Mortar (4 Start-Rezepte)
 
@@ -137,7 +195,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_CopperLump | 1x Ash_Copper_Lump | 2 Ash_Ore_Copper | 5 s | 0 |
 | Ash_Recipe_IronLump | 1x Ash_Iron_Lump | 2 Component_IronOre | 5 s | 0 |
 
-## Campfire (8 Start-Rezepte)
+## Campfire (7 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
@@ -145,10 +203,9 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Campfire_BurnedMeat | 1x Usable_BurnedMeat | 1 Usable_CookedMeat | 15 s | 0 |
 | Usable_CookedFish_1 | 1x Usable_CookedFish_1 | 1 Usable_Fish_1 | 10 s | 0 |
 | Usable_CookedFish_2 | 1x Usable_CookedFish_2 | 1 Usable_Fish_2 | 10 s | 0 |
-| Usable_CookedFish_3 | 1x Usable_CookedFish_3 | 1 Usable_Fish_3 | 10 s | 0 |
-| Usable_CookedFish_4 | 1x Usable_CookedFish_4 | 1 Usable_Fish_4 | 10 s | 0 |
 | Ash_Recipe_Leather | 1x Ash_Leather | 1 Ash_Fur, 1 Ash_Wood_Oak | 8 s | 0 |
 | Ash_Recipe_ClayJug | 1x Ash_ClayJug | 1 Ash_ClayJug_Raw | 20 s | 0 |
+| Ash_Recipe_CookedEgg | 1x Ash_Egg_Cooked | 1 Usable_Egg | 10 s | 0 |
 
 ## MillStone (1 Start-Rezepte)
 
@@ -160,7 +217,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
-| AlchemicalCauldron_Fertilizer | 1x Component_Fertilizer | 3 Usable_Spoiledcoconut, 5 Component_Fiber | 3 s | 0 |
+| AlchemicalCauldron_Fertilizer | 1x Component_Fertilizer | 3 Usable_SpoiledMeat, 5 Component_Fiber | 3 s | 0 |
 
 ## PressBarrel (0 Start-Rezepte)
 
@@ -230,7 +287,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Furnace_Glass | 1x Component_Glass | 3 Component_Sand | 3 s | 0 |
 | Ash_Recipe_ClayJug | 1x Ash_ClayJug | 1 Ash_ClayJug_Raw | 20 s | 0 |
 
-## Rezepte, die gelernt werden müssen (319, in keiner Start-Liste)
+## Rezepte, die gelernt werden müssen (424, in keiner Start-Liste)
 
 | Rezept | Ergebnis | Zutaten | Zeit |
 |---|---|---|---|
@@ -253,21 +310,51 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_ArrowIron | 5x Ammo_Arrow_Iron | 1 Ash_Stick, 1 Component_IronIngot | 8 s |
 | Ash_Recipe_ArrowSteel | 5x Ammo_Arrow_Steel | 1 Ash_Stick, 1 Ash_Steel_Ingot | 10 s |
 | Ash_Recipe_Bellows | 1x Ash_Build_Bellows | 10 Component_Wood, 4 Ash_Leather, 2 Component_IronIngot | 20 s |
+| Ash_Recipe_Build_RoofWall | 1x Ash_Build_RoofWall | 3 Component_Wood, 1 Component_Fiber | 2 s |
+| Ash_Recipe_Build_Stone_Border1 | 1x Ash_Build_Stone_Border1 | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_Border2 | 1x Ash_Build_Stone_Border2 | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_Ceiling | 1x Ash_Build_Stone_Ceiling | 4 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_Door | 1x Ash_Build_Stone_Door | 5 Component_Plank, 4 Component_IronIngot | 5 s |
+| Ash_Recipe_Build_Stone_DoorArc | 1x Ash_Build_Stone_DoorArc | 5 Component_Plank, 4 Component_IronIngot | 5 s |
 | Ash_Recipe_Build_Stone_DoorFrame | 1x Ash_Build_Stone_DoorFrame | 4 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 5 s |
-| Ash_Recipe_Build_Stone_Fence | 1x Ash_Build_Stone_Fence | 2 Component_Stone, 1 Component_Wood | 4 s |
-| Ash_Recipe_Build_Stone_Foundation | 1x Ash_Build_Stone_Foundation | 8 Component_Stone, 4 Component_Wood, 3 Ash_Straw | 6 s |
+| Ash_Recipe_Build_Stone_DoorFrameArc | 1x Ash_Build_Stone_DoorFrameArc | 4 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_Fence | 1x Ash_Build_Stone_Fence | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_Foundation | 1x Ash_Build_Stone_Foundation | 4 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_Pillar | 1x Ash_Build_Stone_Pillar | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_Pillar2 | 1x Ash_Build_Stone_Pillar2 | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_Ramp | 1x Ash_Build_Stone_Ramp | 4 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 5 s |
-| Ash_Recipe_Build_Stone_Roof | 1x Ash_Build_Stone_Roof | 5 Component_Stone, 3 Component_Wood, 6 Ash_Straw | 6 s |
+| Ash_Recipe_Build_Stone_RampDouble | 1x Ash_Build_Stone_RampDouble | 8 Component_Stone, 4 Component_Wood, 2 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_RampHalf | 1x Ash_Build_Stone_RampHalf | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_Roof | 1x Ash_Build_Stone_Roof | 4 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_RoofCornerIn | 1x Ash_Build_Stone_RoofCornerIn | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_RoofCornerOut | 1x Ash_Build_Stone_RoofCornerOut | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_RoofEnd_L | 1x Ash_Build_Stone_RoofEnd_L | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_RoofEnd_L2 | 1x Ash_Build_Stone_RoofEnd_L2 | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_RoofEnd_R | 1x Ash_Build_Stone_RoofEnd_R | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_RoofEnd_R2 | 1x Ash_Build_Stone_RoofEnd_R2 | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_RoofOverhang | 1x Ash_Build_Stone_RoofOverhang | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_RoofTriangle | 1x Ash_Build_Stone_RoofTriangle | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_RoofTriangleInv | 1x Ash_Build_Stone_RoofTriangleInv | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_RoofWall | 1x Ash_Build_Stone_RoofWall | 3 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 4 s |
-| Ash_Recipe_Build_Stone_Stairs | 1x Ash_Build_Stone_Stairs | 6 Component_Stone, 3 Component_Wood, 2 Ash_Straw | 6 s |
+| Ash_Recipe_Build_Stone_Stairs | 1x Ash_Build_Stone_Stairs | 4 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_StairsHalf | 1x Ash_Build_Stone_StairsHalf | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_StairsLong | 1x Ash_Build_Stone_StairsLong | 8 Component_Stone, 4 Component_Wood, 2 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_StairsRailing | 1x Ash_Build_Stone_StairsRailing | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_StairsRailingHalf | 1x Ash_Build_Stone_StairsRailingHalf | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_StairsRailingLong | 1x Ash_Build_Stone_StairsRailingLong | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_TimberFrame | 1x Ash_Build_Stone_TimberFrame | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_TopRoof | 1x Ash_Build_Stone_TopRoof | 3 Component_Stone, 2 Component_Wood, 4 Ash_Straw | 5 s |
-| Ash_Recipe_Build_Stone_TriangleCeiling | 1x Ash_Build_Stone_TriangleCeiling | 3 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 4 s |
-| Ash_Recipe_Build_Stone_TriangleFoundation | 1x Ash_Build_Stone_TriangleFoundation | 4 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 5 s |
-| Ash_Recipe_Build_Stone_TriangleWall_Left | 1x Ash_Build_Stone_TriangleWall_Left | 4 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 5 s |
-| Ash_Recipe_Build_Stone_TriangleWall_Right | 1x Ash_Build_Stone_TriangleWall_Right | 4 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_TriangleCeiling | 1x Ash_Build_Stone_TriangleCeiling | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_TriangleFoundation | 1x Ash_Build_Stone_TriangleFoundation | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_TriangleWall_Left | 1x Ash_Build_Stone_TriangleWall_Left | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_TriangleWall_Right | 1x Ash_Build_Stone_TriangleWall_Right | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_Wall | 1x Ash_Build_Stone_Wall | 4 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_Window | 1x Ash_Build_Stone_Window | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_WindowFrame | 1x Ash_Build_Stone_WindowFrame | 4 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_WindowFrameArc | 1x Ash_Build_Stone_WindowFrameArc | 4 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_WindowShutterArc_L | 1x Ash_Build_Stone_WindowShutterArc_L | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_WindowShutterArc_R | 1x Ash_Build_Stone_WindowShutterArc_R | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_TopRoof | 1x Ash_Build_TopRoof | 3 Component_Wood, 4 Ash_Straw, 1 Component_Fiber | 3 s |
 | Ash_Recipe_CopperHammer_Gut | 1x Tool_CopperHammer_Gut | 2 Ash_Handle_Wood, 3 Ash_Copper_Ingot | 6 s |
 | Ash_Recipe_CopperHammer_Meister | 1x Tool_CopperHammer_Meister | 2 Ash_Handle_Wood, 4 Ash_Copper_Ingot | 6 s |
 | Ash_Recipe_CopperHatchet_Gut | 1x Tool_CopperHatchet_Gut | 2 Ash_Handle_Wood, 5 Ash_Copper_Ingot | 6 s |
@@ -306,10 +393,12 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Knife_Gut | 1x Ash_Knife_Gut | 2 Tool_SharpStone, 3 Component_Wood, 5 Component_Fiber | 5 s |
 | Ash_Recipe_Knife_Meister | 1x Ash_Knife_Meister | 2 Tool_SharpStone, 4 Component_Wood, 6 Component_Fiber | 5 s |
 | Ash_Recipe_Leather_Body | 1x Ash_Cloth_Leather_Body | 6 Ash_Leather, 2 Ash_Sinew | 20 s |
+| Ash_Recipe_Leather_Feet | 1x Ash_Cloth_Leather_Feet | 4 Ash_Leather, 1 Ash_Sinew | 20 s |
 | Ash_Recipe_Leather_Legs | 1x Ash_Cloth_Leather_Legs | 5 Ash_Leather, 2 Ash_Sinew | 20 s |
 | Ash_Recipe_Linen_Body | 1x Ash_Cloth_Linen_Body | 6 Ash_Linen | 10 s |
 | Ash_Recipe_Linen_Body_Gut | 1x Ash_Cloth_Linen_Body_Gut | 9 Ash_Linen | 10 s |
 | Ash_Recipe_Linen_Body_Meister | 1x Ash_Cloth_Linen_Body_Meister | 12 Ash_Linen | 10 s |
+| Ash_Recipe_Linen_Feet | 1x Ash_Cloth_Linen_Feet | 3 Ash_Linen, 1 Ash_Leather | 10 s |
 | Ash_Recipe_Linen_Legs | 1x Ash_Cloth_Linen_Legs | 5 Ash_Linen | 10 s |
 | Ash_Recipe_Linen_Legs_Gut | 1x Ash_Cloth_Linen_Legs_Gut | 8 Ash_Linen | 10 s |
 | Ash_Recipe_Linen_Legs_Meister | 1x Ash_Cloth_Linen_Legs_Meister | 10 Ash_Linen | 10 s |
@@ -334,8 +423,77 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_SteelShovel | 1x Tool_SteelShovel | 1 Ash_Handle_Ash, 3 Ash_Steel_Ingot | 10 s |
 | Ash_Recipe_SteelShovel_Gut | 1x Tool_SteelShovel_Gut | 2 Ash_Handle_Ash, 5 Ash_Steel_Ingot | 10 s |
 | Ash_Recipe_SteelShovel_Meister | 1x Tool_SteelShovel_Meister | 2 Ash_Handle_Ash, 6 Ash_Steel_Ingot | 10 s |
+| Ash_Recipe_SteelSword | 1x Weapon_Sword_Steel | 5 Ash_Steel_Ingot, 1 Ash_Handle_Oak, 1 Ash_Leather | 12 s |
+| Ash_Recipe_SteelSword_Gut | 1x Weapon_Sword_Steel_Gut | 8 Ash_Steel_Ingot, 2 Ash_Handle_Oak, 2 Ash_Leather | 12 s |
+| Ash_Recipe_SteelSword_Meister | 1x Weapon_Sword_Steel_Meister | 10 Ash_Steel_Ingot, 2 Ash_Handle_Oak, 2 Ash_Leather | 12 s |
 | Ash_Recipe_Wool_Body | 1x Ash_Cloth_Wool_Body | 6 Ash_Wool, 2 Ash_Linen | 15 s |
 | Ash_Recipe_Wool_Legs | 1x Ash_Cloth_Wool_Legs | 5 Ash_Wool, 2 Ash_Linen | 15 s |
+| Ash_Upgrade_Holz_Door |  | 5 Component_Plank, 4 Component_IronIngot | 0 s |
+| Ash_Upgrade_Holz_DoorArc |  | 5 Component_Plank, 4 Component_IronIngot | 0 s |
+| Ash_Upgrade_Holz_DoorFrameArc |  | 4 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_Pillar |  | 1 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_Pillar2 |  | 1 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_RampDouble |  | 8 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_RampHalf |  | 2 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_RoofCornerIn |  | 2 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_RoofCornerOut |  | 2 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_RoofEnd_L |  | 2 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_RoofEnd_L2 |  | 2 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_RoofEnd_R |  | 2 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_RoofEnd_R2 |  | 2 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_RoofOverhang |  | 2 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_RoofTriangle |  | 2 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_RoofTriangleInv |  | 2 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_StairsHalf |  | 2 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_StairsRailing |  | 1 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_StairsRailingHalf |  | 1 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_TimberFrame |  | 1 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_WindowFrameArc |  | 4 Component_Stone | 0 s |
+| Ash_Upgrade_Prim_Ceiling |  | 4 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_Door |  | 10 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_DoorFrame |  | 4 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_Fence |  | 1 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_Fence2 |  | 1 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_Foundation |  | 4 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_Pillar |  | 1 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_Pillar2 |  | 1 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_Ramp |  | 4 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RampDouble |  | 8 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RampHalf |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_Roof |  | 4 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_Roof2 |  | 4 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RoofCornerIn |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RoofCornerIn2 |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RoofCornerOut |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RoofCornerOut2 |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RoofEnd_L |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RoofEnd_L2 |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RoofEnd_R |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RoofEnd_R2 |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RoofOverhang |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RoofOverhang2 |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RoofTriangle |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RoofTriangle2 |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RoofTriangleInv |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_RoofTriangleInv2 |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_Stairs |  | 4 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_StairsDouble |  | 8 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_StairsHalf |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_StairsRailing |  | 1 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_StairsRailingDouble |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_StairsRailingDouble2 |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_StairsRailingHalf |  | 1 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_StairsRailingHalf2 |  | 1 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_TimberFrame |  | 1 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_TriangleCeiling |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_TriangleFoundation |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_TriangleWall_Left |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_TriangleWall_Right |  | 2 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_Wall |  | 4 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_Wall2 |  | 4 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_Window |  | 1 Component_Stone, 1 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_WindowFrame |  | 4 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_WindowFrame2 |  | 4 Component_Wood | 0 s |
 | Building_Decoration_Aqua_001 | 1x Building_Decoration_Aqua_001 | 12 Component_Plank, 8 Usable_WaterJar, 24 Component_Glass, 2 Component_Stone | 120 s |
 | Building_Decoration_Carpet_001 | 1x Building_Decoration_Carpet_001 | 12 Ash_Linen | 35 s |
 | Building_Decoration_Carpet_002 | 1x Building_Decoration_Carpet_002 | 12 Ash_Linen | 35 s |
@@ -380,6 +538,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Campfire_CookedCrabMeat | 1x Usable_CookedCrabMeat | 1 Usable_RawCrabMeat | 10 s |
 | Character_BrokenShovel | 1x Weapon_BrokenShovel | 1 Tool_Shovel | 5 s |
 | Character_BuildingPlan | 1x Building_BuildingPlan | 15 Component_Fiber | 5 s |
+| Character_Door | 1x Building_Door | 10 Component_Wood | 6 s |
 | Character_Furnace | 1x Building_Furnace | 10 Component_Stone, 5 Component_Flint, 20 Component_Wood, 30 Component_Clay | 12 s |
 | Character_Key | 1x Component_Key | 1 Component_IronIngot | 5 s |
 | Character_Mallet_Gut | 1x Tool_Mallet_Gut | 5 Component_Wood | 4 s |
@@ -390,6 +549,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Character_StonePickaxe_Meister | 1x Tool_StonePickaxe_Meister | 10 Component_Wood, 2 Tool_SharpStone, 2 Ash_Linen | 5 s |
 | Character_StoneShovel_Gut | 1x Tool_StoneShovel_Gut | 8 Component_Wood, 2 Tool_SharpStone, 2 Ash_Linen | 5 s |
 | Character_StoneShovel_Meister | 1x Tool_StoneShovel_Meister | 10 Component_Wood, 2 Tool_SharpStone, 2 Ash_Linen | 5 s |
+| Character_Window | 1x Building_Window | 4 Component_Plank | 4 s |
 | Character_WoodenClub_Gut | 1x Weapon_Club_001_Gut | 12 Component_Wood | 5 s |
 | Character_WoodenClub_Meister | 1x Weapon_Club_001_Meister | 16 Component_Wood | 5 s |
 | Character_WoodenSpear_Gut | 1x Weapon_WoodenSpear_Gut | 12 Component_Wood | 10 s |
@@ -458,17 +618,17 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Modular_Stairs |  | 6 Component_Wood | 0 s |
 | Modular_Stone_Ceiling |  | 4 Component_Stone | 0 s |
 | Modular_Stone_Doorframe |  | 4 Component_Stone | 0 s |
-| Modular_Stone_Fence |  | 2 Component_Stone | 0 s |
-| Modular_Stone_Foundation |  | 8 Component_Stone, 1 Ash_Straw | 0 s |
+| Modular_Stone_Fence |  | 1 Component_Stone | 0 s |
+| Modular_Stone_Foundation |  | 4 Component_Stone | 0 s |
 | Modular_Stone_Half_Roof |  | 3 Component_Stone | 0 s |
 | Modular_Stone_Ramp |  | 4 Component_Stone | 0 s |
-| Modular_Stone_Roof |  | 5 Component_Stone | 0 s |
-| Modular_Stone_Sloped_Wall_Left |  | 4 Component_Stone | 0 s |
-| Modular_Stone_Sloped_Wall_Right |  | 4 Component_Stone | 0 s |
-| Modular_Stone_Stairs |  | 6 Component_Stone, 1 Ash_Straw | 0 s |
+| Modular_Stone_Roof |  | 4 Component_Stone | 0 s |
+| Modular_Stone_Sloped_Wall_Left |  | 2 Component_Stone | 0 s |
+| Modular_Stone_Sloped_Wall_Right |  | 2 Component_Stone | 0 s |
+| Modular_Stone_Stairs |  | 4 Component_Stone | 0 s |
 | Modular_Stone_Top_Triangle_Wall |  | 3 Component_Stone, 1 Ash_Straw | 0 s |
-| Modular_Stone_Triangle_Ceiling |  | 3 Component_Stone, 1 Ash_Straw | 0 s |
-| Modular_Stone_Triangle_Foundation |  | 4 Component_Stone | 0 s |
+| Modular_Stone_Triangle_Ceiling |  | 2 Component_Stone | 0 s |
+| Modular_Stone_Triangle_Foundation |  | 2 Component_Stone | 0 s |
 | Modular_Stone_Wall |  | 4 Component_Stone | 0 s |
 | Modular_Stone_Windowframe |  | 4 Component_Stone | 0 s |
 | Modular_Top_Triangle_Wall |  | 3 Component_Wood | 0 s |
@@ -495,6 +655,8 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | RepairKitAdvanced | 1x RepairKitAdvanced | 18 Component_IronIngot, 12 Ash_Linen | 60 s |
 | RepairKit_Light | 1x RepairKit_Light | 6 Component_Wood, 4 Ash_Linen, 5 Component_IronOre | 24 s |
 | Tool_Detonator | 1x Tool_Detonator | 1 Usable_Banana, 4 Ash_Linen, 2 Component_IronIngot | 60 s |
+| Usable_CookedFish_3 | 1x Usable_CookedFish_3 | 1 Usable_Fish_3 | 10 s |
+| Usable_CookedFish_4 | 1x Usable_CookedFish_4 | 1 Usable_Fish_4 | 10 s |
 | Usable_FishingRod | 1x Usable_FishingRod | 1 Component_Wood, 6 Ash_Linen, 1 Component_IronIngot | 12 s |
 | Usable_WateringCan | 1x Usable_WateringCan | 4 Component_IronIngot, 12 Ash_Linen, 6 Usable_WaterJar | 30 s |
 | Weapon_AssaultRifle | 1x Weapon_AssaultRifle | 1 Weapon_Sword_002, 6 Component_GoldIngot, 28 Component_IronIngot, 12 Component_Plank | 300 s |
