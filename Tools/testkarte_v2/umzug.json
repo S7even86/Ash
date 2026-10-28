@@ -460,8 +460,8 @@
  "ziele": {
   "_info": "Raum -> {alter Ordner: [x, y]} oder [x, y] für den ganzen Raum. Labels in 'einzeln' bekommen ein eigenes Ziel.",
   "kleidung": [
-   -28,
-   22
+   -44,
+   36
   ],
   "herstellen": [
    26,
@@ -565,105 +565,105 @@
  "ziele_alt": {
   "_info": "Raum -> {alter Ordner: [x, y]} oder [x, y] für den ganzen Raum. Labels in 'einzeln' bekommen ein eigenes Ziel.",
   "kleidung": [
-   -30,
-   -16
+   -44,
+   36
   ],
   "herstellen": [
-   48,
-   -6
+   26,
+   -24
   ],
   "schlafen": [
-   -56,
-   4
+   -80,
+   22
   ],
   "material": [
-   98,
-   -80
+   56,
+   -84
   ],
   "waffen": {
    "Testgelaende": [
-    8,
-    -50
+    -28,
+    -34
    ],
    "Testgelaende/Schiessstand": [
-    35,
-    -53
+    -28,
+    -16
    ],
    "None": [
-    -1,
-    -58
+    -12,
+    -42
    ]
   },
   "kampf": {
    "Kampftest": [
-    -14,
-    -102
+    -28,
+    -88
    ],
    "Uebungsplatz": [
-    6,
-    -92
+    -16,
+    -76
    ],
    "Kampfecke": [
-    30,
-    -150
+    10,
+    -132
    ],
    "Wolfsrevier": [
-    -10,
-    -200
+    -28,
+    -185
    ]
   },
   "rohstoffe": {
    "Testgelaende/Wald": [
-    72,
-    52
+    76,
+    88
    ],
    "Testgelaende/Wald/Pflanzen": [
-    64,
-    27
+    40,
+    64
    ],
    "Ash/Test": [
-    44,
-    60
+    30,
+    94
    ],
    "None": [
-    50,
-    40
+    46,
+    102
    ]
   },
   "bauen": {
    "Ash/Test": [
-    95,
-    -18
+    62,
+    -28
    ],
    "Testgelaende": [
-    122,
-    10
+    92,
+    -16
    ]
   },
   "essen": {
    "Ash/Test/Essen": [
-    -4,
-    48
+    22,
+    26
    ],
    "Ash/Test": [
-    10,
-    38
+    40,
+    14
    ]
   },
   "wasser": {
    "Ash/Wasser": [
-    -60,
-    46
+    -28,
+    82
    ],
    "Ash/Test": [
-    -32,
-    40
+    -12,
+    64
    ]
   },
   "einzeln": {
    "Wolfsrevier_Raum": [
-    -55,
-    -195
+    -60,
+    -185
    ]
   }
  }

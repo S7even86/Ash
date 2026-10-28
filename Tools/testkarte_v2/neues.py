@@ -35,10 +35,13 @@ def platte(raum, lx, ly, sx, sy, sz, mat, label, ordner, z0=0):
     c = a.static_mesh_component; c.set_static_mesh(WUERFEL); c.set_material(0, mat)
     a.set_actor_scale3d(unreal.Vector(sx, sy, sz))
     return setzen(a, label, ordner)
+def vorn(raum):
+    """+1, wenn das Tor des Raums im Süden liegt (Blick nach +Y), sonst −1: alles schaut zum Tor."""
+    return 1 if R[raum].get("tor", "s") == "s" else -1
 def schild(raum, lx, ly, z, text, label, ordner, groesse=60):
-    """Ein Schild, die Schrift schaut aus dem Raum nach vorn (Süden, gedreht mit dem Raum)."""
+    """Ein Schild, die Schrift schaut zum Tor des Raums (gedreht mit dem Raum)."""
     p = welt(raum, lx, ly); p.z = z
-    a = eas.spawn_actor_from_class(unreal.TextRenderActor, p, unreal.Rotator(0, 0, R[raum].get("dreh", 0) + 90))
+    a = eas.spawn_actor_from_class(unreal.TextRenderActor, p, unreal.Rotator(0, 0, R[raum].get("dreh", 0) + 90 * vorn(raum)))
     t = a.text_render
     t.set_text(unreal.Text(text)); t.set_editor_property("world_size", groesse)
     t.set_editor_property("text_render_color", unreal.Color(r=40, g=90, b=230, a=255))
@@ -49,9 +52,10 @@ def kleiderstaender():
     n = 0
     for i, (key, name) in enumerate(SETS):
         lx, ordner = -13.5 + i * 4.5, f"Kleidung/{name}"
-        platte("kleidung", lx, -5, .9, .9, .12, HOLZ, f"V2_Staender_{key}_Sockel", ordner)
-        p = welt("kleidung", lx, -5); p.z = 12
-        rot = unreal.Rotator(0, 0, R["kleidung"]["dreh"])
+        v = vorn("kleidung")            # Puppen und Kisten schauen zum Tor, die Kiste steht davor
+        platte("kleidung", lx, -5 * v, .9, .9, .12, HOLZ, f"V2_Staender_{key}_Sockel", ordner)
+        p = welt("kleidung", lx, -5 * v); p.z = 12
+        rot = unreal.Rotator(0, 0, R["kleidung"]["dreh"] + (0 if v > 0 else 180))
         teile = [("Koerper", KOERPER)] + [(s, unreal.load_asset(kleidung[f"Ash_Cloth_{key}_{s}"]["mesh"])) for s in SLOTS if f"Ash_Cloth_{key}_{s}" in kleidung]
         for s, mesh in teile:
             if not mesh: log(f"Modell fehlt: {key} {s}"); continue
@@ -61,10 +65,10 @@ def kleiderstaender():
             if s == "Koerper":            # Holzpuppe: Körper ohne Kopf, ganz in Holz
                 for m in range(c.get_num_materials()): c.set_material(m, HOLZ)
             setzen(a, f"V2_Staender_{key}_{s}", ordner); n += 1
-        k = eas.spawn_actor_from_class(KISTE, welt("kleidung", lx, -1.5), rot)
+        k = eas.spawn_actor_from_class(KISTE, welt("kleidung", lx, -1.5 * v), rot)
         k.set_editor_property("LootHandle", unreal.DataTableRowHandle(data_table=BEUTE, row_name=f"Ash_V2_Kleidung_{key}"))
         setzen(k, f"V2_Kiste_Kleidung_{key}", ordner)
-        schild("kleidung", lx, -5, 230, name, f"V2_Schild_Staender_{key}", ordner, 45)
+        schild("kleidung", lx, -5 * v, 230, name, f"V2_Schild_Staender_{key}", ordner, 45)
     return n
 
 def spiegel_ecke():

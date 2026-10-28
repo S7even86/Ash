@@ -1,7 +1,7 @@
 # Testkarte V2: formt und bemalt die Brushify-Landschaft, die S7even am 28.10. von Hand angelegt hat (MI_Landscape_2041).
 #  Höhe: flach auf 0, dazu der Badeteich als runde Mulde (Ufer flach auslaufend, Mitte 5,5 m tief).
-#  Schichten: Grass überall, Desert für Arena und Schießbahn, Forest fürs Waldstück, Mud für Gassen, Hof, Kampfstrecke
-#  und Teichufer, RemoveProcedural (kein Gras) unter Häusern, Marktplatz, Steg und im Teich.
+#  Schichten: Grass überall, Desert für Arena und Schießbahn, Forest fürs Waldstück, Mud für Straßen und Gassen, Bauernhof,
+#  Kampfstrecke und Teichufer, RemoveProcedural (kein Gras) unter Häusern, Pflaster, Marktplatz, Steg und im Teich.
 # Weg: Masken werden in 8-Bit-Texturen gezeichnet und importiert (Höhe als Rot = oberes Byte, Grün = unteres Byte;
 # flach = 128/0, am 28.10. per Export geprüft). Danach Tag IsLandscape und Überlappungen für ESRPG-Bauen.
 # Räumt das 40-m-Becken (Wände, Grund, Rampen) ab und blendet alte Vorlagen-Böden aus, die sonst mit dem Boden flackern.
@@ -46,10 +46,9 @@ def bauen(w, ls):
         if f["form"] == "kreis": kreis(c, f["x"], f["y"], f["r"] + rand, col)
         elif f["form"] == "poly": vieleck(c, [tuple(p) for p in f["punkte"]], col)
         else: rechteck(c, f, col, rand)
-    def gassen(c, col):
-        for g in G["gassen"]:
-            for a, b in zip(g, g[1:]): c.draw_line(px(*a), px(*b), 6, col)
-            for p in g: kreis(c, p[0], p[1], 3, col)
+    def gassen(c, col, art=("erde", "pflaster")):
+        for t in G.get("strassen", []):
+            if t["art"] in art: rechteck(c, dict(t, dreh=0), col)
     teich = R["wasser"]; tx, ty = teich["x"], teich["y"]
 
     # 1) Höhe: flach, Teich als Mulde aus Ringen von außen nach innen
@@ -73,9 +72,10 @@ def bauen(w, ls):
         schicht("Desert", lambda c: (flaeche(c, R["kampf"], weiss), flaeche(c, bei["Schießbahn 30 m"], weiss))),
         schicht("Forest", lambda c: flaeche(c, R["rohstoffe"], weiss)),
         schicht("Mud", lambda c: (gassen(c, weiss), flaeche(c, R["essen"], weiss), kreis(c, tx, ty, TEICH_R + 2, weiss),
-                                  c.draw_line(px(-45, -150), px(105, -150), 6, weiss))),
-        schicht("RemoveProcedural", lambda c: ([flaeche(c, R[k], weiss, 1) for k in ("kleidung", "waffen", "schlafen", "material", "herstellen", "bewegung", "mitte")],
-                                               flaeche(c, bei["Schmiede"], weiss, 1), flaeche(c, bei["Angelsteg"], weiss, 1), kreis(c, tx, ty, TEICH_R, weiss))),
+                                  c.draw_line(px(-60, -132), px(80, -132), 6, weiss))),
+        schicht("RemoveProcedural", lambda c: ([flaeche(c, h, weiss, 1) for h in G.get("haeuser", [])], gassen(c, weiss, ("pflaster",)),
+                                               flaeche(c, R["mitte"], weiss, 1), flaeche(c, bei["Schmiede"], weiss, 1),
+                                               flaeche(c, bei["Angelsteg"], weiss, 1), kreis(c, tx, ty, TEICH_R, weiss))),
     ]
     # 3) ESRPG baut nur auf Landschaft mit Tag IsLandscape und Überlappungen
     ls.tags = [unreal.Name("IsLandscape")]
