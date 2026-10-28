@@ -2661,6 +2661,7 @@ Ort: `L_AshTests`, Raum **Bauen**, Westhälfte (x 2950–4240), gleich hinter de
 - **Feld:** je Pflanze eine Reihe (vorn Paprika, Rübe, Kohl, Kürbis, hinten Mais), von links Stufe 1, Stufe 2, reif, geerntet. Die Spalte **„reif (ernten)“**
   sind echte **wilde Sammelpflanzen** (`BP_AshCollectable_Crop_*`, E erntet, nach 20 min wieder da); die übrigen Spalten sind feste Modelle zum
   Vergleichen, sie wachsen nicht. Rübe und Kohl haben kein Geerntet-Modell („verschwindet“).
+- **Kochen und Anbau** (28.10., Ostseite des Raums, x 4300–4950, südlich vom Animations-Tor): Lagerfeuer, Kiste „Zutaten, Samen, Dünger, Beete“ (Beute-Zeile `Ash_Debug_Essen` in `Tools/ash_tables/ash_loot_slice.csv`, nach jedem Play-Start wieder voll) und drei leere Beete klein/mittel/groß. Säen: Samen in die Hand, auf das Beet zielen. Pflanzen wachsen 5 min; mit Dünger 20-mal schneller (3 min lang). Vorab pflanzen geht im Editor nicht (ESRPG gibt Wachstum und Beet-Verweis nur im Blueprint frei).
 
 Ändern: `Tools/place_essen_bereich.py` (Listen `TISCHE`, `BODEN`, `FELD`, Lage `TISCH_Y`, `BODEN_Y`, `STUFEN_X`), dann
 `Tools/ue_remote.py G:/Game/Tools/place_essen_bereich.py --project Ash` (kein Play). Das Skript ersetzt nur `Ash_Test_Essen_*` und speichert die

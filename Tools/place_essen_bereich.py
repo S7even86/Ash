@@ -138,4 +138,32 @@ for y, pflanze, stufen in FELD:
         else:
             modell(f"Feld_{pflanze}_{i + 1}_{nr}", UF + m, unreal.Vector(STUFEN_X[i], y, 0), yaw)
         schild(f"Feld_{pflanze}_{i + 1}_Nr", str(nr), unreal.Vector(STUFEN_X[i], y - 110, 15), 18.0)
+# 28.10. Essen-Umzug C9/C10 (ohne S7even, Vorschlag): Ostseite von Bauen (x 4300–4950, y 1400–2650 frei: südlich vom Animations-Tor,
+# westlich der Rampe) – Lagerfeuer, Kiste mit allem zum Kochen und Anbauen (Beute-Zeile Ash_Debug_Essen, apply_loot.py) und drei leere
+# Beete. Vorab gepflanzt geht nicht: CropPlot/MaxGrowthTime der Pflanzen und WateredTime der Beete sind nicht je Objekt einstellbar.
+# Schnell reif ohne Umbau: Pflanzen wachsen 300 s, Dünger beschleunigt 20-fach (BP_Building_CropPlot_Base FertilizedMultiplier, 180 s lang).
+schild("Kopf_Anbau", "KOCHEN UND ANBAU", unreal.Vector(4620, 1420, 300))
+
+
+def bp_actor(name, pfad, pos):
+    a = eas.spawn_actor_from_class(unreal.EditorAssetLibrary.load_blueprint_class(pfad), pos)
+    label(a, name)
+    n["Modell"] += 1
+    return a
+
+
+bp_actor("Lagerfeuer", "/Game/Ash/Items/BP_AshCampfire", unreal.Vector(4450, 1580, 0))
+schild("Lagerfeuer", "Lagerfeuer", unreal.Vector(4450, 1580, 160), 28.0)
+kiste = bp_actor("Kiste", "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Containers/Presets/BP_Container_Crate1", unreal.Vector(4780, 1580, 0))
+kiste.set_editor_property("LootHandle", unreal.DataTableRowHandle(data_table=unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists"),
+                                                                  row_name="Ash_Debug_Essen"))
+for c in kiste.get_components_by_class(unreal.ActorComponent):
+    if c.get_class().get_name().startswith("BP_ContainerComponent"):
+        c.set_editor_property("Slots", 32)   # 23 Sorten, Vorlage hat nur 15 Plätze
+schild("Kiste", "Zutaten, Samen, Dünger, Beete", unreal.Vector(4780, 1580, 160), 22.0)
+BO = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/"
+for g, (bx, by), titel in (("Small", (4800.0, 2000.0), "klein"), ("Medium", (4430.0, 2000.0), "mittel"), ("Large", (4600.0, 2420.0), "groß")):
+    bp_actor(f"Beet_{g}", BO + f"BP_Building_CropPlot_{g}", unreal.Vector(bx, by, 0))
+    schild(f"Beet_{g}", f"Beet {titel}", unreal.Vector(bx, by - (130 if g == "Large" else 125 if g == "Medium" else 80), 40), 20.0)
+schild("Beet_Hilfe", "säen, gießen: reif nach 5 min, mit Dünger in Sekunden", unreal.Vector(4600, 2620, 25), 16.0)
 print(f"{TAG} entfernt {len(weg)}, neu {n} – Karte NICHT gespeichert")
