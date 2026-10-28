@@ -45,6 +45,18 @@ def vorlage(bp, d, name):
     return ob
 
 
+def wurzel_von(bp):
+    # neue Andock- und Stützpunkte hängen an der Wurzel, nie am StaticMesh (dessen Korrektur würde sie mitverschieben)
+    bt = bauteile(bp)
+    if "DefaultSceneRoot" in bt:   # is_root_component meldet auch DamageSystemComponent (ohne Lage)
+        return bt["DefaultSceneRoot"][0]
+    raise RuntimeError(f"{TAG} {bp.get_name()}: keine DefaultSceneRoot gefunden")
+
+
+def typ_von(n):
+    return unreal.get_default_object(unreal.load_asset(ESRPG + TYP_QUELLE[n]).generated_class()).get_editor_property("BuildingType")
+
+
 def snap_eintrag(muster, dock, anzahl):
     # STR_SnapSettings ist ein Blueprint-Struct: Python sieht die Felder nicht, darum über Text (Probe (l), 28.10.)
     v = muster.copy()
@@ -77,9 +89,28 @@ for form in nur:
     sm.set_editor_property("relative_rotation", unreal.Rotator(roll=r[0], pitch=r[1], yaw=r[2]))
     sm.set_editor_property("relative_scale3d", unreal.Vector(*s))
     sm.set_editor_property("replicates", True)
+    if fo["eltern"] == "Floor":   # Strohbüschel: Modell ohne Kollision, die Baukollision verschwindet nach dem Bau -> Box für den Hammer
+        if "PickBox" not in teile_:
+            h, fehler = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=wurzel_von(bp), new_class=unreal.BoxComponent, blueprint_context=bp))
+            sds.rename_subobject(h, unreal.Text("PickBox"))
+            teile_ = bauteile(bp)
+        pb = vorlage(bp, teile_["PickBox"][1], "PickBox")
+        b = sm.static_mesh.get_bounding_box()
+        pb.set_editor_property("relative_location", unreal.Vector((b.min.x + b.max.x) / 2 + o[0], (b.min.y + b.max.y) / 2 + o[1], (b.min.z + b.max.z) / 2 + o[2]))
+        pb.set_editor_property("box_extent", unreal.Vector(max(5, (b.max.x - b.min.x) / 2), max(5, (b.max.y - b.min.y) / 2), max(5, (b.max.z - b.min.z) / 2)))
+        pb.set_collision_profile_name("BlockAllDynamic")
+        pb.set_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN, unreal.CollisionResponseType.ECR_IGNORE)
+        pb.set_editor_property("hidden_in_game", True)
     # Baukollision und Stützpunkte (nur wo vorgegeben)
     if form in KOLLISION:
         (c, e) = KOLLISION[form]
+        if "BuildCollision" not in teile_:   # Kinder der Grundklasse (Dachecken, Läden): BP_Building_BaseObject hat keine eigene
+            h, fehler = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=wurzel_von(bp), new_class=unreal.BoxComponent, blueprint_context=bp))
+            sds.rename_subobject(h, unreal.Text("BuildCollision"))
+            teile_ = bauteile(bp)
+            neu_bc = vorlage(bp, teile_["BuildCollision"][1], "BuildCollision")
+            neu_bc.set_editor_property("component_tags", ["BuildComponent", "BuildCollision"])
+            neu_bc.set_collision_profile_name("OverlapAllDynamic")
         bc = vorlage(bp, teile_["BuildCollision"][1], "BuildCollision")
         bc.set_editor_property("relative_location", unreal.Vector(*c))
         bc.set_editor_property("box_extent", unreal.Vector(*e))
@@ -89,7 +120,7 @@ for form in nur:
             if i < len(namen):
                 ob = vorlage(bp, bauteile(bp)[namen[i]][1], namen[i])
             else:
-                wurzel = sdl.get_handle(bauteile(bp)["DefaultSceneRoot"][1]) if "DefaultSceneRoot" in bauteile(bp) else bauteile(bp)["StaticMesh"][0]
+                wurzel = wurzel_von(bp)
                 h, fehler = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=wurzel, new_class=unreal.BoxComponent, blueprint_context=bp))
                 sds.rename_subobject(h, unreal.Text(f"SupportChecker{i + 1}"))
                 ob = vorlage(bp, sds.k2_find_subobject_data_from_handle(h), f"SupportChecker{i + 1}")
@@ -100,13 +131,23 @@ for form in nur:
     cdo = unreal.get_default_object(bp.generated_class())
     snap = cdo.get_editor_property("SnapSettings")
     muster = next(iter(snap.values()), None) or next(iter(unreal.get_default_object(unreal.load_asset(ESRPG + ELTERN["Wall"]).generated_class()).get_editor_property("SnapSettings").values()))
-    neu_snap = {k: v for k, v in snap.items() if not str(k).startswith("Ash")}
+    ohne = set(fo.get("snap_ohne", []))   # z. B. Überstand: keine Dächer andocken lassen (Vorab 28.10., Folge 2)
+    neu_snap = {k: v for k, v in snap.items() if not str(k).startswith("Ash")
+                and re.search(r'SocketName_[^=]*="([^"]*)"', v.export_text()).group(1) not in ohne}
+    for kn, (x, y, z, gier) in VERSCHIEBEN.get(form, {}).items():   # geerbte Bauteile (Tür-Angel, Fenster-Sockel, FloorSocket)
+        bt = bauteile(bp)
+        if kn not in bt:
+            raise RuntimeError(f"{TAG} {name}: geerbtes Bauteil {kn} fehlt")
+        ob = vorlage(bp, bt[kn][1], kn)
+        ob.set_editor_property("relative_location", unreal.Vector(x, y, z))
+        if gier is not None:
+            ob.set_editor_property("relative_rotation", unreal.Rotator(roll=0, pitch=0, yaw=gier))
     for dock, punkte in ANDOCK.get(form, {}).items():
         for i, (x, y, z, gier) in enumerate(punkte, 1):
             kn = f"{dock}{i}"
             bt = bauteile(bp)
             if kn not in bt:
-                wurzel = bt["DefaultSceneRoot"][0] if "DefaultSceneRoot" in bt else bt["StaticMesh"][0]
+                wurzel = wurzel_von(bp)
                 h, fehler = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=wurzel, new_class=unreal.SceneComponent, blueprint_context=bp))
                 sds.rename_subobject(h, unreal.Text(kn))
                 bt = bauteile(bp)
@@ -118,9 +159,12 @@ for form in nur:
     cdo.set_editor_property("SnapSettings", neu_snap)
     if fo["dock"]:
         cdo.set_editor_property("SocketName", fo["dock"])
-    if "ignoriert" in fo:
-        typ = type(cdo.get_editor_property("BuildingType"))
-        cdo.set_editor_property("IgnoredBuildingTypes", [typ(n) for n in fo["ignoriert"]])
+    if "ignoriert" in fo:   # Bautypen über die ESRPG-Klasse, die ihn trägt (Python kennt E_BuildingType nicht unter Namen)
+        cdo.set_editor_property("IgnoredBuildingTypes", [typ_von(n) for n in fo["ignoriert"]])
+    if "bautyp" in fo:
+        cdo.set_editor_property("BuildingType", typ_von(fo["bautyp"]))
+    if "drehen" in fo:
+        cdo.set_editor_property("RotateAngle", float(fo["drehen"]))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     bp.modify()
     ok = eal.save_loaded_asset(bp, only_if_is_dirty=False)

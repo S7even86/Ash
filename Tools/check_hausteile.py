@@ -4,7 +4,7 @@
 #            SnapSettings je Ash-Dock, Baukollision/Stützpunkte laut KOLLISION/STUETZE
 #   tabelle  (ohne Play): je Teil Gegenstand, Bauzeile (Klasse, Modell, Korrektur nicht neutral, Haltbarkeit, Pickup, Aufwerten), Rezept,
 #            Liste, Aufwertkosten, Fenster-Gruppe (WBP_AshHUD.GroupOf), Sperrliste
-# Aufruf: ue_remote.py "G:/Game/Tools/check_hausteile.py klassen|tabelle" --project Ash --timeout 300   (Editor offen, kein Play)
+# Aufruf: ue_remote.py "G:/Game/Tools/check_hausteile.py klassen|tabelle [form,form]" --project Ash --timeout 300   (Editor offen, kein Play)
 import csv
 import io
 import re
@@ -15,6 +15,7 @@ import unreal
 exec(open("G:/Game/Tools/hausteile_plan.py", encoding="utf-8").read())
 TAG = "ASH-HAUSTEILE"
 TEIL = sys.argv[1] if len(sys.argv) > 1 else "klassen"
+NUR = set(sys.argv[2].split(",")) if len(sys.argv) > 2 else None   # optional: nur diese Formen
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft")
 eal = unreal.EditorAssetLibrary
@@ -41,6 +42,8 @@ def bauteile(bp):
 
 def klassen():
     for form, fo in FORMEN.items():
+        if NUR and form not in NUR:
+            continue
         pfad = klasse(form)
         if not eal.does_asset_exist(pfad):
             fehler.append(f"{pfad} fehlt"); continue
@@ -74,6 +77,8 @@ def klassen():
                     fehler.append(f"{form}: {dock}{n} bei {loc} / {rot.yaw:.1f} statt {(x, y, z, gier)}")
                 if [str(t) for t in c.get_editor_property("component_tags")] != ["BuildComponent", dock]:
                     fehler.append(f"{form}: {dock}{n} Tags {list(c.get_editor_property('component_tags'))}")
+        if fo["eltern"] == "Floor" and "PickBox" not in b:
+            fehler.append(f"{form}: PickBox fehlt (Hammer träfe das Strohbüschel nicht)")
         if form in KOLLISION:
             bc = b.get("BuildCollision")
             (cc, ee) = KOLLISION[form]
