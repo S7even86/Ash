@@ -64,12 +64,14 @@ Am 28.10. lief die Fortsetzung A–E ohne S7even. Alles daraus ist ein **Vorschl
 
 ## Offen
 
+**Handtest 28.10. (S7even):** 17 Punkte passt, G2 falsch (Gießkanne in der Hand verdreht → Kapitel 4), C1/E1/F1/G4 später (G4 gehört zum Kapitel Tiere). Pflanzengröße im Beet passt.
+
+
 - **Handtest im Spiel (S7even):** alle Punkte der Handtest-Seite, dazu:
   - Beete: säen, gießen, Nass-Aussehen, Dünger-Einblendung
   - Futterstellen: Finden Hühner und Schweine den Trog?
   - Größe der Bodenmodelle
   - Nährwerte und Verderben
-- **Pflanzengröße im Beet:** Kohl ist 2 m breit, Kürbis 2,8 m, Rübe 1,1 m, Mais 3,6 m hoch. Die Pflanzplätze liegen nur 80 cm auseinander. Vorschlag: im Beet etwa halb so groß.
 - **Gießkanne in der Hand:** noch das ESRPG-Modell.
 - **Unbenutzte Kopien:** `SM_AshCorn_001` und `SM_AshTurnip_001` löschen (nur mit Ja von S7even).
 - **Kein Mörser:** Im Lager liegt kein Mörser-Modell, Station Mörser bleibt ESRPG.
