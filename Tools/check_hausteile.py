@@ -7,6 +7,7 @@
 # Aufruf: ue_remote.py "G:/Game/Tools/check_hausteile.py klassen|tabelle [form,form]" --project Ash --timeout 300   (Editor offen, kein Play)
 import csv
 import json
+import math
 import io
 import re
 import sys
@@ -85,6 +86,13 @@ def klassen():
             (cc, ee) = KOLLISION[form]
             if bc is None or not nah(tuple(bc.get_editor_property("relative_location").to_tuple()), cc) or not nah(tuple(bc.get_editor_property("box_extent").to_tuple()), ee):
                 fehler.append(f"{form}: BuildCollision nicht laut Plan")
+        if form in LAUFRAMPE:
+            if str(sm.get_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN)) != str(unreal.CollisionResponseType.ECR_IGNORE):
+                fehler.append(f"{form}: Modell blockiert die Figur noch (Lauframpe wirkungslos)")
+            for i, (c, e, neigung) in enumerate(LAUFRAMPE[form], 1):
+                r_ = b.get(f"AshLauframpe{i}")
+                if r_ is None or not nah(tuple(r_.get_editor_property("relative_location").to_tuple()), c) or abs(r_.get_editor_property("relative_rotation").pitch - neigung) > 0.1                         or str(r_.get_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN)) != str(unreal.CollisionResponseType.ECR_BLOCK):
+                    fehler.append(f"{form}: AshLauframpe{i} nicht laut Plan")
         if form in STUETZE:
             namen = sorted(n for n in b if n.startswith("SupportChecker"))
             for p_ in STUETZE[form]:
@@ -333,7 +341,8 @@ else:
                         if abs(((t.rotation.rotator().yaw - st["wand_tf"].rotation.rotator().yaw) % 180) - 90) < 1)
             b = bau(welten()[0])
             # Treppe außen (Handtest 28.10.): je Andockart Punkt [1] = Feld vor dem Fundament, oben bündig
-            st["treppe_tf"] = punkte(st["fund"], "AshStairsSocket")[1]
+            # (die Seite ohne Stroh-Wand, damit die Figur oben aufs Fundament laufen kann)
+            st["treppe_tf"] = max(punkte(st["fund"], "AshStairsSocket")[1:], key=lambda t: (t.translation - st["wand_tf"].translation).length())
             for name_, form, stufe, tf, frei in (("Stroh-Wand über Eck", "wall", "Prim", quer, True),
                                                  ("Stroh-Wand auf der Wand", "wall", "Prim", punkte(st["wand"], "WallSocket")[0], True),
                                                  ("Stroh-Wand doppelt", "wall", "Prim", st["wand_tf"], False),
@@ -353,6 +362,11 @@ else:
                 soll(bool(ok) == frei, f"{name_}: setzbar {ok} (erwartet {frei})")
                 b.call_method("CancelBuild")
             bauen("stairs", "Holz", st["treppe_tf"], st["fund"])
+            # halbe Treppe an einer dritten Seite (weder Wand noch ganze Treppe) zum Hinauflaufen
+            waag_ = lambda a, c: ((a.x - c.x) ** 2 + (a.y - c.y) ** 2) ** 0.5
+            st["halb_tf"] = next(t for t in punkte(st["fund"], "AshStairsHalfSocket")[1:]
+                                 if min(waag_(t.translation, st["wand_tf"].translation), waag_(t.translation, st["treppe_tf"].translation)) > 250.0)
+            bauen("stairshalf", "Holz", st["halb_tf"], st["fund"])
 
         def s_treppe():
             t_ = naechstes("stairs", st["treppe_tf"].translation, 5.0)
@@ -364,6 +378,41 @@ else:
                 kopf = t_.get_actor_transform().transform_location(unreal.Vector(-141.0, 0.0, 0.0)) - st["fund"].get_actor_location()
                 soll((kopf.x ** 2 + kopf.y ** 2) ** 0.5 < 200.0, f"Treppe außen steigt zum Fundament: oberes Ende {(kopf.x ** 2 + kopf.y ** 2) ** 0.5:.0f} cm von der Mitte")
 
+        def s_lauf_start(form, tf_):   # 28.10. Handtest: „kann nicht ins Haus laufen“ – Figur unten vor die Treppe stellen, zum Fundament laufen lassen
+            w = welten()[0]
+            pawn = unreal.GameplayStatics.get_player_pawn(w, 0)
+            t_ = naechstes(form, tf_.translation, 5.0).get_actor_transform()
+            for x in range(-250, 176, 25):   # Höhenprofil (Sichtstrahl von oben, trifft Modell-Kollision, nicht die Lauf-Kiste)
+                p_ = t_.transform_location(unreal.Vector(float(x), 0.0, 0.0))
+                hit = unreal.SystemLibrary.line_trace_single(w, p_ + unreal.Vector(0, 0, 600), p_ - unreal.Vector(0, 0, 600), unreal.TraceTypeQuery.ECC_VISIBILITY,
+                                                             False, [pawn], unreal.DrawDebugTrace.NONE, True)
+                tup = hit.to_tuple() if hit else ()
+                vs, a_ = [q for q in tup if isinstance(q, unreal.Vector)], next((q for q in tup if isinstance(q, unreal.Actor)), None)
+                if vs:
+                    print(f"{TAG} Profil {form} x {x}: {vs[0].z - st['fund'].get_actor_location().z - 89.0:.0f} über Oberkante, "
+                          f"{math.degrees(math.acos(max(-1.0, min(1.0, vs[3].z)))):.0f}°, {a_.get_class().get_name() if a_ else ''}")
+            fuss = t_.transform_location(unreal.Vector(260.0, 0.0, 0.0))   # vor dem unteren Ende
+            hit = unreal.SystemLibrary.line_trace_single(w, fuss + unreal.Vector(0, 0, 600), fuss - unreal.Vector(0, 0, 900), unreal.TraceTypeQuery.ECC_VISIBILITY,
+                                                         False, [pawn], unreal.DrawDebugTrace.NONE, True)
+            boden_ = next((q for q in hit.to_tuple() if isinstance(q, unreal.Vector)), fuss)
+            ziel = st["fund"].get_actor_location()
+            st["lauf_dir"] = unreal.Vector(ziel.x - boden_.x, ziel.y - boden_.y, 0.0).normal()
+            pawn.set_actor_location_and_rotation(boden_ + unreal.Vector(0, 0, 100), st["lauf_dir"].rotator(), False, True)
+            # jeden Takt Eingabe wie ein gedrückter Vorwärts-Knopf (STEPS laufen höchstens einen Schritt je Takt); merkt sich,
+            # ob die Figur oben auf dem Fundament war (sonst läuft sie an der freien Gegenseite einfach weiter hinunter)
+            st["oben"] = None
+
+            def schub(dt):
+                pawn.add_movement_input(st["lauf_dir"], 1.0, True)
+                p_, f_ = pawn.get_actor_location(), st["fund"].get_actor_location()
+                if ((p_.x - f_.x) ** 2 + (p_.y - f_.y) ** 2) ** 0.5 < 150.0 and p_.z > f_.z + 89.0 + 40.0:
+                    st["oben"] = p_.z - f_.z - 89.0
+            st["schub"] = unreal.register_slate_post_tick_callback(schub)
+
+        def s_lauf_ziel(was):
+            unreal.unregister_slate_post_tick_callback(st.pop("schub"))
+            soll(st["oben"] is not None, f"Figur läuft die {was} hinauf aufs Fundament (Mitte der Figur {st['oben'] or 0:.0f} über der Oberkante)")
+
         def s_abriss():
             soll(bool(bau(welten()[0]).call_method("TryDestruct", (st["fund"],))), "TryDestruct Fundament")
 
@@ -372,14 +421,45 @@ else:
             soll(naechstes("pillar01", st["pfeiler_tf"].translation, 5.0) is None, "Pfeiler fällt mit dem Fundament (Ash-Andockpunkt)")
             soll(naechstes("wall", st["wand_tf"].translation, 5.0) is None, "Wand fällt mit dem Fundament")
             soll(naechstes("stairs", st["treppe_tf"].translation, 5.0) is None, "Treppe außen fällt mit dem Fundament")
+            soll(naechstes("stairshalf", st["halb_tf"].translation, 5.0) is None, "halbe Treppe außen fällt mit dem Fundament")
 
-        STEPS = [(4.0, s_fundament), (5.0, s_punkte), (6.5, s_stehen), (7.0, s_ecke), (7.8, s_treppe), (8.2, s_abriss), (9.7, s_weg), (10.2, None)]
+        STEPS = [(4.0, s_fundament), (5.0, s_punkte), (6.5, s_stehen), (7.0, s_ecke), (7.8, s_treppe),
+                 (8.0, lambda: s_lauf_start("stairs", st["treppe_tf"])), (12.0, lambda: s_lauf_ziel("Treppe")),
+                 (12.2, lambda: s_lauf_start("stairshalf", st["halb_tf"])), (16.2, lambda: s_lauf_ziel("halbe Treppe")),
+                 (16.4, s_abriss), (17.9, s_weg), (18.4, None)]
+    elif TEIL == "kisten":   # 28.10. S7even: je Stufe eine Kiste mit allen Teilen, höhere Stückzahlen (place_bau_kisten.py)
+        def s_kisten():
+            w = welten()[0]
+            for kenn, stufe in (("Bau_Stroh", "Prim"), ("Bau_Holz", "Holz"), ("Bau_Stein", "Stein")):
+                k = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor) if a.get_actor_label() == "Ash_Test_Kiste_" + kenn), None)
+                if not k:
+                    soll(False, f"Kiste {kenn} fehlt im Play"); continue
+                cc = next(c for c in k.get_components_by_class(unreal.ActorComponent) if c.get_name() == "ContainerComponent")
+                drin = {}
+                for it in cc.get_editor_property("Items"):
+                    t_ = it.export_text()
+                    m = re.search(r'RowName="([^"]+)"', t_)
+                    n = re.search(r"Amount_[^=]*=(\d+)", t_)
+                    if m and n and int(n.group(1)) > 0:
+                        drin[m.group(1)] = drin.get(m.group(1), 0) + int(n.group(1))
+                soll_ = {gegenstand(f, s): (20 if FORMEN[f]["gruppe"] in ("boden", "waende", "dach") else 10) for f, s in teile() if s == stufe}
+                fehlt = sorted(g for g in soll_ if drin.get(g) != soll_[g])
+                soll(not fehlt, f"Kiste {kenn}: {len(drin)} Teile, {sum(drin.values())} Stück (erwartet {len(soll_)} / {sum(soll_.values())})"
+                     + (f", falsch: {fehlt[:5]}" if fehlt else ""))
+        def s_oeffnen():   # ESRPG füllt die Kiste erst beim ersten Öffnen (gemessen: nach 10 s Play noch leer)
+            w = welten()[0]
+            for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor):
+                if a.get_actor_label() in ("Ash_Test_Kiste_Bau_Stroh", "Ash_Test_Kiste_Bau_Holz", "Ash_Test_Kiste_Bau_Stein"):
+                    a.call_method("TryInteract_BPI", (True, pc(w)))
+        STEPS = [(4.0, s_oeffnen), (5.0, s_kisten), (5.5, None)]
     else:
         raise RuntimeError(f"{TAG}: unbekannter Teil {TEIL}")
     VORHER = cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"]))
     cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2 if TEIL == "koop" else 1, "PlayNetMode": "PIE_ListenServer"})))
 
     def aufraeumen():
+        if "schub" in st:
+            unreal.unregister_slate_post_tick_callback(st.pop("schub"))
         cfg.call_method("SetSectionProperties", (*SEC, VORHER))
         for a in [a for a in eas.get_all_level_actors() if "AshPruefHaus" in [str(x) for x in a.tags]]:
             eas.destroy_actor(a)

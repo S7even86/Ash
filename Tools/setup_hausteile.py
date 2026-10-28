@@ -114,6 +114,22 @@ for form in nur:
         bc = vorlage(bp, teile_["BuildCollision"][1], "BuildCollision")
         bc.set_editor_property("relative_location", unreal.Vector(*c))
         bc.set_editor_property("box_extent", unreal.Vector(*e))
+    if form in LAUFRAMPE:   # Modell lässt die Figur durch, unsichtbare Lauf-Kisten tragen sie (nur Pawn blockiert)
+        sm.set_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN, unreal.CollisionResponseType.ECR_IGNORE)
+        for i, (c, e, neigung) in enumerate(LAUFRAMPE[form], 1):
+            kn = f"AshLauframpe{i}"
+            if kn not in bauteile(bp):
+                h, fehler = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=wurzel_von(bp), new_class=unreal.BoxComponent, blueprint_context=bp))
+                sds.rename_subobject(h, unreal.Text(kn))
+            ob = vorlage(bp, bauteile(bp)[kn][1], kn)
+            ob.set_editor_property("relative_location", unreal.Vector(*c))
+            ob.set_editor_property("relative_rotation", unreal.Rotator(roll=0, pitch=neigung, yaw=0))
+            ob.set_editor_property("box_extent", unreal.Vector(*e))
+            ob.set_collision_profile_name("BlockAllDynamic")
+            ob.set_collision_response_to_all_channels(unreal.CollisionResponseType.ECR_IGNORE)
+            ob.set_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN, unreal.CollisionResponseType.ECR_BLOCK)
+            ob.set_editor_property("generate_overlap_events", False)
+            ob.set_editor_property("hidden_in_game", True)
     if form in STUETZE:
         namen = sorted(n for n in bauteile(bp) if n.startswith("SupportChecker"))
         for i, p in enumerate(STUETZE[form]):

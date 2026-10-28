@@ -243,6 +243,19 @@ for _f in ('wall', 'wallv2', 'wallwindow', 'wallwindowv2', 'wallwindowlarge', 'w
 for _f in ('stairs', 'stairshalf', 'stairsdouble', 'stairslong'):
     KOLLISION[_f] = ((0, 0, 0), (95, 95, 145))
 STUETZE = {}    # Form -> [(x, y, z), …] der SupportChecker; alle Formen erben die ESRPG-Stützen (Vorab 28.10.)
+
+
+def _rampe(x0, z0, x1, z1, breite=145.0, dicke=10.0):
+    # unsichtbare Lauf-Kiste, deren Oberseite von (x0, z0) nach (x1, z1) läuft: (Mitte, halbe Maße, Neigung)
+    p = math.atan2(z1 - z0, x1 - x0)
+    mx, mz = (x0 + x1) / 2 - dicke * -math.sin(p), (z0 + z1) / 2 - dicke * math.cos(p)
+    return ((round(mx, 1), 0.0, round(mz, 1)), (round(math.hypot(x1 - x0, z1 - z0) / 2, 1), breite, dicke), round(math.degrees(p), 2))
+
+
+# 28.10. Handtest „kann nicht ins Haus laufen“: Kollision der House-Forge-Treppe ist eine 45°-Schräge, die Figur läuft nur bis 44,8°.
+# Modell lässt die Figur durch (Pawn ignoriert), die Lauf-Kiste trägt sie: oben bündig an der Treppenkante (Holz 144 über der Mitte),
+# unten 40 cm über dem Boden (Treppe innen steht 156 über dem Boden) → knapp 41°. Gilt nur für die ganze Treppe (die anderen sind flacher).
+LAUFRAMPE = {'stairs': [_rampe(-150, 144, 150, -116)]}
 # geerbte Komponenten verschieben: Form -> {Bauteil: (x, y, z, gier oder None)}
 VERSCHIEBEN = {'doorway': {'DoorAxis': (53, 8, -34, None), 'DoorSocket': (0, 0, 0, None)}, 'doorwayarc': {'DoorAxis': (53, 8, -34, None), 'DoorSocket': (0, 0, 0, None)}, 'wallwindow': {'WindowSocket': (24, 7, 3, -90)}, 'wallwindowv2': {'WindowSocket': (24, 7, 3, -90)}, 'ceiling': {'FloorSocket': (0, 0, 3, None)}}
 # Bautyp-Quellen: Name -> ESRPG-Klasse, deren BuildingType gemeint ist (Python sieht E_BuildingType nicht unter Namen)

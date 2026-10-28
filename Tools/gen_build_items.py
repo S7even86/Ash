@@ -64,23 +64,28 @@ rewrite("ash_recipes_slice.csv", "row", recipes)
 
 
 rewrite("ash_recipe_extra.csv", "Row", extra)
-HOLZ_KISTE = {"foundation": 6, "wall": 6, "doorway": 1, "door": 1, "wallwindow": 2, "windowl": 2, "windowr": 2, "ceiling": 4, "roof": 4,
-              "roofendl": 2, "roofendr": 2, "roofcornerout": 1, "roofoverhang": 2, "stairs": 1, "stairsrailings": 2, "pillar01": 4, "railings": 2}
-PRIM_KISTE = {"foundation": 4, "wall": 4, "doorway": 1, "door": 1, "roof": 2, "thatchclump01": 3}
-chest = ";".join([f"{gegenstand(f, 'Holz')}:1:{n}-{n}" for f, n in HOLZ_KISTE.items()]
-                 + [f"{gegenstand(f, 'Prim')}:1:{n}-{n}" for f, n in PRIM_KISTE.items()] + [f"{gegenstand('wall', 'Stein')}:1:4-4"])
+# Test-Kisten (S7even 28.10.: „für alle 3 Arten Stein Holz Stroh jeweils eine Kiste mit den Bauteilen, bitte auch höhere Stückzahlen.
+# die alte Kiste entfernen“): je Stufe alle Teile, Boden/Wände/Dach ein voller Stapel (20), der Rest 10. Ash_Debug_Bauteile behält
+# nur noch die Stationen (Werkbank, Lagerfeuer, Esse …), die es in keiner anderen Kiste gibt – Kiste „Stationen“ (place_bau_kisten.py).
+KISTEN = {s: f"Ash_Debug_Bauteile_{s}" for s in STUFEN}
+
+
+def kiste(stufe):
+    return ";".join(f"{gegenstand(f, s)}:1:{n}-{n}" for f, s in teile() if s == stufe
+                    for n in [20 if FORMEN[f]["gruppe"] in ("boden", "waende", "dach") else 10])
+
+
 WEG = ("Building_BuildingPlan", "Building_Door", "Building_Window", "Ash_Build_")   # alte Bauteile und gesperrte ESRPG-Tür/-Fenster
 
 
 def chest_items(r):
     if r["row"] == "Ash_Debug_Bauteile":
-        rest = [e for e in r["items"].split(";") if not e.startswith(WEG) or e.split(":")[0] in ("Ash_Build_QuenchTrough", "Ash_Build_Bellows",
-                "Ash_Build_Forge", "Ash_Build_Grindstone", "Ash_Build_Anvil")]
-        r["items"] = ";".join([chest] + rest)
+        r["items"] = ";".join(e for e in r["items"].split(";") if not e.startswith(WEG) or e.split(":")[0] in ("Ash_Build_QuenchTrough", "Ash_Build_Bellows",
+                              "Ash_Build_Forge", "Ash_Build_Grindstone", "Ash_Build_Anvil"))
     return r
 
 
-rewrite("ash_loot_slice.csv", "row", [], chest_items)
+rewrite("ash_loot_slice.csv", "row", [{"row": KISTEN[s], "items": kiste(s)} for s in STUFEN], chest_items)
 
 # Rückgabe beim Zerstören (S7even 07.10.: Hammer „Aufheben“ = Teil zurück, „Zerstören“ = Rohstoffe zurück):
 # Bauzeile -> Rezept, dessen Zutaten man beim Zerstören zurückbekommt; liest Tools/add_build_refund.mjs
