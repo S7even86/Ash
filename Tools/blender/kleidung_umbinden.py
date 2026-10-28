@@ -314,11 +314,11 @@ if KOPF:
         kanten, n = nachbarn(o), len(o.data.vertices)
         d = np.zeros((n, 3)); zahl = 0
         for v in o.data.vertices:
-            f = min(1.0, max(0.0, (hz + 0.06 - v.co.z) / 0.06))
+            f = min(1.0, max(0.0, (hz + 0.08 - v.co.z) / 0.06))   # ab 8 cm über dem Kopfgelenk einblenden, unten voll
             if f <= 0 or v.co.y < 0.0:   # nur hinten (+y)
                 continue
             ort, nrm, idx, dist = hals.find_nearest(v.co)
-            if ort is not None and 0.012 < dist < 0.04:   # nur abstehende Teile in der Nähe, nichts zur Schulter ziehen
+            if ort is not None and 0.010 < dist < 0.08:   # abstehende Teile (28.10.: auch weit abstehende Ränder), Ziel nur Kopf/Hals-Netz
                 d[v.index] = tuple((ort + (v.co - ort).normalized() * 0.008 - v.co) * f); zahl += 1
         g = glaetten(d, kanten, n, 6)
         co = np.zeros(n * 3); o.data.vertices.foreach_get("co", co)
