@@ -4,7 +4,7 @@ Ash_Cloth_Linen_Legs,Legs,/Game/Ash/Characters/Player/Kleidung/SK_AshLinen_Pants
 Ash_Cloth_Wool_Body,Body,/Game/Ash/Characters/Player/Kleidung/SK_AshWool_Chest_MH,/Game/Ash/Characters/Player/Kleidung/T_AshClothMask_WoolChest,,"Wollwams: ROG SK_Chest1_Heavy_T1, Lager-Nr. 052 (S7even 27.10.)"
 Ash_Cloth_Wool_Legs,Legs,/Game/Ash/Characters/Player/Kleidung/SK_AshWool_Pants_MH,/Game/Ash/Characters/Player/Kleidung/T_AshClothMask_WoolPants,,"Wollhose: ROG SK_Pants_Heavy_T1_Dark, Lager-Nr. 081 (S7even 27.10.)"
 Ash_Cloth_Leather_Body,Body,/Game/Vendor/Sketchfab/leather_armor_mh/SK_Leather_Chest,/Game/Ash/Characters/Player/Kleidung/T_AshClothMask_TorsoArms,,"Lederwams: Lederrüstung MetaHuman (DevonLux, CC-BY)"
-Ash_Cloth_Leather_Legs,Legs,/Game/Vendor/Sketchfab/leather_armor_mh/SK_Leather_Pants,/Game/Ash/Characters/Player/Kleidung/T_AshClothMask_Legs,,Lederhose
+Ash_Cloth_Leather_Legs,Legs,/Game/Vendor/Sketchfab/leather_armor_mh/SK_Leather_Pants,/Game/Ash/Characters/Player/Kleidung/T_AshClothMask_LeatherPants,,"Lederhose (Maske aus der Hose, 28.10.: Bereichsmaske nahm die Unterschenkel weg)"
 Ash_Cloth_Linen_Feet,Feet,/Game/Ash/Characters/Player/Kleidung/SK_AshLinen_Shoes_MH,/Game/Ash/Characters/Player/Kleidung/T_AshClothMask_LinenShoes,,Schuhe: aus Teil 650 (S7even 27.10.)
 Ash_Cloth_Leather_Feet,Feet,/Game/Vendor/Sketchfab/leather_armor_mh/SK_Leather_Boots,/Game/Ash/Characters/Player/Kleidung/T_AshClothMask_Feet,,Lederstiefel: Füße der Lederrüstung
 Ash_Cloth_Linen_Head,Head,/Game/Ash/Characters/Player/Kleidung/SK_AshLinen_Helm_MH,,,"Leinenhaube zum Testen: ROG SK_Helm0_Medium_T1, Lager-Nr. 003 (S7even 27.10.); blendet das Haar aus, Bart bleibt"
