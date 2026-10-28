@@ -361,7 +361,7 @@ if "seil" in opt:
             im = np.abs((ga - t + math.pi) % (2 * math.pi) - math.pi) < math.radians(4)
             if im.any():   # Innenkante des Gürtels = Stoff in der Falte; Seil liegt darauf, leicht eingesunken
                 innen = float(np.percentile(gr[im], 15)); kante = im & (gr < innen + 0.004)   # Schnalle und Zunge liegen außen -> nur Innenkante für die Höhe
-                pfad.append(Vector((c.x, c.y, float(np.median(g[kante, 2])))) + d * (innen + R + r + 0.003))   # 3 mm Luft: Stoff wölbt sich in Bewegung über die Falte
+                pfad.append(Vector((c.x, c.y, float(np.median(g[kante, 2])))) + d * (innen + R + r + 0.003 + 0.005 * math.cos(t) ** 2))   # 3 mm Luft, an den Seiten (x) bis 8 mm: Stoff wölbt sich dort in Bewegung am stärksten
                 continue
         hit = hb.ray_cast(c + d * 0.24, -d, 0.24)[0]   # Start innerhalb der Arme
         pfad.append(hit + d * (R + r + 0.002) if hit else c + d * 0.15)
