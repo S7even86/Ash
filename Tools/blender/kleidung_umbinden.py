@@ -439,6 +439,22 @@ for o in stuecke:
         if n not in gruppen:
             gruppen[n] = o.vertex_groups.new(name=n)
         return gruppen[n]
+    if o.name == "Seil":   # 28.10.: Seil bekommt die Gewichte des Hemdstoffs darunter, sonst sinkt es an den Seiten in Bewegung ein
+        hemd = stuecke[0]; hw = welt(hemd); hk = KDTree(len(hw))
+        for i, p in enumerate(hw):
+            hk.insert(p, i)
+        hk.balance(); hg = {g.index: g.name for g in hemd.vertex_groups}
+        for v in o.data.vertices:
+            gw = {}
+            for co, idx, dist in hk.find_n(v.co, 4):
+                for ge in hemd.data.vertices[idx].groups:
+                    gw[hg[ge.group]] = gw.get(hg[ge.group], 0.0) + ge.weight / max(dist, 0.002)
+            s = sum(gw.values()) or 1.0
+            for n, w in sorted(gw.items(), key=lambda x: -x[1])[:8]:
+                gruppe(n).add([v.index], w / s, "REPLACE")
+        mod = o.modifiers.new("Armature", "ARMATURE"); mod.object = mh_arm
+        o.parent = mh_arm; o.matrix_parent_inverse = mh_arm.matrix_world.inverted()
+        continue
     for v in o.data.vertices:
         if KOPF:
             gruppe("head").add([v.index], 1.0, "REPLACE"); continue
