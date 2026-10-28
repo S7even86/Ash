@@ -12,6 +12,14 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 args = sys.argv[sys.argv.index("--") + 1:]
+# haende (28.10.): ganze Hände samt Fingern ausblenden (Haut mit Hand-/Fingergewicht >= 0,5) – fertige Handschuhe stehen in ihrer eigenen
+# Fingerhaltung, der Abstandstest fand die Finger nicht, die Haut stach durch
+# knochen=a,b (28.10.): zusätzlich Haut mit diesem Knochengewicht >= 0,5 ausblenden (Namensanfang, z. B. thigh,calf für Hosen)
+KNOCHEN = ["hand", "thumb", "index", "middle", "ring", "pinky"] if "haende" in args else []
+for a in args:
+    if a.startswith("knochen="):
+        KNOCHEN += a.split("=", 1)[1].split(",")
+args = [a for a in args if a != "haende" and not a.startswith("knochen=")]
 STUECK, AUS = args[0], args[1]
 N = int(args[2]) if len(args) > 2 else 1024
 RINGE = int(args[3]) if len(args) > 3 else 2
@@ -41,6 +49,11 @@ for v in me.vertices:
     hit = bvh.ray_cast(p + n * 0.001, n, 0.08)[0]
     nah = bvh.find_nearest(p, 0.008)[0]
     bedeckt.append(hit is not None or nah is not None)
+if KNOCHEN:
+    hg = {g.index for g in koerper.vertex_groups if g.name.split("_")[0] in KNOCHEN}
+    for v in me.vertices:
+        if sum(g.weight for g in v.groups if g.group in hg) >= 0.5:
+            bedeckt[v.index] = True
 nachbarn = [[] for _ in me.vertices]
 for e in me.edges:
     a, b = e.vertices
