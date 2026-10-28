@@ -34,3 +34,20 @@ Urteile: passt / falsch / später. **Ergebnis 28.10. (S7even):** 17 passt, G2 fa
 | G4 | Raum Bauen | Schweine- und Hühnertrog setzen, Rüben bzw. Maisschrot hineinlegen | Leer Holztrog, voll mit Rüben bzw. Körnern; Tiere gehen zum Trog || später: gehört zum Kapitel Tiere (S7even 28.10.) |
 | G5 | Inventar | Samen, Dünger, Gießkanne ansehen und fallen lassen | Eigene Symbole; Saatsäckchen 15 cm, Dünger-Jutesack, Tonkanne (in der Hand noch ESRPG-Kanne) || passt (S7even 28.10.) |
 | G6 | Bau-Menü | Beete, Futterstellen, Pflanzen | Eigene Bau-Symbole || passt (S7even 28.10.) |
+
+## Reste (28.10. nachmittags)
+
+Eigene Seite mit Urteils-Knöpfen: https://claude.ai/artifact/2Kah4yMfMRfUFf8PkaNFrh (Quelle `docs/tests/seiten/essen-reste-handtest.html`, Urteile in der Sammlung `bewertung`). **Vorher:** Editor neu starten (neue Sprachdateien); Englisch im Editor-Play über Edit → Editor Preferences → General → Region & Language → Preview Game Language.
+
+| Nr. | Ort | So geht's | Erwartet | Urteil |
+|---|---|---|---|---|
+| H1 | Inventar, English | Rübe, Rübensamen, Schweinetrog ansehen | „Turnip“, „Turnip Seeds“, „Juicy and tasty turnips …“, „Pigs eat turnips.“; deutsch weiter „Rübe“ | |
+| H2 | Lagerfeuer, English | Ei braten | Rezept und Gegenstand „Cooked Egg“ | |
+| H3 | Inventar | Rüben-Symbol ansehen | Rundum Rand, Blätter nicht abgeschnitten | |
+| W1 | Lager-Karte Essen | Reihen 760–777, 778–786, 787–791 ansehen | Nummern fürs Spiel in die Notiz | |
+| W2 | ROADMAP 14/15 | Reihenfolge wählen | Farming zuerst oder Tiere zuerst | |
+| W3 | Englische Texte | „Turnip“ bestätigen | Turnip passt oder anderes Wort | |
+| W4 | anderer Chat | `L_AshTests` committen lassen | Danach ziehen die Beet-Materialien nach Farming | |
+| G7 | Alchemie-Kessel, Zauber | Dünger herstellen, „Nahrung erschaffen“ wirken | Dünger aus 3 verdorbenem Fleisch + 5 Fasern; Zauber gibt Brombeeren | |
+
+Dazu auf der Seite die offenen Punkte C1, E1, F1 und G4 aus der Tabelle oben.
