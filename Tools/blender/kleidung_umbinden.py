@@ -270,13 +270,15 @@ for ziel in ziele:
     zw = welt(ziel)
     bvh = BVHTree.FromPolygons(zw, [list(p.vertices) for p in ziel.data.polygons])
     luft = ABSTAND if ziel in (gesicht, koerper) else ABSTAND * 1.5
+    # ueber_bis=<z>: über andere Stücke nur unterhalb z schieben (28.10.: Hemd über die Bruche nur unter dem Seil, der hohe Bund riss es sonst darüber auf)
+    bis = float(opt["ueber_bis"]) if "ueber_bis" in opt and ziel not in (gesicht, koerper) else 99.0
     for o in stuecke:
         kanten, n = nachbarn(o), len(o.data.vertices)
         for runde in range(6):   # weich: Bedarf je Punkt, geglättet, mit Verstärkung, damit auch die Spitzen herauskommen
             d = np.zeros((n, 3)); bedarf = 0
             for v in o.data.vertices:
                 ort, nrm, idx, dist = bvh.find_nearest(v.co)
-                if ort is None or dist > 0.06:
+                if ort is None or dist > 0.06 or v.co.z > bis:
                     continue
                 sd = (v.co - ort).dot(nrm)
                 if -0.05 < sd < luft:
@@ -293,7 +295,7 @@ for ziel in ziele:
             geschoben += bedarf
         for v in o.data.vertices:   # Rest hart
             ort, nrm, idx, dist = bvh.find_nearest(v.co)
-            if ort is not None and dist < 0.06 and (v.co - ort).dot(nrm) < luft:
+            if ort is not None and dist < 0.06 and v.co.z <= bis and (v.co - ort).dot(nrm) < luft:
                 v.co = ort + nrm * luft
         o.data.update()
 # unter=<fbx,...>: dieses Stück unter jene legen (Hose unter das Hemd): wo das obere Stück nah ist, Punkt höchstens bis 6 mm unter
