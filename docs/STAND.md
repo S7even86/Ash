@@ -158,6 +158,8 @@ Beim Wechsel Bogen → Schwert: Archiv-Umzug fertiger Unterlagen nach `docs/arch
 
 ## Fertig (kurz, neueste oben)
 
+- 28.10. **Lager ausgemistet und einsortiert** (S7even urteilt auf der Seite https://claude.ai/artifact/3QpAJsa9wotc6eXxNEa9Pa, 275 Ordner erfasst): Megascans-Zips, `Megascans_4k`, Wurzel-Doppel `Brushify`/`EuropeanBeech`, Paragon samt `SampleMap` und `KiteDemo`, alte Sicherung, Screenshots, zwei Import-Ordner nach `G:\AshLager\_Papierkorb` (128 GB); `Nanite_Env_Bundle_1`, `TemplesOfCambodia` und die Wurzel-Teile von `ROG_Modular_Armor` nach `Vendor` (Dateien verschoben + Umleitung in der Lager-`DefaultEngine.ini` + ResavePackages, 0 kaputte Materialien) → `reference/vendor-migrationen.md` 28.10.; **wartet: S7even leert `_Papierkorb` selbst, nachdem das Lager einmal offen war (Sichtungskarte 7 Holz ansehen)**; die übrigen 255 Ordner sind noch nicht beurteilt.
+
 - 28.10. **Essen-Umzug abgenommen** (Handtest S7even, 17 passt): Fleisch, Fisch, Ei, Gemüse, Feldpflanzen, Beete, Samen, Dünger und Futtertröge aus dem Lager nach Ash, Fortsetzung A–E ohne S7even, Mais und Rübe in echter Größe, Ordner `Ash/Items/Farming`, Kapitel 14 Farming und 15 Tiere angelegt → [Bericht](analysis/2026-10-28-essen-umzug-bericht.md).
 
 - 27.10. **Figur-Fenster: Licht, Kamera, Maus** (S7even): feste Belichtung EV100 0,9 statt 0,5 (`setup_figur.py`); Tätowierung/Alter/Schmutz lassen die Kamera stehen; Maus-Drehen ging nie, weil das Hauptmenü „nur Oberfläche“ setzt – Fenster schaltet beim Öffnen auf Spiel und Oberfläche, Zurück wieder auf nur Oberfläche (`add_figur_menu.mjs`). Fenster-Prüfung grün; Maus-Drehen nur von Hand prüfbar (Handtest 23).

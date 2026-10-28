@@ -16,7 +16,7 @@ AUS = "G:/AshLager/AshLager/Saved/kleidung_erfassung.json"
 
 # Pakete in Kartenreihenfolge. ordner: Wurzeln; nur: Pfad-Regex (Fassung wählen); ohne: Pfad-/Namens-Regex zum Ausschließen
 PAKETE = [
-    {"key": "rog_ruestung", "pack": "ROG Rüstung & Kleidung (Atlant)", "ordner": ["/Game/ROG_Modular_Armor/Armor_Cloth/ROG_Male"]},
+    {"key": "rog_ruestung", "pack": "ROG Rüstung & Kleidung (Atlant)", "ordner": ["/Game/Vendor/ROG_Modular_Armor/Armor_Cloth/ROG_Male"]},
     {"key": "rog_roben", "pack": "ROG Roben, Umhänge & Zubehör (Atlant)", "ordner": ["/Game/ROG_Modular_Assets/Accessories_Robes/Characters_ROG_CodeSpartan/ROG_Male"]},
     {"key": "rogue", "pack": "Modular Rogue (Polyphoria, MetaHuman)", "ordner": ["/Game/ModularRogue/CharacterParts_Rogue/Meshes"], "nur": r"/Male/"},
     {"key": "cultist", "pack": "Cultist (Polyphoria, MetaHuman)", "ordner": ["/Game/Cultist/CharacterParts_Cultist/Meshes"]},

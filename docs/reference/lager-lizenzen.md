@@ -407,3 +407,7 @@ Geprüft gegen `docs/fab-library/fab_library_2026-10-06.csv` und `owned-items_20
 | `Vendor/Modular_MedievalTown_WI` | Modular Medieval Town with Interior / Wily Pumpkin | ✅ P, Pro, UEM (Zeile `Modular_MedievalTown_WI` oben) | Dünger-Jutesack, Körner im Futtertrog (Nachtrag 28.10.) |
 
 **Medieval – Vol. 6 – Food and Feast** steht in keinem Fab-Export (letzter Export 06.10., die ZIP kam am 26.10.). Es liegt nur im Lager (`Vendor/MedievalVOL6`), Ash nutzt nichts daraus. Es bleibt ❓: Beim nächsten Fab-Export erneut prüfen.
+
+## Nachtrag 28.10.2026 (Lager ausgemistet, S7even: Urteile auf der Seite https://claude.ai/artifact/3QpAJsa9wotc6eXxNEa9Pa)
+
+Aus dem Lager nach `G:\AshLager\_Papierkorb` verschoben (leert S7even selbst): die drei Quell-Zips `Megascans_IcelandV1–V3_Source.zip`, `Megascans_4k`, die Wurzel-Kopien `Brushify` (nur .blend-Dateien und Umleitungen) und `EuropeanBeech` (volle Kopie, Lager-`DefaultEngine.ini` leitet `/Game/EuropeanBeech/` jetzt auf `Vendor` um), `ParagonProps` (Wurzel und `Vendor`) samt `SampleMap` und `KiteDemo`. Paragon liegt weiter in Ash. Die Sichtungskarten 5, 7 und 8 verlieren dadurch einzelne Paragon- und KiteDemo-Teile.
