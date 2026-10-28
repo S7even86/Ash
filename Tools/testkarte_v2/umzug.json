@@ -17,6 +17,16 @@
   "frei_dorf": "frei: Dorf",
   "frei_zauber": "frei: Zauber"
  },
+ "grundriss": {
+  "_info": "Raster in Metern: jeder Raum ist eine Zelle, dazwischen Wege. Spalte 0 = Westen, Zeile 0 = Norden. Die Mitte liegt am Kartenursprung.",
+  "zelle": 40, "weg": 8,
+  "lage": {
+   "frei_tod": [0, 0], "kampf": [1, 0], "waffen": [2, 0], "bewegung": [3, 0], "frei_zauber": [4, 0],
+   "material": [0, 1], "kleidung": [1, 1], "mitte": [2, 1], "herstellen": [3, 1], "bauen": [4, 1],
+   "frei_dorf": [0, 2], "wasser": [1, 2], "essen": [2, 2], "rohstoffe": [3, 2], "schlafen": [4, 2]
+  },
+  "draussen": [["kampf", "Wolfsfeld, Strecke 120 m", 40, 30]]
+ },
  "regeln": [
   ["^Waffenregal/", "weg", "ESRPG-Low-Poly-Waffen"],
   ["^Lighting/", "weg", "alter Himmel, V2 bekommt den Himmel aus Kapitel 12"],

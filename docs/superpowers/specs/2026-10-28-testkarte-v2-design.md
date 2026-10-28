@@ -47,7 +47,7 @@ Eine neue Testkarte `L_AshTests_V2`, die nach den Kapiteln der [Roadmap](../../R
 | Nr. | Raum | Kapitel | Inhalt |
 |---|---|---|---|
 | 0 | Mitte | – | 2 Startpunkte, Wegweiser, Kiste Startausrüstung |
-| 1 | Kleidung und Figur | 11, 13 | Kleidungskiste, Spiegel-Ecke mit festem Licht und Kamera-Punkt für Nahbilder von vorn, seitlich, hinten |
+| 1 | Kleidung und Figur | 11, 13 | je Rüstungsset ein Kleiderständer, der die Rüstung zeigt, davor je eine Kiste mit genau dieser Rüstung (S7even 28.10.); Spiegel-Ecke mit festem Licht und Kamera-Punkt für Nahbilder von vorn, seitlich, hinten |
 | 2 | Waffen und Werkzeuge | 1, 2, 4 | Tische nach Halter-Ort (Hüfte, Rücken, Hand), Schießstand 10/20/27 m, Tor zur Test-Figur |
 | 3 | Kampf | 2, 8, 10 | Übungspuppen, Banditen-Gruppe (erscheint nur in Spielernähe), Deckung; draußen dahinter Wolfsfeld und lange Kampfstrecke |
 | 4 | Rohstoffe und Ernte | 3, 5 | Bäume je Holzgruppe, Steine, Erz, Kadaver, Pflanzenreihe, kleiner Wald |
@@ -59,6 +59,18 @@ Eine neue Testkarte `L_AshTests_V2`, die nach den Kapiteln der [Roadmap](../../R
 | 10 | Schlafen und Klima | 7, 12 | Bett, Schlafrolle, Dach mit Feuer, Kälte-Feld |
 | 11 | Materialraum | – | Böden, Wände, Blut-Abziehbilder wie bisher |
 | 12–14 | frei | 10 und Phase 2 | Tod/Grab, Dorf, Zauber |
+
+### Grundriss (28.10., auf Wunsch von S7even)
+
+Raster statt Kreis: jeder Raum ist 40 × 40 m, dazwischen 8 m breite Wege, gesamt 248 × 152 m. Jeder Raum hat ein Tor zur Südseite. Die Mitte liegt am Kartenursprung. Lage je Raum steht in `Tools/testkarte_v2/umzug.json` (Abschnitt `grundriss`), die Zeichnung auf der [Raum-Seite](https://claude.ai/artifact/StH9PxVmaAraMvuFerv1Cu).
+
+| | West | | | | Ost |
+|---|---|---|---|---|---|
+| Nord | 12 frei: Tod | 3 Kampf (dahinter draußen Wolfsfeld, Strecke 120 m) | 2 Waffen | 9 Bewegung | 14 frei: Zauber |
+| Mitte | 11 Materialraum | 1 Kleidung | 0 Mitte | 5 Herstellen | 6 Bauen |
+| Süd | 13 frei: Dorf | 8 Wasser | 7 Essen, Tiere, Feld | 4 Rohstoffe | 10 Schlafen und Klima |
+
+Nachbarn mit Absicht: Kampf neben Waffen, Rohstoffe neben Herstellen und Essen, Herstellen neben Bauen, Wasser neben Essen, Kleidung direkt an der Mitte. Die freien Plätze liegen am Rand, damit sie nach außen wachsen können.
 
 ### Bau-Weg (für den späteren Plan)
 
