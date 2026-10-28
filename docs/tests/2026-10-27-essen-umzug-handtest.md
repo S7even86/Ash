@@ -41,13 +41,13 @@ Eigene Seite mit Urteils-Knöpfen: https://claude.ai/artifact/2Kah4yMfMRfUFf8Pka
 
 | Nr. | Ort | So geht's | Erwartet | Urteil |
 |---|---|---|---|---|
-| H1 | Inventar, English | Rübe, Rübensamen, Schweinetrog ansehen | „Turnip“, „Turnip Seeds“, „Juicy and tasty turnips …“, „Pigs eat turnips.“; deutsch weiter „Rübe“ | |
-| H2 | Lagerfeuer, English | Ei braten | Rezept und Gegenstand „Cooked Egg“ | |
-| H3 | Inventar | Rüben-Symbol ansehen | Rundum Rand, Blätter nicht abgeschnitten | |
-| W1 | Lager-Karte Essen | Reihen 760–777, 778–786, 787–791 ansehen | Nummern fürs Spiel in die Notiz | |
-| W2 | ROADMAP 14/15 | Reihenfolge wählen | Farming zuerst oder Tiere zuerst | |
-| W3 | Englische Texte | „Turnip“ bestätigen | Turnip passt oder anderes Wort | |
-| W4 | anderer Chat | `L_AshTests` committen lassen | Danach ziehen die Beet-Materialien nach Farming | |
-| G7 | Alchemie-Kessel, Zauber | Dünger herstellen, „Nahrung erschaffen“ wirken | Dünger aus 3 verdorbenem Fleisch + 5 Fasern; Zauber gibt Brombeeren | |
+| H1 | Inventar, English | Rübe, Rübensamen, Schweinetrog ansehen | „Turnip“, „Turnip Seeds“, „Juicy and tasty turnips …“, „Pigs eat turnips.“; deutsch weiter „Rübe“ | offen (Editor-Neustart nötig) |
+| H2 | Lagerfeuer, English | Ei braten | Rezept und Gegenstand „Cooked Egg“ | offen (Editor-Neustart nötig) |
+| H3 | Inventar | Rüben-Symbol ansehen | Rundum Rand, Blätter nicht abgeschnitten | passt (S7even 28.10.) |
+| W1 | Lager-Karte Essen | Reihen 760–777, 778–786, 787–791 ansehen | Nummern fürs Spiel in die Notiz | offen – S7even fragte, was genau gebraucht wird; Liste (6 Getränke, 6 Stationen, Kochstelle wahlweise) steht seit 28.10. auf der Seite |
+| W2 | ROADMAP 14/15 | Reihenfolge wählen | Farming zuerst oder Tiere zuerst | **Tiere zuerst** (S7even 28.10.) → ROADMAP 14 Tiere, 15 Farming |
+| W3 | Englische Texte | „Turnip“ bestätigen | Turnip passt oder anderes Wort | **Turnip passt** (S7even 28.10.) |
+| W4 | anderer Chat | `L_AshTests` committen lassen | Danach ziehen die Beet-Materialien nach Farming | erledigt (S7even 28.10.), Commit der Karte stand beim Auslesen noch aus |
+| G7 | Alchemie-Kessel, Zauber | Dünger herstellen, „Nahrung erschaffen“ wirken | Dünger aus 3 verdorbenem Fleisch + 5 Fasern; Zauber gibt Brombeeren | später (S7even 28.10.) |
 
-Dazu auf der Seite die offenen Punkte C1, E1, F1 und G4 aus der Tabelle oben.
+Dazu auf der Seite die offenen Punkte C1, E1, F1 und G4 aus der Tabelle oben (28.10. wieder „später“).
