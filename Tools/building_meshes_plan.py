@@ -77,6 +77,12 @@ PLAN = {
         cls=None, parent=None, new=False,
         mesh="/Game/Ash/Items/Bedroll/SM_AshBedroll_001", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 11.0), rot=(0.0, 0.0, 90.0),
         comps={}),
+    # Essen-Umzug A3 (28.10., Vorschlag): Beete aus dem Ultimate-Farming-Pflanzkasten D_02 (Tools/blender_beete.py, Tools/essen_beete.py), Rahmen auf die
+    # ESRPG-Grundfläche (94×94, 94×178, 182×182), Erde in der Mitte bei 19 cm zu den Pflanzsockeln; Dünger-Schicht im BP (FertilizedMesh)
+    **{f"Building_Farming_CropPlot_{g}": dict(
+        cls=None, parent=None, new=False,
+        mesh=f"/Game/Ash/Items/Food/CropPlot/SM_AshCropPlot_{g}", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
+        comps={}) for g in ("Small", "Medium", "Large")},
 }
 
 
