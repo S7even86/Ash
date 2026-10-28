@@ -6,6 +6,7 @@
 #            Liste, Aufwertkosten, Fenster-Gruppe (WBP_AshHUD.GroupOf), Sperrliste
 # Aufruf: ue_remote.py "G:/Game/Tools/check_hausteile.py klassen|tabelle [form,form]" --project Ash --timeout 300   (Editor offen, kein Play)
 import csv
+import json
 import io
 import re
 import sys
@@ -148,7 +149,162 @@ def tabelle():
     fehler.extend(f"{g} nicht auf der Sperrliste" for g in GESPERRT if g not in gesperrt)
 
 
-{"klassen": klassen, "tabelle": tabelle}[TEIL]()
-for e in fehler[:60]:
-    print(f"{TAG} FEHLER {e}")
-print(f"{TAG} {'PASSED' if not fehler else 'FAILED'} ({TEIL}, {len(fehler)} Fehler)")
+# ---------- Play-Teile (Aufgabe 8): aufwerten (1 Spieler), koop (2 Spieler, Listen-Server) ----------
+# Aufruf: bash Tools/run_check.sh "Tools/check_hausteile.py aufwerten|koop" ASH-HAUSTEILE   (L_AshTests offen, kein Play)
+# Prüf-Teile werden vor dem Play in die Editor-Welt gesetzt (Tag AshPruefHaus), danach entfernt; die Karte wird nicht gespeichert.
+DTB = unreal.load_asset(P + "DT_BuildingObjects")
+BC = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent").generated_class()
+ILIB = "/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_ItemsLibrary"
+eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+cfg = unreal.get_default_object(unreal.ConfigSettingsToolset)
+SEC = ("Editor", "LevelEditor", "PlayIn")
+st = {"t": 0.0, "i": 0, "orte": {}}
+
+
+def welten():   # [Server, Gast]
+    return sorted(unreal.EditorLevelLibrary.get_pie_worlds(False), key=lambda w: unreal.GameplayStatics.get_game_mode(w) is None)
+
+
+def pc(w):
+    return unreal.GameplayStatics.get_player_controller(w, 0)
+
+
+def bau(w):
+    return pc(w).get_components_by_class(BC)[0]
+
+
+def mesh(a):
+    m = a.get_component_by_class(unreal.StaticMeshComponent).static_mesh
+    return m.get_name() if m else None
+
+
+def zeile_von(a):
+    return str(a.get_editor_property("BuildingObjectHandle").row_name)
+
+
+def am_ort(w, ort, form):   # Actor-Tags kommen beim Gast nicht an: über Klasse und Ort suchen
+    cls = unreal.load_asset(klasse(form)).generated_class()
+    return [a for a in unreal.GameplayStatics.get_all_actors_of_class(w, cls) if (a.get_actor_location() - ort).length() < 2.0]
+
+
+def geben(w, kosten_):
+    lib = unreal.get_default_object(unreal.load_asset(ILIB).generated_class())
+    inv = pc(w).call_method("GetInventoryContainer_BPI")
+    for k, n in kosten_.items():
+        it = lib.call_method("MakeItemByHandle", kwargs=dict(item_handle=unreal.DataTableRowHandle(data_table=unreal.load_asset(P + "DT_Items"), row_name=k),
+                                                               amount=n, charges=-1, durability=-1.0, decay=-1.0, world_context=w))
+        inv.call_method("TryAddItem", (it,))
+
+
+def setze(name_, form, stufe, ort):
+    a = eas.spawn_actor_from_class(unreal.load_asset(klasse(form)).generated_class(), ort, unreal.Rotator(roll=0, pitch=0, yaw=0))
+    a.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, stufe)))
+    a.set_editor_property("Built", True)
+    a.tags = [unreal.Name("AshPruefHaus")]
+    st["orte"][name_] = (ort, form)
+
+
+def finde(w, name_):
+    ort, form = st["orte"][name_]
+    r = am_ort(w, ort, form)
+    if not r:
+        raise RuntimeError(f"{name_} in {w.get_name()} nicht gefunden")
+    return r[0]
+
+
+def soll(bed, text):
+    print(f"{TAG} {'ok ' if bed else 'FEHLER'} {text}")
+    if not bed:
+        fehler.append(text)
+
+
+def aufwerten_schritt(w, name_):
+    ok = bau(w).call_method("TryUpgrade", (finde(w, name_),))
+    soll(bool(ok), f"{name_}: TryUpgrade -> {ok}")
+
+
+def pruefe_stufe(w, name_, form, stufe, wo="Server"):
+    a = finde(w, name_)
+    if wo == "Server":
+        soll(zeile_von(a) == bauzeile(form, stufe), f"{name_} ({wo}): Zeile {zeile_von(a)} = {bauzeile(form, stufe)}")
+    soll(mesh(a) == MESH[form][stufe], f"{name_} ({wo}): Modell {mesh(a)} = {MESH[form][stufe]}")
+
+
+def vorschau_gast():
+    b = bau(welten()[1])
+    b.call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile("wall", "Stein")),))
+    v = b.get_editor_property("BuildingObject")
+    soll(v is not None and mesh(v) == MESH["wall"]["Stein"], f"Gast-Vorschau Stein-Wand: Modell {mesh(v) if v else None}")
+    b.call_method("CancelBuild")
+
+
+BASIS = unreal.Vector(2600.0, 2000.0, 400.0)   # Raum Bauen, über dem Boden (Aufwerten braucht keine Stütze)
+if TEIL in ("klassen", "tabelle"):
+    {"klassen": klassen, "tabelle": tabelle}[TEIL]()
+    for e in fehler[:60]:
+        print(f"{TAG} FEHLER {e}")
+    print(f"{TAG} {'PASSED' if not fehler else 'FAILED'} ({TEIL}, {len(fehler)} Fehler)")
+else:
+    if not unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshTests"):
+        raise RuntimeError(f"{TAG}: bitte L_AshTests laden (load_testgelaende.py)")
+    for a in [a for a in eas.get_all_level_actors() if "AshPruefHaus" in [str(x) for x in a.tags]]:
+        eas.destroy_actor(a)
+    if TEIL == "aufwerten":
+        setze("prim_wand", "wall", "Prim", BASIS)
+        setze("prim_wand2", "wallv2", "Prim", BASIS + unreal.Vector(500, 0, 0))
+        bedarf = {}
+        for k, n in list(aufwertkosten("wall", "Prim").items()) + list(aufwertkosten("wall", "Holz").items()) + list(aufwertkosten("wallv2", "Prim").items()):
+            bedarf[k] = bedarf.get(k, 0) + n
+        STEPS = [(4.0, lambda: geben(welten()[0], bedarf)),
+                 (4.5, lambda: aufwerten_schritt(welten()[0], "prim_wand")),
+                 (5.5, lambda: pruefe_stufe(welten()[0], "prim_wand", "wall", "Holz")),
+                 (6.0, lambda: aufwerten_schritt(welten()[0], "prim_wand")),
+                 (7.0, lambda: pruefe_stufe(welten()[0], "prim_wand", "wall", "Stein")),
+                 (7.5, lambda: aufwerten_schritt(welten()[0], "prim_wand2")),
+                 (8.5, lambda: pruefe_stufe(welten()[0], "prim_wand2", "wall", "Holz")),
+                 (9.0, None)]
+    elif TEIL == "koop":
+        setze("prim_wand", "wall", "Prim", BASIS)
+        setze("stein_pfeiler", "pillar01", "Stein", BASIS + unreal.Vector(500, 0, 0))
+        STEPS = [(5.0, lambda: pruefe_stufe(welten()[1], "prim_wand", "wall", "Prim", "Gast")),
+                 (5.2, lambda: pruefe_stufe(welten()[1], "stein_pfeiler", "pillar01", "Stein", "Gast")),
+                 (5.5, lambda: geben(welten()[0], aufwertkosten("wall", "Prim"))),
+                 (6.0, lambda: aufwerten_schritt(welten()[0], "prim_wand")),
+                 (7.0, lambda: pruefe_stufe(welten()[0], "prim_wand", "wall", "Holz")),
+                 (9.0, lambda: pruefe_stufe(welten()[1], "prim_wand", "wall", "Holz", "Gast")),
+                 (9.5, vorschau_gast),
+                 (11.0, None)]
+    else:
+        raise RuntimeError(f"{TAG}: unbekannter Teil {TEIL}")
+    VORHER = cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"]))
+    cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2 if TEIL == "koop" else 1, "PlayNetMode": "PIE_ListenServer"})))
+
+    def aufraeumen():
+        cfg.call_method("SetSectionProperties", (*SEC, VORHER))
+        for a in [a for a in eas.get_all_level_actors() if "AshPruefHaus" in [str(x) for x in a.tags]]:
+            eas.destroy_actor(a)
+
+    def takt(dt):
+        try:
+            st["t"] += dt
+            if st["i"] >= len(STEPS):
+                if not les.is_in_play_in_editor():
+                    unreal.unregister_slate_post_tick_callback(h)
+                    aufraeumen()
+                    print(f"{TAG} {'PASSED' if not fehler else 'FAILED'} ({TEIL}, {len(fehler)} Fehler)")
+                return
+            t_, fn = STEPS[st["i"]]
+            if st["t"] < t_:
+                return
+            st["i"] += 1
+            fn() if fn else les.editor_request_end_play()
+        except Exception as e:
+            fehler.append(f"Ausnahme: {e}")
+            print(f"{TAG} FEHLER Ausnahme: {e}")
+            st["i"] = len(STEPS)
+            les.editor_request_end_play()
+
+    les.editor_request_begin_play()
+    h = unreal.register_slate_post_tick_callback(takt)
+    print(f"{TAG} gestartet ({TEIL})")
