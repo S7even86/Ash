@@ -54,7 +54,6 @@ Saved; the HUD reads this setting from package 14.,,fehlt,/Game/Ash/Core/Localiz
 Show the compass at the top centre.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 Full shows all bars and hints. Slim keeps only the essentials. Off hides the HUD except messages.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 Floating numbers on hits. Saved; takes effect from package 14.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
-Rain drops on the camera. Saved; takes effect with the weather rework.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 Esc Back · F Defaults (this page only),,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 Field of view first person,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 How wide the first-person view is (70 to 110 degrees). Applies at once.,,fehlt,/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
@@ -146,38 +145,16 @@ A sharpened stick. Cheap and weak.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataT
 Linen strips with yarrow. Stops bleeding.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Bandage.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 "Rolled-up hides. Sleep and save in the wild, but no fixed return point after death.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Bedroll.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 Fans the fire. Next to the anvil: steel tier.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Bellows.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-Ceiling and floor for the upper storey.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Ceiling.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-A wall with an opening for a door.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_DoorFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-A low railing for edges and stairs.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Fence.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-The load-bearing floor of every house. Needs firm ground.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Foundation.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-A sloped way up onto a foundation.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Ramp.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-A sloped roof of wood and straw.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Roof.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Bauteil aus Balken und Brettern.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Brace.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+"Einfaches Bauteil aus Ästen, Seil und Stroh.",fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Prim_Border.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 A triangular wall under the ridge of the roof.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_RoofWall.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-Stairs to the next storey.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stairs.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-A solid ceiling and floor for the upper storey.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Ceiling.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-A stone wall with an opening for a door.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_DoorFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-A low parapet of stone.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Fence.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-"A masonry floor, far sturdier than wood.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Foundation.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-A masonry way up onto a foundation.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Ramp.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-"A sloped roof of planks, tighter than straw.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Roof.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Gemauertes Bauteil mit Holzbalken.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Border1.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 A triangular stone wall under the ridge of the roof.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_RoofWall.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-Masonry stairs to the next storey.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Stairs.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 A flat half roof of planks.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TopRoof.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-Half a stone ceiling for corners.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleCeiling.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-Half a stone foundation for corners.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleFoundation.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-"Stone wall under a sloped roof, left side.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleWall_Left.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-"Stone wall under a sloped roof, right side.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_TriangleWall_Right.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-A masonry wall with wooden beams.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_Wall.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-A stone wall with an opening for a window.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Stone_WindowFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 A flat half roof of wood and straw.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TopRoof.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-Half a ceiling for corners.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleCeiling.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-Half a foundation for corners and bay windows.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleFoundation.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-"Wall under a sloped roof, left side.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleWall_Left.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-"Wall under a sloped roof, right side.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_TriangleWall_Right.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-A full wall of planks.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_Wall.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-A wall with an opening for a window.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Build_WindowFrame.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 A fired clay jug. Holds 5 sips.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_ClayJug.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 Shaped from clay. Fire it at a campfire or in a kiln.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_ClayJugRaw.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+Am Feuer gegartes Ei. Stillt den Hunger und gibt beim Verdauen etwas Leben zurück.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_CookedEgg.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 A hammer with a copper head for building and repairing.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_CopperHammer.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 A hatchet with a copper blade. Fells trees faster than stone.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_CopperHatchet.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 A hoe with a copper blade. Loosens the soil.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_CopperHoe.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -259,6 +236,7 @@ A bow of tough hardwood with a sinew wrap. Draws stiffer and hits harder than th
 An ancient bow of unknown origin. Its arrows fly far and strike deep.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bow_Legend.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 A simple linen shirt. Airy and hardly warm. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Body_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 A simple linen shirt. Airy and hardly warm. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Body_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+Haube aus grobem Leinen. Hält Kopf und Ohren warm.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Head.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 Simple linen trousers. Airy and hardly warm. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Legs_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 Simple linen trousers. Airy and hardly warm. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Linen_Legs_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 "Long, tough stalks. Made into linen and string.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Flax.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -291,7 +269,6 @@ Tough animal sinew. For bowstrings and bindings.,,fehlt,/Game/EasySurvivalRPG/Bl
 The hard wood of oak and beech. Oak tannins turn hide into leather.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Wood_Oak.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 Spun wool. Keeps you warm even when damp.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Wool.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 The building plan is used to build twig structures. Hold the right mouse button for the ring menu of buildable structures. You can build in unclaimed areas.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_BuildingPlan.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-A vitamin-rich vegetable. The least favourite treat of little pirates!,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Cabbage.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 Fresh clay. Take a shovel and dig up grass to get clay.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Clay.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 Ordinary sand. Use it to make glass: put sand in the furnace and wait.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Sand.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 Lets you place pictures.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Debug_PicturesPlan.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -361,8 +338,6 @@ Eww... do not eat. Surely it's good for something?,,fehlt,/Game/EasySurvivalRPG/
 Spoiled banana. Better not eat it.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Spoiledbanana.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 Spoiled coconut. Better not eat it.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Spoiledcoconut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 A glass bottle. Holds 8 sips.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_WaterJar.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Someone's bone leg. Why hasn't it fallen apart? Could be used as a weapon.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_BoneWeapon_001.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Someone's bone arm. Why hasn't it fallen apart? Could be used as a weapon.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_BoneWeapon_002.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 Sometimes someone's skull and a rotten stick are enough to defend yourself. Quality: fine.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bone_Hammer_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 Sometimes someone's skull and a rotten stick are enough to defend yourself. Quality: masterwork.,,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bone_Hammer_Meister.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 "It looks unreliable, but some kind of sinister magic gives this weapon unprecedented power. Quality: fine.",,fehlt,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bone_Polearm_Gut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0

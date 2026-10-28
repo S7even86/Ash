@@ -1,6 +1,6 @@
 # Prüfung „Zerstören gibt Rohstoffe zurück“ (Tools/add_build_refund.mjs): im Play (Testkarte) zerstört der Host über
-# BP_BuildingComponent.TryDestruct (wie das Hammer-Menü auf dem Server) ein Holzfundament und eine Holzwand:
-# danach sind beide weg und im Inventar liegen 8 bzw. 4 Holz mehr; ein Steinfundament gibt 8 Stein und 4 Holz (Kosten nach ARK, S7even 07.10.).
+# BP_BuildingComponent.TryDestruct (wie das Hammer-Menü auf dem Server) je Stufe ein Fundament und eine Wand (House Forge, Klassen
+# BP_AshBuild_<Teil>, seit 28.10.); danach sind sie weg und im Inventar liegen genau die Herstellkosten (hausteile_plan.kosten).
 # Aufruf: Tools/run_check.sh Tools/check_build_refund.py ASH-BUILDREFUNDCHECK   (Editor offen, kein Play, Karte L_AshTests)
 import unreal
 
@@ -14,11 +14,10 @@ if les.is_in_play_in_editor():
 if not ues.get_editor_world().get_path_name().startswith(MAP):
     raise RuntimeError(f"{TAG}: bitte erst {MAP} laden")
 DT = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects")
-BO = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Modular/"
-# (Zeile, Klasse, erwartete Rückgabe)
-CASES = [("Building_Modular_Foundation", "BP_Building_Foundation", {"Component_Wood": 8, "Component_Stone": 0}),
-         ("Building_Modular_Wall", "BP_Building_Wall", {"Component_Wood": 4, "Component_Stone": 0}),
-         ("Building_Modular_Stone_Foundation", "BP_Building_Foundation", {"Component_Wood": 4, "Component_Stone": 8})]
+exec(open("G:/Game/Tools/hausteile_plan.py", encoding="utf-8").read())
+# (Zeile, Klassenpfad, erwartete Rückgabe)
+CASES = [(bauzeile(f, s), klasse(f), kosten(f, s)) for s in STUFEN for f in ("foundation", "wall")]
+ROHSTOFFE = sorted({k for _r, _c, w in CASES for k in w})
 errs, st = [], {"t": 0.0, "i": 0, "actors": []}
 
 
@@ -35,14 +34,14 @@ def server_pc():
 def count():
     _w, pc = server_pc()
     items = pc.call_method("GetInventoryContainer_BPI").call_method("GetItemList")
-    return {n: sum(int(v) for k, v in (items or {}).items() if str(k) == n) for n in ("Component_Wood", "Component_Stone")}
+    return {n: sum(int(v) for k, v in (items or {}).items() if str(k) == n) for n in ROHSTOFFE}
 
 
 def spawn():
     for a in [a for a in eas.get_all_level_actors() if "AshPruefRefund" in [str(t) for t in a.tags]]:
         eas.destroy_actor(a)
     for i, (row, cls, _w) in enumerate(CASES):
-        c = unreal.load_asset(BO + cls).generated_class()
+        c = unreal.load_asset(cls).generated_class()
         a = eas.spawn_actor_from_class(c, unreal.Vector(-600.0 - 500.0 * i, -1600.0, 2000.0), unreal.Rotator(0, 0, 0))
         a.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=DT, row_name=row))
         a.set_editor_property("Built", True)
@@ -74,7 +73,7 @@ def verify():
     row, _c, want = CASES[st["case"]]
     gone = not unreal.GameplayStatics.get_all_actors_with_tag(w, unreal.Name(f"AshPruefRefund_{st['case']}"))
     now = count()
-    got = {n: now[n] - st["before"][n] for n in now}
+    got = {n: now[n] - st["before"][n] for n in now if now[n] - st["before"][n]}
     print(f"{TAG} {row}: TryDestruct {st['ok']}, weg {gone}, zurück {got} (erwartet {want})")
     if not gone:
         err(f"{row}: nach dem Zerstören noch da")
@@ -82,8 +81,7 @@ def verify():
         err(f"{row}: zurück {got} statt {want}")
 
 
-STEPS = [(4.0, lambda: destruct(0)), (5.0, verify), (5.5, lambda: destruct(1)), (6.5, verify),
-         (7.0, lambda: destruct(2)), (8.0, verify), (8.5, None)]
+STEPS = [x for i in range(len(CASES)) for x in ((4.0 + 1.5 * i, lambda i=i: destruct(i)), (5.0 + 1.5 * i, verify))] + [(4.5 + 1.5 * len(CASES), None)]
 
 
 def tick(dt_):

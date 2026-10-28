@@ -492,6 +492,7 @@ Bedrohungsradius (300) stehen im Angst-Baum. Für Wölfe, Hirsche, Plünderer je
 | Bauverbot (um Ruinen, Spawnpunkte) | `BP_BlockBuildingZone` ins Level ziehen und aufziehen | Jeder Actor mit Trigger-Kollision und Tag `BlockBuildingZone` wirkt genauso |
 | Platzprüfung eines Bauteils | Bauteil-BP › Kollisionskomponenten mit Tag `BuildCollision` | Überlappt im Baumodus etwas davon, ist der Platz rot |
 | Stützprüfung | Bauteil-BP › Kollisionskomponenten mit Tag `CheckSupport`, Preset OverlapAllDynamic | **Alle** müssen Landschaft oder Boden treffen; auf unebenem Brushify-Gelände großzügiger auslegen |
+| House-Forge-Bauteile (seit 28.10.) | siehe **§58** | Quelle `Tools/hausteile_plan.py` |
 | Neues Bauteil | 1. Kind von `BP_Building_BaseObject`, 2. Zeile in `DT_BuildingObjects` (Mesh, Haltbarkeit, Reparatur), 3. Item in `DT_Items` mit Tag `Building` und Handle `Building` auf diese Zeile, 4. in die Bauliste (`DT_BuildingLists`), die das Baumenü lädt | Beim Tausch auf realistische Meshes danach `BuildCollision`, `CheckSupport` und Sockel an die neuen Maße anpassen |
 | Flagge als Baubedingung | noch nicht gebaut. ESRPG-Haken: Interface `BPI_Ownership` (Objekt, das Fremden das Bauen verwehrt) und die Prüfung `CheckBuildStatus` / `TryStartBuildObject` für „ohne Flagge nur Schlafmatte und Lagerfeuer“ | Radius und Ausnahmen werden an der Flagge einstellbar, sobald sie existiert |
 
@@ -2668,3 +2669,20 @@ Karte **nicht** – danach selbst speichern. Die rote Linie über jedem Gegensta
 **Wilde Feldfrüchte** (Mais, Rübe, Kürbis, Paprika, Kohl) sind Sammelpflanzen wie Flachs und Hanf: `Tools/pflanzen_setup.py` (Einträge `Crop_*`;
 `bauen Crop_Corn,…` baut nur diese), Beute `Ash_Wild_*` in `Tools/ash_tables/ash_loot_slice.csv` (wie ESRPG-Wildmais: 1–2 bzw. 2–4 Stück, 33 % Samen).
 Fürs Tal: Foliage-Typen `FT_AshCollectable_Crop_*` in `Ash/Items/Resources` mit dem Foliage-Werkzeug malen; beim Spielen werden sie zu Sammelpflanzen.
+
+## 58. Bauteile House Forge – wo stelle ich was ein? (Kapitel 6 Bauen, 28.10.)
+
+Alle 131 Bauteile (Stroh/Primitiv 49, Holz 41, Stein 41) kommen aus **einer** Quelle: `Tools/hausteile_plan.py` (Formen, Kosten, Gewicht, Haltbarkeit, Aufwerten, Korrektur, Andockpunkte). Plan: `docs/superpowers/plans/2026-10-27-bauteile-house-forge.md`, Messwerte: `docs/analysis/2026-10-28-bauteile-vorabpruefung.md`.
+
+| Was | Wo | Hinweis |
+|---|---|---|
+| Modelle | `Content/Vendor/HouseForge_01/Meshes/{Primitive,Wood,Stone}` | Drehpunkt an der Rasterecke; nicht verschieben, die Korrektur steht in der Tabelle |
+| Klassen (je Form eine, alle Stufen teilen sie) | `Content/Ash/Systems/Building/BP_AshBuild_<Teil>` | Kind der ESRPG-Bauklasse; Andockpunkte `Ash…Socket<n>` (Tags `BuildComponent` + Dockname) und `SnapSettings`; Modell-Bauteil repliziert |
+| Modell, Korrektur, Haltbarkeit, Aufwerten je Stufe | `DT_BuildingObjects`, Zeile `Building_Modular_<Teil>` (alte Holz-/Steinteile) bzw. `Building_Ash_<Stufe>_<Teil>` | **CorrectMeshTransform nie neutral** (ESRPG setzt sie sonst beim Aufwerten nicht neu) |
+| Aufwertkosten | `DT_Blueprints`, `Modular_Stone_<Teil>` bzw. `Ash_Upgrade_<Stufe>_<Teil>` | Unterschied der Herstellkosten |
+| Herstellen | Rezepte `Ash_Recipe_Build_[Prim_|Stone_]<Teil>` | Stroh aus der Hand (Liste Character), Holz Werkbank, Stein Werkbank ab Beruf Holz 2 |
+| Fenster-Gruppen | `Tools/add_windows.mjs` `GROUPS`/`GroupOf` | 11 „Treppen und Rampen“, 12 „Kleinteile“; nur `ONLYFN=EnsureFrames,GroupOf,RegroupRecipes … add_windows.mjs hud` |
+
+**Neues Teil oder Wert ändern:** 1. `Tools/hausteile_plan.py` ändern, `python Tools/hausteile_plan.py --pruefen`. 2. Klassen: `ue_remote.py "G:/Game/Tools/setup_hausteile.py [form]"`, Prüfung `check_hausteile.py klassen`. 3. Symbol: `render_icons.py "<Gegenstand>=<Modellpfad>"`. 4. `python Tools/gen_build_items.py` und `python Tools/build_recipe_info.py` (vorher `export_tables.py` im Editor). 5. Einspielen: `apply_items.py <Zeilen>` → `apply_hausteile.py` → `apply_recipes.py <Rezepte>` → `apply_crafting_lists.py` → `setup_crafting.py` → `apply_loot.py Ash_Debug_Bauteile` → `apply_build_items.py` → `setup_build_refund.py` → `export_tables.py`. 6. Prüfen: `check_hausteile.py tabelle`, `check_build_items.py`, `check_recipe_info.py`, `node Tools/check_disabled.mjs`.
+
+**Fallen:** `setup_crafting.py` speichert betroffene Blueprints mit, auch fremde ungespeicherte (28.10.: `BP_AshPlayerCharacter`) – vorher die Liste ungespeicherter Pakete prüfen. Teile, die beim Abriss mitfallen, geben keine Rohstoffe zurück (nur das Ziel von `TryDestruct`). Alte Spielstände laden ihre Bauteile mit den alten ESRPG-Klassen.
