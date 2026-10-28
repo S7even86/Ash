@@ -53,11 +53,13 @@ meshes = [o for o in neu if o.type == "MESH"]
 lod0 = [o for o in meshes if "_lod" not in o.name.lower() or o.name.lower().endswith("_lod0")]
 stuecke = [o for o in lod0 if not TEILE or o.name.lower().split(".")[0] in TEILE]
 print("UMB Stücke", [o.name for o in stuecke], "Skelett", q_arm.name if q_arm else "keins")
-if KOPF:   # 28.10.: ROG-Mütze besteht aus zwei Hälften, nur deckungsgleich -> beim Anpassen klaffte die Mittelnaht am Hinterkopf auf
+if KOPF or HALS:   # 28.10.: ROG-Mütze (und Wams-Kragen) besteht aus Teilen, nur deckungsgleich -> beim Anpassen klaffte die Mittelnaht am Hinterkopf auf
     import bmesh
     for o in stuecke:
         bm = bmesh.new(); bm.from_mesh(o.data); vor = len(bm.verts)
-        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=max(o.dimensions) / max(o.scale) * 1e-4)
+        mw_ = o.matrix_world   # Wams: nur der Kragen (alles verbinden verklebte Schulterlappen und harte Kanten)
+        nv = bm.verts if KOPF else [v for v in bm.verts if (mw_ @ v.co).z > 1.63]
+        bmesh.ops.remove_doubles(bm, verts=nv, dist=max(o.dimensions) / max(o.scale) * 1e-4)
         print("UMB Naht verbunden", o.name, vor - len(bm.verts), "Punkte"); bm.to_mesh(o.data); bm.free()
 
 
@@ -298,6 +300,8 @@ for ziel in ziele:
     zw = welt(ziel)
     bvh = BVHTree.FromPolygons(zw, [list(p.vertices) for p in ziel.data.polygons])
     luft = ABSTAND if ziel in (gesicht, koerper) else ABSTAND * 1.5
+    if HALS and ziel is gesicht:   # 28.10.: Kragen weiter vom Gesicht weg (S7even)
+        luft = float(opt.get("hals", "1")) if opt.get("hals", "1") != "1" else 0.014
     if ziel.name.startswith("Ohr_"):   # 28.10.: Ohr clippte im Spiel noch etwas durch -> mehr Luft über der Ohrhülle
         luft = 0.014
     # ueber_bis=<z>: über andere Stücke nur unterhalb z schieben (28.10.: Hemd über die Bruche nur unter dem Seil, der hohe Bund riss es sonst darüber auf)
