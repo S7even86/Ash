@@ -327,6 +327,81 @@ if "unter" in opt:
                 print("UMB unter", oben.name, "gezogen:", zahl)
 print("UMB aus der Haut geschoben:", geschoben, "Punkte, Abstand", ABSTAND)
 
+# seil=<z>: Leinenseil statt Gürtel (S7even 28.10.: „man sieht den Gürtel nicht richtig … gerne durch ein Leinenseil ersetzen“).
+# Gedrehte Doppelschnur außen um die Stücke in Höhe z, Knoten vorn links, zwei hängende Enden; UV in einen Fleck der Hose aus demselben
+# Atlas (dunkler Stoff, hebt sich vom hellen Hemd ab), daher kein eigenes Material.
+if "seil" in opt:
+    import bmesh
+    z0, R, r = float(opt["seil"]), 0.0035, 0.0045   # Höhe, Abstand der Stränge zur Mitte, Strangradius
+    hose = next(o for o in meshes if "pants" in o.name.lower())
+    uvs = [l.uv for l in hose.data.uv_layers.active.data]
+    us, vs = sorted(u.x for u in uvs), sorted(u.y for u in uvs)
+    ua, ub = us[len(us) // 2] - 0.01, us[len(us) // 2] + 0.01   # kleiner Fleck mitten im Hosenstoff
+    va, vb = vs[len(vs) // 2] - 0.01, vs[len(vs) // 2] + 0.01
+    sw, sp = [], []
+    for o in stuecke:
+        off = len(sw); sw += welt(o); sp += [[i + off for i in p.vertices] for p in o.data.polygons]
+    hb = BVHTree.FromPolygons(sw, sp)
+    nahe = [p for p in sw if abs(p.z - z0) < 0.02 and abs(p.x) < 0.22]   # nur Rumpf (Ärmel hängen in Ruhelage auf Gürtelhöhe)
+    c = Vector((sum(p.x for p in nahe) / len(nahe), sum(p.y for p in nahe) / len(nahe), z0))
+    pfad = []
+    for k in range(120):
+        t = 2 * math.pi * k / 120
+        d = Vector((math.cos(t), math.sin(t), 0))
+        hit = hb.ray_cast(c + d * 0.24, -d, 0.24)[0]   # Start innerhalb der Arme
+        pfad.append(hit + d * (R + r + 0.002) if hit else c + d * 0.15)
+    for _ in range(4):
+        pfad = [(pfad[i - 1] + pfad[i] * 2 + pfad[(i + 1) % len(pfad)]) / 4 for i in range(len(pfad))]
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.new()
+
+    def rohr(punkte, radius, geschlossen, dreh=0.0):
+        n, ringe = len(punkte), []
+        for i, p in enumerate(punkte):
+            vor, nach = punkte[i - 1] if (geschlossen or i) else p, punkte[(i + 1) % n] if (geschlossen or i < n - 1) else p
+            tan = (nach - vor).normalized(); quer = tan.cross(Vector((0, 0, 1)))
+            if quer.length < 1e-4:
+                quer = tan.cross(Vector((1, 0, 0)))
+            quer.normalize(); hoch = quer.cross(tan)
+            rad = radius(i / max(n - 1, 1)) if callable(radius) else radius
+            ringe.append([bm.verts.new(p + (quer * math.cos(a) + hoch * math.sin(a)) * rad) for a in (2 * math.pi * j / 8 + dreh for j in range(8))])
+        for i in range(n if geschlossen else n - 1):
+            a, b = ringe[i], ringe[(i + 1) % n]
+            for j in range(8):
+                f = bm.faces.new((a[j], a[(j + 1) % 8], b[(j + 1) % 8], b[j]))
+                for l, (du, dv) in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+                    l[uvl].uv = (ua + (ub - ua) * ((j + du) / 8), va + (vb - va) * (((i + dv) % 6) / 6))
+
+    # zwei Stränge, 1,5 Drehungen je 10 cm
+    dichte = 8
+    fein = [pfad[i] + (pfad[(i + 1) % len(pfad)] - pfad[i]) * (s / dichte) for i in range(len(pfad)) for s in range(dichte)]
+    laenge = sum((fein[i] - fein[i - 1]).length for i in range(len(fein)))
+    for s in (0, math.pi):
+        strang = []
+        for i, p in enumerate(fein):
+            phi = s + 2 * math.pi * 15 * laenge * i / len(fein)
+            aus = Vector((p.x - c.x, p.y - c.y, 0)).normalized()
+            strang.append(p + (aus * math.cos(phi) + Vector((0, 0, 1)) * math.sin(phi)) * R)
+        rohr(strang, r, True)
+    # Knoten vorn links (Figur schaut nach -y, links = +x) und zwei hängende Enden über dem Hemd
+    tk = math.radians(-65)
+    kn = min(pfad, key=lambda p: (Vector((p.x - c.x, p.y - c.y, 0)).normalized() - Vector((math.cos(tk), math.sin(tk), 0))).length)
+    aus = Vector((kn.x - c.x, kn.y - c.y, 0)).normalized()
+    bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.013, matrix=Matrix.Translation(kn + aus * 0.006))
+    for lang, quer in ((0.17, -0.012), (0.13, 0.012)):
+        ende = []
+        for k in range(14):
+            q = kn + Vector((0, 0, -lang * k / 13)) + aus.cross(Vector((0, 0, 1))) * quer * k / 13
+            ort, nrm, idx, dist = hb.find_nearest(q)
+            ende.append(ort + nrm * (r * 1.3 + 0.003) if ort is not None and (q - ort).dot(nrm) < r * 1.3 + 0.003 else q)
+        for _ in range(6):   # Einrasten auf das Hemd macht Zacken -> glätten, Anfang am Knoten bleibt
+            ende = [ende[0]] + [(ende[i - 1] + ende[i] * 2 + ende[min(i + 1, len(ende) - 1)]) / 4 for i in range(1, len(ende))]
+        rohr(ende, lambda t: r * 1.3 * (1 - 0.35 * t), False)
+    me = bpy.data.meshes.new("Seil"); bm.to_mesh(me); bm.free()
+    seil = bpy.data.objects.new("Seil", me); bpy.context.collection.objects.link(seil)
+    seil.data.materials.append(stuecke[0].data.materials[0] if stuecke[0].data.materials else None)
+    stuecke.append(seil)
+    print("UMB Seil", len(me.vertices), "Punkte, Länge", round(laenge, 3), "m, Knoten", [round(x, 3) for x in kn])
+
 # 3. Gewichte von der Haut (Kopfteile: alles an head)
 kw = welt(koerper)
 kd = KDTree(len(kw))
