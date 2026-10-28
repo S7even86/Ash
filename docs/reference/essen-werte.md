@@ -51,7 +51,7 @@ dem Magen.“
 | Beeren (Ash) | 8–10 min | unverändert | Verdorbene Beeren |
 | Steinpilz, Hallimasch (Ash) | 15 min | unverändert | Verdorbener Pilz |
 
-Ei und Gemüse verderben nicht. Es gibt keinen passenden verdorbenen Gegenstand für sie, und „verdorbenes Fleisch“ passt nicht (Regel im Plan).
+Eingespielt am 28.10. (`apply_verderben.py`, Sicherungen `backup/DT_Items_Verderben_*`). Ei und Gemüse verderben nicht. Es gibt keinen passenden verdorbenen Gegenstand für sie, und „verdorbenes Fleisch“ passt nicht (Regel im Plan).
 Ein verdorbenes Gemüse wäre ein neuer Gegenstand mit eigenem Modell. Den gibt es erst, wenn S7even ihn will.
 
 Kisten und Keller können das Verderben bremsen: Spalte `DecayFactor` je Behälter (ESRPG-Doku 3.2).
