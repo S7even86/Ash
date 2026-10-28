@@ -149,7 +149,7 @@ def tabelle():
     fehler.extend(f"{g} nicht auf der Sperrliste" for g in GESPERRT if g not in gesperrt)
 
 
-# ---------- Play-Teile (Aufgabe 8): aufwerten (1 Spieler), koop (2 Spieler, Listen-Server) ----------
+# ---------- Play-Teile (Aufgabe 8): aufwerten (1 Spieler), koop (2 Spieler, Listen-Server), setzen (1 Spieler) ----------
 # Aufruf: bash Tools/run_check.sh "Tools/check_hausteile.py aufwerten|koop" ASH-HAUSTEILE   (L_AshTests offen, kein Play)
 # Prüf-Teile werden vor dem Play in die Editor-Welt gesetzt (Tag AshPruefHaus), danach entfernt; die Karte wird nicht gespeichert.
 DTB = unreal.load_asset(P + "DT_BuildingObjects")
@@ -275,6 +275,68 @@ else:
                  (9.0, lambda: pruefe_stufe(welten()[1], "prim_wand", "wall", "Holz", "Gast")),
                  (9.5, vorschau_gast),
                  (11.0, None)]
+    elif TEIL == "setzen":   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
+        ORT = (3000.0, 2600.0)
+
+        def boden(w):
+            hit = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(ORT[0], ORT[1], 60000), unreal.Vector(ORT[0], ORT[1], -60000),
+                                                         unreal.TraceTypeQuery.ECC_VISIBILITY, False, [], unreal.DrawDebugTrace.NONE, True)
+            loc = next((v for v in hit.to_tuple() if isinstance(v, unreal.Vector)), None) if hit else None
+            return loc.z if loc else 0.0
+
+        def bauen(form, stufe, tf, ziel):
+            ok = bau(welten()[0]).call_method("FinishBuild", (unreal.load_asset(klasse(form)).generated_class(),
+                                                               unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, stufe)), tf, ziel))
+            soll(bool(ok), f"FinishBuild {bauzeile(form, stufe)} -> {ok}")
+
+        def naechstes(form, ort, max_=60.0):
+            cls = unreal.load_asset(klasse(form)).generated_class()
+            r = sorted(unreal.GameplayStatics.get_all_actors_of_class(welten()[0], cls), key=lambda a: (a.get_actor_location() - ort).length())
+            return r[0] if r and (r[0].get_actor_location() - ort).length() < max_ else None
+
+        def punkte(a, dock):   # Welt-Lagen der Andockpunkte aus SocketTransforms (Blueprint-Struct, nur als Text lesbar)
+            for k, v in a.get_editor_property("SocketTransforms").items():
+                if str(k) == dock:
+                    t_ = v.export_text()
+                    out = []
+                    # neutrale Drehung lässt Unreal beim Textexport weg -> Rotation optional
+                    for m in re.finditer(r"(?:Rotation=\(X=([-\d.e]+),Y=([-\d.e]+),Z=([-\d.e]+),W=([-\d.e]+)\),)?Translation=\(X=([-\d.e]+),Y=([-\d.e]+),Z=([-\d.e]+)\)", t_):
+                        q = unreal.Quat(*(float(m.group(i)) for i in range(1, 5))) if m.group(1) else unreal.Quat(0.0, 0.0, 0.0, 1.0)
+                        out.append(unreal.Transform(location=unreal.Vector(*(float(m.group(i)) for i in range(5, 8))), rotation=q.rotator()))
+                    return out
+            return []
+
+        def s_fundament():
+            st["fund_ort"] = unreal.Vector(ORT[0], ORT[1], boden(welten()[0]))
+            bauen("foundation", "Holz", unreal.Transform(location=st["fund_ort"]), None)
+
+        def s_punkte():
+            f = naechstes("foundation", st["fund_ort"])
+            soll(f is not None, "Holz-Fundament steht nach FinishBuild")
+            if not f:
+                return
+            st["fund"] = f
+            for dock, n in (("AshPillarSocket", 4), ("AshBorderSocket", 4), ("WallSocket", 4)):
+                soll(len(punkte(f, dock)) == n, f"Fundament {dock}: {len(punkte(f, dock))} Punkte (erwartet {n})")
+            st["pfeiler_tf"], st["wand_tf"] = punkte(f, "AshPillarSocket")[0], punkte(f, "WallSocket")[0]
+            bauen("pillar01", "Holz", st["pfeiler_tf"], f)
+            bauen("wall", "Prim", st["wand_tf"], f)   # gemischte Stufen: Stroh-Wand auf Holz-Fundament
+
+        def s_stehen():
+            st["pfeiler"] = naechstes("pillar01", st["pfeiler_tf"].translation, 5.0)
+            st["wand"] = naechstes("wall", st["wand_tf"].translation, 5.0)
+            soll(st["pfeiler"] is not None, "Pfeiler steht am Ash-Andockpunkt (gestützt, nicht entfernt)")
+            soll(st["wand"] is not None and mesh(st["wand"]) == MESH["wall"]["Prim"], "Stroh-Wand steht auf dem Holz-Fundament")
+
+        def s_abriss():
+            soll(bool(bau(welten()[0]).call_method("TryDestruct", (st["fund"],))), "TryDestruct Fundament")
+
+        def s_weg():
+            soll(naechstes("foundation", st["fund_ort"]) is None, "Fundament weg")
+            soll(naechstes("pillar01", st["pfeiler_tf"].translation, 5.0) is None, "Pfeiler fällt mit dem Fundament (Ash-Andockpunkt)")
+            soll(naechstes("wall", st["wand_tf"].translation, 5.0) is None, "Wand fällt mit dem Fundament")
+
+        STEPS = [(4.0, s_fundament), (5.0, s_punkte), (6.5, s_stehen), (7.0, s_abriss), (8.5, s_weg), (9.0, None)]
     else:
         raise RuntimeError(f"{TAG}: unbekannter Teil {TEIL}")
     VORHER = cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"]))

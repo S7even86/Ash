@@ -44,17 +44,17 @@ FORMEN = {
     "stairsrailingsdouble": dict(teil="StairsRailingDouble", de="Treppengeländer doppelt", en="Double Stair Railing", gruppe="klein", faktor=0.5, eltern="Fence", dock="AshStairsRailingSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Ceiling', 'CeilingTri'], drehen=0),
     "stairsrailingsdoublev2": dict(teil="StairsRailingDouble2", de="Treppengeländer doppelt Variante 2", en="Double Stair Railing Variant 2", gruppe="klein", faktor=0.5, eltern="Fence", dock="AshStairsRailingSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Ceiling', 'CeilingTri'], drehen=0),
     "stairsrailingslong": dict(teil="StairsRailingLong", de="Treppengeländer lang", en="Long Stair Railing", gruppe="klein", faktor=0.5, eltern="Fence", dock="AshStairsRailingSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Ceiling', 'CeilingTri'], drehen=0),
-    "wall": dict(teil="Wall", de="Wand", en="Wall", gruppe="waende", faktor=1, eltern="Wall", dock="WallSocket"),
-    "wallv2": dict(teil="Wall2", de="Wand Variante 2", en="Wall Variant 2", gruppe="waende", faktor=1, eltern="Wall", dock="WallSocket"),
-    "wallwindow": dict(teil="WindowFrame", de="Fensterwand", en="Window Wall", gruppe="waende", faktor=1, eltern="WindowFrame", dock="WallSocket"),
-    "wallwindowv2": dict(teil="WindowFrame2", de="Fensterwand Variante 2", en="Window Wall Variant 2", gruppe="waende", faktor=1, eltern="WindowFrame", dock="WallSocket"),
-    "wallwindowlarge": dict(teil="WindowFrameLarge", de="Fensterwand groß", en="Large Window Wall", gruppe="waende", faktor=1, eltern="WindowFrame", dock="WallSocket"),
-    "wallwindowarc": dict(teil="WindowFrameArc", de="Bogen-Fensterwand", en="Arched Window Wall", gruppe="waende", faktor=1, eltern="WindowFrame", dock="WallSocket"),
-    "doorway": dict(teil="DoorFrame", de="Türrahmen", en="Door Frame", gruppe="waende", faktor=1, eltern="DoorFrame", dock="WallSocket"),
-    "doorwayarc": dict(teil="DoorFrameArc", de="Bogen-Türrahmen", en="Arched Door Frame", gruppe="waende", faktor=1, eltern="DoorFrame", dock="WallSocket"),
-    "walltril": dict(teil="TriangleWall_Left", de="Schrägwand links", en="Sloped Wall Left", gruppe="waende", faktor=0.5, eltern="RoofWallL", dock="WallSocket"),
-    "walltrir": dict(teil="TriangleWall_Right", de="Schrägwand rechts", en="Sloped Wall Right", gruppe="waende", faktor=0.5, eltern="RoofWallR", dock="WallSocket"),
-    "fencefoundation": dict(teil="TimberFrame", de="Balkenrahmen", en="Timber Frame", gruppe="klein", faktor=0.25, eltern="Wall", dock="WallSocket"),
+    "wall": dict(teil="Wall", de="Wand", en="Wall", gruppe="waende", faktor=1, eltern="Wall", dock="WallSocket", ignoriert=['Stairs', 'Fence']),
+    "wallv2": dict(teil="Wall2", de="Wand Variante 2", en="Wall Variant 2", gruppe="waende", faktor=1, eltern="Wall", dock="WallSocket", ignoriert=['Stairs', 'Fence']),
+    "wallwindow": dict(teil="WindowFrame", de="Fensterwand", en="Window Wall", gruppe="waende", faktor=1, eltern="WindowFrame", dock="WallSocket", ignoriert=['Stairs', 'Fence']),
+    "wallwindowv2": dict(teil="WindowFrame2", de="Fensterwand Variante 2", en="Window Wall Variant 2", gruppe="waende", faktor=1, eltern="WindowFrame", dock="WallSocket", ignoriert=['Stairs', 'Fence']),
+    "wallwindowlarge": dict(teil="WindowFrameLarge", de="Fensterwand groß", en="Large Window Wall", gruppe="waende", faktor=1, eltern="WindowFrame", dock="WallSocket", ignoriert=['Stairs', 'Fence']),
+    "wallwindowarc": dict(teil="WindowFrameArc", de="Bogen-Fensterwand", en="Arched Window Wall", gruppe="waende", faktor=1, eltern="WindowFrame", dock="WallSocket", ignoriert=['Stairs', 'Fence']),
+    "doorway": dict(teil="DoorFrame", de="Türrahmen", en="Door Frame", gruppe="waende", faktor=1, eltern="DoorFrame", dock="WallSocket", ignoriert=['Stairs', 'Fence']),
+    "doorwayarc": dict(teil="DoorFrameArc", de="Bogen-Türrahmen", en="Arched Door Frame", gruppe="waende", faktor=1, eltern="DoorFrame", dock="WallSocket", ignoriert=['Stairs', 'Fence']),
+    "walltril": dict(teil="TriangleWall_Left", de="Schrägwand links", en="Sloped Wall Left", gruppe="waende", faktor=0.5, eltern="RoofWallL", dock="WallSocket", ignoriert=['Stairs', 'Fence']),
+    "walltrir": dict(teil="TriangleWall_Right", de="Schrägwand rechts", en="Sloped Wall Right", gruppe="waende", faktor=0.5, eltern="RoofWallR", dock="WallSocket", ignoriert=['Stairs', 'Fence']),
+    "fencefoundation": dict(teil="TimberFrame", de="Balkenrahmen", en="Timber Frame", gruppe="klein", faktor=0.25, eltern="Wall", dock="WallSocket", ignoriert=['Stairs', 'Fence']),
     "railings": dict(teil="Fence", de="Geländer", en="Railing", gruppe="klein", faktor=0.25, eltern="Fence", dock="WallSocket"),
     "railingsv2": dict(teil="Fence2", de="Geländer Variante 2", en="Railing Variant 2", gruppe="klein", faktor=0.25, eltern="Fence", dock="WallSocket"),
     "roof": dict(teil="Roof", de="Dach", en="Roof", gruppe="dach", faktor=1, eltern="Roof", dock="RoofSocket"),
@@ -235,7 +235,8 @@ VERSCHIEBEN = {'doorway': {'DoorAxis': (53, 8, -34, None), 'DoorSocket': (0, 0, 
 # Bautyp-Quellen: Name -> ESRPG-Klasse, deren BuildingType gemeint ist (Python sieht E_BuildingType nicht unter Namen)
 TYP_QUELLE = {"Wall": "Modular/BP_Building_Wall", "DoorFrame": "Modular/BP_Building_DoorFrame", "WindowFrame": "Modular/BP_Building_WindowFrame",
               "RoofWall": "Modular/BP_Building_RoofWall_Left", "RoofWallTop": "Modular/BP_Building_RoofWall_Top", "Ceiling": "Modular/BP_Building_Ceiling",
-              "CeilingTri": "Modular/BP_Building_Ceiling_Triangle", "Roof": "Modular/BP_Building_Roof", "Window": "Placeable/BP_Building_Window"}
+              "CeilingTri": "Modular/BP_Building_Ceiling_Triangle", "Roof": "Modular/BP_Building_Roof", "Window": "Placeable/BP_Building_Window",
+              "Stairs": "Modular/BP_Building_Stairs", "Fence": "Modular/BP_Building_Fence"}
 
 
 def teile():
