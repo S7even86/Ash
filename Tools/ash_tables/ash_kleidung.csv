@@ -13,3 +13,8 @@ Ash_Cloth_Leather_Shoes,Feet,/Game/Ash/Characters/Player/Kleidung/SK_AshLeather_
 Ash_Cloth_Wool_Head,Head,/Game/Ash/Characters/Player/Kleidung/SK_AshLinen_Helm_MH,,/Game/Ash/Characters/Player/Kleidung/MI_AshWool_Helm,Wollmütze: Form der Leinenhaube mit dunkler matter Instanz (S7even 28.10.)
 Ash_Cloth_Leather_Head,Head,/Game/Ash/Characters/Player/Kleidung/SK_AshLeather_Helm_MH,,,Ledermütze: ROG SK_Helm0_Medium_T2 (Lager 6; S7even 28.10.)
 Ash_Cloth_Leather_Hands,Hands,/Game/Ash/Characters/Player/Kleidung/SK_AshLeather_Gloves_MH,/Game/Ash/Characters/Player/Kleidung/T_AshClothMask_LeatherGloves,,Lederhandschuhe: ROG SK_Gloves_08_Type3_Medium_T2 (Lager 236; S7even 28.10.)
+Ash_Cloth_Rogue_Body,Body,/Game/Ash/Characters/Player/Kleidung/SK_AshRogue_Chest_MH,/Game/Ash/Characters/Player/Kleidung/T_AshClothMask_RogueChest,,Schurken-Set Modular Rogue (Polyphoria), Lager 267 (S7even 28.10.: leichte Rüstung)
+Ash_Cloth_Rogue_Legs,Legs,/Game/Ash/Characters/Player/Kleidung/SK_AshRogue_Pants_MH,/Game/Ash/Characters/Player/Kleidung/T_AshClothMask_RoguePants,,Schurken-Set Modular Rogue (Polyphoria), Lager 277
+Ash_Cloth_Rogue_Feet,Feet,/Game/Ash/Characters/Player/Kleidung/SK_AshRogue_Shoes_MH,/Game/Ash/Characters/Player/Kleidung/T_AshClothMask_RogueShoes,,Schurken-Set Modular Rogue (Polyphoria), Lager 278
+Ash_Cloth_Rogue_Hands,Hands,/Game/Ash/Characters/Player/Kleidung/SK_AshRogue_Hands_MH,/Game/Ash/Characters/Player/Kleidung/T_AshClothMask_RogueHands,,Schurken-Set Modular Rogue (Polyphoria), Lager 275 + Armschienen 272
+Ash_Cloth_Rogue_Head,Head,/Game/Ash/Characters/Player/Kleidung/SK_AshRogue_Hood_MH,,,Schurken-Set Modular Rogue (Polyphoria), Lager 265 (Kapuze mit Schulterkragen)

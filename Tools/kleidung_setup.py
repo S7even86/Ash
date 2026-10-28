@@ -346,6 +346,101 @@ elif PART == "material":
     print(TAG, "material", "Kette:", " -> ".join(kette), "| Blend", m.get_editor_property("blend_mode"), "| Masken:", [str(k.get_editor_property("parameter_name")) for k in knoten],
           "| Gesicht unverändert:", unreal.load_asset(SRC_MI).get_editor_property("parent").get_name())
 
+elif PART == "schurke":
+    # S7even 28.10.: leichte Rüstung = Schurken-Set aus Modular Rogue (Polyphoria, Lager 267/277/278/275/272/265), in MetaHuman-Form
+    # gebaut -> kleidung_umbinden.py … direkt; Handschuhe + Armschienen zusammen (kleidung_zusammen.py) auf den Platz Hände.
+    # Polyphoria-Elternmaterial (Farbmasken) bleibt im Lager: Instanzen von M_Armor_ORM mit Farbe/ORM/Normal des Pakets.
+    ORDNER = "/Game/Ash/Characters/Player/Kleidung"
+    TEXORDNER = ORDNER + "/Texturen/Schurke"
+    QUELLE = "G:/Game/Tools/blender/out/kleidung/tex/rogue/"
+    OUT = "G:/Game/Tools/blender/out/kleidung/"
+    ROG = "/Game/Vendor/ROG_Modular_Armor/Common/Materials/M_Armor_ORM"
+    MIS = {"MI_AshRogue_Chest": "T_rogue_chest", "MI_AshRogue_Pants": "T_rogue_pants", "MI_AshRogue_Shoes": "T_rogue_shoes",
+           "MI_AshRogue_Gloves": "T_glove_leather", "MI_AshRogue_Bracer": "T_bracer", "MI_AshRogue_Wraps": "T_bracer_wraps", "MI_AshRogue_Hood": "T_rogue_cloak_01"}
+    # Farbe: Polyphoria färbt über Farbmasken; beim FBX-Export im Lager gebacken (bake_material_inputs SIMPLE) -> tex/rogue_bake.
+    # M_BaseComplex (Wams) backt nicht – dort ist die Grundfarbe schon das fertige Braun.
+    GEBACKEN = {"MI_AshRogue_Pants": "MI_rogue_pants_a_BaseColor_0", "MI_AshRogue_Shoes": "MI_rogue_shoes_01_BaseColor_0", "MI_AshRogue_Gloves": "MI_glove_01_b_BaseColor_0",
+                "MI_AshRogue_Bracer": "MI_bracers_a_BaseColor_0", "MI_AshRogue_Wraps": "MI_wraps_01_a_dark_orange_BaseColor_1", "MI_AshRogue_Hood": "MI_cloak_01_brown_black_BaseColor_0"}
+    # Materialplatz (Teil des Namens) -> Instanz
+    PLATZ = [("rogue_dress", "MI_AshRogue_Chest"), ("pants", "MI_AshRogue_Pants"), ("shoes", "MI_AshRogue_Shoes"), ("glove", "MI_AshRogue_Gloves"),
+             ("bracers", "MI_AshRogue_Bracer"), ("wraps", "MI_AshRogue_Wraps"), ("cloak", "MI_AshRogue_Hood")]
+    MODELLE = ["SK_AshRogue_Chest_MH", "SK_AshRogue_Pants_MH", "SK_AshRogue_Shoes_MH", "SK_AshRogue_Hands_MH", "SK_AshRogue_Hood_MH"]
+    MASKEN = ["RogueChest", "RoguePants", "RogueShoes", "RogueHands"]
+    at = unreal.AssetToolsHelpers.get_asset_tools()
+    mel = unreal.MaterialEditingLibrary
+
+    def bild_import(datei, ziel):
+        t = unreal.AssetImportTask()
+        for k, v in (("filename", datei), ("destination_path", ziel), ("automated", True), ("save", True), ("replace_existing", True)):
+            t.set_editor_property(k, v)
+        at.import_asset_tasks([t])
+        return unreal.load_asset(str(t.get_editor_property("imported_object_paths")[0]))
+
+    for name, stamm in MIS.items():
+        texe = {}
+        for param, endung in (("Diffuse", "_D"), ("ORM", "_ORM"), ("Normal", "_N")):
+            datei = QUELLE + stamm + endung + ".tga"
+            if param == "Diffuse" and name in GEBACKEN:
+                datei = QUELLE.replace("/rogue/", "/rogue_bake/") + GEBACKEN[name] + ".png"
+            tex = bild_import(datei, TEXORDNER)
+            if param == "Normal":
+                tex.set_editor_property("srgb", False); tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
+            elif param == "ORM":
+                tex.set_editor_property("srgb", False); tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
+            eal.save_loaded_asset(tex, only_if_is_dirty=False)
+            texe[param] = tex
+        pfad = f"{ORDNER}/{name}"
+        mi = eal.load_asset(pfad) if eal.does_asset_exist(pfad) else at.create_asset(name, ORDNER, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        mel.set_material_instance_parent(mi, eal.load_asset(ROG))
+        for param, tex in texe.items():
+            mel.set_material_instance_texture_parameter_value(mi, param, tex)
+        mel.set_material_instance_scalar_parameter_value(mi, "Swap ORM Metallic to 1", 0.0)
+        mel.set_material_instance_scalar_parameter_value(mi, "Diffuse Texture Multiply", 1.0)
+        mel.set_material_instance_scalar_parameter_value(mi, "Diffuse Texture Power", 1.0)
+        if name == "MI_AshRogue_Chest":   # ungebacken: Grundfarbe ist heller als im Lager-Foto -> abdunkeln
+            mel.set_material_instance_vector_parameter_value(mi, "Diffuse Color Tint", unreal.LinearColor(0.5, 0.42, 0.36, 1.0))
+        mel.update_material_instance(mi)
+        eal.save_loaded_asset(mi, only_if_is_dirty=False)
+    skel = unreal.load_asset(BODY).get_editor_property("skeleton")
+    mgr = unreal.InterchangeManager.get_interchange_manager_scripted()
+    ss = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
+    for modell in MODELLE:
+        pipe = unreal.InterchangeGenericAssetsPipeline()
+        pipe.get_editor_property("common_skeletal_meshes_and_animations_properties").set_editor_property("skeleton", skel)
+        pipe.get_editor_property("common_meshes_properties").set_editor_property("recompute_tangents", True)
+        pipe.get_editor_property("mesh_pipeline").set_editor_property("build_nanite", False)
+        pipe.get_editor_property("mesh_pipeline").set_editor_property("create_physics_asset", False)
+        pipe.get_editor_property("material_pipeline").set_editor_property("import_materials", False)
+        pipe.get_editor_property("animation_pipeline").set_editor_property("import_animations", False)
+        params = unreal.ImportAssetParameters()
+        params.is_automated = True
+        params.replace_existing = True
+        params.override_pipelines = [unreal.SoftObjectPath(pipe.get_path_name())]
+        mgr.import_asset(ORDNER, unreal.InterchangeManager.create_source_data(f"{OUT}{modell}.fbx"), params)
+        mesh = unreal.load_asset(f"{ORDNER}/{modell}")
+        if not mesh:
+            raise RuntimeError(f"{TAG}: {modell} nicht importiert")
+        neu = []
+        for m in mesh.get_editor_property("materials"):
+            slot = str(m.get_editor_property("material_slot_name"))
+            mi_name = next((mi for teil, mi in PLATZ if teil in slot.lower()), None)
+            if not mi_name:
+                raise RuntimeError(f"{TAG}: {modell} Platz {slot} ohne Instanz")
+            neu.append(unreal.SkeletalMaterial(material_interface=eal.load_asset(f"{ORDNER}/{mi_name}"), material_slot_name=m.get_editor_property("material_slot_name")))
+        mesh.modify()
+        mesh.set_editor_property("materials", neu)
+        eal.save_loaded_asset(mesh, only_if_is_dirty=False)
+        b = mesh.get_imported_bounds()
+        print(TAG, "schurke", modell, "Verts", ss.get_num_verts(mesh, 0), "z", round(b.origin.z - b.box_extent.z, 1), "bis", round(b.origin.z + b.box_extent.z, 1),
+              "Plätze", [(str(x.get_editor_property("material_slot_name")), x.get_editor_property("material_interface").get_name()) for x in neu])
+    for name in MASKEN:
+        tex = bild_import(f"{OUT}masken/T_AshClothMask_{name}.png", ORDNER)
+        tex.set_editor_property("srgb", False)
+        tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
+        tex.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+        eal.save_loaded_asset(tex, only_if_is_dirty=False)
+    print(TAG, "schurke fertig: Masken", MASKEN)
+
 elif PART == "material_haende":
     # 28.10. (S7even: „ich will nicht, dass die Hände durchclippen“): vierte Maske AshMask_Hands ins Hautmaterial – nur ein Sampler und
     # ein Multiply hinter der bestehenden Kette (Body*Legs*Feet), Tattoo-/Schmutz-Schichten des Charakter-Chats bleiben unberührt. Wiederholbar.

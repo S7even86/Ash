@@ -107,7 +107,7 @@ def abbildung(s0, s1, t0, t1):
 
 
 A = {}
-if q_arm:
+if q_arm and "direkt" not in opt:   # direkt (28.10.): Paket steht schon in MetaHuman-Form (Polyphoria „meta“), Punkte bleiben
     KETTEN = [("pelvis", "neck_01"), ("neck_01", "head"), ("clavicle_l", "middle_01_l"), ("clavicle_r", "middle_01_r"),
               ("thigh_l", "ball_l"), ("thigh_r", "ball_r")]
     # 28.10.: Finger als eigene Ketten (Handschuhe: gerade Paket-Finger gegen gekrümmte MetaHuman-Finger)
