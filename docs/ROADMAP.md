@@ -27,6 +27,8 @@ Erst werden die Grundsysteme auf Crimson-Desert-Niveau gebracht, ein Kapitel nac
 | 11 | Charakter-Erstellung vor Spielbeginn (Fenster „Deine Figur“, Figur-Datei, Koop; Frau als eigener Abend) | Mann fertig, Teil 1 + 2 (13 Zeilen, Name, Kulisse, Server-Ereignis), Skript-Prüfungen grün 26.10.; 27.10. verfeinert (Tattoos inkl. Arme, Hals-Schmutz, Licht, Kamera, Maus-Drehen; Alter geparkt); Frau: Grundfigur gebacken, Rest offen | offen (29 Punkte, [Seite](tests/seiten/figur-handtest.html)) | [Übergabe](analysis/2026-10-26-charakter-erstellung-uebergabe.md), [Entwurf](superpowers/specs/2026-10-25-charakter-erstellung-design.md), [Frau](superpowers/specs/2026-10-26-charakter-erstellung-frau-design.md) |
 | 12 | Himmel und Wetter mit Ultra Dynamic Sky (Wettermanager führt, UDS liefert Bild und Ton; 12 Aufgaben) | Bau seit 27.10.: Aufgabe 0 (Probe, Messung) und 1 (Treiber, Koop-Prüfung bestanden) fertig, 2 zum Teil (echte Sonne, Tag und Nacht im Wettermanager), wartet auf Urteil zu den Bildern | – | [Plan](superpowers/plans/2026-10-27-himmel-wetter-uds.md) |
 | 13 | Kleidung am MetaHuman (Körper, Beine, Füße, Kopf; Masken im Körpermaterial, Koop) | Standard-Unterhose abgenommen 27.10.; acht Stücke + Test-Leinenhaube im Spiel, 27.10. Leinen aus Teil 650 und Wolle aus ROG 052/081 auf den MetaHuman umgesetzt, Prüfungen grün (alle, Koop, Wiederbeleben, Laden) | offen ([Handtest](tests/seiten/kleidung-handtest.html) läuft, [Im Spiel](tests/seiten/kleidung-im-spiel.html) wartet auf Urteil) | [Plan](superpowers/plans/2026-10-25-kleidung.md), [Entwurf](superpowers/specs/2026-10-25-kleidung-design.md) |
+| 14 | Farming (Anbau: Beete, Samen, Gießen, Dünger, Wachsen und Ernte der Feldpflanzen, wilde Feldfrüchte; Reihenfolge legt S7even fest) | eigenes Kapitel seit 28.10. (S7even: „Tiere und Farming separat“); Vorarbeit aus dem Essen-Umzug 27./28.10. gebaut (Beete aus Ultimate Farming, Samen, Dünger, Pflanzenstufen, wilde Feldfrüchte, Ordner `Ash/Items/Farming`) | Essen-Handtest 28.10. abgenommen bis auf Verderben und Koop | [Bericht Essen-Umzug](analysis/2026-10-28-essen-umzug-bericht.md) |
+| 15 | Tiere (Hühner, Schweine und weitere Nutztiere, Ställe, Futtertröge, Füttern und Vermehren; Reihenfolge legt S7even fest) | eigenes Kapitel seit 28.10. (S7even); Futtertröge aus dem Essen-Umzug gebaut, Ställe und Tiere noch ESRPG, Nutztier-Pakete nicht gesichtet | Futtertröge mit Tieren offen (Essen-Handtest G4) | [Bericht Essen-Umzug](analysis/2026-10-28-essen-umzug-bericht.md) |
 
 Erledigt aus der alten Roadmap (A–E): Sichern, Testkarte, Abnahme bis auf Block 8, Gegenstands-BPs, Pakete 7c–7e. Alte Roadmap: [08.10.](archiv/2026-10-08-gesamtueberblick-roadmap.md)
 
@@ -59,7 +61,7 @@ Grundlage sind [Konzept V1](konzept/2026-09-28-ash-konzept-v1.md) und die Stufen
 **Stufe P1: Hauptspiel Kapitel 1** (Reihenfolge nach Nutzen)
 1. Ordensruine als Sitz, mit Ausbaustufen.
 2. Kleine Siedlung mit Bewohnern, Berufen, Wachen und Bauhilfe.
-3. Sichtbare Jahreszeiten, dazu Landwirtschaft und Tierhaltung nach Jahreszeit.
+3. Sichtbare Jahreszeiten, dazu Landwirtschaft und Tierhaltung nach Jahreszeit (Grundlagen: Kapitel 14 Farming und 15 Tiere).
 4. Ruf und Dialog-Bedingungen vollständig.
 5. Qualitätsstufen, Nebenhand, Kleidungsschichten, alle Herstell-Stationen.
 6. Reittiere.
