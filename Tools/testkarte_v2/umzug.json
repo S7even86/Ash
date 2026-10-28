@@ -123,12 +123,13 @@
     "info": "Bauernhof"
    },
    "wasser": {
-    "form": "kreis",
+    "form": "rect",
     "x": -60,
     "y": 46,
-    "r": 24,
-    "info": "Teich zum Schwimmen und Angeln",
-    "art": "wasser"
+    "b": 40,
+    "h": 40,
+    "dreh": 0,
+    "info": "Badeteich 40 × 40 m, 5 m tief"
    },
    "bewegung": {
     "form": "rect",
@@ -213,11 +214,11 @@
    },
    {
     "form": "rect",
-    "x": -40,
-    "y": 54,
-    "b": 14,
+    "x": -37,
+    "y": 50,
+    "b": 12,
     "h": 3,
-    "dreh": 20,
+    "dreh": 0,
     "info": "Angelsteg"
    },
    {
@@ -276,8 +277,8 @@
      26
     ],
     [
-     -40,
-     32
+     -39,
+     34
     ]
    ],
    [
@@ -404,12 +405,12 @@
      31
     ],
     [
-     -30,
-     66
+     -32,
+     70
     ],
     [
      -44,
-     76
+     78
     ]
    ],
    [

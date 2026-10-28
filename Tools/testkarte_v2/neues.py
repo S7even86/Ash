@@ -36,14 +36,14 @@ def platte(raum, lx, ly, sx, sy, sz, mat, label, ordner, z0=0):
     a.set_actor_scale3d(unreal.Vector(sx, sy, sz))
     return setzen(a, label, ordner)
 def schild(raum, lx, ly, z, text, label, ordner, groesse=60):
-    for i, gier in enumerate((90, 270)):
-        p = welt(raum, lx, ly); p.z = z
-        a = eas.spawn_actor_from_class(unreal.TextRenderActor, p, unreal.Rotator(0, 0, R[raum].get("dreh", 0) + gier))
-        t = a.text_render
-        t.set_text(unreal.Text(text)); t.set_editor_property("world_size", groesse)
-        t.set_editor_property("text_render_color", unreal.Color(r=40, g=90, b=230, a=255))
-        t.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
-        setzen(a, f"{label}_{i + 1}", ordner)
+    """Ein Schild, die Schrift schaut aus dem Raum nach vorn (Süden, gedreht mit dem Raum)."""
+    p = welt(raum, lx, ly); p.z = z
+    a = eas.spawn_actor_from_class(unreal.TextRenderActor, p, unreal.Rotator(0, 0, R[raum].get("dreh", 0) + 90))
+    t = a.text_render
+    t.set_text(unreal.Text(text)); t.set_editor_property("world_size", groesse)
+    t.set_editor_property("text_render_color", unreal.Color(r=40, g=90, b=230, a=255))
+    t.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
+    setzen(a, label, ordner)
 
 def kleiderstaender():
     n = 0
