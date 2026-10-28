@@ -182,7 +182,11 @@ ANDOCK = {
                    # (oberes Ende bei −x); oben bündig mit der Fundament-Oberkante: ganze Treppe 300 tiefer, halbe 150 tiefer als die Mitte
                    'AshStairsSocket': [(0, 0, 245, 0), (300, 0, -55, 0), (-300, 0, -55, 180), (0, 300, -55, 90), (0, -300, -55, -90)],
                    'AshStairsHalfSocket': [(0, 0, 245, 0), (300, 0, 95, 0), (-300, 0, 95, 180), (0, 300, 95, 90), (0, -300, 95, -90)]},
-    'foundationtri': {'AshPillarSocket': [(0, -173.2, 85, 0), (150, 86.6, 85, 0), (-150, 86.6, 85, 0)], 'AshBorderSocket': [(-150, 136.6, 35, 90), (193.3, 61.6, 35, -30), (-43.3, -198.2, 35, 210)]},
+    'foundationtri': {'AshPillarSocket': [(0, -173.2, 85, 0), (150, 86.6, 85, 0), (-150, 86.6, 85, 0)], 'AshBorderSocket': [(-150, 136.6, 35, 90), (193.3, 61.6, 35, -30), (-43.3, -198.2, 35, 210)],
+                      # 28.10. Handtest „Treppe snappt nicht an den Dreiecksfundamenten“: je Seite ein Feld davor (Kante 86,6 + 150 von der Mitte),
+                      # Gier = Richtung nach außen, Höhen wie am Fundament; innen keine Treppe (300er-Treppe passt nicht ins Dreieck)
+                      'AshStairsSocket': [(0, 236.6, -55, 90), (204.9, -118.3, -55, -30), (-204.9, -118.3, -55, 210)],
+                      'AshStairsHalfSocket': [(0, 236.6, 95, 90), (204.9, -118.3, 95, -30), (-204.9, -118.3, 95, 210)]},
     'ceiling': {'AshPillarSocket': [(150, 150, 0, 0), (150, -150, 0, 0), (-150, 150, 0, 0), (-150, -150, 0, 0)],
                 'AshStairsSocket': [(0, 0, 160, 0)], 'AshStairsHalfSocket': [(0, 0, 160, 0)]},   # wie ESRPG-StairsSocket der Decke
     'ceilingtri': {'AshPillarSocket': [(0, -173.2, 0, 0), (150, 86.6, 0, 0), (-150, 86.6, 0, 0)]},

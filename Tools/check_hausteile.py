@@ -423,10 +423,32 @@ else:
             soll(naechstes("stairs", st["treppe_tf"].translation, 5.0) is None, "Treppe außen fällt mit dem Fundament")
             soll(naechstes("stairshalf", st["halb_tf"].translation, 5.0) is None, "halbe Treppe außen fällt mit dem Fundament")
 
+        def s_dreieck():   # 28.10. Handtest: „die treppe snappt nicht an den dreiecksfundamenten“ – Dreieck dort, wo das Fundament stand
+            bauen("foundationtri", "Holz", unreal.Transform(location=st["fund_ort"]), None)
+
+        def s_dreieck_treppe():
+            f = naechstes("foundationtri", st["fund_ort"])
+            soll(f is not None, "Holz-Dreieck-Fundament steht")
+            if not f:
+                return
+            b = bau(welten()[0])
+            for dock, form in (("AshStairsSocket", "stairs"), ("AshStairsHalfSocket", "stairshalf")):
+                pk = punkte(f, dock)
+                soll(len(pk) == 3, f"Dreieck {dock}: {len(pk)} Punkte (erwartet 3)")
+                for i, tf in enumerate(pk):
+                    b.call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, "Holz")),))
+                    v = b.get_editor_property("BuildingObject")
+                    v.set_actor_location_and_rotation(tf.translation, tf.rotation.rotator(), False, True)
+                    ok = v.call_method("CheckBuildStatus", (None,))
+                    b.call_method("CancelBuild")
+                    kopf = tf.transform_location(unreal.Vector(-150.0, 0.0, 0.0)) - f.get_actor_location()   # oberes Ende der Treppe
+                    k_ = (kopf.x ** 2 + kopf.y ** 2) ** 0.5
+                    soll(bool(ok) and abs(k_ - 86.6) < 5.0, f"{form} am Dreieck Seite {i + 1}: setzbar {ok}, oberes Ende {k_:.0f} cm von der Mitte (Kante 87)")
+
         STEPS = [(4.0, s_fundament), (5.0, s_punkte), (6.5, s_stehen), (7.0, s_ecke), (7.8, s_treppe),
                  (8.0, lambda: s_lauf_start("stairs", st["treppe_tf"])), (12.0, lambda: s_lauf_ziel("Treppe")),
                  (12.2, lambda: s_lauf_start("stairshalf", st["halb_tf"])), (16.2, lambda: s_lauf_ziel("halbe Treppe")),
-                 (16.4, s_abriss), (17.9, s_weg), (18.4, None)]
+                 (16.4, s_abriss), (17.9, s_weg), (18.1, s_dreieck), (19.0, s_dreieck_treppe), (19.5, None)]
     elif TEIL == "kisten":   # 28.10. S7even: je Stufe eine Kiste mit allen Teilen, höhere Stückzahlen (place_bau_kisten.py)
         def s_kisten():
             w = welten()[0]
