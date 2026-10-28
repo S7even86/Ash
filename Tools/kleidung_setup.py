@@ -880,6 +880,99 @@ elif PART == "stuecke_2710":
         eal.save_loaded_asset(tex, only_if_is_dirty=False)
     print(TAG, "stuecke_2710 fertig: Masken", MASKEN)
 
+elif PART == "stuecke_2810":
+    # S7even 28.10.: Wollstiefel = Krieger-Paket SK_UE5_Fantasy_Hero_Shoes (693), Lederschuhe = Moore SKM_Civilian_Shoes_A_MH (623),
+    # Ledermütze = ROG SK_Helm0_Medium_T2 (6), Wollmütze = Form der Leinenmütze mit dunkler, matter Instanz, Lederhandschuhe = ROG
+    # SK_Gloves_08_Type3_Medium_T2 (236, nur Modell – Platz Hände fehlt noch). Umgebunden mit Tools/blender/kleidung_umbinden.py.
+    ORDNER = "/Game/Ash/Characters/Player/Kleidung"
+    TEXORDNER = ORDNER + "/Texturen"
+    OUT = "G:/Game/Tools/blender/out/kleidung/"
+    ROG = "/Game/Vendor/ROG_Modular_Armor/Common/Materials/M_Armor_ORM"
+    PBR = "/InterchangeAssets/Materials/PBRSurfaceMaterial_MR"
+    # Name: (Eltern, {Textur-Parameter: Datei}, {Skalar: Wert}); Datei ohne Endung = schon importiert (Texturen-Ordner)
+    MIS = {
+        "MI_AshLeather_Gloves": (ROG, {"Diffuse": "T_Gloves_07_08_09_10_m3_set_BlackWhite_D.tga", "ORM": "T_Gloves_07_08_09_10_ORM.tga", "Normal": "T_Gloves_07_08_09_10_N.png"},
+                                 {"Diffuse Texture Multiply": 1.5, "Diffuse Texture Power": 1.1}),
+        # Stiefel und Schuhe auch über M_Armor_ORM: dort gibt es einen Farbton (Moore färbt im Original über eine Maske, roh ist es grell orange)
+        "MI_AshWool_Boots": (ROG, {"Diffuse": "T_Fantasy_Hero_Albedo_01.tga", "Normal": "T_Fantasy_Hero_Normals.tga"},
+                             {"Diffuse Texture Power": 1.4, "Swap ORM Roughness to 1": 0.9, "Swap ORM Metallic to 1": 0.0, "Diffuse Color Tint": (0.45, 0.4, 0.36)}),
+        "MI_AshLeather_Shoes": (ROG, {"Diffuse": "T_AshLeather_Shoes_D.png",   # Moore-Farbe entsättigt und abgedunkelt (roh grell orange)
+                                 "Normal": "T_Civilian_Shoe_A_Normal.tga"},
+                                {"Diffuse Texture Power": 1.0, "Swap ORM Roughness to 1": 0.55, "Swap ORM Metallic to 1": 0.0, "Diffuse Color Tint": (1.0, 1.0, 1.0)}),
+        "MI_AshWool_Helm": (ROG, {"Diffuse": "T_GS_Helm_T1_2_m1_D", "ORM": "T_GS_Helm_T1_2_m1_ORM", "Normal": "T_GS_Helm_T1_2_m1_N"},
+                            {"Diffuse Texture Multiply": 0.55, "Diffuse Texture Power": 1.2, "Swap ORM Roughness to 1": 0.9}),
+        "MI_AshLeather_Helm": (ROG, {"Diffuse": "T_GS_Helm_T1_2_m1_D", "ORM": "T_GS_Helm_T1_2_m1_ORM", "Normal": "T_GS_Helm_T1_2_m1_N"},
+                               {"Diffuse Texture Multiply": 0.85, "Diffuse Texture Power": 1.25, "Swap ORM Roughness to 1": 0.3, "Diffuse Color Tint": (0.6, 0.38, 0.22)}),
+    }
+    MODELLE = {"SK_AshLeather_Gloves_MH": "MI_AshLeather_Gloves", "SK_AshWool_Boots_MH": "MI_AshWool_Boots", "SK_AshLeather_Shoes_MH": "MI_AshLeather_Shoes",
+               "SK_AshLeather_Helm_MH": "MI_AshLeather_Helm"}
+    MASKEN = ["WoolBoots", "LeatherShoes"]
+    at = unreal.AssetToolsHelpers.get_asset_tools()
+    mel = unreal.MaterialEditingLibrary
+
+    def bild_import(datei, ziel):
+        t = unreal.AssetImportTask()
+        for k, v in (("filename", datei), ("destination_path", ziel), ("automated", True), ("save", True), ("replace_existing", True)):
+            t.set_editor_property(k, v)
+        at.import_asset_tasks([t])
+        return unreal.load_asset(str(t.get_editor_property("imported_object_paths")[0]))
+
+    for name, (eltern, texe, skalare) in MIS.items():
+        pfad = f"{ORDNER}/{name}"
+        mi = eal.load_asset(pfad) if eal.does_asset_exist(pfad) else at.create_asset(name, ORDNER, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        mel.set_material_instance_parent(mi, eal.load_asset(eltern))
+        for param, datei in texe.items():
+            if "." in datei:
+                tex = bild_import(OUT + "tex/" + datei, TEXORDNER)
+                if "Normal" in param:
+                    tex.set_editor_property("srgb", False); tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_NORMALMAP)
+                elif param in ("ORM", "AmbientOcclusionMap", "MetallicMap", "RoughnessMap"):
+                    tex.set_editor_property("srgb", False); tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
+                eal.save_loaded_asset(tex, only_if_is_dirty=False)
+            else:
+                tex = eal.load_asset(f"{TEXORDNER}/{datei}")
+            mel.set_material_instance_texture_parameter_value(mi, param, tex)
+        for param, wert in skalare.items():
+            if isinstance(wert, tuple):
+                mel.set_material_instance_vector_parameter_value(mi, param, unreal.LinearColor(*wert, 1.0))
+            else:
+                mel.set_material_instance_scalar_parameter_value(mi, param, wert)
+        mel.update_material_instance(mi)
+        eal.save_loaded_asset(mi, only_if_is_dirty=False)
+        print(TAG, "stuecke_2810 Instanz", name)
+    skel = unreal.load_asset(BODY).get_editor_property("skeleton")
+    mgr = unreal.InterchangeManager.get_interchange_manager_scripted()
+    ss = unreal.get_editor_subsystem(unreal.SkeletalMeshEditorSubsystem)
+    for modell, mat in MODELLE.items():
+        pipe = unreal.InterchangeGenericAssetsPipeline()
+        pipe.get_editor_property("common_skeletal_meshes_and_animations_properties").set_editor_property("skeleton", skel)
+        pipe.get_editor_property("common_meshes_properties").set_editor_property("recompute_tangents", True)
+        pipe.get_editor_property("mesh_pipeline").set_editor_property("build_nanite", False)
+        pipe.get_editor_property("mesh_pipeline").set_editor_property("create_physics_asset", False)
+        pipe.get_editor_property("material_pipeline").set_editor_property("import_materials", False)
+        pipe.get_editor_property("animation_pipeline").set_editor_property("import_animations", False)
+        params = unreal.ImportAssetParameters()
+        params.is_automated = True
+        params.replace_existing = True
+        params.override_pipelines = [unreal.SoftObjectPath(pipe.get_path_name())]
+        mgr.import_asset(ORDNER, unreal.InterchangeManager.create_source_data(f"{OUT}{modell}.fbx"), params)
+        mesh = unreal.load_asset(f"{ORDNER}/{modell}")
+        if not mesh:
+            raise RuntimeError(f"{TAG}: {modell} nicht importiert")
+        mi = eal.load_asset(f"{ORDNER}/{mat}")
+        mesh.modify()
+        mesh.set_editor_property("materials", [unreal.SkeletalMaterial(material_interface=mi, material_slot_name=m.get_editor_property("material_slot_name")) for m in mesh.get_editor_property("materials")])
+        eal.save_loaded_asset(mesh, only_if_is_dirty=False)
+        b = mesh.get_imported_bounds()
+        print(TAG, "stuecke_2810", modell, "Verts", ss.get_num_verts(mesh, 0), "z", round(b.origin.z - b.box_extent.z, 1), "bis", round(b.origin.z + b.box_extent.z, 1), "Material", mi.get_name())
+    for name in MASKEN:
+        tex = bild_import(f"{OUT}masken/T_AshClothMask_{name}.png", ORDNER)
+        tex.set_editor_property("srgb", False)
+        tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
+        tex.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+        eal.save_loaded_asset(tex, only_if_is_dirty=False)
+    print(TAG, "stuecke_2810 fertig: Masken", MASKEN)
+
 elif PART == "leeren":
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     n = 0

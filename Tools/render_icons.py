@@ -156,8 +156,13 @@ def import_png(path, name):
 
 done, failed = [], []
 for row, mesh_path in jobs:
+    mesh_path, _, mat_path = mesh_path.partition("@")   # Zeile=/Game/Modell@/Game/Material: anderes Material (28.10.: Wollmütze = Form der Leinenhaube)
     mesh = unreal.load_asset(mesh_path)
     act = eas.spawn_actor_from_object(mesh, stage, unreal.Rotator(0, 0, 0)) if mesh else None
+    if act and mat_path:
+        for c in act.get_components_by_class(unreal.MeshComponent):
+            for i in range(c.get_num_materials()):
+                c.set_material(i, unreal.load_asset(mat_path))
     if not act:
         failed.append((row, "spawn")); print(f"{TAG} {row}: Modell {mesh_path} nicht spawnbar"); continue
     try:

@@ -110,6 +110,8 @@ A = {}
 if q_arm:
     KETTEN = [("pelvis", "neck_01"), ("neck_01", "head"), ("clavicle_l", "middle_01_l"), ("clavicle_r", "middle_01_r"),
               ("thigh_l", "ball_l"), ("thigh_r", "ball_r")]
+    # 28.10.: Finger als eigene Ketten (Handschuhe: gerade Paket-Finger gegen gekrümmte MetaHuman-Finger)
+    KETTEN += [(f"{f}_01_{s_}", f"{f}_03_{s_}") for s_ in "lr" for f in ("index", "middle", "ring", "pinky", "thumb")]
     for anfang, ende in KETTEN:
         qp, mp = kette_pfad(k_arm, anfang, ende), kette_pfad(mh_arm, anfang, ende)
         if not qp or not mp:
@@ -231,6 +233,24 @@ for o in stuecke:
         v.co = ws[i]
     o.data.update()
 
+# zehen: Schuhspitze bis vor die MetaHuman-Zehen strecken (28.10.: Fuß des Pakets kürzer, Zehen stachen vorn heraus); vorn = -y
+if "zehen" in opt:
+    kw_ = welt(koerper)
+    for s_ in "lr":
+        bl = kopf_pos(mh_arm, "ball_" + s_); seite = 1 if bl.x > 0 else -1
+        fuss = [p for p in kw_ if p.z < 0.12 and p.x * seite > 0.02]
+        spitze = min(p.y for p in fuss) - 0.008
+        for o in stuecke:
+            vs = [v for v in o.data.vertices if v.co.x * seite > 0.02 and v.co.y < bl.y and v.co.z < 0.15]
+            if not vs:
+                continue
+            alt = min(v.co.y for v in vs)
+            if alt > spitze:
+                f = (spitze - bl.y) / min(alt - bl.y, -1e-4)
+                for v in vs:
+                    v.co.y = bl.y + (v.co.y - bl.y) * f
+                o.data.update()
+                print("UMB Zehen", s_, o.name, "Spitze", round(alt, 3), "->", round(spitze, 3))
 # 2. aus der Haut drücken (ueber=<fbx,...>: zusätzlich über diese schon umgebundenen Stücke legen, z. B. Hemd über Hose)
 ziele = [gesicht, koerper] if KOPF or HALS else [koerper]   # 28.10.: Kopfteile auch aus dem Körper-Hals (Nackenlappen steckte darin)
 for d in (opt["ueber"].split(",") if "ueber" in opt else []):
