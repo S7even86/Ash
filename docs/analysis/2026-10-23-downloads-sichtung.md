@@ -124,7 +124,7 @@ Vor jedem Einbau: Herkunft und Lizenz in `reference/lager-lizenzen.md` eintragen
 | Kleidung/Rüstung | Modular Rogue – MetaHuman | 5.5 | 1,8 GB | Lager 25.10. |
 | Kleidung/Rüstung | ROG Accessories and Robes / ROG Armor and Cloth | 5.3 / 5.0 | 6,5 + 8,6 GB | Lager (Armor_Cloth voll seit 25.10.), Ash: Spielerkleidung |
 | Kleidung/Rüstung | `assets/` (Sketchfab: Gambeson, Kettenhaube, Mäntel, Helm, Hauben) | – | 0,85 GB | Sichtung 07.10., Auswahl offen |
-| Kleidung/Rüstung | **`assets/4-piece-leather-armor-metahuman-rigged`** (vierteilige Lederrüstung, schon auf MetaHuman geriggt, 1 FBX, 17 MB) | – | klein | **neu**, Kandidat fürs Kleidung-Kapitel |
+| Kleidung/Rüstung | `assets/4-piece-leather-armor-metahuman-rigged` (vierteilige Lederrüstung, schon auf MetaHuman geriggt, 1 FBX, 17 MB) | – | klein | bekannt (Sketchfab-Auswahl 07.10. Nr. 9, Korrektur 28.10.) |
 | Kleidung/Rüstung | **`assets/womens-1-costume-from-a-traditional-engraving`** (Bluse, Rock, Schürze, 41 MB) | – | klein | **neu**, Kandidat für den Frau-Entwurf |
 | Figuren/Gegner | **Cursed Legion Pack** (IronSpear: Dark Paladin, Dark Angel, Cursed Knight, Berserker, Old Knight, 39 Animationen, UE5-Mannequin) | 5.5 | 2,5 GB | **neu** |
 | Figuren/Gegner | Charakter-Hilfe `arm-for-tattoo.zip` (Arm-Modell + Tattoo-Textur) | – | 16 MB | **neu** |
@@ -182,3 +182,32 @@ Vor jedem Einbau: Herkunft und Lizenz in `reference/lager-lizenzen.md` eintragen
 - ~~Krähen und Food and Feast ins Lager~~ erledigt 27.10. (S7even: „Ja“), siehe `reference/vendor-migrationen.md`. Generic Melee und Farm Animals erst nach Bildsichtung.
 - Herkunft der Neuzugänge für die Lizenzliste nennen (Fab-Kauf oder anderswo).
 - Aufräumen: S7even hat am 24.10. entschieden, dass der Ordner bleibt, wie er ist. Abschnitt 9 ist nur ein Angebot für den Fall, dass der Platz knapp wird. Nichts ohne Ja.
+
+---
+
+## Nachtrag 28.10.2026: Neuzugänge vom 27./28.10.
+
+> Chat „Import Lager“. Lesend wie zuvor (Zip-/RAR-Verzeichnisse, nichts entpackt). 19 neue Einträge seit 27.10. nachmittags.
+
+### 11. Schon erledigt (andere Chats)
+Fantasy Warriors (`Warriors_Pack`), Fantasy Enemies, Medieval Weapons – Magic (`MMW_V1`), Medieval Warzone, Medieval Alchemist: alle im Lager, Zeilen in `reference/lager-lizenzen.md`. AGLS v2: bewusst nicht importiert (STAND). `Modular Rogue - Metahuman 5.5 (1).zip` ist byte-gleich mit dem Zip vom 25.10., also eine Dublette.
+
+### 12. Neu, nach Nutzen für Ash
+
+| Rang | Paket | Engine | Größe | Inhalt | Nutzen | Fab |
+|---|---|---|---|---|---|---|
+| 1 | **Medieval Wooden Fort – War Camp – Palisade – Bandit camp** (`WOODEN_FORT`) | 4.26 | 4,9 GB | Palisaden a–c mit Treppe, Spitzpfähle, Tor mit Flügeln, Wachturm, Turmwände, Leiter; Feuerstelle, Feuerkorb, Schlafrolle, Gefangenenkäfig, Flechtzaun, Holzstapel, Karren, Barrikade, Belagerungsschild, Bank, Tisch, Truhe, Schießscheibe, Fahne | Schließt die alte Lücke „keine hölzerne Palisade, keine Zelte“ (`lager-lizenzen.md` §Lücken) und den gewünschten Kauf „Medieval War Camp Kit“: Banditenlager, Palisade als Bauteil für Kapitel 6 | ❓ nicht in der Bibliothek |
+| 2 | **Medieval Props Vol. 3 – Weapon Rack** und **Vol. 4 – Wooden Chests** (beide `YI_BanditCamp`) | 5.4 | je 0,65 GB | Waffenständer, **Trainingspuppe**; Truhen mit Blueprints | Trainingsraum (Puppe statt Bandit für Treffer-Tests), Truhen für Lager und Beute. Beide gemeinsam in einen Ordner aufnehmen. | ❓ |
+| 3 | **Medieval Village Pack** (`MV_MedievalVillage`) | 4.27 | 4,5 GB | Zelte 01/02 (je zwei Fassungen), Sonnensegel, Trockengestell, Kochstelle, Tontöpfe und -schalen, Säcke, Körbe, Fässer, Amboss, Fahnen, Ulme, Felsen, Bodenpflanzen, Häuser-Bauteile | Zelte und Dorf-Kleinzeug in einheitlichem Stil; Dorf im Slice | ❓ |
+| 4 | **ROG Creatures Wolf** (Atlant Games) | 4.27 | 0,25 GB | Wolf mit 38 Animationen: leichte und schwere Angriffe (mit Wurzelbewegung), Sprung, Treffer aus vier Richtungen (Kopf/Körper, ruhig/Kampf), Tod, Ruhen, Kratzen | Deutlich mehr Kampf-Clips als der Wolf aus Animal Variety Pack: Kapitel 10 Gegner-KI | ❓ (nur „ROG Creatures: Stickman“ in der Bibliothek) |
+| 5 | **UE5 Rigged NPC Creator** (`ClothingMegaPack`) | 5.5 | 13,6 GB | 98 Kleidungsmodelle, 146 Menschen-Modelle, Mann/Frau mit eigenem Skelett `SK_Human_Skeleton` (kein MetaHuman), Fertig-Posen, Tabellen | Dorf-NPCs (Slice 12) und Kleidung. Muss per `kleidung_umbinden.py` auf MetaHuman. Erst Bildsichtung, Qualitätsregel Kleidung beachten. | ❓ |
+| 6 | **Medieval Castle** (Dexsoft) | 5.0 | 5,5 GB | Burg-Karte, 134 Modelle, 55 Töne, Niagara | Tal am Schluss | ✅ seit 29.01. in der Bibliothek, **aber:** Das Zip ist ein schon geöffnetes Projekt (Absturzberichte, Autosaves, Ordner `FromOtherPacks`, `Developers/paul`) und benutzt `/Game/Medieval_Environment` wie das vorhandene Lager-Paket gleichen Namens. Besser frisch über den Launcher holen. |
+| 7 | **Modular Viking Village** | 5.1 | 1,8 GB | Wikinger-Dorf, Gebäude- und Requisiten-Blueprints, Hauptkarte (Fab-Download-Format `data/Content`) | Tal am Schluss, Abgleich mit House Forge (dort schon 242 Wikinger-Requisiten) | vielleicht: „Viking Village“ von Dmitriy2604 steht in der Bibliothek, ob gleiches Paket, offen |
+| 8 | **Medieval Street Pack** (RAR) | – | 5,3 GB | Straße: 121 Modelle, 13 Prefabs, Landschaft, 10 Karten | Stadt, eher nach dem Slice | ❓ |
+| 9 | **Walls and Towers** (`WallsTowers`) | 4.27 | 0,64 GB | Mauern und Türme, Landschaft, Gras | Stadtmauer, nach dem Slice | ❓ |
+
+**Empfehlung:** zuerst Wooden Fort und die beiden YI-Pakete ins Lager (klarer Nutzen, schließen Lücken), danach Village Pack und Wolf. NPC Creator erst nach einer Bildsichtung der Kleidung. Burg, Wikinger-Dorf, Straße und Mauern warten auf den Talbau am Schluss. Medieval Castle dann aus der Fab-Bibliothek holen, nicht aus dem Zip.
+
+### 13. Offen (S7even)
+- Welche der Neuzugänge ins Lager? Vorschlag: Wooden Fort + Weapon Rack + Wooden Chests jetzt.
+- Herkunft der ❓-Pakete für die Lizenzliste.
