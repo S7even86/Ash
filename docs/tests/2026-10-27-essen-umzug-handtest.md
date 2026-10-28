@@ -44,7 +44,7 @@ Eigene Seite mit Urteils-Knöpfen: https://claude.ai/artifact/2Kah4yMfMRfUFf8Pka
 | H1 | Inventar, English | Rübe, Rübensamen, Schweinetrog ansehen | „Turnip“, „Turnip Seeds“, „Juicy and tasty turnips …“, „Pigs eat turnips.“; deutsch weiter „Rübe“ | offen (Editor-Neustart nötig) |
 | H2 | Lagerfeuer, English | Ei braten | Rezept und Gegenstand „Cooked Egg“ | offen (Editor-Neustart nötig) |
 | H3 | Inventar | Rüben-Symbol ansehen | Rundum Rand, Blätter nicht abgeschnitten | passt (S7even 28.10.) |
-| W1 | Lager-Karte Essen | Reihen 760–777, 778–786, 787–791 ansehen | Nummern fürs Spiel in die Notiz | offen – S7even fragte, was genau gebraucht wird; Liste (6 Getränke, 6 Stationen, Kochstelle wahlweise) steht seit 28.10. auf der Seite |
+| W1 | Seite, Block „Getränke-Flaschen wählen“ | Je Getränk ein Reiter (Roter/Blauer Trank, Kräutertrank, Starker Kräutertrank, Essenz, Glasflasche) mit 35 Kandidaten aus Lager, F: und Downloads (u. a. neu „Medieval Alchemist“) | Je Reiter eine Karte wählen oder „keine passt“; Wahl in der Sammlung `wahl` | offen – Stationen gehören seit 28.10. zum Kapitel 16 Crafting-Stationen (S7even) |
 | W2 | ROADMAP 14/15 | Reihenfolge wählen | Farming zuerst oder Tiere zuerst | **Tiere zuerst** (S7even 28.10.) → ROADMAP 14 Tiere, 15 Farming |
 | W3 | Englische Texte | „Turnip“ bestätigen | Turnip passt oder anderes Wort | **Turnip passt** (S7even 28.10.) |
 | W4 | anderer Chat | `L_AshTests` committen lassen | Danach ziehen die Beet-Materialien nach Farming | erledigt (S7even 28.10.), Commit der Karte stand beim Auslesen noch aus |
