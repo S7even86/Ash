@@ -229,7 +229,7 @@ for o in stuecke:
     o.data.update()
 
 # 2. aus der Haut drücken (ueber=<fbx,...>: zusätzlich über diese schon umgebundenen Stücke legen, z. B. Hemd über Hose)
-ziele = [gesicht if KOPF else koerper]
+ziele = [gesicht, koerper] if KOPF else [koerper]   # 28.10.: Kopfteile auch aus dem Körper-Hals (Nackenlappen steckte darin)
 for d in (opt["ueber"].split(",") if "ueber" in opt else []):
     ziele += [o for o in lade(d) if o.type == "MESH"]
 # Kopfteile: Ohren sind dünne Lappen, find_nearest landet auf der Rückseite und schiebt nicht -> je Ohr eine konvexe Hülle als Ziel
@@ -272,6 +272,27 @@ def glaetten(d, kanten, n, runden):
     return d
 
 
+# (28.10.: vor dem Herausdrücken, damit der Lappen danach auch aus dem Körper-Hals geschoben wird)
+# Kopfteile: Nackenlappen hinten unten an den Hals legen (S7even 28.10.: „hinten am Nacken steht die Mütze total ab“), Ziel 8 mm über der Haut,
+# fließend ab Kopfgelenk + 6 cm abwärts
+if KOPF:
+    hz = kopf_pos(mh_arm, "head").z
+    hw_, hp_ = welt(gesicht), [list(p.vertices) for p in gesicht.data.polygons]   # Gesicht trägt Hals und Nacken bis zum Kragen
+    hals = BVHTree.FromPolygons(hw_, hp_)
+    for o in stuecke:
+        kanten, n = nachbarn(o), len(o.data.vertices)
+        d = np.zeros((n, 3)); zahl = 0
+        for v in o.data.vertices:
+            f = min(1.0, max(0.0, (hz + 0.08 - v.co.z) / 0.06))   # ab 8 cm über dem Kopfgelenk einblenden, unten voll
+            if f <= 0 or v.co.y < 0.0:   # nur hinten (+y)
+                continue
+            ort, nrm, idx, dist = hals.find_nearest(v.co)
+            if ort is not None and 0.010 < dist < 0.08:   # abstehende Teile (28.10.: auch weit abstehende Ränder), Ziel nur Kopf/Hals-Netz
+                d[v.index] = tuple((ort + (v.co - ort).normalized() * 0.008 - v.co) * f); zahl += 1
+        g = glaetten(d, kanten, n, 6)
+        co = np.zeros(n * 3); o.data.vertices.foreach_get("co", co)
+        o.data.vertices.foreach_set("co", (co.reshape(-1, 3) + g).ravel()); o.data.update()
+        print("UMB Nackenlappen angelegt", zahl, "Punkte, Kopfgelenk z", round(hz, 3))
 for ziel in ziele:
     zw = welt(ziel)
     bvh = BVHTree.FromPolygons(zw, [list(p.vertices) for p in ziel.data.polygons])
@@ -304,26 +325,6 @@ for ziel in ziele:
             if ort is not None and dist < 0.06 and v.co.z <= bis and (v.co - ort).dot(nrm) < luft:
                 v.co = ort + nrm * luft
         o.data.update()
-# Kopfteile: Nackenlappen hinten unten an den Hals legen (S7even 28.10.: „hinten am Nacken steht die Mütze total ab“), Ziel 8 mm über der Haut,
-# fließend ab Kopfgelenk + 6 cm abwärts
-if KOPF:
-    hz = kopf_pos(mh_arm, "head").z
-    hw_, hp_ = welt(gesicht), [list(p.vertices) for p in gesicht.data.polygons]   # Gesicht trägt Hals und Nacken bis zum Kragen
-    hals = BVHTree.FromPolygons(hw_, hp_)
-    for o in stuecke:
-        kanten, n = nachbarn(o), len(o.data.vertices)
-        d = np.zeros((n, 3)); zahl = 0
-        for v in o.data.vertices:
-            f = min(1.0, max(0.0, (hz + 0.08 - v.co.z) / 0.06))   # ab 8 cm über dem Kopfgelenk einblenden, unten voll
-            if f <= 0 or v.co.y < 0.0:   # nur hinten (+y)
-                continue
-            ort, nrm, idx, dist = hals.find_nearest(v.co)
-            if ort is not None and 0.010 < dist < 0.08:   # abstehende Teile (28.10.: auch weit abstehende Ränder), Ziel nur Kopf/Hals-Netz
-                d[v.index] = tuple((ort + (v.co - ort).normalized() * 0.008 - v.co) * f); zahl += 1
-        g = glaetten(d, kanten, n, 6)
-        co = np.zeros(n * 3); o.data.vertices.foreach_get("co", co)
-        o.data.vertices.foreach_set("co", (co.reshape(-1, 3) + g).ravel()); o.data.update()
-        print("UMB Nackenlappen angelegt", zahl, "Punkte, Kopfgelenk z", round(hz, 3))
 # unter=<fbx,...>: dieses Stück unter jene legen (Hose unter das Hemd): wo das obere Stück nah ist, Punkt höchstens bis 6 mm unter
 # dessen Höhe über der Haut, notfalls bis 1 cm in die Haut (dort blendet die Körpermaske die Haut aus)
 if "unter" in opt:
@@ -460,6 +461,11 @@ for i, p in enumerate(kw):
     kd.insert(p, i)
 kd.balance()
 vg = {g.index: g.name for g in koerper.vertex_groups}
+if KOPF:
+    gwelt = welt(gesicht); gk = KDTree(len(gwelt))
+    for i, p in enumerate(gwelt):
+        gk.insert(p, i)
+    gk.balance(); gn = {g.index: g.name for g in gesicht.vertex_groups}; mh_knochen = {b.name for b in mh_arm.data.bones}
 for o in stuecke:
     for g in list(o.vertex_groups):
         o.vertex_groups.remove(g)
@@ -486,13 +492,13 @@ for o in stuecke:
         continue
     for v in o.data.vertices:
         if KOPF:
-            f = min(1.0, max(0.0, (v.co.z - kopf_pos(mh_arm, "head").z) / 0.05))   # unter dem Kopfgelenk: Hals-Gewichte von der Haut
-            if f >= 1.0:
-                gruppe("head").add([v.index], 1.0, "REPLACE"); continue
-            gw = {"head": f}
-            for co, idx, dist in kd.find_n(v.co, 6):
-                for ge in koerper.data.vertices[idx].groups:
-                    gw[vg[ge.group]] = gw.get(vg[ge.group], 0.0) + ge.weight * (1 - f) / 6
+            # 28.10.: Gewichte von der Haut des Gesichtsnetzes darunter (Nacken kippte sonst durch den Lappen); FACIAL_* fehlen im
+            # Körper-Skelett und hängen am Kopf -> zu head
+            gw = {}
+            for co, idx, dist in gk.find_n(v.co, 6):
+                for ge in gesicht.data.vertices[idx].groups:
+                    n_ = gn[ge.group]; n_ = n_ if n_ in mh_knochen else "head"
+                    gw[n_] = gw.get(n_, 0.0) + ge.weight / max(dist, 0.002)
             s_ = sum(gw.values()) or 1.0
             for n_, w in sorted(gw.items(), key=lambda x: -x[1])[:8]:
                 gruppe(n_).add([v.index], w / s_, "REPLACE")
