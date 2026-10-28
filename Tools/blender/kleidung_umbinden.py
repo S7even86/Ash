@@ -354,6 +354,8 @@ for ziel in ziele:
         o.data.update()
 # unter=<fbx,...>: dieses Stück unter jene legen (Hose unter das Hemd): wo das obere Stück nah ist, Punkt höchstens bis 6 mm unter
 # dessen Höhe über der Haut, notfalls bis 1 cm in die Haut (dort blendet die Körpermaske die Haut aus)
+UNTER_SEITE = float(opt.get("unter_seite", 0.012))   # 28.10.: Leinenhemd unter den Lederschurz brauchte 3 cm / 8 mm
+UNTER_LUFT = float(opt.get("unter_luft", 0.005))
 if "unter" in opt:
     kb = BVHTree.FromPolygons(welt(koerper), [list(p.vertices) for p in koerper.data.polygons])
     for d in opt["unter"].split(","):
@@ -370,9 +372,9 @@ if "unter" in opt:
                     if ort is None or dist > 0.08:
                         continue
                     sd_v, sd_q = (v.co - ort).dot(nrm), (q - ort).dot(nrm)
-                    if ((q - ort) - nrm * sd_q).length > 0.012:   # Hemd liegt nicht über diesem Punkt (z. B. am Saum) -> lassen
+                    if ((q - ort) - nrm * sd_q).length > UNTER_SEITE:   # Hemd liegt nicht über diesem Punkt (z. B. am Saum) -> lassen
                         continue
-                    soll = max(0.002, sd_q - 0.005)
+                    soll = max(0.002, sd_q - UNTER_LUFT)
                     if sd_v > soll:
                         d3[v.index] = tuple(nrm * (soll - sd_v)); zahl += 1
                 g = glaetten(d3, kanten, n, 3)

@@ -1033,7 +1033,8 @@ elif PART == "stuecke_2810":
         "MI_AshLeather_Helm": (ROG, {"Diffuse": "T_GS_Helm_T1_2_m1_D", "ORM": "T_GS_Helm_T1_2_m1_ORM", "Normal": "T_GS_Helm_T1_2_m1_N"},
                                {"Diffuse Texture Multiply": 0.85, "Diffuse Texture Power": 1.25, "Swap ORM Roughness to 1": 0.3, "Diffuse Color Tint": (0.6, 0.38, 0.22)}),
     }
-    MODELLE = {"SK_AshLeather_Gloves_MH": "MI_AshLeather_Gloves", "SK_AshWool_Boots_MH": "MI_AshWool_Boots", "SK_AshLeather_Shoes_MH": "MI_AshLeather_Shoes",
+    # 28.10. abends (§59): Wollstiefel mit dem Originalmaterial des Krieger-Pakets (Vendor), Lederschuhe sind jetzt das Moore-Original (Zeile zeigt auf Vendor)
+    MODELLE = {"SK_AshLeather_Gloves_MH": "MI_AshLeather_Gloves", "SK_AshWool_Boots_MH": "/Game/Vendor/Warriors_Pack/Materials/Fantasy_Hero/M_Fantasy_Hero_01", "SK_AshLeather_Shoes_MH": "MI_AshLeather_Shoes",
                "SK_AshLeather_Helm_MH": "MI_AshLeather_Helm"}
     MASKEN = ["WoolBoots", "LeatherShoes"]
     at = unreal.AssetToolsHelpers.get_asset_tools()
@@ -1088,7 +1089,7 @@ elif PART == "stuecke_2810":
         mesh = unreal.load_asset(f"{ORDNER}/{modell}")
         if not mesh:
             raise RuntimeError(f"{TAG}: {modell} nicht importiert")
-        mi = eal.load_asset(f"{ORDNER}/{mat}")
+        mi = eal.load_asset(mat if mat.startswith("/Game/") else f"{ORDNER}/{mat}")
         mesh.modify()
         mesh.set_editor_property("materials", [unreal.SkeletalMaterial(material_interface=mi, material_slot_name=m.get_editor_property("material_slot_name")) for m in mesh.get_editor_property("materials")])
         eal.save_loaded_asset(mesh, only_if_is_dirty=False)
