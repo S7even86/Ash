@@ -190,8 +190,10 @@ ANDOCK = {
     'ceiling': {'AshPillarSocket': [(150, 150, 0, 0), (150, -150, 0, 0), (-150, 150, 0, 0), (-150, -150, 0, 0)],
                 'AshStairsSocket': [(0, 0, 160, 0)], 'AshStairsHalfSocket': [(0, 0, 160, 0)]},   # wie ESRPG-StairsSocket der Decke
     'ceilingtri': {'AshPillarSocket': [(0, -173.2, 0, 0), (150, 86.6, 0, 0), (-150, 86.6, 0, 0)]},
-    'pillar01': {'AshPillarSocket': [(0, 0, 300, 0)], 'AshBraceSocket': [(0, 0, 300, 0), (0, 0, 300, 90), (0, 0, 300, 180), (0, 0, 300, -90)]},
-    'pillar02': {'AshPillarSocket': [(0, 0, 300, 0)], 'AshBraceSocket': [(0, 0, 300, 0), (0, 0, 300, 90), (0, 0, 300, 180), (0, 0, 300, -90)]},
+    'pillar01': {'AshPillarSocket': [(0, 0, 300, 0)], 'AshBraceSocket': [(0, 0, 300, 0), (0, 0, 300, 90), (0, 0, 300, 180), (0, 0, 300, -90)],
+                 'CeilingSocket': [(150, 150, 300, 0), (150, -150, 300, 0), (-150, 150, 300, 0), (-150, -150, 300, 0)]},
+    'pillar02': {'AshPillarSocket': [(0, 0, 300, 0)], 'AshBraceSocket': [(0, 0, 300, 0), (0, 0, 300, 90), (0, 0, 300, 180), (0, 0, 300, -90)],
+                 'CeilingSocket': [(150, 150, 300, 0), (150, -150, 300, 0), (-150, 150, 300, 0), (-150, -150, 300, 0)]},
     'wall': {'AshRoofOverhangSocket': [(150, 0, 150, -90), (-150, 0, 150, 90)]},
     'wallv2': {'AshRoofOverhangSocket': [(150, 0, 150, -90), (-150, 0, 150, 90)]},
     'wallwindow': {'AshRoofOverhangSocket': [(150, 0, 150, -90), (-150, 0, 150, 90)], 'AshShutterLSocket': [(24, 6, 2, -90)], 'AshShutterRSocket': [(-24, 6, 2, -90)]},
@@ -203,11 +205,19 @@ ANDOCK = {
     'fencefoundation': {'AshRoofOverhangSocket': [(150, 0, 150, -90), (-150, 0, 150, 90)]},
     'roof': {'AshRoofEndLSocket': [(150, 150, -150, 0)], 'AshRoofEndRSocket': [(150, -150, -150, 0)], 'AshRoofCornerSocket': [(0, 300, 0, -90), (0, -300, 0, 0)]},
     'roofv2': {'AshRoofEndLSocket': [(150, 150, -150, 0)], 'AshRoofEndRSocket': [(150, -150, -150, 0)], 'AshRoofCornerSocket': [(0, 300, 0, -90), (0, -300, 0, 0)]},
-    'stairs': {'AshStairsRailingSocket': [(-150, 150, 140, 0), (-150, -150, 140, 0)]},
-    'stairsdouble': {'AshStairsRailingSocket': [(-150, 150, 140, 0), (-150, -150, 140, 0)]},
-    'stairslong': {'AshStairsRailingSocket': [(-150, 150, 140, 0), (-150, -150, 140, 0)]},
+    'stairs': {'AshStairsRailingSocket': [(-150, 150, 140, 0), (-150, -150, 140, 0)],
+               'CeilingSocket': [(-300, 0, 140, 0), (0, 300, 140, 0), (0, -300, 140, 0), (300, 0, 140, 0)]},
+    'stairsdouble': {'AshStairsRailingSocket': [(-150, 150, 140, 0), (-150, -150, 140, 0)],
+                     'CeilingSocket': [(-300, 0, 140, 0), (0, 300, 140, 0), (0, -300, 140, 0), (300, 300, 140, 0), (300, -300, 140, 0), (600, 0, 140, 0)]},
+    'stairslong': {'AshStairsRailingSocket': [(-150, 150, 140, 0), (-150, -150, 140, 0)],
+                     'CeilingSocket': [(-300, 0, 140, 0), (0, 300, 140, 0), (0, -300, 140, 0), (300, 300, 140, 0), (300, -300, 140, 0), (600, 0, 140, 0)]},
     'stairshalf': {'AshStairsRailingSocket': [(-150, 150, -10, 0), (-150, -150, -10, 0)]},
 }
+# 28.10. Handtest (S7even: Decke an Pfeiler und Treppe): Pfeiler tragen oben vier Deckenfelder (Spitze = Deckenhöhe 300), Treppen tragen die
+# Deckenfelder rund um ihr oberes Geschoss (Decke 140 über der Treppenmitte, oberes Ende bei −x). Beides sind Halter, die keine Decke sind.
+# Stützbereich der Ash-Decke (S7even: „geradeaus 2 Felder, schräg 1“): Mitte zu Mitte höchstens so weit von einer Decke mit eigenem
+# Halter (Wand, Pfeiler, Treppe); (2,0) = 600 ja, (1,1) = 424 ja, (2,1) = 671 nein. Logik: Tools/setup_decke_stuetze.py
+DECKE_STUETZBEREICH = 610.0
 # Baukollision (Mitte, Ausdehnung) der neuen Kleinteile, aus den Modellmaßen gerechnet (Kern 80 %); übrige Formen erben ESRPG
 KOLLISION = {
     'stairsrailings': ((158.3, 0.2, -83.4), (127.4, 10.9, 170.5)),

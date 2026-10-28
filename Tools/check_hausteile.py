@@ -283,7 +283,7 @@ else:
                  (9.0, lambda: pruefe_stufe(welten()[1], "prim_wand", "wall", "Holz", "Gast")),
                  (9.5, vorschau_gast),
                  (11.0, None)]
-    elif TEIL == "setzen":   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
+    elif TEIL in ("setzen", "decke"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
         ORT = (3000.0, 2600.0)
 
         def boden(w):
@@ -449,6 +449,89 @@ else:
                  (8.0, lambda: s_lauf_start("stairs", st["treppe_tf"])), (12.0, lambda: s_lauf_ziel("Treppe")),
                  (12.2, lambda: s_lauf_start("stairshalf", st["halb_tf"])), (16.2, lambda: s_lauf_ziel("halbe Treppe")),
                  (16.4, s_abriss), (17.9, s_weg), (18.1, s_dreieck), (19.0, s_dreieck_treppe), (19.5, None)]
+
+        # Teil „decke“ (Handtest 28.10., S7even): Balkon im Stützbereich der Ash-Decke („geradeaus 2 Felder, schräg 1“), Abriss-Kette,
+        # Pfeiler und Treppe als Halter (setup_decke_stuetze.py, CeilingSocket an Pfeiler/Treppe)
+        def vorschau(form, stufe, tf):   # echte Bau-Vorschau an den Punkt, CheckBuildStatus wie im Spiel
+            b_ = bau(welten()[0])
+            b_.call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, stufe)),))
+            v = b_.get_editor_property("BuildingObject")
+            v.set_actor_location_and_rotation(tf.translation, tf.rotation.rotator(), False, True)
+            ok = bool(v.call_method("CheckBuildStatus", (None,)))
+            b_.call_method("CancelBuild")
+            return ok
+
+        def nach(a, dock, dx, dy):   # Andockpunkt von a, der am nächsten an a + (dx, dy) liegt (Fundament steht mit Gier 0)
+            c = a.get_actor_location()
+            return min(punkte(a, dock), key=lambda t: (t.translation.x - c.x - dx) ** 2 + (t.translation.y - c.y - dy) ** 2)
+
+        def d_grund():
+            st["fund_ort"] = unreal.Vector(ORT[0], ORT[1], boden(welten()[0]))
+            bauen("foundation", "Holz", unreal.Transform(location=st["fund_ort"]), None)
+
+        def d_wand():
+            st["fund"] = naechstes("foundation", st["fund_ort"])
+            st["wand_tf"] = nach(st["fund"], "WallSocket", 150, 0)
+            bauen("wall", "Holz", st["wand_tf"], st["fund"])
+
+        def d_decke0():
+            st["wand"] = naechstes("wall", st["wand_tf"].translation, 5.0)
+            st["d0_tf"] = nach(st["wand"], "CeilingSocket", -150, 0)   # über dem Fundament, von der Wand gehalten
+            bauen("ceiling", "Holz", st["d0_tf"], st["wand"])
+
+        def d_balkon1():
+            st["d0"] = naechstes("ceiling", st["d0_tf"].translation, 5.0)
+            soll(st["d0"] is not None, "Decke auf der Wand steht")
+            st["d1_tf"] = nach(st["d0"], "CeilingSocket", -300, 0)
+            soll(vorschau("ceiling", "Holz", st["d1_tf"]), "Balkon 1 Feld geradeaus setzbar")
+            bauen("ceiling", "Holz", st["d1_tf"], st["d0"])
+
+        def d_balkon2():
+            st["d1"] = naechstes("ceiling", st["d1_tf"].translation, 5.0)
+            soll(st["d1"] is not None, "Balkon 1 Feld steht nach FinishBuild")
+            st["d2_tf"] = nach(st["d1"], "CeilingSocket", -300, 0)
+            soll(vorschau("ceiling", "Holz", st["d2_tf"]), "Balkon 2 Felder geradeaus setzbar")
+            soll(vorschau("ceiling", "Holz", nach(st["d1"], "CeilingSocket", 0, 300)), "Balkon schräg (1 und 1) setzbar")
+            bauen("ceiling", "Holz", st["d2_tf"], st["d1"])
+
+        def d_balkon3():
+            st["d2"] = naechstes("ceiling", st["d2_tf"].translation, 5.0)
+            soll(st["d2"] is not None, "Balkon 2 Felder steht nach FinishBuild")
+            soll(not vorschau("ceiling", "Holz", nach(st["d2"], "CeilingSocket", -300, 0)), "3 Felder geradeaus gesperrt")
+            soll(not vorschau("ceiling", "Holz", nach(st["d2"], "CeilingSocket", 0, 300)), "2 geradeaus und 1 seitlich gesperrt")
+
+        def d_abriss():
+            soll(bool(bau(welten()[0]).call_method("TryDestruct", (st["wand"],))), "TryDestruct Wand unter der Decke")
+
+        def d_weg():
+            for k, was in (("d0_tf", "Decke auf der Wand"), ("d1_tf", "Balkon 1"), ("d2_tf", "Balkon 2")):
+                soll(naechstes("ceiling", st[k].translation, 5.0) is None, f"{was} fällt ohne Wand")
+
+        def d_pfeiler():
+            st["pf_tf"] = nach(st["fund"], "AshPillarSocket", 150, 150)
+            bauen("pillar01", "Holz", st["pf_tf"], st["fund"])
+
+        def d_pfeiler_decke():
+            pf = naechstes("pillar01", st["pf_tf"].translation, 5.0)
+            soll(pf is not None, "Pfeiler an der Fundament-Ecke steht")
+            if pf:
+                soll(vorschau("ceiling", "Holz", nach(pf, "CeilingSocket", 150, 150)), "Decke auf dem Pfeiler (außerhalb des Fundaments) setzbar")
+
+        def d_treppe():
+            st["tr_tf"] = punkte(st["fund"], "AshStairsSocket")[0]
+            bauen("stairs", "Holz", st["tr_tf"], st["fund"])
+
+        def d_treppe_decke():
+            tr = naechstes("stairs", st["tr_tf"].translation, 5.0)
+            soll(tr is not None, "Treppe im Fundament steht")
+            if tr:
+                kopf = tr.get_actor_transform().transform_location(unreal.Vector(-300.0, 0.0, 140.0))   # Feld hinter dem oberen Ende
+                tf = min(punkte(tr, "CeilingSocket"), key=lambda t: (t.translation - kopf).length())
+                soll(vorschau("ceiling", "Holz", tf), "Decke am oberen Ende der Treppe setzbar")
+
+        if TEIL == "decke":
+            STEPS = [(4.0, d_grund), (5.0, d_wand), (6.0, d_decke0), (7.0, d_balkon1), (8.0, d_balkon2), (9.0, d_balkon3), (9.5, d_abriss),
+                     (12.0, d_weg), (12.5, d_pfeiler), (13.5, d_pfeiler_decke), (14.0, d_treppe), (15.0, d_treppe_decke), (15.5, None)]
     elif TEIL == "kisten":   # 28.10. S7even: je Stufe eine Kiste mit allen Teilen, höhere Stückzahlen (place_bau_kisten.py)
         def s_kisten():
             w = welten()[0]
