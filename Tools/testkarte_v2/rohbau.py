@@ -14,7 +14,7 @@ ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 EIGEN = lambda a: str(a.get_folder_path()).startswith("V2/") and not str(a.get_folder_path()).startswith(("V2/Umzug", "V2/Neu"))
-FREMD_OK = (unreal.WorldSettings, unreal.Brush, unreal.NavigationData, unreal.WorldDataLayers)
+FREMD_OK = (unreal.WorldSettings, unreal.Brush, unreal.NavigationData, unreal.WorldDataLayers, unreal.LandscapeProxy)
 
 def abbruch():
     if ues.get_game_world() or not ues.get_editor_world(): return "Play läuft"
@@ -82,24 +82,25 @@ def ecken(f):
 
 def bauen():
     teich = G["raeume"]["wasser"]
+    land = any(isinstance(a, unreal.Landscape) for a in eas.get_all_level_actors())
     alle = [p for f in list(G["raeume"].values()) + G["beiwerk"] for p in ecken(f)]
-    # Wiesen-Raster so, dass genau eine 40-m-Platte auf dem Teich liegt; sie bleibt frei (Becken)
-    gx, gy = teich["x"] - 20, teich["y"] - 20
-    i0, i1 = math.floor((min(p[0] for p in alle) - 20 - gx) / 40), math.ceil((max(p[0] for p in alle) + 20 - gx) / 40)
-    j0, j1 = math.floor((min(p[1] for p in alle) - 20 - gy) / 40), math.ceil((max(p[1] for p in alle) + 20 - gy) / 40)
-    for i in range(i0, i1):
-        for j in range(j0, j1):
-            if (i, j) == (0, 0): continue
-            platz(WUERFEL, gx + i * 40 + 20, gy + j * 40 + 20, 0, 40, 40, 1, 0, "wiese", f"V2_Wiese_{i}_{j}", "V2/Welt/Wiese")
-    # Becken: Grund 5,2 m tief, vier Wände bis zur Wiese
-    ordner = "V2/08_Wasser"
-    platz(WUERFEL, teich["x"], teich["y"], -520, 40, 40, .2, 0, "fels", "V2_Teich_Grund", ordner)
-    for n, (dx, dy, sx, sy) in enumerate(((-20.15, 0, .3, 40.6), (20.15, 0, .3, 40.6), (0, -20.15, 40, .3), (0, 20.15, 40, .3))):
-        platz(WUERFEL, teich["x"] + dx, teich["y"] + dy, 0, sx, sy, 5.4, 0, "fels", f"V2_Teich_Wand_{n + 1}", ordner, boden=False)
+    if not land:   # ohne Landschaft: Wiese aus 40-m-Platten, genau eine Platte auf dem Teich bleibt frei (Becken)
+        gx, gy = teich["x"] - 20, teich["y"] - 20
+        i0, i1 = math.floor((min(p[0] for p in alle) - 20 - gx) / 40), math.ceil((max(p[0] for p in alle) + 20 - gx) / 40)
+        j0, j1 = math.floor((min(p[1] for p in alle) - 20 - gy) / 40), math.ceil((max(p[1] for p in alle) + 20 - gy) / 40)
+        for i in range(i0, i1):
+            for j in range(j0, j1):
+                if (i, j) == (0, 0): continue
+                platz(WUERFEL, gx + i * 40 + 20, gy + j * 40 + 20, 0, 40, 40, 1, 0, "wiese", f"V2_Wiese_{i}_{j}", "V2/Welt/Wiese")
+        # Becken: Grund 5,2 m tief, vier Wände bis zur Wiese (mit Landschaft gräbt landschaft.py eine Mulde)
+        ordner = "V2/08_Wasser"
+        platz(WUERFEL, teich["x"], teich["y"], -520, 40, 40, .2, 0, "fels", "V2_Teich_Grund", ordner)
+        for n, (dx, dy, sx, sy) in enumerate(((-20.15, 0, .3, 40.6), (20.15, 0, .3, 40.6), (0, -20.15, 40, .3), (0, 20.15, 40, .3))):
+            platz(WUERFEL, teich["x"] + dx, teich["y"] + dy, 0, sx, sy, 5.4, 0, "fels", f"V2_Teich_Wand_{n + 1}", ordner, boden=False)
 
     # Gassen: weiche Kurve wie auf der Seite, Stücke von höchstens 6 m, abwechselnd 4 mm höher
     stueck = 0
-    for n, g in enumerate(G["gassen"]):
+    for n, g in enumerate(G["gassen"] if not land else []):
         kurve = [tuple(g[0])]
         for i in range(1, len(g) - 1):
             a, b, c = kurve[-1], g[i], ((g[i][0] + g[i + 1][0]) / 2, (g[i][1] + g[i + 1][1]) / 2)
@@ -131,11 +132,11 @@ def bauen():
 
     for i, (k, f) in enumerate(G["raeume"].items()):
         ordner = f"V2/{i:02d}_{NAME[k].split(',')[0].replace(' ', '_')}"
-        if k in BODEN: form(f, BODEN[k][1], .2, BODEN[k][0], f"V2_{k}_Flaeche", ordner)
+        if k in BODEN and not (land and BODEN[k][0] in ("erde", "sand")): form(f, BODEN[k][1], .2, BODEN[k][0], f"V2_{k}_Flaeche", ordner)
         schild(f"{i} {NAME[k]}", f["x"], f["y"], ordner)
         punkt(unreal.TargetPoint, f"V2_{k}_P1", f["x"], f["y"], 60, ordner)
     for f in G["beiwerk"]:
-        if f["info"] in BEI: form(f, BEI[f["info"]][1], .2, BEI[f["info"]][0], f"V2_{f['info']}", "V2/Beiwerk")
+        if f["info"] in BEI and not (land and BEI[f["info"]][0] == "sand"): form(f, BEI[f["info"]][1], .2, BEI[f["info"]][0], f"V2_{f['info']}", "V2/Beiwerk")
         else: schild(f["info"], f["x"], f["y"], "V2/Beiwerk", z=300)
 
     for i, y in enumerate((-4, 4)):
