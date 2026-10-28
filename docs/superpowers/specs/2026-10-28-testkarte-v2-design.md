@@ -29,6 +29,7 @@ Eine neue Testkarte `L_AshTests_V2`, die nach den Kapiteln der [Roadmap](../../R
 - Geprüft wird im Koop: zwei Spieler als Listen Server.
 - Schilder blau statt weiß (gilt für die Sichtungskarten, hier genauso vorgeschlagen).
 - Kleidung nie „fertig“ ohne Nahbild von vorn.
+- V2 bekommt gleich den neuen Himmel mit Ultra Dynamic Sky aus Kapitel 12 (S7even 28.10.: „Ja, neuer Himmel“). Vorbild ist `L_AshTests_UDS`. Der Treiber `Ash_SkyDriver` steht schon auf der alten Karte und zieht mit um. Die alte Himmelskugel und der alte Höhennebel (Ordner Lighting) ziehen nicht mit.
 
 ## Lösung
 
@@ -76,7 +77,7 @@ Eine neue Testkarte `L_AshTests_V2`, die nach den Kapiteln der [Roadmap](../../R
 
 ## Offene Fragen
 
-1. Soll V2 gleich den Ultra-Dynamic-Sky-Himmel aus Kapitel 12 bekommen oder vorerst den alten Himmel?
+1. ~~Himmel~~ – entschieden 28.10.: neuer Himmel aus Kapitel 12 (siehe Vorgaben).
 2. Welche der Räume baut S7even lieber selbst von Hand, welche stellt Claude als Rohbau?
 3. Wann wird gebaut: als eigenes Bau-Kapitel nach dem nächsten Handtest, oder nebenbei, wenn gerade kein Kapitel im Editor arbeitet?
 4. Sollen die Prüfungen weiter auf der alten Karte laufen dürfen, solange V2 wächst, oder nur noch auf V2?
