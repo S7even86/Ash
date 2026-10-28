@@ -55,8 +55,7 @@ x1, y1 = max(x for x, _ in alle) + 6, max(y for _, y in alle) + 14
 svg = [f'<svg viewBox="{x0:.0f} {y0:.0f} {x1 - x0:.0f} {y1 - y0:.0f}" role="img" aria-label="Dorf-Grundriss der Testkarte V2, Norden oben, Maßstab in Metern">',
        f'<rect x="{x0:.0f}" y="{y0:.0f}" width="{x1 - x0:.0f}" height="{y1 - y0:.0f}" class="boden"/>']
 svg += [f'<path d="{gasse(g)}" class="gasse"/>' for g in gr["gassen"]]
-for f in gr["beiwerk"]:
-    svg.append(form(f, "draussen" if f.get("draussen") else "beiwerk") + f'<text x="{f["x"]}" y="{f["y"] + 1.5}" class="d">{e(f["info"])}</text>')
+svg += [f'<rect x="{t["x"] - t["b"] / 2}" y="{t["y"] - t["h"] / 2}" width="{t["b"]}" height="{t["h"]}" class="strasse {t["art"]}"/>' for t in gr.get("strassen", [])]
 for i, k in enumerate(keys):
     f = gr["raeume"][k]
     kurz = raeume[k].replace("frei: ", "").split(",")[0].split(" und ")[0]
@@ -65,6 +64,15 @@ for i, k in enumerate(keys):
     svg.append(f'<a href="#r-{k}"><g class="{cls}" data-raum="{k}">{form(f, "flaeche " + f.get("art", ""))}'
                f'<text x="{f["x"]}" y="{f["y"] - 2}" class="n">{i}</text><text x="{f["x"]}" y="{f["y"] + 5}">{e(kurz)}</text>'
                f'<text x="{f["x"]}" y="{f["y"] + 10}" class="m">{e(unter)}</text></g></a>')
+    if k != "mitte":   # Zaun um den Hof, Tor (6 m) zur nächsten Straße
+        svg.append(form(f, "zaun"))
+        hb, hh = (f["r"], f["r"]) if f["form"] == "kreis" else (f["b"] / 2, f["h"] / 2)
+        ty = f["y"] + (hh if f.get("tor") == "s" else -hh)
+        svg.append(f'<rect x="{f["x"] - 3}" y="{ty - 1}" width="6" height="2" class="tor"/>')
+for f in gr["beiwerk"]:
+    svg.append(form(f, "draussen" if f.get("draussen") else "beiwerk") + f'<text x="{f["x"]}" y="{f["y"] + 1.5}" class="d">{e(f["info"])}</text>')
+for h in gr.get("haeuser", []):
+    svg.append(form(h, "haus") + f'<text x="{h["x"]}" y="{h["y"] + 1.3}" class="h">{e(h["info"])}</text>')
 by = y1 - 6
 svg.append(f'<line x1="{x0 + 6:.0f}" y1="{by:.0f}" x2="{x0 + 26:.0f}" y2="{by:.0f}" class="mass"/><text x="{x0 + 29:.0f}" y="{by + 1.5:.0f}" class="m links">20 m</text>'
            f'<text x="{x1 - 6:.0f}" y="{by + 1.5:.0f}" class="m rechts">Norden ↑ · etwa {x1 - x0 - 12:.0f} × {y1 - y0 - 20:.0f} m</text></svg>')
