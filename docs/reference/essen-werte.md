@@ -1,7 +1,7 @@
 # Essen: Nährwerte und Verderben
 
-Stand 28.10.2026 (Essen-Umzug, Fortsetzung B6/B7). Alle Werte sind ESRPG-Werte, wenn nicht anders vermerkt. Eigene Vorschläge sind als
-**Vorschlag** markiert. S7even kann sie ändern.
+Stand 28.10.2026 (Essen-Umzug, Fortsetzung B6/B7). Alle Werte sind ESRPG-Werte, wenn nicht anders vermerkt. Die Vorschläge zu Nährwerten
+und Verderben hat S7even am 28.10. bestätigt.
 
 ## Wie ESRPG Essen wirken lässt
 
@@ -32,17 +32,17 @@ Stand 28.10.2026 (Essen-Umzug, Fortsetzung B6/B7). Alle Werte sind ESRPG-Werte, 
 | Beeren, Steinpilz, Hallimasch (`Ash_Berries*`, `Ash_Mushroom_*`) | `ChangeState_Banana` | – | 5 s: +5 % Leben, +5 % Ausdauer, +10 % Hunger, +5 % Durst |
 | Verdorbene Beeren und Pilze (`Ash_*_Spoiled`) | `ChangeState_SpoiledBanana` | −10 Leben, −15 % Hunger, −15 % Durst | – |
 
-Die Fleisch-, Paprika- und Beeren-Zeilen sind aus den Wirkungstexten der Blueprints abgelesen. Sie werden mit den Standardwerten im Editor
-gegengeprüft (Prüfskript `Tools/check_essen.py`).
+Die Fleisch-, Paprika- und Beeren-Zeilen sind aus den Wirkungstexten der Blueprints abgelesen. Gegen die Standardwerte der Blueprints ist das
+noch nicht geprüft; `Tools/check_essen.py` prüft von diesen Werten nur das Verderben der sieben Fleisch- und Fischzeilen, keine Nährwerte.
 
-**Vorschlag (28.10.): Die Werte bleiben, wie sie sind.** Sie erfüllen die Regel aus dem Plan schon: Roh schadet, gebraten ist am besten,
+**Entschieden (S7even 28.10.): Die Werte bleiben, wie sie sind.** Sie erfüllen die Regel aus dem Plan schon: Roh schadet, gebraten ist am besten,
 verbrannt schadet etwas, verdorben macht krank. Gemüse gibt weniger Hunger, dafür einen kleinen Vorteil im Kampf. Verbranntes Fleisch bleibt
 essbar, weil ESRPG es so gebaut hat. Der Text „Nicht essbar“ ist dafür zu streng. Er wird „Verkohlt. Stillt kaum den Hunger und schadet
 dem Magen.“
 
 ## Verderben
 
-| Essen | ESRPG | **Vorschlag 28.10.** | Verdirbt zu |
+| Essen | ESRPG | **Seit 28.10. (von S7even bestätigt)** | Verdirbt zu |
 |---|---|---|---|
 | Rohes Fleisch, Forelle und Barsch roh | 5 min | 20 min | Verdorbenes Fleisch |
 | Gebratenes Fleisch, gebratene Forelle und gebratener Barsch, verbranntes Fleisch | 5 min | 40 min | Verdorbenes Fleisch |

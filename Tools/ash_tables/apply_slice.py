@@ -88,6 +88,17 @@ def add_tags(value, tags):
     return "(GameplayTags=" + append_to_list(inner, new) + ")"
 
 
+def save_checked(asset, name):
+    """28.10.: save_loaded_asset meldete am 27.10. Erfolg, ohne DT_LootLists auf die Platte zu schreiben – Rückgabe und Dateizeit prüfen"""
+    datei = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_content_dir()), asset.get_outermost().get_name()[len("/Game/"):] + ".uasset")
+    vorher = os.path.getmtime(datei) if os.path.exists(datei) else 0.0
+    ok = unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False)
+    if not ok or not os.path.exists(datei) or os.path.getmtime(datei) <= vorher:   # zweiter Weg wie am 27.10. (save_asset half)
+        ok = unreal.EditorAssetLibrary.save_asset(asset.get_outermost().get_name(), only_if_is_dirty=False)
+    if not ok or not os.path.exists(datei) or os.path.getmtime(datei) <= vorher:
+        raise RuntimeError(f"ASH {name}: NICHT gespeichert (save_loaded_asset {ok}, Datei unverändert) – im Editor ist die Tabelle geändert, von Hand speichern")
+
+
 class Table:
     def __init__(self, name):
         self.name = name
@@ -118,7 +129,7 @@ class Table:
         missing = [k for k in self.touched if k not in after]
         if changed or missing or len(after) != len(self.rows):
             self.revert(f"Prüfung fehlgeschlagen: veränderte Altzeilen {changed[:5]}, fehlend {missing}")
-        unreal.EditorAssetLibrary.save_loaded_asset(self.dt, only_if_is_dirty=False)
+        save_checked(self.dt, self.name)
         new = len([k for k in self.touched if k not in self.before])
         print(f"ASH {self.name}: {len(self.before)} -> {len(after)} Zeilen ({new} neu, {len(self.touched) - new} ersetzt), "
               f"alle {len(self.before) - len(self.touched & set(self.before))} übrigen Zeilen unverändert, gespeichert")

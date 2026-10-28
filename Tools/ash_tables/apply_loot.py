@@ -16,6 +16,8 @@ P = "/Game/EasySurvivalRPG/Blueprints/DataTables/"
 LIB = unreal.DataTableFunctionLibrary
 ITEMS_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'"
 LOOT_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.DT_LootLists'"
+_src = open(os.path.join(HERE, "apply_slice.py"), encoding="utf-8").read()
+exec(_src[_src.index("def save_checked"):_src.index("class Table:")])   # gemeinsame Speicher-Prüfung (28.10.)
 
 
 def handle(ref, row):
@@ -65,6 +67,6 @@ after = {r["---"]: r for r in csv.DictReader(io.StringIO(LIB.export_data_table_t
 changed = [k for k, v in before.items() if k not in touched and after.get(k) != v]
 if changed or any(k not in after for k in touched) or len(after) != len(rows):
     revert(f"veränderte Altzeilen {changed[:5]}")
-unreal.EditorAssetLibrary.save_loaded_asset(dt, only_if_is_dirty=False)
+save_checked(dt, "DT_LootLists")
 new = [k for k in touched if k not in before]
 print(f"ASH DT_LootLists: {len(before)} -> {len(after)} Zeilen, neu {new}, übrige unverändert, gespeichert")

@@ -47,7 +47,7 @@ Legende Lager-Paket: **in Ash** = Paket liegt schon unter `Ash/Content/Vendor/`,
 | `Component_Pumpkin` | Kürbis | 214 | `SM_Pumpkin` | Ultimate Farming (in Ash) | – |
 | `Usable_Pepper` | Paprika | 212 | `SM_Pepper` | Ultimate Farming (in Ash) | – |
 | `Component_Cabbage` | Kohl | 753 | `SM_AshCabbage_001` (nutzt `MI_Cabbage_Leafs`) | Eigenbau (aus 294) | `Ash/Items/Food/Cabbage/` |
-| `Usable_RedDrink`, `Usable_BlueDrink`, `Usable_HerbalDrink`, `Usable_FortifiedHerbalDrink`, `Usable_DistilledEssence` | Tränke | 735–747 (je Trank eine Nummer, Auswahl in Aufgabe 3) | Scavengers Heilung | Scavengers (❌, Frage a) | `Vendor/ScavengersLootPack` (nur Health) |
+| `Usable_RedDrink`, `Usable_BlueDrink`, `Usable_HerbalDrink`, `Usable_FortifiedHerbalDrink`, `Usable_DistilledEssence` | Tränke | 735–747 (je Trank eine Nummer, Auswahl in Aufgabe 3) – **Stand 28.10.:** 735–747 sind Sanitätsbedarf, die Getränke bleiben ESRPG, bis S7even aus den neuen Reihen 760–777 wählt | Scavengers Heilung | Scavengers (❌, Frage a) | `Vendor/ScavengersLootPack` (nur Health) |
 | Ash-Zusätze: Beeren, Pilze, Kräuter, Flachs, Hanf, Tonkrug, Wasserschlauch | – | – | bleiben wie gebaut (Pflanzen-Kapitel 17.10.) | – | – |
 | Inselkram: Kokosnuss (ganz, halb, verdorben), Banane (auch verdorben), Zucker, Meerwasser, Krabbe (4), Seestern | – | – | fallen weg | – | in `Tools/disabled_items.csv` |
 
@@ -68,6 +68,7 @@ Die anderen werden erst gebraucht, wenn neue Pflanzen dazukommen.
 
 Fett = von S7even entschieden; die Stufen 1 und 2 sind Vorschläge für den Handtest. „Nach der Ernte“ gibt es in ESRPG nur bei Paprika. Für Mais und
 Kürbis braucht es dafür einen Umbau im Pflanzen-BP (Stufe „geerntet“ statt Abbau); Frage an S7even beim Handtest, sonst verschwinden sie wie bisher.
+**Stand 28.10.:** Mais und Kürbis wachsen seit 27.10. wie die Paprika nach (S7even); alle Stufen und die Größe im Handtest abgenommen (D3, D6).
 
 ### Stationen und Geräte
 
@@ -80,7 +81,7 @@ Kürbis braucht es dafür einen Umbau im Pflanzen-BP (Stufe „geerntet“ statt
 | Pressfass (`PressBarrel`) | Kräuter-Grundstoff | ESRPG | Fässer 150–155 (Food and Feast), Auswahl offen |
 | Kühlschrank (`Fridge`, Vorrat) | hält Essen frisch | ESRPG | Vorratskiste 634/635 (Viking), Auswahl offen |
 | Brunnen / Wasserspeicher | Wasserkrug füllen | ESRPG | Krüge 142–157 (Food and Feast), Auswahl offen |
-| Beet (`CropPlot` S/M/L), Futterstellen, Hühner- und Schweinestall | Anbau, Eier, Fleisch | ESRPG | eigenes Kapitel Landwirtschaft, nicht in diesem Umzug |
+| Beet (`CropPlot` S/M/L), Futterstellen, Hühner- und Schweinestall | Anbau, Eier, Fleisch | ESRPG | **Stand 28.10.:** Beete und Futtertröge doch gebaut (Fortsetzung A3/A4, Ordner `Ash/Items/Farming`); Ställe bleiben ESRPG; eigene Kapitel 14 Farming und 15 Tiere (ROADMAP) |
 
 Die Stationen sind nur aufgelistet. Ihr Modelltausch folgt dem Muster „Gegenstands-BPs“ (`Tools/setup_item_bps.py --stations`) und kommt erst nach dem Essen.
 
@@ -101,6 +102,8 @@ Die Stationen sind nur aufgelistet. Ihr Modelltausch folgt dem Muster „Gegenst
 | Rübe, Kürbis, Paprika, Kohl | Feld (`Farming_*`); Samen aus Blumen-Sammelobjekten und Menschen-Beute | – | – ; Rübe = Schweinefutter |
 | Tränke | Kessel und Mörser wie bisher | Kessel, Mörser, Pressfass | – |
 
+**Stand 28.10.:** Die 300 s in der Spalte „Verdirbt zu“ sind der ESRPG-Stand; auch verbranntes Fleisch verdarb in ESRPG nach 300 s zu verdorbenem Fleisch (die Tabelle zeigt fälschlich „–“), und beim Fisch ist „verdorbenes Fleisch“ die Entscheidung vom 27.10. Seit B6 verderben rohes Fleisch und roher Fisch nach 20 min, gebratenes und verbranntes Fleisch und gebratener Fisch nach 40 min (von S7even bestätigt, `docs/reference/essen-werte.md`).
+
 ## Aufgaben
 
 ### Aufgabe 1 – Lager vorbereiten (ohne Ash) – ✅ erledigt 27.10. abends
@@ -115,25 +118,27 @@ Schritte: `Tools/lager_migrate.py` je Teilordner; danach mit offenem Ash `Tools/
 und Herkunft in `docs/reference/lager-lizenzen.md`.
 Prüfung: PASSED je Paket; die Modelle öffnen sich in Ash mit Material. Commit: die migrierten Assets + Unterlagen.
 
-### Aufgabe 3 – Tabellen: Modelle, Namen, Verderben – ✅ eingespielt 27.10. nachts (ohne Spiel-Ansicht)
+### Aufgabe 3 – Tabellen: Modelle, Namen, Verderben – ✅ eingespielt 27.10. nachts, Handtest 28.10. abgenommen
+**Stand 28.10.:** Das Offene unten ist erledigt (Forelle/Barsch, deutsche Texte, echte Größen). Nur die Getränke warten auf die Auswahl aus 760–777, das Verderben (C1) wird später im Spiel geprüft.
 **Stand:** 15 Bodenmodelle (`apply_meshes.py --check` PASSED), `Ash_Egg_Cooked` neu, Fisch 1/2 verderben zu verdorbenem Fleisch, 17 Zeilen in `Tools/disabled_items.csv` (Fisch 3/4, Inselkram). Namen: „Rübe“, „Kohl“ usw. sind in der deutschen Übersetzung schon da. **Offen:** Fischnamen „Blauer/Orangefarbener Fisch“ passen nicht mehr; deutsch fehlen „Spoiled Meat“ und die Kohl-Beschreibung (Übersetzungsdatei `Content/Localization/Game/de/Game.po`); Tränke: 735–747 sind Sanitätsbedarf, keine Flaschen – Getränke bleiben vorerst ESRPG; Größen auffällig: Mais 52 cm, Kürbis 59 cm, Rübe 32 cm, gekochtes Ei 30 cm, Maissack 59 cm (Tabelle kann das Bodenmodell nicht skalieren); `check_disabled.mjs` wird erst nach Aufgabe 4 grün.
 Schritte: Drop-Modelle der Essenszeilen in `Tools/ash_tables/ash_meshes.csv` (Spalte `drop`) und mit `Tools/ash_tables/apply_meshes.py` einspielen; neue Zeile
 `Ash_Egg_Cooked`; Anzeige „Rübe“ für `Component_Beet`; Verderben von Fisch 1/2 roh und gebraten auf `Usable_SpoiledMeat`; Fisch 3/4 und Inselkram in `Tools/disabled_items.csv`; Trank-Nummern aus 735–747 festlegen.
 Prüfung: Tabellen-Diff gegenlesen; im Spiel jedes Essen fallen lassen und ansehen (beide Spieler). Commit: Tabellen + Skripte.
 
-### Aufgabe 4 – Rezepte und Beute – ✅ eingespielt 27.10. nachts (ohne Spiel-Ansicht)
+### Aufgabe 4 – Rezepte und Beute – ✅ eingespielt 27.10. nachts, Koch-Punkte im Handtest 28.10. abgenommen
+**Stand 28.10.:** Dünger-Rezept und Zauber hat S7even bestätigt; im Spiel noch nicht ausprobiert (kein Alchemie-Kessel auf `L_AshTests`, er liegt in der Kiste „Stationen“). Angeln später (F1).
 **Stand:** Rezept `Ash_Recipe_CookedEgg` am Lagerfeuer, Fisch 3/4 aus Feuer-Liste und Angeln, Inselkram aus Beute, Händler und Dünger-Rezept (Dünger jetzt aus 3 verdorbenem Fleisch + 5 Fasern, Zauber „Nahrung erschaffen“ gibt Brombeeren – beides meine Wahl, S7even kann es ändern). `check_disabled.mjs` PASSED. Aufträge in `Tools/ash_tables/ash_essen_streichen.csv`.
 Schritte: `Campfire_CookedEgg` in `DT_Blueprints` und der Campfire-Liste in `DT_CraftingLists`; `Usable_CookedFish_3/4` aus der Campfire-Liste,
 `Usable_Fish_3/4` aus `Fishing_Common` und `Fishing_Place` streichen.
 Prüfung: Am Lagerfeuer Fleisch, Fisch 1/2 und Ei braten; angeln gibt nur Fisch 1/2. Commit.
 
 ### Aufgabe 5 – Feldpflanzen – ✅ eingespielt 27.10. nachts (ohne Spiel-Ansicht)
-**Stand:** `Tools/essen_pflanzen.py` setzt Stage1/2/3/CollectedMesh in den fünf Pflanzen-BPs und die Vorschau in DT_BuildingObjects (Tabelle oben). ESRPG-Ablauf (gelesen in BP_Building_Plant_Base): Ernte setzt IsCollected, dann CheckRespawn – mit CanRespawn wächst die Pflanze nach RespawnTime neu (nur Paprika, 150 s), sonst verschwindet sie nach 1 s. Das Geerntet-Modell bleibt also nur bei nachwachsenden Pflanzen stehen. Mais und Kürbis wachsen seit 27.10. wie die Paprika nach 150 s nach (S7even). **Offen:** Größen im Handtest (Mais B 3,6 m hoch).
+**Stand:** `Tools/essen_pflanzen.py` setzt Stage1/2/3/CollectedMesh in den fünf Pflanzen-BPs und die Vorschau in DT_BuildingObjects (Tabelle oben). ESRPG-Ablauf (gelesen in BP_Building_Plant_Base): Ernte setzt IsCollected, dann CheckRespawn – mit CanRespawn wächst die Pflanze nach RespawnTime neu (nur Paprika, 150 s), sonst verschwindet sie nach 1 s. Das Geerntet-Modell bleibt also nur bei nachwachsenden Pflanzen stehen. Mais und Kürbis wachsen seit 27.10. wie die Paprika nach 150 s nach (S7even). **Stand 28.10.:** Größe passt (Handtest D6), Koop später (E1).
 Schritte: Stufen-Modelle in `BP_Building_Plant_Corn/Beet/Pumpkin/Pepper/Cabbage` laut Tabelle oben (Skript, keine Handarbeit; vorher Stand der BPs per `git show` sichern);
 Kürbis-Stufen 1/2 über Skalierung.
 Prüfung: je Pflanze säen, wachsen lassen (Testzeit verkürzen), ernten; Koop: zweiter Spieler sieht dieselbe Stufe. Commit.
 
-### Aufgabe 6 – Handtest – Seite gebaut 27.10. nachts, wartet auf S7even
+### Aufgabe 6 – Handtest – ✅ ausgelesen 28.10.: 17 passt, G2 falsch (Gießkanne → Kapitel 4), C1/E1/F1/G4 später
 **Stand:** Seite https://claude.ai/artifact/5YtwT3BhUmBP11xbhdcnGa, Liste `docs/tests/2026-10-27-essen-umzug-handtest.md`; Kiste „Zutaten aller Stationen“ (`Ash_Debug_Werkbereich`) um Ei, fünf Samen und Dünger ergänzt.
 Schritte: Handtest-Seite (Artifact mit Urteils-Knöpfen) mit je einem Punkt pro Gegenstand, Rezept und Pflanze; Ergebnis in `docs/tests/`.
 Commit: Handtest-Liste.
@@ -142,6 +147,7 @@ Commit: Handtest-Liste.
 
 STAND.md: Eintrag „Essen-Umzug“ unter Handtests; ROADMAP-Kapitel nachziehen; Landkarte `docs/README.md`. Stationen-Modelle (Mörser, Mühlstein, Kessel,
 Pressfass, Vorrat) und das Kapitel Landwirtschaft (Beete, Ställe, Futter) als eigene nächste Schritte eintragen.
+**Stand 28.10.:** erledigt – Bericht `docs/analysis/2026-10-28-essen-umzug-bericht.md`, Kapitel 14 Farming und 15 Tiere in der ROADMAP, Stationen-Modelle als vorgemerkter Einzelpunkt in STAND.md.
 
 ## Fortsetzung ohne S7even (Auftrag 28.10.: „das klingt gut“)
 
