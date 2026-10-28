@@ -25,9 +25,7 @@ ERLAUBT = {"/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items", "/Game/EasySu
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if les.is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft")
-fremd = [p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()]
-if fremd and not DRY:
-    raise RuntimeError(f"{TAG}: ungespeicherte Pakete vorher {fremd} – abgebrochen")
+fremd = {p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()}
 ar = unreal.AssetRegistryHelpers.get_asset_registry()
 eal = unreal.EditorAssetLibrary
 opt = unreal.AssetRegistryDependencyOptions(include_soft_package_references=True, include_hard_package_references=True,
@@ -58,6 +56,10 @@ for o in ORDNER:
         if not NUR_MATERIALIEN and str(d.package_name) in LOESCHEN:
             continue
         plan.append((str(d.package_name), f"{NEU}{o}/{name}"))
+# 28.10.: fremde ungespeicherte Pakete sind nur ein Hindernis, wenn sie auf Umziehendes verweisen (rename_asset speichert Verweisende)
+haken = sorted(fremd & {v for alt, _ in plan for v in verweise(alt)})
+if haken and not DRY:
+    raise RuntimeError(f"{TAG}: ungespeicherte Verweisende {haken} – abgebrochen")
 for alt, neu in plan:
     v = verweise(alt)
     print(f"{TAG} {alt.split('/Items/')[-1]} -> {neu.split('/Items/')[-1]}  Verweise: {[x.split('/')[-1] for x in v]}")

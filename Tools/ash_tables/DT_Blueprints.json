@@ -3736,7 +3736,7 @@
 		"Name": "AlchemicalCauldron_Fertilizer",
 		"ID": "AlchemicalCauldron_Fertilizer",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"DB9821FC4260CF3EF73A118CE40CD0BA\", \"Organic fertilizer. Used to fertilize crop plots that the plants were able to grow.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fertilizer.T_Icon_Fertilizer'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Fertilizer.T_AshIcon_Component_Fertilizer'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -12203,7 +12203,7 @@
 		"Name": "Building_Farming_CropPlot_Small",
 		"ID": "Building_Farming_CropPlot_Small",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"0545A6DE467D5D35F5131B9CAD102BE4\", \"A small garden plot, with a fence to keep out vermin.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_CropPlot_1.T_Icon_CropPlot_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_CropPlot_Small.T_AshIcon_Building_Farming_CropPlot_Small'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -12284,7 +12284,7 @@
 		"Name": "Building_Farming_CropPlot_Medium",
 		"ID": "Building_Farming_CropPlot_Medium",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"D84808254E2AE08E3701DE957F3BDF8A\", \"A medium garden plot, with a fence to keep out vermin.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_CropPlot_2.T_Icon_CropPlot_2'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_CropPlot_Medium.T_AshIcon_Building_Farming_CropPlot_Medium'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -12365,7 +12365,7 @@
 		"Name": "Building_Farming_CropPlot_Large",
 		"ID": "Building_Farming_CropPlot_Large",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"B236731A41C3F1FBD52F2E9143CDF23F\", \"A large garden plot, with a fence to keep out vermin.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_CropPlot_3.T_Icon_CropPlot_3'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_CropPlot_Large.T_AshIcon_Building_Farming_CropPlot_Large'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -12519,7 +12519,7 @@
 		"Name": "Usable_WateringCan",
 		"ID": "Usable_WateringCan",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"B2BCBE7747386FB63BAA209ED00B8B3F\", \"A watering can. You can use it to water your plant pots.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_WateringCan.T_Icon_WateringCan'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_WateringCan.T_AshIcon_Usable_WateringCan'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -13198,7 +13198,7 @@
 		"Name": "Building_Farming_ChickenFeeder",
 		"ID": "Building_Farming_ChickenFeeder",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"120E6404445F57E0695FE492D0532E4E\", \"A feeder that is used to feed the chickens. For feed, it is best to use shredded corn, which is made in a mortar and pestle.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_ChickenFeeder.T_Icon_ChickenFeeder'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_ChickenFeeder.T_AshIcon_Building_Farming_ChickenFeeder'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -13377,7 +13377,7 @@
 		"Name": "Building_Farming_PigFeeder",
 		"ID": "Building_Farming_PigFeeder",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"CB8A5F814F5C85ED58897AB5DE36A7B1\", \"Put some food in here to feed the pig. Pigs eat Beet.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_PigFeeder.T_Icon_PigFeeder'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_PigFeeder.T_AshIcon_Building_Farming_PigFeeder'",
 		"ResultItems": [
 			{
 				"ItemHandle":
