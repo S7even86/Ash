@@ -2704,3 +2704,22 @@ Alle 131 Bauteile (Stroh/Primitiv 49, Holz 41, Stein 41) kommen aus **einer** Qu
 **Neues Teil oder Wert ändern:** 1. `Tools/hausteile_plan.py` ändern, `python Tools/hausteile_plan.py --pruefen`. 2. Klassen: `ue_remote.py "G:/Game/Tools/setup_hausteile.py [form]"`, Prüfung `check_hausteile.py klassen`. 3. Symbol: `render_icons.py "<Gegenstand>=<Modellpfad>"`. 4. `python Tools/gen_build_items.py` und `python Tools/build_recipe_info.py` (vorher `export_tables.py` im Editor). 5. Einspielen: `apply_items.py <Zeilen>` → `apply_hausteile.py` → `apply_recipes.py <Rezepte>` → `apply_crafting_lists.py` → `setup_crafting.py` → `apply_loot.py Ash_Debug_Bauteile` → `apply_build_items.py` → `setup_build_refund.py` → `export_tables.py`. 6. Prüfen: `check_hausteile.py tabelle`, `check_build_items.py`, `check_recipe_info.py`, `node Tools/check_disabled.mjs`.
 
 **Fallen:** `setup_crafting.py` speichert betroffene Blueprints mit, auch fremde ungespeicherte (28.10.: `BP_AshPlayerCharacter`) – vorher die Liste ungespeicherter Pakete prüfen. Teile, die beim Abriss mitfallen, geben seit 28.10. ihre Rohstoffe zurück wie beim Zerstören – an den Spieler, der abgerissen hat (auch bei Abreißen ohne Zerstören; Einsturz durch Schaden gibt nichts): `BP_Building_BaseObject.AshEinsturzErstatten` am Anfang von `CompleteRemove`, `Tools/setup_einsturz_erstattung.py`, nach `add_build_refund.mjs` erneut laufen lassen. Alte Spielstände laden ihre Bauteile mit den alten ESRPG-Klassen. House-Forge-Wände sind bis 47 cm dick und ragen bis 62 cm unter ihr Feld; das geerbte ESRPG-Prüffeld (130 × 5 × 130) traf deshalb die Nachbarwand (28.10. Handtest, Prüfung `check_hausteile.py setzen` „über Eck/auf der Wand/doppelt“).
+
+## 59. Kleidung aus dem Lager übernehmen – welcher Weg für welches Paket? (28.10.)
+
+**Grundregel (S7even 28.10.):** Was schon zu MetaHuman passt, kommt **unverändert** ins Spiel. Die eigene Umbinde-Kette ist nur für Teile, die nicht passen.
+
+| Paket | Weg |
+|---|---|
+| Polyphoria (Modular Rogue, Cultist, Paladin, Asian Armour, Ordner `UE5_Mannequin_meta`), Moore (`*_MH`) | **Original übernehmen** (Schritte unten) |
+| ROG, Teil 650 (CGTrader), Fantasy Warriors/Enemies | `Tools/blender/kleidung_umbinden.py`, jedes Teil einzeln prüfen |
+
+**Original übernehmen:**
+1. Abhängigkeiten der gewählten Teile im Lager ermitteln (Lager geschlossen, `-run=pythonscript`): Asset-Registry `get_dependencies`, rekursiv, nur harte Verweise. Ergebnis `AshLager/Saved/<paket>_huelle.json`.
+2. Diese Dateien **pfadgleich** nach `Ash/Content/` kopieren, dann im laufenden Ash-Editor `EditorAssetLibrary.rename_directory("/Game/<Paket>", "/Game/Vendor/<Paket>")`. Am alten Ort bleiben Doppel liegen: nur löschen, wenn nichts darauf zeigt und das Gegenstück in Vendor existiert.
+3. Prüfen: alle Material-Instanzen haben ihre Texturen (kein `None`, alle Pfade in Vendor).
+4. Die Teile behalten **ihr Material** (Farben über die Instanzen des Pakets einstellbar) und **ihre Gewichte**. In `Tools/ash_tables/ash_kleidung.csv` direkt auf das Vendor-Modell zeigen, Spalte Material leer lassen.
+5. Braucht ein Platz zwei Teile (z. B. Handschuhe + Armschienen auf Hände): in Blender **nur zusammenlegen** (keine Punkte verschieben, keine Gewichte neu rechnen, Normalen behalten), mit dem Skelett des Pakets importieren, Original-Instanzen je Platz zuweisen.
+6. Haut-Maske aus dem Original mit `Tools/blender/kleidung_maske_aus_stueck.py` – Blender nur für die Maske, nie für das Modell.
+
+**Prüfen, bevor es „fertig“ ist:** im Spiel Nahbilder von vorn, Seite, hinten, dazu Kopf, Hände, Füße, neben das Lager-Foto legen. Weg für eigene Kamerabilder im Play: im Editor einen `CameraActor` mit Namen `AshFotoKamera` setzen, im Play per Skript vor die Figur stellen und `set_view_target_with_blend` darauf; danach den Kamera-Actor im Editor wieder löschen. (Federarm drehen klappt nicht, die Kamera-Logik überschreibt ihn.)
