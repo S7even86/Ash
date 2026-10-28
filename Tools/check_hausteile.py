@@ -283,7 +283,7 @@ else:
                  (9.0, lambda: pruefe_stufe(welten()[1], "prim_wand", "wall", "Holz", "Gast")),
                  (9.5, vorschau_gast),
                  (11.0, None)]
-    elif TEIL in ("setzen", "decke"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
+    elif TEIL in ("setzen", "decke", "zielen"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
         ORT = (3000.0, 2600.0)
 
         def boden(w):
@@ -528,6 +528,67 @@ else:
                 kopf = tr.get_actor_transform().transform_location(unreal.Vector(-300.0, 0.0, 140.0))   # Feld hinter dem oberen Ende
                 tf = min(punkte(tr, "CeilingSocket"), key=lambda t: (t.translation - kopf).length())
                 soll(vorschau("ceiling", "Holz", tf), "Decke am oberen Ende der Treppe setzbar")
+
+        # Teil „zielen“ (Handtest 28.10., S7even: „die treppe soll auch so snappen können“ + Bild): echte Vorschau-Führung über die Kamera –
+        # Figur steht neben dem Fundament und zielt; ESRPG rastet am Punkt ein, der dem Trefferpunkt am nächsten liegt
+        def z_grund():
+            d_grund()
+
+        def z_start():
+            w = welten()[0]
+            st["fund"] = naechstes("foundation", st["fund_ort"])
+            f_ = st["fund"].get_actor_location()
+            p_ = unreal.Vector(f_.x + 450.0, f_.y, f_.z)   # nah genug: der Baustrahl ist begrenzt (TraceDistance), die Schulterkamera sitzt dahinter
+            hit = unreal.SystemLibrary.line_trace_single(w, p_ + unreal.Vector(0, 0, 600), p_ - unreal.Vector(0, 0, 900), unreal.TraceTypeQuery.ECC_VISIBILITY,
+                                                         False, [], unreal.DrawDebugTrace.NONE, True)
+            boden_ = next((q for q in hit.to_tuple() if isinstance(q, unreal.Vector)), p_)
+            unreal.GameplayStatics.get_player_pawn(w, 0).set_actor_location_and_rotation(boden_ + unreal.Vector(0, 0, 100), unreal.Rotator(roll=0, pitch=0, yaw=180), False, True)
+            bau(w).call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(st["z_form"], "Holz")),))
+
+        def z_ziel(dx, dz):   # Kamera auf Fundament-Mitte + (dx, 0, dz) richten
+            def f():
+                pc_ = pc(welten()[0])
+                cam = pc_.player_camera_manager.get_camera_location()
+                ziel = st["fund"].get_actor_location() + unreal.Vector(dx, 0.0, dz)
+                pc_.set_control_rotation((ziel - cam).rotator())
+            return f
+
+        def z_pruef(was, dock, dx):
+            def f():
+                w = welten()[0]
+                cm = pc(w).player_camera_manager
+                c0 = cm.get_camera_location()
+                c1 = c0 + cm.get_camera_rotation().get_forward_vector() * 3000.0
+                hit = unreal.SystemLibrary.line_trace_single(w, c0, c1, unreal.TraceTypeQuery.ECC_VISIBILITY, False,
+                                                             [unreal.GameplayStatics.get_player_pawn(w, 0), bau(w).get_editor_property("BuildingObject")],
+                                                             unreal.DrawDebugTrace.NONE, True)
+                tup = hit.to_tuple() if hit else ()
+                hv = next((q for q in tup if isinstance(q, unreal.Vector)), None)
+                ha = next((q for q in tup if isinstance(q, unreal.Actor)), None)
+                f0 = st["fund"].get_actor_location()
+                print(f"{TAG} Strahl {was} (Reichweite {bau(w).get_editor_property('TraceDistance')}): Kamera {[round(c - o) for c, o in zip(c0.to_tuple(), f0.to_tuple())]}, trifft "
+                      f"{ha.get_class().get_name() if ha else None} bei {[round(c - o) for c, o in zip(hv.to_tuple(), f0.to_tuple())] if hv else None}")
+                v = bau(w).get_editor_property("BuildingObject")
+                soll_ = nach(st["fund"], dock, dx, 0).translation
+                ist = v.get_actor_location() if v else None
+                soll(ist is not None and (ist - soll_).length() < 5.0,
+                     f"{was}: Vorschau bei {[round(c - o) for c, o in zip(ist.to_tuple(), st['fund'].get_actor_location().to_tuple())] if ist else None} "
+                     f"(erwartet {[round(c - o) for c, o in zip(soll_.to_tuple(), st['fund'].get_actor_location().to_tuple())]}, relativ zur Fundament-Mitte)")
+            return f
+
+        def z_wechsel():
+            bau(welten()[0]).call_method("CancelBuild")
+            st["z_form"] = "stairs"
+            bau(welten()[0]).call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile("stairs", "Holz")),))
+
+        if TEIL == "zielen":
+            st["z_form"] = "stairshalf"
+            # Schulterkamera schwenkt nach dem Ausrichten nach: mehrmals neu zielen, dann prüfen
+            zielen_ = lambda t0, dx, dz: [(t0 + i * 0.2, z_ziel(dx, dz)) for i in range(6)]
+            STEPS = ([(4.0, z_grund), (5.0, z_start)] + zielen_(5.5, 150.0, 60.0) + [(7.0, z_pruef("halbe Treppe, Ziel Seitenfläche", "AshStairsHalfSocket", 300))]
+                     + zielen_(7.2, 0.0, 89.0) + [(8.7, z_pruef("halbe Treppe, Ziel Oberseite Mitte", "AshStairsHalfSocket", 0)), (8.9, z_wechsel)]
+                     + zielen_(9.1, 150.0, 60.0) + [(10.6, z_pruef("Treppe, Ziel Seitenfläche", "AshStairsSocket", 300)),
+                                                    (10.8, lambda: bau(welten()[0]).call_method("CancelBuild")), (11.0, None)])
 
         if TEIL == "decke":
             STEPS = [(4.0, d_grund), (5.0, d_wand), (6.0, d_decke0), (7.0, d_balkon1), (8.0, d_balkon2), (9.0, d_balkon3), (9.5, d_abriss),
