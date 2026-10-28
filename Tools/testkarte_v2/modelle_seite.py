@@ -43,5 +43,7 @@ for g, (titel, text) in GRUPPEN.items():
     teile.append(f'<section><h2>{e(titel)}</h2><p class="mute">{e(text)}</p><div class="raster">{"".join(karten)}</div></section>')
 vorlage = (pathlib.Path(__file__).parent / "modelle_vorlage.html").read_text(encoding="utf-8")
 ziel = ROOT / "docs/tests/seiten/testkarte-v2-modelle.html"
-ziel.write_text(vorlage.replace("{{GRUPPEN}}", "".join(teile)).replace("{{ZAHL}}", str(len(liste))), encoding="utf-8")
+VORWORT = (f"{len(liste)} Kandidaten für das neue Dorf, alle schon im Projekt. Aufgenommen am 28.10. im Editor auf einer Wiese, ohne Nachbearbeitung. "
+           "Bitte je Modell „passt“, „vielleicht“ oder „nein“, gern mit Notiz, wofür es sein soll. Gebaut wird erst mit deinen Urteilen.")
+ziel.write_text(vorlage.replace("{{GRUPPEN}}", "".join(teile)).replace("{{TITEL}}", "Testkarte V2 Modelle").replace("{{VORWORT}}", html.escape(VORWORT)), encoding="utf-8")
 print(ziel, ziel.stat().st_size)
