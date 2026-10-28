@@ -70,6 +70,14 @@ S7even gefiel das erste Raster optisch nicht. Gewählt: „Platz mit Gassen“, 
 - **Freie Plätze am Rand:** Friedhof (Tod und Grab), Steinkreis (Zauber), Dorf. Sie können nach außen wachsen.
 - Gesamt etwa 270 × 300 m. Alle Maße und Formen stehen in `Tools/testkarte_v2/umzug.json` (Abschnitt `grundriss`), die Zeichnung auf der [Raum-Seite](https://claude.ai/artifact/StH9PxVmaAraMvuFerv1Cu). Der Rohbau nutzt später genau diese Zahlen.
 
+### Gebaut (28.10. abends, S7even: „bau den rest fertig komplett, Sichtung danach“)
+
+- Grundriss an die echten Größen angepasst: Musterhalle 74 × 52 m (der alte Materialraum ist 70 × 48 m), Schießbahn 32 × 12 m, Hütte 28 × 22 m, Kampfstrecke (140 m) und Wolfsfeld eigenständig im Norden, Steinkreis nach Nordosten. Materialraum und Bewegung getauscht (S7even).
+- Boden: Brushify-Landschaft, die S7even von Hand angelegt hat (Python kann in 5.8 keine Landschaft anlegen). Höhe und Malschichten kommen aus `landschaft.py`. Der Badeteich ist eine runde Mulde mit flachem Ufer (S7even: größer zum Schwimmen und Angeln), Wasser und Schwimm-Volumen 40 × 40 m, Angelsteg.
+- Häuser mit Holz- oder Steinboden, Marktplatz aus Pflasterplatten, Arena und Schießbahn als Sand, Wald als Waldboden mit Ästen, Gassen und Hof als Erdwege.
+- Raum Kleidung: sieben Holzpuppen ohne Kopf mit je einem Set (Leinen, Wolle, Leder, Schurke, Kette, Paladin, Bürger), davor je eine Kiste mit genau diesem Set (S7even 28.10.), Spiegel-Ecke mit Licht und drei Kameras.
+- Der alte DVS-Himmel zieht nicht mit, V2 hat Ultra Dynamic Sky. Die drei unklaren Teile bleiben auf der alten Karte, bis S7even entscheidet.
+
 ### Bau-Weg (für den späteren Plan)
 
 1. Neues Skript legt nur die leere Karte `L_AshTests_V2` mit Boden, Wänden, Schildern und Prüfpunkten an. Es weigert sich, eine vorhandene Karte zu überschreiben.
@@ -88,6 +96,6 @@ S7even gefiel das erste Raster optisch nicht. Gewählt: „Platz mit Gassen“, 
 ## Offene Fragen
 
 1. ~~Himmel~~ – entschieden 28.10.: neuer Himmel aus Kapitel 12 (siehe Vorgaben).
-2. Welche der Räume baut S7even lieber selbst von Hand, welche stellt Claude als Rohbau?
+2. ~~Wer baut die Räume~~ – S7even 28.10.: Claude baut alles fertig, S7even sichtet danach und ändert.
 3. ~~Wann gebaut wird~~ – entschieden 28.10.: nebenbei. Aufgabe 1 läuft ohne Editor sofort, der Rest immer dann, wenn kein anderes Kapitel im Editor baut.
 4. ~~Prüfungen während des Umbaus~~ – entschieden 28.10.: alle Prüfungen laufen weiter auf der alten Karte. Erst wenn eine Gruppe umgestellt und auf V2 grün ist, läuft sie nur noch auf V2.

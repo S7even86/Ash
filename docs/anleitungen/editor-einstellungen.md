@@ -2723,3 +2723,19 @@ Alle 131 Bauteile (Stroh/Primitiv 49, Holz 41, Stein 41) kommen aus **einer** Qu
 6. Haut-Maske aus dem Original mit `Tools/blender/kleidung_maske_aus_stueck.py` – Blender nur für die Maske, nie für das Modell. Fertige Teile stehen in ihrer eigenen Haltung (Finger!), der Abstandstest allein lässt dann Haut durchstechen: Handschuhe mit `haende`, Hosen mit `knochen=thigh,calf,pelvis` (Haut mit diesem Knochengewicht wird immer ausgeblendet). Prüfung: im Play das Stück ausblenden – darunter darf keine Haut zu sehen sein.
 
 **Prüfen, bevor es „fertig“ ist:** im Spiel Nahbilder von vorn, Seite, hinten, dazu Kopf, Hände, Füße, neben das Lager-Foto legen. Weg für eigene Kamerabilder im Play: im Editor einen `CameraActor` mit Namen `AshFotoKamera` setzen, im Play per Skript vor die Figur stellen und `set_view_target_with_blend` darauf; danach den Kamera-Actor im Editor wieder löschen. (Federarm drehen klappt nicht, die Kamera-Logik überschreibt ihn.)
+
+## 60. Testkarte V2 – wo stelle ich was ein? (28.10.)
+
+Karte `/Game/Ash/Dev/Maps/L_AshTests_V2`: kleines Dorf mit Marktplatz in der Mitte und 15 Räumen. Grundriss, Formen und Umzugsziele stehen in `Tools/testkarte_v2/umzug.json`, die Zeichnung auf der Raum-Seite https://claude.ai/artifact/StH9PxVmaAraMvuFerv1Cu. Entwurf: `docs/superpowers/specs/2026-10-28-testkarte-v2-design.md`.
+
+| Was | Wo |
+|---|---|
+| Landschaft neu anlegen (Python kann das nicht) | Landscape-Modus (**Shift+2**) › **Manage › New › Create New**: Material `MI_Landscape_2041` (`Vendor/Brushify/Maps/Fantasy/MaterialOverrides`), Location X −16700 / Y −27700 / Z 0, Scale 100, Section Size 63×63, Sections Per Component 1×1, Components 6 × 7, bei jeder Schicht **+** › Weight-Blended Layer (normal), **Create**, speichern |
+| Teich-Mulde und Malschichten (Gras, Sand, Wald, Erdwege, kein Gras unter Häusern) | `Tools/testkarte_v2/landschaft.py` (wiederholbar; Höhe wird als Rot/Grün-Bytes importiert, flach = 128/0) |
+| Häuser, Pflaster, Schilder, Start- und Prüfpunkte `V2_<Raum>_P1`, Himmel | `Tools/testkarte_v2/rohbau.py` (ersetzt nur seine eigenen Teile im Ordner `V2/`, bricht bei fremden Teilen ab) |
+| Inhalte der alten Karte | `Tools/testkarte_v2/umziehen.py` (lädt `L_AshTests` kurz als Unter-Ebene, kopiert, speichert sie nie) |
+| Kleiderständer, Set-Kisten, Spiegel-Ecke, Kletterstrecke | `Tools/testkarte_v2/neues.py`, Beute-Zeilen `Ash_V2_Kleidung_<Set>` per `Tools/testkarte_v2/beute_kleidung.py` |
+| Wasser, Schwimm-Volumen | `Tools/testkarte_v2/teich.py` (Fläche und Volumen 40 × 40 m) |
+| Kameras für Kleidungs-Nahbilder | Weltordner `V2/Neu/Kleidung/Spiegel`: `V2_Kleidung_Kamera_vorn/seitlich/hinten`, im Play per Rechtsklick › Pilot |
+
+Ein Schild pro Raum, die Schrift schaut zum Marktplatz. Zwei Schilder Rücken an Rücken wirken doppelt (S7even 28.10.).
