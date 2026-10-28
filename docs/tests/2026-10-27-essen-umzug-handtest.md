@@ -44,7 +44,14 @@ Eigene Seite mit Urteils-Knöpfen: https://claude.ai/artifact/2Kah4yMfMRfUFf8Pka
 | H1 | Inventar, English | Rübe, Rübensamen, Schweinetrog ansehen | „Turnip“, „Turnip Seeds“, „Juicy and tasty turnips …“, „Pigs eat turnips.“; deutsch weiter „Rübe“ | offen (Editor-Neustart nötig) |
 | H2 | Lagerfeuer, English | Ei braten | Rezept und Gegenstand „Cooked Egg“ | offen (Editor-Neustart nötig) |
 | H3 | Inventar | Rüben-Symbol ansehen | Rundum Rand, Blätter nicht abgeschnitten | passt (S7even 28.10.) |
-| W1 | Seite, Block „Getränke-Flaschen wählen“ | Je Getränk ein Reiter (Roter/Blauer Trank, Kräutertrank, Starker Kräutertrank, Essenz, Glasflasche) mit 35 Kandidaten aus Lager, F: und Downloads (u. a. neu „Medieval Alchemist“) | Je Reiter eine Karte wählen oder „keine passt“; Wahl in der Sammlung `wahl` | offen – Stationen gehören seit 28.10. zum Kapitel 16 Crafting-Stationen (S7even) |
+| W1 | Flaschenwahl | erledigt: S7even 28.10. „Tränke in 3 Stufen“ – Phiole, Kugel mit Hals, runde Flasche je rot/blau/grün (Medieval Alchemist) | – | entschieden |
+| T1 | Inventar (Kiste „Zutaten, Samen, Dünger, Beete“, Ecke „Kochen und Anbau“) | Elf Tränke ansehen | Eigene Symbole, Farbe und Stufe erkennbar | |
+| T2 | Boden | Je eine Form fallen lassen und aufheben | Phiole 12 cm, Kugel 18, rund 22, Essenz 14, Glasflasche 20 cm; Glas durchscheinend, Flüssigkeit farbig, Korken, Etikett | |
+| T3 | nach Leben-Verlust | Roter, Starker und Großer Heiltrank | sofort +25/+50/+75 % Leben, Wirkungstext deutsch | |
+| T4 | nach Rennen | Blauer, Starker und Großer Ausdauertrank | sofort +25/+50/+75 % Ausdauer | |
+| T5 | Inventar | Kräuter-, Starker und Großer Kräutertrank | 10 s je +15/+30/+45 % Leben, Ausdauer, Durst; Starker macht nicht mehr durstig | |
+| T6 | Wasser | Leere Glasflasche füllen und trinken | wie vorher, 8 Schlucke (Wasser im Modell nicht sichtbar) | |
+| T7 | English | Namen der neuen Tränke | Strong/Greater Healing Potion, Strong/Greater Stamina Potion, Greater Herbal Drink | |
 | W2 | ROADMAP 14/15 | Reihenfolge wählen | Farming zuerst oder Tiere zuerst | **Tiere zuerst** (S7even 28.10.) → ROADMAP 14 Tiere, 15 Farming |
 | W3 | Englische Texte | „Turnip“ bestätigen | Turnip passt oder anderes Wort | **Turnip passt** (S7even 28.10.) |
 | W4 | anderer Chat | `L_AshTests` committen lassen | Danach ziehen die Beet-Materialien nach Farming | erledigt (S7even 28.10.), Commit der Karte stand beim Auslesen noch aus |
