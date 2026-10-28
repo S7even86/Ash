@@ -6,7 +6,11 @@
 //   Border/Image mit ESRPG-Rahmen-Textur -> Ash-Pinsel Window; Knöpfe -> Btn/BtnHover/BtnPressed.
 //   Dazu je Vorlage Sonderfälle (EXTRA): Rückfrage deckend (WindowOpaque), Ladebildschirm-Texte deutsch, untere Leiste halb durchsichtig.
 // ESRPG-Originale (Entscheidung 0009: eingefroren, Änderungen in docs/esrpg-changes.md). Sicherung vorher: Ash/Saved/VendorBackup/.
-// Aufruf (Editor offen, kein Play): MSYS_NO_PATHCONV=1 node Tools/restyle_esrpg_templates.mjs [--dry]
+// Nachtrag 28.10. (Prüfung Texte und Schrift): 16 weitere Vorlagen, die im Spiel alt blieben (Welt-Anzeigen über Figuren/Ställen,
+// Schadenszahlen, Fenster ohne SetWindow wie Emote-Menü/Codeschloss/Chat, nachträglich erzeugte Einträge, Koop-Sitzungszeilen, Dialog),
+// dazu Schrift-Variablen mit ESRPG-Standard (FONT_VARS: UI_Button.TextFont setzt BtnLabel bei jedem Aufbau zurück).
+// Aufruf (Editor offen, kein Play): MSYS_NO_PATHCONV=1 node Tools/restyle_esrpg_templates.mjs [--dry] [--nur=UI_A,UI_B]
+//   --nur: nur diese Vorlagen (andere Chats haben z. B. UI_MainMenu/UI_LoadingScreen offen; deren Stand nicht mitspeichern)
 import { execFileSync } from "node:child_process";
 import { writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -19,7 +23,24 @@ const DRY = process.argv.includes("--dry");
 const UI = "/Game/EasySurvivalRPG/Blueprints/UserInterface";
 const TEMPLATES = ["Elements/UI_ItemToolTip", "Elements/UI_DescriptionToolTip", "Elements/UI_ToolTip", "Elements/UI_SkillToolTip",
   "Elements/UI_AbilityItemToolTip", "Elements/UI_StatusEffectToolTip", "Elements/UI_Button", "Elements/UI_GameSave",
-  "Menus/UI_MessageBox", "Menus/UI_LoadGameMenu", "Menus/UI_SaveGameMenu", "Menus/UI_PauseMenu", "HUD/UI_LoadingScreen"];
+  "Menus/UI_MessageBox", "Menus/UI_LoadGameMenu", "Menus/UI_SaveGameMenu", "Menus/UI_PauseMenu", "HUD/UI_LoadingScreen",
+  // 28.10.
+  "World/UI_FloatingText", "World/UI_WorldCharacterState", "World/UI_WorldProgressState", "HUD/UI_EmoteMenu", "HUD/UI_InteractionSwitcher",
+  "HUD/UI_Codelock", "HUD/UI_MalletMenu", "HUD/UI_Chat", "Elements/UI_ChatMessage", "Elements/UI_QueueBlueprint", "Elements/UI_Value",
+  "Elements/UI_RequiredItem", "Elements/UI_Session", "Menus/UI_SessionsMenu", "HUD/UI_Dialogue", "Elements/UI_DialogueReply"];
+// nur Schrift-Variablen eingebauter Knöpfe/Werte umstellen (Fenster, die der HUD-Sweep beim Öffnen färbt; sonst nichts anfassen)
+// (alle Fenster mit eingebauten UI_Button/UI_Value außer UI_MainMenu, das andere Chats offen haben)
+const VAR_ONLY = ["Elements/UI_ItemSlot", "HUD/UI_Character", "HUD/UI_Container_Campfire", "HUD/UI_Container_CompostBin",
+  "HUD/UI_Container_Furnace", "HUD/UI_HUD", "HUD/UI_Journal", "HUD/UI_LootContainer", "HUD/UI_Container_Fringe",
+  "HUD/UI_Container_MillStone", "HUD/UI_Container_WaterStorage", "HUD/UI_SelectedBlueprintInfo", "HUD/UI_SelectedTradingItemInfo",
+  "Elements/UI_AttributeValue", "Elements/UI_JournalNote", "Elements/UI_SkillSlot", "Elements/UI_StatusEffect", "Menus/UI_DeathMenu",
+  "Menus/UI_AudioSettings", "Menus/UI_GameSettings", "Menus/UI_GraphicSettings", "Menus/UI_InputSettings"];
+const NUR = process.argv.find(a => a.startsWith("--nur="))?.slice(6).split(",");
+const RUN = [...TEMPLATES, ...VAR_ONLY].filter(t => !NUR || NUR.includes(t.split("/")[1]));
+// Schrift-Variablen (Klassen-Standard und je eingebautem Exemplar), die zur Laufzeit per SetFont auf ein Textfeld kommen;
+// „auto“ = Rolle wie bei Textfeldern (ab 24 px Oswald, „Bold“ Source Sans 600, sonst Source Sans 400)
+const FONT_VARS = { UI_Button: { TextFont: "Titel" }, UI_Value: { NameTextFont: "auto", ValueTextFont: "auto" } };
+const roleOf = (f, role) => role !== "auto" ? role : (f.size || 0) >= 24 ? "Titel" : /Bold/.test(f.typefaceFontName) ? "FliessFett" : "Fliess";
 const FRAMES = ["T_UI_Button_001", "T_UI_Button_002", "T_UI_Button_LongFrame_001"];   // DT_AshUiStyle.EsrpgFrameTextures
 const FONT = { Titel: ["F_AshOswald", "Regular"], Fliess: ["F_AshSourceSans", "Regular"], FliessFett: ["F_AshSourceSans", "Bold"] };
 const MIN_PX = 15;
@@ -75,13 +96,25 @@ if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor
 print("${TAG} kein Play")`, "guard").trim().split(/\r?\n/).pop());
 
 const near = (a, b) => Math.abs(a - b) < 0.01;
-for (const t of TEMPLATES) {
+for (const t of RUN) {
   const W = `${UI}/${t}.${t.split("/")[1]}`;
   console.log(`${TAG} --- ${t}`);
   const desc = await call("GetWidgetDescription", { widgetBlueprint: { refPath: W }, maxDepth: 30 }, UMG);
   for (const w of desc.widgets) {
     if (w.bInherited) continue;
     const cls = w.widgetClassPath.refPath.split(".").pop(), ref = w.widget, name = w.widgetName;
+    const fv = FONT_VARS[cls.replace(/_C$/, "")];
+    if (fv) {   // eingebauter Knopf/Wert: je Exemplar überschriebene Schrift-Variable
+      const p = await getp(ref, Object.keys(fv)), v = {};
+      for (const [k, role] of Object.entries(fv)) {
+        const f = p[k];
+        if (!/F_ESRPG/.test(f?.fontObject?.refPath ?? "")) continue;
+        const [fam, face] = FONT[roleOf(f, role)];
+        v[k] = { ...f, fontObject: { refPath: `/Game/Ash/UI/Style/${fam}.${fam}` }, typefaceFontName: face, size: Math.max(f.size || 0, MIN_PX) };
+      }
+      if (Object.keys(v).length) await setp(ref, v, `Schrift-Variablen ${Object.keys(v).join(", ")}`);
+    }
+    if (VAR_ONLY.includes(t)) continue;
     if (cls === "TextBlock") {
       const p = await getp(ref, ["font", "colorAndOpacity", "text"]);
       const f = p.font, size = Math.max(f.size || 0, MIN_PX);
@@ -119,7 +152,28 @@ for (const t of TEMPLATES) {
   }
   if (!DRY) await call("CompileWidgetBlueprint", { widgetBlueprint: { refPath: W } }, UMG);
 }
+const vars = Object.fromEntries(RUN.filter(t => FONT_VARS[t.split("/")[1]]).map(t => [`${UI}/${t}`, FONT_VARS[t.split("/")[1]]]));
+if (Object.keys(vars).length) console.log(editorPy(`import unreal
+FONT = ${JSON.stringify(FONT)}
+for p, vs in ${JSON.stringify(vars)}.items():
+    cdo = unreal.get_default_object(unreal.load_asset(p).generated_class())
+    for v, role in vs.items():
+        f = cdo.get_editor_property(v)
+        alt = f.font_object.get_path_name() if f.font_object else "-"
+        if "F_ESRPG" not in alt:
+            print("${TAG}", p.rsplit("/", 1)[1], v, "schon", alt)
+            continue
+        if role == "auto":
+            role = "Titel" if f.size >= 24 else ("FliessFett" if "Bold" in str(f.typeface_font_name) else "Fliess")
+        fam, face = FONT[role]
+        f.font_object = unreal.load_asset("/Game/Ash/UI/Style/" + fam)
+        f.typeface_font_name = face
+        f.size = max(f.size, ${MIN_PX})
+        if ${DRY ? "False" : "True"}:
+            cdo.set_editor_property(v, f)
+            cdo.modify()
+        print("${TAG}", "(Probe)" if ${DRY ? "True" : "False"} else "", p.rsplit("/", 1)[1], v, alt, "->", fam, face, f.size)`, "fontvars").trim());
 if (!DRY) console.log(editorPy(`import unreal
-for p in ${JSON.stringify(TEMPLATES.map(t => `${UI}/${t}`))}:
+for p in ${JSON.stringify(RUN.map(t => `${UI}/${t}`))}:
     print("${TAG} gespeichert", p.rsplit("/", 1)[1], unreal.EditorAssetLibrary.save_asset(p, only_if_is_dirty=True))`, "save").trim());
 console.log(`${TAG} fertig${DRY ? " (Probe, nichts geändert)" : ""}`);

@@ -670,6 +670,14 @@ Pausemenü und Ladebildschirm sind nicht mehr nur zur Laufzeit umgefärbt, sonde
 (`Tools/restyle_esrpg_templates.mjs`, Probe mit `--dry`; Sicherung `Ash/Saved/VendorBackup/2026-10-10-vorlagen/`). Taucht irgendwo
 noch alte ESRPG-Schrift auf (orange, „Easy Survival RPG“-Optik), Claude den Fensternamen nennen – die Vorlage kommt in die Liste
 `TEMPLATES` des Skripts. Von Hand in diesen Vorlagen nichts ändern; ein neuer Skript-Lauf würde Schriften/Farben wieder setzen.
+Seit 28.10. auch Schadenszahlen, Namensschild/Leben über Figuren, Stall-Anzeige, Emote-Menü, Codeschloss, Chat, Koop-Sitzungen u. a.
+(16 Vorlagen mehr). Knöpfe und Werte haben eigene Schrift-Variablen (`TextFont`, `NameTextFont`, `ValueTextFont`), die beim Aufbau
+die Beschriftung setzen; das Skript stellt sie im Klassen-Standard und an jedem eingebauten Knopf um (`FONT_VARS`, Liste `VAR_ONLY`
+= nur diese Variablen). Nur einzelne Vorlagen: `--nur=UI_A,UI_B` (Fenster, die ein anderer Chat offen hat, auslassen). Prüfung im
+Spiel: `bash Tools/run_check.sh Tools/check_schrift.py ASH-SCHRIFT` zählt alle Textfelder der Play-Welt, legt jede umgestellte
+Vorlage einmal an, trifft die Testpuppe A (Schadenszahl) und öffnet Pausemenü › Speichern und die Beenden-Rückfrage.
+Wichtig: Nach einer Umstellung halten schon geladene Fenster im laufenden Editor noch die alte Knopf-Schrift (Kopie beim Laden) –
+erst ein Editor-Neustart oder ein Skript-Lauf über das Fenster selbst zeigt sie neu.
 
 ## 30. Menüs: Hauptmenü-Bild, Ladebilder, Einstellungs-Slot, Spielstart (Interface Task 6)
 

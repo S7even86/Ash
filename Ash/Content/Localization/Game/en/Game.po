@@ -2,7 +2,7 @@
 # S7even
 # 
 msgid ""
-msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-10-28 10:46\nPO-Revision-Date: 2026-10-28 10:46\nLanguage-Team: \nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-10-28 11:45\nPO-Revision-Date: 2026-10-28 11:45\nLanguage-Team: \nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Key:	2077806E425A2F6CFB8F58AFA8D39F45
 #. SourceLocation:	/Game/Ash/Core/E_AshFontRole.E_AshFontRole.DisplayNameMap(0 - Value).DisplayNameMap
@@ -6463,7 +6463,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Chick.BP_Character_Chick_C:InitProgressWidget [Script Bytecode]
 msgctxt ",F8625DBB400A75D95C2EEEA43E28E1C2"
 msgid "Growth"
-msgstr "Growth"
+msgstr ""
 
 #. Key:	5F79F19246BBE0C37E1C9B98CD148718
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Chick.Default__BP_Character_Chick_C.CharacterName
@@ -6498,7 +6498,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Hen.BP_Character_Hen_C:InitProgressWidget [Script Bytecode]
 msgctxt ",44F5134248069FD326E68F89C127B00B"
 msgid "Spawn Egg"
-msgstr "Spawn Egg"
+msgstr "Laying"
 
 #. Key:	480131D843FE4FFFF75546A398960356
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Hen.Default__BP_Character_Hen_C.CharacterName
@@ -6533,7 +6533,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Pig.BP_Character_Pig_C:InitProgressWidget [Script Bytecode]
 msgctxt ",1A8FA88241B8B58A8BCF32990C2D476A"
 msgid "Breeding"
-msgstr "Breeding"
+msgstr ""
 
 #. Key:	CDE4B33B4799D64D5BD79EB404B51ECA
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Pig.Default__BP_Character_Pig_C.CharacterName
@@ -6554,7 +6554,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Piglet.BP_Character_Piglet_C:InitProgressWidget [Script Bytecode]
 msgctxt ",A01298DB49131A99A8C6E98B03F0E5D0"
 msgid "Growth"
-msgstr "Growth"
+msgstr ""
 
 #. Key:	EF74FEB24FD1FDBC7DA4299DE6BC955E
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/Characters/Base/BP_Character_Piglet.Default__BP_Character_Piglet_C.CharacterName
@@ -30585,7 +30585,7 @@ msgstr ""
 #: /Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_ChickenCoop.BP_Building_ChickenCoop_C:InitHatchWidget [Script Bytecode]
 msgctxt ",110B97F34A58D974CC2A4481BD34A393"
 msgid "Hatch chick"
-msgstr "Hatch chick"
+msgstr "Hatching"
 
 #. Key:	02CCF281436DB6D71A00E3AA2A44D40D
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_ChickenCoop.Default__BP_Building_ChickenCoop_C.BuildingObjectSettings.Name_48_0C2E1CB24B48846B5E49308F12848518
@@ -30676,7 +30676,7 @@ msgstr "Close pig coop"
 #: /Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_PigCoop.BP_Building_PigCoop_C:InitMatingWidget [Script Bytecode]
 msgctxt ",FE8AC5B14DB806671668C0A5E6AEF3C5"
 msgid "Mating"
-msgstr "Mating"
+msgstr ""
 
 #. Key:	9992B00A4B5B1568056B4CB89B93CC0E
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/BP_Building_PigCoop.Default__BP_Building_PigCoop_C.BuildingObjectSettings.Name_48_0C2E1CB24B48846B5E49308F12848518
@@ -37020,17 +37020,17 @@ msgctxt ",3E945ECE470DEFB1903FC89C5D05823C"
 msgid "Toggle Inventory"
 msgstr "Toggle Inventory"
 
-#. Key:	8BCAD70D4CBBB1DA202A3598FD818FB1
+#. Key:	B307C6C74BFF4CB26C3AA89E9DE6BDE5
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_LoadGameMenu.UI_LoadGameMenu_C:WidgetTree.BtnBack.Text
 #: /Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_LoadGameMenu.UI_LoadGameMenu_C:WidgetTree.BtnBack.Text
-msgctxt ",8BCAD70D4CBBB1DA202A3598FD818FB1"
+msgctxt ",B307C6C74BFF4CB26C3AA89E9DE6BDE5"
 msgid "Zurück"
 msgstr "Back"
 
-#. Key:	B8E208A54640035722BB3CBD723BDBCC
+#. Key:	E12D62E640EA3829487D91870A0A0FE2
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_LoadGameMenu.UI_LoadGameMenu_C:WidgetTree.BtnLoad.Text
 #: /Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_LoadGameMenu.UI_LoadGameMenu_C:WidgetTree.BtnLoad.Text
-msgctxt ",B8E208A54640035722BB3CBD723BDBCC"
+msgctxt ",E12D62E640EA3829487D91870A0A0FE2"
 msgid "Laden"
 msgstr "Load"
 
@@ -37221,14 +37221,14 @@ msgstr "Input Settings"
 #: /Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_MainMenu.UI_MainMenu_C:WidgetTree.BtnLoadGameMP.Text
 msgctxt ",F7E6291F49E04F1C0A6973807D065542"
 msgid "Load Game"
-msgstr "Load Game"
+msgstr ""
 
 #. Key:	BA495C1D466960F722F4CFB1F7136FE1
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_MainMenu.UI_MainMenu_C:WidgetTree.BtnLoadGameSP.Text
 #: /Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_MainMenu.UI_MainMenu_C:WidgetTree.BtnLoadGameSP.Text
 msgctxt ",BA495C1D466960F722F4CFB1F7136FE1"
 msgid "Load Game"
-msgstr "Load Game"
+msgstr ""
 
 #. Key:	E09D5D7E44AF478C23379288E7870748
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_MainMenu.UI_MainMenu_C:WidgetTree.BtnMultiplayerBack.Text
@@ -37627,7 +37627,7 @@ msgstr "Input Settings"
 #: /Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_PauseMenu.UI_PauseMenu_C:WidgetTree.BtnLoadGame.Text
 msgctxt ",94E02903424A9B525AF502940CD7AC22"
 msgid "Load Game"
-msgstr "Load Game"
+msgstr ""
 
 #. Key:	B07EA94042BD1FE78992AFA589006A0B
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_PauseMenu.UI_PauseMenu_C:WidgetTree.BtnMainMenu.Text
@@ -37648,7 +37648,7 @@ msgstr "Resume"
 #: /Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_PauseMenu.UI_PauseMenu_C:WidgetTree.BtnSaveGame.Text
 msgctxt ",43A7CAE84A8F20B122B3C381E93B5311"
 msgid "Save Game"
-msgstr "Save Game"
+msgstr ""
 
 #. Key:	D125FCE644294A3AB4687BB058CAAD4F
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_PauseMenu.UI_PauseMenu_C:WidgetTree.BtnSettings.Text
@@ -37699,17 +37699,17 @@ msgctxt ",A7A9BE934CB520B914D1578E30EDB5BB"
 msgid "GameSave"
 msgstr "GameSave"
 
-#. Key:	5BAA891B4F85484A575C6796A568F81B
+#. Key:	AFBFC97A46476B83260546A3E1AD6EB5
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_SaveGameMenu.UI_SaveGameMenu_C:WidgetTree.BtnBack.Text
 #: /Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_SaveGameMenu.UI_SaveGameMenu_C:WidgetTree.BtnBack.Text
-msgctxt ",5BAA891B4F85484A575C6796A568F81B"
+msgctxt ",AFBFC97A46476B83260546A3E1AD6EB5"
 msgid "Zurück"
 msgstr "Back"
 
-#. Key:	94F3190C47A25DE5045B4784F551EB15
+#. Key:	0419092748D6467BA6CCDA939E1E7A06
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_SaveGameMenu.UI_SaveGameMenu_C:WidgetTree.BtnSave.Text
 #: /Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_SaveGameMenu.UI_SaveGameMenu_C:WidgetTree.BtnSave.Text
-msgctxt ",94F3190C47A25DE5045B4784F551EB15"
+msgctxt ",0419092748D6467BA6CCDA939E1E7A06"
 msgid "Speichern"
 msgstr "Save"
 

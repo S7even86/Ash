@@ -6,16 +6,43 @@ Geprüft ohne Editor (der Bau-Chat arbeitete gleichzeitig darin). Grundlage: die
 die Textquellen in `Tools/ash_tables` und `Tools/sprache`, die Unterlagen in `docs/` und die Fenster-Dateien in `Ash/Content`.
 
 ## Gebaut
-Nichts geändert. Nur gelesen und ausgewertet (Prüfskript im Arbeitsordner des Chats, nicht im Repo).
+Erst nur geprüft (Commit 9421d2d39). Danach behoben (S7even 28.10.: „Erst Schrift prüfen“, dann Erlaubnis, alles zu beheben):
+- **Übersetzungen** (Commit 9b015835b und Nachtrag): `po_fuellen.py` suchte die deutschen Fassungen über das `msgid` der deutschen
+  Datei, dort steht aber die englische Fassung. Jetzt gilt der Ausgangstext aus `en/Game.po`. Dadurch sind 352 Texte deutsch,
+  die trotz Wörterbuch englisch waren (alle Qualitätsstufen wie „Holzhammer (gut)“, 35 Fertigkeiten, Werte, Reparatur-Tooltip,
+  ESRPG-Rückfragen). Nebenbei behoben: Ausrüstungsplatz „Brust“ hieß „Truhe“. Neu im Wörterbuch: Englisch für die drei Bauteil-Sätze
+  (262 Texte) und sieben Einzelsätze, „+25 % health over 5 s“, Deutsch für Stall-Anzeigen (Wachstum, Ei legen, Zucht, Küken schlüpft,
+  Paarung), „Spiel laden/speichern“, drei Bauplan-Hinweise und die ESRPG-Platzhalter. Ablauf: füllen, kompilieren, sammeln, füllen,
+  kompilieren (deutsche Fassungen greifen erst, wenn die englische Vorlage beim Sammeln schon stimmt).
+- **Schreibfehler:** „Strohbüschel“ statt „Stroh-Strohbüschel“ (Namensregel `hausteile_plan.name` mit Selbsttest; bis zum nächsten
+  `apply_hausteile`-Lauf über das Wörterbuch), „dir aufhelfen“ (`ash_ui_strings.csv`, bis zum nächsten `setup_ui_style.py` über das
+  Wörterbuch), „Bauplan: Bild“ für die zwölf Bilder-Pläne.
+- **Alte Schrift:** `Tools/restyle_esrpg_templates.mjs` stellt 16 weitere Vorlagen fest um (Schadenszahlen, Namensschild und Leben
+  über Wolf, Testpuppen, Tieren und Mitspieler, Stall-Anzeige, Emote-Menü, Fackel-Schalter, Codeschloss, Hammer-Menü-Mitte, Chat,
+  Warteschlange, Tooltip-Werte, Koop-Sitzungszeilen, Dialog). Neu: Schrift-Variablen (`UI_Button.TextFont`, `UI_Value.NameTextFont`/
+  `ValueTextFont`) im Klassen-Standard und an 55 eingebauten Knöpfen in 23 Fenstern (Pausemenü, Speichern, Laden, Rückfrage, Stationen,
+  Tagebuch …), Filter `--nur`. 40 Vorlagen gesichert unter `Ash/Saved/VendorBackup/2026-10-28-vorlagen/`, Liste in `docs/esrpg-changes.md`.
+- **Prüfung** `Tools/check_schrift.py` (ASH-SCHRIFT): zählt alle Textfelder der Play-Welt, legt jede umgestellte Vorlage an, trifft die
+  Testpuppe A, öffnet Pausemenü › Speichern und die Beenden-Rückfrage – **PASSED** (Testgelände, 1 Spieler). Gegenprobe
+  `check_windows.py` (Entwicklungslauf): Inventar 0 von 146, Tagebuch 0 von 51 Textfeldern in alter Schrift, Tooltip nach 0,11 s in Ash-Schrift.
+- Vorprüfung ohne Editor durch sieben Prüfer und eine Gegenprüfung (Workflow), Ergebnis in den Abschnitten 5 und „Offen“.
 
 ## Entscheidungen
-Keine. Was übersetzt oder umgebaut wird, entscheidet S7even (siehe „Offen“).
+- Übersetzungen nur über die Lokalisierung (Wörterbuch, `.po`), keine Tabellen-Änderung – so wie im Sprach-Plan vom 19.10.,
+  und weil der Bau-Chat gleichzeitig an den Bauteil-Tabellen arbeitete.
+- ESRPG-Fenster, die der HUD-Sweep beim Öffnen färbt, bleiben so; dort nur die Knopf-Schrift fest umgestellt (`VAR_ONLY`).
+- Fenster mit fremden, nicht committeten Änderungen (UI_MainMenu, UI_LoadingScreen, die Ash-Menüs) nicht angefasst.
 
 ## Gelernt
 - In `de/Game.po` steht als `msgid` nicht der Ausgangstext, sondern die englische Fassung zum Zeitpunkt des Sammelns.
   Der echte Ausgangstext steht in `en/Game.po`. Ist `msgstr` in `de` leer, zeigt das deutsche Spiel den Ausgangstext
   (geprüft: `de/Game.locres` enthält „Dein Rucksack“, nicht „Your backpack“).
 - Fast alle fehlenden Übersetzungen stehen schon in `Tools/sprache/offen.csv` (Arbeitsliste von `po_fuellen.py`, 876 Zeilen).
+- Ein Knopf (`UI_Button`) setzt seine Beschriftung beim Aufbau aus der Variable `TextFont`. Umfärben zur Laufzeit hält darum nur bis
+  zum nächsten Aufbau. Nach einer Änderung am Klassen-Standard halten schon geladene Fenster im laufenden Editor die alte Kopie.
+- In Unreal-Python gibt es kein verzögertes Spawnen (`begin_deferred_actor_spawn_from_class`) und kein `WidgetBlueprintLibrary`;
+  Widgets legt man mit `get_default_object(unreal.WidgetLibrary).call_method("Create", …)` an. BP-Aufzählungen lassen sich nicht als
+  Zahl an `call_method` geben – ein echter Treffer über `BP_DamageSystemLibrary` ist der bessere Auslöser.
 - Die alte ESRPG-Schrift steckt noch in 73 ESRPG-Fenstern (davon 10 Debug-Fenster). Ash färbt sie erst beim Öffnen um (Sweep im HUD, 13 Vorlagen
   seit 10.10. fest umgestellt). Ob ein Fenster im Spiel alt aussieht, lässt sich darum nur im Spiel sicher prüfen.
 
@@ -68,9 +95,17 @@ keine kaputten Zeichen, keine geraden Anführungszeichen in deutschen Texten. �
   vermutlich nur im Umfärbe-Code auf die alte Schrift, `WBP_AshStyleProbe` ist absichtlich alt (Testfenster).
 
 ## Offen
-1. Übersetzungsrunde: Qualitätsstufen (Abschnitt 1, erste Zeile), Bauteil-Sätze und Einzeltexte (Abschnitt 2), Fertigkeiten,
-   Werte und Fenstertexte. Danach `po_fuellen.py` und `lokalisierung.sh uebersetzen`.
-2. Schreibfehler 1, 2 und 4 beheben, Fehler 3 gehört zur Bilder-Plan-Reparatur.
-3. Schrift-Verdacht im Spiel prüfen, wenn der Editor frei ist: ein Treffer (Schadenszahl), eine Markierung, ein Stall,
-   ein Interessenpunkt, dabei die ESRPG-Schrift zählen (Muster aus `check_windows.py`).
-4. Frage an S7even: Soll „Quest“ im Deutschen „Aufgabe“ heißen?
+1. **Einfache Tooltips in Engine-Schrift (Roboto):** Filter-Symbole im Inventar (`WBP_AshInvFilter`), Halskette/Ringe (`WBP_AshFigure`),
+   Reparieren-Knopf (`WBP_AshHUD`), feste Tooltips in `WBP_AshWorkbenchContainer`/`WellContainer`/`WaterStorageContainer`. Lösung: statt
+   `SetToolTipText` ein Ash-Tooltip-Widget (z. B. die umgestellte `UI_DescriptionToolTip`). Nicht gebaut: die Ash-Fenster haben gerade
+   fremde, nicht committete Änderungen, und die Funktionen schreibt `add_windows.mjs` als Ganzes neu.
+2. **Namensfeld der Figur** (`WBP_AshCharacterPick.NameFeld`, Eingabefeld) vermutlich in Roboto; die Datei hat ein anderer Chat offen.
+3. **UI_MainMenu** (ESRPG-Hauptmenü unter dem Ash-Menü): Knopf-Schrift nicht umgestellt (fremde Änderungen offen); später
+   `node Tools/restyle_esrpg_templates.mjs --nur=UI_MainMenu`.
+4. **Schadenszahlen-Einstellung:** Das Ash-Menü „Schadenszahlen: Aus“ ist nicht angeschlossen; ob Zahlen erscheinen, entscheidet ESRPGs
+   `ShowFloatingText` (auf diesem Rechner an). Der Hilfetext sagt „wirkt ab Paket 14“ – dort mit anschließen.
+5. **`check_windows.py` ist veraltet** (Stand 09.10.): erwartet deutsche Titel und Herstellen Fassung 2; Play zeigt die englische Fassung.
+   Die Schrift-Teile sind grün, der Rest braucht eine Nacharbeit der Prüfung.
+6. Nicht im Spiel gesehen: Mitspieler-Namensschild im Koop (2 Spieler) und Koop-Sitzungszeilen mit gefundener Welt – die Vorlagen sind
+   umgestellt und einzeln geprüft (`check_schrift.py` legt sie an).
+7. Frage an S7even: Soll „Quest“ im Deutschen „Aufgabe“ heißen? (Filter und Aufgaben-Fenster sagen „Quest“.)
