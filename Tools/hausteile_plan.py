@@ -34,8 +34,8 @@ FORMEN = {
     "ramp": dict(teil="Ramp", de="Rampe", en="Ramp", gruppe="treppen", faktor=1, eltern="Ramp", dock="RampSocket"),
     "ramphalf": dict(teil="RampHalf", de="Rampe halb", en="Half Ramp", gruppe="treppen", faktor=0.5, eltern="Ramp", dock="RampSocket"),
     "rampdouble": dict(teil="RampDouble", de="Rampe doppelt", en="Double Ramp", gruppe="treppen", faktor=2, eltern="Ramp", dock="RampSocket"),
-    "stairs": dict(teil="Stairs", de="Treppe", en="Stairs", gruppe="treppen", faktor=1, eltern="Stairs", dock="StairsSocket"),
-    "stairshalf": dict(teil="StairsHalf", de="Treppe halb", en="Half Stairs", gruppe="treppen", faktor=0.5, eltern="Stairs", dock="StairsSocket"),
+    "stairs": dict(teil="Stairs", de="Treppe", en="Stairs", gruppe="treppen", faktor=1, eltern="Stairs", dock="AshStairsSocket"),
+    "stairshalf": dict(teil="StairsHalf", de="Treppe halb", en="Half Stairs", gruppe="treppen", faktor=0.5, eltern="Stairs", dock="AshStairsHalfSocket"),
     "stairsdouble": dict(teil="StairsDouble", de="Treppe doppelt", en="Double Stairs", gruppe="treppen", faktor=2, eltern="Stairs", dock="StairsSocket"),
     "stairslong": dict(teil="StairsLong", de="Treppe lang", en="Long Stairs", gruppe="treppen", faktor=2, eltern="Stairs", dock="StairsSocket"),
     "stairsrailings": dict(teil="StairsRailing", de="Treppengeländer", en="Stair Railing", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshStairsRailingSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Ceiling', 'CeilingTri'], drehen=0),
@@ -177,9 +177,14 @@ MESH = {
 }
 # Vorab-Prüfung 28.10. (docs/analysis/2026-10-28-bauteile-vorabpruefung.md (b)): Ziel-Form -> {Dockname: [(x, y, z, gier), …]}
 ANDOCK = {
-    'foundation': {'AshPillarSocket': [(150, 150, 85, 0), (150, -150, 85, 0), (-150, 150, 85, 0), (-150, -150, 85, 0)], 'AshBorderSocket': [(-150, 200, 35, 90), (200, 150, 35, 0), (150, -200, 35, -90), (-200, -150, 35, 180)]},
+    'foundation': {'AshPillarSocket': [(150, 150, 85, 0), (150, -150, 85, 0), (-150, 150, 85, 0), (-150, -150, 85, 0)], 'AshBorderSocket': [(-150, 200, 35, 90), (200, 150, 35, 0), (150, -200, 35, -90), (-200, -150, 35, 180)],
+                   # 28.10. Handtest „Treppe außen ans Fundament“: Mitte wie ESRPG-StairsSocket, dazu je Seite ein Feld davor, Treppe steigt zum Fundament
+                   # (oberes Ende bei −x); oben bündig mit der Fundament-Oberkante: ganze Treppe 300 tiefer, halbe 150 tiefer als die Mitte
+                   'AshStairsSocket': [(0, 0, 245, 0), (300, 0, -55, 0), (-300, 0, -55, 180), (0, 300, -55, 90), (0, -300, -55, -90)],
+                   'AshStairsHalfSocket': [(0, 0, 245, 0), (300, 0, 95, 0), (-300, 0, 95, 180), (0, 300, 95, 90), (0, -300, 95, -90)]},
     'foundationtri': {'AshPillarSocket': [(0, -173.2, 85, 0), (150, 86.6, 85, 0), (-150, 86.6, 85, 0)], 'AshBorderSocket': [(-150, 136.6, 35, 90), (193.3, 61.6, 35, -30), (-43.3, -198.2, 35, 210)]},
-    'ceiling': {'AshPillarSocket': [(150, 150, 0, 0), (150, -150, 0, 0), (-150, 150, 0, 0), (-150, -150, 0, 0)]},
+    'ceiling': {'AshPillarSocket': [(150, 150, 0, 0), (150, -150, 0, 0), (-150, 150, 0, 0), (-150, -150, 0, 0)],
+                'AshStairsSocket': [(0, 0, 160, 0)], 'AshStairsHalfSocket': [(0, 0, 160, 0)]},   # wie ESRPG-StairsSocket der Decke
     'ceilingtri': {'AshPillarSocket': [(0, -173.2, 0, 0), (150, 86.6, 0, 0), (-150, 86.6, 0, 0)]},
     'pillar01': {'AshPillarSocket': [(0, 0, 300, 0)], 'AshBraceSocket': [(0, 0, 300, 0), (0, 0, 300, 90), (0, 0, 300, 180), (0, 0, 300, -90)]},
     'pillar02': {'AshPillarSocket': [(0, 0, 300, 0)], 'AshBraceSocket': [(0, 0, 300, 0), (0, 0, 300, 90), (0, 0, 300, 180), (0, 0, 300, -90)]},

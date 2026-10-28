@@ -332,20 +332,37 @@ else:
             quer = next(t for t in punkte(st["fund"], "WallSocket")
                         if abs(((t.rotation.rotator().yaw - st["wand_tf"].rotation.rotator().yaw) % 180) - 90) < 1)
             b = bau(welten()[0])
-            for name_, form, tf, frei in (("über Eck", "wall", quer, True), ("auf der Wand", "wall", punkte(st["wand"], "WallSocket")[0], True),
-                                          ("doppelt", "wall", st["wand_tf"], False), ("Treppe im Haus", "stairs", punkte(st["fund"], "StairsSocket")[0], True)):
+            # Treppe außen (Handtest 28.10.): je Andockart Punkt [1] = Feld vor dem Fundament, oben bündig
+            st["treppe_tf"] = punkte(st["fund"], "AshStairsSocket")[1]
+            for name_, form, stufe, tf, frei in (("Stroh-Wand über Eck", "wall", "Prim", quer, True),
+                                                 ("Stroh-Wand auf der Wand", "wall", "Prim", punkte(st["wand"], "WallSocket")[0], True),
+                                                 ("Stroh-Wand doppelt", "wall", "Prim", st["wand_tf"], False),
+                                                 ("Treppe im Haus neben Stroh-Wand", "stairs", "Holz", punkte(st["fund"], "AshStairsSocket")[0], True),
+                                                 ("Treppe außen", "stairs", "Holz", st["treppe_tf"], True),
+                                                 ("halbe Treppe außen", "stairshalf", "Holz", punkte(st["fund"], "AshStairsHalfSocket")[1], True)):
                 # echte Bau-Vorschau an den Andockpunkt, dann wie im Spiel CheckBuildStatus (Stütze + Prüffeld gegen Nachbarteile)
-                b.call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, "Holz" if form == "stairs" else "Prim")),))
+                b.call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, stufe)),))
                 v = b.get_editor_property("BuildingObject")
                 v.set_actor_location_and_rotation(tf.translation, tf.rotation.rotator(), False, True)
-                if name_ == "über Eck":   # 28.10. Handtest: Setz-Hinweis zeigte den Zeilennamen statt des Namens
+                if name_ == "Stroh-Wand über Eck":   # 28.10. Handtest: Setz-Hinweis zeigte den Zeilennamen statt des Namens
                     h_ = pc(welten()[0]).get_hud().get_editor_property("HUD").get_editor_property("PlaceHint")   # WBP_AshHUD.PlaceHint
                     h_.call_method("Refresh")
                     t_ = str(h_.get_editor_property("NameText").get_text())
                     soll(t_ in (name("wall", "Prim").upper(), name("wall", "Prim", "en").upper()), f"Setz-Hinweis zeigt {t_}")
                 ok = v.call_method("CheckBuildStatus", (None,))
-                soll(bool(ok) == frei, f"{name_} neben Stroh-Wand: setzbar {ok} (erwartet {frei})")
+                soll(bool(ok) == frei, f"{name_}: setzbar {ok} (erwartet {frei})")
                 b.call_method("CancelBuild")
+            bauen("stairs", "Holz", st["treppe_tf"], st["fund"])
+
+        def s_treppe():
+            t_ = naechstes("stairs", st["treppe_tf"].translation, 5.0)
+            soll(t_ is not None, "Treppe außen steht nach FinishBuild (gestützt am Fundament)")
+            if t_:
+                oben = t_.get_actor_location().z + 145.0   # Holz-Treppe: Oberkante 145 über der Mitte (Modellmaße)
+                soll(abs(oben - (st["fund"].get_actor_location().z + 89.0)) < 15.0, f"Treppe außen oben bündig: {oben - st['fund'].get_actor_location().z:.0f} (Fundament 89)")
+                # Steigrichtung: oberes Ende der House-Forge-Treppe bei −x (Modell-Ecken gemessen) muss zum Fundament zeigen
+                kopf = t_.get_actor_transform().transform_location(unreal.Vector(-141.0, 0.0, 0.0)) - st["fund"].get_actor_location()
+                soll((kopf.x ** 2 + kopf.y ** 2) ** 0.5 < 200.0, f"Treppe außen steigt zum Fundament: oberes Ende {(kopf.x ** 2 + kopf.y ** 2) ** 0.5:.0f} cm von der Mitte")
 
         def s_abriss():
             soll(bool(bau(welten()[0]).call_method("TryDestruct", (st["fund"],))), "TryDestruct Fundament")
@@ -354,8 +371,9 @@ else:
             soll(naechstes("foundation", st["fund_ort"]) is None, "Fundament weg")
             soll(naechstes("pillar01", st["pfeiler_tf"].translation, 5.0) is None, "Pfeiler fällt mit dem Fundament (Ash-Andockpunkt)")
             soll(naechstes("wall", st["wand_tf"].translation, 5.0) is None, "Wand fällt mit dem Fundament")
+            soll(naechstes("stairs", st["treppe_tf"].translation, 5.0) is None, "Treppe außen fällt mit dem Fundament")
 
-        STEPS = [(4.0, s_fundament), (5.0, s_punkte), (6.5, s_stehen), (7.0, s_ecke), (8.0, s_abriss), (9.5, s_weg), (10.0, None)]
+        STEPS = [(4.0, s_fundament), (5.0, s_punkte), (6.5, s_stehen), (7.0, s_ecke), (7.8, s_treppe), (8.2, s_abriss), (9.7, s_weg), (10.2, None)]
     else:
         raise RuntimeError(f"{TAG}: unbekannter Teil {TEIL}")
     VORHER = cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"]))
