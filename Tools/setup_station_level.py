@@ -75,7 +75,8 @@ for path, (level_lists, needs) in STATIONS.items():
     try:
         tpl.set_editor_property("LevelLists", [unreal.Name(n) for n in level_lists])
         tpl.set_editor_property("Needs", [unreal.Name(n) for n in needs])
-        tpl.set_editor_property("Radius", 500.0)
+        # Lagerfeuer 50 cm: der Topf sitzt in der Feuermitte; mit 5 m zählte ein Nachbarfeuer denselben Topf mit (Handtest 29.10.)
+        tpl.set_editor_property("Radius", 50.0 if "Campfire" in path else 500.0)
         state = "Werte gesetzt"
     except Exception:
         state = "Variablen fehlen noch – erst node Tools/add_station_level.mjs, dann dieses Skript erneut"

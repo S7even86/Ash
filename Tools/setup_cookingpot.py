@@ -3,11 +3,17 @@
 #     über der Feuermitte und Eintrag AshPotSocket in SnapSettings (Muster wie Tools/setup_hausteile.py, Struct nur über Text).
 #  2. BP_AshCookingPot (legt Tools/setup_station_parts.py an): SocketName = AshPotSocket -> rastet beim Setzen auf dem Feuer ein;
 #     IgnoredBuildingTypes = Bautyp des Lagerfeuers, sonst sperrt dessen Baukollision den Platz.
+#  3. (Handtest 29.10.: „snapt nicht“) ESRPG-Bodenobjekte überschreiben CheckSnap/GetSnapTransform und rasten nur auf Böden ein.
+#     BP_AshCookingPot ersetzt beide (DSL, kein Parent-Knoten möglich): rastet nur am Lagerfeuer ein und übernimmt dessen Lage
+#     (Andockpunkt liegt in der Feuermitte). S7even „nur übers Lagerfeuer“: CheckBuildStatus ersetzt – nur gültig, wenn das Ziel ein
+#     Lagerfeuer ist (ohne ESRPG-Platz-/Stützprüfung, das Feuer hat sie schon bestanden). PlacedOnLandscape an, sonst trägt das Gelände nicht.
 #  Die Stufe (Campfire -> Campfire2) schaltet AC_AshStationLevel am Lagerfeuer um, sobald der Topf im Umkreis steht (setup_station_level.py).
 # Reihenfolge: setup_station_parts.py -> setup_station_level.py -> dieses Skript. Wiederholbar.
-# Aufruf (Ash-Editor offen, kein Play): ue_remote.py "G:/Game/Tools/setup_cookingpot.py" --timeout 300
+# Aufruf (Ash-Editor offen, kein Play, Oberfläche Englisch): ue_remote.py "G:/Game/Tools/setup_cookingpot.py" --timeout 300
 import re
 import unreal
+from editor_toolset.toolsets.blueprint import BlueprintTools as BT
+from toolset_registry import tool_raising_exceptions
 
 TAG = "ASH-COOKPOT"
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
@@ -74,5 +80,35 @@ topf = unreal.load_asset(TOPF)
 tcdo = unreal.get_default_object(topf.generated_class())
 tcdo.set_editor_property("SocketName", DOCK)
 tcdo.set_editor_property("IgnoredBuildingTypes", [cdo.get_editor_property("BuildingType")])
+tcdo.set_editor_property("PlacedOnLandscape", True)   # sonst trägt das Gelände unter den Beinen nicht (Handtest 29.10.); frei setzen verhindert CheckBuildStatus
+if str(unreal.InternationalizationLibrary.get_current_language()) != "en":   # Blueprint-DSL braucht englische Knotennamen
+    unreal.InternationalizationLibrary.set_current_culture("en", False)
+bel = unreal.BlueprintEditorLibrary
+GRAPHEN = {
+    "CheckSnap": """(fn CheckSnap (TargetActor)
+  (bind _feuer (Utilities|Casting|CastToBP_AshCampfire TargetActor)
+    (:then
+      (return true))
+    (:CastFailed
+      (return false))))""",
+    "CheckBuildStatus": """(fn CheckBuildStatus (TargetActor)
+  (bind _feuer (Utilities|Casting|CastToBP_AshCampfire TargetActor)
+    (:then
+      (return true))
+    (:CastFailed
+      (return false))))""",
+    "GetSnapTransform": """(fn GetSnapTransform (TargetActor InputRotation HitLocation GridMode SnapNear)
+  (return (Transformation|GetActorTransform :self TargetActor)))""",
+}
+with tool_raising_exceptions():
+    for name, code in GRAPHEN.items():
+        if name not in [str(n) for n in bel.list_graph_names(topf)]:
+            bel.add_function_override(topf, name)
+        g = BT.get_graph(topf, name)
+        for n in BT.find_nodes(g, ""):
+            if not any(k in n.get_class().get_name() for k in ("FunctionEntry", "FunctionResult")):
+                BT.delete_node(n)
+        BT.write_graph_dsl(g, code)
+        print(f"{TAG} {name} geschrieben: {BT.read_graph_dsl(g)[:160]!r}")
 unreal.BlueprintEditorLibrary.compile_blueprint(topf)
 print(f"{TAG} Topf gespeichert {eal.save_loaded_asset(topf, only_if_is_dirty=False)}, SocketName {tcdo.get_editor_property('SocketName')}")

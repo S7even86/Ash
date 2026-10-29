@@ -15,9 +15,10 @@ WOOD_PARENT = V + "Brushify/DesignPacks/MasterMaterial/Presets/Wood/MI_Wood_Brow
 PM_WOOD = "/Game/EasySurvivalRPG/Blueprints/PhysicalMaterials/PM_Wood"
 PLAN = {
     # Medieval Campfire 146×148×47, Pivot unten (origin z 22): Feuer und Licht auf die Glut (z 40/45), Kollision 70×70×20, Stützen ±50
+    # 29.10. (Kapitel 16, S7even Paar A): Modell jetzt Warzone SM_CampFire 146×139×30 (Tools/setup_cookingpot.py setzt es im BP, mittig, unten)
     "Building_Campfire": dict(
         cls="/Game/Ash/Items/BP_AshCampfire", parent=ESRPG_BO + "Placeable/BP_Building_Campfire", new=False,
-        mesh=V + "Medieval_Campfire/Campfire", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
+        mesh=V + "Medieval_Warzone/Meshes/SM_CampFire", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
         comps={"BuildCollision": dict(rel=(0.0, 0.0, 25.0), extent=(70.0, 70.0, 15.0)),
                "FireParticles": dict(rel=(0.0, 0.0, 40.0)), "Light": dict(rel=(0.0, 0.0, 45.0)),
                "SupportChecker": dict(rel=(50.0, 50.0, 0.0)), "SupportChecker2": dict(rel=(50.0, -50.0, 0.0)),
