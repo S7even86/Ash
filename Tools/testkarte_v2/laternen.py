@@ -24,14 +24,19 @@ def laterne(x, y, gier, name, kaesten):
     """Pfahl bei (x, y) m; der Arm zeigt nach gier (lokal −y gedreht)."""
     global n
     pb = PFAHL.get_bounding_box(); sz = HOEHE / (pb.max.z - pb.min.z)
-    p = eas.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(x * 100, y * 100, -pb.min.z * sz), unreal.Rotator(0, 0, gier))
-    p.static_mesh_component.set_static_mesh(PFAHL); p.set_actor_scale3d(unreal.Vector(1.4, 1.4, sz))
-    if not frei(p, kaesten):
-        weg.append(name); eas.destroy_actor(p); return
+    d = math.radians(gier)
+    for schub in (0, 2.5, -2.5, 5, -5):     # belegt: entlang der Straße ausweichen
+        px, py = x + schub * math.cos(d), y + schub * math.sin(d)
+        p = eas.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(px * 100, py * 100, -pb.min.z * sz), unreal.Rotator(0, 0, gier))
+        p.static_mesh_component.set_static_mesh(PFAHL); p.set_actor_scale3d(unreal.Vector(1.4, 1.4, sz))
+        if frei(p, kaesten): break
+        eas.destroy_actor(p)
+    else:
+        weg.append(name); return
+    x, y = px, py
     setzen(p, f"V2_Laterne_{name}_Pfahl", ORDNER)
     a = eas.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(x * 100, y * 100, HOEHE - 8), unreal.Rotator(0, 0, gier))
     a.static_mesh_component.set_static_mesh(ARM); setzen(a, f"V2_Laterne_{name}_Arm", ORDNER)
-    d = math.radians(gier)
     ort = unreal.Vector(x * 100 - SPITZE[0] * math.sin(d), y * 100 + SPITZE[0] * math.cos(d), HOEHE - 8 + SPITZE[1])
     h = eas.spawn_actor_from_class(unreal.StaticMeshActor, ort, unreal.Rotator(0, 0, gier))
     h.static_mesh_component.set_static_mesh(LAMPE); setzen(h, f"V2_Laterne_{name}_Lampe", ORDNER)

@@ -1,6 +1,6 @@
 # Testkarte V2 (S7even 29.10., „Karte schöner“, Punkt 3 „Höfe beleben“): Requisiten an den Häusern und Grün an den Zäunen.
 #  Schmiede: Holzstapel, Hackklotz mit Scheiten, Schubkarre · Waffenkammer: Waffenständer, Fässer · Werkstatt: Leiter, Eimer
-#  Bauernhaus: Heuhaufen, Heuballen, Trog, Eimer · Schneiderhaus: Stoffballen, Korb, Kleiderständer · Hütte: Holzstapel, Eimer
+#  Bauernhaus: Heuhaufen, Heuballen, Trog, Eimer · Schneiderhaus: Kiste, Korb, Kleiderständer (Westwand) · Hütte: Holzstapel, Eimer
 #  Zäune: Sträucher, Farn und hohes Gras außen am Zaun der Höfe (nicht an den Toren), ohne Kollision.
 # Jedes Teil wird nur gesetzt, wenn es kein fremdes Teil berührt (Tische, Stationen, Beete, Kleiderständer, Schilder …); sonst steht
 # es im Log unter „übersprungen“. Ersetzt beim erneuten Lauf nur seine eigenen Teile (Ordner V2/Neu/Hofleben).
@@ -16,8 +16,8 @@ M = {"holz": "LakeTown/Meshes/SM_WoodPileA", "holz2": "LakeTown/Meshes/SM_WoodPi
      "trog": "MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenTrough/SM_OldWoodenTrough", "eimer": "MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenBucketA/SM_OldWoodenBucketA",
      "heuhaufen": "Windmills/Meshes/SM_Haystack_01", "heuballen": "Windmills/Meshes/SM_HayBale02", "waffen": "Dungeon/Swords/Meshes/SM_Medieval_Weapons_Rack_01",
      "fass": "MedievalGameEnvironment/Megascans/3D_Assets/WoodenBarrelB/SM_WoodenBarrelB", "leiter": "MedievalGameEnvironment/Megascans/3D_Assets/Ladder/SM_Ladder",
-     "stoff": "FantasyBundle/Meshes/SM_Fabric01", "stoff2": "FantasyBundle/Meshes/SM_Fabric02", "korb": "FantasyInterior01/Meshes/SM_Basket_01",
-     "staender": "FantasyInterior01/Meshes/SM_CoatRack_01",
+     "korb": "FantasyInterior01/Meshes/SM_Basket_01",
+     "staender": "FantasyInterior01/Meshes/SM_CoatRack_01", "kiste": "FantasyInterior01/Meshes/SM_Crate_01",
      "strauch": "MAEOakForest/Meshes/Environments/Bushes/Mock_Privet/SM_MockPrivet_a", "farn": "MedievalGameEnvironment/Megascans/3D_Plants/FernB/SM_FernB_01",
      "farn2": "MAEOakForest/Meshes/Environments/GroundPlants/Male_Fern/SM_Male_Fern_a", "gras": "ModularLostRuinKit/Models/Nature/Foliage/SM_Fol_Grass_Hay_Set1",
      "besen": "MedievalGameEnvironment/Megascans/3D_Plants/DeadBroomBush/SM_DeadBroomBush_V3"}
@@ -28,9 +28,12 @@ REQ = {"Schmiede": [("holz", 2.6, 1.2, 0, 1.0), ("klotz", -1.8, 2.2, 0, 1.0), ("
        "Waffenkammer": [("waffen", -5.5, 1.0, 0, 1.0), ("waffen", -3.6, 1.0, 0, 1.0), ("fass", -7.5, 1.0, 0, 1.0), ("fass", -7.4, 1.8, 0, 1.0)],
        "Werkstatt": [("leiter", -6.5, 0.4, 0, 1.0), ("eimer", -5.2, 0.8, 0, 1.0), ("fass", 6.6, 1.0, 0, 1.0)],
        "Bauernhaus": [("heuhaufen", 5.2, 3.0, 0, 0.8), ("heuballen", 3.4, 1.5, 70, 0.7), ("trog", -4.5, 1.6, 0, 1.0), ("eimer", -3.0, 1.2, 0, 1.0)],
-       "Schneiderhaus": [("stoff", 3.6, 1.0, 0, 1.0), ("stoff2", 4.4, 1.6, 30, 1.0), ("korb", 3.1, 2.0, 0, 1.0), ("staender", -3.6, 1.0, 0, 1.0)],
        "Hütte": [("holz2", 3.4, 0.8, 0, 0.8), ("eimer", -2.6, 1.0, 0, 1.0)]}
-PFLANZEN = ["strauch", "farn", "farn2", "gras", "gras", "besen"]
+# Vor dem Schneiderhaus stehen die Kleiderständer (y ≈ 33) → dessen Requisiten an die Seitenwände (Weltlage x, y in m, Gier, Maßstab)
+#  (Westwand; an der Ostwand liegt der Bildbereich der Spiegel-Kameras)
+#  (SM_Fabric01/02 sind Tischdecken und schweben ohne Tisch, darum Kiste und Korb)
+SEITLICH = [("kiste", -34.4, 42.0, 15, 1.0), ("korb", -34.6, 44.2, 0, 1.0), ("staender", -34.4, 39.5, 90, 1.0)]
+PFLANZEN =["strauch", "farn", "farn2", "gras", "gras", "besen"]
 n, weg = 0, []
 
 def mesh(k):
@@ -84,6 +87,8 @@ else:
         front = f["y"] + v * f["h"] / 2
         for i, (k, laengs, vor, gier, skala) in enumerate(liste):
             setze(k, f["x"] - v * laengs, front + v * vor, gier + (0 if v > 0 else 180), skala, f"{name}_{k}_{i + 1}", kaesten)
+    for i, (k, x, y, gier, skala) in enumerate(SEITLICH):
+        setze(k, x, y, gier, skala, f"Schneiderhaus_{k}_{i + 1}", kaesten)
     # 2) Grün außen an den Hofzäunen, alle 5–9 m, nicht in der Torlücke (±4 m) und nicht auf der Torseite neben dem Schild
     zufall = random.Random(2911)
     for k, r in G["raeume"].items():
