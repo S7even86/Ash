@@ -21,6 +21,7 @@ else:
         a.set_actor_scale3d(unreal.Vector(s.x * HALB / e.x, s.y * HALB / e.y, s.z))
     alt_boden = teile["AshWater_Test_Boden"].get_actor_location()
     eas.destroy_actor(teile["AshWater_Test_Boden"])
+    # 29.10. Wasser-Chat: AshWater_Test_Flach steht jetzt fest am Nordufer des Badeteichs (−28, 99) m, 0,4–0,5 m tief – bei einem neuen Lauf dort lassen
     for n in ("AshWater_Test_Mitte", "AshWater_Test_Flach"):        # Prüfpunkte behalten ihren Abstand zur Beckenmitte
         a = teile[n]; p = a.get_actor_location()
         a.set_actor_location(unreal.Vector(MX + p.x - alt_boden.x, MY + p.y - alt_boden.y, p.z), False, False)
