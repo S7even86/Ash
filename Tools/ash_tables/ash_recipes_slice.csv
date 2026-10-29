@@ -205,3 +205,4 @@ Ash_Recipe_Seeds_Pepper,Workbench,Building_Farming_Seeds_Pepper,2,Usable_Pepper:
 Ash_Recipe_Seeds_Corn,Workbench,Building_Farming_Seeds_Corn,2,Component_Corn:1,3,0,
 Ash_Recipe_Seeds_Pumpkin,Workbench,Building_Farming_Seeds_Pumpkin,2,Component_Pumpkin:1,3,0,
 Ash_Recipe_TailorBench,Workbench,Ash_Build_TailorBench,1,Component_Wood:20;Component_Fiber:8,10,10,
+Workbench_Dummy,Workbench,Building_Dummy,1,Component_Wood:10;Ash_Linen:6;Ash_Straw:8,13,0,

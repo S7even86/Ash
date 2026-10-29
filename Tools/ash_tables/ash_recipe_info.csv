@@ -318,7 +318,7 @@ Building_Decoration_Pot_001,1,Holz,2,Beruf,10.0,Einfach,Workbench,g19
 Building_Decoration_Pot_002,1,Holz,2,Beruf,10.0,Einfach,Workbench,g19
 Building_Decoration_Pot_003,1,Holz,2,Beruf,10.0,Einfach,Workbench,g19
 Building_Mannequin,3,Holz,3,Beruf,30.0,Einfach,Workbench,g19
-Workbench_Dummy,1,Holz,2,Beruf,10.0,Einfach,Workbench,g19
+Workbench_Dummy,1,Holz,1,Start,5.0,Einfach,Workbench,g19
 Ash_Recipe_HandleWood,2,Holz,1,Start,5.0,Einfach,Character/Workbench,g19
 Ash_Recipe_HandleOak,3,Holz,2,Beruf,30.0,Einfach,Character/Workbench,g19
 Ash_Recipe_HandleAsh,4,Holz,3,Beruf,40.0,Einfach,Character/Workbench,g19
