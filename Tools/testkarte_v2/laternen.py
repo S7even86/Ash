@@ -2,7 +2,7 @@
 # vier Eingängen des Marktplatzes. Je Laterne ein Holzpfahl (2,9 m, Medieval Game Environment SM_WoodenPost), oben der Wandarm mit
 # Halter (MGE SM_LanternPost, nur Holzarm), am Armende hängt die Laterne (MGE SM_ManMade_Lantern_01) mit warmem Punktlicht ohne Schatten.
 # Die Karte hat echten Tag und Nacht (Wettermanager + Ultra Dynamic Sky), darum keine feste Abendzeit.
-# ponytail: Licht brennt immer (tagsüber gegen die Sonne unsichtbar); Ein/Aus nach Uhrzeit erst, wenn Laternen ein eigener BP werden.
+# Ein/Aus nach Tageszeit: an jedem Licht der UDS-Baustein Light_Day-Night_Toggle (Light On At Night, schaltet in der Dämmerung).
 # Teile, die ein fremdes Teil berühren würden, werden übersprungen (Prüfung wie hofleben.py). Ersetzt beim erneuten Lauf nur seine
 # eigenen Teile (Ordner V2/Neu/Laternen).
 # Aufruf im Editor: Tools/ue_remote.py G:/Game/Tools/testkarte_v2/laternen.py   → Log ASH-NEU
@@ -18,6 +18,8 @@ ARM = unreal.load_asset(MGE + "Meshes/Houses/MODULAR_ASSETS/SM_LanternPost")   #
 LAMPE = unreal.load_asset(MGE + "Meshes/Lantern/SM_ManMade_Lantern_01")          # hängt vom Drehpunkt 47 cm nach unten
 HOEHE = 290            # cm, Oberkante Pfahl
 SPITZE = (-96, -2)     # cm im Arm: (y, z) Aufhängepunkt am Armende
+SCHALTER = unreal.load_asset("/Game/UltraDynamicSky/Blueprints/Utilities/Light_Day-Night_Toggle").generated_class()
+SDS = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
 n, weg = 0, []
 
 def laterne(x, y, gier, name, kaesten):
@@ -47,6 +49,9 @@ def laterne(x, y, gier, name, kaesten):
     c.set_editor_property("intensity_units", unreal.LightUnits.CANDELAS)
     c.set_intensity(30); c.set_attenuation_radius(1300); c.set_cast_shadows(False)
     c.set_light_color(unreal.LinearColor(1.0, 0.62, 0.32, 1.0)); c.set_editor_property("source_radius", 12)
+    wurzel = SDS.k2_gather_subobject_data_for_instance(l)[0]
+    _, fehler = SDS.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=wurzel, new_class=SCHALTER))
+    if str(fehler): log(f"Schalter fehlt an {name}: {fehler}")
     setzen(l, f"V2_Laterne_{name}_Licht", ORDNER); n += 1
 
 w = ues.get_editor_world()
