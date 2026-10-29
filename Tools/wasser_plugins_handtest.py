@@ -21,7 +21,9 @@ PUNKTE = [  # (Ort, So geht's, Erwartet)
     ("Meer, Schwimmen", "Hinausschwimmen, tauchen, bis die Ausdauer ausgeht", "Schwimmen und Tauchen wie im Fluss; ohne Ausdauer geht die Luft verloren; niemand fällt durch den Meeresboden"),
     ("Meer, unter Wasser", "Unter Wasser umsehen", "Blaues Meerwasser mit dem Unterwasser-Bild von Oceanology (seit 29.10. auch im Spiel)"),
     ("Meer, Salzwasser", "Im Flachen E tippen, dann mit leerem Trinkschlauch E halten", "Tippen: Meldung „Salzwasser – davon wirst du nur durstiger“, Durst wird schlechter (−10); Halten: „Meerwasser taugt nicht für deine Behälter“, nichts gefüllt"),
-    ("Kartenrand im Meer", "Am Süd- und Nordende des Strandes stehen", "Die Landschaft fällt ins Meer ab, keine sichtbare Plattenkante (westlich des Strandes bleibt der normale Kartenrand)"),
+    ("Kartenrand im Meer", "Am Süd- und Nordende des Strandes stehen", "Die Landschaft fällt ins Meer ab, keine sichtbare Plattenkante (westlich des Strandes bleibt der normale Kartenrand). "
+     "Bekannt und bleibt so (S7even 29.10.): seitlich neben der Insel zeigt die Westkante des Meeres einen hellblauen Streifen, "
+     "die Stufe zum abgesenkten Horizont-Ring; im echten Tal wird das Meer neu gesetzt"),
     ("Badeteich", "In den Badeteich gehen, schwimmen, tauchen, vom Steg aus schauen", "Oceanology-Seeoberfläche, unter Wasser blau mit Lichtflecken, Schwimmen wie bisher"),
     ("Nässe und Kälte", "Nach dem Schwimmen an Land gehen, Anzeige beobachten", "„nass 100 %“, trocknet langsam; im kalten Wasser sinkt die Körpertemperatur schneller"),
     ("Koop", "Zweiten Spieler im Fluss und im Meer schwimmen und Salzwasser trinken lassen", "Gleiches Verhalten wie beim Host, Durst ändert sich nur beim Trinkenden"),

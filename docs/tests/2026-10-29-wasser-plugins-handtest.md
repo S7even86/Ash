@@ -51,7 +51,7 @@ Seite: https://claude.ai/artifact/PvLTn4LKkgK7PDZezUNXXW
 
 ## 10. Kartenrand im Meer
 - So geht's: Am Süd- und Nordende des Strandes stehen
-- Erwartet: Die Landschaft fällt ins Meer ab, keine sichtbare Plattenkante (westlich des Strandes bleibt der normale Kartenrand)
+- Erwartet: Die Landschaft fällt ins Meer ab, keine sichtbare Plattenkante (westlich des Strandes bleibt der normale Kartenrand). Bekannt und bleibt so (S7even 29.10.): seitlich neben der Insel zeigt die Westkante des Meeres einen hellblauen Streifen, die Stufe zum abgesenkten Horizont-Ring; im echten Tal wird das Meer neu gesetzt
 - Urteil: passt / falsch / später
 
 ## 11. Badeteich
