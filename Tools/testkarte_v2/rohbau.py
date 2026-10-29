@@ -1,11 +1,14 @@
 # Testkarte V2, Rohbau des kompakten Dorfs (Grundriss in umzug.json › grundriss, S7even 28.10.).
-# Pflaster auf Marktplatz und Hauptstraßen, Zäune um jeden Hof mit 6-m-Tor zur Straße, Häuser und Schmiede als
-# Platzhalter-Blöcke (die echten Modelle wählt S7even auf der Modell-Seite), ein Schild je Raum am Tor, Prüfpunkte
+# Pflaster auf Marktplatz und Hauptstraßen, Holzgeländer (House Forge) um jeden Hof mit 6-m-Tor zur Straße, Häuser und Schmiede
+# aus den House-Forge-Fertighäusern ohne Metall (houseforge_haeuser.json, S7even 29.10.), ein Schild je Raum am Tor, Prüfpunkte
 # V2_<Raum>_P1, Startpunkte, Navigation, Angelsteg und der Himmel aus Kapitel 12. Gassen, Höfe, Arena und Wald
 # malt landschaft.py in die Landschaft. Braucht die Landschaft in V2.
 # Ersetzt nur seine eigenen Teile (Ordner V2/, ohne V2/Umzug und V2/Neu) und bricht ab, sobald dort fremde Teile liegen.
 # Aufruf im Editor: Tools/ue_remote.py G:/Game/Tools/testkarte_v2/rohbau.py   → Log ASH-ROHBAU
-import unreal, json, math, pathlib
+#   … rohbau.py pruefen   nur melden, welche fremden Teile in den Hausumrissen stehen (ändert nichts)
+#   … rohbau.py haeuser   nur Häuser und Zäune ersetzen (der Rest bleibt, fremde Teile in der Karte sind dann erlaubt)
+import unreal, json, math, pathlib, sys
+TEIL = sys.argv[1] if len(sys.argv) > 1 else "alles"
 TAG = "ASH-ROHBAU"
 gr = json.loads((pathlib.Path("G:/Game/Tools/testkarte_v2/umzug.json")).read_text(encoding="utf-8"))
 raeume, G = gr["raeume"], gr["grundriss"]
@@ -20,7 +23,8 @@ FELS = L("/Game/Vendor/Brushify/DesignPacks/Medieval/Buildings/Materials/Stone/M
 HOLZ = L("/Game/Vendor/FantasyInterior01/Materials/MaterialInstances/MI_WoodenFloor_01")
 WUERFEL = L("/Engine/BasicShapes/Cube")
 PFLASTER = L("/Game/Vendor/ModularLostRuinKit/Models/Structure/SM_Cobblestone_Floor_6X6")
-ZAUN = L("/Game/Vendor/MedievalGameEnvironment/Meshes/Fences/Fence01/SM_Fenc01_P1")     # Platzhalter bis zur Modell-Wahl
+ZAUN = L("/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Railings")                     # 3 m, liegt entlang y
+HF = json.loads((pathlib.Path("G:/Game/Tools/testkarte_v2/houseforge_haeuser.json")).read_text(encoding="utf-8"))
 NAME = {k: v.replace("frei: ", "") for k, v in raeume.items()}
 zahl = 0
 
@@ -55,12 +59,15 @@ def pflaster(x, y, groesse, label, ordner):
     a = mittig(PFLASTER, x, y, 2, 0, label, ordner, (s, s, 1), FELS)
     a.tags = [unreal.Name("IsLandscape")]
 def haus(f, label, ordner):
-    """Platzhalter: Holzwände 3,5 m, Steindach darüber."""
-    neu(WUERFEL, f["x"], f["y"], 175, f.get("dreh", 0), f"{label}_Waende", ordner, (f["b"], f["h"], 3.5), HOLZ)
-    neu(WUERFEL, f["x"], f["y"], 370, f.get("dreh", 0), f"{label}_Dach", ordner, (f["b"] + 1, f["h"] + 1, .4), FELS)
+    """Fertighaus aus House Forge, Teil für Teil in den fertigen Weltlagen (houseforge_haeuser.py)."""
+    global zahl
+    for i, (pfad, (x, y, z), (roll, pitch, yaw), sk) in enumerate(HF[f["info"]]["teile"]):
+        a = eas.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(x, y, z), unreal.Rotator(roll, pitch, yaw))
+        a.static_mesh_component.set_static_mesh(L(pfad)); a.set_actor_scale3d(unreal.Vector(*sk))
+        a.set_actor_label(f"{label}_{i + 1:03d}"); a.set_folder_path(f"{ordner}/{f['info']}"); zahl += 1
 def zaun(k, f, ordner):
     """Zaunfelder entlang des Hofrands, 6-m-Lücke als Tor auf der Seite `tor`."""
-    b = ZAUN.get_bounding_box(); lang = (b.max.x - b.min.x) / 100
+    b = ZAUN.get_bounding_box(); lang = (b.max.y - b.min.y) / 100
     felder = []
     if f["form"] == "kreis":
         n = max(8, int(2 * math.pi * f["r"] / lang))
@@ -78,7 +85,7 @@ def zaun(k, f, ordner):
                 if seite == f.get("tor") and abs(x - f["x"]) < 3: continue
                 felder.append((x, y, 0 if seite in "ns" else 90))
     for i, (x, y, gier) in enumerate(felder):
-        mittig(ZAUN, x, y, 0, gier, f"V2_Zaun_{k}_{i + 1}", ordner)
+        mittig(ZAUN, x, y, 0, gier + 90, f"V2_Zaun_{k}_{i + 1}", ordner)
 def tor_punkt(f, abstand):
     """Punkt vor dem Tor, `abstand` m außerhalb, und die Blickrichtung nach außen (Grad)."""
     hb = f["r"] if f["form"] == "kreis" else f["h"] / 2
@@ -130,9 +137,33 @@ def bauen():
         if cls: neu(cls, 0, 0, 300, 0, label, "V2/Himmel")
         else: log(f"Himmel-Teil fehlt: {pfad}")
 
+def umrisse():
+    return [(f["info"], f["x"], f["y"], f["b"], f["h"]) for f in G["haeuser"] + [b for b in G["beiwerk"] if b["info"] == "Schmiede"]]
+def im_haus(a):
+    o, e = a.get_actor_bounds(False); x, y = o.x / 100, o.y / 100
+    return [n for n, hx, hy, b, h in umrisse() if abs(x - hx) < b / 2 + e.x / 100 - .3 and abs(y - hy) < h / 2 + e.y / 100 - .3]
+def nur_haeuser():
+    alt = [a for a in eas.get_all_level_actors() if EIGEN(a) and (str(a.get_folder_path()).startswith("V2/Haeuser") or a.get_actor_label().startswith("V2_Zaun_"))]
+    for a in alt: eas.destroy_actor(a)
+    for i, (k, f) in enumerate(G["raeume"].items()):
+        if k != "mitte" and not k.startswith("frei"): zaun(k, f, f"V2/{i:02d}_{NAME[k].split(',')[0].replace(' ', '_')}")
+    for h in G["haeuser"]: haus(h, f"V2_Haus_{h['info']}", "V2/Haeuser")
+    for f in G["beiwerk"]:
+        if f["info"] == "Schmiede": haus(f, "V2_Haus_Schmiede", "V2/Haeuser")
+    return len(alt)
+
 w = ues.get_editor_world()
 if ues.get_game_world() or not w or w.get_name() != "L_AshTests_V2": log("FAILED abgebrochen: Play läuft oder V2 nicht offen")
 elif not any(isinstance(a, unreal.Landscape) for a in eas.get_all_level_actors()): log("FAILED abgebrochen: keine Landschaft in V2 (Anleitung §60)")
+elif TEIL == "pruefen":
+    treffer = [(a.get_actor_label(), str(a.get_folder_path()), im_haus(a)) for a in eas.get_all_level_actors()
+               if not str(a.get_folder_path()).startswith(("V2/Haeuser",)) and not isinstance(a, FREMD_OK + (unreal.TargetPoint,))
+               and not a.get_actor_label().startswith(("V2_Zaun_", "V2_Pflaster", "V2_Himmel", "V2_Wetter", "V2_Navigation")) and im_haus(a)]
+    for t in treffer: log(f"IM HAUS {t}")
+    log(f"PASSED pruefen: {len(treffer)} Teile in Hausumrissen")
+elif TEIL == "haeuser":
+    n = nur_haeuser(); ok = les.save_current_level()
+    log(f"{'PASSED' if ok else 'FAILED'} haeuser: {zahl} Teile, {n} alte ersetzt, gespeichert={ok}")
 else:
     fremd = [a.get_actor_label() for a in eas.get_all_level_actors()
              if not str(a.get_folder_path()).startswith("V2/") and not isinstance(a, FREMD_OK) and a.get_class().get_name() != "GameplayDebuggerPlayerManager"]

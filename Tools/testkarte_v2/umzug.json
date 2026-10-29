@@ -216,48 +216,53 @@
   "haeuser": [
    {
     "form": "rect",
-    "x": -28,
-    "y": -44,
-    "b": 16,
-    "h": 8,
+    "x": -38.89,
+    "y": -40.61,
+    "b": 17.2,
+    "h": 13.8,
     "dreh": 0,
-    "info": "Waffenkammer"
+    "info": "Waffenkammer",
+    "vorlage": "P_StoneHouse_02"
    },
    {
     "form": "rect",
-    "x": 28,
-    "y": -43,
-    "b": 20,
-    "h": 10,
+    "x": 16.55,
+    "y": -39.87,
+    "b": 16.1,
+    "h": 15.3,
     "dreh": 0,
-    "info": "Werkstatt"
+    "info": "Werkstatt",
+    "vorlage": "P_StoneHouse_01"
    },
    {
     "form": "rect",
     "x": -28,
-    "y": 44,
-    "b": 16,
-    "h": 8,
+    "y": 40.91,
+    "b": 9.7,
+    "h": 13.2,
     "dreh": 0,
-    "info": "Schneiderhaus"
+    "info": "Schneiderhaus",
+    "vorlage": "P_WoodHouse_03"
    },
    {
     "form": "rect",
     "x": 40,
-    "y": 44,
-    "b": 14,
-    "h": 8,
+    "y": 40.69,
+    "b": 12.8,
+    "h": 13.6,
     "dreh": 0,
-    "info": "Bauernhaus"
+    "info": "Bauernhaus",
+    "vorlage": "P_WoodHouse_01"
    },
    {
     "form": "rect",
     "x": -80,
-    "y": 42,
-    "b": 12,
-    "h": 8,
+    "y": 42.9,
+    "b": 8.0,
+    "h": 9.2,
     "dreh": 0,
-    "info": "Hütte"
+    "info": "Hütte",
+    "vorlage": "P_PrimitiveHouse_01"
    }
   ],
   "beiwerk": [
@@ -274,10 +279,11 @@
     "form": "rect",
     "x": 44,
     "y": -30,
-    "b": 10,
-    "h": 12,
+    "b": 7.9,
+    "h": 9.3,
     "dreh": 0,
-    "info": "Schmiede"
+    "info": "Schmiede",
+    "vorlage": "P_PrimitiveHouse_02"
    },
    {
     "form": "rect",
