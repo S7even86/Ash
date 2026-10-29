@@ -412,6 +412,8 @@ Geprüft gegen `docs/fab-library/fab_library_2026-10-06.csv` und `owned-items_20
 
 Aus dem Lager nach `G:\AshLager\_Papierkorb` verschoben (leert S7even selbst): die drei Quell-Zips `Megascans_IcelandV1–V3_Source.zip`, `Megascans_4k`, die Wurzel-Kopien `Brushify` (nur .blend-Dateien und Umleitungen) und `EuropeanBeech` (volle Kopie, Lager-`DefaultEngine.ini` leitet `/Game/EuropeanBeech/` jetzt auf `Vendor` um), `ParagonProps` (Wurzel und `Vendor`) samt `SampleMap` und `KiteDemo`. Paragon liegt weiter in Ash. Die Sichtungskarten 5, 7 und 8 verlieren dadurch einzelne Paragon- und KiteDemo-Teile.
 
+29.10.2026: `Bitpart-Medieval` (304 Dateien) nach `G:\AshLager\_Papierkorb\Content` verschoben, S7even: „Wegräumen“. Grund: Alle Modelle verweisen auf Materialien des fehlenden Plugins BitpartAI und sind nur graue Platzhalter. Ein neuer Download des Pakets bringt die Materialien nicht mit. Keine Umleitung. Die Sichtungskarten 5, 13, 16, Alle und `Spike/L_Showroom` zeigen an diesen Stellen fehlende Verweise.
+
 ## Nachtrag 29.10.2026 (Wasser-Plugins, Chat „Wasser-Plugins“, S7even: „wir benutzen das ab jetzt“)
 
 Zwei Code-Plugins, nicht über das Lager: entpackt nach `G:/Unreal Engine/UE_5.8/Engine/Plugins/Marketplace/` und in `Ash.uproject` eingeschaltet. Nicht im Repo.
