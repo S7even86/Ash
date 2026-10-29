@@ -1,7 +1,7 @@
 # Prüfung Zielattrappe BP_AshTrainingDummy (Tools/setup_trainingdummy.py, add_trainingdummy.mjs, testkarte_v2/zielpuppen.py).
 # Aufruf: Tools/run_check.sh Tools/check_trainingdummy.py ASH-PUPPENCHECK   (Editor offen mit L_AshTests_V2, kein Play)
 # Daten: Bauzeile Building_Dummy zeigt auf die Klasse und die Strohpuppe, Rezept Workbench_Dummy liegt ab Start an der Werkbank
-#   (ohne Eisen), 6 Puppen auf V2.
+#   (ohne Eisen), 9 Puppen auf V2.
 # Play mit 2 Spielern (Wirt + Gast): zwei Treffer über die ESRPG-Schadens-Bibliothek (12, dann 14 kritisch) auf Kampf-Puppe 1 →
 #   auf beiden Rechnern Zähler 2, Summe 26 aus 2 Treffern, Text „Summe 26 · 2 Treffer“ sichtbar, je Rechner 2 schwebende Zahlen;
 #   Haltbarkeit unverändert; Puppe wackelt (Drehung ≠ 0) und steht danach wieder gerade; 3,5 s später ist die Summe weg und ein
@@ -52,8 +52,8 @@ if "IronIngot" in req or "Ash_Straw" not in req:
     err(f"Rezept Workbench_Dummy: Zutaten {req[:200]}")
 n = len([a for a in eas.get_all_level_actors() if a.get_class() == PUPPE])
 print(f"{TAG} Daten: Bauzeile, Rezept an der Werkbank, {n} Puppen auf V2")
-if n != 6:
-    err(f"{n} Puppen auf V2, erwartet 6")
+if n != 9:
+    err(f"{n} Puppen auf V2, erwartet 9")
 
 
 # ---------- Play ----------
