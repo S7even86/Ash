@@ -1,7 +1,7 @@
 # Zielattrappe (S7even 29.10.: Zielattrappen mit Trefferfeedback, „ein Teil, das man an der Werkbank bauen kann“, „die alte kann weg“).
 #  1. BP /Game/Ash/Items/BP_AshTrainingDummy = Kind der ESRPG-Übungspuppe BP_Building_Dummy (nimmt Treffer, geht nicht kaputt):
 #     Skelett-Puppe leer, sichtbar ist das Modell aus der Bauzeile; dazu Textfeld AshSumme über dem Kopf (Logik: Tools/add_trainingdummy.mjs).
-#  2. DT_BuildingObjects: Zeile Building_Dummy zeigt auf die neue Klasse und die Strohpuppe SM_BC_Training_Dummy, ohne Chaos-Trümmer
+#  2. DT_BuildingObjects: Zeile Building_Dummy zeigt auf die neue Klasse und die Strohpuppe SM_AshTrainingDummy_001 (Kopie von SM_BC_Training_Dummy ohne Pfeile), ohne Chaos-Trümmer
 #     der alten Puppe. Gegenstand Building_Dummy und Rezept Workbench_Dummy bleiben (Rezept: ash_recipes_slice.csv).
 # Wiederholbar. Aufruf (Ash-Editor offen, kein Play): ue_remote.py "G:/Game/Tools/setup_trainingdummy.py" --timeout 300
 import os
@@ -17,7 +17,7 @@ sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
 sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 BP = "/Game/Ash/Items/BP_AshTrainingDummy"
 PARENT = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Dummy"
-MESH = "/Game/Vendor/YI_BanditCamp/Meshes/Training_Dummy/SM_BC_Training_Dummy"
+MESH = "/Game/Ash/Items/TrainingDummy/SM_AshTrainingDummy_001"   # Strohpuppe ohne die steckenden Pfeile (trainingdummy_ohne_pfeile.py)
 
 # 1) Blueprint
 if not eal.does_asset_exist(BP):
@@ -65,7 +65,7 @@ print(f"{TAG} BP gespeichert {eal.save_loaded_asset(bp, only_if_is_dirty=False)}
 build = Table("DT_BuildingObjects")
 row = dict(build.before["Building_Dummy"])
 row.update({"Class": f"/Script/Engine.BlueprintGeneratedClass'{BP}.BP_AshTrainingDummy_C'",
-            "StaticMesh": f"/Script/Engine.StaticMesh'{MESH}.SM_BC_Training_Dummy'", "DestructibleClass": "None"})
+            "StaticMesh": f"/Script/Engine.StaticMesh'{MESH}.SM_AshTrainingDummy_001'", "DestructibleClass": "None"})
 build.upsert("Building_Dummy", row)
 build.commit()
 print(f"{TAG} fertig")

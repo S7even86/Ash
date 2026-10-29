@@ -1,7 +1,8 @@
 // Zielattrappe (S7even 29.10.): Logik von BP_AshTrainingDummy (Kind der ESRPG-Übungspuppe, angelegt von Tools/setup_trainingdummy.py).
 // Jeder Treffer (Schwert, Werkzeug, Faust, Pfeil über ESRPG ApplyPointDamage_BPI -> DamageTaken, nur Server): Zahl steigt über der Puppe auf
 // (ESRPG BP_FloatingText, unabhängig von der Spieleinstellung Schadenszahlen), darunter „Summe X · N Treffer“ (Folge endet 3 s nach dem
-// letzten Treffer), die Puppe wackelt kurz. Nie kaputt (DamageTaken ohne Eltern-Aufruf wie bei ESRPG). Koop: Server zählt, RepNotify
+// letzten Treffer), die Puppe wackelt kurz. Pfeile bleiben stecken wie in einer Wand (S7even 29.10.: „dass man sehen kann, wohin man
+// geschossen hat“): Steckpfeil BP_AshPfeilSteckt am Modell, höchstens 12, der älteste fällt weg. Nie kaputt (DamageTaken ohne Eltern-Aufruf wie bei ESRPG). Koop: Server zählt, RepNotify
 // AshTrefferNr zeigt auf jedem Rechner an. Sichtbar ist immer das Modell aus der Bauzeile (UpdateBuildedMeshes ohne Skelett-Puppe).
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_trainingdummy.mjs   (Editor offen, kein Play); danach speichern (setup_trainingdummy.py speichert nicht neu,
 // darum am Ende über ue_remote save_loaded_asset).
@@ -38,7 +39,9 @@ async function writeFn(bp, name, code, params = []) {
     for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
   } else {
     await call("add_function_graph", { blueprint: { refPath: bp }, graph_name: name });
-    for (const [pn, pt] of params) await call("add_struct_function_param", { graph, param_name: pn, struct_type: pt, input_param: true });
+    for (const [pn, pt] of params)
+      if (pt.class) await call("add_object_function_param", { graph, param_name: pn, object_class: { refPath: pt.class }, input_param: true });
+      else await call("add_struct_function_param", { graph, param_name: pn, struct_type: pt, input_param: true });
   }
   await call("write_graph_dsl", { graph, code });
   console.log(`ASH-ZIELPUPPE Funktion ${name} geschrieben`);
@@ -49,6 +52,7 @@ async function ensureVars(bp, vars) {
   for (const [name, type, rep] of vars) {
     if (have.includes(name)) continue;
     if (typeof type === "string") await call("add_variable", { blueprint, name, type_name: type, container_type: null });
+    else if (type.class) await call("add_object_variable", { blueprint, name, object_class: { refPath: type.class }, container_type: type.container ?? null });
     else await call("add_struct_variable", { blueprint, name, struct_type: type, container_type: null });
     if (rep) await call("set_variable_replication", { blueprint, variable_name: name, replication: rep });
     await call("set_variable_category", { blueprint, variable_name: name, category: "Ash|Puppe" });
@@ -60,12 +64,19 @@ const V = n => `(Variables|Ash|Puppe|Get${n})`, SET = (n, x) => `(Variables|Ash|
 const NOW = "(Utilities|Time|GetGameTimeinSeconds)";
 const FOLGE = 3.0, WACKEL = 0.7;   // Sekunden: Ende der Treffer-Folge, Dauer des Wackelns
 
+// Aufrufe der ersten Fassung AshPfeilStecken aus dem EventGraph löschen (sonst scheitert jedes Kompilieren, solange sie fehlt)
+{
+  const graph = { refPath: `${BP}:EventGraph` };
+  for (const n of await call("find_nodes", { graph, title: "" }))
+    if (((await call("get_node_infos", { nodes: [n] }))[0].type_id ?? "") === "|AshPfeilStecken") await call("delete_node", { node: n });
+}
 await ensureVars(BP, [
   ["AshTrefferNr", "int", "RepNotify"], ["AshSchaden", "float", "Replicated"], ["AshKrit", "bool", "Replicated"],
   ["AshSummeWert", "float", "Replicated"], ["AshFolgeTreffer", "int", "Replicated"],
   ["AshLetzterTreffer", "float", null], ["AshWackelStart", "float", null], ["AshSummeBis", "float", null],
-  ["AshZahlText", "text", null], ["AshZahlFarbe", { refPath: "/Script/CoreUObject.LinearColor" }, null]]);
-await call("compile_blueprint", { blueprint: { refPath: BP }, warnings_as_errors: false });
+  ["AshZahlText", "text", null], ["AshSteckPfeile", { class: "/Script/Engine.Actor", container: "ARRAY" }, null],
+  ["AshPfeilFund", { class: "/Script/Engine.Actor" }, null], ["AshPfeilAbstand", "float", null], ["AshZahlFarbe", { refPath: "/Script/CoreUObject.LinearColor" }, null]]);
+try { await call("compile_blueprint", { blueprint: { refPath: BP }, warnings_as_errors: false }); } catch (e) { console.log("ASH-ZIELPUPPE Vorab-Kompilieren mit Fehlern (wird unten neu geschrieben)"); }
 
 await writeFn(BP, "AshTakt", `(fn AshTakt ()
   ; jeder Rechner, Timer alle 0,02 s solange etwas zu zeigen ist: Wackeln (gedämpfte Schwingung um die Fußachse, 6°),
@@ -105,6 +116,68 @@ await writeFn(BP, "AshZahlZeigen", `(fn AshZahlZeigen (Ort)
   console.log("ASH-ZIELPUPPE Spawn-Pins Text, TextColor verbunden");
 }
 
+const STECK_C = "/Game/Ash/Items/Arrow/BP_AshPfeilSteckt.BP_AshPfeilSteckt_C";
+const ARROW_C = "/Game/Ash/Items/Arrow/BP_AshArrowProjectile.BP_AshArrowProjectile_C";
+const ITEM_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item.BP_Item_C";
+// erste Fassung (Parameter Pfeil) hieß AshPfeilStecken – entfernen, der Name ist mit anderem Parameter nicht neu anlegbar
+if ((await graphNames(BP)).includes("AshPfeilStecken")) await call("remove_function_graph", { blueprint: { refPath: BP }, graph_name: "AshPfeilStecken" });
+if (!(await graphNames(BP)).includes("AshPfeilEinstecken")) await writeFn(BP, "AshPfeilEinstecken", "(fn AshPfeilEinstecken (Ort))", [["Ort", { refPath: "/Script/CoreUObject.Vector" }]]);
+// EventGraph (vor dem Füllen der Funktionen, die er aufruft) – des neuen Kindes enthält keinen Parent-Aufruf -> darf ganz geschrieben werden
+await call("write_graph_dsl", { graph: { refPath: `${BP}:EventGraph` }, code: `(event BuildingObject|Other|EventDamageTaken (DamageData InstigatedBy DamageCauser HitInfo)
+  ; Server: Treffer zählen (neue Folge nach ${FOLGE} s Pause), anzeigen über AshTrefferNr. Kein Haltbarkeitsabzug (wie ESRPG-Puppe).
+  (bind (schaden typ krit) (Utilities|Struct|BreakSTRDamageData DamageData))
+  (bind (b0 b1 t d loc ip) (Collision|BreakHitResult HitInfo))
+  (CallFunction|AshPfeilEinstecken :Ort ip)
+  (if (> (- ${NOW} ${V("AshLetzterTreffer")}) ${FOLGE})
+    ${SET("AshSummeWert", "0.0")}
+    ${SET("AshFolgeTreffer", "0")})
+  ${SET("AshLetzterTreffer", NOW)}
+  ${SET("AshSchaden", "schaden")}
+  ${SET("AshKrit", "krit")}
+  ${SET("AshSummeWert", `(+ ${V("AshSummeWert")} schaden)`)}
+  ${SET("AshFolgeTreffer", `(+ ${V("AshFolgeTreffer")} 1)`)}
+  ${SET("AshTrefferNr", `(+ ${V("AshTrefferNr")} 1)`)})
+
+(event EventUpdateBuildedMeshes
+  ; immer das Modell aus der Bauzeile zeigen (Strohpuppe), die Skelett-Puppe der ESRPG-Fassung ist leer
+  (Development|SetHiddeninGame :self ${D("StaticMesh")} :NewHidden false)
+  (Development|SetHiddeninGame :self ${D("SkeletalMesh")} :NewHidden true))` });
+console.log("ASH-ZIELPUPPE EventGraph geschrieben");
+await writeFn(BP, "AshPfeilEinstecken", `(fn AshPfeilEinstecken (Ort)
+  ; Server: Treffer durch einen Ash-Pfeil -> Steckpfeil an der Einschlagstelle (StuckDepth tief, Flugrichtung, wie an Figuren in add_bogen.mjs),
+  ; am Modell angehängt (wackelt mit). Der Schadensverursacher ist der Schütze, darum den fliegenden Pfeil nächst der Einschlagstelle (≤ 2 m)
+  ; suchen; ohne Pfeil (Schwert, Faust) nichts. „Fertig“: BP_AshPfeilSteckt.SteckPruefen lässt ihn dann stecken, solange die Puppe steht
+  ; (sonst hielte es die Puppe für eine Leiche). Höchstens 12 je Puppe, der älteste verschwindet.
+  (Variables|Ash|Puppe|SetAshPfeilFund 0)
+  (Variables|Ash|Puppe|SetAshPfeilAbstand 200.0)
+  (for a (Actor|GetAllActorsOfClass :ActorClass "${ARROW_C}")
+    (bind d (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) Ort))
+    (if (< d ${V("AshPfeilAbstand")})
+      (Variables|Ash|Puppe|SetAshPfeilAbstand d)
+      (Variables|Ash|Puppe|SetAshPfeilFund a)))
+  (bind pf (Utilities|Casting|CastToBP_AshArrowProjectile :Object ${V("AshPfeilFund")})
+    (:then
+      (bind tf (Math|Transform|MakeTransform :Location (+ (Transformation|GetActorLocation :self pf) (* (Transformation|GetActorForwardVector :self pf) (Class|BPAshArrowProjectile|GetStuckDepth :self pf))) :Rotation (Transformation|GetActorRotation :self pf)))
+      (bind steckt (Game|SpawnActorfromClass :Class "${STECK_C}" :SpawnTransform tf :CollisionHandlingOverride "AlwaysSpawn"))
+      (Class|BPAshPfeilSteckt|SetAmmoRow :self steckt :AmmoRow (Class|BPAshArrowProjectile|GetAmmoItem :self pf))
+      (Class|BPAshPfeilSteckt|SetFertig :self steckt :Fertig true)
+      (Transformation|AttachActorToComponent :self steckt :Parent ${D("StaticMesh")} :LocationRule "KeepWorld" :RotationRule "KeepWorld" :ScaleRule "KeepWorld" :bWeldSimulatedBodies false)
+      (Utilities|Array|Add :TargetArray ${V("AshSteckPfeile")} :NewItem steckt)
+      ; ESRPG legt den Pfeil danach noch als Gegenstand ab (fällt neben die Puppe) -> kurz danach wegräumen, sonst gäbe es ihn doppelt
+      (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshPfeilAufraeumen" :Time 0.3 :bLooping false)
+      (if (> (Utilities|Array|Length ${V("AshSteckPfeile")}) 12)
+        (Actor|DestroyActor :self (Utilities|Array|Get(acopy) ${V("AshSteckPfeile")} 0))
+        (Utilities|Array|RemoveIndex :TargetArray ${V("AshSteckPfeile")} :IndexToRemove 0)))
+    (:CastFailed)))`, [["Ort", { refPath: "/Script/CoreUObject.Vector" }]]);
+
+await writeFn(BP, "AshPfeilAufraeumen", `(fn AshPfeilAufraeumen ()
+  ; Server, 0,3 s nach einem steckenden Pfeil: frisch abgelegte Pfeil-Gegenstände (jünger als 0,5 s, ≤ 3 m) neben der Puppe entfernen
+  (for a (Actor|GetAllActorsOfClass :ActorClass "${ITEM_C}")
+    (if (and (< (Actor|GetGameTimeSinceCreation :self a) 0.5) (< (Transformation|GetDistanceTo :self a :OtherActor self) 300.0))
+      (bind (dt zeile) (Utilities|Struct|BreakDataTableRowHandle (Class|BPItem|GetItemHandle :self (Utilities|Casting|CastToBP_Item :Object a))))
+      (if (Utilities|String|StartsWith :SourceString (Utilities|String|ToString(Name) zeile) :InPrefix "Ammo_Arrow")
+        (Actor|DestroyActor :self a)))))`);
+
 await writeFn(BP, "OnRep_AshTrefferNr", `(fn OnRep_AshTrefferNr ()
   ; jeder Rechner (RepNotify; auf dem Server ruft das Setzen es selbst auf): Zahl aufsteigen lassen, Summe zeigen, Wackeln starten
   (bind p (Transformation|GetActorLocation))
@@ -122,25 +195,7 @@ await writeFn(BP, "OnRep_AshTrefferNr", `(fn OnRep_AshTrefferNr ()
   ${SET("AshWackelStart", NOW)}
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "AshTakt" :Time 0.02 :bLooping true))`);
 
-// EventGraph des neuen Kindes enthält keinen Parent-Aufruf -> darf ganz geschrieben werden
-await call("write_graph_dsl", { graph: { refPath: `${BP}:EventGraph` }, code: `(event BuildingObject|Other|EventDamageTaken (DamageData InstigatedBy DamageCauser HitInfo)
-  ; Server: Treffer zählen (neue Folge nach ${FOLGE} s Pause), anzeigen über AshTrefferNr. Kein Haltbarkeitsabzug (wie ESRPG-Puppe).
-  (bind (schaden typ krit) (Utilities|Struct|BreakSTRDamageData DamageData))
-  (if (> (- ${NOW} ${V("AshLetzterTreffer")}) ${FOLGE})
-    ${SET("AshSummeWert", "0.0")}
-    ${SET("AshFolgeTreffer", "0")})
-  ${SET("AshLetzterTreffer", NOW)}
-  ${SET("AshSchaden", "schaden")}
-  ${SET("AshKrit", "krit")}
-  ${SET("AshSummeWert", `(+ ${V("AshSummeWert")} schaden)`)}
-  ${SET("AshFolgeTreffer", `(+ ${V("AshFolgeTreffer")} 1)`)}
-  ${SET("AshTrefferNr", `(+ ${V("AshTrefferNr")} 1)`)})
 
-(event EventUpdateBuildedMeshes
-  ; immer das Modell aus der Bauzeile zeigen (Strohpuppe), die Skelett-Puppe der ESRPG-Fassung ist leer
-  (Development|SetHiddeninGame :self ${D("StaticMesh")} :NewHidden false)
-  (Development|SetHiddeninGame :self ${D("SkeletalMesh")} :NewHidden true))` });
-console.log("ASH-ZIELPUPPE EventGraph geschrieben");
 await call("compile_blueprint", { blueprint: { refPath: BP }, warnings_as_errors: true });
 console.log("ASH-ZIELPUPPE kompiliert");
 console.log(ue(`import unreal

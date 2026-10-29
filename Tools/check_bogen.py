@@ -15,6 +15,8 @@
 #   sparrow_bild (19.10.): Sparrow-Posen aus Vendor/ArcherySystem auf dem UE4-Mannequin (Körpermodell nur im Spiel getauscht), Bilder Bild_Sparrow_*
 #   maus_gespannt (1 Spieler, 19.10.): Maus-Eingabe gleich nach dem vollen Spannen und 3 s danach – Steuerung und Kamera drehen mit
 #   schiessstand (19.10.): an den Schießstand-Tisch, Jagdbogen, Schuss auf die 10-m-Scheibe -> Pfeil steckt darin (Bild Schiessstand)
+#   zielpuppe (29.10., Testkarte V2): an den Startbalken der Schießbahn, Jagdbogen, drei Schüsse auf die Zielattrappe bei 10 m ->
+#        Treffer gezählt, Pfeile stecken in der Puppe (Bild Zielpuppe)
 #   wegstecken_haltung (19.10.): Bogen ziehen, dieselbe Taste = wegstecken -> Haltung zurück auf 0 (ohne Waffe)
 #   zuglinie_ausrichten (18.10. abends): ÄNDERT die Hand-Sockel AshGrip_Bow_<…> – jeder Bogen minimal gedreht, bis die Zuglinie durch AshString_R läuft
 #   sehne_alle (18.10. abends): alle vier Skelett-Bögen an ihren Hand-Sockeln, Sehne/Biegung/Zugweg/Seitenlage je Bogen (nur Messung)
@@ -81,14 +83,14 @@ import math
 
 TAG = "ASH-BOGEN"
 ARCHER = "/Game/Ash/Characters/Animations/Bewegung/MH/Archer/"   # Archer-Animationen auf dem MetaHuman (18.10.)
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
 PART = sys.argv[1] if len(sys.argv) > 1 else "kern"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2" if PART == "zielpuppe" else "/Game/Ash/Dev/Maps/L_AshTests"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft schon")
 if not ues.get_editor_world().get_path_name().startswith(MAP):
-    raise RuntimeError(f"{TAG}: L_AshTests nicht geladen – Karte nicht aus dem Skript wechseln (ungespeicherte Arbeit von S7even)")
+    raise RuntimeError(f"{TAG}: {MAP.split('/')[-1]} nicht geladen – Karte nicht aus dem Skript wechseln (ungespeicherte Arbeit von S7even)")
 NORMAL = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").generated_class()
 GI = unreal.get_default_object(unreal.load_asset("/Game/Ash/Core/BP_AshGameInstance").generated_class())
 OLD_CLASS = GI.get_editor_property("PlayerCharacterClass")
@@ -3283,6 +3285,56 @@ if PART == "schiessstand":
         STEPS += [(t, ss_zielen), (t + 0.1, links(False)), (t + 1.3, ss_zielen), (t + 1.6, links(True))]
         t += 2.6
     STEPS += [(t, ss_treffer), (t + 0.2, lambda: bild("Schiessstand")()), (t + 0.7, rechts(True)), (t + 1.1, None)]
+
+# S7even 29.10.: Pfeile bleiben in der Zielattrappe stecken (Testkarte V2, Schießbahn, Puppe bei 10 m)
+def zp_puppe():
+    return next(a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.Actor) if a.get_actor_label() == "V2_Zielpuppe_Schiessbahn_10m")
+
+
+def zp_an_start():
+    z = zp_puppe()
+    p = pawn()
+    p.set_actor_location(unreal.Vector(-4080.0, z.get_actor_location().y, z.get_actor_location().z + 100.0), False, True)
+    p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=2.0, yaw=0.0))
+    st["zp_nr0"] = z.get_editor_property("AshTrefferNr")
+
+
+def zp_zielen():
+    cam = pawn().get_controller().player_camera_manager.get_camera_location()
+    o, e = zp_puppe().get_actor_bounds(False)
+    pawn().get_controller().set_control_rotation(unreal.MathLibrary.find_look_at_rotation(cam, unreal.Vector(o.x, o.y, o.z + e.z * 0.25)))
+
+
+def zp_treffer():
+    z = zp_puppe()
+    nr = z.get_editor_property("AshTrefferNr") - st["zp_nr0"]
+    gelandet = [a for a in unreal.GameplayStatics.get_all_actors_of_class(world(), unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item").generated_class())
+                if "Ammo_Arrow" in str(a.get_editor_property("ItemHandle").row_name)]
+    nah = [a for a in steckende() + gelandet if (a.get_actor_location() - z.get_actor_location()).length() < 250]
+    print(f"{TAG} Zielpuppe: {nr} Treffer gezählt, Pfeile an der Puppe {len(nah)}: "
+          f"{[(a.get_class().get_name()[:20], [round(c) for c in (a.get_actor_location() - z.get_actor_location()).to_tuple()], a.get_attach_parent_actor().get_name() if a.get_attach_parent_actor() else None) for a in nah]}")
+    if nr < 1:
+        err("Zielpuppe: kein Treffer gezählt")
+    if len([a for a in nah if a.get_attach_parent_actor() == z]) < 1:
+        err("Zielpuppe: kein Pfeil steckt in der Puppe")
+
+
+def zp_nah():
+    # Nahbild: Figur schräg vor die Puppe, Kamera auf die Brust (dort stecken die Pfeile)
+    z = zp_puppe().get_actor_location()
+    p = pawn()
+    p.set_actor_location(unreal.Vector(z.x - 230.0, z.y + 120.0, z.z + 100.0), False, True)
+    cam = p.get_controller().player_camera_manager.get_camera_location()
+    p.get_controller().set_control_rotation(unreal.MathLibrary.find_look_at_rotation(cam, unreal.Vector(z.x, z.y, z.z + 120.0)))
+
+
+if PART == "zielpuppe":
+    STEPS = [(6.0, setup), (6.2, zp_an_start), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Ash_Bow_Hunter")), (8.0, rechts(False)), (8.6, zp_zielen)]
+    t = 9.0
+    for i in range(3):
+        STEPS += [(t, zp_zielen), (t + 0.1, links(False)), (t + 1.3, zp_zielen), (t + 1.6, links(True))]
+        t += 2.6
+    STEPS += [(t + 0.5, zp_treffer), (t + 0.7, lambda: bild("Zielpuppe")()), (t + 1.2, rechts(True)), (t + 1.5, zp_nah), (t + 2.3, lambda: bild("Zielpuppe_nah")()), (t + 2.8, None)]
 
 if PART == "drall_bild":
     STEPS = [(6.0, setup), (6.2, an_platz), (6.3, geben("Ammo_Arrow_Wood", 5)), (6.5, equip("Weapon_Bow")), (7.8, kamera_gier(90.0)), (8.6, rechts(False))]

@@ -40,7 +40,7 @@ zeile = dict(zip([str(r) for r in rows], bau)).get("Building_Dummy", "")
 if "BP_AshTrainingDummy" not in zeile:
     err(f"Bauzeile Building_Dummy: Class {zeile}")
 mesh = dict(zip([str(r) for r in rows], LIB.get_data_table_column_as_string(unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects"), "StaticMesh"))).get("Building_Dummy", "")
-if "SM_BC_Training_Dummy" not in mesh:
+if "SM_AshTrainingDummy_001" not in mesh:
     err(f"Bauzeile Building_Dummy: StaticMesh {mesh}")
 lists = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_CraftingLists")
 wb = dict(zip([str(r) for r in LIB.get_data_table_row_names(lists)], LIB.get_data_table_column_as_string(lists, "Blueprints"))).get("Workbench", "")
@@ -96,7 +96,7 @@ def start():
     st["halt"] = p.get_editor_property("Durability")
     st["ft0"] = [zahlen(w) for w in worlds()]
     sm = p.get_editor_property("StaticMesh")
-    if not sm.static_mesh or sm.static_mesh.get_name() != "SM_BC_Training_Dummy" or not sm.is_visible() or sm.get_editor_property("hidden_in_game"):
+    if not sm.static_mesh or sm.static_mesh.get_name() != "SM_AshTrainingDummy_001" or not sm.is_visible() or sm.get_editor_property("hidden_in_game"):
         err(f"Puppe zeigt nicht die Strohpuppe: {sm.static_mesh}, sichtbar {sm.is_visible()}, versteckt {sm.get_editor_property('hidden_in_game')}")
     # Wirt vor die Puppe stellen, Blick zur Puppe (für das Bild)
     h = host(); z = p.get_actor_location()
