@@ -239,6 +239,12 @@ def uw_dry():
     print(f"{TAG} an Land (unter Wasser, Bild, Ton, Farbe, Sichtweite): {s0}")
     if s0[0] or s0[1] or s0[2]:
         err(f"an Land ist der Unterwasser-Effekt an: {s0}")
+    # Teil prüft das eigene Bild: im V2-Badeteich zeigt sonst Oceanology seins (bPluginUnderwater, das prüft v2_see); nur in Play
+    lbl = water_actor().get_actor_label()                # in jedem Fenster: der Mitspieler hat eine eigene Kopie
+    for w in worlds():
+        for a in unreal.GameplayStatics.get_all_actors_of_class(w, water_actor().get_class()):
+            if a.get_actor_label() == lbl:
+                a.set_editor_property("bPluginUnderwater", False)
     water_actor().set_editor_property("UnderwaterTint", unreal.LinearColor(0.9, 0.1, 0.1, 1.0))     # je Wasserfläche einstellbar
     water_actor().set_editor_property("UnderwaterVisibility", 7.0)
     st["hold"] = (st["t"] + 4.0, -180.0)
@@ -636,9 +642,10 @@ def shallow():
     return found[0].get_actor_location()
 
 
-def to_shallow(ch, dy=0.0):
+def to_shallow(ch, dx=0.0):
     p = shallow()                                  # Marker liegt auf Spiegelhöhe, Flachzone 0,5 m darunter
-    ch.set_actor_location(unreal.Vector(p.x, p.y + dy, p.z + 60.0), False, True)
+    # Versatz entlang x: im V2-Badeteich ist das Flache ein schmaler Streifen am Nordufer (y 99 m), der in x verläuft
+    ch.set_actor_location(unreal.Vector(p.x + dx, p.y, p.z + 60.0), False, True)
 
 
 def pc_of(ch):
