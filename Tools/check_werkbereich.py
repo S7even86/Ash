@@ -22,7 +22,7 @@ TESTS = {
     "Werkbank": (I + "BP_AshWorkbench", "Workbench", "Workbench_Planks", [("Component_Wood", 2)], "Component_Plank", None, 6),
     "Lagerfeuer": (I + "BP_AshCampfire", "Campfire", "Ash_Recipe_Leather", [("Ash_Fur", 1), ("Ash_Wood_Oak", 1)], "Ash_Leather", "Component_Wood", 14),
     "Lagerfeuer_Fleisch": (I + "BP_AshCampfire", None, "Campfire_CookedMeat", [("Usable_RawMeat", 1)], "Usable_CookedMeat|Usable_BurnedMeat", "Component_Wood", 30),   # liegen gelassen verbrennt es weiter (ESRPG)
-    "Schmelzofen": (I + "BP_AshFurnace", "Furnace2", "Ash_Recipe_CopperLump", [("Ash_Ore_Copper", 2)], "Ash_Copper_Lump", "Component_Coal", 10),
+    "Schmelzofen": (I + "BP_AshFurnace", "Furnace", "Ash_Recipe_CopperLump", [("Ash_Ore_Copper", 2)], "Ash_Copper_Lump", "Component_Coal", 10),
     "Moerser": (E + "InteractionObjects/BuildingObjects/Placeable/BP_Building_Mortar", "Mortar", "Ash_Recipe_MossBandage",
                 [("Ash_Herb_Moss", 3), ("Ash_Linen", 1)], "Ash_Bandage", None, 8),
     "Amboss": (I + "BP_AshAnvil", "Anvil3", "Ash_Recipe_CopperIngot", [("Ash_Copper_Lump", 2)], "Ash_Copper_Ingot", None, 10),
@@ -120,8 +120,8 @@ def oeffnen():
         if not n:
             err(f"{key}: keine Rezepte angeboten")
     pc().get_hud().get_editor_property("HUD").call_method("AshOpenWindow", ("Zu",))
-    for n in ("Schleifstein", "Esse", "Loeschtrog", "Blasebalg"):
-        sub = {"Schleifstein": "Grindstone", "Esse": "Forge", "Loeschtrog": "QuenchTrough", "Blasebalg": "Bellows"}[n]
+    for n in ("Schleifstein", "Loeschtrog", "Blasebalg"):   # Esse gestrichen (S7even 29.10.)
+        sub = {"Schleifstein": "Grindstone", "Loeschtrog": "QuenchTrough", "Blasebalg": "Bellows"}[n]
         if find(f"{I}{sub}/BP_Ash{sub}") is None:
             err(f"{n}: steht nicht im Raum Herstellen")
 

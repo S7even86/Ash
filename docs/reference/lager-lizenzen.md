@@ -430,7 +430,7 @@ Neu genutzte Teile. Bis auf zwei Pakete stehen alle schon in dieser Liste; neu s
 | Paket | Teile | Verwendet für |
 |---|---|---|
 | `Vendor/MAEOakForest` | Kleinsteine aus `Meshes/Environments/Rocks` | Steinkranz am Köhlermeiler |
-| `Vendor/MedievalGameEnvironment` (Megascans) | `OldStump`, `WornWoodenBeamA`; Effekte `NS_Smoke`, `NS_Fire`, `NS_Embers` | Ständer Bienenkorb; Balkenbank Steinmetzbank; Rauch, Feuer, Glut am Köhlermeiler |
+| `Vendor/MedievalGameEnvironment` (Megascans) | `OldStump`, `WornWoodenBeamA`, `CoalA`, `CoalB` (Kohlehaufen am Rennofen); Effekte `NS_Smoke`, `NS_Fire`, `NS_Embers` | Ständer Bienenkorb; Balkenbank Steinmetzbank; Rauch, Feuer, Glut am Köhlermeiler |
 | `Vendor/Brushify` | Materialien `MI_Clay`, `MI_Rope2`, `MI_Wood_Brown`, `MI_Black`, `MI_Stone_02`, `MI_Stone1` | Lehm Köhlermeiler; Stroh und Bänder Bienenkorb; Granit und Splitter Steinmetzbank |
 | `Vendor/UltimateFarming` | `NS_BeeSwarm`, `SM_Beehive_Frame_Full` | Bienenschwarm; Modell Bienenwachs |
 | `Vendor/ArtisanToolsPack` | `IronChisel_Mesh`, `IronChiselHammer_Mesh` | Meißel und Fäustel auf der Steinmetzbank |

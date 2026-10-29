@@ -92,7 +92,7 @@ ONE = {
     "Ash_Recipe_SteelLump": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_SteelIngot": (4, "Schmieden", "Beruf", 3),
     "Ash_Recipe_SteelHatchet": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_SteelPickaxe": (4, "Schmieden", "Beruf", 3),
     "Ash_Recipe_SteelShovel": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_SteelKnife": (4, "Schmieden", "Beruf", 3),
-    "Ash_Recipe_SteelHoe": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_SteelHammer": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_ArrowSteel": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_Grindstone": (2, "Schmieden", "Start", 1), "Ash_Recipe_QuenchTrough": (2, "Schmieden", "Beruf", 2), "Ash_Recipe_Bellows": (3, "Schmieden", "Beruf", 3), "Ash_Recipe_Forge": (3, "Schmieden", "Beruf", 3),
+    "Ash_Recipe_SteelHoe": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_SteelHammer": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_ArrowSteel": (4, "Schmieden", "Beruf", 3), "Ash_Recipe_Grindstone": (2, "Schmieden", "Start", 1), "Ash_Recipe_QuenchTrough": (2, "Schmieden", "Beruf", 2), "Ash_Recipe_Bellows": (3, "Schmieden", "Beruf", 3), "Ash_Recipe_Forge": (3, "", "Raus", 0),
     # Schwert-Kapitel 22.10. (Plan 2026-10-21-schwert, Aufgabe 5): Holzschwert frei an der Werkbank, Stahlschwert wie die Stahlwerkzeuge
     "Ash_Recipe_WoodSword": (1, "Holz", "Start", 1), "Ash_Recipe_SteelSword": (4, "Schmieden", "Beruf", 3),
     # g15: die schweren Waffen eine Stufe später, goldener Degen raus
@@ -151,13 +151,13 @@ for g in groups:
                      "ProfessionXP": xp, "Quality": "Einfach", "List": "" if unlock == "Raus" else lst, "Group": g["id"]})
 # Qualität (Entscheidung 05.10.): je Rezept aus ash_quality.csv „gut“ (Beruf, eine Stufe über dem einfachen, mindestens 2,
 # Erfahrung ×1,5) und „meisterhaft“ (nur über Bauplan, Erfahrung ×2). Gegenstände und Rezepte legt apply_quality.py an.
-# Stationsstufen (Werkzeug-Leiter 11.10., wie Valheim): Amboss 1 allein, 2 + Löschtrog, 3 + Blasebalg; Schmelzofen 1 allein, 2 + Esse.
-# Je Stufe eine eigene Rezeptliste (Anvil, Anvil2, Anvil3 / Furnace, Furnace2), auf die AC_AshStationLevel die Station umschaltet.
+# Stationsstufen (Werkzeug-Leiter 11.10., wie Valheim): Amboss 1 allein, 2 + Löschtrog, 3 + Blasebalg. Schmelzofen ohne Stufen: die Esse ist
+# gestrichen, Stahlklumpen schaltet nur der Schmiede-Beruf frei (S7even 29.10.).
+# Je Stufe eine eigene Rezeptliste (Anvil, Anvil2, Anvil3), auf die AC_AshStationLevel die Station umschaltet.
 # Ein Rezept steht in allen Listen ab seiner Stufe (Kupfer auch auf Stufe 3). Ohne Eintrag: Stufe 1.
 # Kapitel 16 (29.10.): Lagerfeuer 1 allein, 2 + Kochtopf mit Dreibein (Topfgerichte, S7even)
-STATION_LEVELS = {"Anvil": 3, "Furnace": 2, "Campfire": 2}
-STATION_LEVEL = {**{f"Ash_Recipe_{n}": 2 for n in ("IronIngot", "IronHatchet", "IronPickaxe", "IronShovel", "IronKnife", "IronHoe", "IronHammer", "ArrowIron",
-                                                   "SteelLump")},
+STATION_LEVELS = {"Anvil": 3, "Campfire": 2}
+STATION_LEVEL = {**{f"Ash_Recipe_{n}": 2 for n in ("IronIngot", "IronHatchet", "IronPickaxe", "IronShovel", "IronKnife", "IronHoe", "IronHammer", "ArrowIron")},
                  **{f"Ash_Recipe_{n}": 3 for n in ("SteelIngot", "SteelHatchet", "SteelPickaxe", "SteelShovel", "SteelKnife", "SteelHoe", "SteelHammer",
                                                    "ArrowSteel", "SteelSword")},
                  **{f"Ash_Recipe_{n}": 2 for n in ("Stew", "VegSoup", "FishSoup", "BoiledWater", "HerbalTea")}}

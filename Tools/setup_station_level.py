@@ -21,7 +21,7 @@ tools = unreal.AssetToolsHelpers.get_asset_tools()
 COMP = "/Game/Ash/Systems/Crafting/AC_AshStationLevel"
 FURNACE = "/Game/Ash/Items/BP_AshFurnace"
 STATIONS = {"/Game/Ash/Items/BP_AshAnvil": (["Anvil", "Anvil2", "Anvil3"], ["QuenchTrough", "Bellows"]),
-            FURNACE: (["Furnace", "Furnace2"], ["Forge"]),
+            FURNACE: (["Furnace"], []),   # Esse gestrichen (S7even 29.10.): Schmelzofen ohne Stufen, Stahl über den Schmiede-Beruf
             "/Game/Ash/Items/BP_AshCampfire": (["Campfire", "Campfire2"], ["CookingPot"])}   # Kapitel 16 (29.10.): Kochtopf mit Dreibein
 
 
@@ -40,7 +40,7 @@ eal.save_loaded_asset(comp_bp, only_if_is_dirty=False)
 
 # Rezeptlisten je Stufe
 lists = Table("DT_CraftingLists")
-for base, extra in (("Anvil", ["Anvil2", "Anvil3"]), ("Furnace", ["Furnace2"]), ("Campfire", ["Campfire2"])):
+for base, extra in (("Anvil", ["Anvil2", "Anvil3"]), ("Campfire", ["Campfire2"])):
     for name in extra:
         if name not in lists.before:
             row = dict(lists.before[base])

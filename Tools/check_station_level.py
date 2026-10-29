@@ -2,7 +2,7 @@
 # und Erweiterungen in den Editor (Karte wird nicht gespeichert, danach entfernt) und liest in Server- und Mitspieler-Welt die
 # Rezeptliste (CraftingListHandle) jeder Station:
 #   A Amboss + Löschtrog + Blasebalg -> Anvil3 · B Amboss allein -> Anvil · C Amboss + nur Blasebalg -> Anvil (Reihenfolge)
-#   D Schmelzofen + Esse -> Furnace2 · E Amboss + Löschtrog -> Anvil2 · danach Löschtrog von A weg (Server) -> A Anvil
+#   D Schmelzofen allein -> Furnace (Esse gestrichen 29.10., keine Ofen-Stufen mehr) · E Amboss + Löschtrog -> Anvil2 · danach Löschtrog von A weg (Server) -> A Anvil
 # Aufruf (Git Bash): Tools/run_check.sh Tools/check_station_level.py ASH-STATIONCHECK
 import json
 import unreal
@@ -16,12 +16,12 @@ if unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().
     raise RuntimeError(f"{TAG}: L_AshTests_V2 ist nicht geladen")
 cls = lambda p: unreal.load_asset(p).generated_class()
 ANVIL, FURNACE = cls("/Game/Ash/Items/BP_AshAnvil"), cls("/Game/Ash/Items/BP_AshFurnace")
-TROUGH, BELLOWS, FORGE = (cls(f"/Game/Ash/Items/{n}/BP_Ash{n}") for n in ("QuenchTrough", "Bellows", "Forge"))
+TROUGH, BELLOWS = (cls(f"/Game/Ash/Items/{n}/BP_Ash{n}") for n in ("QuenchTrough", "Bellows"))
 CRAFT = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_CraftingComponent").generated_class()
 LEVEL = unreal.load_asset("/Game/Ash/Systems/Crafting/AC_AshStationLevel").generated_class()
 Y, Z = 60000.0, 3000.0
 SETUP = {"A": (ANVIL, 0, [(TROUGH, 250), (BELLOWS, -250)], "Anvil3"), "B": (ANVIL, 4000, [], "Anvil"),
-         "C": (ANVIL, 8000, [(BELLOWS, 250)], "Anvil"), "D": (FURNACE, 12000, [(FORGE, 300)], "Furnace2"),
+         "C": (ANVIL, 8000, [(BELLOWS, 250)], "Anvil"), "D": (FURNACE, 12000, [], "Furnace"),
          "E": (ANVIL, 16000, [(TROUGH, 250)], "Anvil2")}
 spawned, errs = [], []
 
@@ -46,7 +46,7 @@ def stations(world):
     out = {}
     for a in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.Actor):
         loc = a.get_actor_location()
-        if abs(loc.y - Y) < 1 and abs(loc.z - Z) < 1 and a.get_class() in (ANVIL, FURNACE, TROUGH, BELLOWS, FORGE):
+        if abs(loc.y - Y) < 1 and abs(loc.z - Z) < 1 and a.get_class() in (ANVIL, FURNACE, TROUGH, BELLOWS):
             out.setdefault(round(loc.x), []).append(a)
     return out
 
