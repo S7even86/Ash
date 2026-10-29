@@ -457,6 +457,9 @@ if (run(5)) {
     ["SwimStaminaPerSecond", "float", { category: "Ash|Tuning" }], ["FastSwimStaminaPerSecond", "float", { category: "Ash|Tuning" }],
     ["ExhaustedBelow", "float", { category: "Ash|Tuning" }], ["ExhaustedOxygenLoss", "float", { category: "Ash|Tuning" }],
     ["bWasSwimmingLocal", "bool"], ["bEnterWater", "bool"], ["EntryMaxSinkSpeed", "float", { category: "Ash|Tuning" }],
+    // 29.10. Schwimm-Ton (WaterFx); StrokeCount zählt die Platscher dieses Rechners (für Prüfungen)
+    ["NextStrokeTime", "float"], ["StrokeCount", "int"], ["StrokeSeconds", "float", { category: "Ash|Tuning" }],
+    ["StrokeMinSpeed", "float", { category: "Ash|Tuning" }], ["FxSurfaceDepth", "float", { category: "Ash|Tuning" }],
     ["bCameraUnderwater", "bool"],
     ["UnderwaterDistort", "float", { category: "Ash|Tuning" }], ["UnderwaterBlur", "float", { category: "Ash|Tuning" }],
     ["UnderwaterMaxDark", "float", { category: "Ash|Tuning" }], ["UnderwaterSurfaceMargin", "float", { category: "Ash|Tuning" }],
@@ -692,10 +695,38 @@ if (run(5)) {
             (:CastFailed)))))
     (:CastFailed)))`);
 
+  await writeFn(ACWATER, "WaterFx", [], `(fn WaterFx ()
+  ; 29.10. Schwimm-Ton, jedes Bild (aus EntryBrake) auf jedem Rechner – nur Ton, nichts repliziert, den Schwimm-Modus der anderen
+  ; Figuren kennt jeder Rechner aus der Bewegung. Schwimmt die Figur schneller als StrokeMinSpeed, alle StrokeSeconds (schneller
+  ; geschwommen öfter, leicht zufällig) ein Platschen am Wasserspiegel (Riverology), aber nur an der Oberfläche: Spiegel höchstens
+  ; FxSurfaceDepth cm über der Körpermitte. Den Platscher beim Hineinfallen spielt ESRPG (FallIntoWater, ab 3 m/s).
+  (bind ch (Utilities|Casting|CastToCharacter :Object ${OWNER})
+    (:then
+      (bind cm (Class|Character|GetCharacterMovement :self ch))
+      (bind speed (Math|Vector|VectorLengthXY (Class|MovementComponent|GetVelocity :self cm)))
+      (bind now (Utilities|Time|GetGameTimeinSeconds))
+      (if (and (Movement|IsSwimming :self cm) (and (> speed ${T("StrokeMinSpeed")}) (>= now ${V("NextStrokeTime")})))
+        (bind loc (Transformation|GetActorLocation :self ch))
+        (Variables|Default|SetNextStrokeTime (+ now (* (* ${T("StrokeSeconds")} (Math|Float|Clamp(Float) (/ 150.0 speed) 0.5 1.5)) (Math|Random|RandomFloatinRange 0.85 1.15))))
+        (bind (hit found) (Collision|LineTraceByChannel
+          :Start (+ loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 400.0))
+          :End (- loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 100.0))
+          :TraceChannel "TraceTypeQuery3"))
+        (if found
+          (bind (b0 b1 t d hloc ip n inn pm actor) (Collision|BreakHitResult hit))
+          (bind sz (- (.z hloc) ${T("SurfaceTopOffset")}))
+          (if (< (- sz (.z loc)) ${T("FxSurfaceDepth")})
+            (Variables|Default|SetStrokeCount (+ ${V("StrokeCount")} 1))
+            (Audio|PlaySoundatLocation :Sound "/Riverology_Plugin/Structure/Audio/Cue/Cue_Water_Splash_Touch_Cue.Cue_Water_Splash_Touch_Cue"
+              :Location (Math|Vector|MakeVector :X (.x loc) :Y (.y loc) :Z sz)
+              :AttenuationSettings "/Game/EasySurvivalRPG/Audio/Attenuations/SA_Attenuation_Default.SA_Attenuation_Default")))))
+    (:CastFailed)))`);
+
   await writeFn(ACWATER, "EntryBrake", [], `(fn EntryBrake ()
   ; jedes Bild, auf dem Server und beim steuernden Spieler (beide rechnen die Bewegung): im Moment des Wechsels ins Schwimmen
   ; die Fallgeschwindigkeit auf EntryMaxSinkSpeed kappen – sonst taucht die Figur nach einem Sprung über einen Meter ein.
   (CallFunction|RiverCurrent)
+  (CallFunction|WaterFx)
   (bind ch (Utilities|Casting|CastToCharacter :Object ${OWNER})
     (:then
       (bind cm (Class|Character|GetCharacterMovement :self ch))

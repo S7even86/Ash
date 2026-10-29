@@ -36,6 +36,8 @@
 #              (durstiger), Behälter füllen geht nicht
 #   v2_see   – Badeteich (Oceanology-See): schwimmen, tauchen, Bild vom Plugin; Gegenprobe ohne Kennzeichen: eigenes Bild an
 #   v2_koop  – Mitspieler schwimmt im Meer (Server und sein Fenster) und trinkt Salzwasser: Durst sinkt auf dem Server und bei ihm
+#   v2_ton  – 29.10.: schwimmen an der Oberfläche platscht (Fluss, Badeteich, Mitspieler auch beim Host hörbar), getaucht nicht;
+#              Brandung am Strand und Plätschern am Badeteich spielen
 #   v2_stroemung – 29.10.: ohne Eingabe treibt die Figur im Fluss flussabwärts, im Badeteich nicht; der Mitspieler treibt auch,
 #              Server und sein Fenster bleiben beisammen
 # Teile mit tal_ laufen auf L_AshValley (Strecke der Flusslinie: STRETCH), v2_ auf L_AshTests_V2, alle anderen auf L_AshTests_V2.
@@ -1671,6 +1673,68 @@ def v2_drift_check(min_ms, max_ms):
     return f
 
 
+def ton_run():
+    # Schwimm-Eingabe für v2_ton: st["push"] = (Ende, Figur, Richtung)
+    p = st.get("push")
+    if p and st["t"] < p[0]:
+        p[1].add_movement_input(p[2], 1.0, True)
+
+
+def strokes(ch, w=None):
+    # Platscher, die dieser Rechner für die Figur ch gezählt hat (Bauteil AC_AshWater)
+    return wcomp(ch).get_editor_property("StrokeCount")
+
+
+def v2_ton_swim(who, ort, dz=1.0, dive=False):
+    def f():
+        ch = host() if who == "host" else mate_server()
+        x, y = V2_ORTE[ort]
+        v2_put(ch, x, y + (4.0 if who == "mate" else 0.0), dz)
+        st["m"]["ton"] = (who, ort, dive)
+    return f
+
+
+def v2_ton_mark():
+    who, ort, dive = st["m"]["ton"]
+    ch = host() if who == "host" else mate_server()
+    # gezählt wird beim Host-Rechner: eigene Figur bzw. die Kopie des Mitspielers in der Host-Welt (die Eingabe kommt beim Mitspieler
+    # aus seinem eigenen Fenster)
+    mover = ch if who == "host" else mate_local()
+    st["push"] = (st["t"] + 4.0, mover, unreal.Vector(-1.0, 0.0, 0.0))
+    if dive:
+        p = ch.get_actor_location()
+        st["hold_abs"] = (st["t"] + 4.0, unreal.Vector(p.x, p.y, -250.0))
+    st["m"]["s0"] = strokes(ch)
+
+
+def v2_ton_check(lo, hi):
+    def f():
+        who, ort, dive = st["m"]["ton"]
+        ch = host() if who == "host" else mate_server()
+        n = strokes(ch) - st["m"]["s0"]
+        print(f"{TAG} Ton {ort} {'getaucht ' if dive else ''}({'Mitspieler, gezählt beim Host' if who == 'mate' else 'Host'}): {n} Platscher in 4 s, Modus {mode(ch)[-12:]}")
+        if not lo <= n <= hi:
+            err(f"Ton {ort}{' getaucht' if dive else ''}: {n} Platscher in 4 s, erwartet {lo}–{hi}")
+    return f
+
+
+def v2_ton_ambient(label, x, y):
+    def f():
+        v2_put(host(), x, y, 1.0)
+        st["m"]["amb"] = label
+    return f
+
+
+def v2_ton_ambient_check():
+    w = worlds()[0]
+    label = st["m"]["amb"]
+    a = [x for x in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.AmbientSound) if x.get_actor_label() == label]
+    on = bool(a) and a[0].get_editor_property("audio_component").is_playing()
+    print(f"{TAG} Ton {label}: {'spielt' if on else 'still' if a else 'fehlt'}")
+    if not on:
+        err(f"Ton {label} spielt nicht")
+
+
 PARTS = {
     # Figur watet, schaut zur Beckenmitte auf eine Stelle 40 cm unter dem Spiegel: erst Wasser als Ziel, mit Gegenstand dort der Gegenstand;
     # E hebt ihn auf, danach ist wieder das Wasser das Ziel
@@ -1714,6 +1778,12 @@ PARTS = {
     "v2_stroemung": [(12.0, v2_drift_start("host", "fluss")), (16.0, v2_drift_mark), (20.0, v2_drift_check(0.4, 3.0)),
                      (20.5, v2_drift_start("host", "see")), (24.5, v2_drift_mark), (28.5, v2_drift_check(-0.15, 0.15)),
                      (29.0, v2_drift_start("mate", "fluss")), (33.0, v2_drift_mark), (37.0, v2_drift_check(0.4, 3.0)), (38.0, None)],
+    "v2_ton": [(12.0, v2_ton_swim("host", "fluss")), (15.0, v2_ton_mark), (19.0, v2_ton_check(3, 9)),
+               (19.5, v2_ton_swim("host", "see")), (22.5, v2_ton_mark), (26.5, v2_ton_check(3, 9)),
+               (27.0, v2_ton_swim("host", "see", dive=True)), (30.0, v2_ton_mark), (34.0, v2_ton_check(0, 0)),
+               (35.0, v2_ton_swim("mate", "fluss")), (38.0, v2_ton_mark), (42.0, v2_ton_check(3, 9)),
+               (42.5, v2_ton_ambient("AshTon_Brandung_0", 175.0, 0.0)), (44.5, v2_ton_ambient_check),
+               (45.0, v2_ton_ambient("AshTon_Badeteich", -28.0, 72.0)), (47.0, v2_ton_ambient_check), (48.0, None)],
     "becken": [(12.0, becken_start), (15.0, becken_swim), (16.0, becken_dive), (22.0, becken_o2), (23.0, becken_heads), (25.0, becken_up), (26.0, becken_out), (29.0, becken_land), (30.0, None)],
 }
 if PART not in PARTS:
@@ -1772,6 +1842,7 @@ def tick(dt):
             ufer_run()
             sprung_run()
             heads_run()
+            ton_run()
             uw_mate_run()
         except Exception as e:
             err(f"Ausnahme im Lauf: {e}")

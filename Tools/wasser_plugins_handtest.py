@@ -28,6 +28,8 @@ PUNKTE = [  # (Ort, So geht's, Erwartet)
     ("Leistung", "Am Strand stehen und über Meer und Dorf schauen (stat fps)", "Flüssig, keine Ruckler beim Umdrehen"),
     ("Fluss, Strömung", "Am blauen Schild „Fluss: Strömung“ (Nordufer südlich des Dorfs) ins Wasser gehen und ohne Taste schwimmen, dann gegen den Strom (Westen) und mit dem Strom (Osten) schwimmen; danach im Badeteich ohne Taste schwimmen",
      "Im Fluss treibt man ohne Taste langsam nach Osten (etwa 0,5 m/s), gegen den Strom kommt man langsamer voran, mit dem Strom nicht schneller als sonst; im Badeteich und im Meer treibt nichts. Ist die Stärke richtig?"),
+    ("Wasser-Töne", "Am Fluss stehen, zum Strand gehen, zum Badeteich gehen; dann im Fluss schwimmen, schnell schwimmen (Umschalt), tauchen; vom Steg ins Wasser springen; zweiten Spieler schwimmen lassen und zuhören",
+     "Fluss rauscht am Ufer, am Strand Brandung, am Badeteich leises Plätschern (jeweils mit Abstand leiser). Beim Schwimmen an der Oberfläche platscht es im Takt der Züge, schneller öfter, getaucht nicht, beim Treiben ohne Taste nicht; Sprung ins Wasser: Platscher (ESRPG). Den Mitspieler hört man auch. Lautstärke passend?"),
 ]
 e = html.escape
 md = ["# Handtest Wasser-Plugins (29.10.2026)", "", VORWORT, "", "Seite: (Link folgt nach dem Veröffentlichen)", ""]

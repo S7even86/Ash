@@ -45,6 +45,8 @@ DEFAULTS = {
                     "SwimStaminaPerSecond": 1.25, "FastSwimStaminaPerSecond": 6.0, "ExhaustedBelow": 0.5, "ExhaustedOxygenLoss": 100.0 / DIVE_AIR_SECONDS,
                     # Sprung ins Wasser: beim Eintauchen höchstens so schnell sinken (cm/s)
                     "EntryMaxSinkSpeed": 150.0,
+                    # Schwimm-Ton (29.10.): Platschen alle 0,9 s ab 0,8 m/s (Treiben in der Strömung 0,5 m/s bleibt still, schneller öfter), nur bis 1,2 m unter dem Spiegel (Körpermitte)
+                    "StrokeSeconds": 0.9, "StrokeMinSpeed": 80.0, "FxSurfaceDepth": 120.0,
                     # Unterwasser-Bild (Werte gehen in MPC_AshUnderwater): Wellen-Verzerrung, Weichzeichner, stärkstes Abdunkeln
                     "UnderwaterDistort": 0.004, "UnderwaterBlur": 1.0,
                     "UnderwaterMaxDark": 0.8,
