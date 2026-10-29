@@ -2739,6 +2739,7 @@ Karte `/Game/Ash/Dev/Maps/L_AshTests_V2`: kleines Dorf mit Marktplatz in der Mit
 | Raumschilder als Holztafel auf Pfahl (statt schwebender Schrift) neu setzen | `rohbau.py schilder` (ersetzt nur die Schilder aus rohbau.py; Pfahl Medieval Game Environment, Tafel mit Brushify `MI_Wood_DarkBrown`, Schrift auf beiden Seiten) |
 | Marktplatz (Brunnen, Bänke, 4 Stände mit Fässern, Kiste, Heu) neu setzen | `Tools/testkarte_v2/marktplatz.py` (Ordner V2/Neu/Marktplatz; Stände am Straßenrand, Hofecken liegen bei ±8 m) |
 | Waldrand (278 fällbare Bäume am West- und Nordrand) neu setzen | `Tools/testkarte_v2/waldrand.py` (Ordner V2/Neu/Waldrand, Höhe aus `huegel_h` in landschaft.py; erst landschaft.py, dann waldrand.py) |
+| Höfe beleben (Requisiten vor den Häusern, Grün außen an den Zäunen) neu setzen | `Tools/testkarte_v2/hofleben.py` (Ordner V2/Neu/Hofleben; setzt nur, was kein vorhandenes Teil berührt, und listet den Rest unter „übersprungen“) |
 | Inhalte der alten Karte | `Tools/testkarte_v2/umziehen.py` (lädt `L_AshTests` kurz als Unter-Ebene, kopiert, speichert sie nie) |
 | Kleiderständer, Set-Kisten, Spiegel-Ecke, Kletterstrecke | `Tools/testkarte_v2/neues.py`, Beute-Zeilen `Ash_V2_Kleidung_<Set>` per `Tools/testkarte_v2/beute_kleidung.py` |
 | Wasser, Schwimm-Volumen | `Tools/testkarte_v2/teich.py` (Fläche und Volumen 40 × 40 m) |
