@@ -76,6 +76,7 @@ ONE = {
     "Ash_Recipe_Well": (1, "Holz", "Start", 1),   # Kapitel 16: Brunnen von Anfang an (S7even 29.10.)
     "Ash_Recipe_CharcoalKiln": (1, "Holz", "Start", 1), "Ash_Recipe_Charcoal": (1, "Holz", "Start", 1),   # Kapitel 16: Köhlermeiler und Holzkohle von Anfang an (S7even 29.10.)
     "Ash_Recipe_BeeSkep": (1, "Holz", "Start", 1),   # Kapitel 16: Bienenkorb von Anfang an (S7even 29.10.)
+    "Ash_Recipe_Larder": (1, "Holz", "Start", 1),   # Kapitel 16: Vorrat statt Kühlschrank, von Anfang an (S7even 29.10.)
     "Ash_Recipe_MasonBench": (2, "Holz", "Beruf", 2),   # Kapitel 16: Steinmetzbank wie der Steinbau, der dort entsteht (S7even 29.10.)
     "Ash_Recipe_HunterBow": (2, "Holz", "Beruf", 2),
     # S7even 17.10.: Bögen zusätzlich aus Pflanzenschnur statt Sehnen (Bogen-Kapitel) – gleiche Freischaltung

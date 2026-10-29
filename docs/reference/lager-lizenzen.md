@@ -423,9 +423,9 @@ Zwei Code-Plugins, nicht über das Lager: entpackt nach `G:/Unreal Engine/UE_5.8
 | `Riverolo81465b9d4659V11` (Riverology v2.3.0, Galidar) | `Downloads/Neuer Ordner/River ology v2.3.0 5.7-5.8/River ology 5.8.zip` | ❓ kein Kaufnachweis, vor Release klären | Flüsse (Bild und Unterwasser) |
 | `Oceanoloaa8f47f50db8V11` (Oceanology Legacy v5.9.0, Galidar) | `Downloads/Neuer Ordner/Ocean ology Legacy v5.9.0 5.7-5.8/Ocean ology Legacy 5.8.zip` | ❓ kein Kaufnachweis, vor Release klären | Seen und Meer (Bild, Wellen, Unterwasser) |
 
-## Nachtrag 29.10.2026 (Kapitel 16 Stationen: Köhlermeiler, Bienenkorb, Steinmetzbank)
+## Nachtrag 29.10.2026 (Kapitel 16 Stationen: Köhlermeiler, Bienenkorb, Steinmetzbank, Vorrat)
 
-Keine neuen Pakete, nur neu genutzte Teile aus Paketen, die schon in dieser Liste stehen:
+Neu genutzte Teile. Bis auf zwei Pakete stehen alle schon in dieser Liste; neu sind `FantasyInterior01` = Fantasy Interior Environment / Leartes Studios und `ModularLostRuinKit` = Modular Lost Ruins Kit / KK Design (beide ✅ Fab-Bibliothek, erworben 22.10.2024, Personal/Professional/UE-Marketplace-Lizenz, `docs/fab-library/fab_library_2026-10-02.csv`):
 
 | Paket | Teile | Verwendet für |
 |---|---|---|
@@ -434,3 +434,4 @@ Keine neuen Pakete, nur neu genutzte Teile aus Paketen, die schon in dieser List
 | `Vendor/Brushify` | Materialien `MI_Clay`, `MI_Rope2`, `MI_Wood_Brown`, `MI_Black`, `MI_Stone_02`, `MI_Stone1` | Lehm Köhlermeiler; Stroh und Bänder Bienenkorb; Granit und Splitter Steinmetzbank |
 | `Vendor/UltimateFarming` | `NS_BeeSwarm`, `SM_Beehive_Frame_Full` | Bienenschwarm; Modell Bienenwachs |
 | `Vendor/ArtisanToolsPack` | `IronChisel_Mesh`, `IronChiselHammer_Mesh` | Meißel und Fäustel auf der Steinmetzbank |
+| `Vendor/FantasyInterior01`, `Vendor/Modular_MedievalTown_WI`, `Vendor/ModularLostRuinKit`, `Vendor/Dungeon` (Tavern Props), Megascans `JuteJug`, `WoodenBowls`, `WoodenBarrelA` | Zwiebel- und Knoblauchzöpfe, Korb, Sack; Getreidesäcke; Tonkrüge; Käselaib; Krug, Schalen, Fass | Vorratsregal |

@@ -266,6 +266,7 @@ Ash_Recipe_Well,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_CharcoalKiln,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_BeeSkep,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_MasonBench,2,Holz,2,Beruf,20.0,Einfach,Workbench,g13
+Ash_Recipe_Larder,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Workbench_MetalHatchet,3,,0,Raus,0.0,Einfach,,g14
 Workbench_MetalPickaxe,3,,0,Raus,0.0,Einfach,,g14
 Workbench_Shovel,3,,0,Raus,0.0,Einfach,,g14
