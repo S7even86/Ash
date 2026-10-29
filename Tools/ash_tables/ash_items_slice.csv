@@ -246,3 +246,4 @@ Ash_Cloth_Rogue_FeetB,Equipment_LightLeatherBoots,Kurze Schurkenstiefel,Weiche S
 Ash_Cloth_Civil_Body,Equipment_Body,Bürgerjacke,Grüne Wolljacke, wie sie Dorfleute tragen.,/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Civil_Body,1,1.0,150,,,,,Ash.Attributes.Insulation:8,
 Ash_Cloth_Civil_Legs,Equipment_Pants,Bürgerhose,Einfache grüne Hose.,/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Civil_Legs,1,0.7,120,,,,,Ash.Attributes.Insulation:5,
 Ash_Cloth_Civil_Head,Equipment_Head,Spitzhut,Hut mit hochgeklappter Krempe.,/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Civil_Head,1,0.3,100,,,,,Ash.Attributes.Insulation:2,
+Ash_Build_TailorBench,Building_Campfire,Schneiderbank,"Schwerer Werktisch mit Schubladen. Hier werden Leinen, Wolle und Leder zu Kleidung genäht.",/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_TailorBench,1,10,,,,,,,Ash_TailorBench,,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001

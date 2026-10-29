@@ -3,14 +3,14 @@ Ash_Recipe_Knife,Character,Ash_Knife,1,Tool_SharpStone:1;Component_Wood:2;Compon
 Ash_Recipe_Bandage,Character,Ash_Bandage,2,Ash_Linen:2;Ash_Herb_Yarrow:1,4,5
 Ash_Recipe_Bedroll,Character,Ash_Bedroll,1,Ash_Fur:2;Ash_Linen:4,10,10
 Ash_Recipe_Linen,Workbench,Ash_Linen,1,Component_Fiber:3,2,2,
-Ash_Recipe_Linen_Body,Workbench,Ash_Cloth_Linen_Body,1,Ash_Linen:6,10,8
-Ash_Recipe_Linen_Legs,Workbench,Ash_Cloth_Linen_Legs,1,Ash_Linen:5,10,8
-Ash_Recipe_Wool_Body,Workbench,Ash_Cloth_Wool_Body,1,Ash_Wool:6;Ash_Linen:2,15,12
-Ash_Recipe_Wool_Legs,Workbench,Ash_Cloth_Wool_Legs,1,Ash_Wool:5;Ash_Linen:2,15,12
-Ash_Recipe_Leather_Body,Workbench,Ash_Cloth_Leather_Body,1,Ash_Leather:6;Ash_Sinew:2,20,15
-Ash_Recipe_Leather_Legs,Workbench,Ash_Cloth_Leather_Legs,1,Ash_Leather:5;Ash_Sinew:2,20,15
-Ash_Recipe_Linen_Feet,Workbench,Ash_Cloth_Linen_Feet,1,Ash_Linen:3;Ash_Leather:1,10,8,
-Ash_Recipe_Leather_Feet,Workbench,Ash_Cloth_Leather_Feet,1,Ash_Leather:4;Ash_Sinew:1,20,15,
+Ash_Recipe_Linen_Body,TailorBench,Ash_Cloth_Linen_Body,1,Ash_Linen:6,10,8
+Ash_Recipe_Linen_Legs,TailorBench,Ash_Cloth_Linen_Legs,1,Ash_Linen:5,10,8
+Ash_Recipe_Wool_Body,TailorBench,Ash_Cloth_Wool_Body,1,Ash_Wool:6;Ash_Linen:2,15,12
+Ash_Recipe_Wool_Legs,TailorBench,Ash_Cloth_Wool_Legs,1,Ash_Wool:5;Ash_Linen:2,15,12
+Ash_Recipe_Leather_Body,TailorBench,Ash_Cloth_Leather_Body,1,Ash_Leather:6;Ash_Sinew:2,20,15
+Ash_Recipe_Leather_Legs,TailorBench,Ash_Cloth_Leather_Legs,1,Ash_Leather:5;Ash_Sinew:2,20,15
+Ash_Recipe_Linen_Feet,TailorBench,Ash_Cloth_Linen_Feet,1,Ash_Linen:3;Ash_Leather:1,10,8,
+Ash_Recipe_Leather_Feet,TailorBench,Ash_Cloth_Leather_Feet,1,Ash_Leather:4;Ash_Sinew:1,20,15,
 Ash_Recipe_Leather,Campfire,Ash_Leather,1,Ash_Fur:1;Ash_Wood_Oak:1,8,5
 Ash_Recipe_HerbalDrink,Mortar,Usable_HerbalDrink,1,Ash_Herb_Yarrow:2;Ash_Herb_Nettle:1,6,6
 Ash_Recipe_NettleDrink,Mortar,Usable_HerbalDrink,1,Ash_Herb_Nettle:3;Ash_Berries:1,6,4
@@ -204,3 +204,4 @@ Ash_Recipe_Seeds_Cabbage,Workbench,Building_Farming_Seeds_Cabbage,2,Component_Ca
 Ash_Recipe_Seeds_Pepper,Workbench,Building_Farming_Seeds_Pepper,2,Usable_Pepper:1,3,0,
 Ash_Recipe_Seeds_Corn,Workbench,Building_Farming_Seeds_Corn,2,Component_Corn:1,3,0,
 Ash_Recipe_Seeds_Pumpkin,Workbench,Building_Farming_Seeds_Pumpkin,2,Component_Pumpkin:1,3,0,
+Ash_Recipe_TailorBench,Workbench,Ash_Build_TailorBench,1,Component_Wood:20;Component_Fiber:8,10,10,

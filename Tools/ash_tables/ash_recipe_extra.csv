@@ -76,8 +76,8 @@ Ash_Recipe_Build_Stone_TopRoof,g06,Workbench
 Ash_Recipe_WoodSword,g01,Workbench
 Ash_Recipe_SteelSword,g15,Anvil
 Ash_Recipe_CookedEgg,g21,Campfire
-Ash_Recipe_Linen_Feet,g08,Workbench
-Ash_Recipe_Leather_Feet,g10,Workbench
+Ash_Recipe_Linen_Feet,g08,TailorBench
+Ash_Recipe_Leather_Feet,g10,TailorBench
 Ash_Recipe_Build_Prim_Foundation,g04,Character
 Ash_Recipe_Build_Prim_TriangleFoundation,g04,Character
 Ash_Recipe_Build_Prim_Ceiling,g04,Character
@@ -189,3 +189,10 @@ Ash_Recipe_Seeds_Cabbage,g25,Workbench
 Ash_Recipe_Seeds_Pepper,g25,Workbench
 Ash_Recipe_Seeds_Corn,g25,Workbench
 Ash_Recipe_Seeds_Pumpkin,g25,Workbench
+Ash_Recipe_TailorBench,g13,Workbench
+Ash_Recipe_Linen_Body,g08,TailorBench
+Ash_Recipe_Linen_Legs,g08,TailorBench
+Ash_Recipe_Wool_Body,g10,TailorBench
+Ash_Recipe_Wool_Legs,g10,TailorBench
+Ash_Recipe_Leather_Body,g10,TailorBench
+Ash_Recipe_Leather_Legs,g10,TailorBench
