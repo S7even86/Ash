@@ -1,7 +1,9 @@
 # Testkarte V2: Handtest-Liste (Markdown) und Handtest-Seite mit Urteils-Knöpfen (passt / falsch / später, Speicher „handtest“)
 # aus einer Punkte-Liste. Vorlage für Aussehen und Speichern: docs/tests/seiten/text-schrift-handtest.html.
+# Bilder je Punkt (fürs Handy): Ash/Saved/Screenshots/WindowsEditor/HT_<nr>.png, Editor-Kamera am 29.10. auf V2 aufgenommen.
 # Aufruf: python Tools/testkarte_v2/handtest_seite.py  → docs/tests/2026-10-29-testkarte-v2-handtest.md, docs/tests/seiten/testkarte-v2-handtest.html
-import html, pathlib, re
+import html, pathlib, re, io, base64
+from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 VORWORT = ("Karte L_AshTests_V2 (Ash/Dev/Maps) öffnen, Play mit 2 Spielern als Listen Server. Das Dorf ist nach dem Grundriss vom 28.10. umgebaut: "
            "Marktplatz in der Mitte, zwei gepflasterte Hauptstraßen, umzäunte Höfe mit Tor. Häuser und Zäune sind noch Platzhalter, "
@@ -34,8 +36,15 @@ md = ["# Handtest Testkarte V2 (29.10.2026)", "", VORWORT, "", "Seite: https://c
 karten = []
 for i, (ort, wie, erwartet) in enumerate(PUNKTE, 1):
     md += [f"## {i}. {ort}", f"- So geht's: {wie}", f"- Erwartet: {erwartet}", "- Urteil: passt / falsch / später", ""]
+    f = ROOT / f"Ash/Saved/Screenshots/WindowsEditor/HT_{i:02d}.png"
+    img = ""
+    if f.exists():
+        buf = io.BytesIO(); Image.open(f).convert("RGB").resize((640, 360)).save(buf, "JPEG", quality=66)
+        img = (f'<img src="data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode()}" alt="So sieht {e(ort)} aus" '
+               'width="640" height="360" loading="lazy" style="width:100%;height:auto;border-radius:4px;display:block">')
     karten.append(f'''  <section class="punkt" id="p{i}">
     <h2><span class="nr">{i}</span> {e(ort)}</h2>
+    {img}
     <p><b>So geht's:</b> {e(wie)}</p>
     <p><b>Erwartet:</b> {e(erwartet)}</p>
     <div class="urteil" data-key="p{i}" role="group" aria-label="Urteil Punkt {i}">
