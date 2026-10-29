@@ -53,7 +53,7 @@ for form, stufe in teile():
     items.append(dict(row=i, template="Building_Campfire", name_de=name(form, stufe), desc_de=DESC[stufe],
                       icon=f"/Game/Ash/UI/Icons/T_AshIcon_{i}", max_stack=str(MAX_STACK), weight=str(gewicht(form, stufe)),
                       building=bauzeile(form, stufe), drop_mesh="/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"))
-    recipes.append(dict(row=rezept(form, stufe), station="Workbench", result=i, amount="1",
+    recipes.append(dict(row=rezept(form, stufe), station="MasonBench" if stufe == "Stein" else "Workbench", result=i, amount="1",
                         required=";".join(f"{k}:{n}" for k, n in kosten(form, stufe).items()), time=str(ZEIT[stufe]), xp="0", result_charges=""))
     extra.append(dict(Row=rezept(form, stufe), Group=gruppe_rezept(stufe), List=liste(stufe)))   # Stein mit Liste, sonst „Fest“
 
@@ -82,7 +82,7 @@ def chest_items(r):
     if r["row"] == "Ash_Debug_Bauteile":
         r["items"] = ";".join(e for e in r["items"].split(";") if not e.startswith(WEG) or e.split(":")[0] in ("Ash_Build_QuenchTrough", "Ash_Build_Bellows",
                               "Ash_Build_Forge", "Ash_Build_Grindstone", "Ash_Build_Anvil",
-                              "Ash_Build_TailorBench", "Ash_Build_CookingPot", "Ash_Build_TanningRack"))   # Kapitel 16 (29.10.)
+                              "Ash_Build_TailorBench", "Ash_Build_CookingPot", "Ash_Build_TanningRack", "Ash_Build_Well", "Ash_Build_CharcoalKiln", "Ash_Build_BeeSkep", "Ash_Build_MasonBench"))   # Kapitel 16 (29.10.)
     return r
 
 

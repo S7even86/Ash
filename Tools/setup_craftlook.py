@@ -2,6 +2,7 @@
 # Jede halbe Sekunde, nur auf dem Server (Koop-Handtest 29.10.: die Warteschlange BlueprintsQueue kommt beim Gast nicht an): hat die
 # Herstellkomponente des Besitzers Aufträge, zeigt das Standmodell MeshAktiv, sonst MeshLeer. Das Standmodell repliziert (setup_tanningrack.py),
 # so sehen Gäste den Wechsel. Die Modelle setzt der Besitzer-BP (Tools/setup_tanningrack.py).
+# Köhlermeiler (29.10., S7even „wenn er brennt Rauch und Feuer“): dazu alle Bauteile mit Tag „AshAktiv“ an/aus (SetActive, repliziert).
 # Der DSL kann keinen Parent-BeginPlay schreiben – darum ein eigenes Bauteil wie AC_AshShowStaticMesh.
 # Wiederholbar. Aufruf (Ash-Editor offen, kein Play, Oberfläche Englisch): ue_remote.py "G:/Game/Tools/setup_craftlook.py" --timeout 300
 import unreal
@@ -42,9 +43,12 @@ GRAPHEN = {
     (return))
   (bind _cc (Utilities|Casting|CastToBP_CraftingComponent (Actor|GetComponentByClass :self owner :ComponentClass "{CC}"))
     (:then
+      (bind aktiv (> (Utilities|Array|Length (Crafting|GetBlueprintsQueue :self _cc)) 0))
+      (for fx (Actor|GetComponentsbyTag :self owner :ComponentClass "/Script/Engine.ActorComponent" :Tag "AshAktiv")
+        (Components|Activation|SetActive :self fx :bNewActive aktiv :bReset false))
       (bind _sm (Utilities|Casting|CastToStaticMeshComponent (Actor|GetComponentByClass :self owner :ComponentClass "/Script/Engine.StaticMeshComponent"))
         (:then
-          (if (> (Utilities|Array|Length (Crafting|GetBlueprintsQueue :self _cc)) 0)
+          (if aktiv
             (Components|StaticMesh|SetStaticMesh :self _sm :NewMesh (Variables|Default|GetMeshAktiv))
             (else
               (Components|StaticMesh|SetStaticMesh :self _sm :NewMesh (Variables|Default|GetMeshLeer)))))))))''',

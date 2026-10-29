@@ -422,3 +422,15 @@ Zwei Code-Plugins, nicht über das Lager: entpackt nach `G:/Unreal Engine/UE_5.8
 |---|---|---|---|
 | `Riverolo81465b9d4659V11` (Riverology v2.3.0, Galidar) | `Downloads/Neuer Ordner/River ology v2.3.0 5.7-5.8/River ology 5.8.zip` | ❓ kein Kaufnachweis, vor Release klären | Flüsse (Bild und Unterwasser) |
 | `Oceanoloaa8f47f50db8V11` (Oceanology Legacy v5.9.0, Galidar) | `Downloads/Neuer Ordner/Ocean ology Legacy v5.9.0 5.7-5.8/Ocean ology Legacy 5.8.zip` | ❓ kein Kaufnachweis, vor Release klären | Seen und Meer (Bild, Wellen, Unterwasser) |
+
+## Nachtrag 29.10.2026 (Kapitel 16 Stationen: Köhlermeiler, Bienenkorb, Steinmetzbank)
+
+Keine neuen Pakete, nur neu genutzte Teile aus Paketen, die schon in dieser Liste stehen:
+
+| Paket | Teile | Verwendet für |
+|---|---|---|
+| `Vendor/MAEOakForest` | Kleinsteine aus `Meshes/Environments/Rocks` | Steinkranz am Köhlermeiler |
+| `Vendor/MedievalGameEnvironment` (Megascans) | `OldStump`, `WornWoodenBeamA`; Effekte `NS_Smoke`, `NS_Fire`, `NS_Embers` | Ständer Bienenkorb; Balkenbank Steinmetzbank; Rauch, Feuer, Glut am Köhlermeiler |
+| `Vendor/Brushify` | Materialien `MI_Clay`, `MI_Rope2`, `MI_Wood_Brown`, `MI_Black`, `MI_Stone_02`, `MI_Stone1` | Lehm Köhlermeiler; Stroh und Bänder Bienenkorb; Granit und Splitter Steinmetzbank |
+| `Vendor/UltimateFarming` | `NS_BeeSwarm`, `SM_Beehive_Frame_Full` | Bienenschwarm; Modell Bienenwachs |
+| `Vendor/ArtisanToolsPack` | `IronChisel_Mesh`, `IronChiselHammer_Mesh` | Meißel und Fäustel auf der Steinmetzbank |

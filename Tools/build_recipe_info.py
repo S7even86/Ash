@@ -73,6 +73,10 @@ ONE = {
     "Ash_Recipe_CookingPot": (2, "", "Start", 0),
     "Ash_Recipe_TanningRack": (1, "Holz", "Start", 1),   # Kapitel 16: Gerbgestell, dorthin wandert das Leder-Rezept
     "Workbench_Dummy": (1, "Holz", "Start", 1),   # Zielattrappe ab Spielstart an der Werkbank (Testmap V2, 29.10.; stand nur von Hand in der CSV)
+    "Ash_Recipe_Well": (1, "Holz", "Start", 1),   # Kapitel 16: Brunnen von Anfang an (S7even 29.10.)
+    "Ash_Recipe_CharcoalKiln": (1, "Holz", "Start", 1), "Ash_Recipe_Charcoal": (1, "Holz", "Start", 1),   # Kapitel 16: Köhlermeiler und Holzkohle von Anfang an (S7even 29.10.)
+    "Ash_Recipe_BeeSkep": (1, "Holz", "Start", 1),   # Kapitel 16: Bienenkorb von Anfang an (S7even 29.10.)
+    "Ash_Recipe_MasonBench": (2, "Holz", "Beruf", 2),   # Kapitel 16: Steinmetzbank wie der Steinbau, der dort entsteht (S7even 29.10.)
     "Ash_Recipe_HunterBow": (2, "Holz", "Beruf", 2),
     # S7even 17.10.: Bögen zusätzlich aus Pflanzenschnur statt Sehnen (Bogen-Kapitel) – gleiche Freischaltung
     "Ash_Recipe_HunterBow_Pflanzenschnur": (2, "Holz", "Beruf", 2),
@@ -121,7 +125,7 @@ ONE = {
     **{f"Ash_Recipe_Seeds_{s}": (1, "Landwirtschaft", "Beruf", 2, 2.0) for s in ("Beet", "Cabbage", "Pepper", "Corn", "Pumpkin")},
 }
 # Hausteile als Gegenstände (S7even 07.10., Tools/gen_build_items.py), Rezepte Ash_Recipe_Build_*: Holzteile frei an Figur und
-# Werkbank, Steinteile Holz 2 an der Werkbank; wenig Erfahrung je Teil, weil man viele baut. Fünfter Wert = Erfahrung statt der Regel.
+# Werkbank, Steinteile Holz 2 an der Steinmetzbank (seit 29.10., vorher Werkbank); wenig Erfahrung je Teil, weil man viele baut. Fünfter Wert = Erfahrung statt der Regel.
 BUILD = {"g04": (1, "Holz", "Start", 1, 2.0), "g06": (2, "Holz", "Beruf", 2, 10.0)}
 
 # Extra-Rezepte (Task 10): neue Rezepte an ihre Gruppe hängen, Liste aus der Extra-Datei (auch für bekannte Rezepte)

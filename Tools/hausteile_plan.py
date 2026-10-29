@@ -375,7 +375,7 @@ def name(form, stufe, sprache="de"):
 
 
 def liste(stufe):
-    return "Character" if stufe == "Prim" else "Workbench"
+    return {"Prim": "Character", "Stein": "MasonBench"}.get(stufe, "Workbench")   # Steinbau an der Steinmetzbank (S7even 29.10.)
 
 
 def gruppe_rezept(stufe):
@@ -576,7 +576,7 @@ def _pruefen():
     assert klasse("wall") == "/Game/Ash/Systems/Building/BP_AshBuild_Wall"
     assert haltbarkeit("wall", "Holz") == 2000 and haltbarkeit("wall", "Stein") == 4000 and haltbarkeit("wall", "Prim") == 1000
     assert haltbarkeit("roof", "Stein") == 2500
-    assert liste("Prim") == "Character" and liste("Holz") == "Workbench" and liste("Stein") == "Workbench"
+    assert liste("Prim") == "Character" and liste("Holz") == "Workbench" and liste("Stein") == "MasonBench"
     # Korrektur nie neutral (Abweichung 2)
     assert all(korrektur(f, s) != ((1, 1, 1), (0, 0, 0), (0, 0, 0)) for f, s in paare)
     assert set(GESPERRT) == {"Ash_Build_RoofWall", "Ash_Build_TopRoof", "Ash_Build_Stone_RoofWall", "Ash_Build_Stone_TopRoof",
