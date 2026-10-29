@@ -60,7 +60,7 @@ Seite: https://claude.ai/artifact/SRrAMVUDFKcTLC4HJ6uBpL
 - Urteil: passt / falsch / später
 
 ## 12. 5 Herstellen
-- So geht's: An Werkbank und Schmiede (Esse, Amboss, Schleifstein) je ein Teil herstellen, Roh-Kisten öffnen
+- So geht's: An Werkbank und Schmiede (Schmelzofen, Amboss, Schleifstein) je ein Teil herstellen, Roh-Kisten öffnen
 - Erwartet: Stationen funktionieren, Kisten sind gefüllt
 - Urteil: passt / falsch / später
 

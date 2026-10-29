@@ -20,7 +20,7 @@ PUNKTE = [  # (Ort, So geht's, Erwartet)
     ("3 Kampf", "In die Arena gehen", "Banditen und Puppen erscheinen erst in Spielernähe, Kampf läuft wie auf der alten Karte"),
     ("Kampfstrecke und Wolfsfeld", "Durch das Nordtor zur Kampfstrecke und weiter zum Wolfsfeld", "Banditen an der Strecke, Wölfe im Wolfsfeld, beide erscheinen erst in Spielernähe"),
     ("4 Rohstoffe", "Einen Baum fällen, Kräuter und Beeren sammeln, Kupfer abbauen, einen Kadaver zerlegen", "Alles gibt Rohstoffe wie auf der alten Karte, der Waldboden sieht nach Wald aus"),
-    ("5 Herstellen", "An Werkbank und Schmiede (Esse, Amboss, Schleifstein) je ein Teil herstellen, Roh-Kisten öffnen", "Stationen funktionieren, Kisten sind gefüllt"),
+    ("5 Herstellen", "An Werkbank und Schmiede (Schmelzofen, Amboss, Schleifstein) je ein Teil herstellen, Roh-Kisten öffnen", "Stationen funktionieren, Kisten sind gefüllt"),
     ("6 Bauen", "Aus den Bau-Kisten ein Bauteil auf die Bauwiese setzen, eines auf den Hang", "Setzen geht auf der Wiese und am Hang (Landschaft mit Tag IsLandscape)"),
     ("7 Essen", "Beete ansehen und eines bepflanzen, am Lagerfeuer etwas kochen", "Beete sind die neuen Ash-Beete, Kochen geht"),
     ("8 Wasser", "In den Badeteich gehen, schwimmen, an mehreren Stellen ans Ufer, vom Angelsteg aus angeln, Brunnen und Wasserkiste nutzen", "Schwimmen geht, man kommt überall flach heraus, Angeln vom Steg geht, Wasser lässt sich holen"),

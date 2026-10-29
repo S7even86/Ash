@@ -2747,6 +2747,7 @@ Karte `/Game/Ash/Dev/Maps/L_AshTests_V2`: kleines Dorf mit Marktplatz in der Mit
 | Kleiderständer, Set-Kisten, Spiegel-Ecke, Kletterstrecke | `Tools/testkarte_v2/neues.py`, Beute-Zeilen `Ash_V2_Kleidung_<Set>` per `Tools/testkarte_v2/beute_kleidung.py` |
 | Wasser, Schwimm-Volumen | `Tools/testkarte_v2/teich.py` (Fläche und Volumen 40 × 40 m) |
 | Übungsplatz (Boden, Navigation, Angreifer, Schild) verschieben | `Tools/testkarte_v2/uebungsplatz_umzug.py` (Ziel `ZIEL` in Metern; steht im Hof „Tod und Grab“, weil die Kampf-Puppen im Kampf-Hof als Feinde dazwischengingen) |
+| Esse (gestrichen 29.10.) samt Schild und Täfelchen von der Karte nehmen | `Tools/testkarte_v2/esse_weg.py` (wiederholbar, lässt „Essen“ in Ruhe) |
 | Prüfskripte und Startkarte | Alle `Tools/check_*.py` laden V2 selbst (`MAP = …L_AshTests_V2`); Startkarte des Editors in `Ash/Config/DefaultEngine.ini` › `EditorStartupMap`. Koop-Prüfungen brauchen Play mit 2 Spielern (Play-Menü › Number of Players 2, Listen Server) |
 | Kameras für Kleidungs-Nahbilder | Weltordner `V2/Neu/Kleidung/Spiegel`: `V2_Kleidung_Kamera_vorn/seitlich/hinten`, im Play per Rechtsklick › Pilot |
 
