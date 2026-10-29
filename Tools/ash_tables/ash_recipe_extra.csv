@@ -196,3 +196,9 @@ Ash_Recipe_Wool_Body,g10,TailorBench
 Ash_Recipe_Wool_Legs,g10,TailorBench
 Ash_Recipe_Leather_Body,g10,TailorBench
 Ash_Recipe_Leather_Legs,g10,TailorBench
+Ash_Recipe_Stew,g21,Campfire
+Ash_Recipe_VegSoup,g21,Campfire
+Ash_Recipe_FishSoup,g21,Campfire
+Ash_Recipe_BoiledWater,g21,Campfire
+Ash_Recipe_HerbalTea,g21,Campfire
+Ash_Recipe_CookingPot,g13,Character/Workbench

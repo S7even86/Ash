@@ -69,7 +69,8 @@ ONE = {
     "Ash_Recipe_CopperHatchet": (2, "Schmieden", "Start", 1), "Ash_Recipe_CopperPickaxe": (2, "Schmieden", "Start", 1),
     "Ash_Recipe_CopperKnife": (2, "Schmieden", "Start", 1), "Ash_Recipe_Anvil": (2, "Holz", "Beruf", 2),
     # Kapitel 16 (29.10.): Schneiderbank baut jeder von Anfang an; die acht Kleidungsrezepte (Leder-Beruf) wandern von der Werkbank dorthin
-    "Ash_Recipe_TailorBench": (1, "Holz", "Start", 1), "Ash_Recipe_HunterBow": (2, "Holz", "Beruf", 2),
+    "Ash_Recipe_TailorBench": (1, "Holz", "Start", 1),
+    "Ash_Recipe_CookingPot": (2, "", "Start", 0), "Ash_Recipe_HunterBow": (2, "Holz", "Beruf", 2),
     # S7even 17.10.: Bögen zusätzlich aus Pflanzenschnur statt Sehnen (Bogen-Kapitel) – gleiche Freischaltung
     "Ash_Recipe_HunterBow_Pflanzenschnur": (2, "Holz", "Beruf", 2),
     # Werkzeug-Leiter 11.10. (docs/analysis/2026-10-05-crafting-leiter.md): Stiele je Stufe, Eisen an den Amboss, Stahl, Pfeile aus Stock
@@ -145,11 +146,13 @@ for g in groups:
 # Stationsstufen (Werkzeug-Leiter 11.10., wie Valheim): Amboss 1 allein, 2 + Löschtrog, 3 + Blasebalg; Schmelzofen 1 allein, 2 + Esse.
 # Je Stufe eine eigene Rezeptliste (Anvil, Anvil2, Anvil3 / Furnace, Furnace2), auf die AC_AshStationLevel die Station umschaltet.
 # Ein Rezept steht in allen Listen ab seiner Stufe (Kupfer auch auf Stufe 3). Ohne Eintrag: Stufe 1.
-STATION_LEVELS = {"Anvil": 3, "Furnace": 2}
+# Kapitel 16 (29.10.): Lagerfeuer 1 allein, 2 + Kochtopf mit Dreibein (Topfgerichte, S7even)
+STATION_LEVELS = {"Anvil": 3, "Furnace": 2, "Campfire": 2}
 STATION_LEVEL = {**{f"Ash_Recipe_{n}": 2 for n in ("IronIngot", "IronHatchet", "IronPickaxe", "IronShovel", "IronKnife", "IronHoe", "IronHammer", "ArrowIron",
                                                    "SteelLump")},
                  **{f"Ash_Recipe_{n}": 3 for n in ("SteelIngot", "SteelHatchet", "SteelPickaxe", "SteelShovel", "SteelKnife", "SteelHoe", "SteelHammer",
-                                                   "ArrowSteel", "SteelSword")}}
+                                                   "ArrowSteel", "SteelSword")},
+                 **{f"Ash_Recipe_{n}": 2 for n in ("Stew", "VegSoup", "FishSoup", "BoiledWater", "HerbalTea")}}
 
 
 def level_lists(lst, level):

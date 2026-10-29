@@ -30,6 +30,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 - `reference/mesh-quellen.md` (+ `-fab`, `-platte`, `-web`) – woher Modelle kommen
 - `tests/2026-10-09-abnahme.md` – Abnahme-Stand des Slice
 - `tests/2026-10-21-offene-handtests.md` – alle offenen Handtests auf einen Blick
+- `tests/2026-10-29-lagerfeuer-kochtopf-handtest.md` – Lagerfeuer mit Kochtopf (Kapitel 16), Seite `tests/seiten/lagerfeuer-kochtopf-handtest.html`
 - `tests/2026-10-29-schneiderbank-handtest.md` – Schneiderbank (Kapitel 16), Seite `tests/seiten/schneiderbank-handtest.html`
 - `asset-inventory.md` – wo Vorlagen und Assets auf den Platten liegen
 - `esrpg-changes.md` – Änderungen an der ESRPG-Vorlage

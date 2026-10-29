@@ -118,6 +118,9 @@ def shoot(actor, source, fname, zoom=1.0):
     cc.set_editor_property("texture_target", rt)
     cc.set_editor_property("capture_source", source)
     cc.set_editor_property("fov_angle", fov)
+    if os.environ.get("ASH_ICON_NUR_MODELL"):   # 29.10.: auf L_AshTests_V2 deckt der Himmel (Ultra Dynamic Sky) die ganze Aufnahme -> nur das Modell zeichnen
+        cc.set_editor_property("primitive_render_mode", unreal.SceneCapturePrimitiveRenderMode.PRM_USE_SHOW_ONLY_LIST)
+        cc.show_only_actor_components(actor)
     # 27.10.: kleine Teile (rohes Ei, 6 cm) rücken mit dem Zoom auf ~11 cm heran – die Standard-Schnittebene (10 cm) schnitt sie an
     cc.set_editor_property("override_custom_near_clipping_plane", True)
     cc.set_editor_property("custom_near_clipping_plane", 1.0)

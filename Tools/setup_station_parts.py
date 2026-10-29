@@ -24,6 +24,8 @@ PARTS = {   # Teil: (Modell, Name für AC_AshStationLevel.Needs)
     "Bellows": ("/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldBellows/SM_OldBellows", "Bellows"),
     "Forge": ("/Game/Vendor/MedievalGameEnvironment/Meshes/Furnace/SM_Furnace_Low", "Forge"),   # ponytail: ohne Kaminaufsatz (zweites Modell)
     "Grindstone": ("/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/GrindWheel/S_GrindWheel", "Grindstone"),
+    # Kapitel 16 (29.10.): Dreibein mit Kessel (Warzone, S7even Paar A) über dem Lagerfeuer -> Lagerfeuer-Stufe 2 (Topfgerichte)
+    "CookingPot": ("/Game/Vendor/Medieval_Warzone/Meshes/SM_CauldronCookingPot", "CookingPot"),
 }
 
 
