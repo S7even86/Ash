@@ -33,7 +33,7 @@ REQ = {"Schmiede": [("holz", 2.6, 1.2, 0, 1.0), ("klotz", -1.8, 2.2, 0, 1.0), ("
 #  (Westwand; an der Ostwand liegt der Bildbereich der Spiegel-Kameras)
 #  (SM_Fabric01/02 sind Tischdecken und schweben ohne Tisch, darum Kiste und Korb)
 SEITLICH = [("kiste", -34.4, 42.0, 15, 1.0), ("korb", -34.6, 44.2, 0, 1.0), ("staender", -34.4, 39.5, 90, 1.0)]
-PFLANZEN =["strauch", "farn", "farn2", "gras", "gras", "besen"]
+PFLANZEN = ["strauch", "farn", "farn2", "gras", "gras", "besen"]
 n, weg = 0, []
 
 def mesh(k):
