@@ -11,6 +11,7 @@ Ash: Koop-Survival-RPG, Unreal Engine 5.8, Branch `phase0-fundament`. Wo welche 
 - Jede neue Waffe und jedes neue Werkzeug: Skill **neue-waffe-werkzeug**, Schritte in der vorgegebenen Reihenfolge.
 - Jede neue Unterlage und das Ende jedes Chats: Skill **unterlagen-ablage**.
 - Großer Abgleich von STAND und Roadmap auf Zuruf („Projekt aktualisieren“): Skill **projekt-aktualisieren**.
+- Testkarte mitziehen: Kommt im Spiel etwas dazu, wird etwas geändert oder entfernt, wird die Testkarte `L_AshTests_V2` im selben Chat angepasst. Neues bekommt einen Platz im passenden Hof, mit Schild und Prüfpunkt. Geändertes wird dort nachgezogen, Entferntes kommt von der Karte. Raum-Übersicht: `Tools/testkarte_v2/umzug.json`.
 
 ## Sprache und Umgang mit S7even
 - Immer Deutsch, auch Zwischenzeilen und Werkzeug-Beschreibungen.
