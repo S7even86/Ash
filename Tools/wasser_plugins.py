@@ -97,6 +97,15 @@ fluss.set_editor_property("Underwater", uw)
 df = fluss.get_editor_property("DistanceField")
 df.import_text(df.export_text().replace("=True", "=False", 1))   # erstes Feld ist DistanceFields
 fluss.set_editor_property("DistanceField", df)
+# Wasserfarbe: Absorption ist eine Sichtweite je Farbkanal (größer = klarer). Standard (200, 250, 180) wirkte im flachen Schlammbett
+# fast schwarz und stieß an der Mündung hart aufs türkise Flachwasser des Meeres (29.10.); klarer und blaugrün wie dort
+sl = fluss.get_editor_property("Surface_Light")
+txt = sl.export_text()
+k = next(t for t in txt.strip("()").split(",") if t.startswith("Absorption_")).split("=")[0]
+i = txt.index(k + "=") + len(k) + 1
+txt = txt[:i] + "(R=150.000000,G=420.000000,B=380.000000,A=1.000000)" + txt[txt.index(")", i) + 1:]
+sl.import_text(txt)
+fluss.set_editor_property("Surface_Light", sl)
 neu_bauen(fluss)
 # Unterwasser-Postprozess des Blueprints: Box über das ganze Bett, Oberkante = Spiegel
 box = next(c for c in fluss.get_components_by_class(unreal.BoxComponent) if "Post" in c.get_name())
@@ -125,6 +134,10 @@ log(f"Meer: Fläche x {m.x / 100 - h:.0f}..{m.x / 100 + h:.0f} m, y {m.y / 100 -
 # fehlt das Unterwasser-Bild in Strandnähe; bei unendlichem Meer liefe sie mit, hier steht sie fest
 mb = meer.get_component_by_class(unreal.BoxComponent)
 mb.set_world_location(unreal.Vector(MEER_WEST * 100 + mb.get_scaled_box_extent().x, m.y, mb.get_world_location().z), False, False)
+# Oceanology schaltet die Box ohne Kollision; der begrenzte Postprozess prüft „Kamera in der Box“ über die Physik und fand so nie
+# etwas: im Spiel kein Unterwasser-Bild (29.10.). Nur Abfrage, alle Kanäle ignoriert – hält nichts auf, löst nichts aus
+mb.set_collision_response_to_all_channels(unreal.CollisionResponseType.ECR_IGNORE)
+mb.set_collision_enabled(unreal.CollisionEnabled.QUERY_ONLY)
 o = mb.get_world_location(); e = mb.get_scaled_box_extent()
 log(f"Meer: Unterwasser-Box x {(o.x - e.x) / 100:.0f}..{(o.x + e.x) / 100:.0f} m")
 

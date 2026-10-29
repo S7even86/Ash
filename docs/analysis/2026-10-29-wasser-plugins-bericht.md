@@ -33,7 +33,7 @@ Handtest: [Liste](../tests/2026-10-29-wasser-plugins-handtest.md), Seite mit Urt
 - **Kein Lager-Umweg.** Das Lager ist für `/Game`-Pakete gebaut. Code-Plugins haben einen eigenen Speicherort, dort gibt es nichts einzusortieren.
 - **Alle Spielregeln bleiben beim Ash-Wassersystem.** Das Plugin-Schwimmen bleibt aus, damit ESRPG-Ausdauer und Luft nicht doppelt laufen.
 - **Meeresspiegel −0,5 m** wie Teich und Fluss. Dazu ist das Meer begrenzt (`EnableInfinity` aus), denn ein unendliches Meer läge auch im Teich und im Flussbett.
-- **Unterwasser-Bild im Meer: vorerst das eigene** (Typ Meer, tiefblau). Das Oceanology-Bild erscheint beim begrenzten Meer im Spiel nicht (siehe Offen). Fluss und See zeigen das Plugin-Bild.
+- **Unterwasser-Bild überall vom Plugin** (seit 29.10. vormittags auch im Meer, siehe Fehler).
 - **Fluss ohne Distanzfeld-Masken.** Im flachen Bett zeichneten sie scharfe dunkle Kleckse. Ohne sie wirkt der Fluss gleichmäßig dunkelgrün.
 - **Strömung, Angeln und Boote** sind nicht Teil dieses Baus (später).
 
@@ -51,12 +51,12 @@ Handtest: [Liste](../tests/2026-10-29-wasser-plugins-handtest.md), Seite mit Urt
 - Die Prüfung füllte zuerst innerhalb der 2-Sekunden-Sperre nach dem Trinken. Das war ein Fehler der Prüfung, nicht des Spiels.
 - Fleckiger Fluss (gemeldet 29.10. morgens): Oceanology legt um das Meeres-Gitter einen 2 km breiten Fernring (`bUseFarMesh`), standardmäßig 10 cm unter dem Spiegel. Er lag im Flussbett fast auf Flusshöhe und stach fleckig türkis durch. Behoben: Fernring auf −10 m (`quad(..., fern=-950)`), unter dem tiefsten Landschaftspunkt, nur noch als Horizont hinter dem Kartenrand sichtbar. Der See hat keinen Fernring.
 - Kante unter Wasser im Badeteich (S7even, 29.10.): Das Lichtflecken-Decal des Oceanology-Sees (19 m) war kleiner als der Teich (40 m), dahinter zeichnete noch das alte ESRPG-Decal (ein Decal ist kein Primitive und blieb beim Ausblenden an). Behoben: Decal und Nebel-Würfel des Sees auf die Unterwasser-Box (44 m) gezogen, ESRPG-Decal aus.
+- Meer ohne Oceanology-Unterwasserbild im Spiel: Oceanology schaltet die Unterwasser-Box des Meeres ohne Kollision. Der begrenzte Postprozess prüft „Kamera in der Box“ über die Physik und findet ohne Kollision nichts (Engine `UPostProcessComponent::EncompassesPoint`). Beim See ist die Kollision an, deshalb ging es dort. Behoben: Box „nur Abfrage“, alle Kanäle ignoriert (`wasser_plugins.py`), `AshWater_Meer` zeigt jetzt das Plugin-Bild (`build_water_volumes.py`, `check_water.py`). Gefunden per Spiel-Probe: begrenzt kein Bild, unbegrenzt Bild, kleine Box kein Bild, mit Kollision Bild.
+- Dunkler Fluss, harte Mündung: Riverology-`Surface_Light.Absorption` ist eine Sichtweite je Farbkanal (größer = klarer, nicht stärker schluckend). Von (200, 250, 180) auf (150, 420, 380): klar und blaugrün wie das flache Meer.
 - Der erste Lauf von `build_water_volumes.py` brach an der noch nicht instanz-bearbeitbaren Variable ab. `setup_water.py` führt sie jetzt in `INSTANCE_EDITABLE`.
 
 ## Offen
 
-- **Oceanology-Unterwasser-Bild im Spiel** beim begrenzten Meer: Im Editor-Bild erscheint es, im Spiel nicht. Box, Postprozess und Materialwerte sind gleich. Getestet ohne Erfolg: flache Box, Manager. Bis zur Klärung zeigt das Meer das eigene Bild.
-- **Mündung:** sichtbarer Farbwechsel vom dunklen Fluss zum türkisen Flachwasser an der Meereskante (x 144 m). Urteil im Handtest.
 - **Alte Wasser-Prüfungen auf `L_AshTests`** (unterwasser, trinken, behaelter, krug, trinken_koop) schlagen mit „Testbecken: keine Stelle mit 2,5 m Tiefe“ fehl. Die Karte wurde am 28.10. um 20:38 von einem anderen Chat geändert (Becken-Umzug nach V2). Die neuen V2-Teile decken dieselben Funktionen ab. Der Testkarten-Chat ist informiert.
 - **Packen fürs Spiel:** Die Plugins bringen nur Editor-DLLs mit. Beim ersten Packen klären, ob Ash dafür ein C++-Projekt braucht.
 - **Tal (`L_AshValley`):** bleibt beim Engine-Wasser bis „Tal am Schluss“. Neue Gewässer kommen ab jetzt aus den Plugins.

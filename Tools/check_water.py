@@ -1446,7 +1446,7 @@ def v2_fy(x):                                        # Mittellinie des Flusses w
 
 
 V2_ORTE = {"fluss": (0.0, v2_fy(0.0)), "meer": (190.0, 0.0), "see": (-28.0, 82.0)}
-V2_PLUGIN_BILD = {"fluss": True, "meer": False, "see": True}            # Meer: eigenes Bild (Oceanology-Bild fehlt im Spiel, 29.10.)
+V2_PLUGIN_BILD = {"fluss": True, "meer": True, "see": True}            # Meer: eigenes Bild (Oceanology-Bild fehlt im Spiel, 29.10.)
 V2_FLACH = {"fluss": (20.0, v2_fy(20.0) + 7.2), "meer": (169.0, -40.0)}   # watend, Wasser etwa 0,45 m tief
 
 

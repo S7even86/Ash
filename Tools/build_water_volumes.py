@@ -256,10 +256,9 @@ if RANGE is None:
         mb = sea.get_component_by_class(unreal.BoxComponent)
         so, se = mb.get_world_location(), mb.get_scaled_box_extent()
         level = sea.get_actor_location().z
-        # Unterwasser-Bild: eigenes (Typ Meer). Das Oceanology-Bild des begrenzten Meeres erscheint im Spiel nicht (29.10.: im Editor ja,
-        # im Spiel nein, auch mit flacher Box und Manager; Materialwerte gleich) – offen in STAND.md
+        # Unterwasser-Bild: das von Oceanology (Box braucht Abfrage-Kollision, siehe wasser_plugins.py)
         pair("AshWater_Meer", unreal.Vector(so.x, so.y, level), unreal.Rotator(), se.x * 2, se.y * 2, level - MEER_BODEN + EXTRA_DEPTH,
-             "Meer", "Salzig", "Ash/Wasser", False)
+             "Meer", "Salzig", "Ash/Wasser", True)
         floor = eas.spawn_actor_from_class(unreal.BlockingVolume, unreal.Vector(so.x, so.y, MEER_BODEN - 100.0), unreal.Rotator())
         floor.set_actor_scale3d(unreal.Vector(se.x / 100, se.y / 100, 1.0))   # Grund-Pinsel ist 200 cm groß
         floor.set_editor_property("is_spatially_loaded", False)
