@@ -1,5 +1,6 @@
 # Testkarte V2: formt und bemalt die Brushify-Landschaft, die S7even am 28.10. von Hand angelegt hat (MI_Landscape_2041).
-#  Höhe: flach auf 0, dazu der Badeteich als runde Mulde (Ufer flach auslaufend, Mitte 5,5 m tief).
+#  Höhe: flach auf 0, dazu der Badeteich als runde Mulde (Ufer flach auslaufend, Mitte 5,5 m tief); seit 29.10. Flussbett im
+#  Südstreifen und Strand/Küste am Ostrand (Wasser-Plugins, Tools/wasser_plugins.py setzt Fluss, Meer und Schwimm-Volumen).
 #  Schichten: Grass überall, Desert für Arena und Schießbahn, Forest fürs Waldstück, Mud für Straßen und Gassen, Bauernhof,
 #  Kampfstrecke und Teichufer, RemoveProcedural (kein Gras) unter Häusern, Pflaster, Marktplatz, Steg und im Teich.
 # Weg: Masken werden in 8-Bit-Texturen gezeichnet und importiert (Höhe als Rot = oberes Byte, Grün = unteres Byte;
@@ -16,6 +17,23 @@ RL = unreal.RenderingLibrary
 log = lambda t: unreal.log(f"ASH-LAND {t}")
 FLACH, TIEF = 32768, 32768 - 704          # 704 Stufen = 5,5 m bei Z-Skala 100
 TEICH_R, TEICH_INNEN = 21, 9               # Ufer beginnt bei 21 m, ab 9 m volle Tiefe
+# 29.10. Wasser-Plugins (Chat „Wasser-Plugins“): Fluss im Südstreifen (Riverology) mündet in die Küste am Ostrand (Oceanology-Meer).
+# Wasserspiegel überall −0,5 m wie der Teich. 1 m Höhe = 128 Stufen.
+KUESTE_X0, KUESTE_X1, KUESTE_TIEF = 160, 200, -8.0       # Strand fällt von x 160 m bis 200 m weich auf −8 m
+FLUSS_X0 = -170                                          # Fluss beginnt westlich hinter dem Landschaftsrand
+def fluss_y(x): return 138 + 5 * math.sin(2 * math.pi * (x - FLUSS_X0) / 120)   # Mittellinie, leichte S-Kurve
+def fluss_h(d):                                          # Höhe (m) im Abstand d (m) von der Mittellinie: Bett −3 m, Spiegel bei d 8 m, Ufer bis d 11 m
+    if d <= 5: return -3.0
+    if d <= 8: return -3.0 + 2.5 * (1 - math.cos((d - 5) / 3 * math.pi)) / 2
+    if d <= 11: return -0.5 + 0.5 * (1 - math.cos((d - 8) / 3 * math.pi)) / 2
+    return 0.0
+def kueste_h(x):
+    t = min(max((x - KUESTE_X0) / (KUESTE_X1 - KUESTE_X0), 0.0), 1.0)
+    return KUESTE_TIEF * (1 - math.cos(t * math.pi)) / 2
+def kueste_bis(h):                                       # erstes x, an dem die Küste tiefer als h liegt (dort endet ein Fluss-Band)
+    x = KUESTE_X0
+    while x < KUESTE_X1 and kueste_h(x) > h: x += 0.5
+    return x
 
 def farbe(h):
     h = int(round(h)); return unreal.LinearColor(h // 256 / 255, h % 256 / 255, 0, 1)
@@ -50,6 +68,15 @@ def bauen(w, ls):
         for t in G.get("strassen", []):
             if t["art"] in art: rechteck(c, dict(t, dreh=0), col)
     teich = R["wasser"]; tx, ty = teich["x"], teich["y"]
+    def fluss_band(c, col_von_d, d_max, d_min=0):
+        # Bänder von d_max bis d_min (m), je Band Vierecke entlang der Mittellinie (2-m-Schritte) bis zur Küste
+        for d in range(d_max, d_min - 1, -1):
+            x_end = kueste_bis(fluss_h(d))
+            x = FLUSS_X0
+            while x < x_end:
+                x2 = min(x + 2, x_end)
+                vieleck(c, [(x, fluss_y(x) - d - 0.5), (x2, fluss_y(x2) - d - 0.5), (x2, fluss_y(x2) + d + 0.5), (x, fluss_y(x) + d + 0.5)], col_von_d(d))
+                x = x2
 
     # 1) Höhe: flach, Teich als Mulde aus Ringen von außen nach innen
     rt, c, ctx = tex(farbe(FLACH))
@@ -58,6 +85,12 @@ def bauen(w, ls):
         r = TEICH_R - (TEICH_R - TEICH_INNEN) * k / schritte
         t = k / schritte; tiefe = (1 - math.cos(t * math.pi)) / 2      # weich auslaufendes Ufer
         kreis(c, tx, ty, r, farbe(FLACH - (FLACH - TIEF) * tiefe))
+    # Küste: 1-m-Streifen quer über die ganze Karte; danach der Fluss in Bändern von außen (Ufer) nach innen (Bett), jedes
+    # Band nur bis dorthin, wo die Küste schon tiefer liegt (sonst entstünde an der Mündung ein Damm)
+    y_n, y_s = (o.y - e.y) / 100 - 5, (o.y + e.y) / 100 + 5
+    for x in range(KUESTE_X0, int((o.x + e.x) / 100) + 3):
+        rechteck(c, {"x": x + 0.5, "y": (y_n + y_s) / 2, "b": 1.2, "h": y_s - y_n}, farbe(FLACH + kueste_h(x + 0.5) * 128))
+    fluss_band(c, lambda d: farbe(FLACH + fluss_h(d) * 128), 11)
     RL.end_draw_canvas_to_render_target(w, ctx)
     ok_h = ls.landscape_import_heightmap_from_render_target(rt, True)
 
@@ -69,13 +102,16 @@ def bauen(w, ls):
     bei = {b["info"]: b for b in G["beiwerk"]}
     ergebnis = [
         schicht("Grass", lambda c: None, weiss),
-        schicht("Desert", lambda c: (flaeche(c, R["kampf"], weiss), flaeche(c, bei["Schießbahn 30 m"], weiss))),
+        schicht("Desert", lambda c: (flaeche(c, R["kampf"], weiss), flaeche(c, bei["Schießbahn 30 m"], weiss),
+                                     rechteck(c, {"x": (KUESTE_X0 - 6 + (o.x + e.x) / 100) / 2, "y": (o.y / 100), "b": (o.x + e.x) / 100 - KUESTE_X0 + 12, "h": e.y * 2 / 100 + 10}, weiss))),
         schicht("Forest", lambda c: flaeche(c, R["rohstoffe"], weiss)),
         schicht("Mud", lambda c: (gassen(c, weiss), flaeche(c, R["essen"], weiss), kreis(c, tx, ty, TEICH_R + 2, weiss),
-                                  c.draw_line(px(-60, -132), px(80, -132), 6, weiss))),
+                                  c.draw_line(px(-60, -132), px(80, -132), 6, weiss), fluss_band(c, lambda d: weiss, 9))),
         schicht("RemoveProcedural", lambda c: ([flaeche(c, h, weiss, 1) for h in G.get("haeuser", [])], gassen(c, weiss, ("pflaster",)),
                                                flaeche(c, R["mitte"], weiss, 1), flaeche(c, bei["Schmiede"], weiss, 1),
-                                               flaeche(c, bei["Angelsteg"], weiss, 1), kreis(c, tx, ty, TEICH_R, weiss))),
+                                               flaeche(c, bei["Angelsteg"], weiss, 1), kreis(c, tx, ty, TEICH_R, weiss),
+                                               fluss_band(c, lambda d: weiss, 8),     # kein Gras im Fluss und am Strand unter Wasser
+                                               rechteck(c, {"x": (KUESTE_X0 + 6 + (o.x + e.x) / 100) / 2, "y": (o.y / 100), "b": (o.x + e.x) / 100 - KUESTE_X0, "h": e.y * 2 / 100 + 10}, weiss))),
     ]
     # 3) ESRPG baut nur auf Landschaft mit Tag IsLandscape und Überlappungen
     ls.tags = [unreal.Name("IsLandscape")]
