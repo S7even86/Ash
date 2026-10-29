@@ -28,6 +28,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 - `reference/lager-lizenzen.md` – Herkunft und Lizenz jedes übernommenen Pakets
 - `reference/esrpg-v4-doku.md`, `esrpg-v5-doku.md`, `esrpg-intern.md`, `esrpg-community-wissen.md` – ESRPG, in eigenen Worten
 - `reference/mesh-quellen.md` (+ `-fab`, `-platte`, `-web`) – woher Modelle kommen
+- `reference/tier-pakete.md` – alle Tier-Pakete mit Ort, Format, Animationen und Lizenz
 - `tests/2026-10-09-abnahme.md` – Abnahme-Stand des Slice
 - `tests/2026-10-21-offene-handtests.md` – alle offenen Handtests auf einen Blick
 - `tests/2026-10-29-lagerfeuer-kochtopf-handtest.md` – Lagerfeuer mit Kochtopf (Kapitel 16), Seite `tests/seiten/lagerfeuer-kochtopf-handtest.html`
