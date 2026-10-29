@@ -411,3 +411,12 @@ Geprüft gegen `docs/fab-library/fab_library_2026-10-06.csv` und `owned-items_20
 ## Nachtrag 28.10.2026 (Lager ausgemistet, S7even: Urteile auf der Seite https://claude.ai/artifact/3QpAJsa9wotc6eXxNEa9Pa)
 
 Aus dem Lager nach `G:\AshLager\_Papierkorb` verschoben (leert S7even selbst): die drei Quell-Zips `Megascans_IcelandV1–V3_Source.zip`, `Megascans_4k`, die Wurzel-Kopien `Brushify` (nur .blend-Dateien und Umleitungen) und `EuropeanBeech` (volle Kopie, Lager-`DefaultEngine.ini` leitet `/Game/EuropeanBeech/` jetzt auf `Vendor` um), `ParagonProps` (Wurzel und `Vendor`) samt `SampleMap` und `KiteDemo`. Paragon liegt weiter in Ash. Die Sichtungskarten 5, 7 und 8 verlieren dadurch einzelne Paragon- und KiteDemo-Teile.
+
+## Nachtrag 29.10.2026 (Wasser-Plugins, Chat „Wasser-Plugins“, S7even: „wir benutzen das ab jetzt“)
+
+Zwei Code-Plugins, nicht über das Lager: entpackt nach `G:/Unreal Engine/UE_5.8/Engine/Plugins/Marketplace/` und in `Ash.uproject` eingeschaltet. Nicht im Repo.
+
+| Plugin-Ordner | Quelle | Stand | Verwendet für |
+|---|---|---|---|
+| `Riverolo81465b9d4659V11` (Riverology v2.3.0, Galidar) | `Downloads/Neuer Ordner/River ology v2.3.0 5.7-5.8/River ology 5.8.zip` | ❓ kein Kaufnachweis, vor Release klären | Flüsse (Bild und Unterwasser) |
+| `Oceanoloaa8f47f50db8V11` (Oceanology Legacy v5.9.0, Galidar) | `Downloads/Neuer Ordner/Ocean ology Legacy v5.9.0 5.7-5.8/Ocean ology Legacy 5.8.zip` | ❓ kein Kaufnachweis, vor Release klären | Seen und Meer (Bild, Wellen, Unterwasser) |

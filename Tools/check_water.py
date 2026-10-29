@@ -30,14 +30,20 @@
 #   tal_fluss – Tal: an fünf Stellen über die ganze Flusslänge schwimmt die Figur
 #   tal_luft – Tal, Fluss: an der Oberfläche bleibt die Luft voll (eigene Wasserfläche wird erkannt), beim Tauchen sinkt sie
 #   tal_teich – Tal: Teich hat Wasser (Fläche vom Typ Water); Schwimmen nur, wo er tiefer als 1,3 m ist (04.10.: 0,5 m = Waten)
-# Teile mit tal_ laufen auf L_AshValley (Strecke der Flusslinie: STRETCH), alle anderen auf L_AshTests.
+#   v2_fluss – 29.10. Wasser-Plugins, Testkarte V2, Riverology-Fluss: schwimmen, tauchen (Luft sinkt), Unterwasser-Bild vom Plugin
+#              (eigenes aus, Ton an), nass; am Ufer watend trinken (+25) und Trinkschlauch füllen
+#   v2_meer  – Oceanology-Meer: schwimmen, tauchen, eigenes Unterwasser-Bild (Typ Meer, Oceanology-Bild fehlt im Spiel); Meeresboden hinter der Landschaft; Salzwasser trinken -> Durst −10
+#              (durstiger), Behälter füllen geht nicht
+#   v2_see   – Badeteich (Oceanology-See): schwimmen, tauchen, Bild vom Plugin; Gegenprobe ohne Kennzeichen: eigenes Bild an
+#   v2_koop  – Mitspieler schwimmt im Meer (Server und sein Fenster) und trinkt Salzwasser: Durst sinkt auf dem Server und bei ihm
+# Teile mit tal_ laufen auf L_AshValley (Strecke der Flusslinie: STRETCH), v2_ auf L_AshTests_V2, alle anderen auf L_AshTests.
 # Speichert nichts.
 import sys
 import unreal
 
 TAG = "ASH-WATERCHECK"
 PART = sys.argv[1] if len(sys.argv) > 1 else "becken"
-MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt" if PART.startswith("tal_") else "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt" if PART.startswith("tal_") else "/Game/Ash/Dev/Maps/L_AshTests_V2" if PART.startswith("v2_") else "/Game/Ash/Dev/Maps/L_AshTests"
 STRETCH = (105000.0, 115000.0)      # cm entlang der Flusslinie (Teststrecke; ganzer Fluss: siehe check_water_volumes.py)
 W = unreal.SplineCoordinateSpace.WORLD
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -1431,6 +1437,185 @@ def auf_check():
         err(f"nach dem Aufheben zielt E nicht wieder aufs Wasser ({t})")
 
 
+# ---------------------------------------------------------------- Testkarte V2 mit Wasser-Plugins (29.10.)
+import math as _m
+
+
+def v2_fy(x):                                        # Mittellinie des Flusses wie testkarte_v2/landschaft.py (Meter)
+    return 138 + 5 * _m.sin(2 * _m.pi * (x + 170) / 120)
+
+
+V2_ORTE = {"fluss": (0.0, v2_fy(0.0)), "meer": (190.0, 0.0), "see": (-28.0, 82.0)}
+V2_PLUGIN_BILD = {"fluss": True, "meer": False, "see": True}            # Meer: eigenes Bild (Oceanology-Bild fehlt im Spiel, 29.10.)
+V2_FLACH = {"fluss": (20.0, v2_fy(20.0) + 7.2), "meer": (169.0, -40.0)}   # watend, Wasser etwa 0,45 m tief
+
+
+def v2_put(ch, x, y, z):
+    ch.set_actor_location(unreal.Vector(x * 100, y * 100, z * 100), False, True)
+
+
+def v2_water(ch):
+    # Wasserfläche (BP_AshWaterVolume), über der die Figur steht: deren Grenzen enthalten sie, bei mehreren die mit der nächsten Mitte
+    # (Strahl auf dem Kanal WaterTrace geht in Python nicht: die Aufzählung kennt nur die ersten zwei Kanäle)
+    p = ch.get_actor_location()
+    best = None
+    for a in unreal.GameplayStatics.get_all_actors_of_class(ch.get_world(), unreal.load_asset("/Game/Ash/Systems/Water/BP_AshWaterVolume").generated_class()):
+        o, e = a.get_actor_bounds(False)
+        if abs(p.x - o.x) <= e.x and abs(p.y - o.y) <= e.y:
+            d = (p.x - o.x) ** 2 + (p.y - o.y) ** 2
+            if best is None or d < best[0]:
+                best = (d, a)
+    if best is None:
+        raise RuntimeError(f"keine Wasserfläche bei {p}")
+    return best[1]
+
+
+def v2_go(ort, z=1.0):
+    def f():
+        x, y = V2_ORTE[ort]
+        v2_put(host(), x, y, z)
+        st["m"]["ort"] = ort
+    return f
+
+
+def v2_swim():
+    ch = host()
+    m = mode(ch)
+    st["m"]["o2"] = ch.get_editor_property("Oxygen")
+    print(f"{TAG} {st['m']['ort']}: Modus {m[-12:]}, Luft {st['m']['o2']:.1f}")
+    if "SWIMMING" not in m:
+        err(f"{st['m']['ort']}: Figur schwimmt nicht (Modus {m})")
+    x, y = V2_ORTE[st["m"]["ort"]]
+    st["hold_abs"] = (st["t"] + 5.0, unreal.Vector(x * 100, y * 100, -200.0))      # 5 s 2 m unter der Oberfläche halten
+
+
+def v2_dive():
+    ch = host()
+    o2 = ch.get_editor_property("Oxygen")
+    s = uw_state(ch)
+    w = v2_water(ch)
+    print(f"{TAG} {st['m']['ort']}, 5 s getaucht: Luft {st['m']['o2']:.1f} -> {o2:.1f}, unter Wasser/eigenes Bild/Ton {s[:3]}, "
+          f"Fläche {w.get_actor_label()} Typ {w.get_editor_property('WaterType')} Plugin-Bild {w.get_editor_property('bPluginUnderwater')}, nass {wet(ch):.0f}")
+    if not o2 < st["m"]["o2"] - 6.0:
+        err(f"{st['m']['ort']}: Luft sinkt beim Tauchen nicht ({st['m']['o2']:.1f} -> {o2:.1f})")
+    plugin = V2_PLUGIN_BILD[st["m"]["ort"]]
+    if not s[0] or s[1] == plugin or not s[2]:
+        err(f"{st['m']['ort']}: getaucht erwartet Kamera unter Wasser, eigenes Bild {'AUS (Plugin zeigt seins)' if plugin else 'AN'}, Ton an – ist {s[:3]}")
+    if w.get_editor_property("bPluginUnderwater") != plugin:
+        err(f"{st['m']['ort']}: Wasserfläche {w.get_actor_label()} Plugin-Kennzeichen {w.get_editor_property('bPluginUnderwater')}, erwartet {plugin}")
+    if wet(ch) < 99.0:
+        err(f"{st['m']['ort']}: nach dem Schwimmen nicht ganz nass ({wet(ch):.0f})")
+
+
+def v2_shallow(ort):
+    def f():
+        ch = host()
+        x, y = V2_FLACH[ort]
+        v2_put(ch, x, y, 0.6)
+        set_thirst(ch, 20.0)
+        wcomp(ch).call_method("DebugGiveCharged", ("Ash_Waterskin", 0, False))
+    return f
+
+
+def v2_drink():
+    ch = host()
+    w = v2_water(ch)
+    st["m"]["mode"], st["m"]["t0"], st["m"]["w"] = mode(ch), ch.get_editor_property("Thirst"), w
+    w.call_method("TryInteract_BPI", (False, pc_of(ch)))
+    w.call_method("TryInteract_BPI", (True, pc_of(ch)))
+
+
+def v2_drink_check(erwartet):
+    def f():
+        ch = host()
+        t = ch.get_editor_property("Thirst")
+        print(f"{TAG} {st['m']['ort']} watend ({st['m']['mode'][-11:]}) an {st['m']['w'].get_actor_label()}: Durst {st['m']['t0']:.1f} -> {t:.1f} (erwartet {erwartet:+.0f})")
+        if "SWIMMING" in st["m"]["mode"]:
+            err(f"{st['m']['ort']}: Figur schwimmt an der Flachstelle (sollte waten)")
+        if abs(t - (st["m"]["t0"] + erwartet)) > 1.0:
+            err(f"{st['m']['ort']}: Durst {st['m']['t0']:.1f} -> {t:.1f}, erwartet {erwartet:+.0f}")
+    return f
+
+
+def v2_fill():
+    ch = host()                                     # E halten (nach der 2-s-Sperre des Trinkens): vormerken, dann füllen
+    st["m"]["w"].call_method("TryInteract_BPI", (False, pc_of(ch)))
+    wcomp(ch).call_method("FillAtStation")
+
+
+def v2_fill_check(voll):
+    def f():
+        n, lo, hi = charges(host(), "Ash_Waterskin")
+        print(f"{TAG} {st['m']['ort']}: Trinkschlauch nach E halten {lo}..{hi} Schlucke (erwartet {'3' if voll else '0'})")
+        if (hi != 3) if voll else (hi != 0):
+            err(f"{st['m']['ort']}: Trinkschlauch {lo}..{hi} Schlucke, erwartet {'voll (3)' if voll else 'leer (0, Meerwasser)'}")
+    return f
+
+
+def v2_floor():
+    # unsichtbarer Meeresboden (BlockingVolume, blockt Figuren, nicht Sichtstrahlen): da, Oberkante −8 m, reicht weit hinaus
+    fl = [a for a in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.BlockingVolume) if a.get_actor_label() == "AshWater_Meer_Boden"]
+    if not fl:
+        err("kein Meeresboden AshWater_Meer_Boden")
+        return
+    o, e = fl[0].get_actor_bounds(False)
+    blockt = fl[0].get_component_by_class(unreal.PrimitiveComponent).get_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN)
+    print(f"{TAG} Meeresboden: Oberkante {(o.z + e.z) / 100:.2f} m, x {(o.x - e.x) / 100:.0f}..{(o.x + e.x) / 100:.0f} m, Figuren {blockt}")
+    if abs((o.z + e.z) / 100 + 8.0) > 0.2 or o.x + e.x < 60000 or blockt != unreal.CollisionResponseType.ECR_BLOCK:
+        err(f"Meeresboden falsch: Oberkante {(o.z + e.z) / 100:.2f} m, bis x {(o.x + e.x) / 100:.0f} m, Figuren {blockt}")
+
+
+def v2_eigen():
+    # Gegenprobe ohne Plugin-Kennzeichen (nur in der Spielwelt umgestellt): dann gilt wieder das eigene Unterwasser-Bild
+    ch = host()
+    v2_water(ch).set_editor_property("bPluginUnderwater", False)
+    wcomp(ch).call_method("UnderwaterOff")
+    x, y = V2_ORTE[st["m"]["ort"]]
+    st["hold_abs"] = (st["t"] + 1.5, unreal.Vector(x * 100, y * 100, -200.0))    # weiter getaucht halten
+
+
+def v2_eigen_check():
+    s = uw_state(host())
+    print(f"{TAG} ohne Plugin-Kennzeichen getaucht: unter Wasser/eigenes Bild/Ton {s[:3]}")
+    if not (s[0] and s[1] and s[2]):
+        err(f"ohne Plugin-Kennzeichen fehlt das eigene Unterwasser-Bild: {s[:3]}")
+
+
+def v2_koop_put():
+    st["m"]["mate"] = mate_server()
+    x, y = V2_ORTE["meer"]
+    v2_put(st["m"]["mate"], x, y + 5.0, 1.0)
+
+
+def v2_koop_swim():
+    srv, cl = mode(st["m"]["mate"]), mode(mate_local())
+    print(f"{TAG} Koop Meer: Mitspieler auf dem Server {srv[-12:]}, in seinem Fenster {cl[-12:]}")
+    if "SWIMMING" not in srv or "SWIMMING" not in cl:
+        err(f"Koop: Mitspieler schwimmt im Meer nicht überall (Server {srv}, Fenster {cl})")
+    m = st["m"]["mate"]
+    x, y = V2_FLACH["meer"]
+    v2_put(m, x, y, 0.6)
+    set_thirst(m, 50.0)
+    st["m"]["h0"] = host().get_editor_property("Thirst")
+
+
+def v2_koop_drink():
+    m = st["m"]["mate"]
+    st["m"]["t0"] = m.get_editor_property("Thirst")
+    w = v2_water(m)
+    w.call_method("TryInteract_BPI", (False, pc_of(m)))
+    w.call_method("TryInteract_BPI", (True, pc_of(m)))
+
+
+def v2_koop_check():
+    m, cl = st["m"]["mate"], mate_local()
+    ts, tc, h = m.get_editor_property("Thirst"), cl.get_editor_property("Thirst"), host().get_editor_property("Thirst")
+    print(f"{TAG} Koop Salzwasser: Mitspieler-Durst Server {st['m']['t0']:.1f} -> {ts:.1f}, in seinem Fenster {tc:.1f}; Host {st['m']['h0']:.1f} -> {h:.1f}")
+    if abs(ts - (st["m"]["t0"] - 10.0)) > 1.0 or abs(tc - ts) > 1.0:
+        err(f"Koop: Salzwasser beim Mitspieler Server {ts:.1f} / Fenster {tc:.1f}, erwartet {st['m']['t0'] - 10.0:.1f}")
+    if abs(h - st["m"]["h0"]) > 1.0:
+        err(f"Koop: Host-Durst hat sich mitverändert ({st['m']['h0']:.1f} -> {h:.1f})")
+
 PARTS = {
     # Figur watet, schaut zur Beckenmitte auf eine Stelle 40 cm unter dem Spiegel: erst Wasser als Ziel, mit Gegenstand dort der Gegenstand;
     # E hebt ihn auf, danach ist wieder das Wasser das Ziel
@@ -1465,6 +1650,12 @@ PARTS = {
     "unterwasser": [(12.0, uw_start), (14.0, uw_dry), (17.0, uw_wet), (20.0, uw_mate), (23.0, uw_end),
                     (24.0, uw_unpossess), (25.5, uw_unpossess2), (26.5, uw_unpossess3), (27.5, None)],
     "sprung": [(12.0, sprung_start), (15.0, sprung_drop), (19.5, sprung_eval), (20.0, None)],
+    "v2_fluss": [(12.0, v2_go("fluss")), (16.0, v2_swim), (21.5, v2_dive), (23.0, v2_shallow("fluss")), (26.0, v2_drink),
+                 (27.0, v2_drink_check(25.0)), (29.5, v2_fill), (30.5, v2_fill_check(True)), (31.0, None)],
+    "v2_meer": [(12.0, v2_floor), (12.5, v2_go("meer")), (16.0, v2_swim), (21.5, v2_dive), (23.0, v2_shallow("meer")), (26.0, v2_drink),
+                (27.0, v2_drink_check(-10.0)), (29.5, v2_fill), (30.5, v2_fill_check(False)), (31.0, None)],
+    "v2_see": [(12.0, v2_go("see")), (16.0, v2_swim), (21.5, v2_dive), (21.6, v2_eigen), (22.5, v2_eigen_check), (23.0, None)],
+    "v2_koop": [(12.0, v2_koop_put), (16.0, v2_koop_swim), (19.0, v2_koop_drink), (21.0, v2_koop_check), (22.0, None)],
     "becken": [(12.0, becken_start), (15.0, becken_swim), (16.0, becken_dive), (22.0, becken_o2), (23.0, becken_heads), (25.0, becken_up), (26.0, becken_out), (29.0, becken_land), (30.0, None)],
 }
 if PART not in PARTS:

@@ -30,6 +30,11 @@ def fluss_h(d):                                          # Höhe (m) im Abstand 
 def kueste_h(x):
     t = min(max((x - KUESTE_X0) / (KUESTE_X1 - KUESTE_X0), 0.0), 1.0)
     return KUESTE_TIEF * (1 - math.cos(t * math.pi)) / 2
+RAND_X0 = 144                                            # Westkante des Meeres (wasser_plugins.py); ab hier fallen Süd-/Nordrand ab
+def rand_h(x, y, y_n, y_s):                              # Süd- und Nordrand im Meer: Landschaft fällt zum Kartenrand hin ab (sonst sichtbare Plattenkante)
+    k = min(max((x - RAND_X0) / 16, 0.0), 1.0)
+    t = max(min((y - 155) / 10, 1.0), min((y_n + 20 - y) / 20, 1.0), 0.0)
+    return KUESTE_TIEF * (1 - math.cos(t * math.pi)) / 2 * (1 - math.cos(k * math.pi)) / 2
 def kueste_bis(h):                                       # erstes x, an dem die Küste tiefer als h liegt (dort endet ein Fluss-Band)
     x = KUESTE_X0
     while x < KUESTE_X1 and kueste_h(x) > h: x += 0.5
@@ -90,6 +95,10 @@ def bauen(w, ls):
     y_n, y_s = (o.y - e.y) / 100 - 5, (o.y + e.y) / 100 + 5
     for x in range(KUESTE_X0, int((o.x + e.x) / 100) + 3):
         rechteck(c, {"x": x + 0.5, "y": (y_n + y_s) / 2, "b": 1.2, "h": y_s - y_n}, farbe(FLACH + kueste_h(x + 0.5) * 128))
+    for x in range(RAND_X0, int((o.x + e.x) / 100) + 3):          # Süd- und Nordrand im Meer, 1-m-Zellen, tiefster Wert zählt
+        for y in list(range(155, int(y_s) + 1)) + list(range(int(y_n), int(y_n) + 27)):
+            h = min(kueste_h(x + 0.5), rand_h(x + 0.5, y + 0.5, y_n + 5, y_s - 5))
+            if h < -0.01: rechteck(c, {"x": x + 0.5, "y": y + 0.5, "b": 1.05, "h": 1.05}, farbe(FLACH + h * 128))
     fluss_band(c, lambda d: farbe(FLACH + fluss_h(d) * 128), 11)
     RL.end_draw_canvas_to_render_target(w, ctx)
     ok_h = ls.landscape_import_heightmap_from_render_target(rt, True)

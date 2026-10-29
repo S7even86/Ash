@@ -16,7 +16,10 @@ const WATERVOL_C = `${WATERVOL}_C`;
 const ACWATER = `${WATER}/AC_AshWater.AC_AshWater`;
 const ACWATER_C = `${ACWATER}_C`;
 const PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter.BP_AshPlayerCharacter";
-const ONLY = process.argv.slice(2);
+// --only Name1,Name2: nur diese Funktionen neu schreiben (29.10.: AC_AshWater trägt Haken von add_kampf.mjs, ein ganzer
+// Abschnitt schriebe fremde Funktionen mit dem alten Stand neu). Variablen werden trotzdem ergänzt.
+const ONLY_FN = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1].split(",") : null;
+const ONLY = process.argv.slice(2).filter((a, i, all) => a !== "--only" && all[i - 1] !== "--only");
 const run = n => !ONLY.length || ONLY.includes(String(n));
 const CONT_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponent.BP_ContainerComponent_C";
 const MGR_C = "/Game/EasySurvivalRPG/Blueprints/Components/BP_PlayerManagerComponent.BP_PlayerManagerComponent_C";
@@ -42,6 +45,7 @@ const short = bp => bp.split(".").pop();
 // Vorhandene Funktion: Knoten bis auf Eingang/Rückgabe-Definition löschen – Entfernen und neu Anlegen in einer Sitzung
 // vergibt sonst den Namen <Name>_0.
 async function writeFn(bp, name, params, code) {
+  if (ONLY_FN && !ONLY_FN.includes(name)) return;
   const graph = { refPath: `${bp}:${name}` };
   if ((await graphNames(bp)).includes(name)) {
     for (const n of await call("find_nodes", { graph, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
@@ -108,7 +112,9 @@ async function ensureFn(bp, name, params) {
 if (run(1)) {
   await ensureVars(WATERVOL, [
     ["WaterType", "name", { category: "Ash|Wasser" }], ["WaterQuality", "name", { category: "Ash|Wasser" }],
-    ["bDrinkable", "bool", { category: "Ash|Wasser" }], ["WaterTemperatureOverride", "float", { category: "Ash|Wasser" }]]);
+    ["bDrinkable", "bool", { category: "Ash|Wasser" }], ["WaterTemperatureOverride", "float", { category: "Ash|Wasser" }],
+    // 29.10. Wasser-Plugins: Unterwasser-Bild kommt vom Plugin (Oceanology/Riverology), das eigene bleibt aus
+    ["bPluginUnderwater", "bool", { category: "Ash|Wasser" }]]);
   await call("compile_blueprint", { blueprint: { refPath: WATERVOL }, warnings_as_errors: false });
 }
 
@@ -123,6 +129,7 @@ if (run(2)) {
   await ensureVars(ACWATER, [
     ["LastUseTime", "float"], ["PressTime", "float"],
     ["DrinkThirst", "float", { category: "Ash|Tuning" }], ["DrinkSeconds", "float", { category: "Ash|Tuning" }],
+    ["SaltThirst", "float", { category: "Ash|Tuning" }],
     ["FillSeconds", "float", { category: "Ash|Tuning" }], ["DrinkReach", "float", { category: "Ash|Tuning" }],
     ["HoldToFill", "float", { category: "Ash|Tuning" }],
     ["ContainerIDs", "name", { container: "ARRAY", category: "Ash|Tuning" }], ["FillStations", "name", { container: "ARRAY", category: "Ash|Tuning" }],
@@ -161,6 +168,16 @@ if (run(2)) {
     (:CastFailed
       (return 0))))`);
 
+  await writeFn(ACWATER, "Note", [["Text", "string"]], `(fn Note (Text)
+  ; Server: kurze Meldung beim Spieler (29.10., Meerwasser)
+  (bind p (Utilities|Casting|CastToPawn :Object ${OWNER})
+    (:then
+      (bind mgr ${MGR}
+        (:then
+          ${MSG("Text")})
+        (:CastFailed)))
+    (:CastFailed)))`);
+
   await writeFn(ACWATER, "CanUseWater", [WATERPARAM, ["bOk", "bool", "out"]], `(fn CanUseWater (Water)
   ; Server: lebt, schwimmt nicht, Wasser trinkbar, letzte Nutzung mindestens DrinkSeconds her
   (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
@@ -173,12 +190,19 @@ if (run(2)) {
       (return false))))`);
 
   await writeFn(ACWATER, "Drink", [WATERPARAM], `(fn Drink (Water)
+  ; Ufer-Animation (add_kampf.mjs hängt sie sonst vorn ein und erkennt sie hier als vorhanden)
+  (CallFunction|UferTrinkenAnim :Water Water)
   (bind ok (CallFunction|CanUseWater :Water Water))
   (if ok
     (Variables|Default|SetLastUseTime (Utilities|Time|GetGameTimeinSeconds))
     (bind ch (Utilities|Casting|CastToBP_Character_Player :Object ${OWNER})
       (:then
-        (State|ChangeThirst :self ch :Value ${T("DrinkThirst")} :Percent false))
+        ; Meerwasser (Entscheidung 04.10.): macht durstiger statt den Durst zu stillen
+        (if (== (Class|BPAshWaterVolume|GetWaterType :self Water) "Meer")
+          (State|ChangeThirst :self ch :Value ${T("SaltThirst")} :Percent false)
+          (CallFunction|Note :Text "Salzwasser – davon wirst du nur durstiger.")
+          (else
+            (State|ChangeThirst :self ch :Value ${T("DrinkThirst")} :Percent false))))
       ; keine Animation: kommt mit dem Animations-Kapitel (05.10. kurz eingebaut und auf Wunsch wieder entfernt – die ESRPG-Zeile
       ; Use_Drink aus DT_Animations_Player ist für das Jess-Skelett; für die MetaHuman-Figur gilt DT_AshAnimations_Player)
       (:CastFailed))))`);
@@ -249,9 +273,15 @@ if (run(2)) {
   ; E halten am Wasser: alle getragenen Behälter füllen (Entscheidung 06.10.)
   (bind ok (CallFunction|CanUseWater :Water Water))
   (if ok
-    (Variables|Default|SetLastUseTime (Utilities|Time|GetGameTimeinSeconds))
-    (bind n (CallFunction|FillAll))
-    (CallFunction|FillNote :Count n)))`);
+    ; Meerwasser (29.10.): kein Füllen, keine Animation
+    (if (== (Class|BPAshWaterVolume|GetWaterType :self Water) "Meer")
+      (CallFunction|Note :Text "Meerwasser taugt nicht für deine Behälter.")
+      (else
+        ; Ufer-Animation (add_kampf.mjs) vor dem Merken der Nutzung – sie prüft selbst CanUseWater
+        (CallFunction|UferFuellenAnim :Water Water)
+        (Variables|Default|SetLastUseTime (Utilities|Time|GetGameTimeinSeconds))
+        (bind n (CallFunction|FillAll))
+        (CallFunction|FillNote :Count n)))))`);
 
   await writeFn(ACWATER, "Interact", [WATERPARAM, ["bRelease", "bool"]], `(fn Interact (Water bRelease)
   ; Server, von der Wasserfläche. ESRPG schickt pro E-Druck genau EIN Signal (kein Loslassen, 09.10. gemessen). Darum:
@@ -684,7 +714,8 @@ if (run(5)) {
       (Variables|Default|SetCameraUnderwater true)
       (bind pp (Utilities|Casting|CastToPostProcessComponent :Object (Actor|GetComponentbyClass :self ${OWNER} :ComponentClass "${PP_C}"))
         (:then
-          (Class|PostProcessComponent|SetEnabled :self pp :bEnabled true)
+          ; Plugin-Wasser (29.10.): dessen eigenes Unterwasser-Bild gilt, unseres bleibt aus; der Ton läuft trotzdem
+          (Class|PostProcessComponent|SetEnabled :self pp :bEnabled (not ${WV("PluginUnderwater")}))
           (Components|Activation|SetActive :self ${UWSOUND} :bNewActive true :bReset true))
         (:CastFailed)))
     (else

@@ -7,7 +7,10 @@ Ohne Strecke (ganzer Fluss) wird auch der Teich gesetzt: Paar AshWater_Teich üb
 Mehrfach ausführbar: entfernt vorher alle Actors mit Label AshWater_Fluss_* (und AshWater_Teich*). Speichert die Karte.
 Mit Strecke werden nur deren Abschnitte ersetzt. Liegen alte Wasser-Actors in entladenen Zellen, bricht der Lauf ab (erst alles laden).
 Aufruf: ue_remote.py "G:/Game/Tools/build_water_volumes.py [Karte] [von_m bis_m] [--dry]" --project Ash   (Editor offen, kein Play; --dry = nur melden)
-Ändert Mapbau den Fluss: neu ausführen, danach Tools/check_water_volumes.py."""
+Ändert Mapbau den Fluss: neu ausführen, danach Tools/check_water_volumes.py.
+29.10. Wasser-Plugins: Ash_Fluss darf auch ein Riverology-Fluss sein (Spline des Actors, Breite aus dem Spline-Maßstab, feste
+Tiefe RIVEROLOGY_DEPTH); ein Oceanology-Meer Ash_Meer bekommt ein großes Paar (Typ Meer, über seiner Unterwasser-Box) und einen
+unsichtbaren Meeresboden AshWater_Meer_Boden. Plugin-Wasser zeigt sein eigenes Unterwasser-Bild (bPluginUnderwater)."""
 import math
 import sys
 import unreal
@@ -37,8 +40,15 @@ acts = eas.get_all_level_actors()
 river = next((a for a in acts if a.get_actor_label() == "Ash_Fluss"), None)
 if river is None:
     raise RuntimeError(f"{TAG}: Ash_Fluss nicht gefunden")
-sp = river.get_water_spline()
-comp = river.get_water_body_component()
+PLUGIN = not isinstance(river, unreal.WaterBodyRiver)                 # Riverology (29.10.)
+RIVEROLOGY_DEPTH = 300.0                                             # cm, Bett der Testkarte V2 (landschaft.py: −3 m unter 0, Spiegel −0,5 m)
+RIVER_MESH_W = 102.4                                                 # cm Breite der Riverology-Fläche bei Maßstab 1
+if PLUGIN:
+    sp = river.get_component_by_class(unreal.SplineComponent)
+    comp = None
+else:
+    sp = river.get_water_spline()
+    comp = river.get_water_body_component()
 length = sp.get_spline_length()
 s0, s1 = RANGE if RANGE else (0.0, length)
 s1 = min(s1, length)
@@ -56,7 +66,7 @@ def save_if_clean():
 
 def mine(label):
     """Gehört der Actor zu dem, was dieser Lauf neu setzt? Mit Strecke nur deren Abschnitte, sonst ganzer Fluss + Teich."""
-    if label.startswith("AshWater_Teich") or label.startswith("AshWater_See_"):
+    if label.startswith(("AshWater_Teich", "AshWater_See_", "AshWater_Meer")):
         return RANGE is None
     if not label.startswith("AshWater_Fluss_"):
         return False
@@ -87,7 +97,7 @@ for a in old:
 water_cls = unreal.load_asset("/Game/Ash/Systems/Water/BP_AshWaterVolume")
 
 
-def pair(label, mid, rot, size_x, size_y, depth, water_type, quality, folder):
+def pair(label, mid, rot, size_x, size_y, depth, water_type, quality, folder, plugin=False):
     """Physics Volume + Wasser-Blueprint; mid = Mitte der Oberseite (Wasserspiegel)."""
     up = unreal.MathLibrary.get_up_vector(rot)
     scale = unreal.Vector(size_x / 200, size_y / 200, depth / 200)
@@ -106,6 +116,7 @@ def pair(label, mid, rot, size_x, size_y, depth, water_type, quality, folder):
     bp.set_actor_rotation(rot, False)
     water_presets.apply(bp, water_type)                         # Wassertyp + Unterwasser-Aussehen (Tools/water_presets.py)
     bp.set_editor_property("WaterQuality", quality)
+    bp.set_editor_property("bPluginUnderwater", plugin)
     bp.set_editor_property("is_spatially_loaded", False)
     bp.set_actor_label(label)
     bp.set_folder_path(folder)
@@ -149,16 +160,20 @@ while s < s1:
     a = sp.get_location_at_distance_along_spline(max(s - OVER / 2, 0.0), W)
     b = sp.get_location_at_distance_along_spline(min(e + OVER / 2, length), W)
     key = sp.get_input_key_value_at_distance_along_spline((s + e) / 2)
-    width = min(comp.get_river_width_at_spline_input_key(key), MAX_WIDTH)
-    # Flussbett kann tiefer gegraben sein als die Wasser-Tiefe (Brushify-Tal: ChannelDepth 2,4 m ab Quelle, 05.10.)
-    channel = comp.get_editor_property("curve_settings").get_editor_property("channel_depth") if comp.get_editor_property("affects_landscape") else 0.0
-    depth = max(comp.get_river_depth_at_spline_input_key(key), channel) + EXTRA_DEPTH
+    if PLUGIN:
+        width = min(sp.get_scale_at_spline_input_key(key).y * RIVER_MESH_W, MAX_WIDTH)
+        depth = RIVEROLOGY_DEPTH + EXTRA_DEPTH
+    else:
+        width = min(comp.get_river_width_at_spline_input_key(key), MAX_WIDTH)
+        # Flussbett kann tiefer gegraben sein als die Wasser-Tiefe (Brushify-Tal: ChannelDepth 2,4 m ab Quelle, 05.10.)
+        channel = comp.get_editor_property("curve_settings").get_editor_property("channel_depth") if comp.get_editor_property("affects_landscape") else 0.0
+        depth = max(comp.get_river_depth_at_spline_input_key(key), channel) + EXTRA_DEPTH
     d = b - a
     seg_len = d.length()
     yaw = math.degrees(math.atan2(d.y, d.x))
     pitch = math.degrees(math.atan2(d.z, math.hypot(d.x, d.y)))
     rot = unreal.Rotator(roll=0.0, pitch=pitch, yaw=yaw)
-    pair(f"AshWater_Fluss_{i:03d}", (a + b) * 0.5, rot, seg_len, width, depth, "Fluss", "Sauber", "Ash/Wasser/Fluss")
+    pair(f"AshWater_Fluss_{i:03d}", (a + b) * 0.5, rot, seg_len, width, depth, "Fluss", "Sauber", "Ash/Wasser/Fluss", PLUGIN)
     n += 1
     s = e
     i += 1
@@ -229,5 +244,27 @@ if RANGE is None:
                 k += 1
             x0 = x1
         print(f"{TAG} See {lake.get_actor_label()}: {k} Streifen, Spiegel z {level / 100:.2f} m, tiefste Stelle {(level - deepest) / 100:.2f} m")
+
+# ---------------------------------------------------------------- Meer (Oceanology, 29.10.)
+# Ein Paar über der Unterwasser-Box des Meeres (Küste bis 1,6 km hinaus), Typ Meer: Trinken macht durstiger, Behälter füllen geht
+# nicht (AC_AshWater). Hinter der Landschaft gibt es keinen Grund: ein unsichtbarer Boden auf MEER_BODEN hält Schwimmer im Wasser
+# (bis dorthin reicht die Ausdauer ohnehin nicht, 29.10. gerechnet: höchstens ~500 m).
+MEER_BODEN = -800.0                                                  # cm, tiefste Stelle der Küste in landschaft.py
+if RANGE is None:
+    sea = next((x for x in acts if x.get_actor_label() == "Ash_Meer"), None)
+    if sea:
+        mb = sea.get_component_by_class(unreal.BoxComponent)
+        so, se = mb.get_world_location(), mb.get_scaled_box_extent()
+        level = sea.get_actor_location().z
+        # Unterwasser-Bild: eigenes (Typ Meer). Das Oceanology-Bild des begrenzten Meeres erscheint im Spiel nicht (29.10.: im Editor ja,
+        # im Spiel nein, auch mit flacher Box und Manager; Materialwerte gleich) – offen in STAND.md
+        pair("AshWater_Meer", unreal.Vector(so.x, so.y, level), unreal.Rotator(), se.x * 2, se.y * 2, level - MEER_BODEN + EXTRA_DEPTH,
+             "Meer", "Salzig", "Ash/Wasser", False)
+        floor = eas.spawn_actor_from_class(unreal.BlockingVolume, unreal.Vector(so.x, so.y, MEER_BODEN - 100.0), unreal.Rotator())
+        floor.set_actor_scale3d(unreal.Vector(se.x / 100, se.y / 100, 1.0))   # Grund-Pinsel ist 200 cm groß
+        floor.set_editor_property("is_spatially_loaded", False)
+        floor.set_actor_label("AshWater_Meer_Boden")
+        floor.set_folder_path("Ash/Wasser")
+        print(f"{TAG} Meer: Paar {se.x * 2 / 100:.0f} x {se.y * 2 / 100:.0f} m, Spiegel {level / 100:.2f} m, Boden {MEER_BODEN / 100:.1f} m")
 
 print(f"{TAG} {n} Paare gesetzt ({s0 / 100:.0f}..{s1 / 100:.0f} m von {length / 100:.0f} m), {len(old)} alte Actors entfernt, {save_if_clean()}")

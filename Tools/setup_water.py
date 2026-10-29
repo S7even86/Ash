@@ -33,7 +33,7 @@ REMOVE_COMPONENTS = [(f"{FOLDER}/BP_AshWaterVolume", "WaterBox")]
 DIVE_AIR_SECONDS = 45.0        # Luft beim Tauchen (Entscheidung 04.10.); ESRPG-Standard wären 40 s (2,5 je Sekunde von 100)
 # Standardwerte je Blueprint (greifen erst nach add_water.mjs)
 DEFAULTS = {
-    "AC_AshWater": {"DrinkThirst": 25.0, "DrinkSeconds": 2.0, "FillSeconds": 2.0, "DrinkReach": 250.0, "HoldToFill": 0.5,
+    "AC_AshWater": {"DrinkThirst": 25.0, "SaltThirst": -10.0, "DrinkSeconds": 2.0, "FillSeconds": 2.0, "DrinkReach": 250.0, "HoldToFill": 0.5,
                     "replicates": True,
                     # Nässe: Waten +10 je Sekunde bis 50, Schwimmen 100; trocken nach 6 min, am Feuer nach 1 min; Anzeige ab 10
                     "WadeWetnessPerSecond": 10.0, "WadeWetnessMax": 50.0, "WadeMinDepth": 10.0, "FeetOffset": 90.0,
@@ -55,7 +55,7 @@ DEFAULTS = {
                     "ContainerIDs": ["Ash_Waterskin", "Ash_ClayJug", "Usable_WaterJar", "Usable_WateringCan"], "FillStations": ["Well", "WaterStorage"],
                     "LeakIDs": ["Ash_Waterskin"], "LeakSeconds": 2400.0, "LastLeakPeriod": -1},
     # Unterwasser-Aussehen: Farbe, Sichtweite (m), Abdunkeln je Meter Tauchtiefe – Vorgaben je Wassertyp in Tools/water_presets.py
-    "BP_AshWaterVolume": {"WaterType": "Teich", "WaterQuality": "Sauber", "bDrinkable": True, "WaterTemperatureOverride": -999.0,
+    "BP_AshWaterVolume": {"WaterType": "Teich", "WaterQuality": "Sauber", "bDrinkable": True, "WaterTemperatureOverride": -999.0, "bPluginUnderwater": False,
                           "UnderwaterTint": unreal.LinearColor(0.30, 0.55, 0.45, 1.0), "UnderwaterVisibility": 12.0, "UnderwaterDarkPerMeter": 0.06},
 }
 
@@ -129,7 +129,7 @@ for h in sds.k2_gather_subobject_data_for_blueprint(bp):
 
 # Variablen, die je Instanz im Level einstellbar sein müssen (Details-Fenster, Werkzeuge)
 INSTANCE_EDITABLE = {"BP_AshWaterVolume": ["WaterType", "WaterQuality", "bDrinkable", "WaterTemperatureOverride",
-                                           "UnderwaterTint", "UnderwaterVisibility", "UnderwaterDarkPerMeter"]}
+                                           "UnderwaterTint", "UnderwaterVisibility", "UnderwaterDarkPerMeter", "bPluginUnderwater"]}
 for folder, name, parent in ASSETS:
     bp = unreal.load_asset(f"{folder}/{name}")
     for var in INSTANCE_EDITABLE.get(name, []):
