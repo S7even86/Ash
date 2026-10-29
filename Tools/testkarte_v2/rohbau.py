@@ -97,6 +97,24 @@ def zaun(k, f, ordner):
                 felder.append((x, y, 0 if seite in "ns" else 90))
     for i, (x, y, gier) in enumerate(felder):
         mittig(ZAUN, x, y, 0, gier + 90, f"V2_Zaun_{k}_{i + 1}", ordner)
+def torpfosten(k, f, ordner):
+    """Zwei kräftige Pfosten (2,4 m) an den Enden der Torlücke; Lücke wie in zaun() aus den ausgelassenen Feldern."""
+    b = ZAUN.get_bounding_box(); lang = (b.max.y - b.min.y) / 100
+    if f["form"] == "kreis":
+        n = max(8, int(2 * math.pi * f["r"] / lang)); tor_w = math.pi / 2 if f.get("tor") == "s" else -math.pi / 2
+        aus = [2 * math.pi * (i + .5) / n for i in range(n)
+               if abs(math.atan2(math.sin(2 * math.pi * (i + .5) / n - tor_w), math.cos(2 * math.pi * (i + .5) / n - tor_w))) * f["r"] < 3]
+        d = [math.atan2(math.sin(w - tor_w), math.cos(w - tor_w)) for w in aus]
+        enden = [tor_w + min(d) - math.pi / n, tor_w + max(d) + math.pi / n]
+        punkte = [(f["x"] + f["r"] * math.cos(w), f["y"] + f["r"] * math.sin(w)) for w in enden]
+    else:
+        x0, x1 = f["x"] - f["b"] / 2, f["x"] + f["b"] / 2
+        y = f["y"] + (f["h"] / 2 if f.get("tor") == "s" else -f["h"] / 2)
+        n = max(1, round((x1 - x0) / lang)); feld = (x1 - x0) / n
+        aus = [i for i in range(n) if abs(x0 + (i + .5) * feld - f["x"]) < 3]
+        punkte = [(x0 + min(aus) * feld, y), (x0 + (max(aus) + 1) * feld, y)]
+    for i, (x, y) in enumerate(punkte):
+        mittig(PFAHL, x, y, 0, 0, f"V2_Torpfosten_{k}_{i + 1}", ordner, (1.5, 1.5, 1.6))
 def tor_punkt(f, abstand):
     """Punkt vor dem Tor, `abstand` m außerhalb, und die Blickrichtung nach außen (Grad)."""
     hb = f["r"] if f["form"] == "kreis" else f["h"] / 2
@@ -135,7 +153,7 @@ def bauen():
     # Höfe: Zaun mit Tor, Schild vor dem Tor, Prüfpunkt in der Mitte
     for i, (k, f) in enumerate(G["raeume"].items()):
         ordner = f"V2/{i:02d}_{NAME[k].split(',')[0].replace(' ', '_')}"
-        if k != "mitte" and not k.startswith("frei"): zaun(k, f, ordner)
+        if k != "mitte" and not k.startswith("frei"): zaun(k, f, ordner); torpfosten(k, f, ordner)
         neu(unreal.TargetPoint, f["x"], f["y"], 60, 0, f"V2_{k}_P1", ordner)
     for h in G.get("haeuser", []): haus(h, f"V2_Haus_{h['info']}", "V2/Haeuser")
     for f in G["beiwerk"]:
@@ -187,6 +205,13 @@ elif TEIL == "schilder":
     for a in alt: eas.destroy_actor(a)
     schilder(); ok = les.save_current_level()
     log(f"{'PASSED' if ok else 'FAILED'} schilder: {zahl} Teile, {len(alt)} alte Schilder ersetzt, gespeichert={ok}")
+elif TEIL == "torpfosten":
+    alt = [a for a in eas.get_all_level_actors() if a.get_actor_label().startswith("V2_Torpfosten_")]
+    for a in alt: eas.destroy_actor(a)
+    for i, (k, f) in enumerate(G["raeume"].items()):
+        if k != "mitte" and not k.startswith("frei") and f.get("tor"): torpfosten(k, f, f"V2/{i:02d}_{NAME[k].split(',')[0].replace(' ', '_')}")
+    ok = les.save_current_level()
+    log(f"{'PASSED' if ok else 'FAILED'} torpfosten: {zahl} Pfosten, {len(alt)} alte ersetzt, gespeichert={ok}")
 elif TEIL == "haeuser":
     n = nur_haeuser(); ok = les.save_current_level()
     log(f"{'PASSED' if ok else 'FAILED'} haeuser: {zahl} Teile, {n} alte ersetzt, gespeichert={ok}")

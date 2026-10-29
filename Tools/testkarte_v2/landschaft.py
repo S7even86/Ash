@@ -144,7 +144,7 @@ def bauen(w, ls):
         return name, ls.landscape_import_weightmap_from_render_target(rt, name)
     bei = {b["info"]: b for b in G["beiwerk"]}
     ergebnis = [
-        schicht("Grass", lambda c: None, weiss),
+        schicht("Grass", lambda c: gassen(c, schwarz, ("erde",)), weiss),    # 29.10.: kein Gras unter den Erdgassen, sonst nur halb Erde
         schicht("Desert", lambda c: (flaeche(c, R["kampf"], weiss), flaeche(c, bei["Schießbahn 30 m"], weiss),
                                      rechteck(c, {"x": (KUESTE_X0 - 6 + (o.x + e.x) / 100) / 2, "y": (o.y / 100), "b": (o.x + e.x) / 100 - KUESTE_X0 + 12, "h": e.y * 2 / 100 + 10}, weiss))),
         schicht("Forest", lambda c: (flaeche(c, R["rohstoffe"], weiss),
@@ -153,7 +153,7 @@ def bauen(w, ls):
                                      rechteck(c, {"x": ((o.x - e.x) / 100 + 135) / 2, "y": ((o.y - e.y) / 100 - 232) / 2, "b": 135 - (o.x - e.x) / 100 + 4, "h": -232 - (o.y - e.y) / 100 + 4}, weiss))),
         schicht("Mud", lambda c: (gassen(c, weiss), flaeche(c, R["essen"], weiss), kreis(c, tx, ty, TEICH_R + 2, weiss),
                                   c.draw_line(px(-60, -132), px(80, -132), 6, weiss), fluss_band(c, lambda d: weiss, 9))),
-        schicht("RemoveProcedural", lambda c: ([flaeche(c, h, weiss, 1) for h in G.get("haeuser", [])], gassen(c, weiss, ("pflaster",)),
+        schicht("RemoveProcedural", lambda c: ([flaeche(c, h, weiss, 1) for h in G.get("haeuser", [])], gassen(c, weiss),
                                                flaeche(c, R["mitte"], weiss, 1), flaeche(c, bei["Schmiede"], weiss, 1),
                                                flaeche(c, bei["Angelsteg"], weiss, 1), kreis(c, tx, ty, TEICH_R, weiss),
                                                fluss_band(c, lambda d: weiss, 8),     # kein Gras im Fluss und am Strand unter Wasser
