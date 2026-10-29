@@ -1,6 +1,5 @@
 # Testkarte V2 (S7even 29.10.: „überlege, wie du die Karte optisch noch etwas schöner anpassen kannst“ → Punkt 1 „Marktplatz beleben“).
-# Mitte: Brunnen aus Medieval Game Environment (Steinsockel, Gerüst, Schindeldach, Kurbel, Eimer; am 29.10. so zusammengesetzt und
-# geprüft, 1,25-fach), zwei Bänke links und rechts davon. Vier Marktstände (Stoffdach abwechselnd hell/rot, Modular Medieval Town) mit
+# Mitte: baubarer Brunnen BP_AshWell (29.10. statt des Deko-Brunnens aus Einzelteilen), zwei Bänke links und rechts davon. Vier Marktstände (Stoffdach abwechselnd hell/rot, Modular Medieval Town) mit
 # Tisch, Fässern, Kiste und an einem Stand Heuballen, als Windrad am Rand der Straßen: Die Hofecken liegen bei ±8 m, frei ist nur der
 # Platz über den Straßen (je 10 m) und der 3-m-Streifen bis zum Hofzaun – jeder Stand steht in diesem Streifen und ragt 1,4 m in die
 # Straße (0,55 m Luft zum Zaun). Die Startpunkte (0, ±4) bleiben frei.
@@ -11,8 +10,7 @@ src = open("G:/Game/Tools/testkarte_v2/neues.py", encoding="utf-8").read()
 exec(src[:src.index("def kleiderstaender")])
 ORDNER = "Marktplatz"
 MGE, WI = "/Game/Vendor/MedievalGameEnvironment/", "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/"
-BRUNNEN = [(MGE + "Meshes/SM_WellBase", -70), (MGE + "Meshes/Well/SM_MainWell", 0), (MGE + "Meshes/Well/SM_WellShingles", 0),
-           (MGE + "Megascans/3D_Assets/OldWellCrank/SM_OldWellCrank", 105), (MGE + "Meshes/Well/SM_WellDetailPieces", 0)]
+BRUNNEN = "/Game/Ash/Items/BP_AshWell"   # 29.10. S7even: baubarer Brunnen statt Deko-Brunnen (Wasser schöpfen geht hier auch)
 DACH = [WI + "SM_Canopy_2", WI + "SM_Canopy_3"]
 TISCH, BANK = WI + "SM_Table_1", WI + "SM_Bench"
 FASS = [MGE + "Megascans/3D_Assets/WoodenBarrelA/SM_WoodenBarrelA", MGE + "Megascans/3D_Assets/WoodenBarrelB/SM_WoodenBarrelB",
@@ -47,11 +45,9 @@ else:
     HEU = finde("SM_HayBale01", "/Game/Vendor/Windmills") or HEU
     alt = [a for a in eas.get_all_level_actors() if str(a.get_folder_path()) == f"V2/Neu/{ORDNER}"]
     for a in alt: eas.destroy_actor(a)
-    # Brunnen: Teile teilen sich den Drehpunkt (z = Verschiebung in cm), darum ohne Umriss-Mitte setzen
-    for pfad, dz in BRUNNEN:
-        a = eas.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(0, 0, dz * 1.25), unreal.Rotator(roll=0, pitch=0, yaw=0))
-        a.static_mesh_component.set_static_mesh(unreal.load_asset(pfad)); a.set_actor_scale3d(unreal.Vector(1.25, 1.25, 1.25))
-        setzen(a, f"V2_Markt_Brunnen_{pfad.split('/')[-1]}", ORDNER); n += 1
+    a = eas.spawn_actor_from_class(unreal.EditorAssetLibrary.load_blueprint_class(BRUNNEN), unreal.Vector(0, 0, 0), unreal.Rotator(0, 0, 0))
+    a.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects"), row_name="Ash_Well"))   # sonst Name der Vorlage
+    setzen(a, "V2_Markt_Brunnen", ORDNER); n += 1
     teil(BANK, -3.4, 0, 0, 90, "Bank_West")
     teil(BANK, 3.4, 0, 0, -90, "Bank_Ost")
     # Stand: Mitte (x, y), Längsachse gier; Beiwerk in Stand-Koordinaten (längs, quer; quer + = zum Hofzaun)
