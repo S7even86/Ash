@@ -315,7 +315,7 @@ def s_setup():
     host_pc = pc(0)
     for p_ in unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.PlayerController):
         p_.get_controlled_pawn().get_component_by_class(FATIGUE_CLS).call_method("ForceFatigue", (80.0 if p_ == host_pc else 10.0,))
-    # L_AshTests hat kein ESRPG-Kartenvolumen: Karte für die Prüfung lokal freischalten (sonst öffnet ESRPG sie nicht)
+    # L_AshTests_V2 hat kein ESRPG-Kartenvolumen: Karte für die Prüfung lokal freischalten (sonst öffnet ESRPG sie nicht)
     for i in range(len(worlds())):
         wid(i).call_method("AshTestEnableMap")
     wid(0).get_editor_property("EmoteMenu").on_visibility_changed.add_callable(lambda v: st.__setitem__("emote", st["emote"] + 1))

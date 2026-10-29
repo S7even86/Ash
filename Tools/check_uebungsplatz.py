@@ -1,11 +1,11 @@
 # Prüfung Übungsplatz (Tools/place_uebungsplatz.py, Handtest 04.10.: Block/Parieren/Treffer-Reaktion allein testen):
-# Play auf L_AshTests, Spieler 3 m vor dem Übungs-Angreifer -> er greift an (Ziel = Spieler) und trifft in 8 s mindestens
+# Play auf L_AshTests_V2, Spieler 3 m vor dem Übungs-Angreifer -> er greift an (Ziel = Spieler) und trifft in 8 s mindestens
 # einmal, je Treffer höchstens 8 Schaden (Schwert 18 + Grundschaden -14, ESRPG-Streuung ±20 %), hat 5000 Leben.
 # Aufruf: Tools/run_check.sh Tools/check_uebungsplatz.py ASH-UEBUNGCHECK   (Editor offen, kein Play)
 import unreal
 
 TAG = "ASH-UEBUNGCHECK"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():

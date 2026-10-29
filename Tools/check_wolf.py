@@ -10,7 +10,7 @@ einer eigenen Play-Sitzung (Muster check_bandits.py, Sammellauf Tools/check_wolf
   revier     Nacht, Nähe, Rudelgröße, Schlafen, Überlebende, 2-Tage-Regel, Morgen, Jagd, Morgen im Kampf       (Task 7)
   speichern  Revier-Speicherwerte wach/leer, Wölfe nicht einzeln gespeichert                       (Review)
   koop       zwei Spieler: Mitspieler wird gejagt und sieht Biss, Treffer, Tod, Kadaver                       (Task 8)
-Aufruf: Tools/run_check.sh "Tools/check_wolf.py <teil>" ASH-WOLFCHECK   (L_AshTests offen, kein Play; koop: Play auf 2 Spieler)
+Aufruf: Tools/run_check.sh "Tools/check_wolf.py <teil>" ASH-WOLFCHECK   (L_AshTests_V2 offen, kein Play; koop: Play auf 2 Spieler)
         daten ohne Play: <Engine-Python> Tools/ue_remote.py "G:/Game/Tools/check_wolf.py daten" --project Ash --timeout 120"""
 import csv
 import io
@@ -22,7 +22,7 @@ import unreal
 
 TAG = "ASH-WOLFCHECK"
 PART = sys.argv[1] if len(sys.argv) > 1 else "aussehen"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 EN = "/Game/Ash/Characters/Enemies"
 DT = "/Game/EasySurvivalRPG/Blueprints/DataTables/"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

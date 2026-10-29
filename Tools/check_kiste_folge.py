@@ -2,7 +2,7 @@
 # Kistenfach, kurz nach der Werkbank; nicht nachgestellt). Play (Testkarte, 1 Spieler): jeweils erst ein anderes Fenster öffnen und
 # schließen (Werkbank, Lagerfeuer, Herstellen von Hand, Werkbank → Ring Berufe), dann eine Test-Kiste über den echten Weg (TryInteract)
 # öffnen. Erwartet jedes Mal: Fenster „Beute“, Kistenfach (LootContainerWidget) sichtbar und im Bild, eigenes Inventar sichtbar.
-# Aufruf: Tools/run_check.sh Tools/check_kiste_folge.py ASH-KISTEFOLGE   (Editor offen, kein Play, Karte L_AshTests)
+# Aufruf: Tools/run_check.sh Tools/check_kiste_folge.py ASH-KISTEFOLGE   (Editor offen, kein Play, Karte L_AshTests_V2)
 import json
 import unreal
 

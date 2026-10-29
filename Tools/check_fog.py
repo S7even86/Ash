@@ -1,4 +1,4 @@
-# Prüfung Nebel (02.10.2026, Tools/add_fog.mjs): Play mit 2 Fenstern auf L_AshTests.
+# Prüfung Nebel (02.10.2026, Tools/add_fog.mjs): Play mit 2 Fenstern auf L_AshTests_V2.
 # Aufruf: Tools/run_check.sh Tools/check_fog.py ASH-FOGCHECK   (Editor offen, kein Play)
 # Geprüft wird in beiden Welten (Host und Mitspieler):
 #   - Volumennebel ist an (auch auf der Testkarte, deren Höhennebel ihn aus hatte).
@@ -12,7 +12,7 @@
 import math
 import unreal
 
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():

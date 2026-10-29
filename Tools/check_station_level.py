@@ -1,4 +1,4 @@
-# Werkzeug-Leiter Task 5: Prüfung Stationsstufen (Play, 2 Spieler, ein Lauf). Stellt auf L_AshTests weit draußen kurz Stationen
+# Werkzeug-Leiter Task 5: Prüfung Stationsstufen (Play, 2 Spieler, ein Lauf). Stellt auf L_AshTests_V2 weit draußen kurz Stationen
 # und Erweiterungen in den Editor (Karte wird nicht gespeichert, danach entfernt) und liest in Server- und Mitspieler-Welt die
 # Rezeptliste (CraftingListHandle) jeder Station:
 #   A Amboss + Löschtrog + Blasebalg -> Anvil3 · B Amboss allein -> Anvil · C Amboss + nur Blasebalg -> Anvil (Reihenfolge)
@@ -12,8 +12,8 @@ les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 if les.is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft schon")
-if unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_name() != "L_AshTests":
-    raise RuntimeError(f"{TAG}: L_AshTests ist nicht geladen")
+if unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_name() != "L_AshTests_V2":
+    raise RuntimeError(f"{TAG}: L_AshTests_V2 ist nicht geladen")
 cls = lambda p: unreal.load_asset(p).generated_class()
 ANVIL, FURNACE = cls("/Game/Ash/Items/BP_AshAnvil"), cls("/Game/Ash/Items/BP_AshFurnace")
 TROUGH, BELLOWS, FORGE = (cls(f"/Game/Ash/Items/{n}/BP_Ash{n}") for n in ("QuenchTrough", "Bellows", "Forge"))

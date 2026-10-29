@@ -1,4 +1,4 @@
-# Prüfung Paket 6 (Wettermanager), läuft im Editor über Tools/ue_remote.py auf der Testkarte L_AshTests.
+# Prüfung Paket 6 (Wettermanager), läuft im Editor über Tools/ue_remote.py auf der Testkarte L_AshTests_V2.
 # Vorher den Editor in den Vordergrund holen (Tools/editor_foreground.ps1) – im Hintergrund drosselt er die Bildrate.
 # Startet Play (so viele Fenster, wie im Editor eingestellt), misst und beendet Play wieder. Ergebnis im Log:
 #   "ASH-WEATHERCHECK PASSED" oder "ASH-WEATHERCHECK FAILED: ..."
@@ -22,7 +22,7 @@
 # Der Test speichert nichts; die Werte gelten nur für die Play-Sitzung.
 import unreal
 
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 MANAGER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager"
 GAMEMODE = "/Game/Ash/Core/BP_AshGameMode"
 GAMESTATE = "/Game/Ash/Core/BP_AshGameState"

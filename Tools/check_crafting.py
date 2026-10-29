@@ -42,7 +42,7 @@ import unreal
 
 TAG = "ASH-CRAFTCHECK"
 PART = sys.argv[1] if len(sys.argv) > 1 else "spike"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():

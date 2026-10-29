@@ -1,4 +1,4 @@
-"""Koop-Prüfung der Figur (Aufgabe 0, Teil 2; 26.10.): Play mit zwei Fenstern (Host + Gast, PIE_ListenServer) auf L_AshTests. Jede Figur
+"""Koop-Prüfung der Figur (Aufgabe 0, Teil 2; 26.10.): Play mit zwei Fenstern (Host + Gast, PIE_ListenServer) auf L_AshTests_V2. Jede Figur
 schickt im Abgleich einmal ihre Figur-Datei per ServerSetzeFigur (Blueprint-Weg; Python-Aufrufe von Ereignissen laufen im Editor nur örtlich).
 Host und Gast lesen dieselbe Datei dieses Rechners (vorher Fenster → Ins Tal, z. B. check_figur_instal.py). Erwartet überall: Wahl (13 Felder)
 und Name aus der Datei – beim Server an der Gast-Figur (Server-Aufruf), beim Gast an der Host-Figur (Replikation) und an der eigenen (OnRep).
@@ -10,7 +10,7 @@ import json
 import unreal
 
 TAG = "ASH-KOOP"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 TEILE = {r["row"]: r for r in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_figur_teile.csv", encoding="utf-8"))}
 GROOMS_KOPF = {(g["kopf"], g["groom"]): g["asset"] for g in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_figur_grooms.csv", encoding="utf-8"))}
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

@@ -1,4 +1,4 @@
-# Prüfung Paket 3 (First Person), läuft im Editor über Tools/ue_remote.py auf der Testkarte L_AshTests.
+# Prüfung Paket 3 (First Person), läuft im Editor über Tools/ue_remote.py auf der Testkarte L_AshTests_V2.
 # Vorher den Editor in den Vordergrund holen (Tools/editor_foreground.ps1) – im Hintergrund drosselt er die Bildrate.
 # Startet Play, schaltet die eigene Figur per AC_AshCameraMode.SetFirstPerson in die Ich-Sicht und zurück, misst in jedem
 # Bild und fotografiert (Ash/Saved/Screenshots/WindowsEditor/HighresScreenshot*.png). Ergebnis im Log:
@@ -17,7 +17,7 @@
 # beim Start aktiv war. Nicht abgedeckt: der Tastendruck selbst und das Merken der Wahl über einen Neustart (von Hand).
 import unreal
 
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():

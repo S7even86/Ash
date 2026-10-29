@@ -10,7 +10,7 @@ import unreal
 SINKS = (0.0, 12.0, 20.0)
 
 TAG = "ASH-WATERVOL"
-MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = sys.argv[1] if len(sys.argv) > 1 else "/Game/Ash/Dev/Maps/L_AshTests_V2"
 RANGE = (float(sys.argv[2]) * 100.0, float(sys.argv[3]) * 100.0) if len(sys.argv) > 3 else None
 MAX_WIDTH = 2000.0
 world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()

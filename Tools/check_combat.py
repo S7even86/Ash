@@ -1,6 +1,6 @@
 # Prüfung Paket 7a Kampf (Plan docs/superpowers/plans/2026-10-04-paket7a-bewegung.md). Wächst mit Task 2–7.
 # Aufruf: Tools/run_check.sh Tools/check_combat.py ASH-COMBATCHECK   (Editor offen, kein Play)
-# Teil „Daten“ (ohne Play): Kampfwerte am Spieler, ESRPG-Ausdauerwerte am Kind, Testpuppen auf L_AshTests,
+# Teil „Daten“ (ohne Play): Kampfwerte am Spieler, ESRPG-Ausdauerwerte am Kind, Testpuppen auf L_AshTests_V2,
 #   Schadenszahlen standardmäßig aus (ESRPG-Einstellung ShowFloatingText) und Haken im Spiel-Einstellungsmenü vorhanden.
 # Teil „Ausdauer“ (Play, Host): nach einem Verbrauch steigt die Ausdauer 1 s lang nicht, danach wieder.
 # Teil „Block“ (Play, Task 3): Treffer über die ESRPG-Schadens-Bibliothek, Angreifer = Testpuppe A. Ohne Block voller Treffer;
@@ -16,7 +16,7 @@ import json
 import unreal
 
 TAG = "ASH-COMBATCHECK"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 eal = unreal.EditorAssetLibrary
@@ -79,7 +79,7 @@ world = ues.get_editor_world()
 dummies = [a for a in unreal.EditorLevelLibrary.get_all_level_actors() if a.actor_has_tag("AshKampfPuppe")]
 print(f"{TAG} Testpuppen: {[a.get_actor_label() for a in dummies]}")
 if len(dummies) != 2:
-    err(f"{len(dummies)} Testpuppen auf L_AshTests, erwartet 2 (Tag AshKampfPuppe)")
+    err(f"{len(dummies)} Testpuppen auf L_AshTests_V2, erwartet 2 (Tag AshKampfPuppe)")
 for a in dummies:
     if a.get_editor_property("auto_possess_ai") != unreal.AutoPossessAI.DISABLED:
         err(f"{a.get_actor_label()}: auto_possess_ai {a.get_editor_property('auto_possess_ai')}, erwartet DISABLED (still, greift nicht an)")

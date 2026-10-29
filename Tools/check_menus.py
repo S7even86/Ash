@@ -1,8 +1,8 @@
 # Prüfung Interface Task 6 (Paket 13), Menüs. Urteil: ASH-MENUS PASSED / FAILED (<Modus>).
 # Aufruf (Editor offen, kein Play, Git Bash im Repo):
-#   Widget-Lauf auf L_AshTests (Play-Einstellung 2 Spieler, kein Kartenwechsel):
+#   Widget-Lauf auf L_AshTests_V2 (Play-Einstellung 2 Spieler, kein Kartenwechsel):
 #     bash Tools/run_check.sh "Tools/check_menus.py --widgets" ASH-MENUS
-#   Karten-Lauf (lädt L_AshMainMenu, danach L_AshTests zurück; nur wenn kein anderer Task Play braucht – Datei karte-frei):
+#   Karten-Lauf (lädt L_AshMainMenu, danach L_AshTests_V2 zurück; nur wenn kein anderer Task Play braucht – Datei karte-frei):
 #     bash Tools/run_check.sh "Tools/check_menus.py --karte" ASH-MENUS
 #   (Modus auch über Ash/Saved/check_menus_args.json {"mode": "karte"}; ohne Angabe: widgets)
 # Lumen ist während des Laufs aus, danach zurück (auch im Fehlerpfad); die Prüfung speichert keine Assets.
@@ -14,7 +14,7 @@
 #   Slice-Ende über „ke * AshTestSliceEnd“ in beiden Welten (Text, „laufen lassen“ bei LeaderSpared, Weiterspielen schließt),
 #   Ladebildschirm (eines der drei Ladebilder, Tipp gesetzt), Log ohne Laufzeitfehler aus den Menü-Widgets.
 # --karte: L_AshMainMenu laden, Play (1 Spieler): GameMode BP_AshGameMode_MainMenu, HUD BP_AshHUD_MainMenu, WBP_AshMainMenu mit
-#   6 Einträgen, Figurwahl 2 Kacheln; Ende von Play, L_AshTests zurück (nicht gespeichert).
+#   6 Einträgen, Figurwahl 2 Kacheln; Ende von Play, L_AshTests_V2 zurück (nicht gespeichert).
 import json
 import os
 import re

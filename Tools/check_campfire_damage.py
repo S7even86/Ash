@@ -1,11 +1,11 @@
 # Prüfung Feuerschaden an jedem Lagerfeuer (03.10.2026, S7even: „direkt im BP vom Lagerfeuer einbauen, dass es bei
 # jedem so ist“). BP_AshCampfire (Kind von ESRPG BP_Building_Campfire) brennt → Hineinlaufen tut weh, 1,3 m daneben nicht;
 # aus → kein Schaden. Neu gebaute Lagerfeuer sind BP_AshCampfire (DT_BuildingObjects, Zeile Building_Campfire).
-# Play auf L_AshTests (freies Lagerfeuer in Reihe 2). Aufruf: Tools/run_check.sh Tools/check_campfire_damage.py ASH-FIREDMGCHECK
+# Play auf L_AshTests_V2 (freies Lagerfeuer in Reihe 2). Aufruf: Tools/run_check.sh Tools/check_campfire_damage.py ASH-FIREDMGCHECK
 import unreal
 
 TAG = "ASH-FIREDMGCHECK"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 ASH_FIRE = "/Game/Ash/Items/BP_AshCampfire"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)

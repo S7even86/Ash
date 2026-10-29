@@ -1,11 +1,11 @@
 # Prüfung Abnahme fz12 (09.10.): zweimal sterben -> beide Male erscheint der Ash-Todesbildschirm „GEFALLEN“ (WBP_AshDeathScreen
 # im Viewport, Titel sichtbar), nach 13 s wacht die Figur von selbst auf. ESRPG legt beim zweiten Tod dasselbe Todesmenü wieder in
 # den Viewport (BP_HUD_Game.CreateDeathMenu); vorher fehlte der Bildschirm dann.
-# Aufruf: Tools/run_check.sh Tools/check_tod_zweimal.py ASH-TOD2   (Editor offen, kein Play; L_AshTests)
+# Aufruf: Tools/run_check.sh Tools/check_tod_zweimal.py ASH-TOD2   (Editor offen, kein Play; L_AshTests_V2)
 import unreal
 
 TAG = "ASH-TOD2"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():

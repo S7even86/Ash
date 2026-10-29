@@ -1,5 +1,5 @@
 # Prüfung Handtest 04.10. i1 („in der Ich-Sicht sieht man in Oberkörper/Hände, Zielen im Nahkampf schwer“ -> laut Testpunkt:
-# im Kampf automatisch Schulter-Sicht). Play auf L_AshTests:
+# im Kampf automatisch Schulter-Sicht). Play auf L_AshTests_V2:
 #   - eigene Figur in die Ich-Sicht (SetFirstPerson ohne Speichern), dann blocken (ESRPG SetBlockingMode true) -> nach
 #     kurzer Zeit Schulter-Sicht (FirstPerson aus, CombatAuto an); die gemerkte Wahl bleibt unberührt
 #   - Block aus -> nach CombatHoldSeconds (+ Spielraum) wieder Ich-Sicht (CombatAuto aus)
@@ -8,7 +8,7 @@
 import unreal
 
 TAG = "ASH-CVIEWCHECK"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():

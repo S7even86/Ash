@@ -3,12 +3,12 @@
 # öffnet das Hammer-Menü, es bleibt nach 1,5 s offen (Loslassen schließt nicht mehr); zweiter Aufruf schließt es.
 # 10.10. abends (Handtest S7even g8-hammer: „nochmal Rechtsklick schließt es nicht“): das offene Menü fängt die Maus ab; neu schließt
 # UI_MalletMenu.OnPreviewMouseButtonDown bei rechter Taste über CloseSubMenu_BPI – hier geprüft, dass dieser Aufruf das Menü schließt.
-# Aufruf: Tools/run_check.sh Tools/check_hammer_klick.py ASH-HAMMERCHECK   (Editor offen, kein Play, Karte L_AshTests)
+# Aufruf: Tools/run_check.sh Tools/check_hammer_klick.py ASH-HAMMERCHECK   (Editor offen, kein Play, Karte L_AshTests_V2)
 import json
 import unreal
 
 TAG = "ASH-HAMMERCHECK"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -67,6 +67,14 @@ def is_open():
     return bool(pc().get_hud().get_editor_property("HUD").get_editor_property("MalletMenuIsOpen"))
 
 
+def stellen():
+    # V2 hat zwei Startpunkte: Spieler immer 3,5 m vor das Fundament (Seite −x), sonst zielt er schräg über Brunnen und Bänke
+    found = unreal.GameplayStatics.get_all_actors_with_tag(world(), unreal.Name("AshPruefHammer"))
+    if found:
+        z = found[0].get_actor_location()
+        pc().get_controlled_pawn().set_actor_location(unreal.Vector(z.x - 350.0, z.y, z.z + 95.0), False, True)
+
+
 def aim():
     found = unreal.GameplayStatics.get_all_actors_with_tag(world(), unreal.Name("AshPruefHammer"))
     if not found:
@@ -102,7 +110,7 @@ def expect(want, label):
     return f
 
 
-STEPS = [(4.0, aim), (4.5, expect(False, "vorher")), (5.0, toggle("Rechtsklick 1")), (6.5, expect(True, "nach Klick 1 (1,5 s später)")),
+STEPS = [(3.5, stellen), (4.0, aim), (4.5, expect(False, "vorher")), (5.0, toggle("Rechtsklick 1")), (6.5, expect(True, "nach Klick 1 (1,5 s später)")),
          (7.0, toggle("Rechtsklick 2")), (8.0, expect(False, "nach Klick 2")),
          (8.5, toggle("Rechtsklick 3 (wieder auf)")), (9.5, close_by_menu), (10.5, expect(False, "nach Rechtsklick im Menü")), (11.0, None)]
 

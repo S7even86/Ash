@@ -1,12 +1,12 @@
 # Prüfung Regen in der Nacht sichtbar (03.10.2026, Befund S7even „Regennacht: Regen kaum zu sehen“).
 # Der Regen (M_AshRain, beleuchtet) bekommt nachts einen leichten Eigenschimmer über MPC_AshWeather.RainNightGlow,
 # den BP_AshSkyDriver.ApplyGroundFog nach der Uhrzeit stellt (19–21 Uhr zunehmend, bis 6 Uhr abnehmend).
-# Play auf L_AshTests. Geprüft in beiden Fenstern: 13 Uhr → 0; 23 Uhr → RainNightGlow (Stellwert am Treiber).
+# Play auf L_AshTests_V2. Geprüft in beiden Fenstern: 13 Uhr → 0; 23 Uhr → RainNightGlow (Stellwert am Treiber).
 # Aufruf: Tools/run_check.sh Tools/check_rain_night.py ASH-RAINNIGHTCHECK   (Editor offen, kein Play). Speichert nichts.
 import unreal
 
 TAG = "ASH-RAINNIGHTCHECK"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 MPC = "/Game/Ash/Systems/Weather/FX/MPC_AshWeather"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)

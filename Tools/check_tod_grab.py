@@ -6,12 +6,12 @@
 #   eigenbeschuss (2 Spieler) kein Schaden zwischen Mitspielern, Banditen-Schaden bleibt
 #   anzeige     (1 Spieler) Am-Boden-Anzeige, Todesbildschirm-Texte, Grab-Marke auf Kompass und Karte
 #   netz        (2 Spieler) Gast stirbt 300 m vom Host: Marke beim Gast, Text, „Alles nehmen“ -> Marke weg
-# Aufruf: Tools/run_check.sh "Tools/check_tod_grab.py <Teil>" ASH-TODGRAB   (Editor offen, kein Play, L_AshTests geladen)
+# Aufruf: Tools/run_check.sh "Tools/check_tod_grab.py <Teil>" ASH-TODGRAB   (Editor offen, kein Play, L_AshTests_V2 geladen)
 import json, re, sys, unreal
 
 TAG = "ASH-TODGRAB"
 PART = sys.argv[1] if len(sys.argv) > 1 else "grab"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 TWO = PART in ("boden", "eigenbeschuss", "netz")
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if les.is_in_play_in_editor():
@@ -439,7 +439,7 @@ def my_grave(pc, w):
 
 
 def n_far():
-    # Gast weit weg vom Host: Wolfsfeld 167 m östlich (bei 300 m gibt es auf L_AshTests keinen Boden; Netz-Sichtweite 150 m)
+    # Gast weit weg vom Host: Wolfsfeld 167 m östlich (bei 300 m gibt es auf L_AshTests_V2 keinen Boden; Netz-Sichtweite 150 m)
     h, m = host(), mate()
     h.set_actor_location(unreal.Vector(0, 0, 120), False, True)
     m.set_actor_location(unreal.Vector(16500, 2700, 150), False, True)

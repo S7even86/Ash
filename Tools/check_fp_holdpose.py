@@ -1,5 +1,5 @@
 # Prüfung Halte-Pose der Ich-Sicht (Paket 7 vorbereitet, 01.10.2026), läuft im Editor über Tools/ue_remote.py auf
-# L_AshTests. Aufruf: Tools/run_check.sh Tools/check_fp_holdpose.py ASH-HOLDCHECK   (Editor offen, kein Play; 2 Fenster)
+# L_AshTests_V2. Aufruf: Tools/run_check.sh Tools/check_fp_holdpose.py ASH-HOLDCHECK   (Editor offen, kein Play; 2 Fenster)
 # Geprüft wird (02.10.: Halte-Pose ist aus – S7even will schlichtes True First Person; die Prüfung richtet sich nach
 # bHoldPose am Bauteil):
 #   - Ich-Sicht (Host): Blickfeld = FirstPersonFOV. Halte-Pose an: FPAlpha ≈ 1 und die rechte Hand unten rechts im Bild.
@@ -13,7 +13,7 @@
 # Der Test speichert nichts; am Ende gilt die Sicht wie beim Start.
 import unreal
 
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 MONTAGE = "/Game/Ash/Characters/Animations/Retargeted/AM_Jess_Shovel_Mining_MH"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)

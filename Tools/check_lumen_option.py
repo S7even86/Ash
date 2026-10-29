@@ -1,4 +1,4 @@
-# Prüfung Grafik-Einstellung „Lumen“ (02.10.2026, Tools/add_lumen_option.mjs): Play auf L_AshTests.
+# Prüfung Grafik-Einstellung „Lumen“ (02.10.2026, Tools/add_lumen_option.mjs): Play auf L_AshTests_V2.
 # Aufruf: Tools/run_check.sh Tools/check_lumen_option.py ASH-LUMENCHECK   (Editor offen, kein Play)
 # Geprüft:
 #   - Im ESRPG-Grafikmenü (UI_GraphicSettings, im Pausenmenü über BP_HUD_Game.OpenPauseMenu) steckt die Zeile
@@ -9,7 +9,7 @@
 # Am Ende ist Lumen wieder an (auch im Spielstand), wie vor der Prüfung.
 import unreal
 
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 TAG = "ASH-LUMENCHECK"
 SLOT = "AshSettings"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

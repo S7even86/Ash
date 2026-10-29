@@ -1,4 +1,4 @@
-# Prüfung Paket 6 (Temperatur der Spielfigur), läuft im Editor über Tools/ue_remote.py auf der Testkarte L_AshTests.
+# Prüfung Paket 6 (Temperatur der Spielfigur), läuft im Editor über Tools/ue_remote.py auf der Testkarte L_AshTests_V2.
 # Vorher den Editor in den Vordergrund holen (Tools/editor_foreground.ps1). Startet Play, misst, beendet Play.
 # Ergebnis im Log: "ASH-SURVIVALCHECK PASSED" oder "ASH-SURVIVALCHECK FAILED: ..."
 # Geprüft wird (Bauteil AshTemperature an BP_AshPlayerCharacter, rechnet einmal je Sekunde auf dem Host):
@@ -23,7 +23,7 @@
 import re
 import unreal
 
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 TORCH = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Decorations/Torches/BP_Building_StandingTorch"
 CHAR = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
 COMP = "/Game/Ash/Systems/Survival/AC_AshTemperature"

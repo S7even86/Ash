@@ -1,6 +1,6 @@
 # Prüfung Asset-Leiter Stufe 1, Block B (Tools/building_meshes_plan.py): Bautabelle zeigt die neuen Modelle und Klassen,
 # jede Klasse spawnt im Play mit dem neuen Modell, den geplanten Kollisionen/Stützpunkten und ohne Skelett-Mesh.
-# Aufruf: Tools/run_check.sh Tools/check_building_meshes.py ASH-BUILDMESHCHECK   (Editor offen, kein Play, Karte L_AshTests)
+# Aufruf: Tools/run_check.sh Tools/check_building_meshes.py ASH-BUILDMESHCHECK   (Editor offen, kein Play, Karte L_AshTests_V2)
 # Teil 1 (ohne Play): DT_BuildingObjects je Zeile Class/StaticMesh/CorrectMeshTransform wie geplant, Flagge heißt „Flagge“;
 #   Baukollision je Kindklasse aus der Überschreibungs-Vorlage (ESRPG entfernt die Box am fertigen Objekt im Play).
 # Teil 2 (Play): je Zeile ein Actor der Klasse mit BuildingObjectHandle + Built nahe der Spielfigur: nach 1,5 s zeigt die
@@ -10,7 +10,7 @@ import io
 import unreal
 
 TAG = "ASH-BUILDMESHCHECK"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 exec(open("G:/Game/Tools/building_meshes_plan.py", encoding="utf-8").read())
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)

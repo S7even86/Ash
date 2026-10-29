@@ -84,7 +84,7 @@ for row, p in STATIONS.items():
             err(f"{row}: Skelett-Modell im BP {n}={c.get_skeletal_mesh_asset().get_name()}")
 print(f"{TAG} Teil 1: {len(HAND)} Hand-Gegenstände, {len(STATIONS)} Stationen geprüft, {len(errs)} Fehler")
 # --- Teil 3: aufgestellte Stationen auf der geladenen Karte tragen kein eigenes (altes) Modell ---
-# Nur die gerade geladene Karte, kein Kartenwechsel, nichts speichern (L_AshTests hat ungespeicherte Arbeit von S7even; Tal wird
+# Nur die gerade geladene Karte, kein Kartenwechsel, nichts speichern (L_AshTests_V2 hat ungespeicherte Arbeit von S7even; Tal wird
 # am Schluss neu gebaut). Fehlt ein Modell oder ist ein ESRPG-Modell eingetragen, steckt eine Karten-Überschreibung im Actor.
 _ew = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
 _n = 0

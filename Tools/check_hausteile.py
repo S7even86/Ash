@@ -158,7 +158,7 @@ def tabelle():
 
 
 # ---------- Play-Teile (Aufgabe 8): aufwerten (1 Spieler), koop (2 Spieler, Listen-Server), setzen (1 Spieler) ----------
-# Aufruf: bash Tools/run_check.sh "Tools/check_hausteile.py aufwerten|koop" ASH-HAUSTEILE   (L_AshTests offen, kein Play)
+# Aufruf: bash Tools/run_check.sh "Tools/check_hausteile.py aufwerten|koop" ASH-HAUSTEILE   (L_AshTests_V2 offen, kein Play)
 # Prüf-Teile werden vor dem Play in die Editor-Welt gesetzt (Tag AshPruefHaus), danach entfernt; die Karte wird nicht gespeichert.
 DTB = unreal.load_asset(P + "DT_BuildingObjects")
 BC = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent").generated_class()
@@ -254,8 +254,8 @@ if TEIL in ("klassen", "tabelle"):
         print(f"{TAG} FEHLER {e}")
     print(f"{TAG} {'PASSED' if not fehler else 'FAILED'} ({TEIL}, {len(fehler)} Fehler)")
 else:
-    if not unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshTests"):
-        raise RuntimeError(f"{TAG}: bitte L_AshTests laden (load_testgelaende.py)")
+    if not unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshTests_V2"):
+        raise RuntimeError(f"{TAG}: bitte L_AshTests_V2 laden (load_testgelaende.py)")
     for a in [a for a in eas.get_all_level_actors() if "AshPruefHaus" in [str(x) for x in a.tags]]:
         eas.destroy_actor(a)
     if TEIL == "aufwerten":

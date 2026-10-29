@@ -1,11 +1,11 @@
 # Prüfung „Zerstören gibt Rohstoffe zurück“ (Tools/add_build_refund.mjs): im Play (Testkarte) zerstört der Host über
 # BP_BuildingComponent.TryDestruct (wie das Hammer-Menü auf dem Server) je Stufe ein Fundament und eine Wand (House Forge, Klassen
 # BP_AshBuild_<Teil>, seit 28.10.); danach sind sie weg und im Inventar liegen genau die Herstellkosten (hausteile_plan.kosten).
-# Aufruf: Tools/run_check.sh Tools/check_build_refund.py ASH-BUILDREFUNDCHECK   (Editor offen, kein Play, Karte L_AshTests)
+# Aufruf: Tools/run_check.sh Tools/check_build_refund.py ASH-BUILDREFUNDCHECK   (Editor offen, kein Play, Karte L_AshTests_V2)
 import unreal
 
 TAG = "ASH-BUILDREFUNDCHECK"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)

@@ -1,5 +1,5 @@
 # Prüfung Paket 7c Waffen und Pfeil (Plan docs/superpowers/plans/2026-10-10-paket-7c-waffen-pfeil.md). Wächst mit den Tasks.
-# Aufruf: Tools/run_check.sh "Tools/check_weapons.py <Teil>" ASH-WEAPONCHECK   (Editor offen, L_AshTests geladen, kein Play)
+# Aufruf: Tools/run_check.sh "Tools/check_weapons.py <Teil>" ASH-WEAPONCHECK   (Editor offen, L_AshTests_V2 geladen, kein Play)
 #   tabelle  (ohne Play): Kampfaxt-Werte in allen drei Stufen (Schaden 24/28,8/33,6, Holzschaden wie das Eisenbeil – S7even 10.10.
 #            „Holzschaden ja“ –, Erzschaden 0), Speer ohne Wurf-Fähigkeit,
 #            Rezepte und Freischalt-Stufen der fünf Waffen-Rezepte
@@ -11,7 +11,7 @@
 import csv, io, json, re, sys, unreal
 TAG = "ASH-WEAPONCHECK"
 PART = (sys.argv[1:] or ["tabelle"])[0]
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 DT = "/Game/EasySurvivalRPG/Blueprints/DataTables/"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
@@ -19,7 +19,7 @@ eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 if les.is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft schon")
 if not ues.get_editor_world().get_path_name().startswith(MAP):
-    raise RuntimeError(f"{TAG}: L_AshTests nicht geladen – Karte nicht aus dem Skript wechseln (ungespeicherte Arbeit von S7even)")
+    raise RuntimeError(f"{TAG}: L_AshTests_V2 nicht geladen – Karte nicht aus dem Skript wechseln (ungespeicherte Arbeit von S7even)")
 exec(open("G:/Game/Tools/item_bps_plan.py", encoding="utf-8").read())
 exec(open("G:/Game/Tools/weapons_7c_werte.py", encoding="utf-8").read())
 st = {"t": 0.0, "i": 0, "errs": [], "m": {}}

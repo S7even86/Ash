@@ -1,6 +1,6 @@
 # Prüfung Test-Tische (Tools/place_test_tisch.py): nach dem Play-Start liegen alle Gegenstände Ash_Test_Tisch_Beispiel_* noch
 # mit der Unterkante auf der Platte des Tisches darunter (Physik aus, sie bewegen sich nicht).
-# Aufruf: Tools/run_check.sh Tools/check_test_tisch.py ASH-TISCHCHECK   (Editor offen, L_AshTests, kein Play)
+# Aufruf: Tools/run_check.sh Tools/check_test_tisch.py ASH-TISCHCHECK   (Editor offen, L_AshTests_V2, kein Play)
 import unreal
 
 TAG = "ASH-TISCHCHECK"

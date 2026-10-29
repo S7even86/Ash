@@ -3,14 +3,14 @@
 # Teil "laufen" (1 Spieler): 3 s vorwärts gehen, stehen, Schwerthieb (UpperBody), Trinken (UpperBody), Rolle (AC_AshDodge).
 # Gemessen: Puppe (GASP, versteckt) bewegt sich, MetaHuman-Körper folgt ihr (Fußhöhe schwingt mit), Hieb/Trinken/Rolle
 # laufen über die Bewegung (Hand weicht von der Puppe ab), Bilder/s. Vergleich "normal": dieselbe Runde mit der normalen Figur.
-# Aufruf: Tools/run_check.sh "Tools/check_gasp_bewegung.py grundlage" ASH-GASPBEW   (Editor offen, kein Play, L_AshTests geladen)
+# Aufruf: Tools/run_check.sh "Tools/check_gasp_bewegung.py grundlage" ASH-GASPBEW   (Editor offen, kein Play, L_AshTests_V2 geladen)
 # Die Figurenwahl wird nur für den Lauf an BP_AshGameInstance umgestellt und sofort nach dem Start zurückgesetzt.
 import json
 import sys
 import unreal
 
 TAG = "ASH-GASPBEW"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 PART = sys.argv[1] if len(sys.argv) > 1 else "grundlage"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
@@ -5594,7 +5594,7 @@ if PART == "baum_kerbe_bew":
 
 
 # ---- Bäume fällen Task 2: Knarzen, Fall vom Schläger weg, Hindernis, Fallschaden + Umwerfen, Aufschlag, Krone weg, Beute der Krone.
-# Durchläufe in einer Play-Sitzung (L_AshTests wird nie gespeichert, Hilfsobjekte nur in der Play-Kopie):
+# Durchläufe in einer Play-Sitzung (L_AshTests_V2 wird nie gespeichert, Hilfsobjekte nur in der Play-Kopie):
 #  1. Fels + Skalierung: Ash_Test_Fichte in der Play-Kopie auf 1,5 skaliert (Foliage-Bäume sind skaliert, Review 16.10.),
 #     Ash_Test_Kupfer 10 m nördlich (Vorderkante) – jenseits der unskalierten Stammlänge (9,15 m), innerhalb der skalierten (13,7 m)
 #     -> Fall stoppt (FallWinkel < 86; Fels 1,6 m hoch, erster Treffer ~84°) und der Stamm steckt nicht im Fels (unskaliert fiel er
@@ -6694,7 +6694,7 @@ if PART == "baum_bilder2_bew":   # Task 6 Fix 2: liegende Stämme ohne Äste (Ei
 
 
 # ---- Holzteile (holzteile-brief.md, 17.10.): Äste sammeln, Holz am Boden, Totholz. Testobjekte erzeugt BP_AshDebugSpawner zur Laufzeit
-# (DebugSpawnHolz: 0–2 Ast A–C, 3 Totholz Tanne, 4 Totholz Kiefer; DebugBeute: Beute-Liste am Ort) – L_AshTests bleibt unverändert.
+# (DebugSpawnHolz: 0–2 Ast A–C, 3 Totholz Tanne, 4 Totholz Kiefer; DebugBeute: Beute-Liste am Ort) – L_AshTests_V2 bleibt unverändert.
 HZ_LOOT = "/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists"
 HZ_HOLZ = {"Component_Wood": "SM_AshHolz_Weich", "Ash_Wood_Oak": "SM_AshHolz_Hart", "Ash_Wood_Ash": "SM_AshHolz_Esche"}
 

@@ -1,11 +1,11 @@
-"""Prüfung Kampfecke (L_AshTests, Tools/place_kampfecke.py): Spieler 14 m hinter Kampfecke_Start (ca. 8 m vor die Nahkämpfer) setzen; nach 12 s müssen die Banditen
+"""Prüfung Kampfecke (L_AshTests_V2, Tools/place_kampfecke.py): Spieler 14 m hinter Kampfecke_Start (ca. 8 m vor die Nahkämpfer) setzen; nach 12 s müssen die Banditen
 der Ecke (Tag AshKampfecke) mindestens 3 m näher am Spieler sein (KI aktiv, greift an) und die Prüf-Banditen (Tag
 AshKampfBandit, KI aus) dürfen sich nicht bewegt haben (Ecke stört die übrigen Prüfungen nicht).
 Aufruf: Tools/run_check.sh Tools/check_kampfecke.py ASH-KAMPFECKECHECK"""
 import unreal
 
 TAG = "ASH-KAMPFECKECHECK"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():

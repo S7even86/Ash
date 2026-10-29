@@ -1,5 +1,5 @@
 # Prüfung Schlaf-Übergang (03.10.2026, Befund S7even: „Die Nacht vergeht“ steht auch beim Einloggen).
-# Play mit 2 Fenstern auf L_AshTests. Geprüft:
+# Play mit 2 Fenstern auf L_AshTests_V2. Geprüft:
 #   - In den ersten 8 s nach dem Start (Einloggen) ist die Abblende in keinem Fenster sichtbar (Deckkraft 0).
 #   - Legen sich um 22 Uhr alle hin, wird das Bild in beiden Fenstern schwarz (Deckkraft > 0,9) und danach wieder klar.
 # Aufruf: Tools/run_check.sh Tools/check_sleep_fade.py ASH-SLEEPFADECHECK   (Editor offen, kein Play). Speichert nichts.
@@ -7,7 +7,7 @@ import json
 import unreal
 
 TAG = "ASH-SLEEPFADECHECK"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():

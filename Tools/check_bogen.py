@@ -1,5 +1,5 @@
 # Prüfungen Bogen-Kapitel (Plan docs/superpowers/plans/2026-10-17-bogen-kapitel.md). Wächst mit den Tasks.
-# Aufruf: Tools/run_check.sh "Tools/check_bogen.py <Teil>" ASH-BOGEN   (Editor offen, kein Play, L_AshTests geladen)
+# Aufruf: Tools/run_check.sh "Tools/check_bogen.py <Teil>" ASH-BOGEN   (Editor offen, kein Play, L_AshTests_V2 geladen)
 #   kern (1 Spieler, Task 2+3): Haltung (AC_AshBogen.Zustand 0/1/2), ohne Pfeile kein Spannen, Spannen -> gespannt, Schuss (BP_AshPfeil
 #        fliegt, Pfeil -1, Bogen-Haltbarkeit -1), Abbruch unter 0,25 und durch Loslassen der rechten Taste (nichts verbraucht),
 #        Wechsel aufs Schwert beim Spannen (Zustand 0, nichts verbraucht, Drehregel zurück)
@@ -84,7 +84,7 @@ import math
 TAG = "ASH-BOGEN"
 ARCHER = "/Game/Ash/Characters/Animations/Bewegung/MH/Archer/"   # Archer-Animationen auf dem MetaHuman (18.10.)
 PART = sys.argv[1] if len(sys.argv) > 1 else "kern"
-MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2" if PART == "zielpuppe" else "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 if les.is_in_play_in_editor():

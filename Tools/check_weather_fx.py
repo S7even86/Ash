@@ -1,4 +1,4 @@
-# Prüfung Wetter sichtbar (Nacharbeit Paket 6, 01.10.2026), läuft im Editor über Tools/ue_remote.py auf L_AshTests.
+# Prüfung Wetter sichtbar (Nacharbeit Paket 6, 01.10.2026), läuft im Editor über Tools/ue_remote.py auf L_AshTests_V2.
 # Aufruf: Tools/run_check.sh Tools/check_weather_fx.py ASH-WFXCHECK   (Editor offen, kein Play; startet Play mit 2 Fenstern)
 # Geprüft wird in jeder Welt (Host und Mitspieler), dass der Wettermanager die Stärken setzt und der Himmels-Treiber sie
 # umsetzt:
@@ -13,7 +13,7 @@
 # Der Test speichert nichts; am Ende Herbst, klar, 12 Uhr.
 import unreal
 
-MAP = "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
 MANAGER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager"
 DRIVER = "/Game/Ash/Systems/Weather/BP_AshSkyDriver"
 MPC = "/Game/Vendor/DynamicVolumetricSky/Materials/MaterialFunctions/MPC_SnowandRain"

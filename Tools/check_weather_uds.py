@@ -10,7 +10,7 @@
 # Der Test speichert nichts; am Ende Herbst, klar, 12 Uhr.
 import unreal
 
-MAP = "/Game/Ash/Dev/Maps/L_AshTests_UDS"
+MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"   # 29.10.: V2 hat UDS und Himmel-Treiber (vorher Probekarte L_AshTests_UDS)
 mgr_cls = unreal.load_asset("/Game/Ash/Systems/Weather/BP_AshWeatherManager").generated_class()
 udw_cls = unreal.load_class(None, "/Game/UltraDynamicSky/Blueprints/Ultra_Dynamic_Weather.Ultra_Dynamic_Weather_C")
 uds_cls = unreal.load_class(None, "/Game/UltraDynamicSky/Blueprints/Ultra_Dynamic_Sky.Ultra_Dynamic_Sky_C")

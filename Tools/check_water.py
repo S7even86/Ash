@@ -1,4 +1,4 @@
-# Prüfung Wasser (Plan docs/superpowers/plans/2026-10-04-wasser.md): Play auf L_AshTests am Testbecken (Tools/setup_water_test.py).
+# Prüfung Wasser (Plan docs/superpowers/plans/2026-10-04-wasser.md): Play auf L_AshTests_V2 am Testbecken (Tools/setup_water_test.py).
 # Aufruf: Tools/run_check.sh "Tools/check_water.py <teil>" ASH-WATERCHECK   (Editor offen, kein Play, 2 Fenster)
 # Alle Teile nacheinander, je eigene Play-Sitzung: Tools/check_water_all.sh
 # Teile:
@@ -36,14 +36,14 @@
 #              (durstiger), Behälter füllen geht nicht
 #   v2_see   – Badeteich (Oceanology-See): schwimmen, tauchen, Bild vom Plugin; Gegenprobe ohne Kennzeichen: eigenes Bild an
 #   v2_koop  – Mitspieler schwimmt im Meer (Server und sein Fenster) und trinkt Salzwasser: Durst sinkt auf dem Server und bei ihm
-# Teile mit tal_ laufen auf L_AshValley (Strecke der Flusslinie: STRETCH), v2_ auf L_AshTests_V2, alle anderen auf L_AshTests.
+# Teile mit tal_ laufen auf L_AshValley (Strecke der Flusslinie: STRETCH), v2_ auf L_AshTests_V2, alle anderen auf L_AshTests_V2.
 # Speichert nichts.
 import sys
 import unreal
 
 TAG = "ASH-WATERCHECK"
 PART = sys.argv[1] if len(sys.argv) > 1 else "becken"
-MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt" if PART.startswith("tal_") else "/Game/Ash/Dev/Maps/L_AshTests_V2" if PART.startswith("v2_") else "/Game/Ash/Dev/Maps/L_AshTests"
+MAP = "/Game/Ash/Dev/Maps/L_AshValley_Alt" if PART.startswith("tal_") else "/Game/Ash/Dev/Maps/L_AshTests_V2" if PART.startswith("v2_") else "/Game/Ash/Dev/Maps/L_AshTests_V2"
 STRETCH = (105000.0, 115000.0)      # cm entlang der Flusslinie (Teststrecke; ganzer Fluss: siehe check_water_volumes.py)
 W = unreal.SplineCoordinateSpace.WORLD
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -622,6 +622,10 @@ def water_actor():
     found = unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], cls)
     if not found:
         raise RuntimeError("kein BP_AshWaterVolume in der Spielwelt")
+    # V2 hat viele Wasserflächen (Fluss, Meer): die am Testbecken-Marker nehmen, nicht die erste
+    m = unreal.GameplayStatics.get_all_actors_with_tag(worlds()[0], "AshWaterTestCenter")
+    if m:
+        return min(found, key=lambda a: (a.get_actor_location() - m[0].get_actor_location()).length())
     return found[0]
 
 
@@ -902,7 +906,7 @@ def bench_cont():
     cls = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Placeable/BP_Building_Workbench").generated_class()
     found = unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], cls)
     if not found:
-        raise RuntimeError("keine Werkbank auf L_AshTests")
+        raise RuntimeError("keine Werkbank auf L_AshTests_V2")
     cc = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponent").generated_class()
     return found[0].get_component_by_class(cc)
 
@@ -980,7 +984,7 @@ def brunnen(i):
         cls = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Containers/Base/BP_Well").generated_class()
         wells = unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], cls)
         if not wells:
-            raise RuntimeError("kein Brunnen (BP_Well) auf L_AshTests")
+            raise RuntimeError("kein Brunnen (BP_Well) auf L_AshTests_V2")
         part(ch, "AshProfessions").call_method("DebugQueueOpenBench", (wells[0],))
 
     def b():
