@@ -1,6 +1,8 @@
 # Testkarte V2: formt und bemalt die Brushify-Landschaft, die S7even am 28.10. von Hand angelegt hat (MI_Landscape_2041).
 #  Höhe: flach auf 0, dazu der Badeteich als runde Mulde (Ufer flach auslaufend, Mitte 5,5 m tief); seit 29.10. Flussbett im
-#  Südstreifen und Strand/Küste am Ostrand (Wasser-Plugins, Tools/wasser_plugins.py setzt Fluss, Meer und Schwimm-Volumen).
+#  Südstreifen und Strand/Küste am Ostrand (Wasser-Plugins, Tools/wasser_plugins.py setzt Fluss, Meer und Schwimm-Volumen); seit 29.10.
+#  nachmittags sanfte Hügel am West- und Nordrand und ein flacher Rücken südlich des Flusses (S7even „Rand und Horizont“, huegel_h),
+#  Waldboden (Forest) unter dem Waldrand (Bäume: waldrand.py).
 #  Schichten: Grass überall, Desert für Arena und Schießbahn, Forest fürs Waldstück, Mud für Straßen und Gassen, Bauernhof,
 #  Kampfstrecke und Teichufer, RemoveProcedural (kein Gras) unter Häusern, Pflaster, Marktplatz, Steg und im Teich.
 # Weg: Masken werden in 8-Bit-Texturen gezeichnet und importiert (Höhe als Rot = oberes Byte, Grün = unteres Byte;
@@ -40,6 +42,23 @@ def kueste_bis(h):                                       # erstes x, an dem die 
     while x < KUESTE_X1 and kueste_h(x) > h: x += 0.5
     return x
 
+# 29.10. Rand und Horizont: Hügel nur außerhalb der Schutzflächen (Dorf, Kampfstrecke, Wolfsfeld, Fluss, Küste), weich zum Rand ansteigend,
+# mit langen Wellen, damit kein Wall entsteht. Absprache Chat „Wasser-Plugins“: im Norden nur westlich von x 144 m, Teich und Flussbett flach.
+HUEGEL_SCHUTZ = [(-112, 112, -117, 114), (-71, 91, -155, -110), (-48, -8, -221, -150)]    # Rechtecke x0, x1, y0, y1 (m), dazu je 12 m Übergang
+HUEGEL_HOCH = 7.0
+def huegel_h(x, y, land):
+    """Hügelhöhe (m) am Punkt; land = (x0, x1, y0, y1) der Landschaft."""
+    x0, x1, y0, y1 = land
+    weich = lambda t: (1 - math.cos(min(max(t, 0.0), 1.0) * math.pi)) / 2
+    abstand = min(math.hypot(max(a0 - x, 0, x - a1), max(b0 - y, 0, y - b1)) for a0, a1, b0, b1 in HUEGEL_SCHUTZ)
+    if abstand <= 0: return 0.0
+    # Anstieg zum West-, Nord- und Südrand (Süden nur jenseits des Flusses), im Osten nichts (Küste)
+    west = weich((x0 + 60 - x) / 50)
+    nord = weich((y0 + 125 - y) / 90) * weich((144 - x) / 20)
+    sued = weich((y - 152) / 10) * weich((140 - x) / 20) * 0.45
+    welle = 0.75 + 0.25 * math.sin(x / 23.0) * math.cos(y / 31.0) + 0.12 * math.sin((x + y) / 11.0)
+    fluss = weich((abs(y - fluss_y(x)) - 12) / 10)               # Flussbett mit Ufer (bis 11 m) flach, danach 10 m Übergang
+    return HUEGEL_HOCH * max(west, nord, sued) * welle * weich(abstand / 12) * fluss
 def farbe(h):
     h = int(round(h)); return unreal.LinearColor(h // 256 / 255, h % 256 / 255, 0, 1)
 def bauen(w, ls):
@@ -100,6 +119,21 @@ def bauen(w, ls):
             h = min(kueste_h(x + 0.5), rand_h(x + 0.5, y + 0.5, y_n + 5, y_s - 5))
             if h < -0.01: rechteck(c, {"x": x + 0.5, "y": y + 0.5, "b": 1.05, "h": 1.05}, farbe(FLACH + h * 128))
     fluss_band(c, lambda d: farbe(FLACH + fluss_h(d) * 128), 11)
+    # Hügel: 1-m-Zellen in einem einzigen Zeichenaufruf (jede Zelle einfarbig, sonst mischt der Canvas die beiden Höhen-Bytes)
+    land = ((o.x - e.x) / 100, (o.x + e.x) / 100, (o.y - e.y) / 100, (o.y + e.y) / 100)
+    tris = []
+    for gx in range(int(land[0]), int(land[1]) + 1):
+        for gy in range(int(land[2]), int(land[3]) + 1):
+            h = huegel_h(gx + 0.5, gy + 0.5, land)
+            if h < 0.03: continue
+            col = farbe(FLACH + h * 128)
+            ecken = [px(gx, gy), px(gx + 1.02, gy), px(gx + 1.02, gy + 1.02), px(gx, gy + 1.02)]
+            for a, b in ((1, 2), (2, 3)):
+                t = unreal.CanvasUVTri()
+                for k, pp in zip(("v0", "v1", "v2"), (ecken[0], ecken[a], ecken[b])):
+                    setattr(t, f"{k}_pos", pp); setattr(t, f"{k}_color", col)
+                tris.append(t)
+    if tris: c.draw_triangles(None, tris)
     RL.end_draw_canvas_to_render_target(w, ctx)
     ok_h = ls.landscape_import_heightmap_from_render_target(rt, True)
 
@@ -113,7 +147,10 @@ def bauen(w, ls):
         schicht("Grass", lambda c: None, weiss),
         schicht("Desert", lambda c: (flaeche(c, R["kampf"], weiss), flaeche(c, bei["Schießbahn 30 m"], weiss),
                                      rechteck(c, {"x": (KUESTE_X0 - 6 + (o.x + e.x) / 100) / 2, "y": (o.y / 100), "b": (o.x + e.x) / 100 - KUESTE_X0 + 12, "h": e.y * 2 / 100 + 10}, weiss))),
-        schicht("Forest", lambda c: flaeche(c, R["rohstoffe"], weiss)),
+        schicht("Forest", lambda c: (flaeche(c, R["rohstoffe"], weiss),
+                                     # Waldboden unter dem Waldrand (waldrand.py): West- und Nordstreifen am Kartenrand
+                                     rechteck(c, {"x": ((o.x - e.x) / 100 - 125) / 2, "y": ((o.y - e.y) / 100 + 120) / 2, "b": (o.x - e.x) / -100 - 125 + 4, "h": 120 - (o.y - e.y) / 100 + 4}, weiss),
+                                     rechteck(c, {"x": ((o.x - e.x) / 100 + 135) / 2, "y": ((o.y - e.y) / 100 - 232) / 2, "b": 135 - (o.x - e.x) / 100 + 4, "h": -232 - (o.y - e.y) / 100 + 4}, weiss))),
         schicht("Mud", lambda c: (gassen(c, weiss), flaeche(c, R["essen"], weiss), kreis(c, tx, ty, TEICH_R + 2, weiss),
                                   c.draw_line(px(-60, -132), px(80, -132), 6, weiss), fluss_band(c, lambda d: weiss, 9))),
         schicht("RemoveProcedural", lambda c: ([flaeche(c, h, weiss, 1) for h in G.get("haeuser", [])], gassen(c, weiss, ("pflaster",)),
