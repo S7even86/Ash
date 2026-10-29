@@ -68,3 +68,4 @@ Ash_V2_Kleidung_Rogue,Ash_Cloth_Rogue_Body:1:1-1;Ash_Cloth_Rogue_Legs:1:1-1;Ash_
 Ash_V2_Kleidung_Chain,Ash_Cloth_Chain_Head:1:1-1;Ash_Cloth_Chain_Body:1:1-1;Ash_Cloth_Chain_Legs:1:1-1;Ash_Cloth_Chain_Feet:1:1-1;Ash_Cloth_Chain_Hands:1:1-1;
 Ash_V2_Kleidung_Paladin,Ash_Cloth_Paladin_Head:1:1-1;Ash_Cloth_Paladin_Body:1:1-1;Ash_Cloth_Paladin_Legs:1:1-1;Ash_Cloth_Paladin_Feet:1:1-1;Ash_Cloth_Paladin_Hands:1:1-1;
 Ash_V2_Kleidung_Civil,Ash_Cloth_Civil_Body:1:1-1;Ash_Cloth_Civil_Legs:1:1-1;Ash_Cloth_Civil_Head:1:1-1;
+Ash_V2_Schneiderbank,Ash_Build_TailorBench:1:1-1;Component_Wood:1:20-20;Component_Fiber:1:8-8;Ash_Linen:1:20-20;Ash_Wool:1:12-12;Ash_Leather:1:20-20;Ash_Sinew:1:8-8

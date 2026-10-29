@@ -9,7 +9,7 @@ from PIL import Image
 
 MD = "G:/Game/docs/tests/2026-10-29-schneiderbank-handtest.md"
 ZIEL = "G:/Game/docs/tests/seiten/schneiderbank-handtest.html"
-BILDER = [("G:/Game/docs/tests/seiten/schneiderbank-ash.jpg", "Schneiderbank in Ash")]
+BILDER = [("G:/Game/docs/tests/seiten/schneiderbank-ash.jpg", "Schneiderbank in Ash"), ("G:/Game/docs/tests/seiten/schneiderbank-v2.jpg", "Auf der Testkarte V2: Schneiderhof, Bank mit Schild, Kiste vorn")]
 
 
 def uri(p, breite=900, q=80):
@@ -40,7 +40,7 @@ karten = "".join(f'''
   </div>
 </section>''' for nr, titel, wie, soll in punkte)
 
-bilder = "".join(f'<figure><img src="{uri(k)}" alt="{t}" width="900" height="579"><figcaption>{t}</figcaption></figure>' for k, t in BILDER)
+bilder = "".join(f'<figure><img src="{uri(k)}" alt="{t}" width="900" height="{h}"><figcaption>{t}</figcaption></figure>' for k, t, h in [(k, t, round(900 * Image.open(k).height / Image.open(k).width)) for k, t in BILDER])
 
 html = f'''<title>Schneiderbank Handtest</title>
 <meta name="claude:viewport-fit-sides" content="cover">
