@@ -11,7 +11,7 @@ Ash_Recipe_Leather_Body,TailorBench,Ash_Cloth_Leather_Body,1,Ash_Leather:6;Ash_S
 Ash_Recipe_Leather_Legs,TailorBench,Ash_Cloth_Leather_Legs,1,Ash_Leather:5;Ash_Sinew:2,20,15
 Ash_Recipe_Linen_Feet,TailorBench,Ash_Cloth_Linen_Feet,1,Ash_Linen:3;Ash_Leather:1,10,8,
 Ash_Recipe_Leather_Feet,TailorBench,Ash_Cloth_Leather_Feet,1,Ash_Leather:4;Ash_Sinew:1,20,15,
-Ash_Recipe_Leather,Campfire,Ash_Leather,1,Ash_Fur:1;Ash_Wood_Oak:1,8,5
+Ash_Recipe_Leather,TanningRack,Ash_Leather,1,Ash_Fur:1,60,5
 Ash_Recipe_HerbalDrink,Mortar,Usable_HerbalDrink,1,Ash_Herb_Yarrow:2;Ash_Herb_Nettle:1,6,6
 Ash_Recipe_NettleDrink,Mortar,Usable_HerbalDrink,1,Ash_Herb_Nettle:3;Ash_Berries:1,6,4
 Ash_Recipe_MossBandage,Mortar,Ash_Bandage,1,Ash_Herb_Moss:3;Ash_Linen:1,4,4
@@ -212,3 +212,4 @@ Ash_Recipe_BoiledWater,Campfire,Ash_Water_Boiled,2,Component_Wood:1,15,0,
 Ash_Recipe_HerbalTea,Campfire,Ash_Tea_Herbal,1,Ash_Herb_Yarrow:2,15,0,
 Ash_Recipe_CookingPot,Workbench,Ash_Build_CookingPot,1,Component_Wood:8;Ash_Copper_Ingot:2,15,10,
 Workbench_Dummy,Workbench,Building_Dummy,1,Component_Wood:10;Ash_Linen:6;Ash_Straw:8,13,0,
+Ash_Recipe_TanningRack,Workbench,Ash_Build_TanningRack,1,Component_Wood:12;Component_Fiber:6,10,10,

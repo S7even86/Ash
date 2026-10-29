@@ -230,7 +230,7 @@ Ash_Recipe_Wool_Body,2,Leder,3,Beruf,20.0,Einfach,TailorBench,g10
 Ash_Recipe_Wool_Legs,2,Leder,3,Beruf,20.0,Einfach,TailorBench,g10
 Ash_Recipe_Leather_Body,2,Leder,3,Beruf,20.0,Einfach,TailorBench,g10
 Ash_Recipe_Leather_Legs,2,Leder,3,Beruf,20.0,Einfach,TailorBench,g10
-Ash_Recipe_Leather,2,Leder,1,Start,5.0,Einfach,Campfire/Campfire2,g10
+Ash_Recipe_Leather,2,Leder,1,Start,5.0,Einfach,TanningRack,g10
 Ash_Recipe_Bedroll,1,Leder,1,Start,5.0,Einfach,Character,g10
 Ash_Recipe_Leather_Feet,2,Leder,3,Beruf,20.0,Einfach,TailorBench,g10
 Equipment_LightLeatherBoots,3,,0,Raus,0.0,Einfach,,g11
@@ -260,6 +260,7 @@ Ash_Recipe_Forge,3,Schmieden,3,Beruf,30.0,Einfach,Character/Workbench,g13
 Ash_Recipe_Grindstone,2,Schmieden,1,Start,5.0,Einfach,Character/Workbench,g13
 Ash_Recipe_TailorBench,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_CookingPot,2,,0,Start,0.0,Einfach,Character/Workbench,g13
+Ash_Recipe_TanningRack,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Workbench_MetalHatchet,3,,0,Raus,0.0,Einfach,,g14
 Workbench_MetalPickaxe,3,,0,Raus,0.0,Einfach,,g14
 Workbench_Shovel,3,,0,Raus,0.0,Einfach,,g14

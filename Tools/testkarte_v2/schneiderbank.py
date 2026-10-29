@@ -17,7 +17,8 @@ else:
     for a in alt: eas.destroy_actor(a)
     v = vorn("kleidung")                       # Tor im Norden: v = −1, vorn = −y
     blick = R["kleidung"]["dreh"] + (0 if v > 0 else 180)   # Modell-Vorderseite zeigt in +y, gedreht zum Tor
-    setzen(eas.spawn_actor_from_class(BANK, welt("kleidung", -12, 10 * v), unreal.Rotator(0, 0, blick)), "V2_Schneiderbank", ORDNER)
+    b = setzen(eas.spawn_actor_from_class(BANK, welt("kleidung", -12, 10 * v), unreal.Rotator(0, 0, blick)), "V2_Schneiderbank", ORDNER)
+    b.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects"), row_name="Ash_TailorBench"))   # sonst Name der Vorlage („Mörser“)
     k = eas.spawn_actor_from_class(KISTE, welt("kleidung", -7, 10 * v), unreal.Rotator(0, 0, blick))
     k.set_editor_property("LootHandle", unreal.DataTableRowHandle(data_table=BEUTE, row_name="Ash_V2_Schneiderbank"))
     setzen(k, "V2_Kiste_Schneiderbank", ORDNER)

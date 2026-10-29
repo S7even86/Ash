@@ -202,3 +202,5 @@ Ash_Recipe_FishSoup,g21,Campfire
 Ash_Recipe_BoiledWater,g21,Campfire
 Ash_Recipe_HerbalTea,g21,Campfire
 Ash_Recipe_CookingPot,g13,Character/Workbench
+Ash_Recipe_TanningRack,g13,Workbench
+Ash_Recipe_Leather,g10,TanningRack

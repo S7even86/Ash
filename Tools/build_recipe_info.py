@@ -70,7 +70,10 @@ ONE = {
     "Ash_Recipe_CopperKnife": (2, "Schmieden", "Start", 1), "Ash_Recipe_Anvil": (2, "Holz", "Beruf", 2),
     # Kapitel 16 (29.10.): Schneiderbank baut jeder von Anfang an; die acht Kleidungsrezepte (Leder-Beruf) wandern von der Werkbank dorthin
     "Ash_Recipe_TailorBench": (1, "Holz", "Start", 1),
-    "Ash_Recipe_CookingPot": (2, "", "Start", 0), "Ash_Recipe_HunterBow": (2, "Holz", "Beruf", 2),
+    "Ash_Recipe_CookingPot": (2, "", "Start", 0),
+    "Ash_Recipe_TanningRack": (1, "Holz", "Start", 1),   # Kapitel 16: Gerbgestell, dorthin wandert das Leder-Rezept
+    "Workbench_Dummy": (1, "Holz", "Start", 1),   # Zielattrappe ab Spielstart an der Werkbank (Testmap V2, 29.10.; stand nur von Hand in der CSV)
+    "Ash_Recipe_HunterBow": (2, "Holz", "Beruf", 2),
     # S7even 17.10.: Bögen zusätzlich aus Pflanzenschnur statt Sehnen (Bogen-Kapitel) – gleiche Freischaltung
     "Ash_Recipe_HunterBow_Pflanzenschnur": (2, "Holz", "Beruf", 2),
     # Werkzeug-Leiter 11.10. (docs/analysis/2026-10-05-crafting-leiter.md): Stiele je Stufe, Eisen an den Amboss, Stahl, Pfeile aus Stock

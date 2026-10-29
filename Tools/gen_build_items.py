@@ -82,7 +82,7 @@ def chest_items(r):
     if r["row"] == "Ash_Debug_Bauteile":
         r["items"] = ";".join(e for e in r["items"].split(";") if not e.startswith(WEG) or e.split(":")[0] in ("Ash_Build_QuenchTrough", "Ash_Build_Bellows",
                               "Ash_Build_Forge", "Ash_Build_Grindstone", "Ash_Build_Anvil",
-                              "Ash_Build_TailorBench", "Ash_Build_CookingPot"))   # Kapitel 16 (29.10.)
+                              "Ash_Build_TailorBench", "Ash_Build_CookingPot", "Ash_Build_TanningRack"))   # Kapitel 16 (29.10.)
     return r
 
 

@@ -21,8 +21,8 @@ else:
     ort = welt("essen", 10, -3)
     nah = [a.get_actor_label() for a in eas.get_all_level_actors() if (a.get_actor_location() - ort).length() < 300 and not a.get_actor_label().startswith("Landscape")]
     if nah: log(f"Hinweis: in 3 m Umkreis stehen {nah[:8]}")
-    setzen(eas.spawn_actor_from_class(FEUER, ort, unreal.Rotator(0, 0, 0)), "V2_Kochtopf_Lagerfeuer", ORDNER)
-    setzen(eas.spawn_actor_from_class(TOPF, ort, unreal.Rotator(0, 0, 0)), "V2_Kochtopf_Topf", ORDNER)
+    setzen(eas.spawn_actor_from_class(FEUER, ort, unreal.Rotator(0, 0, 0)), "V2_Kochtopf_Lagerfeuer", ORDNER).set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects"), row_name="Building_Campfire"))
+    setzen(eas.spawn_actor_from_class(TOPF, ort, unreal.Rotator(0, 0, 0)), "V2_Kochtopf_Topf", ORDNER).set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects"), row_name="Ash_CookingPot"))
     k = eas.spawn_actor_from_class(KISTE, welt("essen", 13, -3), unreal.Rotator(0, 0, R["essen"]["dreh"] + (0 if v > 0 else 180)))
     k.set_editor_property("LootHandle", unreal.DataTableRowHandle(data_table=BEUTE, row_name="Ash_V2_Kochtopf"))
     setzen(k, "V2_Kiste_Kochtopf", ORDNER)
