@@ -26,7 +26,7 @@ Seite: https://claude.ai/artifact/PvLTn4LKkgK7PDZezUNXXW
 
 ## 5. Mündung
 - So geht's: Zur Mündung ins Meer gehen (Osten)
-- Erwartet: Fluss geht ins Meer über; Hinweis: an der Grenze (x 144 m) ist ein Farbwechsel dunkler Fluss / türkises Flachwasser sichtbar – stört er?
+- Erwartet: Fluss geht ohne harten Farbwechsel ins türkise Flachwasser des Meeres über
 - Urteil: passt / falsch / später
 
 ## 6. Strand und Meer, Aussehen
@@ -41,7 +41,7 @@ Seite: https://claude.ai/artifact/PvLTn4LKkgK7PDZezUNXXW
 
 ## 8. Meer, unter Wasser
 - So geht's: Unter Wasser umsehen
-- Erwartet: Tiefblaues Wasser (vorerst das Ash-eigene Bild, das Oceanology-Bild erscheint im Spiel nicht) – passt das?
+- Erwartet: Blaues Meerwasser mit dem Unterwasser-Bild von Oceanology (seit 29.10. auch im Spiel)
 - Urteil: passt / falsch / später
 
 ## 9. Meer, Salzwasser
@@ -72,4 +72,9 @@ Seite: https://claude.ai/artifact/PvLTn4LKkgK7PDZezUNXXW
 ## 14. Leistung
 - So geht's: Am Strand stehen und über Meer und Dorf schauen (stat fps)
 - Erwartet: Flüssig, keine Ruckler beim Umdrehen
+- Urteil: passt / falsch / später
+
+## 15. Fluss, Strömung
+- So geht's: Am blauen Schild „Fluss: Strömung“ (Nordufer südlich des Dorfs) ins Wasser gehen und ohne Taste schwimmen, dann gegen den Strom (Westen) und mit dem Strom (Osten) schwimmen; danach im Badeteich ohne Taste schwimmen
+- Erwartet: Im Fluss treibt man ohne Taste langsam nach Osten (etwa 0,5 m/s), gegen den Strom kommt man langsamer voran, mit dem Strom nicht schneller als sonst; im Badeteich und im Meer treibt nichts. Ist die Stärke richtig?
 - Urteil: passt / falsch / später

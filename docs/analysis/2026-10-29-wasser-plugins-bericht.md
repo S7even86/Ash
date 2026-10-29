@@ -26,6 +26,7 @@ Handtest: [Liste](../tests/2026-10-29-wasser-plugins-handtest.md), Seite mit Urt
   - `v2_see`: schwimmen, tauchen, Plugin-Bild, Gegenprobe ohne Kennzeichen zeigt das eigene Bild.
   - `v2_koop`: Der Mitspieler schwimmt im Meer und trinkt Salzwasser, Server und sein Fenster stimmen überein.
   - Alle **PASSED**.
+- **Strömung im Fluss** (29.10. abends): `BP_AshWaterVolume.FlowInput` (Anteil der Schwimm-Eingabe, Vorgabe je Wassertyp in `Tools/water_presets.py`, Fluss 0,35, sonst 0). `AC_AshWater.RiverCurrent` (aus `EntryBrake`, jedes Bild, nur beim steuernden Spieler) gibt beim Schwimmen über so einer Fläche eine Bewegungs-Eingabe in Blickrichtung der Fläche dazu, also flussabwärts. Ohne Taste treibt man 0,5 m/s, gegen den Strom kommt man langsamer voran. Prüfung `v2_stroemung`: Fluss 0,52 m/s, Badeteich 0, Mitspieler 0,53 m/s, Server und sein Fenster 3 cm auseinander, **PASSED**. Schild und Prüfpunkt am Nordufer: `Tools/testkarte_v2/fluss.py`.
 - **Bilder**: `Tools/wasser_plugins_bilder.py` (Editor-Kamera) und `Tools/wasser_plugins_spielbilder.py` (aus dem Spiel, unter Wasser).
 
 ## Entscheidungen
@@ -35,7 +36,8 @@ Handtest: [Liste](../tests/2026-10-29-wasser-plugins-handtest.md), Seite mit Urt
 - **Meeresspiegel −0,5 m** wie Teich und Fluss. Dazu ist das Meer begrenzt (`EnableInfinity` aus), denn ein unendliches Meer läge auch im Teich und im Flussbett.
 - **Unterwasser-Bild überall vom Plugin** (seit 29.10. vormittags auch im Meer, siehe Fehler).
 - **Fluss ohne Distanzfeld-Masken.** Im flachen Bett zeichneten sie scharfe dunkle Kleckse. Ohne sie wirkt der Fluss gleichmäßig dunkelgrün.
-- **Strömung, Angeln und Boote** sind nicht Teil dieses Baus (später).
+- **Strömung als Eingabe, nicht als Kraft.** Eine Eingabe geht mit der Bewegung an den Server und läuft im Koop ohne Korrekturen. Eine Kraft oder ein Geschwindigkeits-Schub auf beiden Seiten weicht je nach Bildrate ab. Grenze: Mit dem Strom wird man nicht schneller als das volle Schwimmtempo.
+- **Angeln und Boote** sind nicht Teil dieses Baus (später).
 
 ## Gelernt
 

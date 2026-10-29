@@ -16,16 +16,18 @@ PUNKTE = [  # (Ort, So geht's, Erwartet)
     ("Fluss, Schwimmen", "Ins Wasser gehen, schwimmen, tauchen (Strg), wieder auftauchen", "Ab etwa 1 m Tiefe schwimmt man, Luft sinkt nur beim Tauchen, Ausdauer sinkt beim Schwimmen"),
     ("Fluss, unter Wasser", "Unter Wasser umsehen", "Klares, grünliches Wasser mit Sicht auf den Grund (Bild vom Plugin), dazu der Unterwasser-Ton"),
     ("Fluss, Trinken und Füllen", "Am flachen Ufer stehen, E tippen, dann E halten (leeren Trinkschlauch dabei)", "Tippen stillt Durst (+25), Halten füllt den Trinkschlauch, Ufer-Animation läuft"),
-    ("Mündung", "Zur Mündung ins Meer gehen (Osten)", "Fluss geht ins Meer über; Hinweis: an der Grenze (x 144 m) ist ein Farbwechsel dunkler Fluss / türkises Flachwasser sichtbar – stört er?"),
+    ("Mündung", "Zur Mündung ins Meer gehen (Osten)", "Fluss geht ohne harten Farbwechsel ins türkise Flachwasser des Meeres über"),
     ("Strand und Meer, Aussehen", "Am Strand stehen, aufs Meer schauen, ins flache Wasser gehen", "Sandstrand, türkis im Flachen, tiefblau weiter draußen, leichte Wellen"),
     ("Meer, Schwimmen", "Hinausschwimmen, tauchen, bis die Ausdauer ausgeht", "Schwimmen und Tauchen wie im Fluss; ohne Ausdauer geht die Luft verloren; niemand fällt durch den Meeresboden"),
-    ("Meer, unter Wasser", "Unter Wasser umsehen", "Tiefblaues Wasser (vorerst das Ash-eigene Bild, das Oceanology-Bild erscheint im Spiel nicht) – passt das?"),
+    ("Meer, unter Wasser", "Unter Wasser umsehen", "Blaues Meerwasser mit dem Unterwasser-Bild von Oceanology (seit 29.10. auch im Spiel)"),
     ("Meer, Salzwasser", "Im Flachen E tippen, dann mit leerem Trinkschlauch E halten", "Tippen: Meldung „Salzwasser – davon wirst du nur durstiger“, Durst wird schlechter (−10); Halten: „Meerwasser taugt nicht für deine Behälter“, nichts gefüllt"),
     ("Kartenrand im Meer", "Am Süd- und Nordende des Strandes stehen", "Die Landschaft fällt ins Meer ab, keine sichtbare Plattenkante (westlich des Strandes bleibt der normale Kartenrand)"),
     ("Badeteich", "In den Badeteich gehen, schwimmen, tauchen, vom Steg aus schauen", "Oceanology-Seeoberfläche, unter Wasser blau mit Lichtflecken, Schwimmen wie bisher"),
     ("Nässe und Kälte", "Nach dem Schwimmen an Land gehen, Anzeige beobachten", "„nass 100 %“, trocknet langsam; im kalten Wasser sinkt die Körpertemperatur schneller"),
     ("Koop", "Zweiten Spieler im Fluss und im Meer schwimmen und Salzwasser trinken lassen", "Gleiches Verhalten wie beim Host, Durst ändert sich nur beim Trinkenden"),
     ("Leistung", "Am Strand stehen und über Meer und Dorf schauen (stat fps)", "Flüssig, keine Ruckler beim Umdrehen"),
+    ("Fluss, Strömung", "Am blauen Schild „Fluss: Strömung“ (Nordufer südlich des Dorfs) ins Wasser gehen und ohne Taste schwimmen, dann gegen den Strom (Westen) und mit dem Strom (Osten) schwimmen; danach im Badeteich ohne Taste schwimmen",
+     "Im Fluss treibt man ohne Taste langsam nach Osten (etwa 0,5 m/s), gegen den Strom kommt man langsamer voran, mit dem Strom nicht schneller als sonst; im Badeteich und im Meer treibt nichts. Ist die Stärke richtig?"),
 ]
 e = html.escape
 md = ["# Handtest Wasser-Plugins (29.10.2026)", "", VORWORT, "", "Seite: (Link folgt nach dem Veröffentlichen)", ""]

@@ -36,6 +36,8 @@
 #              (durstiger), Behälter füllen geht nicht
 #   v2_see   – Badeteich (Oceanology-See): schwimmen, tauchen, Bild vom Plugin; Gegenprobe ohne Kennzeichen: eigenes Bild an
 #   v2_koop  – Mitspieler schwimmt im Meer (Server und sein Fenster) und trinkt Salzwasser: Durst sinkt auf dem Server und bei ihm
+#   v2_stroemung – 29.10.: ohne Eingabe treibt die Figur im Fluss flussabwärts, im Badeteich nicht; der Mitspieler treibt auch,
+#              Server und sein Fenster bleiben beisammen
 # Teile mit tal_ laufen auf L_AshValley (Strecke der Flusslinie: STRETCH), v2_ auf L_AshTests_V2, alle anderen auf L_AshTests_V2.
 # Speichert nichts.
 import sys
@@ -1627,6 +1629,48 @@ def v2_koop_check():
     if abs(h - st["m"]["h0"]) > 1.0:
         err(f"Koop: Host-Durst hat sich mitverändert ({st['m']['h0']:.1f} -> {h:.1f})")
 
+def v2_drift_start(who, ort):
+    # who: "host" oder "mate"; Figur ohne Eingabe ins Wasser setzen, Lage später messen
+    def f():
+        ch = host() if who == "host" else mate_server()
+        x, y = V2_ORTE[ort]
+        v2_put(ch, x, y + (4.0 if who == "mate" else 0.0), 1.0)
+        st["m"]["drift"] = (who, ort)
+    return f
+
+
+def v2_drift_mark():
+    who, ort = st["m"]["drift"]
+    ch = host() if who == "host" else mate_server()
+    st["m"]["p0"], st["m"]["t0"] = ch.get_actor_location(), st["t"]
+
+
+def v2_drift_check(min_ms, max_ms):
+    def f():
+        who, ort = st["m"]["drift"]
+        ch = host() if who == "host" else mate_server()
+        w = v2_water(ch)
+        fwd = w.get_actor_forward_vector()
+        d = ch.get_actor_location() - st["m"]["p0"]
+        dt = max(st["t"] - st["m"]["t0"], 0.1)
+        along = (d.x * fwd.x + d.y * fwd.y) / 100 / dt
+        side = abs(d.x * fwd.y - d.y * fwd.x) / 100 / dt
+        txt = (f"{ort} ({'Mitspieler' if who == 'mate' else 'Host'}): treibt {along:.2f} m/s flussabwärts, quer {side:.2f} m/s, "
+               f"Fläche {w.get_actor_label()} FlowInput {w.get_editor_property('FlowInput'):.2f}, MaxSwim {ch.get_editor_property('character_movement').get_editor_property('max_swim_speed'):.0f}")
+        if who == "mate":
+            cl = mate_local().get_actor_location()
+            gap = (cl - ch.get_actor_location()).length() / 100
+            txt += f", Abstand Server/Fenster {gap:.2f} m"
+            if gap > 0.5:
+                err(f"Strömung Koop: Mitspieler auf dem Server und in seinem Fenster {gap:.2f} m auseinander")
+        print(f"{TAG} Strömung {txt}")
+        if "SWIMMING" not in mode(ch):
+            err(f"Strömung {ort}: Figur schwimmt nicht ({mode(ch)})")
+        if not min_ms <= along <= max_ms:
+            err(f"Strömung {ort}: treibt {along:.2f} m/s, erwartet {min_ms}–{max_ms}")
+    return f
+
+
 PARTS = {
     # Figur watet, schaut zur Beckenmitte auf eine Stelle 40 cm unter dem Spiegel: erst Wasser als Ziel, mit Gegenstand dort der Gegenstand;
     # E hebt ihn auf, danach ist wieder das Wasser das Ziel
@@ -1667,6 +1711,9 @@ PARTS = {
                 (27.0, v2_drink_check(-10.0)), (29.5, v2_fill), (30.5, v2_fill_check(False)), (31.0, None)],
     "v2_see": [(12.0, v2_go("see")), (16.0, v2_swim), (21.5, v2_dive), (21.6, v2_eigen), (22.5, v2_eigen_check), (23.0, None)],
     "v2_koop": [(12.0, v2_koop_put), (16.0, v2_koop_swim), (19.0, v2_koop_drink), (21.0, v2_koop_check), (22.0, None)],
+    "v2_stroemung": [(12.0, v2_drift_start("host", "fluss")), (16.0, v2_drift_mark), (20.0, v2_drift_check(0.4, 3.0)),
+                     (20.5, v2_drift_start("host", "see")), (24.5, v2_drift_mark), (28.5, v2_drift_check(-0.15, 0.15)),
+                     (29.0, v2_drift_start("mate", "fluss")), (33.0, v2_drift_mark), (37.0, v2_drift_check(0.4, 3.0)), (38.0, None)],
     "becken": [(12.0, becken_start), (15.0, becken_swim), (16.0, becken_dive), (22.0, becken_o2), (23.0, becken_heads), (25.0, becken_up), (26.0, becken_out), (29.0, becken_land), (30.0, None)],
 }
 if PART not in PARTS:

@@ -114,7 +114,9 @@ if (run(1)) {
     ["WaterType", "name", { category: "Ash|Wasser" }], ["WaterQuality", "name", { category: "Ash|Wasser" }],
     ["bDrinkable", "bool", { category: "Ash|Wasser" }], ["WaterTemperatureOverride", "float", { category: "Ash|Wasser" }],
     // 29.10. Wasser-Plugins: Unterwasser-Bild kommt vom Plugin (Oceanology/Riverology), das eigene bleibt aus
-    ["bPluginUnderwater", "bool", { category: "Ash|Wasser" }]]);
+    ["bPluginUnderwater", "bool", { category: "Ash|Wasser" }],
+    // 29.10. Strömung: Anteil der Schwimm-Eingabe flussabwärts (Blickrichtung der Fläche), 0 = stehendes Wasser
+    ["FlowInput", "float", { category: "Ash|Wasser" }]]);
   await call("compile_blueprint", { blueprint: { refPath: WATERVOL }, warnings_as_errors: false });
 }
 
@@ -668,9 +670,32 @@ if (run(5)) {
     (else
       (return ""))))`);
 
+  await writeFn(ACWATER, "RiverCurrent", [], `(fn RiverCurrent ()
+  ; 29.10. Strömung, jedes Bild (aus EntryBrake), nur beim steuernden Spieler: schwimmt die Figur in Wasser mit FlowInput > 0,
+  ; kommt FlowInput als Bewegungs-Eingabe in Blickrichtung der Wasserfläche (flussabwärts) dazu. Als Eingabe geht sie mit der
+  ; Bewegung an den Server (Koop ohne Korrekturen). Treiben = FlowInput × Schwimmtempo, gegen den Strom entsprechend langsamer.
+  (bind ch (Utilities|Casting|CastToCharacter :Object ${OWNER})
+    (:then
+      (if (and (Pawn|IsLocallyControlled :self ch) (Movement|IsSwimming :self (Class|Character|GetCharacterMovement :self ch)))
+        (bind loc (Transformation|GetActorLocation :self ch))
+        (bind (hit found) (Collision|LineTraceByChannel
+          :Start (+ loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 400.0))
+          :End (- loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 100.0))
+          :TraceChannel "TraceTypeQuery3"))
+        (if found
+          (bind (b0 b1 t d hloc ip n inn pm actor) (Collision|BreakHitResult hit))
+          (bind w (Utilities|Casting|CastToBP_AshWaterVolume :Object actor)
+            (:then
+              (bind f (Class|BPAshWaterVolume|GetFlowInput :self w))
+              (if (> f 0.0)
+                (Pawn|Input|AddMovementInput :self ch :WorldDirection (Transformation|GetActorForwardVector :self w) :ScaleValue f)))
+            (:CastFailed)))))
+    (:CastFailed)))`);
+
   await writeFn(ACWATER, "EntryBrake", [], `(fn EntryBrake ()
   ; jedes Bild, auf dem Server und beim steuernden Spieler (beide rechnen die Bewegung): im Moment des Wechsels ins Schwimmen
   ; die Fallgeschwindigkeit auf EntryMaxSinkSpeed kappen – sonst taucht die Figur nach einem Sprung über einen Meter ein.
+  (CallFunction|RiverCurrent)
   (bind ch (Utilities|Casting|CastToCharacter :Object ${OWNER})
     (:then
       (bind cm (Class|Character|GetCharacterMovement :self ch))

@@ -8,6 +8,8 @@ UNDERWATER = {
     "Meer": ((0.05, 0.25, 0.50), 25.0, 0.04),      # tiefblau, weite Sicht
     "Sumpf": ((0.30, 0.24, 0.10), 2.5, 0.20),      # braun, fast blind
 }
+# Strömung (29.10.): Anteil der Schwimm-Eingabe flussabwärts (BP_AshWaterVolume.FlowInput); fehlt der Typ = stehendes Wasser
+FLOW = {"Fluss": 0.35}
 
 
 def apply(actor, water_type):
@@ -18,3 +20,4 @@ def apply(actor, water_type):
     actor.set_editor_property("UnderwaterTint", unreal.LinearColor(tint[0], tint[1], tint[2], 1.0))
     actor.set_editor_property("UnderwaterVisibility", vis)
     actor.set_editor_property("UnderwaterDarkPerMeter", dark)
+    actor.set_editor_property("FlowInput", FLOW.get(water_type, 0.0))

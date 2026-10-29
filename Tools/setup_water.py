@@ -55,7 +55,7 @@ DEFAULTS = {
                     "ContainerIDs": ["Ash_Waterskin", "Ash_ClayJug", "Usable_WaterJar", "Usable_WateringCan"], "FillStations": ["Well", "WaterStorage"],
                     "LeakIDs": ["Ash_Waterskin"], "LeakSeconds": 2400.0, "LastLeakPeriod": -1},
     # Unterwasser-Aussehen: Farbe, Sichtweite (m), Abdunkeln je Meter Tauchtiefe – Vorgaben je Wassertyp in Tools/water_presets.py
-    "BP_AshWaterVolume": {"WaterType": "Teich", "WaterQuality": "Sauber", "bDrinkable": True, "WaterTemperatureOverride": -999.0, "bPluginUnderwater": False,
+    "BP_AshWaterVolume": {"WaterType": "Teich", "WaterQuality": "Sauber", "bDrinkable": True, "WaterTemperatureOverride": -999.0, "bPluginUnderwater": False, "FlowInput": 0.0,
                           "UnderwaterTint": unreal.LinearColor(0.30, 0.55, 0.45, 1.0), "UnderwaterVisibility": 12.0, "UnderwaterDarkPerMeter": 0.06},
 }
 
@@ -129,7 +129,7 @@ for h in sds.k2_gather_subobject_data_for_blueprint(bp):
 
 # Variablen, die je Instanz im Level einstellbar sein müssen (Details-Fenster, Werkzeuge)
 INSTANCE_EDITABLE = {"BP_AshWaterVolume": ["WaterType", "WaterQuality", "bDrinkable", "WaterTemperatureOverride",
-                                           "UnderwaterTint", "UnderwaterVisibility", "UnderwaterDarkPerMeter", "bPluginUnderwater"]}
+                                           "UnderwaterTint", "UnderwaterVisibility", "UnderwaterDarkPerMeter", "bPluginUnderwater", "FlowInput"]}
 for folder, name, parent in ASSETS:
     bp = unreal.load_asset(f"{folder}/{name}")
     for var in INSTANCE_EDITABLE.get(name, []):
