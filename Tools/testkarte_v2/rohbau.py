@@ -1,12 +1,13 @@
 # Testkarte V2, Rohbau des kompakten Dorfs (Grundriss in umzug.json › grundriss, S7even 28.10.).
 # Pflaster auf Marktplatz und Hauptstraßen, Holzgeländer (House Forge) um jeden Hof mit 6-m-Tor zur Straße, Häuser und Schmiede
-# aus den House-Forge-Fertighäusern ohne Metall (houseforge_haeuser.json, S7even 29.10.), ein Schild je Raum am Tor, Prüfpunkte
+# aus den House-Forge-Fertighäusern ohne Metall (houseforge_haeuser.json, S7even 29.10.), ein Holzschild je Raum am Tor, Prüfpunkte
 # V2_<Raum>_P1, Startpunkte, Navigation, Angelsteg und der Himmel aus Kapitel 12. Gassen, Höfe, Arena und Wald
 # malt landschaft.py in die Landschaft. Braucht die Landschaft in V2.
 # Ersetzt nur seine eigenen Teile (Ordner V2/, ohne V2/Umzug und V2/Neu) und bricht ab, sobald dort fremde Teile liegen.
 # Aufruf im Editor: Tools/ue_remote.py G:/Game/Tools/testkarte_v2/rohbau.py   → Log ASH-ROHBAU
 #   … rohbau.py pruefen   nur melden, welche fremden Teile in den Hausumrissen stehen (ändert nichts)
 #   … rohbau.py haeuser   nur Häuser und Zäune ersetzen (der Rest bleibt, fremde Teile in der Karte sind dann erlaubt)
+#   … rohbau.py schilder  nur die Raumschilder ersetzen: Holztafel auf Pfahl statt schwebender Schrift (S7even 29.10.)
 import unreal, json, math, pathlib, sys
 TEIL = sys.argv[1] if len(sys.argv) > 1 else "alles"
 TAG = "ASH-ROHBAU"
@@ -46,14 +47,24 @@ def mittig(mesh, x, y, z, gier, label, ordner, skala=(1, 1, 1), mat=None):
     d = math.radians(gier)
     return neu(mesh, x - (cx * math.cos(d) - cy * math.sin(d)) / 100, y - (cx * math.sin(d) + cy * math.cos(d)) / 100,
                z - b.min.z * skala[2], gier, label, ordner, skala, mat)
-def schild(text, x, y, gier, ordner, z=330, groesse=110):
+PFAHL = L("/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenPost/SM_WoodenPost")
+TAFEL_HOLZ = L("/Game/Vendor/Brushify/DesignPacks/Medieval/Buildings/Materials/Wood/MI_Wood_DarkBrown")
+def holzschild(text, x, y, gier, ordner):
+    """Holzschild: Pfahl (2,2 m) mit dunkler Tafel, helle Schrift auf beiden Seiten; die Vorderseite schaut in Richtung gier."""
     global zahl
-    a = eas.spawn_actor_from_class(unreal.TextRenderActor, unreal.Vector(x * 100, y * 100, z), unreal.Rotator(0, 0, gier))
-    t = a.text_render
-    t.set_text(unreal.Text(text)); t.set_editor_property("world_size", groesse)
-    t.set_editor_property("text_render_color", unreal.Color(r=40, g=90, b=230, a=255))
-    t.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
-    a.set_actor_label(f"V2_Schild_{text}"); a.set_folder_path(ordner); zahl += 1
+    label = f"V2_Holzschild_{text}"
+    d = math.radians(gier); dx, dy = math.cos(d), math.sin(d)
+    neu(PFAHL, x, y, 0, gier, f"{label}_Pfahl", ordner, (1, 1, 1.45))
+    breite = max(1.0, len(text) * 0.075 + 0.25)
+    neu(WUERFEL, x + dx * .16, y + dy * .16, 180, gier, f"{label}_Tafel", ordner, (0.04, breite, 0.38), TAFEL_HOLZ)
+    for seite, abstand, dreh in (("vorn", .182, 0), ("hinten", .138, 180)):
+        a = eas.spawn_actor_from_class(unreal.TextRenderActor, unreal.Vector((x + dx * abstand) * 100, (y + dy * abstand) * 100, 180), unreal.Rotator(0, 0, gier + dreh))
+        t = a.text_render
+        t.set_text(unreal.Text(text)); t.set_editor_property("world_size", 13)
+        t.set_editor_property("text_render_color", unreal.Color(r=240, g=228, b=200, a=255))
+        t.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
+        t.set_editor_property("vertical_alignment", unreal.VerticalTextAligment.EVRTA_TEXT_CENTER)
+        a.set_actor_label(f"{label}_Text_{seite}"); a.set_folder_path(ordner); zahl += 1
 def pflaster(x, y, groesse, label, ordner):
     s = groesse * 100 / max(PFLASTER.get_bounding_box().max.x - PFLASTER.get_bounding_box().min.x, 1)
     a = mittig(PFLASTER, x, y, 2, 0, label, ordner, (s, s, 1), FELS)
@@ -92,6 +103,18 @@ def tor_punkt(f, abstand):
     s = 1 if f.get("tor") == "s" else -1
     return f["x"], f["y"] + s * (hb + abstand), 90 if s > 0 else -90
 
+def schilder():
+    """Raumschilder: je Hof eine Holztafel 1,5 m vor dem Tor, 4,5 m neben der Torlücke, Vorderseite zur Straße; Marktplatz am Südrand;
+    Beiwerk draußen (Kampfstrecke, Wolfsfeld, Hang) an seinem Rand."""
+    m = G["raeume"]["mitte"]
+    for i, (k, f) in enumerate(G["raeume"].items()):
+        ordner = f"V2/{i:02d}_{NAME[k].split(',')[0].replace(' ', '_')}"
+        if k == "mitte": holzschild("0 Marktplatz", 0, -m["r"] - 1, -90, ordner)
+        else:
+            x, y, blick = tor_punkt(f, 1.5)
+            holzschild(f"{i} {NAME[k]}", x + 4.5, y, blick, ordner)
+    for f in G["beiwerk"]:
+        if f.get("draussen") or f["info"].startswith("Hang"): holzschild(f["info"], f["x"], f["y"] + f["h"] / 2 + 1, 90, "V2/Beiwerk")
 def bauen():
     alle = []
     for f in list(G["raeume"].values()) + G["beiwerk"] + G.get("strassen", []):
@@ -113,10 +136,6 @@ def bauen():
     for i, (k, f) in enumerate(G["raeume"].items()):
         ordner = f"V2/{i:02d}_{NAME[k].split(',')[0].replace(' ', '_')}"
         if k != "mitte" and not k.startswith("frei"): zaun(k, f, ordner)
-        if k == "mitte": schild("0 Marktplatz", 0, -m["r"] - 1, -90, ordner)
-        else:
-            x, y, blick = tor_punkt(f, 1.5)
-            schild(f"{i} {NAME[k]}", x + 4.5, y, blick, ordner)
         neu(unreal.TargetPoint, f["x"], f["y"], 60, 0, f"V2_{k}_P1", ordner)
     for h in G.get("haeuser", []): haus(h, f"V2_Haus_{h['info']}", "V2/Haeuser")
     for f in G["beiwerk"]:
@@ -124,7 +143,8 @@ def bauen():
         elif f["info"] == "Angelsteg":
             a = neu(WUERFEL, f["x"], f["y"], 30, f.get("dreh", 0), "V2_Angelsteg", "V2/Beiwerk", (f["b"], f["h"], .2), HOLZ)
             a.tags = [unreal.Name("IsLandscape")]
-        elif f.get("draussen") or f["info"].startswith("Hang"): schild(f["info"], f["x"], f["y"] + f["h"] / 2 + 1, 90, "V2/Beiwerk", 250, 90)
+        elif f.get("draussen") or f["info"].startswith("Hang"): pass   # Schild: schilder()
+    schilder()
     for i, y in enumerate((-4, 4)):
         neu(unreal.PlayerStart, 0, y, 120, 0, f"V2_Start_{i + 1}", "V2/Welt")
     xs, ys = [p[0] for p in alle], [p[1] for p in alle]
@@ -161,6 +181,12 @@ elif TEIL == "pruefen":
                and not a.get_actor_label().startswith(("V2_Zaun_", "V2_Pflaster", "V2_Himmel", "V2_Wetter", "V2_Navigation")) and im_haus(a)]
     for t in treffer: log(f"IM HAUS {t}")
     log(f"PASSED pruefen: {len(treffer)} Teile in Hausumrissen")
+elif TEIL == "schilder":
+    alt = [a for a in eas.get_all_level_actors() if EIGEN(a) and a.get_actor_label().startswith(("V2_Schild_", "V2_Holzschild_"))
+           and not str(a.get_folder_path()).startswith("V2/Haeuser")]
+    for a in alt: eas.destroy_actor(a)
+    schilder(); ok = les.save_current_level()
+    log(f"{'PASSED' if ok else 'FAILED'} schilder: {zahl} Teile, {len(alt)} alte Schilder ersetzt, gespeichert={ok}")
 elif TEIL == "haeuser":
     n = nur_haeuser(); ok = les.save_current_level()
     log(f"{'PASSED' if ok else 'FAILED'} haeuser: {zahl} Teile, {n} alte ersetzt, gespeichert={ok}")

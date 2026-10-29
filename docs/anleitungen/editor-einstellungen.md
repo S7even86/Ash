@@ -2736,6 +2736,8 @@ Karte `/Game/Ash/Dev/Maps/L_AshTests_V2`: kleines Dorf mit Marktplatz in der Mit
 | Teich-Mulde und Malschichten (Gras, Sand, Wald, Erdwege, kein Gras unter Häusern) | `Tools/testkarte_v2/landschaft.py` (wiederholbar; Höhe wird als Rot/Grün-Bytes importiert, flach = 128/0) |
 | Häuser, Pflaster, Schilder, Start- und Prüfpunkte `V2_<Raum>_P1`, Himmel | `Tools/testkarte_v2/rohbau.py` (ersetzt nur seine eigenen Teile im Ordner `V2/`, bricht bei fremden Teilen ab) |
 | Häuser aus House Forge (ohne Metall) und Holzgeländer neu setzen | erst `python Tools/testkarte_v2/houseforge_haeuser.py` (Vorlage je Haus, Tür zum Hoftor, schreibt `houseforge_haeuser.json` und die Umrisse in `umzug.json`), dann im Editor `rohbau.py pruefen` (meldet Teile in den Hausumrissen) und `rohbau.py haeuser` (ersetzt nur Häuser und Zäune) |
+| Raumschilder als Holztafel auf Pfahl (statt schwebender Schrift) neu setzen | `rohbau.py schilder` (ersetzt nur die Schilder aus rohbau.py; Pfahl Medieval Game Environment, Tafel mit Brushify `MI_Wood_DarkBrown`, Schrift auf beiden Seiten) |
+| Marktplatz (Brunnen, Bänke, 4 Stände mit Fässern, Kiste, Heu) neu setzen | `Tools/testkarte_v2/marktplatz.py` (Ordner V2/Neu/Marktplatz; Stände am Straßenrand, Hofecken liegen bei ±8 m) |
 | Inhalte der alten Karte | `Tools/testkarte_v2/umziehen.py` (lädt `L_AshTests` kurz als Unter-Ebene, kopiert, speichert sie nie) |
 | Kleiderständer, Set-Kisten, Spiegel-Ecke, Kletterstrecke | `Tools/testkarte_v2/neues.py`, Beute-Zeilen `Ash_V2_Kleidung_<Set>` per `Tools/testkarte_v2/beute_kleidung.py` |
 | Wasser, Schwimm-Volumen | `Tools/testkarte_v2/teich.py` (Fläche und Volumen 40 × 40 m) |
