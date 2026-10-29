@@ -50,6 +50,7 @@ Handtest: [Liste](../tests/2026-10-29-wasser-plugins-handtest.md), Seite mit Urt
 
 - Die Prüfung füllte zuerst innerhalb der 2-Sekunden-Sperre nach dem Trinken. Das war ein Fehler der Prüfung, nicht des Spiels.
 - Fleckiger Fluss (gemeldet 29.10. morgens): Oceanology legt um das Meeres-Gitter einen 2 km breiten Fernring (`bUseFarMesh`), standardmäßig 10 cm unter dem Spiegel. Er lag im Flussbett fast auf Flusshöhe und stach fleckig türkis durch. Behoben: Fernring auf −10 m (`quad(..., fern=-950)`), unter dem tiefsten Landschaftspunkt, nur noch als Horizont hinter dem Kartenrand sichtbar. Der See hat keinen Fernring.
+- Kante unter Wasser im Badeteich (S7even, 29.10.): Das Lichtflecken-Decal des Oceanology-Sees (19 m) war kleiner als der Teich (40 m), dahinter zeichnete noch das alte ESRPG-Decal (ein Decal ist kein Primitive und blieb beim Ausblenden an). Behoben: Decal und Nebel-Würfel des Sees auf die Unterwasser-Box (44 m) gezogen, ESRPG-Decal aus.
 - Der erste Lauf von `build_water_volumes.py` brach an der noch nicht instanz-bearbeitbaren Variable ab. `setup_water.py` führt sie jetzt in `INSTANCE_EDITABLE`.
 
 ## Offen

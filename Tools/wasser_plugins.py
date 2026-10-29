@@ -136,12 +136,19 @@ fertig(see)
 sb = see.get_component_by_class(unreal.BoxComponent)         # Unterwasser-Box: Standard 20 m Kante, Teich ist 44 m
 e = sb.get_unscaled_box_extent()
 sb.set_box_extent(unreal.Vector(TEICH_KACHEL * TEICH_KACHELN, TEICH_KACHEL * TEICH_KACHELN, e.z), True)
+# Lichtflecken-Decal (32 cm × 30 = 19 m Kante) und Nebel-Würfel (50 cm × 20) waren kleiner als der Teich: unter Wasser sah man ihre
+# Kante als Wand im Wasser (29.10.). Auf die Unterwasser-Box ziehen
+for c in see.get_components_by_class(unreal.SceneComponent):
+    halb = {"Caustics": 32.0, "VolumetricFogMesh": 50.0}.get(c.get_name())
+    if halb:
+        s3 = c.get_editor_property("relative_scale3d")
+        c.set_editor_property("relative_scale3d", unreal.Vector(TEICH_KACHEL * TEICH_KACHELN / halb, TEICH_KACHEL * TEICH_KACHELN / halb, s3.z))
 log(f"See: Fläche {2 * TEICH_KACHEL * TEICH_KACHELN / 100:.0f} m im Quadrat um ({TEICH[0]:.0f}, {TEICH[1]:.0f}) m")
 alt = next((a for a in eas.get_all_level_actors() if a.get_actor_label() == "AshWater_Test_Optik"), None)
 if alt:
     alt.set_actor_hidden_in_game(True)
     alt.set_is_temporarily_hidden_in_editor(True)
-    for c in alt.get_components_by_class(unreal.PrimitiveComponent):
+    for c in alt.get_components_by_class(unreal.SceneComponent):    # auch das ESRPG-Lichtflecken-Decal (kein Primitive)
         c.set_visibility(False)
     log("alte Teich-Fläche AshWater_Test_Optik ausgeblendet")
 teich_wasser = next((a for a in eas.get_all_level_actors() if a.get_actor_label() == "AshWater_Test"), None)
