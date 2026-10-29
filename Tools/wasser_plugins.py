@@ -52,10 +52,15 @@ def neu_bauen(a):
     eas.set_actor_transform(a, a.get_actor_transform())
 
 
-def quad(a, tile, tiles):
+def quad(a, tile, tiles, fern=None):
     qs = a.get_editor_property("quad_tree_settings")
     qs.set_editor_property("tile_size", tile)
     qs.set_editor_property("extent_in_tiles", unreal.IntPoint(tiles, tiles))
+    # Fernring um das Gitter (bUseFarMesh, 2 km): Standard 10 cm unter dem Spiegel, lag damit im Flussbett und stach fleckig durch
+    # den Riverology-Fluss (29.10.). fern=None schaltet ihn ab, sonst Versatz in cm unter den tiefsten Landschaftspunkt
+    qs.set_editor_property("use_far_mesh", fern is not None)
+    if fern is not None:
+        qs.set_editor_property("far_distance_mesh_height_offset", fern)
     a.set_editor_property("quad_tree_settings", qs)
 
 
@@ -105,7 +110,7 @@ log(f"Fluss: {sp.get_number_of_spline_points()} Punkte, {sp.get_spline_length() 
 
 # ---------------------------------------------------------------- Meer (begrenzt)
 meer = spawn("/Oceanology_Plugin/Design/Ocean/Blueprints/Ocean/BP_OceanologyInfiniteOcean", "Ash_Meer", unreal.Vector(MEER_WEST * 100 + MEER_KACHEL * MEER_KACHELN, 0.0, SPIEGEL))
-quad(meer, MEER_KACHEL, MEER_KACHELN)
+quad(meer, MEER_KACHEL, MEER_KACHELN, fern=-950.0)        # Fernring auf −10 m: unter Meeresboden (−8 m), nur noch als Horizont
 meer.set_editor_property("preset", unreal.load_asset("/Oceanology_Plugin/Presets/Beaufort/02_Beaufort_LightBreeze"))
 inf = meer.get_editor_property("infinite_component")
 for p in ("enable_infinity", "enable_infinity_in_editor", "enable_infinity_in_game"):
