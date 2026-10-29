@@ -1,0 +1,75 @@
+# Handtest Wasser-Plugins (29.10.2026)
+
+Karte L_AshTests_V2 (Ash/Dev/Maps) öffnen, Play mit 2 Spielern als Listen Server. Neu seit 29.10.: Riverology-Fluss im Süden (hinter dem Dorf, y ≈ 138 m), Strand und Oceanology-Meer im Osten (ab x ≈ 160 m), der Badeteich hat die Oceanology-Seeoberfläche. Alle Spielregeln (Schwimmen, Luft, Ausdauer, Nässe, Kälte, Trinken, Füllen) laufen über das bisherige Ash-Wassersystem. Bei „falsch“ bitte kurz notieren, was nicht stimmt.
+
+Seite: https://claude.ai/artifact/PvLTn4LKkgK7PDZezUNXXW
+
+## 1. Fluss, Aussehen
+- So geht's: Vom Dorf nach Süden gehen und am Ufer entlang laufen
+- Erwartet: Fließendes Wasser mit Schaum, keine dunklen Kleckse, das Ufer schließt ohne Lücken an
+- Urteil: passt / falsch / später
+
+## 2. Fluss, Schwimmen
+- So geht's: Ins Wasser gehen, schwimmen, tauchen (Strg), wieder auftauchen
+- Erwartet: Ab etwa 1 m Tiefe schwimmt man, Luft sinkt nur beim Tauchen, Ausdauer sinkt beim Schwimmen
+- Urteil: passt / falsch / später
+
+## 3. Fluss, unter Wasser
+- So geht's: Unter Wasser umsehen
+- Erwartet: Klares, grünliches Wasser mit Sicht auf den Grund (Bild vom Plugin), dazu der Unterwasser-Ton
+- Urteil: passt / falsch / später
+
+## 4. Fluss, Trinken und Füllen
+- So geht's: Am flachen Ufer stehen, E tippen, dann E halten (leeren Trinkschlauch dabei)
+- Erwartet: Tippen stillt Durst (+25), Halten füllt den Trinkschlauch, Ufer-Animation läuft
+- Urteil: passt / falsch / später
+
+## 5. Mündung
+- So geht's: Zur Mündung ins Meer gehen (Osten)
+- Erwartet: Fluss geht ins Meer über; Hinweis: an der Grenze (x 144 m) ist ein Farbwechsel dunkler Fluss / türkises Flachwasser sichtbar – stört er?
+- Urteil: passt / falsch / später
+
+## 6. Strand und Meer, Aussehen
+- So geht's: Am Strand stehen, aufs Meer schauen, ins flache Wasser gehen
+- Erwartet: Sandstrand, türkis im Flachen, tiefblau weiter draußen, leichte Wellen
+- Urteil: passt / falsch / später
+
+## 7. Meer, Schwimmen
+- So geht's: Hinausschwimmen, tauchen, bis die Ausdauer ausgeht
+- Erwartet: Schwimmen und Tauchen wie im Fluss; ohne Ausdauer geht die Luft verloren; niemand fällt durch den Meeresboden
+- Urteil: passt / falsch / später
+
+## 8. Meer, unter Wasser
+- So geht's: Unter Wasser umsehen
+- Erwartet: Tiefblaues Wasser (vorerst das Ash-eigene Bild, das Oceanology-Bild erscheint im Spiel nicht) – passt das?
+- Urteil: passt / falsch / später
+
+## 9. Meer, Salzwasser
+- So geht's: Im Flachen E tippen, dann mit leerem Trinkschlauch E halten
+- Erwartet: Tippen: Meldung „Salzwasser – davon wirst du nur durstiger“, Durst wird schlechter (−10); Halten: „Meerwasser taugt nicht für deine Behälter“, nichts gefüllt
+- Urteil: passt / falsch / später
+
+## 10. Kartenrand im Meer
+- So geht's: Am Süd- und Nordende des Strandes stehen
+- Erwartet: Die Landschaft fällt ins Meer ab, keine sichtbare Plattenkante (westlich des Strandes bleibt der normale Kartenrand)
+- Urteil: passt / falsch / später
+
+## 11. Badeteich
+- So geht's: In den Badeteich gehen, schwimmen, tauchen, vom Steg aus schauen
+- Erwartet: Oceanology-Seeoberfläche, unter Wasser blau mit Lichtflecken, Schwimmen wie bisher
+- Urteil: passt / falsch / später
+
+## 12. Nässe und Kälte
+- So geht's: Nach dem Schwimmen an Land gehen, Anzeige beobachten
+- Erwartet: „nass 100 %“, trocknet langsam; im kalten Wasser sinkt die Körpertemperatur schneller
+- Urteil: passt / falsch / später
+
+## 13. Koop
+- So geht's: Zweiten Spieler im Fluss und im Meer schwimmen und Salzwasser trinken lassen
+- Erwartet: Gleiches Verhalten wie beim Host, Durst ändert sich nur beim Trinkenden
+- Urteil: passt / falsch / später
+
+## 14. Leistung
+- So geht's: Am Strand stehen und über Meer und Dorf schauen (stat fps)
+- Erwartet: Flüssig, keine Ruckler beim Umdrehen
+- Urteil: passt / falsch / später

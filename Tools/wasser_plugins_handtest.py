@@ -1,0 +1,65 @@
+# Wasser-Plugins (29.10.): Handtest-Liste (Markdown) und Handtest-Seite mit Urteils-Knöpfen (passt / falsch / später, Speicher
+# „handtest“) wie Tools/testkarte_v2/handtest_seite.py, dazu Kontrollbilder als eingebettete JPEGs (Ash/Saved/Screenshots).
+# Aufruf: python Tools/wasser_plugins_handtest.py  → docs/tests/2026-10-29-wasser-plugins-handtest.md, docs/tests/seiten/wasser-plugins-handtest.html
+import base64, html, io, pathlib, re
+from PIL import Image
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+SHOTS = ROOT / "Ash/Saved/Screenshots/WindowsEditor"
+VORWORT = ("Karte L_AshTests_V2 (Ash/Dev/Maps) öffnen, Play mit 2 Spielern als Listen Server. Neu seit 29.10.: Riverology-Fluss im Süden "
+           "(hinter dem Dorf, y ≈ 138 m), Strand und Oceanology-Meer im Osten (ab x ≈ 160 m), der Badeteich hat die Oceanology-Seeoberfläche. "
+           "Alle Spielregeln (Schwimmen, Luft, Ausdauer, Nässe, Kälte, Trinken, Füllen) laufen über das bisherige Ash-Wassersystem. "
+           "Bei „falsch“ bitte kurz notieren, was nicht stimmt.")
+BILDER = [("Wasser_Fluss_Ufer.png", "Fluss vom Ufer"), ("Wasser_Meer_weit.png", "Strand und Meer"),
+          ("Wasser_Badeteich.png", "Badeteich als See"), ("Wasser_Fluss_unter.png", "Unter Wasser im Fluss")]
+PUNKTE = [  # (Ort, So geht's, Erwartet)
+    ("Fluss, Aussehen", "Vom Dorf nach Süden gehen und am Ufer entlang laufen", "Fließendes Wasser mit Schaum, keine dunklen Kleckse, das Ufer schließt ohne Lücken an"),
+    ("Fluss, Schwimmen", "Ins Wasser gehen, schwimmen, tauchen (Strg), wieder auftauchen", "Ab etwa 1 m Tiefe schwimmt man, Luft sinkt nur beim Tauchen, Ausdauer sinkt beim Schwimmen"),
+    ("Fluss, unter Wasser", "Unter Wasser umsehen", "Klares, grünliches Wasser mit Sicht auf den Grund (Bild vom Plugin), dazu der Unterwasser-Ton"),
+    ("Fluss, Trinken und Füllen", "Am flachen Ufer stehen, E tippen, dann E halten (leeren Trinkschlauch dabei)", "Tippen stillt Durst (+25), Halten füllt den Trinkschlauch, Ufer-Animation läuft"),
+    ("Mündung", "Zur Mündung ins Meer gehen (Osten)", "Fluss geht ins Meer über; Hinweis: an der Grenze (x 144 m) ist ein Farbwechsel dunkler Fluss / türkises Flachwasser sichtbar – stört er?"),
+    ("Strand und Meer, Aussehen", "Am Strand stehen, aufs Meer schauen, ins flache Wasser gehen", "Sandstrand, türkis im Flachen, tiefblau weiter draußen, leichte Wellen"),
+    ("Meer, Schwimmen", "Hinausschwimmen, tauchen, bis die Ausdauer ausgeht", "Schwimmen und Tauchen wie im Fluss; ohne Ausdauer geht die Luft verloren; niemand fällt durch den Meeresboden"),
+    ("Meer, unter Wasser", "Unter Wasser umsehen", "Tiefblaues Wasser (vorerst das Ash-eigene Bild, das Oceanology-Bild erscheint im Spiel nicht) – passt das?"),
+    ("Meer, Salzwasser", "Im Flachen E tippen, dann mit leerem Trinkschlauch E halten", "Tippen: Meldung „Salzwasser – davon wirst du nur durstiger“, Durst wird schlechter (−10); Halten: „Meerwasser taugt nicht für deine Behälter“, nichts gefüllt"),
+    ("Kartenrand im Meer", "Am Süd- und Nordende des Strandes stehen", "Die Landschaft fällt ins Meer ab, keine sichtbare Plattenkante (westlich des Strandes bleibt der normale Kartenrand)"),
+    ("Badeteich", "In den Badeteich gehen, schwimmen, tauchen, vom Steg aus schauen", "Oceanology-Seeoberfläche, unter Wasser blau mit Lichtflecken, Schwimmen wie bisher"),
+    ("Nässe und Kälte", "Nach dem Schwimmen an Land gehen, Anzeige beobachten", "„nass 100 %“, trocknet langsam; im kalten Wasser sinkt die Körpertemperatur schneller"),
+    ("Koop", "Zweiten Spieler im Fluss und im Meer schwimmen und Salzwasser trinken lassen", "Gleiches Verhalten wie beim Host, Durst ändert sich nur beim Trinkenden"),
+    ("Leistung", "Am Strand stehen und über Meer und Dorf schauen (stat fps)", "Flüssig, keine Ruckler beim Umdrehen"),
+]
+e = html.escape
+md = ["# Handtest Wasser-Plugins (29.10.2026)", "", VORWORT, "", "Seite: (Link folgt nach dem Veröffentlichen)", ""]
+karten = []
+for i, (ort, wie, erwartet) in enumerate(PUNKTE, 1):
+    md += [f"## {i}. {ort}", f"- So geht's: {wie}", f"- Erwartet: {erwartet}", "- Urteil: passt / falsch / später", ""]
+    karten.append(f'''  <section class="punkt" id="p{i}">
+    <h2><span class="nr">{i}</span> {e(ort)}</h2>
+    <p><b>So geht's:</b> {e(wie)}</p>
+    <p><b>Erwartet:</b> {e(erwartet)}</p>
+    <div class="urteil" data-key="p{i}" role="group" aria-label="Urteil Punkt {i}">
+      <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+      <input type="text" id="n-p{i}" placeholder="Notiz" aria-label="Notiz Punkt {i}"><span class="stand" aria-live="polite"></span>
+    </div>
+  </section>''')
+bilder = []
+for datei, titel in BILDER:
+    im = Image.open(SHOTS / datei).convert("RGB").resize((640, 360))
+    buf = io.BytesIO(); im.save(buf, "JPEG", quality=78)
+    bilder.append(f'<figure><img src="data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode()}" alt="{e(titel)}" width="640" height="360"><figcaption>{e(titel)}</figcaption></figure>')
+md_pfad = ROOT / "docs/tests/2026-10-29-wasser-plugins-handtest.md"
+if md_pfad.exists():                                  # Link der veröffentlichten Seite behalten
+    alt = re.search(r"Seite: (https://\S+)", md_pfad.read_text(encoding="utf-8"))
+    if alt: md[4] = f"Seite: {alt.group(1)}"
+md_pfad.write_text("\n".join(md), encoding="utf-8")
+vorlage = (ROOT / "docs/tests/seiten/text-schrift-handtest.html").read_text(encoding="utf-8")
+kopf = vorlage[:vorlage.index("<main>")]
+kopf = kopf.replace("<title>Texte und Schrift Handtest</title>", "<title>Wasser-Plugins Handtest</title>")
+kopf = re.sub(r"/\* Layout:[^*]*\*/", "/* Layout: Vorwort, Bilderstreifen, Zähler klebt oben, je Prüfpunkt eine Karte mit Urteil. */", kopf)
+kopf = kopf.replace("</style>", ".bilder{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:16px 0}"
+                    ".bilder figure{margin:0}.bilder img{width:100%;height:auto;border-radius:8px;display:block}"
+                    ".bilder figcaption{font-size:.85em;opacity:.8;margin-top:4px}</style>", 1)
+skript = vorlage[vorlage.index("<script>"):]
+seite = (kopf + "<main>\n  <h1>Wasser-Plugins Handtest</h1>\n  <p class=\"vorwort\">" + e(VORWORT) + "</p>\n  <div class=\"bilder\">"
+         + "".join(bilder) + "</div>\n  <div class=\"leiste\" id=\"zahl\" aria-live=\"polite\"></div>\n\n" + "\n".join(karten) + "\n</main>\n" + skript)
+(ROOT / "docs/tests/seiten/wasser-plugins-handtest.html").write_text(seite, encoding="utf-8")
+print(len(PUNKTE), "Punkte")

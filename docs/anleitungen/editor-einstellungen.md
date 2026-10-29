@@ -2741,3 +2741,24 @@ Karte `/Game/Ash/Dev/Maps/L_AshTests_V2`: kleines Dorf mit Marktplatz in der Mit
 | Kameras für Kleidungs-Nahbilder | Weltordner `V2/Neu/Kleidung/Spiegel`: `V2_Kleidung_Kamera_vorn/seitlich/hinten`, im Play per Rechtsklick › Pilot |
 
 Ein Schild pro Raum, die Schrift schaut zum Marktplatz. Zwei Schilder Rücken an Rücken wirken doppelt (S7even 28.10.).
+
+## 61. Wasser-Plugins Riverology und Oceanology – wo stelle ich was ein? (29.10.)
+
+Beide Plugins liegen im Engine-Plugin-Ordner (`Engine/Plugins/Marketplace`) und sind in `Ash.uproject` eingeschaltet. Sichtbares Wasser kommt ab jetzt aus den Plugins, die Spielregeln (Schwimmen, Luft, Trinken, Nässe, Kälte) aus dem Ash-Wassersystem. Bericht: `docs/analysis/2026-10-29-wasser-plugins-bericht.md`.
+
+| Was | Wo |
+|---|---|
+| Fluss, Meer, Badeteich-See auf V2 neu setzen | `Tools/wasser_plugins.py` (wiederholbar, ersetzt `Ash_Fluss`, `Ash_Meer`, `Ash_Badeteich`) |
+| Schwimm- und Trink-Volumen dazu | `Tools/build_water_volumes.py /Game/Ash/Dev/Maps/L_AshTests_V2` (nach jeder Änderung an Fluss oder Meer) |
+| Flussbett und Strand in der Landschaft | `Tools/testkarte_v2/landschaft.py` (Konstanten `KUESTE_*`, `fluss_y`, `fluss_h`) |
+| Fluss-Breite | Spline-Punkte von `Ash_Fluss`, Maßstab Y × 1,024 m |
+| Fluss-Aussehen unter Wasser (Nebel, Farbe) | `Ash_Fluss` › Details › **Underwater** (Fog, Fog Scatter Color, Fog Ambient Color) |
+| Dunkle Kleckse auf dem Fluss | `Ash_Fluss` › **DistanceField** › DistanceFields aus lassen |
+| Wellen des Meeres | `Ash_Meer` › **Preset** (Beaufort-Stufen unter `/Oceanology_Plugin/Presets/Beaufort`), danach Knopf **Reload Settings** |
+| Größe des Meeres oder Sees | **Quad Tree Settings**: halbe Kante = Tile Size × Extent In Tiles; die Mitte rastet auf die Kachelgröße ein |
+| Unterwasser-Bereich des Meeres oder Sees | Bauteil `UnderwaterBoxVolume` (Lage und Größe bleiben erhalten, solange Infinity aus ist) |
+| Unterwasser-Bild: Plugin oder eigenes | Wasserfläche `BP_AshWaterVolume` › **bPluginUnderwater** (an = Bild vom Plugin, aus = eigenes nach Wassertyp) |
+| Salzwasser-Durst | `AC_AshWater` › Class Defaults › **SaltThirst** (−10) |
+| Prüfungen | `Tools/run_check.sh "Tools/check_water.py v2_fluss" ASH-WATERCHECK` (ebenso `v2_meer`, `v2_see`, `v2_koop`) |
+
+Infinity am Meer immer aus lassen: Ein unendliches Meer läge auch im Teich und im Flussbett.

@@ -1,0 +1,60 @@
+# Wasser-Plugins Riverology und Oceanology – Bericht (29.10.2026, Nachtbau)
+
+Auftrag von S7even (28./29.10.): Riverology und Oceanology aus dem Download-Ordner einbauen, „wir benutzen das ab jetzt“. Voll funktionsfähig mit allen Spielerfunktionen, ohne Unterbrechung, Entscheidungen selbst treffen, die Abstimmung mit den anderen Chats läuft über diesen Chat. Zusatz: Auch der Fluss soll das Unterwasser-Bild des Plugins zeigen, weil „das Design der Packs halt gut ist“.
+
+Handtest: [Liste](../tests/2026-10-29-wasser-plugins-handtest.md), Seite mit Urteils-Knöpfen https://claude.ai/artifact/PvLTn4LKkgK7PDZezUNXXW
+
+## Gebaut
+
+- **Einbau** (e83e81d74): Beide Plugins sind Code-Plugins mit fertigen 5.8-DLLs. Sie liegen deshalb nicht im Lager, sondern im Engine-Plugin-Ordner `G:/Unreal Engine/UE_5.8/Engine/Plugins/Marketplace/` (`Riverolo81465b9d4659V11`, `Oceanoloaa8f47f50db8V11`) und sind in `Ash.uproject` eingeschaltet. Nicht im Repo. Herkunft in `reference/lager-lizenzen.md` (❓, vor dem Release klären).
+- **Testkarte V2, Landschaft** (c36c1922b, e83e81d74): `Tools/testkarte_v2/landschaft.py` formt ein Flussbett im Südstreifen (S-Kurve um y 138 m, Bett −3 m, Wasserspiegel −0,5 m) und einen Strand am Ostrand (ab x 160 m weich bis −8 m). Süd- und Nordrand fallen ab x 144 m ins Meer ab. Sand am Strand, Schlamm im Bett, kein Gras unter Wasser. Dorf und Teich sind gemessen unverändert.
+- **Sichtbares Wasser** `Tools/wasser_plugins.py`:
+  - `Ash_Fluss`: Riverology, 315 m, 30 Flächenstücke. Unterwasser-Nebel klar und grünlich statt trüb oliv, Distanzfeld-Masken aus.
+  - `Ash_Meer`: Oceanology, begrenzt, Fläche x 144–3216 m. Unterwasser-Box an der Küste, Wellen „Light Breeze“.
+  - `Ash_Badeteich`: Oceanology-See, 44 m. Die alte ESRPG-Fläche ist ausgeblendet.
+- **Spielregeln** `Tools/build_water_volumes.py`:
+  - 35 Paare aus Schwimm-Volumen und Wasserfläche entlang des Riverology-Flusses.
+  - Ein Paar über dem Meer (1,6 × 1,6 km, Typ Meer).
+  - Ein unsichtbarer Meeresboden `AshWater_Meer_Boden` auf −8 m, damit hinter der Landschaft niemand ins Leere fällt.
+- **AC_AshWater** (`Tools/add_water.mjs`, neu mit `--only` für einzelne Funktionen):
+  - Meerwasser macht durstiger: −10 Durst und die Meldung „Salzwasser – davon wirst du nur durstiger.“
+  - Füllen mit Meerwasser geht nicht: „Meerwasser taugt nicht für deine Behälter.“
+  - Bei Plugin-Wasser zeigt das Plugin sein Unterwasser-Bild, unser Bild bleibt aus, der Unterwasser-Ton läuft weiter. Das steuert `bPluginUnderwater` an `BP_AshWaterVolume`.
+- **Prüfungen** `Tools/check_water.py`:
+  - `v2_fluss`: schwimmen, tauchen, Plugin-Bild, nass, watend trinken +25, Trinkschlauch füllen.
+  - `v2_meer`: Meeresboden, schwimmen, tauchen, Salzwasser −10, nicht füllbar.
+  - `v2_see`: schwimmen, tauchen, Plugin-Bild, Gegenprobe ohne Kennzeichen zeigt das eigene Bild.
+  - `v2_koop`: Der Mitspieler schwimmt im Meer und trinkt Salzwasser, Server und sein Fenster stimmen überein.
+  - Alle **PASSED**.
+- **Bilder**: `Tools/wasser_plugins_bilder.py` (Editor-Kamera) und `Tools/wasser_plugins_spielbilder.py` (aus dem Spiel, unter Wasser).
+
+## Entscheidungen
+
+- **Kein Lager-Umweg.** Das Lager ist für `/Game`-Pakete gebaut. Code-Plugins haben einen eigenen Speicherort, dort gibt es nichts einzusortieren.
+- **Alle Spielregeln bleiben beim Ash-Wassersystem.** Das Plugin-Schwimmen bleibt aus, damit ESRPG-Ausdauer und Luft nicht doppelt laufen.
+- **Meeresspiegel −0,5 m** wie Teich und Fluss. Dazu ist das Meer begrenzt (`EnableInfinity` aus), denn ein unendliches Meer läge auch im Teich und im Flussbett.
+- **Unterwasser-Bild im Meer: vorerst das eigene** (Typ Meer, tiefblau). Das Oceanology-Bild erscheint beim begrenzten Meer im Spiel nicht (siehe Offen). Fluss und See zeigen das Plugin-Bild.
+- **Fluss ohne Distanzfeld-Masken.** Im flachen Bett zeichneten sie scharfe dunkle Kleckse. Ohne sie wirkt der Fluss gleichmäßig dunkelgrün.
+- **Strömung, Angeln und Boote** sind nicht Teil dieses Baus (später).
+
+## Gelernt
+
+- Python kennt `RerunConstructionScripts` nicht. `EditorActorSubsystem.set_actor_transform(a, a.get_actor_transform())` lässt das Construction Script laufen. Eigenschaft neu setzen reichte bei Riverology nicht.
+- Oceanology-Gitter: ein Quadrat um die auf die Kachelgröße eingerastete Actor-Lage, halbe Kante = Kachelgröße × Kachelzahl. Die gemeldeten Bounds des Wasser-Meshes sind fest (±2 km) und taugen nicht zum Messen.
+- Oceanology setzt die Unterwasser-Box nur im Konstruktor. Eigene Lage und Größe bleiben erhalten, solange das Meer nicht unendlich ist.
+- Riverology-Unterwasser-Werte stecken in der Blueprint-Struktur `Underwater`. Die Feldnamen tragen Kennungen, deshalb per `export_text`/`import_text` ändern.
+- `TraceTypeQuery` kennt in Python nur die Kanäle 1 und 2. Eigene Kanäle (WaterTrace) gehen nicht.
+- Kontrollbilder: `take_high_res_screenshot` mit Kamera-Actor und Szenen-Kamera lieferten vertauschte oder veraltete Bilder. Zuverlässig ist Editor-Kamera per `set_level_viewport_camera_info` + `take_high_res_screenshot` ohne Kamera, im Zeittakt.
+
+## Fehler
+
+- Die Prüfung füllte zuerst innerhalb der 2-Sekunden-Sperre nach dem Trinken. Das war ein Fehler der Prüfung, nicht des Spiels.
+- Der erste Lauf von `build_water_volumes.py` brach an der noch nicht instanz-bearbeitbaren Variable ab. `setup_water.py` führt sie jetzt in `INSTANCE_EDITABLE`.
+
+## Offen
+
+- **Oceanology-Unterwasser-Bild im Spiel** beim begrenzten Meer: Im Editor-Bild erscheint es, im Spiel nicht. Box, Postprozess und Materialwerte sind gleich. Getestet ohne Erfolg: flache Box, Manager. Bis zur Klärung zeigt das Meer das eigene Bild.
+- **Mündung:** sichtbarer Farbwechsel vom dunklen Fluss zum türkisen Flachwasser an der Meereskante (x 144 m). Urteil im Handtest.
+- **Alte Wasser-Prüfungen auf `L_AshTests`** (unterwasser, trinken, behaelter, krug, trinken_koop) schlagen mit „Testbecken: keine Stelle mit 2,5 m Tiefe“ fehl. Die Karte wurde am 28.10. um 20:38 von einem anderen Chat geändert (Becken-Umzug nach V2). Die neuen V2-Teile decken dieselben Funktionen ab. Der Testkarten-Chat ist informiert.
+- **Packen fürs Spiel:** Die Plugins bringen nur Editor-DLLs mit. Beim ersten Packen klären, ob Ash dafür ein C++-Projekt braucht.
+- **Tal (`L_AshValley`):** bleibt beim Engine-Wasser bis „Tal am Schluss“. Neue Gewässer kommen ab jetzt aus den Plugins.
