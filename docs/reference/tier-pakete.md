@@ -68,3 +68,13 @@ Dazu passend: Animal Foot Print Decal Pack (Tierspuren, 20 Materialien, CC-BY), 
 ## Lücken
 - Fische als lebende Tiere: Small Animal Behavior Set (❓), Animal Pack Ultra (❌), Advanced Flock System (✅).
 - Kein Tier-Paket hier ist sicher ✅ für Bär, Wildschwein oder Hase. Der Kaufvorschlag aus `mesh-quellen.md` (Forest Animals Pack) bleibt für den Release offen.
+
+## Auswahl (S7even 30.10., Stand der Besprechung)
+Vorgabe: so wenige Pakete wie möglich. Bericht: `analysis/2026-10-30-tierpakete-pruefung.md`.
+- **Jungtiere:** verkleinertes Modell, keine eigenen Proportionen.
+- **Alphawolf:** ROG Creatures Wolf als Mini-Boss oder Quest-Gegner, nicht als normaler Wolf.
+- **Ziegenbock:** T87 (`Ibex_Rig`, Animal Pack Ultra).
+- **Vögel:** gern mehr Arten, möglichst aus vorhandenen Modellen mit anderer Farbe und Größe.
+- **Fische:** vier Arten.
+- **Gegner:** nicht alle gleich aussehend, über Farbton und Größe je Tier.
+- **Vorschlag, nicht entschieden:** Forest Animals (Wild), Farm Animals (Nutztiere), Animal Pack Ultra (Bock, Fische, Vögel), ROG (Alphawolf), dazu aus dem schon genutzten Animal Variety nur die Krähe.
