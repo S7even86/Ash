@@ -985,6 +985,82 @@ async function zucht() {
           (Variables|Default|SetLastProductDay Day)
           (bind ok (Container|Items|TryAddItem :self c :Item (ItemsLibrary|Utility|MakeItems|MakeItembyHandle :ItemHandle (Utilities|Struct|MakeDataTableRowHandle :DataTable "${DT_ITEMS_Z}" :RowName ${D("ProductRow")}) :Amount 1 :Charges -1 :Durability -1 :Decay -1))))))
     (:CastFailed)))`);
+  await writeFn(ZU, "TestFutter", [["Amount", "int"]], `(fn TestFutter (Amount)
+  ; nur Prüfskripte: Futter in den Trog
+  ${CONT.slice(0, -1)}
+    (:then
+      (bind c ${CONT})
+      (bind ok (Container|Items|TryAddItem :self c :Item (ItemsLibrary|Utility|MakeItems|MakeItembyHandle :ItemHandle (Utilities|Struct|MakeDataTableRowHandle :DataTable "${DT_ITEMS_Z}" :RowName ${D("FoodRow")}) :Amount Amount :Charges -1 :Durability -1 :Decay -1))))
+    (:CastFailed)))`);
+  // ZUCHT_SAVE: Zahlen liegen in der Werteliste des Bauobjekts (BP_Building_BaseObject.SaveData_BPI nimmt GetFormattedVariables_BPI). LoadData_BPI der Bau-Basis
+  // merkt den Spielstand in LocalSaveData; ZuchtTick liest ihn von dort, das erspart ein Überschreiben mit Parent-Aufruf.
+  await ensureVars(ZU, [["ReadSave", { class: "/Script/Engine.SaveGame" }], ["SaveVars", "string", { container: "ARRAY" }]]);
+  await call("compile_blueprint", { blueprint: { refPath: ZU }, warnings_as_errors: false });
+  const FMT = (n, v) => `(Utilities|Array|Add ${D("SaveVars")} (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString "${n}" ${v}))`;
+  await writeFn(ZU, "BuildSaveVars", [["Vars", "string", { }]].slice(0, 0), `(fn BuildSaveVars ()
+  (Utilities|Array|Clear ${D("SaveVars")})
+  ${FMT("ZFemales", D("Females"))}
+  ${FMT("ZMales", D("Males"))}
+  ${FMT("ZYoung", D("Young"))}
+  ${FMT("ZLastFedDay", D("LastFedDay"))}
+  ${FMT("ZLastBirthDay", D("LastBirthDay"))}
+  ${FMT("ZNextGrowDay", D("NextGrowDay"))}
+  ${FMT("ZLastProductDay", D("LastProductDay"))})`);
+  const LIES = (n, set) => `(bind (ok${n} v${n}) (SaveLibrary|Conversions|Integer|GetFormattedVariableIntegerValue vars "${n}"))
+        (if ok${n} (Variables|Default|Set${set} v${n}))`;
+  if ((await graphNames(ZU)).includes("ReadFromSave")) {   // Altlast eines Versuchs ohne Eingänge
+    const g = { refPath: `${ZU}:ReadFromSave` };
+    await call("add_object_function_param", { graph: g, param_name: "Sg", object_class: { refPath: "/Script/Engine.SaveGame" }, input_param: true }).catch(() => {});
+    await call("add_function_param", { graph: g, param_name: "Id", param_type: "string", input_param: true }).catch(() => {});
+  }
+  await writeFn(ZU, "ReadFromSave", [["Sg", { class: "/Script/Engine.SaveGame" }], ["Id", "string"]], `(fn ReadFromSave (Sg Id)
+  ; Server, aus LoadData_BPI der Zuchtstelle: Zahlen übernehmen; stehende Tiere neu aufstellen
+  (bind (found daten) (Interfaces|BPIGameSave|Load|GetActorSaveDataBPI(Message) :self Sg :SaveID Id))
+  (if found
+    (bind (kl tr vars) (Utilities|Struct|BreakSTRSaveDataActor daten))
+    ${LIES("ZFemales", "Females")}
+    ${LIES("ZMales", "Males")}
+    ${LIES("ZYoung", "Young")}
+    ${LIES("ZLastFedDay", "LastFedDay")}
+    ${LIES("ZLastBirthDay", "LastBirthDay")}
+    ${LIES("ZNextGrowDay", "NextGrowDay")}
+    ${LIES("ZLastProductDay", "LastProductDay")}
+    (CallFunction|SleepAll)
+    (Variables|Default|SetActive false)))`);
+  await call("compile_blueprint", { blueprint: { refPath: ZU }, warnings_as_errors: false });
+  {
+    const BASEZ = "/Game/Ash/Systems/Farming/BP_AshZuchtBase.BP_AshZuchtBase";
+    if (!(await graphNames(BASEZ)).includes("GetFormattedVariables_BPI")) await call("add_function_graph", { blueprint: { refPath: BASEZ }, graph_name: "GetFormattedVariables_BPI" });
+    await ensureVars(BASEZ, [["AshSaveVars", "string", { container: "ARRAY" }]]);
+    await call("compile_blueprint", { blueprint: { refPath: BASEZ }, warnings_as_errors: false });
+    await writeFn(BASEZ, "GetFormattedVariables_BPI", [], `(fn GetFormattedVariables_BPI ()
+  ; wie die Bau-Basis (ShouldCheckSupport), dazu die Zahlen der Zucht
+  (Class|ACAshZucht|BuildSaveVars :self (Variables|Default|GetAshZucht))
+  (Variables|Default|SetAshSaveVars (Class|ACAshZucht|GetSaveVars :self (Variables|Default|GetAshZucht)))
+  (Utilities|Array|Add ${D("AshSaveVars")} (SaveLibrary|Conversions|Boolean|FormatBooleanVariableToString "ShouldCheckSupport" (Variables|ManualBuild|GetShouldCheckSupport)))
+  (return ${D("AshSaveVars")}))`);
+    await call("compile_blueprint", { blueprint: { refPath: BASEZ }, warnings_as_errors: false });
+    if (!(await graphNames(BASEZ)).includes("LoadData_BPI")) await call("add_function_graph", { blueprint: { refPath: BASEZ }, graph_name: "LoadData_BPI" });
+    await writeFn(BASEZ, "LoadData_BPI", [], `(fn LoadData_BPI (SaveData)
+  ; Ablauf wie BP_Building_BaseObject.LoadData_BPI (Parent-Knoten gehen im DSL nicht; die Basis behält LocalSaveData privat, gelesen wird es nur dort), dazu die Zucht
+  (bind (_success _savedata) (Interfaces|BPIGameSave|Load|GetBuildingSaveDataBPI(Message) :self SaveData :SaveID (Variables|State|GetSaveID)))
+  (if _success
+    (bind (_kl _tr _hd _dur _floor) (Utilities|Struct|BreakSTRSaveDataBuildingObject _savedata))
+    (Variables|State|SetDurability _dur)
+    (Variables|State|SetFloorNumber _floor))
+  (bind (_success_1 _savedata_1) (Interfaces|BPIGameSave|Load|GetActorSaveDataBPI(Message) :self SaveData :SaveID (Variables|State|GetSaveID)))
+  (if _success_1
+    (bind (_kl1 _tr1 _fv) (Utilities|Struct|BreakSTRSaveDataActor _savedata_1))
+    (bind (_success_2 _value) (SaveLibrary|Conversions|Boolean|GetFormattedVariableBooleanValue _fv "ShouldCheckSupport"))
+    (if _success_2
+      (Variables|ManualBuild|SetShouldCheckSupport _value)))
+  (for _array_element (Actor|GetComponentsByClass "/Script/Engine.ActorComponent")
+    (if (Utilities|DoesObjectImplementInterface _array_element "/Game/EasySurvivalRPG/Blueprints/Interfaces/BPI_SaveData.BPI_SaveData_C")
+      (Interfaces|BPISaveData|LoadDataBPI(Message) :self _array_element :SaveData SaveData)))
+  (Class|ACAshZucht|ReadFromSave :self (Variables|Default|GetAshZucht) :Sg SaveData :Id (Variables|State|GetSaveID))
+  (return true))`);
+    await call("compile_blueprint", { blueprint: { refPath: BASEZ }, warnings_as_errors: true });
+  }
   await writeFn(ZU, "ZuchtTick", [], `(fn ZuchtTick ()
   (${BLD_Z} :Object (Components|GetOwner)
     (:then
@@ -1011,13 +1087,6 @@ async function zucht() {
                 (if (< ${D("MinDist")} ${D("ActivateRadius")})
                   (Variables|Default|SetActive true)
                   (CallFunction|Fill))))))))
-    (:CastFailed)))`);
-  await writeFn(ZU, "TestFutter", [["Amount", "int"]], `(fn TestFutter (Amount)
-  ; nur Prüfskripte: Futter in den Trog
-  ${CONT.slice(0, -1)}
-    (:then
-      (bind c ${CONT})
-      (bind ok (Container|Items|TryAddItem :self c :Item (ItemsLibrary|Utility|MakeItems|MakeItembyHandle :ItemHandle (Utilities|Struct|MakeDataTableRowHandle :DataTable "${DT_ITEMS_Z}" :RowName ${D("FoodRow")}) :Amount Amount :Charges -1 :Durability -1 :Decay -1))))
     (:CastFailed)))`);
   {
     const graph = { refPath: `${ZU}:EventGraph` };
