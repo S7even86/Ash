@@ -1,6 +1,6 @@
 # AshLager: Sichtungskarte aller Tier-Pakete (S7even 30.10.: „nimm sie alle auf die Sichtungsseite, mit Animationen etc“):
-# /Game/Sichtung/L_Sichtung_18_Tiere. Je Paket je Tier eine Reihe „Modelle“ (alle Felle/Varianten), dann jede Animation laufend in festen
-# Handlungs-Reihen, Nummern T1, T2 … Index mit Paket, Tier, Handlung, Pfad: G:/AshLager/AshLager/Saved/sichtung_tiere.json
+# /Game/Sichtung/L_Sichtung_18_Tiere. Je Paket je Tier alle Modelle (Felle/Varianten) nur im Idle, Zahl der Animationen auf dem Schild
+# (S7even 30.10.: „nur die idle … sonst wird das zuviel“). Nummern T1, T2 … Index: G:/AshLager/AshLager/Saved/sichtung_tiere.json
 # Aufruf (Lager geschlossen):  UnrealEditor-Cmd.exe <AshLager.uproject> -run=pythonscript
 #   -script="G:/Game/Tools/sichtung_tiere.py" -unattended -nullrhi
 import json
@@ -129,11 +129,12 @@ for pack, ordner, lizenz, muster in PACKS:
         gruppen = {a: [] for a, _ in AKTIONEN}
         for a in anims.get(sk, []):
             gruppen[aktion(a.get_name())].append(a)
-        idle = (gruppen["Stehen"] or anims.get(sk) or [None])[0]
-        schild(tier, x0 + row - 150, -300, 40, 70.0, f"Karte_Tier_{pack}_{tier}", True)
+        # echtes Idle vor Alert/Look, vierbeinig vor aufgerichtet, ohne Wurzelbewegung vor „_RM“
+        idle = min(gruppen["Stehen"] or anims.get(sk) or [None], key=lambda a: ("idle" not in a.get_name().lower(), "2leg" in a.get_name().lower(), "_rm" in a.get_name().lower(), a.get_name().lower()) if a else ())
+        schild(f"{tier} · {len(anims.get(sk, []))} Animationen", x0 + row - 150, -300, 40, 70.0, f"Karte_Tier_{pack}_{tier}", True)
         tiere.append({"paket": pack, "lizenz": lizenz, "tier": tier, "modelle": [m.get_name() for m in ms], "animationen": len(anims.get(sk, [])),
                       "hoehe_cm": round(ext.z * 2), "laenge_cm": round(max(ext.x, ext.y) * 2)})
-        for akt, _ in AKTIONEN:
+        for akt in ["Modelle"]:
             eintraege = [(m, idle, m.get_name()) for m in ms] if akt == "Modelle" else [(ms[0], a, a.get_name()) for a in sorted(gruppen[akt], key=lambda a: a.get_name().lower())]
             if not eintraege:
                 continue
@@ -142,7 +143,7 @@ for pack, ordner, lizenz, muster in PACKS:
                 nr += 1
                 x, y = x0 + row + (i // MAXCOL) * reihe, (i % MAXCOL) * step
                 figur(m, a, x, y, f"Karte_T{nr:04d}")
-                schild(f"T{nr}\n{name}", x, y - 60, ext.z * 2 + 40, 9.0, f"Karte_T{nr:04d}_Schild")
+                schild(f"T{nr}\n{name}\n{len(anims.get(sk, []))} Animationen", x, y - 60, ext.z * 2 + 40, 14.0, f"Karte_T{nr:04d}_Schild")
                 index[nr] = {"paket": pack, "lizenz": lizenz, "tier": tier, "aktion": akt, "name": name, "pfad": a.get_path_name() if a else "", "modell": m.get_path_name()}
                 tiefe = max(tiefe, y)
             row += (-(-len(eintraege) // MAXCOL)) * reihe

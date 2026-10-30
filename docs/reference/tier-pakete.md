@@ -3,7 +3,7 @@
 Stand 30.10.2026, Ordner `Downloads/Neuer Ordner/Animals` ergänzt. Quellen: Fab-Bibliothek (Abzug `fab-library/fab_library.json` vom 06.10., spätere Käufe fehlen), Lager `G:/AshLager`, Ash, `Downloads`, Platten E:, F:, G:.
 Lizenz: ✅ = in der Fab-Bibliothek, ❓ = kein Kaufnachweis, ❌ = nicht in der Bibliothek, nur als Platzhalter. Einzelheiten in `lager-lizenzen.md`.
 
-**Sichtung:** Karte `/Game/Sichtung/L_Sichtung_18_Tiere` im Lager (Bau `Tools/sichtung_tiere.py`, Nummern T1–T1521, Index `Saved/sichtung_tiere.json`), Seite `tests/seiten/tier-sichtung.html` (`Tools/sichtung_tiere_seite.py`).
+**Sichtung:** Karte `/Game/Sichtung/L_Sichtung_18_Tiere` im Lager (Bau `Tools/sichtung_tiere.py`, Nummern T1–T133, nur Idle, Index `Saved/sichtung_tiere.json`), Seite `tests/seiten/tier-sichtung.html` (`Tools/sichtung_tiere_seite.py`).
 
 ## Kurz gesagt
 - **Echte Wildtiere für Ash:** Animal Variety Pack (Wolf, Hirsch, Fuchs, Schwein, Krähe) und Farm Animals Pack (Kuh, Schaf, Ziege, Schwein, Huhn) sind die brauchbarsten. Der beste Wolf zum Kämpfen ist ROG Creatures (38 Animationen, aber ❓).

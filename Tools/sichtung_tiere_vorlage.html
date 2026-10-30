@@ -27,9 +27,9 @@ summary{cursor:pointer;color:var(--mu);font-size:.92rem}
 </style>
 <main>
 <header style="display:grid;gap:8px"><h1>Tier-Sichtung</h1>
-<p>Alle Tiere von deinen Platten, zum Prüfen auf der Karte <b>/Game/Sichtung/L_Sichtung_18_Tiere</b> im Lager. Dort läuft jede Animation als eigene Figur mit der Nummer vom Schild (T1, T2 …). Hier stehen dieselben Nummern, und du gibst je Tier dein Urteil. Einzelne Clips schreibst du mit Nummer in die Notiz.</p>
+<p>Alle Tiere von deinen Platten, zum Prüfen auf der Karte <b>/Game/Sichtung/L_Sichtung_18_Tiere</b> im Lager. Dort steht jedes Modell im Idle mit der Nummer vom Schild (T1, T2 …) und der Zahl seiner Animationen. Hier gibst du je Tier dein Urteil.</p>
 <p class="mu">Noch ohne Bilder. Paketnamen sind blau wie auf der Karte, darunter steht der Lizenzstand.</p></header>
-<div class="werk"><input id="suche" type="search" placeholder="Suche: Wolf, Angriff, T120 …" aria-label="Suche"><select id="paket" aria-label="Paket"><option value="">Alle Pakete</option></select><select id="stand" aria-label="Urteil"><option value="">Alle Urteile</option><option value="offen">Noch offen</option><option value="passt">Passt</option><option value="vielleicht">Vielleicht</option><option value="weg">Weg</option></select><span id="zahl" class="mu"></span></div>
+<div class="werk"><input id="suche" type="search" placeholder="Suche: Wolf, Bär, T12 …" aria-label="Suche"><select id="paket" aria-label="Paket"><option value="">Alle Pakete</option></select><select id="stand" aria-label="Urteil"><option value="">Alle Urteile</option><option value="offen">Noch offen</option><option value="passt">Passt</option><option value="vielleicht">Vielleicht</option><option value="weg">Weg</option></select><span id="zahl" class="mu"></span></div>
 <div id="liste"></div>
 </main>
 <script>
@@ -44,8 +44,8 @@ function zeile(t){const b=el("article","tier");const k=el("div","kopf");k.append
 k.append(el("small",null,t.t+(t.m>1?` · ${t.m} Modelle`:"")+` · ${t.a} Animationen`+(t.cm?` · ${(t.cm/100).toFixed(1)} m lang`:"")));
 const u=el("div","urteil");for(const[w,txt]of[["passt","Passt"],["vielleicht","Vielleicht"],["weg","Weg"]]){const x=el("button",null,txt);x.dataset.w=w;x.setAttribute("aria-pressed",U[t.id]?.urteil===w);x.onclick=()=>{const neu=U[t.id]?.urteil===w?"":w;sichern(t.id,{urteil:neu});u.querySelectorAll("button").forEach(y=>y.setAttribute("aria-pressed",y.dataset.w===neu))};u.append(x)}
 k.append(u);b.append(k);
-const n=el("input","notiz");n.id="n_"+t.id;n.placeholder="Notiz, zum Beispiel: T120 gefällt, Fell zu hell";n.setAttribute("aria-label","Notiz zu "+t.de);n.value=U[t.id]?.notiz||"";n.onchange=()=>sichern(t.id,{notiz:n.value});b.append(n);
-const d=el("details");d.append(el("summary",null,"Nummern und Animationen ansehen"));d.ontoggle=()=>{if(d.children.length>1||!d.open)return;for(const a of ORD){const c=t.g[a];if(!c)continue;const s=el("div","akt");s.append(el("h3",null,a+" · "+c.length));const f=el("div","clips");for(const[nr,name]of c){const i=el("span");i.append(el("b",null,"T"+nr)," "+name);f.append(i)}s.append(f);d.append(s)}};b.append(d);return b}
+const n=el("input","notiz");n.id="n_"+t.id;n.placeholder="Notiz, zum Beispiel: T12 gefällt, Fell zu hell";n.setAttribute("aria-label","Notiz zu "+t.de);n.value=U[t.id]?.notiz||"";n.onchange=()=>sichern(t.id,{notiz:n.value});b.append(n);
+const d=el("details");d.append(el("summary",null,"Modelle und Nummern ansehen"));d.ontoggle=()=>{if(d.children.length>1||!d.open)return;for(const a of ORD){const c=t.g[a];if(!c)continue;const s=el("div","akt");s.append(el("h3",null,a+" · "+c.length));const f=el("div","clips");for(const[nr,name]of c){const i=el("span");i.append(el("b",null,"T"+nr)," "+name);f.append(i)}s.append(f);d.append(s)}};b.append(d);return b}
 function zeigen(){const q=$("#suche").value.trim().toLowerCase(),p=$("#paket").value,s=$("#stand").value,L=$("#liste");L.replaceChildren();let n=0,letzt=null;
 for(const t of T){if(p&&t.p!==p)continue;const ur=U[t.id]?.urteil||"";if(s&&(s==="offen"?ur:ur!==s))continue;
 if(q&&!(t.de+" "+t.t+" "+t.p+" "+Object.entries(t.g).map(([a,c])=>a+" "+c.map(x=>"t"+x[0]+" "+x[1]).join(" ")).join(" ")).toLowerCase().includes(q))continue;
