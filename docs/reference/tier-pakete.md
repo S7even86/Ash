@@ -80,7 +80,7 @@ Vorgabe: so wenige Pakete wie möglich. Bericht: `analysis/2026-10-30-tierpakete
 - **Vorschlag, nicht entschieden:** Forest Animals (Wild), Farm Animals (Nutztiere), Animal Pack Ultra (Bock, Fische, Vögel), ROG (Alphawolf), dazu aus dem schon genutzten Animal Variety nur die Krähe.
 
 ## Urteile S7even (Abnahme-Seiten, ausgelesen 30.10.)
-- **Wild:** Wolf T24 (AnimX mit Fell; Frage von S7even: alle Wölfe einbauen?), Alphawolf T34 (ROG weiß), Bär T1, Wildschwein T2 und T90 (unterschiedliche Lebensräume), Hirsch T4, Hirschkuh T3, Hase T6, Fuchs T5, Hund später.
+- **Wild:** Wolf T24 (AnimX mit Fell, nur als besonderer Einzelwolf). **Wölfe entschieden:** Rudel = Forest T7 mit 3 Fellen, Einzelwolf = AnimX T24, Alpha = ROG T34, Alphawolf T34 (ROG weiß), Bär T1, Wildschwein T2 und T90 (unterschiedliche Lebensräume), Hirsch T4, Hirschkuh T3, Hase T6, Fuchs T5, Hund später.
 - **Kleintiere:** Ratte T106, Viper T89, Skorpion T88, Frosch T95, Krabbe T96, Krake T103.
 - **Nutztiere:** Huhn T42, Schwein T45, Eber T101 (das dunkle), Kuh T43, Stier T80 nur in anderer Farbe, Schaf T46, Ziege T44, Bock T87.
 - **Vögel:** Huhn T42, Krähe T36, Gans T111, Adler T98. Critters als Kulisse: Modelle erst prüfen, darunter tote Vögel am Boden.
