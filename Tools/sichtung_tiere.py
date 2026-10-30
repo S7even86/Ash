@@ -61,7 +61,7 @@ def schild(text, x, y, z, groesse, label, blau=False):
     c.set_editor_property("text", text)
     c.set_editor_property("world_size", groesse)
     c.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_LEFT)
-    if blau:
+    if True:   # S7even 30.10.: weisse Schrift nicht lesbar, alle Schilder blau
         c.set_editor_property("text_render_color", BLAU)
 
 
