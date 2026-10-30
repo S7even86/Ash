@@ -1,0 +1,48 @@
+<title>Wolf-Vergleich</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;800&family=Alegreya:wght@700&display=swap">
+<style>
+/* Feldbuch eines Jägers: Moosgrün und Rinde; Spalten = Wölfe, Reihen = Handlungen */
+:root{--bg:#eef0e6;--fl:#f8f9f2;--fg:#23291f;--mu:#5f6a57;--li:#c9cfbb;--blau:#1f5fd6;--gut:#2f7d3b;--mid:#a87412;--weg:#b23a2c;--body:"Alegreya Sans",system-ui,sans-serif;--head:"Alegreya",Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b14;--fl:#20261c;--fg:#e6eadc;--mu:#a0ab96;--li:#3a4333;--blau:#7aa7ff;--gut:#6cc47a;--mid:#e0ad4a;--weg:#ec7f70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171b14;--fl:#20261c;--fg:#e6eadc;--mu:#a0ab96;--li:#3a4333;--blau:#7aa7ff;--gut:#6cc47a;--mid:#e0ad4a;--weg:#ec7f70;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:17px/1.4 var(--body);padding-block:24px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1240px;margin:auto;display:grid;gap:22px}
+h1{font:700 2.1rem var(--head);margin:0}h2{font:700 1.35rem var(--head);margin:0}
+p,ol{margin:0;max-width:72ch}ol{padding-left:1.3em}.mu{color:var(--mu)}
+.reihe{display:grid;gap:8px}.raster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+figure{margin:0;display:grid;gap:4px;min-width:0}figure img{width:100%;aspect-ratio:420/338;object-fit:cover;display:block;border-radius:3px}
+figcaption{font-size:.84rem;color:var(--mu);overflow-wrap:anywhere}figcaption b{color:var(--blau);font-weight:800;display:block}
+button{font:inherit;font-size:.92rem;padding:3px 10px;background:none;color:var(--fg);border:1px solid var(--li);border-radius:4px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blau);outline-offset:1px}
+button[aria-pressed=true]{background:var(--gut);border-color:var(--gut);color:var(--bg)}
+button[data-w=falsch][aria-pressed=true]{background:var(--weg);border-color:var(--weg)}button[data-w=spaeter][aria-pressed=true]{background:var(--mid);border-color:var(--mid)}
+.urteil{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.karte{display:grid;gap:7px;border-top:2px solid var(--li);padding-top:8px}.knoepfe{display:flex;flex-wrap:wrap;gap:6px}
+input{font:inherit;width:100%;padding:6px 9px;background:var(--fl);color:var(--fg);border:1px solid var(--li);border-radius:4px;box-sizing:border-box}
+@media (max-width:760px){.raster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+<header style="display:grid;gap:8px"><h1>Wolf-Vergleich</h1>
+<p>Vier Wölfe in sechs Handlungen. Die Bilder sind Standbilder aus der Mitte des Clips, beim Tod kurz vor dem Ende. Wie sich die Clips bewegen, siehst du nur auf der Karte.</p>
+<ol><li>Im Lager die Karte <b>/Game/Sichtung/L_Sichtung_19_Wolf</b> öffnen.</li><li>Mit <b>Alt+S</b> Simulieren starten, dann laufen alle Clips in Schleife. Spalten sind die Wölfe, Reihen die Handlungen.</li><li>Hier je Handlung den besten Wolf wählen und unten jeden Wolf bewerten.</li></ol></header>
+<div id="reihen" style="display:grid;gap:22px"></div>
+<section style="display:grid;gap:10px"><h2>Urteil je Wolf</h2><div id="urteile" class="urteil"></div></section>
+</main>
+<script>
+const D=/*DATEN*/{};
+let U={},lokal={},db=null;
+try{U=JSON.parse(localStorage.getItem("wolfUrteile")||"{}");lokal={...U}}catch(e){}
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+async function sichern(id,neu){U[id]={...U[id],...neu};try{localStorage.setItem("wolfUrteile",JSON.stringify(U))}catch(e){}if(db){try{await db.doc("urteile/"+id).set(U[id])}catch(e){}}}
+function zeigen(){const R=document.getElementById("reihen");R.replaceChildren();
+for(const h of D.hand){const s=el("section","reihe");s.append(el("h2",null,h.name));const r=el("div","raster");const knopf=[];
+for(const w of D.woelfe){const b=h.bilder[w.id];const f=el("figure");const i=el("img");i.src=b.src;i.alt=w.name+", "+h.name;i.loading="lazy";f.append(i);const c=el("figcaption");c.append(el("b",null,w.name),b.clip+" · "+b.sek+" s");f.append(c);
+const k=el("button",null,"Bester");k.dataset.w=w.id;k.setAttribute("aria-pressed",U["hand_"+h.id]?.bester===w.id);k.setAttribute("aria-label",w.name+" ist beim "+h.name+" der beste");k.onclick=()=>{const neu=U["hand_"+h.id]?.bester===w.id?"":w.id;sichern("hand_"+h.id,{bester:neu});knopf.forEach(y=>y.setAttribute("aria-pressed",y.dataset.w===neu))};knopf.push(k);f.append(k);r.append(f)}
+s.append(r);R.append(s)}
+const G=document.getElementById("urteile");G.replaceChildren();
+for(const w of D.woelfe){const k=el("article","karte");k.append(el("b",null,w.name));k.append(el("div","mu",w.info+". "+w.clips+" Clips."));const z=el("div","knoepfe");const id="wolf_"+w.id;
+for(const[v,t]of[["passt","Passt"],["falsch","Falsch"],["spaeter","Später"]]){const b=el("button",null,t);b.dataset.w=v;b.setAttribute("aria-pressed",U[id]?.urteil===v);b.onclick=()=>{const neu=U[id]?.urteil===v?"":v;sichern(id,{urteil:neu});z.querySelectorAll("button").forEach(y=>y.setAttribute("aria-pressed",y.dataset.w===neu))};z.append(b)}
+k.append(z);const n=el("input");n.id="n_"+w.id;n.placeholder="Notiz, zum Beispiel: Biss wirkt schwach";n.setAttribute("aria-label","Notiz zu "+w.name);n.value=U[id]?.notiz||"";n.onchange=()=>sichern(id,{notiz:n.value});k.append(n);G.append(k)}}
+zeigen();
+(async()=>{try{db=await claude.use("db");if(!db)return;const r=await db.collection("urteile").get();r.docs.forEach(x=>{U[x.id]={...x.data(),...lokal[x.id]}});for(const id in lokal)await db.doc("urteile/"+id).set(U[id]);if(document.activeElement?.tagName!=="INPUT")zeigen()}catch(e){}})();
+</script>
