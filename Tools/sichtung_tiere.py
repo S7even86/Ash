@@ -117,7 +117,7 @@ for pack, ordner, lizenz, muster in PACKS:
         fehlt.append(pack)
         unreal.log_warning(f"{TAG} kein Modell: {pack}")
         continue
-    schild(f"{pack}  ({lizenz})", x0 - 400, -500, 60, 170.0, f"Karte_Paket_{pack}", True)
+    schild(f"{pack}  ({lizenz})", x0 - 400, -500, 600, 600.0, f"Karte_Paket_{pack}", True)
     row = 0.0
     for sk, ms in sorted(meshes.items()):
         # Fell vor Nacktmodell: laufende Clips zeigen das erste Modell mit Fell
@@ -151,7 +151,7 @@ for pack, ordner, lizenz, muster in PACKS:
     unreal.log_warning(f"{TAG} {pack}: {len(meshes)} Tiere, {sum(len(v) for v in anims.values())} Animationen")
     unreal.SystemLibrary.collect_garbage()
 for pack, ordner, lizenz in STARR:
-    schild(f"{pack}  ({lizenz})", x0 - 400, -500, 60, 170.0, f"Karte_Paket_{pack}", True)
+    schild(f"{pack}  ({lizenz})", x0 - 400, -500, 600, 600.0, f"Karte_Paket_{pack}", True)
     for i, p in enumerate(assets(ordner, "StaticMesh")):
         nr += 1
         m = unreal.load_asset(p)
