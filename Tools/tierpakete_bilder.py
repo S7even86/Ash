@@ -4,11 +4,18 @@ import builtins
 import math
 import unreal
 
-NR = [1,2,3,4,5,6,7,8,9,10,13,18,19,21,24,25,26,33,34,35,36,40,42,43,44,46,50,54,55,57,58,59,61,63,64,68,69,76,77,78,79,90,91,92,112,113,114,123]
+NR = [1,2,3,4,5,6,7,33,34,35,42,43,44,45,46,80,87,36,98,111,114,123,104,105,107,109]
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if not ues.get_editor_world().get_path_name().startswith("/Game/Sichtung/L_Sichtung_18_Tiere"):
-    raise RuntimeError("ASH-BILD falsche Karte")
+    U = unreal.EditorLoadingAndSavingUtils
+    if les.is_in_play_in_editor() or U.get_dirty_map_packages() or U.get_dirty_content_packages():
+        raise RuntimeError("ASH-BILD Play oder ungespeichert")
+    les.load_level("/Game/Sichtung/L_Sichtung_18_Tiere")
+schilder = [a for a in eas.get_all_level_actors() if isinstance(a, unreal.TextRenderActor)]
+for a in schilder:   # nur für die Aufnahme ausblenden, wird nicht gespeichert
+    a.set_is_temporarily_hidden_in_editor(True)
 akt = {a.get_actor_label(): a for a in eas.get_all_level_actors()}
 plan = []
 for n in NR:
@@ -29,11 +36,13 @@ def takt(dt):
         st["i"] += 1
         if st["i"] >= len(plan):
             unreal.unregister_slate_post_tick_callback(builtins._ash_tier_bilder)
+            for a in schilder:
+                a.set_is_temporarily_hidden_in_editor(False)
             unreal.log_warning("ASH-BILD fertig")
             return
         ues.set_level_viewport_camera_info(plan[st["i"]][1], plan[st["i"]][2])
         st["p"], st["t"] = "b", 0.0
-    elif st["p"] == "b" and st["t"] > 1.5:
+    elif st["p"] == "b" and st["t"] > 2.0:
         unreal.AutomationLibrary.take_high_res_screenshot(1000, 700, plan[st["i"]][0] + ".png")
         st["p"], st["t"] = "w", 0.0
     elif st["p"] == "w" and st["t"] > 0.6:
