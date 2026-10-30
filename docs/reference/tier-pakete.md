@@ -1,11 +1,11 @@
 # Tier-Pakete – was S7even besitzt
 
-Stand 30.10.2026. Quellen: Fab-Bibliothek (Abzug `fab-library/fab_library.json` vom 06.10., spätere Käufe fehlen), Lager `G:/AshLager`, Ash, `Downloads`, Platten E:, F:, G:.
+Stand 30.10.2026, Ordner `Downloads/Neuer Ordner/Animals` ergänzt. Quellen: Fab-Bibliothek (Abzug `fab-library/fab_library.json` vom 06.10., spätere Käufe fehlen), Lager `G:/AshLager`, Ash, `Downloads`, Platten E:, F:, G:.
 Lizenz: ✅ = in der Fab-Bibliothek, ❓ = kein Kaufnachweis, ❌ = nicht in der Bibliothek, nur als Platzhalter. Einzelheiten in `lager-lizenzen.md`.
 
 ## Kurz gesagt
 - **Echte Wildtiere für Ash:** Animal Variety Pack (Wolf, Hirsch, Fuchs, Schwein, Krähe) und Farm Animals Pack (Kuh, Schaf, Ziege, Schwein, Huhn) sind die brauchbarsten. Der beste Wolf zum Kämpfen ist ROG Creatures (38 Animationen, aber ❓).
-- **Bär, Wildschwein, Hase, Fische** gibt es nur im Animal Pack Ultra (❌, UE 4.18, wenige Animationen).
+- **Bär, Wildschwein, Hase:** Forest Animals Pack (❓, UE 5.4). Bär mit mehr Animationen, aber ohne Wildschwein: AnimX Forest Animals (❓, UE 5.4).
 - **Kreaturen/Gegner:** Quadruped Fantasy Creatures, Werwolf, Baum-Ents, Boss-Drachen (alle ✅).
 - **Pferd:** Horse Starter Kit ✅, liegt noch nicht auf der Platte.
 
@@ -25,12 +25,18 @@ Lizenz: ✅ = in der Fab-Bibliothek, ❓ = kein Kaufnachweis, ❌ = nicht in der
 | `Animal_pack_ultra` | Animal Pack Ultra (Hersteller unbekannt) | UE 4.18, eigene Skelette | 32: Bär, Wildschwein, Wolf, Hirsch, Hirschkuh, Rind, Ziege, Steinbock, Huhn, Schwanengans, Wildkaninchen, Ratte, Eisenzeit-Schwein, Frosch, Feuersalamander, Viper, Skorpion, Krabbe, Schnecke, Ameise, Schmetterling, Steinadler, Krokodil, Krake, Hai, Lachs (2), Hecht, Barsch, Rotauge, Makrele, Zackenbarsch | 3–7 je Tier (Laufen, Rennen, Fressen, Tod, teils Angriff) | 365 MB | ❌ |
 | `FishingSystem` | Fishing System 5.2 (Hersteller unbekannt) | UE 5.2, Blueprint | 2 Fische (Teil des Angel-Systems) | – | – | ❓ |
 
-## 3. Nur als ZIP in `Downloads` (noch nicht im Lager)
-| Datei | Format | Tiere | Animationen | Größe | Lizenz |
+## 3. Nur als ZIP in `Downloads/Neuer Ordner/Animals` (noch nicht im Lager)
+Alle ❓: nicht im Fab-Abzug vom 06.10. Animationszahlen sind Dateien im Animationsordner, also ungefähr. Noch nicht im Editor angesehen.
+| Datei | Format | Tiere | Animationen | Größe | Besonderes |
 |---|---|---|---|---|---|
-| `Neuer Ordner/FARM ANIMALS PACK 4.27.zip` | UE 4.27, eigene Skelette | Ziege, Kuh, Schwein, Schaf, Huhn | Ziege 42, Kuh 27, Schwein 26, Schaf 24, Huhn 11 | 1,1 GB | ❓ |
+| `FOREST ANIMALS PACK 5.4.zip` | UE 5.4, eigene Skelette | Bär, Wildschwein, Hirsch, Hirschkuh, Fuchs, Wolf, Hase | Hirsche 46, Bär 35, Wolf 29, Fuchs 28, Wildschwein 24, Hase 12 | 505 MB | Modelle ohne fertige Blueprints |
+| `AnimX Forest Animals 5.4.zip` | UE 5.4, ganzes Projekt | Bär (schwarz, braun, Grizzly, Panda, Eisbär), Hirsch, Fuchs, Fennek, Wolf; alle auch ohne Fell | Wolf 99, Fuchs 95, Bär 79, Hirsch 66 | 3,4 GB | mit Animations-Blueprints und Figur-Blueprints |
+| `Animalia - Gray Wolf (young) 4.27.zip` | UE 4.27 | junger Grauwolf | 128 | 97 MB | enthält Ordner `_Shaders/GFur`, Fell erst prüfen |
+| `FARM ANIMALS PACK 4.27.zip` | UE 4.27, eigene Skelette | Ziege, Kuh, Schwein, Schaf, Huhn | Ziege 42, Kuh 27, Schwein 26, Schaf 24, Huhn 11 | 1,1 GB | |
+| `Small Animal Behavior Set 5.3.zip` | UE 5.3 | Huhn, Hase, Ayu, Koi, Forelle | wenige je Tier | 732 MB | mit Tier-KI, Spawner und Tiergeräuschen |
+| `Animal Behavior Kit Pro v1.3 5.3.zip` | laut Name UE 5.3, Projektdatei sagt 5.5 | Hund, Riesenspinne, dazu Ordner `EpicContent` (nicht einzeln geprüft) | Hund rund 20 | 981 MB | KI-System mit Zähmung. ⚠ enthält einen Link auf „UnrealAll“, eine Seite für Gratis-Downloads: Kauf vor Release klären |
 
-Die ZIPs von ROG Creatures Wolf und Critters liegen ebenfalls noch in `Downloads`, sind aber schon im Lager.
+ROG Creatures Wolf und Critters liegen dort ebenfalls als ZIP, sind aber schon im Lager (Abschnitt 2).
 
 ## 4. Alte Kopien auf F:
 | Ort | Inhalt | Format | Lizenz |
@@ -58,5 +64,5 @@ Die ZIPs von ROG Creatures Wolf und Critters liegen ebenfalls noch in `Downloads
 Dazu passend: Animal Foot Print Decal Pack (Tierspuren, 20 Materialien, CC-BY), Deadly Creatures Sound Effects Pack 1 (143 Knurr- und Brüllgeräusche).
 
 ## Lücken
-- Bär, Wildschwein, Hase nur in ❌-Qualität (Animal Pack Ultra). Kaufvorschlag aus `mesh-quellen.md`: **Forest Animals Pack** (Protofactor).
-- Fische als lebende Tiere: nur Animal Pack Ultra (❌) und Advanced Flock System.
+- Fische als lebende Tiere: Small Animal Behavior Set (❓), Animal Pack Ultra (❌), Advanced Flock System (✅).
+- Kein Tier-Paket hier ist sicher ✅ für Bär, Wildschwein oder Hase. Der Kaufvorschlag aus `mesh-quellen.md` (Forest Animals Pack) bleibt für den Release offen.
