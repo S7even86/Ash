@@ -30,7 +30,14 @@ S7even 30.10.: alles eigenständig prüfen, Tiere einbauen und animieren, alle s
 
 ## Offen
 - Handtest: `tests/seiten/tiere-handtest.html`. Koop, Bildrate und echter Pfeilschuss auf Adler und Fische sind ungeprüft, Critters-Kulisse nicht im Bild geprüft.
-- Nicht gebaut: Züchten (Füttern, Vermehren, Wachsen), 3 Felle und zufällige Farbtöne, zufällige Größen, Fangen der Fische mit der Angel, Quest-Einbindung des Alphawolfs.
+- Nicht gebaut: 3 Felle und zufällige Farbtöne, zufällige Größen, Fangen der Fische mit der Angel, Quest-Einbindung des Alphawolfs.
 - Krake läuft an Land, Fische leben nur im Badeteich, Adler nur auf der Testkarte. Einzelne Tiere haben Ersatz-Clips: Viper, Skorpion und die Tiere aus Animal Pack Ultra haben keine Treffer-Reaktion.
 - AnimX T24 hat 487.000 Ecken; als Einzeltier gedacht, Leistung nicht gemessen.
 - `Ash_Feather` ohne eigenes Symbol, Modell und Verwendung. `DT_Items` und `DT_LootLists` nicht committet, weil dort Änderungen anderer Chats liegen.
+
+## Nachtrag Zucht (30.10.)
+- **Gebaut:** `AC_AshZucht`, `BP_AshZuchtBase`, `BP_AshZucht_<Huhn|Schwein|Rind|Schaf|Ziege>` unter `/Game/Ash/Systems/Farming`. Bauen an der Werkbank (20 Holz, 10 Fasern, 2 Fleisch), jeder Trog bringt ein Startpaar mit. Testkarte: Ordner `V2/Neu/Zucht`.
+- **Regel:** täglich 1 Futter; mit Futter, mindestens einem lebenden Weibchen und Männchen und unter 8 Tieren kommt täglich ein Jungtier, alle 2 Tage wird eines erwachsen (Zufall männlich/weiblich). Hühner legen Eier, Schafe geben Wolle in den Trog.
+- **Geprüft:** Huhn über 8 Spieltage mit `Tools/check_zucht.py`: Geburt, Wachsen, Futterverbrauch, Hahn getötet -> keine Geburt bis ein Jungtier zum Hahn wurde.
+- **Offen, wichtig:** Zahlen der Zuchtstelle werden noch nicht gespeichert. Nach dem Laden steht wieder das Startpaar (Inhalt des Trogs bleibt). Das Speichern an Bauobjekten ist noch zu klären, Laden geht nur über das Hauptmenü.
+- **Offen:** Tiere bleiben nicht im Gehege, Zaun fehlt; Trogmodell für Rind, Schaf, Ziege ist der leere Schweinetrog; Symbol vorerst vom Vorrat; Milch fehlt als Gegenstand; Tempo (täglich) nicht abgestimmt.

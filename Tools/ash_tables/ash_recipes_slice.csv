@@ -221,3 +221,8 @@ Ash_Recipe_CharcoalKiln,Workbench,Ash_Build_CharcoalKiln,1,Component_Clay:40;Com
 Ash_Recipe_BeeSkep,Workbench,Ash_Build_BeeSkep,1,Ash_Straw:15;Component_Fiber:6;Component_Wood:10,20,15,
 Ash_Recipe_MasonBench,Workbench,Ash_Build_MasonBench,1,Component_Stone:30;Component_Wood:20;Ash_Copper_Ingot:2,20,15,
 Ash_Recipe_Larder,Workbench,Ash_Build_Larder,1,Component_Wood:30;Component_Fiber:10;Ash_Straw:5,20,15,
+Ash_Recipe_Zucht_Huhn,Workbench,Ash_Build_Zucht_Huhn,1,Component_Wood:20;Component_Fiber:10;Usable_RawMeat:2,20,15,
+Ash_Recipe_Zucht_Schwein,Workbench,Ash_Build_Zucht_Schwein,1,Component_Wood:20;Component_Fiber:10;Usable_RawMeat:2,20,15,
+Ash_Recipe_Zucht_Rind,Workbench,Ash_Build_Zucht_Rind,1,Component_Wood:20;Component_Fiber:10;Usable_RawMeat:2,20,15,
+Ash_Recipe_Zucht_Schaf,Workbench,Ash_Build_Zucht_Schaf,1,Component_Wood:20;Component_Fiber:10;Usable_RawMeat:2,20,15,
+Ash_Recipe_Zucht_Ziege,Workbench,Ash_Build_Zucht_Ziege,1,Component_Wood:20;Component_Fiber:10;Usable_RawMeat:2,20,15,

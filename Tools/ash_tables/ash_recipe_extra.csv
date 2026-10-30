@@ -212,3 +212,8 @@ Ash_Recipe_Honey,g21,BeeSkep
 Ash_Recipe_Beeswax,g21,BeeSkep
 Ash_Recipe_MasonBench,g13,Workbench
 Ash_Recipe_Larder,g13,Workbench
+Ash_Recipe_Zucht_Huhn,g13,Workbench
+Ash_Recipe_Zucht_Schwein,g13,Workbench
+Ash_Recipe_Zucht_Rind,g13,Workbench
+Ash_Recipe_Zucht_Schaf,g13,Workbench
+Ash_Recipe_Zucht_Ziege,g13,Workbench

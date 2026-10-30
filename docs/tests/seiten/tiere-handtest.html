@@ -24,7 +24,8 @@ const P=[["Angreifer","Wiese westlich des Dorfs","Zu V2_tier_WolfEinzel_P, dann 
 ["Adler und Fische","V2_tier_Adler_P, V2_tier_Barsch_P im Badeteich","Hochschauen, ins Wasser schauen, mit dem Bogen auf den Adler schießen.","Der Adler kreist, die Fische schwimmen, ein Treffer holt den Adler herunter."],
 ["Critters-Kulisse","Östliche Wiese, etwa x 147 m, y 40 m","Hochschauen, am Boden nach toten Vögeln suchen.","Schwärme fliegen, tote Vögel liegen glaubwürdig."],
 ["Leistung und Abschalten","Wiesen","Bildrate bei mehreren Herden ansehen, dann über 35 m weggehen.","Die Bildrate bleibt spielbar, die Tiere verschwinden und kehren beim Rückweg zurück."],
-["Koop","Wiesen, mit zwei Spielern","Angriff, Flucht und Tod beim Mitspieler ansehen.","Beide sehen dieselbe Bewegung, dieselbe Animation und denselben Kadaver."]];
+["Koop","Wiesen, mit zwei Spielern","Angriff, Flucht und Tod beim Mitspieler ansehen.","Beide sehen dieselbe Bewegung, dieselbe Animation und denselben Kadaver."],
+["Zucht","V2_zucht_Huhn_P (auch Schwein, Rind, Schaf, Ziege), Futter in V2_Kiste_Zucht","Futter in den Trog legen (Huhn Mais, Schwein Rüben, sonst Stroh), Tage vergehen lassen, einen Elternteil töten, zuletzt einen Trog an der Werkbank herstellen und bauen.","Mit Futter, Vater und Mutter kommt täglich ein Jungtier, nach 2 Tagen wird es erwachsen. Ohne Vater oder Mutter kommt keines. Hühner legen Eier, Schafe geben Wolle in den Trog."]];
 let U={},lokal={},db=null;try{U=JSON.parse(localStorage.getItem("tiereHT")||"{}");lokal={...U}}catch(e){}
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const zz=()=>document.getElementById("z").textContent=`${P.filter((_,i)=>U["p"+(i+1)]?.urteil).length} von ${P.length} Punkten bewertet`;
