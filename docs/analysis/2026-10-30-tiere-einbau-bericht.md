@@ -1,0 +1,36 @@
+# Bericht: Tiere eingebaut
+
+S7even 30.10.: alles eigenständig prüfen, Tiere einbauen und animieren, alle sollen funktionieren, Beute und KI in Gruppen wie Flüchten oder Angreifen je Tierart.
+
+## Gebaut
+- **35 Bodentiere** als Kinder von `BP_AshEnemy_Wolf` unter `/Game/Ash/Characters/Animals` mit eigenem Animations-Blueprint, Kadaver unter `/Game/Ash/Items/Animals`, Werte in `DT_AshEnemyAttributes`. Bau: `Tools/create_tiere.py`, `Tools/add_wolf.mjs tiere` und `abp`.
+- **Drei Verhaltensgruppen** (`AC_AshWolf.Behavior`). Greift an: Einzelwolf, Alphawolf, Bär, Barghest, Ripper Dog, Krokodil, Viper, Skorpion. Wehrt sich nach Treffer: Wildschwein, Wildsau, Hirsch, Stier, Eber, Bock, Widder, Hahn. Flieht: alle übrigen, über `PreyTick`.
+- **Herde** `BP_AshAnimalHerd`: Tiere erscheinen nur nahe am Spieler, verschwinden in der Ferne, Rückkehr nach Spieltagen.
+- **Adler und 5 Fischarten** als `BP_AshAmbient_*`: ziehen Kreise, Treffer gibt Kadaver.
+- **Beute:** 17 Listen `Ash_Tier_*`, neuer Gegenstand `Ash_Feather` (Symbol vorerst Stoff). Feder in Testkiste `Ash_Debug_Roh_Tier`.
+- **Stier** in dunkler Farbe (`M_AshStier`). **Jungtiere** verkleinert, wie S7even entschied.
+- **Testkarte:** Ordner `V2/Neu/Tiere`, Herden, Schilder, Prüfpunkte `V2_tier_<Id>_P`, Navigations-Volumen, Critters-Kulisse. Skript `Tools/testkarte_v2/tiere.py`.
+
+## Geprüft
+- `Tools/check_tiere_alle.py` im Play: alle Bodentiere erscheinen, haben ihren Animations-Blueprint, sterben und hinterlassen einen Kadaver mit Beuteliste. Der Bär erschien im Durchlauf nicht, weil der Prüfpunkt im Hang lag; direkt geprüft erscheint er.
+- Biss belegt bei Barghest und Skorpion. Flucht belegt bei Hirschkuh, Kuh. Adler, Barsch, Hai: Kreisbewegung, Treffer über `apply_damage`, Kadaver.
+
+## Entscheidungen
+- Rudel = bisheriger Wolf aus Forest/Animal Variety mit Revier, nachts. Einzelwolf = AnimX T24. Alpha = ROG T34.
+
+## Gelernt
+- `load_blueprint_class` geht im Play nicht, `load_asset(...).generated_class()` schon.
+- Klassen-Variablen: `BlueprintEditorLibrary.add_member_variable` + `get_class_reference_type`, das MCP-Werkzeug kann sie nicht.
+- Außerhalb eines NavMeshBoundsVolume entsteht kein Netz, auch nicht um Invoker.
+- Spawn höher als die Kapsel, sonst steckt das Tier im Boden.
+- `Game|Damage|EventAnyDamage` ist der DSL-Name des Treffer-Ereignisses.
+
+## Fehler
+- `AC_AshKampf.DrehTick` meldet im Play tausendfach „Accessed None GetController“. Es gehört zur Spielerfigur, nicht zu den Tieren, und ist nicht behoben.
+
+## Offen
+- Handtest: `tests/seiten/tiere-handtest.html`. Koop, Bildrate und echter Pfeilschuss auf Adler und Fische sind ungeprüft, Critters-Kulisse nicht im Bild geprüft.
+- Nicht gebaut: Züchten (Füttern, Vermehren, Wachsen), 3 Felle und zufällige Farbtöne, zufällige Größen, Fangen der Fische mit der Angel, Quest-Einbindung des Alphawolfs.
+- Krake läuft an Land, Fische leben nur im Badeteich, Adler nur auf der Testkarte. Einzelne Tiere haben Ersatz-Clips: Viper, Skorpion und die Tiere aus Animal Pack Ultra haben keine Treffer-Reaktion.
+- AnimX T24 hat 487.000 Ecken; als Einzeltier gedacht, Leistung nicht gemessen.
+- `Ash_Feather` ohne eigenes Symbol, Modell und Verwendung. `DT_Items` und `DT_LootLists` nicht committet, weil dort Änderungen anderer Chats liegen.

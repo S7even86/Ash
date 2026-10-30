@@ -261,3 +261,4 @@ Ash_Honey,Usable_CookedMeat,Honig,"Goldener Honig aus dem Bienenkorb. Macht satt
 Ash_Beeswax,Component_RedFlowers,Bienenwachs,"Wachswaben aus dem Bienenkorb. Werkstoff für Kerzen und zum Abdichten.",/Game/Ash/UI/Icons/T_AshIcon_Ash_Beeswax,50,0.1,,,,,,,,,/Game/Vendor/UltimateFarming/Meshes/SM_Beehive_Frame_Full
 Ash_Build_MasonBench,Building_Campfire,Steinmetzbank,"Schwere Balkenbank mit Meißel und Fäustel. Hier entstehen alle Teile für den Steinbau.",/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_MasonBench,1,25,,,,,,,Ash_MasonBench,,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001
 Ash_Build_Larder,Building_Campfire,Vorrat,"Regal mit Säcken, Tonkrügen und Zwiebelzöpfen. Was hier lagert, verdirbt viermal langsamer.",/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Larder,1,20,,,,,,,Ash_Larder,,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001
+Ash_Feather,Component_Cloth,Feder,"Feder eines Vogels. Für Pfeile, Schreibkiele und Kissen.",T_Icon_Cloth,100,0.02,,,,,,,

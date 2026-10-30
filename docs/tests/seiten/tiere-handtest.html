@@ -1,0 +1,37 @@
+<title>Tiere Handtest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;800&family=Alegreya:wght@700&display=swap">
+<style>
+/* Feldbuch eines Jägers: nummerierte Prüfpunkte, die Reihenfolge ist der Weg durch den Test */
+:root{--bg:#eef0e6;--fl:#f8f9f2;--fg:#23291f;--mu:#5f6a57;--li:#c9cfbb;--blau:#1f5fd6;--gut:#2f7d3b;--mid:#a87412;--weg:#b23a2c;--body:"Alegreya Sans",system-ui,sans-serif;--head:"Alegreya",Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b14;--fl:#20261c;--fg:#e6eadc;--mu:#a0ab96;--li:#3a4333;--blau:#7aa7ff;--gut:#6cc47a;--mid:#e0ad4a;--weg:#ec7f70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171b14;--fl:#20261c;--fg:#e6eadc;--mu:#a0ab96;--li:#3a4333;--blau:#7aa7ff;--gut:#6cc47a;--mid:#e0ad4a;--weg:#ec7f70;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:17px/1.45 var(--body);padding-block:24px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:auto;display:grid;gap:22px}h1{font:700 2.1rem var(--head);margin:0}h2{font:700 1.3rem var(--head);margin:0}p{margin:0}.mu{color:var(--mu)}
+.p{display:grid;gap:7px;border-top:2px solid var(--li);padding-top:12px}.nr{color:var(--blau)}b{font-weight:800}
+.k{display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;padding:4px 12px;background:none;color:var(--fg);border:1px solid var(--li);border-radius:4px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blau);outline-offset:1px}
+button[aria-pressed=true][data-w=passt]{background:var(--gut);border-color:var(--gut);color:var(--bg)}button[aria-pressed=true][data-w=falsch]{background:var(--weg);border-color:var(--weg);color:var(--bg)}button[aria-pressed=true][data-w=spaeter]{background:var(--mid);border-color:var(--mid);color:var(--bg)}
+input{font:inherit;width:100%;padding:6px 9px;background:var(--fl);color:var(--fg);border:1px solid var(--li);border-radius:4px;box-sizing:border-box}
+</style>
+<main><header style="display:grid;gap:8px"><h1>Tiere Handtest</h1><p>Karte <b>L_AshTests_V2</b>. Die Prüfpunkte heißen <b>V2_tier_&lt;Tier&gt;_P</b> und liegen im Ordner V2/Neu/Tiere. Fluchttiere und wehrhafte Tiere findest du östlich des Dorfs, Angreifer westlich.</p><p id="z" class="mu"></p></header><div id="l" style="display:grid;gap:22px"></div></main>
+<script>
+const P=[["Angreifer","Wiese westlich des Dorfs","Zu V2_tier_WolfEinzel_P, dann Alphawolf, Bär, Barghest, Ripper Dog, Krokodil, Viper, Skorpion.","Das Tier sieht dich, kommt, beißt, läuft und stirbt mit passender Animation."],
+["Wehrhafte Tiere","Wiese östlich des Dorfs","Wildschwein, Wildsau, Hirsch, Stier, Eber, Bock, Widder, Hahn schlagen.","Sie lassen dich in Ruhe, bis du zuschlägst, dann wehren sie sich."],
+["Fluchttiere","Wiese östlich","Hirschkuh, Hase, Fuchs, Kuh, Schaf, Schwein, Ziege, Huhn, Ratte, Frosch, Krabbe, Krake, Krähe, Gans anlaufen.","Ab etwa 12 m rennen sie weg und kommen danach zur Ruhe."],
+["Zucht-Gruppen","Wiese östlich","Hahn und Huhn mit Küken, Schwein, Eber und Ferkel, Kuh, Stier und Kalb, Schaf, Widder und Lamm, Ziege, Bock und Zicklein vergleichen.","Größe und Farbe wirken stimmig, der Stier ist dunkel."],
+["Beute","Beliebig","Je ein Tier töten und mit dem Messer zerlegen.","Der Kadaver bleibt in Todes-Pose liegen und gibt passende Beute, Vögel auch Federn."],
+["Adler und Fische","V2_tier_Adler_P, V2_tier_Barsch_P im Badeteich","Hochschauen, ins Wasser schauen, mit dem Bogen auf den Adler schießen.","Der Adler kreist, die Fische schwimmen, ein Treffer holt den Adler herunter."],
+["Critters-Kulisse","Östliche Wiese, etwa x 147 m, y 40 m","Hochschauen, am Boden nach toten Vögeln suchen.","Schwärme fliegen, tote Vögel liegen glaubwürdig."],
+["Leistung und Abschalten","Wiesen","Bildrate bei mehreren Herden ansehen, dann über 35 m weggehen.","Die Bildrate bleibt spielbar, die Tiere verschwinden und kehren beim Rückweg zurück."],
+["Koop","Wiesen, mit zwei Spielern","Angriff, Flucht und Tod beim Mitspieler ansehen.","Beide sehen dieselbe Bewegung, dieselbe Animation und denselben Kadaver."]];
+let U={},lokal={},db=null;try{U=JSON.parse(localStorage.getItem("tiereHT")||"{}");lokal={...U}}catch(e){}
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const zz=()=>document.getElementById("z").textContent=`${P.filter((_,i)=>U["p"+(i+1)]?.urteil).length} von ${P.length} Punkten bewertet`;
+async function s(id,n){U[id]={...U[id],...n};zz();try{localStorage.setItem("tiereHT",JSON.stringify(U))}catch(e){}if(db){try{await db.doc("urteile/"+id).set(U[id])}catch(e){}}}
+function zeigen(){const L=document.getElementById("l");L.replaceChildren();P.forEach((p,i)=>{const id="p"+(i+1),a=el("section","p");const h=el("h2");h.append(el("span","nr",(i+1)+". "),p[0]);a.append(h);
+for(const[k,v]of[["Ort: ",p[1]],["So geht's: ",p[2]],["Erwartet: ",p[3]]]){const q=el("p");q.append(el("b",null,k),v);a.append(q)}
+const K=el("div","k");for(const[v,t]of[["passt","Passt"],["falsch","Falsch"],["spaeter","Später"]]){const b=el("button",null,t);b.dataset.w=v;b.setAttribute("aria-pressed",U[id]?.urteil===v);b.onclick=()=>{const neu=U[id]?.urteil===v?"":v;s(id,{urteil:neu});K.querySelectorAll("button").forEach(y=>y.setAttribute("aria-pressed",y.dataset.w===neu))};K.append(b)}a.append(K);
+const n=el("input");n.id="n_"+id;n.placeholder="Notiz";n.setAttribute("aria-label","Notiz zu "+p[0]);n.value=U[id]?.notiz||"";n.onchange=()=>s(id,{notiz:n.value});a.append(n);L.append(a)});zz()}
+zeigen();(async()=>{try{db=await claude.use("db");if(!db)return;const r=await db.collection("urteile").get();r.docs.forEach(x=>{U[x.id]={...x.data(),...lokal[x.id]}});if(document.activeElement?.tagName!=="INPUT")zeigen()}catch(e){}})();
+</script>
