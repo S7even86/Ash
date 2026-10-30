@@ -430,9 +430,9 @@ Neu genutzte Teile. Bis auf zwei Pakete stehen alle schon in dieser Liste; neu s
 | Paket | Teile | Verwendet für |
 |---|---|---|
 | `Vendor/MAEOakForest` | Kleinsteine aus `Meshes/Environments/Rocks` | Steinkranz am Köhlermeiler |
-| `Vendor/MedievalGameEnvironment` (Megascans) | `OldStump`, `WornWoodenBeamA`, `CoalA`, `CoalB` (Kohlehaufen am Rennofen); Effekte `NS_Smoke`, `NS_Fire`, `NS_Embers` | Ständer Bienenkorb; Balkenbank Steinmetzbank; Rauch, Feuer, Glut am Köhlermeiler |
-| `Vendor/Brushify` | Materialien `MI_Clay`, `MI_Rope2`, `MI_Wood_Brown`, `MI_Black`, `MI_Stone_02`, `MI_Stone1` | Lehm Köhlermeiler; Stroh und Bänder Bienenkorb; Granit und Splitter Steinmetzbank |
-| `Vendor/UltimateFarming` | `NS_BeeSwarm`, `SM_Beehive_Frame_Full` | Bienenschwarm; Modell Bienenwachs |
+| `Vendor/MedievalGameEnvironment` (Megascans) | `OldStump`, `WornWoodenBeamA`, `CoalA`, `CoalB` (Kohlehaufen am Rennofen), `BarrelOnStand` (Pressfass); Effekte `NS_Smoke`, `NS_Fire`, `NS_Embers` | Ständer Bienenkorb; Balkenbank Steinmetzbank; Rauch, Feuer, Glut am Köhlermeiler |
+| `Vendor/Brushify` | Materialien `MI_Clay`, `MI_Rope2`, `MI_Wood_Brown`, `MI_Black`, `MI_Stone_02`, `MI_Stone1`, `MI_Leather_02`, `MI_WoodenBucket_Water`; Stamm `S_WoodenLog_01` | Lehm Köhlermeiler; Stroh und Bänder Bienenkorb; Granit und Splitter Steinmetzbank |
+| `Vendor/UltimateFarming` | `NS_BeeSwarm`, `SM_Beehive_Frame_Full`, `SM_GreenHouse_Barrel` | Bienenschwarm; Modell Bienenwachs; offenes Fass am Wasserspeicher |
 | `Vendor/ArtisanToolsPack` | `IronChisel_Mesh`, `IronChiselHammer_Mesh` | Meißel und Fäustel auf der Steinmetzbank |
 | `Vendor/FantasyInterior01`, `Vendor/Modular_MedievalTown_WI`, `Vendor/ModularLostRuinKit`, `Vendor/Dungeon` (Tavern Props), Megascans `JuteJug`, `WoodenBowls`, `WoodenBarrelA` | Zwiebel- und Knoblauchzöpfe, Korb, Sack; Getreidesäcke; Tonkrüge; Käselaib; Krug, Schalen, Fass | Vorratsregal |
 

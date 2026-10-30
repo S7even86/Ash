@@ -77,3 +77,5 @@ Ash_V2_Koehler,Ash_Build_CharcoalKiln:1:1-1;Component_Clay:1:40-40;Component_Sto
 Ash_V2_Bienen,Ash_Build_BeeSkep:1:1-1;Ash_Straw:1:15-15;Component_Fiber:1:6-6;Component_Wood:1:10-10;Ash_Herb_Yarrow:1:12-12;Ash_Honey:1:2-2;Ash_Beeswax:1:1-1
 Ash_V2_Steinmetz,Ash_Build_MasonBench:1:1-1;Component_Stone:1:40-40;Component_Wood:1:20-20;Ash_Straw:1:5-5;Ash_Copper_Ingot:1:2-2
 Ash_V2_Vorrat,Ash_Build_Larder:1:1-1;Component_Wood:1:30-30;Component_Fiber:1:10-10;Ash_Straw:1:5-5;Ash_Berries:1:20-20;Ash_Mushroom_Porcini:1:10-10
+Ash_V2_Wasserspeicher,Building_WaterStorage:1:1-1;Component_Wood:1:40-40;Ash_Leather:1:6-6;Ash_Waterskin:1:1-1;Ash_ClayJug:1:1-1
+Ash_V2_Kompost,Building_CompostBin:1:1-1;Component_Fiber:1:20-20;Usable_SpoiledMeat:1:6-6
