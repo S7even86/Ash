@@ -83,3 +83,33 @@ Seite: https://claude.ai/artifact/PvLTn4LKkgK7PDZezUNXXW
 - So geht's: Am Fluss stehen, zum Strand gehen, zum Badeteich gehen; dann im Fluss schwimmen, schnell schwimmen (Umschalt), tauchen; vom Steg ins Wasser springen; zweiten Spieler schwimmen lassen und zuhören
 - Erwartet: Fluss rauscht am Ufer, am Strand Brandung, am Badeteich leises Plätschern (jeweils mit Abstand leiser). Beim Schwimmen an der Oberfläche platscht es im Takt der Züge, schneller öfter, getaucht nicht, beim Treiben ohne Taste nicht; Sprung ins Wasser: Platscher (ESRPG). Den Mitspieler hört man auch. Lautstärke passend?
 - Urteil: passt / falsch / später
+
+## 17. Auf den Wellen treiben
+- So geht's: Am blauen Schild „Meer“ am Strand ins Meer gehen, ohne Taste an der Oberfläche liegen bleiben und auf die Wellen schauen; dann tauchen; danach im Badeteich und im Fluss an der Oberfläche liegen
+- Erwartet: Im Meer hebt und senkt sich der Blick sanft mit den Wellen (bis etwa ±25 cm), der Kopf taucht nicht durch Wellenberge ein; getaucht ruhig; im Badeteich und Fluss kein Schaukeln. Fühlt es sich gut an oder zu stark/zu schwach?
+- Urteil: passt / falsch / später
+
+## 18. Spritzer und Blasen
+- So geht's: Vom Steg oder aus 3 m Höhe ins Wasser springen; an der Oberfläche schwimmen; tauchen und nach oben schauen; zweiter Spieler macht dasselbe
+- Erwartet: Beim Sprung ein großer Spritzer am Wasserspiegel, bei Schwimmzügen kleine Spritzer im Takt des Platschens, getaucht steigen Blasen vom Kopf auf und verschwinden beim Auftauchen; beim Mitspieler sieht man dasselbe
+- Urteil: passt / falsch / später
+
+## 19. Waten
+- So geht's: Langsam und schnell durch knietiefes Wasser am Strand und am Flussufer laufen, dann an Land
+- Erwartet: Im Wasser platschen die Schritte (ESRPG-Wasserschritte), an Land wieder normale Schritte
+- Urteil: passt / falsch / später
+
+## 20. Nasse Haut
+- So geht's: Schwimmen, an Land gehen, Figur von vorne ansehen (Kamera umschalten, V); einige Minuten warten
+- Erwartet: Nach dem Schwimmen glänzt die Haut (Körper und Gesicht) feucht und wird mit dem Trocknen (Anzeige „nass“) wieder matt; beim Mitspieler gleich. Kleidung glänzt nicht mit
+- Urteil: passt / falsch / später
+
+## 21. Gegenstände treiben
+- So geht's: Am Strand, im Badeteich und am Fluss je einen Gegenstand aus dem Inventar ins Wasser werfen; zweiter Spieler schaut zu
+- Erwartet: Gegenstände sinken nicht, sondern treiben an der Oberfläche; im Meer heben und senken sie sich mit den Wellen, im Fluss treiben sie langsam flussabwärts, im Teich bleiben sie liegen; aufheben mit E geht; beim Mitspieler an derselben Stelle
+- Urteil: passt / falsch / später
+
+## 22. Ufer
+- So geht's: Am Strand stehen und die Wasserlinie entlang schauen
+- Erwartet: Ruhiges Auslaufen am Ufer. Bei leichter Brise (jetzt) keine Brandungswellen – die kommen erst mit stärkerem Wind (Bild „Meer bei starkem Wind“, später mit dem Wetter)
+- Urteil: passt / falsch / später

@@ -435,3 +435,9 @@ Neu genutzte Teile. Bis auf zwei Pakete stehen alle schon in dieser Liste; neu s
 | `Vendor/UltimateFarming` | `NS_BeeSwarm`, `SM_Beehive_Frame_Full` | Bienenschwarm; Modell Bienenwachs |
 | `Vendor/ArtisanToolsPack` | `IronChisel_Mesh`, `IronChiselHammer_Mesh` | Meißel und Fäustel auf der Steinmetzbank |
 | `Vendor/FantasyInterior01`, `Vendor/Modular_MedievalTown_WI`, `Vendor/ModularLostRuinKit`, `Vendor/Dungeon` (Tavern Props), Megascans `JuteJug`, `WoodenBowls`, `WoodenBarrelA` | Zwiebel- und Knoblauchzöpfe, Korb, Sack; Getreidesäcke; Tonkrüge; Käselaib; Krug, Schalen, Fass | Vorratsregal |
+
+## Nachtrag 30.10.2026 (Wasser, Chat „Wasser-Plugins“)
+
+| Ordner | Produkt | Lizenz | Verwendung |
+|---|---|---|---|
+| `Vendor/EasySwim/WaterVisuals/EpicContent` | Easy Swim Component Legacy / Alid0n (Fab, gekauft 22.10.2024; Ordner mit Epic-Beispieleffekten) | ✅ Standard/Professional | Spritzer `P_BigSplash` (Sprung ins Wasser), `P_SmallSplash` (Schwimmzüge) in `AC_AshWater`; aus dem Lager an denselben Pfad kopiert, S7even 30.10. „Ja mach das alles“ |

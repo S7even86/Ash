@@ -15,6 +15,7 @@ PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
 ASSETS = [
     (FOLDER, "BP_AshWaterVolume", SWITCHER),             # Wasserfläche (Objekttyp Water) + Daten + Trinken; Schwimmen macht das Physics Volume
     (FOLDER, "AC_AshWater", "/Script/Engine.ActorComponent"),   # Spieler: Trinken/Füllen, Nässe, Schwimm-Ausdauer
+    (FOLDER, "AC_AshFloat", "/Script/Engine.ActorComponent"),   # 30.10.: herausgefallene Gegenstände treiben auf dem Wasser
 ]
 # Bauteile in Blueprints: (Blueprint, Klasse, Name)
 COMPONENTS = [
@@ -22,6 +23,8 @@ COMPONENTS = [
     # Kollision (Objekttyp Water, WaterTrace + Visibility = Block) setzt das Blueprint beim Spielstart (add_water.mjs).
     (f"{FOLDER}/BP_AshWaterVolume", unreal.BoxComponent, "WaterSurface"),
     (PLAYER, f"{FOLDER}/AC_AshWater", "AshWater"),
+    # 30.10.: ESRPG BP_Item (Eintrag docs/esrpg-changes.md) – Gegenstände mit Physik treiben auf
+    ("/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item", f"{FOLDER}/AC_AshFloat", "AshFloat"),
     # Unterwasser (05.10.): Bild-Effekt und Ton hängen an der Figur; AC_AshWater schaltet sie beim steuernden Spieler,
     # sobald dessen Kamera unter einer Wasserfläche ist
     (PLAYER, unreal.PostProcessComponent, "AshUnderwaterPP"),
@@ -47,6 +50,12 @@ DEFAULTS = {
                     "EntryMaxSinkSpeed": 150.0,
                     # Schwimm-Ton (29.10.): Platschen alle 0,9 s ab 0,8 m/s (Treiben in der Strömung 0,5 m/s bleibt still, schneller öfter), nur bis 1,2 m unter dem Spiegel (Körpermitte)
                     "StrokeSeconds": 0.9, "StrokeMinSpeed": 80.0, "FxSurfaceDepth": 120.0,
+                    # 30.10. Auf den Wellen treiben: höchstens ±40 cm, bis 120 cm unter dem Spiegel (Körpermitte), weich nachgeführt
+                    "WaveBobMax": 40.0, "WaveBobMaxDepth": 120.0, "WaveBobSpeed": 6.0,
+                    # 30.10. Wasser-Effekte: großer Spritzer ab 3 m/s Fallen (wie ESRPG-Ton), kleiner bei Schwimmzügen, Blasen ab 10 cm Kopftiefe
+                    "EntrySplashSpeed": 300.0, "EntryFxScale": 1.0, "StrokeFxScale": 1.0, "BubbleDepth": 10.0,
+                    # 30.10. nasse Haut: bei 100 % nass Rauheit × 0,15, Glanz × 2,5
+                    "WetSkinRoughness": 0.15, "WetSkinSpecular": 2.5,
                     # Unterwasser-Bild (Werte gehen in MPC_AshUnderwater): Wellen-Verzerrung, Weichzeichner, stärkstes Abdunkeln
                     "UnderwaterDistort": 0.004, "UnderwaterBlur": 1.0,
                     "UnderwaterMaxDark": 0.8,
@@ -57,6 +66,10 @@ DEFAULTS = {
                     "ContainerIDs": ["Ash_Waterskin", "Ash_ClayJug", "Usable_WaterJar", "Usable_WateringCan"], "FillStations": ["Well", "WaterStorage"],
                     "LeakIDs": ["Ash_Waterskin"], "LeakSeconds": 2400.0, "LastLeakPeriod": -1},
     # Unterwasser-Aussehen: Farbe, Sichtweite (m), Abdunkeln je Meter Tauchtiefe – Vorgaben je Wassertyp in Tools/water_presets.py
+    # 30.10. Treiben: schwebt bei halbem Eintauchen (Auftrieb 2), Mitte 5 cm unter dem Spiegel, Strömung wie Schwimmer (150 cm/s × FlowInput);
+    # Bremsen 16 = etwa kritisch gedämpft bei 30 cm Eintauchbereich (sonst federt der Gegenstand aus dem Wasser)
+    "AC_AshFloat": {"SurfaceTopOffset": 32.0, "FloatSurfaceOffset": 5.0, "FloatDepth": 30.0, "FloatBuoyancy": 2.0, "FloatDrag": 16.0,
+                    "FloatAngularDrag": 2.0, "FloatFlowGain": 1.5, "FlowSpeed": 150.0},
     "BP_AshWaterVolume": {"WaterType": "Teich", "WaterQuality": "Sauber", "bDrinkable": True, "WaterTemperatureOverride": -999.0, "bPluginUnderwater": False, "FlowInput": 0.0,
                           "UnderwaterTint": unreal.LinearColor(0.30, 0.55, 0.45, 1.0), "UnderwaterVisibility": 12.0, "UnderwaterDarkPerMeter": 0.06},
 }
@@ -131,7 +144,7 @@ for h in sds.k2_gather_subobject_data_for_blueprint(bp):
 
 # Variablen, die je Instanz im Level einstellbar sein müssen (Details-Fenster, Werkzeuge)
 INSTANCE_EDITABLE = {"BP_AshWaterVolume": ["WaterType", "WaterQuality", "bDrinkable", "WaterTemperatureOverride",
-                                           "UnderwaterTint", "UnderwaterVisibility", "UnderwaterDarkPerMeter", "bPluginUnderwater", "FlowInput"]}
+                                           "UnderwaterTint", "UnderwaterVisibility", "UnderwaterDarkPerMeter", "bPluginUnderwater", "FlowInput", "WaveSource"]}
 for folder, name, parent in ASSETS:
     bp = unreal.load_asset(f"{folder}/{name}")
     for var in INSTANCE_EDITABLE.get(name, []):

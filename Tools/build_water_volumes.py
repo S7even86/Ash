@@ -257,8 +257,9 @@ if RANGE is None:
         so, se = mb.get_world_location(), mb.get_scaled_box_extent()
         level = sea.get_actor_location().z
         # Unterwasser-Bild: das von Oceanology (Box braucht Abfrage-Kollision, siehe wasser_plugins.py)
-        pair("AshWater_Meer", unreal.Vector(so.x, so.y, level), unreal.Rotator(), se.x * 2, se.y * 2, level - MEER_BODEN + EXTRA_DEPTH,
-             "Meer", "Salzig", "Ash/Wasser", True)
+        _, sea_bp = pair("AshWater_Meer", unreal.Vector(so.x, so.y, level), unreal.Rotator(), se.x * 2, se.y * 2, level - MEER_BODEN + EXTRA_DEPTH,
+                         "Meer", "Salzig", "Ash/Wasser", True)
+        sea_bp.set_editor_property("WaveSource", sea)                # 30.10.: Schwimmer treiben auf den Oceanology-Wellen (AC_AshWater.WaveBob)
         floor = eas.spawn_actor_from_class(unreal.BlockingVolume, unreal.Vector(so.x, so.y, MEER_BODEN - 100.0), unreal.Rotator())
         floor.set_actor_scale3d(unreal.Vector(se.x / 100, se.y / 100, 1.0))   # Grund-Pinsel ist 200 cm groß
         floor.set_editor_property("is_spatially_loaded", False)

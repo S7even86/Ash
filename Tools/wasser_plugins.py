@@ -71,6 +71,8 @@ def fertig(a):
 
 # ---------------------------------------------------------------- Fluss
 fluss = spawn("/Riverology_Plugin/Advanced/Blueprints/BP_Riverology", "Ash_Fluss", unreal.Vector(FLUSS_X0 * 100, fluss_y(FLUSS_X0) * 100, SPIEGEL))
+# 30.10.: eigener Auftrieb von Riverology aus (trieb Gegenstände mit 4 m/s davon); Gegenstände treiben über AC_AshFloat wie in Meer und See
+fluss.set_editor_property("Enable Buoyancy", False)
 sp = fluss.get_component_by_class(unreal.SplineComponent)
 sp.clear_spline_points(False)
 x = FLUSS_X0

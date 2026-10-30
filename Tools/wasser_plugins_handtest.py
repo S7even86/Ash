@@ -10,7 +10,9 @@ VORWORT = ("Karte L_AshTests_V2 (Ash/Dev/Maps) öffnen, Play mit 2 Spielern als 
            "Alle Spielregeln (Schwimmen, Luft, Ausdauer, Nässe, Kälte, Trinken, Füllen) laufen über das bisherige Ash-Wassersystem. "
            "Bei „falsch“ bitte kurz notieren, was nicht stimmt.")
 BILDER = [("Wasser_Fluss_Ufer.png", "Fluss vom Ufer"), ("Wasser_Meer_weit.png", "Strand und Meer"),
-          ("Wasser_Badeteich.png", "Badeteich als See"), ("Wasser_Fluss_unter.png", "Unter Wasser im Fluss")]
+          ("Wasser_Badeteich.png", "Badeteich als See"), ("Wasser_Fluss_unter.png", "Unter Wasser im Fluss"),
+          ("Wasser_Spritzer.png", "Spritzer beim Sprung (30.10.)"), ("Wasser_Nass_Vergleich.png", "Haut nass (links) und trocken (rechts)"),
+          ("Wasser_Ufer_Wind.png", "Meer bei starkem Wind (Probe, Beaufort 6)"), ("Wasser_Schild_Meer.png", "Schild am Strand")]
 PUNKTE = [  # (Ort, So geht's, Erwartet)
     ("Fluss, Aussehen", "Vom Dorf nach Süden gehen und am Ufer entlang laufen", "Fließendes Wasser mit Schaum, keine dunklen Kleckse, das Ufer schließt ohne Lücken an"),
     ("Fluss, Schwimmen", "Ins Wasser gehen, schwimmen, tauchen (Strg), wieder auftauchen", "Ab etwa 1 m Tiefe schwimmt man, Luft sinkt nur beim Tauchen, Ausdauer sinkt beim Schwimmen"),
@@ -32,6 +34,18 @@ PUNKTE = [  # (Ort, So geht's, Erwartet)
      "Im Fluss treibt man ohne Taste langsam nach Osten (etwa 0,5 m/s), gegen den Strom kommt man langsamer voran, mit dem Strom nicht schneller als sonst; im Badeteich und im Meer treibt nichts. Ist die Stärke richtig?"),
     ("Wasser-Töne", "Am Fluss stehen, zum Strand gehen, zum Badeteich gehen; dann im Fluss schwimmen, schnell schwimmen (Umschalt), tauchen; vom Steg ins Wasser springen; zweiten Spieler schwimmen lassen und zuhören",
      "Fluss rauscht am Ufer, am Strand Brandung, am Badeteich leises Plätschern (jeweils mit Abstand leiser). Beim Schwimmen an der Oberfläche platscht es im Takt der Züge, schneller öfter, getaucht nicht, beim Treiben ohne Taste nicht; Sprung ins Wasser: Platscher (ESRPG). Den Mitspieler hört man auch. Lautstärke passend?"),
+    ("Auf den Wellen treiben", "Am blauen Schild „Meer“ am Strand ins Meer gehen, ohne Taste an der Oberfläche liegen bleiben und auf die Wellen schauen; dann tauchen; danach im Badeteich und im Fluss an der Oberfläche liegen",
+     "Im Meer hebt und senkt sich der Blick sanft mit den Wellen (bis etwa ±25 cm), der Kopf taucht nicht durch Wellenberge ein; getaucht ruhig; im Badeteich und Fluss kein Schaukeln. Fühlt es sich gut an oder zu stark/zu schwach?"),
+    ("Spritzer und Blasen", "Vom Steg oder aus 3 m Höhe ins Wasser springen; an der Oberfläche schwimmen; tauchen und nach oben schauen; zweiter Spieler macht dasselbe",
+     "Beim Sprung ein großer Spritzer am Wasserspiegel, bei Schwimmzügen kleine Spritzer im Takt des Platschens, getaucht steigen Blasen vom Kopf auf und verschwinden beim Auftauchen; beim Mitspieler sieht man dasselbe"),
+    ("Waten", "Langsam und schnell durch knietiefes Wasser am Strand und am Flussufer laufen, dann an Land",
+     "Im Wasser platschen die Schritte (ESRPG-Wasserschritte), an Land wieder normale Schritte"),
+    ("Nasse Haut", "Schwimmen, an Land gehen, Figur von vorne ansehen (Kamera umschalten, V); einige Minuten warten",
+     "Nach dem Schwimmen glänzt die Haut (Körper und Gesicht) feucht und wird mit dem Trocknen (Anzeige „nass“) wieder matt; beim Mitspieler gleich. Kleidung glänzt nicht mit"),
+    ("Gegenstände treiben", "Am Strand, im Badeteich und am Fluss je einen Gegenstand aus dem Inventar ins Wasser werfen; zweiter Spieler schaut zu",
+     "Gegenstände sinken nicht, sondern treiben an der Oberfläche; im Meer heben und senken sie sich mit den Wellen, im Fluss treiben sie langsam flussabwärts, im Teich bleiben sie liegen; aufheben mit E geht; beim Mitspieler an derselben Stelle"),
+    ("Ufer", "Am Strand stehen und die Wasserlinie entlang schauen",
+     "Ruhiges Auslaufen am Ufer. Bei leichter Brise (jetzt) keine Brandungswellen – die kommen erst mit stärkerem Wind (Bild „Meer bei starkem Wind“, später mit dem Wetter)"),
 ]
 e = html.escape
 md = ["# Handtest Wasser-Plugins (29.10.2026)", "", VORWORT, "", "Seite: (Link folgt nach dem Veröffentlichen)", ""]

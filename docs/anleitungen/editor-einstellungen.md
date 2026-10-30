@@ -1625,7 +1625,7 @@ S7even 15.10.: **nur Easy Swim** (Alid0n, gekauft), keine Schwimm-Animationen au
 **nicht** eingebaut – Spielablauf (Ausdauer, Luft, Nässe, Kälte) bleibt `AC_AshWater`/`BP_AshWaterVolume`.
 
 - **Woher:** Lager `/Game/Vendor/EasySwim` → Ash `Content/Vendor/EasySwim` (nur `Animations` + Übungsfigur, von Git ignoriert wie alle
-  Vendor-Pakete). Umgerechnet aufs MetaHuman nach `Characters/Animations/Bewegung/MH/*_MH` (24 Animationen, alle auf der Stelle, dazu
+  Vendor-Pakete; seit 30.10. auch `WaterVisuals/EpicContent` mit den Spritzer-Effekten). Umgerechnet aufs MetaHuman nach `Characters/Animations/Bewegung/MH/*_MH` (24 Animationen, alle auf der Stelle, dazu
   `BS_SwimLocked_MH`, `BS_Swim_MH`, `BS_VerticalSwim_MH`): `Tools/bewegung_setup.py easyswim` (darf erneut laufen, rechnet nur Fehlendes).
 - **Weiche:** `ABP_AshFigur` → AnimGraph, **hinter** der Jess-Schicht (die alte Jess-Schwimm-Zustandsmaschine läuft noch, wird aber
   überdeckt): `AshSchwimmAn` ? (`AshSchwimmTief` ? (`AshSchwimmSenkrecht` ? BS_VerticalSwim : BS_Swim) : BS_SwimLocked) : bisher.
@@ -2770,6 +2770,13 @@ Beide Plugins liegen im Engine-Plugin-Ordner (`Engine/Plugins/Marketplace`) und 
 | Unterwasser-Bereich des Meeres oder Sees | Bauteil `UnderwaterBoxVolume` (Lage und Größe bleiben erhalten, solange Infinity aus ist) |
 | Unterwasser-Bild: Plugin oder eigenes | Wasserfläche `BP_AshWaterVolume` › **bPluginUnderwater** (an = Bild vom Plugin, aus = eigenes nach Wassertyp) |
 | Salzwasser-Durst | `AC_AshWater` › Class Defaults › **SaltThirst** (−10) |
-| Prüfungen | `Tools/run_check.sh "Tools/check_water.py v2_fluss" ASH-WATERCHECK` (ebenso `v2_meer`, `v2_see`, `v2_koop`) |
+| Strömung im Fluss (Schwimmer und Gegenstände) | Wasserfläche `BP_AshWaterVolume` › **FlowInput** (Fluss 0,35 aus `Tools/water_presets.py`) |
+| Auf den Wellen treiben (nur Bild, eigener Spieler) | `AC_AshWater` › **WaveBobMax** (40 cm), **WaveBobMaxDepth** (120 cm), **WaveBobSpeed** (6); welches Gewässer Wellen gibt: Wasserfläche › **WaveSource** (Meer = `Ash_Meer`) |
+| Spritzer, Tauchblasen | `AC_AshWater` › **EntrySplashSpeed** (300 cm/s), **EntryFxScale**, **StrokeFxScale**, **BubbleDepth** (10 cm); Effekte Easy Swim `P_BigSplash`/`P_SmallSplash`, Blasen Oceanology `NS_Head_Bubbles` |
+| Nasse Haut | `AC_AshWater` › **WetSkinRoughness** (0,15), **WetSkinSpecular** (2,5) bei 100 % Nässe |
+| Gegenstände treiben | `/Game/Ash/Systems/Water/AC_AshFloat` › **FloatBuoyancy**, **FloatDepth**, **FloatDrag**, **FloatFlowGain**, **FlowSpeed**; Riverology-Auftrieb am Fluss bleibt aus (`Ash_Fluss` › **Enable Buoyancy**) |
+| Ufer (ruhige Wellen im Flachen, Schaum bei Wind) | Actor `Ash_OceanManager` (Ordner Ash/Wasser), neu setzen mit `Tools/wasser_ufer.py`; Schaum: `Ash_Meer` › Foam › **DistanceFields** |
+| Wasser-Töne | `Tools/wasser_toene.py` (AmbientSounds `AshTon_*`) |
+| Prüfungen | `Tools/run_check.sh "Tools/check_water.py v2_fluss" ASH-WATERCHECK` (ebenso `v2_meer`, `v2_see`, `v2_koop`, `v2_stroemung`, `v2_ton`, `v2_welle`, `v2_fx`, `v2_nass`, `v2_treiben`, `v2_ufer`, `v2_leistung`) |
 
 Infinity am Meer immer aus lassen: Ein unendliches Meer läge auch im Teich und im Flussbett.

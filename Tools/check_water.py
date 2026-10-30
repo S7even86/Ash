@@ -40,6 +40,19 @@
 #              Brandung am Strand und Plätschern am Badeteich spielen
 #   v2_stroemung – 29.10.: ohne Eingabe treibt die Figur im Fluss flussabwärts, im Badeteich nicht; der Mitspieler treibt auch,
 #              Server und sein Fenster bleiben beisammen
+#   v2_fx    – 30.10.: Sprung ins Meer -> großer Spritzer (beim Host und im Fenster des Mitspielers gezählt), getaucht Kopfblasen
+#              am Kopf, aufgetaucht weg; watend erkennt der ESRPG-Schritt Wasser (Platsch-Schritt), an Land nicht; Kontrollbilder
+#              Ash/Saved/Screenshots/WindowsEditor (Spritzer vom Strand aus)
+#   v2_nass  – 30.10.: nasse Haut: bei 100 % Nässe Rauheit/Glanz der MetaHuman-Haut (Körper, Gesicht) × 0,4 / × 1,6, auch im Fenster
+#              des Mitspielers; trocken wieder 1; Kontrollbilder trocken/nass
+#   v2_treiben – 30.10.: herausgefallene Gegenstände (BP_Item mit Physik, AC_AshFloat) treiben an der Oberfläche von Meer,
+#              Badeteich und Fluss statt zu sinken; im Fluss nimmt die Strömung sie mit, im Teich nicht; beim Mitspieler gleiche Lage
+#   v2_ufer  – 30.10.: Oceanology-Manager (Tools/wasser_ufer.py) gibt beim Spielstart Meer und See die Höhenaufnahme der Küste
+#              (RVT.T_Heightmap gesetzt); Kontrollbilder vom Strand (aufs Meer, die Uferlinie entlang)
+#   v2_leistung – 30.10.: Bildzeit am Strand mit Blick über Meer und Dorf, je 3 s: alles Wasser, ohne Meer, ohne Meer+Fluss,
+#              ohne Wasser (nur Messung; Bildrate kurz ohne Grenze, danach zurück)
+#   v2_welle – 30.10.: im Meer folgt der Körper der eigenen Figur der Oceanology-Wellenhöhe (AC_AshWater.WaveBob), getaucht und
+#              im Badeteich nicht, an Land wieder auf der Grundlage; beim Mitspieler im eigenen Fenster ja, beim Host unberührt
 # Teile mit tal_ laufen auf L_AshValley (Strecke der Flusslinie: STRETCH), v2_ auf L_AshTests_V2, alle anderen auf L_AshTests_V2.
 # Speichert nichts.
 import sys
@@ -60,6 +73,13 @@ if not ues.get_editor_world().get_path_name().startswith(MAP):
         raise RuntimeError(f"{TAG}: ungespeicherte Karten-Änderungen ({dirty})")
     les.load_level(MAP)
 st = {"t": 0.0, "step": 0, "errs": [], "m": {}}
+# Teile mit Mitspieler brauchen Play mit 2 Spielern (30.10.: die Einstellung stand auf 1, z. B. nach Tools/shots_uds.py);
+# danach wird der alte Wert zurückgesetzt (finish)
+import json as _json
+_CFG, _SEC = unreal.get_default_object(unreal.ConfigSettingsToolset), ("Editor", "LevelEditor", "PlayIn")
+_CLIENTS = _json.loads(_CFG.call_method("GetSectionPropertyValues", (*_SEC, ["PlayNumberOfClients"])))["PlayNumberOfClients"]
+if PART in ("v2_koop", "v2_stroemung", "v2_ton", "v2_welle", "v2_fx", "v2_nass", "v2_treiben") and _CLIENTS != 2:
+    _CFG.call_method("SetSectionProperties", (*_SEC, _json.dumps({"PlayNumberOfClients": 2})))
 
 
 def err(text):
@@ -1735,6 +1755,385 @@ def v2_ton_ambient_check():
         err(f"Ton {label} spielt nicht")
 
 
+def fx_counts(ch):
+    c = wcomp(ch)
+    return c.get_editor_property("EntryFxCount"), c.get_editor_property("bBubbles"), c.get_editor_property("BubbleCount")
+
+
+def mate_view_of_host():
+    # Kopie der Host-Figur im Fenster des Mitspielers
+    w = worlds()[1]
+    me = mate_local()
+    hp = host().get_actor_location()
+    o = [p for p in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Character) if p != me and part(p, "AshWater")]
+    return min(o, key=lambda p: (p.get_actor_location() - hp).length()) if o else None
+
+
+def v2_fx_jump():
+    ch = host()
+    x, y = V2_ORTE["meer"]
+    st["m"]["fx0"] = (fx_counts(ch)[0], fx_counts(mate_view_of_host())[0])
+    v2_put(ch, x, y, 8.0)                      # 8 m über dem Wasser fallen lassen (> 3 m/s beim Eintauchen)
+
+
+def v2_fx_jump_check():
+    ch = host()
+    h, m = fx_counts(ch)[0] - st["m"]["fx0"][0], fx_counts(mate_view_of_host())[0] - st["m"]["fx0"][1]
+    print(f"{TAG} Fx Sprung ins Meer: Spritzer beim Host {h}, im Fenster des Mitspielers {m}, Modus {mode(ch)[-12:]}")
+    if h != 1 or m != 1:
+        err(f"Fx: Sprung ins Meer gibt Spritzer Host {h} / Mitspieler-Fenster {m}, erwartet je 1")
+
+
+def v2_fx_dive():
+    p = host().get_actor_location()
+    st["hold_abs"] = (st["t"] + 3.0, unreal.Vector(p.x, p.y, -300.0))
+
+
+def v2_fx_dive_check(unter):
+    def f():
+        ch = host()
+        e, b, n = fx_counts(ch)
+        fx = wcomp(ch).get_editor_property("BubblesFx")
+        an = bool(fx) and fx.is_active() and fx.get_attach_socket_name() == "head"
+        print(f"{TAG} Fx {'getaucht' if unter else 'aufgetaucht'}: Blasen {b}, Effekt aktiv am Kopf {an}, bisher {n}x angelegt, Kopf z {ch.get_editor_property('mesh').get_socket_location('head').z / 100:.2f} m")
+        if unter and not (b and an):
+            err(f"Fx: getaucht keine Kopfblasen (Blasen {b}, Effekt am Kopf {an})")
+        if not unter and (b or an):
+            err(f"Fx: aufgetaucht noch Kopfblasen (Blasen {b}, Effekt {an})")
+    return f
+
+
+def v2_fx_up():
+    x, y = V2_ORTE["meer"]
+    v2_put(host(), x, y, 0.5)
+
+
+def v2_fx_step(ort):
+    # ESRPG-Schritt-Bauteile der Figur (je Fuß eins): Untergrund prüfen, 4. Wert = Platscher
+    def f():
+        ch = host()
+        if ort == "land":
+            v2_put(ch, 120.0, 0.0, 3.0)
+        else:
+            x, y = V2_FLACH[ort]
+            v2_put(ch, x, y, 0.6)
+        st["m"]["step"] = ort
+    return f
+
+
+def v2_fx_step_check():
+    ch, ort = host(), st["m"]["step"]
+    fs = [c for c in ch.get_components_by_class(unreal.ActorComponent) if "Footstep" in c.get_class().get_name()]
+    res = [c.call_method("CheckSurface") for c in fs]
+    splash = [bool(r[3]) for r in res if r and r[0]]
+    print(f"{TAG} Fx Schritt {ort}: {len(fs)} Schritt-Bauteile, Platscher {splash}, Modus {mode(ch)[-12:]}")
+    if not splash:
+        err(f"Fx Schritt {ort}: kein Untergrund gefunden")
+    elif ort == "land" and any(splash):
+        err(f"Fx Schritt an Land meldet Wasser {splash}")
+    elif ort != "land" and not all(splash):
+        err(f"Fx Schritt {ort} (watend) erkennt kein Wasser {splash}")
+
+
+def v2_fx_bild_start():
+    # vom Strand aufs Meer schauen; Spritzer werden 6 m vor der Figur wiederholt gesetzt
+    ch = host()
+    v2_put(ch, 163.0, 0.0, 2.0)
+    pc_of(ch).set_control_rotation(unreal.Rotator(roll=0.0, pitch=-12.0, yaw=0.0))
+    st["m"]["bild"] = 0
+
+
+def v2_fx_bild(name, fx, scale):
+    def f():
+        w = worlds()[0]
+        sys_ = unreal.load_asset(f"/Game/Vendor/EasySwim/WaterVisuals/EpicContent/{fx}")
+        unreal.GameplayStatics.spawn_emitter_at_location(w, sys_, unreal.Vector(16900.0, 0.0, -50.0), unreal.Rotator(), unreal.Vector(scale, scale, scale))
+        st["m"]["shot"] = (st["t"] + (0.2 if fx == "P_SmallSplash" else 0.35), name)
+    return f
+
+
+def fx_shot_run():
+    s_ = st["m"].get("shot") if st.get("m") else None
+    if s_ and st["t"] >= s_[0]:
+        st["m"]["shot"] = None
+        unreal.SystemLibrary.execute_console_command(worlds()[0], "HighResShot 1280x720")
+        print(f"{TAG} Fx Bild {s_[1]} aufgenommen")
+
+
+def haut(ch):
+    # (Rauheit, Glanz) je Haut-Material (Körper, Gesicht) der Figur
+    out = []
+    for c in ch.get_components_by_class(unreal.SkeletalMeshComponent):
+        for i in range(c.get_num_materials()):
+            m = c.get_material(i)
+            if isinstance(m, unreal.MaterialInstanceDynamic) and m.get_base_material().get_name() in ("M_AshSkinBaked", "M_AshFaceBaked", "M_skin_unified_baked"):
+                out.append((c.get_name(), round(m.get_scalar_parameter_value("Roughness Global Multiply Post-Bake"), 2),
+                            round(m.get_scalar_parameter_value("Specular Global Multiply Post-Bake"), 2)))
+    return out
+
+
+def v2_nass_start():
+    ch = host()
+    v2_put(ch, 163.0, 0.0, 2.0)
+    pc_of(ch).set_control_rotation(unreal.Rotator(roll=0.0, pitch=-10.0, yaw=180.0))
+    wcomp(ch).call_method("DebugSetWetness", (0.0,))
+
+
+def v2_nass_set(wert, bild):
+    def f():
+        wcomp(host()).call_method("DebugSetWetness", (wert,))
+        st["m"]["shot"] = (st["t"] + 1.0, bild)
+    return f
+
+
+def v2_nass_check(soll_r, soll_s):
+    def f():
+        r, sp = soll_r, soll_s
+        if r is None:                                              # nass: Tuning-Werte des Bauteils
+            r, sp = (round(wcomp(host()).get_editor_property(n), 2) for n in ("WetSkinRoughness", "WetSkinSpecular"))
+        h, m = haut(host()), haut(mate_view_of_host())
+        print(f"{TAG} Nass {r}/{sp}: Host {h}; im Fenster des Mitspielers {m}")
+        teile = {x[0] for x in h}
+        if len(teile) < 2:
+            err(f"Nass: Haut nicht an Körper und Gesicht gefunden ({sorted(teile)})")
+        for name, xs in (("Host", h), ("Mitspieler-Fenster", m)):
+            bad = [x for x in xs if abs(x[1] - r) > 0.05 or abs(x[2] - sp) > 0.05]
+            if not xs or bad:
+                err(f"Nass {name}: Haut erwartet Rauheit {r} / Glanz {sp}, ist {bad or 'keine'}")
+    return f
+
+
+ITEM_C = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Items/BP_Item"
+
+
+def treib_items(w):
+    return list(unreal.GameplayStatics.get_all_actors_of_class(w, unreal.load_asset(ITEM_C).generated_class()))
+
+
+def treib_row(a):
+    return str(a.get_editor_property("ItemHandle").get_editor_property("row_name"))
+
+
+def v2_treib_start():
+    # drei Gegenstände mit verschiedenen Zeilen aus der Karte nehmen und 1,5 m über Meer, Badeteich und Fluss fallen lassen
+    seen, pick = set(), []
+    for a in sorted(treib_items(worlds()[0]), key=treib_row):
+        if treib_row(a) not in seen:
+            seen.add(treib_row(a)); pick.append(a)
+        if len(pick) == 3:
+            break
+    st["m"]["treib"] = []
+    for a, ort in zip(pick, ("meer", "see", "fluss")):
+        x, y = V2_ORTE[ort]
+        a.set_actor_location(unreal.Vector(x * 100 + 300.0, y * 100, 100.0), False, True)
+        a.get_editor_property("root_component").set_simulate_physics(True)
+        st["m"]["treib"].append((a, ort, treib_row(a)))
+    print(f"{TAG} Treiben: {[(r, o) for _, o, r in st['m']['treib']]}")
+
+
+def treib_run():
+    # Höhen des Meer-Gegenstands zwischen Messbeginn und Prüfung (Wellen heben und senken ihn)
+    tr = st["m"].get("treib") if st.get("m") else None
+    if tr and "treib0" in st["m"]:
+        st["m"].setdefault("meer_z", []).append(tr[0][0].get_actor_location().z)
+
+
+def v2_treib_mark():
+    st["m"]["treib0"] = [a.get_actor_location() for a, _, _ in st["m"]["treib"]]
+
+
+def v2_treib_check():
+    mz = st["m"].get("meer_z", [0.0])
+    print(f"{TAG} Treiben Meer-Welle: Höhe {min(mz) / 100:.2f}..{max(mz) / 100:.2f} m in {len(mz)} Bildern")
+    if max(mz) - min(mz) < 5.0:
+        err(f"Treiben Meer: Gegenstand geht nicht mit den Wellen (Spanne {max(mz) - min(mz):.1f} cm)")
+    for (a, ort, r), p0 in zip(st["m"]["treib"], st["m"]["treib0"]):
+        p = a.get_actor_location()
+        body = a.get_editor_property("root_component")
+        v = body.get_physics_linear_velocity()
+        w = v2_water(a)
+        fwd = w.get_actor_forward_vector()
+        along = ((p.x - p0.x) * fwd.x + (p.y - p0.y) * fwd.y) / 100
+        side = abs((p.x - p0.x) * fwd.y - (p.y - p0.y) * fwd.x) / 100
+        cli = [c for c in treib_items(worlds()[1]) if treib_row(c) == r]
+        gap = min(((c.get_actor_location() - p).length() for c in cli), default=9999.0) / 100
+        fl = part(a, "AshFloat")
+        inw = fl.get_editor_property("bInWater") if fl else None
+        print(f"{TAG} Treiben {ort} ({r}): Höhe {p.z / 100:.2f} m, in 4 s {along:.2f} m flussabwärts / {side:.2f} m quer, "
+              f"Tempo senkrecht {v.z / 100:.2f} m/s, im Wasser {inw}, beim Mitspieler {gap:.2f} m daneben")
+        if fl is None:
+            err(f"Treiben {ort}: BP_Item hat kein Bauteil AshFloat")
+        if not -1.1 <= p.z / 100 <= -0.1 or (ort != "meer" and abs(v.z) > 30.0):     # im Meer hebt und senkt die Welle
+            err(f"Treiben {ort}: Gegenstand schwimmt nicht an der Oberfläche (Höhe {p.z / 100:.2f} m, senkrecht {v.z / 100:.2f} m/s)")
+        if ort == "fluss" and along < 1.0:
+            err(f"Treiben Fluss: Strömung nimmt den Gegenstand nicht mit ({along:.2f} m in 4 s)")
+        if ort != "fluss" and (abs(along) > 0.6 or side > 0.6):
+            err(f"Treiben {ort}: Gegenstand treibt im stehenden Wasser davon ({along:.2f} / {side:.2f} m)")
+        if gap > 0.5:
+            err(f"Treiben {ort}: beim Mitspieler {gap:.2f} m woanders")
+
+
+def v2_ufer_check():
+    w = worlds()[0]
+    z = []
+    for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.OceanologyWaterParent):
+        rvt = a.get_editor_property("rvt")
+        hm = rvt.get_editor_property("t_heightmap")
+        z.append((a.get_actor_label(), hm.get_name() if hm else None, round(rvt.get_editor_property("water_z_min"))))
+    print(f"{TAG} Ufer: Höhenaufnahme je Gewässer {z}")
+    if not z or any(h is None for _, h, _ in z):
+        err(f"Ufer: Gewässer ohne Höhenaufnahme {z}")
+
+
+def v2_ufer_blick(yaw, pitch, name):
+    def f():
+        ch = host()
+        v2_put(ch, 163.0, -30.0, 2.0)
+        pc_of(ch).set_control_rotation(unreal.Rotator(roll=0.0, pitch=pitch, yaw=yaw))
+        st["m"]["shot"] = (st["t"] + 1.5, name)
+    return f
+
+
+LEIST = [("alles Wasser", []), ("ohne Meer", ["Ash_Meer"]), ("ohne Meer und Fluss", ["Ash_Meer", "Ash_Fluss"]),
+         ("ohne Wasser", ["Ash_Meer", "Ash_Fluss", "Ash_Badeteich"])]
+
+
+def leist_run(dt):
+    m = st.get("m", {})
+    if m.get("leist_on"):
+        m.setdefault("leist_dt", []).append(dt)
+
+
+def v2_leist_start():
+    w = worlds()[0]
+    st["m"]["maxfps"] = unreal.SystemLibrary.get_console_variable_float_value("t.MaxFPS")
+    unreal.SystemLibrary.execute_console_command(w, "t.MaxFPS 1000")
+    ch = host()
+    v2_put(ch, 150.0, -20.0, 3.0)
+    pc_of(ch).set_control_rotation(unreal.Rotator(roll=0.0, pitch=-8.0, yaw=60.0))
+    st["m"]["leist"] = []
+
+
+def v2_leist_stage(i):
+    def f():
+        w = worlds()[0]
+        name, hide = LEIST[i]
+        for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor):
+            if a.get_actor_label() in ("Ash_Meer", "Ash_Fluss", "Ash_Badeteich"):
+                a.set_actor_hidden_in_game(a.get_actor_label() in hide)
+        st["m"]["leist_dt"] = []
+        st["m"]["leist_on"] = False
+        st["m"]["leist_name"] = name
+    return f
+
+
+def v2_leist_measure():
+    st["m"]["leist_on"] = True
+
+
+def v2_leist_note():
+    xs = sorted(st["m"].get("leist_dt", []))[2:-2] or [0.0]
+    ms = sum(xs) / len(xs) * 1000
+    st["m"]["leist"].append((st["m"]["leist_name"], ms))
+    st["m"]["leist_on"] = False
+    print(f"{TAG} Leistung {st['m']['leist_name']}: {ms:.2f} ms je Bild ({1000 / max(ms, 0.01):.0f} Bilder/s, {len(xs)} Bilder)")
+
+
+def v2_leist_end():
+    unreal.SystemLibrary.execute_console_command(worlds()[0], f"t.MaxFPS {st['m']['maxfps']:.0f}")
+    r = dict(st["m"]["leist"])
+    print(f"{TAG} Leistung Anteile: Meer {r['alles Wasser'] - r['ohne Meer']:.2f} ms, Fluss {r['ohne Meer'] - r['ohne Meer und Fluss']:.2f} ms, "
+          f"Badeteich {r['ohne Meer und Fluss'] - r['ohne Wasser']:.2f} ms; MaxFPS zurück auf {st['m']['maxfps']:.0f}")
+
+
+def v2_ufer_blick_von(x, y, yaw, pitch, name):
+    def f():
+        ch = host()
+        v2_put(ch, x, y, 2.0)
+        pc_of(ch).set_control_rotation(unreal.Rotator(roll=0.0, pitch=pitch, yaw=yaw))
+        st["m"]["shot"] = (st["t"] + 1.5, name)
+    return f
+
+
+def welle_state(ch):
+    # (Versatz in AC_AshWater, Körper-Höhe über der Grundlage, Soll = Wellenhöhe über dem ruhigen Spiegel −50 cm, ±WaveBobMax)
+    off = wcomp(ch).get_editor_property("WaveBobOffset")
+    rel = ch.get_editor_property("mesh").get_editor_property("relative_location").z - ch.get_base_translation_offset().z
+    sea = [a for a in unreal.GameplayStatics.get_all_actors_of_class(ch.get_world(), unreal.OceanologyWaterParent) if a.get_actor_label() == "Ash_Meer"]
+    soll = sea[0].get_editor_property("wave_solver").get_wave_height_at_location(ch.get_actor_location()).z + 50.0 if sea else 0.0
+    return off, rel, max(-40.0, min(40.0, soll))
+
+
+def welle_run():
+    # sammelt jedes Bild (v2_welle) für st["welle"] = [Figur, Liste]
+    w = st.get("welle")
+    if w:
+        w[1].append(welle_state(w[0]))
+
+
+def v2_welle_start(who, ort, dz=1.0, dive=False):
+    def f():
+        ch = host() if who == "host" else mate_server()
+        x, y = V2_ORTE[ort]
+        v2_put(ch, x, y + (4.0 if who == "mate" else 0.0), dz)
+        st["m"]["welle"] = (who, ort, dive)
+        st["welle"] = None
+    return f
+
+
+def v2_welle_mark():
+    who, ort, dive = st["m"]["welle"]
+    if dive:
+        p = host().get_actor_location()
+        st["hold_abs"] = (st["t"] + 4.0, unreal.Vector(p.x, p.y, -250.0))
+    # gemessen wird die Figur so, wie ihr steuernder Rechner sie sieht: Host in seiner Welt, Mitspieler in seinem Fenster
+    st["welle"] = [host() if who == "host" else mate_local(), []]
+
+
+def v2_welle_check(bewegt):
+    def f():
+        who, ort, dive = st["m"]["welle"]
+        ch, xs = st["welle"]
+        st["welle"] = None
+        n = len(xs)
+        spanne = max(x[0] for x in xs) - min(x[0] for x in xs) if n else 0.0
+        folgt = sum(abs(x[0] - x[2]) for x in xs[n // 2:]) / max(n - n // 2, 1)      # zweite Hälfte (Einschwingen vorbei)
+        koerper = max((abs(x[0] - x[1]) for x in xs), default=99.0)
+        if koerper > 0.5:
+            i = max(range(n), key=lambda k: abs(xs[k][0] - xs[k][1]))
+            print(f"{TAG} Welle Abweichung bei Bild {i}: {[tuple(round(v, 2) for v in x) for x in xs[max(i - 2, 0):i + 3]]}")
+        letzt = xs[-1] if xs else (99.0, 99.0, 0.0)
+        txt = (f"{ort}{' getaucht' if dive else ''} ({'Mitspieler, sein Fenster' if who == 'mate' else 'Host'}): {n} Bilder, Versatz "
+               f"{min(x[0] for x in xs) if n else 0:.1f}..{max(x[0] for x in xs) if n else 0:.1f} cm (Spanne {spanne:.1f}), Abstand zur Welle "
+               f"{folgt:.1f} cm, Körper weicht {koerper:.2f} cm vom Versatz ab, zuletzt Versatz {letzt[0]:.1f} / Körper {letzt[1]:.1f}, Modus {mode(ch)[-12:]}")
+        print(f"{TAG} Welle {txt}")
+        if n < 20:
+            err(f"Welle {ort}: zu wenige Messungen ({n})")
+        if koerper > 0.5:
+            err(f"Welle {ort}: Körper-Höhe folgt dem Versatz nicht (Abweichung {koerper:.2f} cm)")
+        if bewegt:
+            if spanne < 8.0 or folgt > 8.0:
+                err(f"Welle {ort}: Körper treibt nicht mit den Wellen (Spanne {spanne:.1f} cm, Abstand zur Welle {folgt:.1f} cm)")
+        elif abs(letzt[0]) > 1.0 or abs(letzt[1]) > 1.0:
+            err(f"Welle {ort}{' getaucht' if dive else ''}: Körper sollte ruhig auf der Grundlage liegen (Versatz {letzt[0]:.1f}, Körper {letzt[1]:.1f} cm)")
+    return f
+
+
+def v2_welle_land():
+    v2_put(host(), 120.0, 0.0, 3.0)           # Strand, trocken
+    st["welle"] = None
+
+
+def v2_welle_land_check():
+    off, rel, _ = welle_state(host())
+    m, mo, mr = mate_server(), *welle_state(mate_server())[:2]
+    print(f"{TAG} Welle an Land: Host Versatz {off:.1f} / Körper {rel:.1f} cm, Modus {mode(host())[-12:]}; Mitspieler in der Host-Welt Versatz {mo:.1f} / Körper {mr:.1f} cm")
+    if abs(off) > 0.5 or abs(rel) > 0.5:
+        err(f"Welle: an Land liegt der Körper nicht auf der Grundlage (Versatz {off:.1f}, Körper {rel:.1f} cm)")
+    if abs(mo) > 0.5 or abs(mr) > 0.5:
+        err(f"Welle: beim Host ist der Körper des Mitspielers verschoben (Versatz {mo:.1f}, Körper {mr:.1f} cm)")
+
+
 PARTS = {
     # Figur watet, schaut zur Beckenmitte auf eine Stelle 40 cm unter dem Spiegel: erst Wasser als Ziel, mit Gegenstand dort der Gegenstand;
     # E hebt ihn auf, danach ist wieder das Wasser das Ziel
@@ -1784,6 +2183,23 @@ PARTS = {
                (35.0, v2_ton_swim("mate", "fluss")), (38.0, v2_ton_mark), (42.0, v2_ton_check(3, 9)),
                (42.5, v2_ton_ambient("AshTon_Brandung_0", 175.0, 0.0)), (44.5, v2_ton_ambient_check),
                (45.0, v2_ton_ambient("AshTon_Badeteich", -28.0, 72.0)), (47.0, v2_ton_ambient_check), (48.0, None)],
+    "v2_fx": [(12.0, v2_fx_jump), (15.0, v2_fx_jump_check), (15.5, v2_fx_dive), (17.5, v2_fx_dive_check(True)),
+              (18.6, v2_fx_up), (20.5, v2_fx_dive_check(False)),
+              (21.0, v2_fx_step("meer")), (22.0, v2_fx_step_check), (22.5, v2_fx_step("fluss")), (23.5, v2_fx_step_check),
+              (24.0, v2_fx_step("land")), (25.0, v2_fx_step_check),
+              (25.5, v2_fx_bild_start), (27.0, v2_fx_bild("gross", "P_BigSplash", 1.0)), (29.0, v2_fx_bild("klein", "P_SmallSplash", 1.0)),
+              (31.0, None)],
+    "v2_nass": [(12.0, v2_nass_start), (13.0, v2_nass_set(100.0, "nass")), (15.5, v2_nass_check(None, None)),
+                (16.0, v2_nass_set(0.0, "trocken")), (18.5, v2_nass_check(1.0, 1.0)), (19.0, None)],
+    "v2_treiben": [(12.0, v2_treib_start), (18.0, v2_treib_mark), (22.0, v2_treib_check), (23.0, None)],
+    "v2_ufer": [(12.0, v2_ufer_check), (12.5, v2_ufer_blick(0.0, -12.0, "ufer_meer")), (15.0, v2_ufer_blick(80.0, -15.0, "ufer_linie")), (18.0, None)],
+    "v2_leistung": [(12.0, v2_leist_start), (14.0, v2_leist_stage(0)), (15.0, v2_leist_measure), (18.0, v2_leist_note), (18.5, v2_leist_stage(1)), (19.5, v2_leist_measure), (22.5, v2_leist_note), (23.0, v2_leist_stage(2)), (24.0, v2_leist_measure), (27.0, v2_leist_note), (27.5, v2_leist_stage(3)), (28.5, v2_leist_measure), (31.5, v2_leist_note), (32.0, v2_leist_end), (32.5, None)],
+    "v2_schild": [(12.0, v2_ufer_blick_von(150.0, -30.0, 0.0, -5.0, "schild_meer")), (15.0, None)],
+    "v2_welle": [(12.0, v2_welle_start("host", "meer")), (15.0, v2_welle_mark), (19.0, v2_welle_check(True)),
+                 (19.5, v2_welle_start("host", "meer", dive=True)), (20.5, v2_welle_mark), (24.5, v2_welle_check(False)),
+                 (25.0, v2_welle_start("host", "see")), (28.0, v2_welle_mark), (31.0, v2_welle_check(False)),
+                 (31.5, v2_welle_start("mate", "meer")), (35.0, v2_welle_mark), (39.0, v2_welle_check(True)),
+                 (39.5, v2_welle_land), (42.0, v2_welle_land_check), (43.0, None)],
     "becken": [(12.0, becken_start), (15.0, becken_swim), (16.0, becken_dive), (22.0, becken_o2), (23.0, becken_heads), (25.0, becken_up), (26.0, becken_out), (29.0, becken_land), (30.0, None)],
 }
 if PART not in PARTS:
@@ -1793,11 +2209,13 @@ STEPS = PARTS[PART]
 
 def finish():
     unreal.unregister_slate_post_tick_callback(h)
+    _CFG.call_method("SetSectionProperties", (*_SEC, _json.dumps({"PlayNumberOfClients": _CLIENTS})))
     print(f"{TAG} {'PASSED' if not st['errs'] else 'FAILED'} Teil {PART} ({len(st['errs'])} Fehler)")
 
 
 def tick(dt):
     st["t"] += dt
+    leist_run(dt)
     # Prüf-Uhr = Spielzeit des Servers (Durchsicht 07.10.: dieses Skript fehlte beim Umstellen fd0289176); vor dem Play zählt
     # weiter die Slate-Zeit, ein Setzen von st["t"] von außen verankert neu
     _pw = unreal.EditorLevelLibrary.get_pie_worlds(False) if les.is_in_play_in_editor() else None
@@ -1843,6 +2261,9 @@ def tick(dt):
             sprung_run()
             heads_run()
             ton_run()
+            welle_run()
+            fx_shot_run()
+            treib_run()
             uw_mate_run()
         except Exception as e:
             err(f"Ausnahme im Lauf: {e}")

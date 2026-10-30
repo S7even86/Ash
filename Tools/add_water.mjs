@@ -116,7 +116,9 @@ if (run(1)) {
     // 29.10. Wasser-Plugins: Unterwasser-Bild kommt vom Plugin (Oceanology/Riverology), das eigene bleibt aus
     ["bPluginUnderwater", "bool", { category: "Ash|Wasser" }],
     // 29.10. Strömung: Anteil der Schwimm-Eingabe flussabwärts (Blickrichtung der Fläche), 0 = stehendes Wasser
-    ["FlowInput", "float", { category: "Ash|Wasser" }]]);
+    ["FlowInput", "float", { category: "Ash|Wasser" }],
+    // 30.10. Wellen: Oceanology-Gewässer, dessen Wellenhöhe Schwimmer an der Oberfläche mitnimmt (leer = keine Wellen)
+    ["WaveSource", { class: "/Script/Oceanology_Plugin.OceanologyWaterParent" }, { category: "Ash|Wasser" }]]);
   await call("compile_blueprint", { blueprint: { refPath: WATERVOL }, warnings_as_errors: false });
 }
 
@@ -460,6 +462,15 @@ if (run(5)) {
     // 29.10. Schwimm-Ton (WaterFx); StrokeCount zählt die Platscher dieses Rechners (für Prüfungen)
     ["NextStrokeTime", "float"], ["StrokeCount", "int"], ["StrokeSeconds", "float", { category: "Ash|Tuning" }],
     ["StrokeMinSpeed", "float", { category: "Ash|Tuning" }], ["FxSurfaceDepth", "float", { category: "Ash|Tuning" }],
+    // 30.10. Auf den Wellen treiben (WaveBob): aktueller Versatz des Körpers in cm
+    ["WaveBobOffset", "float"], ["WaveBobMax", "float", { category: "Ash|Tuning" }], ["WaveBobMaxDepth", "float", { category: "Ash|Tuning" }],
+    ["WaveBobSpeed", "float", { category: "Ash|Tuning" }],
+    // 30.10. Wasser-Effekte (Easy-Swim-Spritzer, Oceanology-Blasen); EntryFxCount/BubbleCount zählen für Prüfungen
+    ["EntrySplashSpeed", "float", { category: "Ash|Tuning" }], ["EntryFxScale", "float", { category: "Ash|Tuning" }],
+    ["StrokeFxScale", "float", { category: "Ash|Tuning" }], ["BubbleDepth", "float", { category: "Ash|Tuning" }],
+    ["BubblesFx", { class: "/Script/Niagara.NiagaraComponent" }], ["bBubbles", "bool"], ["EntryFxCount", "int"], ["BubbleCount", "int"],
+    // 30.10. nasse Haut (WetLook): zuletzt angewandte Nässe, Haut-Rauheit und -Glanz bei 100 % nass (Faktoren)
+    ["LastWetLook", "float"], ["WetSkinRoughness", "float", { category: "Ash|Tuning" }], ["WetSkinSpecular", "float", { category: "Ash|Tuning" }],
     ["bCameraUnderwater", "bool"],
     ["UnderwaterDistort", "float", { category: "Ash|Tuning" }], ["UnderwaterBlur", "float", { category: "Ash|Tuning" }],
     ["UnderwaterMaxDark", "float", { category: "Ash|Tuning" }], ["UnderwaterSurfaceMargin", "float", { category: "Ash|Tuning" }],
@@ -474,6 +485,7 @@ if (run(5)) {
   const T = n => `(Variables|Ash|Tuning|Get${n})`;
   const V = n => `(Variables|Default|Get${n})`;
   const OWNER = "(Components|GetOwner)";
+  const FX = "/Game/Vendor/EasySwim/WaterVisuals/EpicContent";   // 30.10. aus dem Lager (Easy Swim, gekauft), nur die Effekte
   const TEMP_C = "/Game/Ash/Systems/Survival/AC_AshTemperature.AC_AshTemperature_C";
 
   await writeFn(ACWATER, "FindWater", [], `(fn FindWater ()
@@ -700,6 +712,7 @@ if (run(5)) {
   ; Figuren kennt jeder Rechner aus der Bewegung. Schwimmt die Figur schneller als StrokeMinSpeed, alle StrokeSeconds (schneller
   ; geschwommen öfter, leicht zufällig) ein Platschen am Wasserspiegel (Riverology), aber nur an der Oberfläche: Spiegel höchstens
   ; FxSurfaceDepth cm über der Körpermitte. Den Platscher beim Hineinfallen spielt ESRPG (FallIntoWater, ab 3 m/s).
+  ; 30.10.: dazu ein kleiner Spritzer (Easy Swim P_SmallSplash, StrokeFxScale).
   (bind ch (Utilities|Casting|CastToCharacter :Object ${OWNER})
     (:then
       (bind cm (Class|Character|GetCharacterMovement :self ch))
@@ -717,16 +730,131 @@ if (run(5)) {
           (bind sz (- (.z hloc) ${T("SurfaceTopOffset")}))
           (if (< (- sz (.z loc)) ${T("FxSurfaceDepth")})
             (Variables|Default|SetStrokeCount (+ ${V("StrokeCount")} 1))
+            (Effects|SpawnEmitteratLocation :EmitterTemplate "${FX}/P_SmallSplash.P_SmallSplash"
+              :Location (Math|Vector|MakeVector :X (.x loc) :Y (.y loc) :Z sz) :Scale (Math|Vector|MakeVector :X ${T("StrokeFxScale")} :Y ${T("StrokeFxScale")} :Z ${T("StrokeFxScale")}))
             (Audio|PlaySoundatLocation :Sound "/Riverology_Plugin/Structure/Audio/Cue/Cue_Water_Splash_Touch_Cue.Cue_Water_Splash_Touch_Cue"
               :Location (Math|Vector|MakeVector :X (.x loc) :Y (.y loc) :Z sz)
               :AttenuationSettings "/Game/EasySurvivalRPG/Audio/Attenuations/SA_Attenuation_Default.SA_Attenuation_Default")))))
     (:CastFailed)))`);
+
+  await writeFn(ACWATER, "GetWaveOffset", [["Offset", "float", "out"]], `(fn GetWaveOffset ()
+  ; 30.10. Wellenhöhe gegenüber dem ruhigen Spiegel (cm) an der Figur, nur beim steuernden Spieler, schwimmend und höchstens
+  ; WaveBobMaxDepth cm unter dem Spiegel (Körpermitte); sonst 0. Die Wellen rechnet das Oceanology-Gewässer der Wasserfläche
+  ; (WaveSource) mit seiner eigenen Uhr – also so, wie dieser Rechner sie gerade zeichnet.
+  (bind ch (Utilities|Casting|CastToCharacter :Object ${OWNER})
+    (:then
+      (if (and (Pawn|IsLocallyControlled :self ch) (Movement|IsSwimming :self (Class|Character|GetCharacterMovement :self ch)))
+        (bind loc (Transformation|GetActorLocation :self ch))
+        (bind (hit found) (Collision|LineTraceByChannel
+          :Start (+ loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 400.0))
+          :End (- loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 100.0))
+          :TraceChannel "TraceTypeQuery3"))
+        (if found
+          (bind (b0 b1 t d hloc ip n inn pm actor) (Collision|BreakHitResult hit))
+          (bind w (Utilities|Casting|CastToBP_AshWaterVolume :Object actor)
+            (:then
+              (bind src (Class|BPAshWaterVolume|GetWaveSource :self w))
+              (bind sz (- (.z hloc) ${T("SurfaceTopOffset")}))
+              (Utilities|IsValid src
+                (:"Is Valid"
+                  (if (< (- sz (.z loc)) ${T("WaveBobMaxDepth")})
+                    (bind h (.z (Waves|GetWaveHeightatLocation :self (Class|OceanologyWaterParent|GetWaveSolver :self src) :Location loc)))
+                    (return (Math|Float|Clamp(Float) (- h sz) (* -1.0 ${T("WaveBobMax")}) ${T("WaveBobMax")}))
+                    (else
+                      (return 0.0))))
+                (:"Is Not Valid"
+                  (return 0.0))))
+            (:CastFailed
+              (return 0.0)))
+          (else
+            (return 0.0)))
+        (else
+          (return 0.0))))
+    (:CastFailed
+      (return 0.0))))`);
+
+  await writeFn(ACWATER, "WaveBob", [], `(fn WaveBob ()
+  ; 30.10. Auf den Wellen treiben, jedes Bild (aus EntryBrake): der Körper (und mit ihm die Kamera an den Augen) folgt beim
+  ; steuernden Spieler weich der Wellenhöhe (GetWaveOffset). Nur das Bild: die Kapsel und damit Schwimmen, Luft und Netz bleiben
+  ; unberührt. Mitspieler sehen die Figur auf ruhiger Höhe (deren Körper glättet die Bewegungs-Übertragung, ein Versatz dort
+  ; würde ruckeln). Ohne Welle bleibt der Körper ganz unberührt.
+  (bind target (CallFunction|GetWaveOffset))
+  (bind cur (Math|Interpolation|FInterpTo :Current ${V("WaveBobOffset")} :Target target :DeltaTime (Utilities|Time|GetWorldDeltaSeconds) :InterpSpeed ${T("WaveBobSpeed")}))
+  (bind next (select (and (== target 0.0) (< (Math|Float|Absolute(Float) cur) 0.5)) 0.0 cur))
+  ; erst den Körper setzen, dann den Wert merken: next ist ein reiner Knoten und rechnet nach dem Merken einen Schritt weiter
+  (if (or (!= next 0.0) (!= ${V("WaveBobOffset")} 0.0))
+    (bind ch (Utilities|Casting|CastToCharacter :Object ${OWNER})
+      (:then
+        (Transformation|SetRelativeLocation :self (Class|Character|GetMesh :self ch)
+          :NewLocation (+ (Character|GetBaseTranslationOffset :self ch) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z next)))
+        (Variables|Default|SetWaveBobOffset next))
+      (:CastFailed))))`);
+
+  await writeFn(ACWATER, "EntrySplash", [["Velocity", { refPath: "/Script/CoreUObject.Vector" }]], `(fn EntrySplash (Velocity)
+  ; 30.10. Spritzer beim Hineinspringen, auf jedem Rechner (nur Bild): im Bild des Wechsels ins Schwimmen (bEnterWater) bei
+  ; Fallgeschwindigkeit über EntrySplashSpeed (wie der Ton von ESRPG FallIntoWater) Easy Swim P_BigSplash am Wasserspiegel.
+  (if (and ${V("EnterWater")} (< (.z Velocity) (* -1.0 ${T("EntrySplashSpeed")})))
+    (bind loc (Transformation|GetActorLocation :self ${OWNER}))
+    (bind (hit found) (Collision|LineTraceByChannel
+      :Start (+ loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 400.0))
+      :End (- loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 100.0))
+      :TraceChannel "TraceTypeQuery3"))
+    (if found
+      (bind (b0 b1 t d hloc ip n inn pm actor) (Collision|BreakHitResult hit))
+      (Variables|Default|SetEntryFxCount (+ ${V("EntryFxCount")} 1))
+      (Effects|SpawnEmitteratLocation :EmitterTemplate "${FX}/P_BigSplash.P_BigSplash"
+        :Location (Math|Vector|MakeVector :X (.x loc) :Y (.y loc) :Z (- (.z hloc) ${T("SurfaceTopOffset")}))
+        :Scale (Math|Vector|MakeVector :X ${T("EntryFxScale")} :Y ${T("EntryFxScale")} :Z ${T("EntryFxScale")})))))`);
+
+  await writeFn(ACWATER, "DiveBubbles", [], `(fn DiveBubbles ()
+  ; 30.10. Blasen beim Tauchen, jedes Bild auf jedem Rechner (nur Bild): liegt der Kopf schwimmend mehr als BubbleDepth cm unter
+  ; dem Spiegel, hängen Oceanology-Kopfblasen (NS_Head_Bubbles) am Kopf; taucht er auf, verschwinden sie.
+  (bind ch (Utilities|Casting|CastToCharacter :Object ${OWNER})
+    (:then
+      (bind head (Transformation|GetSocketLocation :self (Class|Character|GetMesh :self ch) :InSocketName "head"))
+      (bind (hit found) (Collision|LineTraceByChannel
+        :Start (+ head (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 400.0))
+        :End head
+        :TraceChannel "TraceTypeQuery3"))
+      (bind (b0 b1 t d hloc ip n inn pm actor) (Collision|BreakHitResult hit))
+      (bind under (and (Movement|IsSwimming :self (Class|Character|GetCharacterMovement :self ch))
+                       (and found (> (- (- (.z hloc) ${T("SurfaceTopOffset")}) (.z head)) ${T("BubbleDepth")}))))
+      (if (and under (not ${V("Bubbles")}))
+        (Variables|Default|SetBubbles true)
+        (Variables|Default|SetBubbleCount (+ ${V("BubbleCount")} 1))
+        (Variables|Default|SetBubblesFx (Niagara|SpawnSystemAttached :SystemTemplate "/Oceanology_Plugin/Effects/Particles/Water/NS_Head_Bubbles.NS_Head_Bubbles"
+          :AttachToComponent (Class|Character|GetMesh :self ch) :AttachPointName "head" :LocationType "SnapToTarget"))
+        (else
+          (if (and (not under) ${V("Bubbles")})
+            (Variables|Default|SetBubbles false)
+            (Components|DestroyComponent :self ${V("BubblesFx")})))))
+    (:CastFailed)))`);
+
+  await writeFn(ACWATER, "DebugSetWetness", [["Value", "float"]], `(fn DebugSetWetness (Value)
+  ; nur für Prüfungen (Server): Nässe direkt setzen (repliziert)
+  (Variables|Default|SetWetness Value))`);
+
+  await writeFn(ACWATER, "WetLook", [], `(fn WetLook ()
+  ; 30.10. Nasse Haut auf jedem Rechner (Wetness repliziert): die MetaHuman-Haut (Körper und Gesicht) wird mit der Nässe glatter
+  ; und glänzt mehr – Rauheit × Lerp(1, WetSkinRoughness), Glanz × Lerp(1, WetSkinSpecular) – und trocknet mit der Nässe zurück.
+  ; Nur bei Änderung ab 2 Punkten (und einmal bei ganz trocken); vorher bleiben die Materialien unberührt. Kleidung: nicht (deren
+  ; Materialien haben keinen gemeinsamen Regler).
+  (if (or (>= (Math|Float|Absolute(Float) (- ${V("Wetness")} ${V("LastWetLook")})) 2.0) (and (== ${V("Wetness")} 0.0) (!= ${V("LastWetLook")} 0.0)))
+    (Variables|Default|SetLastWetLook ${V("Wetness")})
+    (for c (Actor|GetComponentsByClass ${OWNER} "/Script/Engine.SkeletalMeshComponent")
+      (Rendering|Material|SetScalarParameterValueonMaterials :self c :ParameterName "Roughness Global Multiply Post-Bake"
+        :ParameterValue (Math|Float|Lerp 1.0 ${T("WetSkinRoughness")} (/ ${V("Wetness")} 100.0)))
+      (Rendering|Material|SetScalarParameterValueonMaterials :self c :ParameterName "Specular Global Multiply Post-Bake"
+        :ParameterValue (Math|Float|Lerp 1.0 ${T("WetSkinSpecular")} (/ ${V("Wetness")} 100.0))))))`);
 
   await writeFn(ACWATER, "EntryBrake", [], `(fn EntryBrake ()
   ; jedes Bild, auf dem Server und beim steuernden Spieler (beide rechnen die Bewegung): im Moment des Wechsels ins Schwimmen
   ; die Fallgeschwindigkeit auf EntryMaxSinkSpeed kappen – sonst taucht die Figur nach einem Sprung über einen Meter ein.
   (CallFunction|RiverCurrent)
   (CallFunction|WaterFx)
+  (CallFunction|WaveBob)
+  (CallFunction|DiveBubbles)
+  (CallFunction|WetLook)
   (bind ch (Utilities|Casting|CastToCharacter :Object ${OWNER})
     (:then
       (bind cm (Class|Character|GetCharacterMovement :self ch))
@@ -735,6 +863,7 @@ if (run(5)) {
       (Variables|Default|SetEnterWater (and swim (not ${V("WasSwimmingLocal")})))
       (Variables|Default|SetWasSwimmingLocal swim)
       (bind v (Class|MovementComponent|GetVelocity :self cm))
+      (CallFunction|EntrySplash :Velocity v)
       (if (and ${V("EnterWater")} (< (.z v) (* -1.0 ${T("EntryMaxSinkSpeed")})))
         (Class|MovementComponent|SetVelocity :self cm :Velocity (Math|Vector|MakeVector :X (.x v) :Y (.y v) :Z (* -1.0 ${T("EntryMaxSinkSpeed")})))))
     (:CastFailed)))`);
@@ -1031,5 +1160,70 @@ if (run(6)) {
     (:CastFailed
       (return wet))))`);
   await compile(TEMP);
+}
+// ---------- 8) AC_AshFloat: Gegenstände schwimmen (30.10.) ----------
+// Bauteil an ESRPG BP_Item (Tools/setup_water.py, Eintrag docs/esrpg-changes.md). Fällt ein herausgefallener Gegenstand (Physik an)
+// in eine Wasserfläche (BP_AshWaterVolume), treibt er auf: Auftrieb nach Eintauchtiefe, Bremsen im Wasser, im Fluss nimmt ihn die
+// Strömung mit (FlowInput × FlowSpeed flussabwärts). Läuft auf jedem Rechner, auf dem der Körper Physik rechnet (BP_Item
+// repliziert seine Bewegung, die Lage des Servers gilt). Ohne Physik (von Hand gesetzte Gegenstände) passiert nichts.
+if (run(8)) {
+  const FLOAT = `${WATER}/AC_AshFloat.AC_AshFloat`;
+  const T = n => `(Variables|Ash|Tuning|Get${n})`;
+  const OWNER = "(Components|GetOwner)";
+  await ensureVars(FLOAT, [["bInWater", "bool"],
+    ["SurfaceTopOffset", "float", { category: "Ash|Tuning" }], ["FloatSurfaceOffset", "float", { category: "Ash|Tuning" }],
+    ["FloatDepth", "float", { category: "Ash|Tuning" }], ["FloatBuoyancy", "float", { category: "Ash|Tuning" }],
+    ["FloatDrag", "float", { category: "Ash|Tuning" }], ["FloatAngularDrag", "float", { category: "Ash|Tuning" }],
+    ["FloatFlowGain", "float", { category: "Ash|Tuning" }], ["FlowSpeed", "float", { category: "Ash|Tuning" }]]);
+  await call("compile_blueprint", { blueprint: { refPath: FLOAT }, warnings_as_errors: false }).catch(e => console.log("ASH-WATER AC_AshFloat Zwischenstand:", String(e).slice(0, 120)));
+  await writeFn(FLOAT, "GetSurfaceZ", [["Water", { class: WATERVOL_C }], ["Loc", { refPath: "/Script/CoreUObject.Vector" }], ["HitZ", "float"], ["SurfaceZ", "float", "out"]],
+    `(fn GetSurfaceZ (Water Loc HitZ)
+  ; Wasserspiegel an Loc: Treffer auf der Fläche minus SurfaceTopOffset, im Meer (WaveSource) mit der Oceanology-Welle (±40 cm)
+  (bind sz (- HitZ ${T("SurfaceTopOffset")}))
+  (bind src (Class|BPAshWaterVolume|GetWaveSource :self Water))
+  (Utilities|IsValid src
+    (:"Is Valid"
+      (return (+ sz (Math|Float|Clamp(Float) (- (.z (Waves|GetWaveHeightatLocation :self (Class|OceanologyWaterParent|GetWaveSolver :self src) :Location Loc)) sz) -40.0 40.0))))
+    (:"Is Not Valid"
+      (return sz))))`);
+  await writeFn(FLOAT, "FloatStep", [["DeltaSeconds", "float"]], `(fn FloatStep (DeltaSeconds)
+  ; jedes Bild: Körper des Gegenstands (erstes Static-Mesh-Bauteil) mit Physik unter dem Spiegel einer Wasserfläche ->
+  ; Beschleunigung nach oben 980 × FloatBuoyancy × Eintauchen (0..1 über FloatDepth cm, Mitte FloatSurfaceOffset cm unter dem
+  ; Spiegel = 0), Bremsen senkrecht (FloatDrag, je Bild höchstens die ganze Geschwindigkeit) und waagrecht zur Strömung hin
+  ; (FloatFlowGain), Drehung gebremst.
+  ; Schwebt bei Eintauchen 1/FloatBuoyancy.
+  (bind body (Utilities|Casting|CastToPrimitiveComponent :Object (Actor|GetComponentbyClass :self ${OWNER} :ComponentClass "/Script/Engine.StaticMeshComponent"))
+    (:then
+      (if (Physics|IsSimulatingPhysics :self body)
+        (bind loc (Transformation|GetWorldLocation :self body))
+        (bind (hit found) (Collision|LineTraceByChannel
+          :Start (+ loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 400.0))
+          :End (- loc (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 200.0))
+          :TraceChannel "TraceTypeQuery3"))
+        (bind (b0 b1 t d hloc ip n inn pm actor) (Collision|BreakHitResult hit))
+        (bind w (Utilities|Casting|CastToBP_AshWaterVolume :Object actor)
+          (:then
+            (bind sz (CallFunction|GetSurfaceZ :Water w :Loc loc :HitZ (.z hloc)))
+            (bind sub (Math|Float|Clamp(Float) (/ (+ (- sz (.z loc)) ${T("FloatSurfaceOffset")}) ${T("FloatDepth")}) 0.0 1.0))
+            (Variables|Default|SetInWater (> sub 0.0))
+            (if (> sub 0.0)
+              (bind v (Physics|GetPhysicsLinearVelocity :self body))
+              (bind f (* (Class|BPAshWaterVolume|GetFlowInput :self w) ${T("FlowSpeed")}))
+              (bind fwd (Transformation|GetActorForwardVector :self w))
+              (bind k (* ${T("FloatFlowGain")} sub))
+              (Physics|AddForce :self body :bAccelChange true :Force (Math|Vector|MakeVector
+                :X (* (- (* (.x fwd) f) (.x v)) k)
+                :Y (* (- (* (.y fwd) f) (.y v)) k)
+                :Z (- (* 980.0 (* ${T("FloatBuoyancy")} sub)) (* (.z v) (* (Math|Float|Min(Float) ${T("FloatDrag")} (/ 1.0 DeltaSeconds)) sub)))))
+              (Physics|SetPhysicsAngularVelocityinDegrees :self body :NewAngVel
+                (* (Physics|GetPhysicsAngularVelocityinDegrees :self body) (- 1.0 (Math|Float|Min(Float) 1.0 (* (* ${T("FloatAngularDrag")} sub) DeltaSeconds)))))))
+          (:CastFailed
+            (Variables|Default|SetInWater false)))))
+    (:CastFailed)))`);
+  const graph = { refPath: `${FLOAT}:EventGraph` };
+  for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+  await call("write_graph_dsl", { graph, code: `(event EventTick (DeltaSeconds)
+  (CallFunction|FloatStep :DeltaSeconds DeltaSeconds))` });
+  await compile(FLOAT);
 }
 console.log("ASH-WATER fertig");
