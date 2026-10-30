@@ -4,7 +4,8 @@ import builtins
 import math
 import unreal
 
-NR = [1,2,3,4,5,6,7,33,34,35,42,43,44,45,46,80,87,36,98,111,114,123,104,105,107,109]
+import json
+NR = json.load(open("G:/AshLager/AshLager/Saved/tier_abnahme_nummern.json"))
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

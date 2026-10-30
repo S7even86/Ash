@@ -2,49 +2,51 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;800&family=Alegreya:wght@700&display=swap">
 <style>
-/* Feldbuch eines Jägers: je Tier ein Eintrag mit Bild links, Angaben rechts, Urteil am Ende */
+/* Feldbuch eines Jägers: je Tierrolle die Modelle nebeneinander, darunter Wahl und Urteil */
 :root{--bg:#eef0e6;--fl:#f8f9f2;--fg:#23291f;--mu:#5f6a57;--li:#c9cfbb;--blau:#1f5fd6;--gut:#2f7d3b;--mid:#a87412;--weg:#b23a2c;--body:"Alegreya Sans",system-ui,sans-serif;--head:"Alegreya",Georgia,serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b14;--fl:#20261c;--fg:#e6eadc;--mu:#a0ab96;--li:#3a4333;--blau:#7aa7ff;--gut:#6cc47a;--mid:#e0ad4a;--weg:#ec7f70;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#171b14;--fl:#20261c;--fg:#e6eadc;--mu:#a0ab96;--li:#3a4333;--blau:#7aa7ff;--gut:#6cc47a;--mid:#e0ad4a;--weg:#ec7f70;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font:17px/1.4 var(--body);padding-block:24px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-main{max-width:1040px;margin:auto;display:grid;gap:26px}
-h1{font:700 2.1rem var(--head);margin:0}h2{font:700 1.4rem var(--head);margin:0}
-p,ol{margin:0;max-width:72ch}ol{padding-left:1.3em}.mu{color:var(--mu)}
-.tier{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;border-top:2px solid var(--li);padding-top:14px}
-.tier img{width:100%;aspect-ratio:520/470;object-fit:cover;display:block;border-radius:3px}
-.info{display:grid;gap:9px;align-content:start;min-width:0}.rolle{color:var(--blau);font-weight:800}
-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;margin:0;font-size:.95rem}dt{color:var(--mu)}dd{margin:0;font-variant-numeric:tabular-nums}
-.hand{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.92rem}.hand b{font-weight:800}
-details{font-size:.86rem;overflow-wrap:anywhere}summary{cursor:pointer;color:var(--mu);font-size:.92rem}
-.knoepfe{display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;font-size:.95rem;padding:4px 12px;background:none;color:var(--fg);border:1px solid var(--li);border-radius:4px;cursor:pointer}
+main{max-width:1240px;margin:auto;display:grid;gap:30px}
+h1{font:700 2.1rem var(--head);margin:0}h2{font:700 1.45rem var(--head);margin:0}
+p{margin:0;max-width:78ch}.mu{color:var(--mu)}
+.punkt{display:grid;gap:10px;border-top:2px solid var(--li);padding-top:14px}.rolle{color:var(--blau);font-weight:800}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.karte{display:grid;gap:5px;align-content:start;min-width:0;font-size:.9rem;padding:6px;border:2px solid transparent;border-radius:5px}.karte.gewaehlt{border-color:var(--gut)}
+.karte img{width:100%;aspect-ratio:380/343;object-fit:cover;display:block;border-radius:3px}
+.kopf{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}.kopf b{color:var(--blau);font-weight:800;font-size:1rem}.emp{color:var(--gut);font-weight:800}
+.mod{overflow-wrap:anywhere}.werte{font-variant-numeric:tabular-nums}
+details{overflow-wrap:anywhere;font-size:.84rem}summary{cursor:pointer;color:var(--mu)}.hand b{font-weight:800}
+.knoepfe{display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;font-size:.92rem;padding:3px 10px;background:none;color:var(--fg);border:1px solid var(--li);border-radius:4px;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--blau);outline-offset:1px}
-button[aria-pressed=true][data-w=passt]{background:var(--gut);border-color:var(--gut);color:var(--bg)}button[aria-pressed=true][data-w=falsch]{background:var(--weg);border-color:var(--weg);color:var(--bg)}button[aria-pressed=true][data-w=spaeter]{background:var(--mid);border-color:var(--mid);color:var(--bg)}
+button[aria-pressed=true]{background:var(--gut);border-color:var(--gut);color:var(--bg)}button[aria-pressed=true][data-w=falsch]{background:var(--weg);border-color:var(--weg)}button[aria-pressed=true][data-w=spaeter]{background:var(--mid);border-color:var(--mid)}
 input{font:inherit;width:100%;padding:6px 9px;background:var(--fl);color:var(--fg);border:1px solid var(--li);border-radius:4px;box-sizing:border-box}
-@media (max-width:700px){.tier{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main>
 <header style="display:grid;gap:8px"><h1>/*TITEL*/</h1>
-<p>Die Bilder zeigen das Tier im Stand, nur als Eindruck. Zum Prüfen im Lager die Karte <b>/Game/Sichtung/L_Sichtung_18_Tiere</b> öffnen, den genannten Actor im Outliner wählen und mit <b>F</b> heranfahren. Die Clips spielst du im Animations-Fenster des Modells ab.</p>
+<p>Je Rolle stehen alle passenden Modelle nebeneinander. Du wählst eins und gibst danach dein Urteil. Die Bilder zeigen das Tier im Stand. Zum Prüfen im Lager die Karte <b>/Game/Sichtung/L_Sichtung_18_Tiere</b> öffnen, den Actor (zum Beispiel Karte_T0007) im Outliner wählen und mit <b>F</b> heranfahren. Die Clips spielst du im Animations-Fenster des Modells ab.</p>
 <p id="zahl" class="mu"></p></header>
-<div id="liste" style="display:grid;gap:26px"></div>
+<div id="liste" style="display:grid;gap:30px"></div>
 </main>
 <script>
-const T=/*DATEN*/[];
-let U={},lokal={},db=null;const KEY="tierAbnahme_"+document.title;
+const P=/*DATEN*/[];
+let U={},lokal={},db=null;const KEY="tierAbnahme2_"+document.title;
 try{U=JSON.parse(localStorage.getItem(KEY)||"{}");lokal={...U}}catch(e){}
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-function zaehlen(){const n=T.filter(t=>U["T"+t.t]?.urteil).length;document.getElementById("zahl").textContent=`${n} von ${T.length} Tieren bewertet`}
+function zaehlen(){const n=P.filter(p=>U[p.id]?.urteil).length;document.getElementById("zahl").textContent=`${n} von ${P.length} Punkten bewertet`}
 async function sichern(id,neu){U[id]={...U[id],...neu};zaehlen();try{localStorage.setItem(KEY,JSON.stringify(U))}catch(e){}if(db){try{await db.doc("urteile/"+id).set(U[id])}catch(e){}}}
 function zeigen(){const L=document.getElementById("liste");L.replaceChildren();
-for(const t of T){const id="T"+t.t,a=el("article","tier");const i=el("img");i.src=t.bild;i.alt=t.name;i.loading="lazy";a.append(i);const f=el("div","info");
-f.append(el("h2",null,t.name),el("div","rolle",t.rolle));
-const d=el("dl");const zeile=(k,v)=>d.append(el("dt",null,k),el("dd",null,v));zeile("Paket",t.paket);zeile("Lizenz",t.liz);zeile("Actor","Karte_T"+String(t.t).padStart(4,"0"));
-zeile("Optimierung",t.ecken?`${t.ecken.toLocaleString("de-DE")} Ecken, ${t.lods} LOD, Textur bis ${t.tex} px`:`Starres Modell, Textur bis ${t.tex} px`);f.append(d);
-const e=Object.entries(t.clips);if(e.length){const n=e.reduce((s,[,c])=>s+c.length,0);f.append(el("b",null,n+" Animationen"));const h=el("div","hand");for(const[k,c]of e){const s=el("span");s.append(k+" ",el("b",null,String(c.length)));h.append(s)}f.append(h);
-const z=el("details");z.append(el("summary",null,"Alle Clips ansehen"));z.append(el("div",null,e.flatMap(([,c])=>c).sort().join(", ")));f.append(z)}else f.append(el("div","mu","Bewegung steckt im Material, keine eigenen Clips."));
-f.append(el("p",null,t.plan));const w=el("p");w.append(el("b",null,"Erwartet: "),t.erwartet);f.append(w);
-const k=el("div","knoepfe");for(const[v,x]of[["passt","Passt"],["falsch","Falsch"],["spaeter","Später"]]){const b=el("button",null,x);b.dataset.w=v;b.setAttribute("aria-pressed",U[id]?.urteil===v);b.onclick=()=>{const neu=U[id]?.urteil===v?"":v;sichern(id,{urteil:neu});k.querySelectorAll("button").forEach(y=>y.setAttribute("aria-pressed",y.dataset.w===neu))};k.append(b)}f.append(k);
-const n=el("input");n.id="n_"+id;n.placeholder="Notiz";n.setAttribute("aria-label","Notiz zu "+t.name);n.value=U[id]?.notiz||"";n.onchange=()=>sichern(id,{notiz:n.value});f.append(n);a.append(f);L.append(a)}zaehlen()}
+for(const p of P){const a=el("section","punkt");a.append(el("h2",null,p.name),el("div","rolle",p.rolle),el("p",null,p.plan));
+const r=el("div","raster"),karten=[];
+p.karten.forEach((k,i)=>{const c=el("article","karte");if(U[p.id]?.wahl===k.t)c.classList.add("gewaehlt");const b=el("img");b.src=k.bild;b.alt=p.name+" T"+k.t;b.loading="lazy";c.append(b);
+const h=el("div","kopf");h.append(el("b",null,"T"+k.t));if(i===0&&p.emp)h.append(el("span","emp","Empfehlung"));c.append(h,el("div","mod",k.modell),el("div",null,k.paket),el("div","mu","Lizenz: "+k.liz));
+c.append(el("div","werte",k.ecken?`${k.ecken.toLocaleString("de-DE")} Ecken · ${k.lods} LOD · ${k.tex} px`:`Starres Modell · ${k.tex} px`));
+const e=Object.entries(k.clips);const n=e.reduce((s,[,x])=>s+x.length,0)||k.n;c.append(el("div",null,n?n+" Animationen":"Keine eigenen Clips"));
+if(e.length){const d=el("details");d.append(el("summary",null,"Animationen ansehen"));const hd=el("div","hand");for(const[w,x]of e){const s=el("div");s.append(el("b",null,w+" "+x.length+": "),x.join(", "));hd.append(s)}d.append(hd);c.append(d)}
+const w=el("button",null,"Das nehme ich");w.setAttribute("aria-pressed",U[p.id]?.wahl===k.t);w.onclick=()=>{const neu=U[p.id]?.wahl===k.t?0:k.t;sichern(p.id,{wahl:neu});karten.forEach(x=>{const an=x.t===neu;x.c.classList.toggle("gewaehlt",an);x.w.setAttribute("aria-pressed",an)})};c.append(w);karten.push({t:k.t,c,w});r.append(c)});
+a.append(r);const z=el("p");z.append(el("b",null,"Erwartet: "),p.erwartet);a.append(z);
+const q=el("div","knoepfe");for(const[v,x]of[["passt","Passt"],["falsch","Falsch"],["spaeter","Später"]]){const b=el("button",null,x);b.dataset.w=v;b.setAttribute("aria-pressed",U[p.id]?.urteil===v);b.onclick=()=>{const neu=U[p.id]?.urteil===v?"":v;sichern(p.id,{urteil:neu});q.querySelectorAll("button").forEach(y=>y.setAttribute("aria-pressed",y.dataset.w===neu))};q.append(b)}a.append(q);
+const n=el("input");n.id="n_"+p.id;n.placeholder="Notiz";n.setAttribute("aria-label","Notiz zu "+p.name);n.value=U[p.id]?.notiz||"";n.onchange=()=>sichern(p.id,{notiz:n.value});a.append(n);L.append(a)}zaehlen()}
 zeigen();
 (async()=>{try{db=await claude.use("db");if(!db)return;const r=await db.collection("urteile").get();r.docs.forEach(x=>{U[x.id]={...x.data(),...lokal[x.id]}});for(const id in lokal)await db.doc("urteile/"+id).set(U[id]);if(document.activeElement?.tagName!=="INPUT")zeigen()}catch(e){}})();
 </script>
