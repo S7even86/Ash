@@ -17,7 +17,7 @@ for n in NR:
         continue
     o, e = a.get_actor_bounds(False)
     d = max(e.x, e.y, e.z, 40.0) * 2.0
-    pos = unreal.Vector(o.x - d, o.y + d * 0.55, o.z + d * 0.3)
+    pos = unreal.Vector(o.x - d * 0.55, o.y - d, o.z + d * 0.3)   # Tiere schauen nach -y: Kamera schräg von vorn
     v = o - pos
     plan.append((f"tier_T{n}", pos, unreal.Rotator(roll=0, pitch=math.degrees(math.atan2(v.z, math.hypot(v.x, v.y))), yaw=math.degrees(math.atan2(v.y, v.x)))))
 st = {"t": 0.0, "i": -1, "p": "n"}

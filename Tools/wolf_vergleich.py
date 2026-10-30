@@ -81,7 +81,7 @@ for s, (wid, wname, tnr, ordner) in enumerate(WOELFE):
         k.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=c, saved_looping=True, saved_playing=True, saved_position=pos, saved_play_rate=1.0))
         k.set_editor_property("cast_shadow", False)
         schild(c.get_name(), x, y - 80, 130, 11.0, f"Karte_{wid}_{hid}_Schild")
-        pk = unreal.Vector(x - 230, y + 150, 130)
+        pk = unreal.Vector(x - 130, y - 240, 90)   # Tiere schauen nach -y: Kamera schräg von vorn
         ziel = unreal.Vector(x, y, 50)
         v = ziel - pk
         plan.append((f"wolf_{wid}_{hid}", pk, unreal.Rotator(roll=0, pitch=math.degrees(math.atan2(v.z, math.hypot(v.x, v.y))), yaw=math.degrees(math.atan2(v.y, v.x)))))
