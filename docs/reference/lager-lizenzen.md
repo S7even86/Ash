@@ -441,3 +441,5 @@ Neu genutzte Teile. Bis auf zwei Pakete stehen alle schon in dieser Liste; neu s
 | Ordner | Produkt | Lizenz | Verwendung |
 |---|---|---|---|
 | `Vendor/EasySwim/WaterVisuals/EpicContent` | Easy Swim Component Legacy / Alid0n (Fab, gekauft 22.10.2024; Ordner mit Epic-Beispieleffekten) | ✅ Standard/Professional | Spritzer `P_BigSplash` (Sprung ins Wasser), `P_SmallSplash` (Schwimmzüge) in `AC_AshWater`; aus dem Lager an denselben Pfad kopiert, S7even 30.10. „Ja mach das alles“ |
+
+**Tier-Pakete (Lager 30.10.2026, Chat „Tier-Packs“, S7even: alle auf die Sichtung; Quelle `Downloads/Neuer Ordner/Animals`, alle ❓ ohne Kaufnachweis, nur Lager):** `Vendor/ForestAnimalsPack` (Forest Animals Pack 5.4), `Vendor/AnimX` (AnimX Forest Animals 5.4), `Vendor/Animalia` (Animalia Gray Wolf jung 4.27), `Vendor/FarmAnimalsPack` (Farm Animals Pack 4.27), `Vendor/SmallAnimalBehaviorSet` (5.3), `Vendor/AnimalBehaviorKit` + `Vendor/AdvancedTaming` (Animal Behavior Kit Pro v1.3; ⚠ Zip enthält einen „UnrealAll“-Link). Von F: `Vendor/AfricanAnimalsPack` (✅ Fab, Protofactor) und `Vendor/RipperDog` (❌ nicht in der Bibliothek).

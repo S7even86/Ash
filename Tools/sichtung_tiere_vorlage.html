@@ -1,0 +1,56 @@
+<title>Tier-Sichtung</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;800&family=Alegreya:wght@700&display=swap">
+<style>
+/* Feldbuch eines Jägers: Moosgrün und Rinde, Blau nur für Paketnamen wie auf der Karte */
+:root{--bg:#eef0e6;--fl:#f8f9f2;--fg:#23291f;--mu:#5f6a57;--li:#c9cfbb;--blau:#1f5fd6;--gut:#2f7d3b;--mid:#a87412;--weg:#b23a2c;--body:"Alegreya Sans",system-ui,sans-serif;--head:"Alegreya",Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b14;--fl:#20261c;--fg:#e6eadc;--mu:#a0ab96;--li:#3a4333;--blau:#7aa7ff;--gut:#6cc47a;--mid:#e0ad4a;--weg:#ec7f70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171b14;--fl:#20261c;--fg:#e6eadc;--mu:#a0ab96;--li:#3a4333;--blau:#7aa7ff;--gut:#6cc47a;--mid:#e0ad4a;--weg:#ec7f70;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:17px/1.4 var(--body);padding-block:24px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1000px;margin:auto;display:grid;gap:18px}
+h1{font:700 2.1rem var(--head);margin:0}h2{font:700 1.35rem var(--head);color:var(--blau);margin:14px 0 2px}
+p{margin:0;max-width:68ch}.mu{color:var(--mu)}
+.werk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5}
+input,select{font:inherit;padding:6px 9px;background:var(--fl);color:var(--fg);border:1px solid var(--li);border-radius:4px;min-width:0}
+.tier{border-top:1px solid var(--li);padding-block:9px;display:grid;gap:6px}
+.kopf{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}.kopf b{font-size:1.12rem;font-weight:800}.kopf small{color:var(--mu);font-size:.85rem}
+.urteil{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-left:auto}
+.urteil button{font:inherit;font-size:.92rem;padding:3px 10px;background:none;color:var(--fg);border:1px solid var(--li);border-radius:4px;cursor:pointer}
+.urteil button[aria-pressed=true][data-w=passt]{background:var(--gut);border-color:var(--gut);color:var(--bg)}
+.urteil button[aria-pressed=true][data-w=vielleicht]{background:var(--mid);border-color:var(--mid);color:var(--bg)}
+.urteil button[aria-pressed=true][data-w=weg]{background:var(--weg);border-color:var(--weg);color:var(--bg)}
+.notiz{width:100%}
+summary{cursor:pointer;color:var(--mu);font-size:.92rem}
+.akt{margin-top:6px}.akt h3{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:0 0 2px}
+.clips{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:.88rem;overflow-wrap:anywhere}.clips b{font-variant-numeric:tabular-nums;font-weight:500;color:var(--blau)}
+.warn{color:var(--weg)}
+</style>
+<main>
+<header style="display:grid;gap:8px"><h1>Tier-Sichtung</h1>
+<p>Alle Tiere von deinen Platten, zum Prüfen auf der Karte <b>/Game/Sichtung/L_Sichtung_18_Tiere</b> im Lager. Dort läuft jede Animation als eigene Figur mit der Nummer vom Schild (T1, T2 …). Hier stehen dieselben Nummern, und du gibst je Tier dein Urteil. Einzelne Clips schreibst du mit Nummer in die Notiz.</p>
+<p class="mu">Noch ohne Bilder. Paketnamen sind blau wie auf der Karte, darunter steht der Lizenzstand.</p></header>
+<div class="werk"><input id="suche" type="search" placeholder="Suche: Wolf, Angriff, T120 …" aria-label="Suche"><select id="paket" aria-label="Paket"><option value="">Alle Pakete</option></select><select id="stand" aria-label="Urteil"><option value="">Alle Urteile</option><option value="offen">Noch offen</option><option value="passt">Passt</option><option value="vielleicht">Vielleicht</option><option value="weg">Weg</option></select><span id="zahl" class="mu"></span></div>
+<div id="liste"></div>
+</main>
+<script>
+const T=/*DATEN*/[];
+const ORD=["Modelle","Stehen","Gehen","Rennen","Drehen","Springen","Schwimmen, Fliegen","Fressen, Trinken","Liegen, Schlafen","Angriff","Treffer","Tod","Laute","Sonstiges"];
+let U={},lokal={},db=null;
+try{U=JSON.parse(localStorage.getItem("tierUrteile")||"{}");lokal={...U}}catch(e){}
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+[...new Set(T.map(t=>t.p))].forEach(p=>$("#paket").append(new Option(p,p)));
+async function sichern(id,neu){U[id]={...U[id],...neu};try{localStorage.setItem("tierUrteile",JSON.stringify(U))}catch(e){}if(db){try{await db.doc("bewertung/"+id).set(U[id])}catch(e){}}}
+function zeile(t){const b=el("article","tier");const k=el("div","kopf");k.append(el("b",null,t.de));
+k.append(el("small",null,t.t+(t.m>1?` · ${t.m} Modelle`:"")+` · ${t.a} Animationen`+(t.cm?` · ${(t.cm/100).toFixed(1)} m lang`:"")));
+const u=el("div","urteil");for(const[w,txt]of[["passt","Passt"],["vielleicht","Vielleicht"],["weg","Weg"]]){const x=el("button",null,txt);x.dataset.w=w;x.setAttribute("aria-pressed",U[t.id]?.urteil===w);x.onclick=()=>{const neu=U[t.id]?.urteil===w?"":w;sichern(t.id,{urteil:neu});u.querySelectorAll("button").forEach(y=>y.setAttribute("aria-pressed",y.dataset.w===neu))};u.append(x)}
+k.append(u);b.append(k);
+const n=el("input","notiz");n.id="n_"+t.id;n.placeholder="Notiz, zum Beispiel: T120 gefällt, Fell zu hell";n.setAttribute("aria-label","Notiz zu "+t.de);n.value=U[t.id]?.notiz||"";n.onchange=()=>sichern(t.id,{notiz:n.value});b.append(n);
+const d=el("details");d.append(el("summary",null,"Nummern und Animationen ansehen"));d.ontoggle=()=>{if(d.children.length>1||!d.open)return;for(const a of ORD){const c=t.g[a];if(!c)continue;const s=el("div","akt");s.append(el("h3",null,a+" · "+c.length));const f=el("div","clips");for(const[nr,name]of c){const i=el("span");i.append(el("b",null,"T"+nr)," "+name);f.append(i)}s.append(f);d.append(s)}};b.append(d);return b}
+function zeigen(){const q=$("#suche").value.trim().toLowerCase(),p=$("#paket").value,s=$("#stand").value,L=$("#liste");L.replaceChildren();let n=0,letzt=null;
+for(const t of T){if(p&&t.p!==p)continue;const ur=U[t.id]?.urteil||"";if(s&&(s==="offen"?ur:ur!==s))continue;
+if(q&&!(t.de+" "+t.t+" "+t.p+" "+Object.entries(t.g).map(([a,c])=>a+" "+c.map(x=>"t"+x[0]+" "+x[1]).join(" ")).join(" ")).toLowerCase().includes(q))continue;
+if(t.p!==letzt){letzt=t.p;const h=el("h2",null,t.p);const z=el("div",t.l.includes("UnrealAll")?"warn":"mu",t.l==="Fab"?"In deiner Fab-Bibliothek":"Lizenz: "+t.l);L.append(h,z)}L.append(zeile(t));n++}
+$("#zahl").textContent=`${n} von ${T.length} Tieren`}
+["#suche","#paket","#stand"].forEach(s=>$(s).addEventListener("input",zeigen));zeigen();
+(async()=>{try{db=await claude.use("db");if(!db)return;const r=await db.collection("bewertung").get();r.docs.forEach(x=>{U[x.id]={...x.data(),...lokal[x.id]}});for(const id in lokal)await db.doc("bewertung/"+id).set(U[id]);if(!document.activeElement||document.activeElement.tagName==="BODY")zeigen()}catch(e){}})();
+</script>

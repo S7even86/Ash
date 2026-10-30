@@ -3,6 +3,8 @@
 Stand 30.10.2026, Ordner `Downloads/Neuer Ordner/Animals` ergänzt. Quellen: Fab-Bibliothek (Abzug `fab-library/fab_library.json` vom 06.10., spätere Käufe fehlen), Lager `G:/AshLager`, Ash, `Downloads`, Platten E:, F:, G:.
 Lizenz: ✅ = in der Fab-Bibliothek, ❓ = kein Kaufnachweis, ❌ = nicht in der Bibliothek, nur als Platzhalter. Einzelheiten in `lager-lizenzen.md`.
 
+**Sichtung:** Karte `/Game/Sichtung/L_Sichtung_18_Tiere` im Lager (Bau `Tools/sichtung_tiere.py`, Nummern T1–T1521, Index `Saved/sichtung_tiere.json`), Seite `tests/seiten/tier-sichtung.html` (`Tools/sichtung_tiere_seite.py`).
+
 ## Kurz gesagt
 - **Echte Wildtiere für Ash:** Animal Variety Pack (Wolf, Hirsch, Fuchs, Schwein, Krähe) und Farm Animals Pack (Kuh, Schaf, Ziege, Schwein, Huhn) sind die brauchbarsten. Der beste Wolf zum Kämpfen ist ROG Creatures (38 Animationen, aber ❓).
 - **Bär, Wildschwein, Hase:** Forest Animals Pack (❓, UE 5.4). Bär mit mehr Animationen, aber ohne Wildschwein: AnimX Forest Animals (❓, UE 5.4).
@@ -25,7 +27,7 @@ Lizenz: ✅ = in der Fab-Bibliothek, ❓ = kein Kaufnachweis, ❌ = nicht in der
 | `Animal_pack_ultra` | Animal Pack Ultra (Hersteller unbekannt) | UE 4.18, eigene Skelette | 32: Bär, Wildschwein, Wolf, Hirsch, Hirschkuh, Rind, Ziege, Steinbock, Huhn, Schwanengans, Wildkaninchen, Ratte, Eisenzeit-Schwein, Frosch, Feuersalamander, Viper, Skorpion, Krabbe, Schnecke, Ameise, Schmetterling, Steinadler, Krokodil, Krake, Hai, Lachs (2), Hecht, Barsch, Rotauge, Makrele, Zackenbarsch | 3–7 je Tier (Laufen, Rennen, Fressen, Tod, teils Angriff) | 365 MB | ❌ |
 | `FishingSystem` | Fishing System 5.2 (Hersteller unbekannt) | UE 5.2, Blueprint | 2 Fische (Teil des Angel-Systems) | – | – | ❓ |
 
-## 3. Nur als ZIP in `Downloads/Neuer Ordner/Animals` (noch nicht im Lager)
+## 3. Aus `Downloads/Neuer Ordner/Animals` (seit 30.10. auch im Lager unter `Vendor/`)
 Alle ❓: nicht im Fab-Abzug vom 06.10. Animationszahlen sind Dateien im Animationsordner, also ungefähr. Noch nicht im Editor angesehen.
 | Datei | Format | Tiere | Animationen | Größe | Besonderes |
 |---|---|---|---|---|---|
