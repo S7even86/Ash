@@ -116,11 +116,11 @@ elif TEIL == "stall":
         pfad_m = f"{O}/Stall/SM_AshStall_{teil.capitalize()}"
         mesh = unreal.load_asset(pfad_m)
         sm = tpl("StaticMesh")
-        sm.set_editor_property("static_mesh", mesh)
+        sm.set_editor_property("static_mesh", None if any(n.startswith("Teil_") for n in c) else mesh)   # Einzelteile (stall_holz_teile.py) ersetzen das Modell
         sm.set_editor_property("relative_location", unreal.Vector(0, 0, 0))
         for h in sds.k2_gather_subobject_data_for_blueprint(bp):
             o = sdl.get_object_for_blueprint(sds.k2_find_subobject_data_from_handle(h), bp)
-            if isinstance(o, unreal.StaticMeshComponent) and o != sm and not o.get_name().startswith("Beweg"):
+            if isinstance(o, unreal.StaticMeshComponent) and o != sm and not o.get_name().startswith(("Beweg", "Teil_")):
                 o.set_editor_property("static_mesh", None)
         bb = mesh.get_bounding_box()
         ex = unreal.Vector((bb.max.x - bb.min.x) / 2, (bb.max.y - bb.min.y) / 2, 150.0)
@@ -129,7 +129,7 @@ elif TEIL == "stall":
         tpl("BuildCollision").set_editor_property("relative_location", unreal.Vector(mx, my, 200))   # über dem Gelände, damit leichte Hänge nicht sperren
         for n, loc in (("SupportChecker", (1, 1)), ("SupportChecker2", (1, -1)), ("SupportChecker3", (-1, -1)), ("SupportChecker4", (-1, 1))):
             if n in c:
-                tpl(n).set_editor_property("relative_location", unreal.Vector(mx + loc[0] * 150, my + loc[1] * 150, 0)   # eng beieinander, sonst passt der große Stall auf keinen Hang)
+                tpl(n).set_editor_property("relative_location", unreal.Vector(mx + loc[0] * 150, my + loc[1] * 150, 0))   # eng beieinander, sonst passt der große Stall auf keinen Hang
         tpl("ContainerComponent").set_editor_property("Slots", 8)
         tpl("AshAnzeige").set_editor_property("relative_location", unreal.Vector(0, 0, bb.max.z + 60))
         for i, t in enumerate(B[teil]):
@@ -138,6 +138,7 @@ elif TEIL == "stall":
             k.set_editor_property("relative_location", unreal.Vector(*t["ort"]))
             k.set_editor_property("relative_rotation", unreal.Rotator(roll=0, pitch=0, yaw=t["zu"]))
             k.set_editor_property("component_tags", [f"Beweg{i}"])
+            k.set_editor_property("override_materials", [unreal.load_asset(m) for m in t.get("mats", [])])
         tpl("AshTueren").set_editor_property("Weg", [float(t["weg"]) for t in B[teil]])
         if teil == "demo":
             klasse = lambda t: unreal.load_asset(A + t).generated_class()
@@ -159,7 +160,7 @@ elif TEIL == "stall":
         row = dict(build.before["Building_Fridge"])
         pfad = f"{O}/{klasse_n}"
         row.update({"Handle": handle(BUILD_REF, zeile_n), "Name": text(f"{zeile_n}.Name", name), "Class": f"/Script/Engine.BlueprintGeneratedClass'{pfad}.{klasse_n}_C'",
-                    "StaticMesh": f"/Script/Engine.StaticMesh'{pfad_m}.{pfad_m.split('/')[-1]}'", "DestructibleClass": "None", "MaxDurability": "4000",
+                    "StaticMesh": "None" if any(n.startswith("Teil_") for n in c) else f"/Script/Engine.StaticMesh'{pfad_m}.{pfad_m.split('/')[-1]}'", "DestructibleClass": "None", "MaxDurability": "4000",
                     "CorrectMeshTransform": "(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000))",
                     "Handles": f'(("Pickup", {handle(ITEMS_REF, item)}))'})
         build.upsert(zeile_n, row)

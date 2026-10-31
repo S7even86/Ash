@@ -103,104 +103,1192 @@
 ],
 "holz": [
 {
-"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Door",
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Barn_Window_Door",
 "ort": [
--205,
-450,
-114
+80,
+600,
+400
 ],
-"zu": 90,
-"weg": 100
+"zu": 0,
+"weg": -90,
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Barn_TopBoardsAndWindow.M_AshStallHolz_Barn_TopBoardsAndWindow"
+]
 },
 {
-"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Door",
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Barn_Window_Door",
 "ort": [
-95,
-450,
-114
-],
-"zu": 90,
-"weg": 100
-},
-{
-"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Door",
-"ort": [
-300,
--55,
-114
+-80,
+600,
+400
 ],
 "zu": 180,
-"weg": -100
+"weg": 90,
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Barn_TopBoardsAndWindow.M_AshStallHolz_Barn_TopBoardsAndWindow"
+]
 },
 {
-"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Door",
+"netz": "/Game/Vendor/Windmills/Meshes/SM_BarnBackWindowDoor",
 "ort": [
-300,
-245,
-114
+50,
+-860,
+170
+],
+"zu": 0,
+"weg": -70,
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Barn_TopBoardsAndWindow.M_AshStallHolz_Barn_TopBoardsAndWindow"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_BarnBackWindowDoor",
+"ort": [
+-110,
+-860,
+170
+],
+"zu": 0,
+"weg": -70,
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Barn_TopBoardsAndWindow.M_AshStallHolz_Barn_TopBoardsAndWindow"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_BarnBackWindowDoor",
+"ort": [
+-30,
+-860,
+170
 ],
 "zu": 180,
-"weg": -100
+"weg": 70,
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Barn_TopBoardsAndWindow.M_AshStallHolz_Barn_TopBoardsAndWindow"
+]
 },
 {
-"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Window_L",
+"netz": "/Game/Vendor/Windmills/Meshes/SM_BarnBackWindowDoor",
 "ort": [
--300,
+130,
+-860,
+170
+],
+"zu": 180,
+"weg": 70,
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Barn_TopBoardsAndWindow.M_AshStallHolz_Barn_TopBoardsAndWindow"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_DoorSmall_Left",
+"ort": [
+390,
+-50,
+0
+],
+"zu": 0,
+"weg": 100,
+"mats": [
+"/Game/Vendor/Windmills/Materials/MI_DoorBolt.MI_DoorBolt",
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_DoorSmall.M_AshStallHolz_DoorSmall"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_DoorSmall_Right",
+"ort": [
+390,
 -250,
-150
+0
 ],
 "zu": 0,
-"weg": -90
+"weg": -100,
+"mats": [
+"/Game/Vendor/Windmills/Materials/MI_DoorBolt.MI_DoorBolt",
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_DoorSmall.M_AshStallHolz_DoorSmall"
+]
 },
 {
-"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Window_R",
+"netz": "/Game/Vendor/Windmills/Meshes/SM_DoorBig_Left",
+"ort": [
+-190,
+600,
+0
+],
+"zu": 0,
+"weg": 100,
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_DoorBig.M_AshStallHolz_DoorBig"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_DoorBig_Right",
+"ort": [
+187,
+600,
+0
+],
+"zu": 0,
+"weg": -100,
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_DoorBig.M_AshStallHolz_DoorBig"
+]
+}
+],
+"holz_teile": [
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_BarnBase01",
+"ort": [
+0,
+0,
+0
+],
+"dreh": [
+-0.0,
+0.0,
+0.0
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Barn_HeavyBeam02.M_AshStallHolz_Barn_HeavyBeam02"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Barn_Window_Frame",
+"ort": [
+0,
+600,
+400
+],
+"dreh": [
+-0.0,
+0.0,
+0.0
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Barn_TopBoardsAndWindow.M_AshStallHolz_Barn_TopBoardsAndWindow"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+300,
+-600,
+0
+],
+"dreh": [
+-0.0,
+-0.0,
+-179.9996795654297
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
 "ort": [
 -300,
--350,
-150
+-600,
+0
 ],
-"zu": 0,
-"weg": 90
+"dreh": [
+-0.0,
+-0.0,
+-179.9996795654297
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
 },
 {
-"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Window_L",
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_TopCut",
 "ort": [
-200,
--450,
-150
+400,
+-100,
+0
 ],
-"zu": 270,
-"weg": -90
+"dreh": [
+-0.0,
+-0.0,
+-89.99990272521974
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
 },
 {
-"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Window_R",
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_TopCut_Narrow",
 "ort": [
+400,
+-250,
+0
+],
+"dreh": [
+-0.0008544921874999999,
+-0.0003662109375000001,
+-89.99990272521971
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+-400,
 100,
--450,
-150
+0
 ],
-"zu": 270,
-"weg": 90
+"dreh": [
+0.0,
+0.0,
+90.00039672851564
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
 },
 {
-"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Window_L",
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+-400,
+-300,
+400
+],
+"dreh": [
+-179.999755859375,
+-0.0007629394531250002,
+-90.00040435791017
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_TopCut",
 "ort": [
 -100,
--450,
-150
+600,
+0
 ],
-"zu": 270,
-"weg": -90
+"dreh": [
+-0.0,
+0.0,
+0.0
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
 },
 {
-"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Window_R",
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_TopCut",
 "ort": [
--200,
--450,
-150
+100,
+600,
+0
 ],
-"zu": 270,
-"weg": 90
+"dreh": [
+-0.0,
+0.0,
+0.0
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01_Narrow",
+"ort": [
+400,
+-350,
+0
+],
+"dreh": [
+-0.0008544921874999999,
+-0.0003662109375000001,
+-89.99990272521971
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+-300,
+470,
+400
+],
+"dreh": [
+-89.99945068359378,
+6.830188791705102e-06,
+-3.0517578119913466e-05
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+-100,
+470,
+400
+],
+"dreh": [
+-89.99945068359378,
+6.830188791705102e-06,
+-3.0517578119913466e-05
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+100,
+470,
+400
+],
+"dreh": [
+-89.99945068359378,
+6.830188791705102e-06,
+-3.0517578119913466e-05
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+300,
+470,
+400
+],
+"dreh": [
+-89.99945068359378,
+6.830188791705102e-06,
+-3.0517578119913466e-05
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_TopCut",
+"ort": [
+-300,
+350,
+400
+],
+"dreh": [
+-89.99945068359378,
+6.830188791705102e-06,
+-3.0517578119913466e-05
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_TopCut",
+"ort": [
+-100,
+350,
+400
+],
+"dreh": [
+-89.99945068359378,
+6.830188791705102e-06,
+-3.0517578119913466e-05
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_TopCut",
+"ort": [
+100,
+350,
+400
+],
+"dreh": [
+-89.99945068359378,
+6.830188791705102e-06,
+-3.0517578119913466e-05
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_TopCut",
+"ort": [
+300,
+350,
+400
+],
+"dreh": [
+-89.99945068359378,
+6.830188791705102e-06,
+-3.0517578119913466e-05
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_TopCut",
+"ort": [
+300,
+190,
+400
+],
+"dreh": [
+-89.99923706054688,
+2.04905663830857e-05,
+-179.9993133544922
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_TopCut",
+"ort": [
+100,
+190,
+400
+],
+"dreh": [
+-89.99923706054688,
+2.04905663830857e-05,
+-179.9993133544922
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_TopCut",
+"ort": [
+-100,
+190,
+400
+],
+"dreh": [
+-89.99923706054688,
+2.04905663830857e-05,
+-179.9993133544922
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_TopCut",
+"ort": [
+-300,
+190,
+400
+],
+"dreh": [
+-89.99932861328125,
+4.0981132766159225e-05,
+-179.9996185302734
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_BarnSideBeams",
+"ort": [
+400,
+230,
+10
+],
+"dreh": [
+-0.0,
+0.0,
+0.0
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Barn_HeavyBeam01.M_AshStallHolz_Barn_HeavyBeam01",
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Barn_HeavyBeam02.M_AshStallHolz_Barn_HeavyBeam02"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_WindmillBeamVerticall",
+"ort": [
+390,
+610,
+-10
+],
+"dreh": [
+-0.0,
+0.0,
+0.0
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_WindmillBaseBoards.M_AshStallHolz_WindmillBaseBoards"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_BarnBackBeams",
+"ort": [
+10,
+-600,
+0
+],
+"dreh": [
+-0.0,
+0.0,
+0.0
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Barn_HeavyBeam02.M_AshStallHolz_Barn_HeavyBeam02"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_BarnBackBoards",
+"ort": [
+10,
+-600,
+0
+],
+"dreh": [
+-0.0,
+0.0,
+0.0
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_BarnBackWindowFrames",
+"ort": [
+10,
+-860,
+160
+],
+"dreh": [
+-0.0,
+0.0,
+0.0
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Barn_TopBoardsAndWindow02.M_AshStallHolz_Barn_TopBoardsAndWindow02"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_BarnRoofSupport",
+"ort": [
+0,
+0,
+430
+],
+"dreh": [
+-0.0,
+0.0,
+0.0
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_DoorSmall_DoorFrame",
+"ort": [
+380,
+-150,
+0
+],
+"dreh": [
+-0.0,
+0.0,
+0.0
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Barn_HeavyBeam01.M_AshStallHolz_Barn_HeavyBeam01"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_WindmillBeamVerticall",
+"ort": [
+-390,
+610,
+-10
+],
+"dreh": [
+0.0,
+0.0,
+90.00039672851564
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_WindmillBaseBoards.M_AshStallHolz_WindmillBaseBoards"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_WindmillBeamVerticall",
+"ort": [
+390,
+-610,
+-10
+],
+"dreh": [
+-0.0,
+0.0,
+0.0
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_WindmillBaseBoards.M_AshStallHolz_WindmillBaseBoards"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_WindmillBeamVerticall",
+"ort": [
+-390,
+-610,
+-10
+],
+"dreh": [
+0.0,
+0.0,
+90.00039672851564
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_WindmillBaseBoards.M_AshStallHolz_WindmillBaseBoards"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_WindmillBeamVerticall",
+"ort": [
+-324,
+-35,
+-10
+],
+"dreh": [
+-0.0,
+0.0,
+0.0003509521484419994
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_WindmillBaseBoards.M_AshStallHolz_WindmillBaseBoards"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Latern",
+"ort": [
+-203,
+-299,
+219
+],
+"dreh": [
+-0.0,
+-0.0,
+-124.9998264312744
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Vendor/Windmills/Materials/MI_Latern.MI_Latern",
+"/Game/Vendor/Windmills/Materials/MI_Glass.MI_Glass"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Latern",
+"ort": [
+97,
+-299,
+219
+],
+"dreh": [
+-0.0,
+-0.0,
+-19.999893188476545
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Vendor/Windmills/Materials/MI_Latern.MI_Latern",
+"/Game/Vendor/Windmills/Materials/MI_Glass.MI_Glass"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Latern",
+"ort": [
+21,
+287,
+219
+],
+"dreh": [
+-0.0,
+-0.0,
+-124.9998321533203
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Vendor/Windmills/Materials/MI_Latern.MI_Latern",
+"/Game/Vendor/Windmills/Materials/MI_Glass.MI_Glass"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+299,
+603,
+0
+],
+"dreh": [
+1.491584193126765e-14,
+1.5517204830632104e-14,
+-179.99986267089844
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+-301,
+603,
+0
+],
+"dreh": [
+-0.0,
+-0.0,
+-179.99986267089844
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+-400,
+300,
+0
+],
+"dreh": [
+0.0,
+0.0,
+90.00039672851564
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+-400,
+490,
+0
+],
+"dreh": [
+0.0,
+0.0,
+90.00039672851564
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+-400,
+-500,
+400
+],
+"dreh": [
+-179.999755859375,
+-0.0007629999890923503,
+-90.00040435791018
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+-400,
+-100,
+400
+],
+"dreh": [
+-179.999755859375,
+-0.0007629999890923503,
+-90.00040435791018
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Barn_TopBoards",
+"ort": [
+-6,
+-574,
+400
+],
+"dreh": [
+1.1017764967784308e-14,
+6.36110943717902e-15,
+-174.99986267089844
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Barn_TopBoardsAndWindow.M_AshStallHolz_Barn_TopBoardsAndWindow"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Barn_TopBoardsWindowHole",
+"ort": [
+0,
+602,
+400
+],
+"dreh": [
+-0.0,
+0.0,
+0.00013732910156739767
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Barn_TopBoardsAndWindow.M_AshStallHolz_Barn_TopBoardsAndWindow"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01_Narrow",
+"ort": [
+400,
+-450,
+0
+],
+"dreh": [
+-0.0008539999835193157,
+-0.00036599999293684965,
+-89.99990272521973
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01_Narrow",
+"ort": [
+400,
+-550,
+0
+],
+"dreh": [
+-0.0008539999835193157,
+-0.00036599999293684965,
+-89.99990272521973
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+398,
+500,
+1
+],
+"dreh": [
+2.791641658440066e-15,
+5.0144778229092936e-15,
+-89.99986267089842
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+398,
+301,
+1
+],
+"dreh": [
+-0.0,
+-0.0,
+-89.99986267089845
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Boards4m_01",
+"ort": [
+398,
+99,
+1
+],
+"dreh": [
+-0.0,
+-0.0,
+-89.99986267089845
+],
+"gr": [
+1.0,
+1.0,
+1.0
+],
+"mats": [
+"/Game/Ash/Systems/Farming/Stall/M_AshStallHolz_Boards4m.M_AshStallHolz_Boards4m"
+]
 }
 ]
 }
