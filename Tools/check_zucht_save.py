@@ -31,10 +31,10 @@ elif teil == "laden":
     print("ASH-ZS geladen")
 else:
     art = sys.argv[2]
-    n = [a for a in GS.get_all_actors_of_class(w, unreal.Actor) if a.get_actor_label().startswith(f"V2_Zucht_{art}") or a.get_class().get_name() == f"BP_AshZucht_{art}_C"]
+    n = GS.get_all_actors_of_class(w, unreal.load_asset("/Game/Ash/Systems/Farming/BP_AshStall").generated_class())   # nach dem Laden tragen die Ställe keine Kartennamen mehr
     print("ASH-ZS Tröge", len(n))
     for a in n:
-        z = a.get_components_by_class(unreal.load_asset("/Game/Ash/Systems/Farming/AC_AshZucht").generated_class())[0]
+        z = next(k for k in a.get_components_by_class(unreal.load_asset("/Game/Ash/Systems/Farming/AC_AshZucht").generated_class()) if str(k.get_editor_property("Art")) == art)
         print("ASH-ZS", art, "W", z.get_editor_property("Females"), "M", z.get_editor_property("Males"), "K", z.get_editor_property("Young"), "stehen", len(z.get_editor_property("SpawnF")), len(z.get_editor_property("SpawnM")), len(z.get_editor_property("SpawnK")), "Fed", z.get_editor_property("LastFedDay"), "Geburt", z.get_editor_property("LastBirthDay"), "Wachsen", z.get_editor_property("NextGrowDay"))
     k = unreal.load_asset("/Game/Ash/Characters/Animals/BP_AshAnimal_Huhn").generated_class() if art == "Huhn" else None
     if k:

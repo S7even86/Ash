@@ -29,6 +29,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 - `reference/esrpg-v4-doku.md`, `esrpg-v5-doku.md`, `esrpg-intern.md`, `esrpg-community-wissen.md` – ESRPG, in eigenen Worten
 - `reference/mesh-quellen.md` (+ `-fab`, `-platte`, `-web`) – woher Modelle kommen
 - `reference/tier-pakete.md` – alle Tier-Pakete mit Ort, Format, Animationen und Lizenz
+- `superpowers/specs/2026-10-31-stall-gehege-design.md` – Stall, Gehege, Trog und Anlocken
 - `analysis/2026-10-30-tiere-einbau-bericht.md` – eingebaute Tiere, Verhaltensgruppen, offene Punkte
 - `tests/2026-10-09-abnahme.md` – Abnahme-Stand des Slice
 - `tests/2026-10-21-offene-handtests.md` – alle offenen Handtests auf einen Blick

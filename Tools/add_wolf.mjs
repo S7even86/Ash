@@ -212,7 +212,7 @@ async function figur() {
 
 // BeginPlay von AC_AshWolf: Takte für alle Funktionen, die es schon gibt (die Abschnitte kommen nacheinander, Task 3–6)
 const TIMERS = [["ApplyStats", 0.1, false], ["RefreshTarget", 0.3, false], ["BiteTick", 0.1, true], ["RingTick", 0.25, true],
-  ["FleeTick", 0.25, true], ["DeathTick", 0.2, true], ["PreyTick", 0.5, true]];
+  ["FleeTick", 0.25, true], ["DeathTick", 0.2, true], ["PreyTick", 0.5, true], ["LureTick", 0.5, true]];
 async function beginPlay() {
   const have = await graphNames(AW);
   const graph = { refPath: `${AW}:EventGraph` };
@@ -689,7 +689,7 @@ async function tiere() {
   (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)
     (:then
       (bind ch (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)))
-      (if (and (and (Networking|HasAuthority :self ch) (Class|BPCharacterBase|GetIsAlive :self ch)) (== ${D("Behavior")} 2))
+      (if (and (and (Networking|HasAuthority :self ch) (Class|BPCharacterBase|GetIsAlive :self ch)) (and (== ${D("Behavior")} 2) (not ${D("Luring")})))
         (Variables|Default|SetThreatDist (* ${W("FearRadius")} (select (< (Class|BPCharacterBase|GetHealth :self ch) (Class|BPCharacterBase|GetMaxHealth :self ch)) 3.0 1.0)))
         (Variables|Default|SetThreatNow ch)
         (for p (Actor|GetAllActorsOfClass :ActorClass "${PLAYER}")
@@ -1099,7 +1099,380 @@ async function zucht() {
   console.log("ASH-ZUCHT Logik fertig");
 }
 
-const SECTIONS = { figur, kampf, rudel, kadaver, revier, tiere, abp, ambient, zucht };
+// Gehege (31.10., Entwurf docs/superpowers/specs/2026-10-31-stall-gehege-design.md): Stall statt Trog. Der Stall misst rundum (72 Richtungen, reine Rechnung über die Lage der Zaunteile,
+// damit Hänge nicht stören); Radien = Umriss. Nur Tröge im Umriss füttern seine Tiere, Paarung nur im geschlossenen Gehege, wilde Tiere im Umriss werden aufgenommen. Ersetzt DayStep, SpawnAnimal, ZuchtTick aus zucht().
+async function gehege() {
+  const ITEM_Z = (row, n) => `(Utilities|Struct|MakeSTRItem (Utilities|Struct|MakeDataTableRowHandle :DataTable "${DT_ITEMS_Z}" :RowName ${row}) ${n} -1 -1.0 -1.0)`;
+  const CONT_V = n => `(Utilities|Casting|CastToBP_ContainerComponent :Object (Actor|GetComponentbyClass :self ${n} :ComponentClass "${CONT_Z}"))`;
+  const EIGEN = CONT_V("(Components|GetOwner)");
+  await ensureVars(AW, [["LureFood", "name"], ["LureRadius", "float"], ["Luring", "bool"], ["Verwaist", "bool"], ["LureGoal", ACTOR], ["LureDist", "float"]]);
+  await call("set_variable_instance_editable", { blueprint: { refPath: AW }, variable_name: "LureFood", instance_editable: true });
+  await call("compile_blueprint", { blueprint: { refPath: AW }, warnings_as_errors: false });
+  await writeFn(AW, "LureTick", [], `(fn LureTick ()
+  ; Server, alle 0,5 s: Spieler mit dem Futter der Art in der Hand im Umkreis -> Tier folgt ihm, statt zu fliehen
+  (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)
+    (:then
+      (bind ch (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object (Components|GetOwner)))
+      (if (and (Networking|HasAuthority :self ch) (and (Class|BPCharacterBase|GetIsAlive :self ch) (!= ${D("Behavior")} 3)))
+        (Variables|Default|SetLureDist ${D("LureRadius")})
+        (Variables|Default|SetLureGoal ch)
+        (for p (Actor|GetAllActorsOfClass :ActorClass "${PLAYER}")
+          (bind d (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self p) (Transformation|GetActorLocation :self ch)))
+          (if (< d ${D("LureDist")})
+            (bind hb (Class|BPCharacterPlayer|GetHotbarContainer :self p))
+            (bind item (Container|Items|GetItem :self hb :Slot (Class|BPHotbarComponent|GetSelectedItemSlot :self hb)))
+            (if (== (ItemsLibrary|Property|GetItemID :Item item) ${D("LureFood")})
+              (Variables|Default|SetLureDist d)
+              (Variables|Default|SetLureGoal p))))
+        (if (!= ${D("LureGoal")} ch)
+          (if (not ${D("Luring")})
+            (Variables|Default|SetLuring true)
+            (Variables|Default|SetFleeing false)
+            (AI|DisableAI :self ch)
+            (Class|BPCharacterBase|SetShouldRun :self ch :ShouldRun false)
+            (Class|BPCharacterBase|SetIsEnabledPerception :self ch :IsEnabledPerception false))
+          (AI|Navigation|SimpleMovetoActor :Controller (Pawn|GetController :self ch) :Goal ${D("LureGoal")})
+          (else
+            (if ${D("Luring")}
+              (Variables|Default|SetLuring false)
+              (Class|BPCharacterBase|SetIsEnabledPerception :self ch :IsEnabledPerception true)
+              (AI|Components|Blackboard|SetValueasVector :self (AI|GetBlackboard :Target ch) :KeyName (Utilities|Name|MakeLiteralName "GuardLocation") :VectorValue (Transformation|GetActorLocation :self ch))
+              (AI|EnableAI :self ch))
+            ; aus der Herde gelöst und stehen gelassen: verschwindet weit weg von allen Spielern
+            (if ${D("Verwaist")}
+              (Variables|Default|SetLureDist 1000000000.0)
+              (for q (Actor|GetAllActorsOfClass :ActorClass "${PLAYER}")
+                (bind d3 (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self q) (Transformation|GetActorLocation :self ch)))
+                (if (< d3 ${D("LureDist")})
+                  (Variables|Default|SetLureDist d3)))
+              (if (> ${D("LureDist")} 6000.0)
+                (Actor|DestroyActor :self ch)))))))
+    (:CastFailed)))`);
+  await call("compile_blueprint", { blueprint: { refPath: AW }, warnings_as_errors: true });
+  await writeFn(HERD, "Sleep", [], `(fn Sleep ()
+  (for a ${D("Spawned")}
+    (Utilities|IsValid a
+      (:"Is Valid"
+        (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object a
+          (:then
+            (bind w (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object a))
+            (if (Class|ACAshWolf|GetLuring :self (Class|BPAshEnemyWolf|GetAshWolf :self w))
+              ; folgt gerade einem Spieler: bleibt und gehört nicht mehr zur Herde
+              (Class|ACAshWolf|SetVerwaist :self (Class|BPAshEnemyWolf|GetAshWolf :self w) :Verwaist true)
+              (else
+                (bind c (Pawn|GetController :self w))
+                (Utilities|IsValid c
+                  (:"Is Valid" (Actor|DestroyActor :self c) (Actor|DestroyActor :self a))
+                  (:"Is Not Valid" (Actor|DestroyActor :self a))))))
+          (:CastFailed (Actor|DestroyActor :self a))))))
+  (Utilities|Array|Clear ${D("Spawned")}))`);
+  await call("compile_blueprint", { blueprint: { refPath: HERD }, warnings_as_errors: true });
+
+  await ensureVars("/Game/Ash/Systems/Farming/BP_AshStall.BP_AshStall", [["StartArt", "name"]]);
+  await call("compile_blueprint", { blueprint: { refPath: "/Game/Ash/Systems/Farming/BP_AshStall.BP_AshStall" }, warnings_as_errors: false }).catch(() => {});
+  for (const name of ["MissGehege", "TorOffenAn", "Anzeige", "Startpaar", "DayStep", "Aufnehmen", "ZuchtTick"]) if ((await graphNames(ZU)).includes(name))   // Reste eines abgebrochenen Laufs
+    for (const n of await call("find_nodes", { graph: { refPath: `${ZU}:${name}` }, title: "" })) if (!/FunctionEntry|FunctionResult/.test(n.refPath)) await call("delete_node", { node: n });
+  await ensureVars(ZU, [["Radien", "float", { container: "ARRAY" }], ["Geschlossen", "bool"], ["Troege", ACTOR, { container: "ARRAY" }], ["Bester", "float"], ["FressenTicks", "int"], ["PaarungTicks", "int"], ["ZielOrt", "vector"], ["Schritt", "int"], ["Art", "name"], ["Flaeche", "float"], ["Gesamt", "float"], ["Belegt", "float"], ["StartFertig", "bool"]]);
+  await call("compile_blueprint", { blueprint: { refPath: ZU }, warnings_as_errors: false }).catch(() => {});   // Reste eines abgebrochenen Laufs dürfen hier nicht stoppen
+  const MITTE = "(Transformation|GetActorLocation :self (Components|GetOwner))";
+  await writeFn(ZU, "InPen", [["P", "vector"], ["Ja", "bool", "out"]], `(fn InPen (P)
+  ; liegt der Punkt im Umriss? Richtung vom Stall aus, Vergleich mit dem Radius dieser Richtung
+  (bind v (- P ${MITTE}))
+  (if (<= (Utilities|Array|Length ${D("Radien")}) 0)
+    (return false))
+  (bind (vx vy vz) (Math|Vector|BreakVector v))
+  (bind i (Math|Integer|%(Integer) (Math|Float|Round (/ (+ (Math|Trig|Atan2(Degrees) vy vx) 360.0) 5.0)) 72))
+  (return (and ${D("Geschlossen")} (< (Math|Vector|VectorLength (Math|Vector|MakeVector :X vx :Y vy :Z 0.0)) (Utilities|Array|Get(acopy) ${D("Radien")} i)))))`);
+  await writeFn(ZU, "MeinBedarf", [["M2", "float", "out"]], `(fn MeinBedarf ()
+  (return (* (+ (+ ${D("Females")} ${D("Males")}) ${D("Young")}) ${D("Flaeche")})))`);
+  await writeFn(ZU, "PlatzFrei", [["Ja", "bool", "out"]], `(fn PlatzFrei ()
+  ; Fläche des Umrisses in m² gegen den Platzbedarf aller Arten im Stall; je Art höchstens MaxAnimals
+  (Variables|Default|SetGesamt 0.0)
+  (for r ${D("Radien")}
+    (Variables|Default|SetGesamt (+ ${D("Gesamt")} (* (* r r) 0.0000043633))))
+  (Variables|Default|SetBelegt 0.0)
+  (for k (Actor|GetComponentsByClass :self (Components|GetOwner) :ComponentClass "${ZU}_C")
+    (Utilities|Casting|CastToAC_AshZucht :Object k
+      (:then
+        (bind z (Utilities|Casting|CastToAC_AshZucht :Object k))
+        (bind bedarf (CallFunction|MeinBedarf :self z))
+        (Variables|Default|SetBelegt (+ ${D("Belegt")} bedarf)))
+      (:CastFailed)))
+  (return (and (<= (+ ${D("Belegt")} ${D("Flaeche")}) ${D("Gesamt")}) (< (+ (+ ${D("Females")} ${D("Males")}) ${D("Young")}) ${D("MaxAnimals")}))))`);
+  await writeFn(ZU, "TorOffenAn", [["Z", ACTOR], ["Ja", "bool", "out"]], `(fn TorOffenAn (Z)
+  (Utilities|Casting|CastToBP_Building_Fence_Gate_Base :Object Z
+    (:then
+      (bind tor (Utilities|Casting|CastToBP_Building_Fence_Gate_Base :Object Z))
+      (bind auf (Class|BPBuildingFenceGateBase|GetGateIsOpened :self tor))
+      (return auf))
+    (:CastFailed (return false))))`);
+  await writeFn(ZU, "MissGehege", [], `(fn MissGehege ()
+  ; rundum alle 5 Grad den nächsten Zaun suchen. Offenes Tor zählt nicht, weiter als 30 m gilt als offen.
+  (bind (ox oy oz) (Math|Vector|BreakVector ${MITTE}))
+  (Variables|Default|SetTemp (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Systems/Farming/BP_AshZaun.BP_AshZaun_C"))
+  (Utilities|Array|AppendArray ${D("Temp")} (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Systems/Farming/BP_AshZaunTor.BP_AshZaunTor_C"))
+  (bind zaeune ${D("Temp")})
+  (Utilities|Array|Clear ${D("Radien")})
+  (Variables|Default|SetGeschlossen true)
+  (Variables|Default|SetSchritt 0)
+  (Utilities|FlowControl|ForLoop :FirstIndex 0 :LastIndex 71
+    (:LoopBody
+      (bind dx (Math|Trig|Cos(Degrees) (* ${D("Schritt")} 5.0)))
+      (bind dy (Math|Trig|Sin(Degrees) (* ${D("Schritt")} 5.0)))
+      (Variables|Default|SetBester 3000.0)
+      (for z zaeune
+        (bind toroffen (CallFunction|TorOffenAn :Z z))
+        (bind (mx my mz) (Math|Vector|BreakVector (Transformation|GetActorLocation :self z)))
+        (bind (fx fy fz) (Math|Vector|BreakVector (Transformation|GetActorForwardVector :self z)))
+        (if (and (not toroffen) (< (Math|Float|Absolute(Float) (- mz oz)) 600.0))
+          (bind ex (* fx 400.0))
+          (bind ey (* fy 400.0))
+          (bind qx (- (- mx (/ ex 2.0)) ox))
+          (bind qy (- (- my (/ ey 2.0)) oy))
+          (bind n (- (* dx ey) (* dy ex)))
+          (if (> (Math|Float|Absolute(Float) n) 0.001)
+            (bind t (/ (- (* qx ey) (* qy ex)) n))
+            (bind u (/ (- (* qx dy) (* qy dx)) n))
+            (if (and (and (> t 0.0) (< t ${D("Bester")})) (and (>= u -0.02) (<= u 1.02)))
+              (Variables|Default|SetBester t)))))
+      (Variables|Default|SetSchritt (+ ${D("Schritt")} 1))
+      (Utilities|Array|Add ${D("Radien")} ${D("Bester")})
+      (if (>= ${D("Bester")} 3000.0)
+        (Variables|Default|SetGeschlossen false)))
+    (:Completed
+      (Utilities|Array|Clear ${D("Troege")})
+      (if ${D("Geschlossen")}
+        (for tr (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Systems/Farming/BP_AshTrog.BP_AshTrog_C")
+          (bind drin (CallFunction|InPen :P (Transformation|GetActorLocation :self tr)))
+          (if drin
+            (Utilities|Array|Add ${D("Troege")} tr)))))))`);
+  await writeFn(ZU, "SpawnAnimal", [["Which", "int"]], `(fn SpawnAnimal (Which)
+  ; 0 Weibchen, 1 Männchen, 2 Jungtier: im Umriss, zahm, mit KI-Controller
+  (bind i (Math|Random|RandomIntegerinRange :Min 0 :Max 71))
+  (Variables|Default|SetBester 500.0)
+  (if (> (Utilities|Array|Length ${D("Radien")}) 0)
+    (Variables|Default|SetBester (Utilities|Array|Get(acopy) ${D("Radien")} i)))
+  (bind r (* (Math|Float|Min(Float) ${D("Bester")} 1500.0) (Math|Random|RandomFloatinRange :Min 0.35 :Max 0.75)))
+  (bind off (Math|Vector|MakeVector :X (* r (Math|Trig|Cos(Degrees) (* i 5.0))) :Y (* r (Math|Trig|Sin(Degrees) (* i 5.0))) :Z 0.0))
+  (bind (p onnav) (AI|Navigation|ProjectPointtoNavigation :Point (+ ${MITTE} off) :QueryExtent (Math|Vector|MakeVector :X 300.0 :Y 300.0 :Z 500.0)))
+  (bind a (Game|SpawnActorfromClass :Class (select (== Which 0) ${D("FemaleClass")} (select (== Which 1) ${D("MaleClass")} ${D("ChildClass")}))
+    :SpawnTransform (Math|Transform|MakeTransform :Location (+ (select onnav p (+ ${MITTE} off)) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 160.0)))
+    :CollisionHandlingOverride "AdjustIfPossibleButAlwaysSpawn"))
+  (if (== Which 0) (Utilities|Array|AddUnique ${D("SpawnF")} a))
+  (if (== Which 1) (Utilities|Array|AddUnique ${D("SpawnM")} a))
+  (if (== Which 2) (Utilities|Array|AddUnique ${D("SpawnK")} a))
+  (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object a
+    (:then
+      (bind w (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object a))
+      (Class|ACAshWolf|SetTame :self (Class|BPAshEnemyWolf|GetAshWolf :self w))
+      (Pawn|SpawnDefaultController :self w))
+    (:CastFailed)))`);
+  const AUF = (kl, zahl) => `(for a (Actor|GetAllActorsOfClass :ActorClass ${D(kl)})
+    (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object a
+      (:then
+        (bind w (Utilities|Casting|CastToBP_AshEnemy_Wolf :Object a))
+        (bind drin (CallFunction|InPen :P (Transformation|GetActorLocation :self w)))
+        (bind platz (CallFunction|PlatzFrei))
+        (if (and (and drin (Class|BPCharacterBase|GetIsAlive :self w))
+                 (and (!= (Class|ACAshWolf|GetBehavior :self (Class|BPAshEnemyWolf|GetAshWolf :self w)) 3) platz))
+          (Variables|Default|Set${zahl} (+ ${D(zahl)} 1))
+          (bind c (Pawn|GetController :self w))
+          (Utilities|IsValid c
+            (:"Is Valid" (Actor|DestroyActor :self c) (Actor|DestroyActor :self a))
+            (:"Is Not Valid" (Actor|DestroyActor :self a)))))
+      (:CastFailed)))`;
+  await writeFn(ZU, "Aufnehmen", [], `(fn Aufnehmen ()
+  ; wilde Tiere der Art, die im Umriss stehen, gehören jetzt zum Stall (erscheinen zahm über Fill)
+  ${AUF("FemaleClass", "Females")}
+  ${AUF("MaleClass", "Males")}
+  ${AUF("ChildClass", "Young")})`);
+  const GUARD = (arr, ziel) => `(for a ${D(arr)}
+    (Utilities|Casting|CastToBP_Character_Base :Object a
+      (:then (AI|Components|Blackboard|SetValueasVector :self (AI|GetBlackboard :Target (Utilities|Casting|CastToBP_Character_Base :Object a)) :KeyName (Utilities|Name|MakeLiteralName "GuardLocation") :VectorValue ${ziel}))
+      (:CastFailed)))`;
+  await writeFn(ZU, "Ziele", [], `(fn Ziele ()
+  ; nach dem Füttern laufen alle zum eigenen Trog, zur Paarung gehen die Eltern zum Stall, sonst bleiben sie beim Stall
+  (bind stall ${MITTE})
+  (Variables|Default|SetZielOrt stall)
+  (if (and (> ${D("FressenTicks")} 0) (> (Utilities|Array|Length ${D("Troege")}) 0))
+    (Variables|Default|SetZielOrt (Transformation|GetActorLocation :self (Utilities|Array|Get(acopy) ${D("Troege")} 0))))
+  (bind ziel ${D("ZielOrt")})
+  (bind eltern (select (> ${D("PaarungTicks")} 0) stall ziel))
+  ${GUARD("SpawnF", "eltern")}
+  ${GUARD("SpawnM", "eltern")}
+  ${GUARD("SpawnK", "ziel")}
+  (if (> ${D("FressenTicks")} 0)
+    (Variables|Default|SetFressenTicks (- ${D("FressenTicks")} 1))))`);
+  const SICHT = aus => `(if (> (Utilities|Array|Length ${D("SpawnF")}) 0) (Rendering|SetActorHiddenInGame :self (Utilities|Array|Get(acopy) ${D("SpawnF")} 0) :bNewHidden ${aus}))
+    (if (> (Utilities|Array|Length ${D("SpawnM")}) 0) (Rendering|SetActorHiddenInGame :self (Utilities|Array|Get(acopy) ${D("SpawnM")} 0) :bNewHidden ${aus}))`;
+  await writeFn(ZU, "PaarungSchritt", [], `(fn PaarungSchritt ()
+  ; 6 Takte (30 s): hingehen, im Stall verschwinden, wieder herauskommen, Jungtier
+  (if (> ${D("PaarungTicks")} 0)
+    (Variables|Default|SetPaarungTicks (- ${D("PaarungTicks")} 1))
+    (if (== ${D("PaarungTicks")} 3) ${SICHT("true")})
+    (if (== ${D("PaarungTicks")} 0)
+      ${SICHT("false")}
+      (if (<= ${D("Young")} 0)
+        (Variables|Default|SetNextGrowDay (+ ${D("LastBirthDay")} ${D("GrowDays")})))
+      (Variables|Default|SetYoung (+ ${D("Young")} 1)))))`);
+  await writeFn(ZU, "DayStep", [["Day", "int"]], `(fn DayStep (Day)
+  ; Füttern nur aus den Trögen im eigenen Gehege, Paarung nur im geschlossenen Gehege, Wachsen, Erzeugnis im Stall
+  (bind platz (CallFunction|PlatzFrei))
+  (if (and (and ${D("Geschlossen")} (> Day ${D("LastFedDay")})) (> (+ (+ ${D("Females")} ${D("Males")}) ${D("Young")}) 0))
+    (for t ${D("Troege")}
+      ${CONT_V("t").slice(0, -1)}
+        (:then
+          (bind c ${CONT_V("t")})
+          (bind futter (Utilities|Array|MakeArray ${ITEM_Z(D("FoodRow"), 1)}))
+          (if (and (> Day ${D("LastFedDay")}) (Container|Items|CheckRequiredItems :self c :RequiredItems futter))
+            (Container|Items|RemoveRequiredItems :self c :RequiredItems futter)
+            (Variables|Default|SetLastFedDay Day)
+            (Variables|Default|SetFressenTicks 6)))
+        (:CastFailed))))
+  (bind gefuettert (== ${D("LastFedDay")} Day))
+  (if (and (and ${D("Geschlossen")} gefuettert) (and (and (> ${D("Females")} 0) (> ${D("Males")} 0))
+        (and (and (<= ${D("PaarungTicks")} 0) platz) (>= (- Day ${D("LastBirthDay")}) ${D("BreedDays")}))))
+    (Variables|Default|SetLastBirthDay Day)
+    (Variables|Default|SetPaarungTicks 6))
+  (if (and (> ${D("Young")} 0) (>= Day ${D("NextGrowDay")}))
+    (CallFunction|OneChildGrows)
+    (Variables|Default|SetNextGrowDay (+ Day ${D("GrowDays")})))
+  (if (and ${D("HasProduct")} (and gefuettert (> Day ${D("LastProductDay")})))
+    (if (> ${D("Females")} 0)
+      ${EIGEN.slice(0, -1)}
+        (:then
+          (Variables|Default|SetLastProductDay Day)
+          (bind ok (Container|Items|TryAddItem :self ${EIGEN} :Item (ItemsLibrary|Utility|MakeItems|MakeItembyHandle :ItemHandle (Utilities|Struct|MakeDataTableRowHandle :DataTable "${DT_ITEMS_Z}" :RowName ${D("ProductRow")}) :Amount 1 :Charges -1 :Durability -1 :Decay -1))))
+        (:CastFailed)))))`);
+  await writeFn(ZU, "TestFutter", [["Amount", "int"]], `(fn TestFutter (Amount)
+  ; nur Prüfskripte: Futter in jeden Trog des Geheges
+  (for t ${D("Troege")}
+    ${CONT_V("t").slice(0, -1)}
+      (:then
+        (bind c ${CONT_V("t")})
+        (bind ok (Container|Items|TryAddItem :self c :Item (ItemsLibrary|Utility|MakeItems|MakeItembyHandle :ItemHandle (Utilities|Struct|MakeDataTableRowHandle :DataTable "${DT_ITEMS_Z}" :RowName ${D("FoodRow")}) :Amount Amount :Charges -1 :Durability -1 :Decay -1))))
+      (:CastFailed))))`);
+  await writeFn(ZU, "Anzeige", [], `(fn Anzeige ()
+  ; Klartext über dem Stall, nur das erste Bauteil schreibt: woran es fehlt, sonst der belegte Platz
+  (if (== ${D("Art")} (Utilities|Name|MakeLiteralName "Huhn"))
+    (bind frei (CallFunction|PlatzFrei))
+    (bind platz (Utilities|String|Append "Platz belegt: " (Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Float|Round ${D("Belegt")})) (Utilities|String|Append " von " (Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Float|Round ${D("Gesamt")})) " m²")))))
+    (bind s (select (not ${D("Geschlossen")}) "Gehege offen" (select (<= (Utilities|Array|Length ${D("Troege")}) 0) "Kein Trog im Gehege" platz)))
+    (Rendering|Components|TextRender|SetText :self (Utilities|Casting|CastToTextRenderComponent :Object (Actor|GetComponentbyClass :self (Components|GetOwner) :ComponentClass "/Script/Engine.TextRenderComponent")) :Value (Utilities|Text|ToText(String) s))))`);
+  await writeFn(ZU, "TestHand", [], `(fn TestHand ()
+  ; nur Prüfskripte: Futter dieser Art in die Schnellleiste des ersten Spielers
+  (for p (Actor|GetAllActorsOfClass :ActorClass "${PLAYER}")
+    (bind ok (Container|Items|TryAddItem :self (Class|BPCharacterPlayer|GetHotbarContainer :self p) :Item (ItemsLibrary|Utility|MakeItems|MakeItembyHandle :ItemHandle (Utilities|Struct|MakeDataTableRowHandle :DataTable "${DT_ITEMS_Z}" :RowName ${D("FoodRow")}) :Amount 10 :Charges -1 :Durability -1 :Decay -1)))))`);
+  await writeFn(ZU, "TestZahl", [["N", "int"]], `(fn TestZahl (N)
+  ; nur Prüfskripte: Platzbedarf je Tier setzen (Platzgrenze prüfen)
+  (Variables|Default|SetFlaeche N))`);
+  await writeFn(ZU, "Startpaar", [], `(fn Startpaar ()
+  ; nur Testkarte: BP_AshStall.StartArt stellt einmal ein Paar dieser Art auf
+  (Utilities|Casting|CastToBP_AshStall :Object (Components|GetOwner)
+    (:then
+      (bind st (Utilities|Casting|CastToBP_AshStall :Object (Components|GetOwner)))
+      (if (and (not ${D("StartFertig")}) (== (Class|BPAshStall|GetStartArt :self st) ${D("Art")}))
+        (Variables|Default|SetStartFertig true)
+        (Variables|Default|SetFemales 1)
+        (Variables|Default|SetMales 1)))
+    (:CastFailed)))`);
+  await writeFn(ZU, "ZuchtTick", [], `(fn ZuchtTick ()
+  (${BLD_Z} :Object (Components|GetOwner)
+    (:then
+      (bind b (${BLD_Z} :Object (Components|GetOwner)))
+      (if (Class|BPBuildingBaseObject|GetBuilt :self b)
+        (Variables|Default|SetMinDist 1000000000.0)
+        (for p (Actor|GetAllActorsOfClass :ActorClass "${PLAYER}")
+          (bind d (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self p) (Transformation|GetActorLocation :self b)))
+          (if (< d ${D("MinDist")})
+            (Variables|Default|SetMinDist d)))
+        (CallFunction|Startpaar)
+        ; ponytail: jede Art misst selbst (5 x 72 x Zaunteile alle 5 s, nur nahe Spielern); gemeinsamer Umriss, falls das in der Leistung auffällt
+        (if (or ${D("Active")} (<= (Utilities|Array|Length ${D("Radien")}) 0))
+          (CallFunction|MissGehege))
+        (if ${D("Active")}
+          (CallFunction|Prune)
+          (CallFunction|Aufnehmen))
+        (bind manager (Class|BFLAshWorld|GetWeatherManager))
+        (Utilities|IsValid manager
+          (:"Is Valid"
+            (CallFunction|DayStep :Day (Class|BPAshWeatherManager|GetDayCount :self manager))
+            (CallFunction|PaarungSchritt)
+            (CallFunction|Anzeige)
+            (if ${D("Active")}
+              (if (> ${D("MinDist")} ${D("DeactivateRadius")})
+                (CallFunction|SleepAll)
+                (Variables|Default|SetActive false)
+                (else
+                  (CallFunction|Fill)
+                  (CallFunction|Ziele)))
+              (else
+                (if (< ${D("MinDist")} ${D("ActivateRadius")})
+                  (Variables|Default|SetActive true)
+                  (CallFunction|Fill))))))))
+    (:CastFailed)))`);
+  // Speichern: je Art eigene Namen, die Stall-Basis geht alle Bauteile durch
+  const NAME = n => `(Utilities|String|Append (Utilities|String|ToString(Name) :InName ${D("Art")}) "${n}")`;
+  const FMT2 = (n, v) => `(Utilities|Array|Add ${D("SaveVars")} (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString ${NAME(n)} ${v}))`;
+  await writeFn(ZU, "BuildSaveVars", [], `(fn BuildSaveVars ()
+  (Utilities|Array|Clear ${D("SaveVars")})
+  ${[["ZFemales", "Females"], ["ZMales", "Males"], ["ZYoung", "Young"], ["ZLastFedDay", "LastFedDay"], ["ZLastBirthDay", "LastBirthDay"], ["ZNextGrowDay", "NextGrowDay"], ["ZLastProductDay", "LastProductDay"]].map(([n, v]) => FMT2(n, D(v))).join("\n  ")})`);
+  const LIES2 = (n, set) => `(bind (ok${n} v${n}) (SaveLibrary|Conversions|Integer|GetFormattedVariableIntegerValue vars ${NAME(n)}))
+    (if ok${n} (Variables|Default|Set${set} v${n}))`;
+  await writeFn(ZU, "ReadFromSave", [["Sg", { class: "/Script/Engine.SaveGame" }], ["Id", "string"]], `(fn ReadFromSave (Sg Id)
+  ; Server, aus LoadData_BPI des Stalls: Zahlen übernehmen; stehende Tiere neu aufstellen
+  (bind (found daten) (Interfaces|BPIGameSave|Load|GetActorSaveDataBPI(Message) :self Sg :SaveID Id))
+  (if found
+    (Variables|Default|SetStartFertig true)
+    (bind (kl tr vars) (Utilities|Struct|BreakSTRSaveDataActor daten))
+    ${[["ZFemales", "Females"], ["ZMales", "Males"], ["ZYoung", "Young"], ["ZLastFedDay", "LastFedDay"], ["ZLastBirthDay", "LastBirthDay"], ["ZNextGrowDay", "NextGrowDay"], ["ZLastProductDay", "LastProductDay"]].map(([n, v]) => LIES2(n, v)).join("\n    ")}
+    (CallFunction|SleepAll)
+    (Variables|Default|SetActive false)))`);
+  await call("compile_blueprint", { blueprint: { refPath: ZU }, warnings_as_errors: true });
+  const BASE_G = "/Game/Ash/Systems/Farming/BP_AshZuchtBase.BP_AshZuchtBase";
+  await writeFn(BASE_G, "GetFormattedVariables_BPI", [], `(fn GetFormattedVariables_BPI ()
+  ; wie die Bau-Basis (ShouldCheckSupport), dazu die Zahlen aller Arten
+  (Utilities|Array|Clear ${D("AshSaveVars")})
+  (for k (Actor|GetComponentsByClass :ComponentClass "${ZU}_C")
+    (Utilities|Casting|CastToAC_AshZucht :Object k
+      (:then
+        (bind z (Utilities|Casting|CastToAC_AshZucht :Object k))
+        (Class|ACAshZucht|BuildSaveVars :self z)
+        (Utilities|Array|AppendArray ${D("AshSaveVars")} (Class|ACAshZucht|GetSaveVars :self z)))
+      (:CastFailed)))
+  (Utilities|Array|Add ${D("AshSaveVars")} (SaveLibrary|Conversions|Boolean|FormatBooleanVariableToString "ShouldCheckSupport" (Variables|ManualBuild|GetShouldCheckSupport)))
+  (return ${D("AshSaveVars")}))`);
+  await writeFn(BASE_G, "LoadData_BPI", [], `(fn LoadData_BPI (SaveData)
+  ; Ablauf wie BP_Building_BaseObject.LoadData_BPI (Parent-Knoten gehen im DSL nicht), dazu alle Arten
+  (bind (_success _savedata) (Interfaces|BPIGameSave|Load|GetBuildingSaveDataBPI(Message) :self SaveData :SaveID (Variables|State|GetSaveID)))
+  (if _success
+    (bind (_kl _tr _hd _dur _floor) (Utilities|Struct|BreakSTRSaveDataBuildingObject _savedata))
+    (Variables|State|SetDurability _dur)
+    (Variables|State|SetFloorNumber _floor))
+  (bind (_success_1 _savedata_1) (Interfaces|BPIGameSave|Load|GetActorSaveDataBPI(Message) :self SaveData :SaveID (Variables|State|GetSaveID)))
+  (if _success_1
+    (bind (_kl1 _tr1 _fv) (Utilities|Struct|BreakSTRSaveDataActor _savedata_1))
+    (bind (_success_2 _value) (SaveLibrary|Conversions|Boolean|GetFormattedVariableBooleanValue _fv "ShouldCheckSupport"))
+    (if _success_2
+      (Variables|ManualBuild|SetShouldCheckSupport _value)))
+  (for _array_element (Actor|GetComponentsByClass "/Script/Engine.ActorComponent")
+    (if (Utilities|DoesObjectImplementInterface _array_element "/Game/EasySurvivalRPG/Blueprints/Interfaces/BPI_SaveData.BPI_SaveData_C")
+      (Interfaces|BPISaveData|LoadDataBPI(Message) :self _array_element :SaveData SaveData)))
+  (for k (Actor|GetComponentsByClass :ComponentClass "${ZU}_C")
+    (Utilities|Casting|CastToAC_AshZucht :Object k
+      (:then
+        (bind z (Utilities|Casting|CastToAC_AshZucht :Object k))
+        (Class|ACAshZucht|ReadFromSave :self z :Sg SaveData :Id (Variables|State|GetSaveID)))
+      (:CastFailed)))
+  (return true))`);
+  await call("compile_blueprint", { blueprint: { refPath: BASE_G }, warnings_as_errors: true });
+  await ensureVars("/Game/Ash/Systems/Farming/BP_AshStall.BP_AshStall", [["StartArt", "name"]]);
+  await call("set_variable_instance_editable", { blueprint: { refPath: "/Game/Ash/Systems/Farming/BP_AshStall.BP_AshStall" }, variable_name: "StartArt", instance_editable: true });
+  await call("compile_blueprint", { blueprint: { refPath: "/Game/Ash/Systems/Farming/BP_AshStall.BP_AshStall" }, warnings_as_errors: true });
+  console.log("ASH-GEHEGE Logik fertig");
+}
+
+const SECTIONS = { figur, kampf, rudel, kadaver, revier, tiere, abp, ambient, zucht, gehege };
 const which = process.argv[2] ?? "alle";
 for (const [name, fn] of Object.entries(SECTIONS)) if (which === "alle" || which === name) await fn();
 if (which !== "abp" && which !== "ambient" && which !== "zucht") await beginPlay();
