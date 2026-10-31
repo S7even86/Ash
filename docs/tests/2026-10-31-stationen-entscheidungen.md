@@ -4,8 +4,8 @@ Vorschläge von Claude für die drei Stationen, die noch keine Rezepte im Spiel 
 
 | Nr | Titel | So geht's | Erwartet |
 |---|---|---|---|
-| 1 | Kessel-Modell | Bild oben ansehen und die Nummer in die Notiz schreiben | Vorschlag Nr. 88: der gusseiserne Kessel, wie der Kochtopf über eine Feuerstelle gehängt, nur größer. Nr. 89 ist ein Lehmofen ohne Kessel, Nr. 90 ein Tisch |
-| 2 | Mühlstein-Bau | Werkbank, ab Holz 2: 30 Stein, 20 Holz, 10 Fasern | Statt heute 25 Stein, 25 Fasern, 30 Holz. Er mahlt zuerst nur Mais (wie am Mörser, aber Rezept gibt es schon) |
+| 1 | Kessel-Modell | Beide Bilder oben ansehen. Für den Vorschlag „passt“ drücken, sonst Nummer in die Notiz | Vorschlag neu: Kessel mit Hängearm aus Fantasy Interior (`SM_Cauldron_01`, liegt schon in Ash) über dem Warzone-Lagerfeuer, zusammen zu einem Modell. Andere Wege aus der Sichtung: Nr. 88 Gusskessel (liegt nicht in Ash), Nr. 89 Lehmofen, Nr. 90 Tisch |
+| 2 | Mühlstein-Bau | Werkbank, ab Holz 2: 30 Stein, 20 Holz, 10 Fasern | Statt heute 25 Stein, 25 Fasern, 30 Holz. Er mahlt zuerst nur Mais, das Rezept gibt es schon |
 | 3 | Pressfass-Bau | Werkbank, ab Holz 3: 15 Bretter, 4 Eisenbarren, 2 Pflanzenschnur | Statt des ESRPG-Kolbens, den es in Ash nirgends gibt |
 | 4 | Pressfass-Rezept | Kräuterbasis aus 2 Schafgarbe und 4 Fasern | ESRPG wollte Palmblatt, das gibt es in Ash nicht |
 | 5 | Kessel-Bau | Werkbank, ab Holz 3: 6 Eisenbarren, 10 Stein, 4 Holz | Statt Lagerfeuer und 10 Wasserkrügen |

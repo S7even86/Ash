@@ -233,7 +233,7 @@ for n in ("BodyMesh", "PantsMesh", "HandsMesh", "FeetMesh", "HeadMesh", "Backpac
 holz = unreal.load_asset("/Game/Vendor/Medieval_Warzone/Materials/Instances/MI_WoodProps")
 sm = tpl("StaticMesh")
 sm.set_editor_property("static_mesh", unreal.load_asset("/Engine/BasicShapes/Cylinder"))
-sm.set_editor_property("relative_scale3d", unreal.Vector(0.9, 0.9, SCHEIBE_Z / 100))
+sm.set_editor_property("relative_scale3d", unreal.Vector(1.1, 1.1, SCHEIBE_Z / 100))
 sm.set_editor_property("relative_location", unreal.Vector(0, 0, SCHEIBE_Z / 2))
 sm.set_material(0, holz)
 kk = anhaengen("AshKoerper", unreal.SkeletalMeshComponent)

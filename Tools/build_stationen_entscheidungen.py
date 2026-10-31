@@ -9,7 +9,7 @@ from PIL import Image
 
 MD = "G:/Game/docs/tests/2026-10-31-stationen-entscheidungen.md"
 ZIEL = "G:/Game/docs/tests/seiten/stationen-entscheidungen.html"
-BILDER = [("G:/Game/docs/tests/seiten/stationen2-kessel.jpg", "Die drei Kessel-Kandidaten")]
+BILDER = [("G:/Game/docs/tests/seiten/kessel-vorschau.png", "Vorschlag: Kessel mit Hängearm über dem Lagerfeuer, Probebild aus Ash"), ("G:/Game/docs/tests/seiten/stationen2-kessel.jpg", "Die älteren Kandidaten Nr. 88 bis 90")]
 
 
 def uri(p, breite=900, q=80):

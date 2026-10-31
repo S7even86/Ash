@@ -30,9 +30,12 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 - `reference/mesh-quellen.md` (+ `-fab`, `-platte`, `-web`) – woher Modelle kommen
 - `reference/tier-pakete.md` – alle Tier-Pakete mit Ort, Format, Animationen und Lizenz
 - `superpowers/specs/2026-10-31-stall-gehege-design.md` – Stall, Gehege, Trog und Anlocken
+- `analysis/2026-10-31-truhen-puppe-bericht.md` – drei Truhen, Kleiderpuppe, Stößel, Topf-Sperre (Kapitel 16)
 - `analysis/2026-10-30-tiere-einbau-bericht.md` – eingebaute Tiere, Verhaltensgruppen, offene Punkte
 - `tests/2026-10-09-abnahme.md` – Abnahme-Stand des Slice
 - `tests/2026-10-21-offene-handtests.md` – alle offenen Handtests auf einen Blick
+- `tests/2026-10-31-truhen-handtest.md` – Truhen, Puppe, Stößel, Topf-Sperre, Symbole (Kapitel 16), Seite `tests/seiten/truhen-handtest.html`
+- `tests/2026-10-31-stationen-entscheidungen.md` – Vorschläge zu Kessel, Mühlstein, Pressfass, Bienenwachs, Seite `tests/seiten/stationen-entscheidungen.html`
 - `tests/2026-10-29-lagerfeuer-kochtopf-handtest.md` – Lagerfeuer mit Kochtopf (Kapitel 16), Seite `tests/seiten/lagerfeuer-kochtopf-handtest.html`
 - `tests/2026-10-29-schneiderbank-handtest.md` – Schneiderbank (Kapitel 16), Seite `tests/seiten/schneiderbank-handtest.html`
 - `asset-inventory.md` – wo Vorlagen und Assets auf den Platten liegen
