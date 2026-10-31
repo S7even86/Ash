@@ -216,3 +216,8 @@ Ash_Recipe_Zaun,g13,Workbench
 Ash_Recipe_ZaunTor,g13,Workbench
 Ash_Recipe_Trog,g13,Workbench
 Ash_Recipe_Stall,g13,Workbench
+Ash_Recipe_Zaun_Stein,g13,MasonBench
+Ash_Recipe_ZaunTor_Stein,g13,MasonBench
+Ash_Recipe_Stall_Holz,g13,Workbench
+Ash_Recipe_ZaunPfosten,g13,Workbench
+Ash_Recipe_ZaunPfosten_Stein,g13,MasonBench

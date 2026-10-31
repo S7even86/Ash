@@ -15,6 +15,10 @@ SCHEUNE = ["BarnBackBeams", "BarnBackBoards", "BarnBackRoof", "BarnBackRoofSuppo
 LISTE = [("huhn_esrpg", "stall", "Hühnerstall", "ESRPG", [E + "Placeable/SM_ChickenCoop_001"], "Huhn"),
          ("schwein_esrpg", "stall", "Schweinestall", "ESRPG", [E + "Placeable/SM_PigCoop_001"], "Schwein"),
          ("scheune", "stall", "Scheune aus Bauteilen", "Windmills", [W + "SM_" + n for n in SCHEUNE], "Kuh"),
+         ("anbau_hinten", "stall", "Scheunen-Anbau hinten", "Windmills", [W + "SM_BarnBackBoards"], "Schaf"),
+         ("anbau_seite", "stall", "Scheunen-Anbau seitlich", "Windmills", [W + "SM_BarnSideBeams"], "Schaf"),
+         ("unterstand", "stall", "Unterstand", "Medieval Environment", ["/Game/Vendor/Medieval_Environment/" + "PFAD"], "Schaf"),
+         ("vordach", "stall", "Vordach", "Brushify", ["PFAD_AWNING"], "Schaf"),
          ("heuschuppen", "stall", "Heuschuppen", "Brushify", [V + "Brushify/DesignPacks/Fantasy/Buildings/Geometry/Extensions/HayShed/S_HayShed"], "Kuh"),
          ("holzkaefig", "stall", "Holzkäfig", "Modular Lost Ruin", [V + "ModularLostRuinKit/Models/Structure/SM_Wood_Cage_2X2"], "Schaf"),
          ("zaun_esrpg1", "zaun", "Zaun 1", "ESRPG", [E + "Fences/SM_Fence_01"], "Schaf"),
@@ -34,6 +38,12 @@ LISTE = [("huhn_esrpg", "stall", "Hühnerstall", "ESRPG", [E + "Placeable/SM_Chi
          ("trog_alt", "trog", "Alter Holztrog", "Medieval Game Environment", [V + "MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenTrough/SM_OldWoodenTrough"], "Schwein")]
 if len(sys.argv) > 1:
     LISTE = [e for e in LISTE if e[0] in sys.argv[1:]]
+# Anbauten der Scheune: Teile aus der Demokarte (stall_scheune_lesen.py), ohne das Haupthaus
+ANBAU = {"anbau_hinten": ("BarnBack",), "anbau_seite": ("BarnSide",)}
+AR = unreal.AssetRegistryHelpers.get_asset_registry()
+FUND = {str(a.asset_name): str(a.package_name) for a in AR.get_assets_by_path("/Game/Vendor/Medieval_Environment", recursive=True) if str(a.asset_name) == "SM_MH_02_Shelter_01"}
+FUND.update({str(a.asset_name): str(a.package_name) for a in AR.get_assets_by_path("/Game/Vendor/Brushify", recursive=True) if str(a.asset_name) == "S_Awning"})
+LISTE = [(e[0], e[1], e[2], e[3], [FUND["SM_MH_02_Shelter_01"] if n.endswith("PFAD") else FUND["S_Awning"] if n == "PFAD_AWNING" else n for n in e[4]], e[5]) for e in LISTE]
 ABST = 8000.0
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -83,7 +93,21 @@ for i, (sid, gruppe, name, paket, netze, tier) in enumerate(LISTE):
             f.set_actor_scale3d(unreal.Vector(*t["gr"]))
         mesh = [unreal.load_asset(n) for n in sorted({t["netz"] for t in teile})]
         a, b = [-1000.0, -1000.0, 0.0], [1000.0, 1000.0, 900.0]
-    for m in mesh if sid != "scheune" else []:
+    if sid in ANBAU:
+        teile = [t for t in json.load(open("G:/AshLager/AshLager/Saved/scheune_teile.json")) if ANBAU[sid][0] in t["netz"] and "RoofSupport" not in t["netz"] or (ANBAU[sid][0] in t["netz"])]
+        ox = sum(t["ort"][0] for t in teile) / len(teile)
+        oy = sum(t["ort"][1] for t in teile) / len(teile)
+        oz = min(t["ort"][2] for t in teile)
+        ak = []
+        for t in teile:
+            f = eas.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(x + t["ort"][0] - ox, t["ort"][1] - oy, t["ort"][2] - oz + 5), unreal.Rotator(roll=t["dreh"][0], pitch=t["dreh"][1], yaw=t["dreh"][2]))
+            f.static_mesh_component.set_static_mesh(unreal.load_asset(t["netz"]))
+            ak.append(f)
+        grenzen = [f.get_actor_bounds(False) for f in ak]
+        a = [min(getattr(g[0], c) - getattr(g[1], c) for g in grenzen) - (x if c == "x" else 0) for c in "xyz"]
+        b = [max(getattr(g[0], c) + getattr(g[1], c) for g in grenzen) - (x if c == "x" else 0) for c in "xyz"]
+        mesh = [unreal.load_asset(n) for n in sorted({t["netz"] for t in teile})]
+    for m in mesh if sid != "scheune" and sid not in ANBAU else []:
         f = eas.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(x, 0, -a[2]))
         f.static_mesh_component.set_static_mesh(m)
     grob = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]
@@ -94,9 +118,9 @@ for i, (sid, gruppe, name, paket, netze, tier) in enumerate(LISTE):
     masse[sid] = {"gruppe": gruppe, "name": name, "paket": paket, "tier": tier, "masse_m": [round(g / 100, 2) for g in grob], "dreiecke": sum(ecken(m) for m in mesh), "pfade": netze}
     if len(sys.argv) > 1:
         vorher = json.load(open(unreal.Paths.project_saved_dir() + "stall_vergleich.json", encoding="utf-8"))
-        masse = {**vorher, sid: {**masse[sid], "masse_m": vorher[sid]["masse_m"]}}
+        masse = {**vorher, **masse, sid: {**masse[sid], "masse_m": vorher.get(sid, masse[sid])["masse_m"] if sid == "scheune" else masse[sid]["masse_m"]}}
     z = unreal.Vector(x + (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 60, grob[2] * 0.45)
-    d = max(max(grob) * 1.5, 280.0)
+    d = max(max(grob) * (1.1 if gruppe == "stall" else 1.5), 280.0)
     for seite, yaw in (("a", -35.0), ("b", 145.0)):
         r = math.radians(yaw)
         pk = unreal.Vector(z.x + d * math.cos(r), z.y + d * math.sin(r), z.z + d * 0.4)
@@ -118,7 +142,7 @@ def takt(dt):
         ues.set_level_viewport_camera_info(plan[st["i"]][1], plan[st["i"]][2])
         st["p"], st["t"] = "b", 0.0
     elif st["p"] == "b" and st["t"] > 2.0:
-        unreal.AutomationLibrary.take_high_res_screenshot(1000, 660, plan[st["i"]][0] + ".png")
+        unreal.AutomationLibrary.take_high_res_screenshot(1600, 1056, plan[st["i"]][0] + ".png")
         st["p"], st["t"] = "w", 0.0
     elif st["p"] == "w" and st["t"] > 0.6:
         st["p"] = "n"

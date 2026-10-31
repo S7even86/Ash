@@ -1,5 +1,5 @@
 # Tier-Kapitel 31.10. (Entwurf docs/superpowers/specs/2026-10-31-stall-gehege-design.md): Bauteile fürs Gehege.
-#  Teile: zaun  BP_AshZaun + BP_AshZaunTor (Kinder der ESRPG-Bodenzäune, Windmills-Bretterzaun 4 m), rasten Ende an Ende ein
+#  Teile: zaun  BP_AshZaun + BP_AshZaunTor (Kinder der ESRPG-Bodenzäune, House-Forge-Geländer 3 m mit Pfosten) und je ein Stein-Kind, rasten Ende an Ende ein
 #         trog  BP_AshTrog (Behälter wie der Vorrat, alter Holztrog)
 # Aufruf: ue_remote.py "G:/Game/Tools/setup_gehege.py <Teil>" --project Ash --timeout 300   (kein Play, Oberfläche Englisch)
 import os
@@ -21,31 +21,59 @@ sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 BEL = unreal.BlueprintEditorLibrary
 O = "/Game/Ash/Systems/Farming"
 F = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Farming/"
-ZAUN_M = "/Game/Vendor/Windmills/Meshes/SM_FencePrefab01"
+HF = "/Game/Vendor/HouseForge_01/Meshes/"
+# Stufe: Klassen-Endung, Zeilen-Endung, Geländer, Pfosten, Name
+STUFEN = [("", "", HF + "Wood/SM_Wood_Railings", HF + "Wood/SM_Wood_Pillar_01", "Holz"), ("Stein", "_Stein", HF + "Stone/SM_Stone_Railings", HF + "Stone/SM_Stone_Pillar_02", "Stein")]
 TROG_M = "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenTrough/SM_OldWoodenTrough"
-# Windmills-Modell läuft von x -7 bis 398, Pfosten stecken 52 cm im Boden: Mitte auf den Ursprung, Feldlänge 400 (Hälfte 200 in GetSnapTransform und AC_AshZucht)
-VERSATZ = unreal.Vector(-195, 0, 52)
-GRAPHEN = {
-    "CheckSnap": """(fn CheckSnap (TargetActor)
-  ; nur an Zaun und Tor einrasten
+# House-Forge-Geländer läuft von y -300 bis 0, hoch 1,2 m: um 90 Grad gedreht und mittig, Feldlänge 300 (Hälfte 150 in GetSnapTransform und AC_AshZucht).
+# Pfosten sind 3 m hoch: sie stecken 1,5 m im Boden, damit sie nicht verzerrt werden. Einzelnes Bauteil, rastet wahlweise an den Feldenden ein (S7even 31.10.); nur das Tor bringt seinen Angelpfosten mit.
+VERSATZ = unreal.Vector(-150, 0, 0)
+DREH = unreal.Rotator(roll=0, pitch=0, yaw=90)
+PFOSTEN = unreal.Vector(150, 0, -150)
+PFOSTEN_Z = unreal.Vector(0, 0, -150)
+CHECK_ZAUN = """(fn CheckSnap (TargetActor)
+  ; an Zaun, Tor und Pfosten einrasten
   (Utilities|Casting|CastToBP_AshZaun :Object TargetActor
     (:then (return true))
     (:CastFailed
       (Utilities|Casting|CastToBP_AshZaunTor :Object TargetActor
         (:then (return true))
-        (:CastFailed (return false))))))""",
-    "GetSnapTransform": """(fn GetSnapTransform (TargetActor InputRotation HitLocation GridMode SnapNear)
-  ; am näheren Ende des Ziels ansetzen, in der gewählten Drehung vom Ziel weg
+        (:CastFailed
+          (Utilities|Casting|CastToBP_AshZaunPfosten :Object TargetActor
+            (:then (return true))
+            (:CastFailed (return false))))))))"""
+SNAP_ZAUN = """(fn GetSnapTransform (TargetActor InputRotation HitLocation GridMode SnapNear)
+  ; am näheren Ende ansetzen: geradeaus oder im rechten Winkel nach links oder rechts. Die Drehung des Spielers wählt die Richtung, ein Feld zurück gibt es nicht.
   (bind mitte (Transformation|GetActorLocation :self TargetActor))
-  (bind halb (* (Transformation|GetActorForwardVector :self TargetActor) 200.0))
+  (bind (zr zp zy) (Math|Rotator|BreakRotator (Transformation|GetActorRotation :self TargetActor)))
+  (bind gier (+ zy (* 90.0 (Math|Float|Round (/ (- InputRotation zy) 90.0)))))
+  (bind r (Math|Rotator|GetRotationXVector (Math|Rotator|MakeRotator :Yaw gier)))
+  (Utilities|Casting|CastToBP_AshZaunPfosten :Object TargetActor
+    (:then
+      (return (Math|Transform|MakeTransform :Location (+ mitte (* r 150.0)) :Rotation (Math|Rotator|MakeRotator :Yaw gier))))
+    (:CastFailed
+      (bind halb (* (Transformation|GetActorForwardVector :self TargetActor) 150.0))
+      (bind a (+ mitte halb))
+      (bind b (- mitte halb))
+      (bind ende (select (< (Math|Vector|Distance(Vector) HitLocation a) (Math|Vector|Distance(Vector) HitLocation b)) a b))
+      (bind zurueck (< (Math|Vector|DotProduct r (- ende mitte)) -1.0))
+      (return (Math|Transform|MakeTransform :Location (+ ende (* r (select zurueck -150.0 150.0))) :Rotation (Math|Rotator|MakeRotator :Yaw (select zurueck (+ gier 180.0) gier)))))))"""
+CHECK_PFOSTEN = """(fn CheckSnap (TargetActor)
+  ; Pfosten sitzen an den Enden von Zaun und Tor
+  (Utilities|Casting|CastToBP_AshZaun :Object TargetActor
+    (:then (return true))
+    (:CastFailed
+      (Utilities|Casting|CastToBP_AshZaunTor :Object TargetActor
+        (:then (return true))
+        (:CastFailed (return false))))))"""
+SNAP_PFOSTEN = """(fn GetSnapTransform (TargetActor InputRotation HitLocation GridMode SnapNear)
+  ; auf das nähere Ende des Feldes
+  (bind mitte (Transformation|GetActorLocation :self TargetActor))
+  (bind halb (* (Transformation|GetActorForwardVector :self TargetActor) 150.0))
   (bind a (+ mitte halb))
   (bind b (- mitte halb))
-  (bind ende (select (< (Math|Vector|Distance(Vector) HitLocation a) (Math|Vector|Distance(Vector) HitLocation b)) a b))
-  (bind dreh (Math|Rotator|MakeRotator :Yaw InputRotation))
-  (bind r (Math|Rotator|GetRotationXVector dreh))
-  (bind weg (Math|Vector|DotProduct r (- ende mitte)))
-  (return (Math|Transform|MakeTransform :Location (+ ende (* r (select (< weg 0.0) -200.0 200.0))) :Rotation dreh)))""",
-}
+  (return (Math|Transform|MakeTransform :Location (select (< (Math|Vector|Distance(Vector) HitLocation a) (Math|Vector|Distance(Vector) HitLocation b)) a b) :Rotation (Transformation|GetActorRotation :self TargetActor))))"""
+GRAPHEN = {"CheckSnap": CHECK_ZAUN, "GetSnapTransform": SNAP_ZAUN}
 
 
 def neu(path, parent):
@@ -68,9 +96,9 @@ def comps(bp):
     return out
 
 
-def einrasten(bp):
+def einrasten(bp, graphen=GRAPHEN):
     with tool_raising_exceptions():
-        for name, code in GRAPHEN.items():
+        for name, code in graphen.items():
             if name not in [str(n) for n in BEL.list_graph_names(bp)]:
                 BEL.add_function_override(bp, name)
             g = BT.get_graph(bp, name)
@@ -82,52 +110,81 @@ def einrasten(bp):
 
 def kasten(c, sm_name):
     # Prüffeld und Stützen auf die neue Länge
-    c["BuildCollision"].set_editor_property("box_extent", unreal.Vector(190, 8, 60))
+    c["BuildCollision"].set_editor_property("box_extent", unreal.Vector(135, 8, 60))
     c["BuildCollision"].set_editor_property("relative_location", unreal.Vector(0, 0, 70))
-    for n, x in (("SupportChecker", 190), ("SupportChecker2", -190)):
+    for n, x in (("SupportChecker", 140), ("SupportChecker2", -140)):
         if n in c:
             c[n].set_editor_property("relative_location", unreal.Vector(x, 0, 0))
 
 
-def zeile(build, rid, vorlage, name, pfad, mesh, versatz, item):
+def zeile(build, rid, vorlage, name, pfad, mesh, versatz, item, drehz=0.0, drehw=1.0):
     row = dict(build.before[vorlage])
     row.update({"Handle": handle(BUILD_REF, rid), "Name": text(f"{rid}.Name", name), "Class": f"/Script/Engine.BlueprintGeneratedClass'{pfad}.{pfad.split('/')[-1]}_C'",
                 "StaticMesh": f"/Script/Engine.StaticMesh'{mesh}.{mesh.split('/')[-1]}'", "DestructibleClass": "None",
-                "CorrectMeshTransform": f"(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X={versatz.x:.6f},Y={versatz.y:.6f},Z={versatz.z:.6f}),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000))",
+                "CorrectMeshTransform": f"(Rotation=(X=0.000000,Y=0.000000,Z={drehz:.6f},W={drehw:.6f}),Translation=(X={versatz.x:.6f},Y={versatz.y:.6f},Z={versatz.z:.6f}),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000))",
                 "Handles": f'(("Pickup", {handle(ITEMS_REF, item)}))'})
     build.upsert(rid, row)
 
 
 if TEIL == "zaun":
-    modell = unreal.load_asset(ZAUN_M)
     build = Table("DT_BuildingObjects")
-    z = neu(f"{O}/BP_AshZaun", unreal.load_asset(F + "BP_Building_Fence_Large_Base").generated_class())
-    BEL.compile_blueprint(z)
-    c = comps(z)
-    c["StaticMesh"].set_editor_property("static_mesh", modell)
-    c["StaticMesh"].set_editor_property("relative_location", VERSATZ)
-    kasten(c, "StaticMesh")
-    einrasten(z)
-    BEL.compile_blueprint(z)
-    unreal.get_default_object(z.generated_class()).set_editor_property("tags", ["AshZaun"])
-    print(TAG, "Zaun", eal.save_loaded_asset(z, only_if_is_dirty=False))
-    t = neu(f"{O}/BP_AshZaunTor", unreal.load_asset(F + "BP_Building_Fence_Gate_Base").generated_class())
-    BEL.compile_blueprint(t)
-    c = comps(t)
-    print(TAG, "Tor Bauteile", sorted(c))
-    # Tor = ein Zaunfeld, das an seinem Ende (GateAxis) aufschwingt; der Rahmen entfällt
-    c["StaticMesh"].set_editor_property("static_mesh", None)
-    c["GateAxis"].set_editor_property("relative_location", unreal.Vector(-200, 0, 0))
-    c["GateMesh"].set_editor_property("static_mesh", modell)
-    c["GateMesh"].set_editor_property("relative_location", unreal.Vector(5, 0, 52))
-    kasten(c, "GateMesh")
-    einrasten(t)
-    BEL.compile_blueprint(t)
-    unreal.get_default_object(t.generated_class()).set_editor_property("tags", ["AshZaun", "AshTor"])
-    print(TAG, "Tor", eal.save_loaded_asset(t, only_if_is_dirty=False))
-    zeile(build, "Ash_Zaun", "Building_Farming_Fence_Large_001", "Weidezaun", f"{O}/BP_AshZaun", ZAUN_M, VERSATZ, "Ash_Build_Zaun")
-    # Tabelle setzt das Modell auf StaticMesh: beim Tor bleibt das leer, das Feld hängt an GateMesh
-    zeile(build, "Ash_ZaunTor", "Building_Farming_Fence_Gate_001", "Weidetor", f"{O}/BP_AshZaunTor", "/Game/Vendor/Windmills/Meshes/SM_FencePost01", unreal.Vector(-200, 0, 0), "Ash_Build_ZaunTor")
+    Z = 0.707107
+    # Pfosten zuerst: Zaun und Tor rasten auch daran ein
+    typ = unreal.get_default_object(unreal.load_asset(F + "BP_Building_Fence_Short_Base").generated_class()).get_editor_property("BuildingType")
+    for k, zk, gel, pf, stufe in STUFEN:
+        mp = unreal.load_asset(pf)
+        q = neu(f"{O}/BP_AshZaunPfosten{k}", unreal.load_asset(F + "BP_Building_Fence_Short_Base").generated_class() if not k else unreal.load_asset(f"{O}/BP_AshZaunPfosten").generated_class())
+        BEL.compile_blueprint(q)
+        c = comps(q)
+        c["StaticMesh"].set_editor_property("static_mesh", mp)
+        c["StaticMesh"].set_editor_property("relative_location", PFOSTEN_Z)
+        c["BuildCollision"].set_editor_property("box_extent", unreal.Vector(10, 10, 60))
+        c["BuildCollision"].set_editor_property("relative_location", unreal.Vector(0, 0, 70))
+        for n in ("SupportChecker", "SupportChecker2"):
+            if n in c:
+                c[n].set_editor_property("relative_location", unreal.Vector(0, 0, 0))
+        if not k:
+            einrasten(q, {"CheckSnap": "(fn CheckSnap (TargetActor) (return false))", "GetSnapTransform": SNAP_PFOSTEN})
+        unreal.get_default_object(q.generated_class()).set_editor_property("IgnoredBuildingTypes", [typ])
+        BEL.compile_blueprint(q)
+        print(TAG, "Pfosten", stufe, eal.save_loaded_asset(q, only_if_is_dirty=False))
+        zeile(build, f"Ash_ZaunPfosten{zk}", "Building_Farming_Fence_Short_001", f"Zaunpfosten {stufe}", f"{O}/BP_AshZaunPfosten{k}", pf, PFOSTEN_Z, f"Ash_Build_ZaunPfosten{zk}")
+    for k, zk, gel, pf, stufe in STUFEN:
+        mg, mp = unreal.load_asset(gel), unreal.load_asset(pf)
+        eltern_z = unreal.load_asset(F + "BP_Building_Fence_Large_Base").generated_class() if not k else unreal.load_asset(f"{O}/BP_AshZaun").generated_class()
+        z = neu(f"{O}/BP_AshZaun{k}", eltern_z)
+        BEL.compile_blueprint(z)
+        c = comps(z)
+        c["StaticMesh"].set_editor_property("static_mesh", mg)
+        c["StaticMesh"].set_editor_property("relative_location", VERSATZ)
+        c["StaticMesh"].set_editor_property("relative_rotation", DREH)
+        kasten(c, "StaticMesh")
+        BEL.compile_blueprint(z)
+        print(TAG, "Zaun", stufe, eal.save_loaded_asset(z, only_if_is_dirty=False))
+        eltern_t = unreal.load_asset(F + "BP_Building_Fence_Gate_Base").generated_class() if not k else unreal.load_asset(f"{O}/BP_AshZaunTor").generated_class()
+        t = neu(f"{O}/BP_AshZaunTor{k}", eltern_t)
+        BEL.compile_blueprint(t)
+        c = comps(t)
+        # Tor = ein Geländerfeld, das am Pfosten (GateAxis) aufschwingt; StaticMesh ist der Pfosten
+        c["StaticMesh"].set_editor_property("static_mesh", mp)
+        c["StaticMesh"].set_editor_property("relative_location", unreal.Vector(-150, 0, PFOSTEN.z))
+        c["GateAxis"].set_editor_property("relative_location", unreal.Vector(0, 0, 150))   # hängt am Pfosten, der 1,5 m tief steckt
+        c["GateMesh"].set_editor_property("static_mesh", mg)
+        c["GateMesh"].set_editor_property("relative_location", unreal.Vector(0, 0, 0))
+        c["GateMesh"].set_editor_property("relative_rotation", unreal.Rotator(roll=0, pitch=0, yaw=-90))   # GateAxis steht in ESRPG um 180 Grad gedreht
+        kasten(c, "GateMesh")
+        if not k:
+            einrasten(t)
+            einrasten(unreal.load_asset(f"{O}/BP_AshZaun"))
+            einrasten(unreal.load_asset(f"{O}/BP_AshZaunPfosten"), {"CheckSnap": CHECK_PFOSTEN, "GetSnapTransform": SNAP_PFOSTEN})
+            for b0 in ("BP_AshZaun", "BP_AshZaunPfosten"):
+                b1 = unreal.load_asset(f"{O}/{b0}")
+                BEL.compile_blueprint(b1)
+                eal.save_loaded_asset(b1, only_if_is_dirty=False)
+        BEL.compile_blueprint(t)
+        print(TAG, "Tor", stufe, eal.save_loaded_asset(t, only_if_is_dirty=False))
+        zeile(build, f"Ash_Zaun{zk}", "Building_Farming_Fence_Large_001", f"Weidezaun {stufe}", f"{O}/BP_AshZaun{k}", gel, VERSATZ, f"Ash_Build_Zaun{zk}", Z, Z)
+        zeile(build, f"Ash_ZaunTor{zk}", "Building_Farming_Fence_Gate_001", f"Weidetor {stufe}", f"{O}/BP_AshZaunTor{k}", pf, unreal.Vector(-150, 0, PFOSTEN.z), f"Ash_Build_ZaunTor{zk}")
     build.commit()
     print(TAG, "fertig")
 elif TEIL == "trog":

@@ -28,7 +28,7 @@ Die Zucht wird vom Trog gelöst. Züchten braucht künftig einen selbst gebauten
 
 **Anlocken.** Hält ein Spieler das Futter der Art in der Hand, folgt ihm das wilde Tier im Umkreis von 15 m statt zu fliehen. Betritt es den Umriss eines Stalls seiner Art, zählt der Stall es als Weibchen, Männchen oder Jungtier. Ein folgendes Tier wird nicht von seiner Herde abgeräumt, wenn der Spieler sich entfernt.
 
-**Bauen.** Stall je Art, `BP_AshTrog`, Zaun und Tor als Baupläne an der Werkbank. Modelle aus Paketen, die schon in Ash liegen. Bis zu den Urteilen auf der Seite `docs/tests/seiten/stall-vergleich.html` gilt die Empfehlung: Windmills-Scheune, Bretterzaun, alter Holztrog. Die Modelle sind danach tauschbar.
+**Bauen.** Zwei Ställe (`BP_AshStall` aus der Demokarte, `BP_AshStall_Holz` aus House Forge), `BP_AshTrog`, Zaun, Tor und Pfosten als Baupläne. Modelle aus Paketen, die schon in Ash liegen. Zaun und Tor nach Wahl von S7even (31.10.) aus House Forge in zwei Stufen: Holz (`SM_Wood_Railings`, `SM_Wood_Pillar_01`) an der Werkbank, Stein (`SM_Stone_Railings`, `SM_Stone_Pillar_02`) an der Steinmetzbank. Ein Feld ist 3 m lang. Felder rasten am Ende geradeaus oder im rechten Winkel ein, Pfosten sind ein eigenes, freiwilliges Teil.
 
 ## Was nicht dazugehört
 - Zucht außerhalb der fünf Arten Huhn, Schwein, Rind, Schaf, Ziege.
@@ -36,5 +36,4 @@ Die Zucht wird vom Trog gelöst. Züchten braucht künftig einen selbst gebauten
 - Ein Startpaar: Die Tiere kommen nur noch durch Anlocken. Die Testkarte bekommt fertige Gehege mit Tieren zum Prüfen.
 
 ## Offene Fragen
-- Modelle: Urteile von S7even auf der Vergleichsseite.
 - Ob die Windmills-Scheune wegen ihres löchrigen Dachs ein anderes Dach bekommt.

@@ -25,7 +25,6 @@ FRIDGE = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Pl
 F = "/Game/Ash/Items/Farming/Feeder/"
 A = "/Game/Ash/Characters/Animals/BP_AshAnimal_"
 # Art, Name, Weibchen, Männchen, Kind, Futter, Erzeugnis, Modell
-SCHUPPEN = "/Game/Vendor/Brushify/DesignPacks/Fantasy/Buildings/Geometry/Extensions/HayShed/S_HayShed"   # bis zum Urteil auf der Vergleichsseite
 ARTEN = [("Huhn",), ("Schwein",), ("Rind",), ("Schaf",), ("Ziege",)]
 # Art, Weibchen, Männchen, Kind, Futter, Erzeugnis, Platz je Tier in m²
 ARTEN2 = [("Huhn", "Huhn", "Hahn", "Kueken", "Component_Corn", "Usable_Egg", 2.0), ("Schwein", "Schwein", "Eber", "Ferkel", "Component_Beet", "", 6.0), ("Rind", "Kuh", "Stier", "Kalb", "Ash_Straw", "", 12.0),
@@ -84,59 +83,87 @@ if TEIL == "basis":
     BEL.compile_blueprint(b)
     print(TAG, "Basis", eal.save_loaded_asset(b, only_if_is_dirty=False), sorted(comps(b)))
 elif TEIL == "stall":
-    # S7even 31.10.: ein Stall für alle Tiere. Je Art ein AC_AshZucht; welche Art lebt, entscheidet, was hineingelockt wird
-    bp = neu(f"{O}/BP_AshStall", unreal.load_asset(BASE).generated_class())
-    BEL.compile_blueprint(bp)
-    c = comps(bp)
-    wurzel = c.get("DefaultSceneRoot", next(iter(c.values())))[0]
-    for art, *_ in ARTEN[1:]:
-        if f"AshZucht_{art}" not in c:
-            h, fail = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=wurzel, new_class=unreal.load_asset(AC).generated_class(), blueprint_context=bp))
-            if not fail.is_empty():
-                raise RuntimeError(f"{TAG}: {fail}")
-            sds.rename_subobject(h, unreal.Text(f"AshZucht_{art}"))
-    BEL.compile_blueprint(bp)
-    c = comps(bp)
-    tpl = lambda n: sdl.get_object_for_blueprint(c[n][1], bp)
-    mesh = unreal.load_asset(SCHUPPEN)
-    sm = tpl("StaticMesh")
-    sm.set_editor_property("static_mesh", mesh)
-    bb = mesh.get_bounding_box()
-    sm.set_editor_property("relative_location", unreal.Vector(-(bb.max.x + bb.min.x) / 2, -(bb.max.y + bb.min.y) / 2, -bb.min.z))
-    for h in sds.k2_gather_subobject_data_for_blueprint(bp):
-        o = sdl.get_object_for_blueprint(sds.k2_find_subobject_data_from_handle(h), bp)
-        if isinstance(o, unreal.StaticMeshComponent) and o != sm:
-            o.set_editor_property("static_mesh", None)
-    ex = unreal.Vector((bb.max.x - bb.min.x) / 2, (bb.max.y - bb.min.y) / 2, (bb.max.z - bb.min.z) / 2)
-    tpl("BuildCollision").set_editor_property("box_extent", unreal.Vector(ex.x, ex.y, max(ex.z - 5, 5)))
-    tpl("BuildCollision").set_editor_property("relative_location", unreal.Vector(0, 0, ex.z + 5))
-    for n, loc in (("SupportChecker", (ex.x * .8, ex.y * .8)), ("SupportChecker2", (ex.x * .8, -ex.y * .8)), ("SupportChecker3", (-ex.x * .8, -ex.y * .8)), ("SupportChecker4", (-ex.x * .8, ex.y * .8))):
-        if n in c:
-            tpl(n).set_editor_property("relative_location", unreal.Vector(loc[0], loc[1], 0))
-    tpl("ContainerComponent").set_editor_property("Slots", 8)
-    klasse = lambda t: unreal.load_asset(A + t).generated_class()
-    for art, wb, mn, kd, fut, erz, flaeche in ARTEN2:
-        z = tpl("AshZucht" if art == "Huhn" else f"AshZucht_{art}")
-        z.set_editor_property("FemaleClass", klasse(wb))
-        z.set_editor_property("MaleClass", klasse(mn))
-        z.set_editor_property("ChildClass", klasse(kd))
-        z.set_editor_property("FoodRow", fut)
-        z.set_editor_property("ProductRow", erz)
-        z.set_editor_property("HasProduct", bool(erz))
-        z.set_editor_property("Art", art)
-        z.set_editor_property("Flaeche", flaeche)
-        for k, v in {"Females": 0, "Males": 0, "MaxAnimals": 20, "BreedDays": 1, "GrowDays": 2, "LastFedDay": -1, "LastBirthDay": -100, "LastProductDay": -1, "ActivateRadius": 6000.0, "DeactivateRadius": 8000.0}.items():
-            z.set_editor_property(k, v)
-    BEL.compile_blueprint(bp)
-    bp.modify()
-    print(TAG, "Stall", eal.save_loaded_asset(bp, only_if_is_dirty=False))
+    # S7even 31.10.: ein Stall für alle Tiere, zwei Bauarten (Demokarte, House-Forge-Holz). Je Art ein AC_AshZucht; Türen und Läden als Beweg0..9 mit AC_AshStallTuer
+    import json
+    B = json.load(open("G:/Game/Tools/stall_beweglich.json", encoding="utf-8"))
+    TU = O + "/AC_AshStallTuer"
     build = Table("DT_BuildingObjects")
-    row = dict(build.before["Building_Fridge"])
-    pfad = f"{O}/BP_AshStall"
-    row.update({"Handle": handle(BUILD_REF, "Ash_Stall"), "Name": text("Ash_Stall.Name", "Stall"), "Class": f"/Script/Engine.BlueprintGeneratedClass'{pfad}.BP_AshStall_C'",
-                "StaticMesh": f"/Script/Engine.StaticMesh'{SCHUPPEN}.{SCHUPPEN.split('/')[-1]}'", "DestructibleClass": "None", "MaxDurability": "1000",
-                "CorrectMeshTransform": f"(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X={-(bb.max.x + bb.min.x) / 2:.6f},Y={-(bb.max.y + bb.min.y) / 2:.6f},Z={-bb.min.z:.6f}),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000))",
-                "Handles": f'(("Pickup", {handle(ITEMS_REF, "Ash_Build_Stall")}))'})
-    build.upsert("Ash_Stall", row)
+    for klasse_n, teil, zeile_n, name, item in (("BP_AshStall", "demo", "Ash_Stall", "Scheunenstall", "Ash_Build_Stall"), ("BP_AshStall_Holz", "holz", "Ash_Stall_Holz", "Holzstall", "Ash_Build_Stall_Holz")):
+        eltern = unreal.load_asset(BASE).generated_class() if teil == "demo" else unreal.load_asset(O + "/BP_AshStall").generated_class()
+        bp = neu(f"{O}/{klasse_n}", eltern)
+        BEL.compile_blueprint(bp)
+        c = comps(bp)
+        wurzel = c.get("DefaultSceneRoot", next(iter(c.values())))[0]
+        if teil == "demo":
+            for art, *_ in ARTEN[1:]:
+                if f"AshZucht_{art}" not in c:
+                    h, fail = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=wurzel, new_class=unreal.load_asset(AC).generated_class(), blueprint_context=bp))
+                    if not fail.is_empty():
+                        raise RuntimeError(f"{TAG}: {fail}")
+                    sds.rename_subobject(h, unreal.Text(f"AshZucht_{art}"))
+            if "AshTueren" not in c:
+                h, fail = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=wurzel, new_class=unreal.load_asset(TU).generated_class(), blueprint_context=bp))
+                sds.rename_subobject(h, unreal.Text("AshTueren"))
+            for i in range(len(B["demo"])):
+                if f"Beweg{i}" not in c:
+                    h, fail = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=wurzel, new_class=unreal.StaticMeshComponent, blueprint_context=bp))
+                    if not fail.is_empty():
+                        raise RuntimeError(f"{TAG}: {fail}")
+                    sds.rename_subobject(h, unreal.Text(f"Beweg{i}"))
+            BEL.compile_blueprint(bp)
+            c = comps(bp)
+        tpl = lambda n: sdl.get_object_for_blueprint(c[n][1], bp)
+        pfad_m = f"{O}/Stall/SM_AshStall_{teil.capitalize()}"
+        mesh = unreal.load_asset(pfad_m)
+        sm = tpl("StaticMesh")
+        sm.set_editor_property("static_mesh", mesh)
+        sm.set_editor_property("relative_location", unreal.Vector(0, 0, 0))
+        for h in sds.k2_gather_subobject_data_for_blueprint(bp):
+            o = sdl.get_object_for_blueprint(sds.k2_find_subobject_data_from_handle(h), bp)
+            if isinstance(o, unreal.StaticMeshComponent) and o != sm and not o.get_name().startswith("Beweg"):
+                o.set_editor_property("static_mesh", None)
+        bb = mesh.get_bounding_box()
+        ex = unreal.Vector((bb.max.x - bb.min.x) / 2, (bb.max.y - bb.min.y) / 2, 150.0)
+        mx, my = (bb.max.x + bb.min.x) / 2, (bb.max.y + bb.min.y) / 2
+        tpl("BuildCollision").set_editor_property("box_extent", unreal.Vector(ex.x * .9, ex.y * .9, 120))
+        tpl("BuildCollision").set_editor_property("relative_location", unreal.Vector(mx, my, 200))   # über dem Gelände, damit leichte Hänge nicht sperren
+        for n, loc in (("SupportChecker", (1, 1)), ("SupportChecker2", (1, -1)), ("SupportChecker3", (-1, -1)), ("SupportChecker4", (-1, 1))):
+            if n in c:
+                tpl(n).set_editor_property("relative_location", unreal.Vector(mx + loc[0] * 150, my + loc[1] * 150, 0)   # eng beieinander, sonst passt der große Stall auf keinen Hang)
+        tpl("ContainerComponent").set_editor_property("Slots", 8)
+        tpl("AshAnzeige").set_editor_property("relative_location", unreal.Vector(0, 0, bb.max.z + 60))
+        for i, t in enumerate(B[teil]):
+            k = tpl(f"Beweg{i}")
+            k.set_editor_property("static_mesh", unreal.load_asset(t["netz"]))
+            k.set_editor_property("relative_location", unreal.Vector(*t["ort"]))
+            k.set_editor_property("relative_rotation", unreal.Rotator(roll=0, pitch=0, yaw=t["zu"]))
+            k.set_editor_property("component_tags", [f"Beweg{i}"])
+        tpl("AshTueren").set_editor_property("Weg", [float(t["weg"]) for t in B[teil]])
+        if teil == "demo":
+            klasse = lambda t: unreal.load_asset(A + t).generated_class()
+            for art, wb, mn, kd, fut, erz, flaeche in ARTEN2:
+                z = tpl("AshZucht" if art == "Huhn" else f"AshZucht_{art}")
+                z.set_editor_property("FemaleClass", klasse(wb))
+                z.set_editor_property("MaleClass", klasse(mn))
+                z.set_editor_property("ChildClass", klasse(kd))
+                z.set_editor_property("FoodRow", fut)
+                z.set_editor_property("ProductRow", erz)
+                z.set_editor_property("HasProduct", bool(erz))
+                z.set_editor_property("Art", art)
+                z.set_editor_property("Flaeche", flaeche)
+                for k, v in {"Females": 0, "Males": 0, "MaxAnimals": 20, "BreedDays": 1, "GrowDays": 2, "LastFedDay": -1, "LastBirthDay": -100, "LastProductDay": -1, "ActivateRadius": 6000.0, "DeactivateRadius": 8000.0}.items():
+                    z.set_editor_property(k, v)
+        BEL.compile_blueprint(bp)
+        bp.modify()
+        print(TAG, klasse_n, eal.save_loaded_asset(bp, only_if_is_dirty=False))
+        row = dict(build.before["Building_Fridge"])
+        pfad = f"{O}/{klasse_n}"
+        row.update({"Handle": handle(BUILD_REF, zeile_n), "Name": text(f"{zeile_n}.Name", name), "Class": f"/Script/Engine.BlueprintGeneratedClass'{pfad}.{klasse_n}_C'",
+                    "StaticMesh": f"/Script/Engine.StaticMesh'{pfad_m}.{pfad_m.split('/')[-1]}'", "DestructibleClass": "None", "MaxDurability": "4000",
+                    "CorrectMeshTransform": "(Rotation=(X=0.000000,Y=0.000000,Z=0.000000,W=1.000000),Translation=(X=0.000000,Y=0.000000,Z=0.000000),Scale3D=(X=1.000000,Y=1.000000,Z=1.000000))",
+                    "Handles": f'(("Pickup", {handle(ITEMS_REF, item)}))'})
+        build.upsert(zeile_n, row)
     build.commit()
     print(TAG, "fertig")
+elif TEIL == "tuer_anlegen":
+    print(TAG, neu(O + "/AC_AshStallTuer", unreal.ActorComponent).get_name(), eal.save_asset(O + "/AC_AshStallTuer", only_if_is_dirty=False))

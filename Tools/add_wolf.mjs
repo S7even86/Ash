@@ -1209,8 +1209,14 @@ async function gehege() {
   await writeFn(ZU, "MissGehege", [], `(fn MissGehege ()
   ; rundum alle 5 Grad den nächsten Zaun suchen. Offenes Tor zählt nicht, weiter als 30 m gilt als offen.
   (bind (ox oy oz) (Math|Vector|BreakVector ${MITTE}))
-  (Variables|Default|SetTemp (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Systems/Farming/BP_AshZaun.BP_AshZaun_C"))
-  (Utilities|Array|AppendArray ${D("Temp")} (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Systems/Farming/BP_AshZaunTor.BP_AshZaunTor_C"))
+  ; nur Zaunteile in Reichweite, sonst stößt die Rechnung bei vielen Gehegen an die Schleifengrenze der Engine
+  (Utilities|Array|Clear ${D("Temp")})
+  (for a (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Systems/Farming/BP_AshZaun.BP_AshZaun_C")
+    (if (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) ${MITTE}) 3300.0)
+      (Utilities|Array|Add ${D("Temp")} a)))
+  (for a (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Systems/Farming/BP_AshZaunTor.BP_AshZaunTor_C")
+    (if (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) ${MITTE}) 3300.0)
+      (Utilities|Array|Add ${D("Temp")} a)))
   (bind zaeune ${D("Temp")})
   (Utilities|Array|Clear ${D("Radien")})
   (Variables|Default|SetGeschlossen true)
@@ -1225,8 +1231,8 @@ async function gehege() {
         (bind (mx my mz) (Math|Vector|BreakVector (Transformation|GetActorLocation :self z)))
         (bind (fx fy fz) (Math|Vector|BreakVector (Transformation|GetActorForwardVector :self z)))
         (if (and (not toroffen) (< (Math|Float|Absolute(Float) (- mz oz)) 600.0))
-          (bind ex (* fx 400.0))
-          (bind ey (* fy 400.0))
+          (bind ex (* fx 300.0))
+          (bind ey (* fy 300.0))
           (bind qx (- (- mx (/ ex 2.0)) ox))
           (bind qy (- (- my (/ ey 2.0)) oy))
           (bind n (- (* dx ey) (* dy ex)))
@@ -1252,7 +1258,7 @@ async function gehege() {
   (Variables|Default|SetBester 500.0)
   (if (> (Utilities|Array|Length ${D("Radien")}) 0)
     (Variables|Default|SetBester (Utilities|Array|Get(acopy) ${D("Radien")} i)))
-  (bind r (* (Math|Float|Min(Float) ${D("Bester")} 1500.0) (Math|Random|RandomFloatinRange :Min 0.35 :Max 0.75)))
+  (bind r (* (Math|Float|Min(Float) ${D("Bester")} 1500.0) (Math|Random|RandomFloatinRange :Min 0.7 :Max 0.92)))
   (bind off (Math|Vector|MakeVector :X (* r (Math|Trig|Cos(Degrees) (* i 5.0))) :Y (* r (Math|Trig|Sin(Degrees) (* i 5.0))) :Z 0.0))
   (bind (p onnav) (AI|Navigation|ProjectPointtoNavigation :Point (+ ${MITTE} off) :QueryExtent (Math|Vector|MakeVector :X 300.0 :Y 300.0 :Z 500.0)))
   (bind a (Game|SpawnActorfromClass :Class (select (== Which 0) ${D("FemaleClass")} (select (== Which 1) ${D("MaleClass")} ${D("ChildClass")}))
@@ -1292,7 +1298,8 @@ async function gehege() {
       (:CastFailed)))`;
   await writeFn(ZU, "Ziele", [], `(fn Ziele ()
   ; nach dem Füttern laufen alle zum eigenen Trog, zur Paarung gehen die Eltern zum Stall, sonst bleiben sie beim Stall
-  (bind stall ${MITTE})
+  ; Stall-Ziel ist der Platz vor dem Haupttor (vorn, +y), denn das Innere ist nicht begehbar geplant
+  (bind stall (+ ${MITTE} (* (Transformation|GetActorRightVector :self (Components|GetOwner)) 800.0)))
   (Variables|Default|SetZielOrt stall)
   (if (and (> ${D("FressenTicks")} 0) (> (Utilities|Array|Length ${D("Troege")}) 0))
     (Variables|Default|SetZielOrt (Transformation|GetActorLocation :self (Utilities|Array|Get(acopy) ${D("Troege")} 0))))
@@ -1411,6 +1418,53 @@ async function gehege() {
                   (Variables|Default|SetActive true)
                   (CallFunction|Fill))))))))
     (:CastFailed)))`);
+  // Türen und Fensterläden: gehen auf, sobald ein Spieler nah ist. Läuft auf jedem Rechner selbst, Spielerlagen kommen ohnehin an, also nichts zu übertragen.
+  const TU = "/Game/Ash/Systems/Farming/AC_AshStallTuer.AC_AshStallTuer";
+  await ensureVars(TU, [["Weg", "float", { container: "ARRAY" }], ["Zu", "float", { container: "ARRAY" }], ["Stand", "float", { container: "ARRAY" }], ["Teile", { class: "/Script/Engine.SceneComponent" }, { container: "ARRAY" }], ["Nr", "int"], ["Nah", "bool"]]);
+  await call("set_variable_instance_editable", { blueprint: { refPath: TU }, variable_name: "Weg", instance_editable: true });
+  await call("compile_blueprint", { blueprint: { refPath: TU }, warnings_as_errors: false }).catch(() => {});
+  await writeFn(TU, "TuerStart", [], `(fn TuerStart ()
+  ; Teile über ihren Merker Beweg0..n suchen, Zu-Winkel merken
+  (Variables|Default|SetNr 0)
+  (for w ${D("Weg")}
+    (bind liste (Actor|GetComponentsbyTag :self (Components|GetOwner) :ComponentClass "/Script/Engine.SceneComponent" :Tag (Utilities|String|StringToName (Utilities|String|Append "Beweg" (Utilities|String|ToString(Integer) ${D("Nr")})))))
+    (if (> (Utilities|Array|Length liste) 0)
+      (bind k (Utilities|Casting|CastToSceneComponent :Object (Utilities|Array|Get(acopy) liste 0)))
+      (Utilities|Array|Add ${D("Teile")} k)
+      (bind (rr rp ry) (Math|Rotator|BreakRotator (Class|SceneComponent|GetRelativeRotation :self k)))
+      (Utilities|Array|Add ${D("Zu")} ry)
+      (Utilities|Array|Add ${D("Stand")} 0.0))
+    (Variables|Default|SetNr (+ ${D("Nr")} 1))))`);
+  await writeFn(TU, "TuerTakt", [], `(fn TuerTakt ()
+  ; alle 0,05 s: je Teil Stand Richtung 1 (Spieler näher als 4 m) oder 0, in rund einer Sekunde. Weiter als 30 m sind alle zu, dann nichts rechnen
+  (Variables|Default|SetNah false)
+  (for p (Actor|GetAllActorsOfClass :ActorClass "${PLAYER}")
+    (if (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self p) (Transformation|GetActorLocation :self (Components|GetOwner))) 3000.0)
+      (Variables|Default|SetNah true)))
+  (if (not ${D("Nah")})
+    (return))
+  (Variables|Default|SetNr 0)
+  (for k ${D("Teile")}
+    (Variables|Default|SetNah false)
+    (bind ort (Transformation|GetWorldLocation :self k))
+    (for p (Actor|GetAllActorsOfClass :ActorClass "${PLAYER}")
+      (if (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self p) ort) 400.0)
+        (Variables|Default|SetNah true)))
+    (bind alt (Utilities|Array|Get(acopy) ${D("Stand")} ${D("Nr")}))
+    (bind neu (Math|Float|Clamp(Float) :Value (+ alt (select ${D("Nah")} 0.05 -0.05)) :Min 0.0 :Max 1.0))
+    (if (!= neu alt)
+      (Utilities|Array|SetArrayElem ${D("Stand")} ${D("Nr")} neu)
+      (bind gier (+ (Utilities|Array|Get(acopy) ${D("Zu")} ${D("Nr")}) (* (Utilities|Array|Get(acopy) ${D("Weg")} ${D("Nr")}) neu)))
+      (bind ok (Transformation|SetRelativeRotation :self k :NewRotation (Math|Rotator|MakeRotator :Yaw gier))))
+    (Variables|Default|SetNr (+ ${D("Nr")} 1))))`);
+  {
+    const graph = { refPath: `${TU}:EventGraph` };
+    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
+    await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
+  (CallFunction|TuerStart)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "TuerTakt" :Time 0.05 :bLooping true))` });
+  }
+  await call("compile_blueprint", { blueprint: { refPath: TU }, warnings_as_errors: true });
   // Speichern: je Art eigene Namen, die Stall-Basis geht alle Bauteile durch
   const NAME = n => `(Utilities|String|Append (Utilities|String|ToString(Name) :InName ${D("Art")}) "${n}")`;
   const FMT2 = (n, v) => `(Utilities|Array|Add ${D("SaveVars")} (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString ${NAME(n)} ${v}))`;

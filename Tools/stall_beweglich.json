@@ -1,0 +1,206 @@
+{
+"demo": [
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Barn_Window_Door",
+"ort": [
+80,
+600,
+400
+],
+"zu": 0,
+"weg": -90
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_Barn_Window_Door",
+"ort": [
+-80,
+600,
+400
+],
+"zu": 180,
+"weg": 90
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_BarnBackWindowDoor",
+"ort": [
+50,
+-860,
+170
+],
+"zu": 0,
+"weg": -70
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_BarnBackWindowDoor",
+"ort": [
+-110,
+-860,
+170
+],
+"zu": 0,
+"weg": -70
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_BarnBackWindowDoor",
+"ort": [
+-30,
+-860,
+170
+],
+"zu": 180,
+"weg": 70
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_BarnBackWindowDoor",
+"ort": [
+130,
+-860,
+170
+],
+"zu": 180,
+"weg": 70
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_DoorSmall_Left",
+"ort": [
+390,
+-50,
+0
+],
+"zu": 0,
+"weg": 100
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_DoorSmall_Right",
+"ort": [
+390,
+-250,
+0
+],
+"zu": 0,
+"weg": -100
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_DoorBig_Left",
+"ort": [
+-190,
+600,
+0
+],
+"zu": 0,
+"weg": 100
+},
+{
+"netz": "/Game/Vendor/Windmills/Meshes/SM_DoorBig_Right",
+"ort": [
+187,
+600,
+0
+],
+"zu": 0,
+"weg": -100
+}
+],
+"holz": [
+{
+"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Door",
+"ort": [
+-205,
+450,
+114
+],
+"zu": 90,
+"weg": 100
+},
+{
+"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Door",
+"ort": [
+95,
+450,
+114
+],
+"zu": 90,
+"weg": 100
+},
+{
+"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Door",
+"ort": [
+300,
+-55,
+114
+],
+"zu": 180,
+"weg": -100
+},
+{
+"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Door",
+"ort": [
+300,
+245,
+114
+],
+"zu": 180,
+"weg": -100
+},
+{
+"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Window_L",
+"ort": [
+-300,
+-250,
+150
+],
+"zu": 0,
+"weg": -90
+},
+{
+"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Window_R",
+"ort": [
+-300,
+-350,
+150
+],
+"zu": 0,
+"weg": 90
+},
+{
+"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Window_L",
+"ort": [
+200,
+-450,
+150
+],
+"zu": 270,
+"weg": -90
+},
+{
+"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Window_R",
+"ort": [
+100,
+-450,
+150
+],
+"zu": 270,
+"weg": 90
+},
+{
+"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Window_L",
+"ort": [
+-100,
+-450,
+150
+],
+"zu": 270,
+"weg": -90
+},
+{
+"netz": "/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Window_R",
+"ort": [
+-200,
+-450,
+150
+],
+"zu": 270,
+"weg": 90
+}
+]
+}

@@ -8,9 +8,9 @@
 :root[data-theme="dark"]{--bg:#171b14;--fl:#20261c;--fg:#e6eadc;--mu:#a0ab96;--li:#3a4333;--blau:#7aa7ff;--gut:#6cc47a;--mid:#e0ad4a;--weg:#ec7f70;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font:17px/1.4 var(--body);padding-block:24px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 main{max-width:1180px;margin:auto;display:grid;gap:28px}h1{font:700 2.1rem var(--head);margin:0}h2{font:700 1.45rem var(--head);margin:0}p{margin:0;max-width:72ch}.mu{color:var(--mu)}
-.gruppe{display:grid;gap:12px}.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
-.karte{display:grid;gap:7px;align-content:start;border-top:2px solid var(--li);padding-top:9px;min-width:0}.titel{color:var(--blau);font-weight:800}
-.bilder{display:grid;grid-template-columns:1fr 1fr;gap:4px}.bilder img{width:100%;aspect-ratio:520/340;object-fit:cover;display:block;border-radius:3px}.klein{font-size:.9rem}
+.gruppe{display:grid;gap:12px}.raster{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.karte{display:grid;gap:7px;align-content:start;border-top:2px solid var(--li);padding-top:9px;min-width:0}.titel{color:var(--blau);font-weight:800;font-size:1.15rem}
+.bilder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:6px}.bilder img{width:100%;aspect-ratio:840/550;object-fit:cover;display:block;border-radius:3px}.klein{font-size:.9rem}
 .knoepfe{display:flex;flex-wrap:wrap;gap:6px}button{font:inherit;font-size:.92rem;padding:3px 10px;background:none;color:var(--fg);border:1px solid var(--li);border-radius:4px;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--blau);outline-offset:1px}
 button[aria-pressed=true][data-w=passt]{background:var(--gut);border-color:var(--gut);color:var(--bg)}button[aria-pressed=true][data-w=falsch]{background:var(--weg);border-color:var(--weg);color:var(--bg)}button[aria-pressed=true][data-w=spaeter]{background:var(--mid);border-color:var(--mid);color:var(--bg)}
@@ -18,8 +18,8 @@ input{font:inherit;width:100%;padding:6px 9px;background:var(--fl);color:var(--f
 </style>
 <main>
 <header style="display:grid;gap:8px"><h1>Ställe und Gehege</h1>
-<p>Alle Modelle liegen schon in Ash, es kommt kein neues Paket dazu. Jedes Modell ist von zwei Seiten zu sehen, daneben steht ein Tier als Größenvergleich. Bewerte jedes Modell mit Passt, Falsch oder Später.</p>
-<p><b>Meine Empfehlung:</b> Die <b>Windmills-Scheune mit dem Bretterzaun</b> für Rinder, Schafe und Ziegen und den <b>alten Holztrog</b> für alle. Für Hühner und Schweine gibt es nur die groben ESRPG-Ställe. Dafür würde ich aus den Windmills-Brettern kleine passende Ställe bauen.</p>
+<p>Es geht nur noch um das Modell für den Stall und für den Zaun samt Tor. Alles liegt schon in Ash, kein neues Paket. Jedes Modell ist von zwei Seiten zu sehen. Bewerte es mit Passt, Falsch oder Später.</p>
+<p><b>Meine Empfehlung:</b> der <b>hintere Scheunen-Anbau</b> als Stall und der <b>Windmills-Bretterzaun</b>. Beide stammen aus demselben Paket und passen zusammen.</p>
 <p id="z" class="mu"></p></header>
 <div id="g" style="display:grid;gap:30px"></div>
 </main>

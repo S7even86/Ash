@@ -1,4 +1,4 @@
-# Abnahme-Seite Ställe, Zäune, Tore, Tröge (S7even 31.10.): baut docs/tests/seiten/stall-vergleich.html mit eingebetteten Bildern von Tools/stall_vergleich.py.
+# Abnahme-Seite Stall und Zaun (S7even 31.10.): baut docs/tests/seiten/stall-vergleich.html mit eingebetteten Bildern von Tools/stall_vergleich.py.
 # Aufruf: python Tools/stall_vergleich_seite.py
 import base64
 import io
@@ -8,14 +8,16 @@ from PIL import Image
 
 D = "G:/Game/Ash/Saved/"
 a = json.load(open(D + "stall_vergleich.json", encoding="utf-8"))
-GRUPPEN = [("stall", "Ställe und Scheunen", "Die Tiere rechts im Bild zeigen die Größe."), ("zaun", "Zäune fürs Gehege", "Das Schaf zeigt, wie hoch ein Zaun mindestens sein muss."),
-           ("tor", "Tore", "Nur ESRPG hat in den Ash-Paketen fertige Tore. Im Lager gibt es weitere bei Medieval Village."), ("trog", "Tröge", "Der Trog ist die Stelle, an der gefüttert wird und Eier und Wolle landen.")]
-WEG = {"holzkaefig", "zaun_rough"}  # Hängekäfig und loser Astschnitt: kein Stall und kein Zaun
-HINWEIS = {"huhn_esrpg": "Farbiges, flächiges Dach, wirkt gröber als die Tiere. Hat eine Paarungs-Animation.", "schwein_esrpg": "Rotes Tuch und flächiges Dach, wirkt gröber als die Tiere. Hat eine Paarungs-Animation.",
-           "scheune": "Fertig aus der Windmills-Demo, mit Toren, Heu und Zaun. Das Dach hat Löcher wie auf einem verlassenen Hof.", "heuschuppen": "Offener Unterstand mit einer schrägen Rückwand, kein geschlossener Stall.",
-           "zaun_windmills": "Passt zur Scheune und ist hoch genug für alle Tiere.", "zaun_esrpg1": "Niedrig, ein Schaf käme optisch darüber.", "zaun_esrpg3": "Niedrig, ein Schaf käme optisch darüber.", "zaun_esrpg_holz": "Niedrig, aber der ESRPG-Bau kennt ihn schon.",
-           "zaun_fantasy": "Sehr sparsam, nur 76 Dreiecke.", "zaun_ast": "Rohe Äste, nur zwei Querstangen.", "zaun_ruin": "Hoch und dicht, wirkt eher wie eine Palisade.", "zaun_brushify": "Spitze Pfähle, eher Wehranlage als Weide.",
-           "tor_1": "Rote Platte im Rahmen, müsste umgefärbt werden.", "tor_2": "Blaue Platte im Rahmen, müsste umgefärbt werden.", "trog_huhn": "Hängender Futterspender mit 1,75 m, grob wie der Stall.", "trog_schwein": "Schale mit Grünzeug, grob wie der Stall.", "trog_alt": "Fotogescanntes Holz, passt zu allen Tieren außer Küken."}
+GRUPPEN = [("stall", "Stall", "Ein Stall für alle Tiere. Das Tier im Bild zeigt die Größe."), ("zaun", "Zaun fürs Gehege", "Jedes Zaunfeld und das Tor bekommen dieses Modell. Das Schaf zeigt, wie hoch der Zaun mindestens sein muss.")]
+NUR = ["anbau_hinten", "anbau_seite", "unterstand", "scheune", "heuschuppen", "vordach", "zaun_windmills", "zaun_farming", "zaun_esrpg1", "zaun_esrpg_holz", "zaun_brushify", "zaun_ast", "zaun_ruin", "zaun_fantasy"]
+HINWEIS = {"anbau_hinten": "Meine Empfehlung. Klein und auf drei Seiten aus Brettern, das Holzdach passt zum Bretterzaun. Fertig zusammengesetzt aus den Teilen der Scheune, im Spiel bisher ungetestet.",
+           "anbau_seite": "Offenes Dach auf Pfosten, keine Wände. Die Tiere stehen darunter im Freien.",
+           "unterstand": "Großes Strohdach, sehr stimmig, aber mehr als 10 m breit. In einem Gehege von 12 × 12 m bliebe kaum Platz.",
+           "scheune": "Fertig aus der Windmills-Demo, mit Toren. Das Dach hat Löcher wie auf einem verlassenen Hof, mit 13 m ist sie fast so lang wie ein 12-m-Gehege.",
+           "heuschuppen": "Der vorläufige Stall. Offen, mit einer schrägen Rückwand.", "vordach": "Nur ein Holzdach auf Stützen, eher Vordach als Stall.",
+           "zaun_windmills": "Meine Empfehlung und schon eingebaut. Hoch genug für alle Tiere, passt zur Scheune und zum Anbau.", "zaun_farming": "Sauberer, niedriger Hofzaun, wirkt ordentlicher als der Rest.",
+           "zaun_esrpg1": "Niedrig und grob, ESRPG soll abgebaut werden.", "zaun_esrpg_holz": "Niedrig und grob, ESRPG soll abgebaut werden.", "zaun_brushify": "Spitze Pfähle, eher Wehranlage als Weide.",
+           "zaun_ast": "Rohe Äste, nur zwei Querstangen.", "zaun_ruin": "Hoch und dicht, wirkt eher wie eine Palisade.", "zaun_fantasy": "Sehr sparsam, nur 76 Dreiecke, aus der Nähe einfach."}
 
 
 def bild(sid, s):
@@ -24,12 +26,12 @@ def bild(sid, s):
     # oben ist schwarzer Himmel, die Scheune steht von weiter weg
     im = im.crop((int(w * .22), int(h * .22), int(w * .78), int(h * .78))) if sid == "scheune" else im.crop((int(w * .06), int(h * .14), int(w * .94), h))
     b = io.BytesIO()
-    im.resize((520, 340)).save(b, "JPEG", quality=72)
+    im.resize((840, 550)).save(b, "JPEG", quality=76)
     return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
 
 
-daten = [{"id": g, "name": n, "text": t, "m": [{"id": k, "name": v["name"], "paket": v["paket"], "tier": v["tier"], "masse": v["masse_m"], "dreiecke": v["dreiecke"], "hinweis": HINWEIS.get(k, ""), "a": bild(k, "a"), "b": bild(k, "b")}
-                                                 for k, v in a.items() if v["gruppe"] == g and k not in WEG]} for g, n, t in GRUPPEN]
+daten = [{"id": g, "name": n, "text": t, "m": [{"id": k, "name": a[k]["name"], "paket": a[k]["paket"], "tier": a[k]["tier"], "masse": a[k]["masse_m"], "dreiecke": a[k]["dreiecke"], "hinweis": HINWEIS.get(k, ""), "a": bild(k, "a"), "b": bild(k, "b")}
+                                                 for k in NUR if a[k]["gruppe"] == g]} for g, n, t in GRUPPEN]
 html = open("G:/Game/Tools/stall_vergleich_vorlage.html", encoding="utf-8").read().replace("/*DATEN*/[]", json.dumps(daten, ensure_ascii=False, separators=(",", ":")))
 open("G:/Game/docs/tests/seiten/stall-vergleich.html", "w", encoding="utf-8").write(html)
 print(len(html) // 1024, "KB")

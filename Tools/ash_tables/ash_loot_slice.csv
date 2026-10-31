@@ -96,4 +96,4 @@ Ash_Tier_Fuchs,Usable_RawMeat:1:1-2;Ash_Fur:1:1-2;Ash_Bone:1:1-1
 Ash_Tier_KleinFleisch,Usable_RawMeat:1:1-1;Ash_Bone:0.3:1-1
 Ash_Tier_Vogel,Usable_RawMeat:1:1-1;Ash_Feather:1:2-5
 Ash_Tier_Fisch,Usable_Fish_1:1:1-1
-Ash_V2_Zucht,Component_Corn:1:20-20;Component_Beet:1:20-20;Ash_Straw:1:40-40;Ash_Build_Stall:1:1-1;Ash_Build_Zaun:1:12-12;Ash_Build_ZaunTor:1:1-1;Ash_Build_Trog:1:2-2
+Ash_V2_Zucht,Component_Corn:1:20-20;Component_Beet:1:20-20;Ash_Straw:1:40-40;Ash_Build_Stall:1:1-1;Ash_Build_Stall_Holz:1:1-1;Ash_Build_Zaun:1:20-20;Ash_Build_ZaunTor:1:2-2;Ash_Build_ZaunPfosten:1:10-10;Ash_Build_Zaun_Stein:1:20-20;Ash_Build_ZaunTor_Stein:1:2-2;Ash_Build_ZaunPfosten_Stein:1:10-10;Ash_Build_Trog:1:2-2

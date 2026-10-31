@@ -558,3 +558,8 @@ Ash_Recipe_Zaun,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_ZaunTor,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_Trog,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_Stall,1,Holz,1,Start,5.0,Einfach,Workbench,g13
+Ash_Recipe_Zaun_Stein,1,Holz,1,Start,5.0,Einfach,MasonBench,g13
+Ash_Recipe_ZaunTor_Stein,1,Holz,1,Start,5.0,Einfach,MasonBench,g13
+Ash_Recipe_Stall_Holz,1,Holz,1,Start,5.0,Einfach,Workbench,g13
+Ash_Recipe_ZaunPfosten,1,Holz,1,Start,5.0,Einfach,Workbench,g13
+Ash_Recipe_ZaunPfosten_Stein,1,Holz,1,Start,5.0,Einfach,MasonBench,g13
