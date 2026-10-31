@@ -32,14 +32,14 @@ PLAN = {
                "SkeletalMesh": dict(skeletal=None),
                "SupportChecker": dict(rel=(78.0, 26.0, 0.0)), "SupportChecker2": dict(rel=(78.0, -26.0, 0.0)),
                "SupportChecker3": dict(rel=(-78.0, -26.0, 0.0)), "SupportChecker4": dict(rel=(-78.0, 26.0, 0.0))}),
-    # MGE OldWoodenChest 112×52×37, Pivot unten Mitte: Kollision 56×26×19, Deckel-Skelett weg (ein Stück), Stützen ±45/±20
+    # Kleine Truhe SM_AshChest_Small 137×81×77 (Tools/setup_truhen.py, Kapitel 16, 31.10.; bis dahin MGE OldWoodenChest)
     "Building_Chest": dict(
         cls="/Game/Ash/Items/BP_AshChest", parent=ESRPG_BO + "Placeable/BP_Building_Chest", new=True,
-        mesh=V + "MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenChest/SM_OldWoodenChest", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
-        comps={"BuildCollision": dict(rel=(0.0, 0.0, 24.0), extent=(56.0, 26.0, 14.0)),
+        mesh="/Game/Ash/Items/Chest/SM_AshChest_Small", scale=(1.0, 1.0, 1.0), offset=(0.0, 0.0, 0.0), rot=(0.0, 0.0, 0.0),
+        comps={"BuildCollision": dict(rel=(4.8, 0.0, 43.4), extent=(68.7, 40.7, 33.4)),
                "SkeletalMesh": dict(skeletal=None),
-               "SupportChecker": dict(rel=(45.0, 20.0, 0.0)), "SupportChecker2": dict(rel=(45.0, -20.0, 0.0)),
-               "SupportChecker3": dict(rel=(-45.0, -20.0, 0.0)), "SupportChecker4": dict(rel=(-45.0, 20.0, 0.0))}),
+               "SupportChecker": dict(rel=(48.1, 28.5, 0.0)), "SupportChecker2": dict(rel=(48.1, -28.5, 0.0)),
+               "SupportChecker3": dict(rel=(-48.1, -28.5, 0.0)), "SupportChecker4": dict(rel=(-48.1, 28.5, 0.0))}),
     # Fantasy Bundle Flag02 234×123×793 × 0,35 = 82×43×278, Stange am Pivot, Stoff nach +X: Kollision 25×25×140 (50×50×280), Stützen ±20
     "Building_Totem": dict(
         cls="/Game/Ash/Items/BP_AshFlag", parent=ESRPG_BO + "Placeable/BP_Building_Totem", new=True,

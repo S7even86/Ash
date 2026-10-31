@@ -230,3 +230,6 @@ Ash_Recipe_ZaunTor_Stein,MasonBench,Ash_Build_ZaunTor_Stein,1,Component_Stone:4;
 Ash_Recipe_Stall_Holz,Workbench,Ash_Build_Stall_Holz,1,Component_Wood:30;Component_Fiber:10,20,5,
 Ash_Recipe_ZaunPfosten,Workbench,Ash_Build_ZaunPfosten,1,Component_Wood:1,2,5,
 Ash_Recipe_ZaunPfosten_Stein,MasonBench,Ash_Build_ZaunPfosten_Stein,1,Component_Stone:2,3,5,
+Character_Chest,Character,Building_Chest,1,Ash_Stick:12;Ash_Straw:10;Component_Fiber:6,7,0,
+Ash_Recipe_ChestMedium,Workbench,Ash_Build_ChestMedium,1,Component_Plank:20;Component_Fiber:4,14,0,
+Workbench_StorageChest,Workbench,Building_StorageChest,1,Ash_Wood_Oak:25;Component_IronIngot:6,25,0,

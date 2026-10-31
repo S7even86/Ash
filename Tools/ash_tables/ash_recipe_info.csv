@@ -267,6 +267,15 @@ Ash_Recipe_CharcoalKiln,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_BeeSkep,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_MasonBench,2,Holz,2,Beruf,20.0,Einfach,Workbench,g13
 Ash_Recipe_Larder,1,Holz,1,Start,5.0,Einfach,Workbench,g13
+Ash_Recipe_Zaun,1,Holz,1,Start,5.0,Einfach,Workbench,g13
+Ash_Recipe_ZaunTor,1,Holz,1,Start,5.0,Einfach,Workbench,g13
+Ash_Recipe_Trog,1,Holz,1,Start,5.0,Einfach,Workbench,g13
+Ash_Recipe_Stall,1,Holz,1,Start,5.0,Einfach,Workbench,g13
+Ash_Recipe_Zaun_Stein,1,Holz,1,Start,5.0,Einfach,MasonBench,g13
+Ash_Recipe_ZaunTor_Stein,1,Holz,1,Start,5.0,Einfach,MasonBench,g13
+Ash_Recipe_Stall_Holz,1,Holz,1,Start,5.0,Einfach,Workbench,g13
+Ash_Recipe_ZaunPfosten,1,Holz,1,Start,5.0,Einfach,Workbench,g13
+Ash_Recipe_ZaunPfosten_Stein,1,Holz,1,Start,5.0,Einfach,MasonBench,g13
 Workbench_MetalHatchet,3,,0,Raus,0.0,Einfach,,g14
 Workbench_MetalPickaxe,3,,0,Raus,0.0,Einfach,,g14
 Workbench_Shovel,3,,0,Raus,0.0,Einfach,,g14
@@ -311,6 +320,7 @@ Furnace_GoldPlateIngot,3,,0,Raus,0.0,Einfach,,g17
 Workbench_StorageChest,3,Holz,4,Beruf,30.0,Einfach,Workbench,g18
 Workbench_Reinforced_Door,1,,0,Raus,0.0,Einfach,,g18
 Workbench_MetalDoorLock,3,Holz,4,Beruf,30.0,Einfach,Workbench,g18
+Ash_Recipe_ChestMedium,2,Holz,2,Beruf,20.0,Einfach,Workbench,g18
 Building_Decoration_Table_001,1,Holz,2,Beruf,10.0,Einfach,Workbench,g19
 Building_Decoration_Table_002,1,Holz,1,Start,5.0,Einfach,Workbench,g19
 Building_Decoration_Table_003,1,Holz,2,Beruf,10.0,Einfach,Workbench,g19
@@ -554,12 +564,3 @@ Ash_Recipe_SteelSword_Gut,4,Schmieden,4,Beruf,60.0,Gut,Anvil3,g15
 Ash_Recipe_SteelSword_Meister,4,Schmieden,0,Fund,80.0,Meister,Anvil3,g15
 Ash_Recipe_Linen_Feet_Gut,1,Leder,3,Beruf,15.0,Gut,TailorBench,g08
 Ash_Recipe_Linen_Feet_Meister,1,Leder,0,Fund,20.0,Meister,TailorBench,g08
-Ash_Recipe_Zaun,1,Holz,1,Start,5.0,Einfach,Workbench,g13
-Ash_Recipe_ZaunTor,1,Holz,1,Start,5.0,Einfach,Workbench,g13
-Ash_Recipe_Trog,1,Holz,1,Start,5.0,Einfach,Workbench,g13
-Ash_Recipe_Stall,1,Holz,1,Start,5.0,Einfach,Workbench,g13
-Ash_Recipe_Zaun_Stein,1,Holz,1,Start,5.0,Einfach,MasonBench,g13
-Ash_Recipe_ZaunTor_Stein,1,Holz,1,Start,5.0,Einfach,MasonBench,g13
-Ash_Recipe_Stall_Holz,1,Holz,1,Start,5.0,Einfach,Workbench,g13
-Ash_Recipe_ZaunPfosten,1,Holz,1,Start,5.0,Einfach,Workbench,g13
-Ash_Recipe_ZaunPfosten_Stein,1,Holz,1,Start,5.0,Einfach,MasonBench,g13

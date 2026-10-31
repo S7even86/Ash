@@ -1,0 +1,13 @@
+# Entscheidungen Stationen (Kapitel 16, 31.10.)
+
+Vorschläge von Claude für die drei Stationen, die noch keine Rezepte im Spiel haben, und für das Bienenwachs. Nichts davon ist eingebaut. „Passt“ heißt: so einbauen. Bei „falsch“ bitte die Änderung in die Notiz schreiben. Für Punkt 1 die Nummer in die Notiz.
+
+| Nr | Titel | So geht's | Erwartet |
+|---|---|---|---|
+| 1 | Kessel-Modell | Bild oben ansehen und die Nummer in die Notiz schreiben | Vorschlag Nr. 88: der gusseiserne Kessel, wie der Kochtopf über eine Feuerstelle gehängt, nur größer. Nr. 89 ist ein Lehmofen ohne Kessel, Nr. 90 ein Tisch |
+| 2 | Mühlstein-Bau | Werkbank, ab Holz 2: 30 Stein, 20 Holz, 10 Fasern | Statt heute 25 Stein, 25 Fasern, 30 Holz. Er mahlt zuerst nur Mais (wie am Mörser, aber Rezept gibt es schon) |
+| 3 | Pressfass-Bau | Werkbank, ab Holz 3: 15 Bretter, 4 Eisenbarren, 2 Pflanzenschnur | Statt des ESRPG-Kolbens, den es in Ash nirgends gibt |
+| 4 | Pressfass-Rezept | Kräuterbasis aus 2 Schafgarbe und 4 Fasern | ESRPG wollte Palmblatt, das gibt es in Ash nicht |
+| 5 | Kessel-Bau | Werkbank, ab Holz 3: 6 Eisenbarren, 10 Stein, 4 Holz | Statt Lagerfeuer und 10 Wasserkrügen |
+| 6 | Kessel-Rezepte | Dünger bleibt. Neu: Destillat aus 4 Schafgarbe, 4 Brennnessel, 1 Kräuterbasis; Kräutertrank aus 2 Destillat; starker Kräutertrank aus 5 Destillat | Die ESRPG-Rezepte mit Seestern, Palmblatt und Schwefel bleiben draußen, ebenso Treibstoff |
+| 7 | Bienenwachs | Wachsverband am Mörser: 1 Bienenwachs, 1 Leinen ergibt 2 Verbände | Heute hat Bienenwachs keine Verwendung |

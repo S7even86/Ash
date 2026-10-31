@@ -447,3 +447,7 @@ Neu genutzte Teile. Bis auf zwei Pakete stehen alle schon in dieser Liste; neu s
 **Tiere in Ash (30.10.2026, S7even: „bau die Tiere ein“):** nach `Ash/Content/Vendor` kopiert: ForestAnimalsPack, FarmAnimalsPack, ROG_Creatures, RipperDog, Critters (❓), Animal_pack_ultra und RipperDog (nicht in der Bibliothek, vor dem Release klären), AnimX nur Wolves und _Common/Realistic (❓), AnimalVarietyPack/Crow (✅).
 
 **Modular Town (Lager 31.10.2026, S7even: Stall und Zäune sichten):** `Town` (1045 Dateien, 7 GB, UE 5.4; Scheunen `BP_Barn_01–03`, Außenbauten `BP_Barn_Out`, `BP_Barn_Out_02`, Zäune `SM_Fence_01–03`, Heu), ZIP `Downloads/Modular Town (…Rural Village, Farm) 5.4.zip`. ❓ kein Kaufnachweis, nur Lager.
+
+**Truhen (31.10.2026, Kapitel 16, S7even: drei Truhen):** `Vendor/Medieval_Warzone` (Medieval Warzone, siehe oben): `SM_Chest02` unverändert als große Truhe, `SM_Chest01` ohne Metallabschnitte als `/Game/Ash/Items/Chest/SM_AshChest_Medium`, Holzmaterial `MI_WoodProps` auch für die kleine Truhe. Die kleine Truhe `SM_AshChest_Small` ist ein eigenes Blender-Modell (`Tools/blender/make_truhe_klein.py`), Stroh `MI_AshSkep_Stroh` vom Bienenkorb.
+
+**Kleiderpuppe und Symbole (31.10.2026, Kapitel 16):** Körper `MetaHumans/MH_Ash_M` (eigener MetaHuman), Holztextur `Vendor/FantasyInterior01` `T_WoodPlanks_01` (siehe Nachtrag 29.10.), Scheibe Warzone `MI_WoodProps`, Standpose GASP `M_Neutral_Stand_Idle_Loop_MH`. Symbol-Bühnenmodelle aus Megascans `WoodenBowls` und Brushify `S_HoneyJar`, Fläche aus Engine `BasicShapes`.

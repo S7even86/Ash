@@ -91,9 +91,13 @@ GRAPHEN = {
       (return true))
     (:CastFailed
       (return false))))""",
-    "CheckBuildStatus": """(fn CheckBuildStatus (TargetActor)
+    # 31.10.: ein zweiter Topf auf demselben Feuer ist nicht baubar (Vorschau selbst ausgenommen)
+    "CheckBuildStatus": f"""(fn CheckBuildStatus (TargetActor)
   (bind _feuer (Utilities|Casting|CastToBP_AshCampfire TargetActor)
     (:then
+      (for t (Actor|GetAllActorsOfClass :ActorClass "{TOPF}.BP_AshCookingPot_C")
+        (if (and (!= t self) (< (Transformation|GetDistanceTo :self t :OtherActor TargetActor) 60.0))
+          (return false)))
       (return true))
     (:CastFailed
       (return false))))""",

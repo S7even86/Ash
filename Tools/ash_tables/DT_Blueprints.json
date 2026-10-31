@@ -904,8 +904,8 @@
 	{
 		"Name": "Workbench_Dummy",
 		"ID": "Workbench_Dummy",
-		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"76265620452CA0A409B9FB9F5F38D5C6\", \"Used for training and weapon damage testing.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Dummy.T_Icon_Dummy'",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Workbench_Dummy.Desc\", \"Used for training and weapon damage testing.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Dummy.T_AshIcon_Building_Dummy'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -935,20 +935,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_IronIngot"
-				},
-				"Amount": 1,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Ash_Linen"
 				},
-				"Amount": 10,
+				"Amount": 6,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -999,7 +988,7 @@
 	{
 		"Name": "Character_Chest",
 		"ID": "Character_Chest",
-		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"6F02F99D479ADA6120ECD7AAD9E95631\", \"A small chest to store goods in.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Character_Chest.Desc\", \"Aus Stöcken gebunden und mit Stroh gedeckt. Bietet zehn Plätze, mehr braucht es am Anfang nicht.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Chest.T_AshIcon_Building_Chest'",
 		"ResultItems": [
 			{
@@ -1019,9 +1008,31 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Wood"
+					"RowName": "Ash_Stick"
 				},
-				"Amount": 15,
+				"Amount": 12,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Straw"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 6,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -1061,8 +1072,8 @@
 	{
 		"Name": "Workbench_StorageChest",
 		"ID": "Workbench_StorageChest",
-		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"A7F8509C4D6F247522A1D39EB4107639\", \"Big and reliable metal chest to store goods in.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_StorageChest_2.T_Icon_StorageChest_2'",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Workbench_StorageChest.Desc\", \"Schwere Truhe aus Hartholz mit Eisenbeschlägen. Bietet vierzig Plätze.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_StorageChest.T_AshIcon_Building_StorageChest'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -1081,9 +1092,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Plank"
+					"RowName": "Ash_Wood_Oak"
 				},
-				"Amount": 15,
+				"Amount": 25,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -1094,24 +1105,13 @@
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Component_IronIngot"
 				},
-				"Amount": 5,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Metallock"
-				},
-				"Amount": 1,
+				"Amount": 6,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
 			}
 		],
-		"RequiredTime": 14,
+		"RequiredTime": 25,
 		"Experience": 0,
 		"Tags":
 		{
@@ -9542,7 +9542,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15323,7 +15323,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15411,7 +15411,7 @@
 			}
 		],
 		"RequiredTime": 4,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15481,7 +15481,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 10,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15543,7 +15543,7 @@
 			}
 		],
 		"RequiredTime": 2,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15593,7 +15593,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 8,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15649,7 +15649,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 8,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15716,7 +15716,7 @@
 			}
 		],
 		"RequiredTime": 15,
-		"Experience": 12,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15783,7 +15783,7 @@
 			}
 		],
 		"RequiredTime": 15,
-		"Experience": 12,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15850,7 +15850,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15917,7 +15917,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -15970,21 +15970,10 @@
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Wood_Oak"
-				},
-				"Amount": 1,
-				"Charges": -1,
-				"Durability": -1,
-				"Decay": -1
 			}
 		],
-		"RequiredTime": 8,
-		"Experience": 5,
+		"RequiredTime": 60,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -16045,7 +16034,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 6,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -16115,7 +16104,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -16185,7 +16174,7 @@
 			}
 		],
 		"RequiredTime": 4,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -23392,7 +23381,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -23442,7 +23431,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -23492,7 +23481,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 6,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -23542,7 +23531,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 6,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -23603,7 +23592,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 20,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -23685,7 +23674,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 20,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -23767,7 +23756,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -23866,7 +23855,7 @@
 			}
 		],
 		"RequiredTime": 12,
-		"Experience": 20,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -24443,7 +24432,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 12,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -24696,7 +24685,7 @@
 			}
 		],
 		"RequiredTime": 8,
-		"Experience": 3,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -24752,7 +24741,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 4,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -24808,7 +24797,7 @@
 			}
 		],
 		"RequiredTime": 12,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -24864,7 +24853,7 @@
 			}
 		],
 		"RequiredTime": 5,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -24931,7 +24920,7 @@
 			}
 		],
 		"RequiredTime": 8,
-		"Experience": 8,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -24981,7 +24970,7 @@
 			}
 		],
 		"RequiredTime": 8,
-		"Experience": 8,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -25042,7 +25031,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -25124,7 +25113,7 @@
 			}
 		],
 		"RequiredTime": 6,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -25200,7 +25189,7 @@
 			}
 		],
 		"RequiredTime": 8,
-		"Experience": 25,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -25282,7 +25271,7 @@
 			}
 		],
 		"RequiredTime": 8,
-		"Experience": 25,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -25364,7 +25353,7 @@
 			}
 		],
 		"RequiredTime": 8,
-		"Experience": 25,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -25446,7 +25435,7 @@
 			}
 		],
 		"RequiredTime": 7,
-		"Experience": 20,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -25534,7 +25523,7 @@
 			}
 		],
 		"RequiredTime": 7,
-		"Experience": 20,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -25616,7 +25605,7 @@
 			}
 		],
 		"RequiredTime": 7,
-		"Experience": 20,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -25692,7 +25681,7 @@
 			}
 		],
 		"RequiredTime": 8,
-		"Experience": 6,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -25759,7 +25748,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 35,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -25841,7 +25830,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 35,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -25923,7 +25912,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 35,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -26005,7 +25994,7 @@
 			}
 		],
 		"RequiredTime": 9,
-		"Experience": 30,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -26093,7 +26082,7 @@
 			}
 		],
 		"RequiredTime": 9,
-		"Experience": 30,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -26175,7 +26164,7 @@
 			}
 		],
 		"RequiredTime": 9,
-		"Experience": 30,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -26251,7 +26240,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 8,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -28613,7 +28602,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -28697,7 +28686,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -28781,7 +28770,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -28865,7 +28854,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -28927,7 +28916,7 @@
 			}
 		],
 		"RequiredTime": 2,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -28977,7 +28966,7 @@
 			}
 		],
 		"RequiredTime": 3,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -29027,7 +29016,7 @@
 			}
 		],
 		"RequiredTime": 3,
-		"Experience": 2,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -29088,7 +29077,7 @@
 			}
 		],
 		"RequiredTime": 30,
-		"Experience": 12,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -29176,7 +29165,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 5,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -29263,7 +29252,7 @@
 			}
 		],
 		"RequiredTime": 12,
-		"Experience": 40,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -29513,7 +29502,7 @@
 			}
 		],
 		"RequiredTime": 10,
-		"Experience": 8,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -29583,7 +29572,7 @@
 			}
 		],
 		"RequiredTime": 20,
-		"Experience": 15,
+		"Experience": 0,
 		"Tags":
 		{
 			"GameplayTags": [
@@ -40609,6 +40598,1830 @@
 				},
 				{
 					"TagName": "EasyRPG.Items.Consumable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_TailorBench",
+		"ID": "Ash_Recipe_TailorBench",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_TailorBench.Desc\", \"Schwerer Werktisch mit Schubladen. Hier werden Leinen, Wolle und Leder zu Kleidung genäht.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_TailorBench.T_AshIcon_Ash_Build_TailorBench'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_TailorBench"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 20,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Stew",
+		"ID": "Ash_Recipe_Stew",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Stew.Desc\", \"Deftiger Eintopf aus Fleisch und Kohl, im Topf über dem Feuer gegart. Macht satt und gibt beim Verdauen Leben zurück.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Food_Stew.T_AshIcon_Ash_Food_Stew'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Food_Stew"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_RawMeat"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cabbage"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 15,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Food"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_VegSoup",
+		"ID": "Ash_Recipe_VegSoup",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_VegSoup.Desc\", \"Dünne Suppe aus Kohl und Rüben. Stillt den Hunger und wärmt.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Food_VegSoup.T_AshIcon_Ash_Food_VegSoup'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Food_VegSoup"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Cabbage"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Beet"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 15,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Food"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_FishSoup",
+		"ID": "Ash_Recipe_FishSoup",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_FishSoup.Desc\", \"Fisch, im Topf gegart. Stillt den Hunger und gibt beim Verdauen Leben zurück.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Food_FishSoup.T_AshIcon_Ash_Food_FishSoup'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Food_FishSoup"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_Fish_1"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 15,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Food"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_BoiledWater",
+		"ID": "Ash_Recipe_BoiledWater",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_BoiledWater.Desc\", \"Im Topf abgekochtes Wasser im Becher. Löscht den Durst, ohne krank zu machen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Water_Boiled.T_AshIcon_Ash_Water_Boiled'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Water_Boiled"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 15,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Drink"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable.Rechargeable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_HerbalTea",
+		"ID": "Ash_Recipe_HerbalTea",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HerbalTea.Desc\", \"Aufguss aus Schafgarbe. Löscht den Durst und heilt ein wenig.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Tea_Herbal.T_AshIcon_Ash_Tea_Herbal'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Tea_Herbal"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Herb_Yarrow"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 15,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Drink"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CookingPot",
+		"ID": "Ash_Recipe_CookingPot",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CookingPot.Desc\", \"Eiserner Kessel an einem Dreibein. Über das Lagerfeuer gestellt, wird daraus eine Feuerstelle mit Topf: Eintopf, Suppen, Tee und abgekochtes Wasser.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_CookingPot.T_AshIcon_Ash_Build_CookingPot'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_CookingPot"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 15,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_TanningRack",
+		"ID": "Ash_Recipe_TanningRack",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_TanningRack.Desc\", \"Holzrahmen mit Schnüren. Hier werden Felle zu Leder gegerbt; solange gegerbt wird, hängt die Haut im Rahmen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_TanningRack.T_AshIcon_Ash_Build_TanningRack'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_TanningRack"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 12,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 10,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Well",
+		"ID": "Ash_Recipe_Well",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Well.Desc\", \"Gemauerter Brunnen mit Schindeldach. Gibt unbegrenzt Wasser: hier füllt man Trinkschlauch, Tonkrug und Flaschen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Well.T_AshIcon_Ash_Build_Well'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_Well"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Stone"
+				},
+				"Amount": 30,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 12,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 20,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Charcoal",
+		"ID": "Ash_Recipe_Charcoal",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Charcoal.Desc\", \"A product of wood combustion.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Charcoal.T_Icon_Charcoal'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Coal"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 120,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Fuel.Coal"
+				},
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Fuel"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_CharcoalKiln",
+		"ID": "Ash_Recipe_CharcoalKiln",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_CharcoalKiln.Desc\", \"Lehmkuppel mit Steinen. Hier brennt Holz langsam zu Holzkohle für Esse und Stahl; beim Brennen steigt Rauch auf und in der Öffnung glüht das Feuer.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_CharcoalKiln.T_AshIcon_Ash_Build_CharcoalKiln'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_CharcoalKiln"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Clay"
+				},
+				"Amount": 40,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Stone"
+				},
+				"Amount": 25,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 20,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Honey",
+		"ID": "Ash_Recipe_Honey",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Honey.Desc\", \"Goldener Honig aus dem Bienenkorb. Macht satt, gibt beim Verdauen etwas Leben zurück und verdirbt nicht.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Honey.T_AshIcon_Ash_Honey'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Honey"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Herb_Yarrow"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 300,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Food"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Beeswax",
+		"ID": "Ash_Recipe_Beeswax",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Beeswax.Desc\", \"Wachswaben aus dem Bienenkorb. Werkstoff für Kerzen und zum Abdichten.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Beeswax.T_AshIcon_Ash_Beeswax'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Beeswax"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Herb_Yarrow"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 300,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_BeeSkep",
+		"ID": "Ash_Recipe_BeeSkep",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_BeeSkep.Desc\", \"Strohkorb auf einem alten Baumstumpf. Gibt man den Bienen Schafgarbe, machen sie daraus Honig und Wachs; solange sie arbeiten, schwärmen sie am Flugloch.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_BeeSkep.T_AshIcon_Ash_Build_BeeSkep'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_BeeSkep"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Straw"
+				},
+				"Amount": 15,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 20,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_MasonBench",
+		"ID": "Ash_Recipe_MasonBench",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_MasonBench.Desc\", \"Schwere Balkenbank mit Meißel und Fäustel. Hier entstehen alle Teile für den Steinbau.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_MasonBench.T_AshIcon_Ash_Build_MasonBench'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_MasonBench"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Stone"
+				},
+				"Amount": 30,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 20,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Copper_Ingot"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 20,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Larder",
+		"ID": "Ash_Recipe_Larder",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Larder.Desc\", \"Regal mit Säcken, Tonkrügen und Zwiebelzöpfen. Was hier lagert, verdirbt viermal langsamer.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Larder.T_AshIcon_Ash_Build_Larder'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_Larder"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 30,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Straw"
+				},
+				"Amount": 5,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 20,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Zaun",
+		"ID": "Ash_Recipe_Zaun",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Zaun.Desc\", \"Zaunfeld von vier Metern, rastet am nächsten Feld ein.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Fence.T_AshIcon_Ash_Build_Fence'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_Zaun"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 4,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_ZaunTor",
+		"ID": "Ash_Recipe_ZaunTor",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ZaunTor.Desc\", \"Tor von vier Metern für das Gehege. Offen zählt das Gehege als offen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Fence.T_AshIcon_Ash_Build_Fence'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_ZaunTor"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Trog",
+		"ID": "Ash_Recipe_Trog",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Trog.Desc\", \"Hierher kommt das Futter. Es versorgt nur die Tiere im selben Gehege.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Larder.T_AshIcon_Ash_Build_Larder'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_Trog"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Stall",
+		"ID": "Ash_Recipe_Stall",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Stall.Desc\", \"Stall für alle Zuchttiere. Steht im eingezäunten Gehege, die Fläche bestimmt, wie viele Tiere hineinpassen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Larder.T_AshIcon_Ash_Build_Larder'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_Stall"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 30,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 20,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Zaun_Stein",
+		"ID": "Ash_Recipe_Zaun_Stein",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Zaun_Stein.Desc\", \"Steingeländer von drei Metern mit Pfosten, rastet am nächsten Feld ein.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Fence.T_AshIcon_Ash_Build_Stone_Fence'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_Zaun_Stein"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Stone"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_ZaunTor_Stein",
+		"ID": "Ash_Recipe_ZaunTor_Stein",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ZaunTor_Stein.Desc\", \"Tor von drei Metern im Steingeländer. Offen zählt das Gehege als offen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Fence.T_AshIcon_Ash_Build_Stone_Fence'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_ZaunTor_Stein"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Stone"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_Stall_Holz",
+		"ID": "Ash_Recipe_Stall_Holz",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Stall_Holz.Desc\", \"Stall für alle Zuchttiere aus Holzbauteilen, im eingezäunten Gehege. Die Fläche bestimmt, wie viele Tiere hineinpassen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Larder.T_AshIcon_Ash_Build_Larder'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_Stall_Holz"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 30,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 10,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 20,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_ZaunPfosten",
+		"ID": "Ash_Recipe_ZaunPfosten",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ZaunPfosten.Desc\", \"Optischer Pfosten, rastet an den Enden von Zaun und Tor ein.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Fence.T_AshIcon_Ash_Build_Fence'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_ZaunPfosten"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 2,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_ZaunPfosten_Stein",
+		"ID": "Ash_Recipe_ZaunPfosten_Stein",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ZaunPfosten_Stein.Desc\", \"Optischer Pfosten, rastet an den Enden von Zaun und Tor ein.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Fence.T_AshIcon_Ash_Build_Stone_Fence'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_ZaunPfosten_Stein"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Stone"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 3,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_ChestMedium",
+		"ID": "Ash_Recipe_ChestMedium",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ChestMedium.Desc\", \"Solide Holztruhe aus Brettern und Balken. Bietet zwanzig Plätze.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_ChestMedium.T_AshIcon_Ash_Build_ChestMedium'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_ChestMedium"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Plank"
+				},
+				"Amount": 20,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Fiber"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 14,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
 				}
 			],
 			"ParentTags": [
