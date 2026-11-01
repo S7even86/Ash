@@ -117,8 +117,9 @@ Gesammelt im Nachtmodus, der Koordinator stellt sie mit Knöpfen, eine je Runde.
 
 1. Glasflasche zum Wasserholen (8 Schlucke, Essen-Reste W1): einziger Wasserbehälter ohne eigenes Modell. Knöpfe: Wikinger-Flasche (Lager-Karte Essen 760–767), Flasche aus Medieval Alchemist wie bei den Tränken, später.
 2. Zauber „Nahrung erschaffen“ (Essen-Reste G7): hat kein Kapitel, Paket 10 sieht nur Heilung vor. Knöpfe: streichen, Kapitel Zauber später, jetzt einplanen.
-3. Alchemiestation: Ja zur Kopie der 148 Pakete (315 MB) nach Ash (Platz 27).
+3. Alchemiestation: Ja zur Kopie der 148 Pakete (315 MB, nur neue Dateien) nach Ash/Content/Vendor/MedievalAlchemist (Platz 27, danach 1 bis 1,5 Std. Editor am Stück, Chat ist ohne Editor fertig, e02cde4bb).
 4. AGLS: die offenen Fragen aus dem Entwurf (folgt).
 5. Landschaft der Testkarte von Hand vergrößern (erster Editor-Schritt für dich), danach Platz 26.
-6. Stationen-Seite F12, Handtest-Seiten 5 bis 9 (leer), Truhen-Seite, Essen-Reste H1, H2, T1 bis T7.
+6. Wölfe (Tier-Abnahme wild_1): alle Wolf-Modelle einbauen oder nur Rudelwolf, T24, T34? Gehört ins Tier-Kapitel; Tier-Packs hat die Restliste (Rotauge T107 statt T99, Krokodil T47, Critters prüfen, Stier/Eber im Bild, Hund später, Animation/KI) in STAND.
+7. Stationen-Seite F12, Handtest-Seiten 5 bis 9 (leer), Truhen-Seite, Essen-Reste H1, H2, T1 bis T7.
 
