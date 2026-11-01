@@ -465,7 +465,7 @@ def f_check():
         print(f"{TAG} Flucht: Zustand – Fleeing {comp[0].get_editor_property('Fleeing')}, FleeFrom {ff.get_name() if ff else None}, "
               f"KI an {b.get_editor_property('IsEnabledAI')}, Tempo {b.get_velocity().length():.0f}")
     print(f"{TAG} Flucht: Abzüge beim Spieler seit der Verwundung {st.get('drops')}")
-    print(f"{TAG} Flucht: 3 s später Abstand {d:.0f} cm, Angriff {b.get_editor_property('IsAttacking')}, "
+    print(f"{TAG} Flucht: 8 s später Abstand {d:.0f} cm, Angriff {b.get_editor_property('IsAttacking')}, "
           f"Spieler-Leben {st['f_hp']:.0f} -> {hst.get_editor_property('Health'):.0f}")
     if d - st["f_d0"] < 300.0:
         err(f"verwundeter Bandit flieht nicht (Abstand {st['f_d0']:.0f} -> {d:.0f})")
@@ -899,7 +899,8 @@ def pf_start():
     calm_all()
     b = placed("Kampf_Bandit_Bogen")
     # 10.10.: Stelle im Kampf-Raum des Testgeländes mit freier Sicht und Laufwegen (alter Punkt lag hinter Testwand 053)
-    spot = unreal.Vector(1400.0, -1700.0, 100.0)
+    # 01.11.: freie Fläche auf L_AshTests_V2, an der alten Stelle stehen jetzt Kiste und Schild direkt vor dem Schützen
+    spot = unreal.Vector(6500.0, 1500.0, 100.0)
     b.set_actor_location(spot, False, False)
     b.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=90.0), False)
     host().set_actor_location(spot + unreal.Vector(0.0, 1200.0, 0.0), False, False)
@@ -1066,7 +1067,7 @@ PARTS = {
     "pfeile": [(0.0, pf_start), (0.2, pf_diag), (0.5, pf_diag), (3.0, pf_diag), (5.0, pf_diag), (7.0, pf_diag), (9.0, pf_diag), (11.0, pf_diag), (18.0, pf_check)],   # 10.10.: 18 s – an der Stelle im Kampf-Raum weicht er erst zurück,
     "bogen": [(0.0, bow_start), (12.2, bow_check)],
     "taumeln": [(0.0, s_hit1), (0.5, s_hit2), (3.5, s_hit3), (4.0, p_start), (5.1, p_parry), (5.8, p_during), (7.3, p_after)],
-    "flucht": [(0.0, f_start), (1.2, f_wound), (4.2, f_check), (4.7, f_dead)],
+    "flucht": [(0.0, f_start), (1.2, f_wound), (9.2, f_check), (9.7, f_dead)],   # 01.11.: erst 4 s betäubt + 0,85 s Aufstehen, dann Flucht
     "alarm": [(0.0, a_start), (1.0, a_hit), (2.5, a_check)],
     "ansturm": [(0.0, c_start), (6.0, c_check)],
     "ansturm_flucht": [(0.0, c_start), (0.6, cx_wait_charge("Ansturm+Flucht")), (0.65, cxf_wound), (1.5, cxf_check)],

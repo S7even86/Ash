@@ -436,3 +436,19 @@ if PART == "faust":
         print(TAG, "faust:", k, "um", v, "(Sockelraum) =", [round(x, 2) for x in (d.x, d.y, d.z)], "(Knochenraum) verschoben")
     skm.modify()
     print(TAG, "faust gespeichert", eal.save_loaded_asset(skm, only_if_is_dirty=False))
+
+# 01.11.: Banditen (ESRPG-Figur Jess) halten den Bogen über dieselbe Zeile: ohne Sockel AshGrip_Bow_Wood am Jess-Hauptmodell hing er an den
+# Füßen, der Pfeil startete im Boden. Lage wie am Spieler-Körper; Knochen hand_l wie vor dem Griff-Umbau vom 18.10.
+if PART == "bandit":
+    jess = unreal.load_asset("/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Accessory_001")
+    if not jess.find_socket("AshGrip_Bow_Wood"):
+        lage = skm.find_socket("AshGrip_Bow_Wood").get_socket_local_transform()
+        so = unreal.new_object(unreal.SkeletalMeshSocket, outer=jess)
+        so.set_socket_parent(jess, KNOCHEN)
+        jess.add_socket(so, False)
+        jess.rename_socket(so.get_editor_property("socket_name"), "AshGrip_Bow_Wood")
+        jess.find_socket("AshGrip_Bow_Wood").set_socket_local_transform(unreal.Transform(lage.translation, lage.rotation.rotator(), EINS))
+        jess.modify()
+        print(TAG, "bandit: Sockel am Jess-Modell", eal.save_loaded_asset(jess, only_if_is_dirty=False))
+    s = jess.find_socket("AshGrip_Bow_Wood")
+    print(TAG, "bandit: AshGrip_Bow_Wood", s.get_outer().get_name(), s.get_editor_property("bone_name"), s.get_socket_local_transform())

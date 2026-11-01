@@ -272,6 +272,8 @@ await writeFn(AB, "WehrlosEnde", [], `(fn WehrlosEnde ()
   ; Server: Betäubung vorbei (nicht, wenn er gerade hingerichtet wird) -> aufstehen, KI nach dem Aufstehen wieder an (EndStagger-Regeln)
   (if (and (Variables|Default|GetWehrlos) (not (Variables|Default|GetWirdHingerichtet)))
     (Variables|Default|SetWehrlos false)
+    ; 01.11.: in den 4 s erholt er sich über die Fluchtgrenze -> nach der Betäubung flieht er immer (nur wer überhaupt flieht)
+    (Variables|Ash|Combat|SetFleeBelowHealth (select (> (Variables|Ash|Combat|GetFleeBelowHealth) 0.0) 1.0 (Variables|Ash|Combat|GetFleeBelowHealth)))
     (CallFunction|SpieleZeile :Zeile "Ash_Betaeubt_Ende")
     (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "EndStagger" :Time 0.85 :bLooping false)))`);
 await ensureVars(BB, [["AshCanCharge", "bool", combat]]);   // je Rolle (Anführer an) – an der Figur, nicht am geerbten Bauteil
