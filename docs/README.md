@@ -74,6 +74,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 | Interface | `proposals/2026-10-06-interface-vorgabe-hud.md`, `proposals/2026-10-06-interface-vorgabe-fenster.md`, Prüfung Texte und Schrift `analysis/2026-10-28-text-schrift-pruefung.md` (Übersetzungslücken, Schreibfehler, Reste der ESRPG-Schrift; behoben), Handtest `tests/2026-10-28-text-schrift-handtest.md` (Seite `tests/seiten/text-schrift-handtest.html`), Prüfung `Tools/check_schrift.py` |
 | Noch sichtbare ESRPG-Low-Poly-Modelle | `reference/esrpg-lowpoly-liste.md` (21.10., aus `Tools/lowpoly_liste.py`: Blueprints, Rezept-/Beute-Gegenstände, Testkarte) |
 | Fremde Spiele, Stil | `reference/fremde-spiele-analyse.md`, `analysis/2026-10-13-cd-videoanalyse.md` |
+| YouTube-Videos auswerten und nachbauen | Skill `.claude/skills/video-analyse/SKILL.md`, Skript `aufbereiten.py` im selben Ordner |
 | Projekt-Pflege (STAND, Roadmap abgleichen) | Skill `.claude/skills/projekt-aktualisieren/SKILL.md`, `ROADMAP.md`, `superpowers/specs/2026-10-23-projekt-aktualisieren-design.md`, `superpowers/plans/2026-10-23-projekt-aktualisieren.md`, Skript `Tools/stand/abgleich.py`, Seite `tests/seiten/projekt-uebersicht.html` |
 | Zustände (müde, kalt, verletzt) | `analysis/2026-10-15-kapitel-zustands-haltungen.md` |
 
