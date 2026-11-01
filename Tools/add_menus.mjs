@@ -532,12 +532,21 @@ if (step("widgets")) {
   (bind s (Panel|AddChildtoVerticalBox :self ${E("List")} :Content it))
   (Layout|VerticalBoxSlot|SetPadding :self s :InPadding (Utilities|Struct|MakeMargin 0.0 4.0 0.0 4.0))
   (Layout|VerticalBoxSlot|SetHorizontalAlignment :self s :InHorizontalAlignment "HAlign_Left")
+  ; 01.11. (S7even): Discord in Hauptmenü und Pause direkt unter den Einstellungen; Name bleibt in jeder Sprache gleich
+  (switch name NewId
+    (:Settings
+      (CallFunction|AddItem :NewId "Discord" :Label ${TXT('"Discord"')} :Sub ${TXT('""')} :NewDim false))
+    (:Default))
   (return it))`);
     await writeFn(BPP(B), "AddGap", `(fn AddGap ()
   (bind gap (Game|ConstructObjectfromClass :Class "/Script/UMG.SizeBox" :self (Game|GetGameInstance)))
   (Layout|SizeBox|SetHeightOverride :self gap :InHeightOverride 26.0)
   (Widget|Panel|AddChild :self ${E("List")} :Content gap))`);
     await writeFn(BPP(B), "Chosen", `(fn Chosen (ItemId)
+  (switch name ItemId
+    (:Discord
+      (Utilities|Platform|LaunchURL :URL "https://discord.gg/da2UfGsZff"))
+    (:Default))
   (bind mm (Utilities|Casting|CastToWBP_AshMainMenu :Object ${HV("Menu")})
     (:then
       (Class|WBPAshMainMenu|MenuChosen :self mm :ItemId ItemId))

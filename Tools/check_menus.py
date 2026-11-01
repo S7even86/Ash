@@ -140,7 +140,7 @@ def s_main_check():
     check(band is not None, "Hauptmenü: Band angelegt")
     its = items(band)
     labels = [text(i.get_editor_property("LabelText")) for i in its]
-    check(labels == ["WEITERSPIELEN", "NEUES SPIEL", "LADEN", "KOOP BEITRETEN", "EINSTELLUNGEN", "BEENDEN"], "Hauptmenü: 6 Einträge", labels)
+    check(labels == ["WEITERSPIELEN", "NEUES SPIEL", "LADEN", "KOOP BEITRETEN", "EINSTELLUNGEN", "DISCORD", "BEENDEN"], "Hauptmenü: 7 Einträge", labels)
     cont = its[0]
     dim = cont.get_editor_property("Dim")
     sub = text(cont.get_editor_property("SubText"))
