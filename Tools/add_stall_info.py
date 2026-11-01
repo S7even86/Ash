@@ -16,6 +16,11 @@ if not eal.does_asset_exist(FENSTER):
     fac = unreal.WidgetBlueprintFactory()
     fac.set_editor_property("parent_class", unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_Container_Fringe").generated_class())
     unreal.AssetToolsHelpers.get_asset_tools().create_asset("WBP_AshStallContainer", "/Game/Ash/UI", None, fac)
+INFO = "/Game/Ash/UI/WBP_AshStallInfo"
+if not eal.does_asset_exist(INFO):
+    fac = unreal.WidgetBlueprintFactory()
+    fac.set_editor_property("parent_class", unreal.UserWidget)
+    unreal.AssetToolsHelpers.get_asset_tools().create_asset("WBP_AshStallInfo", "/Game/Ash/UI", None, fac)
 fenster = unreal.load_asset(FENSTER)
 BEL.compile_blueprint(fenster)
 base = unreal.load_asset(F + "BP_AshZuchtBase")
@@ -28,7 +33,7 @@ for h in sds.k2_gather_subobject_data_for_blueprint(stall):
     o = sdl.get_object_for_blueprint(sds.k2_find_subobject_data_from_handle(h), stall)
     if o and o.get_name().startswith("ContainerComponent"):
         o.set_editor_property("ContainerWidgetClass", fenster.generated_class())
-for bp in (fenster, unreal.load_asset(F + "AC_AshZucht"), base, stall, unreal.load_asset(F + "BP_AshStall_Holz")):
+for bp in (unreal.load_asset(INFO), fenster, unreal.load_asset(F + "AC_AshZucht"), base, stall, unreal.load_asset(F + "BP_AshStall_Holz")):
     BEL.compile_blueprint(bp)
     print(TAG, bp.get_name(), "gespeichert", eal.save_loaded_asset(bp, only_if_is_dirty=False))
 print(TAG, "offen", [p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()])

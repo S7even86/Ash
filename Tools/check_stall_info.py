@@ -1,4 +1,4 @@
-# Stall-Fenster im Koop: Der Gast öffnet den Holzstall mit E. Das Fenster hat die Plätze und darunter Tierbestand und Weidefläche, der Text kommt übers Netz.
+# Stall-Fenster im Koop: Der Gast öffnet den Holzstall mit E. Das Fenster hat die Plätze, Tierbestand und Weidefläche stehen in einem Feld mittig darüber, der Text kommt übers Netz.
 # Urteil: ASH-STALLINFO PASSED / FAILED (n Fehler). Aufruf: bash Tools/run_check_tasten.sh Tools/check_stall_info.py ASH-STALLINFO   (L_AshTests_V2 offen, kein Play)
 import json
 
@@ -90,12 +90,21 @@ def pruefen():
     if offen and w:
         zeile = w.get_editor_property("InfoZeile")
         soll(str(zeile.get_text()) == info(g), f"Fenster zeigt: {zeile.get_text()!r}")
-        soll(zeile.is_visible() and zeile.get_parent() is not None, "Zeile hängt sichtbar im Fenster")
+        st["feld"] = w.get_editor_property("InfoFenster")
+        soll(st["feld"].is_visible(), "Feld steht im Bild")
         soll(len(w.get_editor_property("ItemSlotsBox").get_editor_property("ItemSlots")) == 8, "Fenster hat 8 Plätze")
     print(f"{TAG} FOTO")
 
 
-STEPS = [(16, ziel), (16.4, nachzielen), (17, lambda: print(f"{TAG} TASTE E")), (19, e_falls_zu), (20.4, ziel), (20.8, nachzielen), (21.2, e_falls_zu), (24, pruefen), (31, None)]
+def zu():
+    print(f"{TAG} TASTE TAB")
+
+
+def zu_pruefen():
+    soll(not st["feld"].is_visible(), "Feld verschwindet mit dem Fenster")
+
+
+STEPS = [(16, ziel), (16.4, nachzielen), (17, lambda: print(f"{TAG} TASTE E")), (19, e_falls_zu), (20.4, ziel), (20.8, nachzielen), (21.2, e_falls_zu), (24, pruefen), (29, zu), (31, zu_pruefen), (32, None)]
 VORHER = cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"]))
 cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"})))
 

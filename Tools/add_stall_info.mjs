@@ -1,4 +1,4 @@
-// Stall-Fenster (S7even 1.11.): Tierbestand und Weidefläche zwischen den Plätzen und dem Knopf. Anlegen und Speichern: Tools/add_stall_info.py
+// Stall-Fenster (S7even 1.11.): Tierbestand und Weidefläche in einem eigenen Feld mittig über den Fenstern. Anlegen und Speichern: Tools/add_stall_info.py
 // AC_AshZucht.InfoBauen schreibt auf dem Server den Text, der Bestandteil „Huhn“ trägt ihn (repliziert); das Fenster liest ihn alle 0,5 s.
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_stall_info.mjs   (Editor offen, kein Play)
 const url = "http://127.0.0.1:8000/mcp";
@@ -65,9 +65,37 @@ await fn(ZU, "Anzeige", `(fn Anzeige ()
     (CallFunction|InfoBauen)))`);
 await call("compile_blueprint", { blueprint: { refPath: ZU }, warnings_as_errors: true });
 
+const UMG = "UMGToolSet.UMGToolSet", OT = "editor_toolset.toolsets.object.ObjectTools";
+const INFO = "/Game/Ash/UI/WBP_AshStallInfo.WBP_AshStallInfo";
+const iw = (await call("GetWidgetDescription", { widgetBlueprint: { refPath: INFO }, maxDepth: 3 }, UMG)).widgets.map(w => w.widgetName);
+if (!iw.includes("Feld")) await call("AddWidget", { widgetBlueprint: { refPath: INFO }, widgetClass: { refPath: "/Script/UMG.Border" }, widgetDisplayName: "Feld" }, UMG);
+if (!iw.includes("Zeile")) await call("AddWidget", { widgetBlueprint: { refPath: INFO }, widgetClass: { refPath: "/Script/UMG.TextBlock" }, widgetDisplayName: "Zeile", parentWidget: { refPath: `${INFO}:WidgetTree.Feld` } }, UMG);
+await call("ToggleWidgetAsVariable", { widgetBlueprint: { refPath: INFO }, widget: { refPath: `${INFO}:WidgetTree.Zeile` }, bIsVariable: true }, UMG);
+await call("set_properties", { instance: { refPath: `${INFO}:WidgetTree.Feld` }, values: JSON.stringify({ brushColor: { r: 0.02, g: 0.02, b: 0.02, a: 0.75 }, padding: { left: 22, top: 14, right: 22, bottom: 14 }, visibility: "HitTestInvisible" }) }, OT);
+await call("set_properties", { instance: { refPath: `${INFO}:WidgetTree.Zeile` }, values: JSON.stringify({ justification: "Center" }) }, OT);
+await call("compile_blueprint", { blueprint: { refPath: INFO }, warnings_as_errors: true });
 const wv = await call("list_variables", { blueprint: { refPath: W } });
+if (!wv.includes("InfoFenster")) await call("add_object_variable", { blueprint: { refPath: W }, name: "InfoFenster", object_class: { refPath: `${INFO}_C` }, container_type: null });
 if (!wv.includes("InfoZeile")) await call("add_object_variable", { blueprint: { refPath: W }, name: "InfoZeile", object_class: { refPath: "/Script/UMG.TextBlock" }, container_type: null });
+for (const n of await call("find_nodes", { graph: { refPath: `${W}:EventGraph` }, title: "" })) await call("delete_node", { node: n });   // Graph gehört nur diesem Fenster
+if (!wv.includes("Sichtbar")) await call("add_variable", { blueprint: { refPath: W }, name: "Sichtbar", type_name: "bool", container_type: null });
+if (!wv.includes("Weiter")) await call("add_object_variable", { blueprint: { refPath: W }, name: "Weiter", object_class: { refPath: "/Script/UMG.Widget" }, container_type: null });
+await fn(W, "FeldSchalten", `(fn FeldSchalten ()
+  ; das HUD blendet das Fenster beim Schließen nur aus: sichtbar nur, solange alle Eltern sichtbar sind
+  (Variables|Default|SetSichtbar (Widget|IsVisible :self self))
+  (Variables|Default|SetWeiter (Widget|GetParent :self self))
+  (for i (range 32)
+    (Utilities|IsValid ${D("Weiter")}
+      (:"Is Valid"
+        (Variables|Default|SetSichtbar (and ${D("Sichtbar")} (Widget|IsVisible :self ${D("Weiter")})))
+        (Variables|Default|SetWeiter (Widget|GetParent :self ${D("Weiter")})))
+      (:"Is Not Valid")))
+  (if ${D("Sichtbar")}
+    (Widget|SetVisibility :self ${D("InfoFenster")} :InVisibility "HitTestInvisible")
+    (else
+      (Widget|SetVisibility :self ${D("InfoFenster")} :InVisibility "Collapsed"))))`);
 await fn(W, "InfoLesen", `(fn InfoLesen ()
+  (CallFunction|FeldSchalten)
   (Utilities|IsValid (Variables|State|GetContainerComponent)
     (:"Is Valid"
       (for k (Actor|GetComponentsByClass :self (Components|GetOwner :self (Variables|State|GetContainerComponent)) :ComponentClass "${ZU}_C")
@@ -78,13 +106,6 @@ await fn(W, "InfoLesen", `(fn InfoLesen ()
               (Widget|SetText(Text) :self ${D("InfoZeile")} :InText (Utilities|Text|ToText(String) (Class|ACAshZucht|GetInfoText :self z)))))
           (:CastFailed))))
     (:"Is Not Valid")))`);
-for (const n of await call("find_nodes", { graph: { refPath: `${W}:EventGraph` }, title: "" })) await call("delete_node", { node: n });   // Graph gehört nur diesem Fenster
-await fn(W, "InfoEinbauen", `(fn InfoEinbauen ()
-  ; in die freie Fläche direkt unter die Plätze, über den Knopf (S7even 1.11.)
-  (bind fach (Utilities|Casting|CastToPanelWidget :Object (Widget|GetParent :self (Variables|UI_Container_Fringe|GetItemSlotsBox)))
-    (:then
-      (bind ok (Widget|Panel|AddChild :self fach :Content ${D("InfoZeile")})))
-    (:CastFailed)))`);
 await fn(W, "TitelSetzen", `(fn TitelSetzen ()
   ; Titel der Vorlage sagt „Fringe“. Wurzel SizeBox > Border > VerticalBox > erste Zeile > erstes Feld
   (bind p1 (Utilities|Casting|CastToPanelWidget :Object (Class|BFLAshUI|FindRoot :Widget (Variables|UI_Container_Fringe|GetItemSlotsBox)))
@@ -104,12 +125,21 @@ await fn(W, "TitelSetzen", `(fn TitelSetzen ()
         (:CastFailed)))
     (:CastFailed)))`);
 await call("write_graph_dsl", { graph: { refPath: `${W}:EventGraph` }, code: `(event UserInterface|EventConstruct
-  (bind t (Game|ConstructObjectfromClass :Class "/Script/UMG.TextBlock" :self self))
+  ; eigenes Feld mittig über den Fenstern (S7even 1.11.), geht mit dem Stall-Fenster auf und zu
+  (bind w (UserInterface|CreateWidget :Class "${INFO}_C" :OwningPlayer (Widget|GetOwningPlayer)))
+  (Variables|Default|SetInfoFenster w)
+  (bind t (Class|WBPAshStallInfo|GetZeile :self w))
   (Variables|Default|SetInfoZeile t)
-  (Class|BFLAshUI|StyleText :Text t :Role "NewEnumerator1" :SizePx 18.0 :Color (Math|Color|MakeColor :R 0.9 :G 0.87 :B 0.8 :A 1.0))
-  (Class|TextLayoutWidget|SetAutoWrapText :self t :AutoWrapText true)
+  (Class|BFLAshUI|StyleText :Text t :Role "NewEnumerator1" :SizePx 22.0 :Color (Math|Color|MakeColor :R 0.9 :G 0.87 :B 0.8 :A 1.0))
+  (UserInterface|Viewport|SetAnchorsinViewport :self w :Anchors (Utilities|Struct|MakeAnchors :Minimum (Math|Vector2D|MakeVector2D :X 0.5 :Y 0.3) :Maximum (Math|Vector2D|MakeVector2D :X 0.5 :Y 0.3)))
+  (UserInterface|Viewport|SetAlignmentinViewport :self w :Alignment (Math|Vector2D|MakeVector2D :X 0.5 :Y 0.5))
+  (UserInterface|Viewport|AddtoViewport :self w :ZOrder 5)
   (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "InfoLesen" :Time 0.5 :bLooping true)
-  (CallFunction|InfoEinbauen)
-  (CallFunction|TitelSetzen))` });
+  (CallFunction|InfoLesen)
+  (CallFunction|TitelSetzen))
+(event UserInterface|EventDestruct
+  (Utilities|IsValid (Variables|Default|GetInfoFenster)
+    (:"Is Valid" (Widget|RemovefromParent :self (Variables|Default|GetInfoFenster)))
+    (:"Is Not Valid")))` });
 await call("compile_blueprint", { blueprint: { refPath: W }, warnings_as_errors: true });
 console.log("ASH-STALLINFO Logik geschrieben");
