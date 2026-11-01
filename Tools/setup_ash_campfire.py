@@ -5,7 +5,7 @@
 #   Kugel FireDamagePerSecond × Intervall Feuerschaden (ESRPG-Schadenssystem, Schadensart Feuer). Nur Spieler: Banditen-KI
 #   soll sich nicht selbst verbrennen (Paket 7).
 # Ablauf: dieses Skript (legt an) → MSYS_NO_PATHCONV=1 node Tools/add_ash_campfire.mjs → dieses Skript (Stellwerte, Speichern)
-# → Tools/ash_tables/apply_campfire.py (Bautabelle) → Tools/swap_campfires.py (gesetzte Lagerfeuer tauschen).
+# → Tools/ash_tables/apply_campfire.py (Bautabelle).
 # Aufruf: Tools/ue_remote.py G:/Game/Tools/setup_ash_campfire.py --timeout 120   (Editor offen, kein Play)
 import unreal
 

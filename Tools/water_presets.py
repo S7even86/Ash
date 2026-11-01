@@ -1,5 +1,5 @@
 """Unterwasser-Aussehen je Wassertyp (05.10.): Farbe (0..1), Sichtweite in m, Abdunkeln je Meter Tauchtiefe.
-Die Werkzeuge (setup_water_test.py, build_water_volumes.py) schreiben diese Werte beim Setzen in die Wasserfläche
+build_water_volumes.py schreibt diese Werte beim Setzen in die Wasserfläche
 (BP_AshWaterVolume: UnderwaterTint, UnderwaterVisibility, UnderwaterDarkPerMeter). Je Fläche im Editor überschreibbar."""
 UNDERWATER = {
     "Fluss": ((0.30, 0.55, 0.45), 12.0, 0.06),     # klar, grünlich
