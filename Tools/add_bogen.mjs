@@ -2012,6 +2012,23 @@ if (STEPS.includes("nachladen_alpha")) {
   console.log("ASH-BG nachladen_alpha eingebaut");
 }
 
+// 01.11.: nach dem Wegstecken zeigt UsableItemActor kurz auf ein entferntes Teil, GetClass liefert dort trotzdem eine Klasse (rund 80 Fehler
+// in 1,7 s bei check_item_bps). Die zwei Zugriffe auf das Teil liegen jetzt hinter dem echten IsValid-Makro; es ist die letzte Anweisung (DSL-Falle).
+if (STEPS.includes("sehne_gueltig")) {
+  const anfang = SEHNE_HAND_KOMBO.indexOf("    (if hat\n      (Transformation|SetActorRelativeLocation");
+  const zweites = `    (if (and hat (> ${V("SehneAlpha")} 0.001))`;
+  const mitte = SEHNE_HAND_KOMBO.indexOf(zweites);
+  if (anfang < 0 || mitte < 0) throw new Error("sehne_gueltig: Text passt nicht");
+  const setzen = SEHNE_HAND_KOMBO.slice(anfang + "    (if hat\n".length, mitte).trimEnd().slice(0, -1);
+  const rest = SEHNE_HAND_KOMBO.slice(mitte + zweites.length).trimEnd().slice(0, -2);
+  await writeFn(BG, "BgSehneHand", [], `${SEHNE_HAND_KOMBO.slice(0, anfang)}    (Utilities|IsValid it
+      (:"Is Valid"
+        ${setzen.trim()}
+        (if (> ${V("SehneAlpha")} 0.001)${rest}))))`);
+  await compile(BG, false);
+  console.log("ASH-BG sehne_gueltig eingebaut");
+}
+
 async function pfeilAbschuss() {
   // Schritte schusskombo und ballistik. 21.10. abends (S7even: „Pfeil soll mittig im Punkt ankommen“): Abschuss ballistisch –
   // SuggestProjectileVelocity hebt die Richtung so an, dass der Pfeil mit dem Tempo genau am Kamera-Zielpunkt ankommt
