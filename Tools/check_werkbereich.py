@@ -6,6 +6,7 @@
 # Aufruf (Git Bash): Tools/run_check.sh Tools/check_werkbereich.py ASH-WBCHECK
 import csv
 import json
+import pathlib
 import unreal
 
 TAG = "ASH-WBCHECK"
@@ -16,7 +17,8 @@ cls = lambda p: unreal.load_asset(p).generated_class()
 I, E = "/Game/Ash/Items/", "/Game/EasySurvivalRPG/Blueprints/"
 CRAFT, CC = cls(E + "Components/BP_CraftingComponent"), cls(E + "Components/BP_ContainerComponent")
 PROF = cls("/Game/Ash/Systems/Crafting/AC_AshProfessions")
-ROOM = (450, 2000, -68, 1600)
+_h = json.loads(pathlib.Path("G:/Game/Tools/testkarte_v2/umzug.json").read_text(encoding="utf-8"))["grundriss"]["raeume"]["herstellen"]   # Werkstatthof auf L_AshTests_V2, Meter
+ROOM = ((_h["x"] - _h["b"] / 2) * 100, (_h["x"] + _h["b"] / 2) * 100, (_h["y"] - _h["h"] / 2) * 100, (_h["y"] + _h["h"] / 2) * 100)
 # Station: (Klasse, erwartete Liste oder None, Rezept, Zutaten, Ergebnis, Brennstoff, Wartezeit s)
 TESTS = {
     "Werkbank": (I + "BP_AshWorkbench", "Workbench", "Workbench_Planks", [("Component_Wood", 2)], "Component_Plank", None, 6),
@@ -75,7 +77,7 @@ def count1(item, comp):
 
 def crate():
     return next((a for a in unreal.GameplayStatics.get_all_actors_of_class(w(), unreal.Actor)
-                 if a.get_name().startswith("BP_Container_Crate") and in_room(a) and abs(a.get_actor_location().x - 1050) < 5), None)
+                 if a.get_actor_label() == "Ash_Test_WB_Kiste"), None)
 
 
 def kiste_auf():   # ESRPG füllt Beute-Kisten erst beim ersten Öffnen
@@ -86,7 +88,7 @@ def kiste_auf():   # ESRPG füllt Beute-Kisten erst beim ersten Öffnen
 def kiste():
     pc().get_hud().get_editor_property("HUD").call_method("AshOpenWindow", ("Zu",))
     crates = [a for a in unreal.GameplayStatics.get_all_actors_of_class(w(), unreal.Actor)
-              if a.get_name().startswith("BP_Container_Crate") and in_room(a) and abs(a.get_actor_location().x - 1050) < 5]
+              if a.get_actor_label() == "Ash_Test_WB_Kiste"]
     if not crates:
         err("Werkbereich-Kiste fehlt"); return
     have = {}

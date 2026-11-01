@@ -92,6 +92,8 @@ if les.is_in_play_in_editor():
 if not ues.get_editor_world().get_path_name().startswith(MAP):
     raise RuntimeError(f"{TAG}: {MAP.split('/')[-1]} nicht geladen – Karte nicht aus dem Skript wechseln (ungespeicherte Arbeit von S7even)")
 NORMAL = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").generated_class()
+# Testwerte auf Klassen-Standardwerten ohne Benachrichtigung: sonst markiert schon das Setzen das Paket als ungespeichert (Weitergabe an abgeleitete Klassen läuft trotzdem)
+NIE = unreal.PropertyAccessChangeNotifyMode.NEVER
 GI = unreal.get_default_object(unreal.load_asset("/Game/Ash/Core/BP_AshGameInstance").generated_class())
 OLD_CLASS = GI.get_editor_property("PlayerCharacterClass")
 SPOT = unreal.Vector(600.0, -1300.0, 120.0)
@@ -279,7 +281,7 @@ def drehregel_zurueck(label):
 
 
 def setup():
-    GI.set_editor_property("PlayerCharacterClass", OLD_CLASS)
+    GI.set_editor_property("PlayerCharacterClass", OLD_CLASS, NIE)
     p = pawn()
     p.set_actor_location(SPOT, False, True)
     p.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0))
@@ -358,7 +360,7 @@ def pfeil_cdo():
 def bruch(v):
     def fn():
         st.setdefault("bruch0", pfeil_cdo().get_editor_property("BreakChanceWorld"))
-        pfeil_cdo().set_editor_property("BreakChanceWorld", v)
+        pfeil_cdo().set_editor_property("BreakChanceWorld", v, NIE)
     return fn
 
 
@@ -1129,7 +1131,7 @@ def steckende(z=None):
 def bruch_figur(v):
     def fn():
         st.setdefault("bruchF0", pfeil_cdo().get_editor_property("BreakChanceCharacter"))
-        pfeil_cdo().set_editor_property("BreakChanceCharacter", v)
+        pfeil_cdo().set_editor_property("BreakChanceCharacter", v, NIE)
     return fn
 
 
@@ -1293,8 +1295,8 @@ def streuung_aus():
     # Schaden ohne Zufall (ESRPG RandomizeDamage 0,75..1,25): Kopf/Rumpf genau vergleichbar
     c = pfeil_cdo()
     st.setdefault("streu0", (c.get_editor_property("MinDamageMultiplier"), c.get_editor_property("MaxDamageMultiplier")))
-    c.set_editor_property("MinDamageMultiplier", 1.0)
-    c.set_editor_property("MaxDamageMultiplier", 1.0)
+    c.set_editor_property("MinDamageMultiplier", 1.0, NIE)
+    c.set_editor_property("MaxDamageMultiplier", 1.0, NIE)
 
 
 def taumelt():
@@ -1808,12 +1810,12 @@ def eingriff_vorbereiten():
     f = EINGRIFFE[PART]
     if f != "alles_an":
         st["sehne0"] = BOGEN_CDO.get_editor_property("SehneHand")
-        BOGEN_CDO.set_editor_property("SehneHand", 0.0)
+        BOGEN_CDO.set_editor_property("SehneHand", 0.0, NIE)
     if f == "ohne_sehne_ellbogen":
         cdo = unreal.get_default_object(unreal.load_asset(ABP_FIGUR).generated_class())
         st["ell0"] = tuple(cdo.get_editor_property(k) for k in ("AshEllbogenRot", "AshEllbogenGegenRot"))
         for k in ("AshEllbogenRot", "AshEllbogenGegenRot"):
-            cdo.set_editor_property(k, unreal.Rotator(0.0, 0.0, 0.0))
+            cdo.set_editor_property(k, unreal.Rotator(0.0, 0.0, 0.0), NIE)
     return []
 
 
@@ -2043,7 +2045,7 @@ if PART in ("archer_seite", "archer_seite_ziel"):   # Messhilfe 18.10.: seitwär
     T_ST = list(FC.get_editor_property("AshBogenTempoSt"))
     ZA_ALT = FC.get_editor_property("AshBogenZielAnteil")
     if PART == "archer_seite_ziel":   # Vorlage vor dem Play-Start, am Ende zurück
-        FC.set_editor_property("AshBogenZielAnteil", 1.0)
+        FC.set_editor_property("AshBogenZielAnteil", 1.0, NIE)
     STEPS = [(6.0, setup), (6.2, an_platz), (6.5, equip("Weapon_Bow")), (8.0, frei_seitlich)] + ([(8.1, rechts(False))] if PART == "archer_seite_ziel" else [])
     t = 8.3
     for name, g, lauf_anim, rv in (("rechts", 90, "A_Ash_BowMove_IP_Run_Right_RF", unreal.Vector(-1, 0, 0)), ("links", -90, "A_Ash_BowMove_IP_Run_Left_LF", unreal.Vector(1, 0, 0))):
@@ -2052,7 +2054,7 @@ if PART in ("archer_seite", "archer_seite_ziel"):   # Messhilfe 18.10.: seitwär
         STEPS += [(t, zug(g))] + [(t + 0.4 + k / 30.0, probe) for k in range(36)] + [(t + 0.41 + k / 30.0, lambda: fuss_koerper_probe()) for k in range(36)] +                  [(t + 1.65, lambda name=name: fuss_koerper_soll(name)()), (t + 1.0, lambda name=name: archer_diag(name)()), (t + 1.7, zug(None)),
                   (t + 1.75, auswerten(f"Archer {name}", rutsch_max=ideal + 0.15))]
         t += 2.2
-    STEPS += [(t, lambda: FC.set_editor_property("AshBogenZielAnteil", ZA_ALT)), (t + 0.1, None)]
+    STEPS += [(t, lambda: FC.set_editor_property("AshBogenZielAnteil", ZA_ALT, NIE)), (t + 0.1, None)]
     STEPS.sort(key=lambda x: x[0])
 
 
@@ -3870,23 +3872,23 @@ def cvars_setzen(werte):
 
 
 def restore():
-    GI.set_editor_property("PlayerCharacterClass", OLD_CLASS)
+    GI.set_editor_property("PlayerCharacterClass", OLD_CLASS, NIE)
     if "bruch0" in st:
-        pfeil_cdo().set_editor_property("BreakChanceWorld", st.pop("bruch0"))
+        pfeil_cdo().set_editor_property("BreakChanceWorld", st.pop("bruch0"), NIE)
     if "zl0" in st:
-        BOGEN_CDO.set_editor_property("ZeitlupeFaktor", st.pop("zl0"))
+        BOGEN_CDO.set_editor_property("ZeitlupeFaktor", st.pop("zl0"), NIE)
     if "sehne0" in st:
-        BOGEN_CDO.set_editor_property("SehneHand", st.pop("sehne0"))
+        BOGEN_CDO.set_editor_property("SehneHand", st.pop("sehne0"), NIE)
     if "ell0" in st:
         cdo = unreal.get_default_object(unreal.load_asset(ABP_FIGUR).generated_class())
         for k, v in zip(("AshEllbogenRot", "AshEllbogenGegenRot"), st.pop("ell0")):
-            cdo.set_editor_property(k, v)
+            cdo.set_editor_property(k, v, NIE)
     if "streu0" in st:
         mn, mx = st.pop("streu0")
-        pfeil_cdo().set_editor_property("MinDamageMultiplier", mn)
-        pfeil_cdo().set_editor_property("MaxDamageMultiplier", mx)
+        pfeil_cdo().set_editor_property("MinDamageMultiplier", mn, NIE)
+        pfeil_cdo().set_editor_property("MaxDamageMultiplier", mx, NIE)
     if "bruchF0" in st:
-        pfeil_cdo().set_editor_property("BreakChanceCharacter", st.pop("bruchF0"))
+        pfeil_cdo().set_editor_property("BreakChanceCharacter", st.pop("bruchF0"), NIE)
     if st.pop("vorbereitet", []):   # Rückgängig nimmt die Prüfobjekte samt Markierung „ungespeichert“ der Karte zurück
         unreal.SystemLibrary.execute_console_command(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), "TRANSACTION UNDO")
     if "before" in st:
@@ -4926,12 +4928,12 @@ if PART == "koop_halter":
 
 if "STEPS" not in globals():
     raise RuntimeError(f"{TAG}: unbekannter Teil {PART} – nichts verändert, kein Play")
-GI.set_editor_property("PlayerCharacterClass", NORMAL)
+GI.set_editor_property("PlayerCharacterClass", NORMAL, NIE)
 # Zeitlupe (Task 13) verschiebt echte gegen Spielzeit – nur die Zeitlupen-Teile lassen sie an (Faktor 1,0 = Ablauf läuft, Zeit bleibt)
 BOGEN_CDO = unreal.get_default_object(unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshBogen").generated_class())
 if "zeitlupe" not in PART:
     st["zl0"] = BOGEN_CDO.get_editor_property("ZeitlupeFaktor")
-    BOGEN_CDO.set_editor_property("ZeitlupeFaktor", 1.0)
+    BOGEN_CDO.set_editor_property("ZeitlupeFaktor", 1.0, NIE)
 with unreal.ScopedEditorTransaction("AshPruefung"):
     st["vorbereitet"] = PREPARE[PART]() if PART in PREPARE else []
 cvars_setzen(LEICHT)

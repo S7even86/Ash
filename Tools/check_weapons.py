@@ -268,6 +268,8 @@ def stuck_arrows(world):
     return out
 
 
+# Testwerte auf Klassen-Standardwerten ohne Benachrichtigung: sonst markiert schon das Setzen das Paket als ungespeichert (Weitergabe an abgeleitete Klassen läuft trotzdem)
+NIE = unreal.PropertyAccessChangeNotifyMode.NEVER
 def proj_cdo():
     return unreal.get_default_object(unreal.load_asset(PROJ).generated_class())
 
@@ -275,7 +277,7 @@ def proj_cdo():
 def set_break(v):
     def f():
         st["m"].setdefault("break0", proj_cdo().get_editor_property("BreakChanceWorld"))
-        proj_cdo().set_editor_property("BreakChanceWorld", v)
+        proj_cdo().set_editor_property("BreakChanceWorld", v, NIE)
     return f
 
 
@@ -427,7 +429,7 @@ def pf_fate(chance, key):
         it.set_editor_property("Amount", 1)
         it.set_editor_property("SimulatePhysics", False)
         unreal.GameplayStatics.finish_spawning_actor(it, tr)
-        proj_cdo().set_editor_property("BreakChanceWorld", chance)
+        proj_cdo().set_editor_property("BreakChanceWorld", chance, NIE)
         pr = unreal.GameplayStatics.begin_deferred_actor_spawn_from_class(w, unreal.load_asset(PROJ).generated_class(), tr)
         unreal.GameplayStatics.finish_spawning_actor(pr, tr)
         st["m"][key] = (it, loc, len(actors(w, ARROW_BROKEN)))
@@ -480,7 +482,7 @@ def pf_check_break():
 
 def pf_restore():
     if "break0" in st["m"]:
-        proj_cdo().set_editor_property("BreakChanceWorld", st["m"]["break0"])
+        proj_cdo().set_editor_property("BreakChanceWorld", st["m"]["break0"], NIE)
 
 
 PREPARE["pfeil"] = wall

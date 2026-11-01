@@ -22,6 +22,8 @@ for a in eas.get_all_level_actors():
             _o, _e, _r = unreal.SystemLibrary.get_component_bounds(_ms[0])
             TOPS[a.get_actor_label() + "#editor"] = _o.z - _e.z
 errs = []
+if not WANT:
+    errs.append(f"kein Gegenstand {LABEL}_* auf der Karte")   # sonst grün ohne jede Prüfung
 st = {"t": 0.0, "done": False}
 
 
