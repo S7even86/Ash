@@ -9,6 +9,7 @@ Läden und Fenster lassen sich mit E öffnen und schließen. Nichts geht mehr vo
 ## Vorgaben von S7even
 
 - 01.11., über den Koordinator: „aktuell geht alle automatisch auf, das soll man aber mit E öffnen und schließen können“.
+- 01.11., Frage F17 auf der Koordinator-Seite: „Einzeln“. Jeder Laden am Stall geht für sich auf und zu, auch die oberen, nicht mit dem Tor gekoppelt.
 - 28.10., Handtest: Das Fenster lässt sich nicht öffnen.
 - Der [Bauteile-Entwurf](2026-10-27-bauteile-house-forge-design.md) hatte Läden zum Öffnen ausgeklammert. Das ist damit überholt.
 
@@ -57,23 +58,29 @@ Drei Dinge gehen nicht wie bei der Tür:
 `BP_AshStall` hat die Schnittstelle von `BP_Building_Fridge` und bekommt ein eigenes E:
 
 - `AshZielTeil(PlayerController)` schießt denselben Strahl wie ESRPG und liest den Merker `Beweg<n>` der getroffenen Komponente, sonst −1.
-- `TryInteract_BPI`: bei `Release` und einem Teil die Gruppe schalten, sonst `OpenContainer_BPI` wie bisher. Das ersetzt die Logik des Elternteils, Vorbilder sind `BP_AshGrindstone` (eigenes E ohne Eltern-Aufruf) und der Abzug von `BP_LootContainer` (dieselbe eine Zeile).
+- `TryInteract_BPI`: bei `Release` und einem Teil dieses Teil schalten, bei einer Doppeltür beide Flügel, sonst `OpenContainer_BPI` wie bisher. Das ersetzt die Logik des Elternteils, Vorbilder sind `BP_AshGrindstone` (eigenes E ohne Eltern-Aufruf) und der Abzug von `BP_LootContainer` (dieselbe eine Zeile).
 - `GetInteractionText_BPI`: Überschreibung mit Eltern-Aufruf, für ein Teil „Öffnen“ oder „Schließen“.
 
 So trifft E auch den offenen Flügel und wirkt von innen, Hammer und Waffen bleiben unberührt, und Ash/Content bekommt keine neue Datei. Die Flügel haben Kollision: Eine zu Tür hält den Spieler jetzt auf.
 
-Gruppen, gleich in beiden Ställen (Nummern aus `Tools/stall_beweglich.json`, nicht der Reihe nach gepaart):
+Was zusammen schaltet (Nummern aus `Tools/stall_beweglich.json`):
 
-| Gruppe | Teile |
-|---|---|
-| Großes Tor, dazu die oberen Läden | 8, 9 und 0, 1 |
-| Seitentür | 6, 7 |
-| Rückfenster | 3, 4 |
-| Rückfenster | 2, 5 |
+| Teil | Nummern | Schaltet |
+|---|---|---|
+| Obere Läden | 0, 1 | jeder einzeln |
+| Rückfenster | 2, 3, 4, 5 | jeder einzeln |
+| Seitentür | 6, 7 | beide Flügel zusammen |
+| Großes Tor | 8, 9 | beide Flügel zusammen |
 
-Die oberen Läden hängen ab 4,1 m, E reicht vom Boden nicht hin. Darum schalten sie mit dem Tor (siehe Offene Fragen).
+Dass die Doppeltüren zusammen schalten, ist eine Annahme: „Einzeln“ galt den Läden, und eine Doppeltür ist eine Tür. Der Handtest zeigt, ob es so passt.
 
-Ersatzweg, falls der Nachrichten-Knoten nicht geht oder der Gast das falsche Teil trifft: je Gruppe ein eigener Griff-Actor (Elternklasse `BP_InteractionSwitcher_Base`). Der ist teurer: eigene Replikation, Aufräumen in `EndPlay`, er verschluckt Hammer und Waffen auf der Tür, offene Flügel bleiben ohne E, und Ash/Content bekommt eine neue Datei.
+**Obere Läden: eigene Reichweite.** Sie hängen ab 4,1 m. ESRPG nimmt ein Ziel nur, wenn der Treffer höchstens `UsableRange` (300 cm) von der Figur entfernt ist, vom Boden also bis etwa 3,9 m Höhe. Der Strahl selbst reicht 10 m, und der Server prüft die Reichweite nicht nach.
+
+Darum ein kleiner Eingriff in `BP_InteractionComponent.UpdateTargetActor`: Eine neue Funktion `AshReichweite(Komponente)` liefert 600 cm, wenn die getroffene Komponente den Merker `AshWeit` trägt, sonst `UsableRange`. Der Vergleich nimmt diesen Wert. Den Merker bekommen nur die Teile 0 und 1. Für alles andere im Spiel bleibt es bei 300 cm. Die Knoten werden umgehängt wie bei `AshEinsturzErstatten`, der Graph wird nicht neu geschrieben, und es kommt ein Eintrag in `docs/esrpg-changes.md`. Man schaut also den Laden an und drückt E, aus bis zu etwa 4 m Abstand.
+
+Verworfen: Eine Griff-Kiste nach unten ziehen. Der Strahl trifft die Kiste auf Höhe des Ladens, also weiter als 300 cm. Es hilft nur, unter den Laden auf die leere Bretterwand zu zielen, oder eine rund 3 m tiefe unsichtbare Kiste vor der Wand, die dann bei schräger Sicht den falschen Laden liefert. `UsableRange` allgemein höher setzen scheidet ebenfalls aus, weil dann alles andere im Spiel auch auf 6 m greifbar wäre.
+
+Ersatzweg, falls der Nachrichten-Knoten nicht geht oder der Gast das falsche Teil trifft: je Laden und Doppeltür ein eigener Griff-Actor (Elternklasse `BP_InteractionSwitcher_Base`). Der ist teurer: eigene Replikation, Aufräumen in `EndPlay`, er verschluckt Hammer und Waffen auf der Tür, offene Flügel bleiben ohne E, und Ash/Content bekommt eine neue Datei.
 
 ### Schwenken und Koop
 
@@ -86,7 +93,7 @@ Ersatzweg, falls der Nachrichten-Knoten nicht geht oder der Gast das falsche Tei
 ### Prüfung und Testkarte
 
 - Neu `check_hausteile.py laden` mit zwei Spielern: Strahl von beiden Seiten trifft den Griff, E öffnet und schließt, Wand und Nachbarteile bleiben setzbar. Gast tritt bei offenem Laden bei, Gast geht über 150 m weg und zurück. Stroh-Fenster offen aufwerten, danach E. Beide Fenster-Stufen schwenken nach außen, je ein Bild.
-- Stall mit zwei Spielern: E auf jede Gruppe schaltet, E auf die offene Tür schließt, E von innen öffnet, E daneben öffnet das Stall-Fenster, ohne E bleibt bei 1 m Abstand alles zu.
+- Stall mit zwei Spielern: E schaltet jeden Laden einzeln und jede Doppeltür, auch die oberen Läden vom Boden aus, E auf die offene Tür schließt, E von innen öffnet, E daneben öffnet das Stall-Fenster, ohne E bleibt bei 1 m Abstand alles zu. Gegenprobe: Andere Ziele und die Stallwand bleiben bei 3 m Reichweite.
 - Umstellen, weil sie die Automatik voraussetzen: `check_stall_holz.py`, `check_stall_rueckgabe.py`, `check_gehege_bau.py` Teil `durch`.
 - `L_AshTests_V2`: im Hof Bauen je Stufe eine Fensterwand mit Läden, Schild und Prüfpunkt dazu. Die Ställe `V2_Zucht_<Art>` (Prüfpunkte `V2_zucht_<Art>_P`) erben die Änderung.
 - Handtests samt Seiten: Tiere Punkt 16 (dort steht „näher als 4 m“). Bauteile Punkt 6: Ein offener Laden sperrt den zweiten an der kleinen Holz-Fensterwand nicht mehr, das bleibt so. Die Vorbereitung dort auf `L_AshTests_V2` ändern, falls Platz 22 das nicht erledigt.
@@ -100,10 +107,12 @@ Ersatzweg, falls der Nachrichten-Knoten nicht geht oder der Gast das falsche Tei
 
 ## Offene Fragen
 
-**An S7even:** Meinst du mit „alle“ die Türen und Läden am Stall? Vorschlag: Dort geht alles mit E, die oberen Läden zusammen mit dem großen Tor.
+An S7even ist nichts offen. Die Schnittstelle trägt er ein, falls kein Slate-Skript gelingt (siehe unten).
 
 **Im Editor zu klären, bevor gebaut wird:**
 
+- `UpdateTargetActor` ist aus einem Abzug vom 08.10. gelesen, die Datei wurde zuletzt im Sammel-Commit vom 01.11. gespeichert. Vor dem Eingriff frisch lesen.
+- Die Lage der Stall-Teile ist für `BP_AshStall` aus der Datei bestätigt, für `BP_AshStall_Holz` nicht lesbar, und S7even hat dort von Hand gebaut. Im Editor gegenlesen, 600 cm sind ein Richtwert.
 - Lässt sich `OpenContainerBPI(Message)` schreiben? Die Notiz vom 16.10. (Kadaver, `analysis/2026-10-16-werkzeuge-teil1-abschluss.md`) meldet so einen Knoten als unmöglich, `Tools/add_hud_shell.mjs` schreibt aber `OpenInventoryBPI(Message)` aus derselben Gruppe. Das ist die erste Probe.
 - Wählt der Server für den Gast dasselbe Teil? Er rechnet mit der Kamera, die der Client ihm meldet. Nicht gemessen, darum der Stall-Fall mit zwei Spielern.
 - Das Stroh-Fenster ist laut [Sichtungsbild](../../tests/seiten/bauteile-sichtung.html) (Nr. 49) ein hängendes Bündel, kein Flügel, und der Takt dreht nur um die Hochachse. Am Bild entscheiden: seitlich schwenken, hochklappen (dann ein Achsenwert mehr) oder fest lassen.
