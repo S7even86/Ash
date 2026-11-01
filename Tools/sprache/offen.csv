@@ -16,36 +16,6 @@ Auto Start Build Mode: {AutoStartBuildMode}
 Grid Mode: {GridMode}
 Props Grid Mode: {PropsGridMode}
 Displayed Floor: {DisplayedFloor}",,fehlt,/Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent.BP_BuildingComponent_C:GetDebugInformation [Script Bytecode]
-Hemd aus Kettengeflecht mit Gambeson darunter.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Chain_Body.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Lederstiefel mit Kettenschutz.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Chain_Feet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Handschuhe mit Kettengeflecht.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Chain_Hands.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Haube aus Kettengeflecht über einer Stoffkappe.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Chain_Head.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Beinlinge aus Kettengeflecht.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Chain_Legs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Grüne Wolljacke,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Civil_Body.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Bürgerjacke,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Civil_Body.Name_6_4BDAD3B24B564228353D28A42C703448
-Hut mit hochgeklappter Krempe.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Civil_Head.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Einfache grüne Hose.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Civil_Legs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Bürgerhose,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Civil_Legs.Name_6_4BDAD3B24B564228353D28A42C703448
-Lange Handschuhe aus geschwärztem Leder mit Nieten.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Hands.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Lederkappe mit Ohrklappen. Hält Wind und Regen ab.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Head.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Ledermütze,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Head.Name_6_4BDAD3B24B564228353D28A42C703448
-Flache Schuhe aus weichem Leder.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Shoes.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Schwerer Brustpanzer über Wams und Kettenhemd.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Paladin_Body.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Schwere Stiefel mit Stahlkappen.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Paladin_Feet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Armschienen aus Stahl über Lederhandschuhen.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Paladin_Hands.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Beinlinge mit Platten an Knie und Schenkel.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Paladin_Legs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Eng geschnittenes Lederwams mit Riemen. Leise und beweglich.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Body.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Lederwams mit Schuppenschurz,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_BodyB.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Hohe weiche Lederstiefel mit Nieten.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Feet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Weiche Stiefel bis über den Knöchel.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_FeetB.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Lederhandschuhe mit Armschienen.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Hands.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Tiefe Kapuze mit Schulterkragen. Verbirgt das Gesicht.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Head.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Spitze Kapuze mit Tuch vor Mund und Nase.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_HeadMask.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Assassinenkapuze mit Maske,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_HeadMask.Name_6_4BDAD3B24B564228353D28A42C703448
-Dunkle Stoffhose mit Lederbesatz.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Legs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Hohe Stiefel mit Wollwickeln. Halten Füße und Waden warm.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Wool_Feet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Dicke Mütze aus Wolle. Hält Kopf und Ohren warm.,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Wool_Head.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-Wollmütze,fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Wool_Head.Name_6_4BDAD3B24B564228353D28A42C703448
 Island... this is our home for now. A kind of pause before the big journey. Your journey…,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
 "You've had some rest, now take time to meet the locals. There's no rush.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
 I don't have any new tasks for you right now.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred

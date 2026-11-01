@@ -21345,7 +21345,7 @@ msgstr "Unfired Clay Jug"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Chain_Body.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Chain_Body.Desc"
 msgid "Hemd aus Kettengeflecht mit Gambeson darunter."
-msgstr "Hemd aus Kettengeflecht mit Gambeson darunter."
+msgstr "Shirt of chain mail with a gambeson underneath."
 
 #. Key:	Ash_Cloth_Chain_Body.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Chain_Body.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21359,7 +21359,7 @@ msgstr "Kettenhemd"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Chain_Feet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Chain_Feet.Desc"
 msgid "Lederstiefel mit Kettenschutz."
-msgstr "Lederstiefel mit Kettenschutz."
+msgstr "Leather boots with chain protection."
 
 #. Key:	Ash_Cloth_Chain_Feet.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Chain_Feet.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21373,7 +21373,7 @@ msgstr "Kettenstiefel"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Chain_Hands.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Chain_Hands.Desc"
 msgid "Handschuhe mit Kettengeflecht."
-msgstr "Handschuhe mit Kettengeflecht."
+msgstr "Gloves with chain mail."
 
 #. Key:	Ash_Cloth_Chain_Hands.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Chain_Hands.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21387,7 +21387,7 @@ msgstr "Kettenhandschuhe"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Chain_Head.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Chain_Head.Desc"
 msgid "Haube aus Kettengeflecht über einer Stoffkappe."
-msgstr "Haube aus Kettengeflecht über einer Stoffkappe."
+msgstr "Chain mail coif over a cloth cap."
 
 #. Key:	Ash_Cloth_Chain_Head.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Chain_Head.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21401,7 +21401,7 @@ msgstr "Kettenhaube"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Chain_Legs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Chain_Legs.Desc"
 msgid "Beinlinge aus Kettengeflecht."
-msgstr "Beinlinge aus Kettengeflecht."
+msgstr "Chain mail leggings."
 
 #. Key:	Ash_Cloth_Chain_Legs.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Chain_Legs.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21415,21 +21415,21 @@ msgstr "Kettenhose"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Civil_Body.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Civil_Body.Desc"
 msgid "Grüne Wolljacke"
-msgstr "Grüne Wolljacke"
+msgstr "Green wool jacket"
 
 #. Key:	Ash_Cloth_Civil_Body.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Civil_Body.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Civil_Body.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Cloth_Civil_Body.Name"
 msgid "Bürgerjacke"
-msgstr "Bürgerjacke"
+msgstr "Townsfolk Jacket"
 
 #. Key:	Ash_Cloth_Civil_Head.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Civil_Head.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Civil_Head.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Civil_Head.Desc"
 msgid "Hut mit hochgeklappter Krempe."
-msgstr "Hut mit hochgeklappter Krempe."
+msgstr "Hat with a turned-up brim."
 
 #. Key:	Ash_Cloth_Civil_Head.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Civil_Head.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21443,14 +21443,14 @@ msgstr "Spitzhut"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Civil_Legs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Civil_Legs.Desc"
 msgid "Einfache grüne Hose."
-msgstr "Einfache grüne Hose."
+msgstr "Simple green trousers."
 
 #. Key:	Ash_Cloth_Civil_Legs.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Civil_Legs.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Civil_Legs.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Cloth_Civil_Legs.Name"
 msgid "Bürgerhose"
-msgstr "Bürgerhose"
+msgstr "Townsfolk Trousers"
 
 #. Key:	Ash_Cloth_Leather_Body.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Body.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21485,7 +21485,7 @@ msgstr "Lederstiefel"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Hands.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Leather_Hands.Desc"
 msgid "Lange Handschuhe aus geschwärztem Leder mit Nieten."
-msgstr "Lange Handschuhe aus geschwärztem Leder mit Nieten."
+msgstr "Long gloves of blackened leather with rivets."
 
 #. Key:	Ash_Cloth_Leather_Hands.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Hands.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21499,14 +21499,14 @@ msgstr "Lederhandschuhe"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Head.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Leather_Head.Desc"
 msgid "Lederkappe mit Ohrklappen. Hält Wind und Regen ab."
-msgstr "Lederkappe mit Ohrklappen. Hält Wind und Regen ab."
+msgstr "Leather cap with ear flaps. Keeps out wind and rain."
 
 #. Key:	Ash_Cloth_Leather_Head.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Head.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Head.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Cloth_Leather_Head.Name"
 msgid "Ledermütze"
-msgstr "Ledermütze"
+msgstr "Leather Cap"
 
 #. Key:	Ash_Cloth_Leather_Legs.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Legs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21527,7 +21527,7 @@ msgstr "Leather Trousers"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Shoes.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Leather_Shoes.Desc"
 msgid "Flache Schuhe aus weichem Leder."
-msgstr "Flache Schuhe aus weichem Leder."
+msgstr "Flat shoes of soft leather."
 
 #. Key:	Ash_Cloth_Leather_Shoes.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Leather_Shoes.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21653,7 +21653,7 @@ msgstr "Linen Trousers (Masterwork)"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Paladin_Body.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Paladin_Body.Desc"
 msgid "Schwerer Brustpanzer über Wams und Kettenhemd."
-msgstr "Schwerer Brustpanzer über Wams und Kettenhemd."
+msgstr "Heavy breastplate over a doublet and chain shirt."
 
 #. Key:	Ash_Cloth_Paladin_Body.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Paladin_Body.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21667,7 +21667,7 @@ msgstr "Plattenharnisch"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Paladin_Feet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Paladin_Feet.Desc"
 msgid "Schwere Stiefel mit Stahlkappen."
-msgstr "Schwere Stiefel mit Stahlkappen."
+msgstr "Heavy boots with steel toecaps."
 
 #. Key:	Ash_Cloth_Paladin_Feet.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Paladin_Feet.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21681,7 +21681,7 @@ msgstr "Plattenstiefel"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Paladin_Hands.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Paladin_Hands.Desc"
 msgid "Armschienen aus Stahl über Lederhandschuhen."
-msgstr "Armschienen aus Stahl über Lederhandschuhen."
+msgstr "Steel vambraces over leather gloves."
 
 #. Key:	Ash_Cloth_Paladin_Hands.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Paladin_Hands.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21709,7 +21709,7 @@ msgstr "Paladinhelm"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Paladin_Legs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Paladin_Legs.Desc"
 msgid "Beinlinge mit Platten an Knie und Schenkel."
-msgstr "Beinlinge mit Platten an Knie und Schenkel."
+msgstr "Leggings with plates at the knee and thigh."
 
 #. Key:	Ash_Cloth_Paladin_Legs.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Paladin_Legs.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21723,7 +21723,7 @@ msgstr "Plattenbeinlinge"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Body.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Rogue_Body.Desc"
 msgid "Eng geschnittenes Lederwams mit Riemen. Leise und beweglich."
-msgstr "Eng geschnittenes Lederwams mit Riemen. Leise und beweglich."
+msgstr "Close-fitting leather doublet with straps. Quiet and agile."
 
 #. Key:	Ash_Cloth_Rogue_Body.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Body.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21737,7 +21737,7 @@ msgstr "Schurkenwams"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_BodyB.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Rogue_BodyB.Desc"
 msgid "Lederwams mit Schuppenschurz"
-msgstr "Lederwams mit Schuppenschurz"
+msgstr "Leather doublet with a scale skirt"
 
 #. Key:	Ash_Cloth_Rogue_BodyB.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_BodyB.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21751,7 +21751,7 @@ msgstr "Schurkenwams (dunkel)"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Feet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Rogue_Feet.Desc"
 msgid "Hohe weiche Lederstiefel mit Nieten."
-msgstr "Hohe weiche Lederstiefel mit Nieten."
+msgstr "Tall, soft leather boots with rivets."
 
 #. Key:	Ash_Cloth_Rogue_Feet.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Feet.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21765,7 +21765,7 @@ msgstr "Schurkenstiefel"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_FeetB.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Rogue_FeetB.Desc"
 msgid "Weiche Stiefel bis über den Knöchel."
-msgstr "Weiche Stiefel bis über den Knöchel."
+msgstr "Soft boots reaching above the ankle."
 
 #. Key:	Ash_Cloth_Rogue_FeetB.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_FeetB.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21779,7 +21779,7 @@ msgstr "Kurze Schurkenstiefel"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Hands.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Rogue_Hands.Desc"
 msgid "Lederhandschuhe mit Armschienen."
-msgstr "Lederhandschuhe mit Armschienen."
+msgstr "Leather gloves with vambraces."
 
 #. Key:	Ash_Cloth_Rogue_Hands.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Hands.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21793,7 +21793,7 @@ msgstr "Schurkenhandschuhe"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Head.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Rogue_Head.Desc"
 msgid "Tiefe Kapuze mit Schulterkragen. Verbirgt das Gesicht."
-msgstr "Tiefe Kapuze mit Schulterkragen. Verbirgt das Gesicht."
+msgstr "Deep hood with a shoulder collar. Hides the face."
 
 #. Key:	Ash_Cloth_Rogue_Head.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Head.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21821,21 +21821,21 @@ msgstr "Assassinenkapuze"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_HeadMask.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Rogue_HeadMask.Desc"
 msgid "Spitze Kapuze mit Tuch vor Mund und Nase."
-msgstr "Spitze Kapuze mit Tuch vor Mund und Nase."
+msgstr "Pointed hood with a cloth over mouth and nose."
 
 #. Key:	Ash_Cloth_Rogue_HeadMask.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_HeadMask.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_HeadMask.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Cloth_Rogue_HeadMask.Name"
 msgid "Assassinenkapuze mit Maske"
-msgstr "Assassinenkapuze mit Maske"
+msgstr "Assassin's Hood with Mask"
 
 #. Key:	Ash_Cloth_Rogue_Legs.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Legs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Legs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Rogue_Legs.Desc"
 msgid "Dunkle Stoffhose mit Lederbesatz."
-msgstr "Dunkle Stoffhose mit Lederbesatz."
+msgstr "Dark cloth trousers with leather trim."
 
 #. Key:	Ash_Cloth_Rogue_Legs.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Rogue_Legs.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21863,7 +21863,7 @@ msgstr "Wool Doublet"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Wool_Feet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Wool_Feet.Desc"
 msgid "Hohe Stiefel mit Wollwickeln. Halten Füße und Waden warm."
-msgstr "Hohe Stiefel mit Wollwickeln. Halten Füße und Waden warm."
+msgstr "Tall boots with wool wrappings. Keep feet and calves warm."
 
 #. Key:	Ash_Cloth_Wool_Feet.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Wool_Feet.Name_6_4BDAD3B24B564228353D28A42C703448
@@ -21877,14 +21877,14 @@ msgstr "Wollstiefel"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Wool_Head.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_Cloth_Wool_Head.Desc"
 msgid "Dicke Mütze aus Wolle. Hält Kopf und Ohren warm."
-msgstr "Dicke Mütze aus Wolle. Hält Kopf und Ohren warm."
+msgstr "Thick wool cap. Keeps head and ears warm."
 
 #. Key:	Ash_Cloth_Wool_Head.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Wool_Head.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Wool_Head.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Cloth_Wool_Head.Name"
 msgid "Wollmütze"
-msgstr "Wollmütze"
+msgstr "Wool Cap"
 
 #. Key:	Ash_Cloth_Wool_Legs.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Cloth_Wool_Legs.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
