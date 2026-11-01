@@ -2258,7 +2258,7 @@ Satz 1 BCD V3 hat seit 25.10. einen eigenen (`SATZ_SPIEL` in `anim_testsaetze.py
 Wunsch von S7even: verschiedene Schwert-Animationen selbst spielen, statt sie auf Bildern zu beurteilen. Plan:
 [2026-10-24-anim-testfigur.md](../superpowers/plans/2026-10-24-anim-testfigur.md).
 
-**Im Spiel:** Play auf L_AshTests, zur Test-Ecke laufen (Wiese östlich vom Start, x 45 m / y 30 m, blaues Schild
+**Im Spiel:** Play auf L_AshTests_V2, zum Tor in Hof 2 Waffen laufen (blaues Schild
 „Animations-Test“). In den Kasten laufen, dann lädt die Karte neu und du spielst die Test-Figur. Das Schwert liegt in der
 Schnellleiste. **Bild auf** = nächster Satz, **Bild ab** = voriger. Name und geliehene Teile stehen 5 s oben im Bild.
 Tasten im Satz wie im Spiel: Linksklick = leichte Kombo, Rechtsklick = schwere Kombo, Strg = Block (Parade),
@@ -2278,8 +2278,8 @@ Kubold leicht + BCD schwer, kleine Pakete). Fehlt einem Paket eine Rolle, kommt 
   stellt sie in `ABP_AshFigur` die Variable `AshSchwertBS` um. Voreingestellt ist dort BS_Ash_Sword_Combat, für die echte
   Figur ändert sich also nichts. `GriffTick` versetzt das Schwert in der Hand um `SatzGriff` (nur beim 9CG-Satz,
   9CG-Griff aus `Tools/ash_tables/backup/schwert_sockel_vor_bcd.json`).
-- Tor `BP_AshAnimTestTor` (Instanz `Ash_Test_AnimTest_Tor` in L_AshTests): setzt die Figurenwahl der Spielinstanz auf die
-  Test-Figur und lädt L_AshTests neu. Startausrüstung der Test-Figur: Zeile `Ash_AnimTest` in DT_StartingEquipment (Schwert).
+- Tor `BP_AshAnimTestTor` (Instanz `Ash_Test_AnimTest_Tor` in L_AshTests_V2, Hof 2 Waffen): setzt die Figurenwahl der Spielinstanz auf die
+  Test-Figur und lädt L_AshTests_V2 neu (Prüfung `Tools/check_anim_tor.py`). Startausrüstung der Test-Figur: Zeile `Ash_AnimTest` in DT_StartingEquipment (Schwert).
 
 **Nachtrag 24.10. nachmittags (S7even: „Beine und Oberkörper bewegen sich anders“, zwei unabhängige Prüfer):**
 - Ursache war die Oberkörper-Haltungs-Schleife (AshKampf, Kanal Shooting): Sie spielte mit Schwert immer den Steh-Clip, auch beim

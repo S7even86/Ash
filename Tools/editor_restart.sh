@@ -2,9 +2,9 @@
 # Startet den Ash-Editor nach einem Absturz von selbst neu (S7even 08.10.: „Falls ein Absturz kommt, starte das Projekt von selbst wieder“).
 # Ablauf: wartet, bis kein UnrealEditor.exe mehr läuft (höchstens 3 min), schließt den Absturz-Melder, löscht die Autosaves
 # (sonst fragt der Editor „Restore Packages“ – wir stellen nie wieder her), startet den Editor, wartet bis Python Remote Execution
-# antwortet (höchstens 8 min) und prüft, dass L_AshTests offen ist (sonst wird sie geladen). Exit 0 = Editor steht, 1 = Fehler.
-# Aufruf (Git Bash, Repo-Wurzel):  bash Tools/editor_restart.sh [Kartenname, Standard L_AshTests]
-MAP="${1:-L_AshTests}"
+# antwortet (höchstens 8 min) und prüft, dass L_AshTests_V2 offen ist (sonst wird sie geladen). Exit 0 = Editor steht, 1 = Fehler.
+# Aufruf (Git Bash, Repo-Wurzel):  bash Tools/editor_restart.sh [Kartenname, Standard L_AshTests_V2]
+MAP="${1:-L_AshTests_V2}"
 ENGINE="G:/Unreal Engine/UE_5.8/Engine/Binaries/Win64/UnrealEditor.exe"
 PROJECT="G:/Game/Ash/Ash.uproject"
 log(){ echo "ASH-RESTART $(date '+%H:%M:%S') $*"; }

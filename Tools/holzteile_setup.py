@@ -267,8 +267,8 @@ def teil_wald():
     les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     w = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
-    if not w.get_path_name().startswith(WALD_MAP):
-        raise RuntimeError(f"{TAG}: bitte {WALD_MAP} öffnen")
+    if w.get_path_name().split(".")[0] != WALD_MAP:   # genau vergleichen: der Name passt sonst auch auf L_AshTests_V2, dort würde der umgezogene Wald abgerissen
+        raise RuntimeError(f"{TAG}: bitte {WALD_MAP} öffnen (auf L_AshTests_V2 steht der Wald im Rohstoff-Hof, siehe Tools/testkarte_v2/)")
     alt = [a for a in eas.get_all_level_actors() if WALD_TAG in [str(t) for t in a.tags]]
     for a in alt:
         eas.destroy_actor(a)
