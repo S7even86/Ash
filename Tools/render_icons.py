@@ -169,6 +169,8 @@ for row, mesh_path in jobs:
     if not act:
         failed.append((row, "spawn")); print(f"{TAG} {row}: Modell {mesh_path} nicht spawnbar"); continue
     try:
+        # 01.11.: wartet, bis Shader fertig sind; sonst nimmt die Aufnahme das graue Ersatzmaterial auf (Engine-Funktion für Screenshots, lädt auch die Texturen)
+        unreal.AutomationLibrary.finish_loading_before_screenshot()
         try:
             act.prestream_textures(2.0, True)
         except Exception:
@@ -182,6 +184,7 @@ for row, mesh_path in jobs:
         zoom = max(0.15, min(1.0, fill / float(os.environ.get("ASH_FILL", "0.85"))))  # 28.10.: ASH_FILL kleiner = mehr Rand (Rübe 0.7)
         if zoom < 0.95:
             depth = shoot(act, unreal.SceneCaptureSource.SCS_DEVICE_DEPTH, f"_roh_{row}_tiefe.png", zoom)
+        unreal.AutomationLibrary.finish_loading_before_screenshot()   # die Tiefenaufnahme kann weitere Shader angestoßen haben
         color = shoot(act, unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR, f"_roh_{row}_farbe.png", zoom)
         rows, opaque = [], 0
         for y in range(SIZE):
