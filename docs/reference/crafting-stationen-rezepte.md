@@ -1,8 +1,8 @@
 # Crafting-Stationen und Rezepte (Ist-Stand)
 
-Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export aus dem Live-Editor, 28.10.2026). `Ash_*` = eigene Rezepte, alles andere ESRPG-Original. Die Listen enthalten nur die Start-Rezepte; alle weiteren Rezepte werden über Baupläne oder Berufsstufen gelernt (siehe `docs/analysis/2026-10-05-crafting-leiter.md`).
+Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export aus dem Live-Editor, 31.10.2026). `Ash_*` = eigene Rezepte, alles andere ESRPG-Original. Die Listen enthalten nur die Start-Rezepte; alle weiteren Rezepte werden über Baupläne oder Berufsstufen gelernt (siehe `docs/analysis/2026-10-05-crafting-leiter.md`).
 
-## Character (81 Start-Rezepte)
+## Character (82 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Workbench_Bed | 1x Building_Bed | 12 Component_Wood, 5 Ash_Linen | 7 s | 0 |
 | Character_Mortar | 1x Building_Mortar | 7 Component_Stone, 5 Component_Fiber, 10 Component_Wood | 10 s | 0 |
 | Character_Totem | 1x Building_Totem | 10 Component_Wood | 6 s | 0 |
-| Character_Chest | 1x Building_Chest | 15 Component_Wood | 7 s | 0 |
+| Character_Chest | 1x Building_Chest | 12 Ash_Stick, 10 Ash_Straw, 6 Component_Fiber | 7 s | 0 |
 | Character_SimpleDoorLock | 1x Building_Simpledoorlock | 5 Component_Wood, 10 Component_Fiber | 3 s | 0 |
 | Character_WoodenClub | 1x Weapon_Club_001 | 8 Component_Wood | 5 s | 0 |
 | Character_WoodenSpear | 1x Weapon_WoodenSpear | 8 Component_Wood | 10 s | 0 |
@@ -87,18 +87,17 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Build_Prim_ThatchClump3 | 1x Ash_Build_Prim_ThatchClump3 | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_Build_Prim_Door | 1x Ash_Build_Prim_Door | 4 Ash_Stick, 6 Ash_Straw, 4 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_Build_Prim_Window | 1x Ash_Build_Prim_Window | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_CookingPot | 1x Ash_Build_CookingPot | 8 Component_Wood, 2 Ash_Copper_Ingot | 15 s | 0 |
 
-## Workbench (84 Start-Rezepte)
+## Workbench (97 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
 | Workbench_CompostBin | 1x Building_CompostBin | 10 Component_Plank, 15 Component_Fiber, 5 Ash_Straw | 9 s | 0 |
 | Character_Totem | 1x Building_Totem | 10 Component_Wood | 6 s | 0 |
 | Workbench_Bed | 1x Building_Bed | 12 Component_Wood, 5 Ash_Linen | 7 s | 0 |
-| Character_Chest | 1x Building_Chest | 15 Component_Wood | 7 s | 0 |
+| Character_Chest | 1x Building_Chest | 12 Ash_Stick, 10 Ash_Straw, 6 Component_Fiber | 7 s | 0 |
 | Building_Farming_CropPlot_Small | 1x Building_Farming_CropPlot_Small | 4 Component_Plank, 12 Ash_Linen, 24 Component_Clay | 18 s | 0 |
-| Building_Farming_CropPlot_Medium | 1x Building_Farming_CropPlot_Medium | 8 Component_Plank, 24 Ash_Linen, 48 Component_Clay | 28 s | 0 |
-| Building_Farming_CropPlot_Large | 1x Building_Farming_CropPlot_Large | 12 Component_Plank, 32 Ash_Linen, 60 Component_Clay | 38 s | 0 |
 | Building_Farming_ChickenCoop | 1x Building_Farming_ChickenCoop | 14 Component_Plank, 18 Ash_Straw | 30 s | 0 |
 | Building_Farming_ChickenFeeder | 1x Building_Farming_ChickenFeeder | 1 Tool_Shovel, 8 Component_Glass, 100 Component_ShreddedCorn | 10 s | 0 |
 | Building_Farming_PigCoop | 1x Building_Farming_PigCoop | 6 Component_Wood, 16 Component_Plank, 9 Ash_Linen, 18 Ash_Straw | 35 s | 0 |
@@ -176,6 +175,21 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Build_DoorArc | 1x Ash_Build_DoorArc | 10 Component_Wood | 3 s | 0 |
 | Ash_Recipe_Build_WindowShutter_L | 1x Ash_Build_WindowShutter_L | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_Build_WindowShutter_R | 1x Ash_Build_WindowShutter_R | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_WateringCan | 1x Usable_WateringCan | 2 Ash_Copper_Ingot, 2 Component_Plank | 10 s | 0 |
+| Ash_Recipe_TailorBench | 1x Ash_Build_TailorBench | 20 Component_Wood, 8 Component_Fiber | 10 s | 0 |
+| Ash_Recipe_CookingPot | 1x Ash_Build_CookingPot | 8 Component_Wood, 2 Ash_Copper_Ingot | 15 s | 0 |
+| Workbench_Dummy | 1x Building_Dummy | 10 Component_Wood, 6 Ash_Linen, 8 Ash_Straw | 13 s | 0 |
+| Ash_Recipe_TanningRack | 1x Ash_Build_TanningRack | 12 Component_Wood, 6 Component_Fiber | 10 s | 0 |
+| Ash_Recipe_Well | 1x Ash_Build_Well | 30 Component_Stone, 12 Component_Wood, 6 Component_Fiber | 20 s | 0 |
+| Ash_Recipe_CharcoalKiln | 1x Ash_Build_CharcoalKiln | 40 Component_Clay, 25 Component_Stone, 10 Component_Wood | 20 s | 0 |
+| Ash_Recipe_BeeSkep | 1x Ash_Build_BeeSkep | 15 Ash_Straw, 6 Component_Fiber, 10 Component_Wood | 20 s | 0 |
+| Ash_Recipe_Larder | 1x Ash_Build_Larder | 30 Component_Wood, 10 Component_Fiber, 5 Ash_Straw | 20 s | 0 |
+| Ash_Recipe_Zaun | 1x Ash_Build_Zaun | 4 Component_Wood, 2 Component_Fiber | 4 s | 0 |
+| Ash_Recipe_ZaunTor | 1x Ash_Build_ZaunTor | 6 Component_Wood, 3 Component_Fiber | 6 s | 0 |
+| Ash_Recipe_Trog | 1x Ash_Build_Trog | 8 Component_Wood | 6 s | 0 |
+| Ash_Recipe_Stall | 1x Ash_Build_Stall | 30 Component_Wood, 10 Component_Fiber | 20 s | 0 |
+| Ash_Recipe_Stall_Holz | 1x Ash_Build_Stall_Holz | 30 Component_Wood, 10 Component_Fiber | 20 s | 0 |
+| Ash_Recipe_ZaunPfosten | 1x Ash_Build_ZaunPfosten | 1 Component_Wood | 2 s | 0 |
 
 ## Mortar (4 Start-Rezepte)
 
@@ -195,7 +209,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_CopperLump | 1x Ash_Copper_Lump | 2 Ash_Ore_Copper | 5 s | 0 |
 | Ash_Recipe_IronLump | 1x Ash_Iron_Lump | 2 Component_IronOre | 5 s | 0 |
 
-## Campfire (7 Start-Rezepte)
+## Campfire (6 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
@@ -203,7 +217,6 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Campfire_BurnedMeat | 1x Usable_BurnedMeat | 1 Usable_CookedMeat | 15 s | 0 |
 | Usable_CookedFish_1 | 1x Usable_CookedFish_1 | 1 Usable_Fish_1 | 10 s | 0 |
 | Usable_CookedFish_2 | 1x Usable_CookedFish_2 | 1 Usable_Fish_2 | 10 s | 0 |
-| Ash_Recipe_Leather | 1x Ash_Leather | 1 Ash_Fur, 1 Ash_Wood_Oak | 8 s | 0 |
 | Ash_Recipe_ClayJug | 1x Ash_ClayJug | 1 Ash_ClayJug_Raw | 20 s | 0 |
 | Ash_Recipe_CookedEgg | 1x Ash_Egg_Cooked | 1 Usable_Egg | 10 s | 0 |
 
@@ -278,16 +291,60 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_CopperHoe | 1x Tool_CopperHoe | 1 Ash_Handle_Wood, 2 Ash_Copper_Ingot | 6 s | 0 |
 | Ash_Recipe_CopperHammer | 1x Tool_CopperHammer | 1 Ash_Handle_Wood, 2 Ash_Copper_Ingot | 6 s | 0 |
 
-## Furnace2 (4 Start-Rezepte)
+## Furnace2 (0 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
-| Ash_Recipe_CopperLump | 1x Ash_Copper_Lump | 2 Ash_Ore_Copper | 5 s | 0 |
-| Ash_Recipe_IronLump | 1x Ash_Iron_Lump | 2 Component_IronOre | 5 s | 0 |
-| Furnace_Glass | 1x Component_Glass | 3 Component_Sand | 3 s | 0 |
+
+## TailorBench (0 Start-Rezepte)
+
+| Rezept | Ergebnis | Zutaten | Zeit | XP |
+|---|---|---|---|---|
+
+## Campfire2 (11 Start-Rezepte)
+
+| Rezept | Ergebnis | Zutaten | Zeit | XP |
+|---|---|---|---|---|
+| Campfire_CookedMeat | 1x Usable_CookedMeat | 1 Usable_RawMeat | 10 s | 0 |
+| Campfire_BurnedMeat | 1x Usable_BurnedMeat | 1 Usable_CookedMeat | 15 s | 0 |
+| Usable_CookedFish_1 | 1x Usable_CookedFish_1 | 1 Usable_Fish_1 | 10 s | 0 |
+| Usable_CookedFish_2 | 1x Usable_CookedFish_2 | 1 Usable_Fish_2 | 10 s | 0 |
+| Ash_Recipe_CookedEgg | 1x Ash_Egg_Cooked | 1 Usable_Egg | 10 s | 0 |
+| Ash_Recipe_Stew | 1x Ash_Food_Stew | 1 Usable_RawMeat, 1 Component_Cabbage | 15 s | 0 |
+| Ash_Recipe_VegSoup | 1x Ash_Food_VegSoup | 1 Component_Cabbage, 1 Component_Beet | 15 s | 0 |
+| Ash_Recipe_FishSoup | 1x Ash_Food_FishSoup | 2 Usable_Fish_1 | 15 s | 0 |
+| Ash_Recipe_BoiledWater | 2x Ash_Water_Boiled | 1 Component_Wood | 15 s | 0 |
+| Ash_Recipe_HerbalTea | 1x Ash_Tea_Herbal | 2 Ash_Herb_Yarrow | 15 s | 0 |
 | Ash_Recipe_ClayJug | 1x Ash_ClayJug | 1 Ash_ClayJug_Raw | 20 s | 0 |
 
-## Rezepte, die gelernt werden müssen (424, in keiner Start-Liste)
+## TanningRack (1 Start-Rezepte)
+
+| Rezept | Ergebnis | Zutaten | Zeit | XP |
+|---|---|---|---|---|
+| Ash_Recipe_Leather | 1x Ash_Leather | 1 Ash_Fur | 60 s | 0 |
+
+## CharcoalKiln (1 Start-Rezepte)
+
+| Rezept | Ergebnis | Zutaten | Zeit | XP |
+|---|---|---|---|---|
+| Ash_Recipe_Charcoal | 4x Component_Coal | 10 Component_Wood | 120 s | 0 |
+
+## BeeSkep (2 Start-Rezepte)
+
+| Rezept | Ergebnis | Zutaten | Zeit | XP |
+|---|---|---|---|---|
+| Ash_Recipe_Honey | 2x Ash_Honey | 3 Ash_Herb_Yarrow | 300 s | 0 |
+| Ash_Recipe_Beeswax | 1x Ash_Beeswax | 3 Ash_Herb_Yarrow | 300 s | 0 |
+
+## MasonBench (3 Start-Rezepte)
+
+| Rezept | Ergebnis | Zutaten | Zeit | XP |
+|---|---|---|---|---|
+| Ash_Recipe_Zaun_Stein | 1x Ash_Build_Zaun_Stein | 6 Component_Stone, 1 Component_Wood | 6 s | 0 |
+| Ash_Recipe_ZaunTor_Stein | 1x Ash_Build_ZaunTor_Stein | 4 Component_Stone, 4 Component_Wood | 8 s | 0 |
+| Ash_Recipe_ZaunPfosten_Stein | 1x Ash_Build_ZaunPfosten_Stein | 2 Component_Stone | 3 s | 0 |
+
+## Rezepte, die gelernt werden müssen (432, in keiner Start-Liste)
 
 | Rezept | Ergebnis | Zutaten | Zeit |
 |---|---|---|---|
@@ -355,6 +412,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Build_Stone_WindowShutterArc_L | 1x Ash_Build_Stone_WindowShutterArc_L | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_WindowShutterArc_R | 1x Ash_Build_Stone_WindowShutterArc_R | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_TopRoof | 1x Ash_Build_TopRoof | 3 Component_Wood, 4 Ash_Straw, 1 Component_Fiber | 3 s |
+| Ash_Recipe_ChestMedium | 1x Ash_Build_ChestMedium | 20 Component_Plank, 4 Component_Fiber | 14 s |
 | Ash_Recipe_CopperHammer_Gut | 1x Tool_CopperHammer_Gut | 2 Ash_Handle_Wood, 3 Ash_Copper_Ingot | 6 s |
 | Ash_Recipe_CopperHammer_Meister | 1x Tool_CopperHammer_Meister | 2 Ash_Handle_Wood, 4 Ash_Copper_Ingot | 6 s |
 | Ash_Recipe_CopperHatchet_Gut | 1x Tool_CopperHatchet_Gut | 2 Ash_Handle_Wood, 5 Ash_Copper_Ingot | 6 s |
@@ -402,7 +460,13 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Linen_Legs | 1x Ash_Cloth_Linen_Legs | 5 Ash_Linen | 10 s |
 | Ash_Recipe_Linen_Legs_Gut | 1x Ash_Cloth_Linen_Legs_Gut | 8 Ash_Linen | 10 s |
 | Ash_Recipe_Linen_Legs_Meister | 1x Ash_Cloth_Linen_Legs_Meister | 10 Ash_Linen | 10 s |
+| Ash_Recipe_MasonBench | 1x Ash_Build_MasonBench | 30 Component_Stone, 20 Component_Wood, 2 Ash_Copper_Ingot | 20 s |
 | Ash_Recipe_QuenchTrough | 1x Ash_Build_QuenchTrough | 10 Component_Wood, 2 Component_Plank, 2 Ash_Copper_Ingot | 20 s |
+| Ash_Recipe_Seeds_Beet | 2x Building_Farming_Seeds_Beet | 1 Component_Beet | 3 s |
+| Ash_Recipe_Seeds_Cabbage | 2x Building_Farming_Seeds_Cabbage | 1 Component_Cabbage | 3 s |
+| Ash_Recipe_Seeds_Corn | 2x Building_Farming_Seeds_Corn | 1 Component_Corn | 3 s |
+| Ash_Recipe_Seeds_Pepper | 2x Building_Farming_Seeds_Pepper | 1 Usable_Pepper | 3 s |
+| Ash_Recipe_Seeds_Pumpkin | 2x Building_Farming_Seeds_Pumpkin | 1 Component_Pumpkin | 3 s |
 | Ash_Recipe_SteelHammer | 1x Tool_SteelHammer | 1 Ash_Handle_Ash, 2 Ash_Steel_Ingot | 9 s |
 | Ash_Recipe_SteelHammer_Gut | 1x Tool_SteelHammer_Gut | 2 Ash_Handle_Ash, 3 Ash_Steel_Ingot | 9 s |
 | Ash_Recipe_SteelHammer_Meister | 1x Tool_SteelHammer_Meister | 2 Ash_Handle_Ash, 4 Ash_Steel_Ingot | 9 s |
@@ -525,6 +589,8 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Building_Decoration_Table_001 | 1x Building_Decoration_Table_001 | 8 Component_Plank | 35 s |
 | Building_Decoration_Table_003 | 1x Building_Decoration_Table_003 | 8 Component_Plank, 6 Ash_Linen | 35 s |
 | Building_Decoration_Table_004 | 1x Building_Decoration_Table_004 | 12 Component_Plank, 8 Ash_Linen, 2 Ammo_Bolt | 40 s |
+| Building_Farming_CropPlot_Large | 1x Building_Farming_CropPlot_Large | 12 Component_Plank, 32 Ash_Linen, 60 Component_Clay | 38 s |
+| Building_Farming_CropPlot_Medium | 1x Building_Farming_CropPlot_Medium | 8 Component_Plank, 24 Ash_Linen, 48 Component_Clay | 28 s |
 | Building_Farming_Fence_Gate_001 | 1x Building_Farming_Fence_Gate_001 | 2 Component_Plank, 1 Component_IronIngot | 6 s |
 | Building_Farming_Fence_Gate_002 | 1x Building_Farming_Fence_Gate_002 | 5 Component_Plank, 9 Ash_Linen, 4 Component_Starfish | 6 s |
 | Building_Mannequin | 1x Building_Mannequin | 18 Component_Wood, 4 Component_IronIngot | 60 s |
@@ -688,7 +754,6 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Weapon_ThrowingBlade | 1x Weapon_ThrowingBlade | 1 Component_IronIngot, 2 Ash_Linen | 16 s |
 | Workbench_AlchemicalCauldron | 1x Building_AlchemicalCauldron | 1 Building_Campfire, 7 Component_IronIngot, 10 Usable_WaterJar | 25 s |
 | Workbench_Cloth | 1x Component_Cloth | 3 Component_Fiber | 2 s |
-| Workbench_Dummy | 1x Building_Dummy | 10 Component_Wood, 1 Component_IronIngot, 10 Ash_Linen, 8 Ash_Straw | 13 s |
 | Workbench_Fridge | 1x Building_Fridge | 10 Component_Plank, 10 Ash_Linen, 3 Component_IronIngot, 1 Component_Stone | 17 s |
 | Workbench_Jar | 1x Component_Jar | 2 Component_Glass | 1 s |
 | Workbench_LockPick | 1x Component_LockPick | 1 Component_IronIngot | 3 s |
@@ -711,7 +776,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Workbench_Shovel | 1x Tool_Shovel | 5 Component_Wood, 5 Component_IronIngot | 5 s |
 | Workbench_Shovel_Gut | 1x Tool_Shovel_Gut | 8 Component_Wood, 8 Component_IronIngot | 5 s |
 | Workbench_Shovel_Meister | 1x Tool_Shovel_Meister | 10 Component_Wood, 10 Component_IronIngot | 5 s |
-| Workbench_StorageChest | 1x Building_StorageChest | 15 Component_Plank, 5 Component_IronIngot, 1 Component_Metallock | 14 s |
+| Workbench_StorageChest | 1x Building_StorageChest | 25 Ash_Wood_Oak, 6 Component_IronIngot | 25 s |
 | Workbench_Sword | 1x Weapon_Sword | 3 Component_Wood, 5 Component_IronIngot | 6 s |
 | Workbench_Sword_Gut | 1x Weapon_Sword_Gut | 5 Component_Wood, 8 Component_IronIngot | 6 s |
 | Workbench_Sword_Meister | 1x Weapon_Sword_Meister | 6 Component_Wood, 10 Component_IronIngot | 6 s |

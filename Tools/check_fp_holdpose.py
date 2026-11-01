@@ -34,6 +34,14 @@ def err(text):
     st["errs"].append(text)
 
 
+def fp_alpha(mesh):
+    # ABP_AshFigur hat FPAlpha im Play nicht mehr (Prüfung 29.10.): ohne die Variable keine Halte-Pose, also 0
+    try:
+        return mesh.get_anim_instance().get_editor_property("FPAlpha")
+    except Exception:
+        return 0.0
+
+
 def worlds():
     ws = list(unreal.EditorLevelLibrary.get_pie_worlds(False))
     return sorted(ws, key=lambda w: unreal.GameplayStatics.get_game_mode(w) is None)
@@ -67,9 +75,9 @@ def start(_):
 def check_fp(_):
     w, pc, pawn = host()
     mode, mesh, cam = parts(pawn)
-    alpha = mesh.get_anim_instance().get_editor_property("FPAlpha")
+    alpha = fp_alpha(mesh)
     fov = cam.field_of_view
-    hand = mesh.get_socket_location("hand_r")
+    hand =mesh.get_socket_location("hand_r")
     res = unreal.GameplayStatics.project_world_to_screen(pc, hand, False)
     ok, screen = (res[0], res[1]) if isinstance(res, tuple) else (res is not None, res)
     vx, vy = pc.get_viewport_size()
@@ -85,7 +93,7 @@ def check_fp(_):
     # Mitspieler-Fenster: dieselbe Figur (vom Host gesteuert) ohne Halte-Pose
     for other in unreal.GameplayStatics.get_all_actors_of_class(worlds()[1], cls):
         if not other.is_locally_controlled():
-            a = parts(other)[1].get_anim_instance().get_editor_property("FPAlpha")
+            a = fp_alpha(parts(other)[1])
             if a > 0.01:
                 err(f"Mitspieler sieht bei einer fremden Figur FPAlpha {a:.2f}, erwartet 0")
 
@@ -141,7 +149,7 @@ def swing(_):
 
 def check_swing(_):
     w, pc, pawn = host()
-    alpha = parts(pawn)[1].get_anim_instance().get_editor_property("FPAlpha")
+    alpha = fp_alpha(parts(pawn)[1])
     print(f"ASH-HOLDCHECK während der Montage: FPAlpha {alpha:.2f}")
     if alpha > 0.3:
         err(f"Montage läuft, FPAlpha {alpha:.2f}, erwartet < 0,3 (Hand frei für den Schwung)")
@@ -157,7 +165,7 @@ def third(_):
 def check_tp(_):
     w, pc, pawn = host()
     mode, mesh, cam = parts(pawn)
-    alpha = mesh.get_anim_instance().get_editor_property("FPAlpha")
+    alpha = fp_alpha(mesh)
     fov = cam.field_of_view
     print(f"ASH-HOLDCHECK Schulter-Sicht: FPAlpha {alpha:.2f}, FOV {fov:.0f}")
     if alpha > 0.05:

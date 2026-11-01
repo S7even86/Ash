@@ -1462,6 +1462,14 @@
     }
    ],
    "max": 20
+  },
+  {
+   "pack": "NEU Ultimate Farming: Ernte ohne Stufen-Zusatz (Filter von „Ernte und Lasten“ versteckte Namen auf a–f)",
+   "ordner": [
+    "/Game/Vendor/UltimateFarming/Meshes"
+   ],
+   "muster": "^SM_(Cabbage|Coffee|Garlic|Grape|Load_of_Garlic|Load_of_Grape|Sugarcane)$",
+   "max": 10
   }
  ],
  "bauteile": [

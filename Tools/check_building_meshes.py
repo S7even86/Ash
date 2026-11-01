@@ -234,16 +234,24 @@ def verify_all():
         a = found[0]
         sm = comp(a, "StaticMesh", unreal.StaticMeshComponent)
         mesh = sm.static_mesh.get_path_name() if sm and sm.static_mesh else None
+        grows = row.startswith("Building_Farming_Plant_")
         if row in STATIONS:   # Modell ist Handarbeit im BP: nur kein ESRPG-Modell und vorhanden
             if not mesh or "/EasySurvivalRPG/" in mesh:
                 err(f"{row}: im Play Modell {mesh}")
+        elif grows:   # Feldpflanzen wachsen (Farming 28.10.): beliebige Stufe derselben Pflanze, Größe schwankt
+            art = p["mesh"].split("/")[-1].rsplit("_", 1)[0] + "_"
+            if not mesh or not mesh.split(".")[-1].startswith(art):
+                err(f"{row}: im Play Modell {mesh} statt Stufe von {art}")
+        elif row.endswith("Feeder"):   # leer oder voll, den Wechsel macht der BP (FoodMesh)
+            if not mesh or mesh.split(".")[-1] not in (p["mesh"].split("/")[-1], p["mesh"].split("/")[-1].replace("_Empty", "_Full")):
+                err(f"{row}: im Play Modell {mesh} statt {p['mesh'].split('/')[-1]} oder voll")
         elif mesh != p["mesh"] + "." + p["mesh"].split("/")[-1]:
             err(f"{row}: im Play Modell {mesh} statt {p['mesh'].split('/')[-1]}")
         # S7even 07.10. morgens: Werkbank im Spiel unsichtbar – ESRPG versteckt nach dem Bauen das Standmodell und zeigt das
         # (bei uns leere) Skelett; das Standmodell muss im Play sichtbar sein
         if sm and (sm.hidden_in_game or not sm.is_visible()):
             err(f"{row}: Standmodell im Play versteckt (hidden_in_game {sm.hidden_in_game}, visible {sm.is_visible()})")
-        if sm and not near((sm.relative_scale3d.x, sm.relative_scale3d.y, sm.relative_scale3d.z), p["scale"], 0.01):
+        if sm and row not in STATIONS and not grows and not near((sm.relative_scale3d.x, sm.relative_scale3d.y, sm.relative_scale3d.z), p["scale"], 0.01):
             err(f"{row}: Modell-Scale ({sm.relative_scale3d.x:.2f},{sm.relative_scale3d.y:.2f},{sm.relative_scale3d.z:.2f}) statt {p['scale']}")
         for cname, want in p["comps"].items():
             if "extent" in want:
