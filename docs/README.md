@@ -47,7 +47,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 
 | Thema | Datei |
 |---|---|
-| Bewegung, GASP | `reference/gasp-einbau.md`, `reference/bewegung-einbau.md`, `superpowers/plans/2026-10-15-bewegung-runde-b.md`, Abschluss `analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md`, Bilanz `analysis/2026-10-15-chat-bewegung-faust-bilanz.md` (Fehler, Lehren, Offenes 13.–15.10.) |
+| Bewegung, GASP | AGLS v2 (Klettern, Überspringen, Schwimmen aus dem Patreon-Paket): Entwurf `superpowers/specs/2026-11-02-agls-nutzung-design.md`, Plan `superpowers/plans/2026-11-02-agls-bewegung.md`; `reference/gasp-einbau.md`, `reference/bewegung-einbau.md`, `superpowers/plans/2026-10-15-bewegung-runde-b.md`, Abschluss `analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md`, Bilanz `analysis/2026-10-15-chat-bewegung-faust-bilanz.md` (Fehler, Lehren, Offenes 13.–15.10.) |
 | Umrechnen (Retarget) | `reference/umrechner-vergleich.md` (Füße, 14.10.), `analysis/2026-10-19-umrechner-probe-arme.md` (Arme/Hände: Umrechner nicht die Ursache; `Tools/umrechner_probe.py`) |
 | Kampf-Gerüste kaufen? | `analysis/2026-10-19-kampfgeruest-sichtung.md` (11 Fab-Gerüste, Koop/5.8/Bogen, Kandidaten Hyper CF v4 und ACF V4) |
 | UMSE (Nachfolger von UMSP) – Neustart? | `analysis/2026-10-23-umse-sichtung.md` (Umfang, Abgleich mit Ash, Urteil: kein Neustart, fünf Referenz-Stellen) |
