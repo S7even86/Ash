@@ -43,6 +43,10 @@ def weide(w):
     return next(z.get_editor_property("InfoWeide") for z in stall(w).get_components_by_class(ZU) if str(z.get_editor_property("Art")) == "Huhn")
 
 
+def zucht_server():
+    return next(z for z in stall(welten()[0]).get_components_by_class(ZU) if str(z.get_editor_property("Art")) == "Huhn")
+
+
 def hud():
     return pc(welten()[1]).get_components_by_class(PMC)[0].get_editor_property("HUD").get_editor_property("HUD")
 
@@ -95,10 +99,24 @@ def pruefen():
         zeile = w.get_editor_property("InfoZeile")
         soll(str(zeile.get_text()) == info(g), f"Fenster zeigt: {zeile.get_text()!r}")
         soll(str(w.get_editor_property("InfoWeide").get_text()) == weide(g), "Fenster zeigt die Weidefläche")
+        st["fenster"] = w
+        soll(abs(w.get_editor_property("InfoBalken").get_editor_property("percent") - zucht_server().get_editor_property("InfoAnteil")) < 0.001 and zucht_server().get_editor_property("InfoAnteil") > 0, "Balken zeigt den Anteil der belegten Weide")
+        st["warnung_soll"] = zucht_server().get_editor_property("InfoWarnung")
+        soll(w.get_editor_property("InfoWarnung").is_visible() == bool(st["warnung_soll"]), f"Warnzeile passt zum Zustand: {st['warnung_soll']!r}")
         st["feld"] = w.get_editor_property("InfoFenster")
         soll(st["feld"].is_visible(), "Feld steht im Bild")
         soll(len(w.get_editor_property("ItemSlotsBox").get_editor_property("ItemSlots")) == 8, "Fenster hat 8 Plätze")
+    st["zeigen"] = True   # nur in dieser Prüfung: rote Zeile kurz stehen lassen, gegen den Zeitgeber des Fensters
+
+
+def warnung():
+    wz = st["fenster"].get_editor_property("InfoWarnung")
+    soll(wz.is_visible() and str(wz.get_text()) == "Kein Trog im Gehege", "Warnzeile erscheint beim Gast")
     print(f"{TAG} FOTO")
+
+
+def weiter():
+    st["zeigen"] = False
 
 
 def zu():
@@ -109,7 +127,7 @@ def zu_pruefen():
     soll(not st["feld"].is_visible(), "Feld verschwindet mit dem Fenster")
 
 
-STEPS = [(16, ziel), (16.4, nachzielen), (17, lambda: print(f"{TAG} TASTE E")), (19, e_falls_zu), (20.4, ziel), (20.8, nachzielen), (21.2, e_falls_zu), (24, pruefen), (29, zu), (31, zu_pruefen), (32, None)]
+STEPS = [(16, ziel), (16.4, nachzielen), (17, lambda: print(f"{TAG} TASTE E")), (19, e_falls_zu), (20.4, ziel), (20.8, nachzielen), (21.2, e_falls_zu), (24, pruefen), (26, warnung), (29.5, weiter), (30, zu), (32, zu_pruefen), (33, None)]
 VORHER = cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode", "ClientWindowWidth", "ClientWindowHeight"]))
 cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer", "ClientWindowWidth": 1920, "ClientWindowHeight": 1080})))
 
@@ -117,6 +135,8 @@ cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients"
 def takt(dt):
     try:
         st["t"] += dt
+        if st.get("zeigen"):
+            st["fenster"].call_method("WarnungZeigen", ("Kein Trog im Gehege",))
         if st["i"] >= len(STEPS):
             if not les.is_in_play_in_editor():
                 unreal.unregister_slate_post_tick_callback(h)

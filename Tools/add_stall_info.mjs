@@ -33,7 +33,9 @@ async function fn(bp, name, code) {
 const have = await call("list_variables", { blueprint: { refPath: ZU } });
 for (const v of ["InfoText", "InfoWeide", "InfoTmp"]) if (!have.includes(v)) await call("add_variable", { blueprint: { refPath: ZU }, name: v, type_name: "string", container_type: null });
 await call("set_variable_replication", { blueprint: { refPath: ZU }, variable_name: "InfoText", replication: "Replicated" });
-await call("set_variable_replication", { blueprint: { refPath: ZU }, variable_name: "InfoWeide", replication: "Replicated" });
+if (!have.includes("InfoWarnung")) await call("add_variable", { blueprint: { refPath: ZU }, name: "InfoWarnung", type_name: "string", container_type: null });
+if (!have.includes("InfoAnteil")) await call("add_variable", { blueprint: { refPath: ZU }, name: "InfoAnteil", type_name: "float", container_type: null });
+for (const v of ["InfoWeide", "InfoWarnung", "InfoAnteil"]) await call("set_variable_replication", { blueprint: { refPath: ZU }, variable_name: v, replication: "Replicated" });
 
 const NL = `"\n"`;
 const ART = n => `(== ${D("Art")} (Utilities|Name|MakeLiteralName "${n}"))`;
@@ -57,7 +59,9 @@ await fn(ZU, "InfoBauen", `(fn InfoBauen ()
         (Variables|Default|SetInfoTmp (Utilities|String|Append ${D("InfoTmp")} zeile)))
       (:CastFailed)))
   (Variables|Default|SetInfoText (select (Utilities|String|IsEmpty ${D("InfoTmp")}) "Noch keine Tiere" (Utilities|String|TrimTrailing ${D("InfoTmp")})))
-  (Variables|Default|SetInfoWeide ${APP('"Weidefläche: "', INT(`(Math|Float|Round ${D("Gesamt")})`), '" m², belegt "', INT(`(Math|Float|Round ${D("Belegt")})`), '" m²"', `(select (not ${D("Geschlossen")}) ${APP(NL, '"Gehege offen"')} (select (<= (Utilities|Array|Length ${D("Troege")}) 0) ${APP(NL, '"Kein Trog im Gehege"')} ""))`)}))`);
+  (Variables|Default|SetInfoWeide ${APP('"Weidefläche: "', INT(`(Math|Float|Round ${D("Gesamt")})`), '" m², belegt "', INT(`(Math|Float|Round ${D("Belegt")})`), '" m²"')})
+  (Variables|Default|SetInfoAnteil (Math|Float|SafeDivide ${D("Belegt")} ${D("Gesamt")}))
+  (Variables|Default|SetInfoWarnung (select (not ${D("Geschlossen")}) "Gehege offen" (select (<= (Utilities|Array|Length ${D("Troege")}) 0) "Kein Trog im Gehege" (select (and (> ${D("Gesamt")} 0.0) (>= ${D("Belegt")} ${D("Gesamt")})) "Weide voll" "")))))`);
 // vorhandene Anzeige unverändert, am Ende InfoBauen
 await fn(ZU, "Anzeige", `(fn Anzeige ()
   (if (== (Variables|Default|GetArt) (Utilities|Name|MakeLiteralName "Huhn"))
@@ -72,16 +76,17 @@ const INFO = "/Game/Ash/UI/WBP_AshStallInfo.WBP_AshStallInfo";
 const UI = async () => (await call("GetWidgets", { widgetBlueprint: { refPath: INFO } }, UMG)).widgets;
 const alt = (await UI()).find(w => w.widgetName === "Zeile");
 if (alt && alt.parent?.refPath?.endsWith(".Feld")) await call("RemoveWidget", { widgetBlueprint: { refPath: INFO }, widget: alt.widget }, UMG);   // alte Fassung: Text direkt im Rahmen
-for (const [cls, name, eltern] of [["Border", "Feld"], ["VerticalBox", "Spalte", "Feld"], ["TextBlock", "Kopf", "Spalte"], ["SizeBox", "LinieBox", "Spalte"], ["Image", "Linie", "LinieBox"], ["TextBlock", "Zeile", "Spalte"], ["TextBlock", "Weide", "Spalte"]]) {
+for (const [cls, name, eltern] of [["Border", "Feld"], ["VerticalBox", "Spalte", "Feld"], ["TextBlock", "Kopf", "Spalte"], ["SizeBox", "LinieBox", "Spalte"], ["Image", "Linie", "LinieBox"], ["TextBlock", "Zeile", "Spalte"], ["TextBlock", "Weide", "Spalte"], ["SizeBox", "BalkenBox", "Spalte"], ["ProgressBar", "Balken", "BalkenBox"], ["TextBlock", "Warnung", "Spalte"]]) {
   if (!(await UI()).some(w => w.widgetName === name)) await call("AddWidget", { widgetBlueprint: { refPath: INFO }, widgetClass: { refPath: `/Script/UMG.${cls}` }, widgetDisplayName: name, ...(eltern ? { parentWidget: { refPath: `${INFO}:WidgetTree.${eltern}` } } : {}) }, UMG);
-  if (["Feld", "Kopf", "Linie", "Zeile", "Weide"].includes(name)) await call("ToggleWidgetAsVariable", { widgetBlueprint: { refPath: INFO }, widget: { refPath: `${INFO}:WidgetTree.${name}` }, bIsVariable: true }, UMG);
+  if (["Feld", "Kopf", "Linie", "Zeile", "Weide", "Balken", "Warnung"].includes(name)) await call("ToggleWidgetAsVariable", { widgetBlueprint: { refPath: INFO }, widget: { refPath: `${INFO}:WidgetTree.${name}` }, bIsVariable: true }, UMG);
 }
 const prop = (n, values) => call("set_properties", { instance: { refPath: `${INFO}:WidgetTree.${n}` }, values: JSON.stringify(values) }, OT);
 await prop("Feld", { brushColor: { r: 1, g: 1, b: 1, a: 1 }, padding: { left: 40, top: 20, right: 40, bottom: 22 }, visibility: "HitTestInvisible" });
 await prop("LinieBox", { heightOverride: 1, bOverride_HeightOverride: true });
-for (const n of ["Kopf", "Zeile", "Weide"]) await prop(n, { justification: "Center" });
+await prop("BalkenBox", { heightOverride: 8, bOverride_HeightOverride: true });
+for (const n of ["Kopf", "Zeile", "Weide", "Warnung"]) await prop(n, { justification: "Center" });
 const SLOT = async (n, oben, unten) => call("set_properties", { instance: (await UI()).find(w => w.widgetName === n).slot, values: JSON.stringify({ padding: { left: 0, top: oben, right: 0, bottom: unten } }) }, OT);
-await SLOT("LinieBox", 8, 12); await SLOT("Weide", 12, 0);
+await SLOT("LinieBox", 8, 12); await SLOT("Weide", 12, 0); await SLOT("BalkenBox", 8, 0); await SLOT("Warnung", 12, 0);
 const STYLE_FIELDS = ["Text", "TextDim", "Gold", "Health", "Stamina", "Hunger", "Thirst", "Warmth", "Cold", "XP", "GoodQuality", "Red", "Box", "Window", "WindowOpaque", "Tooltip", "Line", "LineSoft", "BuildWood", "BuildStone", "BaseFontPx", "MinFontPx", "EsrpgFrameTextures", "Brushes", "BrushMarginPx"];
 for (const n of await call("find_nodes", { graph: { refPath: `${INFO}:EventGraph` }, title: "" })) await call("delete_node", { node: n });
 await call("compile_blueprint", { blueprint: { refPath: INFO }, warnings_as_errors: false });
@@ -94,11 +99,15 @@ await call("write_graph_dsl", { graph: { refPath: `${INFO}:EventGraph` }, code: 
   (Class|BFLAshUI|StyleText :Text (Variables|WBP_AshStallInfo|GetKopf) :Role "NewEnumerator0" :SizePx 24.0 :Color sGold)
   (Widget|SetText(Text) :self (Variables|WBP_AshStallInfo|GetKopf) :InText (Utilities|Text|ToText(String) "Tierbestand"))
   (Class|BFLAshUI|StyleText :Text (Variables|WBP_AshStallInfo|GetZeile) :Role "NewEnumerator1" :SizePx 19.0 :Color sText)
-  (Class|BFLAshUI|StyleText :Text (Variables|WBP_AshStallInfo|GetWeide) :Role "NewEnumerator1" :SizePx 17.0 :Color sTextDim))` });
+  (Class|BFLAshUI|StyleText :Text (Variables|WBP_AshStallInfo|GetWeide) :Role "NewEnumerator1" :SizePx 17.0 :Color sTextDim)
+  (Class|BFLAshUI|StyleText :Text (Variables|WBP_AshStallInfo|GetWarnung) :Role "NewEnumerator2" :SizePx 18.0 :Color sRed)
+  (Class|ProgressBar|SetFillColorandOpacity :self (Variables|WBP_AshStallInfo|GetBalken) :FillColorAndOpacity sGold)
+  (Class|ProgressBar|SetStyle :self (Variables|WBP_AshStallInfo|GetBalken) :WidgetStyle (Utilities|Struct|MakeProgressBarStyle :BackgroundImage (Class|BFLAshUI|GetBrush :Name "BarBack") :FillImage (Class|BFLAshUI|GetBrush :Name "BarFill") :MarqueeImage (Class|BFLAshUI|GetBrush :Name "BarFill"))))` });
 await call("compile_blueprint", { blueprint: { refPath: INFO }, warnings_as_errors: true });
 const wv = await call("list_variables", { blueprint: { refPath: W } });
 if (!wv.includes("InfoFenster")) await call("add_object_variable", { blueprint: { refPath: W }, name: "InfoFenster", object_class: { refPath: `${INFO}_C` }, container_type: null });
-for (const v of ["InfoZeile", "InfoWeide"]) if (!wv.includes(v)) await call("add_object_variable", { blueprint: { refPath: W }, name: v, object_class: { refPath: "/Script/UMG.TextBlock" }, container_type: null });
+for (const v of ["InfoZeile", "InfoWeide", "InfoWarnung"]) if (!wv.includes(v)) await call("add_object_variable", { blueprint: { refPath: W }, name: v, object_class: { refPath: "/Script/UMG.TextBlock" }, container_type: null });
+if (!wv.includes("InfoBalken")) await call("add_object_variable", { blueprint: { refPath: W }, name: "InfoBalken", object_class: { refPath: "/Script/UMG.ProgressBar" }, container_type: null });
 for (const n of await call("find_nodes", { graph: { refPath: `${W}:EventGraph` }, title: "" })) await call("delete_node", { node: n });   // Graph gehört nur diesem Fenster
 if (!wv.includes("Sichtbar")) await call("add_variable", { blueprint: { refPath: W }, name: "Sichtbar", type_name: "bool", container_type: null });
 if (!wv.includes("Weiter")) await call("add_object_variable", { blueprint: { refPath: W }, name: "Weiter", object_class: { refPath: "/Script/UMG.Widget" }, container_type: null });
@@ -116,6 +125,16 @@ await fn(W, "FeldSchalten", `(fn FeldSchalten ()
     (Widget|SetVisibility :self ${D("InfoFenster")} :InVisibility "HitTestInvisible")
     (else
       (Widget|SetVisibility :self ${D("InfoFenster")} :InVisibility "Collapsed"))))`);
+if (!(await graphs(W)).includes("WarnungZeigen")) {
+  const graph = await call("add_function_graph", { blueprint: { refPath: W }, graph_name: "WarnungZeigen" });
+  await call("add_function_param", { graph, param_name: "Text", param_type: "string", input_param: true });
+}
+await fn(W, "WarnungZeigen", `(fn WarnungZeigen (Text)
+  (Widget|SetText(Text) :self ${D("InfoWarnung")} :InText (Utilities|Text|ToText(String) Text))
+  (if (Utilities|String|IsEmpty Text)
+    (Widget|SetVisibility :self ${D("InfoWarnung")} :InVisibility "Collapsed")
+    (else
+      (Widget|SetVisibility :self ${D("InfoWarnung")} :InVisibility "HitTestInvisible"))))`);
 await fn(W, "InfoLesen", `(fn InfoLesen ()
   (CallFunction|FeldSchalten)
   (Utilities|IsValid (Variables|State|GetContainerComponent)
@@ -126,7 +145,9 @@ await fn(W, "InfoLesen", `(fn InfoLesen ()
             (bind z (Utilities|Casting|CastToAC_AshZucht :Object k))
             (if (== (Class|ACAshZucht|GetArt :self z) (Utilities|Name|MakeLiteralName "Huhn"))
               (Widget|SetText(Text) :self ${D("InfoZeile")} :InText (Utilities|Text|ToText(String) (Class|ACAshZucht|GetInfoText :self z)))
-              (Widget|SetText(Text) :self ${D("InfoWeide")} :InText (Utilities|Text|ToText(String) (Class|ACAshZucht|GetInfoWeide :self z)))))
+              (Widget|SetText(Text) :self ${D("InfoWeide")} :InText (Utilities|Text|ToText(String) (Class|ACAshZucht|GetInfoWeide :self z)))
+              (Class|ProgressBar|SetPercent :self ${D("InfoBalken")} :Percent (Class|ACAshZucht|GetInfoAnteil :self z))
+              (CallFunction|WarnungZeigen :Text (Class|ACAshZucht|GetInfoWarnung :self z))))
           (:CastFailed))))
     (:"Is Not Valid")))`);
 await fn(W, "TitelSetzen", `(fn TitelSetzen ()
@@ -153,6 +174,8 @@ await call("write_graph_dsl", { graph: { refPath: `${W}:EventGraph` }, code: `(e
   (Variables|Default|SetInfoFenster w)
   (Variables|Default|SetInfoZeile (Class|WBPAshStallInfo|GetZeile :self w))
   (Variables|Default|SetInfoWeide (Class|WBPAshStallInfo|GetWeide :self w))
+  (Variables|Default|SetInfoBalken (Class|WBPAshStallInfo|GetBalken :self w))
+  (Variables|Default|SetInfoWarnung (Class|WBPAshStallInfo|GetWarnung :self w))
   (UserInterface|Viewport|SetAnchorsinViewport :self w :Anchors (Utilities|Struct|MakeAnchors :Minimum (Math|Vector2D|MakeVector2D :X 0.5 :Y 0.3) :Maximum (Math|Vector2D|MakeVector2D :X 0.5 :Y 0.3)))
   (UserInterface|Viewport|SetAlignmentinViewport :self w :Alignment (Math|Vector2D|MakeVector2D :X 0.5 :Y 0.5))
   (UserInterface|Viewport|AddtoViewport :self w :ZOrder 5)
