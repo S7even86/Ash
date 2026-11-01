@@ -33,24 +33,31 @@ Kein Blueprint unter `Ash/Content/Ash` verweist auf den Musikmanager oder die ES
 
 **Nicht verwenden:** `Far_Out_-_Overdrive` und drei `Slleepwalker`-Titel im AGLS-Ordner tragen die Namen fremder Musiker. Eine Spielfreigabe ist nicht belegt.
 
-## 4. Gekauft, aber nicht heruntergeladen
+## 4. Fab-Pakete
 
-Diese 12 Pakete stehen in der Fab-Liste, liegen aber auf keiner Platte. Titelzahl und Laufzeit sind deshalb unbekannt.
+**Hörseite:** `G:\AshLager\Hoerprobe\index.html` zeigt alle ausgelesenen Stücke mit Urteils-Knöpfen. Sie bleibt lokal, weil die Musik Lizenzware ist. Neu erzeugen: `python -X utf8 Tools/hoerprobe.py --pruefen`.
+
+Am 01.11. neu ins Lager geholt:
+
+| Paket | Lager-Ordner | Hersteller | Lizenz | Stücke | Laufzeit |
+|---|---|---|---|---|---|
+| Dark Dungeon Ambient Music (Ultra Pack 1) | `Dark_Dungeon_Music_1` | juanjo_sound | Personal | 50 | 3:44 h |
+| Fantasy Music and Ambience (Dark & Emotional) | `Fantasy_Music_Ambience` | juanjo_sound | Personal | 8 | 33 min |
+| Fantasy Game Music – The Shimmering Expanse | `Shimmering_Expanse` | juanjo_sound | Personal | 20 | 32 min |
+| Dark Fantasy Music | `Demons_Realm` | MaxStack Music | Personal | 6 | 31 min |
+| Sound Phenomenon Fantasy Orchestra | `FantasyOrchestral` | Taylor Brook Music | Personal, Professional, UE-Marktplatz | 9 | 20 min |
+| Free Action RPG Music Pack | `ARPGMusicPack` | Chimera Forge Productions | CC-BY | 10 | 20 min |
+| Echo Fragments (eher Sci-Fi) | `EchoFragments` | Armazi Sounds | Personal | 6 | 14 min |
+
+Noch nicht im Lager:
 
 | Paket | Hersteller | Lizenz | Erster Eindruck nach Titel |
 |---|---|---|---|
-| Sound Phenomenon Fantasy Orchestra | Taylor Brook Music | Personal, Professional, UE-Marktplatz | Konzept nennt es als Hauptquelle; Launcher führte es bis UE 5.4 |
-| Dark Fantasy Music | MaxStack Music | Personal | passend |
-| Fantasy Music and Ambience (Dark & Emotional) | juanjo_sound | Personal | passend |
-| Dark Dungeon Ambient Music (Ultra Pack 1) | juanjo_sound | Personal | passend |
 | Ambient Music Pack | juanjo_sound | Personal | passend |
-| Fantasy Game Music – The Shimmering Expanse | juanjo_sound | Personal | prüfen |
 | Atmospheric Worlds (No AI) | MarikaSchanz | Personal | prüfen |
 | RPG Music Pack: Starter Pack I | Owl Theory Music | Personal | prüfen |
 | Fantasy Music Collection FREE | Wiktoria Zac | CC-BY | prüfen |
-| Free Action RPG Music Pack | Chimera Forge Productions | CC-BY | Kampf |
 | Path of Adventure | Kounine | CC-BY | eher nicht, JRPG |
-| Echo Fragments | Armazi Sounds | Personal | eher nicht, Sci-Fi |
 
 CC-BY heißt: Der Urheber muss in den Credits stehen. Personal gilt laut `asset-inventory.md` bis 100.000 $ Jahresumsatz.
 
@@ -69,4 +76,8 @@ CC-BY heißt: Der Urheber muss in den Credits stehen. Personal gilt laut `asset-
 
 ## Neue Musikquellen
 
-Im Netz wurden keine neuen Quellen gesucht. Das Lager und die 12 Fab-Pakete sollten zuerst angehört werden.
+Im Netz wurden keine neuen Quellen gesucht. Zuerst die Stücke auf der Hörseite anhören.
+
+## Technik der Hörseite
+
+Unreal legt Wellen in `.uasset` teils roh, teils gepackt ab: Oodle als äußere Hülle, darin bei einigen die Kennung `0xFFFF` („Oodle Wave“, Filter `uewav_decode16` aus `Engine/Source/Runtime/UEWavComp`). Einfach die Kennung umzuschreiben ergibt Rauschen. `Tools/hoerprobe.py` entpackt beides ohne Editor und misst danach jedes Stück auf Rauschen.

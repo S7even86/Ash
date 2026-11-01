@@ -181,6 +181,7 @@ Beim Wechsel Bogen → Schwert: Archiv-Umzug fertiger Unterlagen nach `docs/arch
 
 ## Fertig (kurz, neueste oben)
 
+- 01.11. **Musik-Hörseite gebaut:** 7 weitere Fab-Musikpakete im Lager, `Tools/hoerprobe.py` liest die Musik ohne Editor aus; 191 Stücke, 8 h 41 min, lokal unter `G:\AshLager\Hoerprobe\index.html`. Bewertung durch S7even offen, nichts in Ash eingebaut → [Musik-Quellen](reference/musik-quellen.md)
 - 01.11. **Musik-Bestand gesichtet:** alle Laufwerke, Lager und Fab-Liste durchsucht, nichts eingebaut. Rund 2,4 Stunden auf den Platten, 12 weitere Fab-Pakete nicht heruntergeladen; Lizenz für erzeugte Musik ungeklärt → [Musik-Quellen](reference/musik-quellen.md)
 - 01.11. **Skill `video-analyse` angelegt:** `yt-dlp` und `ffmpeg` per winget installiert; `aufbereiten.py` erzeugt aus einem YouTube-Link Untertitel, Bilder, Übersichtsbögen und einen Index mit Zeitstempeln. Probelauf mit einem 19-Sekunden-Video grün, auch mit Abschnitt; Praxisprobe mit einem 18-Minuten-Tutorial bestanden (Knoten und Werte lesbar, einzelne Bilder bei Kamerafahrten verwischt). Whisper für Videos ohne Untertitel ist nicht installiert.
 
