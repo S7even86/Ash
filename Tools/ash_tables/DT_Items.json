@@ -7,7 +7,7 @@
 			"RowName": "Component_Fiber"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"8B4DE5534D7C5E0A5EB5BD995B13FF3A\", \"Delicately collected strands of plant. Perfect for making thread, cloth or rope.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fiber.T_Icon_Fiber'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Fiber.T_AshIcon_Component_Fiber'",
 		"ItemClass": "None",
 		"MaxStack": 200,
 		"MaxCharges": 0,
@@ -98,7 +98,7 @@
 			"RowName": "Component_Wood"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"5AB6194249B4D18C6DB021BBC726F78C\", \"Strong and reliable part of a tree. Used in crafting. This one is an excellent fuel.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Wood.T_Icon_Wood'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Wood.T_AshIcon_Component_Wood'",
 		"ItemClass": "None",
 		"MaxStack": 100,
 		"MaxCharges": 0,
@@ -292,7 +292,7 @@
 			"RowName": "Component_Coal"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"75C22CD147C435AECEF59C81DAAE1496\", \"A product of wood combustion.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Charcoal.T_Icon_Charcoal'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Coal.T_AshIcon_Component_Coal'",
 		"ItemClass": "None",
 		"MaxStack": 200,
 		"MaxCharges": 0,
@@ -480,7 +480,7 @@
 			"RowName": "Component_Flint"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"ECEF86E14F3992073F1F5B985127B75C\", \"Very sharp stone.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Flint.T_Icon_Flint'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Flint.T_AshIcon_Component_Flint'",
 		"ItemClass": "None",
 		"MaxStack": 200,
 		"MaxCharges": 0,
@@ -934,7 +934,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_RawMeat"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"90C82D7D456152C24491B89A8D6299D8\", \"Eating raw food will sate hunger, but is unhealthy for humans.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"27BE70944CE0F29ACBA1D9B8DD15C9CB\", \"Eating raw food will sate hunger, but is unhealthy for humans.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_RawMeat.T_AshIcon_Usable_RawMeat'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -1034,7 +1034,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_CookedMeat"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"CD2859764250A7BD92CF2CA851D766B6\", \"Sates your hunger and provides health while being digested.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"DF71D39C40FE9411E70658B8BD1DB59F\", \"Sates your hunger and provides health while being digested.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_CookedMeat.T_AshIcon_Usable_CookedMeat'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -1134,7 +1134,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_SpoiledMeat"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"A27680F34D923DEFE8AB8694129F8303\", \"Eww... do not eat.This must have a use, right?\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"7A0E3EF0462FCF087D6CF881CEEC052B\", \"Eww... do not eat.This must have a use, right?\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_SpoiledMeat.T_AshIcon_Usable_SpoiledMeat'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -1234,7 +1234,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_BurnedMeat"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"1CF4FC7B4535B30072818AB9F659287F\", \"Crispy crust. Inedible.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"A2BD1046426F2D99A876AC895106B16F\", \"Crispy crust. Inedible.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_BurnedMeat.T_AshIcon_Usable_BurnedMeat'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -1335,7 +1335,7 @@
 			"RowName": "Component_Plank"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"E1A658D548F5804F4A271592EF3AB208\", \"Very valuable building resource. This one is made of wood.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Planks.T_Icon_Planks'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Plank.T_AshIcon_Component_Plank'",
 		"ItemClass": "None",
 		"MaxStack": 100,
 		"MaxCharges": 0,
@@ -1614,7 +1614,7 @@
 			"RowName": "Component_Sand"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"C2CD3FB34F29DF07A18CAC8DF2FD2022\", \"The most common sand. Use it to craft glass. Put some sand in the furnace and wait.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_SandItem.T_Icon_SandItem'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Sand.T_AshIcon_Component_Sand'",
 		"ItemClass": "None",
 		"MaxStack": 100,
 		"MaxCharges": 0,
@@ -1795,7 +1795,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_Pepper"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"838F64B541559356F69DFC9B79B66F34\", \"Hot red pepper.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"6781D7254FA2B1C7FEDBEA8715B82085\", \"Hot red pepper.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_Pepper.T_AshIcon_Usable_Pepper'",
 		"ItemClass": "None",
 		"MaxStack": 50,
@@ -2487,7 +2487,7 @@
 			"RowName": "Component_Jar"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"6A29A6BF413405B57A3966BF344DA517\", \"Simple jar.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Jar.T_Icon_Jar'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Jar.T_AshIcon_Component_Jar'",
 		"ItemClass": "None",
 		"MaxStack": 50,
 		"MaxCharges": 0,
@@ -3048,7 +3048,7 @@
 			"RowName": "Component_Clay"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"DD2EC83B4BB3F84021E626BBA9BA590E\", \"Fresh clay. To get clay you need to take a shovel in your hands and start digging grass.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Clay.T_Icon_Clay'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Clay.T_AshIcon_Component_Clay'",
 		"ItemClass": "None",
 		"MaxStack": 100,
 		"MaxCharges": 0,
@@ -3721,7 +3721,7 @@
 			"RowName": "Component_Glass"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"D346BEB844803C3AA6A314A0760316C1\", \"Transparent. A product of sand melting in a furnace. Used in crafting.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Glass.T_Icon_Glass'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Glass.T_AshIcon_Component_Glass'",
 		"ItemClass": "None",
 		"MaxStack": 100,
 		"MaxCharges": 0,
@@ -4003,7 +4003,7 @@
 			"RowName": "Usable_Scrollofknowledge"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"7F6356584D7938B9420E02A314C3FFEA\", \"This one contains ancient knowledge.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Scroll.T_Icon_Scroll'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_Scrollofknowledge.T_AshIcon_Usable_Scrollofknowledge'",
 		"ItemClass": "None",
 		"MaxStack": 3,
 		"MaxCharges": 0,
@@ -4103,7 +4103,7 @@
 			"RowName": "Usable_Bookofknowledge"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"2225E7EA4407DB2A321EF59D1C63A20E\", \"This one contains ancient knowledge.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Book.T_Icon_Book'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_Bookofknowledge.T_AshIcon_Usable_Bookofknowledge'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -4203,7 +4203,7 @@
 			"RowName": "Component_Ancientknowledge"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"BD6719C54827E7DE14D9AF81CD217EB2\", \"A clay tablet that contains useful information.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_AncientKnowledge.T_Icon_AncientKnowledge'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Ancientknowledge.T_AshIcon_Component_Ancientknowledge'",
 		"ItemClass": "None",
 		"MaxStack": 5,
 		"MaxCharges": 0,
@@ -4475,7 +4475,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_StoneHatchet"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"95136D9C40491259C2162CAFFBD5E20E\", \"A sharp stone hatchet for harvesting wood from trees.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"B4A5168049D7D4E6A91AEF85CC54C953\", \"A sharp stone hatchet for harvesting wood from trees.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StoneHatchet.T_AshIcon_Tool_StoneHatchet'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -4650,7 +4650,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_StonePickaxe"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"6AE909BF43CAC2709B7744999B898CB7\", \"A large stone pickaxe for harvesting stone, flint, ore and etc.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"81B447FB41743B80E01C8A8DCCA34F53\", \"A large stone pickaxe for harvesting stone, flint, ore and etc.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StonePickaxe.T_AshIcon_Tool_StonePickaxe'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -4825,7 +4825,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_MetalHatchet"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"1C90B0BE45EF6F7A8530FC87646BBB95\", \"A sharp metal hatchet for harvesting wood from trees.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"7314F31B426B8AD273D3C7B6F23DF61F\", \"A sharp metal hatchet for harvesting wood from trees.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalHatchet.T_AshIcon_Tool_MetalHatchet'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5000,7 +5000,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_MetalPickaxe"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"8346623E4BE575B92CFBCC8B22DB13E0\", \"A large metal pickaxe for harvesting stone, flint, ore and etc.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"CE302F4E48A02853AE00BC923FF9EA00\", \"A large metal pickaxe for harvesting stone, flint, ore and etc.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalPickaxe.T_AshIcon_Tool_MetalPickaxe'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5175,7 +5175,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_Mallet"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"A4D42113407097A2DDC05DBFC6DDF4C1\", \"Sturdy wooden mallet. Used for repairing and improving buildings.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"878A8FE84811D974FAF9399D2AABB587\", \"Sturdy wooden mallet. Used for repairing and improving buildings.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_Mallet.T_AshIcon_Tool_Mallet'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5339,7 +5339,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_Shovel"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"733598374669A33048E30E8BFE64853D\", \"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"9623526A44739E694C455E9CC4A525FB\", \"Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_Shovel.T_AshIcon_Tool_Shovel'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5481,7 +5481,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_SharpStone"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"9A3DDEF546A06045F80AF49634DDA6BD\", \"A sharp stone for harvesting resources.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"1276E4A5461543BB94AF328E6A041638\", \"A sharp stone for harvesting resources.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_SharpStone.T_AshIcon_Tool_SharpStone'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -5653,7 +5653,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Sword"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"0AFDB24744AF1A6F8F92138958671BBC\", \"Metal curved sword. The undisputed ruler of short-range combat.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"B4CE25B34E97756823976FA8602CCA58\", \"Metal curved sword. The undisputed ruler of short-range combat.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Sword.T_AshIcon_Weapon_Sword'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -7376,7 +7376,7 @@
 			"RowName": "Building_CompostBin"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"734F8A054683571D881A5591A0624ACC\", \"A large bin for increasing the rate of food decay.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_CompostBin.T_Icon_CompostBin'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_CompostBin.T_AshIcon_Building_CompostBin'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -7600,7 +7600,7 @@
 			"RowName": "Building_Dummy"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"148BCF874B5615506E564ABFDA37FC24\", \"Used for training and weapon damage testing.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Dummy.T_Icon_Dummy'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Dummy.T_AshIcon_Building_Dummy'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -7712,7 +7712,7 @@
 			"RowName": "Building_PressBarrel"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"3B7FE1FA4910FB114C5537B5DE76415F\", \"Used to create a liquid.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_PressBarrel.T_Icon_PressBarrel'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_PressBarrel.T_AshIcon_Building_PressBarrel'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -7936,7 +7936,7 @@
 			"RowName": "Building_Furnace"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"210646064E7C321CD1CC988D00986E13\", \"Requires wood, palm leafs and etc, to activate. Put unrefined resources in this to refine them.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Furnace.T_Icon_Furnace'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Furnace.T_AshIcon_Building_Furnace'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -8160,7 +8160,7 @@
 			"RowName": "Building_MillStone"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"91FEB5ED40D61BBC49E6619E5D93506B\", \"This advanced stone contraption can be used to grind resources into new substances.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Millstone.T_Icon_Millstone'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_MillStone.T_AshIcon_Building_MillStone'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -8272,7 +8272,7 @@
 			"RowName": "Building_Mortar"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"19E0D9124FC47044EF094DBA7EF2BEC9\", \"This simple stone contraption can be used to grind resources into new substances.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Mortar.T_Icon_Mortar'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Mortar.T_AshIcon_Building_Mortar'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -8383,7 +8383,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Building_Chest"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"83A504C946FA2D7903F3E79B3EE08A0B\", \"A small chest to store goods in.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Building_Chest.Desc\", \"Aus Stöcken gebunden und mit Stroh gedeckt. Bietet zehn Plätze, mehr braucht es am Anfang nicht.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Chest.T_AshIcon_Building_Chest'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -8485,7 +8485,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "None"
 		},
-		"Weight": 3,
+		"Weight": 8,
 		"UseAbilityClass": "None"
 	},
 	{
@@ -8495,8 +8495,8 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Building_StorageChest"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"23742E6D49C27BD809AA31902C321EBD\", \"Big and reliable metal chest to store goods in.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_StorageChest_2.T_Icon_StorageChest_2'",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Building_StorageChest.Desc\", \"Schwere Truhe aus Hartholz mit Eisenbeschlägen. Bietet vierzig Plätze.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_StorageChest.T_AshIcon_Building_StorageChest'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -8597,7 +8597,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "None"
 		},
-		"Weight": 5,
+		"Weight": 25,
 		"UseAbilityClass": "None"
 	},
 	{
@@ -10298,7 +10298,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_WoodenSpear"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"72ADB1CF490620C1B7D1A1B682566C31\", \"Simple wooden spear. An easily made melee weapon.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"190799A44D80D9A7E0908CA00359503F\", \"Simple wooden spear. An easily made melee weapon.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_WoodenSpear.T_AshIcon_Weapon_WoodenSpear'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -13765,7 +13765,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Tool_StoneShovel"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"F77CCF3342D9DB9AC2BD8682624555B3\", \"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"A8C06E5B4DFD7613E121C5BB8BAA356A\", \"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Tool_StoneShovel.T_AshIcon_Tool_StoneShovel'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -17004,7 +17004,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Metal_Axe"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"D0461427446FF59A9EE79B95ADD0E91D\", \"Reliable and very heavy metal boarding axe.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"7285728B420CD9FFF6F9BC87CC2A592E\", \"Reliable and very heavy metal boarding axe.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Metal_Axe.T_AshIcon_Weapon_Metal_Axe'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -18157,7 +18157,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Torch"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"E7EE3CA94DFB920484DA0E80262477A6\", \"Your best friend in the dark. Handmade one. Provides light.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"55C9C79D4A631DB896D7B7A11B64FFDF\", \"Your best friend in the dark. Handmade one. Provides light.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Torch.T_AshIcon_Weapon_Torch'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -18973,7 +18973,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Weapon_Bow"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"C0E6EFAB48885570C4F4448A194173A1\", \"Masters of the bow often is more dangerous than a man with a rifle.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"C62B49974B6575FDC84CF08245BE84A4\", \"Masters of the bow often is more dangerous than a man with a rifle.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Weapon_Bow.T_AshIcon_Weapon_Bow'",
 		"ItemClass": "None",
 		"MaxStack": 1,
@@ -19120,7 +19120,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Ammo_Arrow"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"A4FE7FDC4EEEC1F544ADDC99785E576F\", \"A basic arrow with a flint arrowhead. If it doesn\\'t break, you can recover your ammo.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"AB94ADA140EEFF735CF2AEB153512F33\", \"A basic arrow with a flint arrowhead. If it doesn\\'t break, you can recover your ammo.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ammo_Arrow.T_AshIcon_Ammo_Arrow'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -24237,7 +24237,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Component_Corn"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"8719B0884F90D709C441318987FA4F6C\", \"This grain plant grows best in open, fertile areas. It can be eaten by the cob but more clever chefs will think of other options.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"E603A8F24DECB17CAA4F17A725C024A9\", \"This grain plant grows best in open, fertile areas. It can be eaten by the cob but more clever chefs will think of other options.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Corn.T_AshIcon_Component_Corn'",
 		"ItemClass": "None",
 		"MaxStack": 50,
@@ -24342,7 +24342,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Component_Beet"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"E98C42204FBC982CFC2BB1B9AF72E2B7\", \"Juicy and tasty beets that can be eaten raw or cooked.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"B5CAAFDF46CDFAF28BCF208D7679837A\", \"Juicy and tasty beets that can be eaten raw or cooked.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Beet.T_AshIcon_Component_Beet'",
 		"ItemClass": "None",
 		"MaxStack": 50,
@@ -24447,7 +24447,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Component_Pumpkin"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"E1B72AF0478FFAEB7F4E73A14C6DA31E\", \"Comes in handy for Halloween and cooking. But you can also eat it raw.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"920535B24E8D43F60BBB8BBB39EE3DDC\", \"Comes in handy for Halloween and cooking. But you can also eat it raw.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Pumpkin.T_AshIcon_Component_Pumpkin'",
 		"ItemClass": "None",
 		"MaxStack": 50,
@@ -24552,7 +24552,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Component_Cabbage"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"611D079746EBC358DFB04F989BB5DED8\", \"A vitamin-rich vegetable. The least favorite treat of little pirates!\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"3C03FD6F4E94FA2A362330B33BD56E59\", \"A vitamin-rich vegetable. The least favorite treat of little pirates!\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Cabbage.T_AshIcon_Component_Cabbage'",
 		"ItemClass": "None",
 		"MaxStack": 50,
@@ -24661,7 +24661,7 @@
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_WateringCan.T_AshIcon_Usable_WateringCan'",
 		"ItemClass": "None",
 		"MaxStack": 1,
-		"MaxCharges": 300,
+		"MaxCharges": 20,
 		"MaxDurability": 0,
 		"StaticMeshes":
 		{
@@ -24988,8 +24988,8 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Building_Mannequin"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"75E3BB7A41814926D3EDBC8E498A3837\", \"A wooden mannequin for clothes. Are you not planning to open a store? Hm?\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_JessDummy.T_Icon_JessDummy'",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Building_Mannequin.Desc\", \"Holzpuppe auf einer Scheibe. Trägt die Kleidung, die du ihr anziehst, und jeder kann sie sehen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Mannequin.T_AshIcon_Building_Mannequin'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -25090,7 +25090,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "None"
 		},
-		"Weight": 5,
+		"Weight": 12,
 		"UseAbilityClass": "None"
 	},
 	{
@@ -25663,7 +25663,7 @@
 			"RowName": "Building_WaterStorage"
 		},
 		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"B46AE19F449C62ADE2F48BA18023219D\", \"It is used for automatic creation of water bottles.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_WaterStorage.T_Icon_WaterStorage'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_WaterStorage.T_AshIcon_Building_WaterStorage'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -25774,7 +25774,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_Egg"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"C71013D243159C2FC18C2FB16FD5D7E7\", \"Chicken egg. A chicken can grow out of it under certain conditions.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"199C4CAB41474477855334986C4CF92E\", \"Chicken egg. A chicken can grow out of it under certain conditions.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_Egg.T_AshIcon_Usable_Egg'",
 		"ItemClass": "None",
 		"MaxStack": 5,
@@ -25862,7 +25862,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Component_ShreddedCorn"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"7EDDB764430A2B991167479369483292\", \"Shredded corn. Perfect food for chickens.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"1F20C45E4103C17BEB7CC5B283F79936\", \"Shredded corn. Perfect food for chickens.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_ShreddedCorn.T_AshIcon_Component_ShreddedCorn'",
 		"ItemClass": "None",
 		"MaxStack": 1000,
@@ -27602,7 +27602,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_Fish_1"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"F04C64BA4EC1A46BC7C827B33571BC6D\", \"Eating raw fish will sate hunger, but is unhealthy for humans.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"73373019491E270795CC22B43654E3D9\", \"Eating raw fish will sate hunger, but is unhealthy for humans.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_Fish_1.T_AshIcon_Usable_Fish_1'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -27702,7 +27702,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_Fish_2"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"D82B06D742D437E009E52B9243926DDF\", \"Eating raw fish will sate hunger, but is unhealthy for humans.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"694B69E54F75B23D920CF79093CDAEFE\", \"Eating raw fish will sate hunger, but is unhealthy for humans.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_Fish_2.T_AshIcon_Usable_Fish_2'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -28002,7 +28002,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_CookedFish_1"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"6287BC75483048FB771335A5A1217B6D\", \"Sates your hunger and provides health while being digested.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"BBBA3D3246BE4C6CF4CD58A82F5511B1\", \"Sates your hunger and provides health while being digested.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_CookedFish_1.T_AshIcon_Usable_CookedFish_1'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -28102,7 +28102,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_CookedFish_2"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"3E304C48465285E4C3387D9624E2FBF1\", \"Sates your hunger and provides health while being digested.\")",
+		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"24EAFD22443BE1ED5E6845ACFD28E6AA\", \"Sates your hunger and provides health while being digested.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_CookedFish_2.T_AshIcon_Usable_CookedFish_2'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -29649,7 +29649,7 @@
 			"RowName": "Ash_Wood_Oak"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Wood_Oak.Desc\", \"Hartes Holz von Eiche und Buche. Die Gerbstoffe der Eiche machen aus Fell Leder.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Planks.T_Icon_Planks'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Wood_Oak.T_AshIcon_Ash_Wood_Oak'",
 		"ItemClass": "None",
 		"MaxStack": 100,
 		"MaxCharges": 0,
@@ -29837,7 +29837,7 @@
 			"RowName": "Ash_Herb_Yarrow"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Herb_Yarrow.Desc\", \"Heilkraut mit weißen Dolden. Stillt Blutungen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_BlueFlowers.T_Icon_BlueFlowers'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Herb_Yarrow.T_AshIcon_Ash_Herb_Yarrow'",
 		"ItemClass": "None",
 		"MaxStack": 50,
 		"MaxCharges": 0,
@@ -29928,7 +29928,7 @@
 			"RowName": "Ash_Herb_Nettle"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Herb_Nettle.Desc\", \"Brennt auf der Haut, stärkt aber den Körper. Ihre Fasern lassen sich verspinnen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_RedFlowers.T_Icon_RedFlowers'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Herb_Nettle.T_AshIcon_Ash_Herb_Nettle'",
 		"ItemClass": "None",
 		"MaxStack": 50,
 		"MaxCharges": 0,
@@ -30019,7 +30019,7 @@
 			"RowName": "Ash_Herb_Moss"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Herb_Moss.Desc\", \"Weiches Waldmoos. Saugt Blut und Wasser auf.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_PalmLeaf.T_Icon_PalmLeaf'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Herb_Moss.T_AshIcon_Ash_Herb_Moss'",
 		"ItemClass": "None",
 		"MaxStack": 50,
 		"MaxCharges": 0,
@@ -30110,7 +30110,7 @@
 			"RowName": "Ash_Berries"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Berries.Desc\", \"Süße Brombeeren vom Waldrand. Stillen den Hunger ein wenig und verderben schnell.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pepper.T_Icon_Pepper'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Berries.T_AshIcon_Ash_Berries'",
 		"ItemClass": "None",
 		"MaxStack": 20,
 		"MaxCharges": 0,
@@ -30210,7 +30210,7 @@
 			"RowName": "Ash_Fur"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Fur.Desc\", \"Dichtes Tierfell. Wärmt, muss für Leder aber gegerbt werden.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Carpet_003.T_Icon_Carpet_003'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Fur.T_AshIcon_Ash_Fur'",
 		"ItemClass": "None",
 		"MaxStack": 20,
 		"MaxCharges": 0,
@@ -30301,7 +30301,7 @@
 			"RowName": "Ash_Sinew"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Sinew.Desc\", \"Zähe Tiersehne. Für Bogensehnen und Bindungen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fiber.T_Icon_Fiber'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Sinew.T_AshIcon_Ash_Sinew'",
 		"ItemClass": "None",
 		"MaxStack": 50,
 		"MaxCharges": 0,
@@ -30392,7 +30392,7 @@
 			"RowName": "Ash_Bone"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Bone.Desc\", \"Tierknochen. Material für Messer und Werkzeuge.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bones.T_Icon_Bones'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Bone.T_AshIcon_Ash_Bone'",
 		"ItemClass": "None",
 		"MaxStack": 50,
 		"MaxCharges": 0,
@@ -30483,7 +30483,7 @@
 			"RowName": "Ash_Linen"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Linen.Desc\", \"Grob gewebtes Leinen aus Pflanzenfasern.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Cloth.T_Icon_Cloth'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Linen.T_AshIcon_Ash_Linen'",
 		"ItemClass": "None",
 		"MaxStack": 50,
 		"MaxCharges": 0,
@@ -30574,7 +30574,7 @@
 			"RowName": "Ash_Wool"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Wool.Desc\", \"Gesponnene Wolle. Hält warm, auch wenn sie feucht ist.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Cloth.T_Icon_Cloth'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Wool.T_AshIcon_Ash_Wool'",
 		"ItemClass": "None",
 		"MaxStack": 50,
 		"MaxCharges": 0,
@@ -30665,7 +30665,7 @@
 			"RowName": "Ash_Leather"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Leather.Desc\", \"Gegerbtes Fell. Zäh und wetterfest.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Carpet_005.T_Icon_Carpet_005'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Leather.T_AshIcon_Ash_Leather'",
 		"ItemClass": "None",
 		"MaxStack": 50,
 		"MaxCharges": 0,
@@ -30756,7 +30756,7 @@
 			"RowName": "Ash_Bandage"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Bandage.Desc\", \"Leinenstreifen mit Schafgarbe. Stillt Blutungen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Healing.T_Icon_Healing'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Bandage.T_AshIcon_Ash_Bandage'",
 		"ItemClass": "None",
 		"MaxStack": 10,
 		"MaxCharges": 0,
@@ -30765,7 +30765,7 @@
 		{
 			"Drop":
 			{
-				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Bottle_001.SM_Bottle_001'"
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Ash/Items/Potions/HerbalDrink/SM_AshHerbalDrink_001.SM_AshHerbalDrink_001'"
 			}
 		},
 		"SkeletalMeshes":
@@ -31037,7 +31037,7 @@
 			"RowName": "Ash_Bedroll"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Bedroll.Desc\", \"Zusammengerollte Felle. Schlafen und Speichern in der Wildnis, aber kein fester Wiedereinstieg nach dem Tod.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bed.T_Icon_Bed'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Bedroll.T_AshIcon_Ash_Bedroll'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 0,
@@ -32009,7 +32009,7 @@
 			"RowName": "Ash_Stick"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Stick.Desc\", \"Gerader, trockener Ast aus dem Gebüsch. Für Werkzeugstiele, Fackeln und zum Feuermachen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Wood.T_Icon_Wood'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Stick.T_AshIcon_Ash_Stick'",
 		"ItemClass": "None",
 		"MaxStack": 100,
 		"MaxCharges": 0,
@@ -46303,7 +46303,7 @@
 			"RowName": "Ash_Straw"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Straw.Desc\", \"Gebündelte trockene Halme. Deckt Dächer und brennt gut.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_PalmLeaf.T_Icon_PalmLeaf'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Straw.T_AshIcon_Ash_Straw'",
 		"ItemClass": "None",
 		"MaxStack": 100,
 		"MaxCharges": 0,
@@ -46506,7 +46506,7 @@
 			"RowName": "Ash_ClayJug"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_ClayJug.Desc\", \"Gebrannter Krug aus Lehm. Fasst 5 Schlucke.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pot_001.T_Icon_Pot_001'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_ClayJug.T_AshIcon_Ash_ClayJug'",
 		"ItemClass": "None",
 		"MaxStack": 1,
 		"MaxCharges": 5,
@@ -46612,7 +46612,7 @@
 			"RowName": "Ash_ClayJug_Raw"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_ClayJug_Raw.Desc\", \"Aus Lehm geformt. Wird am Lagerfeuer oder im Ofen gebrannt.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Clay.T_Icon_Clay'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_ClayJug_Raw.T_AshIcon_Ash_ClayJug_Raw'",
 		"ItemClass": "None",
 		"MaxStack": 5,
 		"MaxCharges": 0,
@@ -53132,7 +53132,7 @@
 			"RowName": "Ash_Wood_Ash"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Wood_Ash.Desc\", \"Zähes helles Holz der Esche. Splittert nicht und eignet sich für Werkzeugstiele.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Planks.T_Icon_Planks'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Wood_Ash.T_AshIcon_Ash_Wood_Ash'",
 		"ItemClass": "None",
 		"MaxStack": 100,
 		"MaxCharges": 0,
@@ -61199,7 +61199,7 @@
 			"RowName": "Ash_Resin"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Resin.Desc\", \"Klebriges Fichtenharz. Hält Pfeilspitzen fest und brennt lange – Grundlage für Feuerpfeile.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Sugar.T_Icon_Sugar'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Resin.T_AshIcon_Ash_Resin'",
 		"ItemClass": "None",
 		"MaxStack": 50,
 		"MaxCharges": 0,
@@ -61290,7 +61290,7 @@
 			"RowName": "Ash_Herb_Aconite"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Herb_Aconite.Desc\", \"Hohe Staude mit violetten Blütenhelmen. Hochgiftig – Grundlage für Giftpfeile.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_BlueFlowers.T_Icon_BlueFlowers'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Herb_Aconite.T_AshIcon_Ash_Herb_Aconite'",
 		"ItemClass": "None",
 		"MaxStack": 50,
 		"MaxCharges": 0,
@@ -61381,7 +61381,7 @@
 			"RowName": "Ash_Berries_Blueberry"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Berries_Blueberry.Desc\", \"Kleine blaue Beeren aus dem Unterholz. Stillen den Hunger ein wenig und verderben schnell.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pepper.T_Icon_Pepper'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Berries_Blueberry.T_AshIcon_Ash_Berries_Blueberry'",
 		"ItemClass": "None",
 		"MaxStack": 20,
 		"MaxCharges": 0,
@@ -61481,7 +61481,7 @@
 			"RowName": "Ash_Berries_Raspberry"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Berries_Raspberry.Desc\", \"Weiche rote Beeren an dornigen Ruten. Stillen den Hunger ein wenig und verderben schnell.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pepper.T_Icon_Pepper'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Berries_Raspberry.T_AshIcon_Ash_Berries_Raspberry'",
 		"ItemClass": "None",
 		"MaxStack": 20,
 		"MaxCharges": 0,
@@ -61581,7 +61581,7 @@
 			"RowName": "Ash_Berries_Spoiled"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Berries_Spoiled.Desc\", \"Matschig und sauer. Besser nicht essen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pepper.T_Icon_Pepper'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Berries_Spoiled.T_AshIcon_Ash_Berries_Spoiled'",
 		"ItemClass": "None",
 		"MaxStack": 20,
 		"MaxCharges": 0,
@@ -61681,7 +61681,7 @@
 			"RowName": "Ash_Mushroom_Porcini"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Mushroom_Porcini.Desc\", \"Fester, nussiger Speisepilz aus dem Nadelwald. Macht satt, verdirbt aber bald.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pepper.T_Icon_Pepper'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Mushroom_Porcini.T_AshIcon_Ash_Mushroom_Porcini'",
 		"ItemClass": "None",
 		"MaxStack": 20,
 		"MaxCharges": 0,
@@ -61781,7 +61781,7 @@
 			"RowName": "Ash_Mushroom_Honey"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Mushroom_Honey.Desc\", \"Honiggelbe Pilze in Büscheln am Totholz. Essbar, verdirbt aber bald.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pepper.T_Icon_Pepper'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Mushroom_Honey.T_AshIcon_Ash_Mushroom_Honey'",
 		"ItemClass": "None",
 		"MaxStack": 20,
 		"MaxCharges": 0,
@@ -61881,7 +61881,7 @@
 			"RowName": "Ash_Mushroom_FlyAgaric"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Mushroom_FlyAgaric.Desc\", \"Roter Hut mit weißen Tupfen. Giftig – nicht essen. Zutat für Tränke und Gifte.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_RedFlowers.T_Icon_RedFlowers'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Mushroom_FlyAgaric.T_AshIcon_Ash_Mushroom_FlyAgaric'",
 		"ItemClass": "None",
 		"MaxStack": 20,
 		"MaxCharges": 0,
@@ -61972,7 +61972,7 @@
 			"RowName": "Ash_Mushroom_Spoiled"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Mushroom_Spoiled.Desc\", \"Schleimig und übel riechend. Besser nicht essen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pepper.T_Icon_Pepper'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Mushroom_Spoiled.T_AshIcon_Ash_Mushroom_Spoiled'",
 		"ItemClass": "None",
 		"MaxStack": 20,
 		"MaxCharges": 0,
@@ -62072,7 +62072,7 @@
 			"RowName": "Ash_Flax"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Flax.Desc\", \"Lange, feste Stängel. Daraus werden Leinen und Schnur.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fiber.T_Icon_Fiber'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Flax.T_AshIcon_Ash_Flax'",
 		"ItemClass": "None",
 		"MaxStack": 100,
 		"MaxCharges": 0,
@@ -62163,7 +62163,7 @@
 			"RowName": "Ash_Hemp"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Hemp.Desc\", \"Zähe Hanfstängel. Ihre Fasern geben starke Schnüre und Seile.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fiber.T_Icon_Fiber'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Hemp.T_AshIcon_Ash_Hemp'",
 		"ItemClass": "None",
 		"MaxStack": 100,
 		"MaxCharges": 0,
@@ -62254,7 +62254,7 @@
 			"RowName": "Ash_PlantString"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_PlantString.Desc\", \"Gedrehte Schnur aus Hanf oder Flachs. Ersatz für Tiersehne bei Bögen und Bindungen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fiber.T_Icon_Fiber'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_PlantString.T_AshIcon_Ash_PlantString'",
 		"ItemClass": "None",
 		"MaxStack": 50,
 		"MaxCharges": 0,
@@ -77397,5 +77397,5167 @@
 		},
 		"Weight": 0.35,
 		"UseAbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/Potions/BP_Ability_ChangeState_Ash_HerbalPotion_3.BP_Ability_ChangeState_Ash_HerbalPotion_3_C'"
+	},
+	{
+		"Name": "Ash_Cloth_Chain_Head",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Chain_Head"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Chain_Head.Desc\", \"Haube aus Kettengeflecht über einer Stoffkappe.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Chain_Head.T_AshIcon_Ash_Cloth_Chain_Head'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 300,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001.SM_Dropped_Hat_001'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_004.SM_Jess_Dummy_Hat_004'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Head_002.SK_Jess_Head_002'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Head"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 1
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 3
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 2,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Chain_Body",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Chain_Body"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Chain_Body.Desc\", \"Hemd aus Kettengeflecht mit Gambeson darunter.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Chain_Body.T_AshIcon_Ash_Cloth_Chain_Body'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 400,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001.SM_Dropped_Jacket_001'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Chest_004.SM_Jess_Dummy_Chest_004'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Body_002.SK_Jess_Body_002'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Body"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 125
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 15
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxWeight"
+				},
+				"Value": 15
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 15
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 10
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.InventorySlots"
+				},
+				"Value": 6
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 10
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 9,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Chain_Legs",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Chain_Legs"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Chain_Legs.Desc\", \"Beinlinge aus Kettengeflecht.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Chain_Legs.T_AshIcon_Ash_Cloth_Chain_Legs'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 350,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_005.SM_Dropped_Pants_005'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Pants_002.SM_Jess_Dummy_Pants_002'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Pants_004.SK_Jess_Pants_004'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Pants"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 110
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 12
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxWeight"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 3
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 6
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 5,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Chain_Feet",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Chain_Feet"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Chain_Feet.Desc\", \"Lederstiefel mit Kettenschutz.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Chain_Feet.T_AshIcon_Ash_Cloth_Chain_Feet'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 300,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002.SM_Dropped_Boots_002'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_002.SM_Jess_Dummy_Boots_002'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Boots_003.SK_Jess_Boots_003'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Feet.BootDecal"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Feet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 175
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 12
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 8
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 4
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 8
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 2.5,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Chain_Hands",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Chain_Hands"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Chain_Hands.Desc\", \"Handschuhe mit Kettengeflecht.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Chain_Hands.T_AshIcon_Ash_Cloth_Chain_Hands'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 300,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Gloves_002.SM_Dropped_Gloves_002'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Gloves_002.SM_Jess_Dummy_Gloves_002'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Hands_001.SK_Jess_Hands_001'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Hands"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 95
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 8
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 3
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 4
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 1.2,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Paladin_Head",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Paladin_Head"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Paladin_Head.Desc\", \"Geschlossener Plattenhelm.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Paladin_Head.T_AshIcon_Ash_Cloth_Paladin_Head'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 500,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001.SM_Dropped_Hat_001'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_004.SM_Jess_Dummy_Hat_004'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Head_002.SK_Jess_Head_002'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Head"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 1
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 4
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 3.5,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Paladin_Body",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Paladin_Body"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Paladin_Body.Desc\", \"Schwerer Brustpanzer über Wams und Kettenhemd.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Paladin_Body.T_AshIcon_Ash_Cloth_Paladin_Body'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 600,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001.SM_Dropped_Jacket_001'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Chest_004.SM_Jess_Dummy_Chest_004'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Body_002.SK_Jess_Body_002'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Body"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 125
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 15
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxWeight"
+				},
+				"Value": 15
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 15
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 10
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.InventorySlots"
+				},
+				"Value": 6
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 12
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 14,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Paladin_Legs",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Paladin_Legs"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Paladin_Legs.Desc\", \"Beinlinge mit Platten an Knie und Schenkel.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Paladin_Legs.T_AshIcon_Ash_Cloth_Paladin_Legs'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 500,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_005.SM_Dropped_Pants_005'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Pants_002.SM_Jess_Dummy_Pants_002'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Pants_004.SK_Jess_Pants_004'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Pants"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 110
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 12
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxWeight"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 3
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 7
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 7,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Paladin_Feet",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Paladin_Feet"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Paladin_Feet.Desc\", \"Schwere Stiefel mit Stahlkappen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Paladin_Feet.T_AshIcon_Ash_Cloth_Paladin_Feet'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 500,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002.SM_Dropped_Boots_002'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_002.SM_Jess_Dummy_Boots_002'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Boots_003.SK_Jess_Boots_003'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Feet.BootDecal"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Feet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 175
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 12
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 8
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 4
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 8
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 3.5,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Paladin_Hands",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Paladin_Hands"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Paladin_Hands.Desc\", \"Armschienen aus Stahl über Lederhandschuhen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Paladin_Hands.T_AshIcon_Ash_Cloth_Paladin_Hands'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 500,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Gloves_002.SM_Dropped_Gloves_002'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Gloves_002.SM_Jess_Dummy_Gloves_002'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Hands_001.SK_Jess_Hands_001'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Hands"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 95
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 8
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 3
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 4
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 2,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Rogue_HeadB",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Rogue_HeadB"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Rogue_HeadB.Desc\", \"Spitze Kapuze\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Rogue_Head.T_AshIcon_Ash_Cloth_Rogue_Head'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0.4,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001.SM_Dropped_Hat_001'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_004.SM_Jess_Dummy_Hat_004'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Head_002.SK_Jess_Head_002'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash.Attributes.Insulation:4"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Head"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 1
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 1,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Rogue_HeadMask",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Rogue_HeadMask"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Rogue_HeadMask.Desc\", \"Spitze Kapuze mit Tuch vor Mund und Nase.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Rogue_HeadMask.T_AshIcon_Ash_Cloth_Rogue_HeadMask'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 150,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001.SM_Dropped_Hat_001'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_004.SM_Jess_Dummy_Hat_004'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Head_002.SK_Jess_Head_002'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Head"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 1
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 6
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0.5,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Rogue_BodyB",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Rogue_BodyB"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Rogue_BodyB.Desc\", \"Lederwams mit Schuppenschurz\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Rogue_BodyB.T_AshIcon_Ash_Cloth_Rogue_BodyB'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 1.6,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001.SM_Dropped_Jacket_001'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Chest_004.SM_Jess_Dummy_Chest_004'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Body_002.SK_Jess_Body_002'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash.Attributes.Insulation:10"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Body"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 125
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 15
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxWeight"
+				},
+				"Value": 15
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 15
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 10
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.InventorySlots"
+				},
+				"Value": 6
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 1,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Rogue_FeetB",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Rogue_FeetB"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Rogue_FeetB.Desc\", \"Weiche Stiefel bis über den Knöchel.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Rogue_FeetB.T_AshIcon_Ash_Cloth_Rogue_FeetB'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 180,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002.SM_Dropped_Boots_002'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_002.SM_Jess_Dummy_Boots_002'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Boots_003.SK_Jess_Boots_003'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Feet.BootDecal"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Feet"
+				},
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 175
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 12
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 8
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 4
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 6
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0.9,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Civil_Body",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Civil_Body"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Civil_Body.Desc\", \"Grüne Wolljacke\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Civil_Body.T_AshIcon_Ash_Cloth_Civil_Body'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 1,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001.SM_Dropped_Jacket_001'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Chest_004.SM_Jess_Dummy_Chest_004'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Body_002.SK_Jess_Body_002'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash.Attributes.Insulation:8"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Body"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 125
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 15
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxWeight"
+				},
+				"Value": 15
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 15
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 10
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.InventorySlots"
+				},
+				"Value": 6
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 1,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Civil_Legs",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Civil_Legs"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Civil_Legs.Desc\", \"Einfache grüne Hose.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Civil_Legs.T_AshIcon_Ash_Cloth_Civil_Legs'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 120,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_001.SM_Dropped_Pants_001'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Pants_005.SM_Jess_Dummy_Pants_005'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Pants_003.SK_Jess_Pants_003'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Pants"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 40
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 10
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxWeight"
+				},
+				"Value": 10
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 3
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 5
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0.7,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Cloth_Civil_Head",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Cloth_Civil_Head"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Cloth_Civil_Head.Desc\", \"Hut mit hochgeklappter Krempe.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Civil_Head.T_AshIcon_Ash_Cloth_Civil_Head'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 100,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001.SM_Dropped_Hat_001'"
+			},
+			"Dummy":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_004.SM_Jess_Dummy_Hat_004'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+			"Jess":
+			{
+				"SkeletalMeshes_28": "/Script/Engine.SkeletalMesh'/Game/EasySurvivalRPG/Characters/Jess/Meshes/SK_Jess_Head_002.SK_Jess_Head_002'"
+			}
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment.Head"
+				},
+				{
+					"TagName": "EasyRPG.Items.Repairable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items.Equipment"
+				},
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.Armor"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxEnergy"
+				},
+				"Value": 5
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "EasyRPG.Attributes.Base.MaxHealth"
+				},
+				"Value": 1
+			},
+			{
+				"GameplayTag":
+				{
+					"TagName": "Ash.Attributes.Insulation"
+				},
+				"Value": 2
+			}
+		],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0.3,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_TailorBench",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_TailorBench"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_TailorBench.Desc\", \"Schwerer Werktisch mit Schubladen. Hier werden Leinen, Wolle und Leder zu Kleidung genäht.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_TailorBench.T_AshIcon_Ash_Build_TailorBench'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_TailorBench"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 10,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Food_Stew",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Food_Stew"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Food_Stew.Desc\", \"Deftiger Eintopf aus Fleisch und Kohl, im Topf über dem Feuer gegart. Macht satt und gibt beim Verdauen Leben zurück.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Food_Stew.T_AshIcon_Ash_Food_Stew'",
+		"ItemClass": "None",
+		"MaxStack": 5,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBowls/SM_WoodenBowls_00.SM_WoodenBowls_00'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Food"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 8
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": true,
+		"DecayTime": 2400,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Usable_SpoiledMeat"
+		},
+		"Weight": 0.4,
+		"UseAbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_CookedMeat.BP_Ability_ChangeState_CookedMeat_C'"
+	},
+	{
+		"Name": "Ash_Food_VegSoup",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Food_VegSoup"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Food_VegSoup.Desc\", \"Dünne Suppe aus Kohl und Rüben. Stillt den Hunger und wärmt.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Food_VegSoup.T_AshIcon_Ash_Food_VegSoup'",
+		"ItemClass": "None",
+		"MaxStack": 5,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBowls/SM_WoodenBowls_00.SM_WoodenBowls_00'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Food"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 8
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": true,
+		"DecayTime": 2400,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Usable_SpoiledMeat"
+		},
+		"Weight": 0.4,
+		"UseAbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_CookedMeat.BP_Ability_ChangeState_CookedMeat_C'"
+	},
+	{
+		"Name": "Ash_Food_FishSoup",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Food_FishSoup"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Food_FishSoup.Desc\", \"Fisch, im Topf gegart. Stillt den Hunger und gibt beim Verdauen Leben zurück.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Food_FishSoup.T_AshIcon_Ash_Food_FishSoup'",
+		"ItemClass": "None",
+		"MaxStack": 5,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBowls/SM_WoodenBowls_00.SM_WoodenBowls_00'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Food"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 1
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": true,
+		"DecayTime": 2400,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Usable_SpoiledMeat"
+		},
+		"Weight": 0.4,
+		"UseAbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_CookedMeat.BP_Ability_ChangeState_CookedMeat_C'"
+	},
+	{
+		"Name": "Ash_Water_Boiled",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Water_Boiled"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Water_Boiled.Desc\", \"Im Topf abgekochtes Wasser im Becher. Löscht den Durst, ohne krank zu machen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Water_Boiled.T_AshIcon_Ash_Water_Boiled'",
+		"ItemClass": "None",
+		"MaxStack": 5,
+		"MaxCharges": 8,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/Dungeon/Medieval_Tavern_Props/Meshes/SM_Mug_Full.SM_Mug_Full'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Glass/SC_Take_Glass.SC_Take_Glass'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Drink"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable.Rechargeable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 10
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0.4,
+		"UseAbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_WaterJar.BP_Ability_ChangeState_WaterJar_C'"
+	},
+	{
+		"Name": "Ash_Tea_Herbal",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Tea_Herbal"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Tea_Herbal.Desc\", \"Aufguss aus Schafgarbe. Löscht den Durst und heilt ein wenig.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Tea_Herbal.T_AshIcon_Ash_Tea_Herbal'",
+		"ItemClass": "None",
+		"MaxStack": 5,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/Dungeon/Medieval_Tavern_Props/Meshes/SM_Mug_Full.SM_Mug_Full'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Glass/SC_Take_Glass.SC_Take_Glass'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Drink"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 1
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0.4,
+		"UseAbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_HerbalDrink.BP_Ability_ChangeState_HerbalDrink_C'"
+	},
+	{
+		"Name": "Ash_Build_CookingPot",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_CookingPot"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_CookingPot.Desc\", \"Eiserner Kessel an einem Dreibein. Über das Lagerfeuer gestellt, wird daraus eine Feuerstelle mit Topf: Eintopf, Suppen, Tee und abgekochtes Wasser.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_CookingPot.T_AshIcon_Ash_Build_CookingPot'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_CookingPot"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 6,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_TanningRack",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_TanningRack"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_TanningRack.Desc\", \"Holzrahmen mit Schnüren. Hier werden Felle zu Leder gegerbt; solange gegerbt wird, hängt die Haut im Rahmen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_TanningRack.T_AshIcon_Ash_Build_TanningRack'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_TanningRack"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 8,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_Well",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_Well"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_Well.Desc\", \"Gemauerter Brunnen mit Schindeldach. Gibt unbegrenzt Wasser: hier füllt man Trinkschlauch, Tonkrug und Flaschen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Well.T_AshIcon_Ash_Build_Well'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_Well"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 20,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_CharcoalKiln",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_CharcoalKiln"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_CharcoalKiln.Desc\", \"Lehmkuppel mit Steinen. Hier brennt Holz langsam zu Holzkohle für Esse und Stahl; beim Brennen steigt Rauch auf und in der Öffnung glüht das Feuer.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_CharcoalKiln.T_AshIcon_Ash_Build_CharcoalKiln'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_CharcoalKiln"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 25,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_BeeSkep",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_BeeSkep"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_BeeSkep.Desc\", \"Strohkorb auf einem alten Baumstumpf. Gibt man den Bienen Schafgarbe, machen sie daraus Honig und Wachs; solange sie arbeiten, schwärmen sie am Flugloch.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_BeeSkep.T_AshIcon_Ash_Build_BeeSkep'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_BeeSkep"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 15,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Honey",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Honey"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Honey.Desc\", \"Goldener Honig aus dem Bienenkorb. Macht satt, gibt beim Verdauen etwas Leben zurück und verdirbt nicht.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Honey.T_AshIcon_Ash_Honey'",
+		"ItemClass": "None",
+		"MaxStack": 10,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Jars/S_HoneyJar.S_HoneyJar'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Food"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 8
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0.2,
+		"UseAbilityClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/ItemAbilities/BP_Ability_ChangeState_CookedMeat.BP_Ability_ChangeState_CookedMeat_C'"
+	},
+	{
+		"Name": "Ash_Beeswax",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Beeswax"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Beeswax.Desc\", \"Wachswaben aus dem Bienenkorb. Werkstoff für Kerzen und zum Abdichten.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Beeswax.T_AshIcon_Ash_Beeswax'",
+		"ItemClass": "None",
+		"MaxStack": 50,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/Vendor/UltimateFarming/Meshes/SM_Beehive_Frame_Full.SM_Beehive_Frame_Full'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 1
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0.1,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_MasonBench",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_MasonBench"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_MasonBench.Desc\", \"Schwere Balkenbank mit Meißel und Fäustel. Hier entstehen alle Teile für den Steinbau.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_MasonBench.T_AshIcon_Ash_Build_MasonBench'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_MasonBench"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 25,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_Larder",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_Larder"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_Larder.Desc\", \"Regal mit Säcken, Tonkrügen und Zwiebelzöpfen. Was hier lagert, verdirbt viermal langsamer.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Larder.T_AshIcon_Ash_Build_Larder'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_Larder"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 20,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Feather",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Feather"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Feather.Desc\", \"Feder eines Vogels. Für Pfeile, Schreibkiele und Kissen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Feather.T_AshIcon_Ash_Feather'",
+		"ItemClass": "None",
+		"MaxStack": 100,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Cloth_001.SM_Cloth_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Component"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 5
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 0.02,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_Zaun",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_Zaun"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_Zaun.Desc\", \"Geländer von drei Metern mit Pfosten, rastet am nächsten Feld ein.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Fence.T_AshIcon_Ash_Build_Fence'",
+		"ItemClass": "None",
+		"MaxStack": 20,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_Zaun"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 3,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_ZaunTor",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_ZaunTor"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_ZaunTor.Desc\", \"Tor von drei Metern. Offen zählt das Gehege als offen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Fence.T_AshIcon_Ash_Build_Fence'",
+		"ItemClass": "None",
+		"MaxStack": 20,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_ZaunTor"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 3,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_Trog",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_Trog"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_Trog.Desc\", \"Hierher kommt das Futter. Es versorgt nur die Tiere im selben Gehege.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Trog.T_AshIcon_Ash_Build_Trog'",
+		"ItemClass": "None",
+		"MaxStack": 20,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_Trog"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 6,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_Stall",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_Stall"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_Stall.Desc\", \"Großer Stall für alle Zuchttiere, im eingezäunten Gehege. Die Fläche bestimmt, wie viele Tiere hineinpassen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stall.T_AshIcon_Ash_Build_Stall'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_Stall"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 20,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_Zaun_Stein",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_Zaun_Stein"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_Zaun_Stein.Desc\", \"Steingeländer von drei Metern mit Pfosten, rastet am nächsten Feld ein.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Fence.T_AshIcon_Ash_Build_Stone_Fence'",
+		"ItemClass": "None",
+		"MaxStack": 20,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_Zaun_Stein"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 6,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_ZaunTor_Stein",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_ZaunTor_Stein"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_ZaunTor_Stein.Desc\", \"Tor von drei Metern im Steingeländer. Offen zählt das Gehege als offen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Fence.T_AshIcon_Ash_Build_Stone_Fence'",
+		"ItemClass": "None",
+		"MaxStack": 20,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_ZaunTor_Stein"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 6,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_Stall_Holz",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_Stall_Holz"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_Stall_Holz.Desc\", \"Stall für alle Zuchttiere aus Holzbauteilen, im eingezäunten Gehege. Die Fläche bestimmt, wie viele Tiere hineinpassen.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Larder.T_AshIcon_Ash_Build_Larder'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_Stall_Holz"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 20,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_ZaunPfosten",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_ZaunPfosten"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_ZaunPfosten.Desc\", \"Optischer Pfosten, rastet an den Enden von Zaun und Tor ein.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Fence.T_AshIcon_Ash_Build_Fence'",
+		"ItemClass": "None",
+		"MaxStack": 20,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_ZaunPfosten"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 2,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_ZaunPfosten_Stein",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_ZaunPfosten_Stein"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_ZaunPfosten_Stein.Desc\", \"Optischer Pfosten, rastet an den Enden von Zaun und Tor ein.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Fence.T_AshIcon_Ash_Build_Stone_Fence'",
+		"ItemClass": "None",
+		"MaxStack": 20,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_ZaunPfosten_Stein"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 4,
+		"UseAbilityClass": "None"
+	},
+	{
+		"Name": "Ash_Build_ChestMedium",
+		"ItemHandle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "Ash_Build_ChestMedium"
+		},
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_ChestMedium.Desc\", \"Solide Holztruhe aus Brettern und Balken. Bietet zwanzig Plätze.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_ChestMedium.T_AshIcon_Ash_Build_ChestMedium'",
+		"ItemClass": "None",
+		"MaxStack": 1,
+		"MaxCharges": 0,
+		"MaxDurability": 0,
+		"StaticMeshes":
+		{
+			"Drop":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001.SM_Drop_BP_001'"
+			},
+			"Usable":
+			{
+				"StaticMeshes_25": "/Script/Engine.StaticMesh'/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001.SM_Blueprint_Campfire_001'"
+			}
+		},
+		"SkeletalMeshes":
+		{
+		},
+		"Sounds":
+		{
+			"Take":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Picking/Common/SC_Take_Common.SC_Take_Common'"
+			},
+			"Drop_Grass":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToGrass/SC_Drop_Grass.SC_Drop_Grass'"
+			},
+			"Drop_Sand":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToSand/SC_Drop_Sand.SC_Drop_Sand'"
+			},
+			"Drop_Rock":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToStone/SC_Drop_Stone.SC_Drop_Stone'"
+			},
+			"Drop_Wood":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWood/SC_Drop_Wood.SC_Drop_Wood'"
+			},
+			"Drop_Splash":
+			{
+				"Sounds_31": "/Script/Engine.SoundCue'/Game/EasySurvivalRPG/Audio/Sounds/Interactions/Dropping/ToWater/SC_Drop_Water.SC_Drop_Water'"
+			}
+		},
+		"Handles":
+		{
+			"Building":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+				"RowName": "Ash_ChestMedium"
+			}
+		},
+		"ItemTags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		},
+		"CostValue":
+		{
+			"BarterValue": 1,
+			"CostItems": [],
+			"CostResources": [
+				{
+					"ResourceType": "Coins",
+					"Value": 30
+				}
+			]
+		},
+		"EquipmentAttributes": [],
+		"CanDecay": false,
+		"DecayTime": 0,
+		"DecayItem":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+			"RowName": "None"
+		},
+		"Weight": 15,
+		"UseAbilityClass": "None"
 	}
 ]

@@ -284,7 +284,7 @@
 		"Name": "Workbench_PressBarrel",
 		"ID": "Workbench_PressBarrel",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"0B05843944AF20F116280DA6E0A80B95\", \"Used to create a herbal base.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_PressBarrel.T_Icon_PressBarrel'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_PressBarrel.T_AshIcon_Building_PressBarrel'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -368,7 +368,7 @@
 		"Name": "Workbench_Millstone",
 		"ID": "Workbench_MillStone",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"DF2BAAC242CB39F0A28727A8E73D42AE\", \"This simple stone contraption can be used to grind resources into new substances.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Millstone.T_Icon_Millstone'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_MillStone.T_AshIcon_Building_MillStone'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -452,7 +452,7 @@
 		"Name": "Character_Mortar",
 		"ID": "Character_Mortar",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"F0F4E9224926E114FE82B58E0B10BC53\", \"This advanced stone contraption can be used to grind resources into new substances.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Mortar.T_Icon_Mortar'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Mortar.T_AshIcon_Building_Mortar'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -536,7 +536,7 @@
 		"Name": "Character_Furnace",
 		"ID": "Character_Furnace",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"05AC2A05400A618D29B5B09F02E99F18\", \"Requires wood, palm leafs and etc, to activate. Put unrefined resources into this one to refine them.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Furnace.T_Icon_Furnace'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Furnace.T_AshIcon_Building_Furnace'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -821,7 +821,7 @@
 		"Name": "Workbench_CompostBin",
 		"ID": "Workbench_CompostBin",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"A6CBF6BD407D2764EE6BC18A69BEF127\", \"A large bin for increasing the rate of food decay.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_CompostBin.T_Icon_CompostBin'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_CompostBin.T_AshIcon_Building_CompostBin'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -3446,7 +3446,7 @@
 		"Name": "Furnace_Glass",
 		"ID": "Furnace_Glass",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"55636DC94F0B0AEA4FA0DEAFDD0962CB\", \"Transparent. A product of sand melting in a furnace. Used in crafting.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Glass.T_Icon_Glass'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Glass.T_AshIcon_Component_Glass'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -3686,7 +3686,7 @@
 		"Name": "Workbench_Planks",
 		"ID": "Workbench_Planks",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"551F07054CFD63751685CEBCEC69DCB3\", \"Very valuable building resource. This one is made of wood.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Planks.T_Icon_Planks'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Plank.T_AshIcon_Component_Plank'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -3797,7 +3797,7 @@
 		"Name": "Workbench_Jar",
 		"ID": "Workbench_Jar",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"A765181647A8325735E1FE90D3CF4EC7\", \"Simple jar.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Jar.T_Icon_Jar'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Jar.T_AshIcon_Component_Jar'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -3947,7 +3947,7 @@
 		"Name": "ResearchTable_Scrollofknowledge",
 		"ID": "ResearchTable_Scrollofknowledge",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"4534ABBC4DF3C8B077AE7E821C66BCFA\", \"This one contains ancient knowledge. Using the scroll gives 100 experience.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Scroll.T_Icon_Scroll'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_Scrollofknowledge.T_AshIcon_Usable_Scrollofknowledge'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -4006,7 +4006,7 @@
 		"Name": "ResearchTable_Bookofknowledge",
 		"ID": "ResearchTable_Bookofknowledge",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"0E2B01414F61F086AF4A6CB06D8AF1C7\", \"This one contains ancient knowledge. Using the book gives 500 experience.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Book.T_Icon_Book'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_Bookofknowledge.T_AshIcon_Usable_Bookofknowledge'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -12452,7 +12452,7 @@
 		"Name": "Building_Mannequin",
 		"ID": "Building_Mannequin",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"FF3DB5D34EE2C80C506F2FBBEB4305E6\", \"A wooden mannequin for clothes. Are you not planning to open a store? Hm?\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_JessDummy.T_Icon_JessDummy'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Mannequin.T_AshIcon_Building_Mannequin'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -12983,7 +12983,7 @@
 		"Name": "Building_WaterStorage",
 		"ID": "Building_WaterStorage",
 		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"BEF79CB7411AADA4B1E8848D19B9AFE7\", \"It is used for automatic creation of water bottles.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_WaterStorage.T_Icon_WaterStorage'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_WaterStorage.T_AshIcon_Building_WaterStorage'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -15372,7 +15372,7 @@
 		"Name": "Ash_Recipe_Bandage",
 		"ID": "Ash_Recipe_Bandage",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Bandage.Desc\", \"Leinenstreifen mit Schafgarbe. Stillt Blutungen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Healing.T_Icon_Healing'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Bandage.T_AshIcon_Ash_Bandage'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -15442,7 +15442,7 @@
 		"Name": "Ash_Recipe_Bedroll",
 		"ID": "Ash_Recipe_Bedroll",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Bedroll.Desc\", \"Zusammengerollte Felle. Schlafen und Speichern in der Wildnis, aber kein fester Wiedereinstieg nach dem Tod.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bed.T_Icon_Bed'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Bedroll.T_AshIcon_Ash_Bedroll'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -15515,7 +15515,7 @@
 		"Name": "Ash_Recipe_Linen",
 		"ID": "Ash_Recipe_Linen",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Linen.Desc\", \"Grob gewebtes Leinen aus Pflanzenfasern.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Cloth.T_Icon_Cloth'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Linen.T_AshIcon_Ash_Linen'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -15945,7 +15945,7 @@
 		"Name": "Ash_Recipe_Leather",
 		"ID": "Ash_Recipe_Leather",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Leather.Desc\", \"Gegerbtes Fell. Zäh und wetterfest.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Carpet_005.T_Icon_Carpet_005'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Leather.T_AshIcon_Ash_Leather'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -16135,7 +16135,7 @@
 		"Name": "Ash_Recipe_MossBandage",
 		"ID": "Ash_Recipe_MossBandage",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_MossBandage.Desc\", \"Leinenstreifen mit Schafgarbe. Stillt Blutungen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Healing.T_Icon_Healing'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Bandage.T_AshIcon_Ash_Bandage'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -20597,7 +20597,7 @@
 		"Name": "Ash_Recipe_Straw",
 		"ID": "Ash_Recipe_Straw",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Straw.Desc\", \"Gebündelte trockene Halme. Deckt Dächer und brennt gut.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_PalmLeaf.T_Icon_PalmLeaf'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Straw.T_AshIcon_Ash_Straw'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -20729,7 +20729,7 @@
 		"Name": "Ash_Recipe_ClayJugRaw",
 		"ID": "Ash_Recipe_ClayJugRaw",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ClayJugRaw.Desc\", \"Aus Lehm geformt. Wird am Lagerfeuer oder im Ofen gebrannt.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Clay.T_Icon_Clay'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_ClayJug_Raw.T_AshIcon_Ash_ClayJug_Raw'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -20779,7 +20779,7 @@
 		"Name": "Ash_Recipe_ClayJug",
 		"ID": "Ash_Recipe_ClayJug",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ClayJug.Desc\", \"Gebrannter Krug aus Lehm. Fasst 5 Schlucke.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pot_001.T_Icon_Pot_001'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_ClayJug.T_AshIcon_Ash_ClayJug'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -28888,7 +28888,7 @@
 		"Name": "Ash_Recipe_Linen_Flax",
 		"ID": "Ash_Recipe_Linen_Flax",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Linen_Flax.Desc\", \"Grob gewebtes Leinen aus Pflanzenfasern.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Cloth.T_Icon_Cloth'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Linen.T_AshIcon_Ash_Linen'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -28938,7 +28938,7 @@
 		"Name": "Ash_Recipe_PlantString",
 		"ID": "Ash_Recipe_PlantString",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_PlantString.Desc\", \"Gedrehte Schnur aus Hanf oder Flachs. Ersatz für Tiersehne bei Bögen und Bindungen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fiber.T_Icon_Fiber'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_PlantString.T_AshIcon_Ash_PlantString'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -28988,7 +28988,7 @@
 		"Name": "Ash_Recipe_PlantString_Flax",
 		"ID": "Ash_Recipe_PlantString_Flax",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_PlantString_Flax.Desc\", \"Gedrehte Schnur aus Hanf oder Flachs. Ersatz für Tiersehne bei Bögen und Bindungen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fiber.T_Icon_Fiber'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_PlantString.T_AshIcon_Ash_PlantString'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -41243,7 +41243,7 @@
 		"Name": "Ash_Recipe_Charcoal",
 		"ID": "Ash_Recipe_Charcoal",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_Charcoal.Desc\", \"A product of wood combustion.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Charcoal.T_Icon_Charcoal'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Component_Coal.T_AshIcon_Component_Coal'",
 		"ResultItems": [
 			{
 				"ItemHandle":
