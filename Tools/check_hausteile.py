@@ -206,10 +206,11 @@ def geben(w, kosten_):
 
 
 def setze(name_, form, stufe, ort):
-    a = eas.spawn_actor_from_class(unreal.load_asset(klasse(form)).generated_class(), ort, unreal.Rotator(roll=0, pitch=0, yaw=0))
-    a.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, stufe)))
-    a.set_editor_property("Built", True)
-    a.tags = [unreal.Name("AshPruefHaus")]
+    with unreal.ScopedEditorTransaction("AshPruefung"):   # ein Schritt je Teil: aufraeumen nimmt sie per Rückgängig samt Markierung „ungespeichert“ der Karte zurück
+        a = eas.spawn_actor_from_class(unreal.load_asset(klasse(form)).generated_class(), ort, unreal.Rotator(roll=0, pitch=0, yaw=0))
+        a.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, stufe)))
+        a.set_editor_property("Built", True)
+        a.tags = [unreal.Name("AshPruefHaus")]
     st["orte"][name_] = (ort, form)
 
 
@@ -797,7 +798,7 @@ else:
             unreal.unregister_slate_post_tick_callback(st.pop("schub"))
         cfg.call_method("SetSectionProperties", (*SEC, VORHER))
         for a in [a for a in eas.get_all_level_actors() if "AshPruefHaus" in [str(x) for x in a.tags]]:
-            eas.destroy_actor(a)
+            unreal.SystemLibrary.execute_console_command(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), "TRANSACTION UNDO")
 
     def takt(dt):
         try:

@@ -3887,8 +3887,8 @@ def restore():
         pfeil_cdo().set_editor_property("MaxDamageMultiplier", mx)
     if "bruchF0" in st:
         pfeil_cdo().set_editor_property("BreakChanceCharacter", st.pop("bruchF0"))
-    for a in st.pop("vorbereitet", []):
-        eas.destroy_actor(a)
+    if st.pop("vorbereitet", []):   # Rückgängig nimmt die Prüfobjekte samt Markierung „ungespeichert“ der Karte zurück
+        unreal.SystemLibrary.execute_console_command(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), "TRANSACTION UNDO")
     if "before" in st:
         cfg.call_method("SetSectionProperties", (*SEC, json.dumps(st.pop("before"))))
     if "cvars" in st:
@@ -4932,7 +4932,8 @@ BOGEN_CDO = unreal.get_default_object(unreal.load_asset("/Game/Ash/Systems/Comba
 if "zeitlupe" not in PART:
     st["zl0"] = BOGEN_CDO.get_editor_property("ZeitlupeFaktor")
     BOGEN_CDO.set_editor_property("ZeitlupeFaktor", 1.0)
-st["vorbereitet"] = PREPARE[PART]() if PART in PREPARE else []
+with unreal.ScopedEditorTransaction("AshPruefung"):
+    st["vorbereitet"] = PREPARE[PART]() if PART in PREPARE else []
 cvars_setzen(LEICHT)
 les.editor_request_begin_play()
 h = unreal.register_slate_post_tick_callback(tick)

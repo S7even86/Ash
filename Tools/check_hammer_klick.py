@@ -47,11 +47,8 @@ def spawn():
 
 
 def cleanup():
-    for a in st["actors"]:
-        try:
-            eas.destroy_actor(a)
-        except Exception:
-            pass
+    if st["actors"]:   # Rückgängig nimmt die Prüfobjekte samt Markierung „ungespeichert“ der Karte zurück
+        unreal.SystemLibrary.execute_console_command(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), "TRANSACTION UNDO")
     cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": before})))
 
 
@@ -135,7 +132,8 @@ def tick(dt_):
         les.editor_request_end_play()
 
 
-spawn()
+with unreal.ScopedEditorTransaction("AshPruefung"):
+    spawn()
 les.editor_request_begin_play()
 h = unreal.register_slate_post_tick_callback(tick)
 print(f"{TAG} gestartet")

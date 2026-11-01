@@ -143,7 +143,7 @@ def comp(a, name, cls=unreal.ActorComponent):
 
 def spawn_all():
     # Python kann im Play nichts verzögert spawnen (Handle muss vor BeginPlay stehen) -> Actors vor dem Play in die
-    # Editor-Welt setzen (wie Tools/place_camp_fire.py), Play kopiert sie; danach werden sie wieder gelöscht, Karte nicht gespeichert
+    # Editor-Welt setzen (wie Tools/place_camp_fire.py), Play kopiert sie; danach nimmt Rückgängig sie samt Markierung „ungespeichert“ der Karte zurück
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     for a in [a for a in eas.get_all_level_actors() if "AshPruefBau" in [str(t) for t in a.tags]]:
         eas.destroy_actor(a)   # Reste eines abgebrochenen Laufs
@@ -172,12 +172,8 @@ def spawn_all():
 
 
 def cleanup():
-    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-    for _, a in st["actors"]:
-        try:
-            eas.destroy_actor(a)
-        except Exception:
-            pass
+    if st["actors"]:
+        unreal.SystemLibrary.execute_console_command(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), "TRANSACTION UNDO")
     st["actors"] = []
 
 
@@ -303,7 +299,8 @@ def tick(dt_):
 if errs:
     print(f"{TAG} FAILED ({len(errs)} Fehler, ohne Play)")
 else:
-    spawn_all()
+    with unreal.ScopedEditorTransaction("AshPruefung"):
+        spawn_all()
     les.editor_request_begin_play()
     h = unreal.register_slate_post_tick_callback(tick)
     print(f"{TAG} gestartet")

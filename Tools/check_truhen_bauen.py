@@ -53,11 +53,8 @@ def spawn():
 
 
 def cleanup():
-    for a in st["actors"]:
-        try:
-            eas.destroy_actor(a)
-        except Exception:
-            pass
+    if st["actors"]:   # Rückgängig nimmt die Prüfobjekte samt Markierung „ungespeichert“ der Karte zurück
+        unreal.SystemLibrary.execute_console_command(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), "TRANSACTION UNDO")
 
 
 def destruct(i):
@@ -93,8 +90,6 @@ def tick(dt_):
         if not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)
             cleanup()
-            if not schon_offen:
-                les.save_current_level()
             print(f"{TAG} {'PASSED' if not errs else 'FAILED'} ({len(errs)} Fehler)")
         return
     t, fn = STEPS[st["i"]]
@@ -122,8 +117,8 @@ for zeile, kl, _w, rezept, gegenstand in VOLL:
     if kl.split("/")[-1] not in klassen.get(zeile, ""):
         err(f"{zeile}: Klasse {klassen.get(zeile)}")
     print(f"{TAG} {gegenstand}: Name {namen.get(gegenstand, '')[-22:]}")
-schon_offen = bool(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages())
-spawn()
+with unreal.ScopedEditorTransaction("AshPruefung"):
+    spawn()
 les.editor_request_begin_play()
 h = unreal.register_slate_post_tick_callback(tick)
 print(f"{TAG} gestartet")

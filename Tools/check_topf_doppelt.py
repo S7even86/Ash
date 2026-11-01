@@ -11,9 +11,9 @@ FEUER = unreal.load_asset("/Game/Ash/Items/BP_AshCampfire").generated_class()
 fehler = []
 st = {"t": 0.0, "fertig": False}
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-schon_offen = bool(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages())
-probe = eas.spawn_actor_from_class(TOPF, unreal.Vector(0, 0, 90000))   # wird nach dem Lauf wieder entfernt
-probe.set_actor_label("ASH_TOPFCHECK_Probe")
+with unreal.ScopedEditorTransaction("AshPruefung"):   # Rückgängig nach dem Lauf nimmt auch die Markierung „ungespeichert“ der Karte zurück
+    probe = eas.spawn_actor_from_class(TOPF, unreal.Vector(0, 0, 90000))
+    probe.set_actor_label("ASH_TOPFCHECK_Probe")
 
 
 def soll(ok, text):
@@ -48,9 +48,7 @@ def takt(dt):
             les.editor_request_end_play()
         if st["fertig"] and not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)
-            eas.destroy_actor(probe)
-            if not schon_offen:
-                les.save_current_level()
+            unreal.SystemLibrary.execute_console_command(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), "TRANSACTION UNDO")
             print(f"{TAG} {'PASSED' if not fehler else 'FAILED'} ({len(fehler)} Fehler)")
     except Exception as e:
         fehler.append(str(e))

@@ -987,15 +987,16 @@ else:
     before = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"])))
     want = {"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"} if PART in TWO else {"PlayNumberOfClients": 1}
     cfg.call_method("SetSectionProperties", (*SEC, json.dumps(want)))
-    SPAWNED = list(PREPARE.get(PART, lambda: [])())     # Prüf-Hilfsobjekte in der Editor-Welt (Prüfwand), nach dem Play entfernt
+    with unreal.ScopedEditorTransaction("AshPruefung"):
+        SPAWNED = list(PREPARE.get(PART, lambda: [])())     # Prüf-Hilfsobjekte in der Editor-Welt (Prüfwand), nach dem Play per Rückgängig samt Markierung „ungespeichert“ der Karte zurück
 
     def tick(dt):
         st["t"] += dt
         if st["i"] >= len(STEPS):
             if not les.is_in_play_in_editor():
                 unreal.unregister_slate_post_tick_callback(h)
-                for a in SPAWNED:
-                    eas.destroy_actor(a)
+                if SPAWNED:
+                    unreal.SystemLibrary.execute_console_command(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), "TRANSACTION UNDO")
                 if "break0" in st["m"]:          # Bruch-Wahrscheinlichkeit auch nach einem Abbruch zurück
                     pf_restore()
                 cfg.call_method("SetSectionProperties", (*SEC, json.dumps(before)))

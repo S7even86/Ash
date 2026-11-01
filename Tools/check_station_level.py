@@ -31,10 +31,11 @@ def err(m):
     print(f"{TAG} FEHLER {m}")
 
 
-for key, (c, x, parts, _) in SETUP.items():
-    spawned.append(eas.spawn_actor_from_class(c, unreal.Vector(x, Y, Z)))
-    for pc, dx in parts:
-        spawned.append(eas.spawn_actor_from_class(pc, unreal.Vector(x + dx, Y, Z)))
+with unreal.ScopedEditorTransaction("AshPruefung"):
+    for key, (c, x, parts, _) in SETUP.items():
+        spawned.append(eas.spawn_actor_from_class(c, unreal.Vector(x, Y, Z)))
+        for pc, dx in parts:
+            spawned.append(eas.spawn_actor_from_class(pc, unreal.Vector(x + dx, Y, Z)))
 cfg = unreal.get_default_object(unreal.ConfigSettingsToolset)
 SEC = ("Editor", "LevelEditor", "PlayIn")
 before = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"])))
@@ -94,8 +95,8 @@ def tick(dt):
     if st["i"] >= len(STEPS):
         if not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)
-            for a in spawned:
-                eas.destroy_actor(a)
+            if spawned:   # Rückgängig nimmt die Prüfobjekte samt Markierung „ungespeichert“ der Karte zurück
+                unreal.SystemLibrary.execute_console_command(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), "TRANSACTION UNDO")
             cfg.call_method("SetSectionProperties", (*SEC, json.dumps(before)))
             print(f"{TAG} {'PASSED' if not errs else 'FAILED'} ({len(errs)} Fehler)")
         return
