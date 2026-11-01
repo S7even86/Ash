@@ -47,7 +47,7 @@ Nach den Kapiteln kommen die übrigen Pakete des [Slice-Entwurfs v2](superpowers
 | 15 | Freundes-Test, Fehlerbehebung, Tag `slice-01` |
 
 Daneben, ohne eigenes Paket:
-- Neues Tal. Es wird komplett neu gebaut, bis dahin entsteht alles auf der Testkarte `L_AshTests_V2` (seit 29.10.; die alte `L_AshTests` ist Archiv). Dorf, Ruine und Banditenlager bleiben verschiebbare Bausteine.
+- Neues Tal. Es wird komplett neu gebaut, bis dahin entsteht alles auf der Testkarte `L_AshTests_V2` (seit 29.10.; die alte `L_AshTests` ist am 01.11. gelöscht). Dorf, Ruine und Banditenlager bleiben verschiebbare Bausteine.
 - Wetter-Zwischenlösung für den Slice: Tag und Nacht, klar, Regen, Nebel. Das endgültige Wetter kommt in Phase 3.
 - Bogen Runde 4: Feuer- und Giftpfeil, Mehrfachschuss, Pfeilregen. Braucht die Fertigkeiten aus Paket 9.
 - Gift-Zustand und Tränke, etwa für Fliegenpilz und Giftpfeil.

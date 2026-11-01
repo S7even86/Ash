@@ -41,12 +41,12 @@ Seite: https://claude.ai/artifact/SRrAMVUDFKcTLC4HJ6uBpL
 
 ## 8. 2 Waffen, Tor zur Test-Figur
 - So geht's: Durch das Tor der Test-Figur gehen
-- Erwartet: Die Test-Figur mit den Schwert-Sätzen startet wie auf der alten Karte
+- Erwartet: Die Karte lädt neu, die Test-Figur mit den Schwert-Sätzen startet, das Schwert liegt in der Schnellleiste
 - Urteil: passt / falsch / später
 
 ## 9. 3 Kampf
 - So geht's: In die Arena gehen
-- Erwartet: Banditen und Puppen erscheinen erst in Spielernähe, Kampf läuft wie auf der alten Karte
+- Erwartet: Banditen und Puppen erscheinen erst in Spielernähe, Banditen greifen an, eigene Treffer machen Schaden
 - Urteil: passt / falsch / später
 
 ## 10. Kampfstrecke und Wolfsfeld
@@ -56,7 +56,7 @@ Seite: https://claude.ai/artifact/SRrAMVUDFKcTLC4HJ6uBpL
 
 ## 11. 4 Rohstoffe
 - So geht's: Einen Baum fällen, Kräuter und Beeren sammeln, Kupfer abbauen, einen Kadaver zerlegen
-- Erwartet: Alles gibt Rohstoffe wie auf der alten Karte, der Waldboden sieht nach Wald aus
+- Erwartet: Baum, Kräuter, Beeren, Kupfer und Kadaver geben ihre Rohstoffe, der Waldboden sieht nach Wald aus
 - Urteil: passt / falsch / später
 
 ## 12. 5 Herstellen
@@ -81,7 +81,7 @@ Seite: https://claude.ai/artifact/SRrAMVUDFKcTLC4HJ6uBpL
 
 ## 16. 9 Bewegung
 - So geht's: Über den Zaun (1 m), die Mauer (1,5 m) und auf die Kante (2 m)
-- Erwartet: Überspringen und Klettern verhalten sich wie auf der alten Karte
+- Erwartet: Die Figur kommt über Zaun und Mauer und auf die Kante, Überspringen und Klettern gehen ohne Hängenbleiben
 - Urteil: passt / falsch / später
 
 ## 17. 10 Schlafen

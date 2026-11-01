@@ -121,7 +121,7 @@ textarea { flex: 1 1 260px; min-width: 0; min-height: 38px; resize: vertical; fo
     <div class="status" id="status" role="status">Urteile werden geladen …</div>
   </header>
   <div class="prep">
-    <p><b>Vorher:</b> Editor einmal neu starten, damit die neuen englischen Texte geladen werden. Dann Play im Editor mit 1 Spieler auf <code>L_AshTests</code>; die Kiste <b>„Zutaten aller Stationen“</b> im Raum Herstellen hat Ei und Rübensamen, die Rübe liegt im Bereich „Essen und Feld“ im Raum Bauen.</p>
+    <p><b>Vorher:</b> Editor einmal neu starten, damit die neuen englischen Texte geladen werden. Dann Play im Editor mit 1 Spieler auf <code>L_AshTests_V2</code>; die Kiste <b>„Zutaten aller Stationen“</b> in Hof 5 Herstellen hat Ei und Rübensamen, die Rübe liegt im Bereich „Essen und Feld“ in Hof 7 Essen.</p>
     <p><b>Englisch ansehen:</b> Im Editor-Play schaltet das Einstellungs-Fenster die Sprache nicht um. Stattdessen: Edit → Editor Preferences → General → Region &amp; Language → <b>Preview Game Language</b> auf English, danach wieder zurück auf Deutsch.</p>
   </div>
   <div id="groups"></div>
@@ -152,7 +152,7 @@ const GRUPPEN = [
     { nr: "H3", ort: "Inventar", so: "Das Symbol der Rübe ansehen.", bild: true,
       erw: "Die Rübe hat rundum Rand, die Blätter stoßen oben nicht mehr an. So sieht das neue Symbol aus:" },
   ]},
-  { id: "T", titel: "T · Tränke in drei Stufen", hint: "Raum Bauen, Ostseite: Kiste „Zutaten, Samen, Dünger, Beete“ in der Ecke „Kochen und Anbau“ (11 Tränke, je 5)", punkte: [
+  { id: "T", titel: "T · Tränke in drei Stufen", hint: "Hof 7 Essen: Kiste „Zutaten, Samen, Dünger, Beete“ in der Ecke „Kochen und Anbau“ (11 Tränke, je 5)", punkte: [
     { nr: "T1", ort: "Inventar", so: "Die elf Tränke ansehen: drei Phiolen, drei Kugelflaschen, drei runde Flaschen, dazu Essenz und leere Glasflasche.", bild: "traenke",
       erw: "Jede Flasche hat ein eigenes Symbol: Rot, Blau und Grün sind zu unterscheiden, die Stufe erkennt man an der Form. So sehen die Symbole aus:" },
     { nr: "T2", ort: "Boden", so: "Je einen Trank jeder Form fallen lassen, aufheben, neben die Figur stellen.",
@@ -182,12 +182,12 @@ const GRUPPEN = [
   { id: "S", titel: "S · Für später", hint: "nicht heute nötig, Knopf „später“ reicht", punkte: [
     { nr: "C1", ort: "Inventar", so: "Rohes Fleisch und einen Fisch 20 Minuten im Inventar lassen, dann fallen lassen (gebraten: 40 Minuten).",
       erw: `Beides wird zu verdorbenem Fleisch, grau-grün mit Schimmelflecken ${N(752)}. Ei und Gemüse verderben nicht. ${B("Zum schnellen Testen kann Claude die Zeiten kurz auf 1 und 2 Minuten setzen und danach zurückstellen – einfach in die Notiz schreiben.")}` },
-    { nr: "E1", ort: "Raum Bauen, zwei Fenster (Pfeil neben ▶ → Standalone Game, 2 Spieler)", so: "Ein Spieler sät und erntet, der zweite sieht zu.",
+    { nr: "E1", ort: "Hof 7 Essen, zwei Fenster (Pfeil neben ▶ → Standalone Game, 2 Spieler)", so: "Ein Spieler sät und erntet, der zweite sieht zu.",
       erw: "Der zweite Spieler sieht dieselben Wachstumsstufen und danach das Geerntet-Modell." },
-    { nr: "F1", ort: "Angelplatz", so: "Ein paar Mal angeln.",
-      erw: `Es kommen nur Fisch 1 (Forelle) und Fisch 2 (Barsch). ${B("Auf L_AshTests gibt es noch keinen Angelplatz.")}` },
-    { nr: "G4", ort: "Kapitel 14 Tiere", so: "Schweine- und Hühnertrog setzen, Rüben bzw. geschroteten Mais hineinlegen, Tiere dazu.",
-      erw: `Voll: Schweinetrog mit Rüben, Hühnertrog mit Körnern; Hühner und Schweine gehen zum Trog. ${B("Auf L_AshTests stehen keine Ställe und Tiere.")}` },
+    { nr: "F1", ort: "Angelsteg am Badeteich, Hof 8 Wasser", so: "Ein paar Mal angeln.",
+      erw: `Es kommen nur Fisch 1 (Forelle) und Fisch 2 (Barsch). Prüfbar auf L_AshTests_V2 am Angelsteg.` },
+    { nr: "G4", ort: "Wiese östlich des Dorfs, Gehege Huhn und Schwein", so: "Schweine- und Hühnertrog setzen, Rüben bzw. geschroteten Mais hineinlegen, Tiere dazu.",
+      erw: `Voll: Schweinetrog mit Rüben, Hühnertrog mit Körnern; Hühner und Schweine gehen zum Trog. Prüfbar auf L_AshTests_V2: Ställe und Tiere stehen auf der Wiese östlich des Dorfs (V2_zucht_Huhn_P, V2_zucht_Schwein_P).` },
     { nr: "G7", ort: "Alchemie-Kessel und Zauber", so: "Dünger herstellen (3 verdorbenes Fleisch, 5 Fasern) und den Zauber „Nahrung erschaffen“ wirken.",
       erw: "Der Kessel macht Dünger, der Zauber gibt Brombeeren. Beides ist bestätigt, aber im Spiel noch nicht ausprobiert." },
   ]},

@@ -1,6 +1,8 @@
 # Alte Testkarte `L_AshTests`: Wer hängt daran?
 
-Vorarbeit für Platz 22 (S7even, Frage F10: „alte karte kann weg wir nehmen jetzt die V2“). Gelöscht ist noch nichts. `L_AshTests_V2` und `L_AshTests_UDS` zählen nicht als Treffer.
+Vorarbeit für Platz 22 (S7even, Frage F10: „alte karte kann weg wir nehmen jetzt die V2“). `L_AshTests_V2` und `L_AshTests_UDS` zählen nicht als Treffer.
+
+**Ausgeführt am 01.11.:** Karte gelöscht (8624cc3d2), 20 Einmal-Skripte gelöscht (42f699443), Tor und Werkzeuge auf V2 (cfd06edc1). Diese Liste beschreibt den Stand davor. Neue Binärsuche über alle Pakete danach: siehe Abschnitt „Nach dem Löschen“.
 
 ## Ergebnis
 
@@ -47,10 +49,10 @@ Von den 543 Teilen laut `Tools/testkarte_v2/bestand_2026-10-28.json` sind fast a
 5. **Unterlagen und Gedächtnis nachziehen:** offene Handtests zuerst, weil S7even sie als Nächstes liest. Veröffentlichte Seiten wirken erst nach neuem Veröffentlichen.
 6. **Löschen:** `git ls-files` prüfen, `git rm` der Karte, Editor darf sie nicht offen haben, Prüfungen auf V2 einzeln wiederholen.
 
-## Offene Fragen an S7even
+## Antworten von S7even
 
-- Deckt „alte karte kann weg“ auch das Löschen der 20 Einmal-Skripte? Ohne Ja bleiben sie liegen, die Gefahr aus Schritt 3 bleibt dann bestehen.
-- Soll der Vergleich „wie auf der alten Karte“ im V2-Handtest vorher noch stattfinden?
+- Deckt „alte karte kann weg“ auch das Löschen der 20 Einmal-Skripte? „Ja, Skripte auch weg“.
+- Soll der Vergleich „wie auf der alten Karte“ im V2-Handtest vorher noch stattfinden? „Nein, Karte sofort weg“. Die Punkte 8, 9, 11, 16 stehen jetzt ohne Vergleich.
 
 ## Skripte, die die Karte nennen
 
@@ -270,3 +272,9 @@ Diese Einträge nennen die alte Karte als aktuell und liegen außerhalb des Repo
 | `Gedächtnis: baeume-faellen.md`:15 | Testbereich „Wald“ auf L_AshTests bei S7evens Notiz (-2880/4249) | Handtest offen, Ort und Koordinaten gelten nur auf der alten Karte. |
 | `Gedächtnis: pflanzen-rohstoffe.md`:24 | Testreihe im Wald auf L_AshTests (S7even speichert), Handtest … offen | Bericht vom 17.10., liest sich aber wie eine offene Aufgabe. Die Reihe liegt auf V2. |
 | `Gedächtnis: asset-wechsel.md`:58 | platzierter Actor auf der Testkarte (L_AshTests / Testkarte-Kisten) hat den alten Teppich | Offener Rest aus dem Asset-Wechsel. Ob der Tausch erledigt ist, habe ich nicht geprüft. Falls nicht, betrifft er jetzt den auf V2 kopierten Actor. |
+
+## Nach dem Löschen
+
+Neue Binärsuche über alle 67.794 Dateien unter `Ash/Content` (104,8 GB): 0 Treffer, 0 Lesefehler, kein Paket verweist auf die Karte. Der Editor hat sie aus seiner Liste genommen, `L_AshTests_V2` blieb offen und sauber. `check_anim_tor` und `check_topf_doppelt` grün, `load_testgelaende` meldet V2, im Protokoll keine Nennung.
+
+Noch im Repo und harmlos: `place_uebungsplatz.py`, `setup_test_ground.py`, `diag_fog.py` und `diag_fp_body.py` nennen die alte Karte weiter. Sie halten auf V2 an oder laufen dort ohne Wirkung auf die Datei, gespeichert wird nichts. Die übrigen Altbau-Skripte aus der Tabelle oben brechen ab oder nennen die Karte nur im Kommentar.

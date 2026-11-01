@@ -1,5 +1,5 @@
 """Gemeinsame Abnahme-Seite (Roadmap Schritt C, 09.10.2026): alle noch offenen Handtests aus Woche 6, Kampf, Crafting, Wasser
-und Interface auf EINER Seite, in Abnahme-Reihenfolge, mit Testraum im Testgelände (L_AshTests). Quelle der Punkte:
+und Interface auf EINER Seite, in Abnahme-Reihenfolge, mit Testraum auf der Testkarte (L_AshTests_V2). Quelle der Punkte:
 JSON-Liste (gesammelt aus den Testseiten-Datenbanken, Tal- und Regenpunkte ausgelassen). Seite und Speicher wie
 Tools/build_offene_punkte.py (Artifact-Datenbank, Sammlung "punkte"); Knöpfe heißen hier OK / Nicht OK / Später.
 Block 6 (09.10. abends): Nachtests der Punkte, die nach der Runde gebaut oder behoben wurden – neue IDs nt-…, damit der alte Status
@@ -40,7 +40,7 @@ bop.OUT = os.path.join(ROOT, "docs/tests/seiten/ash-abnahme.html")
 bop.MD = os.path.join(ROOT, "docs/tests/2026-10-09-abnahme.md")
 bop.HEAD = """<div class="eyebrow">Ash · Abnahme-Runde · Stand 09.10.2026</div>
     <h1>Abnahme</h1>
-    <p class="lede">Alle noch offenen Handtests aus Woche 6, Kampf, Crafting, Wasser und Interface auf einer Seite, in dieser Reihenfolge. Getestet wird im Testgelände (Karte L_AshTests), der Raum steht bei jedem Punkt. Markiere jeden Punkt mit <strong>OK</strong>, <strong>Nicht OK</strong> (dann kurz notieren, was falsch war) oder <strong>Später</strong>.</p>
+    <p class="lede">Alle noch offenen Handtests aus Woche 6, Kampf, Crafting, Wasser und Interface auf einer Seite, in dieser Reihenfolge. Getestet wird auf der Testkarte L_AshTests_V2, der Raum steht bei jedem Punkt. Ältere Punkte nennen noch die Räume der früheren Karte. Markiere jeden Punkt mit <strong>OK</strong>, <strong>Nicht OK</strong> (dann kurz notieren, was falsch war) oder <strong>Später</strong>.</p>
   </header>"""
 bop.KEYS = """<details class="keys" id="keys">
     <summary>So gehst du vor</summary>

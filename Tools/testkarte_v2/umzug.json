@@ -1,5 +1,5 @@
 {
- "_info": "Aufgabe 1 Testkarte V2: welcher Teil der alten L_AshTests in welchen neuen Raum kommt. Regeln von oben nach unten, die erste passende gilt. 'muster' ist ein regulärer Ausdruck auf 'Ordner/Beschriftung'. Raum 'weg' = wird nicht kopiert (nichts wird gelöscht), 'neu' = V2 legt es selbst neu an, 'klaeren' = S7even fragen.",
+ "_info": "Aufgabe 1 Testkarte V2: welcher Teil der alten L_AshTests in welchen neuen Raum kommt. Regeln von oben nach unten, die erste passende gilt. 'muster' ist ein regulärer Ausdruck auf 'Ordner/Beschriftung'. Raum 'weg' = wurde nicht kopiert (die alte Karte ist am 01.11. gelöscht), 'neu' = V2 legt es selbst neu an, 'klaeren' = S7even fragen.",
  "raeume": {
   "mitte": "Mitte",
   "kleidung": "Kleidung und Figur",

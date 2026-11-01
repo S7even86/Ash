@@ -4,7 +4,7 @@ Plan: [2026-10-25-kleidung.md](../superpowers/plans/2026-10-25-kleidung.md) · E
 Prüfseite mit Urteils-Knöpfen: siehe STAND (Sammlung `handtest`). Play-Prüfungen `check_kleidung.py anlegen/fremd/alle/ich_sicht` am 25.10., `koop_beitritt/respawn/alle` am 27.10. grün; Speichern/Laden siehe Plan-Stand.
 Unterhose seit 27.10.: knielange Leinenhose `SK_AshBruche_Knie_MH` (S7even: „passt jetzt rundum“). Bildserie 27.10. auf der Prüfseite (acht Stücke, drei Sätze, 10 m / 30 m).
 
-Ort für alle Punkte: `L_AshTests`, Test-Kiste „Kleidung“ (Beute-Zeile `Ash_Debug_Kleidung`: Leinenhemd, Leinenhose, Wollwams, Wollhose,
+Ort für alle Punkte: `L_AshTests_V2`, Hof 1 Kleidung, Test-Kiste „Kleidung“ neben dem Schneiderhaus (Beute-Zeile `Ash_Debug_Kleidung`: Leinenhemd, Leinenhose, Wollwams, Wollhose,
 Lederwams, Lederhose, Schuhe, Lederstiefel, Siegelkette). Anlegen: Gegenstand im Inventar auf den Ausrüstungsplatz ziehen.
 Urteile: passt / falsch / später.
 

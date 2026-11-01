@@ -85,8 +85,8 @@ code { font: .85em var(--f-mono); background: var(--accent-soft); padding: 1px 5
     <div class="status" id="status" role="status">Urteile werden geladen …</div>
   </header>
   <div class="prep">
-    <p><b>Vorher:</b> In Ash Play im Editor mit 1 Spieler auf <code>L_AshTests</code>. Die Kiste <b>„Zutaten aller Stationen“</b> im Raum Herstellen enthält jetzt auch Ei, die fünf Samensorten und Dünger.</p>
-    <p><b>Zum Ansehen ohne Warten:</b> Bereich <b>„Essen und Feld“</b> im Raum Bauen, gleich hinter der Südtür aus dem Raum Ernte. Dort liegen alle Gegenstände auf Tischen, in Körben und auf einer Kiste, dazu stehen die Feldpflanzen in allen Stufen nebeneinander.</p>
+    <p><b>Vorher:</b> In Ash Play im Editor mit 1 Spieler auf <code>L_AshTests_V2</code>. Die Kiste <b>„Zutaten aller Stationen“</b> in Hof 5 Herstellen enthält jetzt auch Ei, die fünf Samensorten und Dünger.</p>
+    <p><b>Zum Ansehen ohne Warten:</b> Bereich <b>„Essen und Feld“</b> in Hof 7 Essen. Dort liegen alle Gegenstände auf Tischen, in Körben und auf einer Kiste, dazu stehen die Feldpflanzen in allen Stufen nebeneinander.</p>
     <p>Feldpflanzen brauchen 5 Minuten bis zur Reife, mit Dünger auf dem Beet geht es schneller. Gelb markiert ist, was schon bekannt ist und nicht als Fehler zählt.</p>
   </div>
   <div id="groups"></div>
@@ -96,13 +96,13 @@ code { font: .85em var(--f-mono); background: var(--accent-soft); padding: 1px 5
 const N = n => `<span class="lnr">${n}</span>`;
 const B = t => `<span class="bek">Bekannt: ${t}</span>`;
 const GRUPPEN = [
-  { id: "A", titel: "A · Essen ansehen", hint: "Raum Herstellen, Kiste „Zutaten aller Stationen“", punkte: [
-    { nr: "A1", ort: "Raum Bauen, Bereich „Essen und Feld“", so: "Tische, Körbe, Kiste und Sack ansehen, einzelne Sachen aufheben und wieder fallen lassen.",
+  { id: "A", titel: "A · Essen ansehen", hint: "Hof 5 Herstellen, Kiste „Zutaten aller Stationen“", punkte: [
+    { nr: "A1", ort: "Hof 7 Essen, Bereich „Essen und Feld“", so: "Tische, Körbe, Kiste und Sack ansehen, einzelne Sachen aufheben und wieder fallen lassen.",
       erw: `Neue Modelle: Fleisch roh ${N(729)} und gebraten ${N(730)}, Fisch ${N(556)} und ${N(558)}, ein einzelnes Ei ${N(749)}, Maiskolben ${N(199)}, Sack mit gelbem Korn ${N(759)}, Rübe ${N(217)}. Nichts schwebt oder steckt im Boden. Seit 28.10. in echter Größe: Mais 22 cm, Kürbis 35, Rübe 18, gekochtes Ei 13, Maissack 40.` },
     { nr: "A2", ort: "Inventar", so: "Namen der Essenssachen lesen.",
       erw: `Deutsch: „Rohes Fleisch“, „Gebratenes Fleisch“, „Ei“, „Mais“, „Geschroteter Mais“, „Rübe“, „Verdorbenes Fleisch“, Fische „Forelle“ und „Barsch“ (gebraten „Gebratene Forelle“, „Gebratener Barsch“). Beim Darüberfahren stehen die Wirkungen auf Deutsch („Sofort: …“).` },
   ]},
-  { id: "B", titel: "B · Lagerfeuer", hint: "Raum Herstellen", punkte: [
+  { id: "B", titel: "B · Lagerfeuer", hint: "Hof 7 Essen", punkte: [
     { nr: "B1", ort: "Lagerfeuer", so: "Rohes Fleisch braten, das Ergebnis noch einmal ins Feuer legen.",
       erw: `Erst gebratenes Fleisch ${N(730)}, dann verbranntes Fleisch, dunkel verkohlt ${N(748)}.` },
     { nr: "B2", ort: "Lagerfeuer", so: "Fisch 1 und Fisch 2 braten, beide fallen lassen.",
@@ -116,8 +116,8 @@ const GRUPPEN = [
     { nr: "C1", ort: "Inventar", so: "Rohes Fleisch und einen Fisch 20 Minuten im Inventar lassen, dann fallen lassen (gebraten: 40 Minuten).",
       erw: `Beides wird zu verdorbenem Fleisch, grau-grün mit Schimmelflecken ${N(752)}. Der Fisch verschwindet nicht mehr einfach.` },
   ]},
-  { id: "D", titel: "D · Feld", hint: "Raum Bauen; Bauen braucht eine Fahne in der Nähe", punkte: [
-    { nr: "D1", ort: "Werkbank, Raum Bauen", so: "Ein kleines Beet herstellen (Bretter, Leinen und Lehm liegen in der Kiste) und im Raum Bauen setzen.",
+  { id: "D", titel: "D · Feld", hint: "Hof 7 Essen; Bauen braucht eine Fahne in der Nähe", punkte: [
+    { nr: "D1", ort: "Werkbank in Hof 5 Herstellen", so: "Ein kleines Beet herstellen (Bretter, Leinen und Lehm liegen in der Kiste) und in Hof 7 Essen setzen.",
       erw: "Das Beet lässt sich setzen." },
     { nr: "D2", ort: "Beet", so: "Mais, Rübe, Kürbis, Paprika und Kohl säen.",
       erw: `Die Bau-Vorschau zeigt je die reife Pflanze: Mais ${N(326)}, Rübe ${N(521)}, Kürbis ${N(460)}, Paprika ${N(437)}, Kohl ${N(294)}.` },
@@ -133,25 +133,25 @@ const GRUPPEN = [
       erw: `Passt zum Beet und zur Figur. ${B("Mais 3,6 m hoch, Kürbis 2,8 m und Kohl 2 m breit, Rübe 1,1 m – im Beet überlappen sie (Pflanzplätze 80 cm auseinander). Vorschlag: im Beet halb so groß. Bitte in der Notiz sagen.")}` },
   ]},
   { id: "E", titel: "E · Koop in zwei Fenstern", hint: "Pfeil neben ▶ → Standalone Game, 2 Spieler", punkte: [
-    { nr: "E1", ort: "Raum Bauen, zwei Fenster", so: "Ein Spieler sät und erntet, der zweite sieht zu.",
+    { nr: "E1", ort: "Hof 7 Essen, zwei Fenster", so: "Ein Spieler sät und erntet, der zweite sieht zu.",
       erw: "Der zweite Spieler sieht dieselben Wachstumsstufen und danach das Geerntet-Modell." },
   ]},
-  { id: "G", titel: "G · Neu in der Nacht 28.10.", hint: "Raum Bauen, Ostseite: Ecke „Kochen und Anbau“ (Lagerfeuer, Kiste, drei Beete)", punkte: [
+  { id: "G", titel: "G · Neu in der Nacht 28.10.", hint: "Hof 7 Essen: Ecke „Kochen und Anbau“ (Lagerfeuer, Kiste, drei Beete)", punkte: [
     { nr: "G1", ort: "Ecke „Kochen und Anbau“", so: "Die drei Beete (klein, mittel, groß) ansehen, im Editor und im Spiel.",
       erw: "Holzrahmen mit brauner Erde (Ultimate-Farming-Pflanzkasten), Erde etwa auf Rahmenhöhe, außen ein Erdrand. Keine bunten Felder, keine Erdspitzen. Editor und Spiel zeigen dasselbe." },
     { nr: "G2", ort: "Beet", so: "Samen aus der Kiste säen, mit der Gießkanne gießen (Kanne vorher an Wasser füllen).",
       erw: "Die Erde wird beim Gießen dunkler und glänzt, nach dem Antrocknen wieder hell. Ohne Dünger reif nach etwa 5 Minuten." },
     { nr: "G3", ort: "Beet", so: "Dünger aus der Kiste ins Beet legen (E am Beet).",
       erw: "Eine dunklere Erdschicht blendet ein, die Pflanzen wachsen etwa 20-mal schneller (3 Minuten lang)." },
-    { nr: "G4", ort: "Raum Bauen", so: "Schweine- und Hühnertrog aus der Kiste setzen, Rüben bzw. geschroteten Mais hineinlegen.",
+    { nr: "G4", ort: "Tröge aus der Kiste in Hof 7 Essen, Tiere auf der Wiese östlich des Dorfs", so: "Schweine- und Hühnertrog aus der Kiste setzen, Rüben bzw. geschroteten Mais hineinlegen.",
       erw: "Leer: Holztrog. Voll: Schweinetrog mit Rüben, Hühnertrog mit Körnern. Hühner und Schweine (falls da) gehen zum Trog. Der Hühnertrog steht jetzt am Boden statt als Hängekasten." },
     { nr: "G5", ort: "Inventar", so: "Samen, Dünger und Gießkanne ansehen und fallen lassen.",
       erw: "Eigene Symbole; am Boden: Saatsäckchen 15 cm mit Kornfarbe je Sorte, Dünger als verschmutzter Jutesack, Gießkanne als Tonkanne. In der Hand ist die Gießkanne noch die ESRPG-Kanne." },
     { nr: "G6", ort: "Bau-Menü", so: "Beete, Futterstellen und Pflanzen im Bau-Menü ansehen.",
       erw: "Eigene Bau-Symbole: Beete mit Holzrahmen, Tröge, reife Pflanzen statt Samentüten." },
   ]},
-  { id: "F", titel: "F · Angeln", hint: "nur, wenn ein Angelplatz da ist", punkte: [
-    { nr: "F1", ort: "Angelplatz", so: "Ein paar Mal angeln.",
+  { id: "F", titel: "F · Angeln", hint: "am Angelsteg in Hof 8 Wasser", punkte: [
+    { nr: "F1", ort: "Angelsteg am Badeteich, Hof 8 Wasser", so: "Ein paar Mal angeln.",
       erw: "Es kommen nur Fisch 1 und Fisch 2. Die Prüfung, dass Inselkram und Fisch 3/4 nirgends mehr erreichbar sind, hat Claude schon gemacht (grün)." },
   ]},
 ];

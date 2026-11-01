@@ -2,13 +2,13 @@
 
 Stand 28.10.2026, Chat „Bauen“. Gebaut nach [Plan](../superpowers/plans/2026-10-27-bauteile-house-forge.md), Entwurf [hier](../superpowers/specs/2026-10-27-bauteile-house-forge-design.md). Urteile: passt / falsch / später, dazu eine Notiz.
 
-**Vorbereitung:** `L_AshTests` im Editor, Play mit einem Spieler (für Punkt 12 zwei). Test-Kiste „Kiste: Neue Bauteile“ (`Ash_Test_Kiste_Bauteile`) im Raum Ausrüstung enthält ein Holzhaus, einige Stroh-Teile und Stein-Wände. Rohstoffe aus den Kisten „Rohstoffe Holz/Stein“. Beruf Holz 2 für Stein-Teile: Konsole `ke * AshTestBeruf Holz 2`.
+**Vorbereitung:** `L_AshTests_V2` im Editor, Play mit einem Spieler (für Punkt 12 zwei). Die Test-Kisten `Ash_Test_Kiste_Bau_Stroh`, `Ash_Test_Kiste_Bau_Holz`, `Ash_Test_Kiste_Bau_Stein` und `Ash_Test_Kiste_Bau_Stationen` in Hof 6 Bauen enthalten alle Teile je Stufe und die Stationen. Rohstoffe aus den Kisten „Rohstoffe Holz/Stein“ in Hof 5 Herstellen. Beruf Holz 2 für Stein-Teile: Konsole `ke * AshTestBeruf Holz 2`.
 
 | Nr | Ort | So geht's | Erwartet |
 |---|---|---|---|
-| 1 | Raum Bauen, ebener Boden | Aus Stöcken, Stroh und Fasern **aus der Hand** (Herstellen, ohne Werkbank) Stroh-Fundament, Stroh-Wände, Stroh-Türrahmen, Stroh-Tür und Stroh-Dach herstellen und setzen | Herstellbar ohne Werkbank; Teile rasten im 3-m-Raster ein; Strohhütte sieht gebaut aus |
-| 2 | Raum Bauen | An der Werkbank ein Holzhaus mit Obergeschoss: Fundamente, Wände, Decke, Treppe mit Treppengeländer, zweites Geschoss | Holz-Teile nur an der Werkbank, nicht aus der Hand; Decke und Treppe rasten ein; Treppe führt nach oben |
-| 3 | Raum Bauen | Mit Beruf Holz 2 an der Werkbank Stein-Teile herstellen und ein Steinhaus beginnen | Stein-Teile erst ab Beruf Holz 2; gleiches Raster wie Holz |
+| 1 | Hof 6 Bauen, ebener Boden | Aus Stöcken, Stroh und Fasern **aus der Hand** (Herstellen, ohne Werkbank) Stroh-Fundament, Stroh-Wände, Stroh-Türrahmen, Stroh-Tür und Stroh-Dach herstellen und setzen | Herstellbar ohne Werkbank; Teile rasten im 3-m-Raster ein; Strohhütte sieht gebaut aus |
+| 2 | Hof 6 Bauen | An der Werkbank ein Holzhaus mit Obergeschoss: Fundamente, Wände, Decke, Treppe mit Treppengeländer, zweites Geschoss | Holz-Teile nur an der Werkbank, nicht aus der Hand; Decke und Treppe rasten ein; Treppe führt nach oben |
+| 3 | Hof 6 Bauen | Mit Beruf Holz 2 an der Werkbank Stein-Teile herstellen und ein Steinhaus beginnen | Stein-Teile erst ab Beruf Holz 2; gleiches Raster wie Holz |
 | 4 | Dach eines Hauses | Dach setzen, dann Dachende links und rechts, Dachecke innen/außen, Dachüberstand; auch ein Dreiecksdach probieren | Dachenden und Überstand docken an Dach bzw. Wandoberkante an; Dreiecksdach (vorerst wie ein Dach) – sagen, ob es so taugt |
 | 5 | Türrahmen | Tür in den Türrahmen setzen, öffnen und schließen (auch Bogen-Tür) | Tür sitzt in der Öffnung, dreht an der Angel, nicht in der Luft |
 | 6 | Fensterwand | Holz-Fensterladen links und rechts an eine Holz-Fensterwand; Stein-Fenster in eine Stein-Fensterwand | Läden sitzen an der Öffnung; an der kleinen Holz-Fensterwand geht nur einer (sperren sich gegenseitig) |

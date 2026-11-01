@@ -9,7 +9,7 @@ Stand 28.10.2026. Gehört zum [Bericht](../analysis/2026-10-28-text-schrift-prue
 | 1 | überall | Esc drücken, Pausemenü ansehen | Alle Knöpfe in Ash-Schrift (klare Großbuchstaben wie WEITERSPIELEN), nirgends die dünne ESRPG-Schrift oder Orange |
 | 2 | Pausemenü › Speichern | Seite ansehen, dann den Speichern-Knopf drücken | SPEICHERN und ZURÜCK in Ash-Schrift; Rückfrage „Spiel wirklich speichern?“ auf Deutsch, JA und ABBRECHEN in Ash-Schrift |
 | 3 | Pausemenü › Laden, dann Beenden | Laden-Seite ansehen; Beenden wählen und die Rückfrage mit Abbrechen schließen | Laden-Seite und Beenden-Rückfrage in Ash-Schrift, deutsch |
-| 4 | Raum Kampftest | Eine Testpuppe mit der Waffe treffen | Name und Leben über der Puppe in Ash-Schrift; erscheint eine Schadenszahl, ist auch sie in Ash-Schrift |
+| 4 | Hof 3 Kampf | Eine Testpuppe mit der Waffe treffen | Name und Leben über der Puppe in Ash-Schrift; erscheint eine Schadenszahl, ist auch sie in Ash-Schrift |
 | 5 | Wolfsrevier | Einen Wolf treffen | Namensschild und Leben über dem Wolf in Ash-Schrift |
 | 6 | Inventar (Tab) | Mit der Maus über einen Gegenstand fahren; die Ausrüstungsplätze der Figur ansehen | Werte-Zeilen im Tooltip in Ash-Schrift; der Platz heißt „Brust“, nicht „Truhe“ |
 | 7 | Herstellen und Test-Kiste Stroh | Strohbüschel suchen; Gegenstände mit „(gut)“ oder „(meisterhaft)“ ansehen, wo es welche gibt | „Strohbüschel 1“ bis „3“ ohne doppeltes „Stroh“; Namen und Beschreibungen der Qualitätsstufen deutsch, z. B. „Holzhammer (gut)“ |

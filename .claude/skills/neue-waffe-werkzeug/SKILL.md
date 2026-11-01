@@ -49,7 +49,7 @@ Waffen-Themen (z. B. Schwert-Klang) erst im Kapitel der Waffe, nicht vorziehen.
 
 ## E. Prüfen und abschließen
 19. Prüfungen: `halter_belegung`, `ziehen`, `kombo` mit der neuen Waffe, dazu eigene Prüfteile. Vorher immer prüfen, ob Play läuft. Höchstens 3 Zwei-Spieler-Läufe pro Sitzung, nur bei eingeschaltetem Bildschirm.
-20. Handtest-Liste `docs/tests/<waffe>-handtest.md` und Handtest-Gegenstand auf `L_AshTests` (Testraum „Töne · Schritte · Blut“).
+20. Handtest-Liste `docs/tests/<waffe>-handtest.md` und Handtest-Gegenstand auf `L_AshTests_V2` (Hof 11 Materialraum).
 21. Abschluss nach Skill `unterlagen-ablage`: Bericht, Eintrag in `docs/STAND.md`, Anleitung §41/§42 ergänzen, wenn neue Stellknöpfe dazugekommen sind.
 22. Später: Koop-Nachweis im Freundes-Test.
 

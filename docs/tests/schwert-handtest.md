@@ -4,8 +4,8 @@ Prüfseite mit Urteils-Knöpfen (Teil 1, Teil 2, Kampfbewegung, Entscheidungen E
 
 Seit 23.10. abends (Teil 3): Schläge, Stehen und Kampfbewegung aus BCD CoolSword V3, schwere Kombo mit Aufladen – Punkte 12, 13, 21, 22, 24, 25 gelten dafür.
 
-Stand 22.10.2026. Plan: [2026-10-21-schwert.md](../superpowers/plans/2026-10-21-schwert.md). Ort für alle Punkte: `L_AshTests`,
-Testkiste mit der Beute-Liste `Ash_Debug_Metall` (enthält Eisen-, Holz-, Stahlschwert und Ahnenklinge). Seit 24.10. liegen alle vier auch auf dem Schwert-Tisch in der Mitte des Ausrüstungsraums (`Tools/place_schwert_tisch.py`). Urteile: passt / falsch / später.
+Stand 22.10.2026. Plan: [2026-10-21-schwert.md](../superpowers/plans/2026-10-21-schwert.md). Ort für alle Punkte: `L_AshTests_V2`,
+Testkiste mit der Beute-Liste `Ash_Debug_Metall` in Hof 5 Herstellen (enthält Eisen-, Holz-, Stahlschwert und Ahnenklinge). Seit 24.10. liegen alle vier auch auf dem Schwert-Tisch in Hof 2 Waffen (`Tools/place_schwert_tisch.py`). Urteile: passt / falsch / später.
 Die Angriffs-Animationen sind noch die alten ESRPG-Einhand-Clips – sie kommen in Teil 2 neu. Hier geht es nur um Gegenstand, Lage und Werte.
 
 | Nr. | So geht's | Erwartet | Urteil |
@@ -25,8 +25,8 @@ Anleitung §35.
 
 ## Teil 2: Kampf (9CG-Animationen, 23.10.2026)
 
-Plan: [2026-10-23-schwert-teil2.md](../superpowers/plans/2026-10-23-schwert-teil2.md), Einstellungen: Anleitung §50. Ort: `L_AshTests`,
-Kampfecke mit Übungspuppe `Kampf_Puppe_A` und Banditen `Kampf_Bandit_A`. Ein Schwert aus der Testkiste in die Hand nehmen.
+Plan: [2026-10-23-schwert-teil2.md](../superpowers/plans/2026-10-23-schwert-teil2.md), Einstellungen: Anleitung §50. Ort: `L_AshTests_V2`,
+Hof 3 Kampf mit Übungspuppe `Kampf_Puppe_A` und Banditen `Kampf_Bandit_A`. Ein Schwert aus der Testkiste in die Hand nehmen.
 
 | Nr. | So geht's | Erwartet | Urteil |
 |---|---|---|---|

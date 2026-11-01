@@ -1126,7 +1126,7 @@
   "erwartet": "Pfeil neben ▶ → unter Modes „Standalone Game“, Number of Players = 1, ▶ (im eigenen Spielfenster beendet Esc nicht das Spiel; danach wieder „Selected Viewport“ wählen). K öffnet Fertigkeiten, Esc schließt. Inventar mit Tab öffnen, dann K: wechselt direkt zu Fertigkeiten.",
   "status": "offen",
   "notiz": "Ersetzt Fertigkeiten schließen (im Editor-Play beendet Esc das Play).",
-  "raum": "Start",
+  "raum": "Marktplatz",
   "quelle": "Genauer beschrieben 10.10."
  },
  {
@@ -1136,7 +1136,7 @@
   "erwartet": "Hammer in die Hand, auf ein gebautes Holzfundament zielen, rechte Maustaste einmal klicken: das Menü (Aufheben · Zerstören · Aufwerten · Drehen) geht auf und bleibt offen. Linksklick auf Zerstören oder Aufwerten führt es aus und schließt das Menü; Drehen bleibt offen (mehrmals drehen). Nochmal Rechtsklick schließt ohne Aktion. Wie fühlt sich Aufheben an – soll es danach zugehen?",
   "status": "offen",
   "notiz": "Deine Entscheidung 10.10.: Klick und offen bleiben statt halten.",
-  "raum": "Bauen",
+  "raum": "Hof 6 Bauen",
   "quelle": "Genauer beschrieben 10.10."
  },
  {
