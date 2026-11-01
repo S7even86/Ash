@@ -78,7 +78,7 @@ Spur A (Editor, nacheinander):
 | 11 | Bugs | wie Runde 2; dazu Sammel-Commit der gemischten Binärdateien, Animationen vom 25.10. je nach Antwort F3; kein Push bis LFS-Budget (F1) | Editor zu (F2) |
 | 12 | Tier-Packs | wie Runde 2; Trog nach F8, Löschungen nach F9, Lebensbalken erst messen | F8, F9 |
 | 13 | Bauen (Abzweig) | wie Runde 2; dazu Prüfskripte ohne Karten-Markierung | – |
-| 14 | Online-Test (Abzweig) | wie Runde 2; dazu Nanite-Haken 7 Materialien, Startkarten zurück, neu packen, Kisten-Fehler | F6, Build Tools |
+| 14 | Online-Test (Abzweig) | wie Runde 2; dazu Nanite-Haken 7 Materialien, Startkarten zurück, neu packen, Kisten-Fehler | F6 (Build Tools vorhanden, Packen lief 01.11. 01:00; Vorarbeit fertig, Materialliste steht, dazu MI_Can_Build/MI_Cant_Build mit Nanite-Meldung) |
 | 16 | Symbole | Nachbesserung nach F7 und Handtest; dunkle Symbole, HeadB, 52 ohne Bild | F7 |
 | 17 | Stationen | Kessel, Mühlstein, Pressfass nach Entscheidung | F12, Handtest Truhen |
 
