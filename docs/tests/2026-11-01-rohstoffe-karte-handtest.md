@@ -1,6 +1,6 @@
 # Handtest Rohstoffe auf der Testkarte (01.11.2026)
 
-Karte L_AshTests_V2, Play mit 2 Spielern als Listen Server. Neu sind rund 365 Rohstoffe auf dem freien Land außerhalb der Höfe und eine Musterreihe im Rohstoffhof. Spitzhacke, Axt und Messer liegen im Waffenhof. Bei „falsch“ bitte kurz notieren, was nicht stimmt.
+Karte L_AshTests_V2, Play mit 2 Spielern als Listen Server. Neu sind rund 890 Rohstoffe auf dem freien Land außerhalb der Höfe und eine Musterreihe im Rohstoffhof. Spitzhacke, Axt und Messer liegen im Waffenhof. Bei „falsch“ bitte kurz notieren, was nicht stimmt.
 
 Seite: https://claude.ai/artifact/GiMdXojZx4s5usBCpMYFSH
 

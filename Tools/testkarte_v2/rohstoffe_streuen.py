@@ -3,7 +3,7 @@
 #  Wiesen, Lehm und Schilf am Fluss. Dazu im Rohstoffhof eine Musterreihe mit Schildern für alles, was dort noch fehlte.
 # Fester Zufallswert (gleiches Ergebnis bei jedem Lauf). Höfe, Straßen, Kampfstrecke, Wolfsfeld und alle stehenden Objekte bleiben frei.
 # Ersetzt beim erneuten Lauf nur seine eigenen Teile (Ordner V2/Neu/Rohstoffe). Bricht ab bei Play oder wenn nicht V2 offen ist.
-# ponytail: Sammelpflanzen als einzelne Blueprints statt Foliage, reicht für rund 400 Stück; im neuen Tal (größere Mengen) Foliage nehmen.
+# ponytail: Sammelpflanzen als einzelne Blueprints statt Foliage, reicht für rund 1000 Stück; im neuen Tal (größere Mengen) Foliage nehmen.
 # Aufruf im Editor: Tools/ue_remote.py G:/Game/Tools/testkarte_v2/rohstoffe_streuen.py   → Log ASH-NEU
 import unreal, math, random
 src = open("G:/Game/Tools/testkarte_v2/neues.py", encoding="utf-8").read()
@@ -11,6 +11,7 @@ exec(src[:src.index("def kleiderstaender")])
 lsrc = open("G:/Game/Tools/testkarte_v2/landschaft.py", encoding="utf-8").read()
 exec(lsrc[lsrc.index("FLACH, TIEF"):lsrc.index("def farbe(h):")])
 ORDNER = "Rohstoffe"
+MENGE = 2.5                                                # Faktor auf die Gruppenzahl der Tabelle
 B = "/Game/Ash/Items/Resources/BP_Ash"
 SPERRE = [(-48, -8, -221, -150), (-65, 85, -149, -115)]    # Wolfsfeld, Kampfstrecke (x0, x1, y0, y1 in m)
 for f in R.values():
@@ -89,7 +90,7 @@ else:
         return True
     n, zahl = 0, {}
     for arten, gruppen, stueck, gegend, abstand, skala, senken in TABELLE:
-        for _ in range(gruppen):
+        for _ in range(round(gruppen * MENGE)):
             for versuch in range(200):
                 cx, cy = gegend()
                 if frei(cx, cy, abstand): break
