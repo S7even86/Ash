@@ -76,6 +76,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 | Noch sichtbare ESRPG-Low-Poly-Modelle | `reference/esrpg-lowpoly-liste.md` (21.10., aus `Tools/lowpoly_liste.py`: Blueprints, Rezept-/Beute-Gegenstände, Testkarte) |
 | Fremde Spiele, Stil | `reference/fremde-spiele-analyse.md`, `analysis/2026-10-13-cd-videoanalyse.md` |
 | YouTube-Videos auswerten und nachbauen | Skill `.claude/skills/video-analyse/SKILL.md`, Skript `aufbereiten.py` im selben Ordner |
+| Symbole Beeren, Pilze, Harz, Kräuter: Nachwahl | Seite `tests/seiten/symbole-auswahl.html` (`Tools/build_symbole_auswahl.py`), Entwürfe `Tools/blender/symbole_entwuerfe.py` |
 | Projekt-Pflege (STAND, Roadmap abgleichen) | Skill `.claude/skills/projekt-aktualisieren/SKILL.md`, `ROADMAP.md`, `superpowers/specs/2026-10-23-projekt-aktualisieren-design.md`, `superpowers/plans/2026-10-23-projekt-aktualisieren.md`, Skript `Tools/stand/abgleich.py`, Seite `tests/seiten/projekt-uebersicht.html` |
 | Zustände (müde, kalt, verletzt) | `analysis/2026-10-15-kapitel-zustands-haltungen.md` |
 
