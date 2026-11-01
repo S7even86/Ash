@@ -1024,6 +1024,8 @@ def brunnen(i):
         print(f"{TAG} Brunnen-Fenster beim {'Mitspieler' if i else 'Host'}: {len(found)}× WBP_AshWellContainer")
         if not found:
             raise RuntimeError("kein Brunnen-Fach WBP_AshWellContainer offen")
+        if not found[0].get_editor_property("BtnFill").get_editor_property("tool_tip_widget"):
+            raise RuntimeError("BtnFill ohne Ash-Tooltip (SetAshTip)")
         found[0].call_method("DebugQueueFillClick")
 
     def c():

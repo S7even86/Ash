@@ -57,7 +57,7 @@ elif TEIL == "speichern":
             unreal.BlueprintEditorLibrary.compile_blueprint(a)
             print(f"{TAG} gespeichert {p}:", eal.save_loaded_asset(a, only_if_is_dirty=False))
 elif TEIL == "namensfeld":
-    # Eingabefeld NameFeld: Schrift wie die Werte (FVal0), dunkler Hintergrund, Goldton; die DSL kann am Textfeld keine Schrift setzen (26.10.)
+    # Eingabefeld NameFeld: Schrift wie die Werte (Source Sans Bold 19, FVal bekommt sie erst zur Laufzeit), dunkler Hintergrund, Goldton; die DSL kann am Textfeld keine Schrift setzen (26.10.)
     WBP = "/Game/Ash/UI/Menus/WBP_AshCharacterPick"
     wbp = unreal.load_asset(WBP)
     # Designer-Elemente sind Unterobjekte des WidgetTree (widget_tree ist in Python nicht sichtbar)
@@ -65,7 +65,11 @@ elif TEIL == "namensfeld":
     val = unreal.load_object(None, f"{WBP}.WBP_AshCharacterPick:WidgetTree.FVal0")
     st = feld.get_editor_property("widget_style")
     ts = st.get_editor_property("text_style")
-    ts.set_editor_property("font", val.get_editor_property("font"))
+    f = ts.get_editor_property("font")
+    f.font_object = unreal.load_asset("/Game/Ash/UI/Style/F_AshSourceSans")
+    f.typeface_font_name = "Bold"
+    f.size = 19.0
+    ts.set_editor_property("font", f)
     ts.set_editor_property("color_and_opacity", val.get_editor_property("color_and_opacity"))
     st.set_editor_property("text_style", ts)
     for k in ("background_image_normal", "background_image_hovered", "background_image_focused", "background_image_read_only"):

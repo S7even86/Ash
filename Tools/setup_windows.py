@@ -361,7 +361,9 @@ ensure_functions(unreal.load_asset(BFL), BFL, [("StyleSlot", False, [("Slot", IT
                                                ("ItemCategory", True, [("Item", ITEM_DATA)], [("Category", INT)]),
                                                # Herstellen Fassung 2: SizeBox-Größe freigeben (Knoten in add_windows.mjs mit declaring_class)
                                                ("ClearWidth", False, [("Box", W("SizeBox"))], []),
-                                               ("ClearHeight", False, [("Box", W("SizeBox"))], [])])
+                                               ("ClearHeight", False, [("Box", W("SizeBox"))], []),
+                                               # Tooltip in Ash-Schrift statt SetToolTipText (Inhalt: add_windows.mjs tip)
+                                               ("SetAshTip", False, [("Target", W("Widget")), ("Tip", TEXT)], [])])
 
 # ---------- 5b) reine Funktionen (ohne Ablauf, in Ausdrücken aufrufbar) ----------
 for path, fn in ((f"{WIN}/WBP_AshQuestList", "GroupOf"), (BFL, "BuildTint"), (HUD_WBP, "ClockOf"), (BFL, "ItemCategory")):

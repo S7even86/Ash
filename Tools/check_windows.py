@@ -800,7 +800,7 @@ def s_repair_pick():
 def s_repair_tip():
     w = wid(0)
     info, ok = w.call_method("RepairInfo")
-    tip = str(w.get_editor_property("RepairButton").get_editor_property("tool_tip_text"))
+    tip = str(w.get_editor_property("RepairButton").get_editor_property("tool_tip_widget").get_editor_property("DescriptionText"))
     note("Reparieren: Keule gewählt", {"Tooltip": tip, "ok": ok, "Haltbarkeit": st.get("club0"), "Deckkraft": w.get_editor_property("RepairButton").get_render_opacity()})
     if not ok or "reparieren" not in tip:
         err(f"Reparieren: Tooltip/Freigabe falsch ({tip!r}, {ok})")
@@ -942,7 +942,7 @@ def s_layout_v2():
     head = {n: vis(f.get_editor_property(n)) for n in ("HeadLeft", "HeadRight", "TitleText")}
     fig = w.get_editor_property("Figure")
     esrpg = [fig.get_editor_property(f"Slot{k}").get_child_at(0) is not None for k in range(6)]
-    ph = [(str(fig.get_editor_property(f"SlotBox{k}").get_editor_property("tool_tip_text")), round(fig.get_editor_property(f"SlotBox{k}").get_render_opacity(), 2))
+    ph = [(str(fig.get_editor_property(f"SlotBox{k}").get_editor_property("tool_tip_widget").get_editor_property("DescriptionText")), round(fig.get_editor_property(f"SlotBox{k}").get_render_opacity(), 2))
           for k in (6, 7, 8)]
     left = fig.get_editor_property("SlotsLeft").get_children_count()
     right = fig.get_editor_property("SlotsRight").get_children_count()

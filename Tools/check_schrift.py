@@ -10,6 +10,7 @@
 # Keine Geometrie-Aufrufe aus Python auf Welt-Widgets (Regel aus check_hud.py).
 import collections
 import json
+import os
 import unreal
 
 TAG = "ASH-SCHRIFT"
@@ -258,6 +259,16 @@ def tick(dt):
         les.editor_request_end_play()
 
 
+# Vor dem Play: einfache Tooltips zeigen immer Roboto und sind kein Textfeld, das die Zählung sieht -> im Ash-UI darf SetToolTipText nicht vorkommen (nur BFL_AshUI.SetAshTip);
+# das Namensfeld erscheint in keinem Testlauf, seine Schrift steht im Designer
+for wurzel, _, dateien in os.walk("G:/Game/Ash/Content/Ash/UI"):
+    for d in dateien:
+        if d.endswith(".uasset") and b"SetToolTipText" in open(os.path.join(wurzel, d), "rb").read():
+            err(f"{d}: SetToolTipText (Roboto), statt dessen BFL_AshUI.SetAshTip")
+nf = font_name(unreal.load_object(None, "/Game/Ash/UI/Menus/WBP_AshCharacterPick.WBP_AshCharacterPick:WidgetTree.NameFeld"))
+print(f"{TAG} Namensfeld: {nf}")
+if nf not in ASH_FONTS:
+    err(f"Namensfeld in {nf}, erwartet Ash-Schrift")
 for n, v in CVARS.items():
     unreal.SystemLibrary.execute_console_command(None, f"{n} {v}")
 les.editor_request_begin_play()
