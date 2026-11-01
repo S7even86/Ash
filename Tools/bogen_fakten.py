@@ -1,5 +1,5 @@
 # Fakten aus der Vorab-Prüfung Bogen-Kapitel (Plan docs/superpowers/plans/2026-10-17-bogen-kapitel.md Task 1,
-# Bericht docs/analysis/2026-10-17-bogen-vorabtest.md). Wird per exec von bogen_setup.py, check_bogen.py und add_bogen.mjs-Helfern gelesen.
+# Bericht docs/archiv/bogen/2026-10-17-bogen-vorabtest.md). Wird per exec von bogen_setup.py, check_bogen.py und add_bogen.mjs-Helfern gelesen.
 
 # ---- Eingaben (BP_Character_Player, ESRPG)
 ESRPG_LINKS = "ItemMainInteraction"     # (Release, Container, Slot); läuft auf dem Server (wie beim Faustkampf, add_kampf.mjs Kopf)

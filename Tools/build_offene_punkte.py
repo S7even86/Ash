@@ -1,6 +1,6 @@
 """Baut die Gesamt-Liste der offenen Punkte (Stand 06.10.2026 nachts) als Seite zum Abarbeiten
 docs/tests/seiten/ash-offene-punkte.html (Artifact-Datenbank, Sammlung "punkte") und als Markdown
-docs/analysis/2026-10-06-offene-punkte-gesamt.md aus EINER Liste (BLOCKS unten).
+docs/archiv/stand-alt/2026-10-06-offene-punkte-gesamt.md aus EINER Liste (BLOCKS unten).
 Aussehen und Markier-Speicher wie die Wasser-Seite (docs/tests/seiten/ash-testlauf-wasser.html).
 Aufruf: python Tools/build_offene_punkte.py   (danach die Seite als Artifact veroeffentlichen)"""
 import json
@@ -10,7 +10,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "docs/tests/seiten/ash-testlauf-wasser.html")
 OUT = os.path.join(ROOT, "docs/tests/seiten/ash-offene-punkte.html")
-MD = os.path.join(ROOT, "docs/analysis/2026-10-06-offene-punkte-gesamt.md")
+MD = os.path.join(ROOT, "docs/archiv/stand-alt/2026-10-06-offene-punkte-gesamt.md")
 
 P_CRAFT = "https://claude.ai/artifact/WTedJzwmShXJpgD1Ca9Qui"
 P_WASSER = "https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco"
@@ -43,7 +43,7 @@ BLOCKS = [
         ("c6", "Claude", "Mesh-Katalog nachziehen",
          "docs/reference/mesh-quellen.md: Pilze gefunden (DzenGame), Bogen und Köcher gekauft, Steinwerkzeug-Kauf offen."),
         ("c7", "Claude", "Vier verschwundene Lager-Pakete als „entfernt“ eintragen",
-         "Animal_pack_ultra, DG_medieval_VK, ScavengersLootPack_CompletePack, Survival_Items_Pack in docs/reference/lager-lizenzen.md und docs/analysis/2026-10-01-offene-punkte.md §E."),
+         "Animal_pack_ultra, DG_medieval_VK, ScavengersLootPack_CompletePack, Survival_Items_Pack in docs/reference/lager-lizenzen.md und docs/archiv/stand-alt/2026-10-01-offene-punkte.md §E."),
         ("c8", "Claude", "Plan Teil 2 auf Stand bringen",
          "Berufs-Fenster gibt es (WBP_AshProfessions, Taste B), „Crafting Tasks 1–9“ ist veraltet. Zusammen mit der Abnahme (p1)."),
         ("c9", "Claude", "ESRPG-Rennen im Blackboard beheben",
