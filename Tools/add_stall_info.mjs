@@ -1,4 +1,4 @@
-// Stall-Fenster (S7even 1.11.): Tierbestand und Weidefläche unter den Plätzen. Anlegen und Speichern: Tools/add_stall_info.py
+// Stall-Fenster (S7even 1.11.): Tierbestand und Weidefläche zwischen den Plätzen und dem Knopf. Anlegen und Speichern: Tools/add_stall_info.py
 // AC_AshZucht.InfoBauen schreibt auf dem Server den Text, der Bestandteil „Huhn“ trägt ihn (repliziert); das Fenster liest ihn alle 0,5 s.
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_stall_info.mjs   (Editor offen, kein Play)
 const url = "http://127.0.0.1:8000/mcp";
@@ -79,22 +79,20 @@ await fn(W, "InfoLesen", `(fn InfoLesen ()
           (:CastFailed))))
     (:"Is Not Valid")))`);
 for (const n of await call("find_nodes", { graph: { refPath: `${W}:EventGraph` }, title: "" })) await call("delete_node", { node: n });   // Graph gehört nur diesem Fenster
-await call("write_graph_dsl", { graph: { refPath: `${W}:EventGraph` }, code: `(event UserInterface|EventConstruct
-  (bind t (Game|ConstructObjectfromClass :Class "/Script/UMG.TextBlock" :self self))
-  (Variables|Default|SetInfoZeile t)
-  (Class|BFLAshUI|StyleText :Text t :Role "NewEnumerator1" :SizePx 18.0 :Color (Math|Color|MakeColor :R 0.9 :G 0.87 :B 0.8 :A 1.0))
-  (Class|TextLayoutWidget|SetAutoWrapText :self t :AutoWrapText true)
-  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "InfoLesen" :Time 0.5 :bLooping true)
-  ; Wurzel SizeBox > Border > VerticalBox, wie HideFirstRow im HUD
-  (bind root (Class|BFLAshUI|FindRoot :Widget (Variables|UI_Container_Fringe|GetItemSlotsBox)))
-  (bind p1 (Utilities|Casting|CastToPanelWidget :Object root)
+await fn(W, "InfoEinbauen", `(fn InfoEinbauen ()
+  ; in die freie Fläche direkt unter die Plätze, über den Knopf (S7even 1.11.)
+  (bind fach (Utilities|Casting|CastToPanelWidget :Object (Widget|GetParent :self (Variables|UI_Container_Fringe|GetItemSlotsBox)))
+    (:then
+      (bind ok (Widget|Panel|AddChild :self fach :Content ${D("InfoZeile")})))
+    (:CastFailed)))`);
+await fn(W, "TitelSetzen", `(fn TitelSetzen ()
+  ; Titel der Vorlage sagt „Fringe“. Wurzel SizeBox > Border > VerticalBox > erste Zeile > erstes Feld
+  (bind p1 (Utilities|Casting|CastToPanelWidget :Object (Class|BFLAshUI|FindRoot :Widget (Variables|UI_Container_Fringe|GetItemSlotsBox)))
     (:then
       (bind p2 (Utilities|Casting|CastToPanelWidget :Object (Widget|Panel|GetChildAt :self p1 :Index 0))
         (:then
-          (bind vb (Utilities|Casting|CastToVerticalBox :Object (Widget|Panel|GetChildAt :self p2 :Index 0))
+          (bind vb (Utilities|Casting|CastToPanelWidget :Object (Widget|Panel|GetChildAt :self p2 :Index 0))
             (:then
-              (Panel|AddChildtoVerticalBox :self vb :Content t)
-              ; Titel der Vorlage sagt „Fringe“: erste Zeile > erstes Feld
               (bind kopf (Utilities|Casting|CastToPanelWidget :Object (Widget|Panel|GetChildAt :self vb :Index 0))
                 (:then
                   (bind titel (Utilities|Casting|CastToTextBlock :Object (Widget|Panel|GetChildAt :self kopf :Index 0))
@@ -104,6 +102,14 @@ await call("write_graph_dsl", { graph: { refPath: `${W}:EventGraph` }, code: `(e
                 (:CastFailed)))
             (:CastFailed)))
         (:CastFailed)))
-    (:CastFailed)))` });
+    (:CastFailed)))`);
+await call("write_graph_dsl", { graph: { refPath: `${W}:EventGraph` }, code: `(event UserInterface|EventConstruct
+  (bind t (Game|ConstructObjectfromClass :Class "/Script/UMG.TextBlock" :self self))
+  (Variables|Default|SetInfoZeile t)
+  (Class|BFLAshUI|StyleText :Text t :Role "NewEnumerator1" :SizePx 18.0 :Color (Math|Color|MakeColor :R 0.9 :G 0.87 :B 0.8 :A 1.0))
+  (Class|TextLayoutWidget|SetAutoWrapText :self t :AutoWrapText true)
+  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "InfoLesen" :Time 0.5 :bLooping true)
+  (CallFunction|InfoEinbauen)
+  (CallFunction|TitelSetzen))` });
 await call("compile_blueprint", { blueprint: { refPath: W }, warnings_as_errors: true });
 console.log("ASH-STALLINFO Logik geschrieben");
