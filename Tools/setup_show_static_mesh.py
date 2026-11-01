@@ -9,7 +9,7 @@ import unreal
 
 TAG = "ASH-SHOWMESH"
 COMP = "/Game/Ash/Items/AC_AshShowStaticMesh"
-HOSTS = ["/Game/Ash/Items/BP_AshWorkbench", "/Game/Ash/Items/BP_AshChest"]
+HOSTS = ["/Game/Ash/Items/BP_AshWorkbench", "/Game/Ash/Items/BP_AshChest", "/Game/Ash/Items/Grindstone/BP_AshGrindstone", "/Game/Ash/Items/BP_AshFurnace", "/Game/Ash/Systems/Farming/BP_AshCompostBin"]
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft – erst beenden")
 eal = unreal.EditorAssetLibrary
