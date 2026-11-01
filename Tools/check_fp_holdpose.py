@@ -11,6 +11,7 @@
 #   - Läuft eine Montage (Schwung, hier AM_Jess_Shovel_Mining_MH), lässt die Pose die Hand los (FPAlpha < 0,3).
 #   - Zurück in der Schulter-Sicht: FPAlpha ≈ 0, Blickfeld = ThirdPersonFOV.
 # Der Test speichert nichts; am Ende gilt die Sicht wie beim Start.
+import json
 import unreal
 
 MAP = "/Game/Ash/Dev/Maps/L_AshTests_V2"
@@ -80,6 +81,7 @@ def check_fp(_):
     hand =mesh.get_socket_location("hand_r")
     res = unreal.GameplayStatics.project_world_to_screen(pc, hand, False)
     ok, screen = (res[0], res[1]) if isinstance(res, tuple) else (res is not None, res)
+    screen = screen or unreal.Vector2D(-1.0, -1.0)   # Hand nicht im Bild: ohne Halte-Pose erlaubt
     vx, vy = pc.get_viewport_size()
     print(f"ASH-HOLDCHECK Ich-Sicht: FPAlpha {alpha:.2f}, FOV {fov:.0f}, Hand auf dem Bild {ok} bei {screen.x:.0f},{screen.y:.0f} von {vx}x{vy}")
     if st["hold"] and alpha < 0.95:
@@ -124,6 +126,7 @@ def check_feet(_):
     for bone in ("foot_l", "foot_r"):
         res = unreal.GameplayStatics.project_world_to_screen(pc, mesh.get_socket_location(bone), False)
         ok, sc = (res[0], res[1]) if isinstance(res, tuple) else (res is not None, res)
+        sc = sc or unreal.Vector2D(-1.0, -1.0)
         print(f"ASH-HOLDCHECK Blick nach unten: {bone} bei {sc.x:.0f},{sc.y:.0f} von {vx}x{vy}")
         if not ok or not (0 <= sc.x <= vx and 0 <= sc.y <= vy):
             err(f"Blick nach unten: {bone} nicht im Bild ({sc.x:.0f},{sc.y:.0f})")
@@ -198,6 +201,7 @@ def tick(dt):
     if st["step"] >= len(STEPS):
         if not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)
+            CFG.call_method("SetSectionProperties", (*SEC, json.dumps(BEFORE)))
         return
     try:
         t, fn = STEPS[st["step"]]
@@ -216,6 +220,11 @@ def tick(dt):
         les.editor_request_end_play()
 
 
+# 2 Spieler nur für den Lauf
+CFG = unreal.get_default_object(unreal.ConfigSettingsToolset)
+SEC = ("Editor", "LevelEditor", "PlayIn")
+BEFORE = json.loads(CFG.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"])))
+CFG.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"})))
 les.editor_request_begin_play()
 h = unreal.register_slate_post_tick_callback(tick)
 print("ASH-HOLDCHECK gestartet")

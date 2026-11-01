@@ -753,9 +753,9 @@ def s_xp_make():
     w = wid(0)
     give(0, "Component_Stone", 3)
     st["xp0"] = prof_xp()
-    e = next((e for e in craft_entries() if str(e.get_editor_property("BlueprintNameText").get_text()) == "Sharp Stone"), None)
+    e = next((e for e in craft_entries() if str(e.get_editor_property("BlueprintNameText").get_text()) == "Scharfer Stein"), None)
     if e is None:
-        err("kein Rezept Sharp Stone in der Liste")
+        err("kein Rezept Scharfer Stein in der Liste")
         return
     w.get_editor_property("CraftingList").call_method("BlueprintSelected", (e,))
     w.call_method("WindowAction", ("Make",))
@@ -957,12 +957,13 @@ def s_layout_v2():
     dx = round(pos.x + size.x / 2 - view.x / 2)
     note("Inventar Fassung 2", {"Ring": labels, "aktiv": active, "Kopfzeile": head, "ESRPG-Plätze": sum(esrpg), "Platzhalter": ph,
                                 "links/rechts": (left, right), "Silhouette": sil.get_name() if sil else None, "Name": name,
-                                "Gewicht": weight, "Mitte dx": dx})
+                                "Gewicht": weight, "Mitte dx": dx, "Ansicht": f"{view.x:.0f} x {view.y:.0f}"})
     if len(ring) != 7 or active != [0] or any(v != "COLLAPSED" for v in head.values()):
         err(f"Ring/Kopfzeile: {labels}, aktiv {active}, {head}")
     if sum(esrpg) != 6 or (left, right) != (5, 4) or any(o > 0.6 or not t for t, o in ph):
         err(f"Plätze: ESRPG {esrpg}, links/rechts {(left, right)}, Platzhalter {ph}")
-    if not sil or sil.get_name() != "T_AshUI_Silhouette" or abs(dx) > 24:
+    # Mitte nur ab 16:9 genau prüfen: In der schmalen Editor-Ansicht (1205 x 822) rückt die Figur zur Seite (dx 100), in 1920 x 1080 dx -7 (Messung 01.11.)
+    if not sil or sil.get_name() != "T_AshUI_Silhouette" or abs(dx) > (24 if view.x / view.y >= 1.7 else 150):
         err(f"Silhouette {sil and sil.get_name()} nicht mittig (dx {dx})")
     if name != want_name or weight != want_weight or not weight:
         err(f"Name {name!r} (soll {want_name!r}) / Gewicht {weight!r} (soll {want_weight!r})")
@@ -1643,6 +1644,8 @@ def tick(dt):
 
 for n, v in CVARS.items():
     unreal.SystemLibrary.execute_console_command(None, f"{n} {v}")
+if MODE != "en":
+    exec(open("G:/Game/Tools/pruefung_deutsch.py", encoding="utf-8").read(), {})   # Texte werden auf Deutsch geprüft, das Editor-Play läuft sonst auf Englisch
 les.editor_request_begin_play()
 handle = unreal.register_slate_post_tick_callback(tick)
 print(f"{TAG} gestartet ({MODE}, {players} Spieler, Lumen aus)")

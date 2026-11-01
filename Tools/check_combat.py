@@ -44,6 +44,7 @@ cdo = unreal.get_default_object(PC)
 DMG_LIB = load_cls("/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_DamageSystemLibrary")
 MELEE_TYPE = load_cls("/Game/EasySurvivalRPG/Blueprints/Misc/DamageTypes/BP_DamageType_Melee")
 TEST_SPOT = unreal.Vector(600.0, -1300.0, 100.0)
+LOCK_SPOT = unreal.Vector(8000.0, -4500.0, 100.0)   # 01.11.: Lock-on auf freier Fläche im Hof Bauen (Reichweite 25 m; im Hof Kampf stehen Banditen im Blickkegel)
 LOCKON = load_cls("/Game/Ash/Systems/Combat/AC_AshLockOn")
 DODGE = load_cls("/Game/Ash/Systems/Combat/AC_AshDodge")
 
@@ -318,10 +319,16 @@ def l_start():
         return
     # Handtest 03.10. „Fixieren ruckelt“: Ziel bewusst NICHT bei Gier 0° (A liegt von hier aus bei 90°) und Neigung −20° –
     # eine Lock-on-Drehung, die von einer leeren Drehung (0, 0, 0) aus rechnet, fällt so auf
-    hst.set_actor_location(unreal.Vector(800.0, -1700.0, 100.0), False, False)
+    dummy(w, "Kampf_Puppe_A").set_actor_location(LOCK_SPOT + unreal.Vector(0.0, 700.0, 0.0), False, False)
+    dummy(w, "Kampf_Puppe_B").set_actor_location(LOCK_SPOT + unreal.Vector(150.0, 900.0, 0.0), False, False)
+    hst.set_actor_location(LOCK_SPOT, False, False)
     face(hst, dummy(w, "Kampf_Puppe_A"))
     r = hst.get_controller().get_control_rotation()
     hst.get_controller().set_control_rotation(unreal.Rotator(roll=0.0, pitch=-20.0, yaw=r.yaw))
+
+
+def l_start2():   # 1,2 s später: Das Ziel wird von der Kamera aus gesucht, und die läuft dem 80-m-Sprung mit ihrem Nachlauf hinterher
+    w, hst = worlds()[0], host()
     lockon().call_method("ToggleLockOn")
     t = lockon().get_editor_property("LockedTarget")
     print(f"{TAG} Lock-on: Ziel {t.get_actor_label() if t else None}")
@@ -349,7 +356,7 @@ def l_follow():
     lockon().call_method("ToggleLockOn")
     if lockon().get_editor_property("LockedTarget") is not None:
         err("Lock-on löst sich nicht per Taste")
-    hst.set_actor_location(TEST_SPOT, False, False)   # zurück: von hier liegt B im Blickkegel neben A (für „nächstes Ziel“)
+    hst.set_actor_location(LOCK_SPOT, False, False)   # zurück: von hier liegt B im Blickkegel neben A (für „nächstes Ziel“)
     face(hst, a)
     lockon().call_method("ToggleLockOn")
 
@@ -366,7 +373,7 @@ def l_next():
     print(f"{TAG} Lock-on: nach Tod von A Ziel {t.get_actor_label() if t else None}")
     if t != dummy(w, "Kampf_Puppe_B"):
         err(f"nach Tod des Ziels: {t.get_actor_label() if t else None}, erwartet Kampf_Puppe_B")
-    host().set_actor_location(unreal.Vector(-2400.0, -1300.0, 150.0), False, False)   # > 30 m von B
+    host().set_actor_location(LOCK_SPOT + unreal.Vector(0.0, -2600.0, 50.0), False, False)   # 35 m von B, die Grenze liegt bei 30 m
 
 
 def l_far():
@@ -374,7 +381,7 @@ def l_far():
     print(f"{TAG} Lock-on: weit weg Ziel {t.get_actor_label() if t else None}")
     if t is not None:
         err("Lock-on hält über 30 m Abstand")
-    host().set_actor_location(TEST_SPOT, False, False)
+    host().set_actor_location(LOCK_SPOT, False, False)
     b = dummy(worlds()[0], "Kampf_Puppe_B")
     h0 = b.get_editor_property("Health")
     hit(b, host(), 30.0)
@@ -713,9 +720,15 @@ def or_start():
     if lockon().get_editor_property("LockedTarget") is not None:   # Lock-on eines früheren Schritts lösen
         lockon().call_method("ToggleLockOn")
     face(hst, a)
+
+
+def or_lock():   # 1,2 s später, Grund siehe l_start2
+    hst, a = host(), dummy(worlds()[0], "Kampf_Puppe_B")
     lockon().call_method("ToggleLockOn")   # wie im Handtest: Ziel fassen, dann seitlich rollen
     t = lockon().get_editor_property("LockedTarget")
     print(f"{TAG} Rolle ums Ziel: Lock-on auf {t.get_actor_label() if t else None}")
+    if t != a:
+        err(f"Rolle ums Ziel: Lock-on auf {t.get_actor_label() if t else None}, erwartet Kampf_Puppe_B")
     st["or_d0"] = (hst.get_actor_location() - a.get_actor_location()).length()
     st["or_p0"] = hst.get_actor_location()
 
@@ -754,14 +767,14 @@ def or_check():
 STEPS = [(10.0, stamina_spend), (10.7, stamina_paused), (12.5, stamina_back),
          (13.0, b_setup), (14.3, b_front), (14.6, b_back), (15.2, b_parry), (15.3, b_parry_check),
          (15.8, b_break_prep), (17.0, b_break), (18.3, b_nocauser), (18.6, b_env), (18.8, b_client), (19.0, b_spam_on), (19.1, b_spam_off), (19.4, b_spam_hit),
-         (19.8, l_start), (20.5, l_follow), (20.9, l_kill), (21.3, l_next), (21.9, l_far), (22.6, l_hitbar), (28.8, l_hitbar_gone),
+         (19.5, l_start), (20.7, l_start2), (21.4, l_follow), (21.8, l_kill), (22.2, l_next), (22.8, l_far), (23.5, l_hitbar), (28.8, l_hitbar_gone),
          (29.5, d_start), (29.65, d_during), (30.1, d_after), (30.35, d_chain), (30.85, d_chain_locked), (31.45, d_input_free), (31.5, d_noenergy), (31.8, d_noenergy_check), (32.1, d_attack_check),
          (32.4, d_client_check), (32.8, d_air), (33.1, d_air_check),
          # Treffer nach Richtung im Abstand > HitReactCooldown (2,5 s), danach die Abklingzeit selbst
          (34.5, r_hit(0)), (34.8, r_check(0)), (38.0, r_hit(1)), (38.3, r_check(1)), (41.5, r_hit(2)), (41.8, r_check(2)),
          (45.0, r_hit(3)), (45.3, r_check(3)), (45.5, s_again), (45.7, s_again_check), (48.0, r_hit(0)), (48.3, s_after_check),
          (48.6, kc_attack("früh")), (49.6, kc_check(False)), (50.4, kc_attack("spät")), (52.4, kc_check(True)),
-         (53.1, or_start), (54.6, or_roll), (55.9, or_check),   # Nacht 06.10.: je 1,5 s Luft – bei 3 Bildern/s lief die Rolle sonst noch
+         (53.1, or_start), (54.3, or_lock), (54.6, or_roll), (55.9, or_check),   # Nacht 06.10.: je 1,5 s Luft – bei 3 Bildern/s lief die Rolle sonst noch
          (56.5, d_death), (56.6, d_death_kill), (57.2, d_death_check), (57.7, None)]   # Tod zuletzt: danach bleibt die Figur tot
 
 

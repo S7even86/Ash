@@ -44,7 +44,8 @@ for row, p in PLAN.items():
         err(f"{row}: Klasse {r['Class'].split('/')[-1]} statt {p['cls'].split('/')[-1]}")
     if row in STATIONS:
         # Gegenstands-BPs (10.10.): Modell und Lage stehen im Ash-BP (Bauteil StaticMesh), Tabelle leer/neutral
-        if r["StaticMesh"] not in ("", "None") or r["CorrectMeshTransform"] != NEUTRAL_UT:
+        # Ausnahme kleine Truhe: seit 31.10. mit Vorschau aus der Tabelle (setup_truhen.py), die Lage bleibt neutral
+        if (r["StaticMesh"] not in ("", "None") and row != "Building_Chest") or r["CorrectMeshTransform"] != NEUTRAL_UT:
             err(f"{row}: Tabelle hat noch Modell/Lage (soll leer, Modell im BP)")
         m = sdl.get_object_for_blueprint(next(sds.k2_find_subobject_data_from_handle(h) for h in sds.k2_gather_subobject_data_for_blueprint(unreal.load_asset(STATIONS[row]["bp"]))
                                               if getattr(sdl.get_associated_object(sds.k2_find_subobject_data_from_handle(h)), "get_name", str)().startswith("StaticMesh")),

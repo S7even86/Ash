@@ -214,15 +214,15 @@ def s_settings_check():
     ts = row(sw, "set_textsize")
     ts.call_method("Step", (1,))
     check(slot_value("AshTextSize") == 2, "Textgröße Groß im Slot", slot_value("AshTextSize"))
-    # Sprache (19.10.): Zeile schaltet Deutsch/English im Slot; im Editor-Play bleibt die Kultur Englisch (Editor-Oberfläche)
+    # Sprache (19.10.): Zeile schaltet Deutsch/English im Slot; im Editor-Play bleibt die Kultur, wie sie ist (Editor-Oberfläche)
     lg = row(sw, "set_lang")
     if lg:
         lg.call_method("Step", (1,))
         en_slot, kultur = slot_value("AshLanguage"), unreal.InternationalizationLibrary.get_current_culture()
         lg.call_method("Step", (1,))
         de_slot, kultur2 = slot_value("AshLanguage"), unreal.InternationalizationLibrary.get_current_culture()
-        check({en_slot, de_slot} == {"en", "de"} and kultur.startswith("en") and kultur2.startswith("en"),
-              "Sprache wechselt im Slot, Editor bleibt Englisch", f"Slot {en_slot} -> {de_slot}, Kultur {kultur}/{kultur2}, Anzeige „{text(lg.get_editor_property('ValText'))}“")
+        check({en_slot, de_slot} == {"en", "de"} and kultur == kultur2,
+              "Sprache wechselt im Slot, Kultur im Editor bleibt", f"Slot {en_slot} -> {de_slot}, Kultur {kultur}/{kultur2}, Anzeige „{text(lg.get_editor_property('ValText'))}“")
     sw.call_method("ResetPage")
     check(abs(slot_value("AshFovFP") - 90.0) < 0.01 and slot_value("AshTextSize") == 1, "Standardwerte setzen die Seite zurück",
           f"FOV {slot_value('AshFovFP')}, Text {slot_value('AshTextSize')}")
@@ -503,6 +503,7 @@ for n, v in CVARS.items():
     unreal.SystemLibrary.execute_console_command(None, f"{n} {v}")
 if MODE == "karte":
     les.load_level("/Game/Ash/World/Maps/L_AshMainMenu")
+exec(open("G:/Game/Tools/pruefung_deutsch.py", encoding="utf-8").read(), {})   # Texte werden auf Deutsch geprüft, das Editor-Play läuft sonst auf Englisch
 les.editor_request_begin_play()
 handle = unreal.register_slate_post_tick_callback(tick)
 print(f"{TAG} gestartet ({MODE}, {players} Spieler, Lumen aus)")

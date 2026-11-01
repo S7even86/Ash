@@ -75,7 +75,10 @@ for row, p in STATIONS.items():
     m = bp_mesh(p["bp"], "StaticMesh")
     if m is None or "/EasySurvivalRPG/" in m.get_path_name():
         err(f"{row}: BP-Modell {m.get_path_name() if m else None}")
-    if r["StaticMesh"] not in ("", "None"):
+    if row == "Building_Chest":   # kleine Truhe: seit 31.10. mit Vorschau aus der Tabelle (setup_truhen.py), Spalte = BP-Modell
+        if m and m.get_name() not in r["StaticMesh"]:
+            err(f"{row}: StaticMesh-Spalte {r['StaticMesh'].split('.')[-1]} (soll {m.get_name()})")
+    elif r["StaticMesh"] not in ("", "None"):
         err(f"{row}: StaticMesh-Spalte {r['StaticMesh'].split('.')[-1]} (soll leer, Vorschau nutzt die Klasse)")
     if r["CorrectMeshTransform"] != NEUTRAL_UT:
         err(f"{row}: CorrectMeshTransform nicht neutral")
@@ -123,7 +126,11 @@ if "--table" not in sys.argv:
             for a in actors:
                 ms = [c for c in a.get_components_by_class(unreal.StaticMeshComponent) if c.static_mesh and c.is_visible()]
                 paths = [c.static_mesh.get_path_name() for c in ms]
-                if not ms or any("/EasySurvivalRPG/" in m for m in paths):
+                # Bögen tragen seit dem Bogen-Kapitel ein Skelett-Modell (AshBogenSK)
+                if p.get("keep_skeleton"):
+                    paths += [c.get_skeletal_mesh_asset().get_path_name() for c in a.get_components_by_class(unreal.SkeletalMeshComponent)
+                              if c.get_name() == "AshBogenSK" and c.get_skeletal_mesh_asset() and c.is_visible() and not c.hidden_in_game]
+                if not paths or any("/EasySurvivalRPG/" in m for m in paths):
                     err(f"{name}: Modell ({role}) = {paths}")
                 if name == "Torch" and ms:
                     fire = [c for c in a.get_components_by_class(unreal.ParticleSystemComponent)]
@@ -175,7 +182,7 @@ if "--table" not in sys.argv:
             print(f"{TAG} Stationen ({role}) geprüft")
 
     # Ausrüsten (Gastgeber): Gegenstand geben (landet im Inventar), in die Schnellleiste legen (wie QuickEquipItem_Server:
-    # TryAddItemFromContainer), Platz wählen (TryToSelectHotbarSlot_Server). Jeder Gegenstand zweimal – dazwischen Platz 0 (Fackel).
+    # TryAddItemFromContainer), Platz wählen (TryToSelectHotbarSlot_Server). Jeder Gegenstand zweimal – dazwischen der Lichtplatz (Fackel).
     import re
 
     def srv():
@@ -209,7 +216,7 @@ if "--table" not in sys.argv:
             water.call_method("DebugGiveItem", (item_of(HAND[n]), 1))
 
     def to_hotbar(batch):
-        # Schnellleiste hat 10 Plätze (Platz 0 = Fackel) -> in Durchgängen zu höchstens 9
+        # Schnellleiste hat 10 Plätze (Lichtplatz = Fackel) -> in Durchgängen zu höchstens 9
         def f():
             give(batch)
             pc, pm = host_pm()
@@ -219,6 +226,7 @@ if "--table" not in sys.argv:
                 if item_of(HAND[n]) in rows:
                     hb.call_method("TryAddItemFromContainer", (inv, rows.index(item_of(HAND[n])), True))
             hrows = slot_rows(hb, 12)
+            st["fackel"] = hrows.index(item_of(HAND["Torch"]))
             for n in batch:
                 if item_of(HAND[n]) in hrows:
                     st["slot"][n] = hrows.index(item_of(HAND[n]))
@@ -239,7 +247,7 @@ if "--table" not in sys.argv:
     def select(n):
         def f():
             if n is None or n in st["slot"]:
-                host_pm()[1].call_method("TryToSelectHotbarSlot_Server", (0 if n is None else st["slot"][n],))
+                host_pm()[1].call_method("TryToSelectHotbarSlot_Server", (st["fackel"] if n is None else st["slot"][n],))
         return f
 
     def check(n, k):
