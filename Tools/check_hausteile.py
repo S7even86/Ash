@@ -284,13 +284,26 @@ else:
                  (9.5, vorschau_gast),
                  (11.0, None)]
     elif TEIL in ("setzen", "decke", "zielen", "einrasten"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
-        ORT = (3000.0, 2600.0)
+        def grund():   # Fundament auf freier, ebener Stelle nahe dem Prüfpunkt im Hof Bauen: die Karte ändert sich, ein fester Ort wäre bald bebaut
+            w = welten()[0]
 
-        def boden(w):
-            hit = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(ORT[0], ORT[1], 60000), unreal.Vector(ORT[0], ORT[1], -60000),
-                                                         unreal.TraceTypeQuery.ECC_VISIBILITY, False, [], unreal.DrawDebugTrace.NONE, True)
-            loc = next((v for v in hit.to_tuple() if isinstance(v, unreal.Vector)), None) if hit else None
-            return loc.z if loc else 0.0
+            def oben(x, y):   # oberster Treffer senkrecht von oben
+                hit = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(x, y, 60000), unreal.Vector(x, y, -60000), unreal.TraceTypeQuery.ECC_VISIBILITY, False, [], unreal.DrawDebugTrace.NONE, True)
+                return next((v for v in hit.to_tuple() if isinstance(v, unreal.Vector)), None) if hit else None
+
+            def eben(x, y, z):   # ±8 m frei im 1-m-Raster (schmalere Teile rutschen durch): Treppe außen samt Anlauf reicht 5,6 m, Balkon 7,5 m
+                return all((q := oben(x + a, y + b)) and abs(q.z - z) < 30.0 for a in range(-800, 801, 100) for b in range(-800, 801, 100))
+
+            mitte = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.TargetPoint) if a.get_actor_label() == "V2_bauen_P1"), pc(w).get_controlled_pawn()).get_actor_location()
+            for dx, dy in sorted(((i * 1000.0, j * 1000.0) for i in range(-4, 5) for j in range(-4, 5)), key=lambda p: p[0] ** 2 + p[1] ** 2):
+                x, y = mitte.x + dx, mitte.y + dy
+                loc = oben(x, y)
+                if loc and eben(x, y, loc.z) and vorschau("foundation", "Holz", unreal.Transform(location=loc)):
+                    st["fund_ort"] = loc
+                    print(f"{TAG} freie Stelle {round(x)}, {round(y)}, {round(loc.z)}")
+                    bauen("foundation", "Holz", unreal.Transform(location=loc), None)
+                    return
+            soll(False, "keine freie Stelle für das Fundament")
 
         def bauen(form, stufe, tf, ziel):
             ok = bau(welten()[0]).call_method("FinishBuild", (unreal.load_asset(klasse(form)).generated_class(),
@@ -313,10 +326,6 @@ else:
                         out.append(unreal.Transform(location=unreal.Vector(*(float(m.group(i)) for i in range(5, 8))), rotation=q.rotator()))
                     return out
             return []
-
-        def s_fundament():
-            st["fund_ort"] = unreal.Vector(ORT[0], ORT[1], boden(welten()[0]))
-            bauen("foundation", "Holz", unreal.Transform(location=st["fund_ort"]), None)
 
         def s_punkte():
             f = naechstes("foundation", st["fund_ort"])
@@ -445,7 +454,7 @@ else:
                     k_ = (kopf.x ** 2 + kopf.y ** 2) ** 0.5
                     soll(bool(ok) and abs(k_ - 86.6) < 5.0, f"{form} am Dreieck Seite {i + 1}: setzbar {ok}, oberes Ende {k_:.0f} cm von der Mitte (Kante 87)")
 
-        STEPS = [(4.0, s_fundament), (5.0, s_punkte), (6.5, s_stehen), (7.0, s_ecke), (7.8, s_treppe),
+        STEPS = [(4.0, grund), (5.0, s_punkte), (6.5, s_stehen), (7.0, s_ecke), (7.8, s_treppe),
                  (8.0, lambda: s_lauf_start("stairs", st["treppe_tf"])), (12.0, lambda: s_lauf_ziel("Treppe")),
                  (12.2, lambda: s_lauf_start("stairshalf", st["halb_tf"])), (16.2, lambda: s_lauf_ziel("halbe Treppe")),
                  (16.4, s_abriss), (17.9, s_weg), (18.1, s_dreieck), (19.0, s_dreieck_treppe), (19.5, None)]
@@ -464,10 +473,6 @@ else:
         def nach(a, dock, dx, dy):   # Andockpunkt von a, der am nächsten an a + (dx, dy) liegt (Fundament steht mit Gier 0)
             c = a.get_actor_location()
             return min(punkte(a, dock), key=lambda t: (t.translation.x - c.x - dx) ** 2 + (t.translation.y - c.y - dy) ** 2)
-
-        def d_grund():
-            st["fund_ort"] = unreal.Vector(ORT[0], ORT[1], boden(welten()[0]))
-            bauen("foundation", "Holz", unreal.Transform(location=st["fund_ort"]), None)
 
         def d_wand():
             st["fund"] = naechstes("foundation", st["fund_ort"])
@@ -564,9 +569,6 @@ else:
 
         # Teil „zielen“ (Handtest 28.10., S7even: „die treppe soll auch so snappen können“ + Bild): echte Vorschau-Führung über die Kamera –
         # Figur steht neben dem Fundament und zielt; ESRPG rastet am Punkt ein, der dem Trefferpunkt am nächsten liegt
-        def z_grund():
-            d_grund()
-
         def z_start():
             w = welten()[0]
             st["fund"] = naechstes("foundation", st["fund_ort"])
@@ -618,27 +620,13 @@ else:
             st["z_form"] = "stairshalf"
             # Schulterkamera schwenkt nach dem Ausrichten nach: mehrmals neu zielen, dann prüfen
             zielen_ = lambda t0, dx, dz: [(t0 + i * 0.2, z_ziel(dx, dz)) for i in range(6)]
-            STEPS = ([(4.0, z_grund), (5.0, z_start)] + zielen_(5.5, 150.0, 60.0) + [(7.0, z_pruef("halbe Treppe, Ziel Seitenfläche", "AshStairsHalfSocket", 300))]
+            STEPS = ([(4.0, grund), (5.0, z_start)] + zielen_(5.5, 150.0, 60.0) + [(7.0, z_pruef("halbe Treppe, Ziel Seitenfläche", "AshStairsHalfSocket", 300))]
                      + zielen_(7.2, 0.0, 89.0) + [(8.7, z_pruef("halbe Treppe, Ziel Oberseite Mitte", "AshStairsHalfSocket", 0)), (8.9, z_wechsel)]
                      + zielen_(9.1, 150.0, 60.0) + [(10.6, z_pruef("Treppe, Ziel Seitenfläche", "AshStairsSocket", 300)),
                                                     (10.8, lambda: bau(welten()[0]).call_method("CancelBuild")), (11.0, None)])
 
         # Teil „einrasten“ (Handtest 01.11., S7even): Pfeiler neben Geländern auf den Fundament-Ecken, Dach die Schräge hinauf und hinunter,
         # Dachende auch am oberen Dach
-        def e_grund():   # freie Stelle um den Spieler: die Karte ändert sich, ein fester Ort wäre bald bebaut
-            w = welten()[0]
-            mitte = pc(w).get_controlled_pawn().get_actor_location()
-            for dx, dy in [(i * 1000.0, j * 1000.0) for i in range(-4, 5) for j in range(-4, 5)]:
-                x, y = mitte.x + dx, mitte.y + dy
-                hit = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(x, y, 60000), unreal.Vector(x, y, -60000), unreal.TraceTypeQuery.ECC_VISIBILITY, False, [], unreal.DrawDebugTrace.NONE, True)
-                loc = next((v for v in hit.to_tuple() if isinstance(v, unreal.Vector)), None) if hit else None
-                if loc and vorschau("foundation", "Holz", unreal.Transform(location=loc)):
-                    st["fund_ort"] = loc
-                    print(f"{TAG} freie Stelle {round(x)}, {round(y)}, {round(loc.z)}")
-                    bauen("foundation", "Holz", unreal.Transform(location=loc), None)
-                    return
-            soll(False, "keine freie Stelle für das Fundament")
-
         def e_gelaender():
             st["fund"] = naechstes("foundation", st["fund_ort"])
             soll(vorschau("pillar02", "Holz", punkte(st["fund"], "AshPillarSocket")[0]), "Kontrolle: pillar02 auf der Ecke ohne Geländer setzbar")
@@ -712,10 +700,10 @@ else:
             unreal.SystemLibrary.execute_console_command(w, "HighResShot 1")
 
         if TEIL == "einrasten":
-            STEPS = [(4.0, e_grund), (5.0, e_gelaender), (6.0, e_pfeiler), (7.0, e_dach), (8.0, e_schraege), (8.5, e_blick), (10.0, e_bild), (10.5, e_ende_oben), (13.5, e_weg), (14.0, None)]
+            STEPS = [(4.0, grund), (5.0, e_gelaender), (6.0, e_pfeiler), (7.0, e_dach), (8.0, e_schraege), (8.5, e_blick), (10.0, e_bild), (10.5, e_ende_oben), (13.5, e_weg), (14.0, None)]
 
         if TEIL == "decke":
-            STEPS = [(4.0, d_grund), (5.0, d_wand), (6.0, d_decke0), (7.0, d_balkon1), (8.0, d_balkon2), (9.0, d_balkon3), (9.5, d_abriss),
+            STEPS = [(4.0, grund), (5.0, d_wand), (6.0, d_decke0), (7.0, d_balkon1), (8.0, d_balkon2), (9.0, d_balkon3), (9.5, d_abriss),
                      (12.0, d_weg), (12.5, d_pfeiler), (13.5, d_pfeiler_decke), (14.5, d_pf_weg), (16.0, d_pf_pruef),
                      (16.2, d_treppe), (17.2, d_treppe_decke), (17.7, None)]
     elif TEIL == "leiste":   # 01.11. S7even: unter der Schnellleiste nur der Name des aktiven Platzes (Tools/fix_hotbar_namen.mjs)
