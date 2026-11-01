@@ -2,6 +2,7 @@
 # die noch ein ESRPG-Symbol zeigen, bekommen ein Symbol aus einem echten Modell. Tote ESRPG-Zeilen bleiben (Abbau, Entscheidung 0009).
 # Aufruf (Ash-Editor offen, kein Play):
 #   ue_remote.py "G:/Game/Tools/symbole_esrpg.py render [Zeile,Zeile]" --timeout 900   rendert und importiert nach /Game/Ash/UI/Icons
+#   ue_remote.py "G:/Game/Tools/symbole_esrpg.py kleidung [Zeile,Zeile]" --timeout 900  Kleidung aus ash_kleidung.csv von vorn neu
 #   ue_remote.py "G:/Game/Tools/symbole_esrpg.py tabelle [--dry]"                       trägt alles ein, was ein Symbol hat
 import os
 import sys
@@ -25,9 +26,9 @@ FARBEN = {"Feuerstein": (0.05, 0.05, 0.06), "Kohle": (0.012, 0.012, 0.012), "San
           "Leder": (0.20, 0.12, 0.07), "Fell": (0.05, 0.035, 0.025), "Faul": (0.05, 0.04, 0.03), "Wolle": (0.16, 0.14, 0.11), "Verband": (0.62, 0.58, 0.50)}
 MODELLE = {
     "Component_Wood": RES + "SM_AshHolz_Weich", "Ash_Wood_Oak": RES + "SM_AshHolz_Hart", "Ash_Wood_Ash": RES + "SM_AshHolz_Esche",
-    "Ash_Stick": "/Game/Vendor/MAEOakForest/Meshes/Environments/Sticks/SM_Oak_Stick_a", "Component_Plank": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/WoodPlanks/S_WoodPlanks_02",
+    "Ash_Stick": "/Game/Vendor/MAEOakForest/Meshes/Environments/Sticks/SM_Oak_Stick_a", "Component_Plank": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/WoodPlanks/S_WoodPlank_Single_01",
     "Component_Fiber": "/Game/Vendor/ModularLostRuinKit/Models/Nature/Foliage/SM_Fol_Grass_Hay_Set1", "Ash_Straw": "/Game/Vendor/Windmills/Meshes/SM_HayBale01",
-    "Component_Clay": RES + "SM_AshClay", "Component_Flint": ART + "StoneOre_Mesh@Feuerstein", "Component_Coal": RES + "SM_AshClay@Kohle",
+    "Component_Clay": RES + "SM_AshClay", "Component_Flint": ART + "StoneOre_Mesh@Feuerstein", "Component_Coal": MGE + "3D_Assets/CoalA/SM_CoalA",
     "Component_Sand": RES + "SM_AshClay_Mound@Sand", "Ash_Resin": RES + "SM_AshClay@Harz",
     "Ash_ClayJug": JUG, "Ash_ClayJug_Raw": JUG + "@Ton", "Component_Jar": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Jars/S_SpecimenJar", "Component_Glass": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Glassware_004",
     "Component_Ancientknowledge": FI + "SM_Scroll_01", "Usable_Scrollofknowledge": FI + "SM_Scroll_02", "Usable_Bookofknowledge": FI + "SM_Book_01",
@@ -41,8 +42,14 @@ MODELLE = {
     "Ash_Build_Trog": MGE + "3D_Assets/OldWoodenTrough/SM_OldWoodenTrough", "Ash_Build_Stall": "/Game/Ash/Systems/Farming/Stall/SM_AshStall_Demo",
 }
 modus = sys.argv[1] if len(sys.argv) > 1 else ""
-if modus == "render":
-    nur = sys.argv[2].split(",") if len(sys.argv) > 2 else list(MODELLE)
+if modus == "kleidung":
+    import csv
+    kleidung = {r["row"]: r["mesh"] + ("@" + r["material"] if r["material"] else "") for r in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_kleidung.csv", encoding="utf-8-sig", errors="replace"))}
+    MODELLE.update(kleidung)
+    os.environ["ASH_ICON_YAW"] = "55"
+    os.environ["ASH_ICON_MITTIG"] = "1"
+if modus in ("render", "kleidung"):
+    nur = sys.argv[2].split(",") if len(sys.argv) > 2 else list(kleidung if modus == "kleidung" else MODELLE)
     eal, at = unreal.EditorAssetLibrary, unreal.AssetToolsHelpers.get_asset_tools()
     for name, farbe in FARBEN.items():
         pfad = BUEHNE + name

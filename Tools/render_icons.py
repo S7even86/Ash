@@ -104,12 +104,14 @@ def decode_png(path):
     return w, h, out
 
 
-def shoot(actor, source, fname, zoom=1.0):
+def shoot(actor, source, fname, zoom=1.0, versatz=None):
     o, ext = actor.get_actor_bounds(False)
+    if versatz:
+        o = o + versatz
     radius = max(ext.x, ext.y, ext.z, 10.0)
     fov = 30.0
     dist = (radius / math.tan(math.radians(fov / 2)) * 1.15 + radius) * zoom
-    yaw, pitch_down = math.radians(-145.0), math.radians(25.0)
+    yaw, pitch_down = math.radians(float(os.environ.get("ASH_ICON_YAW", "-145"))), math.radians(25.0)   # 01.11.: Kleidung schaut nach +Y und braucht eine Aufnahme von vorn (55)
     cam = unreal.Vector(o.x + math.cos(yaw) * dist * math.cos(pitch_down), o.y + math.sin(yaw) * dist * math.cos(pitch_down), o.z + dist * math.sin(pitch_down))
     v = o - cam
     rot = unreal.Rotator(roll=0, pitch=math.degrees(math.atan2(v.z, math.hypot(v.x, v.y))), yaw=math.degrees(math.atan2(v.y, v.x)))
@@ -181,11 +183,19 @@ for row, mesh_path in jobs:
         xs = [x for y in range(SIZE) for x in range(SIZE) if depth[y][x * 4] or depth[y][x * 4 + 1] or depth[y][x * 4 + 2]]
         ys = [y for y in range(SIZE) for x in range(0, SIZE, 2) if depth[y][x * 4] or depth[y][x * 4 + 1] or depth[y][x * 4 + 2]]
         fill = max((max(xs) - min(xs) + 1) / SIZE, (max(ys) - min(ys) + 1) / SIZE) if xs and ys else 1.0
+        versatz = None
+        if os.environ.get("ASH_ICON_MITTIG") and xs and ys:   # 01.11.: Kleidung liegt nicht in der Mitte ihrer Grenzen und wurde beim Heranzoomen angeschnitten: Kamera aufs Modell richten
+            y0, p0 = math.radians(float(os.environ.get("ASH_ICON_YAW", "-145"))), math.radians(25.0)
+            _, e = act.get_actor_bounds(False)
+            r0 = max(e.x, e.y, e.z, 10.0)
+            bild = 2 * (r0 / math.tan(math.radians(15.0)) * 1.15 + r0) * math.tan(math.radians(15.0)) / SIZE   # Welt-Einheiten je Bildpunkt bei Zoom 1
+            dx, dy = ((min(xs) + max(xs)) / 2 - SIZE / 2) * bild, ((min(ys) + max(ys)) / 2 - SIZE / 2) * bild
+            versatz = unreal.Vector(math.sin(y0) * dx + math.cos(y0) * math.sin(p0) * dy, -math.cos(y0) * dx + math.sin(y0) * math.sin(p0) * dy, -math.cos(p0) * dy)
         zoom = max(0.15, min(1.0, fill / float(os.environ.get("ASH_FILL", "0.85"))))  # 28.10.: ASH_FILL kleiner = mehr Rand (Rübe 0.7)
         if zoom < 0.95:
-            depth = shoot(act, unreal.SceneCaptureSource.SCS_DEVICE_DEPTH, f"_roh_{row}_tiefe.png", zoom)
+            depth = shoot(act, unreal.SceneCaptureSource.SCS_DEVICE_DEPTH, f"_roh_{row}_tiefe.png", zoom, versatz)
         unreal.AutomationLibrary.finish_loading_before_screenshot()   # die Tiefenaufnahme kann weitere Shader angestoßen haben
-        color = shoot(act, unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR, f"_roh_{row}_farbe.png", zoom)
+        color = shoot(act, unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR, f"_roh_{row}_farbe.png", zoom, versatz)
         rows, opaque = [], 0
         for y in range(SIZE):
             c, d = color[y], depth[y]
