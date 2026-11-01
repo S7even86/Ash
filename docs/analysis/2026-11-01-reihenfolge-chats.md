@@ -90,6 +90,7 @@ Platz 22 fertig 19:40 (8624cc3d2 L_AshTests gelöscht, 42f699443 20 Einmal-Skrip
 Reste ohne Besitzer (für Platz 24 oder Bugs): check_werkbereich.py alte Raum-Koordinaten; check_test_tisch grün mit 0 Gegenständen; testkarte_v2/teich.py KeyError b; Plan farming Zeilen 54/61 und Plan himmel-wetter Zeile 114 nennen die alte Karte.
 F18 = Wald malen: Platz 25 Testkarten-Chat (Map Upgrade): Mischwald als fällbare Foliage auf V2 für Bäume-fällen 6.1/6.6, Editor nach Platz 14.
 Antworten 20:00 (im Chat per Knopf): F19 Schmiede Punkt 5 streichen, F20 Essen G4 auf BP_AshTrog umschreiben (beides Bauen-Abzweig ohne Editor), F4 keine Präferenz (515 bleibt), F6 Discord-Link liefert der Chat „Discord Server mit professionellen Funktionen“ (local_e45d3237) an den Koordinator.
+F6 erledigt 20:15: Discord-Link https://discord.gg/da2UfGsZff an Platz 14. Discord-Chat (local_e45d3237) fertig, nur Handgriffe für S7even offen (Server-Bild, Rollen, Carl-bot, 2FA), kann archiviert werden.
 Neue Plätze: 24 Bugs: check_bogen, check_weapons, check_gasp_bewegung schreiben an 21 Stellen auf Klassen-Standardwerte und markieren AC_AshBogen, BP_AshPfeil, BP_AshPlayerCharacter als ungespeichert; auf Lesen umstellen. Platz 14 zusätzlich: check_bogen.py pfeile rot (gespannt Zustand 2 statt 4, kein Pfeil im Flug), alter Fehler.
 
 Funde des Koordinators: 2.565 Animationsdateien seit 25.10. 02:00/09:00 uncommittet (Faustkampf-Umstellung, Lager-Importe), echte Inhaltsänderungen (LFS-Zeiger in HEAD, andere Prüfsumme auf der Platte). Git-LFS-Budget erschöpft, 28 Commits nicht gepusht.
