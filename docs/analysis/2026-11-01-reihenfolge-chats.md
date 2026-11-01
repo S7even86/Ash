@@ -82,6 +82,6 @@ Spur A (Editor, nacheinander):
 | 16 | Symbole | Nachbesserung nach F7 und Handtest; dunkle Symbole, HeadB, 52 ohne Bild | F7 |
 | 17 | Stationen | Kessel, Mühlstein, Pressfass nach Entscheidung | F12, Handtest Truhen |
 
-Spur B (ohne Editor, parallel, sofort): 15 Video-Analyse (wie Runde 2), 18 Musik (Hörseite), 19 Symbole (Wartestelle render_icons.py, fertig d9aee3a54, im Editor ungetestet), 20 Koordinator-Nebensitzung „Projekt aktualisieren“, 21 Stationen (fertig: Tools/stationen_rezepte_vorbereitet.py, 8 Rezepte, nichts eingespielt).
+Spur B (ohne Editor, parallel, sofort): 15 Video-Analyse (fertig: Archiv-Umzug 227439dec, Symbol-Nachwahl und Video-Punkte als Seiten; STAND Zeile 15 noch alt, macht die STAND-Pflege), 18 Musik (Hörseite), 19 Symbole (Wartestelle render_icons.py, fertig d9aee3a54, im Editor ungetestet), 20 Koordinator-Nebensitzung „Projekt aktualisieren“, 21 Stationen (fertig: Tools/stationen_rezepte_vorbereitet.py, 8 Rezepte, nichts eingespielt).
 
 Funde des Koordinators: 2.565 Animationsdateien seit 25.10. 02:00/09:00 uncommittet (Faustkampf-Umstellung, Lager-Importe), echte Inhaltsänderungen (LFS-Zeiger in HEAD, andere Prüfsumme auf der Platte). Git-LFS-Budget erschöpft, 28 Commits nicht gepusht.
