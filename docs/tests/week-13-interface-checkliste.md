@@ -2,7 +2,7 @@
 
 > **Stand 10.10.2026:** über die Abnahme-Seite (Blöcke 5–8) geprüft und nachgebessert; offen nur Block 8 (Koop mit zwei Fenstern, Host beendet Welt, Esc im Standalone, Hammer per Klick), danach Tag. Englisch später. Haken unten nicht nachgetragen.
 
-Klick-Seite: „Ash Testlauf Interface“ (baut der Controller). Karte L_AshTests, Play mit 2 Spielern als Listen Server.
+Klick-Seite: „Ash Testlauf Interface“ (baut der Controller). Karte L_AshTests_V2, Play mit 2 Spielern als Listen Server.
 Vorlage: Skizze 19 „Hexer-Grundriss“ der Seite „Ash Interface Runde 3“ (https://claude.ai/artifact/RxBN5sQX6e3k8t2Q1Ci7Yr),
 Werte in `docs/proposals/2026-10-06-interface-vorgabe-hud.md`. Kontrollbilder (1920 × 1080, Task 3):
 
@@ -58,7 +58,7 @@ Eine Demo-Quest für das Tagebuch startet `ke * AshTestQuest` (Konsole im Play-F
 - [ ] **fe7** Tooltip: über einem Gegenstand erscheint der Tooltip im dunklen Ash-Kasten mit Goldlinie. Passt das?
 - [ ] **fe8** Tagebuch: `ke * AshTestQuest`, dann J: links „Nebenquests“ mit der Quest und Rauten (gefüllt = erledigt), Mitte Kennzeile, Ziele, Belohnung (Platzhalter bis Paket 12), Knöpfe Verfolgen · Auf der Karte, rechts Titel und Erzähltext. F schaltet Verfolgen. Vermisst du den Kartenausschnitt?
 - [ ] **fe9** Karte als Pergament: M zeigt die Karte in Grün-Sepia mit Vignette; Legende unten links schaltet Orte; unten rechts der Maßstab „500 Schritt“. Gefällt dir das Pergament?
-- [ ] **fe10** Orte auf der Karte (im Tal, L_AshValley): unbekannte Orte gedimmt mit „?“, nach einem Besuch mit Namen; Überfahren zeigt unten den Infokasten. (Auf L_AshTests liegen die Orte außerhalb der Karte.)
+- [ ] **fe10** Orte auf der Karte (im Tal, L_AshValley): unbekannte Orte gedimmt mit „?“, nach einem Besuch mit Namen; Überfahren zeigt unten den Infokasten. (Auf L_AshTests_V2 liegen die Orte außerhalb der Karte.)
 - [ ] **fe11** Herstellen von Hand (Tab, dann E): links Filterzeile (Symbole mit Namen beim Überfahren, Suchfeld) über den Rezepten in Gruppen, Statuszeile grün „Alle Teile da“ oder rot „Holz fehlt 2“, rechts Qualität; Mitte „Dein Rucksack“ mit 7 Spalten, die Zutaten des gewählten Rezepts grün umrandet, darunter Gewicht und Münzen; rechts das Rezept mit Bild, Beschreibung, Zutaten „Vorrat / Bedarf“, Menge − / + und Dauer, Knöpfe Herstellen und Anheften, darunter die Werte in einer Zeile. Kein Stationskasten, keine Warteschlange. Passt das zur Vorschau (Bild `herstellen-hand.png`)?
 - [ ] **fe12** Herstellen an der Werkbank: unter dem Rucksack der Kasten „Werkbank“ mit den Werkbank-Fächern (7 Spalten) und „… arbeitet hier“ (ohne ESRPG-Knopf „Take all“); rechts zusätzlich der Knopf Reparieren und die Warteschlange (Alle · 10 · Leeren). Beschädigten Gegenstand ins Werkbank-Fach legen, anklicken (Goldrahmen), Maus über Reparieren zeigt die Kosten, R oder Klick repariert ihn. Klappt das so (Bild `herstellen-werkbank.png`)? Ring-Reiter Berufe und zurück: die Werkbank ist wieder da?
 - [ ] **fe13** Herstellen am Lagerfeuer: unter dem Rucksack der Kasten „Lagerfeuer“ mit Brennstoffzeile („Brennstoff: Holz 4 · reicht etwa 2 min“ – geschätzt aus Menge × Brennzeit, rechts brennt/aus) und den Feuer-Fächern in Rucksack-Größe (Brennstoff, Asche, Speisen, Zünden); rechts Warteschlange (Leiste über die ganze Breite, Alle · 10 · Leeren darunter), kein Reparieren. Passt das (Bild `herstellen-lagerfeuer.png`)?
@@ -68,7 +68,7 @@ Eine Demo-Quest für das Tagebuch startet `ke * AshTestQuest` (Konsole im Play-F
 
 ## Menüs (Hauptmenü, Figurwahl, Pause, Einstellungen, Koop, Slice-Ende, Ladebildschirm)
 
-Hauptmenü-Karte erst nach dem nächsten Editor-Start als Spielstart (Ash/Config/DefaultEngine.ini: GameDefaultMap = L_AshMainMenu, GameInstanceClass = BP_AshGameInstance). Im Editor: Karte **L_AshMainMenu** öffnen, ▶ (1 Spieler). Slice-Ende auf L_AshTests über die Konsole: `ke * AshTestSliceEnd`.
+Hauptmenü-Karte erst nach dem nächsten Editor-Start als Spielstart (Ash/Config/DefaultEngine.ini: GameDefaultMap = L_AshMainMenu, GameInstanceClass = BP_AshGameInstance). Im Editor: Karte **L_AshMainMenu** öffnen, ▶ (1 Spieler). Slice-Ende auf L_AshTests_V2 über die Konsole: `ke * AshTestSliceEnd`.
 
 - [ ] **me1** Band-Optik: links das dunkle Band (518 px) mit Siegel, „ASH“ und „Arbeitstitel · Slice 0.1“, rechts das Siegelbild, das ganz langsam wandert. Gefällt dir das Bild als Startbild, oder lieber später eine Kamerafahrt (P1)?
 - [ ] **me2** Liste: Weiterspielen (gedimmt ohne Spielstand, sonst „letzter Spielstand: …“), Neues Spiel, Laden, Koop beitreten, Einstellungen, Beenden. Beim Überfahren Goldbalken links und Gold-Schrift; Beenden fragt nach.

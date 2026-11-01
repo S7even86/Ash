@@ -20,7 +20,7 @@ KEYS = """<details class="keys" id="keys" open>
     <summary>Vorbereitung, Tasten und Test-Kisten</summary>
 
     <div class="keys-body">
-      <p><strong>Karte:</strong> <strong>L_AshTests</strong> (Ash › Dev › Maps). Im Raum Ernte stehen Test-Eiche, Test-Fichte und der Kupfer-Brocken, daneben ein Test-Kadaver.</p>
+      <p><strong>Karte:</strong> <strong>L_AshTests_V2</strong> (Ash › Dev › Maps). In Hof 4 Rohstoffe stehen Test-Eiche, Test-Fichte und der Kupfer-Brocken, daneben ein Test-Kadaver.</p>
       <p><strong>Werkzeuge:</strong> Test-Kiste Werkzeug (Stein) und Test-Kiste 5 (Kupfer, Eisen, Stahl). Für die Koop-Punkte: Play mit 2 Spielern als Listen Server.</p>
       <div class="keys-grid">
         <span><kbd>Linke Maus</kbd> Klick = ein Hieb</span>
@@ -121,7 +121,7 @@ def main():
     open(OUT, "w", encoding="utf-8", newline="\n").write(s)
     lines = ["# Testlauf Werkzeuge Teil 1 – Beil, Spitzhacke, Messer", "",
              "Klick-Seite: „Ash Testlauf Werkzeuge“ (Quelle `docs/tests/seiten/ash-testlauf-werkzeuge.html`, gebaut mit "
-             "`Tools/build_werkzeug_testpage.py`). Karte L_AshTests.", ""]
+             "`Tools/build_werkzeug_testpage.py`). Karte L_AshTests_V2.", ""]
     for g, t, h, items in ITEMS:
         lines += [f"## {t} ({h})", ""]
         lines += [f"- [ ] **{i}** {name}: {text}" for i, name, text in items]
