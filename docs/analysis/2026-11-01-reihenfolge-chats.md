@@ -122,5 +122,5 @@ Gesammelt im Nachtmodus, der Koordinator stellt sie mit Knöpfen, eine je Runde.
 5. Landschaft der Testkarte von Hand vergrößern (erster Editor-Schritt für dich), danach Platz 26.
 6. Wölfe (Tier-Abnahme wild_1): alle Wolf-Modelle einbauen oder nur Rudelwolf, T24, T34? Gehört ins Tier-Kapitel; Tier-Packs hat die Restliste (Rotauge T107 statt T99, Krokodil T47, Critters prüfen, Stier/Eber im Bild, Hund später, Animation/KI) in STAND.
 7. Skript `Tools/testkarte_v2/teich.py` löschen? Verbrauchter Umzugsschritt (40-m-Viereck, der Teich ist jetzt ein Kreis), zerstört Teile und speichert die Karte; der KeyError stoppt es vor jeder Änderung. Knöpfe: löschen, behalten.
-8. Stationen-Seite F12, Handtest-Seiten 5 bis 9 (leer), Truhen-Seite, Essen-Reste H1, H2, T1 bis T7.
+8. Stationen-Seite F12 (nur noch Punkte 2, 3, 4 offen; 1 Kessel und 5, 6 gingen an den Alchemie-Chat, 7 Bienenwachs beantwortet), Handtest-Seiten 5 bis 9 (leer), Truhen-Seite, Essen-Reste H1, H2, T1 bis T7.
 
