@@ -14,7 +14,7 @@ $l = & "G:\Game\Tools\editor_windows.ps1" | Where-Object { ($_ -split "\|")[1] -
 if (-not $l) { "KEIN FENSTER $Fenster"; exit 1 }
 $h = [IntPtr][int64]($l -split "\|")[0]
 [void][AshTaste]::SetForegroundWindow($h); Start-Sleep -Milliseconds 250
-$vk = @{ E = 0x45; TAB = 0x09; ESC = 0x1B }[$Taste.ToUpper()]
+$vk = @{ E = 0x45; Y = 0x59; TAB = 0x09; ESC = 0x1B }[$Taste.ToUpper()]
 $sc = [byte][AshTaste]::MapVirtualKey($vk, 0)
 [AshTaste]::keybd_event($vk, $sc, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 120
 [AshTaste]::keybd_event($vk, $sc, 2, [UIntPtr]::Zero)

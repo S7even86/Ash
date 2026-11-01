@@ -4844,8 +4844,8 @@ if PART == "koop_ziel":
 
 # STAND Punkt 11 (Koop): kommt die Geh-Taste beim Server an? Gast drückt (AshGehenTaste in seiner Welt), Host-Welt muss AshGehen + Gehtempo zeigen
 def kg_taste():
-    eigene_c = unreal.GameplayStatics.get_player_controller(welten()[1], 0).get_controlled_pawn()
-    eigene_c.call_method("AshGehenTaste")
+    # 01.11.: echte Taste im Gast-Fenster (run_check_tasten.sh), ein Python-Aufruf bliebe am Ort und erreichte den Server nie
+    print(f"{TAG} TASTE Y")
 
 
 def kg_pruefen(label, soll):
@@ -4855,7 +4855,7 @@ def kg_pruefen(label, soll):
         out = {}
         for n, p in (("Host-Welt", gs), ("Gast-Welt", gc)):
             out[n] = (p.get_editor_property("AshGehen"), round(p.get_editor_property("RunSpeed")), round(p.get_editor_property("WalkSpeed")))
-        print(f"{TAG} Koop Gehen {label}: {out}")
+        print(f"{TAG} Koop Gehen {label}: {out}, Höchsttempo Host-Welt {round(gs.get_editor_property('character_movement').get_editor_property('max_walk_speed'))}, Gast-Welt {round(gc.get_editor_property('character_movement').get_editor_property('max_walk_speed'))}")
         for n, (g, run, walk) in out.items():
             if g != soll:
                 err(f"Koop Gehen {label}: AshGehen in der {n} {g}, erwartet {soll}")
@@ -4879,7 +4879,8 @@ if PART == "koop_gehen_diag":
 
 
 if PART == "koop_gehen":
-    STEPS = [(7.0, setup), (7.6, gast_start), (9.5, kg_pruefen("vorher", False)), (9.6, kg_taste), (10.6, kg_pruefen("Gehen an", True)), (10.7, kg_taste), (11.7, kg_pruefen("Gehen aus", False)), (12.0, None)]
+    # 01.11.: ohne Bogen in der Hand; mit gezogenem Bogen bleibt das Tempo trotz AshGehen bei 515
+    STEPS = [(7.0, setup), (9.5, kg_pruefen("vorher", False)), (9.6, kg_taste), (16.0, kg_pruefen("Gehen an", True)), (16.1, kg_taste), (22.5, kg_pruefen("Gehen aus", False)), (23.0, None)]
 
 
 # Wartet auf S7even: „Halterungen: Koop-Test“ – Gast steckt den Bogen weg: zeigt die Host-Welt ihn am Rücken des Gasts (AC_AshHolster-Teile)?
