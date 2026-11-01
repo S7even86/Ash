@@ -1,0 +1,47 @@
+<title>Noch gewollt?</title><meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Alegreya+SC:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;--grund:#1b1815;--platz:#2a2520;--linie:#463d33;--text:#ece4d6;--matt:#a89b88;--gold:#d39b45;--gut:#6fae62;--schlecht:#d3604c;--titel:"Alegreya SC",Georgia,serif;--satz:"Alegreya Sans",system-ui,sans-serif}
+body{background:var(--grund);color:var(--text);font:17px/1.45 var(--satz);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+main{max-width:760px;margin:auto;display:grid;gap:12px}h1{font-family:var(--titel);font-size:2rem;color:var(--gold);margin:0;text-wrap:balance}p{margin:0}#stand{color:var(--matt)}
+article{background:var(--platz);border:1px solid var(--linie);padding:14px;display:grid;gap:8px;min-width:0}h2{margin:0;font-size:1.1rem}.rat{color:var(--matt)}
+.k{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;min-width:88px;padding:6px 14px;background:transparent;color:var(--text);border:1px solid var(--linie);cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--gold)}button.an[data-w=ja]{background:var(--gut);color:#10140e}button.an[data-w=nein]{background:var(--schlecht);color:#1b0d0a}
+input{flex:1 1 180px;min-width:0;font:inherit;font-size:.95rem;background:var(--grund);color:var(--text);border:1px solid var(--linie);padding:6px}
+</style>
+<main>
+<h1>Noch gewollt?</h1>
+<p>Diese Punkte stehen in STAND, aber niemand weiß, ob du sie noch willst. <b>Ja</b> heißt: Der Punkt bleibt und bekommt einen Platz. <b>Nein</b> heißt: Er kommt aus der Liste. Gelöscht oder gebaut wird von dieser Seite aus nichts.</p>
+<p id="stand">Antworten werden geladen.</p>
+
+<article data-z="tags"><h2>Versions-Marken für Interface und Wasser</h2><p>Sie sollen nach der Abnahme von Block 8 gesetzt werden. Diese Abnahme hast du auf später gelegt, Marken gibt es bisher keine.</p><p class="rat">Mein Rat: Ja, aber erst mit Block 8.</p></article>
+
+<article data-z="herkunft"><h2>Herkunft der Download-Pakete genauer nachtragen</h2><p>Die meisten stehen schon mit Fragezeichen in der Lizenzliste, was nach den Regeln reicht. Für ROG Wolf habe ich bei einer unvollständigen Suche keinen Eintrag gefunden.</p><p class="rat">Mein Rat: Ja, aber nur den Eintrag für ROG Wolf prüfen, der Rest vor dem Release.</p></article>
+
+<article data-z="hemd"><h2>Detailstufen für das Leinenhemd</h2><p>Das Hemd aus Teil 650 hat 136.000 Punkte und keine Detailstufen. Das kostet Leistung, vor allem mit mehreren Figuren im Bild.</p><p class="rat">Mein Rat: Ja, zusammen mit der Politur am Ende.</p></article>
+
+<article data-z="free100"><h2>Weitere Animationen aus Free100Animations</h2><p>Essen und Trinken daraus sind seit dem 15.10. eingebaut. Was noch fehlt, steht nirgends. Bleibt der Punkt, musst du sagen, welche du noch möchtest.</p><p class="rat">Mein Rat: Nein, solange dir keine bestimmte Animation fehlt.</p></article>
+
+<article data-z="animalpack"><h2>Animal Pack Ultra weiter sichten</h2><p>Das Paket wurde am 30.10. gesichtet, und Tiere daraus sind schon eingebaut, zum Beispiel der Ziegenbock. Das Paket steht nicht in deiner Fab-Bibliothek, der Hersteller ist unbekannt. Die Klärung vor dem Release ist in der Lizenzliste schon vermerkt.</p><p class="rat">Mein Rat: Nein, der Punkt „sichten“ ist erledigt.</p></article>
+
+<article data-z="zucken"><h2>Zucken beim ersten Ausrüsten: Ursache suchen</h2><p>Das Zucken ist nur umgangen, indem die Zieh-Einblendung auf null steht. Die Ursache ist nicht gefunden.</p><p class="rat">Mein Rat: Nein, solange du im Spiel nichts mehr siehst.</p></article>
+
+<article data-z="kombo"><h2>Rückmeldung je Kombo-Schuss beim Bogen</h2><p>Jeder Schuss einer Kombo würde sich eigens anfühlen. Dazu fehlen noch deine Angaben, was du spüren oder sehen möchtest.</p><p class="rat">Mein Rat: Ja, wenn du es dir wünschst, sonst Nein. Schreib dann kurz dazu, wie es wirken soll.</p></article>
+
+<article data-z="nass"><h2>Kleidung glänzt, wenn sie nass ist</h2><p>Beim Wasser zurückgestellt, ohne Frist.</p><p class="rat">Mein Rat: Ja, zum Schluss bei der Politur, es passt zum filmischen Stil.</p></article>
+
+<article data-z="treiben"><h2>Leichen und Baumstämme treiben im Wasser</h2><p>Beim Wasser zurückgestellt, ohne Frist. Im Koop kostet das zusätzliche Abstimmung zwischen den Spielern.</p><p class="rat">Mein Rat: Nein für den ersten spielbaren Abschnitt.</p></article>
+</main>
+<script>
+(async()=>{
+const st=document.getElementById("stand"),karten=[...document.querySelectorAll("article")];
+for(const a of karten){const k=document.createElement("div");k.className="k";k.innerHTML='<button data-w="ja">Ja</button><button data-w="nein">Nein</button><input placeholder="Notiz" aria-label="Notiz">';a.append(k)}
+const db=window.claude&&claude.use?await claude.use("db"):null;
+if(!db){st.textContent="Speichern geht in dieser Ansicht nicht. Bitte im Chat antworten.";return}
+const col=db.collection("antwort"),daten={};
+const male=()=>{karten.forEach(a=>{const d=daten[a.dataset.z]||{};a.querySelectorAll("button").forEach(b=>b.classList.toggle("an",b.dataset.w===d.wahl));const n=a.querySelector("input");if(document.activeElement!==n)n.value=d.notiz||""});st.textContent=Object.values(daten).filter(d=>d.wahl).length+" von "+karten.length+" beantwortet."};
+const sichern=async(z,f)=>{daten[z]={...(daten[z]||{}),...f};male();try{await col.doc(z).set(daten[z])}catch(e){st.textContent="Nicht gespeichert: "+(e.message||e)}};
+col.onSnapshot(s=>{s.docs.forEach(d=>daten[d.id]=d.data());male()},e=>st.textContent="Laden fehlgeschlagen: "+(e.message||e));
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(b)sichern(b.closest("article").dataset.z,{wahl:b.dataset.w})});
+document.addEventListener("change",e=>{const a=e.target.closest("article");if(a)sichern(a.dataset.z,{notiz:e.target.value})});
+})();
+</script>
