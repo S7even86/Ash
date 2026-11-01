@@ -39,6 +39,10 @@ def info(w):
     return next(z.get_editor_property("InfoText") for z in stall(w).get_components_by_class(ZU) if str(z.get_editor_property("Art")) == "Huhn")
 
 
+def weide(w):
+    return next(z.get_editor_property("InfoWeide") for z in stall(w).get_components_by_class(ZU) if str(z.get_editor_property("Art")) == "Huhn")
+
+
 def hud():
     return pc(welten()[1]).get_components_by_class(PMC)[0].get_editor_property("HUD").get_editor_property("HUD")
 
@@ -82,7 +86,7 @@ def pruefen():
     s, g = welten()
     print(f"{TAG} Server: {info(s)!r}")
     print(f"{TAG} Gast: {info(g)!r}")
-    soll("Weidefläche" in info(g) and info(g) == info(s), "Text kommt beim Gast an und gleicht dem Server")
+    soll("Weidefläche" in weide(g) and weide(g) == weide(s) and info(g) == info(s), "Text kommt beim Gast an und gleicht dem Server")
     soll("Schafe" in info(g), "Bestand nennt die Schafe")
     w = hud().get_editor_property("LootContainerWidget")
     offen = hud().get_editor_property("ContainerIsOpen")
@@ -90,6 +94,7 @@ def pruefen():
     if offen and w:
         zeile = w.get_editor_property("InfoZeile")
         soll(str(zeile.get_text()) == info(g), f"Fenster zeigt: {zeile.get_text()!r}")
+        soll(str(w.get_editor_property("InfoWeide").get_text()) == weide(g), "Fenster zeigt die Weidefläche")
         st["feld"] = w.get_editor_property("InfoFenster")
         soll(st["feld"].is_visible(), "Feld steht im Bild")
         soll(len(w.get_editor_property("ItemSlotsBox").get_editor_property("ItemSlots")) == 8, "Fenster hat 8 Plätze")
