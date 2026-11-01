@@ -1,0 +1,278 @@
+<title>Ash Koordinator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: eine Spalte, Abschnitte als Reiter oben, Tabellen scrollen in eigenem Rahmen */
+:root {
+  --bg: #f6f4f0; --fg: #23211e; --mute: #6b665e; --line: #d9d3c8; --card: #fffdf9;
+  --accent: #b5471f; --accent-fg: #ffffff; --ok: #2f7a3c; --warn: #b7791f; --bad: #b3261e; --soft: #efe9df;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --f-mono: "IBM Plex Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1c1b19; --fg: #ece7de; --mute: #a39d92; --line: #3a3733; --card: #262421;
+  --accent: #e2763f; --accent-fg: #1c1b19; --ok: #6fc07c; --warn: #e0a84a; --bad: #ef7b73; --soft: #2f2c28; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #1c1b19; --fg: #ece7de; --mute: #a39d92; --line: #3a3733; --card: #262421;
+  --accent: #e2763f; --accent-fg: #1c1b19; --ok: #6fc07c; --warn: #e0a84a; --bad: #ef7b73; --soft: #2f2c28; color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); line-height: 1.5; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 24px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-size: 1.9rem; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 1.25rem; margin: 36px 0 10px; padding-top: 12px; border-top: 2px solid var(--line); text-wrap: balance; }
+h3 { font-size: 1rem; margin: 18px 0 6px; }
+p { margin: 6px 0; max-width: 70ch; }
+.sub { color: var(--mute); }
+.eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
+nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 6px; }
+nav a { font-size: .85rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); text-decoration: none; background: var(--card); }
+nav a:hover { border-color: var(--accent); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+.tile { background: var(--card); border: 1px solid var(--line); padding: 10px 12px; min-width: 0; }
+.tile b { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.tile span { font-size: .8rem; color: var(--mute); }
+.tbl { overflow-x: auto; border: 1px solid var(--line); background: var(--card); margin: 8px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); background: var(--soft); }
+tr:last-child td { border-bottom: 0; }
+code { font-family: var(--f-mono); font-size: .85em; background: var(--soft); padding: 1px 4px; }
+.pill { display: inline-block; font-size: .72rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+.pill.ok { color: var(--ok); border-color: var(--ok); } .pill.warn { color: var(--warn); border-color: var(--warn); } .pill.bad { color: var(--bad); border-color: var(--bad); } .pill.acc { color: var(--accent); border-color: var(--accent); }
+.punkt { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); padding: 10px 14px; margin: 10px 0; }
+.punkt h3 { margin: 0 0 4px; }
+.punkt p { margin: 2px 0 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: inherit; font-size: .88rem; padding: 6px 12px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); cursor: pointer; border-radius: 4px; }
+button:hover { border-color: var(--accent); }
+button.an { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type=text] { font: inherit; font-size: .88rem; padding: 6px 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); flex: 1 1 220px; min-width: 0; border-radius: 4px; }
+.stand { font-size: .78rem; color: var(--mute); min-width: 9ch; }
+ul { padding-left: 20px; margin: 6px 0; } li { margin: 3px 0; }
+.lane { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 700px) { .lane { grid-template-columns: 1fr; } }
+.lane .tbl { margin: 0; }
+.hint { font-size: .85rem; color: var(--mute); }
+a { color: var(--accent); }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Ash · Koordinator · Stand 01.11.2026, 17:00</div>
+  <h1>Koordinator: Plan, offene Fragen, Archiv</h1>
+  <p class="sub">Elf Chats abgefragt, STAND.md und Abgleich gelesen. Antworten auf dieser Seite werden gespeichert; der Koordinator liest sie aus und verteilt die Arbeit. Die Reihenfolge-Liste von „Bugs“ (Runde 1 und 2) bleibt gültig und wird hier als Runde 3 fortgeführt.</p>
+  <nav>
+    <a href="#lage">Lage</a><a href="#fragen">Fragen an dich</a><a href="#reihenfolge">Reihenfolge</a><a href="#handtests">Handtests</a><a href="#fehler">Fehler</a><a href="#besser">Verbesserungen</a><a href="#archiv">Archiv</a>
+  </nav>
+
+  <h2 id="lage">1. Lage</h2>
+  <div class="tiles">
+    <div class="tile"><b>28</b><span>Commits lokal, nicht gepusht (LFS-Budget erschöpft)</span></div>
+    <div class="tile"><b>2.860</b><span>Dateien uncommittet, davon 2.565 Animationen vom 25.10.</span></div>
+    <div class="tile"><b>8</b><span>Kapitel gebaut, Handtest offen</span></div>
+    <div class="tile"><b>~45</b><span>Handtest-Seiten warten auf dich</span></div>
+    <div class="tile"><b>9</b><span>Chats mit eigener Restarbeit</span></div>
+  </div>
+  <p><b>Drei Dinge bremsen alles:</b></p>
+  <ul>
+    <li><b>Kein Push möglich.</b> Das Git-LFS-Budget auf GitHub ist aufgebraucht. 28 Commits liegen nur auf G:. Ein Plattenschaden kostet eine Woche Arbeit.</li>
+    <li><b>Der Editor ist die Engstelle.</b> Nur ein Chat darf bauen. Fünf Chats warten auf ihn, und davor steht der Neustart mit „Don't Save“.</li>
+    <li><b>Deine Handtests stauen sich.</b> Acht Kapitel sind gebaut und nicht abgenommen. Viele Nachbesserungen und drei Löschfreigaben hängen daran.</li>
+  </ul>
+  <p><b>Fund beim Prüfen:</b> 2.565 Animationsdateien wurden am 25.10. um 2 Uhr und 9 Uhr neu gespeichert (Faustkampf-Umstellung, Lager-Importe) und nie committet. Der Editor arbeitet seit einer Woche mit diesem Stand; in Git liegt der alte. Jeder Chat hat sie seitdem als „fremd“ liegen lassen.</p>
+
+  <h2 id="fragen">2. Fragen an dich</h2>
+  <p class="sub">Je ein Knopf, Notiz bei Bedarf. Die Nummern stehen in der Reihenfolge, wie sie die Arbeit freigeben.</p>
+
+  <div class="punkt" data-key="F1"><h3>F1 · Git-LFS-Budget</h3><p>Push scheitert seit dem 31.10. Ein GitHub-Datenpaket (50 GB Speicher und Übertragung) kostet etwa 5 $ im Monat. Alternative: warten, bis die Übertragungsmenge am Monatsanfang zurückgesetzt wird (das Speicherlimit bleibt). Empfehlung: Datenpaket.</p>
+    <div class="row"><button data-wert="paket">Datenpaket kaufen</button><button data-wert="warten">Warten</button><button data-wert="anders">Anders (Notiz)</button><input type="text" id="n-F1" placeholder="Notiz"><span class="stand"></span></div></div>
+
+  <div class="punkt" data-key="F2"><h3>F2 · Editor schließen mit „Don't Save“</h3><p>Voraussetzung für Platz 11. Der Speicher-Dialog zeigt 12 Dateien; nichts davon ist gewollte Arbeit (Lese-Markierungen und der Unfall von 09:49). Sag hier Bescheid, sobald der Editor zu ist.</p>
+    <div class="row"><button data-wert="zu">Editor ist zu</button><button data-wert="spaeter">Später</button><input type="text" id="n-F2" placeholder="Notiz"><span class="stand"></span></div></div>
+
+  <div class="punkt" data-key="F3"><h3>F3 · 2.565 Animationsdateien vom 25.10.</h3><p>Committen hält den Stand fest, mit dem der Editor seit einer Woche läuft, kostet aber rund 5 GB LFS beim Push. Verwerfen setzt die Dateien auf den Stand vor der Faustkampf-Umstellung zurück, mit Risiko für Skelett und Kampf-Animationen. Empfehlung: committen, nachdem F1 geklärt ist.</p>
+    <div class="row"><button data-wert="commit">Committen</button><button data-wert="verwerfen">Verwerfen</button><button data-wert="pruefen">Erst prüfen</button><input type="text" id="n-F3" placeholder="Notiz"><span class="stand"></span></div></div>
+
+  <div class="punkt" data-key="F4"><h3>F4 · Gehtempo mit gezogenem Bogen</h3><p>Mit Bogen in der Hand wird <code>AshGehen</code> wahr, das Tempo bleibt aber bei 515. Gewollt?</p>
+    <div class="row"><button data-wert="lassen">So lassen</button><button data-wert="langsamer">Langsamer (Wert in Notiz)</button><input type="text" id="n-F4" placeholder="z. B. 300"><span class="stand"></span></div></div>
+
+  <div class="punkt" data-key="F5"><h3>F5 · Seitrolle mit Zielaufschaltung</h3><p>Mit Lock-on 413 cm, ohne 300 cm. <code>check_combat</code> bleibt rot, bis das entschieden ist.</p>
+    <div class="row"><button data-wert="300">300 cm überall</button><button data-wert="413">413 cm bleibt</button><input type="text" id="n-F5" placeholder="Notiz"><span class="stand"></span></div></div>
+
+  <div class="punkt" data-key="F6"><h3>F6 · Discord-Link</h3><p>Für <code>BtnDiscord</code> in Haupt- und Pausenmenü fehlt die Adresse.</p>
+    <div class="row"><button data-wert="da">Adresse steht in der Notiz</button><button data-wert="weg">Knopf entfernen</button><input type="text" id="n-F6" placeholder="https://discord.gg/…"><span class="stand"></span></div></div>
+
+  <div class="punkt" data-key="F7"><h3>F7 · Symbole „ohne Farbe“</h3><p>Der Symbol-Chat findet nur vier graue von 390. Welche meintest du, und wo gesehen (Inventar, Rezeptliste, Werkbank)?</p>
+    <div class="row"><button data-wert="notiz">Steht in der Notiz</button><button data-wert="erledigt">Hat sich erledigt</button><input type="text" id="n-F7" placeholder="Welche Gegenstände, welches Fenster"><span class="stand"></span></div></div>
+
+  <div class="punkt" data-key="F8"><h3>F8 · Trog beim Bau</h3><p>ESRPG füllt ihn beim Setzen (Schwein 5 Rüben, Huhn 100 Mais). Soll er leer starten?</p>
+    <div class="row"><button data-wert="leer">Leer starten</button><button data-wert="voll">Mit Futter lassen</button><input type="text" id="n-F8" placeholder="Notiz"><span class="stand"></span></div></div>
+
+  <div class="punkt" data-key="F9"><h3>F9 · Löschfreigaben</h3><p>Altes Stall-Modell <code>SM_AshStall_Holz</code>, die vier Materialien <code>MI_AshStallHolz_*</code>, Zaunreste, <code>SM_AshWaterStorage_Fass</code> (dein Ja liegt vor), Prüfskript <code>check_combat_anims.py</code> (seit 20.10. absichtlich tot).</p>
+    <div class="row"><button data-wert="alles">Alles löschen</button><button data-wert="nur-stall">Nur Stall-Modell und Fass</button><button data-wert="nichts">Noch nichts</button><input type="text" id="n-F9" placeholder="Notiz"><span class="stand"></span></div></div>
+
+  <div class="punkt" data-key="F10"><h3>F10 · Wetter auf der Testkarte</h3><p>Der Wetter-Chat fragt seit dem 28.10., ob er <code>L_AshTests</code> auf Ultra Dynamic Sky umstellen soll. Laut deiner Regel kommt das Wetter ganz am Schluss. Die Roadmap führt es trotzdem als laufendes Kapitel 12.</p>
+    <div class="row"><button data-wert="schluss">Am Schluss, Chat archivieren</button><button data-wert="jetzt">Jetzt umstellen</button><input type="text" id="n-F10" placeholder="Notiz"><span class="stand"></span></div></div>
+
+  <div class="punkt" data-key="F11"><h3>F11 · Reihenfolge der Handtests</h3><p>Vorschlag in Abschnitt 4: ein Sammel-Lauf im Editor, die wichtigsten acht Seiten nacheinander. Passt die Reihenfolge?</p>
+    <div class="row"><button data-wert="ja">Wie vorgeschlagen</button><button data-wert="anders">Anders (Notiz)</button><input type="text" id="n-F11" placeholder="Notiz"><span class="stand"></span></div></div>
+
+  <div class="punkt" data-key="F12"><h3>F12 · Stationen-Entscheidungen</h3><p>Kessel, Mühlstein, Pressfass, Bienenwachs: <a href="https://claude.ai/artifact/XBV5piNwV1KD9BCFi3VZUK">eigene Seite</a>. Ohne Antwort baut der Stationen-Chat nicht weiter.</p>
+    <div class="row"><button data-wert="beantwortet">Dort beantwortet</button><button data-wert="spaeter">Später</button><input type="text" id="n-F12" placeholder="Notiz"><span class="stand"></span></div></div>
+
+  <h2 id="reihenfolge">3. Reihenfolge (Runde 3)</h2>
+  <p>Regeln wie bei Runde 1 und 2: Im Editor arbeitet nur der Chat, der dran ist. Fertig, Hänger oder Frage sofort an den Koordinator. Committet wird lokal, nur eigene Dateien, kein Push bis F1. Daneben läuft eine zweite Spur ohne Editor.</p>
+  <div class="lane">
+    <div>
+      <h3>Spur A: Editor, nacheinander</h3>
+      <div class="tbl"><table>
+        <tr><th>Platz</th><th>Chat</th><th>Aufgabe</th><th>Wartet auf</th></tr>
+        <tr><td>11</td><td>Bugs</td><td>Drei Dateien aus <code>VendorBackup/2026-11-01-platz</code> zurück, Absicherung neu, Weiche <code>GetSelectedItem</code>. Danach Sammel-Commit aller gemischten Binärdateien (dein Ja liegt vor), Animationen je nach F3. Kein Push.</td><td>F2</td></tr>
+        <tr><td>12</td><td>Tier-Packs</td><td>Beutel beim Abriss von Stall und Truhe; Trog nach F8; Lebensbalken Tiere erst messen, dann klein und nur bei Treffer oder Lock-on; Wolf mitprüfen; Löschungen nach F9; Testkarte mitziehen.</td><td>F8, F9</td></tr>
+        <tr><td>13</td><td>Bauen (Abzweig)</td><td>Inventar schmaler als 16:10; Dach-Autosave mit jetzigem <code>BP_Building_Roof</code> vergleichen; Roboto auf Ash-Schrift in Tooltips und Hauptmenü; Prüfskripte so umbauen, dass sie die Karte nicht mehr als ungespeichert markieren.</td><td>–</td></tr>
+        <tr><td>14</td><td>Online-Test (Abzweig)</td><td>Schriftzeichen am Legendenbogen; <code>BtnDiscord</code> nach F6; Nanite-Haken an 7 Materialien (Schneiderbank, Schlafrolle, Fackel); Startkarten zurück auf <code>L_AshValley</code>; neu packen (Build Tools nötig); Kisten-Fehler nur im Paket prüfbar.</td><td>F6, Build Tools</td></tr>
+        <tr><td>16</td><td>Symbole</td><td>Nach F7 nachbessern; Speer-Symbol fast schwarz, Kupferbeil und -hacke dunkel, Kapuze HeadB leer; 52 Zeilen ohne Bilddatei prüfen.</td><td>F7, Handtest Symbole</td></tr>
+        <tr><td>17</td><td>Stationen</td><td>Kessel, Mühlstein, Pressfass bauen, Truhenplätze und Zutaten nach deinem Urteil.</td><td>F12, Handtest Truhen</td></tr>
+        <tr><td>S</td><td>S7even</td><td>Sammel-Handtest (Abschnitt 4), danach Paket-Nachtest und Test mit dem Freund.</td><td>11 fertig</td></tr>
+      </table></div>
+    </div>
+    <div>
+      <h3>Spur B: ohne Editor, sofort und parallel</h3>
+      <div class="tbl"><table>
+        <tr><th>Platz</th><th>Chat</th><th>Aufgabe</th></tr>
+        <tr><td>15</td><td>Video-Analyse</td><td>Abgeschlossene Kapitel ins Archiv (Umfang vorher mit dem Koordinator festlegen); Auswahlseite Symbole Beeren, Pilze, Harz, Kräuter; Seite zu Abschnitt C des Video-Berichts (noch gewollt oder nicht).</td></tr>
+        <tr><td>18</td><td>Musik</td><td>Hörseite fertig, Lizenzfrage ElevenLabs klären, Lager-Zeitstempel 16:21 und <code>Content/Content</code> erklären.</td></tr>
+        <tr><td>19</td><td>Symbole</td><td>Wartestelle in <code>render_icons.py</code>, bis Shader fertig sind (gegen graue Bilder). Nachrendern erst in Platz 16.</td></tr>
+        <tr><td>20</td><td>Koordinator-Nebensitzung</td><td>„Projekt aktualisieren“: STAND-Kopf richtig (Kapitel, Pflege 17.10.), 80 zu lange Einträge kürzen, Doppelungen zusammenführen, Roadmap Kapitel 12 bis 16 nachziehen. Nur Unterlagen.</td></tr>
+        <tr><td>21</td><td>Stationen</td><td>Rezept- und Bauzeilen für Kessel, Mühlstein, Pressfass als CSV vorbereiten, damit Platz 17 kurz wird.</td></tr>
+      </table></div>
+      <p class="hint">Vertretung wie bisher: hängt ein Chat oder meldet sich zwei Runden nicht, übernimmt der nächste Freie derselben Spur.</p>
+    </div>
+  </div>
+
+  <h2 id="handtests">4. Handtests: ein Sammel-Lauf</h2>
+  <p>Statt 45 Seiten einzeln: eine Editor-Sitzung auf <code>L_AshTests_V2</code>, die Seiten in dieser Reihenfolge. Jede Seite hat Urteils-Knöpfe; die Chats lesen die Urteile aus. Reihenfolge nach dem, was am meisten Arbeit freigibt.</p>
+  <div class="tbl"><table>
+    <tr><th>#</th><th>Seite</th><th>Punkte</th><th>Gibt frei</th></tr>
+    <tr><td>1</td><td><a href="https://claude.ai/artifact/D6ihcY8XqHS3YVAXSW1Zfp">Einrasten und Vorschau</a></td><td>Paket-Fehlerliste</td><td>Bauvorschau Schatten und Rückseite, Kapitel 6 abschließen</td></tr>
+    <tr><td>2</td><td><a href="https://claude.ai/artifact/GiMdXojZx4s5usBCpMYFSH">Rohstoffe Testkarte</a></td><td>8</td><td>Stein- und Erz-Auswahl (Kapitel 3)</td></tr>
+    <tr><td>3</td><td><a href="https://claude.ai/artifact/FJykEG8PQ5UDBLcjRPGrFt">Symbol-Tausch</a></td><td>72 Symbole</td><td>Platz 16</td></tr>
+    <tr><td>4</td><td><a href="https://claude.ai/artifact/Dj2VWvMnN6n1fDRyn7Tezx">Tiere, Ställe, Stall-Fenster</a> (Punkte 16 und 18)</td><td>~20</td><td>Platz 12, Löschfreigaben, Kapitel 14</td></tr>
+    <tr><td>5</td><td><a href="https://claude.ai/artifact/6MoufAj3j3Wx1PWHhvmcx9">Truhen, Puppe, Stößel, Topf</a></td><td>13</td><td>Platz 17, Kapitel 16</td></tr>
+    <tr><td>6</td><td><a href="https://claude.ai/artifact/L9Gr9ehhM85xXWncSXgtcY">Farming Teil 1</a> und <a href="https://claude.ai/artifact/2Kah4yMfMRfUFf8PkaNFrh">Essen</a></td><td>~15</td><td>Kapitel 15 Teile 2 und 3</td></tr>
+    <tr><td>7</td><td><a href="https://claude.ai/artifact/TgzMhTNNJ15mFmrh8i41Vg">Kleidung</a> (18) und <code>figur-handtest.html</code> (29)</td><td>47</td><td>Kapitel 11 und 13, Frau-Figur</td></tr>
+    <tr><td>8</td><td><a href="https://claude.ai/artifact/FFHQHMJHmWpU9H897FymR9">Schwert-Steuerung</a> und Teil 3 (schwere Kombo)</td><td>~20</td><td>Kapitel 2, STAND-Kopf</td></tr>
+    <tr><td>9</td><td>Paket <code>H:/AshBuild/TestV2</code> nach Neupacken: Kisten, Stationen, Holz; danach Beitritt mit dem Freund</td><td>–</td><td>Online-Test abschließen</td></tr>
+  </table></div>
+  <p class="hint">Später laut deiner Ansage vom 21./22.10.: Kupfer-Stufe, Animationen 4, Bäume, Pflanzen, Halterungen Koop, Bogen, Bett, Gießkanne, Werkbank, Wasser (22 Punkte).</p>
+
+  <h2 id="fehler">5. Fehler, sichtbar gemacht</h2>
+  <div class="tbl"><table>
+    <tr><th>Bereich</th><th>Fehler</th><th>Stand</th><th>Platz</th></tr>
+    <tr><td>Koop/Paket</td><td>Alle Kisten zeigen den Inhalt der zuerst geöffneten (nur im Paket, nicht im Editor-Play)</td><td><span class="pill bad">offen</span></td><td>14</td></tr>
+    <tr><td>Paket</td><td>7 Materialien ohne Nanite-Haken zeigen das Standardmaterial; SM5-Fehler in <code>M_AshFaceBaked</code>/<code>M_AshSkinBaked</code> (trifft den Freund nur ohne SM6)</td><td><span class="pill bad">offen</span></td><td>14</td></tr>
+    <tr><td>Paket</td><td>Rund 3.300 Warnungen ungültige Tags <code>Foley.Event.*</code>; Hauptmenü erbt vermutlich ESRPG-Musik; Werbetipps noch enthalten</td><td><span class="pill warn">ungeprüft</span></td><td>14, 18</td></tr>
+    <tr><td>Tiere</td><td>Lebensbalken groß mit Zahl und ploppt auf Entfernung auf (Vermutung: <code>UpdateBarsLocal</code> wertet den Start-Abfall als Treffer)</td><td><span class="pill warn">Vermutung</span></td><td>12</td></tr>
+    <tr><td>Tiere</td><td>Schrift über dem Stall fehlt vermutlich bei Mitspielern (nur Server); Stall-Texte nur Deutsch; „Take all“ aus der Vorlage</td><td><span class="pill warn">ungeprüft</span></td><td>12</td></tr>
+    <tr><td>Prüfungen</td><td>Warnung <code>Items −1</code> je Spieler und <code>ItemSlots −1</code> (18-mal) halten <code>check_windows</code> rot</td><td><span class="pill bad">offen</span></td><td>11</td></tr>
+    <tr><td>Prüfungen</td><td><code>check_combat</code> rot (Seitrolle 413), <code>check_bandits</code> teils, <code>check_bogen sehne_hand</code> vermutlich veraltet</td><td><span class="pill bad">rot</span></td><td>F5, 13</td></tr>
+    <tr><td>Prüfungen</td><td><code>check_item_bps</code>, <code>check_building_meshes</code>, <code>check_topf_doppelt</code>, <code>check_truhen_bauen</code> markieren oder speichern die Karte; <code>read_graph_dsl</code> markiert Blueprints ungespeichert</td><td><span class="pill warn">Falle</span></td><td>13</td></tr>
+    <tr><td>Bauen</td><td>Dach-Traufe durch obere Wand (Sichtfehler); Trog startet <code>_Full</code> statt leer</td><td><span class="pill warn">bekannt</span></td><td>13, F8</td></tr>
+    <tr><td>Symbole</td><td>Graue Renders, wenn Shader nicht fertig; HeadB leer; Speer fast schwarz; Kupferbeil und -hacke dunkel; 52 ohne Bilddatei</td><td><span class="pill bad">offen</span></td><td>16, 19</td></tr>
+    <tr><td>Testkarte</td><td>40–49 Bilder/s im Play wegen 888 einzelner Blueprints (nicht weiter erhöhen); Totholz 4 von 8; fremde Astbündel im Hof</td><td><span class="pill warn">bekannt</span></td><td>–</td></tr>
+    <tr><td>Werkzeuge</td><td><code>ue_remote.py</code> mit relativem Pfad läuft still ins Leere; <code>build_recipe_info.py</code> setzt Handeinträge zurück; unreal-mcp zeitweise nicht erreichbar</td><td><span class="pill warn">Falle</span></td><td>Anleitung</td></tr>
+    <tr><td>Rechner</td><td>Bluescreen 0x154 um 16:42 nach Play-Läufen; nur 1,8 GB RAM frei bei offenem Ash; Lager-Ordner mit neuem Zeitstempel 16:21, <code>Content/Content</code> 16:31 unerklärt</td><td><span class="pill bad">offen</span></td><td>18</td></tr>
+    <tr><td>Git</td><td>LFS-Push blockiert; 2.565 Animationen seit 25.10. uncommittet; <code>fcdb11519</code> trägt eine fremde STAND-Zeile; <code>DT_BuildingObjects</code> im Repo zeigt noch aufs alte Stall-Modell</td><td><span class="pill bad">offen</span></td><td>F1, F3, 11</td></tr>
+    <tr><td>Unterlagen</td><td>STAND-Kopf nennt Kapitel 2, Pflege 17.10.; 80 Einträge über 400 Zeichen; Kleidung 10-fach, Schwert 8-fach, Stall 5-fach; Roadmap 13/14 veraltet; Regel 0010 (kein Bau ohne Handtest) seit Wochen gebrochen</td><td><span class="pill warn">bekannt</span></td><td>20</td></tr>
+  </table></div>
+
+  <h2 id="besser">6. Verbesserungen</h2>
+  <ul>
+    <li><b>Sammel-Commit statt „fremde Dateien liegen lassen“.</b> Der Koordinator bündelt einmal am Tag alle gemischten Binärdateien in einen Commit mit Liste der Chats. Dann hört das Stapeln auf.</li>
+    <li><b>Sperrdatei für den Editor</b> konsequent nutzen (der Testkarten-Chat hat sie eingeführt). Wer baut, trägt sich ein; Play nur, wenn die Datei leer ist.</li>
+    <li><b>Prüfskripte ohne Karten-Eingriff.</b> Prüf-Objekte in eine Wegwerf-Karte oder ohne Spawn prüfen, damit „Don't Save“ keine Arbeit mehr kostet.</li>
+    <li><b>Wartestelle beim Symbol-Rendern</b> (Shader fertig), dann entfallen zweite Läufe.</li>
+    <li><b>Handtests bündeln.</b> Eine Sitzung, eine Reihenfolge, die Seiten bleiben. Bau-Kapitel erst nach dem Lauf (Regel 0010 wieder einhalten).</li>
+    <li><b>Chats archivieren</b> (Abschnitt 7). Dann schicken fertige Chats keine Weiterleitungen mehr und belegen keinen Speicher.</li>
+    <li><b>STAND schlank halten.</b> Ein Lauf „Projekt aktualisieren“ jetzt, danach jeder Chat nur eine Zeile je Punkt.</li>
+    <li><b>Lager-Editor nicht parallel zu Ash öffnen</b> (RAM), Commandlets nur bei geschlossenem Ash.</li>
+  </ul>
+
+  <h2 id="archiv">7. Archiv-Vorschlag</h2>
+  <p>Geprüft: letzte Meldung des Chats und ob eigene Arbeit committet ist. „Gemischt“ heißt: Die Datei trägt auch Änderungen anderer Chats und kommt mit dem Sammel-Commit in Platz 11. Archivieren ist umkehrbar.</p>
+  <h3>Vorschlag: archivieren (nichts Eigenes mehr offen)</h3>
+  <div class="tbl"><table>
+    <tr><th>Chat</th><th>Letzter Stand</th><th>Gesichert</th><th>Urteil</th></tr>
+    <tr class="arch" data-key="A01" data-sid="local_3a5795e2-d65f-4443-ace6-bac3545f6d11"><td>Online-Test mit Freund (Ursprung)</td><td>Abzweig führt die Arbeit weiter</td><td><span class="pill warn">gemischt</span> DefaultGame.ini, BP_AshGameInstance</td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A02" data-sid="local_6e601eda-d99c-4d57-90c8-0b6759bd8164"><td>Testmap V2</td><td>Karte gepusht; Rolle übernimmt der Rohstoff-Chat</td><td><span class="pill ok">committet</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A03" data-sid="local_41ddfe03-b8f0-4d15-a3ba-8950ad7296cf"><td>Wasser-Plugins (Riverology, Oceanology)</td><td>8 Punkte fertig, gepusht; nur dein Handtest</td><td><span class="pill ok">committet</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A04" data-sid="local_18dd6443-f6bb-4994-b72c-8225b22706f6"><td>Kleidung</td><td>„nichts mehr zu tun“; Handtests bei dir</td><td><span class="pill warn">gemischt</span> Spieler-Blueprints, DT_Items, DT_LootLists</td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A05" data-sid="local_77959b07-05c4-43e0-af6b-8592dac80c1e"><td>Charakter-Creator Verfeinerung</td><td>Helm fertig; Frau-Entwurf wartet auf Antworten</td><td><span class="pill warn">gemischt</span> AshCloth_Head in Spieler-Blueprints</td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A06" data-sid="local_986a75a4-2632-48b5-becc-a41161d99431"><td>Farmin completion</td><td>nur Handtest Teil 1 bei dir</td><td><span class="pill ok">committet</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A07" data-sid="local_73e4a7b8-0d34-4c51-9633-309561a64b25"><td>Essen-Packs</td><td>committet 5944ae660; Handtest bei dir</td><td><span class="pill ok">committet</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A08" data-sid="local_fedc779b-69ec-496d-9baa-2aa432b4be5e"><td>Essen-Packs (Abzweig)</td><td>abgebrochener Hintergrundlauf, nichts Eigenes</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A09" data-sid="local_6bbe0dd7-c21b-4c17-ae62-fb3bef4aa5fc"><td>Übersetzungs- und Schriftfehler</td><td>behoben laut STAND Nr. 19; Handtest 14 Punkte bei dir</td><td><span class="pill ok">committet</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A10" data-sid="local_65ec4895-7930-421e-98d4-fe408ce9a3ac"><td>Kapitel 2 Schwert (Abzweig)</td><td>leitet nur noch Nachrichten weiter</td><td><span class="pill ok">committet</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A11" data-sid="local_3e34d226-4ba5-429e-b74c-cb5a7ce25df5"><td>Kapitel 2 Schwert (Ursprung)</td><td>Teil 1 und Tisch committet; Handtest bei dir</td><td><span class="pill ok">committet</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A12" data-sid="local_962f0ca8-7930-4519-89ef-4b9ab10ff1eb"><td>Schwert-Steuerung aus Powerful Sword</td><td>„für mich nichts zu tun“</td><td><span class="pill ok">committet</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A13" data-sid="local_7e0f5d25-6c66-4cda-8832-e73820626830"><td>Kampfsteuerung Nahkampf</td><td>„von mir ist nichts offen“</td><td><span class="pill warn">gemischt</span> Kampf-Felder in Spieler-Blueprints</td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A14" data-sid="local_45d5827e-cb30-48c5-aa2f-6eb9d9bf7817"><td>Langbogen entfernen, Bogen-Stufen</td><td>abgeschlossen</td><td><span class="pill ok">committet</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A15" data-sid="local_27615490-98f4-424b-937e-6f590fdd4132"><td>Ultimate Multiplayer Survival Engine Analyse</td><td>alles committet; Bett-Handtest und Lizenzfrage stehen in STAND</td><td><span class="pill ok">committet</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A16" data-sid="local_c55dd056-4e66-495a-8c36-fc8ee45fdb20"><td>Skill Waffe anlegen</td><td>Skill erweitert, 7391fee8c</td><td><span class="pill ok">committet</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A17" data-sid="local_61e39cda-3e8b-4bcf-8bfc-99bc3f39525e"><td>Rezepte und Ressourcen Übersicht</td><td>Übersicht committet 5618879fc</td><td><span class="pill ok">committet</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A18" data-sid="local_01de39d5-39ee-47d1-963e-75118635394e"><td>Werkbank in Blender</td><td>Modell und Prüfung committet; Handtest bei dir</td><td><span class="pill ok">committet</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A19" data-sid="local_a90ffef8-deb6-4bbf-b308-d9e9a9bb8e68"><td>Lager sortieren und ausmisten</td><td>abgeschlossen</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A20" data-sid="local_e9554a4d-363d-4e1b-9ee0-4e6f34ca1308"><td>Import lager</td><td>abgeschlossen</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A21" data-sid="local_510a4196-ef2e-41e9-ab76-3b6ee123d587"><td>Dokumentstruktur und Kontextoptimierung</td><td>Skills stehen</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A22" data-sid="local_d51f87fa-508f-4bdc-ba3d-8584ab538925"><td>G: Platz vorbereiten</td><td>28 GB frei gemacht</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A23" data-sid="local_15f4b810-c261-466d-acd1-e94c6850cefc"><td>Rea</td><td>Editor-Rest beendet</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A24" data-sid="local_5595d46d-ddd7-4923-bd69-6b9d0eb5bc60"><td>PC-Leistung langsam</td><td>Empfehlungen gegeben</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A25" data-sid="local_039557a8-1753-4822-a6e8-1f19496852a3"><td>Fragen</td><td>PR 1 geschlossen</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A26" data-sid="local_c1deb454-4038-4e8e-9ccc-217ab4b7dadc"><td>Ist mein PC noch an?</td><td>beantwortet</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A27" data-sid="local_cd0f968e-9de7-41c2-9f66-084f4e0fa298"><td>ATLAS: Status (anderes Projekt)</td><td>PR gemergt, 29.09.</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A28" data-sid="local_c424392b-c228-4700-8a58-c71c648bb2ed"><td>ATLAS: Fragen (anderes Projekt)</td><td>PR gemergt, 27.09.</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A29" data-sid="local_3e091632-fe9e-4b7d-b9c1-27f4d12b828d"><td>JARVIS: Unlazy (anderes Projekt)</td><td>16.09.</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+  </table></div>
+  <div class="punkt" data-key="A00"><h3>Alle oben vorgeschlagenen auf einmal</h3><p>Ein Knopf für die ganze Liste. Einzelne Zeilen oben überstimmen ihn.</p>
+    <div class="row"><button data-wert="alle">Alle archivieren</button><button data-wert="einzeln">Nur Einzel-Urteile gelten</button><input type="text" id="n-A00" placeholder="Notiz"><span class="stand"></span></div></div>
+
+  <h3>Behalten (eigene Arbeit offen)</h3>
+  <div class="tbl"><table>
+    <tr><th>Chat</th><th>Warum</th></tr>
+    <tr><td>Bugs</td><td>Platz 11, gibt die Einteilung an den Koordinator ab</td></tr>
+    <tr><td>Tier-Packs (Stall-Fenster)</td><td>Platz 12</td></tr>
+    <tr><td>Bauen (Abzweig)</td><td>Platz 13</td></tr>
+    <tr><td>Bauen (Ursprung)</td><td>Der Abzweig hängt daran; nach Platz 13 archivieren</td></tr>
+    <tr><td>Online-Test (Abzweig)</td><td>Platz 14, Paket und Freund-Test</td></tr>
+    <tr><td>Video-Analyse</td><td>Platz 15</td></tr>
+    <tr><td>Symbole</td><td>Plätze 16 und 19</td></tr>
+    <tr><td>Stationen (Herstellungsstation und Lagerfeuer)</td><td>Plätze 17 und 21</td></tr>
+    <tr><td>Rohstoffe Testkarte (Map Upgrade)</td><td>Handtest-Nachbesserung; L_AshTests_V2 gemischt</td></tr>
+    <tr><td>Musik</td><td>Platz 18, läuft</td></tr>
+    <tr><td>Wetter</td><td>Frage F10; danach archivieren</td></tr>
+  </table></div>
+</div>
+
+<script>
+(async () => {
+  const db = await (window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null));
+  const melde = (el, t) => { if (el) el.textContent = t; };
+  if (!db) document.querySelectorAll(".stand").forEach(s => melde(s, "Speicher nicht verfügbar"));
+  for (const sec of document.querySelectorAll(".punkt, .arch")) {
+    const key = sec.dataset.key, stand = sec.querySelector(".stand"), notiz = sec.querySelector("input");
+    const knoepfe = [...sec.querySelectorAll("button[data-wert]")];
+    let aktuell = null;
+    const zeige = (d) => { knoepfe.forEach(b => b.classList.toggle("an", !!d && d.wert === b.dataset.wert)); if (notiz && d && typeof d.notiz === "string" && document.activeElement !== notiz) notiz.value = d.notiz; };
+    if (db) {
+      try { const s = await db.doc("koordinator/" + key).get(); if (s.exists) { aktuell = s.data(); zeige(aktuell); melde(stand, "gespeichert"); } } catch (e) { melde(stand, "Lesen fehlgeschlagen"); }
+    }
+    const speichern = async (wert) => {
+      if (!db) return;
+      const d = { wert: wert ?? (aktuell && aktuell.wert) ?? null, notiz: notiz ? notiz.value : "", punkt: key, sid: sec.dataset.sid || "", zeit: new Date().toISOString() };
+      melde(stand, "speichert …");
+      try { await db.doc("koordinator/" + key).set(d); aktuell = d; zeige(d); melde(stand, "gespeichert"); }
+      catch (e) { melde(stand, e && e.code === "invalid_argument" ? "kein Schreibrecht" : "Fehler beim Speichern"); }
+    };
+    knoepfe.forEach(b => b.addEventListener("click", () => speichern(b.dataset.wert)));
+    if (notiz) { let t; notiz.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => speichern(null), 900); }); }
+  }
+})();
+</script>

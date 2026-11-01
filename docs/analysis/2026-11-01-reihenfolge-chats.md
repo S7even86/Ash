@@ -31,6 +31,21 @@ S7even: Alles wird nacheinander abgearbeitet. Kommt einer nicht weiter, übernim
 | 9g | Online-Test | `AC_AshBogen.BgSehneHand`: liest nach dem Wegstecken `UsableItemActor` eines entfernten Gegenstands, rund 80 Fehler in 1,7 s, alt seit mindestens 29.10. | ja | fertig (e2b81fb4d), `AC_AshBogen` uncommittet |
 | 10 | Bugs | `docs/STAND.md` und diese Liste committen, Bericht an S7even | nein | fertig |
 
+## Runde 2 (Antworten von S7even, [Seite](https://claude.ai/artifact/NaaZKJf2DAk6KQDVtP8Dv2))
+Diese Antworten gehen der Liste „Wartet auf S7even“ unten vor. Noch unbeantwortet: Tempo mit Bogen beim Gehen, Seitrolle 413 oder 300 cm. Testpaket: erst auf Zuruf. Erzeugnis bei vollem Behälter geht weiter verloren.
+
+| Slot | Chat | Aufgabe | Editor | Stand |
+|---|---|---|---|---|
+| 11 | Bugs | Drei Dateien zurückspielen, Absicherung neu, Weiche `GetSelectedItem`; danach gemischte Binärdateien committen und pushen | ja | wartet auf Neustart des Editors |
+| 12 | Tier-Packs | Inhalt von Stall und Truhe fällt beim Abriss als Beutel; neuer Trog startet leer; alte Stall-Teile löschen (vorher `git ls-files`); Tiere: Lebensbalken klein und nur bei Treffer oder Zielaufschaltung (siehe unten); Testkarte mitziehen | ja | wartet |
+| 13 | Bauen (Abzweig) | Inventar schmaler als 16:10 beheben; Dach-Autosave mit dem jetzigen Stand vergleichen; Roboto auf Ash-Schrift | ja | wartet |
+| 14 | Online-Test | Schriftzeichen am Legendenbogen entfernen; `BtnDiscord` auf den Discord-Link von S7even (Adresse fehlt noch) | ja | wartet |
+| 15 | Video-Analyse | Abgeschlossene Kapitel ins Archiv; Auswahlseite Symbole; neue Seite zu den Punkten des Video-Berichts | nein | wartet |
+
+**Lebensbalken der Tiere (Meldung S7even, Bild: Ziege 70 / 70, Ziegenbock 90 / 90 groß und auf Entfernung):**
+- Größe: `setup_hud.py` setzt `WBP_AshWorldCharacterState` nur an `BP_AshEnemy_Bandit_Base`, die Tiere behalten vermutlich die große ESRPG-Leiste mit Zahl. Im Editor noch nicht nachgesehen, beim Wolf ebenfalls prüfen.
+- Aufploppen: Vermutung, nicht gemessen. `AC_AshLockOn.UpdateBarsLocal` merkt sich das Leben beim ersten Sehen und wertet jedes Sinken als Treffer. Fällt das Leben beim Start vom Grundwert auf den Tabellenwert, wäre der Balken 5 s sichtbar, ohne dass jemand getroffen hat. Zuerst messen.
+
 ## Vertretung
 Hängt ein Chat oder meldet er sich zwei Prüfer-Runden lang nicht, übernimmt der nächste Freie.
 Ohne Editor: Video-Analyse, Bauen, Tier-Packs, Online-Test. Mit Editor: Bauen, Tier-Packs, Online-Test. Zuletzt Bugs.
@@ -53,3 +68,20 @@ Ohne Editor: Video-Analyse, Bauen, Tier-Packs, Online-Test. Mit Editor: Bauen, T
 - Binärdateien mit gemischten fremden Änderungen: `AC_AshKampf`, `WBP_AshHUD`, `AC_AshHolster`, `DT_AshAnimations_Player`, `BS_Ash_Sword_Combat`, `BP_AshPlayerCharacter` und `_F`, `MI_Body_Baked`, `MI_AshBody_Base`, `ST_Ash_UI`, `L_AshTests_V2`, `AC_AshBandit` (fremde Änderungen vom 17.10., ohne die Datei fehlt die Flucht-Korrektur im Verlauf), `DT_BuildingObjects` (Bauzeile Holzstall zeigt im Repo noch nicht auf das neue Modell), die sieben Blueprints vom 31.10.: Darf alles zusammen committet werden?
 - Schrift Roboto in Tooltips und Hauptmenü (Dateien fremd geändert), Archiv-Umzug (Umfang steht nirgends), Symbole für Beeren, Pilze, Harz, Kräuter (Modellwahl).
 - Unklar, ob noch gewollt: Punkte unter C im Bericht des Video-Chats, unter anderem Free100Animations, Animal Pack Ultra, Zucken beim ersten Ausrüsten, nasse Kleidung.
+
+## Runde 3 (Koordinator, 01.11. 17:00)
+S7even hat einen Koordinator-Chat eingesetzt. Ab jetzt führt der Koordinator diese Liste; „Bugs“ ist Arbeiter für Platz 11. Fragen, Antworten und Archiv-Vorschlag: [Koordinator-Seite](docs/tests/seiten/koordinator-plan.html). Die Antworten liegen in der Speicher-Sammlung `koordinator` dieser Seite.
+
+Spur A (Editor, nacheinander):
+| Platz | Chat | Aufgabe | Wartet auf |
+|---|---|---|---|
+| 11 | Bugs | wie Runde 2; dazu Sammel-Commit der gemischten Binärdateien, Animationen vom 25.10. je nach Antwort F3; kein Push bis LFS-Budget (F1) | Editor zu (F2) |
+| 12 | Tier-Packs | wie Runde 2; Trog nach F8, Löschungen nach F9, Lebensbalken erst messen | F8, F9 |
+| 13 | Bauen (Abzweig) | wie Runde 2; dazu Prüfskripte ohne Karten-Markierung | – |
+| 14 | Online-Test (Abzweig) | wie Runde 2; dazu Nanite-Haken 7 Materialien, Startkarten zurück, neu packen, Kisten-Fehler | F6, Build Tools |
+| 16 | Symbole | Nachbesserung nach F7 und Handtest; dunkle Symbole, HeadB, 52 ohne Bild | F7 |
+| 17 | Stationen | Kessel, Mühlstein, Pressfass nach Entscheidung | F12, Handtest Truhen |
+
+Spur B (ohne Editor, parallel, sofort): 15 Video-Analyse (wie Runde 2), 18 Musik (Hörseite), 19 Symbole (Wartestelle render_icons.py), 20 Koordinator-Nebensitzung „Projekt aktualisieren“, 21 Stationen (CSV für Platz 17 vorbereiten).
+
+Funde des Koordinators: 2.565 Animationsdateien seit 25.10. 02:00/09:00 uncommittet (Faustkampf-Umstellung, Lager-Importe), echte Inhaltsänderungen (LFS-Zeiger in HEAD, andere Prüfsumme auf der Platte). Git-LFS-Budget erschöpft, 28 Commits nicht gepusht.
