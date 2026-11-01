@@ -653,6 +653,9 @@ else:
         def e_schraege():
             d = st["dach"] = naechstes("roof", st["dach_tf"].translation, 5.0)
             soll(d is not None, "Dach auf der Wand steht")
+            for form in ("pillar01", "pillar02"):   # 01.11. Durchsicht: Prüffeld der Säule endet unter der Traufe des Holz-Dachs
+                for dy in (150, -150):
+                    soll(vorschau(form, "Holz", nach(st["fund"], "AshPillarSocket", 150, dy)), f"{form} nachträglich unter der Traufe (Ecke {dy}) setzbar")
             z = d.get_actor_location().z
             ob = [t for t in punkte(d, "RoofSocket") if t.translation.z > z + 200]
             un = [t for t in punkte(d, "RoofSocket") if t.translation.z < z - 200]
@@ -683,6 +686,33 @@ else:
                 if k in st:
                     soll(naechstes("roof", st[k].translation, 5.0) is None, f"{was} fällt ohne Wand")
 
+        # 01.11. Durchsicht: Dachende nur am freien Rand, nicht auf der Naht zweier Dächer nebeneinander (jedes Dach auf eigener Wand, sonst fällt es)
+        def n_wand():
+            st["f2_ort"] = st["fund_ort"] + unreal.Vector(0, -300, 0)
+            bauen("foundation", "Holz", unreal.Transform(location=st["f2_ort"]), None)
+            bauen("wall", "Holz", st["wand_tf"], st["fund"])
+
+        def n_dach():
+            st["wand"] = naechstes("wall", st["wand_tf"].translation, 5.0)
+            f2 = naechstes("foundation", st["f2_ort"])
+            st["wand2_tf"] = nach(f2, "WallSocket", 150, 0)
+            bauen("wall", "Holz", st["wand2_tf"], f2)
+            st["dach_tf"] = punkte(st["wand"], "RoofSocket")[0]
+            bauen("roof", "Holz", st["dach_tf"], st["wand"])
+
+        def n_nachbar():
+            w2 = naechstes("wall", st["wand2_tf"].translation, 5.0)
+            st["nachbar_tf"] = min(punkte(w2, "RoofSocket"), key=lambda t: (t.translation - st["dach_tf"].translation - unreal.Vector(0, -300, 0)).length())
+            bauen("roof", "Holz", st["nachbar_tf"], w2)
+
+        def n_pruef():
+            d, d2 = naechstes("roof", st["dach_tf"].translation, 5.0), naechstes("roof", st["nachbar_tf"].translation, 5.0)
+            soll(d is not None and d2 is not None, "zwei Dächer nebeneinander stehen")
+            if d and d2:
+                naht, rand = sorted((("roofendl", "AshRoofEndLSocket"), ("roofendr", "AshRoofEndRSocket")), key=lambda s: (punkte(d, s[1])[0].translation - d2.get_actor_location()).length())
+                soll(not vorschau(naht[0], "Holz", punkte(d, naht[1])[0]), f"{naht[0]} auf der Naht zum Nachbardach gesperrt")
+                soll(vorschau(rand[0], "Holz", punkte(d, rand[1])[0]), f"{rand[0]} am freien Rand setzbar")
+
         def e_blick():   # Kontrollbild: Figur vor den Giebel, Blick auf die Dachkette
             w = welten()[0]
             ort = st["fund_ort"] + unreal.Vector(-100, 650, 150)
@@ -700,7 +730,8 @@ else:
             unreal.SystemLibrary.execute_console_command(w, "HighResShot 1")
 
         if TEIL == "einrasten":
-            STEPS = [(4.0, grund), (5.0, e_gelaender), (6.0, e_pfeiler), (7.0, e_dach), (8.0, e_schraege), (8.5, e_blick), (10.0, e_bild), (10.5, e_ende_oben), (13.5, e_weg), (14.0, None)]
+            STEPS = [(4.0, grund), (5.0, e_gelaender), (6.0, e_pfeiler), (7.0, e_dach), (8.0, e_schraege), (8.5, e_blick), (10.0, e_bild), (10.5, e_ende_oben), (13.5, e_weg),
+                     (13.7, n_wand), (14.7, n_dach), (15.7, n_nachbar), (16.7, n_pruef), (17.2, None)]
 
         if TEIL == "decke":
             STEPS = [(4.0, grund), (5.0, d_wand), (6.0, d_decke0), (7.0, d_balkon1), (8.0, d_balkon2), (9.0, d_balkon3), (9.5, d_abriss),
