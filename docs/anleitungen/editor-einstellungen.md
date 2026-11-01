@@ -2127,6 +2127,8 @@ Zeile `set_render` in `Tools/add_menus.mjs`, Texte `opt_r*` in `Tools/setup_menu
 - Wirkt nur im Spiel selbst (gepackt oder mit `-game` gestartet). Im Editor-Play wird die Sprache nur gespeichert, nicht umgestellt –
   sonst würde auch die Editor-Oberfläche die Sprache wechseln (sie muss Englisch bleiben). Spieltexte im Editor-Play in einer Sprache
   ansehen: Edit → Editor Preferences → General → Region & Language → **Preview Game Language**.
+- Ohne diese Einstellung zeigt das Editor-Play immer Englisch: Die Engine lädt beim Play-Start die Grundsprache neu, `culture=de` davor wirkt nicht. Prüfläufe mit
+  deutschen Texten: direkt vor der Prüfung `ue_remote.py "G:/Game/Tools/pruefung_deutsch.py" --project Ash`, das schaltet nur für diesen einen Lauf um und danach alles zurück.
 - Woher die Texte kommen: Unreal-Lokalisierung, Ziel „Game“ (Grundsprache Englisch, dazu Deutsch). Dateien in
   `Ash/Content/Localization/Game/{en,de}/` (`Game.po` = Übersetzungen als Text, `Game.locres` = was das Spiel liest).
 - Neue oder geänderte Texte übernehmen (ohne Editor-Fenster, Git Bash im Repo):
