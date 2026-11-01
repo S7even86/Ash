@@ -123,3 +123,9 @@ Holz wird nach **Gruppen** benannt, nicht nach Baumart (Eiche und Buche dürfen 
 Folge: Buche gibt **Hartholz** (heute noch Weichholz über `Ash_Tree_Spruce_Stueck`) → Beutezeile umstellen. Interne Zeilennamen bleiben, nur die Anzeigenamen ändern sich (Rezepte und Spielstände bleiben gültig).
 
 **S7even 17.10.:** Kirschholz / Yoshino-Kirsche kommt **nach dem Slice** (nicht im Vertical Slice).
+
+## 9. Wiederaufnahme 02.11.
+
+Handtest S7even 02.11. auf `L_AshTests_V2`: Stein wird beim Abbau nicht beschädigt und verschwindet nach dem ersten Abbau nicht. Ursache ohne
+Editor eingegrenzt (wahrscheinlich ESRPG-Bauart Kern + Schalenstücke, Schalenstücke seit 04.10. entfernt), Fragen und Bauplan für Teil Stein/Erz
+und Kadaver: Entwurf `docs/superpowers/specs/2026-11-02-ressourcen-stein-erz-design.md`, Plan `docs/superpowers/plans/2026-11-02-ressourcen-stein-erz.md`.
