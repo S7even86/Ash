@@ -107,7 +107,7 @@ Ersatzweg, falls der Nachrichten-Knoten nicht geht oder der Gast das falsche Tei
 
 ## Offene Fragen
 
-An S7even ist nichts offen. Die Schnittstelle trägt er ein, falls kein Slate-Skript gelingt (siehe unten).
+An S7even ist keine Frage offen. Falls kein Slate-Skript gelingt, trägt S7even die Schnittstelle von Hand ein (siehe unten).
 
 **Im Editor zu klären, bevor gebaut wird:**
 
