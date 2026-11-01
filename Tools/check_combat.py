@@ -706,8 +706,8 @@ def kc_check(want_roll):
 
 
 # ---------- Rolle um das Ziel (Handtest 04.10. l2: „rolle einfach seitlich, nicht um das Ziel“) ----------
-# Spieler 3 m vor Übungspuppe B (A ist im Lock-on-Teil gestorben), Blick auf sie, Rolle nach rechts: danach soll der Abstand ungefähr gleich bleiben (Bogen
-# bzw. Sehne um das Ziel) statt wie bei der geraden Seitrolle deutlich zu wachsen.
+# Spieler 3 m vor Übungspuppe B (A ist im Lock-on-Teil gestorben), Blick auf sie, Rolle nach rechts: Der Abstand wächst dabei von 3 m auf rund 4,13 m
+# (gemessen 413 und 459 cm, schwankt mit der Bildrate). So soll es bleiben (S7even 01.11., Frage F5 auf der Koordinator-Seite).
 def or_start():
     hst, a = host(), dummy(worlds()[0], "Kampf_Puppe_B")
     refill(hst)
@@ -758,8 +758,8 @@ def or_check():
     print(f"{TAG} Rolle ums Ziel: Abstand {st['or_d0']:.0f} -> {d1:.0f} cm, gerollt {moved:.0f} cm Richtung {rd:.0f}°")
     if moved < 100.0:
         err("Rolle ums Ziel: Figur hat nicht gerollt")
-    elif abs(d1 - st["or_d0"]) > 60.0:
-        err(f"Seitrolle vor einem Gegner führt weg statt um ihn herum (Abstand {st['or_d0']:.0f} -> {d1:.0f} cm)")
+    elif not 350.0 <= d1 <= 500.0:
+        err(f"Seitrolle mit Zielaufschaltung: Abstand {st['or_d0']:.0f} -> {d1:.0f} cm, erwartet rund 413 cm")
     if lockon().get_editor_property("LockedTarget") is not None:
         lockon().call_method("ToggleLockOn")
 

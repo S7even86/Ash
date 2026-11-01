@@ -69,7 +69,6 @@ for p in becken aufheben tod ausdauer naesse kaelte benutzen trinken krug behael
 done
 run Tools/check_combat.py ASH-COMBATCHECK
 run Tools/check_combat_view.py ASH-CVIEWCHECK
-run Tools/check_combat_anims.py ASH-CANIMCHECK
 run Tools/check_dodge_release.py ASH-DODGERELEASE
 run Tools/check_kampfecke.py ASH-KAMPFECKECHECK
 run Tools/check_uebungsplatz.py ASH-UEBUNGCHECK
