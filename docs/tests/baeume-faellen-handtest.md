@@ -60,7 +60,7 @@ Bitte zu jedem Punkt kurz „passt“ oder was stört. Einstellungen dazu: Anlei
 ## 6. Äste, Holz am Boden, Totholz (17.10.)
 
 Ort: Testfläche **„Wald“** auf `L_AshTests_V2`, Hof 4 Rohstoffe. Vorne je Baumart/Größe ein Baum mit blauem
-Schild, davor eine Reihe Totholz (Tanne, Kiefer, 2 Kirsch-Stücke) und drei Äste. Den gemalten Mischwald gibt es auf `L_AshTests_V2` nicht.
+Schild, davor eine Reihe Totholz (Tanne, Kiefer, 2 Kirsch-Stücke) und drei Äste. Der gemalte Mischwald (30 Foliage-Instanzen, seit 01.11.) steht im selben Hof westlich der Baumreihe: Schild „Gemalter Mischwald (Foliage)“, Prüfpunkt `V2_rohstoffe_Wald_P`.
 
 | Nr. | Was tun | Worauf achten | Ergebnis |
 |---|---|---|---|
