@@ -48,16 +48,12 @@ Am 01.11. neu ins Lager geholt:
 | Sound Phenomenon Fantasy Orchestra | `FantasyOrchestral` | Taylor Brook Music | Personal, Professional, UE-Marktplatz | 9 | 20 min |
 | Free Action RPG Music Pack | `ARPGMusicPack` | Chimera Forge Productions | CC-BY | 10 | 20 min |
 | Echo Fragments (eher Sci-Fi) | `EchoFragments` | Armazi Sounds | Personal | 6 | 14 min |
+| Atmospheric Worlds (No AI) | `FreeAtmosGameMusic` | MarikaSchanz | Personal | 15 | 51 min |
+| RPG Music Pack: Starter Pack I | `RPG_Lite_Edition` | Owl Theory Music | Personal | 7 | 13 min |
+| Ambient Music Pack | `Ambient_Music` | juanjo_sound | Personal | 6 | 8 min |
+| Fantasy Music Collection FREE | `FantasyPackFREE` | Wiktoria Zac | CC-BY | 4 | 6 min |
 
-Noch nicht im Lager:
-
-| Paket | Hersteller | Lizenz | Erster Eindruck nach Titel |
-|---|---|---|---|
-| Ambient Music Pack | juanjo_sound | Personal | passend |
-| Atmospheric Worlds (No AI) | MarikaSchanz | Personal | prüfen |
-| RPG Music Pack: Starter Pack I | Owl Theory Music | Personal | prüfen |
-| Fantasy Music Collection FREE | Wiktoria Zac | CC-BY | prüfen |
-| Path of Adventure | Kounine | CC-BY | eher nicht, JRPG |
+Nicht geholt: Path of Adventure (Kounine, CC-BY), weil es JRPG-Musik ist.
 
 CC-BY heißt: Der Urheber muss in den Credits stehen. Personal gilt laut `asset-inventory.md` bis 100.000 $ Jahresumsatz.
 

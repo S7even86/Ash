@@ -28,11 +28,15 @@ PAKETE = [
     ("The Shimmering Expanse", LAGER + r"\Shimmering_Expanse\WAVs", "Personal", "neu im Lager", None),
     ("Free Action RPG Music Pack", LAGER + r"\ARPGMusicPack\wav", "CC-BY, Nennung in den Credits", "neu im Lager", None),
     ("Echo Fragments", LAGER + r"\EchoFragments\MP3", "Personal", "neu im Lager, eher Sci-Fi", None),
-    ("Nanite-Bundle", LAGER +r"\Vendor\Nanite_Env_Bundle_1\StunningNaturalPlace\Music", "Professional", "Lager", r"^A_Kind_Roar_Wav$"),
+    ("Ambient Music Pack", LAGER + r"\Ambient_Music\WAVs", "Personal", "neu im Lager", r"^\d_(?!LOOP)"),
+    ("Atmospheric Worlds", LAGER + r"\FreeAtmosGameMusic\wav", "Personal", "neu im Lager", None),
+    ("RPG Music Pack: Starter Pack I", LAGER + r"\RPG_Lite_Edition\WAVs", "Personal", "neu im Lager", r"_Fade_Out$"),
+    ("Fantasy Music Collection", LAGER + r"\FantasyPackFREE\SoundWave", "CC-BY, Nennung in den Credits", "neu im Lager", None),
+    ("Nanite-Bundle", LAGER + r"\Vendor\Nanite_Env_Bundle_1\StunningNaturalPlace\Music", "Professional", "Lager", r"^A_Kind_Roar_Wav$"),
     ("Moore's RPG Template", TPL + r"\Moore's RPG Template v2.15 5.8\MooresRPGTemplate\Content", "Fab", "Vorlage", r"^SW_Music_"),
     ("Ultimate Multiplayer Survival Engine", TPL + r"\Ultimate Multiplayer Survival Engine 5.8", "Herkunft offen", "Vorlage", r"^WAV_Soundtrack"),
 ]
-SCHLEIFE = re.compile(r"(_Loop(_[AB])?|_-_Loop|_[AB])$")
+SCHLEIFE = re.compile(r"((?<!_Alt)_Loop(_[AB])?|_-_Loop|_[AB])$")  # Alt_Loop ist bei Atmospheric Worlds die einzige Fassung
 
 oodle = ctypes.WinDLL(OODLE)
 oodle.OodleLZ_Decompress.restype = ctypes.c_longlong
@@ -150,8 +154,8 @@ def dauer(w):
 
 
 def titel(n):
-    n = re.sub(r"^(WAV_Soundtrack_?|SFX_Music_|SW_Music_|WAV_|MP3_|S_|mx_|juanjo(_sound)?_-_)", "", n)
-    n = re.sub(r"_?4[-_]4.*$|_[Ww]av$|_Full$", "", n)
+    n = re.sub(r"^(WAV_Soundtrack_?|SFX_Music_|SW_Music_|SW_|WAV_|MP3_|S_|mx_|juanjo(_sound)?_-_)", "", n)
+    n = re.sub(r"_?4[-_]4.*$|__by_juanjo_sound__wav$|_[Ww]av$|_Full$|_Fade_Out$", "", n)
     return re.sub(r"[_ ]+", " ", n).strip().capitalize() if n.islower() else re.sub(r"[_ ]+", " ", n).strip()
 
 
