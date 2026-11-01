@@ -670,6 +670,8 @@ Pausemenü und Ladebildschirm sind nicht mehr nur zur Laufzeit umgefärbt, sonde
 (`Tools/restyle_esrpg_templates.mjs`, Probe mit `--dry`; Sicherung `Ash/Saved/VendorBackup/2026-10-10-vorlagen/`). Taucht irgendwo
 noch alte ESRPG-Schrift auf (orange, „Easy Survival RPG“-Optik), Claude den Fensternamen nennen – die Vorlage kommt in die Liste
 `TEMPLATES` des Skripts. Von Hand in diesen Vorlagen nichts ändern; ein neuer Skript-Lauf würde Schriften/Farben wieder setzen.
+
+**Einfache Tooltips (seit 01.11.):** nur über `BFL_AshUI.SetAshTip` (Widget, Text), nie über `SetToolTipText`, das zeigt immer die Engine-Schrift Roboto. Ohne Text übernimmt die Funktion den im Designer eingetragenen Tooltip. `check_schrift.py` sucht `SetToolTipText` im Ash-UI.
 Seit 28.10. auch Schadenszahlen, Namensschild/Leben über Figuren, Stall-Anzeige, Emote-Menü, Codeschloss, Chat, Koop-Sitzungen u. a.
 (16 Vorlagen mehr). Knöpfe und Werte haben eigene Schrift-Variablen (`TextFont`, `NameTextFont`, `ValueTextFont`), die beim Aufbau
 die Beschriftung setzen; das Skript stellt sie im Klassen-Standard und an jedem eingebauten Knopf um (`FONT_VARS`, Liste `VAR_ONLY`
@@ -746,7 +748,8 @@ Nach einem Umbau-Lauf von Claude fragt der Editor beim Play-Start oder beim Schl
   `FitStation`): von Hand 7 × 3 Fächer, an Werkbank und Lagerfeuer Rucksack 4 breit × 5 Reihen, Maßstab 0,86 bzw. 0,92,
   Rezeptliste 470 breit. Wunschwerte Claude nennen – ein Neuaufbau würde Handänderungen im Widget überschreiben.
 - **Fenster skaliert mit der Auflösung:** alle Fenster hängen an der Bildschirmgröße (DPI-Skalierung der Engine, Project Settings
-  › User Interface › DPI Scale Rule „Shortest Side“ und DPI Curve: 1080 Pixel Höhe = Maßstab 1, 1440 = 1,33, 2160 = 2). Dort nichts ändern, ohne Claude Bescheid zu geben – die Fenster sind auf die heutige Kurve abgestimmt.
+  › User Interface › DPI Scale Rule „Scale To Fit“, Design Screen Size 1920 × 1080, seit 01.11.). Ab 16:9 gleiche Werte wie zuvor mit „Shortest Side“ (1080 Pixel Höhe = Maßstab 1, 1440 = 1,33, 2160 = 2).
+  Schmaler bleibt die Breite immer 1920 Einheiten, die Lage ist die von 1080p, alles wird nur kleiner (16:10 um 10 %); so liegt die rechte Platzspalte im Inventar nie über den Werten. Dort nichts ändern, ohne Claude Bescheid zu geben – die Fenster sind darauf abgestimmt. Prüfung je Größe: `Tools/check_hud.py --res <B>x<H>`.
 
 ## 34. Gegenstand ändern: wo stelle ich was ein? (eigene Gegenstands-Blueprints, 10.10.)
 

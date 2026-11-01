@@ -19,7 +19,7 @@ Zwei Arten des Aufrufs (Editor offen, kein Play; Lumen ist während jedes Laufs 
    Die Tab-Taste ist seit dem 07.10. die Inventar-Taste (Tasten-Entscheidung S7even) – „Aus“ wird darum über
    AshPreviewDensity geprüft, nicht über Tab.
 2) Geometrie mit 1 Spieler in einem eigenen Fenster der Auflösung (von außen, Engine-Python):
-     "<Engine-Python>" Tools/check_hud.py --res 1920x1080 --full   ·   --res 3440x1440   ·   --res 1280x720
+     "<Engine-Python>" Tools/check_hud.py --res 1920x1080 --full   ·   --res 3440x1440   ·   --res 1280x720   ·   --res 1680x1050   ·   --res 1205x822
    je Element Lage/Größe aus get_cached_geometry gegen die HUD-Tabelle (± 4 px × Skala; Skala = DPI-Skala des Fensters),
    Randabstände, keine Überschneidung zwischen Ash-Widgets (außer Hinweis/Zielpunkt), kleinste Schrift ≥ 15, keine
    ESRPG-Schrift; --full zusätzlich Bildrate über je 30 s mit und ohne Ash-HUD (AshHud 0/1, Differenz ≤ 2) und die Dichte
@@ -764,10 +764,27 @@ if unreal is not None:
         (44.0, s_fps_on), (59.0, fps_switch(False)), (89.0, fps_switch(True)), (104.0, s_fps_end),
         (104.5, None),
     ]
+    def s_inv_open():
+        wid(0).call_method("AshOpenWindow", ("Inventar",))
+
+    def s_inv_breite():
+        # Inventar in jeder Fenstergröße: Figur mittig, Platzspalten nicht über Werten und Raster (UI-Regel Scale To Fit seit 01.11.)
+        w = wid(0)
+        fig = w.get_editor_property("Figure")
+        sil, re_, li = rect(fig.get_editor_property("Silhouette")), rect(fig.get_editor_property("SlotsRight")), rect(fig.get_editor_property("SlotsLeft"))
+        werte, raster = rect(w.get_editor_property("Values")), rect(w.get_editor_property("LeftCol"))
+        dx = round(sil[0] + sil[2] / 2 - unreal.WidgetLayoutLibrary.get_viewport_size(worlds()[0]).x / 2)
+        ab_r, ab_l = round(werte[0] - re_[0] - re_[2]), round(li[0] - raster[0] - raster[2])
+        note("Inventar", {"Mitte dx": dx, "Abstand rechts": ab_r, "Abstand links": ab_l})
+        if abs(dx) > 24 or min(ab_r, ab_l) < 20:
+            err(f"Inventar: Mitte dx {dx}, Abstand rechts {ab_r}, links {ab_l}")
+
     STEPS_GEO = [(1.0, s_geo_prepare), (2.0, s_geometry)]
     if cfg_args.get("full"):
         STEPS_GEO += [(3.0, s_fps_on), (18.0, fps_switch(False)), (48.0, fps_switch(True)), (63.0, s_fps_end), (64.0, s_persist_set), (64.6, s_persist_mark)]
-    STEPS_GEO += [(65.0 if cfg_args.get("full") else 2.5, None)]
+    else:
+        STEPS_GEO += [(2.2, s_inv_open), (3.4, s_inv_breite)]
+    STEPS_GEO += [(65.0 if cfg_args.get("full") else 3.5, None)]
     STEPS_PERSIST = [(1.0, s_persist_check), (1.6, s_persist_reset), (2.0, None)]
     STEPS = {"main": STEPS_MAIN, "geo": STEPS_GEO, "persist": STEPS_PERSIST}[MODE]
 

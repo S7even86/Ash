@@ -962,9 +962,16 @@ def s_layout_v2():
         err(f"Ring/Kopfzeile: {labels}, aktiv {active}, {head}")
     if sum(esrpg) != 6 or (left, right) != (5, 4) or any(o > 0.6 or not t for t, o in ph):
         err(f"Plätze: ESRPG {esrpg}, links/rechts {(left, right)}, Platzhalter {ph}")
-    # Mitte nur ab 16:9 genau prüfen: In der schmalen Editor-Ansicht (1205 x 822) rückt die Figur zur Seite (dx 100), in 1920 x 1080 dx -7 (Messung 01.11.)
-    if not sil or sil.get_name() != "T_AshUI_Silhouette" or abs(dx) > (24 if view.x / view.y >= 1.7 else 150):
+    if not sil or sil.get_name() != "T_AshUI_Silhouette" or abs(dx) > 24:
         err(f"Silhouette {sil and sil.get_name()} nicht mittig (dx {dx})")
+    # Platzspalten nicht über den Werten und dem Raster, auch in schmalen Ansichten (UI-Regel Scale To Fit seit 01.11.; feste Größen: check_hud.py --res)
+    rect = lambda x: bfl.call_method("ScreenRect", (x, worlds()[0]))
+    rp, rs = rect(fig.get_editor_property("SlotsRight"))
+    lp, _ = rect(fig.get_editor_property("SlotsLeft"))
+    cp, cs = rect(w.get_editor_property("LeftCol"))
+    gap_r, gap_l = round(rect(vals)[0].x - rp.x - rs.x), round(lp.x - cp.x - cs.x)
+    if min(gap_r, gap_l) < 20:
+        err(f"Platzspalten zu nah (rechts {gap_r}, links {gap_l}, Ansicht {view.x:.0f} x {view.y:.0f})")
     if name != want_name or weight != want_weight or not weight:
         err(f"Name {name!r} (soll {want_name!r}) / Gewicht {weight!r} (soll {want_weight!r})")
 

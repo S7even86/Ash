@@ -18,5 +18,5 @@ Stand 28.10.2026. Gehört zum [Bericht](../analysis/2026-10-28-text-schrift-prue
 | 10 | Preview Game Language English | Ein Bauteil an der Werkbank ansehen; Zauberbuch › Heilung | Bauteil-Beschreibung englisch („A building part of beams and planks.“), Strohbüschel heißt „Thatch Clump 1“, Heilung „+25 % health over 5 s“ |
 | 11 | Koop, zwei Spieler | Den Mitspieler ansehen | Namensschild über dem Mitspieler in Ash-Schrift |
 | 12 | Inventar | Einen Gegenstand mit der Maus ziehen | Bekannt: Das gezogene Bild bleibt in ESRPG-Optik (Entscheidung 0008). Nur sagen, ob es stört |
-| 13 | Inventar, Filter-Symbole oben | Mit der Maus über ein Filter-Symbol fahren | Bekannt: kleiner Engine-Kasten statt Ash-Tooltip (offen, kommt später). Nur sagen, ob es stört |
+| 13 | Inventar, Filter-Symbole oben | Mit der Maus über ein Filter-Symbol fahren, dazu Halskette oder Ring an der Figur und Reparieren an der Werkbank | Seit 01.11. Ash-Tooltip: dunkler Kasten, goldene Ash-Schrift, schmal auf den Text. Erscheint auch beim zweiten Überfahren |
 | 14 | Tagebuch | Den Begriff „Quest“ in Filter und Liste ansehen | Frage: Soll es im Deutschen „Aufgabe“ heißen? Antwort in die Notiz |
