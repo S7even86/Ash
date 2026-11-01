@@ -32,6 +32,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 - `reference/musik-quellen.md` – alle Musik-Quellen mit Ort, Laufzeit und Lizenz
 - `superpowers/specs/2026-10-31-stall-gehege-design.md` – Stall, Gehege, Trog und Anlocken
 - `superpowers/specs/2026-11-02-ressourcen-stein-erz-design.md` – Stein/Erz und Kadaver (Kapitel 3): Stein-Fehler, Stufen-Abbau, Fragen; Plan `superpowers/plans/2026-11-02-ressourcen-stein-erz.md`
+- `reference/schaden-werte.md` – alle Schadens-, Rüstungs- und Haltbarkeitswerte mit Quelle, Formel-Kette, Widersprüche (Kapitel 8); Entwurf `superpowers/specs/2026-11-02-schaden-eine-stelle-design.md`
 - `analysis/2026-10-31-truhen-puppe-bericht.md` – drei Truhen, Kleiderpuppe, Stößel, Topf-Sperre (Kapitel 16)
 - `analysis/2026-10-30-tiere-einbau-bericht.md` – eingebaute Tiere, Verhaltensgruppen, offene Punkte
 - `tests/2026-10-09-abnahme.md` – Abnahme-Stand des Slice
@@ -67,6 +68,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 | Fab-Einkauf, Sale-Sichtung | `tests/seiten/fab-sale-2026-10.html` (Seite), `Tools/rohstoffe/fab_sale_seite.py` + `fab_sale_*.json` (Daten 14.10.), `reference/lager-lizenzen.md` |
 | Waffen am Körper ohne Durchdringen | `reference/waffen-am-koerper-ohne-durchdringen.md` |
 | Kampf | `superpowers/plans/2026-10-14-unbewaffneter-kampf.md`, `superpowers/plans/2026-10-13-kampf-wumms.md`, `reference/treffer-fx-sichtung.md`, `tests/2026-10-25-faust-handtohand-handtest.md` (25.10.: Faust-Clips auf Combat Master Hand-to-Hand, Anleitung §43.1) |
+| Schaden, Haltbarkeit (Kapitel 8) | `reference/schaden-werte.md` (Bestandsaufnahme 02.11.), `superpowers/specs/2026-11-02-schaden-eine-stelle-design.md` (eine Tabelle, Schreib- und Prüfskript, vier Fragen) |
 | Halterungen (Waffen am Körper), Hinrichtungen, geduckt sprinten | `superpowers/specs/2026-10-13-halterungen-design.md`, `superpowers/plans/2026-10-13-halterungen.md`, `analysis/2026-10-13-chat-animationen-lehren.md` (Abschluss 12.–13.10.), `analysis/2026-10-13-nachtbericht-animationen.md`, `analysis/2026-10-13-teilprojekt-b-vorschlag.md`, Anleitung §41 (Sockel einstellen), §42 (Animationen, Notifies, Sockel) |
 | Crafting | `reference/crafting-stationen-rezepte.md`, `analysis/2026-10-05-crafting-leiter.md`, `superpowers/specs/2026-10-05-crafting-stufe1-design.md`, `analysis/2026-10-06-crafting-stufe1-abschluss.md` (Stufe 1: Entscheidungen, zurückgestellte Punkte), `tests/week-09-crafting-checkliste.md` |
 | Schmiede, Metall-Stufen (Kupfer–Stahl), Stationsstufen, Schleifstein, Pfeilarten, Bögen-Modelle | `analysis/2026-10-05-crafting-leiter.md` (Abschnitt Werkzeug- und Pfeil-Leiter), `superpowers/plans/2026-10-11-werkzeug-leiter.md`, `superpowers/plans/2026-10-11-kupfer-stufe.md`, `tests/2026-10-17-schmiede-handtest.md`, Bericht `analysis/2026-10-17-asset-wechsel-sitzungsbericht.md` |
