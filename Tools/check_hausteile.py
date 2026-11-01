@@ -283,7 +283,7 @@ else:
                  (9.0, lambda: pruefe_stufe(welten()[1], "prim_wand", "wall", "Holz", "Gast")),
                  (9.5, vorschau_gast),
                  (11.0, None)]
-    elif TEIL in ("setzen", "decke", "zielen"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
+    elif TEIL in ("setzen", "decke", "zielen", "einrasten"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
         ORT = (3000.0, 2600.0)
 
         def boden(w):
@@ -623,10 +623,126 @@ else:
                      + zielen_(9.1, 150.0, 60.0) + [(10.6, z_pruef("Treppe, Ziel Seitenfläche", "AshStairsSocket", 300)),
                                                     (10.8, lambda: bau(welten()[0]).call_method("CancelBuild")), (11.0, None)])
 
+        # Teil „einrasten“ (Handtest 01.11., S7even): Pfeiler neben Geländern auf den Fundament-Ecken, Dach die Schräge hinauf und hinunter,
+        # Dachende auch am oberen Dach
+        def e_grund():   # freie Stelle um den Spieler: die Karte ändert sich, ein fester Ort wäre bald bebaut
+            w = welten()[0]
+            mitte = pc(w).get_controlled_pawn().get_actor_location()
+            for dx, dy in [(i * 1000.0, j * 1000.0) for i in range(-4, 5) for j in range(-4, 5)]:
+                x, y = mitte.x + dx, mitte.y + dy
+                hit = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(x, y, 60000), unreal.Vector(x, y, -60000), unreal.TraceTypeQuery.ECC_VISIBILITY, False, [], unreal.DrawDebugTrace.NONE, True)
+                loc = next((v for v in hit.to_tuple() if isinstance(v, unreal.Vector)), None) if hit else None
+                if loc and vorschau("foundation", "Holz", unreal.Transform(location=loc)):
+                    st["fund_ort"] = loc
+                    print(f"{TAG} freie Stelle {round(x)}, {round(y)}, {round(loc.z)}")
+                    bauen("foundation", "Holz", unreal.Transform(location=loc), None)
+                    return
+            soll(False, "keine freie Stelle für das Fundament")
+
+        def e_gelaender():
+            st["fund"] = naechstes("foundation", st["fund_ort"])
+            soll(vorschau("pillar02", "Holz", punkte(st["fund"], "AshPillarSocket")[0]), "Kontrolle: pillar02 auf der Ecke ohne Geländer setzbar")
+            bauen("railings", "Holz", nach(st["fund"], "WallSocket", 0, 150), st["fund"])
+            bauen("railings", "Holz", nach(st["fund"], "WallSocket", 0, -150), st["fund"])
+            st["wand_tf"] = nach(st["fund"], "WallSocket", 150, 0)
+            bauen("wall", "Holz", st["wand_tf"], st["fund"])
+
+        def e_pfeiler():
+            for form in ("pillar01", "pillar02"):
+                for i, tf in enumerate(punkte(st["fund"], "AshPillarSocket")):
+                    soll(vorschau(form, "Holz", tf), f"{form} auf Fundament-Ecke {i + 1} neben Geländer setzbar")
+            st["pf_tf"] = nach(st["fund"], "AshPillarSocket", -150, -150)   # weit weg von Wand und Dach
+            bauen("pillar02", "Holz", st["pf_tf"], st["fund"])
+
+        def e_dach():
+            st["wand"] = naechstes("wall", st["wand_tf"].translation, 5.0)
+            soll(naechstes("pillar02", st["pf_tf"].translation, 5.0) is not None, "Pfeiler steht neben dem Geländer")
+            soll(not vorschau("pillar02", "Holz", st["pf_tf"]), "zweiter Pfeiler auf derselben Ecke gesperrt")
+            soll(vorschau("railings", "Holz", nach(st["fund"], "WallSocket", -150, 0)), "Geländer neben dem stehenden Pfeiler setzbar")
+            st["dach_tf"] = punkte(st["wand"], "RoofSocket")[0]
+            bauen("roof", "Holz", st["dach_tf"], st["wand"])
+
+        def e_schraege():
+            d = st["dach"] = naechstes("roof", st["dach_tf"].translation, 5.0)
+            soll(d is not None, "Dach auf der Wand steht")
+            z = d.get_actor_location().z
+            ob = [t for t in punkte(d, "RoofSocket") if t.translation.z > z + 200]
+            un = [t for t in punkte(d, "RoofSocket") if t.translation.z < z - 200]
+            soll(len(ob) == 1 and len(un) == 1, f"Dach hat je einen Andockpunkt die Schräge hinauf/hinunter ({len(ob)}/{len(un)})")
+            if ob:
+                soll(vorschau("roof", "Holz", ob[0]), "Dach die Schräge hinauf setzbar")
+                st["dach2_tf"] = ob[0]
+                bauen("roof", "Holz", ob[0], d)
+            if un:
+                soll(vorschau("roof", "Holz", un[0]), "Dach die Schräge hinunter setzbar (Überstand über die Wand)")
+                st["dach3_tf"] = un[0]
+                bauen("roof", "Holz", un[0], d)
+            bauen("roofendlv2", "Holz", punkte(d, "AshRoofEndLSocket")[0], d)
+
+        def e_ende_oben():
+            bau(welten()[0]).call_method("CancelBuild")
+            if "dach2_tf" not in st or "dach3_tf" not in st:
+                return
+            d2 = naechstes("roof", st["dach2_tf"].translation, 5.0)
+            soll(d2 is not None, "oberes Dach steht (Stütze am unteren Dach)")
+            soll(naechstes("roof", st["dach3_tf"].translation, 5.0) is not None, "Überstand steht (Stütze am Dach darüber)")
+            if d2:
+                soll(vorschau("roofendlv2", "Holz", punkte(d2, "AshRoofEndLSocket")[0]), "Dachende links Variante 2 am oberen Dach setzbar, unteres steht schon")
+            soll(bool(bau(welten()[0]).call_method("TryDestruct", (st["wand"],))), "TryDestruct Wand unter dem Dach")
+
+        def e_weg():
+            for k, was in (("dach_tf", "Dach auf der Wand"), ("dach2_tf", "oberes Dach"), ("dach3_tf", "Überstand")):
+                if k in st:
+                    soll(naechstes("roof", st[k].translation, 5.0) is None, f"{was} fällt ohne Wand")
+
+        def e_blick():   # Kontrollbild: Figur vor den Giebel, Blick auf die Dachkette
+            w = welten()[0]
+            ort = st["fund_ort"] + unreal.Vector(-100, 650, 150)
+            pc(w).get_controlled_pawn().set_actor_location(ort, False, True)
+            pc(w).set_control_rotation(unreal.Rotator(roll=0, pitch=-12, yaw=-90))
+            bau(w).call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile("wall", "Holz")),))
+
+        def e_bild():   # 01.11. S7even: Vorschau zeigt das echte Modell, Grün/Rot nur als Schicht darüber (setup_bauvorschau.py)
+            w = welten()[0]
+            v_ = bau(w).get_editor_property("BuildingObject")
+            k = v_.get_component_by_class(unreal.StaticMeshComponent)
+            print(f"{TAG} Vorschau bei {v_.get_actor_location() - st['fund_ort']}, sichtbar {k.is_visible()}")
+            soll(k.get_overlay_material() is not None, f"Vorschau-Schicht {k.get_overlay_material()}")
+            soll("Build" not in k.get_material(0).get_name(), f"Vorschau behält das Modell-Material {k.get_material(0).get_name()}")
+            unreal.SystemLibrary.execute_console_command(w, "HighResShot 1")
+
+        if TEIL == "einrasten":
+            STEPS = [(4.0, e_grund), (5.0, e_gelaender), (6.0, e_pfeiler), (7.0, e_dach), (8.0, e_schraege), (8.5, e_blick), (10.0, e_bild), (10.5, e_ende_oben), (13.5, e_weg), (14.0, None)]
+
         if TEIL == "decke":
             STEPS = [(4.0, d_grund), (5.0, d_wand), (6.0, d_decke0), (7.0, d_balkon1), (8.0, d_balkon2), (9.0, d_balkon3), (9.5, d_abriss),
                      (12.0, d_weg), (12.5, d_pfeiler), (13.5, d_pfeiler_decke), (14.5, d_pf_weg), (16.0, d_pf_pruef),
                      (16.2, d_treppe), (17.2, d_treppe_decke), (17.7, None)]
+    elif TEIL == "leiste":   # 01.11. S7even: unter der Schnellleiste nur der Name des aktiven Platzes (Tools/fix_hotbar_namen.mjs)
+        def l_fuellen():
+            w = welten()[0]
+            lib = unreal.get_default_object(unreal.load_asset(ILIB).generated_class())
+            it = lib.call_method("MakeItemByHandle", kwargs=dict(item_handle=unreal.DataTableRowHandle(data_table=unreal.load_asset(P + "DT_Items"), row_name=gegenstand("wallwindowarc", "Holz")),
+                                                                 amount=1, charges=-1, durability=-1.0, decay=-1.0, world_context=w))
+            pc(w).get_controlled_pawn().get_editor_property("HotbarContainer").call_method("TryAddItem", (it,))
+
+        def l_pruef():
+            hud = pc(welten()[0]).get_hud().get_editor_property("HUD")
+            slots = hud.get_editor_property("HotBar").get_editor_property("ItemSlotsBox").get_editor_property("ItemSlots")
+            voll = next(i for i, s in enumerate(slots) if s.get_editor_property("ItemData").export_text().find(gegenstand("wallwindowarc", "Holz")) >= 0)
+            names = hud.get_editor_property("WBP_AshHotbarLabels").get_editor_property("Names")
+            for aktiv, soll_text in ((voll, True), ((voll + 1) % 9, False)):
+                hud.call_method("UpdateSelectedHotbarSlot_BPI", (aktiv,))
+                hud.call_method("AshAktiverName")
+                texte = [str(n.get_text()) for n in names]
+                print(f"{TAG} aktiv {aktiv}: {texte}")
+                soll(all(t == "" for i, t in enumerate(texte) if i != aktiv), f"aktiv {aktiv}: alle anderen Namen leer")
+                soll(bool(texte[aktiv]) == soll_text, f"aktiv {aktiv}: Name {'da' if soll_text else 'leer (leerer Platz)'}")
+            hud.call_method("UpdateSelectedHotbarSlot_BPI", (voll,))
+            hud.call_method("AshAktiverName")
+            unreal.SystemLibrary.execute_console_command(welten()[0], "Shot showui")
+
+        STEPS = [(4.0, l_fuellen), (5.0, l_pruef), (6.5, None)]
     elif TEIL == "kisten":   # 28.10. S7even: je Stufe eine Kiste mit allen Teilen, höhere Stückzahlen (place_bau_kisten.py)
         def s_kisten():
             w = welten()[0]

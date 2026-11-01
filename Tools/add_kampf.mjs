@@ -284,7 +284,7 @@ if (STEPS.includes("bauteil")) {
   await writeFn(K, "KampfTick", [["Dt", "float"]], `(fn KampfTick (Dt)
   ; Server, jedes Bild: Rolle beendet den Schlag; Puffer ab dem Weiter-Fenster; ohne Puffer Ende am Schlag-Ende
   (CallFunction|HaltungTick)
-  (CallFunction|DrehTick)
+  (CallFunction|DrehTickSicher)
   (if (> ${V("Schlag")} 0)
     (Variables|Default|SetSchlagZeit (+ ${V("SchlagZeit")} Dt))
     (if ${ROLLT}
