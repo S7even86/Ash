@@ -110,8 +110,8 @@ def zu_pruefen():
 
 
 STEPS = [(16, ziel), (16.4, nachzielen), (17, lambda: print(f"{TAG} TASTE E")), (19, e_falls_zu), (20.4, ziel), (20.8, nachzielen), (21.2, e_falls_zu), (24, pruefen), (29, zu), (31, zu_pruefen), (32, None)]
-VORHER = cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"]))
-cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer"})))
+VORHER = cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode", "ClientWindowWidth", "ClientWindowHeight"]))
+cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2, "PlayNetMode": "PIE_ListenServer", "ClientWindowWidth": 1920, "ClientWindowHeight": 1080})))
 
 
 def takt(dt):
