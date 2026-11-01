@@ -4,9 +4,11 @@ Handtest zur Kupfer-Stufe und Werkzeug-/Pfeil-Leiter (Chat „Asset-Wechsel“, 
 https://claude.ai/artifact/2oHCJoqfi3xZfYTH69YrvK (passt / falsch, Notiz). Karte: `L_AshTests_V2`. Metall-Kiste, Holz-Kiste („Rohstoffe: Holz und Fasern“), Steinwerkzeug-Kiste und Schmiede stehen in Hof 5 Herstellen, die Kiste „Stationen“ in Hof 6 Bauen.
 
 **Vorher:** Konsole (Taste ^) `ke * AshTestBeruf Schmieden 3` und `ke * AshTestBeruf Holz 3` – schaltet Eisen-/Stahl-Rezepte und Eichen-/Eschenstiel frei.
-Den Schmelzofen an der Werkbank **neu bauen** (ein alter Ofen erkennt die Esse nicht). Nicht Teil dieses Tests: Lage der Werkzeuge in der Hand (Animations-Kapitel).
+Nicht Teil dieses Tests: Lage der Werkzeuge in der Hand (Animations-Kapitel).
 
 ## Schmiede-Ecke
+
+Punkt 5 (Schmelzofen mit Esse) ist am 01.11. gestrichen: Die Esse ist seit 29.10. aus dem Spiel. Die übrigen Nummern bleiben.
 
 1. **Amboss allein: nur Kupfer** (s01)
    - Ort: Kiste „Stationen“: Amboss · Metall-Kiste: Kupfer- und Eisenklumpen, Stiele aus der Holz-Kiste
@@ -23,10 +25,6 @@ Den Schmelzofen an der Werkbank **neu bauen** (ein alter Ofen erkennt die Esse n
 4. **Erweiterung weg: Stufe sinkt** (s04)
    - Ort: wie im Schritt davor
    - So geht's / Erwartet: Löschtrog wieder abbauen und den Amboss erneut öffnen. Eisen und Stahl sind weg, Kupfer bleibt.
-   - Urteil: passt / falsch / später
-5. **Neuer Schmelzofen mit Esse: Stahlklumpen** (s05)
-   - Ort: Ofen an der Werkbank neu bauen (der alte auf der Karte kennt die Esse nicht) · Esse: am 29.10. gestrichen, Rezept und Kistenplatz sind weg, der Punkt ist überholt · Metall-Kiste: Eisenklumpen, Holzkohle
-   - So geht's / Erwartet: Ofen ohne Esse: kein Stahlklumpen im Menü. Esse daneben: 2 Eisenklumpen + 2 Holzkohle ergeben einen Stahlklumpen. Am Amboss mit Blasebalg wird daraus ein Stahlbarren.
    - Urteil: passt / falsch / später
 6. **Herstellmenü reagiert sofort** (s06)
    - Ort: wie im Schritt davor
