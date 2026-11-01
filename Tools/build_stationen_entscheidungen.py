@@ -9,7 +9,8 @@ from PIL import Image
 
 MD = "G:/Game/docs/tests/2026-10-31-stationen-entscheidungen.md"
 ZIEL = "G:/Game/docs/tests/seiten/stationen-entscheidungen.html"
-BILDER = [("G:/Game/docs/tests/seiten/kessel-vorschau.png", "Vorschlag: Kessel mit Hängearm über dem Lagerfeuer, Probebild aus Ash"), ("G:/Game/docs/tests/seiten/stationen2-kessel.jpg", "Die älteren Kandidaten Nr. 88 bis 90")]
+BILDER = [("G:/Game/docs/tests/seiten/kessel-vorschau.png", "Früherer Vorschlag: Kessel mit Hängearm über dem Lagerfeuer (geht an den Alchemie-Chat)"), ("G:/Game/docs/tests/seiten/stationen2-kessel.jpg", "Die älteren Kandidaten Nr. 88 bis 90 (geht an den Alchemie-Chat)")]
+ABGEGEBEN = "(geht an Alchemie-Chat)"
 
 
 def uri(p, breite=900, q=80):
@@ -26,19 +27,21 @@ for line in open(MD, encoding="utf-8"):
     if m:
         punkte.append([m.group(1).strip()] + [x.strip() for x in m.groups()[1:]])
 
-karten = "".join(f'''
-<section class="punkt" data-key="p{nr}" id="p{nr}">
-  <header><span class="schild">{nr}</span><h2>{titel}</h2></header>
-  <p><b>So geht's:</b> {wie}</p>
-  <p><b>Erwartet:</b> {soll}</p>
-  <div class="urteil" role="group" aria-label="Urteil {nr}">
+urteil = lambda nr: f'''<div class="urteil" role="group" aria-label="Urteil {nr}">
     <button type="button" data-wert="passt">passt</button>
     <button type="button" data-wert="falsch">falsch</button>
     <button type="button" data-wert="spaeter">später</button>
     <input type="text" id="notiz-p{nr}" placeholder="Notiz" aria-label="Notiz {nr}">
     <span class="stand" aria-live="polite"></span>
-  </div>
+  </div>'''
+karten = "".join(f'''
+<section class="punkt{" abgegeben" if ABGEGEBEN in titel else ""}" data-key="p{nr}" id="p{nr}">
+  <header><span class="schild">{nr}</span><h2>{titel}</h2></header>
+  <p><b>So geht's:</b> {wie}</p>
+  <p><b>Erwartet:</b> {soll}</p>
+  {"<p><b>Hier keine Antwort mehr nötig.</b> Das entscheidet der Chat „Alchemiestation bauen“.</p>" if ABGEGEBEN in titel else urteil(nr)}
 </section>''' for nr, titel, wie, soll in punkte)
+offen = sum(ABGEGEBEN not in p[1] for p in punkte)
 
 bilder = "".join(f'<figure><img src="{uri(k)}" alt="{t}" width="900" height="{h}"><figcaption>{t}</figcaption></figure>' for k, t, h in [(k, t, round(900 * Image.open(k).height / Image.open(k).width)) for k, t in BILDER])
 
@@ -77,7 +80,7 @@ figcaption {{ font-size: 13px; color: var(--mute); }}
 <main>
   <h1>Stationen Entscheidungen</h1>
   <div class="vorwort">
-    <p>{len(punkte)} Vorschläge für Kessel, Mühlstein, Pressfass und Bienenwachs. Nichts davon ist eingebaut; „passt“ heißt: so einbauen. Tabellen und Rezeptlisten sind ohne Play geprüft; hier urteilt ein Mensch im Spiel.</p>
+    <p>{offen} offene Vorschläge für Mühlstein, Pressfass und Bienenwachs. Die Kessel-Punkte gehen an den Chat „Alchemiestation bauen“. Nichts davon ist eingebaut; „passt“ heißt: so einbauen. Tabellen und Rezeptlisten sind ohne Play geprüft; hier urteilt ein Mensch im Spiel.</p>
     <p>Je Punkt ein Urteil, Notiz nur wenn etwas auffällt.</p>
   </div>
   <div class="bilder">{bilder}</div>
@@ -88,7 +91,7 @@ figcaption {{ font-size: 13px; color: var(--mute); }}
   const db = await (window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null));
   const melde = (el, t) => {{ el.textContent = t; }};
   if (!db) document.querySelectorAll(".stand").forEach(s => melde(s, "Speicher nicht verfügbar"));
-  for (const sec of document.querySelectorAll(".punkt")) {{
+  for (const sec of document.querySelectorAll(".punkt:not(.abgegeben)")) {{
     const key = sec.dataset.key, stand = sec.querySelector(".stand"), notiz = sec.querySelector("input");
     const knoepfe = [...sec.querySelectorAll("button[data-wert]")];
     let aktuell = null;
