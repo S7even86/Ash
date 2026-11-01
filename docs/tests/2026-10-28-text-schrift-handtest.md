@@ -2,7 +2,7 @@
 
 Stand 28.10.2026. Gehört zum [Bericht](../analysis/2026-10-28-text-schrift-pruefung.md) (Übersetzungen, Schreibfehler, alte ESRPG-Schrift). Seite zum Abhaken: [Texte und Schrift Handtest](https://claude.ai/artifact/Taf5ufnP5Z69TQdoFRCHSW) (Urteile in der Sammlung `handtest`; Kopie `seiten/text-schrift-handtest.html`). Urteile: passt / falsch / später, dazu eine Notiz.
 
-**Vorbereitung:** Editor neu starten (neue Sprachdateien und Knopf-Schrift wirken erst danach überall). Edit › Editor Preferences › General › Region & Language › Preview Game Language auf German stellen (für Punkt 10 auf English). Karte L_AshTests, Play mit einem Spieler (Punkt 11 mit zwei).
+**Vorbereitung:** Editor neu starten (neue Sprachdateien und Knopf-Schrift wirken erst danach überall). Edit › Editor Preferences › General › Region & Language › Preview Game Language auf German stellen (für Punkt 10 auf English). Karte L_AshTests_V2, Play mit einem Spieler (Punkt 11 mit zwei).
 
 | Nr | Ort | So geht's | Erwartet |
 |---|---|---|---|
