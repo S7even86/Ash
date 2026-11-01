@@ -113,7 +113,7 @@ elif TEIL == "stall":
             BEL.compile_blueprint(bp)
             c = comps(bp)
         tpl = lambda n: sdl.get_object_for_blueprint(c[n][1], bp)
-        pfad_m = f"{O}/Stall/SM_AshStall_{teil.capitalize()}"
+        pfad_m = f"{O}/Stall/SM_AshStall_{'HolzFertig' if teil == 'holz' else 'Demo'}"
         mesh = unreal.load_asset(pfad_m)
         sm = tpl("StaticMesh")
         sm.set_editor_property("static_mesh", None if any(n.startswith("Teil_") for n in c) else mesh)   # Einzelteile (stall_holz_teile.py) ersetzen das Modell

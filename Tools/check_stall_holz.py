@@ -1,4 +1,4 @@
-# Tier-Kapitel 31.10.: Holzstall aus Einzelteilen im Play: Teile und Strahl, E-Taste öffnet den Behälter, voller Behälter, Türen, Bauvorschau, Bauen, Abriss mit Inhalt.
+# Tier-Kapitel 31.10.: Holzstall als Gesamtmodell im Play: Modell und Strahl, E-Taste öffnet den Behälter, voller Behälter, Türen, Bauvorschau, Bauen, Abriss mit Inhalt.
 # Aufruf: Tools/run_check.sh Tools/check_stall_holz.py ASH-STALLHOLZ   (Editor offen, kein Play, Karte L_AshTests_V2)
 import unreal
 
@@ -39,9 +39,8 @@ def ware(zeile, n):
 def teile():
     s = stall()
     ks = [k for k in s.get_components_by_class(unreal.StaticMeshComponent) if k.get_name().startswith("Teil_")]
-    soll(len(ks) >= 40, f"{len(ks)} Einzelteile im Stall")
-    soll(not [k for k in s.get_components_by_class(unreal.StaticMeshComponent) if k.get_name() == "StaticMesh" and k.static_mesh], "Stall auf der Karte ohne altes Gesamtmodell")
-    soll(all(k.static_mesh for k in ks), "alle Teile haben ein Modell")
+    soll(not ks, "keine Einzelteile mehr im Stall")
+    soll([k.static_mesh.get_name() for k in s.get_components_by_class(unreal.StaticMeshComponent) if k.get_name() == "StaticMesh" and k.static_mesh] == ["SM_AshStall_HolzFertig"], "Stall auf der Karte trägt das Gesamtmodell")
     pl = GS.get_player_pawn(welt(), 0)
     p = s.get_actor_location()
     t = unreal.SystemLibrary.line_trace_single(welt(), p + unreal.Vector(-900, -300, 150), p + unreal.Vector(0, -300, 150), unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [pl], unreal.DrawDebugTrace.NONE, True)
@@ -118,8 +117,7 @@ def abriss():
     w = welt()
     a = next((x for x in GS.get_all_actors_of_class(w, KL) if (x.get_actor_location() - st["p0"]).length() < 5), None)
     soll(a is not None, "gebauter Stall steht")
-    print(TAG, "gebaut: Teile", len([k for k in a.get_components_by_class(unreal.StaticMeshComponent) if k.get_name().startswith("Teil_")]))
-    soll(not [k for k in a.get_components_by_class(unreal.StaticMeshComponent) if k.get_name() == "StaticMesh" and k.static_mesh], "gebauter Stall ohne altes Gesamtmodell")
+    soll([k.static_mesh.get_name() for k in a.get_components_by_class(unreal.StaticMeshComponent) if k.get_name() == "StaticMesh" and k.static_mesh] == ["SM_AshStall_HolzFertig"], "gebauter Stall trägt das Gesamtmodell")
     cc = a.get_components_by_class(CC)[0]
     cc.call_method("TryAddItem", (ware("Ash_Wool", 5),))
     pc = GS.get_player_controller(w, 0)
@@ -136,7 +134,7 @@ def abriss_danach():
     jetzt = {str(k): int(v) for k, v in (inv or {}).items()}
     neu_inv = {k: jetzt[k] - st["inv"].get(k, 0) for k in jetzt if jetzt[k] != st["inv"].get(k, 0)}
     print(TAG, "Inventar neu", neu_inv)
-    soll(neu_inv.get("Component_Wood", 0) > 0 or neu_inv.get("Ash_Stick", 0) > 0, "Zerstören gibt Rohstoffe zurück")
+    soll(neu_inv.get("Component_Wood", 0) > 0 or neu_inv.get("Ash_Stick", 0) > 0 or neu_inv.get("Component_Plank", 0) > 0, "Zerstören gibt Rohstoffe zurück")
     neu = [x for x in GS.get_all_actors_of_class(w, unreal.Actor) if x.get_name() not in st["da"] and (x.get_actor_location() - st["p0"]).length() < 2500]
     print(TAG, "neu am Ort", [(x.get_class().get_name(), x.get_components_by_class(CC)[0].call_method("GetItemList") if x.get_components_by_class(CC) else None) for x in neu])
 

@@ -104,6 +104,7 @@ for x in koerper:
 s = unreal.MeshMergingSettings()
 s.set_editor_property("merge_physics_data", True)
 s.set_editor_property("merge_materials", False)
+s.set_editor_property("bake_vertex_data_to_mesh", True)   # Scheitelpunktfarben behalten
 typ = type(s.get_editor_property("pivot_type"))
 s.set_editor_property("pivot_type", typ.WORLD_ORIGIN if hasattr(typ, "WORLD_ORIGIN") else [getattr(typ, n) for n in dir(typ) if "ORIGIN" in n or "ZERO" in n][0])
 o = unreal.MergeStaticMeshActorsOptions()
