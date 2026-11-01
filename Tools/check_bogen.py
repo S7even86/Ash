@@ -3708,7 +3708,7 @@ if PART == "material":
 if PART == "pfeile":
     PREPARE["pfeile"] = wand
     STEPS = [(6.0, setup), (6.2, an_wand), (6.3, bruch(0.0)), (6.5, equip("Weapon_Bow")), (7.5, geben("Ammo_Arrow_Iron", 6)),
-             (8.0, an_wand), (8.2, rechts(False)), (8.8, links(False)), (10.2, zustand_ist("gespannt", 4, 0.99)), (10.3, links(True))] +             [(10.3 + 0.02 * i, flug_lesen) for i in range(1, 30)] + [(12.5, pfeile_pruefen), (12.8, None)]
+             (8.0, an_wand), (8.2, rechts(False)), (9.5, links(False)), (11.2, zustand_ist("gespannt", 4, 0.99)), (11.3, links(True))] +             [(11.3 + 0.02 * i, flug_lesen) for i in range(1, 30)] + [(13.5, pfeile_pruefen), (13.8, None)]   # 01.11.: nach dem Zielen erst erstladen (~0,8 s), wie im Teil kern
 
 def welten():
     return sorted(unreal.EditorLevelLibrary.get_pie_worlds(False), key=lambda w: unreal.GameplayStatics.get_game_mode(w) is None)
