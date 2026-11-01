@@ -110,3 +110,15 @@ Symbole 01:05: Platz 16 zweigeteilt. 16a sofort baubar (rund 20 Minuten Editor):
 Neue Plätze: 24 Bugs: check_bogen, check_weapons, check_gasp_bewegung schreiben an 21 Stellen auf Klassen-Standardwerte und markieren AC_AshBogen, BP_AshPfeil, BP_AshPlayerCharacter als ungespeichert; auf Lesen umstellen. Platz 14 zusätzlich: check_bogen.py pfeile rot (gespannt Zustand 2 statt 4, kein Pfeil im Flug), alter Fehler.
 
 Funde des Koordinators: 2.565 Animationsdateien seit 25.10. 02:00/09:00 uncommittet (Faustkampf-Umstellung, Lager-Importe), echte Inhaltsänderungen (LFS-Zeiger in HEAD, andere Prüfsumme auf der Platte). Git-LFS-Budget erschöpft, 28 Commits nicht gepusht.
+
+## Fragen für den Morgen (02.11.)
+
+Gesammelt im Nachtmodus, der Koordinator stellt sie mit Knöpfen, eine je Runde.
+
+1. Glasflasche zum Wasserholen (8 Schlucke, Essen-Reste W1): einziger Wasserbehälter ohne eigenes Modell. Knöpfe: Wikinger-Flasche (Lager-Karte Essen 760–767), Flasche aus Medieval Alchemist wie bei den Tränken, später.
+2. Zauber „Nahrung erschaffen“ (Essen-Reste G7): hat kein Kapitel, Paket 10 sieht nur Heilung vor. Knöpfe: streichen, Kapitel Zauber später, jetzt einplanen.
+3. Alchemiestation: Ja zur Kopie der 148 Pakete (315 MB) nach Ash (Platz 27).
+4. AGLS: die offenen Fragen aus dem Entwurf (folgt).
+5. Landschaft der Testkarte von Hand vergrößern (erster Editor-Schritt für dich), danach Platz 26.
+6. Stationen-Seite F12, Handtest-Seiten 5 bis 9 (leer), Truhen-Seite, Essen-Reste H1, H2, T1 bis T7.
+
