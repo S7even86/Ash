@@ -118,6 +118,9 @@ a { color: var(--accent); }
   <div class="punkt" data-key="F12"><h3>F12 · Stationen-Entscheidungen</h3><p>Kessel, Mühlstein, Pressfass, Bienenwachs: <a href="https://claude.ai/artifact/XBV5piNwV1KD9BCFi3VZUK">eigene Seite</a>. Ohne Antwort baut der Stationen-Chat nicht weiter.</p>
     <div class="row"><button data-wert="beantwortet">Dort beantwortet</button><button data-wert="spaeter">Später</button><input type="text" id="n-F12" placeholder="Notiz"><span class="stand"></span></div></div>
 
+  <div class="punkt" data-key="F13"><h3>F13 · Fensterläden zum Öffnen</h3><p>Der Bauen-Chat fragt: Sollen Fensterläden aufgehen? Laut Entwurf sind die Fenster fest. Dazu Handtest Bauteile: <a href="https://claude.ai/artifact/SnkaqbGNpuwCwb2HYZbRQR">Seite</a>, noch kein Urteil gespeichert.</p>
+    <div class="row"><button data-wert="fest">Fenster bleiben fest</button><button data-wert="laeden">Läden zum Öffnen bauen</button><input type="text" id="n-F13" placeholder="Notiz"><span class="stand"></span></div></div>
+
   <h2 id="reihenfolge">3. Reihenfolge (Runde 3)</h2>
   <p>Regeln wie bei Runde 1 und 2: Im Editor arbeitet nur der Chat, der dran ist. Fertig, Hänger oder Frage sofort an den Koordinator. Committet wird lokal, nur eigene Dateien, kein Push bis F1. Daneben läuft eine zweite Spur ohne Editor.</p>
   <div class="lane">
@@ -181,6 +184,7 @@ a { color: var(--accent); }
     <tr><td>Werkzeuge</td><td><code>ue_remote.py</code> mit relativem Pfad läuft still ins Leere; <code>build_recipe_info.py</code> setzt Handeinträge zurück; unreal-mcp zeitweise nicht erreichbar</td><td><span class="pill warn">Falle</span></td><td>Anleitung</td></tr>
     <tr><td>Rechner</td><td>Bluescreen 0x154 um 16:42 nach Play-Läufen; nur 1,8 GB RAM frei bei offenem Ash; Lager-Ordner mit neuem Zeitstempel 16:21, <code>Content/Content</code> 16:31 unerklärt</td><td><span class="pill bad">offen</span></td><td>18</td></tr>
     <tr><td>Git</td><td>LFS-Push blockiert; 2.565 Animationen seit 25.10. uncommittet; <code>fcdb11519</code> trägt eine fremde STAND-Zeile; <code>DT_BuildingObjects</code> im Repo zeigt noch aufs alte Stall-Modell</td><td><span class="pill bad">offen</span></td><td>F1, F3, 11</td></tr>
+    <tr><td>Bauen</td><td><code>BP_Building_BaseObject</code> (ESRPG-Grundklasse aller Bauteile) seit 30.10. geändert, Urheber unbekannt; <code>setup_crafting.py</code> und <code>setup_windows2.py</code> speichern fremde Pakete mit</td><td><span class="pill warn">Herkunft klären</span></td><td>11</td></tr>
     <tr><td>Unterlagen</td><td>STAND-Kopf nennt Kapitel 2, Pflege 17.10.; 80 Einträge über 400 Zeichen; Kleidung 10-fach, Schwert 8-fach, Stall 5-fach; Roadmap 13/14 veraltet; Regel 0010 (kein Bau ohne Handtest) seit Wochen gebrochen</td><td><span class="pill warn">bekannt</span></td><td>20</td></tr>
   </table></div>
 
@@ -227,6 +231,7 @@ a { color: var(--accent); }
     <tr class="arch" data-key="A24" data-sid="local_5595d46d-ddd7-4923-bd69-6b9d0eb5bc60"><td>PC-Leistung langsam</td><td>Empfehlungen gegeben</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
     <tr class="arch" data-key="A25" data-sid="local_039557a8-1753-4822-a6e8-1f19496852a3"><td>Fragen</td><td>PR 1 geschlossen</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
     <tr class="arch" data-key="A26" data-sid="local_c1deb454-4038-4e8e-9ccc-217ab4b7dadc"><td>Ist mein PC noch an?</td><td>beantwortet</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
+    <tr class="arch" data-key="A30" data-sid="local_d8f4df05-7d26-44e9-be55-3ec2d2352f58"><td>Bauen (Ursprung)</td><td>seit 28.10. keine Bau-Arbeit; Handtest Bauteile und F13 bei dir. Erst nach Platz 13 archivieren, weil der Abzweig daran hängt</td><td><span class="pill warn">gemischt</span> ST_Ash_UI</td><td class="row"><button data-wert="archiv">Nach Platz 13 archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
     <tr class="arch" data-key="A27" data-sid="local_cd0f968e-9de7-41c2-9f66-084f4e0fa298"><td>ATLAS: Status (anderes Projekt)</td><td>PR gemergt, 29.09.</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
     <tr class="arch" data-key="A28" data-sid="local_c424392b-c228-4700-8a58-c71c648bb2ed"><td>ATLAS: Fragen (anderes Projekt)</td><td>PR gemergt, 27.09.</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
     <tr class="arch" data-key="A29" data-sid="local_3e091632-fe9e-4b7d-b9c1-27f4d12b828d"><td>JARVIS: Unlazy (anderes Projekt)</td><td>16.09.</td><td><span class="pill ok">nichts offen</span></td><td class="row"><button data-wert="archiv">Archivieren</button><button data-wert="behalten">Behalten</button><span class="stand"></span></td></tr>
@@ -240,7 +245,6 @@ a { color: var(--accent); }
     <tr><td>Bugs</td><td>Platz 11, gibt die Einteilung an den Koordinator ab</td></tr>
     <tr><td>Tier-Packs (Stall-Fenster)</td><td>Platz 12</td></tr>
     <tr><td>Bauen (Abzweig)</td><td>Platz 13</td></tr>
-    <tr><td>Bauen (Ursprung)</td><td>Der Abzweig hängt daran; nach Platz 13 archivieren</td></tr>
     <tr><td>Online-Test (Abzweig)</td><td>Platz 14, Paket und Freund-Test</td></tr>
     <tr><td>Video-Analyse</td><td>Platz 15</td></tr>
     <tr><td>Symbole</td><td>Plätze 16 und 19</td></tr>
