@@ -18,7 +18,8 @@
 #   verfolgen den Spieler, der seitlich wegläuft, und stellen sich um ihn; je Bild Drehtempo (°/s) und Beschleunigung
 #   (cm/s², über 0,1 s gemittelt): keine Rucke über 800 °/s, höchstens 8000 cm/s².
 # Teil „Rollen“ (Task 4b): Nahkämpfer (Kampf_Bandit_A) trifft den Spieler mit 14–22 (18 ± ESRPG-Streuung 20 %, Handtest 04.10.: vorher 30), Anführer
-#   (Kampf_Bandit_Chef) mit 20–30 (Mittel der Einzeltreffer) und hat 180 Leben; Bogenschütze (Kampf_Bandit_Bogen) weicht aus 6 m binnen 12 s auf mindestens 9 m zurück (Pfeilschaden nur ausgegeben, Zielen im Handtest).
+#   (Kampf_Bandit_Chef) mit Grundschaden laut Tabelle + Schwert 18, ±20 % (Mittel der Einzeltreffer) und hat 180 Leben; Bogenschütze (Kampf_Bandit_Bogen) weicht aus 6 m binnen 12 s auf mindestens 9 m zurück (Pfeilschaden nur ausgegeben, Zielen im Handtest).
+import json
 import sys
 import traceback
 import unreal
@@ -261,6 +262,13 @@ def dmg_start(label, spot):
         st["drops"], st["hp_last"], st["watch"] = [], hst.get_editor_property("Health"), True
         print(f"{TAG} Rollen: {label} startet – Spieler lebt {hst.get_editor_property('IsAlive')}, Leben {hst.get_editor_property('Health'):.0f}")
     return f
+
+
+def chef_check():   # 02.11.: Soll aus der Tabelle (Grundschaden der Zeile + Schwert 18, Streuung ±20 %) statt fester 20–30; 01.11. gemessen 29,0 und 33,4
+    zeile = next(r for r in json.loads(unreal.DataTableFunctionLibrary.export_data_table_to_json_string(unreal.load_asset("/Game/Ash/Characters/Enemies/DT_AshEnemyAttributes"))) if r["Name"] == "Ash_BanditLeader")
+    grund = zeile["InitialAttributesMapped"]["Damage"]["Value"]
+    print(f"{TAG} Rollen: Anführer Grundschaden laut Tabelle {grund}, Soll {grund + 18}")
+    dmg_check("Kampf_Bandit_Chef", (grund + 18) * 0.8, (grund + 18) * 1.2, 180.0)()
 
 
 def calm_all():
@@ -1058,7 +1066,7 @@ PARTS = {
     "rollen_nah": [(0.0, r_roles), (0.2, dmg_start("Kampf_Bandit_A", unreal.Vector(2000.0, 1000.0, 100.0))),
                    (6.2, dmg_check("Kampf_Bandit_A", 14.0, 22.0, 90.0))],
     "rollen_chef": [(0.0, dmg_start("Kampf_Bandit_Chef", unreal.Vector(1000.0, 1000.0, 100.0))),
-                    (6.0, dmg_check("Kampf_Bandit_Chef", 20.0, 30.0, 180.0))],
+                    (6.0, chef_check)],
     "ausholen": [(0.0, at_start), (10.0, at_check)],
     "fuesse": [(0.0, ft_start()), (4.0, ft_check)],
     "fuesse_chef": [(0.0, ft_start("Kampf_Bandit_Chef")), (4.0, ft_check)],

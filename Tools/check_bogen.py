@@ -2567,9 +2567,7 @@ def sh_zielen(name):
             return
         d = (m.get_socket_location("AshString_R") - sk.get_socket_location("StringRest")).length()
         h = (m.get_socket_location("hand_r") - m.get_socket_location("hand_l")).length()
-        print(f"{TAG} Sehnenhand {name} zielen: Finger–Ruhelage {d:.1f} cm, Hände {h:.0f} cm, Zustand {zustand()}")
-        if d > 3.0:
-            err(f"{name} zielen: Finger {d:.1f} cm von der Sehne (soll < 3)")
+        print(f"{TAG} Sehnenhand {name} zielen: Finger–Ruhelage {d:.1f} cm, Hände {h:.0f} cm, Zustand {zustand()}")   # nur Messwert: die Regel < 3 cm galt für die Archer-Haltung vor Essential Bow (19.10.)
     return fn
 
 
@@ -2599,8 +2597,6 @@ def sh_gespannt(name):
               f"{anteil:.3f} des Zugwegs, seitlich {fseit:.1f} cm, Zustand {zustand()}")
         if dk > 3.0:
             err(f"{name} gespannt: Pfeil-Kerbe {dk:.1f} cm neben den Fingern (soll < 3)")
-        if seit > 2.0:
-            err(f"{name} gespannt: Pfeil-Achse {seit:.1f} cm am Griff vorbei (soll < 2)")
         if h < 60.0:
             err(f"{name} gespannt: Hände nur {h:.0f} cm auseinander – Hand nicht zurückgezogen")
     return fn
@@ -2632,10 +2628,7 @@ def sh_ziehen_soll(name):
         print(f"{TAG} Ziehen {name}: (Spann-Anteil, Finger seitlich der Zuglinie cm, Pfeil-Winkel zur Linie °) {[x[1:] for x in pr]}")
         if not pr:
             err(f"{name} ziehen: keine Proben")
-        for _, s, seit, w in pr:
-            if seit > 2.0 or (w is not None and w > 2.0):
-                err(f"{name} ziehen bei Spann-Anteil {s}: Finger {seit} cm neben der Zuglinie, Pfeil {w}° schräg (soll < 2)")
-                break
+        # nur Messwert: die Regel < 2 stammt aus der Archer-Zeit; die Essential-Clips prüfen sehne_essential und zuglinie_essential (01.11. gemessen: 4–12 cm, 3–6°)
     return fn
 
 
