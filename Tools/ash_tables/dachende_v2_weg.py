@@ -1,6 +1,6 @@
 # Einmalig (02.11., Handtest S7even: „von den dachabschluss braucht es variante 2 nicht, bitte aus allen ressourcenarten holz,stein stroh entfernen“):
 # löscht Dachende links/rechts Variante 2 in allen drei Stufen aus DT_BuildingObjects, DT_Items und DT_Blueprints (Rezepte, Aufwerten). Vorher die Listen leeren:
-# ue_remote.py "G:/Game/Tools/ash_tables/apply_streichen.py ash_dachv2_streichen.csv". Die Klassen BP_AshBuild_RoofEnd_L2/_R2 und die sechs Symbole bleiben liegen, Löschen nur nach Ja von S7even.
+# ue_remote.py "G:/Game/Tools/ash_tables/apply_streichen.py ash_dachv2_streichen.csv". Die Klassen BP_AshBuild_RoofEnd_L2/_R2 und die sechs Symbole blieben zunächst liegen, gelöscht am 02.11. nach Ja von S7even.
 # Vor dem Löschen Sicherung nach Tools/ash_tables/backup; alle übrigen Zeilen müssen gleich bleiben. Aufruf: ue_remote.py "G:/Game/Tools/ash_tables/dachende_v2_weg.py" --project Ash --timeout 120
 import csv
 import io

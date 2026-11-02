@@ -11,6 +11,7 @@ Der Teil Bauteile ist gebaut, alle Prüfungen sind grün. Offen ist der Handtest
 - Läden und Stall-Türen mit E: Entwurf eee5eb266, Bau 49a3b78fd.
 - Handtest Einrasten 02.11.: f72eb9ecf (Dachende Variante 2 gestrichen, Haare vor der Vorschau, Namen der Schnellleiste).
 - Gegenlese 02.11.: d55ad974a (siehe unten).
+- Löschen 02.11. nach Ja von S7even: `BP_AshBuild_RoofEnd_L2`, `_R2` und sechs Symbole von der Platte; danach `klassen`, `tabelle`, `check_build_items`, `hausteile_plan.py --pruefen` PASSED, 61 Klassen wie im Plan.
 
 ## Geprüft
 Alle Läufe am 02.11. nach der letzten Änderung, jeder einzeln, Editor-Play auf `L_AshTests_V2`.
@@ -59,6 +60,7 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
 - `setup_crafting.py` gehört zum Streichen einer Form. Ablauf jetzt in Anleitung §58.
 - Die Prüfungen liefen fast nur in Holz. Erst die Schleife je Stufe und je Form fand die Stroh- und Treppen-Fehler.
 - Der Plan verlangte Prüfungen, die es nie gab (`laden`, `rueckgabe`). Die Unterlagen führten nur „Laden offen“. Vor „fertig“ also den Abschnitt Abschluss des Plans Punkt für Punkt gegen den Code lesen.
+- Läuft der Editor seit vor dem Streichen, sind die gestrichenen Pakete noch geladen. Darum `delete_asset` im Editor, `git rm` trägt danach nur noch den Index nach.
 
 ## Fehler
 - Ich habe `f72eb9ecf` ohne `setup_crafting.py` committet. Bei Holz 2 lernte der Spieler zwei tote Rezepte an der Steinmetzbank. Die unabhängige Gegenlese fand es, seit `d55ad974a` behoben.
@@ -70,6 +72,5 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
 ## Offen
 - **Handtest** [Bauteile](https://claude.ai/artifact/SnkaqbGNpuwCwb2HYZbRQR), alle 23 Punkte ([Liste](../tests/2026-10-28-bauteile-handtest.md)), [Tiere](https://claude.ai/artifact/Dj2VWvMnN6n1fDRyn7Tezx) Punkt 16. Danach Kapitel 6 in STAND und ROADMAP schließen und „Fertig“ aufräumen.
 - Bauvorschau: Schatten, Rückseite, Puppe und Pflanzen sind nur aus Dateien abgeleitet, Urteil in Handtest Punkt 23.
-- Löschen von `BP_AshBuild_RoofEnd_L2`, `_R2` und sechs Symbolen: wartet auf ein Ja von S7even.
 - Englische Hinweise „Open“ und „Close“ wirken nach dem nächsten Editor-Neustart.
 - Kapitel 17 Flagge, Speichern, Koop-Laden (Plan 10.10.) ist noch nicht begonnen.
