@@ -130,6 +130,7 @@ Platz 27 Alchemie fertig 08:26 (7f799076d): 148 Pakete kopiert, SM_AshAlchemyTab
 Punkt 1 Glasflasche: S7even „erst ansehen“ – Farming-Chat baut eine Vergleichsseite mit Bildern beider Flaschen (Wikinger-Flasche Lager-Karte Essen 760–767, Flasche aus Medieval Alchemist), Rendern erst nach „Editor frei“ vom Koordinator.
 Punkt 2 Zauber: „Nahrung erschaffen“ kommt mit Heilung zusammen in Kapitel 10 Zauber (Paket 10 erweitern, kein eigenes Kapitel); beim nächsten Projekt-Abgleich in ROADMAP Kapitel 10 nachtragen.
 Punkt 6 Wölfe: alle – drei Arten (Rudelwolf, Einzelwolf T24, Alpha T34) plus drei Felle, Farbtöne und Größen zufällig je Wolf; gehört ins Tier-Kapitel, Tier-Packs merkt es vor, kein Editor jetzt.
+Punkt 7 teich.py: gelöscht (git rm, S7even Ja).
 Neue Plätze: 24 Bugs: check_bogen, check_weapons, check_gasp_bewegung schreiben an 21 Stellen auf Klassen-Standardwerte und markieren AC_AshBogen, BP_AshPfeil, BP_AshPlayerCharacter als ungespeichert; auf Lesen umstellen. Platz 14 zusätzlich: check_bogen.py pfeile rot (gespannt Zustand 2 statt 4, kein Pfeil im Flug), alter Fehler.
 
 Funde des Koordinators: 2.565 Animationsdateien seit 25.10. 02:00/09:00 uncommittet (Faustkampf-Umstellung, Lager-Importe), echte Inhaltsänderungen (LFS-Zeiger in HEAD, andere Prüfsumme auf der Platte). Git-LFS-Budget erschöpft, 28 Commits nicht gepusht.
@@ -147,7 +148,7 @@ Gesammelt im Nachtmodus 01:50 bis 02:15 (Uhrzeiten der Statuszeilen davor teils 
 4d. (beantwortet 08:50: Holzstall statt Scheunenstall, Gehege 40 × 60 m mit Regel 40 m, PointLights löschen) Testkarte: Gehege 33 × 48 m statt 40 × 60 m wegen der 30-m-Regel in Ordnung? (Punkt 2 der neuen Handtest-Seite 4GVmmtZ6jFqTNPC9hNJCU9). Drei lose PointLights ohne Ordner auf V2 löschen?
 5. Landschaft der Testkarte von Hand vergrößern (erster Editor-Schritt für dich), danach Platz 26.
 6. (09:00: alle, drei Arten plus Felle, Farben, Größen) Wölfe (Tier-Abnahme wild_1): alle Wolf-Modelle einbauen oder nur Rudelwolf, T24, T34? Gehört ins Tier-Kapitel; Tier-Packs hat die Restliste (Rotauge T107 statt T99, Krokodil T47, Critters prüfen, Stier/Eber im Bild, Hund später, Animation/KI) in STAND.
-7. Skript `Tools/testkarte_v2/teich.py` löschen? Verbrauchter Umzugsschritt (40-m-Viereck, der Teich ist jetzt ein Kreis), zerstört Teile und speichert die Karte; der KeyError stoppt es vor jeder Änderung. Knöpfe: löschen, behalten.
+7. (09:02: gelöscht) Skript `Tools/testkarte_v2/teich.py` löschen? Verbrauchter Umzugsschritt (40-m-Viereck, der Teich ist jetzt ein Kreis), zerstört Teile und speichert die Karte; der KeyError stoppt es vor jeder Änderung. Knöpfe: löschen, behalten.
 7a. Symbol-Handtest neu: https://claude.ai/artifact/5VXQn7wqMpKJCRz5J9MmFW (40 Symbole, Platz 16a). Dazu Modelle für die 24 abgelehnten Rohstoff-Symbole beschaffen (16b).
 7b. Handtest Bauteile, ganze Seite SnkaqbGNpuwCwb2HYZbRQR (23 Punkte, 0 Urteile; Punkte 3, 4, 8, 10, 18 bis 22 berichtigt, 23 Bauvorschau neu) und Tiere Punkt 16. Die Löschfrage zur Dachabschluss-Variante 2 steht unter 9.
 8. Stationen-Seite F12 (nur noch Punkte 2, 3, 4 offen; 1 Kessel und 5, 6 gingen an den Alchemie-Chat, 7 Bienenwachs beantwortet), Handtest-Seiten 5 bis 9 (leer), Truhen-Seite, Essen-Reste H1, H2, T1 bis T7.
