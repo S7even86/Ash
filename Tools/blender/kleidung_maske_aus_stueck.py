@@ -19,7 +19,12 @@ KNOCHEN = ["hand", "thumb", "index", "middle", "ring", "pinky"] if "haende" in a
 for a in args:
     if a.startswith("knochen="):
         KNOCHEN += a.split("=", 1)[1].split(",")
-args = [a for a in args if a != "haende" and not a.startswith("knochen=")]
+# 02.11. (Leinenhemd, offener Ausschnitt und weite Ärmel: durch die Öffnung sah man die ausgeblendete Haut als Schwarz):
+# gross=n: nur Inseln ab n Punkten zählen als Bedeckung (Schnürung über dem V bleibt offen); zu=n: Löcher nur n statt 4 Ringe schließen;
+# hand_frei=m: Haut näher als m am Handgelenk bleibt (Blick in den Ärmel); bis_z=m: Haut über dieser Höhe bleibt (Kragen, Nacken);
+# offen=x,zu,zo: vorn in |x| < x und zu < z < zo wird nach dem Lochschließen wieder geöffnet, wo kein Stoff direkt darüber liegt (V-Ausschnitt)
+OPT = dict(a.split("=", 1) for a in args if a.split("=", 1)[0] in ("gross", "zu", "hand_frei", "bis_z", "offen"))
+args = [a for a in args if a != "haende" and not a.startswith("knochen=") and a.split("=", 1)[0] not in OPT]
 STUECK, AUS = args[0], args[1]
 N = int(args[2]) if len(args) > 2 else 1024
 RINGE = int(args[3]) if len(args) > 3 else 2
@@ -38,7 +43,20 @@ punkte, flaechen = [], []
 for o in stuecke:
     m, basis = o.matrix_world, len(punkte)
     punkte += [m @ v.co for v in o.data.vertices]
-    flaechen += [[basis + i for i in p.vertices] for p in o.data.polygons]
+    if "gross" in OPT:
+        insel = list(range(len(o.data.vertices)))
+        def wurzel(i):
+            while insel[i] != i:
+                insel[i] = insel[insel[i]]; i = insel[i]
+            return i
+        for e in o.data.edges:
+            insel[wurzel(e.vertices[0])] = wurzel(e.vertices[1])
+        zahl_i = {}
+        for i in range(len(insel)):
+            zahl_i[wurzel(i)] = zahl_i.get(wurzel(i), 0) + 1
+        flaechen += [[basis + i for i in p.vertices] for p in o.data.polygons if zahl_i[wurzel(p.vertices[0])] >= int(OPT["gross"])]
+    else:
+        flaechen += [[basis + i for i in p.vertices] for p in o.data.polygons]
 bvh = BVHTree.FromPolygons(punkte, flaechen)
 me = koerper.data
 mw, mn = koerper.matrix_world, koerper.matrix_world.to_3x3().inverted().transposed()
@@ -59,10 +77,29 @@ for e in me.edges:
     a, b = e.vertices
     nachbarn[a].append(b); nachbarn[b].append(a)
 # Löcher schließen (weite Stellen, Falten): 4 Ringe wachsen, 4 schrumpfen; danach RINGE weiter schrumpfen (Rand unter dem Stoff)
-for _ in range(4):
+direkt = list(bedeckt)
+ZU = int(OPT.get("zu", 4))
+for _ in range(ZU):
     bedeckt = [b or any(bedeckt[k] for k in nachbarn[i]) for i, b in enumerate(bedeckt)]
-for _ in range(4 + RINGE):
+for _ in range(ZU + RINGE):
     bedeckt = [b and all(bedeckt[k] for k in nachbarn[i]) for i, b in enumerate(bedeckt)]
+if "offen" in OPT:
+    ox, ou, oo = (float(x) for x in OPT["offen"].split(","))
+    for v in me.vertices:
+        p = mw @ v.co
+        if p.y < 0 and abs(p.x) < ox and ou < p.z < oo and not direkt[v.index]:
+            bedeckt[v.index] = False
+if "hand_frei" in OPT:
+    arm = next(o for o in bpy.data.objects if o.type == "ARMATURE")
+    gelenke = [arm.matrix_world @ arm.data.bones[n].head_local for n in ("hand_l", "hand_r")]
+    for v in me.vertices:
+        p = mw @ v.co
+        if min((p - g).length for g in gelenke) < float(OPT["hand_frei"]):
+            bedeckt[v.index] = False
+if "bis_z" in OPT:
+    for v in me.vertices:
+        if (mw @ v.co).z > float(OPT["bis_z"]):
+            bedeckt[v.index] = False
 print("MASKE bedeckte Hautpunkte:", sum(bedeckt), "von", len(bedeckt))
 
 uv = me.uv_layers.active.data
