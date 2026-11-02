@@ -1,5 +1,5 @@
 # Glasflasche (02.11.): „bauen“ importiert beide Symbole und stellt in DT_Items nur die Zeile Usable_WaterJar auf SM_AshWaterJar_002 um (nicht apply_meshes.py: das fasste auch 13 später geänderte Werkzeug-Zeilen an).
-# „speichern“ speichert BFL_AshUI nach der DSL (Tools/add_flaschen_symbol.mjs), sonst nichts.
+# „speichern“ speichert nach der DSL (Tools/add_flaschen_symbol.mjs) BFL_AshUI, UI_ItemSlot und UI_ItemToolTip, sonst nichts.
 # Aufruf: ue_remote.py "G:/Game/Tools/glasflasche_tabelle.py bauen|speichern" --project Ash   (kein Play)
 import os
 import sys
@@ -9,7 +9,8 @@ TAG = "ASH-FLASCHE"
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft")
 if sys.argv[1] == "speichern":
-    print(TAG, "BFL_AshUI gespeichert", unreal.EditorAssetLibrary.save_asset("/Game/Ash/Core/BFL_AshUI", only_if_is_dirty=False))
+    for pfad in ("/Game/Ash/Core/BFL_AshUI", "/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_ItemSlot", "/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_ItemToolTip"):
+        print(TAG, pfad.split("/")[-1], "gespeichert", unreal.EditorAssetLibrary.save_asset(pfad, only_if_is_dirty=False))
     print(TAG, "bleibt ungespeichert", [p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()][:20])
 else:
     HERE = "G:/Game/Tools/ash_tables"

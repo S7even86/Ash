@@ -1345,13 +1345,6 @@ if (step("bfl")) {
       ; Bauteil direkt am Fach-Inhalt (kein Umweg über die Zeile: ein leeres Fach gäbe in ESRPG „Wrong ItemID“)
       (bind building (and (ItemsLibrary|State|ItemIsValid :Item data) (ItemsLibrary|State|ItemIsBuilding :Item data)))
       (bind stone (Utilities|String|Contains :SearchIn (Utilities|String|ToString(Name) (ItemsLibrary|Property|GetItemID :Item data)) :Substring "_Stone_"))
-      ; Glasflasche (02.11., S7even „wenn sie voll ist brauch sie auch ein gefüllt symbol“): ab 1 Ladung das Voll-Symbol, leer das Tabellen-Symbol
-      (bind glas (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Name) (ItemsLibrary|Property|GetItemID :Item data)) "Usable_WaterJar"))
-      (bind ladungen (ItemsLibrary|Property|GetItemCharges :Item data))
-      (if (and glas (> ladungen 0))
-        (CallFunction|SetImageTexture :Image (Class|UIItemSlot|GetIcon :self Slot) :Texture "/Game/Ash/UI/Icons/T_AshIcon_Usable_WaterJar_Voll.T_AshIcon_Usable_WaterJar_Voll"))
-      (if (and glas (<= ladungen 0))
-        (CallFunction|SetImageTexture :Image (Class|UIItemSlot|GetIcon :self Slot) :Texture "/Game/Ash/UI/Icons/T_AshIcon_Usable_WaterJar.T_AshIcon_Usable_WaterJar"))
       (bind kind (select building (select stone 2 1) 0))
       (switch int kind
         (:0
