@@ -74,7 +74,8 @@ ONE = {
     "Workbench_PressBarrel": (3, "Holz", "Beruf", 3), "PressBarrel_HerbalBase": (1, "", "Start", 0),   # Pressfass 02.11. (S7even), Werte: Vorschlag 31.10.
     "Ash_Recipe_AlchemyTable": (2, "Holz", "Beruf", 3),
     "AlchemicalCauldron_DistilledEssence": (1, "", "Start", 0), "AlchemicalCauldron_HerbalDrink": (1, "", "Start", 0), "AlchemicalCauldron_FHerbalDrink": (1, "", "Start", 0),
-    "Ash_Recipe_CookingPot": (2, "", "Start", 0),
+    "Ash_Recipe_CookingPot": (2, "Schmieden", "Beruf", 2),   # S7even 02.11.: braucht Kupfer, darum hinter Schmieden 1 (Schmieden 1 kann jeder, Stufe 2 ist die erste Schwelle)
+    "Building_Farming_ChickenFeeder": (3, "Schmieden", "Beruf", 2),   # S7even 02.11.: braucht Eisenschaufel, darum auf deren Stufe
     "Ash_Recipe_TanningRack": (1, "Holz", "Start", 1),   # Kapitel 16: Gerbgestell, dorthin wandert das Leder-Rezept
     "Workbench_Dummy": (1, "Holz", "Start", 1),   # Zielattrappe ab Spielstart an der Werkbank (Testmap V2, 29.10.; stand nur von Hand in der CSV)
     "Ash_Recipe_Well": (1, "Holz", "Start", 1),   # Kapitel 16: Brunnen von Anfang an (S7even 29.10.)

@@ -255,7 +255,7 @@ Ash_Recipe_Bellows,3,Schmieden,3,Beruf,30.0,Einfach,Character/Workbench,g13
 Ash_Recipe_Forge,3,,0,Raus,0.0,Einfach,,g13
 Ash_Recipe_Grindstone,2,Schmieden,1,Start,5.0,Einfach,Character/Workbench,g13
 Ash_Recipe_TailorBench,1,Holz,1,Start,5.0,Einfach,Workbench,g13
-Ash_Recipe_CookingPot,2,,0,Start,0.0,Einfach,Character/Workbench,g13
+Ash_Recipe_CookingPot,2,Schmieden,2,Beruf,20.0,Einfach,Character/Workbench,g13
 Ash_Recipe_TanningRack,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_Well,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_CharcoalKiln,1,Holz,1,Start,5.0,Einfach,Workbench,g13
@@ -406,7 +406,7 @@ Building_Farming_CropPlot_Small,1,Landwirtschaft,1,Start,5.0,Einfach,Workbench,g
 Building_Farming_CropPlot_Medium,1,Landwirtschaft,2,Beruf,10.0,Einfach,Workbench,g25
 Building_Farming_CropPlot_Large,2,Landwirtschaft,3,Beruf,20.0,Einfach,Workbench,g25
 Building_Farming_ChickenCoop,1,,0,Start,0.0,Einfach,Workbench,g25
-Building_Farming_ChickenFeeder,1,,0,Start,0.0,Einfach,Workbench,g25
+Building_Farming_ChickenFeeder,3,Schmieden,2,Beruf,30.0,Einfach,Workbench,g25
 Building_Farming_PigCoop,1,,0,Start,0.0,Einfach,Workbench,g25
 Building_Farming_PigFeeder,1,,0,Start,0.0,Einfach,Workbench,g25
 Building_Farming_MudPile,1,,0,Start,0.0,Einfach,Workbench,g25
