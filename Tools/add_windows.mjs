@@ -38,7 +38,7 @@ const STEPS = process.argv.slice(2);
 const CRAFT2 = STEPS.includes("craft2");
 const step = s => (STEPS.length ? STEPS.includes(s) || (CRAFT2 && ["designer", "widgets", "hud", "ring"].includes(s)) : !["enum", "ring", "craft2"].includes(s));
 const CRAFT2_W = ["WBP_AshInvFilter", "WBP_AshItemValues", "WBP_AshStationBox", "WBP_AshRecipePanel"];
-const CRAFT2_FN = ["EnsureFrames", "MakeFrame", "LayoutWindow", "FitInventory", "UnfitInventory", "LayoutCrafting", "OnPreviewMouseButtonDown",
+const CRAFT2_FN = ["EnsureFrames", "MakeFrame", "LayoutWindow", "FitInventory", "UnfitInventory", "LootHome", "LayoutCrafting", "OnPreviewMouseButtonDown",
   "WindowAction", "WindowKey", "CraftSelected", "HandleKey", "SweepWindow", "StyleInventorySlots", "RefreshCrafting", "RefreshSelected",
   "PlaceWeight", "RefreshWeight", "FitCraftInventory", "FitStation", "HideFirstRow", "SizeRoot", "StyleSlotList", "CollectStationSlots",
   "RepairInfo", "RepairPicked", "StationFuel", "RecipeCategory", "FuelCycle", "OpenRing", "SetWindow"];
@@ -1884,7 +1884,22 @@ if (step("hud")) {
     (CallFunction|SetSlotColumns :Box (Class|UIInventory|GetItemSlotsBox :self inv) :Columns 6)
     ${VIS(`(Widget|GetParent :self (Class|UIInventory|GetCoinsText :self inv))`, "SelfHitTestInvisible")}
     ${VIS(`(Widget|GetParent :self (Class|UIInventory|GetWeightText :self inv))`, "SelfHitTestInvisible")}
-    (CallFunction|UnfitInventory)))`);
+    (CallFunction|UnfitInventory))
+  (CallFunction|LootHome))`);
+  await ensureFn(WBP, "LootHome");
+  await writeFn(WBP, "LootHome", `(fn LootHome ()
+  ; Fenster Beute: Hängt das Fach der Kiste noch im Stationskasten (Mörser-Kinder nutzen dieselbe Klasse), neues Fach am ESRPG-Platz (Tools/fix_kiste_fach.mjs)
+  (bind alt (Utilities|Casting|CastToUI_LootContainer :Object (Variables|State|GetLootContainerWidget))
+    (:then
+      (if (and (and (Variables|State|GetContainerIsOpen) (not (Variables|State|GetCraftingIsOpen))) (Utilities|Operators|NotEqual(!=) (Widget|GetParent :self alt) ${UIHUD("LootContainerWidgetBox")}))
+        (bind fach (Class|UILootContainer|GetContainerComponent :self alt))
+        (Widget|RemovefromParent :self alt)
+        (bind neu (UserInterface|CreateWidget :Class (Utilities|GetClass alt) :OwningPlayer (Widget|GetOwningPlayer)))
+        (Variables|State|SetLootContainerWidget neu)
+        (Widget|Panel|AddChild :self ${UIHUD("LootContainerWidgetBox")} :Content neu)
+        (Interfaces|BPIUIContainer|InitContainerWidgetBPI(Message) :self neu :Container fach)
+        (CallFunction|ContainerTitleOf)))
+    (:CastFailed)))`);
   await ensureFn(WBP, "UnfitInventory");
   await writeFn(WBP, "UnfitInventory", `(fn UnfitInventory ()
   (bind root (Class|BFLAshUI|FindRoot :Widget (Class|UIInventory|GetItemSlotsBox :self ${INV})))
