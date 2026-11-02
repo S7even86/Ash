@@ -93,9 +93,9 @@ def figur(boden, gier, anim, t, kleidung, nr=1):
     seq = unreal.load_asset(anim)
     bp = unreal.load_asset(PLAYER)
     p = spawn(bp, boden, rot, f"Figur{nr}")
-    k = teile(p)
-    hh = k["CollisionCylinder"].get_scaled_capsule_half_height()
+    hh = teile(p)["CollisionCylinder"].get_scaled_capsule_half_height()
     p.set_actor_location(boden + unreal.Vector(0, 0, hh), False, False)
+    k = teile(p)   # erst NACH dem Versetzen: das Bauskript des BP legt die Blueprint-Bauteile (MH_Outfit, Widget) neu an, alte Verweise sind Müll
     mesh = k["CharacterMesh0"]
     for name in ("StateWidget", "FollowCamera", "CameraProxyMeshComponent_6", "DrawFrustumComponent_6"):
         if name in k:
@@ -110,8 +110,8 @@ def figur(boden, gier, anim, t, kleidung, nr=1):
     for pfad in kleidung:
         platz, maske = MASKEN[pfad.rsplit("/", 1)[1]]
         mid.set_texture_parameter_value(f"AshMask_{platz}", unreal.load_asset(maske))
-        if platz == "Legs" and k.get("MH_Outfit"):
-            k["MH_Outfit"].set_visibility(False, True)   # Bruche unter der Hose aus (wie im Spiel)
+        if platz == "Legs":
+            HOSE.add(p.get_actor_label())   # Bruche unter der Hose aus (wie im Spiel), erledigt nachbessern() im Tick
         a2 = spawn(unreal.SkeletalMeshActor, ort, mrot, f"Figur{nr}_{pfad.rsplit('/', 1)[1]}")
         a2.skeletal_mesh_component.set_editor_property("skeletal_mesh_asset", unreal.load_asset(pfad))
         a2.skeletal_mesh_component.set_leader_pose_component(mesh, True, False)
@@ -197,6 +197,22 @@ def aufbau(s):
     return kamera(ort, gier, s)
 
 
+def nachbessern():
+    """Einige Bilder nach dem Aufbau: Bruche und Zustands-Widget erneut ausblenden; der Spieler-BP legt seine Bauteile beim Registrieren neu an."""
+    for a in eas.get_all_level_actors():
+        if a.get_actor_label().startswith(LABEL + "Figur") and "_" not in a.get_actor_label()[len(LABEL):]:
+            k = teile(a)
+            if a.get_actor_label() in HOSE and k.get("MH_Outfit"):
+                k["MH_Outfit"].set_visibility(False, True)
+                k["MH_Outfit"].set_editor_property("hidden_in_game", True)
+            for name in ("StateWidget",):
+                if name in k:
+                    k[name].set_visibility(False, True)
+
+
+HOSE = set()   # Figuren-Labels, die eine Hose tragen (Bruche aus)
+
+
 def aufraeumen():
     for a in list(eas.get_all_level_actors()):
         if a.get_actor_label().startswith(LABEL):
@@ -234,6 +250,8 @@ def main():
         st["i"] += 1
         if st["i"] == 2:
             ues.set_level_viewport_camera_info(st["cine"].get_actor_location(), st["cine"].get_actor_rotation())
+        if st["i"] in (3, 10, 30):
+            nachbessern()
         if st["i"] == WARTE:
             unreal.AutomationLibrary.take_high_res_screenshot(st["masse"][0], st["masse"][1], st["datei"], st["cine"], False, False)
         if st["i"] >= WARTE and (os.path.exists(st["datei"]) or st["i"] > 900):
