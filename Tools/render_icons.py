@@ -11,6 +11,7 @@ import math
 import os
 import struct
 import sys
+import time
 import zlib
 import unreal
 
@@ -135,6 +136,11 @@ def shoot(actor, source, fname, zoom=1.0, versatz=None):
     cc.capture_scene()
     rl.export_render_target(world, rt, OUT, fname)
     eas.destroy_actor(cap)
+    for _ in range(20):   # 02.11.: die Datei kam einmal halb geschrieben an (Abbruch mitten in der Reihe)
+        try:
+            return decode_png(os.path.join(OUT, fname))[2]
+        except (struct.error, zlib.error):
+            time.sleep(0.25)
     return decode_png(os.path.join(OUT, fname))[2]
 
 
@@ -180,8 +186,9 @@ for row, mesh_path in jobs:
         # zwei Durchgänge: erst die Tiefe, daraus die Bildfüllung des Modells (dünne Werkzeuge füllten nur 4 %), dann mit
         # passendem Zoom (Ziel: längste Seite 85 % des Bildes) Farbe und Tiefe neu aufnehmen
         depth = shoot(act, unreal.SceneCaptureSource.SCS_DEVICE_DEPTH, f"_roh_{row}_tiefe.png")
-        xs = [x for y in range(SIZE) for x in range(SIZE) if depth[y][x * 4] or depth[y][x * 4 + 1] or depth[y][x * 4 + 2]]
-        ys = [y for y in range(SIZE) for x in range(0, SIZE, 2) if depth[y][x * 4] or depth[y][x * 4 + 1] or depth[y][x * 4 + 2]]
+        von = SIZE // 2 if os.environ.get("ASH_ICON_EINE_SEITE") else 0   # 02.11.: Handschuhe: nur die rechte Bildhälfte zählt, sonst bleiben zwei winzige Hände
+        xs = [x for y in range(SIZE) for x in range(von, SIZE) if depth[y][x * 4] or depth[y][x * 4 + 1] or depth[y][x * 4 + 2]]
+        ys = [y for y in range(SIZE) for x in range(von, SIZE, 2) if depth[y][x * 4] or depth[y][x * 4 + 1] or depth[y][x * 4 + 2]]
         fill = max((max(xs) - min(xs) + 1) / SIZE, (max(ys) - min(ys) + 1) / SIZE) if xs and ys else 1.0
         versatz = None
         if os.environ.get("ASH_ICON_MITTIG") and xs and ys:   # 01.11.: Kleidung liegt nicht in der Mitte ihrer Grenzen und wurde beim Heranzoomen angeschnitten: Kamera aufs Modell richten
@@ -192,7 +199,7 @@ for row, mesh_path in jobs:
             dx, dy = ((min(xs) + max(xs)) / 2 - SIZE / 2) * bild, ((min(ys) + max(ys)) / 2 - SIZE / 2) * bild
             versatz = unreal.Vector(math.sin(y0) * dx + math.cos(y0) * math.sin(p0) * dy, -math.cos(y0) * dx + math.sin(y0) * math.sin(p0) * dy, -math.cos(p0) * dy)
         zoom = max(0.15, min(1.0, fill / float(os.environ.get("ASH_FILL", "0.85"))))  # 28.10.: ASH_FILL kleiner = mehr Rand (Rübe 0.7)
-        if zoom < 0.95:
+        if zoom < 0.95 or versatz:   # 02.11.: sonst passt die Tiefe nicht zur verschobenen Farbaufnahme (blauer Himmelsrand)
             depth = shoot(act, unreal.SceneCaptureSource.SCS_DEVICE_DEPTH, f"_roh_{row}_tiefe.png", zoom, versatz)
         unreal.AutomationLibrary.finish_loading_before_screenshot()   # die Tiefenaufnahme kann weitere Shader angestoßen haben
         color = shoot(act, unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR, f"_roh_{row}_farbe.png", zoom, versatz)

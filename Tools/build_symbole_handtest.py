@@ -12,6 +12,10 @@ from PIL import Image
 csv.field_size_limit(10**8)
 src = open("G:/Game/Tools/symbole_esrpg.py", encoding="utf-8").read()
 zeilen = re.findall(r'"((?:Ash|Component|Usable)_[A-Za-z_]+)": ', src) + ["Ash_PlantString", "Ash_Sinew", "Ash_Feather", "Ash_Bedroll", "Ash_Cloth_Rogue_BodyB", "Ash_Cloth_Civil_Body"]
+HINWEIS = "Noch ohne eigenes Symbol, weil der Gegenstand selbst noch ein ESRPG-Modell ist: Holzkeule, Riesenkeule, Knochenhammer, Knochen-Stangenwaffe, Seilschuhe, Seilhandschuhe, Seilhose, Holzhut, einfaches Türschloss, Tisch, Hocker, Hühner- und Schweinestall, fünf alte Zäune, Schlammhaufen."
+if len(sys.argv) > 2:   # 02.11.: zweite Runde, nur die genannten Zeilen (Datei mit Zeilen, kommagetrennt) und ein eigener Hinweis
+    zeilen = open(sys.argv[2], encoding="utf-8").read().strip().split(",")
+    HINWEIS = sys.argv[3]
 namen = {}
 for r in csv.DictReader(open("G:/Game/Tools/ash_tables/DT_Items.csv", encoding="utf-8-sig", errors="replace")):
     m = re.search(r'"([^"]*)"\)\s*$', r["Name"])
@@ -22,7 +26,7 @@ karten = {g: [] for g, _ in GRUPPEN}
 for z in dict.fromkeys(zeilen):
     if z not in namen:
         continue
-    g = next(g for g, k in GRUPPEN if any(x in z for x in k))
+    g = "Bauten und Kleidung" if "Cloth" in z else next(g for g, k in GRUPPEN if any(x in z for x in k))
     b = io.BytesIO()
     Image.open(f"G:/Game/Ash/Saved/Icons/T_AshIcon_{z}.png").convert("RGBA").resize((128, 128)).save(b, "WEBP", quality=85)
     karten[g].append(f'<article data-z="{z}"><img alt="" width="128" height="128" src="data:image/webp;base64,{base64.b64encode(b.getvalue()).decode()}"><h3>{html.escape(namen[z])}</h3><code>{z}</code><div class="k"><button id="{z}-passt" data-u="passt">passt</button><button id="{z}-falsch" data-u="falsch">falsch</button><button id="{z}-spaeter" data-u="später">später</button></div><input id="{z}-n" placeholder="Notiz" aria-label="Notiz zu {html.escape(namen[z])}"></article>')
@@ -39,7 +43,7 @@ main{max-width:1100px;margin:auto;display:grid;gap:18px}h1,h2{font-family:var(--
 input{font:inherit;font-size:.85rem;background:var(--grund);color:var(--text);border:1px solid var(--linie);padding:4px;width:100%;box-sizing:border-box}.so{border-left:3px solid var(--gold);padding-left:12px}#stand{color:var(--matt)}
 </style><main><h1>Symbol-Tausch</h1>
 <p class="so"><b>So geht's:</b> Auf L_AshTests_V2 Kisten und Werkbank öffnen und die Gegenstände dort ansehen. Hier je Symbol urteilen. <b>Erwartet:</b> Jedes Symbol zeigt erkennbar den Gegenstand und hat Farbe. Fällt dir ein farbloses Symbol auf, das hier nicht steht, schreib seinen Namen ins Feld unten.</p>
-<p>Noch ohne eigenes Symbol, weil der Gegenstand selbst noch ein ESRPG-Modell ist: Holzkeule, Riesenkeule, Knochenhammer, Knochen-Stangenwaffe, Seilschuhe, Seilhandschuhe, Seilhose, Holzhut, einfaches Türschloss, Tisch, Hocker, Hühner- und Schweinestall, fünf alte Zäune, Schlammhaufen.</p>
+<p>""" + HINWEIS + """</p>
 <p id="stand">Urteile werden geladen.</p>""" + abschnitte + """<h2>Sonst noch farblos?</h2><input id="sonst" placeholder="Name des Gegenstands und wo du ihn gesehen hast" aria-label="Weitere farblose Symbole"></main>
 <script>
 (async()=>{const st=document.getElementById("stand");const db=window.claude&&claude.use?await claude.use("db"):null;
