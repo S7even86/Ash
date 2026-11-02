@@ -4,7 +4,7 @@ Szenen: feuer, tal, holz, ruine, bogen, koop (auch mit Komma: feuer,tal). k=v ü
 cam_dx, cam_dy, cam_dz, blick_dz, breite, hoehe).
 Ergebnis: docs/discord/screenshots/<szene>.png (3840 x 2160). Karte wird nicht gespeichert, alle Schauspieler werden danach entfernt,
 Tageszeit und Lagerfeuer werden zurückgesetzt.
-Figur: BP_AshPlayerCharacter als Editor-Schauspieler (bringt Gesicht, Haare, Bart, Bruche mit), Körper-Netz CharacterMesh0 auf eine
+Figur: BP_AshPlayerCharacter als Editor-Schauspieler (bringt Gesicht, Haare, Bart, Bruche mit), Masken wie AC_AshKleidung, Körper-Netz CharacterMesh0 auf eine
 Einzel-Animation gestellt; Kleidung als SkeletalMeshActors mit Leader Pose auf das Körper-Netz; Waffe/Werkzeug als Item-BP am Griff-Sockel.
 Lehren 02.11.: Tageszeit am Himmel heißt CurrentTime (rerun_construction_scripts gibt es in Python nicht), rund 60 Bilder warten.
 Lichtkurve DVS: 6.5 orange Aufgang, 7.5 blauer Morgen mit Bodennebel, 9–16.5 Tag, 17.5 goldener Abend, 18.5 lila Dämmerung, ab 19.5 Nacht.
@@ -31,16 +31,23 @@ PLAYER = "/Game/Ash/Characters/Player/BP_AshPlayerCharacter"
 K = "/Game/Ash/Characters/Player/Kleidung/"
 LEINEN = [K + "SK_AshLinen_Shirt_MH", K + "SK_AshLinen_Pants_MH", K + "SK_AshLinen_Shoes_MH"]
 WOLLE = [K + "SK_AshWool_Chest_MH", K + "SK_AshWool_Pants_MH", K + "SK_AshWool_Boots_MH"]
+# Ausblend-Masken je Stück (wie AC_AshKleidung im Spiel, Werte aus Tools/ash_tables/ash_kleidung.csv): Platz -> Maskentextur
+MASKEN = {
+    "SK_AshLinen_Shirt_MH": ("Body", K + "T_AshClothMask_LinenShirt"), "SK_AshLinen_Pants_MH": ("Legs", K + "T_AshClothMask_LinenPants"),
+    "SK_AshLinen_Shoes_MH": ("Feet", K + "T_AshClothMask_LinenShoes"), "SK_AshWool_Chest_MH": ("Body", K + "T_AshClothMask_WoolChest"),
+    "SK_AshWool_Pants_MH": ("Legs", K + "T_AshClothMask_WoolPants"), "SK_AshWool_Boots_MH": ("Feet", K + "T_AshClothMask_WoolBoots"),
+}
 A = "/Game/Ash/Characters/Animations/"
 IDLE = A + "Bewegung/MH/AS_BH_Idle_Seq_MH"
 
+# Kleidung: Wolle (hoher Kragen) bleibt in allen Haltungen sauber; Leinenhemd reißt bei Hocken und Bogenzug am Kragen auf (Maske über Stoffkante).
 # Szenen: Ort in Metern, Gier der Figur, Animation + Zeitpunkt, Tageszeit (DVS CurrentTime), Belichtung (EV), Kamera relativ zur Figur
 # (Meter in Figur-Richtung: dx vor, dy RECHTS (Unreal: +Y ist rechts), dz hoch), Blickpunkt-Höhe, Brennweite. Orte aus der Erkundung 02.11.
 SZENEN = {
-    "feuer": dict(x=1345.6, y=786.6, gier=38, anim=A + "Bewegung/MH/AS_1H_Crouch_Idle_Seq_MH", t=0.0, zeit=18.4, belichtung=1.5, kleidung=LEINEN,
+    "feuer": dict(x=1345.6, y=786.6, gier=38, anim=IDLE, t=0.0, zeit=18.4, belichtung=1.5, kleidung=WOLLE,
                   feuer="Lager_Dorf_Lagerfeuer_1", z_oben=3500,
-                  cam_dx=3.8, cam_dy=0.3, cam_dz=1.2, blick_dz=0.6, brennweite=35),       # Dorf-Lagerfeuer (1347, 788), Zelt dahinter
-    "tal": dict(x=1210, y=1312, gier=-56, anim=IDLE, t=0.0, zeit=17.5, belichtung=0.0, kleidung=LEINEN, z_oben=5000,
+                  cam_dx=4.6, cam_dy=-1.0, cam_dz=1.5, blick_dz=1.0, brennweite=32),       # Dorf-Lagerfeuer (1347, 788), Zelt dahinter
+    "tal": dict(x=1210, y=1312, gier=-56, anim=IDLE, t=0.0, zeit=17.5, belichtung=0.0, kleidung=WOLLE, z_oben=5000,
                 cam_dx=-2.4, cam_dy=1.0, cam_dz=1.9, blick_dz=1.5, brennweite=35),        # Windmühlenhügel (Boden 35 m), Blick Richtung Burg über das Tal
     "holz": dict(x=1177.8, y=1150.7, gier=22, anim=A + "Werkzeug/A_Ash_Tool_Axe_High_1", t=0.15, zeit=9.2, belichtung=0.0, kleidung=LEINEN,
                  waffe="/Game/Ash/Items/MetalHatchet/BP_AshMetalHatchet", sockel="AshGrip_Hatchet", z_oben=7000,
@@ -50,11 +57,11 @@ SZENEN = {
     "ruine": dict(x=1561, y=636, gier=90, anim=A + "Kampf/Schwert/A_Ash_Sword_Idle_Combat", t=0.5, zeit=15.0, belichtung=0.8, kleidung=WOLLE,
                   waffe="/Game/Ash/Items/Sword/BP_AshSword", sockel="AshGrip_Sword_Iron", z_oben=3000,
                   cam_dx=4.4, cam_dy=1.8, cam_dz=1.2, blick_dz=1.0, brennweite=35),       # Ruine_Siegel (1561, 634)
-    "bogen": dict(x=990, y=701, gier=-137, anim=A + "Bewegung/MH/Archer/A_Ash_BowMove_IP_Aim_Pull_Halten", t=0.3, zeit=7.5, belichtung=0.5, kleidung=LEINEN,
+    "bogen": dict(x=990, y=701, gier=-137, anim=A + "Bewegung/MH/Archer/A_Ash_BowMove_IP_Aim_Pull_Halten", t=0.3, zeit=7.5, belichtung=0.5, kleidung=WOLLE,
                   waffe="/Game/Ash/Items/BP_AshBow", sockel="AshGrip_Bow_Wood",
                   cam_dx=-2.6, cam_dy=1.9, cam_dz=1.5, blick_dz=1.3, brennweite=50),      # Seeufer Ash_See, Blick über den See, Morgennebel
-    "koop": dict(x=1319.5, y=1144.5, gier=53, anim=A + "Bewegung/GASP_MH/M_Neutral_Walk_Loop_F_MH", t=0.2, zeit=17.0, belichtung=0.0, kleidung=LEINEN,
-                 zweite=dict(dx=-0.3, dy=1.1, t=0.6, kleidung=WOLLE),
+    "koop": dict(x=1319.5, y=1144.5, gier=53, anim=A + "Bewegung/GASP_MH/M_Neutral_Walk_Loop_F_MH", t=0.2, zeit=17.0, belichtung=0.0, kleidung=WOLLE,
+                 zweite=dict(dx=-0.3, dy=1.1, t=0.6, kleidung=LEINEN),
                  cam_dx=-6.0, cam_dy=0.3, cam_dz=1.8, blick_dz=1.2, brennweite=40),       # Zugbrücke am Start, Blick zum Steinhaus
 }
 
@@ -99,7 +106,12 @@ def figur(boden, gier, anim, t, kleidung, nr=1):
     mesh.set_animation_mode(unreal.AnimationMode.ANIMATION_SINGLE_NODE)
     mesh.set_editor_property("animation_data", unreal.SingleAnimationPlayData(anim_to_play=seq, saved_looping=False, saved_playing=False, saved_position=t))
     ort, mrot = mesh.get_world_location(), mesh.get_world_rotation()
+    mid = mesh.create_dynamic_material_instance(0)   # Körpermaterial: Haut unter der Kleidung ausblenden, sonst Durchdringungen
     for pfad in kleidung:
+        platz, maske = MASKEN[pfad.rsplit("/", 1)[1]]
+        mid.set_texture_parameter_value(f"AshMask_{platz}", unreal.load_asset(maske))
+        if platz == "Legs" and k.get("MH_Outfit"):
+            k["MH_Outfit"].set_visibility(False, True)   # Bruche unter der Hose aus (wie im Spiel)
         a2 = spawn(unreal.SkeletalMeshActor, ort, mrot, f"Figur{nr}_{pfad.rsplit('/', 1)[1]}")
         a2.skeletal_mesh_component.set_editor_property("skeletal_mesh_asset", unreal.load_asset(pfad))
         a2.skeletal_mesh_component.set_leader_pose_component(mesh, True, False)
