@@ -1207,15 +1207,15 @@ async function gehege() {
       (return auf))
     (:CastFailed (return false))))`);
   await writeFn(ZU, "MissGehege", [], `(fn MissGehege ()
-  ; rundum alle 5 Grad den nächsten Zaun suchen. Offenes Tor zählt nicht, weiter als 30 m gilt als offen.
+  ; rundum alle 5 Grad den nächsten Zaun suchen. Offenes Tor zählt nicht, weiter als 40 m gilt als offen.
   (bind (ox oy oz) (Math|Vector|BreakVector ${MITTE}))
   ; nur Zaunteile in Reichweite, sonst stößt die Rechnung bei vielen Gehegen an die Schleifengrenze der Engine
   (Utilities|Array|Clear ${D("Temp")})
   (for a (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Systems/Farming/BP_AshZaun.BP_AshZaun_C")
-    (if (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) ${MITTE}) 3300.0)
+    (if (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) ${MITTE}) 4300.0)
       (Utilities|Array|Add ${D("Temp")} a)))
   (for a (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Systems/Farming/BP_AshZaunTor.BP_AshZaunTor_C")
-    (if (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) ${MITTE}) 3300.0)
+    (if (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) ${MITTE}) 4300.0)
       (Utilities|Array|Add ${D("Temp")} a)))
   (bind zaeune ${D("Temp")})
   (Utilities|Array|Clear ${D("Radien")})
@@ -1225,7 +1225,7 @@ async function gehege() {
     (:LoopBody
       (bind dx (Math|Trig|Cos(Degrees) (* ${D("Schritt")} 5.0)))
       (bind dy (Math|Trig|Sin(Degrees) (* ${D("Schritt")} 5.0)))
-      (Variables|Default|SetBester 3000.0)
+      (Variables|Default|SetBester 4000.0)
       (for z zaeune
         (bind toroffen (CallFunction|TorOffenAn :Z z))
         (bind (mx my mz) (Math|Vector|BreakVector (Transformation|GetActorLocation :self z)))
@@ -1243,7 +1243,7 @@ async function gehege() {
               (Variables|Default|SetBester t)))))
       (Variables|Default|SetSchritt (+ ${D("Schritt")} 1))
       (Utilities|Array|Add ${D("Radien")} ${D("Bester")})
-      (if (>= ${D("Bester")} 3000.0)
+      (if (>= ${D("Bester")} 4000.0)
         (Variables|Default|SetGeschlossen false)))
     (:Completed
       (Utilities|Array|Clear ${D("Troege")})

@@ -57,7 +57,7 @@ else:
         print(TAG, tid, round(setzen(tid, n, -135.0, -190.0 + i * 45.0)))
     for i, (tid, n) in enumerate(RUHIG):
         y = -190.0 + (i // 2) * 27.0
-        # Wiese bei x 120/142, nur am Zucht-Gehege (zucht.py: x 110–143, y ±24 m) weiter östlich: wilde Tiere im Umriss zählt der Stall sonst mit
+        # Wiese bei x 120/142, nur am Zucht-Gehege (zucht.py: x 110–149, y ±30 m) weiter östlich: wilde Tiere im Umriss zählt der Stall sonst mit
         x = (154.0 + (i % 2) * 6.0) if abs(y) < 32 else 120.0 + (i % 2) * 22.0
         print(TAG, tid, round(setzen(tid, n, x, y)))
     teich = next((a.get_actor_location() for a in eas.get_all_level_actors() if a.get_actor_label().startswith("V2_Schild_Brunnen")), None)

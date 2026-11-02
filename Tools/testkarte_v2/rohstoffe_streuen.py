@@ -13,7 +13,7 @@ exec(lsrc[lsrc.index("FLACH, TIEF"):lsrc.index("def farbe(h):")])
 ORDNER = "Rohstoffe"
 MENGE = 2.5                                                # Faktor auf die Gruppenzahl der Tabelle
 B = "/Game/Ash/Items/Resources/BP_Ash"
-SPERRE = [(-48, -8, -221, -150), (-65, 85, -149, -115), (108, 145, -26, 26)]    # Wolfsfeld, Kampfstrecke, Zucht-Gehege (x0, x1, y0, y1 in m)
+SPERRE = [(-48, -8, -221, -150), (-65, 85, -149, -115), (108, 151, -32, 32)]    # Wolfsfeld, Kampfstrecke, Zucht-Gehege (x0, x1, y0, y1 in m)
 for f in R.values():
     r = f.get("r"); hb, hh = (r, r) if r else (f["b"] / 2, f["h"] / 2)
     SPERRE.append((f["x"] - hb - 2, f["x"] + hb + 2, f["y"] - hh - 2, f["y"] + hh + 2))

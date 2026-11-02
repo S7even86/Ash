@@ -10,7 +10,7 @@ les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if les.is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft schon")
 HAEUSER = json.loads(pathlib.Path("G:/Game/Tools/testkarte_v2/umzug.json").read_text(encoding="utf-8"))["grundriss"]["haeuser"]
-ORTE = [(h["info"][:5], h["x"] * 100, h["y"] * 100, 170) for i, h in enumerate(HAEUSER)] + [("stall", 12650, 300, 170), ("draussen", 3000, 2500, 170)]
+ORTE = [(h["info"][:5], h["x"] * 100, h["y"] * 100, 170) for i, h in enumerate(HAEUSER)] + [("stall", 12950, 300, 170), ("draussen", 3000, 2500, 170)]
 FOLGE = [(n, x, y, z, True) for n, x, y, z in ORTE] + []
 st = {"t": 0.0, "i": 0, "bild": False}
 

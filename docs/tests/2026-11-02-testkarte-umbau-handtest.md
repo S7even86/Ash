@@ -8,8 +8,8 @@ Karte L_AshTests_V2, Play mit 1 Spieler. Dieser Teil umfasst den einen Stall, di
 - Urteil: passt / falsch / später
 
 ## 2. Größe des Geheges
-- So geht's: Das Gehege einmal umrunden. Es misst 33 × 48 m statt der gewünschten 40 × 60 m, weil das Spiel höchstens 30 m von der Stallmitte bis zum Zaun zulässt
-- Erwartet: Das Gehege wirkt groß genug. Falls nicht, in der Notiz sagen, dann muss die Spielregel auf rund 37 m steigen
+- So geht's: Das Gehege einmal umrunden. Es misst 39 × 60 m, weil ein Zaunfeld 3 m lang ist. Die Spielregel erlaubt jetzt 40 m von der Stallmitte bis zum Zaun
+- Erwartet: Das Gehege wirkt groß genug, die Schrift über dem Stall zeigt kein „Gehege offen“
 - Urteil: passt / falsch / später
 
 ## 3. Zäune

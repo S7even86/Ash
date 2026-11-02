@@ -39,6 +39,7 @@ def pruefen():
     for z in s.get_components_by_class(ZU):
         art = str(z.get_editor_property("Art"))
         r = z.get_editor_property("Radien")
+        soll(3000 < max(r) < 4000, f"{art} weitester Zaun über der alten 30-m-Grenze, unter der neuen 40-m-Grenze: {round(max(r))} cm")
         soll(z.get_editor_property("Geschlossen"), f"{art} dicht, Radius {round(min(r))}-{round(max(r))} cm, {round(z.get_editor_property('Gesamt'))} m², belegt {round(z.get_editor_property('Belegt'))}")
         soll(z.get_editor_property("Females") == 1 and z.get_editor_property("Males") == 1, f"{art} W {z.get_editor_property('Females')} M {z.get_editor_property('Males')}, stehen {len(z.get_editor_property('SpawnF'))}+{len(z.get_editor_property('SpawnM'))}")
         soll(len(z.get_editor_property("SpawnF")) == 1 and len(z.get_editor_property("SpawnM")) == 1, f"{art} Paar steht")

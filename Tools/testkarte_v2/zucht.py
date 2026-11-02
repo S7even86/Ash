@@ -1,5 +1,5 @@
-# Testkarte V2 (Tier-Kapitel, Regel „Testkarte mitziehen“; seit 02.11. ein Stall, S7even: der Holzstall): ein Stall auf der östlichen Tierwiese, Gehege 33 × 48 m am Ende der Oststraße, je Art ein Paar, Trog, Zaunring und Tor, Schild und Prüfpunkt V2_zucht_P.
-# Die Spielregel lässt höchstens 30 m von der Stallmitte bis zum Zaun zu (MissGehege in Tools/add_wolf.mjs), darum nicht 40 × 60 m: Ecke hier 29,1 m.
+# Testkarte V2 (Tier-Kapitel, Regel „Testkarte mitziehen“; seit 02.11. ein Stall, S7even: der Holzstall): ein Stall auf der östlichen Tierwiese, Gehege 39 × 60 m am Ende der Oststraße, je Art ein Paar, Trog, Zaunring und Tor, Schild und Prüfpunkt V2_zucht_P.
+# Die Spielregel lässt höchstens 40 m von der Stallmitte bis zum Zaun zu (MissGehege in Tools/add_wolf.mjs): Ecke hier 35,8 m. Zaunfelder sind 3 m lang, darum 39 statt 40 m.
 # Vor dem Tor steht zusätzlich ein Trog außerhalb (V2_Trog_Aussen) als Gegenprobe. Dazu eine Kiste mit Futter, Stall, Zäunen, Tor und Trögen zum eigenen Bauen.
 # Ersetzt beim erneuten Lauf nur Ordner V2/Neu/Zucht und räumt Sammelgut aus V2/Neu/Rohstoffe aus der Gehegefläche. Aufruf im Editor: Tools/ue_remote.py G:/Game/Tools/testkarte_v2/zucht.py   → Log ASH-ZUCHTKARTE
 import unreal
@@ -13,9 +13,9 @@ KISTE = unreal.EditorAssetLibrary.load_blueprint_class("/Game/EasySurvivalRPG/Bl
 BEUTE = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists")
 BAU = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects")
 O = "/Game/Ash/Systems/Farming/"
-X, Y = 12650.0, 0.0       # Stallmitte; Westzaun bei x 110 m
+X, Y = 12950.0, 0.0       # Stallmitte; Westzaun bei x 110 m
 FELD = 300.0
-NX, NY = 11, 16           # Zaunfelder je Seite
+NX, NY = 13, 20           # Zaunfelder je Seite
 HX, HY = NX * FELD / 2, NY * FELD / 2
 w = ues.get_editor_world()
 
