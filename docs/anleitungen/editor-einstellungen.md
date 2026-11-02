@@ -2684,7 +2684,7 @@ Fürs Tal: Foliage-Typen `FT_AshCollectable_Crop_*` in `Ash/Items/Resources` mit
 
 **Leistung der Feldpflanzen fürs Tal** (gemessen 28.10.): alle Ultimate-Farming-Pflanzen sind Nanite, ein LOD, 540–990 Eckpunkte, 1–3 Materialien. Foliage-Typen ohne Schatten, Ausblenden Mais/Kürbis 80–100 m, Rübe/Paprika/Kohl 60–80 m, Dichte 15. Das ist günstig; mehr sparen nur kleinere Ausblend-Abstände (Foliage-Typ öffnen → Cull Distance). Größe der Modelle: Mais 3,6 m hoch, Kürbis 2,8 m breit, Kohl 2 m breit, Rübe 1,1 m, Paprika 0,6 m.
 
-**Abstand wilde Tiere (02.11.):** `BFL_AshWorld` → Funktion `AshFernAbstand` (80 m), oder Wert in `Tools/setup_fern_abstand.py` ändern und das Skript laufen lassen. Herden und Reviere übernehmen ihn beim Start, die Radien an einzelnen Herden wirken nicht mehr. Banditenlager: eigene Werte am Lager.
+**Abstand wilde Tiere (02.11.):** `BFL_AshWorld` → Funktion `AshFernAbstand` (100 m, Erscheinen beim 0,8-fachen = 80 m), oder Wert in `Tools/setup_fern_abstand.py` ändern und das Skript laufen lassen. Herden und Reviere übernehmen ihn beim Start, die Radien an einzelnen Herden wirken nicht mehr. Banditenlager: eigene Werte am Lager.
 
 ## 58. Bauteile House Forge – wo stelle ich was ein? (Kapitel 6 Bauen, 28.10.)
 

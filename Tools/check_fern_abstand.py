@@ -51,9 +51,9 @@ def urteil(name, muss_wach=()):
     for h in GS.get_all_actors_of_class(w, HERD):
         d = min((h.get_actor_location() - o).length() for o in orte)
         n, a = h.get_actor_label().replace("V2_Herde_", ""), h.get_editor_property("Active")
-        if d > 8200 and (a or tiere(h)):
+        if d > 10200 and (a or tiere(h)):
             falsch.append(f"{n} {d / 100:.0f} m noch wach")
-        elif d < 4300 and not (a and tiere(h)):
+        elif d < 7800 and not (a and tiere(h)):
             falsch.append(f"{n} {d / 100:.0f} m schläft")
         (wach if a else schlaf).append(n)
         if a:
@@ -66,10 +66,10 @@ def urteil(name, muss_wach=()):
 
 def s0():
     h = GS.get_all_actors_of_class(welten()[0], HERD)[0]
-    soll((h.get_editor_property("ActivateRadius"), h.get_editor_property("DeactivateRadius")) == (4500.0, 8000.0), "Herden übernehmen den einen Wert")
+    soll((h.get_editor_property("ActivateRadius"), h.get_editor_property("DeactivateRadius")) == (8000.0, 10000.0), "Herden übernehmen den einen Wert")
     for r in GS.get_all_actors_of_class(welten()[0], unreal.load_asset("/Game/Ash/Systems/Combat/BP_AshWolfDen").generated_class()):
         print(TAG, r.get_actor_label(), r.get_editor_property("ActivateRadius"), r.get_editor_property("DeactivateRadius"))
-        soll(r.get_editor_property("DeactivateRadius") <= 8000.0, f"Revier {r.get_actor_label()} höchstens der eine Wert")
+        soll(r.get_editor_property("DeactivateRadius") in (2500.0, 10000.0), f"Revier {r.get_actor_label()} hat den einen Wert oder den Prüfraum-Wert")
     st["zahm"] = zahm()
     print(TAG, "zahm", st["zahm"])
     st["A"], st["B"] = punkt("V2_tier_Schaf_P"), punkt("V2_tier_WolfEinzel_P")
