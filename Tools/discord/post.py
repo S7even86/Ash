@@ -8,8 +8,9 @@ Token: Datei %USERPROFILE%/.ash/discord_bot_token.txt (eine Zeile, aus
 discord.com/developers → Ash Setup → Bot → Reset Token) oder Umgebungs-
 variable DISCORD_BOT_TOKEN. Liegt außerhalb des Repos, nie committen.
 
-Aufruf:  python post.py dev-diary "Text"          Kanal per Name
-         python post.py dev-diary --datei a.md    Text aus Datei
+Aufruf:  python post.py dev-diary "Text"                 Kanal per Name
+         python post.py dev-diary --datei a.md           Text aus Datei
+         python post.py media "Text" --bild a.png        Text mit Bild-Anhang (bis 10 MB, Discord-Grenze ohne Boost)
 """
 import json
 import os
@@ -53,9 +54,28 @@ def send(channel, text):
         call("POST", f"/channels/{channel_id(channel)}/messages", {"content": text[i:i + 2000]})
 
 
+def send_bild(channel, text, bild):
+    """Eine Nachricht mit Bild-Anhang (multipart/form-data, payload_json + files[0])."""
+    bild = Path(bild)
+    nl = bytes([13, 10])
+    grenze = b"----AshPost" + os.urandom(8).hex().encode()
+    kopf1 = b'Content-Disposition: form-data; name="payload_json"' + nl + b"Content-Type: application/json"
+    kopf2 = b'Content-Disposition: form-data; name="files[0]"; filename="' + bild.name.encode() + b'"' + nl + b"Content-Type: application/octet-stream"
+    nutz = json.dumps({"content": text[:2000], "attachments": [{"id": 0, "filename": bild.name}]}).encode("utf-8")
+    body = nl.join([b"--" + grenze, kopf1, b"", nutz, b"--" + grenze, kopf2, b"", bild.read_bytes(), b"--" + grenze + b"--", b""])
+    req = urllib.request.Request(API + f"/channels/{channel_id(channel)}/messages", data=body, method="POST", headers={
+        "Authorization": f"Bot {token()}", "Content-Type": f"multipart/form-data; boundary={grenze.decode()}", "User-Agent": "AshPost/1",
+    })
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.load(r)
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     text = Path(sys.argv[3]).read_text(encoding="utf-8") if sys.argv[2] == "--datei" else sys.argv[2]
-    send(sys.argv[1], text)
+    if "--bild" in sys.argv:
+        send_bild(sys.argv[1], text, sys.argv[sys.argv.index("--bild") + 1])
+    else:
+        send(sys.argv[1], text)
     print("gesendet nach #" + sys.argv[1].lstrip("#"))
