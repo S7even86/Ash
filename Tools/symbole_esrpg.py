@@ -26,7 +26,7 @@ FARBEN = {"Feuerstein": (0.05, 0.05, 0.06), "Kohle": (0.012, 0.012, 0.012), "San
           "Leder": (0.20, 0.12, 0.07), "Fell": (0.05, 0.035, 0.025), "Faul": (0.05, 0.04, 0.03), "Wolle": (0.16, 0.14, 0.11), "Verband": (0.62, 0.58, 0.50)}
 MODELLE = {
     "Component_Wood": RES + "SM_AshHolz_Weich", "Ash_Wood_Oak": RES + "SM_AshHolz_Hart", "Ash_Wood_Ash": RES + "SM_AshHolz_Esche",
-    "Ash_Stick": "/Game/Vendor/MAEOakForest/Meshes/Environments/Sticks/SM_Oak_Stick_a", "Component_Plank": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/WoodPlanks/S_WoodPlank_Single_01",
+    "Ash_Stick": "/Game/Vendor/MAEOakForest/Meshes/Environments/Sticks/SM_Oak_Stick_a",   # Component_Plank kommt aus Tools/blender/make_planke_symbol.py
     "Component_Fiber": "/Game/Vendor/ModularLostRuinKit/Models/Nature/Foliage/SM_Fol_Grass_Hay_Set1", "Ash_Straw": "/Game/Vendor/Windmills/Meshes/SM_HayBale01",
     "Component_Clay": RES + "SM_AshClay", "Component_Flint": ART + "StoneOre_Mesh@Feuerstein", "Component_Coal": MGE + "3D_Assets/CoalA/SM_CoalA@Kohle",
     "Component_Sand": RES + "SM_AshClay_Mound@Sand", "Ash_Resin": RES + "SM_AshClay@Harz",
