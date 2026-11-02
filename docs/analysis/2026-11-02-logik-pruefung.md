@@ -7,6 +7,8 @@ Auftrag S7even: prüfen, was im Spiel noch nicht abgeschlossen ist und wo Logikf
 2. `Component_HerbalBase` hat keine Quelle, das Pressfass fehlt. Damit ist Distilled Essence unmöglich, 9 Rezepte der Alchemie hängen daran. Braucht S7even.
 3. 65 Fund-Rezepte haben ihren Bauplan nur in Testkisten (dokumentierte Entscheidung, Verteilung offen). Braucht S7even.
 
+Entschieden 02.11.: Punkt 1 Eschen-Baum einbauen, Punkt 2 Pressfass bauen, Punkt 3 später.
+
 ## Falsch, ohne S7even behebbar
 - Stein-Weidezaun, -tor, -pfosten auf Stufe 1 statt Holz 2 (bei Bauen in Arbeit).
 - 26 Gegenstands- und 25 Rezeptnamen ohne englische Übersetzung, auch nicht im Wörterbuch.
