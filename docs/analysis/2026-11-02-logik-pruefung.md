@@ -25,7 +25,7 @@ Entschieden 02.11.: Punkt 1 Eschen-Baum einbauen, Punkt 2 Pressfass bauen, Punkt
 1. Herbal Base: neue Quelle oder Rezept ohne?
 2. Eschenholz: Baum oder Ersatzholz?
 3. Fund-Baupläne: wo im Spiel?
-4. Wasser: Brunnen nutzbar erst mit Glasflasche, die Schmieden 2 braucht. Gewollt?
+4. Wasser: Brunnen nutzbar erst mit Glasflasche, die Schmieden 2 braucht. Entschieden 02.11.: früher nutzbar machen, Weg klärt Farming.
 5. Hühnerfutterstelle auf Stufe 1 braucht Eisenschaufel, Glas, Mais. Kochtopf braucht Kupfer, Wasserschlauch Leder. Gewollt?
 6. Esse steht auf „Raus“, die Liste ist leer, im Werkbereich aber vorgesehen. Bleibt sie?
 7. Keine Kupfer-Schaufel (Stein, Eisen, Stahl). Gewollt?
