@@ -54,19 +54,14 @@ Ohne Editor: Video-Analyse, Bauen, Tier-Packs, Online-Test. Mit Editor: Bauen, T
 - Handtests: Einrasten und Vorschau, Bauteile, Tiere (Punkte 16 und 18, Dachfarbe), Stationen.
 - Nachtest Paket `H:/AshBuild/TestV2/Windows/Ash.exe` (Kisten, Stationen, Holz), danach Test mit dem Freund. Erst danach: Kistenfehler weiter, Startkarten zurück auf `L_AshValley`.
 - Tier-Packs: Beutel beim Abriss? Erzeugnis bei vollem Stall-Behälter warten lassen? Löschen von altem Stall-Modell, Materialien und Zaunresten?
-- `BP_Building_Roof`: ungespeicherter Stand, Autosaves in `Ash/Saved/Vor_Verschmelzen_0111`.
 - Bauvorschau: Schatten und Rückseite, erst nach dem Handtest.
 - Legendenbogen: Textur trägt kleine chinesische Schriftzeichen (Sketchfab `bow_arrow`), behalten oder ändern? „SKY MATERIAL“ im Spiel ansehen, in den Dateien nicht gefunden.
-- Trog: ESRPG füllt ihn beim Bau (Schwein 5 Rüben, Huhn 100 Mais). Soll er leer starten?
 - Beim nächsten ohnehin nötigen Editor-Neustart: `BP_ContainerComponent`, `UI_HUD`, `BP_HotbarComponent` aus `Ash/Saved/VendorBackup/2026-11-01-platz/` zurück, danach Absicherung neu per Skript, dazu Weiche in `BP_HotbarComponent.GetSelectedItem` (Warnung `Items` −1, dann `check_windows` grün) und Warnung `ItemSlots` −1 aus `UI_HUD.BlockHotbarSlot`? Eilt nicht.
-- Seitrolle mit Zielaufschaltung: Abstand 300 → 413 cm, offener Handtest vom 07.10., gehört zum Animations-Kapitel.
 - Inventar schmaler als 16:10 (1205 × 822): Platzspalte liegt über den Werten, soll das sauber sein?
 - Beim Schließen des Editors nicht speichern: Prüfungen markieren `L_AshTests_V2` als ungespeichert, liegen laut Zählung keine Reste.
 - `BtnDiscord` in `UI_MainMenu` und `UI_PauseMenu`: in den Ash-Menüs sichtbar? Ungeprüft.
-- Bogen in der Hand: `AshGehen` wird wahr, das Tempo bleibt aber bei 515. Gewollt?
 - Im Editor als ungespeichert markiert: `BP_AshPlayerCharacter` (vom Lesen der Graphen), `AC_AshBogen` (vermutlich von der Prüfung), `L_AshTests_V2`, `BP_Ability_Launch` und `BP_Projectile_Base` (beide vom Lesen). Nicht speichern, beim Schließen entscheiden, ob fremde Arbeit darin steckt.
-- Binärdateien mit gemischten fremden Änderungen: `AC_AshKampf`, `WBP_AshHUD`, `AC_AshHolster`, `DT_AshAnimations_Player`, `BS_Ash_Sword_Combat`, `BP_AshPlayerCharacter` und `_F`, `MI_Body_Baked`, `MI_AshBody_Base`, `ST_Ash_UI`, `L_AshTests_V2`, `AC_AshBandit` (fremde Änderungen vom 17.10., ohne die Datei fehlt die Flucht-Korrektur im Verlauf), `DT_BuildingObjects` (Bauzeile Holzstall zeigt im Repo noch nicht auf das neue Modell), die sieben Blueprints vom 31.10.: Darf alles zusammen committet werden?
-- Schrift Roboto in Tooltips und Hauptmenü (Dateien fremd geändert), Archiv-Umzug (Umfang steht nirgends), Symbole für Beeren, Pilze, Harz, Kräuter (Modellwahl).
+- Schrift Roboto in Tooltips und Hauptmenü (Dateien fremd geändert), Symbole für Beeren, Pilze, Harz, Kräuter (Modellwahl).
 - Unklar, ob noch gewollt: Punkte unter C im Bericht des Video-Chats, unter anderem Free100Animations, Animal Pack Ultra, Zucken beim ersten Ausrüsten, nasse Kleidung.
 
 ## Runde 3 (Koordinator, 01.11. 17:00)
