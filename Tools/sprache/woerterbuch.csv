@@ -1424,13 +1424,13 @@ Save Game,Save Game,Spiel speichern
 Gekochtes Ei,Cooked Egg,Gekochtes Ei
 Starker Heiltrank,Strong Healing Potion,Starker Heiltrank
 Kräftiger Auszug aus roten Blüten. Heilt sofort viel Leben.,A strong extract of red flowers. Heals a lot of health at once.,Kräftiger Auszug aus roten Blüten. Heilt sofort viel Leben.
-Großer Heiltrank,Greater Healing Potion,Großer Heiltrank
+Großer Heiltrank,Large Healing Potion,Großer Heiltrank
 Der stärkste Heiltrank. Schließt fast jede Wunde auf einmal.,The strongest healing potion. Closes almost any wound at once.,Der stärkste Heiltrank. Schließt fast jede Wunde auf einmal.
 Starker Ausdauertrank,Strong Stamina Potion,Starker Ausdauertrank
 Kräftiger Auszug aus blauen Blüten. Gibt sofort viel Ausdauer zurück.,A strong extract of blue flowers. Restores a lot of stamina at once.,Kräftiger Auszug aus blauen Blüten. Gibt sofort viel Ausdauer zurück.
-Großer Ausdauertrank,Greater Stamina Potion,Großer Ausdauertrank
+Großer Ausdauertrank,Large Stamina Potion,Großer Ausdauertrank
 Der stärkste Ausdauertrank. Füllt die Kraft fast ganz auf.,The strongest stamina potion. Refills your strength almost completely.,Der stärkste Ausdauertrank. Füllt die Kraft fast ganz auf.
-Großer Kräutertrank,Greater Herbal Drink,Großer Kräutertrank
+Großer Kräutertrank,Large Herbal Potion,Großer Kräutertrank
 "Die stärkste Kräutermischung. Heilt, stärkt und stillt den Durst über einige Zeit.","The strongest herbal blend. Heals, strengthens and quenches thirst over time.","Die stärkste Kräutermischung. Heilt, stärkt und stillt den Durst über einige Zeit."
 Instantly: +25% HPs,Instantly: +25% HPs,Sofort: +25 % Leben
 Instantly: +50% HPs,Instantly: +50% HPs,Sofort: +50 % Leben
@@ -1441,3 +1441,15 @@ Instantly: +75% EPs,Instantly: +75% EPs,Sofort: +75 % Ausdauer
 Over time (10 sec): +30% HPs; +30% EPs; +30% Thirst,Over time (10 sec): +30% HPs; +30% EPs; +30% Thirst,Über Zeit (10 s): +30 % Leben; +30 % Ausdauer; +30 % Durst
 Over time (10 sec): +45% HPs; +45% EPs; +45% Thirst,Over time (10 sec): +45% HPs; +45% EPs; +45% Thirst,Über Zeit (10 s): +45 % Leben; +45 % Ausdauer; +45 % Durst
 A large bin for increasing the rate of food decay.,"Turns spoiled meat or fibres into fertiliser over time. Food spoils faster inside.","Macht aus verdorbenem Fleisch oder Fasern mit der Zeit Dünger. Essen verdirbt darin schneller."
+Kleiner Heiltrank,Small Healing Potion,Kleiner Heiltrank
+Milder Auszug aus Schafgarbe. Heilt sofort etwas Leben.,A mild extract of yarrow. Heals some health at once.,Milder Auszug aus Schafgarbe. Heilt sofort etwas Leben.
+Mittlerer Heiltrank,Medium Healing Potion,Mittlerer Heiltrank
+Kräftiger Auszug aus Schafgarbe. Heilt sofort viel Leben.,A strong extract of yarrow. Heals a lot of health at once.,Kräftiger Auszug aus Schafgarbe. Heilt sofort viel Leben.
+Kleiner Ausdauertrank,Small Stamina Potion,Kleiner Ausdauertrank
+Milder Auszug aus Brennnessel. Gibt sofort etwas Ausdauer zurück.,A mild extract of nettle. Restores some stamina at once.,Milder Auszug aus Brennnessel. Gibt sofort etwas Ausdauer zurück.
+Mittlerer Ausdauertrank,Medium Stamina Potion,Mittlerer Ausdauertrank
+Kräftiger Auszug aus Brennnessel. Gibt sofort viel Ausdauer zurück.,A strong extract of nettle. Restores a lot of stamina at once.,Kräftiger Auszug aus Brennnessel. Gibt sofort viel Ausdauer zurück.
+Kleiner Kräutertrank,Small Herbal Potion,Kleiner Kräutertrank
+Ein wärmender Trank aus Waldkräutern. Stellt Leben wieder her und stillt den Durst.,A warming drink made from forest herbs. Restores health and quenches thirst.,Ein wärmender Trank aus Waldkräutern. Stellt Leben wieder her und stillt den Durst.
+Mittlerer Kräutertrank,Medium Herbal Potion,Mittlerer Kräutertrank
+Eine reichhaltigere Kräutermischung. Stellt noch mehr Leben her und stillt mehr Durst.,A richer blend of herbs. Restores even more health and thirst.,Eine reichhaltigere Kräutermischung. Stellt noch mehr Leben her und stillt mehr Durst.

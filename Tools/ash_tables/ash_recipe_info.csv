@@ -377,6 +377,13 @@ Ash_Recipe_NettleDrink,1,,0,Start,0.0,Einfach,Mortar,g22
 AlchemicalCauldron_HerbalDrink,1,,0,Start,0.0,Einfach,AlchemyTable,g22
 AlchemicalCauldron_FHerbalDrink,1,,0,Start,0.0,Einfach,AlchemyTable,g22
 AlchemicalCauldron_DistilledEssence,1,,0,Start,0.0,Einfach,AlchemyTable,g22
+Ash_Recipe_HealthPotion_1,1,,0,Start,0.0,Einfach,AlchemyTable,g22
+Ash_Recipe_HealthPotion_2,1,,0,Start,0.0,Einfach,AlchemyTable,g22
+Ash_Recipe_HealthPotion_3,1,,0,Start,0.0,Einfach,AlchemyTable,g22
+Ash_Recipe_StaminaPotion_1,1,,0,Start,0.0,Einfach,AlchemyTable,g22
+Ash_Recipe_StaminaPotion_2,1,,0,Start,0.0,Einfach,AlchemyTable,g22
+Ash_Recipe_StaminaPotion_3,1,,0,Start,0.0,Einfach,AlchemyTable,g22
+Ash_Recipe_HerbalPotion_3,1,,0,Start,0.0,Einfach,AlchemyTable,g22
 Mortar_ShreddedRedFlowers,3,,0,Raus,0.0,Einfach,,g23
 Millstone_ShreddedRedFlowers,3,,0,Raus,0.0,Einfach,,g23
 Mortar_ShreddedBlueFlowers,3,,0,Raus,0.0,Einfach,,g23

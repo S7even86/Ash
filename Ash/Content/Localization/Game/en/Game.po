@@ -2,7 +2,7 @@
 # S7even
 # 
 msgid ""
-msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-11-02 02:43\nPO-Revision-Date: 2026-11-02 02:43\nLanguage-Team: \nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-11-02 12:29\nPO-Revision-Date: 2026-11-02 12:29\nLanguage-Team: \nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Key:	2077806E425A2F6CFB8F58AFA8D39F45
 #. SourceLocation:	/Game/Ash/Core/E_AshFontRole.E_AshFontRole.DisplayNameMap(0 - Value).DisplayNameMap
@@ -4246,6 +4246,13 @@ msgctxt "AshPotions,Ash_StaminaPotion_3.Ability"
 msgid "Instantly: +75% EPs"
 msgstr ""
 
+#. Key:	8FDCEDD946054D9108FD4986E6BC542A
+#. SourceLocation:	/Game/Ash/Systems/Farming/BP_AshPlant_Beet.Default__BP_AshPlant_Beet_C.BuildingObjectSettings.Name_48_0C2E1CB24B48846B5E49308F12848518
+#: /Game/Ash/Systems/Farming/BP_AshPlant_Beet.Default__BP_AshPlant_Beet_C.BuildingObjectSettings.Name_48_0C2E1CB24B48846B5E49308F12848518
+msgctxt ",8FDCEDD946054D9108FD4986E6BC542A"
+msgid "Beet"
+msgstr "Turnip"
+
 #. Key:	Laden.Auf
 #. SourceLocation:	/Game/Ash/Systems/Farming/BP_AshStall.BP_AshStall_C:GetInteractionText_BPI [Script Bytecode]
 #: /Game/Ash/Systems/Farming/BP_AshStall.BP_AshStall_C:GetInteractionText_BPI [Script Bytecode]
@@ -7879,17 +7886,17 @@ msgctxt ",2801F45C4F8ED81AD1EA9E88F8614F03"
 msgid "Blue Drink"
 msgstr ""
 
-#. Key:	1AC6F3914C1BB36E61E60BA8EE82FA29
+#. Key:	AlchemicalCauldron_DistilledEssence.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.AlchemicalCauldron_DistilledEssence.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.AlchemicalCauldron_DistilledEssence.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-msgctxt ",1AC6F3914C1BB36E61E60BA8EE82FA29"
+msgctxt "AshItems,AlchemicalCauldron_DistilledEssence.Desc"
 msgid "A purified herbal concentrate. Highly reactive - used with caution in alchemy."
 msgstr ""
 
-#. Key:	0414E8CC48DD9E080175FA80E44CF3C2
+#. Key:	AlchemicalCauldron_DistilledEssence.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.AlchemicalCauldron_DistilledEssence.Name_5_632E02094B28A246B04C2CA5B804E37C
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.AlchemicalCauldron_DistilledEssence.Name_5_632E02094B28A246B04C2CA5B804E37C
-msgctxt ",0414E8CC48DD9E080175FA80E44CF3C2"
+msgctxt "AshItems,AlchemicalCauldron_DistilledEssence.Name"
 msgid "Distilled Essence"
 msgstr ""
 
@@ -7907,19 +7914,19 @@ msgctxt ",4782465C421A02EA3D0B2B91E47CA907"
 msgid "Fertilizer"
 msgstr ""
 
-#. Key:	E54A0E414F0AACB6CC4DC5B4375FB3C2
+#. Key:	AlchemicalCauldron_FHerbalDrink.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.AlchemicalCauldron_FHerbalDrink.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.AlchemicalCauldron_FHerbalDrink.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-msgctxt ",E54A0E414F0AACB6CC4DC5B4375FB3C2"
-msgid "A richer blend of herbs. Restores even more health and thirst."
-msgstr ""
+msgctxt "AshItems,AlchemicalCauldron_FHerbalDrink.Desc"
+msgid "Eine reichhaltigere Kräutermischung. Stellt noch mehr Leben her und stillt mehr Durst."
+msgstr "A richer blend of herbs. Restores even more health and thirst."
 
-#. Key:	74D6156C456E12B2C57682B36EBF411E
+#. Key:	AlchemicalCauldron_FHerbalDrink.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.AlchemicalCauldron_FHerbalDrink.Name_5_632E02094B28A246B04C2CA5B804E37C
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.AlchemicalCauldron_FHerbalDrink.Name_5_632E02094B28A246B04C2CA5B804E37C
-msgctxt ",74D6156C456E12B2C57682B36EBF411E"
-msgid "Fortified Herbal Drink"
-msgstr ""
+msgctxt "AshItems,AlchemicalCauldron_FHerbalDrink.Name"
+msgid "Mittlerer Kräutertrank"
+msgstr "Medium Herbal Potion"
 
 #. Key:	4825629347A674B3A1816D92DC6CE1F8
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.AlchemicalCauldron_Fuel_1.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -7963,19 +7970,19 @@ msgctxt ",281156004B6B241BCD0A41A5BB4596C2"
 msgid "Fuel (Coconut)"
 msgstr ""
 
-#. Key:	A0422DFC4C0F1A5451CD10A51AC4D8B3
+#. Key:	AlchemicalCauldron_HerbalDrink.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.AlchemicalCauldron_HerbalDrink.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.AlchemicalCauldron_HerbalDrink.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-msgctxt ",A0422DFC4C0F1A5451CD10A51AC4D8B3"
-msgid "A warming drink made from forest herbs. Restores health and quenches thirst."
-msgstr ""
+msgctxt "AshItems,AlchemicalCauldron_HerbalDrink.Desc"
+msgid "Ein wärmender Trank aus Waldkräutern. Stellt Leben wieder her und stillt den Durst."
+msgstr "A warming drink made from forest herbs. Restores health and quenches thirst."
 
-#. Key:	AC92BD9C4464F5BCF0AB08AC0F12440F
+#. Key:	AlchemicalCauldron_HerbalDrink.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.AlchemicalCauldron_HerbalDrink.Name_5_632E02094B28A246B04C2CA5B804E37C
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.AlchemicalCauldron_HerbalDrink.Name_5_632E02094B28A246B04C2CA5B804E37C
-msgctxt ",AC92BD9C4464F5BCF0AB08AC0F12440F"
-msgid "Herbal Drink"
-msgstr ""
+msgctxt "AshItems,AlchemicalCauldron_HerbalDrink.Name"
+msgid "Kleiner Kräutertrank"
+msgstr "Small Herbal Potion"
 
 #. Key:	6CFF545A400A0CA0AB01C2B9D9FCE17F
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.AlchemicalCauldron_RedDrink.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -8102,6 +8109,20 @@ msgstr "Small round death balls. Ammunition for the rifle."
 msgctxt ",A228A0F0485221F3CDEA489F9ABD80C5"
 msgid "Rifle Ammo"
 msgstr ""
+
+#. Key:	Ash_Recipe_AlchemyTable.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_AlchemyTable.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_AlchemyTable.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+msgctxt "AshItems,Ash_Recipe_AlchemyTable.Desc"
+msgid "Schreibtisch mit Destillierkolben, Mörser, Waage und Phiolen. Hier werden Kräuter zu Destillat und Tränken verarbeitet und Dünger angesetzt."
+msgstr "Schreibtisch mit Destillierkolben, Mörser, Waage und Phiolen. Hier werden Kräuter zu Destillat und Tränken verarbeitet und Dünger angesetzt."
+
+#. Key:	Ash_Recipe_AlchemyTable.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_AlchemyTable.Name_5_632E02094B28A246B04C2CA5B804E37C
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_AlchemyTable.Name_5_632E02094B28A246B04C2CA5B804E37C
+msgctxt "AshItems,Ash_Recipe_AlchemyTable.Name"
+msgid "Alchemiestation"
+msgstr "Alchemiestation"
 
 #. Key:	Ash_Recipe_Anvil.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Anvil.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -10399,19 +10420,75 @@ msgctxt "AshItems,Ash_Recipe_HandleWood.Name"
 msgid "Holzstiel"
 msgstr "Wooden Handle"
 
+#. Key:	Ash_Recipe_HealthPotion_1.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HealthPotion_1.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HealthPotion_1.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+msgctxt "AshItems,Ash_Recipe_HealthPotion_1.Desc"
+msgid "Milder Auszug aus Schafgarbe. Heilt sofort etwas Leben."
+msgstr "A mild extract of yarrow. Heals some health at once."
+
+#. Key:	Ash_Recipe_HealthPotion_1.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HealthPotion_1.Name_5_632E02094B28A246B04C2CA5B804E37C
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HealthPotion_1.Name_5_632E02094B28A246B04C2CA5B804E37C
+msgctxt "AshItems,Ash_Recipe_HealthPotion_1.Name"
+msgid "Kleiner Heiltrank"
+msgstr "Small Healing Potion"
+
+#. Key:	Ash_Recipe_HealthPotion_2.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HealthPotion_2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HealthPotion_2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+msgctxt "AshItems,Ash_Recipe_HealthPotion_2.Desc"
+msgid "Kräftiger Auszug aus Schafgarbe. Heilt sofort viel Leben."
+msgstr "A strong extract of yarrow. Heals a lot of health at once."
+
+#. Key:	Ash_Recipe_HealthPotion_2.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HealthPotion_2.Name_5_632E02094B28A246B04C2CA5B804E37C
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HealthPotion_2.Name_5_632E02094B28A246B04C2CA5B804E37C
+msgctxt "AshItems,Ash_Recipe_HealthPotion_2.Name"
+msgid "Mittlerer Heiltrank"
+msgstr "Medium Healing Potion"
+
+#. Key:	Ash_Recipe_HealthPotion_3.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HealthPotion_3.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HealthPotion_3.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+msgctxt "AshItems,Ash_Recipe_HealthPotion_3.Desc"
+msgid "Der stärkste Heiltrank. Schließt fast jede Wunde auf einmal."
+msgstr "The strongest healing potion. Closes almost any wound at once."
+
+#. Key:	Ash_Recipe_HealthPotion_3.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HealthPotion_3.Name_5_632E02094B28A246B04C2CA5B804E37C
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HealthPotion_3.Name_5_632E02094B28A246B04C2CA5B804E37C
+msgctxt "AshItems,Ash_Recipe_HealthPotion_3.Name"
+msgid "Großer Heiltrank"
+msgstr "Large Healing Potion"
+
 #. Key:	Ash_Recipe_HerbalDrink.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HerbalDrink.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HerbalDrink.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_HerbalDrink.Desc"
-msgid "A warming drink made from forest herbs. Restores health and quenches thirst."
-msgstr ""
+msgid "Ein wärmender Trank aus Waldkräutern. Stellt Leben wieder her und stillt den Durst."
+msgstr "A warming drink made from forest herbs. Restores health and quenches thirst."
 
 #. Key:	Ash_Recipe_HerbalDrink.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HerbalDrink.Name_5_632E02094B28A246B04C2CA5B804E37C
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HerbalDrink.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt "AshItems,Ash_Recipe_HerbalDrink.Name"
-msgid "Herbal Drink"
-msgstr ""
+msgid "Kleiner Kräutertrank"
+msgstr "Small Herbal Potion"
+
+#. Key:	Ash_Recipe_HerbalPotion_3.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HerbalPotion_3.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HerbalPotion_3.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+msgctxt "AshItems,Ash_Recipe_HerbalPotion_3.Desc"
+msgid "Die stärkste Kräutermischung. Heilt, stärkt und stillt den Durst über einige Zeit."
+msgstr "The strongest herbal blend. Heals, strengthens and quenches thirst over time."
+
+#. Key:	Ash_Recipe_HerbalPotion_3.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HerbalPotion_3.Name_5_632E02094B28A246B04C2CA5B804E37C
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HerbalPotion_3.Name_5_632E02094B28A246B04C2CA5B804E37C
+msgctxt "AshItems,Ash_Recipe_HerbalPotion_3.Name"
+msgid "Großer Kräutertrank"
+msgstr "Large Herbal Potion"
 
 #. Key:	Ash_Recipe_HerbalTea.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_HerbalTea.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -10907,15 +10984,15 @@ msgstr "Bandage"
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_NettleDrink.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_NettleDrink.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 msgctxt "AshItems,Ash_Recipe_NettleDrink.Desc"
-msgid "A warming drink made from forest herbs. Restores health and quenches thirst."
-msgstr ""
+msgid "Ein wärmender Trank aus Waldkräutern. Stellt Leben wieder her und stillt den Durst."
+msgstr "A warming drink made from forest herbs. Restores health and quenches thirst."
 
 #. Key:	Ash_Recipe_NettleDrink.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_NettleDrink.Name_5_632E02094B28A246B04C2CA5B804E37C
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_NettleDrink.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt "AshItems,Ash_Recipe_NettleDrink.Name"
-msgid "Herbal Drink"
-msgstr ""
+msgid "Kleiner Kräutertrank"
+msgstr "Small Herbal Potion"
 
 #. Key:	Ash_Recipe_PlantString.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_PlantString.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -11056,6 +11133,48 @@ msgstr "Stable for all farm animals, made of wooden parts, inside a fenced pen. 
 msgctxt "AshItems,Ash_Recipe_Stall_Holz.Name"
 msgid "Holzstall"
 msgstr "Holzstall"
+
+#. Key:	Ash_Recipe_StaminaPotion_1.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_StaminaPotion_1.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_StaminaPotion_1.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+msgctxt "AshItems,Ash_Recipe_StaminaPotion_1.Desc"
+msgid "Milder Auszug aus Brennnessel. Gibt sofort etwas Ausdauer zurück."
+msgstr "A mild extract of nettle. Restores some stamina at once."
+
+#. Key:	Ash_Recipe_StaminaPotion_1.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_StaminaPotion_1.Name_5_632E02094B28A246B04C2CA5B804E37C
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_StaminaPotion_1.Name_5_632E02094B28A246B04C2CA5B804E37C
+msgctxt "AshItems,Ash_Recipe_StaminaPotion_1.Name"
+msgid "Kleiner Ausdauertrank"
+msgstr "Small Stamina Potion"
+
+#. Key:	Ash_Recipe_StaminaPotion_2.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_StaminaPotion_2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_StaminaPotion_2.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+msgctxt "AshItems,Ash_Recipe_StaminaPotion_2.Desc"
+msgid "Kräftiger Auszug aus Brennnessel. Gibt sofort viel Ausdauer zurück."
+msgstr "A strong extract of nettle. Restores a lot of stamina at once."
+
+#. Key:	Ash_Recipe_StaminaPotion_2.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_StaminaPotion_2.Name_5_632E02094B28A246B04C2CA5B804E37C
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_StaminaPotion_2.Name_5_632E02094B28A246B04C2CA5B804E37C
+msgctxt "AshItems,Ash_Recipe_StaminaPotion_2.Name"
+msgid "Mittlerer Ausdauertrank"
+msgstr "Medium Stamina Potion"
+
+#. Key:	Ash_Recipe_StaminaPotion_3.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_StaminaPotion_3.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_StaminaPotion_3.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
+msgctxt "AshItems,Ash_Recipe_StaminaPotion_3.Desc"
+msgid "Der stärkste Ausdauertrank. Füllt die Kraft fast ganz auf."
+msgstr "The strongest stamina potion. Refills your strength almost completely."
+
+#. Key:	Ash_Recipe_StaminaPotion_3.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_StaminaPotion_3.Name_5_632E02094B28A246B04C2CA5B804E37C
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_StaminaPotion_3.Name_5_632E02094B28A246B04C2CA5B804E37C
+msgctxt "AshItems,Ash_Recipe_StaminaPotion_3.Name"
+msgid "Großer Ausdauertrank"
+msgstr "Large Stamina Potion"
 
 #. Key:	Ash_Recipe_SteelHammer.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_SteelHammer.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -15901,12 +16020,26 @@ msgctxt ",500A8CFB4E007B98FFD3A9AFDC4DDB87"
 msgid "-------------------------"
 msgstr "-------------------------"
 
+#. Key:	Ash_AlchemyTable.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_AlchemyTable.Name_48_0C2E1CB24B48846B5E49308F12848518
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_AlchemyTable.Name_48_0C2E1CB24B48846B5E49308F12848518
+msgctxt "AshItems,Ash_AlchemyTable.Name"
+msgid "Alchemiestation"
+msgstr "Alchemiestation"
+
 #. Key:	Ash_Anvil.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_Anvil.Name_48_0C2E1CB24B48846B5E49308F12848518
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_Anvil.Name_48_0C2E1CB24B48846B5E49308F12848518
 msgctxt "AshItems,Ash_Anvil.Name"
 msgid "Amboss"
 msgstr "Anvil"
+
+#. Key:	Ash_Bedroll.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_Bedroll.Name_48_0C2E1CB24B48846B5E49308F12848518
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_Bedroll.Name_48_0C2E1CB24B48846B5E49308F12848518
+msgctxt "AshItems,Ash_Bedroll.Name"
+msgid "Schlafrolle"
+msgstr "Bedroll"
 
 #. Key:	Ash_BeeSkep.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_BeeSkep.Name_48_0C2E1CB24B48846B5E49308F12848518
@@ -17469,6 +17602,13 @@ msgctxt ",D01DC5F2401080F4E1BE3A8B218E9384"
 msgid "Campfire"
 msgstr ""
 
+#. Key:	Building_Chest.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Chest.Name_48_0C2E1CB24B48846B5E49308F12848518
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Chest.Name_48_0C2E1CB24B48846B5E49308F12848518
+msgctxt "AshItems,Building_Chest.Name"
+msgid "Kleine Truhe"
+msgstr "Kleine Truhe"
+
 #. Key:	2613B582457F4365D3612F8B536C8A2B
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_CompostBin.Name_48_0C2E1CB24B48846B5E49308F12848518
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_CompostBin.Name_48_0C2E1CB24B48846B5E49308F12848518
@@ -17881,6 +18021,13 @@ msgstr ""
 msgctxt ",B286D0CC4B8168664FFDF5A58CC426A2"
 msgid "Furnace"
 msgstr ""
+
+#. Key:	Building_Mannequin.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Mannequin.Name_48_0C2E1CB24B48846B5E49308F12848518
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Mannequin.Name_48_0C2E1CB24B48846B5E49308F12848518
+msgctxt "AshItems,Building_Mannequin.Name"
+msgid "Kleiderpuppe"
+msgstr "Kleiderpuppe"
 
 #. Key:	ECC0BBAB429F2CE92A7484A0FFD9A6B2
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Metaldoorlock.Name_48_0C2E1CB24B48846B5E49308F12848518
@@ -18344,6 +18491,13 @@ msgctxt ",FBC70AD04EDE0CEE1BF4AF88CB54E19F"
 msgid "Spiked Gate"
 msgstr ""
 
+#. Key:	Building_StorageChest.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_StorageChest.Name_48_0C2E1CB24B48846B5E49308F12848518
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_StorageChest.Name_48_0C2E1CB24B48846B5E49308F12848518
+msgctxt "AshItems,Building_StorageChest.Name"
+msgid "Große Truhe"
+msgstr "Large Chest"
+
 #. Key:	Build_Building_Totem_Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Totem.Description_30_95D6CFBE48E8219F079748A74ED04478
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Totem.Description_30_95D6CFBE48E8219F079748A74ED04478
@@ -18568,17 +18722,17 @@ msgctxt ",DE0BA63241E89BFFBCB63CB6D933C93B"
 msgid "- Hoho, great! I'll shake my bones! I'm so tired of standing here waiting for the right time. Come on, let's go deal with these bastards!"
 msgstr ""
 
-#. Key:	7A143A97451C70B8D3F9E3BEE3F21922
+#. Key:	816F58A745B8E45CDA2727BD4F3514B9
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ammo_Arrow.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ammo_Arrow.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",7A143A97451C70B8D3F9E3BEE3F21922"
+msgctxt ",816F58A745B8E45CDA2727BD4F3514B9"
 msgid "A basic arrow with a flint arrowhead. If it doesn't break, you can recover your ammo."
 msgstr "A basic arrow with a flint arrowhead. If it doesn't break, you can pick it up again."
 
-#. Key:	8857BF784690CB06332B6C9CB6511769
+#. Key:	9C38397C40D113D40113EDB0E42099D7
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ammo_Arrow.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ammo_Arrow.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",8857BF784690CB06332B6C9CB6511769"
+msgctxt ",9C38397C40D113D40113EDB0E42099D7"
 msgid "Flint Arrow"
 msgstr ""
 
@@ -18743,13 +18897,6 @@ msgctxt "AshItems,Ash_Bedroll.Desc"
 msgid "Zusammengerollte Felle. Schlafen und Speichern in der Wildnis, aber kein fester Wiedereinstieg nach dem Tod."
 msgstr "Rolled-up hides. Sleep and save in the wild, but no fixed return point after death."
 
-#. Key:	Ash_Bedroll.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bedroll.Name_6_4BDAD3B24B564228353D28A42C703448
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bedroll.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt "AshItems,Ash_Bedroll.Name"
-msgid "Schlafrolle"
-msgstr "Bedroll"
-
 #. Key:	Ash_Beeswax.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Beeswax.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Beeswax.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -18889,6 +19036,20 @@ msgstr "An ancient bow of unknown origin. Its arrows fly far and strike deep."
 msgctxt "AshItems,Ash_Bow_Legend.Name"
 msgid "Legendärer Bogen"
 msgstr "Legendary Bow"
+
+#. Key:	Ash_Build_AlchemyTable.Desc
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_AlchemyTable.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_AlchemyTable.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
+msgctxt "AshItems,Ash_Build_AlchemyTable.Desc"
+msgid "Schreibtisch mit Destillierkolben, Mörser, Waage und Phiolen. Hier werden Kräuter zu Destillat und Tränken verarbeitet und Dünger angesetzt."
+msgstr "Schreibtisch mit Destillierkolben, Mörser, Waage und Phiolen. Hier werden Kräuter zu Destillat und Tränken verarbeitet und Dünger angesetzt."
+
+#. Key:	Ash_Build_AlchemyTable.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_AlchemyTable.Name_6_4BDAD3B24B564228353D28A42C703448
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_AlchemyTable.Name_6_4BDAD3B24B564228353D28A42C703448
+msgctxt "AshItems,Ash_Build_AlchemyTable.Name"
+msgid "Alchemiestation"
+msgstr "Alchemiestation"
 
 #. Key:	Ash_Build_Anvil.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Anvil.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21778,15 +21939,15 @@ msgstr "Wooden Handle"
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_HealthPotion_2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_HealthPotion_2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_HealthPotion_2.Desc"
-msgid "Kräftiger Auszug aus roten Blüten. Heilt sofort viel Leben."
-msgstr "A strong extract of red flowers. Heals a lot of health at once."
+msgid "Kräftiger Auszug aus Schafgarbe. Heilt sofort viel Leben."
+msgstr "A strong extract of yarrow. Heals a lot of health at once."
 
 #. Key:	Ash_HealthPotion_2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_HealthPotion_2.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_HealthPotion_2.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_HealthPotion_2.Name"
-msgid "Starker Heiltrank"
-msgstr "Strong Healing Potion"
+msgid "Mittlerer Heiltrank"
+msgstr "Medium Healing Potion"
 
 #. Key:	Ash_HealthPotion_3.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_HealthPotion_3.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21800,7 +21961,7 @@ msgstr "The strongest healing potion. Closes almost any wound at once."
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_HealthPotion_3.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_HealthPotion_3.Name"
 msgid "Großer Heiltrank"
-msgstr "Greater Healing Potion"
+msgstr "Large Healing Potion"
 
 #. Key:	Ash_Hemp.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Hemp.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -21884,7 +22045,7 @@ msgstr "The strongest herbal blend. Heals, strengthens and quenches thirst over 
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_HerbalPotion_3.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_HerbalPotion_3.Name"
 msgid "Großer Kräutertrank"
-msgstr "Greater Herbal Drink"
+msgstr "Large Herbal Potion"
 
 #. Key:	Ash_Honey.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Honey.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -23192,15 +23353,15 @@ msgstr "Sinew"
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_StaminaPotion_2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_StaminaPotion_2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 msgctxt "AshItems,Ash_StaminaPotion_2.Desc"
-msgid "Kräftiger Auszug aus blauen Blüten. Gibt sofort viel Ausdauer zurück."
-msgstr "A strong extract of blue flowers. Restores a lot of stamina at once."
+msgid "Kräftiger Auszug aus Brennnessel. Gibt sofort viel Ausdauer zurück."
+msgstr "A strong extract of nettle. Restores a lot of stamina at once."
 
 #. Key:	Ash_StaminaPotion_2.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_StaminaPotion_2.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_StaminaPotion_2.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_StaminaPotion_2.Name"
-msgid "Starker Ausdauertrank"
-msgstr "Strong Stamina Potion"
+msgid "Mittlerer Ausdauertrank"
+msgstr "Medium Stamina Potion"
 
 #. Key:	Ash_StaminaPotion_3.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_StaminaPotion_3.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -23214,7 +23375,7 @@ msgstr "The strongest stamina potion. Refills your strength almost completely."
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_StaminaPotion_3.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_StaminaPotion_3.Name"
 msgid "Großer Ausdauertrank"
-msgstr "Greater Stamina Potion"
+msgstr "Large Stamina Potion"
 
 #. Key:	Ash_Steel_Ingot.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Steel_Ingot.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -23418,13 +23579,6 @@ msgstr ""
 msgctxt "AshItems,Building_Chest.Desc"
 msgid "Aus Stöcken gebunden und mit Stroh gedeckt. Bietet zehn Plätze, mehr braucht es am Anfang nicht."
 msgstr "Tied from sticks and covered with straw. Holds ten slots; at the start you need no more."
-
-#. Key:	Building_Chest.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Chest.Name_6_4BDAD3B24B564228353D28A42C703448
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Chest.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt "AshItems,Building_Chest.Name"
-msgid "Kleine Truhe"
-msgstr "Kleine Truhe"
 
 #. Key:	734F8A054683571D881A5591A0624ACC
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_CompostBin.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -24273,13 +24427,6 @@ msgctxt "AshItems,Building_Mannequin.Desc"
 msgid "Holzpuppe auf einer Scheibe. Trägt die Kleidung, die du ihr anziehst, und jeder kann sie sehen."
 msgstr "Wooden mannequin on a disc. Wears the clothes you put on it, and anyone can see them."
 
-#. Key:	Building_Mannequin.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Mannequin.Name_6_4BDAD3B24B564228353D28A42C703448
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Mannequin.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt "AshItems,Building_Mannequin.Name"
-msgid "Kleiderpuppe"
-msgstr "Kleiderpuppe"
-
 #. Key:	C3753FD3409D0D3F6707888FF1299875
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Metaldoorlock.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Metaldoorlock.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -24427,13 +24574,6 @@ msgctxt "AshItems,Building_StorageChest.Desc"
 msgid "Schwere Truhe aus Hartholz mit Eisenbeschlägen. Bietet vierzig Plätze."
 msgstr "Heavy hardwood chest with iron fittings. Holds forty slots."
 
-#. Key:	Building_StorageChest.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_StorageChest.Name_6_4BDAD3B24B564228353D28A42C703448
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_StorageChest.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt "AshItems,Building_StorageChest.Name"
-msgid "Große Truhe"
-msgstr "Large Chest"
-
 #. Key:	Item_Building_Totem_Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Totem.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Totem.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -24546,17 +24686,17 @@ msgctxt ",07EC6DE4442FF955400FEA8D7722A6D0"
 msgid "Ancient knowledge"
 msgstr "Ancient Knowledge"
 
-#. Key:	D6A1DBF54E8CDC38B691B1B3B13B4FCB
+#. Key:	2ACB22074219E2D34B8B62BB87447F68
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Beet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Beet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",D6A1DBF54E8CDC38B691B1B3B13B4FCB"
+msgctxt ",2ACB22074219E2D34B8B62BB87447F68"
 msgid "Juicy and tasty beets that can be eaten raw or cooked."
 msgstr "Juicy and tasty turnips that can be eaten raw or cooked."
 
-#. Key:	163313434B03BA9A06F56A80F1234E1B
+#. Key:	36026E4E4486328244F1A39F60313B88
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Beet.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Beet.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",163313434B03BA9A06F56A80F1234E1B"
+msgctxt ",36026E4E4486328244F1A39F60313B88"
 msgid "Beet"
 msgstr "Turnip"
 
@@ -24574,17 +24714,17 @@ msgctxt ",61D928B844AF30C92885F789E237A191"
 msgid "Blue Flowers"
 msgstr ""
 
-#. Key:	5BE8A1614606AAEB29A1FE885A036A24
+#. Key:	D6680A38471B5A1336A3FF92F17DD849
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Cabbage.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Cabbage.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",5BE8A1614606AAEB29A1FE885A036A24"
+msgctxt ",D6680A38471B5A1336A3FF92F17DD849"
 msgid "A vitamin-rich vegetable. The least favorite treat of little pirates!"
 msgstr "A vitamin-rich vegetable that keeps well through the winter."
 
-#. Key:	53E5651F41B831AB316570BF2657E3F9
+#. Key:	DF2BFB4146DAD821F2B52C94140A505D
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Cabbage.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Cabbage.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",53E5651F41B831AB316570BF2657E3F9"
+msgctxt ",DF2BFB4146DAD821F2B52C94140A505D"
 msgid "Cabbage"
 msgstr ""
 
@@ -24644,17 +24784,17 @@ msgctxt ",B28FA6774B3FD887F26B358BF1A8313E"
 msgid "Charcoal"
 msgstr ""
 
-#. Key:	76197F604D6A7FD01FBF42A247CE3FD1
+#. Key:	AC0F7A514AD3037A24E091A91D710B80
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Corn.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Corn.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",76197F604D6A7FD01FBF42A247CE3FD1"
+msgctxt ",AC0F7A514AD3037A24E091A91D710B80"
 msgid "This grain plant grows best in open, fertile areas. It can be eaten by the cob but more clever chefs will think of other options."
 msgstr ""
 
-#. Key:	A3161AF2422543A1CF35BFA0480FC6B6
+#. Key:	1AAE016B405D68AD849A90ADDC926129
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Corn.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Corn.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",A3161AF2422543A1CF35BFA0480FC6B6"
+msgctxt ",1AAE016B405D68AD849A90ADDC926129"
 msgid "Corn"
 msgstr ""
 
@@ -24924,17 +25064,17 @@ msgctxt ",DE3D91074634648CFCEB96BCD136345B"
 msgid "Powder"
 msgstr ""
 
-#. Key:	54637187430561A4B712B2A0F8C5EA14
+#. Key:	A3123E4D4B71EB0CEA44A1B9EE4D3DDE
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Pumpkin.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Pumpkin.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",54637187430561A4B712B2A0F8C5EA14"
+msgctxt ",A3123E4D4B71EB0CEA44A1B9EE4D3DDE"
 msgid "Comes in handy for Halloween and cooking. But you can also eat it raw."
 msgstr "Keeps for a long time. Best cooked, but it can also be eaten raw."
 
-#. Key:	844D57544F8D0B02A35F94AB79BC4E88
+#. Key:	D04AFDAE45AB1984645EBEA91D9B71F3
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Pumpkin.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_Pumpkin.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",844D57544F8D0B02A35F94AB79BC4E88"
+msgctxt ",D04AFDAE45AB1984645EBEA91D9B71F3"
 msgid "Pumpkin"
 msgstr ""
 
@@ -24980,17 +25120,17 @@ msgctxt ",86F59EF54D2BD2446FF7D08B3FD690B8"
 msgid "Shredded blue flowers"
 msgstr "Shredded Blue Flowers"
 
-#. Key:	002363FD488A7BC85B98C790343A258E
+#. Key:	1A9838E34173CE1C7533B78681263C8D
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_ShreddedCorn.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_ShreddedCorn.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",002363FD488A7BC85B98C790343A258E"
+msgctxt ",1A9838E34173CE1C7533B78681263C8D"
 msgid "Shredded corn. Perfect food for chickens."
 msgstr ""
 
-#. Key:	56BDFE964C33876348C2BDB3EC53A4C9
+#. Key:	AC88277B42061364F017CFAE5B43F701
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_ShreddedCorn.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Component_ShreddedCorn.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",56BDFE964C33876348C2BDB3EC53A4C9"
+msgctxt ",AC88277B42061364F017CFAE5B43F701"
 msgid "Shredded Corn"
 msgstr ""
 
@@ -26184,17 +26324,17 @@ msgctxt "AshItems,Tool_IronHoe_Meister.Name"
 msgid "Eisenhacke (meisterhaft)"
 msgstr "Iron Hoe (Masterwork)"
 
-#. Key:	175090F14184040CAC455F89A7C3ED7E
+#. Key:	91228956484306D8CE258FB508D235B9
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Mallet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Mallet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",175090F14184040CAC455F89A7C3ED7E"
+msgctxt ",91228956484306D8CE258FB508D235B9"
 msgid "Sturdy wooden mallet. Used for repairing and improving buildings."
 msgstr ""
 
-#. Key:	45CDC5E34BD2504D580864B235657BE8
+#. Key:	D95F453C45F891028D5C5BAEC0D926C7
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Mallet.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Mallet.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",45CDC5E34BD2504D580864B235657BE8"
+msgctxt ",D95F453C45F891028D5C5BAEC0D926C7"
 msgid "Mallet"
 msgstr ""
 
@@ -26226,17 +26366,17 @@ msgctxt "AshItems,Tool_Mallet_Meister.Name"
 msgid "Mallet (meisterhaft)"
 msgstr "Mallet (Masterwork)"
 
-#. Key:	47B521524B544161B11C6C923CBD475B
+#. Key:	1268E9BF4737BC0B21BD4EBDCC5F3A81
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalHatchet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalHatchet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",47B521524B544161B11C6C923CBD475B"
+msgctxt ",1268E9BF4737BC0B21BD4EBDCC5F3A81"
 msgid "A sharp metal hatchet for harvesting wood from trees."
 msgstr ""
 
-#. Key:	B205458C47D523EDF948CBB4C3727557
+#. Key:	E0C534184CC584432060F283714FB540
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalHatchet.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalHatchet.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",B205458C47D523EDF948CBB4C3727557"
+msgctxt ",E0C534184CC584432060F283714FB540"
 msgid "Metal Hatchet"
 msgstr ""
 
@@ -26268,17 +26408,17 @@ msgctxt "AshItems,Tool_MetalHatchet_Meister.Name"
 msgid "Metal Hatchet (meisterhaft)"
 msgstr "Metal Hatchet (Masterwork)"
 
-#. Key:	F3BFAC0F44331A648F55F182950455E1
+#. Key:	9DA14FE14FA897595A294B8350390A70
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalPickaxe.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalPickaxe.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",F3BFAC0F44331A648F55F182950455E1"
+msgctxt ",9DA14FE14FA897595A294B8350390A70"
 msgid "A large metal pickaxe for harvesting stone, flint, ore and etc."
 msgstr "A large metal pickaxe for mining stone, flint, ore and more."
 
-#. Key:	71772E78440DD05839CD8A9720A53469
+#. Key:	161E79684D18E4DCD8AD708C0DB85C1A
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalPickaxe.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_MetalPickaxe.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",71772E78440DD05839CD8A9720A53469"
+msgctxt ",161E79684D18E4DCD8AD708C0DB85C1A"
 msgid "Metal Pickaxe"
 msgstr ""
 
@@ -26310,31 +26450,31 @@ msgctxt "AshItems,Tool_MetalPickaxe_Meister.Name"
 msgid "Metal Pickaxe (meisterhaft)"
 msgstr "Metal Pickaxe (Masterwork)"
 
-#. Key:	158E244B4D8DEEC29DB8DE88E8683CF6
+#. Key:	7A0A43754A8C1452A46804BA7D4F440D
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SharpStone.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SharpStone.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",158E244B4D8DEEC29DB8DE88E8683CF6"
+msgctxt ",7A0A43754A8C1452A46804BA7D4F440D"
 msgid "A sharp stone for harvesting resources."
 msgstr ""
 
-#. Key:	B9F1E92A4E9A1BF62FF6E0BA6BC0FDB1
+#. Key:	AF15EEA040C291177FC7088446E63309
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SharpStone.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_SharpStone.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",B9F1E92A4E9A1BF62FF6E0BA6BC0FDB1"
+msgctxt ",AF15EEA040C291177FC7088446E63309"
 msgid "Sharp Stone"
 msgstr ""
 
-#. Key:	178D84644BE238933B8BB7B9AAC4F965
+#. Key:	543CFB5B4391A2BB29BDC6B592DD6CBC
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Shovel.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Shovel.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",178D84644BE238933B8BB7B9AAC4F965"
+msgctxt ",543CFB5B4391A2BB29BDC6B592DD6CBC"
 msgid "Handy old shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand."
 msgstr ""
 
-#. Key:	5CD521154EDAB55FE468ABB9F5AD5D40
+#. Key:	09BF80FC434DD80E19430EA391B081FB
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Shovel.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_Shovel.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",5CD521154EDAB55FE468ABB9F5AD5D40"
+msgctxt ",09BF80FC434DD80E19430EA391B081FB"
 msgid "Shovel"
 msgstr ""
 
@@ -26576,17 +26716,17 @@ msgctxt "AshItems,Tool_SteelShovel_Meister.Name"
 msgid "Stahlschaufel (meisterhaft)"
 msgstr "Steel Shovel (Masterwork)"
 
-#. Key:	AB25F9FF416416075404898C93032EAB
+#. Key:	B8A4C71E47E27D8660701DAADD6A202B
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneHatchet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneHatchet.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",AB25F9FF416416075404898C93032EAB"
+msgctxt ",B8A4C71E47E27D8660701DAADD6A202B"
 msgid "A sharp stone hatchet for harvesting wood from trees."
 msgstr ""
 
-#. Key:	E67246764585C4096A1E5F9D28AB0A3E
+#. Key:	52373A71411C3CBDB8B684B5310D0FE2
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneHatchet.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneHatchet.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",E67246764585C4096A1E5F9D28AB0A3E"
+msgctxt ",52373A71411C3CBDB8B684B5310D0FE2"
 msgid "Stone Hatchet"
 msgstr ""
 
@@ -26618,17 +26758,17 @@ msgctxt "AshItems,Tool_StoneHatchet_Meister.Name"
 msgid "Stone Hatchet (meisterhaft)"
 msgstr "Stone Hatchet (Masterwork)"
 
-#. Key:	CFD05B074A5B7436F112E2A5FDEFACBF
+#. Key:	50BF6F1849B7DF556558BA8BE4734450
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StonePickaxe.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StonePickaxe.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",CFD05B074A5B7436F112E2A5FDEFACBF"
+msgctxt ",50BF6F1849B7DF556558BA8BE4734450"
 msgid "A large stone pickaxe for harvesting stone, flint, ore and etc."
 msgstr "A large stone pickaxe for mining stone, flint, ore and more."
 
-#. Key:	BF5B37934E06A3877B718F92E1D6FE7D
+#. Key:	F730C7424921F303698372905F07F980
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StonePickaxe.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StonePickaxe.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",BF5B37934E06A3877B718F92E1D6FE7D"
+msgctxt ",F730C7424921F303698372905F07F980"
 msgid "Stone Pickaxe"
 msgstr ""
 
@@ -26660,17 +26800,17 @@ msgctxt "AshItems,Tool_StonePickaxe_Meister.Name"
 msgid "Stone Pickaxe (meisterhaft)"
 msgstr "Stone Pickaxe (Masterwork)"
 
-#. Key:	96C2257F4AF52E2A8361D09A962216EC
+#. Key:	A2D8689841B5775D1E41B59A43FACDE3
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneShovel.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneShovel.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",96C2257F4AF52E2A8361D09A962216EC"
+msgctxt ",A2D8689841B5775D1E41B59A43FACDE3"
 msgid "Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand."
 msgstr ""
 
-#. Key:	D23D722B48F3A336A2ADC791A5EFE885
+#. Key:	CB635BB8483C83F63815F5B66B07F3F3
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneShovel.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Tool_StoneShovel.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",D23D722B48F3A336A2ADC791A5EFE885"
+msgctxt ",CB635BB8483C83F63815F5B66B07F3F3"
 msgid "Stone Shovel"
 msgstr ""
 
@@ -26716,19 +26856,19 @@ msgctxt ",F5297F0747A80D281DA8048DBA7BD1E6"
 msgid "Banana"
 msgstr ""
 
-#. Key:	39D684FB46A6926844DA8399417A0539
+#. Key:	Usable_BlueDrink.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_BlueDrink.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_BlueDrink.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",39D684FB46A6926844DA8399417A0539"
-msgid "A drink made from blue flowers. Restores stamina."
-msgstr ""
+msgctxt "AshItems,Usable_BlueDrink.Desc"
+msgid "Milder Auszug aus Brennnessel. Gibt sofort etwas Ausdauer zurück."
+msgstr "A mild extract of nettle. Restores some stamina at once."
 
-#. Key:	FC64E43D40426E6420F6788D1B5AD414
+#. Key:	Usable_BlueDrink.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_BlueDrink.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_BlueDrink.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",FC64E43D40426E6420F6788D1B5AD414"
-msgid "Blue drink"
-msgstr "Blue Drink"
+msgctxt "AshItems,Usable_BlueDrink.Name"
+msgid "Kleiner Ausdauertrank"
+msgstr "Small Stamina Potion"
 
 #. Key:	2225E7EA4407DB2A321EF59D1C63A20E
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Bookofknowledge.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -26758,17 +26898,17 @@ msgctxt ",97DD165241316F0D39FA37839963F34B"
 msgid "Burned Crab Meat"
 msgstr ""
 
-#. Key:	7B7304A246BA6FE479C0D58DD5F97B9B
+#. Key:	4B84228543E1C1DD6724B898CCFC9F36
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_BurnedMeat.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_BurnedMeat.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",7B7304A246BA6FE479C0D58DD5F97B9B"
+msgctxt ",4B84228543E1C1DD6724B898CCFC9F36"
 msgid "Crispy crust. Inedible."
 msgstr "Charred. Barely sates hunger and upsets the stomach."
 
-#. Key:	E6AFCCFB4E58B4B7031623B46D68AA81
+#. Key:	D8591B6246410AE14D5120851D7DF62F
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_BurnedMeat.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_BurnedMeat.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",E6AFCCFB4E58B4B7031623B46D68AA81"
+msgctxt ",D8591B6246410AE14D5120851D7DF62F"
 msgid "Burned meat"
 msgstr "Burned Meat"
 
@@ -26800,31 +26940,31 @@ msgctxt ",9EEF801F4510A7668AD915AD8455FA00"
 msgid "Cooked Crab Meat"
 msgstr ""
 
-#. Key:	ADDBB092425CFE9D30D070A34F4221B8
+#. Key:	08E6BF9F49324198A387CFA88851C3D2
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedFish_1.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedFish_1.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",ADDBB092425CFE9D30D070A34F4221B8"
+msgctxt ",08E6BF9F49324198A387CFA88851C3D2"
 msgid "Sates your hunger and provides health while being digested."
 msgstr ""
 
-#. Key:	501677B94DEB407532474EA20A63A1AA
+#. Key:	A52AB3564AE6CB9994F39C94868AE1CF
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedFish_1.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedFish_1.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",501677B94DEB407532474EA20A63A1AA"
+msgctxt ",A52AB3564AE6CB9994F39C94868AE1CF"
 msgid "Cooked Blue Fish"
 msgstr "Cooked Trout"
 
-#. Key:	25050C644549F47F1E106AA1D85D9042
+#. Key:	A752FE314B44B64139B7F18516BA3E0E
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedFish_2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedFish_2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",25050C644549F47F1E106AA1D85D9042"
+msgctxt ",A752FE314B44B64139B7F18516BA3E0E"
 msgid "Sates your hunger and provides health while being digested."
 msgstr ""
 
-#. Key:	BD9C916546F81E4CD41EDE9CF51F0053
+#. Key:	C60D7D284F185BC99637E2865135BD8D
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedFish_2.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedFish_2.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",BD9C916546F81E4CD41EDE9CF51F0053"
+msgctxt ",C60D7D284F185BC99637E2865135BD8D"
 msgid "Cooked Orange Fish"
 msgstr "Cooked Perch"
 
@@ -26856,17 +26996,17 @@ msgctxt ",6588B26B493A2AE5528D5BA5B7C5D26A"
 msgid "Cooked Striped Fish"
 msgstr ""
 
-#. Key:	24147CD5430BF38650DFF9B0299E30E7
+#. Key:	15F94B0D469BDD40679DA783C9C0E2DE
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedMeat.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedMeat.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",24147CD5430BF38650DFF9B0299E30E7"
+msgctxt ",15F94B0D469BDD40679DA783C9C0E2DE"
 msgid "Sates your hunger and provides health while being digested."
 msgstr ""
 
-#. Key:	B3D79F6A4C53EB1C7AFA3B8088487D59
+#. Key:	E14C21044849124AE81AF8AD6AD3218D
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedMeat.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_CookedMeat.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",B3D79F6A4C53EB1C7AFA3B8088487D59"
+msgctxt ",E14C21044849124AE81AF8AD6AD3218D"
 msgid "Cooked meat"
 msgstr "Cooked Meat"
 
@@ -26884,45 +27024,45 @@ msgctxt ",6BCD7E3542E85CFBDFB5E08DDAA375EB"
 msgid "Distilled Essence"
 msgstr ""
 
-#. Key:	922F13FA4714F64E4A080FAD03CF4631
+#. Key:	486ABD524DA11983A50AB4B2ED543439
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Egg.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Egg.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",922F13FA4714F64E4A080FAD03CF4631"
+msgctxt ",486ABD524DA11983A50AB4B2ED543439"
 msgid "Chicken egg. A chicken can grow out of it under certain conditions."
 msgstr ""
 
-#. Key:	FE6119774540B67840E6E68F5EECEE85
+#. Key:	52DE752A430EDAA99E39FEBCC35793B1
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Egg.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Egg.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",FE6119774540B67840E6E68F5EECEE85"
+msgctxt ",52DE752A430EDAA99E39FEBCC35793B1"
 msgid "Egg"
 msgstr ""
 
-#. Key:	348519474862229748B764AF961AC116
+#. Key:	6CD09F724C7DEDA5B60185B0A19E6235
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Fish_1.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Fish_1.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",348519474862229748B764AF961AC116"
+msgctxt ",6CD09F724C7DEDA5B60185B0A19E6235"
 msgid "Eating raw fish will sate hunger, but is unhealthy for humans."
 msgstr ""
 
-#. Key:	B09A564649B03AAA89EF7FA53682314F
+#. Key:	6D86908245D82FEB5DD1669A3A49F6E6
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Fish_1.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Fish_1.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",B09A564649B03AAA89EF7FA53682314F"
+msgctxt ",6D86908245D82FEB5DD1669A3A49F6E6"
 msgid "Blue Fish"
 msgstr "Trout"
 
-#. Key:	E1E811564FAB2390AFADF79F9E54F6C8
+#. Key:	98F2E7234D9B8A9F5BF466B396DAA279
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Fish_2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Fish_2.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",E1E811564FAB2390AFADF79F9E54F6C8"
+msgctxt ",98F2E7234D9B8A9F5BF466B396DAA279"
 msgid "Eating raw fish will sate hunger, but is unhealthy for humans."
 msgstr ""
 
-#. Key:	0F1EB35741DF3E78BAE452BEC71502E1
+#. Key:	303BBE1F478A1E4CC4CA318E635BE05D
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Fish_2.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Fish_2.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",0F1EB35741DF3E78BAE452BEC71502E1"
+msgctxt ",303BBE1F478A1E4CC4CA318E635BE05D"
 msgid "Orange Fish"
 msgstr "Perch"
 
@@ -26968,19 +27108,19 @@ msgctxt ",D2B5EEDF4A9887951E18CD8018A4DC8F"
 msgid "Fishing Rod"
 msgstr ""
 
-#. Key:	25AE0CBF4FE16FD887B1F7918AF3C048
+#. Key:	Usable_FortifiedHerbalDrink.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_FortifiedHerbalDrink.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_FortifiedHerbalDrink.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",25AE0CBF4FE16FD887B1F7918AF3C048"
-msgid "A richer blend of herbs. Restores even more health and thirst."
-msgstr ""
+msgctxt "AshItems,Usable_FortifiedHerbalDrink.Desc"
+msgid "Eine reichhaltigere Kräutermischung. Stellt noch mehr Leben her und stillt mehr Durst."
+msgstr "A richer blend of herbs. Restores even more health and thirst."
 
-#. Key:	FDC0D3874EE9F0BC56ACC3B8033CCECC
+#. Key:	Usable_FortifiedHerbalDrink.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_FortifiedHerbalDrink.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_FortifiedHerbalDrink.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",FDC0D3874EE9F0BC56ACC3B8033CCECC"
-msgid "Fortified Herbal Drink"
-msgstr ""
+msgctxt "AshItems,Usable_FortifiedHerbalDrink.Name"
+msgid "Mittlerer Kräutertrank"
+msgstr "Medium Herbal Potion"
 
 #. Key:	67CC4D274B436877AFE3C4AEC4FDAFC2
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_HalfCoconut.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -26996,31 +27136,31 @@ msgctxt ",CF898DE94DE73990167D1C88B1E2A5F6"
 msgid "Half of coconut"
 msgstr "Half a Coconut"
 
-#. Key:	681AA5D4481D62FF6E7D7180EBE0E72F
+#. Key:	Usable_HerbalDrink.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_HerbalDrink.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_HerbalDrink.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",681AA5D4481D62FF6E7D7180EBE0E72F"
-msgid "A warming drink made from forest herbs. Restores health and quenches thirst."
-msgstr ""
+msgctxt "AshItems,Usable_HerbalDrink.Desc"
+msgid "Ein wärmender Trank aus Waldkräutern. Stellt Leben wieder her und stillt den Durst."
+msgstr "A warming drink made from forest herbs. Restores health and quenches thirst."
 
-#. Key:	2D962E1B4BB942A5BE759BAE02F20F84
+#. Key:	Usable_HerbalDrink.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_HerbalDrink.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_HerbalDrink.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",2D962E1B4BB942A5BE759BAE02F20F84"
-msgid "Herbal Drink"
-msgstr ""
+msgctxt "AshItems,Usable_HerbalDrink.Name"
+msgid "Kleiner Kräutertrank"
+msgstr "Small Herbal Potion"
 
-#. Key:	57158C194328BE59D5A5688998F77B76
+#. Key:	136D5B9C487ED4ED38E94EBC2DACB14D
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Pepper.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Pepper.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",57158C194328BE59D5A5688998F77B76"
+msgctxt ",136D5B9C487ED4ED38E94EBC2DACB14D"
 msgid "Hot red pepper."
 msgstr ""
 
-#. Key:	8599C30D402E4BAF5088CA9DD9A4BA2E
+#. Key:	F0DD8FC24D0B3BC715293C8F0B81CC25
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Pepper.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Pepper.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",8599C30D402E4BAF5088CA9DD9A4BA2E"
+msgctxt ",F0DD8FC24D0B3BC715293C8F0B81CC25"
 msgid "Pepper"
 msgstr ""
 
@@ -27038,33 +27178,33 @@ msgctxt ",5BF56D634214DB14F44C108E9E032DD6"
 msgid "Raw Crab Meat"
 msgstr ""
 
-#. Key:	AD22D7804D9FC90C7219BEA151914779
+#. Key:	C727FC154C29A6B7E2B599A4AAA79122
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_RawMeat.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_RawMeat.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",AD22D7804D9FC90C7219BEA151914779"
+msgctxt ",C727FC154C29A6B7E2B599A4AAA79122"
 msgid "Eating raw food will sate hunger, but is unhealthy for humans."
 msgstr ""
 
-#. Key:	575859114746975E40B7708B46B8D058
+#. Key:	F48DAF134BA21CB12C21F38ACBCCA3BD
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_RawMeat.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_RawMeat.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",575859114746975E40B7708B46B8D058"
+msgctxt ",F48DAF134BA21CB12C21F38ACBCCA3BD"
 msgid "Raw Meat"
 msgstr ""
 
-#. Key:	563C91DE4277D8650809558562D6B1FB
+#. Key:	Usable_RedDrink.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_RedDrink.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_RedDrink.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",563C91DE4277D8650809558562D6B1FB"
-msgid "A drink made from red flowers. Restores health."
-msgstr ""
+msgctxt "AshItems,Usable_RedDrink.Desc"
+msgid "Milder Auszug aus Schafgarbe. Heilt sofort etwas Leben."
+msgstr "A mild extract of yarrow. Heals some health at once."
 
-#. Key:	1C18B2E34CA95726EDADF092CA0AD7C5
+#. Key:	Usable_RedDrink.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_RedDrink.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_RedDrink.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",1C18B2E34CA95726EDADF092CA0AD7C5"
-msgid "Red drink"
-msgstr "Red Drink"
+msgctxt "AshItems,Usable_RedDrink.Name"
+msgid "Kleiner Heiltrank"
+msgstr "Small Healing Potion"
 
 #. Key:	7F6356584D7938B9420E02A314C3FFEA
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_Scrollofknowledge.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -27136,17 +27276,17 @@ msgctxt ",1FF3317E474A7B8CB3F1D99A8AAAE297"
 msgid "Spoiled Crab Meat"
 msgstr ""
 
-#. Key:	B7CAC5EC446FFDE56F664E9728E81401
+#. Key:	31C8466C4368C19F91CEF5A7D5456C60
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_SpoiledMeat.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_SpoiledMeat.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",B7CAC5EC446FFDE56F664E9728E81401"
+msgctxt ",31C8466C4368C19F91CEF5A7D5456C60"
 msgid "Eww... do not eat.This must have a use, right?"
 msgstr "Eww... do not eat. Surely it's good for something?"
 
-#. Key:	8C23791B48259EB6282C4794064F960E
+#. Key:	8C2D86FB4CFE106D2477C1A8B25B8FF7
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_SpoiledMeat.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Usable_SpoiledMeat.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",8C23791B48259EB6282C4794064F960E"
+msgctxt ",8C2D86FB4CFE106D2477C1A8B25B8FF7"
 msgid "Spoiled meat"
 msgstr "Spoiled Meat"
 
@@ -27346,17 +27486,17 @@ msgctxt ",A6B416DC420452B7B7462BBC88949E95"
 msgid "Bone Arm"
 msgstr ""
 
-#. Key:	088B8E4B4B16CDBCECA9D5834AC5335F
+#. Key:	4415A756439975C31CD934962C921028
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bow.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bow.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",088B8E4B4B16CDBCECA9D5834AC5335F"
+msgctxt ",4415A756439975C31CD934962C921028"
 msgid "Masters of the bow often is more dangerous than a man with a rifle."
 msgstr "A master of the bow is often more dangerous than a man with a rifle."
 
-#. Key:	6512D69B4449FC6253980C83351C4993
+#. Key:	8064CD5943EC063857D74D980DF4ECE1
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bow.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Bow.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",6512D69B4449FC6253980C83351C4993"
+msgctxt ",8064CD5943EC063857D74D980DF4ECE1"
 msgid "Bow"
 msgstr ""
 
@@ -27514,17 +27654,17 @@ msgctxt ",27DC098D48B0994C6D153595806DA44D"
 msgid "Grenade Launcher"
 msgstr ""
 
-#. Key:	C5EA1F444D470F029617AEB7AC598C00
+#. Key:	80B5E13C4C7F0C0619C8979174B7C23B
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Axe.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Axe.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",C5EA1F444D470F029617AEB7AC598C00"
+msgctxt ",80B5E13C4C7F0C0619C8979174B7C23B"
 msgid "Reliable and very heavy metal boarding axe."
 msgstr ""
 
-#. Key:	39DC46D94CE9B3D29B1C53A6BD232C88
+#. Key:	8299A2A343C7EF5E52A912A7716251CC
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Axe.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Metal_Axe.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",39DC46D94CE9B3D29B1C53A6BD232C88"
+msgctxt ",8299A2A343C7EF5E52A912A7716251CC"
 msgid "Metal Axe"
 msgstr ""
 
@@ -27696,17 +27836,17 @@ msgctxt ",D3A2D7CF44F7B701796F7BA343B949EC"
 msgid "Starfish Axe"
 msgstr ""
 
-#. Key:	8BB831E242B938AC4C16898F85FD3DE3
+#. Key:	67BFD7754D56778BA32A9B9D4D8E8FBD
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",8BB831E242B938AC4C16898F85FD3DE3"
+msgctxt ",67BFD7754D56778BA32A9B9D4D8E8FBD"
 msgid "Metal curved sword. The undisputed ruler of short-range combat."
 msgstr ""
 
-#. Key:	1CDB980249AE8FB608D0C88E3C5CA8B1
+#. Key:	A64F6DEB4BA116286D35E98F46D27893
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Sword.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",1CDB980249AE8FB608D0C88E3C5CA8B1"
+msgctxt ",A64F6DEB4BA116286D35E98F46D27893"
 msgid "Curved Sword"
 msgstr ""
 
@@ -27850,31 +27990,31 @@ msgctxt ",CB8657594225A2D313940FA3F37BC026"
 msgid "Throwing Blade"
 msgstr ""
 
-#. Key:	508CA32F4F6ACEAAA4DCC88DBB24FA8B
+#. Key:	CBAE5EFE464E30A695A1998913BB6148
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Torch.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Torch.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",508CA32F4F6ACEAAA4DCC88DBB24FA8B"
+msgctxt ",CBAE5EFE464E30A695A1998913BB6148"
 msgid "Your best friend in the dark. Handmade one. Provides light."
 msgstr "Your best friend in the dark. Handmade. Gives light."
 
-#. Key:	5D542D8B40A672BDCC3AA5A58A21C888
+#. Key:	53CA12234A29FFF9DEBCB797A5437A70
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Torch.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_Torch.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",5D542D8B40A672BDCC3AA5A58A21C888"
+msgctxt ",53CA12234A29FFF9DEBCB797A5437A70"
 msgid "Torch"
 msgstr ""
 
-#. Key:	69836FF34876168BB42FDAA71EE66F1B
+#. Key:	8E3FF488425FF60065E8BAB0DBF0A731
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_WoodenSpear.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_WoodenSpear.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
-msgctxt ",69836FF34876168BB42FDAA71EE66F1B"
+msgctxt ",8E3FF488425FF60065E8BAB0DBF0A731"
 msgid "Simple wooden spear. An easily made melee weapon."
 msgstr ""
 
-#. Key:	7FB42092459DEEBC42784AB29E267F00
+#. Key:	DFA405AC40D95E4F871E10A6D5F2942C
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_WoodenSpear.Name_6_4BDAD3B24B564228353D28A42C703448
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Weapon_WoodenSpear.Name_6_4BDAD3B24B564228353D28A42C703448
-msgctxt ",7FB42092459DEEBC42784AB29E267F00"
+msgctxt ",DFA405AC40D95E4F871E10A6D5F2942C"
 msgid "Wooden Spear"
 msgstr ""
 

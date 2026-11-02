@@ -16,6 +16,7 @@ Auto Start Build Mode: {AutoStartBuildMode}
 Grid Mode: {GridMode}
 Props Grid Mode: {PropsGridMode}
 Displayed Floor: {DisplayedFloor}",,fehlt,/Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent.BP_BuildingComponent_C:GetDebugInformation [Script Bytecode]
+"Schreibtisch mit Destillierkolben, Mörser, Waage und Phiolen. Hier werden Kräuter zu Destillat und Tränken verarbeitet und Dünger angesetzt.",fehlt,,/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_AlchemyTable.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 Island... this is our home for now. A kind of pause before the big journey. Your journey…,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
 "You've had some rest, now take time to meet the locals. There's no rush.",,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred
 I don't have any new tasks for you right now.,,fehlt,/Game/EasySurvivalRPG/Blueprints/Dialogues/Demo/ST_Dialogue_Fred.ST_Dialogue_Fred

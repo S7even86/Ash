@@ -221,3 +221,10 @@ AlchemicalCauldron_Fertilizer,g25,AlchemyTable
 AlchemicalCauldron_DistilledEssence,g22,AlchemyTable
 AlchemicalCauldron_HerbalDrink,g22,AlchemyTable
 AlchemicalCauldron_FHerbalDrink,g22,AlchemyTable
+Ash_Recipe_HealthPotion_1,g22,AlchemyTable
+Ash_Recipe_HealthPotion_2,g22,AlchemyTable
+Ash_Recipe_HealthPotion_3,g22,AlchemyTable
+Ash_Recipe_StaminaPotion_1,g22,AlchemyTable
+Ash_Recipe_StaminaPotion_2,g22,AlchemyTable
+Ash_Recipe_StaminaPotion_3,g22,AlchemyTable
+Ash_Recipe_HerbalPotion_3,g22,AlchemyTable
