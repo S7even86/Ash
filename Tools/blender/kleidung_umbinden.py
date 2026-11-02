@@ -375,6 +375,13 @@ def gewichte_feld(o):
     for v in o.data.vertices:
         for ge in v.groups:
             w[v.index, ge.group] = ge.weight
+    if "aermel_eng" in opt:   # Ärmelende folgt dem Unterarm, nicht der Hand (sonst zieht das Handgelenk es zum Schlauch)
+        for s_ in "lr":
+            if f"lowerarm_twist_02_{s_}" in namen:
+                ziel_ = namen.index(f"lowerarm_twist_02_{s_}")
+                for j, x in enumerate(namen):
+                    if x.endswith("_" + s_) and x.split("_")[0] in ("hand", "thumb", "index", "middle", "ring", "pinky", "wrist"):
+                        w[:, ziel_] += w[:, j]; w[:, j] = 0
     g, belegt, lo = feld_gitter(co, w, 0.015, 8)
     w = abtasten(g, lo, 0.015, co)
     for gr in list(o.vertex_groups):
@@ -457,6 +464,22 @@ if "aermel_spiegeln" in opt:
             l[uvl].uv = u
     print("UMB Ärmel gespiegelt:", len(wahl), "Flächen, links weg", len(lf))
     bm.to_mesh(hm.data); bm.free(); hm.data.update()
+# aermel_eng=<k> (02.11., S7even: Ärmel bläht sich im Bogenzug): Ärmelstoff um den Faktor k näher an die Haut (0,5 = halber Abstand), als stetiges Feld.
+# Weit vom Knochen liegender Stoff schwingt beim Beugen weit aus; dazu hängt das Ärmelende in gewichte_feld nicht mehr an der Hand.
+if "aermel_eng" in opt:
+    kb_ = BVHTree.FromPolygons(welt(koerper), [list(p.vertices) for p in koerper.data.polygons])
+    co_ = stueck_punkte(); d_ = np.zeros_like(co_); k_e = float(opt["aermel_eng"])
+    for i, p in enumerate(co_):
+        f = min(1.0, max(0.0, (abs(p[0]) - 0.26) / 0.06))
+        if f > 0:
+            ort = kb_.find_nearest(Vector(p))[0]
+            if ort is not None:
+                d_[i] = (np.array(ort[:]) - p) * (1 - k_e) * f
+    m_ = np.linalg.norm(d_, axis=1) > 0
+    g_, b_, lo_ = feld_gitter(co_[m_], d_[m_].astype(np.float32), 0.01, 10)
+    g_ *= np.clip(b_ / 0.08, 0, 1)[..., None]
+    stuecke_verschieben(abtasten(g_, lo_, 0.01, co_))
+    print("UMB Ärmel enger:", int(m_.sum()), "Punkte, größter Weg mm", round(float(np.linalg.norm(d_, axis=1).max()) * 1000, 1))
 if FELD:
     zl = []
     for ziel in ziele:
