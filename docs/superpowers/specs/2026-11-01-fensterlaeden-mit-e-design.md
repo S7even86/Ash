@@ -95,7 +95,7 @@ Ersatzweg, falls der Nachrichten-Knoten nicht geht oder der Gast das falsche Tei
 - Neu `Tools/check_laden.py`, Teil `laden`, mit zwei Spielern und echter Taste im Gast-Fenster: Strahl von beiden Seiten trifft den Griff, E öffnet und schließt, Wand und Nachbarteile bleiben setzbar. Gast tritt bei offenem Laden bei, Gast geht über 150 m weg und zurück. Stroh-Fenster offen aufwerten, danach E. Beide Fenster-Stufen schwenken nach außen, je ein Bild.
 - `Tools/check_laden.py`, Teil `stall`, mit zwei Spielern: E schaltet jeden Laden einzeln und jede Doppeltür, auch die oberen Läden vom Boden aus, E auf die offene Tür schließt, E von innen öffnet, E daneben öffnet das Stall-Fenster, ohne E bleibt bei 1 m Abstand alles zu. Gegenprobe: Andere Ziele und die Stallwand bleiben bei 3 m Reichweite.
 - Umstellen, weil sie die Automatik voraussetzen: `check_stall_holz.py`, `check_stall_rueckgabe.py`, `check_gehege_bau.py` Teil `durch`.
-- `L_AshTests_V2`: im Hof Bauen je Stufe eine Fensterwand mit Läden, Schild und Prüfpunkt dazu. Die Ställe `V2_Zucht_<Art>` (Prüfpunkte `V2_zucht_<Art>_P`) erben die Änderung.
+- `L_AshTests_V2`: im Hof Bauen je Stufe eine Fensterwand mit Läden, Schild und Prüfpunkt dazu. Die Ställe `V2_Zucht` (Prüfpunkte `V2_zucht_P`) erben die Änderung.
 - Handtests samt Seiten: Tiere Punkt 16 (dort steht „näher als 4 m“). Bauteile Punkt 6: Ein offener Laden sperrt den zweiten an der kleinen Holz-Fensterwand nicht mehr, das bleibt so. Die Vorbereitung dort auf `L_AshTests_V2` ändern, falls Platz 22 das nicht erledigt.
 
 ## Was nicht dazugehört

@@ -25,8 +25,8 @@ KUESTE_X0, KUESTE_X1, KUESTE_TIEF = 160, 200, -8.0       # Strand fällt von x 1
 FLUSS_X0 = -170                                          # Fluss beginnt westlich hinter dem Landschaftsrand
 def fluss_y(x): return 138 + 5 * math.sin(2 * math.pi * (x - FLUSS_X0) / 120)   # Mittellinie, leichte S-Kurve
 def fluss_h(d):                                          # Höhe (m) im Abstand d (m) von der Mittellinie: Bett −3 m, Spiegel bei d 8 m, Ufer bis d 11 m
-    if d <= 5: return -3.0
-    if d <= 8: return -3.0 + 2.5 * (1 - math.cos((d - 5) / 3 * math.pi)) / 2
+    if d <= 2: return -3.0                               # 02.11. Böschung ab d 2 statt d 5: vorher rund 52°, die Figur kam nicht an Land (check_ufer.py); jetzt rund 33°
+    if d <= 8: return -3.0 + 2.5 * (1 - math.cos((d - 2) / 6 * math.pi)) / 2
     if d <= 11: return -0.5 + 0.5 * (1 - math.cos((d - 8) / 3 * math.pi)) / 2
     return 0.0
 def kueste_h(x):

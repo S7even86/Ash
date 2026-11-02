@@ -1,6 +1,7 @@
-# Testkarte V2 (Tier-Kapitel, Regel „Testkarte mitziehen“; seit 31.10. Gehege): je Tierart ein fertiges Gehege auf der östlichen Tierwiese mit Stall, Trog, Zaunring und Tor, Startpaar, Schild und Prüfpunkt V2_zucht_<Art>_P.
-# Beim Huhn steht zusätzlich ein Trog außerhalb (V2_Trog_Aussen) als Gegenprobe. Dazu eine Kiste mit Futter, Stall, Zäunen, Tor und Trögen zum eigenen Bauen.
-# Ersetzt beim erneuten Lauf nur Ordner V2/Neu/Zucht. Aufruf im Editor: Tools/ue_remote.py G:/Game/Tools/testkarte_v2/zucht.py   → Log ASH-ZUCHTKARTE
+# Testkarte V2 (Tier-Kapitel, Regel „Testkarte mitziehen“; seit 02.11. ein Stall, S7even): ein Stall auf der östlichen Tierwiese, Gehege 33 × 48 m am Ende der Oststraße, je Art ein Paar, Trog, Zaunring und Tor, Schild und Prüfpunkt V2_zucht_P.
+# Die Spielregel lässt höchstens 30 m von der Stallmitte bis zum Zaun zu (MissGehege in Tools/add_wolf.mjs), darum nicht 40 × 60 m: Ecke hier 29,1 m.
+# Vor dem Tor steht zusätzlich ein Trog außerhalb (V2_Trog_Aussen) als Gegenprobe. Dazu eine Kiste mit Futter, Stall, Zäunen, Tor und Trögen zum eigenen Bauen.
+# Ersetzt beim erneuten Lauf nur Ordner V2/Neu/Zucht und räumt Sammelgut aus V2/Neu/Rohstoffe aus der Gehegefläche. Aufruf im Editor: Tools/ue_remote.py G:/Game/Tools/testkarte_v2/zucht.py   → Log ASH-ZUCHTKARTE
 import unreal
 
 TAG = "ASH-ZUCHTKARTE"
@@ -12,6 +13,10 @@ KISTE = unreal.EditorAssetLibrary.load_blueprint_class("/Game/EasySurvivalRPG/Bl
 BEUTE = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists")
 BAU = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects")
 O = "/Game/Ash/Systems/Farming/"
+X, Y = 12650.0, 0.0       # Stallmitte; Westzaun bei x 110 m
+FELD = 300.0
+NX, NY = 11, 16           # Zaunfelder je Seite
+HX, HY = NX * FELD / 2, NY * FELD / 2
 w = ues.get_editor_world()
 
 
@@ -36,36 +41,44 @@ def bau(klasse, zeile, x, y, gier, label):
 if ues.get_game_world() or not w or w.get_name() != "L_AshTests_V2":
     unreal.log(f"{TAG} FAILED Play läuft oder falsche Karte")
 else:
+    weg = 0
     for a in eas.get_all_level_actors():
+        p = a.get_actor_location()
         if str(a.get_folder_path()) == "V2/Neu/Zucht":
             eas.destroy_actor(a)
-    for i, art in enumerate(("Huhn", "Schwein", "Rind", "Schaf", "Ziege")):
-        x, y = 10500.0, -15000.0 + i * 5500.0
-        # Huhn, Schwein, Rind Scheunenstall, Schaf und Ziege Holzstall
-        s = bau("BP_AshStall" if i < 3 else "BP_AshStall_Holz", "Ash_Stall" if i < 3 else "Ash_Stall_Holz", x, y, 0, f"V2_Zucht_{art}")
-        s.set_editor_property("StartArt", art)
-        bau("BP_AshTrog", "Ash_Trog", x + 1000, y + 1000, 0, f"V2_Trog_{art}")
-        # Ring aus 32 Feldern zu 3 m (Seite 24 m), Holz bei Huhn, Schwein, Rind, Stein bei Schaf und Ziege; auf der Westseite ein Tor; an den Ecken Pfosten
-        k, zk = ("", "") if i < 3 else ("Stein", "_Stein")
-        z_kl, z_ze = f"BP_AshZaun{k}", f"Ash_Zaun{zk}"
-        for n in range(8):
-            f = -1050.0 + n * 300.0
-            bau(z_kl, z_ze, x + f, y - 1200, 0, f"V2_Zaun_{art}_S{n}")
-            bau(z_kl, z_ze, x + f, y + 1200, 0, f"V2_Zaun_{art}_N{n}")
-            bau(z_kl, z_ze, x + 1200, y + f, 90, f"V2_Zaun_{art}_O{n}")
-            if n == 3:
-                bau(f"BP_AshZaunTor{k}", f"Ash_ZaunTor{zk}", x - 1200, y + f, 90, f"V2_Tor_{art}")
-            else:
-                bau(z_kl, z_ze, x - 1200, y + f, 90, f"V2_Zaun_{art}_W{n}")
-        for n, (px, py) in enumerate(((-1200, -1200), (1200, -1200), (1200, 1200), (-1200, 1200))):
-            bau(f"BP_AshZaunPfosten{k}", f"Ash_ZaunPfosten{zk}", x + px, y + py, 0, f"V2_Pfosten_{art}_{n}")
-        t = ablage(eas.spawn_actor_from_class(unreal.TextRenderActor, unreal.Vector(x - 1300, y, boden(x - 1300, y) + 300), unreal.Rotator(roll=0, pitch=0, yaw=180)), f"V2_Schild_Zucht_{art}")
-        t.text_render.set_editor_property("text", f"Zucht {art}")
-        t.text_render.set_editor_property("world_size", 70.0)
-        t.text_render.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
-        t.text_render.set_editor_property("text_render_color", BLAU)
-        ablage(eas.spawn_actor_from_class(unreal.TargetPoint, unreal.Vector(x - 1500, y, boden(x - 1500, y) + 200)), f"V2_zucht_{art}_P")
-    bau("BP_AshTrog", "Ash_Trog", 10500.0 - 1500.0, -15000.0 + 700.0, 0, "V2_Trog_Aussen")
-    k = ablage(eas.spawn_actor_from_class(KISTE, unreal.Vector(8800.0, -15000.0, boden(8800.0, -15000.0))), "V2_Kiste_Zucht")
+        elif str(a.get_folder_path()) == "V2/Neu/Rohstoffe" and abs(p.x - X) < HX + 150 and abs(p.y - Y) < HY + 150:
+            eas.destroy_actor(a)
+            weg += 1
+    s = bau("BP_AshStall", "Ash_Stall", X, Y, 0, "V2_Zucht")
+    # je Art ein Paar: StartArt kennt nur eine Art, darum die Zahlen direkt an den fünf Zucht-Bausteinen dieses Stalls
+    # jedes Setzen baut die Bausteine des Actors neu auf, also vor jedem Schritt neu holen
+    zucht = lambda: s.get_components_by_class(unreal.load_asset(O + "AC_AshZucht").generated_class())
+    for i in range(5):
+        for wert in ("Females", "Males"):
+            zucht()[i].set_editor_property(wert, 1)
+    arten = [(str(z.get_editor_property("Art")), z.get_editor_property("Females"), z.get_editor_property("Males")) for z in zucht()]
+    bau("BP_AshTrog", "Ash_Trog", X + 900, Y + 1500, 0, "V2_Trog_Zucht")
+    for n in range(NX):
+        f = -HX + FELD / 2 + n * FELD
+        bau("BP_AshZaun", "Ash_Zaun", X + f, Y - HY, 0, f"V2_Zaun_Zucht_S{n}")
+        bau("BP_AshZaun", "Ash_Zaun", X + f, Y + HY, 0, f"V2_Zaun_Zucht_N{n}")
+    for n in range(NY):
+        f = -HY + FELD / 2 + n * FELD
+        bau("BP_AshZaun", "Ash_Zaun", X + HX, Y + f, 90, f"V2_Zaun_Zucht_O{n}")
+        if n == NY // 2:      # Tor auf der Westseite, gegenüber der Oststraße
+            bau("BP_AshZaunTor", "Ash_ZaunTor", X - HX, Y + f, 90, "V2_Tor_Zucht")
+        else:
+            bau("BP_AshZaun", "Ash_Zaun", X - HX, Y + f, 90, f"V2_Zaun_Zucht_W{n}")
+    for n, (sx, sy) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))):
+        bau("BP_AshZaunPfosten", "Ash_ZaunPfosten", X + sx * HX, Y + sy * HY, 0, f"V2_Pfosten_Zucht_{n}")
+    sx, tx = X - HX - 100, X - HX - 300
+    t = ablage(eas.spawn_actor_from_class(unreal.TextRenderActor, unreal.Vector(sx, Y - 500, boden(sx, Y - 500) + 300), unreal.Rotator(roll=0, pitch=0, yaw=180)), "V2_Schild_Zucht")
+    t.text_render.set_editor_property("text", "Zucht: alle fünf Arten")
+    t.text_render.set_editor_property("world_size", 70.0)
+    t.text_render.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
+    t.text_render.set_editor_property("text_render_color", BLAU)
+    ablage(eas.spawn_actor_from_class(unreal.TargetPoint, unreal.Vector(tx, Y, boden(tx, Y) + 200)), "V2_zucht_P")
+    bau("BP_AshTrog", "Ash_Trog", tx, Y + 700, 0, "V2_Trog_Aussen")
+    k = ablage(eas.spawn_actor_from_class(KISTE, unreal.Vector(tx, Y - 700, boden(tx, Y - 700))), "V2_Kiste_Zucht")
     k.set_editor_property("LootHandle", unreal.DataTableRowHandle(data_table=BEUTE, row_name="Ash_V2_Zucht"))
-    print(TAG, "gespeichert", les.save_current_level())
+    print(TAG, "Arten", arten, "Sammelgut entfernt", weg, "gespeichert", les.save_current_level())

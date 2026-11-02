@@ -51,7 +51,7 @@ def tiere():
 
 def hin():
     w = welt()
-    z = next(a for a in GS.get_all_actors_of_class(w, unreal.Actor) if a.get_actor_label() == "V2_Zucht_Ziege")
+    z = next(a for a in GS.get_all_actors_of_class(w, unreal.Actor) if a.get_actor_label() == "V2_Zucht")
     GS.get_player_pawn(w, 0).set_actor_location(z.get_actor_location() + unreal.Vector(-1500, 0, 300), False, False)
 
 

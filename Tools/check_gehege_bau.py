@@ -17,7 +17,7 @@ def trace(a, b):
 
 
 if teil == "snap":
-    z = alle["V2_Zaun_Huhn_N3"]
+    z = alle["V2_Zaun_Zucht_N3"]
     zl, zr = z.get_actor_location(), z.get_actor_rotation().yaw
     k = unreal.load_asset(O + "BP_AshZaun").generated_class()
     neu = GS.get_actor_of_class(w, k)
@@ -25,15 +25,15 @@ if teil == "snap":
     print("ASH-GB Ziel", [round(v) for v in (zl.x, zl.y, zl.z)], "Gier", round(zr))
     for name, gier in (("gerade", zr), ("links", zr + 90), ("rechts", zr - 90), ("zurueck", zr + 180), ("schief links", zr + 70)):
         print("ASH-GB CheckSnap", neu.call_method("CheckSnap", (z,)), name, str(neu.call_method("GetSnapTransform", (z, float(gier), ende, False, False)))[:170])
-    q = alle["V2_Pfosten_Huhn_2"]
-    print("ASH-GB Pfosten-Snap", q.call_method("CheckSnap", (z,)), str(q.call_method("GetSnapTransform", (z, 0.0, ende, False, False)))[:170], "am Stall", q.call_method("CheckSnap", (alle["V2_Zucht_Huhn"],)))
+    q = alle["V2_Pfosten_Zucht_2"]
+    print("ASH-GB Pfosten-Snap", q.call_method("CheckSnap", (z,)), str(q.call_method("GetSnapTransform", (z, 0.0, ende, False, False)))[:170], "am Stall", q.call_method("CheckSnap", (alle["V2_Zucht"],)))
     print("ASH-GB Zaun an Pfosten", neu.call_method("CheckSnap", (q,)), str(neu.call_method("GetSnapTransform", (q, float(zr + 90), q.get_actor_location(), False, False)))[:170])
 elif teil == "bauen":
     # wie das Spiel: Bau-Vorschau an den Punkt und CheckBuildStatus, dann FinishBuild; neues Gehege-Stück nördlich der Tierwiese
     DTB = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects")
     BC = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent").generated_class()
     b_ = GS.get_player_controller(w, 0).get_components_by_class(BC)[0]
-    p0 = alle["V2_Zucht_Ziege"].get_actor_location() + unreal.Vector(-4000, 0, 0)
+    p0 = alle["V2_Zucht"].get_actor_location() + unreal.Vector(-4000, 0, 0)
     h = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(p0.x, p0.y, 8000), unreal.Vector(p0.x, p0.y, -3000), unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [pl], unreal.DrawDebugTrace.NONE, True)
     p0.z = h.to_tuple()[4].z if h else p0.z
     pl.set_actor_location(p0 + unreal.Vector(0, -600, 200), False, False)
@@ -67,22 +67,22 @@ elif teil == "bauen":
     setze("Ash_Stall", "BP_AshStall", unreal.Transform(p0 + unreal.Vector(-2500, 0, 0), unreal.Rotator(0, 0, 0), unreal.Vector(1, 1, 1)))
     setze("Ash_Stall_Holz", "BP_AshStall_Holz", unreal.Transform(p0 + unreal.Vector(-2500, 2500, 0), unreal.Rotator(0, 0, 0), unreal.Vector(1, 1, 1)))
 elif teil == "sperre":
-    for art in ("Huhn", "Schaf"):
-        z = alle[f"V2_Zaun_{art}_N3"].get_actor_location()
+    for art in ("Zucht",):
+        z = alle["V2_Zaun_Zucht_N3"].get_actor_location()
         print("ASH-GB Geländer", art, trace(z + unreal.Vector(0, -100, 60), z + unreal.Vector(0, 100, 60)), "unten", trace(z + unreal.Vector(0, -100, 20), z + unreal.Vector(0, 100, 20)))
-        t = alle[f"V2_Tor_{art}"].get_actor_location()
+        t = alle["V2_Tor_Zucht"].get_actor_location()
         print("ASH-GB Tor", art, trace(t + unreal.Vector(-100, 0, 60), t + unreal.Vector(100, 0, 60)))
-        s = alle[f"V2_Zucht_{art}"].get_actor_location()
+        s = alle["V2_Zucht"].get_actor_location()
         print("ASH-GB Stall-Wand", art, trace(s + unreal.Vector(-1500, -300, 150), s + unreal.Vector(0, -300, 150)))
 elif teil == "durch":
     # durch <Art> <x> <y1> <y2>: Blick durch die offene Tür, Spieler steht davor
-    s_ = alle[f"V2_Zucht_{sys.argv[2]}"].get_actor_location()
+    s_ = alle["V2_Zucht"].get_actor_location()
     x, y1, y2 = float(sys.argv[3]), float(sys.argv[4]), float(sys.argv[5])
     pl.set_actor_location(s_ + unreal.Vector(x, y1, 150), False, False)
     print("ASH-GB durch", sys.argv[2], trace(s_ + unreal.Vector(x, y1, 110), s_ + unreal.Vector(x, y2, 110)))
 else:
     art = sys.argv[2]
-    s = alle[f"V2_Zucht_{art}"]
+    s = alle["V2_Zucht"]
     u = [k for k in s.get_components_by_class(unreal.ActorComponent) if k.get_class().get_name().startswith("AC_AshStallTuer")][0]
     if len(sys.argv) > 3:
         n = int(sys.argv[3])

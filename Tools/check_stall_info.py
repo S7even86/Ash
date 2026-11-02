@@ -28,7 +28,7 @@ def welten():   # [Server, Gast]
 
 
 def stall(w):
-    return next(a for a in GS.get_all_actors_of_class(w, unreal.Actor) if a.get_actor_label() == "V2_Zucht_Schaf")
+    return next(a for a in GS.get_all_actors_of_class(w, unreal.Actor) if a.get_actor_label() == "V2_Zucht")
 
 
 def pc(w):

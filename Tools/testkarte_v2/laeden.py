@@ -1,5 +1,5 @@
 # Testkarte V2 (Regel „Testkarte mitziehen“, 01.11.): im Hof „bauen“ je Stufe eine fertige Fensterwand mit Laden auf einem Fundament (Stroh-Fenster, Holz-Laden, Stein-Bogenläden, Stein-Fenster),
-# dazu die große Holz-Fensterwand mit beiden Läden. Läden gehen mit E auf und zu. Schild je Wand, ein Prüfpunkt V2_bauen_Laeden_P. Die Ställe V2_Zucht_<Art> erben die Änderung selbst.
+# dazu die große Holz-Fensterwand mit beiden Läden. Läden gehen mit E auf und zu. Schild je Wand, ein Prüfpunkt V2_bauen_Laeden_P. Die Ställe V2_Zucht erben die Änderung selbst.
 # Ersetzt beim erneuten Lauf nur seine eigenen Teile (Ordner V2/Neu/Bauen/Laeden). Speichert nur, wenn die Karte vorher keine fremden ungespeicherten Änderungen hatte.
 # Aufruf im Editor: Tools/ue_remote.py G:/Game/Tools/testkarte_v2/laeden.py   → Log ASH-NEU
 import unreal

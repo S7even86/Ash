@@ -291,7 +291,7 @@ if TEIL in ("bau", "karte", "weg"):
                  (0.2, fort), (0.2, weg_), (0.2, wirt_schaltet), (1.5, zurueck), (0.2, da_), (0.2, stand(l_s, False, "Wirt schließt, während der Gast weg ist")), (0.5, None)]
 elif TEIL == "stall":
     art, stueck = REST
-    NAME = f"V2_Zucht_{art}"
+    NAME = "V2_Zucht"
 
     def der_stall():
         if "stall" not in st:

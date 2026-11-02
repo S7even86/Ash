@@ -35,7 +35,7 @@ def akteur(n):
 
 
 def stall():
-    return akteur("V2_Zucht_Huhn")
+    return akteur("V2_Zucht")
 
 
 def spieler():
@@ -64,7 +64,7 @@ def scheune():
     p = s.get_actor_location()
     t = unreal.SystemLibrary.line_trace_single(welt(), p + unreal.Vector(-900, -300, 150), p + unreal.Vector(0, -300, 150), unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [spieler()], unreal.DrawDebugTrace.NONE, True)
     t = t.to_tuple() if t else None
-    soll(bool(t and t[9] and t[9].get_actor_label() == "V2_Zucht_Huhn"), f"Sichtstrahl trifft den Scheunenstall: {t[9].get_actor_label() if t and t[9] else None}")
+    soll(bool(t and t[9] and t[9].get_actor_label() == "V2_Zucht"), f"Sichtstrahl trifft den Scheunenstall: {t[9].get_actor_label() if t and t[9] else None}")
     st["maus"] = pc().get_editor_property("show_mouse_cursor")
     print(TAG, "Text", s.call_method("GetInteractionText_BPI", (pc(),)), "Plätze", s.get_components_by_class(CC)[0].get_editor_property("Slots"))
     s.call_method("TryInteract_BPI", (True, pc()))

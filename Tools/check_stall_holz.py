@@ -1,4 +1,5 @@
 # Tier-Kapitel 31.10.: Holzstall als Gesamtmodell im Play: Modell und Strahl, E-Taste öffnet den Behälter, voller Behälter, Türen, Bauvorschau, Bauen, Abriss mit Inhalt.
+# Seit 02.11. steht auf V2 nur noch der Scheunenstall V2_Zucht (zucht.py): für diese Prüfung vorher einen Holzstall setzen und V2_Zucht nennen, sonst findet stall() keinen.
 # Aufruf: Tools/run_check.sh Tools/check_stall_holz.py ASH-STALLHOLZ   (Editor offen, kein Play, Karte L_AshTests_V2)
 import unreal
 
@@ -29,7 +30,7 @@ def welt():
 
 
 def stall():
-    return next(a for a in GS.get_all_actors_of_class(welt(), KL) if a.get_actor_label() == "V2_Zucht_Schaf")
+    return next(a for a in GS.get_all_actors_of_class(welt(), KL) if a.get_actor_label() == "V2_Zucht")
 
 
 def ware(zeile, n):
@@ -45,7 +46,7 @@ def teile():
     p = s.get_actor_location()
     t = unreal.SystemLibrary.line_trace_single(welt(), p + unreal.Vector(-900, -300, 150), p + unreal.Vector(0, -300, 150), unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [pl], unreal.DrawDebugTrace.NONE, True)
     t = t.to_tuple() if t else None
-    soll(bool(t and t[9] and t[9].get_actor_label() == "V2_Zucht_Schaf"), f"Sichtstrahl trifft den Stall: {t[9].get_actor_label() if t and t[9] else None} / {t[10].get_name() if t and t[10] else None}")
+    soll(bool(t and t[9] and t[9].get_actor_label() == "V2_Zucht"), f"Sichtstrahl trifft den Stall: {t[9].get_actor_label() if t and t[9] else None} / {t[10].get_name() if t and t[10] else None}")
 
 
 def oeffnen():

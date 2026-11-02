@@ -38,7 +38,7 @@ def truhe():
 
 
 def stall():
-    return next(a for a in akteure() if a.get_actor_label() == "V2_Zucht_Huhn")
+    return next(a for a in akteure() if a.get_actor_label() == "V2_Zucht")
 
 
 def trog():
