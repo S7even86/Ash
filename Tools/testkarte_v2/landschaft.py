@@ -47,6 +47,7 @@ def kueste_bis(h):                                       # erstes x, an dem die 
 # 29.10. Rand und Horizont: Hügel nur außerhalb der Schutzflächen (Dorf, Kampfstrecke, Wolfsfeld, Fluss, Küste), weich zum Rand ansteigend,
 # mit langen Wellen, damit kein Wall entsteht. Absprache Chat „Wasser-Plugins“: im Norden nur westlich von x 144 m, Teich und Flussbett flach.
 HUEGEL_SCHUTZ = [(-112, 112, -117, 114), (-71, 91, -155, -110), (-48, -8, -221, -150)]    # Rechtecke x0, x1, y0, y1 (m), dazu je 12 m Übergang
+STALL_BODEN = {"x": 129.5, "y": -0.8, "b": 10.6, "h": 16.2}    # Holzstall V2_Zucht innen (Wände per Strahl gemessen, zucht.py)
 HUEGEL_HOCH = 7.0
 HUEGEL_LAND = (-162.5, 215.5, -275.9, 165.1)              # Bezugsrechteck der Hügel: die Landschaft vor der Vergrößerung, damit die Hügel am alten Ort bleiben
 def huegel_h(x, y):
@@ -174,11 +175,12 @@ def bauen(w, ls):
                                      # Waldboden unter dem Waldrand (waldrand.py): West- und Nordstreifen am Kartenrand
                                      rechteck(c, {"x": ((o.x - e.x) / 100 - 125) / 2, "y": ((o.y - e.y) / 100 + 120) / 2, "b": (o.x - e.x) / -100 - 125 + 4, "h": 120 - (o.y - e.y) / 100 + 4}, weiss),
                                      rechteck(c, {"x": ((o.x - e.x) / 100 + 135) / 2, "y": ((o.y - e.y) / 100 - 232) / 2, "b": 135 - (o.x - e.x) / 100 + 4, "h": -232 - (o.y - e.y) / 100 + 4}, weiss))),
-        schicht("Mud", lambda c: (gassen(c, weiss), flaeche(c, R["essen"], weiss), kreis(c, tx, ty, TEICH_R + 2, weiss),
+        schicht("Mud", lambda c: (gassen(c, weiss), flaeche(c, R["essen"], weiss), rechteck(c, STALL_BODEN, weiss), kreis(c, tx, ty, TEICH_R + 2, weiss),
                                   c.draw_line(px(-60, -132), px(80, -132), 6, weiss), fluss_band(c, lambda d: weiss, 9))),
         schicht("RemoveProcedural", lambda c: ([flaeche(c, h, weiss, 1) for h in G.get("haeuser", [])], gassen(c, weiss),
                                                flaeche(c, R["mitte"], weiss, 1), flaeche(c, bei["Schmiede"], weiss, 1),
                                                flaeche(c, bei["Angelsteg"], weiss, 1), kreis(c, tx, ty, TEICH_R, weiss),
+                                               rechteck(c, STALL_BODEN, weiss),    # 02.11. kein Gras im Holzstall
                                                fluss_band(c, lambda d: weiss, 8),     # kein Gras im Fluss und am Strand unter Wasser
                                                rechteck(c, {"x": (KUESTE_X0 + 6 + (o.x + e.x) / 100) / 2, "y": (o.y / 100), "b": (o.x + e.x) / 100 - KUESTE_X0, "h": e.y * 2 / 100 + 10}, weiss), rand_streifen(c, RAND_BREITE - 12))),
     ]

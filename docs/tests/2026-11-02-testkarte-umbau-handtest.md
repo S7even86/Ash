@@ -24,7 +24,7 @@ Karte L_AshTests_V2, Play mit 1 Spieler. Umfasst den einen Stall, die Zäune, da
 
 ## 5. Licht im Stall
 - So geht's: Stalltür mit E öffnen und hineingehen
-- Erwartet: Der Raum ist erkennbar, ohne grelle Stelle am Balken. Das Gras im Stallboden ist bekannt: Sag in der Notiz, ob es weg soll
+- Erwartet: Der Raum ist erkennbar, ohne grelle Stelle am Balken. Im Stall wächst kein Gras mehr, der Boden ist eben
 - Urteil: passt / falsch / später
 
 ## 6. Aus dem Fluss an Land
