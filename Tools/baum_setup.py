@@ -270,7 +270,9 @@ MODELLE = {**{f"BP_AshTree_Oak{s}": (None, MGE3D + "TreeStumpB/SM_TreeStumpB", O
            **{f"BP_AshTree_Spruce_{e}": (None, MGE3D + "FirTreeStump/SM_FirTreeStump", PN + f"spruce_small_0{3 + n % 2}")
               for n, e in enumerate(["Half_01", "Half_02", "Half_03", "Half_04", "Small_05", "Small_06", "Small_07"])},
            **{f"BP_AshTree_Beech_0{i}": (EB + f"SM_EuropeanBeech_Forest_0{i + 4}_PP", MGE3D + "OldStump/SM_OldStump", EB + f"SM_EuropeanBeech_Sapling_0{2 - i % 2}_PP")
-              for i in range(1, 5)}}
+              for i in range(1, 5)},
+           # 02.11. Esche (Eschenholz): Modell aus Modular Medieval Town, schmal und hellgrün, gut von Eiche und Buche zu unterscheiden; Stumpf und Setzling wie die Buche
+           "BP_AshTree_Ash": ("/Game/Vendor/Modular_MedievalTown_WI/Meshes/Nature/SM_Tree_3", MGE3D + "OldStump/SM_OldStump", EB + "SM_EuropeanBeech_Sapling_01_PP")}
 WETTER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager"
 RESPAWN_TAGE = 3.0      # Vorgabe für neue Bäume: großer Baum nach 3 Spieltagen (Setzling nach SetzlingAnteil davon)
 VERROTT_STAMM_TAGE = 1.0
@@ -314,7 +316,9 @@ def teil_werte():
         print(TAG, "werte: Variable RespawnTage angelegt")
     tag_s = unreal.get_default_object(unreal.load_asset(WETTER).generated_class()).get_editor_property("DayLengthMinutes") * 60.0
     beech = []
-    for p in [BASE] + ash_baeume():
+    # zweites Argument: nur dieser Baum-BP (02.11. Esche), damit die übrigen Bäume unberührt bleiben
+    nur = sys.argv[2] if len(sys.argv) > 2 else None
+    for p in [q for q in [BASE] + ash_baeume() if not nur or q.endswith("/" + nur)]:
         c = unreal.get_default_object(unreal.load_asset(p).generated_class())
         name = p.split("/")[-1]
         if name in MODELLE:
@@ -323,6 +327,10 @@ def teil_werte():
                 c.set_editor_property("DefaultMesh", unreal.load_asset(dm))
             c.set_editor_property("CuttedMesh", unreal.load_asset(cut))
             c.set_editor_property("SetzlingMesh", unreal.load_asset(setz))
+            if name == "BP_AshTree_Ash":   # eigene Beute-Zeilen, Ash_Wood_Ash = Eschenholz
+                for h in ("HitLootHandle", "DestructLootHandle", "DestructTopLootHandle", "FullDestructLootHandle"):
+                    alt = str(c.get_editor_property(h).row_name)
+                    c.set_editor_property(h, unreal.DataTableRowHandle(data_table=loot, row_name="Ash_Tree_Ash_" + alt.rsplit("Ash_Tree_", 1)[-1].split("_", 1)[1]))
             if "Beech" in name:
                 beech += [c.get_editor_property("DefaultMesh"), c.get_editor_property("SetzlingMesh")]
                 # Buche gibt Hartholz wie die Eiche (Kapitel Ressourcen §8): eigene Beute-Zeilen Ash_Tree_Beech_* (Ash_Wood_Oak = Hartholz)
@@ -571,6 +579,7 @@ MAE_LOGS = "/Game/Vendor/MAEOakForest/Meshes/Environments/Logs/"
 # S7even 17.10. nach dem Vergleichsbild (beech-log-vergleich.png): Buche = glatter Kirschstamm (Nr. 4), Kiefer/Tanne = Eichen-Stamm (Nr. 2);
 # MossyLog (Wurzelteller, Zweige) und FallenFir/PineTree (ganze umgestürzte Bäume mit Gabeln) waren als Kette unbrauchbar
 LOGS = {"BP_AshTree_Oak": MAE_LOGS + "SM_Oak_Log_d",
+        "BP_AshTree_Ash": "/Game/Vendor/BlackCherryBrokenTrunks01/2_Low/Static_Meshes/SM_BlackCherryBrokenTrunk01_LOW",
         "BP_AshTree_Beech": "/Game/Vendor/BlackCherryBrokenTrunks01/2_Low/Static_Meshes/SM_BlackCherryBrokenTrunk01_LOW",
         "BP_AshTree_Fir": MAE_LOGS + "SM_Oak_Log_d", "BP_AshTree_Pine": MAE_LOGS + "SM_Oak_Log_d"}
 LOG_UEBERLAPP = 0.04     # Stücke greifen je Ende 4 % ineinander (keine Fuge)

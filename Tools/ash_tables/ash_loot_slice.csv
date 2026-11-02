@@ -37,6 +37,11 @@ Ash_Tree_Beech_Destruct,
 Ash_Tree_Beech_DestructTop,Ash_Stick:1:2-4
 Ash_Tree_Beech_FullDestruct,Ash_Wood_Oak:1:2-3
 Ash_Tree_Beech_Stueck,Ash_Wood_Oak:1:2-3
+Ash_Tree_Ash_Hit,
+Ash_Tree_Ash_Destruct,
+Ash_Tree_Ash_DestructTop,Ash_Stick:1:2-4
+Ash_Tree_Ash_FullDestruct,Ash_Wood_Ash:1:2-3
+Ash_Tree_Ash_Stueck,Ash_Wood_Ash:1:2-3
 Ash_Branch,Ash_Stick:1:1-2
 Ash_Deadwood_Hit,
 Ash_Deadwood_Stueck,Component_Wood:1:2-3;Ash_Resin:0.15:1-1
