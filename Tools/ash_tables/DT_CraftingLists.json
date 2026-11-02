@@ -699,10 +699,6 @@
 			},
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "Ash_Recipe_Stall"
-			},
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "Ash_Recipe_Stall_Holz"
 			},
 			{
@@ -798,12 +794,7 @@
 	{
 		"Name": "AlchemicalCauldron",
 		"ID": "AlchemicalCauldron",
-		"Blueprints": [
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-				"RowName": "AlchemicalCauldron_Fertilizer"
-			}
-		]
+		"Blueprints": []
 	},
 	{
 		"Name": "PressBarrel",
@@ -1051,6 +1042,28 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
 				"RowName": "Ash_Recipe_ZaunPfosten_Stein"
+			}
+		]
+	},
+	{
+		"Name": "AlchemyTable",
+		"ID": "AlchemyTable",
+		"Blueprints": [
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "AlchemicalCauldron_HerbalDrink"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "AlchemicalCauldron_FHerbalDrink"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "AlchemicalCauldron_DistilledEssence"
+			},
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+				"RowName": "AlchemicalCauldron_Fertilizer"
 			}
 		]
 	}

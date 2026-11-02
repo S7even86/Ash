@@ -183,7 +183,6 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Zaun | 1x Ash_Build_Zaun | 4 Component_Wood, 2 Component_Fiber | 4 s | 0 |
 | Ash_Recipe_ZaunTor | 1x Ash_Build_ZaunTor | 6 Component_Wood, 3 Component_Fiber | 6 s | 0 |
 | Ash_Recipe_Trog | 1x Ash_Build_Trog | 8 Component_Wood | 6 s | 0 |
-| Ash_Recipe_Stall | 1x Ash_Build_Stall | 30 Component_Wood, 10 Component_Fiber | 20 s | 0 |
 | Ash_Recipe_Stall_Holz | 1x Ash_Build_Stall_Holz | 30 Component_Wood, 10 Component_Fiber | 20 s | 0 |
 | Ash_Recipe_ZaunPfosten | 1x Ash_Build_ZaunPfosten | 1 Component_Wood | 2 s | 0 |
 

@@ -2721,6 +2721,8 @@ Alle 125 Bauteile (Stroh/Primitiv 47, Holz 39, Stein 39) kommen aus **einer** Qu
 
 **Fallen:** `setup_crafting.py` speichert betroffene Blueprints mit, auch fremde ungespeicherte (28.10.: `BP_AshPlayerCharacter`) – vorher die Liste ungespeicherter Pakete prüfen. Teile, die beim Abriss mitfallen, geben seit 28.10. ihre Rohstoffe zurück wie beim Zerstören – an den Spieler, der abgerissen hat (auch bei Abreißen ohne Zerstören; Einsturz durch Schaden gibt nichts): `BP_Building_BaseObject.AshEinsturzErstatten` am Anfang von `CompleteRemove`, `Tools/setup_einsturz_erstattung.py`, nach `add_build_refund.mjs` erneut laufen lassen. Alte Spielstände laden ihre Bauteile mit den alten ESRPG-Klassen. House-Forge-Wände sind bis 47 cm dick und ragen bis 62 cm unter ihr Feld; das geerbte ESRPG-Prüffeld (130 × 5 × 130) traf deshalb die Nachbarwand (28.10. Handtest, Prüfung `check_hausteile.py setzen` „über Eck/auf der Wand/doppelt“).
 
+**Abstand der Bauvorschau großer Bauten (02.11.):** Werte in `Tools/setup_bau_abstand.py`: `GROSS` (700 cm Radius, ab da gilt die Regel), `RAND` (250 cm zusätzlich zum Radius), `REICHWEITE` (3000 cm Blickstrahl). Ändern und das Skript im Editor neu laufen lassen, Prüfung `Tools/check_bau_abstand.py`.
+
 ## 59. Kleidung aus dem Lager übernehmen – welcher Weg für welches Paket? (28.10.)
 
 **Grundregel (S7even 28.10.):** Was schon zu MetaHuman passt, kommt **unverändert** ins Spiel. Die eigene Umbinde-Kette ist nur für Teile, die nicht passen.

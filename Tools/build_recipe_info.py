@@ -82,7 +82,8 @@ ONE = {
     "Ash_Recipe_Larder": (1, "Holz", "Start", 1),   # Kapitel 16: Vorrat statt Kühlschrank, von Anfang an (S7even 29.10.)
     "Ash_Recipe_MasonBench": (2, "Holz", "Beruf", 2),   # Kapitel 16: Steinmetzbank wie der Steinbau, der dort entsteht (S7even 29.10.)
     "Ash_Recipe_ChestMedium": (2, "Holz", "Beruf", 2),   # Kapitel 16: mittlere von drei Truhen (S7even 31.10.)
-    **{r: (1, "Holz", "Start", 1) for r in ("Ash_Recipe_Zaun", "Ash_Recipe_ZaunTor", "Ash_Recipe_ZaunPfosten", "Ash_Recipe_Trog", "Ash_Recipe_Stall", "Ash_Recipe_Stall_Holz",
+    "Ash_Recipe_Stall": (1, "", "Raus", 0),   # 02.11.: der eine Stall ist der Holzstall (S7even), Scheunenstall nicht mehr an der Werkbank
+    **{r: (1, "Holz", "Start", 1) for r in ("Ash_Recipe_Zaun", "Ash_Recipe_ZaunTor", "Ash_Recipe_ZaunPfosten", "Ash_Recipe_Trog", "Ash_Recipe_Stall_Holz",
                                             "Ash_Recipe_Zaun_Stein", "Ash_Recipe_ZaunTor_Stein", "Ash_Recipe_ZaunPfosten_Stein")},   # Zucht 31.10.: stand nur von Hand in der CSV
     "Ash_Recipe_HunterBow": (2, "Holz", "Beruf", 2),
     # S7even 17.10.: Bögen zusätzlich aus Pflanzenschnur statt Sehnen (Bogen-Kapitel) – gleiche Freischaltung
