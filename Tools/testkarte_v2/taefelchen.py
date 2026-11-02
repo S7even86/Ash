@@ -29,6 +29,7 @@ def teil(mesh, ort, gier, skala, label, ordner, mat=None):
 w = ues.get_editor_world()
 if ues.get_game_world() or not w: log("FAILED Play läuft")
 elif w.get_name() != "L_AshTests_V2": log(f"FAILED offen ist {w.get_name()}")
+elif True: log("FAILED gesperrt: Seit S7evens Umbau (d954e1166) sind Tafeln von Hand gesetzt, gelöscht und ergänzt; ein Lauf baute alle neu und holte gelöschte zurück")
 else:
     alt = [a for a in eas.get_all_level_actors() if a.get_actor_label().startswith("V2_Taefelchen_")]
     for a in alt: eas.destroy_actor(a)

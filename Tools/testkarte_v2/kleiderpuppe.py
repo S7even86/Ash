@@ -17,8 +17,8 @@ else:
     schon_offen = bool(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages())
     alt = [a for a in eas.get_all_level_actors() if str(a.get_folder_path()) == f"V2/Neu/{ORDNER}"]
     for a in alt: eas.destroy_actor(a)
-    frei = None
-    for mx, my in REIHEN:
+    frei = REIHEN[0]   # 02.11. Der Endort kommt aus stationen.json, die Suche nach einer freien Reihe entfällt
+    for mx, my in []:
         im_weg = []
         for lx in (-2, 2, 5):
             o = welt("kleidung", mx + lx, my)
@@ -43,5 +43,6 @@ else:
         setzen(k, "V2_Kiste_Puppe", ORDNER)
         p = welt("kleidung", mx, my + 3.5 * vorn("kleidung")); p.z = 60
         setzen(eas.spawn_actor_from_class(unreal.TargetPoint, p, unreal.Rotator(0, 0, 0)), "V2_kleidung_Puppe_P", ORDNER)
+        stationen_anwenden(ORDNER)
         ok = False if schon_offen else les.save_current_level()
         log(f"PASSED Reihe {frei}: zwei Puppen, Kiste, Schilder, Prüfpunkt; {len(alt)} alte Teile ersetzt; gespeichert={ok}; fremde Änderungen vorher offen={schon_offen}")

@@ -25,5 +25,6 @@ else:
     schild("herstellen", 16.5, -12 * v, 200, "Köhlermeiler", "V2_Schild_Koehler", ORDNER, 45)
     p = welt("herstellen", 13, -10 * v); p.z = 60
     setzen(eas.spawn_actor_from_class(unreal.TargetPoint, p, unreal.Rotator(0, 0, 0)), "V2_herstellen_Koehler_P", ORDNER)
+    stationen_anwenden(ORDNER)
     ok = les.save_current_level()
     log(f"{'PASSED' if ok else 'FAILED'} Köhlermeiler, Kiste, Schild, Prüfpunkt; {len(alt)} alte Teile ersetzt; gespeichert={ok}")

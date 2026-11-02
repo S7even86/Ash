@@ -26,5 +26,6 @@ else:
     schild("herstellen", 9.5, -4.5 * v, 220, "Alchemiestation", "V2_Schild_Alchemiestation", ORDNER, 45)
     p = welt("herstellen", 9.5, -7.5 * v); p.z = 60
     setzen(eas.spawn_actor_from_class(unreal.TargetPoint, p, unreal.Rotator(0, 0, 0)), "V2_herstellen_Alchemiestation_P", ORDNER)
+    stationen_anwenden(ORDNER)
     ok = les.save_current_level()
     log(f"{'PASSED' if ok else 'FAILED'} Alchemiestation, Kiste, Schild, Prüfpunkt; {len(alt)} alte Teile ersetzt; gespeichert={ok}")
