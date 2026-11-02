@@ -168,6 +168,10 @@
    }
   },
   "strassen": [
+   {"x": -28, "y": -59, "b": 6, "h": 7, "art": "erde", "info": "Weg Arena"},
+   {"x": 56, "y": -57, "b": 6, "h": 3, "art": "erde", "info": "Weg Materialraum Tor"},
+   {"x": 69, "y": -63, "b": 28, "h": 6, "art": "erde", "info": "Weg Materialraum Hof"},
+   {"x": 80, "y": -71, "b": 5, "h": 16, "art": "erde", "info": "Weg Materialraum Tür"},
    {
     "x": 0,
     "y": -12,

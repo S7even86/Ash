@@ -251,19 +251,20 @@ if RANGE is None:
 # (bis dorthin reicht die Ausdauer ohnehin nicht, 29.10. gerechnet: höchstens ~500 m).
 MEER_BODEN = -800.0                                                  # cm, tiefste Stelle der Küste in landschaft.py
 if RANGE is None:
-    sea = next((x for x in acts if x.get_actor_label() == "Ash_Meer"), None)
-    if sea:
+    # 02.11. je Meeresfläche ein Paar (Ash_Meer und der Ring Ash_Meer_West, _Nord, _Sued)
+    for sea in [x for x in acts if x.get_actor_label() == "Ash_Meer" or x.get_actor_label().startswith("Ash_Meer_")]:
+        nam = sea.get_actor_label()[len("Ash_Meer"):]
         mb = sea.get_component_by_class(unreal.BoxComponent)
         so, se = mb.get_world_location(), mb.get_scaled_box_extent()
         level = sea.get_actor_location().z
         # Unterwasser-Bild: das von Oceanology (Box braucht Abfrage-Kollision, siehe wasser_plugins.py)
-        _, sea_bp = pair("AshWater_Meer", unreal.Vector(so.x, so.y, level), unreal.Rotator(), se.x * 2, se.y * 2, level - MEER_BODEN + EXTRA_DEPTH,
+        _, sea_bp = pair("AshWater_Meer" + nam, unreal.Vector(so.x, so.y, level), unreal.Rotator(), se.x * 2, se.y * 2, level - MEER_BODEN + EXTRA_DEPTH,
                          "Meer", "Salzig", "Ash/Wasser", True)
         sea_bp.set_editor_property("WaveSource", sea)                # 30.10.: Schwimmer treiben auf den Oceanology-Wellen (AC_AshWater.WaveBob)
         floor = eas.spawn_actor_from_class(unreal.BlockingVolume, unreal.Vector(so.x, so.y, MEER_BODEN - 100.0), unreal.Rotator())
         floor.set_actor_scale3d(unreal.Vector(se.x / 100, se.y / 100, 1.0))   # Grund-Pinsel ist 200 cm groß
         floor.set_editor_property("is_spatially_loaded", False)
-        floor.set_actor_label("AshWater_Meer_Boden")
+        floor.set_actor_label("AshWater_Meer_Boden" + nam)
         floor.set_folder_path("Ash/Wasser")
         print(f"{TAG} Meer: Paar {se.x * 2 / 100:.0f} x {se.y * 2 / 100:.0f} m, Spiegel {level / 100:.2f} m, Boden {MEER_BODEN / 100:.1f} m")
 
