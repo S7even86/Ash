@@ -34,6 +34,7 @@ def pin(text):
 if "AshHalterZahl" not in [str(n) for n in bel.list_member_variable_names(bp)]:
     bel.add_member_variable(bp, "AshHalterZahl", pin('(PinCategory="int")'))
 for name, ein, aus in (("AshNichtDeckenHalter", [("Decke", f'(PinCategory="object",PinSubCategoryObject="{BASIS_C}")')], [("Ja", '(PinCategory="bool")')]),
+                       ("AshTreppeSteht", [("Treppe", f'(PinCategory="object",PinSubCategoryObject="{BASIS_C}")'), ("Decke", f'(PinCategory="object",PinSubCategoryObject="{BASIS_C}")')], [("Ja", '(PinCategory="bool")')]),
                        ("AshImStuetzBereich", [], [("Ja", '(PinCategory="bool")')])):
     if not bel.find_graph(bp, name):
         ed = unreal.BlueprintGraphEditor.get_graph_editor(bel.add_function_graph(bp, name))
@@ -51,6 +52,8 @@ NAH = lambda d: (f"(and (not (== {d} self)) "   # gebaut lässt sich an fremden 
 # Ash-Pfeiler und -Treppen aus ANDOCK (doppelte Treppe = Obermenge der einfachen), ESRPG-Decke an ihren vier Seiten
 HALTER_PUNKTE = [(0, 150, 150), (0, -150, 150)] + [p[:3] for p in ANDOCK["pillar01"]["CeilingSocket"] + ANDOCK["stairsdouble"]["CeilingSocket"]]
 DECKE_PUNKTE = [(300, 0, 0), (0, 300, 0), (-300, 0, 0), (0, -300, 0)]
+# 02.11. Handtest „Treppe nach unten“: Punkte, an denen eine Treppe wirklich steht (Fundament, Mitte einer Decke) statt an einer Decke oder Treppe zu hängen
+TREPPE_STEHT = [p[:3] for p in ANDOCK["foundation"]["AshStairsSocket"] + ANDOCK["foundationtri"]["AshStairsSocket"]] + [(0, 0, 160)]
 
 
 def PASST(v, punkte):   # (or …) über „v liegt auf einem der Punkte“ (2 cm Spiel)
@@ -62,6 +65,17 @@ def PASST(v, punkte):   # (or …) über „v liegt auf einem der Punkte“ (2 c
 
 
 GRAPHEN = {
+    "AshTreppeSteht": f'''(fn AshTreppeSteht (Treppe Decke)
+  ; Eine Treppe trägt eine Decke nur, wenn sie selbst steht. Eine hängende Treppe, die Decke an ihrer Seite und der Stützbereich hielten sich sonst nach dem Abriss der Wand im Kreis in der Luft
+  (bind ort (Transformation|GetActorLocation :self Treppe))
+  (for m (BuildingObject|Base|GetSnappedObjects :self Treppe)
+    (Utilities|IsValid m
+      (:"Is Valid"
+        (if (and (not (== m Decke)) (not (== m Treppe)))
+          (bind l (Math|Transform|InverseTransformLocation (Transformation|GetActorTransform :self m) ort))
+          (if {PASST("l", TREPPE_STEHT)}
+            (return true))))))
+  (return false))''',
     "AshNichtDeckenHalter": f'''(fn AshNichtDeckenHalter (Decke)
   ; ESRPG-Halter der Decke = Nachbar (GetSnappedObjects), in dessen CeilingSocket sie sitzt. Die Blueprint-Sprache kann Variablen und reine
   ; Funktionen fremder Bauteile nicht aufrufen (BuildingObjectinSocket, SocketTransforms) – darum über die Lage: Decke in Nachbar-
@@ -85,7 +99,13 @@ GRAPHEN = {
                     (Variables|Default|SetAshHalterZahl (+ (Variables|Default|GetAshHalterZahl) 1))))
                 (:CastFailed
                   (if {PASST("l", HALTER_PUNKTE)}
-                    (return true))))))))))
+                    (bind _tr (Utilities|Casting|CastToBP_Building_Stairs n)
+                      (:then
+                        (bind steht (CallFunction|AshTreppeSteht :Treppe n :Decke Decke))
+                        (if steht
+                          (return true)))
+                      (:CastFailed
+                        (return true))))))))))))
   (return false))''',
     "AshImStuetzBereich": f'''(fn AshImStuetzBereich ()
   ; Stützbereich: gebaute Decke derselben Höhe mit eigenem Nicht-Decken-Halter, Mitte zu Mitte höchstens {DECKE_STUETZBEREICH} cm
@@ -115,6 +135,7 @@ GRAPHEN = {
   (return false))''',
 }
 with tool_raising_exceptions():
+    BT.compile_blueprint(bp, True)   # neue Funktionen müssen beim Schreiben der Aufrufe schon da sein
     for name, code in GRAPHEN.items():
         g = BT.get_graph(bp, name)
         for n in BT.find_nodes(g, ""):

@@ -87,7 +87,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Build_Prim_Window | 1x Ash_Build_Prim_Window | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_CookingPot | 1x Ash_Build_CookingPot | 8 Component_Wood, 2 Ash_Copper_Ingot | 15 s | 0 |
 
-## Workbench (95 Start-Rezepte)
+## Workbench (94 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
@@ -221,23 +221,20 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 |---|---|---|---|---|
 | Component_ShreddedCorn | 10x Component_ShreddedCorn | 1 Component_Corn | 16 s | 0 |
 
-## AlchemicalCauldron (1 Start-Rezepte)
+## AlchemicalCauldron (0 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
-| AlchemicalCauldron_Fertilizer | 1x Component_Fertilizer | 3 Usable_SpoiledMeat, 5 Component_Fiber | 3 s | 0 |
 
 ## PressBarrel (0 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
 
-## ResearchTable (2 Start-Rezepte)
+## ResearchTable (0 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
-| ResearchTable_Scrollofknowledge | 1x Usable_Scrollofknowledge | 1 Component_Ancientknowledge | 15 s | 0 |
-| ResearchTable_Bookofknowledge | 1x Usable_Bookofknowledge | 3 Component_Ancientknowledge | 25 s | 0 |
 
 ## Well (1 Start-Rezepte)
 
@@ -331,25 +328,35 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Honey | 2x Ash_Honey | 3 Ash_Herb_Yarrow | 300 s | 0 |
 | Ash_Recipe_Beeswax | 1x Ash_Beeswax | 3 Ash_Herb_Yarrow | 300 s | 0 |
 
-## MasonBench (3 Start-Rezepte)
+## MasonBench (0 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
-| Ash_Recipe_Zaun_Stein | 1x Ash_Build_Zaun_Stein | 6 Component_Stone, 1 Component_Wood | 6 s | 0 |
-| Ash_Recipe_ZaunTor_Stein | 1x Ash_Build_ZaunTor_Stein | 4 Component_Stone, 4 Component_Wood | 8 s | 0 |
-| Ash_Recipe_ZaunPfosten_Stein | 1x Ash_Build_ZaunPfosten_Stein | 2 Component_Stone | 3 s | 0 |
 
-## Rezepte, die gelernt werden müssen (426, in keiner Start-Liste)
+## AlchemyTable (11 Start-Rezepte)
+
+| Rezept | Ergebnis | Zutaten | Zeit | XP |
+|---|---|---|---|---|
+| AlchemicalCauldron_HerbalDrink | 1x Usable_HerbalDrink | 2 Usable_DistilledEssence | 4 s | 0 |
+| AlchemicalCauldron_FHerbalDrink | 1x Usable_FortifiedHerbalDrink | 5 Usable_DistilledEssence | 6 s | 0 |
+| AlchemicalCauldron_DistilledEssence | 1x Usable_DistilledEssence | 4 Ash_Herb_Yarrow, 4 Ash_Herb_Nettle, 1 Component_HerbalBase | 3 s | 0 |
+| AlchemicalCauldron_Fertilizer | 1x Component_Fertilizer | 3 Usable_SpoiledMeat, 5 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_HealthPotion_1 | 1x Usable_RedDrink | 1 Usable_DistilledEssence, 3 Ash_Herb_Yarrow | 4 s | 0 |
+| Ash_Recipe_HealthPotion_2 | 1x Ash_HealthPotion_2 | 2 Usable_DistilledEssence, 6 Ash_Herb_Yarrow | 6 s | 0 |
+| Ash_Recipe_HealthPotion_3 | 1x Ash_HealthPotion_3 | 3 Usable_DistilledEssence, 9 Ash_Herb_Yarrow | 8 s | 0 |
+| Ash_Recipe_StaminaPotion_1 | 1x Usable_BlueDrink | 1 Usable_DistilledEssence, 3 Ash_Herb_Nettle | 4 s | 0 |
+| Ash_Recipe_StaminaPotion_2 | 1x Ash_StaminaPotion_2 | 2 Usable_DistilledEssence, 6 Ash_Herb_Nettle | 6 s | 0 |
+| Ash_Recipe_StaminaPotion_3 | 1x Ash_StaminaPotion_3 | 3 Usable_DistilledEssence, 9 Ash_Herb_Nettle | 8 s | 0 |
+| Ash_Recipe_HerbalPotion_3 | 1x Ash_HerbalPotion_3 | 8 Usable_DistilledEssence | 8 s | 0 |
+
+## Rezepte, die gelernt werden müssen (430, in keiner Start-Liste)
 
 | Rezept | Ergebnis | Zutaten | Zeit |
 |---|---|---|---|
 | AlchemicalCauldron_BlueDrink | 1x Usable_BlueDrink | 10 Component_ShreddedBlueFlowers, 1 Usable_WaterJar | 5 s |
-| AlchemicalCauldron_DistilledEssence | 1x Usable_DistilledEssence | 4 Component_ShreddedBlueFlowers, 4 Component_ShreddedRedFlowers, 1 Component_HerbalBase | 3 s |
-| AlchemicalCauldron_FHerbalDrink | 1x Usable_FortifiedHerbalDrink | 5 Usable_DistilledEssence | 6 s |
 | AlchemicalCauldron_Fuel_1 | 1x Component_Fuel | 2 Usable_Spoiledbanana, 5 Component_Coal, 1 Component_Jar | 5 s |
 | AlchemicalCauldron_Fuel_2 | 1x Component_Fuel | 2 Usable_SpoiledMeat, 5 Component_Coal, 1 Component_Jar | 5 s |
 | AlchemicalCauldron_Fuel_3 | 1x Component_Fuel | 2 Usable_Spoiledcoconut, 5 Component_Coal, 1 Component_Jar | 5 s |
-| AlchemicalCauldron_HerbalDrink | 1x Usable_HerbalDrink | 2 Usable_DistilledEssence | 4 s |
 | AlchemicalCauldron_RedDrink | 1x Usable_RedDrink | 10 Component_ShreddedRedFlowers, 1 Usable_WaterJar | 5 s |
 | AlchemicalCauldron_SeaDrink | 1x Usable_Seadrink | 1 Component_Starfishfractions, 5 Usable_DistilledEssence | 5 s |
 | Ammo_AssaultRifle | 50x Ammo_AssaultRifle | 24 Component_Powder, 50 Ammo_Rifle, 1 Component_GoldIngot | 60 s |
@@ -358,6 +365,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ammo_GrenadeLauncher | 1x Ammo_GrenadeLauncher | 12 Component_Powder, 1 Component_GoldIngot, 3 Component_IronIngot | 60 s |
 | Ammo_Pistol | 5x Ammo_Pistol | 2 Component_IronIngot | 6 s |
 | Ammo_Rifle | 1x Ammo_Rifle | 1 Component_IronIngot | 6 s |
+| Ash_Recipe_AlchemyTable | 1x Ash_Build_AlchemyTable | 20 Component_Wood, 4 Component_IronIngot, 4 Usable_WaterJar | 12 s |
 | Ash_Recipe_Anvil | 1x Ash_Build_Anvil | 20 Component_Stone, 6 Ash_Copper_Lump, 10 Component_Wood | 12 s |
 | Ash_Recipe_ArrowIron | 5x Ammo_Arrow_Iron | 1 Ash_Stick, 1 Component_IronIngot | 8 s |
 | Ash_Recipe_ArrowSteel | 5x Ammo_Arrow_Steel | 1 Ash_Stick, 1 Ash_Steel_Ingot | 10 s |
@@ -460,6 +468,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Seeds_Corn | 2x Building_Farming_Seeds_Corn | 1 Component_Corn | 3 s |
 | Ash_Recipe_Seeds_Pepper | 2x Building_Farming_Seeds_Pepper | 1 Usable_Pepper | 3 s |
 | Ash_Recipe_Seeds_Pumpkin | 2x Building_Farming_Seeds_Pumpkin | 1 Component_Pumpkin | 3 s |
+| Ash_Recipe_Stall | 1x Ash_Build_Stall | 30 Component_Wood, 10 Component_Fiber | 20 s |
 | Ash_Recipe_SteelHammer | 1x Tool_SteelHammer | 1 Ash_Handle_Ash, 2 Ash_Steel_Ingot | 9 s |
 | Ash_Recipe_SteelHammer_Gut | 1x Tool_SteelHammer_Gut | 2 Ash_Handle_Ash, 3 Ash_Steel_Ingot | 9 s |
 | Ash_Recipe_SteelHammer_Meister | 1x Tool_SteelHammer_Meister | 2 Ash_Handle_Ash, 4 Ash_Steel_Ingot | 9 s |
@@ -485,6 +494,9 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_SteelSword_Meister | 1x Weapon_Sword_Steel_Meister | 10 Ash_Steel_Ingot, 2 Ash_Handle_Oak, 2 Ash_Leather | 12 s |
 | Ash_Recipe_Wool_Body | 1x Ash_Cloth_Wool_Body | 6 Ash_Wool, 2 Ash_Linen | 15 s |
 | Ash_Recipe_Wool_Legs | 1x Ash_Cloth_Wool_Legs | 5 Ash_Wool, 2 Ash_Linen | 15 s |
+| Ash_Recipe_ZaunPfosten_Stein | 1x Ash_Build_ZaunPfosten_Stein | 2 Component_Stone | 3 s |
+| Ash_Recipe_ZaunTor_Stein | 1x Ash_Build_ZaunTor_Stein | 4 Component_Stone, 4 Component_Wood | 8 s |
+| Ash_Recipe_Zaun_Stein | 1x Ash_Build_Zaun_Stein | 6 Component_Stone, 1 Component_Wood | 6 s |
 | Ash_Upgrade_Holz_Door |  | 5 Component_Plank, 4 Component_IronIngot | 0 s |
 | Ash_Upgrade_Holz_DoorArc |  | 5 Component_Plank, 4 Component_IronIngot | 0 s |
 | Ash_Upgrade_Holz_DoorFrameArc |  | 4 Component_Stone | 0 s |
@@ -709,6 +721,8 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ranged_Rifle | 1x Weapon_Rifle | 14 Component_Plank, 18 Component_IronIngot, 8 Ash_Linen, 12 Component_Glass | 60 s |
 | RepairKitAdvanced | 1x RepairKitAdvanced | 18 Component_IronIngot, 12 Ash_Linen | 60 s |
 | RepairKit_Light | 1x RepairKit_Light | 6 Component_Wood, 4 Ash_Linen, 5 Component_IronOre | 24 s |
+| ResearchTable_Bookofknowledge | 1x Usable_Bookofknowledge | 3 Component_Ancientknowledge | 25 s |
+| ResearchTable_Scrollofknowledge | 1x Usable_Scrollofknowledge | 1 Component_Ancientknowledge | 15 s |
 | Tool_Detonator | 1x Tool_Detonator | 1 Usable_Banana, 4 Ash_Linen, 2 Component_IronIngot | 60 s |
 | Usable_CookedFish_3 | 1x Usable_CookedFish_3 | 1 Usable_Fish_3 | 10 s |
 | Usable_CookedFish_4 | 1x Usable_CookedFish_4 | 1 Usable_Fish_4 | 10 s |

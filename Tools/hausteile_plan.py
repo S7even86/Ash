@@ -213,18 +213,19 @@ ANDOCK = {
              'RoofSocket': [(0, 300, 0, 0), (0, -300, 0, 0), (-300, 0, 300, 0), (300, 0, -300, 0)]},
     'roofv2': {'AshRoofEndLSocket': [(150, 150, -150, 0)], 'AshRoofEndRSocket': [(150, -150, -150, 0)], 'AshRoofCornerSocket': [(0, 300, 0, -90), (0, -300, 0, 0)],
                'RoofSocket': [(0, 300, 0, 0), (0, -300, 0, 0), (-300, 0, 300, 0), (300, 0, -300, 0)]},
-    # 02.11. Handtest „Treppe von einer Treppe nach unten“: Andockpunkte am unteren Ende (Treppe läuft zu +x nach unten, Fuß 160 unter der Mitte, 150 oder 450 davor)
+    # 02.11. Handtest „Treppe von einer Treppe nach unten“: Andockpunkte am unteren Ende (Treppe läuft zu +x nach unten, Fuß 160 unter der Mitte, 150 oder 450 davor). 3 cm höher als bündig (−297, −147):
+    # Sonst läge die Treppe auf dem Nachbarfundament zugleich im Fuß der Treppe auf der Decke darüber und hielte sich nach dem Abriss selbst. Höher statt tiefer, damit die Stufe zur nächsten Lauframpe unter den 40 cm am Boden bleibt.
     'stairs': {'AshStairsRailingSocket': [(-150, 150, 140, 0), (-150, -150, 140, 0)],
                'CeilingSocket': [(-300, 0, 140, 0), (0, 300, 140, 0), (0, -300, 140, 0), (300, 0, 140, 0)],
-               'AshStairsSocket': [(300, 0, -300, 0)], 'AshStairsHalfSocket': [(300, 0, -150, 0)], 'StairsSocket': [(300, 0, -300, 0)]},
+               'AshStairsSocket': [(300, 0, -297, 0)], 'AshStairsHalfSocket': [(300, 0, -147, 0)], 'StairsSocket': [(300, 0, -297, 0)]},
     'stairsdouble': {'AshStairsRailingSocket': [(-150, 150, 140, 0), (-150, -150, 140, 0)],
                      'CeilingSocket': [(-300, 0, 140, 0), (0, 300, 140, 0), (0, -300, 140, 0), (300, 300, 140, 0), (300, -300, 140, 0), (600, 0, 140, 0)],
-                     'AshStairsSocket': [(600, 0, -300, 0)], 'AshStairsHalfSocket': [(600, 0, -150, 0)], 'StairsSocket': [(600, 0, -300, 0)]},
+                     'AshStairsSocket': [(600, 0, -297, 0)], 'AshStairsHalfSocket': [(600, 0, -147, 0)], 'StairsSocket': [(600, 0, -297, 0)]},
     'stairslong': {'AshStairsRailingSocket': [(-150, 150, 140, 0), (-150, -150, 140, 0)],
                      'CeilingSocket': [(-300, 0, 140, 0), (0, 300, 140, 0), (0, -300, 140, 0), (300, 300, 140, 0), (300, -300, 140, 0), (600, 0, 140, 0)],
-                     'AshStairsSocket': [(600, 0, -300, 0)], 'AshStairsHalfSocket': [(600, 0, -150, 0)], 'StairsSocket': [(600, 0, -300, 0)]},
+                     'AshStairsSocket': [(600, 0, -297, 0)], 'AshStairsHalfSocket': [(600, 0, -147, 0)], 'StairsSocket': [(600, 0, -297, 0)]},
     'stairshalf': {'AshStairsRailingSocket': [(-150, 150, -10, 0), (-150, -150, -10, 0)],
-                   'AshStairsSocket': [(300, 0, -300, 0)], 'AshStairsHalfSocket': [(300, 0, -150, 0)], 'StairsSocket': [(300, 0, -300, 0)]},
+                   'AshStairsSocket': [(300, 0, -297, 0)], 'AshStairsHalfSocket': [(300, 0, -147, 0)], 'StairsSocket': [(300, 0, -297, 0)]},
 }
 # 28.10. Handtest (S7even: Decke an Pfeiler und Treppe): Pfeiler tragen oben vier Deckenfelder (Spitze = Deckenhöhe 300), Treppen tragen die
 # Deckenfelder rund um ihr oberes Geschoss (Decke 140 über der Treppenmitte, oberes Ende bei −x). Beides sind Halter, die keine Decke sind.

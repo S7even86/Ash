@@ -18,7 +18,7 @@ Der Teil Bauteile ist gebaut, alle Prüfungen sind grün. Offen ist der Handtest
   - Punkt 5: Tür öffnet nach innen wie in den Fertighäusern, Mausrad und Hammer (auf Tür oder Rahmen) drehen sie samt Rahmen. Neu `Tools/setup_tuer_drehen.py`.
 
 ## Geprüft
-Alle Läufe am 02.11. nach der letzten Änderung, jeder einzeln, Editor-Play auf `L_AshTests_V2`.
+Alle Läufe am 02.11., jeder einzeln, Editor-Play auf `L_AshTests_V2`. Nach dem letzten Umbau liefen `klassen`, `treppe Holz`, `treppe2 Holz`, `decke`, `setzen`, `zielen`, `kette Holz`. Alle übrigen Einträge, auch `treppe` Stein und Stroh, `tuer`, `laden`, `koopbau`, stammen vom Stand davor; die Tür-Klassen hat der letzte Umbau nicht berührt.
 
 | Plan | Prüfung | Ergebnis |
 |---|---|---|
@@ -31,10 +31,10 @@ Alle Läufe am 02.11. nach der letzten Änderung, jeder einzeln, Editor-Play auf
 | Aufgabe 8 | `aufwerten` (neu: Haltbarkeit, Kosten verbraucht), neu `rueckgabe` (Aufheben und Zerstören aufgewerteter Stein-Wände, Aufheben mit Einsturz) | PASSED |
 | Aufgabe 8 | `koop`, neu `koopbau` (Wirt baut im Play, Gast zeigt Modell und Korrektur) | PASSED |
 | Aufgabe 8 | neu `laden`: Speichern und Laden mitten im Spiel, abgerissene Decke kommt zurück, aufgewertete Wand bleibt Stein, Weiterbauen und Abriss gehen, Läden stehen zu und gehen mit E auf | PASSED |
-| Punkt 2 | neu `treppe Holz`, `treppe Stein`, `treppe Prim`: Zielen von oben auf Deckenrand und Deckenmitte, von unten auf eine Treppe, jede Treppenform an Decke und Treppe, auch am Dreieck, oben bündig, Hammer dreht die Treppe und der Fuß folgt, Wand weg: Decke und alle Treppen fallen. `decke` (neu): Fundament weg: stehende Treppe und Decke darauf fallen | PASSED |
+| Punkt 2 | neu `treppe Holz`, `treppe Stein`, `treppe Prim`: Zielen von oben auf Deckenrand und Deckenmitte, von unten auf eine Treppe, jede Treppenform an Decke und Treppe, auch am Dreieck, oben bündig, Hammer dreht die Treppe und der Fuß folgt, Wand weg: Decke und alle Treppen fallen. Neu `treppe2 Holz`: gerade Treppe über zwei Geschosse und Decke an hängender Treppe, Wand weg und Nachbarfundament weg: alles fällt. `decke` (neu): Fundament weg: stehende Treppe und Decke darauf fallen | PASSED |
 | Punkt 3 | neu `steinbank`, `steinbank leer`: auf Holz 1 nicht gelernt und Liste leer, ab Holz 2 gelernt, Kontrollbild des Fensters; `tabelle`, `check_recipe_info`, `check_crafting_lists` | PASSED |
 | Punkt 5 | neu `tuer Holz`, `tuer Stein bogen`, `tuer Prim`, `tuer Holz bogen koop`: zu in der Öffnung, offen nach innen, Mausrad-Wert stellt die Vorschau auf die andere Seite, Hammer auf Tür und Rahmen und gedreht setzen drehen den Rahmen, Wand darauf bleibt stehen, offene Tür beim erneuten Anhängen dreht nichts, Gast sieht dieselbe Lage | PASSED |
-| Rückwärts | `decke`, `laden` (neu: gedrehte Tür bleibt nach dem Laden), `kette Holz`, `koopbau`, `setzen`, `zielen` nach dem letzten Umbau | PASSED |
+| Rückwärts | `decke`, `laden` (neu: gedrehte Tür bleibt nach dem Laden), `kette Holz`, `koopbau`, `setzen`, `zielen` | PASSED |
 | Läden | `check_laden.py` `bau` (neu: Rücken zum Laden), `karte 0` (neu: Winkel beim Gast nach dem Aufwerten), `karte 4`, neu `weg stein`, `stall tuer` (neu: Hinweis) | PASSED |
 
 **Leistung (Plan Aufgabe 9):** `leistung Holz` und `leistung Stein`, Haus aus 3 × 3 Fundamenten mit zwei Geschossen (51 Teile), aus 10 m gemessen wie `check_fps.py`.
@@ -63,7 +63,7 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
   - Am selben Dachrand geht nur Dachende oder Dachecke, das bleibt so (Frage in Handtest Punkt 4).
   - Unsichtbare Box `AshNachbarBox` am Überstand und an den langen Treppen.
   - Treppe auf der Decke: Ab rund 70 cm von der Mitte gilt der Rand (Treppe hängt nach unten), näher an der Mitte steht sie auf der Decke.
-  - Die Hängepunkte der ganzen, doppelten und langen Treppe liegen 3 cm tiefer als bündig (bei Holz liegt die Stufenkante dann fast genau auf der Decke).
+  - Die Hängepunkte der ganzen, doppelten und langen Treppe liegen 3 cm tiefer als bündig (bei Holz liegt die Stufenkante dann fast genau auf der Decke), die Fußpunkte 3 cm höher.
   - Gedreht wird die Tür samt Rahmen. Das Rahmen-Modell wechselt dabei die Seite, die Modelle sind bis 7 cm unsymmetrisch.
   - Die Weide-Teile aus Holz haben denselben Symbolfehler, darum auch dort: Zaunpfosten zeigt den Pfeiler.
 
@@ -75,7 +75,7 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
 - Der Plan verlangte Prüfungen, die es nie gab (`laden`, `rueckgabe`). Die Unterlagen führten nur „Laden offen“. Vor „fertig“ also den Abschnitt Abschluss des Plans Punkt für Punkt gegen den Code lesen.
 - Läuft der Editor seit vor dem Streichen, sind die gestrichenen Pakete noch geladen. Darum `delete_asset` im Editor, `git rm` trägt danach nur noch den Index nach.
 - Tür „falsch herum“ war kein Fehler der Tür: Alle Wandsockel an Fundament und Decke setzen die Wandfamilie mit +y nach außen, in den sechs Fertighäusern zeigt die Türseite des Rahmens immer zur Hausmitte. Die Messung kam aus `houseforge_haeuser.json`.
-- Eine neue Andockstelle ändert auch die Stütz-Logik, denn ESRPG und die Ash-Decke entscheiden nur über die Lage: Eine Treppe an der Decke und eine Decke auf einer Treppe liegen sonst an denselben Punkten und halten sich gegenseitig. 3 cm Abstand trennen beide Fälle, eigene Logik ist nicht nötig.
+- Eine neue Andockstelle ändert auch die Stütz-Logik, denn ESRPG und die Ash-Decke entscheiden nur über die Lage: Eine Treppe an der Decke und eine Decke auf einer Treppe liegen sonst an denselben Punkten und halten sich gegenseitig. Einzelfälle prüfen reicht nicht: Erst eine Rechnung über alle kleinen Bauten zeigt, ob noch ein Kreis übrig ist. Sie läuft ohne Editor und meldet als Gegenprobe die Kreise des Stands 35882fb0f.
 - ESRPG `DestroyBuildComponents` löscht nur Primitive, Andockpunkte bleiben im gebauten Teil. `CreateSocketTransforms` läuft aber nur in BeginPlay, gedrehte Teile behalten alte Punkte. An Treppen darum frisch aus den Bauteilen; das behebt auch Geländer und Decke an einer gedrehten Treppe.
 
 ## Fehler
@@ -84,6 +84,7 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
 - Die Handtest-Seite schickte Stein-Teile an die Werkbank und behauptete, mitfallende Teile gäben nichts zurück. Beides stimmte seit Tagen nicht mehr, S7even hätte ein richtiges Spiel als falsch gewertet.
 - Beim Schreiben der Treppenwahl scheiterte die Blueprint-Sprache, die leere Überschreibung landete mit dem nächsten Speichern kurz in `BP_AshBuild_Ceiling`. Vor dem ersten Lauf behoben.
 - Meine erste Fassung fing das gegenseitige Halten nur in einer Richtung ab (eigene Funktion an der Decke) und war grün, weil die Prüfung nur diese Richtung testete: Fundament weg hätte stehende Treppe und Decke schweben lassen. Eine unabhängige Gegenlese fand es, ersetzt durch die 3 cm, Prüfung ergänzt. Dieselbe Gegenlese fand: alte Fuß-Punkte nach dem Hammer, Hammer auf den Rahmen versetzte die Decke, eine Prüfbedingung, die immer wahr war, ungetestetes Dreieck. Alle behoben.
+- Auch der Commit 35882fb0f hatte noch Kreise (gerade Treppe über zwei Geschosse, Decke an hängender Treppe), und ich hatte `setzen` und `zielen` als „nach dem letzten Umbau“ eingetragen, ohne sie zu wiederholen. Beides fand die zweite Gegenlese, beides behoben. Der Koordinator hatte da schon „Editor frei“ bekommen.
 - Der Erzeuger `add_hud.mjs` schreibt die alte Schnellleiste zurück. Das ist nicht behoben, aber jetzt am Skript und in `Tools/README-ui-skripte.md` vermerkt.
 - `check_hud.py` drückte seit dem 19.10. die falsche Licht-Taste (F statt T); berichtigt.
 
@@ -91,5 +92,11 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
 - **Handtest** [Bauteile](https://claude.ai/artifact/SnkaqbGNpuwCwb2HYZbRQR) ([Liste](../tests/2026-10-28-bauteile-handtest.md)): Punkte 1 und 6 passen, 2, 3, 5 nach den Fixes neu urteilen, Punkt 4 mit der Notiz „verstehe ich nicht“, Punkte 7 bis 23 offen. [Tiere](https://claude.ai/artifact/Dj2VWvMnN6n1fDRyn7Tezx) Punkt 16. Danach Kapitel 6 in STAND und ROADMAP schließen und „Fertig“ aufräumen.
 - Bauvorschau: Schatten, Rückseite, Puppe und Pflanzen sind nur aus Dateien abgeleitet, Urteil in Handtest Punkt 23.
 - Englische Hinweise „Open“ und „Close“ wirken nach dem nächsten Editor-Neustart.
+- Grenzen, bewusst nicht behoben, Folge nur beim Abriss oder selten:
+  - Eine von oben gehängte Treppe liegt 3 cm neben dem Punkt des Fundaments darunter und fällt mit der Decke, auch wenn sie sichtbar unten aufsteht.
+  - Eine am Hänge- oder Fußpunkt um 180 Grad gedrehte Treppe findet ESRPG beim Abriss nicht als Nachbarn, sie bleibt stehen. Ebenso eine Treppe zwischen zwei Decken mit einem freien Feld, wenn die obere Decke fällt.
+  - Nach dem Laden folgt eine untere Treppe dem Hammer auf die obere nicht, sie fällt erst bei einer späteren Prüfung.
+  - Wird eine offene Tür entfernt, bleibt der Rahmen offen: Die Vorschau der neuen Tür zeigt sie zu, gesetzt steht sie offen.
+- Nebenfunde außerhalb des Auftrags, nicht angefasst: Hammer auf eine Wand versetzt Decke und Dach um 300 cm (schon vor dieser Änderung). Das Türschloss sitzt 30 cm neben der Angel statt an der Griffseite, seit dem House-Forge-Umbau (`DoorLockSocket`). `Ash_Recipe_Trog` zeigt das Vorrat-Symbol, `ash_items_slice.csv` führt für Trog und Stall ebenfalls den Vorrat.
 - Weidetor Holz und Stein zeigen noch das Geländer-Symbol. Ein eigenes Symbol ist eine neue Datei in `Ash/UI/Icons`, die braucht das Ja von S7even.
 - Kapitel 17 Flagge, Speichern, Koop-Laden (Plan 10.10.) ist noch nicht begonnen.

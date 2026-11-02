@@ -7,7 +7,7 @@
 # Aufruf: ue_remote.py "G:/Game/Tools/check_hausteile.py klassen|tabelle [form,form]" --project Ash --timeout 300   (Editor offen, kein Play)
 # Play-Teile, je ein kurzer Lauf: bash Tools/run_check.sh "Tools/check_hausteile.py <Teil> [Stufe]" ASH-HAUSTEILE
 #   aufwerten, rueckgabe (Aufheben und Zerstören aufgewerteter Teile), koop, koopbau (Wirt baut, Gast zeigt Modell und Korrektur), setzen, decke, zielen, einrasten, leiste, kisten,
-#   kette Prim|Holz|Stein (Fundament, Wand, Decke, Dach, je Andockart ein Kleinteil, Abriss und Rückgabe), treppe Prim|Holz|Stein (Decke und Treppe nach unten, Zielen, Abriss), tuer Prim|Holz|Stein [bogen] [koop] (Tür öffnet nach innen, Mausrad, Hammer), steinbank [leer] (Stein-Weideteile ab Holz 2, Kontrollbild des Fensters), formen Prim|Holz|Stein 1/2 (jede Form an ihrem Punkt, der Halter findet sie als Nachbarn), laden (Speichern und Laden mitten im Spiel), leistung Holz|Stein (Haus 3 × 3, zwei Geschosse)
+#   kette Prim|Holz|Stein (Fundament, Wand, Decke, Dach, je Andockart ein Kleinteil, Abriss und Rückgabe), treppe Prim|Holz|Stein (Decke und Treppe nach unten, Zielen, Abriss), treppe2 Prim|Holz|Stein (keine Stütz-Kreise), tuer Prim|Holz|Stein [bogen] [koop] (Tür öffnet nach innen, Mausrad, Hammer), steinbank [leer] (Stein-Weideteile ab Holz 2, Kontrollbild des Fensters), formen Prim|Holz|Stein 1/2 (jede Form an ihrem Punkt, der Halter findet sie als Nachbarn), laden (Speichern und Laden mitten im Spiel), leistung Holz|Stein (Haus 3 × 3, zwei Geschosse)
 import csv
 import json
 import math
@@ -348,7 +348,7 @@ else:
                  (9.0, lambda: pruefe_stufe(welten()[1], "prim_wand", "wall", "Holz", "Gast")),
                  (9.5, vorschau_gast),
                  (11.0, None)]
-    elif TEIL in ("setzen", "decke", "zielen", "einrasten", "kette", "formen", "koopbau", "rueckgabe", "laden", "leistung", "treppe", "tuer"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
+    elif TEIL in ("setzen", "decke", "zielen", "einrasten", "kette", "formen", "koopbau", "rueckgabe", "laden", "leistung", "treppe", "treppe2", "tuer"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
         def grund(stufe="Holz"):   # Fundament auf freier, ebener Stelle nahe dem Prüfpunkt im Hof Bauen: die Karte ändert sich, ein fester Ort wäre bald bebaut
             w = welten()[0]
 
@@ -1230,7 +1230,7 @@ else:
         def t_hammer():   # Hammer dreht die obere Treppe: Der Fuß folgt, die angehängte Treppe bleibt am neuen Fuß gestützt
             a, b_ = st["t_voll"], k_steht("Treppe 2")
             soll(bool(bau(welten()[0]).call_method("TryRotate", (a,))), "Hammer: TryRotate Treppe")
-            fuss = a.get_actor_transform().transform_location(unreal.Vector(300, 0, -300))
+            fuss = a.get_actor_transform().transform_location(unreal.Vector(*ANDOCK["stairs"]["AshStairsSocket"][0][:3]))
             neu = a.call_method("GetSocketTransforms", (unreal.Name("AshStairsSocket"),))
             soll(len(neu) == 1 and (neu[0].translation - fuss).length() < 2.0, f"Fuß folgt der Drehung: {[n.translation for n in neu]} statt {fuss}")
             if b_:
@@ -1250,6 +1250,62 @@ else:
             STEPS = ([(4.0, lambda: grund(S)), (5.0, t1), (5.8, t2), (6.6, t_oben)] + zielen_(6.8, -110.0, 1.0) + [(8.2, z_pruef("Treppe, von oben auf den Deckenrand", "AshStairsSocket", -300))]
                      + zielen_(8.4, 0.0, 1.0) + [(9.8, z_pruef("Treppe, von oben auf die Deckenmitte", "AshStairsSocket", 0)), (10.0, t_setzen), (11.0, t3), (11.4, t_unten)]
                      + zielen_(11.6, 0.0, 0.0) + [(13.0, z_pruef("Treppe, von unten auf eine Treppe", "AshStairsSocket", 0)), (13.05, lambda: unreal.SystemLibrary.execute_console_command(welten()[0], "HighResShot 1280x720")), (13.2, t_zwei), (14.0, t_hammer), (14.6, t_abriss), (17.5, t_weg), (18.0, None)])
+
+        # Teil „treppe2 <Stufe>“ (02.11., zweite Gegenlese): Stütz-Kreise. (A) Wand, Decke; Treppe O auf der Deckenmitte, Treppe U an deren Fuß (die gerade Treppe über zwei Geschosse), Treppe T hängt an der Decke, Decke S an der Seite von T.
+        # Wand weg: alles fällt. (B) U steht auf dem Nachbarfundament, Decke an ihrem oberen Ende, O auf deren Mitte. Nachbarfundament weg: alles fällt.
+        def v1():
+            f = st["fund"] = naechstes("foundation", st["fund_ort"])
+            k_setze("Wand", "wall", nach(f, "WallSocket", 150, 0), f)
+
+        def v2():
+            st["wand"] = k_steht("Wand")
+            k_setze("Decke", "ceiling", nach(st["wand"], "CeilingSocket", -150, 0), st["wand"])
+
+        def v3():
+            d = st["decke"] = k_steht("Decke")
+            k_setze("O", "stairs", nach(d, "AshStairsSocket", 0, 0), d)
+            k_setze("T", "stairs", nach(d, "AshStairsSocket", -300, 0), d)
+
+        def v4():
+            o, t_ = k_steht("O"), k_steht("T")
+            k_setze("U", "stairs", punkte(o, "AshStairsSocket")[0], o)
+            k_setze("S", "ceiling", nach(t_, "CeilingSocket", 0, 300), t_)
+
+        def v5():
+            k_steht("U"), k_steht("S")
+            soll(bool(bau(welten()[0]).call_method("TryDestruct", (st["wand"],))), "A: TryDestruct Wand")
+
+        def v_weg(was, namen):
+            def f():
+                for n in namen:
+                    form, _, tf = st["k"].pop(n)
+                    soll(naechstes(form, tf.translation, 5.0) is None, f"{was}: {n} fällt")
+            return f
+
+        def v6():
+            st["f2_ort"] = st["fund_ort"] + unreal.Vector(300, 0, 0)
+            bauen("foundation", S, unreal.Transform(location=st["f2_ort"]), None)
+
+        def v7():
+            f2 = st["f2"] = naechstes("foundation", st["f2_ort"], 5.0)
+            soll(f2 is not None, "Nachbarfundament steht")
+            k_setze("U2", "stairs", nach(f2, "AshStairsSocket", 0, 0), f2)
+
+        def v8():
+            u2 = k_steht("U2")
+            k_setze("Decke 2", "ceiling", nach(u2, "CeilingSocket", -300, 0), u2)
+
+        def v9():
+            d2 = k_steht("Decke 2")
+            k_setze("O2", "stairs", nach(d2, "AshStairsSocket", 0, 0), d2)
+
+        def v10():
+            k_steht("O2")
+            soll(bool(bau(welten()[0]).call_method("TryDestruct", (st["f2"],))), "B: TryDestruct Nachbarfundament")
+
+        if TEIL == "treppe2":
+            STEPS = [(4.0, lambda: grund(S)), (5.0, v1), (5.6, v2), (6.2, v3), (6.8, v4), (7.4, v5), (10.4, v_weg("A", ["Decke", "O", "U", "T", "S", "Wand"])),
+                     (10.6, v6), (11.2, v7), (11.8, v8), (12.4, v9), (13.0, v10), (16.0, v_weg("B", ["U2", "Decke 2", "O2"])), (16.5, None)]
 
         # Teil „tuer <Stufe> [bogen] [koop]“ (Handtest 02.11., S7even: „tür snappt falsch herum rein. tür soll auch gedreht werden können“): Rahmen am Fundamentrand, Wand darauf. Tür öffnet nach innen, Mausrad zeigt sie
         # auf der anderen Seite, gedreht gesetzt und mit dem Hammer gedreht dreht sich der Rahmen, die Wand darauf bleibt stehen. Mit koop: Der Gast sieht dieselbe Lage.
