@@ -125,6 +125,7 @@ Platz 27 Alchemie fertig 08:26 (7f799076d): 148 Pakete kopiert, SM_AshAlchemyTab
 4c (2): Ja, ESRPG-Grundwerte des Spielers in die Tabelle.
 4c (3): BP_AshWolf 80/20 bleibt, Tier-Wolf bekommt dieselben Werte.
 4c (4): streichen; S7even: „ich will keine ESRPG-Modelle mehr im Spiel“ (RoughIronSword, ElegantCutlass, Metal_Hammer, Metal_Polearm raus, auch aus den Beutelisten). 4c damit komplett beantwortet, Platz 29 kann vorbereiten, Bau nach Handtest Bauteile.
+4d Stall: S7even „Wo ist der Stall, den wir gebaut haben?“ – Platz 26 hatte den Holzstall (BP_AshStall_Holz, House-Forge-Teile, SM_AshStall_HolzFertig) von der Karte genommen und den Scheunenstall behalten. Entscheidung: der eine Demo-Stall ist der Holzstall; Testkarten-Chat tauscht (zucht.py), Editor dafür frei. Gehege-Größe noch offen.
 Neue Plätze: 24 Bugs: check_bogen, check_weapons, check_gasp_bewegung schreiben an 21 Stellen auf Klassen-Standardwerte und markieren AC_AshBogen, BP_AshPfeil, BP_AshPlayerCharacter als ungespeichert; auf Lesen umstellen. Platz 14 zusätzlich: check_bogen.py pfeile rot (gespannt Zustand 2 statt 4, kein Pfeil im Flug), alter Fehler.
 
 Funde des Koordinators: 2.565 Animationsdateien seit 25.10. 02:00/09:00 uncommittet (Faustkampf-Umstellung, Lager-Importe), echte Inhaltsänderungen (LFS-Zeiger in HEAD, andere Prüfsumme auf der Platte). Git-LFS-Budget erschöpft, 28 Commits nicht gepusht.
