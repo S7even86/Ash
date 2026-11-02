@@ -15864,7 +15864,7 @@
 			"RowName": "Ash_ZaunTor"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshZaunTor.BP_AshZaunTor_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Fence.T_AshIcon_Ash_Build_Fence'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_ZaunTor.T_AshIcon_Ash_Build_ZaunTor'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Pillar_01.SM_Wood_Pillar_01'",
 		"DestructibleClass": "None",
@@ -16204,7 +16204,7 @@
 			"RowName": "Ash_ZaunTor_Stein"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshZaunTorStein.BP_AshZaunTorStein_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Fence.T_AshIcon_Ash_Build_Stone_Fence'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_ZaunTor_Stein.T_AshIcon_Ash_Build_ZaunTor_Stein'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Stone/SM_Stone_Pillar_02.SM_Stone_Pillar_02'",
 		"DestructibleClass": "None",

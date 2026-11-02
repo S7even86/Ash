@@ -80894,7 +80894,7 @@
 			"RowName": "Ash_Build_ZaunTor"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_ZaunTor.Desc\", \"Tor von drei Metern. Offen zählt das Gehege als offen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Fence.T_AshIcon_Ash_Build_Fence'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_ZaunTor.T_AshIcon_Ash_Build_ZaunTor'",
 		"ItemClass": "None",
 		"MaxStack": 20,
 		"MaxCharges": 0,
@@ -81342,7 +81342,7 @@
 			"RowName": "Ash_Build_ZaunTor_Stein"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_ZaunTor_Stein.Desc\", \"Tor von drei Metern im Steingeländer. Offen zählt das Gehege als offen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Fence.T_AshIcon_Ash_Build_Stone_Fence'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_ZaunTor_Stein.T_AshIcon_Ash_Build_ZaunTor_Stein'",
 		"ItemClass": "None",
 		"MaxStack": 20,
 		"MaxCharges": 0,

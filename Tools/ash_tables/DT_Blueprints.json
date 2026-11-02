@@ -283,7 +283,7 @@
 	{
 		"Name": "Workbench_PressBarrel",
 		"ID": "Workbench_PressBarrel",
-		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"0B05843944AF20F116280DA6E0A80B95\", \"Used to create a herbal base.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Workbench_PressBarrel.Desc\", \"Used to create a liquid.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_PressBarrel.T_AshIcon_Building_PressBarrel'",
 		"ResultItems": [
 			{
@@ -305,7 +305,7 @@
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Component_Plank"
 				},
-				"Amount": 10,
+				"Amount": 15,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -316,7 +316,7 @@
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Component_IronIngot"
 				},
-				"Amount": 5,
+				"Amount": 4,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -325,9 +325,9 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_Piston"
+					"RowName": "Ash_PlantString"
 				},
-				"Amount": 1,
+				"Amount": 2,
 				"Charges": -1,
 				"Durability": -1,
 				"Decay": -1
@@ -15141,7 +15141,7 @@
 	{
 		"Name": "PressBarrel_HerbalBase",
 		"ID": "PressBarrel_HerbalBase",
-		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"86B0011D49FC1F3A35E685B8D1328AAA\", \"A fermented mix of palm leaves and plant fiber. Used as a base in alchemy.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"PressBarrel_HerbalBase.Desc\", \"A fermented mix of palm leaves and plant fiber. Used as a base in alchemy.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Liquid.T_Icon_Liquid'",
 		"ResultItems": [
 			{
@@ -15161,7 +15161,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_PalmLeaf"
+					"RowName": "Ash_Herb_Yarrow"
 				},
 				"Amount": 2,
 				"Charges": -1,
@@ -15180,7 +15180,7 @@
 				"Decay": -1
 			}
 		],
-		"RequiredTime": 3,
+		"RequiredTime": 6,
 		"Experience": 0,
 		"Tags":
 		{
@@ -41205,7 +41205,7 @@
 		"Name": "Ash_Recipe_ZaunTor",
 		"ID": "Ash_Recipe_ZaunTor",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ZaunTor.Desc\", \"Tor von vier Metern für das Gehege. Offen zählt das Gehege als offen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Fence.T_AshIcon_Ash_Build_Fence'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_ZaunTor.T_AshIcon_Ash_Build_ZaunTor'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -41486,7 +41486,7 @@
 		"Name": "Ash_Recipe_ZaunTor_Stein",
 		"ID": "Ash_Recipe_ZaunTor_Stein",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ZaunTor_Stein.Desc\", \"Tor von drei Metern im Steingeländer. Offen zählt das Gehege als offen.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Fence.T_AshIcon_Ash_Build_Stone_Fence'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_ZaunTor_Stein.T_AshIcon_Ash_Build_ZaunTor_Stein'",
 		"ResultItems": [
 			{
 				"ItemHandle":

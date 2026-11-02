@@ -98,5 +98,5 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
   - Nach dem Laden folgt eine untere Treppe dem Hammer auf die obere nicht, sie fällt erst bei einer späteren Prüfung.
   - Wird eine offene Tür entfernt, bleibt der Rahmen offen: Die Vorschau der neuen Tür zeigt sie zu, gesetzt steht sie offen.
 - Nebenfunde außerhalb des Auftrags, nicht angefasst: Hammer auf eine Wand versetzt Decke und Dach um 300 cm (schon vor dieser Änderung). Das Türschloss sitzt 30 cm neben der Angel statt an der Griffseite, seit dem House-Forge-Umbau (`DoorLockSocket`). `Ash_Recipe_Trog` zeigt das Vorrat-Symbol, `ash_items_slice.csv` führt für Trog und Stall ebenfalls den Vorrat.
-- Weidetor Holz und Stein zeigen noch das Geländer-Symbol. Ein eigenes Symbol ist eine neue Datei in `Ash/UI/Icons`, die braucht das Ja von S7even.
+- Weidetor Holz und Stein haben eigene Symbole (S7even: Ja), `Tools/render_weidetor_symbole.py`.
 - Kapitel 17 Flagge, Speichern, Koop-Laden (Plan 10.10.) ist noch nicht begonnen.
