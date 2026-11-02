@@ -18,8 +18,9 @@ Ergebnis des vorigen an. Ein früheres Skript voll laufen zu lassen, schreibt Fu
 
 ## Regeln
 - Nach einem vollen Lauf der Folge 2–6 immer `add_tod_grab.mjs anzeige` wiederholen (Paket 7e).
+- Nach jedem Lauf von `add_hud.mjs` `node Tools/fix_hotbar_namen.mjs`, danach `WBP_AshHUD` und `WBP_AshHotbarLabels` speichern (das Skript speichert nicht), dann `run_check.sh "Tools/check_hausteile.py leiste" ASH-HAUSTEILE`. Sonst stehen unter der Schnellleiste wieder alle Namen, `check_hud.py` merkt das nicht.
 - **Nacharbeit an `WBP_AshHUD` nie mit einem vollen Lauf** von `add_hud.mjs` oder `add_windows.mjs` (Schritt `hud`), sondern
-  nur mit `ONLYFN=<Funktion>,<Funktion>` – sonst sind die Funktionen der späteren Schritte weg. `FROM=<Widget>` schreibt im
+  nur mit `ONLYFN=<Funktion>,<Funktion>` (`add_windows.mjs`, `add_menus.mjs`; `add_hud.mjs` kennt es nicht, dort einzelne Funktionen per `write_graph_dsl`) – sonst sind die Funktionen der späteren Schritte weg. `FROM=<Widget>` schreibt im
   Schritt `widgets` erst ab diesem Widget.
 - Muss ein voller Lauf sein (z. B. nach Datenverlust): die ganze Folge 2 → 3 → 4 → 5 → 5b → 6 wiederholen, in dieser Reihenfolge
   (Schritt 4 schreibt die Inventar-Fassung 2 mit; `ring` gehört hinter 5, weil `add_windows2.mjs --fix1` die Task-5-Funktionen anlegt).

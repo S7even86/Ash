@@ -9,7 +9,7 @@ Zwei Arten des Aufrufs (Editor offen, kein Play; Lumen ist während jedes Laufs 
    Meldung, Rezeptzeile, Platznamen Collapsed, Slot „AshSettings“ AshHudDensity = 1; AshPreviewDensity(Aus) -> nur Zielpunkt,
    Hinweis, Gegner, Slot unverändert, zurück auf Schlank, dann Voll; Log „+ 3× <Name>“ nach dem Aufheben (AshTestPickup ->
    OnItemPicked); „+2 Erfahrung Holz“ (AshTestXP -> AC_AshProfessions.AddProfessionXP -> AddEventMessage(Client) -> Log);
-   Lichtplatz: echte Taste F wählt Platz 10, zweites F zurück, Hotbar 10 Plätze, Platz 10 abgesetzt; vor einer Kiste zeigt
+   Lichtplatz: echte Taste T (seit 19.10., F ist Nahkampf) wählt Platz 10, zweites T zurück, Hotbar 10 Plätze, Platz 10 abgesetzt; vor einer Kiste zeigt
    WBP_AshHint „[E] …“ mit Taste im Kästchen (ESRPG-Tick-Arbeit im HudTick); Lock-on auf einen
    Kampfecke-Banditen -> dessen Leiste (WBP_AshWorldCharacterState) sichtbar, bei einem anderen nicht; Schlafhinweis
    „1 von 2“, dann Schlafblende -> SetCinematic an, 8 s später HUD wieder sichtbar in der eingestellten Dichte; keine
@@ -408,15 +408,15 @@ if unreal is not None:
 
     def s_light_1():
         st["sel1"] = selected()
-        note("Taste F", {"vorher": st["sel0"], "nach F": st["sel1"]})
+        note("Taste T", {"vorher": st["sel0"], "nach T": st["sel1"]})
         if st["sel1"] != 9:
-            err(f"Taste F wählt nicht den Lichtplatz (Platz {st['sel1']})")
+            err(f"Taste T wählt nicht den Lichtplatz (Platz {st['sel1']})")
 
     def s_light_2():
         s2 = selected()
-        note("zweites F", {"zurück auf": s2, "erwartet": st["sel0"] if st["sel0"] >= 0 else "abgewählt (-1)"})
+        note("zweites T", {"zurück auf": s2, "erwartet": st["sel0"] if st["sel0"] >= 0 else "abgewählt (-1)"})
         if s2 != st["sel0"]:
-            err(f"zweites F: Platz {s2}, erwartet {st['sel0']}")
+            err(f"zweites T: Platz {s2}, erwartet {st['sel0']}")
 
     def s_hint_place():
         """vor die erste Kiste (immer dieselbe, nach Namen), 220 cm westlich, Blick nach Osten (+X) auf den Kistendeckel: ESRPG setzt den
@@ -752,7 +752,7 @@ if unreal is not None:
         (16.3, expect_density("Voll", {"Dichte": 0, "Meldung": "SELF_HIT_TEST_INVISIBLE", "Namen": "HIT_TEST_INVISIBLE", "Kreise schlank": False, "Slot": 0})),
         (16.4, call(0, "AshTestPickup", "Component_Stone", 3)), (16.9, s_pickup_check),
         (17.0, call(0, "AshTestXP")), (17.8, s_xp_check),
-        (18.0, focus_game), (18.1, s_light_mark), (18.2, press("F")), (19.0, s_light_1), (19.1, focus_game), (19.2, press("F")), (20.0, s_light_2),
+        (18.0, focus_game), (18.1, s_light_mark), (18.2, press("T")), (19.0, s_light_1), (19.1, focus_game), (19.2, press("T")), (20.0, s_light_2),
         (20.1, focus_game), (20.2, press("Seven")), (20.8, key_check("7", 6)), (20.9, focus_game), (21.0, press("Eight")), (21.6, key_check("8", 7)),
         (21.7, focus_game), (21.8, press("Nine")), (22.4, key_check("9", 8)), (22.5, focus_game), (22.6, press("One")), (23.2, key_check("1", 0)),
         (23.3, s_cine_external), (23.9, s_cine_external_check),

@@ -2,7 +2,8 @@
 # Kleine Stücke, je rund 20 s Play (Regel: keine Play-Ketten bei ausgeschaltetem Bildschirm, höchstens 3 Läufe am Stück, Grafikspeicher vorher ansehen). Teil steht in Ash/Saved/ash_laden_teil.txt:
 #   bau                  Holz-Laden an gebauter Fensterwand (FinishBuild wie im Spiel): Griff von beiden Seiten, Nachbarwand setzbar, E auf und zu, Server und Gast schwenken
 #   karte <n> [Hälfte]   Fensterwand n von der Testkarte (testkarte_v2/laeden.py, 0 Stroh, 1 Holz, 2 Holz groß, 3 Stein-Bogen, 4 Stein), Laden 0 oder 1: Griff außen, Hinweis, E, Bild. Bei n = 0 danach offen aufwerten und wieder E
-#   weg                  gebauter Laden offen, Gast 150 m weg und zurück: bleibt offen; Wirt schließt, während der Gast weg ist. Gast tritt später bei: nur im Handtest
+#   weg                  gebauter Laden offen, Gast 150 m weg und zurück: bleibt offen; Wirt schließt, während der Gast weg ist. Gast tritt später bei: nur im Handtest (Bauteile Punkt 19)
+#   weg stein            gebautes Stein-Fenster (Vorgabe der Klasse ist die Stroh-Lage), Gast 150 m weg und zurück: Modell, Lage und Winkel wie beim Wirt, E geht
 #   stall <Art> oben     obere Läden einzeln vom Boden, Gegenprobe Tor aus 4 m ohne Ziel
 #   stall <Art> tuer     ohne E bleibt bei 1 m alles zu, Seitentür und Tor mit beiden Flügeln, E auf den offenen Flügel schließt
 #   stall <Art> fenster  Rückfenster einzeln, E auf die Stallwand öffnet das Stall-Fenster
@@ -32,6 +33,7 @@ DTB = unreal.load_asset(P + "DataTables/DT_BuildingObjects")
 ICC = unreal.load_asset(P + "Components/BP_InteractionComponent").generated_class()
 BC = unreal.load_asset(P + "Components/BP_BuildingComponent").generated_class()
 WARTEN = object()
+EN = {"Öffnen": "Open", "Schließen": "Close"}   # Editor-Play zeigt Englisch, sobald die Hinweise übersetzt sind (editor-einstellungen.md)
 fehler = []
 st = {"t": 0.0, "i": 0, "v": 0.0, "wartezeit": 0.0}
 
@@ -173,12 +175,35 @@ if TEIL in ("bau", "karte", "weg"):
     def hinweis(a, text):
         def f():
             t = str(gleiche(a(), welten()[1]).call_method("GetInteractionText_BPI", (gast_pc(welten()[1]),)))
-            soll(t == text, f"Hinweis: {t}")
+            soll(t in (text, EN[text]), f"Hinweis: {t}")
         return f
 
     def merke_zu(a):
         def f():
             st["zu"] = gier(a())
+        return f
+
+    def griff_ruecken(w_, a):   # 02.11. Gegenlese: Figur dicht an der Wand, Blick von ihr weg, die Schulterkamera stößt an die Wand. Liegt sie dann im Griff, träfe jeder Strahl den Laden
+        def griff():
+            return next(k for k in a().get_components_by_class(unreal.BoxComponent) if k.get_name().startswith("AshGriff")).get_world_location()
+
+        def ort():
+            o = griff() - w_().get_actor_right_vector() * 60.0
+            return unreal.Vector(o.x, o.y, oben(o.x, o.y) + 100.0)
+
+        def blick():
+            o = griff() - w_().get_actor_right_vector() * 1500.0
+            return unreal.Vector(o.x, o.y, oben(griff().x, griff().y) + 160.0)
+        return ort, blick
+
+    def nicht_der_laden(a, text):
+        def f():
+            g = gast_pc(welten()[1])
+            z = g.get_components_by_class(ICC)[0].get_editor_property("TargetActor")
+            c0, k, ort = strahl(welten()[1], g)
+            griff = next(x for x in a().get_components_by_class(unreal.BoxComponent) if x.get_name().startswith("AshGriff")).get_world_location()
+            print(f"{TAG} {text}: Kamera {[round(v) for v in c0.to_tuple()]}, Griff {[round(v) for v in griff.to_tuple()]}, Strahl trifft {k.get_name() if k else None}")
+            soll(z is None or z.get_class() != a().get_class(), f"{text}: Ziel {z.get_class().get_name() if z else None}, nicht der Laden")
         return f
 
     def punkte(a, dock):   # Welt-Lagen der Andockpunkte aus SocketTransforms (nur als Text lesbar)
@@ -243,8 +268,9 @@ if TEIL in ("bau", "karte", "weg"):
         l_s = lambda: st["l"]
         o1, b1 = griff_seite(w_, l_, 1)
         o2, b2 = griff_seite(w_, l_, -1)
+        o3, b3 = griff_ruecken(w_, l_)
         ist_laden = lambda z: z.get_class() == KLASSEN["windowl"]
-        STEPS = [(0.0, grund), (1.0, fertige_wand), (1.0, fertiger_laden), (1.0, nachbar), *zielen(o2, b2), (0.2, ziel_ist(ist_laden, "von innen")),
+        STEPS = [(0.0, grund), (1.0, fertige_wand), (1.0, fertiger_laden), (1.0, nachbar), *zielen(o2, b2), (0.2, ziel_ist(ist_laden, "von innen")), *zielen(o3, b3), (0.3, nicht_der_laden(l_, "Rücken zum Laden")),
                  *zielen(o1, b1), (0.2, ziel_ist(ist_laden, "von außen")), (0.1, hinweis(l_s, "Öffnen")), (0.1, taste), (0.5, stand(l_s, True, "E auf")), (0.1, hinweis(l_s, "Schließen")), (0.1, bild), (0.5, taste), (0.5, stand(l_s, False, "E zu")), (0.5, None)]
     elif TEIL == "karte":
         wand, haelfte = int(REST[0]), int(REST[1]) if len(REST) > 1 else 0
@@ -264,13 +290,35 @@ if TEIL in ("bau", "karte", "weg"):
                 soll(l_s().get_component_by_class(unreal.StaticMeshComponent).static_mesh.get_name() == MESH["window"]["Stein"], "Modell ist jetzt Stein")
                 st["zu"] = gier(l_s())
                 soll(abstand(st["zu"], 0.0) < 5, f"Stein steht zu bei Gier 0: {st['zu']:.0f}")
-            STEPS += [(0.8, aufwerten), (2.0, nach_aufwerten), (0.5, hinweis(l_s, "Öffnen")), *zielen(o1, b1), (0.2, taste), (0.5, stand(l_s, True, "Stein-Fenster nach dem Aufwerten E")), (0.1, bild), (0.5, None)]
+            STEPS += [(0.8, aufwerten), (2.0, nach_aufwerten), (0.2, stand(l_s, False, "nach dem Aufwerten zu, auf beiden Rechnern")), (0.5, hinweis(l_s, "Öffnen")), *zielen(o1, b1), (0.2, taste), (0.5, stand(l_s, True, "Stein-Fenster nach dem Aufwerten E")), (0.1, bild), (0.5, None)]
         else:
             STEPS += [(0.5, None)]
     else:   # weg: gebauter Laden (Teile der Karte bleiben beim Gast stehen, gebaute verschwinden und kommen neu an)
         w_, l_ = lambda: st["w"], lambda: gleiche(st["l"], welten()[1])
         l_s = lambda: st["l"]
         o1, b1 = griff_seite(w_, l_, 1)
+
+        def stein_wand():
+            st["f"] = naechstes("foundation", st["ort"])
+            bauen("wallwindow", "Stein", punkte(st["f"], "WallSocket")[0], st["f"])
+
+        def stein_fenster():
+            st["w"] = naechstes("wallwindow", punkte(st["f"], "WallSocket")[0].translation, 5.0)
+            k = next(c for c in st["w"].get_components_by_class(unreal.SceneComponent) if c.get_name() == "WindowSocket").get_world_transform()
+            bauen("window", "Stein", k, st["w"])
+
+        def stein_steht():
+            st["l"] = naechstes("window", st["w"].get_actor_location())
+            soll(st["l"] is not None, "Stein-Fenster steht")
+            st["zu"] = gier(st["l"])
+
+        def gleich_wie_wirt(text):   # Modell, Lage und Winkel des Modell-Bauteils beim Gast
+            def f():
+                ks, kg = teil_von(l_s()), teil_von(l_())
+                ls, lg = ks.get_editor_property("relative_location"), kg.get_editor_property("relative_location")
+                soll(kg.static_mesh.get_name() == MESH["window"]["Stein"], f"{text}: Gast-Modell {kg.static_mesh.get_name()}")
+                soll((ls - lg).length() < 1.0 and abstand(gier(l_s()), gier(l_())) < 2.0, f"{text}: Lage Wirt {[round(v, 1) for v in ls.to_tuple()]} Gast {[round(v, 1) for v in lg.to_tuple()]}, Winkel Wirt {gier(l_s()):.0f} Gast {gier(l_()):.0f}")
+            return f
 
         def fort():
             p = w_().get_actor_location()
@@ -286,9 +334,13 @@ if TEIL in ("bau", "karte", "weg"):
             l_s().call_method("TryInteract_BPI", (True, wirt_pc()))
         weg_ = warte(lambda: gleiche(l_s(), welten()[1]) is None, lambda ok: soll(ok, "150 m weg: Laden ist beim Gast ausgeblendet"), 25.0)
         da_ = warte(lambda: gleiche(l_s(), welten()[1]) is not None, lambda ok: soll(ok, "zurück: Laden ist beim Gast wieder da"), 25.0)
-        STEPS = [(0.0, grund), (1.0, fertige_wand), (1.0, fertiger_laden), (1.0, nachbar), *zielen(o1, b1), (0.2, taste), (0.5, stand(l_s, True, "vor dem Weggehen auf")),
-                 (0.2, fort), (0.2, weg_), (0.2, zurueck), (0.2, da_), (0.2, stand(l_s, True, "nach 150 m und zurück: noch offen")),
-                 (0.2, fort), (0.2, weg_), (0.2, wirt_schaltet), (1.5, zurueck), (0.2, da_), (0.2, stand(l_s, False, "Wirt schließt, während der Gast weg ist")), (0.5, None)]
+        if REST == ["stein"]:
+            STEPS = [(0.0, grund), (1.0, stein_wand), (1.0, stein_fenster), (1.0, stein_steht), *zielen(o1, b1), (0.2, gleich_wie_wirt("neu gebaut")), (0.2, fort), (0.2, weg_), (0.2, zurueck), (0.2, da_),
+                     (1.0, gleich_wie_wirt("nach 150 m und zurück")), *zielen(o1, b1), (0.2, taste), (0.5, stand(l_s, True, "E auf")), (0.1, gleich_wie_wirt("offen")), (0.5, None)]
+        else:
+            STEPS = [(0.0, grund), (1.0, fertige_wand), (1.0, fertiger_laden), (1.0, nachbar), *zielen(o1, b1), (0.2, taste), (0.5, stand(l_s, True, "vor dem Weggehen auf")),
+                     (0.2, fort), (0.2, weg_), (0.2, zurueck), (0.2, da_), (0.2, stand(l_s, True, "nach 150 m und zurück: noch offen")),
+                     (0.2, fort), (0.2, weg_), (0.2, wirt_schaltet), (1.5, zurueck), (0.2, da_), (0.2, stand(l_s, False, "Wirt schließt, während der Gast weg ist")), (0.5, None)]
 elif TEIL == "stall":
     art, stueck = REST
     NAME = "V2_Zucht"
@@ -342,14 +394,20 @@ elif TEIL == "stall":
             soll(z is None or not ist_stall(z), f"Tor bleibt bei 3 m: aus 4 m Ziel {z.get_actor_label() if z else None}")
         STEPS += [*zielen(fern_ort, lambda: mitte_von(8)), (0.2, kein_ziel), (0.5, None)]
     elif stueck == "tuer":
+        def text_teil(wort):   # 02.11. Gegenlese: Hinweis am Stall-Teil beim Gast (hängt an dessen Kamera, darum erst nach dem Zielen)
+            def f():
+                t = str(gleiche(der_stall(), welten()[1]).call_method("GetInteractionText_BPI", (gast_pc(welten()[1]),)))
+                soll(t in (wort, EN[wort]), f"Hinweis am Stall-Teil: {t}")
+            return f
+
         def nah():
             k = teil_von(der_stall(), 9).get_world_location()
             z = oben(k.x, k.y + 100, der_stall().get_actor_location().z + 150.0) + 100
             for w in welten():
                 gast_pc(w).get_controlled_pawn().set_actor_location(unreal.Vector(k.x, k.y + 100, z), False, True)
-        STEPS += [(0.2, nah), (2.8, erwartet([])), *zielen(*vor_teil(6, 200.0)), (0.2, ziel_ist(ist_stall, "Seitentür")), (0.1, taste), (0.5, erwartet([6, 7])),
+        STEPS += [(0.2, nah), (2.8, erwartet([])), *zielen(*vor_teil(6, 200.0)), (0.2, ziel_ist(ist_stall, "Seitentür")), (0.1, text_teil("Öffnen")), (0.1, taste), (0.5, erwartet([6, 7])),
                   *zielen(*vor_teil(8, 200.0)), (0.2, ziel_ist(ist_stall, "Tor")), (0.1, taste), (0.5, erwartet([6, 7, 8, 9])), (0.1, bild),
-                  *zielen(*vor_teil(9, 200.0)), (0.2, ziel_ist(ist_stall, "offener Flügel")), (0.1, taste), (0.5, erwartet([6, 7])), (0.5, None)]
+                  *zielen(*vor_teil(9, 200.0)), (0.2, ziel_ist(ist_stall, "offener Flügel")), (0.1, text_teil("Schließen")), (0.1, taste), (0.5, erwartet([6, 7])), (0.5, None)]
     elif stueck == "fenster":
         STEPS += [*zielen(*vor_teil(2, 200.0)), (0.2, ziel_ist(ist_stall, "Rückfenster 2")), (0.1, taste), (0.5, erwartet([2])),
                   *zielen(*vor_teil(5, 200.0)), (0.2, ziel_ist(ist_stall, "Rückfenster 5")), (0.1, taste), (0.5, erwartet([2, 5])), (0.1, bild)]

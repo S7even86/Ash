@@ -144,7 +144,7 @@ Leben der Rohstoffe (ESRPG `MaxDurability` am Rohstoff-Blueprint, kein Tabellenw
 | Pfeilbruch | 10 % Wand / 25 % Figur | `setup_arrow.py` | S7even 10.10. | |
 | Hausteile: Haltbarkeit je Form (Holz) | Fundament/Rampe 2500 · Wand/Tür-/Fensterrahmen/Schrägwand 2000 · Decke/Treppe 1500 · Geländer 1200 · Dach/Tür 1000 · Fenster 600 · Boden 300; × Faktor der Form (ganz 1, halb 0,5, klein 0,25, doppelt 2) | `Tools/hausteile_plan.py` HALTBAR → `DT_BuildingObjects` `MaxDurability` | Kapitel 6, 28.10. | Prüfung `check_hausteile.py` |
 | Hausteile Stroh / Stein | Stroh = Holz / 2; Stein = Holz × 2, außer Dach 2500 und Tür 1500 | `hausteile_plan.py` STEIN_HALTBAR | 28.10. | |
-| ESRPG-Bauteile (Stationen, Möbel, Kisten) | 0–35000 (248 Zeilen, 24 davon Ash) | `DT_BuildingObjects.csv` | ESRPG / Stationen-Chats | kein Ash-Maßstab; Stationen `CanBeDamaged` je Zeile |
+| ESRPG-Bauteile (Stationen, Möbel, Kisten) | 0–35000 (117 Zeilen ohne die 125 Hausteile, 24 davon Ash; Tabelle gesamt 242) | `DT_BuildingObjects.csv` | ESRPG / Stationen-Chats | kein Ash-Maßstab; Stationen `CanBeDamaged` je Zeile |
 | Gegenstände beim Spawn / in der Beute | `Durability −1` = voll; Beuteliste kennt Spanne `von-bis` | `ash_loot_slice.csv` Format `Zeile:Chance:Min-Max[:Haltbarkeit von-bis]` | Paket 7b | |
 
 ## 8. Feuer-, Fall-, Ertrink-, Hungerschaden

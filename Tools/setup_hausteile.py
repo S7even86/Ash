@@ -130,6 +130,18 @@ for form in nur:
             ob.set_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN, unreal.CollisionResponseType.ECR_BLOCK)
             ob.set_editor_property("generate_overlap_events", False)
             ob.set_editor_property("hidden_in_game", True)
+    if form in NACHBARBOX:   # ignoriert alle Kanäle: stört weder Prüffeld noch Strahl, die Suche nach Objekttyp findet sie trotzdem
+        c, e = NACHBARBOX[form]
+        if "AshNachbarBox" not in bauteile(bp):
+            h, fehler = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=wurzel_von(bp), new_class=unreal.BoxComponent, blueprint_context=bp))
+            sds.rename_subobject(h, unreal.Text("AshNachbarBox"))
+        ob = vorlage(bp, bauteile(bp)["AshNachbarBox"][1], "AshNachbarBox")
+        ob.set_editor_property("relative_location", unreal.Vector(*c))
+        ob.set_editor_property("box_extent", unreal.Vector(*e))
+        ob.set_collision_profile_name("BlockAllDynamic")
+        ob.set_collision_response_to_all_channels(unreal.CollisionResponseType.ECR_IGNORE)
+        ob.set_editor_property("generate_overlap_events", False)
+        ob.set_editor_property("hidden_in_game", True)
     if form in LADEN:   # Laden mit E: Griff für den Strahl (nur Visibility, bleibt beim Schwenken stehen), AshLaden schwenkt das Modell (Merker Beweg0). Schnittstelle von Hand: Tools/add_laden.mjs
         c, e = LADEN[form]["griff"]
         if "AshGriff" not in bauteile(bp):
@@ -141,6 +153,7 @@ for form in nur:
         ob.set_collision_profile_name("BlockAllDynamic")
         ob.set_collision_response_to_all_channels(unreal.CollisionResponseType.ECR_IGNORE)
         ob.set_collision_response_to_channel(unreal.CollisionChannel.ECC_VISIBILITY, unreal.CollisionResponseType.ECR_BLOCK)
+        ob.set_collision_response_to_channel(unreal.CollisionChannel.ECC_CAMERA, unreal.CollisionResponseType.ECR_BLOCK)   # 02.11. check_laden bau: Rücken zur Wand, die Schulterkamera lag im Griff, jeder Strahl begann in ihm und traf den Laden
         ob.set_editor_property("generate_overlap_events", False)
         ob.set_editor_property("hidden_in_game", True)
         sm.set_editor_property("component_tags", ["Beweg0"])
@@ -197,6 +210,8 @@ for form in nur:
     cdo.set_editor_property("SnapSettings", neu_snap)
     if fo["dock"]:
         cdo.set_editor_property("SocketName", fo["dock"])
+    if fo["eltern"] == "Floor":   # Strohbüschel sind Schmuck, frei setzbar (Entwurf, Handtest Punkt 8), ESRPG erlaubt Bodenobjekte sonst nur auf gebautem Boden (wie setup_bedroll.py)
+        cdo.set_editor_property("PlacedOnLandscape", True)
     if "ignoriert" in fo:   # Bautypen über die ESRPG-Klasse, die ihn trägt (Python kennt E_BuildingType nicht unter Namen)
         cdo.set_editor_property("IgnoredBuildingTypes", [typ_von(n) for n in fo["ignoriert"]])
     if "bautyp" in fo:
