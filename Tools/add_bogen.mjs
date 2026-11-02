@@ -1902,7 +1902,11 @@ const PFEIL_ZEIGEN = `(fn BgPfeilZeigen (An)
     (Variables|Default|SetPfeilAn An)
     (Variables|Default|SetPfeilAktorName nm)
     (Variables|Default|SetPfeilAnZeit ${NOW})
-    (Interfaces|BPIUsableItem|SetChargedStateBPI(Message) :self aktor :NewCharged An)))`;
+    ; 02.11.: nach dem Wegstecken zeigt UsableItemActor kurz auf ein entferntes Teil (Meldung im Sekundentakt): nur an ein gültiges senden; letzte Anweisung (DSL-Falle)
+    (Utilities|IsValid aktor
+      (:"Is Valid"
+        (Interfaces|BPIUsableItem|SetChargedStateBPI(Message) :self aktor :NewCharged An))
+      (:"Is Not Valid"))))`;
 
 if (STEPS.includes("pfeil_resend")) {
   await ensureVars(BG, [["PfeilAktorName", "string"], ["PfeilAnZeit", "float"]]);
