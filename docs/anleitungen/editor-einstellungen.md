@@ -2734,6 +2734,8 @@ Alle 125 Bauteile (Stroh/Primitiv 47, Holz 39, Stein 39) kommen aus **einer** Qu
 | Polyphoria (Modular Rogue, Cultist, Paladin, Asian Armour, Ordner `UE5_Mannequin_meta`), Moore (`*_MH`) | **Original übernehmen** (Schritte unten) |
 | ROG, Teil 650 (CGTrader), Fantasy Warriors/Enemies | `Tools/blender/kleidung_umbinden.py`, jedes Teil einzeln prüfen |
 
+**Starre Teile mit vielen Inseln (Teil 650, 02.11.):** `kleidung_umbinden.py … feld` drückt alle Lagen gemeinsam aus der Haut (Feld im Raum statt je Punkt), sonst reißt der Stoff. Leinenhemd: `teile=shirt,bend drehen=180 weite=1.1 seil=1.12 ueber=<Bruche> ueber_bis=1.1 hals=0.008 abstand=0.007 aermel_spiegeln feld`. Maske: `kleidung_maske_aus_stueck.py <fbx> <png> 1024 2 gross=1000 hand_frei=0.10 bis_z=1.5 offen=0.07,1.22,1.5`.
+
 **Original übernehmen:**
 1. Abhängigkeiten der gewählten Teile im Lager ermitteln (Lager geschlossen, `-run=pythonscript`): Asset-Registry `get_dependencies`, rekursiv, nur harte Verweise. Ergebnis `AshLager/Saved/<paket>_huelle.json`.
 2. Diese Dateien **pfadgleich** nach `Ash/Content/` kopieren, dann im laufenden Ash-Editor `EditorAssetLibrary.rename_directory("/Game/<Paket>", "/Game/Vendor/<Paket>")`. Am alten Ort bleiben Doppel liegen: nur löschen, wenn nichts darauf zeigt und das Gegenstück in Vendor existiert.
