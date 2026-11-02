@@ -31,7 +31,7 @@ def setzen(tid, n, x, y, hoehe=50.0, pfad=None):
     h.set_editor_property("AnimalClass", unreal.EditorAssetLibrary.load_blueprint_class(pfad or f"/Game/Ash/Characters/Animals/BP_AshAnimal_{tid}"))
     h.set_editor_property("Count", n)
     h.set_editor_property("SpawnRadius", 500.0)
-    h.set_editor_property("ActivateRadius", 2000.0)
+    h.set_editor_property("ActivateRadius", 2000.0)   # seit 02.11. überschrieben durch BFL_AshWorld.AshFernAbstand
     h.set_editor_property("DeactivateRadius", 3500.0)
     h.set_editor_property("RespawnDays", 1)
     t = eas.spawn_actor_from_class(unreal.TextRenderActor, unreal.Vector(x, y, z + 400), unreal.Rotator(roll=0, pitch=0, yaw=180))
