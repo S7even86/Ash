@@ -136,3 +136,6 @@ Verschwinden, Erz-Funken, Nachwachsen, Kadaver erweitert, mit Urteils-Knöpfen.
    und Felsen nutzen; c) Tönung wie heute lassen, Aussehen später mit der Modell-Auswahl.
 5. **Kadaver nach dem Häuten?** a) Fell weg, Kadaver bleibt und verrottet nach 30 echten Minuten (Vorschlag); b) Kadaver verschwindet sofort
    nach dem Häuten; c) Fell weg, danach zweites Zerlegen mit dem Beil (Fleisch, Knochen) – mehr Arbeit, eigener Ablauf.
+
+## Nachtrag 02.11. abends: Erz-Aussehen
+S7even: Hyper Mineable Rocks v2 (F:/UnrealAssets/Templates/Hyper) fürs Erste, nur die Modelle, keine Hyper-Logik. Paket ist für UE 5.1, Übernahme nach 5.8 beim Bau prüfen. Herkunft in docs/reference/lager-lizenzen.md eintragen.
