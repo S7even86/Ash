@@ -79,6 +79,11 @@ def s0():
 
 def s1():
     urteil("beide am Schaf", ["Schaf"])
+    w = welten()[0]
+    schafe = tiere(next(h for h in GS.get_all_actors_of_class(w, HERD) if h.get_actor_label() == "V2_Herde_Schaf"))
+    soll(all(unreal.NavigationSystemV1.get_random_reachable_point_in_radius(w, x.get_actor_location(), 300.0) is not None for x in schafe), f"neue Wiese hat Netz: {len(schafe)} Schafe")
+    z = [x.get_actor_location().z for x in schafe]
+    print(TAG, "Schafe Höhe", [round(c) for c in z])
     stellen(st["B"], st["A"])   # Server weg, Gast bleibt: die Herde am Gast bleibt
 
 

@@ -15,6 +15,7 @@ AMBIENT = [("Adler", 2, 147.0, 40.0, 1800.0), ("Barsch", 3, 60.0, 0.0, 0.0), ("L
 HERD = unreal.EditorAssetLibrary.load_blueprint_class("/Game/Ash/Systems/Combat/BP_AshAnimalHerd")
 BLAU = unreal.Color(r=40, g=110, b=255, a=255)
 w = ues.get_editor_world()
+exec(open("G:/Game/Tools/testkarte_v2/tiere_weg.py", encoding="utf-8").read())   # WEG, WEG_NAV: Herden fern vom Stall
 
 
 def boden(x, y):
@@ -59,9 +60,12 @@ else:
         y = -190.0 + (i // 2) * 27.0
         # Wiese bei x 120/142, nur am Zucht-Gehege (zucht.py: x 110–149, y ±30 m) weiter östlich: wilde Tiere im Umriss zählt der Stall sonst mit
         x = (154.0 + (i % 2) * 6.0) if abs(y) < 32 else 120.0 + (i % 2) * 22.0
+        x, y = WEG.get(tid, (x, y))[:2]
         print(TAG, tid, round(setzen(tid, n, x, y)))
     teich = next((a.get_actor_location() for a in eas.get_all_level_actors() if a.get_actor_label().startswith("V2_Schild_Brunnen")), None)
     for tid, n, x, y, hoehe in AMBIENT:
+        if tid == "Adler":
+            x, y, hoehe = WEG[tid]
         if tid != "Adler" and teich:   # Fische im Badeteich des Wasser-Hofs, 20 m westlich des Brunnen-Schilds
             x, y, hoehe = (teich.x - 2000) / 100.0, teich.y / 100.0, 350.0
         print(TAG, tid, round(setzen(tid, n, x, y, hoehe, f"/Game/Ash/Characters/Animals/BP_AshAmbient_{tid}")))
@@ -76,7 +80,7 @@ else:
         a = eas.spawn_actor_from_object(m, unreal.Vector(px, py, boden(px, py) + 5))
         a.set_actor_label(f"V2_Kulisse_{name}")
         a.set_folder_path("V2/Neu/Tiere")
-    for name, x, y, sx, sy in (("West", -135.0, -30.0, 70.0, 420.0), ("Ost", 147.0, -30.0, 100.0, 400.0)):   # Netz entsteht nur innerhalb solcher Volumen
+    for name, x, y, sx, sy in [("West", -135.0, -30.0, 70.0, 420.0), ("Ost", 147.0, -30.0, 100.0, 400.0)] + WEG_NAV:   # Netz entsteht nur innerhalb solcher Volumen
         v = eas.spawn_actor_from_class(unreal.NavMeshBoundsVolume, unreal.Vector(x * 100, y * 100, 0))
         v.set_actor_scale3d(unreal.Vector(sx * 100 / 200, sy * 100 / 200, 40.0))
         v.set_actor_label(f"V2_Tiere_Navigation_{name}")
