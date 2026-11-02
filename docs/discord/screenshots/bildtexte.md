@@ -1,0 +1,17 @@
+# Bildtexte für Discord (#media, #showcase)
+
+Sechs inszenierte Ingame-Bilder vom 02.11.2026, Karte `L_AshValley` (Brushify-Tal), ohne HUD, 3840 × 2160.
+Aufnahme-Skript: `Tools/discord/screenshots_tal.py` (Szene, Ort, Tageszeit und Kamera stehen dort je Bild).
+Je Bild eine englische Bildunterschrift für den Beitrag.
+
+| Datei | Szene | Bildunterschrift (Englisch) |
+|---|---|---|
+| `feuer.png` | Lagerfeuer im Banditendorf, Dämmerung 18:24, Leinenkleidung | Dusk at the fire. One more night out here, and the stew's not done yet. |
+| `tal.png` | Windmühlenhügel, Abendlicht 17:30, Blick über das Tal zur Burg | The valley at sundown, seen from the mill. Somewhere down there is home. |
+| `holz.png` | Waldrand, Vormittag 9:12, Axt erhoben an der Tanne | Firewood doesn't chop itself. Every tree in Ash can be felled. |
+| `ruine.png` | Siegelplatz der Ruine, Nachmittag 15:00, Schwert gezogen, Wollwams | Blade drawn at the old ruin. Whatever lived here isn't gone. |
+| `bogen.png` | Seeufer, Morgennebel 7:30, Bogen gespannt | Morning mist on the lake. Hold your breath, loose on the exhale. |
+| `koop.png` | Zugbrücke am Start, Nachmittag 17:00, zwei Spieler unterwegs | Better together. Two players heading out across the drawbridge. |
+
+Hinweise für den Beitrag: Bilder einzeln hochladen (ein Bild je Nachricht), Bildunterschrift als Nachrichtentext.
+Reihenfolge wie oben. Keine Termine nennen.
