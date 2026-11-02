@@ -4,8 +4,10 @@ Sammelt die Commits der letzten 7 Tage aus G:/Game, fasst sie nach Thema
 (Text vor dem ersten Doppelpunkt) zusammen und schickt das Ergebnis über
 einen Discord-Webhook nach #dev-diary.
 
-Webhook-Adresse: Datei %USERPROFILE%/.ash/discord_webhook.txt (eine Zeile)
-oder Umgebungsvariable ASH_DISCORD_WEBHOOK. Liegt außerhalb des Repos.
+Versand: bevorzugt als Bot „Ash Setup“ über post.py (Token in
+%USERPROFILE%/.ash/discord_bot_token.txt), sonst per Webhook aus
+%USERPROFILE%/.ash/discord_webhook.txt oder ASH_DISCORD_WEBHOOK.
+Beides liegt außerhalb des Repos.
 
 Optional: Tools/discord/wochen-notiz.md. Wenn die Datei in den letzten
 7 Tagen geändert wurde, steht ihr Inhalt oben im Beitrag.
@@ -68,6 +70,11 @@ def webhook():
 
 
 def send(text):
+    sys.path.insert(0, str(Path(__file__).parent))  # -I lässt den Skriptordner weg
+    import post  # Bot „Ash Setup“ zuerst: kommt als fremder Beitrag an (ungelesen, Meldung)
+    if os.environ.get("DISCORD_BOT_TOKEN") or post.TOKEN_FILE.exists() and post.TOKEN_FILE.read_text(encoding="utf-8").strip():
+        post.send("dev-diary", text)
+        return "bot"
     body = json.dumps({"content": text, "username": "Ash Dev Log"}).encode("utf-8")
     req = urllib.request.Request(webhook(), data=body, headers={"Content-Type": "application/json", "User-Agent": "AshWeekly/1"})
     with urllib.request.urlopen(req, timeout=30) as r:
