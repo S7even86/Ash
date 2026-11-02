@@ -70,6 +70,9 @@ ONE = {
     "Ash_Recipe_CopperKnife": (2, "Schmieden", "Start", 1), "Ash_Recipe_Anvil": (2, "Holz", "Beruf", 2),
     # Kapitel 16 (29.10.): Schneiderbank baut jeder von Anfang an; die acht Kleidungsrezepte (Leder-Beruf) wandern von der Werkbank dorthin
     "Ash_Recipe_TailorBench": (1, "Holz", "Start", 1),
+    # Alchemiestation (02.11., Vorschläge 5 und 6 vom 31.10.): Bau an der Werkbank ab Holz 3; die vier Rezepte frei an der Station
+    "Ash_Recipe_AlchemyTable": (2, "Holz", "Beruf", 3),
+    "AlchemicalCauldron_DistilledEssence": (1, "", "Start", 0), "AlchemicalCauldron_HerbalDrink": (1, "", "Start", 0), "AlchemicalCauldron_FHerbalDrink": (1, "", "Start", 0),
     "Ash_Recipe_CookingPot": (2, "", "Start", 0),
     "Ash_Recipe_TanningRack": (1, "Holz", "Start", 1),   # Kapitel 16: Gerbgestell, dorthin wandert das Leder-Rezept
     "Workbench_Dummy": (1, "Holz", "Start", 1),   # Zielattrappe ab Spielstart an der Werkbank (Testmap V2, 29.10.; stand nur von Hand in der CSV)

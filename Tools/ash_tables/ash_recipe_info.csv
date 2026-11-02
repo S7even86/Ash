@@ -270,6 +270,7 @@ Ash_Recipe_ZaunTor_Stein,1,Holz,1,Start,5.0,Einfach,MasonBench,g13
 Ash_Recipe_Stall_Holz,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_ZaunPfosten,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_ZaunPfosten_Stein,1,Holz,1,Start,5.0,Einfach,MasonBench,g13
+Ash_Recipe_AlchemyTable,2,Holz,3,Beruf,20.0,Einfach,Workbench,g13
 Workbench_MetalHatchet,3,,0,Raus,0.0,Einfach,,g14
 Workbench_MetalPickaxe,3,,0,Raus,0.0,Einfach,,g14
 Workbench_Shovel,3,,0,Raus,0.0,Einfach,,g14
@@ -373,15 +374,15 @@ Ash_Recipe_Bandage,1,,0,Start,0.0,Einfach,Character,g22
 Ash_Recipe_MossBandage,1,,0,Start,0.0,Einfach,Mortar,g22
 Ash_Recipe_HerbalDrink,1,,0,Start,0.0,Einfach,Mortar,g22
 Ash_Recipe_NettleDrink,1,,0,Start,0.0,Einfach,Mortar,g22
+AlchemicalCauldron_HerbalDrink,1,,0,Start,0.0,Einfach,AlchemyTable,g22
+AlchemicalCauldron_FHerbalDrink,1,,0,Start,0.0,Einfach,AlchemyTable,g22
+AlchemicalCauldron_DistilledEssence,1,,0,Start,0.0,Einfach,AlchemyTable,g22
 Mortar_ShreddedRedFlowers,3,,0,Raus,0.0,Einfach,,g23
 Millstone_ShreddedRedFlowers,3,,0,Raus,0.0,Einfach,,g23
 Mortar_ShreddedBlueFlowers,3,,0,Raus,0.0,Einfach,,g23
 Millstone_ShreddedBlueFlowers,3,,0,Raus,0.0,Einfach,,g23
 AlchemicalCauldron_RedDrink,3,,0,Raus,0.0,Einfach,,g23
 AlchemicalCauldron_BlueDrink,3,,0,Raus,0.0,Einfach,,g23
-AlchemicalCauldron_HerbalDrink,3,,0,Raus,0.0,Einfach,,g23
-AlchemicalCauldron_FHerbalDrink,3,,0,Raus,0.0,Einfach,,g23
-AlchemicalCauldron_DistilledEssence,3,,0,Raus,0.0,Einfach,,g23
 PressBarrel_HerbalBase,3,,0,Raus,0.0,Einfach,,g23
 Workbench_AlchemicalCauldron,3,,0,Raus,0.0,Einfach,,g23
 Workbench_Millstone,3,,0,Raus,0.0,Einfach,,g23
@@ -403,7 +404,7 @@ Building_Farming_PigCoop,1,,0,Start,0.0,Einfach,Workbench,g25
 Building_Farming_PigFeeder,1,,0,Start,0.0,Einfach,Workbench,g25
 Building_Farming_MudPile,1,,0,Start,0.0,Einfach,Workbench,g25
 Workbench_CompostBin,1,Landwirtschaft,1,Start,5.0,Einfach,Workbench,g25
-AlchemicalCauldron_Fertilizer,1,,0,Start,0.0,Einfach,AlchemicalCauldron,g25
+AlchemicalCauldron_Fertilizer,1,,0,Start,0.0,Einfach,AlchemyTable,g25
 Component_ShreddedCorn,1,,0,Start,0.0,Einfach,Mortar/MillStone,g25
 Ash_Recipe_WateringCan,2,Landwirtschaft,1,Start,5.0,Einfach,Workbench,g25
 Ash_Recipe_Seeds_Beet,1,Landwirtschaft,2,Beruf,2.0,Einfach,Workbench,g25

@@ -216,3 +216,8 @@ Ash_Recipe_Stall_Holz,g13,Workbench
 Ash_Recipe_ZaunPfosten,g13,Workbench
 Ash_Recipe_ZaunPfosten_Stein,g13,MasonBench
 Ash_Recipe_ChestMedium,g18,Workbench
+Ash_Recipe_AlchemyTable,g13,Workbench
+AlchemicalCauldron_Fertilizer,g25,AlchemyTable
+AlchemicalCauldron_DistilledEssence,g22,AlchemyTable
+AlchemicalCauldron_HerbalDrink,g22,AlchemyTable
+AlchemicalCauldron_FHerbalDrink,g22,AlchemyTable

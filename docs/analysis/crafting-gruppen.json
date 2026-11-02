@@ -1216,6 +1216,24 @@
     "wo": "Mortar",
     "ergebnis": "HerbalDrink",
     "zutaten": "3 Ash_Herb_Nettle, 1 Ash_Berries"
+   },
+   {
+    "name": "AlchemicalCauldron_HerbalDrink",
+    "wo": "AlchemyTable",
+    "ergebnis": "HerbalDrink",
+    "zutaten": "2 DistilledEssence"
+   },
+   {
+    "name": "AlchemicalCauldron_FHerbalDrink",
+    "wo": "AlchemyTable",
+    "ergebnis": "FortifiedHerbalDrink",
+    "zutaten": "5 DistilledEssence"
+   },
+   {
+    "name": "AlchemicalCauldron_DistilledEssence",
+    "wo": "AlchemyTable",
+    "ergebnis": "DistilledEssence",
+    "zutaten": "4 Ash_Herb_Yarrow, 4 Ash_Herb_Nettle, 1 HerbalBase"
    }
   ]
  },
@@ -1260,24 +1278,6 @@
     "wo": "AlchemicalCauldron",
     "ergebnis": "BlueDrink",
     "zutaten": "10 ShreddedBlueFlowers, 1 WaterJar"
-   },
-   {
-    "name": "AlchemicalCauldron_HerbalDrink",
-    "wo": "AlchemicalCauldron",
-    "ergebnis": "HerbalDrink",
-    "zutaten": "2 DistilledEssence"
-   },
-   {
-    "name": "AlchemicalCauldron_FHerbalDrink",
-    "wo": "AlchemicalCauldron",
-    "ergebnis": "FortifiedHerbalDrink",
-    "zutaten": "5 DistilledEssence"
-   },
-   {
-    "name": "AlchemicalCauldron_DistilledEssence",
-    "wo": "AlchemicalCauldron",
-    "ergebnis": "DistilledEssence",
-    "zutaten": "4 ShreddedBlueFlowers, 4 ShreddedRedFlowers, 1 HerbalBase"
    },
    {
     "name": "PressBarrel_HerbalBase",
