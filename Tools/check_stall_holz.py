@@ -1,5 +1,5 @@
 # Tier-Kapitel 31.10.: Holzstall als Gesamtmodell im Play: Modell und Strahl, E-Taste öffnet den Behälter, voller Behälter, Türen, Bauvorschau, Bauen, Abriss mit Inhalt.
-# Seit 02.11. steht auf V2 nur noch der Scheunenstall V2_Zucht (zucht.py): für diese Prüfung vorher einen Holzstall setzen und V2_Zucht nennen, sonst findet stall() keinen.
+# Seit 02.11. ist der Stall V2_Zucht auf V2 der Holzstall (zucht.py), den findet stall().
 # Aufruf: Tools/run_check.sh Tools/check_stall_holz.py ASH-STALLHOLZ   (Editor offen, kein Play, Karte L_AshTests_V2)
 import unreal
 

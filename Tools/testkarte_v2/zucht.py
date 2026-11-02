@@ -1,4 +1,4 @@
-# Testkarte V2 (Tier-Kapitel, Regel „Testkarte mitziehen“; seit 02.11. ein Stall, S7even): ein Stall auf der östlichen Tierwiese, Gehege 33 × 48 m am Ende der Oststraße, je Art ein Paar, Trog, Zaunring und Tor, Schild und Prüfpunkt V2_zucht_P.
+# Testkarte V2 (Tier-Kapitel, Regel „Testkarte mitziehen“; seit 02.11. ein Stall, S7even: der Holzstall): ein Stall auf der östlichen Tierwiese, Gehege 33 × 48 m am Ende der Oststraße, je Art ein Paar, Trog, Zaunring und Tor, Schild und Prüfpunkt V2_zucht_P.
 # Die Spielregel lässt höchstens 30 m von der Stallmitte bis zum Zaun zu (MissGehege in Tools/add_wolf.mjs), darum nicht 40 × 60 m: Ecke hier 29,1 m.
 # Vor dem Tor steht zusätzlich ein Trog außerhalb (V2_Trog_Aussen) als Gegenprobe. Dazu eine Kiste mit Futter, Stall, Zäunen, Tor und Trögen zum eigenen Bauen.
 # Ersetzt beim erneuten Lauf nur Ordner V2/Neu/Zucht und räumt Sammelgut aus V2/Neu/Rohstoffe aus der Gehegefläche. Aufruf im Editor: Tools/ue_remote.py G:/Game/Tools/testkarte_v2/zucht.py   → Log ASH-ZUCHTKARTE
@@ -49,7 +49,7 @@ else:
         elif str(a.get_folder_path()) == "V2/Neu/Rohstoffe" and abs(p.x - X) < HX + 150 and abs(p.y - Y) < HY + 150:
             eas.destroy_actor(a)
             weg += 1
-    s = bau("BP_AshStall", "Ash_Stall", X, Y, 0, "V2_Zucht")
+    s = bau("BP_AshStall_Holz", "Ash_Stall_Holz", X, Y, 0, "V2_Zucht")
     # je Art ein Paar: StartArt kennt nur eine Art, darum die Zahlen direkt an den fünf Zucht-Bausteinen dieses Stalls
     # jedes Setzen baut die Bausteine des Actors neu auf, also vor jedem Schritt neu holen
     zucht = lambda: s.get_components_by_class(unreal.load_asset(O + "AC_AshZucht").generated_class())
@@ -73,7 +73,7 @@ else:
         bau("BP_AshZaunPfosten", "Ash_ZaunPfosten", X + sx * HX, Y + sy * HY, 0, f"V2_Pfosten_Zucht_{n}")
     sx, tx = X - HX - 100, X - HX - 300
     t = ablage(eas.spawn_actor_from_class(unreal.TextRenderActor, unreal.Vector(sx, Y - 500, boden(sx, Y - 500) + 300), unreal.Rotator(roll=0, pitch=0, yaw=180)), "V2_Schild_Zucht")
-    t.text_render.set_editor_property("text", "Zucht: alle fünf Arten")
+    t.text_render.set_editor_property("text", "Holzstall: alle fünf Arten")
     t.text_render.set_editor_property("world_size", 70.0)
     t.text_render.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
     t.text_render.set_editor_property("text_render_color", BLAU)
@@ -81,4 +81,6 @@ else:
     bau("BP_AshTrog", "Ash_Trog", tx, Y + 700, 0, "V2_Trog_Aussen")
     k = ablage(eas.spawn_actor_from_class(KISTE, unreal.Vector(tx, Y - 700, boden(tx, Y - 700))), "V2_Kiste_Zucht")
     k.set_editor_property("LootHandle", unreal.DataTableRowHandle(data_table=BEUTE, row_name="Ash_V2_Zucht"))
+    o, e = s.get_actor_bounds(False)
+    print(TAG, "Stall Mitte", o, "halb", e)
     print(TAG, "Arten", arten, "Sammelgut entfernt", weg, "gespeichert", les.save_current_level())

@@ -6,7 +6,7 @@ TAG = "ASH-INNENLICHT"
 STAERKE, REICHWEITE = 12, 1000
 # Name, Mitte x, y (cm), Abstand der zwei Lichter längs der langen Seite (cm), ob ein Obergeschoss mitleuchten soll; Maße aus V2/Haeuser gemessen
 ORTE = [("Waffenkammer", -3889, -4061, 700, True), ("Werkstatt", 1655, -3987, 600, True), ("Schneiderhaus", -2800, 4091, 500, True), ("Bauernhaus", 4000, 4069, 500, False),
-        ("Huette", -8000, 4290, 300, False), ("Schmiede", 4400, -3000, 300, False), ("Stall", 12650, 0, 100, False)]
+        ("Huette", -8000, 4290, 300, False), ("Schmiede", 4400, -3000, 300, False), ("Stall", 12768, -102, 100, False)]
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

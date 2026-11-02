@@ -4,7 +4,7 @@ Karte L_AshTests_V2, Play mit 1 Spieler. Dieser Teil umfasst den einen Stall, di
 
 ## 1. Ein Stall für alle
 - So geht's: Die Oststraße bis zum Ende gehen (Prüfpunkt V2_zucht_P), durch das Tor ins Gehege
-- Erwartet: Nur noch ein Stall steht dort. Huhn, Schwein, Rind, Schaf und Ziege sind je als Paar im Gehege
+- Erwartet: Nur noch der Holzstall steht dort, der aus Holzbauteilen. Die Kiste am Tor enthält sein Rezept, nicht das des Scheunenstalls. Huhn, Schwein, Rind, Schaf und Ziege sind je als Paar im Gehege
 - Urteil: passt / falsch / später
 
 ## 2. Größe des Geheges
@@ -24,7 +24,7 @@ Karte L_AshTests_V2, Play mit 1 Spieler. Dieser Teil umfasst den einen Stall, di
 
 ## 5. Licht im Stall
 - So geht's: Stalltür mit E öffnen und hineingehen
-- Erwartet: Der Raum ist erkennbar, ohne grelle Stelle am Balken
+- Erwartet: Der Raum ist erkennbar, ohne grelle Stelle am Balken. Das Gras im Stallboden ist bekannt: Sag in der Notiz, ob es weg soll
 - Urteil: passt / falsch / später
 
 ## 6. Aus dem Fluss an Land
