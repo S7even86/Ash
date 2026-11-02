@@ -215,7 +215,7 @@ def check_behaelter():
     if "Ash_ClayJug_Raw" not in items:
         err("Gegenstand Ash_ClayJug_Raw fehlt")
     for row, want, result, charges, time, lst in (
-            ("Ash_Recipe_Waterskin", [("Ash_Leather", 2), ("Ash_Sinew", 1)], "Ash_Waterskin", 0, "10", ["Workbench"]),
+            ("Ash_Recipe_Waterskin", [("Component_Fiber", 8)], "Ash_Waterskin", 0, "10", ["Workbench"]),
             ("Ash_Recipe_ClayJugRaw", [("Component_Clay", 4)], "Ash_ClayJug_Raw", -1, "5", ["Character"]),
             ("Ash_Recipe_ClayJug", [("Ash_ClayJug_Raw", 1)], "Ash_ClayJug", 0, "20", ["Campfire", "Furnace"])):
         expect_req(row, want)

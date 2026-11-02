@@ -123,7 +123,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Building_Farming_Fence_Short_002 | 1x Building_Farming_Fence_Short_002 | 2 Component_Wood, 1 Component_Plank | 6 s | 0 |
 | Ash_Recipe_Linen | 1x Ash_Linen | 3 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_Straw | 1x Ash_Straw | 2 Component_Fiber | 2 s | 0 |
-| Ash_Recipe_Waterskin | 1x Ash_Waterskin | 2 Ash_Leather, 1 Ash_Sinew | 10 s | 0 |
+| Ash_Recipe_Waterskin | 1x Ash_Waterskin | 8 Component_Fiber | 10 s | 0 |
 | Ash_Recipe_Build_Foundation | 1x Ash_Build_Foundation | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_Build_TriangleFoundation | 1x Ash_Build_TriangleFoundation | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_Build_Ramp | 1x Ash_Build_Ramp | 4 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
