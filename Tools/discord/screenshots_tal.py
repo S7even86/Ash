@@ -57,7 +57,7 @@ SZENEN = {
     "ruine": dict(x=1561, y=636, gier=90, anim=A + "Kampf/Schwert/A_Ash_Sword_Idle_Combat", t=0.5, zeit=15.0, belichtung=0.8, kleidung=WOLLE,
                   waffe="/Game/Ash/Items/Sword/BP_AshSword", sockel="AshGrip_Sword_Iron", z_oben=3000,
                   cam_dx=4.4, cam_dy=1.8, cam_dz=1.2, blick_dz=1.0, brennweite=35),       # Ruine_Siegel (1561, 634)
-    "bogen": dict(x=990, y=701, gier=-137, anim=A + "Bewegung/MH/Archer/A_Ash_BowMove_IP_Aim_Pull_Halten", t=0.3, zeit=7.5, belichtung=0.5, kleidung=WOLLE,   # zurückgestellt 02.11.: Griff-Sockel sitzt falsch (Bogen-Kapitel), Sehne spannt nur das Bogen-AnimBP im Spiel
+    "bogen": dict(x=990, y=701, gier=-137, anim=A + "Bewegung/MH/Archer/A_Ash_BowMove_IP_Aim_Pull_Halten", t=0.3, zeit=7.5, belichtung=0.5, kleidung=WOLLE,   # Griff-Sockel 02.11. korrigiert; Sehne spannt nur das Bogen-AnimBP im Spiel, im Bild bleibt sie in Ruhelage
                   waffe="/Game/Ash/Items/BP_AshBow", sockel="AshGrip_Bow_Wood",
                   cam_dx=-2.6, cam_dy=1.9, cam_dz=1.5, blick_dz=1.3, brennweite=50),      # Seeufer, Blick über den See, Morgennebel Ash_See, Blick über den See, Morgennebel
     "koop": dict(x=1319.5, y=1144.5, gier=53, anim=A + "Bewegung/GASP_MH/M_Neutral_Walk_Loop_F_MH", t=0.2, zeit=17.0, belichtung=0.0, kleidung=WOLLE,
