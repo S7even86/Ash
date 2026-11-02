@@ -406,8 +406,8 @@ elif TEIL == "stall":
             for w in welten():
                 gast_pc(w).get_controlled_pawn().set_actor_location(unreal.Vector(k.x, k.y + 100, z), False, True)
         STEPS += [(0.2, nah), (2.8, erwartet([])), *zielen(*vor_teil(6, 200.0)), (0.2, ziel_ist(ist_stall, "Seitentür")), (0.1, text_teil("Öffnen")), (0.1, taste), (0.5, erwartet([6, 7])),
-                  *zielen(*vor_teil(8, 200.0)), (0.2, ziel_ist(ist_stall, "Tor")), (0.1, taste), (0.5, erwartet([6, 7, 8, 9])), (0.1, bild),
-                  *zielen(*vor_teil(9, 200.0)), (0.2, ziel_ist(ist_stall, "offener Flügel")), (0.1, text_teil("Schließen")), (0.1, taste), (0.5, erwartet([6, 7])), (0.5, None)]
+                  *zielen(*vor_teil(8, 100.0)), (0.2, ziel_ist(ist_stall, "Tor")), (0.1, taste), (0.5, erwartet([6, 7, 8, 9])), (0.1, bild),
+                  *zielen(*vor_teil(9, 100.0)), (0.2, ziel_ist(ist_stall, "offener Flügel")), (0.1, text_teil("Schließen")), (0.1, taste), (0.5, erwartet([6, 7])), (0.5, None)]
     elif stueck == "fenster":
         STEPS += [*zielen(*vor_teil(2, 200.0)), (0.2, ziel_ist(ist_stall, "Rückfenster 2")), (0.1, taste), (0.5, erwartet([2])),
                   *zielen(*vor_teil(5, 200.0)), (0.2, ziel_ist(ist_stall, "Rückfenster 5")), (0.1, taste), (0.5, erwartet([2, 5])), (0.1, bild)]
