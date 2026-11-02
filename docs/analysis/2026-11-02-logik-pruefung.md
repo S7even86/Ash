@@ -30,7 +30,7 @@ Entschieden 02.11.: Punkt 1 Eschen-Baum einbauen, Punkt 2 Pressfass bauen, Punkt
 6. Esse steht auf „Raus“, die Liste ist leer, im Werkbereich aber vorgesehen. Bleibt sie?
 7. Keine Kupfer-Schaufel (Stein, Eisen, Stahl). Gewollt?
 8. Bauregel Flagge: laut Plan Pflicht, vermutlich nicht umgesetzt (Kapitel 17). Entschieden 02.11.: bis dahin überall bauen.
-9. Speichern nur an Bett und Schlafrolle oder jederzeit? Nie abgenommen, Koop-Laden auch nicht.
+9. Speichern: Entschieden 02.11.: vorerst jederzeit, Sperre mit Kapitel 17. Nie abgenommen, Koop-Laden auch nicht.
 10. Welche Karte lädt „Neues Spiel“? Die Unterlagen widersprechen sich.
 11. Tiere und NPCs fern der Spieler: verschwinden laut Regel, nur Banditen sind belegt. Vermutung: Rest nicht umgesetzt. Ganz weg oder ruhen?
 12. Bogen gezogen, Tempo 515: S7even hatte keine Präferenz, Punkt bleibt so.
