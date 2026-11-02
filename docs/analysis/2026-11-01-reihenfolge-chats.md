@@ -115,6 +115,7 @@ Vorfall (Bauen 03:49, selbst gemeldet): Bauen hat nicht auf „Editor frei“ ge
 Punkt 4 AGLS: S7even will erst einen Abend im AGLS-Demo-Projekt verbringen, bevor er Weg A/B entscheidet; Fragen b bis e warten bis danach. Kein AGLS-Bau-Chat. Das AGLS-Projekt muss dafür einmal mit UE 5.8 geöffnet werden (Plugins kompilieren), nicht in Ash.
 Punkt 4b Ressourcen (1): ESRPG-Art, Schalen fallen ab, Kern bleibt und wächst nach; damit ist (2) beantwortet (Kern bleibt). Heißt: Schalen vom 04.10. zurück.
 4b (3): Kupfer, Eisen, Kohle und dazu Zinn oder Gold (welches von beiden offen, Rückfrage beim Bau).
+08:15 S7even: „Vorherige Frage erneut“, dann „Stop“. Antwort zu (3) Erzarten gilt als unsicher, wird neu gestellt; (4) Erz-Aussehen, (5) Kadaver, 4c Schaden und Punkte 1, 2, 4d bis 9 offen. Morgenliste angehalten.
 Neue Plätze: 24 Bugs: check_bogen, check_weapons, check_gasp_bewegung schreiben an 21 Stellen auf Klassen-Standardwerte und markieren AC_AshBogen, BP_AshPfeil, BP_AshPlayerCharacter als ungespeichert; auf Lesen umstellen. Platz 14 zusätzlich: check_bogen.py pfeile rot (gespannt Zustand 2 statt 4, kein Pfeil im Flug), alter Fehler.
 
 Funde des Koordinators: 2.565 Animationsdateien seit 25.10. 02:00/09:00 uncommittet (Faustkampf-Umstellung, Lager-Importe), echte Inhaltsänderungen (LFS-Zeiger in HEAD, andere Prüfsumme auf der Platte). Git-LFS-Budget erschöpft, 28 Commits nicht gepusht.
