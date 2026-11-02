@@ -14942,7 +14942,7 @@
 	{
 		"Name": "AlchemicalCauldron_HerbalDrink",
 		"ID": "AlchemicalCauldron_HerbalDrink",
-		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"A0422DFC4C0F1A5451CD10A51AC4D8B3\", \"A warming drink made from forest herbs. Restores health and quenches thirst.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"AlchemicalCauldron_HerbalDrink.Desc\", \"Ein wärmender Trank aus Waldkräutern. Stellt Leben wieder her und stillt den Durst.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_HerbalDrink.T_AshIcon_Usable_HerbalDrink'",
 		"ResultItems": [
 			{
@@ -15001,7 +15001,7 @@
 	{
 		"Name": "AlchemicalCauldron_FHerbalDrink",
 		"ID": "AlchemicalCauldron_FHerbalDrink",
-		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"E54A0E414F0AACB6CC4DC5B4375FB3C2\", \"A richer blend of herbs. Restores even more health and thirst.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"AlchemicalCauldron_FHerbalDrink.Desc\", \"Eine reichhaltigere Kräutermischung. Stellt noch mehr Leben her und stillt mehr Durst.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_FortifiedHerbalDrink.T_AshIcon_Usable_FortifiedHerbalDrink'",
 		"ResultItems": [
 			{
@@ -15060,7 +15060,7 @@
 	{
 		"Name": "AlchemicalCauldron_DistilledEssence",
 		"ID": "AlchemicalCauldron_DistilledEssence",
-		"Description": "NSLOCTEXT(\"[1814B66B4A571ED4A69A3E859B14885E]\", \"1AC6F3914C1BB36E61E60BA8EE82FA29\", \"A purified herbal concentrate. Highly reactive - used with caution in alchemy.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"AlchemicalCauldron_DistilledEssence.Desc\", \"A purified herbal concentrate. Highly reactive - used with caution in alchemy.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_DistilledEssence.T_AshIcon_Usable_DistilledEssence'",
 		"ResultItems": [
 			{
@@ -15080,7 +15080,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_ShreddedBlueFlowers"
+					"RowName": "Ash_Herb_Yarrow"
 				},
 				"Amount": 4,
 				"Charges": -1,
@@ -15091,7 +15091,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Component_ShreddedRedFlowers"
+					"RowName": "Ash_Herb_Nettle"
 				},
 				"Amount": 4,
 				"Charges": -1,
@@ -15994,7 +15994,7 @@
 	{
 		"Name": "Ash_Recipe_HerbalDrink",
 		"ID": "Ash_Recipe_HerbalDrink",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HerbalDrink.Desc\", \"A warming drink made from forest herbs. Restores health and quenches thirst.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HerbalDrink.Desc\", \"Ein wärmender Trank aus Waldkräutern. Stellt Leben wieder her und stillt den Durst.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_HerbalDrink.T_AshIcon_Usable_HerbalDrink'",
 		"ResultItems": [
 			{
@@ -16064,7 +16064,7 @@
 	{
 		"Name": "Ash_Recipe_NettleDrink",
 		"ID": "Ash_Recipe_NettleDrink",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_NettleDrink.Desc\", \"A warming drink made from forest herbs. Restores health and quenches thirst.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_NettleDrink.Desc\", \"Ein wärmender Trank aus Waldkräutern. Stellt Leben wieder her und stillt den Durst.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_HerbalDrink.T_AshIcon_Usable_HerbalDrink'",
 		"ResultItems": [
 			{
@@ -41632,7 +41632,7 @@
 		"Name": "Ash_Recipe_ZaunPfosten",
 		"ID": "Ash_Recipe_ZaunPfosten",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ZaunPfosten.Desc\", \"Optischer Pfosten, rastet an den Enden von Zaun und Tor ein.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Fence.T_AshIcon_Ash_Build_Fence'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Pillar.T_AshIcon_Ash_Build_Pillar'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -41694,7 +41694,7 @@
 		"Name": "Ash_Recipe_ZaunPfosten_Stein",
 		"ID": "Ash_Recipe_ZaunPfosten_Stein",
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_ZaunPfosten_Stein.Desc\", \"Optischer Pfosten, rastet an den Enden von Zaun und Tor ein.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Fence.T_AshIcon_Ash_Build_Stone_Fence'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Pillar2.T_AshIcon_Ash_Build_Stone_Pillar2'",
 		"ResultItems": [
 			{
 				"ItemHandle":
@@ -41810,6 +41810,569 @@
 				},
 				{
 					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_AlchemyTable",
+		"ID": "Ash_Recipe_AlchemyTable",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_AlchemyTable.Desc\", \"Schreibtisch mit Destillierkolben, Mörser, Waage und Phiolen. Hier werden Kräuter zu Destillat und Tränken verarbeitet und Dünger angesetzt.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_AlchemyTable.T_AshIcon_Ash_Build_AlchemyTable'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Build_AlchemyTable"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_Wood"
+				},
+				"Amount": 20,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Component_IronIngot"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_WaterJar"
+				},
+				"Amount": 4,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 12,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Building"
+				},
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Scroll"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_HealthPotion_1",
+		"ID": "Ash_Recipe_HealthPotion_1",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HealthPotion_1.Desc\", \"Milder Auszug aus Schafgarbe. Heilt sofort etwas Leben.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_RedDrink.T_AshIcon_Usable_RedDrink'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_RedDrink"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_DistilledEssence"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Herb_Yarrow"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 4,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Drink"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_HealthPotion_2",
+		"ID": "Ash_Recipe_HealthPotion_2",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HealthPotion_2.Desc\", \"Kräftiger Auszug aus Schafgarbe. Heilt sofort viel Leben.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_HealthPotion_2.T_AshIcon_Ash_HealthPotion_2'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_HealthPotion_2"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_DistilledEssence"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Herb_Yarrow"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Drink"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_HealthPotion_3",
+		"ID": "Ash_Recipe_HealthPotion_3",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HealthPotion_3.Desc\", \"Der stärkste Heiltrank. Schließt fast jede Wunde auf einmal.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_HealthPotion_3.T_AshIcon_Ash_HealthPotion_3'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_HealthPotion_3"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_DistilledEssence"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Herb_Yarrow"
+				},
+				"Amount": 9,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Drink"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_StaminaPotion_1",
+		"ID": "Ash_Recipe_StaminaPotion_1",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_StaminaPotion_1.Desc\", \"Milder Auszug aus Brennnessel. Gibt sofort etwas Ausdauer zurück.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_BlueDrink.T_AshIcon_Usable_BlueDrink'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_BlueDrink"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_DistilledEssence"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Herb_Nettle"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 4,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Drink"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_StaminaPotion_2",
+		"ID": "Ash_Recipe_StaminaPotion_2",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_StaminaPotion_2.Desc\", \"Kräftiger Auszug aus Brennnessel. Gibt sofort viel Ausdauer zurück.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_StaminaPotion_2.T_AshIcon_Ash_StaminaPotion_2'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_StaminaPotion_2"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_DistilledEssence"
+				},
+				"Amount": 2,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Herb_Nettle"
+				},
+				"Amount": 6,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 6,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Drink"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_StaminaPotion_3",
+		"ID": "Ash_Recipe_StaminaPotion_3",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_StaminaPotion_3.Desc\", \"Der stärkste Ausdauertrank. Füllt die Kraft fast ganz auf.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_StaminaPotion_3.T_AshIcon_Ash_StaminaPotion_3'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_StaminaPotion_3"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_DistilledEssence"
+				},
+				"Amount": 3,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			},
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_Herb_Nettle"
+				},
+				"Amount": 9,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Drink"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
+				}
+			],
+			"ParentTags": [
+				{
+					"TagName": "EasyRPG.Items"
+				},
+				{
+					"TagName": "EasyRPG"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance"
+				}
+			]
+		}
+	},
+	{
+		"Name": "Ash_Recipe_HerbalPotion_3",
+		"ID": "Ash_Recipe_HerbalPotion_3",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Recipe_HerbalPotion_3.Desc\", \"Die stärkste Kräutermischung. Heilt, stärkt und stillt den Durst über einige Zeit.\")",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_HerbalPotion_3.T_AshIcon_Ash_HerbalPotion_3'",
+		"ResultItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Ash_HerbalPotion_3"
+				},
+				"Amount": 1,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredItems": [
+			{
+				"ItemHandle":
+				{
+					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+					"RowName": "Usable_DistilledEssence"
+				},
+				"Amount": 8,
+				"Charges": -1,
+				"Durability": -1,
+				"Decay": -1
+			}
+		],
+		"RequiredTime": 8,
+		"Experience": 0,
+		"Tags":
+		{
+			"GameplayTags": [
+				{
+					"TagName": "EasyRPG.Items.Consumable"
+				},
+				{
+					"TagName": "EasyRPG.Items.Stance.Drink"
+				},
+				{
+					"TagName": "EasyRPG.Items.Usable"
 				}
 			],
 			"ParentTags": [

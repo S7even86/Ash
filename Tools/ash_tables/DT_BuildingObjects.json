@@ -1441,14 +1441,14 @@
 		{
 			"Rotation":
 			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0.70710700000000004,
+				"X": -0,
+				"Y": 0,
+				"Z": -0.70710700000000004,
 				"W": 0.70710700000000004
 			},
 			"Translation":
 			{
-				"X": -150,
+				"X": 150,
 				"Y": 0,
 				"Z": -150
 			},
@@ -2791,14 +2791,14 @@
 		{
 			"Rotation":
 			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0.70710700000000004,
+				"X": -0,
+				"Y": 0,
+				"Z": -0.70710700000000004,
 				"W": 0.70710700000000004
 			},
 			"Translation":
 			{
-				"X": -150,
+				"X": 150,
 				"Y": 0,
 				"Z": -150
 			},
@@ -10911,14 +10911,14 @@
 		{
 			"Rotation":
 			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0.70710700000000004,
+				"X": -0,
+				"Y": 0,
+				"Z": -0.70710700000000004,
 				"W": 0.70710700000000004
 			},
 			"Translation":
 			{
-				"X": -150,
+				"X": 150,
 				"Y": 0,
 				"Z": -150
 			},
@@ -10979,14 +10979,14 @@
 		{
 			"Rotation":
 			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0.70710700000000004,
+				"X": -0,
+				"Y": 0,
+				"Z": -0.70710700000000004,
 				"W": 0.70710700000000004
 			},
 			"Translation":
 			{
-				"X": -150,
+				"X": 150,
 				"Y": 0,
 				"Z": -150
 			},
@@ -11047,14 +11047,14 @@
 		{
 			"Rotation":
 			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0.70710700000000004,
+				"X": -0,
+				"Y": 0,
+				"Z": -0.70710700000000004,
 				"W": 0.70710700000000004
 			},
 			"Translation":
 			{
-				"X": -150,
+				"X": 150,
 				"Y": 0,
 				"Z": -150
 			},
@@ -16000,7 +16000,7 @@
 			"RowName": "Ash_ZaunPfosten"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshZaunPfosten.BP_AshZaunPfosten_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Fence.T_AshIcon_Ash_Build_Fence'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Pillar.T_AshIcon_Ash_Build_Pillar'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Pillar_01.SM_Wood_Pillar_01'",
 		"DestructibleClass": "None",
@@ -16068,7 +16068,7 @@
 			"RowName": "Ash_ZaunPfosten_Stein"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshZaunPfostenStein.BP_AshZaunPfostenStein_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Fence.T_AshIcon_Ash_Build_Stone_Fence'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Pillar2.T_AshIcon_Ash_Build_Stone_Pillar2'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Stone/SM_Stone_Pillar_02.SM_Stone_Pillar_02'",
 		"DestructibleClass": "None",
@@ -16397,6 +16397,74 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 				"RowName": "Ash_Build_ChestMedium"
+			}
+		}
+	},
+	{
+		"Name": "Ash_AlchemyTable",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+			"RowName": "Ash_AlchemyTable"
+		},
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshAlchemyTable.BP_AshAlchemyTable_C'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_AlchemyTable.T_AshIcon_Ash_Build_AlchemyTable'",
+		"Description": "",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/AlchemyTable/SM_AshAlchemyTable_001.SM_AshAlchemyTable_001'",
+		"DestructibleClass": "None",
+		"MaxDurability": 950,
+		"CanBeDamaged": true,
+		"UseMeshSockets": false,
+		"CorrectMeshTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		},
+		"BuildingBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"UpgradeObject":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"UpgradeBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairFactor": 1,
+		"RotateByNormal": true,
+		"Handles":
+		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_AlchemyTable"
 			}
 		}
 	}

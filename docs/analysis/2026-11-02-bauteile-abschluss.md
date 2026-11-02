@@ -12,6 +12,10 @@ Der Teil Bauteile ist gebaut, alle Prüfungen sind grün. Offen ist der Handtest
 - Handtest Einrasten 02.11.: f72eb9ecf (Dachende Variante 2 gestrichen, Haare vor der Vorschau, Namen der Schnellleiste).
 - Gegenlese 02.11.: d55ad974a (siehe unten).
 - Löschen 02.11. nach Ja von S7even: `BP_AshBuild_RoofEnd_L2`, `_R2` und sechs Symbole von der Platte; danach `klassen`, `tabelle`, `check_build_items`, `hausteile_plan.py --pruefen` PASSED, 61 Klassen wie im Plan.
+- Handtest Bauteile 02.11., Urteile von S7even zu den Punkten 2, 3, 5:
+  - Punkt 2: Treppe rastet an der Decke nach unten ein (je Seite ein Feld davor, oben bündig, auch am Dreieck) und am unteren Ende jeder Treppe, in allen Treppenformen. Andockpunkte der Treppen folgen dem Hammer. Neu `Tools/setup_treppe_decke.py`.
+  - Punkt 3: Weidezaun Stein, Weidetor Stein, Zaunpfosten Stein standen auf Holz 1 in der Liste der Steinmetzbank, jetzt Holz 2 wie der übrige Steinbau. Zaunpfosten Holz und Stein zeigen den Pfeiler.
+  - Punkt 5: Tür öffnet nach innen wie in den Fertighäusern, Mausrad und Hammer (auf Tür oder Rahmen) drehen sie samt Rahmen. Neu `Tools/setup_tuer_drehen.py`.
 
 ## Geprüft
 Alle Läufe am 02.11. nach der letzten Änderung, jeder einzeln, Editor-Play auf `L_AshTests_V2`.
@@ -27,6 +31,10 @@ Alle Läufe am 02.11. nach der letzten Änderung, jeder einzeln, Editor-Play auf
 | Aufgabe 8 | `aufwerten` (neu: Haltbarkeit, Kosten verbraucht), neu `rueckgabe` (Aufheben und Zerstören aufgewerteter Stein-Wände, Aufheben mit Einsturz) | PASSED |
 | Aufgabe 8 | `koop`, neu `koopbau` (Wirt baut im Play, Gast zeigt Modell und Korrektur) | PASSED |
 | Aufgabe 8 | neu `laden`: Speichern und Laden mitten im Spiel, abgerissene Decke kommt zurück, aufgewertete Wand bleibt Stein, Weiterbauen und Abriss gehen, Läden stehen zu und gehen mit E auf | PASSED |
+| Punkt 2 | neu `treppe Holz`, `treppe Stein`, `treppe Prim`: Zielen von oben auf Deckenrand und Deckenmitte, von unten auf eine Treppe, jede Treppenform an Decke und Treppe, auch am Dreieck, oben bündig, Hammer dreht die Treppe und der Fuß folgt, Wand weg: Decke und alle Treppen fallen. `decke` (neu): Fundament weg: stehende Treppe und Decke darauf fallen | PASSED |
+| Punkt 3 | neu `steinbank`, `steinbank leer`: auf Holz 1 nicht gelernt und Liste leer, ab Holz 2 gelernt, Kontrollbild des Fensters; `tabelle`, `check_recipe_info`, `check_crafting_lists` | PASSED |
+| Punkt 5 | neu `tuer Holz`, `tuer Stein bogen`, `tuer Prim`, `tuer Holz bogen koop`: zu in der Öffnung, offen nach innen, Mausrad-Wert stellt die Vorschau auf die andere Seite, Hammer auf Tür und Rahmen und gedreht setzen drehen den Rahmen, Wand darauf bleibt stehen, offene Tür beim erneuten Anhängen dreht nichts, Gast sieht dieselbe Lage | PASSED |
+| Rückwärts | `decke`, `laden` (neu: gedrehte Tür bleibt nach dem Laden), `kette Holz`, `koopbau`, `setzen`, `zielen` nach dem letzten Umbau | PASSED |
 | Läden | `check_laden.py` `bau` (neu: Rücken zum Laden), `karte 0` (neu: Winkel beim Gast nach dem Aufwerten), `karte 4`, neu `weg stein`, `stall tuer` (neu: Hinweis) | PASSED |
 
 **Leistung (Plan Aufgabe 9):** `leistung Holz` und `leistung Stein`, Haus aus 3 × 3 Fundamenten mit zwei Geschossen (51 Teile), aus 10 m gemessen wie `check_fps.py`.
@@ -43,6 +51,7 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
 - Haltbarkeit nach dem Laden nur am vollen Wert. ESRPG-Schaden geht über eine Schnittstelle mit Blueprint-Enum, die Python nicht übergibt, und `Durability` lässt sich an Instanzen nicht setzen.
 - Speichern und Laden über das Hauptmenü: Handtest Punkt 13.
 - Ein Gast, der später beitritt: nur über denselben Weg wie das Zurückkommen aus 150 m, dazu Handtest Punkt 19.
+- Das echte Mausrad und das echte Hammer-Menü beim Drehen der Tür: Python setzt den Rad-Wert nicht, die Prüfung ruft `GetSnapTransform` mit dem Wert und `TryRotate` direkt auf. Dazu Handtest Punkt 5.
 - `check_hud.py` bleibt rot, aus Gründen außerhalb dieses Kapitels: Bogen-Fehler im Protokoll (`AshArrowFate`), einmal Hunger-Ring 0,997 statt 0,2, beim Lauf davor nicht. Taste T und die Kette hinter dem entfernten Aufruf in `SlowTick` gehen.
 
 ## Entscheidungen
@@ -53,6 +62,10 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
   - Strohbüschel gehen auch auf die Wiese.
   - Am selben Dachrand geht nur Dachende oder Dachecke, das bleibt so (Frage in Handtest Punkt 4).
   - Unsichtbare Box `AshNachbarBox` am Überstand und an den langen Treppen.
+  - Treppe auf der Decke: Ab rund 70 cm von der Mitte gilt der Rand (Treppe hängt nach unten), näher an der Mitte steht sie auf der Decke.
+  - Die Hängepunkte der ganzen, doppelten und langen Treppe liegen 3 cm tiefer als bündig (bei Holz liegt die Stufenkante dann fast genau auf der Decke).
+  - Gedreht wird die Tür samt Rahmen. Das Rahmen-Modell wechselt dabei die Seite, die Modelle sind bis 7 cm unsymmetrisch.
+  - Die Weide-Teile aus Holz haben denselben Symbolfehler, darum auch dort: Zaunpfosten zeigt den Pfeiler.
 
 ## Gelernt
 - ESRPG sucht beim Abriss Nachbarn nur in einer Box um die Grenzen des Halters. Ob ein Teil mitfällt, hängt damit vom Modell ab, nicht vom Andockpunkt. Darum prüft `formen` je Form `GetSnappedObjects`.
@@ -61,16 +74,22 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
 - Die Prüfungen liefen fast nur in Holz. Erst die Schleife je Stufe und je Form fand die Stroh- und Treppen-Fehler.
 - Der Plan verlangte Prüfungen, die es nie gab (`laden`, `rueckgabe`). Die Unterlagen führten nur „Laden offen“. Vor „fertig“ also den Abschnitt Abschluss des Plans Punkt für Punkt gegen den Code lesen.
 - Läuft der Editor seit vor dem Streichen, sind die gestrichenen Pakete noch geladen. Darum `delete_asset` im Editor, `git rm` trägt danach nur noch den Index nach.
+- Tür „falsch herum“ war kein Fehler der Tür: Alle Wandsockel an Fundament und Decke setzen die Wandfamilie mit +y nach außen, in den sechs Fertighäusern zeigt die Türseite des Rahmens immer zur Hausmitte. Die Messung kam aus `houseforge_haeuser.json`.
+- Eine neue Andockstelle ändert auch die Stütz-Logik, denn ESRPG und die Ash-Decke entscheiden nur über die Lage: Eine Treppe an der Decke und eine Decke auf einer Treppe liegen sonst an denselben Punkten und halten sich gegenseitig. 3 cm Abstand trennen beide Fälle, eigene Logik ist nicht nötig.
+- ESRPG `DestroyBuildComponents` löscht nur Primitive, Andockpunkte bleiben im gebauten Teil. `CreateSocketTransforms` läuft aber nur in BeginPlay, gedrehte Teile behalten alte Punkte. An Treppen darum frisch aus den Bauteilen; das behebt auch Geländer und Decke an einer gedrehten Treppe.
 
 ## Fehler
 - Ich habe `f72eb9ecf` ohne `setup_crafting.py` committet. Bei Holz 2 lernte der Spieler zwei tote Rezepte an der Steinmetzbank. Die unabhängige Gegenlese fand es, seit `d55ad974a` behoben.
 - Ich habe dem Koordinator gemeldet, auf der Seite Bauteile warteten nur die Punkte 6, 19, 20 bis 22. Tatsächlich hatte die ganze Seite kein Urteil. Berichtigt in Reihenfolge und STAND.
 - Die Handtest-Seite schickte Stein-Teile an die Werkbank und behauptete, mitfallende Teile gäben nichts zurück. Beides stimmte seit Tagen nicht mehr, S7even hätte ein richtiges Spiel als falsch gewertet.
+- Beim Schreiben der Treppenwahl scheiterte die Blueprint-Sprache, die leere Überschreibung landete mit dem nächsten Speichern kurz in `BP_AshBuild_Ceiling`. Vor dem ersten Lauf behoben.
+- Meine erste Fassung fing das gegenseitige Halten nur in einer Richtung ab (eigene Funktion an der Decke) und war grün, weil die Prüfung nur diese Richtung testete: Fundament weg hätte stehende Treppe und Decke schweben lassen. Eine unabhängige Gegenlese fand es, ersetzt durch die 3 cm, Prüfung ergänzt. Dieselbe Gegenlese fand: alte Fuß-Punkte nach dem Hammer, Hammer auf den Rahmen versetzte die Decke, eine Prüfbedingung, die immer wahr war, ungetestetes Dreieck. Alle behoben.
 - Der Erzeuger `add_hud.mjs` schreibt die alte Schnellleiste zurück. Das ist nicht behoben, aber jetzt am Skript und in `Tools/README-ui-skripte.md` vermerkt.
 - `check_hud.py` drückte seit dem 19.10. die falsche Licht-Taste (F statt T); berichtigt.
 
 ## Offen
-- **Handtest** [Bauteile](https://claude.ai/artifact/SnkaqbGNpuwCwb2HYZbRQR), alle 23 Punkte ([Liste](../tests/2026-10-28-bauteile-handtest.md)), [Tiere](https://claude.ai/artifact/Dj2VWvMnN6n1fDRyn7Tezx) Punkt 16. Danach Kapitel 6 in STAND und ROADMAP schließen und „Fertig“ aufräumen.
+- **Handtest** [Bauteile](https://claude.ai/artifact/SnkaqbGNpuwCwb2HYZbRQR) ([Liste](../tests/2026-10-28-bauteile-handtest.md)): Punkte 1 und 6 passen, 2, 3, 5 nach den Fixes neu urteilen, Punkt 4 mit der Notiz „verstehe ich nicht“, Punkte 7 bis 23 offen. [Tiere](https://claude.ai/artifact/Dj2VWvMnN6n1fDRyn7Tezx) Punkt 16. Danach Kapitel 6 in STAND und ROADMAP schließen und „Fertig“ aufräumen.
 - Bauvorschau: Schatten, Rückseite, Puppe und Pflanzen sind nur aus Dateien abgeleitet, Urteil in Handtest Punkt 23.
 - Englische Hinweise „Open“ und „Close“ wirken nach dem nächsten Editor-Neustart.
+- Weidetor Holz und Stein zeigen noch das Geländer-Symbol. Ein eigenes Symbol ist eine neue Datei in `Ash/UI/Icons`, die braucht das Ja von S7even.
 - Kapitel 17 Flagge, Speichern, Koop-Laden (Plan 10.10.) ist noch nicht begonnen.

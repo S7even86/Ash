@@ -2286,7 +2286,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_RedDrink"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"563C91DE4277D8650809558562D6B1FB\", \"A drink made from red flowers. Restores health.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Usable_RedDrink.Desc\", \"Milder Auszug aus Schafgarbe. Heilt sofort etwas Leben.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_RedDrink.T_AshIcon_Usable_RedDrink'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -2386,7 +2386,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_BlueDrink"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"39D684FB46A6926844DA8399417A0539\", \"A drink made from blue flowers. Restores stamina.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Usable_BlueDrink.Desc\", \"Milder Auszug aus Brennnessel. Gibt sofort etwas Ausdauer zurück.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_BlueDrink.T_AshIcon_Usable_BlueDrink'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -29257,7 +29257,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_HerbalDrink"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"681AA5D4481D62FF6E7D7180EBE0E72F\", \"A warming drink made from forest herbs. Restores health and quenches thirst.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Usable_HerbalDrink.Desc\", \"Ein wärmender Trank aus Waldkräutern. Stellt Leben wieder her und stillt den Durst.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_HerbalDrink.T_AshIcon_Usable_HerbalDrink'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -29357,7 +29357,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Usable_FortifiedHerbalDrink"
 		},
-		"Description": "NSLOCTEXT(\"[5C9DDBAE463B247802A0AD8F74427A2E]\", \"25AE0CBF4FE16FD887B1F7918AF3C048\", \"A richer blend of herbs. Restores even more health and thirst.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Usable_FortifiedHerbalDrink.Desc\", \"Eine reichhaltigere Kräutermischung. Stellt noch mehr Leben her und stillt mehr Durst.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Usable_FortifiedHerbalDrink.T_AshIcon_Usable_FortifiedHerbalDrink'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -76233,7 +76233,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Ash_HealthPotion_2"
 		},
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_HealthPotion_2.Desc\", \"Kräftiger Auszug aus roten Blüten. Heilt sofort viel Leben.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_HealthPotion_2.Desc\", \"Kräftiger Auszug aus Schafgarbe. Heilt sofort viel Leben.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_HealthPotion_2.T_AshIcon_Ash_HealthPotion_2'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -76433,7 +76433,7 @@
 			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 			"RowName": "Ash_StaminaPotion_2"
 		},
-		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_StaminaPotion_2.Desc\", \"Kräftiger Auszug aus blauen Blüten. Gibt sofort viel Ausdauer zurück.\")",
+		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_StaminaPotion_2.Desc\", \"Kräftiger Auszug aus Brennnessel. Gibt sofort viel Ausdauer zurück.\")",
 		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_StaminaPotion_2.T_AshIcon_Ash_StaminaPotion_2'",
 		"ItemClass": "None",
 		"MaxStack": 25,
@@ -81566,7 +81566,7 @@
 			"RowName": "Ash_Build_ZaunPfosten"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_ZaunPfosten.Desc\", \"Optischer Pfosten, rastet an den Enden von Zaun und Tor ein.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Fence.T_AshIcon_Ash_Build_Fence'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Pillar.T_AshIcon_Ash_Build_Pillar'",
 		"ItemClass": "None",
 		"MaxStack": 20,
 		"MaxCharges": 0,
@@ -81678,7 +81678,7 @@
 			"RowName": "Ash_Build_ZaunPfosten_Stein"
 		},
 		"Description": "NSLOCTEXT(\"AshItems\", \"Ash_Build_ZaunPfosten_Stein.Desc\", \"Optischer Pfosten, rastet an den Enden von Zaun und Tor ein.\")",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Fence.T_AshIcon_Ash_Build_Stone_Fence'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Pillar2.T_AshIcon_Ash_Build_Stone_Pillar2'",
 		"ItemClass": "None",
 		"MaxStack": 20,
 		"MaxCharges": 0,
