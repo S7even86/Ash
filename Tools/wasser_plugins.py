@@ -154,6 +154,12 @@ for name, cx, cy, tx, ty in MEER_RING:
     inf = r.get_editor_property("infinite_component")
     for p in ("enable_infinity", "enable_infinity_in_editor", "enable_infinity_in_game"):
         inf.set_editor_property(p, False)
+    # Nässe-Decal DLWetness: ±1000 m um die Actor-Mitte, reichte bis über das Dorf und machte es nass (02.11. gemessen)
+    # Das Preset setzt EnableWetness bei jedem Laden neu, darum aus seinen Gruppen nehmen
+    gruppen = r.get_editor_property("preset_inclusion_groups")
+    gruppen.remove("EnableWetness")
+    r.set_editor_property("preset_inclusion_groups", gruppen)
+    r.set_editor_property("enable_wetness", False)
     fertig(r)
     b = r.get_component_by_class(unreal.BoxComponent)
     b.set_world_location(unreal.Vector(cx * 100, cy * 100, b.get_world_location().z), False, False)

@@ -1,6 +1,6 @@
 # Handtest Testkarte Platz 26, erster Teil (02.11.2026)
 
-Karte L_AshTests_V2, Play mit 1 Spieler. Dieser Teil umfasst den einen Stall, die Zäune, das Innenlicht und das Flussufer. Größere Landschaft, Meer ringsum und die Wege von Hof 3 folgen, sobald S7even die Landschaft vergrößert hat.
+Karte L_AshTests_V2, Play mit 1 Spieler. Umfasst den einen Stall, die Zäune, das Innenlicht, die Ufer, die größere Landschaft mit Meer ringsum und die Wege von Hof 3.
 
 ## 1. Ein Stall für alle
 - So geht's: Die Oststraße bis zum Ende gehen (Prüfpunkt V2_zucht_P), durch das Tor ins Gehege
@@ -35,4 +35,24 @@ Karte L_AshTests_V2, Play mit 1 Spieler. Dieser Teil umfasst den einen Stall, di
 ## 7. Aus Teich und Meer an Land
 - So geht's: Aus dem Badeteich und aus dem Meer an Land schwimmen
 - Erwartet: Das geht ohne Hängenbleiben. Falls es sich trotzdem hakelig anfühlt, in der Notiz sagen, denn dann wäre der Schwimm-Übergang dran
+- Urteil: passt / falsch / später
+
+## 8. Größe und Meer ringsum
+- So geht's: Bis an alle vier Ränder gehen, dabei auch über den Fluss. Das Kontrollbild zeigt die Karte von oben; der braunrote Streifen ist der Strand
+- Erwartet: Die Landschaft fällt überall ins Meer ab, kein Rand hängt in der Luft. Das Meer liegt ringsum gleich hoch, an den Übergängen zwischen den Meeresflächen sieht man keine Kante. Das Dorf sieht trocken aus, nicht nass oder blau überzogen, auch von oben keine orange Fläche
+- Urteil: passt / falsch / später
+
+## 9. Waldrand und Rohstoffe draußen
+- So geht's: Durch den Wald im Westen und Norden gehen, einen Baum fällen, auf der neuen Fläche im Süden Rohstoffe sammeln
+- Erwartet: Bäume und Rohstoffe stehen auf dem Boden, nichts schwebt oder steckt im Wasser. Das Spiel läuft flüssig
+- Urteil: passt / falsch / später
+
+## 10. Wege von Hof 3
+- So geht's: Vom Marktplatz zur Arena und durch ihr Tor gehen, dann zum Materialraum, durch das Tor und durch die neue Tür in die Musterhalle
+- Erwartet: Beide Wege sind als Erdweg erkennbar und frei. Die Innenmauern des Materialraums sehen an den gekürzten Enden nicht abgeschnitten aus
+- Urteil: passt / falsch / später
+
+## 11. Aus dem Meer an allen Seiten
+- So geht's: Im Westen, Norden und Süden ins Meer und wieder an Land
+- Erwartet: Du kommst ohne Hängenbleiben an Land, auch wo der Hang dahinter steiler ist
 - Urteil: passt / falsch / später

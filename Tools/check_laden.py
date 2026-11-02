@@ -412,13 +412,18 @@ elif TEIL == "stall":
         STEPS += [*zielen(*vor_teil(2, 200.0)), (0.2, ziel_ist(ist_stall, "Rückfenster 2")), (0.1, taste), (0.5, erwartet([2])),
                   *zielen(*vor_teil(5, 200.0)), (0.2, ziel_ist(ist_stall, "Rückfenster 5")), (0.1, taste), (0.5, erwartet([2, 5])), (0.1, bild)]
 
-        def wand_ort():   # Seitenwand ohne bewegliche Teile (dieselbe Stelle wie check_gehege_bau sperre)
+        def wand_x():   # Westwand per Strahl, die Ställe sind verschieden breit (Holzstall: Wand nicht am Rand der Bounds)
             m = der_stall().get_actor_location()
-            return unreal.Vector(m.x - 600, m.y - 300, oben(m.x - 600, m.y - 300, m.z + 150.0) + 100)
+            t = unreal.SystemLibrary.line_trace_single(welten()[0], unreal.Vector(m.x - 1200, m.y - 300, m.z + 150), unreal.Vector(m.x, m.y - 300, m.z + 150), unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [], unreal.DrawDebugTrace.NONE, True)
+            return t.to_tuple()[4].x
+
+        def wand_ort():   # Seitenwand ohne bewegliche Teile
+            m, x = der_stall().get_actor_location(), wand_x() - 250
+            return unreal.Vector(x, m.y - 300, oben(x, m.y - 300, m.z + 150.0) + 100)
 
         def wand_blick():
             m = der_stall().get_actor_location()
-            return unreal.Vector(m.x - 390, m.y - 300, m.z + 150)
+            return unreal.Vector(wand_x() + 30, m.y - 300, m.z + 150)
 
         def text_wand():
             g = gleiche(der_stall(), welten()[1])

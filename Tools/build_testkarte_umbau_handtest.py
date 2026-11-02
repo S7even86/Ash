@@ -6,10 +6,10 @@ vorlage = open(S + "rohstoffe-karte-handtest.html", encoding="utf-8").read()
 kopf = vorlage[:vorlage.index("<main>")].replace("Rohstoffe Handtest", "Testkarte Umbau Handtest")
 fuss = vorlage[vorlage.index("</main>"):]
 md = open("G:/Game/docs/tests/2026-11-02-testkarte-umbau-handtest.md", encoding="utf-8").read()
-BILD = {4: "testkarte-umbau-haus.jpg", 5: "testkarte-umbau-stall.jpg"}
+BILD = {4: "testkarte-umbau-haus.jpg", 5: "testkarte-umbau-stall.jpg", 8: "testkarte-umbau-gesamt.jpg"}
 h = lambda t: html.escape(t, quote=False)
 teile = re.split(r"^## (\d+)\. (.+)$", md, flags=re.M)
-seite = f'<main>\n  <h1>Testkarte Umbau, erster Teil</h1>\n  <p class="vorwort">{h(teile[0].split(chr(10), 2)[2].strip())}</p>\n  <div class="leiste" id="zahl" aria-live="polite"></div>\n'
+seite = f'<main>\n  <h1>Testkarte Umbau</h1>\n  <p class="vorwort">{h(teile[0].split(chr(10), 2)[2].strip())}</p>\n  <div class="leiste" id="zahl" aria-live="polite"></div>\n'
 for nr, titel, rumpf in zip(teile[1::3], teile[2::3], teile[3::3]):
     so = re.search(r"So geht's: (.+)", rumpf).group(1)
     er = re.search(r"Erwartet: (.+)", rumpf).group(1)

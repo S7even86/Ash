@@ -10,7 +10,7 @@ if les.is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft schon")
 FY = 138 + 5 * math.sin(2 * math.pi * (60 + 170) / 120)
 # Name, Start x, y (cm), Gierwinkel zum Ufer. Fluss bei x 60 m nach Norden, Teich und Meer nach Westen
-ALLE = {"Fluss": (6000, FY * 100, -90), "Teich": (-2800, 8200, 180), "Meer": (17500, 1000, 180), "West": (-28300, 0, 0), "Nord": (0, -39700, 90), "Sued": (0, 28800, -90)}
+ALLE = {"Fluss": (6000, FY * 100, -90), "Teich": (-2800, 8200, 180), "Meer": (17500, 1000, 180), "West": (-28300, 0, 0), "Nord": (0, -39700, 90), "Sued": (0, 27500, -90)}
 # Orte aus Ash/Saved/ash_ufer_teil.txt, je Lauf höchstens zwei (Play bis 40 s)
 ORTE = [(n, *ALLE[n]) for n in open("G:/Game/Ash/Saved/ash_ufer_teil.txt").read().split()]
 st = {"t": 0.0, "i": -1, "t0": 0.0, "weiter": 0.0, "fehler": []}
