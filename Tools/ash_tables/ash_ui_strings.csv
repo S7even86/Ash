@@ -508,3 +508,12 @@ fig_reiter_haar,HAAR,HAIR
 fig_reiter_zeichen,ZEICHEN,MARKS
 grp_stairs,Treppen und Rampen,Stairs and Ramps
 grp_small,Kleinteile,Small Parts
+st_anvil,Amboss,Anvil
+st_tailorbench,Schneiderbank,Tailor Bench
+st_tanningrack,Gerbgestell,Tanning Rack
+st_charcoalkiln,Köhlermeiler,Charcoal Kiln
+st_beeskep,Bienenkorb,Bee Skep
+st_masonbench,Steinmetzbank,Mason Bench
+st_alchemytable,Alchemiestation,Alchemy Table
+st_pressbarrel,Pressfass,Press Barrel
+st_millstone,Mühlstein,Millstone

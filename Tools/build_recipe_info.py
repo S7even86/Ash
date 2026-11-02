@@ -71,6 +71,7 @@ ONE = {
     # Kapitel 16 (29.10.): Schneiderbank baut jeder von Anfang an; die acht Kleidungsrezepte (Leder-Beruf) wandern von der Werkbank dorthin
     "Ash_Recipe_TailorBench": (1, "Holz", "Start", 1),
     # Alchemiestation (02.11., Vorschläge 5 und 6 vom 31.10.): Bau an der Werkbank ab Holz 3; die vier Rezepte frei an der Station
+    "Workbench_PressBarrel": (3, "Holz", "Beruf", 3), "PressBarrel_HerbalBase": (1, "", "Start", 0),   # Pressfass 02.11. (S7even), Werte: Vorschlag 31.10.
     "Ash_Recipe_AlchemyTable": (2, "Holz", "Beruf", 3),
     "AlchemicalCauldron_DistilledEssence": (1, "", "Start", 0), "AlchemicalCauldron_HerbalDrink": (1, "", "Start", 0), "AlchemicalCauldron_FHerbalDrink": (1, "", "Start", 0),
     "Ash_Recipe_CookingPot": (2, "", "Start", 0),

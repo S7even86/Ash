@@ -77,7 +77,7 @@ figcaption {{ font-size: 13px; color: var(--mute); }}
 <main>
   <h1>Alchemiestation Handtest</h1>
   <div class="vorwort">
-    <p>{len(punkte)} Punkte zur neuen Alchemiestation auf der Testkarte V2: bauen, setzen, ansehen, Distilled Essence und Tränke herstellen, Kessel ersetzt, abreißen. Die Zutaten liegen in der Kiste links neben der Station. Tabellen und Rezeptlisten sind ohne Play geprüft; hier urteilt ein Mensch im Spiel.</p>
+    <p>{len(punkte)} Punkte zur neuen Alchemiestation auf der Testkarte V2: bauen, setzen, ansehen, Distilled Essence und Tränke herstellen, Kessel ersetzt, abreißen, dazu Press Barrel und die ganze Kette. Die Zutaten liegen in der Kiste links neben der jeweiligen Station. Tabellen und Rezeptlisten sind ohne Play geprüft; hier urteilt ein Mensch im Spiel.</p>
     <p>Je Punkt ein Urteil, Notiz nur wenn etwas auffällt.</p>
   </div>
   <div class="bilder">{bilder}</div>

@@ -228,3 +228,5 @@ Ash_Recipe_StaminaPotion_1,g22,AlchemyTable
 Ash_Recipe_StaminaPotion_2,g22,AlchemyTable
 Ash_Recipe_StaminaPotion_3,g22,AlchemyTable
 Ash_Recipe_HerbalPotion_3,g22,AlchemyTable
+Workbench_PressBarrel,g13,Workbench
+PressBarrel_HerbalBase,g22,PressBarrel

@@ -238,3 +238,5 @@ Ash_Recipe_StaminaPotion_3,AlchemyTable,Ash_StaminaPotion_3,1,Usable_DistilledEs
 Ash_Recipe_HerbalPotion_3,AlchemyTable,Ash_HerbalPotion_3,1,Usable_DistilledEssence:8,8,0,
 AlchemicalCauldron_HerbalDrink,AlchemyTable,Usable_HerbalDrink,1,Usable_DistilledEssence:2,4,0,
 AlchemicalCauldron_FHerbalDrink,AlchemyTable,Usable_FortifiedHerbalDrink,1,Usable_DistilledEssence:5,6,0,
+Workbench_PressBarrel,Workbench,Building_PressBarrel,1,Component_Plank:15;Component_IronIngot:4;Ash_PlantString:2,18,0,
+PressBarrel_HerbalBase,PressBarrel,Component_HerbalBase,1,Ash_Herb_Yarrow:2;Component_Fiber:4,6,0,

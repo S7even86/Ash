@@ -2,7 +2,7 @@
 # S7even
 # 
 msgid ""
-msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-11-02 12:29\nPO-Revision-Date: 2026-11-02 12:29\nLanguage-Team: \nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: Game\nPOT-Creation-Date: 2026-11-02 15:41\nPO-Revision-Date: 2026-11-02 15:41\nLanguage-Team: \nLanguage: en\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Key:	2077806E425A2F6CFB8F58AFA8D39F45
 #. SourceLocation:	/Game/Ash/Core/E_AshFontRole.E_AshFontRole.DisplayNameMap(0 - Value).DisplayNameMap
@@ -2965,6 +2965,27 @@ msgctxt "ST_Ash_UI,st_active"
 msgid "Aktiv"
 msgstr "Active"
 
+#. Key:	st_alchemytable
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,st_alchemytable"
+msgid "Alchemiestation"
+msgstr "Alchemy Table"
+
+#. Key:	st_anvil
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,st_anvil"
+msgid "Amboss"
+msgstr "Anvil"
+
+#. Key:	st_beeskep
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,st_beeskep"
+msgid "Bienenkorb"
+msgstr "Bee Skep"
+
 #. Key:	st_body
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 #: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
@@ -2978,6 +2999,13 @@ msgstr "By hand"
 msgctxt "ST_Ash_UI,st_campfire"
 msgid "Lagerfeuer"
 msgstr "Campfire"
+
+#. Key:	st_charcoalkiln
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,st_charcoalkiln"
+msgid "Köhlermeiler"
+msgstr "Charcoal Kiln"
 
 #. Key:	st_done
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
@@ -3000,12 +3028,47 @@ msgctxt "ST_Ash_UI,st_furnace"
 msgid "Ofen"
 msgstr "Furnace"
 
+#. Key:	st_masonbench
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,st_masonbench"
+msgid "Steinmetzbank"
+msgstr "Mason Bench"
+
+#. Key:	st_millstone
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,st_millstone"
+msgid "Mühlstein"
+msgstr "Millstone"
+
 #. Key:	st_mortar
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 #: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
 msgctxt "ST_Ash_UI,st_mortar"
 msgid "Mörser"
 msgstr "Mortar"
+
+#. Key:	st_pressbarrel
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,st_pressbarrel"
+msgid "Pressfass"
+msgstr "Press Barrel"
+
+#. Key:	st_tailorbench
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,st_tailorbench"
+msgid "Schneiderbank"
+msgstr "Tailor Bench"
+
+#. Key:	st_tanningrack
+#. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+#: /Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
+msgctxt "ST_Ash_UI,st_tanningrack"
+msgid "Gerbgestell"
+msgstr "Tanning Rack"
 
 #. Key:	st_waterstorage
 #. SourceLocation:	/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI
@@ -4245,13 +4308,6 @@ msgstr ""
 msgctxt "AshPotions,Ash_StaminaPotion_3.Ability"
 msgid "Instantly: +75% EPs"
 msgstr ""
-
-#. Key:	8FDCEDD946054D9108FD4986E6BC542A
-#. SourceLocation:	/Game/Ash/Systems/Farming/BP_AshPlant_Beet.Default__BP_AshPlant_Beet_C.BuildingObjectSettings.Name_48_0C2E1CB24B48846B5E49308F12848518
-#: /Game/Ash/Systems/Farming/BP_AshPlant_Beet.Default__BP_AshPlant_Beet_C.BuildingObjectSettings.Name_48_0C2E1CB24B48846B5E49308F12848518
-msgctxt ",8FDCEDD946054D9108FD4986E6BC542A"
-msgid "Beet"
-msgstr "Turnip"
 
 #. Key:	Laden.Auf
 #. SourceLocation:	/Game/Ash/Systems/Farming/BP_AshStall.BP_AshStall_C:GetInteractionText_BPI [Script Bytecode]
@@ -8122,7 +8178,7 @@ msgstr "Schreibtisch mit Destillierkolben, Mörser, Waage und Phiolen. Hier werd
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_AlchemyTable.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt "AshItems,Ash_Recipe_AlchemyTable.Name"
 msgid "Alchemiestation"
-msgstr "Alchemiestation"
+msgstr "Alchemy Table"
 
 #. Key:	Ash_Recipe_Anvil.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Anvil.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -8220,7 +8276,7 @@ msgstr "Straw skep on an old tree stump. Give the bees yarrow and they turn it i
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_BeeSkep.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt "AshItems,Ash_Recipe_BeeSkep.Name"
 msgid "Bienenkorb"
-msgstr "Bienenkorb"
+msgstr "Bee Skep"
 
 #. Key:	Ash_Recipe_Beeswax.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Beeswax.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -10964,7 +11020,7 @@ msgstr "Heavy timber bench with chisel and mallet. All parts for building in sto
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_MasonBench.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt "AshItems,Ash_Recipe_MasonBench.Name"
 msgid "Steinmetzbank"
-msgstr "Steinmetzbank"
+msgstr "Mason Bench"
 
 #. Key:	Ash_Recipe_MossBandage.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_MossBandage.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -11440,7 +11496,7 @@ msgstr "Heavy workbench with drawers. Linen, wool and leather are sewn into clot
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_TailorBench.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt "AshItems,Ash_Recipe_TailorBench.Name"
 msgid "Schneiderbank"
-msgstr "Schneiderbank"
+msgstr "Tailor Bench"
 
 #. Key:	Ash_Recipe_TanningRack.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_TanningRack.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -11454,7 +11510,7 @@ msgstr "Wooden frame with cords. Hides are tanned into leather here; while tanni
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_TanningRack.Name_5_632E02094B28A246B04C2CA5B804E37C
 msgctxt "AshItems,Ash_Recipe_TanningRack.Name"
 msgid "Gerbgestell"
-msgstr "Gerbgestell"
+msgstr "Tanning Rack"
 
 #. Key:	Ash_Recipe_Trog.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Ash_Recipe_Trog.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
@@ -14928,17 +14984,17 @@ msgctxt ",F7FEC0B74743F261E518389F55ECF463"
 msgid "Sulfur"
 msgstr ""
 
-#. Key:	86B0011D49FC1F3A35E685B8D1328AAA
+#. Key:	PressBarrel_HerbalBase.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.PressBarrel_HerbalBase.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.PressBarrel_HerbalBase.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-msgctxt ",86B0011D49FC1F3A35E685B8D1328AAA"
+msgctxt "AshItems,PressBarrel_HerbalBase.Desc"
 msgid "A fermented mix of palm leaves and plant fiber. Used as a base in alchemy."
 msgstr ""
 
-#. Key:	8AC958C843A53CF575C0398C96D07253
+#. Key:	PressBarrel_HerbalBase.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.PressBarrel_HerbalBase.Name_5_632E02094B28A246B04C2CA5B804E37C
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.PressBarrel_HerbalBase.Name_5_632E02094B28A246B04C2CA5B804E37C
-msgctxt ",8AC958C843A53CF575C0398C96D07253"
+msgctxt "AshItems,PressBarrel_HerbalBase.Name"
 msgid "Herbal Base"
 msgstr ""
 
@@ -15859,17 +15915,17 @@ msgctxt ",A6A68C6C4737F18E969DB083F4270B6C"
 msgid "Planks"
 msgstr ""
 
-#. Key:	0B05843944AF20F116280DA6E0A80B95
+#. Key:	Workbench_PressBarrel.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Workbench_PressBarrel.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Workbench_PressBarrel.Description_7_5952DABF49426EFF4C6E3FB906A6FD5F
-msgctxt ",0B05843944AF20F116280DA6E0A80B95"
-msgid "Used to create a herbal base."
+msgctxt "AshItems,Workbench_PressBarrel.Desc"
+msgid "Used to create a liquid."
 msgstr ""
 
-#. Key:	F6D038614D8DEABA01293A9361C6E951
+#. Key:	Workbench_PressBarrel.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Workbench_PressBarrel.Name_5_632E02094B28A246B04C2CA5B804E37C
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints.Workbench_PressBarrel.Name_5_632E02094B28A246B04C2CA5B804E37C
-msgctxt ",F6D038614D8DEABA01293A9361C6E951"
+msgctxt "AshItems,Workbench_PressBarrel.Name"
 msgid "Press Barrel"
 msgstr ""
 
@@ -16025,7 +16081,7 @@ msgstr "-------------------------"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_AlchemyTable.Name_48_0C2E1CB24B48846B5E49308F12848518
 msgctxt "AshItems,Ash_AlchemyTable.Name"
 msgid "Alchemiestation"
-msgstr "Alchemiestation"
+msgstr "Alchemy Table"
 
 #. Key:	Ash_Anvil.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_Anvil.Name_48_0C2E1CB24B48846B5E49308F12848518
@@ -16034,19 +16090,12 @@ msgctxt "AshItems,Ash_Anvil.Name"
 msgid "Amboss"
 msgstr "Anvil"
 
-#. Key:	Ash_Bedroll.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_Bedroll.Name_48_0C2E1CB24B48846B5E49308F12848518
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_Bedroll.Name_48_0C2E1CB24B48846B5E49308F12848518
-msgctxt "AshItems,Ash_Bedroll.Name"
-msgid "Schlafrolle"
-msgstr "Bedroll"
-
 #. Key:	Ash_BeeSkep.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_BeeSkep.Name_48_0C2E1CB24B48846B5E49308F12848518
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_BeeSkep.Name_48_0C2E1CB24B48846B5E49308F12848518
 msgctxt "AshItems,Ash_BeeSkep.Name"
 msgid "Bienenkorb"
-msgstr "Bienenkorb"
+msgstr "Bee Skep"
 
 #. Key:	Ash_Bellows.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_Bellows.Name_48_0C2E1CB24B48846B5E49308F12848518
@@ -16102,7 +16151,7 @@ msgstr "Vorrat"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_MasonBench.Name_48_0C2E1CB24B48846B5E49308F12848518
 msgctxt "AshItems,Ash_MasonBench.Name"
 msgid "Steinmetzbank"
-msgstr "Steinmetzbank"
+msgstr "Mason Bench"
 
 #. Key:	Ash_QuenchTrough.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_QuenchTrough.Name_48_0C2E1CB24B48846B5E49308F12848518
@@ -16130,14 +16179,14 @@ msgstr "Holzstall"
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_TailorBench.Name_48_0C2E1CB24B48846B5E49308F12848518
 msgctxt "AshItems,Ash_TailorBench.Name"
 msgid "Schneiderbank"
-msgstr "Schneiderbank"
+msgstr "Tailor Bench"
 
 #. Key:	Ash_TanningRack.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_TanningRack.Name_48_0C2E1CB24B48846B5E49308F12848518
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_TanningRack.Name_48_0C2E1CB24B48846B5E49308F12848518
 msgctxt "AshItems,Ash_TanningRack.Name"
 msgid "Gerbgestell"
-msgstr "Gerbgestell"
+msgstr "Tanning Rack"
 
 #. Key:	Ash_Trog.Name
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Ash_Trog.Name_48_0C2E1CB24B48846B5E49308F12848518
@@ -17602,13 +17651,6 @@ msgctxt ",D01DC5F2401080F4E1BE3A8B218E9384"
 msgid "Campfire"
 msgstr ""
 
-#. Key:	Building_Chest.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Chest.Name_48_0C2E1CB24B48846B5E49308F12848518
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Chest.Name_48_0C2E1CB24B48846B5E49308F12848518
-msgctxt "AshItems,Building_Chest.Name"
-msgid "Kleine Truhe"
-msgstr "Kleine Truhe"
-
 #. Key:	2613B582457F4365D3612F8B536C8A2B
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_CompostBin.Name_48_0C2E1CB24B48846B5E49308F12848518
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_CompostBin.Name_48_0C2E1CB24B48846B5E49308F12848518
@@ -18021,13 +18063,6 @@ msgstr ""
 msgctxt ",B286D0CC4B8168664FFDF5A58CC426A2"
 msgid "Furnace"
 msgstr ""
-
-#. Key:	Building_Mannequin.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Mannequin.Name_48_0C2E1CB24B48846B5E49308F12848518
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Mannequin.Name_48_0C2E1CB24B48846B5E49308F12848518
-msgctxt "AshItems,Building_Mannequin.Name"
-msgid "Kleiderpuppe"
-msgstr "Kleiderpuppe"
 
 #. Key:	ECC0BBAB429F2CE92A7484A0FFD9A6B2
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Metaldoorlock.Name_48_0C2E1CB24B48846B5E49308F12848518
@@ -18491,13 +18526,6 @@ msgctxt ",FBC70AD04EDE0CEE1BF4AF88CB54E19F"
 msgid "Spiked Gate"
 msgstr ""
 
-#. Key:	Building_StorageChest.Name
-#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_StorageChest.Name_48_0C2E1CB24B48846B5E49308F12848518
-#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_StorageChest.Name_48_0C2E1CB24B48846B5E49308F12848518
-msgctxt "AshItems,Building_StorageChest.Name"
-msgid "Große Truhe"
-msgstr "Large Chest"
-
 #. Key:	Build_Building_Totem_Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Totem.Description_30_95D6CFBE48E8219F079748A74ED04478
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_Totem.Description_30_95D6CFBE48E8219F079748A74ED04478
@@ -18540,10 +18568,10 @@ msgctxt ",A650867B49A8807747B577B46AEBE6A2"
 msgid "Mine"
 msgstr ""
 
-#. Key:	15C9CF8F4E8742F2E1BB6F9DFDB21BA0
+#. Key:	597390BF484F523AD2C572AA1611621A
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_WaterStorage.Name_48_0C2E1CB24B48846B5E49308F12848518
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects.Building_WaterStorage.Name_48_0C2E1CB24B48846B5E49308F12848518
-msgctxt ",15C9CF8F4E8742F2E1BB6F9DFDB21BA0"
+msgctxt ",597390BF484F523AD2C572AA1611621A"
 msgid "Water Storage"
 msgstr ""
 
@@ -18897,6 +18925,13 @@ msgctxt "AshItems,Ash_Bedroll.Desc"
 msgid "Zusammengerollte Felle. Schlafen und Speichern in der Wildnis, aber kein fester Wiedereinstieg nach dem Tod."
 msgstr "Rolled-up hides. Sleep and save in the wild, but no fixed return point after death."
 
+#. Key:	Ash_Bedroll.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bedroll.Name_6_4BDAD3B24B564228353D28A42C703448
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Bedroll.Name_6_4BDAD3B24B564228353D28A42C703448
+msgctxt "AshItems,Ash_Bedroll.Name"
+msgid "Schlafrolle"
+msgstr "Bedroll"
+
 #. Key:	Ash_Beeswax.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Beeswax.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Beeswax.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -19049,7 +19084,7 @@ msgstr "Schreibtisch mit Destillierkolben, Mörser, Waage und Phiolen. Hier werd
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_AlchemyTable.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Build_AlchemyTable.Name"
 msgid "Alchemiestation"
-msgstr "Alchemiestation"
+msgstr "Alchemy Table"
 
 #. Key:	Ash_Build_Anvil.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Anvil.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -19077,7 +19112,7 @@ msgstr "Straw skep on an old tree stump. Give the bees yarrow and they turn it i
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_BeeSkep.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Build_BeeSkep.Name"
 msgid "Bienenkorb"
-msgstr "Bienenkorb"
+msgstr "Bee Skep"
 
 #. Key:	Ash_Build_Bellows.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Bellows.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -19315,7 +19350,7 @@ msgstr "Heavy timber bench with chisel and mallet. All parts for building in sto
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_MasonBench.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Build_MasonBench.Name"
 msgid "Steinmetzbank"
-msgstr "Steinmetzbank"
+msgstr "Mason Bench"
 
 #. Key:	Ash_Build_Pillar.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_Pillar.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -20883,7 +20918,7 @@ msgstr "Heavy workbench with drawers. Linen, wool and leather are sewn into clot
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_TailorBench.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Build_TailorBench.Name"
 msgid "Schneiderbank"
-msgstr "Schneiderbank"
+msgstr "Tailor Bench"
 
 #. Key:	Ash_Build_TanningRack.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_TanningRack.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -20897,7 +20932,7 @@ msgstr "Wooden frame with cords. Hides are tanned into leather here; while tanni
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_TanningRack.Name_6_4BDAD3B24B564228353D28A42C703448
 msgctxt "AshItems,Ash_Build_TanningRack.Name"
 msgid "Gerbgestell"
-msgstr "Gerbgestell"
+msgstr "Tanning Rack"
 
 #. Key:	Ash_Build_TimberFrame.Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Ash_Build_TimberFrame.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -23580,6 +23615,13 @@ msgctxt "AshItems,Building_Chest.Desc"
 msgid "Aus Stöcken gebunden und mit Stroh gedeckt. Bietet zehn Plätze, mehr braucht es am Anfang nicht."
 msgstr "Tied from sticks and covered with straw. Holds ten slots; at the start you need no more."
 
+#. Key:	Building_Chest.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Chest.Name_6_4BDAD3B24B564228353D28A42C703448
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Chest.Name_6_4BDAD3B24B564228353D28A42C703448
+msgctxt "AshItems,Building_Chest.Name"
+msgid "Kleine Truhe"
+msgstr "Kleine Truhe"
+
 #. Key:	734F8A054683571D881A5591A0624ACC
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_CompostBin.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_CompostBin.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -24427,6 +24469,13 @@ msgctxt "AshItems,Building_Mannequin.Desc"
 msgid "Holzpuppe auf einer Scheibe. Trägt die Kleidung, die du ihr anziehst, und jeder kann sie sehen."
 msgstr "Wooden mannequin on a disc. Wears the clothes you put on it, and anyone can see them."
 
+#. Key:	Building_Mannequin.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Mannequin.Name_6_4BDAD3B24B564228353D28A42C703448
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Mannequin.Name_6_4BDAD3B24B564228353D28A42C703448
+msgctxt "AshItems,Building_Mannequin.Name"
+msgid "Kleiderpuppe"
+msgstr "Kleiderpuppe"
+
 #. Key:	C3753FD3409D0D3F6707888FF1299875
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Metaldoorlock.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
 #: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Metaldoorlock.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0
@@ -24573,6 +24622,13 @@ msgstr ""
 msgctxt "AshItems,Building_StorageChest.Desc"
 msgid "Schwere Truhe aus Hartholz mit Eisenbeschlägen. Bietet vierzig Plätze."
 msgstr "Heavy hardwood chest with iron fittings. Holds forty slots."
+
+#. Key:	Building_StorageChest.Name
+#. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_StorageChest.Name_6_4BDAD3B24B564228353D28A42C703448
+#: /Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_StorageChest.Name_6_4BDAD3B24B564228353D28A42C703448
+msgctxt "AshItems,Building_StorageChest.Name"
+msgid "Große Truhe"
+msgstr "Large Chest"
 
 #. Key:	Item_Building_Totem_Desc
 #. SourceLocation:	/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items.Building_Totem.Description_8_4DA029524B4A3B9B74B569AF7F7F5DB0

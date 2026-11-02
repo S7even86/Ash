@@ -1,4 +1,4 @@
-# Kapitel 16 (Vorbereitung ohne Editor, 01.11.): Rezepte für Mühlstein, Pressfass und Bienenwachs nach dem Vorschlag docs/tests/2026-10-31-stationen-entscheidungen.md. Der Forschungstisch ist seit 02.11. draußen.
+# Kapitel 16 (Vorbereitung ohne Editor, 01.11.): Rezepte für Mühlstein und Bienenwachs (Pressfass seit 02.11. eingebaut) nach dem Vorschlag docs/tests/2026-10-31-stationen-entscheidungen.md. Der Forschungstisch ist seit 02.11. draußen.
 # Kessel und AlchemicalCauldron_*: gehören seit 02.11. dem Chat „Alchemiestation bauen“ (STAND, Einteilung des Koordinators), hier nicht einbauen.
 # S7even hat noch NICHT entschieden: Solange nichts mit --einbauen läuft, wirkt diese Datei nicht. Bei Änderungswünschen nur die Listen unten anpassen.
 # Trägt in die Quellen ein: ash_recipes_slice.csv, ash_recipe_extra.csv, ash_loot_slice.csv und die Regeln in build_recipe_info.py (Handeinträge in ash_recipe_info.csv streicht der Generator).
@@ -12,11 +12,9 @@ WURZEL = next((a for a in sys.argv[1:] if not a.startswith("--")), "G:/Game")
 T = f"{WURZEL}/Tools/ash_tables/"
 REZEPTE = [  # row, station, result, amount, required, time, xp, result_charges; dazu Gruppe, Liste, Regel für build_recipe_info.py
     ("Workbench_Millstone", "Workbench", "Building_MillStone", 1, "Component_Stone:30;Component_Wood:20;Component_Fiber:10", 25, "g23", "Workbench", (2, "Holz", "Beruf", 2)),
-    ("Workbench_PressBarrel", "Workbench", "Building_PressBarrel", 1, "Component_Plank:15;Component_IronIngot:4;Ash_PlantString:2", 18, "g23", "Workbench", (3, "Holz", "Beruf", 3)),
-    ("PressBarrel_HerbalBase", "PressBarrel", "Component_HerbalBase", 1, "Ash_Herb_Yarrow:2;Component_Fiber:4", 6, "g23", "PressBarrel", (1, "", "Start", 0)),
     ("Ash_Recipe_WaxBandage", "Mortar", "Ash_Bandage", 2, "Ash_Beeswax:1;Ash_Linen:1", 4, "g22", "Mortar", (1, "", "Start", 0)),
 ]
-BEUTE = ("Ash_V2_Stationen", "Building_MillStone:1:1-1;Building_PressBarrel:1:1-1;Component_Stone:1:30-30;Component_Wood:1:20-20;Component_Fiber:1:20-20;"
+BEUTE = ("Ash_V2_Stationen", "Building_MillStone:1:1-1;Component_Stone:1:30-30;Component_Wood:1:20-20;Component_Fiber:1:20-20;"
          "Component_Plank:1:15-15;Component_IronIngot:1:4-4;Ash_PlantString:1:2-2;Ash_Herb_Yarrow:1:4-4;Ash_Beeswax:1:2-2;Ash_Linen:1:2-2")
 GENERATOR = f"{WURZEL}/Tools/build_recipe_info.py"
 ANKER = '    "Ash_Recipe_ChestMedium": (2, "Holz", "Beruf", 2),'

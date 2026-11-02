@@ -1232,7 +1232,7 @@ if (step("widgets")) {
   (bind fuel ${MID(E("FuelFill"), M_BAR)})
   (Variables|Default|SetFuelMID fuel)
   ${COLOR("fuel", "Color", "sWarmth")})`);
-    const STATIONS = [["Workbench", "st_workbench"], ["Campfire", "st_campfire"], ["Furnace", "st_furnace"], ["Mortar", "st_mortar"]];
+    const STATIONS = [["Workbench", "st_workbench"], ["Campfire", "st_campfire"], ["Furnace", "st_furnace"], ["Mortar", "st_mortar"], ["Anvil", "st_anvil"], ["TailorBench", "st_tailorbench"], ["TanningRack", "st_tanningrack"], ["CharcoalKiln", "st_charcoalkiln"], ["BeeSkep", "st_beeskep"], ["MasonBench", "st_masonbench"], ["AlchemyTable", "st_alchemytable"], ["PressBarrel", "st_pressbarrel"], ["MillStone", "st_millstone"]];
     await writeFn(BPP(B), "Refresh", `(fn Refresh ()
   ; Station = Besitzer der laufenden ESRPG-Handwerks-Komponente (BP_PlayerManagerComponent.CurrentCraftingComponent): Name,
   ; „Mara arbeitet hier“ (AC_AshCraftTracker.LastActive, nur auf dem Host), Brennstoff (BP_FuelGeneratorComponent: an/aus und
@@ -1243,10 +1243,7 @@ if (step("widgets")) {
       (if ${VALID("craft")}
         (bind station (Components|GetOwner :self craft))
         (bind cname (Utilities|GetObjectName :Object station))
-        (bind key (select (Utilities|String|Contains :SearchIn cname :Substring "${STATIONS[0][0]}") "${STATIONS[0][1]}"
-          (select (Utilities|String|Contains :SearchIn cname :Substring "${STATIONS[1][0]}") "${STATIONS[1][1]}"
-          (select (Utilities|String|Contains :SearchIn cname :Substring "${STATIONS[2][0]}") "${STATIONS[2][1]}"
-          (select (Utilities|String|Contains :SearchIn cname :Substring "${STATIONS[3][0]}") "${STATIONS[3][1]}" "st_body")))))
+        (bind key ${STATIONS.reduceRight((rest, [teil, key]) => `(select (Utilities|String|Contains :SearchIn cname :Substring "${teil}") "${key}" ${rest})`, '"st_body"')})
         (Widget|SetText(Text) :self ${E("StationName")} :InText ${UP(STK("key"))})
         (Variables|Default|SetStationTitle ${STK("key")})
         (CallFunction|ShowWorker :Station station)
