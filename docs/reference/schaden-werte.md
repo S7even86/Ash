@@ -104,10 +104,10 @@ Leben der Rohstoffe (ESRPG `MaxDurability` am Rohstoff-Blueprint, kein Tabellenw
 | Leinen: Body / Legs / Feet / Head | 8 / 10 / 6 / 5 | 5 / 5 / 5 / 3 | 80 / 80 / 100 / 80 | `ash_items_slice.csv` (Vorlagen Equipment_TShirt, Pants, LeatherShoes, Head), Kleidung-Kapitel 25.–27.10. | Armor von der Vorlage geerbt, nicht selbst entschieden |
 | Wolle: Body / Legs / Feet / Head | 15 / 4 / 12 / 5 | 15 / 15 / 12 / 6 | 120 / 120 / 140 / 100 | slice (Vorlagen Equipment_Body, BluePants, LightLeatherBoots, Head) | Wollhose Armor 4 (Vorlage BluePants), Wollwams 15 (Vorlage Body): Wolle schützt am Körper mehr als Leder-Hose |
 | Leder: Body / Legs / Feet / Shoes / Head / Hands | 15 / 12 / 12 / 6 / 5 / 8 | 10 / 10 / 10 / 6 / 5 / 4 | 200 / 200 / 200 / 160 / 180 / 160 | slice | |
-| Schurke: Body / Legs / Feet / Hands / Head / HeadB / HeadMask / BodyB / FeetB | 15 / 12 / 12 / 8 / 5 / 5 / 5 / 15 / 12 | 10 / 6 / 8 / 4 / 5 / 0 / 6 / 0 / 6 | 220 / 180 / 200 / 180 / 150 / **0,4** / 150 / **1,6** / 180 | slice, Kleidung 27.10. | HeadB und BodyB: Haltbarkeit 0,4 und 1,6 (Gewicht und Haltbarkeit vertauscht, Abschnitt 11) |
+| Schurke: Body / Legs / Feet / Hands / Head / HeadB / HeadMask / BodyB / FeetB | 15 / 12 / 12 / 8 / 5 / 5 / 5 / 15 / 12 | 10 / 6 / 8 / 4 / 5 / 4 / 6 / 10 / 6 | 220 / 180 / 200 / 180 / 150 / 150 / 150 / 220 / 180 | slice, Kleidung 27.10. | |
 | Kette: Body / Legs / Feet / Hands / Head | 15 / 12 / 12 / 8 / 5 | 10 / 6 / 8 / 4 / 3 | 400 / 350 / 300 / 300 / 300 | slice | Armor gleich wie Leder – nur Haltbarkeit höher |
 | Paladin (Platte): Body / Legs / Feet / Hands / Head | 15 / 12 / 12 / 8 / 5 | 12 / 7 / 8 / 4 / 4 | 600 / 500 / 500 / 500 / 500 | slice | Armor gleich wie Leder und Kette |
-| Bürger: Body / Legs / Head | 15 / 10 / 5 | 8 / 5 / 2 | **1,0** / 120 / 100 | slice | Body Haltbarkeit 1,0 (vertauscht) |
+| Bürger: Body / Legs / Head | 15 / 10 / 5 | 8 / 5 / 2 | 150 / 120 / 100 | slice | |
 | ESRPG-Vorlagen (Equipment_Pants 10, Head 5, Hands 5, Feet 10, Body 15, TShirt 8, MetalJacket 17, GoldJacket 18, LightLeather 8–12, DarkLeather 12–15, Rope 3–8, Hüte 4–10, MagicHat 9) | | – | 50–480 | ESRPG | Vorlagen; Banditen-Ausrüstung kommt aus `RandomizeEquipment` (ESRPG) |
 | Stufen gut / meisterhaft | Armor × 1,2 / × 1,4; Insulation × 1,2 / × 1,4; Haltbarkeit × 1,5 / × 2 | `Tools/ash_tables/apply_quality.py` LEVELS | Crafting Stufe 1, 05.10. | nur für Rezepte in `ash_quality.csv` |
 
@@ -186,7 +186,7 @@ Die genaue Formel für Widerstand (ob `Armor` abgezogen oder prozentual gerechne
 ## 11. Widersprüche und Lücken
 
 **Widersprüche (doppelte oder unstimmige Werte)**
-1. **Drei Kleidungsstücke mit Haltbarkeit unter 2:** `Ash_Cloth_Rogue_HeadB` 0,4, `Ash_Cloth_Rogue_BodyB` 1,6, `Ash_Cloth_Civil_Body` 1,0 – in `ash_items_slice.csv` stehen Gewicht und Haltbarkeit vertauscht (Gewicht 1, Haltbarkeit = das gemeinte Gewicht), DT_Items hat es übernommen. Sie gehen nach ein bis zwei Treffern kaputt. Gemeint waren wohl 150 / 220 / 150 wie die Geschwister.
+1. **Erledigt 02.11.: Drei Kleidungsstücke mit Haltbarkeit unter 2** (`Ash_Cloth_Rogue_HeadB`, `Ash_Cloth_Rogue_BodyB`, `Ash_Cloth_Civil_Body`). Ursache war ein Komma in der Beschreibung ohne Anführungszeichen in `ash_items_slice.csv`: Alle Spalten danach rutschten um eins, auch der Kälteschutz fehlte. Jetzt 150 / 220 / 150, Gewicht 0,4 / 1,6 / 1,0, Kälteschutz 4 / 10 / 8.
 2. **Rüstung unterscheidet die Stoffe nicht:** Leder, Schurke, Kette und Paladin haben alle Armor 15 / 12 / 12 / 8 / 5 (Body/Legs/Feet/Hands/Head), weil alle dieselben ESRPG-Vorlagen erben; nur Haltbarkeit und Kälteschutz steigen. Plattenharnisch schützt so viel wie ein Lederwams. Die Wollhose (Vorlage BluePants) hat Armor 4, die Leinenhose 10.
 3. **Zwei Wölfe mit zwei Wertesätzen:** `BP_AshWolf` (Paket 7d) 80 Leben, Biss 20; `BP_AshAnimal_WolfEinzel` (Tier-Kapitel 30.10.) 120 Leben, Biss 25. Beide liegen in `DT_AshEnemyAttributes`.
 4. **Baum-Leben aus zwei Skripten:** `create_resources.py`/`add_brushify_trees.py` setzen 100/150 fest, `baum_setup.py werte` rechnet Hiebe × Steinbeil-Holzschaden (75/150/225). Welcher Wert gerade im Blueprint steht, hängt davon ab, welches Skript zuletzt lief.
