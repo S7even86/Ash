@@ -78,9 +78,9 @@
    },
    "bauen": {
     "form": "rect",
-    "x": 80,
+    "x": 83,
     "y": -28,
-    "b": 48,
+    "b": 54,
     "h": 40,
     "dreh": 0,
     "info": "Bauwiese",
