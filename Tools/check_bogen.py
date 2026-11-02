@@ -2628,7 +2628,7 @@ def sh_ziehen_soll(name):
         print(f"{TAG} Ziehen {name}: (Spann-Anteil, Finger seitlich der Zuglinie cm, Pfeil-Winkel zur Linie °) {[x[1:] for x in pr]}")
         if not pr:
             err(f"{name} ziehen: keine Proben")
-        # nur Messwert: die Regel < 2 stammt aus der Archer-Zeit; die Essential-Clips prüfen sehne_essential und zuglinie_essential (01.11. gemessen: 4–12 cm, 3–6°)
+        # nur Messwert: die Regel < 2 stammt aus der Archer-Zeit; die Essential-Clips prüfen sehne_essential und zuglinie_essential (02.11. gemessen: 4–14 cm, 3–7°)
     return fn
 
 
