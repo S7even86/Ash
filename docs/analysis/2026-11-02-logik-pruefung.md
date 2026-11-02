@@ -28,7 +28,7 @@ Entschieden 02.11.: Punkt 1 Eschen-Baum einbauen, Punkt 2 Pressfass bauen, Punkt
 4. Wasser: Brunnen nutzbar erst mit Glasflasche, die Schmieden 2 braucht. Entschieden 02.11.: früher nutzbar machen, Weg klärt Farming.
 5. Hühnerfutterstelle auf Stufe 1 braucht Eisenschaufel, Glas, Mais. Kochtopf braucht Kupfer, Wasserschlauch Leder. Entschieden 02.11.: Stufe anheben (Bugs); Wasserschlauch geht mit dem Brunnen an Farming.
 6. Esse steht auf „Raus“, die Liste ist leer: Laut Commit 586cb18bc schon gestrichen, Schmelzofen ersetzt sie; nur der alte STAND-Eintrag zum Werkbereich ist überholt.
-7. Keine Kupfer-Schaufel (Stein, Eisen, Stahl). Gewollt?
+7. Keine Kupfer-Schaufel (Stein, Eisen, Stahl). Entschieden 02.11.: so lassen.
 8. Bauregel Flagge: laut Plan Pflicht, vermutlich nicht umgesetzt (Kapitel 17). Entschieden 02.11.: bis dahin überall bauen.
 9. Speichern: Entschieden 02.11.: vorerst jederzeit, Sperre mit Kapitel 17. Nie abgenommen, Koop-Laden auch nicht.
 10. Welche Karte lädt „Neues Spiel“? Entschieden 02.11.: Testkarte V2, auch für Server und Paket, bis das Tal neu gebaut ist. Umstellen bei Bugs.
