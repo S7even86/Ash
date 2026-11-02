@@ -1,8 +1,8 @@
 # Crafting-Stationen und Rezepte (Ist-Stand)
 
-Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export aus dem Live-Editor, 31.10.2026). `Ash_*` = eigene Rezepte, alles andere ESRPG-Original. Die Listen enthalten nur die Start-Rezepte; alle weiteren Rezepte werden über Baupläne oder Berufsstufen gelernt (siehe `docs/analysis/2026-10-05-crafting-leiter.md`).
+Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export aus dem Live-Editor, 02.11.2026). `Ash_*` = eigene Rezepte, alles andere ESRPG-Original. Die Listen enthalten nur die Start-Rezepte; alle weiteren Rezepte werden über Baupläne oder Berufsstufen gelernt (siehe `docs/analysis/2026-10-05-crafting-leiter.md`).
 
-## Character (82 Start-Rezepte)
+## Character (80 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
@@ -74,9 +74,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Build_Prim_RoofCornerOut | 1x Ash_Build_Prim_RoofCornerOut | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_Build_Prim_RoofCornerOut2 | 1x Ash_Build_Prim_RoofCornerOut2 | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_Build_Prim_RoofEnd_L | 1x Ash_Build_Prim_RoofEnd_L | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
-| Ash_Recipe_Build_Prim_RoofEnd_L2 | 1x Ash_Build_Prim_RoofEnd_L2 | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_Build_Prim_RoofEnd_R | 1x Ash_Build_Prim_RoofEnd_R | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
-| Ash_Recipe_Build_Prim_RoofEnd_R2 | 1x Ash_Build_Prim_RoofEnd_R2 | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_Build_Prim_RoofOverhang | 1x Ash_Build_Prim_RoofOverhang | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_Build_Prim_RoofOverhang2 | 1x Ash_Build_Prim_RoofOverhang2 | 2 Ash_Stick, 3 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_Build_Prim_Pillar | 1x Ash_Build_Prim_Pillar | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
@@ -89,7 +87,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Build_Prim_Window | 1x Ash_Build_Prim_Window | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_CookingPot | 1x Ash_Build_CookingPot | 8 Component_Wood, 2 Ash_Copper_Ingot | 15 s | 0 |
 
-## Workbench (97 Start-Rezepte)
+## Workbench (95 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
@@ -163,9 +161,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Build_RoofCornerIn | 1x Ash_Build_RoofCornerIn | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_Build_RoofCornerOut | 1x Ash_Build_RoofCornerOut | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_Build_RoofEnd_L | 1x Ash_Build_RoofEnd_L | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
-| Ash_Recipe_Build_RoofEnd_L2 | 1x Ash_Build_RoofEnd_L2 | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_Build_RoofEnd_R | 1x Ash_Build_RoofEnd_R | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
-| Ash_Recipe_Build_RoofEnd_R2 | 1x Ash_Build_RoofEnd_R2 | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_Build_RoofOverhang | 1x Ash_Build_RoofOverhang | 2 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_Build_Pillar | 1x Ash_Build_Pillar | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_Build_Pillar2 | 1x Ash_Build_Pillar2 | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
@@ -344,7 +340,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_ZaunTor_Stein | 1x Ash_Build_ZaunTor_Stein | 4 Component_Stone, 4 Component_Wood | 8 s | 0 |
 | Ash_Recipe_ZaunPfosten_Stein | 1x Ash_Build_ZaunPfosten_Stein | 2 Component_Stone | 3 s | 0 |
 
-## Rezepte, die gelernt werden müssen (432, in keiner Start-Liste)
+## Rezepte, die gelernt werden müssen (426, in keiner Start-Liste)
 
 | Rezept | Ergebnis | Zutaten | Zeit |
 |---|---|---|---|
@@ -386,9 +382,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Build_Stone_RoofCornerIn | 1x Ash_Build_Stone_RoofCornerIn | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_RoofCornerOut | 1x Ash_Build_Stone_RoofCornerOut | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_RoofEnd_L | 1x Ash_Build_Stone_RoofEnd_L | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
-| Ash_Recipe_Build_Stone_RoofEnd_L2 | 1x Ash_Build_Stone_RoofEnd_L2 | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_RoofEnd_R | 1x Ash_Build_Stone_RoofEnd_R | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
-| Ash_Recipe_Build_Stone_RoofEnd_R2 | 1x Ash_Build_Stone_RoofEnd_R2 | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_RoofOverhang | 1x Ash_Build_Stone_RoofOverhang | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_RoofTriangle | 1x Ash_Build_Stone_RoofTriangle | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_RoofTriangleInv | 1x Ash_Build_Stone_RoofTriangleInv | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
@@ -502,9 +496,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Upgrade_Holz_RoofCornerIn |  | 2 Component_Stone | 0 s |
 | Ash_Upgrade_Holz_RoofCornerOut |  | 2 Component_Stone | 0 s |
 | Ash_Upgrade_Holz_RoofEnd_L |  | 2 Component_Stone | 0 s |
-| Ash_Upgrade_Holz_RoofEnd_L2 |  | 2 Component_Stone | 0 s |
 | Ash_Upgrade_Holz_RoofEnd_R |  | 2 Component_Stone | 0 s |
-| Ash_Upgrade_Holz_RoofEnd_R2 |  | 2 Component_Stone | 0 s |
 | Ash_Upgrade_Holz_RoofOverhang |  | 2 Component_Stone | 0 s |
 | Ash_Upgrade_Holz_RoofTriangle |  | 2 Component_Stone | 0 s |
 | Ash_Upgrade_Holz_RoofTriangleInv |  | 2 Component_Stone | 0 s |
@@ -531,9 +523,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Upgrade_Prim_RoofCornerOut |  | 2 Component_Wood | 0 s |
 | Ash_Upgrade_Prim_RoofCornerOut2 |  | 2 Component_Wood | 0 s |
 | Ash_Upgrade_Prim_RoofEnd_L |  | 2 Component_Wood | 0 s |
-| Ash_Upgrade_Prim_RoofEnd_L2 |  | 2 Component_Wood | 0 s |
 | Ash_Upgrade_Prim_RoofEnd_R |  | 2 Component_Wood | 0 s |
-| Ash_Upgrade_Prim_RoofEnd_R2 |  | 2 Component_Wood | 0 s |
 | Ash_Upgrade_Prim_RoofOverhang |  | 2 Component_Wood | 0 s |
 | Ash_Upgrade_Prim_RoofOverhang2 |  | 2 Component_Wood | 0 s |
 | Ash_Upgrade_Prim_RoofTriangle |  | 2 Component_Wood | 0 s |

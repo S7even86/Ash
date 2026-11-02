@@ -1,4 +1,4 @@
-# Prüfung „Hausteile als Gegenstände“ ohne Play, gegen den Live-Stand der Tabellen (seit 28.10. alle 131 House-Forge-Teile aus
+# Prüfung „Hausteile als Gegenstände“ ohne Play, gegen den Live-Stand der Tabellen (seit 28.10. alle House-Forge-Teile aus
 # Tools/hausteile_plan.py): je Teil Gegenstand (Tag Building, Handle Building -> Bauzeile, Stapel, Gewicht), Bauzeile (Setzen kostenlos,
 # Pickup -> Gegenstand), Rezept (Kosten, Ergebnis), Liste (Primitiv nur Character, Holz nur Workbench, Stein über Beruf in keiner);
 # Aufwertkosten; Bauplan in keiner Liste mehr.

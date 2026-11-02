@@ -11905,39 +11905,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Build_Prim_RoofEnd_L2"
-				},
-				"LootChance": 1,
-				"MinAmount": 20,
-				"MaxAmount": 20,
-				"MinCharges": -1,
-				"MaxCharges": -1,
-				"MinDurability": -1,
-				"MaxDurability": -1,
-				"MinDecay": -1,
-				"MaxDecay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Ash_Build_Prim_RoofEnd_R"
-				},
-				"LootChance": 1,
-				"MinAmount": 20,
-				"MaxAmount": 20,
-				"MinCharges": -1,
-				"MaxCharges": -1,
-				"MinDurability": -1,
-				"MaxDurability": -1,
-				"MinDecay": -1,
-				"MaxDecay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Build_Prim_RoofEnd_R2"
 				},
 				"LootChance": 1,
 				"MinAmount": 20,
@@ -12587,39 +12555,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Build_RoofEnd_L2"
-				},
-				"LootChance": 1,
-				"MinAmount": 20,
-				"MaxAmount": 20,
-				"MinCharges": -1,
-				"MaxCharges": -1,
-				"MinDurability": -1,
-				"MaxDurability": -1,
-				"MinDecay": -1,
-				"MaxDecay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Ash_Build_RoofEnd_R"
-				},
-				"LootChance": 1,
-				"MinAmount": 20,
-				"MaxAmount": 20,
-				"MinCharges": -1,
-				"MaxCharges": -1,
-				"MinDurability": -1,
-				"MaxDurability": -1,
-				"MinDecay": -1,
-				"MaxDecay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Build_RoofEnd_R2"
 				},
 				"LootChance": 1,
 				"MinAmount": 20,
@@ -13237,39 +13173,7 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Build_Stone_RoofEnd_L2"
-				},
-				"LootChance": 1,
-				"MinAmount": 20,
-				"MaxAmount": 20,
-				"MinCharges": -1,
-				"MaxCharges": -1,
-				"MinDurability": -1,
-				"MaxDurability": -1,
-				"MinDecay": -1,
-				"MaxDecay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Ash_Build_Stone_RoofEnd_R"
-				},
-				"LootChance": 1,
-				"MinAmount": 20,
-				"MaxAmount": 20,
-				"MinCharges": -1,
-				"MaxCharges": -1,
-				"MinDurability": -1,
-				"MaxDurability": -1,
-				"MinDecay": -1,
-				"MaxDecay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Build_Stone_RoofEnd_R2"
 				},
 				"LootChance": 1,
 				"MinAmount": 20,

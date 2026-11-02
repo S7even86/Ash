@@ -681,7 +681,7 @@ else:
                 soll(vorschau("roof", "Holz", un[0]), "Dach die Schräge hinunter setzbar (Überstand über die Wand)")
                 st["dach3_tf"] = un[0]
                 bauen("roof", "Holz", un[0], d)
-            bauen("roofendlv2", "Holz", punkte(d, "AshRoofEndLSocket")[0], d)
+            bauen("roofendl", "Holz", punkte(d, "AshRoofEndLSocket")[0], d)
 
         def e_ende_oben():
             bau(welten()[0]).call_method("CancelBuild")
@@ -691,7 +691,7 @@ else:
             soll(d2 is not None, "oberes Dach steht (Stütze am unteren Dach)")
             soll(naechstes("roof", st["dach3_tf"].translation, 5.0) is not None, "Überstand steht (Stütze am Dach darüber)")
             if d2:
-                soll(vorschau("roofendlv2", "Holz", punkte(d2, "AshRoofEndLSocket")[0]), "Dachende links Variante 2 am oberen Dach setzbar, unteres steht schon")
+                soll(vorschau("roofendl", "Holz", punkte(d2, "AshRoofEndLSocket")[0]), "Dachende links am oberen Dach setzbar, unteres steht schon")
             soll(bool(bau(welten()[0]).call_method("TryDestruct", (st["wand"],))), "TryDestruct Wand unter dem Dach")
 
         def e_weg():
@@ -758,23 +758,27 @@ else:
                                                                  amount=1, charges=-1, durability=-1.0, decay=-1.0, world_context=w))
             pc(w).get_controlled_pawn().get_editor_property("HotbarContainer").call_method("TryAddItem", (it,))
 
-        def l_pruef():
-            hud = pc(welten()[0]).get_hud().get_editor_property("HUD")
-            slots = hud.get_editor_property("HotBar").get_editor_property("ItemSlotsBox").get_editor_property("ItemSlots")
-            voll = next(i for i, s in enumerate(slots) if s.get_editor_property("ItemData").export_text().find(gegenstand("wallwindowarc", "Holz")) >= 0)
-            names = hud.get_editor_property("WBP_AshHotbarLabels").get_editor_property("Names")
-            for aktiv, soll_text in ((voll, True), ((voll + 1) % 9, False)):
-                hud.call_method("UpdateSelectedHotbarSlot_BPI", (aktiv,))
-                hud.call_method("AshAktiverName")
-                texte = [str(n.get_text()) for n in names]
+        def l_hud():
+            return pc(welten()[0]).get_hud().get_editor_property("HUD")
+
+        def l_waehle(versatz):   # echter Weg wie die Taste 1-9. 02.11.: Die Prüfung rief AshAktiverName vorher selbst auf und übersah, dass der Takt alle Namen wieder hinschrieb
+            def f():
+                slots = l_hud().get_editor_property("HotBar").get_editor_property("ItemSlotsBox").get_editor_property("ItemSlots")
+                st["voll"] = next(i for i, s in enumerate(slots) if s.get_editor_property("ItemData").export_text().find(gegenstand("wallwindowarc", "Holz")) >= 0)
+                man = next(c for c in pc(welten()[0]).get_components_by_class(unreal.ActorComponent) if c.get_class().get_name().startswith("BP_PlayerManagerComponent"))
+                man.call_method("TryToSelectHotbarSlot_Server", ((st["voll"] + versatz) % 9,))
+            return f
+
+        def l_lies(versatz, soll_text):   # nach mehr als einem Takt von SlowTick (0,5 s)
+            def f():
+                aktiv = (st["voll"] + versatz) % 9
+                texte = [str(n.get_text()) for n in l_hud().get_editor_property("WBP_AshHotbarLabels").get_editor_property("Names")]
                 print(f"{TAG} aktiv {aktiv}: {texte}")
                 soll(all(t == "" for i, t in enumerate(texte) if i != aktiv), f"aktiv {aktiv}: alle anderen Namen leer")
                 soll(bool(texte[aktiv]) == soll_text, f"aktiv {aktiv}: Name {'da' if soll_text else 'leer (leerer Platz)'}")
-            hud.call_method("UpdateSelectedHotbarSlot_BPI", (voll,))
-            hud.call_method("AshAktiverName")
-            unreal.SystemLibrary.execute_console_command(welten()[0], "Shot showui")
+            return f
 
-        STEPS = [(4.0, l_fuellen), (5.0, l_pruef), (6.5, None)]
+        STEPS = [(4.0, l_fuellen), (5.0, l_waehle(0)), (6.5, l_lies(0, True)), (6.7, lambda: unreal.SystemLibrary.execute_console_command(welten()[0], "Shot showui")), (7.0, l_waehle(1)), (8.5, l_lies(1, False)), (9.0, None)]
     elif TEIL == "kisten":   # 28.10. S7even: je Stufe eine Kiste mit allen Teilen, höhere Stückzahlen (place_bau_kisten.py)
         def s_kisten():
             w = welten()[0]

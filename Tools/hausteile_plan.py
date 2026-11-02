@@ -1,4 +1,4 @@
-# Kapitel Bauen (Plan docs/superpowers/plans/2026-10-27-bauteile-house-forge.md): EINE Quelle für alle 131 House-Forge-Bauteile.
+# Kapitel Bauen (Plan docs/superpowers/plans/2026-10-27-bauteile-house-forge.md): EINE Quelle für alle 125 House-Forge-Bauteile.
 # Wird per exec() geladen (Editor-Python hat Tools nicht im Pfad) und von gen_build_items.py, setup_hausteile.py,
 # apply_hausteile.py, check_hausteile.py gelesen. Selbstprüfung: python Tools/hausteile_plan.py --pruefen
 # Klasse je FORM, Modell je Stufe in der Tabellenzeile: ESRPG CompleteUpgrade tauscht nur Zeile und Modell, nie die Klasse.
@@ -68,9 +68,7 @@ FORMEN = {
     "roofcornerout": dict(teil="RoofCornerOut", de="Dachecke außen", en="Roof Corner Outer", gruppe="dach", faktor=0.5, eltern="Base", dock="AshRoofCornerSocket", halt='Roof', bautyp='Roof', ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop']),
     "roofcorneroutv2": dict(teil="RoofCornerOut2", de="Dachecke außen Variante 2", en="Roof Corner Outer Variant 2", gruppe="dach", faktor=0.5, eltern="Base", dock="AshRoofCornerSocket", halt='Roof', bautyp='Roof', ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop']),
     "roofendl": dict(teil="RoofEnd_L", de="Dachende links", en="Roof End Left", gruppe="dach", faktor=0.5, eltern="Fence", dock="AshRoofEndLSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
-    "roofendlv2": dict(teil="RoofEnd_L2", de="Dachende links Variante 2", en="Roof End Left Variant 2", gruppe="dach", faktor=0.5, eltern="Fence", dock="AshRoofEndLSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
     "roofendr": dict(teil="RoofEnd_R", de="Dachende rechts", en="Roof End Right", gruppe="dach", faktor=0.5, eltern="Fence", dock="AshRoofEndRSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
-    "roofendrv2": dict(teil="RoofEnd_R2", de="Dachende rechts Variante 2", en="Roof End Right Variant 2", gruppe="dach", faktor=0.5, eltern="Fence", dock="AshRoofEndRSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
     "roofoverhang": dict(teil="RoofOverhang", de="Dachüberstand", en="Roof Overhang", gruppe="dach", faktor=0.5, eltern="Roof", dock="AshRoofOverhangSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Roof'], snap_ohne=['RoofSocket', 'TopRoofSocket']),
     "roofoverhangv2": dict(teil="RoofOverhang2", de="Dachüberstand Variante 2", en="Roof Overhang Variant 2", gruppe="dach", faktor=0.5, eltern="Roof", dock="AshRoofOverhangSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Roof'], snap_ohne=['RoofSocket', 'TopRoofSocket']),
     "pillar01": dict(teil="Pillar", de="Pfeiler", en="Pillar", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshPillarSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop']),
@@ -138,9 +136,7 @@ MESH = {
     "roofcornerout": {"Prim": "SM_Primitive_RoofCorner_Out", "Holz": "SM_Wood_RoofCorner_Out", "Stein": "SM_Stone_RoofCorner_Out"},
     "roofcorneroutv2": {"Prim": "SM_Primitive_RoofCorner_Out_V2"},
     "roofendl": {"Prim": "SM_Primitive_RoofEnd_L", "Holz": "SM_Wood_RoofEnd_L", "Stein": "SM_Stone_Roof_End_L"},
-    "roofendlv2": {"Prim": "SM_Primitive_RoofEnd_R_V2", "Holz": "SM_Wood_RoofEnd_L_V2", "Stein": "SM_Stone_Roof_End_L_V2"},
     "roofendr": {"Prim": "SM_Primitive_RoofEnd_R", "Holz": "SM_Wood_RoofEnd_R", "Stein": "SM_Stone_Roof_End_R"},
-    "roofendrv2": {"Prim": "SM_Primitive_RoofEnd_L_V2", "Holz": "SM_Wood_RoofEnd_R_V2", "Stein": "SM_Stone_Roof_End_R_V2"},
     "roofoverhang": {"Prim": "SM_Primitive_RoofOverhang", "Holz": "SM_Wood_RoofOverhang", "Stein": "SM_Stone_RoofOverhang"},
     "roofoverhangv2": {"Prim": "SM_Primitive_RoofOverhang_V2"},
     "rooftri": {"Prim": "SM_Primitive_Roof_Tri", "Holz": "SM_Wood_Roof_Tri", "Stein": "SM_Stone_Roof_Tri"},
@@ -235,9 +231,7 @@ KOLLISION = {
     'roofcorneroutv2': ((11.5, -9.7, -7.4), (147.9, 149.1, 137.3)),
     # 01.11. Handtest „Dachende am oberen Dach“: Prüffeld über das ganze Stück traf die Dächer und Dachenden in der Schräge -> nur noch die Mitte des Stücks
     'roofendl': ((-122.6, 45.1, 136.1), (60.0, 20.0, 60.0)),
-    'roofendlv2': ((-122.6, 45.1, 136.1), (60.0, 20.0, 60.0)),
     'roofendr': ((-127.2, -42.0, 135.4), (60.0, 20.0, 60.0)),
-    'roofendrv2': ((-127.2, -42.0, 135.4), (60.0, 20.0, 60.0)),
     # 01.11. Handtest: ESRPG-Prüffeld (130 zur Seite) traf den Pfeiler auf der Fundament-Ecke (Modell ragt 28 ins Feld)
     'railings': ((0, 0, -100), (120, 5, 30)),
     'railingsv2': ((0, 0, -100), (120, 5, 30)),
@@ -497,15 +491,9 @@ KORREKTUR = {
     ('roofendl', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofendl', 'Holz'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofendl', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('roofendlv2', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('roofendlv2', 'Holz'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('roofendlv2', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofendr', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofendr', 'Holz'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofendr', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('roofendrv2', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('roofendrv2', 'Holz'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('roofendrv2', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofoverhang', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofoverhang', 'Holz'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofoverhang', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
@@ -549,12 +537,12 @@ def korrektur(form, stufe):
 
 def _pruefen():
     paare = teile()
-    assert len(paare) == 131, len(paare)
-    assert sum(s == "Prim" for _, s in paare) == 49 and sum(s == "Holz" for _, s in paare) == 41 and sum(s == "Stein" for _, s in paare) == 41
-    assert len(FORMEN) == 63 and set(FORMEN) == set(MESH)
+    assert len(paare) == 125, len(paare)
+    assert sum(s == "Prim" for _, s in paare) == 47 and sum(s == "Holz" for _, s in paare) == 39 and sum(s == "Stein" for _, s in paare) == 39
+    assert len(FORMEN) == 61 and set(FORMEN) == set(MESH)
     namen = [gegenstand(f, s) for f, s in paare]
-    assert len(set(namen)) == 131, "doppelte Gegenstandsnamen"
-    assert len({FORMEN[f]["teil"] for f in FORMEN}) == 63, "doppelter Teilname (Klassen)"
+    assert len(set(namen)) == 125, "doppelte Gegenstandsnamen"
+    assert len({FORMEN[f]["teil"] for f in FORMEN}) == 61, "doppelter Teilname (Klassen)"
     # Kosten nach Entwurf §1/§2
     assert kosten("wall", "Prim") == {"Ash_Stick": 4, "Ash_Straw": 6, "Component_Fiber": 2}
     assert kosten("wall", "Holz") == {"Component_Wood": 4, "Ash_Straw": 1, "Component_Fiber": 1}

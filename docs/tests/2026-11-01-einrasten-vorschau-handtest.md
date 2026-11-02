@@ -2,6 +2,8 @@
 
 Fehlerliste von S7even aus dem Paket-Test: Säule und Dach rasten nicht ein, Bauvorschau zeigt nicht, wo vorn ist. Die Play-Prüfung `Tools/check_hausteile.py einrasten` ist grün; hier urteilt ein Mensch.
 
+**Ergebnis 02.11.:** Von S7even mit „fertig“ abgeschlossen: Punkte 1 bis 6 und 9 passt, Punkte 7, 8 und 10 falsch. Punkt 7: Die Variante 2 ist gestrichen, die Prüfung läuft jetzt mit dem normalen Dachende. Punkt 8 (Haare) und Punkt 10 (Namen) sind behoben. Nachtest: [Bauteile-Handtest](2026-10-28-bauteile-handtest.md) Punkte 20 bis 22.
+
 Ort: Testkarte `L_AshTests_V2` im Editor-Play (das Paket enthält die Änderungen noch nicht), Bauen-Hof, Kiste Holz (`Ash_Test_Kiste_Bau_Holz`), freie Wiese.
 
 | Nr | Titel | So geht's | Erwartet |

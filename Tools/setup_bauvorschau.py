@@ -19,6 +19,12 @@ for n in ("MI_Can_Build", "MI_Cant_Build"):
     unreal.MaterialEditingLibrary.set_material_instance_scalar_parameter_value(mi, "Opacity", DECKKRAFT)
     unreal.MaterialEditingLibrary.update_material_instance(mi)
     print(f"{TAG} {n} gespeichert", eal.save_asset(p, only_if_is_dirty=False))
+# 02.11. Handtest S7even „seine haare sind dann komisch wenn der kopf über dem bauteil liegt“: Die Schicht lief nach der Tiefenunschärfe und damit nach dem Zusammensetzen der Haarsträhnen, sie malte über die Haare.
+# Vor der Tiefenunschärfe setzt die Engine die Haare danach darüber (r.HairStrands.ComposeAfterTranslucency = 1, DeferredShadingRenderer.cpp).
+m = unreal.load_asset("/Game/EasySurvivalRPG/Materials/Masters/MM_Build_T")
+m.set_editor_property("translucency_pass", unreal.MaterialTranslucencyPass.MTP_BEFORE_DOF)
+unreal.MaterialEditingLibrary.recompile_material(m)
+print(f"{TAG} MM_Build_T gespeichert", eal.save_asset("/Game/EasySurvivalRPG/Materials/Masters/MM_Build_T", only_if_is_dirty=False))
 PFAD = "/Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent"
 bp = unreal.load_asset(PFAD)
 CODE = '''(fn SetBuildingObjectMaterials (CanBeBuilt)
