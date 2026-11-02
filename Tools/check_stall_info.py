@@ -106,7 +106,7 @@ def pruefen():
         st["feld"] = w.get_editor_property("InfoFenster")
         soll(st["feld"].is_visible(), "Feld steht im Bild")
         soll(len(w.get_editor_property("ItemSlotsBox").get_editor_property("ItemSlots")) == 8, "Fenster hat 8 Plätze")
-    st["zeigen"] = True   # nur in dieser Prüfung: rote Zeile kurz stehen lassen, gegen den Zeitgeber des Fensters
+    st["zeigen"] = "fenster" in st   # nur in dieser Prüfung: rote Zeile kurz stehen lassen, gegen den Zeitgeber des Fensters
 
 
 def warnung():
@@ -150,6 +150,7 @@ def takt(dt):
         fn() if fn else les.editor_request_end_play()
     except Exception as e:
         soll(False, f"Ausnahme: {e}")
+        st["zeigen"] = False   # sonst wirft der Takt jedes Bild neu und die Prüfung kommt nie zum Urteil
         st["i"] = len(STEPS)
         les.editor_request_end_play()
 
