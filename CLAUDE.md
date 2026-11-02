@@ -6,11 +6,13 @@ Ash: Koop-Survival-RPG, Unreal Engine 5.8, Branch `phase0-fundament`. Wo welche 
 - Ein Chat pro Kapitel. Kapitel-Reihenfolge laut docs/ROADMAP.md.
 - Nur ein Kapitel baut im Editor, ein zweites bereitet höchstens ohne Editor vor.
 - Kein neues Bau-Kapitel, solange der Handtest des vorigen fehlt.
+- Chirurgisch ändern: Jede geänderte Zeile muss sich auf den Auftrag zurückführen lassen. Angrenzende Blueprints, Skripte und Unterlagen nicht nebenbei umbauen oder „verbessern“.
 
 ## Feste Abläufe (Skills in `.claude/skills/`)
 - Jede neue Waffe und jedes neue Werkzeug: Skill **neue-waffe-werkzeug**, Schritte in der vorgegebenen Reihenfolge.
 - Jede neue Unterlage und das Ende jedes Chats: Skill **unterlagen-ablage**.
 - Großer Abgleich von STAND und Roadmap auf Zuruf („Projekt aktualisieren“): Skill **projekt-aktualisieren**.
+- Jedes YouTube-Video, das ausgewertet oder nachgebaut werden soll: Skill **video-analyse**.
 - Testkarte mitziehen: Kommt im Spiel etwas dazu, wird etwas geändert oder entfernt, wird die Testkarte `L_AshTests_V2` im selben Chat angepasst. Das gilt für alles, auch für Gegenstände (Waffen, Werkzeuge, Kleidung, Essen, Rohstoffe, Baupläne): Sie liegen dort in der passenden Kiste oder auf dem passenden Tisch. Neues bekommt einen Platz im passenden Hof, mit Schild und Prüfpunkt. Geändertes wird dort nachgezogen, Entferntes kommt von der Karte. Raum-Übersicht: `Tools/testkarte_v2/umzug.json`.
 
 ## Sprache und Umgang mit S7even
