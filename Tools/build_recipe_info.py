@@ -120,8 +120,9 @@ ONE = {
     "Ash_Recipe_Waterskin": (1, "Leder", "Start", 1),
     # g03 (Task 10): Stoff und Leinen sind ein Material – der ESRPG-Stoff wird nicht mehr hergestellt
     "Workbench_Cloth": (1, "", "Raus", 0),
-    # g30: Forschungstisch vorerst raus; Schriftrolle/Buch bleiben in ihrer Liste
+    # g30: Forschungstisch raus; Schriftrolle/Buch ebenso, Abnahme 29.10. (S7even)
     "Workbench_ResearchTable": (3, "", "Raus", 0),
+    "ResearchTable_Scrollofknowledge": (1, "", "Raus", 0), "ResearchTable_Bookofknowledge": (1, "", "Raus", 0),
     # g02 (07.10.): Bauplan-Rad raus – Hausteile stellt man als Gegenstände her (Tools/gen_build_items.py)
     "Character_BuildingPlan": (1, "", "Raus", 0),
     # Farming 28.10. (Plan 2026-10-28-farming, Aufgaben 4 und 10): Gießkanne an der Werkbank aus Kupfer statt ESRPG (4 Eisen,

@@ -264,7 +264,7 @@ Ash_Recipe_Larder,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_Zaun,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_ZaunTor,1,Holz,1,Start,5.0,Einfach,Workbench,g13
 Ash_Recipe_Trog,1,Holz,1,Start,5.0,Einfach,Workbench,g13
-Ash_Recipe_Stall,1,,0,Raus,5.0,Einfach,Workbench,g13
+Ash_Recipe_Stall,1,,0,Raus,0.0,Einfach,,g13
 Ash_Recipe_Zaun_Stein,1,Holz,1,Start,5.0,Einfach,MasonBench,g13
 Ash_Recipe_ZaunTor_Stein,1,Holz,1,Start,5.0,Einfach,MasonBench,g13
 Ash_Recipe_Stall_Holz,1,Holz,1,Start,5.0,Einfach,Workbench,g13
@@ -452,8 +452,8 @@ Weapon_Bomb_Remote,3,,0,Raus,0.0,Einfach,,g29
 Tool_Detonator,3,,0,Raus,0.0,Einfach,,g29
 Building_Trap_Mine,3,,0,Raus,0.0,Einfach,,g29
 Workbench_ResearchTable,3,,0,Raus,0.0,Einfach,,g30
-ResearchTable_Scrollofknowledge,1,,0,Start,0.0,Einfach,ResearchTable,g30
-ResearchTable_Bookofknowledge,1,,0,Start,0.0,Einfach,ResearchTable,g30
+ResearchTable_Scrollofknowledge,1,,0,Raus,0.0,Einfach,,g30
+ResearchTable_Bookofknowledge,1,,0,Raus,0.0,Einfach,,g30
 Quest_BoneDust,1,,0,Fest,0.0,Einfach,,g30
 Quest_BoneMechanism,1,,0,Fest,0.0,Einfach,,g30
 Quest_StarfishNecklace,1,,0,Fest,0.0,Einfach,,g30
