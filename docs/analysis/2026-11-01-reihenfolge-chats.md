@@ -131,6 +131,7 @@ Punkt 1 Glasflasche: S7even „erst ansehen“ – Farming-Chat baut eine Vergle
 Punkt 2 Zauber: „Nahrung erschaffen“ kommt mit Heilung zusammen in Kapitel 10 Zauber (Paket 10 erweitern, kein eigenes Kapitel); beim nächsten Projekt-Abgleich in ROADMAP Kapitel 10 nachtragen.
 Punkt 6 Wölfe: alle – drei Arten (Rudelwolf, Einzelwolf T24, Alpha T34) plus drei Felle, Farbtöne und Größen zufällig je Wolf; gehört ins Tier-Kapitel, Tier-Packs merkt es vor, kein Editor jetzt.
 Punkt 7 teich.py: gelöscht (git rm, S7even Ja).
+Punkt 9 Dachende Variante 2: löschen, Bauen macht git rm nach „Editor frei“. Morgenliste 09:05 durch bis auf: Erz-Aussehen (S7even sichtet), AGLS b bis e (nach dem Abend), Landschaft Punkt 5 und die Handtests 7a, 7b, 8.
 Neue Plätze: 24 Bugs: check_bogen, check_weapons, check_gasp_bewegung schreiben an 21 Stellen auf Klassen-Standardwerte und markieren AC_AshBogen, BP_AshPfeil, BP_AshPlayerCharacter als ungespeichert; auf Lesen umstellen. Platz 14 zusätzlich: check_bogen.py pfeile rot (gespannt Zustand 2 statt 4, kein Pfeil im Flug), alter Fehler.
 
 Funde des Koordinators: 2.565 Animationsdateien seit 25.10. 02:00/09:00 uncommittet (Faustkampf-Umstellung, Lager-Importe), echte Inhaltsänderungen (LFS-Zeiger in HEAD, andere Prüfsumme auf der Platte). Git-LFS-Budget erschöpft, 28 Commits nicht gepusht.
@@ -152,4 +153,4 @@ Gesammelt im Nachtmodus 01:50 bis 02:15 (Uhrzeiten der Statuszeilen davor teils 
 7a. Symbol-Handtest neu: https://claude.ai/artifact/5VXQn7wqMpKJCRz5J9MmFW (40 Symbole, Platz 16a). Dazu Modelle für die 24 abgelehnten Rohstoff-Symbole beschaffen (16b).
 7b. Handtest Bauteile, ganze Seite SnkaqbGNpuwCwb2HYZbRQR (23 Punkte, 0 Urteile; Punkte 3, 4, 8, 10, 18 bis 22 berichtigt, 23 Bauvorschau neu) und Tiere Punkt 16. Die Löschfrage zur Dachabschluss-Variante 2 steht unter 9.
 8. Stationen-Seite F12 (nur noch Punkte 2, 3, 4 offen; 1 Kessel und 5, 6 gingen an den Alchemie-Chat, 7 Bienenwachs beantwortet), Handtest-Seiten 5 bis 9 (leer), Truhen-Seite, Essen-Reste H1, H2, T1 bis T7.
-9. Dachende Variante 2: zwei Klassen (`BP_AshBuild_RoofEnd_L2`, `_R2`) und sechs Symbole von der Platte löschen? Aus dem Spiel sind sie schon, nichts verweist mehr darauf. Knöpfe: löschen, liegen lassen.
+9. (09:03: löschen, Bauen nach Editor frei) Dachende Variante 2: zwei Klassen (`BP_AshBuild_RoofEnd_L2`, `_R2`) und sechs Symbole von der Platte löschen? Aus dem Spiel sind sie schon, nichts verweist mehr darauf. Knöpfe: löschen, liegen lassen.

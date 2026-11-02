@@ -136,7 +136,7 @@ Fertige ESRPG-Varianten: `MI_Water`, `MI_Water_Aqua`, `MI_Water_Cave`.
 
 ## 4. Testbecken und Test-Kisten (Karte L_AshTests_V2)
 
-- **Lage:** Das Becken ist der Badeteich in Hof 8 Wasser. Eingepasst hat es `Tools/testkarte_v2/teich.py`.
+- **Lage:** Das Becken ist der Badeteich in Hof 8 Wasser. Eingepasst hat es `Tools/testkarte_v2/teich.py` (Skript am 02.11. gelöscht, verbrauchter Umzugsschritt).
 - **Becken verschieben oder umbauen:** alle Actors `AshWater_Test…` zusammen bewegen. Wichtig ist nur: `AshWater_Test` (Fläche,
   Trinken, Unterwasser-Bild) und `AshWater_Test_Optik` (sichtbares Wasser) liegen auf Spiegelhöhe, `AshWater_Test_PV`
   (Schwimmen) endet 12 cm darunter. Die Marker `AshWater_Test_Mitte` (tiefer Teil) und `AshWater_Test_Flach` (über der
@@ -2759,7 +2759,7 @@ Karte `/Game/Ash/Dev/Maps/L_AshTests_V2`: kleines Dorf mit Marktplatz in der Mit
 | Höfe beleben (Requisiten vor den Häusern, Grün außen an den Zäunen) neu setzen | `Tools/testkarte_v2/hofleben.py` (Ordner V2/Neu/Hofleben; setzt nur, was kein vorhandenes Teil berührt, und listet den Rest unter „übersprungen“) |
 | Inhalte der alten Karte | Einmalig umgezogen mit `Tools/testkarte_v2/umziehen.py`. Skript und alte Karte sind am 01.11. gelöscht und stehen im Git-Verlauf |
 | Kleiderständer, Set-Kisten, Spiegel-Ecke, Kletterstrecke | `Tools/testkarte_v2/neues.py`, Beute-Zeilen `Ash_V2_Kleidung_<Set>` per `Tools/testkarte_v2/beute_kleidung.py` |
-| Wasser, Schwimm-Volumen | `Tools/testkarte_v2/teich.py` (Fläche und Volumen 40 × 40 m) |
+| Wasser, Schwimm-Volumen | `Tools/testkarte_v2/teich.py` (Fläche und Volumen 40 × 40 m; Skript am 02.11. gelöscht, der Teich ist jetzt ein Kreis) |
 | Übungsplatz (Boden, Navigation, Angreifer, Schild) verschieben | `Tools/testkarte_v2/uebungsplatz_umzug.py` (Ziel `ZIEL` in Metern; steht im Hof „Tod und Grab“, weil die Kampf-Puppen im Kampf-Hof als Feinde dazwischengingen) |
 | Esse (gestrichen 29.10.) samt Schild und Täfelchen von der Karte nehmen | `Tools/testkarte_v2/esse_weg.py` (wiederholbar, lässt „Essen“ in Ruhe) |
 | Prüfskripte und Startkarte | Alle `Tools/check_*.py` laden V2 selbst (`MAP = …L_AshTests_V2`); Startkarte des Editors in `Ash/Config/DefaultEngine.ini` › `EditorStartupMap`. Koop-Prüfungen brauchen Play mit 2 Spielern (Play-Menü › Number of Players 2, Listen Server) |
