@@ -137,9 +137,11 @@ elif TEIL == "stall":
             k.set_editor_property("static_mesh", unreal.load_asset(t["netz"]))
             k.set_editor_property("relative_location", unreal.Vector(*t["ort"]))
             k.set_editor_property("relative_rotation", unreal.Rotator(roll=0, pitch=0, yaw=t["zu"]))
-            k.set_editor_property("component_tags", [f"Beweg{i}"])
+            k.set_editor_property("component_tags", [f"Beweg{i}"] + (["AshWeit"] if i < 2 else []))   # obere Läden: eigene E-Reichweite (Tools/setup_laden.py)
             k.set_editor_property("override_materials", [unreal.load_asset(m) for m in t.get("mats", [])])
         tpl("AshTueren").set_editor_property("Weg", [float(t["weg"]) for t in B[teil]])
+        tpl("AshTueren").set_editor_property("Offen", [False] * len(B[teil]))
+        tpl("AshTueren").set_editor_property("replicates", True)
         if teil == "demo":
             klasse = lambda t: unreal.load_asset(A + t).generated_class()
             for art, wb, mn, kd, fut, erz, flaeche in ARTEN2:

@@ -74,16 +74,22 @@ def voll():
 
 
 def tuer_nah():
+    # 01.11. S7even: Türen nur noch mit E, bei Nähe bleibt alles zu (E im Koop: Tools/check_laden.py)
     u = [k for k in stall().get_components_by_class(unreal.ActorComponent) if k.get_class().get_name().startswith("AC_AshStallTuer")][0]
     st["u"] = u
-    print(TAG, "Tür-Stand fern", [round(v, 2) for v in u.get_editor_property("Stand")])
-    GS.get_player_pawn(welt(), 0).set_actor_location(u.get_editor_property("Teile")[0].get_world_location() + unreal.Vector(0, 0, 100), False, False)
+    k = next(k for k in stall().get_components_by_class(unreal.StaticMeshComponent) if "Beweg8" in [str(x) for x in k.component_tags])
+    GS.get_player_pawn(welt(), 0).set_actor_location(k.get_world_location() + unreal.Vector(0, 100, 100), False, False)
+
+
+def tuer_still():
+    soll(not any(st["u"].get_editor_property("Offen")), f"bei Nähe bleibt alles zu: {list(st['u'].get_editor_property('Offen'))}")
+    st["u"].call_method("Schalten", (8, 9))
 
 
 def tuer_auf():
     s_ = [round(v, 2) for v in st["u"].get_editor_property("Stand")]
-    soll(any(v > 0.5 for v in s_), f"Tür geht bei Nähe auf: {s_}")
-    GS.get_player_pawn(welt(), 0).set_actor_location(stall().get_actor_location() + unreal.Vector(-1500, 0, 200), False, False)
+    soll(len(s_) == 10 and s_[8] > 0.5 and s_[9] > 0.5 and s_[0] < 0.5, f"Schalten öffnet beide Flügel: {s_}")
+    st["u"].call_method("Schalten", (8, 9))
 
 
 def tuer_zu():
@@ -91,24 +97,32 @@ def tuer_zu():
     soll(all(v < 0.5 for v in s_), f"Türen schließen sich: {s_}")
 
 
+def freie_stelle(w, pl, v):   # 02.11.: die feste Baustelle lag seit dem Wald in Hof 4 im Wald. Nahe dem Prüfpunkt im Hof Bauen die erste Stelle, an der die Vorschau grün ist
+    mitte = next(a for a in GS.get_all_actors_of_class(w, unreal.TargetPoint) if a.get_actor_label() == "V2_bauen_P1").get_actor_location()
+    for dx, dy in sorted(((i * 500.0, j * 500.0) for i in range(-8, 9) for j in range(-8, 9)), key=lambda q: q[0] ** 2 + q[1] ** 2):
+        h_ = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(mitte.x + dx, mitte.y + dy, 8000), unreal.Vector(mitte.x + dx, mitte.y + dy, -3000), unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [pl, v], unreal.DrawDebugTrace.NONE, True)
+        p = unreal.Vector(mitte.x + dx, mitte.y + dy, h_.to_tuple()[4].z if h_ else mitte.z)
+        v.set_actor_location_and_rotation(p, unreal.Rotator(0, 0, 0), False, True)
+        if v.call_method("CheckBuildStatus", (None,)):
+            print(TAG, "freie Stelle", [round(c) for c in p.to_tuple()])
+            return p
+    return None
+
+
 def bauen():
     w, pl = welt(), GS.get_player_pawn(welt(), 0)
     bc = GS.get_player_controller(w, 0).get_components_by_class(BC)[0]
-    z = next(a for a in GS.get_all_actors_of_class(w, unreal.Actor) if a.get_actor_label() == "V2_Zucht_Ziege").get_actor_location()
-    p0 = z + unreal.Vector(-6500, 2500, 0)
-    h_ = unreal.SystemLibrary.line_trace_single(w, unreal.Vector(p0.x, p0.y, 8000), unreal.Vector(p0.x, p0.y, -3000), unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [pl], unreal.DrawDebugTrace.NONE, True)
-    p0.z = h_.to_tuple()[4].z if h_ else p0.z
-    pl.set_actor_location(p0 + unreal.Vector(0, -2000, 200), False, False)
     hnd = unreal.DataTableRowHandle(data_table=DTB, row_name="Ash_Stall_Holz")
-    tf = unreal.Transform(p0, unreal.Rotator(0, 0, 0), unreal.Vector(1, 1, 1))
     bc.call_method("StartBuildObject", (hnd,))
     v = bc.get_editor_property("BuildingObject")
     sichtbar = [k for k in v.get_components_by_class(unreal.StaticMeshComponent) if k.static_mesh and k.is_visible()]
     print(TAG, "Vorschau", v.get_class().get_name(), "Modelle sichtbar", len(sichtbar), [k.static_mesh.get_name() for k in sichtbar][:4])
     soll(len(sichtbar) > 0, "Bauvorschau zeigt ein Modell")
-    v.set_actor_location_and_rotation(tf.translation, tf.rotation.rotator(), False, True)
-    soll(bool(v.call_method("CheckBuildStatus", (None,))), "Holzstall lässt sich auf der Wiese setzen")
+    p0 = freie_stelle(w, pl, v)
+    soll(p0 is not None, "Holzstall lässt sich auf der Wiese setzen")
     bc.call_method("CancelBuild")
+    pl.set_actor_location(p0 + unreal.Vector(0, -2000, 200), False, False)
+    tf = unreal.Transform(p0, unreal.Rotator(0, 0, 0), unreal.Vector(1, 1, 1))
     bc.call_method("FinishBuild", (KL, hnd, tf, None))
     st["p0"] = p0
 
@@ -153,7 +167,7 @@ def truhe():
         print(TAG, "Truhe", t[0].get_class().get_name(), "TryDestruct", pc.get_components_by_class(BC)[0].call_method("TryDestruct", (t[0],)))
 
 
-STEPS = [(5, teile), (6, oeffnen), (8, offen), (9, voll), (10, tuer_nah), (14, tuer_auf), (19, tuer_zu), (20, bauen), (23, abriss), (25, abriss_danach), (26, truhe), (28, abriss_danach), (29, None)]
+STEPS = [(5, teile), (6, oeffnen), (8, offen), (9, voll), (10, tuer_nah), (13, tuer_still), (15, tuer_auf), (18, tuer_zu), (20, bauen), (23, abriss), (25, abriss_danach), (26, truhe), (28, abriss_danach), (29, None)]
 
 
 def tick(dt_):

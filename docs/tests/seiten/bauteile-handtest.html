@@ -84,7 +84,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--akzent); ou
 <section class="punkt" id="p6">
   <h2><span class="nr">6</span> Fensterwand</h2>
   <p><b>So geht's:</b> Holz-Fensterladen links und rechts an eine Holz-Fensterwand; Stein-Fenster in eine Stein-Fensterwand</p>
-  <p><b>Erwartet:</b> Läden sitzen an der Öffnung; an der kleinen Holz-Fensterwand geht nur einer (sperren sich gegenseitig)</p>
+  <p><b>Erwartet:</b> Läden sitzen an der Öffnung; an der kleinen Holz-Fensterwand geht nur einer, solange er zu ist (ein offener Laden sperrt den zweiten nicht mehr)</p>
   <div class="urteil" data-key="p6" role="group" aria-label="Urteil Punkt 6">
     <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
     <input type="text" id="n-p6" placeholder="Notiz" aria-label="Notiz Punkt 6"><span class="stand" aria-live="polite"></span>
@@ -196,6 +196,15 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--akzent); ou
   <div class="urteil" data-key="p18" role="group" aria-label="Urteil Punkt 18">
     <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
     <input type="text" id="n-p18" placeholder="Notiz" aria-label="Notiz Punkt 18"><span class="stand" aria-live="polite"></span>
+  </div>
+</section>
+<section class="punkt" id="p19">
+  <h2><span class="nr">19</span> Hof 6 Bauen, Prüfpunkt `V2_bauen_Laeden_P` (fünf Fensterwände, Schild je Wand)</h2>
+  <p><b>So geht's:</b> Auf jeden Laden schauen, E drücken, noch einmal E, von außen und von innen. Dann selbst eine Fensterwand bauen, Laden setzen, E. Das Stroh-Fenster offen mit dem Hammer aufwerten, danach E. Zu zweit: Gast drückt E, Wirt schaut zu</p>
+  <p><b>Erwartet:</b> Hinweis „[E] Öffnen“ und „[E] Schließen“, jeder Laden schwenkt für sich nach außen und zurück, Ton wie bei der Tür. Nichts geht von selbst auf. Wand und Nachbarteile lassen sich weiter setzen. Beim Aufwerten geht das Fenster zu. Sagen, ob Richtung und Winkel (100 Grad) passen; das Stroh-Bündel schwenkt zur Seite wie eine Tür</p>
+  <div class="urteil" data-key="p19" role="group" aria-label="Urteil Punkt 19">
+    <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+    <input type="text" id="n-p19" placeholder="Notiz" aria-label="Notiz Punkt 19"><span class="stand" aria-live="polite"></span>
   </div>
 </section>
 </main>

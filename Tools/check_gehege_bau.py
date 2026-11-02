@@ -1,4 +1,4 @@
-# Tier-Kapitel 31.10.: Prüfung Bauteile im Play. Teile: snap (Einrasten geradeaus, links, rechts, Pfosten) | bauen (Vorschau, Setzbarkeit, FinishBuild) | sperre (Geländer, Tor, Stall blockieren; offene Tür lässt durch) | tuer <Art> (Stand der Türen, Spieler davor)
+# Tier-Kapitel 31.10.: Prüfung Bauteile im Play. Teile: snap (Einrasten geradeaus, links, rechts, Pfosten) | bauen (Vorschau, Setzbarkeit, FinishBuild) | sperre (Geländer, Tor, Stall blockieren; offene Tür lässt durch) | tuer <Art> [Nr] (Stand der Türen, mit Nr: Teil schalten wie E, seit 01.11. die Türen erst so öffnen, dann durch)
 # Aufruf: ue_remote.py "G:/Game/Tools/check_gehege_bau.py <Teil> [Art]" --project Ash --timeout 40
 import sys
 import unreal
@@ -84,8 +84,7 @@ else:
     art = sys.argv[2]
     s = alle[f"V2_Zucht_{art}"]
     u = [k for k in s.get_components_by_class(unreal.ActorComponent) if k.get_class().get_name().startswith("AC_AshStallTuer")][0]
-    teile = u.get_editor_property("Teile")
     if len(sys.argv) > 3:
-        k = teile[int(sys.argv[3])]
-        pl.set_actor_location(k.get_world_location() + unreal.Vector(0, 0, 100) + (k.get_forward_vector() * 0), False, False)
-    print("ASH-GB", art, "Teile", len(teile), "Weg", [round(v) for v in u.get_editor_property("Weg")], "Stand", [round(v, 2) for v in u.get_editor_property("Stand")], "Gier", [round(k.relative_rotation.yaw) for k in teile])
+        n = int(sys.argv[3])
+        u.call_method("Schalten", (n, (n + 1 if n % 2 == 0 else n - 1) if n >= 6 else -1))
+    print("ASH-GB", art, "Weg", [round(v) for v in u.get_editor_property("Weg")], "Offen", list(u.get_editor_property("Offen")), "Stand", [round(v, 2) for v in u.get_editor_property("Stand")], "Gier", [round(k.relative_rotation.yaw) for k in u.get_editor_property("Teile")])

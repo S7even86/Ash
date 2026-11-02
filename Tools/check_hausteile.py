@@ -93,6 +93,18 @@ def klassen():
                 r_ = b.get(f"AshLauframpe{i}")
                 if r_ is None or not nah(tuple(r_.get_editor_property("relative_location").to_tuple()), c) or abs(r_.get_editor_property("relative_rotation").pitch - neigung) > 0.1                         or str(r_.get_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN)) != str(unreal.CollisionResponseType.ECR_BLOCK):
                     fehler.append(f"{form}: AshLauframpe{i} nicht laut Plan")
+        if form in LADEN:   # 01.11.: die Schnittstelle trägt nur der Editor ein, setup_hausteile.py bekäme sie beim Neuanlegen nicht
+            if not unreal.SystemLibrary.does_implement_interface(cdo, unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Interfaces/BPI_InteractionObject").generated_class()):
+                fehler.append(f"{form}: Schnittstelle BPI_InteractionObject fehlt (von Hand in Class Settings, Tools/add_laden.mjs)")
+            g_ = b.get("AshGriff")
+            (c, e) = LADEN[form]["griff"]
+            if g_ is None or not nah(tuple(g_.get_editor_property("relative_location").to_tuple()), c) or not nah(tuple(g_.get_editor_property("box_extent").to_tuple()), e) \
+                    or str(g_.get_collision_response_to_channel(unreal.CollisionChannel.ECC_VISIBILITY)) != str(unreal.CollisionResponseType.ECR_BLOCK) \
+                    or str(g_.get_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN)) != str(unreal.CollisionResponseType.ECR_IGNORE):
+                fehler.append(f"{form}: AshGriff nicht laut Plan")
+            la = b.get("AshLaden")
+            if la is None or not la.get_editor_property("replicates") or list(la.get_editor_property("Weg")) != [float(LADEN[form]["weg"])] or "Beweg0" not in [str(t) for t in sm.get_editor_property("component_tags")]:
+                fehler.append(f"{form}: AshLaden nicht laut Plan")
         if form in STUETZE:
             namen = sorted(n for n in b if n.startswith("SupportChecker"))
             for p_ in STUETZE[form]:

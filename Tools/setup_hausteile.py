@@ -130,6 +130,28 @@ for form in nur:
             ob.set_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN, unreal.CollisionResponseType.ECR_BLOCK)
             ob.set_editor_property("generate_overlap_events", False)
             ob.set_editor_property("hidden_in_game", True)
+    if form in LADEN:   # Laden mit E: Griff für den Strahl (nur Visibility, bleibt beim Schwenken stehen), AshLaden schwenkt das Modell (Merker Beweg0). Schnittstelle von Hand: Tools/add_laden.mjs
+        c, e = LADEN[form]["griff"]
+        if "AshGriff" not in bauteile(bp):
+            h, fehler = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=wurzel_von(bp), new_class=unreal.BoxComponent, blueprint_context=bp))
+            sds.rename_subobject(h, unreal.Text("AshGriff"))
+        ob = vorlage(bp, bauteile(bp)["AshGriff"][1], "AshGriff")
+        ob.set_editor_property("relative_location", unreal.Vector(*c))
+        ob.set_editor_property("box_extent", unreal.Vector(*e))
+        ob.set_collision_profile_name("BlockAllDynamic")
+        ob.set_collision_response_to_all_channels(unreal.CollisionResponseType.ECR_IGNORE)
+        ob.set_collision_response_to_channel(unreal.CollisionChannel.ECC_VISIBILITY, unreal.CollisionResponseType.ECR_BLOCK)
+        ob.set_editor_property("generate_overlap_events", False)
+        ob.set_editor_property("hidden_in_game", True)
+        sm.set_editor_property("component_tags", ["Beweg0"])
+        if "AshLaden" not in bauteile(bp):
+            h, fehler = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=wurzel_von(bp), new_class=unreal.load_asset("/Game/Ash/Systems/Farming/AC_AshStallTuer").generated_class(), blueprint_context=bp))
+            sds.rename_subobject(h, unreal.Text("AshLaden"))
+        ob = vorlage(bp, bauteile(bp)["AshLaden"][1], "AshLaden")
+        ob.set_editor_property("Weg", [float(LADEN[form]["weg"])])
+        ob.set_editor_property("Offen", [False])
+        ob.set_editor_property("Spiegeln", LADEN[form].get("spiegeln", False))
+        ob.set_editor_property("replicates", True)
     if form in STUETZE:
         namen = sorted(n for n in bauteile(bp) if n.startswith("SupportChecker"))
         for i, p in enumerate(STUETZE[form]):

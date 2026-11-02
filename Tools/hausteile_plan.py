@@ -282,6 +282,14 @@ def _rampe(x0, z0, x1, z1, breite=145.0, dicke=10.0):
 # Modell lässt die Figur durch (Pawn ignoriert), die Lauf-Kiste trägt sie: oben bündig an der Treppenkante (Holz 144 über der Mitte),
 # unten 40 cm über dem Boden (Treppe innen steht 156 über dem Boden) → knapp 41°. Gilt nur für die ganze Treppe (die anderen sind flacher).
 LAUFRAMPE = {'stairs': [_rampe(-150, 144, 150, -116)]}
+# 01.11. S7even: Läden mit E (Entwurf docs/superpowers/specs/2026-11-01-fensterlaeden-mit-e-design.md). griff = unsichtbare Kiste für den E-Strahl (Mitte, halbe Maße):
+# y, z wie der Laden, x quer zur Wand über die Wandhüllen hinaus (bis 44 cm, Wandmitte liegt bei x = 6). weg = Schwenkwinkel nach außen (Wand +y).
+# spiegeln: Winkel kehrt sich um, wenn das Modell um 180 Grad korrigiert ist (Stroh-Fenster, Angel auf der anderen Seite als Stein).
+LADEN = {'window': dict(griff=((6, -23.7, -5.8), (50, 35, 67.6)), weg=-100, spiegeln=True),   # y, z umfassen Stroh und Stein
+         'windowl': dict(griff=((6, -23.7, -0.2), (50, 26.2, 61.5)), weg=-100),
+         'windowr': dict(griff=((6, 23.6, 0.0), (50, 26.2, 61.4)), weg=100),
+         'windowlarc': dict(griff=((6, -19.7, 8.8), (50, 21.5, 33.2)), weg=-100),
+         'windowrarc': dict(griff=((6, 19.7, 8.8), (50, 21.5, 33.2)), weg=100)}
 # geerbte Komponenten verschieben: Form -> {Bauteil: (x, y, z, gier oder None)}
 VERSCHIEBEN = {'doorway': {'DoorAxis': (53, 8, -34, None), 'DoorSocket': (0, 0, 0, None)}, 'doorwayarc': {'DoorAxis': (53, 8, -34, None), 'DoorSocket': (0, 0, 0, None)}, 'wallwindow': {'WindowSocket': (24, 7, 3, -90)}, 'wallwindowv2': {'WindowSocket': (24, 7, 3, -90)}, 'ceiling': {'FloorSocket': (0, 0, 3, None)}}
 # Bautyp-Quellen: Name -> ESRPG-Klasse, deren BuildingType gemeint ist (Python sieht E_BuildingType nicht unter Namen)
