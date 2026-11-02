@@ -9,7 +9,7 @@ from PIL import Image
 
 MD = "G:/Game/docs/tests/2026-11-02-alchemiestation-handtest.md"
 ZIEL = "G:/Game/docs/tests/seiten/alchemiestation-handtest.html"
-BILDER = [("G:/Game/docs/tests/seiten/alchemiestation-ash.jpg", "Alchemiestation in Ash: unser Holz, unsere Phiolen und Flaschen"), ("G:/Game/docs/tests/seiten/alchemiestation-nah.jpg", "Nah: Kolben, Bücher, Kerzen, Phiolen im Ständer"), ("G:/Game/docs/tests/seiten/alchemiestation-v2.jpg", "Auf der Testkarte V2: Werkstatthof, Station rechts vom Mörser, Kiste links")]
+BILDER = [("G:/Game/docs/tests/seiten/alchemiestation-symbol.jpg", "Neues Symbol im Gepäck und in der Werkbank-Liste"), ("G:/Game/docs/tests/seiten/alchemiestation-ash.jpg", "Alchemiestation in Ash: unser Holz, unsere Phiolen und Flaschen"), ("G:/Game/docs/tests/seiten/alchemiestation-nah.jpg", "Nah: Kolben, Bücher, Kerzen, Phiolen im Ständer"), ("G:/Game/docs/tests/seiten/alchemiestation-v2.jpg", "Auf der Testkarte V2: Werkstatthof, Station rechts vom Mörser, Kiste links")]
 
 
 def uri(p, breite=900, q=80):
@@ -77,7 +77,7 @@ figcaption {{ font-size: 13px; color: var(--mute); }}
 <main>
   <h1>Alchemiestation Handtest</h1>
   <div class="vorwort">
-    <p>{len(punkte)} Punkte zur neuen Alchemiestation auf der Testkarte V2: bauen, setzen, ansehen, Destillat und Tränke herstellen, Kessel ersetzt, abreißen. Tabellen und Rezeptlisten sind ohne Play geprüft; hier urteilt ein Mensch im Spiel.</p>
+    <p>{len(punkte)} Punkte zur neuen Alchemiestation auf der Testkarte V2: bauen, setzen, ansehen, Distilled Essence und Tränke herstellen, Kessel ersetzt, abreißen. Die Zutaten liegen in der Kiste links neben der Station. Tabellen und Rezeptlisten sind ohne Play geprüft; hier urteilt ein Mensch im Spiel.</p>
     <p>Je Punkt ein Urteil, Notiz nur wenn etwas auffällt.</p>
   </div>
   <div class="bilder">{bilder}</div>
