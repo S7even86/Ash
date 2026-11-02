@@ -33,6 +33,7 @@ Entschieden 02.11.: Punkt 1 Eschen-Baum einbauen, Punkt 2 Pressfass bauen, Punkt
 9. Speichern: Entschieden 02.11.: vorerst jederzeit, Sperre mit Kapitel 17. Nie abgenommen, Koop-Laden auch nicht.
 10. Welche Karte lädt „Neues Spiel“? Entschieden 02.11.: Testkarte V2, auch für Server und Paket, bis das Tal neu gebaut ist. Umstellen bei Bugs.
 11. Tiere und NPCs fern der Spieler: verschwinden laut Regel, nur Banditen sind belegt. Vermutung: Rest nicht umgesetzt. Entschieden 02.11.: ganz verschwinden, zahme Tiere im Stall bleiben. Prüfen und Lücken schließen bei Tier-Chat, in der Reihe.
+   Banditenlager 150/250 m und feste Testkarten-Gegner: S7even 02.11.: passt so.
 12. Bogen gezogen, Tempo 515: S7even hatte keine Präferenz, Punkt bleibt so.
 
 ## Stand je System (gekürzt)
