@@ -38,19 +38,19 @@ waffe,Weapon_Metal_Axe,Damage,24,"Kampfaxt (S7even 10.10.): mehr Schaden als das
 waffe,Weapon_Metal_Axe,WoodcuttingDamage,25,
 waffe,Weapon_Metal_Axe,MiningDamage,0,
 waffe,Weapon_Metal_Axe,MaxDurability,180,
-waffe,Weapon_Metal_Hammer,Damage,52,ESRPG
+waffe,Weapon_Metal_Hammer,Damage,52,"ESRPG · GESTRICHEN (Frage 4a): Rezept Raus (ash_recipe_info.csv), Beute weg (ash_schaden_streichen.csv); Werte bleiben ESRPG"
 waffe,Weapon_Metal_Hammer,WoodcuttingDamage,1,
 waffe,Weapon_Metal_Hammer,MiningDamage,20,
 waffe,Weapon_Metal_Hammer,MaxDurability,180,
-waffe,Weapon_Metal_Polearm,Damage,48,ESRPG
+waffe,Weapon_Metal_Polearm,Damage,48,"ESRPG · GESTRICHEN (Frage 4a): Rezept Raus (ash_recipe_info.csv), Beute weg (ash_schaden_streichen.csv); Werte bleiben ESRPG"
 waffe,Weapon_Metal_Polearm,WoodcuttingDamage,15,
 waffe,Weapon_Metal_Polearm,MiningDamage,5,
 waffe,Weapon_Metal_Polearm,MaxDurability,180,
-waffe,Equipment_RoughIronSword,Damage,45,ESRPG
+waffe,Equipment_RoughIronSword,Damage,45,"ESRPG · GESTRICHEN (Frage 4a): Rezept Raus (ash_recipe_info.csv), Beute weg (ash_schaden_streichen.csv); Werte bleiben ESRPG"
 waffe,Equipment_RoughIronSword,WoodcuttingDamage,8,
 waffe,Equipment_RoughIronSword,MiningDamage,5,
 waffe,Equipment_RoughIronSword,MaxDurability,180,
-waffe,Equipment_ElegantCutlass,Damage,50,ESRPG
+waffe,Equipment_ElegantCutlass,Damage,50,"ESRPG · GESTRICHEN (Frage 4a): Rezept Raus (ash_recipe_info.csv), Beute weg (ash_schaden_streichen.csv); Werte bleiben ESRPG"
 waffe,Equipment_ElegantCutlass,WoodcuttingDamage,10,
 waffe,Equipment_ElegantCutlass,MiningDamage,7,
 waffe,Equipment_ElegantCutlass,MaxDurability,220,
@@ -155,90 +155,104 @@ werkzeug,Tool_SteelHammer,Damage,8,Stahlhammer · ash_items_slice.csv
 werkzeug,Tool_SteelHammer,WoodcuttingDamage,3,
 werkzeug,Tool_SteelHammer,MiningDamage,3,
 werkzeug,Tool_SteelHammer,MaxDurability,180,
-kleidung,Equipment_RopeShoes,Armor,5,ESRPG
+kleidung,Equipment_RopeShoes,Armor,5,"ESRPG · OFFEN: ESRPG-Teil, nicht in der Staffel"
 kleidung,Equipment_RopeShoes,MaxDurability,70,
-kleidung,Equipment_RopeGloves,Armor,3,ESRPG
+kleidung,Equipment_RopeGloves,Armor,3,"ESRPG · OFFEN: ESRPG-Teil, nicht in der Staffel"
 kleidung,Equipment_RopeGloves,MaxDurability,70,
-kleidung,Equipment_RopePants,Armor,8,ESRPG
+kleidung,Equipment_RopePants,Armor,8,"ESRPG · OFFEN: ESRPG-Teil, nicht in der Staffel"
 kleidung,Equipment_RopePants,MaxDurability,85,
-kleidung,Equipment_WoodenHat,Armor,9,ESRPG
+kleidung,Equipment_WoodenHat,Armor,9,"ESRPG · OFFEN: ESRPG-Teil, nicht in der Staffel"
 kleidung,Equipment_WoodenHat,MaxDurability,100,
-kleidung,Equipment_MetalJacket,Armor,17,ESRPG
+kleidung,Equipment_MetalJacket,Armor,17,"ESRPG · OFFEN: ESRPG-Teil, nicht in der Staffel"
 kleidung,Equipment_MetalJacket,MaxDurability,350,
-kleidung,Equipment_MetalHat,Armor,8,ESRPG
+kleidung,Equipment_MetalHat,Armor,8,"ESRPG · OFFEN: ESRPG-Teil, nicht in der Staffel"
 kleidung,Equipment_MetalHat,MaxDurability,260,
-kleidung,Ash_Cloth_Linen_Body,Armor,8,Leinenhemd · ash_items_slice.csv
+kleidung,Ash_Cloth_Linen_Body,Armor,3,Leinenhemd · ash_items_slice.csv · alt 8 (Frage 1a: Leinen 10 %)
 kleidung,Ash_Cloth_Linen_Body,MaxDurability,80,
-kleidung,Ash_Cloth_Linen_Legs,Armor,10,Leinenhose · ash_items_slice.csv
+kleidung,Ash_Cloth_Linen_Legs,Armor,3,Leinenhose · ash_items_slice.csv · alt 10 (Frage 1a: Leinen 10 %)
 kleidung,Ash_Cloth_Linen_Legs,MaxDurability,80,
-kleidung,Ash_Cloth_Wool_Body,Armor,15,Wollwams · ash_items_slice.csv
+kleidung,Ash_Cloth_Wool_Body,Armor,5,Wollwams · ash_items_slice.csv · alt 15 (Frage 1a: Wolle 15 %)
 kleidung,Ash_Cloth_Wool_Body,MaxDurability,120,
 kleidung,Ash_Cloth_Wool_Legs,Armor,4,Wollhose · ash_items_slice.csv
 kleidung,Ash_Cloth_Wool_Legs,MaxDurability,120,
-kleidung,Ash_Cloth_Leather_Body,Armor,15,Lederwams · ash_items_slice.csv
+kleidung,Ash_Cloth_Leather_Body,Armor,7,Lederwams · ash_items_slice.csv · alt 15 (Frage 1a: Leder 25 %)
 kleidung,Ash_Cloth_Leather_Body,MaxDurability,200,
-kleidung,Ash_Cloth_Leather_Legs,Armor,12,Lederhose · ash_items_slice.csv
+kleidung,Ash_Cloth_Leather_Legs,Armor,6,Lederhose · ash_items_slice.csv · alt 12 (Frage 1a: Leder 25 %)
 kleidung,Ash_Cloth_Leather_Legs,MaxDurability,200,
-kleidung,Ash_Cloth_Linen_Feet,Armor,6,Schuhe · ash_items_slice.csv
+kleidung,Ash_Cloth_Linen_Feet,Armor,3,Schuhe · ash_items_slice.csv · alt 6 (Frage 1a: Leinen 10 %)
 kleidung,Ash_Cloth_Linen_Feet,MaxDurability,100,
-kleidung,Ash_Cloth_Leather_Feet,Armor,12,Lederstiefel · ash_items_slice.csv
+kleidung,Ash_Cloth_Leather_Feet,Armor,6,Lederstiefel · ash_items_slice.csv · alt 12 (Frage 1a: Leder 25 %)
 kleidung,Ash_Cloth_Leather_Feet,MaxDurability,200,
-kleidung,Ash_Cloth_Linen_Head,Armor,5,Leinenhaube · ash_items_slice.csv
+kleidung,Ash_Cloth_Linen_Head,Armor,1,Leinenhaube · ash_items_slice.csv · alt 5 (Frage 1a: Leinen 10 %)
 kleidung,Ash_Cloth_Linen_Head,MaxDurability,80,
-kleidung,Ash_Cloth_Wool_Feet,Armor,12,Wollstiefel · ash_items_slice.csv
+kleidung,Ash_Cloth_Wool_Feet,Armor,4,Wollstiefel · ash_items_slice.csv · alt 12 (Frage 1a: Wolle 15 %)
 kleidung,Ash_Cloth_Wool_Feet,MaxDurability,140,
 kleidung,Ash_Cloth_Leather_Shoes,Armor,6,Lederschuhe · ash_items_slice.csv
 kleidung,Ash_Cloth_Leather_Shoes,MaxDurability,160,
-kleidung,Ash_Cloth_Wool_Head,Armor,5,Wollmütze · ash_items_slice.csv
+kleidung,Ash_Cloth_Wool_Head,Armor,2,Wollmütze · ash_items_slice.csv · alt 5 (Frage 1a: Wolle 15 %)
 kleidung,Ash_Cloth_Wool_Head,MaxDurability,100,
-kleidung,Ash_Cloth_Leather_Head,Armor,5,Ledermütze · ash_items_slice.csv
+kleidung,Ash_Cloth_Leather_Head,Armor,2,Ledermütze · ash_items_slice.csv · alt 5 (Frage 1a: Leder 25 %)
 kleidung,Ash_Cloth_Leather_Head,MaxDurability,180,
-kleidung,Ash_Cloth_Leather_Hands,Armor,8,Lederhandschuhe · ash_items_slice.csv
+kleidung,Ash_Cloth_Leather_Hands,Armor,4,Lederhandschuhe · ash_items_slice.csv · alt 8 (Frage 1a: Leder 25 %)
 kleidung,Ash_Cloth_Leather_Hands,MaxDurability,160,
-kleidung,Ash_Cloth_Rogue_Body,Armor,15,Schurkenwams · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_Body,Armor,7,Schurkenwams · ash_items_slice.csv · alt 15 (Frage 1a: Schurke 25 %)
 kleidung,Ash_Cloth_Rogue_Body,MaxDurability,220,
-kleidung,Ash_Cloth_Rogue_Legs,Armor,12,Schurkenhose · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_Legs,Armor,6,Schurkenhose · ash_items_slice.csv · alt 12 (Frage 1a: Schurke 25 %)
 kleidung,Ash_Cloth_Rogue_Legs,MaxDurability,180,
-kleidung,Ash_Cloth_Rogue_Feet,Armor,12,Schurkenstiefel · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_Feet,Armor,6,Schurkenstiefel · ash_items_slice.csv · alt 12 (Frage 1a: Schurke 25 %)
 kleidung,Ash_Cloth_Rogue_Feet,MaxDurability,200,
-kleidung,Ash_Cloth_Rogue_Hands,Armor,8,Schurkenhandschuhe · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_Hands,Armor,4,Schurkenhandschuhe · ash_items_slice.csv · alt 8 (Frage 1a: Schurke 25 %)
 kleidung,Ash_Cloth_Rogue_Hands,MaxDurability,180,
-kleidung,Ash_Cloth_Rogue_Head,Armor,5,Schurkenkapuze · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_Head,Armor,2,Schurkenkapuze · ash_items_slice.csv · alt 5 (Frage 1a: Schurke 25 %)
 kleidung,Ash_Cloth_Rogue_Head,MaxDurability,150,
-kleidung,Ash_Cloth_Chain_Head,Armor,5,Kettenhaube · ash_items_slice.csv
+kleidung,Ash_Cloth_Chain_Head,Armor,4,Kettenhaube · ash_items_slice.csv · alt 5 (Frage 1a: Kette 40 %)
 kleidung,Ash_Cloth_Chain_Head,MaxDurability,300,
-kleidung,Ash_Cloth_Chain_Body,Armor,15,Kettenhemd · ash_items_slice.csv
+kleidung,Ash_Cloth_Chain_Body,Armor,12,Kettenhemd · ash_items_slice.csv · alt 15 (Frage 1a: Kette 40 %)
 kleidung,Ash_Cloth_Chain_Body,MaxDurability,400,
-kleidung,Ash_Cloth_Chain_Legs,Armor,12,Kettenhose · ash_items_slice.csv
+kleidung,Ash_Cloth_Chain_Legs,Armor,9,Kettenhose · ash_items_slice.csv · alt 12 (Frage 1a: Kette 40 %)
 kleidung,Ash_Cloth_Chain_Legs,MaxDurability,350,
-kleidung,Ash_Cloth_Chain_Feet,Armor,12,Kettenstiefel · ash_items_slice.csv
+kleidung,Ash_Cloth_Chain_Feet,Armor,9,Kettenstiefel · ash_items_slice.csv · alt 12 (Frage 1a: Kette 40 %)
 kleidung,Ash_Cloth_Chain_Feet,MaxDurability,300,
-kleidung,Ash_Cloth_Chain_Hands,Armor,8,Kettenhandschuhe · ash_items_slice.csv
+kleidung,Ash_Cloth_Chain_Hands,Armor,6,Kettenhandschuhe · ash_items_slice.csv · alt 8 (Frage 1a: Kette 40 %)
 kleidung,Ash_Cloth_Chain_Hands,MaxDurability,300,
 kleidung,Ash_Cloth_Paladin_Head,Armor,5,Paladinhelm · ash_items_slice.csv
 kleidung,Ash_Cloth_Paladin_Head,MaxDurability,500,
-kleidung,Ash_Cloth_Paladin_Body,Armor,15,Plattenharnisch · ash_items_slice.csv
+kleidung,Ash_Cloth_Paladin_Body,Armor,16,Plattenharnisch · ash_items_slice.csv · alt 15 (Frage 1a: Platte 55 %)
 kleidung,Ash_Cloth_Paladin_Body,MaxDurability,600,
-kleidung,Ash_Cloth_Paladin_Legs,Armor,12,Plattenbeinlinge · ash_items_slice.csv
+kleidung,Ash_Cloth_Paladin_Legs,Armor,13,Plattenbeinlinge · ash_items_slice.csv · alt 12 (Frage 1a: Platte 55 %)
 kleidung,Ash_Cloth_Paladin_Legs,MaxDurability,500,
-kleidung,Ash_Cloth_Paladin_Feet,Armor,12,Plattenstiefel · ash_items_slice.csv
+kleidung,Ash_Cloth_Paladin_Feet,Armor,13,Plattenstiefel · ash_items_slice.csv · alt 12 (Frage 1a: Platte 55 %)
 kleidung,Ash_Cloth_Paladin_Feet,MaxDurability,500,
 kleidung,Ash_Cloth_Paladin_Hands,Armor,8,Plattenarmschienen · ash_items_slice.csv
 kleidung,Ash_Cloth_Paladin_Hands,MaxDurability,500,
-kleidung,Ash_Cloth_Rogue_HeadB,Armor,5,Assassinenkapuze · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_HeadB,Armor,2,Assassinenkapuze · ash_items_slice.csv · alt 5 (Frage 1a: Schurke 25 %)
 kleidung,Ash_Cloth_Rogue_HeadB,MaxDurability,150,
-kleidung,Ash_Cloth_Rogue_HeadMask,Armor,5,Assassinenkapuze mit Maske · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_HeadMask,Armor,2,Assassinenkapuze mit Maske · ash_items_slice.csv · alt 5 (Frage 1a: Schurke 25 %)
 kleidung,Ash_Cloth_Rogue_HeadMask,MaxDurability,150,
-kleidung,Ash_Cloth_Rogue_BodyB,Armor,15,Schurkenwams (dunkel) · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_BodyB,Armor,7,Schurkenwams (dunkel) · ash_items_slice.csv · alt 15 (Frage 1a: Schurke 25 %)
 kleidung,Ash_Cloth_Rogue_BodyB,MaxDurability,220,
-kleidung,Ash_Cloth_Rogue_FeetB,Armor,12,Kurze Schurkenstiefel · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_FeetB,Armor,6,Kurze Schurkenstiefel · ash_items_slice.csv · alt 12 (Frage 1a: Schurke 25 %)
 kleidung,Ash_Cloth_Rogue_FeetB,MaxDurability,180,
-kleidung,Ash_Cloth_Civil_Body,Armor,15,Bürgerjacke · ash_items_slice.csv
+kleidung,Ash_Cloth_Civil_Body,Armor,7,"Bürgerjacke · ash_items_slice.csv · alt 15 (Frage 1a: Buerger 15 %, ANNAHME Bürger = Wolle)"
 kleidung,Ash_Cloth_Civil_Body,MaxDurability,150,
-kleidung,Ash_Cloth_Civil_Legs,Armor,10,Bürgerhose · ash_items_slice.csv
+kleidung,Ash_Cloth_Civil_Legs,Armor,6,"Bürgerhose · ash_items_slice.csv · alt 10 (Frage 1a: Buerger 15 %, ANNAHME Bürger = Wolle)"
 kleidung,Ash_Cloth_Civil_Legs,MaxDurability,120,
-kleidung,Ash_Cloth_Civil_Head,Armor,5,Spitzhut · ash_items_slice.csv
+kleidung,Ash_Cloth_Civil_Head,Armor,2,"Spitzhut · ash_items_slice.csv · alt 5 (Frage 1a: Buerger 15 %, ANNAHME Bürger = Wolle)"
 kleidung,Ash_Cloth_Civil_Head,MaxDurability,100,
+kleidung,_Formel,ArmorJeProzent,1,"ANNAHME bis zur Messung: 1 Armor-Punkt = 1 % weniger Schaden, Teile addieren sich"
+kleidung,_Formel,Gemessen,0,0 = Widerstandsformel noch nicht gemessen: apply_schaden.py schreibt Armor der Kleidung nicht
+kleidung,_Teil_Body,Gewicht,15,Anteil des Teils an der Staffel (heutige Vorlagen-Verteilung)
+kleidung,_Teil_Legs,Gewicht,12,
+kleidung,_Teil_Feet,Gewicht,12,
+kleidung,_Teil_Hands,Gewicht,8,
+kleidung,_Teil_Head,Gewicht,5,
+kleidung,_Stoff_Leinen,SchutzProzent,10,Frage 1a: Schadensminderung des ganzen Satzes
+kleidung,_Stoff_Wolle,SchutzProzent,15,Frage 1a: Schadensminderung des ganzen Satzes
+kleidung,_Stoff_Leder,SchutzProzent,25,Frage 1a: Schadensminderung des ganzen Satzes
+kleidung,_Stoff_Schurke,SchutzProzent,25,Frage 1a: Schadensminderung des ganzen Satzes
+kleidung,_Stoff_Kette,SchutzProzent,40,Frage 1a: Schadensminderung des ganzen Satzes
+kleidung,_Stoff_Platte,SchutzProzent,55,Frage 1a: Schadensminderung des ganzen Satzes
+kleidung,_Stoff_Buerger,SchutzProzent,15,Frage 1a: Schadensminderung des ganzen Satzes · ANNAHME: Bürgerkleidung zählt als Wolle
 pfeil,BP_AshArrowProjectile,Faktor_Ammo_Arrow_Wood,0.67,Pfeil-Faktor × Bogenschaden; setup_arrow.py ARROW_FACTORS
 pfeil,BP_AshArrowProjectile,Faktor_Ammo_Arrow,1,
 pfeil,BP_AshArrowProjectile,Faktor_Ammo_Arrow_Iron,1.5,
@@ -260,14 +274,14 @@ gegner,Ash_BanditLeader,MaxHealth,180,Handtest 04.10.
 gegner,Ash_BanditLeader,Damage,7,
 gegner,Ash_BanditTraining,MaxHealth,5000,Übungs-Angreifer: Schwert 18 − 14 ≈ 4
 gegner,Ash_BanditTraining,Damage,-14,
-gegner,Ash_Wolf,MaxHealth,80,Paket 7d BP_AshWolf; Biss aus AC_AshWolf
+gegner,Ash_Wolf,MaxHealth,80,Paket 7d BP_AshWolf; Biss aus AC_AshWolf · Frage 3a: das ist der Wolf
 gegner,Ash_Wolf,Damage,0,
 gegner,AC_AshBandit,ChargeDamage,30,Ansturm Anführer (Handtest 04.10.: 40 → 30)
 gegner,AC_AshBandit,FleeBelowHealth,0.25,Flucht unter Anteil Leben
 gegner,AC_AshBandit,WehrlosBelowHealth,0.25,einmal 4 s wehrlos; steht fest im DSL add_bandit.mjs (WehrlosPruefen)
 gegner,AC_AshWolf,BiteDamage,20,Wolf Paket 7d; create_wolf.py AW_VALUES
 gegner,AC_AshWolf,FleeBelowHealth,0.25,
-tier,WolfEinzel,MaxHealth,120,Wolf; create_tiere.py TIERE
+tier,WolfEinzel,MaxHealth,120,Wolf; create_tiere.py TIERE · ENTFÄLLT (Frage 3a): Klasse BP_AshAnimal_WolfEinzel im Editor entfernen; Werte bis dahin unverändert
 tier,WolfEinzel,BiteDamage,25,
 tier,Alphawolf,MaxHealth,300,Alphawolf; create_tiere.py TIERE
 tier,Alphawolf,BiteDamage,40,
@@ -333,7 +347,7 @@ kampf,Schwert,Faktor_WH,2,
 kampf,Schwert,Faktor_WLauf,1.3,
 kampf,Schwert,Faktor_WKonter,1.5,
 kampf,Schwert,LadeBonus,1,Aufladen × (1 + Bonus × Anteil); Aufladen aus (S7even 24.10.)
-spieler,Character_Player_Base,MaxHealth,100,ESRPG-Grundwerte (DT_AttributesPresets)
+spieler,Character_Player_Base,MaxHealth,100,ESRPG-Grundwerte (DT_AttributesPresets) · Frage 2a: von Ash geschrieben
 spieler,Character_Player_Base,HealthRegeneration,0,
 spieler,Character_Player_Base,Damage,5,
 spieler,Character_Player_Base,CriticalChance,0.05,
