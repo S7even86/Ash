@@ -71,15 +71,12 @@ FORMEN = {
     "roofendr": dict(teil="RoofEnd_R", de="Dachende rechts", en="Roof End Right", gruppe="dach", faktor=0.5, eltern="Fence", dock="AshRoofEndRSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
     "roofoverhang": dict(teil="RoofOverhang", de="Dachüberstand", en="Roof Overhang", gruppe="dach", faktor=0.5, eltern="Roof", dock="AshRoofOverhangSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Roof', 'Ceiling', 'CeilingTri', 'Fence'], snap_ohne=['RoofSocket', 'TopRoofSocket']),
     "roofoverhangv2": dict(teil="RoofOverhang2", de="Dachüberstand Variante 2", en="Roof Overhang Variant 2", gruppe="dach", faktor=0.5, eltern="Roof", dock="AshRoofOverhangSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Roof', 'Ceiling', 'CeilingTri', 'Fence'], snap_ohne=['RoofSocket', 'TopRoofSocket']),
-    "pillar01": dict(teil="Pillar", de="Pfeiler", en="Pillar", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshPillarSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop']),
-    "pillar02": dict(teil="Pillar2", de="Pfeiler Variante 2", en="Pillar Variant 2", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshPillarSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop']),
+    "pillar01": dict(teil="Pillar", de="Pfeiler", en="Pillar", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshPillarSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Foundation']),
     # 03.11. Nachtest Punkt 7 (S7even mit dem Koordinator): Balken 1/2/3 m aus dem Pfosten-Modell, senkrecht oder waagrecht (Andockpunkt bzw. Mausrad).
     # Teilname mit „Pillar“: das Herstellen-Fenster sortiert ihn so zu den Kleinteilen (add_windows.mjs GroupOf). Fundament im Prüffeld egal (unter einen Pfosten an der Fundament-Ecke).
     "beam1": dict(teil="PillarBeam1", de="Balken 1 m", en="Beam 1 m", gruppe="klein", faktor=0.1, eltern="Fence", dock="AshBalken1Socket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Foundation']),
     "beam2": dict(teil="PillarBeam2", de="Balken 2 m", en="Beam 2 m", gruppe="klein", faktor=0.2, eltern="Fence", dock="AshBalken2Socket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Foundation']),
     "beam3": dict(teil="PillarBeam3", de="Balken 3 m", en="Beam 3 m", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBalken3Socket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Foundation']),
-    "pillararc01": dict(teil="Brace", de="Kopfband", en="Brace", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBraceSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Ceiling', 'CeilingTri', 'Roof'], drehen=0),
-    "pillararc02": dict(teil="Brace2", de="Kopfband Variante 2", en="Brace Variant 2", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBraceSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Ceiling', 'CeilingTri', 'Roof'], drehen=0),
     "border": dict(teil="Border", de="Randleiste", en="Edge Trim", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBorderSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
     "border01": dict(teil="Border1", de="Randleiste 1", en="Edge Trim 1", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBorderSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
     "border02": dict(teil="Border2", de="Randleiste 2", en="Edge Trim 2", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBorderSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
@@ -124,12 +121,9 @@ MESH = {
     "foundation": {"Prim": "SM_Primitive_Foundation", "Holz": "SM_Wood_Foundation", "Stein": "SM_Stone_Foundation"},
     "foundationtri": {"Prim": "SM_Primitive_Foundation_Tri", "Holz": "SM_Wood_Foundation_Tri", "Stein": "SM_Stone_Foundation_Tri"},
     "pillar01": {"Prim": "SM_Primitive_Pillar_01", "Holz": "SM_Wood_Pillar_01", "Stein": "SM_Stone_Pillar_01"},
-    "pillar02": {"Prim": "SM_Primitive_Pillar_02", "Holz": "SM_Wood_Pillar_02", "Stein": "SM_Stone_Pillar_02"},
     "beam1": {"Prim": "SM_Primitive_Pillar_01", "Holz": "SM_Wood_Pillar_01", "Stein": "SM_Stone_Pillar_01"},
     "beam2": {"Prim": "SM_Primitive_Pillar_01", "Holz": "SM_Wood_Pillar_01", "Stein": "SM_Stone_Pillar_01"},
     "beam3": {"Holz": "SM_Wood_Pillar_01"},
-    "pillararc01": {"Holz": "SM_Wood_Pillar_Arc_01"},
-    "pillararc02": {"Holz": "SM_Wood_Pillar_Arc_02"},
     "railings": {"Prim": "SM_Primitive_Railings", "Holz": "SM_Wood_Railings", "Stein": "SM_Stone_Railings"},
     "railingsv2": {"Prim": "SM_Primitive_Railings_V2"},
     "ramp": {"Prim": "SM_Primitive_Ramp", "Holz": "SM_Wood_Ramp", "Stein": "SM_Stone_Ramp"},
@@ -197,9 +191,7 @@ ANDOCK = {
                    'AshStairsSocket': [(0, 236.6, -143, 90), (204.9, -118.3, -143, -30), (-204.9, -118.3, -143, 210)],
                    'AshStairsHalfSocket': [(0, 236.6, 10, 90), (204.9, -118.3, 10, -30), (-204.9, -118.3, 10, 210)],
                    'StairsSocket': [(0, 236.6, -143, 90), (204.9, -118.3, -143, -30), (-204.9, -118.3, -143, 210)]},
-    'pillar01': {'AshPillarSocket': [(0, 0, 300, 0)], 'AshBraceSocket': [(1, 0, 300, 0), (0, 1, 300, 90), (-1, 0, 300, 180), (0, -1, 300, -90)],   # 03.11. Handtest Punkt 7: je Richtung 1 cm versetzt, sonst gewinnt immer die erste
-                 'CeilingSocket': [(150, 150, 300, 0), (150, -150, 300, 0), (-150, 150, 300, 0), (-150, -150, 300, 0)]},
-    'pillar02': {'AshPillarSocket': [(0, 0, 300, 0)], 'AshBraceSocket': [(1, 0, 300, 0), (0, 1, 300, 90), (-1, 0, 300, 180), (0, -1, 300, -90)],   # 03.11. Handtest Punkt 7: je Richtung 1 cm versetzt, sonst gewinnt immer die erste
+    'pillar01': {'AshPillarSocket': [(0, 0, 300, 0)],   # 03.11. zweiter Nachtest: Kopfbänder gestrichen (S7even)
                  'CeilingSocket': [(150, 150, 300, 0), (150, -150, 300, 0), (-150, 150, 300, 0), (-150, -150, 300, 0)]},
     'wall': {'AshRoofOverhangSocket': [(150, 0, 150, -90), (-150, 0, 150, 90)]},
     'wallv2': {'AshRoofOverhangSocket': [(150, 0, 150, -90), (-150, 0, 150, 90)]},
@@ -250,10 +242,9 @@ for _f in ('ramp', 'ramphalf', 'rampdouble'):
     ANDOCK[_f] = {'RampSocket': [(0, -300, 311, 0)]}
 # 03.11. Nachtest Punkt 7: Pfosten, Kopfband, Balken. Ein Balken liegt wie ein Pfosten (Fuß im Ursprung, Länge nach +z); waagrecht = Neigung −90 (5. Wert).
 # Je Kind-Andockart (Pfosten und die drei Balken) ein Punkt am oberen Ende (geht in gleicher Lage weiter, senkrecht wie waagrecht) und einer darunter (3 cm Luft gegen Kreise).
-# Waagrecht am Pfostenkopf in vier Richtungen (5 cm zur Seite, sonst gewinnt bei Gleichstand der erste), Oberkante bündig mit dem Pfostenkopf; an der Kopfband-Spitze.
+# Waagrecht am Pfostenkopf in vier Richtungen (5 cm zur Seite, sonst gewinnt bei Gleichstand der erste), Oberkante bündig mit dem Pfostenkopf.
 BALKEN_LAENGE = {'AshPillarSocket': 300, 'AshBalken1Socket': 100, 'AshBalken2Socket': 200, 'AshBalken3Socket': 300}
-REICHWEITE = {'pillararc01': 100, 'pillararc02': 200}
-for _f, _l in (('pillar01', 300), ('pillar02', 300), ('beam1', 100), ('beam2', 200), ('beam3', 300)):
+for _f, _l in (('pillar01', 300), ('beam1', 100), ('beam2', 200), ('beam3', 300)):   # 03.11.: Kopfbänder und Pfeiler Variante 2 gestrichen (S7even)
     _a = ANDOCK.setdefault(_f, {})
     for _d, _k in BALKEN_LAENGE.items():
         _a.setdefault(_d, [])
@@ -262,8 +253,6 @@ for _f, _l in (('pillar01', 300), ('pillar02', 300), ('beam1', 100), ('beam2', 2
         _a[_d].append((0, 0, -_k - 3, 0))
         if _f.startswith('pillar'):
             _a[_d] += [(5, 0, _l - 24, 0, -90), (0, 5, _l - 24, 90, -90), (-5, 0, _l - 24, 180, -90), (0, -5, _l - 24, -90, -90)]
-for _f, _r in REICHWEITE.items():
-    ANDOCK[_f] = {_d: [(_r - 1, 0, -24, 0, -90)] for _d in BALKEN_LAENGE}
 # 03.11. Nachtest: Wand an Wand seitlich (Wand liegt längs x), 3 cm höher als bündig gegen Kreise; Dachecke an der Wand wie ein Dach (RoofSocket der Wand),
 # an der Decke wie ein Dach auf der Decke; das Mausrad dreht sie dort (AshEckeDrehen, Tools/setup_dach_andock.py).
 for _f in ('wall', 'wallv2', 'wallwindow', 'wallwindowv2', 'wallwindowlarge', 'wallwindowarc', 'doorway', 'doorwayarc', 'fencefoundation'):
@@ -313,10 +302,7 @@ KOLLISION = {
     'roof': ((0, 0, 0), (130, 135, 10)),
     'roofv2': ((0, 0, 0), (130, 135, 10)),
     'pillar01': ((1.2, -0.2, 211.2), (19.9, 19.4, 61.2)),
-    'pillar02': ((1.4, -1.3, 211.2), (21.0, 21.3, 61.2)),
     # 03.11. Nachtest Punkt 7 („nur ein Brace je Pfosten“): Prüffeld beginnt erst außerhalb des Pfostens (25 cm), sonst trafen sich die Felder zweier Kopfbänder im Pfosten
-    'pillararc01': ((56.8, -0.2, -61.6), (31.8, 17.2, 48.9)),   # verkleinert mit dem Kopfband
-    'pillararc02': ((101.6, -0.4, -112.4), (76.6, 17.4, 89.8)),
     # Balken: schmal längs der Achse, frei bis 30 cm von beiden Enden (Halter am Fuß, Gegenpfosten am Ende)
     # 03.11. Nachtest Punkt 16: halbe Rampe (Lauffläche −70 bis 96): Prüffeld über dem Fuß, sonst traf es das Fundament, auf dem sie steht
     'ramphalf': ((0, 0, 15), (130, 130, 60)),
@@ -588,11 +574,6 @@ KORREKTUR = {
     ('pillar01', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('pillar01', 'Holz'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('pillar01', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('pillar02', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('pillar02', 'Holz'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('pillar02', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('pillararc01', 'Holz'): ((0.9259, 1, 0.9259), (0, 0, -121.3), (0, 0, 0)),   # 03.11.: Reichweite 108 -> 100 cm
-    ('pillararc02', 'Holz'): ((0.9217, 1, 0.9217), (0, 0, -222.1), (0, 0, 0)),   # 03.11.: Reichweite 217 -> 200 cm
     # Balken: Pfosten-Modell (306 hoch, Fuß bei −3) auf 100/200/300 cm, Ursprung am Fuß, liegt senkrecht wie der Pfosten
     ('beam1', 'Prim'): ((1, 1, 0.3261), (0, 0, 0.85), (0, 0, 0)),
     ('beam2', 'Prim'): ((1, 1, 0.6521), (0, 0, 1.70), (0, 0, 0)),
@@ -629,12 +610,12 @@ def korrektur(form, stufe):
 
 def _pruefen():
     paare = teile()
-    assert len(paare) == 129, len(paare)
-    assert sum(s == "Prim" for _, s in paare) == 46 and sum(s == "Holz" for _, s in paare) == 42 and sum(s == "Stein" for _, s in paare) == 41
-    assert len(FORMEN) == 61 and set(FORMEN) == set(MESH)
+    assert len(paare) == 124, len(paare)
+    assert sum(s == "Prim" for _, s in paare) == 45 and sum(s == "Holz" for _, s in paare) == 39 and sum(s == "Stein" for _, s in paare) == 40
+    assert len(FORMEN) == 58 and set(FORMEN) == set(MESH)
     namen = [gegenstand(f, s) for f, s in paare]
-    assert len(set(namen)) == 129, "doppelte Gegenstandsnamen"
-    assert len({FORMEN[f]["teil"] for f in FORMEN}) == 61, "doppelter Teilname (Klassen)"
+    assert len(set(namen)) == 124, "doppelte Gegenstandsnamen"
+    assert len({FORMEN[f]["teil"] for f in FORMEN}) == 58, "doppelter Teilname (Klassen)"
     # Kosten nach Entwurf §1/§2
     assert kosten("wall", "Prim") == {"Ash_Stick": 4, "Ash_Straw": 6, "Component_Fiber": 2}
     assert kosten("wall", "Holz") == {"Component_Wood": 4, "Ash_Straw": 1, "Component_Fiber": 1}
@@ -663,7 +644,7 @@ def _pruefen():
     assert naechste("wall", "Prim") == ("wall", "Holz") and naechste("wall", "Holz") == ("wall", "Stein") and naechste("wall", "Stein") is None
     assert naechste("wallv2", "Prim") == ("wall", "Holz")                        # V2 -> Grundform der nächsten Stufe
     assert naechste("window", "Prim") == ("window", "Stein")                     # Holz hat kein einfaches Fenster
-    assert naechste("windowl", "Holz") is None and naechste("pillararc01", "Holz") is None
+    assert naechste("windowl", "Holz") is None
     assert aufwertkosten("wall", "Prim") == {"Component_Wood": 4}
     assert aufwertkosten("wall", "Holz") == {"Component_Stone": 4}              # wie heute Modular_Stone_Wall
     assert aufwertzeile("wall", "Holz") == "Modular_Stone_Wall" and aufwertzeile("wall", "Prim") == "Ash_Upgrade_Prim_Wall"

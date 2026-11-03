@@ -11921,22 +11921,6 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Build_Prim_Pillar2"
-				},
-				"LootChance": 1,
-				"MinAmount": 10,
-				"MaxAmount": 10,
-				"MinCharges": -1,
-				"MaxCharges": -1,
-				"MinDurability": -1,
-				"MaxDurability": -1,
-				"MinDecay": -1,
-				"MaxDecay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Ash_Build_Prim_PillarBeam1"
 				},
 				"LootChance": 1,
@@ -12539,22 +12523,6 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Build_Pillar2"
-				},
-				"LootChance": 1,
-				"MinAmount": 10,
-				"MaxAmount": 10,
-				"MinCharges": -1,
-				"MaxCharges": -1,
-				"MinDurability": -1,
-				"MaxDurability": -1,
-				"MinDecay": -1,
-				"MaxDecay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Ash_Build_PillarBeam1"
 				},
 				"LootChance": 1,
@@ -12588,38 +12556,6 @@
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Ash_Build_PillarBeam3"
-				},
-				"LootChance": 1,
-				"MinAmount": 10,
-				"MaxAmount": 10,
-				"MinCharges": -1,
-				"MaxCharges": -1,
-				"MinDurability": -1,
-				"MaxDurability": -1,
-				"MinDecay": -1,
-				"MaxDecay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Build_Brace"
-				},
-				"LootChance": 1,
-				"MinAmount": 10,
-				"MaxAmount": 10,
-				"MinCharges": -1,
-				"MaxCharges": -1,
-				"MinDurability": -1,
-				"MaxDurability": -1,
-				"MinDecay": -1,
-				"MaxDecay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Build_Brace2"
 				},
 				"LootChance": 1,
 				"MinAmount": 10,
@@ -13190,22 +13126,6 @@
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Ash_Build_Stone_Pillar"
-				},
-				"LootChance": 1,
-				"MinAmount": 10,
-				"MaxAmount": 10,
-				"MinCharges": -1,
-				"MaxCharges": -1,
-				"MinDurability": -1,
-				"MaxDurability": -1,
-				"MinDecay": -1,
-				"MaxDecay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Build_Stone_Pillar2"
 				},
 				"LootChance": 1,
 				"MinAmount": 10,

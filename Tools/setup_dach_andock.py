@@ -172,7 +172,7 @@ GELAENDE = '''(fn AshPlatzGelaende (Eltern)
       (if (not (BuildingObject|Base|CheckBuildCollisions a))
         (return false))))
   (return true))'''
-for form in ("wall", "wallv2", "wallwindow", "wallwindowv2", "wallwindowlarge", "wallwindowarc", "doorway", "doorwayarc", "fencefoundation", "pillar01", "pillar02", "beam1", "beam2", "beam3"):
+for form in ("wall", "wallv2", "wallwindow", "wallwindowv2", "wallwindowlarge", "wallwindowarc", "doorway", "doorwayarc", "fencefoundation", "pillar01", "beam1", "beam2", "beam3"):
     bp = unreal.load_asset(klasse(form))
     with tool_raising_exceptions():
         funktion(bp, "AshPlatzGelaende", [("Eltern", '(PinCategory="bool")')], [("Ja", '(PinCategory="bool")')], GELAENDE)

@@ -32,6 +32,7 @@ Der Teil Bauteile ist gebaut, alle Prüfungen sind grün. Offen ist der Handtest
   - Punkt 16: Ganze Rampe 311 cm auf 300 cm = 46°, die Figur läuft bis 44,8°. ESRPG-Rampen haben nur Punkte an Fundament-Kanten und dreht sie nicht mit dem Mausrad; die halbe Rampe nutzte die Punkte der ganzen (lag dann zu hoch). Beim Fundament hieß das geerbte Bauteil schon `RampSocket1`, ein neuer Punkt hätte den ESRPG-Kantenpunkt überschrieben.
   - Punkt 4: Dachecken hatten nur Punkte am Dach.
   - Prüfung `nachtest Prim|Holz|Stein` (jedes Teil mit voller Vorschau, FinishBuild, Lage, Lauftest), `formen Holz 1/2, 2/2`, `andock Holz` PASSED.
+- Nach dem zweiten Nachtest (03.11. nachmittags, S7even: Kopfband und Balken passen optisch nicht, zu viele Teile): Kopfbänder und Pfeiler Variante 2 gestrichen (`Tools/ash_tables/kopfband_weg.py`, Listen neu eingespielt), Pfeiler bleibt der 3-m-Teil, Balken 1/2/3 m bleiben. Prüfung `pfosten Prim|Holz|Stein` setzt an jedem Andockpunkt jedes Kind (Holz 79 Schritte), dazu klassen, tabelle, check_build_items, check_crafting_lists, check_build_refund, saveids PASSED.
 
 ## Geprüft
 Alle Läufe am 02.11., jeder einzeln, Editor-Play auf `L_AshTests_V2`. Nach dem letzten Umbau liefen `klassen`, `treppe Holz`, `treppe2 Holz`, `decke`, `setzen`, `zielen`, `kette Holz`. Alle übrigen Einträge, auch `treppe` Stein und Stroh, `tuer`, `laden`, `koopbau`, stammen vom Stand davor; die Tür-Klassen hat der letzte Umbau nicht berührt.

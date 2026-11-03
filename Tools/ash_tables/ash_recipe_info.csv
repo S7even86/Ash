@@ -116,10 +116,6 @@ Ash_Recipe_Build_RoofOverhang,1,Holz,1,Start,2.0,Einfach,Workbench,g04
 Ash_Recipe_Build_Prim_RoofOverhang2,1,Holz,1,Start,2.0,Einfach,Character,g04
 Ash_Recipe_Build_Prim_Pillar,1,Holz,1,Start,2.0,Einfach,Character,g04
 Ash_Recipe_Build_Pillar,1,Holz,1,Start,2.0,Einfach,Workbench,g04
-Ash_Recipe_Build_Prim_Pillar2,1,Holz,1,Start,2.0,Einfach,Character,g04
-Ash_Recipe_Build_Pillar2,1,Holz,1,Start,2.0,Einfach,Workbench,g04
-Ash_Recipe_Build_Brace,1,Holz,1,Start,2.0,Einfach,Workbench,g04
-Ash_Recipe_Build_Brace2,1,Holz,1,Start,2.0,Einfach,Workbench,g04
 Ash_Recipe_Build_Prim_Border,1,Holz,1,Start,2.0,Einfach,Character,g04
 Ash_Recipe_Build_Prim_Door,1,Holz,1,Start,2.0,Einfach,Character,g04
 Ash_Recipe_Build_Door,1,Holz,1,Start,2.0,Einfach,Workbench,g04
@@ -189,7 +185,6 @@ Ash_Recipe_Build_Stone_RoofEnd_L,2,Holz,2,Beruf,10.0,Einfach,MasonBench,g06
 Ash_Recipe_Build_Stone_RoofEnd_R,2,Holz,2,Beruf,10.0,Einfach,MasonBench,g06
 Ash_Recipe_Build_Stone_RoofOverhang,2,Holz,2,Beruf,10.0,Einfach,MasonBench,g06
 Ash_Recipe_Build_Stone_Pillar,2,Holz,2,Beruf,10.0,Einfach,MasonBench,g06
-Ash_Recipe_Build_Stone_Pillar2,2,Holz,2,Beruf,10.0,Einfach,MasonBench,g06
 Ash_Recipe_Build_Stone_Border1,2,Holz,2,Beruf,10.0,Einfach,MasonBench,g06
 Ash_Recipe_Build_Stone_Border2,2,Holz,2,Beruf,10.0,Einfach,MasonBench,g06
 Ash_Recipe_Build_Stone_Door,2,Holz,2,Beruf,10.0,Einfach,MasonBench,g06

@@ -55,3 +55,11 @@ Die vier im ersten Nachtest offenen Punkte. Auf der Seite eigene Knöpfe (m7, m1
 | 15 | Wand am Fundament-Rand | Wooden Wall seitlich neben eine Wand, darunter eine weitere | Seitlich rastet ein (3 cm höher); unter der freien Wand grün, darf ins Gelände; auf dem Fundament bleibt sie rot |
 | 16 | Fundament, Decke | Wooden Ramp hinauflaufen; Ramp und Half Ramp auf Foundation und Ceiling (Mausrad), Half Ramp an Ränder | Figur läuft hinauf; auf der Fläche steigt die Rampe zum nächsten Geschoss und dreht in vier Richtungen |
 | 4 | Wand, Decke | Wooden Roof Corner Outer und Inner oben an eine Wand und auf eine Decke, Mausrad | rastet ein wie ein Dach, dreht in vier Richtungen |
+
+## Pfosten und Balken 03.11.2026 (ersetzt die Kopfband-Teile von Punkt 7)
+
+S7even nach dem zweiten Nachtest: Kopfbänder (Wooden Brace, Variant 2) und Pillar Variant 2 aller Stufen sind gestrichen; die Zeilen 7 der Nachtests oben entfallen. Knopf q7 auf der Seite.
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 7 | Fundament-Ecke | Wooden Pillar, dann Wooden Beam 1/2/3 m und Pillar oben, darunter, an alle vier Seiten des Kopfs, am Balkenende; zwei Pfeiler 3 m mit Wooden Beam 3 m verbinden; Thatch und Stone Pillar mit Beam 1 m und 2 m | An jedem Ende und jeder Seite grün, waagrecht oben bündig mit dem Kopf, darunter ins Gelände; keine Kopfbänder und Pillar Variant 2 mehr in Kisten und Herstellen-Fenster |

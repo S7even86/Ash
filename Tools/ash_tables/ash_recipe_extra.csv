@@ -155,11 +155,6 @@ Ash_Recipe_Build_Prim_RoofOverhang2,g04,Character
 Ash_Recipe_Build_Prim_Pillar,g04,Character
 Ash_Recipe_Build_Pillar,g04,Workbench
 Ash_Recipe_Build_Stone_Pillar,g06,MasonBench
-Ash_Recipe_Build_Prim_Pillar2,g04,Character
-Ash_Recipe_Build_Pillar2,g04,Workbench
-Ash_Recipe_Build_Stone_Pillar2,g06,MasonBench
-Ash_Recipe_Build_Brace,g04,Workbench
-Ash_Recipe_Build_Brace2,g04,Workbench
 Ash_Recipe_Build_Prim_Border,g04,Character
 Ash_Recipe_Build_Stone_Border1,g06,MasonBench
 Ash_Recipe_Build_Stone_Border2,g06,MasonBench

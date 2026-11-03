@@ -349,7 +349,7 @@ else:
                  (9.0, lambda: pruefe_stufe(welten()[1], "prim_wand", "wall", "Holz", "Gast")),
                  (9.5, vorschau_gast),
                  (11.0, None)]
-    elif TEIL in ("setzen", "decke", "zielen", "einrasten", "kette", "formen", "koopbau", "rueckgabe", "laden", "leistung", "treppe", "treppe2", "tuer", "andock", "kartenladen", "erkunden", "nachtest"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
+    elif TEIL in ("setzen", "decke", "zielen", "einrasten", "kette", "formen", "koopbau", "rueckgabe", "laden", "leistung", "treppe", "treppe2", "tuer", "andock", "kartenladen", "erkunden", "nachtest", "pfosten"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
         def grund(stufe="Holz"):   # Fundament auf freier, ebener Stelle nahe dem Prüfpunkt im Hof Bauen: die Karte ändert sich, ein fester Ort wäre bald bebaut
             w = welten()[0]
 
@@ -689,23 +689,23 @@ else:
         # Dachende auch am oberen Dach
         def e_gelaender():
             st["fund"] = naechstes("foundation", st["fund_ort"])
-            soll(vorschau("pillar02", "Holz", punkte(st["fund"], "AshPillarSocket")[0]), "Kontrolle: pillar02 auf der Ecke ohne Geländer setzbar")
+            soll(vorschau("pillar01", "Holz", punkte(st["fund"], "AshPillarSocket")[0]), "Kontrolle: pillar01 auf der Ecke ohne Geländer setzbar")
             bauen("railings", "Holz", nach(st["fund"], "WallSocket", 0, 150), st["fund"])
             bauen("railings", "Holz", nach(st["fund"], "WallSocket", 0, -150), st["fund"])
             st["wand_tf"] = nach(st["fund"], "WallSocket", 150, 0)
             bauen("wall", "Holz", st["wand_tf"], st["fund"])
 
         def e_pfeiler():
-            for form in ("pillar01", "pillar02"):
+            for form in ("pillar01",):
                 for i, tf in enumerate(punkte(st["fund"], "AshPillarSocket")):
                     soll(vorschau(form, "Holz", tf), f"{form} auf Fundament-Ecke {i + 1} neben Geländer setzbar")
             st["pf_tf"] = nach(st["fund"], "AshPillarSocket", -150, -150)   # weit weg von Wand und Dach
-            bauen("pillar02", "Holz", st["pf_tf"], st["fund"])
+            bauen("pillar01", "Holz", st["pf_tf"], st["fund"])
 
         def e_dach():
             st["wand"] = naechstes("wall", st["wand_tf"].translation, 5.0)
-            soll(naechstes("pillar02", st["pf_tf"].translation, 5.0) is not None, "Pfeiler steht neben dem Geländer")
-            soll(not vorschau("pillar02", "Holz", st["pf_tf"]), "zweiter Pfeiler auf derselben Ecke gesperrt")
+            soll(naechstes("pillar01", st["pf_tf"].translation, 5.0) is not None, "Pfeiler steht neben dem Geländer")
+            soll(not vorschau("pillar01", "Holz", st["pf_tf"]), "zweiter Pfeiler auf derselben Ecke gesperrt")
             soll(vorschau("railings", "Holz", nach(st["fund"], "WallSocket", -150, 0)), "Geländer neben dem stehenden Pfeiler setzbar")
             st["dach_tf"] = punkte(st["wand"], "RoofSocket")[0]
             bauen("roof", "Holz", st["dach_tf"], st["wand"])
@@ -713,7 +713,7 @@ else:
         def e_schraege():
             d = st["dach"] = naechstes("roof", st["dach_tf"].translation, 5.0)
             soll(d is not None, "Dach auf der Wand steht")
-            for form in ("pillar01", "pillar02"):   # 01.11. Durchsicht: Prüffeld der Säule endet unter der Traufe des Holz-Dachs
+            for form in ("pillar01",):   # 01.11. Durchsicht: Prüffeld der Säule endet unter der Traufe des Holz-Dachs
                 for dy in (150, -150):
                     soll(vorschau(form, "Holz", nach(st["fund"], "AshPillarSocket", 150, dy)), f"{form} nachträglich unter der Traufe (Ecke {dy}) setzbar")
             z = d.get_actor_location().z
@@ -857,7 +857,6 @@ else:
 
         def k4():
             pf, tr, tu, fe = k_steht("Pfeiler"), k_steht("Treppe"), k_steht("Türrahmen"), k_steht("Fensterwand")
-            k_klein("AshBraceSocket", pf, "Kopfband")
             k_klein("AshStairsRailingSocket", tr, "Treppengeländer")
             k_setze("Tür", "door", dockpunkt(tu, "DoorSocket"), tu)
             if S == "Holz":
@@ -927,8 +926,6 @@ else:
                 return dockpunkt(st["dach"], dock), st["dach"]
             if dock == "AshRoofOverhangSocket":
                 return dockpunkt(st["wand"], dock), st["wand"]
-            if dock == "AshBraceSocket":
-                return dockpunkt(st["pf"], dock), st["pf"]
             if dock in ("RoofSocket", "CeilingSocket", "TriangleCeilingSocket"):
                 return dockpunkt(st["wand2"], dock), st["wand2"]
             raise RuntimeError(f"{form}: Andockart {dock}?")
@@ -967,7 +964,7 @@ else:
                     bau(welten()[0]).call_method("TryDestruct", (z if h_ else a,))
             return f
 
-        # Teil „andock <Stufe>“ (Handtest 03.11., Punkte 2, 4, 7, 15, 16): die neuen Andockpunkte. Kopfband an allen vier Pfeilerseiten, Dreiecksdach dreht am Dach mit dem Mausrad,
+        # Teil „andock <Stufe>“ (Handtest 03.11., Punkte 2, 4, 7, 15, 16): die neuen Andockpunkte. Dreiecksdach dreht am Dach mit dem Mausrad,
         # Treppe auf Treppe (fällt mit der unteren), Überstand an beiden Traufen der Dachecke, Wand unter einer Wand gehalten, Rampe oben auf Wand, Rampe und Decke
         def a_halt(form, tf):   # nur die Stütze: an Wand-Unterkante und Decke liegt der Prüfbereich an Nachbarteilen, das prüft der Handtest
             b_ = bau(welten()[0])
@@ -985,23 +982,10 @@ else:
             def f():
                 b_ = bau(welten()[0])
                 b_.call_method("CancelBuild")
-                if (form, S) not in teile():   # Kopfband gibt es nur in Holz
+                if (form, S) not in teile():
                     return
                 b_.call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, S)),))
             return f
-
-        def a1():
-            b_ = bau(welten()[0])
-            v = b_.get_editor_property("BuildingObject")
-            if ("pillararc01", S) in teile():
-                soll(v is not None, f"Vorschau {bauzeile('pillararc01', S)}")
-            else:
-                v = None
-            for q in (punkte(st["pf"], "AshBraceSocket") if v else []):
-                g_ = q.rotation.rotator().yaw
-                hit = q.translation + unreal.Vector(math.cos(math.radians(g_)) * 40.0, math.sin(math.radians(g_)) * 40.0, 0.0)
-                t_ = v.call_method("GetSnapTransform", (st["pf"], 0.0, hit, False, True))
-                soll((t_.translation - q.translation).length() < 0.5 and abs((t_.rotation.rotator().yaw - g_ + 180) % 360 - 180) < 1.0, f"Kopfband Seite {g_:.0f}: rastet bei Gier {t_.rotation.rotator().yaw:.0f}")
 
         def a1b():
             b_ = bau(welten()[0])
@@ -1118,8 +1102,6 @@ else:
 
         def n1():
             w2 = st["wand2"]
-            for i, q in enumerate(punkte(st["pf"], "AshBraceSocket")):   # Punkt 7: Kopfband an allen vier Seiten
-                n_setzen(f"Kopfband {i + 1}", "pillararc01", q, st["pf"])
             seite = max((t for t in punkte(st["wand"], "WallSocket") if abs(t.translation.z - st["wand"].get_actor_location().z) < 10.0),
                         key=lambda t: (t.translation - st["dach"].get_actor_location()).length())   # Punkt 15: Wand an Wand seitlich
             n_setzen("Wand seitlich", "wall", seite, st["wand"])
@@ -1149,7 +1131,7 @@ else:
             ok = (abs(d.z) < 3.0 and abs((d.x ** 2 + d.y ** 2) ** 0.5 - laenge) < 3.0) if waagrecht else (abs(d.z - laenge) < 3.0)
             soll(ok, f"{name_}: {'waagrecht' if waagrecht else 'senkrecht'}, Ende {[round(x) for x in d.to_tuple()]} vom Fuß")
 
-        def nb():   # Balken: waagrecht am Pfeilerkopf nach außen, an der Kopfband-Spitze, senkrecht oben, unter dem Pfeiler ins Gelände
+        def nb():   # Balken: waagrecht am Pfeilerkopf nach außen, senkrecht oben, unter dem Pfeiler ins Gelände
             p2 = naechstes("pillar01", st["n_p2"].translation, 5.0)
             soll(p2 is not None, "zweiter Pfeiler steht")
             if p2:
@@ -1157,22 +1139,17 @@ else:
                 n_setzen("Balken senkrecht auf dem Pfeiler", "beam2", n_punkt(p2, "AshBalken2Socket", oben=True), p2)
                 n_setzen("Balken unter dem Pfeiler", "beam1", n_punkt(p2, "AshBalken1Socket", oben=False), p2)
                 n_setzen("Pfeiler waagrecht am Pfeilerkopf", "pillar01", n_punkt(p2, "AshPillarSocket", (0, 1)), p2)
-            kb = next((a for n, (f_, tf) in st.get("n", {}).items() if n.startswith("Kopfband") for a in [naechstes(f_, tf.translation, 5.0)]
-                       if a and a.get_actor_forward_vector().x < -0.9), None)   # Kopfband nach −x (außen)
-            if kb:
-                n_setzen("Balken an der Kopfband-Spitze", "beam1", punkte(kb, "AshBalken1Socket")[0], kb)
             ws = n_steht("Wand seitlich")   # Punkt 15 (S7even A): Wand unter einer frei stehenden Wand, darf ins Gelände ragen
             if ws:
                 n_setzen("Wand unter der Wand", "wall", min(punkte(ws, "WallSocket"), key=lambda t: t.translation.z), ws)
 
         def nb2():
-            b1 = n_steht("Balken an der Kopfband-Spitze")
+            b1 = n_steht("Balken waagrecht am Pfeilerkopf")
             if b1:
                 n_setzen("Balken am Balkenende", "beam1", punkte(b1, "AshBalken1Socket")[0], b1)
             n_lage("Balken waagrecht am Pfeilerkopf", 300 if S == "Holz" else 200, True)
             n_lage("Balken senkrecht auf dem Pfeiler", 200, False)
             n_lage("Balken unter dem Pfeiler", 100, False)
-            n_lage("Balken an der Kopfband-Spitze", 100, True)
             n_lage("Pfeiler waagrecht am Pfeilerkopf", 300, True)
 
         def n_mitte(a, d):   # Punkt auf der Fläche: waagrecht in der Mitte, oberhalb
@@ -1245,6 +1222,66 @@ else:
                 unreal.unregister_slate_post_tick_callback(st.pop("schub"))
             soll(st.get("oben") is not None, f"Figur läuft die Rampe hinauf aufs Fundament ({st.get('oben') or 0:.0f} über der Oberkante)")
 
+        # Teil „pfosten <Stufe>“ (03.11., S7even: „an jedem Ende und jeder Richtung prüfen, dass sie da sind und sich mit echtem Setzen treffen lassen“):
+        # Pfeiler an der Fundament-Ecke; je Andockpunkt (oben, unten, vier Richtungen am Kopf) jedes Kind dieser Stufe als Vorschau mit Platz und Halt.
+        # Dann je Balken einer waagrecht am Kopf, einer senkrecht oben, einer darunter: an deren Enden wieder jedes Kind.
+        P_KINDER = [(FORMEN[f]["dock"], f) for f in ("pillar01", "beam1", "beam2", "beam3") if (f, S) in teile()]
+        P_LAENGE = {"pillar01": 300, "beam1": 100, "beam2": 200, "beam3": 300}
+
+        def p_art(a, t):   # Lage eines Andockpunkts in Teil-Koordinaten: oben / unten / waagrecht nach x, y
+            l = a.get_actor_transform().inverse_transform_location(t.translation)
+            if abs(t.rotation.rotator().pitch) > 45.0:
+                return "waagrecht " + ("+x" if l.x > 2 else "-x" if l.x < -2 else "+y" if l.y > 2 else "-y")
+            return "oben" if l.z > 0 else "unten"
+
+        def p1():
+            f = st["fund"] = naechstes("foundation", st["fund_ort"])
+            st["p_tf"] = nach(f, "AshPillarSocket", -150, 150)
+            bauen("pillar01", S, st["p_tf"], f)
+
+        def p2():
+            pf = st["p"] = naechstes("pillar01", st["p_tf"].translation, 5.0)
+            soll(pf is not None, "Pfeiler steht")
+            if not pf:
+                return
+            for d, kind in P_KINDER:
+                pts = punkte(pf, d)
+                arten = sorted(p_art(pf, t) for t in pts)
+                soll(arten == sorted(["oben", "unten", "waagrecht +x", "waagrecht -x", "waagrecht +y", "waagrecht -y"]), f"Pfeiler {d}: Punkte {arten}")
+                for t in pts:
+                    soll(vorschau(kind, S, t, pf), f"Pfeiler {p_art(pf, t)}: {kind} grün")
+            st["p_bau"] = {}
+            balken = [f for _, f in P_KINDER if f != "pillar01"]
+            for f, richtung in zip(balken, ("waagrecht -x", "waagrecht +y", "waagrecht +x")):
+                t = next(t for t in punkte(pf, FORMEN[f]["dock"]) if p_art(pf, t) == richtung)
+                bauen(f, S, t, pf)
+                st["p_bau"][f"{f} {richtung}"] = (f, t, True)
+            for f, art in (("beam1", "oben"), ("beam1", "unten")):
+                t = next(t for t in punkte(pf, FORMEN[f]["dock"]) if p_art(pf, t) == art)
+                bauen(f, S, t, pf)
+                st["p_bau"][f"{f} {art}"] = (f, t, False)
+
+        def p3():
+            for name_, (f, t, waag) in st.get("p_bau", {}).items():
+                a = naechstes(f, t.translation, 5.0)
+                soll(a is not None, f"{name_} steht")
+                if not a:
+                    continue
+                d = a.get_actor_transform().transform_location(unreal.Vector(0.0, 0.0, float(P_LAENGE[f]))) - a.get_actor_location()
+                ok = (abs(d.z) < 3.0 and abs((d.x ** 2 + d.y ** 2) ** 0.5 - P_LAENGE[f]) < 3.0) if waag else abs(abs(d.z) - P_LAENGE[f]) < 3.0
+                soll(ok, f"{name_}: Lage {[round(x) for x in d.to_tuple()]}")
+                for dk, kind in P_KINDER:
+                    pts = punkte(a, dk)
+                    soll(len(pts) == 2, f"{name_} {dk}: {len(pts)} Punkte (Ende und Fuß)")
+                    lz = lambda q: a.get_actor_transform().inverse_transform_location(q.translation).z
+                    ende, fuss = max(pts, key=lz), min(pts, key=lz)
+                    # das Ende, das vom Pfeiler weg zeigt: beim Balken darunter der Fuß, sonst das obere Ende (das andere liegt im Pfeiler)
+                    q, wo = (fuss, "Fuß") if name_.endswith("unten") else (ende, "Ende")
+                    soll(vorschau(kind, S, q, a), f"{name_} {wo}: {kind} grün")
+
+        if TEIL == "pfosten":
+            STEPS = [(4.0, lambda: grund(S)), (4.8, p1), (5.6, p2), (6.8, p3), (8.0, None)]
+
         if TEIL == "nachtest":
             STEPS = [(4.0, lambda: grund(S)), (4.8, f_grund), (5.6, f_grund2), (6.4, f_grund3), (7.0, n1), (7.8, n2), (8.2, nb), (8.6, nb2), (9.0, n3), (9.6, n4), (10.2, n5), (14.9, n6), (15.4, None)]
 
@@ -1252,7 +1289,7 @@ else:
             STEPS = [(4.0, lambda: grund(S)), (4.8, f_grund), (5.6, f_grund2), (6.4, f_grund3), (7.0, e1), (7.8, e2), (8.2, e3), (8.8, e4), (9.2, None)]
 
         if TEIL == "andock":
-            STEPS = [(4.0, lambda: grund(S)), (4.8, f_grund), (5.6, f_grund2), (6.4, f_grund3), (6.6, a_start("pillararc01")), (7.2, a1), (7.4, a_start("rooftri")), (8.0, a1b), (8.6, a2), (9.4, a3), (10.4, a4), (10.8, None)]
+            STEPS = [(4.0, lambda: grund(S)), (4.8, f_grund), (5.6, f_grund2), (6.4, f_grund3), (7.4, a_start("rooftri")), (8.0, a1b), (8.6, a2), (9.4, a3), (10.4, a4), (10.8, None)]
 
         if TEIL == "formen":
             n_, m_ = (int(x) for x in (sys.argv[3] if len(sys.argv) > 3 else "1/1").split("/"))
