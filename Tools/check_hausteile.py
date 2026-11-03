@@ -1709,6 +1709,82 @@ else:
                 if a.get_actor_label() in ("Ash_Test_Kiste_Bau_Stroh", "Ash_Test_Kiste_Bau_Holz", "Ash_Test_Kiste_Bau_Stein"):
                     a.call_method("TryInteract_BPI", (True, pc(w)))
         STEPS = [(4.0, s_oeffnen), (5.0, s_kisten), (5.5, None)]
+    elif TEIL == "kistenladen":   # 03.11. Handtest Punkt 13 (S7even: nach Speichern und Laden zeigen alle Kisten denselben Inhalt): jede Kiste behält ihre Beuteliste,
+        # eine geöffnete ihren Inhalt, eine ungeöffnete füllt sich nach dem Laden aus der eigenen Liste (Tools/setup_kiste_beuteliste.py)
+        SESSION = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Game/GameSaves/BP_GameSave_Session").generated_class()
+        FIGUR = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").generated_class()
+        KISTE = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Containers/Presets/BP_Container_Crate1").generated_class()
+        LISTEN = {r["---"]: set(re.findall(r'RowName=""?([A-Za-z0-9_]+)', r["LootItems"])) for r in csv.DictReader(open("G:/Game/Tools/ash_tables/DT_LootLists.csv", encoding="utf-8"))}
+
+        def l_kisten():
+            return unreal.GameplayStatics.get_all_actors_of_class(welten()[0], KISTE)
+
+        def l_zeile(k):
+            return str(k.get_editor_property("LootHandle").row_name)
+
+        def l_inhalt(k):
+            cc = next(c for c in k.get_components_by_class(unreal.ActorComponent) if c.get_name() == "ContainerComponent")
+            drin = {}
+            for it in cc.get_editor_property("Items"):
+                t_ = it.export_text()
+                m, n = re.search(r'RowName="([^"]+)"', t_), re.search(r"Amount_[^=]*=(\d+)", t_)
+                if m and n and int(n.group(1)) > 0 and m.group(1) != "None":
+                    drin[m.group(1)] = drin.get(m.group(1), 0) + int(n.group(1))
+            return drin
+
+        def l_naechste(ort):
+            r = sorted(l_kisten(), key=lambda a: (a.get_actor_location() - ort).length())
+            return r[0] if r and (r[0].get_actor_location() - ort).length() < 5.0 else None
+
+        def l1():   # Stand vor dem Speichern; eine Kiste füllen (Interaktion ohne Loslassen wie ESRPG beim ersten Drücken)
+            ks = l_kisten()
+            st["vor"] = [(k.get_actor_location(), l_zeile(k)) for k in ks]
+            print(f"{TAG} {len(ks)} Kisten, Listen {sorted({z for _, z in st['vor']})[:8]} …")
+            soll(len({z for _, z in st["vor"]}) > 1, "Kisten haben verschiedene Beutelisten")
+            eigen = [k for k in ks if l_zeile(k).startswith("Ash_Debug") and not k.get_editor_property("LootWasAdded")]
+            st["offen"], st["zu"] = eigen[0].get_actor_location(), eigen[1].get_actor_location()
+            eigen[0].call_method("TryInteract_BPI", (False, pc(welten()[0])))   # Drücken füllt, Loslassen öffnet (wie E im Spiel)
+            eigen[0].call_method("TryInteract_BPI", (True, pc(welten()[0])))
+
+        def l2():
+            k = l_naechste(st["offen"])
+            st["inhalt"] = l_inhalt(k)
+            soll(bool(st["inhalt"]), f"geöffnete Kiste {l_zeile(k)} gefüllt: {len(st['inhalt'])} Gegenstände")
+            s = st["save"] = unreal.GameplayStatics.create_save_game_object(SESSION)
+            print(f"{TAG} gespeichert", unreal.GameplayStatics.get_game_instance(welten()[0]).call_method("SaveLevelData", (s,)))
+
+        def l3():
+            s, w = st["save"], welten()[0]
+            gefunden, daten = s.call_method("GetLevelData", (s.get_editor_property("CurrentLevel"),))
+            soll(bool(gefunden), "Speicherstand hat Daten dieser Karte")
+            unreal.GameplayStatics.get_game_instance(w).call_method("LoadLevelData", (s, daten))
+            if not pc(w).get_controlled_pawn():
+                figuren = unreal.GameplayStatics.get_all_actors_of_class(w, FIGUR)
+                if figuren:
+                    pc(w).possess(figuren[0])
+
+        def l4():
+            falsch = []
+            for ort, zeile in st["vor"]:
+                k = l_naechste(ort)
+                if not k or l_zeile(k) != zeile:
+                    falsch.append((zeile, l_zeile(k) if k else None))
+            soll(not falsch, f"nach dem Laden: {len(st['vor']) - len(falsch)} von {len(st['vor'])} Kisten mit eigener Liste" + (f", falsch {falsch[:4]}" if falsch else ""))
+            k = l_naechste(st["offen"])
+            soll(k is not None and l_inhalt(k) == st["inhalt"], f"geöffnete Kiste: Inhalt wie vorher ({len(l_inhalt(k)) if k else 0} von {len(st['inhalt'])})")
+            z = l_naechste(st["zu"])
+            if z:
+                z.call_method("TryInteract_BPI", (False, pc(welten()[0])))   # Drücken füllt, Loslassen öffnet (wie E im Spiel)
+                z.call_method("TryInteract_BPI", (True, pc(welten()[0])))
+                st["zu_k"] = z
+
+        def l5():
+            z = st.get("zu_k")
+            drin = l_inhalt(z) if z else {}
+            erlaubt = LISTEN.get(l_zeile(z), set()) if z else set()
+            soll(bool(drin) and set(drin) <= erlaubt, f"ungeöffnete Kiste {l_zeile(z) if z else None} füllt sich nach dem Laden aus der eigenen Liste: {sorted(drin)[:4]}")
+
+        STEPS = [(5.0, l1), (5.6, l2), (6.4, l3), (8.4, l4), (9.0, l5), (9.5, None)]
     else:
         raise RuntimeError(f"{TAG}: unbekannter Teil {TEIL}")
     VORHER = cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"]))

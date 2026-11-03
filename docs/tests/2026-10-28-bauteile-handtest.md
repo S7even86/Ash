@@ -41,5 +41,6 @@ Nur die Punkte, die nach dem ersten Durchgang (Urteile vom 02.11.) geändert wur
 | 5 | Türrahmen | Wooden Door von außen und von innen setzen, Mausrad, Hammer auf Tür, dann auf Rahmen | Rahmen bleibt stehen, nur die Tür wechselt Seite und Öffnungsrichtung; Hammer auf den Rahmen dreht den Rahmen; Wand darauf bleibt |
 | 7 | Pfeiler | Wooden Brace an alle vier Seiten oben am Wooden Pillar | Rastet an jeder Seite, zeigt vom Pfeiler weg |
 | 8 | Herstellen-Fenster, `Ash_Test_Kiste_Bau_Stroh` | Nach Strohbüschel suchen (frisch geöffnete Karte) | Thatch Clump 1–3 gibt es nicht mehr |
+| 13 | Hauptmenü → neues Spiel | Eine Kiste öffnen und etwas herausnehmen, eine zweite (`Ash_Test_Kiste_Plaene`) nicht öffnen, speichern, laden | Geöffnete Kiste hat den Rest von vorher, ungeöffnete füllt sich mit ihrem eigenen Inhalt; alte Spielstände (vor 03.11.) kennen die Liste nicht |
 | 15 | Wand mit freier Unterkante | Wooden Wall an die Unterkante einer Wooden Wall | Rastet bündig darunter ein und steht; fällt mit der oberen, wenn sie nicht auf dem Boden steht |
 | 16 | Wand, Decke, Rampe | Wooden Ramp (auch halb, doppelt) oben an beide Wandseiten, an alle Seiten von Wooden Ceiling und Wooden Triangle Ceiling, oben an eine Wooden Ramp | Rastet ein, grün, steht ohne Bodenkontakt, oberes Ende bündig |

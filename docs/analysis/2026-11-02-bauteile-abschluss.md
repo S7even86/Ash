@@ -25,6 +25,7 @@ Der Teil Bauteile ist gebaut, alle Prüfungen sind grün. Offen ist der Handtest
   - Punkt 15: neuer Punkt unter jeder Wand, 3 cm tiefer.
   - Punkt 16: Rampenpunkte an beiden Wandseiten oben, an allen Seiten von Decke und Dreieck-Decke, oben an jeder Rampe. ESRPG-Rampen verlangen Bodenkontakt, darum auch hier `AshUeberstandHalt`.
   - Prüfungen: `klassen`, `tabelle`, `check_build_items`, `check_crafting_lists`, `hausteile_plan.py --pruefen`, Kreis-Rechnung PASSED; Play `tuer Holz`, `andock Holz`, `treppe2 Holz` PASSED.
+- Punkt 13 Kisten nach dem Laden (03.11.): Belegt im Play, 0 von 36 Kisten behielten ihre Liste, alle standen nach dem Laden auf `Container_Crate_1`. Ursache und Weg in `docs/esrpg-changes.md` (BP_Container_Base). Danach `kistenladen` (36 von 36, geöffnete Kiste mit gleichem Inhalt, ungeöffnete füllt sich aus der eigenen Liste), `laden Holz`, `kette Holz` PASSED.
 
 ## Geprüft
 Alle Läufe am 02.11., jeder einzeln, Editor-Play auf `L_AshTests_V2`. Nach dem letzten Umbau liefen `klassen`, `treppe Holz`, `treppe2 Holz`, `decke`, `setzen`, `zielen`, `kette Holz`. Alle übrigen Einträge, auch `treppe` Stein und Stroh, `tuer`, `laden`, `koopbau`, stammen vom Stand davor; die Tür-Klassen hat der letzte Umbau nicht berührt.
@@ -77,6 +78,7 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
   - Die Weide-Teile aus Holz haben denselben Symbolfehler, darum auch dort: Zaunpfosten zeigt den Pfeiler.
 
 ## Gelernt
+- ESRPG-Laden: Karten-Actors ohne eigene negative SaveID (Init-Knopf am `BP_LevelUpdater`) werden zerstört und aus Klasse und Lage neu erzeugt; alles, was nur am Actor eingestellt ist, fällt auf den Klassen-Standard. `GetFormattedVariables_BPI` ist rein, `Array|Add` darin läuft nie; zweiten Eingang am `MakeArray` mit `add_node_pin` bauen.
 - Blueprint-Sprache: Eine RepNotify-Variable setzt man mit `Variables|Default|Set<Name>`; zurückgelesen heißt der Knoten `|SetwithNotify<Name>` und ruft OnRep auch beim Server. Ein eigener Aufruf `CallFunction|OnRep_…` lässt sich nicht schreiben.
 - `setup_hausteile.py` legt Andockpunkte an, entfernt aber keine. Wird eine Liste in `ANDOCK` kürzer, bleiben die übrigen Bauteile als Andockpunkte stehen.
 - ESRPG-Rampen prüfen Bodenkontakt; in der Luft brauchen sie einen eigenen Halt.
