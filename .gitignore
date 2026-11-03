@@ -39,3 +39,5 @@ Ash/MAEOakForest.png
 graphify-out/
 # Python-Zwischendateien der Werkzeuge
 __pycache__/
+Ash/Plugins/*/Intermediate/
+Ash/Plugins/*/Binaries/**/*.pdb

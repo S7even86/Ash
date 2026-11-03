@@ -17,6 +17,10 @@
 			"Enabled": true
 		},
 		{
+			"Name": "AdvancedSessions",
+			"Enabled": true
+		},
+		{
 			"Name": "ModelContextProtocol",
 			"Enabled": true
 		},

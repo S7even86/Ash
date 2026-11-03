@@ -961,6 +961,9 @@ if (step("menus")) {
   (Interfaces|BPIGameInstance|SaveAndLoad|CreateNewGameSaveSlotBPI(Message) :self ${GI} :SlotName "New Game" :IsMultiplayer false :NewPlayerData (CharacterSettings|GetNewPlayerData))
   (Interfaces|BPIGameInstance|LevelTransitions|StartNewGameBPI(Message) :self ${GI} :IsMultiplayer false))`);
     await writeFn(BPP(B), "HostWorld", `(fn HostWorld ()
+  ; 03.11. Koop: Ladebildschirm vorher anlegen (wie StartGame): ESRPG öffnet die Karte erst auf OnShow, sonst blieb „Welt eröffnen“
+  ; mit fertiger Steam-Sitzung im Menü hängen (Host ohne „listen“, jeder weitere Klick „session already exists“)
+  (Interfaces|BPIGameInstance|Game|AddLoadingScreenBPI(Message) :self ${GI} :PlayShowAnimation false :AnimationSpeed 1.0)
   (CallFunction|AshHostStart))`);
     await writeFn(BPP(B), "ShowError", `(fn ShowError (Msg)
   ; Fehlerkasten mit einer Zeile (ESRPG UI_MessageBox, restyled)
@@ -1326,6 +1329,25 @@ if (step("menus") || step("loading")) {
 // ---------- 4) Spielinstanz, Hauptmenü-HUD, Einstellungen, Spielzustand ----------
 if (step("core")) {
   const AGIP = CORE("BP_AshGameInstance");
+  // 03.11. Koop: Steam-Einladung angenommen / „Spiel beitreten“ (Advanced Sessions, Elternklasse per Tools/koop_einladung.py);
+  // wie ESRPG UI_MainMenu Beitreten, eigene Sitzung vorher beenden (gleicher Text wie Tools/koop_einladung.mjs)
+  const JOIN = `(Online|Session|JoinSession pc SessionToJoin
+        (:OnSuccess
+          (Interfaces|BPIGameInstance|Game|AddLoadingScreenBPI(Message) :self self :PlayShowAnimation true :AnimationSpeed 1.0)
+          (Interfaces|BPIGameInstance|LevelTransitions|SetGameStartedBPI(Message) self true true))
+        (:OnFailure
+          ${SETV("LastNetError", ST("net_lost"))}))`;
+  const INVITE_EVENT = `
+(event AdvancedFriends|EventOnSessionInviteAccepted (LocalPlayerNum PersonInvited SessionToJoin)
+  (bind pc (Game|GetPlayerController LocalPlayerNum))
+  (bind menus (Widget|GetAllWidgetsOfClass "/Game/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_MainMenu.UI_MainMenu_C" false))
+  (if (> (Utilities|Array|Length menus) 0)
+    (Interfaces|BPIGameInstance|SaveandLoad|SetTransferPlayerDataBPI(Message) self (CharacterSettings|GetNewPlayerData :self (Utilities|Casting|CastToUI_MainMenu (Utilities|Array|Get(acopy) menus 0)))))
+  (Online|Session|DestroySession pc
+    (:OnSuccess
+      ${JOIN})
+    (:OnFailure
+      ${JOIN})))`;
   // Override-Graph frisch anlegen: nach einem zweiten Schreiben mit mehreren return-Knoten ließ der DSL keine Variablen-Knoten
   // mehr zu („GetLoadingScreen does not exist“, 08.10.). Nur wenn die Funktion in diesem Lauf auch geschrieben wird (10.10.: ein
   // ONLYFN-Lauf für eine andere Funktion ließ sie leer zurück → ESRPG-Ladebildschirm)
@@ -1360,7 +1382,8 @@ bel.add_function_override(bp, "AddLoadingScreen")
 
 (event EventTravelError (FailureType)
   ${SETV("LastNetError", ST("net_lost"))}
-  (LevelTransitions|OpenMainMenuLevel))`);
+  (LevelTransitions|OpenMainMenuLevel))
+${INVITE_EVENT}`);
   await call("set_variable_instance_editable", { blueprint: { refPath: AGIP }, variable_name: "LastNetError", instance_editable: true });
   await compile(AGIP);
 
