@@ -144,6 +144,17 @@ try:
     MESH_ROWS = {r["row"] for r in read_source("ash_meshes.csv")}
 except OSError:
     MESH_ROWS = set()
+# Kapitel 8: Schaden, Rüstung und Haltbarkeit der Gegenstände stehen nur in ash_schaden.csv und gewinnen in item_row
+SCHADEN_CSV = os.path.join(HERE, "ash_schaden.csv")
+exec(open(os.path.join(HERE, "schaden_csv.py"), encoding="utf-8").read())
+SCHADEN_ITEMS = schaden_gegenstaende()
+
+
+def set_equip_attr(cell, tag, value):
+    """Wert eines Ausrüstungs-Kennzeichens ersetzen oder anhängen"""
+    if f'"{tag}"' in cell:
+        return re.sub(r'(TagName="' + re.escape(tag) + r'"\),Value=)[-\d.]+', lambda m: m.group(1) + f"{float(value):.6f}", cell)
+    return append_to_list(cell, [f'(GameplayTag=(TagName="{tag}"),Value={float(value):.6f})'])
 
 
 def item_row(before, i):
@@ -177,6 +188,11 @@ def item_row(before, i):
             continue
         row["EquipmentAttributes"] = append_to_list(
             row["EquipmentAttributes"], [f'(GameplayTag=(TagName="{tag}"),Value={float(value):.6f})'])
+    for wert, zahl in SCHADEN_ITEMS.get(i["row"], {}).items():   # Kapitel 8: ash_schaden.csv gewinnt gegen Vorlage und Slice-Zeile
+        if wert == "MaxDurability":
+            row["MaxDurability"] = f"{zahl:.6f}"
+        else:
+            row["EquipmentAttributes"] = set_equip_attr(row["EquipmentAttributes"], "EasyRPG.Attributes.Base." + wert, zahl)
     if g("building"):  # Bau-Gegenstand: platziert die DT_BuildingObjects-Zeile
         row["Handles"] = f'(("Building", {handle(BUILD_REF, g("building"))}))'
     # Asset-Leiter 07.10. (Durchsicht, Befund 5): Zeilen aus ash_meshes.csv behalten Modell, Handles und Symbol des Live-Stands –

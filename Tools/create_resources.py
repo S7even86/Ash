@@ -22,13 +22,17 @@ def mesh(path):
     return m
 
 
+exec(open("G:/Game/Tools/ash_tables/schaden_csv.py", encoding="utf-8").read())   # Kapitel 8: Zahlen aus ash_schaden.csv
+
+
 def loot(row):
     return unreal.DataTableRowHandle(data_table=LOOT, row_name=row)
 
 
 def tree(prefix, default_mesh, cut_mesh, durability):
-    return {"DefaultMesh": mesh(default_mesh), "CuttedMesh": mesh(cut_mesh), "MaxDurability": durability,
-            "Durability": durability, "CanRespawn": True, "RespawnTime": 900.0, "Experience": 5.0,
+    # Kapitel 8 (Widerspruch 4): Baum-Leben setzt nur noch baum_setup.py werte (Hiebe × Holzschaden Steinbeil, ash_schaden.csv);
+    # durability bleibt als Parameter stehen, wird aber nicht mehr geschrieben
+    return {"DefaultMesh": mesh(default_mesh), "CuttedMesh": mesh(cut_mesh), "CanRespawn": True, "RespawnTime": 900.0, "Experience": 5.0,
             "InstancedComponentClass": None,
             "HitLootHandle": loot(prefix + "_Hit"), "DestructLootHandle": loot(prefix + "_Destruct"),
             "DestructTopLootHandle": loot(prefix + "_DestructTop"), "FullDestructLootHandle": loot(prefix + "_FullDestruct")}
@@ -50,7 +54,7 @@ SPECS = [
     ("BP_AshTree_Oak", IO + "Trees/BP_Tree_Base",
      tree("Ash_Tree_Oak", OAK + "Trees/SM_Oak_Tree_a", OAK + "Logs/SM_Oak_Log_b", 150.0)),
     ("BP_AshMine_Copper", IO + "Mine/BP_Mine_Iron",
-     {"DestructStageLootHandle": loot("Ash_Mine_Copper_Stage"), "MaxDurability": 120.0, "Durability": 120.0, "RespawnTime": 900.0}),
+     {"DestructStageLootHandle": loot("Ash_Mine_Copper_Stage"), "MaxDurability": schaden("BP_AshMine_Copper", "MaxDurability"), "Durability": schaden("BP_AshMine_Copper", "MaxDurability"), "RespawnTime": 900.0}),
     ("BP_AshCollectable_Herb_Yarrow", IO + "Collectable/BP_Collectable_Base",
      herb(PLANTS + "WhiteEverlasting/SM_WhiteEverlasting_00", "Ash_Herb_Yarrow")),
     ("BP_AshCollectable_Herb_Nettle", IO + "Collectable/BP_Collectable_Base",

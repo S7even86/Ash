@@ -48,7 +48,8 @@ for name, mesh_path, stump, lp, dur in TREES:
     mesh = unreal.load_asset(mesh_path)
     harvest = child_bp(f"{RES}/BP_AshTree_{name}", unreal.load_asset(IO + "Trees/BP_Tree_Base").generated_class())
     cdo = unreal.get_default_object(harvest.generated_class())
-    for k, v in {"DefaultMesh": mesh, "CuttedMesh": unreal.load_asset(stump), "MaxDurability": dur, "Durability": dur,
+    # Kapitel 8 (Widerspruch 4): Baum-Leben setzt nur noch baum_setup.py werte (ash_schaden.csv); dur wird nicht mehr geschrieben
+    for k, v in {"DefaultMesh": mesh, "CuttedMesh": unreal.load_asset(stump),
                  "CanRespawn": True, "RespawnTime": 900.0, "Experience": 5.0,
                  "HitLootHandle": loot(lp + "_Hit"), "DestructLootHandle": loot(lp + "_Destruct"),
                  "DestructTopLootHandle": loot(lp + "_DestructTop"), "FullDestructLootHandle": loot(lp + "_FullDestruct")}.items():

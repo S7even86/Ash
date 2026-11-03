@@ -128,10 +128,11 @@ try:
 except Exception as e:
     print(TAG, "Ash-Variablen noch nicht da (erst add_wolf.mjs figur):", e)
 
+exec(open("G:/Game/Tools/ash_tables/schaden_csv.py", encoding="utf-8").read())   # Kapitel 8: Zahlen aus ash_schaden.csv
 # AC_AshWolf-Werte (Task 4–6; fehlende Variablen gibt es erst nach dem jeweiligen add_wolf.mjs-Abschnitt)
-AW_VALUES = {"BiteRange": 190.0, "BiteMinDot": 0.82, "BiteCooldown": 3.0, "BiteHitDelay": 0.35, "BiteDamage": 20.0,
+AW_VALUES = {"BiteRange": 190.0, "BiteMinDot": 0.82, "BiteCooldown": 3.0, "BiteHitDelay": 0.35, "BiteDamage": schaden("AC_AshWolf", "BiteDamage"),
              "PackBiteGap": 0.8, "HitReactCooldown": 1.5, "RingRadius": 170.0, "RingSpin": 12.0,
-             "FleeBelowHealth": 0.25, "FleeDistance": 3000.0, "CarcassDelay": 2.17}   # CarcassDelay = Länge ANIM_Wolf_Death (2,07 s) + 0,1 (Vorab V1)
+             "FleeBelowHealth": schaden("AC_AshWolf", "FleeBelowHealth"), "FleeDistance": 3000.0, "CarcassDelay": 2.17}   # CarcassDelay = Länge ANIM_Wolf_Death (2,07 s) + 0,1 (Vorab V1)
 acdo = unreal.get_default_object(unreal.load_asset(COMP).generated_class())
 for k, val in AW_VALUES.items():
     try:

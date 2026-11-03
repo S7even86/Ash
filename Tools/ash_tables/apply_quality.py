@@ -16,7 +16,10 @@ exec(src.split("items_src = read_source")[0].replace("HERE = os.path.dirname(os.
 BP_REF = "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'"
 EFFECT = ("EasyRPG.Attributes.Base.Damage", "EasyRPG.Attributes.Base.WoodcuttingDamage", "EasyRPG.Attributes.Base.MiningDamage",
           "EasyRPG.Attributes.Base.Armor", "Ash.Attributes.Insulation", "Ash.Attributes.HeatResist")
-LEVELS = (("_Gut", 1.5, 1.2, 1.5, "gut"), ("_Meister", 2.0, 1.4, 2.0, "meisterhaft"))
+SCHADEN_CSV = os.path.join(HERE, "ash_schaden.csv")
+exec(open(os.path.join(HERE, "schaden_csv.py"), encoding="utf-8").read())   # Kapitel 8: Haltbarkeit/Wirkung je Stufe aus ash_schaden.csv
+LEVELS = (("_Gut", schaden("_Gut", "HaltbarkeitFaktor"), schaden("_Gut", "WirkungFaktor"), 1.5, "gut"),
+          ("_Meister", schaden("_Meister", "HaltbarkeitFaktor"), schaden("_Meister", "WirkungFaktor"), 2.0, "meisterhaft"))   # Zutaten-Faktor bleibt hier
 
 
 def shown(nsloc):

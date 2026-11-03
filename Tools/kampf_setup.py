@@ -347,7 +347,8 @@ if PART == "marken":
 
 # ---- Task 2: Werte von AC_AshKampf (Rollen 1..10, Index 0 = frei) – Fenster aus der Länge der Schlag-Animation
 ROLLEN = ["", "L1", "L2", "L3", "L4", "H0", "H1", "H2", "H3", "Lauf", "Konter", "B1", "B2", "B3", "B4", "B5", "S1", "S2", "S3"]   # 11..15 Bogen-Schlag, 16..18 Schuss-Kombo
-FAKTOR = {"L": 1.0, "H": 1.8, "Lauf": 1.3, "Konter": 2.0, "B": 0.4, "B4": 0.8, "B5": 0.8, "S": 1.0}   # B: Bogen-Schlag schwach, schafft Abstand; B4/B5 hart     # Schadens-Faktor (Task 3)
+exec(open("G:/Game/Tools/ash_tables/schaden_csv.py", encoding="utf-8").read())   # Kapitel 8: Zahlen aus ash_schaden.csv
+FAKTOR = schaden_gruppe("Faust", "Faktor_")   # B: Bogen-Schlag schwach, schafft Abstand; B4/B5 hart     # Schadens-Faktor (Task 3)
 AUSDAUER = {"L": 8.0, "H": 15.0, "Lauf": 10.0, "Konter": 0.0, "B": 6.0, "B4": 10.0, "B5": 10.0, "S": 4.0}
 WEITER_AB, ABBRUCH_AB = 0.55, 0.60   # Weiter-Fenster = letzte 45 %, Abbruch-Punkt (Rolle) = 60 % der Schlag-Länge
 WEITER_AB_BOGEN, ABBRUCH_AB_BOGEN = 0.40, 0.45   # gilt für B- und S-Rollen (Abbruch); Weiter-Fenster der S-Rollen siehe WEITER_AB_SCHUSS

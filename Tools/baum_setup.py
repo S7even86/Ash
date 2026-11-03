@@ -75,7 +75,8 @@ M_KERBE, MI_KERBE = f"{BAUM}/M_AshKerbe", f"{BAUM}/MI_AshKerbe"
 BLAETTER = "/Game/Vendor/MedievalGameEnvironment/Effects/Leaves/NS_FallingLeaves"
 # Leben je Baumgröße = gewünschte Steinbeil-Hiebe × Holzschaden des Steinbeils (Spec §2, einstellbar; Kapitel „Schaden“ stimmt ab).
 # Größe = Höhe des Baum-Modells (DefaultMesh): unter JUNG_BIS cm junger Baum, unter MITTEL_BIS mittel, sonst groß.
-HIEBE = {"jung": 5, "mittel": 10, "gross": 15}
+exec(open("G:/Game/Tools/ash_tables/schaden_csv.py", encoding="utf-8").read())   # Kapitel 8: Zahlen aus ash_schaden.csv
+HIEBE = {k: int(v) for k, v in schaden_gruppe("BP_AshTree_*", "Hiebe_").items()}   # jung / mittel / gross
 JUNG_BIS, MITTEL_BIS = 1000.0, 2000.0
 # Vorgaben der Kerbe/des Zitterns (Brief Task 1)
 VORGABEN = {"KerbeStufen": 4, "KerbeHoehe": 60.0, "ZitternGrad": 1.5, "ZitternDauer": 0.6}
@@ -407,7 +408,7 @@ M_UNSICHTBAR = f"{BAUM}/M_AshUnsichtbar"
 LAGER_AUDIO = "G:/AshLager/AshLager/Content/MedievalVillage/Audio"   # Lager nur lesen
 KNARZ, KNARZ_CUE = f"{BAUM}/A_Creak_01", f"{BAUM}/A_Creak_01_Cue"
 # Vorgaben Fall (Brief Task 2, alle einstellbar)
-FALL_VORGABEN = {"FallDauer": 2.4, "FallSchadenAnteil": 0.25, "FallBreite": 150.0, "UmwerfKraft": 600.0}
+FALL_VORGABEN = {"FallDauer": 2.4, "FallSchadenAnteil": schaden("BP_AshTree_*", "FallSchadenAnteil"), "FallBreite": 150.0, "UmwerfKraft": 600.0}
 # Krone = Material-Slots, deren Material nach Blättern/Zweigen/Fernansicht heißt (alle heutigen Ash-Bäume sind ein einziges Modell)
 KRONE_MUSTER = ("leaves", "leaf", "branch", "blatt", "twosided", "decoration", "impostor", "imposter")
 
@@ -491,7 +492,7 @@ def teil_fall_basis():
 # ---- Task 3: Stamm zerlegen
 # Vorgaben (Brief Task 3). Stuecke nach Stammlänge (Spec §2): werte setzt je Baum-BP STUECKE[jung/mittel/gross] (Größe wie beim Leben);
 # die 3 hier gilt nur für BP_AshTree_Base. Totholz (BP_AshDeadwood_*) setzt seine Stücke selbst (holzteile_setup.py), werte fasst es nicht an
-ZERLEGEN_VORGABEN = {"Stuecke": 3, "StueckHaltbarkeit": 40.0}
+ZERLEGEN_VORGABEN = {"Stuecke": 3, "StueckHaltbarkeit": schaden("BP_AshTree_*", "StueckHaltbarkeit")}
 STUECKE = {"jung": 2, "mittel": 3, "gross": 4}
 STAMM_RADIUS_MIN, STAMM_RADIUS_OHNE = 10.0, 25.0   # Kapsel nie dünner als 10 cm; 25 cm, wenn das Modell keinen Querschnitt hergibt
 

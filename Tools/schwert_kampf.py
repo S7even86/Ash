@@ -63,10 +63,11 @@ EXEC = {"ExecVorn": "Attack_Sword_ExecVorn", "ExecHinten": "Attack_Sword_ExecHin
 SCHLAG_RATE = float(os.environ.get("ASH_SCHWERT_RATE", "1.0"))
 # S7even 25.10.: Schritt der PS-Hiebe „ganz lassen wie im Lager“ -> leicht/schwer ohne Grenze (vorher 100/120; nur stauchen, nie strecken)
 SCHRITT_MAX = {"W": float("inf"), "WH": float("inf"), "WLauf": 330.0, "WKonter": 100.0}
-FAKTOR = {"W": 1.0, "WH": 2.0, "WLauf": 1.3, "WKonter": 1.5}
+exec(open("G:/Game/Tools/ash_tables/schaden_csv.py", encoding="utf-8").read())   # Kapitel 8: Zahlen aus ash_schaden.csv
+FAKTOR = schaden_gruppe("Schwert", "Faktor_")
 AUSDAUER = {"W": 8.0, "WH": 15.0, "WLauf": 10.0, "WKonter": 0.0}
 WEITER_AB, ABBRUCH_AB = 0.55, 0.60
-LADE_VOR, LADE_MAX, LADE_BONUS = 0.12, 1.5, 1.0   # Aufladen: Haltepunkt vor dem Schwung (s), höchstens (s), Schaden × (1 + Bonus × Anteil)
+LADE_VOR, LADE_MAX, LADE_BONUS = 0.12, 1.5, schaden("Schwert", "LadeBonus")   # Aufladen: Haltepunkt vor dem Schwung (s), höchstens (s), Schaden × (1 + Bonus × Anteil)
 LADE_AN = False   # S7even 24.10.: „mach erstmal den aufgeladenen Schlag wieder weg“ – aus = kein LadePunkt, der Hieb hält nie an
 
 

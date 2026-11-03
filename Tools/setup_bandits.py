@@ -19,12 +19,11 @@ ESRPG_DT = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Att
 # Schaden = Grundschaden der Zeile + Waffe (Schwert 18; Bogen schwankt mit der Spannzeit, gemessen 19–44), ESRPG-Streuung ±20 % (gemessen 03.10.)
 # Handtest 04.10. („Stufe 1 ohne Rüstung zu hart“, „bekomme sie nicht tot“): Nahkämpfer 30 -> ca. 18 je Treffer (Spieler 100
 # Leben = 6 Treffer), Anführer 40 -> ca. 25; Leben 120 -> 90 (4 Schwerthiebe des Spielers à ca. 23), Bogen 70, Anführer 250 -> 180
-ROWS = {"Ash_Bandit": {"MaxHealth": 90, "Damage": 0}, "Ash_BanditArcher": {"MaxHealth": 70, "Damage": 5},
-        "Ash_BanditLeader": {"MaxHealth": 180, "Damage": 7},
-        # Übungs-Angreifer auf L_AshTests (Handtest 04.10.: b5/t1–t4 allein nicht testbar): Schwert 18 + Grundschaden -14 = ca. 4
-        "Ash_BanditTraining": {"MaxHealth": 5000, "Damage": -14},
-        # Paket 7d (Plan 2026-10-10): Wolf 80 Leben; Biss-Schaden kommt aus AC_AshWolf.BiteDamage, nicht von hier
-        "Ash_Wolf": {"MaxHealth": 80, "Damage": 0}}
+exec(open("G:/Game/Tools/ash_tables/schaden_csv.py", encoding="utf-8").read())   # Kapitel 8: Zahlen aus ash_schaden.csv
+# Kapitel 8: Leben und Grundschaden je Zeile stehen in ash_schaden.csv (Bereich gegner, Ziel Ash_*); Werte dort mit Begründung
+ROWS = {z: {"MaxHealth": int(w["MaxHealth"]), "Damage": int(w["Damage"])} for z, w in schaden_bereich("gegner").items() if z.startswith("Ash_")}
+# Übungs-Angreifer Ash_BanditTraining auf L_AshTests (Handtest 04.10.: b5/t1–t4 allein nicht testbar): Schwert 18 + Grundschaden -14 = ca. 4
+# Ash_Wolf (Paket 7d, Plan 2026-10-10): Biss-Schaden kommt aus AC_AshWolf.BiteDamage, nicht von hier
 
 dt = unreal.load_asset(DT)
 if not dt:
@@ -129,12 +128,12 @@ acdo = unreal.get_default_object(ab.generated_class())
 acdo.set_editor_property("HitReactCooldown", 2.5)
 acdo.set_editor_property("LastHitReact", -100.0)
 acdo.set_editor_property("RepoEnd", -100.0)
-acdo.set_editor_property("FleeBelowHealth", 0.25)   # Plan Task 7: FleeBelowHealth 0.25
+acdo.set_editor_property("FleeBelowHealth", schaden("AC_AshBandit", "FleeBelowHealth"))   # Plan Task 7: FleeBelowHealth 0.25
 acdo.set_editor_property("FleeDistance", 2500.0)    # Plan 7b Task 5: Fluchtweite 25 m
 acdo.set_editor_property("AttackPause", 3.0)        # Handtest 04.10.: nach jedem Schlagbeginn 3 s kein neuer Schlag (Schlag dauert ca. 2,9 s, keine Kombo)
 # Ansturm (Task 6, Anführer): 6–12 m, alle 8 s, 0,6 s Ausholen (Ausweich-Fenster), Tempo 1100, Schaden 40 (Plan Task 7 LeaderDamage)
 for k, v in {"ChargeMinDist": 600.0, "ChargeMaxDist": 1200.0, "ChargeCooldown": 8.0, "ChargeWindup": 0.6, "ChargeSpeed": 1100.0,
-             "ChargeDamage": 30.0, "LastCharge": -100.0}.items():   # Handtest 04.10.: Ansturm 40 -> 30
+             "ChargeDamage": schaden("AC_AshBandit", "ChargeDamage"), "LastCharge": -100.0}.items():   # Handtest 04.10.: Ansturm 40 -> 30
     acdo.set_editor_property(k, v)
 unreal.BlueprintEditorLibrary.compile_blueprint(ab)
 print(TAG, "AC_AshBandit Abklingzeit", unreal.get_default_object(ab.generated_class()).get_editor_property("HitReactCooldown"))

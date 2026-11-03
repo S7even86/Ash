@@ -18,10 +18,9 @@ ELTERN = {"Foundation": "Modular/BP_Building_Foundation", "FoundationTri": "Modu
           "Base": "Base/BP_Building_BaseObject"}
 PREFIX = {"de": {"Prim": "Stroh", "Holz": "Holz", "Stein": "Stein"}, "en": {"Prim": "Thatch", "Holz": "Wooden", "Stein": "Stone"}}
 # Haltbarkeit Holz je ESRPG-Bautyp (DT_BuildingObjects MaxDurability heute), Stein-Faktor; Primitiv = Holz / 2
-HALTBAR = {"Foundation": 2500, "FoundationTri": 2500, "Ramp": 2500, "Wall": 2000, "DoorFrame": 2000, "WindowFrame": 2000,
-           "RoofWallL": 2000, "RoofWallR": 2000, "Ceiling": 1500, "CeilingTri": 1500, "Stairs": 1500, "Fence": 1200, "Roof": 1000,
-           "Door": 1000, "Window": 600, "Floor": 300}
-STEIN_HALTBAR = {"Roof": 2500, "Door": 1500}          # sonst Holz × 2
+exec(open("G:/Game/Tools/ash_tables/schaden_csv.py", encoding="utf-8").read())   # Kapitel 8: Zahlen aus ash_schaden.csv
+HALTBAR = {z: int(w["MaxDurabilityHolz"]) for z, w in schaden_bereich("bau").items() if "MaxDurabilityHolz" in w}
+STEIN_HALTBAR = {z: int(w["MaxDurabilityStein"]) for z, w in schaden_bereich("bau").items() if "MaxDurabilityStein" in w}   # sonst Holz × 2
 GRUPPE_FAKTOR = {1: "ganz", 0.5: "halb", 0.25: "klein", 2: "doppelt"}
 
 # Form: teil (Zeilen-/Klassenname), de, en, gruppe (Fenster), faktor, eltern (ELTERN), dock (SocketName des andockenden Teils)

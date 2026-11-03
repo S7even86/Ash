@@ -27,7 +27,7 @@ row.update({"Handle": f'(DataTable="{EFFECTS_REF}",RowName="Effect_AshSharpened"
             "Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Grindstone.T_AshIcon_Ash_Build_Grindstone'",
             "EffectClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/Abilities/StatusEffects/Base/BP_StatusEffect_Base.BP_StatusEffect_Base_C'",
             "EffectAttributes": "()", "Duration": "86400.000000", "MaxStack": "1",   # Basisklasse: nur Werte, kein Schild-Effekt
-            "CharacterAttributes": '((GameplayTag=(TagName="EasyRPG.Attributes.DamageSystem.Damage.Melee%"),Value=0.100000))'})
+            "CharacterAttributes": '((GameplayTag=(TagName="EasyRPG.Attributes.DamageSystem.Damage.Melee%"),Value=' + f'{schaden("Effect_AshSharpened", "Damage.Melee%"):.6f}' + '))'})
 eff.upsert("Effect_AshSharpened", row)
 eff.commit()
 
@@ -53,7 +53,7 @@ if "AshSharpen" not in handles:
     handles["AshSharpen"] = h
 tpl = sdl.get_object_for_blueprint(sds.k2_find_subobject_data_from_handle(handles["AshSharpen"]), player)
 try:
-    tpl.set_editor_property("HitsPerSharpen", 50.0)
+    tpl.set_editor_property("HitsPerSharpen", schaden("AC_AshSharpen", "HitsPerSharpen"))
     tpl.set_editor_property("SharpWords", ["Sword", "Axe", "Hatchet", "Knife", "Spear"])
     tpl.set_editor_property("NoSharpWords", ["Club", "Pickaxe", "Hammer", "Mallet"])
     state = "Werte gesetzt"

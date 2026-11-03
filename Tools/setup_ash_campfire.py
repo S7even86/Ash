@@ -42,7 +42,9 @@ sphere.set_editor_property("generate_overlap_events", True)
 sphere.set_collision_profile_name("OverlapAllDynamic")
 sphere.set_editor_property("hidden_in_game", True)
 
-VALUES = {"FireDamagePerSecond": 10.0, "FireDamageInterval": 0.5, "FireDamageOnlyPlayers": True}
+exec(open("G:/Game/Tools/ash_tables/schaden_csv.py", encoding="utf-8").read())   # Kapitel 8: Zahlen aus ash_schaden.csv
+VALUES = {"FireDamagePerSecond": schaden("BP_AshCampfire", "FireDamagePerSecond"), "FireDamageInterval": schaden("BP_AshCampfire", "FireDamageInterval"),
+          "FireDamageOnlyPlayers": True}
 cdo = unreal.get_default_object(bp.generated_class())
 try:
     for k, v in VALUES.items():

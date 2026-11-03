@@ -45,8 +45,9 @@ print(f"{TAG} {nb.get_name()} Sehnen-Pfeil gespeichert {eal.save_loaded_asset(nb
 # Werte der Aufprall-Logik (Variablen legt Tools/add_arrow.mjs an; S7even 10.10.: Bruch 10 % Wand / 25 % Figur, steckt 10 min)
 pc = unreal.get_default_object(proj.generated_class())
 # Pfeilarten (Werkzeug-Leiter 11.10.): Schadens-Faktor je Pfeil, Feuerstein = 1 (Holz 8 / Feuerstein 12 / Eisen 18 / Stahl 24 im Verhältnis)
-ARROW_FACTORS = {"Ammo_Arrow_Wood": 0.67, "Ammo_Arrow": 1.0, "Ammo_Arrow_Iron": 1.5, "Ammo_Arrow_Steel": 2.0}
-for k, v in (("BreakChanceWorld", 0.10), ("BreakChanceCharacter", 0.25), ("StuckLifetime", 600.0), ("StuckDepth", 16.0),   # Tiefe: Handtest 10.10.
+exec(open("G:/Game/Tools/ash_tables/schaden_csv.py", encoding="utf-8").read())   # Kapitel 8: Zahlen aus ash_schaden.csv
+ARROW_FACTORS = schaden_gruppe("BP_AshArrowProjectile", "Faktor_")   # Ammo_Arrow_Wood / Ammo_Arrow / Ammo_Arrow_Iron / Ammo_Arrow_Steel
+for k, v in (("BreakChanceWorld", schaden("BP_AshArrowProjectile", "BreakChanceWorld")), ("BreakChanceCharacter", schaden("BP_AshArrowProjectile", "BreakChanceCharacter")), ("StuckLifetime", 600.0), ("StuckDepth", 16.0),   # Tiefe: Handtest 10.10.
              ("ArrowNames", [unreal.Name(n) for n in ARROW_FACTORS]), ("ArrowFactors", list(ARROW_FACTORS.values()))):
     try:
         pc.set_editor_property(k, v)

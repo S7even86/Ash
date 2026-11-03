@@ -10,6 +10,7 @@ RES = "/Game/Ash/Items/Resources"
 eal = unreal.EditorAssetLibrary
 MAE = "/Game/Vendor/MAEOakForest/Meshes/Environments/Rocks/"
 LOOT = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists")
+exec(open("G:/Game/Tools/ash_tables/schaden_csv.py", encoding="utf-8").read())   # Kapitel 8: Zahlen aus ash_schaden.csv
 VARIANTS = [("BP_AshMine_Stone_01", MAE + "SM_Large_Rock_a"),
             ("BP_AshMine_Stone_02", "/Game/Vendor/Brushify/Meshes/Ground/Fantasy/Rocks/FantasyRock_02/S_FantasyRock_02")]
 for name, mesh_path in VARIANTS:
@@ -23,7 +24,7 @@ for name, mesh_path in VARIANTS:
     mesh = unreal.load_asset(mesh_path)
     for k, v in {"MainStaticMesh": mesh, "StaticMeshStage1": None, "StaticMeshStage2": None, "StaticMeshStage3": None,
                  "StaticMeshStage4": None, "DestructStageLootHandle": unreal.DataTableRowHandle(data_table=LOOT, row_name="Ash_Mine_Stone_Stage"),
-                 "MaxDurability": 120.0, "Durability": 120.0, "CanRespawn": True, "RespawnTime": 900.0}.items():
+                 "MaxDurability": schaden("BP_AshMine_Stone_*", "MaxDurability"), "Durability": schaden("BP_AshMine_Stone_*", "MaxDurability"), "CanRespawn": True, "RespawnTime": 900.0}.items():
         cdo.set_editor_property(k, v)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     eal.save_loaded_asset(bp, False)
