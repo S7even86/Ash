@@ -1300,7 +1300,7 @@ else:
             soll(w is not None, "Wand am Rand steht")
             for d, kind in P_KINDER if w else []:
                 pts = punkte(w, d)
-                soll(len(pts) == 10, f"Wand {d}: {len(pts)} Punkte (Enden oben, Oberkante, Stütze an Enden und Mitte je Seite)")
+                soll(len(pts) == 5, f"Wand {d}: {len(pts)} Punkte (Enden oben, ein Start auf der Oberkante, Stütze an beiden Rändern unten)")
                 for t in pts:
                     l = w.get_actor_transform().inverse_transform_location(t.translation)
                     wo = "waagrecht" if abs(t.rotation.rotator().pitch) > 45 else ("Stütze" if l.z < 0 else "senkrecht")
@@ -1339,6 +1339,68 @@ else:
                 lz = lambda q: b2.get_actor_transform().inverse_transform_location(q.translation).z
                 soll(vorschau("beam1", S, max(punkte(b2, "AshBalken1Socket"), key=lz), b2), "Balken 1 m am Ende bis zum Gegenpfosten: grün")
 
+        def p10():   # 03.11. nachts: Oberkante der Wand im Raster (2 m + 1 m), zweite Wand daneben, Decke außen an der Wand
+            w = naechstes("wall", nach(st["fund"], "WallSocket", 150, 0).translation, 5.0)
+            st["p_w"] = w
+            start = next(t for t in punkte(w, "AshBalken2Socket") if abs(t.rotation.rotator().pitch) > 45)
+            bauen("beam2", S, start, w)
+            st["p_ob"] = start
+            seite = max((t for t in punkte(w, "WallSocket") if abs(t.translation.z - w.get_actor_location().z) < 10.0), key=lambda t: (t.translation - st["p"].get_actor_location()).length())
+            bauen("wall", S, seite, w)
+            st["p_w2"] = seite
+
+        def p11():
+            b2 = naechstes("beam2", st["p_ob"].translation, 5.0)
+            soll(b2 is not None, "Balken 2 m auf der Wand-Oberkante steht")
+            if b2:
+                lz = lambda q: b2.get_actor_transform().inverse_transform_location(q.translation).z
+                ende = max(punkte(b2, "AshBalken1Socket"), key=lz)
+                w = st["p_w"]
+                l = w.get_actor_transform().inverse_transform_location(ende.translation)
+                soll(abs(l.x - 50) < 2 or abs(l.x + 50) < 2, f"Ende des 2-m-Balkens 50 cm vor dem Wandende ({round(l.x)})")
+                soll(vorschau("beam1", S, ende, b2), "Balken 1 m daran bis zum Wandende: grün")
+            w, w2 = st["p_w"], naechstes("wall", st["p_w2"].translation, 5.0)
+            soll(w2 is not None, "zweite Wand daneben steht")
+            if w2:   # Decke außen an die zweite Wand (auf der ersten liegt der Balken)
+                st["p_d"] = a_aussen(punkte(w2, "CeilingSocket"), st["fund"].get_actor_location())
+                bauen("ceiling", S, st["p_d"], w2)
+            if w2:   # Punkt 3: zwei Dachecken außen nebeneinander, je eine auf jeder Wand, gleiche Seite
+                c = st["fund"].get_actor_location()
+                aussen = lambda a: max(punkte(a, "AshRoofCornerSocket"), key=lambda t: (t.translation.x - c.x) ** 2 + (t.translation.y - c.y) ** 2)
+                bauen("roofcornerout", S, aussen(w), w)
+                st["p_ecke2"] = (aussen(w2), w2)
+
+        def p12():
+            d_ = naechstes("ceiling", st["p_d"].translation, 5.0) if "p_d" in st else None
+            soll(d_ is not None, "Decke außen an der Wand steht")
+            if d_:   # Punkt 4: Decke an Decke
+                pts = punkte(d_, "CeilingSocket")
+                print(f"{TAG} Decke CeilingSocket: {[[round(x) for x in d_.get_actor_transform().inverse_transform_location(t.translation).to_tuple()] for t in pts]}")
+                frei = max(pts, key=lambda t: (t.translation - st["fund"].get_actor_location()).length()) if pts else None
+                soll(frei is not None and vorschau("ceiling", S, frei, d_), "Decke an Decke (außen weiter): grün")
+                if frei:   # rastet die Vorschau beim Zielen dort ein? (Zielpunkt auf der Decke, 60 cm vor der Kante)
+                    b_ = bau(welten()[0])
+                    b_.call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile("ceiling", S)),))
+                    v = b_.get_editor_property("BuildingObject")
+                    c_ = d_.get_actor_location()
+                    hit = c_ + (frei.translation - c_) * 0.3
+                    t_ = v.call_method("GetSnapTransform", (d_, 0.0, hit, False, True)) if v else None
+                    soll(t_ is not None and (t_.translation - frei.translation).length() < 3.0, f"Decke an Decke: Vorschau rastet am Nachbarfeld ein ({[round(x) for x in (t_.translation - c_).to_tuple()] if t_ else None})")
+                    b_.call_method("CancelBuild")
+            if "p_ecke2" in st:
+                t, w2 = st["p_ecke2"]
+                soll(vorschau("roofcornerout", S, t, w2), "zweite Dachecke außen neben der ersten: grün")
+            r1 = naechstes("ramp", st["p_rampe"].translation, 5.0) if "p_rampe" in st else None   # Punkt 5: zweite Rampe ja, dritte nicht
+            if r1:
+                bauen("ramp", S, punkte(r1, "RampSocket")[0], r1)
+                st["p_r2"] = punkte(r1, "RampSocket")[0]
+
+        def p13():
+            r2 = naechstes("ramp", st["p_r2"].translation, 5.0) if "p_r2" in st else None
+            soll(r2 is not None, "zweite Rampe steht")
+            if r2:
+                soll(not vorschau("ramp", S, punkte(r2, "RampSocket")[0], r2), "dritte Rampe an der zweiten (frei): gesperrt")
+
         def p6():
             r1 = naechstes("ramp", st["p_rampe"].translation, 5.0) if "p_rampe" in st else None
             soll(r1 is not None, "Rampe an der Fundamentkante steht")
@@ -1346,7 +1408,7 @@ else:
                 soll(vorschau("ramp", S, punkte(r1, "RampSocket")[0], r1), "zweite Rampe oben an der ersten (über dem Fundament): grün")
 
         if TEIL == "pfosten":
-            STEPS = [(4.0, lambda: grund(S)), (4.8, p1), (5.6, p2), (6.8, p3), (7.6, p4), (8.2, p5), (8.8, p6), (9.2, p7), (9.8, p8), (10.4, p9), (11.0, None)]
+            STEPS = [(4.0, lambda: grund(S)), (4.8, p1), (5.6, p2), (6.8, p3), (7.6, p4), (8.2, p5), (8.8, p6), (9.2, p7), (9.8, p8), (10.4, p9), (10.8, p10), (11.6, p11), (12.4, p12), (13.2, p13), (13.8, None)]
 
         if TEIL == "nachtest":
             STEPS = [(4.0, lambda: grund(S)), (4.8, f_grund), (5.6, f_grund2), (6.4, f_grund3), (7.0, n1), (7.8, n2), (8.2, nb), (8.6, nb2), (9.0, n3), (9.6, n4), (10.2, n5), (14.9, n6), (15.4, None)]

@@ -262,7 +262,8 @@ for _f in ('foundation', 'foundationtri', 'ceiling', 'ceilingtri'):
 # 03.11. Karte s7 (S7even: zu viele): waagrechte Punkte an den Fundamentkanten wieder gestrichen, die senkrechten an den Ecken bleiben
 for _f in ('wall', 'wallv2', 'wallwindow', 'wallwindowv2', 'wallwindowlarge', 'wallwindowarc', 'doorway', 'doorwayarc', 'fencefoundation'):
     for _d in BALKEN_LAENGE:
-        ANDOCK[_f][_d] = [(150, 0, 150, 0), (-150, 0, 150, 0), (-145, 0, 174, 0, -90), (145, 0, 174, 180, -90)] + [(x, y, -150, 0) for x in (-150, 0, 150) for y in (50, -50)]
+        # 03.11. nachts (S7even): Stütze nur an den Rändern in der Wandebene (wie an der Fundament-Ecke), Oberkante nur ein Startpunkt am Ende (zwei Startpunkte von beiden Enden trafen sich nicht im Raster)
+        ANDOCK[_f][_d] = [(150, 0, 150, 0), (-150, 0, 150, 0), (-150, 0, 174, 0, -90), (150, 0, -150, 0), (-150, 0, -150, 0)]
 # 03.11. Nachtest: Wand an Wand seitlich (Wand liegt längs x), 3 cm höher als bündig gegen Kreise; Dachecke an der Wand wie ein Dach (RoofSocket der Wand),
 # an der Decke wie ein Dach auf der Decke; das Mausrad dreht sie dort (AshEckeDrehen, Tools/setup_dach_andock.py).
 for _f in ('wall', 'wallv2', 'wallwindow', 'wallwindowv2', 'wallwindowlarge', 'wallwindowarc', 'doorway', 'doorwayarc', 'fencefoundation'):
@@ -294,10 +295,11 @@ KOLLISION = {
     'stairsrailingsdouble': ((298.2, 0.2, -88.9), (245.6, 10.9, 166.6)),
     'stairsrailingsdoublev2': ((298.2, 0.2, -88.9), (245.6, 10.9, 166.6)),
     'stairsrailingslong': ((296.4, 0.9, -87.0), (245.6, 15.0, 164.3)),
-    'roofcornerin': ((1.4, 6.4, 7.9), (132.4, 136.4, 128.4)),
-    'roofcornerinv2': ((1.4, 6.4, 7.9), (132.4, 136.4, 128.4)),
-    'roofcornerout': ((11.5, -9.7, -7.4), (147.9, 149.1, 137.3)),
-    'roofcorneroutv2': ((11.5, -9.7, -7.4), (147.9, 149.1, 137.3)),
+    # 03.11. nachts (S7even: zweite Dachecke neben einer ersten rot): Prüffeld mittig, halbe Breite 100: das Modell ragt bis 196 cm aus der Mitte in die Nachbarzelle, das Feld der nächsten Ecke darf es nicht treffen
+    'roofcornerin': ((0, 0, 7.9), (100, 100, 128.4)),
+    'roofcornerinv2': ((0, 0, 7.9), (100, 100, 128.4)),
+    'roofcornerout': ((0, 0, -7.4), (100, 100, 137.3)),
+    'roofcorneroutv2': ((0, 0, -7.4), (100, 100, 137.3)),
     # 01.11. Handtest „Dachende am oberen Dach“: Prüffeld über das ganze Stück traf die Dächer und Dachenden in der Schräge -> nur noch die Mitte des Stücks
     'roofendl': ((-122.6, 45.1, 136.1), (60.0, 20.0, 60.0)),
     'roofendr': ((-127.2, -42.0, 135.4), (60.0, 20.0, 60.0)),

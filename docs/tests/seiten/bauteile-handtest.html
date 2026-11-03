@@ -39,6 +39,51 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--akzent); ou
   <div class="leiste" id="zahl" aria-live="polite"></div>
 <h2 class="abschnitt">Pfosten und Balken (3. November)</h2>
 <p class="vorwort">Kopfbänder, Pillar Variant 2 und Wooden Beam 3 m gibt es nicht mehr. Es bleiben der Pfeiler (3 m) und Balken 1 m und 2 m in allen Stufen.</p>
+<section class="punkt" id="u15">
+  <h2><span class="nr">15</span> Stütze an der Wand nur an den Rändern (Nachtest)</h2>
+  <p><b>Mach das:</b> Aus der Kiste Ash_Test_Kiste_Bau_Holz: Wooden Wall auf eine Wooden Foundation. Wooden Beam 1 m, 2 m und Wooden Pillar senkrecht an die Wand setzen.</p>
+  <p><b>Stimmt, wenn:</b> Die Stütze rastet nur an den beiden Wandrändern ein, in der Wandebene wie an der Fundament-Ecke, nicht in der Mitte und nicht vor der Wand.</p>
+  <div class="urteil" data-key="u15" role="group" aria-label="Urteil Stütze an der Wand nur an den Rändern">
+    <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+    <input type="text" id="n-u15" placeholder="Notiz" aria-label="Notiz Stütze an der Wand nur an den Rändern"><span class="stand" aria-live="polite"></span>
+  </div>
+</section>
+<section class="punkt" id="u7">
+  <h2><span class="nr">7</span> Balken oben auf der Wand im Raster (Nachtest)</h2>
+  <p><b>Mach das:</b> Aus der Kiste Ash_Test_Kiste_Bau_Holz: Wooden Beam 2 m waagrecht oben auf eine Wooden Wall legen (rastet am Wandende an), dann Wooden Beam 1 m an sein Ende. Danach statt dessen ein Wooden Pillar waagrecht.</p>
+  <p><b>Stimmt, wenn:</b> 2 m + 1 m enden genau am anderen Wandende, ohne Lücke in der Mitte; der Pillar liegt von Ende zu Ende. Es gibt nur noch einen Startpunkt pro Wand.</p>
+  <div class="urteil" data-key="u7" role="group" aria-label="Urteil Balken oben auf der Wand im Raster">
+    <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+    <input type="text" id="n-u7" placeholder="Notiz" aria-label="Notiz Balken oben auf der Wand im Raster"><span class="stand" aria-live="polite"></span>
+  </div>
+</section>
+<section class="punkt" id="u4">
+  <h2><span class="nr">4</span> Zwei Dachecken nebeneinander (Nachtest)</h2>
+  <p><b>Mach das:</b> Aus der Kiste Ash_Test_Kiste_Bau_Holz: zwei Wooden Wall nebeneinander, auf jede oben eine Wooden Roof Corner Outer auf dieselbe Seite.</p>
+  <p><b>Stimmt, wenn:</b> Die zweite Ecke ist grün und lässt sich neben der ersten setzen.</p>
+  <div class="urteil" data-key="u4" role="group" aria-label="Urteil Zwei Dachecken nebeneinander">
+    <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+    <input type="text" id="n-u4" placeholder="Notiz" aria-label="Notiz Zwei Dachecken nebeneinander"><span class="stand" aria-live="polite"></span>
+  </div>
+</section>
+<section class="punkt" id="u18">
+  <h2><span class="nr">18</span> Decke an Decke (Nachtest)</h2>
+  <p><b>Mach das:</b> Aus der Kiste Ash_Test_Kiste_Bau_Holz: Wooden Ceiling an eine Wooden Wall, eine zweite Wooden Ceiling an den freien Rand der ersten zielen.</p>
+  <p><b>Stimmt, wenn:</b> Die zweite Decke rastet am Nachbarfeld ein und ist grün. Rot wird sie erst, wenn sie weiter als 2 Felder geradeaus (schräg 1) von einer Decke mit Wand, Pfeiler oder Treppe darunter weg ist.</p>
+  <div class="urteil" data-key="u18" role="group" aria-label="Urteil Decke an Decke">
+    <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+    <input type="text" id="n-u18" placeholder="Notiz" aria-label="Notiz Decke an Decke"><span class="stand" aria-live="polite"></span>
+  </div>
+</section>
+<section class="punkt" id="u16">
+  <h2><span class="nr">16</span> Rampe frei nur eine weiter (Nachtest)</h2>
+  <p><b>Mach das:</b> Aus der Kiste Ash_Test_Kiste_Bau_Holz: Wooden Ramp an den Rand einer Wooden Foundation, eine zweite oben an die erste, dann eine dritte oben an die zweite.</p>
+  <p><b>Stimmt, wenn:</b> Die zweite Rampe geht (über dem Fundament weiter), die dritte bleibt rot: eine Rampe an einer Rampe hält nur, wenn diese an Fundament, Decke oder Wand sitzt.</p>
+  <div class="urteil" data-key="u16" role="group" aria-label="Urteil Rampe frei nur eine weiter">
+    <button type="button" data-wert="passt">passt</button><button type="button" data-wert="falsch">falsch</button><button type="button" data-wert="spaeter">später</button>
+    <input type="text" id="n-u16" placeholder="Notiz" aria-label="Notiz Rampe frei nur eine weiter"><span class="stand" aria-live="polite"></span>
+  </div>
+</section>
 <section class="punkt" id="t7">
   <h2><span class="nr">7</span> Von Pfostenkopf zu Pfostenkopf (Nachtest)</h2>
   <p><b>Mach das:</b> Hof 6. Aus der Kiste Ash_Test_Kiste_Bau_Holz: zwei Wooden Pillar an zwei Ecken einer Wooden Foundation (3 m auseinander). Einen Wooden Pillar waagrecht oben vom einen Pfostenkopf zum anderen setzen. Dann statt dessen Wooden Beam 2 m und Wooden Beam 1 m hintereinander. Oben auf der Foundation an den Kanten einen Balken versuchen. Dasselbe mit Thatch und Stone aus Ash_Test_Kiste_Bau_Stroh und Ash_Test_Kiste_Bau_Stein.</p>

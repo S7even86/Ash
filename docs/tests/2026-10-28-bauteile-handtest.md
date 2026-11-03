@@ -82,3 +82,13 @@ S7even nach dem zweiten Nachtest: Kopfbänder (Wooden Brace, Variant 2) und Pill
 |---|---|---|---|
 | 7 | Zwei Pfeiler 3 m auseinander | Wooden Pillar waagrecht von Kopf zu Kopf, dann Wooden Beam 2 m + 1 m; an der Fundamentkante waagrecht versuchen; Stroh und Stein ebenso | Pillar und Balken grün; an den Kanten nichts mehr waagrecht, Ecken senkrecht weiter |
 
+## Nachtest 03.11.2026 nachts (Knöpfe u15, u7, u4, u18, u16)
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 15 | Wand | Wooden Beam und Pillar senkrecht an die Wand | nur an den beiden Rändern in der Wandebene |
+| 7 | Wand-Oberkante | Wooden Beam 2 m, dann 1 m; oder Pillar | endet genau am anderen Wandende, keine Lücke |
+| 4 | zwei Wände nebeneinander | je eine Wooden Roof Corner Outer auf dieselbe Seite | zweite Ecke grün |
+| 18 | Decke an der Wand | zweite Wooden Ceiling an den freien Rand | rastet ein, grün bis 2 Felder frei |
+| 16 | Fundament-Rand | drei Wooden Ramp hintereinander | zweite geht, dritte rot |
+

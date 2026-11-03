@@ -5,7 +5,7 @@
 #   Rampen (BP_AshBuild_Ramp, _RampHalf, _RampDouble), Punkt 16: ESRPG-Rampe verlangt Bodenkontakt. CheckSupport bleibt der ESRPG-Ablauf, danach AshUeberstandHalt mit den Rampenpunkten:
 #                 gestützt auch, wenn die Rampe in einem Rampenpunkt von Wand, Decke, Dreieck-Decke oder Rampe sitzt (ANDOCK RampSocket).
 #   03.11. Nachtest: Dachecken (innen, außen, je Variante) GetSnapTransform + AshEckeDrehen (Mausrad an Wand und Decke), Rampen zusätzlich GetSnapTransform + AshRampeDrehen
-#                 (Mausrad, wenn die Rampe auf der Fläche steht, also in der Mitte des Halters).
+#                 (Mausrad, wenn die Rampe auf der Fläche steht, also in der Mitte des Halters). Halt an einer Rampe nur, wenn diese an einem festen Teil sitzt (RAMPE_HALT).
 #   03.11. Nachtest Punkte 7 und 15 (S7even: „darf ins Gelände ragen, nicht ins Fundament“): Wandfamilie, Pfeiler, Balken CheckBuildStatus + AshPlatzGelaende:
 #                 grün auch, wenn außer Gelände nichts sperrt (ESRPG sperrt Gelände für alle Teile außer Fundamenten). Balken ignorieren Fundamente (Bautyp), Wände nicht.
 #   03.11. Nachtest Pfosten: Pfeiler CheckSupport + AshUeberstandHalt mit den Pfostenpunkten der Wand.
@@ -24,9 +24,9 @@ if str(unreal.InternationalizationLibrary.get_current_language()) != "en":
 bel = unreal.BlueprintEditorLibrary
 
 
-def passt(orte):
+def passt(orte, v="l"):
     return " ".join(["(or"] * (len(orte) - 1)) + " " + " ".join(
-        f"(< (Math|Vector|Distance(Vector) l (Math|Vector|MakeVector :X {x:.1f} :Y {y:.1f} :Z {z:.1f})) 2.0)" + (")" if i else "") for i, (x, y, z, *_) in enumerate(orte))
+        f"(< (Math|Vector|Distance(Vector) {v} (Math|Vector|MakeVector :X {x:.1f} :Y {y:.1f} :Z {z:.1f})) 2.0)" + (")" if i else "") for i, (x, y, z, *_) in enumerate(orte))
 
 
 HALT = '''(fn AshUeberstandHalt (Eltern)
@@ -51,6 +51,33 @@ ECKE_DREH = '''(fn AshEckeDrehen (T Ziel Rad)
       (bind schritt (BuildingSystemLibrary|GlobalSettings|GetGlobalBuildingRotationStep))
       (bind gier (* (/ (Math|Float|%(Float) Rad (* 4.0 schritt)) schritt) 90.0))
       (return (Math|Transform|MakeTransform (.location T) (Math|Rotator|CombineRotators (.rotation T) (Math|Rotator|MakeRotator 0.0 0.0 gier)) (.scale T))))))'''
+# 03.11. nachts (S7even: „Rampen halten zu weit frei“): eine Rampe an einer Rampe zählt nur, wenn diese an einem festen Teil sitzt (nicht selbst nur an einer Rampe).
+# Grenze also: höchstens eine freie Rampe weiter; vorher hielt jede Rampe die nächste ohne Ende.
+RAMPE_HALT = '''(fn AshUeberstandHalt (Eltern)
+  (if Eltern
+    (return true))
+  (bind ort (Transformation|GetActorLocation))
+  (for m (BuildingObject|Base|GetSnappedObjects)
+    (Utilities|IsValid m
+      (:"Is Valid"
+        (if (not (== m self))
+          (bind l (Math|Transform|InverseTransformLocation (Transformation|GetActorTransform :self m) ort))
+          (if PASST
+            (bind r (Utilities|Casting|CastToBP_Building_Ramp m)
+              (:then
+                (bind ort2 (Transformation|GetActorLocation :self m))
+                (for n (BuildingObject|Base|GetSnappedObjects :self m)
+                  (Utilities|IsValid n
+                    (:"Is Valid"
+                      (bind r2 (Utilities|Casting|CastToBP_Building_Ramp n)
+                        (:then)
+                        (:CastFailed
+                          (bind l2 (Math|Transform|InverseTransformLocation (Transformation|GetActorTransform :self n) ort2))
+                          (if PASST2
+                            (return true))))))))
+              (:CastFailed
+                (return true))))))))
+  (return false))'''
 RAMPE_DREH = '''(fn AshRampeDrehen (T Ziel Rad)
   (bind l (Math|Transform|InverseTransformLocation (Transformation|GetActorTransform :self Ziel) (.location T)))
   (if (< (+ (* (.x l) (.x l)) (* (.y l) (.y l))) 2500.0)
@@ -150,7 +177,7 @@ DREH_AUS = [("Neu", '(PinCategory="struct",PinSubCategoryObject="/Script/CoreUOb
 for form in ("ramp", "ramphalf", "rampdouble"):
     bp = unreal.load_asset(klasse(form))
     with tool_raising_exceptions():
-        funktion(bp, "AshUeberstandHalt", [("Eltern", '(PinCategory="bool")')], [("Ja", '(PinCategory="bool")')], HALT.replace("PASST", passt(RAMPE)))
+        funktion(bp, "AshUeberstandHalt", [("Eltern", '(PinCategory="bool")')], [("Ja", '(PinCategory="bool")')], RAMPE_HALT.replace("PASST2", passt(RAMPE, "l2")).replace("PASST", passt(RAMPE)))
         haken(bp, "CheckSupport", "AshUeberstandHalt", "HasSupport", [("Eltern", "Ja")])
         funktion(bp, "AshRampeDrehen", DREH_EIN, DREH_AUS, RAMPE_DREH)
         haken(bp, "GetSnapTransform", "AshRampeDrehen", "ReturnTransform", [("T", "Neu"), ("Ziel", "TargetActor"), ("Rad", "InputRotation")])
