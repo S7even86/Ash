@@ -220,17 +220,18 @@ for row, mesh_path in jobs:
         unreal.AutomationLibrary.finish_loading_before_screenshot()   # die Tiefenaufnahme kann weitere Shader angestoßen haben
         color = shoot(act, unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR, f"_roh_{row}_farbe.png", zoom, versatz, fest)
         rows, opaque = [], 0
+        farbe = [float(v) for v in os.environ.get("ASH_ICON_FARBE", "1,1,1").split(",")]   # 03.11.: Farbausgleich je Kanal (Balken wie das alte Pfeiler-Symbol)
         for y in range(SIZE):
             c, d = color[y], depth[y]
             line = bytearray()
             for x in range(SIZE):
                 a = 255 if (d[x * 4] or d[x * 4 + 1] or d[x * 4 + 2]) else 0
                 opaque += a == 255
-                line += bytes((c[x * 4], c[x * 4 + 1], c[x * 4 + 2], a))
+                line += bytes(min(255, round(c[x * 4 + k] * farbe[k])) for k in range(3)) + bytes((a,))
             rows.append(bytes(line))
         png = os.path.join(OUT, f"T_AshIcon_{row}.png")
         write_png(png, SIZE, SIZE, rows)
-        ok = import_png(png, f"T_AshIcon_{row}")
+        ok = None if os.environ.get("ASH_ICON_KEIN_IMPORT") else import_png(png, f"T_AshIcon_{row}")   # 03.11.: nur PNG (Vergleichsbild)
         done.append(row)
         print(f"{TAG} {row}: Zoom {zoom:.2f}, {opaque * 100 // (SIZE * SIZE)} % gedeckt, importiert {ok}")
     finally:
