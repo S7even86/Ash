@@ -81,7 +81,7 @@ Beute (Frage 4a, `ash_schaden_streichen.csv`): Das grobe Eisenschwert verschwind
 - Die ESRPG-Rezepte über der Leiter stehen in keiner Stationsliste. Sie kommen über `ash_recipe_info.csv` (Beruf, Fund). Streichen heißt deshalb Unlock „Raus“, nicht die Liste ändern.
 
 ## Fehler
-- **Gefunden, nicht behoben:** `setup_bandits.py` füllt `DT_AshEnemyAttributes` mit `fill_data_table_from_json_string` nur aus seinen fünf Zeilen. Ein erneuter Lauf würde alle Tier-Zeilen `Ash_<Tier>` von `create_tiere.py` löschen. Laut Auftrag sind an den Erzeuger-Skripten nur die Wörterbücher umgestellt. Abhilfe: Erst exportieren, dann ergänzen, so wie `create_tiere.py` und `apply_schaden.py` es tun. Das steht aus dem Code gelesen fest, im Editor ist es nicht geprüft.
+- **Gefunden und behoben (Nachtrag 03.11.):** `setup_bandits.py` füllte `DT_AshEnemyAttributes` mit `fill_data_table_from_json_string` nur aus seinen fünf Zeilen. Ein erneuter Lauf hätte alle Tier-Zeilen `Ash_<Tier>` von `create_tiere.py` gelöscht. Jetzt schreibt das Skript die übrigen Zeilen unverändert mit. Aus dem Code gelesen, im Editor nicht geprüft.
 - Eigener Fehler, vor dem Commit behoben: der Krit-Faktor in den Stufen (siehe Gelernt).
 
 ## Offen (im Editor, in dieser Reihenfolge)
@@ -91,12 +91,11 @@ Beute (Frage 4a, `ash_schaden_streichen.csv`): Das grobe Eisenschwert verschwind
 4. `Tools/run_check.sh Tools/check_schaden.py ASH-SCHADENCHECK`, Editor-Teil. Der ist nie gelaufen: Pfade, Bauteil-Namen (`AshWolf`, `AshSharpen`) und der Trockenlauf-Aufruf sind ungeprüft.
 5. **Messreihe** Widerstandsformel: Treffer 20 gegen Armor 0 / 10 / 50, dazu die Testpuppe mit Faust, Holzschwert, Stahlschwert und voll gespanntem Bogen, und ein Bandit ohne Rüstung, mit Leder und mit Platte.
    - Ergebnis nach `schaden-werte.md` §10.
-   - Dann `ArmorJeProzent` setzen und die Armor-Zeilen neu rechnen (die Prüfung meldet jede Staffel, die nicht passt).
+   - Dann `ArmorJeProzent` setzen und die Armor-Zeilen mit `python Tools/ash_tables/schaden_staffel.py` neu rechnen (alter Wert landet in `bemerkung`; die Prüfung meldet jede Staffel, die nicht passt).
    - `Gemessen` = 1 setzen, `apply_schaden.py` laufen lassen, prüfen.
 6. Widersprüche 5 und 6 nachmessen: Gilt der Krit-Faktor des Bogens oder × 2 am Geschoss? Ist das Pfeiltempo 7000 oder 5500?
 7. `BP_AshAnimal_WolfEinzel` aus Herden, Spawns und der Testkarte nehmen (Frage 3a). Danach die Zeile in der CSV streichen.
 8. Testkarte `L_AshTests_V2`: Prüfpunkt „Schaden“ am Banditen-Hof mit Schild (Treffer-Erwartung je Waffe). Die gestrichenen Fundwaffen von Tischen und aus Kisten nehmen, falls sie dort liegen.
-9. Handtest-Seite mit Urteils-Knöpfen.
+9. Handtest: Liste steht in [2026-11-03-schaden-handtest.md](../tests/2026-11-03-schaden-handtest.md); Seite mit Urteils-Knöpfen und Kontrollbild im Editor bauen.
 10. Fragen an S7even:
     - Wie viel Rüstung bekommen die ESRPG-Kleider mit Rezept (Seil, Holzhut, Eisenjacke 17, Eisenhut)? Sie stehen nicht in der Staffel, die Eisenjacke liegt über dem Plattenharnisch.
-    - Bandit-Fix in `setup_bandits.py` (siehe Fehler) freigeben?

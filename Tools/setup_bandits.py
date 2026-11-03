@@ -40,6 +40,8 @@ for name, vals in ROWS.items():
     for k, v in vals.items():
         r["InitialAttributesMapped"][k]["Value"] = v
     rows.append(r)
+# Kapitel 8 (03.11.): Fill leert die Tabelle – übrige Zeilen (Tiere Ash_<Tier> aus create_tiere.py) unverändert mitschreiben
+rows += [r for r in json.loads(unreal.DataTableFunctionLibrary.export_data_table_to_json_string(dt)) if r["Name"] not in ROWS]
 print(TAG, "Tabelle gefüllt", unreal.DataTableFunctionLibrary.fill_data_table_from_json_string(dt, json.dumps(rows)),
       unreal.DataTableFunctionLibrary.get_data_table_row_names(dt))
 dt.modify()
