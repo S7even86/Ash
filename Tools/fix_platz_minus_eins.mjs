@@ -2,7 +2,9 @@
 // damit trotzdem. Beide Funktionen fragen jetzt vorher IsValidIndex, die Folgen bleiben gleich:
 //   UI_HUD.HotbarSlotSelected: ungültig -> SelectedHotbarSlot leer (wie bisher, nur ohne Lesen außerhalb der Liste)
 //   BP_HotbarComponent.SelectHotbarSlot: ungültig -> OnSelectedItemChanged mit leerem Gegenstand (wie bisher)
-// BP_ContainerComponent.GetItem bleibt unverändert. Darum bleibt je Spieler beim Play-Start und bei jedem Wegstecken eine Warnung (Index -1 in Items, über BP_HotbarComponent.GetSelectedItem).
+//   BP_HotbarComponent.GetSelectedItem: ungültig -> Item bleibt leer, ohne GetItem
+//   UI_HUD.BlockHotbarSlot: ungültig -> nichts (wie bisher, IsValid fing es ab, nur ohne Lesen außerhalb der Liste)
+// BP_ContainerComponent.GetItem bleibt unverändert.
 // Wiederholbar. Aufruf: node Tools/fix_platz_minus_eins.mjs   (Editor offen, kein Play, Oberfläche Englisch; speichert nicht, das macht der Aufrufer gezielt)
 import { execFileSync } from "node:child_process";
 const T = "editor_toolset.toolsets.blueprint.BlueprintTools";
@@ -72,5 +74,45 @@ function weiche(graph, listeN, listeI, listePin, entry, ei, platzPin, x, y) {
     call("connect_pins", { output_pin: aus(setz, si, "Output_Get"), input_pin: ein(leer, lei, "Slot") });
     call("compile_blueprint", { blueprint: { refPath: BP }, warnings_as_errors: false });
     console.log("ASH-PLATZ BP_HotbarComponent.SelectHotbarSlot abgesichert");
+  }
+}
+{
+  const BP = "/Game/EasySurvivalRPG/Blueprints/Components/BP_HotbarComponent.BP_HotbarComponent";
+  const graph = { refPath: `${BP}:GetSelectedItem` };
+  const k = alle(graph);
+  if (k.some(([, i]) => name(i) === "IsValidIndex")) console.log("ASH-PLATZ GetSelectedItem schon abgesichert");
+  else {
+    const [entry, ei] = k.find(([n]) => /FunctionEntry/.test(n.refPath));
+    const [ret, ri] = k.find(([n]) => /FunctionResult/.test(n.refPath));
+    const [platz, pi] = finde(k, "GetSelectedItemSlot");
+    // Items ist geerbt, die Kategorie steht nicht im Knoten: bekannte Schreibweisen durchgehen
+    const art = ["Variables|Items|GetItems", "Variables|Container|GetItems", "Variables|Default|GetItems", "Variables|State|GetItems", "Variables|BP_ContainerComponent|GetItems"]
+      .find(t => { try { call("delete_node", { node: call("create_node", { graph, type_id: t, pos: { x: 200, y: 500 } }) }); return true; } catch { return false; } });
+    if (!art) throw new Error("Lese-Knoten für Items nicht gefunden");
+    const [liste, li] = neu(graph, art, 200, 500);
+    const [br, bri] = weiche(graph, liste, li, "Items", platz, pi, "SelectedItemSlot", 300, 300);
+    // else bleibt offen: ohne Rückgabe-Pfad bleibt Item leer (eine zweite Rückgabe lässt sich per create_node nicht anlegen)
+    call("break_pins", { output_pin: aus(entry, ei, "then"), input_pin: ein(ret, ri, "execute") });
+    call("connect_pins", { output_pin: aus(entry, ei, "then"), input_pin: ein(br, bri, "execute") });
+    call("connect_pins", { output_pin: aus(br, bri, "then"), input_pin: ein(ret, ri, "execute") });
+    call("compile_blueprint", { blueprint: { refPath: BP }, warnings_as_errors: false });
+    console.log("ASH-PLATZ BP_HotbarComponent.GetSelectedItem abgesichert");
+  }
+}
+{
+  const BP = "/Game/EasySurvivalRPG/Blueprints/UserInterface/HUD/UI_HUD.UI_HUD";
+  const graph = { refPath: `${BP}:BlockHotbarSlot` };
+  const k = alle(graph);
+  if (k.some(([, i]) => name(i) === "IsValidIndex")) console.log("ASH-PLATZ BlockHotbarSlot schon abgesichert");
+  else {
+    const [entry, ei] = k.find(([n]) => /FunctionEntry/.test(n.refPath));
+    const [pruef, pri] = finde(k, "IsValid");
+    const [liste, li] = finde(k, "GetItemSlots");
+    const [br, bri] = weiche(graph, liste, li, "ItemSlots", entry, ei, "HotbarSlot", 300, 500);
+    call("break_pins", { output_pin: aus(entry, ei, "then"), input_pin: ein(pruef, pri, "exec") });
+    call("connect_pins", { output_pin: aus(entry, ei, "then"), input_pin: ein(br, bri, "execute") });
+    call("connect_pins", { output_pin: aus(br, bri, "then"), input_pin: ein(pruef, pri, "exec") });
+    call("compile_blueprint", { blueprint: { refPath: BP }, warnings_as_errors: false });
+    console.log("ASH-PLATZ UI_HUD.BlockHotbarSlot abgesichert");
   }
 }

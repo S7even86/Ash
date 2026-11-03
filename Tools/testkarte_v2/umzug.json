@@ -1,5 +1,5 @@
 {
- "_info": "Aufgabe 1 Testkarte V2: welcher Teil der alten L_AshTests in welchen neuen Raum kommt. Regeln von oben nach unten, die erste passende gilt. 'muster' ist ein regulärer Ausdruck auf 'Ordner/Beschriftung'. Raum 'weg' = wird nicht kopiert (nichts wird gelöscht), 'neu' = V2 legt es selbst neu an, 'klaeren' = S7even fragen.",
+ "_info": "Aufgabe 1 Testkarte V2: welcher Teil der alten L_AshTests in welchen neuen Raum kommt. Regeln von oben nach unten, die erste passende gilt. 'muster' ist ein regulärer Ausdruck auf 'Ordner/Beschriftung'. Raum 'weg' = wurde nicht kopiert (die alte Karte ist am 01.11. gelöscht), 'neu' = V2 legt es selbst neu an, 'klaeren' = S7even fragen.",
  "raeume": {
   "mitte": "Mitte",
   "kleidung": "Kleidung und Figur",
@@ -78,9 +78,9 @@
    },
    "bauen": {
     "form": "rect",
-    "x": 80,
+    "x": 83,
     "y": -28,
-    "b": 48,
+    "b": 54,
     "h": 40,
     "dreh": 0,
     "info": "Bauwiese",
@@ -168,6 +168,10 @@
    }
   },
   "strassen": [
+   {"x": -28, "y": -59, "b": 6, "h": 7, "art": "erde", "info": "Weg Arena"},
+   {"x": 56, "y": -57, "b": 6, "h": 3, "art": "erde", "info": "Weg Materialraum Tor"},
+   {"x": 69, "y": -63, "b": 28, "h": 6, "art": "erde", "info": "Weg Materialraum Hof"},
+   {"x": 80, "y": -71, "b": 5, "h": 16, "art": "erde", "info": "Weg Materialraum Tür"},
    {
     "x": 0,
     "y": -12,

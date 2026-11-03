@@ -22,7 +22,7 @@ KEYS = """<details class="keys" id="keys" open>
     <summary>Vorbereitung, Tasten und Konsole</summary>
 
     <div class="keys-body">
-      <p><strong>Play:</strong> Play-Menü (drei Punkte neben ▶): <strong>Number of Players = 2</strong>, <strong>Net Mode → Play As Listen Server</strong>, dann ▶. Karte <strong>L_AshTests</strong>; Hauptmenü und Koop über <strong>L_AshMainMenu</strong> (Ash › World › Maps) mit Play.</p>
+      <p><strong>Play:</strong> Play-Menü (drei Punkte neben ▶): <strong>Number of Players = 2</strong>, <strong>Net Mode → Play As Listen Server</strong>, dann ▶. Karte <strong>L_AshTests_V2</strong>; Hauptmenü und Koop über <strong>L_AshMainMenu</strong> (Ash › World › Maps) mit Play.</p>
       <p><strong>Konsole</strong> im Spiel mit der Taste <kbd>^</kbd>: <code>ke * AshSetDensity 1</code> (Schlank, wird gemerkt), <code>0</code> (Voll), <code>ke * AshPreviewDensity 2</code> (Aus, nur ansehen), <code>ke * SetTimeOfDay 22</code>, <code>ke * SetWeatherIndex 2</code> (Regen), <code>ke * AshTestVote</code>, <code>ke * AshTestVision</code>, <code>ke * AshTestSliceEnd</code>.</p>
       <div class="keys-grid">
         <span><kbd>Tab</kbd> Inventar auf/zu (schließt jedes Fenster)</span>

@@ -25,5 +25,6 @@ else:
     schild("kleidung", -12, 10 * v, 200, "Schneiderbank", "V2_Schild_Schneiderbank", ORDNER, 45)
     p = welt("kleidung", -12, 12.5 * v); p.z = 60
     setzen(eas.spawn_actor_from_class(unreal.TargetPoint, p, unreal.Rotator(0, 0, 0)), "V2_kleidung_Schneiderbank_P", ORDNER)
+    stationen_anwenden(ORDNER)
     ok = les.save_current_level()
     log(f"{'PASSED' if ok else 'FAILED'} Schneiderbank, Kiste, Schild, Prüfpunkt; {len(alt)} alte Teile ersetzt; gespeichert={ok}")

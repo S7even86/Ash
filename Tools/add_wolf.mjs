@@ -1207,15 +1207,15 @@ async function gehege() {
       (return auf))
     (:CastFailed (return false))))`);
   await writeFn(ZU, "MissGehege", [], `(fn MissGehege ()
-  ; rundum alle 5 Grad den nächsten Zaun suchen. Offenes Tor zählt nicht, weiter als 30 m gilt als offen.
+  ; rundum alle 5 Grad den nächsten Zaun suchen. Offenes Tor zählt nicht, weiter als 40 m gilt als offen.
   (bind (ox oy oz) (Math|Vector|BreakVector ${MITTE}))
   ; nur Zaunteile in Reichweite, sonst stößt die Rechnung bei vielen Gehegen an die Schleifengrenze der Engine
   (Utilities|Array|Clear ${D("Temp")})
   (for a (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Systems/Farming/BP_AshZaun.BP_AshZaun_C")
-    (if (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) ${MITTE}) 3300.0)
+    (if (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) ${MITTE}) 4300.0)
       (Utilities|Array|Add ${D("Temp")} a)))
   (for a (Actor|GetAllActorsOfClass :ActorClass "/Game/Ash/Systems/Farming/BP_AshZaunTor.BP_AshZaunTor_C")
-    (if (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) ${MITTE}) 3300.0)
+    (if (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self a) ${MITTE}) 4300.0)
       (Utilities|Array|Add ${D("Temp")} a)))
   (bind zaeune ${D("Temp")})
   (Utilities|Array|Clear ${D("Radien")})
@@ -1225,7 +1225,7 @@ async function gehege() {
     (:LoopBody
       (bind dx (Math|Trig|Cos(Degrees) (* ${D("Schritt")} 5.0)))
       (bind dy (Math|Trig|Sin(Degrees) (* ${D("Schritt")} 5.0)))
-      (Variables|Default|SetBester 3000.0)
+      (Variables|Default|SetBester 4000.0)
       (for z zaeune
         (bind toroffen (CallFunction|TorOffenAn :Z z))
         (bind (mx my mz) (Math|Vector|BreakVector (Transformation|GetActorLocation :self z)))
@@ -1243,7 +1243,7 @@ async function gehege() {
               (Variables|Default|SetBester t)))))
       (Variables|Default|SetSchritt (+ ${D("Schritt")} 1))
       (Utilities|Array|Add ${D("Radien")} ${D("Bester")})
-      (if (>= ${D("Bester")} 3000.0)
+      (if (>= ${D("Bester")} 4000.0)
         (Variables|Default|SetGeschlossen false)))
     (:Completed
       (Utilities|Array|Clear ${D("Troege")})
@@ -1418,53 +1418,7 @@ async function gehege() {
                   (Variables|Default|SetActive true)
                   (CallFunction|Fill))))))))
     (:CastFailed)))`);
-  // Türen und Fensterläden: gehen auf, sobald ein Spieler nah ist. Läuft auf jedem Rechner selbst, Spielerlagen kommen ohnehin an, also nichts zu übertragen.
-  const TU = "/Game/Ash/Systems/Farming/AC_AshStallTuer.AC_AshStallTuer";
-  await ensureVars(TU, [["Weg", "float", { container: "ARRAY" }], ["Zu", "float", { container: "ARRAY" }], ["Stand", "float", { container: "ARRAY" }], ["Teile", { class: "/Script/Engine.SceneComponent" }, { container: "ARRAY" }], ["Nr", "int"], ["Nah", "bool"]]);
-  await call("set_variable_instance_editable", { blueprint: { refPath: TU }, variable_name: "Weg", instance_editable: true });
-  await call("compile_blueprint", { blueprint: { refPath: TU }, warnings_as_errors: false }).catch(() => {});
-  await writeFn(TU, "TuerStart", [], `(fn TuerStart ()
-  ; Teile über ihren Merker Beweg0..n suchen, Zu-Winkel merken
-  (Variables|Default|SetNr 0)
-  (for w ${D("Weg")}
-    (bind liste (Actor|GetComponentsbyTag :self (Components|GetOwner) :ComponentClass "/Script/Engine.SceneComponent" :Tag (Utilities|String|StringToName (Utilities|String|Append "Beweg" (Utilities|String|ToString(Integer) ${D("Nr")})))))
-    (if (> (Utilities|Array|Length liste) 0)
-      (bind k (Utilities|Casting|CastToSceneComponent :Object (Utilities|Array|Get(acopy) liste 0)))
-      (Utilities|Array|Add ${D("Teile")} k)
-      (bind (rr rp ry) (Math|Rotator|BreakRotator (Class|SceneComponent|GetRelativeRotation :self k)))
-      (Utilities|Array|Add ${D("Zu")} ry)
-      (Utilities|Array|Add ${D("Stand")} 0.0))
-    (Variables|Default|SetNr (+ ${D("Nr")} 1))))`);
-  await writeFn(TU, "TuerTakt", [], `(fn TuerTakt ()
-  ; alle 0,05 s: je Teil Stand Richtung 1 (Spieler näher als 4 m) oder 0, in rund einer Sekunde. Weiter als 30 m sind alle zu, dann nichts rechnen
-  (Variables|Default|SetNah false)
-  (for p (Actor|GetAllActorsOfClass :ActorClass "${PLAYER}")
-    (if (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self p) (Transformation|GetActorLocation :self (Components|GetOwner))) 3000.0)
-      (Variables|Default|SetNah true)))
-  (if (not ${D("Nah")})
-    (return))
-  (Variables|Default|SetNr 0)
-  (for k ${D("Teile")}
-    (Variables|Default|SetNah false)
-    (bind ort (Transformation|GetWorldLocation :self k))
-    (for p (Actor|GetAllActorsOfClass :ActorClass "${PLAYER}")
-      (if (< (Math|Vector|Distance(Vector) (Transformation|GetActorLocation :self p) ort) 400.0)
-        (Variables|Default|SetNah true)))
-    (bind alt (Utilities|Array|Get(acopy) ${D("Stand")} ${D("Nr")}))
-    (bind neu (Math|Float|Clamp(Float) :Value (+ alt (select ${D("Nah")} 0.05 -0.05)) :Min 0.0 :Max 1.0))
-    (if (!= neu alt)
-      (Utilities|Array|SetArrayElem ${D("Stand")} ${D("Nr")} neu)
-      (bind gier (+ (Utilities|Array|Get(acopy) ${D("Zu")} ${D("Nr")}) (* (Utilities|Array|Get(acopy) ${D("Weg")} ${D("Nr")}) neu)))
-      (bind ok (Transformation|SetRelativeRotation :self k :NewRotation (Math|Rotator|MakeRotator :Yaw gier))))
-    (Variables|Default|SetNr (+ ${D("Nr")} 1))))`);
-  {
-    const graph = { refPath: `${TU}:EventGraph` };
-    for (const n of await call("find_nodes", { graph, title: "" })) await call("delete_node", { node: n });
-    await call("write_graph_dsl", { graph, code: `(event EventBeginPlay
-  (CallFunction|TuerStart)
-  (Utilities|Time|SetTimerbyFunctionName :Object self :FunctionName "TuerTakt" :Time 0.05 :bLooping true))` });
-  }
-  await call("compile_blueprint", { blueprint: { refPath: TU }, warnings_as_errors: true });
+  // Türen und Fensterläden des Stalls: seit 01.11. mit E, Tools/add_laden.mjs tuer
   // Speichern: je Art eigene Namen, die Stall-Basis geht alle Bauteile durch
   const NAME = n => `(Utilities|String|Append (Utilities|String|ToString(Name) :InName ${D("Art")}) "${n}")`;
   const FMT2 = (n, v) => `(Utilities|Array|Add ${D("SaveVars")} (SaveLibrary|Conversions|Integer|FormatIntegerVariabletoString ${NAME(n)} ${v}))`;

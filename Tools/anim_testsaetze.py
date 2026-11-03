@@ -707,7 +707,7 @@ if PART == "pruefen":
     print(TAG, "FAILED " + "; ".join(bad) if bad else f"PASSED {len(SAETZE)} Sätze")
 
 if PART == "tor":
-    # Test-Ecke auf L_AshTests (freie Wiese östlich vom Start): Tor = Kasten zum Hineinlaufen + blaues Schild; Test-Figur startet mit
+    # Test-Ecke auf L_AshTests_V2 (Hof 2 Waffen): Tor = Kasten zum Hineinlaufen + blaues Schild; Test-Figur startet mit
     # Schwert in der Schnellleiste (eigene Zeile Ash_AnimTest in DT_StartingEquipment, ESRPG-Tabelle -> docs/esrpg-changes.md)
     se = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/DataTables/DT_StartingEquipment")
     rows = list(csv.reader(io.StringIO(unreal.DataTableFunctionLibrary.export_data_table_to_csv_string(se))))
@@ -753,10 +753,12 @@ if PART == "tor":
     print(TAG, "tor", eal.does_asset_exist(TOR), "Startausrüstung", unreal.get_default_object(fig.generated_class()).get_editor_property("StartingEquipmentHandle").row_name)
 
 if PART == "tor_setzen":
-    # eine Tor-Instanz in L_AshTests (offen), nur ihre Actor-Datei speichern (die Karte hat fremde Änderungen)
+    # eine Tor-Instanz in L_AshTests_V2 (offen). Die Karte ist eine Datei für alle Objekte und wird ganz gespeichert: bricht ab, wenn sie schon Ungespeichertes hat
     w = unreal.EditorLevelLibrary.get_editor_world()
-    if w.get_name() != "L_AshTests":
-        fail(f"offen ist {w.get_name()}, nicht L_AshTests")
+    if w.get_name() != "L_AshTests_V2":
+        fail(f"offen ist {w.get_name()}, nicht L_AshTests_V2")
+    if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
+        fail("die Karte hat Ungespeichertes, erst klären")
     da = [a for a in unreal.EditorLevelLibrary.get_all_level_actors() if a.get_actor_label() == "Ash_Test_AnimTest_Tor"]
     a = da[0] if da else unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.load_asset(f"{ZIEL}/BP_AshAnimTestTor").generated_class(), unreal.Vector(4500, 3000, 0))
     a.set_actor_label("Ash_Test_AnimTest_Tor")

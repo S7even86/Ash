@@ -265,7 +265,7 @@ set_lumen_help,Weiches Umgebungslicht. Aus spart viel Grafikleistung.,Soft ambie
 set_weatherfx,Wetter-Effekte,Weather effects
 set_weatherfx_help,Niedrig halbiert die Regentropfen in der Luft. Wird gespeichert; wirkt ab dem Wetter-Umbau.,Low halves the rain drops. Saved; takes effect with the weather rework.
 set_drops,Bildschirmtropfen,Screen drops
-set_drops_help,Regentropfen auf der Kamera. Wird gespeichert; wirkt ab dem Wetter-Umbau.,Rain drops on the camera. Saved; takes effect with the weather rework.
+set_drops_help,Regentropfen auf der Kamera. Wirkt sofort.,Rain drops on the camera. Applies at once.
 opt_full,Voll,Full
 opt_slim,Schlank,Slim
 opt_small,Klein,Small
@@ -508,3 +508,12 @@ fig_reiter_haar,HAAR,HAIR
 fig_reiter_zeichen,ZEICHEN,MARKS
 grp_stairs,Treppen und Rampen,Stairs and Ramps
 grp_small,Kleinteile,Small Parts
+st_anvil,Amboss,Anvil
+st_tailorbench,Schneiderbank,Tailor Bench
+st_tanningrack,Gerbgestell,Tanning Rack
+st_charcoalkiln,Köhlermeiler,Charcoal Kiln
+st_beeskep,Bienenkorb,Bee Skep
+st_masonbench,Steinmetzbank,Mason Bench
+st_alchemytable,Alchemiestation,Alchemy Table
+st_pressbarrel,Pressfass,Press Barrel
+st_millstone,Mühlstein,Millstone

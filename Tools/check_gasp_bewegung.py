@@ -36,6 +36,8 @@ GASP_FIG = WANT == SPIKE or PART.endswith("_figur")
 # Task 3: Probe-Figur, Körper aber mit der echten Kopie ABP_AshPlayer_MH (Klasse nur für den Lauf am Bauteil gesetzt)
 NEW_ABP_PARTS = ("haltung", "kampf", "wasser_neu")
 NEW_ABP = unreal.load_asset("/Game/Ash/Characters/Animations/GASP/ABP_AshPlayer_MH").generated_class()
+# Testwerte auf Klassen-Standardwerten ohne Benachrichtigung: sonst markiert schon das Setzen das Paket als ungespeichert (Weitergabe an abgeleitete Klassen läuft trotzdem)
+NIE = unreal.PropertyAccessChangeNotifyMode.NEVER
 GI = unreal.get_default_object(unreal.load_asset("/Game/Ash/Core/BP_AshGameInstance").generated_class())
 OLD_CLASS = GI.get_editor_property("PlayerCharacterClass")
 DODGE = unreal.load_asset("/Game/Ash/Systems/Combat/AC_AshDodge").generated_class()
@@ -89,7 +91,7 @@ def puppet(p):
 
 
 def setup():
-    GI.set_editor_property("PlayerCharacterClass", OLD_CLASS)   # sofort zurück, die Figur ist schon erzeugt
+    GI.set_editor_property("PlayerCharacterClass", OLD_CLASS, NIE)   # sofort zurück, die Figur ist schon erzeugt
     p = pawn()
     print(f"{TAG} Figur {p.get_class().get_name()}, Körper-ABP {p.get_editor_property('mesh').get_anim_instance().get_class().get_name()}")
     if p.get_class() != WANT:
@@ -6970,14 +6972,14 @@ def cvars_setzen(werte):
 
 
 def restore():
-    GI.set_editor_property("PlayerCharacterClass", OLD_CLASS)
+    GI.set_editor_property("PlayerCharacterClass", OLD_CLASS, NIE)
     if "before" in st:
         cfg.call_method("SetSectionProperties", (*SEC, json.dumps(st.pop("before"))))
     if "cvars" in st:
         cvars_setzen(st.pop("cvars"))
 
 
-GI.set_editor_property("PlayerCharacterClass", WANT)
+GI.set_editor_property("PlayerCharacterClass", WANT, NIE)
 cvars_setzen(LEICHT)
 les.editor_request_begin_play()
 h = unreal.register_slate_post_tick_callback(tick)

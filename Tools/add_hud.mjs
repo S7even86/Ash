@@ -665,6 +665,8 @@ if (step("widgets")) {
   }
   // Platznummern und -namen der Schnellleiste
   {
+    // ACHTUNG: Tools/fix_hotbar_namen.mjs hängt NamenLayout in den Ereignisgraphen von WBP_AshHotbarLabels (nur der Name des aktiven Platzes, S7even 01.11.). Dieser Schritt schreibt den Graphen neu:
+    // nach einem Lauf hier fix_hotbar_namen.mjs wiederholen, beide Widgets speichern, dann run_check.sh "Tools/check_hausteile.py leiste" ASH-HAUSTEILE
     const B = "WBP_AshHotbarLabels";
     const CANVAS = WV(B, "Canvas");
     await writeEvents(BPP(B), `(event UserInterface|EventConstruct
@@ -1111,6 +1113,7 @@ unreal.BlueprintGraphEditor.get_graph_editor(g).set_is_pure_function(False)
   ; alle 0,05 s: Kompass (nicht bei Dichte „Aus“)
   (if (not ${IS_DENS(HV("Density"), "Aus")})
     (Class|WBPAshCompass|Refresh :self ${A("WBP_AshCompass")})))`);
+  // ACHTUNG: fix_hotbar_namen.mjs ersetzt hier den Refresh der Namen durch AshAktiverName (S7even 02.11. „werden noch alle namen angezeigt“): nach einem Lauf hier wiederholen, sonst stehen wieder alle Namen da
   await writeFn(WBP, "SlowTick", `(fn SlowTick ()
   ; alle 0,5 s: Gruppe, Tasten, angeheftetes Rezept (direkt unter dem Quest-Block), Platznamen, Schlafhinweis, Mana-Rahmen
   (Class|WBPAshParty|Refresh :self ${A("WBP_AshParty")})
@@ -1252,6 +1255,7 @@ unreal.BlueprintGraphEditor.get_graph_editor(g).set_is_pure_function(False)
   (Class|WBPAshLogLine|Setup :self line :Icon Icon :Line Line)
   (if (> (Widget|Panel|GetChildrenCount :self box) 3)
     (Widget|Panel|RemoveChildAt :self box :Index 0)))`);
+  // ACHTUNG: fix_hotbar_namen.mjs hängt hier AshAktiverName an: nach einem Lauf hier wiederholen
   await writeFn(WBP, "AshAfterSelectedItem", `(fn AshAfterSelectedItem (ItemTransfer)
   ; nach ESRPG UpdateSelectedItem: Werkzeugkasten zeigt das gehaltene Werkzeug / die gehaltene Waffe
   (Class|WBPAshToolBox|SetItem :self ${A("WBP_AshToolBox")} :ItemTransfer ItemTransfer))`);

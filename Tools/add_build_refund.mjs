@@ -41,10 +41,23 @@ const have = await call("list_variables", { blueprint: { refPath: BC } });
 for (const v of ["AshRefundRows", "AshRefundRecipes"])
   if (!have.includes(v)) await call("add_variable", { blueprint: { refPath: BC }, name: v, type_name: "name", container_type: "array" });
 
+// 1.11. (S7even, Platz 12): Inhalt eines zerstörten Bauteils mit Behälter (Stall, Truhe, Trog) fällt als Beutel, leere Behälter hinterlassen nichts
+await writeFn(BC, "AshAbrissBeutel", [["TargetObject", BASE_C]], `(fn AshAbrissBeutel (TargetObject)
+  (Utilities|Casting|CastToBP_ContainerComponent :Object (Actor|GetComponentByClass :self TargetObject :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponent.BP_ContainerComponent_C")
+    (:then
+      (bind cc (Utilities|Casting|CastToBP_ContainerComponent :Object (Actor|GetComponentByClass :self TargetObject :ComponentClass "/Game/EasySurvivalRPG/Blueprints/Components/BP_ContainerComponent.BP_ContainerComponent_C")))
+      (bind items (Container|Items|GetValidItems cc))
+      (if (Utilities|Array|IsValidIndex items 0)
+        (bind sack (Game|SpawnActorfromClass :Class "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Containers/Base/BP_LootContainer.BP_LootContainer_C"
+          :SpawnTransform (Math|Transform|MakeTransform :Location (+ (Transformation|GetActorLocation :self TargetObject) (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 50.0)))
+          :CollisionHandlingOverride "AlwaysSpawn"))
+        (LootContainer|AddRealItemsToContainer sack items)))
+    (:CastFailed)))`);
 await writeFn(BC, "AshRefundDestruct", [["TargetObject", BASE_C]], `(fn AshRefundDestruct (TargetObject)
   ; Server: Zutaten des Rezepts der zerstörten Bauzeile an den Spieler (Inventar, sonst vor die Füße)
   ; 28.10. Ziel merken: BP_Building_BaseObject.AshEinsturzErstatten überspringt es (Variable AshLetztesZiel: setup_einsturz_erstattung.py)
   (Variables|Default|SetAshLetztesZiel TargetObject)
+  (CallFunction|AshAbrissBeutel :TargetObject TargetObject)
   (bind (dt row) (Utilities|Struct|BreakDataTableRowHandle (Class|BPBuildingBaseObject|GetBuildingObjectHandle :self TargetObject)))
   (bind idx (Utilities|Array|FindItem (Variables|Default|GetAshRefundRows) row))
   (if (>= idx 0)

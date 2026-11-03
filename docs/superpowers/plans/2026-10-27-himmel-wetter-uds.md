@@ -61,7 +61,7 @@ Weltraum-Ebene mit Planeten und Nebeln, Fahrzeugfenster und Scheibenwischer, San
 ## Aufgaben
 
 ### 0. Probe und Messung
-- Schritte: Kopie der Testkarte `L_AshTests` als `L_AshTests_UDS` anlegen. DVS und `BP_AshSkyDriver` dort ausblenden, `Ultra_Dynamic_Sky` und `Ultra_Dynamic_Weather` setzen, Projekt-Einstellungen nach den Hinweisen des Pakets prüfen (Konfigurations-Manager). Mit `Tools/probe_perf.py` messen: klar, bewölkt, Nebel, Regen, Gewitter, je „niedrig“ und „hoch“, einmal mit DVS auf der Originalkarte zum Vergleich.
+- Schritte: Kopie der Testkarte `L_AshTests_V2` als `L_AshTests_UDS` anlegen. DVS und `BP_AshSkyDriver` dort ausblenden, `Ultra_Dynamic_Sky` und `Ultra_Dynamic_Weather` setzen, Projekt-Einstellungen nach den Hinweisen des Pakets prüfen (Konfigurations-Manager). Mit `Tools/probe_perf.py` messen: klar, bewölkt, Nebel, Regen, Gewitter, je „niedrig“ und „hoch“, einmal mit DVS auf der Originalkarte zum Vergleich.
 - Prüfung: Messwerte als Tabelle im Bericht. Vier Tageszeiten als Bilder, Wahl nach Bildern (H10). Zwei Fenster im Koop starten ohne Fehler.
 - Commit: Probekarte und Messbericht `docs/analysis/2026-…-uds-probe.md`.
 
@@ -111,7 +111,7 @@ Weltraum-Ebene mit Planeten und Nebeln, Fahrzeugfenster und Scheibenwischer, San
 - Commit.
 
 ### 10. Umstellen und Aufräumen
-- Schritte: Auf `L_AshTests` und `L_AshValley` den alten Treiber und DVS durch UDS, UDW und den neuen Treiber ersetzen. Die Prüfungen `check_weather*.py`, `check_rain_night.py`, `check_fog.py` und `check_valley_sky.py` auf UDS umstellen. Alte Teile (`BP_AshDVS`, `BP_AshSkyDriver*`, eigene Regen-Teilchen und -Materialien, DVS-Ordner) bleiben bis nach dem Handtest liegen. Löschen nur mit Ja von S7even und nach `git ls-files`. Den DVS-Ordner erst, wenn kein Hauptmaterial mehr an `MPC_SnowandRain` hängt.
+- Schritte: Auf `L_AshTests_V2` und `L_AshValley` den alten Treiber und DVS durch UDS, UDW und den neuen Treiber ersetzen. Die Prüfungen `check_weather*.py`, `check_rain_night.py`, `check_fog.py` und `check_valley_sky.py` auf UDS umstellen. Alte Teile (`BP_AshDVS`, `BP_AshSkyDriver*`, eigene Regen-Teilchen und -Materialien, DVS-Ordner) bleiben bis nach dem Handtest liegen. Löschen nur mit Ja von S7even und nach `git ls-files`. Den DVS-Ordner erst, wenn kein Hauptmaterial mehr an `MPC_SnowandRain` hängt.
 - Prüfung: Alle Prüfungen grün, im Log keine fehlenden Verweise.
 - Commit.
 

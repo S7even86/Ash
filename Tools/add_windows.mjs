@@ -38,7 +38,7 @@ const STEPS = process.argv.slice(2);
 const CRAFT2 = STEPS.includes("craft2");
 const step = s => (STEPS.length ? STEPS.includes(s) || (CRAFT2 && ["designer", "widgets", "hud", "ring"].includes(s)) : !["enum", "ring", "craft2"].includes(s));
 const CRAFT2_W = ["WBP_AshInvFilter", "WBP_AshItemValues", "WBP_AshStationBox", "WBP_AshRecipePanel"];
-const CRAFT2_FN = ["EnsureFrames", "MakeFrame", "LayoutWindow", "FitInventory", "UnfitInventory", "LayoutCrafting", "OnPreviewMouseButtonDown",
+const CRAFT2_FN = ["EnsureFrames", "MakeFrame", "LayoutWindow", "FitInventory", "UnfitInventory", "LootHome", "LayoutCrafting", "OnPreviewMouseButtonDown",
   "WindowAction", "WindowKey", "CraftSelected", "HandleKey", "SweepWindow", "StyleInventorySlots", "RefreshCrafting", "RefreshSelected",
   "PlaceWeight", "RefreshWeight", "FitCraftInventory", "FitStation", "HideFirstRow", "SizeRoot", "StyleSlotList", "CollectStationSlots",
   "RepairInfo", "RepairPicked", "StationFuel", "RecipeCategory", "FuelCycle", "OpenRing", "SetWindow"];
@@ -183,6 +183,7 @@ const ISTR = i => `(Utilities|String|ToString(Integer) ${i})`;
 const FMT = (key, ...args) => args.reduce((acc, a, i) => `(Utilities|String|Replace :SourceString ${acc} :From "{${i}}" :To ${a})`, STR(ST(key)));
 const UP = t => `(Utilities|Text|TexttoUpper ${t})`;
 const STYLE_TEXT = (t, role, px, color) => `(Class|BFLAshUI|StyleText :Text ${t} :Role "${ROLE[role]}" :SizePx ${px} :Color ${color})`;
+const TIP = (w, t) => `(Class|BFLAshUI|SetAshTip :Target ${w} :Tip ${t})`;   // nie SetToolTipText: das zeigt die Engine-Schrift Roboto
 const BRUSH = n => `(Class|BFLAshUI|GetBrush :Name "${n}")`;
 const SETBRUSH = (img, n) => `(Class|Image|SetBrush :self ${img} :Brush ${BRUSH(n)})`;
 const SETTEX = (img, tex) => `(Class|BFLAshUI|SetImageTexture :Image ${img} :Texture ${tex})`;
@@ -757,7 +758,7 @@ if (step("widgets")) {
   ${SETTEX(E(`PHIcon${i}`), ICON(i === 6 ? "Halskette" : "Ring"))}
   ${TINT(E(`PHIcon${i}`), "sTextDim")}
   (Widget|SetRenderOpacity :self ${E(`SlotBox${i}`)} :InOpacity 0.5)
-  (Widget|SetToolTipText :self ${E(`SlotBox${i}`)} :InToolTipText ${ST("eq_seal_later")})`).join("\n  ")})`);
+  ${TIP(E(`SlotBox${i}`), ST("eq_seal_later"))}`).join("\n  ")})`);
     await compile(BPP(B));
   }
   // Filterzeile über dem Inventar-Raster (Nacharbeit 08.10.)
@@ -770,7 +771,7 @@ if (step("widgets")) {
   ${STYLE}
   ${ICONS.map((n, i) => `${SETTEX(E(`FIcon${i}`), ICON(n))}
   (Class|BFLAshUI|RestyleButton :Button ${E(`FBtn${i}`)})
-  (Widget|SetToolTipText :self ${E(`FBtn${i}`)} :InToolTipText ${ST(NAMES[i])})`).join("\n  ")}
+  ${TIP(E(`FBtn${i}`), ST(NAMES[i]))}`).join("\n  ")}
   (Appearance|SetBrush :self ${E("SearchBack")} :InBrush ${BRUSH("Box")})
   ${SETTEX(E("SearchIcon"), ICON("Suche"))}
   ${TINT(E("SearchIcon"), "sTextDim")}
@@ -801,10 +802,10 @@ if (step("widgets")) {
     await writeFn(BPP(B), "SetCraftMode", `(fn SetCraftMode ()
   ; Herstellen (Fassung 2): dieselbe Filterzeile über den Rezepten – Werkzeug, Überleben (statt Nahrung), Stationen (statt Quest);
   ; Kategorien der Rezepte: WBP_AshHUD.RecipeCategory
-  (Widget|SetToolTipText :self ${E("FBtn1")} :InToolTipText ${ST("grp_tools")})
-  (Widget|SetToolTipText :self ${E("FBtn4")} :InToolTipText ${ST("flt_survival")})
+  ${TIP(E("FBtn1"), ST("grp_tools"))}
+  ${TIP(E("FBtn4"), ST("flt_survival"))}
   ${SETTEX(E("FIcon7"), ICON("Fackel"))}
-  (Widget|SetToolTipText :self ${E("FBtn7")} :InToolTipText ${ST("flt_stations")})
+  ${TIP(E("FBtn7"), ST("flt_stations"))}
   ; Knöpfe ohne Abstand, Suchfeld 132 px (≥ 8,5 em, „Suchen …“ ganz; linke Spalte im Herstellen 564)
   ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `(Layout|HorizontalBoxSlot|SetPadding :self (Slot|SlotasHorizontalBoxSlot :Widget ${E(`FBtn${i}`)}) :InPadding (Utilities|Struct|MakeMargin 0.0 0.0 0.0 0.0))`).join("\n  ")}
   (bind size (Utilities|Casting|CastToSizeBox :Object (Widget|Panel|GetChildAt :self ${E("SearchBack")} :Index 0))
@@ -1231,7 +1232,7 @@ if (step("widgets")) {
   (bind fuel ${MID(E("FuelFill"), M_BAR)})
   (Variables|Default|SetFuelMID fuel)
   ${COLOR("fuel", "Color", "sWarmth")})`);
-    const STATIONS = [["Workbench", "st_workbench"], ["Campfire", "st_campfire"], ["Furnace", "st_furnace"], ["Mortar", "st_mortar"]];
+    const STATIONS = [["Workbench", "st_workbench"], ["Campfire", "st_campfire"], ["Furnace", "st_furnace"], ["Mortar", "st_mortar"], ["Anvil", "st_anvil"], ["TailorBench", "st_tailorbench"], ["TanningRack", "st_tanningrack"], ["CharcoalKiln", "st_charcoalkiln"], ["BeeSkep", "st_beeskep"], ["MasonBench", "st_masonbench"], ["AlchemyTable", "st_alchemytable"], ["PressBarrel", "st_pressbarrel"], ["MillStone", "st_millstone"]];
     await writeFn(BPP(B), "Refresh", `(fn Refresh ()
   ; Station = Besitzer der laufenden ESRPG-Handwerks-Komponente (BP_PlayerManagerComponent.CurrentCraftingComponent): Name,
   ; „Mara arbeitet hier“ (AC_AshCraftTracker.LastActive, nur auf dem Host), Brennstoff (BP_FuelGeneratorComponent: an/aus und
@@ -1242,10 +1243,7 @@ if (step("widgets")) {
       (if ${VALID("craft")}
         (bind station (Components|GetOwner :self craft))
         (bind cname (Utilities|GetObjectName :Object station))
-        (bind key (select (Utilities|String|Contains :SearchIn cname :Substring "${STATIONS[0][0]}") "${STATIONS[0][1]}"
-          (select (Utilities|String|Contains :SearchIn cname :Substring "${STATIONS[1][0]}") "${STATIONS[1][1]}"
-          (select (Utilities|String|Contains :SearchIn cname :Substring "${STATIONS[2][0]}") "${STATIONS[2][1]}"
-          (select (Utilities|String|Contains :SearchIn cname :Substring "${STATIONS[3][0]}") "${STATIONS[3][1]}" "st_body")))))
+        (bind key ${STATIONS.reduceRight((rest, [teil, key]) => `(select (Utilities|String|Contains :SearchIn cname :Substring "${teil}") "${key}" ${rest})`, '"st_body"')})
         (Widget|SetText(Text) :self ${E("StationName")} :InText ${UP(STK("key"))})
         (Variables|Default|SetStationTitle ${STK("key")})
         (CallFunction|ShowWorker :Station station)
@@ -1388,6 +1386,24 @@ if (step("bfl") || CRAFT2) {
     await call("connect_pins", { output_pin: pin(ei, "EGPD_Output", "Box"), input_pin: pin(ni, "EGPD_Input", "self") });
     console.log(`${TAG} BFL_AshUI.${fn} geschrieben`);
   }
+  await compile(BFL);
+}
+// Tooltip in Ash-Schrift: SetToolTipText zeigt immer Roboto (Slate-Grundschrift, kein Asset). Fertiges UI_DescriptionToolTip ohne feste Breite;
+// ab dem zweiten Aufruf nur noch den Text tauschen, RefreshSelected ruft das alle 0,25 s. Tip leer = Designer-Text des Widgets (BtnFill, fix_tooltips_ash.mjs)
+if (step("bfl") || step("tip")) {
+  await writeFn(BFL, "SetAshTip", `(fn SetAshTip (Target Tip)
+  (bind text (select (Utilities|Text|TextIsEmpty Tip) (Class|Widget|GetToolTipText :self Target) Tip))
+  (bind alt (Utilities|Casting|CastToUI_DescriptionToolTip :Object (Class|Widget|GetToolTipWidget :self Target))
+    (:then
+      (Class|UIDescriptionToolTip|SetDescriptionText :self alt :DescriptionText text)
+      (Class|UIDescriptionToolTip|UpdateWidget :self alt))
+    (:CastFailed
+      (bind neu (UserInterface|CreateWidget :Class "/Game/EasySurvivalRPG/Blueprints/UserInterface/Elements/UI_DescriptionToolTip.UI_DescriptionToolTip_C" :OwningPlayer (Widget|GetOwningPlayer :self Target)))
+      (Class|UIDescriptionToolTip|SetDescriptionText :self neu :DescriptionText text)
+      (Widget|SetToolTip :self Target :Widget neu)
+      (bind box (Utilities|Casting|CastToSizeBox :Object (CallFunction|FindRoot :Widget (Class|UIDescriptionToolTip|GetDescriptionLabel :self neu)))
+        (:then
+          (CallFunction|ClearWidth :Box box))))))`);
   await compile(BFL);
 }
 
@@ -1868,7 +1884,22 @@ if (step("hud")) {
     (CallFunction|SetSlotColumns :Box (Class|UIInventory|GetItemSlotsBox :self inv) :Columns 6)
     ${VIS(`(Widget|GetParent :self (Class|UIInventory|GetCoinsText :self inv))`, "SelfHitTestInvisible")}
     ${VIS(`(Widget|GetParent :self (Class|UIInventory|GetWeightText :self inv))`, "SelfHitTestInvisible")}
-    (CallFunction|UnfitInventory)))`);
+    (CallFunction|UnfitInventory))
+  (CallFunction|LootHome))`);
+  await ensureFn(WBP, "LootHome");
+  await writeFn(WBP, "LootHome", `(fn LootHome ()
+  ; Fenster Beute: Hängt das Fach der Kiste noch im Stationskasten (Mörser-Kinder nutzen dieselbe Klasse), neues Fach am ESRPG-Platz (Tools/fix_kiste_fach.mjs)
+  (bind alt (Utilities|Casting|CastToUI_LootContainer :Object (Variables|State|GetLootContainerWidget))
+    (:then
+      (if (and (and (Variables|State|GetContainerIsOpen) (not (Variables|State|GetCraftingIsOpen))) (Utilities|Operators|NotEqual(!=) (Widget|GetParent :self alt) ${UIHUD("LootContainerWidgetBox")}))
+        (bind fach (Class|UILootContainer|GetContainerComponent :self alt))
+        (Widget|RemovefromParent :self alt)
+        (bind neu (UserInterface|CreateWidget :Class (Utilities|GetClass alt) :OwningPlayer (Widget|GetOwningPlayer)))
+        (Variables|State|SetLootContainerWidget neu)
+        (Widget|Panel|AddChild :self ${UIHUD("LootContainerWidgetBox")} :Content neu)
+        (Interfaces|BPIUIContainer|InitContainerWidgetBPI(Message) :self neu :Container fach)
+        (CallFunction|ContainerTitleOf)))
+    (:CastFailed)))`);
   await ensureFn(WBP, "UnfitInventory");
   await writeFn(WBP, "UnfitInventory", `(fn UnfitInventory ()
   (bind root (Class|BFLAshUI|FindRoot :Widget (Class|UIInventory|GetItemSlotsBox :self ${INV})))
@@ -2692,7 +2723,7 @@ if (step("hud")) {
         (Class|WBPAshRecipePanel|SetRow :self p :Index i :Ok false :Show false))))
   ; Reparieren (nur an der Werkbank sichtbar, LayoutCrafting): Kosten bzw. Hinweis als Tooltip, halbe Deckkraft ohne gültige Wahl
   (bind (rinfo rok) (CallFunction|RepairInfo))
-  (Widget|SetToolTipText :self ${HV("RepairButton")} :InToolTipText rinfo)
+  ${TIP(HV("RepairButton"), "rinfo")}
   (Widget|SetRenderOpacity :self ${HV("RepairButton")} :InOpacity (select rok 1.0 0.5))
   (Widget|SetText(Text) :self ${RP("QueueInfo")} :InText ${TXT(FMT("craft_running", STR("(Class|WBPAshStationBox|GetStationTitle :self sbox)"), ISTR("(Utilities|Array|Length (Class|UICraftingQueue|GetQueueBlueprintWidgets :self " + UIHUD("CraftingQueue") + "))")))})
   (bind pinned (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Name) (Class|WBPAshPinnedRecipe|GetPinnedRow :self ${HV("WBPAshPinnedRecipe")})) (Utilities|String|ToString(Name) rid)))

@@ -18,7 +18,7 @@ def name(n):
 
 
 def zu(art):
-    return next(k for k in name(f"V2_Zucht_{art}").get_components_by_class(unreal.load_asset("/Game/Ash/Systems/Farming/AC_AshZucht").generated_class()) if str(k.get_editor_property("Art")) == art)
+    return next(k for k in name("V2_Zucht").get_components_by_class(unreal.load_asset("/Game/Ash/Systems/Farming/AC_AshZucht").generated_class()) if str(k.get_editor_property("Art")) == art)
 
 
 def bericht(art):
@@ -59,12 +59,12 @@ elif teil == "hinein":
     wild = [t for t in GS.get_all_actors_of_class(w, k) if wolf(t).get_editor_property("Luring")]
     print("ASH-ZT folgende", len(wild))
     if wild:
-        wild[0].set_actor_location(name(f"V2_Zucht_{sys.argv[2]}").get_actor_location() + unreal.Vector(200, 300, 150), False, True)
+        wild[0].set_actor_location(name("V2_Zucht").get_actor_location() + unreal.Vector(200, 300, 150), False, True)
 else:
     art = sys.argv[2]
     z = zu(art)
     if teil == "lage":
-        pl.set_actor_location(name(f"V2_Zucht_{art}").get_actor_location() + unreal.Vector(-1100, 0, 200), False, False)
+        pl.set_actor_location(name("V2_Zucht").get_actor_location() + unreal.Vector(-1100, 0, 200), False, False)
     if teil == "futter":
         z.call_method("TestFutter", (int(sys.argv[3]),))
     if teil == "toete":
@@ -73,11 +73,11 @@ else:
             a.call_method("ChangeHealth", (-100000.0, False, None))
         print("ASH-ZT getötet", len(arr))
     if teil == "tor":
-        t = name(f"V2_Tor_{art}")
+        t = name("V2_Tor_Zucht")
         t.call_method("CloseGate" if t.get_editor_property("GateIsOpened") else "OpenGate")
         print("ASH-ZT Tor offen", t.get_editor_property("GateIsOpened"))
     if teil == "zahl":
         z.call_method("TestZahl", (int(sys.argv[3]),))
     if teil == "feld":
-        name(f"V2_Zaun_{art}_N1").destroy_actor()
+        name("V2_Zaun_Zucht_N1").destroy_actor()
     bericht(art)

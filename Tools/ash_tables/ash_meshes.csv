@@ -135,4 +135,4 @@ Usable_BlueDrink,/Game/Ash/Items/Potions/BlueDrink/SM_AshBlueDrink_001,,,0 0 0,0
 Usable_HerbalDrink,/Game/Ash/Items/Potions/HerbalDrink/SM_AshHerbalDrink_001,,,0 0 0,0 0 0,1,,"Tränke 28.10.: Stufe 1 grün, Phiole (Medieval Alchemist), nur Bodenmodell",
 Usable_FortifiedHerbalDrink,/Game/Ash/Items/Potions/FortifiedHerbalDrink/SM_AshFortifiedHerbalDrink_001,,,0 0 0,0 0 0,1,,"Tränke 28.10.: Stufe 2 grün, Kugel mit Hals (Medieval Alchemist), nur Bodenmodell",
 Usable_DistilledEssence,/Game/Ash/Items/Potions/DistilledEssence/SM_AshDistilledEssence_001,,,0 0 0,0 0 0,1,,"Tränke 28.10.: Essenz, eckige Flasche (Medieval Alchemist), nur Bodenmodell",
-Usable_WaterJar,/Game/Ash/Items/Potions/WaterJar/SM_AshWaterJar_001,,,0 0 0,0 0 0,1,,"Tränke 28.10.: leere Glasflasche, Kugel mit Hals (Medieval Alchemist), nur Bodenmodell",
+Usable_WaterJar,/Game/Ash/Items/Potions/WaterJar/SM_AshWaterJar_002,,,0 0 0,0 0 0,1,,"02.11. S7even: Piratenflasche mit Korken (Ultimate Ship Package), nur Bodenmodell",

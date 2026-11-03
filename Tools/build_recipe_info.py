@@ -70,7 +70,12 @@ ONE = {
     "Ash_Recipe_CopperKnife": (2, "Schmieden", "Start", 1), "Ash_Recipe_Anvil": (2, "Holz", "Beruf", 2),
     # Kapitel 16 (29.10.): Schneiderbank baut jeder von Anfang an; die acht Kleidungsrezepte (Leder-Beruf) wandern von der Werkbank dorthin
     "Ash_Recipe_TailorBench": (1, "Holz", "Start", 1),
-    "Ash_Recipe_CookingPot": (2, "", "Start", 0),
+    # Alchemiestation (02.11., Vorschläge 5 und 6 vom 31.10.): Bau an der Werkbank ab Holz 3; die vier Rezepte frei an der Station
+    "Workbench_PressBarrel": (3, "Holz", "Beruf", 3), "PressBarrel_HerbalBase": (1, "", "Start", 0),   # Pressfass 02.11. (S7even), Werte: Vorschlag 31.10.
+    "Ash_Recipe_AlchemyTable": (2, "Holz", "Beruf", 3),
+    "AlchemicalCauldron_DistilledEssence": (1, "", "Start", 0), "AlchemicalCauldron_HerbalDrink": (1, "", "Start", 0), "AlchemicalCauldron_FHerbalDrink": (1, "", "Start", 0),
+    "Ash_Recipe_CookingPot": (2, "Schmieden", "Beruf", 2),   # S7even 02.11.: braucht Kupfer, darum hinter Schmieden 1 (Schmieden 1 kann jeder, Stufe 2 ist die erste Schwelle)
+    "Building_Farming_ChickenFeeder": (3, "Schmieden", "Beruf", 2),   # S7even 02.11.: braucht Eisenschaufel, darum auf deren Stufe
     "Ash_Recipe_TanningRack": (1, "Holz", "Start", 1),   # Kapitel 16: Gerbgestell, dorthin wandert das Leder-Rezept
     "Workbench_Dummy": (1, "Holz", "Start", 1),   # Zielattrappe ab Spielstart an der Werkbank (Testmap V2, 29.10.; stand nur von Hand in der CSV)
     "Ash_Recipe_Well": (1, "Holz", "Start", 1),   # Kapitel 16: Brunnen von Anfang an (S7even 29.10.)
@@ -79,8 +84,10 @@ ONE = {
     "Ash_Recipe_Larder": (1, "Holz", "Start", 1),   # Kapitel 16: Vorrat statt Kühlschrank, von Anfang an (S7even 29.10.)
     "Ash_Recipe_MasonBench": (2, "Holz", "Beruf", 2),   # Kapitel 16: Steinmetzbank wie der Steinbau, der dort entsteht (S7even 29.10.)
     "Ash_Recipe_ChestMedium": (2, "Holz", "Beruf", 2),   # Kapitel 16: mittlere von drei Truhen (S7even 31.10.)
-    **{r: (1, "Holz", "Start", 1) for r in ("Ash_Recipe_Zaun", "Ash_Recipe_ZaunTor", "Ash_Recipe_ZaunPfosten", "Ash_Recipe_Trog", "Ash_Recipe_Stall", "Ash_Recipe_Stall_Holz",
-                                            "Ash_Recipe_Zaun_Stein", "Ash_Recipe_ZaunTor_Stein", "Ash_Recipe_ZaunPfosten_Stein")},   # Zucht 31.10.: stand nur von Hand in der CSV
+    "Ash_Recipe_Stall": (1, "", "Raus", 0),   # 02.11.: der eine Stall ist der Holzstall (S7even), Scheunenstall nicht mehr an der Werkbank
+    **{r: (1, "Holz", "Start", 1) for r in ("Ash_Recipe_Zaun", "Ash_Recipe_ZaunTor", "Ash_Recipe_ZaunPfosten", "Ash_Recipe_Trog", "Ash_Recipe_Stall_Holz")},   # Zucht 31.10.: stand nur von Hand in der CSV
+    # 02.11. Handtest Punkt 3 (S7even: „mit lvl 1 kann man schon die weide sachen aus stein craften“): wie der übrige Steinbau Holz 2 an der Steinmetzbank
+    **{r: (2, "Holz", "Beruf", 2, 10.0) for r in ("Ash_Recipe_Zaun_Stein", "Ash_Recipe_ZaunTor_Stein", "Ash_Recipe_ZaunPfosten_Stein")},
     "Ash_Recipe_HunterBow": (2, "Holz", "Beruf", 2),
     # S7even 17.10.: Bögen zusätzlich aus Pflanzenschnur statt Sehnen (Bogen-Kapitel) – gleiche Freischaltung
     "Ash_Recipe_HunterBow_Pflanzenschnur": (2, "Holz", "Beruf", 2),
@@ -116,8 +123,9 @@ ONE = {
     "Ash_Recipe_Waterskin": (1, "Leder", "Start", 1),
     # g03 (Task 10): Stoff und Leinen sind ein Material – der ESRPG-Stoff wird nicht mehr hergestellt
     "Workbench_Cloth": (1, "", "Raus", 0),
-    # g30: Forschungstisch vorerst raus; Schriftrolle/Buch bleiben in ihrer Liste
+    # g30: Forschungstisch raus; Schriftrolle/Buch ebenso, Abnahme 29.10. (S7even)
     "Workbench_ResearchTable": (3, "", "Raus", 0),
+    "ResearchTable_Scrollofknowledge": (1, "", "Raus", 0), "ResearchTable_Bookofknowledge": (1, "", "Raus", 0),
     # g02 (07.10.): Bauplan-Rad raus – Hausteile stellt man als Gegenstände her (Tools/gen_build_items.py)
     "Character_BuildingPlan": (1, "", "Raus", 0),
     # Farming 28.10. (Plan 2026-10-28-farming, Aufgaben 4 und 10): Gießkanne an der Werkbank aus Kupfer statt ESRPG (4 Eisen,

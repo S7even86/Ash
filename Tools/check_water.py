@@ -1,4 +1,4 @@
-# Prüfung Wasser (Plan docs/superpowers/plans/2026-10-04-wasser.md): Play auf L_AshTests_V2 am Testbecken (Tools/setup_water_test.py).
+# Prüfung Wasser (Plan docs/superpowers/plans/2026-10-04-wasser.md): Play auf L_AshTests_V2 am Testbecken.
 # Aufruf: Tools/run_check.sh "Tools/check_water.py <teil>" ASH-WATERCHECK   (Editor offen, kein Play, 2 Fenster)
 # Alle Teile nacheinander, je eigene Play-Sitzung: Tools/check_water_all.sh
 # Teile:
@@ -111,7 +111,7 @@ def basin_center():
         return st["m"]["center"]
     found = unreal.GameplayStatics.get_all_actors_with_tag(worlds()[0], "AshWaterTestCenter")
     if not found:
-        raise RuntimeError("kein Testbecken (Marker mit Tag AshWaterTestCenter fehlt) – Tools/setup_water_test.py ausführen")
+        raise RuntimeError("kein Testbecken (Marker mit Tag AshWaterTestCenter fehlt): Es steht auf L_AshTests_V2 im Wasser-Hof, ist die Karte offen?")
     m = found[0].get_actor_location()
     o, e = water_actor().get_actor_bounds(False)
     skip = water_actors() + list(unreal.GameplayStatics.get_all_actors_of_class(worlds()[0], unreal.Character))
@@ -1024,6 +1024,8 @@ def brunnen(i):
         print(f"{TAG} Brunnen-Fenster beim {'Mitspieler' if i else 'Host'}: {len(found)}× WBP_AshWellContainer")
         if not found:
             raise RuntimeError("kein Brunnen-Fach WBP_AshWellContainer offen")
+        if not found[0].get_editor_property("BtnFill").get_editor_property("tool_tip_widget"):
+            raise RuntimeError("BtnFill ohne Ash-Tooltip (SetAshTip)")
         found[0].call_method("DebugQueueFillClick")
 
     def c():

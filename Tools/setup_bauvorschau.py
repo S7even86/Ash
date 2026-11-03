@@ -1,6 +1,6 @@
 # Kapitel Bauen, Handtest 01.11. (S7even: in der Bauvorschau ist vorn und hinten nicht zu unterscheiden): die Vorschau zeigt das echte Modell,
 # Grün/Rot liegt nur noch als durchsichtige Schicht darüber. Ersetzt ESRPG BP_BuildingComponent.SetBuildingObjectMaterials (vorher: jedes
-# Material durch die einfarbigen MI_Can_Build/MI_Cant_Build ersetzt) und setzt deren Deckkraft. Wiederholbar; speichert nur diese drei Assets.
+# Material durch die einfarbigen MI_Can_Build/MI_Cant_Build ersetzt) und setzt deren Deckkraft. Wiederholbar; speichert nur diese vier Assets (dazu MM_Build_T).
 # Aufruf: ue_remote.py "G:/Game/Tools/setup_bauvorschau.py" --project Ash --timeout 300   (Editor offen, kein Play, Oberfläche Englisch)
 import unreal
 from editor_toolset.toolsets.blueprint import BlueprintTools as BT
@@ -19,6 +19,13 @@ for n in ("MI_Can_Build", "MI_Cant_Build"):
     unreal.MaterialEditingLibrary.set_material_instance_scalar_parameter_value(mi, "Opacity", DECKKRAFT)
     unreal.MaterialEditingLibrary.update_material_instance(mi)
     print(f"{TAG} {n} gespeichert", eal.save_asset(p, only_if_is_dirty=False))
+# 02.11. Handtest S7even „seine haare sind dann komisch wenn der kopf über dem bauteil liegt“: Die Schicht lief nach der Tiefenunschärfe und damit nach dem Zusammensetzen der Haarsträhnen, sie malte über die Haare.
+# Vor der Tiefenunschärfe setzt die Engine die Haare danach darüber (r.HairStrands.ComposeAfterTranslucency = 1, DeferredShadingRenderer.cpp).
+m = unreal.load_asset("/Game/EasySurvivalRPG/Materials/Masters/MM_Build_T")
+if m.get_editor_property("translucency_pass") != unreal.MaterialTranslucencyPass.MTP_BEFORE_DOF:   # Neuübersetzen legt sonst bei jedem Lauf eine neue Fassung der Datei an
+    m.set_editor_property("translucency_pass", unreal.MaterialTranslucencyPass.MTP_BEFORE_DOF)
+    unreal.MaterialEditingLibrary.recompile_material(m)
+print(f"{TAG} MM_Build_T gespeichert", eal.save_asset("/Game/EasySurvivalRPG/Materials/Masters/MM_Build_T", only_if_is_dirty=True))
 PFAD = "/Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent"
 bp = unreal.load_asset(PFAD)
 CODE = '''(fn SetBuildingObjectMaterials (CanBeBuilt)

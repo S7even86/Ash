@@ -1,32 +1,30 @@
 # Schmiede-Handtest (Werkzeug- und Pfeil-Leiter)
 
 Handtest zur Kupfer-Stufe und Werkzeug-/Pfeil-Leiter (Chat „Asset-Wechsel“, 11.–17.10.). Urteile auf der Seite
-https://claude.ai/artifact/2oHCJoqfi3xZfYTH69YrvK (passt / falsch, Notiz). Karte: `L_AshTests`, Testkisten am Startbereich.
+https://claude.ai/artifact/2oHCJoqfi3xZfYTH69YrvK (passt / falsch, Notiz). Karte: `L_AshTests_V2`. Metall-Kiste, Holz-Kiste („Rohstoffe: Holz und Fasern“), Steinwerkzeug-Kiste und Schmiede stehen in Hof 5 Herstellen, die Kiste „Stationen“ in Hof 6 Bauen.
 
 **Vorher:** Konsole (Taste ^) `ke * AshTestBeruf Schmieden 3` und `ke * AshTestBeruf Holz 3` – schaltet Eisen-/Stahl-Rezepte und Eichen-/Eschenstiel frei.
-Den Schmelzofen an der Werkbank **neu bauen** (ein alter Ofen erkennt die Esse nicht). Nicht Teil dieses Tests: Lage der Werkzeuge in der Hand (Animations-Kapitel).
+Nicht Teil dieses Tests: Lage der Werkzeuge in der Hand (Animations-Kapitel).
 
 ## Schmiede-Ecke
 
+Punkt 5 (Schmelzofen mit Esse) ist am 01.11. gestrichen: Die Esse ist seit 29.10. aus dem Spiel. Die übrigen Nummern bleiben.
+
 1. **Amboss allein: nur Kupfer** (s01)
-   - Ort: Bauteile-Kiste: Amboss · Metall-Kiste: Kupfer- und Eisenklumpen, Stiele aus der Holz-Kiste
+   - Ort: Kiste „Stationen“: Amboss · Metall-Kiste: Kupfer- und Eisenklumpen, Stiele aus der Holz-Kiste
    - So geht's / Erwartet: Amboss frei aufstellen (nichts anderes in 5 m Umkreis) und benutzen. Im Menü stehen Kupferbarren und Kupferwerkzeuge, aber kein Eisenbarren und kein Eisenwerkzeug.
    - Urteil: passt / falsch / später
 2. **Mit Löschtrog: Eisen kommt dazu** (s02)
-   - Ort: Bauteile-Kiste: Löschtrog
+   - Ort: Kiste „Stationen“: Löschtrog
    - So geht's / Erwartet: Löschtrog direkt neben den Amboss stellen, kurz warten, Amboss wieder öffnen. Jetzt erscheinen Eisenbarren, Eisenwerkzeuge und Eisenpfeile.
    - Urteil: passt / falsch / später
 3. **Mit Blasebalg: Stahl kommt dazu** (s03)
-   - Ort: Bauteile-Kiste: Blasebalg
+   - Ort: Kiste „Stationen“: Blasebalg
    - So geht's / Erwartet: Blasebalg zusätzlich neben den Amboss. Jetzt erscheinen Stahlbarren, Stahlwerkzeuge und Stahlpfeile. Blasebalg ohne Löschtrog zählt nicht (Reihenfolge).
    - Urteil: passt / falsch / später
 4. **Erweiterung weg: Stufe sinkt** (s04)
    - Ort: wie im Schritt davor
    - So geht's / Erwartet: Löschtrog wieder abbauen und den Amboss erneut öffnen. Eisen und Stahl sind weg, Kupfer bleibt.
-   - Urteil: passt / falsch / später
-5. **Neuer Schmelzofen mit Esse: Stahlklumpen** (s05)
-   - Ort: Ofen an der Werkbank neu bauen (der alte auf der Karte kennt die Esse nicht) · Bauteile-Kiste: Esse · Metall-Kiste: Eisenklumpen, Holzkohle
-   - So geht's / Erwartet: Ofen ohne Esse: kein Stahlklumpen im Menü. Esse daneben: 2 Eisenklumpen + 2 Holzkohle ergeben einen Stahlklumpen. Am Amboss mit Blasebalg wird daraus ein Stahlbarren.
    - Urteil: passt / falsch / später
 6. **Herstellmenü reagiert sofort** (s06)
    - Ort: wie im Schritt davor
@@ -55,7 +53,7 @@ Den Schmelzofen an der Werkbank **neu bauen** (ein alter Ofen erkennt die Esse n
    - So geht's / Erwartet: Jedes Rezept ergibt 5 Pfeile.
    - Urteil: passt / falsch / später
 11. **Schaden je Pfeilart** (s11)
-   - Ort: Testkiste 4: Pfeile · Übungsbandit oder Wolf
+   - Ort: Steinwerkzeug-Kiste: Pfeile · Übungsbandit oder Wolf
    - So geht's / Erwartet: Mit nur einer Pfeilart im Inventar auf ein Ziel schießen, dann mit der nächsten. Holz schwächer als Feuerstein, Eisen 1,5-fach, Stahl doppelt.
    - Urteil: passt / falsch / später
 12. **Aufgehobener Pfeil bleibt seine Art** (s12)
@@ -63,14 +61,14 @@ Den Schmelzofen an der Werkbank **neu bauen** (ein alter Ofen erkennt die Esse n
    - So geht's / Erwartet: Eisenpfeil in eine Wand schießen und aufheben: Im Inventar landet ein Eisenpfeil, kein Feuersteinpfeil.
    - Urteil: passt / falsch / später
 13. **Neue Bögen** (s13)
-   - Ort: Testkiste 4
+   - Ort: Steinwerkzeug-Kiste
    - So geht's / Erwartet: Jagdbogen, Langbogen und legendären Bogen in die Hand nehmen und schießen. Der Quixel-Holzbogen hat wieder seine richtige Farbe.
    - Urteil: passt / falsch / später
 
 ## Schleifstein
 
 14. **Schwert schärfen** (s14)
-   - Ort: Bauteile-Kiste: Schleifstein · Metall-Kiste: Schwert
+   - Ort: Kiste „Stationen“: Schleifstein · Metall-Kiste: Schwert
    - So geht's / Erwartet: Schleifstein aufstellen, Schwert in die Hand, am Schleifstein E („Klinge schärfen“). Oben erscheint das Effekt-Symbol „Geschärft“. Zweimal schärfen gibt kein zweites Symbol.
    - Urteil: passt / falsch / später
 15. **Bonus endet** (s15)

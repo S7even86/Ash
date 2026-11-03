@@ -2621,7 +2621,7 @@ if PART == "easyswim":
 # ---- S7even 15.10. „Auftrieb sehr stark“ -> Wasser-Reibung (Antwort: Wasser-Reibung). Auftrieb 1,5 bleibt (= Schwimmhöhe); die Reibung
 # der Schwimm-Volumen (Kennzeichen AshWater) bremst das Aufsteigen proportional (kein Festhängen wie beim Bremsen 700). Steigtempo tief
 # unten ~ 860 / (0,5 · Reibung) cm/s. Aufruf: wasser_reibung [Wert] – offene Karte; speichert sie nur, wenn sie vorher sauber war.
-# Gleicher Wert in build_water_volumes.py / setup_water_test.py (FLUID_FRICTION).
+# Gleicher Wert in build_water_volumes.py (FLUID_FRICTION).
 WASSER_REIBUNG = 12.0   # mit Beschleunigung 800 im Wasser bremste 12 das Abtauchen aus; seit AshGASPMove im Wasser 1600 (15.10.) taucht es (1,4 m/s), Aufsteigen 1,3 statt 2,9 m/s
 if PART == "wasser_reibung":
     wert = float(sys.argv[2]) if len(sys.argv) > 2 else WASSER_REIBUNG

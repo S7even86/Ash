@@ -415,7 +415,7 @@
 			"RowName": "Building_MillStone"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshMillStone.BP_AshMillStone_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Millstone.T_Icon_Millstone'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_MillStone.T_AshIcon_Building_MillStone'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Millstone/SM_AshMillstone_001.SM_AshMillstone_001'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Millstone.BP_Building_Chaos_Millstone_C'",
@@ -551,7 +551,7 @@
 			"RowName": "Building_Furnace"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshFurnace.BP_AshFurnace_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Furnace.T_Icon_Furnace'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Furnace.T_AshIcon_Building_Furnace'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Furnace/SM_AshFurnace_001.SM_AshFurnace_001'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Furnace.BP_Building_Chaos_Furnace_C'",
@@ -619,7 +619,7 @@
 			"RowName": "Building_Mortar"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshMortar.BP_AshMortar_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Mortar.T_Icon_Mortar'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_Mortar.T_AshIcon_Building_Mortar'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Mortar/SM_AshMortar_001.SM_AshMortar_001'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_Mortar.BP_Building_Chaos_Mortar_C'",
@@ -823,7 +823,7 @@
 			"RowName": "Building_CompostBin"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshCompostBin.BP_AshCompostBin_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_CompostBin.T_Icon_CompostBin'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_CompostBin.T_AshIcon_Building_CompostBin'",
 		"Description": "",
 		"StaticMesh": "None",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_CompostBin.BP_Building_Chaos_CompostBin_C'",
@@ -1027,7 +1027,7 @@
 			"RowName": "Building_PressBarrel"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshPressBarrel.BP_AshPressBarrel_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_PressBarrel.T_Icon_PressBarrel'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_PressBarrel.T_AshIcon_Building_PressBarrel'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/BarrelOnStand/SM_BarrelOnStand.SM_BarrelOnStand'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_PressBarrel.BP_Building_Chaos_PressBarrel_C'",
@@ -1441,14 +1441,14 @@
 		{
 			"Rotation":
 			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0.70710700000000004,
+				"X": -0,
+				"Y": 0,
+				"Z": -0.70710700000000004,
 				"W": 0.70710700000000004
 			},
 			"Translation":
 			{
-				"X": -150,
+				"X": 150,
 				"Y": 0,
 				"Z": -150
 			},
@@ -2791,14 +2791,14 @@
 		{
 			"Rotation":
 			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0.70710700000000004,
+				"X": -0,
+				"Y": 0,
+				"Z": -0.70710700000000004,
 				"W": 0.70710700000000004
 			},
 			"Translation":
 			{
-				"X": -150,
+				"X": 150,
 				"Y": 0,
 				"Z": -150
 			},
@@ -6956,7 +6956,7 @@
 			"RowName": "Building_WaterStorage"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshWaterStorage.BP_AshWaterStorage_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_WaterStorage.T_Icon_WaterStorage'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Building_WaterStorage.T_AshIcon_Building_WaterStorage'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/WaterStorage/SM_AshWaterStorage_001.SM_AshWaterStorage_001'",
 		"DestructibleClass": "/Script/Engine.BlueprintGeneratedClass'/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Chaos/Placeable/BP_Building_Chaos_WaterStorage.BP_Building_Chaos_WaterStorage_C'",
@@ -10911,14 +10911,14 @@
 		{
 			"Rotation":
 			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0.70710700000000004,
+				"X": -0,
+				"Y": 0,
+				"Z": -0.70710700000000004,
 				"W": 0.70710700000000004
 			},
 			"Translation":
 			{
-				"X": -150,
+				"X": 150,
 				"Y": 0,
 				"Z": -150
 			},
@@ -10979,14 +10979,14 @@
 		{
 			"Rotation":
 			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0.70710700000000004,
+				"X": -0,
+				"Y": 0,
+				"Z": -0.70710700000000004,
 				"W": 0.70710700000000004
 			},
 			"Translation":
 			{
-				"X": -150,
+				"X": 150,
 				"Y": 0,
 				"Z": -150
 			},
@@ -11047,14 +11047,14 @@
 		{
 			"Rotation":
 			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0.70710700000000004,
+				"X": -0,
+				"Y": 0,
+				"Z": -0.70710700000000004,
 				"W": 0.70710700000000004
 			},
 			"Translation":
 			{
-				"X": -150,
+				"X": 150,
 				"Y": 0,
 				"Z": -150
 			},
@@ -13001,210 +13001,6 @@
 		}
 	},
 	{
-		"Name": "Building_Ash_Prim_RoofEnd_L2",
-		"Handle":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
-			"RowName": "Building_Ash_Prim_RoofEnd_L2"
-		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Building/BP_AshBuild_RoofEnd_L2.BP_AshBuild_RoofEnd_L2_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RoofEnd_L2.T_AshIcon_Ash_Build_Prim_RoofEnd_L2'",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Building_Ash_Prim_RoofEnd_L2.Desc\", \"Stroh-Dachende links Variante 2\")",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Primitive/SM_Primitive_RoofEnd_R_V2.SM_Primitive_RoofEnd_R_V2'",
-		"DestructibleClass": "None",
-		"MaxDurability": 600,
-		"CanBeDamaged": true,
-		"UseMeshSockets": false,
-		"CorrectMeshTransform":
-		{
-			"Rotation":
-			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0,
-				"W": 1
-			},
-			"Translation":
-			{
-				"X": 0,
-				"Y": 0,
-				"Z": 0.01
-			},
-			"Scale3D":
-			{
-				"X": 1,
-				"Y": 1,
-				"Z": 1
-			}
-		},
-		"BuildingBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"UpgradeObject":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
-			"RowName": "Building_Ash_Holz_RoofEnd_L2"
-		},
-		"UpgradeBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Ash_Upgrade_Prim_RoofEnd_L2"
-		},
-		"RepairBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"RepairFactor": 1,
-		"RotateByNormal": false,
-		"Handles":
-		{
-			"Pickup":
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-				"RowName": "Ash_Build_Prim_RoofEnd_L2"
-			}
-		}
-	},
-	{
-		"Name": "Building_Ash_Holz_RoofEnd_L2",
-		"Handle":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
-			"RowName": "Building_Ash_Holz_RoofEnd_L2"
-		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Building/BP_AshBuild_RoofEnd_L2.BP_AshBuild_RoofEnd_L2_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_RoofEnd_L2.T_AshIcon_Ash_Build_RoofEnd_L2'",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Building_Ash_Holz_RoofEnd_L2.Desc\", \"Holz-Dachende links Variante 2\")",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_RoofEnd_L_V2.SM_Wood_RoofEnd_L_V2'",
-		"DestructibleClass": "None",
-		"MaxDurability": 1200,
-		"CanBeDamaged": true,
-		"UseMeshSockets": false,
-		"CorrectMeshTransform":
-		{
-			"Rotation":
-			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0,
-				"W": 1
-			},
-			"Translation":
-			{
-				"X": 0,
-				"Y": 0,
-				"Z": 0.01
-			},
-			"Scale3D":
-			{
-				"X": 1,
-				"Y": 1,
-				"Z": 1
-			}
-		},
-		"BuildingBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"UpgradeObject":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
-			"RowName": "Building_Ash_Stein_RoofEnd_L2"
-		},
-		"UpgradeBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Ash_Upgrade_Holz_RoofEnd_L2"
-		},
-		"RepairBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"RepairFactor": 1,
-		"RotateByNormal": false,
-		"Handles":
-		{
-			"Pickup":
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-				"RowName": "Ash_Build_RoofEnd_L2"
-			}
-		}
-	},
-	{
-		"Name": "Building_Ash_Stein_RoofEnd_L2",
-		"Handle":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
-			"RowName": "Building_Ash_Stein_RoofEnd_L2"
-		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Building/BP_AshBuild_RoofEnd_L2.BP_AshBuild_RoofEnd_L2_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_RoofEnd_L2.T_AshIcon_Ash_Build_Stone_RoofEnd_L2'",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Building_Ash_Stein_RoofEnd_L2.Desc\", \"Stein-Dachende links Variante 2\")",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Stone/SM_Stone_Roof_End_L_V2.SM_Stone_Roof_End_L_V2'",
-		"DestructibleClass": "None",
-		"MaxDurability": 2400,
-		"CanBeDamaged": true,
-		"UseMeshSockets": false,
-		"CorrectMeshTransform":
-		{
-			"Rotation":
-			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0,
-				"W": 1
-			},
-			"Translation":
-			{
-				"X": 0,
-				"Y": 0,
-				"Z": 0.01
-			},
-			"Scale3D":
-			{
-				"X": 1,
-				"Y": 1,
-				"Z": 1
-			}
-		},
-		"BuildingBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"UpgradeObject":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
-			"RowName": "None"
-		},
-		"UpgradeBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"RepairBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"RepairFactor": 1,
-		"RotateByNormal": false,
-		"Handles":
-		{
-			"Pickup":
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-				"RowName": "Ash_Build_Stone_RoofEnd_L2"
-			}
-		}
-	},
-	{
 		"Name": "Building_Ash_Prim_RoofEnd_R",
 		"Handle":
 		{
@@ -13405,210 +13201,6 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 				"RowName": "Ash_Build_Stone_RoofEnd_R"
-			}
-		}
-	},
-	{
-		"Name": "Building_Ash_Prim_RoofEnd_R2",
-		"Handle":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
-			"RowName": "Building_Ash_Prim_RoofEnd_R2"
-		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Building/BP_AshBuild_RoofEnd_R2.BP_AshBuild_RoofEnd_R2_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RoofEnd_R2.T_AshIcon_Ash_Build_Prim_RoofEnd_R2'",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Building_Ash_Prim_RoofEnd_R2.Desc\", \"Stroh-Dachende rechts Variante 2\")",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Primitive/SM_Primitive_RoofEnd_L_V2.SM_Primitive_RoofEnd_L_V2'",
-		"DestructibleClass": "None",
-		"MaxDurability": 600,
-		"CanBeDamaged": true,
-		"UseMeshSockets": false,
-		"CorrectMeshTransform":
-		{
-			"Rotation":
-			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0,
-				"W": 1
-			},
-			"Translation":
-			{
-				"X": 0,
-				"Y": 0,
-				"Z": 0.01
-			},
-			"Scale3D":
-			{
-				"X": 1,
-				"Y": 1,
-				"Z": 1
-			}
-		},
-		"BuildingBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"UpgradeObject":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
-			"RowName": "Building_Ash_Holz_RoofEnd_R2"
-		},
-		"UpgradeBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Ash_Upgrade_Prim_RoofEnd_R2"
-		},
-		"RepairBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"RepairFactor": 1,
-		"RotateByNormal": false,
-		"Handles":
-		{
-			"Pickup":
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-				"RowName": "Ash_Build_Prim_RoofEnd_R2"
-			}
-		}
-	},
-	{
-		"Name": "Building_Ash_Holz_RoofEnd_R2",
-		"Handle":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
-			"RowName": "Building_Ash_Holz_RoofEnd_R2"
-		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Building/BP_AshBuild_RoofEnd_R2.BP_AshBuild_RoofEnd_R2_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_RoofEnd_R2.T_AshIcon_Ash_Build_RoofEnd_R2'",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Building_Ash_Holz_RoofEnd_R2.Desc\", \"Holz-Dachende rechts Variante 2\")",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_RoofEnd_R_V2.SM_Wood_RoofEnd_R_V2'",
-		"DestructibleClass": "None",
-		"MaxDurability": 1200,
-		"CanBeDamaged": true,
-		"UseMeshSockets": false,
-		"CorrectMeshTransform":
-		{
-			"Rotation":
-			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0,
-				"W": 1
-			},
-			"Translation":
-			{
-				"X": 0,
-				"Y": 0,
-				"Z": 0.01
-			},
-			"Scale3D":
-			{
-				"X": 1,
-				"Y": 1,
-				"Z": 1
-			}
-		},
-		"BuildingBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"UpgradeObject":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
-			"RowName": "Building_Ash_Stein_RoofEnd_R2"
-		},
-		"UpgradeBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "Ash_Upgrade_Holz_RoofEnd_R2"
-		},
-		"RepairBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"RepairFactor": 1,
-		"RotateByNormal": false,
-		"Handles":
-		{
-			"Pickup":
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-				"RowName": "Ash_Build_RoofEnd_R2"
-			}
-		}
-	},
-	{
-		"Name": "Building_Ash_Stein_RoofEnd_R2",
-		"Handle":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
-			"RowName": "Building_Ash_Stein_RoofEnd_R2"
-		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Building/BP_AshBuild_RoofEnd_R2.BP_AshBuild_RoofEnd_R2_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_RoofEnd_R2.T_AshIcon_Ash_Build_Stone_RoofEnd_R2'",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Building_Ash_Stein_RoofEnd_R2.Desc\", \"Stein-Dachende rechts Variante 2\")",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Stone/SM_Stone_Roof_End_R_V2.SM_Stone_Roof_End_R_V2'",
-		"DestructibleClass": "None",
-		"MaxDurability": 2400,
-		"CanBeDamaged": true,
-		"UseMeshSockets": false,
-		"CorrectMeshTransform":
-		{
-			"Rotation":
-			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0,
-				"W": 1
-			},
-			"Translation":
-			{
-				"X": 0,
-				"Y": 0,
-				"Z": 0.01
-			},
-			"Scale3D":
-			{
-				"X": 1,
-				"Y": 1,
-				"Z": 1
-			}
-		},
-		"BuildingBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"UpgradeObject":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
-			"RowName": "None"
-		},
-		"UpgradeBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"RepairBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"RepairFactor": 1,
-		"RotateByNormal": false,
-		"Handles":
-		{
-			"Pickup":
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-				"RowName": "Ash_Build_Stone_RoofEnd_R2"
 			}
 		}
 	},
@@ -16000,7 +15592,7 @@
 			"RowName": "Ash_MasonBench"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshMasonBench.BP_AshMasonBench_C'",
-		"Icon": "None",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_MasonBench.T_AshIcon_Ash_Build_MasonBench'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/MasonBench/SM_AshMasonBench_001.SM_AshMasonBench_001'",
 		"DestructibleClass": "None",
@@ -16068,7 +15660,7 @@
 			"RowName": "Ash_Larder"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshLarder.BP_AshLarder_C'",
-		"Icon": "None",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Larder.T_AshIcon_Ash_Build_Larder'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/Larder/SM_AshLarder_001.SM_AshLarder_001'",
 		"DestructibleClass": "None",
@@ -16136,7 +15728,7 @@
 			"RowName": "Ash_Trog"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshTrog.BP_AshTrog_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fridge.T_Icon_Fridge'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Trog.T_AshIcon_Ash_Build_Trog'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/OldWoodenTrough/SM_OldWoodenTrough.SM_OldWoodenTrough'",
 		"DestructibleClass": "None",
@@ -16204,7 +15796,7 @@
 			"RowName": "Ash_Zaun"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshZaun.BP_AshZaun_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fence_1.T_Icon_Fence_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Fence.T_AshIcon_Ash_Build_Fence'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Railings.SM_Wood_Railings'",
 		"DestructibleClass": "None",
@@ -16272,7 +15864,7 @@
 			"RowName": "Ash_ZaunTor"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshZaunTor.BP_AshZaunTor_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fence_Gate_Combined_1.T_Icon_Fence_Gate_Combined_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_ZaunTor.T_AshIcon_Ash_Build_ZaunTor'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Pillar_01.SM_Wood_Pillar_01'",
 		"DestructibleClass": "None",
@@ -16284,7 +15876,7 @@
 			"Rotation":
 			{
 				"X": 0,
-				"Y": 0,
+				"Y": -0,
 				"Z": 0,
 				"W": 1
 			},
@@ -16340,7 +15932,7 @@
 			"RowName": "Ash_Stall"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshStall.BP_AshStall_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fridge.T_Icon_Fridge'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stall.T_AshIcon_Ash_Build_Stall'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Systems/Farming/Stall/SM_AshStall_Demo.SM_AshStall_Demo'",
 		"DestructibleClass": "None",
@@ -16352,7 +15944,7 @@
 			"Rotation":
 			{
 				"X": 0,
-				"Y": 0,
+				"Y": -0,
 				"Z": 0,
 				"W": 1
 			},
@@ -16408,7 +16000,7 @@
 			"RowName": "Ash_ZaunPfosten"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshZaunPfosten.BP_AshZaunPfosten_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fence_4.T_Icon_Fence_4'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Pillar.T_AshIcon_Ash_Build_Pillar'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Pillar_01.SM_Wood_Pillar_01'",
 		"DestructibleClass": "None",
@@ -16420,7 +16012,7 @@
 			"Rotation":
 			{
 				"X": 0,
-				"Y": 0,
+				"Y": -0,
 				"Z": 0,
 				"W": 1
 			},
@@ -16476,7 +16068,7 @@
 			"RowName": "Ash_ZaunPfosten_Stein"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshZaunPfostenStein.BP_AshZaunPfostenStein_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fence_4.T_Icon_Fence_4'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Pillar2.T_AshIcon_Ash_Build_Stone_Pillar2'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Stone/SM_Stone_Pillar_02.SM_Stone_Pillar_02'",
 		"DestructibleClass": "None",
@@ -16488,7 +16080,7 @@
 			"Rotation":
 			{
 				"X": 0,
-				"Y": 0,
+				"Y": -0,
 				"Z": 0,
 				"W": 1
 			},
@@ -16544,7 +16136,7 @@
 			"RowName": "Ash_Zaun_Stein"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshZaunStein.BP_AshZaunStein_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fence_1.T_Icon_Fence_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Fence.T_AshIcon_Ash_Build_Stone_Fence'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Stone/SM_Stone_Railings.SM_Stone_Railings'",
 		"DestructibleClass": "None",
@@ -16612,7 +16204,7 @@
 			"RowName": "Ash_ZaunTor_Stein"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshZaunTorStein.BP_AshZaunTorStein_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fence_Gate_Combined_1.T_Icon_Fence_Gate_Combined_1'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_ZaunTor_Stein.T_AshIcon_Ash_Build_ZaunTor_Stein'",
 		"Description": "",
 		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Stone/SM_Stone_Pillar_02.SM_Stone_Pillar_02'",
 		"DestructibleClass": "None",
@@ -16624,7 +16216,7 @@
 			"Rotation":
 			{
 				"X": 0,
-				"Y": 0,
+				"Y": -0,
 				"Z": 0,
 				"W": 1
 			},
@@ -16680,9 +16272,9 @@
 			"RowName": "Ash_Stall_Holz"
 		},
 		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Farming/BP_AshStall_Holz.BP_AshStall_Holz_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fridge.T_Icon_Fridge'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Larder.T_AshIcon_Ash_Build_Larder'",
 		"Description": "",
-		"StaticMesh": "None",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Systems/Farming/Stall/SM_AshStall_HolzFertig.SM_AshStall_HolzFertig'",
 		"DestructibleClass": "None",
 		"MaxDurability": 4000,
 		"CanBeDamaged": true,
@@ -16692,7 +16284,7 @@
 			"Rotation":
 			{
 				"X": 0,
-				"Y": 0,
+				"Y": -0,
 				"Z": 0,
 				"W": 1
 			},
@@ -16805,6 +16397,74 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 				"RowName": "Ash_Build_ChestMedium"
+			}
+		}
+	},
+	{
+		"Name": "Ash_AlchemyTable",
+		"Handle":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
+			"RowName": "Ash_AlchemyTable"
+		},
+		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshAlchemyTable.BP_AshAlchemyTable_C'",
+		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_AlchemyTable.T_AshIcon_Ash_Build_AlchemyTable'",
+		"Description": "",
+		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Ash/Items/AlchemyTable/SM_AshAlchemyTable_001.SM_AshAlchemyTable_001'",
+		"DestructibleClass": "None",
+		"MaxDurability": 950,
+		"CanBeDamaged": true,
+		"UseMeshSockets": false,
+		"CorrectMeshTransform":
+		{
+			"Rotation":
+			{
+				"X": 0,
+				"Y": -0,
+				"Z": 0,
+				"W": 1
+			},
+			"Translation":
+			{
+				"X": 0,
+				"Y": 0,
+				"Z": 0
+			},
+			"Scale3D":
+			{
+				"X": 1,
+				"Y": 1,
+				"Z": 1
+			}
+		},
+		"BuildingBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"UpgradeObject":
+		{
+			"DataTable": "None",
+			"RowName": "None"
+		},
+		"UpgradeBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairBlueprint":
+		{
+			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
+			"RowName": "None"
+		},
+		"RepairFactor": 1,
+		"RotateByNormal": true,
+		"Handles":
+		{
+			"Pickup":
+			{
+				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
+				"RowName": "Ash_Build_AlchemyTable"
 			}
 		}
 	}

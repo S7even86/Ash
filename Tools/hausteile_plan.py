@@ -1,4 +1,4 @@
-# Kapitel Bauen (Plan docs/superpowers/plans/2026-10-27-bauteile-house-forge.md): EINE Quelle für alle 131 House-Forge-Bauteile.
+# Kapitel Bauen (Plan docs/superpowers/plans/2026-10-27-bauteile-house-forge.md): EINE Quelle für alle 125 House-Forge-Bauteile.
 # Wird per exec() geladen (Editor-Python hat Tools nicht im Pfad) und von gen_build_items.py, setup_hausteile.py,
 # apply_hausteile.py, check_hausteile.py gelesen. Selbstprüfung: python Tools/hausteile_plan.py --pruefen
 # Klasse je FORM, Modell je Stufe in der Tabellenzeile: ESRPG CompleteUpgrade tauscht nur Zeile und Modell, nie die Klasse.
@@ -68,11 +68,9 @@ FORMEN = {
     "roofcornerout": dict(teil="RoofCornerOut", de="Dachecke außen", en="Roof Corner Outer", gruppe="dach", faktor=0.5, eltern="Base", dock="AshRoofCornerSocket", halt='Roof', bautyp='Roof', ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop']),
     "roofcorneroutv2": dict(teil="RoofCornerOut2", de="Dachecke außen Variante 2", en="Roof Corner Outer Variant 2", gruppe="dach", faktor=0.5, eltern="Base", dock="AshRoofCornerSocket", halt='Roof', bautyp='Roof', ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop']),
     "roofendl": dict(teil="RoofEnd_L", de="Dachende links", en="Roof End Left", gruppe="dach", faktor=0.5, eltern="Fence", dock="AshRoofEndLSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
-    "roofendlv2": dict(teil="RoofEnd_L2", de="Dachende links Variante 2", en="Roof End Left Variant 2", gruppe="dach", faktor=0.5, eltern="Fence", dock="AshRoofEndLSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
     "roofendr": dict(teil="RoofEnd_R", de="Dachende rechts", en="Roof End Right", gruppe="dach", faktor=0.5, eltern="Fence", dock="AshRoofEndRSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
-    "roofendrv2": dict(teil="RoofEnd_R2", de="Dachende rechts Variante 2", en="Roof End Right Variant 2", gruppe="dach", faktor=0.5, eltern="Fence", dock="AshRoofEndRSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
-    "roofoverhang": dict(teil="RoofOverhang", de="Dachüberstand", en="Roof Overhang", gruppe="dach", faktor=0.5, eltern="Roof", dock="AshRoofOverhangSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Roof'], snap_ohne=['RoofSocket', 'TopRoofSocket']),
-    "roofoverhangv2": dict(teil="RoofOverhang2", de="Dachüberstand Variante 2", en="Roof Overhang Variant 2", gruppe="dach", faktor=0.5, eltern="Roof", dock="AshRoofOverhangSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Roof'], snap_ohne=['RoofSocket', 'TopRoofSocket']),
+    "roofoverhang": dict(teil="RoofOverhang", de="Dachüberstand", en="Roof Overhang", gruppe="dach", faktor=0.5, eltern="Roof", dock="AshRoofOverhangSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Roof', 'Ceiling', 'CeilingTri', 'Fence'], snap_ohne=['RoofSocket', 'TopRoofSocket']),
+    "roofoverhangv2": dict(teil="RoofOverhang2", de="Dachüberstand Variante 2", en="Roof Overhang Variant 2", gruppe="dach", faktor=0.5, eltern="Roof", dock="AshRoofOverhangSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Roof', 'Ceiling', 'CeilingTri', 'Fence'], snap_ohne=['RoofSocket', 'TopRoofSocket']),
     "pillar01": dict(teil="Pillar", de="Pfeiler", en="Pillar", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshPillarSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop']),
     "pillar02": dict(teil="Pillar2", de="Pfeiler Variante 2", en="Pillar Variant 2", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshPillarSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop']),
     "pillararc01": dict(teil="Brace", de="Kopfband", en="Brace", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBraceSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Ceiling', 'CeilingTri', 'Roof'], drehen=0),
@@ -83,8 +81,8 @@ FORMEN = {
     "thatchclump01": dict(teil="ThatchClump1", de="Strohbüschel 1", en="Thatch Clump 1", gruppe="klein", faktor=0.25, eltern="Floor", dock=None),
     "thatchclump02": dict(teil="ThatchClump2", de="Strohbüschel 2", en="Thatch Clump 2", gruppe="klein", faktor=0.25, eltern="Floor", dock=None),
     "thatchclump03": dict(teil="ThatchClump3", de="Strohbüschel 3", en="Thatch Clump 3", gruppe="klein", faktor=0.25, eltern="Floor", dock=None),
-    "door": dict(teil="Door", de="Tür", en="Door", gruppe="tueren", faktor=1, eltern="Door", dock="DoorSocket"),
-    "doorarc": dict(teil="DoorArc", de="Bogen-Tür", en="Arched Door", gruppe="tueren", faktor=1, eltern="Door", dock="DoorSocket"),
+    "door": dict(teil="Door", de="Tür", en="Door", gruppe="tueren", faktor=1, eltern="Door", dock="DoorSocket", drehen=180),   # 02.11. Handtest: Mausrad und Hammer drehen die Tür samt Rahmen (Tools/setup_tuer_drehen.py)
+    "doorarc": dict(teil="DoorArc", de="Bogen-Tür", en="Arched Door", gruppe="tueren", faktor=1, eltern="Door", dock="DoorSocket", drehen=180),
     "window": dict(teil="Window", de="Fenster", en="Window", gruppe="tueren", faktor=0.25, eltern="Window", dock="WindowSocket"),
     "windowl": dict(teil="WindowShutter_L", de="Fensterladen links", en="Window Shutter Left", gruppe="tueren", faktor=0.25, eltern="Base", dock="AshShutterLSocket", halt='Window', bautyp='Window'),
     "windowr": dict(teil="WindowShutter_R", de="Fensterladen rechts", en="Window Shutter Right", gruppe="tueren", faktor=0.25, eltern="Base", dock="AshShutterRSocket", halt='Window', bautyp='Window'),
@@ -138,9 +136,7 @@ MESH = {
     "roofcornerout": {"Prim": "SM_Primitive_RoofCorner_Out", "Holz": "SM_Wood_RoofCorner_Out", "Stein": "SM_Stone_RoofCorner_Out"},
     "roofcorneroutv2": {"Prim": "SM_Primitive_RoofCorner_Out_V2"},
     "roofendl": {"Prim": "SM_Primitive_RoofEnd_L", "Holz": "SM_Wood_RoofEnd_L", "Stein": "SM_Stone_Roof_End_L"},
-    "roofendlv2": {"Prim": "SM_Primitive_RoofEnd_R_V2", "Holz": "SM_Wood_RoofEnd_L_V2", "Stein": "SM_Stone_Roof_End_L_V2"},
     "roofendr": {"Prim": "SM_Primitive_RoofEnd_R", "Holz": "SM_Wood_RoofEnd_R", "Stein": "SM_Stone_Roof_End_R"},
-    "roofendrv2": {"Prim": "SM_Primitive_RoofEnd_L_V2", "Holz": "SM_Wood_RoofEnd_R_V2", "Stein": "SM_Stone_Roof_End_R_V2"},
     "roofoverhang": {"Prim": "SM_Primitive_RoofOverhang", "Holz": "SM_Wood_RoofOverhang", "Stein": "SM_Stone_RoofOverhang"},
     "roofoverhangv2": {"Prim": "SM_Primitive_RoofOverhang_V2"},
     "rooftri": {"Prim": "SM_Primitive_Roof_Tri", "Holz": "SM_Wood_Roof_Tri", "Stein": "SM_Stone_Roof_Tri"},
@@ -188,8 +184,17 @@ ANDOCK = {
                       'AshStairsSocket': [(0, 236.6, -55, 90), (204.9, -118.3, -55, -30), (-204.9, -118.3, -55, 210)],
                       'AshStairsHalfSocket': [(0, 236.6, 95, 90), (204.9, -118.3, 95, -30), (-204.9, -118.3, 95, 210)]},
     'ceiling': {'AshPillarSocket': [(150, 150, 0, 0), (150, -150, 0, 0), (-150, 150, 0, 0), (-150, -150, 0, 0)],
-                'AshStairsSocket': [(0, 0, 160, 0)], 'AshStairsHalfSocket': [(0, 0, 160, 0)]},   # wie ESRPG-StairsSocket der Decke
-    'ceilingtri': {'AshPillarSocket': [(0, -173.2, 0, 0), (150, 86.6, 0, 0), (-150, 86.6, 0, 0)]},
+                # Punkt 1 wie ESRPG-StairsSocket der Decke. 02.11. Handtest „Treppe von der Decke nach unten“: je Seite ein Feld davor, oberes Ende zeigt zur Decke und liegt bündig mit ihr
+                # (Decke 140 über der Mitte der ganzen, langen und doppelten Treppe, 10 unter der Mitte der halben). Wahl des Punkts beim Zielen: Tools/setup_treppe_decke.py
+                # −143 statt −140: Ohne die 3 cm läge jede Treppe, auf der eine Decke an ihrem CeilingSocket ruht, zugleich im Hängepunkt dieser Decke, und allein die Lage entscheidet über die Stütze (Spiel 1 und 2 cm):
+                # Beide hielten sich nach dem Abriss von Fundament oder Wand gegenseitig in der Luft. Die halbe Treppe hat keinen CeilingSocket.
+                'AshStairsSocket': [(0, 0, 160, 0), (300, 0, -143, 0), (-300, 0, -143, 180), (0, 300, -143, 90), (0, -300, -143, -90)],
+                'AshStairsHalfSocket': [(0, 0, 160, 0), (300, 0, 10, 0), (-300, 0, 10, 180), (0, 300, 10, 90), (0, -300, 10, -90)],
+                'StairsSocket': [(300, 0, -143, 0), (-300, 0, -143, 180), (0, 300, -143, 90), (0, -300, -143, -90)]},
+    'ceilingtri': {'AshPillarSocket': [(0, -173.2, 0, 0), (150, 86.6, 0, 0), (-150, 86.6, 0, 0)],
+                   'AshStairsSocket': [(0, 236.6, -143, 90), (204.9, -118.3, -143, -30), (-204.9, -118.3, -143, 210)],
+                   'AshStairsHalfSocket': [(0, 236.6, 10, 90), (204.9, -118.3, 10, -30), (-204.9, -118.3, 10, 210)],
+                   'StairsSocket': [(0, 236.6, -143, 90), (204.9, -118.3, -143, -30), (-204.9, -118.3, -143, 210)]},
     'pillar01': {'AshPillarSocket': [(0, 0, 300, 0)], 'AshBraceSocket': [(0, 0, 300, 0), (0, 0, 300, 90), (0, 0, 300, 180), (0, 0, 300, -90)],
                  'CeilingSocket': [(150, 150, 300, 0), (150, -150, 300, 0), (-150, 150, 300, 0), (-150, -150, 300, 0)]},
     'pillar02': {'AshPillarSocket': [(0, 0, 300, 0)], 'AshBraceSocket': [(0, 0, 300, 0), (0, 0, 300, 90), (0, 0, 300, 180), (0, 0, 300, -90)],
@@ -208,13 +213,19 @@ ANDOCK = {
              'RoofSocket': [(0, 300, 0, 0), (0, -300, 0, 0), (-300, 0, 300, 0), (300, 0, -300, 0)]},
     'roofv2': {'AshRoofEndLSocket': [(150, 150, -150, 0)], 'AshRoofEndRSocket': [(150, -150, -150, 0)], 'AshRoofCornerSocket': [(0, 300, 0, -90), (0, -300, 0, 0)],
                'RoofSocket': [(0, 300, 0, 0), (0, -300, 0, 0), (-300, 0, 300, 0), (300, 0, -300, 0)]},
+    # 02.11. Handtest „Treppe von einer Treppe nach unten“: Andockpunkte am unteren Ende (Treppe läuft zu +x nach unten, Fuß 160 unter der Mitte, 150 oder 450 davor). 3 cm höher als bündig (−297, −147):
+    # Sonst läge die Treppe auf dem Nachbarfundament zugleich im Fuß der Treppe auf der Decke darüber und hielte sich nach dem Abriss selbst. Höher statt tiefer, damit die Stufe zur nächsten Lauframpe unter den 40 cm am Boden bleibt.
     'stairs': {'AshStairsRailingSocket': [(-150, 150, 140, 0), (-150, -150, 140, 0)],
-               'CeilingSocket': [(-300, 0, 140, 0), (0, 300, 140, 0), (0, -300, 140, 0), (300, 0, 140, 0)]},
+               'CeilingSocket': [(-300, 0, 140, 0), (0, 300, 140, 0), (0, -300, 140, 0), (300, 0, 140, 0)],
+               'AshStairsSocket': [(300, 0, -297, 0)], 'AshStairsHalfSocket': [(300, 0, -147, 0)], 'StairsSocket': [(300, 0, -297, 0)]},
     'stairsdouble': {'AshStairsRailingSocket': [(-150, 150, 140, 0), (-150, -150, 140, 0)],
-                     'CeilingSocket': [(-300, 0, 140, 0), (0, 300, 140, 0), (0, -300, 140, 0), (300, 300, 140, 0), (300, -300, 140, 0), (600, 0, 140, 0)]},
+                     'CeilingSocket': [(-300, 0, 140, 0), (0, 300, 140, 0), (0, -300, 140, 0), (300, 300, 140, 0), (300, -300, 140, 0), (600, 0, 140, 0)],
+                     'AshStairsSocket': [(600, 0, -297, 0)], 'AshStairsHalfSocket': [(600, 0, -147, 0)], 'StairsSocket': [(600, 0, -297, 0)]},
     'stairslong': {'AshStairsRailingSocket': [(-150, 150, 140, 0), (-150, -150, 140, 0)],
-                     'CeilingSocket': [(-300, 0, 140, 0), (0, 300, 140, 0), (0, -300, 140, 0), (300, 300, 140, 0), (300, -300, 140, 0), (600, 0, 140, 0)]},
-    'stairshalf': {'AshStairsRailingSocket': [(-150, 150, -10, 0), (-150, -150, -10, 0)]},
+                     'CeilingSocket': [(-300, 0, 140, 0), (0, 300, 140, 0), (0, -300, 140, 0), (300, 300, 140, 0), (300, -300, 140, 0), (600, 0, 140, 0)],
+                     'AshStairsSocket': [(600, 0, -297, 0)], 'AshStairsHalfSocket': [(600, 0, -147, 0)], 'StairsSocket': [(600, 0, -297, 0)]},
+    'stairshalf': {'AshStairsRailingSocket': [(-150, 150, -10, 0), (-150, -150, -10, 0)],
+                   'AshStairsSocket': [(300, 0, -297, 0)], 'AshStairsHalfSocket': [(300, 0, -147, 0)], 'StairsSocket': [(300, 0, -297, 0)]},
 }
 # 28.10. Handtest (S7even: Decke an Pfeiler und Treppe): Pfeiler tragen oben vier Deckenfelder (Spitze = Deckenhöhe 300), Treppen tragen die
 # Deckenfelder rund um ihr oberes Geschoss (Decke 140 über der Treppenmitte, oberes Ende bei −x). Beides sind Halter, die keine Decke sind.
@@ -235,9 +246,7 @@ KOLLISION = {
     'roofcorneroutv2': ((11.5, -9.7, -7.4), (147.9, 149.1, 137.3)),
     # 01.11. Handtest „Dachende am oberen Dach“: Prüffeld über das ganze Stück traf die Dächer und Dachenden in der Schräge -> nur noch die Mitte des Stücks
     'roofendl': ((-122.6, 45.1, 136.1), (60.0, 20.0, 60.0)),
-    'roofendlv2': ((-122.6, 45.1, 136.1), (60.0, 20.0, 60.0)),
     'roofendr': ((-127.2, -42.0, 135.4), (60.0, 20.0, 60.0)),
-    'roofendrv2': ((-127.2, -42.0, 135.4), (60.0, 20.0, 60.0)),
     # 01.11. Handtest: ESRPG-Prüffeld (130 zur Seite) traf den Pfeiler auf der Fundament-Ecke (Modell ragt 28 ins Feld)
     'railings': ((0, 0, -100), (120, 5, 30)),
     'railingsv2': ((0, 0, -100), (120, 5, 30)),
@@ -282,9 +291,22 @@ def _rampe(x0, z0, x1, z1, breite=145.0, dicke=10.0):
 # Modell lässt die Figur durch (Pawn ignoriert), die Lauf-Kiste trägt sie: oben bündig an der Treppenkante (Holz 144 über der Mitte),
 # unten 40 cm über dem Boden (Treppe innen steht 156 über dem Boden) → knapp 41°. Gilt nur für die ganze Treppe (die anderen sind flacher).
 LAUFRAMPE = {'stairs': [_rampe(-150, 144, 150, -116)]}
+# 01.11. S7even: Läden mit E (Entwurf docs/superpowers/specs/2026-11-01-fensterlaeden-mit-e-design.md). griff = unsichtbare Kiste für den E-Strahl (Mitte, halbe Maße):
+# y, z wie der Laden, x quer zur Wand über die Wandhüllen hinaus (bis 44 cm, Wandmitte liegt bei x = 6). weg = Schwenkwinkel nach außen (Wand +y).
+# spiegeln: Winkel kehrt sich um, wenn das Modell um 180 Grad korrigiert ist (Stroh-Fenster, Angel auf der anderen Seite als Stein).
+LADEN = {'window': dict(griff=((6, -23.7, -5.8), (50, 35, 67.6)), weg=-100, spiegeln=True),   # y, z umfassen Stroh und Stein
+         'windowl': dict(griff=((6, -23.7, -0.2), (50, 26.2, 61.5)), weg=-100),
+         'windowr': dict(griff=((6, 23.6, 0.0), (50, 26.2, 61.4)), weg=100),
+         'windowlarc': dict(griff=((6, -19.7, 8.8), (50, 21.5, 33.2)), weg=-100),
+         'windowrarc': dict(griff=((6, 19.7, 8.8), (50, 21.5, 33.2)), weg=100)}
 # geerbte Komponenten verschieben: Form -> {Bauteil: (x, y, z, gier oder None)}
-VERSCHIEBEN = {'doorway': {'DoorAxis': (53, 8, -34, None), 'DoorSocket': (0, 0, 0, None)}, 'doorwayarc': {'DoorAxis': (53, 8, -34, None), 'DoorSocket': (0, 0, 0, None)}, 'wallwindow': {'WindowSocket': (24, 7, 3, -90)}, 'wallwindowv2': {'WindowSocket': (24, 7, 3, -90)}, 'ceiling': {'FloorSocket': (0, 0, 3, None)}}
+# 02.11. Handtest „Tür falsch herum“: alle Wandsockel (Fundament, Decke) setzen die Wandfamilie mit +y nach außen, in den Fertighäusern zeigt die Türseite des Rahmens nach innen. Rahmen-Modell und Tür-Angel darum um 180 Grad um die Mitte gedreht (Tür öffnet nach innen);
+# die Zeitleiste setzt DoorAxis fest auf 180 bis 80, also dreht DoorSocket die Tür zurück.
+VERSCHIEBEN = {'doorway': {'DoorAxis': (-53, -8, -34, None), 'DoorSocket': (0, 0, 0, 180)}, 'doorwayarc': {'DoorAxis': (-53, -8, -34, None), 'DoorSocket': (0, 0, 0, 180)}, 'wallwindow': {'WindowSocket': (24, 7, 3, -90)}, 'wallwindowv2': {'WindowSocket': (24, 7, 3, -90)}, 'ceiling': {'FloorSocket': (0, 0, 3, None)}}
 # Bautyp-Quellen: Name -> ESRPG-Klasse, deren BuildingType gemeint ist (Python sieht E_BuildingType nicht unter Namen)
+# 02.11. Prüfung formen: ESRPG findet beim Abriss die Nachbarn nur über eine Box um die Grenzen des Halters (GetSnappedObjects). Hat das Modell darin keine Fläche, wird das Teil nicht neu geprüft und bleibt schwebend stehen.
+# Darum eine unsichtbare Box, Lage und halbe Maße im Teil: Überstand an der Wandoberkante (nur das Stroh-Modell liegt daneben), lange Treppen über der Oberkante des Halters (Fundament 156 unter dem Andockpunkt, Decke 150).
+NACHBARBOX = {"roofoverhang": ((0, -150, -20), (20, 120, 15)), "stairsdouble": ((0, 0, -170), (20, 20, 40)), "stairslong": ((0, 0, -170), (20, 20, 40))}
 TYP_QUELLE = {"Wall": "Modular/BP_Building_Wall", "DoorFrame": "Modular/BP_Building_DoorFrame", "WindowFrame": "Modular/BP_Building_WindowFrame",
               "RoofWall": "Modular/BP_Building_RoofWall_Left", "RoofWallTop": "Modular/BP_Building_RoofWall_Top", "Ceiling": "Modular/BP_Building_Ceiling",
               "CeilingTri": "Modular/BP_Building_Ceiling_Triangle", "Roof": "Modular/BP_Building_Roof", "Window": "Placeable/BP_Building_Window",
@@ -448,11 +470,11 @@ KORREKTUR = {
     ('wallwindowlarge', 'Holz'): ((1, 1, 1), (-150, 0, -150), (0, 0, 90)),
     ('wallwindowarc', 'Holz'): ((1, 1, 1), (-150, 0, -150), (0, 0, 90)),
     ('wallwindowarc', 'Stein'): ((1, 1, 1), (-150, 0, -150), (0, 0, 90)),
-    ('doorway', 'Prim'): ((1, 1, 1), (-150, 0, -150), (0, 0, 90)),
-    ('doorway', 'Holz'): ((1, 1, 1), (-150, 0, -150), (0, 0, 90)),
-    ('doorway', 'Stein'): ((1, 1, 1), (-150, 0, -150), (0, 0, 90)),
-    ('doorwayarc', 'Holz'): ((1, 1, 1), (-150, 0, -150), (0, 0, 90)),
-    ('doorwayarc', 'Stein'): ((1, 1, 1), (-150, 0, -150), (0, 0, 90)),
+    ('doorway', 'Prim'): ((1, 1, 1), (150, 0, -150), (0, 0, -90)),
+    ('doorway', 'Holz'): ((1, 1, 1), (150, 0, -150), (0, 0, -90)),
+    ('doorway', 'Stein'): ((1, 1, 1), (150, 0, -150), (0, 0, -90)),
+    ('doorwayarc', 'Holz'): ((1, 1, 1), (150, 0, -150), (0, 0, -90)),
+    ('doorwayarc', 'Stein'): ((1, 1, 1), (150, 0, -150), (0, 0, -90)),
     ('walltril', 'Prim'): ((1, 1, 1), (150, 0, -150), (0, 0, 90)),
     ('walltril', 'Holz'): ((1, 1, 1), (150, 0, -150), (0, 0, 90)),
     ('walltril', 'Stein'): ((1, 1, 1), (150, 0, -150), (0, 0, 90)),
@@ -489,15 +511,9 @@ KORREKTUR = {
     ('roofendl', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofendl', 'Holz'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofendl', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('roofendlv2', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('roofendlv2', 'Holz'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('roofendlv2', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofendr', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofendr', 'Holz'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofendr', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('roofendrv2', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('roofendrv2', 'Holz'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('roofendrv2', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofoverhang', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofoverhang', 'Holz'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('roofoverhang', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
@@ -541,12 +557,12 @@ def korrektur(form, stufe):
 
 def _pruefen():
     paare = teile()
-    assert len(paare) == 131, len(paare)
-    assert sum(s == "Prim" for _, s in paare) == 49 and sum(s == "Holz" for _, s in paare) == 41 and sum(s == "Stein" for _, s in paare) == 41
-    assert len(FORMEN) == 63 and set(FORMEN) == set(MESH)
+    assert len(paare) == 125, len(paare)
+    assert sum(s == "Prim" for _, s in paare) == 47 and sum(s == "Holz" for _, s in paare) == 39 and sum(s == "Stein" for _, s in paare) == 39
+    assert len(FORMEN) == 61 and set(FORMEN) == set(MESH)
     namen = [gegenstand(f, s) for f, s in paare]
-    assert len(set(namen)) == 131, "doppelte Gegenstandsnamen"
-    assert len({FORMEN[f]["teil"] for f in FORMEN}) == 63, "doppelter Teilname (Klassen)"
+    assert len(set(namen)) == 125, "doppelte Gegenstandsnamen"
+    assert len({FORMEN[f]["teil"] for f in FORMEN}) == 61, "doppelter Teilname (Klassen)"
     # Kosten nach Entwurf §1/§2
     assert kosten("wall", "Prim") == {"Ash_Stick": 4, "Ash_Straw": 6, "Component_Fiber": 2}
     assert kosten("wall", "Holz") == {"Component_Wood": 4, "Ash_Straw": 1, "Component_Fiber": 1}

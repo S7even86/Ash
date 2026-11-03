@@ -21,7 +21,7 @@ sobald etwas Neues einstellbar wird. Stand: 09.10.2026 abends (Abschnitte 17–2
 1. [Wasser: Sicht unter Wasser](#1-wasser-sicht-unter-wasser)
 2. [Wasser: Farbe der Wasseroberfläche](#2-wasser-farbe-der-wasseroberfläche)
 3. [Wasser: Eintauchen, Schwimmlage, Luft](#3-wasser-eintauchen-schwimmlage-luft)
-4. [Testbecken und Test-Kisten](#4-testbecken-und-test-kisten-karte-l_ashtests)
+4. [Testbecken und Test-Kisten](#4-testbecken-und-test-kisten-karte-l_ashtests_v2)
 5. [Tal: Karte im Editor laden](#5-tal-karte-im-editor-laden)
 6. [Himmelsrichtung, Sonnenbahn](#6-himmelsrichtung-sonnenbahn)
 7. [Markierungen für Claude (Notes)](#7-markierungen-für-claude-notes)
@@ -48,7 +48,7 @@ sobald etwas Neues einstellbar wird. Stand: 09.10.2026 abends (Abschnitte 17–2
 28. [ESRPG-Voraussetzungen im Tal](#28-esrpg-voraussetzungen-im-tal-geprüft-0610-toolscheck_valley_esrpg_setuppy)
 29. [Schriften und UI-Pinsel (Interface)](#29-schriften-und-ui-pinsel-interface)
 30. [Menüs: Hauptmenü-Bild, Ladebilder, Einstellungs-Slot, Spielstart](#30-menüs-hauptmenü-bild-ladebilder-einstellungs-slot-spielstart-interface-task-6)
-31. [Testgelände: Räume und Test-Tische](#31-testgelände-räume-und-test-tische-karte-l_ashtests)
+31. [Testgelände: Räume und Test-Tische](#31-testgelände-räume-und-test-tische-karte-l_ashtests_v2)
 32. [Speichern-Fenster nach Claudes Umbauten](#32-speichern-fenster-nach-claudes-umbauten)
 33. [Herstellen-Fenster: Kategorien, Spalten, Maßstab](#33-herstellen-fenster-kategorien-spalten-maßstab)
 
@@ -115,7 +115,7 @@ Gilt für einfache Wasserflächen nach ESRPG-Muster (Testbecken: Actor `AshWater
 Fertige ESRPG-Varianten: `MI_Water`, `MI_Water_Aqua`, `MI_Water_Cave`.
 
 - Oberflächenfarbe und Unterwasser-Farbe (Abschnitt 1) sind getrennt – für ein stimmiges Bild beide ähnlich einstellen.
-- **Testbecken:** Seit du es am 05.10. von Hand umgebaut hast, baut Claude es nicht mehr neu auf (`Tools/setup_water_test.py` bricht ab). Kleine Nachstellungen macht `Tools/adjust_water_test.py`, ohne Material oder Lage anzufassen.
+- **Testbecken:** Seit du es am 05.10. von Hand umgebaut hast, baut Claude es nicht mehr neu auf (das Aufbau-Skript ist gelöscht). Auf `L_AshTests_V2` liegt es in Hof 8 Wasser. Kleine Nachstellungen macht `Tools/adjust_water_test.py`, ohne Material oder Lage anzufassen.
 - Seen auf der Brushify-Karte (Brushify-Wassermaterial) und der Fluss (Water-Plugin) haben andere Regler; der Abschnitt
   wird ergänzt, sobald dort Wasser steht.
 
@@ -134,13 +134,14 @@ Fertige ESRPG-Varianten: `MI_Water`, `MI_Water_Aqua`, `MI_Water_Cave`.
 
 **Vorgabe im Werkzeug:** Alle Werte in `AC_AshWater` setzt `Tools/setup_water.py` bei jedem Lauf zurück – Wunschwerte bitte Claude nennen.
 
-## 4. Testbecken und Test-Kisten (Karte L_AshTests)
+## 4. Testbecken und Test-Kisten (Karte L_AshTests_V2)
 
+- **Lage:** Das Becken ist der Badeteich in Hof 8 Wasser. Eingepasst hat es `Tools/testkarte_v2/teich.py` (Skript am 02.11. gelöscht, verbrauchter Umzugsschritt).
 - **Becken verschieben oder umbauen:** alle Actors `AshWater_Test…` zusammen bewegen. Wichtig ist nur: `AshWater_Test` (Fläche,
   Trinken, Unterwasser-Bild) und `AshWater_Test_Optik` (sichtbares Wasser) liegen auf Spiegelhöhe, `AshWater_Test_PV`
   (Schwimmen) endet 12 cm darunter. Die Marker `AshWater_Test_Mitte` (tiefer Teil) und `AshWater_Test_Flach` (über der
   Flachzone, 0,5 m Wasser) braucht Claude für die automatischen Prüfungen.
-- **Kiste „Krüge“** (leere Krüge und Wasserkrüge) steht neben der Kiste „Kleidung“. Inhalt: Zeile `Ash_Debug_Wasser` in
+- **Kiste „Krüge“** (leere Krüge und Wasserkrüge) steht in Hof 8 Wasser, die Kiste „Kleidung“ in Hof 1 Kleidung. Inhalt der Krug-Kiste: Zeile `Ash_Debug_Wasser` in
   `Tools/ash_tables/ash_loot_slice.csv`.
 
 ## 5. Tal: Karte im Editor laden
@@ -630,7 +631,7 @@ Event Graph den Knoten „B“ durch eine andere Taste ersetzen (Claude sagen, d
 
 | Punkt | Wo | Stand |
 |---|---|---|
-| **Bauen** | jeder Landschafts-Teil (`Landscape`, 4× `LandscapeStreamingProxy`) › Details: Actor **Tags** + `IsLandscape`, Collision › **Generate Overlap Events** an | **seit 06.10. gesetzt** (`Tools/fix_valley_landscape_build.py`, Prüfung `check_valley_build.py`); Testkarte L_AshTests seit 07.10. (`--map /Game/Ash/Dev/Maps/L_AshTests`, Prüfung `check_building_meshes.py`). Neue Landschafts-Teile und neue Karten brauchen beides wieder – ohne Überlappungs-Ereignisse ist jedes Bauteil rot. Bett nur auf gebautem Boden (PlacedOnLandscape aus, ESRPG-Vorgabe). Ein Fundament wirklich setzen = Handtest |
+| **Bauen** | jeder Landschafts-Teil (`Landscape`, 4× `LandscapeStreamingProxy`) › Details: Actor **Tags** + `IsLandscape`, Collision › **Generate Overlap Events** an | **seit 06.10. gesetzt** (`Tools/fix_valley_landscape_build.py`, Prüfung `check_valley_build.py`); Testkarte `L_AshTests_V2` (`--map /Game/Ash/Dev/Maps/L_AshTests_V2`, Prüfung `check_building_meshes.py`). Neue Landschafts-Teile und neue Karten brauchen beides wieder – ohne Überlappungs-Ereignisse ist jedes Bauteil rot. Bett nur auf gebautem Boden (PlacedOnLandscape aus, ESRPG-Vorgabe). Ein Fundament wirklich setzen = Handtest |
 | Bauverbot | Actor `BP_BlockBuildingZone` (ESRPG) bzw. Trigger mit Tag `BlockBuildingZone` | noch keine (z. B. um Lager, Ruine) |
 | Fällbare Bäume / Sammelpflanzen | `FT_AshTree_*`, `FT_AshCollectable_*` | ok (nur-Server-Spawn an, nicht versteckbar, Bäume wie ESRPG `BlockAll`, Pflanzen `StaticFoliage`) |
 | Schritt-/Treffergeräusche | Landschafts-Ebenen (Grass, Forest, Mud, Snow …) › Layer Info › **Phys Material** mit Oberfläche Grass/Sand/Rock/Wood | seit 06.10.: Gras/Wald → `PM_Grass`, Wüste/Matsch/Pfützen/Schnee → `PM_Sand`; ungemalte (automatisch gefärbte) Flächen über das **Default Phys Material** jedes Landschafts-Teils → `PM_Grass` (`Tools/fix_valley_physmats.py`, Prüfung `check_valley_surfaces.py`: 120 Gras, 3 Sand von 123). Felsen/Klippen sind Meshes mit eigenem Material |
@@ -670,6 +671,8 @@ Pausemenü und Ladebildschirm sind nicht mehr nur zur Laufzeit umgefärbt, sonde
 (`Tools/restyle_esrpg_templates.mjs`, Probe mit `--dry`; Sicherung `Ash/Saved/VendorBackup/2026-10-10-vorlagen/`). Taucht irgendwo
 noch alte ESRPG-Schrift auf (orange, „Easy Survival RPG“-Optik), Claude den Fensternamen nennen – die Vorlage kommt in die Liste
 `TEMPLATES` des Skripts. Von Hand in diesen Vorlagen nichts ändern; ein neuer Skript-Lauf würde Schriften/Farben wieder setzen.
+
+**Einfache Tooltips (seit 01.11.):** nur über `BFL_AshUI.SetAshTip` (Widget, Text), nie über `SetToolTipText`, das zeigt immer die Engine-Schrift Roboto. Ohne Text übernimmt die Funktion den im Designer eingetragenen Tooltip. `check_schrift.py` sucht `SetToolTipText` im Ash-UI.
 Seit 28.10. auch Schadenszahlen, Namensschild/Leben über Figuren, Stall-Anzeige, Emote-Menü, Codeschloss, Chat, Koop-Sitzungen u. a.
 (16 Vorlagen mehr). Knöpfe und Werte haben eigene Schrift-Variablen (`TextFont`, `NameTextFont`, `ValueTextFont`), die beim Aufbau
 die Beschriftung setzen; das Skript stellt sie im Klassen-Standard und an jedem eingebauten Knopf um (`FONT_VARS`, Liste `VAR_ONLY`
@@ -691,15 +694,13 @@ erst ein Editor-Neustart oder ein Skript-Lauf über das Fenster selbst zeigt sie
 - **Pause:** `BP_AshHUD` → Class Defaults → `Pause Menu Widget Class = WBP_AshPauseMenu` (die Welt läuft weiter).
 - **Slice-Ende testen:** im Spiel Konsole `ke * AshTestSliceEnd`; die Rückmelde-Adresse steht in `BP_AshGameState` → Class Defaults → `Slice Feedback Url`.
 
-## 31. Testgelände: Räume und Test-Tische (Karte `L_AshTests`)
+## 31. Testgelände: Räume und Test-Tische (Karte `L_AshTests_V2`)
 
-Seit 09.10. ist die Testkarte ein Gelände mit Räumen: Start, Ausrüstung, Herstellen, Ernte, Kampf, Wasser, Klima, Schlafen,
-Bauen (mit 15°-Rampe) und vier leere Räume für später (Tiere, Tod/Grab, Dorf, Zauber). Übungsplatz und Kampfecke liegen
-weiter im Osten. Über jedem Raum hängt ein Schild `Ash_Test_Schild_Raum_<Raum>`. Bis zum Tal-Neubau wird hier getestet.
+Die alte Karte `L_AshTests` ist am 01.11. gelöscht. Die Testkarte ist `L_AshTests_V2`, die Räume stehen in
+`Tools/testkarte_v2/umzug.json` und in §60. Bis zum Tal-Neubau wird dort getestet.
 
-- **Wände ändern:** einfach im Editor verschieben oder löschen. Das Rohbau-Skript `Tools/build_testgelaende.py` nicht mehr
-  laufen lassen – es stellt alle Wände wieder her und setzt umgezogene Teile zurück.
-- **Test-Kisten** (Rohstoffe, Werkzeug, Kleidung, Wasser, Bauteile, Pläne …) stehen im Raum Ausrüstung.
+- **Test-Kisten** stehen in den passenden Höfen: Kleidung in Hof 1, Rohstoffe, Metall und Steinwerkzeug in Hof 5 Herstellen,
+  Bauteile und Pläne in Hof 6 Bauen, Krüge in Hof 8 Wasser.
 
 **Test-Tisch einrichten** (Gegenstände liegen einfach auf dem Tisch, wie im alten Projekt):
 
@@ -714,8 +715,8 @@ weiter im Osten. Über jedem Raum hängt ein Schild `Ash_Test_Schild_Raum_<Raum>
 5. Speichern.
 
 - Aufgehobenes ist weg, bis Play neu startet – jeder Start setzt die Karte zurück.
-- Beispiel: Tisch `Ash_Test_Tisch_Beispiel` im Raum Ausrüstung (Fackel, Stein-Beil, Messer, Bogen, Stein-Spitzhacke). Neu
-  aufstellen: `Tools/place_test_tisch.py`; Prüfung im Spiel: `Tools/run_check.sh Tools/check_test_tisch.py ASH-TISCHCHECK`.
+- Beispiel: Tisch `Ash_Test_Tisch_Beispiel` (Fackel, Stein-Beil, Messer, Bogen, Stein-Spitzhacke). Auf `L_AshTests_V2` steht er nicht. Neu
+  aufstellen: `Tools/place_test_tisch.py` (setzt ihn an die alte Stelle x 7 m / y 30 m und speichert die Karte); Prüfung im Spiel: `Tools/run_check.sh Tools/check_test_tisch.py ASH-TISCHCHECK`.
 - Hinweis für Skripte: Die Höhe eines Gegenstands nach dem Modell messen, nicht nach den Actor-Grenzen – `BP_Item` hat eine
   unsichtbare Interaktionskugel von etwa 1,3 m.
 
@@ -727,7 +728,7 @@ Nach einem Umbau-Lauf von Claude fragt der Editor beim Play-Start oder beim Schl
 - Claudes Skripte **speichern selbst** und laden alles hoch. Was danach noch in der Liste steht, hat der Editor nur neu übersetzt
   (abhängige ESRPG-Blueprints, Materialien) – inhaltlich ist nichts neu.
 - **So geht es am saubersten:** oben den Haken in der Kopfzeile heraus (alles abwählen), nur die Karte anhaken, an der du selbst
-  gebaut hast (meist `L_AshTests`), dann **Save Selected**. Hast du nichts selbst geändert: **Don't Save**.
+  gebaut hast (meist `L_AshTests_V2`), dann **Save Selected**. Hast du nichts selbst geändert: **Don't Save**.
 - Alles speichern macht nichts kaputt, aber ESRPG-Dateien erscheinen dann in Git als geändert. Das stört nur beim Nachverfolgen;
   Claude rührt solche Dateien nicht an, wenn sie nicht zum eigenen Auftrag gehören.
 - Nie speichern oder kompilieren, während Play läuft (Grundregeln oben).
@@ -746,7 +747,8 @@ Nach einem Umbau-Lauf von Claude fragt der Editor beim Play-Start oder beim Schl
   `FitStation`): von Hand 7 × 3 Fächer, an Werkbank und Lagerfeuer Rucksack 4 breit × 5 Reihen, Maßstab 0,86 bzw. 0,92,
   Rezeptliste 470 breit. Wunschwerte Claude nennen – ein Neuaufbau würde Handänderungen im Widget überschreiben.
 - **Fenster skaliert mit der Auflösung:** alle Fenster hängen an der Bildschirmgröße (DPI-Skalierung der Engine, Project Settings
-  › User Interface › DPI Scale Rule „Shortest Side“ und DPI Curve: 1080 Pixel Höhe = Maßstab 1, 1440 = 1,33, 2160 = 2). Dort nichts ändern, ohne Claude Bescheid zu geben – die Fenster sind auf die heutige Kurve abgestimmt.
+  › User Interface › DPI Scale Rule „Scale To Fit“, Design Screen Size 1920 × 1080, seit 01.11.). Ab 16:9 gleiche Werte wie zuvor mit „Shortest Side“ (1080 Pixel Höhe = Maßstab 1, 1440 = 1,33, 2160 = 2).
+  Schmaler bleibt die Breite immer 1920 Einheiten, die Lage ist die von 1080p, alles wird nur kleiner (16:10 um 10 %); so liegt die rechte Platzspalte im Inventar nie über den Werten. Dort nichts ändern, ohne Claude Bescheid zu geben – die Fenster sind darauf abgestimmt. Prüfung je Größe: `Tools/check_hud.py --res <B>x<H>`.
 
 ## 34. Gegenstand ändern: wo stelle ich was ein? (eigene Gegenstands-Blueprints, 10.10.)
 
@@ -816,8 +818,8 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   Revier; so viele Plätze, so viele Wölfe höchstens), `ActiveFromHour`/`ActiveToHour` (21–5), `ActivateRadius` 45 m (Spieler so nah →
   Rudel kommt), `DeactivateRadius` 80 m (alle Spieler weiter weg → Rudel schläft), `HuntRadius` 25 m (jagt den nächsten Spieler),
   `RespawnDays` 2 (neues Rudel nach so vielen Spieltagen, wenn alle tot sind). Neues Revier: `BP_AshWolfDen` in die Karte ziehen,
-  Werte setzen, **SaveID negativ und eindeutig** (z. B. −920003). Auf dem Testgelände setzt Claude beide Reviere mit
-  `Tools/place_wolfsrevier.py`.
+  Werte setzen, **SaveID negativ und eindeutig** (z. B. −920003). Auf `L_AshTests_V2` stehen beide Reviere draußen hinter Hof 3 Kampf,
+  beim Wolfsfeld. Das Aufstell-Skript ist gelöscht, Änderungen direkt auf der Karte.
 - **Beute im Kadaver:** `Tools/ash_tables/ash_loot_slice.csv`, Zeile `Ash_Wolf_Carcass`, dann `apply_loot.py`.
 - **Aussehen:** Modell und Animationen aus dem Animal Variety Pack (`/Game/Vendor/AnimalVarietyPack/Wolf`); Animations-Blueprint
   `ABP_AshWolf`. Nach Änderungen an der Logik baut Claude ihn mit `Tools/add_wolf.mjs figur` neu – danach immer
@@ -1645,8 +1647,8 @@ S7even 15.10.: **nur Easy Swim** (Alid0n, gekauft), keine Schwimm-Animationen au
   hält** (S7even 15.10.), gibt `AshGASPMove` (BP_AshPlayerCharacter, jedes Bild) im Wasser **Beschleunigung 1600** statt 800 – mit 800
   war ESRPGs Tauchschub schwächer als der Auftrieb (Figur blieb stehen und stieg). Abtauchen 1,4 m/s bis zum Grund.
   Einstellen: Schwimm-Volumen (`…_PV`, Kennzeichen
-  AshWater) → Details → *Fluid Friction*, oder `Tools/bewegung_setup.py wasser_reibung [Wert]` (offene Karte); Neubau-Skripte
-  `build_water_volumes.py`/`setup_water_test.py` nutzen `FLUID_FRICTION`. Kein Bremsen ohne Eingabe (*Braking Deceleration Swimming* 700
+  AshWater) → Details → *Fluid Friction*, oder `Tools/bewegung_setup.py wasser_reibung [Wert]` (offene Karte); das Neubau-Skript
+  `build_water_volumes.py` nutzt `FLUID_FRICTION`. Kein Bremsen ohne Eingabe (*Braking Deceleration Swimming* 700
   ließ die Figur 35 cm unter der Oberfläche hängen).
 - **Weggelassen (S7even 15.10.):** Sprünge ins Wasser (die 7 Easy-Swim-Sprünge liegen umgerechnet ungenutzt in `MH`).
 - **Noch nicht:** Ausstieg am Rand (Kapitel Klettern).
@@ -1990,9 +1992,9 @@ von dort). Zum Malen: `FT_AshDeadwood_<Name>` (ohne Wind, **Density** 0,1 = dün
 **Neues Totholz-Modell:** Modell muss entlang seiner X-Achse liegen (das Skript prüft es); Eintrag in `TOTHOLZ` (`holzteile_setup.py`) und in
 `TOTHOLZ` (`setup_foliage_resources.py`), dann `totholz_basis`, `totholz_werte`, `setup_foliage_resources.py holz`, `speichern`.
 
-**Testfläche „Wald“ auf `L_AshTests`** (westlich vom Wasserraum, bei S7evens Notiz „wald hier“): je Baumart und Größe ein fällbarer Baum, eine Reihe
-Totholz und Äste, alles mit blauen Schildern; dahinter ein kleiner Mischwald als Foliage (zum Testen des Tauschs beim Treffen). Neu aufbauen:
-`holzteile_setup.py wald` (ersetzt nur Teile mit dem Tag `AshWald`).
+**Testfläche „Wald“ auf `L_AshTests_V2`** (Hof 4 Rohstoffe): je Baumart und Größe ein fällbarer Baum, eine Reihe
+Totholz und Äste, alles mit blauen Schildern. Der Mischwald als Foliage war nur auf der alten Karte. `holzteile_setup.py wald` läuft dort nicht mehr
+(das Skript bricht ab), Änderungen direkt auf der Karte.
 
 ## 47. Bogen – wo stelle ich was ein? (Bogen-Kapitel, ab 17.10.)
 
@@ -2141,9 +2143,9 @@ Zeile `set_render` in `Tools/add_menus.mjs`, Texte `opt_r*` in `Tools/setup_menu
 
 ## 49. Werkbereich im Testgelände: alle Herstell-Stationen und Zutaten-Kiste (19.10.)
 
-Ort: `L_AshTests`, Raum **Herstellen** (vom Start aus nach Osten). Werkbank, Mörser und Lagerfeuer standen schon und bleiben, wo sie sind.
-Neu (Ordner `Ash/Test/Werkbereich` im Outliner, Namen `Ash_Test_WB_*`, jedes mit Schild):
-- **Schmelzofen** mit **Esse** daneben → Ofen-Stufe 2 (Liste `Furnace2`, z. B. Kupfer-, Eisen-, Stahlklumpen, Glas).
+Ort: `L_AshTests_V2`, Hof 5 Herstellen. Werkbank und Mörser stehen im selben Hof, das Lagerfeuer in Hof 7 Essen.
+Neu (Ordner `V2/Umzug/05_Herstellen/alles` im Outliner, Namen `Ash_Test_WB_*`, jedes mit Schild):
+- **Schmelzofen**: ohne Stufen, Stahlklumpen direkt am Ofen ab Schmieden 3. Die Esse ist am 29.10. gestrichen.
 - **Amboss** mit **Löschtrog** und **Blasebalg** daneben → Amboss-Stufe 3 (Liste `Anvil3`: Kupfer, Eisen, Stahl). Die Stufe zählt alle
   Teile im Umkreis von 5 m. Niedrigere Stufe ausprobieren: Löschtrog oder Blasebalg im Editor wegziehen (mehr als 5 m) oder im Spiel abbauen.
 - **Schleifstein** (kein Herstellmenü; Schwert in die Hand, E = schärfen).
@@ -2155,9 +2157,7 @@ Eisen-/Stahl-Rezepte brauchen dazu die Berufsstufe: Konsole (Taste ^) `ke * AshT
 Ändern:
 - Zutaten der Kiste: Zeile `Ash_Debug_Werkbereich` in `Tools/ash_tables/ash_loot_slice.csv` (Form `Gegenstand:1:Menge-Menge`), danach
   `Tools/ue_remote.py "G:/Game/Tools/ash_tables/apply_loot.py Ash_Debug_Werkbereich"`.
-- Plätze und Orte: `Tools/place_werkbereich.py` (Liste `PLACE`, Plätze `SLOTS`), dann `Tools/ue_remote.py G:/Game/Tools/place_werkbereich.py`.
-  Das Skript stellt alles neu hin und speichert die Karte **nicht** – danach selbst speichern. Einzelne Stationen lieber direkt im Editor
-  verschieben.
+- Plätze und Orte: Stationen direkt auf der Karte im Editor verschieben, danach speichern. Das Aufstell-Skript ist gelöscht.
 - Prüfung (Play, 1 Spieler): `Tools/run_check.sh Tools/check_werkbereich.py ASH-WBCHECK` – Kiste voll, jede Station öffnet mit der richtigen
   Liste, je Station ein Rezept hergestellt.
 
@@ -2258,7 +2258,7 @@ Satz 1 BCD V3 hat seit 25.10. einen eigenen (`SATZ_SPIEL` in `anim_testsaetze.py
 Wunsch von S7even: verschiedene Schwert-Animationen selbst spielen, statt sie auf Bildern zu beurteilen. Plan:
 [2026-10-24-anim-testfigur.md](../superpowers/plans/2026-10-24-anim-testfigur.md).
 
-**Im Spiel:** Play auf L_AshTests, zur Test-Ecke laufen (Wiese östlich vom Start, x 45 m / y 30 m, blaues Schild
+**Im Spiel:** Play auf L_AshTests_V2, zum Tor in Hof 2 Waffen laufen (blaues Schild
 „Animations-Test“). In den Kasten laufen, dann lädt die Karte neu und du spielst die Test-Figur. Das Schwert liegt in der
 Schnellleiste. **Bild auf** = nächster Satz, **Bild ab** = voriger. Name und geliehene Teile stehen 5 s oben im Bild.
 Tasten im Satz wie im Spiel: Linksklick = leichte Kombo, Rechtsklick = schwere Kombo, Strg = Block (Parade),
@@ -2278,8 +2278,8 @@ Kubold leicht + BCD schwer, kleine Pakete). Fehlt einem Paket eine Rolle, kommt 
   stellt sie in `ABP_AshFigur` die Variable `AshSchwertBS` um. Voreingestellt ist dort BS_Ash_Sword_Combat, für die echte
   Figur ändert sich also nichts. `GriffTick` versetzt das Schwert in der Hand um `SatzGriff` (nur beim 9CG-Satz,
   9CG-Griff aus `Tools/ash_tables/backup/schwert_sockel_vor_bcd.json`).
-- Tor `BP_AshAnimTestTor` (Instanz `Ash_Test_AnimTest_Tor` in L_AshTests): setzt die Figurenwahl der Spielinstanz auf die
-  Test-Figur und lädt L_AshTests neu. Startausrüstung der Test-Figur: Zeile `Ash_AnimTest` in DT_StartingEquipment (Schwert).
+- Tor `BP_AshAnimTestTor` (Instanz `Ash_Test_AnimTest_Tor` in L_AshTests_V2, Hof 2 Waffen): setzt die Figurenwahl der Spielinstanz auf die
+  Test-Figur und lädt L_AshTests_V2 neu (Prüfung `Tools/check_anim_tor.py`). Startausrüstung der Test-Figur: Zeile `Ash_AnimTest` in DT_StartingEquipment (Schwert).
 
 **Nachtrag 24.10. nachmittags (S7even: „Beine und Oberkörper bewegen sich anders“, zwei unabhängige Prüfer):**
 - Ursache war die Oberkörper-Haltungs-Schleife (AshKampf, Kanal Shooting): Sie spielte mit Schwert immer den Steh-Clip, auch beim
@@ -2665,19 +2665,18 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
 
 ## 57. Testgelände: Essens-Bereich „Essen und Feld“ (27.10.)
 
-Ort: `L_AshTests`, Raum **Bauen**, Westhälfte (x 2950–4240), gleich hinter der Südtür aus dem Raum Ernte. Im Outliner Ordner
-`Ash/Test/Essen`, alle Namen `Ash_Test_Essen_*`. Blick von der Südtür nach Norden, alles liest sich von links nach rechts:
+Ort: `L_AshTests_V2`, Hof 7 Essen. Im Outliner Ordner
+`V2/Umzug/07_Essen/Ash_Test_Essen`, alle Namen `Ash_Test_Essen_*`. Blick vom Hoftor in den Hof, alles liest sich von links nach rechts:
 - **Drei Tische** mit echten Gegenständen (aufheben möglich, beim nächsten Play-Start wieder da): Fleisch 729/730/748/752, Fisch 556/701/558/754,
   Ei 749, gekochtes Ei 172, Mais 199. Die Nummern (Lager-Karte Essen) stehen an der Tischkante.
 - **Dahinter am Boden:** Rübe, Paprika, Kohl in Körben, Kürbis auf einer Kiste, Maisschrot-Sack.
 - **Feld:** je Pflanze eine Reihe (vorn Paprika, Rübe, Kohl, Kürbis, hinten Mais), von links Stufe 1, Stufe 2, reif, geerntet. Die Spalte **„reif (ernten)“**
   sind echte **wilde Sammelpflanzen** (`BP_AshCollectable_Crop_*`, E erntet, nach 20 min wieder da); die übrigen Spalten sind feste Modelle zum
   Vergleichen, sie wachsen nicht. Rübe und Kohl haben kein Geerntet-Modell („verschwindet“).
-- **Kochen und Anbau** (28.10., Ostseite des Raums, x 4300–4950, südlich vom Animations-Tor): Lagerfeuer, Kiste „Zutaten, Samen, Dünger, Beete“ (Beute-Zeile `Ash_Debug_Essen` in `Tools/ash_tables/ash_loot_slice.csv`, nach jedem Play-Start wieder voll) und drei leere Beete klein/mittel/groß. Säen: Samen in die Hand, auf das Beet zielen. Pflanzen wachsen 5 min; mit Dünger 20-mal schneller (3 min lang). Vorab pflanzen geht im Editor nicht (ESRPG gibt Wachstum und Beet-Verweis nur im Blueprint frei).
+- **Kochen und Anbau** (28.10., Ostseite des Bereichs): Lagerfeuer, Kiste „Zutaten, Samen, Dünger, Beete“ (Beute-Zeile `Ash_Debug_Essen` in `Tools/ash_tables/ash_loot_slice.csv`, nach jedem Play-Start wieder voll) und drei leere Beete klein/mittel/groß. Säen: Samen in die Hand, auf das Beet zielen. Pflanzen wachsen 5 min; mit Dünger 20-mal schneller (3 min lang). Vorab pflanzen geht im Editor nicht (ESRPG gibt Wachstum und Beet-Verweis nur im Blueprint frei).
 
-Ändern: `Tools/place_essen_bereich.py` (Listen `TISCHE`, `BODEN`, `FELD`, Lage `TISCH_Y`, `BODEN_Y`, `STUFEN_X`), dann
-`Tools/ue_remote.py G:/Game/Tools/place_essen_bereich.py --project Ash` (kein Play). Das Skript ersetzt nur `Ash_Test_Essen_*` und speichert die
-Karte **nicht** – danach selbst speichern. Die rote Linie über jedem Gegenstand ist die Bodensuche von ESRPG `BP_Item` im Editor.
+Ändern: direkt auf der Karte im Editor, danach speichern. `Tools/place_essen_bereich.py` bricht ab, es läuft nur noch auf einer Karte, die es nicht mehr gibt.
+Die rote Linie über jedem Gegenstand ist die Bodensuche von ESRPG `BP_Item` im Editor.
 
 **Wilde Feldfrüchte** (Mais, Rübe, Kürbis, Paprika, Kohl) sind Sammelpflanzen wie Flachs und Hanf: `Tools/pflanzen_setup.py` (Einträge `Crop_*`;
 `bauen Crop_Corn,…` baut nur diese), Beute `Ash_Wild_*` in `Tools/ash_tables/ash_loot_slice.csv` (wie ESRPG-Wildmais: 1–2 bzw. 2–4 Stück, 33 % Samen).
@@ -2685,9 +2684,11 @@ Fürs Tal: Foliage-Typen `FT_AshCollectable_Crop_*` in `Ash/Items/Resources` mit
 
 **Leistung der Feldpflanzen fürs Tal** (gemessen 28.10.): alle Ultimate-Farming-Pflanzen sind Nanite, ein LOD, 540–990 Eckpunkte, 1–3 Materialien. Foliage-Typen ohne Schatten, Ausblenden Mais/Kürbis 80–100 m, Rübe/Paprika/Kohl 60–80 m, Dichte 15. Das ist günstig; mehr sparen nur kleinere Ausblend-Abstände (Foliage-Typ öffnen → Cull Distance). Größe der Modelle: Mais 3,6 m hoch, Kürbis 2,8 m breit, Kohl 2 m breit, Rübe 1,1 m, Paprika 0,6 m.
 
+**Abstand wilde Tiere (02.11.):** `BFL_AshWorld` → Funktion `AshFernAbstand` (100 m, Erscheinen beim 0,8-fachen = 80 m), oder Wert in `Tools/setup_fern_abstand.py` ändern und das Skript laufen lassen. Herden und Reviere übernehmen ihn beim Start, die Radien an einzelnen Herden wirken nicht mehr. Banditenlager: eigene Werte am Lager.
+
 ## 58. Bauteile House Forge – wo stelle ich was ein? (Kapitel 6 Bauen, 28.10.)
 
-Alle 131 Bauteile (Stroh/Primitiv 49, Holz 41, Stein 41) kommen aus **einer** Quelle: `Tools/hausteile_plan.py` (Formen, Kosten, Gewicht, Haltbarkeit, Aufwerten, Korrektur, Andockpunkte). Plan: `docs/superpowers/plans/2026-10-27-bauteile-house-forge.md`, Messwerte: `docs/analysis/2026-10-28-bauteile-vorabpruefung.md`.
+Alle 125 Bauteile (Stroh/Primitiv 47, Holz 39, Stein 39) kommen aus **einer** Quelle: `Tools/hausteile_plan.py` (Formen, Kosten, Gewicht, Haltbarkeit, Aufwerten, Korrektur, Andockpunkte). Plan: `docs/superpowers/plans/2026-10-27-bauteile-house-forge.md`, Messwerte: `docs/analysis/2026-10-28-bauteile-vorabpruefung.md`.
 
 | Was | Wo | Hinweis |
 |---|---|---|
@@ -2695,21 +2696,36 @@ Alle 131 Bauteile (Stroh/Primitiv 49, Holz 41, Stein 41) kommen aus **einer** Qu
 | Klassen (je Form eine, alle Stufen teilen sie) | `Content/Ash/Systems/Building/BP_AshBuild_<Teil>` | Kind der ESRPG-Bauklasse; Andockpunkte `Ash…Socket<n>` (Tags `BuildComponent` + Dockname) und `SnapSettings`; Modell-Bauteil repliziert |
 | Modell, Korrektur, Haltbarkeit, Aufwerten je Stufe | `DT_BuildingObjects`, Zeile `Building_Modular_<Teil>` (alte Holz-/Steinteile) bzw. `Building_Ash_<Stufe>_<Teil>` | **CorrectMeshTransform nie neutral** (ESRPG setzt sie sonst beim Aufwerten nicht neu) |
 | Aufwertkosten | `DT_Blueprints`, `Modular_Stone_<Teil>` bzw. `Ash_Upgrade_<Stufe>_<Teil>` | Unterschied der Herstellkosten |
-| Herstellen | Rezepte `Ash_Recipe_Build_[Prim_|Stone_]<Teil>` | Stroh aus der Hand (Liste Character), Holz Werkbank, Stein Werkbank ab Beruf Holz 2 |
+| Herstellen | Rezepte `Ash_Recipe_Build_[Prim_|Stone_]<Teil>` | Stroh aus der Hand (Liste Character), Holz Werkbank, Stein Steinmetzbank (Liste MasonBench) ab Beruf Holz 2 |
 | Fenster-Gruppen | `Tools/add_windows.mjs` `GROUPS`/`GroupOf` | 11 „Treppen und Rampen“, 12 „Kleinteile“; nur `ONLYFN=EnsureFrames,GroupOf,RegroupRecipes … add_windows.mjs hud` |
 | Prüffeld „Platz frei?“ (Bauteil `BuildCollision` der Klasse) | `KOLLISION` in `Tools/hausteile_plan.py` → `setup_hausteile.py` | Wände, Fensterwände, Türrahmen, Schrägwände, Balkenrahmen: 95 × 5 × 80 (halbe Maße); größer, und die dicken Nachbarwände sperren Ecke und Stapel. Treppen 95 × 95 × 145 – Höhe wie ESRPG, darum keine Treppe unter einer Decke (Deckenfeld frei lassen) |
+| Teil bleibt beim Abriss seines Halters stehen | `NACHBARBOX` in `Tools/hausteile_plan.py` → Bauteil `AshNachbarBox` (`setup_hausteile.py <form>`) | ESRPG sucht beim Abriss Nachbarn nur in einer Box um die Grenzen des Halters (`GetSnappedObjects`). Hat das Modell darin keine Fläche, wird das Teil nicht neu geprüft. Die Kiste ignoriert alle Kanäle, stört also weder Prüffeld noch Strahl. Prüfung: `check_hausteile.py formen <Stufe> 1/2` und `2/2` |
+| Überstand neben Decke und Dachende | `ignoriert` der Form in `FORMEN` (`Tools/hausteile_plan.py`) → `IgnoredBuildingTypes` | Die Decke ragt durch die Wand ins Prüffeld, das Stein-Dachende ebenso; beide stören den Überstand nicht mehr |
+| Strohbüschel auch auf der Landschaft | `PlacedOnLandscape` an der Klasse, setzt `Tools/setup_hausteile.py` für alle Bodenobjekte der Bauteile | ESRPG erlaubt Bodenobjekte sonst nur auf gebautem Boden |
 | Name im Setz-Hinweis | Spalte `Name` der Bauzeile in `DT_BuildingObjects` | `WBP_AshPlaceHint.Refresh` (`Tools/add_windows2.mjs`) |
+| Läden und Fenster mit E: Winkel und Griff | `LADEN` in `Tools/hausteile_plan.py` → `setup_hausteile.py <form>`; oder direkt am Bauteil `AshLaden` (Standardwert `Weg`, Grad nach außen) und `AshGriff` der Klasse | `AshGriff` ist die unsichtbare Kiste für den E-Strahl (Visibility und Kamera: Die Schulterkamera stoppt davor, sonst träfe mit dem Rücken zur Wand jeder Strahl den Laden). `Spiegeln` kehrt den Winkel um, wenn das Modell um 180 Grad korrigiert ist (Stroh-Fenster) |
+| Schnittstelle einer neuen Laden-Klasse | `Tools/add_schnittstelle.mjs BPI_InteractionObject <Pfad>` oder von Hand: Blueprint öffnen, Class Settings, Implemented Interfaces, Add | Python kann sie nicht eintragen; `setup_hausteile.py` legt sie beim Neuanlegen nicht an, `check_hausteile.py klassen` meldet es. Danach `Tools/add_laden.mjs laden` |
+| Stall: Türen und Läden | `AC_AshStallTuer` (Bauteil `AshTueren` in `BP_AshStall`), `Weg` je Teil in der Reihenfolge `Beweg0..9` | Doppeltüren 6/7 und 8/9 schalten zusammen (`AshStallE`). Obere Läden tragen den Merker `AshWeit`: E reicht dort 6 m (`BP_InteractionComponent.AshReichweite`), sonst 3 m |
 | Treppe außen am Fundament | `ANDOCK` in `Tools/hausteile_plan.py`: `AshStairsSocket` (Treppe) und `AshStairsHalfSocket` (halbe Treppe) am Fundament (Mitte + je Seite ein Feld davor), am Dreieck-Fundament (je Seite ein Feld davor, keine Mitte) und an der Decke (Mitte) | außen oben bündig mit der Fundament-Oberkante (ganze Treppe 300, halbe 150 unter der Mitte), Rest steckt im Boden; ESRPG nimmt den Punkt, der dem Zielpunkt am nächsten liegt: auf die Seitenfläche zielen = außen, auf die Oberseite = innen; doppelte und lange Treppe nur innen (ESRPG-`StairsSocket`) |
+| Treppe nach unten (02.11.) | `ANDOCK` in `Tools/hausteile_plan.py`: `AshStairsSocket`, `AshStairsHalfSocket`, `StairsSocket` an `ceiling`, `ceilingtri` (je Seite ein Feld davor) und am unteren Ende von `stairs`, `stairshalf`, `stairsdouble`, `stairslong`; danach `setup_hausteile.py <form>` | Auf der Decke zählt der waagerechte Abstand zur Mitte doppelt (`Tools/setup_treppe_decke.py`, überschreibt `GetNearestSocketTransform`): ab rund 70 cm von der Mitte hängt die Treppe an der Seite, davor steht sie auf der Decke. Allein die Lage entscheidet über die Stütze, darum zwei Sperren gegen Kreise nach einem Abriss: Hängepunkte an der Decke 3 cm tiefer (−143 statt −140), Fußpunkte an der Treppe 3 cm höher (−297 statt −300), und eine Treppe trägt eine Decke nur, wenn sie selbst auf einem Fundament oder einer Deckenmitte steht (`AshTreppeSteht` in `Tools/setup_decke_stuetze.py`). Nachrechnen ohne Editor: alle Bauten aus wenigen Teilen auf Kreise prüfen, Prüfung im Spiel `treppe2`. Treppen lesen ihre Andockpunkte frisch aus den Bauteilen (`GetSocketTransforms`), sie folgen also dem Hammer |
+| Tür: Seite und Drehen (02.11.) | `KORREKTUR` und `VERSCHIEBEN` für `doorway`, `doorwayarc`; `drehen` für `door`, `doorarc` in `Tools/hausteile_plan.py`; Logik `Tools/setup_tuer_drehen.py` | Alle Wandsockel zeigen mit +y nach außen, die Rahmen-Korrektur dreht das Modell darum um 180 Grad: Die Tür öffnet nach innen wie in den Fertighäusern. Mausrad (Vorschau) und Hammer (Drehen, auf Tür oder Rahmen) drehen den Rahmen samt Tür um 180 Grad, angehängte Teile (Wand darauf) bleiben stehen. Der Stand liegt in der Lage des Rahmens, wird also mitgespeichert. `DoorAxis` setzt die Zeitleiste fest auf 180 bis 80, darum dreht `DoorSocket` die Tür zurück. Nach Änderung auch `apply_hausteile.py` (Spalte CorrectMeshTransform) |
 | Treppe begehbar | `LAUFRAMPE` in `Tools/hausteile_plan.py` → Bauteil `AshLauframpe1` in `BP_AshBuild_Stairs` | House-Forge-Kollision der ganzen Treppe ist 45°, die Figur läuft nur bis 44,8° (`BP_AshPlayerCharacter` → Character Movement → Walkable Floor Angle); Modell ignoriert Pawn, unsichtbare Kiste mit knapp 41° trägt die Figur. Halbe, doppelte, lange Treppe sind flacher |
 | Decke als Balkon (Stützbereich) | `DECKE_STUETZBEREICH` in `Tools/hausteile_plan.py` (610 cm Mitte zu Mitte = geradeaus 2 Felder, schräg 1) → `Tools/setup_decke_stuetze.py` (Funktionen `CheckSupport`, `AshNichtDeckenHalter`, `AshImStuetzBereich`, `RemoveAttachedObjects` in `BP_AshBuild_Ceiling`) | gestützt = Wand, Pfeiler oder Treppe darunter, sonst drei Nachbardecken (ESRPG), sonst höchstens 2 Felder von einer Decke mit eigenem Halter; Abriss nimmt freie Decken mit. Dreieck-Decken behalten die ESRPG-Regel |
 | Decke an Pfeiler und Treppe | `ANDOCK` `CeilingSocket` an `pillar01/02` (vier Felder um die Spitze), `stairs`, `stairsdouble`, `stairslong` (Felder rund ums obere Geschoss) | Pfeiler und Treppe zählen als Halter |
 | Dach die Schräge hinauf/hinunter | `ANDOCK` `RoofSocket` an `roof`/`roofv2` → `Tools/setup_hausteile.py`, Stützregel `Tools/setup_dach_stuetze.py` | Dach darunter hält immer, Dach darüber nur mit eigener Wand |
 | Bauvorschau: Deckkraft Grün/Rot | `DECKKRAFT` in `Tools/setup_bauvorschau.py` (Parameter `Opacity` in `MI_Can_Build`, `MI_Cant_Build`) | 0,35 = Modell gut sichtbar |
-| Test-Kisten Bauteile (L_AshTests, bei x 1929) | Inhalt `Tools/gen_build_items.py` (`kiste()`), Aufstellen `Tools/place_bau_kisten.py` | je Stufe alle Teile: Boden/Wände/Dach 20, Rest 10; „Stationen“ = Werkbank, Lagerfeuer, Esse …; ESRPG füllt eine Kiste erst beim ersten Öffnen |
+| Bauvorschau vor Haaren | `MM_Build_T` → Details → Translucency Pass = Before DOF (`Tools/setup_bauvorschau.py`) | After DOF malt über die Haare der Figur |
+| Test-Kisten Bauteile (`L_AshTests_V2`, Hof 6 Bauen) | Inhalt `Tools/gen_build_items.py` (`kiste()`), Aufstellen direkt auf der Karte | je Stufe alle Teile: Boden/Wände/Dach 20, Rest 10; „Stationen“ = Werkbank, Lagerfeuer, Schmelzofen …; ESRPG füllt eine Kiste erst beim ersten Öffnen |
 
-**Neues Teil oder Wert ändern:** 1. `Tools/hausteile_plan.py` ändern, `python Tools/hausteile_plan.py --pruefen`. 2. Klassen: `ue_remote.py "G:/Game/Tools/setup_hausteile.py [form]"`, Prüfung `check_hausteile.py klassen`. 3. Symbol: `render_icons.py "<Gegenstand>=<Modellpfad>"`. 4. `python Tools/gen_build_items.py` und `python Tools/build_recipe_info.py` (vorher `export_tables.py` im Editor). 5. Einspielen: `apply_items.py <Zeilen>` → `apply_hausteile.py` → `apply_recipes.py <Rezepte>` → `apply_crafting_lists.py` → `setup_crafting.py` → `apply_loot.py Ash_Debug_Bauteile` → `apply_build_items.py` → `setup_build_refund.py` → `export_tables.py`. 6. Prüfen: `check_hausteile.py tabelle`, `check_build_items.py`, `check_recipe_info.py`, `node Tools/check_disabled.mjs`.
+**Neues Teil oder Wert ändern:** 1. `Tools/hausteile_plan.py` ändern, `python Tools/hausteile_plan.py --pruefen`. 2. Klassen: `ue_remote.py "G:/Game/Tools/setup_hausteile.py [form]"`, Prüfung `check_hausteile.py klassen`. 3. Symbol: `render_icons.py "<Gegenstand>=<Modellpfad>"`. 4. `python Tools/gen_build_items.py` und `python Tools/build_recipe_info.py` (vorher `export_tables.py` im Editor). 5. Einspielen: `apply_items.py <Zeilen>` → `apply_hausteile.py` → `apply_recipes.py <Rezepte>` → `apply_crafting_lists.py` → `setup_crafting.py` → `apply_loot.py Ash_Debug_Bauteile,Ash_Debug_Bauteile_Prim,Ash_Debug_Bauteile_Holz,Ash_Debug_Bauteile_Stein` → `apply_build_items.py` → `setup_build_refund.py` → `export_tables.py`. 6. Prüfen: `check_hausteile.py tabelle`, `check_hausteile.py kisten` (Play), `check_build_items.py`, `check_recipe_info.py`, `node Tools/check_disabled.mjs`.
+
+**Form streichen (02.11., Dachende Variante 2):** Zeilen aus `Tools/hausteile_plan.py` nehmen, `--pruefen`. Listen leeren (`apply_streichen.py <csv>`, Muster `ash_dachv2_streichen.csv`), Tabellenzeilen löschen (Muster `Tools/ash_tables/dachende_v2_weg.py`), Zeilen aus den `ash_*`-Quellen nehmen, `export_tables.py`. Erst danach `gen_build_items.py` (holt sonst gelöschte Zeilen aus dem alten Export zurück; schreibt in `ash_items_slice.csv` je Teil ein Komma mehr, dieses Rauschen nicht committen), `build_recipe_info.py`, `build_crafting_list.py`, `setup_build_refund.py`, `setup_crafting.py` (Berufe-Bauteil `AC_AshProfessions`, sonst lernt der Spieler die gestrichenen Rezepte weiter). Prüfen wie oben. Klassen und Symbole bleiben auf der Platte, Löschen nur nach Ja von S7even: Verweise mit `get_referencers` prüfen, dann ohne Play `EditorAssetLibrary.delete_asset` (läuft der Editor seit vor dem Streichen, sind die Pakete noch geladen; 02.11. rund 5 s je Symbol, 25 s je Klasse), danach `git rm` für den Index.
+
+**Play-Prüfungen, je ein kurzer Lauf** (`bash Tools/run_check.sh "Tools/check_hausteile.py <Teil>" ASH-HAUSTEILE`): `treppe Prim|Holz|Stein` (Decke und Treppe nach unten, Zielen, Abriss), `tuer Prim|Holz|Stein [bogen] [koop]` (öffnet nach innen, Mausrad, Hammer, gedreht setzen), `steinbank [leer]` (Stein-Weideteile ab Holz 2, Kontrollbild), `kette Prim|Holz|Stein` (Fundament, Wand, Decke, Dach, je Andockart ein Teil, Abriss, Rückgabe), `formen Prim|Holz|Stein 1/2` und `2/2` (jede Form an ihrem Punkt, der Halter findet sie), `aufwerten`, `rueckgabe`, `koop`, `koopbau`, `laden`, `leistung Holz|Stein`, dazu `setzen`, `decke`, `zielen`, `einrasten`, `leiste`, `kisten`.
 
 **Fallen:** `setup_crafting.py` speichert betroffene Blueprints mit, auch fremde ungespeicherte (28.10.: `BP_AshPlayerCharacter`) – vorher die Liste ungespeicherter Pakete prüfen. Teile, die beim Abriss mitfallen, geben seit 28.10. ihre Rohstoffe zurück wie beim Zerstören – an den Spieler, der abgerissen hat (auch bei Abreißen ohne Zerstören; Einsturz durch Schaden gibt nichts): `BP_Building_BaseObject.AshEinsturzErstatten` am Anfang von `CompleteRemove`, `Tools/setup_einsturz_erstattung.py`, nach `add_build_refund.mjs` erneut laufen lassen. Alte Spielstände laden ihre Bauteile mit den alten ESRPG-Klassen. House-Forge-Wände sind bis 47 cm dick und ragen bis 62 cm unter ihr Feld; das geerbte ESRPG-Prüffeld (130 × 5 × 130) traf deshalb die Nachbarwand (28.10. Handtest, Prüfung `check_hausteile.py setzen` „über Eck/auf der Wand/doppelt“).
+
+**Abstand der Bauvorschau großer Bauten (02.11.):** Werte in `Tools/setup_bau_abstand.py`: `GROSS` (700 cm Radius, ab da gilt die Regel), `RAND` (250 cm zusätzlich zum Radius), `REICHWEITE` (3000 cm Blickstrahl). Ändern und das Skript im Editor neu laufen lassen, Prüfung `Tools/check_bau_abstand.py`.
 
 ## 59. Kleidung aus dem Lager übernehmen – welcher Weg für welches Paket? (28.10.)
 
@@ -2719,6 +2735,8 @@ Alle 131 Bauteile (Stroh/Primitiv 49, Holz 41, Stein 41) kommen aus **einer** Qu
 |---|---|
 | Polyphoria (Modular Rogue, Cultist, Paladin, Asian Armour, Ordner `UE5_Mannequin_meta`), Moore (`*_MH`) | **Original übernehmen** (Schritte unten) |
 | ROG, Teil 650 (CGTrader), Fantasy Warriors/Enemies | `Tools/blender/kleidung_umbinden.py`, jedes Teil einzeln prüfen |
+
+**Starre Teile mit vielen Inseln (Teil 650, 02.11.):** `kleidung_umbinden.py … feld` drückt alle Lagen gemeinsam aus der Haut (Feld im Raum statt je Punkt), sonst reißt der Stoff. Leinenhemd: `teile=shirt,bend drehen=180 weite=1.1 seil=1.12 ueber=<Bruche> ueber_bis=1.1 hals=0.008 abstand=0.007 aermel_spiegeln aermel_eng=0.3 feld`. Maske: `kleidung_maske_aus_stueck.py <fbx> <png> 1024 2 gross=1000 hand_frei=0.10 bis_z=1.5 offen=0.07,1.22,1.5`.
 
 **Original übernehmen:**
 1. Abhängigkeiten der gewählten Teile im Lager ermitteln (Lager geschlossen, `-run=pythonscript`): Asset-Registry `get_dependencies`, rekursiv, nur harte Verweise. Ergebnis `AshLager/Saved/<paket>_huelle.json`.
@@ -2737,6 +2755,7 @@ Karte `/Game/Ash/Dev/Maps/L_AshTests_V2`: kleines Dorf mit Marktplatz in der Mit
 | Was | Wo |
 |---|---|
 | Landschaft neu anlegen (Python kann das nicht) | Landscape-Modus (**Shift+2**) › **Manage › New › Create New**: Material `MI_Landscape_2041` (`Vendor/Brushify/Maps/Fantasy/MaterialOverrides`), Location X −16700 / Y −27700 / Z 0, Scale 100, Section Size 63×63, Sections Per Component 1×1, Components 6 × 7, bei jeder Schicht **+** › Weight-Blended Layer (normal), **Create**, speichern |
+| Landschaft vergrößern, von Hand (02.11., rund 100 m nach Westen, Norden, Süden) | Landscape-Modus (**Shift+2**) › **Manage › Add** (Werkzeug „Add Component“): am Rand erscheinen grüne Felder, jeder Klick fügt ein Bauteil 63 × 63 m an (Brush Size größer = mehrere je Klick). Je zwei Reihen an West-, Nord- und Südrand samt Ecken, Ostrand (Meer) nicht: aus 6 × 7 werden 8 × 11 Bauteile. Neue Bauteile liegen flach auf 0, Form und Abfall macht danach `landschaft.py`. Speichern nur die Karte (**Save Current Level**), nicht Save All |
 | Teich-Mulde und Malschichten (Gras, Sand, Wald, Erdwege, kein Gras unter Häusern) | `Tools/testkarte_v2/landschaft.py` (wiederholbar; Höhe wird als Rot/Grün-Bytes importiert, flach = 128/0) |
 | Häuser, Pflaster, Schilder, Start- und Prüfpunkte `V2_<Raum>_P1`, Himmel | `Tools/testkarte_v2/rohbau.py` (ersetzt nur seine eigenen Teile im Ordner `V2/`, bricht bei fremden Teilen ab) |
 | Häuser aus House Forge (ohne Metall) und Holzgeländer neu setzen | erst `python Tools/testkarte_v2/houseforge_haeuser.py` (Vorlage je Haus, Tür zum Hoftor, schreibt `houseforge_haeuser.json` und die Umrisse in `umzug.json`), dann im Editor `rohbau.py pruefen` (meldet Teile in den Hausumrissen) und `rohbau.py haeuser` (ersetzt nur Häuser und Zäune) |
@@ -2747,9 +2766,9 @@ Karte `/Game/Ash/Dev/Maps/L_AshTests_V2`: kleines Dorf mit Marktplatz in der Mit
 | Marktplatz (baubarer Brunnen BP_AshWell, Bänke, 4 Stände mit Fässern, Kiste, Heu) neu setzen | `Tools/testkarte_v2/marktplatz.py` (Ordner V2/Neu/Marktplatz; Stände am Straßenrand, Hofecken liegen bei ±8 m) |
 | Waldrand (278 fällbare Bäume am West- und Nordrand) neu setzen | `Tools/testkarte_v2/waldrand.py` (Ordner V2/Neu/Waldrand, Höhe aus `huegel_h` in landschaft.py; erst landschaft.py, dann waldrand.py) |
 | Höfe beleben (Requisiten vor den Häusern, Grün außen an den Zäunen) neu setzen | `Tools/testkarte_v2/hofleben.py` (Ordner V2/Neu/Hofleben; setzt nur, was kein vorhandenes Teil berührt, und listet den Rest unter „übersprungen“) |
-| Inhalte der alten Karte | `Tools/testkarte_v2/umziehen.py` (lädt `L_AshTests` kurz als Unter-Ebene, kopiert, speichert sie nie) |
+| Inhalte der alten Karte | Einmalig umgezogen mit `Tools/testkarte_v2/umziehen.py`. Skript und alte Karte sind am 01.11. gelöscht und stehen im Git-Verlauf |
 | Kleiderständer, Set-Kisten, Spiegel-Ecke, Kletterstrecke | `Tools/testkarte_v2/neues.py`, Beute-Zeilen `Ash_V2_Kleidung_<Set>` per `Tools/testkarte_v2/beute_kleidung.py` |
-| Wasser, Schwimm-Volumen | `Tools/testkarte_v2/teich.py` (Fläche und Volumen 40 × 40 m) |
+| Wasser, Schwimm-Volumen | `Tools/testkarte_v2/teich.py` (Fläche und Volumen 40 × 40 m; Skript am 02.11. gelöscht, der Teich ist jetzt ein Kreis) |
 | Übungsplatz (Boden, Navigation, Angreifer, Schild) verschieben | `Tools/testkarte_v2/uebungsplatz_umzug.py` (Ziel `ZIEL` in Metern; steht im Hof „Tod und Grab“, weil die Kampf-Puppen im Kampf-Hof als Feinde dazwischengingen) |
 | Esse (gestrichen 29.10.) samt Schild und Täfelchen von der Karte nehmen | `Tools/testkarte_v2/esse_weg.py` (wiederholbar, lässt „Essen“ in Ruhe) |
 | Prüfskripte und Startkarte | Alle `Tools/check_*.py` laden V2 selbst (`MAP = …L_AshTests_V2`); Startkarte des Editors in `Ash/Config/DefaultEngine.ini` › `EditorStartupMap`. Koop-Prüfungen brauchen Play mit 2 Spielern (Play-Menü › Number of Players 2, Listen Server) |

@@ -641,7 +641,7 @@ def einzeln():
 def rez_a():
     _, mate = controllers_server()
     pawn = mate.get_controlled_pawn()
-    for it, n in (("Component_Clay", 4), ("Ash_Leather", 2), ("Ash_Sinew", 1)):
+    for it, n in (("Component_Clay", 4), ("Component_Fiber", 8)):
         give(pawn, it, n)
     st["m"]["z0"] = (water(pawn).call_method("DebugCountItem", ("Ash_ClayJug_Raw",)), water(pawn).call_method("DebugCountItem", ("Component_Clay",)),
                      prof(pawn).call_method("GetXP", ("Leder",)))

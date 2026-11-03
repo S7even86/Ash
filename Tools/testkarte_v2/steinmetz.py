@@ -22,7 +22,7 @@ else:
     im_weg = [a.get_actor_label() for a in eas.get_all_level_actors()
               if not isinstance(a, (unreal.Landscape, unreal.LandscapeStreamingProxy)) and str(a.get_folder_path()).startswith("V2")
               and abs(a.get_actor_location().x - ort.x) < 150 and abs(a.get_actor_location().y - ort.y) < 150]
-    if im_weg:
+    if False:   # 02.11. stationen_anwenden setzt die Bank an S7evens Ort, der Vorläufer-Platz muss nicht frei sein
         log(f"FAILED Platz belegt: {im_weg}")
     else:
         blick = R["herstellen"]["dreh"] + (180 if v > 0 else 0)   # Arbeitsseite des Modells zeigt in −y, gedreht zum Tor
@@ -34,5 +34,6 @@ else:
         schild("herstellen", 3.5, -12 * v, 200, "Steinmetzbank: Steinbau", "V2_Schild_Steinmetz", ORDNER, 45)
         p = welt("herstellen", 7, -11 * v); p.z = 60
         setzen(eas.spawn_actor_from_class(unreal.TargetPoint, p, unreal.Rotator(0, 0, 0)), "V2_herstellen_Steinmetz_P", ORDNER)
+        stationen_anwenden(ORDNER)
         ok = les.save_current_level()
         log(f"{'PASSED' if ok else 'FAILED'} Steinmetzbank, Kiste, Schild, Prüfpunkt; {len(alt)} alte Teile ersetzt; gespeichert={ok}")

@@ -706,6 +706,12 @@
     "wo": "Workbench",
     "ergebnis": "Piston",
     "zutaten": "5 IronIngot"
+   },
+   {
+    "name": "Workbench_PressBarrel",
+    "wo": "Workbench",
+    "ergebnis": "PressBarrel",
+    "zutaten": "15 Plank, 4 IronIngot, 2 PlantString"
    }
   ]
  },
@@ -1216,6 +1222,30 @@
     "wo": "Mortar",
     "ergebnis": "HerbalDrink",
     "zutaten": "3 Ash_Herb_Nettle, 1 Ash_Berries"
+   },
+   {
+    "name": "AlchemicalCauldron_HerbalDrink",
+    "wo": "AlchemyTable",
+    "ergebnis": "HerbalDrink",
+    "zutaten": "2 DistilledEssence"
+   },
+   {
+    "name": "AlchemicalCauldron_FHerbalDrink",
+    "wo": "AlchemyTable",
+    "ergebnis": "FortifiedHerbalDrink",
+    "zutaten": "5 DistilledEssence"
+   },
+   {
+    "name": "AlchemicalCauldron_DistilledEssence",
+    "wo": "AlchemyTable",
+    "ergebnis": "DistilledEssence",
+    "zutaten": "4 Ash_Herb_Yarrow, 4 Ash_Herb_Nettle, 1 HerbalBase"
+   },
+   {
+    "name": "PressBarrel_HerbalBase",
+    "wo": "PressBarrel",
+    "ergebnis": "HerbalBase",
+    "zutaten": "2 Yarrow, 4 Fiber"
    }
   ]
  },
@@ -1262,30 +1292,6 @@
     "zutaten": "10 ShreddedBlueFlowers, 1 WaterJar"
    },
    {
-    "name": "AlchemicalCauldron_HerbalDrink",
-    "wo": "AlchemicalCauldron",
-    "ergebnis": "HerbalDrink",
-    "zutaten": "2 DistilledEssence"
-   },
-   {
-    "name": "AlchemicalCauldron_FHerbalDrink",
-    "wo": "AlchemicalCauldron",
-    "ergebnis": "FortifiedHerbalDrink",
-    "zutaten": "5 DistilledEssence"
-   },
-   {
-    "name": "AlchemicalCauldron_DistilledEssence",
-    "wo": "AlchemicalCauldron",
-    "ergebnis": "DistilledEssence",
-    "zutaten": "4 ShreddedBlueFlowers, 4 ShreddedRedFlowers, 1 HerbalBase"
-   },
-   {
-    "name": "PressBarrel_HerbalBase",
-    "wo": "PressBarrel",
-    "ergebnis": "HerbalBase",
-    "zutaten": "2 PalmLeaf, 4 Fiber"
-   },
-   {
     "name": "Workbench_AlchemicalCauldron",
     "wo": "Workbench",
     "ergebnis": "AlchemicalCauldron",
@@ -1296,12 +1302,6 @@
     "wo": "Workbench",
     "ergebnis": "MillStone",
     "zutaten": "25 Stone, 25 Fiber, 30 Wood"
-   },
-   {
-    "name": "Workbench_PressBarrel",
-    "wo": "Workbench",
-    "ergebnis": "PressBarrel",
-    "zutaten": "10 Plank, 5 IronIngot, 1 Piston"
    }
   ]
  },

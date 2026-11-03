@@ -6,7 +6,7 @@ NAMEN = {
  'Weapon_Club_001': 'Holzkeule', 'Weapon_WoodenSpear': 'Holzspeer', 'Ammo_Arrow': 'Feuersteinpfeil', 'Equipment_WoodenHat': 'Holzhut',
  'Weapon_Bow': 'Bogen', 'Equipment_Backpack_Bag': 'Stoffbeutel', 'Building_Furnace': 'Ofen', 'Component_Key': 'Schlüssel',
  'Tool_Shovel': 'Schaufel', 'Ammo_Bolt': 'Bolzen', 'Component_Metallock': 'Metallschloss', 'Component_Corn': 'Mais',
- 'Usable_HerbalDrink': 'Kräutertrank', 'Component_Sand': 'Sand', 'Usable_CookedMeat': 'Gebratenes Fleisch',
+ 'Usable_HerbalDrink': 'Kleiner Kräutertrank', 'Component_Sand': 'Sand', 'Usable_CookedMeat': 'Gebratenes Fleisch',
  'Component_Ancientknowledge': 'Altes Wissen', 'Tool_MetalHatchet': 'Metallbeil', 'Tool_MetalPickaxe': 'Metallspitzhacke',
  'Quest_BoneDust': 'Knochenstaub', 'Building_Campfire': 'Lagerfeuer', 'Building_Workbench': 'Werkbank', 'Building_Mortar': 'Mörser',
  'Building_Window': 'Fenster', 'Equipment_BigClub': 'Riesenkeule', 'Weapon_Bone_Hammer': 'Knochenhammer', 'Weapon_Bone_Polearm': 'Knochenstangenwaffe',

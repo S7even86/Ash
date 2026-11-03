@@ -13,14 +13,14 @@ B = "/Game/Ash/Items/Resources/BP_AshTree_"
 LAUB = ["Beech_01", "Beech_02", "Beech_03", "Beech_04", "Oak", "Oak_b", "Oak_c", "Oak_d", "Oak_e", "Oak_f"]
 NADEL = ["Spruce", "Spruce_02", "Spruce_03", "Fir_01", "Fir_02", "Fir_03", "Pine_01", "Pine_02", "Pine_03"]
 RASTER = 10.0
+DICHTE_AUSSEN = 0.4       # 02.11. auf den neuen 126 m lockerer, Stückzahl begrenzt
 
 w = ues.get_editor_world()
 if ues.get_game_world() or not w: log("FAILED Play läuft")
 elif w.get_name() != "L_AshTests_V2": log(f"FAILED offen ist {w.get_name()}")
 else:
     ls = next(a for a in eas.get_all_level_actors() if isinstance(a, unreal.Landscape))
-    o, e = ls.get_actor_bounds(False)
-    land = ((o.x - e.x) / 100, (o.x + e.x) / 100, (o.y - e.y) / 100, (o.y + e.y) / 100)
+    land = land_von(ls)
     klassen = {n: unreal.EditorAssetLibrary.load_blueprint_class(B + n) for n in LAUB + NADEL}
     alt = [a for a in eas.get_all_level_actors() if str(a.get_folder_path()) == f"V2/Neu/{ORDNER}"]
     for a in alt: eas.destroy_actor(a)
@@ -32,8 +32,9 @@ else:
         while gy < land[3] - 3:
             x, y = gx + zufall.uniform(-2.8, 2.8), gy + zufall.uniform(-2.8, 2.8)
             west, nord = x < -125, y < -232 and x < 135
-            h = huegel_h(x, y, land)
-            if (west or nord) and h > 1.0:
+            h = land_h(x, y, land)
+            aussen = not (HUEGEL_LAND[0] < x and HUEGEL_LAND[2] < y)
+            if (west or nord) and h > 1.0 and (not aussen or zufall.random() < DICHTE_AUSSEN):
                 art = zufall.choice(NADEL if nord and not west or zufall.random() < 0.45 else LAUB)
                 a = eas.spawn_actor_from_class(klassen[art], unreal.Vector(x * 100, y * 100, h * 100 - 15), unreal.Rotator(roll=0, pitch=0, yaw=zufall.uniform(0, 360)))
                 s = zufall.uniform(0.85, 1.2); a.set_actor_scale3d(unreal.Vector(s, s, s))

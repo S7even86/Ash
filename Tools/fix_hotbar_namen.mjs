@@ -68,5 +68,18 @@ schreibe(HUD, "AshAktiverName", [], `(fn AshAktiverName ()
   (Class|WBPAshHotbarLabels|NurAktiver :self labels :Aktiv aktiv))`);
 dahinter({ refPath: `${HUD}:SlowTick` }, "Class|WBPAshHotbarLabels|Refresh", "CallFunction|AshAktiverName");
 dahinter({ refPath: `${HUD}:AshAfterSelectedItem` }, "Class|WBPAshToolBox|SetItem", "CallFunction|AshAktiverName");
+// 02.11. Handtest S7even „werden noch alle namen angezeigt“: dahinter() traf in SlowTick den ersten Refresh-Knoten (WBP_AshParty), der eigene Refresh der Namen kam danach und
+// schrieb alle Namen wieder hin. AshAktiverName ruft Refresh selbst, der Aufruf in SlowTick fällt weg. Erkennung über den Eingang Bar, den nur dieser Refresh hat.
+{
+  const st = { refPath: `${HUD}:SlowTick` };
+  const treffer = infos(st).find(([, i]) => ende(i) === "Refresh" && i.input_pins.some(p => p.name === "Bar"));
+  if (treffer) {
+    const [n, i] = treffer;
+    const vorher = i.input_pins[idx(i.input_pins, "execute")].connected_pins ?? [];
+    const nachher = i.output_pins[idx(i.output_pins, "then")].connected_pins ?? [];
+    call("delete_node", { node: n });
+    for (const v of vorher) for (const f of nachher) call("connect_pins", { output_pin: v, input_pin: f });
+  }
+}
 call("compile_blueprint", { blueprint: { refPath: HUD }, warnings_as_errors: false });
 console.log("ASH-HOTBARNAMEN fertig");

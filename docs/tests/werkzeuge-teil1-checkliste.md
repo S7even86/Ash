@@ -1,6 +1,6 @@
 # Testlauf Werkzeuge Teil 1 – Beil, Spitzhacke, Messer
 
-Klick-Seite: „Ash Testlauf Werkzeuge“ (Quelle `docs/tests/seiten/ash-testlauf-werkzeuge.html`, gebaut mit `Tools/build_werkzeug_testpage.py`). Karte L_AshTests.
+Klick-Seite: „Ash Testlauf Werkzeuge“ (Quelle `docs/tests/seiten/ash-testlauf-werkzeuge.html`, gebaut mit `Tools/build_werkzeug_testpage.py`). Karte L_AshTests_V2.
 
 ## Griff und Tragen (alle Stufen Stein bis Stahl)
 

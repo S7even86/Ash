@@ -176,7 +176,7 @@ if (step === "tor") {
       (:CastFailed
         (if (== OtherActor (Game|GetPlayerPawn :PlayerIndex 0))
           (Class|BPGameInstance|SetPlayerCharacterClass :self (Utilities|Casting|CastToBP_AshGameInstance :Object (Game|GetGameInstance)) :PlayerCharacterClass "/Game/Ash/Dev/AnimTest/BP_AshAnimTestFigur.BP_AshAnimTestFigur_C")
-          (Game|OpenLevel(byName) :LevelName "L_AshTests"))))))` });
+          (Game|OpenLevel(byName) :LevelName "L_AshTests_V2"))))))` });
   console.log(await call("read_graph_dsl", { graph }));
   await compile(TOR);
 }

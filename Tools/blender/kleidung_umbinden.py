@@ -22,6 +22,9 @@ KOPF = "kopf" in opt
 HALS = "hals" in opt   # 28.10.: hoher Kragen (Wollwams) – auch aus dem Gesichtsnetz drücken und dort dessen Gewichte nehmen
 ABSTAND = float(opt.get("abstand", 0.004))   # m
 WEITE = float(opt.get("weite", 1.0))          # Weite quer zum Knochen (1 = wie im Paket)
+# feld (02.11.): Herausdrücken und Gewichte als stetiges Feld im Raum statt je Punkt. Stücke aus vielen Inseln und Lagen (Hemd 650: 129 Inseln, Kragen doppelt)
+# rissen beim Schieben je Punkt auf (Glätten über Kanten erreicht die Nachbarinsel nicht, der harte Rest schiebt Einzelpunkte); ein Feld bewegt alle Lagen gemeinsam.
+FELD = "feld" in opt
 OUT = "G:/Game/Tools/blender/out/kleidung/"
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -295,6 +298,103 @@ def glaetten(d, kanten, n, runden):
     return d
 
 
+def abtasten(g, lo, h, co):
+    # Gitter g (nx, ny, nz, k) trilinear an den Punkten co
+    u = (co - lo) / h
+    i = np.clip(np.floor(u).astype(int), 0, np.array(g.shape[:3]) - 2)
+    f = u - i
+    aus = 0.0
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                w = (f[:, 0] if dx else 1 - f[:, 0]) * (f[:, 1] if dy else 1 - f[:, 1]) * (f[:, 2] if dz else 1 - f[:, 2])
+                aus = aus + g[i[:, 0] + dx, i[:, 1] + dy, i[:, 2] + dz] * w[:, None]
+    return aus
+
+
+def verwischen(g, runden):
+    # Binomialfilter 1-2-1 je Achse (Streuung² = Runden/2 Zellen²)
+    for _ in range(runden):
+        for ax in range(3):
+            g = (np.roll(g, 1, ax) + 2 * g + np.roll(g, -1, ax)) * 0.25
+    return g
+
+
+def feld_gitter(co, werte, h, runden):
+    # Mittelwert der Werte je Zelle, normiert verwischt (Zellen ohne Wert verdünnen nicht); zweites Ergebnis: Anteil belegter Nachbarschaft (0..1)
+    lo = co.min(0) - 3 * h - h * runden ** 0.5 * 2
+    form = tuple(((co.max(0) + 3 * h + h * runden ** 0.5 * 2 - lo) / h).astype(int) + 2)
+    z = np.round((co - lo) / h).astype(int)
+    summe = np.zeros(form + (werte.shape[1],), dtype=np.float32); anz = np.zeros(form, dtype=np.float32)
+    np.add.at(summe, (z[:, 0], z[:, 1], z[:, 2]), werte); np.add.at(anz, (z[:, 0], z[:, 1], z[:, 2]), 1.0)
+    mittel = summe / np.maximum(anz, 1.0)[..., None]
+    belegt = verwischen((anz > 0).astype(np.float32), runden)
+    g = verwischen(mittel, runden) / np.maximum(belegt, 1e-4)[..., None]
+    return g, belegt, lo
+
+
+def stueck_punkte():
+    return np.concatenate([np.array([v.co[:] for v in o.data.vertices]) for o in stuecke])
+
+
+def stuecke_verschieben(g):
+    i = 0
+    for o in stuecke:
+        n = len(o.data.vertices); c = np.zeros(n * 3); o.data.vertices.foreach_get("co", c)
+        o.data.vertices.foreach_set("co", (c.reshape(-1, 3) + g[i:i + n]).ravel()); o.data.update(); i += n
+
+
+def feld_schieben(ziel_luft, runden=14):
+    # Bedarf je Punkt (Punkte unter der Fläche bzw. näher als Luft) -> stetiges Verschiebungsfeld 1 cm Raster, Streuung gut 2 cm -> alle Punkte danach bewegen.
+    # Kein harter Rest: kleine Reste bleiben (die Körpermaske blendet die Haut dort aus), dafür keine Risse.
+    for runde in range(runden):
+        co = stueck_punkte(); d = np.zeros_like(co)
+        for bvh, luft, bis in ziel_luft:
+            for i, p in enumerate(co):
+                if p[2] > bis:
+                    continue
+                ort, nrm, idx, dist = bvh.find_nearest(Vector(p))
+                if ort is None or dist > 0.06:
+                    continue
+                sd = (Vector(p) - ort).dot(nrm)
+                if -0.05 < sd < luft and luft - sd > (d[i] ** 2).sum() ** 0.5:
+                    d[i] = tuple(nrm * (luft - sd))
+        laenge = np.linalg.norm(d, axis=1); bedarf = laenge > 0.0003
+        print("UMB Feld Runde", runde, "Bedarf", int(bedarf.sum()), "größter mm", round(float(laenge.max()) * 1000, 1))
+        if not bedarf.any():
+            break
+        g, belegt, lo = feld_gitter(co[bedarf], d[bedarf].astype(np.float32), 0.01, 10)
+        g *= np.clip(belegt / 0.08, 0, 1)[..., None]   # sanft auslaufen, wo kein Punkt Bedarf hat
+        stuecke_verschieben(abtasten(g, lo, 0.01, co))
+
+
+def gewichte_feld(o):
+    # Gewichte je Punkt -> stetiges Feld (1,5 cm Raster, Streuung gut 2 cm): alle Lagen und Inseln an einer Stelle folgen denselben Knochen, Kragen und Achsel klaffen nicht auf
+    namen = [g.name for g in o.vertex_groups]; n = len(o.data.vertices)
+    co = np.array([v.co[:] for v in o.data.vertices]); w = np.zeros((n, len(namen)), dtype=np.float32)
+    for v in o.data.vertices:
+        for ge in v.groups:
+            w[v.index, ge.group] = ge.weight
+    if "aermel_eng" in opt:   # Ärmelende folgt dem Unterarm, nicht der Hand (sonst zieht das Handgelenk es zum Schlauch)
+        for s_ in "lr":
+            if f"lowerarm_twist_02_{s_}" in namen:
+                ziel_ = namen.index(f"lowerarm_twist_02_{s_}")
+                for j, x in enumerate(namen):
+                    if x.endswith("_" + s_) and x.split("_")[0] in ("hand", "thumb", "index", "middle", "ring", "pinky", "wrist"):
+                        w[:, ziel_] += w[:, j]; w[:, j] = 0
+    g, belegt, lo = feld_gitter(co, w, 0.015, 8)
+    w = abtasten(g, lo, 0.015, co)
+    for gr in list(o.vertex_groups):
+        o.vertex_groups.remove(gr)
+    gr = [o.vertex_groups.new(name=x) for x in namen]
+    for i in range(n):
+        top = np.argsort(w[i])[-8:]; s = float(w[i, top].sum()) or 1.0
+        for t in top:
+            if w[i, t] > 0.002:
+                gr[t].add([i], float(w[i, t]) / s, "REPLACE")
+    print("UMB Gewichtsfeld", o.name, len(namen), "Knochen")
+
+
 # (28.10.: vor dem Herausdrücken, damit der Lappen danach auch aus dem Körper-Hals geschoben wird)
 # Kopfteile: Nackenlappen hinten unten an den Hals legen (S7even 28.10.: „hinten am Nacken steht die Mütze total ab“), Ziel 8 mm über der Haut,
 # fließend ab Kopfgelenk + 6 cm abwärts
@@ -316,7 +416,79 @@ if KOPF:
         co = np.zeros(n * 3); o.data.vertices.foreach_get("co", co)
         o.data.vertices.foreach_set("co", (co.reshape(-1, 3) + g).ravel()); o.data.update()
         print("UMB Nackenlappen angelegt", zahl, "Punkte, Kopfgelenk z", round(hz, 3))
-for ziel in ziele:
+# aermel_spiegeln (02.11.): Hemd 650 hat im linken Ärmel am Ellbogen eine tiefe, überlappende Falte (dunkles Band im Spiel, im Bogenzug ein Spalt; Glätten oder Anlegen
+# reißt sie auf) -> linke Ärmel-Insel durch den gespiegelten rechten Ärmel ersetzen. Der Stoff ist gleichmäßig, die Spiegelung sieht man nicht.
+if "aermel_spiegeln" in opt:
+    import bmesh
+    hm = max(stuecke, key=lambda x: len(x.data.vertices))
+    bm = bmesh.new(); bm.from_mesh(hm.data); bm.verts.ensure_lookup_table(); bm.faces.ensure_lookup_table()
+    insel_ = {}
+    for v in bm.verts:
+        if v.index in insel_:
+            continue
+        st_ = [v]; insel_[v.index] = v.index
+        while st_:
+            x_ = st_.pop()
+            for e_ in x_.link_edges:
+                y_ = e_.other_vert(x_)
+                if y_.index not in insel_:
+                    insel_[y_.index] = v.index; st_.append(y_)
+    def insel_bei(knochen):
+        p_ = kopf_pos(mh_arm, knochen); z_ = {}
+        for v in bm.verts:
+            if (v.co - p_).length < 0.14:
+                z_[insel_[v.index]] = z_.get(insel_[v.index], 0) + 1
+        return max(z_, key=z_.get)
+    il, ir = insel_bei("lowerarm_l"), insel_bei("lowerarm_r")
+    assert il != ir, "Ärmel hängen zusammen"
+    lf = [f for f in bm.faces if insel_[f.verts[0].index] == il]
+    lb = BVHTree.FromPolygons([v.co.copy() for v in bm.verts], [[v.index for v in f.verts] for f in lf])
+    xarm = abs(kopf_pos(mh_arm, "lowerarm_l").x) - 0.05
+    def spiegel_passt(v):
+        q_ = Vector((-v.co.x, v.co.y, v.co.z))
+        return q_.x > xarm or lb.find_nearest(q_, 0.06)[0] is not None
+    ok_ = {v.index: spiegel_passt(v) for v in bm.verts if insel_[v.index] == ir and v.co.x < 0}
+    wahl = [f for f in bm.faces if insel_[f.verts[0].index] == ir and all(ok_.get(v.index, False) for v in f.verts)]
+    uvl = bm.loops.layers.uv.active
+    neu_v = {}
+    for f in wahl:
+        for v in f.verts:
+            if v.index not in neu_v:
+                neu_v[v.index] = (-v.co.x, v.co.y, v.co.z)
+    roh_f = [([l.vert.index for l in reversed(f.loops)], [l[uvl].uv.copy() for l in reversed(f.loops)], f.material_index) for f in wahl]
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if insel_[v.index] == il], context="VERTS")
+    gemacht = {i: bm.verts.new(c) for i, c in neu_v.items()}
+    for idx, uvs_, mi_ in roh_f:
+        nf = bm.faces.new([gemacht[i] for i in idx]); nf.material_index = mi_; nf.smooth = True
+        for l, u in zip(nf.loops, uvs_):
+            l[uvl].uv = u
+    print("UMB Ärmel gespiegelt:", len(wahl), "Flächen, links weg", len(lf))
+    bm.to_mesh(hm.data); bm.free(); hm.data.update()
+# aermel_eng=<k> (02.11., S7even: Ärmel bläht sich im Bogenzug): Ärmelstoff um den Faktor k näher an die Haut (0,5 = halber Abstand), als stetiges Feld.
+# Weit vom Knochen liegender Stoff schwingt beim Beugen weit aus; dazu hängt das Ärmelende in gewichte_feld nicht mehr an der Hand.
+if "aermel_eng" in opt:
+    kb_ = BVHTree.FromPolygons(welt(koerper), [list(p.vertices) for p in koerper.data.polygons])
+    co_ = stueck_punkte(); d_ = np.zeros_like(co_); k_e = float(opt["aermel_eng"])
+    for i, p in enumerate(co_):
+        f = min(1.0, max(0.0, (abs(p[0]) - 0.26) / 0.06))
+        if f > 0:
+            ort = kb_.find_nearest(Vector(p))[0]
+            if ort is not None:
+                d_[i] = (np.array(ort[:]) - p) * (1 - k_e) * f
+    m_ = np.linalg.norm(d_, axis=1) > 0
+    g_, b_, lo_ = feld_gitter(co_[m_], d_[m_].astype(np.float32), 0.01, 10)
+    g_ *= np.clip(b_ / 0.08, 0, 1)[..., None]
+    stuecke_verschieben(abtasten(g_, lo_, 0.01, co_))
+    print("UMB Ärmel enger:", int(m_.sum()), "Punkte, größter Weg mm", round(float(np.linalg.norm(d_, axis=1).max()) * 1000, 1))
+if FELD:
+    zl = []
+    for ziel in ziele:
+        fremd = ziel not in (gesicht, koerper)
+        luft_ = ABSTAND * 1.5 if fremd else (float(opt["hals"]) if ziel is gesicht and opt.get("hals", "1") != "1" else ABSTAND)
+        zl.append((BVHTree.FromPolygons(welt(ziel), [list(p.vertices) for p in ziel.data.polygons]), luft_,
+                   float(opt["ueber_bis"]) if fremd and "ueber_bis" in opt else 99.0))
+    feld_schieben(zl)
+for ziel in ([] if FELD else ziele):
     zw = welt(ziel)
     bvh = BVHTree.FromPolygons(zw, [list(p.vertices) for p in ziel.data.polygons])
     luft = ABSTAND if ziel in (gesicht, koerper) else ABSTAND * 1.5
@@ -541,6 +713,8 @@ for o in stuecke:
         s = sum(gw.values()) or 1.0
         for n, w in sorted(gw.items(), key=lambda x: -x[1])[:8]:
             gruppe(n).add([v.index], w / s, "REPLACE")
+    if FELD:
+        gewichte_feld(o)
     mod = o.modifiers.new("Armature", "ARMATURE"); mod.object = mh_arm
     o.parent = mh_arm; o.matrix_parent_inverse = mh_arm.matrix_world.inverted()
 

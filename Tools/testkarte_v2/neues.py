@@ -48,6 +48,15 @@ def schild(raum, lx, ly, z, text, label, ordner, groesse=60):
     t.set_editor_property("horizontal_alignment", unreal.HorizTextAligment.EHTA_CENTER)
     setzen(a, label, ordner)
 
+def stationen_anwenden(ordner):
+    """Setzt die Teile dieses Ordners an den Ort aus stationen.json (S7evens Umbau d954e1166, check_stationen.py)."""
+    teile = json.load(open("G:/Game/Tools/testkarte_v2/stationen.json", encoding="utf-8"))[ordner]
+    for a in eas.get_all_level_actors():
+        if str(a.get_folder_path()) == f"V2/Neu/{ordner}":
+            if a.get_actor_label() not in teile:
+                raise RuntimeError(f"{a.get_actor_label()} fehlt in stationen.json")
+            ort, rot = teile[a.get_actor_label()]
+            a.set_actor_location_and_rotation(unreal.Vector(*ort), unreal.Rotator(roll=rot[0], pitch=rot[1], yaw=rot[2]), False, False)
 def kleiderstaender():
     n = 0
     for i, (key, name) in enumerate(SETS):

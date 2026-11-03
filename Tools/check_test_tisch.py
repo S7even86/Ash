@@ -1,16 +1,16 @@
-# Prüfung Test-Tische (Tools/place_test_tisch.py): nach dem Play-Start liegen alle Gegenstände Ash_Test_Tisch_Beispiel_* noch
+# Prüfung Test-Tische (Tools/place_test_tisch.py): nach dem Play-Start liegen alle Gegenstände Ash_Test_Tisch_* (ohne Schilder) noch
 # mit der Unterkante auf der Platte des Tisches darunter (Physik aus, sie bewegen sich nicht).
 # Aufruf: Tools/run_check.sh Tools/check_test_tisch.py ASH-TISCHCHECK   (Editor offen, L_AshTests_V2, kein Play)
 import unreal
 
 TAG = "ASH-TISCHCHECK"
-LABEL = "Ash_Test_Tisch_Beispiel"
+LABEL = "Ash_Test_Tisch"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 # 10.10.: S7even hat den Beispieltisch durch normale Tische (S_TableWooden…) ersetzt – Tischplatte je Gegenstand = Oberkante des
 # Tisches, über dem er liegt (Umriss in X/Y)
 TABLES = [a.get_actor_bounds(False) for a in eas.get_all_level_actors() if a.get_actor_label().startswith("S_TableWooden")]
-WANT = [a.get_actor_label() for a in eas.get_all_level_actors() if a.get_actor_label().startswith(LABEL + "_")]
+WANT = [a.get_actor_label() for a in eas.get_all_level_actors() if a.get_actor_label().startswith(LABEL + "_") and "_Schild_" not in a.get_actor_label()]
 TOPS = {}
 for a in eas.get_all_level_actors():
     if a.get_actor_label() in WANT:
@@ -22,6 +22,8 @@ for a in eas.get_all_level_actors():
             _o, _e, _r = unreal.SystemLibrary.get_component_bounds(_ms[0])
             TOPS[a.get_actor_label() + "#editor"] = _o.z - _e.z
 errs = []
+if not WANT:
+    errs.append(f"kein Gegenstand {LABEL}_* auf der Karte")   # sonst grün ohne jede Prüfung
 st = {"t": 0.0, "done": False}
 
 

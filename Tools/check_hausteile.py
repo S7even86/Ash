@@ -3,8 +3,11 @@
 #   klassen  (ohne Play): je Form BP_AshBuild_<Teil> mit Eltern, Modell (House Forge), Replikation, SocketName, Andockpunkte (Lage, Tags),
 #            SnapSettings je Ash-Dock, Baukollision/Stützpunkte laut KOLLISION/STUETZE
 #   tabelle  (ohne Play): je Teil Gegenstand, Bauzeile (Klasse, Modell, Korrektur nicht neutral, Haltbarkeit, Pickup, Aufwerten), Rezept,
-#            Liste, Aufwertkosten, Fenster-Gruppe (WBP_AshHUD.GroupOf), Sperrliste
+#            Liste, Aufwertkosten, Sperrliste, Berufe-Bauteil. Die Fenster-Gruppen (WBP_AshHUD.GroupOf) prüft nur Handtest Punkt 17: GroupOf braucht das Rezept als Struktur aus dem Spiel
 # Aufruf: ue_remote.py "G:/Game/Tools/check_hausteile.py klassen|tabelle [form,form]" --project Ash --timeout 300   (Editor offen, kein Play)
+# Play-Teile, je ein kurzer Lauf: bash Tools/run_check.sh "Tools/check_hausteile.py <Teil> [Stufe]" ASH-HAUSTEILE
+#   aufwerten, rueckgabe (Aufheben und Zerstören aufgewerteter Teile), koop, koopbau (Wirt baut, Gast zeigt Modell und Korrektur), setzen, decke, zielen, einrasten, leiste, kisten,
+#   kette Prim|Holz|Stein (Fundament, Wand, Decke, Dach, je Andockart ein Kleinteil, Abriss und Rückgabe), treppe Prim|Holz|Stein (Decke und Treppe nach unten, Zielen, Abriss), treppe2 Prim|Holz|Stein (keine Stütz-Kreise), tuer Prim|Holz|Stein [bogen] [koop] (Tür öffnet nach innen, Mausrad, Hammer), steinbank [leer] (Stein-Weideteile ab Holz 2, Kontrollbild des Fensters), formen Prim|Holz|Stein 1/2 (jede Form an ihrem Punkt, der Halter findet sie als Nachbarn), laden (Speichern und Laden mitten im Spiel), leistung Holz|Stein (Haus 3 × 3, zwei Geschosse)
 import csv
 import json
 import math
@@ -93,6 +96,29 @@ def klassen():
                 r_ = b.get(f"AshLauframpe{i}")
                 if r_ is None or not nah(tuple(r_.get_editor_property("relative_location").to_tuple()), c) or abs(r_.get_editor_property("relative_rotation").pitch - neigung) > 0.1                         or str(r_.get_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN)) != str(unreal.CollisionResponseType.ECR_BLOCK):
                     fehler.append(f"{form}: AshLauframpe{i} nicht laut Plan")
+        if form in LADEN:   # 01.11.: die Schnittstelle trägt nur der Editor ein, setup_hausteile.py bekäme sie beim Neuanlegen nicht
+            if not unreal.SystemLibrary.does_implement_interface(cdo, unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Interfaces/BPI_InteractionObject").generated_class()):
+                fehler.append(f"{form}: Schnittstelle BPI_InteractionObject fehlt (von Hand in Class Settings, Tools/add_laden.mjs)")
+            g_ = b.get("AshGriff")
+            (c, e) = LADEN[form]["griff"]
+            if g_ is None or not nah(tuple(g_.get_editor_property("relative_location").to_tuple()), c) or not nah(tuple(g_.get_editor_property("box_extent").to_tuple()), e) \
+                    or str(g_.get_collision_response_to_channel(unreal.CollisionChannel.ECC_VISIBILITY)) != str(unreal.CollisionResponseType.ECR_BLOCK) \
+                    or str(g_.get_collision_response_to_channel(unreal.CollisionChannel.ECC_CAMERA)) != str(unreal.CollisionResponseType.ECR_BLOCK) \
+                    or str(g_.get_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN)) != str(unreal.CollisionResponseType.ECR_IGNORE):
+                fehler.append(f"{form}: AshGriff nicht laut Plan")
+            la = b.get("AshLaden")
+            if la is None or not la.get_editor_property("replicates") or list(la.get_editor_property("Weg")) != [float(LADEN[form]["weg"])] or "Beweg0" not in [str(t) for t in sm.get_editor_property("component_tags")]:
+                fehler.append(f"{form}: AshLaden nicht laut Plan")
+        if form in NACHBARBOX:
+            n_ = b.get("AshNachbarBox")
+            (c, e) = NACHBARBOX[form]
+            if n_ is None or not nah(tuple(n_.get_editor_property("relative_location").to_tuple()), c) or not nah(tuple(n_.get_editor_property("box_extent").to_tuple()), e) \
+                    or str(n_.get_collision_response_to_channel(unreal.CollisionChannel.ECC_VISIBILITY)) != str(unreal.CollisionResponseType.ECR_IGNORE):
+                fehler.append(f"{form}: AshNachbarBox nicht laut Plan")
+        for kn, (x, y, z, gier) in VERSCHIEBEN.get(form, {}).items():   # geerbte Bauteile: Tür-Angel, Fenster-Sockel, FloorSocket
+            c = b.get(kn)
+            if c is None or not nah(tuple(c.get_editor_property("relative_location").to_tuple()), (x, y, z)) or (gier is not None and abs(((c.get_editor_property("relative_rotation").yaw - gier + 180) % 360) - 180) > 0.5):
+                fehler.append(f"{form}: {kn} nicht laut VERSCHIEBEN")
         if form in STUETZE:
             namen = sorted(n for n in b if n.startswith("SupportChecker"))
             for p_ in STUETZE[form]:
@@ -155,6 +181,14 @@ def tabelle():
             fehler.append(f"{rec}: Listen {[k for k, v in listen.items() if rec in v]} statt {sorted(soll)}")
     gesperrt = {r["RowName"] for r in csv.DictReader(open("G:/Game/Tools/disabled_items.csv", encoding="utf-8"))}
     fehler.extend(f"{g} nicht auf der Sperrliste" for g in GESPERRT if g not in gesperrt)
+    # 02.11. Gegenlese: Stein-Rezepte kommen über den Beruf (Liste MasonBench), nicht über DT_CraftingLists; gestrichene Rezepte dürfen dort nicht stehen bleiben (setup_crafting.py)
+    cdo = unreal.get_default_object(unreal.load_asset("/Game/Ash/Systems/Crafting/AC_AshProfessions").generated_class())
+    beruf = dict(zip((str(n) for n in cdo.get_editor_property("RecipeNames")), (str(n) for n in cdo.get_editor_property("RecipeList1"))))
+    fehler.extend(f"{n}: steht im Berufe-Bauteil, fehlt in DT_Blueprints" for n in beruf if n not in bp and "_Build_" in n)
+    print(f"{TAG} Berufe-Bauteil: {len(beruf)} Rezepte, außerhalb der Bauteile ohne Tabellenzeile: {sorted(n for n in beruf if n not in bp and '_Build_' not in n)}")
+    stufen = dict(zip((str(n) for n in cdo.get_editor_property("RecipeNames")), zip(cdo.get_editor_property("RecipeLevel"), (str(n) for n in cdo.get_editor_property("RecipeUnlock")))))
+    fehler.extend(f"{n}: Berufe-Bauteil {stufen.get(n)} statt Holz 2, Beruf (Handtest 02.11. Punkt 3)" for n in ("Ash_Recipe_Zaun_Stein", "Ash_Recipe_ZaunTor_Stein", "Ash_Recipe_ZaunPfosten_Stein") if stufen.get(n) != (2, "Beruf"))
+    fehler.extend(f"{rezept(f, s)}: Beruf-Liste {beruf.get(rezept(f, s))} statt MasonBench" for f, s in teile() if s == "Stein" and beruf.get(rezept(f, s)) != "MasonBench")
 
 
 # ---------- Play-Teile (Aufgabe 8): aufwerten (1 Spieler), koop (2 Spieler, Listen-Server), setzen (1 Spieler) ----------
@@ -205,11 +239,34 @@ def geben(w, kosten_):
         inv.call_method("TryAddItem", (it,))
 
 
+def inventar():
+    items = pc(welten()[0]).call_method("GetInventoryContainer_BPI").call_method("GetItemList") or {}
+    out = {}
+    for k, v in items.items():
+        out[str(k)] = out.get(str(k), 0) + int(v)
+    return out
+
+
+def zuwachs(vorher, erwartet, was):   # erwartet: {Gegenstand: Menge} (Rückgabe wie Zerstören = Rezept-Zutaten)
+    jetzt = inventar()
+    ist = {g: jetzt.get(g, 0) - vorher.get(g, 0) for g in erwartet}
+    soll(ist == erwartet, f"{was}: Inventar {ist} (erwartet {erwartet})")
+
+
+def summe(*teile_):
+    out = {}
+    for k_ in teile_:
+        for g, n in k_.items():
+            out[g] = out.get(g, 0) + n
+    return out
+
+
 def setze(name_, form, stufe, ort):
-    a = eas.spawn_actor_from_class(unreal.load_asset(klasse(form)).generated_class(), ort, unreal.Rotator(roll=0, pitch=0, yaw=0))
-    a.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, stufe)))
-    a.set_editor_property("Built", True)
-    a.tags = [unreal.Name("AshPruefHaus")]
+    with unreal.ScopedEditorTransaction("AshPruefung"):   # ein Schritt je Teil: aufraeumen nimmt sie per Rückgängig samt Markierung „ungespeichert“ der Karte zurück
+        a = eas.spawn_actor_from_class(unreal.load_asset(klasse(form)).generated_class(), ort, unreal.Rotator(roll=0, pitch=0, yaw=0))
+        a.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, stufe)))
+        a.set_editor_property("Built", True)
+        a.tags = [unreal.Name("AshPruefHaus")]
     st["orte"][name_] = (ort, form)
 
 
@@ -236,6 +293,7 @@ def pruefe_stufe(w, name_, form, stufe, wo="Server"):
     a = finde(w, name_)
     if wo == "Server":
         soll(zeile_von(a) == bauzeile(form, stufe), f"{name_} ({wo}): Zeile {zeile_von(a)} = {bauzeile(form, stufe)}")
+        soll(abs(float(a.get_editor_property("Durability")) - haltbarkeit(form, stufe)) < 0.5, f"{name_} ({wo}): Haltbarkeit {a.get_editor_property('Durability')} = {haltbarkeit(form, stufe)}")
     soll(mesh(a) == MESH[form][stufe], f"{name_} ({wo}): Modell {mesh(a)} = {MESH[form][stufe]}")
 
 
@@ -264,13 +322,20 @@ else:
         bedarf = {}
         for k, n in list(aufwertkosten("wall", "Prim").items()) + list(aufwertkosten("wall", "Holz").items()) + list(aufwertkosten("wallv2", "Prim").items()):
             bedarf[k] = bedarf.get(k, 0) + n
-        STEPS = [(4.0, lambda: geben(welten()[0], bedarf)),
+
+        def kosten_weg():   # Plan Aufgabe 8: Inventar danach leer
+            jetzt = inventar()
+            rest = {k: jetzt.get(k, 0) - st["inv0"].get(k, 0) for k in bedarf}
+            soll(not any(rest.values()), f"Aufwerten verbraucht genau die Kosten: übrig {rest}")
+        STEPS = [(3.8, lambda: st.update(inv0=inventar())),
+                 (4.0, lambda: geben(welten()[0], bedarf)),
                  (4.5, lambda: aufwerten_schritt(welten()[0], "prim_wand")),
                  (5.5, lambda: pruefe_stufe(welten()[0], "prim_wand", "wall", "Holz")),
                  (6.0, lambda: aufwerten_schritt(welten()[0], "prim_wand")),
                  (7.0, lambda: pruefe_stufe(welten()[0], "prim_wand", "wall", "Stein")),
                  (7.5, lambda: aufwerten_schritt(welten()[0], "prim_wand2")),
                  (8.5, lambda: pruefe_stufe(welten()[0], "prim_wand2", "wall", "Holz")),
+                 (8.7, kosten_weg),
                  (9.0, None)]
     elif TEIL == "koop":
         setze("prim_wand", "wall", "Prim", BASIS)
@@ -283,8 +348,8 @@ else:
                  (9.0, lambda: pruefe_stufe(welten()[1], "prim_wand", "wall", "Holz", "Gast")),
                  (9.5, vorschau_gast),
                  (11.0, None)]
-    elif TEIL in ("setzen", "decke", "zielen", "einrasten"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
-        def grund():   # Fundament auf freier, ebener Stelle nahe dem Prüfpunkt im Hof Bauen: die Karte ändert sich, ein fester Ort wäre bald bebaut
+    elif TEIL in ("setzen", "decke", "zielen", "einrasten", "kette", "formen", "koopbau", "rueckgabe", "laden", "leistung", "treppe", "treppe2", "tuer"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
+        def grund(stufe="Holz"):   # Fundament auf freier, ebener Stelle nahe dem Prüfpunkt im Hof Bauen: die Karte ändert sich, ein fester Ort wäre bald bebaut
             w = welten()[0]
 
             def oben(x, y):   # oberster Treffer senkrecht von oben
@@ -298,10 +363,10 @@ else:
             for dx, dy in sorted(((i * 1000.0, j * 1000.0) for i in range(-4, 5) for j in range(-4, 5)), key=lambda p: p[0] ** 2 + p[1] ** 2):
                 x, y = mitte.x + dx, mitte.y + dy
                 loc = oben(x, y)
-                if loc and eben(x, y, loc.z) and vorschau("foundation", "Holz", unreal.Transform(location=loc)):
+                if loc and eben(x, y, loc.z) and vorschau("foundation", stufe, unreal.Transform(location=loc)):
                     st["fund_ort"] = loc
                     print(f"{TAG} freie Stelle {round(x)}, {round(y)}, {round(loc.z)}")
-                    bauen("foundation", "Holz", unreal.Transform(location=loc), None)
+                    bauen("foundation", stufe, unreal.Transform(location=loc), None)
                     return
             soll(False, "keine freie Stelle für das Fundament")
 
@@ -461,12 +526,15 @@ else:
 
         # Teil „decke“ (Handtest 28.10., S7even): Balkon im Stützbereich der Ash-Decke („geradeaus 2 Felder, schräg 1“), Abriss-Kette,
         # Pfeiler und Treppe als Halter (setup_decke_stuetze.py, CeilingSocket an Pfeiler/Treppe)
-        def vorschau(form, stufe, tf):   # echte Bau-Vorschau an den Punkt, CheckBuildStatus wie im Spiel
+        def vorschau(form, stufe, tf, ziel=None):   # echte Bau-Vorschau an den Punkt, CheckBuildStatus wie im Spiel (Tür und Fenster fragen das Ziel: Rahmen, noch frei?)
             b_ = bau(welten()[0])
             b_.call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, stufe)),))
             v = b_.get_editor_property("BuildingObject")
             v.set_actor_location_and_rotation(tf.translation, tf.rotation.rotator(), False, True)
-            ok = bool(v.call_method("CheckBuildStatus", (None,)))
+            ok = bool(v.call_method("CheckBuildStatus", (ziel,)))
+            if not ok:   # warum gesperrt: Stütze fehlt oder etwas liegt im Prüffeld
+                im_feld = sorted({a.get_name() for c in v.get_components_by_class(unreal.PrimitiveComponent) if "BuildCollision" in c.get_name() or "BuildCollision" in [str(t) for t in c.component_tags] for a in c.get_overlapping_actors() if a != v})
+                print(f"{TAG} {form} {stufe} gesperrt: Stütze {v.call_method('CheckSupport')}, im Prüffeld {im_feld}")
             b_.call_method("CancelBuild")
             return ok
 
@@ -504,25 +572,6 @@ else:
             soll(st["d2"] is not None, "Balkon 2 Felder steht nach FinishBuild")
             soll(not vorschau("ceiling", "Holz", nach(st["d2"], "CeilingSocket", -300, 0)), "3 Felder geradeaus gesperrt")
             soll(not vorschau("ceiling", "Holz", nach(st["d2"], "CeilingSocket", 0, 300)), "2 geradeaus und 1 seitlich gesperrt")
-
-        def inventar():
-            items = pc(welten()[0]).call_method("GetInventoryContainer_BPI").call_method("GetItemList") or {}
-            out = {}
-            for k, v in items.items():
-                out[str(k)] = out.get(str(k), 0) + int(v)
-            return out
-
-        def zuwachs(vorher, erwartet, was):   # erwartet: {Gegenstand: Menge} (Rückgabe wie Zerstören = Rezept-Zutaten)
-            jetzt = inventar()
-            ist = {g: jetzt.get(g, 0) - vorher.get(g, 0) for g in erwartet}
-            soll(ist == erwartet, f"{was}: Inventar {ist} (erwartet {erwartet})")
-
-        def summe(*teile_):
-            out = {}
-            for k_ in teile_:
-                for g, n in k_.items():
-                    out[g] = out.get(g, 0) + n
-            return out
 
         def d_abriss():
             st["inv"] = inventar()
@@ -566,6 +615,16 @@ else:
                 kopf = tr.get_actor_transform().transform_location(unreal.Vector(-300.0, 0.0, 140.0))   # Feld hinter dem oberen Ende
                 tf = min(punkte(tr, "CeilingSocket"), key=lambda t: (t.translation - kopf).length())
                 soll(vorschau("ceiling", "Holz", tf), "Decke am oberen Ende der Treppe setzbar")
+                st["trd_tf"] = tf
+                bauen("ceiling", "Holz", tf, tr)
+
+        def d_fund_weg():   # 02.11. Gegenlese: Die Treppe liegt nicht im Hängepunkt ihrer Decke, sonst hielten sich beide nach dem Abriss gegenseitig
+            soll(naechstes("ceiling", st["trd_tf"].translation, 5.0) is not None, "Decke auf der stehenden Treppe steht")
+            soll(bool(bau(welten()[0]).call_method("TryDestruct", (naechstes("foundation", st["fund_ort"]),))), "TryDestruct Fundament unter der Treppe")
+
+        def d_fund_weg2():
+            soll(naechstes("stairs", st["tr_tf"].translation, 5.0) is None, "stehende Treppe fällt mit dem Fundament")
+            soll(naechstes("ceiling", st["trd_tf"].translation, 5.0) is None, "Decke fällt mit der Treppe")
 
         # Teil „zielen“ (Handtest 28.10., S7even: „die treppe soll auch so snappen können“ + Bild): echte Vorschau-Führung über die Kamera –
         # Figur steht neben dem Fundament und zielt; ESRPG rastet am Punkt ein, der dem Trefferpunkt am nächsten liegt
@@ -668,7 +727,7 @@ else:
                 soll(vorschau("roof", "Holz", un[0]), "Dach die Schräge hinunter setzbar (Überstand über die Wand)")
                 st["dach3_tf"] = un[0]
                 bauen("roof", "Holz", un[0], d)
-            bauen("roofendlv2", "Holz", punkte(d, "AshRoofEndLSocket")[0], d)
+            bauen("roofendl", "Holz", punkte(d, "AshRoofEndLSocket")[0], d)
 
         def e_ende_oben():
             bau(welten()[0]).call_method("CancelBuild")
@@ -678,7 +737,7 @@ else:
             soll(d2 is not None, "oberes Dach steht (Stütze am unteren Dach)")
             soll(naechstes("roof", st["dach3_tf"].translation, 5.0) is not None, "Überstand steht (Stütze am Dach darüber)")
             if d2:
-                soll(vorschau("roofendlv2", "Holz", punkte(d2, "AshRoofEndLSocket")[0]), "Dachende links Variante 2 am oberen Dach setzbar, unteres steht schon")
+                soll(vorschau("roofendl", "Holz", punkte(d2, "AshRoofEndLSocket")[0]), "Dachende links am oberen Dach setzbar, unteres steht schon")
             soll(bool(bau(welten()[0]).call_method("TryDestruct", (st["wand"],))), "TryDestruct Wand unter dem Dach")
 
         def e_weg():
@@ -727,6 +786,7 @@ else:
             print(f"{TAG} Vorschau bei {v_.get_actor_location() - st['fund_ort']}, sichtbar {k.is_visible()}")
             soll(k.get_overlay_material() is not None, f"Vorschau-Schicht {k.get_overlay_material()}")
             soll("Build" not in k.get_material(0).get_name(), f"Vorschau behält das Modell-Material {k.get_material(0).get_name()}")
+            soll(k.get_overlay_material().get_base_material().get_editor_property("translucency_pass") == unreal.MaterialTranslucencyPass.MTP_BEFORE_DOF, "Schicht liegt vor den Haaren (Before DOF, S7even 02.11.)")
             unreal.SystemLibrary.execute_console_command(w, "HighResShot 1")
 
         if TEIL == "einrasten":
@@ -736,7 +796,745 @@ else:
         if TEIL == "decke":
             STEPS = [(4.0, grund), (5.0, d_wand), (6.0, d_decke0), (7.0, d_balkon1), (8.0, d_balkon2), (9.0, d_balkon3), (9.5, d_abriss),
                      (12.0, d_weg), (12.5, d_pfeiler), (13.5, d_pfeiler_decke), (14.5, d_pf_weg), (16.0, d_pf_pruef),
-                     (16.2, d_treppe), (17.2, d_treppe_decke), (17.7, None)]
+                     (16.2, d_treppe), (17.2, d_treppe_decke), (18.0, d_fund_weg), (20.5, d_fund_weg2), (21.0, None)]
+
+        # 02.11. Gegenlese: setzen, decke und einrasten bauen fast nur Holz. Teil „kette <Stufe>“ (Plan Aufgabe 8 Schritt 1): Fundament, Wand, Decke, Dach und je Andockart ein Kleinteil dieser Stufe,
+        # zuerst echte Vorschau (CheckBuildStatus), dann FinishBuild; am Ende Abriss am Fundament: alles weg, alle Zutaten zurück
+        S = sys.argv[2] if len(sys.argv) > 2 else "Holz"
+
+        def dockpunkt(a, dock):   # SocketTransforms oder Bauteil dieses Namens (WindowSocket, DoorSocket)
+            return (punkte(a, dock) or [next(c for c in a.get_components_by_class(unreal.SceneComponent) if c.get_name() == dock or dock in [str(t) for t in c.component_tags]).get_world_transform()])[0]
+
+        def k_setze(name_, form, tf, ziel, stufe=None):
+            stufe = stufe or S
+            soll(vorschau(form, stufe, tf, ziel), f"{name_} ({form} {stufe}): Vorschau setzbar")
+            bauen(form, stufe, tf, ziel)
+            st.setdefault("k", {})[name_] = (form, stufe, tf)
+
+        def k_steht(name_):
+            form, stufe, tf = st["k"][name_]
+            a = naechstes(form, tf.translation, 5.0)
+            soll(a is not None and mesh(a) == MESH[form][stufe], f"{name_} ({form} {stufe}) steht, Modell {mesh(a) if a else None}")
+            return a
+
+        def k_klein(dock, halter, name_):   # je Andockart die erste Form dieser Stufe, falls es eine gibt
+            form = next((f for f, fo in FORMEN.items() if fo["dock"] == dock and S in MESH[f]), None)
+            if form:
+                k_setze(name_, form, dockpunkt(halter, dock), halter)
+            else:
+                print(f"{TAG} {name_}: keine Form in Stufe {S}")
+
+        def k1():
+            f = st["fund"] = naechstes("foundation", st["fund_ort"])
+            soll(f is not None and mesh(f) == MESH["foundation"][S], f"Fundament {S} steht")
+            k_setze("Wand", "wall", nach(f, "WallSocket", 150, 0), f)
+
+        def k2():
+            w_ = st["wand"] = k_steht("Wand")
+            k_setze("Decke", "ceiling", nach(w_, "CeilingSocket", -150, 0), w_)
+            k_setze("Dach", "roof", punkte(w_, "RoofSocket")[0], w_)
+
+        def k3():
+            f, w_ = st["fund"], st["wand"]
+            d = st["dach"] = k_steht("Dach")
+            k_steht("Decke")
+            k_setze("Pfeiler", "pillar01", nach(f, "AshPillarSocket", -150, -150), f)
+            k_setze("Treppe", "stairs", nach(f, "AshStairsSocket", 0, -300), f)   # die freie Seite
+            k_setze("Türrahmen", "doorway", nach(f, "WallSocket", -150, 0), f)
+            k_setze("Fensterwand", "wallwindow", nach(f, "WallSocket", 0, 150), f)
+            k_klein("AshBorderSocket", f, "Randleiste")
+            ecken = punkte(d, "AshRoofCornerSocket")   # vor den Dachenden: die liegen am selben Rand
+            soll(vorschau("roofcornerout", S, ecken[1], d), "Dachecke außen: Vorschau setzbar")
+            k_setze("Dachecke innen", "roofcornerin", ecken[0], d)
+            k_klein("AshRoofEndRSocket", d, "Dachende rechts")
+            ueber = [t for t in punkte(w_, "AshRoofOverhangSocket") if vorschau("roofoverhang", S, t, w_)]   # Handtest-Reihenfolge: nach dem Dachende, Decke steht schon
+            soll(bool(ueber), f"Überstand: {len(ueber)} von 2 Seiten der Wand setzbar")
+            if ueber:
+                k_setze("Überstand", "roofoverhang", ueber[0], w_)
+            if S == "Holz":   # Plan: gemischte Stufen
+                k_setze("Stein-Decke auf Holz-Wand", "ceiling", nach(w_, "CeilingSocket", 150, 0), w_, "Stein")
+
+        def k4():
+            pf, tr, tu, fe = k_steht("Pfeiler"), k_steht("Treppe"), k_steht("Türrahmen"), k_steht("Fensterwand")
+            k_klein("AshBraceSocket", pf, "Kopfband")
+            k_klein("AshStairsRailingSocket", tr, "Treppengeländer")
+            k_setze("Tür", "door", dockpunkt(tu, "DoorSocket"), tu)
+            if S == "Holz":
+                k_setze("Laden", "windowl", dockpunkt(fe, "AshShutterLSocket"), fe)
+            else:
+                k_setze("Fenster", "window", dockpunkt(fe, "WindowSocket"), fe)
+
+        def k5():
+            for n in st["k"]:
+                k_steht(n)
+            st["inv"] = inventar()
+            soll(bool(bau(welten()[0]).call_method("TryDestruct", (st["fund"],))), f"TryDestruct Fundament {S}")
+
+        def k6():
+            soll(naechstes("foundation", st["fund_ort"]) is None, "Fundament weg")
+            for n, (form, stufe, tf) in st["k"].items():
+                a = naechstes(form, tf.translation, 5.0)
+                soll(a is None, f"{n} fällt mit dem Fundament")
+                if a:
+                    print(f"{TAG} {n} steht noch: Stütze {a.call_method('CheckSupport')}, Überlappung {[x.get_name() for x in a.get_overlapping_actors()]}, Halter {a.get_attach_parent_actor().get_name() if a.get_attach_parent_actor() else None}")
+            zuwachs(st["inv"], summe(kosten("foundation", S), *[kosten(form, stufe) for form, stufe, _ in st["k"].values()]), f"Abriss der ganzen Kette {S}")
+
+        if TEIL == "kette":
+            if S not in STUFEN:
+                raise RuntimeError(f"{TAG}: Stufe {S}?")
+            STEPS = [(4.0, lambda: grund(S)), (5.0, k1), (6.0, k2), (7.0, k3), (8.0, k4), (9.0, k5), (12.5, k6), (13.0, None)]
+
+        # Teil „formen <Stufe> <n/m>“ (Gegenlese 02.11.): jede Form dieser Stufe einmal an ihrem Andockpunkt: Vorschau setzbar, FinishBuild, Modell. Der Halter muss sie als Nachbarn finden (GetSnappedObjects),
+        # sonst prüft ESRPG sie beim Abriss nicht neu und sie bleibt schwebend stehen (gefunden am Stroh-Überstand)
+        F_HALTER = {"stairsrailings": "stairs", "stairsrailingshalf": "stairshalf", "stairsrailingshalfv2": "stairshalf", "stairsrailingsdouble": "stairsdouble", "stairsrailingsdoublev2": "stairsdouble", "stairsrailingslong": "stairslong",
+                    "door": "doorway", "doorarc": "doorwayarc", "window": "wallwindow", "windowl": "wallwindow", "windowr": "wallwindowlarge", "windowlarc": "wallwindowarc", "windowrarc": "wallwindowarc"}
+
+        def f_grund():
+            f = st["fund"] = naechstes("foundation", st["fund_ort"])
+            st["f2_ort"] = st["fund_ort"] + unreal.Vector(0, 600, 0)
+            bauen("foundation", S, unreal.Transform(location=st["f2_ort"]), None)
+            bauen("wall", S, nach(f, "WallSocket", 150, 0), f)
+            bauen("pillar01", S, nach(f, "AshPillarSocket", -150, -150), f)
+
+        def f_grund2():
+            f = st["fund"]
+            st["f2"] = naechstes("foundation", st["f2_ort"])
+            st["wand"] = naechstes("wall", nach(f, "WallSocket", 150, 0).translation, 5.0)
+            st["pf"] = naechstes("pillar01", nach(f, "AshPillarSocket", -150, -150).translation, 5.0)
+            bauen("roof", S, punkte(st["wand"], "RoofSocket")[0], st["wand"])
+            bauen("wall", S, nach(st["f2"], "WallSocket", -150, 0), st["f2"])
+
+        def f_grund3():
+            st["dach"] = naechstes("roof", punkte(st["wand"], "RoofSocket")[0].translation, 5.0)
+            st["wand2"] = naechstes("wall", nach(st["f2"], "WallSocket", -150, 0).translation, 5.0)
+
+        def f_platz(form):   # (Lage, Halter). Wände, Treppen, Rampen auf dem zweiten Fundament, das nach jeder Form wieder frei ist
+            dock, f2 = FORMEN[form]["dock"], st["f2"]
+            if dock is None:   # Strohbüschel: auf dem Boden des Fundaments (Oberkante 85)
+                return unreal.Transform(location=st["f2_ort"] + unreal.Vector(0, 0, 85)), f2
+            if dock == "WallSocket":
+                return nach(f2, dock, 150, 0), f2
+            if dock in ("AshStairsSocket", "AshStairsHalfSocket"):
+                return nach(f2, dock, 0, -300), f2
+            if dock == "AshPillarSocket":
+                return nach(f2, dock, 150, 150), f2
+            if dock == "RampSocket":   # die Seite ohne Wand
+                return max(punkte(f2, dock), key=lambda t: t.translation.x), f2
+            if dock in ("StairsSocket", "AshBorderSocket", "TriangleFoundationSocket"):
+                return dockpunkt(f2, dock), f2
+            if dock in ("AshRoofEndLSocket", "AshRoofEndRSocket", "AshRoofCornerSocket"):
+                return dockpunkt(st["dach"], dock), st["dach"]
+            if dock == "AshRoofOverhangSocket":
+                return dockpunkt(st["wand"], dock), st["wand"]
+            if dock == "AshBraceSocket":
+                return dockpunkt(st["pf"], dock), st["pf"]
+            if dock in ("RoofSocket", "CeilingSocket", "TriangleCeilingSocket"):
+                return dockpunkt(st["wand2"], dock), st["wand2"]
+            raise RuntimeError(f"{form}: Andockart {dock}?")
+
+        def f_halter(form):   # Kleinteil an einem eigenen Halter: den zuerst setzen
+            def f():
+                h_ = F_HALTER.get(form)
+                if h_:
+                    st["j_h"] = (h_,) + f_platz(h_)
+                    bauen(h_, S, st["j_h"][1], st["j_h"][2])
+            return f
+
+        def f_setzen(form):
+            def f():
+                h_ = F_HALTER.get(form)
+                if h_:
+                    z = naechstes(h_, st["j_h"][1].translation, 5.0)
+                    tf = dockpunkt(z, FORMEN[form]["dock"])
+                else:
+                    tf, z = f_platz(form)
+                soll(vorschau(form, S, tf, z), f"{form} {S}: Vorschau setzbar")
+                bauen(form, S, tf, z)
+                st["j"] = (tf, z)
+            return f
+
+        def f_pruef(form):
+            def f():
+                tf, z = st["j"]
+                a = naechstes(form, tf.translation, 5.0)
+                soll(a is not None and mesh(a) == MESH[form][S], f"{form} {S}: steht, Modell {mesh(a) if a else None}")
+                if a and z and FORMEN[form]["eltern"] != "Floor":
+                    gefunden = [x.get_name() for x in z.call_method("GetSnappedObjects")]
+                    soll(a.get_name() in gefunden, f"{form} {S}: Halter findet es als Nachbarn")
+                if a:   # weg damit: das nächste Teil braucht denselben Platz; am eigenen Halter fällt es mit
+                    h_ = F_HALTER.get(form)
+                    bau(welten()[0]).call_method("TryDestruct", (z if h_ else a,))
+            return f
+
+        def f_frei():   # Strohbüschel direkt auf der Landschaft (Handtest Punkt 8 „beliebig“)
+            ort = unreal.Transform(location=st["fund_ort"] + unreal.Vector(0, -600, 0))
+            soll(vorschau("thatchclump01", "Prim", ort), "Strohbüschel auf der Landschaft setzbar")
+
+        if TEIL == "formen":
+            n_, m_ = (int(x) for x in (sys.argv[3] if len(sys.argv) > 3 else "1/1").split("/"))
+            jobs = [f for f, s_ in teile() if s_ == S and f not in ("foundation", "wall", "roof", "pillar01")]
+            jobs = jobs[(n_ - 1) * len(jobs) // m_:n_ * len(jobs) // m_]
+            print(f"{TAG} formen {S} {n_}/{m_}: {jobs}")
+            STEPS, t_ = [(4.0, lambda: grund(S)), (4.8, f_grund), (5.6, f_grund2), (6.4, f_grund3)], 6.8
+            for form in jobs:
+                if form == "thatchclump01":
+                    STEPS.append((t_ - 0.1, f_frei))
+                STEPS += [(t_, f_halter(form)), (t_ + 0.25, f_setzen(form)), (t_ + 0.5, f_pruef(form))]
+                t_ += 0.9
+            STEPS.append((t_, None))
+
+        # Teil „koopbau“ (Plan Nachtrag, bindend): Der Wirt baut im Play, nach 3 s zeigt der Gast Modell und Korrektur. Dazu die Teile eines Holzhauses
+        def kb_gast_her():
+            for w in welten():
+                for p_ in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.PlayerController):
+                    if p_.is_local_controller() == (w == welten()[1]):
+                        p_.get_controlled_pawn().set_actor_location(st["fund_ort"] + unreal.Vector(700, 0, 150), False, True)
+
+        def kb1():
+            f = st["fund"] = naechstes("foundation", st["fund_ort"])
+            k_setze("Stroh-Wand", "wall", nach(f, "WallSocket", 150, 0), f, "Prim")
+            k_setze("Stein-Wand", "wall", nach(f, "WallSocket", -150, 0), f, "Stein")
+            k_setze("Holz-Wand", "wall", nach(f, "WallSocket", 0, 150), f, "Holz")
+            k_setze("Tür-Rahmen", "doorway", nach(f, "WallSocket", 0, -150), f, "Holz")
+
+        def kb2():
+            w_ = k_steht("Holz-Wand")
+            k_setze("Decke", "ceiling", nach(w_, "CeilingSocket", 0, -150), w_, "Holz")
+            k_setze("Dach", "roof", punkte(w_, "RoofSocket")[0], w_, "Holz")
+
+        def kb_pruef():
+            g = welten()[1]
+            for n, (form, stufe, tf) in st["k"].items():
+                a = am_ort(g, tf.translation, form)
+                soll(bool(a), f"Gast sieht {n}")
+                if a:
+                    k = a[0].get_component_by_class(unreal.StaticMeshComponent)
+                    _, o_, r_ = korrektur(form, stufe)
+                    loc, gier_ = k.get_editor_property("relative_location"), k.get_editor_property("relative_rotation").yaw
+                    soll(mesh(a[0]) == MESH[form][stufe], f"Gast {n}: Modell {mesh(a[0])}")
+                    soll(nah(loc.to_tuple(), o_) and abs(((gier_ - r_[2] + 180) % 360) - 180) < 0.5, f"Gast {n}: Korrektur {loc} / {gier_:.1f} (erwartet {o_} / {r_[2]})")
+
+        if TEIL == "koopbau":
+            STEPS = [(4.0, grund), (4.2, kb_gast_her), (5.2, kb1), (6.2, kb2), (9.5, kb_pruef), (10.0, None)]
+
+        # Teil „rueckgabe“ (Plan Aufgabe 8 Schritt 3): aufgewertete Stein-Wand aufheben gibt das Teil zurück (Weg des Hammer-Menüs), zerstören die Stein-Zutaten. Dazu Aufheben mit einer Decke, die mitfällt
+        def r_aufheben(a):
+            man = next(c for c in pc(welten()[0]).get_components_by_class(unreal.ActorComponent) if c.get_class().get_name().startswith("BP_PlayerManagerComponent"))
+            man.call_method("TryPickupBuilding_Server", (a,))
+
+        def r1():
+            f = st["fund"] = naechstes("foundation", st["fund_ort"])
+            geben(welten()[0], summe(*[aufwertkosten("wall", s_) for s_ in ("Prim", "Holz")] * 2))
+            k_setze("Wand 1", "wall", nach(f, "WallSocket", 150, 0), f, "Prim")
+            k_setze("Wand 2", "wall", nach(f, "WallSocket", -150, 0), f, "Prim")
+            k_setze("Wand 3", "wall", nach(f, "WallSocket", 0, 150), f, "Holz")
+
+        def r_hoch():   # je Aufruf eine Stufe höher, beide Wände
+            for n in ("Wand 1", "Wand 2"):
+                form, _, tf = st["k"][n]
+                soll(bool(bau(welten()[0]).call_method("TryUpgrade", (naechstes(form, tf.translation, 5.0),))), f"{n}: TryUpgrade")
+
+        def r2():
+            w_ = naechstes("wall", st["k"]["Wand 3"][2].translation, 5.0)
+            k_setze("Decke", "ceiling", nach(w_, "CeilingSocket", 0, -150), w_, "Holz")
+
+        def r_steinwand_auf():
+            a = naechstes("wall", st["k"]["Wand 1"][2].translation, 5.0)
+            soll(mesh(a) == MESH["wall"]["Stein"], f"Wand 1 ist Stein: {mesh(a)}")
+            st["inv"] = inventar()
+            r_aufheben(a)
+
+        def r_steinwand_auf_pruef():
+            soll(naechstes("wall", st["k"]["Wand 1"][2].translation, 5.0) is None, "Wand 1 ist aufgehoben")
+            zuwachs(st["inv"], {gegenstand("wall", "Stein"): 1}, "Aufheben der aufgewerteten Stein-Wand")
+
+        def r_steinwand_weg():
+            st["inv"] = inventar()
+            soll(bool(bau(welten()[0]).call_method("TryDestruct", (naechstes("wall", st["k"]["Wand 2"][2].translation, 5.0),))), "TryDestruct Wand 2")
+
+        def r_steinwand_weg_pruef():
+            soll(naechstes("wall", st["k"]["Wand 2"][2].translation, 5.0) is None, "Wand 2 ist zerstört")
+            zuwachs(st["inv"], kosten("wall", "Stein"), "Zerstören der aufgewerteten Stein-Wand")
+
+        def r_decke_auf():
+            soll(naechstes("ceiling", st["k"]["Decke"][2].translation, 5.0) is not None, "Decke steht auf Wand 3")
+            st["inv"] = inventar()
+            r_aufheben(naechstes("wall", st["k"]["Wand 3"][2].translation, 5.0))
+
+        def r_decke_auf_pruef():
+            soll(naechstes("ceiling", st["k"]["Decke"][2].translation, 5.0) is None, "Decke fällt mit der aufgehobenen Wand")
+            zuwachs(st["inv"], summe({gegenstand("wall", "Holz"): 1}, kosten("ceiling", "Holz")), "Aufheben mit Einsturz (Holz-Wand, Decke fällt)")
+
+        if TEIL == "rueckgabe":
+            STEPS = [(4.0, grund), (5.0, r1), (6.0, r2), (6.5, r_hoch), (7.5, r_hoch), (8.5, r_steinwand_auf), (10.0, r_steinwand_auf_pruef), (10.2, r_steinwand_weg), (11.7, r_steinwand_weg_pruef),
+                     (11.9, r_decke_auf), (14.4, r_decke_auf_pruef), (14.8, None)]
+
+        # Teil „laden“ (Plan Aufgabe 8 Schritt 5): gebaute und aufgewertete Teile, Speichern und Laden über BP_GameInstance wie check_valley_save.py; der Stand bleibt im Speicher, nichts auf der Platte.
+        # Nach dem Speichern wird die Decke abgerissen, das Laden muss sie zurückholen. Läden stehen danach zu (Entwurf, Zustand wird nicht gespeichert). Haltbarkeit nur am vollen Wert: ESRPG-Schaden geht über eine Schnittstelle mit Blueprint-Enum, die Python nicht übergibt.
+        SESSION = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Game/GameSaves/BP_GameSave_Session").generated_class()
+        FIGUR = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").generated_class()
+
+        def g_ladenteil():
+            form, _, tf = st["k"]["Laden"]
+            return naechstes(form, tf.translation, 5.0)
+
+        def g_offen(a):
+            return list(next(k for k in a.get_components_by_class(unreal.ActorComponent) if k.get_class().get_name().startswith("AC_AshStallTuer")).get_editor_property("Offen"))
+
+        def g1():
+            f = st["fund"] = naechstes("foundation", st["fund_ort"])
+            geben(welten()[0], summe(*[aufwertkosten("wall", s_) for s_ in ("Prim", "Holz")]))
+            k_setze("Wand", "wall", nach(f, "WallSocket", 150, 0), f, "Prim")
+            k_setze("Fensterwand", "wallwindow", nach(f, "WallSocket", -150, 0), f, "Holz")
+            k_setze("Türrahmen", "doorway", nach(f, "WallSocket", 0, 150), f, "Holz")
+            k_setze("Pfeiler", "pillar01", nach(f, "AshPillarSocket", 150, 150), f, "Stein")
+
+        def g2():
+            w_, fe, tu = k_steht("Wand"), k_steht("Fensterwand"), k_steht("Türrahmen")
+            st["k"]["Wand"] = ("wall", "Stein", st["k"]["Wand"][2])   # nach g_hoch
+            k_setze("Laden", "windowl", dockpunkt(fe, "AshShutterLSocket"), fe, "Holz")
+            k_setze("Tür", "door", dockpunkt(tu, "DoorSocket"), tu, "Holz")
+            k_setze("Decke", "ceiling", nach(tu, "CeilingSocket", 0, -150), tu, "Holz")
+
+        def g_hoch():
+            soll(bool(bau(welten()[0]).call_method("TryUpgrade", (naechstes("wall", st["k"]["Wand"][2].translation, 5.0),))), "Wand: TryUpgrade")
+
+        def g_speichern():
+            g_ladenteil().call_method("TryInteract_BPI", (True, pc(welten()[0])))
+            st["stand"] = {}
+            for n, (form, stufe, tf) in st["k"].items():
+                a = k_steht(n)
+                st["stand"][n] = float(a.get_editor_property("Durability")) if a else 0.0
+            s = st["save"] = unreal.GameplayStatics.create_save_game_object(SESSION)
+            print(f"{TAG} gespeichert", unreal.GameplayStatics.get_game_instance(welten()[0]).call_method("SaveLevelData", (s,)))
+
+        def g_aendern():   # nach dem Speichern, das Laden muss das zurückholen
+            soll(bool(bau(welten()[0]).call_method("TryDestruct", (naechstes("ceiling", st["k"]["Decke"][2].translation, 5.0),))), "Decke abgerissen")
+
+        def g_laden():
+            s, w = st["save"], welten()[0]
+            gefunden, daten = s.call_method("GetLevelData", (s.get_editor_property("CurrentLevel"),))
+            soll(bool(gefunden), "Speicherstand hat Daten dieser Karte")
+            unreal.GameplayStatics.get_game_instance(w).call_method("LoadLevelData", (s, daten))
+            if not pc(w).get_controlled_pawn():   # die Figur wird beim Laden neu erzeugt; im Spiel lädt ESRPG vor dem Übernehmen (check_valley_save.py)
+                figuren = unreal.GameplayStatics.get_all_actors_of_class(w, FIGUR)
+                if figuren:
+                    pc(w).possess(figuren[0])
+
+        def g_pruef():
+            for n, (form, stufe, tf) in st["k"].items():
+                cls = unreal.load_asset(klasse(form)).generated_class()
+                da = [a for a in unreal.GameplayStatics.get_all_actors_of_class(welten()[0], cls) if (a.get_actor_location() - tf.translation).length() < 5.0]
+                soll(len(da) == 1, f"{n}: nach dem Laden {len(da)}-mal da")
+                if da:
+                    soll(zeile_von(da[0]) == bauzeile(form, stufe), f"{n}: Zeile {zeile_von(da[0])}")
+                    soll(mesh(da[0]) == MESH[form][stufe], f"{n}: Modell {mesh(da[0])}")
+                    soll(abs(float(da[0].get_editor_property("Durability")) - st["stand"][n]) < 0.5, f"{n}: Haltbarkeit {da[0].get_editor_property('Durability')} wie vorher {st['stand'][n]}")
+            f = st["fund"] = naechstes("foundation", st["fund_ort"])
+            soll(f is not None and vorschau("wall", "Holz", nach(f, "WallSocket", 0, -150)), "am geladenen Fundament lässt sich weiterbauen")
+            soll(g_offen(g_ladenteil()) == [False], f"Laden nach dem Laden zu: {g_offen(g_ladenteil())}")
+            g_ladenteil().call_method("TryInteract_BPI", (True, pc(welten()[0])))
+
+        def g_pruef2():
+            soll(g_offen(g_ladenteil()) == [True], f"Laden geht nach dem Laden mit E auf: {g_offen(g_ladenteil())}")
+            st["inv"] = inventar()
+            soll(bool(bau(welten()[0]).call_method("TryDestruct", (naechstes("foundation", st["fund_ort"]),))), "TryDestruct geladenes Fundament")
+
+        def g_weg():
+            for n, (form, stufe, tf) in st["k"].items():
+                soll(naechstes(form, tf.translation, 5.0) is None, f"{n} fällt nach dem Laden mit dem Fundament")
+
+        def g_tuer():   # 02.11. Tür drehen: Der Stand liegt in der gespeicherten Lage des Rahmens, die Decke darauf bleibt stehen
+            tu, t_ = k_steht("Türrahmen"), k_steht("Tür")
+            soll(bool(bau(welten()[0]).call_method("TryRotate", (t_,))), "Tür: TryRotate")
+            form, stufe, _ = st["k"]["Tür"]
+            st["k"]["Tür"] = (form, stufe, t_.get_actor_transform())
+            st["rahmen_gier"] = tu.get_actor_rotation().yaw
+
+        def g_tuer_pruef():
+            tu, t_ = k_steht("Türrahmen"), k_steht("Tür")
+            soll(abs((tu.get_actor_rotation().yaw - st["rahmen_gier"] + 180) % 360 - 180) < 1.0, f"gedrehter Rahmen nach dem Laden: Gier {tu.get_actor_rotation().yaw:.0f} wie vorher {st['rahmen_gier']:.0f}")
+            soll(t_ is not None and t_.get_attach_parent_actor() == tu, "Tür hängt nach dem Laden wieder am Rahmen")
+
+        if TEIL == "laden":
+            STEPS = [(4.0, grund), (5.0, g1), (6.0, g2), (6.5, g_hoch), (7.5, g_hoch), (8.5, g_tuer), (9.0, g_speichern), (10.0, g_aendern), (11.5, g_laden), (14.0, g_pruef), (14.2, g_tuer_pruef), (15.0, g_pruef2), (18.0, g_weg), (18.5, None)]
+
+        # Teil „treppe <Stufe>“ (Handtest 02.11., S7even: „treppe snappt nicht von der ceiling her nach unten sowie snappt es nicht von einer anderen treppe nach unten“): Decke auf einer Wand, von oben auf
+        # Deckenrand und Deckenmitte zielen, von unten auf eine Treppe zielen, jede Treppenform dieser Stufe an Decke und Treppe, oben bündig. Wand weg: Decke und Treppen fallen (Treppe und Decke stützen sich nicht gegenseitig).
+        T_LANG = next(f for f in ("stairsdouble", "stairslong") if S in MESH[f])
+
+        def t_zeile(form):
+            return (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, S)),)
+
+        def t1():
+            f = st["fund"] = naechstes("foundation", st["fund_ort"])
+            k_setze("Wand", "wall", nach(f, "WallSocket", 150, 0), f)
+
+        def t2():
+            st["wand"] = k_steht("Wand")
+            k_setze("Decke", "ceiling", nach(st["wand"], "CeilingSocket", -150, 0), st["wand"])
+
+        def t_oben():   # Figur steht auf der Decke, schaut zum freien Rand
+            w = welten()[0]
+            d = st["fund"] = st["decke"] = k_steht("Decke")   # z_ziel und z_pruef messen von st["fund"] aus
+            unreal.GameplayStatics.get_player_pawn(w, 0).set_actor_location_and_rotation(d.get_actor_location() + unreal.Vector(40, 0, 100), unreal.Rotator(roll=0, pitch=0, yaw=180), False, True)
+            bau(w).call_method("StartBuildObject", t_zeile("stairs"))
+
+        def t_setzen():
+            bau(welten()[0]).call_method("CancelBuild")
+            d = st["decke"]
+            k_setze("Treppe", "stairs", nach(d, "AshStairsSocket", -300, 0), d)
+            k_setze("halbe Treppe", "stairshalf", nach(d, "AshStairsHalfSocket", 0, 300), d)
+            k_setze("lange Treppe", T_LANG, nach(d, "StairsSocket", 0, -300), d)
+            k_setze("Dreieck", "ceilingtri", nach(st["wand"], "TriangleCeilingSocket", 86.6, 0), st["wand"])
+
+        def t_kopf(name_, oben):   # oberes Ende liegt an der Deckenkante, bündig mit der Oberseite
+            a = k_steht(name_)
+            if a:
+                kopf = a.get_actor_transform().transform_location(unreal.Vector(-150, 0, oben)) - st["decke"].get_actor_location()
+                soll(abs(max(abs(kopf.x), abs(kopf.y)) - 150.0) < 3.0 and abs(kopf.z) < 4.0, f"{name_} oben an der Deckenkante: {[round(x) for x in kopf.to_tuple()]}")
+            return a
+
+        def t_kette(halter, name_):   # alle drei Andockarten am unteren Ende, nur Vorschau
+            for form, dock in (("stairs", "AshStairsSocket"), ("stairshalf", "AshStairsHalfSocket"), (T_LANG, "StairsSocket")):
+                p_ = punkte(halter, dock)
+                soll(len(p_) == 1 and vorschau(form, S, p_[0], halter), f"{form} {S} unten an {name_} setzbar")
+
+        def t3():
+            st["t_voll"], st["t_halb"], st["t_lang"] = t_kopf("Treppe", 140), t_kopf("halbe Treppe", -10), t_kopf("lange Treppe", 140)
+            for a, n in ((st["t_voll"], "Treppe"), (st["t_halb"], "halber Treppe"), (st["t_lang"], "langer Treppe")):
+                t_kette(a, n)
+            tri = st["tri"] = k_steht("Dreieck")
+            w_ = st["wand"].get_actor_location()
+            tf = max(punkte(tri, "AshStairsSocket"), key=lambda t: (t.translation - w_).length())   # die Seite weg von der Wand
+            k_setze("Treppe am Dreieck", "stairs", tf, tri)
+            kopf = tf.transform_location(unreal.Vector(-150, 0, 140)) - tri.get_actor_location()
+            soll(abs((kopf.x ** 2 + kopf.y ** 2) ** 0.5 - 86.6) < 3.0 and abs(kopf.z) < 4.0, f"Treppe am Dreieck oben an der Kante: {[round(x) for x in kopf.to_tuple()]}")
+            k_setze("Treppe an halber", "stairs", punkte(st["t_halb"], "AshStairsSocket")[0], st["t_halb"])
+            k_setze("halbe an langer", "stairshalf", punkte(st["t_lang"], "AshStairsHalfSocket")[0], st["t_lang"])
+
+        def t_unten():   # Figur steht vor dem Fuß der Treppe am Boden, schaut hinauf
+            w = welten()[0]
+            a = st["fund"] = st["t_voll"]
+            c_ = a.get_actor_location()
+            p_ = unreal.Vector(c_.x - 550.0, c_.y, c_.z)
+            hit = unreal.SystemLibrary.line_trace_single(w, p_ + unreal.Vector(0, 0, 800), p_ - unreal.Vector(0, 0, 1500), unreal.TraceTypeQuery.ECC_VISIBILITY, False, [], unreal.DrawDebugTrace.NONE, True)
+            boden_ = next((q for q in hit.to_tuple() if isinstance(q, unreal.Vector)), p_)
+            unreal.GameplayStatics.get_player_pawn(w, 0).set_actor_location_and_rotation(boden_ + unreal.Vector(0, 0, 100), unreal.Rotator(roll=0, pitch=0, yaw=0), False, True)
+            bau(w).call_method("StartBuildObject", t_zeile("stairs"))
+
+        def t_zwei():
+            bau(welten()[0]).call_method("CancelBuild")
+            k_setze("Treppe 2", "stairs", punkte(st["t_voll"], "AshStairsSocket")[0], st["t_voll"])
+
+        def t_hammer():   # Hammer dreht die obere Treppe: Der Fuß folgt, die angehängte Treppe bleibt am neuen Fuß gestützt
+            a, b_ = st["t_voll"], k_steht("Treppe 2")
+            soll(bool(bau(welten()[0]).call_method("TryRotate", (a,))), "Hammer: TryRotate Treppe")
+            fuss = a.get_actor_transform().transform_location(unreal.Vector(*ANDOCK["stairs"]["AshStairsSocket"][0][:3]))
+            neu = a.call_method("GetSocketTransforms", (unreal.Name("AshStairsSocket"),))
+            soll(len(neu) == 1 and (neu[0].translation - fuss).length() < 2.0, f"Fuß folgt der Drehung: {[n.translation for n in neu]} statt {fuss}")
+            if b_:
+                soll((b_.get_actor_location() - fuss).length() < 2.0 and bool(b_.call_method("CheckSupport")), "angehängte Treppe bleibt am Fuß gestützt")
+                st["k"]["Treppe 2"] = (st["k"]["Treppe 2"][0], st["k"]["Treppe 2"][1], b_.get_actor_transform())
+
+        def t_abriss():
+            soll(bool(bau(welten()[0]).call_method("TryDestruct", (st["wand"],))), "TryDestruct Wand unter der Decke")
+
+        def t_weg():
+            for n in ("Decke", "Treppe", "Treppe 2", "halbe Treppe", "lange Treppe", "Dreieck", "Treppe am Dreieck", "Treppe an halber", "halbe an langer"):
+                form, _, tf = st["k"][n]
+                soll(naechstes(form, tf.translation, 5.0) is None, f"{n} fällt ohne Wand")
+
+        if TEIL == "treppe":
+            zielen_ = lambda t0, dx, dz: [(t0 + i * 0.2, z_ziel(dx, dz)) for i in range(6)]
+            STEPS = ([(4.0, lambda: grund(S)), (5.0, t1), (5.8, t2), (6.6, t_oben)] + zielen_(6.8, -110.0, 1.0) + [(8.2, z_pruef("Treppe, von oben auf den Deckenrand", "AshStairsSocket", -300))]
+                     + zielen_(8.4, 0.0, 1.0) + [(9.8, z_pruef("Treppe, von oben auf die Deckenmitte", "AshStairsSocket", 0)), (10.0, t_setzen), (11.0, t3), (11.4, t_unten)]
+                     + zielen_(11.6, 0.0, 0.0) + [(13.0, z_pruef("Treppe, von unten auf eine Treppe", "AshStairsSocket", 0)), (13.05, lambda: unreal.SystemLibrary.execute_console_command(welten()[0], "HighResShot 1280x720")), (13.2, t_zwei), (14.0, t_hammer), (14.6, t_abriss), (17.5, t_weg), (18.0, None)])
+
+        # Teil „treppe2 <Stufe>“ (02.11., zweite Gegenlese): Stütz-Kreise. (A) Wand, Decke; Treppe O auf der Deckenmitte, Treppe U an deren Fuß (die gerade Treppe über zwei Geschosse), Treppe T hängt an der Decke, Decke S an der Seite von T.
+        # Wand weg: alles fällt. (B) U steht auf dem Nachbarfundament, Decke an ihrem oberen Ende, O auf deren Mitte. Nachbarfundament weg: alles fällt.
+        def v1():
+            f = st["fund"] = naechstes("foundation", st["fund_ort"])
+            k_setze("Wand", "wall", nach(f, "WallSocket", 150, 0), f)
+
+        def v2():
+            st["wand"] = k_steht("Wand")
+            k_setze("Decke", "ceiling", nach(st["wand"], "CeilingSocket", -150, 0), st["wand"])
+
+        def v3():
+            d = st["decke"] = k_steht("Decke")
+            k_setze("O", "stairs", nach(d, "AshStairsSocket", 0, 0), d)
+            k_setze("T", "stairs", nach(d, "AshStairsSocket", -300, 0), d)
+
+        def v4():
+            o, t_ = k_steht("O"), k_steht("T")
+            k_setze("U", "stairs", punkte(o, "AshStairsSocket")[0], o)
+            k_setze("S", "ceiling", nach(t_, "CeilingSocket", 0, 300), t_)
+
+        def v5():
+            k_steht("U"), k_steht("S")
+            soll(bool(bau(welten()[0]).call_method("TryDestruct", (st["wand"],))), "A: TryDestruct Wand")
+
+        def v_weg(was, namen):
+            def f():
+                for n in namen:
+                    form, _, tf = st["k"].pop(n)
+                    soll(naechstes(form, tf.translation, 5.0) is None, f"{was}: {n} fällt")
+            return f
+
+        def v6():
+            st["f2_ort"] = st["fund_ort"] + unreal.Vector(300, 0, 0)
+            bauen("foundation", S, unreal.Transform(location=st["f2_ort"]), None)
+
+        def v7():
+            f2 = st["f2"] = naechstes("foundation", st["f2_ort"], 5.0)
+            soll(f2 is not None, "Nachbarfundament steht")
+            k_setze("U2", "stairs", nach(f2, "AshStairsSocket", 0, 0), f2)
+
+        def v8():
+            u2 = k_steht("U2")
+            k_setze("Decke 2", "ceiling", nach(u2, "CeilingSocket", -300, 0), u2)
+
+        def v9():
+            d2 = k_steht("Decke 2")
+            k_setze("O2", "stairs", nach(d2, "AshStairsSocket", 0, 0), d2)
+
+        def v10():
+            k_steht("O2")
+            soll(bool(bau(welten()[0]).call_method("TryDestruct", (st["f2"],))), "B: TryDestruct Nachbarfundament")
+
+        if TEIL == "treppe2":
+            STEPS = [(4.0, lambda: grund(S)), (5.0, v1), (5.6, v2), (6.2, v3), (6.8, v4), (7.4, v5), (10.4, v_weg("A", ["Decke", "O", "U", "T", "S", "Wand"])),
+                     (10.6, v6), (11.2, v7), (11.8, v8), (12.4, v9), (13.0, v10), (16.0, v_weg("B", ["U2", "Decke 2", "O2"])), (16.5, None)]
+
+        # Teil „tuer <Stufe> [bogen] [koop]“ (Handtest 02.11., S7even: „tür snappt falsch herum rein. tür soll auch gedreht werden können“): Rahmen am Fundamentrand, Wand darauf. Tür öffnet nach innen, Mausrad zeigt sie
+        # auf der anderen Seite, gedreht gesetzt und mit dem Hammer gedreht dreht sich der Rahmen, die Wand darauf bleibt stehen. Mit koop: Der Gast sieht dieselbe Lage.
+        U_RAHMEN, U_TUER = ("doorwayarc", "doorarc") if "bogen" in sys.argv else ("doorway", "door")
+        U_KOOP = "koop" in sys.argv   # hier merken: Während der Schritte steht in sys.argv längst etwas anderes
+        U_ZIELEN = not U_KOOP and S != "Prim"   # echter Blickstrahl auf den Sturz nur bei Holz und Stein: beim Stroh-Rahmen und mit zwei Fenstern läuft er vorbei (Bogen: nur Stein), dort die Funktion direkt
+        ACHSE = VERSCHIEBEN[U_RAHMEN]["DoorAxis"]
+
+        def u_achse(r, vorz, z=None):   # Angel in Rahmen-Lage, vorz −1 = andere Seite
+            return r.get_actor_transform().transform_location(unreal.Vector(ACHSE[0] * vorz, ACHSE[1] * vorz, ACHSE[2] if z is None else z))
+
+        def u_spitze(t_):   # freie Kante des Türblatts, Blatt läuft im Tür-Actor zu +x
+            return t_.get_actor_transform().transform_location(unreal.Vector(107.0, 0.0, 0.0))
+
+        def u_innen(t_):   # um wie viel die freie Kante näher an der Fundamentmitte liegt als der Rahmen
+            f_ = st["fund"].get_actor_location()
+            waag = lambda a: ((a.x - f_.x) ** 2 + (a.y - f_.y) ** 2) ** 0.5
+            return waag(st["rahmen"].get_actor_location()) - waag(u_spitze(t_))
+
+        def u1():
+            f = st["fund"] = naechstes("foundation", st["fund_ort"])
+            k_setze("Rahmen", U_RAHMEN, nach(f, "WallSocket", 150, 0), f)
+
+        def u2():
+            r = st["rahmen"] = k_steht("Rahmen")
+            k_setze("Wand oben", "wall", punkte(r, "WallSocket")[0], r)
+
+        def u_vorschau():   # Figur steht draußen, schaut auf den Rahmen
+            w = welten()[0]
+            r = st["rahmen"]
+            st["wand"] = k_steht("Wand oben")
+            st["wand0"] = (st["wand"].get_actor_location(), st["wand"].get_actor_rotation().yaw)
+            st["gier0"] = r.get_actor_rotation().yaw
+            c_ = r.get_actor_location()
+            hit = unreal.SystemLibrary.line_trace_single(w, c_ + unreal.Vector(350, 0, 600), c_ + unreal.Vector(350, 0, -900), unreal.TraceTypeQuery.ECC_VISIBILITY, False, [], unreal.DrawDebugTrace.NONE, True)
+            boden_ = next((q for q in hit.to_tuple() if isinstance(q, unreal.Vector)), c_)
+            unreal.GameplayStatics.get_player_pawn(w, 0).set_actor_location_and_rotation(boden_ + unreal.Vector(0, 0, 100), unreal.Rotator(roll=0, pitch=0, yaw=180), False, True)
+            bau(w).call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(U_TUER, S)),))
+
+        def u_ziel():   # auf den Sturz. Die Schulterkamera schaut rund 5 Grad neben das Ziel, auf einen Pfosten gezielt liefe der Strahl vorbei
+            pc_ = pc(welten()[0])
+            pc_.set_control_rotation((st["rahmen"].get_actor_location() + unreal.Vector(0, 0, 115) - pc_.player_camera_manager.get_camera_location()).rotator())
+
+        def u_lage(was, vorz):   # Vorschau folgt dem echten Blickstrahl
+            def f():
+                v = bau(welten()[0]).get_editor_property("BuildingObject")
+                soll_ = u_achse(st["rahmen"], vorz)
+                if not U_ZIELEN:
+                    st["tf" + str(vorz)] = v.call_method("GetSnapTransform", (st["rahmen"], 0.0, st["rahmen"].get_actor_location(), False, True))
+                    return
+                soll(v is not None and (v.get_actor_location() - soll_).length() < 3.0, f"{was}: Vorschau bei {v.get_actor_location() if v else None} statt {soll_}")
+                st["tf" + str(vorz)] = v.get_actor_transform()
+            return f
+
+        def u_rad():   # Python kann das Mausrad nicht setzen (InputBuildingRotationZ nur im Blueprint schreibbar): die Funktion direkt, ein Rastschritt des Rads sind 10
+            v = bau(welten()[0]).get_editor_property("BuildingObject")
+            lib = unreal.get_default_object(unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Game/Libraries/BP_BuildingSystemLibrary").generated_class())
+            print(f"{TAG} Drehschritt {lib.call_method('GetGlobalBuildingRotationStep', (welten()[0],))}")
+            r = st["rahmen"]
+            for rad, vorz in ((10.0, -1), (20.0, 1), (30.0, -1)):
+                t_ = v.call_method("GetSnapTransform", (r, rad, r.get_actor_location(), False, True))
+                gier = (t_.rotation.rotator().yaw - r.get_actor_rotation().yaw + 180) % 360 - 180
+                soll((t_.translation - u_achse(r, vorz)).length() < 3.0 and abs(abs(gier) - (180 if vorz < 0 else 0)) < 1.0, f"Mausrad {rad:.0f}: Tür auf Seite {vorz}, Gier zum Rahmen {gier:.0f}")
+                if vorz < 0:
+                    st["tf-1"] = t_
+
+        def u_setzen():
+            bau(welten()[0]).call_method("CancelBuild")
+            k_setze("Tür", U_TUER, st["tf1"], st["rahmen"])
+
+        def u_zu():
+            r, t_ = st["rahmen"], k_steht("Tür")
+            st["tuer"] = t_
+            if t_:
+                soll(abs((t_.get_actor_rotation().yaw - r.get_actor_rotation().yaw + 180) % 360 - 180) < 1.0, "Tür zu: Gier wie der Rahmen")
+                soll((t_.get_actor_location() - u_achse(r, 1)).length() < 3.0, f"Tür zu: Angel bei {t_.get_actor_location()} statt {u_achse(r, 1)}")
+                frei = r.get_actor_transform().inverse_transform_location(u_spitze(t_))
+                soll(abs(frei.x - ACHSE[0] - 107.0) < 3.0 and abs(frei.y - ACHSE[1]) < 3.0, f"Tür zu: freie Kante in der Öffnung, Rahmen-Lage {[round(x) for x in frei.to_tuple()]}")
+                unreal.SystemLibrary.execute_console_command(welten()[0], "HighResShot 1280x720")
+                r.call_method("OpenDoor")
+
+        def u_auf(richtung):
+            def f():
+                soll(u_innen(st["tuer"]) * richtung > 50.0, f"Tür offen: freie Kante {'innen' if richtung > 0 else 'außen'}, {u_innen(st['tuer']):.0f} cm zur Fundamentmitte")
+                if richtung > 0:
+                    unreal.SystemLibrary.execute_console_command(welten()[0], "HighResShot 1280x720")
+                    gier = st["rahmen"].get_actor_rotation().yaw
+                    st["tuer"].call_method("CheckAndAttachToTarget", (st["rahmen"],))   # wie beim Laden einer offenen Tür: Rahmen bleibt
+                    soll(abs((st["rahmen"].get_actor_rotation().yaw - gier + 180) % 360 - 180) < 1.0, "offene Tür beim erneuten Anhängen: Rahmen bleibt")
+                st["rahmen"].call_method("CloseDoor")
+            return f
+
+        def u_wand_steht(was):
+            ort, gier = st["wand0"]
+            a = st["wand"]
+            soll((a.get_actor_location() - ort).length() < 1.0 and abs((a.get_actor_rotation().yaw - gier + 180) % 360 - 180) < 1.0, f"{was}: Wand darauf bleibt stehen")
+
+        def u_hammer(erwartet, ziel="tuer"):
+            def f():
+                r = st["rahmen"]
+                soll(bool(bau(welten()[0]).call_method("TryRotate", (st[ziel],))), f"Hammer: TryRotate {ziel}")
+                soll(abs((r.get_actor_rotation().yaw - st["gier0"] - erwartet + 180) % 360 - 180) < 1.0, f"Hammer: Rahmen-Gier {r.get_actor_rotation().yaw:.0f}, vorher {st['gier0']:.0f}")
+                u_wand_steht("Hammer")
+                if erwartet:
+                    r.call_method("OpenDoor")
+            return f
+
+        def u_gast():   # Gast sieht Rahmen, Tür und Wand in derselben Lage
+            w0, w1 = welten()
+            for name_, a in (("Rahmen", st["rahmen"]), ("Tür", st["tuer"]), ("Wand", st["wand"])):
+                g_ = sorted(unreal.GameplayStatics.get_all_actors_of_class(w1, a.get_class()), key=lambda x: (x.get_actor_location() - a.get_actor_location()).length())
+                print(f"{TAG} {name_}: Wirt {[round(x) for x in a.get_actor_location().to_tuple()]} Gier {a.get_actor_rotation().yaw:.0f}, Gast {[round(x) for x in g_[0].get_actor_location().to_tuple()] if g_ else None} Gier {g_[0].get_actor_rotation().yaw if g_ else 0:.0f}")
+                soll(bool(g_) and (g_[0].get_actor_location() - a.get_actor_location()).length() < 2.0 and abs((g_[0].get_actor_rotation().yaw - a.get_actor_rotation().yaw + 180) % 360 - 180) < 1.0, f"Gast: {name_} wie beim Wirt")
+
+        def u_neu():   # Tür weg, mit gedrehter Vorschau neu setzen: Rahmen dreht sich
+            soll(bool(bau(welten()[0]).call_method("TryRemove", (st["tuer"],))), "Tür aufgehoben")
+
+        def u_neu2():
+            k_setze("Tür", U_TUER, st["tf-1"], st["rahmen"])
+
+        def u_neu3():
+            r = st["rahmen"]
+            soll(abs((r.get_actor_rotation().yaw - st["gier0"] - 180 + 180) % 360 - 180) < 1.0, f"gedreht gesetzt: Rahmen-Gier {r.get_actor_rotation().yaw:.0f}, vorher {st['gier0']:.0f}")
+            u_wand_steht("gedreht gesetzt")
+            st["tuer"] = k_steht("Tür")
+            soll(st["tuer"] is not None and st["tuer"].get_attach_parent_actor() == r, "gedreht gesetzt: Tür hängt am Rahmen")
+
+        if TEIL == "tuer":
+            zielen_ = [(6.2 + i * 0.2, u_ziel) for i in range(6)]
+            STEPS = ([(4.0, lambda: grund(S)), (5.0, u1), (5.6, u2), (6.0, u_vorschau)] + zielen_ + [(7.6, u_lage("Mausrad 0", 1)), (7.8, u_rad), (8.2, u_setzen), (8.8, u_zu), (9.8, u_auf(1)),
+                      (10.6, u_hammer(180)), (11.6, u_auf(-1)), (13.6, u_gast if U_KOOP else (lambda: None)), (13.8, u_hammer(0, "rahmen")), (14.2, u_neu), (14.8, u_neu2), (15.4, u_neu3), (15.8, None)])
+
+        # Teil „leistung <Stufe>“ (Plan Aufgabe 9 Schritt 1): Haus aus 3 × 3 Fundamenten mit zwei Geschossen, aus 10 m gemessen wie Tools/testkarte_v2/check_fps.py, verglichen mit derselben Stelle ohne Haus
+        def h_setzen(form, tf, ziel):
+            ok = bau(welten()[0]).call_method("FinishBuild", (unreal.load_asset(klasse(form)).generated_class(), unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, S)), tf, ziel))
+            st["h_ok"] = st.get("h_ok", 0) + (1 if ok else 0)
+
+        def h_rand():   # die 12 Außenseiten: Feld (i, j), Seite (dx, dy)
+            return [(i, j, dx, dy) for i in (-1, 0, 1) for j in (-1, 0, 1) for dx, dy in ((150, 0), (-150, 0), (0, 150), (0, -150)) if abs(i * 300 + dx) > 300 or abs(j * 300 + dy) > 300]
+
+        def h_feld(i, j):
+            return st["fund_ort"] + unreal.Vector(300.0 * i, 300.0 * j, 0.0)
+
+        def h_stellen():
+            o = st["fund_ort"] + unreal.Vector(-1450.0, 0.0, 200.0)   # 10 m vor der Außenwand
+            pc(welten()[0]).get_controlled_pawn().set_actor_location(o, False, True)
+            pc(welten()[0]).set_control_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=0.0))
+
+        def h_mess_an():
+            st["dts"] = []
+            st["schub"] = unreal.register_slate_post_tick_callback(lambda dt: st["dts"].append(dt))
+
+        def h_mess_aus(was):
+            def f():
+                unreal.unregister_slate_post_tick_callback(st.pop("schub"))
+                d = sorted(st["dts"][2:])
+                m = sum(d) / len(d)
+                print(f"{TAG} Leistung {S} {was}: im Schnitt {1 / m:.0f} Bilder/s, langsamste 5 % {1 / d[int(len(d) * 0.95) - 1]:.0f} ({len(d)} Bilder)")
+            return f
+
+        def h_fund():
+            for i in (-1, 0, 1):
+                for j in (-1, 0, 1):
+                    if (i, j) != (0, 0):
+                        h_setzen("foundation", unreal.Transform(location=h_feld(i, j)), None)
+
+        def h_waende0():
+            st["h_w"] = {}
+            for n, (i, j, dx, dy) in enumerate(h_rand()):
+                f = naechstes("foundation", h_feld(i, j), 5.0)
+                tf = nach(f, "WallSocket", dx, dy)
+                st["h_w"][(i, j, dx, dy)] = tf
+                h_setzen(h_formen(n), tf, f)
+
+        def h_formen(n):
+            return ("doorway", "wallwindow", "wall")[n % 3]
+
+        def h_decken():   # außen auf den Wänden, das Mittelfeld danach an der Nachbardecke
+            st["h_d"] = {}
+            for n, ((i, j, dx, dy), tf) in enumerate(st["h_w"].items()):
+                if (i, j) not in st["h_d"]:
+                    a = naechstes(h_formen(n), tf.translation, 5.0)
+                    if a:
+                        d_tf = nach(a, "CeilingSocket", -dx, -dy)
+                        st["h_d"][(i, j)] = d_tf
+                        h_setzen("ceiling", d_tf, a)
+
+        def h_mitte():
+            a = naechstes("ceiling", st["h_d"][(-1, 0)].translation, 5.0) if (-1, 0) in st["h_d"] else None
+            if a:
+                h_setzen("ceiling", nach(a, "CeilingSocket", 300, 0), a)
+
+        def h_waende1():
+            st["h_o"] = {}
+            for n, (key, tf) in enumerate(st["h_w"].items()):
+                a = naechstes(h_formen(n), tf.translation, 5.0)
+                if a:
+                    o_tf = min(punkte(a, "WallSocket"), key=lambda t: (t.translation - tf.translation - unreal.Vector(0, 0, 300)).length())
+                    st["h_o"][key] = o_tf
+                    h_setzen(h_formen(n), o_tf, a)
+
+        def h_dach():   # Oberkante Ost und West, je Feld ein Dach, danach eine zweite Reihe die Schräge hinauf
+            st["h_r"] = []
+            for key, tf in st["h_o"].items():
+                if abs(key[2]) == 150 and abs(key[0] * 300 + key[2]) > 300:
+                    a = naechstes(h_formen(list(st["h_w"]).index(key)), tf.translation, 5.0)
+                    if a:
+                        r_tf = min(punkte(a, "RoofSocket"), key=lambda t: (t.translation - st["fund_ort"]).length())
+                        st["h_r"].append(r_tf)
+                        h_setzen("roof", r_tf, a)
+
+        def h_dach2():
+            for tf in st["h_r"]:
+                a = naechstes("roof", tf.translation, 5.0)
+                hinauf = [t for t in punkte(a, "RoofSocket") if t.translation.z > a.get_actor_location().z + 200] if a else []
+                if hinauf:
+                    h_setzen("roof", hinauf[0], a)
+
+        def h_ende():
+            n = sum(len([a for a in unreal.GameplayStatics.get_all_actors_of_class(welten()[0], unreal.load_asset(klasse(f)).generated_class()) if (a.get_actor_location() - st["fund_ort"]).length() < 1200.0])
+                    for f in ("foundation", "wall", "wallwindow", "doorway", "ceiling", "roof"))
+            print(f"{TAG} Leistung {S}: Haus aus {n} Teilen steht ({st.get('h_ok', 0)} FinishBuild erfolgreich)")
+            soll(n >= 40, f"Haus {S} ist vollständig genug zum Messen: {n} Teile")
+
+        if TEIL == "leistung":
+            if S not in ("Holz", "Stein"):
+                raise RuntimeError(f"{TAG}: leistung Holz oder Stein")
+            STEPS = [(4.0, lambda: grund(S)), (4.2, h_stellen), (7.0, h_mess_an), (10.0, h_mess_aus("ohne Haus")), (10.2, h_fund), (11.2, h_waende0), (12.2, h_decken), (13.2, h_mitte), (14.2, h_waende1), (15.2, h_dach), (15.7, h_dach2),
+                     (16.2, h_stellen), (19.0, h_mess_an), (22.0, h_mess_aus("mit Haus")), (22.2, h_ende), (22.5, None)]
     elif TEIL == "leiste":   # 01.11. S7even: unter der Schnellleiste nur der Name des aktiven Platzes (Tools/fix_hotbar_namen.mjs)
         def l_fuellen():
             w = welten()[0]
@@ -745,24 +1543,52 @@ else:
                                                                  amount=1, charges=-1, durability=-1.0, decay=-1.0, world_context=w))
             pc(w).get_controlled_pawn().get_editor_property("HotbarContainer").call_method("TryAddItem", (it,))
 
-        def l_pruef():
-            hud = pc(welten()[0]).get_hud().get_editor_property("HUD")
-            slots = hud.get_editor_property("HotBar").get_editor_property("ItemSlotsBox").get_editor_property("ItemSlots")
-            voll = next(i for i, s in enumerate(slots) if s.get_editor_property("ItemData").export_text().find(gegenstand("wallwindowarc", "Holz")) >= 0)
-            names = hud.get_editor_property("WBP_AshHotbarLabels").get_editor_property("Names")
-            for aktiv, soll_text in ((voll, True), ((voll + 1) % 9, False)):
-                hud.call_method("UpdateSelectedHotbarSlot_BPI", (aktiv,))
-                hud.call_method("AshAktiverName")
-                texte = [str(n.get_text()) for n in names]
+        def l_hud():
+            return pc(welten()[0]).get_hud().get_editor_property("HUD")
+
+        def l_waehle(versatz):   # echter Weg wie die Taste 1-9. 02.11.: Die Prüfung rief AshAktiverName vorher selbst auf und übersah, dass der Takt alle Namen wieder hinschrieb
+            def f():
+                slots = l_hud().get_editor_property("HotBar").get_editor_property("ItemSlotsBox").get_editor_property("ItemSlots")
+                st["voll"] = next(i for i, s in enumerate(slots) if s.get_editor_property("ItemData").export_text().find(gegenstand("wallwindowarc", "Holz")) >= 0)
+                man = next(c for c in pc(welten()[0]).get_components_by_class(unreal.ActorComponent) if c.get_class().get_name().startswith("BP_PlayerManagerComponent"))
+                man.call_method("TryToSelectHotbarSlot_Server", ((st["voll"] + versatz) % 9,))
+            return f
+
+        def l_lies(versatz, soll_text):   # nach mehr als einem Takt von SlowTick (0,5 s)
+            def f():
+                aktiv = (st["voll"] + versatz) % 9
+                texte = [str(n.get_text()) for n in l_hud().get_editor_property("WBP_AshHotbarLabels").get_editor_property("Names")]
                 print(f"{TAG} aktiv {aktiv}: {texte}")
                 soll(all(t == "" for i, t in enumerate(texte) if i != aktiv), f"aktiv {aktiv}: alle anderen Namen leer")
                 soll(bool(texte[aktiv]) == soll_text, f"aktiv {aktiv}: Name {'da' if soll_text else 'leer (leerer Platz)'}")
-            hud.call_method("UpdateSelectedHotbarSlot_BPI", (voll,))
-            hud.call_method("AshAktiverName")
-            unreal.SystemLibrary.execute_console_command(welten()[0], "Shot showui")
+            return f
 
-        STEPS = [(4.0, l_fuellen), (5.0, l_pruef), (6.5, None)]
-    elif TEIL == "kisten":   # 28.10. S7even: je Stufe eine Kiste mit allen Teilen, höhere Stückzahlen (place_bau_kisten.py)
+        STEPS = [(4.0, l_fuellen), (5.0, l_waehle(0)), (6.5, l_lies(0, True)), (6.7, lambda: unreal.SystemLibrary.execute_console_command(welten()[0], "Shot showui")), (7.0, l_waehle(1)), (8.5, l_lies(1, False)), (9.0, None)]
+    elif TEIL == "steinbank":   # 02.11. Handtest Punkt 3: Stein-Weideteile erst ab Holz 2 (Stufe 1: Steinmetzbank leer), Kontrollbild des Fensters mit den Symbolen
+        WEIDE = ("Ash_Recipe_Zaun_Stein", "Ash_Recipe_ZaunTor_Stein", "Ash_Recipe_ZaunPfosten_Stein", "Ash_Recipe_Build_Stone_Wall")
+        B_PROF = unreal.load_asset("/Game/Ash/Systems/Crafting/AC_AshProfessions").generated_class()
+
+        def b_kennt(erwartet):
+            def f():
+                p_ = pc(welten()[0]).get_controlled_pawn().get_component_by_class(B_PROF)
+                for n in WEIDE:
+                    soll(bool(p_.call_method("KnowsRecipe", (unreal.Name(n),))) == erwartet, f"{n}: gelernt {not erwartet and 'nein' or 'ja'} bei Holz {2 if erwartet else 1}")
+            return f
+
+        def b_stufe2():
+            w = welten()[0]
+            unreal.SystemLibrary.execute_console_command(w, "ke * AshTestBeruf Holz 2", pc(w))
+
+        def b_oeffnen():
+            w = welten()[0]
+            bank = next(a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor) if a.get_actor_label() == "V2_Steinmetzbank")
+            unreal.GameplayStatics.get_player_pawn(w, 0).set_actor_location_and_rotation(bank.get_actor_location() + bank.get_actor_right_vector() * -200.0 + unreal.Vector(0, 0, 120), unreal.Rotator(roll=0, pitch=0, yaw=bank.get_actor_rotation().yaw + 90), False, True)
+            bank.call_method("TryInteract_BPI", (True, pc(w)))
+
+        BILD = lambda: unreal.SystemLibrary.execute_console_command(welten()[0], "Shot showui")
+        STEPS = ([(6.0, b_kennt(False)), (6.2, b_oeffnen), (8.0, BILD), (9.5, None)] if "leer" in sys.argv   # Stufe 1: Fenster der Steinmetzbank mit leerer Liste
+                 else [(6.0, b_kennt(False)), (6.2, b_stufe2), (9.0, b_kennt(True)), (9.2, b_oeffnen), (11.0, BILD), (12.5, None)])
+    elif TEIL == "kisten":   # 28.10. S7even: je Stufe eine Kiste mit allen Teilen, höhere Stückzahlen (Inhalt Tools/gen_build_items.py)
         def s_kisten():
             w = welten()[0]
             for kenn, stufe in (("Bau_Stroh", "Prim"), ("Bau_Holz", "Holz"), ("Bau_Stein", "Stein")):
@@ -790,18 +1616,27 @@ else:
     else:
         raise RuntimeError(f"{TAG}: unbekannter Teil {TEIL}")
     VORHER = cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"]))
-    cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 2 if TEIL == "koop" else 1, "PlayNetMode": "PIE_ListenServer"})))
+    SPIELER = 2 if TEIL in ("koop", "koopbau") or "koop" in sys.argv[2:] else 1
+    cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": SPIELER, "PlayNetMode": "PIE_ListenServer"})))
+
+    def bereit():   # Karte geladen, jede Welt hat ihre Figur: zwei Spieler brauchen dafür je nach Karte verschieden lang
+        ws = unreal.EditorLevelLibrary.get_pie_worlds(False)
+        return len(ws) >= SPIELER and all(pc(w) and pc(w).get_controlled_pawn() for w in ws)
 
     def aufraeumen():
         if "schub" in st:
             unreal.unregister_slate_post_tick_callback(st.pop("schub"))
         cfg.call_method("SetSectionProperties", (*SEC, VORHER))
         for a in [a for a in eas.get_all_level_actors() if "AshPruefHaus" in [str(x) for x in a.tags]]:
-            eas.destroy_actor(a)
+            unreal.SystemLibrary.execute_console_command(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), "TRANSACTION UNDO")
 
     def takt(dt):
         try:
             st["t"] += dt
+            if "bereit" not in st:   # ab hier zählt die Zeit der Schritte; nach einer Minute Warten läuft die Prüfung trotzdem los und meldet den Fehler
+                if st["t"] < 60.0 and not bereit():
+                    return
+                st["bereit"], st["t"] = True, 0.0
             if st["i"] >= len(STEPS):
                 if not les.is_in_play_in_editor():
                     unreal.unregister_slate_post_tick_callback(h)

@@ -2,6 +2,7 @@
 # die noch ein ESRPG-Symbol zeigen, bekommen ein Symbol aus einem echten Modell. Tote ESRPG-Zeilen bleiben (Abbau, Entscheidung 0009).
 # Aufruf (Ash-Editor offen, kein Play):
 #   ue_remote.py "G:/Game/Tools/symbole_esrpg.py render [Zeile,Zeile]" --timeout 900   rendert und importiert nach /Game/Ash/UI/Icons
+#   ue_remote.py "G:/Game/Tools/symbole_esrpg.py kleidung [Zeile,Zeile]" --timeout 900  Kleidung aus ash_kleidung.csv von vorn neu
 #   ue_remote.py "G:/Game/Tools/symbole_esrpg.py tabelle [--dry]"                       trägt alles ein, was ein Symbol hat
 import os
 import sys
@@ -25,9 +26,9 @@ FARBEN = {"Feuerstein": (0.05, 0.05, 0.06), "Kohle": (0.012, 0.012, 0.012), "San
           "Leder": (0.20, 0.12, 0.07), "Fell": (0.05, 0.035, 0.025), "Faul": (0.05, 0.04, 0.03), "Wolle": (0.16, 0.14, 0.11), "Verband": (0.62, 0.58, 0.50)}
 MODELLE = {
     "Component_Wood": RES + "SM_AshHolz_Weich", "Ash_Wood_Oak": RES + "SM_AshHolz_Hart", "Ash_Wood_Ash": RES + "SM_AshHolz_Esche",
-    "Ash_Stick": "/Game/Vendor/MAEOakForest/Meshes/Environments/Sticks/SM_Oak_Stick_a", "Component_Plank": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/WoodPlanks/S_WoodPlanks_02",
+    "Ash_Stick": "/Game/Vendor/MAEOakForest/Meshes/Environments/Sticks/SM_Oak_Stick_a",   # Component_Plank kommt aus Tools/blender/make_planke_symbol.py
     "Component_Fiber": "/Game/Vendor/ModularLostRuinKit/Models/Nature/Foliage/SM_Fol_Grass_Hay_Set1", "Ash_Straw": "/Game/Vendor/Windmills/Meshes/SM_HayBale01",
-    "Component_Clay": RES + "SM_AshClay", "Component_Flint": ART + "StoneOre_Mesh@Feuerstein", "Component_Coal": RES + "SM_AshClay@Kohle",
+    "Component_Clay": RES + "SM_AshClay", "Component_Flint": ART + "StoneOre_Mesh@Feuerstein", "Component_Coal": MGE + "3D_Assets/CoalA/SM_CoalA@Kohle",
     "Component_Sand": RES + "SM_AshClay_Mound@Sand", "Ash_Resin": RES + "SM_AshClay@Harz",
     "Ash_ClayJug": JUG, "Ash_ClayJug_Raw": JUG + "@Ton", "Component_Jar": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Jars/S_SpecimenJar", "Component_Glass": "/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Glassware_004",
     "Component_Ancientknowledge": FI + "SM_Scroll_01", "Usable_Scrollofknowledge": FI + "SM_Scroll_02", "Usable_Bookofknowledge": FI + "SM_Book_01",
@@ -41,8 +42,22 @@ MODELLE = {
     "Ash_Build_Trog": MGE + "3D_Assets/OldWoodenTrough/SM_OldWoodenTrough", "Ash_Build_Stall": "/Game/Ash/Systems/Farming/Stall/SM_AshStall_Demo",
 }
 modus = sys.argv[1] if len(sys.argv) > 1 else ""
-if modus == "render":
-    nur = sys.argv[2].split(",") if len(sys.argv) > 2 else list(MODELLE)
+if modus == "kleidung":
+    import csv
+    kleidung = {r["row"]: r["mesh"] + ("@" + r["material"] if r["material"] else "") for r in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_kleidung.csv", encoding="utf-8-sig", errors="replace"))}
+    MODELLE.update(kleidung)
+    os.environ["ASH_ICON_YAW"] = "55"
+    os.environ["ASH_ICON_MITTIG"] = "1"
+elif modus == "render":   # der Editor behält die Umgebung zwischen zwei Aufrufen
+    os.environ.pop("ASH_ICON_YAW", None)
+    os.environ.pop("ASH_ICON_MITTIG", None)
+if modus in ("render", "kleidung"):
+    nur = sys.argv[2].split(",") if len(sys.argv) > 2 else list(kleidung if modus == "kleidung" else MODELLE)
+    os.environ.pop("ASH_ICON_EINE_SEITE", None)
+    os.environ.pop("ASH_FILL", None)
+    if all(z.endswith("_Hands") for z in nur):
+        os.environ["ASH_ICON_EINE_SEITE"] = "1"
+        os.environ["ASH_FILL"] = "0.6"   # die Mitte sitzt bei der halben Bildfläche nicht genau, mit 0.85 wurden Stulpen angeschnitten
     eal, at = unreal.EditorAssetLibrary, unreal.AssetToolsHelpers.get_asset_tools()
     for name, farbe in FARBEN.items():
         pfad = BUEHNE + name
@@ -59,18 +74,19 @@ if modus == "render":
         auftraege.append(f"{z}={modell}@{mat}" if mat else f"{z}={modell}")
     # auf L_AshTests_V2 deckt der Himmel die Aufnahme: nur das Modell zeichnen, Belichtung und Bühne wie Kapitel 16
     os.environ["ASH_ICON_NUR_MODELL"] = "1"
-    os.environ["ASH_EXPOSURE"] = "12"
+    os.environ["ASH_EXPOSURE"] = sys.argv[3] if len(sys.argv) > 3 else "12"   # dritte Angabe: Belichtung für dunkle Stücke
     sys.argv = ["render_icons.py", ",".join(auftraege)]
     src = open("G:/Game/Tools/render_icons.py", encoding="utf-8").read()
     src = src.replace("stage = unreal.Vector(0.0, -400000.0, 20000.0)", "stage = unreal.Vector(0.0, 0.0, 30000.0)")
     exec(src)
 elif modus == "png":
     # Symbole aus Blender (Tools/blender/make_schnur_symbol.py): nur den Import von render_icons.py verwenden
+    namen = sys.argv[2].split(",") if len(sys.argv) > 2 else ("Ash_PlantString", "Ash_Sinew", "Ash_Feather")
     sys.argv = ["render_icons.py", "--keine"]
     os.environ["ASH_ICON_NUR_MODELL"] = "1"
     src = open("G:/Game/Tools/render_icons.py", encoding="utf-8").read()
     exec(src.split("jobs = [(r[")[0] + src[src.index("def import_png"):src.index("done, failed = [], []")])
-    for z in ("Ash_PlantString", "Ash_Sinew", "Ash_Feather"):
+    for z in namen:
         print(TAG, z, import_png(f"{OUT}/T_AshIcon_{z}.png", f"T_AshIcon_{z}"))
 elif modus == "tabelle":
     HERE = "G:/Game/Tools/ash_tables"
@@ -94,11 +110,9 @@ elif modus == "tabelle":
 
     fremd = lambda s: "/Game/Ash/UI/Icons/" not in s
     fertig = {z for z in MODELLE if hat(z)} | {z for z, r in items.before.items() if fremd(r["Icon"]) and hat(z)}   # auch fertige Symbole, die nie eingetragen wurden (Schlafrolle, Kleidung)
-    fertig.discard("Ash_Cloth_Rogue_HeadB")   # Kapuzen-Modell rendert leer (0 % gedeckt): nimmt das Symbol der anderen Schurkenkapuze
     for z in sorted(fertig):
         if z in items.before:
             setze(items, z, ref(z))
-    setze(items, "Ash_Cloth_Rogue_HeadB", ref("Ash_Cloth_Rogue_Head"))
     # Rezepte zeigen das Symbol ihres ersten Ergebnisses; Bauzeilen das Symbol ihres Gegenstands (gleiche Zeile oder Ash_Build_<Name>)
     jetzt = {z: (ref(z) if z in fertig else r["Icon"]) for z, r in items.before.items()}
     for name, r in bps.before.items():

@@ -5,10 +5,10 @@ Bitte zu jedem Punkt kurz „passt“ oder was stört. Einstellungen dazu: Anlei
 
 ## Vorbereitung
 
-- Karte **`L_AshTests`** öffnen, Raum **„Ernte“**. Dort stehen die Test-Eiche (`Ash_Test_Eiche`) und 9 m daneben die Test-Fichte
+- Karte **`L_AshTests_V2`** öffnen, **Hof 4 Rohstoffe**. Dort stehen die Test-Eiche (`Ash_Test_Eiche`) und 9 m daneben die Test-Fichte
   (`Ash_Test_Fichte`).
-- Steinbeil und Stahlbeil liegen auf dem Waffen-Tisch. Erst mit dem **Steinbeil** fällen, beim zweiten Baum mit dem **Stahlbeil**.
-- Buche ansehen: `Content/Ash/Items/Resources/BP_AshTree_Beech_02` in den Raum ziehen. **Karte danach nicht speichern** (oder die Buche
+- Steinbeil und Stahlbeil liegen auf dem Waffen-Tisch in Hof 2 Waffen. Erst mit dem **Steinbeil** fällen, beim zweiten Baum mit dem **Stahlbeil**.
+- Buche ansehen: `Content/Ash/Items/Resources/BP_AshTree_Beech_02` in den Hof ziehen. **Karte danach nicht speichern** (oder die Buche
   vorher wieder löschen) – die Testkarte hat noch Änderungen aus anderen Chats.
 - Neu seit heute: echte Modelle. Eiche und Fichte sehen aus wie vorher, aber mit neuen Stümpfen; die Buche hat ein neues Modell.
 
@@ -59,8 +59,8 @@ Bitte zu jedem Punkt kurz „passt“ oder was stört. Einstellungen dazu: Anlei
 
 ## 6. Äste, Holz am Boden, Totholz (17.10.)
 
-Ort: Testfläche **„Wald“** auf `L_AshTests` (westlich vom Wasserraum, bei der Notiz „wald hier“). Vorne je Baumart/Größe ein Baum mit blauem
-Schild, davor eine Reihe Totholz (Tanne, Kiefer, 2 Kirsch-Stücke) und drei Äste, dahinter ein kleiner gemalter Mischwald mit Ästen und Totholz.
+Ort: Testfläche **„Wald“** auf `L_AshTests_V2`, Hof 4 Rohstoffe. Vorne je Baumart/Größe ein Baum mit blauem
+Schild, davor eine Reihe Totholz (Tanne, Kiefer, 2 Kirsch-Stücke) und drei Äste. Der gemalte Mischwald (30 Foliage-Instanzen, seit 01.11.) steht im selben Hof westlich der Baumreihe: Schild „Gemalter Mischwald (Foliage)“, Prüfpunkt `V2_rohstoffe_Wald_P`.
 
 | Nr. | Was tun | Worauf achten | Ergebnis |
 |---|---|---|---|

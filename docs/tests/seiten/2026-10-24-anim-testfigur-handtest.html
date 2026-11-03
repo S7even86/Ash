@@ -64,7 +64,7 @@ textarea { font: inherit; font-size: 15px; width: 100%; min-height: 40px; resize
 <div class="seite">
   <header class="kopf">
     <h1>Handtest Schwert-Testfigur</h1>
-    <p>Stand 24.10. Je Punkt ein Urteil, bei „falsch“ bitte kurz notieren, was du siehst. Alles wird sofort gespeichert, ich lese es danach aus. Bedienung: Anleitung §51; die Test-Figur bekommst du auf L_AshTests über den Kasten in der Test-Ecke östlich vom Start.</p>
+    <p>Stand 24.10. Je Punkt ein Urteil, bei „falsch“ bitte kurz notieren, was du siehst. Alles wird sofort gespeichert, ich lese es danach aus. Bedienung: Anleitung §51; die Test-Figur bekommst du auf L_AshTests_V2 über den Kasten am Tor in Hof 2 Waffen.</p>
     <div class="stand" aria-live="polite">
       <div class="leiste" aria-hidden="true"><span id="fortschritt"></span></div>
       <span class="chip" id="z-offen">15 offen</span>
@@ -89,14 +89,14 @@ const BEREICHE = [
     { nr: 13, ort: "echte Figur", wie: "Sprinten, dann Sprint loslassen", soll: "Das Schwert bleibt in der Hand." },
     { nr: 14, ort: "echte Figur", wie: "Mit gezogenem Schwert stehen, von der Seite ansehen", soll: "Kein Bauch mehr. Wirkt es zu steif oder noch zu rund, notiere das (Stellknopf AUFRICHTEN)." } ] },
   { titel: "Test-Figur bedienen", hinweis: "", punkte: [
-    { nr: 1, ort: "L_AshTests, Test-Ecke östlich vom Start (blaues Schild „Animations-Test“)", wie: "In den Kasten laufen", soll: "Die Karte lädt neu, du spielst die Test-Figur, das Schwert liegt in der Schnellleiste." },
+    { nr: 1, ort: "L_AshTests_V2, Tor in Hof 2 Waffen (blaues Schild „Animations-Test“)", wie: "In den Kasten laufen", soll: "Die Karte lädt neu, du spielst die Test-Figur, das Schwert liegt in der Schnellleiste." },
     { nr: 2, ort: "überall", wie: "Schwert ziehen, Bild auf mehrmals drücken", soll: "Oben steht „Satz N: Name“, dazu die geliehenen Teile; die Haltung wechselt sofort." },
     { nr: 3, ort: "überall", wie: "Bild ab", soll: "Ein Satz zurück; nach Satz 1 kommt Satz 18." },
     { nr: 9, ort: "danach", wie: "Play beenden und neu starten", soll: "Wieder die normale Spielfigur, Schwert-Kampf wie vorher (Satz 1)." } ] },
-  { titel: "Je Satz durchspielen", hinweis: "auf der Wiese", punkte: [
-    { nr: 4, ort: "Wiese", wie: "Je Satz: stehen, gehen (Gehen-Taste), laufen, sprinten, seitwärts, rückwärts", soll: "Die Beine passen zur Richtung, kein Rutschen. Jeder Satz läuft im Tempo seines Pakets." },
-    { nr: 5, ort: "Wiese", wie: "Je Satz: Linksklick 4×, Rechtsklick 3×, Sprint + Linksklick", soll: "Vier leichte und drei schwere Hiebe des Satzes, dazu der Lauf-Angriff." },
-    { nr: 6, ort: "Wiese", wie: "Je Satz: Strg halten (Block), wegstecken, ziehen", soll: "Block-Haltung und Ziehen aus dem Satz, oder aus BCD, wenn geliehen." } ] },
+  { titel: "Je Satz durchspielen", hinweis: "auf L_AshTests_V2", punkte: [
+    { nr: 4, ort: "L_AshTests_V2", wie: "Je Satz: stehen, gehen (Gehen-Taste), laufen, sprinten, seitwärts, rückwärts", soll: "Die Beine passen zur Richtung, kein Rutschen. Jeder Satz läuft im Tempo seines Pakets." },
+    { nr: 5, ort: "L_AshTests_V2", wie: "Je Satz: Linksklick 4×, Rechtsklick 3×, Sprint + Linksklick", soll: "Vier leichte und drei schwere Hiebe des Satzes, dazu der Lauf-Angriff." },
+    { nr: 6, ort: "L_AshTests_V2", wie: "Je Satz: Strg halten (Block), wegstecken, ziehen", soll: "Block-Haltung und Ziehen aus dem Satz, oder aus BCD, wenn geliehen." } ] },
   { titel: "Griff und Haltung", hinweis: "", punkte: [
     { nr: 7, ort: "Satz 6 (9CG)", wie: "Schwert in der Hand ansehen", soll: "Die Klinge liegt wie im 9CG-Paket (eigener Griff)." },
     { nr: 8, ort: "Sätze 7, 9, 10 (Essential, Flexible, Quaternius)", wie: "Schwert in der Hand ansehen", soll: "Griff geschätzt (BCD-Griff). Notiere, wo die Klinge falsch zeigt." },

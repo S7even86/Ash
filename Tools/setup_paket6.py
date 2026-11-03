@@ -220,7 +220,7 @@ for bp_path, comp_path, comp_name in ATTACH:
 # Testkarte: Spielmodus BP_AshGameMode (sonst gäbe es dort keinen Wettermanager). Nur wenn sie gerade offen ist;
 # das Tal stellt Tools/setup_valley.py um.
 world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
-if world.get_path_name().startswith("/Game/Ash/Dev/Maps/L_AshTests"):
+if world.get_path_name().split(".")[0] == "/Game/Ash/Dev/Maps/L_AshTests":   # genau vergleichen: der Name passt sonst auch auf L_AshTests_V2, dort käme ein zweiter Himmels-Treiber dazu
     gm = unreal.load_asset("/Game/Ash/Core/BP_AshGameMode").generated_class()
     ws = world.get_world_settings()
     if ws.get_editor_property("default_game_mode") != gm:

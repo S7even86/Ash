@@ -110,7 +110,7 @@ figcaption {{ font-size: 13px; color: var(--mute); }}
 <main>
   <h1>Kleidung Handtest</h1>
   <div class="vorwort">
-    <p>18 Punkte auf L_AshTests an der Test-Kiste „Kleidung“. Die Play-Prüfungen vom 25.10. (anlegen, fremd, alle acht Stücke) waren grün; hier geht es um Aussehen, Bewegung, Kampf, Ich-Sicht, Koop.</p>
+    <p>18 Punkte auf L_AshTests_V2 in Hof 1 Kleidung an der Test-Kiste „Kleidung“ neben dem Schneiderhaus. Die Play-Prüfungen vom 25.10. (anlegen, fremd, alle acht Stücke) waren grün; hier geht es um Aussehen, Bewegung, Kampf, Ich-Sicht, Koop.</p>
     <p>Je Punkt ein Urteil, Notiz nur wenn etwas auffällt. Die Tunika-Wahl bleibt auf der Seite „Kleidung Passform“.</p>
   </div>
   <div class="bilder">{bilder}</div>

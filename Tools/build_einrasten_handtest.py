@@ -79,6 +79,7 @@ figcaption {{ font-size: 13px; color: var(--mute); }}
   <div class="vorwort">
     <p>{len(punkte)} Punkte zu deiner Fehlerliste: Säule und Dach einrasten, Bauvorschau, Drehen im Stand, Namen der Schnellleiste. Im Editor-Play testen, das Paket enthält das noch nicht.</p>
     <p>Je Punkt ein Urteil, Notiz nur wenn etwas auffällt.</p>
+    <p><b>Abgeschlossen 02.11.</b> Nachtest zu den Punkten 7, 8 und 10 auf der Seite Bauteile, Punkte 20 bis 22. Hier ist nichts mehr zu tun.</p>
   </div>
   <div class="bilder">{bilder}</div>
   {karten}

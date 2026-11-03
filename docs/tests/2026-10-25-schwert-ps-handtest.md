@@ -5,7 +5,7 @@ er ein schwert in der hand hat“, dazu „Bewegungen komplett, sowie die beiden
 Interaktive Prüfseite mit Urteils-Knöpfen: https://claude.ai/artifact/FFHQHMJHmWpU9H897FymR9 (Urteile im Seitenspeicher, Sammlung `bewertung`)
 Anleitung §50 (Abschnitt „Teil 4“), Bauskripte `Tools/schwert_kampf.py`, `Tools/add_kampf.mjs schwert_steuer`.
 
-Ort für alle Punkte: L_AshTests, Testgelände, Schwert (Eisen) in der Schnellleiste. Vergleich: im Lager `DemoMap_PowerfulSword` (Anleitung §52.2).
+Ort für alle Punkte: L_AshTests_V2, Schwert (Eisen) vom Schwert-Tisch in Hof 2 Waffen in der Schnellleiste, Testpuppe in Hof 3 Kampf. Vergleich: im Lager `DemoMap_PowerfulSword` (Anleitung §52.2).
 Play-Prüfungen 25.10. PASSED: schwert_ps_bew (neu), schwert_lauf_bew, schwert_sprint_bew, schwert_griff_bew, schwert_kampf_bew,
 schwert_rechts_bew, schwert_laden_bew, faust_kombo_bew, normal_bew, stand_ohne_bild_bew, animtest_bew, animtest_alle_bew (Sätze 1 und 19),
 check_weapons nahkampf.
@@ -27,6 +27,6 @@ check_weapons nahkampf.
 | 13 | Lauf-Angriff, Konter, Block | Im Sprint Linksklick; Strg halten; Parade und Linksklick | Unverändert BCD bzw. 9CG, aber mit dem neuen Hand-Griff (PS hält die Klinge 23° anders als BCD). Sieht das Schwert dabei richtig aus? |
 | 14 | Ausweichen mit Schwert | Alt in alle Richtungen | Wie bisher in Ash (nicht aus dem Lager). |
 | 15 | Ohne Schwert unverändert | Schwert wegstecken, laufen, sprinten, bremsen | Wie vorher: 515 cm/s, Drehung in Laufrichtung, kurzes Bremsen, GASP-Bewegung. |
-| 16 | Test-Figur Satz 19 | In der Test-Ecke durch das Tor, Bild auf/ab bis Satz 19 „Powerful Sword“ | Gleich wie die echte Figur; Satz 1 „BCD V3 (bis 25.10. im Spiel)“ zum Vergleich. |
+| 16 | Test-Figur Satz 19 | In Hof 2 Waffen durch das Tor, Bild auf/ab bis Satz 19 „Powerful Sword“ | Gleich wie die echte Figur; Satz 1 „BCD V3 (bis 25.10. im Spiel)“ zum Vergleich. |
 
 Urteile: passt / falsch / später, je Punkt mit Notiz. Offene Frage aus dem Plan: Drehung 540°/s oder sofort (Punkt 7).

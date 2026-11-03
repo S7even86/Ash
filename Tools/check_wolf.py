@@ -7,6 +7,7 @@ einer eigenen Play-Sitzung (Muster check_bandits.py, Sammellauf Tools/check_wolf
   einkreisen 3 Wölfe verteilen sich ums Ziel, beißen abwechselnd                                              (Task 5)
   flucht     verletzter Wolf flieht und beißt nicht mehr                                                      (Task 5)
   kadaver    Tod im Biss -> kein Nachschaden; Todes-Pose; genau ein Kadaver mit Wolf-Modell und Beute-Zeile     (Task 6)
+  nacht      kurzer Teil von revier: Tag leer, Nacht wach, fern schlafend, zurück wieder da
   revier     Nacht, Nähe, Rudelgröße, Schlafen, Überlebende, 2-Tage-Regel, Morgen, Jagd, Morgen im Kampf       (Task 7)
   speichern  Revier-Speicherwerte wach/leer, Wölfe nicht einzeln gespeichert                       (Review)
   koop       zwei Spieler: Mitspieler wird gejagt und sieht Biss, Treffer, Tod, Kadaver                       (Task 8)
@@ -577,6 +578,10 @@ def pack():
     return [w for w in alive(C["WOLF"]) if w.get_distance_to(d) < 6000]
 
 
+def rudel_karte():   # ohne den fest gesetzten Prüfwolf des Materialraums
+    return [w for w in alive(C["WOLF"]) if w.get_actor_label() != "Ash_Mat_Ziel_Wolf"]
+
+
 def r_state(name):
     d, m = den(), actors(C["MANAGER"])[0]
     print(f"{TAG} {name}: Wölfe {len(pack())} (Karte {len(alive(C['WOLF']))}), aktiv {d.get_editor_property('Active')}, "
@@ -584,12 +589,12 @@ def r_state(name):
 
 
 def r_start():
-    st["home"] = host().get_actor_location()
+    st["home"] = at_den(13000)                                   # 130 m: fern (über 100 m, AshFernAbstand; unter 200 m)
     hour(12)
     r_state("Start, Spieler fern, Tag")
-    if alive(C["WOLF"]) or den().get_editor_property("Active"):
+    if rudel_karte() or den().get_editor_property("Active"):
         err("Wölfe/Revier wach, obwohl Tag und kein Spieler nah")
-    put(host(), at_den(-3300))                                   # 33 m: nah (< 45), außer Jagd (> 25)
+    put(host(), at_den(-3300))                                   # 33 m: nah (< 80), außer Jagd (> 25)
     st["max"] = 0
 
     def watch():
@@ -619,8 +624,8 @@ def r_night():
 
 def r_far():
     r_state("Spieler fern")
-    if alive(C["WOLF"]):
-        err(f"{len(alive(C['WOLF']))} Wölfe noch auf der Karte")
+    if rudel_karte():
+        err(f"{len(rudel_karte())} Wölfe noch auf der Karte")
     if den().get_editor_property("DormantAlive") != st["n"]:
         err(f"Revier merkt {den().get_editor_property('DormantAlive')} statt {st['n']} Überlebende")
     put(host(), at_den(-3300))
@@ -693,7 +698,7 @@ def r_dawn_fight():
 
 def r_end():
     r_state("Spieler fern, Morgen")
-    if alive(C["WOLF"]):
+    if rudel_karte():
         err("Wölfe bleiben, obwohl alle Spieler fern sind")
     if st["max"] > 3:
         err(f"bis zu {st['max']} Wölfe gleichzeitig am Revier (PackMax 3)")
@@ -842,7 +847,7 @@ PARTS["speichern"] = [(6.0, s_start), (12.0, s_check), (17.0, s_check_empty), (1
 # Teil heimweg (S7even 10.10.: „er soll zurück gehen“): Spieler läuft mitten in der Jagd weit weg (über DeactivateRadius) -> die
 # Wölfe verschwinden NICHT sofort, sie laufen zum Revier zurück; erst wenn alle daheim sind und keiner mehr jagt, schläft das Revier
 def h_start():
-    st["home"] = host().get_actor_location()
+    st["home"] = at_den(13000)
     print(f"{TAG} heimweg: Start {den().get_distance_to(host()) / 100:.0f} m vom Revier")
     hour(22)
     quiet()
@@ -853,7 +858,7 @@ def h_hunted():
     st["n"] = len(pack())
     if not st["n"] or not any(target(w) == host() for w in pack()):
         err(f"kein jagendes Rudel ({st['n']} Wölfe)")
-    put(host(), st["home"])                                      # weit weg (> DeactivateRadius 80 m, < 160 m)
+    put(host(), st["home"])                                      # weit weg (> DeactivateRadius 100 m, < 200 m)
 
 
 def h_still():
@@ -865,13 +870,14 @@ def h_still():
 
 def h_home():
     r_state("Spieler weg, später")
-    if alive(C["WOLF"]):
-        err(f"{len(alive(C['WOLF']))} Wölfe noch wach, obwohl sie zurück sein müssten")
+    if rudel_karte():
+        err(f"{len(rudel_karte())} Wölfe noch wach, obwohl sie zurück sein müssten")
     if den().get_editor_property("DormantAlive") != st["n"]:
         err(f"Revier merkt {den().get_editor_property('DormantAlive')} statt {st['n']} Überlebende")
 
 
-PARTS["heimweg"] = [(6.0, h_start), (18.0, h_hunted), (21.0, h_still), (50.0, h_home), (50.5, None)]
+PARTS["heimweg"] = [(6.0, h_start), (16.0, h_hunted), (19.0, h_still), (39.0, h_home), (39.5, None)]
+PARTS["nacht"] = [(6.0, r_start), (12.0, r_day_near), (17.0, r_night), (24.0, r_far), (30.0, r_back), (30.5, None)]   # kurz: nachts wach, fern schlafend, zurück wieder da
 
 
 if PART == "daten":

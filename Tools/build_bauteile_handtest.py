@@ -70,7 +70,7 @@ button:focus-visible, input:focus-visible {{ outline: 2px solid var(--akzent); o
 </style>
 <main>
   <h1>Bauteile Handtest</h1>
-  <p class="vorwort">House Forge in drei Stufen (Stroh, Holz, Stein), 131 Teile. {vor}</p>
+  <p class="vorwort">House Forge in drei Stufen (Stroh, Holz, Stein), 125 Teile. {vor}</p>
   <div class="streifen" aria-label="Beispiele je Stufe">{bilder}</div>
   <div class="leiste" id="zahl" aria-live="polite"></div>
   {karten}

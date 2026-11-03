@@ -95,13 +95,14 @@ keine kaputten Zeichen, keine geraden Anführungszeichen in deutschen Texten. �
   vermutlich nur im Umfärbe-Code auf die alte Schrift, `WBP_AshStyleProbe` ist absichtlich alt (Testfenster).
 
 ## Offen
-1. **Einfache Tooltips in Engine-Schrift (Roboto):** Filter-Symbole im Inventar (`WBP_AshInvFilter`), Halskette/Ringe (`WBP_AshFigure`),
-   Reparieren-Knopf (`WBP_AshHUD`), feste Tooltips in `WBP_AshWorkbenchContainer`/`WellContainer`/`WaterStorageContainer`. Lösung: statt
-   `SetToolTipText` ein Ash-Tooltip-Widget (z. B. die umgestellte `UI_DescriptionToolTip`). Nicht gebaut: die Ash-Fenster haben gerade
-   fremde, nicht committete Änderungen, und die Funktionen schreibt `add_windows.mjs` als Ganzes neu.
-2. **Namensfeld der Figur** (`WBP_AshCharacterPick.NameFeld`, Eingabefeld) vermutlich in Roboto; die Datei hat ein anderer Chat offen.
-3. **UI_MainMenu** (ESRPG-Hauptmenü unter dem Ash-Menü): Knopf-Schrift nicht umgestellt (fremde Änderungen offen); später
-   `node Tools/restyle_esrpg_templates.mjs --nur=UI_MainMenu`.
+1. **Einfache Tooltips in Engine-Schrift (Roboto): erledigt 01.11.** Neue Funktion `BFL_AshUI.SetAshTip` zeigt sie über `UI_DescriptionToolTip`.
+   Getauscht: Filter-Symbole im Inventar (`WBP_AshInvFilter`), Halskette/Ringe (`WBP_AshFigure`), Reparieren-Knopf (`WBP_AshHUD`), `BtnFill` in
+   `WellContainer`/`WaterStorageContainer` (`Tools/fix_tooltips_ash.mjs`). `BtnRepair`/`BtnRepairAll` in `WBP_AshWorkbenchContainer` bleiben: Die Knopfzeile ist
+   zugeklappt, ihre Tooltips erscheinen nie. Beim echten Überfahren im Bild gesehen.
+2. **Namensfeld der Figur: erledigt 01.11.** Es war belegt Roboto Bold 24, weil `setup_figur.py` die Schrift von `FVal0` kopierte, das erst zur Laufzeit Ash-Schrift bekommt.
+   Jetzt Source Sans Bold 19, `check_schrift.py` prüft es.
+3. **UI_MainMenu: überholt, nichts zu tun.** Gemessen 01.11. in `L_AshMainMenu`: Startseite ohne Roboto und ohne sichtbare alte Schrift, 76 Felder Oswald, 13 Source Sans.
+   51 Felder in `F_ESRPG` sind versteckt (`UI_GameSettings` und andere). `--nur=UI_MainMenu` tut nichts, `UI_MainMenu` steht in keiner Liste des Skripts.
 4. **Schadenszahlen-Einstellung:** Das Ash-Menü „Schadenszahlen: Aus“ ist nicht angeschlossen; ob Zahlen erscheinen, entscheidet ESRPGs
    `ShowFloatingText` (auf diesem Rechner an). Der Hilfetext sagt „wirkt ab Paket 14“ – dort mit anschließen.
 5. **`check_windows.py` ist veraltet** (Stand 09.10.): erwartet deutsche Titel und Herstellen Fassung 2; Play zeigt die englische Fassung.

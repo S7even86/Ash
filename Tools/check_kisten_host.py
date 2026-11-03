@@ -1,5 +1,7 @@
 # Prüft als Host (wie im Paket): drei Kisten nacheinander öffnen. Welche Kiste zielt/öffnet das Spiel, was steht im Fenster, was in der Kiste?
-# Danach Bilder von Schleifstein und Holz. Speichert nichts, stellt die Play-Einstellung zurück.
+# Weg: Play auf der offenen Karte, per „open“ ins Hauptmenü, Neues Spiel, Los; das Spiel muss auf L_AshTests_V2 landen. Die Karte im Editor wechselt nicht.
+# Speichert nichts, stellt die Play-Einstellung zurück. Urteil: ASH-HOSTKISTE PASSED / FAILED (n Fehler).
+# Aufruf: bash Tools/run_check_tasten.sh Tools/check_kisten_host.py ASH-HOSTKISTE "*Unreal Editor*"
 import json, math, re
 import unreal
 
@@ -15,6 +17,13 @@ PMC = unreal.load_asset(B + "Components/BP_PlayerManagerComponent").generated_cl
 ICC = unreal.load_asset(B + "Components/BP_InteractionComponent").generated_class()
 SCHLEIF = unreal.load_class(None, "/Game/Ash/Items/Grindstone/BP_AshGrindstone.BP_AshGrindstone_C")
 st = {"t": 0.0, "i": 0, "bereit": None, "kisten": []}
+fehler = []
+
+
+def soll(ok, text):
+    print(TAG, "OK" if ok else "FEHLER", text)
+    if not ok:
+        fehler.append(text)
 
 
 def welt():
@@ -61,8 +70,9 @@ def stelle(k, abstand=130):
 def auswahl():
     r = [a for a in unreal.GameplayStatics.get_all_actors_of_class(welt(), KISTE) if str(a.get_editor_property("LootHandle").row_name) != "None" and not a.get_editor_property("LootWasAdded")]
     r.sort(key=lambda a: (0 if "loth" in str(a.get_editor_property("LootHandle").row_name) or "leid" in str(a.get_editor_property("LootHandle").row_name) else 1, a.get_actor_label()))
-    st["kisten"] = [a.get_name() for a in r[:3]]
-    print(TAG, "Auswahl", [(a.get_actor_label(), str(a.get_editor_property("LootHandle").row_name)) for a in r[:3]], "von", len(r))
+    st["kisten"] = [a.get_name() for a in r[:2]]
+    soll(len(r) >= 2, f"mindestens zwei ungeöffnete Kisten ({len(r)})")
+    print(TAG, "Auswahl", [(a.get_actor_label(), str(a.get_editor_property("LootHandle").row_name)) for a in r[:2]], "von", len(r))
 
 
 def ziel(i):
@@ -91,6 +101,7 @@ def lesen(i):
         print(TAG, f"Kiste {i}: offen {off}, Server-Kiste {lc.get_owner().get_actor_label() if lc else None}, Fenster-Kiste {w.get_editor_property('ContainerComponent').get_owner().get_actor_label() if w and w.get_editor_property('ContainerComponent') else None}")
         print(TAG, f"Kiste {i}: Fenster {fenster}")
         print(TAG, f"Kiste {i}: Inhalt  {inhalt(akteur(st['kisten'][i]))}")
+        soll(off and fenster and fenster == inhalt(akteur(st["kisten"][i])), f"Kiste {i}: Fenster zeigt den Inhalt")
     return f
 
 
@@ -139,20 +150,26 @@ def zum_schleifstein():
 
 STEPS = [(0.0, auswahl)]
 t = 0.5
-for i in range(3):
+for i in range(2):
     STEPS += [(t, ziel(i)), (t + 1.5, oeffnen(i)), (t + 4.0, lesen(i)), (t + 4.3, zu)]
     t += 6.0
-STEPS += [(t, zum_schleifstein), (t + 1.0, None)]
+STEPS += [(t, None)]
 VORHER = cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "PlayNetMode"]))
 cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 1, "PlayNetMode": "PIE_Standalone"})))
 MAIN_CLS = unreal.load_asset("/Game/Ash/UI/Menus/WBP_AshMainMenu").generated_class()
-KARTE_VORHER = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_path_name().split(".")[0]
-les.load_level("/Game/Ash/World/Maps/L_AshMainMenu")
 
 
 def menue(dt):   # wie im Paket: Hauptmenü -> Neues Spiel -> Los; True, sobald die Testkarte steht
     w = unreal.EditorLevelLibrary.get_pie_worlds(False)
     if not w:
+        return False
+    if "open" not in st:
+        st["open"] = True
+        unreal.SystemLibrary.execute_console_command(w[0], "open L_AshMainMenu")
+        return False
+    if "MainMenu" in w[0].get_name():
+        st["im_menue"] = True
+    if not st.get("im_menue"):
         return False
     st["warte"] = st.get("warte", 0.0) + dt
     if "MainMenu" in w[0].get_name():
@@ -170,8 +187,8 @@ def menue(dt):   # wie im Paket: Hauptmenü -> Neues Spiel -> Los; True, sobald 
     if not unreal.GameplayStatics.get_player_pawn(w[0], 0):
         return False
     st["karte"] = st.get("karte", 0.0) + dt
-    if st["karte"] > 15.0:
-        print(TAG, "Welt", w[0].get_name())
+    if st["karte"] > 6.0:
+        soll("L_AshTests_V2" in w[0].get_name(), f"Neues Spiel landet auf der Testkarte ({w[0].get_name()})")
         return True
     return False
 
@@ -182,8 +199,7 @@ def takt(dt):
             if not les.is_in_play_in_editor():
                 unreal.unregister_slate_post_tick_callback(h)
                 cfg.call_method("SetSectionProperties", (*SEC, VORHER))
-                les.load_level(KARTE_VORHER)
-                print(f"{TAG} PASSED (0 Fehler)")
+                print(f"{TAG} {'PASSED' if not fehler else 'FAILED'} ({len(fehler)} Fehler)")
             return
         if st["bereit"] is None:
             if menue(dt):
@@ -196,7 +212,7 @@ def takt(dt):
         st["i"] += 1
         fn() if fn else les.editor_request_end_play()
     except Exception as e:
-        print(f"{TAG} FEHLER Ausnahme: {e}")
+        soll(False, f"Ausnahme: {e}")
         st["i"] = len(STEPS)
         les.editor_request_end_play()
 

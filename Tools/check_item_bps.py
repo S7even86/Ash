@@ -154,15 +154,16 @@ if "--table" not in sys.argv:
     spawned = []
     for a in unreal.GameplayStatics.get_all_actors_with_tag(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), unreal.Name("AshPruefItemBP")):
         eas.destroy_actor(a)   # Reste eines abgebrochenen Laufs
-    for i, (row, p) in enumerate(list(STATIONS.items()) + [("Building_Workbench", STATIONS.get("Building_Workbench"))]):
-        if p is None:
-            continue
-        a = eas.spawn_actor_from_class(unreal.load_asset(p["bp"]).generated_class(), unreal.Vector(2400.0 + 350.0 * i, 2600.0, 100.0), unreal.Rotator(0, 0, 0))
-        a.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=bdt, row_name=row))
-        built = i < len(STATIONS)
-        a.set_editor_property("Built", built)
-        a.tags = [unreal.Name("AshPruefItemBP"), unreal.Name(f"AshPruefItemBP_{row}{'' if built else '#vorschau'}")]
-        spawned.append(a)
+    with unreal.ScopedEditorTransaction("AshPruefung"):
+        for i, (row, p) in enumerate(list(STATIONS.items()) + [("Building_Workbench", STATIONS.get("Building_Workbench"))]):
+            if p is None:
+                continue
+            a = eas.spawn_actor_from_class(unreal.load_asset(p["bp"]).generated_class(), unreal.Vector(2400.0 + 350.0 * i, 2600.0, 100.0), unreal.Rotator(0, 0, 0))
+            a.set_editor_property("BuildingObjectHandle", unreal.DataTableRowHandle(data_table=bdt, row_name=row))
+            built = i < len(STATIONS)
+            a.set_editor_property("Built", built)
+            a.tags = [unreal.Name("AshPruefItemBP"), unreal.Name(f"AshPruefItemBP_{row}{'' if built else '#vorschau'}")]
+            spawned.append(a)
 
     def check_stations():
         for w in unreal.EditorLevelLibrary.get_pie_worlds(False):
@@ -281,8 +282,8 @@ if "--table" not in sys.argv:
         if st["i"] >= len(STEPS):
             if not les.is_in_play_in_editor():
                 unreal.unregister_slate_post_tick_callback(h)
-                for a in spawned:
-                    eas.destroy_actor(a)
+                if spawned:   # Rückgängig nimmt die Prüfobjekte samt Markierung „ungespeichert“ der Karte zurück
+                    unreal.SystemLibrary.execute_console_command(unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), "TRANSACTION UNDO")
                 cfg.call_method("SetSectionProperties", (*SEC, json.dumps(before)))
                 print(f"{TAG} {'PASSED' if not errs else 'FAILED'} ({len(errs)} Fehler)")
             return

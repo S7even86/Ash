@@ -1,7 +1,7 @@
 """Vorplatzierte Bauobjekte der ESRPG-Elternklassen gegen die Ash-Kindklassen tauschen (Durchsicht 07.10., Befund 3):
 die Bautabelle gibt z. B. der Werkbank der Testkarte das neue Modell, Kollision/Stützpunkte/Skelett-Werkzeuge blieben aber
 die der Elternklasse. Je Actor der genauen Elternklasse mit dem Plan-Handle (Tools/building_meshes_plan.py): Kind an gleicher
-Stelle, übernommen werden Lage, Größe, BuildingObjectHandle, Built, Tags, Name, Ordner (wie Tools/swap_campfires.py).
+Stelle, übernommen werden Lage, Größe, BuildingObjectHandle, Built, Tags, Name, Ordner.
 Nur die GELADENE Karte, speichert NICHT (Karten gehören S7even, Entscheidungen e4/e9) – danach selbst speichern.
 Aufruf: Tools/ue_remote.py G:/Game/Tools/swap_placed_buildings.py --timeout 120   (Editor offen, kein Play)"""
 import unreal

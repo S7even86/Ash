@@ -13,7 +13,7 @@ exec(lsrc[lsrc.index("FLACH, TIEF"):lsrc.index("def farbe(h):")])
 ORDNER = "Rohstoffe"
 MENGE = 2.5                                                # Faktor auf die Gruppenzahl der Tabelle
 B = "/Game/Ash/Items/Resources/BP_Ash"
-SPERRE = [(-48, -8, -221, -150), (-65, 85, -149, -115)]    # Wolfsfeld, Kampfstrecke (x0, x1, y0, y1 in m)
+SPERRE = [(-48, -8, -221, -150), (-65, 85, -149, -115), (108, 151, -32, 32)]    # Wolfsfeld, Kampfstrecke, Zucht-Gehege (x0, x1, y0, y1 in m)
 for f in R.values():
     r = f.get("r"); hb, hh = (r, r) if r else (f["b"] / 2, f["h"] / 2)
     SPERRE.append((f["x"] - hb - 2, f["x"] + hb + 2, f["y"] - hh - 2, f["y"] + hh + 2))
@@ -22,9 +22,9 @@ for f in u["grundriss"]["strassen"]:
 
 zufall = random.Random(111)
 wahl = lambda *rechtecke: (lambda r: (zufall.uniform(r[0], r[1]), zufall.uniform(r[2], r[3])))(zufall.choice(rechtecke))
-def wald():   return wahl((-160, -127, -270, 160), (-160, 135, -272, -234))
+def wald():   return wahl((-160, -127, -270, 160), (-160, 135, -272, -234), (-240, -165, -335, 235), (-160, 135, -335, -275))   # 02.11. dazu die neuen 126 m
 def hang():   return wahl((-124, -106, -200, 120), (-120, 135, -232, -212))
-def feld():   return wahl((-110, 140, -212, -155), (126, 155, -105, 120), (-110, 135, 112, 124), (-120, 150, 152, 163))
+def feld():   return wahl((-110, 140, -212, -155), (126, 155, -105, 120), (-110, 135, 112, 124), (-120, 150, 152, 163), (-120, 135, 168, 240))
 def ufer(a, b):
     x = zufall.uniform(-155, 150)
     return x, fluss_y(x) + zufall.choice((-1, 1)) * zufall.uniform(a, b)
@@ -60,11 +60,11 @@ w = ues.get_editor_world()
 if ues.get_game_world() or not w: log("FAILED Play läuft")
 elif w.get_name() != "L_AshTests_V2": log(f"FAILED offen ist {w.get_name()}")
 else:
-    alt = [a for a in eas.get_all_level_actors() if str(a.get_folder_path()).startswith(f"V2/Neu/{ORDNER}")]
+    alt = [a for a in eas.get_all_level_actors() if str(a.get_folder_path()) == f"V2/Neu/{ORDNER}" or str(a.get_folder_path()).startswith(f"V2/Neu/{ORDNER}/")]   # nicht Rohstoffe_Wald
     for a in alt: eas.destroy_actor(a)
     belegt = []                                     # (x, y, Halbbreite x, Halbbreite y) in m
     for a in eas.get_all_level_actors():
-        if isinstance(a, unreal.Landscape): continue
+        if isinstance(a, (unreal.Landscape, unreal.InstancedFoliageActor)): continue
         if "AshTree" in a.get_class().get_name():   # Baumkrone darf überhängen, nur der Stamm zählt
             p = a.get_actor_location(); belegt.append((p.x / 100, p.y / 100, 1.5, 1.5)); continue
         o, e = a.get_actor_bounds(True)
