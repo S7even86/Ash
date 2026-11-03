@@ -11953,54 +11953,6 @@
 				"ItemHandle":
 				{
 					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Build_Prim_ThatchClump1"
-				},
-				"LootChance": 1,
-				"MinAmount": 10,
-				"MaxAmount": 10,
-				"MinCharges": -1,
-				"MaxCharges": -1,
-				"MinDurability": -1,
-				"MaxDurability": -1,
-				"MinDecay": -1,
-				"MaxDecay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Build_Prim_ThatchClump2"
-				},
-				"LootChance": 1,
-				"MinAmount": 10,
-				"MaxAmount": 10,
-				"MinCharges": -1,
-				"MaxCharges": -1,
-				"MinDurability": -1,
-				"MaxDurability": -1,
-				"MinDecay": -1,
-				"MaxDecay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-					"RowName": "Ash_Build_Prim_ThatchClump3"
-				},
-				"LootChance": 1,
-				"MinAmount": 10,
-				"MaxAmount": 10,
-				"MinCharges": -1,
-				"MaxCharges": -1,
-				"MinDurability": -1,
-				"MaxDurability": -1,
-				"MinDecay": -1,
-				"MaxDecay": -1
-			},
-			{
-				"ItemHandle":
-				{
-					"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 					"RowName": "Ash_Build_Prim_Door"
 				},
 				"LootChance": 1,

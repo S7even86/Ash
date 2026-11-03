@@ -1,13 +1,13 @@
-# Kapitel Bauen, Handtest 02.11. (S7even: „tür snappt falsch herum rein. tür soll auch gedreht werden können“): Tür drehbar.
-# Die Angel sitzt fest im Rahmen und die Zeitleiste setzt DoorAxis absolut, darum dreht nicht die Tür allein, sondern der Rahmen samt Tür um 180 Grad (Rahmen RotateAngle 180). Der Stand wird mit der Lage des Rahmens
-# gespeichert und repliziert, die Andockpunkte des Rahmens sind dazu symmetrisch.
-#   Rahmen BP_AshBuild_DoorFrame, _DoorFrameArc
-#     CompleteRotate          ESRPG-Drehung, danach behalten andere angehängte Teile (Wand darüber, Decke) ihre Welt-Lage. Gilt für den Hammer auf Rahmen und Tür.
+# Kapitel Bauen, Handtest 02.11. (S7even: „tür snappt falsch herum rein. tür soll auch gedreht werden können“) und 03.11. („wenn ich sie hinten snappe dreht sich der ganze Türrahmen“): Tür drehbar, der Rahmen bleibt stehen.
+# Die Zeitleiste dreht DoorAxis fest um 180 bis 80 Grad, die Tür hängt an DoorSocket darunter. Gedreht heißt: DoorAxis auf die andere Seite der Öffnung, DoorSocket um 180 Grad.
+#   ESRPG BP_Building_DoorFrame  Variable AshGedreht (RepNotify, auch für Gäste nach dem Zurückkommen), OnRep_AshGedreht legt DoorAxis und DoorSocket, AshSeiteSetzen für den Server.
+#                                Gespeichert wird nichts Neues: Beim Laden hängt sich die Tür neu an und liest die Seite aus ihrer gespeicherten Lage (die Angel bleibt beim Öffnen am Ort).
+#   Rahmen BP_AshBuild_DoorFrame, _DoorFrameArc  CompleteRotate (Hammer auf den Rahmen): ESRPG-Drehung, andere angehängte Teile (Wand darüber, Decke) behalten ihre Welt-Lage.
 #   Tür BP_AshBuild_Door, _DoorArc
 #     GetSnapTransform        Vorschau: Mausrad (InputRotation) stellt die Tür auf die andere Seite, Lage aus VERSCHIEBEN
-#     CheckAndAttachToTarget  Vor dem ESRPG-Ablauf: steht die neue Tür 180 Grad gegen den Rahmen, wird der Rahmen gedreht. Beim Laden steht eine offene Tür nur 100 Grad daneben, zählt also nicht.
-#     CompleteRotate          Hammer: dreht den Rahmen statt der Tür
-# Wiederholbar; speichert nur diese vier Klassen. Aufruf: ue_remote.py "G:/Game/Tools/setup_tuer_drehen.py" --project Ash --timeout 300   (Editor offen, kein Play, Oberfläche Englisch)
+#     CheckAndAttachToTarget  Vor dem ESRPG-Ablauf: Seite aus der Lage der Tür zum Rahmen (Angel bei +x = gedreht)
+#     CompleteRotate          Hammer auf die Tür: andere Seite
+# Wiederholbar; speichert nur diese fünf Klassen. Aufruf: ue_remote.py "G:/Game/Tools/setup_tuer_drehen.py" --project Ash --timeout 300   (Editor offen, kein Play, Oberfläche Englisch)
 import unreal
 from editor_toolset.toolsets.blueprint import BlueprintTools as BT
 from toolset_registry import tool_raising_exceptions
@@ -35,12 +35,22 @@ RAHMEN = '''(fn CompleteRotate (PlayerController)
       (bind ort (Transformation|GetActorLocation :self a))
       (bind _s (Transformation|SetActorLocationAndRotation :self a :NewLocation (Math|Vector|MakeVector (- (* 2.0 (.x mitte)) (.x ort)) (- (* 2.0 (.y mitte)) (.y ort)) (.z ort)) :NewRotation (Math|Rotator|CombineRotators (Transformation|GetActorRotation :self a) (Math|Rotator|MakeRotator 0.0 0.0 180.0)) :bSweep false :bTeleport true))))
   (return true))'''
+ELTERN = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Modular/BP_Building_DoorFrame"
+SEITE = f'''(fn OnRep_AshGedreht ()
+  (if (Variables|Default|GetAshGedreht)
+    (Transformation|SetRelativeLocation :self (Variables|Default|GetDoorAxis) :NewLocation (Math|Vector|MakeVector {-AX:.1f} {-AY:.1f} {AZ:.1f}) :bSweep false :bTeleport true)
+    (Transformation|SetRelativeRotation :self (Variables|Default|GetDoorSocket) :NewRotation (Math|Rotator|MakeRotator 0.0 0.0 0.0) :bSweep false :bTeleport true)
+    (else
+      (Transformation|SetRelativeLocation :self (Variables|Default|GetDoorAxis) :NewLocation (Math|Vector|MakeVector {AX:.1f} {AY:.1f} {AZ:.1f}) :bSweep false :bTeleport true)
+      (Transformation|SetRelativeRotation :self (Variables|Default|GetDoorSocket) :NewRotation (Math|Rotator|MakeRotator 0.0 0.0 180.0) :bSweep false :bTeleport true))))'''
+SETZEN = '''(fn AshSeiteSetzen (Gedreht)
+  (Variables|Default|SetAshGedreht Gedreht))'''   # Setzen einer RepNotify-Variable ruft OnRep_AshGedreht auch beim Server auf
 TUER = {
     "AshRahmenAbgleichen": '''(fn AshRahmenAbgleichen (Ziel)
-  (bind r (Utilities|Casting|CastToBP_Building_BaseObject Ziel)
+  (bind r (Utilities|Casting|CastToBP_Building_DoorFrame Ziel)
     (:then
-      (if (< (Math|Vector|DotProduct (Transformation|GetActorForwardVector) (Transformation|GetActorForwardVector :self Ziel)) -0.9)
-        (bind _ok (BuildingObject|Rotate|CompleteRotate :self r))))
+      (bind l (Math|Transform|InverseTransformLocation (Transformation|GetActorTransform :self Ziel) (Transformation|GetActorLocation)))
+      (Class|BPBuildingDoorFrame|AshSeiteSetzen :self r :Gedreht (> (.x l) 0.0)))
     (:CastFailed)))''',
     "GetSnapTransform": f'''(fn GetSnapTransform (TargetActor InputRotation HitLocation GridMode SnapNear)
   (bind schritt (BuildingSystemLibrary|GlobalSettings|GetGlobalBuildingRotationStep))
@@ -50,7 +60,9 @@ TUER = {
     (else
       (return {lage(AX, AY, 0)}))))''',
     "CompleteRotate": '''(fn CompleteRotate (PlayerController)
-  (bind _ok (BuildingObject|Rotate|CompleteRotate :self (Variables|References|GetDoorFrameReference) :PlayerController PlayerController))
+  (bind r (Variables|References|GetDoorFrameReference))
+  (bind l (Math|Transform|InverseTransformLocation (Transformation|GetActorTransform :self r) (Transformation|GetActorLocation)))
+  (Class|BPBuildingDoorFrame|AshSeiteSetzen :self r :Gedreht (< (.x l) 0.0))
   (return true))''',
 }
 
@@ -95,6 +107,27 @@ def speichern(bp, namen):
     print(TAG, bp.get_name(), "gespeichert", unreal.EditorAssetLibrary.save_loaded_asset(bp, only_if_is_dirty=False))
 
 
+eltern = unreal.load_asset(ELTERN)
+with tool_raising_exceptions():
+    if "AshGedreht" not in [str(n) for n in bel.list_member_variable_names(eltern)]:
+        t = unreal.EdGraphPinType()
+        t.import_text('(PinCategory="bool")')
+        bel.add_member_variable(eltern, "AshGedreht", t)
+    BT.set_variable_replication(eltern, "AshGedreht", unreal.BlueprintVariableReplication.REP_NOTIFY)
+    BT.compile_blueprint(eltern, True)
+    namen = [str(n) for n in bel.list_graph_names(eltern)]
+    if "OnRep_AshGedreht" not in namen:
+        BT.add_function_graph(eltern, "OnRep_AshGedreht")
+    if "AshSeiteSetzen" not in namen:
+        t = unreal.EdGraphPinType()
+        t.import_text('(PinCategory="bool")')
+        unreal.BlueprintGraphEditor.get_graph_editor(bel.add_function_graph(eltern, "AshSeiteSetzen")).add_graph_input_parameter("Gedreht", t)
+    BT.compile_blueprint(eltern, True)
+    schreiben(eltern, "OnRep_AshGedreht", SEITE)
+    BT.compile_blueprint(eltern, True)
+    schreiben(eltern, "AshSeiteSetzen", SETZEN)
+    BT.compile_blueprint(eltern, True)
+speichern(eltern, ["OnRep_AshGedreht", "AshSeiteSetzen"])
 for form in ("doorway", "doorwayarc"):
     bp = unreal.load_asset(klasse(form))
     with tool_raising_exceptions():

@@ -29,3 +29,17 @@ Stand 28.10.2026, Chat „Bauen“. Gebaut nach [Plan](../superpowers/plans/2026
 | 21 | Bauvorschau vor der Figur | Figur mit langen Haaren, Wand als Vorschau so drehen, dass der Kopf davor liegt, einmal grün, einmal rot. Dann die Kamera schnell hin und her bewegen | Die Haare sehen aus wie ohne Vorschau, nichts ist abgeschnitten. Bekannt: Bei roter Vorschau bleibt im Standbild ein leichter roter Saum um die Haare, sagen, ob er stört. Die Vorschau zieht beim schnellen Bewegen keine störenden Schlieren (mögliche Kehrseite der Änderung) |
 | 22 | Schnellleiste | Mehrere Gegenstände auf die Schnellleiste legen, mit 1–9 durchschalten, nach jedem Wechsel ein paar Sekunden warten. Dann den Gegenstand im aktiven Platz aufbrauchen oder wegziehen | Nur unter dem aktiven Platz steht ein Name, auch nach dem Warten. Leerer Platz: kein Name, auch wenn der Platz gerade erst leer wurde |
 | 23 | Prüfpunkt `V2_bauen_P1`, bei Tag und bei Nacht | Bauvorschau ansehen, je erlaubt (grün) und gesperrt (rot): Dach, Brunnen, Holzstall, Wasserspeicher, Kleiderpuppe, Mais-Samen, Stroh-Wand von hinten, ganz nah auf einem belegten Platz. Eine Wand neben einem Fertighaus setzen, ohne das Mausrad zu benutzen | Grün und Rot sind überall gut zu sehen, auch auf der Puppe und von hinten. Blätter erscheinen nicht als volle Farbflächen. Die Vorschau wirft keinen Schatten. Die Wand steht richtig herum. Das alles ist bisher nur aus Dateien abgeleitet, also sagen, was stört |
+
+## Nachtest 03.11.2026
+
+Nur die Punkte, die nach dem ersten Durchgang (Urteile vom 02.11.) geändert wurden. Alles aus `Ash_Test_Kiste_Bau_Holz` in Hof 6 Bauen. Auf der Seite eigene Urteilsknöpfe (Schlüssel n2 … n16), die alten Urteile bleiben.
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 2 | Wooden Foundation | Wooden Stairs an das Fundament, zweite Wooden Stairs (auch Wooden Half Stairs) oben an die erste. Über den Übergang laufen, dann die untere zerstören | Rastet oben ein und steigt weiter; kein Hängenbleiben am Übergang; die obere fällt mit |
+| 4 | Dach | Wooden Roof Corner Outer an ein Wooden Roof, Wooden Roof Overhang unten an beide Traufen der Ecke. Wooden Triangle Roof an ein Wooden Roof, Mausrad | Überstand rastet unter der Ecke ein (grün); Dreiecksdach zeigt vier Richtungen |
+| 5 | Türrahmen | Wooden Door von außen und von innen setzen, Mausrad, Hammer auf Tür, dann auf Rahmen | Rahmen bleibt stehen, nur die Tür wechselt Seite und Öffnungsrichtung; Hammer auf den Rahmen dreht den Rahmen; Wand darauf bleibt |
+| 7 | Pfeiler | Wooden Brace an alle vier Seiten oben am Wooden Pillar | Rastet an jeder Seite, zeigt vom Pfeiler weg |
+| 8 | Herstellen-Fenster, `Ash_Test_Kiste_Bau_Stroh` | Nach Strohbüschel suchen (frisch geöffnete Karte) | Thatch Clump 1–3 gibt es nicht mehr |
+| 15 | Wand mit freier Unterkante | Wooden Wall an die Unterkante einer Wooden Wall | Rastet bündig darunter ein und steht; fällt mit der oberen, wenn sie nicht auf dem Boden steht |
+| 16 | Wand, Decke, Rampe | Wooden Ramp (auch halb, doppelt) oben an beide Wandseiten, an alle Seiten von Wooden Ceiling und Wooden Triangle Ceiling, oben an eine Wooden Ramp | Rastet ein, grün, steht ohne Bodenkontakt, oberes Ende bündig |

@@ -348,7 +348,7 @@ else:
                  (9.0, lambda: pruefe_stufe(welten()[1], "prim_wand", "wall", "Holz", "Gast")),
                  (9.5, vorschau_gast),
                  (11.0, None)]
-    elif TEIL in ("setzen", "decke", "zielen", "einrasten", "kette", "formen", "koopbau", "rueckgabe", "laden", "leistung", "treppe", "treppe2", "tuer"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
+    elif TEIL in ("setzen", "decke", "zielen", "einrasten", "kette", "formen", "koopbau", "rueckgabe", "laden", "leistung", "treppe", "treppe2", "tuer", "andock"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
         def grund(stufe="Holz"):   # Fundament auf freier, ebener Stelle nahe dem Prüfpunkt im Hof Bauen: die Karte ändert sich, ein fester Ort wäre bald bebaut
             w = welten()[0]
 
@@ -910,8 +910,6 @@ else:
 
         def f_platz(form):   # (Lage, Halter). Wände, Treppen, Rampen auf dem zweiten Fundament, das nach jeder Form wieder frei ist
             dock, f2 = FORMEN[form]["dock"], st["f2"]
-            if dock is None:   # Strohbüschel: auf dem Boden des Fundaments (Oberkante 85)
-                return unreal.Transform(location=st["f2_ort"] + unreal.Vector(0, 0, 85)), f2
             if dock == "WallSocket":
                 return nach(f2, dock, 150, 0), f2
             if dock in ("AshStairsSocket", "AshStairsHalfSocket"):
@@ -966,9 +964,98 @@ else:
                     bau(welten()[0]).call_method("TryDestruct", (z if h_ else a,))
             return f
 
-        def f_frei():   # Strohbüschel direkt auf der Landschaft (Handtest Punkt 8 „beliebig“)
-            ort = unreal.Transform(location=st["fund_ort"] + unreal.Vector(0, -600, 0))
-            soll(vorschau("thatchclump01", "Prim", ort), "Strohbüschel auf der Landschaft setzbar")
+        # Teil „andock <Stufe>“ (Handtest 03.11., Punkte 2, 4, 7, 15, 16): die neuen Andockpunkte. Kopfband an allen vier Pfeilerseiten, Dreiecksdach dreht am Dach mit dem Mausrad,
+        # Treppe auf Treppe (fällt mit der unteren), Überstand an beiden Traufen der Dachecke, Wand unter einer Wand gehalten, Rampe oben auf Wand, Rampe und Decke
+        def a_halt(form, tf):   # nur die Stütze: an Wand-Unterkante und Decke liegt der Prüfbereich an Nachbarteilen, das prüft der Handtest
+            b_ = bau(welten()[0])
+            b_.call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, S)),))
+            v = b_.get_editor_property("BuildingObject")
+            v.set_actor_location_and_rotation(tf.translation, tf.rotation.rotator(), False, True)
+            ok = bool(v.call_method("CheckSupport"))
+            b_.call_method("CancelBuild")
+            return ok
+
+        def a_aussen(pts, mitte):   # der Punkt, der waagrecht am weitesten von mitte weg liegt
+            return max(pts, key=lambda t: (t.translation.x - mitte.x) ** 2 + (t.translation.y - mitte.y) ** 2)
+
+        def a_start(form):   # Vorschau einen Schritt vor dem Lesen starten: Stroh- und Stein-Modelle lädt ESRPG erst nach
+            def f():
+                b_ = bau(welten()[0])
+                b_.call_method("CancelBuild")
+                if (form, S) not in teile():   # Kopfband gibt es nur in Holz
+                    return
+                b_.call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile(form, S)),))
+            return f
+
+        def a1():
+            b_ = bau(welten()[0])
+            v = b_.get_editor_property("BuildingObject")
+            if ("pillararc01", S) in teile():
+                soll(v is not None, f"Vorschau {bauzeile('pillararc01', S)}")
+            else:
+                v = None
+            for q in (punkte(st["pf"], "AshBraceSocket") if v else []):
+                g_ = q.rotation.rotator().yaw
+                hit = q.translation + unreal.Vector(math.cos(math.radians(g_)) * 40.0, math.sin(math.radians(g_)) * 40.0, 0.0)
+                t_ = v.call_method("GetSnapTransform", (st["pf"], 0.0, hit, False, True))
+                soll((t_.translation - q.translation).length() < 0.5 and abs((t_.rotation.rotator().yaw - g_ + 180) % 360 - 180) < 1.0, f"Kopfband Seite {g_:.0f}: rastet bei Gier {t_.rotation.rotator().yaw:.0f}")
+
+        def a1b():
+            b_ = bau(welten()[0])
+            v = b_.get_editor_property("BuildingObject")
+            soll(v is not None, f"Vorschau {bauzeile('rooftri', S)}")
+            if v:
+                hit = dockpunkt(st["dach"], "RoofSocket").translation
+                gier = {round(v.call_method("GetSnapTransform", (st["dach"], rad, hit, False, True)).rotation.rotator().yaw / 90.0) % 4 for rad in (0.0, 10.0, 20.0, 30.0)}
+                soll(len(gier) == 4, f"Dreiecksdach am Dach: Mausrad gibt {len(gier)} von 4 Richtungen")
+            b_.call_method("CancelBuild")
+            st["a_tr"] = nach(st["f2"], "AshStairsSocket", 0, -300)
+            bauen("stairs", S, st["a_tr"], st["f2"])
+            bauen("roofcornerout", S, dockpunkt(st["dach"], "AshRoofCornerSocket"), st["dach"])
+            st["a_d"] = a_aussen(punkte(st["wand2"], "CeilingSocket"), st["f2"].get_actor_location())   # außen: über dem Fundament steht die Treppe
+            bauen("ceiling", S, st["a_d"], st["wand2"])
+            st["a_wo"] = max(punkte(st["wand2"], "WallSocket"), key=lambda t: t.translation.z)
+            bauen("wall", S, st["a_wo"], st["wand2"])
+
+        def a2():
+            s1 = st["a_s1"] = naechstes("stairs", st["a_tr"].translation, 5.0)
+            soll(s1 is not None, "Treppe steht")
+            if s1:
+                st["a_oben"] = max(punkte(s1, "AshStairsSocket"), key=lambda t: t.translation.z)
+                soll(vorschau("stairs", S, st["a_oben"], s1), "Treppe auf Treppe: Vorschau setzbar")
+                bauen("stairs", S, st["a_oben"], s1)
+            ecke = naechstes("roofcornerout", dockpunkt(st["dach"], "AshRoofCornerSocket").translation, 5.0)
+            soll(ecke is not None, "Dachecke steht")
+            if ecke:
+                for q in punkte(ecke, "AshRoofOverhangSocket"):
+                    soll(vorschau("roofoverhang", S, q, ecke), f"Überstand an der Dachecke, Gier {q.rotation.rotator().yaw:.0f}: Vorschau setzbar")
+            wo = st["a_w"] = naechstes("wall", st["a_wo"].translation, 5.0)
+            soll(wo is not None, "Wand auf Wand steht")
+            if wo:
+                soll(a_halt("wall", min(punkte(wo, "WallSocket"), key=lambda t: t.translation.z)), "Wand unter der Wand: gehalten")
+                st["a_r"] = a_aussen(punkte(wo, "RampSocket"), st["f2"].get_actor_location())
+                soll(vorschau("ramp", S, st["a_r"], wo), "Rampe oben an der Wand: Vorschau setzbar")
+                bauen("ramp", S, st["a_r"], wo)
+
+        def a3():
+            s2 = naechstes("stairs", st["a_oben"].translation, 5.0) if st.get("a_oben") else None
+            soll(s2 is not None and s2.get_name() in [x.get_name() for x in st["a_s1"].call_method("GetSnappedObjects")], "Treppe auf Treppe: steht, untere findet sie als Nachbarn")
+            if st.get("a_s1"):
+                bau(welten()[0]).call_method("TryDestruct", (st["a_s1"],))
+            r1 = naechstes("ramp", st["a_r"].translation, 5.0) if st.get("a_r") else None
+            soll(r1 is not None, "Rampe an der Wand steht")
+            if r1:
+                soll(vorschau("ramp", S, punkte(r1, "RampSocket")[0], r1), "Rampe auf Rampe: Vorschau setzbar")
+            d_ = naechstes("ceiling", st["a_d"].translation, 5.0)
+            soll(d_ is not None, "Decke steht")
+            if d_:
+                soll(a_halt("ramp", a_aussen(punkte(d_, "RampSocket"), st["wand2"].get_actor_location())), "Rampe an der Decke: gehalten")
+
+        def a4():
+            soll(naechstes("stairs", st["a_oben"].translation, 5.0) is None if st.get("a_oben") else True, "obere Treppe fällt mit der unteren")
+
+        if TEIL == "andock":
+            STEPS = [(4.0, lambda: grund(S)), (4.8, f_grund), (5.6, f_grund2), (6.4, f_grund3), (6.6, a_start("pillararc01")), (7.2, a1), (7.4, a_start("rooftri")), (8.0, a1b), (8.6, a2), (9.4, a3), (10.4, a4), (10.8, None)]
 
         if TEIL == "formen":
             n_, m_ = (int(x) for x in (sys.argv[3] if len(sys.argv) > 3 else "1/1").split("/"))
@@ -977,8 +1064,6 @@ else:
             print(f"{TAG} formen {S} {n_}/{m_}: {jobs}")
             STEPS, t_ = [(4.0, lambda: grund(S)), (4.8, f_grund), (5.6, f_grund2), (6.4, f_grund3)], 6.8
             for form in jobs:
-                if form == "thatchclump01":
-                    STEPS.append((t_ - 0.1, f_frei))
                 STEPS += [(t_, f_halter(form)), (t_ + 0.25, f_setzen(form)), (t_ + 0.5, f_pruef(form))]
                 t_ += 0.9
             STEPS.append((t_, None))
@@ -1144,7 +1229,7 @@ else:
             for n, (form, stufe, tf) in st["k"].items():
                 soll(naechstes(form, tf.translation, 5.0) is None, f"{n} fällt nach dem Laden mit dem Fundament")
 
-        def g_tuer():   # 02.11. Tür drehen: Der Stand liegt in der gespeicherten Lage des Rahmens, die Decke darauf bleibt stehen
+        def g_tuer():   # 03.11. Tür drehen: Der Rahmen bleibt, die Seite liegt in der gespeicherten Lage der Tür (Angel auf der anderen Seite)
             tu, t_ = k_steht("Türrahmen"), k_steht("Tür")
             soll(bool(bau(welten()[0]).call_method("TryRotate", (t_,))), "Tür: TryRotate")
             form, stufe, _ = st["k"]["Tür"]
@@ -1308,7 +1393,8 @@ else:
                      (10.6, v6), (11.2, v7), (11.8, v8), (12.4, v9), (13.0, v10), (16.0, v_weg("B", ["U2", "Decke 2", "O2"])), (16.5, None)]
 
         # Teil „tuer <Stufe> [bogen] [koop]“ (Handtest 02.11., S7even: „tür snappt falsch herum rein. tür soll auch gedreht werden können“): Rahmen am Fundamentrand, Wand darauf. Tür öffnet nach innen, Mausrad zeigt sie
-        # auf der anderen Seite, gedreht gesetzt und mit dem Hammer gedreht dreht sich der Rahmen, die Wand darauf bleibt stehen. Mit koop: Der Gast sieht dieselbe Lage.
+        # auf der anderen Seite. 03.11. („wenn ich sie hinten snappe dreht sich der ganze Türrahmen“): gedreht gesetzt und mit dem Hammer gedreht wechselt nur die Tür die Seite, der Rahmen bleibt.
+        # Hammer auf den Rahmen dreht weiter den Rahmen, die Wand darauf bleibt stehen. Mit koop: Der Gast sieht dieselbe Lage.
         U_RAHMEN, U_TUER = ("doorwayarc", "doorarc") if "bogen" in sys.argv else ("doorway", "door")
         U_KOOP = "koop" in sys.argv   # hier merken: Während der Schritte steht in sys.argv längst etwas anderes
         U_ZIELEN = not U_KOOP and S != "Prim"   # echter Blickstrahl auf den Sturz nur bei Holz und Stein: beim Stroh-Rahmen und mit zwei Fenstern läuft er vorbei (Bogen: nur Stein), dort die Funktion direkt
@@ -1403,15 +1489,25 @@ else:
             a = st["wand"]
             soll((a.get_actor_location() - ort).length() < 1.0 and abs((a.get_actor_rotation().yaw - gier + 180) % 360 - 180) < 1.0, f"{was}: Wand darauf bleibt stehen")
 
-        def u_hammer(erwartet, ziel="tuer"):
+        def u_seite(was, vorz):   # Rahmen unverändert, Tür-Angel auf Seite vorz
+            r, t_ = st["rahmen"], st["tuer"]
+            soll(abs((r.get_actor_rotation().yaw - st["gier0"] + 180) % 360 - 180) < 1.0, f"{was}: Rahmen-Gier {r.get_actor_rotation().yaw:.0f} wie vorher {st['gier0']:.0f}")
+            soll((t_.get_actor_location() - u_achse(r, vorz)).length() < 3.0, f"{was}: Angel bei {t_.get_actor_location()} statt {u_achse(r, vorz)}")
+            u_wand_steht(was)
+
+        def u_hammer(vorz):   # Hammer auf die Tür
             def f():
-                r = st["rahmen"]
-                soll(bool(bau(welten()[0]).call_method("TryRotate", (st[ziel],))), f"Hammer: TryRotate {ziel}")
-                soll(abs((r.get_actor_rotation().yaw - st["gier0"] - erwartet + 180) % 360 - 180) < 1.0, f"Hammer: Rahmen-Gier {r.get_actor_rotation().yaw:.0f}, vorher {st['gier0']:.0f}")
-                u_wand_steht("Hammer")
-                if erwartet:
-                    r.call_method("OpenDoor")
+                soll(bool(bau(welten()[0]).call_method("TryRotate", (st["tuer"],))), "Hammer: TryRotate Tür")
+                u_seite("Hammer", vorz)
+                if vorz < 0:
+                    st["rahmen"].call_method("OpenDoor")
             return f
+
+        def u_hammer_rahmen():
+            r = st["rahmen"]
+            soll(bool(bau(welten()[0]).call_method("TryRotate", (r,))), "Hammer: TryRotate Rahmen")
+            soll(abs((r.get_actor_rotation().yaw - st["gier0"] - 180 + 180) % 360 - 180) < 1.0, f"Hammer auf den Rahmen: Gier {r.get_actor_rotation().yaw:.0f}, vorher {st['gier0']:.0f}")
+            u_wand_steht("Hammer auf den Rahmen")
 
         def u_gast():   # Gast sieht Rahmen, Tür und Wand in derselben Lage
             w0, w1 = welten()
@@ -1420,7 +1516,7 @@ else:
                 print(f"{TAG} {name_}: Wirt {[round(x) for x in a.get_actor_location().to_tuple()]} Gier {a.get_actor_rotation().yaw:.0f}, Gast {[round(x) for x in g_[0].get_actor_location().to_tuple()] if g_ else None} Gier {g_[0].get_actor_rotation().yaw if g_ else 0:.0f}")
                 soll(bool(g_) and (g_[0].get_actor_location() - a.get_actor_location()).length() < 2.0 and abs((g_[0].get_actor_rotation().yaw - a.get_actor_rotation().yaw + 180) % 360 - 180) < 1.0, f"Gast: {name_} wie beim Wirt")
 
-        def u_neu():   # Tür weg, mit gedrehter Vorschau neu setzen: Rahmen dreht sich
+        def u_neu():   # Tür weg, mit gedrehter Vorschau neu setzen: nur die Tür wechselt die Seite
             soll(bool(bau(welten()[0]).call_method("TryRemove", (st["tuer"],))), "Tür aufgehoben")
 
         def u_neu2():
@@ -1428,15 +1524,15 @@ else:
 
         def u_neu3():
             r = st["rahmen"]
-            soll(abs((r.get_actor_rotation().yaw - st["gier0"] - 180 + 180) % 360 - 180) < 1.0, f"gedreht gesetzt: Rahmen-Gier {r.get_actor_rotation().yaw:.0f}, vorher {st['gier0']:.0f}")
-            u_wand_steht("gedreht gesetzt")
             st["tuer"] = k_steht("Tür")
             soll(st["tuer"] is not None and st["tuer"].get_attach_parent_actor() == r, "gedreht gesetzt: Tür hängt am Rahmen")
+            if st["tuer"]:
+                u_seite("gedreht gesetzt", -1)
 
         if TEIL == "tuer":
             zielen_ = [(6.2 + i * 0.2, u_ziel) for i in range(6)]
             STEPS = ([(4.0, lambda: grund(S)), (5.0, u1), (5.6, u2), (6.0, u_vorschau)] + zielen_ + [(7.6, u_lage("Mausrad 0", 1)), (7.8, u_rad), (8.2, u_setzen), (8.8, u_zu), (9.8, u_auf(1)),
-                      (10.6, u_hammer(180)), (11.6, u_auf(-1)), (13.6, u_gast if U_KOOP else (lambda: None)), (13.8, u_hammer(0, "rahmen")), (14.2, u_neu), (14.8, u_neu2), (15.4, u_neu3), (15.8, None)])
+                      (10.6, u_hammer(-1)), (11.6, u_auf(-1)), (13.6, u_gast if U_KOOP else (lambda: None)), (13.8, u_hammer(1)), (14.2, u_neu), (14.8, u_neu2), (15.4, u_neu3), (15.8, u_hammer_rahmen), (16.2, None)])
 
         # Teil „leistung <Stufe>“ (Plan Aufgabe 9 Schritt 1): Haus aus 3 × 3 Fundamenten mit zwei Geschossen, aus 10 m gemessen wie Tools/testkarte_v2/check_fps.py, verglichen mit derselben Stelle ohne Haus
         def h_setzen(form, tf, ziel):

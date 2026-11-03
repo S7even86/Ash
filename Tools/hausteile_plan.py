@@ -1,4 +1,4 @@
-# Kapitel Bauen (Plan docs/superpowers/plans/2026-10-27-bauteile-house-forge.md): EINE Quelle für alle 125 House-Forge-Bauteile.
+# Kapitel Bauen (Plan docs/superpowers/plans/2026-10-27-bauteile-house-forge.md): EINE Quelle für alle 122 House-Forge-Bauteile (Strohbüschel 03.11. gestrichen).
 # Wird per exec() geladen (Editor-Python hat Tools nicht im Pfad) und von gen_build_items.py, setup_hausteile.py,
 # apply_hausteile.py, check_hausteile.py gelesen. Selbstprüfung: python Tools/hausteile_plan.py --pruefen
 # Klasse je FORM, Modell je Stufe in der Tabellenzeile: ESRPG CompleteUpgrade tauscht nur Zeile und Modell, nie die Klasse.
@@ -78,9 +78,6 @@ FORMEN = {
     "border": dict(teil="Border", de="Randleiste", en="Edge Trim", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBorderSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
     "border01": dict(teil="Border1", de="Randleiste 1", en="Edge Trim 1", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBorderSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
     "border02": dict(teil="Border2", de="Randleiste 2", en="Edge Trim 2", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBorderSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
-    "thatchclump01": dict(teil="ThatchClump1", de="Strohbüschel 1", en="Thatch Clump 1", gruppe="klein", faktor=0.25, eltern="Floor", dock=None),
-    "thatchclump02": dict(teil="ThatchClump2", de="Strohbüschel 2", en="Thatch Clump 2", gruppe="klein", faktor=0.25, eltern="Floor", dock=None),
-    "thatchclump03": dict(teil="ThatchClump3", de="Strohbüschel 3", en="Thatch Clump 3", gruppe="klein", faktor=0.25, eltern="Floor", dock=None),
     "door": dict(teil="Door", de="Tür", en="Door", gruppe="tueren", faktor=1, eltern="Door", dock="DoorSocket", drehen=180),   # 02.11. Handtest: Mausrad und Hammer drehen die Tür samt Rahmen (Tools/setup_tuer_drehen.py)
     "doorarc": dict(teil="DoorArc", de="Bogen-Tür", en="Arched Door", gruppe="tueren", faktor=1, eltern="Door", dock="DoorSocket", drehen=180),
     "window": dict(teil="Window", de="Fenster", en="Window", gruppe="tueren", faktor=0.25, eltern="Window", dock="WindowSocket"),
@@ -154,9 +151,6 @@ MESH = {
     "stairsrailingshalf": {"Prim": "SM_Primitive_Stairs_Railings_Half", "Holz": "SM_Wood_StairsRailings_Half", "Stein": "SM_Stone_StairsRailings_Half"},
     "stairsrailingshalfv2": {"Prim": "SM_Primitive_Stairs_Railings_Half_V2"},
     "stairsrailingslong": {"Stein": "SM_Stone_StairsRailings_Long"},
-    "thatchclump01": {"Prim": "SM_Primitive_ThatchClump_01"},
-    "thatchclump02": {"Prim": "SM_Primitive_ThatchClump_02"},
-    "thatchclump03": {"Prim": "SM_Primitive_ThatchClump_03"},
     "wall": {"Prim": "SM_Primitive_Wall", "Holz": "SM_Wood_Wall", "Stein": "SM_Stone_Wall"},
     "walltril": {"Prim": "SM_Primitive_Wall_Tri_L", "Holz": "SM_Wood_Wall_Tri_L", "Stein": "SM_Wall_Tri_L"},
     "walltrir": {"Prim": "SM_Primitive_Wall_Tri_R", "Holz": "SM_Wood_Wall_Tri_R", "Stein": "SM_Wall_Tri_R"},
@@ -195,9 +189,9 @@ ANDOCK = {
                    'AshStairsSocket': [(0, 236.6, -143, 90), (204.9, -118.3, -143, -30), (-204.9, -118.3, -143, 210)],
                    'AshStairsHalfSocket': [(0, 236.6, 10, 90), (204.9, -118.3, 10, -30), (-204.9, -118.3, 10, 210)],
                    'StairsSocket': [(0, 236.6, -143, 90), (204.9, -118.3, -143, -30), (-204.9, -118.3, -143, 210)]},
-    'pillar01': {'AshPillarSocket': [(0, 0, 300, 0)], 'AshBraceSocket': [(0, 0, 300, 0), (0, 0, 300, 90), (0, 0, 300, 180), (0, 0, 300, -90)],
+    'pillar01': {'AshPillarSocket': [(0, 0, 300, 0)], 'AshBraceSocket': [(1, 0, 300, 0), (0, 1, 300, 90), (-1, 0, 300, 180), (0, -1, 300, -90)],   # 03.11. Handtest Punkt 7: je Richtung 1 cm versetzt, sonst gewinnt immer die erste
                  'CeilingSocket': [(150, 150, 300, 0), (150, -150, 300, 0), (-150, 150, 300, 0), (-150, -150, 300, 0)]},
-    'pillar02': {'AshPillarSocket': [(0, 0, 300, 0)], 'AshBraceSocket': [(0, 0, 300, 0), (0, 0, 300, 90), (0, 0, 300, 180), (0, 0, 300, -90)],
+    'pillar02': {'AshPillarSocket': [(0, 0, 300, 0)], 'AshBraceSocket': [(1, 0, 300, 0), (0, 1, 300, 90), (-1, 0, 300, 180), (0, -1, 300, -90)],   # 03.11. Handtest Punkt 7: je Richtung 1 cm versetzt, sonst gewinnt immer die erste
                  'CeilingSocket': [(150, 150, 300, 0), (150, -150, 300, 0), (-150, 150, 300, 0), (-150, -150, 300, 0)]},
     'wall': {'AshRoofOverhangSocket': [(150, 0, 150, -90), (-150, 0, 150, 90)]},
     'wallv2': {'AshRoofOverhangSocket': [(150, 0, 150, -90), (-150, 0, 150, 90)]},
@@ -227,6 +221,25 @@ ANDOCK = {
     'stairshalf': {'AshStairsRailingSocket': [(-150, 150, -10, 0), (-150, -150, -10, 0)],
                    'AshStairsSocket': [(300, 0, -297, 0)], 'AshStairsHalfSocket': [(300, 0, -147, 0)], 'StairsSocket': [(300, 0, -297, 0)]},
 }
+# 03.11. Handtest Punkt 2 („snappt nicht übereinander“): Andockpunkte am oberen Ende jeder Treppe, die nächste Treppe steigt weiter (oberes Ende 140, halb −10, Fuß 160 unter der Mitte).
+# 3 cm höher als bündig, Gegenstück zu den Fußpunkten (−297): sonst hielten sich zwei Treppen gegenseitig. Lange Treppe als Kind 450 statt 150 vom Fuß zur Mitte.
+for _f, _oben in (('stairs', 140), ('stairsdouble', 140), ('stairslong', 140), ('stairshalf', -10)):
+    ANDOCK[_f]['AshStairsSocket'].append((-300, 0, _oben + 163, 0))
+    ANDOCK[_f]['AshStairsHalfSocket'].append((-300, 0, _oben + 163, 0))
+    ANDOCK[_f]['StairsSocket'].append((-600, 0, _oben + 163, 0))
+# 03.11. Handtest Punkt 4: Dachüberstand auch unter der Dachecke außen, an ihren zwei Traufen (+x wie am Dach, −y). Halt über AshUeberstandHalter (Tools/setup_dach_andock.py)
+for _f in ('roofcornerout', 'roofcorneroutv2'):
+    ANDOCK[_f] = {'AshRoofOverhangSocket': [(150, 150, -150, 0), (150, -150, -150, -90)]}
+# 03.11. Handtest Punkt 15: Wand auch unter einer Wand, 3 cm tiefer als das Raster (sonst hielten sich zwei Wände gegenseitig).
+# Punkt 16: Rampe an allen vier Seiten der Wandoberkante, an allen Seiten von Decke und Dreieck-Decke (oberes Ende bündig, Rampen-Mitte 85 unter dem oberen Ende)
+# und oben an jeder Rampe (die nächste ganze Rampe steigt weiter; Wood-Rampe fällt 311 auf 300)
+for _f in ('wall', 'wallv2', 'wallwindow', 'wallwindowv2', 'wallwindowlarge', 'wallwindowarc', 'doorway', 'doorwayarc', 'fencefoundation'):
+    ANDOCK.setdefault(_f, {})['WallSocket'] = [(0, 0, -303, 0)]
+    ANDOCK[_f]['RampSocket'] = [(0, 150, 65, 0), (0, -150, 65, 180)]   # beide Seiten der Wand; an den Wandenden läge die Rampe in der Wand
+ANDOCK['ceiling']['RampSocket'] = [(0, 300, -85, 0), (0, -300, -85, 180), (300, 0, -85, -90), (-300, 0, -85, 90)]
+ANDOCK['ceilingtri']['RampSocket'] = [(0, 236.6, -85, 0), (204.9, -118.3, -85, -120), (-204.9, -118.3, -85, 120)]
+for _f in ('ramp', 'ramphalf', 'rampdouble'):
+    ANDOCK[_f] = {'RampSocket': [(0, -300, 311, 0)]}
 # 28.10. Handtest (S7even: Decke an Pfeiler und Treppe): Pfeiler tragen oben vier Deckenfelder (Spitze = Deckenhöhe 300), Treppen tragen die
 # Deckenfelder rund um ihr oberes Geschoss (Decke 140 über der Treppenmitte, oberes Ende bei −x). Beides sind Halter, die keine Decke sind.
 # Stützbereich der Ash-Decke (S7even: „geradeaus 2 Felder, schräg 1“): Mitte zu Mitte höchstens so weit von einer Decke mit eigenem
@@ -290,7 +303,8 @@ def _rampe(x0, z0, x1, z1, breite=145.0, dicke=10.0):
 # 28.10. Handtest „kann nicht ins Haus laufen“: Kollision der House-Forge-Treppe ist eine 45°-Schräge, die Figur läuft nur bis 44,8°.
 # Modell lässt die Figur durch (Pawn ignoriert), die Lauf-Kiste trägt sie: oben bündig an der Treppenkante (Holz 144 über der Mitte),
 # unten 40 cm über dem Boden (Treppe innen steht 156 über dem Boden) → knapp 41°. Gilt nur für die ganze Treppe (die anderen sind flacher).
-LAUFRAMPE = {'stairs': [_rampe(-150, 144, 150, -116)]}
+# 03.11. Handtest Punkt 2 („treppenübergänge nicht hoch laufen“): unten 151 statt 116 unter der Mitte, knapp 44,5 Grad. Am Fuß einer Treppe schließt die nächste Rampe fast ohne Absatz an (2 cm statt 37), am Boden bleiben 5 cm.
+LAUFRAMPE = {'stairs': [_rampe(-150, 144, 150, -151)]}
 # 01.11. S7even: Läden mit E (Entwurf docs/superpowers/specs/2026-11-01-fensterlaeden-mit-e-design.md). griff = unsichtbare Kiste für den E-Strahl (Mitte, halbe Maße):
 # y, z wie der Laden, x quer zur Wand über die Wandhüllen hinaus (bis 44 cm, Wandmitte liegt bei x = 6). weg = Schwenkwinkel nach außen (Wand +y).
 # spiegeln: Winkel kehrt sich um, wenn das Modell um 180 Grad korrigiert ist (Stroh-Fenster, Angel auf der anderen Seite als Stein).
@@ -529,9 +543,6 @@ KORREKTUR = {
     ('border', 'Prim'): ((1, 1, 1), (-25, 0, 0), (0, 0, 0)),
     ('border01', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('border02', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('thatchclump01', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('thatchclump02', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('thatchclump03', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('door', 'Prim'): ((1, 1, 1), (-5, 5, 3), (0, 0, 90)),
     ('door', 'Holz'): ((1, 1, 1), (0, 0, 0), (0, 0, 90)),
     ('door', 'Stein'): ((1, 1, 1), (1, -5, 0), (0, 0, 90)),
@@ -557,12 +568,12 @@ def korrektur(form, stufe):
 
 def _pruefen():
     paare = teile()
-    assert len(paare) == 125, len(paare)
-    assert sum(s == "Prim" for _, s in paare) == 47 and sum(s == "Holz" for _, s in paare) == 39 and sum(s == "Stein" for _, s in paare) == 39
-    assert len(FORMEN) == 61 and set(FORMEN) == set(MESH)
+    assert len(paare) == 122, len(paare)
+    assert sum(s == "Prim" for _, s in paare) == 44 and sum(s == "Holz" for _, s in paare) == 39 and sum(s == "Stein" for _, s in paare) == 39
+    assert len(FORMEN) == 58 and set(FORMEN) == set(MESH)
     namen = [gegenstand(f, s) for f, s in paare]
-    assert len(set(namen)) == 125, "doppelte Gegenstandsnamen"
-    assert len({FORMEN[f]["teil"] for f in FORMEN}) == 61, "doppelter Teilname (Klassen)"
+    assert len(set(namen)) == 122, "doppelte Gegenstandsnamen"
+    assert len({FORMEN[f]["teil"] for f in FORMEN}) == 58, "doppelter Teilname (Klassen)"
     # Kosten nach Entwurf §1/§2
     assert kosten("wall", "Prim") == {"Ash_Stick": 4, "Ash_Straw": 6, "Component_Fiber": 2}
     assert kosten("wall", "Holz") == {"Component_Wood": 4, "Ash_Straw": 1, "Component_Fiber": 1}
@@ -579,7 +590,6 @@ def _pruefen():
     assert kosten("pillar01", "Stein") == {"Component_Stone": 1, "Component_Wood": 1, "Ash_Straw": 1}
     assert haltbarkeit("pillar01", "Holz") == 1200 and haltbarkeit("roofcornerin", "Holz") == 1000
     assert name("wallv2", "Prim") == "Stroh-Wand Variante 2" and name("wall", "Holz", "en") == "Wooden Wall"
-    assert name("thatchclump01", "Prim") == "Strohbüschel 1" and name("thatchclump01", "Prim", "en") == "Thatch Clump 1"
     # V2 -> Grundform: ESRPG tauscht die Klasse nicht, also müssen Andockpunkte/Kollision/Stützen gleich sein (Gegenlese 28.10.)
     for f, s in paare:
         z = naechste(f, s)

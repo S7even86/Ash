@@ -16,6 +16,15 @@ Der Teil Bauteile ist gebaut, alle Prüfungen sind grün. Offen ist der Handtest
   - Punkt 2: Treppe rastet an der Decke nach unten ein (je Seite ein Feld davor, oben bündig, auch am Dreieck) und am unteren Ende jeder Treppe, in allen Treppenformen. Andockpunkte der Treppen folgen dem Hammer. Neu `Tools/setup_treppe_decke.py`.
   - Punkt 3: Weidezaun Stein, Weidetor Stein, Zaunpfosten Stein standen auf Holz 1 in der Liste der Steinmetzbank, jetzt Holz 2 wie der übrige Steinbau. Zaunpfosten Holz und Stein zeigen den Pfeiler.
   - Punkt 5: Tür öffnet nach innen wie in den Fertighäusern, Mausrad und Hammer (auf Tür oder Rahmen) drehen sie samt Rahmen. Neu `Tools/setup_tuer_drehen.py`.
+- Handtest Bauteile 03.11. (Auftrag über den Koordinator, Commit „Handtest Bauteile 03.11.: …“). Ursache je Punkt:
+  - Punkt 2: Treppen hatten oben keinen Andockpunkt, darum rastete keine zweite darauf. Neu oben an jeder Treppe, 3 cm höher als bündig (sonst halten sich zwei Treppen gegenseitig). Am Übergang blieb mit der 41°-Lauframpe ein Absatz von 37 cm, jetzt 44,5° und 2 cm.
+  - Punkt 4: Die Dachecke außen hatte keine Punkte für den Überstand, und ESRPG zählt ein Dach (auch die Ecke) nicht als Halter. Neu zwei Punkte unter den Traufen, Halt über `AshUeberstandHalt`. Das Dreiecksdach drehte am Dach nicht mit dem Mausrad (ESRPG dreht dort nicht), jetzt in 90-Grad-Schritten.
+  - Punkt 5: Mausrad, Setzen von hinten und Hammer drehten den ganzen Rahmen. Jetzt wechselt nur die Tür die Seite (`AshGedreht` im ESRPG-Rahmen, RepNotify für Gäste).
+  - Punkt 7: Die vier Kopfband-Punkte lagen an derselben Stelle, ESRPG nimmt bei Gleichstand immer den ersten. Jetzt je 1 cm in Richtung des Kopfbands versetzt.
+  - Punkt 8: Strohbüschel (Entscheidung S7even) aus Rezepten, Kisten, Herstellen-Fenster, Berufe-Bauteil und Plan genommen; Klassen und Symbole liegen noch auf der Platte (Löschliste).
+  - Punkt 15: neuer Punkt unter jeder Wand, 3 cm tiefer.
+  - Punkt 16: Rampenpunkte an beiden Wandseiten oben, an allen Seiten von Decke und Dreieck-Decke, oben an jeder Rampe. ESRPG-Rampen verlangen Bodenkontakt, darum auch hier `AshUeberstandHalt`.
+  - Prüfungen: `klassen`, `tabelle`, `check_build_items`, `check_crafting_lists`, `hausteile_plan.py --pruefen`, Kreis-Rechnung PASSED; Play `tuer Holz`, `andock Holz`, `treppe2 Holz` PASSED.
 
 ## Geprüft
 Alle Läufe am 02.11., jeder einzeln, Editor-Play auf `L_AshTests_V2`. Nach dem letzten Umbau liefen `klassen`, `treppe Holz`, `treppe2 Holz`, `decke`, `setzen`, `zielen`, `kette Holz`. Alle übrigen Einträge, auch `treppe` Stein und Stroh, `tuer`, `laden`, `koopbau`, stammen vom Stand davor; die Tür-Klassen hat der letzte Umbau nicht berührt.
@@ -68,6 +77,9 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
   - Die Weide-Teile aus Holz haben denselben Symbolfehler, darum auch dort: Zaunpfosten zeigt den Pfeiler.
 
 ## Gelernt
+- Blueprint-Sprache: Eine RepNotify-Variable setzt man mit `Variables|Default|Set<Name>`; zurückgelesen heißt der Knoten `|SetwithNotify<Name>` und ruft OnRep auch beim Server. Ein eigener Aufruf `CallFunction|OnRep_…` lässt sich nicht schreiben.
+- `setup_hausteile.py` legt Andockpunkte an, entfernt aber keine. Wird eine Liste in `ANDOCK` kürzer, bleiben die übrigen Bauteile als Andockpunkte stehen.
+- ESRPG-Rampen prüfen Bodenkontakt; in der Luft brauchen sie einen eigenen Halt.
 - ESRPG sucht beim Abriss Nachbarn nur in einer Box um die Grenzen des Halters. Ob ein Teil mitfällt, hängt damit vom Modell ab, nicht vom Andockpunkt. Darum prüft `formen` je Form `GetSnappedObjects`.
 - `CheckBuildStatus` braucht bei Tür und Fenster das Ziel, sonst ist die Vorschau immer gesperrt.
 - `setup_crafting.py` gehört zum Streichen einer Form. Ablauf jetzt in Anleitung §58.
