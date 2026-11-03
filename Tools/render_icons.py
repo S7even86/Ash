@@ -5,7 +5,8 @@ DeviceDepth für die Deckung (Himmel = 0, Modell > 0) – beide per export_rende
 den Puffer zu früh), mit eigenem PNG-Decoder gelesen und zu einem PNG mit Transparenz zusammengesetzt (Ash/Saved/Icons/),
 als Texture2D /Game/Ash/UI/Icons/T_AshIcon_<Zeile> importiert (256×256, UI-Gruppe, sRGB, ohne Mipmaps wie die ESRPG-Symbole)
 und gespeichert. Danach Tools/ash_tables/apply_icons.py (Tabellen) und Tools/check_icons.py.
-Aufruf: ue_remote.py "G:/Game/Tools/render_icons.py [Zeile,Zeile]" --timeout 900   (Editor offen, kein Play)"""
+Aufruf: ue_remote.py "G:/Game/Tools/render_icons.py [Zeile,Zeile]" --timeout 900   (Editor offen, kein Play)
+Balken (03.11.): Zeile=/Game/Modell#sz=<z-Skalierung>;pitch=90 mit ASH_ICON_RADIUS=<cm> (fester Ausschnitt, gleiche Länge = gleiche Größe im Bild)"""
 import csv
 import math
 import os
@@ -109,7 +110,7 @@ def shoot(actor, source, fname, zoom=1.0, versatz=None):
     o, ext = actor.get_actor_bounds(False)
     if versatz:
         o = o + versatz
-    radius = max(ext.x, ext.y, ext.z, 10.0)
+    radius = float(os.environ.get("ASH_ICON_RADIUS", 0)) or max(ext.x, ext.y, ext.z, 10.0)   # 03.11.: fester Ausschnitt (Balken 1/2 m im selben Maßstab)
     fov = 30.0
     dist = (radius / math.tan(math.radians(fov / 2)) * 1.15 + radius) * zoom
     yaw, pitch_down = math.radians(float(os.environ.get("ASH_ICON_YAW", "-145"))), math.radians(25.0)   # 01.11.: Kleidung schaut nach +Y und braucht eine Aufnahme von vorn (55)
@@ -168,8 +169,12 @@ def import_png(path, name):
 done, failed = [], []
 for row, mesh_path in jobs:
     mesh_path, _, mat_path = mesh_path.partition("@")   # Zeile=/Game/Modell@/Game/Material: anderes Material (28.10.: Wollmütze = Form der Leinenhaube)
+    mesh_path, _, opt = mesh_path.partition("#")   # 03.11.: Zeile=/Game/Modell#sz=0.36;pitch=90: Modell gestaucht und gekippt (Balken liegend)
+    opt = dict(kv.split("=") for kv in opt.split(";") if "=" in kv)
     mesh = unreal.load_asset(mesh_path)
-    act = eas.spawn_actor_from_object(mesh, stage, unreal.Rotator(0, 0, 0)) if mesh else None
+    act = eas.spawn_actor_from_object(mesh, stage, unreal.Rotator(0, float(opt.get("pitch", 0)), 0)) if mesh else None
+    if act and "sz" in opt:
+        act.set_actor_scale3d(unreal.Vector(1.0, 1.0, float(opt["sz"])))
     if act and mat_path:
         for c in act.get_components_by_class(unreal.MeshComponent):
             for i in range(c.get_num_materials()):
@@ -199,6 +204,8 @@ for row, mesh_path in jobs:
             dx, dy = ((min(xs) + max(xs)) / 2 - SIZE / 2) * bild, ((min(ys) + max(ys)) / 2 - SIZE / 2) * bild
             versatz = unreal.Vector(math.sin(y0) * dx + math.cos(y0) * math.sin(p0) * dy, -math.cos(y0) * dx + math.sin(y0) * math.sin(p0) * dy, -math.cos(p0) * dy)
         zoom = max(0.15, min(1.0, fill / float(os.environ.get("ASH_FILL", "0.85"))))  # 28.10.: ASH_FILL kleiner = mehr Rand (Rübe 0.7)
+        if os.environ.get("ASH_ICON_RADIUS"):   # fester Maßstab: nicht heranzoomen
+            zoom = 1.0
         if zoom < 0.95 or versatz:   # 02.11.: sonst passt die Tiefe nicht zur verschobenen Farbaufnahme (blauer Himmelsrand)
             depth = shoot(act, unreal.SceneCaptureSource.SCS_DEVICE_DEPTH, f"_roh_{row}_tiefe.png", zoom, versatz)
         unreal.AutomationLibrary.finish_loading_before_screenshot()   # die Tiefenaufnahme kann weitere Shader angestoßen haben
