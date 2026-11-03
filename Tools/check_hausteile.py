@@ -1289,7 +1289,7 @@ else:
                 pts = punkte(f, d)
                 ecke = [t for t in pts if abs(t.rotation.rotator().pitch) < 45 and t.translation.x > c.x and t.translation.y < c.y]   # Ecke +x −y, frei
                 kante = [t for t in pts if abs(t.rotation.rotator().pitch) > 45]
-                soll(len(ecke) == 1 and len(kante) == 8, f"Fundament {d}: {len(ecke)} Ecke frei, {len(kante)} Kantenpunkte")
+                soll(len(ecke) == 1 and len(kante) == 0, f"Fundament {d}: {len(ecke)} Ecke frei, {len(kante)} Kantenpunkte (seit Karte s7 keine)")
                 for t in ecke:
                     soll(vorschau(kind, S, t, f), f"Fundament-Ecke: {kind} grün")
                 for t in kante:
@@ -1316,6 +1316,29 @@ else:
                 bauen("ramp", S, r_, f3)
                 st["p_rampe"] = r_
 
+        def p7():   # 03.11. Karte s7 (S7even): waagrecht von Pfostenkopf zu Pfostenkopf (3 m), Pfeiler und Balken 2 m + 1 m
+            pf = st["p"]
+            st["p2_tf"] = nach(st["fund"], "AshPillarSocket", 150, 150)
+            bauen("pillar01", S, st["p2_tf"], st["fund"])
+            t = next(t for t in punkte(pf, "AshPillarSocket") if p_art(pf, t) == "Kopf +x")
+            st["p_kopf"] = t
+
+        def p8():
+            pf, t = st["p"], st["p_kopf"]
+            soll(naechstes("pillar01", st["p2_tf"].translation, 5.0) is not None, "Gegenpfosten 3 m entfernt steht")
+            soll(vorschau("pillar01", S, t, pf), "Pfeiler waagrecht von Kopf zu Kopf: grün")
+            t2 = next(q for q in punkte(pf, "AshBalken2Socket") if p_art(pf, q) == "Kopf +x")
+            soll(vorschau("beam2", S, t2, pf), "Balken 2 m waagrecht am Kopf Richtung Gegenpfosten: grün")
+            bauen("beam2", S, t2, pf)
+            st["p_b2"] = t2
+
+        def p9():
+            b2 = naechstes("beam2", st["p_b2"].translation, 5.0)
+            soll(b2 is not None, "Balken 2 m steht")
+            if b2:
+                lz = lambda q: b2.get_actor_transform().inverse_transform_location(q.translation).z
+                soll(vorschau("beam1", S, max(punkte(b2, "AshBalken1Socket"), key=lz), b2), "Balken 1 m am Ende bis zum Gegenpfosten: grün")
+
         def p6():
             r1 = naechstes("ramp", st["p_rampe"].translation, 5.0) if "p_rampe" in st else None
             soll(r1 is not None, "Rampe an der Fundamentkante steht")
@@ -1323,7 +1346,7 @@ else:
                 soll(vorschau("ramp", S, punkte(r1, "RampSocket")[0], r1), "zweite Rampe oben an der ersten (über dem Fundament): grün")
 
         if TEIL == "pfosten":
-            STEPS = [(4.0, lambda: grund(S)), (4.8, p1), (5.6, p2), (6.8, p3), (7.6, p4), (8.2, p5), (8.8, p6), (9.4, None)]
+            STEPS = [(4.0, lambda: grund(S)), (4.8, p1), (5.6, p2), (6.8, p3), (7.6, p4), (8.2, p5), (8.8, p6), (9.2, p7), (9.8, p8), (10.4, p9), (11.0, None)]
 
         if TEIL == "nachtest":
             STEPS = [(4.0, lambda: grund(S)), (4.8, f_grund), (5.6, f_grund2), (6.4, f_grund3), (7.0, n1), (7.8, n2), (8.2, nb), (8.6, nb2), (9.0, n3), (9.6, n4), (10.2, n5), (14.9, n6), (15.4, None)]

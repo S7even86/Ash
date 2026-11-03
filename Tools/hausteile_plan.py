@@ -252,17 +252,14 @@ for _f, _l in (('pillar01', 300), ('beam1', 100), ('beam2', 200)):   # 03.11.: K
         _a[_d].append((0, 0, -_k - 3, 0))
         if _f == 'pillar01':   # Kopf nur am Pfeiler; Fuß-Punkte gestrichen (03.11. abends, S7even: zu viele Punkte, nicht nach außen auf den Boden)
             _a[_d] += [(x, y, _l - 24, g, -90) for x, y, g in _SEITEN]
-# 03.11. Nachtest Pfosten Punkt 3: Balken rasten, wo der Pfeiler rastet (Ecken von Fundament und Decke); waagrecht auf der Fundamentkante (oben, seit 03.11. abends),
+# 03.11. Nachtest Pfosten Punkt 3: Balken rasten, wo der Pfeiler rastet (Ecken von Fundament und Decke); an der Fundamentkante waagrecht seit Karte s7 nicht mehr,
 # von jeder Ecke die beiden Kanten entlang (Mitte 24 über der Unterkante, 5 cm von der Ecke, sonst gewinnt bei Gleichstand der erste). An Wänden senkrecht auf beiden Enden der Oberkante
 # und waagrecht auf der Oberkante liegend, senkrecht als Stütze an der Wandfläche (Enden und Mitte, beide Seiten). Gilt für Pfeiler und Balken; Fundament stört den Balken nicht (Bautyp ignoriert), Gelände erlaubt (AshPlatzGelaende).
 for _f in ('foundation', 'foundationtri', 'ceiling', 'ceilingtri'):
     for _d in BALKEN_LAENGE:
         if _d != 'AshPillarSocket':
             ANDOCK[_f][_d] = list(ANDOCK[_f]['AshPillarSocket'])
-for _d in BALKEN_LAENGE:
-    ANDOCK['foundation'][_d] += [(cx + 5 * dx - (24 if cx > 0 else -24) * (dx == 0), cy + 5 * dy - (24 if cy > 0 else -24) * (dy == 0), 85 + 24, g, -90)
-                                 for cx in (150, -150) for cy in (150, -150)
-                                 for dx, dy, g in ((-1 if cx > 0 else 1, 0, 180 if cx > 0 else 0), (0, -1 if cy > 0 else 1, -90 if cy > 0 else 90))]   # 03.11. abends: oben auf der Fläche (Schwelle), nicht mehr unten
+# 03.11. Karte s7 (S7even: zu viele): waagrechte Punkte an den Fundamentkanten wieder gestrichen, die senkrechten an den Ecken bleiben
 for _f in ('wall', 'wallv2', 'wallwindow', 'wallwindowv2', 'wallwindowlarge', 'wallwindowarc', 'doorway', 'doorwayarc', 'fencefoundation'):
     for _d in BALKEN_LAENGE:
         ANDOCK[_f][_d] = [(150, 0, 150, 0), (-150, 0, 150, 0), (-145, 0, 174, 0, -90), (145, 0, 174, 180, -90)] + [(x, y, -150, 0) for x in (-150, 0, 150) for y in (50, -50)]
@@ -314,13 +311,13 @@ KOLLISION = {
     # 01.11. Handtest „Dach die Schräge hinunter“: ESRPG-Prüffeld (180 entlang der Schräge) traf die dicke Wand unter dem oberen Dach
     'roof': ((0, 0, 0), (130, 135, 10)),
     'roofv2': ((0, 0, 0), (130, 135, 10)),
-    'pillar01': ((1.2, -0.2, 211.2), (19.9, 19.4, 61.2)),
+    'pillar01': ((1.2, -0.2, 202.5), (19.9, 19.4, 52.5)),   # 03.11. Karte s7: endet bei 255 statt 272, waagrecht von Kopf zu Kopf traf es sonst den Gegenpfosten (Stein ab 268)
     # 03.11. Nachtest Punkt 7 („nur ein Brace je Pfosten“): Prüffeld beginnt erst außerhalb des Pfostens (25 cm), sonst trafen sich die Felder zweier Kopfbänder im Pfosten
     # Balken: schmal längs der Achse, frei bis 30 cm von beiden Enden (Halter am Fuß, Gegenpfosten am Ende)
     # 03.11. Nachtest Punkt 16: halbe Rampe (Lauffläche −70 bis 96): Prüffeld über dem Fuß, sonst traf es das Fundament, auf dem sie steht
     'ramphalf': ((0, 0, 15), (130, 130, 60)),
-    'beam1': ((0, 0, 50), (8, 8, 20)),
-    'beam2': ((0, 0, 100), (8, 8, 70)),
+    'beam1': ((0, 0, 42.5), (8, 8, 12.5)),   # 03.11. Karte s7: endet 45 cm vor dem Ende (Stein-Gegenpfosten ist 32 cm dick)
+    'beam2': ((0, 0, 92.5), (8, 8, 62.5)),
     'border': ((-24.5, -149.6, 23.1), (19.0, 122.6, 22.2)),
     'border01': ((-25.2, -149.2, 25.6), (28.0, 120.7, 26.4)),
     'border02': ((-25.1, -183.1, 25.1), (28.0, 147.4, 26.0)),
