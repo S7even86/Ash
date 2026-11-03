@@ -70,3 +70,9 @@ S7even nach dem zweiten Nachtest: Kopfbänder (Wooden Brace, Variant 2) und Pill
 |---|---|---|---|
 | 7 | Fundament, Wand, Pfeiler | Zwei Balken waagrecht hintereinander, Stoß ansehen; Balken senkrecht auf Fundament-Ecke und beide Wand-Enden, waagrecht auf die Wand; Balken und Pfeiler unten an Fundamentkante und Pfeilerfuß; Stroh und Stein ebenso | Keine Fuge am Stoß (5 cm Überstand, Längen bleiben ganze Meter); auf Fundament und Wand grün; unten waagrecht rastet ein; Wooden Beam 3 m gibt es nicht mehr |
 
+## Nachtest weniger Punkte 03.11.2026 (Knopf s7)
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 7 | Fundament, Wand, Rampe, Spiel auf Englisch | Wooden Beam an die obere Fundamentkante, dann unten und am Boden versuchen; senkrecht an die Wandfläche; zweite Wooden Ramp oben an die erste; Namen ansehen; Stroh, Stein, Pillar ebenso | Nur oben auf der Fläche; an der Wand nur Enden und Mitte; lange Rampe; Pfeiler oben/unten/Kopf, Balken Ende/darunter; „Wooden Beam 1 m“ |
+

@@ -1247,7 +1247,7 @@ else:
             for d, kind in P_KINDER:
                 pts = punkte(pf, d)
                 arten = sorted(p_art(pf, t) for t in pts)
-                soll(arten == sorted(["oben", "unten"] + [f"{k} {r}" for k in ("Kopf", "Fuß") for r in ("+x", "-x", "+y", "-y")]), f"Pfeiler {d}: Punkte {arten}")
+                soll(arten == sorted(["oben", "unten"] + [f"Kopf {r}" for r in ("+x", "-x", "+y", "-y")]), f"Pfeiler {d}: Punkte {arten}")
                 for t in pts:
                     soll(vorschau(kind, S, t, pf), f"Pfeiler {p_art(pf, t)}: {kind} grün")
             st["p_bau"] = {}
@@ -1257,7 +1257,7 @@ else:
                 bauen(f, S, t, pf)
                 st["p_bau"][f"{f} {richtung}"] = (f, t, True)
             bauen("wall", S, nach(st["fund"], "WallSocket", 150, 0), st["fund"])   # Wand am Rand gegenüber dem Pfeiler
-            for f, art in (("beam1", "oben"), ("beam1", "unten"), ("beam2", "Fuß -x")):
+            for f, art in (("beam1", "oben"), ("beam1", "unten")):
                 t = next(t for t in punkte(pf, FORMEN[f]["dock"]) if p_art(pf, t) == art)
                 bauen(f, S, t, pf)
                 st["p_bau"][f"{f} {art}"] = (f, t, art.startswith("Fuß"))
@@ -1273,7 +1273,7 @@ else:
                 soll(ok, f"{name_}: Lage {[round(x) for x in d.to_tuple()]}")
                 for dk, kind in P_KINDER:
                     pts = punkte(a, dk)
-                    soll(len(pts) == 10, f"{name_} {dk}: {len(pts)} Punkte (Ende, darunter, Kopf und Fuß je vier Seiten)")
+                    soll(len(pts) == 2, f"{name_} {dk}: {len(pts)} Punkte (Ende und darunter)")
                     lz = lambda q: a.get_actor_transform().inverse_transform_location(q.translation).z
                     lxy = lambda q: a.get_actor_transform().inverse_transform_location(q.translation)
                     gerade = [q for q in pts if abs(lxy(q).x) < 1 and abs(lxy(q).y) < 1]   # Ende und darunter (Kopf und Fuß liegen 5 cm daneben)
@@ -1295,22 +1295,35 @@ else:
                 for t in kante:
                     l = f.get_actor_transform().inverse_transform_location(t.translation)
                     if (l.x > 0 and l.y < 0):   # die zwei Kanten der freien Ecke; die übrigen laufen im Test auf den Balken unter dem Eckpfeiler
-                        soll(vorschau(kind, S, t, f), f"Fundamentkante unten ({round(l.x)}, {round(l.y)}): {kind} grün")
+                        soll(vorschau(kind, S, t, f), f"Fundamentkante oben ({round(l.x)}, {round(l.y)}): {kind} grün")
             w = naechstes("wall", nach(f, "WallSocket", 150, 0).translation, 5.0)
             soll(w is not None, "Wand am Rand steht")
             for d, kind in P_KINDER if w else []:
                 pts = punkte(w, d)
-                soll(len(pts) == 4, f"Wand {d}: {len(pts)} Punkte")
+                soll(len(pts) == 10, f"Wand {d}: {len(pts)} Punkte (Enden oben, Oberkante, Stütze an Enden und Mitte je Seite)")
                 for t in pts:
                     l = w.get_actor_transform().inverse_transform_location(t.translation)
-                    soll(vorschau(kind, S, t, w), f"Wand {'waagrecht' if abs(t.rotation.rotator().pitch) > 45 else 'senkrecht'} ({round(l.x)}): {kind} grün")
-            v = naechstes("beam1", st["p_bau"]["beam1 oben"][1].translation, 5.0) if "beam1 oben" in st.get("p_bau", {}) else None
-            for t in (punkte(v, "AshBalken1Socket") if v else []):
-                if abs(t.rotation.rotator().pitch) > 45:
-                    soll(vorschau("beam1", S, t, v), f"Balken oben, {p_art(v, t)}: beam1 grün")
+                    wo = "waagrecht" if abs(t.rotation.rotator().pitch) > 45 else ("Stütze" if l.z < 0 else "senkrecht")
+                    soll(vorschau(kind, S, t, w), f"Wand {wo} ({round(l.x)}, {round(l.y)}): {kind} grün")
+            st["p_f3"] = st["fund_ort"] + unreal.Vector(0, -900, 0)   # Punkt 3 auf einem freien Fundament (wie im Bild)
+            bauen("foundation", S, unreal.Transform(location=st["p_f3"]), None)
+
+        def p5():
+            f3 = naechstes("foundation", st["p_f3"])
+            soll(f3 is not None, "freies Fundament steht")
+            if f3:
+                r_ = next(t for t in punkte(f3, "RampSocket") if t.translation.y < f3.get_actor_location().y - 250)   # Rampe an der Kante −y, die zweite steigt übers Fundament weiter
+                bauen("ramp", S, r_, f3)
+                st["p_rampe"] = r_
+
+        def p6():
+            r1 = naechstes("ramp", st["p_rampe"].translation, 5.0) if "p_rampe" in st else None
+            soll(r1 is not None, "Rampe an der Fundamentkante steht")
+            if r1:
+                soll(vorschau("ramp", S, punkte(r1, "RampSocket")[0], r1), "zweite Rampe oben an der ersten (über dem Fundament): grün")
 
         if TEIL == "pfosten":
-            STEPS = [(4.0, lambda: grund(S)), (4.8, p1), (5.6, p2), (6.8, p3), (7.6, p4), (8.6, None)]
+            STEPS = [(4.0, lambda: grund(S)), (4.8, p1), (5.6, p2), (6.8, p3), (7.6, p4), (8.2, p5), (8.8, p6), (9.4, None)]
 
         if TEIL == "nachtest":
             STEPS = [(4.0, lambda: grund(S)), (4.8, f_grund), (5.6, f_grund2), (6.4, f_grund3), (7.0, n1), (7.8, n2), (8.2, nb), (8.6, nb2), (9.0, n3), (9.6, n4), (10.2, n5), (14.9, n6), (15.4, None)]

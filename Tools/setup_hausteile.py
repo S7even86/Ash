@@ -207,6 +207,22 @@ for form in nur:
             ob.set_editor_property("relative_location", unreal.Vector(x, y, z))
             ob.set_editor_property("relative_rotation", unreal.Rotator(roll=0, pitch=neig[0] if neig else 0, yaw=gier))
         neu_snap[unreal.Name(dock)] = snap_eintrag(muster, dock, len(punkte))
+    # 03.11. abends: überzählige eigene Andockpunkte entfernen (gekürzte Liste, gestrichene Ash-Andockart); sonst rasteten sie über ihr Tag weiter ein. Geerbte Bauteile bleiben.
+    sl = unreal.SubobjectDataBlueprintFunctionLibrary
+    docks = ANDOCK.get(form, {})
+    while True:   # nach jedem Löschen neu einsammeln, die Liste ist sonst veraltet
+        hs = sds.k2_gather_subobject_data_for_blueprint(bp)
+        weg = None
+        for h in hs:
+            d_ = sds.k2_find_subobject_data_from_handle(h)
+            m = re.fullmatch(r"([A-Za-z0-9]+?Socket)(\d+)", str(sl.get_variable_name(d_)))   # auch AshBalken1Socket7
+            if m and not sl.is_inherited_component(d_) and ((m.group(1) in docks and int(m.group(2)) > len(docks[m.group(1)])) or (m.group(1).startswith("Ash") and m.group(1) not in docks)):
+                weg = (h, m.group(0))
+                break
+        if not weg:
+            break
+        sds.delete_subobject(hs[0], weg[0], bp)
+        print(f"{TAG} {name}: Andockpunkt {weg[1]} entfernt")
     cdo.set_editor_property("SnapSettings", neu_snap)
     if fo["dock"]:
         cdo.set_editor_property("SocketName", fo["dock"])

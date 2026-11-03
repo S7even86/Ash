@@ -31,9 +31,9 @@ FORMEN = {
     "foundationtri": dict(teil="TriangleFoundation", de="Dreieck-Fundament", en="Triangle Foundation", gruppe="boden", faktor=0.5, eltern="FoundationTri", dock="TriangleFoundationSocket"),
     "ceiling": dict(teil="Ceiling", de="Decke", en="Ceiling", gruppe="dach", faktor=1, eltern="Ceiling", dock="CeilingSocket"),
     "ceilingtri": dict(teil="TriangleCeiling", de="Dreieck-Decke", en="Triangle Ceiling", gruppe="dach", faktor=0.5, eltern="CeilingTri", dock="TriangleCeilingSocket"),
-    "ramp": dict(teil="Ramp", de="Rampe", en="Ramp", gruppe="treppen", faktor=1, eltern="Ramp", dock="RampSocket"),
-    "ramphalf": dict(teil="RampHalf", de="Rampe halb", en="Half Ramp", gruppe="treppen", faktor=0.5, eltern="Ramp", dock="AshRampHalfSocket"),   # 03.11.: eigene Punkte, halb so hoch
-    "rampdouble": dict(teil="RampDouble", de="Rampe doppelt", en="Double Ramp", gruppe="treppen", faktor=2, eltern="Ramp", dock="RampSocket"),
+    "ramp": dict(teil="Ramp", de="Rampe", en="Ramp", gruppe="treppen", faktor=1, eltern="Ramp", ignoriert=['Foundation'], dock="RampSocket"),
+    "ramphalf": dict(teil="RampHalf", de="Rampe halb", en="Half Ramp", gruppe="treppen", faktor=0.5, eltern="Ramp", ignoriert=['Foundation'], dock="AshRampHalfSocket"),   # 03.11.: eigene Punkte, halb so hoch
+    "rampdouble": dict(teil="RampDouble", de="Rampe doppelt", en="Double Ramp", gruppe="treppen", faktor=2, eltern="Ramp", ignoriert=['Foundation'], dock="RampSocket"),
     "stairs": dict(teil="Stairs", de="Treppe", en="Stairs", gruppe="treppen", faktor=1, eltern="Stairs", dock="AshStairsSocket"),
     "stairshalf": dict(teil="StairsHalf", de="Treppe halb", en="Half Stairs", gruppe="treppen", faktor=0.5, eltern="Stairs", dock="AshStairsHalfSocket"),
     "stairsdouble": dict(teil="StairsDouble", de="Treppe doppelt", en="Double Stairs", gruppe="treppen", faktor=2, eltern="Stairs", dock="StairsSocket"),
@@ -250,21 +250,22 @@ for _f, _l in (('pillar01', 300), ('beam1', 100), ('beam2', 200)):   # 03.11.: K
         if (0, 0, _l, 0) not in _a[_d]:
             _a[_d].append((0, 0, _l, 0))
         _a[_d].append((0, 0, -_k - 3, 0))
-        _a[_d] += [(x, y, _l - 24, g, -90) for x, y, g in _SEITEN]   # Kopf (03.11. Nachtest: auch am Balken)
-        _a[_d] += [(x, y, 24, g, -90) for x, y, g in _SEITEN]        # Fuß, unten bündig (03.11. Nachtest Pfosten Punkt 4)
-# 03.11. Nachtest Pfosten Punkt 3: Balken rasten, wo der Pfeiler rastet (Ecken von Fundament und Decke); Punkt 4: waagrecht unten an der Fundamentkante,
+        if _f == 'pillar01':   # Kopf nur am Pfeiler; Fuß-Punkte gestrichen (03.11. abends, S7even: zu viele Punkte, nicht nach außen auf den Boden)
+            _a[_d] += [(x, y, _l - 24, g, -90) for x, y, g in _SEITEN]
+# 03.11. Nachtest Pfosten Punkt 3: Balken rasten, wo der Pfeiler rastet (Ecken von Fundament und Decke); waagrecht auf der Fundamentkante (oben, seit 03.11. abends),
 # von jeder Ecke die beiden Kanten entlang (Mitte 24 über der Unterkante, 5 cm von der Ecke, sonst gewinnt bei Gleichstand der erste). An Wänden senkrecht auf beiden Enden der Oberkante
-# und waagrecht auf der Oberkante liegend. Gilt für Pfeiler und Balken; Fundament stört den Balken nicht (Bautyp ignoriert), Gelände erlaubt (AshPlatzGelaende).
+# und waagrecht auf der Oberkante liegend, senkrecht als Stütze an der Wandfläche (Enden und Mitte, beide Seiten). Gilt für Pfeiler und Balken; Fundament stört den Balken nicht (Bautyp ignoriert), Gelände erlaubt (AshPlatzGelaende).
 for _f in ('foundation', 'foundationtri', 'ceiling', 'ceilingtri'):
     for _d in BALKEN_LAENGE:
         if _d != 'AshPillarSocket':
             ANDOCK[_f][_d] = list(ANDOCK[_f]['AshPillarSocket'])
 for _d in BALKEN_LAENGE:
-    ANDOCK['foundation'][_d] += [(cx + 5 * dx, cy + 5 * dy, 24, g, -90) for cx in (150, -150) for cy in (150, -150)
-                                 for dx, dy, g in ((-1 if cx > 0 else 1, 0, 180 if cx > 0 else 0), (0, -1 if cy > 0 else 1, -90 if cy > 0 else 90))]
+    ANDOCK['foundation'][_d] += [(cx + 5 * dx - (24 if cx > 0 else -24) * (dx == 0), cy + 5 * dy - (24 if cy > 0 else -24) * (dy == 0), 85 + 24, g, -90)
+                                 for cx in (150, -150) for cy in (150, -150)
+                                 for dx, dy, g in ((-1 if cx > 0 else 1, 0, 180 if cx > 0 else 0), (0, -1 if cy > 0 else 1, -90 if cy > 0 else 90))]   # 03.11. abends: oben auf der Fläche (Schwelle), nicht mehr unten
 for _f in ('wall', 'wallv2', 'wallwindow', 'wallwindowv2', 'wallwindowlarge', 'wallwindowarc', 'doorway', 'doorwayarc', 'fencefoundation'):
     for _d in BALKEN_LAENGE:
-        ANDOCK[_f][_d] = [(150, 0, 150, 0), (-150, 0, 150, 0), (-145, 0, 174, 0, -90), (145, 0, 174, 180, -90)]
+        ANDOCK[_f][_d] = [(150, 0, 150, 0), (-150, 0, 150, 0), (-145, 0, 174, 0, -90), (145, 0, 174, 180, -90)] + [(x, y, -150, 0) for x in (-150, 0, 150) for y in (50, -50)]
 # 03.11. Nachtest: Wand an Wand seitlich (Wand liegt längs x), 3 cm höher als bündig gegen Kreise; Dachecke an der Wand wie ein Dach (RoofSocket der Wand),
 # an der Decke wie ein Dach auf der Decke; das Mausrad dreht sie dort (AshEckeDrehen, Tools/setup_dach_andock.py).
 for _f in ('wall', 'wallv2', 'wallwindow', 'wallwindowv2', 'wallwindowlarge', 'wallwindowarc', 'doorway', 'doorwayarc', 'fencefoundation'):
@@ -372,7 +373,7 @@ VERSCHIEBEN = {'doorway': {'DoorAxis': (-53, -8, -34, None), 'DoorSocket': (0, 0
 NACHBARBOX = {"roofoverhang": ((0, -150, -20), (20, 120, 15)), "stairsdouble": ((0, 0, -170), (20, 20, 40)), "stairslong": ((0, 0, -170), (20, 20, 40))}
 # 03.11. Nachtest Pfosten: Stein-Pfeiler auf einem Ende der Stein-Wand fand die Wand nicht als Nachbarn (Modell-Oberkante dort niedriger) -> Streifen entlang der Oberkante bis über beide Enden
 for _f in ('wall', 'wallv2', 'wallwindow', 'wallwindowv2', 'wallwindowlarge', 'wallwindowarc', 'doorway', 'doorwayarc', 'fencefoundation'):
-    NACHBARBOX[_f] = ((0, 0, 140), (155, 15, 12))
+    NACHBARBOX[_f] = ((0, 0, 0), (155, 32, 155))   # 03.11. abends: ganze Wand und so breit, dass auch die Stützen an der Wandfläche (50 cm neben der Mitte) die Wand finden
 TYP_QUELLE = {"Wall": "Modular/BP_Building_Wall", "DoorFrame": "Modular/BP_Building_DoorFrame", "WindowFrame": "Modular/BP_Building_WindowFrame",
               "RoofWall": "Modular/BP_Building_RoofWall_Left", "RoofWallTop": "Modular/BP_Building_RoofWall_Top", "Ceiling": "Modular/BP_Building_Ceiling",
               "CeilingTri": "Modular/BP_Building_Ceiling_Triangle", "Roof": "Modular/BP_Building_Roof", "Window": "Placeable/BP_Building_Window",
