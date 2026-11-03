@@ -76,7 +76,6 @@ FORMEN = {
     # Teilname mit „Pillar“: das Herstellen-Fenster sortiert ihn so zu den Kleinteilen (add_windows.mjs GroupOf). Fundament im Prüffeld egal (unter einen Pfosten an der Fundament-Ecke).
     "beam1": dict(teil="PillarBeam1", de="Balken 1 m", en="Beam 1 m", gruppe="klein", faktor=0.1, eltern="Fence", dock="AshBalken1Socket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Foundation']),
     "beam2": dict(teil="PillarBeam2", de="Balken 2 m", en="Beam 2 m", gruppe="klein", faktor=0.2, eltern="Fence", dock="AshBalken2Socket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Foundation']),
-    "beam3": dict(teil="PillarBeam3", de="Balken 3 m", en="Beam 3 m", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBalken3Socket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Foundation']),
     "border": dict(teil="Border", de="Randleiste", en="Edge Trim", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBorderSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
     "border01": dict(teil="Border1", de="Randleiste 1", en="Edge Trim 1", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBorderSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
     "border02": dict(teil="Border2", de="Randleiste 2", en="Edge Trim 2", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBorderSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
@@ -123,7 +122,6 @@ MESH = {
     "pillar01": {"Prim": "SM_Primitive_Pillar_01", "Holz": "SM_Wood_Pillar_01", "Stein": "SM_Stone_Pillar_01"},
     "beam1": {"Prim": "SM_Primitive_Pillar_01", "Holz": "SM_Wood_Pillar_01", "Stein": "SM_Stone_Pillar_01"},
     "beam2": {"Prim": "SM_Primitive_Pillar_01", "Holz": "SM_Wood_Pillar_01", "Stein": "SM_Stone_Pillar_01"},
-    "beam3": {"Holz": "SM_Wood_Pillar_01"},
     "railings": {"Prim": "SM_Primitive_Railings", "Holz": "SM_Wood_Railings", "Stein": "SM_Stone_Railings"},
     "railingsv2": {"Prim": "SM_Primitive_Railings_V2"},
     "ramp": {"Prim": "SM_Primitive_Ramp", "Holz": "SM_Wood_Ramp", "Stein": "SM_Stone_Ramp"},
@@ -243,16 +241,30 @@ for _f in ('ramp', 'ramphalf', 'rampdouble'):
 # 03.11. Nachtest Punkt 7: Pfosten, Kopfband, Balken. Ein Balken liegt wie ein Pfosten (Fuß im Ursprung, Länge nach +z); waagrecht = Neigung −90 (5. Wert).
 # Je Kind-Andockart (Pfosten und die drei Balken) ein Punkt am oberen Ende (geht in gleicher Lage weiter, senkrecht wie waagrecht) und einer darunter (3 cm Luft gegen Kreise).
 # Waagrecht am Pfostenkopf in vier Richtungen (5 cm zur Seite, sonst gewinnt bei Gleichstand der erste), Oberkante bündig mit dem Pfostenkopf.
-BALKEN_LAENGE = {'AshPillarSocket': 300, 'AshBalken1Socket': 100, 'AshBalken2Socket': 200, 'AshBalken3Socket': 300}
-for _f, _l in (('pillar01', 300), ('beam1', 100), ('beam2', 200), ('beam3', 300)):   # 03.11.: Kopfbänder und Pfeiler Variante 2 gestrichen (S7even)
+BALKEN_LAENGE = {'AshPillarSocket': 300, 'AshBalken1Socket': 100, 'AshBalken2Socket': 200}   # 03.11.: 3-m-Balken gestrichen, das ist der Pfeiler
+_SEITEN = ((5, 0, 0), (0, 5, 90), (-5, 0, 180), (0, -5, -90))
+for _f, _l in (('pillar01', 300), ('beam1', 100), ('beam2', 200)):   # 03.11.: Kopfbänder, Pfeiler Variante 2 und 3-m-Balken gestrichen (S7even)
     _a = ANDOCK.setdefault(_f, {})
     for _d, _k in BALKEN_LAENGE.items():
         _a.setdefault(_d, [])
         if (0, 0, _l, 0) not in _a[_d]:
             _a[_d].append((0, 0, _l, 0))
         _a[_d].append((0, 0, -_k - 3, 0))
-        if _f.startswith('pillar'):
-            _a[_d] += [(5, 0, _l - 24, 0, -90), (0, 5, _l - 24, 90, -90), (-5, 0, _l - 24, 180, -90), (0, -5, _l - 24, -90, -90)]
+        _a[_d] += [(x, y, _l - 24, g, -90) for x, y, g in _SEITEN]   # Kopf (03.11. Nachtest: auch am Balken)
+        _a[_d] += [(x, y, 24, g, -90) for x, y, g in _SEITEN]        # Fuß, unten bündig (03.11. Nachtest Pfosten Punkt 4)
+# 03.11. Nachtest Pfosten Punkt 3: Balken rasten, wo der Pfeiler rastet (Ecken von Fundament und Decke); Punkt 4: waagrecht unten an der Fundamentkante,
+# von jeder Ecke die beiden Kanten entlang (Mitte 24 über der Unterkante, 5 cm von der Ecke, sonst gewinnt bei Gleichstand der erste). An Wänden senkrecht auf beiden Enden der Oberkante
+# und waagrecht auf der Oberkante liegend. Gilt für Pfeiler und Balken; Fundament stört den Balken nicht (Bautyp ignoriert), Gelände erlaubt (AshPlatzGelaende).
+for _f in ('foundation', 'foundationtri', 'ceiling', 'ceilingtri'):
+    for _d in BALKEN_LAENGE:
+        if _d != 'AshPillarSocket':
+            ANDOCK[_f][_d] = list(ANDOCK[_f]['AshPillarSocket'])
+for _d in BALKEN_LAENGE:
+    ANDOCK['foundation'][_d] += [(cx + 5 * dx, cy + 5 * dy, 24, g, -90) for cx in (150, -150) for cy in (150, -150)
+                                 for dx, dy, g in ((-1 if cx > 0 else 1, 0, 180 if cx > 0 else 0), (0, -1 if cy > 0 else 1, -90 if cy > 0 else 90))]
+for _f in ('wall', 'wallv2', 'wallwindow', 'wallwindowv2', 'wallwindowlarge', 'wallwindowarc', 'doorway', 'doorwayarc', 'fencefoundation'):
+    for _d in BALKEN_LAENGE:
+        ANDOCK[_f][_d] = [(150, 0, 150, 0), (-150, 0, 150, 0), (-145, 0, 174, 0, -90), (145, 0, 174, 180, -90)]
 # 03.11. Nachtest: Wand an Wand seitlich (Wand liegt längs x), 3 cm höher als bündig gegen Kreise; Dachecke an der Wand wie ein Dach (RoofSocket der Wand),
 # an der Decke wie ein Dach auf der Decke; das Mausrad dreht sie dort (AshEckeDrehen, Tools/setup_dach_andock.py).
 for _f in ('wall', 'wallv2', 'wallwindow', 'wallwindowv2', 'wallwindowlarge', 'wallwindowarc', 'doorway', 'doorwayarc', 'fencefoundation'):
@@ -308,7 +320,6 @@ KOLLISION = {
     'ramphalf': ((0, 0, 15), (130, 130, 60)),
     'beam1': ((0, 0, 50), (8, 8, 20)),
     'beam2': ((0, 0, 100), (8, 8, 70)),
-    'beam3': ((0, 0, 150), (8, 8, 120)),
     'border': ((-24.5, -149.6, 23.1), (19.0, 122.6, 22.2)),
     'border01': ((-25.2, -149.2, 25.6), (28.0, 120.7, 26.4)),
     'border02': ((-25.1, -183.1, 25.1), (28.0, 147.4, 26.0)),
@@ -359,6 +370,9 @@ VERSCHIEBEN = {'doorway': {'DoorAxis': (-53, -8, -34, None), 'DoorSocket': (0, 0
 # 02.11. Prüfung formen: ESRPG findet beim Abriss die Nachbarn nur über eine Box um die Grenzen des Halters (GetSnappedObjects). Hat das Modell darin keine Fläche, wird das Teil nicht neu geprüft und bleibt schwebend stehen.
 # Darum eine unsichtbare Box, Lage und halbe Maße im Teil: Überstand an der Wandoberkante (nur das Stroh-Modell liegt daneben), lange Treppen über der Oberkante des Halters (Fundament 156 unter dem Andockpunkt, Decke 150).
 NACHBARBOX = {"roofoverhang": ((0, -150, -20), (20, 120, 15)), "stairsdouble": ((0, 0, -170), (20, 20, 40)), "stairslong": ((0, 0, -170), (20, 20, 40))}
+# 03.11. Nachtest Pfosten: Stein-Pfeiler auf einem Ende der Stein-Wand fand die Wand nicht als Nachbarn (Modell-Oberkante dort niedriger) -> Streifen entlang der Oberkante bis über beide Enden
+for _f in ('wall', 'wallv2', 'wallwindow', 'wallwindowv2', 'wallwindowlarge', 'wallwindowarc', 'doorway', 'doorwayarc', 'fencefoundation'):
+    NACHBARBOX[_f] = ((0, 0, 140), (155, 15, 12))
 TYP_QUELLE = {"Wall": "Modular/BP_Building_Wall", "DoorFrame": "Modular/BP_Building_DoorFrame", "WindowFrame": "Modular/BP_Building_WindowFrame",
               "RoofWall": "Modular/BP_Building_RoofWall_Left", "RoofWallTop": "Modular/BP_Building_RoofWall_Top", "Ceiling": "Modular/BP_Building_Ceiling",
               "CeilingTri": "Modular/BP_Building_Ceiling_Triangle", "Roof": "Modular/BP_Building_Roof", "Window": "Placeable/BP_Building_Window",
@@ -575,13 +589,13 @@ KORREKTUR = {
     ('pillar01', 'Holz'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('pillar01', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     # Balken: Pfosten-Modell (306 hoch, Fuß bei −3) auf 100/200/300 cm, Ursprung am Fuß, liegt senkrecht wie der Pfosten
-    ('beam1', 'Prim'): ((1, 1, 0.3261), (0, 0, 0.85), (0, 0, 0)),
-    ('beam2', 'Prim'): ((1, 1, 0.6521), (0, 0, 1.70), (0, 0, 0)),
-    ('beam1', 'Holz'): ((1, 1, 0.3274), (0, 0, 0.82), (0, 0, 0)),
-    ('beam2', 'Holz'): ((1, 1, 0.6549), (0, 0, 1.64), (0, 0, 0)),
-    ('beam3', 'Holz'): ((1, 1, 0.9823), (0, 0, 2.46), (0, 0, 0)),
-    ('beam1', 'Stein'): ((1, 1, 0.3255), (0, 0, 1.01), (0, 0, 0)),
-    ('beam2', 'Stein'): ((1, 1, 0.6510), (0, 0, 2.02), (0, 0, 0)),
+    # 03.11. Nachtest Pfosten (S7even: Fuge zwischen aneinandergesetzten Balken): Modell reicht 5 cm über beide Enden (−5 bis Länge + 5), Andockpunkte bleiben bei 0 und Länge
+    ('beam1', 'Prim'): ((1, 1, 0.3587), (0, 0, -4.07), (0, 0, 0)),
+    ('beam2', 'Prim'): ((1, 1, 0.6847), (0, 0, -3.22), (0, 0, 0)),
+    ('beam1', 'Holz'): ((1, 1, 0.3602), (0, 0, -4.10), (0, 0, 0)),
+    ('beam2', 'Holz'): ((1, 1, 0.6876), (0, 0, -3.28), (0, 0, 0)),
+    ('beam1', 'Stein'): ((1, 1, 0.3581), (0, 0, -3.89), (0, 0, 0)),
+    ('beam2', 'Stein'): ((1, 1, 0.6836), (0, 0, -2.88), (0, 0, 0)),
     ('border', 'Prim'): ((1, 1, 1), (-25, 0, 0), (0, 0, 0)),
     ('border01', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('border02', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
@@ -610,12 +624,12 @@ def korrektur(form, stufe):
 
 def _pruefen():
     paare = teile()
-    assert len(paare) == 124, len(paare)
-    assert sum(s == "Prim" for _, s in paare) == 45 and sum(s == "Holz" for _, s in paare) == 39 and sum(s == "Stein" for _, s in paare) == 40
-    assert len(FORMEN) == 58 and set(FORMEN) == set(MESH)
+    assert len(paare) == 123, len(paare)
+    assert sum(s == "Prim" for _, s in paare) == 45 and sum(s == "Holz" for _, s in paare) == 38 and sum(s == "Stein" for _, s in paare) == 40
+    assert len(FORMEN) == 57 and set(FORMEN) == set(MESH)
     namen = [gegenstand(f, s) for f, s in paare]
-    assert len(set(namen)) == 124, "doppelte Gegenstandsnamen"
-    assert len({FORMEN[f]["teil"] for f in FORMEN}) == 58, "doppelter Teilname (Klassen)"
+    assert len(set(namen)) == 123, "doppelte Gegenstandsnamen"
+    assert len({FORMEN[f]["teil"] for f in FORMEN}) == 57, "doppelter Teilname (Klassen)"
     # Kosten nach Entwurf §1/§2
     assert kosten("wall", "Prim") == {"Ash_Stick": 4, "Ash_Straw": 6, "Component_Fiber": 2}
     assert kosten("wall", "Holz") == {"Component_Wood": 4, "Ash_Straw": 1, "Component_Fiber": 1}

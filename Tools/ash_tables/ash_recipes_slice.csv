@@ -234,7 +234,6 @@ Workbench_PressBarrel,Workbench,Building_PressBarrel,1,Component_Plank:15;Compon
 PressBarrel_HerbalBase,PressBarrel,Component_HerbalBase,1,Ash_Herb_Yarrow:2;Component_Fiber:4,6,0,
 Ash_Recipe_Build_PillarBeam1,Workbench,Ash_Build_PillarBeam1,1,Component_Wood:1;Ash_Straw:1;Component_Fiber:1,3,0,
 Ash_Recipe_Build_PillarBeam2,Workbench,Ash_Build_PillarBeam2,1,Component_Wood:1;Ash_Straw:1;Component_Fiber:1,3,0,
-Ash_Recipe_Build_PillarBeam3,Workbench,Ash_Build_PillarBeam3,1,Component_Wood:1;Ash_Straw:1;Component_Fiber:1,3,0,
 Ash_Recipe_Build_Prim_PillarBeam1,Workbench,Ash_Build_Prim_PillarBeam1,1,Ash_Stick:1;Ash_Straw:1;Component_Fiber:1,2,0,
 Ash_Recipe_Build_Stone_PillarBeam1,MasonBench,Ash_Build_Stone_PillarBeam1,1,Component_Stone:1;Component_Wood:1;Ash_Straw:1,5,0,
 Ash_Recipe_Build_Prim_PillarBeam2,Workbench,Ash_Build_Prim_PillarBeam2,1,Ash_Stick:1;Ash_Straw:2;Component_Fiber:1,2,0,

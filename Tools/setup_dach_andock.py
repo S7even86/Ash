@@ -8,6 +8,7 @@
 #                 (Mausrad, wenn die Rampe auf der Fläche steht, also in der Mitte des Halters).
 #   03.11. Nachtest Punkte 7 und 15 (S7even: „darf ins Gelände ragen, nicht ins Fundament“): Wandfamilie, Pfeiler, Balken CheckBuildStatus + AshPlatzGelaende:
 #                 grün auch, wenn außer Gelände nichts sperrt (ESRPG sperrt Gelände für alle Teile außer Fundamenten). Balken ignorieren Fundamente (Bautyp), Wände nicht.
+#   03.11. Nachtest Pfosten: Pfeiler CheckSupport + AshUeberstandHalt mit den Pfostenpunkten der Wand.
 # Eingehängt hinter den Aufruf der Elternklasse, den das Überschreiben anlegt. Wiederholbar; speichert nur diese Klassen.
 # Aufruf: ue_remote.py "G:/Game/Tools/setup_dach_andock.py" --project Ash --timeout 300   (Editor offen, kein Play, Oberfläche Englisch)
 import unreal
@@ -25,7 +26,7 @@ bel = unreal.BlueprintEditorLibrary
 
 def passt(orte):
     return " ".join(["(or"] * (len(orte) - 1)) + " " + " ".join(
-        f"(< (Math|Vector|Distance(Vector) l (Math|Vector|MakeVector :X {x:.1f} :Y {y:.1f} :Z {z:.1f})) 2.0)" + (")" if i else "") for i, (x, y, z, _) in enumerate(orte))
+        f"(< (Math|Vector|Distance(Vector) l (Math|Vector|MakeVector :X {x:.1f} :Y {y:.1f} :Z {z:.1f})) 2.0)" + (")" if i else "") for i, (x, y, z, *_) in enumerate(orte))
 
 
 HALT = '''(fn AshUeberstandHalt (Eltern)
@@ -172,10 +173,17 @@ GELAENDE = '''(fn AshPlatzGelaende (Eltern)
       (if (not (BuildingObject|Base|CheckBuildCollisions a))
         (return false))))
   (return true))'''
-for form in ("wall", "wallv2", "wallwindow", "wallwindowv2", "wallwindowlarge", "wallwindowarc", "doorway", "doorwayarc", "fencefoundation", "pillar01", "beam1", "beam2", "beam3"):
+for form in ("wall", "wallv2", "wallwindow", "wallwindowv2", "wallwindowlarge", "wallwindowarc", "doorway", "doorwayarc", "fencefoundation", "pillar01", "beam1", "beam2"):
     bp = unreal.load_asset(klasse(form))
     with tool_raising_exceptions():
         funktion(bp, "AshPlatzGelaende", [("Eltern", '(PinCategory="bool")')], [("Ja", '(PinCategory="bool")')], GELAENDE)
         haken(bp, "CheckBuildStatus", "AshPlatzGelaende", None, [("Eltern", "Ja")])
         BT.compile_blueprint(bp, True)
     speichern(bp, ["AshPlatzGelaende", "CheckBuildStatus"])
+# 03.11. Nachtest Pfosten: Stein-Pfeiler oben auf einem Wandende fand bei ESRPG keine Stütze (anderes Ende ging); gestützt auch im Pfostenpunkt einer Wand
+bp = unreal.load_asset(klasse("pillar01"))
+with tool_raising_exceptions():
+    funktion(bp, "AshUeberstandHalt", [("Eltern", '(PinCategory="bool")')], [("Ja", '(PinCategory="bool")')], HALT.replace("PASST", passt(ANDOCK["wall"]["AshPillarSocket"])))
+    haken(bp, "CheckSupport", "AshUeberstandHalt", "HasSupport", [("Eltern", "Ja")])
+    BT.compile_blueprint(bp, True)
+speichern(bp, ["AshUeberstandHalt", "CheckSupport", "AshPlatzGelaende", "CheckBuildStatus"])

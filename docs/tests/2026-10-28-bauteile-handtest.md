@@ -63,3 +63,10 @@ S7even nach dem zweiten Nachtest: Kopfbänder (Wooden Brace, Variant 2) und Pill
 | Nr | Ort | So geht's | Erwartet |
 |---|---|---|---|
 | 7 | Fundament-Ecke | Wooden Pillar, dann Wooden Beam 1/2/3 m und Pillar oben, darunter, an alle vier Seiten des Kopfs, am Balkenende; zwei Pfeiler 3 m mit Wooden Beam 3 m verbinden; Thatch und Stone Pillar mit Beam 1 m und 2 m | An jedem Ende und jeder Seite grün, waagrecht oben bündig mit dem Kopf, darunter ins Gelände; keine Kopfbänder und Pillar Variant 2 mehr in Kisten und Herstellen-Fenster |
+
+## Nachtest Pfosten 03.11.2026 (Knopf r7)
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 7 | Fundament, Wand, Pfeiler | Zwei Balken waagrecht hintereinander, Stoß ansehen; Balken senkrecht auf Fundament-Ecke und beide Wand-Enden, waagrecht auf die Wand; Balken und Pfeiler unten an Fundamentkante und Pfeilerfuß; Stroh und Stein ebenso | Keine Fuge am Stoß (5 cm Überstand, Längen bleiben ganze Meter); auf Fundament und Wand grün; unten waagrecht rastet ein; Wooden Beam 3 m gibt es nicht mehr |
+

@@ -15952,13 +15952,13 @@
 			{
 				"X": 0,
 				"Y": 0,
-				"Z": 0.84999999999999998
+				"Z": -4.0700000000000003
 			},
 			"Scale3D":
 			{
 				"X": 1,
 				"Y": 1,
-				"Z": 0.3261
+				"Z": 0.35870000000000002
 			}
 		},
 		"BuildingBlueprint":
@@ -16020,13 +16020,13 @@
 			{
 				"X": 0,
 				"Y": 0,
-				"Z": 0.81999999999999995
+				"Z": -4.0999999999999996
 			},
 			"Scale3D":
 			{
 				"X": 1,
 				"Y": 1,
-				"Z": 0.32740000000000002
+				"Z": 0.36020000000000002
 			}
 		},
 		"BuildingBlueprint":
@@ -16088,13 +16088,13 @@
 			{
 				"X": 0,
 				"Y": 0,
-				"Z": 1.01
+				"Z": -3.8900000000000001
 			},
 			"Scale3D":
 			{
 				"X": 1,
 				"Y": 1,
-				"Z": 0.32550000000000001
+				"Z": 0.35809999999999997
 			}
 		},
 		"BuildingBlueprint":
@@ -16156,13 +16156,13 @@
 			{
 				"X": 0,
 				"Y": 0,
-				"Z": 1.7
+				"Z": -3.2200000000000002
 			},
 			"Scale3D":
 			{
 				"X": 1,
 				"Y": 1,
-				"Z": 0.65210000000000001
+				"Z": 0.68469999999999998
 			}
 		},
 		"BuildingBlueprint":
@@ -16224,13 +16224,13 @@
 			{
 				"X": 0,
 				"Y": 0,
-				"Z": 1.6399999999999999
+				"Z": -3.2799999999999998
 			},
 			"Scale3D":
 			{
 				"X": 1,
 				"Y": 1,
-				"Z": 0.65490000000000004
+				"Z": 0.68759999999999999
 			}
 		},
 		"BuildingBlueprint":
@@ -16292,13 +16292,13 @@
 			{
 				"X": 0,
 				"Y": 0,
-				"Z": 2.02
+				"Z": -2.8799999999999999
 			},
 			"Scale3D":
 			{
 				"X": 1,
 				"Y": 1,
-				"Z": 0.65100000000000002
+				"Z": 0.68359999999999999
 			}
 		},
 		"BuildingBlueprint":
@@ -16329,74 +16329,6 @@
 			{
 				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
 				"RowName": "Ash_Build_Stone_PillarBeam2"
-			}
-		}
-	},
-	{
-		"Name": "Building_Ash_Holz_PillarBeam3",
-		"Handle":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
-			"RowName": "Building_Ash_Holz_PillarBeam3"
-		},
-		"Class": "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Systems/Building/BP_AshBuild_PillarBeam3.BP_AshBuild_PillarBeam3_C'",
-		"Icon": "/Script/Engine.Texture2D'/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_PillarBeam3.T_AshIcon_Ash_Build_PillarBeam3'",
-		"Description": "NSLOCTEXT(\"AshItems\", \"Building_Ash_Holz_PillarBeam3.Desc\", \"Holz-Balken 3 m\")",
-		"StaticMesh": "/Script/Engine.StaticMesh'/Game/Vendor/HouseForge_01/Meshes/Wood/SM_Wood_Pillar_01.SM_Wood_Pillar_01'",
-		"DestructibleClass": "None",
-		"MaxDurability": 1200,
-		"CanBeDamaged": true,
-		"UseMeshSockets": false,
-		"CorrectMeshTransform":
-		{
-			"Rotation":
-			{
-				"X": 0,
-				"Y": -0,
-				"Z": 0,
-				"W": 1
-			},
-			"Translation":
-			{
-				"X": 0,
-				"Y": 0,
-				"Z": 2.46
-			},
-			"Scale3D":
-			{
-				"X": 1,
-				"Y": 1,
-				"Z": 0.98229999999999995
-			}
-		},
-		"BuildingBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"UpgradeObject":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.DT_BuildingObjects'",
-			"RowName": "None"
-		},
-		"UpgradeBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"RepairBlueprint":
-		{
-			"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.DT_Blueprints'",
-			"RowName": "None"
-		},
-		"RepairFactor": 1,
-		"RotateByNormal": false,
-		"Handles":
-		{
-			"Pickup":
-			{
-				"DataTable": "/Script/Engine.DataTable'/Game/EasySurvivalRPG/Blueprints/DataTables/DT_Items.DT_Items'",
-				"RowName": "Ash_Build_PillarBeam3"
 			}
 		}
 	}

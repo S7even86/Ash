@@ -33,6 +33,7 @@ Der Teil Bauteile ist gebaut, alle Prüfungen sind grün. Offen ist der Handtest
   - Punkt 4: Dachecken hatten nur Punkte am Dach.
   - Prüfung `nachtest Prim|Holz|Stein` (jedes Teil mit voller Vorschau, FinishBuild, Lage, Lauftest), `formen Holz 1/2, 2/2`, `andock Holz` PASSED.
 - Nach dem zweiten Nachtest (03.11. nachmittags, S7even: Kopfband und Balken passen optisch nicht, zu viele Teile): Kopfbänder und Pfeiler Variante 2 gestrichen (`Tools/ash_tables/kopfband_weg.py`, Listen neu eingespielt), Pfeiler bleibt der 3-m-Teil, Balken 1/2/3 m bleiben. Prüfung `pfosten Prim|Holz|Stein` setzt an jedem Andockpunkt jedes Kind (Holz 79 Schritte), dazu klassen, tabelle, check_build_items, check_crafting_lists, check_build_refund, saveids PASSED.
+- Nachtest Pfosten (03.11. abends): Wooden Beam 3 m gestrichen (doppelt). Fuge an Stößen: Balken lagen genau 0 bis Länge, die unregelmäßigen Enden des Pfosten-Modells stießen stumpf aneinander; jetzt 5 cm Überstand je Ende. Balken auf Fundament rot: Fundamente boten nur Pfeiler-Punkte an. Neu Punkte unten an Fundamentkante und Pfostenfuß, an Wänden.
 
 ## Geprüft
 Alle Läufe am 02.11., jeder einzeln, Editor-Play auf `L_AshTests_V2`. Nach dem letzten Umbau liefen `klassen`, `treppe Holz`, `treppe2 Holz`, `decke`, `setzen`, `zielen`, `kette Holz`. Alle übrigen Einträge, auch `treppe` Stein und Stroh, `tuer`, `laden`, `koopbau`, stammen vom Stand davor; die Tür-Klassen hat der letzte Umbau nicht berührt.

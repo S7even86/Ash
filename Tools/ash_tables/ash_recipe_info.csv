@@ -125,7 +125,6 @@ Ash_Recipe_Build_WindowShutter_L,1,Holz,1,Start,2.0,Einfach,Workbench,g04
 Ash_Recipe_Build_WindowShutter_R,1,Holz,1,Start,2.0,Einfach,Workbench,g04
 Ash_Recipe_Build_PillarBeam1,1,Holz,1,Start,2.0,Einfach,Workbench,g04
 Ash_Recipe_Build_PillarBeam2,1,Holz,1,Start,2.0,Einfach,Workbench,g04
-Ash_Recipe_Build_PillarBeam3,1,Holz,1,Start,2.0,Einfach,Workbench,g04
 Ash_Recipe_Build_Prim_PillarBeam1,1,Holz,1,Start,2.0,Einfach,Character,g04
 Ash_Recipe_Build_Prim_PillarBeam2,1,Holz,1,Start,2.0,Einfach,Character,g04
 Building_SpikedWall,1,Holz,2,Beruf,10.0,Einfach,Workbench,g05

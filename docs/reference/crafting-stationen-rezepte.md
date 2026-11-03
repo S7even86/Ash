@@ -84,7 +84,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Build_Prim_PillarBeam1 | 1x Ash_Build_Prim_PillarBeam1 | 1 Ash_Stick, 1 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_Build_Prim_PillarBeam2 | 1x Ash_Build_Prim_PillarBeam2 | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
 
-## Workbench (92 Start-Rezepte)
+## Workbench (91 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
@@ -179,7 +179,6 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_ZaunPfosten | 1x Ash_Build_ZaunPfosten | 1 Component_Wood | 2 s | 0 |
 | Ash_Recipe_Build_PillarBeam1 | 1x Ash_Build_PillarBeam1 | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 | Ash_Recipe_Build_PillarBeam2 | 1x Ash_Build_PillarBeam2 | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
-| Ash_Recipe_Build_PillarBeam3 | 1x Ash_Build_PillarBeam3 | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 
 ## Mortar (4 Start-Rezepte)
 

@@ -1135,7 +1135,7 @@ else:
             p2 = naechstes("pillar01", st["n_p2"].translation, 5.0)
             soll(p2 is not None, "zweiter Pfeiler steht")
             if p2:
-                n_setzen("Balken waagrecht am Pfeilerkopf", "beam3" if S == "Holz" else "beam2", n_punkt(p2, "AshBalken3Socket" if S == "Holz" else "AshBalken2Socket", (-1, 0)), p2)
+                n_setzen("Balken waagrecht am Pfeilerkopf", "beam2", n_punkt(p2, "AshBalken2Socket", (-1, 0)), p2)
                 n_setzen("Balken senkrecht auf dem Pfeiler", "beam2", n_punkt(p2, "AshBalken2Socket", oben=True), p2)
                 n_setzen("Balken unter dem Pfeiler", "beam1", n_punkt(p2, "AshBalken1Socket", oben=False), p2)
                 n_setzen("Pfeiler waagrecht am Pfeilerkopf", "pillar01", n_punkt(p2, "AshPillarSocket", (0, 1)), p2)
@@ -1147,7 +1147,7 @@ else:
             b1 = n_steht("Balken waagrecht am Pfeilerkopf")
             if b1:
                 n_setzen("Balken am Balkenende", "beam1", punkte(b1, "AshBalken1Socket")[0], b1)
-            n_lage("Balken waagrecht am Pfeilerkopf", 300 if S == "Holz" else 200, True)
+            n_lage("Balken waagrecht am Pfeilerkopf", 200, True)
             n_lage("Balken senkrecht auf dem Pfeiler", 200, False)
             n_lage("Balken unter dem Pfeiler", 100, False)
             n_lage("Pfeiler waagrecht am Pfeilerkopf", 300, True)
@@ -1225,13 +1225,13 @@ else:
         # Teil „pfosten <Stufe>“ (03.11., S7even: „an jedem Ende und jeder Richtung prüfen, dass sie da sind und sich mit echtem Setzen treffen lassen“):
         # Pfeiler an der Fundament-Ecke; je Andockpunkt (oben, unten, vier Richtungen am Kopf) jedes Kind dieser Stufe als Vorschau mit Platz und Halt.
         # Dann je Balken einer waagrecht am Kopf, einer senkrecht oben, einer darunter: an deren Enden wieder jedes Kind.
-        P_KINDER = [(FORMEN[f]["dock"], f) for f in ("pillar01", "beam1", "beam2", "beam3") if (f, S) in teile()]
-        P_LAENGE = {"pillar01": 300, "beam1": 100, "beam2": 200, "beam3": 300}
+        P_KINDER = [(FORMEN[f]["dock"], f) for f in ("pillar01", "beam1", "beam2") if (f, S) in teile()]
+        P_LAENGE = {"pillar01": 300, "beam1": 100, "beam2": 200}
 
-        def p_art(a, t):   # Lage eines Andockpunkts in Teil-Koordinaten: oben / unten / waagrecht nach x, y
+        def p_art(a, t):   # Lage eines Andockpunkts in Teil-Koordinaten: oben / unten / Kopf bzw. Fuß waagrecht nach x, y
             l = a.get_actor_transform().inverse_transform_location(t.translation)
             if abs(t.rotation.rotator().pitch) > 45.0:
-                return "waagrecht " + ("+x" if l.x > 2 else "-x" if l.x < -2 else "+y" if l.y > 2 else "-y")
+                return ("Fuß " if l.z < 60 else "Kopf ") + ("+x" if l.x > 2 else "-x" if l.x < -2 else "+y" if l.y > 2 else "-y")
             return "oben" if l.z > 0 else "unten"
 
         def p1():
@@ -1247,19 +1247,20 @@ else:
             for d, kind in P_KINDER:
                 pts = punkte(pf, d)
                 arten = sorted(p_art(pf, t) for t in pts)
-                soll(arten == sorted(["oben", "unten", "waagrecht +x", "waagrecht -x", "waagrecht +y", "waagrecht -y"]), f"Pfeiler {d}: Punkte {arten}")
+                soll(arten == sorted(["oben", "unten"] + [f"{k} {r}" for k in ("Kopf", "Fuß") for r in ("+x", "-x", "+y", "-y")]), f"Pfeiler {d}: Punkte {arten}")
                 for t in pts:
                     soll(vorschau(kind, S, t, pf), f"Pfeiler {p_art(pf, t)}: {kind} grün")
             st["p_bau"] = {}
             balken = [f for _, f in P_KINDER if f != "pillar01"]
-            for f, richtung in zip(balken, ("waagrecht -x", "waagrecht +y", "waagrecht +x")):
+            for f, richtung in zip(balken, ("Kopf -x", "Kopf +y")):
                 t = next(t for t in punkte(pf, FORMEN[f]["dock"]) if p_art(pf, t) == richtung)
                 bauen(f, S, t, pf)
                 st["p_bau"][f"{f} {richtung}"] = (f, t, True)
-            for f, art in (("beam1", "oben"), ("beam1", "unten")):
+            bauen("wall", S, nach(st["fund"], "WallSocket", 150, 0), st["fund"])   # Wand am Rand gegenüber dem Pfeiler
+            for f, art in (("beam1", "oben"), ("beam1", "unten"), ("beam2", "Fuß -x")):
                 t = next(t for t in punkte(pf, FORMEN[f]["dock"]) if p_art(pf, t) == art)
                 bauen(f, S, t, pf)
-                st["p_bau"][f"{f} {art}"] = (f, t, False)
+                st["p_bau"][f"{f} {art}"] = (f, t, art.startswith("Fuß"))
 
         def p3():
             for name_, (f, t, waag) in st.get("p_bau", {}).items():
@@ -1272,15 +1273,44 @@ else:
                 soll(ok, f"{name_}: Lage {[round(x) for x in d.to_tuple()]}")
                 for dk, kind in P_KINDER:
                     pts = punkte(a, dk)
-                    soll(len(pts) == 2, f"{name_} {dk}: {len(pts)} Punkte (Ende und Fuß)")
+                    soll(len(pts) == 10, f"{name_} {dk}: {len(pts)} Punkte (Ende, darunter, Kopf und Fuß je vier Seiten)")
                     lz = lambda q: a.get_actor_transform().inverse_transform_location(q.translation).z
-                    ende, fuss = max(pts, key=lz), min(pts, key=lz)
+                    lxy = lambda q: a.get_actor_transform().inverse_transform_location(q.translation)
+                    gerade = [q for q in pts if abs(lxy(q).x) < 1 and abs(lxy(q).y) < 1]   # Ende und darunter (Kopf und Fuß liegen 5 cm daneben)
+                    ende, fuss = max(gerade, key=lz), min(gerade, key=lz)
                     # das Ende, das vom Pfeiler weg zeigt: beim Balken darunter der Fuß, sonst das obere Ende (das andere liegt im Pfeiler)
                     q, wo = (fuss, "Fuß") if name_.endswith("unten") else (ende, "Ende")
                     soll(vorschau(kind, S, q, a), f"{name_} {wo}: {kind} grün")
 
+        def p4():   # Fundament: freie Ecke senkrecht, Kanten unten waagrecht; Wand: beide Enden oben senkrecht, Oberkante waagrecht; Kopf und Fuß des oberen Balkens
+            f = st["fund"]
+            c = f.get_actor_location()
+            for d, kind in P_KINDER:
+                pts = punkte(f, d)
+                ecke = [t for t in pts if abs(t.rotation.rotator().pitch) < 45 and t.translation.x > c.x and t.translation.y < c.y]   # Ecke +x −y, frei
+                kante = [t for t in pts if abs(t.rotation.rotator().pitch) > 45]
+                soll(len(ecke) == 1 and len(kante) == 8, f"Fundament {d}: {len(ecke)} Ecke frei, {len(kante)} Kantenpunkte")
+                for t in ecke:
+                    soll(vorschau(kind, S, t, f), f"Fundament-Ecke: {kind} grün")
+                for t in kante:
+                    l = f.get_actor_transform().inverse_transform_location(t.translation)
+                    if (l.x > 0 and l.y < 0):   # die zwei Kanten der freien Ecke; die übrigen laufen im Test auf den Balken unter dem Eckpfeiler
+                        soll(vorschau(kind, S, t, f), f"Fundamentkante unten ({round(l.x)}, {round(l.y)}): {kind} grün")
+            w = naechstes("wall", nach(f, "WallSocket", 150, 0).translation, 5.0)
+            soll(w is not None, "Wand am Rand steht")
+            for d, kind in P_KINDER if w else []:
+                pts = punkte(w, d)
+                soll(len(pts) == 4, f"Wand {d}: {len(pts)} Punkte")
+                for t in pts:
+                    l = w.get_actor_transform().inverse_transform_location(t.translation)
+                    soll(vorschau(kind, S, t, w), f"Wand {'waagrecht' if abs(t.rotation.rotator().pitch) > 45 else 'senkrecht'} ({round(l.x)}): {kind} grün")
+            v = naechstes("beam1", st["p_bau"]["beam1 oben"][1].translation, 5.0) if "beam1 oben" in st.get("p_bau", {}) else None
+            for t in (punkte(v, "AshBalken1Socket") if v else []):
+                if abs(t.rotation.rotator().pitch) > 45:
+                    soll(vorschau("beam1", S, t, v), f"Balken oben, {p_art(v, t)}: beam1 grün")
+
         if TEIL == "pfosten":
-            STEPS = [(4.0, lambda: grund(S)), (4.8, p1), (5.6, p2), (6.8, p3), (8.0, None)]
+            STEPS = [(4.0, lambda: grund(S)), (4.8, p1), (5.6, p2), (6.8, p3), (7.6, p4), (8.6, None)]
 
         if TEIL == "nachtest":
             STEPS = [(4.0, lambda: grund(S)), (4.8, f_grund), (5.6, f_grund2), (6.4, f_grund3), (7.0, n1), (7.8, n2), (8.2, nb), (8.6, nb2), (9.0, n3), (9.6, n4), (10.2, n5), (14.9, n6), (15.4, None)]
