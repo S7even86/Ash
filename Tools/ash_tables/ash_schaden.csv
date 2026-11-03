@@ -1,0 +1,368 @@
+bereich,ziel,wert,zahl,bemerkung
+waffe,Weapon_Sword,Damage,18,"Eisenschwert, ESRPG; Banditen tragen es"
+waffe,Weapon_Sword,WoodcuttingDamage,2.5,
+waffe,Weapon_Sword,MiningDamage,1,
+waffe,Weapon_Sword,MaxDurability,115,
+waffe,Weapon_Club_001,Damage,15,ESRPG
+waffe,Weapon_Club_001,WoodcuttingDamage,2.5,
+waffe,Weapon_Club_001,MiningDamage,1,
+waffe,Weapon_Club_001,MaxDurability,70,
+waffe,Weapon_WoodenSpear,Damage,15,ESRPG
+waffe,Weapon_WoodenSpear,WoodcuttingDamage,2.5,
+waffe,Weapon_WoodenSpear,MiningDamage,1,
+waffe,Weapon_WoodenSpear,MaxDurability,70,
+waffe,Weapon_MetalSpear,Damage,28,ESRPG
+waffe,Weapon_MetalSpear,WoodcuttingDamage,5,
+waffe,Weapon_MetalSpear,MiningDamage,2,
+waffe,Weapon_MetalSpear,MaxDurability,140,
+waffe,Equipment_BigClub,Damage,23,ESRPG
+waffe,Equipment_BigClub,WoodcuttingDamage,1,
+waffe,Equipment_BigClub,MiningDamage,1,
+waffe,Equipment_BigClub,MaxDurability,120,
+waffe,Weapon_Bone_Hammer,Damage,25,ESRPG
+waffe,Weapon_Bone_Hammer,WoodcuttingDamage,3,
+waffe,Weapon_Bone_Hammer,MiningDamage,18,
+waffe,Weapon_Bone_Hammer,MaxDurability,100,
+waffe,Weapon_Bone_Polearm,Damage,22,ESRPG
+waffe,Weapon_Bone_Polearm,WoodcuttingDamage,5,
+waffe,Weapon_Bone_Polearm,MiningDamage,5,
+waffe,Weapon_Bone_Polearm,MaxDurability,100,
+waffe,Weapon_Torch,Damage,10,ESRPG
+waffe,Weapon_Torch,WoodcuttingDamage,1,
+waffe,Weapon_Torch,MiningDamage,1,
+waffe,Weapon_Torch,MaxDurability,50,
+waffe,Weapon_ThrowingBlade,Damage,15,ESRPG
+waffe,Weapon_ThrowingBlade,WoodcuttingDamage,1.5,
+waffe,Weapon_ThrowingBlade,MiningDamage,1,
+waffe,Weapon_Metal_Axe,Damage,24,"Kampfaxt (S7even 10.10.): mehr Schaden als das Schwert, Holz wie Eisenbeil, kein Erz; bisher ash_weapons.csv"
+waffe,Weapon_Metal_Axe,WoodcuttingDamage,25,
+waffe,Weapon_Metal_Axe,MiningDamage,0,
+waffe,Weapon_Metal_Axe,MaxDurability,180,
+waffe,Weapon_Metal_Hammer,Damage,52,ESRPG
+waffe,Weapon_Metal_Hammer,WoodcuttingDamage,1,
+waffe,Weapon_Metal_Hammer,MiningDamage,20,
+waffe,Weapon_Metal_Hammer,MaxDurability,180,
+waffe,Weapon_Metal_Polearm,Damage,48,ESRPG
+waffe,Weapon_Metal_Polearm,WoodcuttingDamage,15,
+waffe,Weapon_Metal_Polearm,MiningDamage,5,
+waffe,Weapon_Metal_Polearm,MaxDurability,180,
+waffe,Equipment_RoughIronSword,Damage,45,ESRPG
+waffe,Equipment_RoughIronSword,WoodcuttingDamage,8,
+waffe,Equipment_RoughIronSword,MiningDamage,5,
+waffe,Equipment_RoughIronSword,MaxDurability,180,
+waffe,Equipment_ElegantCutlass,Damage,50,ESRPG
+waffe,Equipment_ElegantCutlass,WoodcuttingDamage,10,
+waffe,Equipment_ElegantCutlass,MiningDamage,7,
+waffe,Equipment_ElegantCutlass,MaxDurability,220,
+waffe,Weapon_Sword_Wood,Damage,9,Holzschwert · ash_items_slice.csv
+waffe,Weapon_Sword_Wood,WoodcuttingDamage,1,
+waffe,Weapon_Sword_Wood,MiningDamage,0.5,
+waffe,Weapon_Sword_Wood,MaxDurability,60,
+waffe,Weapon_Sword_Steel,Damage,23,Stahlschwert · ash_items_slice.csv
+waffe,Weapon_Sword_Steel,WoodcuttingDamage,2.5,
+waffe,Weapon_Sword_Steel,MiningDamage,1,
+waffe,Weapon_Sword_Steel,MaxDurability,150,
+waffe,Weapon_Sword_Legend,Damage,31,Ahnenklinge · ash_items_slice.csv
+waffe,Weapon_Sword_Legend,WoodcuttingDamage,2.5,
+waffe,Weapon_Sword_Legend,MiningDamage,1,
+waffe,Weapon_Sword_Legend,MaxDurability,300,
+bogen,Weapon_Bow,Damage,25,ESRPG
+bogen,Weapon_Bow,CriticalDamage,2.5,
+bogen,Weapon_Bow,MaxDurability,150,
+bogen,Weapon_Crossbow,Damage,50,ESRPG
+bogen,Weapon_Crossbow,CriticalDamage,3,
+bogen,Weapon_Crossbow,MaxDurability,150,
+bogen,Weapon_Crossbow_002,Damage,35,ESRPG
+bogen,Weapon_Crossbow_002,CriticalDamage,2.5,
+bogen,Weapon_Crossbow_002,MaxDurability,125,
+bogen,Ash_Bow_Hunter,Damage,28,Hartholzbogen · ash_items_slice.csv
+bogen,Ash_Bow_Hunter,CriticalDamage,2.5,
+bogen,Ash_Bow_Hunter,MaxDurability,175,
+bogen,Ash_Bow_Legend,Damage,60,Legendärer Bogen · ash_items_slice.csv
+bogen,Ash_Bow_Legend,CriticalDamage,3.5,
+bogen,Ash_Bow_Legend,MaxDurability,500,
+werkzeug,Tool_SharpStone,Damage,5,ESRPG
+werkzeug,Tool_SharpStone,WoodcuttingDamage,5,
+werkzeug,Tool_SharpStone,MiningDamage,2.5,
+werkzeug,Tool_SharpStone,MaxDurability,350,
+werkzeug,Tool_StoneHatchet,Damage,10,ESRPG
+werkzeug,Tool_StoneHatchet,WoodcuttingDamage,15,
+werkzeug,Tool_StoneHatchet,MiningDamage,5,
+werkzeug,Tool_StoneHatchet,MaxDurability,50,
+werkzeug,Tool_StonePickaxe,Damage,10,ESRPG
+werkzeug,Tool_StonePickaxe,WoodcuttingDamage,5,
+werkzeug,Tool_StonePickaxe,MiningDamage,15,
+werkzeug,Tool_StonePickaxe,MaxDurability,50,
+werkzeug,Tool_MetalHatchet,Damage,15,ESRPG
+werkzeug,Tool_MetalHatchet,WoodcuttingDamage,25,
+werkzeug,Tool_MetalHatchet,MiningDamage,10,
+werkzeug,Tool_MetalHatchet,MaxDurability,100,
+werkzeug,Tool_MetalPickaxe,Damage,15,ESRPG
+werkzeug,Tool_MetalPickaxe,WoodcuttingDamage,10,
+werkzeug,Tool_MetalPickaxe,MiningDamage,25,
+werkzeug,Tool_MetalPickaxe,MaxDurability,100,
+werkzeug,Tool_Mallet,Damage,5,ESRPG
+werkzeug,Tool_Mallet,WoodcuttingDamage,2.5,
+werkzeug,Tool_Mallet,MiningDamage,2.5,
+werkzeug,Tool_Mallet,MaxDurability,80,
+werkzeug,Tool_Shovel,MaxDurability,120,ESRPG
+werkzeug,Tool_StoneShovel,MaxDurability,85,ESRPG
+werkzeug,Ash_Knife,Damage,5,Messer · ash_items_slice.csv
+werkzeug,Ash_Knife,WoodcuttingDamage,5,
+werkzeug,Ash_Knife,MiningDamage,2.5,
+werkzeug,Ash_Knife,MaxDurability,250,
+werkzeug,Tool_CopperHatchet,Damage,12,Kupferbeil · ash_items_slice.csv
+werkzeug,Tool_CopperHatchet,WoodcuttingDamage,20,
+werkzeug,Tool_CopperHatchet,MiningDamage,8,
+werkzeug,Tool_CopperHatchet,MaxDurability,75,
+werkzeug,Tool_CopperPickaxe,Damage,12,Kupferspitzhacke · ash_items_slice.csv
+werkzeug,Tool_CopperPickaxe,WoodcuttingDamage,8,
+werkzeug,Tool_CopperPickaxe,MiningDamage,20,
+werkzeug,Tool_CopperPickaxe,MaxDurability,75,
+werkzeug,Ash_Knife_Copper,Damage,7,Kupfermesser · ash_items_slice.csv
+werkzeug,Ash_Knife_Copper,WoodcuttingDamage,5,
+werkzeug,Ash_Knife_Copper,MiningDamage,2.5,
+werkzeug,Ash_Knife_Copper,MaxDurability,350,
+werkzeug,Tool_CopperHoe,MaxDurability,75,Kupferhacke · ash_items_slice.csv
+werkzeug,Tool_CopperHammer,Damage,6,Kupferhammer · ash_items_slice.csv
+werkzeug,Tool_CopperHammer,WoodcuttingDamage,3,
+werkzeug,Tool_CopperHammer,MiningDamage,3,
+werkzeug,Tool_CopperHammer,MaxDurability,100,
+werkzeug,Ash_Knife_Iron,Damage,9,Eisenmesser · ash_items_slice.csv
+werkzeug,Ash_Knife_Iron,WoodcuttingDamage,5,
+werkzeug,Ash_Knife_Iron,MiningDamage,2.5,
+werkzeug,Ash_Knife_Iron,MaxDurability,450,
+werkzeug,Tool_IronHoe,MaxDurability,100,Eisenhacke · ash_items_slice.csv
+werkzeug,Tool_IronHammer,Damage,7,Eisenhammer · ash_items_slice.csv
+werkzeug,Tool_IronHammer,WoodcuttingDamage,3,
+werkzeug,Tool_IronHammer,MiningDamage,3,
+werkzeug,Tool_IronHammer,MaxDurability,130,
+werkzeug,Tool_SteelHatchet,Damage,18,Stahlbeil · ash_items_slice.csv
+werkzeug,Tool_SteelHatchet,WoodcuttingDamage,32,
+werkzeug,Tool_SteelHatchet,MiningDamage,12,
+werkzeug,Tool_SteelHatchet,MaxDurability,150,
+werkzeug,Tool_SteelPickaxe,Damage,18,Stahlspitzhacke · ash_items_slice.csv
+werkzeug,Tool_SteelPickaxe,WoodcuttingDamage,12,
+werkzeug,Tool_SteelPickaxe,MiningDamage,32,
+werkzeug,Tool_SteelPickaxe,MaxDurability,150,
+werkzeug,Ash_Knife_Steel,Damage,11,Stahlmesser · ash_items_slice.csv
+werkzeug,Ash_Knife_Steel,WoodcuttingDamage,5,
+werkzeug,Ash_Knife_Steel,MiningDamage,2.5,
+werkzeug,Ash_Knife_Steel,MaxDurability,600,
+werkzeug,Tool_SteelShovel,MaxDurability,180,Stahlschaufel · ash_items_slice.csv
+werkzeug,Tool_SteelHoe,MaxDurability,150,Stahlhacke · ash_items_slice.csv
+werkzeug,Tool_SteelHammer,Damage,8,Stahlhammer · ash_items_slice.csv
+werkzeug,Tool_SteelHammer,WoodcuttingDamage,3,
+werkzeug,Tool_SteelHammer,MiningDamage,3,
+werkzeug,Tool_SteelHammer,MaxDurability,180,
+kleidung,Equipment_RopeShoes,Armor,5,ESRPG
+kleidung,Equipment_RopeShoes,MaxDurability,70,
+kleidung,Equipment_RopeGloves,Armor,3,ESRPG
+kleidung,Equipment_RopeGloves,MaxDurability,70,
+kleidung,Equipment_RopePants,Armor,8,ESRPG
+kleidung,Equipment_RopePants,MaxDurability,85,
+kleidung,Equipment_WoodenHat,Armor,9,ESRPG
+kleidung,Equipment_WoodenHat,MaxDurability,100,
+kleidung,Equipment_MetalJacket,Armor,17,ESRPG
+kleidung,Equipment_MetalJacket,MaxDurability,350,
+kleidung,Equipment_MetalHat,Armor,8,ESRPG
+kleidung,Equipment_MetalHat,MaxDurability,260,
+kleidung,Ash_Cloth_Linen_Body,Armor,8,Leinenhemd · ash_items_slice.csv
+kleidung,Ash_Cloth_Linen_Body,MaxDurability,80,
+kleidung,Ash_Cloth_Linen_Legs,Armor,10,Leinenhose · ash_items_slice.csv
+kleidung,Ash_Cloth_Linen_Legs,MaxDurability,80,
+kleidung,Ash_Cloth_Wool_Body,Armor,15,Wollwams · ash_items_slice.csv
+kleidung,Ash_Cloth_Wool_Body,MaxDurability,120,
+kleidung,Ash_Cloth_Wool_Legs,Armor,4,Wollhose · ash_items_slice.csv
+kleidung,Ash_Cloth_Wool_Legs,MaxDurability,120,
+kleidung,Ash_Cloth_Leather_Body,Armor,15,Lederwams · ash_items_slice.csv
+kleidung,Ash_Cloth_Leather_Body,MaxDurability,200,
+kleidung,Ash_Cloth_Leather_Legs,Armor,12,Lederhose · ash_items_slice.csv
+kleidung,Ash_Cloth_Leather_Legs,MaxDurability,200,
+kleidung,Ash_Cloth_Linen_Feet,Armor,6,Schuhe · ash_items_slice.csv
+kleidung,Ash_Cloth_Linen_Feet,MaxDurability,100,
+kleidung,Ash_Cloth_Leather_Feet,Armor,12,Lederstiefel · ash_items_slice.csv
+kleidung,Ash_Cloth_Leather_Feet,MaxDurability,200,
+kleidung,Ash_Cloth_Linen_Head,Armor,5,Leinenhaube · ash_items_slice.csv
+kleidung,Ash_Cloth_Linen_Head,MaxDurability,80,
+kleidung,Ash_Cloth_Wool_Feet,Armor,12,Wollstiefel · ash_items_slice.csv
+kleidung,Ash_Cloth_Wool_Feet,MaxDurability,140,
+kleidung,Ash_Cloth_Leather_Shoes,Armor,6,Lederschuhe · ash_items_slice.csv
+kleidung,Ash_Cloth_Leather_Shoes,MaxDurability,160,
+kleidung,Ash_Cloth_Wool_Head,Armor,5,Wollmütze · ash_items_slice.csv
+kleidung,Ash_Cloth_Wool_Head,MaxDurability,100,
+kleidung,Ash_Cloth_Leather_Head,Armor,5,Ledermütze · ash_items_slice.csv
+kleidung,Ash_Cloth_Leather_Head,MaxDurability,180,
+kleidung,Ash_Cloth_Leather_Hands,Armor,8,Lederhandschuhe · ash_items_slice.csv
+kleidung,Ash_Cloth_Leather_Hands,MaxDurability,160,
+kleidung,Ash_Cloth_Rogue_Body,Armor,15,Schurkenwams · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_Body,MaxDurability,220,
+kleidung,Ash_Cloth_Rogue_Legs,Armor,12,Schurkenhose · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_Legs,MaxDurability,180,
+kleidung,Ash_Cloth_Rogue_Feet,Armor,12,Schurkenstiefel · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_Feet,MaxDurability,200,
+kleidung,Ash_Cloth_Rogue_Hands,Armor,8,Schurkenhandschuhe · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_Hands,MaxDurability,180,
+kleidung,Ash_Cloth_Rogue_Head,Armor,5,Schurkenkapuze · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_Head,MaxDurability,150,
+kleidung,Ash_Cloth_Chain_Head,Armor,5,Kettenhaube · ash_items_slice.csv
+kleidung,Ash_Cloth_Chain_Head,MaxDurability,300,
+kleidung,Ash_Cloth_Chain_Body,Armor,15,Kettenhemd · ash_items_slice.csv
+kleidung,Ash_Cloth_Chain_Body,MaxDurability,400,
+kleidung,Ash_Cloth_Chain_Legs,Armor,12,Kettenhose · ash_items_slice.csv
+kleidung,Ash_Cloth_Chain_Legs,MaxDurability,350,
+kleidung,Ash_Cloth_Chain_Feet,Armor,12,Kettenstiefel · ash_items_slice.csv
+kleidung,Ash_Cloth_Chain_Feet,MaxDurability,300,
+kleidung,Ash_Cloth_Chain_Hands,Armor,8,Kettenhandschuhe · ash_items_slice.csv
+kleidung,Ash_Cloth_Chain_Hands,MaxDurability,300,
+kleidung,Ash_Cloth_Paladin_Head,Armor,5,Paladinhelm · ash_items_slice.csv
+kleidung,Ash_Cloth_Paladin_Head,MaxDurability,500,
+kleidung,Ash_Cloth_Paladin_Body,Armor,15,Plattenharnisch · ash_items_slice.csv
+kleidung,Ash_Cloth_Paladin_Body,MaxDurability,600,
+kleidung,Ash_Cloth_Paladin_Legs,Armor,12,Plattenbeinlinge · ash_items_slice.csv
+kleidung,Ash_Cloth_Paladin_Legs,MaxDurability,500,
+kleidung,Ash_Cloth_Paladin_Feet,Armor,12,Plattenstiefel · ash_items_slice.csv
+kleidung,Ash_Cloth_Paladin_Feet,MaxDurability,500,
+kleidung,Ash_Cloth_Paladin_Hands,Armor,8,Plattenarmschienen · ash_items_slice.csv
+kleidung,Ash_Cloth_Paladin_Hands,MaxDurability,500,
+kleidung,Ash_Cloth_Rogue_HeadB,Armor,5,Assassinenkapuze · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_HeadB,MaxDurability,150,
+kleidung,Ash_Cloth_Rogue_HeadMask,Armor,5,Assassinenkapuze mit Maske · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_HeadMask,MaxDurability,150,
+kleidung,Ash_Cloth_Rogue_BodyB,Armor,15,Schurkenwams (dunkel) · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_BodyB,MaxDurability,220,
+kleidung,Ash_Cloth_Rogue_FeetB,Armor,12,Kurze Schurkenstiefel · ash_items_slice.csv
+kleidung,Ash_Cloth_Rogue_FeetB,MaxDurability,180,
+kleidung,Ash_Cloth_Civil_Body,Armor,15,Bürgerjacke · ash_items_slice.csv
+kleidung,Ash_Cloth_Civil_Body,MaxDurability,150,
+kleidung,Ash_Cloth_Civil_Legs,Armor,10,Bürgerhose · ash_items_slice.csv
+kleidung,Ash_Cloth_Civil_Legs,MaxDurability,120,
+kleidung,Ash_Cloth_Civil_Head,Armor,5,Spitzhut · ash_items_slice.csv
+kleidung,Ash_Cloth_Civil_Head,MaxDurability,100,
+pfeil,BP_AshArrowProjectile,Faktor_Ammo_Arrow_Wood,0.67,Pfeil-Faktor × Bogenschaden; setup_arrow.py ARROW_FACTORS
+pfeil,BP_AshArrowProjectile,Faktor_Ammo_Arrow,1,
+pfeil,BP_AshArrowProjectile,Faktor_Ammo_Arrow_Iron,1.5,
+pfeil,BP_AshArrowProjectile,Faktor_Ammo_Arrow_Steel,2,
+pfeil,BP_AshArrowProjectile,BreakChanceWorld,0.1,Bruch an Wand (S7even 10.10.)
+pfeil,BP_AshArrowProjectile,BreakChanceCharacter,0.25,Bruch an Figur (S7even 10.10.)
+rohstoff,BP_AshTree_*,Hiebe_jung,5,Leben = Hiebe × Holzschaden Tool_StoneHatchet; baum_setup.py HIEBE
+rohstoff,BP_AshTree_*,Hiebe_mittel,10,
+rohstoff,BP_AshTree_*,Hiebe_gross,15,
+rohstoff,BP_AshTree_*,StueckHaltbarkeit,40,Leben je Stammstück; baum_setup.py ZERLEGEN_VORGABEN
+rohstoff,BP_AshTree_*,FallSchadenAnteil,0.25,fallender Baum: Anteil Max-Leben; baum_setup.py FALL_VORGABEN
+rohstoff,BP_AshMine_Stone_*,MaxDurability,120,add_stone_mines.py
+rohstoff,BP_AshMine_Copper,MaxDurability,120,create_resources.py
+gegner,Ash_Bandit,MaxHealth,90,Handtest 04.10.; Schaden = 0 + Weapon_Sword
+gegner,Ash_Bandit,Damage,0,
+gegner,Ash_BanditArcher,MaxHealth,70,Handtest 04.10.
+gegner,Ash_BanditArcher,Damage,5,
+gegner,Ash_BanditLeader,MaxHealth,180,Handtest 04.10.
+gegner,Ash_BanditLeader,Damage,7,
+gegner,Ash_BanditTraining,MaxHealth,5000,Übungs-Angreifer: Schwert 18 − 14 ≈ 4
+gegner,Ash_BanditTraining,Damage,-14,
+gegner,Ash_Wolf,MaxHealth,80,Paket 7d BP_AshWolf; Biss aus AC_AshWolf
+gegner,Ash_Wolf,Damage,0,
+gegner,AC_AshBandit,ChargeDamage,30,Ansturm Anführer (Handtest 04.10.: 40 → 30)
+gegner,AC_AshBandit,FleeBelowHealth,0.25,Flucht unter Anteil Leben
+gegner,AC_AshBandit,WehrlosBelowHealth,0.25,einmal 4 s wehrlos; steht fest im DSL add_bandit.mjs (WehrlosPruefen)
+gegner,AC_AshWolf,BiteDamage,20,Wolf Paket 7d; create_wolf.py AW_VALUES
+gegner,AC_AshWolf,FleeBelowHealth,0.25,
+tier,WolfEinzel,MaxHealth,120,Wolf; create_tiere.py TIERE
+tier,WolfEinzel,BiteDamage,25,
+tier,Alphawolf,MaxHealth,300,Alphawolf; create_tiere.py TIERE
+tier,Alphawolf,BiteDamage,40,
+tier,Baer,MaxHealth,400,Bär; create_tiere.py TIERE
+tier,Baer,BiteDamage,50,
+tier,Barghest,MaxHealth,300,Barghest; create_tiere.py TIERE
+tier,Barghest,BiteDamage,40,
+tier,RipperDog,MaxHealth,180,Ripper; create_tiere.py TIERE
+tier,RipperDog,BiteDamage,30,
+tier,Krokodil,MaxHealth,250,Krokodil; create_tiere.py TIERE
+tier,Krokodil,BiteDamage,35,
+tier,Viper,MaxHealth,20,Viper; create_tiere.py TIERE
+tier,Viper,BiteDamage,15,
+tier,Skorpion,MaxHealth,20,Skorpion; create_tiere.py TIERE
+tier,Skorpion,BiteDamage,12,
+tier,Wildschwein,MaxHealth,150,Wildschwein; create_tiere.py TIERE
+tier,Wildschwein,BiteDamage,25,
+tier,Wildsau,MaxHealth,120,Wildsau; create_tiere.py TIERE
+tier,Wildsau,BiteDamage,20,
+tier,Hirsch,MaxHealth,140,Hirsch; create_tiere.py TIERE
+tier,Hirsch,BiteDamage,25,
+tier,Stier,MaxHealth,300,Stier; create_tiere.py TIERE
+tier,Stier,BiteDamage,35,
+tier,Eber,MaxHealth,150,Eber; create_tiere.py TIERE
+tier,Eber,BiteDamage,22,
+tier,Ziegenbock,MaxHealth,90,Ziegenbock; create_tiere.py TIERE
+tier,Ziegenbock,BiteDamage,18,
+tier,Widder,MaxHealth,90,Widder; create_tiere.py TIERE
+tier,Widder,BiteDamage,15,
+tier,Hahn,MaxHealth,15,Hahn; create_tiere.py TIERE
+tier,Hahn,BiteDamage,3,
+tier,Hirschkuh,MaxHealth,90,Hirschkuh; create_tiere.py TIERE
+tier,Hase,MaxHealth,15,Hase; create_tiere.py TIERE
+tier,Fuchs,MaxHealth,35,Fuchs; create_tiere.py TIERE
+tier,Huhn,MaxHealth,12,Huhn; create_tiere.py TIERE
+tier,Kueken,MaxHealth,4,Küken; create_tiere.py TIERE
+tier,Schwein,MaxHealth,100,Schwein; create_tiere.py TIERE
+tier,Ferkel,MaxHealth,25,Ferkel; create_tiere.py TIERE
+tier,Kuh,MaxHealth,200,Kuh; create_tiere.py TIERE
+tier,Kalb,MaxHealth,60,Kalb; create_tiere.py TIERE
+tier,Schaf,MaxHealth,70,Schaf; create_tiere.py TIERE
+tier,Lamm,MaxHealth,20,Lamm; create_tiere.py TIERE
+tier,Ziege,MaxHealth,70,Ziege; create_tiere.py TIERE
+tier,Zicklein,MaxHealth,20,Zicklein; create_tiere.py TIERE
+tier,Ratte,MaxHealth,5,Ratte; create_tiere.py TIERE
+tier,Frosch,MaxHealth,3,Frosch; create_tiere.py TIERE
+tier,Krabbe,MaxHealth,8,Krabbe; create_tiere.py TIERE
+tier,Krake,MaxHealth,15,Krake; create_tiere.py TIERE
+tier,Kraehe,MaxHealth,6,Krähe; create_tiere.py TIERE
+tier,Gans,MaxHealth,15,Gans; create_tiere.py TIERE
+feuer,BP_AshCampfire,FireDamagePerSecond,10,nur Spieler; setup_ash_campfire.py VALUES
+feuer,BP_AshCampfire,FireDamageInterval,0.5,Takt in s
+kampf,Faust,Faktor_L,1,AC_AshKampf.Faktor; kampf_setup.py FAKTOR
+kampf,Faust,Faktor_H,1.8,
+kampf,Faust,Faktor_Lauf,1.3,
+kampf,Faust,Faktor_Konter,2,
+kampf,Faust,Faktor_B,0.4,
+kampf,Faust,Faktor_B4,0.8,
+kampf,Faust,Faktor_B5,0.8,
+kampf,Faust,Faktor_S,1,
+kampf,Schwert,Faktor_W,1,AC_AshKampf.Faktor; schwert_kampf.py FAKTOR
+kampf,Schwert,Faktor_WH,2,
+kampf,Schwert,Faktor_WLauf,1.3,
+kampf,Schwert,Faktor_WKonter,1.5,
+kampf,Schwert,LadeBonus,1,Aufladen × (1 + Bonus × Anteil); Aufladen aus (S7even 24.10.)
+spieler,Character_Player_Base,MaxHealth,100,ESRPG-Grundwerte (DT_AttributesPresets)
+spieler,Character_Player_Base,HealthRegeneration,0,
+spieler,Character_Player_Base,Damage,5,
+spieler,Character_Player_Base,CriticalChance,0.05,
+spieler,Character_Player_Base,CriticalDamage,1.5,
+spieler,Character_Player_Base,Armor,0,
+spieler,Character_Player_Base,WoodcuttingDamage,1,
+spieler,Character_Player_Base,MiningDamage,1,
+zustand,Ash_Freezing,Damage.ValuePerSecond,1,"Frieren, Schaden je s"
+zustand,Effect_AshSharpened,Damage.Melee%,0.1,geschärfte Klinge +10 %
+zustand,AC_AshSharpen,HitsPerSharpen,50,Treffer je Schärfen; setup_sharpen.py
+bau,Foundation,MaxDurabilityHolz,2500,"Holz je Bautyp × Faktor der Form; Stroh = Holz / 2, Stein = Holz × 2; hausteile_plan.py HALTBAR"
+bau,FoundationTri,MaxDurabilityHolz,2500,
+bau,Ramp,MaxDurabilityHolz,2500,
+bau,Wall,MaxDurabilityHolz,2000,
+bau,DoorFrame,MaxDurabilityHolz,2000,
+bau,WindowFrame,MaxDurabilityHolz,2000,
+bau,RoofWallL,MaxDurabilityHolz,2000,
+bau,RoofWallR,MaxDurabilityHolz,2000,
+bau,Ceiling,MaxDurabilityHolz,1500,
+bau,CeilingTri,MaxDurabilityHolz,1500,
+bau,Stairs,MaxDurabilityHolz,1500,
+bau,Fence,MaxDurabilityHolz,1200,
+bau,Roof,MaxDurabilityHolz,1000,
+bau,Door,MaxDurabilityHolz,1000,
+bau,Window,MaxDurabilityHolz,600,
+bau,Floor,MaxDurabilityHolz,300,
+bau,Roof,MaxDurabilityStein,2500,Ausnahme von Holz × 2; hausteile_plan.py STEIN_HALTBAR
+bau,Door,MaxDurabilityStein,1500,
+stufe,_Gut,HaltbarkeitFaktor,1.5,apply_quality.py LEVELS
+stufe,_Gut,WirkungFaktor,1.2,"Damage, Holz, Erz, Armor, Insulation, HeatResist"
+stufe,_Meister,HaltbarkeitFaktor,2,
+stufe,_Meister,WirkungFaktor,1.4,
