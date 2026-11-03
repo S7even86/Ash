@@ -44,3 +44,14 @@ Nur die Punkte, die nach dem ersten Durchgang (Urteile vom 02.11.) geändert wur
 | 13 | Hauptmenü → neues Spiel | Eine Kiste öffnen und etwas herausnehmen, eine zweite (`Ash_Test_Kiste_Plaene`) nicht öffnen, speichern, laden | Geöffnete Kiste hat den Rest von vorher, ungeöffnete füllt sich mit ihrem eigenen Inhalt; alte Spielstände (vor 03.11.) kennen die Liste nicht |
 | 15 | Wand mit freier Unterkante | Wooden Wall an die Unterkante einer Wooden Wall | Rastet bündig darunter ein und steht; fällt mit der oberen, wenn sie nicht auf dem Boden steht |
 | 16 | Wand, Decke, Rampe | Wooden Ramp (auch halb, doppelt) oben an beide Wandseiten, an alle Seiten von Wooden Ceiling und Wooden Triangle Ceiling, oben an eine Wooden Ramp | Rastet ein, grün, steht ohne Bodenkontakt, oberes Ende bündig |
+
+## Zweiter Nachtest 03.11.2026
+
+Die vier im ersten Nachtest offenen Punkte. Auf der Seite eigene Knöpfe (m7, m15, m16, m4).
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 7 | Pfeiler an Fundament-Ecken | Wooden Brace an allen vier Seiten; zwischen zwei Brace-Spitzen (3 m) Wooden Beam 1 m; 6 m mit Variant 2 und Wooden Beam 2 m; ohne Kopfband Wooden Beam 3 m von Kopf zu Kopf; Balken oben und unter einen Pfeiler; Thatch/Stone Beam 1 m und 2 m, Pfeiler auch waagrecht | Kopfbänder an allen Seiten, Brace 1 m, Variant 2 2 m Reichweite; Balken rasten waagrecht und senkrecht ein und schließen die Lücke; unter dem Pfeiler ins Gelände |
+| 15 | Wand am Fundament-Rand | Wooden Wall seitlich neben eine Wand, darunter eine weitere | Seitlich rastet ein (3 cm höher); unter der freien Wand grün, darf ins Gelände; auf dem Fundament bleibt sie rot |
+| 16 | Fundament, Decke | Wooden Ramp hinauflaufen; Ramp und Half Ramp auf Foundation und Ceiling (Mausrad), Half Ramp an Ränder | Figur läuft hinauf; auf der Fläche steigt die Rampe zum nächsten Geschoss und dreht in vier Richtungen |
+| 4 | Wand, Decke | Wooden Roof Corner Outer und Inner oben an eine Wand und auf eine Decke, Mausrad | rastet ein wie ein Dach, dreht in vier Richtungen |

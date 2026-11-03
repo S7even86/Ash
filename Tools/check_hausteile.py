@@ -74,12 +74,12 @@ def klassen():
         for dock, punkte in ANDOCK.get(form, {}).items():
             if snap.get(dock) != len(punkte):
                 fehler.append(f"{form}: SnapSettings {dock} = {snap.get(dock)} statt {len(punkte)}")
-            for n, (x, y, z, gier) in enumerate(punkte, 1):
+            for n, (x, y, z, gier, *neig) in enumerate(punkte, 1):
                 c = b.get(f"{dock}{n}")
                 if c is None:
                     fehler.append(f"{form}: Andockpunkt {dock}{n} fehlt"); continue
                 loc, rot = c.get_editor_property("relative_location"), c.get_editor_property("relative_rotation")
-                if not nah((loc.x, loc.y, loc.z), (x, y, z)) or abs(((rot.yaw - gier + 180) % 360) - 180) > 0.5:
+                if not nah((loc.x, loc.y, loc.z), (x, y, z)) or (abs(((rot.yaw - gier + 180) % 360) - 180) > 0.5 and not neig) or (neig and abs(rot.pitch - neig[0]) > 0.5):
                     fehler.append(f"{form}: {dock}{n} bei {loc} / {rot.yaw:.1f} statt {(x, y, z, gier)}")
                 if [str(t) for t in c.get_editor_property("component_tags")] != ["BuildComponent", dock]:
                     fehler.append(f"{form}: {dock}{n} Tags {list(c.get_editor_property('component_tags'))}")
@@ -93,7 +93,7 @@ def klassen():
         if form in LAUFRAMPE:
             if str(sm.get_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN)) != str(unreal.CollisionResponseType.ECR_IGNORE):
                 fehler.append(f"{form}: Modell blockiert die Figur noch (Lauframpe wirkungslos)")
-            for i, (c, e, neigung) in enumerate(LAUFRAMPE[form], 1):
+            for i, (c, e, neigung, *_gier) in enumerate(LAUFRAMPE[form], 1):
                 r_ = b.get(f"AshLauframpe{i}")
                 if r_ is None or not nah(tuple(r_.get_editor_property("relative_location").to_tuple()), c) or abs(r_.get_editor_property("relative_rotation").pitch - neigung) > 0.1                         or str(r_.get_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN)) != str(unreal.CollisionResponseType.ECR_BLOCK):
                     fehler.append(f"{form}: AshLauframpe{i} nicht laut Plan")
@@ -349,7 +349,7 @@ else:
                  (9.0, lambda: pruefe_stufe(welten()[1], "prim_wand", "wall", "Holz", "Gast")),
                  (9.5, vorschau_gast),
                  (11.0, None)]
-    elif TEIL in ("setzen", "decke", "zielen", "einrasten", "kette", "formen", "koopbau", "rueckgabe", "laden", "leistung", "treppe", "treppe2", "tuer", "andock", "kartenladen"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
+    elif TEIL in ("setzen", "decke", "zielen", "einrasten", "kette", "formen", "koopbau", "rueckgabe", "laden", "leistung", "treppe", "treppe2", "tuer", "andock", "kartenladen", "erkunden", "nachtest"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
         def grund(stufe="Holz"):   # Fundament auf freier, ebener Stelle nahe dem Prüfpunkt im Hof Bauen: die Karte ändert sich, ein fester Ort wäre bald bebaut
             w = welten()[0]
 
@@ -917,7 +917,9 @@ else:
                 return nach(f2, dock, 0, -300), f2
             if dock == "AshPillarSocket":
                 return nach(f2, dock, 150, 150), f2
-            if dock == "RampSocket":   # die Seite ohne Wand
+            if dock.startswith("AshBalken"):   # 03.11.: Balken waagrecht am Pfeilerkopf
+                return dockpunkt(st["pf"], dock), st["pf"]
+            if dock in ("RampSocket", "AshRampHalfSocket"):   # die Seite ohne Wand
                 return max(punkte(f2, dock), key=lambda t: t.translation.x), f2
             if dock in ("StairsSocket", "AshBorderSocket", "TriangleFoundationSocket"):
                 return dockpunkt(f2, dock), f2
@@ -1054,6 +1056,200 @@ else:
 
         def a4():
             soll(naechstes("stairs", st["a_oben"].translation, 5.0) is None if st.get("a_oben") else True, "obere Treppe fällt mit der unteren")
+
+        # Teil „erkunden“ (03.11. Nachtest, nur Ausgabe, kein Urteil): Andockpunkte in Teil-Koordinaten und Gründe gesperrter Vorschauen
+        def e_lokal(a, dock):
+            return [[round(x) for x in a.get_actor_transform().inverse_transform_location(t.translation).to_tuple()] + [round((t.rotation.rotator().yaw - a.get_actor_rotation().yaw + 540) % 360 - 180)] for t in punkte(a, dock)]
+
+        def e1():
+            f, w = st["fund"], st["wand"]
+            for name_, a, docks in (("Fundament", f, ("WallSocket", "RampSocket", "AshStairsSocket", "FloorSocket")), ("Wand", w, ("WallSocket", "RoofSocket", "CeilingSocket", "RampSocket"))):
+                for d in docks:
+                    print(f"{TAG} PUNKTE {name_} {d} {e_lokal(a, d)}")
+            st["e_d"] = a_aussen(punkte(st["wand2"], "CeilingSocket"), st["f2"].get_actor_location())
+            bauen("ceiling", S, st["e_d"], st["wand2"])
+
+        def e2():
+            d_ = naechstes("ceiling", st["e_d"].translation, 5.0)
+            for dk in ("RoofSocket", "TopRoofSocket", "RampSocket", "WallSocket", "FloorSocket"):
+                print(f"{TAG} PUNKTE Decke {dk} {e_lokal(d_, dk)}")
+            unten = min(punkte(st["wand"], "WallSocket"), key=lambda t: t.translation.z)
+            print(f"{TAG} PROBE Wand unter Wand", vorschau("wall", S, unten, st["wand"]))
+            for form in ("ramp", "ramphalf"):
+                print(f"{TAG} PROBE {form} am Fundament", vorschau(form, S, a_aussen(punkte(st["fund"], "RampSocket"), st["fund"].get_actor_location()), st["fund"]))
+                print(f"{TAG} PROBE {form} an der Decke", vorschau(form, S, a_aussen(punkte(d_, "RampSocket"), st["wand2"].get_actor_location()), d_))
+                print(f"{TAG} PROBE {form} an der Wand", vorschau(form, S, a_aussen(punkte(st["wand2"], "RampSocket"), st["f2"].get_actor_location()), st["wand2"]))
+
+        def e3():   # dreht ESRPG die Rampe mit dem Mausrad?
+            b_ = bau(welten()[0])
+            b_.call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile("ramp", S)),))
+
+        def e4():
+            v = bau(welten()[0]).get_editor_property("BuildingObject")
+            f = st["fund"]
+            hit = punkte(f, "RampSocket")[0].translation
+            print(f"{TAG} PROBE Rampe Mausrad am Fundament", [round(v.call_method("GetSnapTransform", (f, rad, hit, False, True)).rotation.rotator().yaw) for rad in (0.0, 10.0, 20.0, 30.0)])
+            bau(welten()[0]).call_method("CancelBuild")
+
+        # Teil „nachtest <Stufe>“ (03.11. Nachtest S7even, Punkte 4, 7, 15, 16): jedes Teil wirklich setzen (Vorschau mit Platz und Halt, FinishBuild, steht)
+        def n_setzen(name_, form, tf, ziel):
+            if (form, S) not in teile():
+                return None
+            soll(vorschau(form, S, tf, ziel), f"{name_} ({form} {S}): Vorschau grün")
+            bauen(form, S, tf, ziel)
+            st.setdefault("n", {})[name_] = (form, tf)
+
+        def n_steht(name_):
+            if name_ not in st.get("n", {}):
+                return None
+            form, tf = st["n"][name_]
+            a = naechstes(form, tf.translation, 5.0)
+            soll(a is not None, f"{name_} ({form}) steht")
+            return a
+
+        def n_rad(name_, form, ziel, hit):   # Mausrad dreht in 90-Grad-Schritten (GetSnapTransform mit dem Radwert, wie u_rad)
+            if (form, S) not in teile():
+                return
+            b_ = bau(welten()[0])
+            v = b_.get_editor_property("BuildingObject")
+            gier = {round(v.call_method("GetSnapTransform", (ziel, rad, hit, False, True)).rotation.rotator().yaw / 90.0) % 4 for rad in (0.0, 10.0, 20.0, 30.0)} if v else set()
+            soll(len(gier) == 4, f"{name_}: Mausrad gibt {len(gier)} von 4 Richtungen")
+            b_.call_method("CancelBuild")
+
+        def n1():
+            w2 = st["wand2"]
+            for i, q in enumerate(punkte(st["pf"], "AshBraceSocket")):   # Punkt 7: Kopfband an allen vier Seiten
+                n_setzen(f"Kopfband {i + 1}", "pillararc01", q, st["pf"])
+            seite = max((t for t in punkte(st["wand"], "WallSocket") if abs(t.translation.z - st["wand"].get_actor_location().z) < 10.0),
+                        key=lambda t: (t.translation - st["dach"].get_actor_location()).length())   # Punkt 15: Wand an Wand seitlich
+            n_setzen("Wand seitlich", "wall", seite, st["wand"])
+            unten = min(punkte(st["wand"], "WallSocket"), key=lambda t: t.translation.z)
+            soll(not vorschau("wall", S, unten, st["wand"]), "Wand unter einer Wand auf dem Fundament bleibt gesperrt (nicht ins Fundament)")
+            n_setzen("Dachecke an der Wand", "roofcornerout", punkte(w2, "AshRoofCornerSocket")[0], w2)   # Punkt 4
+            st["f3_ort"] = st["fund_ort"] + unreal.Vector(0, -900, 0)   # Punkt 16: Rampen an einem freien Fundament
+            bauen("foundation", S, unreal.Transform(location=st["f3_ort"]), None)
+            st["n_p2"] = nach(st["fund"], "AshPillarSocket", -150, 150)   # Punkt 7: zweiter Pfeiler für die Balken
+            bauen("pillar01", S, st["n_p2"], st["fund"])
+
+        def n_punkt(a, dock, richtung=None, oben=None):   # Andockpunkt von a: waagrecht in Weltrichtung (x, y) bzw. am oberen (True) oder unteren (False) Ende
+            c = a.get_actor_location()
+            pts = punkte(a, dock)
+            if richtung:
+                return max(pts, key=lambda t: (t.translation.x - c.x) * richtung[0] + (t.translation.y - c.y) * richtung[1] - abs(t.rotation.rotator().pitch + 90) * 10)
+            return (max if oben else min)(pts, key=lambda t: t.translation.z)
+
+        def n_lage(name_, laenge, waagrecht):   # steht der Balken richtig: Ende = Fuß + Länge in der Richtung
+            if name_ not in st.get("n", {}):
+                return
+            a = n_steht(name_)
+            if not a:
+                return
+            ende = a.get_actor_transform().transform_location(unreal.Vector(0.0, 0.0, float(laenge)))
+            d = ende - a.get_actor_location()
+            ok = (abs(d.z) < 3.0 and abs((d.x ** 2 + d.y ** 2) ** 0.5 - laenge) < 3.0) if waagrecht else (abs(d.z - laenge) < 3.0)
+            soll(ok, f"{name_}: {'waagrecht' if waagrecht else 'senkrecht'}, Ende {[round(x) for x in d.to_tuple()]} vom Fuß")
+
+        def nb():   # Balken: waagrecht am Pfeilerkopf nach außen, an der Kopfband-Spitze, senkrecht oben, unter dem Pfeiler ins Gelände
+            p2 = naechstes("pillar01", st["n_p2"].translation, 5.0)
+            soll(p2 is not None, "zweiter Pfeiler steht")
+            if p2:
+                n_setzen("Balken waagrecht am Pfeilerkopf", "beam3" if S == "Holz" else "beam2", n_punkt(p2, "AshBalken3Socket" if S == "Holz" else "AshBalken2Socket", (-1, 0)), p2)
+                n_setzen("Balken senkrecht auf dem Pfeiler", "beam2", n_punkt(p2, "AshBalken2Socket", oben=True), p2)
+                n_setzen("Balken unter dem Pfeiler", "beam1", n_punkt(p2, "AshBalken1Socket", oben=False), p2)
+                n_setzen("Pfeiler waagrecht am Pfeilerkopf", "pillar01", n_punkt(p2, "AshPillarSocket", (0, 1)), p2)
+            kb = next((a for n, (f_, tf) in st.get("n", {}).items() if n.startswith("Kopfband") for a in [naechstes(f_, tf.translation, 5.0)]
+                       if a and a.get_actor_forward_vector().x < -0.9), None)   # Kopfband nach −x (außen)
+            if kb:
+                n_setzen("Balken an der Kopfband-Spitze", "beam1", punkte(kb, "AshBalken1Socket")[0], kb)
+            ws = n_steht("Wand seitlich")   # Punkt 15 (S7even A): Wand unter einer frei stehenden Wand, darf ins Gelände ragen
+            if ws:
+                n_setzen("Wand unter der Wand", "wall", min(punkte(ws, "WallSocket"), key=lambda t: t.translation.z), ws)
+
+        def nb2():
+            b1 = n_steht("Balken an der Kopfband-Spitze")
+            if b1:
+                n_setzen("Balken am Balkenende", "beam1", punkte(b1, "AshBalken1Socket")[0], b1)
+            n_lage("Balken waagrecht am Pfeilerkopf", 300 if S == "Holz" else 200, True)
+            n_lage("Balken senkrecht auf dem Pfeiler", 200, False)
+            n_lage("Balken unter dem Pfeiler", 100, False)
+            n_lage("Balken an der Kopfband-Spitze", 100, True)
+            n_lage("Pfeiler waagrecht am Pfeilerkopf", 300, True)
+
+        def n_mitte(a, d):   # Punkt auf der Fläche: waagrecht in der Mitte, oberhalb
+            c = a.get_actor_location()
+            return next(t for t in punkte(a, d) if abs(t.translation.x - c.x) < 5.0 and abs(t.translation.y - c.y) < 5.0 and t.translation.z > c.z)
+
+        def n2():
+            f3 = st["f3"] = naechstes("foundation", st["f3_ort"])
+            soll(f3 is not None, "drittes Fundament steht")
+            if not f3:
+                return
+            c = f3.get_actor_location()
+            kante = lambda d, y: next(t for t in punkte(f3, d) if abs(t.translation.y - c.y - y) < 5.0 and abs(t.translation.x - c.x) < 5.0)
+            # auf der Fläche nur Vorschau (eine gebaute Rampe dort sperrte Kanten-Rampen und Randwand), an den Kanten wirklich setzen
+            soll(vorschau("ramphalf", S, n_mitte(f3, "AshRampHalfSocket"), f3), "halbe Rampe auf dem Fundament: Vorschau grün")
+            soll(vorschau("ramp", S, n_mitte(f3, "RampSocket"), f3), "Rampe auf dem Fundament: Vorschau grün")
+            n_setzen("Rampe am Fundament", "ramp", kante("RampSocket", 300), f3)
+            n_setzen("halbe Rampe am Fundament", "ramphalf", kante("AshRampHalfSocket", -300), f3)
+            st["n_w3"] = nach(f3, "WallSocket", 150, 0)
+            bauen("wall", S, st["n_w3"], f3)
+
+        def n3():
+            for n in list(st.get("n", {})):
+                n_steht(n)
+            w3 = naechstes("wall", st["n_w3"].translation, 5.0)
+            st["n_d"] = a_aussen(punkte(w3, "CeilingSocket"), st["f3"].get_actor_location())
+            bauen("ceiling", S, st["n_d"], w3)
+            bau(welten()[0]).call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile("ramp", S)),))
+
+        def n4():
+            f3 = st["f3"]
+            n_rad("Rampe auf dem Fundament", "ramp", f3, f3.get_actor_location() + unreal.Vector(0, 0, 90))
+            d_ = naechstes("ceiling", st["n_d"].translation, 5.0)
+            soll(d_ is not None, "Decke außen steht")
+            if not d_:
+                return
+            soll(vorschau("ramp", S, n_mitte(d_, "RampSocket"), d_), "Rampe auf der Decke: Vorschau grün")
+            aussen = a_aussen([t for t in punkte(d_, "AshRampHalfSocket") if t.translation.z < d_.get_actor_location().z], st["f3"].get_actor_location())
+            soll(vorschau("ramphalf", S, aussen, d_), "halbe Rampe an der Deckenkante: Vorschau grün")
+            ecke = dockpunkt(d_, "AshRoofCornerSocket")
+            soll(vorschau("roofcornerout", S, ecke, d_), "Dachecke auf der Decke: Vorschau grün")
+            bau(welten()[0]).call_method("StartBuildObject", (unreal.DataTableRowHandle(data_table=DTB, row_name=bauzeile("roofcornerout", S)),))
+            st["n_ecke_hit"] = (d_, ecke.translation)
+
+        def n5():
+            if "n_ecke_hit" in st:
+                n_rad("Dachecke auf der Decke", "roofcornerout", *st["n_ecke_hit"])
+            r = n_steht("Rampe am Fundament")   # Lauftest: vom Gelände die Rampe hinauf aufs dritte Fundament
+            if not r:
+                return
+            w = welten()[0]
+            pawn = unreal.GameplayStatics.get_player_pawn(w, 0)
+            fuss = r.get_actor_transform().transform_location(unreal.Vector(0.0, 260.0, 0.0))
+            hit = unreal.SystemLibrary.line_trace_single(w, fuss + unreal.Vector(0, 0, 600), fuss - unreal.Vector(0, 0, 900), unreal.TraceTypeQuery.ECC_VISIBILITY, False, [pawn], unreal.DrawDebugTrace.NONE, True)
+            boden_ = next((q for q in hit.to_tuple() if isinstance(q, unreal.Vector)), fuss)
+            ziel = st["f3"].get_actor_location()
+            st["lauf_dir"] = unreal.Vector(ziel.x - boden_.x, ziel.y - boden_.y, 0.0).normal()
+            pawn.set_actor_location_and_rotation(boden_ + unreal.Vector(0, 0, 100), st["lauf_dir"].rotator(), False, True)
+            st["oben"] = None
+
+            def schub(dt):
+                pawn.add_movement_input(st["lauf_dir"], 1.0, True)
+                p_, f_ = pawn.get_actor_location(), st["f3"].get_actor_location()
+                if ((p_.x - f_.x) ** 2 + (p_.y - f_.y) ** 2) ** 0.5 < 150.0 and p_.z > f_.z + 85.0 + 40.0:
+                    st["oben"] = p_.z - f_.z - 85.0
+            st["schub"] = unreal.register_slate_post_tick_callback(schub)
+
+        def n6():
+            if "schub" in st:
+                unreal.unregister_slate_post_tick_callback(st.pop("schub"))
+            soll(st.get("oben") is not None, f"Figur läuft die Rampe hinauf aufs Fundament ({st.get('oben') or 0:.0f} über der Oberkante)")
+
+        if TEIL == "nachtest":
+            STEPS = [(4.0, lambda: grund(S)), (4.8, f_grund), (5.6, f_grund2), (6.4, f_grund3), (7.0, n1), (7.8, n2), (8.2, nb), (8.6, nb2), (9.0, n3), (9.6, n4), (10.2, n5), (14.9, n6), (15.4, None)]
+
+        if TEIL == "erkunden":
+            STEPS = [(4.0, lambda: grund(S)), (4.8, f_grund), (5.6, f_grund2), (6.4, f_grund3), (7.0, e1), (7.8, e2), (8.2, e3), (8.8, e4), (9.2, None)]
 
         if TEIL == "andock":
             STEPS = [(4.0, lambda: grund(S)), (4.8, f_grund), (5.6, f_grund2), (6.4, f_grund3), (6.6, a_start("pillararc01")), (7.2, a1), (7.4, a_start("rooftri")), (8.0, a1b), (8.6, a2), (9.4, a3), (10.4, a4), (10.8, None)]

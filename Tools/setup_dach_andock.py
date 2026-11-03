@@ -4,7 +4,11 @@
 #   Dreiecksdach (BP_AshBuild_RoofTriangle, _2, Inv, Inv2): GetSnapTransform bleibt der ESRPG-Ablauf, danach AshDreieckDrehen: Am Dach dreht das Mausrad in 90-Grad-Schritten (ESRPG dreht dort nicht).
 #   Rampen (BP_AshBuild_Ramp, _RampHalf, _RampDouble), Punkt 16: ESRPG-Rampe verlangt Bodenkontakt. CheckSupport bleibt der ESRPG-Ablauf, danach AshUeberstandHalt mit den Rampenpunkten:
 #                 gestützt auch, wenn die Rampe in einem Rampenpunkt von Wand, Decke, Dreieck-Decke oder Rampe sitzt (ANDOCK RampSocket).
-# Eingehängt hinter den Aufruf der Elternklasse, den das Überschreiben anlegt. Wiederholbar; speichert nur diese neun Klassen.
+#   03.11. Nachtest: Dachecken (innen, außen, je Variante) GetSnapTransform + AshEckeDrehen (Mausrad an Wand und Decke), Rampen zusätzlich GetSnapTransform + AshRampeDrehen
+#                 (Mausrad, wenn die Rampe auf der Fläche steht, also in der Mitte des Halters).
+#   03.11. Nachtest Punkte 7 und 15 (S7even: „darf ins Gelände ragen, nicht ins Fundament“): Wandfamilie, Pfeiler, Balken CheckBuildStatus + AshPlatzGelaende:
+#                 grün auch, wenn außer Gelände nichts sperrt (ESRPG sperrt Gelände für alle Teile außer Fundamenten). Balken ignorieren Fundamente (Bautyp), Wände nicht.
+# Eingehängt hinter den Aufruf der Elternklasse, den das Überschreiben anlegt. Wiederholbar; speichert nur diese Klassen.
 # Aufruf: ue_remote.py "G:/Game/Tools/setup_dach_andock.py" --project Ash --timeout 300   (Editor offen, kein Play, Oberfläche Englisch)
 import unreal
 from editor_toolset.toolsets.blueprint import BlueprintTools as BT
@@ -36,7 +40,23 @@ HALT = '''(fn AshUeberstandHalt (Eltern)
           (if PASST
             (return true))))))
   (return false))'''
-RAMPE = sorted({p for f in ("wall", "ceiling", "ceilingtri", "ramp") for p in ANDOCK[f]["RampSocket"]})
+RAMPE = sorted({p for f in ("wall", "ceiling", "ceilingtri", "foundation", "ramp", "ramphalf", "rampdouble") for d in ("RampSocket", "AshRampHalfSocket") for p in ANDOCK[f].get(d, [])})
+# 03.11. Nachtest: Dachecke an Wand und Decke, Rampe auf Fundament und Decke: ESRPG dreht dort nicht mit dem Mausrad
+ECKE_DREH = '''(fn AshEckeDrehen (T Ziel Rad)
+  (bind d (Utilities|Casting|CastToBP_Building_Roof Ziel)
+    (:then
+      (return T))
+    (:CastFailed
+      (bind schritt (BuildingSystemLibrary|GlobalSettings|GetGlobalBuildingRotationStep))
+      (bind gier (* (/ (Math|Float|%(Float) Rad (* 4.0 schritt)) schritt) 90.0))
+      (return (Math|Transform|MakeTransform (.location T) (Math|Rotator|CombineRotators (.rotation T) (Math|Rotator|MakeRotator 0.0 0.0 gier)) (.scale T))))))'''
+RAMPE_DREH = '''(fn AshRampeDrehen (T Ziel Rad)
+  (bind l (Math|Transform|InverseTransformLocation (Transformation|GetActorTransform :self Ziel) (.location T)))
+  (if (< (+ (* (.x l) (.x l)) (* (.y l) (.y l))) 2500.0)
+    (bind schritt (BuildingSystemLibrary|GlobalSettings|GetGlobalBuildingRotationStep))
+    (bind gier (* (/ (Math|Float|%(Float) Rad (* 4.0 schritt)) schritt) 90.0))
+    (return (Math|Transform|MakeTransform (.location T) (Math|Rotator|CombineRotators (.rotation T) (Math|Rotator|MakeRotator 0.0 0.0 gier)) (.scale T))))
+  (return T))'''
 DREH = '''(fn AshDreieckDrehen (T Ziel Rad)
   (bind d (Utilities|Casting|CastToBP_Building_Roof Ziel)
     (:then
@@ -87,6 +107,8 @@ def haken(bp, override, eigen, rueck, extra):   # Elternaufruf -> eigene Funktio
     BT.break_pins(p_(eltern, "then").pin_id, p_(ziel, "execute", False).pin_id)
     BT.connect_pins(p_(eltern, "then").pin_id, p_(neu, "execute", False).pin_id)
     BT.connect_pins(p_(neu, "then").pin_id, p_(ziel, "execute", False).pin_id)
+    if rueck is None:   # Rückgabe-Anschluss der Funktion (CheckBuildStatus: einziger Wert)
+        rueck = next(str(p.name) for p in ziel.input_pins if str(p.name) != "execute")
     rein, raus = extra[0]
     BT.break_pins(p_(eltern, rueck).pin_id, p_(ziel, rueck, False).pin_id)
     BT.connect_pins(p_(eltern, rueck).pin_id, p_(neu, rein, False).pin_id)
@@ -121,10 +143,39 @@ for form in ("rooftri", "rooftriv2", "rooftriinv", "rooftriinvv2"):
         haken(bp, "GetSnapTransform", "AshDreieckDrehen", "ReturnTransform", [("T", "Neu"), ("Ziel", "TargetActor"), ("Rad", "InputRotation")])
         BT.compile_blueprint(bp, True)
     speichern(bp, ["AshDreieckDrehen", "GetSnapTransform"])
+DREH_EIN = [("T", '(PinCategory="struct",PinSubCategoryObject="/Script/CoreUObject.Transform")'), ("Ziel", '(PinCategory="object",PinSubCategoryObject="/Script/Engine.Actor")'),
+            ("Rad", '(PinCategory="real",PinSubCategory="double")')]
+DREH_AUS = [("Neu", '(PinCategory="struct",PinSubCategoryObject="/Script/CoreUObject.Transform")')]
 for form in ("ramp", "ramphalf", "rampdouble"):
     bp = unreal.load_asset(klasse(form))
     with tool_raising_exceptions():
         funktion(bp, "AshUeberstandHalt", [("Eltern", '(PinCategory="bool")')], [("Ja", '(PinCategory="bool")')], HALT.replace("PASST", passt(RAMPE)))
         haken(bp, "CheckSupport", "AshUeberstandHalt", "HasSupport", [("Eltern", "Ja")])
+        funktion(bp, "AshRampeDrehen", DREH_EIN, DREH_AUS, RAMPE_DREH)
+        haken(bp, "GetSnapTransform", "AshRampeDrehen", "ReturnTransform", [("T", "Neu"), ("Ziel", "TargetActor"), ("Rad", "InputRotation")])
         BT.compile_blueprint(bp, True)
-    speichern(bp, ["AshUeberstandHalt", "CheckSupport"])
+    speichern(bp, ["AshUeberstandHalt", "CheckSupport", "AshRampeDrehen", "GetSnapTransform"])
+for form in ("roofcornerin", "roofcornerinv2", "roofcornerout", "roofcorneroutv2"):
+    bp = unreal.load_asset(klasse(form))
+    with tool_raising_exceptions():
+        funktion(bp, "AshEckeDrehen", DREH_EIN, DREH_AUS, ECKE_DREH)
+        haken(bp, "GetSnapTransform", "AshEckeDrehen", "ReturnTransform", [("T", "Neu"), ("Ziel", "TargetActor"), ("Rad", "InputRotation")])
+        BT.compile_blueprint(bp, True)
+    speichern(bp, ["AshEckeDrehen", "GetSnapTransform"])
+GELAENDE = '''(fn AshPlatzGelaende (Eltern)
+  (if Eltern
+    (return true))
+  (if (not (BuildingObject|Base|CheckSupport))
+    (return false))
+  (for a (Collision|GetOverlappingActors 0)
+    (if (not (BuildingSystemLibrary|Utilities|ActorIsLandscape a))
+      (if (not (BuildingObject|Base|CheckBuildCollisions a))
+        (return false))))
+  (return true))'''
+for form in ("wall", "wallv2", "wallwindow", "wallwindowv2", "wallwindowlarge", "wallwindowarc", "doorway", "doorwayarc", "fencefoundation", "pillar01", "pillar02", "beam1", "beam2", "beam3"):
+    bp = unreal.load_asset(klasse(form))
+    with tool_raising_exceptions():
+        funktion(bp, "AshPlatzGelaende", [("Eltern", '(PinCategory="bool")')], [("Ja", '(PinCategory="bool")')], GELAENDE)
+        haken(bp, "CheckBuildStatus", "AshPlatzGelaende", None, [("Eltern", "Ja")])
+        BT.compile_blueprint(bp, True)
+    speichern(bp, ["AshPlatzGelaende", "CheckBuildStatus"])

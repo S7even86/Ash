@@ -116,14 +116,14 @@ for form in nur:
         bc.set_editor_property("box_extent", unreal.Vector(*e))
     if form in LAUFRAMPE:   # Modell lässt die Figur durch, unsichtbare Lauf-Kisten tragen sie (nur Pawn blockiert)
         sm.set_collision_response_to_channel(unreal.CollisionChannel.ECC_PAWN, unreal.CollisionResponseType.ECR_IGNORE)
-        for i, (c, e, neigung) in enumerate(LAUFRAMPE[form], 1):
+        for i, (c, e, neigung, *gier) in enumerate(LAUFRAMPE[form], 1):   # gier: Kiste längs y (Rampe), sonst längs x
             kn = f"AshLauframpe{i}"
             if kn not in bauteile(bp):
                 h, fehler = sds.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=wurzel_von(bp), new_class=unreal.BoxComponent, blueprint_context=bp))
                 sds.rename_subobject(h, unreal.Text(kn))
             ob = vorlage(bp, bauteile(bp)[kn][1], kn)
             ob.set_editor_property("relative_location", unreal.Vector(*c))
-            ob.set_editor_property("relative_rotation", unreal.Rotator(roll=0, pitch=neigung, yaw=0))
+            ob.set_editor_property("relative_rotation", unreal.Rotator(roll=0, pitch=neigung, yaw=gier[0] if gier else 0))
             ob.set_editor_property("box_extent", unreal.Vector(*e))
             ob.set_collision_profile_name("BlockAllDynamic")
             ob.set_collision_response_to_all_channels(unreal.CollisionResponseType.ECR_IGNORE)
@@ -194,7 +194,7 @@ for form in nur:
         if gier is not None:
             ob.set_editor_property("relative_rotation", unreal.Rotator(roll=0, pitch=0, yaw=gier))
     for dock, punkte in ANDOCK.get(form, {}).items():
-        for i, (x, y, z, gier) in enumerate(punkte, 1):
+        for i, (x, y, z, gier, *neig) in enumerate(punkte, 1):   # neig: Neigung (waagrechter Balken)
             kn = f"{dock}{i}"
             bt = bauteile(bp)
             if kn not in bt:
@@ -205,7 +205,7 @@ for form in nur:
             ob = vorlage(bp, bt[kn][1], kn)
             ob.set_editor_property("component_tags", ["BuildComponent", dock])
             ob.set_editor_property("relative_location", unreal.Vector(x, y, z))
-            ob.set_editor_property("relative_rotation", unreal.Rotator(roll=0, pitch=0, yaw=gier))
+            ob.set_editor_property("relative_rotation", unreal.Rotator(roll=0, pitch=neig[0] if neig else 0, yaw=gier))
         neu_snap[unreal.Name(dock)] = snap_eintrag(muster, dock, len(punkte))
     cdo.set_editor_property("SnapSettings", neu_snap)
     if fo["dock"]:

@@ -26,6 +26,12 @@ Der Teil Bauteile ist gebaut, alle Prüfungen sind grün. Offen ist der Handtest
   - Punkt 16: Rampenpunkte an beiden Wandseiten oben, an allen Seiten von Decke und Dreieck-Decke, oben an jeder Rampe. ESRPG-Rampen verlangen Bodenkontakt, darum auch hier `AshUeberstandHalt`.
   - Prüfungen: `klassen`, `tabelle`, `check_build_items`, `check_crafting_lists`, `hausteile_plan.py --pruefen`, Kreis-Rechnung PASSED; Play `tuer Holz`, `andock Holz`, `treppe2 Holz` PASSED.
 - Punkt 13 Kisten nach dem Laden (03.11.): Belegt im Play, 0 von 36 Kisten behielten ihre Liste, alle standen nach dem Laden auf `Container_Crate_1`. Ursache und Weg in `docs/esrpg-changes.md` (BP_Container_Base). Danach `kistenladen` (36 von 36, geöffnete Kiste mit gleichem Inhalt, ungeöffnete füllt sich aus der eigenen Liste), `laden Holz`, `kette Holz` PASSED.
+- Zweiter Nachtest 03.11. (S7even: n2, n4, n5, n8, n13 passen). Ursachen:
+  - Punkt 7: Nur ein Kopfband je Pfeiler, weil die Prüffelder zweier Kopfbänder im Pfeiler übereinander lagen; jetzt beginnen sie 25 cm außen. Die Lücke zwischen zwei Kopfbändern (Pfeiler 3 m auseinander, Kopfband 1,08 m) schließen neue Balken; Kopfbänder auf ganze Meter verkleinert.
+  - Punkt 15: Wand unter Wand war rot, weil ESRPG für alle Teile außer Fundamenten Gelände im Prüffeld sperrt (`CheckBuildStatus`). Neu `AshPlatzGelaende`: Gelände ja, Fundament nein. Wand seitlich hatte keinen Andockpunkt.
+  - Punkt 16: Ganze Rampe 311 cm auf 300 cm = 46°, die Figur läuft bis 44,8°. ESRPG-Rampen haben nur Punkte an Fundament-Kanten und dreht sie nicht mit dem Mausrad; die halbe Rampe nutzte die Punkte der ganzen (lag dann zu hoch). Beim Fundament hieß das geerbte Bauteil schon `RampSocket1`, ein neuer Punkt hätte den ESRPG-Kantenpunkt überschrieben.
+  - Punkt 4: Dachecken hatten nur Punkte am Dach.
+  - Prüfung `nachtest Prim|Holz|Stein` (jedes Teil mit voller Vorschau, FinishBuild, Lage, Lauftest), `formen Holz 1/2, 2/2`, `andock Holz` PASSED.
 
 ## Geprüft
 Alle Läufe am 02.11., jeder einzeln, Editor-Play auf `L_AshTests_V2`. Nach dem letzten Umbau liefen `klassen`, `treppe Holz`, `treppe2 Holz`, `decke`, `setzen`, `zielen`, `kette Holz`. Alle übrigen Einträge, auch `treppe` Stein und Stroh, `tuer`, `laden`, `koopbau`, stammen vom Stand davor; die Tür-Klassen hat der letzte Umbau nicht berührt.
@@ -78,6 +84,7 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
   - Die Weide-Teile aus Holz haben denselben Symbolfehler, darum auch dort: Zaunpfosten zeigt den Pfeiler.
 
 ## Gelernt
+- `setup_hausteile.py` nennt Andockpunkte `<Dock><n>`. Gibt es ein geerbtes Bauteil gleichen Namens (Fundament `RampSocket1`–`4`), übernimmt es dieses: geerbte Punkte darum vorn in die `ANDOCK`-Liste schreiben.
 - ESRPG-Laden: Karten-Actors ohne eigene negative SaveID (Init-Knopf am `BP_LevelUpdater`) werden zerstört und aus Klasse und Lage neu erzeugt; alles, was nur am Actor eingestellt ist, fällt auf den Klassen-Standard. `GetFormattedVariables_BPI` ist rein, `Array|Add` darin läuft nie; zweiten Eingang am `MakeArray` mit `add_node_pin` bauen.
 - Blueprint-Sprache: Eine RepNotify-Variable setzt man mit `Variables|Default|Set<Name>`; zurückgelesen heißt der Knoten `|SetwithNotify<Name>` und ruft OnRep auch beim Server. Ein eigener Aufruf `CallFunction|OnRep_…` lässt sich nicht schreiben.
 - `setup_hausteile.py` legt Andockpunkte an, entfernt aber keine. Wird eine Liste in `ANDOCK` kürzer, bleiben die übrigen Bauteile als Andockpunkte stehen.

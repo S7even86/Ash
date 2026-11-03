@@ -2,7 +2,7 @@
 
 Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export aus dem Live-Editor, 03.11.2026). `Ash_*` = eigene Rezepte, alles andere ESRPG-Original. Die Listen enthalten nur die Start-Rezepte; alle weiteren Rezepte werden über Baupläne oder Berufsstufen gelernt (siehe `docs/analysis/2026-10-05-crafting-leiter.md`).
 
-## Character (76 Start-Rezepte)
+## Character (78 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
@@ -82,8 +82,10 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Build_Prim_Border | 1x Ash_Build_Prim_Border | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_Build_Prim_Door | 1x Ash_Build_Prim_Door | 4 Ash_Stick, 6 Ash_Straw, 4 Component_Fiber | 2 s | 0 |
 | Ash_Recipe_Build_Prim_Window | 1x Ash_Build_Prim_Window | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_PillarBeam1 | 1x Ash_Build_Prim_PillarBeam1 | 1 Ash_Stick, 1 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
+| Ash_Recipe_Build_Prim_PillarBeam2 | 1x Ash_Build_Prim_PillarBeam2 | 1 Ash_Stick, 2 Ash_Straw, 1 Component_Fiber | 2 s | 0 |
 
-## Workbench (92 Start-Rezepte)
+## Workbench (95 Start-Rezepte)
 
 | Rezept | Ergebnis | Zutaten | Zeit | XP |
 |---|---|---|---|---|
@@ -179,6 +181,9 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Trog | 1x Ash_Build_Trog | 8 Component_Wood | 6 s | 0 |
 | Ash_Recipe_Stall_Holz | 1x Ash_Build_Stall_Holz | 30 Component_Wood, 10 Component_Fiber | 20 s | 0 |
 | Ash_Recipe_ZaunPfosten | 1x Ash_Build_ZaunPfosten | 1 Component_Wood | 2 s | 0 |
+| Ash_Recipe_Build_PillarBeam1 | 1x Ash_Build_PillarBeam1 | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_PillarBeam2 | 1x Ash_Build_PillarBeam2 | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
+| Ash_Recipe_Build_PillarBeam3 | 1x Ash_Build_PillarBeam3 | 1 Component_Wood, 1 Ash_Straw, 1 Component_Fiber | 3 s | 0 |
 
 ## Mortar (4 Start-Rezepte)
 
@@ -344,7 +349,7 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_StaminaPotion_3 | 1x Ash_StaminaPotion_3 | 3 Usable_DistilledEssence, 9 Ash_Herb_Nettle | 8 s | 0 |
 | Ash_Recipe_HerbalPotion_3 | 1x Ash_HerbalPotion_3 | 8 Usable_DistilledEssence | 8 s | 0 |
 
-## Rezepte, die gelernt werden müssen (431, in keiner Start-Liste)
+## Rezepte, die gelernt werden müssen (437, in keiner Start-Liste)
 
 | Rezept | Ergebnis | Zutaten | Zeit |
 |---|---|---|---|
@@ -377,6 +382,8 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Recipe_Build_Stone_Foundation | 1x Ash_Build_Stone_Foundation | 4 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_Pillar | 1x Ash_Build_Stone_Pillar | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_Pillar2 | 1x Ash_Build_Stone_Pillar2 | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_PillarBeam1 | 1x Ash_Build_Stone_PillarBeam1 | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
+| Ash_Recipe_Build_Stone_PillarBeam2 | 1x Ash_Build_Stone_PillarBeam2 | 1 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_Ramp | 1x Ash_Build_Stone_Ramp | 4 Component_Stone, 2 Component_Wood, 1 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_RampDouble | 1x Ash_Build_Stone_RampDouble | 8 Component_Stone, 4 Component_Wood, 2 Ash_Straw | 5 s |
 | Ash_Recipe_Build_Stone_RampHalf | 1x Ash_Build_Stone_RampHalf | 2 Component_Stone, 1 Component_Wood, 1 Ash_Straw | 5 s |
@@ -498,6 +505,8 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Upgrade_Holz_DoorFrameArc |  | 4 Component_Stone | 0 s |
 | Ash_Upgrade_Holz_Pillar |  | 1 Component_Stone | 0 s |
 | Ash_Upgrade_Holz_Pillar2 |  | 1 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_PillarBeam1 |  | 1 Component_Stone | 0 s |
+| Ash_Upgrade_Holz_PillarBeam2 |  | 1 Component_Stone | 0 s |
 | Ash_Upgrade_Holz_RampDouble |  | 8 Component_Stone | 0 s |
 | Ash_Upgrade_Holz_RampHalf |  | 2 Component_Stone | 0 s |
 | Ash_Upgrade_Holz_RoofCornerIn |  | 2 Component_Stone | 0 s |
@@ -520,6 +529,8 @@ Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export 
 | Ash_Upgrade_Prim_Foundation |  | 4 Component_Wood | 0 s |
 | Ash_Upgrade_Prim_Pillar |  | 1 Component_Wood | 0 s |
 | Ash_Upgrade_Prim_Pillar2 |  | 1 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_PillarBeam1 |  | 1 Component_Wood | 0 s |
+| Ash_Upgrade_Prim_PillarBeam2 |  | 1 Component_Wood | 0 s |
 | Ash_Upgrade_Prim_Ramp |  | 4 Component_Wood | 0 s |
 | Ash_Upgrade_Prim_RampDouble |  | 8 Component_Wood | 0 s |
 | Ash_Upgrade_Prim_RampHalf |  | 2 Component_Wood | 0 s |

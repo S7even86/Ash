@@ -32,7 +32,7 @@ FORMEN = {
     "ceiling": dict(teil="Ceiling", de="Decke", en="Ceiling", gruppe="dach", faktor=1, eltern="Ceiling", dock="CeilingSocket"),
     "ceilingtri": dict(teil="TriangleCeiling", de="Dreieck-Decke", en="Triangle Ceiling", gruppe="dach", faktor=0.5, eltern="CeilingTri", dock="TriangleCeilingSocket"),
     "ramp": dict(teil="Ramp", de="Rampe", en="Ramp", gruppe="treppen", faktor=1, eltern="Ramp", dock="RampSocket"),
-    "ramphalf": dict(teil="RampHalf", de="Rampe halb", en="Half Ramp", gruppe="treppen", faktor=0.5, eltern="Ramp", dock="RampSocket"),
+    "ramphalf": dict(teil="RampHalf", de="Rampe halb", en="Half Ramp", gruppe="treppen", faktor=0.5, eltern="Ramp", dock="AshRampHalfSocket"),   # 03.11.: eigene Punkte, halb so hoch
     "rampdouble": dict(teil="RampDouble", de="Rampe doppelt", en="Double Ramp", gruppe="treppen", faktor=2, eltern="Ramp", dock="RampSocket"),
     "stairs": dict(teil="Stairs", de="Treppe", en="Stairs", gruppe="treppen", faktor=1, eltern="Stairs", dock="AshStairsSocket"),
     "stairshalf": dict(teil="StairsHalf", de="Treppe halb", en="Half Stairs", gruppe="treppen", faktor=0.5, eltern="Stairs", dock="AshStairsHalfSocket"),
@@ -73,6 +73,11 @@ FORMEN = {
     "roofoverhangv2": dict(teil="RoofOverhang2", de="Dachüberstand Variante 2", en="Roof Overhang Variant 2", gruppe="dach", faktor=0.5, eltern="Roof", dock="AshRoofOverhangSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Roof', 'Ceiling', 'CeilingTri', 'Fence'], snap_ohne=['RoofSocket', 'TopRoofSocket']),
     "pillar01": dict(teil="Pillar", de="Pfeiler", en="Pillar", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshPillarSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop']),
     "pillar02": dict(teil="Pillar2", de="Pfeiler Variante 2", en="Pillar Variant 2", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshPillarSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop']),
+    # 03.11. Nachtest Punkt 7 (S7even mit dem Koordinator): Balken 1/2/3 m aus dem Pfosten-Modell, senkrecht oder waagrecht (Andockpunkt bzw. Mausrad).
+    # Teilname mit „Pillar“: das Herstellen-Fenster sortiert ihn so zu den Kleinteilen (add_windows.mjs GroupOf). Fundament im Prüffeld egal (unter einen Pfosten an der Fundament-Ecke).
+    "beam1": dict(teil="PillarBeam1", de="Balken 1 m", en="Beam 1 m", gruppe="klein", faktor=0.1, eltern="Fence", dock="AshBalken1Socket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Foundation']),
+    "beam2": dict(teil="PillarBeam2", de="Balken 2 m", en="Beam 2 m", gruppe="klein", faktor=0.2, eltern="Fence", dock="AshBalken2Socket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Foundation']),
+    "beam3": dict(teil="PillarBeam3", de="Balken 3 m", en="Beam 3 m", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBalken3Socket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Foundation']),
     "pillararc01": dict(teil="Brace", de="Kopfband", en="Brace", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBraceSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Ceiling', 'CeilingTri', 'Roof'], drehen=0),
     "pillararc02": dict(teil="Brace2", de="Kopfband Variante 2", en="Brace Variant 2", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBraceSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop', 'Ceiling', 'CeilingTri', 'Roof'], drehen=0),
     "border": dict(teil="Border", de="Randleiste", en="Edge Trim", gruppe="klein", faktor=0.25, eltern="Fence", dock="AshBorderSocket", ignoriert=['Wall', 'DoorFrame', 'WindowFrame', 'RoofWall', 'RoofWallTop'], drehen=0),
@@ -120,6 +125,9 @@ MESH = {
     "foundationtri": {"Prim": "SM_Primitive_Foundation_Tri", "Holz": "SM_Wood_Foundation_Tri", "Stein": "SM_Stone_Foundation_Tri"},
     "pillar01": {"Prim": "SM_Primitive_Pillar_01", "Holz": "SM_Wood_Pillar_01", "Stein": "SM_Stone_Pillar_01"},
     "pillar02": {"Prim": "SM_Primitive_Pillar_02", "Holz": "SM_Wood_Pillar_02", "Stein": "SM_Stone_Pillar_02"},
+    "beam1": {"Prim": "SM_Primitive_Pillar_01", "Holz": "SM_Wood_Pillar_01", "Stein": "SM_Stone_Pillar_01"},
+    "beam2": {"Prim": "SM_Primitive_Pillar_01", "Holz": "SM_Wood_Pillar_01", "Stein": "SM_Stone_Pillar_01"},
+    "beam3": {"Holz": "SM_Wood_Pillar_01"},
     "pillararc01": {"Holz": "SM_Wood_Pillar_Arc_01"},
     "pillararc02": {"Holz": "SM_Wood_Pillar_Arc_02"},
     "railings": {"Prim": "SM_Primitive_Railings", "Holz": "SM_Wood_Railings", "Stein": "SM_Stone_Railings"},
@@ -240,6 +248,40 @@ ANDOCK['ceiling']['RampSocket'] = [(0, 300, -85, 0), (0, -300, -85, 180), (300, 
 ANDOCK['ceilingtri']['RampSocket'] = [(0, 236.6, -85, 0), (204.9, -118.3, -85, -120), (-204.9, -118.3, -85, 120)]
 for _f in ('ramp', 'ramphalf', 'rampdouble'):
     ANDOCK[_f] = {'RampSocket': [(0, -300, 311, 0)]}
+# 03.11. Nachtest Punkt 7: Pfosten, Kopfband, Balken. Ein Balken liegt wie ein Pfosten (Fuß im Ursprung, Länge nach +z); waagrecht = Neigung −90 (5. Wert).
+# Je Kind-Andockart (Pfosten und die drei Balken) ein Punkt am oberen Ende (geht in gleicher Lage weiter, senkrecht wie waagrecht) und einer darunter (3 cm Luft gegen Kreise).
+# Waagrecht am Pfostenkopf in vier Richtungen (5 cm zur Seite, sonst gewinnt bei Gleichstand der erste), Oberkante bündig mit dem Pfostenkopf; an der Kopfband-Spitze.
+BALKEN_LAENGE = {'AshPillarSocket': 300, 'AshBalken1Socket': 100, 'AshBalken2Socket': 200, 'AshBalken3Socket': 300}
+REICHWEITE = {'pillararc01': 100, 'pillararc02': 200}
+for _f, _l in (('pillar01', 300), ('pillar02', 300), ('beam1', 100), ('beam2', 200), ('beam3', 300)):
+    _a = ANDOCK.setdefault(_f, {})
+    for _d, _k in BALKEN_LAENGE.items():
+        _a.setdefault(_d, [])
+        if (0, 0, _l, 0) not in _a[_d]:
+            _a[_d].append((0, 0, _l, 0))
+        _a[_d].append((0, 0, -_k - 3, 0))
+        if _f.startswith('pillar'):
+            _a[_d] += [(5, 0, _l - 24, 0, -90), (0, 5, _l - 24, 90, -90), (-5, 0, _l - 24, 180, -90), (0, -5, _l - 24, -90, -90)]
+for _f, _r in REICHWEITE.items():
+    ANDOCK[_f] = {_d: [(_r - 1, 0, -24, 0, -90)] for _d in BALKEN_LAENGE}
+# 03.11. Nachtest: Wand an Wand seitlich (Wand liegt längs x), 3 cm höher als bündig gegen Kreise; Dachecke an der Wand wie ein Dach (RoofSocket der Wand),
+# an der Decke wie ein Dach auf der Decke; das Mausrad dreht sie dort (AshEckeDrehen, Tools/setup_dach_andock.py).
+for _f in ('wall', 'wallv2', 'wallwindow', 'wallwindowv2', 'wallwindowlarge', 'wallwindowarc', 'doorway', 'doorwayarc', 'fencefoundation'):
+    ANDOCK[_f]['WallSocket'] += [(300, 0, 3, 0), (-300, 0, 3, 0)]
+    ANDOCK[_f]['AshRoofCornerSocket'] = [(0, -150, 300, 90), (0, 150, 300, -90)]
+ANDOCK['ceiling']['AshRoofCornerSocket'] = [(0, 0, 150, 0)]
+# Rampe auf Fundament und Decke (steigt zum nächsten Geschoss, Fuß auf der Fläche; Mausrad dreht, AshRampeDrehen). Oberkante Fundament 85, Decke 3.
+# Laufflächen gemessen: ganze Rampe oben 92, Fuß 219 unter der Mitte; halbe oben 96, Fuß 70 darunter. Halbe Rampe eigene Andockart (oben bündig wie die ganze, auf der Fläche niedriger).
+ANDOCK.setdefault('foundation', {})['RampSocket'] = [(0, 300, 0, 0), (-300, 0, 0, 90), (0, -300, 0, 180), (300, 0, 0, -90), (0, 0, 85 + 219, 0)]   # die ersten vier sind die geerbten ESRPG-Bauteile RampSocket1–4 (gleiche Namen)
+ANDOCK['ceiling']['RampSocket'].append((0, 0, 3 + 219, 0))
+ANDOCK['foundation']['AshRampHalfSocket'] = [(0, 300, -4, 0), (-300, 0, -4, 90), (0, -300, -4, 180), (300, 0, -4, -90), (0, 0, 85 + 70, 0)]   # Kanten wie ESRPG-RampSocket
+ANDOCK['ceiling']['AshRampHalfSocket'] = [(x, y, -89, g) for x, y, _, g in ANDOCK['ceiling']['RampSocket'][:4]] + [(0, 0, 3 + 70, 0)]
+ANDOCK['ceilingtri']['AshRampHalfSocket'] = [(x, y, -89, g) for x, y, _, g in ANDOCK['ceilingtri']['RampSocket']]
+for _f in ('wall', 'wallv2', 'wallwindow', 'wallwindowv2', 'wallwindowlarge', 'wallwindowarc', 'doorway', 'doorwayarc', 'fencefoundation'):
+    ANDOCK[_f]['AshRampHalfSocket'] = [(0, 150, 61, 0), (0, -150, 61, 180)]
+ANDOCK['ramp']['AshRampHalfSocket'] = [(0, -300, 92 + 70, 0)]
+for _f in ('ramphalf', 'rampdouble'):
+    ANDOCK[_f] = {'RampSocket': [(0, -300, 96 + 219, 0)], 'AshRampHalfSocket': [(0, -300, 96 + 70, 0)]}
 # 28.10. Handtest (S7even: Decke an Pfeiler und Treppe): Pfeiler tragen oben vier Deckenfelder (Spitze = Deckenhöhe 300), Treppen tragen die
 # Deckenfelder rund um ihr oberes Geschoss (Decke 140 über der Treppenmitte, oberes Ende bei −x). Beides sind Halter, die keine Decke sind.
 # Stützbereich der Ash-Decke (S7even: „geradeaus 2 Felder, schräg 1“): Mitte zu Mitte höchstens so weit von einer Decke mit eigenem
@@ -272,8 +314,15 @@ KOLLISION = {
     'roofv2': ((0, 0, 0), (130, 135, 10)),
     'pillar01': ((1.2, -0.2, 211.2), (19.9, 19.4, 61.2)),
     'pillar02': ((1.4, -1.3, 211.2), (21.0, 21.3, 61.2)),
-    'pillararc01': ((43.8, -0.2, -66.5), (51.8, 17.2, 52.8)),
-    'pillararc02': ((98.1, -0.4, -122.0), (95.2, 17.4, 97.4)),
+    # 03.11. Nachtest Punkt 7 („nur ein Brace je Pfosten“): Prüffeld beginnt erst außerhalb des Pfostens (25 cm), sonst trafen sich die Felder zweier Kopfbänder im Pfosten
+    'pillararc01': ((56.8, -0.2, -61.6), (31.8, 17.2, 48.9)),   # verkleinert mit dem Kopfband
+    'pillararc02': ((101.6, -0.4, -112.4), (76.6, 17.4, 89.8)),
+    # Balken: schmal längs der Achse, frei bis 30 cm von beiden Enden (Halter am Fuß, Gegenpfosten am Ende)
+    # 03.11. Nachtest Punkt 16: halbe Rampe (Lauffläche −70 bis 96): Prüffeld über dem Fuß, sonst traf es das Fundament, auf dem sie steht
+    'ramphalf': ((0, 0, 15), (130, 130, 60)),
+    'beam1': ((0, 0, 50), (8, 8, 20)),
+    'beam2': ((0, 0, 100), (8, 8, 70)),
+    'beam3': ((0, 0, 150), (8, 8, 120)),
     'border': ((-24.5, -149.6, 23.1), (19.0, 122.6, 22.2)),
     'border01': ((-25.2, -149.2, 25.6), (28.0, 120.7, 26.4)),
     'border02': ((-25.1, -183.1, 25.1), (28.0, 147.4, 26.0)),
@@ -305,6 +354,9 @@ def _rampe(x0, z0, x1, z1, breite=145.0, dicke=10.0):
 # unten 40 cm über dem Boden (Treppe innen steht 156 über dem Boden) → knapp 41°. Gilt nur für die ganze Treppe (die anderen sind flacher).
 # 03.11. Handtest Punkt 2 („treppenübergänge nicht hoch laufen“): unten 151 statt 116 unter der Mitte, knapp 44,5 Grad. Am Fuß einer Treppe schließt die nächste Rampe fast ohne Absatz an (2 cm statt 37), am Boden bleiben 5 cm.
 LAUFRAMPE = {'stairs': [_rampe(-150, 144, 150, -151)]}
+# 03.11. Nachtest Punkt 16 („normale Rampe lässt sich nicht hochlaufen“): ganze Rampe 311 auf 300 = 46°; Kiste 44,5° längs y (Rampe steigt nach −y), 23 cm über den Fuß hinaus.
+_c, _e, _n = _rampe(-150, 92, 173, -219)
+LAUFRAMPE['ramp'] = [((0.0, _c[0], _c[2]), _e, _n, 90.0)]
 # 01.11. S7even: Läden mit E (Entwurf docs/superpowers/specs/2026-11-01-fensterlaeden-mit-e-design.md). griff = unsichtbare Kiste für den E-Strahl (Mitte, halbe Maße):
 # y, z wie der Laden, x quer zur Wand über die Wandhüllen hinaus (bis 44 cm, Wandmitte liegt bei x = 6). weg = Schwenkwinkel nach außen (Wand +y).
 # spiegeln: Winkel kehrt sich um, wenn das Modell um 180 Grad korrigiert ist (Stroh-Fenster, Angel auf der anderen Seite als Stein).
@@ -324,7 +376,8 @@ NACHBARBOX = {"roofoverhang": ((0, -150, -20), (20, 120, 15)), "stairsdouble": (
 TYP_QUELLE = {"Wall": "Modular/BP_Building_Wall", "DoorFrame": "Modular/BP_Building_DoorFrame", "WindowFrame": "Modular/BP_Building_WindowFrame",
               "RoofWall": "Modular/BP_Building_RoofWall_Left", "RoofWallTop": "Modular/BP_Building_RoofWall_Top", "Ceiling": "Modular/BP_Building_Ceiling",
               "CeilingTri": "Modular/BP_Building_Ceiling_Triangle", "Roof": "Modular/BP_Building_Roof", "Window": "Placeable/BP_Building_Window",
-              "Stairs": "Modular/BP_Building_Stairs", "Fence": "Modular/BP_Building_Fence"}
+              "Stairs": "Modular/BP_Building_Stairs", "Fence": "Modular/BP_Building_Fence",
+              "Foundation": "Modular/BP_Building_Foundation"}
 
 
 def teile():
@@ -538,8 +591,16 @@ KORREKTUR = {
     ('pillar02', 'Prim'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('pillar02', 'Holz'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('pillar02', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
-    ('pillararc01', 'Holz'): ((1, 1, 1), (0, 0, -131), (0, 0, 0)),
-    ('pillararc02', 'Holz'): ((1, 1, 1), (0, 0, -241), (0, 0, 0)),
+    ('pillararc01', 'Holz'): ((0.9259, 1, 0.9259), (0, 0, -121.3), (0, 0, 0)),   # 03.11.: Reichweite 108 -> 100 cm
+    ('pillararc02', 'Holz'): ((0.9217, 1, 0.9217), (0, 0, -222.1), (0, 0, 0)),   # 03.11.: Reichweite 217 -> 200 cm
+    # Balken: Pfosten-Modell (306 hoch, Fuß bei −3) auf 100/200/300 cm, Ursprung am Fuß, liegt senkrecht wie der Pfosten
+    ('beam1', 'Prim'): ((1, 1, 0.3261), (0, 0, 0.85), (0, 0, 0)),
+    ('beam2', 'Prim'): ((1, 1, 0.6521), (0, 0, 1.70), (0, 0, 0)),
+    ('beam1', 'Holz'): ((1, 1, 0.3274), (0, 0, 0.82), (0, 0, 0)),
+    ('beam2', 'Holz'): ((1, 1, 0.6549), (0, 0, 1.64), (0, 0, 0)),
+    ('beam3', 'Holz'): ((1, 1, 0.9823), (0, 0, 2.46), (0, 0, 0)),
+    ('beam1', 'Stein'): ((1, 1, 0.3255), (0, 0, 1.01), (0, 0, 0)),
+    ('beam2', 'Stein'): ((1, 1, 0.6510), (0, 0, 2.02), (0, 0, 0)),
     ('border', 'Prim'): ((1, 1, 1), (-25, 0, 0), (0, 0, 0)),
     ('border01', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
     ('border02', 'Stein'): ((1, 1, 1), (0, 0, 0), (0, 0, 0)),
@@ -568,12 +629,12 @@ def korrektur(form, stufe):
 
 def _pruefen():
     paare = teile()
-    assert len(paare) == 122, len(paare)
-    assert sum(s == "Prim" for _, s in paare) == 44 and sum(s == "Holz" for _, s in paare) == 39 and sum(s == "Stein" for _, s in paare) == 39
-    assert len(FORMEN) == 58 and set(FORMEN) == set(MESH)
+    assert len(paare) == 129, len(paare)
+    assert sum(s == "Prim" for _, s in paare) == 46 and sum(s == "Holz" for _, s in paare) == 42 and sum(s == "Stein" for _, s in paare) == 41
+    assert len(FORMEN) == 61 and set(FORMEN) == set(MESH)
     namen = [gegenstand(f, s) for f, s in paare]
-    assert len(set(namen)) == 122, "doppelte Gegenstandsnamen"
-    assert len({FORMEN[f]["teil"] for f in FORMEN}) == 58, "doppelter Teilname (Klassen)"
+    assert len(set(namen)) == 129, "doppelte Gegenstandsnamen"
+    assert len({FORMEN[f]["teil"] for f in FORMEN}) == 61, "doppelter Teilname (Klassen)"
     # Kosten nach Entwurf §1/§2
     assert kosten("wall", "Prim") == {"Ash_Stick": 4, "Ash_Straw": 6, "Component_Fiber": 2}
     assert kosten("wall", "Holz") == {"Component_Wood": 4, "Ash_Straw": 1, "Component_Fiber": 1}

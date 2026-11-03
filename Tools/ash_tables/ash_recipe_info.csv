@@ -127,6 +127,11 @@ Ash_Recipe_Build_DoorArc,1,Holz,1,Start,2.0,Einfach,Workbench,g04
 Ash_Recipe_Build_Prim_Window,1,Holz,1,Start,2.0,Einfach,Character,g04
 Ash_Recipe_Build_WindowShutter_L,1,Holz,1,Start,2.0,Einfach,Workbench,g04
 Ash_Recipe_Build_WindowShutter_R,1,Holz,1,Start,2.0,Einfach,Workbench,g04
+Ash_Recipe_Build_PillarBeam1,1,Holz,1,Start,2.0,Einfach,Workbench,g04
+Ash_Recipe_Build_PillarBeam2,1,Holz,1,Start,2.0,Einfach,Workbench,g04
+Ash_Recipe_Build_PillarBeam3,1,Holz,1,Start,2.0,Einfach,Workbench,g04
+Ash_Recipe_Build_Prim_PillarBeam1,1,Holz,1,Start,2.0,Einfach,Character,g04
+Ash_Recipe_Build_Prim_PillarBeam2,1,Holz,1,Start,2.0,Einfach,Character,g04
 Building_SpikedWall,1,Holz,2,Beruf,10.0,Einfach,Workbench,g05
 Building_SpikedWall_Fortified,1,Holz,2,Beruf,10.0,Einfach,Workbench,g05
 Building_SpikedWall_Gate,1,Holz,2,Beruf,10.0,Einfach,Workbench,g05
@@ -192,6 +197,8 @@ Ash_Recipe_Build_Stone_DoorArc,2,Holz,2,Beruf,10.0,Einfach,MasonBench,g06
 Ash_Recipe_Build_Stone_Window,2,Holz,2,Beruf,10.0,Einfach,MasonBench,g06
 Ash_Recipe_Build_Stone_WindowShutterArc_L,2,Holz,2,Beruf,10.0,Einfach,MasonBench,g06
 Ash_Recipe_Build_Stone_WindowShutterArc_R,2,Holz,2,Beruf,10.0,Einfach,MasonBench,g06
+Ash_Recipe_Build_Stone_PillarBeam1,2,Holz,2,Beruf,10.0,Einfach,MasonBench,g06
+Ash_Recipe_Build_Stone_PillarBeam2,2,Holz,2,Beruf,10.0,Einfach,MasonBench,g06
 Weapon_Bow,1,Holz,1,Start,5.0,Einfach,Character/Workbench,g07
 Ammo_Arrow,1,Holz,1,Start,5.0,Einfach,Character/Workbench,g07
 Weapon_Crossbow,3,Holz,3,Beruf,30.0,Einfach,Workbench,g07
