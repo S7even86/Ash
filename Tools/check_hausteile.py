@@ -8,6 +8,7 @@
 # Play-Teile, je ein kurzer Lauf: bash Tools/run_check.sh "Tools/check_hausteile.py <Teil> [Stufe]" ASH-HAUSTEILE
 #   aufwerten, rueckgabe (Aufheben und Zerstören aufgewerteter Teile), koop, koopbau (Wirt baut, Gast zeigt Modell und Korrektur), setzen, decke, zielen, einrasten, leiste, kisten,
 #   kette Prim|Holz|Stein (Fundament, Wand, Decke, Dach, je Andockart ein Kleinteil, Abriss und Rückgabe), treppe Prim|Holz|Stein (Decke und Treppe nach unten, Zielen, Abriss), treppe2 Prim|Holz|Stein (keine Stütz-Kreise), tuer Prim|Holz|Stein [bogen] [koop] (Tür öffnet nach innen, Mausrad, Hammer), steinbank [leer] (Stein-Weideteile ab Holz 2, Kontrollbild des Fensters), formen Prim|Holz|Stein 1/2 (jede Form an ihrem Punkt, der Halter findet sie als Nachbarn), laden (Speichern und Laden mitten im Spiel), leistung Holz|Stein (Haus 3 × 3, zwei Geschosse)
+import collections
 import csv
 import json
 import math
@@ -348,7 +349,7 @@ else:
                  (9.0, lambda: pruefe_stufe(welten()[1], "prim_wand", "wall", "Holz", "Gast")),
                  (9.5, vorschau_gast),
                  (11.0, None)]
-    elif TEIL in ("setzen", "decke", "zielen", "einrasten", "kette", "formen", "koopbau", "rueckgabe", "laden", "leistung", "treppe", "treppe2", "tuer", "andock"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
+    elif TEIL in ("setzen", "decke", "zielen", "einrasten", "kette", "formen", "koopbau", "rueckgabe", "laden", "leistung", "treppe", "treppe2", "tuer", "andock", "kartenladen"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
         def grund(stufe="Holz"):   # Fundament auf freier, ebener Stelle nahe dem Prüfpunkt im Hof Bauen: die Karte ändert sich, ein fester Ort wäre bald bebaut
             w = welten()[0]
 
@@ -1243,6 +1244,59 @@ else:
 
         if TEIL == "laden":
             STEPS = [(4.0, grund), (5.0, g1), (6.0, g2), (6.5, g_hoch), (7.5, g_hoch), (8.5, g_tuer), (9.0, g_speichern), (10.0, g_aendern), (11.5, g_laden), (14.0, g_pruef), (14.2, g_tuer_pruef), (15.0, g_pruef2), (18.0, g_weg), (18.5, None)]
+
+        # Teil „kartenladen“ (03.11., BP_LevelUpdater auf der Testkarte, Tools/testkarte_v2/saveids.py): Karten-Actors haben feste Nummern und bleiben beim Laden
+        # dieselben Objekte (Herden, Stationen, Sammelpflanzen, Kisten behalten so alles, was nur am Actor steht), nichts doppelt. Ein gebautes Fundament kommt genau
+        # einmal zurück, eine vor dem Speichern geerntete Sammelpflanze bleibt weg.
+        BPI_SPEICHER = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Interfaces/BPI_SaveData").generated_class()
+
+        def m_karte():
+            return {a.get_name(): a for a in unreal.GameplayStatics.get_all_actors_with_interface(welten()[0], BPI_SPEICHER) if a.call_method("GetSaveID_BPI")[1] < 0}
+
+        def m1():
+            k = st["m_vor"] = m_karte()
+            st["m_je"] = collections.Counter(a.get_class().get_name() for a in unreal.GameplayStatics.get_all_actors_with_interface(welten()[0], BPI_SPEICHER))
+            pflanze = next(a for n, a in sorted(k.items()) if "Collectable" in a.get_class().get_name())
+            st["m_weg"] = (pflanze.get_name(), pflanze.get_actor_location())
+            st["m_klasse"] = pflanze.get_class().get_name()
+            pflanze.destroy_actor()
+            print(f"{TAG} {len(k)} Karten-Actors mit fester Nummer; geerntet: {st['m_weg'][0]}")
+            soll(len(k) > 1500, f"Karten-Actors mit fester Nummer im Play: {len(k)}")
+            st["m_fund"] = naechstes("foundation", st["fund_ort"])
+            soll(st["m_fund"] is not None, "gebautes Fundament steht")
+
+        def m2():
+            s = st["save"] = unreal.GameplayStatics.create_save_game_object(SESSION)
+            unreal.GameplayStatics.get_game_instance(welten()[0]).call_method("SaveLevelData", (s,))
+
+        def m3():
+            s, w = st["save"], welten()[0]
+            gefunden, daten = s.call_method("GetLevelData", (s.get_editor_property("CurrentLevel"),))
+            soll(bool(gefunden), "Speicherstand hat Daten dieser Karte")
+            unreal.GameplayStatics.get_game_instance(w).call_method("LoadLevelData", (s, daten))
+            if not pc(w).get_controlled_pawn():
+                figuren = unreal.GameplayStatics.get_all_actors_of_class(w, FIGUR)
+                if figuren:
+                    pc(w).possess(figuren[0])
+
+        def m4():
+            nach = m_karte()
+            vor = {n: a for n, a in st["m_vor"].items() if n != st["m_weg"][0]}
+            neu_erzeugt = sorted(n for n in vor if n not in nach)
+            soll(not neu_erzeugt, f"Karten-Actors nach dem Laden dieselben Objekte: {len(vor) - len(neu_erzeugt)} von {len(vor)}" + (f", ersetzt z. B. {neu_erzeugt[:5]}" if neu_erzeugt else ""))
+            je = collections.Counter(a.get_class().get_name() for a in unreal.GameplayStatics.get_all_actors_with_interface(welten()[0], BPI_SPEICHER))
+            anders = {k: (st["m_je"].get(k, 0), je.get(k, 0)) for k in set(je) | set(st["m_je"]) if je.get(k, 0) != st["m_je"].get(k, 0)}
+            erwartet = {st["m_klasse"]: (st["m_je"][st["m_klasse"]], st["m_je"][st["m_klasse"]] - 1)}   # nur die geerntete Pflanze fehlt
+            anders.pop("BP_AshPlayerCharacter_C", None)   # Figur erzeugt ESRPG beim Laden neu
+            soll(anders == erwartet, f"Anzahl je Klasse wie vorher, nur die geerntete Pflanze weniger: {dict(list(anders.items())[:6])}")
+            soll(st["m_weg"][0] not in nach and not any((a.get_actor_location() - st["m_weg"][1]).length() < 5.0 for a in nach.values()), "geerntete Sammelpflanze bleibt nach dem Laden weg")
+            fu = [a for a in unreal.GameplayStatics.get_all_actors_of_class(welten()[0], unreal.load_asset(klasse("foundation")).generated_class()) if (a.get_actor_location() - st["fund_ort"]).length() < 60.0]
+            soll(len(fu) == 1, f"gebautes Fundament nach dem Laden genau einmal da ({len(fu)})")
+
+        if TEIL == "kartenladen":
+            SESSION = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/Game/GameSaves/BP_GameSave_Session").generated_class()
+            FIGUR = unreal.load_asset("/Game/Ash/Characters/Player/BP_AshPlayerCharacter").generated_class()
+            STEPS = [(4.0, grund), (5.0, m1), (5.6, m2), (6.4, m3), (9.0, m4), (9.5, None)]
 
         # Teil „treppe <Stufe>“ (Handtest 02.11., S7even: „treppe snappt nicht von der ceiling her nach unten sowie snappt es nicht von einer anderen treppe nach unten“): Decke auf einer Wand, von oben auf
         # Deckenrand und Deckenmitte zielen, von unten auf eine Treppe zielen, jede Treppenform dieser Stufe an Decke und Treppe, oben bündig. Wand weg: Decke und Treppen fallen (Treppe und Decke stützen sich nicht gegenseitig).
