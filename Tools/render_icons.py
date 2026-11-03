@@ -106,8 +106,8 @@ def decode_png(path):
     return w, h, out
 
 
-def shoot(actor, source, fname, zoom=1.0, versatz=None):
-    o, ext = actor.get_actor_bounds(False)
+def shoot(actor, source, fname, zoom=1.0, versatz=None, fest=None):
+    o, ext = fest if fest else actor.get_actor_bounds(False)   # fest: Kamera eines anderen Modells (03.11.: Balken im Rahmen des Pfeilers)
     if versatz:
         o = o + versatz
     radius = float(os.environ.get("ASH_ICON_RADIUS", 0)) or max(ext.x, ext.y, ext.z, 10.0)   # 03.11.: fester Ausschnitt (Balken 1/2 m im selben Maßstab)
@@ -172,8 +172,9 @@ for row, mesh_path in jobs:
     mesh_path, _, opt = mesh_path.partition("#")   # 03.11.: Zeile=/Game/Modell#sz=0.36;pitch=90: Modell gestaucht und gekippt (Balken liegend)
     opt = dict(kv.split("=") for kv in opt.split(";") if "=" in kv)
     mesh = unreal.load_asset(mesh_path)
-    act = eas.spawn_actor_from_object(mesh, stage, unreal.Rotator(0, float(opt.get("pitch", 0)), 0)) if mesh else None
-    if act and "sz" in opt:
+    rahmen = unreal.load_asset(opt["rahmen"]) if "rahmen" in opt else None   # 03.11.: #rahmen=/Game/Modell: Kamera und Zoom wie für dieses Modell, dann das eigene aufnehmen
+    act = eas.spawn_actor_from_object(rahmen or mesh, stage, unreal.Rotator(0, float(opt.get("pitch", 0)), 0)) if mesh else None
+    if act and "sz" in opt and not rahmen:
         act.set_actor_scale3d(unreal.Vector(1.0, 1.0, float(opt["sz"])))
     if act and mat_path:
         for c in act.get_components_by_class(unreal.MeshComponent):
@@ -206,10 +207,18 @@ for row, mesh_path in jobs:
         zoom = max(0.15, min(1.0, fill / float(os.environ.get("ASH_FILL", "0.85"))))  # 28.10.: ASH_FILL kleiner = mehr Rand (Rübe 0.7)
         if os.environ.get("ASH_ICON_RADIUS"):   # fester Maßstab: nicht heranzoomen
             zoom = 1.0
-        if zoom < 0.95 or versatz:   # 02.11.: sonst passt die Tiefe nicht zur verschobenen Farbaufnahme (blauer Himmelsrand)
+        fest = None
+        if rahmen:   # Rahmen steht: Modell tauschen, gestaucht, Kamera bleibt
+            fest = act.get_actor_bounds(False)
+            act.static_mesh_component.set_static_mesh(mesh)
+            if "sz" in opt:
+                act.set_actor_scale3d(unreal.Vector(1.0, 1.0, float(opt["sz"])))
+            unreal.AutomationLibrary.finish_loading_before_screenshot()
+            depth = shoot(act, unreal.SceneCaptureSource.SCS_DEVICE_DEPTH, f"_roh_{row}_tiefe.png", zoom, versatz, fest)
+        elif zoom < 0.95 or versatz:   # 02.11.: sonst passt die Tiefe nicht zur verschobenen Farbaufnahme (blauer Himmelsrand)
             depth = shoot(act, unreal.SceneCaptureSource.SCS_DEVICE_DEPTH, f"_roh_{row}_tiefe.png", zoom, versatz)
         unreal.AutomationLibrary.finish_loading_before_screenshot()   # die Tiefenaufnahme kann weitere Shader angestoßen haben
-        color = shoot(act, unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR, f"_roh_{row}_farbe.png", zoom, versatz)
+        color = shoot(act, unreal.SceneCaptureSource.SCS_FINAL_COLOR_LDR, f"_roh_{row}_farbe.png", zoom, versatz, fest)
         rows, opaque = [], 0
         for y in range(SIZE):
             c, d = color[y], depth[y]
