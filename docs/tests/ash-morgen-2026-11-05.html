@@ -51,7 +51,7 @@ code{font-family:var(--f-mono);font-size:.82em;overflow-wrap:anywhere}
     <h1>Fragen für den Morgen · 05.11.</h1>
     <div class="card"><h3>Was heute Nacht fertig wurde</h3>
       <p class="txt">1. <b>U2 fertig:</b> Handtest 10 von 10, alles nach s7games/Ash gepusht.</p>
-      <p class="txt">2. <b>U3a läuft:</b> Skripte für Umzug, Umrechnen und Einspielen stehen, dazu Essen-Klassen und 170 englische Beschreibungen.</p>
+      <p class="txt">2. <b>U3a gebaut:</b> Ash-Gegenstände, Rezepte, Stationen und Startausrüstung sind in UMPS, die Testkarte hat die Plätze 2 bis 6. Handtest mit 11 Punkten wartet auf dich.</p>
       <p class="txt">3. <b>Pläne U4, U5, U6</b> sind ohne Editor vorbereitet. U4 und U6 sind vorläufig geteilt.</p>
       <p class="txt">4. <b>Aufgeräumt:</b> LFS-Grenze gemessen, Lizenzen für H:\ASH nachgetragen, 177 offene STAND-Punkte den Umzugs-Gruppen zugeordnet.</p>
       <p class="txt">5. <b>Ladebilder und Funk:</b> Deine Ladebilder und das Siegel ersetzen die UMPS-Bilder. Funkspruch und Fallschirm beim Beitritt gehen aus, eingebaut wird das vom U3-Chat.</p>
@@ -68,6 +68,18 @@ const R=[
  ["u4_teilen","U4 teilen?","U4a Spiel-Fenster (Inventar, Herstellen, Schnellleiste, Kiste, HUD, 4–5 Tage) und U4b Menüs (Hauptmenü, Pause, Einstellungen, Koop, Lobby, Ladebildschirm, Karte, Händler, 2–3 Tage), je mit eigenem Handtest.","Vom Koordinator vorläufig so entschieden. Plan U4."],
  ["u6_teilen","U6 teilen?","U6a „Welt und Tiere“ (Fällen, Sammelpflanzen, Ställe, rund 26 h) und U6b „Fortschritt und Waffen“ (Verderben, Baupläne, Stationsstufen, Pfeilarten, Waffen, Testkarte, Tester-Build, rund 46 h).","Vom Koordinator vorläufig so entschieden. Plan U6."],
  ["u6b_build","Kommt U6b erst nach dem Tester-Build?","Nein, U6b bleibt vor dem vollen Tester-Build (der Gleichstand braucht U3a bis U6 im Handtest). Früh testet stattdessen der Probe-Build nach U3, nur mit deinem Freund (Karte bei „Tester-Build“).","Angepasst an den Plan Tester-Build (2026-11-05-tester-build.md): voller Build rund 19 h, mit Probe-Build nach U3 rund 24 h."]
+]],
+["U3a Gegenstände (gebaut, Standard genommen, umkehrbar)",[
+ ["u3a_essen","Essen ohne Ash-Wert (Leben/Hunger/Durst)","Eingebaut: Fleischeintopf 15/50/0, Fischsuppe 10/40/10, Gemüsesuppe 5/30/10, Kräutertee 5/0/30, abgekochtes Wasser 0/0/40, Honig 5/15/0, Waterskin und Clay Jug 0/0/30, Glass Bottle 0/0/25.","„Ja“ = Werte passen."],
+ ["u3a_ausdauer","Ausdauertränke wirken noch nicht","Später über einen Effekt (EffectID) nachbauen, weil UMPS-Essen keine Ausdauer kennt.",""],
+ ["u3a_waffen","Werkzeuge und Waffen haben UMPS-Schaden","Ash-Schadenswerte erst mit U6 (Feinschliff Waffen). Hoe, Shovel, Mallet und Sharp Stone laufen bis dahin über die Messer-Klasse, die Ash-Hämmer über den UMPS-Bauplan.",""],
+ ["u3a_kisten","Testkarte: Gegenstände liegen in Reihen auf dem Boden","Reicht so. Gesetzte Kisten werden beim Start leer, eine eigene Kisten-Klasse kommt nur, wenn du sie willst.","CLAUDE.md sagt „in der passenden Kiste oder auf dem passenden Tisch“. „Anders“ heißt: Kisten-Klasse bauen."],
+ ["u3a_stationen","Stationen sehen bis U3b wie die UMPS-Workbench aus","Ja, die eigenen Modelle kommen mit dem Setzen in U3b.",""],
+ ["u3a_start","Startausrüstung: nur eine Torch","Ja, wie Ash_Start. Die UMPS-Startsachen (Gewehr, Bandage, Rucksack …) sind raus.",""],
+ ["u3a_spielstand","Spielstand aus dem U2-Handtest","Liegt als Saved/SaveGames/DefaultServerSave.sav.u2_beiseite daneben, U3a startet mit leerer Welt. Ja = so lassen.",""],
+ ["u3a_karte","Ungespeicherte Testkarten-Änderung aus deinem U2-Handtest (23:51)","Sie ist mit dem U3a-Testkarten-Commit ins Git gegangen. Ja = in Ordnung.",""],
+ ["u3a_rezept2","Zweite Rezepte für denselben Gegenstand heißen <ID>_2","Ja. Betrifft Hunter Bow mit Plant String, Linen und Plant String aus Flax, Herbal Potion aus Nettle. Ob das UMPS-Fenster sie richtig zeigt, klärt der U3a-Handtest.",""],
+ ["u3a_haltbar","Haltbarkeit: UMPS rechnet 0 bis 1","Ja, jeder hergestellte Gegenstand startet bei 1. Ash-Werte wie 50 oder 115 sind nicht übernommen, der Verschleiß kommt mit der Halte-Klasse in U6.","Handtest U3a: docs/tests/umps-u3a-handtest.html (11 Punkte, zwei Spieler). Löschwünsche aus U3a stehen im Plan U3 und kommen gesammelt am Schluss."]
 ]],
 ["U3b Bauen",[
  ["deko","ESRPG-Deko in U3b: Platzhalter oder warten? (12 Gemälde, 3 Töpfe, 2 Regale, 7 Teppiche, 3 Hocker, 4 Tische)","In U3b ziehen nur die Teile mit genauem UMPS-Gegenstück um, mit UMPS-Modell: Wooden Table, Small Table, Chair statt Hocker, großer und kleiner Carpet. Gemälde, Töpfe, Regale und die übrigen Varianten warten auf ein eigenes Ash-Kapitel nach dem Gleichstand, zusammen mit der Bildsichtung für den ESRPG-Ersatz.","Grund: kein sichtbarer ESRPG-Rest, keine Platzhalter-Flut auf der Testkarte, U3b bleibt bei 3–4 Tagen. Aus der U3b-Vorbereitung (Plan 2026-11-05-u3b-bauen-schritte.md, Liste Tools/ash_tables/u3b_bauteile.csv, Gruppe Platzierbar)."]
@@ -109,7 +121,7 @@ const R=[
  ["funk","Funkspruch und Fallschirm beim Beitritt abschalten","Ja, abschalten, nicht löschen: „Commander, I am back online“, die Willkommens-Ansage in der Lobby und die Fallschirm-Landung. Rückgängig machbar.","Vom Koordinator nachts entschieden, der U3-Chat baut es ein. Löschwünsche dazu kommen gesammelt am Schluss."]
 ]]
 ];
-const KOMMT=["Fragen aus U3a"];
+const KOMMT=[];
 const ITEMS=R.flatMap(([b,l])=>l.map(r=>({bereich:b,id:r[0],frage:r[1],vor:r[2],info:r[3]})));
 const st={}; let db=null;
 const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
