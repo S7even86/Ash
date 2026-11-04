@@ -1,0 +1,219 @@
+<title>UMPS-Teile: Urteile U2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Bestandsbuch – Kopf mit Zählern, darunter Gruppen je Bereich, je Teil eine Zeile mit Vorschlag und drei Urteils-Knöpfen */
+:root{
+  --bg:#f3f2ef; --card:#fbfaf8; --fg:#23211e; --muted:#6c675f; --line:#dcd8d0;
+  --ember:#b4532a; --keep:#2f7a4f; --mod:#9a6a12; --out:#a33b3b; --sel:#e8e4dc;
+  --f-display:"Spectral",Georgia,serif; --f-body:"Source Sans 3",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732;
+  --ember:#e07a4c; --keep:#5fbf86; --mod:#d9a441; --out:#e07070; --sel:#2e2c28; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732;
+  --ember:#e07a4c; --keep:#5fbf86; --mod:#d9a441; --out:#e07070; --sel:#2e2c28; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+main{max-width:980px;margin:0 auto;display:grid;gap:28px}
+h1{font:700 2rem/1.15 var(--f-display);margin:0;text-wrap:balance}
+h2{font:500 1.3rem/1.2 var(--f-display);margin:0 0 10px;color:var(--ember)}
+p{margin:0;max-width:68ch}
+.lead{display:grid;gap:10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.92rem}
+.legend b{color:var(--fg)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:10px;z-index:5;border-bottom:1px solid var(--line)}
+.stat{font-variant-numeric:tabular-nums;font-size:.95rem;padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+.stat.k{color:var(--keep)} .stat.m{color:var(--mod)} .stat.o{color:var(--out)}
+.stats .sp{flex:1}
+button{font:600 .9rem var(--f-body);cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 12px}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.item{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) auto}
+.item+.item{margin-top:10px}
+.item h3{margin:0;font:600 1.05rem/1.3 var(--f-body)}
+.info{min-width:0;display:grid;gap:6px}
+.assets{font:400 .78rem/1.5 var(--f-mono);color:var(--muted);overflow-wrap:anywhere}
+.why{font-size:.95rem}
+.why .tag{font-weight:600}
+.tag.k{color:var(--keep)} .tag.m{color:var(--mod)} .tag.o{color:var(--out)}
+.btns{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;justify-content:flex-end}
+.btns button{position:relative}
+.btns button.sug::after{content:"Vorschlag";position:absolute;left:50%;transform:translateX(-50%);top:100%;margin-top:2px;font:400 .66rem var(--f-body);color:var(--muted);white-space:nowrap}
+.btns button.on.k{background:var(--keep);border-color:var(--keep);color:var(--card)}
+.btns button.on.m{background:var(--mod);border-color:var(--mod);color:var(--card)}
+.btns button.on.o{background:var(--out);border-color:var(--out);color:var(--card)}
+textarea{grid-column:1/-1;width:100%;box-sizing:border-box;min-height:2.3em;resize:vertical;font:inherit;font-size:.92rem;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.item.done{border-left:4px solid var(--line)}
+.item.done.k{border-left-color:var(--keep)} .item.done.m{border-left-color:var(--mod)} .item.done.o{border-left-color:var(--out)}
+.festtag{font-size:.82rem;color:var(--muted);border:1px dashed var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.item.fest{background:var(--bg)}
+#status{font-size:.88rem;color:var(--muted)}
+@media (max-width:640px){.item{grid-template-columns:1fr}.btns{justify-content:flex-start;padding-bottom:12px}}
+@media (prefers-reduced-motion:no-preference){.item{transition:border-color .2s}}
+</style>
+
+<main>
+  <section class="lead">
+    <h1>UMPS-Teile: Urteile für U2</h1>
+    <p>Du entscheidest nur, was im Spiel vorkommen soll, z. B. Zombies, Autos oder Drohne. Teile mit dem Vermerk „Technik, kein Urteil nötig“ braucht das Spiel zum Laufen, die übernehme ich. Bei Fragen dazu hilft das Notizfeld.</p>
+    <p>Ein falsches Urteil richtet keinen Schaden an. Gelöscht wird erst ganz am Schluss, nach einer zweiten Liste und deinem Ja. Bis dahin lässt sich jedes Urteil hier ändern.</p>
+    <div class="legend">
+      <span><b>Behalten</b>: zieht nach <code>/Game/Ash</code>, bekommt einen Ash-Namen.</span>
+      <span><b>Umbauen</b>: zieht um, wird im genannten Kapitel auf Ash angepasst.</span>
+      <span><b>Raus</b>: kommt auf die Löschliste. Gelöscht wird erst am Schluss, nach Prüfung der Verweise und deinem Ja.</span>
+    </div>
+    <p id="status">Speicher wird verbunden …</p>
+  </section>
+  <div class="stats" id="stats"></div>
+  <div id="list"></div>
+</main>
+
+<script>
+const K="behalten",M="umbauen",O="raus";
+const G=[
+["Kern des Spiels",[
+ ["kern","Spiel-Grundgerüst","BP_GameInstance_UMSP, SurvivalGamemode, BP_GameState_Survival, BP_PlayerController, ThirdPersonCharacter, BPC_PlayerComponent, BPC_SPFP_PlayerComponent, BPC_SharedActions, BFL_UMSE, BML_UMSE, Interfaces (34)",K,"Das Gerippe des Spiels. Es legt fest, wer mitspielt und welche Regeln gelten, und es ist die Spielfigur selbst. Ohne das startet nichts. Es bekommt nur Ash-Namen, z. B. BP_AshCharacter."],
+ ["inventar","Inventar und Kisten-Inhalt","BPC_MasterInventoryComponent, BPC_PlayerInventoryComponent, BPC_ChestInventoryComponent, BFL_Inventory, BP_InventoryItem, DT_ItemData",K,"Der Rucksack des Spielers, der Inhalt jeder Kiste und die große Liste aller Gegenstände mit Name, Bild und Stapelgröße. In U3 kommen alle Ash-Gegenstände dort hinein."],
+ ["herstellen","Herstellen","DT_Crafting_Player, DT_Crafting_Workbench, DT_Crafting_Repair, BP_Crafting_Master, BP_Workbench",K,"Die Rezeptlisten: was man aus der Hand, an der Werkbank oder als Reparatur herstellt. Die Timber Wall aus U1 steht schon darin."],
+ ["halten","Halten und Schnellleiste","BPC_HoldableComponent, BP_Holdable, BPI_Holdable, BPI_SPFP_Holdable, DataAssets HoldableAnimSettings",K,"Alles, was der Spieler in der Hand hält, läuft hierüber, z. B. Axt, Essen oder Bauplan. Dazu gehören die Schnellleiste mit den Tasten 1 bis 9 sowie Ziehen, Wegstecken und Benutzen."],
+ ["halter","Halterungen am Körper","BPC_UMHS_PlayerHolsteringComponent, BP_Holster, BP_Holster_ArrowQuiver, BFL_UMHS",K,"Waffen hängen sichtbar am Körper, das Schwert an der Hüfte, der Bogen und der Köcher am Rücken. Der Mitspieler sieht das auch. Ersetzt die Ash-Halterungen, deren Koop-Test noch fehlte."],
+ ["interakt","Interaktion","BPC_UMIS_PlayerInteractionComponent, BFL_UMIS, BPI_UMIS, W_PlayerInteraction",K,"Die Taste „E“: Kiste öffnen, Pflanze pflücken, Tür öffnen, mit Leuten reden. Dazu der kleine Hinweis am Bildschirm, was „E“ gerade tut."],
+ ["werte","Hunger, Durst, Leben, Temperatur","BPC_PlayerStatsComponent, BP_TemperatureZone, DT_CharacterEffects, W_CharacterEffect",K,"Leben, Hunger, Durst und Körperwärme. Dazu Zustände wie Blutung oder Kälte sowie warme und kalte Gebiete. Die Ash-Haltungen müde, kalt und verletzt kommen später dazu."],
+ ["speichern","Speichern","BPC_ServerSaveSystem, BPI_ServerSaveSystem, SAV_ServerData, SAV_Options, SAV_Customization",K,"Merkt sich die Welt: gebaute Teile, Kisten-Inhalte, Spieler und Einstellungen. Speichert von selbst, ein Speichern-Menü gibt es nicht (in U1 gesehen)."],
+ ["klettern","Klettern und Leiter","Ordner UMSE_ClimbingIntegration (BPC_MantleComponent, Mantle-Animationen), BFL_MantleExtension, BP_Ladder",K,"Sich an Kanten hochziehen (1 m und 2 m hoch) und Leitern hinaufsteigen."],
+ ["kamera","Kamera-Wackler und Kamera-Arten","Camera (20): Attack/Damage/Jump/Land/Slide…_CameraShake, CM_Aim, CM_Damage, CM_Ragdoll …",K,"Die Kamera wackelt kurz bei Schlag, Treffer, Sprung und Landung, das gibt dem Kampf Wucht wie der Kamerastoß in Ash. Die Wackler der Schusswaffen fliegen mit den Schusswaffen raus."],
+ ["ton","Musik und Ton","BPC_UMM_PlayerMusicManager, BPC_PC_AudioManager, BFL_UMM, Ordner Audio",K,"Spielt die Musik und regelt die Lautstärken. Einzelne Klänge tauscht Ash später."],
+ ["anim","Animationen","Ordner Animations (Metahuman, UE5_Manny, UE4_Manny), ABP_Human, Animation-Marken (AN_*)",K,"Alle Bewegungen der Figur: gehen, laufen, springen, schwimmen, angreifen. Einfacher als die Ash-Bewegung (ohne Motion Matching), dafür im Koop erprobt. Motion Matching wäre ein eigenes Kapitel."],
+ ["wasser","Wasser und Schwimmen","BP_Water, AN_SwimEffect, Plugin Water",K,"Seen und Flüsse, Schwimmen mit Spritzern. Das Ash-Wassersystem setzt später darauf auf."],
+]],
+["Bauen",[
+ ["bausystem","Bau-Technik","BPC_BuildingComponent, BP_GhostActor, BP_BuildingPart, BP_Holdable_Building, BP_Holdable_BuildingPlan (mit AshRefund), BPI_BuildingSystem",K,"Kern aus U1: Vorschau, Einrasten, Speichern, Abriss."],
+ ["hausteile","UMPS-Hausteile Holz und Stein","Final und Ghost: Foundation, Floor, Wall, HalfWall, WallEdge, DoorFrame, Window, Garage, Roof, Stairs … (je Holz und Stein, rund 60 Klassen)",M,"Die Timber Wall erbt von BP_WoodenWallPart, die Klassen sind Eltern für die Ash-Teile. Sie bleiben als Formen-Vorlage, U3 hängt die House-Forge-Modelle dran. Was danach keine Ash-Kinder hat, kommt raus."],
+ ["baumenue","Baumenü","W_BuildingMenu, W_BuildingButton, W_BuildingInfo, W_BuildingResources, DT_Crafting_Building",O,"Gebaut wird in Ash über hergestellte Gegenstände, wie in U1."],
+ ["cupboard","Cupboard als Bedingung fürs Abreißen","BP_Cupboard, BP_Ghost_Cupboard",M,"Wird zur Ash-Fahne (Land Claim): Fahne nötig zum Bauen und Abreißen, Schlafrolle und Feuer ausgenommen. Umbau in U3."],
+ ["schloss","Zahlenschloss und Schloss knacken","BP_Codelock, BP_Ghost_Codelock, BPC_MinigameLock, W_Codelock, W_Lockpick",M,"Schlösser an Truhen und Türen, Aussehen mittelalterlich (U3/U4)."],
+ ["moebel","Möbel, Kisten, Licht","BP_Bed, BP_Chest, BP_BigChest, BP_WoodenChair, BP_WoodenTable, BP_SmallWoodenTable, BP_Carpet, BP_SmallCarpet, BP_Candle, BP_StaticTorch, BP_WallTorch, BP_WoodenDoors, BP_WoodenGate, BP_WoodenWall + Ghosts",M,"Technik bleibt (Bett = Wiedereinstieg, Kisten = Lager). U3 tauscht die Modelle gegen Ash-Modelle."],
+ ["stationen","Feuer, Ofen, Veredeln","BP_Campfire, BP_Furnace, BP_Rafinery, BP_Rafinery_Campfire, BP_Rafinery_Furnace, BPC_ItemRefinery, BPC_BasicFuelSystem, BP_Fire",M,"Lagerfeuer, Schmelzofen, Gerberei, Kochtopf (U3). Brennstoff auch für Fackel."],
+ ["recycler","Recycler","BP_Recycler",O,"Passt nicht in die Welt."],
+ ["anbau","Anbau auf Beeten","BP_Planter, BP_SmallPlanter, Ghost Carrot/Wheat/Herb, BP_Harvestable_Carrot/Wheat/Herb",K,"Felder und Kräuter passen zu Ash."],
+ ["zucht","Züchten und Stall","BP_Breeder, BP_Ghost_ChickenCoop",M,"Stall nach Ash-Regeln in U6 (Fläche bestimmt Tierzahl, Trog nur fürs eigene Gehege)."],
+ ["verteidigung","Selbstschussanlage und Landmine","BP_Turret, BP_Landmine + Ghosts",O,"Modern, gibt es in Ash nicht."],
+ ["puppe","Übungspuppe","BP_Dummy, BP_TargetDummy, BP_Ghost_Dummy",K,"Für Kampfproben auf der Testkarte."],
+ ["strom","Strom, Generator, Gas","BPC_ElectricitySystem, BPC_ElectricitySystemHandler, BP_Electrical_Generator, BP_GasSource, BP_GasSource_02, BP_Holdable_GasTank, BP_Holdable_Detonator, BP_Holdable_TireRepair, W_Generator, W_GasTank",O,"Modern, gibt es in Ash nicht."],
+]],
+["Rohstoffe und Welt",[
+ ["sammeln","Sammeln in der Welt","BP_Harvestable_Environment_* (Log, Bark, Sticks, Stones, Mushrooms, Berries, Herb …), BP_Holdable_MeeleWeapon_Harvestable, Axe, Pickaxe",K,"U6 füllt es mit Holzsorten und den 23 Sammelpflanzen. Schnee-Fassungen nur, wenn es Schnee gibt."],
+ ["umwelt","Bäume, Felsen, Deko-Actoren","BP_Environmental_* (Tree, Rock, Barrel …), Cactus, RoadSign, ExplosiveBarrel, WoodenBarricade, WoodenDoors",M,"Baum- und Fels-Eltern bleiben (alle Bäume fällbar). Kakteen, Straßenschilder und Sprengfass raus."],
+ ["loot","Fundorte und Schätze","BP_LootSpawner*, BP_ItemSpawner, BP_TreasureChest, BP_TreasureBase*, BP_StorageStash, DT_ItemSpawner_Common/Food/LootBox/ToolBox/Weapons/Ammo",M,"Truhen und Fundorte im Tal. Auto-Wracks (Treasure_HoodRuin, TrunkRuin), Waffen- und Munitionskisten raus."],
+ ["airdrop","Airdrop","BPC_AirdropComponent, BP_AirDrop, BP_AirdropWorldSpawner, DT_ItemSpawner_Airdrop, W_AirdropTime",O,"Modern."],
+ ["zonen","Gift-, Schutz-, Fertigkeits-Zonen","BP_ToxicZone, BP_Safezone, BP_SkillZone",O,"Nicht geplant. Die Temperatur-Zone bleibt (bei den Werten)."],
+ ["wetter","Wetter und Himmel","BP_WeatherManager, BP_Thunder, BP_Sky_Modulated, DT_Weather, Curves/Structs WeatherSystem, BPI_MultiplayerDynamicWeatherSystem",O,"Ultra Dynamic Sky kommt am Schluss. Die Testkarte bekommt bis dahin einen einfachen Himmel."],
+ ["demoassets","Demo-Modelle und Effekte","Ordner Demo (Effects, Environment, Foliage, Harvestables), nicht im Git",M,"Viele Teile nutzen sie (Effekte, Sammel-Modelle). Bleiben, bis Ash-Modelle sie ersetzen. Ungenutztes kommt nach Verweis-Prüfung auf die Löschliste."],
+]],
+["Kampf",[
+ ["nahkampf","Nahkampf-Waffen","BP_Holdable_MeleeWeapon, Sword, Knife, Spear, Torch, FishingRod, Machette, MetalPipe, NailBat",M,"Schwert, Messer, Speer, Fackel, Angel bleiben. Machete, Eisenrohr und Nagelschläger raus."],
+ ["vergleich","Nahkampf: UMPS gegen Ash (offene Frage 1)","UMPS: leichte Angriffsreihe (AM_Sword_Attack_*), schwerer Angriff, Blocken, Kamerastoß. Ash: Kombo A1–A3 mit Weiterleiten, Lauf- und Schleich-Angriff, Hinrichtung vorn/hinten, schwere Kombo mit Aufladen, Kamerastoß, alles auf ESRPG",M,"UMPS-Nahkampf wird die Grundlage, weil Koop dort schon läuft. Die Ash-Extras (Lauf-Angriff, Hinrichtung, Aufladen) und Ash-Animationen kommen in U6 obendrauf. Kein Umzug der ESRPG-Logik."],
+ ["bogen","Bogen und Pfeile","Range/Bow, BP_Projectile_Arrow, BP_Projectile, BFL_ProjectileSystem, BPC_GameState_ProjectileManager, BP_Holdable_RangeWeapon, BPC_ShootingHandler",K,"Bogen bleibt. Grundklasse und Schuss-Technik bleiben als Basis für eine spätere Armbrust."],
+ ["feuerwaffen","Schusswaffen und Aufsätze","AK47, M4, Pistol, Revolver, Scar, Shotgun, Sniper, Thompson, GreaseGun, RPG, Rifle/Pistol/SniperRifle-Klassen, Attachments (10), DT_WeaponAttachments, BP_Projectile_Rocket, W_Ammo, W_3DAmmo, W_InventoryAttachment, W_ItemInfo_RangeWeapon",O,"Gibt es in Ash nicht."],
+ ["wurf","Wurfwaffen","Grenade, Flashbang, Smoke, StickyBomb, Molotov, BP_Throwable_Spear, BP_Throwable_Fishing, BP_Explosion, BP_Smoke, W_Grenade",M,"Molotov wird Brandtopf. Speerwurf und Angelwurf bleiben. Granate, Blendgranate, Rauch und Haftbombe raus."],
+ ["verletzung","Körperteil-Schaden","BPC_CharacterLimbSystem, PDA_LimbSystemConfig, DA_LimbSystemConfig_*",M,"Verletzungen und Haltung „verletzt“ (später)."],
+]],
+["Gegner, Tiere, Leute",[
+ ["ki","Gegner-KI und Spawner","BP_AIBase, BPC_AI_DataComponent, AI/Behavior, Blackboards, Tasks, Services, Decorators, BP_AISpawner, BP_Spawner, BP_EnemyCamp",K,"Grundlage für Gegner, die nur in Spielernähe erscheinen."],
+ ["banditen","Banditen (Mensch, Fernkampf)","BP_AI_HumanRanged, ABP_AIHuman, DA_LimbSystemConfig_Bandits",M,"Auf Nahkampf oder Bogen umstellen (später)."],
+ ["zombie","Zombie","BP_Enemy_Zombie, ABP_Zombie, DA_LimbSystemConfig_Zombie",O,"Passt nicht zu Ash."],
+ ["tiere","Tiere","BP_Animal_Boar, BP_Animal_Chicken, ABP_Boar, ABP_Chicken",K,"Jagd und Zucht. Der Ash-Wolf kommt später dazu."],
+ ["npc","NPC, Dialoge, Missionen, Handel","BP_NPC_Base, Joe, Patrolling, Trader, BPC_UMDS_DialogueComponentActor, BPC_UMQS_DialoguePlayerComponent, BPC_MissionComponent, DT_Missions, DT_ShopList, Checkpoint/Objective-Actoren, W_Dialogue, W_Shop, W_Quest…, Plugin UMSEDialogueEditor",M,"Questkette und Dorf-Händler (Paket 12). Das Plugin wird umbenannt. Demo-Dialoge, Joe und BP_Tutorial raus."],
+ ["sprueche","Gesprochene Kurzsätze","DataAssets/SubtitledDialogues (18), W_Subtitle",O,"Englische Demo-Sätze (Drohne, Infizierte). Neu, wenn Ash Stimmen bekommt."],
+ ["begleiter","Begleiter","BPC_CompanionComponent",M,"Hund (nach dem Gleichstand)."],
+]],
+["Fertigkeiten",[
+ ["fertigkeit","Erfahrung und Fertigkeitsbaum","BPC_Player_ExperienceComponent, BPC_SkillTreeComponent, DT_AgilitySkills, DT_PowerSkills, DT_SurvivorSkills, W_SkillTree…, W_LevelUp, W_Playerlevel",M,"Die drei Hauptfertigkeiten von Ash (später)."],
+]],
+["Fahrzeuge und Drohne",[
+ ["aufsitzen","Aufsitzen","BPC_MountVehicleComponent",M,"Grundlage für Pferd oder Handkarren (nach dem Gleichstand)."],
+ ["autos","Autos, Hubschrauber, Wracks","BP_UMSEVehicle, BP_UMSEHelicopter, BP_DestroyedVehicle*, BP_CarSpawner, BPC_VehicleComponent, Input/Vehicle, Plugin ChaosVehiclesPlugin",O,"Modern. Das Plugin wird abgeschaltet, wenn nichts mehr darauf zeigt."],
+ ["drohne","Drohne","BP_PlayerCharacter_Drone, W_HUD_Drone",M,"Rabe oder Falke als Späher (nach dem Gleichstand). Bis dahin unberührt, nur umbenannt."],
+]],
+["Mehrspieler, Menüs, Fenster",[
+ ["chat","Chat, Gruppe, Freunde","BPC_ChatSystem_*, BPC_SocialSystem, BFL_ChatSystem, BFL_OnlineSystem, W_Chat, W_Invite, W_PlayerlistInfo",K,"Koop-Chat."],
+ ["lobby","Lobby und Hauptmenü","L_Lobby, GM_Lobby, BP_GameState_Lobby, BP_LobbyController, BP_LobbyPawn, BP_LobbyPod, BPC_LobbyComponent, BFL_Lobby, Widgets/Lobby, Plugin AdvancedSessions",M,"Start, Einladen und Optionen bleiben. Aussehen in U4, Figur-Auswahl (Customization) ersetzt U5 durch die Charakter-Erstellung."],
+ ["karte","Karte, Mini-Karte, Markierungen","W_Bigmap, W_Minimap, BP_MapData, W_Marker, BP_ObjectiveMarker",M,"Nur die große Karte. Mini-Karte raus (wenig Bildschirmanzeige)."],
+ ["fenster","Alle übrigen Fenster und HUD","rund 60 Widgets: W_HUD, W_Inventory, W_Hotbar, W_Crafting…, W_Health_Bar, W_Notification, W_Damage, RadialMenu …",K,"Bleiben, bis U4 sie im Ash-Aussehen ersetzt. Danach raus."],
+ ["emotes","Gesten","DataAssets/Emotes (Wave, ThumbsUp …), PDA_Emote",K,"Kleine Koop-Freude, kostet nichts."],
+ ["schriften","Schriften","Fonts: ChristopherDone, Eightgon, Gemah",M,"Bleiben bis U4, dann Ash-Schrift."],
+ ["ladebild","Ladebildschirm","Plugin UltimateLoadingScreen, Splash/Splash.png, EdSplash.png",M,"Bleibt, bekommt die Ash-Ladebilder (Concept Art) in U4."],
+]],
+["Karten und Reste",[
+ ["demokarten","Demo-Karten","L_Demo, L_Showcase, Levels/GrassType, ShaderAssets, VirtualTexture, BP_DemoDoors",O,"Raus, sobald die neue Testkarte steht. L_Showcase ist heute Startkarte im Editor, das stellt U2 auf die Testkarte um."],
+ ["redirector","Startkarte L_Redirector","L_Redirector (GameDefaultMap)",K,"Bleibt der Einstieg ins Spiel, Name wird L_AshStart."],
+ ["rar","Plugin-Archiv","Plugins/AdvancedSessions.rar",O,"Doppelt, das Plugin liegt entpackt daneben."],
+ ["vorlage","Verweis auf fehlende Vorlage","DefaultEngine.ini: GlobalDefaultGameMode=/Game/ThirdPersonBP/…ThirdPersonGameMode (Ordner gibt es nicht)",M,"Auf den Ash-Spielmodus umstellen."],
+ ["leer","Leere Ordner","Content/Collections, Content/Developers",O,"Leer, Content-Wurzel soll sauber sein."],
+ ["metahuman","MetaHumans","Content/MetaHumans (nicht im Git)",K,"Gehört zu U5 (Figur)."],
+]],
+];
+const ITEMS=G.flatMap(([b,l])=>l.map(r=>({bereich:b,id:r[0],name:r[1],assets:r[2],sug:r[3],why:r[4]})));
+const FEST=new Set(["kern","inventar","herstellen","halten","halter","interakt","werte","speichern","klettern","kamera","ton","anim","wasser","bausystem","ki","demoassets","fenster","schriften","redirector","rar","vorlage","leer","metahuman"]);
+ITEMS.forEach(i=>i.fest=FEST.has(i.id));
+const VOTE=ITEMS.filter(i=>!i.fest);
+const LAB={[K]:"Behalten",[M]:"Umbauen",[O]:"Raus"}, CL={[K]:"k",[M]:"m",[O]:"o"};
+const state={}; let db=null;
+
+function render(){
+  const list=document.getElementById("list"); list.innerHTML="";
+  for(const [b] of G){
+    const sec=document.createElement("section");
+    const h=document.createElement("h2"); h.textContent=b; sec.append(h);
+    for(const it of ITEMS.filter(i=>i.bereich===b)){
+      const s=state[it.id]||{};
+      const el=document.createElement("article");
+      el.className="item"+(s.urteil?" done "+CL[s.urteil]:"");
+      el.innerHTML=`<div class="info"><h3></h3><div class="assets"></div><p class="why"><span class="tag ${CL[it.sug]}">${LAB[it.sug]}:</span> <span></span></p></div><div class="btns"></div><textarea id="n-${it.id}" placeholder="Notiz (wenn anders als Vorschlag)"></textarea>`;
+      el.querySelector("h3").textContent=it.name;
+      el.querySelector(".assets").textContent=it.assets;
+      el.querySelector(".why span:last-child").textContent=it.why;
+      const bt=el.querySelector(".btns");
+      if(it.fest){el.classList.add("fest");bt.innerHTML='<span class="festtag">Technik, kein Urteil nötig</span>';el.querySelector("textarea").placeholder="Frage dazu (wenn etwas unklar ist)";}
+      else for(const u of [K,M,O]){
+        const x=document.createElement("button");
+        x.textContent=LAB[u]; x.className=CL[u]+(it.sug===u?" sug":"")+(s.urteil===u?" on":"");
+        x.disabled=!db; x.setAttribute("aria-pressed",s.urteil===u);
+        x.onclick=()=>save(it.id,{urteil:u});
+        bt.append(x);
+      }
+      const ta=el.querySelector("textarea"); ta.value=s.notiz||""; ta.disabled=!db;
+      ta.onchange=()=>save(it.id,{notiz:ta.value.trim()});
+      sec.append(el);
+    }
+    list.append(sec);
+  }
+  stats();
+}
+function stats(){
+  const c={[K]:0,[M]:0,[O]:0}; let open=0;
+  for(const it of VOTE){const u=state[it.id]?.urteil; u?c[u]++:open++;}
+  const st=document.getElementById("stats");
+  st.innerHTML=`<span class="stat">${VOTE.length-open} von ${VOTE.length} entschieden</span><span class="stat k">${c[K]} behalten</span><span class="stat m">${c[M]} umbauen</span><span class="stat o">${c[O]} raus</span><span class="sp"></span>`;
+  const all=document.createElement("button"); all.textContent=`Alle ${open} offenen wie Vorschlag`;
+  all.disabled=!db||!open; all.onclick=async()=>{all.disabled=true;for(const it of VOTE) if(!state[it.id]?.urteil) await save(it.id,{urteil:it.sug},true); render();};
+  st.append(all);
+}
+async function save(id,patch,quiet){
+  const cur=state[id]||{}; const next={...cur,...patch,zeit:new Date().toISOString(),vorschlag:ITEMS.find(i=>i.id===id).sug};
+  state[id]=next; if(!quiet) render();
+  try{await db.collection("bewertung").doc(id).set(next); setStatus("Gespeichert.");}
+  catch(e){setStatus("Nicht gespeichert: "+(e?.message||e)+". Bitte später noch einmal klicken.");}
+}
+function setStatus(t){document.getElementById("status").textContent=t;}
+render();
+(async()=>{
+  const t=setTimeout(()=>setStatus("Speicher antwortet nicht. Seite neu öffnen."),10000);
+  db=await window.claude?.use?.("db").catch(()=>null);
+  if(!db){clearTimeout(t);setStatus("Kein Speicher in dieser Ansicht. Bitte auf claude.ai angemeldet öffnen.");return;}
+  db.collection("bewertung").onSnapshot(q=>{clearTimeout(t);for(const d of q.docs) state[d.id]=d.data(); setStatus("Bereit. Urteile werden sofort gespeichert."); render();},
+    e=>{clearTimeout(t);setStatus("Speicher-Fehler: "+(e?.message||e));});
+})();
+</script>

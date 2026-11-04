@@ -1,0 +1,105 @@
+<title>UMPS-Umbau: Schlussfragen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Prüfbuch fürs Handy – oben die offenen Fragen als Wahlknöpfe, darunter je Bereich die Unter-Teile mit Vorschlag, Kapitel-Marke und „Passt / Anders“ */
+:root{
+  --bg:#f3f2ef; --card:#fbfaf8; --fg:#23211e; --muted:#6c675f; --line:#dcd8d0;
+  --ember:#b4532a; --keep:#2f7a4f; --mod:#9a6a12; --out:#a33b3b; --warn:#8a3b12;
+  --f-display:"Spectral",Georgia,serif; --f-body:"Source Sans 3",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732;
+  --ember:#e07a4c; --keep:#5fbf86; --mod:#d9a441; --out:#e07070; --warn:#f0a070; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732;
+  --ember:#e07a4c; --keep:#5fbf86; --mod:#d9a441; --out:#e07070; --warn:#f0a070; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 64px}
+main{max-width:860px;margin:0 auto;display:grid;gap:26px}
+h1{font:700 1.8rem/1.15 var(--f-display);margin:0;text-wrap:balance}
+h2{font:500 1.3rem/1.2 var(--f-display);margin:0 0 10px;color:var(--ember)}
+p{margin:0;max-width:68ch}
+.lead{display:grid;gap:10px}
+.muted{color:var(--muted);font-size:.93rem}
+.stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5;border-bottom:1px solid var(--line)}
+.stat{font-variant-numeric:tabular-nums;font-size:.9rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line)}
+button{font:600 .92rem var(--f-body);cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 12px;min-height:38px}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:8px}
+.card+.card{margin-top:10px}
+.card h3{margin:0;font:600 1.02rem/1.3 var(--f-body)}
+.head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.chip{font-size:.78rem;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.chip.k{color:var(--keep)} .chip.m{color:var(--mod)} .chip.o{color:var(--out)} .chip.t{color:var(--muted)}
+.txt{font-size:.95rem}
+.gut,.fehl{font-size:.9rem}
+.gut b{color:var(--keep)} .fehl b{color:var(--warn)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button.on.ok{background:var(--keep);border-color:var(--keep);color:var(--card)}
+button.on.no{background:var(--out);border-color:var(--out);color:var(--card)}
+button.on.pick{background:var(--ember);border-color:var(--ember);color:var(--card)}
+button.rec::after{content:" · Vorschlag";font-weight:400;font-size:.78rem}
+textarea{width:100%;box-sizing:border-box;min-height:2.3em;resize:vertical;font:inherit;font-size:.92rem;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.card.done{border-left:4px solid var(--keep)} .card.done.no{border-left-color:var(--out)}
+#status{font-size:.88rem;color:var(--muted)}
+code{font-family:var(--f-mono);font-size:.82em;overflow-wrap:anywhere}
+</style>
+<main>
+  <section class="lead">
+    <h1>UMPS-Umbau: Schlussfragen</h1>
+    <p>Deine Urteile wurden dreifach geprüft: von mir, von einem Gegenprüfer und zum Schluss von einem frischen Prüfer, jeweils an den Projektdateien. Fünf Dinge braucht U2 noch von dir. Alles andere wird in seinem eigenen Kapitel geklärt.</p>
+    <p id="status">Speicher wird verbunden …</p>
+  </section>
+  <section><h2>Fragen</h2><div id="fragen"></div></section>
+  <section><h2>Was die Prüfung geändert hat</h2>
+    <div class="card"><h3>Bleibt, obwohl es „raus“ hieß</h3>
+      <p class="txt">Das <b>Stromsystem</b> selbst bleibt, denn jedes Hausteil und der Spielmodus rufen es auf. Generator, Gas, Zünder und Reifenflickzeug fliegen trotzdem raus.</p>
+      <p class="txt">Die <b>Gewehre AK47 und M4</b> und zwei <b>Wurf-Granaten</b> bleiben bis U6, weil die Banditen sie heute benutzen. Die übrigen Schusswaffen und die Granaten zum Aufheben gehen raus.</p>
+      <p class="txt">Der <b>doppelte Veredel-Weg</b> bleibt, denn der Ofen, den man herstellen kann, gehört zu ihm. Erst muss der Ofen umgehängt werden (U3).</p>
+      <p class="txt">Das <b>Auto-Material</b> bleibt, weil fast alle Materialien und die Holzbauteile darauf aufbauen. Die Autos selbst fliegen raus.</p>
+      <p class="txt">Der Deko-Ordner bleibt, denn aus ihm kommen alle Felsen und Bäume. Nur Straßenschilder und das Sprengfass gehen raus.</p>
+      <p class="txt">Das <b>Selbstschuss-Gerät</b> bleibt, bis der Spielmodus davon gelöst ist. Die Landmine fliegt raus.</p>
+    </div>
+    <div class="card"><h3>Kommt zusätzlich weg</h3>
+      <p class="txt">Sichtbare UMPS-Spuren: Startbild, Fenstertitel, Werbe-Tipps im Ladebildschirm, Wasserzeichen, Logos in Pause- und Lobbymenü, Mitwirkenden-Fenster, UM-Kürzel in Namen.</p>
+    </div>
+    <div class="card"><h3>Deine Rückfrage: „Temperatur ist doch in UMPS?“</h3>
+      <p class="txt">Ja, aber halb fertig. Kleidung, Wetter und Feuer werden zwar gesetzt, zählen aber nicht. Im Koop trifft sie nur den Gastgeber. Ash baut also kein neues System, sondern rechnet die drei ein und behebt den Koop-Fehler (U6).</p>
+    </div>
+    <p class="muted">Gelöscht wird erst ganz am Ende von U2, nach Testkarte und Koop-Probe, auf einer eigenen Liste mit deinem Ja.</p>
+  </section>
+</main>
+<script>
+const F=[
+["wueste","Du willst die Wüste behalten. Sollen dafür auch die Kakteen und Palmen bleiben?",["Ja, behalten","Nein, raus"],0,"Ohne sie ist die Wüste kahl."],
+["karten","Wenn Autos, Hubschrauber, Versorgungs-Abwurf und Recycler gelöscht sind, fehlen sie auf den zwei alten Vorführ-Karten. Sonst bleiben die Karten, wie sie sind. In Ordnung?",["Ja","Nein, dann erst später löschen"],0,"Die neue Testkarte wird eine saubere Kopie mit Wüste."],
+["ordner","Soll in H:\ASH dieselbe Ordner-Ordnung gelten wie im alten Ash (Kern, Systeme, Figuren, Gegenstände, Welt/Karten, Fenster, Ton)?",["Ja, alte Ordnung","Nein, anders (Notiz)"],0,"Die großen Modell-, Animations- und Ton-Ordner kommen dann auch unter Ash und bleiben wie bisher außerhalb vom Git."],
+["code","Im Programmcode des Ladebildschirms steht oben je eine Zeile „Copyright Dreamrise“. Die Lizenz verbietet, sie zu löschen, und im Spiel sieht man sie nie. Dürfen diese Zeilen bleiben?",["Ja, dürfen bleiben","Nein, Ladebildschirm ersetzen"],0,"Alles Sichtbare kommt weg."],
+["wrack","Kaputte Autos, die man nach Beute durchsuchen kann (Motorhaube, Kofferraum): raus?",["Raus","Behalten"],0,"Sie stehen nur auf den alten Vorführ-Karten."],
+];
+const fr={}; let db=null;
+const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
+function render(){
+  const box=document.getElementById("fragen"); box.innerHTML="";
+  for(const [id,q,opts,rec,info] of F){
+    const s=fr[id]||{}; const c=el("article","card"+(s.wahl!=null?" done":""));
+    c.append(el("h3",null,q), el("p","muted",info));
+    const row=el("div","row");
+    opts.forEach((o,i)=>{const b=el("button",(i===rec?"rec ":"")+(s.wahl===i?"on pick":""),o); b.disabled=!db; b.setAttribute("aria-pressed",s.wahl===i); b.onclick=()=>save(id,{wahl:i,text:o}); row.append(b);});
+    const ta=el("textarea"); ta.placeholder="Notiz (wenn nötig)"; ta.value=s.notiz||""; ta.disabled=!db; ta.onchange=()=>save(id,{notiz:ta.value.trim()});
+    c.append(row,ta); box.append(c);
+  }
+}
+async function save(id,patch){ fr[id]={...(fr[id]||{}),...patch,zeit:new Date().toISOString()}; render();
+  try{await db.collection("schluss").doc(id).set(fr[id]); setStatus("Gespeichert.");}catch(e){setStatus("Nicht gespeichert: "+(e?.message||e));} }
+function setStatus(t){document.getElementById("status").textContent=t;}
+render();
+(async()=>{
+  const t=setTimeout(()=>setStatus("Speicher antwortet nicht. Seite neu öffnen."),10000);
+  db=await window.claude?.use?.("db").catch(()=>null);
+  if(!db){clearTimeout(t);setStatus("Kein Speicher in dieser Ansicht. Bitte auf claude.ai angemeldet öffnen.");return;}
+  db.collection("schluss").onSnapshot(q=>{clearTimeout(t);setStatus("Bereit. Antworten werden sofort gespeichert.");for(const d of q.docs) fr[d.id]=d.data(); render();},e=>setStatus("Speicher-Fehler: "+(e?.message||e)));
+})();
+</script>

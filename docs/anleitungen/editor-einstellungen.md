@@ -2811,3 +2811,15 @@ Beide Plugins liegen im Engine-Plugin-Ordner (`Engine/Plugins/Marketplace`) und 
 | Prüfungen | `Tools/run_check.sh "Tools/check_water.py v2_fluss" ASH-WATERCHECK` (ebenso `v2_meer`, `v2_see`, `v2_koop`, `v2_stroemung`, `v2_ton`, `v2_welle`, `v2_fx`, `v2_nass`, `v2_treiben`, `v2_ufer`, `v2_leistung`) |
 
 Infinity am Meer immer aus lassen: Ein unendliches Meer läge auch im Teich und im Flussbett.
+
+## 62. H:\ASH (UMPS-Grundlage): Kollision, Umleitungen, Temperatur – wo stelle ich was ein? (04.11., Kapitel U2)
+- **Kollisions-Kanäle:** Projekt-Einstellungen › Engine › Collision. Die UMPS-Kanäle haben feste Nummern:
+  - 1 Projectile, 2 Water, 3 Interactable, 4 Projectiles, 5 Foliage
+  - Nicht umsortieren. Neue Ash-Kanäle kommen ab Nummer 6 dazu.
+  - Das alte Ash in G:\Game nummeriert anders (2 FoliageChecker, 6 Water). Wer Teile von dort holt, ordnet ihre Kanäle neu zu.
+- **Preset `WaterBodyCollision`** (gleiche Seite, Presets): Interactable, Projectile und Projectiles stehen auf Overlap. Nur so erkennt UMPS Wasser vom Water-Plugin, davon hängen Schwimmen und Wasser-Temperatur ab. Nicht zurückstellen.
+- **Umleitungen alter Pfade:** In `Config/DefaultEngine.ini` stehen unter `[CoreRedirects]` die Pfade aus dem U2-Umzug (Dreamrise_UMSE → Ash) und die alten UM-Namen. Erst entfernen, wenn alle Verweise neu gespeichert sind.
+- **Temperatur:**
+  - Sie wirkt nur, wenn an der Spieler-Komponente `BPC_PlayerStatsComponent` „Enable Toxicity“ an ist. Die Prüfung sitzt im Gift-Zweig.
+  - Jede Karte braucht `BP_WeatherManager`, verbunden mit Directional Light, Skylight, Height Fog und Skybox. Dazu gehören `SurvivalGamemode` als GameMode Override, `BP_MapData` und ein Nav Mesh Bounds Volume mit RecastNavMesh auf Dynamic.
+- **Play fragt bei jedem Start nach „Blueprint Compilation Errors“** (BP_AIBase, Zeitlupe): Das ist ein Fehler aus dem Original-UMPS. „Play in Editor“ klicken.

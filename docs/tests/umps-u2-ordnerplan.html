@@ -1,0 +1,133 @@
+<title>UMPS-Umbau: Ordner-Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Prüfbuch fürs Handy – oben die offenen Fragen als Wahlknöpfe, darunter je Bereich die Unter-Teile mit Vorschlag, Kapitel-Marke und „Passt / Anders“ */
+:root{
+  --bg:#f3f2ef; --card:#fbfaf8; --fg:#23211e; --muted:#6c675f; --line:#dcd8d0;
+  --ember:#b4532a; --keep:#2f7a4f; --mod:#9a6a12; --out:#a33b3b; --warn:#8a3b12;
+  --f-display:"Spectral",Georgia,serif; --f-body:"Source Sans 3",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732;
+  --ember:#e07a4c; --keep:#5fbf86; --mod:#d9a441; --out:#e07070; --warn:#f0a070; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732;
+  --ember:#e07a4c; --keep:#5fbf86; --mod:#d9a441; --out:#e07070; --warn:#f0a070; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 64px}
+main{max-width:860px;margin:0 auto;display:grid;gap:26px}
+h1{font:700 1.8rem/1.15 var(--f-display);margin:0;text-wrap:balance}
+h2{font:500 1.3rem/1.2 var(--f-display);margin:0 0 10px;color:var(--ember)}
+p{margin:0;max-width:68ch}
+.lead{display:grid;gap:10px}
+.muted{color:var(--muted);font-size:.93rem}
+.stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5;border-bottom:1px solid var(--line)}
+.stat{font-variant-numeric:tabular-nums;font-size:.9rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line)}
+button{font:600 .92rem var(--f-body);cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 12px;min-height:38px}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:8px}
+.card+.card{margin-top:10px}
+.card h3{margin:0;font:600 1.02rem/1.3 var(--f-body)}
+.head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.chip{font-size:.78rem;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.chip.k{color:var(--keep)} .chip.m{color:var(--mod)} .chip.o{color:var(--out)} .chip.t{color:var(--muted)}
+.txt{font-size:.95rem}
+.gut,.fehl{font-size:.9rem}
+.gut b{color:var(--keep)} .fehl b{color:var(--warn)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button.on.ok{background:var(--keep);border-color:var(--keep);color:var(--card)}
+button.on.no{background:var(--out);border-color:var(--out);color:var(--card)}
+button.on.pick{background:var(--ember);border-color:var(--ember);color:var(--card)}
+button.rec::after{content:" · Vorschlag";font-weight:400;font-size:.78rem}
+textarea{width:100%;box-sizing:border-box;min-height:2.3em;resize:vertical;font:inherit;font-size:.92rem;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.card.done{border-left:4px solid var(--keep)} .card.done.no{border-left-color:var(--out)}
+#status{font-size:.88rem;color:var(--muted)}
+code{font-family:var(--f-mono);font-size:.82em;overflow-wrap:anywhere}
+</style>
+<main>
+  <section class="lead">
+    <h1>UMPS-Umbau: Ordner-Plan</h1>
+    <p>Du hast gesagt: alte Ash-Ordnung, aber nochmal fragen. Hier steht je UMPS-Ordner, wohin er unter <code>Ash/</code> zieht. Grundsatz: Ganze Ordner ziehen um, innen wird nichts umsortiert. So bleiben alle Verweise heil.</p>
+    <p class="muted">Bitte bei jeder Zeile „Passt“ oder „Anders“ wählen, bei „Anders“ eine kurze Notiz. Erst danach verschiebe ich etwas.</p>
+    <p id="status">Speicher wird verbunden …</p>
+  </section>
+  <div class="stats" id="stats"></div>
+  <div id="list"></div>
+</main>
+<script>
+const R=[
+["Kern",[
+ ["core","Spielmodus, Controller, GameInstance, Spielfigur","Blueprints/ (Hauptdateien)","Ash/Core/","Das Herz des Spiels. BP_GameInstance_UMSP bekommt dabei einen Ash-Namen."],
+ ["corelib","Bauteile, Schnittstellen, Hilfsfunktionen, Strukturen, Listen, Speichern, Tabellen, Daten, Kurven, Schadensarten, Sonstiges","Blueprints/Components, Interfaces, Libraries, Structs, Enums, Save, Data, DataAssets, Curves, DamageTypes, Others","Ash/Core/<gleicher Name>","Die Unterordner bleiben gleich, nur der Oberordner wechselt."],
+ ["input","Tastenbelegung","Input/Player","Ash/Core/Input/","Die Fahrzeug-Tasten bleiben vorerst liegen, bis die Autos gelöscht werden."],
+ ["namen","Namen mit UMPS-Kürzel","BFL_UMSE, BPC_UMQS_…, BPC_UMDS_…, BPC_UMHS_…, BPI_UMIS … (17 Stück)","Kürzel wird „Ash“ plus Zweck","Beispiel: BPC_UMQS_DialoguePlayerComponent heißt dann BPC_AshDialoguePlayer, BFL_UMSE heißt BFL_Ash."],
+]],
+["Systeme",[
+ ["kamera","Kamera und Kamerastöße","Blueprints/Camera","Ash/Systems/Camera/",""],
+ ["dialog","Dialoge","Blueprints/Dialogues","Ash/Systems/Quests/Dialogues/","Die Demo-Dialoge ziehen mit, als Vorlage."],
+ ["klettern","Klettern","UMSE_ClimbingIntegration (eigener Ordner)","Ash/Systems/Climbing/",""],
+ ["mpc","Wetter-, Karten- und Spieler-Werte für Materialien","ParameterCollection","Ash/Shared/ParameterCollection/",""],
+ ["boden","Boden-Arten (Erde, Gras, Sand, Schnee) für Schritte und Treffer","PhysicsAsset","Ash/Shared/PhysicalMaterials/",""],
+]],
+["Figuren, Gegenstände, Bauen, Welt",[
+ ["ki","Gegner-KI","Blueprints/AI","Ash/Characters/Enemies/AI/",""],
+ ["notify","Animations-Auslöser (Schritt, Treffer, Kamera)","Blueprints/Animation","Ash/Characters/Animations/Notifies/",""],
+ ["holdable","Alles, was man in der Hand hält (Waffen, Werkzeuge, Essen, Wurfteile)","Blueprints/Holdable","Ash/Items/Holdable/",""],
+ ["bauen","Hausteile, Vorschau, Stationen, Kisten, Türen","Blueprints/Buildings","Ash/Buildings/Blueprints/","Passt zur Regel aus U1: alles Platzierbare unter Ash/Buildings."],
+ ["welt","Welt-Teile: Spawner, Lager, Zonen, Truhen, Wetter, Kartendaten","Blueprints/World","Ash/World/Actors/",""],
+ ["umwelt","Abbaubares: Felsen, Bäume, Kakteen, Fässer","Blueprints/Environment","Ash/World/Environment/",""],
+ ["ui","Alle Fenster","Blueprints/Widgets","Ash/UI/","Die Unterordner (Chat, Dialog, Lobby …) bleiben gleich."],
+]],
+["Karten",[
+ ["start","Startkarte und Lobby","Levels/L_Redirector, L_Lobby","Ash/World/Maps/ als L_AshStart und L_AshLobby","Die Kartennamen stehen als Text in einigen Blueprints. Die ändere ich von Hand und prüfe sie im Koop-Test."],
+ ["demo","Alte Vorführ-Karten mit Wüste","Levels/L_Demo, L_Showcase und ihre Gras-, Shader- und VT-Ordner","bleiben im UMPS-Ordner","Wie von dir gesagt. Die neue Testkarte entsteht als Kopie in Ash/World/Maps/."],
+]],
+["Große Ordner (rund 8 GB, nicht im Git)",[
+ ["gross","Modelle, Materialien, Texturen, Animationen, Ton, Demo-Umwelt","Assets, Demo, Animations, Audio","Ash/Shared/BaseAssets/ als ein Block","Jetzt ein einziger Umzug, innen nichts umsortiert. Sie bleiben außerhalb vom Git, die Sicherung mache ich danach neu. Einsortieren in die Ash-Ordnung (Characters, Items, Shared/Audio …) passiert erst in ihrem jeweiligen Kapitel, sonst dauert es Stunden mit vielen Verweisen."],
+]],
+["Bleibt vorerst liegen",[
+ ["rest","Fahrzeuge, Schriften, Startbild","Blueprints/Vehicle, Fonts, Content/Splash","bleiben, bis sie gelöscht oder ersetzt werden","Fahrzeuge erst nach den Vorführ-Karten (deine Antwort), Schriften und Startbild in U4."],
+]],
+];
+const ITEMS=R.flatMap(([b,l])=>l.map(r=>({bereich:b,id:r[0],name:r[1],von:r[2],nach:r[3],txt:r[4]})));
+const st={}; let db=null;
+const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
+function render(){
+  const list=document.getElementById("list"); list.innerHTML="";
+  for(const [b] of R){
+    const sec=el("section"); sec.append(el("h2",null,b));
+    for(const it of ITEMS.filter(i=>i.bereich===b)){
+      const s=st[it.id]||{}; const c=el("article","card"+(s.urteil?" done"+(s.urteil==="anders"?" no":""):""));
+      c.append(el("h3",null,it.name));
+      const p1=el("p","txt"); p1.append(el("b",null,"Von: "),Object.assign(el("code"),{textContent:it.von})); c.append(p1);
+      const p2=el("p","txt"); p2.append(el("b",null,"Nach: "),Object.assign(el("code"),{textContent:it.nach})); c.append(p2);
+      if(it.txt) c.append(el("p","muted",it.txt));
+      const row=el("div","row");
+      for(const [u,lab,cls] of [["passt","Passt","ok"],["anders","Anders","no"]]){
+        const x=el("button",(s.urteil===u?"on "+cls:""),lab); x.disabled=!db; x.setAttribute("aria-pressed",s.urteil===u); x.onclick=()=>save(it.id,{urteil:u}); row.append(x);
+      }
+      const ta=el("textarea"); ta.placeholder="Notiz (bei „Anders“: wohin stattdessen?)"; ta.value=s.notiz||""; ta.disabled=!db; ta.onchange=()=>save(it.id,{notiz:ta.value.trim()});
+      c.append(row,ta); sec.append(c);
+    }
+    list.append(sec);
+  }
+  let a=0,p=0,n=0; for(const it of ITEMS){const u=st[it.id]?.urteil; if(u==="passt")p++; else if(u==="anders")n++; else a++;}
+  const s=document.getElementById("stats");
+  s.innerHTML=`<span class="stat">${ITEMS.length-a}/${ITEMS.length}</span><span class="stat">${p} passt</span><span class="stat">${n} anders</span>`;
+  const all=el("button",null,`Alle ${a} offenen: passt`); all.disabled=!db||!a;
+  all.onclick=async()=>{all.disabled=true; for(const it of ITEMS) if(!st[it.id]?.urteil) await save(it.id,{urteil:"passt"},true); render();};
+  s.append(all);
+}
+async function save(id,patch,quiet){ st[id]={...(st[id]||{}),...patch,zeit:new Date().toISOString()}; if(!quiet) render();
+  try{await db.collection("ordner").doc(id).set(st[id]); setStatus("Gespeichert.");}catch(e){setStatus("Nicht gespeichert: "+(e?.message||e));} }
+function setStatus(t){document.getElementById("status").textContent=t;}
+render();
+(async()=>{
+  const t=setTimeout(()=>setStatus("Speicher antwortet nicht. Seite neu öffnen."),10000);
+  db=await window.claude?.use?.("db").catch(()=>null);
+  if(!db){clearTimeout(t);setStatus("Kein Speicher in dieser Ansicht. Bitte auf claude.ai angemeldet öffnen.");return;}
+  db.collection("ordner").onSnapshot(q=>{clearTimeout(t);setStatus("Bereit. Urteile werden sofort gespeichert.");for(const d of q.docs) st[d.id]=d.data(); render();},e=>setStatus("Speicher-Fehler: "+(e?.message||e)));
+})();
+</script>

@@ -1,0 +1,218 @@
+<title>UMPS-Umbau: Feinurteile U2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Prüfbuch fürs Handy – oben die offenen Fragen als Wahlknöpfe, darunter je Bereich die Unter-Teile mit Vorschlag, Kapitel-Marke und „Passt / Anders“ */
+:root{
+  --bg:#f3f2ef; --card:#fbfaf8; --fg:#23211e; --muted:#6c675f; --line:#dcd8d0;
+  --ember:#b4532a; --keep:#2f7a4f; --mod:#9a6a12; --out:#a33b3b; --warn:#8a3b12;
+  --f-display:"Spectral",Georgia,serif; --f-body:"Source Sans 3",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732;
+  --ember:#e07a4c; --keep:#5fbf86; --mod:#d9a441; --out:#e07070; --warn:#f0a070; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732;
+  --ember:#e07a4c; --keep:#5fbf86; --mod:#d9a441; --out:#e07070; --warn:#f0a070; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 64px}
+main{max-width:860px;margin:0 auto;display:grid;gap:26px}
+h1{font:700 1.8rem/1.15 var(--f-display);margin:0;text-wrap:balance}
+h2{font:500 1.3rem/1.2 var(--f-display);margin:0 0 10px;color:var(--ember)}
+p{margin:0;max-width:68ch}
+.lead{display:grid;gap:10px}
+.muted{color:var(--muted);font-size:.93rem}
+.stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5;border-bottom:1px solid var(--line)}
+.stat{font-variant-numeric:tabular-nums;font-size:.9rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line)}
+button{font:600 .92rem var(--f-body);cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 12px;min-height:38px}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:8px}
+.card+.card{margin-top:10px}
+.card h3{margin:0;font:600 1.02rem/1.3 var(--f-body)}
+.head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.chip{font-size:.78rem;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.chip.k{color:var(--keep)} .chip.m{color:var(--mod)} .chip.o{color:var(--out)} .chip.t{color:var(--muted)}
+.txt{font-size:.95rem}
+.gut,.fehl{font-size:.9rem}
+.gut b{color:var(--keep)} .fehl b{color:var(--warn)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button.on.ok{background:var(--keep);border-color:var(--keep);color:var(--card)}
+button.on.no{background:var(--out);border-color:var(--out);color:var(--card)}
+button.on.pick{background:var(--ember);border-color:var(--ember);color:var(--card)}
+button.rec::after{content:" · Vorschlag";font-weight:400;font-size:.78rem}
+textarea{width:100%;box-sizing:border-box;min-height:2.3em;resize:vertical;font:inherit;font-size:.92rem;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.card.done{border-left:4px solid var(--keep)} .card.done.no{border-left-color:var(--out)}
+#status{font-size:.88rem;color:var(--muted)}
+code{font-family:var(--f-mono);font-size:.82em;overflow-wrap:anywhere}
+</style>
+
+<main>
+  <section class="lead">
+    <h1>UMPS-Umbau: Feinurteile</h1>
+    <p>Vier Prüfungen haben die UMPS-Blueprints Zeile für Zeile gelesen und mit Ash verglichen. Hier steht je Unter-Teil, was bleibt, was umgebaut wird und was rausfliegt. Grün zeigt, wo UMPS besser ist, Orange zeigt gefundene Fehler.</p>
+    <p class="muted">Die Marke sagt, wann es passiert: „jetzt in U2“ oder ein späteres Kapitel. Gelöscht wird nur, was „raus“ ist, und erst am Schluss nach deinem Ja auf einer eigenen Liste. Bei „Anders“ bitte kurz ins Notizfeld schreiben.</p>
+    <p id="status">Speicher wird verbunden …</p>
+  </section>
+  <div class="stats" id="stats"></div>
+  <section><h2>Offene Fragen</h2><div id="fragen"></div></section>
+  <div id="list"></div>
+</main>
+
+<script>
+const F=[
+["hammer","Soll der Bau-Hammer beschädigte Hausteile auch reparieren?",["Ja, gegen Rohstoffe","Nein, nur abreißen"],0,"UMPS kann es schon, heute aber gratis und ohne Rechte-Prüfung."],
+["fahnerecht","Wer darf an einer Fahne bauen?",["Alle Mitspieler der Sitzung automatisch","Erst nach E-Halten an der Fahne"],0,"Ash-Plan vom 10.10. war automatisch. UMPS verlangt E-Halten."],
+["sperren","Wie sperren Spieler ihre Truhen und Türen?",["Schlüssel als Gegenstand","Zahlenschloss wie UMPS","Beides"],0,"Vier Ziffern passen nicht ins Mittelalter. Zugriffsliste und Speichern bleiben in jedem Fall."],
+["rolle","Soll die Schlafrolle auch ein Aufwachpunkt sein?",["Ja","Nein, nur das Bett"],0,"Gleiche Logik wie das Bett, nur ein zweites Modell."],
+["brenn","Verbrauchen Lagerfeuer und Ofen Brennstoff?",["Ja","Nein"],0,"UMPS hat es eingebaut (Holz mit Brenndauer). Eine Ash-Regel dazu gab es nicht."],
+["futter","Braucht der Züchter im Slice Futter?",["Später (U6)","Ja, schon im Slice"],0,"Heute: alle paar Minuten ein Tier bis zur Grenze, ohne Futter."],
+["wetter","Woher kommt später das Wetter?",["Ash-Wettermanager mit Ultra Dynamic Sky zieht am Schluss um","UMPS-Wettermanager aufrüsten"],0,"Bis dahin bleibt der UMPS-Manager als Brücke für Temperatur und Nässe."],
+["treffer","Treffer im Koop: Wer sucht, ob ein Schlag trifft?",["Der Server, für beide Ansichten gleich","Wie UMPS: in der Ich-Sicht der eigene Rechner"],0,"UMPS lässt in der Ich-Sicht den Rechner des Spielers allein entscheiden. Das öffnet Schummeln und macht die Ansichten ungleich."],
+["verdacht","Wer bekommt die UMPS-Verdachts-Stufe (erst misstrauisch und warnen, dann Kampf)?",["Banditen ja, Tiere greifen sofort an","Banditen und Tiere","Keiner"],0,"Die Verdachts-Stufe ist genau der fehlende Ash-Zustand, an dem die Warn-Rufe der Banditen hängen."],
+["hund","Darf der Hund sterben?",["Nein, nur verletzt liegen bis zur Versorgung","Ja, dann ist er weg"],0,"UMPS löscht den Begleiter beim Tod endgültig."],
+["vorteile","Wie kommen Fertigkeits-Vorteile?",["Von selbst bei einer Stufe (Ash-Plan)","Mit Punkten im Baum kaufen (UMPS)"],0,"Erfahrung durch Tun haben beide."],
+["vermerk","Dürfen die Hersteller-Vermerke in Ladebildschirm und Dialog-Editor stehen bleiben?",["Ja, die Lizenz verlangt es","Nein, dann Ersatz suchen"],0,"Beide sind Erweiterungen von Dritten. Der Dialog-Editor läuft nur im Editor, nicht im Spiel."],
+];
+const K="bleibt",M="umbauen",O="raus";
+const G=[
+["Bauen",[
+ ["b_hammer","Bauplan wird Ash-Hammer","BP_Holdable_BuildingPlan",M,"U3","Abriss (mit Rückgabe aus U1), Aufwerten und Reparieren hängen hier, nicht am Menü. Der Bau-Modus fällt weg, gebaut wird aus der Schnellleiste.","","Aufwerten prüft die Kosten, zieht sie aber nicht ab. Reparieren gibt fest 25 Punkte, gratis und ohne Rechte. Beim Setzen werden Rohstoffe abgezogen, bevor das Recht geprüft wird."],
+ ["b_menue","Baumenü und Knöpfe","W_BuildingMenu, W_BuildingButton",O,"jetzt in U2","Die Schnellleiste ersetzt das Menü. Die Kosten-Ampel hat die Ash-Werkbank schon.","",""],
+ ["b_kosten","Kostenzeile aus dem Baumenü","W_BuildingResources",M,"U4","Das Gute am Menü: Wird zur kleinen Zeile, die nur mit dem Hammer in der Hand die Kosten für Aufwerten oder Reparieren zeigt.","",""],
+ ["b_leben","Lebensbalken eines Hausteils","W_BuildingInfo",M,"U4","Zeigt das Leben des anvisierten Teils, nur mit dem Hammer in der Hand.","",""],
+ ["b_eltern","Grundklassen der Hausteile","BP_BuildingPart, BP_GhostActor",K,"jetzt in U2","Bleiben als Eltern, bekommen Ash-Namen. Die Vorschau soll später das Modell aus dem fertigen Teil holen statt einer Klasse je Teil.","",""],
+ ["b_komp","Bau-Bauteil: Leben, Speichern, Halter","BPC_BuildingComponent",M,"U3","Ash-Einsturz mit Erstattung, „Dach braucht zwei Halter“ und Nachbarbox kommen dazu.","Jedes Teil speichert sich sofort mit eigener Nummer und Halter. Das löst das alte Ash-Problem mit Speicher-Nummer 0.","Es gibt keine Stütze: Fällt der Halter weg, schweben die Teile. Je Teil nur ein Halter. Schaden zählt nur von Nahkampf."],
+ ["b_server","Server-Prüfung beim Setzen","SERVERBuild, SpawnBuilding",M,"U3","Der Server prüft Kollision und Fahne selbst nach.","","Heute übernimmt der Server Lage und Erlaubnis ungeprüft vom Rechner des Bauenden. Fundamente bekommen keine Fahne zugeordnet und sind deshalb vermutlich nicht abreißbar (Handtest)."],
+ ["b_teile","UMPS-Holz- und Steinteile","BP_Wooden*Part, BP_Stone*Part und ihre Vorschauen",M,"U3","Bleiben als Vorlage, bis die Ash-Teile eigene Andockpunkte haben, dann raus.","",""],
+ ["b_tuer","Türen","BP_WoodenDoors",K,"U3","Logik bleibt, Modell aus House Forge, Ash-Drehseite dazu.","Netzabgleich und Zugriffsrecht sind sauber gelöst.","Der Zustand offen oder zu wird nicht gespeichert."],
+ ["b_fahne","Cupboard wird Ash-Fahne","BP_Cupboard",M,"U3","Dazu kommen: Fahnenpflicht mit Ausnahmen (Feuer, Schlafrolle, Fahne), 25 m waagerecht, drei Fahnen je Spieler, Bausperre im Dorf, Modell als Banner, Ring am Boden nur beim Bauen.","Gespeicherte Rechte-Liste, Schutz von Türen und Abriss, Zone nur beim Bauen sichtbar.","Fällt die Fahne weg, stehen alle Türen offen und Abreißen geht nie mehr. Ohne Fahne lässt UMPS überall bauen."],
+ ["b_schloss","Schloss an Truhe und Tür","BP_Codelock, W_Codelock",M,"U3","Zugriffsliste, Speichern und Server-Weg bleiben. Die Art (Schlüssel oder Zahlen) entscheidet die Frage oben.","Prüft auf dem Server und speichert.",""],
+ ["b_knacken","Schloss knacken","BPC_MinigameLock, W_Lockpick",M,"später","Für Truhen und Türen der Leute im Dorf (Diebstahl im Konzept). Dietrich verbraucht sich, Schwierigkeit je Schloss.","","Der Rechner des Spielers entscheidet allein. Die Schwierigkeit ist fest 15."],
+ ["b_kiste","Kisten","BP_Chest, BP_BigChest",K,"U3","Modelle tauschen, drei Ash-Größen. Im Handtest prüfen, ob beim Zerstören ein Beutel liegen bleibt.","",""],
+ ["b_bett","Bett als Aufwachpunkt","BP_Bed",K,"U3","Modell tauschen, Recht über die Fahne prüfen.","","Heute kann jeder jedes Bett benutzen."],
+ ["b_licht","Fackeln und Kerzen","BP_StaticTorch, BP_WallTorch, BP_Candle",K,"U3","Modelle tauschen.","",""],
+ ["b_veredeln","Veredeln mit Zeitgeber","BPC_ItemRefinery",K,"U3","Grundlage für Lagerfeuer, Ofen, Gerbgestell, Köhlerplatz.","Läuft mit Zeitgeber auf dem Server und speichert.","Fertiges kommt immer als ganze Menge, Brennstoff sinkt je Sorte statt je Sekunde."],
+ ["b_rafinery","Zweiter Veredel-Weg","BP_Rafinery, BP_Rafinery_Campfire, BP_Rafinery_Furnace",O,"U3","Raus, sobald sein Brand-Effekt ins Lagerfeuer umgezogen ist.","","Doppelter Weg, der je Bild zählt und deshalb an der Bildrate hängt."],
+ ["b_feuer","Lagerfeuer und Ofen","BP_Campfire, BP_Furnace",M,"U3","Ash-Modelle, Wärme am Feuer, der Kochtopf wird eine Station mit eigener Rezeptliste.","","Der Ofen legt bei jedem Start zweimal Holz hinein (Demo-Rest)."],
+ ["b_station","Grundlage aller Stationen","BP_Crafting_Master, BP_Workbench",K,"U3","Werkbank, Schneiderbank, Alchemie, Amboss, Kochtopf als Kinder. Stationsstufen über die Wahl der Rezeptliste.","",""],
+ ["b_brenn","Brennstoff für Fackeln","BPC_BasicFuelSystem",M,"später","Nur wenn Fackeln brennen sollen, sonst raus. Hängt an der Brennstoff-Frage oben.","",""],
+ ["b_zucht","Züchter","BP_Breeder",K,"U6","Modelle tauschen, Fehler beheben.","","Es entsteht ein Tier mehr als eingestellt. Der Selbstschaden wirkt nicht. Er arbeitet auch ohne Spieler in der Nähe. Ob Tiere gespeichert werden, ist nicht zu sehen."],
+ ["b_beet","Pflanzkasten","BP_Planter",K,"U3","Modell tauschen, Ash-Pflanzen wachsen darauf.","",""],
+]],
+["Rohstoffe und Welt",[
+ ["w_fels","Abbauen: Grundlage und Felsen","BP_Environmental, BP_Environmental_Rock",K,"U6","Dazu kommen Speichern und Nachwachsen nach Spieltagen. Schadenszahlen aus.","Nur das passende Werkzeug macht Schaden, der Zustand läuft sauber übers Netz, Beute mit Chance und Menge.","Nichts wird gespeichert: Nach dem Laden ist alles wieder voll."],
+ ["w_baum","Bäume fällen","BP_Environmental_Tree",M,"U6","Die Ash-Fall-Logik kommt drauf: Stücke, Stumpf, Setzling, Kerbe, Zittern. Die Holzgruppen passen ohne Umbau.","Der Baum kippt vom Schläger weg.","Jeder fällbare Baum ist ein eigener Actor. Bei „alle Bäume fällbar“ wird das teuer, der Ash-Tausch von gemalten Bäumen zu Actor muss neu gebaut werden."],
+ ["w_sammeln","Sammeln","BP_Harvestable_Environment, _Log",K,"U6","Die 23 Ash-Sammelpflanzen werden Kinder davon, Äste und Totholz nach dem Muster von Log.","",""],
+ ["w_deko","Kakteen, Palmen, Straßenschilder, Sprengfass","BP_Environmental_Cactus_*, _RoadSign_*, _ExplosiveBarrel, Demo/Harvestables",O,"jetzt in U2","Passen nicht ins Mittelalter.","",""],
+ ["w_loot","Beute-Kisten und Fundstücke","BP_LootSpawner, BP_ItemSpawner",M,"U6","Ash-Beutelisten je Ort (Banditenlager, Ruine), Fundstücke in der Welt.","","Eine geleerte Kiste verschwindet ganz. Ohne Beuteliste wird aus allen Gegenständen gewürfelt, die Menge kommt aus einer anderen Zeile. Nichts wird gespeichert."],
+ ["w_truhe","Schatztruhen und Verstecke","BP_TreasureBase, _Searchable, BP_TreasureChest, BP_StorageStash",K,"U6","Durchsuchen passt für Fässer, Ruinen, Leichen. Glühen und Summen nur für seltene Truhen.","","Das Licht der Truhe geht nach dem Neu-Füllen nie wieder an."],
+ ["w_wrack","Auto-Wracks","BP_Treasure_HoodRuin_*, BP_Treasure_TrunkRuin_*",O,"jetzt in U2","Modern.","",""],
+ ["w_wetter","Wettermanager als Brücke","BP_WeatherManager",M,"am Schluss","Bleibt vorerst, weil Spieler-Temperatur, Bodennässe und Regen für die Materialien daran hängen. Himmel und Tageszeit übernimmt später Ultra Dynamic Sky.","","Die Temperatur hängt nur an der Uhrzeit und geht nur an den ersten Spieler des Rechners."],
+ ["w_donner","Donner","BP_Thunder",M,"am Schluss","Nur der Server löst aus, dann sehen alle denselben Blitz.","","Jeder Rechner würfelt selbst, ferner Donner wird nie aufgeräumt."],
+ ["w_himmel","Himmel","BP_Sky_Modulated",O,"am Schluss","Erst raus, wenn Ultra Dynamic Sky da ist.","","Ruft den falschen Eltern-Aufruf."],
+ ["w_zonen","Zonen","BP_ToxicZone, BP_Safezone, BP_TemperatureZone, BP_SkillZone",M,"U6","Gift wird Verderbnis-Gebiet am gebrochenen Siegel, sicherer Bereich wird das Dorf, Temperatur für Höhle und Schmiede, Fertigkeit für einen Übungsplatz.","","Alle nehmen nur den ersten Spieler je Rechner, Lücke im Koop. Die Fertigkeits-Zone prüft jedes Bild und gibt fest 400 Erfahrung je Sekunde."],
+ ["w_karte","Große Karte","BP_MapData, W_Bigmap",K,"U4","Ash-Aussehen, Aufdecken speichern.","Aufdecken durch Erkunden und eigene Markierungen, genau wie im Ash-Konzept.",""],
+ ["w_mini","Mini-Karte","W_Minimap",K,"U4","Bleibt, im Spiel aber aus. Der Kompass zeigt die Markierungen, als Einstellung zuschaltbar.","","Prüft jedes Bild alle Markierungen. Ohne Kartendaten 99 Sekunden rote Fehlermeldung."],
+ ["w_lager","Gegner-Lager","BP_EnemyCamp, BP_Spawner",K,"U6","Ash-Abstände 80 m und 100 m einbauen, Kampfmusik und Sprüche anpassen.","Gegner erscheinen erst in Spielernähe, Beute nach Schadensanteil im Koop.","Verlässt ein Spieler das Lager, wird zurückgesetzt, auch wenn der zweite noch drin ist."],
+ ["w_spawner","Freier Gegner-Spawner","BP_AISpawner",M,"U6","Ash-Abstandsregel einbauen oder nur im Lager nutzen.","","Erzeugt schon beim Kartenstart ohne Abstand und räumt nie ab. Verletzt die Ash-Regel."],
+ ["w_karten","Demo-Karten","L_Showcase, L_Demo",M,"jetzt in U2","Die neue Testkarte entsteht als Kopie von L_Showcase (Spielmodus, Starts, Wetter, Kartendaten, ein Lager), Wüste und Modernes raus. L_Demo bleibt zum Nachschlagen, bis die Testkarte steht.","",""],
+]],
+["Kampf",[
+ ["k_huelle","Nahkampf-Hülle","BP_Holdable_MeleeWeapon",M,"U6","Hülle bleibt, der Angriffs-Ablauf wird ersetzt.","Haltbarkeit und Fertigkeit am Server, Schadensart mit Knochen, Muster „Server prüft, alle sehen es“.","Der schwere Schlag macht nicht mehr Schaden. Blocken geht nur mit Schild, kein Kombo-Fenster, keine Parade. Trifft ein Schlag zwei Ziele, bekommt das erste womöglich doppelt."],
+ ["k_ash","Ash-Kampf obendrauf","Ash-Kombos, Block, Kamerastoß …",M,"U6","Reihenfolge: Kombo-Fenster, Block und Parade ohne Schild, Rückstoß und Taumeln mit Kamerastoß, schwere Kombo mit Aufladen, Lauf- und Schleich-Angriff, Hinrichtung. Logik und Daten ziehen um, nicht die ESRPG-Teile.","",""],
+ ["k_zeitlupe","Zeitlupe, Todes-Kamera, Treffer-Zeichen","SetGlobalTimeDilationForTime, Kill Cam",O,"U6","Widerspricht „kein Stocken“ und „wenig Anzeige“.","",""],
+ ["k_waffen","Schwert und Speer","BP_HoldableMeleeWeapon_Sword, BP_Holdable_Spear",M,"U6","Werden Ash-Klassen mit Ash-Kombo-Zeilen. Der Speerwurf bleibt.","",""],
+ ["k_modern","Machete, Eisenrohr, Nagelschläger","BP_HoldableMeleeWeapon_Machette, _MetalPipe, _NailBat",O,"jetzt in U2","Modern.","",""],
+ ["k_wurf","Wurf-Grundlage","BP_Holdable_Throwable, BP_Throwable_Object",K,"U6","Flugbahn nur einmal anlegen, Anzeige dezent.","Geworfenes macht ein Geräusch für die Gegner, gut zum Ablenken beim Schleichen.","Die Flugbahn wird jedes Bild neu gebaut, das Teil sucht auch liegend jedes Bild Wasser."],
+ ["k_brand","Molotov wird Brandtopf","BP_Holdable_Molotov, BP_Throwable_Molotov, BP_Fire, BP_Explosion",M,"U6","Tontopf, Scherben-Ton, Feuer bleibt, Explosion raus oder sehr klein.","",""],
+ ["k_speerwurf","Wurfspeer","BP_Throwable_Spear",M,"U6","Werte vom geworfenen Speer übernehmen.","Bleibt stecken und lässt sich aufheben.","Fest 68 Schaden und fest der Gegenstand „Spear“. Beim Aufheben ist die Haltbarkeit wieder voll."],
+ ["k_granaten","Granate, Blendgranate, Rauch, Haftbombe","BP_Holdable_Grenade, _Flashbang, _Smoke, _StickyBomb und Wurfteile",O,"jetzt in U2","Modern, der Brandtopf entsteht aus dem Molotov.","",""],
+ ["k_limb","Körperteil-Schaden","BPC_CharacterLimbSystem",K,"später","Später auch am Spieler: Bein verletzt heißt Humpeln, Arm heißt schwächerer Schlag, Heilen mit Verband.","Kein Tick, sehr sparsam im Netz.","Zählt nur scharfe Waffen und Kugeln. Stumpfes, Bisse und Speerwurf fehlen."],
+ ["k_ki","Gegner-KI","BP_AIBase, BPC_AI_DataComponent",K,"U6","Verdacht seltener rechnen, Schadenszahlen aus.","Verdachts-Stufe (der fehlende Ash-Zustand „misstrauisch“), Lärm untersuchen, Bauteile angreifen, Beute nach Schadensanteil.","An mehreren Stellen steht „Spieler 0“, das trifft im Koop immer den Gastgeber. Verdacht wird 60-mal je Sekunde je Gegner gerechnet. Vermutlich zählt nur Schaden von Spielern, für Hund und Wolf gegen Bandit wichtig (im Editor prüfen)."],
+ ["k_bandit","Banditen","BP_AI_HumanRanged",M,"U6","Zwei Kinder: Bogenschütze (Pfeil, Brandtopf ab 7 m) und Nahkämpfer mit Ash-Zuständen (Ansturm, Taumeln, Flucht).","Salven, Streuung nach Abstand.",""],
+ ["k_zombie","Zombie","BP_Enemy_Zombie",M,"U6","Sein Nahangriff wird ein gemeinsames Angriffs-Bauteil für Bandit, Wolf, Eber und Hund. Der Zombie selbst wird Untoter im Fluch-Gebiet.","Sauberer Nahangriff: Kegel nach vorn, jedes Ziel einmal, unterbrechbar.",""],
+ ["k_tier","Tiere","BP_Animal_Boar, BP_Animal_Chicken",K,"U6","Eber bleibt Vorlage, der Wolf wird ein Kind davon. Dabei verschwinden die doppelten Ash-Wolfswerte.","",""],
+ ["k_hund","Begleiter wird Hund","BPC_CompanionComponent",M,"später","Rufen mit Pfiff, er läuft heran, statt vor einem aufzutauchen.","Wird gespeichert und erkennt seinen Herrn.","Die Ruf-Taste wird jedes Bild abgefragt, zweites Rufen löscht den Hund, sein Tod ist endgültig."],
+]],
+["Leute, Fortschritt, Menüs",[
+ ["l_dialog","Dialoge und Dialog-Editor","BPC_UMQS_DialoguePlayerComponent, BPC_UMDS_DialogueComponentActor, Plugin UMSEDialogueEditor",K,"jetzt in U2","Bekommen Ash-Namen. Das Dialog-Fenster tauscht U4.","Läuft auf dem Server und ist filmisch: Kamera je Abschnitt, Gesichts-Animationen, der NPC wechselt den Dialog nach Aufgabenstand.","Abstimmung im Koop fehlt."],
+ ["l_npc","NPC und Wachen","BP_NPC_Base, BP_NPC_Patrolling",K,"U5","Aussehen auf Ash-MetaHuman und Ash-Kleidung, Namensschild weg oder schlicht.","",""],
+ ["l_handel","Händler","BP_NPC_Trader, W_Shop",M,"U4","Logik bleibt (Liste je Händler, Preis aus der Gegenstandsliste). Das Fenster wird ersetzt, Geld wird die Ash-Münze.","","Im Laden steht fest „$“. Ob der Kauf auf dem Server geprüft wird, ist noch nachzusehen."],
+ ["l_mission","Aufgaben","BPC_MissionComponent",M,"U6","Für Nebenaufgaben gut. Die Hauptkette bekommt einen gemeinsamen Stand für die ganze Gruppe.","","Fortschritt nur je Spieler, nur eine Aufgabe zugleich, beim Sammeln wird nichts abgezogen."],
+ ["l_saetze","Kurzsätze der Figur","Technik in der Dialog-Komponente, W_Subtitle",K,"U6","Die Figur kommentiert Kälte, Hunger, Funde, Jagd. Die Banditen-Rufe passen direkt hinein.","Großer Gewinn, Ash hatte nichts Vergleichbares.","Zeigt den Steam-Namen statt des Ash-Namens, ein Satz klingt eventuell doppelt."],
+ ["l_saetze_alt","Englische Demo-Sätze","DataAssets/SubtitledDialogues (17)",O,"U6","Raus, sobald eigene deutsche Sätze da sind.","",""],
+ ["l_skill","Fertigkeitsbaum","BPC_SkillTreeComponent",M,"U6","Drei Bäume werden Nahkampf, Fernkampf, Überleben. Lernen nur auf dem Server.","Erfahrung durch Tun, Bäume fast schon wie bei Ash.","Schickt den alten Punktestand an den Server. Der Kraft-Baum fehlt in den Abfragen. Der Server prüft nichts. Jeder Kill gibt Kraft und Gewandtheit, egal mit welcher Waffe."],
+ ["l_exp","Gesamt-Stufe","BPC_Player_ExperienceComponent",O,"U6","Ash hat keine Gesamt-Stufe. Erst raus, wenn Aufgaben, Gegner und Lager umgehängt sind.","",""],
+ ["l_reiten","Aufsitzen","BPC_MountVehicleComponent, BPC_VehicleComponent",K,"später","Grundlage fürs Pferd, hängt nicht an den Chaos-Fahrzeugen.","Sitzplätze und Übernahme der Steuerung mit Server-Recht.",""],
+ ["l_drohne","Drohne","BP_PlayerCharacter_Drone",K,"später","Bleibt im Lager, Rabe als eigenes Kapitel nach dem Slice.","Übernahme, Rückkehr und Gegner markieren taugen.","Der Gast schickt seine Lage jedes Bild ungeprüft."],
+ ["l_lobby","Lobby","BPC_LobbyComponent, BP_LobbyPod",K,"U5","Fünf Anpassungen für die Charakter-Erstellung: Ash-Name statt Steam-Name, Ash-Kleidung mit Masken, Narben und Alter, Hautton, nur eine Speicherdatei.","Bereit, Countdown, Einladen, Hinauswerfen laufen schon.",""],
+ ["l_lobbyfenster","Lobby-Fenster","W_LobbyMenu, W_LobbyInfo, W_Promo",O,"U4","Ash-Hauptmenü und Koop-Fenster ersetzen sie.","",""],
+ ["l_werte","Spieler-Werte","BPC_PlayerStatsComponent",M,"U6","Hunger, Durst, Ausdauer, Gift bleiben. Ash-Temperatur und Müdigkeit kommen dazu.","Netz und Speichern je Spieler sind da.","Die Ausdauer-Rechnung ist falsch. Kleidung, Wetter und Feuer werden gesetzt, aber nicht verrechnet. Gift geht beim Laden verloren. Leben ist auf 100 gedeckelt."],
+ ["l_lade","Ladebildschirm","Plugin UltimateLoadingScreen",K,"U4","Mit Ash-Bildern, Ash-Tipps und Ash-Schrift.","Flüssiges Laden ist schwer selbst zu bauen.",""],
+ ["l_schrift","UMPS-Schriften","Fonts: ChristopherDone, Eightgon, Gemah",O,"U4","Keine Lizenz gefunden. Ash hat eigene Schriften mit Lizenz.","",""],
+]],
+];
+const ITEMS=G.flatMap(([b,l])=>l.map(r=>({bereich:b,id:r[0],name:r[1],assets:r[2],v:r[3],wann:r[4],txt:r[5],gut:r[6],fehl:r[7]})));
+const CL={[K]:"k",[M]:"m",[O]:"o"};
+const st={}, fr={}; let db=null;
+const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
+
+function renderFragen(){
+  const box=document.getElementById("fragen"); box.innerHTML="";
+  for(const [id,q,opts,rec,info] of F){
+    const s=fr[id]||{}; const c=el("article","card"+(s.wahl!=null?" done":""));
+    c.append(el("h3",null,q), el("p","muted",info));
+    const row=el("div","row");
+    opts.forEach((o,i)=>{const b=el("button",(i===rec?"rec ":"")+(s.wahl===i?"on pick":""),o); b.disabled=!db; b.setAttribute("aria-pressed",s.wahl===i); b.onclick=()=>saveF(id,{wahl:i,text:o}); row.append(b);});
+    const ta=el("textarea"); ta.id="f-"+id; ta.placeholder="Notiz (wenn nötig)"; ta.value=s.notiz||""; ta.disabled=!db; ta.onchange=()=>saveF(id,{notiz:ta.value.trim()});
+    c.append(row,ta); box.append(c);
+  }
+}
+function render(){
+  renderFragen();
+  const list=document.getElementById("list"); list.innerHTML="";
+  for(const [b] of G){
+    const sec=el("section"); sec.append(el("h2",null,b));
+    for(const it of ITEMS.filter(i=>i.bereich===b)){
+      const s=st[it.id]||{}; const c=el("article","card"+(s.urteil?" done"+(s.urteil==="anders"?" no":""):""));
+      const h=el("div","head"); h.append(el("h3",null,it.name), el("span","chip "+CL[it.v],it.v), el("span","chip t",it.wann)); c.append(h);
+      c.append(el("div",null,"")); c.lastChild.append(Object.assign(el("code"),{textContent:it.assets}));
+      c.append(el("p","txt",it.txt));
+      if(it.gut){const p=el("p","gut"); p.append(el("b",null,"UMPS besser: "), document.createTextNode(it.gut)); c.append(p);}
+      if(it.fehl){const p=el("p","fehl"); p.append(el("b",null,"Fehler gefunden: "), document.createTextNode(it.fehl)); c.append(p);}
+      const row=el("div","row");
+      for(const [u,lab,cls] of [["passt","Passt","ok"],["anders","Anders","no"]]){
+        const x=el("button",(s.urteil===u?"on "+cls:""),lab); x.disabled=!db; x.setAttribute("aria-pressed",s.urteil===u); x.onclick=()=>save(it.id,{urteil:u}); row.append(x);
+      }
+      const ta=el("textarea"); ta.id="n-"+it.id; ta.placeholder="Notiz (bei „Anders“: was stattdessen?)"; ta.value=s.notiz||""; ta.disabled=!db; ta.onchange=()=>save(it.id,{notiz:ta.value.trim()});
+      c.append(row,ta); sec.append(c);
+    }
+    list.append(sec);
+  }
+  stats();
+}
+function stats(){
+  let a=0,p=0,n=0,f=0; for(const it of ITEMS){const u=st[it.id]?.urteil; if(u==="passt")p++; else if(u==="anders")n++; else a++;}
+  for(const q of F) if(fr[q[0]]?.wahl!=null) f++;
+  const s=document.getElementById("stats");
+  s.innerHTML=`<span class="stat">Fragen ${f}/${F.length}</span><span class="stat">Teile ${ITEMS.length-a}/${ITEMS.length}</span><span class="stat">${p} passt</span><span class="stat">${n} anders</span>`;
+  const all=el("button",null,`Alle ${a} offenen Teile: passt`); all.disabled=!db||!a;
+  all.onclick=async()=>{all.disabled=true; for(const it of ITEMS) if(!st[it.id]?.urteil) await save(it.id,{urteil:"passt"},true); render();};
+  s.append(all);
+}
+async function save(id,patch,quiet){ const it=ITEMS.find(i=>i.id===id); st[id]={...(st[id]||{}),...patch,vorschlag:it.v,wann:it.wann,zeit:new Date().toISOString()}; if(!quiet) render();
+  try{await db.collection("fein").doc(id).set(st[id]); setStatus("Gespeichert.");}catch(e){setStatus("Nicht gespeichert: "+(e?.message||e));} }
+async function saveF(id,patch){ fr[id]={...(fr[id]||{}),...patch,zeit:new Date().toISOString()}; render();
+  try{await db.collection("fragen").doc(id).set(fr[id]); setStatus("Gespeichert.");}catch(e){setStatus("Nicht gespeichert: "+(e?.message||e));} }
+function setStatus(t){document.getElementById("status").textContent=t;}
+render();
+(async()=>{
+  const t=setTimeout(()=>setStatus("Speicher antwortet nicht. Seite neu öffnen."),10000);
+  db=await window.claude?.use?.("db").catch(()=>null);
+  if(!db){clearTimeout(t);setStatus("Kein Speicher in dieser Ansicht. Bitte auf claude.ai angemeldet öffnen.");return;}
+  const ok=()=>{clearTimeout(t);setStatus("Bereit. Urteile werden sofort gespeichert.");};
+  db.collection("fein").onSnapshot(q=>{ok();for(const d of q.docs) st[d.id]=d.data(); render();},e=>setStatus("Speicher-Fehler: "+(e?.message||e)));
+  db.collection("fragen").onSnapshot(q=>{ok();for(const d of q.docs) fr[d.id]=d.data(); render();},e=>setStatus("Speicher-Fehler: "+(e?.message||e)));
+})();
+</script>
