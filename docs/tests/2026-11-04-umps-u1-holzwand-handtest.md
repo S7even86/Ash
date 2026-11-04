@@ -4,6 +4,8 @@ Datum: 2026-11-04 · Projekt `H:\ASH\Ash.uproject` · Bericht: [U1-Bericht](../a
 
 Vorbereitung: Ash-Editor zu. In H:\ASH die Play-Einstellungen öffnen (Pfeil neben Play → Advanced Settings): **Net Mode „Play As Listen Server“, Number of Players 2**, unter Multiplayer Options → Network Emulation **„Average“**. Karte `L_Showcase` (öffnet von selbst).
 
+Testsachen: Ein Test-Helfer auf `L_Showcase` legt jedem Spieler ein paar Sekunden nach dem Start ins Inventar: Timber Wall 10, Wood 40, Wooden Stick 10, Cloth 10, Workbench, Cupboard, Foundation 6, Building Plan. **Nach dem Test zurückbauen** (siehe STAND.md).
+
 Gegenstände: Die neue Wand heißt im Spiel **Timber Wall**. Rohstoffe fürs Rezept: **Wood 4, Wooden Stick 1, Cloth 1**. Zum Abreißen braucht UMPS einen eigenen **Cupboard** in der Nähe und den **Building Plan** in der Hand.
 
 | Nr | Ort | So geht's | Erwartet |

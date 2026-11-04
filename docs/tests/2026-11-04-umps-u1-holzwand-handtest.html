@@ -45,6 +45,7 @@ textarea{width:100%;box-sizing:border-box;min-height:40px;font:inherit;backgroun
   </header>
   <section class="prep" aria-label="Vorbereitung">
     <div><b>Vorher:</b> Ash-Editor zu. In H:\ASH: Pfeil neben Play → <b>Advanced Settings</b> → Net Mode <b>Play As Listen Server</b>, Number of Players <b>2</b>, Network Emulation <b>Average</b>.</div>
+    <div><b>Liegt schon im Inventar</b> (beide Spieler, ein paar Sekunden nach dem Start): Timber Wall 10, Wood 40, Wooden Stick 10, Cloth 10, Workbench, Cupboard, Foundation 6, Building Plan.</div>
     <div><b>Rezept Timber Wall:</b> Wood 4 · Wooden Stick 1 · Cloth 1 (an der Workbench).</div>
     <div><b>Abreißen:</b> eigener <b>Cupboard</b> in der Nähe, <b>Building Plan</b> in der Hand, Radialmenü <b>Demolish</b>.</div>
     <div class="stand" id="stand">Urteile werden geladen …</div>
@@ -54,11 +55,11 @@ textarea{width:100%;box-sizing:border-box;min-height:40px;font:inherit;backgroun
 <script>
 const PUNKTE = [
   {nr:1, ort:"Start", mach:["Play drücken."], stimmt:"Keine Willkommens-Seite, keine 10-Sekunden-Sequenz, das Spiel startet sofort."},
-  {nr:2, ort:"Workbench", mach:["Workbench setzen.","Wood 4, Wooden Stick 1, Cloth 1 ins Inventar.","An der Workbench Timber Wall herstellen."], stimmt:"Timber Wall steht in der Rezeptliste mit genau diesen Kosten und landet im Inventar."},
+  {nr:2, ort:"Workbench", mach:["Workbench aus dem Inventar setzen.","An der Workbench Timber Wall herstellen (Rohstoffe liegen schon im Inventar)."], stimmt:"Timber Wall steht in der Rezeptliste mit genau diesen Kosten und landet im Inventar."},
   {nr:3, ort:"Schnellleiste", mach:["Timber Wall in die Schnellleiste ziehen.","Auswählen."], stimmt:"Grüne/rote Vorschau mit dem Holzbalken-Modell aus House Forge, nicht die UMPS-Bretterwand."},
   {nr:4, ort:"Setzen (Server)", mach:["Foundation setzen.","Timber Wall an die Fundamentkante.","Eine zweite daneben, eine dritte obendrauf."], stimmt:"Rastet an Kante und oben ein, bündig, Modell mittig im 3-m-Raster (kein halber Versatz)."},
   {nr:5, ort:"Setzen (Client)", mach:["Wie Punkt 4, aber im zweiten Fenster (Client)."], stimmt:"Setzen klappt auch vom Client, beide Fenster zeigen die Wand gleich."},
-  {nr:6, ort:"Abriss (Server)", mach:["Cupboard setzen.","Building Plan in die Hand.","Auf eine Timber Wall zielen, Radialmenü → Demolish."], stimmt:"Wand verschwindet, eine Timber Wall kommt ins Inventar (bei vollem Inventar am Boden)."},
+  {nr:6, ort:"Abriss (Server)", mach:["Cupboard aus dem Inventar setzen.","Building Plan aus dem Inventar in die Hand.","Auf eine Timber Wall zielen, Radialmenü → Demolish."], stimmt:"Wand verschwindet, eine Timber Wall kommt ins Inventar (bei vollem Inventar am Boden)."},
   {nr:7, ort:"Abriss (Client)", mach:["Wie Punkt 6 im Client-Fenster."], stimmt:"Die Timber Wall kommt beim Client an, nicht beim Server."},
   {nr:8, ort:"Speichern und Laden", mach:["Ein paar Timber Walls stehen lassen.","Im UMPS-Menü speichern, Play beenden.","Neu starten und laden."], stimmt:"Die Wände stehen an derselben Stelle, mit House-Forge-Modell."},
   {nr:9, ort:"Aussehen", mach:["Nah an eine Timber Wall gehen.","Von vorn und hinten ansehen."], stimmt:"Sauberes Modell, keine Lücken an den Ecken, keine flackernden Doppelflächen."}
