@@ -67,7 +67,7 @@ const R=[
 ["Kapitel schneiden",[
  ["u4_teilen","U4 teilen?","U4a Spiel-Fenster (Inventar, Herstellen, Schnellleiste, Kiste, HUD, 4–5 Tage) und U4b Menüs (Hauptmenü, Pause, Einstellungen, Koop, Lobby, Ladebildschirm, Karte, Händler, 2–3 Tage), je mit eigenem Handtest.","Vom Koordinator vorläufig so entschieden. Plan U4."],
  ["u6_teilen","U6 teilen?","U6a „Welt und Tiere“ (Fällen, Sammelpflanzen, Ställe, rund 26 h) und U6b „Fortschritt und Waffen“ (Verderben, Baupläne, Stationsstufen, Pfeilarten, Waffen, Testkarte, Tester-Build, rund 46 h).","Vom Koordinator vorläufig so entschieden. Plan U6."],
- ["u6b_build","Kommt U6b erst nach dem Tester-Build?","Tester-Build nach U6a, dann U6b. So spielen die Tester früher Bewegung, Kampf und Bauen von UMPS.","Mein Vorschlag. Der Plan zum Tester-Build kommt noch, dann prüfe ich die Karte nach."]
+ ["u6b_build","Kommt U6b erst nach dem Tester-Build?","Nein, U6b bleibt vor dem vollen Tester-Build (der Gleichstand braucht U3a bis U6 im Handtest). Früh testet stattdessen der Probe-Build nach U3, nur mit deinem Freund (Karte bei „Tester-Build“).","Angepasst an den Plan Tester-Build (2026-11-05-tester-build.md): voller Build rund 19 h, mit Probe-Build nach U3 rund 24 h."]
 ]],
 ["U3b Bauen",[
  ["deko","ESRPG-Deko in U3b: Platzhalter oder warten? (12 Gemälde, 3 Töpfe, 2 Regale, 7 Teppiche, 3 Hocker, 4 Tische)","In U3b ziehen nur die Teile mit genauem UMPS-Gegenstück um, mit UMPS-Modell: Wooden Table, Small Table, Chair statt Hocker, großer und kleiner Carpet. Gemälde, Töpfe, Regale und die übrigen Varianten warten auf ein eigenes Ash-Kapitel nach dem Gleichstand, zusammen mit der Bildsichtung für den ESRPG-Ersatz.","Grund: kein sichtbarer ESRPG-Rest, keine Platzhalter-Flut auf der Testkarte, U3b bleibt bei 3–4 Tagen. Aus der U3b-Vorbereitung (Plan 2026-11-05-u3b-bauen-schritte.md, Liste Tools/ash_tables/u3b_bauteile.csv, Gruppe Platzierbar)."]
@@ -92,6 +92,13 @@ const R=[
  ["stein","Stein und Erz: Baut UMPS schon richtig ab?","Ja, UMPS reicht. BP_Environmental_Rock macht nur mit dem passenden Werkzeug Schaden (U2-Urteil „bleibt“). Offen ist nur die Beute (Stone, Copper Ore), das macht U6a. Der alte Ash-Fehler fällt weg.","Betrifft STAND-Punkte 8, 122, 130."],
  ["bewegung","Klettern, Schwimmen, Überspringen: Reicht UMPS?","Ja, vorerst. UMPS hat Klettern (Mantle, jetzt Ash/Systems/Climbing), Leitern und Schwimmen. Die AGLS-Animationen aus dem Lager bleiben für ein späteres Bewegungs-Kapitel.","Betrifft STAND-Punkte 9, 67, 125."]
 ]],
+["Tester-Build",[
+ ["probe","Probe-Build nach U3?","Ja, nur für dich und deinen Freund, als Vorschau gekennzeichnet. Er prüft Koop über Steam und ob noch UMPS-Spuren zu sehen sind. Die übrigen Tester bleiben bis zum Gleichstand beim Build vom 03.11.","Rund 5 h Mehraufwand. Ohne U4 und U5 sieht er noch nach UMPS-Fenstern und UMPS-Figur aus."],
+ ["appid","Steam-App-ID: Test-ID 480 oder gleich eine eigene?","480 bis zur Store-Seite, die eigene App-ID mit Beta-Zweig „freunde“ später.","Passt zur Steam-Karte „Partnerkonto“: Das Konto kannst du trotzdem schon anlegen."],
+ ["dialogeditor","UMSEDialogueEditor abschalten?","Ja: Plugin abschalten und den Ordner nach H:/ASH_Sicherung/Plugins/ legen. Gelöscht wird nur nach deinem Ja.","Das Plugin läuft nur im Editor, die Dialoge selbst laufen ohne es."],
+ ["steamsess","Advanced Steam Sessions dazu?","Nein, wie am 03.11. nur Advanced Sessions. Nachrüsten, wenn Freundesliste oder Steam-Bilder ins Menü sollen.",""],
+ ["versand","Weg zum Freund","Google Drive mit Link nur für ihn, Datei Ash0.3.zip (rund 11 GB). Versand erst nach deinem Ja.",""]
+]],
 ["Konto, Steam, Lizenzen, Abschalten",[
  ["lfs","Git-LFS: GitHub bezahlen (Weg 1)?","In beiden Konten (S7even86 und s7games) ein Zahlungsmittel hinterlegen und ein LFS-Budget von 5 $ mit Hinweis bei 75 % setzen. Kostet etwa 1 $ im Monat, s7games 0 $ bis 10 GiB. Danach wird G:\Game gepusht (41 Commits, 29 MB).","Das kannst nur du (Zahlung). Schritte in docs/analysis/2026-11-05-lfs-grenze.md. Auf der Abrechnungsseite nachsehen, ob dort 1 GB oder 10 GiB steht."],
  ["lizenzen","Lizenz-Lücken vor dem Release klären","Jetzt nichts tun, ein Punkt für die Release-Liste: Kauf von UMSE im Fab-Konto nachsehen, Herkunft von House Forge, Medieval Alchemist und Scavengers Loot Pack, die doppelte Zeile bow_arrow, Sketchfab-Namen in den Abspann.","Liste in docs/reference/lager-lizenzen.md, Nachtrag 05.11."],
@@ -102,7 +109,7 @@ const R=[
  ["funk","Funkspruch und Fallschirm beim Beitritt abschalten","Ja, abschalten, nicht löschen: „Commander, I am back online“, die Willkommens-Ansage in der Lobby und die Fallschirm-Landung. Rückgängig machbar.","Vom Koordinator nachts entschieden, der U3-Chat baut es ein. Löschwünsche dazu kommen gesammelt am Schluss."]
 ]]
 ];
-const KOMMT=["Tester-Build (U1-Chat)","Fragen aus U3a"];
+const KOMMT=["Fragen aus U3a"];
 const ITEMS=R.flatMap(([b,l])=>l.map(r=>({bereich:b,id:r[0],frage:r[1],vor:r[2],info:r[3]})));
 const st={}; let db=null;
 const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
