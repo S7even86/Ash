@@ -45,6 +45,7 @@ def raus_grund(k):
     if k.startswith("Ash_Plan_") or k.endswith("_Blueprint") or k.startswith("Debug_"): return "Bauplan (in U3 sind alle Rezepte frei, zurück in U6)"
     if k.startswith("Quest_"): return "ESRPG-Quest-Gegenstand (Quests kommen nicht mit)"
     if "Spoiled" in k: return "Verderben-Ergebnis (Verderben zurück in U6)"
+    if k in ("Building_MillStone", "Building_AlchemicalCauldron"): return "Station entfällt (keine eigenen Rezepte, siehe Abschnitt 4)"
     if k in GESPERRT: return "gesperrtes Dachteil (hausteile_plan.py GESPERRT)"
     if k in ("Ash_Build_Stall", "Ash_Build_Stall_Holz", "Ash_Build_Trog"): return "Stall und Trog (U6 nach UMPS-Züchten)"
     if k == "Ash_Build_Forge": return "Schmiede-Bauteil, in keinem Start-Rezept (prüfen)"

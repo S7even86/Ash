@@ -2,7 +2,7 @@
 
 Datum: 2026-11-05 · Bezug: [Plan U3](../superpowers/plans/2026-11-05-u3-umrechnung.md), Antworten von S7even 04.11. abends (Umfang: nur Erreichbares; Baupläne, Verderben, Stationsstufen in U6; Qualität nach dem Gleichstand). Erzeugt aus `G:/Game/Tools/ash_tables/` (Stand des Exports), Regeln oben im Skript `Tools/ash_tables/u3_umfang.py` (neu erzeugen: `python -I Tools/ash_tables/u3_umfang.py docs/analysis/2026-11-05-u3-nicht-umgezogen.md`).
 
-**Zahlen:** Gegenstände 682, davon ziehen **433 um**, 75 sind erreichbar, aber gestrichen, 174 sind im Spiel nicht erreichbar. Rezepte 627, davon ziehen **430 um** (darunter 94 Aufwertungen nach `DT_Crafting_Building`), 197 fallen weg (97 in Ash gestrichen, 92 Qualitätsstufe Gut/Meister, 5 ESRPG-Quest ohne Station, 3 braucht einen gestrichenen Gegenstand).
+**Zahlen:** Gegenstände 682, davon ziehen **431 um**, 77 sind erreichbar, aber gestrichen, 174 sind im Spiel nicht erreichbar. Rezepte 627, davon ziehen **430 um** (darunter 94 Aufwertungen nach `DT_Crafting_Building`), 197 fallen weg (97 in Ash gestrichen, 92 Qualitätsstufe Gut/Meister, 5 ESRPG-Quest ohne Station, 3 braucht einen gestrichenen Gegenstand).
 
 Quelle der Freischaltung ist `ash_recipe_info.csv` (Spalte `Unlock`: Start, Beruf, Fund = Bauplan, Fest, Raus). Weil in U3 alle Rezepte frei sind, ziehen alle Rezepte mit Start, Beruf, Fund und Fest in der Stufe „Einfach“ um, dazu die 64 Aufwertungen. Gegenstände ziehen um, wenn eines dieser Rezepte, eine Beute-Liste oder die Startausrüstung sie nennt. Die Bauplan-Gegenstände selbst ziehen nicht um.
 
@@ -84,6 +84,8 @@ Quelle der Freischaltung ist `ash_recipe_info.csv` (Spalte `Unlock`: Start, Beru
 | `Tool_StoneHatchet_Gut` | Steinbeil (gut) | Qualitätsstufe (kommt nach dem Gleichstand) |
 | `Ash_Build_Stall_Holz` | Holzstall | Stall und Trog (U6 nach UMPS-Züchten) |
 | `Ash_Build_Trog` | Futtertrog | Stall und Trog (U6 nach UMPS-Züchten) |
+| `Building_AlchemicalCauldron` | Alchemistenkessel | Station entfällt (keine eigenen Rezepte, siehe Abschnitt 4) |
+| `Building_MillStone` | Mühlstein | Station entfällt (keine eigenen Rezepte, siehe Abschnitt 4) |
 | `Usable_SpoiledMeat` | Verdorbenes Fleisch | Verderben-Ergebnis (Verderben zurück in U6) |
 
 ## 2. Rezepte, die wegfallen (gestrichen, Qualität oder ein Gegenstand fehlt)
@@ -499,4 +501,4 @@ Kein Start-Rezept, kein freischaltbares Rezept, keine Beute und keine Startausr�
 
 ## Anhang: Gegenstände, die umziehen, nach Art
 
-Ash_Build 143, Building 74, Ash_Cloth 36, Component 30, Equipment 25, Weapon 21, Tool 19, Usable 18, Ammo 6, Ash_Herb 4, Ash_Knife 4, Ash_Handle 3, Ash_Food 3, Ash_Mushroom 3, Ash_Berries 3, Ash_Wood 2, Ash_StaminaPotion 2, Ash_HealthPotion 2, Ash_Bow 2, Ash_ClayJug 2, Ash_Copper 2, Ash_Steel 2, Ash_Siegelkette 1, Ash_Resin 1, Ash_Feather 1, Ash_Linen 1, Ash_Sinew 1, Ash_Water 1, Ash_Straw 1, Ash_Honey 1, Ash_Bedroll 1, Ash_Waterskin 1, Ash_Ore 1, Ash_Beeswax 1, Ash_Fur 1, Ash_Hemp 1, RepairKit 1, Ash_Bandage 1, Ash_Stick 1, Ash_Tea 1, Ash_Iron 1, Ash_Flax 1, Ash_Wool 1, Ash_Egg 1, Ash_HerbalPotion 1, Ash_Leather 1, Resource 1, Ash_Bone 1, Ash_PlantString 1
+Ash_Build 143, Building 72, Ash_Cloth 36, Component 30, Equipment 25, Weapon 21, Tool 19, Usable 18, Ammo 6, Ash_Herb 4, Ash_Knife 4, Ash_Mushroom 3, Ash_Food 3, Ash_Berries 3, Ash_Handle 3, Ash_HealthPotion 2, Ash_Steel 2, Ash_Copper 2, Ash_ClayJug 2, Ash_Wood 2, Ash_StaminaPotion 2, Ash_Bow 2, Ash_Bedroll 1, Ash_Leather 1, Ash_Sinew 1, Ash_Stick 1, Resource 1, Ash_Feather 1, Ash_Resin 1, Ash_Egg 1, Ash_Beeswax 1, Ash_Waterskin 1, Ash_Tea 1, Ash_PlantString 1, Ash_Ore 1, Ash_Bandage 1, Ash_Honey 1, Ash_Bone 1, Ash_Siegelkette 1, RepairKit 1, Ash_HerbalPotion 1, Ash_Iron 1, Ash_Fur 1, Ash_Linen 1, Ash_Water 1, Ash_Straw 1, Ash_Hemp 1, Ash_Wool 1, Ash_Flax 1

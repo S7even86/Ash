@@ -1,0 +1,202 @@
+alt,neu,de,en,herkunft
+Ammo_Arrow,Ash_Arrow_Flint,Feuersteinpfeil,Flint Arrow,ESRPG
+Ammo_Arrow_Iron,Ash_Arrow_Iron,Eisenpfeil,Iron Arrow,ESRPG
+Ammo_Arrow_Steel,Ash_Arrow_Steel,Stahlpfeil,Steel Arrow,ESRPG
+Ammo_Arrow_Wood,Ash_Arrow_Wood,Holzpfeil,Wooden Arrow,ESRPG
+Ammo_Bolt,Ash_Bolt,Bolzen,Bolt,ESRPG
+Ammo_Worms,Ash_Bait_Worms,Würmer,Worms,ESRPG
+Building_Bed,Ash_Build_Bed,Bett,Bed,ESRPG
+Building_BuildingPlan,Ash_BuildingPlan,Bauplan,Building Plan,ESRPG
+Building_Campfire,Ash_Build_Campfire,Lagerfeuer,Campfire,ESRPG
+Building_Chest,Ash_Build_Chest,Einfache Truhe,Simple Chest,ESRPG
+Building_CompostBin,Ash_Build_CompostBin,Komposttonne,Compost Bin,ESRPG
+Building_Decoration_Carpet_001,Ash_Deco_Carpet_001,Roter Teppich,Red Carpet,ESRPG
+Building_Decoration_Carpet_002,Ash_Deco_Carpet_002,Gemusterter Teppich,Patterned Carpet,ESRPG
+Building_Decoration_Carpet_003,Ash_Deco_Carpet_003,Alter Teppich,Old Carpet,ESRPG
+Building_Decoration_Carpet_004,Ash_Deco_Carpet_004,Fremdländischer Teppich,Outlandish Carpet,ESRPG
+Building_Decoration_Carpet_005,Ash_Deco_Carpet_005,Runder alter Teppich,Round Old Carpet,ESRPG
+Building_Decoration_Carpet_006,Ash_Deco_Carpet_006,Runder edler Teppich,Round Exquisite Carpet,ESRPG
+Building_Decoration_Carpet_007,Ash_Deco_Carpet_007,Kleiner Teppich,Small Carpet,ESRPG
+Building_Decoration_Picture_001,Ash_Deco_Picture_001,"Painting \""Jess in the Jungle\""",,ESRPG
+Building_Decoration_Picture_002,Ash_Deco_Picture_002,"Painting \""Pier\""",,ESRPG
+Building_Decoration_Picture_003,Ash_Deco_Picture_003,"Painting \""Bloody Sunset\""",,ESRPG
+Building_Decoration_Picture_004,Ash_Deco_Picture_004,"Painting \""Old Camp\""",,ESRPG
+Building_Decoration_Picture_005,Ash_Deco_Picture_005,"Painting \""Island\""",,ESRPG
+Building_Decoration_Picture_006,Ash_Deco_Picture_006,"Painting \""Dark Dungeons\""",,ESRPG
+Building_Decoration_Picture_007,Ash_Deco_Picture_007,"Painting \""Big Rock\""",,ESRPG
+Building_Decoration_Picture_008,Ash_Deco_Picture_008,"Painting \""CrabsBurger\""",,ESRPG
+Building_Decoration_Picture_009,Ash_Deco_Picture_009,"Painting \""Night\""",,ESRPG
+Building_Decoration_Picture_010,Ash_Deco_Picture_010,"Painting \""Night Moon\""",,ESRPG
+Building_Decoration_Picture_011,Ash_Deco_Picture_011,"Painting \""Lonely Boat\""",,ESRPG
+Building_Decoration_Picture_012,Ash_Deco_Picture_012,"Painting \""Free Dawn\""",,ESRPG
+Building_Decoration_Pot_001,Ash_Deco_Pot_001,Großer Topf,Big Pot,ESRPG
+Building_Decoration_Pot_002,Ash_Deco_Pot_002,Topf mit roten Blumen,Red Flower Pot,ESRPG
+Building_Decoration_Pot_003,Ash_Deco_Pot_003,Topf mit blauen Blumen,Blue Flower Pot,ESRPG
+Building_Decoration_Shelf_001,Ash_Deco_Shelf_001,Piratenregal,Pirate's Shelf,ESRPG
+Building_Decoration_Shelf_002,Ash_Deco_Shelf_002,Magierregal,Mage's Shelf,ESRPG
+Building_Decoration_Standing_Torch,Ash_Deco_Torch_Standing,Standfackel,Standing Torch,ESRPG
+Building_Decoration_Stool_001,Ash_Deco_Stool_001,Einfacher Hocker,Simple Stool,ESRPG
+Building_Decoration_Stool_002,Ash_Deco_Stool_002,Verzierter Hocker,Decorated Stool,ESRPG
+Building_Decoration_Stool_003,Ash_Deco_Stool_003,Stabiler Hocker,Sturdy Stool,ESRPG
+Building_Decoration_Table_001,Ash_Deco_Table_001,Einfacher Holztisch,Simple Wooden Table,ESRPG
+Building_Decoration_Table_002,Ash_Deco_Table_002,Kleiner Holztisch,Small Wooden Table,ESRPG
+Building_Decoration_Table_003,Ash_Deco_Table_003,Gedeckter Holztisch,Covered Wooden Table,ESRPG
+Building_Decoration_Table_004,Ash_Deco_Table_004,Festtafel,Festive Table,ESRPG
+Building_Decoration_Wall_Torch,Ash_Deco_Torch_Wall,Wandfackel,Wall Torch,ESRPG
+Building_Dummy,Ash_Build_Dummy,Übungspuppe,Dummy,ESRPG
+Building_Farming_ChickenCoop,Ash_Farm_ChickenCoop,Hühnerstall,Chicken Coop,ESRPG
+Building_Farming_ChickenFeeder,Ash_Farm_ChickenFeeder,Hühnerfutterkrippe,Chicken Feeder,ESRPG
+Building_Farming_CropPlot_Large,Ash_Farm_CropPlot_Large,Großes Beet,Large Crop Plot,ESRPG
+Building_Farming_CropPlot_Medium,Ash_Farm_CropPlot_Medium,Mittleres Beet,Medium Crop Plot,ESRPG
+Building_Farming_CropPlot_Small,Ash_Farm_CropPlot_Small,Kleines Beet,Small Crop Plot,ESRPG
+Building_Farming_Fence_Gate_001,Ash_Farm_Fence_Gate_001,Einfaches Zauntor,Simple Fence Gate,ESRPG
+Building_Farming_Fence_Large_001,Ash_Farm_Fence_Large_001,Großer Zaun,Large Fence,ESRPG
+Building_Farming_Fence_Large_002,Ash_Farm_Fence_Large_002,Großer Zaun,Large Fence,ESRPG
+Building_Farming_Fence_Large_003,Ash_Farm_Fence_Large_003,Großer Zaun,Large Fence,ESRPG
+Building_Farming_Fence_Short_001,Ash_Farm_Fence_Short_001,Kurzer Zaun,Short Fence,ESRPG
+Building_Farming_Fence_Short_002,Ash_Farm_Fence_Short_002,Kurzer Zaun,Short Fence,ESRPG
+Building_Farming_MudPile,Ash_Farm_MudPile,Schlammhaufen,Mud Pile,ESRPG
+Building_Farming_PigCoop,Ash_Farm_PigCoop,Schweinestall,Pig Pen,ESRPG
+Building_Farming_PigFeeder,Ash_Farm_PigFeeder,Schweinetrog,Pig Feeder,ESRPG
+Building_Farming_Seeds_Beet,Ash_Seeds_Beet,Rübensamen,Beet Seeds,ESRPG
+Building_Farming_Seeds_Cabbage,Ash_Seeds_Cabbage,Kohlsamen,Cabbage Seeds,ESRPG
+Building_Farming_Seeds_Corn,Ash_Seeds_Corn,Maissamen,Corn Seeds,ESRPG
+Building_Farming_Seeds_Pepper,Ash_Seeds_Pepper,Paprikasamen,Pepper Seeds,ESRPG
+Building_Farming_Seeds_Pumpkin,Ash_Seeds_Pumpkin,Kürbissamen,Pumpkin Seeds,ESRPG
+Building_Furnace,Ash_Build_Furnace,Schmelzofen,Furnace,ESRPG
+Building_Mannequin,Ash_Build_Mannequin,Kleiderpuppe,Mannequin,ESRPG
+Building_Metaldoorlock,Ash_Build_DoorLock_Metal,Metall-Türschloss,Metal Door Lock,ESRPG
+Building_Mortar,Ash_Build_Mortar,Mörser,Mortar,ESRPG
+Building_PressBarrel,Ash_Build_PressBarrel,Pressfass,Press Barrel,ESRPG
+Building_Simpledoorlock,Ash_Build_DoorLock_Simple,Einfaches Türschloss,Simple Door Lock,ESRPG
+Building_SpikedWall,Ash_Build_SpikedWall,Stachelwand,Spiked Wall,ESRPG
+Building_SpikedWall_Fortified,Ash_Build_SpikedWall_Fortified,Verstärkte Stachelwand,Fortified Spiked Wall,ESRPG
+Building_SpikedWall_Gate,Ash_Build_SpikedWall_Gate,Stacheltor,Spiked Gate,ESRPG
+Building_StorageChest,Ash_Build_StorageChest,Lagertruhe,Storage Chest,ESRPG
+Building_Totem,Ash_Build_Flag,Flagge,Flag,ESRPG
+Building_Trap,Ash_Build_Trap,Metallfalle,Metal Trap,ESRPG
+Building_WaterStorage,Ash_Build_WaterStorage,Wasserspeicher,Water Storage,ESRPG
+Building_Workbench,Ash_Build_Workbench,Werkbank,Workbench,ESRPG
+Component_Ancientknowledge,Ash_AncientKnowledge,Altes Wissen,Ancient Knowledge,ESRPG
+Component_Beet,Ash_Beet,Rübe,Beet,ESRPG
+Component_BlueFlowers,Ash_Flower_Blue,Blaue Blüten,Blue Flowers,ESRPG
+Component_Cabbage,Ash_Cabbage,Kohl,Cabbage,ESRPG
+Component_Clay,Ash_Clay,Lehm,Clay,ESRPG
+Component_Coal,Ash_Charcoal,Holzkohle,Charcoal,ESRPG
+Component_Corn,Ash_Corn,Mais,Corn,ESRPG
+Component_Fertilizer,Ash_Fertilizer,Dünger,Fertilizer,ESRPG
+Component_Fiber,Ash_Fiber,Faser,Fiber,ESRPG
+Component_Flint,Ash_Flint,Feuerstein,Flint,ESRPG
+Component_Fuel,Ash_Fuel,Brennstoff,Fuel,ESRPG
+Component_Glass,Ash_Glass,Glas,Glass,ESRPG
+Component_GoldIngot,Ash_Gold_Ingot,Goldbarren,Gold Ingot,ESRPG
+Component_GoldPlate,Ash_Gold_Plate,Goldplatte,Gold Plate,ESRPG
+Component_HerbalBase,Ash_HerbalBase,Kräutersud,Herbal Base,ESRPG
+Component_IronIngot,Ash_Iron_Ingot,Eisenbarren,Iron Ingot,ESRPG
+Component_IronOre,Ash_Ore_Iron,Eisenerz,Iron Ore,ESRPG
+Component_Jar,Ash_Jar,Krug,Jar,ESRPG
+Component_Key,Ash_Key,Schlüssel,Key,ESRPG
+Component_LockPick,Ash_Lockpick,Dietrich,Lockpick,ESRPG
+Component_Metallock,Ash_MetalLock,Metallschloss,Metal Lock,ESRPG
+Component_PalmLeaf,Ash_PalmLeaf,Palmblatt,Palm Leaf,ESRPG
+Component_Plank,Ash_Plank,Brett,Plank,ESRPG
+Component_Pumpkin,Ash_Pumpkin,Kürbis,Pumpkin,ESRPG
+Component_RedFlowers,Ash_Flower_Red,Rote Blüten,Red Flowers,ESRPG
+Component_Sand,Ash_Sand,Sand,Sand,ESRPG
+Component_ShreddedCorn,Ash_Corn_Shredded,Geschroteter Mais,Shredded Corn,ESRPG
+Component_Stone,Ash_Stone,Stein,Stone,ESRPG
+Component_Sulfur,Ash_Sulfur,Schwefel,Sulfur,ESRPG
+Component_Wood,Ash_Wood,Holz,Wood,ESRPG
+Equipment_Backpack_Backpack,Ash_Backpack,Rucksack,Backpack,ESRPG
+Equipment_Backpack_Bag,Ash_Bag_Cloth,Stoffbeutel,Cloth Bag,ESRPG
+Equipment_BigClub,Ash_Club_Huge,Riesige Keule,Huge Club,ESRPG
+Equipment_BluePants,Ash_Cloth_BluePants,Blaue Hose,Blue Pants,ESRPG
+Equipment_Body,Ash_Cloth_Jacket,Jacke,Jacket,ESRPG
+Equipment_DarkLeatherBoots,Ash_Cloth_DarkLeather_Feet,Dunkle Lederstiefel,Dark Leather Boots,ESRPG
+Equipment_DarkLeatherGloves,Ash_Cloth_DarkLeather_Hands,Dunkle Lederhandschuhe,Dark Leather Gloves,ESRPG
+Equipment_DarkLeatherPants,Ash_Cloth_DarkLeather_Legs,Dunkle Lederhose,Dark Leather Pants,ESRPG
+Equipment_ElegantCutlass,Ash_Sword_Cutlass,Eleganter Säbel,Elegant Cutlass,ESRPG
+Equipment_Feet,Ash_Cloth_Boots,Stiefel,Boots,ESRPG
+Equipment_GoldHat,Ash_Cloth_Gold_Head,Goldhut,Gold Hat,ESRPG
+Equipment_GoldJacket,Ash_Cloth_Gold_Body,Goldjacke,Gold Jacket,ESRPG
+Equipment_Head_Bandana1,Ash_Cloth_Bandana_Red,Rotes Kopftuch,Red Bandana,ESRPG
+Equipment_Head_Bandana2,Ash_Cloth_Bandana_Yellow,Gelbes Kopftuch,Yellow Bandana,ESRPG
+Equipment_LightLeatherBoots,Ash_Cloth_LightLeather_Feet,Helle Lederstiefel,Light Leather Boots,ESRPG
+Equipment_LightLeatherGloves,Ash_Cloth_LightLeather_Hands,Helle Lederhandschuhe,Light Leather Gloves,ESRPG
+Equipment_LightLeatherPants,Ash_Cloth_LightLeather_Legs,Helle Lederhose,Light Leather Pants,ESRPG
+Equipment_MetalHat,Ash_Cloth_Metal_Head,Metallhut,Metal Hat,ESRPG
+Equipment_MetalJacket,Ash_Cloth_Metal_Body,Metalljacke,Metal Jacket,ESRPG
+Equipment_Pants,Ash_Cloth_Pants,Hose,Pants,ESRPG
+Equipment_RopeGloves,Ash_Cloth_Rope_Hands,Seilhandschuhe,Rope Gloves,ESRPG
+Equipment_RopePants,Ash_Cloth_Rope_Legs,Seilhose,Rope Pants,ESRPG
+Equipment_RopeShoes,Ash_Cloth_Rope_Feet,Seilschuhe,Rope Shoes,ESRPG
+Equipment_RoughIronSword,Ash_Sword_RoughIron,Grobes Eisenschwert,Rough Iron Sword,ESRPG
+Equipment_WoodenHat,Ash_Cloth_Wood_Head,Holzhut,Wooden Hat,ESRPG
+RepairKit_Light,Ash_RepairKit,Einfaches Reparaturset,Simple Repair Kit,ESRPG
+Resource_Coins,Ash_Coins,Münzen,Coins,ESRPG
+Tool_CopperHammer,Ash_Hammer_Copper,Kupferhammer,Copper Hammer,ESRPG
+Tool_CopperHatchet,Ash_Hatchet_Copper,Kupferbeil,Copper Hatchet,ESRPG
+Tool_CopperHoe,Ash_Hoe_Copper,Kupferhacke,Copper Hoe,ESRPG
+Tool_CopperPickaxe,Ash_Pickaxe_Copper,Kupferspitzhacke,Copper Pickaxe,ESRPG
+Tool_IronHammer,Ash_Hammer_Iron,Eisenhammer,Iron Hammer,ESRPG
+Tool_IronHoe,Ash_Hoe_Iron,Eisenhacke,Iron Hoe,ESRPG
+Tool_Mallet,Ash_Mallet,Holzhammer,Mallet,ESRPG
+Tool_MetalHatchet,Ash_Hatchet_Metal,Metallbeil,Metal Hatchet,ESRPG
+Tool_MetalPickaxe,Ash_Pickaxe_Metal,Metallspitzhacke,Metal Pickaxe,ESRPG
+Tool_SharpStone,Ash_SharpStone,Scharfer Stein,Sharp Stone,ESRPG
+Tool_Shovel,Ash_Shovel,Schaufel,Shovel,ESRPG
+Tool_SteelHammer,Ash_Hammer_Steel,Stahlhammer,Steel Hammer,ESRPG
+Tool_SteelHatchet,Ash_Hatchet_Steel,Stahlbeil,Steel Hatchet,ESRPG
+Tool_SteelHoe,Ash_Hoe_Steel,Stahlhacke,Steel Hoe,ESRPG
+Tool_SteelPickaxe,Ash_Pickaxe_Steel,Stahlspitzhacke,Steel Pickaxe,ESRPG
+Tool_SteelShovel,Ash_Shovel_Steel,Stahlschaufel,Steel Shovel,ESRPG
+Tool_StoneHatchet,Ash_Hatchet_Stone,Steinbeil,Stone Hatchet,ESRPG
+Tool_StonePickaxe,Ash_Pickaxe_Stone,Steinspitzhacke,Stone Pickaxe,ESRPG
+Tool_StoneShovel,Ash_Shovel_Stone,Steinschaufel,Stone Shovel,ESRPG
+Usable_BlueDrink,Ash_Drink_Blue,Blauer Trank,Blue Drink,ESRPG
+Usable_Bookofknowledge,Ash_BookOfKnowledge,Buch des Wissens,Book of Knowledge,ESRPG
+Usable_BurnedMeat,Ash_Meat_Burned,Verbranntes Fleisch,Burned Meat,ESRPG
+Usable_CookedFish_1,Ash_Fish_Blue_Cooked,Gebratener blauer Fisch,Cooked Blue Fish,ESRPG
+Usable_CookedFish_2,Ash_Fish_Orange_Cooked,Gebratener orangefarbener Fisch,Cooked Orange Fish,ESRPG
+Usable_CookedMeat,Ash_Meat_Cooked,Gebratenes Fleisch,Cooked Meat,ESRPG
+Usable_DistilledEssence,Ash_Essence_Distilled,Destillierte Essenz,Distilled Essence,ESRPG
+Usable_Egg,Ash_Egg,Ei,Egg,ESRPG
+Usable_Fish_1,Ash_Fish_Blue,Blauer Fisch,Blue Fish,ESRPG
+Usable_Fish_2,Ash_Fish_Orange,Orangefarbener Fisch,Orange Fish,ESRPG
+Usable_FishingRod,Ash_FishingRod,Angel,Fishing Rod,ESRPG
+Usable_FortifiedHerbalDrink,Ash_HerbalPotion_2,Starker Kräutertrank,Fortified Herbal Drink,ESRPG
+Usable_HerbalDrink,Ash_HerbalPotion_1,Kräutertrank,Herbal Drink,ESRPG
+Usable_Pepper,Ash_Pepper,Paprika,Pepper,ESRPG
+Usable_RawMeat,Ash_Meat_Raw,Rohes Fleisch,Raw Meat,ESRPG
+Usable_RedDrink,Ash_Drink_Red,Roter Trank,Red Drink,ESRPG
+Usable_WaterJar,Ash_GlassBottle,Glasflasche,Glass Bottle,ESRPG
+Usable_WateringCan,Ash_WateringCan,Gießkanne,Watering Can,ESRPG
+Weapon_BoneWeapon_001,Ash_Club_BoneLeg,Knochenbein,Bone Leg,ESRPG
+Weapon_BoneWeapon_002,Ash_Club_BoneArm,Knochenarm,Bone Arm,ESRPG
+Weapon_Bone_Hammer,Ash_Hammer_Bone,Knochenhammer,Bone Hammer,ESRPG
+Weapon_Bone_Polearm,Ash_Polearm_Bone,Knochen-Stangenwaffe,Bone Polearm,ESRPG
+Weapon_Bow,Ash_Bow,Bogen,Bow,ESRPG
+Weapon_Club_001,Ash_Club_Wood,Holzknüppel,Wooden Club,ESRPG
+Weapon_Crossbow,Ash_Crossbow_Heavy,Schwere Armbrust,Heavy Crossbow,ESRPG
+Weapon_Crossbow_002,Ash_Crossbow_Bone,Knochenarmbrust,Bone Crossbow,ESRPG
+Weapon_MetalSpear,Ash_Spear_Metal,Metallspeer,Metal Spear,ESRPG
+Weapon_Metal_Axe,Ash_Axe_Metal,Metallaxt,Metal Axe,ESRPG
+Weapon_Metal_Hammer,Ash_Warhammer_Metal,Metallhammer,Metal Hammer,ESRPG
+Weapon_Metal_Polearm,Ash_Polearm_Metal,Metall-Stangenwaffe,Metal Polearm,ESRPG
+Weapon_Sword,Ash_Sword_Curved,Krummschwert,Curved Sword,ESRPG
+Weapon_Sword_002,Ash_Sword_Rapier,Rapier,Rapier,ESRPG
+Weapon_Sword_003,Ash_Sword,Schwert,Sword,ESRPG
+Weapon_Sword_Legend,Ash_Sword_Legend,Ahnenklinge,Ancestral Blade,ESRPG
+Weapon_Sword_Steel,Ash_Sword_Steel,Stahlschwert,Steel Sword,ESRPG
+Weapon_Sword_Wood,Ash_Sword_Wood,Holzschwert,Wooden Sword,ESRPG
+Weapon_ThrowingBlade,Ash_ThrowingBlade,Wurfklinge,Throwing Blade,ESRPG
+Weapon_Torch,Ash_Torch,Fackel,Torch,ESRPG
+Weapon_WoodenSpear,Ash_Spear_Wood,Holzspeer,Wooden Spear,ESRPG
+Carrot,Ash_Carrot,Karotte,Carrot,UMPS
+CarrotSeeds,Ash_Seeds_Carrot,Karottensamen,Carrot Seeds,UMPS
+Wheat,Ash_Wheat,Weizen,Wheat,UMPS
+WheatSeeds,Ash_Seeds_Wheat,Weizensamen,Wheat Seeds,UMPS
+HerbSeeds,Ash_Seeds_Herb,Kräutersamen,Herb Seeds,UMPS
+Apple,Ash_Apple,Apfel,Apple,UMPS
+Bread,Ash_Bread,Brot,Bread,UMPS
+BuildingPlan,Ash_BuildingPlan,Bauplan,Building Plan,UMPS

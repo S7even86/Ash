@@ -16,7 +16,7 @@ Ende jedes Kapitels: Plätze auf der neuen Testkarte, Handtest mit zwei Fenstern
 
 ### Antworten von S7even (Besprechung 04.11. abends)
 1. **Gleiche Rohstoffe in Ash und UMPS: Ash-Namen gelten.** Jeder UMPS-Rohstoff (`Wood`, `WoodenStick`, `Stone`, `Cloth`, `Leather`, `Nails`, `MetalScrap`, `Arrow`, `PurpleBerries`, `WaterBottle`, Samen) wird einem Ash-Rohstoff zugeordnet. Ein Skript stellt danach alle UMPS-Verweise um. Begründung: Ash bleibt fein unterteilt (Holzgruppen) und wird unabhängig. Die genaue Zuordnung legt Claude als Liste vor, S7even nickt sie ab (Aufgabe a1).
-2. **Umfang: nur, was im Spiel erreichbar ist.** Das sind **433 Gegenstände und 430 Rezepte**, darunter 94 Aufwertungen. Quelle der Freischaltung ist `ash_recipe_info.csv` (Start, Beruf, Fund, Fest; „Raus“ bleibt draußen). Was nicht umzieht, steht mit Grund in der [Liste](../../analysis/2026-11-05-u3-nicht-umgezogen.md) (neu erzeugen mit `Tools/ash_tables/u3_umfang.py`).
+2. **Umfang: nur, was im Spiel erreichbar ist.** Das sind **431 Gegenstände und 430 Rezepte**, darunter 94 Aufwertungen. Quelle der Freischaltung ist `ash_recipe_info.csv` (Start, Beruf, Fund, Fest; „Raus“ bleibt draußen). Was nicht umzieht, steht mit Grund in der [Liste](../../analysis/2026-11-05-u3-nicht-umgezogen.md) (neu erzeugen mit `Tools/ash_tables/u3_umfang.py`).
 3. **Sprache: Englisch.** Quellen sind `Tools/sprache/texte.csv` (Spalte `en`) und für die Hausteile `hausteile_plan.py` (`FORMEN[..]["en"]`, `PREFIX["en"]`). Die übrigen rund 65 fehlenden Namen übersetzt Claude einmal, S7even sieht die Liste durch. Deutsch als zweite Sprache wird in U4 geklärt, weil das UMPS-Namensfeld vermutlich nicht übersetzbar ist.
 4. **ESRPG-Modelle und -Symbole:** UMPS-Modell, wo es passt, sonst ein sichtbarer Platzhalter. Symbole werden wie bisher aus dem Modell erzeugt. Der richtige Ersatz kommt in einem eigenen Durchgang mit Bildsichtung.
 5. **Verderben, Rezepte lernen über Baupläne, Stationsstufen: in U3 weglassen, in U6 zurück**, weil sie zum Gleichstand gehören. In U3 sind alle Rezepte frei, es gibt eine Tabelle je Station, nichts verdirbt, die Baupläne ziehen nicht um. **Qualität** (Gut, Meister) kommt erst nach dem Gleichstand.
@@ -56,7 +56,7 @@ Jeder Ash-Gegenstand kopiert die UMPS-Zeile seiner Art und überschreibt nur, wa
 
 | UMPS-Feld | Ash-Quelle | Regel |
 |---|---|---|
-| Zeilenname | Ash-ID | ESRPG-Namen (`Component_Wood`, `Tool_SharpStone` …) werden zu `Ash_…`, UMPS-Rohstoffe nach Antwort 1 |
+| Zeilenname | Ash-ID | Umbenennungsliste `Tools/ash_tables/u3_umbenennen.csv` (201 Zeilen: 193 ESRPG-Namen wie `Component_Wood` → `Ash_Wood`, `Tool_StoneHatchet` → `Ash_Hatchet_Stone`, dazu 8 UMPS-Zeilen, die bleiben). Erzeugt von `u3_umbenennen.py` mit Prüfung (eindeutig, kein Zusammenstoß, keine Paketnamen). `umrechnen.py` wendet sie überall an, auch auf die Kosten in `hausteile_plan.py` und `ash_farming.csv`. Die UMPS-Rohstoffe aus Aufgabe a1 zeigen auf die neuen Namen |
 | `Name`, `Description` | `texte.csv` `en`, Hausteile `hausteile_plan.py` | reiner Text, kein `NSLOCTEXT(...)` (Fehler U1) |
 | `MaximumStack`, `Weight` | `MaxStack`, `Weight` | 1:1 |
 | `ItemIcon`, `Mesh` | `Icon`, `StaticMeshes` (`Drop`) | Pfad nach dem Umzug, ESRPG nach Antwort 4 |
@@ -145,7 +145,7 @@ Im Editor prüfen: Laut Namensliste geben die UMPS-Äste (`Sticks`) Faser und Kr
 - Commit: `s7games/Ash`.
 
 ### Aufgabe a2: Modelle und Symbole umziehen
-- Schritte: `lager_deps_offline.py` und `lager_migrate.py` für die Ash-Symbole, Ash-Modelle und Vendor-Pakete der 433 Gegenstände. ESRPG-Ersatz nach Antwort 4. Herkunft in `docs/reference/lager-lizenzen.md`. Sicherung `H:/ASH_Sicherung` erneuern, weil `Vendor` nicht im Git liegt.
+- Schritte: `lager_deps_offline.py` und `lager_migrate.py` für die Ash-Symbole, Ash-Modelle und Vendor-Pakete der 431 Gegenstände. ESRPG-Ersatz nach Antwort 4. Herkunft in `docs/reference/lager-lizenzen.md`. Sicherung `H:/ASH_Sicherung` erneuern, weil `Vendor` nicht im Git liegt.
 - Prüfung: `check_vendor_migration.py` grün, kein Verweis auf `/Game/EasySurvivalRPG`.
 - Commit: `s7games/Ash` (Symbole, Ash-Modelle).
 
