@@ -1,0 +1,2651 @@
+{
+ "kopieren": [
+  "/Game/Vendor/MAEOakForest/Materials/ContactShadow/MF_ContactShadow",
+  "/Game/Vendor/MAEOakForest/Materials/Environments/M_Nature",
+  "/Game/Vendor/MAEOakForest/Materials/Functions/Foliage/MF_NormalStrength",
+  "/Game/Vendor/MAEOakForest/Materials/Functions/Foliage/MF_ReconstructZ",
+  "/Game/Vendor/MAEOakForest/Textures/Environments/Rocks/T_Small_Rock_c_BaseColor",
+  "/Game/Vendor/MAEOakForest/Textures/Environments/Rocks/T_Small_Rock_c_Normal",
+  "/Game/Vendor/MAEOakForest/Textures/Environments/Trees/T_Oak_Tree_b_Trunk_BaseColor",
+  "/Game/Vendor/MAEOakForest/Textures/Environments/Trees/T_Oak_Tree_b_Trunk_Normal",
+  "/Game/Vendor/MAEOakForest/Textures/Terrain/Forests/Oak/T_Autumn_Oak_Leaves_zeAFHj_NA"
+ ],
+ "schon_da": [
+  "/Game/Ash/Items/Arrow/MI_AshArrow_Steel",
+  "/Game/Ash/Items/Arrow/SM_AshArrow",
+  "/Game/Ash/Items/Arrow/SM_AshArrow_Iron",
+  "/Game/Ash/Items/Arrow/SM_AshArrow_Steel",
+  "/Game/Ash/Items/Arrow/SM_AshArrow_Wood",
+  "/Game/Ash/Items/CopperHatchet/SM_AshCopperHatchet_Handle",
+  "/Game/Ash/Items/CopperKnife/SM_AshCopperKnife_Handle",
+  "/Game/Ash/Items/CopperPickaxe/SM_AshCopperPickaxe_Handle",
+  "/Game/Ash/Items/Farming/Fertilizer/SM_AshFertilizer_001",
+  "/Game/Ash/Items/Farming/Seeds/MI_AshSeeds_Beet",
+  "/Game/Ash/Items/Farming/Seeds/MI_AshSeeds_Cabbage",
+  "/Game/Ash/Items/Farming/Seeds/MI_AshSeeds_Corn",
+  "/Game/Ash/Items/Farming/Seeds/MI_AshSeeds_Pepper",
+  "/Game/Ash/Items/Farming/Seeds/MI_AshSeeds_Pumpkin",
+  "/Game/Ash/Items/Farming/Seeds/SM_AshSeeds_Beet_001",
+  "/Game/Ash/Items/Farming/Seeds/SM_AshSeeds_Cabbage_001",
+  "/Game/Ash/Items/Farming/Seeds/SM_AshSeeds_Corn_001",
+  "/Game/Ash/Items/Farming/Seeds/SM_AshSeeds_Pepper_001",
+  "/Game/Ash/Items/Farming/Seeds/SM_AshSeeds_Pumpkin_001",
+  "/Game/Ash/Items/Farming/Seeds/T_AshSeeds_Beet_BaseColor",
+  "/Game/Ash/Items/Farming/Seeds/T_AshSeeds_Cabbage_BaseColor",
+  "/Game/Ash/Items/Farming/Seeds/T_AshSeeds_Pepper_BaseColor",
+  "/Game/Ash/Items/Farming/Seeds/T_AshSeeds_Pumpkin_BaseColor",
+  "/Game/Ash/Items/Food/BurnedMeat/MI_AshBurnedMeat",
+  "/Game/Ash/Items/Food/BurnedMeat/SM_AshBurnedMeat_001",
+  "/Game/Ash/Items/Food/BurnedMeat/T_AshBurnedMeat_BaseColor",
+  "/Game/Ash/Items/Food/Cabbage/SM_AshCabbage_001",
+  "/Game/Ash/Items/Food/CookedFish/MI_AshCookedFish",
+  "/Game/Ash/Items/Food/CookedFish/SM_AshCookedFish_001",
+  "/Game/Ash/Items/Food/CookedFish/T_AshCookedFish_BaseColor",
+  "/Game/Ash/Items/Food/Corn/SM_AshCorn_002",
+  "/Game/Ash/Items/Food/Egg/SM_AshEggCooked_001",
+  "/Game/Ash/Items/Food/Egg/SM_AshEgg_001",
+  "/Game/Ash/Items/Food/Pumpkin/SM_AshPumpkin_001",
+  "/Game/Ash/Items/Food/ShreddedCorn/MI_AshShreddedCorn",
+  "/Game/Ash/Items/Food/ShreddedCorn/SM_AshShreddedCorn_001",
+  "/Game/Ash/Items/Food/ShreddedCorn/T_AshShreddedCorn_BaseColor",
+  "/Game/Ash/Items/Food/Turnip/SM_AshTurnip_002",
+  "/Game/Ash/Items/Handles/MI_AshHandle_Ash",
+  "/Game/Ash/Items/Handles/MI_AshHandle_Oak",
+  "/Game/Ash/Items/Handles/MI_AshHandle_Wood",
+  "/Game/Ash/Items/Handles/SM_AshHandle_Ash",
+  "/Game/Ash/Items/Handles/SM_AshHandle_Oak",
+  "/Game/Ash/Items/Handles/SM_AshHandle_Wood",
+  "/Game/Ash/Items/HunterBow/SM_AshHunterBow",
+  "/Game/Ash/Items/IronKnife/SM_AshIronKnife_Handle",
+  "/Game/Ash/Items/LegendBow/SM_AshLegendBow",
+  "/Game/Ash/Items/LegendSword/MI_AshLegendSword",
+  "/Game/Ash/Items/LegendSword/SM_AshLegendSword",
+  "/Game/Ash/Items/MetalHatchet/SM_AshMetalHatchet_Handle",
+  "/Game/Ash/Items/MetalPickaxe/SM_AshMetalPickaxe_Handle",
+  "/Game/Ash/Items/Potions/BlueDrink/MI_AshBlueDrink_Liquid",
+  "/Game/Ash/Items/Potions/BlueDrink/SM_AshBlueDrink_001",
+  "/Game/Ash/Items/Potions/DistilledEssence/MI_AshDistilledEssence_Liquid",
+  "/Game/Ash/Items/Potions/DistilledEssence/SM_AshDistilledEssence_001",
+  "/Game/Ash/Items/Potions/FortifiedHerbalDrink/MI_AshFortifiedHerbalDrink_Liquid",
+  "/Game/Ash/Items/Potions/FortifiedHerbalDrink/SM_AshFortifiedHerbalDrink_001",
+  "/Game/Ash/Items/Potions/HealthPotion_2/MI_AshHealthPotion_2_Liquid",
+  "/Game/Ash/Items/Potions/HealthPotion_2/SM_AshHealthPotion_2_001",
+  "/Game/Ash/Items/Potions/HealthPotion_3/MI_AshHealthPotion_3_Liquid",
+  "/Game/Ash/Items/Potions/HealthPotion_3/SM_AshHealthPotion_3_001",
+  "/Game/Ash/Items/Potions/HerbalDrink/MI_AshHerbalDrink_Liquid",
+  "/Game/Ash/Items/Potions/HerbalDrink/SM_AshHerbalDrink_001",
+  "/Game/Ash/Items/Potions/HerbalPotion_3/MI_AshHerbalPotion_3_Liquid",
+  "/Game/Ash/Items/Potions/HerbalPotion_3/SM_AshHerbalPotion_3_001",
+  "/Game/Ash/Items/Potions/RedDrink/MI_AshRedDrink_Liquid",
+  "/Game/Ash/Items/Potions/RedDrink/SM_AshRedDrink_001",
+  "/Game/Ash/Items/Potions/StaminaPotion_2/MI_AshStaminaPotion_2_Liquid",
+  "/Game/Ash/Items/Potions/StaminaPotion_2/SM_AshStaminaPotion_2_001",
+  "/Game/Ash/Items/Potions/StaminaPotion_3/MI_AshStaminaPotion_3_Liquid",
+  "/Game/Ash/Items/Potions/StaminaPotion_3/SM_AshStaminaPotion_3_001",
+  "/Game/Ash/Items/Potions/WaterJar/SM_AshWaterJar_002",
+  "/Game/Ash/Items/Resources/Materials/MI_AshHolz_Esche",
+  "/Game/Ash/Items/Resources/Materials/MI_AshHolz_Hart",
+  "/Game/Ash/Items/Resources/Materials/MI_AshHolz_Weich",
+  "/Game/Ash/Items/Resources/Materials/MI_Ash_Lehm",
+  "/Game/Ash/Items/Resources/SM_AshClay",
+  "/Game/Ash/Items/Resources/SM_AshHolz_Esche",
+  "/Game/Ash/Items/Resources/SM_AshHolz_Hart",
+  "/Game/Ash/Items/Resources/SM_AshHolz_Weich",
+  "/Game/Ash/Items/Shared/Materials/M_AshTierTint",
+  "/Game/Ash/Items/Siegelkette/MI_Siegelkette_Leder",
+  "/Game/Ash/Items/Siegelkette/MI_Siegelkette_Metall",
+  "/Game/Ash/Items/Siegelkette/SM_AshSiegelkette_001",
+  "/Game/Ash/Items/Siegelkette/Textures/T_Siegelkette_D",
+  "/Game/Ash/Items/Siegelkette/Textures/T_Siegelkette_E",
+  "/Game/Ash/Items/Siegelkette/Textures/T_Siegelkette_Leder_D",
+  "/Game/Ash/Items/Siegelkette/Textures/T_Siegelkette_M",
+  "/Game/Ash/Items/Siegelkette/Textures/T_Siegelkette_N",
+  "/Game/Ash/Items/Siegelkette/Textures/T_Siegelkette_R",
+  "/Game/Ash/Items/Spear/SM_AshSpear_Wood_001",
+  "/Game/Ash/Items/Steel/MI_AshSteel_Axe",
+  "/Game/Ash/Items/Steel/MI_AshSteel_Hammer",
+  "/Game/Ash/Items/Steel/MI_AshSteel_Hoe",
+  "/Game/Ash/Items/Steel/MI_AshSteel_Ingot",
+  "/Game/Ash/Items/Steel/MI_AshSteel_Knife",
+  "/Game/Ash/Items/Steel/MI_AshSteel_Lump",
+  "/Game/Ash/Items/Steel/MI_AshSteel_PickAxe",
+  "/Game/Ash/Items/Steel/MI_AshSteel_Shovel",
+  "/Game/Ash/Items/Steel/SM_AshSteelAxe",
+  "/Game/Ash/Items/Steel/SM_AshSteelHammer",
+  "/Game/Ash/Items/Steel/SM_AshSteelHoe",
+  "/Game/Ash/Items/Steel/SM_AshSteelIngot",
+  "/Game/Ash/Items/Steel/SM_AshSteelKnife",
+  "/Game/Ash/Items/Steel/SM_AshSteelLump",
+  "/Game/Ash/Items/Steel/SM_AshSteelPickAxe",
+  "/Game/Ash/Items/Steel/SM_AshSteelShovel",
+  "/Game/Ash/Items/SteelHatchet/SM_AshSteelHatchet_Handle",
+  "/Game/Ash/Items/SteelKnife/SM_AshSteelKnife_Handle",
+  "/Game/Ash/Items/SteelPickaxe/SM_AshSteelPickaxe_Handle",
+  "/Game/Ash/Items/SteelSword/MI_AshSteelSword",
+  "/Game/Ash/Items/SteelSword/SM_AshSteelSword",
+  "/Game/Ash/Items/SteelSword/T_AshSteelSword_D",
+  "/Game/Ash/Items/SteelSword/T_AshSteelSword_N",
+  "/Game/Ash/Items/SteelSword/T_AshSteelSword_PBR",
+  "/Game/Ash/Items/StonePickaxe/SM_AshStonePickaxe_Handle",
+  "/Game/Ash/Items/Torch/MI_AshTorch_Holz",
+  "/Game/Ash/Items/Torch/MI_AshTorch_Stoff",
+  "/Game/Ash/Items/Torch/MI_AshTorch_StoffBrand",
+  "/Game/Ash/Items/Torch/SM_AshTorch_001",
+  "/Game/Ash/Items/Torch/SM_AshTorch_Burning_001",
+  "/Game/Ash/Items/Torch/Textures/T_AshTorch_ClothBurnt_D",
+  "/Game/Ash/Items/Torch/Textures/T_AshTorch_ClothBurnt_E",
+  "/Game/Ash/Items/Torch/Textures/T_AshTorch_Cloth_D",
+  "/Game/Ash/Items/Torch/Textures/T_AshTorch_Wood_D",
+  "/Game/Ash/Items/WoodSword/MI_AshWoodSword",
+  "/Game/Ash/Items/WoodSword/SM_AshWoodSword",
+  "/Game/Ash/Items/WoodSword/T_AshWoodSword_D",
+  "/Game/Ash/Items/WoodSword/T_AshWoodSword_N",
+  "/Game/Ash/Items/WoodSword/T_AshWoodSword_PBR",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ammo_Arrow",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ammo_Arrow_Iron",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ammo_Arrow_Steel",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ammo_Arrow_Wood",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Bandage",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Bedroll",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Beeswax",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Berries",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Berries_Blueberry",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Berries_Raspberry",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Bone",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Bow_Hunter",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Bow_Legend",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_AlchemyTable",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Anvil",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_BeeSkep",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Bellows",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Ceiling",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_CharcoalKiln",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_ChestMedium",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_CookingPot",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Door",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_DoorArc",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_DoorFrame",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_DoorFrameArc",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Fence",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Foundation",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Grindstone",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Larder",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_MasonBench",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Pillar",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_PillarBeam1",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_PillarBeam2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_Border",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_Ceiling",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_Door",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_DoorFrame",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_Fence",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_Fence2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_Foundation",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_Pillar",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_PillarBeam1",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_PillarBeam2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_Ramp",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RampDouble",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RampHalf",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_Roof",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_Roof2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RoofCornerIn",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RoofCornerIn2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RoofCornerOut",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RoofCornerOut2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RoofEnd_L",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RoofEnd_R",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RoofOverhang",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RoofOverhang2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RoofTriangle",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RoofTriangle2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RoofTriangleInv",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_RoofTriangleInv2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_Stairs",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_StairsDouble",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_StairsHalf",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_StairsRailing",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_StairsRailingDouble",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_StairsRailingDouble2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_StairsRailingHalf",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_StairsRailingHalf2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_TimberFrame",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_TriangleCeiling",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_TriangleFoundation",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_TriangleWall_Left",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_TriangleWall_Right",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_Wall",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_Wall2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_Window",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_WindowFrame",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Prim_WindowFrame2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_QuenchTrough",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Ramp",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_RampDouble",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_RampHalf",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Roof",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_RoofCornerIn",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_RoofCornerOut",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_RoofEnd_L",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_RoofEnd_R",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_RoofOverhang",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_RoofTriangle",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_RoofTriangleInv",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stairs",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_StairsDouble",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_StairsHalf",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_StairsRailing",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_StairsRailingDouble",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_StairsRailingHalf",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Border1",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Border2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Ceiling",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Door",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_DoorArc",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_DoorFrame",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_DoorFrameArc",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Fence",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Foundation",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Pillar",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Pillar2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_PillarBeam1",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_PillarBeam2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Ramp",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_RampDouble",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_RampHalf",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Roof",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_RoofCornerIn",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_RoofCornerOut",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_RoofEnd_L",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_RoofEnd_R",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_RoofOverhang",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_RoofTriangle",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_RoofTriangleInv",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Stairs",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_StairsHalf",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_StairsLong",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_StairsRailing",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_StairsRailingHalf",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_StairsRailingLong",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_TimberFrame",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_TriangleCeiling",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_TriangleFoundation",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_TriangleWall_Left",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_TriangleWall_Right",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Wall",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_Window",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_WindowFrame",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_WindowFrameArc",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_WindowShutterArc_L",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stone_WindowShutterArc_R",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_TailorBench",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_TanningRack",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_TimberFrame",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_TriangleCeiling",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_TriangleFoundation",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_TriangleWall_Left",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_TriangleWall_Right",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Wall",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Well",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_WindowFrame",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_WindowFrameArc",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_WindowFrameLarge",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_WindowShutter_L",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_WindowShutter_R",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_ZaunTor",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Build_ZaunTor_Stein",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_ClayJug",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_ClayJug_Raw",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Chain_Body",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Chain_Feet",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Chain_Hands",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Chain_Head",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Chain_Legs",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Civil_Body",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Civil_Head",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Civil_Legs",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Leather_Body",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Leather_Feet",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Leather_Hands",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Leather_Head",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Leather_Legs",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Leather_Shoes",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Linen_Body",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Linen_Feet",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Linen_Head",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Linen_Legs",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Paladin_Body",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Paladin_Feet",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Paladin_Hands",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Paladin_Head",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Paladin_Legs",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Rogue_Body",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Rogue_BodyB",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Rogue_Feet",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Rogue_FeetB",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Rogue_Hands",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Rogue_Head",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Rogue_HeadB",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Rogue_HeadMask",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Rogue_Legs",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Wool_Body",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Wool_Feet",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Wool_Head",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Cloth_Wool_Legs",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Copper_Ingot",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Copper_Lump",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Egg_Cooked",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Feather",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Flax",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Food_FishSoup",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Food_Stew",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Food_VegSoup",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Fur",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Handle_Ash",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Handle_Oak",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Handle_Wood",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_HealthPotion_2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_HealthPotion_3",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Hemp",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Herb_Aconite",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Herb_Moss",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Herb_Nettle",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Herb_Yarrow",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_HerbalPotion_3",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Honey",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Iron_Lump",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Copper",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Iron",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Knife_Steel",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Leather",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Linen",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Mushroom_FlyAgaric",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Mushroom_Honey",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Mushroom_Porcini",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Ore_Copper",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_PlantString",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Resin",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Siegelkette",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Sinew",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_StaminaPotion_2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_StaminaPotion_3",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Steel_Ingot",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Steel_Lump",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Stick",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Straw",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Tea_Herbal",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Water_Boiled",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Waterskin",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Wood_Ash",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Wood_Oak",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_Wool",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Bed",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Campfire",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Chest",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_CompostBin",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Decoration_Standing_Torch",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Decoration_Wall_Torch",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Dummy",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_ChickenFeeder",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_CropPlot_Large",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_CropPlot_Medium",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_CropPlot_Small",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_PigFeeder",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_Seeds_Beet",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_Seeds_Cabbage",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_Seeds_Corn",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_Seeds_Pepper",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Farming_Seeds_Pumpkin",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Furnace",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Mannequin",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Mortar",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_PressBarrel",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_StorageChest",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Totem",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_WaterStorage",
+  "/Game/Ash/UI/Icons/T_AshIcon_Building_Workbench",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Ancientknowledge",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Beet",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Cabbage",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Clay",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Coal",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Corn",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Fertilizer",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Fiber",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Flint",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Glass",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_IronIngot",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_IronOre",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Jar",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Plank",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Pumpkin",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Sand",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_ShreddedCorn",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Stone",
+  "/Game/Ash/UI/Icons/T_AshIcon_Component_Wood",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHammer",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHatchet",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperHoe",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_CopperPickaxe",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_IronHammer",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_IronHoe",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_Mallet",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalHatchet",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_MetalPickaxe",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_SharpStone",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_Shovel",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelHammer",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelHatchet",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelHoe",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelPickaxe",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_SteelShovel",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_StoneHatchet",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_StonePickaxe",
+  "/Game/Ash/UI/Icons/T_AshIcon_Tool_StoneShovel",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_BlueDrink",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_Bookofknowledge",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_BurnedMeat",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_CookedFish_1",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_CookedFish_2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_CookedMeat",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_DistilledEssence",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_Egg",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_Fish_1",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_Fish_2",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_FortifiedHerbalDrink",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_HerbalDrink",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_Pepper",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_RawMeat",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_RedDrink",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_WaterJar",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_WateringCan",
+  "/Game/Ash/UI/Icons/T_AshIcon_Weapon_Bow",
+  "/Game/Ash/UI/Icons/T_AshIcon_Weapon_Metal_Axe",
+  "/Game/Ash/UI/Icons/T_AshIcon_Weapon_Sword",
+  "/Game/Ash/UI/Icons/T_AshIcon_Weapon_Sword_Legend",
+  "/Game/Ash/UI/Icons/T_AshIcon_Weapon_Sword_Steel",
+  "/Game/Ash/UI/Icons/T_AshIcon_Weapon_Sword_Wood",
+  "/Game/Ash/UI/Icons/T_AshIcon_Weapon_Torch",
+  "/Game/Ash/UI/Icons/T_AshIcon_Weapon_WoodenSpear",
+  "/Game/Vendor/ArtisanToolsPack/Materials/CopperAxe_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/CopperCarvingKnife_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/CopperHoe_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/CopperIngot_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/CopperLump_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/CopperOre_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/CopperPickaxe_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/CopperRoundedMallet_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/IronAxe_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/IronCarvingKnife_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/IronHammer_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/IronHoe_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/IronIngot_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/IronLump_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/IronOre_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/IronPickaxe_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/IronShovel_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/StoneAxe_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/StoneCarvingKnife_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/StoneOre_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/StonePickAxe_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/StoneShovel_Material",
+  "/Game/Vendor/ArtisanToolsPack/Materials/WoodenMallet_Material",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/CopperAxe_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/CopperCarvingKnife_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/CopperHoe_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/CopperIngot_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/CopperLump_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/CopperOre_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/CopperPickAxe_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/CopperRoundedMallet_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/IronAxe_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/IronCarvingKnife_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/IronHammer_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/IronHoe_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/IronIngot_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/IronLump_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/IronOre_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/IronPickAxe_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/IronShovel_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/StoneAxe_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/StoneCarvingKnife_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/StoneOre_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/StonePickaxe_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/StoneShovel_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Meshes/WoodenMallet_Mesh",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperAxe_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperAxe_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperAxe_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperCarvingKnife_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperCarvingKnife_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperCarvingKnife_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperHoe_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperHoe_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperHoe_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperIngot_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperIngot_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperIngot_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperLump_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperLump_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperLump_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperOre_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperOre_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperOre_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperPickAxe_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperPickAxe_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperPickAxe_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperRoundedMallet_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperRoundedMallet_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/CopperRoundedMallet_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronAxe_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronAxe_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronAxe_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronCarvingKnife_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronCarvingKnife_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronCarvingKnife_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronHammer_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronHammer_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronHammer_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronHoe_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronHoe_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronHoe_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronIngot_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronIngot_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronIngot_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronLump_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronLump_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronLump_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronOre_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronOre_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronOre_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronPickAxe_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronPickAxe_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronPickAxe_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronShovel_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronShovel_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/IronShovel_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/StoneAxe_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/StoneAxe_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/StoneAxe_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/StoneCarvingKnife_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/StoneCarvingKnife_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/StoneCarvingKnife_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/StoneOre_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/StoneOre_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/StoneOre_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/StonePickaxe_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/StonePickaxe_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/StonePickaxe_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/StoneShovel_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/StoneShovel_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/StoneShovel_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/WoodenBranch_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/WoodenBranch_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/WoodenBranch_PBR",
+  "/Game/Vendor/ArtisanToolsPack/Textures/WoodenMallet_BaseColor",
+  "/Game/Vendor/ArtisanToolsPack/Textures/WoodenMallet_Normal",
+  "/Game/Vendor/ArtisanToolsPack/Textures/WoodenMallet_PBR",
+  "/Game/Vendor/B3D/Models/FirewoodBCP01/1_High/Material_Instance/MI_FirewoodBlackCherryPieces01",
+  "/Game/Vendor/B3D/Models/FirewoodBCP01/1_High/Textures/T_FirewoodBlackCherryPieces01_4K_B",
+  "/Game/Vendor/B3D/Models/FirewoodBCP01/1_High/Textures/T_FirewoodBlackCherryPieces01_4K_N",
+  "/Game/Vendor/B3D/Models/FirewoodBCP01/1_High/Textures/T_FirewoodBlackCherryPieces01_4K_ORM",
+  "/Game/Vendor/B3D/_Shared_Assets/Material/M_B3D_Base",
+  "/Game/Vendor/B3D/_Shared_Assets/Material/T_B3D_Grid_ALBEDO",
+  "/Game/Vendor/B3D/_Shared_Assets/Material/T_B3D_Grid_NORMAL",
+  "/Game/Vendor/B3D/_Shared_Assets/Material/T_B3D_Grid_ORM",
+  "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/ArcheryTarget_01/NewArcheryTarget_01/MI_Wood",
+  "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/ArcheryTarget_01/NewArcheryTarget_01/T_WoodenPillar_Albedo",
+  "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/ArcheryTarget_01/NewArcheryTarget_01/T_WoodenPillar_Normal",
+  "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/MI_ArrowSteel_01",
+  "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/MI_ArrowWood",
+  "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/MI_Feather",
+  "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/T_Feather_N",
+  "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/T_Feather_O",
+  "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/T_Steel_Base_D",
+  "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/T_Steel_N",
+  "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Arrow/T_Wood_04_D",
+  "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Jars/MI_HoneyJar",
+  "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Jars/MI_WaterJug",
+  "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Jars/S_HoneyJar",
+  "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Jars/S_WaterJug",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Functions/Features/MF_ParallaxOcclusionMapping",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Functions/Features/MF_ReduceTiling2d",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Functions/General/MF_LocalAlignedTexture",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Functions/General/MF_LocalAlignedTexture_Normals",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Functions/General/MF_LocalAlignedTexture_Simple",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Functions/General/MF_RandomOffset",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Functions/General/MF_WorldAlignedTexture",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Functions/MF_BaseMap",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Functions/MF_BlendMask",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Functions/MF_Damage",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Functions/MF_DeriveRoughness",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Functions/MF_Emissive",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Functions/MF_OverlayMap",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/M_MasterMaterial",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Textures/Clay/Clay_01/T_Clay_01_D",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Textures/Clay/Clay_01/T_Clay_01_N",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Textures/Generic/T_Black_D",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Textures/Generic/T_Default_N",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Textures/Generic/T_Perlin_Noise_M",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Textures/Generic/T_White_D",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Textures/Wood/Wood_01/T_Wood_01_D",
+  "/Game/Vendor/Brushify/DesignPacks/MasterMaterial/Textures/Wood/Wood_04/T_Wood_04_N",
+  "/Game/Vendor/Brushify/Materials/Functions/MF_BaseTextures",
+  "/Game/Vendor/Brushify/Materials/Functions/MF_BiomeEffects",
+  "/Game/Vendor/Brushify/Materials/Functions/MF_DetailMapping",
+  "/Game/Vendor/Brushify/Materials/Functions/MF_DetailShadows",
+  "/Game/Vendor/Brushify/Materials/Functions/MF_DistanceFade",
+  "/Game/Vendor/Brushify/Materials/Functions/MF_DistanceShrink",
+  "/Game/Vendor/Brushify/Materials/Functions/MF_Height",
+  "/Game/Vendor/Brushify/Materials/Functions/MF_PBR",
+  "/Game/Vendor/Brushify/Materials/Functions/MF_Tiling",
+  "/Game/Vendor/Brushify/Materials/Landscape/Functions/Features/MF_ObjectBlending",
+  "/Game/Vendor/Brushify/Materials/Landscape/Functions/RVT/MF_RVT_Blending",
+  "/Game/Vendor/Brushify/Materials/Landscape/Functions/RVT/VirtualTextures/VT_Height_Example",
+  "/Game/Vendor/Brushify/Materials/Landscape/Functions/RVT/VirtualTextures/VT_Landscape_Example",
+  "/Game/Vendor/Brushify/Materials/Landscape/Textures/Cliffs/T_CliffSurface_Snow_D",
+  "/Game/Vendor/Brushify/Materials/Landscape/Textures/Grass/T_Grass_D",
+  "/Game/Vendor/Brushify/Materials/Landscape/Textures/Mud/T_Mud_D",
+  "/Game/Vendor/Brushify/Materials/Landscape/Textures/Mud/T_Mud_N",
+  "/Game/Vendor/Brushify/Materials/Landscape/Textures/T_DefaultBlack_D",
+  "/Game/Vendor/Brushify/Materials/Landscape/Textures/T_Default_N",
+  "/Game/Vendor/Brushify/Materials/Landscape/Textures/T_ErosionMask",
+  "/Game/Vendor/Brushify/Materials/M_Foliage_Master",
+  "/Game/Vendor/Brushify/Materials/M_NearMesh_Master",
+  "/Game/Vendor/Brushify/Materials/Wind/MF_DirectionalWind",
+  "/Game/Vendor/Brushify/Materials/Wind/MF_GlobalWind",
+  "/Game/Vendor/Brushify/Materials/Wind/MF_TrunkSway",
+  "/Game/Vendor/Brushify/Materials/Wind/MPC_Wind",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Material_Instances/MI_Egg",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Material_Instances/MI_Egg_Shell",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Material_Instances/MI_Mug",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Materials/M_Base",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Meshes/SM_Mug_Full",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Textures/T_Bottle_01_AO_R_MT",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Textures/T_Bottle_01_BC",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Textures/T_Bottle_01_N",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Textures/T_Egg_AO_R_MT",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Textures/T_Egg_BC",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Textures/T_Egg_N",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Textures/T_Egg_Shell_AO_R_MT",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Textures/T_Egg_Shell_BC",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Textures/T_Egg_Shell_N",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Textures/T_Mug_AO_R_MT",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Textures/T_Mug_BC",
+  "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Textures/T_Mug_N",
+  "/Game/Vendor/DynamicVolumetricSky/Materials/MaterialFunctions/MF_Distance",
+  "/Game/Vendor/DynamicVolumetricSky/Materials/MaterialFunctions/MF_Snow",
+  "/Game/Vendor/DynamicVolumetricSky/Materials/MaterialFunctions/MF_SnowandRain",
+  "/Game/Vendor/DynamicVolumetricSky/Materials/MaterialFunctions/MF_TexDistance",
+  "/Game/Vendor/DynamicVolumetricSky/Materials/MaterialFunctions/MPC_SnowandRain",
+  "/Game/Vendor/DynamicVolumetricSky/Textures/Cloud/T_WeatherNoise",
+  "/Game/Vendor/DynamicVolumetricSky/Textures/Weather/T_FLSnowNormal",
+  "/Game/Vendor/DynamicVolumetricSky/Textures/Weather/T_FLSnowRoughness",
+  "/Game/Vendor/DynamicVolumetricSky/Textures/Weather/T_RainEffect",
+  "/Game/Vendor/DynamicVolumetricSky/Textures/Weather/T_RippleNormal",
+  "/Game/Vendor/DynamicVolumetricSky/Textures/Weather/T_SLSnowNormal",
+  "/Game/Vendor/DynamicVolumetricSky/Textures/Weather/T_SLSnowRoughness",
+  "/Game/Vendor/DynamicVolumetricSky/Textures/Weather/T_SnowDiff",
+  "/Game/Vendor/DynamicVolumetricSky/Textures/Weather/T_WaveNormal",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Materials/Instances/Food/MI_FishnMeat_01a",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Materials/Instances/Food/MI_FoodBag_01a",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Materials/Master/M_MasterORM",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Materials/MaterialFunctions/BaseLayer/MF_BaseLayerAdjustment",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Materials/MaterialFunctions/BaseLayer/MF_BaseLayerTextures",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Materials/MaterialFunctions/MF_MacroBreaking",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Materials/MaterialFunctions/MF_NormalTweak",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/FishnMeat/SM_Fish_01a",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/FishnMeat/SM_Fish_01c",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Textures/TT_FoodSeed_01a/T_FoodSeed_01a_A",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Textures/TT_FoodSeed_01a/T_FoodSeed_01a_N",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Textures/TT_FoodSeed_01a/T_FoodSeed_01a_ORM",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Textures/TX_FishnMeat_01a/T_FishnMeat_01a_A",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Textures/TX_FishnMeat_01a/T_FishnMeat_01a_N",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Textures/TX_FishnMeat_01a/T_FishnMeat_01a_ORM",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Textures/TX_FoodBag_01a/T_FoodBag_01a_A",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Textures/TX_FoodBag_01a/T_FoodBag_01a_N",
+  "/Game/Vendor/HouseForge_01/Viking_Village_Props/Textures/TX_FoodBag_01a/T_FoodBag_01a_ORM",
+  "/Game/Vendor/Longsword/Longsword/PA_Longsword",
+  "/Game/Vendor/Longsword/Longsword/SKEL_Longsword",
+  "/Game/Vendor/Longsword/Longsword/SK_Longsword",
+  "/Game/Vendor/Longsword/Materials/MI_LongswordCustomized",
+  "/Game/Vendor/Longsword/Materials/M_LongswordCustomized",
+  "/Game/Vendor/Longsword/Textures/Masks/T_BladeEmissiveMask",
+  "/Game/Vendor/Longsword/Textures/Masks/T_Blade_GemMask",
+  "/Game/Vendor/Longsword/Textures/Masks/T_DecorationMask",
+  "/Game/Vendor/Longsword/Textures/Masks/T_Noise_Wf4",
+  "/Game/Vendor/Longsword/Textures/Masks/T_PartsMask",
+  "/Game/Vendor/Longsword/Textures/T_LongSword_low_LongSword_BaseColor_sRGB",
+  "/Game/Vendor/Longsword/Textures/T_LongSword_low_LongSword_Emissive_sRGB",
+  "/Game/Vendor/Longsword/Textures/T_LongSword_low_LongSword_Normal_Raw",
+  "/Game/Vendor/Longsword/Textures/T_LongSword_low_LongSword_OcclusionRoughnessMetallic_Raw",
+  "/Game/Vendor/MAEOakForest/Materials/Environments/Instances/MI_Small_Rock_c",
+  "/Game/Vendor/MedievalAlchemist/Materials/Master/MAT_Basic_Alpha",
+  "/Game/Vendor/MedievalAlchemist/Materials/Master/MAT_Glassware",
+  "/Game/Vendor/MedievalAlchemist/Materials/Master/MAT_Glassware_Liquid",
+  "/Game/Vendor/MedievalAlchemist/Materials/Master/MAT_Signs",
+  "/Game/Vendor/MedievalAlchemist/Materials/Master/MAT_Subsurface_Alpha_Dithered",
+  "/Game/Vendor/MedievalAlchemist/Materials/Meshspecific/MI_Glassware_001_Change_This_And_The_Rest_Will_Follow",
+  "/Game/Vendor/MedievalAlchemist/Materials/Meshspecific/MI_Glassware_003",
+  "/Game/Vendor/MedievalAlchemist/Materials/Meshspecific/MI_Glassware_004",
+  "/Game/Vendor/MedievalAlchemist/Materials/Meshspecific/MI_Glassware_005",
+  "/Game/Vendor/MedievalAlchemist/Materials/Meshspecific/MI_Glassware_007",
+  "/Game/Vendor/MedievalAlchemist/Materials/Meshspecific/MI_Glassware_Liquid_001",
+  "/Game/Vendor/MedievalAlchemist/Materials/Meshspecific/MI_Jar_lid_001",
+  "/Game/Vendor/MedievalAlchemist/Materials/Meshspecific/MI_Paper_Tags_001",
+  "/Game/Vendor/MedievalAlchemist/Materials/Meshspecific/MI_Tags_001",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_0_Tech_Blank_Normal",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_0_Tech_Clouds_004",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Glassware_001_C",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Glassware_001_N",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Glassware_001_S",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Glassware_003_C",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Glassware_003_N",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Glassware_003_S",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Glassware_004_C",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Glassware_004_N",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Glassware_004_S",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Glassware_005_C",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Glassware_005_N",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Glassware_005_S",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Glassware_007_C",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Glassware_007_N",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Glassware_007_S",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Jar__case_001_C",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Jar__case_001_N",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Jar__case_001_S",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Paper_Tags_001_C",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Paper_Tags_001_N",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Paper_Tags_001_S",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Stucco_001_C",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Stucco_001_N",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Stucco_001_S",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Tags_001_C",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Tags_001_N",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Tags_001_S",
+  "/Game/Vendor/MedievalAlchemist/Textures/T_Wood_Detailmap_001_N",
+  "/Game/Vendor/MedievalGameEnvironment/Materials/Functions/MF_Alebdo",
+  "/Game/Vendor/MedievalGameEnvironment/Materials/Functions/MF_Fuzz",
+  "/Game/Vendor/MedievalGameEnvironment/Materials/Functions/MF_NormalStrength",
+  "/Game/Vendor/MedievalGameEnvironment/Materials/Functions/MF_Roughness",
+  "/Game/Vendor/MedievalGameEnvironment/Materials/Functions/MF_UVManip",
+  "/Game/Vendor/MedievalGameEnvironment/Materials/Masters/BaseTextures/T_Default_A",
+  "/Game/Vendor/MedievalGameEnvironment/Materials/Masters/BaseTextures/T_Default_Gray",
+  "/Game/Vendor/MedievalGameEnvironment/Materials/Masters/BaseTextures/T_Default_N",
+  "/Game/Vendor/MedievalGameEnvironment/Materials/Masters/M_CutoutMaster",
+  "/Game/Vendor/MedievalGameEnvironment/Materials/Masters/M_StandardMaster",
+  "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBowls/MI_WoodenBowls",
+  "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBowls/SM_WoodenBowls_00",
+  "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBowls/T_WoodenBowls_A",
+  "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBowls/T_WoodenBowls_N",
+  "/Game/Vendor/MedievalGameEnvironment/Megascans/3D_Assets/WoodenBowls/T_WoodenBowls_RMF",
+  "/Game/Vendor/MedievalGameEnvironment/Meshes/Arrow/MI_Arrow",
+  "/Game/Vendor/MedievalGameEnvironment/Meshes/Arrow/T_Arrow_A",
+  "/Game/Vendor/MedievalGameEnvironment/Meshes/Arrow/T_Arrow_N",
+  "/Game/Vendor/MedievalGameEnvironment/Meshes/Arrow/T_Arrow_O",
+  "/Game/Vendor/MedievalGameEnvironment/Meshes/Arrow/T_Arrow_RMF",
+  "/Game/Vendor/Modular_MedievalTown_WI/Materials/M_MasterBase",
+  "/Game/Vendor/Modular_MedievalTown_WI/Materials/Materialnstances/MI_BurlapBag_Dirty",
+  "/Game/Vendor/Modular_MedievalTown_WI/Textures/T_BurlapBag_Dirty_BaseColor",
+  "/Game/Vendor/Modular_MedievalTown_WI/Textures/T_BurlapBag_Dirty_Normal",
+  "/Game/Vendor/Modular_MedievalTown_WI/Textures/T_BurlapBag_Dirty_OcclusionRoughnessMetallic",
+  "/Game/Vendor/Modular_MedievalTown_WI/Textures/T_Chair_2_Wood_017_OcclusionRoughnessMetallic",
+  "/Game/Vendor/Modular_MedievalTown_WI/Textures/T_Chair_3_Chair_Normal",
+  "/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/Materials/MI_xiwkeab",
+  "/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/StaticMeshes/SM_xiwkeab_tier_1",
+  "/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/Textures/T_xiwkeab_4k_B",
+  "/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/Textures/T_xiwkeab_4k_N",
+  "/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/Textures/T_xiwkeab_4k_ORM",
+  "/Game/Vendor/ScavengersLootPack/Materials/MI_Meat",
+  "/Game/Vendor/ScavengersLootPack/Materials/M_SSS_Master",
+  "/Game/Vendor/ScavengersLootPack/Materials/SSP_Meat",
+  "/Game/Vendor/ScavengersLootPack/Meshes/Food/SM_Meat",
+  "/Game/Vendor/ScavengersLootPack/Meshes/Food/SM_Meat_02",
+  "/Game/Vendor/ScavengersLootPack/Textures/Food/T_Meat_Albedo",
+  "/Game/Vendor/ScavengersLootPack/Textures/Food/T_Meat_Mask",
+  "/Game/Vendor/ScavengersLootPack/Textures/Food/T_Meat_Norm",
+  "/Game/Vendor/Ship/Food/Material_Instances/Default_Colors/MI_Food_Fish",
+  "/Game/Vendor/Ship/Food/Materials/M_Food_Base",
+  "/Game/Vendor/Ship/Food/Materials/SP_Food",
+  "/Game/Vendor/Ship/Food/Meshes/SM_Food_Fish",
+  "/Game/Vendor/Ship/Food/Textures/Food_Apple/T_Food_Apple_AO_R_MT",
+  "/Game/Vendor/Ship/Food/Textures/Food_Apple/T_Food_Apple_BC",
+  "/Game/Vendor/Ship/Food/Textures/Food_Apple/T_Food_Apple_N",
+  "/Game/Vendor/Ship/Food/Textures/Food_Apple/T_Food_Apple_T",
+  "/Game/Vendor/Ship/Food/Textures/Food_Fish/T_Food_Fish_AO_R_MT",
+  "/Game/Vendor/Ship/Food/Textures/Food_Fish/T_Food_Fish_BC",
+  "/Game/Vendor/Ship/Food/Textures/Food_Fish/T_Food_Fish_N",
+  "/Game/Vendor/Ship/Food/Textures/Food_Fish/T_Food_Fish_T",
+  "/Game/Vendor/Ship/Pirate/Material_Instances/Default_Color/MI_Bottle",
+  "/Game/Vendor/Ship/Pirate/Material_Instances/Default_Color/MI_Pirate_Cork_00",
+  "/Game/Vendor/Ship/Pirate/Materials/M_Base",
+  "/Game/Vendor/Ship/Pirate/Materials/M_Glass",
+  "/Game/Vendor/Ship/Pirate/Textures/Pirate_Barrel_00/T_Pirate_Barrel_00_AO_R_MT",
+  "/Game/Vendor/Ship/Pirate/Textures/Pirate_Barrel_00/T_Pirate_Barrel_00_BC",
+  "/Game/Vendor/Ship/Pirate/Textures/Pirate_Barrel_00/T_Pirate_Barrel_00_N",
+  "/Game/Vendor/Ship/Pirate/Textures/Pirate_Barrel_00/T_Pirate_Barrel_00_T",
+  "/Game/Vendor/Ship/Pirate/Textures/Pirate_Cork_00/T_Pirate_Cork_00_AO_R_MT",
+  "/Game/Vendor/Ship/Pirate/Textures/Pirate_Cork_00/T_Pirate_Cork_00_BC",
+  "/Game/Vendor/Ship/Pirate/Textures/Pirate_Cork_00/T_Pirate_Cork_00_N",
+  "/Game/Vendor/Ship/Pirate/Textures/Pirate_Cork_00/T_Pirate_Cork_00_T",
+  "/Game/Vendor/Sketchfab/bow_arrow/03_-_Default",
+  "/Game/Vendor/Sketchfab/bow_arrow/Textures/bow_DefaultMaterial_AlbedoTransparency",
+  "/Game/Vendor/Sketchfab/bow_arrow/Textures/bow_DefaultMaterial_MetallicSmoothness",
+  "/Game/Vendor/Sketchfab/bow_arrow/Textures/bow_DefaultMaterial_Normal",
+  "/Game/Vendor/Sketchfab/cool_bow/cool_bow/Materials/main",
+  "/Game/Vendor/Sketchfab/medieval_water_bag/medieval_water_bag/Materials/lambert1",
+  "/Game/Vendor/Sketchfab/medieval_water_bag/medieval_water_bag/StaticMeshes/medieval_water_bag",
+  "/Game/Vendor/Sketchfab/primal_hunter/Feather",
+  "/Game/Vendor/Sketchfab/primal_hunter/Feather_Turkey_D",
+  "/Game/Vendor/Sketchfab/primal_hunter/Feather_Turkey_Opac",
+  "/Game/Vendor/Sketchfab/primal_hunter/Rope",
+  "/Game/Vendor/Sketchfab/primal_hunter/Stick",
+  "/Game/Vendor/Sketchfab/primal_hunter/Textures/Feather_Turkey_N",
+  "/Game/Vendor/Sketchfab/primal_hunter/Textures/Feather_Turkey_R",
+  "/Game/Vendor/Sketchfab/primal_hunter/Textures/Rope_D",
+  "/Game/Vendor/Sketchfab/primal_hunter/Textures/Rope_N",
+  "/Game/Vendor/Sketchfab/primal_hunter/Textures/Rope_R",
+  "/Game/Vendor/Sketchfab/primal_hunter/Textures/WoodStick_D",
+  "/Game/Vendor/Sketchfab/primal_hunter/Textures/WoodStick_N",
+  "/Game/Vendor/Sketchfab/primal_hunter/Textures/WoodStick_R",
+  "/Game/Vendor/UltimateFarming/Materials/MI_Beehive",
+  "/Game/Vendor/UltimateFarming/Materials/MI_Cabbage_Leafs",
+  "/Game/Vendor/UltimateFarming/Materials/MI_Corn_Fruit",
+  "/Game/Vendor/UltimateFarming/Materials/MI_GH_Props_A_02",
+  "/Game/Vendor/UltimateFarming/Materials/MI_Pepper_Fruit",
+  "/Game/Vendor/UltimateFarming/Materials/MI_Pumpkin_Fruit",
+  "/Game/Vendor/UltimateFarming/Materials/MI_Turnip_Fruit",
+  "/Game/Vendor/UltimateFarming/Materials/MasterMaterials/M_Foliage",
+  "/Game/Vendor/UltimateFarming/Materials/MasterMaterials/M_Fruits",
+  "/Game/Vendor/UltimateFarming/Materials/MasterMaterials/M_Hardsurface",
+  "/Game/Vendor/UltimateFarming/Materials/MaterialFunctions/MF_Foliage",
+  "/Game/Vendor/UltimateFarming/Materials/MaterialFunctions/MF_Plant_Disease",
+  "/Game/Vendor/UltimateFarming/Materials/MaterialFunctions/MF_Player_Interraction",
+  "/Game/Vendor/UltimateFarming/Materials/MaterialFunctions/MF_Wind",
+  "/Game/Vendor/UltimateFarming/Materials/MaterialFunctions/MF_Wind_Gust",
+  "/Game/Vendor/UltimateFarming/Materials/MaterialParameterCollections/MPC_Disease",
+  "/Game/Vendor/UltimateFarming/Materials/MaterialParameterCollections/MPC_Wind",
+  "/Game/Vendor/UltimateFarming/Meshes/SM_Beehive_Frame_Full",
+  "/Game/Vendor/UltimateFarming/Meshes/SM_GreenHouse_Watercan",
+  "/Game/Vendor/UltimateFarming/Meshes/SM_Pepper",
+  "/Game/Vendor/UltimateFarming/Textures/Greenhouse/T_Props_A_BaseColor",
+  "/Game/Vendor/UltimateFarming/Textures/Greenhouse/T_Props_A_Normal",
+  "/Game/Vendor/UltimateFarming/Textures/Greenhouse/T_Props_A_ORM",
+  "/Game/Vendor/UltimateFarming/Textures/T_Atlas_06_Basecolor",
+  "/Game/Vendor/UltimateFarming/Textures/T_Atlas_06_Normal",
+  "/Game/Vendor/UltimateFarming/Textures/T_Atlas_06_ORMSS",
+  "/Game/Vendor/UltimateFarming/Textures/T_Beehive_Basecolor",
+  "/Game/Vendor/UltimateFarming/Textures/T_Beehive_Normal",
+  "/Game/Vendor/UltimateFarming/Textures/T_Beehive_ORM",
+  "/Game/Vendor/UltimateFarming/Textures/T_Dummy_Basecolor",
+  "/Game/Vendor/UltimateFarming/Textures/T_Dummy_Normal",
+  "/Game/Vendor/UltimateFarming/Textures/T_Dummy_ORMSS",
+  "/Game/Vendor/UltimateFarming/Textures/T_FruitAtlas_01_Basecolor",
+  "/Game/Vendor/UltimateFarming/Textures/T_FruitAtlas_01_Normal",
+  "/Game/Vendor/UltimateFarming/Textures/T_FruitAtlas_01_ORM",
+  "/Game/Vendor/UltimateFarming/Textures/T_FruitAtlas_03_Basecolor",
+  "/Game/Vendor/UltimateFarming/Textures/T_FruitAtlas_03_Normal",
+  "/Game/Vendor/UltimateFarming/Textures/T_FruitAtlas_03_ORM",
+  "/Game/Vendor/UltimateFarming/Textures/T_FruitAtlas_06_Basecolor",
+  "/Game/Vendor/UltimateFarming/Textures/T_FruitAtlas_06_Normal",
+  "/Game/Vendor/UltimateFarming/Textures/T_FruitAtlas_06_ORM",
+  "/Game/Vendor/UltimateFarming/Textures/T_FruitAtlas_07_Basecolor",
+  "/Game/Vendor/UltimateFarming/Textures/T_FruitAtlas_07_Normal",
+  "/Game/Vendor/UltimateFarming/Textures/T_FruitAtlas_07_ORM",
+  "/Game/Vendor/UltimateFarming/Textures/T_Mask",
+  "/Game/Vendor/UltimateFarming/Textures/T_WindNoise",
+  "/Game/Vendor/Weapon_Pack/Mesh/Weapons/Weapons_Kit/SM_GreatAxe",
+  "/Game/Vendor/Weapon_Pack/Mesh/Weapons/Weapons_Kit/SM_Sword"
+ ],
+ "esrpg": {
+  "Ammo_Bolt": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Bolt_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Bolt"
+  ],
+  "Ammo_Worms": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Fishing/SM_Worms",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Worms"
+  ],
+  "Ash_Bedroll": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Bed_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_Blueprint_Bed_001"
+  ],
+  "Ash_Berries": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Banana_001"
+  ],
+  "Ash_Berries_Blueberry": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Banana_001"
+  ],
+  "Ash_Berries_Raspberry": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Banana_001"
+  ],
+  "Ash_Build_AlchemyTable": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Anvil": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_BeeSkep": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Bellows": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Ceiling": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_CharcoalKiln": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_ChestMedium": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_CookingPot": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Door": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_DoorArc": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_DoorFrame": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_DoorFrameArc": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Fence": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Foundation": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Grindstone": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Larder": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_MasonBench": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Pillar": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_PillarBeam1": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_PillarBeam2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_Border": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_Ceiling": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_Door": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_DoorFrame": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_Fence": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_Fence2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_Foundation": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_Pillar": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_PillarBeam1": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_PillarBeam2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_Ramp": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_RampDouble": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_RampHalf": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_Roof": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_Roof2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_RoofCornerIn": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_RoofCornerIn2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_RoofCornerOut": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_RoofCornerOut2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_RoofEnd_L": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_RoofEnd_R": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_RoofOverhang": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_RoofOverhang2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_RoofTriangle": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_RoofTriangle2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_RoofTriangleInv": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_RoofTriangleInv2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_Stairs": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_StairsDouble": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_StairsHalf": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_StairsRailing": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_StairsRailingDouble": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_StairsRailingDouble2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_StairsRailingHalf": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_StairsRailingHalf2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_TimberFrame": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_TriangleCeiling": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_TriangleFoundation": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_TriangleWall_Left": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_TriangleWall_Right": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_Wall": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_Wall2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_Window": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_WindowFrame": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Prim_WindowFrame2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_QuenchTrough": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Ramp": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_RampDouble": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_RampHalf": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Roof": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_RoofCornerIn": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_RoofCornerOut": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_RoofEnd_L": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_RoofEnd_R": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_RoofOverhang": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_RoofTriangle": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_RoofTriangleInv": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stairs": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_StairsDouble": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_StairsHalf": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_StairsRailing": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_StairsRailingDouble": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_StairsRailingHalf": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_Border1": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_Border2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_Ceiling": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_Door": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_DoorArc": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_DoorFrame": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_DoorFrameArc": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_Fence": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_Foundation": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_Pillar": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_PillarBeam1": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_PillarBeam2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_Ramp": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_RampDouble": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_RampHalf": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_Roof": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_RoofCornerIn": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_RoofCornerOut": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_RoofEnd_L": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_RoofEnd_R": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_RoofOverhang": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_RoofTriangle": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_RoofTriangleInv": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_Stairs": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_StairsHalf": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_StairsLong": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_StairsRailing": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_StairsRailingHalf": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_StairsRailingLong": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_TimberFrame": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_TriangleCeiling": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_TriangleFoundation": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_TriangleWall_Left": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_TriangleWall_Right": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_Wall": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_Window": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_WindowFrame": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_WindowFrameArc": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_WindowShutterArc_L": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Stone_WindowShutterArc_R": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_TailorBench": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_TanningRack": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_TimberFrame": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_TriangleCeiling": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_TriangleFoundation": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_TriangleWall_Left": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_TriangleWall_Right": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Wall": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Well": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_WindowFrame": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_WindowFrameArc": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_WindowFrameLarge": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_WindowShutter_L": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_WindowShutter_R": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Zaun": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_ZaunPfosten": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_ZaunPfosten_Stein": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_ZaunTor": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_ZaunTor_Stein": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Build_Zaun_Stein": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Ash_Cloth_Chain_Body": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Chest_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001"
+  ],
+  "Ash_Cloth_Chain_Feet": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002"
+  ],
+  "Ash_Cloth_Chain_Hands": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Gloves_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Gloves_002"
+  ],
+  "Ash_Cloth_Chain_Head": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001"
+  ],
+  "Ash_Cloth_Chain_Legs": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Pants_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_005"
+  ],
+  "Ash_Cloth_Civil_Body": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Chest_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001"
+  ],
+  "Ash_Cloth_Civil_Head": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001"
+  ],
+  "Ash_Cloth_Civil_Legs": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Pants_005",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_001"
+  ],
+  "Ash_Cloth_Leather_Body": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Chest_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001"
+  ],
+  "Ash_Cloth_Leather_Feet": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002"
+  ],
+  "Ash_Cloth_Leather_Hands": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Gloves_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Gloves_002"
+  ],
+  "Ash_Cloth_Leather_Head": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001"
+  ],
+  "Ash_Cloth_Leather_Legs": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Pants_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_005"
+  ],
+  "Ash_Cloth_Leather_Shoes": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_005",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_LeatherShoes_001"
+  ],
+  "Ash_Cloth_Linen_Body": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Chest_005",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_TShirt_001"
+  ],
+  "Ash_Cloth_Linen_Feet": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_005",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_LeatherShoes_001"
+  ],
+  "Ash_Cloth_Linen_Head": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001"
+  ],
+  "Ash_Cloth_Linen_Legs": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Pants_005",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_001"
+  ],
+  "Ash_Cloth_Paladin_Body": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Chest_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001"
+  ],
+  "Ash_Cloth_Paladin_Feet": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002"
+  ],
+  "Ash_Cloth_Paladin_Hands": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Gloves_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Gloves_002"
+  ],
+  "Ash_Cloth_Paladin_Head": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001"
+  ],
+  "Ash_Cloth_Paladin_Legs": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Pants_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_005"
+  ],
+  "Ash_Cloth_Rogue_Body": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Chest_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001"
+  ],
+  "Ash_Cloth_Rogue_BodyB": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Chest_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001"
+  ],
+  "Ash_Cloth_Rogue_Feet": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002"
+  ],
+  "Ash_Cloth_Rogue_FeetB": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002"
+  ],
+  "Ash_Cloth_Rogue_Hands": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Gloves_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Gloves_002"
+  ],
+  "Ash_Cloth_Rogue_Head": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001"
+  ],
+  "Ash_Cloth_Rogue_HeadB": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001"
+  ],
+  "Ash_Cloth_Rogue_HeadMask": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001"
+  ],
+  "Ash_Cloth_Rogue_Legs": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Pants_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_005"
+  ],
+  "Ash_Cloth_Wool_Body": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Chest_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001"
+  ],
+  "Ash_Cloth_Wool_Feet": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002"
+  ],
+  "Ash_Cloth_Wool_Head": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001"
+  ],
+  "Ash_Cloth_Wool_Legs": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Pants_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_003"
+  ],
+  "Ash_Feather": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Cloth_001"
+  ],
+  "Ash_Flax": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Fiber_001"
+  ],
+  "Ash_Fur": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Cloth_001"
+  ],
+  "Ash_Hemp": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Fiber_001"
+  ],
+  "Ash_Herb_Aconite": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flowers_Blue_001"
+  ],
+  "Ash_Herb_Moss": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Fiber_001"
+  ],
+  "Ash_Herb_Nettle": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flowers_Red_001"
+  ],
+  "Ash_Herb_Yarrow": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flowers_Blue_001"
+  ],
+  "Ash_Leather": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Cloth_001"
+  ],
+  "Ash_Linen": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Cloth_001"
+  ],
+  "Ash_Mushroom_FlyAgaric": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flowers_Red_001"
+  ],
+  "Ash_Mushroom_Honey": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Banana_001"
+  ],
+  "Ash_Mushroom_Porcini": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Banana_001"
+  ],
+  "Ash_PlantString": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Fiber_001"
+  ],
+  "Ash_Resin": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flowers_Red_001"
+  ],
+  "Ash_Sinew": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Fiber_001"
+  ],
+  "Ash_Straw": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Leaf_001"
+  ],
+  "Ash_Wool": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Cloth_001"
+  ],
+  "Building_Bed": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Bed_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_Blueprint_Bed_001"
+  ],
+  "Building_BuildingPlan": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_BuildingBlueprint"
+  ],
+  "Building_Campfire": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Campfire_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_Blueprint_Campfire_001"
+  ],
+  "Building_Chest": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Chest_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_Blueprint_Chest_001"
+  ],
+  "Building_CompostBin": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_CompostBin_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_Blueprint_CompostBin_001"
+  ],
+  "Building_Decoration_Carpet_001": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Carpet_Item_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Carpet_001"
+  ],
+  "Building_Decoration_Carpet_002": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Carpet_Item_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Carpet_002"
+  ],
+  "Building_Decoration_Carpet_003": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Carpet_Item_003",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Carpet_003"
+  ],
+  "Building_Decoration_Carpet_004": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Carpet_Item_004",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Carpet_004"
+  ],
+  "Building_Decoration_Carpet_005": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Carpet_Item_005",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Carpet_005"
+  ],
+  "Building_Decoration_Carpet_006": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Carpet_Item_006",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Carpet_006"
+  ],
+  "Building_Decoration_Carpet_007": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Carpet_Item_007",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Carpet_007"
+  ],
+  "Building_Decoration_Picture_001": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Paint_001"
+  ],
+  "Building_Decoration_Picture_002": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Paint_002"
+  ],
+  "Building_Decoration_Picture_003": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Paint_003"
+  ],
+  "Building_Decoration_Picture_004": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Paint_004"
+  ],
+  "Building_Decoration_Picture_005": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Paint_005"
+  ],
+  "Building_Decoration_Picture_006": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Paint_006"
+  ],
+  "Building_Decoration_Picture_007": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Paint_007"
+  ],
+  "Building_Decoration_Picture_008": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Paint_008"
+  ],
+  "Building_Decoration_Picture_009": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Paint_009"
+  ],
+  "Building_Decoration_Picture_010": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Paint_010"
+  ],
+  "Building_Decoration_Picture_011": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Paint_011"
+  ],
+  "Building_Decoration_Picture_012": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Paint_012"
+  ],
+  "Building_Decoration_Pot_001": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pot_001"
+  ],
+  "Building_Decoration_Pot_002": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pot_002"
+  ],
+  "Building_Decoration_Pot_003": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Pot_003"
+  ],
+  "Building_Decoration_Shelf_001": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Shelf_001"
+  ],
+  "Building_Decoration_Shelf_002": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Shelf_002"
+  ],
+  "Building_Decoration_Standing_Torch": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001"
+  ],
+  "Building_Decoration_Stool_001": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Stool_001"
+  ],
+  "Building_Decoration_Stool_002": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Stool_002"
+  ],
+  "Building_Decoration_Stool_003": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Stool_003"
+  ],
+  "Building_Decoration_Table_001": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Table_001"
+  ],
+  "Building_Decoration_Table_002": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Table_002"
+  ],
+  "Building_Decoration_Table_003": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Table_003"
+  ],
+  "Building_Decoration_Table_004": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Table_004"
+  ],
+  "Building_Decoration_Wall_Torch": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Scroll_001"
+  ],
+  "Building_Dummy": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Dummy_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_Blueprint_Dummy_001"
+  ],
+  "Building_Farming_ChickenCoop": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_ChickenCoop"
+  ],
+  "Building_Farming_ChickenFeeder": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Building_Farming_CropPlot_Large": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_CropPlot_003",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Item_CropPlot_003"
+  ],
+  "Building_Farming_CropPlot_Medium": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_CropPlot_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Item_CropPlot_002"
+  ],
+  "Building_Farming_CropPlot_Small": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_CropPlot_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Item_CropPlot_001"
+  ],
+  "Building_Farming_Fence_Gate_001": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fence_Gate_1"
+  ],
+  "Building_Farming_Fence_Large_001": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fence_1"
+  ],
+  "Building_Farming_Fence_Large_002": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fence_2"
+  ],
+  "Building_Farming_Fence_Large_003": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fence_3"
+  ],
+  "Building_Farming_Fence_Short_001": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fence_4"
+  ],
+  "Building_Farming_Fence_Short_002": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fence_5"
+  ],
+  "Building_Farming_MudPile": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_MudPile"
+  ],
+  "Building_Farming_PigCoop": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_PigCoop"
+  ],
+  "Building_Farming_PigFeeder": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Building_Furnace": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Furnace_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_Blueprint_Furnace_001"
+  ],
+  "Building_Mannequin": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Building_Metaldoorlock": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Lock_002",
+   "/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_LockItem_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_LockItem_2"
+  ],
+  "Building_Mortar": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Mortar_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_Blueprint_Mortar_001"
+  ],
+  "Building_PressBarrel": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_PressBarrel_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_Blueprint_PressBarrel_001"
+  ],
+  "Building_Simpledoorlock": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Lock_001",
+   "/Game/EasySurvivalRPG/Meshes/Structures/Placeable/SM_LockItem_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_LockItem_1"
+  ],
+  "Building_SpikedWall": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spike_Wall_1"
+  ],
+  "Building_SpikedWall_Fortified": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spike_Wall_2"
+  ],
+  "Building_SpikedWall_Gate": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spike_Gate_Combined"
+  ],
+  "Building_StorageChest": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Chest_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_Blueprint_Chest_002"
+  ],
+  "Building_Totem": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_Totem_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_Blueprint_Totem_001"
+  ],
+  "Building_Trap": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Traps/SK_Trap_Closed_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Trap"
+  ],
+  "Building_WaterStorage": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_BP_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_BP_001"
+  ],
+  "Building_Workbench": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Blueprint_WorkBench_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_Blueprint_WB_001"
+  ],
+  "Component_Ancientknowledge": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_AncientKnowledge_001"
+  ],
+  "Component_BlueFlowers": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flowers_Blue_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_BlueFlowers"
+  ],
+  "Component_Clay": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Clay_001"
+  ],
+  "Component_Coal": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Charcoal_001"
+  ],
+  "Component_Fiber": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Fiber_001"
+  ],
+  "Component_Flint": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flint_001"
+  ],
+  "Component_Fuel": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Fuel_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Fuel"
+  ],
+  "Component_Glass": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Glass_001"
+  ],
+  "Component_GoldIngot": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Ingot_Gold_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Gold_Ingot"
+  ],
+  "Component_GoldPlate": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Plate_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Plate_Gold"
+  ],
+  "Component_HerbalBase": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Liquid_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Liquid"
+  ],
+  "Component_Jar": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Jar_001"
+  ],
+  "Component_Key": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Key_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Key"
+  ],
+  "Component_LockPick": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Lockpick_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Lockpick"
+  ],
+  "Component_Metallock": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_LockChest_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_LockChest"
+  ],
+  "Component_PalmLeaf": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Leaf_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_PalmLeaf"
+  ],
+  "Component_Plank": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Planks_001"
+  ],
+  "Component_RedFlowers": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flowers_Red_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_RedFlowers"
+  ],
+  "Component_Sand": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_SandItem_001"
+  ],
+  "Component_Sulfur": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Sulfur_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Sulfur"
+  ],
+  "Equipment_Backpack_Backpack": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Backpacks/SM_Backpack_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Backpacks/SM_Item_Backpack_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Backpack_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Backpack_2"
+  ],
+  "Equipment_Backpack_Bag": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Backpacks/SM_Backpack_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Backpacks/SM_Item_Backpack_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Backpack_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Backpack_1"
+  ],
+  "Equipment_BigClub": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_TH_Club_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Weapon_TH_Club"
+  ],
+  "Equipment_BluePants": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Pants_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_003",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_OldPants"
+  ],
+  "Equipment_Body": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Chest_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_Jacket"
+  ],
+  "Equipment_DarkLeatherBoots": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_003",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_003",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_DarkLeatherBoots"
+  ],
+  "Equipment_DarkLeatherGloves": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Gloves_003",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Gloves_003",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_DarkLeatherGloves"
+  ],
+  "Equipment_DarkLeatherPants": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Pants_003",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_004",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_DarkLeatherPants"
+  ],
+  "Equipment_ElegantCutlass": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_TH_Sword_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Weapon_TH_ElegantSword"
+  ],
+  "Equipment_Feet": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_004",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_Boots"
+  ],
+  "Equipment_GoldHat": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_003",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_003",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_GoldHat"
+  ],
+  "Equipment_GoldJacket": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Chest_003",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_003",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_GoldChest"
+  ],
+  "Equipment_Head_Bandana1": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_005",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Bandana_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_Bandana_2"
+  ],
+  "Equipment_Head_Bandana2": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_006",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Bandana_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_Bandana_1"
+  ],
+  "Equipment_LightLeatherBoots": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_LightLeatherBoots"
+  ],
+  "Equipment_LightLeatherGloves": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Gloves_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Gloves_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_LightLeatherGloves"
+  ],
+  "Equipment_LightLeatherPants": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Pants_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_005",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_LightLeatherPants"
+  ],
+  "Equipment_MetalHat": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_MetalHat"
+  ],
+  "Equipment_MetalJacket": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Chest_002",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_MetalChest"
+  ],
+  "Equipment_Pants": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Pants_005",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_Pants"
+  ],
+  "Equipment_RopeGloves": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Gloves_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_RopeGloves_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_RopeGloves"
+  ],
+  "Equipment_RopePants": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Pants_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_RopePants"
+  ],
+  "Equipment_RopeShoes": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Boots_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_RopeShoes_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_RopeShoes"
+  ],
+  "Equipment_RoughIronSword": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_TH_Sword_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Weapon_TH_RoughSword"
+  ],
+  "Equipment_WoodenHat": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Dummy/SM_Jess_Dummy_Hat_001",
+   "/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_WoodenHat_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Equip_WoodenHat"
+  ],
+  "RepairKit_Light": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_RepairKit_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_RepairKit_001"
+  ],
+  "Resource_Coins": [
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Gold"
+  ],
+  "Tool_Mallet": [
+   "/Game/EasySurvivalRPG/Blueprints/PhysicalMaterials/PM_Wood"
+  ],
+  "Tool_MetalHatchet": [
+   "/Game/EasySurvivalRPG/Blueprints/PhysicalMaterials/PM_Rock"
+  ],
+  "Usable_Bookofknowledge": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Book_001"
+  ],
+  "Usable_FishingRod": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Fishing/SM_FishingRod_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_FishingRod"
+  ],
+  "Weapon_BoneWeapon_001": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_BoneWeapon_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_BoneWeapon_002"
+  ],
+  "Weapon_BoneWeapon_002": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_BoneWeapon_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_BoneWeapon_001"
+  ],
+  "Weapon_Bone_Hammer": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hammer_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hammer_002"
+  ],
+  "Weapon_Bone_Polearm": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Polearm_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Polearm_002"
+  ],
+  "Weapon_Club_001": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Club_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Club"
+  ],
+  "Weapon_Crossbow": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Crossbow_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Crossbow"
+  ],
+  "Weapon_Crossbow_002": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Crossbow_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_CrossbowBone"
+  ],
+  "Weapon_MetalSpear": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Spear_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Spear_2"
+  ],
+  "Weapon_Metal_Hammer": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Hammer_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Hammer_001"
+  ],
+  "Weapon_Metal_Polearm": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Polearm_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Polearm_001"
+  ],
+  "Weapon_Sword_002": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Sword_002",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Sword_003"
+  ],
+  "Weapon_Sword_003": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Sword_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Sword_001"
+  ],
+  "Weapon_ThrowingBlade": [
+   "/Game/EasySurvivalRPG/Meshes/Props/Throwing/SM_Throwing_Blade_001",
+   "/Game/EasySurvivalRPG/Textures/Icons/T_Icon_Throwing_Blade"
+  ]
+ },
+ "fehlt_quelle": [
+  "/Game/Ash/Items/Food/Corn",
+  "/Game/Ash/Items/Food/Seeds",
+  "/Game/Ash/Items/Food/Turnip",
+  "/Game/Ash/Items/LegendBow",
+  "/Game/Ash/Items/Siegelkette",
+  "/Game/Ash/Items/Siegelkette/Textures",
+  "/Game/Ash/Items/SteelSword",
+  "/Game/Ash/Items/Torch",
+  "/Game/Ash/Items/Torch/Textures",
+  "/Game/Ash/Items/WoodSword",
+  "/Game/Ash/Saved/BogenRig/Legend_Schrift_weg/bow_DefaultMaterial_AlbedoTransparency",
+  "/Game/Ash/Saved/BogenRig/Legend_Schrift_weg/bow_DefaultMaterial_Normal",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ammo_Arrow",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ammo_Arrow_Iron",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ammo_Arrow_Steel",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ammo_Arrow_Wood",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Bandage",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Bedroll",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Beeswax",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Berries",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Berries_Blueberry",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Berries_Raspberry",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Bone",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Bow_Hunter",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Bow_Legend",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_AlchemyTable",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Anvil",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_BeeSkep",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Bellows",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Ceiling",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_CharcoalKiln",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_ChestMedium",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_CookingPot",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Door",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_DoorArc",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_DoorFrame",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_DoorFrameArc",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Fence",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Foundation",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Grindstone",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Larder",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_MasonBench",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Pillar",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_PillarBeam1",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_PillarBeam2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_Border",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_Ceiling",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_Door",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_DoorFrame",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_Fence",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_Fence2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_Foundation",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_Pillar",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_PillarBeam1",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_PillarBeam2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_Ramp",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_RampDouble",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_RampHalf",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_Roof",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_Roof2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_RoofCornerIn",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_RoofCornerIn2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_RoofCornerOut",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_RoofCornerOut2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_RoofEnd_L",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_RoofEnd_R",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_RoofOverhang",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_RoofOverhang2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_RoofTriangle",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_RoofTriangle2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_RoofTriangleInv",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_RoofTriangleInv2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_Stairs",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_StairsDouble",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_StairsHalf",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_StairsRailing",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_StairsRailingDouble",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_StairsRailingDouble2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_StairsRailingHalf",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_StairsRailingHalf2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_TimberFrame",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_TriangleCeiling",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_TriangleFoundation",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_TriangleWall_Left",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_TriangleWall_Right",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_Wall",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_Wall2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_Window",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_WindowFrame",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Prim_WindowFrame2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_QuenchTrough",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Ramp",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_RampDouble",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_RampHalf",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Roof",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_RoofCornerIn",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_RoofCornerOut",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_RoofEnd_L",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_RoofEnd_R",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_RoofOverhang",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_RoofTriangle",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_RoofTriangleInv",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stairs",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_StairsDouble",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_StairsHalf",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_StairsRailing",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_StairsRailingDouble",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_StairsRailingHalf",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_Border1",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_Border2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_Ceiling",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_Door",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_DoorArc",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_DoorFrame",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_DoorFrameArc",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_Fence",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_Foundation",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_Pillar",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_Pillar2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_PillarBeam1",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_PillarBeam2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_Ramp",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_RampDouble",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_RampHalf",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_Roof",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_RoofCornerIn",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_RoofCornerOut",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_RoofEnd_L",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_RoofEnd_R",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_RoofOverhang",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_RoofTriangle",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_RoofTriangleInv",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_Stairs",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_StairsHalf",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_StairsLong",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_StairsRailing",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_StairsRailingHalf",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_StairsRailingLong",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_TimberFrame",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_TriangleCeiling",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_TriangleFoundation",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_TriangleWall_Left",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_TriangleWall_Right",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_Wall",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_Window",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_WindowFrame",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_WindowFrameArc",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_WindowShutterArc_L",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Stone_WindowShutterArc_R",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_TanningRack",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_TimberFrame",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_TriangleCeiling",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_TriangleFoundation",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_TriangleWall_Left",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_TriangleWall_Right",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Wall",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_Well",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_WindowFrame",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_WindowFrameArc",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_WindowFrameLarge",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_WindowShutter_L",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_WindowShutter_R",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_ZaunTor",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Build_ZaunTor_Stein",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_ClayJug",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_ClayJug_Raw",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Chain_Body",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Chain_Feet",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Chain_Hands",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Chain_Head",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Chain_Legs",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Civil_Body",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Civil_Head",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Civil_Legs",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Leather_Body",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Leather_Feet",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Leather_Hands",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Leather_Head",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Leather_Legs",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Leather_Shoes",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Linen_Body",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Linen_Feet",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Linen_Head",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Linen_Legs",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Paladin_Body",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Paladin_Feet",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Paladin_Hands",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Paladin_Head",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Paladin_Legs",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Rogue_Body",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Rogue_BodyB",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Rogue_Feet",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Rogue_FeetB",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Rogue_Hands",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Rogue_Head",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Rogue_HeadB",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Rogue_HeadMask",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Rogue_Legs",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Wool_Body",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Wool_Feet",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Wool_Head",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Cloth_Wool_Legs",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Copper_Ingot",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Copper_Lump",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Egg_Cooked",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Feather",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Flax",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Food_FishSoup",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Food_Stew",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Food_VegSoup",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Fur",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Handle_Ash",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Handle_Oak",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Handle_Wood",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Hemp",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Herb_Aconite",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Herb_Moss",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Herb_Nettle",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Herb_Yarrow",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Honey",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Iron_Lump",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Knife",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Knife_Copper",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Knife_Iron",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Knife_Steel",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Leather",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Linen",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Mushroom_FlyAgaric",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Mushroom_Honey",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Mushroom_Porcini",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Ore_Copper",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_PlantString",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Resin",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Siegelkette",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Sinew",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Steel_Ingot",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Steel_Lump",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Stick",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Straw",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Tea_Herbal",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Water_Boiled",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Waterskin",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Wood_Ash",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Wood_Oak",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Ash_Wool",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Bed",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Campfire",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Chest",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_CompostBin",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Decoration_Standing_Torch",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Decoration_Wall_Torch",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Dummy",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Farming_ChickenFeeder",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Farming_CropPlot_Large",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Farming_CropPlot_Medium",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Farming_CropPlot_Small",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Farming_PigFeeder",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Farming_Seeds_Beet",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Farming_Seeds_Cabbage",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Farming_Seeds_Corn",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Farming_Seeds_Pepper",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Farming_Seeds_Pumpkin",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Furnace",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Mannequin",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Mortar",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_PressBarrel",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_StorageChest",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Totem",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_WaterStorage",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Building_Workbench",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Ancientknowledge",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Beet",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Cabbage",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Clay",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Coal",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Corn",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Fertilizer",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Fiber",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Flint",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Glass",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_IronIngot",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_IronOre",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Jar",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Plank",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Pumpkin",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Sand",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_ShreddedCorn",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Stone",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Component_Wood",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_CopperHammer",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_CopperHatchet",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_CopperHoe",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_CopperPickaxe",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_IronHammer",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_IronHoe",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_Mallet",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_MetalHatchet",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_MetalPickaxe",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_SharpStone",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_Shovel",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_SteelHammer",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_SteelHatchet",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_SteelHoe",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_SteelPickaxe",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_SteelShovel",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_StoneHatchet",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_StonePickaxe",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Tool_StoneShovel",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Usable_Bookofknowledge",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Usable_BurnedMeat",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Usable_CookedFish_1",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Usable_CookedFish_2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Usable_CookedMeat",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Usable_Egg",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Usable_Fish_1",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Usable_Fish_2",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Usable_Pepper",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Usable_RawMeat",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Usable_WateringCan",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Weapon_Bow",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Weapon_Metal_Axe",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Weapon_Sword",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Weapon_Sword_Legend",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Weapon_Sword_Steel",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Weapon_Sword_Wood",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Weapon_Torch",
+  "/Game/Ash/Saved/Icons/T_AshIcon_Weapon_WoodenSpear",
+  "/Game/Ash/Saved/SchwertQuellen/T_AshSteelSword_D",
+  "/Game/Ash/Saved/SchwertQuellen/T_AshSteelSword_N",
+  "/Game/Ash/Saved/SchwertQuellen/T_AshSteelSword_PBR",
+  "/Game/Ash/Saved/SchwertQuellen/T_AshWoodSword_D",
+  "/Game/Ash/Saved/SchwertQuellen/T_AshWoodSword_N",
+  "/Game/Ash/Saved/SchwertQuellen/T_AshWoodSword_PBR",
+  "/Game/Ash/UI/Icons",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_HealthPotion",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_HerbalPotion",
+  "/Game/Ash/UI/Icons/T_AshIcon_Ash_StaminaPotion",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_CookedFish",
+  "/Game/Ash/UI/Icons/T_AshIcon_Usable_Fish",
+  "/Game/Eigenbau/Essen",
+  "/Game/Fab/Quixel_Bow_Wood_01",
+  "/Game/Longsword/Longsword",
+  "/Game/Longsword/Longsword/LongSword_Skeleton",
+  "/Game/Longsword/Materials/MI_LongswordCustomized",
+  "/Game/Longsword/Textures",
+  "/Game/Longsword/Textures/Masks",
+  "/Game/OldAlchimist/Meshes/Mesh_Components/SM_Jar_Lid_001",
+  "/Game/Sketchfab/bow_arrow",
+  "/Game/Sketchfab/bow_arrow/Textures",
+  "/Game/Sketchfab/cool_bow",
+  "/Game/Sketchfab/medieval_water_bag",
+  "/Game/Sketchfab/primal_hunter",
+  "/Game/Sketchfab/primal_hunter/Textures",
+  "/Game/Tools/blender/out/SM_AshSteelSword",
+  "/Game/Tools/blender/out/SM_AshTorch_001",
+  "/Game/Tools/blender/out/SM_AshWoodSword",
+  "/Game/Tools/blender/out/T_AshIcon_Ash_Build_TailorBench",
+  "/Game/Tools/blender/out/flaschen_symbole/T_AshIcon_Usable_WaterJar",
+  "/Game/Tools/blender/out/siegel/SM_AshSiegelkette_001",
+  "/Game/Tools/blender/out/siegel/T_Siegelkette_D",
+  "/Game/Tools/blender/out/siegel/T_Siegelkette_E",
+  "/Game/Tools/blender/out/siegel/T_Siegelkette_Leder_D",
+  "/Game/Tools/blender/out/siegel/T_Siegelkette_M",
+  "/Game/Tools/blender/out/siegel/T_Siegelkette_N",
+  "/Game/Tools/blender/out/siegel/T_Siegelkette_R",
+  "/Game/Tools/blender/out/tex/T_AshTorch_ClothBurnt_D",
+  "/Game/Tools/blender/out/tex/T_AshTorch_ClothBurnt_E",
+  "/Game/Tools/blender/out/tex/T_AshTorch_Cloth_D",
+  "/Game/Tools/blender/out/tex/T_AshTorch_Wood_D",
+  "/Game/Vendor/Quixel_Bow_Wood_01/SM_xiwkeab_tier_1/StaticMeshes/SM_xiwkeab_tier",
+  "/Game/Vendor/Sketchfab/bow_arrow/Textures",
+  "/Game/Vendor/Sketchfab/cool_bow/cool_bow/Textures/cool_bow_texture",
+  "/Game/Vendor/Sketchfab/medieval_water_bag/medieval_water_bag/Textures/medieval_water_bag_texture",
+  "/Game/Vendor/Weapon_Pack/Materials/Weapons/M_WeaponSet"
+ ]
+}
