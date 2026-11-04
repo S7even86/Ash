@@ -118,5 +118,16 @@ Hinweis: `T_UMSELogo` hat in Lobby und Pause vielleicht ein anderes Seitenverhä
 - die Ladebilder `T_Demo_*` (39 Stück in `Art/UI`). Vorher prüfen, ob das Tutorial-Fenster `W_Tutorial` sie nutzt.
 - `T_Dreamriselogo`, `T_Dreamrise_Info_01`, `T_Fablogo_UI`, `T_Discord_UI` (nur in ausgeblendeten Fenstern genutzt), `T_DRProfile_UI`
 
-## Offen
-- Ob UMPS beim Beitritt auch eine Fallschirm-Landung zeigt (`CUE_Parachute` in der Spielfigur, Bild `T_Demo_Parachute`), ist nicht geprüft. Der Play-Lauf in Schritt 5 zeigt es. Gehört das zum „Intro beim Beitritt“, fragt der U3-Chat S7even, bevor er es abschaltet.
+## Nachtrag (Koordinator 05.11. nachts, S7even bestätigt morgen, umkehrbar): Fallschirm-Landung abschalten
+Ein moderner Absprung passt nicht zu Ash. Abschalten, nicht löschen.
+- **Ort:** `/Game/Ash/Core/ThirdPersonCharacter`. Dort stehen „Toggle Parachute Effects“, die Variablen „Parachute Mesh“ und „Parachute Sound“ und der Sockel `ParachuteSocket`. Ein Gegenstand „Parachute“ steht in `DT_ItemData`.
+- **Schritt 3b:**
+  - Im Skript Teil B die Liste der Suchwörter um `("/Game/Ash/Core/ThirdPersonCharacter", "Parachute")` und `("/Game/Ash/Core/SurvivalGamemode", "Parachute")` ergänzen.
+  - Die Stelle suchen, an der der Absprung beginnt, also wo der Spieler in der Luft erscheint und der Fallschirm aufgeht.
+  - Dort abschalten, mit dem kleinsten Eingriff:
+    - Kommt der Absprung über einen Schalter oder eine Variable (zum Beispiel „Spawn with Parachute“ oder eine Fallhöhe), diesen auf aus stellen.
+    - Sonst den Exec-Eingang vor „Toggle Parachute Effects“ trennen und die Kette überbrücken, sodass der Spieler normal auf dem Boden erscheint.
+  - Nichts löschen. Kompilieren, speichern.
+- **Prüfung:** Beim Beitritt erscheint der Spieler am Boden, ohne Fallschirm-Ton und ohne Fallschirm-Modell. Auch der Gast im Koop.
+- **Prüfpunkt L7:** Beitritt in der Testwelt. Erwartet: kein Absprung, kein Fallschirm, der Spieler steht am PlayerStart.
+- **Löschwunsch (später):** Fallschirm-Modelle, Fallschirm-Töne und der Gegenstand „Parachute“ (`SM_Parachute`, `SK_*_Parachute_Backpack`, `CUE_Parachute`, `WAV_Parachute*`, `T_Demo_Parachute`).
