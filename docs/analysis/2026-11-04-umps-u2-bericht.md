@@ -2,7 +2,7 @@
 
 Datum: 2026-11-04 · Bezug: [Übergabe U2](2026-11-04-umps-u2-uebergabe.md), [Bericht U1](2026-11-04-umps-u1-bericht.md), [Entscheidung 0011](../decisions/0011-umps-als-grundlage.md) · Handtest: [Liste](../tests/2026-11-04-umps-u2-handtest.md)
 
-Stand: **gebaut und aufgeräumt, Handtest offen.** Alles in `H:\ASH`, gepusht nach `s7games/Ash` bis `0cf19e9` (Löschen) und einem Nachtrag zu `WIEDERHERSTELLEN.md`.
+Stand: **fertig.** Handtest nach zwei Runden bestanden, 10 von 10 (04.11. spät). Alles in `H:\ASH`, gepusht nach `s7games/Ash` bis `0cf19e9` (Löschen) und einem Nachtrag zu `WIEDERHERSTELLEN.md`.
 
 ## Urteile (Grundlage)
 - Grobe Liste mit 59 Gruppen (Seite ELrjXhrqvTif86z2vSrckP), dann Feinurteile zu 68 Teilen und 12 Fragen (Seite JU9RvGAf1CoMprwbNeQTVC), zuletzt 5 Schlussfragen (TBHAVp2v1YhJESCiX8R4yY) und der Ordner-Plan (WyN2e9dypD7y2y93v1NXds). Alle Antworten liegen in den Datenbanken dieser Seiten.
@@ -82,6 +82,7 @@ Stand: **gebaut und aufgeräumt, Handtest offen.** Alles in `H:\ASH`, gepusht na
 - **Temperatur in UMPS:** Sie wirkt nur, wenn an der Spieler-Komponente „Enable Toxicity“ an ist (die Prüfung sitzt im Gift-Zweig). Jede Karte braucht den Wettermanager. Kleidung, Wetter und Feuer werden gesetzt, aber nicht eingerechnet. Im Koop trifft die Temperatur nur den Gastgeber. Das ist für U6 vermerkt.
 
 ## Fehler
+- **Handtest Runde 1:** 7 von 10. Der Fenstertitel stand als „Ash Ash“ da, weil `ProjectDebugTitleInfo` angehängt wird. Er ist jetzt leer (9f906e7). Esc beendet im Editor das Play, deshalb wird das Pausenmenü im Standalone getestet. Den Dialog hat S7even mit Dave statt Joe geprüft. In Runde 2 passten alle drei.
 - **Editor-Absturz beim Laden der frisch kopierten Testkarte.** Nichts verloren, die Kopie war noch nicht gespeichert. Danach Kopieren und Laden getrennt.
 - **Gebrochene Blueprints nach dem Umbenennen,** bei der Play-Probe gefunden. Mit Umleitungen und Neu-Kompilieren behoben, alle neun kompilieren fehlerfrei.
 - **Fehler aus dem Original:** `BP_AIBase` meldet „Message node SetGlobalTimeDilationForTime must have a valid target“ (Zeitlupe beim Kill). Der Graph ist identisch mit dem Stand aus U1, der Fehler steckt also im Original-UMPS. Deshalb fragt Play bei jedem Start nach („Play in Editor“ klicken). Gehört zu k_zeitlupe in U6.
