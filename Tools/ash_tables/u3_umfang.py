@@ -46,7 +46,7 @@ def raus_grund(k):
     if k.startswith("Quest_"): return "ESRPG-Quest-Gegenstand (Quests kommen nicht mit)"
     if "Spoiled" in k: return "Verderben-Ergebnis (Verderben zurück in U6)"
     if k in GESPERRT: return "gesperrtes Dachteil (hausteile_plan.py GESPERRT)"
-    if k == "Ash_Build_Stall": return "Stall (U6 nach UMPS-Züchten)"
+    if k in ("Ash_Build_Stall", "Ash_Build_Stall_Holz", "Ash_Build_Trog"): return "Stall und Trog (U6 nach UMPS-Züchten)"
     if k == "Ash_Build_Forge": return "Schmiede-Bauteil, in keinem Start-Rezept (prüfen)"
     return None
 

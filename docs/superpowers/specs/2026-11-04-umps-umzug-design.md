@@ -28,7 +28,7 @@ Ash läuft auf UMPS. Aus dem alten Projekt kommen House Forge, die Stationen, di
 |---|---|---|---|
 | U1 | Probe | Kopie von UMPS als eigenes Projekt, Updates eingefroren. Ein Hausteil als UMPS-Gegenstand: herstellen, in die Schnellleiste, mit House Forge setzen, abreißen, speichern, alles bei beiden Spielern. **Entscheidet den Wechsel.** | 2–3 Tage |
 | U2 | Aufräumen und übernehmen | Urteil für jedes UMPS-Teil (Liste unten). „Raus“ wird gelöscht, darunter Baumenü, UMPS-Bauteile und Demo-Karten. Der Kern zieht in Ash-Ordner mit Ash-Namen. Neue Testkarte als Gerüst. | 2–3 Tage |
-| U3a | Gegenstände | Rohstoffe von Ash und UMPS zusammenlegen (Ash-Namen gelten), 435 erreichbare Gegenstände als UMPS-Gegenstände, Stationen mit Rezepten, Startausrüstung. Kleidung nur im Inventar. [Plan](../plans/2026-11-05-u3-umrechnung.md) (S7even 04.11.: U3 geteilt) | 2–3 Tage |
+| U3a | Gegenstände | Rohstoffe von Ash und UMPS zusammenlegen (Ash-Namen gelten), 433 erreichbare Gegenstände als UMPS-Gegenstände, Stationen mit Rezepten, Startausrüstung. Kleidung nur im Inventar. [Plan](../plans/2026-11-05-u3-umrechnung.md) (S7even 04.11.: U3 geteilt) | 2–3 Tage |
 | U3b | Bauen | 123 Hausteile, Aufwerten, Rückgabe beim Abriss, Fahne, Schlafrolle, Kisten, Zäune, Fackeln; Ash-Sonderformen zuletzt. | 3–4 Tage |
 | U4 | Fenster im Ash-Aussehen | Inventar, Herstellen, Schnellleiste, Kiste, Anzeige am Bildschirmrand. Ash-Aufbau und Ash-Stil, angebunden an die UMPS-Daten. Danach fliegen die UMPS-Fenster raus. | 3–5 Tage |
 | U5 | Figur | MetaHuman, Charakter-Erstellung, Kleidung wechselt im Spiel sichtbar, auch im Koop. | 2–4 Tage |

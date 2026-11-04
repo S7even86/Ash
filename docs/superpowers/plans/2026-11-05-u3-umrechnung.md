@@ -16,7 +16,7 @@ Ende jedes Kapitels: Plätze auf der neuen Testkarte, Handtest mit zwei Fenstern
 
 ### Antworten von S7even (Besprechung 04.11. abends)
 1. **Gleiche Rohstoffe in Ash und UMPS: Ash-Namen gelten.** Jeder UMPS-Rohstoff (`Wood`, `WoodenStick`, `Stone`, `Cloth`, `Leather`, `Nails`, `MetalScrap`, `Arrow`, `PurpleBerries`, `WaterBottle`, Samen) wird einem Ash-Rohstoff zugeordnet. Ein Skript stellt danach alle UMPS-Verweise um. Begründung: Ash bleibt fein unterteilt (Holzgruppen) und wird unabhängig. Die genaue Zuordnung legt Claude als Liste vor, S7even nickt sie ab (Aufgabe a1).
-2. **Umfang: nur, was im Spiel erreichbar ist.** Das sind **435 Gegenstände und 432 Rezepte**, darunter 94 Aufwertungen. Quelle der Freischaltung ist `ash_recipe_info.csv` (Start, Beruf, Fund, Fest; „Raus“ bleibt draußen). Was nicht umzieht, steht mit Grund in der [Liste](../../analysis/2026-11-05-u3-nicht-umgezogen.md) (neu erzeugen mit `Tools/ash_tables/u3_umfang.py`).
+2. **Umfang: nur, was im Spiel erreichbar ist.** Das sind **433 Gegenstände und 430 Rezepte**, darunter 94 Aufwertungen. Quelle der Freischaltung ist `ash_recipe_info.csv` (Start, Beruf, Fund, Fest; „Raus“ bleibt draußen). Was nicht umzieht, steht mit Grund in der [Liste](../../analysis/2026-11-05-u3-nicht-umgezogen.md) (neu erzeugen mit `Tools/ash_tables/u3_umfang.py`).
 3. **Sprache: Englisch.** Quellen sind `Tools/sprache/texte.csv` (Spalte `en`) und für die Hausteile `hausteile_plan.py` (`FORMEN[..]["en"]`, `PREFIX["en"]`). Die übrigen rund 65 fehlenden Namen übersetzt Claude einmal, S7even sieht die Liste durch. Deutsch als zweite Sprache wird in U4 geklärt, weil das UMPS-Namensfeld vermutlich nicht übersetzbar ist.
 4. **ESRPG-Modelle und -Symbole:** UMPS-Modell, wo es passt, sonst ein sichtbarer Platzhalter. Symbole werden wie bisher aus dem Modell erzeugt. Der richtige Ersatz kommt in einem eigenen Durchgang mit Bildsichtung.
 5. **Verderben, Rezepte lernen über Baupläne, Stationsstufen: in U3 weglassen, in U6 zurück**, weil sie zum Gleichstand gehören. In U3 sind alle Rezepte frei, es gibt eine Tabelle je Station, nichts verdirbt, die Baupläne ziehen nicht um. **Qualität** (Gut, Meister) kommt erst nach dem Gleichstand.
@@ -133,7 +133,7 @@ Zuordnung, von S7even abgenickt am 04.11. (Pfeil auf seinen Wunsch Holzpfeil). Q
 | `CookedFish` | Feuer | Gebratener blauer Fisch `Usable_CookedFish_1` |
 | `Arrow` | Spawner, Rezepte | Holzpfeil `Ammo_Arrow_Wood` (die eine Pfeilart in U3a) |
 | `Bandage` | Spawner, Start | Bandage `Ash_Bandage` |
-| `Potion` | Spawner | kleiner Heiltrank (ID beim Einspielen prüfen, zwei Zeilen in Ash) |
+| `Potion` | Spawner | Kräutertrank `Usable_HerbalDrink` (die kleinste Ash-Heilung; `Ash_HealthPotion_2/3` sind mittel und groß) |
 | `Carrot`, `CarrotSeeds`, `Wheat`, `WheatSeeds`, `HerbSeeds` | UMPS-Beete | bleiben, bekommen Ash-Namen nach `ash_farming.csv` (`Ash_Carrot`, `Ash_Wheat` …), weil Ash sie noch nicht hat |
 | `Apple`, `Bread` | Spawner | bleiben mit Ash-Namen |
 | `Nails`, `MetalScrap`, `Soda`, `ChocolateBar`, `MRE`, `Pills` | Spawner, UMPS-Bau | fallen weg |
@@ -145,12 +145,12 @@ Im Editor prüfen: Laut Namensliste geben die UMPS-Äste (`Sticks`) Faser und Kr
 - Commit: `s7games/Ash`.
 
 ### Aufgabe a2: Modelle und Symbole umziehen
-- Schritte: `lager_deps_offline.py` und `lager_migrate.py` für die Ash-Symbole, Ash-Modelle und Vendor-Pakete der 435 Gegenstände. ESRPG-Ersatz nach Antwort 4. Herkunft in `docs/reference/lager-lizenzen.md`. Sicherung `H:/ASH_Sicherung` erneuern, weil `Vendor` nicht im Git liegt.
+- Schritte: `lager_deps_offline.py` und `lager_migrate.py` für die Ash-Symbole, Ash-Modelle und Vendor-Pakete der 433 Gegenstände. ESRPG-Ersatz nach Antwort 4. Herkunft in `docs/reference/lager-lizenzen.md`. Sicherung `H:/ASH_Sicherung` erneuern, weil `Vendor` nicht im Git liegt.
 - Prüfung: `check_vendor_migration.py` grün, kein Verweis auf `/Game/EasySurvivalRPG`.
 - Commit: `s7games/Ash` (Symbole, Ash-Modelle).
 
 ### Aufgabe a3: Gegenstände einspielen
-- Schritte: `umrechnen.py` schreibt die Ash-Zeilen nach dem Vorlage-Muster. `apply_slice.py` (angepasst) spielt sie in `DT_ItemData` ein, vergleicht und speichert. Nicht über JSON (verliert `Name`). Die rund 65 fehlenden englischen Namen vorher übersetzen und S7even zeigen.
+- Schritte: `umrechnen.py` schreibt die Ash-Zeilen nach dem Vorlage-Muster. `apply_slice.py` (angepasst) spielt sie in `DT_ItemData` ein, vergleicht und speichert. Nicht über JSON (verliert `Name`). Englische Namen: `texte.csv`, Hausteile über `hausteile_plan.name(form, stufe, "en")` (97 Stück), die übrigen 73 aus `Tools/sprache/u3_namen_en.csv` (Entwurf 04.11., S7even sieht durch). Die 12 ESRPG-Gemälde behalten ihren englischen Namen. Beschreibungen ohne Englisch (172) übersetzt Claude beim Einspielen in dieselbe Datei.
 - Prüfung: Vergleich ohne Abweichung. Im Spiel liegen ein Rohstoff, ein Werkzeug, ein Kleidungsstück und ein Essen mit richtigem Namen und Symbol im Inventar.
 - Commit: `s7games/Ash`.
 

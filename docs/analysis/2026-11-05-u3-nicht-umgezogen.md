@@ -2,7 +2,7 @@
 
 Datum: 2026-11-05 · Bezug: [Plan U3](../superpowers/plans/2026-11-05-u3-umrechnung.md), Antworten von S7even 04.11. abends (Umfang: nur Erreichbares; Baupläne, Verderben, Stationsstufen in U6; Qualität nach dem Gleichstand). Erzeugt aus `G:/Game/Tools/ash_tables/` (Stand des Exports), Regeln oben im Skript `Tools/ash_tables/u3_umfang.py` (neu erzeugen: `python -I Tools/ash_tables/u3_umfang.py docs/analysis/2026-11-05-u3-nicht-umgezogen.md`).
 
-**Zahlen:** Gegenstände 682, davon ziehen **435 um**, 73 sind erreichbar, aber gestrichen, 174 sind im Spiel nicht erreichbar. Rezepte 627, davon ziehen **432 um** (darunter 94 Aufwertungen nach `DT_Crafting_Building`), 195 fallen weg (97 in Ash gestrichen, 92 Qualitätsstufe Gut/Meister, 5 ESRPG-Quest ohne Station, 1 braucht einen gestrichenen Gegenstand).
+**Zahlen:** Gegenstände 682, davon ziehen **433 um**, 75 sind erreichbar, aber gestrichen, 174 sind im Spiel nicht erreichbar. Rezepte 627, davon ziehen **430 um** (darunter 94 Aufwertungen nach `DT_Crafting_Building`), 197 fallen weg (97 in Ash gestrichen, 92 Qualitätsstufe Gut/Meister, 5 ESRPG-Quest ohne Station, 3 braucht einen gestrichenen Gegenstand).
 
 Quelle der Freischaltung ist `ash_recipe_info.csv` (Spalte `Unlock`: Start, Beruf, Fund = Bauplan, Fest, Raus). Weil in U3 alle Rezepte frei sind, ziehen alle Rezepte mit Start, Beruf, Fund und Fest in der Stufe „Einfach“ um, dazu die 64 Aufwertungen. Gegenstände ziehen um, wenn eines dieser Rezepte, eine Beute-Liste oder die Startausrüstung sie nennt. Die Bauplan-Gegenstände selbst ziehen nicht um.
 
@@ -82,6 +82,8 @@ Quelle der Freischaltung ist `ash_recipe_info.csv` (Spalte `Unlock`: Start, Beru
 | `Ash_Plan_Workbench_MetalSpear_Meister` | Bauplan: Metallspeer (meisterhaft) | Qualitätsstufe (kommt nach dem Gleichstand) |
 | `Ash_Plan_Workbench_Sword_Meister` | Bauplan: Krummschwert (meisterhaft) | Qualitätsstufe (kommt nach dem Gleichstand) |
 | `Tool_StoneHatchet_Gut` | Steinbeil (gut) | Qualitätsstufe (kommt nach dem Gleichstand) |
+| `Ash_Build_Stall_Holz` | Holzstall | Stall und Trog (U6 nach UMPS-Züchten) |
+| `Ash_Build_Trog` | Futtertrog | Stall und Trog (U6 nach UMPS-Züchten) |
 | `Usable_SpoiledMeat` | Verdorbenes Fleisch | Verderben-Ergebnis (Verderben zurück in U6) |
 
 ## 2. Rezepte, die wegfallen (gestrichen, Qualität oder ein Gegenstand fehlt)
@@ -136,6 +138,7 @@ Quelle der Freischaltung ist `ash_recipe_info.csv` (Spalte `Unlock`: Start, Beru
 | `Ash_Recipe_Linen_Legs_Gut` | Qualitätsstufe Gut/Meister (kommt nach dem Gleichstand) |
 | `Ash_Recipe_Linen_Legs_Meister` | Qualitätsstufe Gut/Meister (kommt nach dem Gleichstand) |
 | `Ash_Recipe_Stall` | in Ash gestrichen (`ash_recipe_info.csv` Unlock = Raus) |
+| `Ash_Recipe_Stall_Holz` | braucht Ash_Build_Stall_Holz |
 | `Ash_Recipe_SteelHammer_Gut` | Qualitätsstufe Gut/Meister (kommt nach dem Gleichstand) |
 | `Ash_Recipe_SteelHammer_Meister` | Qualitätsstufe Gut/Meister (kommt nach dem Gleichstand) |
 | `Ash_Recipe_SteelHatchet_Gut` | Qualitätsstufe Gut/Meister (kommt nach dem Gleichstand) |
@@ -150,6 +153,7 @@ Quelle der Freischaltung ist `ash_recipe_info.csv` (Spalte `Unlock`: Start, Beru
 | `Ash_Recipe_SteelShovel_Meister` | Qualitätsstufe Gut/Meister (kommt nach dem Gleichstand) |
 | `Ash_Recipe_SteelSword_Gut` | Qualitätsstufe Gut/Meister (kommt nach dem Gleichstand) |
 | `Ash_Recipe_SteelSword_Meister` | Qualitätsstufe Gut/Meister (kommt nach dem Gleichstand) |
+| `Ash_Recipe_Trog` | braucht Ash_Build_Trog |
 | `Building_Decoration_Aqua_001` | in Ash gestrichen (`ash_recipe_info.csv` Unlock = Raus) |
 | `Building_Decoration_ShovelStand` | in Ash gestrichen (`ash_recipe_info.csv` Unlock = Raus) |
 | `Building_Farming_Fence_Gate_002` | in Ash gestrichen (`ash_recipe_info.csv` Unlock = Raus) |
@@ -495,4 +499,4 @@ Kein Start-Rezept, kein freischaltbares Rezept, keine Beute und keine Startausr�
 
 ## Anhang: Gegenstände, die umziehen, nach Art
 
-Ash_Build 145, Building 74, Ash_Cloth 36, Component 30, Equipment 25, Weapon 21, Tool 19, Usable 18, Ammo 6, Ash_Knife 4, Ash_Herb 4, Ash_Food 3, Ash_Berries 3, Ash_Mushroom 3, Ash_Handle 3, Ash_HealthPotion 2, Ash_StaminaPotion 2, Ash_Copper 2, Ash_Wood 2, Ash_ClayJug 2, Ash_Steel 2, Ash_Bow 2, Ash_Fur 1, Ash_Hemp 1, Ash_Linen 1, Ash_Honey 1, Resource 1, Ash_Feather 1, Ash_Sinew 1, Ash_Tea 1, Ash_Egg 1, Ash_Straw 1, Ash_Bandage 1, Ash_Bedroll 1, Ash_PlantString 1, Ash_Waterskin 1, Ash_Bone 1, Ash_Siegelkette 1, Ash_Stick 1, Ash_Iron 1, Ash_Leather 1, Ash_HerbalPotion 1, Ash_Wool 1, Ash_Beeswax 1, Ash_Resin 1, Ash_Water 1, Ash_Flax 1, Ash_Ore 1, RepairKit 1
+Ash_Build 143, Building 74, Ash_Cloth 36, Component 30, Equipment 25, Weapon 21, Tool 19, Usable 18, Ammo 6, Ash_Herb 4, Ash_Knife 4, Ash_Handle 3, Ash_Food 3, Ash_Mushroom 3, Ash_Berries 3, Ash_Wood 2, Ash_StaminaPotion 2, Ash_HealthPotion 2, Ash_Bow 2, Ash_ClayJug 2, Ash_Copper 2, Ash_Steel 2, Ash_Siegelkette 1, Ash_Resin 1, Ash_Feather 1, Ash_Linen 1, Ash_Sinew 1, Ash_Water 1, Ash_Straw 1, Ash_Honey 1, Ash_Bedroll 1, Ash_Waterskin 1, Ash_Ore 1, Ash_Beeswax 1, Ash_Fur 1, Ash_Hemp 1, RepairKit 1, Ash_Bandage 1, Ash_Stick 1, Ash_Tea 1, Ash_Iron 1, Ash_Flax 1, Ash_Wool 1, Ash_Egg 1, Ash_HerbalPotion 1, Ash_Leather 1, Resource 1, Ash_Bone 1, Ash_PlantString 1
