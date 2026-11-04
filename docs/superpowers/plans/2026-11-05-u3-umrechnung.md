@@ -56,7 +56,7 @@ Jeder Ash-Gegenstand kopiert die UMPS-Zeile seiner Art und überschreibt nur, wa
 
 | UMPS-Feld | Ash-Quelle | Regel |
 |---|---|---|
-| Zeilenname | Ash-ID | Umbenennungsliste `Tools/ash_tables/u3_umbenennen.csv` (201 Zeilen: 193 ESRPG-Namen wie `Component_Wood` → `Ash_Wood`, `Tool_StoneHatchet` → `Ash_Hatchet_Stone`, dazu 8 UMPS-Zeilen, die bleiben). Erzeugt von `u3_umbenennen.py` mit Prüfung (eindeutig, kein Zusammenstoß, keine Paketnamen). `umrechnen.py` wendet sie überall an, auch auf die Kosten in `hausteile_plan.py` und `ash_farming.csv`. Die UMPS-Rohstoffe aus Aufgabe a1 zeigen auf die neuen Namen |
+| Zeilenname | Ash-ID | Umbenennungsliste `Tools/ash_tables/u3_umbenennen.csv` (201 Zeilen: 193 ESRPG-Namen wie `Component_Wood` → `Ash_Wood`, `Tool_StoneHatchet` → `Ash_Hatchet_Stone`, dazu 8 UMPS-Zeilen, die bleiben). Von S7even abgenickt 04.11. Erzeugt von `u3_umbenennen.py` mit Prüfung (eindeutig, kein Zusammenstoß, keine Paketnamen). `umrechnen.py` wendet sie überall an, auch auf die Kosten in `hausteile_plan.py` und `ash_farming.csv`. Die UMPS-Rohstoffe aus Aufgabe a1 zeigen auf die neuen Namen |
 | `Name`, `Description` | `texte.csv` `en`, Hausteile `hausteile_plan.py` | reiner Text, kein `NSLOCTEXT(...)` (Fehler U1) |
 | `MaximumStack`, `Weight` | `MaxStack`, `Weight` | 1:1 |
 | `ItemIcon`, `Mesh` | `Icon`, `StaticMeshes` (`Drop`) | Pfad nach dem Umzug, ESRPG nach Antwort 4 |
