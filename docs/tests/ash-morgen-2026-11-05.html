@@ -1,0 +1,134 @@
+<title>Ash Morgenfragen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Prüfbuch fürs Handy – oben die offenen Fragen als Wahlknöpfe, darunter je Bereich die Unter-Teile mit Vorschlag, Kapitel-Marke und „Passt / Anders“ */
+:root{
+  --bg:#f3f2ef; --card:#fbfaf8; --fg:#23211e; --muted:#6c675f; --line:#dcd8d0;
+  --ember:#b4532a; --keep:#2f7a4f; --mod:#9a6a12; --out:#a33b3b; --warn:#8a3b12;
+  --f-display:"Spectral",Georgia,serif; --f-body:"Source Sans 3",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732;
+  --ember:#e07a4c; --keep:#5fbf86; --mod:#d9a441; --out:#e07070; --warn:#f0a070; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732;
+  --ember:#e07a4c; --keep:#5fbf86; --mod:#d9a441; --out:#e07070; --warn:#f0a070; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 64px}
+main{max-width:860px;margin:0 auto;display:grid;gap:26px}
+h1{font:700 1.8rem/1.15 var(--f-display);margin:0;text-wrap:balance}
+h2{font:500 1.3rem/1.2 var(--f-display);margin:0 0 10px;color:var(--ember)}
+p{margin:0;max-width:68ch}
+.lead{display:grid;gap:10px}
+.muted{color:var(--muted);font-size:.93rem}
+.stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5;border-bottom:1px solid var(--line)}
+.stat{font-variant-numeric:tabular-nums;font-size:.9rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line)}
+button{font:600 .92rem var(--f-body);cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 12px;min-height:38px}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:8px}
+.card+.card{margin-top:10px}
+.card h3{margin:0;font:600 1.02rem/1.3 var(--f-body)}
+.head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.chip{font-size:.78rem;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.chip.k{color:var(--keep)} .chip.m{color:var(--mod)} .chip.o{color:var(--out)} .chip.t{color:var(--muted)}
+.txt{font-size:.95rem}
+.gut,.fehl{font-size:.9rem}
+.gut b{color:var(--keep)} .fehl b{color:var(--warn)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button.on.ok{background:var(--keep);border-color:var(--keep);color:var(--card)}
+button.on.no{background:var(--out);border-color:var(--out);color:var(--card)}
+button.on.pick{background:var(--ember);border-color:var(--ember);color:var(--card)}
+button.rec::after{content:" · Vorschlag";font-weight:400;font-size:.78rem}
+textarea{width:100%;box-sizing:border-box;min-height:2.3em;resize:vertical;font:inherit;font-size:.92rem;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.card.done{border-left:4px solid var(--keep)} .card.done.no{border-left-color:var(--out)}
+#status{font-size:.88rem;color:var(--muted)}
+code{font-family:var(--f-mono);font-size:.82em;overflow-wrap:anywhere}
+</style>
+<main>
+  <section class="lead">
+    <h1>Fragen für den Morgen · 05.11.</h1>
+    <div class="card"><h3>Was heute Nacht fertig wurde</h3>
+      <p class="txt">1. <b>U2 fertig:</b> Handtest 10 von 10, alles nach s7games/Ash gepusht.</p>
+      <p class="txt">2. <b>U3a läuft:</b> Skripte für Umzug, Umrechnen und Einspielen stehen, dazu Essen-Klassen und 170 englische Beschreibungen.</p>
+      <p class="txt">3. <b>Pläne U4, U5, U6</b> sind ohne Editor vorbereitet. U4 und U6 sind vorläufig geteilt.</p>
+      <p class="txt">4. <b>Aufgeräumt:</b> LFS-Grenze gemessen, Lizenzen für H:\ASH nachgetragen, 177 offene STAND-Punkte den Umzugs-Gruppen zugeordnet.</p>
+      <p class="txt">5. <b>Ladebilder und Funk:</b> Deine Ladebilder und das Siegel ersetzen die UMPS-Bilder. Funkspruch und Fallschirm beim Beitritt gehen aus, eingebaut wird das vom U3-Chat.</p>
+    </div>
+    <p class="muted">Je Karte „Ja“ (Vorschlag gilt) oder „Anders“, bei „Anders“ bitte kurz ins Notizfeld. Es wird sofort gespeichert. Karten, die noch kommen, stehen unten.</p>
+    <p id="status">Speicher wird verbunden …</p>
+  </section>
+  <div class="stats" id="stats"></div>
+  <div id="list"></div>
+</main>
+<script>
+const R=[
+["Kapitel schneiden",[
+ ["u4_teilen","U4 teilen?","U4a Spiel-Fenster (Inventar, Herstellen, Schnellleiste, Kiste, HUD, 4–5 Tage) und U4b Menüs (Hauptmenü, Pause, Einstellungen, Koop, Lobby, Ladebildschirm, Karte, Händler, 2–3 Tage), je mit eigenem Handtest.","Vom Koordinator vorläufig so entschieden. Plan U4."],
+ ["u6_teilen","U6 teilen?","U6a „Welt und Tiere“ (Fällen, Sammelpflanzen, Ställe, rund 26 h) und U6b „Fortschritt und Waffen“ (Verderben, Baupläne, Stationsstufen, Pfeilarten, Waffen, Testkarte, Tester-Build, rund 46 h).","Vom Koordinator vorläufig so entschieden. Plan U6."],
+ ["u6b_build","Kommt U6b erst nach dem Tester-Build?","Tester-Build nach U6a, dann U6b. So spielen die Tester früher Bewegung, Kampf und Bauen von UMPS.","Mein Vorschlag. Der Plan zum Tester-Build kommt noch, dann prüfe ich die Karte nach."]
+]],
+["U4 Fenster",[
+ ["hotbar","Schnellleiste: 6 Plätze wie UMPS oder 9 + 1 wie Ash?","9 Plätze und ein Lichtplatz für die Torch, wie in deiner HUD-Vorgabe. Dafür kommen drei Tasten dazu.",""],
+ ["plaetze","Ausrüstungsplätze","Die Ash-Plätze zeigen: Helmet → Kopf, Chest und Vest → Brust, Bottom → Beine, Shoes → Füße, Backpack bleibt. Hände kommt neu, dafür wird der UMPS-Platz „Vest“ zu „Hands“. Mask und Shield werden ausgeblendet.","Zusammengefasst aus U4 Frage 3 und U5 Frage 1."],
+ ["gruppen","Gruppen im Herstellen-Fenster","Ash-Gruppen aus deiner Rezeptliste (Spalte Group) über eine kleine Tabelle. Die 7 UMPS-Kategorien entfallen, Reparieren wird ein Reiter.",""],
+ ["sprache","Sprache der Fenster","Alle Texte von Anfang an über String Tables. Zuerst Englisch, Deutsch gleich mit (rund 2 h mehr). Umgeschaltet wird in den Einstellungen in U4b.","Dazu die Frage aus der STAND-Sichtung: Ob UMPS Sprache und Auflösung schon umschalten kann, ist nicht gesehen. Video, Audio, Steuerung und UI hat es."]
+]],
+["U5 Figur",[
+ ["kleidung","Kleidung ohne MetaHuman-Modell (rund 20 Stücke, z. B. Bandana, Seilhose)","Jedes Stück zeigt auf das nächste Ash-Set (Seilhose → Leinenhose). Der richtige Ersatz kommt mit der Bildsichtung.",""],
+ ["ichsicht","Ich-Sicht","True First Person mit FOV 90 wie in Ash (Entscheidung 02.10.), UMPS-Arme aus.",""],
+ ["frau","Spielerin","In U5 nur der Mann. MH_Ash_F zieht mit um, die Frau bekommt nach dem Gleichstand einen eigenen Abend.",""],
+ ["advsess","AdvancedSessions","Bleibt, weil Koop über Steam es braucht. Steam-Test mit deinem Freund beim Tester-Build.",""]
+]],
+["U6 und offene Punkte aus STAND",[
+ ["nahkampf","Nahkampf: reicht UMPS, oder ziehen Ash-Kombos und Kamerastoß um?","U6-Plan: UMPS-Nahkampf mit Ash-Werten, Kamerastoß und Trefferstopp, Kombos erst nach dem Gleichstand.","⚠ Widerspruch: In U2 hast du „Ash-Kampf obendrauf“ (k_ash) mit „passt“ bewertet, also Kombo-Fenster, Block und Parade ohne Schild, Taumeln, schwere Kombo, Hinrichtung in U6. „Ja“ heißt: Kombos später. „Anders“ heißt: wie in U2, alles in U6."],
+ ["stall","Stall: UMPS-Züchter allein oder mit Ash-Regeln?","BP_Breeder als Grundlage, dazu zwei Ash-Regeln: nur mit Futter im Trog, die Fläche bestimmt die Tierzahl. Anlocken mit Futter in der Hand später. Holzstall und Trog ziehen mit.","Damit klärt sich auch der Widerspruch in den Unterlagen (Entwurf: Stall kommt nicht mit, U3: kommt mit)."],
+ ["tiere","Tierarten","In U6 nur die Nutztiere für den Stall: Cow, Sheep, Goat, Ash-Chicken. Wolf, Bear, Deer und die übrigen Wildtiere bekommen ein eigenes Kapitel direkt nach dem Gleichstand.","UMPS hat nur Chicken und Boar."],
+ ["berufe","Berufs-Rezepte","173 Rezepte waren an eine Berufsstufe gebunden. In U6 bleiben sie frei, gesperrt werden nur die 65 Bauplan-Rezepte. Die Berufe kommen später mit dem Fertigkeitsbaum.",""],
+ ["stein","Stein und Erz: Baut UMPS schon richtig ab?","Ja, UMPS reicht. BP_Environmental_Rock macht nur mit dem passenden Werkzeug Schaden (U2-Urteil „bleibt“). Offen ist nur die Beute (Stone, Copper Ore), das macht U6a. Der alte Ash-Fehler fällt weg.","Betrifft STAND-Punkte 8, 122, 130."],
+ ["bewegung","Klettern, Schwimmen, Überspringen: Reicht UMPS?","Ja, vorerst. UMPS hat Klettern (Mantle, jetzt Ash/Systems/Climbing), Leitern und Schwimmen. Die AGLS-Animationen aus dem Lager bleiben für ein späteres Bewegungs-Kapitel.","Betrifft STAND-Punkte 9, 67, 125."]
+]],
+["Konto, Lizenzen, Abschalten",[
+ ["lfs","Git-LFS: GitHub bezahlen (Weg 1)?","In beiden Konten (S7even86 und s7games) ein Zahlungsmittel hinterlegen und ein LFS-Budget von 5 $ mit Hinweis bei 75 % setzen. Kostet etwa 1 $ im Monat, s7games 0 $ bis 10 GiB. Danach wird G:\Game gepusht (41 Commits, 29 MB).","Das kannst nur du (Zahlung). Schritte in docs/analysis/2026-11-05-lfs-grenze.md. Auf der Abrechnungsseite nachsehen, ob dort 1 GB oder 10 GiB steht."],
+ ["lizenzen","Lizenz-Lücken vor dem Release klären","Jetzt nichts tun, ein Punkt für die Release-Liste: Kauf von UMSE im Fab-Konto nachsehen, Herkunft von House Forge, Medieval Alchemist und Scavengers Loot Pack, die doppelte Zeile bow_arrow, Sketchfab-Namen in den Abspann.","Liste in docs/reference/lager-lizenzen.md, Nachtrag 05.11."],
+ ["funk","Funkspruch und Fallschirm beim Beitritt abschalten","Ja, abschalten, nicht löschen: „Commander, I am back online“, die Willkommens-Ansage in der Lobby und die Fallschirm-Landung. Rückgängig machbar.","Vom Koordinator nachts entschieden, der U3-Chat baut es ein. Löschwünsche dazu kommen gesammelt am Schluss."]
+]]
+];
+const KOMMT=["Tester-Build (U1-Chat)","Steam-Seite (Projekt-Prompts)","Fragen aus U3a"];
+const ITEMS=R.flatMap(([b,l])=>l.map(r=>({bereich:b,id:r[0],frage:r[1],vor:r[2],info:r[3]})));
+const st={}; let db=null;
+const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
+function render(){
+  const list=document.getElementById("list"); list.innerHTML="";
+  for(const [b] of R){
+    const sec=el("section"); sec.append(el("h2",null,b));
+    for(const it of ITEMS.filter(i=>i.bereich===b)){
+      const s=st[it.id]||{}; const c=el("article","card"+(s.wahl?" done"+(s.wahl==="anders"?" no":""):""));
+      c.append(el("h3",null,it.frage));
+      const p=el("p","txt"); p.append(el("b",null,"Vorschlag: "),document.createTextNode(it.vor)); c.append(p);
+      if(it.info) c.append(el("p","muted",it.info));
+      const row=el("div","row");
+      for(const [u,lab,cls] of [["ja","Ja","ok"],["anders","Anders","no"]]){
+        const x=el("button",(s.wahl===u?"on "+cls:""),lab); x.disabled=!db; x.setAttribute("aria-pressed",s.wahl===u); x.onclick=()=>save(it.id,{wahl:u}); row.append(x);
+      }
+      const ta=el("textarea"); ta.placeholder="Notiz (bei „Anders“: was stattdessen?)"; ta.value=s.notiz||""; ta.disabled=!db; ta.onchange=()=>save(it.id,{notiz:ta.value.trim()});
+      c.append(row,ta); sec.append(c);
+    }
+    list.append(sec);
+  }
+  if(KOMMT.length){const k=el("section"); k.append(el("h2",null,"Kommt noch")); const kc=el("article","card"); kc.append(el("p","muted","Diese Karten trage ich nach, sobald die Chats fertig sind: "+KOMMT.join(" · "))); k.append(kc); list.append(k);}
+  let a=0,j=0,n=0; for(const it of ITEMS){const u=st[it.id]?.wahl; if(u==="ja")j++; else if(u==="anders")n++; else a++;}
+  document.getElementById("stats").innerHTML=`<span class="stat">${ITEMS.length-a}/${ITEMS.length}</span><span class="stat">${j} ja</span><span class="stat">${n} anders</span>`;
+}
+async function save(id,patch){ st[id]={...(st[id]||{}),...patch,zeit:new Date().toISOString()}; render();
+  try{await db.collection("antworten").doc(id).set(st[id]); setStatus("Gespeichert.");}catch(e){setStatus("Nicht gespeichert: "+(e?.message||e));} }
+function setStatus(t){document.getElementById("status").textContent=t;}
+render();
+(async()=>{
+  const t=setTimeout(()=>setStatus("Speicher antwortet nicht. Seite neu öffnen."),10000);
+  db=await window.claude?.use?.("db").catch(()=>null);
+  if(!db){clearTimeout(t);setStatus("Kein Speicher in dieser Ansicht. Bitte auf claude.ai angemeldet öffnen.");return;}
+  db.collection("antworten").onSnapshot(q=>{clearTimeout(t);setStatus("Bereit. Antworten werden sofort gespeichert.");for(const d of q.docs) st[d.id]=d.data(); render();},e=>setStatus("Speicher-Fehler: "+(e?.message||e)));
+})();
+</script>
