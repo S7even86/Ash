@@ -1,159 +1,175 @@
-# Plan: Kapitel U3 „Gegenstände, Rezepte, Stationen, Hausteile“ (UMPS-Umzug)
+# Plan: Kapitel U3a „Gegenstände“ und U3b „Bauen“ (UMPS-Umzug)
 
-Datum: 2026-11-05 (vorbereitet 04.11. abends, ohne Editor) · Bezug: [Entscheidung 0011](../../decisions/0011-umps-als-grundlage.md), [Entwurf Umzug](../specs/2026-11-04-umps-umzug-design.md) (Zeile U3), [UMPS-Doku](../../reference/umps-doku.md), [Bericht U1](../../analysis/2026-11-04-umps-u1-bericht.md), [Übergabe U2](../../analysis/2026-11-04-umps-u2-uebergabe.md), [Stationen und Rezepte](../../reference/crafting-stationen-rezepte.md)
+Datum: 2026-11-05 (vorbereitet 04.11. abends ohne Editor, überarbeitet nach Gegenprüfung durch einen Senior-Agenten und Besprechung mit S7even) · Bezug: [Entscheidung 0011](../../decisions/0011-umps-als-grundlage.md), [Entwurf Umzug](../specs/2026-11-04-umps-umzug-design.md), [UMPS-Doku](../../reference/umps-doku.md), [Bericht U1](../../analysis/2026-11-04-umps-u1-bericht.md), [Übergabe U2](../../analysis/2026-11-04-umps-u2-uebergabe.md), **[Liste: was nicht umzieht](../../analysis/2026-11-05-u3-nicht-umgezogen.md)**
 
 ## Ziel
-Alle Ash-Gegenstände stehen in `DT_ItemData` des neuen Projekts (`H:\ASH`), alle Rezepte in einer Tabelle je Station, die Stationen sind setzbar, die Hausteile von House Forge sind Gegenstände mit UMPS-Vorschau und Einrasten. Beim Abriss kommt das Teil zurück, ohne Tag je Teil. Die Fahne ersetzt den UMPS-Cupboard. Alles läuft per Skript aus den Ash-Tabellen, nichts wird von Hand eingetippt. Ende: Plätze auf der neuen Testkarte, Handtest mit zwei Fenstern bestanden.
+Das alte Kapitel U3 wird zu zwei Kapiteln mit je eigenem Handtest. Beide laufen per Skript aus den Ash-Tabellen, nichts wird von Hand eingetippt.
+- **U3a Gegenstände (2–3 Tage):** Rohstoffe von Ash und UMPS zusammenlegen. Rohstoffe, Werkzeuge, Waffen, Essen und Kleidung (nur im Inventar) stehen in `DT_ItemData`. Dazu die Startausrüstung und alle Stationen mit ihren Rezepten.
+- **U3b Bauen (3–4 Tage):** 123 Hausteile mit UMPS-Vorschau und Einrasten, Aufwerten, Rückgabe beim Abriss, Fahne statt Cupboard, Schlafrolle, Kisten, Zäune, Fackeln. Die Ash-Sonderformen kommen zuletzt.
+
+Ende jedes Kapitels: Plätze auf der neuen Testkarte, Handtest mit zwei Fenstern bestanden.
 
 ## Voraussetzungen
-- U2 ist fertig und im Handtest abgenommen (Regel aus Entscheidung 0010). Die Ordner liegen dann wie heute schon gelesen: Strukturen unter `/Game/Ash/Core/Structs/`, Tabellen unter `/Game/Ash/Core/Data/Inventory/`, Stationen unter `/Game/Ash/Buildings/Blueprints/Final/`.
+- U2 ist fertig und im Handtest abgenommen (Entscheidung 0010). U3b startet erst nach dem U3a-Handtest.
+- Ordner nach U2: Strukturen `/Game/Ash/Core/Structs/`, Tabellen `/Game/Ash/Core/Data/Inventory/`, Stationen `/Game/Ash/Buildings/Blueprints/Final/`.
 - Editor auf Englisch (Blueprint-DSL), MCP auf Port 8000.
-- S7even hat die Fragen unten beantwortet.
 
-### Bestand Ash (gezählt 04.11. aus `G:/Game/Tools/ash_tables/`)
-| Tabelle | Zeilen | Inhalt |
+### Antworten von S7even (Besprechung 04.11. abends)
+1. **Gleiche Rohstoffe in Ash und UMPS: Ash-Namen gelten.** Jeder UMPS-Rohstoff (`Wood`, `WoodenStick`, `Stone`, `Cloth`, `Leather`, `Nails`, `MetalScrap`, `Arrow`, `PurpleBerries`, `WaterBottle`, Samen) wird einem Ash-Rohstoff zugeordnet. Ein Skript stellt danach alle UMPS-Verweise um. Begründung: Ash bleibt fein unterteilt (Holzgruppen) und wird unabhängig. Die genaue Zuordnung legt Claude als Liste vor, S7even nickt sie ab (Aufgabe a1).
+2. **Umfang: nur, was im Spiel erreichbar ist.** Das sind **435 Gegenstände und 432 Rezepte**, darunter 94 Aufwertungen. Quelle der Freischaltung ist `ash_recipe_info.csv` (Start, Beruf, Fund, Fest; „Raus“ bleibt draußen). Was nicht umzieht, steht mit Grund in der [Liste](../../analysis/2026-11-05-u3-nicht-umgezogen.md) (neu erzeugen mit `Tools/ash_tables/u3_umfang.py`).
+3. **Sprache: Englisch.** Quellen sind `Tools/sprache/texte.csv` (Spalte `en`) und für die Hausteile `hausteile_plan.py` (`FORMEN[..]["en"]`, `PREFIX["en"]`). Die übrigen rund 65 fehlenden Namen übersetzt Claude einmal, S7even sieht die Liste durch. Deutsch als zweite Sprache wird in U4 geklärt, weil das UMPS-Namensfeld vermutlich nicht übersetzbar ist.
+4. **ESRPG-Modelle und -Symbole:** UMPS-Modell, wo es passt, sonst ein sichtbarer Platzhalter. Symbole werden wie bisher aus dem Modell erzeugt. Der richtige Ersatz kommt in einem eigenen Durchgang mit Bildsichtung.
+5. **Verderben, Rezepte lernen über Baupläne, Stationsstufen: in U3 weglassen, in U6 zurück**, weil sie zum Gleichstand gehören. In U3 sind alle Rezepte frei, es gibt eine Tabelle je Station, nichts verdirbt, die Baupläne ziehen nicht um. **Qualität** (Gut, Meister) kommt erst nach dem Gleichstand.
+6. **Zuschnitt:** U3a und U3b wie oben.
+
+### Festlegungen ohne Frage (S7even „ok“ 04.11.)
+- **Essen:** nach UMPS-Muster eine Klasse je Essen, als Kind von `BP_Holdable_Edible`. Die Werte (`S_Item_SurvivalProperties`) stehen als Standardwerte darin, das Skript legt die Klassen an (Vorlage `Tools/setup_item_bps.py`).
+- **Kochtopf:** eigene Station neben dem Feuer, als Kind von `BP_Crafting_Master`. `DT_Crafting_Campfire` gibt es nicht, das Feuer bleibt UMPS-Veredeln (`BP_Campfire`).
+- **Pfeile:** eine Pfeilart am UMPS-Bogen. Weitere Arten kommen in U6.
+- **Kleidung:** in U3a nur im Inventar, anlegen kommt in U5. Ohne `ArmorMesh` tauscht UMPS beim Anlegen vermutlich das Körpermodell gegen nichts.
+- **Rückgabe beim Abriss:** In U3b wird zuerst im Editor geprüft, ob UMPS die `DecraftItems` von selbst zurückgibt. Wenn ja: `DecraftItems = (eigene ID, 1)` und kein Umbau.
+- **Fahne:** Die Ausnahmen (Schlafrolle, Feuer) stehen als Liste an der Fahne.
+- **Gruppen im Herstellen-Fenster:** gehören zu U4. Die Gruppe steht schon in `ash_recipe_info.csv` (Spalte `Group`).
+
+### Bestand UMPS (aus den .uasset-Namenslisten, nichts geändert)
+- `S_InventoryItemData` (Zeile in `DT_ItemData`, 14 Felder): `Name`, `Description`, `MaximumStack`, `ItemType`, `ItemIcon`, `Actions`, `HoldableClass`, `ArmorProperties`, `BuildingData`, `SellPrice`, `Weight`, `Rarity`, `DecraftItems`, `Mesh`. Kein Feld für Haltbarkeit, Verderben, Tags oder Essen-Werte.
+- `S_Building`: `BuildType`, **`GhostMesh` = Klasse des Geists (`BP_Ghost_*`), kein Modell**, `CollisionTransform`, `FinalBuildingClass` (Klasse), `Health`, `RepairAddHealth`, `SupportSnapping`, `UpgradeBuildingID` (Vorgabe ist die Zeichenkette `"False"`, Vermutung).
+- Rezept-Zeile `S_CraftingRequiement`: `CraftedItemID`, `CraftedItemBaseAmount`, `CraftingTime`, `Durability` und **`RecipeItems` als Liste aus `S_InventoryItem`** (`ID`, `Amount`, `Durability`, `DataKeys`, `DataValues`, `CachedIndex`, `InventoryReference`). `S_Crafting_Recipe` (`ItemID`, `Amount`) gehört nur zu `DecraftItems`.
+- **Zeilenname einer Rezept-Zeile ist die Gegenstands-ID** (U1: `Ash_Build_Wall`, UMPS: `WallTorch`, `Knife`).
+- Station: Kind von `BP_Crafting_Master` mit der Variable „Crafting Data Table“ (`BP_Workbench` → `DT_Crafting_Workbench`). Vorhandene Tabellen: `DT_Crafting_Player`, `_Workbench`, `_Building`, `_Repair`.
+- Aufwerten: `BP_Holdable_BuildingPlan` hat „SERVER Upgrade Building“, Kosten in `DT_Crafting_Building`, Ziel über `UpgradeBuildingID`.
+- Sammel-Objekte geben feste UMPS-IDs aus (Stamm und Rinde `Wood`, Kraut `Cloth`).
+- `H:/ASH/.gitignore` schließt `/Content/Vendor/` aus. Umgezogene Fremd-Modelle brauchen deshalb eine neue Sicherung (`H:/ASH_Sicherung`, siehe `H:/ASH/WIEDERHERSTELLEN.md`).
+
+### Umrechnung Gegenstände: Vorlage-Zeile statt Regeln
+Jeder Ash-Gegenstand kopiert die UMPS-Zeile seiner Art und überschreibt nur, was Ash anders hat. So übernimmt er `ItemType`, `Actions` und die Aufzählungswerte unverändert, und es gibt keine Zuordnung `NewEnumeratorN`. Das Muster ist `item_row()` in `Tools/ash_tables/apply_slice.py` (Spalte `template`).
+
+| Art | Vorlage-Zeile (UMPS) | Überschrieben |
 |---|---|---|
-| `DT_Items.csv` | 682 | 237 Bauteile und Platzierbares, 83 Kleidung und Rüstung, 80 Baupläne und Quest, 71 Waffen, 70 Werkzeuge, 68 Rohstoffe, 56 Essen und Trinken, 11 Munition, 6 sonstige. **Im Spiel erreichbar** (über Start-Rezepte, Beute, Startausrüstung): **465**, darunter 145 `Ash_Build_*`, 65 `Ash_Plan_*`, 36 `Ash_Cloth_*`. Nicht erreichbar: 217, fast nur ESRPG-Reste und Qualitätsstufen (`_Gut`, `_Meister`). |
-| `DT_Blueprints.csv` (Rezepte) | 627 | 273 `Ash_Recipe_*`, 64 `Ash_Upgrade_*`, Rest ESRPG. Jedes Rezept hat genau ein Ergebnis. 94 haben keins (Aufwertungen). Erfahrung überall 0. 5 Rezepte geben eine eigene Haltbarkeit mit. |
-| `DT_CraftingLists.csv` | 22 Listen | 193 Start-Rezepte: Character 77, Workbench 91, Campfire2 11, AlchemyTable 11, Anvil 6/7/7 (Stufe 1–3), Campfire 6, Mortar 4, Furnace 4, BeeSkep 2, je 1 MillStone, PressBarrel, Well, WaterStorage, TanningRack, CharcoalKiln; leer: AlchemicalCauldron, ResearchTable, Furnace2, TailorBench, MasonBench. 434 Rezepte stehen in keiner Liste und werden über Baupläne gelernt. |
-| `ash_recipes_slice.csv` | 239 | Ash-Rezepte mit Station: Workbench 130, MasonBench 45, Anvil 23, AlchemyTable 10, TailorBench 8, Campfire 7, Character 5, Mortar 3, Furnace 3, BeeSkep 2, je 1 TanningRack, CharcoalKiln, PressBarrel |
-| `DT_BuildingObjects.csv` | 241 | 210 ESRPG-Bauteile, 25 Ash-Platzierbare (Schlafrolle, Zaun, Stall …) |
-| `Tools/hausteile_plan.py` | 122 Teile | 57 Formen in drei Stufen (Stroh, Holz, Stein), Klasse je Form, Andockpunkte `ANDOCK`. Der Entwurf nennt 125, seit 03.11. gestrichen: Strohbüschel und gesperrte Dachteile. |
-| `DT_LootLists.csv` | 162 | Beute von Bäumen, Felsen, Tieren, Truhen. Gehört zu U6 (Fällen, Sammeln), in U3 nur als Nachweis, dass die Gegenstände gebraucht werden. |
+| Rohstoff und Sonstiges | `Wood` | Name, Beschreibung, Symbol, Stapel, Gewicht, Modell, Preis |
+| Essen und Trinken | `Apple` | dazu `HoldableClass` (eigene Essen-Klasse) |
+| Werkzeug | `Axe` | dazu `HoldableClass` (Kind der UMPS-Axt bzw. -Hacke) |
+| Nahkampf-Waffe | `Knife` bzw. die passende UMPS-Waffe | dazu `HoldableClass` |
+| Bogen | `Bow` | dazu `HoldableClass` |
+| Kleidung | `BlackJacket` | dazu `ArmorProperties` (Platz am Körper, Schutz, Wärme, Traglast), `ArmorMesh` und `HideMesh` leer bis U5, `HideMesh` angeführt |
+| Hausteil, Station, Platzierbares (U3b) | `Ash_Build_Wall` | dazu `BuildingData` |
 
-Weitere Zahlen: 25 Gegenstände verderben, 218 haben Haltbarkeit, 147 haben eine Benutzen-Fähigkeit (Essen, Tränke, Baupläne, Werkzeug-Wurf).
-
-### Bestand UMPS (gelesen aus den .uasset-Namenslisten, nichts geändert)
-- `S_InventoryItemData` (Zeile in `DT_ItemData`) hat **14 Felder**: `Name`, `Description`, `MaximumStack`, `ItemType`, `ItemIcon`, `Actions`, `HoldableClass`, `ArmorProperties`, `BuildingData`, `SellPrice`, `Weight`, `Rarity`, `DecraftItems`, `Mesh`.
-- **Kein Feld für Haltbarkeit, Verderben, Tags oder Essen-Werte.** Haltbarkeit steht im Gegenstand im Inventar (`S_InventoryItem.Durability`) und wird beim Herstellen aus dem Rezept gesetzt (`S_CraftingRequiement.Durability`). Die Essen-Werte (`S_Item_SurvivalProperties`: `HealthtoAdd`, `HungertoAdd`, `ThirsttoAdd`, `ToxictoAdd`, `EffectID`, `EffectstoNull`) stehen in der Halte-Klasse, eine Klasse je Essen (`BP_Holdable_Edible_Food_Apple` usw.).
-- `S_Item_ArmorProperties`: `ArmortoAdd` (eine Aufzählung, vermutlich der Platz am Körper `E_ArmorType`, **im Editor prüfen**), `ArmorProtectionPercent`, `TemperaturetoAdd`, `WeighttoAdd`, `SlotstoAdd`, `ArmorMesh`, `HideMesh`, `PostprocessMaterialEffect`, `ShieldSettings`.
-- `S_Building`: `BuildType`, `GhostMesh`, `CollisionTransform`, `FinalBuildingClass`, `Health`, `RepairAddHealth`, `SupportSnapping`, `UpgradeBuildingID`.
-- Rezept-Zeile `S_CraftingRequiement`: `CraftedItemID`, `CraftedItemBaseAmount`, `CraftingTime`, `Durability`, `RecipeItems` (Liste aus `ItemID` und `Amount`).
-- Aufzählungen: `E_ItemType` Food, Armor, Range Weapon, Other, Range Weapon Attachment, Melee Weapon · `E_ItemRarity` Common, Uncommon, Rare, Epic, Legendary · `E_ArmorType` Head, Chest, Legs, Feet, Backpack, Vest, Mask, Shield · `E_BuildingType` Building, Prop, Lock · `E_BuildingPart` Floor, Wall, Ground, Special, Roof, Foundation, AngledFoundation, AngledFloor.
-- **Station findet ihre Tabelle:** `BP_Crafting_Master` hat die Variable „Crafting Data Table“ (Vorgabe `DT_Crafting_Player`), `BP_Workbench` ist ein Kind davon mit `DT_Crafting_Workbench`. Eine neue Station ist also ein Kind von `BP_Crafting_Master` mit eigener Tabelle.
-- Der gespeicherte Bau (`S_BuildSave`) enthält `BuildData` mit `FinalBuildingClass`, aber keine Gegenstands-ID.
-
-### Umrechnungs-Tabelle Gegenstände (`DT_Items` → `DT_ItemData`)
 | UMPS-Feld | Ash-Quelle | Regel |
 |---|---|---|
-| Zeilenname | `---` (Zeilenname) | Ash-ID, siehe Frage 2 (ESRPG-Namen umbenennen) |
-| `Name` | `Tools/sprache/texte.csv`, Spalte `en` (sonst `de`) | reiner Text, **kein `NSLOCTEXT(...)`** (Fehler Handtest U1 Runde 1). Sprache: Frage 3 |
-| `Description` | wie `Name`, Zeile `Description` | wie `Name` |
-| `MaximumStack` | `MaxStack` | 1:1 |
-| `ItemType` | aus `ItemTags` | `Stance.Food`/`Stance.Drink` → Food · `Items.Equipment.*` → Armor · `Items.Weapon.Bow` → Range Weapon · übrige Waffen → Melee Weapon · Werkzeuge: **im Editor prüfen** an der UMPS-Axt (`Axe`) · Rest (Rohstoffe, Bauteile, Baupläne, Munition) → Other. Wert als interner Name (`NewEnumeratorN`), Zuordnung einmal im Editor auslesen |
-| `ItemIcon` | `Icon` | Pfad nach dem Umzug (Aufgabe 2) |
-| `Actions` | – | Vorgabe `("Split","Drop")`. Welche Werte es sonst gibt (Benutzen, Anlegen), **im Editor prüfen** an den UMPS-Zeilen `Apple` und `BlackJacket` |
-| `HoldableClass` | Art des Gegenstands | Bauteil und Station → `BP_Holdable_Building` · Essen → Essen-Klasse (Frage 12) · Werkzeug und Waffe → Kind der passenden UMPS-Halte-Klasse (Axt, Messer, Speer, Bogen, Schwert) · Rohstoff, Bauplan → was UMPS bei `Wood` einträgt, **im Editor prüfen** |
-| `ArmorProperties` | `EquipmentAttributes`, `ItemTags`, `ash_kleidung.csv` | `ArmortoAdd` ← Tag `Equipment.Head/Body/Legs/Feet/…` · `ArmorProtectionPercent` ← `Base.Armor` über die Staffel 10–55 % aus dem [Schaden-Entwurf](../specs/2026-11-02-schaden-eine-stelle-design.md) · `TemperaturetoAdd` ← `Ash.Attributes.Insulation` · `WeighttoAdd` ← `Base.MaxWeight` · `SlotstoAdd` ← 0 (Taschen später) · `ArmorMesh`, `HideMesh` leer bis U5. `HideMesh` auch leer **angeführt** schreiben (Falle U1) |
-| `BuildingData` | `hausteile_plan.py`, `DT_BuildingObjects.csv`, `ash_building_slice.csv` | `BuildType`: Hausteil → Building, Station und Möbel → Prop, Schloss → Lock · `GhostMesh` ← Modell je Stufe (`MESH`) · `FinalBuildingClass` ← Ash-Klasse je Form **und Stufe** (siehe Aufgabe 8) · `CollisionTransform` ← vom UMPS-Gegenstück derselben Form · `Health` ← `HALTBAR` bzw. `MaxDurability` · `RepairAddHealth` ← 5 % von `Health` (UMPS-Wand: 25 von 500) · `SupportSnapping` ← True bei Hausteilen · `UpgradeBuildingID` ← nächste Stufe (Frage 9) |
-| `SellPrice` | `CostValue`, Wert `Coins` | gerundet |
-| `Weight` | `Weight` | 1:1 |
-| `Rarity` | Qualitätsstufe aus dem Namen | ohne Zusatz → Common, `_Gut` → Uncommon, `_Meister` → Rare (Frage 11) |
-| `DecraftItems` | – | leer, außer Frage 10 entscheidet anders |
-| `Mesh` | `StaticMeshes`, Eintrag `Drop` | Pfad nach dem Umzug |
+| Zeilenname | Ash-ID | ESRPG-Namen (`Component_Wood`, `Tool_SharpStone` …) werden zu `Ash_…`, UMPS-Rohstoffe nach Antwort 1 |
+| `Name`, `Description` | `texte.csv` `en`, Hausteile `hausteile_plan.py` | reiner Text, kein `NSLOCTEXT(...)` (Fehler U1) |
+| `MaximumStack`, `Weight` | `MaxStack`, `Weight` | 1:1 |
+| `ItemIcon`, `Mesh` | `Icon`, `StaticMeshes` (`Drop`) | Pfad nach dem Umzug, ESRPG nach Antwort 4 |
+| `SellPrice` | `CostValue` (`Coins`) | gerundet |
+| `Rarity` | – | aus der Vorlage (Common) |
+| `ArmorProperties` | `EquipmentAttributes`, Tags `Equipment.*` | `ArmortoAdd` (vermutlich der Platz am Körper) ← Tag · `ArmorProtectionPercent` ← `Base.Armor` über die Staffel 10–55 % (Schaden-Entwurf) · `TemperaturetoAdd` ← `Ash.Attributes.Insulation` · `WeighttoAdd` ← `Base.MaxWeight` |
+| `BuildingData` (U3b) | `hausteile_plan.py`, `DT_BuildingObjects.csv` | `BuildType` Building (Hausteil) / Prop (Station, Möbel) / Lock · `GhostMesh` ← Geist-Klasse je Form und Stufe · `FinalBuildingClass` ← Ash-Klasse je Form und Stufe · `CollisionTransform` vom UMPS-Gegenstück · `Health` ← `HALTBAR` · `RepairAddHealth` ← 5 % von `Health` · `SupportSnapping` True · `UpgradeBuildingID` ← nächste Stufe, sonst `"False"` |
 
-**Fällt weg** (UMPS hat keine Stelle dafür): `ItemHandle` (der Zeilenname reicht), `ItemClass`, `MaxCharges`, `SkeletalMeshes` (Jess-Figur, Kleidung kommt in U5), `Sounds` (UMPS-Geräusche je Halte-Klasse), `Handles` (gehen in `HoldableClass` und `BuildingData` auf), `UseAbilityClass` (geht in die Halte-Klasse auf).
+**Geht anderswohin:** `MaxDurability` → `Durability` jeder Rezept-Zeile und der Startausrüstung · `Fuel.Wood` → Brennstoff-Liste der Feuer und Öfen · `Repairable` → Zeile in `DT_Crafting_Repair` · Waffen- und Werkzeugwerte (`Damage`, `WoodcuttingDamage`, `MiningDamage`, `AttackRange`) aus `DT_Items.csv` → Standardwerte der Halte-Klasse (Felder im Editor ablesen, Aufgabe a4). Kapitel 8 Schaden ist wegen des Baustopps angehalten, `ash_schaden.csv` gibt es also nicht.
 
-**Geht anderswohin:**
-- `MaxDurability` → `Durability` in jeder Rezept-Zeile, die den Gegenstand herstellt, und in der Startausrüstung.
-- `ItemTags` → Brennstoff (`Fuel.Wood`) in die Brennstoff-Liste der Station (`S_ItemFuel`) · `Repairable` → Zeile in `DT_Crafting_Repair` · `Stance.*` → Halte-Klasse.
-- Waffen- und Werkzeugwerte (`Damage`, `WoodcuttingDamage`, `MiningDamage`, `AttackRange`) → Standardwerte der Halte-Klasse. Welche Felder es dort gibt: **im Editor prüfen** an `BP_Holdable_MeleeWeapon` und `BP_Holdable_MeeleWeapon_Harvestable_Axe`. Quelle der Zahlen ist `ash_schaden.csv` aus Kapitel 8, sobald es sie gibt, bis dahin `DT_Items.csv`.
+**Fällt weg:** siehe [Liste](../../analysis/2026-11-05-u3-nicht-umgezogen.md), Abschnitt 5.
 
-**Fehlt in UMPS** (bleibt vorerst weg oder wird später gebaut): Verderben (25 Gegenstände, Frage 5), Rezepte lernen über Baupläne (65 Baupläne, 434 Rezepte, Frage 6), Werte von Kleidung für Höchst-Energie und Höchst-Leben (`MaxEnergy`, `MaxHealth`).
-
-### Umrechnungs-Tabelle Rezepte (`DT_Blueprints` → `DT_Crafting_<Station>`)
+### Umrechnung Rezepte
 | UMPS-Feld | Ash-Quelle | Regel |
 |---|---|---|
-| Zeilenname | `ID` | Rezept-ID (`Ash_Recipe_*`). Welchen Zeilennamen U1 für die Timber Wall gewählt hat: **im Editor prüfen** und gleich halten |
-| `CraftedItemID` | `ResultItems`, `RowName` | genau ein Ergebnis je Rezept (geprüft) |
-| `CraftedItemBaseAmount` | `ResultItems`, `Amount` | 1:1 |
-| `CraftingTime` | `RequiredTime` | 1:1, Sekunden |
-| `Durability` | `ResultItems`, `Durability` | −1 → `MaxDurability` des Ergebnisses aus `DT_Items`, sonst der Wert (5 Rezepte) |
-| `RecipeItems` | `RequiredItems` | je Zutat `ItemID` und `Amount`. `Charges`, `Durability`, `Decay` der Zutaten fallen weg |
+| Zeilenname | Ergebnis-ID | wie UMPS und U1. Je Tabelle eindeutig, sonst bricht die Prüfung ab |
+| `CraftedItemID`, `CraftedItemBaseAmount` | `ResultItems` | genau ein Ergebnis je Rezept (geprüft) |
+| `CraftingTime` | `RequiredTime` | Sekunden |
+| `Durability` | `ResultItems.Durability` | −1 → `MaxDurability` des Ergebnisses |
+| `RecipeItems` | `RequiredItems` | je Zutat ein `S_InventoryItem`: `ID`, `Amount`, `Durability` −1 bzw. 0 wie die UMPS-Zeilen, Rest leer |
 
-Fällt weg: `Name`, `Description`, `Icon` des Rezepts (UMPS zeigt den Gegenstand), `Experience` (überall 0), `Tags`.
-Nicht in die Rezept-Tabellen: die 94 Rezepte ohne Ergebnis (Aufwertungen). Sie werden Kosten der nächsten Hausteil-Stufe (Frage 9).
+**Station:** Es gilt die Spalte `List` in `ash_recipe_info.csv`. Mehrere Stationen (`Character/Workbench`) bedeuten eine Zeile in jeder Tabelle. Stufen (`Anvil2`, `Anvil3`, `Campfire2`) gehen in der Grundstation auf. `Mortar/MillStone` kommt nur an den Mörser, damit entfällt `MillStone`. Aufwertungen (64 `Ash_Upgrade_*`, 30 `Modular_*`) gehen nach `DT_Crafting_Building` (U3b).
 
-### Stationen
-| Ash-Station | UMPS-Ziel | Art |
+Gezählt nach der ersten Station in `List`. Die 46 Rezepte mit `Character/Workbench` stehen bei Character und zusätzlich an der Werkbank.
+
+| Station (Ash) | Rezepte | UMPS-Ziel |
 |---|---|---|
-| Character (aus der Hand) | `DT_Crafting_Player` | Rezept-Tabelle, vorhanden |
-| Workbench | `DT_Crafting_Workbench`, `BP_Workbench` | vorhanden |
-| Anvil 1–3, Campfire 1–2, Furnace 1–2 | je Stufe eine Tabelle oder eine gemeinsame | Frage 7 |
-| MasonBench, AlchemyTable, AlchemicalCauldron, TailorBench, Mortar, MillStone, PressBarrel, BeeSkep, Well, WaterStorage | `DT_Crafting_<Station>` + Kind von `BP_Crafting_Master` | Rezept-Tabelle |
-| Furnace, CharcoalKiln, TanningRack | Veredeln (`BPC_ItemRefinery`, Vorlage `BP_Rafinery_Furnace`) mit Brennstoff und Zeit | Frage 8 |
-| Kochtopf am Lagerfeuer | Rezept-Tabelle am Feuer, Feuer selbst über `BP_Rafinery_Campfire` | Frage 8 |
-| ResearchTable | – | leer, entfällt |
+| Workbench | 140 | `DT_Crafting_Workbench`, `BP_Workbench` |
+| Character (aus der Hand) | 88 | `DT_Crafting_Player` |
+| MasonBench | 43 | neu |
+| Anvil (mit Stufen 2, 3) | 23 | neu |
+| Campfire (mit Stufe 2) | 11 | Kochtopf, neue Station neben dem Feuer |
+| AlchemyTable | 10 | neu |
+| TailorBench | 8 | neu |
+| Furnace, Mortar | je 4 | neu |
+| BeeSkep | 2 | neu |
+| CharcoalKiln, TanningRack, PressBarrel, Well, WaterStorage | je 1 | neu |
 
-Modelle der Stationen: die Ash-Modelle aus `Buildings/CraftingStations/<Station>/` (Ordner-Regel S7even), Klassen dort ablegen.
+Neue Stationen sind Kinder von `BP_Crafting_Master` mit eigener Tabelle `DT_Crafting_<Station>`. Sie liegen unter `/Game/Ash/Buildings/CraftingStations/<Station>/` und tragen Ash-Modelle. Alle laufen in einer Schleife über denselben Weg, ohne eigenes Veredeln.
 
-### Fragen an S7even (eine je Runde, Vorschlag zuerst)
-1. **Umfang:** nur die 465 im Spiel erreichbaren Gegenstände umziehen (Vorschlag) oder alle 682?
-2. **Zeilennamen:** ESRPG-Namen wie `Component_Wood`, `Tool_SharpStone`, `Weapon_Sword` jetzt auf `Ash_…` umstellen (Vorschlag, das neue Projekt hat keine alten Spielstände) oder behalten?
-3. **Sprache der Namen:** Englisch aus `texte.csv` (Vorschlag, Deutsch später über die Übersetzung) oder Deutsch?
-4. **Fremde Modelle und Symbole:** 177 Symbole und 216 Modelle kommen aus ESRPG und dürfen nicht mit. Vorerst UMPS-Modelle oder ein Platzhalter (Vorschlag), Ersatz in einem eigenen Durchgang?
-5. **Verderben** (25 Gegenstände): bis nach dem Gleichstand weglassen (Vorschlag) oder in U3 nachbauen?
-6. **Baupläne:** alle Rezepte von Anfang an frei (Vorschlag für U3, Lernen kommt später zurück) oder Lernen gleich nachbauen?
-7. **Stationen mit Stufen** (Amboss 1–3, Ofen 1–2, Feuer 1–2): je Stufe eine Tabelle (Vorschlag) oder eine Tabelle für alle Stufen?
-8. **Veredeln:** Schmelzofen, Köhlerei und Gerbgestell über das UMPS-Veredeln mit Brennstoff und Zeit (Vorschlag), Kochtopf als Rezept-Tabelle am Feuer?
-9. **Hausteil-Stufen:** Aufwerten Stroh → Holz → Stein über `UpgradeBuildingID` behalten, wenn UMPS es kann (Vorschlag, im Editor prüfen), sonst jede Stufe als eigenes Teil ohne Aufwerten?
-10. **Abriss:** das ganze Teil kommt zurück wie in U1 (Vorschlag) oder nur ein Teil der Rohstoffe (`DecraftItems`)?
-11. **Qualität:** Gut → Uncommon, Meister → Rare (Vorschlag), Farbe und Name so lassen?
-12. **Essen-Werte:** eine Ash-Essen-Klasse, die ihre Werte aus einer kleinen Tabelle je Gegenstands-ID liest (Vorschlag, 56 Klassen gespart), oder eine Klasse je Essen wie bei UMPS?
+### Vorhandene Skripte (wiederverwenden, nicht neu schreiben)
+| Zweck | Skript | Anpassung |
+|---|---|---|
+| Tabelle exportieren, Zeilen einfügen, füllen, neu exportieren, alte Zeilen vergleichen, geprüft speichern | `Tools/ash_tables/apply_slice.py` (Klasse `Table`, `save_checked`) | `revert()` nutzt `reload_packages`, das ist verboten: stattdessen abbrechen, ohne zu speichern. Anführung `("Skin Color")` auch beim Vergleich der alten Zeilen |
+| Gegenstands-Klassen mit `AshMesh` an Kindklassen | `Tools/setup_item_bps.py` (`SubobjectDataSubsystem.add_new_subobject`) | Eltern auf UMPS-Klassen |
+| Hausteil-Klassen, Modell, Kollision, Andockpunkte | `Tools/setup_hausteile.py`, Prüfung `Tools/check_hausteile.py` | `ELTERN`, `KLASSEN` in `hausteile_plan.py` auf UMPS-Teile |
+| Hausteil-Gegenstände, Rezepte, Rückgabe-Daten | `Tools/gen_build_items.py` | Ausgabe auf UMPS-Felder |
+| Abhängigkeiten ohne Editor, Umzug, Prüfung | `Tools/lager_deps_offline.py`, `Tools/lager_migrate.py`, `Tools/check_vendor_migration.py` | Ziel `H:/ASH` |
+| Umfang und Liste | `Tools/ash_tables/u3_umfang.py` | – |
 
-## Aufgaben
+Neu ist nur `umrechnen.py`. Es liest die Ash-Tabellen und schreibt die Ash-Zeilen für `DT_ItemData` und die Rezept-Tabellen. Die Umbenennung alt → neu steht als Liste darin, die Selbstprüfung arbeitet mit `assert` (`--pruefen`).
 
-### Aufgabe 1: Im Editor nachlesen (rund 1 h, nichts ändern)
-- Schritte: interne Namen (`NewEnumeratorN`) aller fünf Aufzählungen oben auslesen. `Actions`, `ItemType`, `HoldableClass` an den UMPS-Zeilen `Apple`, `BlackJacket`, `Axe`, `Wood` ansehen. Zeilenname der U1-Zeile in `DT_Crafting_Workbench`. Wie UMPS aufwertet (`UpgradeBuildingID`, `DT_Crafting_Building`). Schadensfelder der Nahkampf-Klassen.
-- Prüfung: Ergebnisse stehen in diesem Plan unter „Umrechnungs-Tabelle“, alle „im Editor prüfen“ sind ersetzt.
-- Commit: Plan in G:\Game.
+## Aufgaben U3a „Gegenstände“
 
-### Aufgabe 2: Modelle und Symbole umziehen
-- Schritte: aus `G:/Game` per Editor-Migrate nach `H:/ASH`: 393 Ash-Symbole (`/Game/Ash/UI/Icons`), 65 Ash-Modelle (`/Game/Ash/Items`), Modelle aus den Paketen unter `/Game/Vendor/` (ArtisanToolsPack 23, UltimateFarming 3, Weapon_Pack 2, ScavengersLootPack 2, Brushify 2, je 1 Sketchfab, Quixel_Bow_Wood_01, MedievalGameEnvironment, Ship, Dungeon). Nur ganze Pakete oder genau die Dateien, keine ESRPG-Abhängigkeiten mitziehen. ESRPG-Ersatz nach Frage 4. Herkunft in `docs/reference/lager-lizenzen.md`.
-- Prüfung: Zählskript meldet 0 fehlende Pfade außer den ESRPG-Pfaden; Asset-Registry ohne Verweis auf `/Game/EasySurvivalRPG`.
-- Commit: `s7games/Ash`, getrennt nach Symbolen und Modellen (große Dateien: Git-Regeln aus `H:\ASH\WIEDERHERSTELLEN.md` beachten).
-
-### Aufgabe 3: Zuordnungstabelle (ohne Editor)
-- Schritte: `H:/ASH/Tools/u3/zuordnung.csv` mit einer Zeile je Gegenstand: alte ID, neue ID, Art, `ItemType`, `HoldableClass`, `Rarity`, Station. Quelle sind Kopien der Ash-Tabellen in `H:/ASH/Tools/u3/quelle/`, damit H:\ASH nicht von G:\Game abhängt.
-- Prüfung: jede Zutat und jedes Ergebnis aller übernommenen Rezepte findet seine neue ID, keine ID doppelt.
+### Aufgabe a1: Rohstoffe zusammenlegen (ohne Editor, dann Editor)
+- Schritte: Liste UMPS-Rohstoff → Ash-Rohstoff vorlegen, S7even nickt ab. Dann im Editor alle UMPS-Verweise umstellen: Sammel-Objekte (`BP_Harvestable_Environment_*`), Spawner (`DT_ItemSpawner_*`), Händler (`DT_ShopList`), vorhandene UMPS-Rezepte, Timber Wall. Danach die UMPS-Rohstoff-Zeilen löschen, nur mit Ja von S7even.
+- Prüfung: Asset-Suche nach den alten IDs findet nichts mehr. Ein Baumstamm gibt das Ash-Holz.
 - Commit: `s7games/Ash`.
 
-### Aufgabe 4: Umrechnungs-Skript (ohne Editor)
-- Schritte: `H:/ASH/Tools/u3/umrechnen.py` liest Quelle und Zuordnung und schreibt `DT_ItemData.csv` und eine `DT_Crafting_<Station>.csv` je Station. Grundlage ist der exportierte Plattenstand (Aufgabe 5, Schritt 1): alle alten UMPS-Zeilen bleiben Zeichen für Zeichen gleich, die Ash-Zeilen kommen dazu. Alle Aufzählungen und Listen angeführt (`("Skin Color")`). Eingebaute Selbstprüfung mit `assert` (Spaltenzahl, Anführung, Verweise).
-- Prüfung: `python -I umrechnen.py --pruefen` grün.
+### Aufgabe a2: Modelle und Symbole umziehen
+- Schritte: `lager_deps_offline.py` und `lager_migrate.py` für die Ash-Symbole, Ash-Modelle und Vendor-Pakete der 435 Gegenstände. ESRPG-Ersatz nach Antwort 4. Herkunft in `docs/reference/lager-lizenzen.md`. Sicherung `H:/ASH_Sicherung` erneuern, weil `Vendor` nicht im Git liegt.
+- Prüfung: `check_vendor_migration.py` grün, kein Verweis auf `/Game/EasySurvivalRPG`.
+- Commit: `s7games/Ash` (Symbole, Ash-Modelle).
+
+### Aufgabe a3: Gegenstände einspielen
+- Schritte: `umrechnen.py` schreibt die Ash-Zeilen nach dem Vorlage-Muster. `apply_slice.py` (angepasst) spielt sie in `DT_ItemData` ein, vergleicht und speichert. Nicht über JSON (verliert `Name`). Die rund 65 fehlenden englischen Namen vorher übersetzen und S7even zeigen.
+- Prüfung: Vergleich ohne Abweichung. Im Spiel liegen ein Rohstoff, ein Werkzeug, ein Kleidungsstück und ein Essen mit richtigem Namen und Symbol im Inventar.
 - Commit: `s7games/Ash`.
 
-### Aufgabe 5: Gegenstände einspielen
-- Schritte: (1) `export.py` im Editor schreibt `DT_ItemData` und die Rezept-Tabellen als CSV nach `Tools/u3/vorher/`. (2) Umrechnen. (3) `einspielen.py`: `fill_from_csv_string`, danach sofort neu exportieren und Feld für Feld gegen das Soll vergleichen, alte Zeilen eingeschlossen. Erst bei Gleichheit speichern. **Nicht über JSON** (verliert `Name`).
-- Prüfung: Vergleich ohne Abweichung; im Spiel ein Rohstoff, ein Werkzeug, ein Kleidungsstück und ein Essen ins Inventar, Name und Symbol richtig.
+### Aufgabe a4: Halte-Klassen
+- Schritte: Essen-Klassen (Kind von `BP_Holdable_Edible`), Werkzeuge und Waffen als Kinder der UMPS-Halte-Klassen, alles per Skript nach `setup_item_bps.py`. Vorher die Schadensfelder an `BP_Holdable_MeleeWeapon` und `BP_Holdable_MeeleWeapon_Harvestable_Axe` ablesen (etwa 10 Minuten). Sockel-Namen englisch.
+- Prüfung: Jedes Essen ändert Hunger, Durst und Leben wie in Ash. Axt fällt, Hacke baut ab, Messer zerlegt. Zwei Fenster.
 - Commit: `s7games/Ash`.
 
-### Aufgabe 6: Halte-Klassen
-- Schritte: Essen nach Frage 12. Werkzeuge und Waffen als Kinder der UMPS-Halte-Klassen, Werte als Standardwerte, Modell im Aufbau-Skript (Komponenten an Kindklassen gehen über MCP nicht, Lehre U1). Sockel-Namen englisch.
-- Prüfung: jedes Essen ändert Hunger, Durst, Leben wie in Ash; Axt fällt, Hacke baut ab, Messer zerlegt; zwei Fenster.
+### Aufgabe a5: Stationen, Rezepte, Startausrüstung
+- Schritte: Rezept-Tabellen je Station aus `umrechnen.py`. Stationen per Schleife als Kinder von `BP_Crafting_Master`, dazu Kochtopf. Startausrüstung aus `DT_StartingEquipment.csv` (8 Zeilen) nach „Starting Items“ in `BP_PlayerInventoryComponent`. Feuer und Öfen bekommen die Ash-Brennstoffe. In U3a werden Stationen per Skript gestellt, Setzen kommt in U3b.
+- Prüfung: An jeder Station ein Rezept herstellen, Haltbarkeit stimmt. Neuer Spieler hat die Startausrüstung. Zwei Fenster.
 - Commit: `s7games/Ash`.
 
-### Aufgabe 7: Stationen und Rezepte
-- Schritte: je Station Klasse (Kind von `BP_Crafting_Master` bzw. Veredeln nach Frage 8) unter `/Game/Ash/Buildings/CraftingStations/<Station>/`, Rezept-Tabelle, Gegenstand mit `BuildingData` (Prop), Geist. Stufen nach Frage 7.
-- Prüfung: an jeder Station ein Rezept herstellen, beim Veredeln Brennstoff und Zeit; zwei Fenster.
-- Commit: `s7games/Ash`.
+### Aufgabe a6: Testkarte und Handtest U3a
+- Schritte: Plätze für Rohstoffe, Werkzeuge und Waffen, Kleidung, Essen und Stationen auf der neuen Testkarte, mit Kisten, blauen Schildern und Prüfpunkten. Handtest-Seite als Artifact mit Urteils-Knöpfen, englischen Spielnamen und genauer Angabe, was aus welcher Kiste wohin kommt.
+- Prüfung: Handtest mit zwei Spielern (Listen Server) bestanden.
+- Commit: `s7games/Ash`, Handtest-Liste in G:\Game.
 
-### Aufgabe 8: Hausteile
-- Schritte: je Form eine Klasse als Kind des UMPS-Teils mit demselben Teiltyp (`E_BuildingPart`: Fundament → Foundation, Dreieck-Fundament → AngledFoundation, Decke → Floor, Dreieck-Decke → AngledFloor, Wände und Rahmen → Wall, Dach und Dachteile → Roof, Tür und Fenster und Läden → Special, Treppen und Rampen: **im Editor prüfen**, UMPS hat `BP_StairsPart`). **Je Stufe eine eigene Kindklasse** (Modell je Stufe), sonst ist die Rückgabe beim Abriss mehrdeutig. Geist je Form als Kind des passenden `BP_Ghost_*`. Modell über die Kind-Komponente `AshMesh` mit Versatz, Kollision 1:1 vom UMPS-Teil (Lehren U1). Ash-Andockpunkte aus `ANDOCK` als „Get … Locations“, wo die Form vom UMPS-Raster abweicht. Sonderregeln (Dach braucht zwei Halter, Decke als Balkon, Nachbarbox) einzeln danach.
-- Prüfung: je Gruppe (Boden, Wände, Dach, Treppen, Kleinteile, Türen) setzen und einrasten, Server und Client; Speichern und Laden.
+## Aufgaben U3b „Bauen“
+
+### Aufgabe b1: Hausteile auf UMPS-Raster
+- Schritte: `hausteile_plan.py` mit `ELTERN` und `KLASSEN` auf UMPS-Teile umstellen (Teiltyp `E_BuildingPart`: Fundament → Foundation, Dreieck-Fundament → AngledFoundation, Decke → Floor, Dreieck-Decke → AngledFloor, Wände und Rahmen → Wall, Dach → Roof, Tür, Fenster und Läden → Special, Treppe und Rampe an `BP_StairsPart`, Teiltyp im Editor ablesen). **Je Form und Stufe eine eigene Klasse und ein eigener Geist**, denn `GhostMesh` ist eine Klasse und die Rückgabe braucht eine eindeutige Klasse. `setup_hausteile.py` und `gen_build_items.py` legen Klassen, Geister, Gegenstände und Rezepte an. Kollision 1:1 vom UMPS-Teil, Modell als `AshMesh`. Zuerst die Formen auf dem UMPS-Raster, ohne Ash-Andockpunkte.
+- Prüfung: `check_hausteile.py` grün. Je Gruppe (Boden, Wände, Dach, Treppen, Türen) setzen und einrasten, Server und Client, Speichern und Laden.
 - Commit: `s7games/Ash`, eine Gruppe je Commit.
 
-### Aufgabe 9: Rückgabe allgemein und Fahne
-- Schritte: `AshRefund` in `BP_Holdable_BuildingPlan` umbauen: statt Tag sucht es in `DT_ItemData` die Zeile, deren `BuildingData.FinalBuildingClass` die Klasse des abgerissenen Teils ist (einmal beim Start als Zuordnung Klasse → ID merken). Geht auch nach dem Laden, weil der Spielstand die Klasse speichert. Tag an der Timber Wall danach entfernen. Cupboard zur Fahne umbauen (U2-Urteil „umbauen“): Fahne nötig zum Bauen und Abreißen, Schlafrolle und Feuer ausgenommen.
-- Prüfung: drei verschiedene Teile abreißen, jedes kommt zurück; nach Laden ebenso; ohne Fahne kein Bauen.
+### Aufgabe b2: Aufwerten
+- Schritte: Die 94 Aufwertungen als Zeilen in `DT_Crafting_Building`, `UpgradeBuildingID` an Stroh und Holz.
+- Prüfung: Stroh-Wand → Holz → Stein, Kosten werden abgezogen.
 - Commit: `s7games/Ash`.
 
-### Aufgabe 10: Testkarte und Handtest
-- Schritte: auf der neuen Testkarte aus U2 je ein Platz für Rohstoffe, Werkzeuge und Waffen, Kleidung, Essen, Stationen, Hausteile, mit Kisten, blauen Schildern und Prüfpunkten. Handtest-Seite als Artifact mit Urteils-Knöpfen, englische Spielnamen, genau sagen, was aus welcher Kiste wohin.
-- Prüfung: Handtest mit zwei Spielern (Listen Server) bestanden.
-- Commit: `s7games/Ash`, dazu Handtest-Liste in G:\Game.
+### Aufgabe b3: Rückgabe, Fahne, Platzierbares
+- Schritte: In `SERVERDestroyBuilding` ablesen, ob `DecraftItems` zurückkommen. Wenn ja: `DecraftItems = (eigene ID, 1)` je Zeile, `AshRefund` und Tag an der Timber Wall entfernen. Wenn nein: `AshRefund` sucht die Zeile über `FinalBuildingClass`. Cupboard zur Fahne umbauen (Urteil U2), mit Ausnahmeliste Schlafrolle und Feuer. Schlafrolle (UMPS `Bed`), Kisten (20 Plätze), Zäune, Fackeln, die Stationen aus U3a setzbar machen.
+- Prüfung: Drei verschiedene Teile abreißen, jedes kommt zurück, auch nach dem Laden. Ohne Fahne kein Bauen.
+- Commit: `s7games/Ash`.
+
+### Aufgabe b4: Ash-Sonderformen
+- Schritte: Die 27 Formen mit eigenen Andockpunkten (`ANDOCK`, 15 eigene Andockarten): Balken, Pfeiler, Randleisten, Dachecken, Dachüberstand, Dachenden, Läden, Geländer, halbe und lange Treppen. Andockpunkte als „Get … Locations“ in den Ash-Klassen, Sonderregeln einzeln (Dach braucht zwei Halter, Decke als Balkon, Nachbarbox).
+- Prüfung: `check_hausteile.py` grün, die Punkte aus den Handtests vom 02. und 03.11. wiederholen.
+- Commit: `s7games/Ash`, eine Gruppe je Commit.
+
+### Aufgabe b5: Testkarte und Handtest U3b
+- Schritte: Platz Hausteile mit Kisten je Gruppe, Platzierbares, Fahne. Handtest-Seite wie bei a6.
+- Prüfung: Handtest mit zwei Spielern bestanden.
+- Commit: `s7games/Ash`, Handtest-Liste in G:\Game.
 
 ## Abschluss
-- Bericht nach `docs/analysis/` (Gebaut, Entscheidungen, Gelernt, Fehler, Offen), Zeile in `docs/STAND.md`, Kapitel-Stand in `docs/ROADMAP.md`, Push `s7games/Ash`.
-- Schätzung bleibt 4–5 Tage. Der Umzug der Modelle und Symbole (Aufgabe 2) kann einen Tag dazugeben.
+- Je Kapitel ein Bericht nach `docs/analysis/` (Gebaut, Entscheidungen, Gelernt, Fehler, Offen), Zeile in `docs/STAND.md`, Kapitel-Stand in `docs/ROADMAP.md`, Push `s7games/Ash`.
+- Schätzung: U3a 2–3 Tage, U3b 3–4 Tage, zusammen etwa ein bis zwei Tage mehr als die 4–5 Tage im Entwurf, wegen Zusammenlegen der Rohstoffe und Umzug der Modelle.
+- U6 bekommt zurück: Verderben, Baupläne lernen, Stationsstufen, weitere Pfeilarten.
 - Danach U4 (Fenster im Ash-Aussehen).

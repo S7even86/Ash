@@ -10,7 +10,7 @@ Der Vertical Slice „Der verschwundene Auftraggeber“: S7even und ein bis drei
 
 ## Phase 1: Kapitel
 
-**Seit 04.11. Umzug auf UMPS ([Entscheidung 0011](decisions/0011-umps-als-grundlage.md)):** Vor den Kapiteln unten kommen die Umzugs-Kapitel U1–U6 (Probe, Aufräumen, Gegenstände und Bauen, Fenster, Figur, Gleichstand) laut [Entwurf Umzug](superpowers/specs/2026-11-04-umps-umzug-design.md). Stand 04.11.: U1 fertig, U2 läuft, U3 vorbereitet. Die Kapitel-Tabelle unten gilt ab dem Gleichstand und wird dann für das neue Projekt neu sortiert.
+**Seit 04.11. Umzug auf UMPS ([Entscheidung 0011](decisions/0011-umps-als-grundlage.md)):** Vor den Kapiteln unten kommen die Umzugs-Kapitel U1–U6 (Probe, Aufräumen, Gegenstände und Bauen, Fenster, Figur, Gleichstand) laut [Entwurf Umzug](superpowers/specs/2026-11-04-umps-umzug-design.md). Stand 04.11.: U1 fertig, U2 läuft, U3 vorbereitet und in U3a Gegenstände und U3b Bauen geteilt ([Plan](superpowers/plans/2026-11-05-u3-umrechnung.md)). Die Kapitel-Tabelle unten gilt ab dem Gleichstand und wird dann für das neue Projekt neu sortiert.
 
 Erst werden die Grundsysteme auf Crimson-Desert-Niveau gebracht, ein Kapitel nach dem anderen ([Entscheidung 0010](decisions/0010-arbeitsweise-kapitel.md)). Ein Kapitel baut im Editor, eins bereitet ohne Editor vor. Kein neues Bau-Kapitel ohne Handtest des vorigen.
 

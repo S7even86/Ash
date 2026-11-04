@@ -28,10 +28,11 @@ Ash läuft auf UMPS. Aus dem alten Projekt kommen House Forge, die Stationen, di
 |---|---|---|---|
 | U1 | Probe | Kopie von UMPS als eigenes Projekt, Updates eingefroren. Ein Hausteil als UMPS-Gegenstand: herstellen, in die Schnellleiste, mit House Forge setzen, abreißen, speichern, alles bei beiden Spielern. **Entscheidet den Wechsel.** | 2–3 Tage |
 | U2 | Aufräumen und übernehmen | Urteil für jedes UMPS-Teil (Liste unten). „Raus“ wird gelöscht, darunter Baumenü, UMPS-Bauteile und Demo-Karten. Der Kern zieht in Ash-Ordner mit Ash-Namen. Neue Testkarte als Gerüst. | 2–3 Tage |
-| U3 | Gegenstände, Rezepte, Stationen, Hausteile | Alle Ash-Gegenstände aus den Tabellen als UMPS-Gegenstände, dazu Stationen mit Rezepten, alle Hausteile (125 Teile), Rückerstattung beim Abriss, Fahne. | 4–5 Tage |
+| U3a | Gegenstände | Rohstoffe von Ash und UMPS zusammenlegen (Ash-Namen gelten), 435 erreichbare Gegenstände als UMPS-Gegenstände, Stationen mit Rezepten, Startausrüstung. Kleidung nur im Inventar. [Plan](../plans/2026-11-05-u3-umrechnung.md) (S7even 04.11.: U3 geteilt) | 2–3 Tage |
+| U3b | Bauen | 123 Hausteile, Aufwerten, Rückgabe beim Abriss, Fahne, Schlafrolle, Kisten, Zäune, Fackeln; Ash-Sonderformen zuletzt. | 3–4 Tage |
 | U4 | Fenster im Ash-Aussehen | Inventar, Herstellen, Schnellleiste, Kiste, Anzeige am Bildschirmrand. Ash-Aufbau und Ash-Stil, angebunden an die UMPS-Daten. Danach fliegen die UMPS-Fenster raus. | 3–5 Tage |
 | U5 | Figur | MetaHuman, Charakter-Erstellung, Kleidung wechselt im Spiel sichtbar, auch im Koop. | 2–4 Tage |
-| U6 | Ash-Eigenes und Gleichstand | Was Ash hat und UMPS nicht: Holzsorten beim Fällen, Sammelpflanzen, Feinschliff der Waffen nach Urteil, Ställe nach UMPS-Züchten. Die Testkarte ist vollständig. **Neuer Tester-Build.** | 3–4 Tage |
+| U6 | Ash-Eigenes und Gleichstand | Was Ash hat und UMPS nicht: Holzsorten beim Fällen, Sammelpflanzen, Feinschliff der Waffen nach Urteil, Ställe nach UMPS-Züchten. Aus U3 zurück: Verderben, Rezepte lernen über Baupläne, Stationsstufen, weitere Pfeilarten. Die Testkarte ist vollständig. **Neuer Tester-Build.** | 3–4 Tage |
 
 **Gesamt: etwa 16–24 Arbeitstage, also 3–5 Wochen.** Zum Vergleich: Ash hat seit dem 27.09. an 39 Arbeitstagen den heutigen Stand erreicht. Allein Bauen und Fenster haben je rund 29 Tage gebraucht. Der Umzug geht schneller, weil Pläne, Modelle, Tabellen und Entscheidungen schon da sind. Die Schätzung ist grob. Nach U1 messen wir nach: Dauert U1 länger als 5 Tage, verlängern wir die Schätzung entsprechend.
 
