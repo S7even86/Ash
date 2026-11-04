@@ -2,7 +2,7 @@
 
 Datum: 2026-11-04 · Bezug: [Übergabe U1](2026-11-04-umps-u1-uebergabe.md), [Entscheidung 0011](../decisions/0011-umps-als-grundlage.md) · Handtest: [Liste](../tests/2026-11-04-umps-u1-holzwand-handtest.md), [Seite](https://claude.ai/artifact/AxkeS1nLCqGLhC75Cmq6kr)
 
-Stand: gebaut, Handtest mit zwei Spielern offen. Erst nach dem Handtest wird 0011 endgültig.
+Stand: **fertig.** Handtest mit zwei Spielern (Listen Server) nach drei Runden bestanden, 9 von 9. Entscheidung 0011 ist damit endgültig.
 
 ## Gebaut
 Alles in `H:\ASH` (kein Git, deshalb keine Commits; Unterlagen in G:\Game).
@@ -38,7 +38,8 @@ Alles in `H:\ASH` (kein Git, deshalb keine Commits; Unterlagen in G:\Game).
 
 ## Offen
 - Handtest (9 Punkte, zwei Spieler, Listen Server, Network Emulation „Average“).
-- **Zeit:** bisher etwa 2,5 Stunden für Einrichtung und Bau, deutlich unter 5 Tagen. Nach dem Handtest endgültig festhalten.
+- **Zeit:** rund 4 Stunden mit drei Handtest-Runden (etwa 11:20 bis 15:15), weit unter den 5 Tagen der Schätzung. Die Schätzung im Entwurf bleibt.
+- Rückbau des Test-Helfers (`BP_AshU1TestKit`, Actor auf `L_Showcase`) wartet auf Ja von S7even. Im Spielstand `DefaultServerSave.sav` stehen noch Timber Walls aus Runde 1 am Weltursprung.
 - Zum Abreißen verlangt UMPS einen eigenen Cupboard in der Nähe. Ob das so bleibt (passt zur Ash-Regel „Fahne zum Bauen“), entscheidet S7even.
 - Die Rückgabe ist je Teil fest verdrahtet (Tag = Gegenstands-ID). Für viele Teile später allgemein über die Gegenstandstabelle lösen.
 - Icon: die Timber Wall nutzt noch das UMPS-Bild `T_WoodenWall`.

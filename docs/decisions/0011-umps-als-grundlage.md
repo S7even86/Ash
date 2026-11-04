@@ -1,6 +1,6 @@
 # Entscheidung 0011: UMPS soll die Grundlage von Ash werden (vorläufig)
 
-Datum: 2026-11-04 · Status: **beabsichtigt (S7even), endgültig erst nach dem Probe-Kapitel** · Bezug: 0009 (ESRPG-Abbau), 0010 (Arbeitsweise)
+Datum: 2026-11-04 · Status: **endgültig** (Probe-Kapitel U1 am 04.11. bestanden, Handtest 9 von 9, [Bericht](../analysis/2026-11-04-umps-u1-bericht.md)) · Bezug: 0009 (ESRPG-Abbau), 0010 (Arbeitsweise)
 
 ## Frage
 Bleibt Ash auf dem eigenen Gerüst (Rest-ESRPG plus Eigenbau), oder wird das gekaufte Paket „Ultimate Multiplayer Survival Engine“ (UMPS, UE 5.8, Ordner `Dreamrise_UMSE`) die neue Grundlage?
