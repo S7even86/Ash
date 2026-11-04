@@ -67,4 +67,4 @@ Ash läuft auf UMPS. Aus dem alten Projekt kommen House Forge, die Stationen, di
 1. Reicht der Nahkampf von UMPS, oder ziehen Schwert-Kombos und Kamerastoß aus Ash mit um? Urteil nach einem Vergleich in U2.
 2. Bewegung: Nutzt UMPS Motion Matching wie GASP in Ash, oder ist das ein Rückschritt? Prüfen in U1.
 3. Ist der Stall nach UMPS-Art gut genug, oder bekommt er in U6 die Ash-Regeln (Fläche bestimmt die Tierzahl, Trog nur fürs eigene Gehege)?
-4. Wo liegt das neue Projekt, und wie heißt es? Ort H: ist entschieden (04.11.), Name vorerst `H:\AshUMPS`, später umbenennen in Ash.
+4. Wo liegt das neue Projekt, und wie heißt es? Ort H: ist entschieden (04.11.), Ordner `H:\ASH`, Projektdatei `Ash.uproject` (S7even 04.11.).

@@ -24,7 +24,7 @@ Stall und Gehege aus Ash kommen nicht mit, weil S7even damit nicht zufrieden ist
 Wie bei ESRPG dürfen keine zwei Gerüste nebeneinander laufen. Was mitkommt, hängt danach am UMPS-Inventar und an der UMPS-Speicherung, nicht an den Ash-Datentabellen.
 
 ## Weg
-1. **Probe-Kapitel** in einem eigenen Chat: Eine Kopie von UMPS wird ein eigenes Projekt (zum Beispiel `H:\AshUMPS`). G:\Game bleibt unberührt. House Forge zieht als erstes um und wird an das UMPS-Inventar angebunden.
+1. **Probe-Kapitel** in einem eigenen Chat: Eine Kopie von UMPS wird ein eigenes Projekt (`H:\ASH`, Projektdatei `Ash.uproject`). G:\Game bleibt unberührt. House Forge zieht als erstes um und wird an das UMPS-Inventar angebunden.
 2. Gelingt das ohne Verbiegen, wird diese Entscheidung endgültig. Danach ziehen die Stationen und die Kleidung um.
 3. Gelingt es nicht, bleibt Ash auf dem eigenen Gerüst, und die Kopie wird verworfen.
 
@@ -36,7 +36,8 @@ Wie bei ESRPG dürfen keine zwei Gerüste nebeneinander laufen. Was mitkommt, h�
 ## Unabhängig werden (wie 0009)
 1. **Updates einfrieren** gleich zu Beginn. Die gekaufte ZIP bleibt das saubere Original zum Nachschlagen.
 2. **Jedes UMPS-Teil bekommt ein Urteil:** behalten, umbauen oder raus. Umbauen wird geprüft, bevor gelöscht wird. „Raus“ wird früh gelöscht, damit sich keine Verweise sammeln.
-3. **Der Kern wird Ash:** Er zieht in Ash-Ordner mit Ash-Namen und gilt danach als unser Code. Das geschieht direkt nach dem Probe-Kapitel, noch bevor eigene Teile auf ihn verweisen.
+3. **Keine Spuren vom Paket:** Nirgends im Projekt steht UMPS, Dreamrise, UMSE oder UMSP, auch nicht in Wasserzeichen oder Werbe-Fenstern. Der Name steht nur in den Unterlagen (Herkunft, Lizenzliste).
+4. **Der Kern wird Ash:** Er zieht in Ash-Ordner mit Ash-Namen und gilt danach als unser Code. Das geschieht direkt nach dem Probe-Kapitel, noch bevor eigene Teile auf ihn verweisen.
 
 Kapitel-Folge, Zeitschätzung und Umbau-Ideen: [Entwurf Umzug](../superpowers/specs/2026-11-04-umps-umzug-design.md).
 
