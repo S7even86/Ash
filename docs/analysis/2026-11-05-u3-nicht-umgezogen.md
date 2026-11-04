@@ -489,9 +489,10 @@ Kein Start-Rezept, kein freischaltbares Rezept, keine Beute und keine Startausr�
 | Geräusche je Gegenstand | `Sounds` | entfällt, UMPS-Geräusche je Halte-Klasse |
 | Ladungen | `MaxCharges`, `Charges` | entfällt |
 | Beute von Bäumen, Felsen, Tieren | `DT_LootLists` | U6 (Fällen, Sammeln) |
+| Händlerlisten (nur ESRPG-Standard `Default`, `Trader_Multiplayer`, kein Händler auf den Ash-Karten; nur dort: Pökelsalz, Stoff, zerriebene Blüten, Hemd) | `DT_TradeLists` | Dorf-Händler nach dem Gleichstand |
 | Stall nach Ash-Regeln | `BP_AshStall_Holz` | U6 nach UMPS-Züchten |
 | ESRPG-Modelle und -Symbole | `/Game/EasySurvivalRPG/…` | UMPS-Modell oder Platzhalter, Ersatz in eigenem Durchgang |
 
 ## Anhang: Gegenstände, die umziehen, nach Art
 
-Ash_Build 145, Building 74, Ash_Cloth 36, Component 30, Equipment 25, Weapon 21, Tool 19, Usable 18, Ammo 6, Ash_Knife 4, Ash_Herb 4, Ash_Handle 3, Ash_Food 3, Ash_Mushroom 3, Ash_Berries 3, Ash_ClayJug 2, Ash_HealthPotion 2, Ash_StaminaPotion 2, Ash_Wood 2, Ash_Copper 2, Ash_Steel 2, Ash_Bow 2, RepairKit 1, Ash_Straw 1, Ash_Water 1, Ash_Egg 1, Resource 1, Ash_Flax 1, Ash_Resin 1, Ash_Stick 1, Ash_Tea 1, Ash_Beeswax 1, Ash_Feather 1, Ash_Wool 1, Ash_Bedroll 1, Ash_Linen 1, Ash_Ore 1, Ash_Siegelkette 1, Ash_PlantString 1, Ash_Honey 1, Ash_HerbalPotion 1, Ash_Waterskin 1, Ash_Bone 1, Ash_Sinew 1, Ash_Bandage 1, Ash_Fur 1, Ash_Iron 1, Ash_Hemp 1, Ash_Leather 1
+Ash_Build 145, Building 74, Ash_Cloth 36, Component 30, Equipment 25, Weapon 21, Tool 19, Usable 18, Ammo 6, Ash_Knife 4, Ash_Herb 4, Ash_Food 3, Ash_Berries 3, Ash_Mushroom 3, Ash_Handle 3, Ash_HealthPotion 2, Ash_StaminaPotion 2, Ash_Copper 2, Ash_Wood 2, Ash_ClayJug 2, Ash_Steel 2, Ash_Bow 2, Ash_Fur 1, Ash_Hemp 1, Ash_Linen 1, Ash_Honey 1, Resource 1, Ash_Feather 1, Ash_Sinew 1, Ash_Tea 1, Ash_Egg 1, Ash_Straw 1, Ash_Bandage 1, Ash_Bedroll 1, Ash_PlantString 1, Ash_Waterskin 1, Ash_Bone 1, Ash_Siegelkette 1, Ash_Stick 1, Ash_Iron 1, Ash_Leather 1, Ash_HerbalPotion 1, Ash_Wool 1, Ash_Beeswax 1, Ash_Resin 1, Ash_Water 1, Ash_Flax 1, Ash_Ore 1, RepairKit 1

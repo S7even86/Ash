@@ -118,6 +118,7 @@ for z in [
     ("Geräusche je Gegenstand", "`Sounds`", "entfällt, UMPS-Geräusche je Halte-Klasse"),
     ("Ladungen", "`MaxCharges`, `Charges`", "entfällt"),
     ("Beute von Bäumen, Felsen, Tieren", "`DT_LootLists`", "U6 (Fällen, Sammeln)"),
+    ("Händlerlisten (nur ESRPG-Standard `Default`, `Trader_Multiplayer`, kein Händler auf den Ash-Karten; nur dort: Pökelsalz, Stoff, zerriebene Blüten, Hemd)", "`DT_TradeLists`", "Dorf-Händler nach dem Gleichstand"),
     ("Stall nach Ash-Regeln", "`BP_AshStall_Holz`", "U6 nach UMPS-Züchten"),
     ("ESRPG-Modelle und -Symbole", "`/Game/EasySurvivalRPG/…`", "UMPS-Modell oder Platzhalter, Ersatz in eigenem Durchgang"),
 ]: w(f"| {z[0]} | {z[1]} | {z[2]} |")

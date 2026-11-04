@@ -112,7 +112,35 @@ Neu ist nur `umrechnen.py`. Es liest die Ash-Tabellen und schreibt die Ash-Zeile
 ## Aufgaben U3a „Gegenstände“
 
 ### Aufgabe a1: Rohstoffe zusammenlegen (ohne Editor, dann Editor)
-- Schritte: Liste UMPS-Rohstoff → Ash-Rohstoff vorlegen, S7even nickt ab. Dann im Editor alle UMPS-Verweise umstellen: Sammel-Objekte (`BP_Harvestable_Environment_*`), Spawner (`DT_ItemSpawner_*`), Händler (`DT_ShopList`), vorhandene UMPS-Rezepte, Timber Wall. Danach die UMPS-Rohstoff-Zeilen löschen, nur mit Ja von S7even.
+Zuordnung, von S7even abgenickt am 04.11. (Pfeil auf seinen Wunsch Holzpfeil). Quelle: Namenslisten von `DT_ItemData` und `BP_Harvestable_*` in H:\ASH.
+
+| UMPS | Wo die Welt es ausgibt | wird zu (Ash) |
+|---|---|---|
+| `Wood` | Baumstamm, Rinde | Holz `Component_Wood` |
+| `WoodenStick` | Spawner | Stock `Ash_Stick` |
+| `WoodenPlank` | Spawner, Händler | Brett `Component_Plank` |
+| `Stone` | Steine, Schneesteine | Stein `Component_Stone` |
+| `Cloth` | Kraut, Äste | Faser `Component_Fiber` |
+| `Leather` | Rezepte | Leder `Ash_Leather` |
+| `PurpleBerries` | Beerenstrauch | Waldbeeren `Ash_Berries` |
+| `BrownMushroom` | brauner Pilz | Steinpilz `Ash_Mushroom_Porcini` |
+| `RedMushroom` | roter Pilz | Fliegenpilz `Ash_Mushroom_FlyAgaric` |
+| `WaterBottle` | Spawner | Glasflasche `Usable_WaterJar` |
+| `Fish` | Angeln | Blauer Fisch `Usable_Fish_1` |
+| `RawPork`, `RawChickenMeat` | Tiere | Rohes Fleisch `Usable_RawMeat` |
+| `CookedPork`, `CookedChickenMeat` | Feuer | Gebratenes Fleisch `Usable_CookedMeat` |
+| `BurntPork`, `BurntChickenMeat` | Feuer | Verbranntes Fleisch `Usable_BurnedMeat` |
+| `CookedFish` | Feuer | Gebratener blauer Fisch `Usable_CookedFish_1` |
+| `Arrow` | Spawner, Rezepte | Holzpfeil `Ammo_Arrow_Wood` (die eine Pfeilart in U3a) |
+| `Bandage` | Spawner, Start | Bandage `Ash_Bandage` |
+| `Potion` | Spawner | kleiner Heiltrank (ID beim Einspielen prüfen, zwei Zeilen in Ash) |
+| `Carrot`, `CarrotSeeds`, `Wheat`, `WheatSeeds`, `HerbSeeds` | UMPS-Beete | bleiben, bekommen Ash-Namen nach `ash_farming.csv` (`Ash_Carrot`, `Ash_Wheat` …), weil Ash sie noch nicht hat |
+| `Apple`, `Bread` | Spawner | bleiben mit Ash-Namen |
+| `Nails`, `MetalScrap`, `Soda`, `ChocolateBar`, `MRE`, `Pills` | Spawner, UMPS-Bau | fallen weg |
+
+Im Editor prüfen: Laut Namensliste geben die UMPS-Äste (`Sticks`) Faser und Kraut-Samen aus, keinen Stock.
+
+- Schritte: Im Editor alle UMPS-Verweise umstellen: Sammel-Objekte (`BP_Harvestable_Environment_*`), Spawner (`DT_ItemSpawner_*`), Händler (`DT_ShopList`), vorhandene UMPS-Rezepte, Timber Wall. Danach die UMPS-Rohstoff-Zeilen löschen, nur mit Ja von S7even.
 - Prüfung: Asset-Suche nach den alten IDs findet nichts mehr. Ein Baumstamm gibt das Ash-Holz.
 - Commit: `s7games/Ash`.
 
