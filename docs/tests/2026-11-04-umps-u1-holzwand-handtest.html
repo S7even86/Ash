@@ -49,6 +49,7 @@ textarea{width:100%;box-sizing:border-box;min-height:40px;font:inherit;backgroun
     <div><b>Rezept Timber Wall:</b> Wood 4 · Wooden Stick 1 · Cloth 1 (an der Workbench).</div>
     <div><b>Abreißen:</b> eigener <b>Cupboard</b> in der Nähe, <b>Building Plan</b> in der Hand, Radialmenü <b>Demolish</b>.</div>
     <div><b>Behoben nach Runde 1 (04.11.):</b> Name heißt jetzt „Timber Wall“ · gesetzte Wand stand unsichtbar am Weltursprung, jetzt an der richtigen Stelle · beide Spieler starten nebeneinander am selben Platz. <b>Bitte Punkte 2–5 neu prüfen</b> und das Urteil überschreiben.</div>
+    <div><b>Behoben nach Runde 2:</b> Abriss traf nur das Fundament, weil die Timber Wall eine andere Kollision hatte als die UMPS-Teile. Jetzt hat sie dieselbe. <b>Bitte 2, 3, 6, 7 und 8 neu prüfen.</b> Speichern läuft in UMPS automatisch (jedes gesetzte Teil sofort), es gibt kein Speichern-Menü.</div>
     <div class="stand" id="stand">Urteile werden geladen …</div>
   </section>
   <main id="liste" style="display:grid;gap:12px"></main>
@@ -62,7 +63,7 @@ const PUNKTE = [
   {nr:5, ort:"Setzen (Client)", mach:["Wie Punkt 4, aber im zweiten Fenster (Client)."], stimmt:"Setzen klappt auch vom Client, beide Fenster zeigen die Wand gleich."},
   {nr:6, ort:"Abriss (Server)", mach:["Cupboard aus dem Inventar setzen.","Building Plan aus dem Inventar in die Hand.","Auf eine Timber Wall zielen, Radialmenü → Demolish."], stimmt:"Wand verschwindet, eine Timber Wall kommt ins Inventar (bei vollem Inventar am Boden)."},
   {nr:7, ort:"Abriss (Client)", mach:["Wie Punkt 6 im Client-Fenster."], stimmt:"Die Timber Wall kommt beim Client an, nicht beim Server."},
-  {nr:8, ort:"Speichern und Laden", mach:["Ein paar Timber Walls stehen lassen.","Im UMPS-Menü speichern, Play beenden.","Neu starten und laden."], stimmt:"Die Wände stehen an derselben Stelle, mit House-Forge-Modell."},
+  {nr:8, ort:"Speichern und Laden", mach:["Ein paar Timber Walls stehen lassen (UMPS speichert jedes gesetzte Teil sofort von selbst).","Play mit Esc beenden.","Play neu starten, zu den Wänden gehen."], stimmt:"Die Wände stehen an derselben Stelle, mit House-Forge-Modell. Wände aus Runde 1 können als Reste am Weltursprung stehen, die zählen nicht."},
   {nr:9, ort:"Aussehen", mach:["Nah an eine Timber Wall gehen.","Von vorn und hinten ansehen."], stimmt:"Sauberes Modell, keine Lücken an den Ecken, keine flackernden Doppelflächen."}
 ];
 const URTEILE = [["passt","passt"],["falsch","falsch"],["spaeter","später"]];
