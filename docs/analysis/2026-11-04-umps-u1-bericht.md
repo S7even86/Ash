@@ -31,6 +31,7 @@ Alles in `H:\ASH` (kein Git, deshalb keine Commits; Unterlagen in G:\Game).
 - **Großes Verschieben** (Karte mit vielen Verweisen) läuft länger als die 5 Minuten, die der MCP-Aufruf wartet. Der Editor arbeitet trotzdem weiter.
 
 ## Fehler
+- **Handtest Runde 1 (04.11. nachmittags):** Punkt 1 passt. Punkt 2: Name zeigte den rohen Ausdruck `NSLOCTEXT(...)`, weil `Name` in UMPS ein reines Textfeld ist, jetzt „Timber Wall“. Punkte 3–5: Die Wand wurde verbraucht, stand aber nicht da. Ursache: Bei der fertigen UMPS-Wand ist das Modell die Wurzel des Actors, mein Versatz im Aufbau-Skript schob die ganze Wand an die Weltposition (0, 150, 0). Jetzt eigene Kind-Komponente `AshMesh` mit Versatz, die Wurzel ohne Modell. Dazu: Die Spieler starten an zufälligen PlayerStarts, deshalb stellt der Test-Helfer jetzt jeden Spieler neben den Helfer am `PlayerStart`.
 - Hartes Beenden des Editors und `reload_packages` wurden zu Recht blockiert (CLAUDE.md). Den Editor beendet man über File → Exit mit „Don't Save“, wenn nur gelesene UMPS-Blueprints markiert sind.
 - Der erste Hilfsagent wurde beim Abbruch mitgestoppt, das Lesen lief danach im Haupt-Chat.
 
