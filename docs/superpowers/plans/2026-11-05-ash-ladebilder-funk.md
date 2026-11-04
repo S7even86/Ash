@@ -131,3 +131,35 @@ Ein moderner Absprung passt nicht zu Ash. Abschalten, nicht löschen.
 - **Prüfung:** Beim Beitritt erscheint der Spieler am Boden, ohne Fallschirm-Ton und ohne Fallschirm-Modell. Auch der Gast im Koop.
 - **Prüfpunkt L7:** Beitritt in der Testwelt. Erwartet: kein Absprung, kein Fallschirm, der Spieler steht am PlayerStart.
 - **Löschwunsch (später):** Fallschirm-Modelle, Fallschirm-Töne und der Gegenstand „Parachute“ (`SM_Parachute`, `SK_*_Parachute_Backpack`, `CUE_Parachute`, `WAV_Parachute*`, `T_Demo_Parachute`).
+
+## Nachtrag 2 (05.11. nachts, aus dem Plan Tester-Build): Paketnamen als sichtbarer Text
+Startbild und Programmsymbol sind schon erledigt, ohne Editor (H:\ASH `817ce68`):
+- `Content/Splash/Splash.png` zeigt jetzt das Ash-Bild ohne „EDITOR“. `EdSplash.png` behält ihn.
+- `Build/Windows/Application.ico` ist das Ash-Symbol aus G:\Game.
+
+Für U3 im Editor bleiben die Widgets, die UMPS-Namen als Text tragen. Die Texte stecken in den Paketen und kommen sonst mit ins Spiel, auch wenn das Widget ausgeblendet ist.
+
+| Widget | Text | Schritt |
+|---|---|---|
+| `/Game/Ash/UI/W_Minimap` | „VERIFY UMSE AT dreamrisestudios.com“ | Text leeren |
+| `/Game/Ash/UI/W_PlayerStats` | „VERIFY UMSE AT dreamrisestudios.com“ | Text leeren |
+| `/Game/Ash/UI/Lobby/W_LobbyMenu` | „UMSE: Missing FREE Steam Integration“ | Text leeren |
+| `/Game/Ash/UI/W_Watermark` | „ULTIMATE MULTIPLAYER SURVIVAL ENGINE DEMO“, „Developed by Dreamrise Studios“, Link | Texte leeren. Seit U2 ist das Widget ausgeblendet |
+| `/Game/Ash/UI/W_Promo` | „PURCHASE UMSE“, Discord, Fab-Links | Texte leeren. Seit U2 ausgeblendet |
+| `/Game/Ash/UI/W_WelcomeInfo`, `/Game/Ash/UI/Lobby/W_Credits` | Dreamrise-Texte und Links | Texte leeren. Seit U2 ausgeblendet. Ash-Credits kommen in U4b |
+
+Weg, 10–15 Minuten:
+1. Zuerst per Skript versuchen:
+   ```python
+   bp = unreal.load_asset(p)
+   tree = bp.get_editor_property("widget_tree")
+   ```
+   Dann alle `TextBlock` und `RichTextBlock` durchgehen, deren Text „UMSE“, „UMSP“, „Dreamrise“ oder „Ultimate Multiplayer“ enthält. Text auf "" setzen, kompilieren, speichern.
+2. Gibt Python den `widget_tree` nicht her, im UMG-Designer von Hand: Text auswählen, Feld leeren.
+3. Steht ein Link als String-Variable im Graph, zum Beispiel ein „Open URL“-Knopf, den Standardwert der Variable leeren. Knoten nicht löschen.
+
+Prüfung ohne Editor danach:
+```
+grep -rla -i "UMSE\|Dreamrise\|Ultimate Multiplayer" H:/ASH/Content/Ash/UI
+```
+Übrig bleiben dürfen nur Import-Angaben in Modellen und Texturen.
