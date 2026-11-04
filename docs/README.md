@@ -37,6 +37,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 - `analysis/2026-10-30-tiere-einbau-bericht.md` – eingebaute Tiere, Verhaltensgruppen, offene Punkte
 - `tests/2026-10-09-abnahme.md` – Abnahme-Stand des Slice
 - `tests/2026-10-21-offene-handtests.md` – alle offenen Handtests auf einen Blick
+- `tests/2026-11-03-schaden-handtest.md` – Schaden, Rüstung, Haltbarkeit (Kapitel 8), gilt nach den Editor-Schritten aus `analysis/2026-11-03-schaden-cloud.md`
 - `tests/2026-10-31-truhen-handtest.md` – Truhen, Puppe, Stößel, Topf-Sperre, Symbole (Kapitel 16), Seite `tests/seiten/truhen-handtest.html`
 - `tests/2026-10-31-stationen-entscheidungen.md` – Vorschläge zu Kessel, Mühlstein, Pressfass, Bienenwachs, Seite `tests/seiten/stationen-entscheidungen.html`
 - `tests/2026-10-29-lagerfeuer-kochtopf-handtest.md` – Lagerfeuer mit Kochtopf (Kapitel 16), Seite `tests/seiten/lagerfeuer-kochtopf-handtest.html`

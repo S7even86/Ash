@@ -99,3 +99,13 @@ Beute (Frage 4a, `ash_schaden_streichen.csv`): Das grobe Eisenschwert verschwind
 9. Handtest: Liste steht in [2026-11-03-schaden-handtest.md](../tests/2026-11-03-schaden-handtest.md); Seite mit Urteils-Knöpfen und Kontrollbild im Editor bauen.
 10. Fragen an S7even:
     - Wie viel Rüstung bekommen die ESRPG-Kleider mit Rezept (Seil, Holzhut, Eisenjacke 17, Eisenhut)? Sie stehen nicht in der Staffel, die Eisenjacke liegt über dem Plattenharnisch.
+11. Bogenwerte (Erinnerung in STAND „Kapitel Schaden“, S7even 21.10.): Spannzeit, Kraft und Tempo stehen weiter in `ash_boegen.csv` und `AC_AshBogen`, nicht in `ash_schaden.csv`. Ob sie an die Bogen-Blueprints wandern, ist noch zu entscheiden.
+
+## Für STAND.md und ROADMAP (lokal eintragen)
+
+Die Cloud-Sitzung durfte `docs/STAND.md`, `docs/ROADMAP.md` und das Gedächtnis nicht ändern. Diese Zeilen trägt der lokale Chat ein.
+
+- **STAND, unter „Kapitel 8 Schaden“ ergänzen:** Teil ohne Editor fertig (Cloud 03.–04.11., Abzweigung `cloud-schaden`): `ash_schaden.csv` (381 Zeilen), `apply_schaden.py`, `check_schaden.py` (CSV-Teil grün), Erzeuger lesen die CSV, Rüstungs-Staffel eingetragen, aber gesperrt bis zur Messung, Fundwaffen auf Raus, `setup_bandits.py` löscht keine Tier-Zeilen mehr. → [Bericht](analysis/2026-11-03-schaden-cloud.md), [Handtest](tests/2026-11-03-schaden-handtest.md).
+- **STAND, „Nächste Schritte“:** im Editor die Schritte aus dem Bericht abarbeiten (Offen 1–9).
+- **STAND, „Wartet auf S7even“:** Rüstung der ESRPG-Rezeptkleider (Seil, Holzhut, Eisenjacke, Eisenhut); Bogenwerte an die Bogen-Blueprints?
+- **ROADMAP, Kapitel 8:** Stand „Vorbereitung ohne Editor fertig, Bau im Editor offen“, Handtest offen.
