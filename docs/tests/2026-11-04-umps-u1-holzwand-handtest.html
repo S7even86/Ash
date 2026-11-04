@@ -1,0 +1,108 @@
+<title>U1 Timber Wall Handtest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* Layout: eine Spalte Prüfkarten, Kopf mit Vorbereitung, Urteil je Karte unten rechts */
+:root{
+  --bg:#f2f3f0; --card:#ffffff; --fg:#1f2523; --muted:#5d6762; --line:#d6dbd7;
+  --accent:#2f6b4f; --ok:#2f7d4a; --bad:#b23a2e; --later:#a5741a; --chip:#e7ece9;
+  --display:"Bitter",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141917; --card:#1c2320; --fg:#e4e9e6; --muted:#9aa6a0; --line:#2e3833;
+  --accent:#6fbf94; --ok:#5cc07f; --bad:#e2665a; --later:#d9a443; --chip:#25302b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141917; --card:#1c2320; --fg:#e4e9e6; --muted:#9aa6a0; --line:#2e3833;
+  --accent:#6fbf94; --ok:#5cc07f; --bad:#e2665a; --later:#d9a443; --chip:#25302b; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body)}
+.wrap{max-width:760px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+h1{font:700 1.7rem/1.2 var(--display);margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0}
+.prep{background:var(--chip);border-radius:10px;padding:14px 16px;display:grid;gap:6px}
+.prep b{font-weight:600}
+.code{font-family:var(--mono);font-size:.88em}
+.stand{font-size:.85rem;color:var(--muted)}
+.punkt{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:8px;min-width:0}
+.punkt[data-u="passt"]{border-left-color:var(--ok)} .punkt[data-u="falsch"]{border-left-color:var(--bad)} .punkt[data-u="spaeter"]{border-left-color:var(--later)}
+.kopf{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.nr{font:600 .8rem var(--mono);color:var(--accent);letter-spacing:.04em}
+.ort{font:700 1.1rem var(--display)}
+.lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+ol{margin:2px 0 0;padding-left:20px}
+.knoepfe{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:500 .9rem var(--body);border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"][data-v="passt"]{background:var(--ok);border-color:var(--ok);color:#fff}
+button[aria-pressed="true"][data-v="falsch"]{background:var(--bad);border-color:var(--bad);color:#fff}
+button[aria-pressed="true"][data-v="spaeter"]{background:var(--later);border-color:var(--later);color:#fff}
+textarea{width:100%;box-sizing:border-box;min-height:40px;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;resize:vertical}
+.status{font-size:.8rem;color:var(--muted)}
+</style>
+<div class="wrap">
+  <header>
+    <h1>U1 · Timber Wall in UMPS</h1>
+    <p class="sub">Probe für den Umzug: ein Hausteil einmal ganz durch, bei zwei Spielern. Projekt <span class="code">H:\ASH\Ash.uproject</span>.</p>
+  </header>
+  <section class="prep" aria-label="Vorbereitung">
+    <div><b>Vorher:</b> Ash-Editor zu. In H:\ASH: Pfeil neben Play → <b>Advanced Settings</b> → Net Mode <b>Play As Listen Server</b>, Number of Players <b>2</b>, Network Emulation <b>Average</b>.</div>
+    <div><b>Rezept Timber Wall:</b> Wood 4 · Wooden Stick 1 · Cloth 1 (an der Workbench).</div>
+    <div><b>Abreißen:</b> eigener <b>Cupboard</b> in der Nähe, <b>Building Plan</b> in der Hand, Radialmenü <b>Demolish</b>.</div>
+    <div class="stand" id="stand">Urteile werden geladen …</div>
+  </section>
+  <main id="liste" style="display:grid;gap:12px"></main>
+</div>
+<script>
+const PUNKTE = [
+  {nr:1, ort:"Start", mach:["Play drücken."], stimmt:"Keine Willkommens-Seite, keine 10-Sekunden-Sequenz, das Spiel startet sofort."},
+  {nr:2, ort:"Workbench", mach:["Workbench setzen.","Wood 4, Wooden Stick 1, Cloth 1 ins Inventar.","An der Workbench Timber Wall herstellen."], stimmt:"Timber Wall steht in der Rezeptliste mit genau diesen Kosten und landet im Inventar."},
+  {nr:3, ort:"Schnellleiste", mach:["Timber Wall in die Schnellleiste ziehen.","Auswählen."], stimmt:"Grüne/rote Vorschau mit dem Holzbalken-Modell aus House Forge, nicht die UMPS-Bretterwand."},
+  {nr:4, ort:"Setzen (Server)", mach:["Foundation setzen.","Timber Wall an die Fundamentkante.","Eine zweite daneben, eine dritte obendrauf."], stimmt:"Rastet an Kante und oben ein, bündig, Modell mittig im 3-m-Raster (kein halber Versatz)."},
+  {nr:5, ort:"Setzen (Client)", mach:["Wie Punkt 4, aber im zweiten Fenster (Client)."], stimmt:"Setzen klappt auch vom Client, beide Fenster zeigen die Wand gleich."},
+  {nr:6, ort:"Abriss (Server)", mach:["Cupboard setzen.","Building Plan in die Hand.","Auf eine Timber Wall zielen, Radialmenü → Demolish."], stimmt:"Wand verschwindet, eine Timber Wall kommt ins Inventar (bei vollem Inventar am Boden)."},
+  {nr:7, ort:"Abriss (Client)", mach:["Wie Punkt 6 im Client-Fenster."], stimmt:"Die Timber Wall kommt beim Client an, nicht beim Server."},
+  {nr:8, ort:"Speichern und Laden", mach:["Ein paar Timber Walls stehen lassen.","Im UMPS-Menü speichern, Play beenden.","Neu starten und laden."], stimmt:"Die Wände stehen an derselben Stelle, mit House-Forge-Modell."},
+  {nr:9, ort:"Aussehen", mach:["Nah an eine Timber Wall gehen.","Von vorn und hinten ansehen."], stimmt:"Sauberes Modell, keine Lücken an den Ecken, keine flackernden Doppelflächen."}
+];
+const URTEILE = [["passt","passt"],["falsch","falsch"],["spaeter","später"]];
+const liste = document.getElementById("liste"), stand = document.getElementById("stand");
+let db = null; const daten = {};
+function karte(p){
+  const el = document.createElement("article"); el.className="punkt"; el.id="p"+p.nr;
+  el.innerHTML = `<div class="kopf"><span class="nr">PUNKT ${p.nr}</span><span class="ort"></span></div>
+    <div><div class="lbl">Mach das</div><ol></ol></div>
+    <div><div class="lbl">Stimmt, wenn</div><div class="stimmt"></div></div>
+    <div class="knoepfe"></div>
+    <textarea id="notiz${p.nr}" placeholder="Notiz (optional)" aria-label="Notiz zu Punkt ${p.nr}"></textarea>
+    <div class="status" aria-live="polite"></div>`;
+  el.querySelector(".ort").textContent = p.ort;
+  el.querySelector(".stimmt").textContent = p.stimmt;
+  const ol = el.querySelector("ol"); p.mach.forEach(m=>{const li=document.createElement("li"); li.textContent=m; ol.append(li)});
+  const kn = el.querySelector(".knoepfe");
+  URTEILE.forEach(([v,t])=>{const b=document.createElement("button"); b.type="button"; b.dataset.v=v; b.textContent=t; b.setAttribute("aria-pressed","false"); b.onclick=()=>speichern(p.nr,{urteil:v}); kn.append(b)});
+  const ta = el.querySelector("textarea"); let tmr;
+  ta.addEventListener("input",()=>{clearTimeout(tmr); tmr=setTimeout(()=>speichern(p.nr,{notiz:ta.value}),800)});
+  liste.append(el);
+}
+function zeigen(nr){
+  const d = daten[nr]||{}, el=document.getElementById("p"+nr);
+  el.dataset.u = d.urteil||"";
+  el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.v===d.urteil)));
+  const ta=el.querySelector("textarea"); if(document.activeElement!==ta) ta.value=d.notiz||"";
+}
+async function speichern(nr, teil){
+  const el=document.getElementById("p"+nr), st=el.querySelector(".status");
+  daten[nr]={...(daten[nr]||{}),...teil}; zeigen(nr);
+  if(!db){st.textContent="Nicht gespeichert: Speicher nicht verfügbar (angemeldet öffnen)."; return}
+  try{await db.doc("bewertung/p"+nr).set({...daten[nr], punkt:nr, ort:PUNKTE[nr-1].ort, zeit:new Date().toISOString()}); st.textContent="Gespeichert."}
+  catch(e){st.textContent="Nicht gespeichert: "+(e&&e.message||e)}
+}
+PUNKTE.forEach(karte);
+function zaehlen(){const n=Object.values(daten).filter(d=>d.urteil).length; stand.textContent=`${n} von ${PUNKTE.length} Punkten beurteilt.`}
+(async()=>{
+  const t=setTimeout(()=>{stand.textContent="Speicher antwortet nicht – Urteile bleiben nur in diesem Fenster."},10000);
+  try{ db = await claude.use("db"); }catch(e){ db=null }
+  if(!db){clearTimeout(t); stand.textContent="Speicher nicht verfügbar – angemeldet auf claude.ai öffnen."; return}
+  db.collection("bewertung").onSnapshot(s=>{clearTimeout(t); s.docs.forEach(d=>{const v=d.data(); if(v&&v.punkt){daten[v.punkt]={urteil:v.urteil,notiz:v.notiz}; zeigen(v.punkt)}}); zaehlen()},
+    e=>{clearTimeout(t); stand.textContent="Speicher-Fehler: "+(e&&e.message||e)});
+})();
+</script>
