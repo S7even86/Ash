@@ -56,6 +56,9 @@ def desc_en(k):
     return (en_desc.get(k) or nslo(items[k]["Description"])).replace('\\"', '"').replace("\\'", "'")
 
 # --- Vorlagen ------------------------------------------------------------------------------------
+ESSEN = {}
+if os.path.exists("H:/ASH/Saved/u3/essen_klassen.csv"):
+    ESSEN = {r["item"]: r["klasse"] for r in csv.DictReader(open("H:/ASH/Saved/u3/essen_klassen.csv", encoding="utf-8"))}
 dt_kopf, *dt_alt = lies_csv(f"{VORHER}/DT_ItemData.csv")
 alt_zeilen = {r[0]: r for r in dt_alt}
 SP = {h: i for i, h in enumerate(dt_kopf)}
@@ -101,6 +104,7 @@ def ash_zeile(k):
     z[SP["Weight"]] = "%.6f" % float(r["Weight"] or 0)
     z[SP["Rarity"]] = "Common"
     z[SP["Decraft Items"]] = ""
+    if n in ESSEN: z[SP["Holdable Class"]] = ESSEN[n]   # eigene Essen-Klasse mit Ash-Werten (u3_essen.py)
     if v == "BlackJacket":   # Kleidung in U3a nur im Inventar (S7even 04.11.), Anlegen in U5
         z[SP["Actions"]] = '("Split","Drop")'
         slot = re.search(r"Items\.Equipment\.(\w+)", r["ItemTags"])

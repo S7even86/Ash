@@ -10,6 +10,7 @@ TAG = "ASH-U3EIN"
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor(): raise RuntimeError(f"{TAG}: Play läuft")
 assert unreal.Paths.get_project_file_path().endswith("ASH/Ash.uproject"), unreal.Paths.get_project_file_path()
 VORHER, NEU, P = "H:/ASH/Saved/u3/vorher", "H:/ASH/Saved/u3/neu", "/Game/Ash/Core/Data/Inventory/"
+EINGESPIELT = "H:/ASH/Saved/u3/eingespielt"
 LIB, EAL = unreal.DataTableFunctionLibrary, unreal.EditorAssetLibrary
 STRUCT = "/Game/Ash/Core/Structs/S_CraftingRequiement"
 
@@ -42,6 +43,11 @@ for n in namen:
         t = EAL.load_asset(pfad)
         jetzt = LIB.export_data_table_to_csv_string(t)
         alt_text = open(f"{VORHER}/{n}.csv", encoding="utf-8").read() if os.path.exists(f"{VORHER}/{n}.csv") else None
+        # Grundlage: der Export vor U3 oder der zuletzt erfolgreich eingespielte Stand (eingespielt/)
+        zuletzt = f"{EINGESPIELT}/{n}.csv"
+        if (alt_text is None or zeilen(jetzt)[1] != zeilen(alt_text)[1]) and os.path.exists(zuletzt) \
+                and zeilen(jetzt)[1] == zeilen(open(zuletzt, encoding="utf-8").read())[1]:
+            alt_text = open(zuletzt, encoding="utf-8").read()
         if alt_text is None or zeilen(jetzt)[1] != zeilen(alt_text)[1]:
             # schon eingespielt? dann gleich mit Soll -> nichts zu tun
             if zeilen(jetzt)[1] == soll: print(TAG, n, "schon aktuell"); continue
@@ -57,6 +63,8 @@ for n in namen:
     abw = [k for k in soll if ist.get(k) != soll[k]] + [k for k in ist if k not in soll]
     if ok and not abw and kopf_i == kopf_s:
         EAL.save_loaded_asset(t, only_if_is_dirty=False)
+        os.makedirs(EINGESPIELT, exist_ok=True)
+        open(f"{EINGESPIELT}/{n}.csv", "w", encoding="utf-8", newline="").write(soll_text)
         print(TAG, n, "gespeichert,", len(soll), "Zeilen", "(neu angelegt)" if neu_angelegt else "")
     else:
         for k in abw[:3]:
