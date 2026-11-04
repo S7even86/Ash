@@ -19,12 +19,21 @@ for a in alle:   # alte Läufe dieses Skripts
         eas.destroy_actor(a)
 
 def boden(x, y):
-    hit = unreal.SystemLibrary.line_trace_single(world, unreal.Vector(x, y, p1.z + 3000), unreal.Vector(x, y, p1.z - 5000),
-                                                 unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [], unreal.DrawDebugTrace.NONE, True)
-    if isinstance(hit, tuple): hit = next((h for h in hit if isinstance(h, unreal.HitResult)), None)
-    if hit is None: return p1.z
-    t = hit.to_tuple()
-    return t[4].z if t[0] else p1.z
+    # nur die Landschaft zählt (sonst landen Teile in Baumkronen oder auf Felsen)
+    # ein Treffer auf etwas anderem (Fels, Baum) wird ignoriert und neu gemessen, höchstens 8-mal
+    ignorieren = []
+    for _ in range(8):
+        hits = unreal.SystemLibrary.line_trace_multi(world, unreal.Vector(x, y, p1.z + 5000), unreal.Vector(x, y, p1.z - 8000),
+                                                     unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, ignorieren, unreal.DrawDebugTrace.NONE, True)
+        if not hits: return p1.z
+        weiter = False
+        for h in hits:
+            t = h.to_tuple()   # (blocking, overlap, time, distance, location, impact, normal, impact_normal, physmat, actor, ...)
+            akt = t[9]
+            if isinstance(akt, unreal.Actor) and "Landscape" in akt.get_class().get_name(): return t[4].z
+            if t[0] and isinstance(akt, unreal.Actor): ignorieren.append(akt); weiter = True
+        if not weiter: break
+    return p1.z
 
 def schild(text, x, y, ordner, label, hoehe=320, gross=True):
     s = eas.duplicate_actor(schild1)
