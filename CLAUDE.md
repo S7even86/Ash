@@ -13,6 +13,7 @@ Ash: Koop-Survival-RPG, Unreal Engine 5.8, Branch `phase0-fundament`. Wo welche 
 - Jede neue Unterlage und das Ende jedes Chats: Skill **unterlagen-ablage**.
 - Großer Abgleich von STAND und Roadmap auf Zuruf („Projekt aktualisieren“): Skill **projekt-aktualisieren**.
 - Jedes YouTube-Video, das ausgewertet oder nachgebaut werden soll: Skill **video-analyse**.
+- Fremde Skills (gamedev-skills/awesome-gamedev-agent-skills, Apache-2.0, 04.11.): **game-feel**, **steam-publish** und **unreal-packaging** aktiv nutzen, wenn das Kapitel dran ist; **survival-crafting**, **save-systems**, **game-ai** und **camera-systems** nur als Prüfliste gegen den Stand. Sie ergänzen, ersetzen nichts: Bei Widerspruch gelten diese Regeln und die vorhandenen Ash-Systeme. Fertige Systeme nicht nach ihnen neu bauen.
 - Testkarte mitziehen: Kommt im Spiel etwas dazu, wird etwas geändert oder entfernt, wird die Testkarte `L_AshTests_V2` im selben Chat angepasst. Das gilt für alles, auch für Gegenstände (Waffen, Werkzeuge, Kleidung, Essen, Rohstoffe, Baupläne): Sie liegen dort in der passenden Kiste oder auf dem passenden Tisch. Neues bekommt einen Platz im passenden Hof, mit Schild und Prüfpunkt. Geändertes wird dort nachgezogen, Entferntes kommt von der Karte. Raum-Übersicht: `Tools/testkarte_v2/umzug.json`.
 
 ## Sprache und Umgang mit S7even
@@ -27,6 +28,7 @@ Ash: Koop-Survival-RPG, Unreal Engine 5.8, Branch `phase0-fundament`. Wo welche 
 - Sammelfunktionen (z. B. AshGASPMove) nie mit einem alten Skript neu schreiben. Vor dem Speichern gegenlesen.
 - Blueprint-DSL braucht die englische Editor-Oberfläche. Nach DSL-Änderungen speichern.
 - Ash.log-Zeiten sind UTC, Ortszeit ist UTC+2.
+- Beim selbstständigen Beenden des Editors immer prüfen, ob das Fenster „Save Content“ erscheint. Die aufgelisteten Pakete ansehen und entscheiden, ob „Save Selected“ oder „Don't Save“ richtig ist. Nie hängen lassen, sonst bleibt die Kette stehen.
 
 ## Git
 - Andere Chats committen parallel in G:\Game. Vor jeder Änderung am Verlauf: `git fetch` und reflog prüfen.
