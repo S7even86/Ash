@@ -31,6 +31,14 @@ Stand: **gebaut, Handtest offen.** Alles in `H:\ASH`, gepusht nach `s7games/Ash`
 - Erster Testkarten-Aufbau setzte Teile bis 30 m hoch in Bäume, behoben (Landschaft-Messung).
 - Neun Test-Kisten-Klassen unter `/Game/Ash/Dev/U3a` sind ungenutzt (nicht im Git, Löschwunsch).
 
+## Hinweise für U3b ([Schrittliste U3b](../superpowers/plans/2026-11-05-u3b-bauen-schritte.md))
+- **Einspielen weiterverwenden:** `u3_umrechnen.py` baut die ganze Soll-Tabelle, `u3_einspielen.py` vergleicht mit dem zuletzt eingespielten Stand (`H:/ASH/Saved/u3/eingespielt/`) und speichert nur bei Gleichheit. U3b ergänzt dort `BuildingData` und die Aufwert-Zeilen, keine zweite Pipeline.
+- **Stationen und Platzierbares** stehen schon als Gegenstände in `DT_ItemData`, aber mit der Vorlage `Wood` (keine Halte-Klasse, `BuildingData` leer). U3b setzt `Holdable Class` auf `BP_Holdable_Building` und `Final Building Class` auf `BP_AshStation_<Station>`.
+- **`DT_Crafting_Building`** hat noch nur die UMPS-Zeilen, die 94 Aufwertungen fehlen.
+- **Brennstoff:** In `Fuel Types` von Feuer und Ofen stehen nur `Ash_Wood`, `Ash_Plank`, `Ash_Stick` (und `Cash`). Eiche, Esche, Holzkohle und Stroh fehlen, sobald das Feuer setzbar ist.
+- **Testkarte:** `u3_testkarte.py` (Boden nur auf der Landschaft, eigene Actors je Ordner wiederholbar) lässt sich für den Platz Hausteile erweitern. Gesetzte Kisten leeren sich beim Start.
+- **Blueprint-Standardwerte** setzt man über `export_text`/`import_text` (siehe `u3_bp_ids.py`, Falle im Abschnitt Gelernt).
+
 ## Offen
 - Handtest (11 Punkte, zwei Spieler).
 - Tiere (Wildschwein, Huhn), Zombies und Missionen geben noch UMPS-IDs (Variable „Items to Drop“ nicht erreichbar, im Graph?).
