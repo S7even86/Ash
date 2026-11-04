@@ -9,7 +9,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 | `konzept/` | Spielkonzept V1 (md + docx) | Grundsatzfragen zum Spiel |
 | `superpowers/specs/` | Entwürfe je Kapitel (`*-design.md`) | bevor ein Kapitel gebaut oder geändert wird |
 | `superpowers/plans/` | Umsetzungspläne je Paket/Kapitel | beim Bauen eines Pakets; viele sind fertig |
-| `decisions/` | feste Entscheidungen 0001–0011 (0011: UMPS als Grundlage, vorläufig) | wenn eine Grundsatzfrage schon entschieden sein könnte |
+| `decisions/` | feste Entscheidungen 0001–0011 (0011: UMPS als Grundlage, vorläufig; Umzugsplan `superpowers/specs/2026-11-04-umps-umzug-design.md`) | wenn eine Grundsatzfrage schon entschieden sein könnte |
 | `proposals/` | Interface-Vorgaben (HUD, Fenster, Fassung 2), Content-Struktur, Crafting-Seiten | beim Bau von Oberfläche und Crafting |
 | `anleitungen/` | Editor-Anleitung (wo man was einstellt), Rückweg zur Sicherung 15.10. | Bedienfragen im Editor |
 | `reference/` | Nachschlagewerke: ESRPG, Lizenzen, Mesh-Quellen, Sichtungen, Einbau-Notizen | Fakten zu Paketen, Assets, Fremdsystemen |

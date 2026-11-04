@@ -28,6 +28,18 @@ Wie bei ESRPG dürfen keine zwei Gerüste nebeneinander laufen. Was mitkommt, h�
 2. Gelingt das ohne Verbiegen, wird diese Entscheidung endgültig. Danach ziehen die Stationen und die Kleidung um.
 3. Gelingt es nicht, bleibt Ash auf dem eigenen Gerüst, und die Kopie wird verworfen.
 
+## Technik und Aussehen
+- **UMPS liefert die Technik, Ash das Aussehen.** Inventar, Herstellen, Speichern, Bewegung und Koop laufen über UMPS. Ash-Gegenstände werden dort als UMPS-Gegenstände eingetragen.
+- **Fenster:** Die Ash-Fenster hängen an ESRPG (0008) und lassen sich nicht kopieren. Mitkommen Aufbau, Stil, Schriften, Symbole und die Animationen beim Öffnen. Die Fenster werden an die UMPS-Daten neu angebunden, danach fliegen die UMPS-Fenster raus.
+- **Bauen mit einzelnen Teilen wie in Ash.** Das Baumenü von UMPS und die UMPS-Bauteile fliegen raus. Jedes Hausteil ist ein Gegenstand. Es wird an der Werkbank hergestellt, aus der Schnellleiste mit House Forge gesetzt und verbraucht, beim Abriss kommt es zurück. Die Fahne bleibt Pflicht, ausgenommen sind Schlafrolle und Lagerfeuer.
+
+## Unabhängig werden (wie 0009)
+1. **Updates einfrieren** gleich zu Beginn. Die gekaufte ZIP bleibt das saubere Original zum Nachschlagen.
+2. **Jedes UMPS-Teil bekommt ein Urteil:** behalten, umbauen oder raus. Umbauen wird geprüft, bevor gelöscht wird. „Raus“ wird früh gelöscht, damit sich keine Verweise sammeln.
+3. **Der Kern wird Ash:** Er zieht in Ash-Ordner mit Ash-Namen und gilt danach als unser Code. Das geschieht direkt nach dem Probe-Kapitel, noch bevor eigene Teile auf ihn verweisen.
+
+Kapitel-Folge, Zeitschätzung und Umbau-Ideen: [Entwurf Umzug](../superpowers/specs/2026-11-04-umps-umzug-design.md).
+
 ## Bis dahin
 - **Baustopp in Ash** für Teile, die UMPS schon hat: Stall, Fällen, Waffen, Bewegung, Koop. Diese Arbeit wäre sonst verloren.
 - Weiter erlaubt: Arbeiten, die sowieso mitkommen (House Forge, Stationen, Kleidung) und Arbeiten ohne Editor.
