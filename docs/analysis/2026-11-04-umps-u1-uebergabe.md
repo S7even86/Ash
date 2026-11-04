@@ -14,6 +14,7 @@ Ash soll auf das gekaufte Paket UMPS (Ultimate Multiplayer Survival Engine, UE 5
 - **House Forge in Ash** sind Modelle unter `Content/Vendor/HouseForge_01` (Lizenz-Zeile in `reference/lager-lizenzen.md`). Darauf liegen die Ash-Teile: eine Klasse je Form, Andockpunkte, Rezepte, Rückerstattung. Daten in `Tools/ash_tables/DT_BuildingObjects.csv`, `DT_BuildingLists.csv`, `DT_Blueprints.csv`, Plan in `Tools/hausteile_plan.py`, Einrichten mit `Tools/setup_hausteile.py`, Prüfung `Tools/check_hausteile.py`. Diese Ash-Teile laufen bisher auf dem ESRPG-Bausystem.
 
 ## Was der nächste Chat zuerst tut
+0. **Zuerst [reference/umps-doku.md](../reference/umps-doku.md) lesen** (Auszug aus der Hersteller-Doku). Er beantwortet schon einiges: Ein UMPS-Bauteil ist bereits ein Gegenstand in `DT_ItemData` mit Geist und fertigem Teil, das Einrasten läuft über `BPI_BuildingSystem` mit Teiltypen, Stationen haben je eine eigene Rezept-Tabelle, Animationen kommen aus `ABP_Human`, ohne Hinweis auf Motion Matching. AdvancedSteamSessions liegt bei Bedarf in `E:/Projekte Clean Saves/UMSP/UMSP_SteamPack_V5`.
 1. **Ansehen, nichts bauen.** UMPS-Bausystem (`Blueprints/Buildings/Parent`, `Ghost`, `Final`, `S_Building`, `S_BuildSave`), Inventar (`BPC_MasterInventoryComponent`, `S_InventoryItem`, `S_InventoryItemData`, `Data/Inventory`) und Herstellen (`W_Crafting`, `S_Crafting_Recipe`) lesen. Ergebnis in wenigen Sätzen:
    - Wie setzt UMPS ein Bauteil, und wie rastet es ein?
    - Wie hängen Gegenstand und Bauteil zusammen?
