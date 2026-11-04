@@ -150,7 +150,7 @@ Im Editor prüfen: Laut Namensliste geben die UMPS-Äste (`Sticks`) Faser und Kr
 - Commit: `s7games/Ash` (Symbole, Ash-Modelle).
 
 ### Aufgabe a3: Gegenstände einspielen
-- Schritte: `umrechnen.py` schreibt die Ash-Zeilen nach dem Vorlage-Muster. `apply_slice.py` (angepasst) spielt sie in `DT_ItemData` ein, vergleicht und speichert. Nicht über JSON (verliert `Name`). Englische Namen: `texte.csv`, Hausteile über `hausteile_plan.name(form, stufe, "en")` (97 Stück), die übrigen 73 aus `Tools/sprache/u3_namen_en.csv` (Entwurf 04.11., S7even sieht durch). Die 12 ESRPG-Gemälde behalten ihren englischen Namen. Beschreibungen ohne Englisch (172) übersetzt Claude beim Einspielen in dieselbe Datei.
+- Schritte: `umrechnen.py` schreibt die Ash-Zeilen nach dem Vorlage-Muster. `apply_slice.py` (angepasst) spielt sie in `DT_ItemData` ein, vergleicht und speichert. Nicht über JSON (verliert `Name`). Englische Namen: `texte.csv`, Hausteile über `hausteile_plan.name(form, stufe, "en")` (97 Stück), die übrigen 73 aus `Tools/sprache/u3_namen_en.csv` (von S7even abgenickt 04.11.). Die 12 ESRPG-Gemälde behalten ihren englischen Namen. Beschreibungen ohne Englisch (172) übersetzt Claude beim Einspielen in dieselbe Datei.
 - Prüfung: Vergleich ohne Abweichung. Im Spiel liegen ein Rohstoff, ein Werkzeug, ein Kleidungsstück und ein Essen mit richtigem Namen und Symbol im Inventar.
 - Commit: `s7games/Ash`.
 
