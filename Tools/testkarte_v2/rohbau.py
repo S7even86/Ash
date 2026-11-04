@@ -75,6 +75,9 @@ def haus(f, label, ordner):
     for i, (pfad, (x, y, z), (roll, pitch, yaw), sk) in enumerate(HF[f["info"]]["teile"]):
         a = eas.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(x, y, z), unreal.Rotator(roll, pitch, yaw))
         a.static_mesh_component.set_static_mesh(L(pfad)); a.set_actor_scale3d(unreal.Vector(*sk))
+        if "Stairs" in pfad and "Railing" not in pfad:   # 04.11.: Treppen-Kollision ist 45°, Figur läuft nur bis 44,8° → an der Treppe bis 50° begehbar
+            o = unreal.WalkableSlopeOverride(); o.walkable_slope_behavior = unreal.WalkableSlopeBehavior.WALKABLE_SLOPE_INCREASE; o.walkable_slope_angle = 50.0
+            a.static_mesh_component.set_walkable_slope_override(o)
         a.set_actor_label(f"{label}_{i + 1:03d}"); a.set_folder_path(f"{ordner}/{f['info']}"); zahl += 1
 def zaun(k, f, ordner):
     """Zaunfelder entlang des Hofrands, 6-m-Lücke als Tor auf der Seite `tor`."""

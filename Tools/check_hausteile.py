@@ -349,7 +349,7 @@ else:
                  (9.0, lambda: pruefe_stufe(welten()[1], "prim_wand", "wall", "Holz", "Gast")),
                  (9.5, vorschau_gast),
                  (11.0, None)]
-    elif TEIL in ("setzen", "decke", "zielen", "einrasten", "kette", "formen", "koopbau", "rueckgabe", "laden", "leistung", "treppe", "treppe2", "tuer", "andock", "kartenladen", "erkunden", "nachtest", "pfosten"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
+    elif TEIL in ("setzen", "decke", "zielen", "einrasten", "kette", "formen", "koopbau", "rueckgabe", "laden", "leistung", "treppe", "treppe2", "tuer", "andock", "kartenladen", "erkunden", "nachtest", "pfosten", "durchgang", "schneider"):   # Review Focus 3 (gemischte Stufen) und 5 (Abriss-Kette mit Ash-Andockpunkten); Bauen über FinishBuild wie das Spiel
         def grund(stufe="Holz"):   # Fundament auf freier, ebener Stelle nahe dem Prüfpunkt im Hof Bauen: die Karte ändert sich, ein fester Ort wäre bald bebaut
             w = welten()[0]
 
@@ -1221,6 +1221,123 @@ else:
             if "schub" in st:
                 unreal.unregister_slate_post_tick_callback(st.pop("schub"))
             soll(st.get("oben") is not None, f"Figur läuft die Rampe hinauf aufs Fundament ({st.get('oben') or 0:.0f} über der Oberkante)")
+
+        # Teil „durchgang“ (03.11. nachts, S7even: „kann nicht mehr in die fertigen Häuser laufen“): Figur läuft mit Bewegungseingabe durch die Türöffnung,
+        # je Fertighaus (Türrahmen-Modelle V2_Haus_*, Mitte und Richtung aus den Modellgrenzen) und ein selbst gebauter Türrahmen, aus beiden Richtungen
+        def d_faelle():
+            w = welten()[0]
+            haus = sorted([a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.StaticMeshActor)
+                           if a.static_mesh_component.static_mesh and "Doorway" in a.static_mesh_component.static_mesh.get_name() and a.get_actor_label().startswith("V2_Haus_")],
+                          key=lambda a: a.get_actor_label())
+            faelle, gesehen = [], set()
+            for a in haus:
+                hausname = a.get_actor_label().rsplit("_", 1)[0]
+                if hausname in gesehen or len(gesehen) >= 4:
+                    continue
+                gesehen.add(hausname)
+                c, e = a.get_actor_bounds(False)
+                n = unreal.Vector(1, 0, 0) if e.x < e.y else unreal.Vector(0, 1, 0)
+                faelle += [(f"{hausname} ({a.get_actor_label()})", c, n * float(v)) for v in (1, -1)]
+            return faelle
+
+        def d1():
+            st["d_f"] = d_faelle()
+            soll(len(st["d_f"]) >= 6, f"Fertighaus-Türen: {len(st['d_f']) // 2}")
+            f = st["fund"] = naechstes("foundation", st["fund_ort"])
+            k_setze("Türrahmen", "doorway", nach(f, "WallSocket", 150, 0), f, "Holz")
+            k_setze("Rampe vor der Tür", "ramp", nach(f, "RampSocket", 250, 0), f, "Holz")   # Fundamentkante 85 cm: ohne Rampe kommt niemand hinein
+
+        def d2():
+            r = k_steht("Türrahmen")
+            if r:
+                alt_ = r.get_actor_transform().transform_location(unreal.Vector(0, 0, -150))
+                b_ = next(k for k in r.get_components_by_class(unreal.StaticMeshComponent) if k.get_name() == "StaticMesh")   # Öffnung = Mitte des Rahmenmodells, Boden = Unterkante
+                o_, e_, _ = unreal.SystemLibrary.get_component_bounds(b_)
+                c = unreal.Vector(o_.x, o_.y, o_.z - e_.z)
+                n = r.get_actor_right_vector()
+                print(f"{TAG} RAHMEN Modellmitte zur Actor-Lage {[round(x) for x in (c - alt_).to_tuple()]}, ±{[round(x) for x in e_.to_tuple()]}, quer {[round(x, 2) for x in n.to_tuple()]}")
+                st["d_f"] += [("selbst gebauter Türrahmen", c, n * float(v)) for v in (1, -1)]
+
+        def d_lauf(i):
+            def f():
+                w = welten()[0]
+                pawn = unreal.GameplayStatics.get_player_pawn(w, 0)
+                if "schub" in st:
+                    unreal.unregister_slate_post_tick_callback(st.pop("schub"))
+                    name_, c, n = st["d_f"][i - 1]
+                    p_ = pawn.get_actor_location() - c
+                    weiter = p_.x * n.x + p_.y * n.y
+                    soll(weiter > 60.0, f"{name_}, Richtung {[round(x) for x in n.to_tuple()]}: Figur läuft durch die Tür ({round(weiter)} cm hinter der Mitte)")
+                    if weiter <= 60.0:   # was hält die Figur auf: Kapsel der Figur 120 cm weiter in Laufrichtung, Pawn-Profil
+                        q = pawn.get_actor_location()
+                        h = unreal.SystemLibrary.capsule_trace_single_by_profile(w, q, q + n * 120.0, 42.0, 96.0, "Pawn", False, [pawn], unreal.DrawDebugTrace.NONE, True)
+                        t_ = h.to_tuple()
+                        a_ = next((x for x in t_ if isinstance(x, unreal.Actor)), None)
+                        k_ = next((x for x in t_ if isinstance(x, unreal.PrimitiveComponent)), None)
+                        v_ = [x for x in t_ if isinstance(x, unreal.Vector)]
+                        print(f"{TAG} WEG {name_}: " + " ".join(str([round(x) for x in (q - c).to_tuple()]) for q in st["weg"][::max(1, len(st["weg"]) // 12)]))
+                        print(f"{TAG} SPERRT {name_}: {a_.get_class().get_name() if a_ else None} / {k_.get_name() if k_ else None}, Treffer {[round(x) for x in (v_[1] - c).to_tuple()] if len(v_) > 1 else None}, Figur {[round(x) for x in p_.to_tuple()]}")
+                if i >= len(st.get("d_f", [])):
+                    return
+                name_, c, n = st["d_f"][i]
+                vor = c - n * 230.0
+                hit = unreal.SystemLibrary.line_trace_single(w, vor + unreal.Vector(0, 0, 60), vor - unreal.Vector(0, 0, 600), unreal.TraceTypeQuery.ECC_VISIBILITY, False, [pawn], unreal.DrawDebugTrace.NONE, True)
+                boden_ = next((q for q in hit.to_tuple() if isinstance(q, unreal.Vector)), vor)
+                pawn.set_actor_location_and_rotation(boden_ + unreal.Vector(0, 0, 100), n.rotator(), False, True)
+                unreal.GameplayStatics.get_player_controller(w, 0).set_control_rotation(n.rotator())
+                pawn.character_movement.stop_movement_immediately()   # Versetzen behält die Geschwindigkeit des vorigen Falls   # sonst läuft die Figur aus dem vorigen Fall einen Bogen
+                if name_.startswith("selbst"):   # erster Treffer auf dem Weg zur Tür (Pawn-Profil, Figurkapsel)
+                    q = boden_ + unreal.Vector(0, 0, 100)
+                    for h in unreal.SystemLibrary.capsule_trace_multi_by_profile(w, q, q + n * 260.0, 42.0, 96.0, "Pawn", False, [pawn], unreal.DrawDebugTrace.NONE, True) or []:
+                        t_ = h.to_tuple(); a_ = next((x for x in t_ if isinstance(x, unreal.Actor)), None); k_ = next((x for x in t_ if isinstance(x, unreal.PrimitiveComponent)), None)
+                        v_ = [x for x in t_ if isinstance(x, unreal.Vector)]
+                        print(f"{TAG} WEGTREFFER {name_} {[round(x) for x in n.to_tuple()]}: {a_.get_class().get_name() if a_ else None} / {k_.get_name() if k_ else None} bei {[round(x) for x in (v_[1] - c).to_tuple()] if len(v_) > 1 else None}")
+                st["weg"] = []
+                st["schub"] = unreal.register_slate_post_tick_callback(lambda dt: (pawn.add_movement_input(n, 1.0, True), st["weg"].append(pawn.get_actor_location())))
+            return f
+
+        def d_schneider():   # Erkundung Schneiderhaus: drei Starts (innen, oberste Stufe, Treppenfuß), Lage nach dem Laufen
+            w = welten()[0]
+            r = next(a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.StaticMeshActor) if a.get_actor_label() == "V2_Haus_Schneiderhaus_002")
+            c, e = r.get_actor_bounds(False)
+            n = unreal.Vector(0, -1, 0)   # nach außen (Treppe liegt bei kleinerem y)
+            st["d_f"] = [("innen nach außen", c + n * -230.0, n), ("oberste Stufe hinein", c + n * 70.0, n * -1.0), ("Treppenfuß hinauf", c + n * 330.0, n * -1.0)]
+            st["d_c"] = c
+
+        def d_lauf2(i):
+            def f():
+                w = welten()[0]
+                pawn = unreal.GameplayStatics.get_player_pawn(w, 0)
+                if "schub" in st:
+                    unreal.unregister_slate_post_tick_callback(st.pop("schub"))
+                    name_, start, n = st["d_f"][i - 1]
+                    p_ = pawn.get_actor_location() - st["d_c"]
+                    print(f"{TAG} SCHNEIDER {name_}: Figur bei {[round(x) for x in p_.to_tuple()]} zur Türmitte (Start {[round(x) for x in (start - st['d_c']).to_tuple()]})")
+                    vorher = pawn.get_actor_location()
+                    erg = pawn.set_actor_location(vorher + n * 80.0, True, False)
+                    h = erg[1] if isinstance(erg, tuple) else None
+                    if h:
+                        teile_ = unreal.GameplayStatics.break_hit_result(h)
+                        akt_ = next((q for q in teile_ if isinstance(q, unreal.Actor)), None)
+                        komp_ = next((q for q in teile_ if isinstance(q, unreal.PrimitiveComponent)), None)
+                        imp_ = [q for q in teile_ if isinstance(q, unreal.Vector)]
+                        print(f"{TAG} SCHNEIDER   sperrt: {akt_.get_actor_label() if akt_ else None} / {komp_.get_name() if komp_ else None}"
+                              f" ({komp_.static_mesh.get_name() if komp_ and hasattr(komp_, 'static_mesh') and komp_.static_mesh else ''}), Treffer {[round(x) for x in (imp_[1] - st['d_c']).to_tuple()] if len(imp_) > 1 else None}")
+                    pawn.set_actor_location(vorher, False, True)
+                if i >= len(st["d_f"]):
+                    return
+                name_, start, n = st["d_f"][i]
+                hit = unreal.SystemLibrary.line_trace_single(w, start + unreal.Vector(0, 0, 60), start - unreal.Vector(0, 0, 600), unreal.TraceTypeQuery.ECC_VISIBILITY, False, [pawn], unreal.DrawDebugTrace.NONE, True)
+                boden_ = next((q for q in hit.to_tuple() if isinstance(q, unreal.Vector)), start)
+                pawn.set_actor_location_and_rotation(boden_ + unreal.Vector(0, 0, 100), n.rotator(), False, True)
+                st["schub"] = unreal.register_slate_post_tick_callback(lambda dt: pawn.add_movement_input(n, 1.0, True))
+            return f
+
+        if TEIL == "schneider":
+            STEPS = [(4.0, d_schneider)] + [(4.5 + 3.0 * k, d_lauf2(k)) for k in range(4)] + [(4.5 + 3.0 * 4, None)]
+
+        if TEIL == "durchgang":
+            STEPS = [(4.0, lambda: grund("Holz")), (5.0, d1), (5.6, d2)] + [(6.0 + 3.0 * k, d_lauf(k)) for k in range(11)] + [(6.0 + 3.0 * 11, None)]
 
         # Teil „pfosten <Stufe>“ (03.11., S7even: „an jedem Ende und jeder Richtung prüfen, dass sie da sind und sich mit echtem Setzen treffen lassen“):
         # Pfeiler an der Fundament-Ecke; je Andockpunkt (oben, unten, vier Richtungen am Kopf) jedes Kind dieser Stufe als Vorschau mit Platz und Halt.
