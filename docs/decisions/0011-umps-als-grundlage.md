@@ -24,7 +24,7 @@ Stall und Gehege aus Ash kommen nicht mit, weil S7even damit nicht zufrieden ist
 Wie bei ESRPG dürfen keine zwei Gerüste nebeneinander laufen. Was mitkommt, hängt danach am UMPS-Inventar und an der UMPS-Speicherung, nicht an den Ash-Datentabellen.
 
 ## Weg
-1. **Probe-Kapitel** in einem eigenen Chat: Eine Kopie von UMPS wird ein eigenes Projekt (zum Beispiel `G:\AshUMPS`). G:\Game bleibt unberührt. House Forge zieht als erstes um und wird an das UMPS-Inventar angebunden.
+1. **Probe-Kapitel** in einem eigenen Chat: Eine Kopie von UMPS wird ein eigenes Projekt (zum Beispiel `H:\AshUMPS`). G:\Game bleibt unberührt. House Forge zieht als erstes um und wird an das UMPS-Inventar angebunden.
 2. Gelingt das ohne Verbiegen, wird diese Entscheidung endgültig. Danach ziehen die Stationen und die Kleidung um.
 3. Gelingt es nicht, bleibt Ash auf dem eigenen Gerüst, und die Kopie wird verworfen.
 

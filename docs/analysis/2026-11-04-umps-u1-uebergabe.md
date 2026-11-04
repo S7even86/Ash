@@ -8,7 +8,7 @@ Ash soll auf das gekaufte Paket UMPS (Ultimate Multiplayer Survival Engine, UE 5
 ## Stand
 - Quelle: `C:/Users/s7eve/Downloads/Neuer Ordner/Ok/tamplet/Ultimate Multiplayer Survival Engine 5.8/`, darin die ZIP als sauberes Original und der entpackte Ordner `UltimateMultiplayerSurviv` (8,2 GB Inhalt, rund 4.260 Assets).
 - S7even hat UMPS im Editor mit zwei Spielern getestet: alles funktioniert. Der Test über Steam mit einem Freund fehlt.
-- Neues Projekt: **`G:\AshUMPS`**, Kopie ohne `DerivedDataCache`, `Intermediate` und `Saved`. Vorher prüfen, ob S7even die Kopie schon angelegt hat. Auf H: (schnellste Platte, M.2) waren am 04.11. 219 GB frei, auf G: nur 70 GB.
+- Neues Projekt: **`H:\AshUMPS`**, Kopie ohne `DerivedDataCache`, `Intermediate` und `Saved`. Vorher prüfen, ob S7even die Kopie schon angelegt hat. Auf H: (schnellste Platte, M.2) waren am 04.11. 219 GB frei, auf G: nur 70 GB.
 - `Plugins/AdvancedSessions.rar` muss in der Kopie entpackt sein.
 - Im Ash-Projekt `G:\Game\Ash` gibt es kein eigenes Plugin außer AdvancedSessions. Die MCP-Verbindung zum Editor (Epic MCP, Blueprint-DSL) muss im neuen Projekt erst eingeschaltet werden, siehe [unreal-mcp-howto] im Gedächtnis.
 - **House Forge in Ash** sind Modelle unter `Content/Vendor/HouseForge_01` (Lizenz-Zeile in `reference/lager-lizenzen.md`). Darauf liegen die Ash-Teile: eine Klasse je Form, Andockpunkte, Rezepte, Rückerstattung. Daten in `Tools/ash_tables/DT_BuildingObjects.csv`, `DT_BuildingLists.csv`, `DT_Blueprints.csv`, Plan in `Tools/hausteile_plan.py`, Einrichten mit `Tools/setup_hausteile.py`, Prüfung `Tools/check_hausteile.py`. Diese Ash-Teile laufen bisher auf dem ESRPG-Bausystem.
@@ -34,5 +34,5 @@ Ash soll auf das gekaufte Paket UMPS (Ultimate Multiplayer Survival Engine, UE 5
 - Alle sonstigen Regeln aus `G:\Game\CLAUDE.md` gelten weiter: Deutsch, eine Frage pro Runde, chirurgisch ändern.
 
 ## Offene Fragen an S7even
-1. Bekommt `G:\AshUMPS` ein eigenes Git-Verzeichnis? Wenn ja: nur lokal, oder mit eigenem Online-Speicher? Das Speicherbudget für große Dateien (LFS) ist bei Ash schon knapp.
-2. Ist der Name `G:\AshUMPS` recht, oder gleich ein anderer?
+1. Bekommt `H:\AshUMPS` ein eigenes Git-Verzeichnis? Wenn ja: nur lokal, oder mit eigenem Online-Speicher? Das Speicherbudget für große Dateien (LFS) ist bei Ash schon knapp.
+2. Ist der Name `H:\AshUMPS` recht, oder gleich ein anderer?
