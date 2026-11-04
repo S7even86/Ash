@@ -11,6 +11,12 @@ Ash in `H:\ASH` steht auf demselben Stand wie das alte Projekt in `G:\Game\Ash`.
 - Rezept-Tabellen je Station liegen aus U3a vor (`DT_Crafting_Anvil`, `DT_Crafting_CookingPot` usw., Soll-Stand in `H:/ASH/Saved/u3/neu/`).
 - Editor auf Englisch, MCP auf Port 8000, vor jedem Skript prüfen, ob Play läuft.
 
+## Teilung in U6a und U6b
+Festgelegt vom Koordinator am 05.11. Das lässt sich rückgängig machen, S7even bestätigt es am Morgen. Wie bei U3 bekommt jedes Kapitel einen eigenen Handtest.
+- **U6a „Welt und Tiere“ (rund 26 h):** g1 Fällen, g2 Sammelpflanzen, g8 Ställe mit Holzstall und Futtertrog.
+- **U6b „Fortschritt und Waffen“ (rund 46 h):** g3 Verderben, g4 Baupläne, g5 Stationsstufen, g6 Pfeilarten, g7 Waffen, g9 Testkarte, g10 Tester-Build.
+- Noch offen, S7even entscheidet am Morgen: Kommt U6b ganz oder teilweise erst nach dem Tester-Build? Siehe [Plan Tester-Build](2026-11-05-tester-build.md).
+
 ## Bestand UMPS (aus den .uasset-Namenslisten, nichts geändert)
 - **Bäume:** `BP_Environmental_Tree` und 15 Kinder (`_Green_01` …) unter `/Game/Ash/World/Environment/`, Kind von `BP_Environmental`. Dort: `Health`, „Damage Types Multiplier“ (Schaden je Schadensart, z. B. `DT_Melee_Axe`), „Drop Items“ (Liste aus ID und Menge), Fall-Zeitleiste „Tree Fall“, „Init Respawn“. Alle Bäume geben `Wood` aus. Gleiches Muster bei `BP_Environmental_Rock` und `_SnowRock`.
 - **Sammeln:** `BP_Harvestable_Environment_*` (Stamm, Rinde, Kraut, Äste, Steine, Pilze, Beerenstrauch), Eltern `BP_Harvestable`. Feldpflanzen `BP_Harvestable_Carrot`, `_Wheat`, `_Herb` mit eigenem Geist.
@@ -149,7 +155,7 @@ Ash in `H:\ASH` steht auf demselben Stand wie das alte Projekt in `G:\Game\Ash`.
 - Danach ist der Gleichstand erreicht. Die Kapitel-Tabelle der Roadmap wird für `H:\ASH` neu sortiert. Qualität (Gut, Meister) und der Dorf-Händler kommen als normale Kapitel.
 
 ## Fragen für den Morgen
-1. **U6 teilen wie U3?** Vorschlag: U6a „Welt und Tiere“ (g1, g2, g8, rund 26 h) und U6b „Fortschritt und Waffen“ (g3 bis g7, g9, g10, rund 46 h), je mit Handtest.
+1. **U6 teilen wie U3?** Vom Koordinator vorläufig entschieden (siehe „Teilung in U6a und U6b“), S7even bestätigt am Morgen. Noch offen: Kommt U6b ganz oder teilweise erst nach dem Tester-Build?
 2. **Nahkampf:** Reicht der UMPS-Nahkampf, oder ziehen die Ash-Kombos mit? Vorschlag: UMPS-Nahkampf behalten, dazu Ash-Werte, Kamerastoß und Trefferstopp. Kombos erst nach dem Gleichstand.
 3. **Stall:** UMPS-Brüter allein oder mit Ash-Regeln? Vorschlag: `BP_Breeder` als Grundlage plus zwei Ash-Regeln: nur mit Futter im Trog und Fläche bestimmt die Tierzahl. Anlocken mit Futter in der Hand später.
 4. **Tierarten:** UMPS hat nur Huhn und Wildschwein. Vorschlag: in U6 nur die Nutztiere für den Stall (Rind, Schaf, Ziege, Ash-Huhn). Wolf, Bär, Hirsch und die übrigen Wildtiere als eigenes Kapitel direkt nach dem Gleichstand.
