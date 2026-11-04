@@ -460,3 +460,43 @@ Neu genutzte Teile. Bis auf zwei Pakete stehen alle schon in dieser Liste; neu s
 ## Nachtrag 03.11.2026 (Koop über Steam)
 
 Plugin `Ash/Plugins/AdvancedSessions` = Advanced Sessions von mordentral (GitHub `mordentral/AdvancedSessionsPlugin`, Zweig master, Stand 30e88a9 vom 20.09.2026, Version 5.8), MIT-Lizenz (`LICENSE.txt` im Plugin-Ordner). Nur der Teil AdvancedSessions, ohne AdvancedSteamSessions. S7even 03.11.: „ja klar lad das addon“.
+
+## Nachtrag 05.11.2026 (Projekt H:\ASH, Git s7games/Ash, Stand nach U2 und laufendem U3a)
+
+Nur gelesen, nichts geändert. Grundregel: Nutzen ist erlaubt, auch ohne Kaufnachweis (CLAUDE.md). Mit ❓ markierte Herkunft wird vor dem Release geklärt. Bei Paketen, die schon oben eingetragen sind, verweist die Zeile darauf.
+
+| Ort in H:\ASH | Produkt / Hersteller | Herkunft | Lizenz | Hinweis |
+|---|---|---|---|---|
+| `Content/Ash/Core`, `Systems`, `Characters`, `Items/Holdable`, `Buildings/Blueprints`, `World`, `UI` (Blueprints, Fenster, Tabellen) | Ultimate Multiplayer Survival Engine 5.8 (UMSE, im Projekt „UMPS“) / Dreamrise Studios | Download-ZIP `Downloads/Neuer Ordner/Ok/tamplet/Ultimate Multiplayer Survival Engine 5.8/` (Inhalt `Dreamrise_UMSE`, 8,2 GB), laut S7even gekauft (04.11.) | ❓ keine Lizenzdatei im Paket, Fab-Standardlizenz vermutet, Kaufnachweis nicht geprüft | Grundlage seit Entscheidung 0011. In U2 umgezogen und umbenannt. Sichtbare Dreamrise-Hinweise sind entfernt, keine Pflicht zur Namensnennung gefunden |
+| `Content/Ash/Shared/BaseAssets` (Modelle, Materialien, Texturen, Animationen, Ton, Demo-Umwelt; 7,5 GB, nicht im Git, Sicherung `H:/ASH_Sicherung/Ash/Shared/BaseAssets`) | Teil von UMSE / Dreamrise Studios | wie oben | ❓ wie oben | Drittinhalte innerhalb der UMSE-Demo (zum Beispiel `Demo/Environment` Throne- und Stadtmauer-Teile, Musik `CUE_Soundtrack_*`) sind nicht einzeln geprüft. Vor dem Release ansehen, was davon im Spiel bleibt |
+| `Content/Dreamrise_UMSE` (Rest, 26 MB: Vorführ-Karten `L_Demo` und `L_Showcase`, Dialoge, Fahrzeug-Klassen, Aufsätze) | Teil von UMSE | wie oben | ❓ wie oben | wird bis zum Gleichstand abgebaut |
+| `Content/Dreamrise_UMSE/Fonts` (ChristopherDone, Eightgon, Gemah) | Schriften aus UMSE | wie oben | ❌ keine Lizenz gefunden | raus in U4 (Urteil l_schrift), dafür die Ash-Schriften Oswald, Source Sans 3 und Cormorant Garamond (OFL) |
+| `Content/MetaHumans` (`Common`, `Oskar`; 1,8 GB, nicht im Git, Sicherung `H:/ASH_Sicherung/MetaHumans`) | MetaHuman „Oskar“ mit Grundteilen, mit UMSE ausgeliefert | UMSE-ZIP | ✅ MetaHuman-Lizenz von Epic, nur für Unreal Engine | Der eigene MetaHuman `MH_Ash_M` zieht in U5 um |
+| `Plugins/UltimateLoadingScreen` | Ultimate Loading Screen / Dreamrise Studios | UMSE-ZIP | eigene Lizenz (`README.txt`): persönlich, nicht übertragbar. Copyright-Hinweise im Quellcode nicht entfernen, ein sichtbarer Vermerk ist keine Pflicht | Wird ersetzt (S7even 04.11.: „alles ersetzen, was nicht unseren Namen trägt“), U4b |
+| `Plugins/UMSEDialogueEditor` | UMSE Dialogue Editor / Dreamrise Studios | UMSE-ZIP | ❓ keine Lizenzdatei. Läuft nur im Editor, wird nicht ausgeliefert | Ersatz oder Neubau in U4/U5 |
+| `Plugins/AdvancedSessions` | Advanced Sessions / Joshua Statzer (mordentral), Version 5.8 | UMSE-ZIP | ✅ MIT (`LICENSE.txt` beilegen) | heute ungenutzt, Entscheidung in U5. Die doppelte `.rar` ist in U2 gelöscht |
+| `Content/Vendor/HouseForge_01` (4,9 GB, nicht im Git, Sicherung `H:/ASH_Sicherung/Vendor`) | House Forge – Modular House Building Kit 5.8 | ZIP `Downloads/Neuer Ordner/House Forge Modular House Building Kit 5.8.zip` | ❓ wie Zeile `HouseForge_01` oben | Timber Wall (U1), Hausteile (U3b) |
+| `Content/Vendor/ArtisanToolsPack` | Artisan Tools Pack / SvitchMark | Fab (Kauf 06.10.) | ✅ Pro | Werkzeuge, Erze, Barren (U3a) |
+| `Content/Vendor/B3D` | Black Cherry Firewood Pieces 01 / B3D | Fab-Bibliothek | ✅ laut Bibliothek, vor Release bestätigen | Holz am Boden |
+| `Content/Vendor/Brushify` | Brushify – Fantasy Pack / Joe Garth | Fab (Kauf 03.10.) | ✅ laut Kauf | |
+| `Content/Vendor/Dungeon` | Dungeon Environment / PackDev | Fab | ✅ P | |
+| `Content/Vendor/DynamicVolumetricSky` | Dynamic Volumetric Sky / Natural Level | Fab | ✅ P, Pro, UEM | Himmel aus dem alten Ash, bis UMPS-Wetter mit Ultra Dynamic Sky steht |
+| `Content/Vendor/Longsword` | Dark Knight Longsword / Fab | Fab-Bibliothek seit 28.09. | ✅ Personal (bis 100 k $ Umsatz) | Ahnenklinge |
+| `Content/Vendor/MAEOakForest` | MAE Oak Forest / Maelstrom Library | Fab | ✅ P, Pro, UEM | |
+| `Content/Vendor/MedievalAlchemist` | Medieval Alchemist (UE 4.27) | ZIP `Downloads/Medieval Alchemist 4.27.zip` | ❓ nicht in der Fab-Bibliothek gefunden | Tränke, Flaschen, Alchemie-Tisch |
+| `Content/Vendor/MedievalGameEnvironment` | Quixel Medieval Game Environment (Megascans) | Festplatte `I:\MedievalGameEnvironment` | ✅ laut `mesh-quellen-platte.md` §1 | Futtertröge |
+| `Content/Vendor/Modular_MedievalTown_WI` | Modular Medieval Town with Interior / Wily Pumpkin | Fab | ✅ P, Pro, UEM | Esche `SM_Tree_3` |
+| `Content/Vendor/Quixel_Bow_Wood_01` | Historic Medieval Weapon Bow Wood 01 / Quixel Megascans | Fab (Kauf 06.10.) | ✅ P | Langbogen |
+| `Content/Vendor/ScavengersLootPack` | Scavengers Loot Pack – Complete Pack / Michał Orzełek | Festplatte, Altkopie `F:/UnrealAssets` | ❌ nicht in der Bibliothek, Nutzung erlaubt (Festplatte), vor Release klären | nur Fleisch und Getränke (Ja S7even 27.10.) |
+| `Content/Vendor/Ship` | Ultimate Ship Package / PackDev (Fässer) | Fab | ✅ UEFN-Ref, P, Pro, UEM | |
+| `Content/Vendor/Sketchfab` (`bow_arrow`, `cool_bow`, `medieval_water_bag`, `primal_hunter`) | Sketchfab-Modelle (Froggreen, Incg5764, Sizu, minghau) | Sketchfab-Download 07.10. | ✅ CC-BY 4.0, **Namensnennung im Abspann** | Bei `bow_arrow` widersprechen sich die Zeilen oben (CC-BY Froggreen gegenüber „Autor unbekannt ❓“). Vor dem Release klären |
+| `Content/Vendor/UltimateFarming` | Ultimate Farming / CropCraft Studios | Fab | ✅ P, Pro, UEM | |
+| `Content/Vendor/Weapon_Pack` | Free Fantasy Weapon Sample Pack | Fab | ✅ P, Pro, UEM (laut `asset-inventory.md`) | |
+| `Content/Ash/UI/Icons`, `Content/Ash/UI/Menus` (Ladebilder, Siegel, seit 05.11.), `Content/Splash` | eigene Ash-Bilder: Symbole aus den Modellen gerendert, Concept-Art `docs/concept-art` | eigen | ✅ eigen | Die Symbole leiten sich von den Modellen der Zeilen oben ab, für sie gilt deren Lizenz |
+| Engine-Plugins (Water, ChaosVehicles, LiveLink, AppleARKitFaceSupport, Python, MCP, AllToolsets) | Epic Games | Engine 5.8 | ✅ Unreal-Engine-Lizenz | ChaosVehicles fällt mit den Fahrzeugen weg |
+
+**Vor dem Release offen:**
+- Kaufnachweis UMSE (Fab-Konto prüfen) und Drittinhalte in der UMSE-Demo
+- House Forge, Medieval Alchemist, Scavengers Loot Pack
+- `bow_arrow`
+- Namensnennungen im Abspann (Sketchfab CC-BY, dazu die CC-BY-Pakete im alten Ash, sobald sie umziehen)
