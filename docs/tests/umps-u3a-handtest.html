@@ -1,0 +1,94 @@
+<title>U3a Handtest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: Prüfbuch fürs Handy wie U2 – je Punkt Ort, So geht's, Erwartet, Passt / Falsch / Später und eine Notiz */
+:root{
+  --bg:#f3f2ef; --card:#fbfaf8; --fg:#23211e; --muted:#6c675f; --line:#dcd8d0;
+  --ember:#b4532a; --keep:#2f7a4f; --out:#a33b3b;
+  --f-display:"Spectral",Georgia,serif; --f-body:"Source Sans 3",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732;
+  --ember:#e07a4c; --keep:#5fbf86; --out:#e07070; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732;
+  --ember:#e07a4c; --keep:#5fbf86; --out:#e07070; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+main{max-width:860px;margin:0 auto;display:grid;gap:22px}
+h1{font:700 1.8rem/1.15 var(--f-display);margin:0;text-wrap:balance}
+p{margin:0;max-width:68ch}
+.lead{display:grid;gap:10px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5;border-bottom:1px solid var(--line)}
+.stat{font-variant-numeric:tabular-nums;font-size:.9rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line)}
+button{font:600 .92rem var(--f-body);cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 12px;min-height:38px}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:8px}
+.card+.card{margin-top:10px}
+.card h3{margin:0;font:600 1.02rem/1.3 var(--f-body)}
+.txt{font-size:.95rem}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button.on.ok{background:var(--keep);border-color:var(--keep);color:var(--card)}
+button.on.no{background:var(--out);border-color:var(--out);color:var(--card)}
+button.on.pick{background:var(--ember);border-color:var(--ember);color:var(--card)}
+textarea{width:100%;box-sizing:border-box;min-height:2.3em;resize:vertical;font:inherit;font-size:.92rem;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.card.done{border-left:4px solid var(--keep)} .card.done.no{border-left-color:var(--out)}
+#status{font-size:.88rem;color:var(--muted)}
+code{font-family:var(--f-mono);font-size:.82em;overflow-wrap:anywhere}
+</style>
+<main>
+  <section class="lead">
+    <h1>U3a Handtest</h1>
+    <p>Projekt <code>H:\ASH</code>, Karte <code>L_AshTests</code>. Beim Play wie in U2 <b>„Play in Editor“</b> klicken. Die Plätze 2 bis 6 liegen vom Schild „1 Timber Wall“ aus in einer Reihe nach rechts, je 9 m. Die Gegenstände liegen in Reihen auf dem Boden, weil gesetzte Kisten beim Start leer werden. Der alte Spielstand aus U2 liegt beiseite, damit die Startausrüstung neu greift.</p>
+    <p id="status">Speicher wird verbunden …</p>
+  </section>
+  <div class="stats" id="stats"></div>
+  <div id="list"></div>
+</main>
+<script>
+const P=[
+["p1","Start","Play, Inventar öffnen.","Nur eine Torch ist da, keine UMPS-Sachen (Sturmgewehr, Bandage, Rucksack)."],
+["p2","Platz 2 Resources","Auf dem Boden Oak Wood, Stick und Fiber ansehen und mit E aufheben.","Englischer Name, Ash-Symbol im Inventar, gleiche Sachen stapeln sich."],
+["p3","Welt","Einen liegenden Baumstamm (Wood Log), einen Beerenstrauch und einen Stein am Boden aufheben.","Es kommen Wood, Wild Berries und Stone mit Ash-Symbol, keine UMPS-Rohstoffe."],
+["p4","Platz 3 Tools and Weapons","Stone Hatchet und Stone Pickaxe aufheben, in die Schnellleiste legen, einen Baum und einen Felsen schlagen.","Beil und Hacke liegen in der Hand und arbeiten. Aus dem Baum kommt Wood, aus dem Felsen Stone."],
+["p5","Platz 3: Bogen","Bow und Wooden Arrow aufheben, Bogen in die Hand, zielen und schießen.","Der Bogen schießt die Wooden Arrows."],
+["p6","Platz 4 Clothing","Linen Shirt aufheben, im Inventar anklicken.","Ash-Symbol und Name stimmen. Es gibt nur Teilen und Wegwerfen, kein Anlegen (das kommt in U5)."],
+["p7","Platz 5 Food and Potions","Je eins essen bzw. trinken: Cooked Meat, Raw Meat, Healing Potion.","Cooked Meat füllt Hunger, Raw Meat kostet etwas Leben, Healing Potion füllt Leben."],
+["p8","Platz 1 Werkbank","Mit Wood, Sharp Stone und Linen von Platz 2 an der Werkbank E drücken und Stone Hatchet herstellen.","Die Liste zeigt die Ash-Rezepte mit Ash-Zutaten. Das Beil entsteht, die Zutaten sind weg."],
+["p9","Platz 6 Crafting Stations","Anvil, Cooking Pot, Mason's Bench, Alchemy Station und Tailor's Bench je mit E öffnen.","Jede zeigt ihre eigenen Rezepte (Amboss Barren und Werkzeuge, Topf Eintopf und Suppen, Steinmetz Steinteile, Alchemie Tränke, Schneider Kleidung). Alle sehen noch wie die Werkbank aus, eigene Modelle kommen in U3b."],
+["p10","Koop","Play mit 2 Spielern, Net Mode „Play As Listen Server“. Der zweite Spieler hebt auf Platz 2 etwas auf und stellt an der Werkbank etwas her.","Beim ersten Spieler ist der Gegenstand vom Boden weg. Das Herstellen klappt auch beim zweiten Spieler."],
+["p11","Speichern","Etwas aufheben, Play beenden, wieder Play.","Der aufgehobene Gegenstand ist noch im Inventar."],
+];
+const st={}; let db=null;
+const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
+function render(){
+  const list=document.getElementById("list"); list.innerHTML="";
+  P.forEach(([id,ort,so,erw],i)=>{
+    const s=st[id]||{}; const c=el("article","card"+(s.urteil?" done"+(s.urteil==="falsch"?" no":""):""));
+    c.append(el("h3",null,(i+1)+". "+ort));
+    const a=el("p","txt"); a.append(el("b",null,"So geht's: "),document.createTextNode(so)); c.append(a);
+    const b=el("p","txt"); b.append(el("b",null,"Erwartet: "),document.createTextNode(erw)); c.append(b);
+    const row=el("div","row");
+    for(const [u,lab,cls] of [["passt","Passt","ok"],["falsch","Falsch","no"],["später","Später","pick"]]){
+      const x=el("button",(s.urteil===u?"on "+cls:""),lab); x.disabled=!db; x.setAttribute("aria-pressed",s.urteil===u); x.onclick=()=>save(id,{urteil:u}); row.append(x);
+    }
+    const ta=el("textarea"); ta.id="notiz-"+id; ta.placeholder="Notiz (was war anders?)"; ta.value=s.notiz||""; ta.disabled=!db; ta.onchange=()=>save(id,{notiz:ta.value.trim()});
+    c.append(row,ta); list.append(c);
+  });
+  let n=0,p=0,f=0; for(const [id] of P){const u=st[id]?.urteil; if(u) n++; if(u==="passt")p++; if(u==="falsch")f++;}
+  document.getElementById("stats").innerHTML=`<span class="stat">${n}/${P.length}</span><span class="stat">${p} passt</span><span class="stat">${f} falsch</span>`;
+}
+async function save(id,patch){ st[id]={...(st[id]||{}),...patch,zeit:new Date().toISOString()}; render();
+  try{await db.collection("punkte").doc(id).set(st[id]); setStatus("Gespeichert.");}catch(e){setStatus("Nicht gespeichert: "+(e?.message||e));} }
+function setStatus(t){document.getElementById("status").textContent=t;}
+render();
+(async()=>{
+  const t=setTimeout(()=>setStatus("Speicher antwortet nicht. Seite neu öffnen."),10000);
+  db=await window.claude?.use?.("db").catch(()=>null);
+  if(!db){clearTimeout(t);setStatus("Kein Speicher in dieser Ansicht. Bitte auf claude.ai angemeldet öffnen.");return;}
+  db.collection("punkte").onSnapshot(q=>{clearTimeout(t);setStatus("Bereit. Urteile werden sofort gespeichert.");for(const d of q.docs) st[d.id]=d.data(); render();},e=>setStatus("Speicher-Fehler: "+(e?.message||e)));
+})();
+</script>

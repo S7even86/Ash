@@ -109,6 +109,23 @@ Neue Stationen sind Kinder von `BP_Crafting_Master` mit eigener Tabelle `DT_Craf
 
 Neu ist nur `umrechnen.py`. Es liest die Ash-Tabellen und schreibt die Ash-Zeilen für `DT_ItemData` und die Rezept-Tabellen. Die Umbenennung alt → neu steht als Liste darin, die Selbstprüfung arbeitet mit `assert` (`--pruefen`).
 
+### Fragen für den Morgen (U3a-Nacht 05.11., umkehrbar, Standard genommen)
+1. **Essen ohne Ash-Wert** (Vorschlag eingebaut, Leben/Hunger/Durst): Fleischeintopf 15/50/0, Fischsuppe 10/40/10, Gemüsesuppe 5/30/10, Kräutertee 5/0/30, abgekochtes Wasser 0/0/40, Honig 5/15/0, Trinkschlauch und Tonkrug 0/0/30, Glasflasche 0/0/25. Passt das?
+2. **Ausdauertränke** wirken nicht: UMPS-Essen kennt keine Ausdauer. Später über einen Effekt (`EffectID`) nachbauen?
+3. **Werkzeuge und Waffen** nutzen in U3a die UMPS-Klassen mit UMPS-Schaden. Hacke, Schaufel, Holzhammer und scharfer Stein laufen über die Messer-Klasse, die Ash-Hämmer über den UMPS-Bauplan. Ash-Schadenswerte mit U6 (Feinschliff Waffen) oder schon vorher?
+4. **Testkarte:** Gegenstände liegen in Reihen auf dem Boden, weil gesetzte Kisten beim Start leer werden. Reicht das, oder sollen Kisten über eine eigene Kisten-Klasse befüllt werden?
+5. **Stationen** sehen bis U3b wie die UMPS-Werkbank aus (eigene Modelle mit dem Setzen in U3b).
+6. **Startausrüstung** wie `Ash_Start`: nur eine Fackel. Die UMPS-Startsachen (Gewehr, Bandage, Rucksack …) sind raus.
+7. **Spielstand:** Der Stand aus dem U2-Handtest liegt als `Saved/SaveGames/DefaultServerSave.sav.u2_beiseite` daneben.
+8. **Karte:** `L_AshTests` hatte eine nicht committete Änderung aus dem U2-Handtest (23:51). Sie ist mit dem U3a-Testkarten-Commit ins Git gegangen.
+9. **Zweite Rezepte** für denselben Gegenstand (Jägerbogen mit Pflanzenschnur, Leinen und Pflanzenschnur aus Flachs, Kräutertrank aus Brennnessel) heißen `<ID>_2`. Ob das UMPS-Fenster sie richtig zeigt, klärt der Handtest.
+10. **Haltbarkeit:** UMPS rechnet 0 bis 1, jeder hergestellte Gegenstand startet bei 1. Ash-Haltbarkeiten wie 50 oder 115 sind nicht übernommen, der Verschleiß hängt an der Halte-Klasse (U6).
+
+### Löschwünsche (U3a-Nacht, nur mit Ja von S7even)
+- `/Game/Ash/Dev/U3a/BP_AshTestKiste_*` (9 Klassen, nicht im Git, ungenutzt).
+- In `DT_ItemData` die UMPS-Zeilen, die Ash ersetzt: die 21 Rohstoffe aus Aufgabe a1 und die 8 Zeilen mit Ash-Kopie (`Carrot`, `CarrotSeeds`, `Wheat`, `WheatSeeds`, `HerbSeeds`, `Apple`, `Bread`, `BuildingPlan`). Vorher Tiere, Zombies und Missionen umstellen (geben noch `RawPork` usw.).
+- Die UMPS-Rezepte in `DT_Crafting_Player` und `DT_Crafting_Workbench` (Stuhl, Tisch, Kerze …).
+
 ## Aufgaben U3a „Gegenstände“
 
 ### Aufgabe a1: Rohstoffe zusammenlegen (ohne Editor, dann Editor)
