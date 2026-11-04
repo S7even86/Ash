@@ -2,7 +2,7 @@
 
 Datum: 2026-11-04 · Bezug: [Übergabe U2](2026-11-04-umps-u2-uebergabe.md), [Bericht U1](2026-11-04-umps-u1-bericht.md), [Entscheidung 0011](../decisions/0011-umps-als-grundlage.md) · Handtest: [Liste](../tests/2026-11-04-umps-u2-handtest.md)
 
-Stand: **gebaut, Handtest offen, Löschen wartet auf das Ja von S7even.** Alles in `H:\ASH`, gepusht nach `s7games/Ash` bis `bfe4a66`, danach ein Commit für die Unterlagen.
+Stand: **gebaut und aufgeräumt, Handtest offen.** Alles in `H:\ASH`, gepusht nach `s7games/Ash` bis `0cf19e9` (Löschen) und einem Nachtrag zu `WIEDERHERSTELLEN.md`.
 
 ## Urteile (Grundlage)
 - Grobe Liste mit 59 Gruppen (Seite ELrjXhrqvTif86z2vSrckP), dann Feinurteile zu 68 Teilen und 12 Fragen (Seite JU9RvGAf1CoMprwbNeQTVC), zuletzt 5 Schlussfragen (TBHAVp2v1YhJESCiX8R4yY) und der Ordner-Plan (WyN2e9dypD7y2y93v1NXds). Alle Antworten liegen in den Datenbanken dieser Seiten.
@@ -88,12 +88,15 @@ Stand: **gebaut, Handtest offen, Löschen wartet auf das Ja von S7even.** Alles 
 - **Kaputte Datei aus dem Original:** `U_assets.uasset` war unlesbar, sie ist beim Umzug weggefallen.
 
 ## Offen
-- **Löschen, wartet auf das Ja von S7even** (gesammelte Liste im Abschluss des Chats):
-  - alte Vollkopien und Weiterleitungen in `Dreamrise_UMSE` (nicht im Git)
-  - moderne Nahkampfwaffen, Granaten zum Aufheben samt Rauch, freie Schusswaffen
-  - Generator, Gaskanister, Zünder, Reifenflickzeug, Landmine
-  - `AdvancedSessions.rar`
-  - die passenden Tabellenzeilen (CSV-Weg mit der Falle aus U1)
+- **Gelöscht (Ja von S7even, Commit 0cf19e9):**
+  - 59 Tabellenzeilen in zehn Tabellen. Entfernt wurden nur ganze Zeilen über `remove_data_table_row`, ohne CSV- oder JSON-Weg. Alle übrigen Zeilen sind mit dem Stand vorher verglichen und gleich.
+  - 37 Assets: Eisenrohr, Nagelschläger, Granaten zum Aufheben samt Rauch, freie Schusswaffen mit Datensätzen, Generator mit Vorschau, Gaskanister, Zünder, Reifenflickzeug, Landmine mit Vorschau, zwei Fenster.
+  - 505 Weiterleitungen, 273 alte Vollkopien und 317 leere Ordner in `Dreamrise_UMSE` (der Ordner hat jetzt 26 MB statt 8 GB), dazu `AdvancedSessions.rar` und die leere Datei `U_assets.uasset`.
+  - Gelöscht wurde bei geschlossenem Editor auf der Festplatte, weil die CoreRedirects ein Löschen im Editor auf die neuen Dateien umlenken würden.
+- **Bewusst nicht gelöscht:**
+  - Machete: Die UMPS-Aufgaben „Warrior“ und „Dave's Ammunition“ verlangen, sie herzustellen. Sie geht mit dem Umbau der Aufgaben in U6.
+  - Die Aufsatz-Listen in `DT_WeaponAttachments` nennen noch gelöschte Waffen. Diese Verweise zeigen ins Leere und sind harmlos, die Tabelle neu zu schreiben wäre der fehleranfällige Weg.
+  - Die Datensätze `DA_HoldableAnimSettings_Sniper1` und `DA_SPFP_Wep_Colt` bleiben, weil die Grundklassen sie brauchen.
 - **Bleibt bis später:**
   - was in den Vorführ-Karten steht (Autos, Abwurf, Recycler, Gasquelle, Wracks, Schilder, Sprengfass)
   - Strom-Kern, Verteidigung (`BP_Turret`), Gewehre und Wurfgranaten des Banditen
