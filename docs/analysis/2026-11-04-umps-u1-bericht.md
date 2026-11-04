@@ -39,7 +39,7 @@ Alles in `H:\ASH` (kein Git, deshalb keine Commits; Unterlagen in G:\Game).
 ## Offen
 - Handtest (9 Punkte, zwei Spieler, Listen Server, Network Emulation „Average“).
 - **Zeit:** rund 4 Stunden mit drei Handtest-Runden (etwa 11:20 bis 15:15), weit unter den 5 Tagen der Schätzung. Die Schätzung im Entwurf bleibt.
-- Rückbau des Test-Helfers (`BP_AshU1TestKit`, Actor auf `L_Showcase`) wartet auf Ja von S7even. Im Spielstand `DefaultServerSave.sav` stehen noch Timber Walls aus Runde 1 am Weltursprung.
+- Rückbau erledigt (S7even 04.11.): Test-Helfer `BP_AshU1TestKit` samt Actor auf `L_Showcase` und Ordner `/Game/Ash/Dev` entfernt. Der Test-Spielstand mit allen Test-Wänden ist als `Saved/SaveGames/DefaultServerSave.sav.u1test_beiseite` umbenannt, UMPS legt beim nächsten Play einen neuen, leeren an.
 - Zum Abreißen verlangt UMPS einen eigenen Cupboard in der Nähe. Ob das so bleibt (passt zur Ash-Regel „Fahne zum Bauen“), entscheidet S7even.
 - Die Rückgabe ist je Teil fest verdrahtet (Tag = Gegenstands-ID). Für viele Teile später allgemein über die Gegenstandstabelle lösen.
 - Icon: die Timber Wall nutzt noch das UMPS-Bild `T_WoodenWall`.
