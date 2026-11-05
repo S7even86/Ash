@@ -69,6 +69,7 @@ Spalten: `bereich`, `ash_widget`, `vorgabe`, `schritt`, `ersetzt_umps`, `umps_qu
 - Commit: `s7games/Ash`.
 
 ### Schritt 4: Spielstände (Weiterspielen, Laden)
+- **Aufbau nach S7even 05.11. abends** (Seite „Ash Spielstände“ https://claude.ai/artifact/1kfBHWPP75A1xskvsgUsJb, Fassung „Liste und großes Bild“): Vollbild wie die Einstellungen, oben Reiter Laden · Speichern (Q/E, Speichern nur Host). Links (50 %) die Stände untereinander mit Welt, „Tag · Uhrzeit · Ort“ und Herkunft rechts (Autospeichern grau, Bettrolle / Dorf / Bett gold), gewählter Stand Goldrahmen. Rechts (38 %) großes Bild vom Ort, Welt, Zeile, dann Gespeichert, Spielzeit, Gruppe, Figur, Version; Knöpfe Löschen (Entf, Rückfrage) · Zurück (Esc) · Laden (Enter).
 - Schritte:
   - Lade-Fenster mit den Plätzen aus `W_SaveSelector`. Je Platz Bild (Ash-Key-Art, schon in eaffe8c), Name und die Zeile „Tag · Uhrzeit · Ort“ aus dem Spielstand (Felder aus Schritt 1).
   - „Weiterspielen“ nimmt den neuesten Platz.
