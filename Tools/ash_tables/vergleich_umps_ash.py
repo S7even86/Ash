@@ -28,6 +28,11 @@ for root, _, fs in os.walk(H + "Content/Ash"):
         b = open(os.path.join(root, f), "rb").read()
         for k, p in pats.items():
             if p in b: reste[k].add(f[:-7])
+# Tabellen mit eingespieltem CSV: der Zeilenname bleibt UMPS, zählen nur die übrigen Spalten
+for k in reste:
+    for n in [n for n in reste[k] if os.path.exists(f"{H}Saved/u3/eingespielt/{n}.csv")]:
+        zz = list(csv.reader(open(f"{H}Saved/u3/eingespielt/{n}.csv", encoding="utf-8-sig")))[1:]
+        if not any(c == k or f'"{k}"' in c for z in zz for c in z[1:]): reste[k].discard(n)
 if "Arrow" in reste:   # „Arrow“ heißen auch Pfeil-Komponenten
     reste["Arrow"] = {n for n in reste["Arrow"] if n.startswith(("DT_", "BP_Holster_Arrow", "BP_Projectile_Arrow", "BP_Recycler"))}
 def wort(n):

@@ -88,12 +88,11 @@ Sie stehen in `DT_ItemData` und in Rezepten, aber nichts in der UMPS-Welt gibt s
 
 **p3 kein Stein gefunden.** Die Stein-Klasse gibt `Ash_Stone` aus. Auf `L_AshWorld` stehen etwa 34 `BP_Harvestable_Environment_Stones`, aber nicht bei den Testplätzen. Daneben gibt die Welt an vielen Stellen weiter UMPS-Gegenstände aus (Tabelle 1, Spalte „Alte ID noch in“): Lagerfeuer und Ofen (Brennstoff `Wood`), Veredeln (`RawPork` → `CookedPork`), Wildschwein und Huhn, Zombie, Spawner, Händler und Missionen.
 
-Schritte, erst nach dem Handtest, im Editor:
-1. Lesen: `BT.find_nodes` in `BP_Holster_ArrowQuiver` und `BP_Projectile_Arrow`, alle Eingänge mit dem Wert `Arrow` auflisten. Nichts speichern.
-2. Ersetzen: dieselben Eingänge auf `Ash_Arrow_Wood` (Muster `pins_ersetzen` aus `Tools/ash_tables/ash_karten.py`), kompilieren, speichern. Prüfen: Bogen schießt, geschossener Pfeil kommt als Wooden Arrow zurück. **10 bis 20 Minuten.**
-3. Dasselbe für die übrigen Knoten-Werte aus Tabelle 1: `BP_Campfire`, `BP_Furnace`, `BPC_ItemRefinery`, `BP_Animal_Boar`, `BP_Animal_Chicken`, `BP_Enemy_Zombie`, `BP_AI_HumanRanged` (Zuordnung `MAP` aus `u3_bp_ids.py`). `BP_Recycler` und die Schrott-Teile (`Nails`, `MetalScrap`) bleiben, sie fallen mit dem UMPS-Bau weg. **Etwa 1 Stunde.**
-4. Tabellen: In `DT_ItemSpawner_*`, `DT_ShopList` und `DT_Missions` die alten IDs per CSV-Vergleich wie in a3 auf die Ash-IDs umstellen. Zeilen ohne Ersatz (`Nails`, `MetalScrap`, `Soda` …) entfernen, nur mit Ja von S7even. **Etwa 45 Minuten.**
-5. Platz 2 auf `L_AshWorld`: zwei `BP_Harvestable_Environment_Stones` neben Oak Wood, Stick und Fiber setzen, damit p3 ohne Suchen geht. **10 Minuten.**
-6. Prüfung: Diese Liste neu erzeugen. Die Spalte „Alte ID noch in“ nennt nur noch `BP_Recycler`, die Crafting-Tabellen mit den UMPS-Rezepten und die Schrott-Teile.
+Schritte im Editor (Freigabe S7even 05.11.: „lass U3 den Fix jetzt bauen“). Korrektur zur ersten Fassung: Spawner und Händler hat U3a schon umgestellt. Die alte ID steht dort nur noch als Zeilenname, das stört nicht. Offen ist von den Tabellen nur `DT_Missions`.
+1. Bogen: `u3_fix_knoten.py --nur-bogen --trocken` listet die Knoten-Werte `Arrow` in Köcher und Geschoss. Danach ohne `--trocken` setzen, kompilieren, speichern. **10 bis 20 Minuten.**
+2. Übrige Blueprints: `u3_fix_knoten.py --trocken` für Lagerfeuer, Ofen, Veredeln (`BPC_ItemRefinery`), Wildschwein, Huhn, Zombie, Fernkämpfer, Weizen- und Karottenfeld. Die Liste prüfen, ob jeder Fund eine Gegenstands-ID ist (nicht etwa ein Oberflächen-Name „Wood“). Danach ohne `--trocken`. Geprüft werden Knoten-Werte und alle Variablen, auch geerbte. **Etwa 45 Minuten.**
+3. Missionen: `u3_missionen.py --trocken`, dann ohne. Einfüllen, neu exportieren, vergleichen, nur bei Gleichheit speichern. **15 Minuten.**
+4. Steine: `u3_steine.py` setzt zwei `BP_Harvestable_Environment_Stones` an Platz 2 auf `L_AshWorld` und öffnet die Karte, wenn nichts Ungespeichertes offen ist. **10 Minuten.**
+5. Prüfung: `vergleich_umps_ash.py` neu laufen lassen. „Noch in“ nennt bei den Rohstoffen nur noch `BP_Recycler` und die Schrott-Teile (`Nails`, `MetalScrap`). Diese fallen mit dem UMPS-Bau weg, dafür gibt es eine Löschfrage an S7even. Dazu ein kurzes Play-Stück: Bogen schießen, Stein aufheben.
 
-Zusammen etwa 2 Stunden 15 Minuten. Nur Schritt 1, 2 und 5 (gut 30 Minuten) sind für den Handtest nötig.
+Zusammen etwa 1 Stunde 30 Minuten.
