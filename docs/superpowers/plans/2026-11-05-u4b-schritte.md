@@ -52,6 +52,7 @@ Spalten: `bereich`, `ash_widget`, `vorgabe`, `schritt`, `ersetzt_umps`, `umps_qu
 - Commit: `s7games/Ash`.
 
 ### Schritt 3: Hauptmenü (§15)
+- **Bestätigt S7even 05.11. abends** (Seite „Ash Hauptmenü“ https://claude.ai/artifact/LFozriuQ7THvZzZXvF8Mr8, Fassung „Altes Ash, nur übertragen“): das Oktober-Menü unverändert. Die UMPS-Lobby-Ansicht (Gruppe sammeln, READY, Figur im Pod) entfällt; Lobby-Karte, `BP_LobbyController`, `BPC_LobbyComponent` und die Steam-Sitzung (H:\ASH 97c3254) bleiben, `W_LobbyMenu` wird als Hülle mit dem Ash-Menü gefüllt (Weg A). Koop über Steam-Einladung und „Koop beitreten“.
 - Schritte:
   - Band links mit Siegel `T_AshMenuLogo`, „ASH“ in Oswald und der Liste Weiterspielen, Neues Spiel, Laden, Koop beitreten, Einstellungen, Beenden.
   - Szene rechts mit dem Siegel-Bild und langsamer Drift.
