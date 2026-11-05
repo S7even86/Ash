@@ -23,19 +23,19 @@ So schnell wie möglich ein **spielbarer Stand** in `H:\ASH`, zuerst intern (zwe
 | Meilenstein | Heißt | Messlatte (Prüfliste mit festem Ablauf, Protokolle beider Rechner sammeln) |
 |---|---|---|
 | **M0 „Koop spielbar“** (intern) | UMPS-Schleife mit Ash-Gegenständen auf der Tester-Karte; Steam eingerichtet, Paket gebaut | Koop mit zwei Fenstern im Editor und Prüfung im Paket allein; Steam-Beitritt nur, falls ein zweiter Rechner mit zweitem Konto da ist. Fester Ablauf je 20 Minuten: Bäume fällen, Steine sammeln, an der Werkbank ein Werkzeug herstellen, Timber Wall setzen, essen und trinken, gegen Wildschwein kämpfen, speichern, beenden, laden. Kein Absturz, Bildrate bei beiden mindestens 30, keine Paketspuren auf dem Bildschirm. |
-| **M1 „Ash-Schleife“** (intern) | wie M0, dazu Ash-Bauen und Ash-Quellen | Handtest mit zwei Fenstern im Editor, kein neues Paket. Wie M0, dazu: Haus aus Ash-Einzelteilen mit Fahne; jeder Gegenstand im Spiel und auf den Karten hat Quelle und Nutzen (`sinn_pruefung.py`, Ausnahmen ausdrücklich gelistet, Abschnitt 9); Gegner erscheinen nur in Spielernähe und verschwinden wieder. |
+| **M1 „Ash-Schleife“** (intern) | wie M0, dazu Ash-Spiel-Fenster (U4a), Ash-Bauen und Ash-Quellen | Handtest mit zwei Fenstern im Editor, kein neues Paket. Wie M0, dazu: Haus aus Ash-Einzelteilen mit Fahne; jeder Gegenstand im Spiel und auf den Karten hat Quelle und Nutzen (`sinn_pruefung.py`, Ausnahmen ausdrücklich gelistet, Abschnitt 9); Gegner erscheinen nur in Spielernähe und verschwinden wieder. |
 | **M2 „Gleichstand“** | erster Test mit dem Freund über Steam, danach Tester-Build für alle | Tester-Prüfliste aus dem Plan Tester-Build. Ash-Fenster, Ash-Figur, Ash-Nahkampf. |
 
 **Folge der Vorgabe „Freund erst beim Gleichstand“:** Der echte Steam-Beitritt bleibt bis M2 ungeprüft, außer es gibt einen zweiten Rechner mit zweitem Steam-Konto. Darum bleibt die Steam-Einrichtung trotzdem in M0: Sie wird ohnehin für U4b gebraucht, Kochfehler zeigen sich früh, und beim Gleichstand liegt nur noch der Beitritt selbst als Risiko offen. Scheitert er bei M2, gilt der Rückfall in Abschnitt 8. Gespart werden zwei Freundestermine, ein Paket bei M1 (rund 1 T) und das Herunterladen für den Freund.
 
-UMPS-Fenster, UMPS-Figur und UMPS-Nahkampf sind in M0 und M1 **erlaubt**. UMPS-Temperatur darf laufen; UMPS-Giftzone und Sicherheitszone kommen beim Aufräumen der Tester-Karte raus.
+UMPS-Spiel-Fenster sind nur in M0 **erlaubt**, ab U4a (direkt nach M0, S7even 05.11.) gelten die Ash-Spiel-Fenster. UMPS-Menüs, UMPS-Figur und UMPS-Nahkampf sind in M0 und M1 **erlaubt**. UMPS-Temperatur darf laufen; UMPS-Giftzone und Sicherheitszone kommen beim Aufräumen der Tester-Karte raus.
 
 ### 2. Die tragenden Befunde
 1. **UMPS ist schon spielbar.** Bewegung, Kampf, Fällen, Koop im Editor, Speichern, Farming laufen (0011). U3a hat die UMPS-Rohstoffe auf Ash-Namen umgestellt (STAND, Eintrag U3a). Darum ist M0 ohne U3b und U6a erreichbar.
 2. **Die Herstell-Kette hat Lücken.** Die Liste „ohne UMPS-Gegenstück“ hat 43 Zeilen. 13 lassen sich herstellen, rund 18 bekommen in U6a (ohne Ställe) eine Quelle, 7 braucht kein Rezept. Ohne Quelle bleiben: blaue Blumen, rote Blumen, Sand, **Wolle** (nur vom Schaf, das zu den Ställen gehört, `Tools/ash_tables/u6a_welt.csv:207`, `:217`) und **Ei** (Huhn-Beute ohne Ei, `u6a_welt.csv:69`). Für M1 müssen diese fünf eine Quelle bekommen oder als Ausnahme gelistet sein.
 3. **Steam-Koop lief noch nie, weder mit UMPS noch im alten Ash mit dem Freund.** In `H:\ASH` fehlen Steam-Plugin, Netztreiber, und die Spiel-Instanz nimmt keine Einladungen an. Die Einrichtung hatte bisher keinen Besitzer (Plan U6 → U5, Plan U5 → Build). M0 übernimmt sie.
 4. **Die Steam-Probe ist schon der schnellste spielbare Stand.** Der Entwurf Testkarte empfiehlt das Gerüst der Tester-Karte ohnehin „jetzt“ (rund 4,5 h, Frage 2 dort). Probe und Gerüst zusammen ergeben M0. Ein eigener Probe-Build entfällt.
-5. **U4 (Fenster) und U5 (Figur) sind Aussehen.** Für den Gleichstand nötig, für M0 und M1 nicht.
+5. **U4 (Fenster) und U5 (Figur) sind Aussehen.** Für den Gleichstand nötig, für M0 und M1 nicht. **S7even 05.11. abends: U4a trotzdem direkt nach M0.** Der Freund testet erst bei M2, M1 muss also nicht früh kommen; jeder Handtest läuft ab dann im Ash-Aussehen, und fehlende Datenfelder für die Fenster fallen auf, bevor U3b und U6a Hunderte Zeilen anlegen. Preis: M1 rund 4,5 T später, M2 unverändert.
 6. **U6b ist mit rund 74 h das größte Stück** (davon 28 h Ash-Nahkampf). Nichts davon braucht M0 oder M1.
 7. **Engpass sind die Handtests, nicht das Bauen.** U1 war auf 2–3 T geschätzt und dauerte rund 4 Stunden. Offen sind heute noch der U3a-Handtest, 10 Morgenfragen und 99 Urteile auf der Vergleichsseite. Darum stehen unten Bau- und Kalendertage getrennt.
 8. **Ein Teil der Build-Arbeit ist getan:** Startkarte, Kartenwahl, Ladebilder, geleerte Paket-Texte in 7 Fenstern, Startbild, Programmsymbol (H:\ASH 1875013, 6ebe5dc, eaffe8c, 817ce68).
@@ -47,6 +47,9 @@ U3a abgeschlossen
    ▼
 M0: Tester-Karte Gerüst (Landschaftsdaten → aufräumen → eintragen) + Steam + Paket (Prüfung allein, kein Freund)
    │
+   ▼
+U4a Spiel-Fenster (S7even 05.11.: direkt nach M0)
+   │
    ├──► U3b Teil 1 (Hausteile mit Gegenstück, Fahne, Platzierbares)
    │        │
    ├──► U6a ohne Ställe (Quellen, Brennstoff, Werkzeug-Anpassungen)      [U3b Teil 1 und U6a fachlich unabhängig,
@@ -56,7 +59,7 @@ M0: Tester-Karte Gerüst (Landschaftsdaten → aufräumen → eintragen) + Steam
                                                            │
 U3b Teil 2 (Sonderformen) ◄────────────────────────────────┘
    ▼
-U4a ──► U4b (braucht Steam aus M0 für seinen Steam-Test) ──► U5
+U4b (braucht U4a und Steam aus M0 für seinen Steam-Test) ──► U5
 U3b + U4a ──► Ställe (Zäune, Kisten, Kisten-Fenster) in U6b
 U4a ──► Verderben, Baupläne (Anzeige, graue Rezepte) in U6b
 Schadens-Tabelle ──► Ash-Nahkampf ──► Waffenwerte und Schleifstein
@@ -78,27 +81,28 @@ U5 + U6b + Nahkampf ──► M2
 **Weg E – D mit M0 (Empfehlung):** Steam-Probe und Gerüst der Tester-Karte werden M0.
 - Für: intern spielbar nach rund 3 T, Paket und Steam-Einrichtung früh geprüft. Ein Build weniger als B/D, der Freund testet erst beim Gleichstand (Vorgabe S7even). Steam hat einen Besitzer, bevor U4b ihn braucht. Jedes spätere Kapitel wird im echten Spiel geprüft.
 - Wider: M0 ist noch UMPS-Inhalt mit Ash-Namen; Häuser nur aus der Timber Wall. Ohne zweiten Rechner bleibt der Steam-Beitritt bis M2 ungeprüft.
+- **Änderung S7even 05.11. abends:** U4a Spiel-Fenster kommt direkt nach M0, vor U3b Teil 1 (Begründung Befund 5).
 
 ### 5. Reihenfolge (Weg E)
 | Schritt | Inhalt | Bau | Ende / Prüfung |
 |---|---|---|---|
 | 0 | **U3a abschließen:** Handtest-Reste, Nachprüfungen, Urteile Vergleichsseite | 0,5 T | U3a-Handtest bestanden |
 | 1 | **M0 Koop spielbar:** Testkarten-Aufgaben t2 Landschaftsdaten aus dem Paketordner verschieben (1 h), t4 Tester-Karte aufräumen, Giftzone und Sicherheitszone raus, vier Startpunkte, Startkiste (2 h), t5 Tester-Karte eintragen in Kartenliste, Startkarte und 7 Blueprints (1 h); Plan Tester-Build t1 Kartenliste (0,5 h), t2 Paketspuren vollständig (4 h), t3 Steam und Koop (4 h), Development-Einstellung (1,5 h), Packen (3 h), Prüfung im Paket allein (1,5 h); Testkarten-Aufgabe t7 Handtest beider Karten (1 h); Sinn-Regel: Spawner, Händler und Rezepte auf Ash-Gegenstände beschränken, Testkarte und Tester-Karte nur mit „ok“-Gegenständen (3 h, Abschnitt 9). Kein Freundestest. | 3 T (≈ 22,5 h) | Prüfliste M0 mit zwei Fenstern im Editor und Prüfung im Paket allein (`-nosteam`, beweist Paket, Kochen und Spuren). Steam-Beitritt nur, wenn ein zweiter Rechner mit zweitem Konto da ist; sonst bleibt er bis M2 offen. |
-| 2 | **U3b Teil 1 Bauen:** Schritte 1–6, 8, 9 (Hausteile mit UMPS-Gegenstück, Aufwerten, Rückgabe, 74 Platzierbare samt Fahne und Stationsmodellen). House Forge vorher frisch nach `H:/ASH_Sicherung`. | 2–2,5 T (vorläufig, aus den Schrittzeiten nachrechnen) | Handtest mit zwei Spielern |
-| 3 | **U6a ohne Ställe:** Holzgruppen, Stein-, Kupfer- und Eisenfels, Tierbeute mit Ei beim Huhn, Sammelpflanzen, Quellen für blaue und rote Blumen und Sand; Ash-Hölzer, Holzkohle, Stroh als Brennstoff; die drei Werkzeug-Anpassungen (aus U5 hierher verschoben). Wolle: siehe Frage 4. | 2,5 T (≈ 20 h) | Skript-Prüfung Quellen; Handtest mit zwei Spielern |
-| 4 | **Tester-Karte füllen:** t6 Ash-Beute, Pflanzen, Tiere, Gegner-Spawner (3 h). Neu: Erscheinen und Verschwinden in Spielernähe für UMPS-Tiere und -Gegner (UMPS-Tiere verschwinden nie, `u6a-schritte.md:281`; Aufwand unbelegt, 2–4 h, im Editor messen) | 1 T | Handtest der Tester-Karte |
-| 5 | **M1 Ash-Schleife (intern):** Prüfliste M1 mit zwei Fenstern im Editor auf der Tester-Karte, kein neues Paket | 0,25 T | Prüfliste M1 |
-| 6 | **U3b Teil 2 Sonderformen** (Schritt 7, 61 Teile) | 1–1,5 T | eigener Handtest |
-| 7 | **U4a Spiel-Fenster** | 4–5 T (+1 T bei „neuen Klassen“) | Handtest |
+| 2 | **U4a Spiel-Fenster** (S7even 05.11.: direkt nach M0; Lebensanzeige nach HUD-Vorgabe §1a) | 4–5 T (+1 T bei „neuen Klassen“) | Handtest |
+| 3 | **U3b Teil 1 Bauen:** Schritte 1–6, 8, 9 (Hausteile mit UMPS-Gegenstück, Aufwerten, Rückgabe, 74 Platzierbare samt Fahne und Stationsmodellen). House Forge vorher frisch nach `H:/ASH_Sicherung`. | 2–2,5 T (vorläufig, aus den Schrittzeiten nachrechnen) | Handtest mit zwei Spielern |
+| 4 | **U6a ohne Ställe:** Holzgruppen, Stein-, Kupfer- und Eisenfels, Tierbeute mit Ei beim Huhn, Sammelpflanzen, Quellen für blaue und rote Blumen und Sand; Ash-Hölzer, Holzkohle, Stroh als Brennstoff; die drei Werkzeug-Anpassungen (aus U5 hierher verschoben). Wolle: siehe Frage 4. | 2,5 T (≈ 20 h) | Skript-Prüfung Quellen; Handtest mit zwei Spielern |
+| 5 | **Tester-Karte füllen:** t6 Ash-Beute, Pflanzen, Tiere, Gegner-Spawner (3 h). Neu: Erscheinen und Verschwinden in Spielernähe für UMPS-Tiere und -Gegner (UMPS-Tiere verschwinden nie, `u6a-schritte.md:281`; Aufwand unbelegt, 2–4 h, im Editor messen) | 1 T | Handtest der Tester-Karte |
+| 6 | **M1 Ash-Schleife (intern):** Prüfliste M1 mit zwei Fenstern im Editor auf der Tester-Karte, kein neues Paket | 0,25 T | Prüfliste M1 |
+| 7 | **U3b Teil 2 Sonderformen** (Schritt 7, 61 Teile) | 1–1,5 T | eigener Handtest |
 | 8 | **U4b Menüs** (Steam aus M0 eingerichtet) | 2–3 T | Handtest; Steam-Beitritt nur mit zweitem Rechner, sonst in M2 |
-| 9 | **U5 Figur** (Ich-Sicht zurückgestellt, Werkzeug-Anpassungen schon in Schritt 3) | 3 T (≈ 24 h) | Handtest mit Nahbild |
+| 9 | **U5 Figur** (Ich-Sicht zurückgestellt, Werkzeug-Anpassungen schon in Schritt 4) | 3 T (≈ 24 h) | Handtest mit Nahbild |
 | 10 | **U6b Tiefe:** Verderben, Baupläne, Stationsstufen, Pfeilarten, Ställe mit Holzstall, Trog und Schaf; vollständige Testkarte | 5,5 T | Handtest |
 | 11 | **Schaden, Ash-Nahkampf, Waffenwerte:** zuerst die eine Schadens-Tabelle nach Entwurf Schaden (auf UMPS-Schaden umgerechnet), dann Kombo, Block, Parade, Taumeln mit Kamerastoß, Lauf- und Schleich-Angriff, Hinrichtung, dann Waffenwerte in diese Tabelle und Schleifstein | 5–5,5 T | eigener Handtest |
 | 12 | **M2 Gleichstand-Build:** Spuren-Suche, Packen, Prüfung allein, **erster Test mit dem Freund über Steam**, danach Weitergabe an alle Tester | 1,5–2 T | Freundestest nach Prüfliste M0/M1, dann Tester-Prüfliste. Scheitert Steam: Abschnitt 8 |
 
-**Bautage:** M0 nach **rund 3,5 T**, M1 nach **rund 9,5 T**, M2 nach **rund 31,5–36,5 T**. (Entwurf Umzug schätzte 16–24 T; seither sind die Pläne genauer, Nahkampf und Schaden kamen dazu. Gemessen an U1 und U3a kann es deutlich schneller gehen.)
+**Bautage:** M0 nach **rund 3,5 T**, M1 nach **rund 14 T** (seit U4a vor M1, vorher 9,5 T), M2 nach **rund 31,5–36,5 T**. (Entwurf Umzug schätzte 16–24 T; seither sind die Pläne genauer, Nahkampf und Schaden kamen dazu. Gemessen an U1 und U3a kann es deutlich schneller gehen.)
 
-**Kalendertage (grob, nur gültig mit Handtest am selben oder nächsten Tag):** M0 in rund 1 Woche, M1 in rund 2–2,5 Wochen, M2 in rund 8–10 Wochen. Jeder Handtest, der länger als einen Tag liegt, schiebt alles um diese Zeit (0010: kein Bau-Kapitel ohne Handtest des vorigen).
+**Kalendertage (grob, nur gültig mit Handtest am selben oder nächsten Tag):** M0 in rund 1 Woche, M1 in rund 3 Wochen, M2 in rund 8–10 Wochen. Jeder Handtest, der länger als einen Tag liegt, schiebt alles um diese Zeit (0010: kein Bau-Kapitel ohne Handtest des vorigen).
 
 ### 6. Nach dem Gleichstand (Phase 2 neu sortiert)
 Von den 177 STAND-Punkten sind 74 hinfällig, 54 ziehen in U-Kapitel, 34 werden eigene Kapitel, 4 bleiben Tester-Fehler im alten Ash, 11 sind unsicher (STAND-Sichtung). Danach nach Abhängigkeit des Slice (Schaden ist schon in Schritt 11):
@@ -149,7 +153,7 @@ Grenzen des Skripts: Stationen werden nicht mitgeprüft; Nennungen in Blueprints
 ## Offene Fragen
 1. Welche UMPS-Gegner kommen auf die Tester-Karte (Zombies passen nicht zum Stil)?
 2. **Entschieden 05.11.:** Kein zweiter Rechner. Der Steam-Beitritt bleibt bis zum Freundestest bei M2 ungeprüft. In M0 und U4b gilt nur die Prüfung im Paket allein.
-3. Weg E so übernehmen (M0 und M1 intern, Freund erst bei M2, U3b geteilt, U6a vor U4/U5, Ställe nach U6b)?
+3. Weg E so übernehmen (M0 und M1 intern, Freund erst bei M2, U3b geteilt, U6a vor U4/U5, Ställe nach U6b)? **Teil entschieden 05.11. abends:** U4a direkt nach M0, also vor U3b und U6a.
 4. Wolle für M1: wildes Schaf aus den Ställen vorziehen (rund 2 h) oder Wollkleidung bis U6b als Ausnahme listen?
 5. Regel „Testkarte mitziehen“ in CLAUDE.md auf `L_AshTests` und `L_AshWorld` umstellen (Testkarten-Aufgabe t8, nur mit Ja)? **Teil entschieden 05.11.:** Die Testkarte zeigt nur Gegenstände mit Quelle und Nutzen (steht in CLAUDE.md). Offen bleibt nur der Kartenname.
 
