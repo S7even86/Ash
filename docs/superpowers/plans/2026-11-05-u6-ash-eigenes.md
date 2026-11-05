@@ -14,7 +14,7 @@ Ash in `H:\ASH` steht auf demselben Stand wie das alte Projekt in `G:\Game\Ash`.
 ## Teilung in U6a und U6b
 Festgelegt vom Koordinator am 05.11. Das lässt sich rückgängig machen, S7even bestätigt es am Morgen. Wie bei U3 bekommt jedes Kapitel einen eigenen Handtest.
 - **U6a „Welt und Tiere“ (rund 26 h):** g1 Fällen, g2 Sammelpflanzen, g8 Ställe mit Holzstall und Futtertrog.
-- **U6b „Fortschritt und Waffen“ (rund 46 h):** g3 Verderben, g4 Baupläne, g5 Stationsstufen, g6 Pfeilarten, g7 Waffen, g9 Testkarte, g10 Tester-Build.
+- **U6b „Fortschritt und Waffen“ (rund 74 h):** g3 Verderben, g4 Baupläne, g5 Stationsstufen, g6 Pfeilarten, g7 Waffen, g11–g15 Ash-Nahkampf (rund 28 h, seit 05.11.), g9 Testkarte, g10 Tester-Build. Vorschlag: Weil U6b damit größer als U3 wird, den Nahkampf (g11–g15) als eigenen Handtest abnehmen.
 - Noch offen, S7even entscheidet am Morgen: Kommt U6b ganz oder teilweise erst nach dem Tester-Build? Siehe [Plan Tester-Build](2026-11-05-tester-build.md).
 
 ## Bestand UMPS (aus den .uasset-Namenslisten, nichts geändert)
@@ -88,8 +88,8 @@ Festgelegt vom Koordinator am 05.11. Das lässt sich rückgängig machen, S7even
 - Testkarte: Hof „Waffenhof“ (`waffen`): Kiste „Pfeile“ mit allen vier Arten, Zielpuppen in 10, 20 und 40 m. Schild, Prüfpunkt `AshT_<Nr>_Pfeilarten_P`.
 - Commit: `s7games/Ash`.
 
-### Aufgabe g7: Feinschliff der Waffen (6 h, nach dem Nahkampf-Urteil, Frage 2)
-- Schritte: Skill `neue-waffe-werkzeug` je umgebauter Waffe. Werte aus `ash_weapons.csv` (Schaden, Holz- und Erzschaden, Haltbarkeit) an die Halte-Klassen aus U3a a4. Bogen-Leiter aus `ash_boegen.csv`: Holzbogen, Hartholzbogen, Legendärer Bogen (Spannzeit, Kraft, Pfeiltempo). Kamerastoß und kurzer Trefferstopp beim Treffer (Skill `game-feel`). Schleifstein (`Ash_Build_Grindstone`): Schärfe über die Haltbarkeit, Muster `AC_AshSharpen`. Sockel-Namen englisch (`AshGrip_*`).
+### Aufgabe g7: Feinschliff der Waffen (6 h)
+- Schritte: Skill `neue-waffe-werkzeug` je umgebauter Waffe. Werte aus `ash_weapons.csv` (Schaden, Holz- und Erzschaden, Haltbarkeit) an die Halte-Klassen aus U3a a4. Bogen-Leiter aus `ash_boegen.csv`: Holzbogen, Hartholzbogen, Legendärer Bogen (Spannzeit, Kraft, Pfeiltempo). Kamerastoß und Rückstoß kommen aus g13. Schleifstein (`Ash_Build_Grindstone`): Schärfe über die Haltbarkeit, Muster `AC_AshSharpen`. Sockel-Namen englisch (`AshGrip_*`).
 - Prüfung: Je Waffe drei Treffer an der Zielpuppe, Schaden wie in der Tabelle. Schleifstein hebt die Haltbarkeit.
 - Koop-Prüfung: Treffer des Gasts zählen beim Wirt, Kamerastoß nur beim Schlagenden.
 - Testkarte: Hof „Waffenhof“: Tisch je Waffengruppe (Schwerter, Äxte, Speere, Bögen), Hof „Arena“ (`kampf`) mit Zielpuppen. Schild, Prüfpunkt `AshT_<Nr>_Waffen_P`.
@@ -100,6 +100,46 @@ Festgelegt vom Koordinator am 05.11. Das lässt sich rückgängig machen, S7even
 - Prüfung: Stall und Trog herstellen und setzen. Ein Paar, Futter in den Trog, nach einem Spieltag ein Jungtier. Ohne Futter nichts. Volles Gehege: kein weiteres Tier. Speichern und Laden mit Tieren.
 - Koop-Prüfung: Gast füllt den Trog, Jungtier erscheint bei beiden. Gast verlässt das Spiel, Tiere bleiben.
 - Testkarte: Hof „Bauernhof“: Stall mit Gehege 39 × 60 m wie `testkarte_v2/zucht.py`, je Art ein Paar, Trog innen, Gegenprobe-Trog außen, Kiste mit Futter, Stall, Zäunen und Trog. Schild, Prüfpunkt `AshT_<Nr>_Stall_P`.
+- Commit: `s7games/Ash`.
+
+### Ash-Nahkampf (g11–g15, U6b, entschieden 05.11.)
+S7even hat am 05.11. entschieden: Der Ash-Nahkampf kommt in U6, nicht erst nach dem Gleichstand. UMPS hat nur eine Verzögerung und eine Montagen-Liste je Waffe (`BP_Holdable_MeleeWeapon`). Vorbild ist der alte Bau in `G:\Game\Ash`: `/Game/Ash/Systems/Combat/AC_AshKampf` (Rollen je Schlag), Anleitung §43 (Faust, Block, Parade, Wumms) und §50 (Schwert), Gedächtnis „Kombo-System“, „Kampf-Wumms“, „Schwert-Kapitel“.
+- **Gemeinsam für g11–g15:** In `H:\ASH` liegt noch nichts davon (kein `AC_AshKampf`, keine `A_Ash_Sword_*`). Die Clips liegen im alten Projekt unter `Vendor/BCD_Anims` (CoolSword V3: Hiebe, Stehen, Bewegung), `Vendor/SwordAnimations9CG` (Block, Parade) und `A_Ash_*`. Sie ziehen wie in U3a um (ganze Ordner, Sicherung nach `H:/ASH_Sicherung/Vendor/`, Liste in `u3_assets.py` ergänzen). Die ESRPG-Wege (`TryAttack`, `ContinueAttack`, `BP_Notify_TraceDamage`) gibt es in UMPS nicht. Sie werden als eigene Ash-Komponente `AC_AshKampf` am UMPS-Spieler neu gebaut, die Treffer laufen über das UMPS-Schadenssystem. Alles auf dem Server, Anzeige per Multicast.
+- **Fallen aus dem alten Bau:** Jede Angriffs-Zeile braucht eine eigene Animation, weil die nächste Zeile in der Animation steckt. Montage anhalten nur mit Pause und Fortsetzen. `StopAllMontages` beendet die Kampfhaltung. Hinrichtungs-Clips sind mit den Opfer-Clips gepaart. MetaHuman: vorn ist +Y, rechts ist -X.
+
+### Aufgabe g11: Kombo-Fenster und schwere Kombo (8 h)
+- Schritte: `AC_AshKampf` am UMPS-Spieler. Linksklick leichte Kombo, Rechtsklick schwere Kombo (WH, WH2, WH3), je Schlag eine Montage mit Kombo-Fenster-Marke (nächster Schlag nur im Fenster) und Treffer-Marke. Werte je Waffe in einer Ash-Tabelle (Schaden je Schlag, Tempo, Fenster). Schwert zuerst, danach Faust, Axt, Speer mit denselben Bausteinen. Aufladen bleibt aus (S7even 24.10.). Die UMPS-Montagen-Liste der Halte-Klasse zeigt auf die Ash-Komponente.
+- Prüfung: Drei Linksklicks im Takt geben A1, A2, A3. Zu spät geklickt beginnt wieder A1. Schwere Kombo dreimal. Schaden wie in der Tabelle.
+- Koop-Prüfung: Gast schlägt eine Kombo, der Wirt sieht alle drei Schläge, der Schaden zählt beim Wirt.
+- Testkarte: Hof „Arena“ (`kampf`): Tisch „Nahkampf“ mit Schwert, Axt, Speer, Zielpuppen. Schild, Prüfpunkt `AshT_<Nr>_Kombo_P`.
+- Commit: `s7games/Ash`, Clips-Umzug getrennt vom Blueprint.
+
+### Aufgabe g12: Block und Parade ohne Schild (6 h)
+- Schritte: Strg halten blockt (mit und ohne Waffe). Strg kurz vor dem Treffer ist eine Parade (Fenster 0,2 s), der Angreifer taumelt 1,5 s, danach ist ein Linksklick ein Konter (1 s). Block kostet Ausdauer und bricht bei leerer Ausdauer, die Parade kostet nichts. Werte wie Anleitung §43.5 und §43.15. Clips: Block und Parade aus 9CG, Konter aus BCD.
+- Prüfung: Block hält einen Schlag ab, Parade lässt den Gegner taumeln, Konter trifft. Leere Ausdauer bricht den Block.
+- Koop-Prüfung: Gast pariert einen Gegner, beide sehen das Taumeln. Der Block-Zustand liegt auf dem Server (Lehre §43.6).
+- Testkarte: Hof „Arena“: ein Gegner, der in festem Takt schlägt. Schild, Prüfpunkt `AshT_<Nr>_Parade_P`.
+- Commit: `s7games/Ash`.
+
+### Aufgabe g13: Taumeln mit Kamerastoß (5 h)
+- Schritte: Treffer lassen den Gegner taumeln (0,6 s) und zurückweichen (20, 52, 72, 80 cm je Schlagstärke). Kamerastoß beim Schlagenden, Stärke nach Schaden (Vorlage `BP_AshTrefferStoss`, Frequenz in rad/s). Blut und Funken per Multicast (`AshTrefferFX`). Schalter `AshWumms 0|1` zum Vergleichen. Kein Trefferstopp als Hauptmittel (Videomessung Crimson Desert, Gedächtnis „Kampf-Wumms“). Skill `game-feel`.
+- Prüfung: Gegner taumelt und weicht zurück, die Kamera stößt, mit `AshWumms 0` nichts davon.
+- Koop-Prüfung: Kamerastoß nur beim Schlagenden, Taumeln und Blut bei beiden.
+- Testkarte: Hof „Arena“, gleicher Platz wie g11. Prüfpunkt `AshT_<Nr>_Wumms_P`.
+- Commit: `s7games/Ash`.
+
+### Aufgabe g14: Lauf- und Schleich-Angriff (3 h)
+- Schritte: Linksklick im Sprint nimmt die Zeile `_Run`, geduckt von hinten `_Schleich`. Wahl nach Lage wie im alten `AshLaufAngriff` (Vorrang Hinrichtung, dann Sprint, dann Schleichen, sonst A1). Schleich-Angriff macht mehrfachen Schaden an ahnungslosen Gegnern.
+- Prüfung: Sprint-Schlag und Schleich-Schlag spielen den richtigen Clip, Schleich-Schaden höher.
+- Koop-Prüfung: Gast schleicht, Wirt sieht den richtigen Clip.
+- Testkarte: Hof „Arena“: Gegner mit dem Rücken zum Eingang. Prüfpunkt `AshT_<Nr>_Schleich_P`.
+- Commit: `s7games/Ash`.
+
+### Aufgabe g15: Hinrichtung (6 h)
+- Schritte: Hinrichtung von vorn und von hinten an taumelnden oder ahnungslosen Gegnern, Spieler- und Opfer-Clip gepaart (alter `AshHinrichtungSuchen`). Vermutung, im Editor prüfen: Die UMPS-Gegner (Kinder von `BP_AIBase`) haben ein anderes Skelett, dann die Opfer-Clips umrechnen. Gegner erscheinen nur in Spielernähe.
+- Prüfung: Vorn und hinten je einmal, Gegner tot, Figuren stehen danach richtig.
+- Koop-Prüfung: Gast richtet hin, beide sehen beide Clips gleichzeitig.
+- Testkarte: Hof „Arena“, gleicher Gegner wie g14. Prüfpunkt `AshT_<Nr>_Hinrichtung_P`.
 - Commit: `s7games/Ash`.
 
 ### Aufgabe g9: Vollständige Testkarte (6 h)
@@ -151,12 +191,12 @@ Festgelegt vom Koordinator am 05.11. Das lässt sich rückgängig machen, S7even
 
 ## Abschluss
 - Bericht nach `docs/analysis/` (Gebaut, Entscheidungen, Gelernt, Fehler, Offen), Zeile in `docs/STAND.md`, Kapitel-Stand in `docs/ROADMAP.md`, Push `s7games/Ash`.
-- **Schätzung: 72 h, also etwa 9 Arbeitstage** (g1 8, g2 6, g3 10, g4 10, g5 4, g6 5, g7 6, g8 12, g9 6, g10 5). Das ist mehr als die 3–4 Tage der Roadmap. Gründe: Verderben und Baupläne gibt es in UMPS gar nicht, und die Nutztiere fehlen in UMPS.
+- **Schätzung: 100 h, also etwa 12–13 Arbeitstage** (g1 8, g2 6, g3 10, g4 10, g5 4, g6 5, g7 6, g8 12, g9 6, g10 5, g11 8, g12 6, g13 5, g14 3, g15 6). Das ist mehr als die 3–4 Tage der Roadmap. Gründe: Verderben, Baupläne und der Ash-Nahkampf fehlen in UMPS ganz, die Nutztiere auch.
 - Danach ist der Gleichstand erreicht. Die Kapitel-Tabelle der Roadmap wird für `H:\ASH` neu sortiert. Qualität (Gut, Meister) und der Dorf-Händler kommen als normale Kapitel.
 
 ## Fragen für den Morgen
 1. **U6 teilen wie U3?** Vom Koordinator vorläufig entschieden (siehe „Teilung in U6a und U6b“), S7even bestätigt am Morgen. Noch offen: Kommt U6b ganz oder teilweise erst nach dem Tester-Build?
-2. **Nahkampf:** Reicht der UMPS-Nahkampf, oder ziehen die Ash-Kombos mit? Vorschlag: UMPS-Nahkampf behalten, dazu Ash-Werte, Kamerastoß und Trefferstopp. Kombos erst nach dem Gleichstand.
+2. **Nahkampf:** Entschieden 05.11.: Der Ash-Nahkampf kommt in U6b (Aufgaben g11–g15).
 3. **Stall:** UMPS-Brüter allein oder mit Ash-Regeln? Vorschlag: `BP_Breeder` als Grundlage plus zwei Ash-Regeln: nur mit Futter im Trog und Fläche bestimmt die Tierzahl. Anlocken mit Futter in der Hand später.
 4. **Tierarten:** UMPS hat nur Huhn und Wildschwein. Vorschlag: in U6 nur die Nutztiere für den Stall (Rind, Schaf, Ziege, Ash-Huhn). Wolf, Bär, Hirsch und die übrigen Wildtiere als eigenes Kapitel direkt nach dem Gleichstand.
 5. **Berufs-Rezepte:** 173 Rezepte waren in Ash an eine Berufsstufe gebunden. Vorschlag: in U6 frei lassen und nur die 65 Bauplan-Rezepte sperren. Die Berufe kommen später mit dem Fertigkeitsbaum.
