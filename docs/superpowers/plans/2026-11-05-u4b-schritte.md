@@ -113,6 +113,7 @@ Spalten: `bereich`, `ash_widget`, `vorgabe`, `schritt`, `ersetzt_umps`, `umps_qu
 - Commit: `s7games/Ash`.
 
 ### Schritt 8: Ladebildschirm (Frage 8 beantwortet: Plugin bleibt)
+- **Aufbau nach S7even 05.11. abends** (Seite „Ash Ladebildschirm“ https://claude.ai/artifact/T1QkGbkH4zYeL6drmZvm6i, Fassung „Bild voll, Tipp unten“): Ladebild über den ganzen Schirm, unten dunkler Verlauf mit dem Tipp mittig in Source Sans, statt des gelben „Loading“ dreht sich klein das Ash-Siegel unten rechts (Plugin-Einstellungen, kein eigenes Widget).
 - Schritte:
   - Das Plugin `UltimateLoadingScreen` bleibt. Es bekommt nur Ash-Bilder (schon da) und Ash-Tipps in `DefaultGame.ini`.
   - Kein eigener `WBP_AshLoadingScreen`.

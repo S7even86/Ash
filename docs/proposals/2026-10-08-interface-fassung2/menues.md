@@ -5,6 +5,7 @@
 **Einstellungen für U4b (S7even 05.11.2026):** Vollbild wie die Spiel-Fenster statt Kasten über dem Siegelbild, Reiter oben wie der Fenster-Ring, Erklärung mit Vorschaubild, Tasten an den Knöpfen, neue Zeile „Lebensanzeige“; Einzelheiten in den U4b-Schritten, Schritt 6.
 **Pause für U4b (S7even 05.11.2026):** altes Ash aufgeräumt (Band mit Liste und Gruppe, Tasten an den Einträgen, „Spiel läuft weiter“); U4b-Schritte, Schritt 5.
 **Spielstände für U4b (S7even 05.11.2026):** Vollbild, Reiter Laden · Speichern, Liste links, großes Bild und Einzelheiten rechts; U4b-Schritte, Schritt 4.
+**Ladebildschirm für U4b (S7even 05.11.2026):** Bild voll, Tipp unten mittig, drehendes Siegel statt „Loading“; U4b-Schritte, Schritt 8. Damit sind alle Menüs für U4b entschieden.
 
 ## Hauptmenü – „passt so, aber“
 - **Siegelbild nicht herangezoomt:** Das Bild `T_AshMenu_Siegel` (1672×941) muss wie in der Vorlage `docs/concept-art/ash-startmenue-siegel-A-v1.png`
