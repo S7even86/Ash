@@ -1,0 +1,142 @@
+﻿art,umps_id,ash_id,quelle_hand
+Rohstoff,Wood,Ash_Wood,"Baumstamm, Rinde, Bäume"
+Rohstoff,WoodenStick,Ash_Stick,
+Rohstoff,WoodenPlank,Ash_Plank,
+Rohstoff,Stone,Ash_Stone,"Steine, Schneesteine, Felsen"
+Rohstoff,Cloth,Ash_Fiber,"Kraut, Äste"
+Rohstoff,Leather,Ash_Leather,
+Rohstoff,PurpleBerries,Ash_Berries,Beerenstrauch
+Rohstoff,BrownMushroom,Ash_Mushroom_Porcini,brauner Pilz
+Rohstoff,RedMushroom,Ash_Mushroom_FlyAgaric,roter Pilz
+Rohstoff,Nails,fällt weg,
+Rohstoff,MetalScrap,fällt weg,"Fässer, Straßenschilder"
+Rohstoff,Wheat,Ash_Wheat,UMPS-Beet
+Rohstoff,WheatSeeds,Ash_Seeds_Wheat,
+Rohstoff,CarrotSeeds,Ash_Seeds_Carrot,
+Rohstoff,HerbSeeds,Ash_Seeds_Herb,Kraut
+Essen,Apple,Ash_Apple,
+Essen,Bread,Ash_Bread,
+Essen,Carrot,Ash_Carrot,UMPS-Beet
+Essen,WaterBottle,Ash_GlassBottle,
+Essen,Soda,fällt weg,
+Essen,RawChickenMeat,Ash_Meat_Raw,Huhn
+Essen,CookedChickenMeat,Ash_Meat_Cooked,Feuer
+Essen,BurntChickenMeat,Ash_Meat_Burned,Feuer
+Essen,RawPork,Ash_Meat_Raw,Wildschwein
+Essen,CookedPork,Ash_Meat_Cooked,Feuer
+Essen,BurntPork,Ash_Meat_Burned,Feuer
+Essen,Fish,Ash_Fish_Blue,Angeln
+Essen,CookedFish,Ash_Fish_Blue_Cooked,Feuer
+Essen,MRE,fällt weg,
+Essen,ChocolateBar,fällt weg,
+Trank und Heilung,Potion,Ash_HerbalPotion_1,
+Trank und Heilung,Bandage,Ash_Bandage,Startausrüstung (bis U3a)
+Trank und Heilung,Pills,fällt weg,
+Werkzeug,Axe,Ash_Hatchet_Stone,
+Werkzeug,Pickaxe,Ash_Pickaxe_Stone,
+Werkzeug,FishingRod,Ash_FishingRod,
+Werkzeug,Torch,Ash_Torch,Startausrüstung
+Werkzeug,Lockpick,Ash_Lockpick,
+Waffe,Sword,Ash_Sword,
+Waffe,Knife,Ash_Knife,
+Waffe,Machette,Ash_Sword_Curved,
+Waffe,Spear,Ash_Spear_Wood,
+Waffe,Bow,Ash_Bow,
+Waffe,Arrow,Ash_Arrow_Wood,
+Waffe,Molotov,fällt weg,
+Waffe,AK47,fällt weg,
+Waffe,M4,fällt weg,
+Waffe,PistolAmmo,fällt weg,
+Waffe,RifleAmmo,fällt weg,
+Waffe,SniperAmmo,fällt weg,
+Waffe,ShotgunShells,fällt weg,
+Waffe,Rocket,fällt weg,
+Waffe,Barrel_Silencer,fällt weg,
+Waffe,Addon_Flashlight,fällt weg,
+Waffe,Addon_Laser,fällt weg,
+Waffe,Scope_Holo,fällt weg,
+Waffe,Scope_Acog,fällt weg,
+Waffe,Scope_Sniper,fällt weg,
+Waffe,Magazine_RifleExtended,fällt weg,
+Waffe,Magazine_PistolExtended,fällt weg,
+Waffe,Magazine_SniperExtended,fällt weg,
+Waffe,Shield,fällt weg,kein Schild im Slice
+Kleidung,Cap,Ash_Cloth_Linen_Head,
+Kleidung,Hat,Ash_Cloth_Civil_Head,
+Kleidung,Bandana,Ash_Cloth_Bandana_Red,
+Kleidung,ClothShirt,Ash_Cloth_Linen_Body,
+Kleidung,Sweater,Ash_Cloth_Wool_Body,
+Kleidung,Hoodie,Ash_Cloth_Rogue_Body,
+Kleidung,MilitaryShirt,Ash_Cloth_Leather_Body,
+Kleidung,BlackJacket,Ash_Cloth_Jacket,
+Kleidung,CamoMilitaryJacket,Ash_Cloth_Rogue_BodyB,
+Kleidung,DesertMilitaryJacket,Ash_Cloth_Civil_Body,
+Kleidung,WinterMilitaryJacket,Ash_Cloth_Gold_Body,
+Kleidung,BulletproofVest,Ash_Cloth_Chain_Body,
+Kleidung,CamoMilitaryVest,Ash_Cloth_Metal_Body,
+Kleidung,DesertMilitaryVest,Ash_Cloth_Paladin_Body,
+Kleidung,WinterMilitaryVest,Ash_Cloth_Chain_Body,
+Kleidung,Jeans,Ash_Cloth_Linen_Legs,
+Kleidung,BlackJeans,Ash_Cloth_DarkLeather_Legs,
+Kleidung,CamoMilitaryJeans,Ash_Cloth_Leather_Legs,
+Kleidung,DesertMilitaryJeans,Ash_Cloth_LightLeather_Legs,
+Kleidung,WinterMilitaryJeans,Ash_Cloth_Wool_Legs,
+Kleidung,Shorts,Ash_Cloth_Pants,
+Kleidung,BlackShorts,Ash_Cloth_Rope_Legs,
+Kleidung,SmallBoots,Ash_Cloth_Linen_Feet,
+Kleidung,BigBoots,Ash_Cloth_Leather_Feet,
+Kleidung,Sneakers,Ash_Cloth_Leather_Shoes,
+Kleidung,MilitaryBoots,Ash_Cloth_DarkLeather_Feet,
+Kleidung,CamoMilitaryHelmet,Ash_Cloth_Chain_Head,
+Kleidung,DesertMilitaryHelmet,Ash_Cloth_Metal_Head,
+Kleidung,WinterMilitaryHelmet,Ash_Cloth_Paladin_Head,
+Kleidung,SmallBackpack,Ash_Bag_Cloth,
+Kleidung,Backpack,Ash_Backpack,
+Kleidung,LargeBackpack,Ash_Backpack,
+Kleidung,NightVision,fällt weg,
+Kleidung,GasMask,fällt weg,
+Kleidung,Parachute,fällt weg,
+Sonstiges,Cash,Ash_Coins,Händler
+Sonstiges,Tire,fällt weg,
+Ash-Rohstoff ohne UMPS,,Ash_Beeswax,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Bone,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Copper_Ingot,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Copper_Lump,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Feather,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Flax,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Fur,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Hemp,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Herb_Aconite,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Herb_Moss,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Herb_Nettle,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Herb_Yarrow,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Iron_Lump,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Linen,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Ore_Copper,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_PlantString,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Resin,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Sinew,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Steel_Ingot,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Steel_Lump,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Straw,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Wood_Ash,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Wood_Oak,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Wool,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Flower_Blue,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Clay,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Charcoal,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Fertilizer,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Flint,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Fuel,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Glass,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Gold_Ingot,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Gold_Plate,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_HerbalBase,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Iron_Ingot,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Ore_Iron,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_PalmLeaf,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Flower_Red,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Sand,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Corn_Shredded,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Sulfur,noch keine (U6a)
+Ash-Rohstoff ohne UMPS,,Ash_Egg,noch keine (U6a)

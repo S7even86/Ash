@@ -1,0 +1,110 @@
+<title>UMPS-Ash-Vergleich</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Prüfbuch wie die Handtest-Seiten: je Zeile UMPS-Bild → Ash-Bild, Quelle, Stand, drei Urteile und Notiz */
+:root{
+  --bg:#f3f2ef; --card:#fbfaf8; --fg:#23211e; --muted:#6c675f; --line:#dcd8d0; --tile:#e6e3dc;
+  --ember:#b4532a; --keep:#2f7a4f; --out:#a33b3b; --warn:#9a6a12;
+  --f-display:"Spectral",Georgia,serif; --f-body:"Source Sans 3",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732; --tile:#2d2b27;
+  --ember:#e07a4c; --keep:#5fbf86; --out:#e07070; --warn:#d6a648; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732; --tile:#2d2b27;
+  --ember:#e07a4c; --keep:#5fbf86; --out:#e07070; --warn:#d6a648; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+main{max-width:1100px;margin:0 auto;display:grid;gap:18px}
+h1{font:700 1.8rem/1.15 var(--f-display);margin:0;text-wrap:balance}
+p{margin:0;max-width:72ch}
+.lead{display:grid;gap:10px}
+.bar{display:grid;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{font-variant-numeric:tabular-nums;font-size:.88rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line)}
+button{font:600 .9rem var(--f-body);cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:6px 11px;min-height:36px}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button.on.ok{background:var(--keep);border-color:var(--keep);color:var(--card)}
+button.on.no{background:var(--ember);border-color:var(--ember);color:var(--card)}
+button.on.umps{background:var(--out);border-color:var(--out);color:var(--card)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:8px;min-width:0}
+.card.done{border-left:4px solid var(--keep)} .card.done.anders{border-left-color:var(--ember)} .card.done.umps{border-left-color:var(--out)}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.side{display:grid;justify-items:center;gap:4px;text-align:center;min-width:0}
+.img{width:72px;height:72px;border-radius:6px;background:var(--tile);display:grid;place-items:center;font-size:.72rem;color:var(--muted);line-height:1.2;padding:4px;box-sizing:border-box}
+.img img{width:100%;height:100%;object-fit:contain}
+.nm{font-weight:600;font-size:.95rem;overflow-wrap:anywhere}
+.id{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}
+.to{color:var(--muted);font-size:1.2rem}
+.meta{font-size:.86rem;display:grid;gap:2px}
+.meta b{font-weight:600}
+.s-offen{color:var(--warn)} .s-getauscht,.s-weg{color:var(--keep)} .s-nur{color:var(--muted)}
+.kat{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+textarea{width:100%;box-sizing:border-box;min-height:2.2em;resize:vertical;font:inherit;font-size:.9rem;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+#status{font-size:.88rem;color:var(--muted)}
+code{font-family:var(--f-mono);font-size:.82em}
+</style>
+<main>
+  <section class="lead">
+    <h1>UMPS-Ash-Vergleich</h1>
+    <p>Alles, was beim Umzug von UMPS auf Ash getauscht wird: links der UMPS-Gegenstand, rechts der geplante Ash-Ersatz. Getauscht wird erst nach deinem Urteil. <b>Passt</b> heißt: so tauschen. <b>Anderer Ersatz</b>: bitte in der Notiz sagen, welcher. <b>Bleibt UMPS</b>: der UMPS-Gegenstand bleibt im Spiel.</p>
+    <p><b>Stand</b> „offen“ heißt: Die Welt gibt den UMPS-Gegenstand noch aus (Knoten-Werte, Spawner, Händler, Missionen). Die UMPS-Bilder kommen nach dem Export im Editor dazu, bis dahin steht dort ein Platzhalter. Bauteile, Möbel und Stationen gehören zu U3b und fehlen hier.</p>
+    <p id="status">Speicher wird verbunden …</p>
+  </section>
+  <div class="bar">
+    <div class="row" id="stats"></div>
+    <div class="row" id="arten"></div>
+  </div>
+  <div id="list"></div>
+</main>
+<script>
+const D=/*DATEN*/[];
+const st={}; let db=null, art="Alle";
+const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
+const U=[["passt","Passt","ok"],["anders","Anderer Ersatz","no"],["umps","Bleibt UMPS","umps"]];
+function seite(src,name,id,ph){
+  const s=el("div","side"), b=el("div","img");
+  if(src){const i=el("img"); i.src=src; i.alt=name; b.append(i);} else b.textContent=ph;
+  s.append(b, el("div","nm",name||"–"), el("div","id",id||"")); return s;
+}
+function render(){
+  const arten=["Alle",...new Set(D.map(d=>d.art))], ar=document.getElementById("arten"); ar.innerHTML="";
+  for(const a of arten){const b=el("button","chip"+(a===art?" on":""),a); b.setAttribute("aria-pressed",a===art); b.onclick=()=>{art=a;render();}; ar.append(b);}
+  const list=document.getElementById("list"); list.innerHTML="";
+  for(const d of D.filter(d=>art==="Alle"||d.art===art)){
+    const s=st[d.id]||{};
+    const c=el("article","card"+(s.urteil?" done "+s.urteil:""));
+    c.append(el("div","kat",d.art));
+    const p=el("div","pair");
+    p.append(seite(d.ub,d.un,d.u,d.u?"UMPS-Bild nach Export":"kein UMPS"), el("div","to","→"), seite(d.ab,d.an,d.a,d.a?"kein Ash-Bild":"–"));
+    c.append(p);
+    const m=el("div","meta");
+    const q=el("div"); q.append(el("b",null,"Quelle in der Welt: "),document.createTextNode(d.q)); m.append(q);
+    const t=el("div"); t.append(el("b",null,"Stand: "));
+    const sp=el("span","s-"+(d.s==="nur Ash"?"nur":d.s), d.s==="offen"?"offen, noch in "+d.noch:d.s==="weg"?"weg":d.s); t.append(sp); m.append(t);
+    if(d.h){const h=el("div"); h.append(el("b",null,"Ash-Symbol: "),el("span","s-offen",d.h)); m.append(h);}
+    c.append(m);
+    const row=el("div","row");
+    for(const [u,lab,cls] of U){const x=el("button",(s.urteil===u?"on "+cls:""),lab); x.disabled=!db; x.setAttribute("aria-pressed",s.urteil===u); x.onclick=()=>save(d.id,{urteil:u}); row.append(x);}
+    const ta=el("textarea"); ta.placeholder="Notiz (anderer Ersatz, Bild falsch …)"; ta.value=s.notiz||""; ta.disabled=!db; ta.onchange=()=>save(d.id,{notiz:ta.value.trim()});
+    c.append(row,ta); list.append(c);
+  }
+  let n=0,c={passt:0,anders:0,umps:0}; for(const d of D){const u=st[d.id]?.urteil; if(u){n++; c[u]++;}}
+  document.getElementById("stats").innerHTML=`<span class="stat">${n}/${D.length} beurteilt</span><span class="stat">${c.passt} passt</span><span class="stat">${c.anders} anderer Ersatz</span><span class="stat">${c.umps} bleibt UMPS</span>`;
+}
+async function save(id,patch){ st[id]={...(st[id]||{}),...patch,zeit:new Date().toISOString()}; render();
+  try{await db.collection("urteile").doc(id).set(st[id]); setStatus("Gespeichert.");}catch(e){setStatus("Nicht gespeichert: "+(e?.message||e));} }
+function setStatus(t){document.getElementById("status").textContent=t;}
+render();
+(async()=>{
+  const t=setTimeout(()=>setStatus("Speicher antwortet nicht. Seite neu öffnen."),10000);
+  db=await window.claude?.use?.("db").catch(()=>null);
+  if(!db){clearTimeout(t);setStatus("Kein Speicher in dieser Ansicht. Bitte auf claude.ai angemeldet öffnen.");render();return;}
+  db.collection("urteile").onSnapshot(q=>{clearTimeout(t);setStatus("Bereit. Urteile werden sofort gespeichert.");for(const d of q.docs) st[d.id]=d.data(); render();},e=>{clearTimeout(t);setStatus("Speicher-Fehler: "+(e?.message||e));});
+})();
+</script>
