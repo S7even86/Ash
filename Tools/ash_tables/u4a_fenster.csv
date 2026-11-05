@@ -1,0 +1,62 @@
+ash_widget,rolle,umfang,aufgabe,ersetzt_umps,umps_quelle,server_befehl,client_ereignis,hinweis
+Style (Ordner),Schriften Oswald/Source Sans 3/Cormorant Garamond; Pinsel; Rahmen-Texturen,U4a,1,UMPS-Schriften,,,,Lizenz OFL in lager-lizenzen.md; SubtitleFontName in DefaultEngine.ini
+WBP_AshStatusRing,ein Statuskreis,U4a,1,W_ShortStat,BPC_PlayerStatsComponent,,,ESRPG-frei; direkt übernehmen
+WBP_AshKeyHints,Tastenhinweise,U4a,1,W_InputInfo / W_InputHelp,BP_PlayerController (Eingabegerät über IA_GamepadDetection/IA_KeyboardDetection),,,ESRPG-frei
+WBP_AshHint,Hinweis beim Anschauen,U4a,1,W_PlayerInteraction,Interaktion des Spielers (Ziel unter dem Fadenkreuz),,,ESRPG-frei; Quelle in Aufgabe 2 ablesen
+WBP_AshReticle,Zielpunkt,U4a,1,W_Crosshair,BPC_HoldableComponent (gehaltener Gegenstand),,,ESRPG-frei
+WBP_AshCompass,Kompass statt Minikarte,U4a,1,W_Minimap,Kamera-Richtung; Marker aus BPC_MissionComponent (Add Marker),,,Minikarte bleibt aus (Urteil w_mini)
+WBP_AshLogLine,eine Zeile im Log,U4a,1,W_ShortNotification / W_Notification,BPC_PlayerInventoryComponent,,CLIENT Add Notification,auch BPC_MissionComponent ruft CLIENT Add Notification
+WBP_AshFigure,Figur im Inventar,U4a,1,W_ArmorPanel (Figur-Teil),BP_CharacterView,,,ESRPG-frei
+WBP_AshWindowFrame,Fenster-Ring mit Reitern,U4a,3,W_InventoryHUD,BPC_MasterInventoryComponent (InventoryHUD),,,Wurzel bleibt W_HUD über BPI_PlayerController.GetMainUI (Frage 6)
+WBP_AshGroupHeader,Gruppenkopf in Listen,U4a,3,W_ItemCategoryButton,,,,Verweis ersetzen
+WBP_AshConfirm,Rückfrage-Dialog,U4a,3,,,,,Verweis ersetzen
+WBP_AshActionButton,Knopf mit Taste,U4a,3,W_Inventory_ItemOptions_ActionButton,,,,Verweis ersetzen
+WBP_AshInventory,Inventar §2 (neu),U4a,4,W_Inventory,BPC_PlayerInventoryComponent: Inventory and Slots; Inventory Size; Maximum Weight,SERVER Swap Items; SERVER Split Stack; SERVER Split Item Amount; SERVER Drop Item; SERVER Use Item,CLIENT Update Inventory and Slots; On Inventory Updated; CLIENT Reconstruct Inventory,BPC_MasterInventoryComponent.Get Local Player Inventory UI gibt W_Inventory zurück (Frage 6)
+WBP_AshItemSlot,Platz mit Zahl und Haltbarkeit (neu),U4a,4,W_ItemSlot / W_DragItem,S_InventoryItem (ID; Amount; Durability) + DT_ItemData,SERVER Swap Items; SERVER Split Stack; SERVER Drop Item,CLIENT Update Inventory and Slots (Update slots at indexes in ui),Zieh-Paket in Aufgabe 2 ablesen
+WBP_AshItemTooltip,Tooltip §1 (neu),U4a,4,W_Testing_ItemInfo / W_ItemInfo_RangeWeapon,DT_ItemData (Name; Description; Weight; Rarity; ArmorProperties),,,
+WBP_AshInvFilter,Filter und Suche,U4a,4,,DT_ItemData.ItemType,,,Verweis ersetzen; nur Anzeige
+WBP_AshItemValues,Wertekasten,U4a,4,W_Inventory (rechte Spalte),BPC_PlayerStatsComponent; Armor Slots,,CLIENT Update Armor,Verweis ersetzen
+WBP_AshCharacterValues,Werte der Figur,U4a,4,W_PlayerStats (Teil),BPC_PlayerStatsComponent: Maximum Health; Stamina; Current Temperature; Armor Temperature,,OnRep_Health,Nässe/Müdigkeit ausgeblendet bis U6
+(Ausrüstungsplätze),Kopf/Brust/Hände/Beine/Füße/Rucksack,U4a,4,W_ArmorPanel,BPC_PlayerInventoryComponent: Armor Slots,SERVER Apply Armor; SERVER Drop Armor,CLIENT Update Armor; OnRep_Armor,Zuordnung der Plätze nach Frage 3
+WBP_AshRecipePanel,Rezeptliste mit Status,U4a,5,W_CraftingListing / W_CraftingRecipe,Crafting Data Table der Station (DT_Crafting_*); S_CraftingRequiement,SERVER Craft Item,CLIENT Update Crafting; CLIENT Open Crafting,Ash-Gruppen nach Frage 4
+WBP_AshCrafting,Herstellen §5 (neu),U4a,5,W_Crafting,BP_Crafting_Master (Crafting Data Table); Current Crafting ID,SERVER Craft Item; SERVER Decraft Item; SERVER Repair Item,CLIENT Open Crafting; CLIENT Update Crafting,Reiter Herstellen/Reparieren/Lager
+(Warteschlange),Aufträge der Station,U4a,5,W_CraftingQueue,BP_Crafting_Master,,CLIENT Update Crafting,zwei Spieler an einer Station prüfen
+WBP_AshStationBox,Kasten „Station“,U4a,5,W_Crafting (Kopf),BP_Crafting_Master,,,„wer arbeitet hier“ ausgeblendet bis U6
+WBP_AshPinnedRecipe,angeheftetes Rezept im HUD,U4a,5,,Rezept-Zeile; nur lokal gespeichert,,,Verweis ersetzen
+WBP_AshWorkbenchContainer,Werkbank-Fenster (alt),U4a,5,W_Crafting,BP_Workbench,,CLIENT Open Crafting,Kind von ESRPG: nur Aufbau abschauen
+(Feuer und Ofen),Brennstoffleiste und Lager,U4a,5,W_Refinery / W_Refinery_Item,BPC_ItemRefinery: Current Fuel; Max Fuel; Fuel Types,SERVER Add Refinery Item; SERVER Request Item Withdraw from Refinery,CLIENT Refresh Refinery,Reiter „Lager“ in WBP_AshCrafting
+WBP_AshLootFrame,Kiste §11 (Rahmen),U4a,6,W_Inventory (Kistenseite) / W_NearbyLoot,BPC_ChestInventoryComponent (Kind von BPC_MasterInventoryComponent); Current Opened Storage,SERVER Swap Items; SERVER Clear Current Storage,CLIENT Open Chest Inventory; On Storage Updated; Close Inventory Menu,„Alles nehmen“: eigener Befehl SERVER AshTransferAll nur wenn UMPS keinen hat
+WBP_AshHUD,HUD-Wurzel (neu),U4a,7,W_HUD,BPI_PlayerController.GetMainUI → W_HUD,,,Rückgabetyp ist W_HUD; rund 20 Blueprints rufen GetMainUI (Frage 6)
+WBP_AshVitals,Leben und Ausdauer,U4a,7,W_Health_Bar / W_Stat,BPC_PlayerStatsComponent: Maximum Health; Stamina; Stamina State,,OnRep_Health,Verweis ersetzen
+WBP_AshStatusRings,Hunger/Durst/Temperatur,U4a,7,W_PlayerStats / W_ShortStat,BPC_PlayerStatsComponent: Hunger; Thirst; Current Temperature; Max Temperature,SERVER Update Stats,,Nässe/Müdigkeit ausgeblendet bis U6
+(Zustände),Gift/Blutung/Temperatur,U4a,7,W_CharacterEffect,DT_CharacterEffects; BPC_PlayerStatsComponent.AddCharacterEffect,,,
+WBP_AshToolBox,Werkzeugkasten mit Haltbarkeit,U4a,7,W_Hotbar (gewählter Platz) / W_Ammo,BPC_HoldableComponent; Current Holdable Index; Durability,,CLIENT Set Holdable Index,Munition am Bogen bleibt UMPS
+WBP_AshHotbarLabels,Schnellleiste beschriftet,U4a,7,W_Hotbar,BPC_PlayerInventoryComponent: Current Holdable Index; Inventarplätze,SERVER Fast Switch,CLIENT Set Holdable Index,6 oder 9+1 nach Frage 2; Kind von ESRPG: neu bauen
+WBP_AshPlaceHint,Setz-Hinweis beim Bauen,U4a,7,W_BuildingInfo,BP_Holdable_BuildingPlan,,,Verweis ersetzen
+WBP_AshWorldCharacterState,Zeit und Wetter,U4a,7,,BP_WeatherManager: Current Local Time; On Weather Changed,,,
+(Quest-Block),Aufgaben im HUD,U4a,7,W_InGameQuestPanel / W_Ingame_Objective,BPC_MissionComponent: Current Objectives; Current Objectives Progress,,CLIENT Update Sequence; CLIENT Start Mission,UMPS-Teil bleibt im neuen Rahmen
+(UMPS bleibt),Chat; Untertitel; Dialog; große Karte; Bauen-Infos,U4a,7,W_Chat / W_Subtitle / W_Dialogue / W_Bigmap / W_Building*,,,,hängen in der neuen Wurzel
+WBP_AshManaFrame,Mana-Rahmen,später,,,,,,Zauber nach dem Gleichstand
+WBP_AshParty / WBP_AshPartyRow,Gruppe,später,,W_TeamMember / W_Social,BPC_SocialSystem,,,nach dem Gleichstand
+WBP_AshSleepHint / WBP_AshSleepFade,Schlafen,später,,,,,,U6
+WBP_AshSurvivalInfo,Überlebens-Werte,später,,,,,,U6 (Werte fehlen in UMPS)
+WBP_AshProfessions,Berufe,später,,,,,,U6
+WBP_AshStallContainer / WBP_AshStallInfo,Stall,entfällt,,,,,,Ställe fallen weg (STAND-Sichtung)
+WBP_AshWellContainer / WBP_AshWaterStorageContainer,Brunnen und Wasserspeicher,später,,W_Refinery (Vorbild),,,,mit den Stationen in U6 prüfen
+WBP_AshMalletMenu,Hammer-Menü,U4b,,W_RadialMenu / W_RadialPart_Building,BP_Holdable_BuildingPlan,,,Kostenzeile und Lebensbalken (Urteile b_kosten; b_leben)
+WBP_AshMapView / WBP_AshMapPlace,große Karte,U4b,,W_Bigmap,BPC_MissionComponent (Add Bigmap Marker),,,Vorgabe §4
+WBP_AshTradeFrame,Händler,U4b,,W_Shop / W_Shop_Item,DT_ShopList,SERVER Purchase Item; SERVER Sell Item,CLIENT Update Shop Widget,Vorgabe §9; Ash-Münze statt $
+WBP_AshQuestList / WBP_AshQuestRow / WBP_AshQuestDetail,Tagebuch Aufgaben,später,,W_QuestLogCategory / W_Quest_InQuestLog / W_QuestInformation,BPC_MissionComponent,,,nach dem Gleichstand
+WBP_AshSkillsWindow,Fertigkeiten,später,,W_SkillTreeMenu,,,,
+WBP_AshSpellList / WBP_AshSpellCard,Zauberbuch,später,,,,,,
+WBP_AshDialogueFrame / WBP_AshVisionText,Dialog,später,,W_Dialogue,BPC_AshDialoguePlayer,,,U5
+WBP_AshVote,Abstimmung,später,,,,,,
+WBP_AshDeathScreen / WBP_AshDeathMenu / WBP_AshDowned,Tod und Niedergeschlagen,später,,W_Defeated,BPC_PlayerStatsComponent: Is Knocked,,,
+WBP_AshMainMenu / WBP_AshMenuBand / WBP_AshMenuItem,Hauptmenü,U4b,,W_LobbyMenu / W_Menu_Button,,,,Vorgabe §15
+WBP_AshPauseMenu,Pause,U4b,,W_PauseMenu / W_Menu,,,,
+WBP_AshSettings / WBP_AshSettingRow / WBP_AshLumenOption,Einstellungen,U4b,,W_Options / W_Option_*,,,,Sprachwahl nach Frage 5
+WBP_AshSessions / WBP_AshHostWorld,Koop beitreten und eröffnen,U4b,,W_LobbyMenu / W_Invite / W_InviteMenu,,,,
+WBP_AshLoadingScreen,Ladebildschirm,U4b,,UltimateLoadingScreen,,,,eigener statt Plugin
+WBP_AshCharacterPick,Figur wählen,U4b,,W_Customization,,,,
+WBP_AshSliceEnd,Ende des Slice,später,,W_MissionFinished,,,,
+WBP_AshStyleProbe,Stilprobe,entfällt,,,,,,nur Entwicklung
