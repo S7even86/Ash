@@ -186,6 +186,10 @@ def alte_rezepte(t):
         r[1] = UMPS_ID.get(r[1], r[1])
         r[3] = umbenennen_text(r[3])
         out[r[0]] = r
+    if t == "DT_Crafting_Workbench":   # Handtest p8 „nur Item“: UMPS-Rezepte ohne Gegenstand (S7even „ja“ 05.11.)
+        for k in ("RepairBench", "WoodenGarage", "Wall"): out.pop(k, None)
+        if "LeatherShirt" in out:
+            r = out.pop("LeatherShirt"); r[0] = r[1] = "Ash_Cloth_Leather_Body"; out[r[0]] = r
     return out
 
 ausgabe = {"DT_ItemData": (dt_kopf, list(soll_items.values()))}
