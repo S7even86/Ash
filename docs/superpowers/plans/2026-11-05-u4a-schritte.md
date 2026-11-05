@@ -6,7 +6,7 @@ Datum: 2026-11-05 (Nachtmodus, ohne Editor vorbereitet, in H:\ASH nur Dateiliste
 Inventar, Herstellen (Werkbank, Stationen, Feuer und Ofen), Kiste, HUD und Schnellleiste bekommen in H:\ASH Aufbau und Stil von Ash. Die Logik bleibt bei UMPS, jedes Fenster zeigt nur, was die Client-Ereignisse liefern, und ändert Daten nur über Server-Befehle. Am Ende stehen die Plätze 2–6 auf `L_AshTests` und ein Handtest mit zwei Spielern.
 
 ## Voraussetzungen
-- Der Handtest von U3a ist bestanden. **Reihenfolge (S7even 05.11. abends): U4a startet direkt nach M0, vor U3b Teil 1.** U3b darf parallel vorbereitet werden, solange nur ein Chat im Editor arbeitet.
+- Der Handtest von U3a ist bestanden. **Reihenfolge (S7even 06.11.): U4a vorgezogen, startet jetzt vor M0 und vor U3b Teil 1.** (Vorher 05.11.: direkt nach M0.) U3b darf parallel vorbereitet werden, solange nur ein Chat im Editor arbeitet.
 - Die Fragen 1–6 sind beantwortet: 1–5 aus dem U4-Plan, 6 neu, siehe unten. Ohne Frage 6 kann Schritt 3 nicht anfangen.
 - Editor auf Englisch, MCP auf Port 8000. Play fragt wegen `BP_AIBase` nach. Vor jedem Skript prüfen, ob Play läuft, und beim Beenden das Fenster „Save Content“ prüfen.
 
