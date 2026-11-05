@@ -77,6 +77,7 @@ Spalten: `bereich`, `ash_widget`, `vorgabe`, `schritt`, `ersetzt_umps`, `umps_qu
 - Commit: `s7games/Ash`.
 
 ### Schritt 5: Pause (§16)
+- **Bestätigt S7even 05.11. abends** (Seite „Ash Pause“ https://claude.ai/artifact/Wz1CheqQzksvSsidhzxPxz, Fassung „Altes Ash, aufgeräumt“): Band links mit Weiter · Tagebuch · Karte · Fertigkeiten und Berufe · Einstellungen · Speichern (Grund klein darunter) · Laden · Hauptmenü · Beenden, Fenster-Tasten klein an ihren Einträgen (Esc, J, M, K); unten im Band die Gruppe „2 von 4“ mit Host-Zeichen, Zustand und kleiner Lebenslinie, freie Plätze „Freund einladen“, Knopf Freunde einladen (Tab, `ShowInviteUI`); oben rechts „Spiel läuft weiter“.
 - Schritte:
   - Band wie §15 ohne Siegel-Ring, mit der Liste Weiter, Tagebuch, Karte, Fertigkeiten, Einstellungen, Speichern (nur Host), Hauptmenü und Beenden.
   - Unten im Band die Gruppe aus `GameState.PlayerArray`, einladen über das Steam-Overlay.
