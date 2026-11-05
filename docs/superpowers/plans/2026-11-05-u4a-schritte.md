@@ -111,6 +111,7 @@ Alle 66 `WBP_Ash*` aus G:\Game stehen in der Liste, dazu die vier Fenster, die n
   - Werkzeugkasten aus `BPC_HoldableComponent`.
   - Tastenhinweise, Hinweis, Zielpunkt, Setz-Hinweis.
   - Schnellleiste nach Frage 2: Bei 9 + 1 kommen drei Eingaben (`IA_Slot_07` bis `09`) und ein Lichtplatz dazu, die Grenze in `SERVER Fast Switch` wird angehoben.
+  - Aussehen nach HUD-Vorgabe §1 und §1a (Schnellleiste bestätigt S7even 05.11.): echte Gegenstandsbilder, Brennleiste unter dem Lichtplatz, in allen Fenstern gleich.
   - Die übrigen UMPS-Teile hängen in der Wurzel.
   - Prüfungen nach dem Muster von `check_hud.py` und `check_windows.py` aus G:\Game, auf UMPS umgestellt.
 - Prüfung:

@@ -55,6 +55,8 @@ Gewählt nach acht Runden auf der Seite „Ash Lebensanzeige“ (https://claude.
 - Ausdauer nicht an der Figur (S7even 05.11.). Keine Statuskreise mehr, Müdigkeit kommt ab U6 als Raute.
 - Die Zahl am Leben liegt mit 0,72 % bewusst unter der Untergrenze aus §3 (0,8 %), weil die Zahlen kleiner sein sollen.
 
+**Schnellleiste für U4a bestätigt (S7even 05.11.2026, Seite „Ash Schnellleiste“ https://claude.ai/artifact/5wW7xH4atNiytf6unmVUBK, Fassung „Nach der Vorgabe vom Oktober“):** genau die Zeile „Schnellleiste“ in §1 (9 Plätze à 4,2 %, Nummer, Anzahl, Haltbarkeit, goldener Rand, Name darunter, Lichtplatz F abgesetzt), dazu eine Brennleiste unter dem Lichtplatz, solange das Licht brennt. In den Plätzen stehen die **echten Gegenstandsbilder** (Item-Icons aus U3a), keine Strichsymbole. Dieselbe Leiste steht in allen Fenstern an derselben Stelle (Herstellen Fassung 4).
+
 ## 2. Dichte
 
 - **Voll** (Standard): alles oben.
