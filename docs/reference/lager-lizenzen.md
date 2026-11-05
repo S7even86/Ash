@@ -474,7 +474,8 @@ Nur gelesen, nichts geändert. Grundregel: Nutzen ist erlaubt, auch ohne Kaufnac
 | `Content/MetaHumans` (`Common`, `Oskar`; 1,8 GB, nicht im Git, Sicherung `H:/ASH_Sicherung/MetaHumans`) | MetaHuman „Oskar“ mit Grundteilen, mit UMSE ausgeliefert | UMSE-ZIP | ✅ MetaHuman-Lizenz von Epic, nur für Unreal Engine | Der eigene MetaHuman `MH_Ash_M` zieht in U5 um |
 | `Plugins/UltimateLoadingScreen` | Ultimate Loading Screen / Dreamrise Studios | UMSE-ZIP | eigene Lizenz (`README.txt`): persönlich, nicht übertragbar. Copyright-Hinweise im Quellcode nicht entfernen, ein sichtbarer Vermerk ist keine Pflicht | Wird ersetzt (S7even 04.11.: „alles ersetzen, was nicht unseren Namen trägt“), U4b |
 | `Plugins/UMSEDialogueEditor` | UMSE Dialogue Editor / Dreamrise Studios | UMSE-ZIP | ❓ keine Lizenzdatei. Läuft nur im Editor, wird nicht ausgeliefert | Ersatz oder Neubau in U4/U5 |
-| `Plugins/AdvancedSessions` | Advanced Sessions / Joshua Statzer (mordentral), Version 5.8 | UMSE-ZIP | ✅ MIT (`LICENSE.txt` beilegen) | heute ungenutzt, Entscheidung in U5. Die doppelte `.rar` ist in U2 gelöscht |
+| `Plugins/AdvancedSessions` | Advanced Sessions / Joshua Statzer (mordentral), Version 5.8 | UMSE-ZIP | ✅ MIT (`LICENSE.txt` beilegen) | seit 05.11. für Koop über Steam genutzt (Einladung, Sitzung). Die doppelte `.rar` ist in U2 gelöscht |
+| `Plugins/AdvancedSteamSessions` | Advanced Steam Sessions / Joshua Statzer (mordentral), Version 5.8 | `AdvancedSessions.rar` im UMSE-ZIP | ✅ MIT wie AdvancedSessions (Lizenztext aus dem AdvancedSessions-Ordner beilegen) | seit 05.11. eingebaut (S7even: „erst mit AdvancedSteamSessions und AdvancedSessions testen“) |
 | `Content/Vendor/HouseForge_01` (4,9 GB, nicht im Git, Sicherung `H:/ASH_Sicherung/Vendor`) | House Forge – Modular House Building Kit 5.8 | ZIP `Downloads/Neuer Ordner/House Forge Modular House Building Kit 5.8.zip` | ❓ wie Zeile `HouseForge_01` oben | Timber Wall (U1), Hausteile (U3b) |
 | `Content/Vendor/ArtisanToolsPack` | Artisan Tools Pack / SvitchMark | Fab (Kauf 06.10.) | ✅ Pro | Werkzeuge, Erze, Barren (U3a) |
 | `Content/Vendor/B3D` | Black Cherry Firewood Pieces 01 / B3D | Fab-Bibliothek | ✅ laut Bibliothek, vor Release bestätigen | Holz am Boden |
@@ -502,4 +503,4 @@ Nur gelesen, nichts geändert. Grundregel: Nutzen ist erlaubt, auch ohne Kaufnac
 - Kaufnachweis UMSE (Fab-Konto prüfen) und Drittinhalte in der UMSE-Demo
 - House Forge, Medieval Alchemist, Scavengers Loot Pack
 - `bow_arrow`
-- Namensnennungen im Abspann (Sketchfab CC-BY, dazu die CC-BY-Pakete im alten Ash, sobald sie umziehen)
+- Namensnennungen im Abspann: Paket-Abspann `W_Credits` am 05.11. gelöscht, vor dem Release braucht Ash einen eigenen Abspann (Sketchfab CC-BY, dazu die CC-BY-Pakete im alten Ash, sobald sie umziehen)
