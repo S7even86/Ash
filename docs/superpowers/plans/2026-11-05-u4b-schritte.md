@@ -131,6 +131,8 @@ Spalten: `bereich`, `ash_widget`, `vorgabe`, `schritt`, `ersetzt_umps`, `umps_qu
 - Commit: `s7games/Ash`.
 
 ### Schritt 10: Händler (§9)
+- **Aufbau nach S7even 05.11. abends** (Seite „Ash Händler“ https://claude.ai/artifact/UtcL68hcuMbCMFaU5Y1y4n, Fassung „Handeln mit Korb“): Kopf mit Händlername und „<Ort> · kauft und verkauft“, kein Ring. Drei Kästen gleich hoch: links Rucksack (Verkaufspreis im Fach, Gewicht und eigene Münzen), Mitte Angebot (Kaufpreis im Fach, Münzen des Händlers), rechts (22 %) der **Korb**: Posten mit kaufen (rot, − Münzen) und verkaufen (grün, + Münzen), Summe, „Deine Münzen danach“, Knöpfe Handel abschließen (Enter) · Leeren (Entf). Klick oder Ziehen legt einen Gegenstand in den Korb. Gleiche Fachgröße, Schnellleiste unten, Esc zurück.
+  - Technik: Der Korb ist nur Client-Liste; „Handel abschließen“ ruft je Posten `SERVER Purchase Item` bzw. `SERVER Sell Item` nacheinander und prüft vorher Münzen und Platz. Schlägt ein Posten fehl, bleibt er im Korb mit einer Zeile Grund.
 - Schritte:
   - Links das eigene Raster mit 5 Spalten, rechts der Händler mit Münzen und Namen.
   - Kaufen über `SERVER Purchase Item`, verkaufen über `SERVER Sell Item`, Ereignis `CLIENT Update Shop Widget`.

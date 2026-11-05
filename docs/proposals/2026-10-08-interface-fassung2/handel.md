@@ -1,5 +1,7 @@
 # Nacharbeit Handel (Fassung 2) – Festlegungen S7even 08.10. (Nachmittag), abgenommen „passt“
 
+**Fassung 3 für U4b auf UMPS (S7even 05.11.2026):** Handeln mit Korb statt Einzelkauf in der Mitte: Rucksack, Angebot, Korb rechts mit Summe und „Handel abschließen“. Einzelheiten in den U4b-Schritten, Schritt 10.
+
 Vorschau (verbindlich): `docs/tests/seiten/ash-handel-vorschau.html` (Artifact LfRwwT3PvMksdA1g7sauxM; #kaufen, #verkaufen), Bild
 `docs/tests/bilder/interface/vorgabe/handel-v2-vorschau.png`. Ersetzt den Task-5-Entwurf `WBP_AshTradeFrame`; ESRPG `BP_TradeComponent`/
 `UI_Trade` umgehängt (Weg A). Händler-NPCs kommen mit Paket 12 (Test: ESRPG-Demo-Händler spawnen).
