@@ -8,6 +8,7 @@ Vorweg: Die alten Spielstände liegen als `Saved/SaveGames/DefaultServerSave.sav
 
 | Nr | Ort | So geht's | Erwartet |
 |---|---|---|---|
+| T0 | Test Kit am Start | Kiste mit blauem Schild „Test Kit“ direkt neben dem PlayerStart mit E öffnen, im Koop auch der zweite Spieler. | Bow, 2× 25 Wooden Arrow, Stone Hatchet, Stone Pickaxe, Sword, Linen Shirt, 10 Cooked Meat, 10 Raw Meat, 5 Healing Potion, 100 Wood, Sharp Stone, 20 Linen, 20 Leather. Die Bodenreihen bleiben zusätzlich. |
 | 1 | Start | Play, Inventar öffnen. | Nur eine **Torch** ist da, keine UMPS-Sachen (Sturmgewehr, Bandage, Rucksack). |
 | 2 | Platz 2 Resources | Auf dem Boden **Oak Wood**, **Stick** und **Fiber** ansehen und mit E aufheben. | Englischer Name, Ash-Symbol im Inventar, gleiche Sachen stapeln sich. |
 | 3 | Welt | Einen liegenden Baumstamm (Wood Log), einen Beerenstrauch und einen Stein am Boden aufheben. | Es kommen **Wood**, **Wild Berries** und **Stone** mit Ash-Symbol, keine UMPS-Rohstoffe. |
