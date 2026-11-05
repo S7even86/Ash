@@ -2,6 +2,7 @@
 
 **U4b auf UMPS (S7even 05.11.2026):** Hauptmenü bleibt wie unten (Band links, Siegelbild, ganzes Bild ohne Zoom). Die Figur der UMPS-Lobby entfällt im Hauptmenü, Sitzungs- und Steam-Logik bleiben hinter der Hülle `W_LobbyMenu` (U4b-Schritte, Schritt 3); das gemeinsame Starten kommt als Lobby nach „Start“ (Koop unten).
 **Koop für U4b (S7even 05.11.2026):** Beitreten (Reiter Freunde · Offene Welten · Code) und Eröffnen nebeneinander, danach die Lobby „Lager vor dem Aufbruch“ zum gemeinsamen Starten; Einzelheiten in den U4b-Schritten, Schritt 7. Ersetzt den leeren Koop-Kasten vom Oktober.
+**Einstellungen für U4b (S7even 05.11.2026):** Vollbild wie die Spiel-Fenster statt Kasten über dem Siegelbild, Reiter oben wie der Fenster-Ring, Erklärung mit Vorschaubild, Tasten an den Knöpfen, neue Zeile „Lebensanzeige“; Einzelheiten in den U4b-Schritten, Schritt 6.
 
 ## Hauptmenü – „passt so, aber“
 - **Siegelbild nicht herangezoomt:** Das Bild `T_AshMenu_Siegel` (1672×941) muss wie in der Vorlage `docs/concept-art/ash-startmenue-siegel-A-v1.png`

@@ -86,6 +86,7 @@ Spalten: `bereich`, `ash_widget`, `vorgabe`, `schritt`, `ersetzt_umps`, `umps_qu
 - Commit: `s7games/Ash`.
 
 ### Schritt 6: Einstellungen (§17)
+- **Aufbau nach S7even 05.11. abends** (Seite „Ash Einstellungen“ https://claude.ai/artifact/7kJppMANEFs16zVjqrGtuC, Fassung „Vollbild wie die Spiel-Fenster“): kein Kasten über dem Siegelbild, sondern ein ganzes Fenster wie Inventar und Herstellen über abgedunkeltem Hintergrund. Oben die sechs Reiter wie der Fenster-Ring (Q/E), links (52 %) die Zeilen in Gruppen mit ‹ Wert › und Schiebern (Goldraute), rechts (36 %) Erklärung mit **Vorschaubild** der gewählten Einstellung und die Knöpfe Standardwerte (F) · Zurück (Esc). Neue Zeile „Lebensanzeige“ (Rauten bei Bedarf · immer, HUD-Vorgabe §1a). Gleich im Hauptmenü und in der Pause.
 - Schritte:
   - Reiter Spiel, Anzeige, Grafik, Ton, Steuerung und Barrierefreiheit, Zeilen mit ‹ › und Schiebern, Erklärkasten rechts.
   - Die Ash-Seite „Spiel“ ist neu: HUD-Dichte, Kompass, Zahlen, Sichtfeld Ich-Sicht und Dritte Person, Untertitel, Hinweise, Autospeichern (Host), Sprache (nach Frage 5).
