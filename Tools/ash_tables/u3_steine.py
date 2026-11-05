@@ -1,13 +1,15 @@
 """U3a-Fix p3: zwei aufhebbare Steine (BP_Harvestable_Environment_Stones) an Platz 2 auf L_AshWorld, in die Lücke zu Platz 3.
 Wiederholbar (eigene Actors werden vorher entfernt). Speichert die Karte. L_AshWorld muss im Editor offen sein.
 Aufruf: <Engine-Python> Tools/ue_remote.py "G:/Game/Tools/ash_tables/u3_steine.py" --timeout 120"""
-import unreal
+import sys, unreal
 TAG = "ASH-U3STEINE"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if les.is_in_play_in_editor(): raise RuntimeError(f"{TAG}: Play läuft")
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
-if not world.get_path_name().startswith("/Game/Ash/World/Maps/L_AshWorld"):
+if "--tests" in sys.argv:   # neue Testkarte (05.11. Umzug), sonst L_AshWorld
+    assert world.get_path_name().startswith("/Game/Ash/World/Maps/L_AshTests"), world.get_path_name()
+elif not world.get_path_name().startswith("/Game/Ash/World/Maps/L_AshWorld"):
     schmutzig = unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()
     if schmutzig: raise SystemExit(f"{TAG}: offene Karte hat Ungespeichertes {[p.get_name() for p in schmutzig]}, bitte L_AshWorld von Hand öffnen")
     assert les.load_level("/Game/Ash/World/Maps/L_AshWorld")

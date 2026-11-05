@@ -4,6 +4,8 @@ Projekt `H:\ASH`, Karte `L_AshWorld` (alte `L_AshTests`, umbenannt 05.11.). Plan
 
 Vorweg: Die alten Spielstände liegen als `Saved/SaveGames/DefaultServerSave.sav.u2_beiseite` und `.u3a_vorher_beiseite` (Stand 05.11. 10:46) daneben, damit die Startausrüstung neu greift und Gebautes nicht auf der falschen Karte erscheint. Beim Play fragt Unreal wie in U2 nach (Fehler in `BP_AIBase` aus dem Original-UMPS): **„Play in Editor“** klicken. Die Plätze 2 bis 6 liegen vom Schild „1 Timber Wall“ aus in einer Reihe nach rechts, je 9 m. Die Gegenstände liegen in Reihen auf dem Boden, weil gesetzte UMPS-Kisten beim Start leer werden.
 
+**Seit 05.11. nachmittags auf `L_AshTests`** (neue Testinsel, H:\ASH 832dadf): Platz 1 liegt 8 m vor dem PlayerStart, die Plätze 2 bis 6 folgen nach rechts, die Welt-Ecke „Gather, Fire, Animals“ (Bäume, Fels, Steine, Beerenstrauch, Baumstamm, Lagerfeuer, Wildschwein, Huhn) liegt 15 m links von Platz 1. Es gilt die Seite mit den Urteils-Knöpfen.
+
 | Nr | Ort | So geht's | Erwartet |
 |---|---|---|---|
 | 1 | Start | Play, Inventar öffnen. | Nur eine **Torch** ist da, keine UMPS-Sachen (Sturmgewehr, Bandage, Rucksack). |

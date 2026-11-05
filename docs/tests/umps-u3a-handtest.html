@@ -42,7 +42,7 @@ code{font-family:var(--f-mono);font-size:.82em;overflow-wrap:anywhere}
 <main>
   <section class="lead">
     <h1>U3a Handtest</h1>
-    <p>Projekt <code>H:\ASH</code>, Karte <code>L_AshWorld</code> (so heißt die alte Testkarte seit 05.11.; im Content Browser unter /Game/Ash/World/Maps öffnen). Beim Play wie in U2 <b>„Play in Editor“</b> klicken. Die Plätze 2 bis 6 liegen vom Schild „1 Timber Wall“ aus in einer Reihe nach rechts, je 9 m. Die Gegenstände liegen in Reihen auf dem Boden, weil gesetzte Kisten beim Start leer werden. Die alten Spielstände liegen beiseite, damit die Startausrüstung neu greift und Gebautes nicht auf der falschen Karte erscheint. Die Punkte L1 bis L7 gehören zu Ladebildern, Menü-Siegel und Funk.</p>
+    <p>Projekt <code>H:\ASH</code>, Karte <b><code>L_AshTests</code></b> (die neue Testinsel, Startkarte des Editors). Seit 05.11. nachmittags stehen alle Plätze dort, <code>L_AshWorld</code> wird für U3a nicht mehr gebraucht. Beim Play wie in U2 <b>„Play in Editor“</b> klicken. Vom PlayerStart aus liegt das Schild „1 Timber Wall“ mit der Werkbank 8 m geradeaus. Die Plätze 2 bis 6 folgen in einer Reihe nach rechts, je 9 m. Links von Platz 1, 15 m entfernt, steht die Welt-Ecke „Gather, Fire, Animals“ mit Bäumen, Fels, Steinen, Beerenstrauch, Baumstamm, Lagerfeuer, Wildschwein und Huhn. Die Gegenstände liegen in Reihen auf dem Boden, weil gesetzte Kisten beim Start leer werden. Die alten Spielstände liegen beiseite, damit die Startausrüstung neu greift und Gebautes nicht auf der falschen Karte erscheint. Die Punkte L1 bis L7 gehören zu Ladebildern, Menü-Siegel und Funk.</p>
     <p id="status">Speicher wird verbunden …</p>
   </section>
   <div class="stats" id="stats"></div>
@@ -52,8 +52,8 @@ code{font-family:var(--f-mono);font-size:.82em;overflow-wrap:anywhere}
 const P=[
 ["p1","Start","Play, Inventar öffnen.","Nur eine Torch ist da, keine UMPS-Sachen (Sturmgewehr, Bandage, Rucksack)."],
 ["p2","Platz 2 Resources","Auf dem Boden Oak Wood, Stick und Fiber ansehen und mit E aufheben.","Englischer Name, Ash-Symbol im Inventar, gleiche Sachen stapeln sich."],
-["p3","Welt","Einen liegenden Baumstamm (Wood Log), einen Beerenstrauch und einen Stein am Boden aufheben.","Es kommen Wood, Wild Berries und Stone mit Ash-Symbol, keine UMPS-Rohstoffe."],
-["p4","Platz 3 Tools and Weapons","Stone Hatchet und Stone Pickaxe aufheben, in die Schnellleiste legen, einen Baum und einen Felsen schlagen.","Beil und Hacke liegen in der Hand und arbeiten. Aus dem Baum kommt Wood, aus dem Felsen Stone."],
+["p3","Welt-Ecke Gather, Fire, Animals","Den liegenden Baumstamm (Wood Log), den Beerenstrauch und einen der zwei Steine vor dem Schild aufheben.","Es kommen Wood, Wild Berries und Stone mit Ash-Symbol, keine UMPS-Rohstoffe."],
+["p4","Platz 3 Tools and Weapons","Stone Hatchet und Stone Pickaxe aufheben, in die Schnellleiste legen, in der Welt-Ecke einen der zwei Bäume und den Felsen schlagen.","Beil und Hacke liegen in der Hand und arbeiten. Aus dem Baum kommt Wood, aus dem Felsen Stone."],
 ["p5","Platz 3: Bogen","Bow und Wooden Arrow aufheben, Bogen in die Hand, zielen und schießen.","Der Bogen schießt die Wooden Arrows."],
 ["p6","Platz 4 Clothing","Linen Shirt aufheben, im Inventar anklicken.","Ash-Symbol und Name stimmen. Es gibt nur Teilen und Wegwerfen, kein Anlegen (das kommt in U5)."],
 ["p7","Platz 5 Food and Potions","Je eins essen bzw. trinken: Cooked Meat, Raw Meat, Healing Potion.","Cooked Meat füllt Hunger, Raw Meat kostet etwas Leben, Healing Potion füllt Leben."],
@@ -63,15 +63,15 @@ const P=[
 ["p11","Speichern","Etwas aufheben, Play beenden, wieder Play.","Der aufgehobene Gegenstand ist noch im Inventar."],
 ["p3b","Neu: Platz 2 Steine","Die zwei Steine rechts neben den Reihen an Platz 2 aufheben (nachgelegt am 05.11.).","Es kommt Stone mit Ash-Symbol."],
 ["p5b","Neu: Bogen nach dem Fix","Bow in die Hand, Wooden Arrows im Inventar, schießen. Danach einen geschossenen Pfeil aufheben.","Der Bogen schießt, der aufgehobene Pfeil kommt als Wooden Arrow zurück."],
-["p12","Neu: Lagerfeuer","Raw Meat ins Lagerfeuer legen, Feuer an.","Es wird Cooked Meat."],
-["p13","Neu: Tiere","Ein Wildschwein oder Huhn töten.","Es fällt Raw Meat mit Ash-Symbol, kein Raw Pork oder Raw Chicken Meat."],
+["p12","Neu: Lagerfeuer (Welt-Ecke)","Raw Meat ins Lagerfeuer in der Welt-Ecke legen, Feuer an.","Es wird Cooked Meat."],
+["p13","Neu: Tiere (Welt-Ecke)","Das Wildschwein oder das Huhn hinter der Welt-Ecke töten (Bow oder Sword von Platz 3).","Es fällt Raw Meat mit Ash-Symbol, kein Raw Pork oder Raw Chicken Meat."],
 ["L1","Standalone: Ladebildschirm","Play-Menü › „Standalone Game“.","Ladebild Wald, Archiv oder Gebirge. Kein UMPS-Demo-Bild, kein „DID YOU KNOW?“."],
 ["L2","Lobby","Nach dem Laden ins Lobby-Menü.","Ash-Siegel statt Logo, dunkler Ash-Hintergrund statt Beton, kein Funk des Kommandanten."],
 ["L3","Spielstand wählen","Lobby › Spiel starten oder laden.","Das Bild in Spielstand und Kartenwahl ist Ash-Key-Art."],
 ["L4","Beitritt","Ins Spiel starten.","Kein „Commander, I am back online!“, kein Funk-Ton."],
 ["L5","Pause","In der Welt Esc drücken (nur im Standalone).","Pause-Menü mit Siegel und Ash-Hintergrund."],
 ["L6","Koop: Funk","Play mit 2 Spielern, Listen Server.","Auch der Gast hört beim Beitritt keinen Funk."],
-["K1","Standalone: Neue Welt","Lobby › Start › im Spielstand-Fenster „Ash Test World“ wählen.","Die Welt L_AshTests lädt (seit 05.11. neue Kopie der UMPS-Demo-Karte, ohne die Plätze 1 bis 6). Der Eintrag „Testing Hub“ ist noch die UMPS-Demo."],
+["K1","Standalone: Neue Welt","Lobby › Start › im Spielstand-Fenster „Ash Test World“ wählen.","Die Welt L_AshTests lädt (die neue Testinsel mit den Plätzen 1 bis 6). Der Eintrag „Testing Hub“ ist noch die UMPS-Demo."],
 ["K2","Lobby: Tutorial","Im Lobby-Menü den Tutorial-Knopf drücken, falls er sichtbar ist.","Es öffnet L_AshTests statt der UMPS-Demo."],
 ["K3","Pause: Link","In der Welt Esc, alle Knöpfe des Pause-Menüs ansehen.","Kein Knopf öffnet eine Dreamrise-Seite."],
 ["L7","Fallschirm","Beitritt in der Testwelt, danach von einem Hang springen.","Kein Absprung, kein Fallschirm, der Spieler steht am PlayerStart. Der Schirm geht nur mit dem Gegenstand „Parachute“ auf, den die Startausrüstung nicht mehr gibt."],
