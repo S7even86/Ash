@@ -122,6 +122,7 @@ Spalten: `bereich`, `ash_widget`, `vorgabe`, `schritt`, `ersetzt_umps`, `umps_qu
 - Commit: `s7games/Ash`.
 
 ### Schritt 9: Große Karte (§4)
+- **Aufbau nach S7even 05.11. abends** (Seite „Ash Karte“ https://claude.ai/artifact/Y9b468n7Dktsm7TKHLA3jm, Fassung „Karte groß, Legende mit Häkchen“): Fenster-Ring oben (Karte aktiv), Karte groß links (Pergament, Wappen-Marker, Mitspieler grün mit Namen, Grab, Questziel-Kreis, eigene Marker, Zoom + / − und Rad, Maßstab unten rechts). Rechts (25 %) oben die **Legende mit Häkchen** (Orte, Lager, Mitspieler, Grab, Questziel, Eigene Marker) zum Ein- und Ausblenden, darunter der gewählte Eintrag mit Wappen, Name, Art und Entfernung, Kurztext, drei Kurzinfos und den Knöpfen Ziel setzen (F) · Marker setzen (Leertaste). Keine Liste mehr (ersetzt Fassung 2 links). Schnellleiste unten wie in allen Fenstern, Esc zurück.
 - Schritte:
   - Pergament-Stil, Marker aus `BPC_MissionComponent` (`Add Bigmap Marker`, `Add Custom Marker`).
   - Mitspieler grün, Grab als letzter Tod, Legende mit Häkchen, Leertaste setzt einen Marker, M schließt.

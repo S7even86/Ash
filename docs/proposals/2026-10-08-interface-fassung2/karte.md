@@ -1,5 +1,7 @@
 # Nacharbeit Karte (Fassung 2) – Festlegungen S7even 08.10. (Vormittag), abgenommen „passt“
 
+**Fassung 3 für U4b auf UMPS (S7even 05.11.2026):** Karte groß, rechts Legende mit Häkchen und darunter der gewählte Eintrag; die Liste links entfällt; Tasten an den Knöpfen, Marker setzen mit der Leertaste. Einzelheiten in den U4b-Schritten, Schritt 9.
+
 Vorschau (verbindlich): `docs/tests/seiten/ash-karte-vorschau.html` (Artifact Lp3cgxXwgBLWqiHRLaPCUe; #ort, #mate), Bild
 `docs/tests/bilder/interface/vorgabe/karte-v2-vorschau.png`. Rahmen/Ring aus „Inventar Fassung 2“; Kartenlogik aus Task 4 (`WBP_AshMapView`,
 `WBP_AshMapPlace`, `MI_AshMapParchment`, Tags AshFlag/AshGrave/AshQuestTarget, `DT_AshPlaces`, Maßstab aus OrthoWidth).
