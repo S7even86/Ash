@@ -5,8 +5,8 @@ from editor_toolset.toolsets.blueprint import BlueprintTools as BT
 TAG = "ASH-WPIN"
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor(): raise SystemExit("Play läuft")
 TROCKEN = "--trocken" in sys.argv
-MUSTER = re.compile(r"(?i)umse|umsp|dreamrise|ultimate multiplayer|fab\.com/sellers")
-for p in ["/Game/Ash/UI/Lobby/W_LobbyMenu", "/Game/Ash/UI/W_Promo", "/Game/Ash/UI/W_Watermark", "/Game/Ash/UI/W_PauseMenu"]:
+MUSTER = re.compile(r"(?i)umse|umsp|dreamrise|ultimate multiplayer|fab\.com/sellers|dreamrise\.ai")
+for p in ["/Game/Ash/UI/Lobby/W_LobbyMenu", "/Game/Ash/UI/W_Promo", "/Game/Ash/UI/W_Watermark", "/Game/Ash/UI/Mission/W_PauseMenu"]:
     bp = unreal.load_asset(p)
     treffer = []
     for g in BT.list_graphs(bp):
