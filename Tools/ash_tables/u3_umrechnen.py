@@ -81,7 +81,12 @@ def vorlage(k):
     if "Items.Weapon" in t: return "Sword"
     return "Wood"
 
-SLOT = {"Head": "Head", "Body": "Chest", "Legs": "Legs", "Feet": "Feet", "Hands": "Chest", "Back": "Backpack"}
+SLOT = {"Head": "Head", "Body": "Chest", "Legs": "Legs", "Pants": "Legs", "Feet": "Feet", "Hands": "Vest", "Back": "Backpack"}   # Hände: kein eigener Platz, Weste ist am Start leer
+# Bis U5 Grundkörper als Platzhalter (S7even 05.11.: „Ja, Grundkörper“), sonst blendet Anziehen Oberkörper/Beine aus
+K = "/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/UE5/"
+GRUND = {s: '((Male, "%s%s.%s"),(Female, "%s%s.%s"),(Metahuman, None))' % (K, m, m.rsplit("/", 1)[1], K, f, f.rsplit("/", 1)[1])
+         for s, m, f in (("Chest", "Male/Torso/SK_M_Torso_01", "Female/Torso/SK_F_Torso_01"),
+                         ("Legs", "Male/Bottom/SK_M_Bottom_01", "Female/Bottom/SK_F_Bottom_01"))}
 ESRPG = "/Game/EasySurvivalRPG"
 def pfad(s):
     m = re.search(r"'(/Game/[^']+)'", s)
@@ -114,6 +119,8 @@ def ash_zeile(k):
         a = re.sub(r"Armor to Add=\w+", "Armor to Add=" + SLOT.get(slot[1] if slot else "Body", "Chest"), a)
         a = re.sub(r"Armor Mesh=\(.*?\)\),Armor Protec", "Armor Mesh=(),Armor Protec", a)
         a = re.sub(r"Armor Mesh=\((\(.*?\))*\),", "Armor Mesh=(),", a)
+        platz = re.search(r"Armor to Add=(\w+)", a)[1]
+        if platz in GRUND: a = a.replace("Armor Mesh=(),", "Armor Mesh=%s," % GRUND[platz])
         a = re.sub(r"Armor Protection Percent=[\d.]+", "Armor Protection Percent=0.000000", a)
         a = re.sub(r"Hide Mesh=[^,]*,", "Hide Mesh=,", a)
         a = re.sub(r"(Temperature|Weight) to Add=[\d.]+", r"\1 to Add=0.000000", a)
