@@ -1,6 +1,6 @@
 # Handtest U3a „Gegenstände“
 
-Projekt `H:\ASH`, Editor-Startkarte `L_AshTests`. Plan: [U3](../superpowers/plans/2026-11-05-u3-umrechnung.md). Seite mit Urteils-Knöpfen: siehe STAND. Urteile: passt / falsch / später.
+Projekt `H:\ASH`, Karte `L_AshWorld` (alte `L_AshTests`, umbenannt 05.11.). Plan: [U3](../superpowers/plans/2026-11-05-u3-umrechnung.md). Seite mit Urteils-Knöpfen: siehe STAND. Urteile: passt / falsch / später.
 
 Vorweg: Der alte Spielstand aus dem U2-Handtest liegt als `Saved/SaveGames/DefaultServerSave.sav.u2_beiseite` daneben, damit die Startausrüstung neu greift. Beim Play fragt Unreal wie in U2 nach (Fehler in `BP_AIBase` aus dem Original-UMPS): **„Play in Editor“** klicken. Die Plätze 2 bis 6 liegen vom Schild „1 Timber Wall“ aus in einer Reihe nach rechts, je 9 m. Die Gegenstände liegen in Reihen auf dem Boden, weil gesetzte UMPS-Kisten beim Start leer werden.
 
@@ -28,7 +28,7 @@ Dazu Ladebilder, Menü-Siegel und Funk ([Schrittliste](../superpowers/plans/2026
 | L4 | Beitritt | Ins Spiel starten | Kein „Commander, I am back online!“, kein Funk-Ton |
 | L5 | Pause | In der Welt Esc (nur im Standalone) | Pause-Menü mit Siegel und Ash-Hintergrund |
 | L6 | Koop | Play mit 2 Spielern, Listen Server | Auch der Gast hört beim Beitritt keinen Funk |
-| K1 | Standalone, neue Welt | Lobby › Start › im Spielstand-Fenster „Ash Test World“ wählen | `L_AshTests` lädt. „Testing Hub“ ist noch die UMPS-Demo |
+| K1 | Standalone, neue Welt | Lobby › Start › im Spielstand-Fenster „Ash Test World“ wählen | `L_AshTests` lädt (neue Demo-Kopie, ohne Plätze 1–6). „Testing Hub“ ist noch die UMPS-Demo |
 | K2 | Lobby, Tutorial | Tutorial-Knopf drücken, falls sichtbar | Öffnet `L_AshTests` statt der UMPS-Demo |
 | K3 | Pause, Link | In der Welt Esc, Knöpfe ansehen | Kein Knopf öffnet eine Dreamrise-Seite |
 | L7 | Fallschirm | Beitritt in der Testwelt, danach von einem Hang springen | Kein Absprung, kein Fallschirm. Der Schirm geht nur mit dem Gegenstand „Parachute“ auf, den die Startausrüstung nicht mehr gibt |
