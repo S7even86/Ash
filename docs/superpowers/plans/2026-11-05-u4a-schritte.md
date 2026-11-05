@@ -73,6 +73,7 @@ Alle 66 `WBP_Ash*` aus G:\Game stehen in der Liste, dazu die vier Fenster, die n
   - `WBP_AshItemSlot` mit Ziehen (`SERVER Swap Items`), Teilen (`SERVER Split Stack`), Fallenlassen (`SERVER Drop Item`) und Benutzen (`SERVER Use Item`).
   - Tooltip, Filter und Suche, Wertekasten, Figur mit den Ausrüstungsplätzen nach Frage 3 (`SERVER Apply Armor`, `CLIENT Update Armor`).
   - Für Nässe und Müdigkeit ist Platz vorgesehen, aber ausgeblendet.
+  - Aufbau nach Fassung 3 (S7even 05.11., [Vorgabe](../../proposals/2026-10-08-interface-fassung2/inventar.md) Abschnitt „Fassung 3“): links Rucksack und „In der Nähe“ (`W_NearbyLoot`-Daten), Mitte echte Figur (Render-Ziel wie `W_ArmorPanel`), rechts Name und Werte; Knöpfe Fallenlassen, Alles fallenlassen, Zerstören, Sortieren; Aufklappmenü per Rechtsklick (`W_Inventory_ItemOptions`).
 - Prüfung:
   - Ziehen, Teilen, Fallenlassen und Benutzen bei Gastgeber und Gast mit Network Emulation „Average“. Nichts springt oder verdoppelt sich.
   - Ausrüstung an und ab, die Werte ändern sich.

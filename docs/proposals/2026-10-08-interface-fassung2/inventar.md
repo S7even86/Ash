@@ -1,5 +1,16 @@
 # Nacharbeit Inventar (Fassung 2) – Festlegungen S7even 08.10. (Vormittag), abgenommen „passt erstmal soweit“
 
+## Fassung 3 für U4a auf UMPS (S7even 05.11.2026, abgenommen; ersetzt §2 unten, §1 Kopfzeile bleibt)
+Drei Runden auf der Seite „Ash Inventar“ (https://claude.ai/artifact/MgPbCMcaoGLTjzTSzPrT75, Fassung „Endfassung mit Aufklappmenü“). Logik bleibt bei UMPS (`BPC_PlayerInventoryComponent`, nur Server-Befehle ändern Daten), Fenster als Inhalt der UMPS-Hülle `W_Inventory` (Weg A).
+- **Raster:** Fenster 5 % Rand links und rechts, oben 12 %, unten 9 %; drei Spalten 31 % · Rest · 24 %, Abstand 1,6 %; dunkle Kästen wie Fassung 2.
+- **Links oben, Rucksack:** Kopf „Rucksack · 14 / 60 kg“, Filterzeile (Alle, Werkzeuge, Waffen, Kleidung, Nahrung, Material, Bauteile) und Suche, Raster 5 Spalten, darunter vier Knöpfe **Fallenlassen · Alles fallenlassen (Rückfrage, Shift+G) · Zerstören (Rückfrage, Entf) · Sortieren (F)**, darunter Gewichtsleiste und Münzen.
+- **Links unten, In der Nähe:** Liste der Gegenstände am Boden aus der UMPS-Beute in der Nähe, Klick nimmt einen, **T nimmt alle**; Fallengelassenes erscheint dort sofort.
+- **Mitte:** echte Figur statt Umriss (UMPS-Render wie `W_ArmorPanel`), Plätze links Kopf, Brust, Hände, Beine, Füße, rechts Rucksack und **Schild** (Schild-Platz neu, S7even 05.11.); Halskette und Ringe entfallen vorerst.
+- **Rechts:** Spielername, Leben und Ausdauer mit Zahl, darunter alle Werte mit Symbol: Hunger, Durst, Temperatur, Gift, Schadensminderung, Kälteschutz.
+- **Aufklappmenü per Rechtsklick** (UMPS `W_Inventory_ItemOptions` im Ash-Aussehen): Ausrüsten (Enter), Teilen (Shift), Reparieren (R), Zerlegen (X), Fallenlassen (G), Zerstören (Entf, rot). Tooltip beim Überfahren wie Fassung 2.
+- **Fußzeile:** Enter Benutzen · Rechtsklick Menü · Shift+G Alles fallenlassen · T Alle nehmen · F Sortieren · Q/E Reiter · Esc Zurück.
+- Herstellen bleibt ein eigener Reiter, nicht im Inventar (UMPS-Dreiteilung abgelehnt).
+
 Vorschau (verbindlich für Anordnung und Optik): `docs/tests/seiten/ash-inventar-vorschau.html` (Artifact 9VJq3nQtsryocZqi7skBZ6),
 Bild `docs/tests/bilder/interface/vorgabe/inventar-v2-vorschau.png`. Grundlage bleibt Vorschlag 17 (`vorgabe/inventar-17.png`).
 Gebaut wurde in Task 4 (`Tools/setup_windows.py`, `Tools/add_windows.mjs`, `WBP_AshWindowFrame`, `WBP_AshFigure`, `WBP_AshCharacterValues`).
