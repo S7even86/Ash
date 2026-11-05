@@ -101,8 +101,7 @@ Alle 66 `WBP_Ash*` aus G:\Game stehen in der Liste, dazu die vier Fenster, die n
 
 ### Schritt 7: HUD und Schnellleiste (Aufgabe 7)
 - Schritte:
-  - Lebensleiste und Ausdauer.
-  - Statuskreise für Hunger, Durst und Temperatur.
+  - Lebensanzeige nach HUD-Vorgabe §1a (S7even 05.11.): Siegel, Lebens- und Ausdauerlinie, Rauten statt Statuskreise.
   - Zustände aus `DT_CharacterEffects`.
   - Kompass und Zeit/Wetter.
   - Quest-Block aus `BPC_MissionComponent`.

@@ -39,6 +39,22 @@ Maße in % der Bildschirmbreite (bei 1920 px: 1 % = 19,2 px). Alle Werte sind St
 Frei bleiben: die Bildmitte (außer Zielpunkt/Hinweis/Gegner), der Streifen zwischen Gruppe und Log links, der
 Bereich zwischen angeheftetem Rezept und Werkzeugkasten rechts.
 
+### 1a. Lebensanzeige für U4a (S7even 05.11.2026, ersetzt die Zeilen Siegel, Lebensleiste, Ausdauer, Statuskreise und Zustände oben)
+
+Gewählt nach acht Runden auf der Seite „Ash Lebensanzeige“ (https://claude.ai/artifact/PhPC9QhQBxtmYymyZ3taZs, Fassung „Endfassung“, Notiz „mehr Glimmen bei Gefahr, sonst passt es“). Werte aus `BPC_PlayerStatsComponent`.
+
+| Teil | Position und Größe | Farbe | Sichtbar |
+|---|---|---|---|
+| Siegel | links 2 %, oben 4 %, Ø 4,4 % | Konzept-Siegel A | immer; glimmt kräftig (Schein 1,6 %, pulst 1,4 s) in der Farbe der Gefahr bei Blutung, Gift, Kälte, Hitze oder einem Wert ≤ 25 |
+| Lebenslinie | 0,9 % rechts vom Siegel, 15 % × 0,46 %, goldene Endkappe 0,08 % | `#C8382C`, Trefferspur `#EFE9DC` 78 %, zieht 0,7 s nach | immer; Zahl 0,72 % Oswald rechts daneben |
+| Ausdauerlinie | darunter, 11,7 % × 0,3 %, Endkappe | `#D9B24A` | immer, keine Zahl |
+| Rauten | Reihe unter den Linien, je 1,6 %, Abstand 1 %, Zahl 0,7 % darunter | Hunger `#B8933C`, Durst `#4F8FD0`, Kälte `#6FB4E8`, Hitze `#E08A3A`, Gift `#8FB36A`, Luft `#9FD3E6`; Füllung = Stand | Hunger oder Durst < 50, Temperatur < 5 °C oder > 32 °C, Gift > 0, Luft nur unter Wasser; pulst ab ≤ 25; Ein- und Ausblenden 0,4 s |
+| Zustände | hinter den Rauten, feiner Trennstrich, je Ø 1,75 % | Farbe des Zustands | solange er wirkt |
+
+- Kein Gewicht, kein Schaden, keine Rüstung im HUD (S7even 05.11.); sie stehen im Inventar unter der Figur.
+- Ausdauer nicht an der Figur (S7even 05.11.). Keine Statuskreise mehr, Müdigkeit kommt ab U6 als Raute.
+- Die Zahl am Leben liegt mit 0,72 % bewusst unter der Untergrenze aus §3 (0,8 %), weil die Zahlen kleiner sein sollen.
+
 ## 2. Dichte
 
 - **Voll** (Standard): alles oben.
