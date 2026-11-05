@@ -1,0 +1,259 @@
+aktion,station,stationsname,klasse,name,inhalt,grund,x,y,z,id
+raus,Gelände,,BP_CarSpawner_C,BP_CarSpawner,,Fahrzeug/Hubschrauber,-1172,93,175,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_CarSpawner_C_1
+raus,Gelände,,BP_Environmental_Barrel_02_C,BP_Environmental_Barrel_11,SM_OilBarrel,Ölfass aus Blech,-1618,56,138,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_02_C_16
+raus,Gelände,,BP_Environmental_Barrel_02_C,BP_Environmental_Barrel_3,SM_OilBarrel,Ölfass aus Blech,-7265,4426,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_02_C_3
+raus,Gelände,,BP_Environmental_Barrel_02_C,BP_Environmental_Barrel_4,SM_OilBarrel,Ölfass aus Blech,-8046,156,79,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_02_C_5
+raus,Gelände,,BP_Environmental_Barrel_02_C,BP_Environmental_Barrel_5,SM_OilBarrel,Ölfass aus Blech,440,-1362,112,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_02_C_2
+raus,Gelände,,BP_Environmental_Barrel_02_C,BP_Environmental_Barrel_6,SM_OilBarrel,Ölfass aus Blech,458,-6440,1181,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_02_C_6
+raus,Gelände,,BP_Environmental_Barrel_02_C,BP_Environmental_Barrel_7,SM_OilBarrel,Ölfass aus Blech,4766,-4769,888,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_02_C_8
+raus,Gelände,,BP_Environmental_Barrel_02_C,BP_Environmental_Barrel_8,SM_OilBarrel,Ölfass aus Blech,3588,-1469,152,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_02_C_10
+raus,Gelände,,BP_Environmental_Barrel_C,BP_Environmental_Barrel10,SM_OilBarrel,Ölfass aus Blech,-1607,153,134,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_C_21
+raus,Gelände,,BP_Environmental_Barrel_C,BP_Environmental_Barrel2,SM_OilBarrel,Ölfass aus Blech,-8102,224,80,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_C_3
+raus,Gelände,,BP_Environmental_Barrel_C,BP_Environmental_Barrel3,SM_OilBarrel,Ölfass aus Blech,-7008,-45,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_C_2
+raus,Gelände,,BP_Environmental_Barrel_C,BP_Environmental_Barrel5,SM_OilBarrel,Ölfass aus Blech,391,-6343,1177,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_C_6
+raus,Gelände,,BP_Environmental_Barrel_C,BP_Environmental_Barrel6,SM_OilBarrel,Ölfass aus Blech,-1067,-5038,979,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_C_8
+raus,Gelände,,BP_Environmental_Barrel_C,BP_Environmental_Barrel7,SM_OilBarrel,Ölfass aus Blech,5424,-4170,811,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_C_10
+raus,Gelände,,BP_Environmental_Barrel_C,BP_Environmental_Barrel8,SM_OilBarrel,Ölfass aus Blech,3751,-1764,161,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_C_12
+raus,Gelände,,BP_Environmental_Barrel_C,BP_Environmental_Barrel9,SM_OilBarrel,Ölfass aus Blech,4945,-430,300,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_C_14
+raus,Gelände,,BP_Environmental_RoadSign_01_C,BP_Environmental_RoadSign_01,T_RoadSign_01,Straßenschild,-7096,5042,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_RoadSign_01_C_3
+raus,Gelände,,BP_Environmental_RoadSign_01_C,BP_Environmental_RoadSign_2,T_RoadSign_01,Straßenschild,-8080,-1679,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_RoadSign_01_C_1
+raus,Gelände,,BP_Environmental_RoadSign_01_C,BP_Environmental_RoadSign_6,T_RoadSign_01,Straßenschild,3851,-6218,1074,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_RoadSign_01_C_2
+raus,Gelände,,BP_Environmental_RoadSign_02_C,BP_Environmental_RoadSign_02,T_RoadSign_02,Straßenschild,-8328,5229,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_RoadSign_02_C_1
+raus,Gelände,,BP_Environmental_RoadSign_02_C,BP_Environmental_RoadSign_3,T_RoadSign_02,Straßenschild,-7832,5701,170,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_RoadSign_02_C_2
+raus,Gelände,,BP_Environmental_RoadSign_02_C,BP_Environmental_RoadSign_4,T_RoadSign_02,Straßenschild,-7133,208,93,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_RoadSign_02_C_3
+raus,Gelände,,BP_Environmental_RoadSign_02_C,BP_Environmental_RoadSign_5,T_RoadSign_02,Straßenschild,2233,225,112,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_RoadSign_02_C_4
+raus,Gelände,,BP_GasSource_C,BP_GasSource,SM_FuelTank,Treibstofftank,-382,1525,261,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_GasSource_C_1
+raus,Gelände,,BP_GasSource_C,BP_GasSource2,SM_FuelTank,Treibstofftank,-382,1184,261,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_GasSource_C_2
+raus,Gelände,,BP_ItemSpawner_C,BP_ItemSpawner102,GasTank,moderner Gegenstand,-680,1328,195,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_103
+raus,Gelände,,BP_ItemSpawner_C,BP_ItemSpawner103,Tire,moderner Gegenstand,-679,1382,182,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_104
+raus,Gelände,,BP_ItemSpawner_C,BP_ItemSpawner104,CarWrench,moderner Gegenstand,-729,1357,175,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_105
+raus,Gelände,,BP_LootSpawner_WeaponBox_C,BP_LootSpawner_WeaponBox,SM_LootCrate02,Militär-Waffenkiste,435,7120,68,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_LootSpawner_WeaponBox_C_1
+raus,Gelände,,BP_LootSpawner_WeaponBox_C,BP_LootSpawner_WeaponBox2,SM_LootCrate02,Militär-Waffenkiste,795,6285,95,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_LootSpawner_WeaponBox_C_2
+raus,Gelände,,BP_LootSpawner_WeaponBox_C,BP_LootSpawner_WeaponBox3,SM_LootCrate02,Militär-Waffenkiste,-7325,-2283,98,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_LootSpawner_WeaponBox_C_3
+raus,Gelände,,StaticMeshActor,SM_Real_Dumpster,SM_Dumpster,Müllcontainer,-8140,5644,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_55
+raus,Gelände,,StaticMeshActor,SM_Real_ElectricColumn,SM_ElectricColumn,Strommast,-8196,5807,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_57
+raus,Gelände,,StaticMeshActor,SM_Real_ElectricColumn2,SM_ElectricColumn,Strommast,-7056,-21,87,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_27
+raus,Gelände,,StaticMeshActor,SM_Real_ElectricColumn_02,SM_ElectricColumn_02,Strommast,-6907,5439,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_168
+raus,Gelände,,StaticMeshActor,SM_Real_ElectricColumn_3,SM_ElectricColumn_02,Strommast,5637,8085,189,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_281
+raus,Gelände,,StaticMeshActor,SM_Real_FuelTank,SM_FuelTank,Treibstofftank,-6894,4663,247,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_69
+raus,Gelände,,StaticMeshActor,SM_Real_MilitaryTent,SM_MilitaryTent,Militärzelt,-7136,5632,208,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_133
+raus,Gelände,,StaticMeshActor,SM_Real_MilitaryTent2,SM_MilitaryTent,Militärzelt,618,7539,294,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_265
+raus,Gelände,,StaticMeshActor,SM_Real_MilitaryTent_02,SM_MilitaryTent_02,Militärzelt,-7211,-1991,99,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_22
+raus,Gelände,,StaticMeshActor,SM_Real_MilitaryTent_3,SM_MilitaryTent_02,Militärzelt,502,6242,102,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_272
+raus,Gelände,,StaticMeshActor,SM_Real_OilBarrel,SM_OilBarrel,Ölfass aus Blech,-4240,1963,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_21
+raus,Gelände,,StaticMeshActor,SM_Real_TireStack,SM_TireStack,Reifenstapel,-5031,1986,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_26
+raus,Gelände,,StaticMeshActor,SM_Real_TireStack4,SM_TireStack,Reifenstapel,-7086,4947,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_107
+raus,Gelände,,StaticMeshActor,SM_Real_TireStack5,SM_TireStack,Reifenstapel,-7442,5535,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_145
+raus,Gelände,,StaticMeshActor,SM_Real_TireStack6,SM_TrashCan_01,Blech-Mülltonne,-8140,4778,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_158
+raus,Gelände,,StaticMeshActor,SM_Real_TireStack7,SM_TireStack,Reifenstapel,-6961,-1626,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_24
+raus,Gelände,,StaticMeshActor,SM_Real_TrashCan_01,SM_TrashCan_01,Blech-Mülltonne,-6778,4050,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_75
+raus,Gelände,,StaticMeshActor,SM_Real_TrashCan_2,SM_TrashCan_01,Blech-Mülltonne,-8554,173,89,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_31
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence10,SM_WireFence,Maschendrahtzaun,-6746,4606,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_164
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence11,SM_WireFence,Maschendrahtzaun,-6746,4932,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_165
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence12,SM_WireFence,Maschendrahtzaun,-6567,266,197,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_33
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence13,SM_WireFence,Maschendrahtzaun,-6567,-61,197,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_37
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence16,SM_WireFence,Maschendrahtzaun,-6567,-1037,197,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_40
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence17,SM_WireFence,Maschendrahtzaun,-6567,-1363,197,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_47
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence18,SM_WireFence,Maschendrahtzaun,-6567,-712,197,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_54
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence19,SM_WireFence,Maschendrahtzaun,-6567,-385,197,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_56
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence2,SM_WireFence,Maschendrahtzaun,-8449,5010,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_147
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence20,SM_WireFence,Maschendrahtzaun,-7105,-3585,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_58
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence21,SM_WireFence,Maschendrahtzaun,-7431,-3588,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_59
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence22,SM_WireFence,Maschendrahtzaun,-6780,-3582,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_60
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence23,SM_WireFence,Maschendrahtzaun,-8407,-3596,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_61
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence24,SM_WireFence,Maschendrahtzaun,-8083,-3594,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_62
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence25,SM_WireFence,Maschendrahtzaun,-7756,-3591,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_63
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence26,SM_WireFence,Maschendrahtzaun,-6567,-2340,197,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_74
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence27,SM_WireFence,Maschendrahtzaun,-6567,-2666,197,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_77
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence28,SM_WireFence,Maschendrahtzaun,-6567,-2015,197,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_79
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence29,SM_WireFence,Maschendrahtzaun,-6567,-1688,197,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_80
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence3,SM_WireFence,Maschendrahtzaun,-8449,4685,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_148
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence30,SM_WireFence,Maschendrahtzaun,-6567,-3642,197,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_81
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence31,SM_WireFence,Maschendrahtzaun,-6567,-3317,197,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_82
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence33,SM_WireFence,Maschendrahtzaun,-8727,-3595,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_132
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence36,SM_WireFence,Maschendrahtzaun,-5745,1879,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_141
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence37,SM_WireFence,Maschendrahtzaun,-5430,1879,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_142
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence38,SM_WireFence,Maschendrahtzaun,-5114,1879,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_143
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence39,SM_WireFence,Maschendrahtzaun,-4799,1879,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_144
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence40,SM_WireFence,Maschendrahtzaun,-4484,1879,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_146
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence41,SM_WireFence,Maschendrahtzaun,-4169,1879,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_152
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence42,SM_WireFence,Maschendrahtzaun,-3853,1879,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_153
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence43,SM_WireFence,Maschendrahtzaun,-3538,1879,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_155
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence44,SM_WireFence,Maschendrahtzaun,-3223,1879,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_156
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence45,SM_WireFence,Maschendrahtzaun,-2909,1879,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_157
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence46,SM_WireFence,Maschendrahtzaun,-2525,1880,201,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_88
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence47,SM_WireFence,Maschendrahtzaun,-2210,1880,201,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_89
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence48,SM_WireFence,Maschendrahtzaun,-1895,1880,201,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_90
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence49,SM_WireFence,Maschendrahtzaun,-1580,1880,201,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_91
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence52,SM_WireFence,Maschendrahtzaun,-664,1880,202,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_96
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence53,SM_WireFence,Maschendrahtzaun,-369,1880,202,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_99
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence54,SM_WireFence,Maschendrahtzaun,-73,1880,202,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_100
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence55,SM_WireFence,Maschendrahtzaun,223,1880,202,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_102
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence57,SM_WireFence,Maschendrahtzaun,1533,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_116
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence58,SM_WireFence,Maschendrahtzaun,1850,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_117
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence59,SM_WireFence,Maschendrahtzaun,2165,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_118
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence60,SM_WireFence,Maschendrahtzaun,2479,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_120
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence61,SM_WireFence,Maschendrahtzaun,2794,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_121
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence62,SM_WireFence,Maschendrahtzaun,3110,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_122
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence63,SM_WireFence,Maschendrahtzaun,3425,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_123
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence64,SM_WireFence,Maschendrahtzaun,3740,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_124
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence65,SM_WireFence,Maschendrahtzaun,4055,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_125
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence66,SM_WireFence,Maschendrahtzaun,4370,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_320
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence67,SM_WireFence,Maschendrahtzaun,4686,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_321
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence68,SM_WireFence,Maschendrahtzaun,5001,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_326
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence69,SM_WireFence,Maschendrahtzaun,5316,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_328
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence7,SM_WireFence,Maschendrahtzaun,-6746,3955,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_161
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence70,SM_WireFence,Maschendrahtzaun,5631,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_329
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence71,SM_WireFence,Maschendrahtzaun,5947,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_342
+raus,Gelände,,StaticMeshActor,SM_Real_WireFence9,SM_WireFence,Maschendrahtzaun,-6746,4280,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_163
+raus,Gelände,,StaticMeshActor,SM_RoadBlock,SM_RoadBlock,Straßensperre,-6975,4297,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_16
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner2,Makarov,moderner Gegenstand,-8453,2615,175,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_3
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner3,Magnum,moderner Gegenstand,-8453,2651,175,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_4
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner4,Magazine_PistolExtended,moderner Gegenstand,-8399,2672,145,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_5
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner5,PistolAmmo,moderner Gegenstand,-8432,2647,174,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_6
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner6,Scope_Holo,moderner Gegenstand,-8399,2622,145,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_7
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner61,Shotgun,moderner Gegenstand,-8472,2828,175,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_61
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner62,RocketLauncher,moderner Gegenstand,-8454,2754,177,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_62
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner63,Rocket,moderner Gegenstand,-8435,2729,175,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_63
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner64,ShotgunShells,moderner Gegenstand,-8435,2824,174,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_64
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner65,RifleAmmo,moderner Gegenstand,-8435,2920,174,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_65
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner66,AK47,moderner Gegenstand,-8464,2928,174,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_66
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner67,Scar,moderner Gegenstand,-8468,2961,175,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_67
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner68,Thompson,moderner Gegenstand,-8461,3018,175,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_68
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner69,GreaseGun,moderner Gegenstand,-8467,3058,175,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_69
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner70,Addon_Laser,moderner Gegenstand,-8392,2940,144,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_70
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner71,Addon_Flashlight,moderner Gegenstand,-8395,2983,143,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_71
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner72,Barrel_Silencer,moderner Gegenstand,-8395,3020,143,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_72
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner73,Scope_Acog,moderner Gegenstand,-8395,3074,146,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_73
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner74,Grenade,moderner Gegenstand,-8395,2859,147,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_74
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner75,Smoke,moderner Gegenstand,-8395,2826,147,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_75
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner76,Molotov,moderner Gegenstand,-8395,2780,147,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_76
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner77,Flashbang,moderner Gegenstand,-8395,2746,147,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_77
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner78,AWP,moderner Gegenstand,-8469,3152,175,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_78
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner79,SniperAmmo,moderner Gegenstand,-8440,3150,172,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_79
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner82,Magazine_SniperExtended,moderner Gegenstand,-8395,3143,147,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_82
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner83,Barrel_Silencer,moderner Gegenstand,-8395,3215,143,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_83
+raus,S12,Weapons & Attachments,BP_ItemSpawner_C,BP_ItemSpawner84,Scope_Sniper,moderner Gegenstand,-8395,3297,142,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_84
+raus,S13,Perception & Suspicious System,StaticMeshActor,SM_Real_WireFence14,SM_WireFence,Maschendrahtzaun,-6567,591,197,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_38
+raus,S13,Perception & Suspicious System,StaticMeshActor,SM_Real_WireFence15,SM_WireFence,Maschendrahtzaun,-6567,917,197,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_39
+raus,S14,Limb & Gore System,StaticMeshActor,SM_Real_WireFence34,SM_WireFence,Maschendrahtzaun,-6375,1880,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_139
+raus,S14,Limb & Gore System,StaticMeshActor,SM_Real_WireFence35,SM_WireFence,Maschendrahtzaun,-6060,1879,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_140
+raus,S15,Loot & Lockpick System,BP_Environmental_Barrel_C,BP_Environmental_Barrel11,SM_OilBarrel,Ölfass aus Blech,-6460,2670,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_C_5
+raus,S15,Loot & Lockpick System,BP_Treasure_HoodRuin_02_C,BP_Treasure_HoodRuin_02,SM_CarRuin_02_Hood,Autowrack,-6788,3092,221,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Treasure_HoodRuin_02_C_1
+raus,S15,Loot & Lockpick System,BP_Treasure_TrunkRuin_02_C,BP_Treasure_TrunkRuin_02,SM_CarRuin_02_Trunk,Autowrack,-6788,2778,222,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Treasure_TrunkRuin_02_C_1
+raus,S15,Loot & Lockpick System,StaticMeshActor,SM_CarRuin_02,SM_CarRuin_02,Autowrack,-6788,2977,105,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_477
+raus,S15,Loot & Lockpick System,StaticMeshActor,SM_Real_WireFence8,SM_WireFence,Maschendrahtzaun,-6746,3628,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_162
+raus,S17,Inventory System,BP_ItemSpawner_C,BP_ItemSpawner15,Soda,moderner Gegenstand,-3833,3419,169,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_14
+raus,S17,Inventory System,BP_ItemSpawner_C,BP_ItemSpawner20,Pills,moderner Gegenstand,-3867,3372,165,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_19
+raus,S17,Inventory System,BP_ItemSpawner_C,BP_ItemSpawner21,ChocolateBar,moderner Gegenstand,-3836,3368,165,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_20
+raus,S17,Inventory System,BP_ItemSpawner_C,BP_ItemSpawner28,MetalPipe,moderner Gegenstand,-3851,3604,164,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_27
+raus,S17,Inventory System,BP_ItemSpawner_C,BP_ItemSpawner32,Grenade,moderner Gegenstand,-3856,3666,164,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_32
+raus,S17,Inventory System,BP_ItemSpawner_C,BP_ItemSpawner33,Smoke,moderner Gegenstand,-3861,3645,166,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_33
+raus,S17,Inventory System,BP_ItemSpawner_C,BP_ItemSpawner34,Flashbang,moderner Gegenstand,-3878,3670,164,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_34
+raus,S17,Inventory System,BP_ItemSpawner_C,BP_ItemSpawner50,Molotov,moderner Gegenstand,-3875,3647,165,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_50
+raus,S17,Inventory System,BP_ItemSpawner_C,BP_ItemSpawner51,C4,moderner Gegenstand,-3836,3653,165,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_51
+raus,S17,Inventory System,BP_ItemSpawner_C,BP_ItemSpawner52,C4Detonator,moderner Gegenstand,-3819,3653,165,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_52
+raus,S17,Inventory System,BP_ItemSpawner_C,BP_ItemSpawner9,Parachute,moderner Gegenstand,-3844,3158,182,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_8
+raus,S18,Buildings,BP_ItemSpawner_C,BP_ItemSpawner30,Cap,moderner Gegenstand,-3830,3741,166,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_30
+raus,S18,Buildings,BP_ItemSpawner_C,BP_ItemSpawner37,Hoodie,moderner Gegenstand,-3826,3880,163,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_37
+raus,S18,Buildings,BP_ItemSpawner_C,BP_ItemSpawner38,MilitaryShirt,moderner Gegenstand,-3826,3849,163,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_38
+raus,S18,Buildings,BP_ItemSpawner_C,BP_ItemSpawner40,GasMask,moderner Gegenstand,-3818,3791,170,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_40
+raus,S18,Buildings,BP_ItemSpawner_C,BP_ItemSpawner41,NightVision,moderner Gegenstand,-3823,3772,165,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_41
+raus,S18,Buildings,BP_ItemSpawner_C,BP_ItemSpawner42,BulletproofVest,moderner Gegenstand,-3862,3906,165,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_42
+raus,S18,Buildings,BP_ItemSpawner_C,BP_ItemSpawner43,CamoMilitaryVest,moderner Gegenstand,-3862,3879,165,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_43
+raus,S18,Buildings,BP_ItemSpawner_C,BP_ItemSpawner44,DesertMilitaryVest,moderner Gegenstand,-3862,3852,165,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_44
+raus,S18,Buildings,BP_ItemSpawner_C,BP_ItemSpawner46,Jeans,moderner Gegenstand,-3862,3824,165,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_46
+raus,S18,Buildings,BP_ItemSpawner_C,BP_ItemSpawner47,Shorts,moderner Gegenstand,-3862,3798,165,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_47
+raus,S18,Buildings,BP_ItemSpawner_C,BP_ItemSpawner48,DesertMilitaryJeans,moderner Gegenstand,-3862,3773,165,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_48
+raus,S18,Buildings,BP_ItemSpawner_C,BP_ItemSpawner49,BlackShorts,moderner Gegenstand,-3862,3747,165,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_49
+raus,S20,Vehicles & Passengers,BP_CarSpawner_C,BP_CarSpawner2,,Fahrzeug/Hubschrauber,-457,-1425,157,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_CarSpawner_C_0
+raus,S20,Vehicles & Passengers,BP_Environmental_Barrel_C,BP_Environmental_Barrel4,SM_OilBarrel,Ölfass aus Blech,394,-1275,112,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_C_4
+raus,S23,Parachute,BP_CarSpawner_C,BP_CarSpawner3,,Fahrzeug/Hubschrauber,1194,854,174,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_CarSpawner_C_2
+raus,S23,Parachute,BP_Environmental_Barrel_02_C,BP_Environmental_Barrel_10,SM_OilBarrel,Ölfass aus Blech,250,822,99,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_02_C_14
+raus,S23,Parachute,BP_Environmental_Barrel_02_C,BP_Environmental_Barrel_12,SM_OilBarrel,Ölfass aus Blech,867,500,109,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_02_C_0
+raus,S23,Parachute,BP_Environmental_Barrel_02_C,BP_Environmental_Barrel_9,SM_OilBarrel,Ölfass aus Blech,215,732,99,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_02_C_12
+raus,S23,Parachute,BP_ItemSpawner_C,BP_ItemSpawner97,Parachute,moderner Gegenstand,761,409,193,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_86
+raus,S24,Climbing,StaticMeshActor,SM_Real_WireFence50,SM_WireFence,Maschendrahtzaun,589,1883,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_104
+raus,S24,Climbing,StaticMeshActor,SM_Real_WireFence51,SM_WireFence,Maschendrahtzaun,904,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_106
+raus,S24,Climbing,StaticMeshActor,SM_Real_WireFence56,SM_WireFence,Maschendrahtzaun,1219,1882,200,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_114
+raus,S25,"Building Mode: Upgrade, Storages, Cupboards, Code-locks",BP_ItemSpawner_C,BP_ItemSpawner105,Turret,moderner Gegenstand,1838,7502,144,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_101
+raus,S25,"Building Mode: Upgrade, Storages, Cupboards, Code-locks",BP_Turret_C,BP_Turret,SM_TurretBottom;SM_TurretPart;SM_LaserBeam,Selbstschussanlage,1832,7402,88,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Turret_C_1
+raus,S28,Farming System,StaticMeshActor,SM_Real_ElectricColumn3,SM_ElectricColumn,Strommast,3733,6688,90,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_260
+raus,S29,Stat & Effect System,StaticMeshActor,Sphere4,SM_PlasticBottle,Plastikflasche,4306,3196,183,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_462
+raus,S3,Lootables & Destructables,BP_Environmental_Barrel_02_C,BP_Environmental_Barrel_02,SM_OilBarrel,Ölfass aus Blech,-8220,4197,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_02_C_1
+raus,S3,Lootables & Destructables,BP_Environmental_Barrel_02_C,BP_Environmental_Barrel_14,SM_OilBarrel,Ölfass aus Blech,-8754,4223,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_02_C_15
+raus,S3,Lootables & Destructables,BP_Environmental_Barrel_C,BP_Environmental_Barrel,SM_OilBarrel,Ölfass aus Blech,-8295,4152,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_C_1
+raus,S3,Lootables & Destructables,BP_Environmental_Barrel_C,BP_Environmental_Barrel13,SM_OilBarrel,Ölfass aus Blech,-8789,4135,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_C_13
+raus,S3,Lootables & Destructables,BP_Environmental_RoadSign_01_C,BP_Environmental_RoadSign_9,T_RoadSign_01,Straßenschild,-8865,3980,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_RoadSign_01_C_4
+raus,S3,Lootables & Destructables,BP_Environmental_RoadSign_02_C,BP_Environmental_RoadSign_8,T_RoadSign_02,Straßenschild,-8866,4081,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_RoadSign_02_C_7
+raus,S3,Lootables & Destructables,BP_LootSpawner_WeaponBox_C,BP_LootSpawner_WeaponBox4,SM_LootCrate02,Militär-Waffenkiste,-8851,4514,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_LootSpawner_WeaponBox_C_5
+raus,S3,Lootables & Destructables,BP_TreasureBase_Searchable_C,BP_TreasureBase_Searchable,SM_TrashCan_01,Blech-Mülltonne,-8802,4303,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_TreasureBase_Searchable_C_1
+raus,S3,Lootables & Destructables,StaticMeshActor,SM_Real_TireStack3,SM_TireStack,Reifenstapel,-8367,4069,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_64
+raus,S3,Lootables & Destructables,StaticMeshActor,SM_Real_WireFence4,SM_WireFence,Maschendrahtzaun,-8449,4360,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_149
+raus,S3,Lootables & Destructables,StaticMeshActor,SM_Real_WireFence5,SM_WireFence,Maschendrahtzaun,-8449,4034,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_150
+raus,S3,Lootables & Destructables,StaticMeshActor,SM_Real_WireFence6,SM_WireFence,Maschendrahtzaun,-8449,3707,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_151
+raus,S32,Zombies & Bandits,SkeletalMeshActor,SKM_Rifle,SKM_Rifle,Gewehr,6758,4528,183,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.SkeletalMeshActor_61
+raus,S32,Zombies & Bandits,SkeletalMeshActor,SKM_Rifle2,SK_AK47,Sturmgewehr,6718,4618,234,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.SkeletalMeshActor_63
+raus,S35,Leveling System,SkeletalMeshActor,SK_Hazmat,SK_Zombie_04,Zombie im Schutzanzug,8397,4071,105,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.SkeletalMeshActor_49
+raus,S4,Toxic Zone,BP_Environmental_Barrel_02_C,BP_Environmental_Barrel_13,SM_OilBarrel,Ölfass aus Blech,-10674,4486,99,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_02_C_11
+raus,S4,Toxic Zone,BP_Environmental_Barrel_C,BP_Environmental_Barrel12,SM_OilBarrel,Ölfass aus Blech,-10559,4446,99,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_Barrel_C_9
+raus,S4,Toxic Zone,BP_Environmental_RoadSign_02_C,BP_Environmental_RoadSign_7,T_RoadSign_02,Straßenschild,-10611,3517,99,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_RoadSign_02_C_5
+raus,S4,Toxic Zone,BP_ItemSpawner_C,BP_ItemSpawner90,Pills,moderner Gegenstand,-10283,4515,185,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_95
+raus,S5,Safe Zone,BP_ItemSpawner_C,BP_ItemSpawner88,Gasmask,moderner Gegenstand,-10247,4563,189,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_93
+raus,S5,Safe Zone,BP_ItemSpawner_C,BP_ItemSpawner89,NightVision,moderner Gegenstand,-10281,4547,184,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_94
+unklar,Gelände,,BP_Environmental_ExplosiveBarrel_C,BP_Environmental_ExplosiveBarrel,SM_Barrel,"Sprengfass, Modell SM_Barrel",-7069,-106,101,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_ExplosiveBarrel_C_1
+unklar,Gelände,,BP_Environmental_ExplosiveBarrel_C,BP_Environmental_ExplosiveBarrel2,SM_Barrel,"Sprengfass, Modell SM_Barrel",-8162,-1814,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Environmental_ExplosiveBarrel_C_3
+unklar,Gelände,,BP_ItemSpawner_C,BP_ItemSpawner93,WaterBottle,Plastikflasche?,1803,-1326,201,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_85
+unklar,Gelände,,BP_LootSpawner_Box_C,BP_LootSpawner_Box,SM_LootCrate,"Kiste SM_LootCrate, Material?",138,6298,77,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_LootSpawner_Box_C_1
+unklar,Gelände,,BP_LootSpawner_Box_C,BP_LootSpawner_Box3,SM_LootCrate,"Kiste SM_LootCrate, Material?",-6786,-1580,97,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_LootSpawner_Box_C_3
+unklar,Gelände,,BP_LootSpawner_ToolBox_C,BP_LootSpawner_ToolBox,SM_ToolBox,Werkzeugkiste aus Blech?,261,7456,90,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_LootSpawner_ToolBox_C_1
+unklar,Gelände,,BP_Spawner_C,BP_Spawner,BP_AI_HumanRanged,"Fernkampf-Mensch, Schusswaffe?",-9250,-1196,122,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Spawner_C_1
+unklar,Gelände,,BP_Spawner_C,BP_Spawner2,BP_AI_HumanRanged,"Fernkampf-Mensch, Schusswaffe?",-7196,-2029,122,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Spawner_C_2
+unklar,Gelände,,BP_Spawner_C,BP_Spawner3,BP_AI_HumanRanged,"Fernkampf-Mensch, Schusswaffe?",-8946,-2962,122,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Spawner_C_3
+unklar,Gelände,,BP_Spawner_C,BP_Spawner4,BP_AI_HumanRanged,"Fernkampf-Mensch, Schusswaffe?",-6894,-504,181,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Spawner_C_4
+unklar,Gelände,,StaticMeshActor,SM_Real_LootCrate,SM_LootCrate,Kiste,-7599,4260,166,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_98
+unklar,Gelände,,StaticMeshActor,SM_Real_Sandbags10,SM_Sandbags,Sandsäcke,-8452,245,87,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_186
+unklar,Gelände,,StaticMeshActor,SM_Real_Sandbags11,SM_Sandbags,Sandsäcke,-8222,187,68,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_187
+unklar,Gelände,,StaticMeshActor,SM_Real_Sandbags12,SM_Sandbags,Sandsäcke,-7806,-1688,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_126
+unklar,Gelände,,StaticMeshActor,SM_Real_Sandbags13,SM_Sandbags,Sandsäcke,-8036,-1782,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_128
+unklar,Gelände,,StaticMeshActor,SM_Real_Sandbags5,SM_Sandbags,Sandsäcke,-6885,5050,406,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_87
+unklar,Gelände,,StaticMeshActor,SM_Real_Sandbags6,SM_Sandbags,Sandsäcke,-7432,4354,68,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_92
+unklar,Gelände,,StaticMeshActor,SM_Real_Sandbags7,SM_Sandbags,Sandsäcke,-7434,5753,190,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_136
+unklar,Gelände,,StaticMeshActor,SM_Real_Sandbags8,SM_Sandbags,Sandsäcke,-7698,5729,190,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_137
+unklar,Gelände,,StaticMeshActor,SM_Real_Sandbags9,SM_Sandbags,Sandsäcke,-8326,4760,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_154
+unklar,Gelände,,StaticMeshActor,SM_Real_ToolBox,SM_ToolBox,Werkzeugkiste,-4817,2026,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_15
+unklar,Gelände,,StaticMeshActor,SM_Real_ToolBox2,SM_ToolBox,Werkzeugkiste,-7654,4186,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_105
+unklar,Gelände,,StaticMeshActor,SM_Real_TrashPile_01,SM_TrashPile_01,Müllhaufen,-8375,5315,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_101
+unklar,Gelände,,StaticMeshActor,SM_Real_TrashPile_2,SM_TrashPile_01,Müllhaufen,-8208,4694,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_160
+unklar,Gelände,,StaticMeshActor,SM_Shelf,SM_Shelf,"Regal, Metall?",-6869,4158,115,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_71
+unklar,Gelände,,StaticMeshActor,VG_Barrier_01C,VG_Barrier_01C,"Absperrung, Beton?",-1599,-6766,943,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_417
+unklar,Gelände,,StaticMeshActor,VG_Barrier_01C2,VG_Barrier_01C,"Absperrung, Beton?",-1279,-6755,948,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_419
+unklar,Gelände,,StaticMeshActor,VG_Barrier_01C3,VG_Barrier_01C,"Absperrung, Beton?",6619,-3168,802,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_421
+unklar,Gelände,,StaticMeshActor,VG_Barrier_01C4,VG_Barrier_01C,"Absperrung, Beton?",6637,-3513,889,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_422
+unklar,Gelände,,StaticMeshActor,VG_Barrier_01C5,VG_Barrier_01C,"Absperrung, Beton?",3631,-6288,1075,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_424
+unklar,S1,Armor & Customization System,SkeletalMeshActor,m_tal_nrw_body,m_tal_nrw_top_crewneckt_nrm,Figur mit T-Shirt,-10196,2482,110,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.SkeletalMeshActor_27
+unklar,S1,Armor & Customization System,SkeletalMeshActor,m_tal_nrw_body3,m_tal_nrw_btm_jeans_slm,Figur mit Jeans,-10196,2482,110,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.SkeletalMeshActor_29
+unklar,S11,Crafting & Processing Stations System,BP_Recycler_C,BP_Recycler,SM_Recycler,"UMPS-Maschine, gehört zu S11",-8424,1923,106,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_Recycler_C_1
+unklar,S12,Weapons & Attachments,StaticMeshActor,SM_Real_Sandbags3,SM_Sandbags,Sandsäcke,-7731,3451,88,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_50
+unklar,S12,Weapons & Attachments,StaticMeshActor,SM_Real_Sandbags4,SM_Sandbags,Sandsäcke,-8030,3435,88,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_51
+unklar,S15,Loot & Lockpick System,StaticMeshActor,SM_Real_Sandbags,SM_Sandbags,Sandsäcke,-7159,3439,90,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_48
+unklar,S15,Loot & Lockpick System,StaticMeshActor,SM_Real_Sandbags2,SM_Sandbags,Sandsäcke,-7435,3451,90,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_49
+unklar,S17,Inventory System,BP_ItemSpawner_C,BP_ItemSpawner13,WaterBottle,Plastikflasche?,-3833,3392,176,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_12
+unklar,S17,Inventory System,BP_ItemSpawner_C,BP_ItemSpawner29,NailBat,"Nagelkeule, Baseballschläger?",-3849,3622,164,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_28
+unklar,S17,Inventory System,BP_LootSpawner_Box_C,BP_LootSpawner_Box2,SM_LootCrate,"Kiste SM_LootCrate, Material?",-3793,2785,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_LootSpawner_Box_C_2
+unklar,S18,Buildings,BP_ItemSpawner_C,BP_ItemSpawner39,BlackJacket,"Lederjacke, Schnitt unklar",-3826,3823,163,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_39
+unklar,S18,Buildings,BP_ItemSpawner_C,BP_ItemSpawner54,Codelock,Zahlenschloss gehört zu S25,-3968,3942,173,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_54
+unklar,S19,Temperature System,StaticMeshActor,SM_Jacket,SM_Jacket,Jacke (Ausstellung),-2237,3544,260,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_376
+unklar,S19,Temperature System,StaticMeshActor,SM_Jacket2,SM_Bottom_01,Hose (Ausstellung),-2097,3547,262,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_380
+unklar,S19,Temperature System,StaticMeshActor,SM_Jacket3,SM_Boots_03,Stiefel (Ausstellung),-1953,3544,234,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_381
+unklar,S25,"Building Mode: Upgrade, Storages, Cupboards, Code-locks",BP_ItemSpawner_C,BP_ItemSpawner86,Codelock,Zahlenschloss gehört zu S25,1836,7930,151,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_88
+unklar,S25,"Building Mode: Upgrade, Storages, Cupboards, Code-locks",StaticMeshActor,SM_Codelock,SM_Codelock,Zahlenschloss (S25),1769,7936,208,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_599
+unklar,S3,Lootables & Destructables,BP_LootSpawner_ToolBox_C,BP_LootSpawner_ToolBox2,SM_ToolBox,Werkzeugkiste aus Blech?,-8850,4381,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_LootSpawner_ToolBox_C_2
+unklar,S3,Lootables & Destructables,StaticMeshActor,SM_Real_Recycler,SM_Recycler,UMPS-Maschine,-8382,3846,154,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.StaticMeshActor_115
+unklar,S32,Zombies & Bandits,SkeletalMeshActor,SK_Bandit_10,SK_Bandit_01,"Bandit, Kleidung modern?",6700,4611,105,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.SkeletalMeshActor_62
+unklar,S32,Zombies & Bandits,SkeletalMeshActor,SK_Bandit_7,SK_Bandit_06,"Bandit, Kleidung modern?",6748,4505,105,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.SkeletalMeshActor_55
+unklar,S34,Minimap System,SkeletalMeshActor,SK_Bandit_06,SK_Bandit_06,"Bandit, Kleidung modern?",8331,3144,103,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.SkeletalMeshActor_53
+unklar,S5,Safe Zone,BP_LootSpawner_Box_C,BP_LootSpawner_Box4,SM_LootCrate,"Kiste SM_LootCrate, Material?",-8863,4669,100,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_LootSpawner_Box_C_5
+unklar,S7,Shop & Traders,BP_ItemSpawner_C,BP_ItemSpawner94,Cash,Geldschein oder Münze?,-10012,5799,160,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_89
+unklar,S7,Shop & Traders,BP_ItemSpawner_C,BP_ItemSpawner95,Cash,Geldschein oder Münze?,-10031,5823,160,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_90
+unklar,S7,Shop & Traders,BP_ItemSpawner_C,BP_ItemSpawner96,Cash,Geldschein oder Münze?,-10053,5799,160,/Game/Ash/World/Maps/L_AshTests.L_AshTests:PersistentLevel.BP_ItemSpawner_C_91
