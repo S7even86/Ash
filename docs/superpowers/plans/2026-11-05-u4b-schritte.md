@@ -96,6 +96,10 @@ Spalten: `bereich`, `ash_widget`, `vorgabe`, `schritt`, `ersetzt_umps`, `umps_qu
 - Commit: `s7games/Ash`.
 
 ### Schritt 7: Koop beitreten und eröffnen (§18)
+- **Aufbau nach S7even 05.11. abends** (Seite „Ash Koop“ https://claude.ai/artifact/RLXtjDgoJUTLRyK1UTJTAC, Runde 2 „Mischung“ und „Lager vor dem Aufbruch“):
+  - Ein Bildschirm mit Band links (Siegel, ASH) und zwei gleich hohen Kästen: **Beitreten** mit den Reitern Freunde · Offene Welten · Code (Q/E). Freunde: Steam-Freunde mit Zustand („spielt Ash · Welt · 2 / 4 · Tag 3“, online, offline gedimmt) und Beitreten / Einladen / „voll“, darunter „Einladungen an dich“ mit Annehmen. Offene Welten: Welten ohne Passwort mit Gastgeber, Spielern, Ping, Aktualisieren (R), volle gedimmt (braucht `FindSessionsAdvanced`). Code: Feld „ASH-____-____“ + Beitreten.
+  - **Eröffnen** daneben: Weltname, Spielstand, Spieler 2–4, Nur Freunde, Passwort, Tageslänge 30 · 60 · 90 min; Knöpfe Zurück (Esc) · Freunde einladen (Tab, Steam-Fenster `ShowInviteUI`) · Start (Enter).
+  - **Danach „Lager vor dem Aufbruch“** (Lobby zum gemeinsamen Starten, S7even 05.11.): auf der Lobby-Karte bis zu vier Figuren der Gruppe nebeneinander mit Name und „Bereit“ (R), freie Plätze „Freund einladen“; Band-Liste Aufbrechen (Gastgeber, Countdown aus `StartHostCountdown`) · Bereit · Freunde einladen · Welt-Einstellungen · Zurück. Wer später kommt, tritt der laufenden Welt bei. Das ist die UMPS-Lobby (READY, Countdown) im Ash-Aussehen; die Figur im Hauptmenü bleibt weg.
 - Schritte:
   - „Eigene Welt eröffnen“ und „Beitreten“ mit der Liste der Freunde und Sitzungen. Grundlage sind die Aufrufe von Advanced Sessions aus Schritt 1, die Logik bleibt unverändert.
   - Funk beim Beitritt (eaffe8c) und Fallschirm-Landung (Nachtrag) bleiben aus.
