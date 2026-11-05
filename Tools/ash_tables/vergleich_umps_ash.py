@@ -55,6 +55,9 @@ for z in zeilen:
                   "a": "" if a == "fällt weg" else a, "an": ar[1] if ar else ("fällt weg" if a == "fällt weg" else ""),
                   "ab": bild(at, H + "Saved/u3/umps_icons" if umps_sym else G + "Ash/Saved/Icons"), "h": hinweis,
                   "q": quelle or "–", "s": stand, "noch": ", ".join(r)})
+umps_namen = sorted({textur(alt.get(z["umps_id"])) for z in zeilen} | {textur(neu.get(z["ash_id"])) for z in zeilen
+                     if neu.get(z["ash_id"]) and "/Shared/BaseAssets/" in neu[z["ash_id"]][5]} - {""})
+open(H + "Saved/u3/umps_icons_liste.txt", "w", encoding="utf-8").write("\n".join(umps_namen) + "\n")   # für u3_symbole_export.py
 vorlage = open(G + "Tools/ash_tables/vergleich_umps_ash_vorlage.html", encoding="utf-8").read()
 out = G + "docs/tests/vergleich-umps-ash.html"
 open(out, "w", encoding="utf-8").write(vorlage.replace("/*DATEN*/[]", json.dumps(daten, ensure_ascii=False)))
