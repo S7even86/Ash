@@ -17,3 +17,15 @@ Vorweg: Der alte Spielstand aus dem U2-Handtest liegt als `Saved/SaveGames/Defau
 | 9 | Platz 6 Crafting Stations | **Anvil**, **Cooking Pot**, **Mason's Bench**, **Alchemy Station** und **Tailor's Bench** je mit E öffnen. | Jede zeigt ihre eigenen Rezepte (Amboss Barren und Werkzeuge, Topf Eintopf und Suppen, Steinmetz Steinteile, Alchemie Tränke, Schneider Kleidung). Alle sehen noch wie die Werkbank aus, eigene Modelle kommen in U3b. |
 | 10 | Koop | Play mit 2 Spielern, Net Mode „Play As Listen Server“. Der zweite Spieler hebt auf Platz 2 etwas auf und stellt an der Werkbank etwas her. | Beim ersten Spieler ist der Gegenstand vom Boden weg. Das Herstellen klappt auch beim zweiten Spieler. |
 | 11 | Speichern | Etwas aufheben, Play beenden, wieder Play. | Der aufgehobene Gegenstand ist noch im Inventar. |
+
+Dazu Ladebilder, Menü-Siegel und Funk ([Schrittliste](../superpowers/plans/2026-11-05-ash-ladebilder-funk.md)):
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| L1 | Standalone, Ladebildschirm | Play-Menü › „Standalone Game“ | Ladebild Wald, Archiv oder Gebirge, kein UMPS-Demo-Bild, kein „DID YOU KNOW?“ |
+| L2 | Lobby | Nach dem Laden ins Lobby-Menü | Ash-Siegel statt Logo, dunkler Ash-Hintergrund statt Beton, kein Funk des Kommandanten |
+| L3 | Spielstand wählen | Lobby › Spiel starten oder laden | Bild in Spielstand und Kartenwahl ist Ash-Key-Art |
+| L4 | Beitritt | Ins Spiel starten | Kein „Commander, I am back online!“, kein Funk-Ton |
+| L5 | Pause | In der Welt Esc (nur im Standalone) | Pause-Menü mit Siegel und Ash-Hintergrund |
+| L6 | Koop | Play mit 2 Spielern, Listen Server | Auch der Gast hört beim Beitritt keinen Funk |
+| L7 | Fallschirm | Beitritt in der Testwelt, danach von einem Hang springen | Kein Absprung, kein Fallschirm. Der Schirm geht nur mit dem Gegenstand „Parachute“ auf, den die Startausrüstung nicht mehr gibt |
