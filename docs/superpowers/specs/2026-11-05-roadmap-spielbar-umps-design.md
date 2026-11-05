@@ -151,7 +151,7 @@ Grenzen des Skripts: Stationen werden nicht mitgeprüft; Nennungen in Blueprints
 2. **Entschieden 05.11.:** Kein zweiter Rechner. Der Steam-Beitritt bleibt bis zum Freundestest bei M2 ungeprüft. In M0 und U4b gilt nur die Prüfung im Paket allein.
 3. Weg E so übernehmen (M0 und M1 intern, Freund erst bei M2, U3b geteilt, U6a vor U4/U5, Ställe nach U6b)?
 4. Wolle für M1: wildes Schaf aus den Ställen vorziehen (rund 2 h) oder Wollkleidung bis U6b als Ausnahme listen?
-5. Regel „Testkarte mitziehen“ in CLAUDE.md auf `L_AshTests` und `L_AshWorld` umstellen (Testkarten-Aufgabe t8, nur mit Ja)? Dabei Widerspruch auflösen: Die Regel legt heute **jeden** Gegenstand in eine Kiste der Testkarte, die Sinn-Regel (Abschnitt 9) nur Gegenstände mit Quelle und Nutzen. Vorschlag: Die Sinn-Regel gilt, die Testkarte zeigt nur „ok“.
+5. Regel „Testkarte mitziehen“ in CLAUDE.md auf `L_AshTests` und `L_AshWorld` umstellen (Testkarten-Aufgabe t8, nur mit Ja)? **Teil entschieden 05.11.:** Die Testkarte zeigt nur Gegenstände mit Quelle und Nutzen (steht in CLAUDE.md). Offen bleibt nur der Kartenname.
 
 ## Prüfverlauf
 **Fassung 1 → 2 (unabhängiger Prüfer):** Nahkampf vor den Gleichstand (Entscheidung 05.11., `plans/2026-11-05-u6-ash-eigenes.md:106`, `:199`); U6a hing laut Schrittliste an U3a–U5 (`plans/2026-11-05-u6a-schritte.md:43-44`); 43 statt 42 Rohstoffe; Steam-Probe 2 T statt 1 (`plans/2026-11-05-tester-build.md:99-127`, `:150`); Steam ohne Besitzer (`u6:156`, `:188`, `u5-figur:117`, `u4b-schritte:152`); Tester-Karte fehlte; Messlatte „wie Paket 8“ zu groß (`slice-v2:214-216`); Brennstoff-Lücke (`u3a-bericht:38`, `:45`); Waffenwerte hinter Nahkampf (`u6:92`); Build doppelt gezählt; Weg D neu.
