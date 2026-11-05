@@ -77,7 +77,7 @@ Spalten: `ash_teil, art, ash_quelle, umps_gegenstueck, ziel_pfad_h_ash, eltern_b
 - **Felsen** geben über „Mined Item ID“ (`Ash_Stone`), „Drop Items“ gibt es in der Basis auch.
 - **UMPS-Pilze und Beerenstrauch** zeigen schon auf `Ash_Mushroom_Porcini`, `_FlyAgaric`, `Ash_Berries`.
 - **Huhn** wirft `RawChickenMeat` (UMPS-ID, noch in `DT_ItemData`).
-- **`BP_Breeder`** hat weder `BPC_BuildingComponent` noch `BPI_ServerSaveSystem` (neue Frage 1). `S_BuildSave` hat `CustomString`.
+- **`BP_Breeder`** wird gesetzt wie jedes Bauteil gespeichert und geladen (Ort, Klasse): `BP_Holdable_Building`/`_BuildingPlan` hängen beim Setzen `BPC_BuildingComponent` per AddComponentByClass an, „Load Buildings“ im `SurvivalGamemode` erzeugt ihn neu. `BPI_ServerSaveSystem` hat kein Bauteil, nur `BPC_ServerSaveSystem` und `SurvivalGamemode`. Nicht gespeichert: „Spawned Animals“; nach dem Laden zählt er ab 0 und erzeugt neue Tiere bis zum Maximum, jedes kostet ihn 30 Schaden (ApplyDamage self), kein Futter-Teil (Leseprüfung U2, 05.11.). `S_BuildSave` hat `CustomString`.
 - **Alte ESRPG-Ställe** `Ash_Farm_ChickenCoop`, `_PigCoop`, `_ChickenFeeder`, `_PigFeeder` sind in H:\ASH samt Werkbank-Rezept (neue Frage 2).
 - **Eisenerz hat keine Quelle** (neue Frage 4).
 - **Alte Tiere und ihre ABPs** sind Kinder von `BP_AshEnemy_Wolf` (ESRPG). Sie werden neu geschrieben, nicht umgezogen.
@@ -278,7 +278,7 @@ Spalten: `ash_teil, art, ash_quelle, umps_gegenstueck, ziel_pfad_h_ash, eltern_b
 - Gegenstand `ChickenCoop` in `DT_ItemData` (Bau-Klasse `BP_Breeder`, Vorschau `BP_Ghost_ChickenCoop`, Symbol `T_ChickenCoop`), Rezept in `DT_Crafting_Workbench` und `DT_Crafting_Building`. Herstellen und Setzen gibt es also.
 - `BP_Breeder`: nur auf dem Server (`Switch Has Authority`). Ein Zeitgeber („Check Time“) ruft „Spawn New Animal“: Ist „Spawned Animals“ kleiner als „Maximum Spawned Animals“, legt er „Animal to Spawn“ seitlich vom Stall an und merkt es in der Liste „Animals“. „Check Animal Validity“ trägt tote Tiere aus. Dazu eine Halten-Aktion (`BPI_AshInteraction`, `ApplyDamage` mit `DT_InternalDamage`, Blut `NS_BloodSplash`). Vermutung: E halten schlachtet ein Tier.
 - `BP_Animal_Chicken`: nur Schaden, Tod, Beute („Items to Drop“, `RawChickenMeat`), Ton. Kein Hunger, kein Alter, kein Geschlecht, kein Zähmen.
-- **Fehlt in UMPS:** Futter und Trog, Paar aus Männchen und Weibchen, Jungtier und Wachsen, Höchstzahl nach Fläche, Speichern (weder `BPC_BuildingComponent` noch `BPI_ServerSaveSystem`), Spielernähe (die Tiere bleiben immer da).
+- **Fehlt in UMPS:** Futter und Trog, Paar aus Männchen und Weibchen, Jungtier und Wachsen, Höchstzahl nach Fläche, Speichern der Tiere (der Stall selbst wird gespeichert, seine Tiere nicht), Spielernähe (die Tiere bleiben immer da).
 - **Gekürzt dadurch:** Anlegen der Tiere, Liste und Austragen toter Tiere kommen aus `BP_Breeder` statt neu (g8.8 −40 min). Die Stall-Vorschau ist eine Kopie von `BP_Ghost_ChickenCoop` (g8.6 −10 min). g8.1 liest nur noch Speichern und Schlachten nach (−15 min). Dazu ein Tier-ABP je Skelett statt je Tier, 8 statt 15 (g8.5 −25 min). Neu gebaut wird nur, was oben fehlt.
 
 #### g8.1 Bestand ablesen (15 min)
