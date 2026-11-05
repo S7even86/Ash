@@ -87,6 +87,7 @@ Alle 66 `WBP_Ash*` aus G:\Game stehen in der Liste, dazu die vier Fenster, die n
   - Statuszeile „Alle Teile da“ oder „Leder fehlt 1“.
   - Warteschlange, angeheftetes Rezept.
   - Feuer und Ofen mit Brennstoffleiste (`Current Fuel` / `Max Fuel`) und Lager (`SERVER Add Refinery Item`, `CLIENT Refresh Refinery`).
+  - Aufbau nach Fassung 4 (S7even 05.11., [Vorgabe](../../proposals/2026-10-08-interface-fassung2/herstellen.md) Abschnitt „Fassung 4“); Ash-Gruppen nach Frage 4.
 - Prüfung:
   - An Werkbank, einer Ash-Station aus U3a und am Lagerfeuer je ein Rezept herstellen. Die Zutaten werden abgezogen.
   - Zwei Spieler an derselben Station, kein Auftrag geht verloren.

@@ -10,6 +10,7 @@ Drei Runden auf der Seite „Ash Inventar“ (https://claude.ai/artifact/MgPbCMc
 - **Aufklappmenü per Rechtsklick** (UMPS `W_Inventory_ItemOptions` im Ash-Aussehen): Ausrüsten (Enter), Teilen (Shift), Reparieren (R), Zerlegen (X), Fallenlassen (G), Zerstören (Entf, rot). Tooltip beim Überfahren wie Fassung 2.
 - **Fußzeile:** Enter Benutzen · Rechtsklick Menü · Shift+G Alles fallenlassen · T Alle nehmen · F Sortieren · Q/E Reiter · Esc Zurück.
 - Herstellen bleibt ein eigener Reiter, nicht im Inventar (UMPS-Dreiteilung abgelehnt).
+- Schnellleiste wie in allen Fenstern gleich wie im Spiel unten in der Mitte (Herstellen Fassung 4, S7even 05.11.); das Raster endet darüber.
 
 Vorschau (verbindlich für Anordnung und Optik): `docs/tests/seiten/ash-inventar-vorschau.html` (Artifact 9VJq3nQtsryocZqi7skBZ6),
 Bild `docs/tests/bilder/interface/vorgabe/inventar-v2-vorschau.png`. Grundlage bleibt Vorschlag 17 (`vorgabe/inventar-17.png`).

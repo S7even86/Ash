@@ -1,5 +1,15 @@
 # Nacharbeit Herstellen (Fassung 2) – Festlegungen S7even 08.10. (Vormittag), abgenommen „das passt so“
 
+## Fassung 4 für U4a auf UMPS (S7even 05.11.2026 „passt“; ersetzt Grundriss und Fassung 3 unten, wo sie abweichen)
+Drei Runden auf der Seite „Ash Herstellen“ (https://claude.ai/artifact/UpaoWvrdpTuVsi85Fu3dF6, „Endfassung an der Werkbank“ und „von Hand“). Logik bei UMPS (`SERVER Craft Item`, Warteschlange `W_CraftingQueue`-Daten), Rezepte in **Ash-Gruppen** (U4-Frage 4).
+- **Raster wie Inventar Fassung 3:** Ränder 4 %, oben 12 %, unten 17 % (Platz für die Schnellleiste); drei Spalten 25 % · Rest · 25 %, Abstand 1,2 %; alle Kästen schließen oben und unten bündig ab.
+- **Links:** Filterzeile + Suche, Rezeptliste mit Ash-Gruppen als Überschriften, Statuszeile grün „Alle Teile da“ / rot „X fehlt n“.
+- **Mitte oben:** „Dein Rucksack“ und „Werkbank“ nebeneinander, **gleiche Fachgröße** (4 × 4, je 3,9 %), Zutaten im Rucksack grün umrandet, Gewicht unten. Unter den Werkbank-Fächern **Alles nehmen (T) · Reparieren (R) · Alles reparieren**. Von Hand: Rucksack über die ganze Mitte (8 breit), keine Werkbank.
+- **Mitte unten, Warteschlange:** Kopf „Warteschlange · Werkbank“ (von Hand „aus der Hand“), rechts „1 läuft · Klick auf einen Auftrag bricht ihn ab“; Reihe der Aufträge, rechts **Leeren**.
+- **Rechts, Rezept:** Bild, Name, Art · Qualität, Beschreibung, **direkt darunter die Gegenstandswerte** (Schaden, Fällen, Haltbarkeit, Gewicht), dann Zutaten mit Vorrat / Bedarf. **Ganz unten:** Menge − n + · 10 · Alle · Dauer, darunter **Herstellen (Enter) · Anheften (F)**.
+- **Tasten an den Knöpfen** (keine Tastenzeile mehr), Q/E am Fenster-Ring, unten links nur Esc.
+- **Schnellleiste in jedem Fenster gleich wie im Spiel** (S7even „Aktionsleiste gleich wie überall“): 9 Plätze à 4,2 % + Lichtplatz F, Nummer, Anzahl, Haltbarkeit, Name über dem gewählten Platz, am HUD-Platz unten Mitte, bedienbar.
+
 Vorschau (verbindlich): `docs/tests/seiten/ash-herstellen-vorschau.html` (Artifact Hv3pe5MDvt2ioMJSnyyLLX, Ansichten #hand, #werkbank,
 #feuer), Bild `docs/tests/bilder/interface/vorgabe/herstellen-v2-vorschau.png`. Baut auf dem Rahmen/Ring aus „Inventar Fassung 2“ auf.
 
