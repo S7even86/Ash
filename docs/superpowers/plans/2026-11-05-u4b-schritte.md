@@ -1,0 +1,177 @@
+# Plan: U4b „Menüs“, Schritte bis zum Handtest
+
+Datum: 2026-11-05 (Nachtmodus, ohne Editor vorbereitet, in H:\ASH nur Dateilisten, Namen aus `.uasset`-Dateien und `git show` gelesen) · Bezug: [U4-Plan](2026-11-05-u4-fenster.md), Abschnitt „Aus U2 nach U4 geschoben“, [U4a-Schritte](2026-11-05-u4a-schritte.md), [Ash-Bilder und Funk](2026-11-05-ash-ladebilder-funk.md), Vorgabe [Fenster und Menüs](../../proposals/2026-10-06-interface-vorgabe-fenster.md) §4, §9, §15–18, Zuordnung [`Tools/ash_tables/u4b_menues.csv`](../../../Tools/ash_tables/u4b_menues.csv)
+
+## Ziel
+Diese Teile bekommen in H:\ASH den Ash-Aufbau und Ash-Stil:
+- Hauptmenü, Spielstände (Weiterspielen, Laden), Pause, Einstellungen und Koop
+- Ladebildschirm, große Karte, Händler und die Kostenzeile am Hammer
+
+Kein sichtbarer Text, kein Bild und kein Kartenname trägt danach noch UMPS oder Dreamrise. Die Logik der Lobby und der Sitzungen bleibt bei UMPS und Advanced Sessions. Am Ende steht ein Handtest mit zwei Spielern: Start, Eröffnen, Beitreten, Pause, Speichern und Laden.
+
+## Voraussetzungen
+- U4a ist fertig und im Handtest bestanden. U4b nutzt den Stil, den Rahmen und die Bausteine aus U4a Schritt 1 und 3.
+- Frage 6 (Hülle oder neue Klassen) ist beantwortet. Sie gilt hier genauso: Bei Weg A bleiben `W_LobbyMenu`, `W_PauseMenu`, `W_Options`, `W_SaveSelector`, `W_Bigmap` und `W_Shop` als Hülle stehen.
+- Fragen 7 und 8 sind beantwortet (unten).
+- Editor auf Englisch, MCP auf Port 8000. Vor jedem Skript prüfen, ob Play läuft, beim Beenden das Fenster „Save Content“ prüfen.
+
+### Was U3 heute Nacht in H:\ASH schon erledigt hat
+| Commit | Inhalt | Folge für U4b |
+|---|---|---|
+| eaffe8c | Ash-Ladebilder Wald, Archiv, Gebirge im Plugin, Tipp-Titel geleert. Menü-Siegel `T_AshMenuLogo`. UMPS-Texte und -Links in 7 Fenstern geleert (`W_LobbyMenu`, `W_PauseMenu`, `W_Credits` u. a.). Funk beim Beitritt aus. | Bilder und Siegel liegen schon in `/Game/Ash/UI/Menus/`. U4b baut nur den Aufbau, die leeren Stellen werden Ash-Text. |
+| 623b49d | Pause: Link dreamrise.ai geleert, Knoten bleibt | Den leeren `LaunchURL`-Knoten in Schritt 5 entfernen |
+| 1875013 | `ServerDefaultMap` auf `L_AshTests`, `L_Redirector` bleibt Startkarte | Startkarte und Umbenennen in Schritt 2 |
+| 6ebe5dc | Spielstand-Fenster bietet `L_AshTests`, Lobby-Tutorial und PlayDemo öffnen `L_AshTests`, Prüfung im Controller | Die Kartenwahl zeigt schon die Ash-Welt. Schritt 4 baut nur das Fenster. |
+
+### Die Zuordnung (`u4b_menues.csv`, 19 Zeilen)
+Spalten: `bereich`, `ash_widget`, `vorgabe`, `schritt`, `ersetzt_umps`, `umps_quelle`, `umps_karte`, `stand_u3_nacht`, `hinweis`. Je Bereich eine Zeile, dazu Karten und ausgeblendete UMPS-Fenster.
+
+## Aufgaben
+
+### Schritt 1: Ablesen (Editor, nur lesen, etwa 30 Minuten)
+- Schritte: `BT.read_graph_dsl` auf `BP_LobbyController`, `BPC_LobbyComponent`, `W_LobbyMenu`, `W_PauseMenu`, `W_Options`, `W_SaveSelector`, `W_Bigmap`, `W_Shop` und `BP_PlayerController`. Danach nichts speichern.
+- Festhalten:
+  - wie das Menü eine Welt eröffnet, lädt und beitritt (Aufrufe von Advanced Sessions)
+  - wo die Einstellungen gespeichert werden
+  - welche Felder der Spielstand für „Tag, Uhrzeit, Ort“ hergibt
+  - wer `OpenLevel` mit welchem Namen ruft
+- Prüfung: Ergebnis als Abschnitt „Menüs“ in `docs/reference/umps-fenster-anbindung.md` (aus U4a Schritt 2), CSV nachziehen.
+- Commit: G:\Game.
+
+### Schritt 2: Karten und Namen (nach Frage 7)
+- Schritte:
+  - `L_Redirector` → `L_AshStart`, `L_Lobby` → `L_AshLobby`, umbenannt mit `rename_asset`, das Weiterleitungen anlegt.
+  - Danach die Kartennamen, die als Text in Blueprints stehen, einzeln ersetzen. Die Liste steht unten bei „Kartennamen als Text“.
+  - `GameDefaultMap` und `ServerDefaultMap` in `DefaultEngine.ini` nachziehen.
+  - Weiterleitungen am Ende mit „Fix Up Redirectors“ auflösen.
+- Prüfung:
+  - Ein neuer Start landet im Ash-Menü.
+  - Eröffnen führt nach `L_AshTests`, Beitreten beim Gast ebenso.
+  - Im Log steht kein „Failed to load map“.
+  - Die Byte-Suche nach `L_Redirector`, `L_Lobby`, `L_Showcase` und `L_Demo` findet nur noch Weiterleitungen.
+- Commit: `s7games/Ash`.
+
+### Schritt 3: Hauptmenü (§15)
+- Schritte:
+  - Band links mit Siegel `T_AshMenuLogo`, „ASH“ in Oswald und der Liste Weiterspielen, Neues Spiel, Laden, Koop beitreten, Einstellungen, Beenden.
+  - Szene rechts mit dem Siegel-Bild und langsamer Drift.
+  - Version unten links.
+  - Die Figur im Menü (`BP_LobbyPod`, `W_Customization*`) wird ausgeblendet. Charakter-Erstellung kommt in U5.
+  - `W_Credits` bekommt die Ash-Credits mit den Lizenzen aus `lager-lizenzen.md`.
+- Prüfung: Maus und Tastatur (↑↓ Enter), Esc fragt nach. Jeder Eintrag führt richtig weiter.
+- Commit: `s7games/Ash`.
+
+### Schritt 4: Spielstände (Weiterspielen, Laden)
+- Schritte:
+  - Lade-Fenster mit den Plätzen aus `W_SaveSelector`. Je Platz Bild (Ash-Key-Art, schon in eaffe8c), Name und die Zeile „Tag · Uhrzeit · Ort“ aus dem Spielstand (Felder aus Schritt 1).
+  - „Weiterspielen“ nimmt den neuesten Platz.
+  - Speichern geht nur als Host.
+- Prüfung: Speichern, Hauptmenü, Weiterspielen, und der Stand ist gleich. Ein zweiter Platz lässt sich laden. Der Gast sieht kein Speichern.
+- Commit: `s7games/Ash`.
+
+### Schritt 5: Pause (§16)
+- Schritte:
+  - Band wie §15 ohne Siegel-Ring, mit der Liste Weiter, Tagebuch, Karte, Fertigkeiten, Einstellungen, Speichern (nur Host), Hauptmenü und Beenden.
+  - Unten im Band die Gruppe aus `GameState.PlayerArray`, einladen über das Steam-Overlay.
+  - Chip „Spiel läuft weiter“.
+  - Den leeren `LaunchURL`-Knoten aus 623b49d entfernen.
+- Prüfung: Esc öffnet und schließt. Beim Host fragt „Hauptmenü“ nach und sagt, dass die Welt für alle endet. Der Gast sieht „Speichern“ gedimmt. Zwei Fenster.
+- Commit: `s7games/Ash`.
+
+### Schritt 6: Einstellungen (§17)
+- Schritte:
+  - Reiter Spiel, Anzeige, Grafik, Ton, Steuerung und Barrierefreiheit, Zeilen mit ‹ › und Schiebern, Erklärkasten rechts.
+  - Die Ash-Seite „Spiel“ ist neu: HUD-Dichte, Kompass, Zahlen, Sichtfeld Ich-Sicht und Dritte Person, Untertitel, Hinweise, Autospeichern (Host), Sprache (nach Frage 5).
+  - Die UMPS-Seiten bekommen die Ash-Zeilen-Optik.
+  - Gespeichert wird dort, wo UMPS speichert (Schritt 1). Die Ash-Felder kommen dazu.
+  - Dieselbe Seite läuft im Hauptmenü und in der Pause.
+- Prüfung: Jede Änderung wirkt sofort und ist nach einem Neustart noch da. F setzt nur die eigene Seite zurück.
+- Commit: `s7games/Ash`.
+
+### Schritt 7: Koop beitreten und eröffnen (§18)
+- Schritte:
+  - „Eigene Welt eröffnen“ und „Beitreten“ mit der Liste der Freunde und Sitzungen. Grundlage sind die Aufrufe von Advanced Sessions aus Schritt 1, die Logik bleibt unverändert.
+  - Funk beim Beitritt (eaffe8c) und Fallschirm-Landung (Nachtrag) bleiben aus.
+- Prüfung: Zwei Rechner oder zwei Fenster:
+  - Host eröffnet, Gast tritt bei, beide stehen in `L_AshTests`.
+  - Der Gast verlässt das Spiel und tritt neu bei.
+  - Der Host lädt einen Spielstand, der Gast bleibt verbunden oder bekommt den Hinweis.
+- Commit: `s7games/Ash`.
+
+### Schritt 8: Ladebildschirm (nach Frage 8)
+- Schritte:
+  - Weg A (Plugin behalten): Das Plugin `UltimateLoadingScreen` bekommt nur Ash-Bilder (schon da) und Ash-Tipps in `DefaultGame.ini`.
+  - Weg B (eigener Ladebildschirm): `WBP_AshLoadingScreen` über das MoviePlayer-Ereignis `PreLoadMap`, das Plugin wird abgeschaltet.
+  - Übergänge `W_FadeFromBlack` und `W_Black` mit Siegel.
+- Prüfung: Jeder Kartenwechsel zeigt Ash-Bild und Ash-Text, nirgends steht UMPS.
+- Commit: `s7games/Ash`.
+
+### Schritt 9: Große Karte (§4)
+- Schritte:
+  - Pergament-Stil, Marker aus `BPC_MissionComponent` (`Add Bigmap Marker`, `Add Custom Marker`).
+  - Mitspieler grün, Grab als letzter Tod, Legende mit Häkchen, Leertaste setzt einen Marker, M schließt.
+  - Die Minikarte bleibt aus.
+- Prüfung: Eigene Lage und Mitspieler stimmen bei Host und Gast. Ein eigener Marker bleibt nach dem Laden.
+- Commit: `s7games/Ash`.
+
+### Schritt 10: Händler (§9)
+- Schritte:
+  - Links das eigene Raster mit 5 Spalten, rechts der Händler mit Münzen und Namen.
+  - Kaufen über `SERVER Purchase Item`, verkaufen über `SERVER Sell Item`, Ereignis `CLIENT Update Shop Widget`.
+  - Ash-Münze statt „$“, Stapel über den Schieber „Wie viele?“.
+  - Die Waren kommen aus `DT_ShopList`, schon mit Ash-Namen aus U3a.
+- Prüfung: Kaufen und Verkaufen bei Host und Gast, die Münzen stimmen, nichts verdoppelt sich.
+- Commit: `s7games/Ash`.
+
+### Schritt 11: Kostenzeile und Lebensbalken am Hammer
+- Schritte: `W_BuildingResources` und `W_BuildingInfo` im Ash-Stil zeigen die Kosten beim Setzen und das Leben des Bauteils beim Anschauen (Urteile b_kosten und b_leben). Das geht erst, wenn U3b fertig ist.
+- Prüfung: Ein Stroh-, ein Holz- und ein Steinteil zeigen die richtigen Kosten und das richtige Leben.
+- Commit: `s7games/Ash`.
+
+### Schritt 12: Aufräumen und Löschwünsche
+- Schritte: Liste für die Freigabe am Schluss, jede Datei vorher mit `git ls-files` geprüft:
+  - `W_Watermark`, `W_Promo`, `W_WelcomeInfo`
+  - `W_Tutorial` samt den 39 `T_Demo_*`, wenn nichts anderes sie nutzt
+  - `L_Demo` und `L_Showcase`
+  - die UMPS-Schriften
+  - `T_UMSELogo` und `T_Dreamriselogo`
+  - die Fallschirm-Teile (Nachtrag Ash-Bilder)
+  - das Plugin `UltimateLoadingScreen` bei Weg B
+- Prüfung: Nach Löschen und Neustart keine Kompilierfehler. Die Byte-Suche nach „UMSE“, „Dreamrise“ und „dreamrise“ findet in sichtbaren Texten nichts mehr.
+- Commit: `s7games/Ash`, erst nach dem Ja von S7even.
+
+### Schritt 13: Testkarte und Handtest
+- Schritte:
+  - Auf `L_AshTests` einen Platz 7 „Trade“ mit Händler und Kiste voll Ware zum Verkaufen, dazu Platz 8 „Map“ mit Schild und zwei Marker-Orten.
+  - Die übrigen Menüs brauchen keinen Platz. Sie werden über Start, Esc und M geprüft.
+  - Handtest-Seite als Artifact mit Urteils-Knöpfen, Ablauf in fester Reihenfolge: Start → Hauptmenü → Einstellungen → Eröffnen → Gast tritt bei → Pause → Speichern → Hauptmenü → Weiterspielen → Karte → Händler → Bauen mit Kostenzeile.
+- Prüfung: Handtest mit zwei Spielern bestanden.
+- Commit: `s7games/Ash`, Handtest-Liste in G:\Game.
+
+## Abschluss
+- Bericht nach `docs/analysis/`, Zeile in `docs/STAND.md`, Kapitel-Stand in `docs/ROADMAP.md`, Push `s7games/Ash` (LFS vorher prüfen).
+- Schätzung: 2–3 Tage wie im U4-Plan. Schritt 11 hängt an U3b, Schritt 7 an einem zweiten Rechner für den echten Steam-Test.
+
+## Kartennamen als Text (Byte-Suche 05.11. nachts)
+Gesucht wurde nach `L_Lobby`, `L_Redirector`, `L_Showcase`, `L_Demo` und `L_AshTests` als eigenes Wort, in allen `.uasset` und den ini-Dateien. Karten (`.umap`) wurden nicht durchsucht.
+
+| Datei | nennt |
+|---|---|
+| `Ash/Core/BP_PlayerController` | L_AshTests, L_Demo, L_Redirector |
+| `Ash/Core/Libraries/BFL_Ash` | L_Demo, L_Showcase |
+| `Ash/Core/Libraries/BFL_Shortcuts` | L_Demo |
+| `Ash/Core/Structs/S_SaveSelectorData` | L_Showcase (Standardwert) |
+| `Ash/UI/W_LevelChooser` | L_Showcase |
+| `Ash/UI/W_SaveSelector` | L_AshTests, L_Demo, L_Showcase |
+| `Ash/UI/W_SaveSelectorItem` | L_Showcase |
+| `Ash/UI/Lobby/W_LobbyMenu` | L_AshTests |
+| `Config/DefaultEngine.ini` | L_AshTests, L_Redirector |
+
+- `L_Lobby` steht in keinem Blueprint als Text. Den Namen öffnet laut 1875013 die Karte `L_Redirector` selbst. In Schritt 2 also `L_Redirector.umap` im Editor ansehen (Level-Blueprint).
+- Die alten Namen `L_Demo` und `L_Showcase` stehen noch in 7 Dateien. 6ebe5dc hat nur die sichtbaren Wege umgestellt. Schritt 2 ersetzt den Rest, bevor die Demokarten in Schritt 12 auf die Löschliste kommen.
+
+## Neue Fragen für den Morgen
+7. **Startkarte und Menü-Szene:** UMPS startet über `L_Redirector` in die Lobby-Karte `L_Lobby` mit 3D-Figur (`BP_LobbyPod`). Die Ash-Vorgabe §15 hat ein Band links und ein Standbild rechts.
+   - Vorschlag: **`L_Lobby` wird zu `L_AshLobby` und bleibt die Menükarte**, weil dort die Sitzungs-Logik hängt. Die 3D-Figur wird ausgeblendet, das Siegel-Bild liegt als Ebene davor. `L_Redirector` wird zu `L_AshStart`. Eine eigene neue Menükarte würde die Sitzungs-Logik zerreißen.
+8. **Ladebildschirm: Plugin behalten oder eigener?** S7even hat gesagt: „alles ersetzen, was nicht unseren Namen trägt“. Das Plugin `UltimateLoadingScreen` zeigt seit eaffe8c schon Ash-Bilder und keinen UMPS-Text mehr.
+   - Vorschlag: **eigener Ladebildschirm `WBP_AshLoadingScreen`** über `PreLoadMap`, das Plugin wird danach abgeschaltet und gelöscht. Das sind etwa 2 Stunden mehr, dafür gibt es keinen fremden Namen und ein Plugin weniger, das bei Engine-Updates brechen kann.

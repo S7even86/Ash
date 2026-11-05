@@ -1,0 +1,20 @@
+bereich,ash_widget,vorgabe,schritt,ersetzt_umps,umps_quelle,umps_karte,stand_u3_nacht,hinweis
+Hauptmenü,WBP_AshMainMenu / WBP_AshMenuBand / WBP_AshMenuItem,§15,3,W_LobbyMenu / W_Menu_Button,BP_LobbyController; BPC_LobbyComponent; BFL_Lobby; BML_LobbySystem_Widgets,L_Lobby (über L_Redirector),eaffe8c: Menü-Siegel T_AshMenuLogo; UMPS-Texte und Links geleert; 6ebe5dc: Tutorial und PlayDemo öffnen L_AshTests,Weiterspielen/Neues Spiel/Laden/Koop/Einstellungen/Beenden; Szene nach Frage 7
+Hauptmenü,(Figur im Menü),§15,3,BP_LobbyPod / W_Customization*,BPC_LobbyComponent,L_Lobby,,Charakter-Erstellung gehört zu U5; in U4b nur ausblenden oder als Platzhalter
+Hauptmenü,WBP_AshCharacterPick,§15,3,W_Customization / W_Customization_Gender,BPC_LobbyComponent,L_Lobby,,nur Auswahl vorhandener Figuren; Erstellung U5
+Spielstände,(Laden / Weiterspielen),§15,4,W_SaveSelector / W_SaveSelectorItem / W_LevelChooser,S_SaveSelectorData; BFL_Ash; GetPlayerSave,L_AshTests (statt L_Showcase),6ebe5dc: Spielstand-Fenster bietet L_AshTests; eaffe8c: Bild T_ScreenshotTemplate_02 durch Ash-Key-Art ersetzt,Zeile „Tag 3 · 19:40 · Aschtal“ aus dem Spielstand; Speichern nur Host
+Pause,WBP_AshPauseMenu,§16,5,W_PauseMenu / W_Menu,BP_PlayerController,,eaffe8c und 623b49d: Texte und Link dreamrise.ai geleert,Weiter/Tagebuch/Karte/Fertigkeiten/Einstellungen/Speichern (Host)/Hauptmenü/Beenden; Gruppe aus GameState.PlayerArray
+Pause,(Gruppe in der Pause),§16,5,W_PlayerlistInfo / W_TeamMember,GameState.PlayerArray; BPC_SocialSystem,,,Einladen über Steam-Overlay (ShowInviteUI)
+Einstellungen,WBP_AshSettings / WBP_AshSettingRow / WBP_AshLumenOption,§17,6,W_Options / W_Option_Video / W_Option_Audio / W_Option_Controlls / W_Option_UI / W_OptionButton_* / W_InputOption / W_InputActionInfo,UMPS-Spielstand der Einstellungen (in Schritt 1 ablesen),,,Reiter Spiel/Anzeige/Grafik/Ton/Steuerung/Barrierefreiheit; Ash-Seite Spiel neu; Sprache nach Frage 5
+Koop,WBP_AshSessions / WBP_AshHostWorld,§18,7,W_LobbyMenu (Koop-Teil) / W_Invite / W_InviteMenu / W_InvitePlusButton / W_LobbyInfo,BPC_LobbyComponent; Advanced Sessions (Plugin),L_Lobby,eaffe8c: Funk beim Beitritt aus; Nachtrag: Fallschirm-Landung aus,Host über „Eigene Welt eröffnen“; Beitreten über Steam
+Ladebildschirm,WBP_AshLoadingScreen,–,8,UltimateLoadingScreen (Plugin; DefaultGame.ini ULSLoadingScreen),DefaultGame.ini,,eaffe8c: Ash-Ladebilder Wald/Archiv/Gebirge im Plugin; TipTitle geleert,Frage 8: Plugin behalten oder eigener Ladebildschirm
+Ladebildschirm,(Übergänge),–,8,W_FadeFromBlack / W_Black,,,,Ash-Übergang schwarz mit Siegel
+Karte,WBP_AshMapView / WBP_AshMapPlace,§4,9,W_Bigmap / W_Marker,BPC_MissionComponent: Add Bigmap Marker; Add Custom Marker,,,Pergament-Stil; Mitspieler grün; Grab = letzter Tod
+Händler,WBP_AshTradeFrame,§9,10,W_Shop / W_Shop_Item,DT_ShopList; BPC_PlayerInventoryComponent: SERVER Purchase Item; SERVER Sell Item; CLIENT Update Shop Widget,,,Ash-Münze statt $; Raster 5 breit wie Inventar
+Hammer,WBP_AshMalletMenu (Teil),§10,11,W_BuildingResources / W_BuildingInfo,BP_Holdable_BuildingPlan,,,Kostenzeile und Lebensbalken des Bauteils (Urteile b_kosten; b_leben); hängt an U3b
+Abspann,(Ash-Credits),–,3,W_Credits,,,eaffe8c: Dreamrise-Texte geleert; seit U2 ausgeblendet,Ash-Credits mit Lizenzen aus lager-lizenzen.md
+Ausgeblendet,–,–,12,W_Watermark / W_Promo / W_WelcomeInfo,,,seit U2 ausgeblendet; Nachtrag 2: Texte leeren,Löschwunsch am Schluss
+Ausgeblendet,–,–,12,W_Tutorial,,,,prüfen ob T_Demo_* genutzt werden; dann Löschwunsch
+Karten,(Startkarte),–,2,L_Redirector,DefaultEngine.ini GameDefaultMap,L_Redirector,1875013: ServerDefaultMap auf L_AshTests; L_Redirector bleibt Startkarte,umbenennen nach Frage 7
+Karten,(Menükarte),–,2,L_Lobby,BP_LobbyController,L_Lobby,,umbenennen in L_AshLobby oder durch L_AshStart ersetzen (Frage 7)
+Karten,(Demokarten),–,12,L_Demo / L_Showcase,,L_Demo / L_Showcase,6ebe5dc: Spielstand und Controller zeigen nicht mehr auf L_Showcase,Löschwunsch am Schluss nach Verweis-Prüfung
