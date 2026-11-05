@@ -148,3 +148,4 @@ Alle 66 `WBP_Ash*` aus G:\Game stehen in der Liste, dazu die vier Fenster, die n
 6. **Wurzel der Fenster: Hülle behalten oder neue Klassen?** `GetMainUI` gibt fest `W_HUD` zurück, das Inventar fest `W_Inventory`, und rund 20 Blueprints hängen daran.
    - Vorschlag: **Weg A, Hülle behalten.** Die UMPS-Klassen bleiben als Hülle, nur ihr Inhalt wird gegen den Ash-Aufbau getauscht. Das ist sicherer im Koop, weil keine Server- oder Ereignis-Verdrahtung angefasst wird, und rund einen Tag schneller. Die Namen `W_*` tragen keine Paket-Spur. Umbenennen auf `WBP_Ash*` geht später in einem Rutsch mit Weiterleitungen.
    - Weg B, neue Klassen, wäre sauberer getrennt, kostet aber jeden der rund 20 Aufrufer einzeln.
+   - **Antwort S7even 05.11. abends:** Weg A „Hülle behalten“.
