@@ -1,6 +1,6 @@
 # Nacharbeit Menüs – Anmerkungen S7even 08.10. (Nachmittag) zu den Nachtbildern
 
-**U4b auf UMPS (S7even 05.11.2026):** Hauptmenü bleibt wie unten (Band links, Siegelbild, ganzes Bild ohne Zoom). Die UMPS-Lobby-Ansicht entfällt, ihre Sitzungs- und Steam-Logik bleibt hinter der Hülle `W_LobbyMenu` (U4b-Schritte, Schritt 3).
+**U4b auf UMPS (S7even 05.11.2026):** Hauptmenü bleibt wie unten (Band links, Siegelbild, ganzes Bild ohne Zoom). Die Figur der UMPS-Lobby entfällt im Hauptmenü, Sitzungs- und Steam-Logik bleiben hinter der Hülle `W_LobbyMenu` (U4b-Schritte, Schritt 3); das gemeinsame Starten kommt als Lobby nach „Start“ (Koop unten).
 **Koop für U4b (S7even 05.11.2026):** Beitreten (Reiter Freunde · Offene Welten · Code) und Eröffnen nebeneinander, danach die Lobby „Lager vor dem Aufbruch“ zum gemeinsamen Starten; Einzelheiten in den U4b-Schritten, Schritt 7. Ersetzt den leeren Koop-Kasten vom Oktober.
 
 ## Hauptmenü – „passt so, aber“

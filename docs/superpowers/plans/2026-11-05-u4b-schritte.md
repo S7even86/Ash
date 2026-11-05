@@ -52,7 +52,7 @@ Spalten: `bereich`, `ash_widget`, `vorgabe`, `schritt`, `ersetzt_umps`, `umps_qu
 - Commit: `s7games/Ash`.
 
 ### Schritt 3: Hauptmenü (§15)
-- **Bestätigt S7even 05.11. abends** (Seite „Ash Hauptmenü“ https://claude.ai/artifact/LFozriuQ7THvZzZXvF8Mr8, Fassung „Altes Ash, nur übertragen“): das Oktober-Menü unverändert. Die UMPS-Lobby-Ansicht (Gruppe sammeln, READY, Figur im Pod) entfällt; Lobby-Karte, `BP_LobbyController`, `BPC_LobbyComponent` und die Steam-Sitzung (H:\ASH 97c3254) bleiben, `W_LobbyMenu` wird als Hülle mit dem Ash-Menü gefüllt (Weg A). Koop über Steam-Einladung und „Koop beitreten“.
+- **Bestätigt S7even 05.11. abends** (Seite „Ash Hauptmenü“ https://claude.ai/artifact/LFozriuQ7THvZzZXvF8Mr8, Fassung „Altes Ash, nur übertragen“): das Oktober-Menü unverändert. Die Figur im Pod entfällt im Hauptmenü; Gruppe sammeln und READY kommen als Lobby „Lager vor dem Aufbruch“ nach „Start“ (Schritt 7, S7even 05.11.); Lobby-Karte, `BP_LobbyController`, `BPC_LobbyComponent` und die Steam-Sitzung (H:\ASH 97c3254) bleiben, `W_LobbyMenu` wird als Hülle mit dem Ash-Menü gefüllt (Weg A). Koop über Steam-Einladung und „Koop beitreten“.
 - **Einstiege für das Ash-Menü** (Roadmap-Chat 05.11., H:\ASH 97c3254):
   - Sitzung anlegen: `BP_LobbyController`, Ereignis `AshSteamSitzung` (nur mit Autorität: DestroySession → CreateAdvancedSession, 4 Plätze, Lobbys, Einladungen); läuft heute aus BeginPlay, das Menü kann es selbst rufen.
   - Welt eröffnen: `BPC_LobbyComponent` `StartHostCountdown(Level, Countdown Time)` bzw. `HostGame(Level, Delay)` → `servertravel <Level>?listen` (heute `L_AshWorld`).
