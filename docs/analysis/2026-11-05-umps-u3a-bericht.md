@@ -39,8 +39,26 @@ Stand: **gebaut, Handtest offen.** Alles in `H:\ASH`, gepusht nach `s7games/Ash`
 - **Testkarte:** `u3_testkarte.py` (Boden nur auf der Landschaft, eigene Actors je Ordner wiederholbar) lässt sich für den Platz Hausteile erweitern. Gesetzte Kisten leeren sich beim Start.
 - **Blueprint-Standardwerte** setzt man über `export_text`/`import_text` (siehe `u3_bp_ids.py`, Falle im Abschnitt Gelernt).
 
+## Nachträge 05./06.11. (nach dem ersten Handtest)
+
+**Gebaut (H:\ASH, alles gepusht):**
+- Bogen und Knoten-Werte mit alten IDs (e3264ca), Missionen, Steine, Neuspeichern (0ea92f9). Damit sind Tiere, Zombies und Missionen auf Ash-IDs.
+- Neue `L_AshTests` mit Plätzen 1 bis 6 und Welt-Ecke „Gather, Fire, Animals“ (832dadf).
+- 40 Weltmodelle getauscht (c4969ff), Werkbank-Rezepte bereinigt (f947ecd), Test Kit am PlayerStart (4ab06ec).
+- Kleidung bis U5 mit Grundkörper (8ae1b2c). Siegel in Lobby und Pause entzerrt, Kommandanten-Funk beim Missions-Update aus (0b106d1).
+
+**Gelernt:**
+- Nach einem Kompilieren keine Bauteil-Vorlagen lesen, sonst stürzt der Editor ab. Nur Blueprints mit alten IDs auf der Platte bearbeiten.
+- Keinen festen PNG-Exporter vorgeben. HDR-Symbole gehen über `export_texture2d` heraus.
+- Gesetzte Kisten verlieren „Random Loot Spawn Count“ beim Neuaufbau. Deshalb eine Kind-Klasse (`BP_AshTestKit`).
+- Die UMPS-Figur hat keinen eigenen Oberkörper unter der Kleidung. Ein leeres Rüstungsmodell blendet Oberkörper und Arme aus.
+- Wenn der MCP in Claude Code getrennt ist, gehen Graphen und Widgets über `Tools/mcp_call.mjs` (Werkzeugsätze `editor_toolset.toolsets.blueprint.BlueprintTools` und `UMGToolSet.UMGToolSet`).
+
+**Handtest:** Alle U3a-Punkte bestanden (S7even 05.11.).
+
 ## Offen
-- Handtest (11 Punkte, zwei Spieler).
-- Tiere (Wildschwein, Huhn), Zombies und Missionen geben noch UMPS-IDs (Variable „Items to Drop“ nicht erreichbar, im Graph?).
+- Nachtest p14: Kleidung anziehen.
+- Die Ladebild- und Tester-Build-Punkte K1, L2, L3, L4 und L6 prüft S7even später. Sie stehen in STAND unter M0.
 - Ash-Hölzer, Holzkohle und Stroh fehlen in den Brennstoff-Listen von Feuer und Ofen.
-- Fragen für den Morgen und Löschwünsche: im Plan.
+- Löschliste (Nails, MetalScrap, alte Test-Kisten-Klassen unter `/Game/Ash/Dev/U3a`) liegt beim Koordinator.
+- Weltmodelle Schritt 4 und 5 (Fremdpakete, neue Modelle) sind nicht freigegeben.
