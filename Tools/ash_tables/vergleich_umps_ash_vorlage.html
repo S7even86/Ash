@@ -54,6 +54,7 @@ code{font-family:var(--f-mono);font-size:.82em}
     <h1>UMPS-Ash-Vergleich</h1>
     <p>Alles, was beim Umzug von UMPS auf Ash getauscht wird: links der UMPS-Gegenstand, rechts der geplante Ash-Ersatz. Getauscht wird erst nach deinem Urteil. <b>Passt</b> heißt: so tauschen. <b>Anderer Ersatz</b>: bitte in der Notiz sagen, welcher. <b>Bleibt UMPS</b>: der UMPS-Gegenstand bleibt im Spiel.</p>
     <p><b>Stand</b> „offen“ heißt: Die Welt gibt den UMPS-Gegenstand noch aus (Knoten-Werte, Spawner, Händler, Missionen). Die UMPS-Bilder kommen nach dem Export im Editor dazu, bis dahin steht dort ein Platzhalter. Bauteile, Möbel und Stationen gehören zu U3b und fehlen hier.</p>
+    <p><b>Weltmodell</b> ist das Modell, das auf dem Boden liegt. „Fehlt, Platzhalter …“ heißt: Der Ash-Gegenstand zeigt noch ein geerbtes UMPS-Modell (oft der Holzstamm <code>SM_WoodenLog_02</code> oder die Jacke <code>SM_Jacket</code>). Dahinter steht, was es dafür gibt: ein Ash-Modell, ein Modell aus einem Fremdpaket in G:\Game, nur ein ESRPG-Modell (nach deiner Antwort 4 nicht übernommen) oder nichts.</p>
     <p id="status">Speicher wird verbunden …</p>
   </section>
   <div class="bar">
@@ -87,6 +88,8 @@ function render(){
     const q=el("div"); q.append(el("b",null,"Quelle in der Welt: "),document.createTextNode(d.q)); m.append(q);
     const t=el("div"); t.append(el("b",null,"Stand: "));
     const sp=el("span","s-"+(d.s==="nur Ash"?"nur":d.s), d.s==="offen"?"offen, noch in "+d.noch:d.s==="weg"?"weg":d.s); t.append(sp); m.append(t);
+    if(d.uw||d.aw){const w=el("div"); w.append(el("b",null,"Weltmodell: "),document.createTextNode((d.uw?"UMPS "+d.uw:"")+(d.uw&&d.aw?" → ":"")));
+      if(d.aw) w.append(el("span",d.aw.startsWith("fehlt")?"s-offen":"s-getauscht","Ash "+d.aw)); m.append(w);}
     if(d.h){const h=el("div"); h.append(el("b",null,"Ash-Symbol: "),el("span","s-offen",d.h)); m.append(h);}
     c.append(m);
     const row=el("div","row");

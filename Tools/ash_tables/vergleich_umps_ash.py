@@ -52,6 +52,14 @@ def wort(n):
                  ("BP_Animal_", "Tier"), ("BP_Enemy_", "Gegner"), ("BP_AI_", "Gegner"), ("BP_Recycler", "Recycler")):
         if n.startswith(a): return w
     return n
+welt = {r["id"]: r for r in csv.DictReader(open(G + "Tools/ash_tables/u3_weltmodelle.csv", encoding="utf-8-sig"))}   # u3_weltmodelle.py
+modell = lambda r: r[14].split(".")[-1] if r and r[14] not in ("", "None") else "–"
+def weltmodell(a):
+    w = welt.get(a)
+    if not w: return ""
+    if w["stand"] == "Ash-Modell": return f"Ash ({w['jetzt']})"
+    s = w["stand"].replace("Platzhalter, ", "")
+    return f"fehlt, Platzhalter {w['jetzt']} · {s}" + (f": {w['g_modell'].rsplit('/', 1)[-1]}" if w["g_modell"] and "ESRPG" not in s else "")
 daten = []
 for z in zeilen:
     u, a = z["umps_id"], z["ash_id"]
@@ -66,7 +74,8 @@ for z in zeilen:
     daten.append({"id": u or a, "art": z["art"], "u": u, "un": ur[1] if ur else "", "ub": bild(textur(ur), H + "Saved/u3/umps_icons"),
                   "a": "" if a == "fällt weg" else a, "an": ar[1] if ar else ("fällt weg" if a == "fällt weg" else ""),
                   "ab": bild(at, H + "Saved/u3/umps_icons" if umps_sym else G + "Ash/Saved/Icons"), "h": hinweis,
-                  "q": quelle or "–", "s": stand, "noch": ", ".join(r)})
+                  "q": quelle or "–", "s": stand, "noch": ", ".join(r),
+                  "uw": modell(ur) if ur else "", "aw": weltmodell(a)})
 umps_namen = sorted({textur(alt.get(z["umps_id"])) for z in zeilen} | {textur(neu.get(z["ash_id"])) for z in zeilen
                      if neu.get(z["ash_id"]) and "/Shared/BaseAssets/" in neu[z["ash_id"]][5]} - {""})
 open(H + "Saved/u3/umps_icons_liste.txt", "w", encoding="utf-8").write("\n".join(umps_namen) + "\n")   # für u3_symbole_export.py
