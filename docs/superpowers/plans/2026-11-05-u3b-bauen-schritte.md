@@ -30,6 +30,13 @@ Spalten: `ash_id`, `name_en`, `form`, `stufe`, `ash_quelle` (alte Klasse oder al
 
 Erzeugt wurde die CSV aus `hausteile_plan.py` (`teile()`, `FORMEN`, `ANDOCK`, `naechste()`), `u3_umbenennen.csv` und dem Umfang aus `u3_umfang.py` (nur, was im Spiel erreichbar ist). Ställe sind nach der STAND-Sichtung Nr. 52 nicht drin. Das Erzeuger-Skript liegt nur im Notizordner. Wenn die CSV nachgezogen werden muss, gehört es nach `Tools/ash_tables/u3b_bauteile.py`.
 
+### Abgleich mit U3a (05.11. nachts, U3-Chat, [Bericht U3a](../../analysis/2026-11-05-umps-u3a-bericht.md))
+- **IDs:** Alle 197 `ash_id` stehen in der eingespielten `DT_ItemData`. Die Kochtopf-Zeile heißt jetzt `Ash_Build_CookingPot`.
+- **Stationen:** 13 Zeilen zeigen jetzt auf die U3a-Klassen `BP_AshStation_<Station>` (Kind von `BP_Workbench`, eigene Rezept-Tabelle). Es fehlen nur Geist, Modell und `BuildingData`. Der Schmelzofen ist damit eine Rezept-Station wie die anderen (Festlegung U3-Plan), der UMPS-Veredel-Ofen bleibt daneben. `Ash_Build_CompostBin` hat keine U3a-Klasse, also kein Rezept.
+- **Einspielen (Schritt 3, 4, 6):** Statt `gen_build_items.py` + `apply_slice.py` die U3a-Kette nutzen. `u3_umrechnen.py` bekommt `BuildingData` und die Aufwert-Zeilen dazu, `u3_einspielen.py` vergleicht mit dem zuletzt eingespielten Stand (`H:/ASH/Saved/u3/eingespielt/`). Die Platzierbaren stehen heute mit der Vorlage `Wood` darin (keine Halte-Klasse), sie brauchen `Holdable Class = BP_Holdable_Building`.
+- **Kisten (Schritt 6, 8):** `Inventory` und `Inventory Size` sind an gesetzten Kisten gesperrt, und UMPS legt das Inventar beim Start neu an. Die 20 Plätze gehören als Standardwert in die Kisten-Klasse. Testplätze füllt man mit Welt-Gegenständen (`BP_InventoryItem`, „Item Data“), so wie `u3_testkarte.py` es macht. Eine „Kiste mit allen Teilen“ gibt es deshalb nicht.
+- **Testkarte (Schritt 8):** `u3_testkarte.py` lässt sich um den Hof „Bauen“ erweitern (Boden nur auf der Landschaft, eigene Actors je Ordner, wiederholbar).
+
 ## Aufgaben
 
 ### Schritt 1: Im Editor ablesen (etwa 20 Minuten, nur lesen)
