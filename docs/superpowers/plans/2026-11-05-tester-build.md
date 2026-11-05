@@ -10,6 +10,7 @@ Ein Windows-Paket aus `H:\ASH`, das S7even und ein Freund über Steam zusammen s
 - Schrittliste Ladebilder und Funk ist eingespielt (Ash-Ladebilder, Menü-Siegel, kein Kommandanten-Funk, kein Fallschirm).
 - Visual Studio 2022 mit .NET Framework 4.8.1 SDK (war am 03.11. nötig). Engine `G:/Unreal Engine/UE_5.8`.
 - Platz: H: hat 184 GB frei. Gebraucht werden etwa 45 GB (Kochspeicher, Paket, Zip).
+- Entschieden 05.11. (S7even): Kein Geld für Steam. Der Build läuft dauerhaft über die kostenlose Test-App Spacewar (App-ID 480), keine eigene App-ID, kein Steam Direct, kein Hochladen auf Steam. Der Freund bekommt den Build über einen Download-Link.
 - Zwei Steam-Konten: S7even und der Freund. Zwei Fenster mit demselben Konto treten sich nicht bei (Lehre 03.11.).
 
 ## Bestand
@@ -91,6 +92,7 @@ Ein Windows-Paket aus `H:\ASH`, das S7even und ein Freund über Steam zusammen s
 - `BPC_LobbyComponent`: Beim Erstellen „Use LAN“ aus, „Use Presence“ an (Vermutung, im Editor prüfen). Host-Weg muss `?listen` öffnen (Lehre 03.11.: ohne Ladebildschirm blieb der Host im Menü).
 - `steam_appid.txt`: In Development schreibt die Engine sie beim Start selbst neben `Ash/Binaries/Win64/`. Nur bei Shipping von Hand anlegen, Inhalt `480`.
 - Advanced Steam Sessions erst, wenn Freundesliste oder Steam-Bilder gebraucht werden (Frage 4). Quelle: gleicher Stand von mordentral, nicht `UMSP_SteamPack_V5` (5.4).
+- Sitzungs-Suche filtern: Unter 480 sieht die Liste auch fremde Spacewar-Sitzungen. Beim Eröffnen eine eigene Sitzungs-Einstellung setzen (z. B. `ASHBUILD` = Build-Nummer) und bei der Suche nur Treffer mit diesem Wert zeigen. Vermutung, im Editor prüfen: Die UMPS-Lobby kennt dafür schon Zusatz-Einstellungen in Advanced Sessions.
 - Prüfung: Editor-Neustart ohne Fehler. Im Protokoll `LogOnline: … STEAM` und `SteamSocketsNetDriver`, kein stiller Rückfall auf `IpNetDriver`.
 - Commit: `s7games/Ash`, Lizenz-Eintrag Advanced Sessions für `H:\ASH` in `docs/reference/lager-lizenzen.md`.
 
@@ -126,9 +128,9 @@ Ein Windows-Paket aus `H:\ASH`, das S7even und ein Freund über Steam zusammen s
 - Commit: Bericht `docs/analysis/` in G:\Game.
 
 ### Aufgabe t8: Weitergabe (1 h plus Hochladen)
-- Schritte: `H:/AshBuild/Gleichstand/Windows` mit 7-Zip als `Ash0.3.zip` packen (etwa 11 GB, die Daten sind schon gepackt, 15–30 Minuten). Hochladen nach Google Drive, Freigabe nur für den Freund. Hochladen bei 40 Mbit/s etwa 40 Minuten (Schätzung). Versand erst nach Ja von S7even.
-- Hinweis an den Tester: Ordner entpacken, `Ash.exe` starten, Steam muss laufen, alte Spielstände vom 03.11. gelten nicht.
-- Später, nur mit eigener App-ID (Steam Direct, 100 USD, Wartezeiten laut `steam-publish`): Depot, `app_build_<AppID>.vdf`, Hochladen mit `steamcmd`, Beta-Zweig mit Passwort (Passwort vor „Set Build Live“). Dann Shipping und `-patchpaddingalign=1048576 -blocksize=1048576`.
+- Schritte: `H:/AshBuild/Gleichstand/Windows` mit 7-Zip als `Ash0.3.zip` packen (etwa 11 GB, die Daten sind schon gepackt, 15–30 Minuten). Hochladen zu einem Speicherdienst (Vorschlag Google Drive), Download-Link nur für den Freund. Hochladen bei 40 Mbit/s etwa 40 Minuten (Schätzung). Versand des Links erst nach Ja von S7even.
+- Hinweis an den Tester: Ordner entpacken, `Ash.exe` starten, Steam muss laufen (eigenes Konto, Spacewar muss er nicht besitzen oder installieren), im Overlay steht „Spacewar“, alte Spielstände vom 03.11. gelten nicht.
+- Kein Steam-Hochladen (`steamcmd`, Depot, Beta-Zweig): Das ginge nur mit eigener App-ID über Steam Direct (Gebühr), das ist nicht geplant. Der Skill `steam-publish` bleibt bis dahin ungenutzt.
 
 ## Prüfliste Koop mit dem Freund
 - [ ] **Start:** Beide starten `Ash.exe` mit laufendem Steam. Umschalt+Tab öffnet das Steam-Overlay, oben steht „Spacewar“ (Test-ID 480).
@@ -153,7 +155,7 @@ Ein Windows-Paket aus `H:\ASH`, das S7even und ein Freund über Steam zusammen s
 
 ## Fragen für den Morgen
 1. **Probe-Build nach U3?** Vorschlag: ja, nur an den Freund, als Vorschau gekennzeichnet.
-2. **Steam-App-ID:** Test-ID 480 oder gleich eine eigene? Vorschlag: 480 bis zur Store-Seite, eigene App-ID mit Beta-Zweig später.
+2. **Steam-App-ID:** Entschieden 05.11.: Spacewar (480), keine eigene App-ID, weil kein Geld für Steam.
 3. **`UMSEDialogueEditor`:** Abschalten und den Ordner nach `H:/ASH_Sicherung/Plugins/` legen? Vorschlag: ja. Löschen nur nach deinem Ja.
 4. **Advanced Steam Sessions dazu?** Vorschlag: nein, wie am 03.11. nur Advanced Sessions. Nachrüsten, wenn Freundesliste oder Steam-Bilder ins Menü sollen.
-5. **Weg zum Freund:** Google Drive mit Link nur für ihn? Vorschlag: ja, `Ash0.3.zip`, Versand erst nach deinem Ja.
+5. **Weg zum Freund:** Entschieden 05.11.: Download-Link (`Ash0.3.zip`, Vorschlag Google Drive), Versand erst nach deinem Ja.
