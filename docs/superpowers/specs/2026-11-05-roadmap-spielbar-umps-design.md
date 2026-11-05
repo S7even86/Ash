@@ -134,7 +134,7 @@ Klettern, Werkzeuge Teil 2, Wasser, Schild, Kirschholz: nach Bedarf, nicht auf d
 
 ## Offene Fragen
 1. Welche UMPS-Gegner kommen auf die Tester-Karte (Zombies passen nicht zum Stil)?
-2. Gibt es einen zweiten Rechner für ein zweites Steam-Konto? Wenn nein, bleibt der Steam-Beitritt bis zum Freundestest bei M2 ungeprüft.
+2. **Entschieden 05.11.:** Kein zweiter Rechner. Der Steam-Beitritt bleibt bis zum Freundestest bei M2 ungeprüft. In M0 und U4b gilt nur die Prüfung im Paket allein.
 3. Weg E so übernehmen (M0 und M1 intern, Freund erst bei M2, U3b geteilt, U6a vor U4/U5, Ställe nach U6b)?
 4. Wolle für M1: wildes Schaf aus den Ställen vorziehen (rund 2 h) oder Wollkleidung bis U6b als Ausnahme listen?
 5. Regel „Testkarte mitziehen“ in CLAUDE.md auf `L_AshTests` und `L_AshWorld` umstellen (Testkarten-Aufgabe t8, nur mit Ja)?
