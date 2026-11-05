@@ -24,6 +24,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 
 - **`STAND.md` – wo das Spiel steht, was offen ist, was auf S7even wartet (einzige Stand-Liste)**
 - **`ROADMAP.md` – Ziel, Kapitel-Reihenfolge mit Stand, Phasen bis zum Slice und danach**
+- `superpowers/specs/2026-11-05-roadmap-spielbar-umps-design.md` – Weg zum spielbaren Stand auf UMPS (Meilensteine M0–M2, Abhängigkeiten, Wege mit Für und Wider)
 - `anleitungen/editor-einstellungen.md` – Editor-Anleitung (groß, über die §-Nummern lesen)
 - `reference/lager-lizenzen.md` – Herkunft und Lizenz jedes übernommenen Pakets
 - `reference/esrpg-v4-doku.md`, `esrpg-v5-doku.md`, `esrpg-intern.md`, `esrpg-community-wissen.md` – ESRPG, in eigenen Worten
