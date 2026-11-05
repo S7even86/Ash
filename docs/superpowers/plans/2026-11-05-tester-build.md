@@ -56,8 +56,8 @@ Ein Windows-Paket aus `H:\ASH`, das S7even und ein Freund über Steam zusammen s
 - Schritte: Sichtbare Texte leeren oder durch Ash-Text ersetzen: `W_Minimap`, `W_PlayerStats`, `W_LobbyMenu`. `W_Watermark` und `W_Promo` nicht mehr erzeugen (Aufruf abklemmen) und Text leeren. `W_Credits` mit Ash-Inhalt (S7 Games, Lizenzen aus `lager-lizenzen.md`) oder abklemmen. Protokoll-Texte mit „UMSE“ und „Dreamrise_“ auf „Ash“ ändern.
 - Restordner `/Game/Dreamrise_UMSE` im Editor nach `/Game/Ash/World/Landscape/` (Ebenen, Gras, Masken), `/Game/Ash/UI/Fonts/` und `/Game/Ash/Systems/Dialogue/` verschieben, danach „Fix Up Redirectors“. `SubtitleFontName` auf den neuen Schriftpfad. Lehre U2: Kopieren und Laden einer Karte stürzt ab, nur verschieben.
 - Startbild `Splash.png` ohne „EDITOR“ (Vorlage `G:/Game/Ash/Content/Splash/Splash.bmp`). Symbol `G:/Game/Ash/Build/Windows/Application.ico` nach `H:/ASH/Build/Windows/`.
-- `UMSEDialogueEditor` abschalten (`"Enabled": false` in `Ash.uproject`) und den Ordner zur Sicherung legen, siehe Frage 3. Es ist nur ein Editor-Modul und käme nicht ins Paket, der Name steht aber im Projekt.
-- Prüfung ohne Editor: Skript nach dem Muster der Suche vom 05.11. sucht in `H:/ASH/Content` und `Config` nach `UMSE|UMSP|UMPS|Dreamrise|Ultimate Multiplayer` in lesbarem Text. Erlaubt bleiben nur die Import-Angaben der Modelle („Dreamrise Studios“ als Quelldatei, nur im Editor) und die Weiterleitungen in `[CoreRedirects]`. Nach dem Packen: `Manifest_*_Win64.txt` und das Kochprotokoll nach denselben Namen durchsuchen. Vermutung: Die Pfade in `.utoc` sind gepackt und nicht direkt lesbar, dafür `UnrealPak.exe <Ash-Windows.utoc> -List` probieren.
+- `UMSEDialogueEditor` bleibt an (Entscheidung 05.11., S7even bearbeitet damit Dialoge). Es ist nur ein Editor-Modul und kommt nicht ins Paket. Im Kochprotokoll prüfen, dass kein Modul dieses Namens mitgepackt wird.
+- Prüfung ohne Editor: Skript nach dem Muster der Suche vom 05.11. sucht in `H:/ASH/Content` und `Config` nach `UMSE|UMSP|UMPS|Dreamrise|Ultimate Multiplayer` in lesbarem Text. Erlaubt bleiben nur die Import-Angaben der Modelle („Dreamrise Studios“ als Quelldatei, nur im Editor) und die Weiterleitungen in `[CoreRedirects]`, dazu der Plugin-Name `UMSEDialogueEditor` in `Ash.uproject` und `Plugins/` (nur Editor). Nach dem Packen: `Manifest_*_Win64.txt` und das Kochprotokoll nach denselben Namen durchsuchen. Vermutung: Die Pfade in `.utoc` sind gepackt und nicht direkt lesbar, dafür `UnrealPak.exe <Ash-Windows.utoc> -List` probieren.
 - Im Spiel: Fenstertitel „Ash“, Startbild, Ladebilder, Lobby, Pause, Karte, Spielerwerte ansehen.
 - Commit: `s7games/Ash`, Suchskript in `G:/Game/Tools`.
 
@@ -156,6 +156,6 @@ Ein Windows-Paket aus `H:\ASH`, das S7even und ein Freund über Steam zusammen s
 ## Fragen für den Morgen
 1. **Probe-Build nach U3?** Vorschlag: ja, nur an den Freund, als Vorschau gekennzeichnet.
 2. **Steam-App-ID:** Entschieden 05.11.: Spacewar (480), keine eigene App-ID, weil kein Geld für Steam.
-3. **`UMSEDialogueEditor`:** Abschalten und den Ordner nach `H:/ASH_Sicherung/Plugins/` legen? Vorschlag: ja. Löschen nur nach deinem Ja.
+3. **`UMSEDialogueEditor`:** Entschieden 05.11.: bleibt an, S7even bearbeitet damit Dialoge.
 4. **Advanced Steam Sessions dazu?** Vorschlag: nein, wie am 03.11. nur Advanced Sessions. Nachrüsten, wenn Freundesliste oder Steam-Bilder ins Menü sollen.
 5. **Weg zum Freund:** Entschieden 05.11.: Download-Link (`Ash0.3.zip`, Vorschlag Google Drive), Versand erst nach deinem Ja.
