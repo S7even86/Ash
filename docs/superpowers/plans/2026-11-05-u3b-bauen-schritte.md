@@ -10,6 +10,8 @@ U3b baut in H:\ASH auf dem UMPS-Bausystem, Grundlage ist die Zuordnung in der CS
 
 Das Kapitel endet mit Plätzen auf `L_AshTests` (H:\ASH) und einem Handtest mit zwei Fenstern.
 
+**Vorgabe S7even 05.11. abends (Bildrunde Bauanzeige):** Hausteile bleiben **Gegenstände**, die an Werkbank oder Station hergestellt und dann aus Inventar oder Schnellleiste gesetzt werden (wie im alten Ash, ARK, Conan). Setzen kostet keine Rohstoffe; die UMPS-Kostenzeile mit Rohstoffen „macht keinen Sinn, da das Teil fertig gebaut im Inventar liegt“. Aufwerten und Reparieren kosten weiter Rohstoffe. Anzeige siehe U4b-Schritte, Schritt 11.
+
 ## Voraussetzungen
 - Der Handtest von U3a ist bestanden (Entscheidung 0010). Vorher wird hier nichts gebaut.
 - Gegenstände, Rezepte und Stationen aus U3a liegen in `DT_ItemData` und den Rezept-Tabellen. Die ID des Kochtopfs steht fest (Zeile „(ID aus U3a)“ in der CSV nachtragen).
