@@ -1,0 +1,41 @@
+﻿id,mesh,grund
+Ash_Bag_Cloth,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Backpack/SM_Backpack_01.SM_Backpack_01,UMPS-Gegenstück SmallBackpack
+Ash_Bedroll,/Game/Ash/Items/Bedroll/SM_AshBedroll_001.SM_AshBedroll_001,Ash-Modell
+Ash_Berries,/Game/Ash/Shared/BaseAssets/Assets/Items/SM_Berries.SM_Berries,UMPS-Gegenstück PurpleBerries
+Ash_Clay,/Game/Ash/Items/Resources/SM_AshClay.SM_AshClay,Ash-Modell
+Ash_Cloth_Bandana_Red,/Game/Ash/Shared/BaseAssets/Assets/Items/SM_Bandana.SM_Bandana,UMPS-Gegenstück Bandana
+Ash_Cloth_Chain_Body,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Torso/SM_Vest_01.SM_Vest_01,UMPS-Gegenstück BulletproofVest
+Ash_Cloth_Chain_Head,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Head/SM_Head_03.SM_Head_03,UMPS-Gegenstück CamoMilitaryHelmet
+Ash_Cloth_Civil_Body,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Torso/SM_Jacket_04.SM_Jacket_04,UMPS-Gegenstück DesertMilitaryJacket
+Ash_Cloth_Civil_Head,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Head/SM_Head_01.SM_Head_01,UMPS-Gegenstück Hat
+Ash_Cloth_DarkLeather_Feet,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Boots/SM_Boots_02.SM_Boots_02,UMPS-Gegenstück MilitaryBoots
+Ash_Cloth_DarkLeather_Legs,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Bottom/SM_Bottom_06.SM_Bottom_06,UMPS-Gegenstück BlackJeans
+Ash_Cloth_Gold_Body,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Torso/SM_Jacket_03.SM_Jacket_03,UMPS-Gegenstück WinterMilitaryJacket
+Ash_Cloth_Leather_Body,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Torso/SM_Torso_02.SM_Torso_02,UMPS-Gegenstück MilitaryShirt
+Ash_Cloth_Leather_Feet,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Boots/SM_Boots_03.SM_Boots_03,UMPS-Gegenstück BigBoots
+Ash_Cloth_Leather_Legs,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Bottom/SM_Bottom_02.SM_Bottom_02,UMPS-Gegenstück CamoMilitaryJeans
+Ash_Cloth_Leather_Shoes,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Boots/SM_Boots_04.SM_Boots_04,UMPS-Gegenstück Sneakers
+Ash_Cloth_LightLeather_Legs,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Bottom/SM_Bottom_03.SM_Bottom_03,UMPS-Gegenstück DesertMilitaryJeans
+Ash_Cloth_Linen_Body,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Torso/SM_Torso_01.SM_Torso_01,UMPS-Gegenstück ClothShirt
+Ash_Cloth_Linen_Feet,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Boots/SM_Boots_01.SM_Boots_01,UMPS-Gegenstück SmallBoots
+Ash_Cloth_Linen_Head,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Head/SM_Head_02.SM_Head_02,UMPS-Gegenstück Cap
+Ash_Cloth_Linen_Legs,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Bottom/SM_Bottom_01.SM_Bottom_01,UMPS-Gegenstück Jeans
+Ash_Cloth_Metal_Body,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Torso/SM_Vest_02.SM_Vest_02,UMPS-Gegenstück CamoMilitaryVest
+Ash_Cloth_Metal_Head,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Head/SM_Head_06.SM_Head_06,UMPS-Gegenstück DesertMilitaryHelmet
+Ash_Cloth_Paladin_Body,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Torso/SM_Vest_04.SM_Vest_04,UMPS-Gegenstück DesertMilitaryVest
+Ash_Cloth_Paladin_Head,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Head/SM_Head_07.SM_Head_07,UMPS-Gegenstück WinterMilitaryHelmet
+Ash_Cloth_Pants,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Bottom/SM_Bottom_07.SM_Bottom_07,UMPS-Gegenstück Shorts
+Ash_Cloth_Rogue_Body,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Torso/SM_Hoodie.SM_Hoodie,UMPS-Gegenstück Hoodie
+Ash_Cloth_Rogue_BodyB,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Torso/SM_Jacket_02.SM_Jacket_02,UMPS-Gegenstück CamoMilitaryJacket
+Ash_Cloth_Rope_Legs,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Bottom/SM_Bottom_05.SM_Bottom_05,UMPS-Gegenstück BlackShorts
+Ash_Cloth_Wool_Body,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Torso/SM_LongShirt.SM_LongShirt,UMPS-Gegenstück Sweater
+Ash_Cloth_Wool_Legs,/Game/Ash/Shared/BaseAssets/Assets/Characters/Character/StaticMesh/Bottom/SM_Bottom_04.SM_Bottom_04,UMPS-Gegenstück WinterMilitaryJeans
+Ash_Coins,/Game/Ash/Shared/BaseAssets/Assets/Items/SM_Cash.SM_Cash,UMPS-Gegenstück Cash
+Ash_Fiber,/Game/Ash/Shared/BaseAssets/Assets/Items/SM_Cloth.SM_Cloth,UMPS-Gegenstück Cloth
+Ash_Herb_Nettle,/Game/Ash/Items/Resources/SM_AshHerb_Nettle.SM_AshHerb_Nettle,Ash-Modell
+Ash_Leather,/Game/Ash/Shared/BaseAssets/Assets/Items/SM_Leather.SM_Leather,UMPS-Gegenstück Leather
+Ash_Lockpick,/Game/Ash/Shared/BaseAssets/Assets/Items/SM_Lockpick.SM_Lockpick,UMPS-Gegenstück Lockpick
+Ash_Mushroom_FlyAgaric,/Game/Ash/Items/Resources/SM_AshPilz_FlyAgaric_v1.SM_AshPilz_FlyAgaric_v1,Ash-Modell
+Ash_Mushroom_Honey,/Game/Ash/Items/Resources/SM_AshPilz_Honey_v1.SM_AshPilz_Honey_v1,Ash-Modell
+Ash_Mushroom_Porcini,/Game/Ash/Items/Resources/SM_AshPilz_Porcini_v1.SM_AshPilz_Porcini_v1,Ash-Modell
+Ash_Plank,/Game/Ash/Shared/BaseAssets/Assets/Items/SM_WoodenPlanks.SM_WoodenPlanks,UMPS-Gegenstück WoodenPlank

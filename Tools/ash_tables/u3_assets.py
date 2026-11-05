@@ -3,7 +3,7 @@ Liest .uasset-Bytes (kein Editor), folgt /Game/-Pfaden in G:/Game/Ash/Content. E
 Schreibt Tools/ash_tables/u3_assets.json: kopieren (fehlen in H:/ASH), schon_da, esrpg (wer braucht ESRPG), fehlt_quelle.
 Aufruf: python -I Tools/ash_tables/u3_assets.py [--kopieren]   (--kopieren legt die Dateien in H:/ASH/Content ab, überschreibt nichts)
 """
-import runpy, sys, io, contextlib, os, re, json, shutil, collections
+import runpy, sys, io, contextlib, os, re, json, shutil, collections, csv
 HIER = os.path.dirname(os.path.abspath(__file__))
 QUELLE, ZIEL = "G:/Game/Ash/Content", "H:/ASH/Content"
 ESRPG = "/Game/EasySurvivalRPG"
@@ -26,6 +26,9 @@ for k in mit:
     r = items[k]
     for p in re.findall(r"(/Game/[^'\".]+)\.", r["Icon"] + " " + r["StaticMeshes"]):
         saat[p].add(k)
+# Weltmodell-Tausch 05.11.: Ash-eigene Modelle aus u3_weltmodelle_tausch.csv als weitere Startpunkte
+for r in csv.DictReader(open(os.path.join(HIER, "u3_weltmodelle_tausch.csv"), encoding="utf-8-sig")):
+    if r["mesh"].startswith("/Game/Ash/Items/"): saat[r["mesh"].split(".")[0]].add(r["id"])
 
 seen, todo, copy, da, esrpg, fehlt = set(), list(saat), [], [], collections.defaultdict(set), []
 wer = {p: set(v) for p, v in saat.items()}

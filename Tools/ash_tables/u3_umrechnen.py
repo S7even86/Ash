@@ -87,6 +87,7 @@ def pfad(s):
     m = re.search(r"'(/Game/[^']+)'", s)
     return m[1] if m else None
 
+WELT = {r["id"]: r["mesh"] for r in csv.DictReader(open("G:/Game/Tools/ash_tables/u3_weltmodelle_tausch.csv", encoding="utf-8-sig"))}
 def ash_zeile(k):
     r, v = items[k], vorlage(k)
     z = list(alt_zeilen[v])
@@ -99,6 +100,7 @@ def ash_zeile(k):
     if ic and not ic.startswith(ESRPG): z[SP["Item Icon"]] = ic
     m = re.search(r'"Drop",\s*"[^\']*\'(/Game/[^\']+)\'', r["StaticMeshes"])
     if m and not m[1].startswith(ESRPG): z[SP["Mesh"]] = m[1]
+    z[SP["Mesh"]] = WELT.get(n, z[SP["Mesh"]])   # Weltmodell-Tausch 05.11. (Ash-eigene Modelle, UMPS-Gegenstück), S7even: „direkt tauschen“
     c = re.search(r"ResourceType=Coins,Value=([\d.]+)", r["CostValue"])
     z[SP["Sell Price"]] = str(int(round(float(c[1])))) if c else "0"
     z[SP["Weight"]] = "%.6f" % float(r["Weight"] or 0)
