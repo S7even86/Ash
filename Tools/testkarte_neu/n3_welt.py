@@ -4,7 +4,7 @@
 # Aufruf: ue_remote.py G:/Game/Tools/testkarte_neu/n3_welt.py --timeout 180
 import unreal, sys
 sys.path.insert(0, "G:/Game/Tools/testkarte_neu")
-import plan
+import importlib, plan; importlib.reload(plan)   # der Editor hält Module über Aufrufe hinweg (05.11.)
 KARTE = "/Game/Ash/World/Maps/L_AshTests"
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

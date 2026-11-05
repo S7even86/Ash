@@ -494,6 +494,9 @@ Nur gelesen, nichts geändert. Grundregel: Nutzen ist erlaubt, auch ohne Kaufnac
 | `Content/Vendor/Weapon_Pack` | Free Fantasy Weapon Sample Pack | Fab | ✅ P, Pro, UEM (laut `asset-inventory.md`) | |
 | `Content/Ash/UI/Icons`, `Content/Ash/UI/Menus` (Ladebilder, Siegel, seit 05.11.), `Content/Splash` | eigene Ash-Bilder: Symbole aus den Modellen gerendert, Concept-Art `docs/concept-art` | eigen | ✅ eigen | Die Symbole leiten sich von den Modellen der Zeilen oben ab, für sie gilt deren Lizenz |
 | Engine-Plugins (Water, ChaosVehicles, LiveLink, AppleARKitFaceSupport, Python, MCP, AllToolsets) | Epic Games | Engine 5.8 | ✅ Unreal-Engine-Lizenz | ChaosVehicles fällt mit den Fahrzeugen weg |
+| `Content/Ash/World/Landscape` (seit 05.11., Landschafts-Automaterial `M_Landscape`/`MI_Landscape`, 8 LayerInfos, 11 Grasarten, Gras-Modelle, 5 Felstexturen; 158 Dateien, 1,2 GB) | Brushify Mega Pack 5.0 / Joe Garth | gekauft, `E:/Assets/Landscape/Brushify Mega Pack 5.0` (Zip vom 02.11.), Ordner ohne Paketnamen umbenannt | ✅ gekauft | mit UE 4.20 gespeichert; ohne DesignPacks, DistanceMeshes, Maps |
+| `Content/UltraDynamicSky` (seit 05.11., ohne `Maps/`) | Ultra Dynamic Sky v9.7 / Everett Gunther | Kopie aus G:/Game/Ash/Content/UltraDynamicSky | ❓ wie dort: Kaufnachweis vor Release | Himmel und Wetter der leeren Testkarte |
+| Marketplace-Plugins Oceanology Legacy 5.9.0, Riverology 2.3.0 (seit 05.11. in `Ash.uproject`) | Galidar | Engine-Marketplace-Ordner, wie G:\Game | ❓ wie dort: Kaufnachweis vor Release | Meer und Fluss der leeren Testkarte |
 
 **Vor dem Release offen:**
 - Kaufnachweis UMSE (Fab-Konto prüfen) und Drittinhalte in der UMSE-Demo

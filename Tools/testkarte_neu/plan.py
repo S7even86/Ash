@@ -38,5 +38,5 @@ def hoehe(x, y):
     if x >= KUESTE_X0: h = min(h, kueste_h(x))
     d = abs(y - fluss_y(x))
     if d <= 11: h = min(h, fluss_h(d))
-    elif d < 40: h = h * ((d - 11) / 29) ** 2 * (3 - 2 * (d - 11) / 29)   # Hügel laufen zum Ufer hin auf 0 aus, keine Stufe
+    elif d < 40 and h > 0: h = h * ((d - 11) / 29) ** 2 * (3 - 2 * (d - 11) / 29)   # Hügel laufen zum Ufer hin auf 0 aus; nicht unter Wasser (sonst Landzungen an der Mündung, 05.11.)
     return h

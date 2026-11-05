@@ -6,7 +6,7 @@
 # Speichert nicht; danach n3_welt.py. Aufruf: ue_remote.py G:/Game/Tools/testkarte_neu/n2_landschaft.py --timeout 300
 import unreal, sys, struct, zlib
 sys.path.insert(0, "G:/Game/Tools/testkarte_neu")
-import plan
+import importlib, plan; importlib.reload(plan)   # der Editor hält Module über Aufrufe hinweg (05.11.)
 KARTE = "/Game/Ash/World/Maps/L_AshTests"
 FLACH = 32768
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)
@@ -35,7 +35,8 @@ for j in range(hoehe_px):
         v = int(round(FLACH + (plan.hoehe(x0 + i, y0 + j) - p.z / 100) * 128))
         z += bytes((v // 256, v % 256, 0, 255))
     zeilen.append(bytes(z))
-pfad = "H:/ASH/Saved/ash_neu_hoehe.png"
+import time
+pfad = f"H:/ASH/Saved/ash_neu_hoehe_{int(time.time())}.png"   # je Lauf neuer Name: gleicher Name lieferte das alte Bild (05.11.)
 def block(art, daten): return struct.pack(">I", len(daten)) + art + daten + struct.pack(">I", zlib.crc32(art + daten))
 with open(pfad, "wb") as f:
     f.write(bytes.fromhex("89504e470d0a1a0a") + block(b"IHDR", struct.pack(">IIBBBBB", breite, hoehe_px, 8, 6, 0, 0, 0))
@@ -54,4 +55,9 @@ for i, j in ((5, 5), (breite // 2, hoehe_px // 2), (breite - 40, hoehe_px // 2),
     if ist != soll:
         raise RuntimeError(f"ASH-NEU: Bild weicht ab bei {i},{j} ({ist} statt {soll}), nichts eingespielt")
 ok = ls.landscape_import_heightmap_from_render_target(rt, True)
-print(f"ASH-NEU {'PASSED' if ok else 'FAILED'} Höhe eingespielt={ok}, NICHT gespeichert")
+# Schicht Grass ganz füllen: ohne Gewicht liefert das Brushify-Automaterial Schwarz ohne Rauheit, die Fläche spiegelt (05.11. „glänzt“).
+# Hänge und Felsen malt das Automaterial selbst nach Neigung
+rt_g = RL.create_render_target2d(w, breite, hoehe_px, unreal.TextureRenderTargetFormat.RTF_RGBA8)
+RL.clear_render_target2d(w, rt_g, unreal.LinearColor(1, 1, 1, 1))
+ok_g = ls.landscape_import_weightmap_from_render_target(rt_g, "Grass")
+print(f"ASH-NEU {'PASSED' if ok and ok_g else 'FAILED'} Höhe eingespielt={ok}, Grass gefüllt={ok_g}, NICHT gespeichert")
