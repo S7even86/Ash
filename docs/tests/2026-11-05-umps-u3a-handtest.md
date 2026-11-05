@@ -2,7 +2,7 @@
 
 Projekt `H:\ASH`, Karte `L_AshWorld` (alte `L_AshTests`, umbenannt 05.11.). Plan: [U3](../superpowers/plans/2026-11-05-u3-umrechnung.md). Seite mit Urteils-Knöpfen: siehe STAND. Urteile: passt / falsch / später.
 
-Vorweg: Der alte Spielstand aus dem U2-Handtest liegt als `Saved/SaveGames/DefaultServerSave.sav.u2_beiseite` daneben, damit die Startausrüstung neu greift. Beim Play fragt Unreal wie in U2 nach (Fehler in `BP_AIBase` aus dem Original-UMPS): **„Play in Editor“** klicken. Die Plätze 2 bis 6 liegen vom Schild „1 Timber Wall“ aus in einer Reihe nach rechts, je 9 m. Die Gegenstände liegen in Reihen auf dem Boden, weil gesetzte UMPS-Kisten beim Start leer werden.
+Vorweg: Die alten Spielstände liegen als `Saved/SaveGames/DefaultServerSave.sav.u2_beiseite` und `.u3a_vorher_beiseite` (Stand 05.11. 10:46) daneben, damit die Startausrüstung neu greift und Gebautes nicht auf der falschen Karte erscheint. Beim Play fragt Unreal wie in U2 nach (Fehler in `BP_AIBase` aus dem Original-UMPS): **„Play in Editor“** klicken. Die Plätze 2 bis 6 liegen vom Schild „1 Timber Wall“ aus in einer Reihe nach rechts, je 9 m. Die Gegenstände liegen in Reihen auf dem Boden, weil gesetzte UMPS-Kisten beim Start leer werden.
 
 | Nr | Ort | So geht's | Erwartet |
 |---|---|---|---|
