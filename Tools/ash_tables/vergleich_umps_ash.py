@@ -10,10 +10,22 @@ def tab(p): return {r[0]: r for r in csv.reader(open(H + p, encoding="utf-8-sig"
 alt, neu = tab("Saved/u3/vorher/DT_ItemData.csv"), tab("Saved/u3/neu/DT_ItemData.csv")
 zeilen = list(csv.DictReader(open(G + "Tools/ash_tables/vergleich_umps_ash.csv", encoding="utf-8-sig")))
 
+def hdr_lesen(p):
+    """Radiance .hdr, wie ExportTexture2DAsHDR schreibt (unkomprimiertes RGBE trotz Kopfzeile „rle“) -> PIL-Bild in sRGB."""
+    import numpy as np
+    d = open(p, "rb").read(); i = d.index(b"\n\n") + 2; j = d.index(b"\n", i)
+    _, h, _, w = d[i:j].split(); h, w = int(h), int(w)
+    assert len(d) - j - 1 == h * w * 4, "RLE-komprimiert, nicht unterstützt"
+    px = np.frombuffer(d[j + 1:], np.uint8).reshape(h, w, 4)
+    f = np.ldexp(1.0, px[..., 3].astype(int) - 136)[..., None] * px[..., :3]
+    return Image.fromarray((np.clip(f, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8))
+
 def bild(textur, ordner):
     p = f"{ordner}/{textur}.png"
-    if not textur or not os.path.exists(p): return ""
-    im = Image.open(p).convert("RGBA"); im.thumbnail((72, 72))
+    if textur and not os.path.exists(p) and os.path.exists(p[:-4] + ".hdr"): im = hdr_lesen(p[:-4] + ".hdr")
+    elif not textur or not os.path.exists(p): return ""
+    else: im = Image.open(p)
+    im = im.convert("RGBA"); im.thumbnail((72, 72))
     b = io.BytesIO(); im.save(b, "WEBP", quality=80)
     return "data:image/webp;base64," + base64.b64encode(b.getvalue()).decode()
 textur = lambda r: r[5].rsplit(".", 1)[-1] if r and r[5] not in ("", "None") else ""
