@@ -272,16 +272,23 @@ Spalten: `ash_teil, art, ash_quelle, umps_gegenstueck, ziel_pfad_h_ash, eltern_b
 - Commit `s7games/Ash`: Pflanzen, `L_AshTests`. G:\Game: geänderte Skripte.
 - Koop: –. Testkarte: im Commit.
 
-### g8: Ställe nach UMPS-Züchten, Holzstall und Futtertrog (10 h 50 min)
+### g8: Ställe nach UMPS-Züchten, Holzstall und Futtertrog (9 h 20 min, gekürzt am 05.11.)
 
-#### g8.1 Bestand ablesen (30 min)
-- Tun: Play prüfen. `u6a_welt.py lesen` für `BP_Breeder`, `BP_AIBase`, `BP_Animal_Chicken`, `BP_BigChest`. Festhalten: Elternklasse von `BP_Breeder`? Wird er gespeichert? Werden Tiere gespeichert? Wie legt `Spawn New Animal` an? Was macht `BP_AISpawner` mit Spielernähe? Welche Klassen haben die U3b-Zäune `Ash_Build_Zaun`, `_ZaunTor`, `_ZaunPfosten`?
+**Was das UMPS-Züchten kann** (05.11. ohne Editor aus den Namen in `BP_Breeder`, `BP_Animal_Chicken`, `BP_Ghost_ChickenCoop` und den Tabellen gelesen, in g8.1 bestätigen):
+- Gegenstand `ChickenCoop` in `DT_ItemData` (Bau-Klasse `BP_Breeder`, Vorschau `BP_Ghost_ChickenCoop`, Symbol `T_ChickenCoop`), Rezept in `DT_Crafting_Workbench` und `DT_Crafting_Building`. Herstellen und Setzen gibt es also.
+- `BP_Breeder`: nur auf dem Server (`Switch Has Authority`). Ein Zeitgeber („Check Time“) ruft „Spawn New Animal“: Ist „Spawned Animals“ kleiner als „Maximum Spawned Animals“, legt er „Animal to Spawn“ seitlich vom Stall an und merkt es in der Liste „Animals“. „Check Animal Validity“ trägt tote Tiere aus. Dazu eine Halten-Aktion (`BPI_AshInteraction`, `ApplyDamage` mit `DT_InternalDamage`, Blut `NS_BloodSplash`). Vermutung: E halten schlachtet ein Tier.
+- `BP_Animal_Chicken`: nur Schaden, Tod, Beute („Items to Drop“, `RawChickenMeat`), Ton. Kein Hunger, kein Alter, kein Geschlecht, kein Zähmen.
+- **Fehlt in UMPS:** Futter und Trog, Paar aus Männchen und Weibchen, Jungtier und Wachsen, Höchstzahl nach Fläche, Speichern (weder `BPC_BuildingComponent` noch `BPI_ServerSaveSystem`), Spielernähe (die Tiere bleiben immer da).
+- **Gekürzt dadurch:** Anlegen der Tiere, Liste und Austragen toter Tiere kommen aus `BP_Breeder` statt neu (g8.8 −40 min). Die Stall-Vorschau ist eine Kopie von `BP_Ghost_ChickenCoop` (g8.6 −10 min). g8.1 liest nur noch Speichern und Schlachten nach (−15 min). Dazu ein Tier-ABP je Skelett statt je Tier, 8 statt 15 (g8.5 −25 min). Neu gebaut wird nur, was oben fehlt.
+
+#### g8.1 Bestand ablesen (15 min)
+- Tun: Play prüfen. `u6a_welt.py lesen` für `BP_Breeder` und `BP_BigChest`. Nur noch festhalten: Werden Stall oder Tiere gespeichert? Was macht die Halten-Aktion am Stall? Welche Klassen haben die U3b-Zäune `Ash_Build_Zaun`, `_ZaunTor`, `_ZaunPfosten`? Den Rest oben nur gegenlesen.
 - CSV: Zeilen `BP_Breeder`, `BP_AIBase`, `BP_AISpawner`, `S_BuildSave`, `BP_AshStall`.
 - Prüfung: Neue Frage 1 mit Befund bestätigt oder ersetzt.
 - Koop: –. Testkarte: keine Änderung.
 
 #### g8.2 Soll-Tabelle ohne Editor (40 min)
-- Tun: `u3_umrechnen.py` bekommt Teil `u6a`: Gegenstände `Ash_Build_Stall_Holz` und `Ash_Build_Trog` (Vorlage-Zeilen der CSV, Halte-Klasse `BP_Holdable_Building`, Symbole), Rezepte `Ash_Recipe_Stall_Holz` (Ash_Wood 30, Ash_Fiber 10) und `Ash_Recipe_Trog` (Ash_Wood 8) in `DT_Crafting_Workbench`. Nach neuer Frage 2 die vier Rezepte der alten ESRPG-Ställe aus der Werkbank-Liste.
+- Tun: `u3_umrechnen.py` bekommt Teil `u6a`: Gegenstände `Ash_Build_Stall_Holz` und `Ash_Build_Trog` (Vorlage-Zeilen der CSV, Halte-Klasse `BP_Holdable_Building`, Symbole), Rezepte `Ash_Recipe_Stall_Holz` (Ash_Wood 30, Ash_Fiber 10) und `Ash_Recipe_Trog` (Ash_Wood 8) in `DT_Crafting_Workbench`. Nach neuer Frage 2 die vier Rezepte der alten ESRPG-Ställe aus der Werkbank-Liste. Aus demselben Grund (ein Stall für alle Arten) die zwei Rezepte des UMPS-Hühnerstalls `ChickenCoop` aus `DT_Crafting_Workbench` und `DT_Crafting_Building`. Die Gegenstandszeile `ChickenCoop` bleibt. Vorschlag, wie Frage 2.
   `python -I /g/Game/Tools/ash_tables/u3_umrechnen.py u6a`
 - CSV: Zeilen `Ash_Build_Stall_Holz`, `Ash_Build_Trog`, `Ash_Recipe_*`, `Ash_Farm_*`, `ash_tables/u3_umrechnen.py`.
 - Prüfung: Soll-Stand in `H:/ASH/Saved/u6a/neu`. Nur diese Zeilen anders als in `H:/ASH/Saved/u3/eingespielt/`.
@@ -301,15 +308,15 @@ Spalten: `ash_teil, art, ash_quelle, umps_gegenstueck, ziel_pfad_h_ash, eltern_b
 - Prüfung: `u6a_stall.py pruefen`: 15 Tiere, je Tier Modell und Beute.
 - Koop: –. Testkarte: keine Änderung.
 
-#### g8.5 Animationen je Tier (60 min)
-- Tun: `Tools/ash_tables/u6a_zucht.mjs` neu, Abschnitt `abp` (aus `add_wolf.mjs abp`, ohne `BP_AshEnemy_Wolf`). Je Tier ein Lauf:
-  `MSYS_NO_PATHCONV=1 node /g/Game/Tools/ash_tables/u6a_zucht.mjs abp Huhn` … `abp Zicklein`. Nach jedem Lauf `read_graph_dsl` zurücklesen, dann speichern.
-- CSV: 15 Zeilen `BP_AshAnimal_*` (Spalte komponente `ABP_AshAnimal_*`).
+#### g8.5 Animationen je Skelett (35 min)
+- Tun: `Tools/ash_tables/u6a_zucht.mjs` neu, Abschnitt `abp` (aus `add_wolf.mjs abp`, ohne `BP_AshEnemy_Wolf`). Ein ABP je Skelett, nicht je Tier: FarmAnimalsPack Huhn (Huhn, Hahn, Küken), Schwein (Schwein, Ferkel), Kuh (Kuh, Kalb), Schaf (Schaf, Widder, Lamm), Ziege (Ziege, Zicklein), dazu Animal_pack_ultra Eber, Stier, Ziegenbock. Acht Läufe:
+  `MSYS_NO_PATHCONV=1 node /g/Game/Tools/ash_tables/u6a_zucht.mjs abp Huhn` … `abp Ziegenbock`. Nach jedem Lauf `read_graph_dsl` zurücklesen, dann speichern.
+- CSV: 15 Zeilen `BP_AshAnimal_*` (Spalte komponente: das ABP ihres Skeletts).
 - Prüfung: Kompiliert. Im Play allein (ein Tier am Prüfpunkt erscheinen lassen): Stehen, Gehen, Rennen, Tod.
 - Koop: –. Testkarte: keine Änderung.
 
-#### g8.6 Holzstall (60 min)
-- Tun: Play prüfen. `"$PY" /g/Game/Tools/ue_remote.py "G:/Game/Tools/ash_tables/u6a_stall.py stall" --timeout 600`. `BP_AshStall` und `BP_AshStallGhost` unter `/Game/Ash/Buildings/Farming/Stall/` nach neuer Frage 1 (Eltern `BP_BigChest` oder `BP_Breeder`). Modell `SM_AshStall_HolzFertig`, 10 Türen aus `stall_beweglich.json` („holz“), Behälter 8 Plätze, `BuildCollision` und `SupportChecker` wie `setup_zucht.py`. Bauteil `AshStallDoor` angelegt (Logik in g8.8).
+#### g8.6 Holzstall (50 min)
+- Tun: Play prüfen. `"$PY" /g/Game/Tools/ue_remote.py "G:/Game/Tools/ash_tables/u6a_stall.py stall" --timeout 600`. `BP_AshStall` und `BP_AshStallGhost` (Kopie von `BP_Ghost_ChickenCoop`, nur Modell und Maße neu) unter `/Game/Ash/Buildings/Farming/Stall/` nach neuer Frage 1 (Eltern `BP_BigChest` oder `BP_Breeder`). Modell `SM_AshStall_HolzFertig`, 10 Türen aus `stall_beweglich.json` („holz“), Behälter 8 Plätze, `BuildCollision` und `SupportChecker` wie `setup_zucht.py`. Bauteil `AshStallDoor` angelegt (Logik in g8.8).
 - CSV: Zeilen `BP_AshStall`, `BP_AshStallGhost`, `AC_AshStallDoor`, `stall_beweglich.json`, `SM_AshStall_HolzFertig`, `M_AshStallHolz_*`.
 - Prüfung: `u6a_stall.py pruefen`. **Nahbild von vorn** des gesetzten Stalls neben einem G:\Game-Bild.
 - Koop: –. Testkarte: keine Änderung.
@@ -320,7 +327,8 @@ Spalten: `ash_teil, art, ash_quelle, umps_gegenstueck, ziel_pfad_h_ash, eltern_b
 - Prüfung: Trog setzbar, E öffnet den Behälter.
 - Koop: –. Testkarte: keine Änderung.
 
-#### g8.8 Zucht-Logik (120 min)
+#### g8.8 Zucht-Logik (80 min)
+- Übernommen aus `BP_Breeder`: Zeitgeber, Anlegen per „Spawn New Animal“ (aufgeschobenes Anlegen seitlich vom Stall), Liste „Animals“ und „Check Animal Validity“. Diese Knoten mit `read_graph_dsl` aus `BP_Breeder` lesen und in `logik` einsetzen statt neu ausdenken. Neu sind nur die Ash-Regeln unten.
 - Tun: Play prüfen. Erst `u6a_stall.py zucht` (legt `AC_AshBreeding` an, fünf Bauteile `AshBreeding_<Art>` mit den Werten aus der CSV), dann DSL in zwei Läufen:
   `"$PY" /g/Game/Tools/ue_remote.py "G:/Game/Tools/ash_tables/u6a_stall.py zucht" --timeout 300`
   `MSYS_NO_PATHCONV=1 node /g/Game/Tools/ash_tables/u6a_zucht.mjs logik`, zurücklesen, speichern.
@@ -392,7 +400,7 @@ Spalten: `ash_teil, art, ash_quelle, umps_gegenstueck, ziel_pfad_h_ash, eltern_b
 - Löschfragen gesammelt, nur mit Ja und `git ls-files` vorher: alte ESRPG-Ställe `Ash_Farm_*` (nach Frage 2), Palme `BP_Environmental_Tree_Desert_01` auf `L_AshTests`, in G:\Game nichts.
 
 ## Zeit
-g1 8 h 10 min (15 Schritte), g2 5 h 15 min (10 Schritte), g8 10 h 50 min (14 Schritte), Abschluss 2 h 10 min (3 Schritte) = **26 h 25 min in 42 Schritten**. Der Plan nannte rund 26 h.
+g1 8 h 10 min (15 Schritte), g2 5 h 15 min (10 Schritte), g8 9 h 20 min (14 Schritte, am 05.11. um 1 h 30 min gekürzt), Abschluss 2 h 10 min (3 Schritte) = **24 h 55 min in 42 Schritten**. Der Plan nannte rund 26 h.
 
 ## Neue Fragen für die Morgen-Seite
 1. **Elternklasse des Stalls:** `BP_Breeder` hat laut Namensliste weder Bauteil-Speichern (`BPC_BuildingComponent`) noch `BPI_ServerSaveSystem`. Stall und Tiere gingen beim Laden verloren. Vorschlag: `BP_AshStall` als Kind von `BP_BigChest` (Behälter, Speichern, Abriss sind da), Zucht im Bauteil `AC_AshBreeding`, Tierzahlen in `S_BuildSave.CustomString`. `BP_Breeder` bleibt nur Vorlage für das Anlegen der Tiere. g8.1 prüft das vorher im Editor.
