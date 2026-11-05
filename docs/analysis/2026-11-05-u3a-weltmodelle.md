@@ -6,14 +6,12 @@ Erzeugt von `Tools/ash_tables/u3_weltmodelle.py` ohne Editor. Anlass: S7even sie
 
 | Stand | Anzahl |
 |---|---|
-| Platzhalter, in G:\Game nur ESRPG-Modell | 108 |
-| Ash-Modell | 99 |
-| Platzhalter, Fremdpaket-Modell nur in G:\Game | 11 |
-| Platzhalter, Ash-Modell nur in G:\Game | 5 |
-| Platzhalter, kein Modell in G:\Game | 4 |
-| Platzhalter, Ash-Modell schon in H:\ASH | 1 |
+| Ash-Modell | 105 |
+| Platzhalter, in G:\Game nur ESRPG-Modell | 72 |
+| UMPS-Modell des Gegenstücks | 45 |
+| Platzhalter, Fremdpaket-Modell nur in G:\Game | 6 |
 
-Häufigste Platzhalter (UMPS-Modell, Anzahl Ash-Gegenstände): `SM_Jacket` 56, `SM_WoodenLog_02` 41, `SM_Sword` 13, `SM_Apple` 6, `SM_Backpack_02` 2, `SM_Bow` 2, `SM_Carrot` 1, `SM_CarrotSeeds` 1.
+Häufigste Platzhalter (UMPS-Modell, Anzahl Ash-Gegenstände): `SM_WoodenLog_02` 32, `SM_Jacket` 29, `SM_Sword` 13, `SM_Apple` 3, `SM_Bow` 2, `SM_Carrot` 1, `SM_CarrotSeeds` 1, `SM_Wheat` 1.
 
 ## Liste
 
@@ -25,6 +23,7 @@ Häufigste Platzhalter (UMPS-Modell, Anzahl Ash-Gegenstände): `SM_Jacket` 56, `
 | `Ash_Arrow_Wood` | Wooden Arrow | SM_AshArrow_Wood (Ash) | SM_AshArrow_Wood | Ash-Modell |
 | `Ash_Axe_Metal` | Metal Axe | SM_GreatAxe (Ash) | SM_GreatAxe | Ash-Modell |
 | `Ash_Bandage` | Bandage | SM_AshHerbalDrink_001 (Ash) | SM_AshHerbalDrink_001 | Ash-Modell |
+| `Ash_Bedroll` | Bedroll | SM_AshBedroll_001 (Ash) | SM_Drop_Blueprint_Bed_001 | Ash-Modell |
 | `Ash_Beeswax` | Beeswax | SM_Beehive_Frame_Full (Ash) | SM_Beehive_Frame_Full | Ash-Modell |
 | `Ash_Beet` | Beet | SM_AshTurnip_002 (Ash) | SM_AshTurnip_002 | Ash-Modell |
 | `Ash_Bone` | Bone | StoneOre_Mesh (Ash) | StoneOre_Mesh | Ash-Modell |
@@ -32,6 +31,7 @@ Häufigste Platzhalter (UMPS-Modell, Anzahl Ash-Gegenstände): `SM_Jacket` 56, `
 | `Ash_Bow_Hunter` | Hardwood Bow | SM_AshHunterBow (Ash) | SM_AshHunterBow | Ash-Modell |
 | `Ash_Bow_Legend` | Legendary Bow | SM_AshLegendBow (Ash) | SM_AshLegendBow | Ash-Modell |
 | `Ash_Cabbage` | Cabbage | SM_AshCabbage_001 (Ash) | SM_AshCabbage_001 | Ash-Modell |
+| `Ash_Clay` | Clay | SM_AshClay (Ash) | SM_Clay_001 | Ash-Modell |
 | `Ash_ClayJug` | Clay Jug | S_WaterJug (Ash) | S_WaterJug | Ash-Modell |
 | `Ash_ClayJug_Raw` | Unfired Clay Jug | SM_AshClay (Ash) | SM_AshClay | Ash-Modell |
 | `Ash_Copper_Ingot` | Copper Ingot | CopperIngot_Mesh (Ash) | CopperIngot_Mesh | Ash-Modell |
@@ -64,6 +64,7 @@ Häufigste Platzhalter (UMPS-Modell, Anzahl Ash-Gegenstände): `SM_Jacket` 56, `
 | `Ash_Hatchet_Stone` | Stone Hatchet | StoneAxe_Mesh (Ash) | StoneAxe_Mesh | Ash-Modell |
 | `Ash_HealthPotion_2` | Healing Potion | SM_AshHealthPotion_2_001 (Ash) | SM_AshHealthPotion_2_001 | Ash-Modell |
 | `Ash_HealthPotion_3` | Greater Healing Potion | SM_AshHealthPotion_3_001 (Ash) | SM_AshHealthPotion_3_001 | Ash-Modell |
+| `Ash_Herb_Nettle` | Nettle | SM_AshHerb_Nettle (Ash) | SM_Flowers_Red_001 | Ash-Modell |
 | `Ash_HerbalPotion_1` | Herbal Drink | SM_AshHerbalDrink_001 (Ash) | SM_AshHerbalDrink_001 | Ash-Modell |
 | `Ash_HerbalPotion_2` | Fortified Herbal Drink | SM_AshFortifiedHerbalDrink_001 (Ash) | SM_AshFortifiedHerbalDrink_001 | Ash-Modell |
 | `Ash_HerbalPotion_3` | Greater Herbal Potion | SM_AshHerbalPotion_3_001 (Ash) | SM_AshHerbalPotion_3_001 | Ash-Modell |
@@ -81,6 +82,9 @@ Häufigste Platzhalter (UMPS-Modell, Anzahl Ash-Gegenstände): `SM_Jacket` 56, `
 | `Ash_Meat_Burned` | Burned Meat | SM_AshBurnedMeat_001 (Ash) | SM_AshBurnedMeat_001 | Ash-Modell |
 | `Ash_Meat_Cooked` | Cooked Meat | SM_Meat_02 (Ash) | SM_Meat_02 | Ash-Modell |
 | `Ash_Meat_Raw` | Raw Meat | SM_Meat (Ash) | SM_Meat | Ash-Modell |
+| `Ash_Mushroom_FlyAgaric` | Fly Agaric | SM_AshPilz_FlyAgaric_v1 (Ash) | SM_Flowers_Red_001 | Ash-Modell |
+| `Ash_Mushroom_Honey` | Honey Fungus | SM_AshPilz_Honey_v1 (Ash) | SM_Banana_001 | Ash-Modell |
+| `Ash_Mushroom_Porcini` | Porcini | SM_AshPilz_Porcini_v1 (Ash) | SM_Banana_001 | Ash-Modell |
 | `Ash_Ore_Copper` | Copper Ore | CopperOre_Mesh (Ash) | CopperOre_Mesh | Ash-Modell |
 | `Ash_Ore_Iron` | Iron Ore | IronOre_Mesh (Ash) | IronOre_Mesh | Ash-Modell |
 | `Ash_Pepper` | Pepper | SM_Pepper (Ash) | SM_Pepper | Ash-Modell |
@@ -118,73 +122,34 @@ Häufigste Platzhalter (UMPS-Modell, Anzahl Ash-Gegenstände): `SM_Jacket` 56, `
 | `Ash_Wood` | Wood | SM_AshHolz_Weich (Ash) | SM_AshHolz_Weich | Ash-Modell |
 | `Ash_Wood_Ash` | Ash Wood | SM_AshHolz_Esche (Ash) | SM_AshHolz_Esche | Ash-Modell |
 | `Ash_Wood_Oak` | Oak Wood | SM_AshHolz_Hart (Ash) | SM_AshHolz_Hart | Ash-Modell |
-| `Ash_Bedroll` | Bedroll | SM_WoodenLog_02 (UMPS) | SM_AshBedroll_001 | Platzhalter, Ash-Modell nur in G:\Game |
-| `Ash_Herb_Nettle` | Nettle | SM_WoodenLog_02 (UMPS) | SM_AshHerb_Nettle | Platzhalter, Ash-Modell nur in G:\Game |
-| `Ash_Mushroom_FlyAgaric` | Fly Agaric | SM_WoodenLog_02 (UMPS) | SM_AshPilz_FlyAgaric_v1 | Platzhalter, Ash-Modell nur in G:\Game |
-| `Ash_Mushroom_Honey` | Honey Fungus | SM_Apple (UMPS) | SM_AshPilz_Honey_v1 | Platzhalter, Ash-Modell nur in G:\Game |
-| `Ash_Mushroom_Porcini` | Porcini | SM_Apple (UMPS) | SM_AshPilz_Porcini_v1 | Platzhalter, Ash-Modell nur in G:\Game |
-| `Ash_Clay` | Clay | SM_WoodenLog_02 (UMPS) | SM_AshClay | Platzhalter, Ash-Modell schon in H:\ASH |
-| `Ash_Apple` | Apple | SM_Apple (UMPS) | SM_Apple_01 | Platzhalter, Fremdpaket-Modell nur in G:\Game |
 | `Ash_BookOfKnowledge` | Book of Knowledge | SM_WoodenLog_02 (UMPS) | SM_Book_01 | Platzhalter, Fremdpaket-Modell nur in G:\Game |
-| `Ash_Bread` | Bread | SM_Bread (UMPS) | SM_Bread | Platzhalter, Fremdpaket-Modell nur in G:\Game |
-| `Ash_Carrot` | Carrot | SM_Carrot (UMPS) | SM_Carrot | Platzhalter, Fremdpaket-Modell nur in G:\Game |
-| `Ash_Coins` | Coins | SM_WoodenLog_02 (UMPS) | SM_Coin_1 | Platzhalter, Fremdpaket-Modell nur in G:\Game |
 | `Ash_Feather` | Feather | SM_WoodenLog_02 (UMPS) | SM_Feather_001 | Platzhalter, Fremdpaket-Modell nur in G:\Game |
 | `Ash_Glass` | Glass | SM_WoodenLog_02 (UMPS) | SM_Glassware_001 | Platzhalter, Fremdpaket-Modell nur in G:\Game |
 | `Ash_Jar` | Jar | SM_WoodenLog_02 (UMPS) | SM_Jar_01 | Platzhalter, Fremdpaket-Modell nur in G:\Game |
 | `Ash_Key` | Key | SM_WoodenLog_02 (UMPS) | SM_Key_00 | Platzhalter, Fremdpaket-Modell nur in G:\Game |
 | `Ash_Linen` | Linen | SM_WoodenLog_02 (UMPS) | SM_Cloth_01_01 | Platzhalter, Fremdpaket-Modell nur in G:\Game |
-| `Ash_Plank` | Plank | SM_WoodenLog_02 (UMPS) | SM_Planks | Platzhalter, Fremdpaket-Modell nur in G:\Game |
 | `Ash_AncientKnowledge` | Ancient Knowledge | SM_WoodenLog_02 (UMPS) | SM_AncientKnowledge_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Backpack` | Backpack | SM_Backpack_02 (UMPS) | SM_Item_Backpack_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Bag_Cloth` | Cloth Bag | SM_Backpack_02 (UMPS) | SM_Item_Backpack_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Bait_Worms` | Worms | SM_WoodenLog_02 (UMPS) | SM_Worms | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Berries` | Wild Berries | SM_Apple (UMPS) | SM_Banana_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Berries_Blueberry` | Blueberries | SM_Apple (UMPS) | SM_Banana_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Berries_Raspberry` | Raspberries | SM_Apple (UMPS) | SM_Banana_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Bolt` | Bolt | SM_Arrow (UMPS) | SM_Bolt_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Charcoal` | Charcoal | SM_WoodenLog_02 (UMPS) | SM_Charcoal_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Bandana_Red` | Red Bandana | SM_Jacket (UMPS) | SM_Dropped_Bandana_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Bandana_Yellow` | Yellow Bandana | SM_Jacket (UMPS) | SM_Dropped_Bandana_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_BluePants` | Blue Pants | SM_Jacket (UMPS) | SM_Dropped_Pants_003 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Boots` | Boots | SM_Jacket (UMPS) | SM_Dropped_Boots_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Chain_Body` | Chainmail Shirt | SM_Jacket (UMPS) | SM_Dropped_Jacket_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Chain_Feet` | Chainmail Boots | SM_Jacket (UMPS) | SM_Dropped_Boots_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Chain_Hands` | Chainmail Gloves | SM_Jacket (UMPS) | SM_Dropped_Gloves_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Chain_Head` | Chainmail Coif | SM_Jacket (UMPS) | SM_Dropped_Hat_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Chain_Legs` | Chainmail Leggings | SM_Jacket (UMPS) | SM_Dropped_Pants_005 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Civil_Body` | Burgher's Jacket | SM_Jacket (UMPS) | SM_Dropped_Jacket_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Civil_Head` | Pointed Hat | SM_Jacket (UMPS) | SM_Dropped_Hat_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Civil_Legs` | Burgher's Trousers | SM_Jacket (UMPS) | SM_Dropped_Pants_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_DarkLeather_Feet` | Dark Leather Boots | SM_Jacket (UMPS) | SM_Dropped_Boots_003 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_DarkLeather_Hands` | Dark Leather Gloves | SM_Jacket (UMPS) | SM_Dropped_Gloves_003 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_DarkLeather_Legs` | Dark Leather Pants | SM_Jacket (UMPS) | SM_Dropped_Pants_004 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Gold_Body` | Gold Jacket | SM_Jacket (UMPS) | SM_Dropped_Jacket_003 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Gold_Head` | Gold Hat | SM_Jacket (UMPS) | SM_Dropped_Hat_003 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Jacket` | Jacket | SM_Jacket (UMPS) | SM_Dropped_Jacket_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Leather_Body` | Leather Doublet | SM_Jacket (UMPS) | SM_Dropped_Jacket_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Leather_Feet` | Leather Boots | SM_Jacket (UMPS) | SM_Dropped_Boots_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Leather_Hands` | Leather Gloves | SM_Jacket (UMPS) | SM_Dropped_Gloves_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Leather_Head` | Leather Cap | SM_Jacket (UMPS) | SM_Dropped_Hat_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Leather_Legs` | Leather Trousers | SM_Jacket (UMPS) | SM_Dropped_Pants_005 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Leather_Shoes` | Leather Shoes | SM_Jacket (UMPS) | SM_Dropped_LeatherShoes_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_LightLeather_Feet` | Light Leather Boots | SM_Jacket (UMPS) | SM_Dropped_Boots_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_LightLeather_Hands` | Light Leather Gloves | SM_Jacket (UMPS) | SM_Dropped_Gloves_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_LightLeather_Legs` | Light Leather Pants | SM_Jacket (UMPS) | SM_Dropped_Pants_005 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Linen_Body` | Linen Shirt | SM_Jacket (UMPS) | SM_Dropped_TShirt_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Linen_Feet` | Shoes | SM_Jacket (UMPS) | SM_Dropped_LeatherShoes_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Linen_Head` | Linen Coif | SM_Jacket (UMPS) | SM_Dropped_Hat_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Linen_Legs` | Linen Trousers | SM_Jacket (UMPS) | SM_Dropped_Pants_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Metal_Body` | Metal Jacket | SM_Jacket (UMPS) | SM_Dropped_Jacket_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Metal_Head` | Metal Hat | SM_Jacket (UMPS) | SM_Dropped_Hat_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Paladin_Body` | Plate Cuirass | SM_Jacket (UMPS) | SM_Dropped_Jacket_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Paladin_Feet` | Plate Boots | SM_Jacket (UMPS) | SM_Dropped_Boots_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Paladin_Hands` | Plate Vambraces | SM_Jacket (UMPS) | SM_Dropped_Gloves_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Paladin_Head` | Paladin Helm | SM_Jacket (UMPS) | SM_Dropped_Hat_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Paladin_Legs` | Plate Greaves | SM_Jacket (UMPS) | SM_Dropped_Pants_005 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Pants` | Pants | SM_Jacket (UMPS) | SM_Dropped_Pants_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Rogue_Body` | Rogue's Doublet | SM_Jacket (UMPS) | SM_Dropped_Jacket_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Rogue_BodyB` | Rogue's Doublet (Dark) | SM_Jacket (UMPS) | SM_Dropped_Jacket_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Rogue_Feet` | Rogue's Boots | SM_Jacket (UMPS) | SM_Dropped_Boots_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Rogue_FeetB` | Short Rogue's Boots | SM_Jacket (UMPS) | SM_Dropped_Boots_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Rogue_Hands` | Rogue's Gloves | SM_Jacket (UMPS) | SM_Dropped_Gloves_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
@@ -194,20 +159,15 @@ Häufigste Platzhalter (UMPS-Modell, Anzahl Ash-Gegenstände): `SM_Jacket` 56, `
 | `Ash_Cloth_Rogue_Legs` | Rogue's Trousers | SM_Jacket (UMPS) | SM_Dropped_Pants_005 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Rope_Feet` | Rope Shoes | SM_Jacket (UMPS) | SM_Dropped_RopeShoes_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Rope_Hands` | Rope Gloves | SM_Jacket (UMPS) | SM_Dropped_RopeGloves_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Rope_Legs` | Rope Pants | SM_Jacket (UMPS) | SM_Dropped_Pants_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Wood_Head` | Wooden Hat | SM_Jacket (UMPS) | SM_Dropped_WoodenHat_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Wool_Body` | Wool Doublet | SM_Jacket (UMPS) | SM_Dropped_Jacket_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Wool_Feet` | Wool Boots | SM_Jacket (UMPS) | SM_Dropped_Boots_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Cloth_Wool_Head` | Wool Cap | SM_Jacket (UMPS) | SM_Dropped_Hat_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Cloth_Wool_Legs` | Wool Trousers | SM_Jacket (UMPS) | SM_Dropped_Pants_003 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Club_BoneArm` | Bone Arm | SM_Sword (UMPS) | SM_BoneWeapon_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Club_BoneLeg` | Bone Leg | SM_Sword (UMPS) | SM_BoneWeapon_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Club_Huge` | Huge Club | SM_Sword (UMPS) | SM_TH_Club_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Club_Wood` | Wooden Club | SM_Sword (UMPS) | SM_Club_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Crossbow_Bone` | Bone Crossbow | SM_Bow (UMPS) | SM_Crossbow_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Crossbow_Heavy` | Heavy Crossbow | SM_Bow (UMPS) | SM_Crossbow_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Fiber` | Fiber | SM_WoodenLog_02 (UMPS) | SM_Fiber_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_FishingRod` | Fishing Rod | SM_FishingRod (UMPS) | SM_FishingRod_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Flax` | Flax | SM_WoodenLog_02 (UMPS) | SM_Fiber_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Flint` | Flint | SM_WoodenLog_02 (UMPS) | SM_Flint_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Flower_Blue` | Blue Flowers | SM_WoodenLog_02 (UMPS) | SM_Flowers_Blue_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
@@ -222,8 +182,6 @@ Häufigste Platzhalter (UMPS-Modell, Anzahl Ash-Gegenstände): `SM_Jacket` 56, `
 | `Ash_Herb_Moss` | Moss | SM_WoodenLog_02 (UMPS) | SM_Fiber_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Herb_Yarrow` | Yarrow | SM_WoodenLog_02 (UMPS) | SM_Flowers_Blue_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_HerbalBase` | Herbal Base | SM_WoodenLog_02 (UMPS) | SM_Liquid_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Leather` | Leather | SM_WoodenLog_02 (UMPS) | SM_Cloth_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Lockpick` | Lockpick | SM_WoodenLog_02 (UMPS) | SM_Lockpick_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_MetalLock` | Metal Lock | SM_WoodenLog_02 (UMPS) | SM_LockChest_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_PalmLeaf` | Palm Leaf | SM_WoodenLog_02 (UMPS) | SM_Leaf_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_PlantString` | Plant Cord | SM_WoodenLog_02 (UMPS) | SM_Fiber_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
@@ -236,17 +194,61 @@ Häufigste Platzhalter (UMPS-Modell, Anzahl Ash-Gegenstände): `SM_Jacket` 56, `
 | `Ash_Spear_Metal` | Metal Spear | SM_Spear (UMPS) | SM_Spear_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Straw` | Straw | SM_WoodenLog_02 (UMPS) | SM_Leaf_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Sulfur` | Sulfur | SM_WoodenLog_02 (UMPS) | SM_Sulfur_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Sword` | Sword | SM_Sword (UMPS) | SM_Sword_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Sword_Cutlass` | Elegant Cutlass | SM_Sword (UMPS) | SM_TH_Sword_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Sword_Rapier` | Rapier | SM_Sword (UMPS) | SM_Sword_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Sword_RoughIron` | Rough Iron Sword | SM_Sword (UMPS) | SM_TH_Sword_002 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_ThrowingBlade` | Throwing Blade | SM_Sword (UMPS) | SM_Throwing_Blade_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Warhammer_Metal` | Metal Hammer | SM_Sword (UMPS) | SM_Hammer_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
 | `Ash_Wool` | Wool | SM_WoodenLog_02 (UMPS) | SM_Cloth_001 | Platzhalter, in G:\Game nur ESRPG-Modell |
-| `Ash_Seeds_Carrot` | Carrot Seeds | SM_CarrotSeeds (UMPS) | – | Platzhalter, kein Modell in G:\Game |
-| `Ash_Seeds_Herb` | Herb Seeds | SM_HerbSeeds (UMPS) | – | Platzhalter, kein Modell in G:\Game |
-| `Ash_Seeds_Wheat` | Wheat Seeds | SM_WheatSeeds (UMPS) | – | Platzhalter, kein Modell in G:\Game |
-| `Ash_Wheat` | Wheat | SM_Wheat (UMPS) | – | Platzhalter, kein Modell in G:\Game |
+| `Ash_Apple` | Apple | SM_Apple (UMPS) | SM_Apple_01 | UMPS-Modell des Gegenstücks |
+| `Ash_Backpack` | Backpack | SM_Backpack_02 (UMPS) | SM_Item_Backpack_002 | UMPS-Modell des Gegenstücks |
+| `Ash_Bag_Cloth` | Cloth Bag | SM_Backpack_01 (UMPS) | SM_Item_Backpack_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Berries` | Wild Berries | SM_Berries (UMPS) | SM_Banana_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Bread` | Bread | SM_Bread (UMPS) | SM_Bread | UMPS-Modell des Gegenstücks |
+| `Ash_Carrot` | Carrot | SM_Carrot (UMPS) | SM_Carrot | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Bandana_Red` | Red Bandana | SM_Bandana (UMPS) | SM_Dropped_Bandana_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Chain_Body` | Chainmail Shirt | SM_Vest_01 (UMPS) | SM_Dropped_Jacket_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Chain_Head` | Chainmail Coif | SM_Head_03 (UMPS) | SM_Dropped_Hat_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Civil_Body` | Burgher's Jacket | SM_Jacket_04 (UMPS) | SM_Dropped_Jacket_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Civil_Head` | Pointed Hat | SM_Head_01 (UMPS) | SM_Dropped_Hat_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_DarkLeather_Feet` | Dark Leather Boots | SM_Boots_02 (UMPS) | SM_Dropped_Boots_003 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_DarkLeather_Legs` | Dark Leather Pants | SM_Bottom_06 (UMPS) | SM_Dropped_Pants_004 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Gold_Body` | Gold Jacket | SM_Jacket_03 (UMPS) | SM_Dropped_Jacket_003 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Jacket` | Jacket | SM_Jacket (UMPS) | SM_Dropped_Jacket_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Leather_Body` | Leather Doublet | SM_Torso_02 (UMPS) | SM_Dropped_Jacket_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Leather_Feet` | Leather Boots | SM_Boots_03 (UMPS) | SM_Dropped_Boots_002 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Leather_Legs` | Leather Trousers | SM_Bottom_02 (UMPS) | SM_Dropped_Pants_005 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Leather_Shoes` | Leather Shoes | SM_Boots_04 (UMPS) | SM_Dropped_LeatherShoes_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_LightLeather_Legs` | Light Leather Pants | SM_Bottom_03 (UMPS) | SM_Dropped_Pants_005 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Linen_Body` | Linen Shirt | SM_Torso_01 (UMPS) | SM_Dropped_TShirt_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Linen_Feet` | Shoes | SM_Boots_01 (UMPS) | SM_Dropped_LeatherShoes_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Linen_Head` | Linen Coif | SM_Head_02 (UMPS) | SM_Dropped_Hat_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Linen_Legs` | Linen Trousers | SM_Bottom_01 (UMPS) | SM_Dropped_Pants_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Metal_Body` | Metal Jacket | SM_Vest_02 (UMPS) | SM_Dropped_Jacket_002 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Metal_Head` | Metal Hat | SM_Head_06 (UMPS) | SM_Dropped_Hat_002 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Paladin_Body` | Plate Cuirass | SM_Vest_04 (UMPS) | SM_Dropped_Jacket_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Paladin_Head` | Paladin Helm | SM_Head_07 (UMPS) | SM_Dropped_Hat_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Pants` | Pants | SM_Bottom_07 (UMPS) | SM_Dropped_Pants_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Rogue_Body` | Rogue's Doublet | SM_Hoodie (UMPS) | SM_Dropped_Jacket_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Rogue_BodyB` | Rogue's Doublet (Dark) | SM_Jacket_02 (UMPS) | SM_Dropped_Jacket_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Rope_Legs` | Rope Pants | SM_Bottom_05 (UMPS) | SM_Dropped_Pants_002 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Wool_Body` | Wool Doublet | SM_LongShirt (UMPS) | SM_Dropped_Jacket_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Cloth_Wool_Legs` | Wool Trousers | SM_Bottom_04 (UMPS) | SM_Dropped_Pants_003 | UMPS-Modell des Gegenstücks |
+| `Ash_Coins` | Coins | SM_Cash (UMPS) | SM_Coin_1 | UMPS-Modell des Gegenstücks |
+| `Ash_Fiber` | Fiber | SM_Cloth (UMPS) | SM_Fiber_001 | UMPS-Modell des Gegenstücks |
+| `Ash_FishingRod` | Fishing Rod | SM_FishingRod (UMPS) | SM_FishingRod_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Leather` | Leather | SM_Leather (UMPS) | SM_Cloth_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Lockpick` | Lockpick | SM_Lockpick (UMPS) | SM_Lockpick_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Plank` | Plank | SM_WoodenPlanks (UMPS) | SM_Planks | UMPS-Modell des Gegenstücks |
+| `Ash_Seeds_Carrot` | Carrot Seeds | SM_CarrotSeeds (UMPS) | – | UMPS-Modell des Gegenstücks |
+| `Ash_Seeds_Herb` | Herb Seeds | SM_HerbSeeds (UMPS) | – | UMPS-Modell des Gegenstücks |
+| `Ash_Seeds_Wheat` | Wheat Seeds | SM_WheatSeeds (UMPS) | – | UMPS-Modell des Gegenstücks |
+| `Ash_Sword` | Sword | SM_Sword (UMPS) | SM_Sword_001 | UMPS-Modell des Gegenstücks |
+| `Ash_Wheat` | Wheat | SM_Wheat (UMPS) | – | UMPS-Modell des Gegenstücks |
+
+## Stand nach dem Tausch (05.11. nachmittags, H:\ASH c4969ff)
+
+Schritt 1 bis 3 sind gebaut: 40 Gegenstände getauscht (6 Ash-Modelle, 34 UMPS-Gegenstücke). Übrig sind 72 Platzhalter mit nur ESRPG-Modell und 6 mit einem Modell in einem Fremdpaket (Schritt 4 und 5 offen). Auf Platz 2 bleiben deshalb viele Holzstapel.
 
 ## Schrittliste zum Umziehen (erst nach S7evens Urteil auf der Vergleichsseite, im Editor erst nach „Editor frei“)
 

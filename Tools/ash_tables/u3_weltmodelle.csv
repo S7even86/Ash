@@ -1,11 +1,11 @@
 ﻿id,name,art,jetzt,jetzt_art,g_modell,stand
-Ash_Carrot,Carrot,Food,SM_Carrot,UMPS,/Game/Vendor/MedievalGameEnvironment/Meshes/Carrot/SM_Carrot,"Platzhalter, Fremdpaket-Modell nur in G:\Game"
-Ash_Seeds_Carrot,Carrot Seeds,Other,SM_CarrotSeeds,UMPS,,"Platzhalter, kein Modell in G:\Game"
-Ash_Wheat,Wheat,Other,SM_Wheat,UMPS,,"Platzhalter, kein Modell in G:\Game"
-Ash_Seeds_Wheat,Wheat Seeds,Other,SM_WheatSeeds,UMPS,,"Platzhalter, kein Modell in G:\Game"
-Ash_Seeds_Herb,Herb Seeds,Other,SM_HerbSeeds,UMPS,,"Platzhalter, kein Modell in G:\Game"
-Ash_Apple,Apple,Food,SM_Apple,UMPS,/Game/Vendor/FantasyInterior01/Meshes/SM_Apple_01,"Platzhalter, Fremdpaket-Modell nur in G:\Game"
-Ash_Bread,Bread,Food,SM_Bread,UMPS,/Game/Vendor/Dungeon/Medieval_Tavern_Props/Meshes/SM_Bread,"Platzhalter, Fremdpaket-Modell nur in G:\Game"
+Ash_Carrot,Carrot,Food,SM_Carrot,UMPS,/Game/Vendor/MedievalGameEnvironment/Meshes/Carrot/SM_Carrot,UMPS-Modell des Gegenstücks
+Ash_Seeds_Carrot,Carrot Seeds,Other,SM_CarrotSeeds,UMPS,,UMPS-Modell des Gegenstücks
+Ash_Wheat,Wheat,Other,SM_Wheat,UMPS,,UMPS-Modell des Gegenstücks
+Ash_Seeds_Wheat,Wheat Seeds,Other,SM_WheatSeeds,UMPS,,UMPS-Modell des Gegenstücks
+Ash_Seeds_Herb,Herb Seeds,Other,SM_HerbSeeds,UMPS,,UMPS-Modell des Gegenstücks
+Ash_Apple,Apple,Food,SM_Apple,UMPS,/Game/Vendor/FantasyInterior01/Meshes/SM_Apple_01,UMPS-Modell des Gegenstücks
+Ash_Bread,Bread,Food,SM_Bread,UMPS,/Game/Vendor/Dungeon/Medieval_Tavern_Props/Meshes/SM_Bread,UMPS-Modell des Gegenstücks
 Ash_Arrow_Flint,Flint Arrow,Other,SM_AshArrow,Ash,/Game/Ash/Items/Arrow/SM_AshArrow,Ash-Modell
 Ash_Arrow_Iron,Iron Arrow,Other,SM_AshArrow_Iron,Ash,/Game/Ash/Items/Arrow/SM_AshArrow_Iron,Ash-Modell
 Ash_Arrow_Steel,Steel Arrow,Other,SM_AshArrow_Steel,Ash,/Game/Ash/Items/Arrow/SM_AshArrow_Steel,Ash-Modell
@@ -13,9 +13,9 @@ Ash_Arrow_Wood,Wooden Arrow,Other,SM_AshArrow_Wood,Ash,/Game/Ash/Items/Arrow/SM_
 Ash_Bolt,Bolt,Other,SM_Arrow,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Ranged/SM_Bolt_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Bait_Worms,Worms,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Fishing/SM_Worms,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Bandage,Bandage,Food,SM_AshHerbalDrink_001,Ash,/Game/Ash/Items/Potions/HerbalDrink/SM_AshHerbalDrink_001,Ash-Modell
-Ash_Bedroll,Bedroll,Other,SM_WoodenLog_02,UMPS,/Game/Ash/Items/Bedroll/SM_AshBedroll_001,"Platzhalter, Ash-Modell nur in G:\Game"
+Ash_Bedroll,Bedroll,Other,SM_AshBedroll_001,Ash,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Drop_Blueprint_Bed_001,Ash-Modell
 Ash_Beeswax,Beeswax,Other,SM_Beehive_Frame_Full,Ash,/Game/Vendor/UltimateFarming/Meshes/SM_Beehive_Frame_Full,Ash-Modell
-Ash_Berries,Wild Berries,Food,SM_Apple,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Banana_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Berries,Wild Berries,Food,SM_Berries,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Banana_001,UMPS-Modell des Gegenstücks
 Ash_Berries_Blueberry,Blueberries,Food,SM_Apple,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Banana_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Berries_Raspberry,Raspberries,Food,SM_Apple,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Banana_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Bone,Bone,Other,StoneOre_Mesh,Ash,/Game/Vendor/ArtisanToolsPack/Meshes/StoneOre_Mesh,Ash-Modell
@@ -23,31 +23,31 @@ Ash_Bow_Hunter,Hardwood Bow,Range Weapon,SM_AshHunterBow,Ash,/Game/Ash/Items/Hun
 Ash_Bow_Legend,Legendary Bow,Range Weapon,SM_AshLegendBow,Ash,/Game/Ash/Items/LegendBow/SM_AshLegendBow,Ash-Modell
 Ash_ClayJug,Clay Jug,Food,S_WaterJug,Ash,/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Jars/S_WaterJug,Ash-Modell
 Ash_ClayJug_Raw,Unfired Clay Jug,Other,SM_AshClay,Ash,/Game/Ash/Items/Resources/SM_AshClay,Ash-Modell
-Ash_Cloth_Chain_Body,Chainmail Shirt,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Cloth_Chain_Body,Chainmail Shirt,Armor,SM_Vest_01,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,UMPS-Modell des Gegenstücks
 Ash_Cloth_Chain_Feet,Chainmail Boots,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Cloth_Chain_Hands,Chainmail Gloves,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Gloves_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Chain_Head,Chainmail Coif,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Cloth_Chain_Head,Chainmail Coif,Armor,SM_Head_03,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001,UMPS-Modell des Gegenstücks
 Ash_Cloth_Chain_Legs,Chainmail Leggings,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_005,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Civil_Body,Burgher's Jacket,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Civil_Head,Pointed Hat,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Cloth_Civil_Body,Burgher's Jacket,Armor,SM_Jacket_04,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,UMPS-Modell des Gegenstücks
+Ash_Cloth_Civil_Head,Pointed Hat,Armor,SM_Head_01,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001,UMPS-Modell des Gegenstücks
 Ash_Cloth_Civil_Legs,Burgher's Trousers,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Leather_Body,Leather Doublet,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Leather_Feet,Leather Boots,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Cloth_Leather_Body,Leather Doublet,Armor,SM_Torso_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,UMPS-Modell des Gegenstücks
+Ash_Cloth_Leather_Feet,Leather Boots,Armor,SM_Boots_03,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002,UMPS-Modell des Gegenstücks
 Ash_Cloth_Leather_Hands,Leather Gloves,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Gloves_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Cloth_Leather_Head,Leather Cap,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Leather_Legs,Leather Trousers,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_005,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Leather_Shoes,Leather Shoes,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_LeatherShoes_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Linen_Body,Linen Shirt,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_TShirt_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Linen_Feet,Shoes,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_LeatherShoes_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Linen_Head,Linen Coif,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Linen_Legs,Linen Trousers,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Paladin_Body,Plate Cuirass,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Cloth_Leather_Legs,Leather Trousers,Armor,SM_Bottom_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_005,UMPS-Modell des Gegenstücks
+Ash_Cloth_Leather_Shoes,Leather Shoes,Armor,SM_Boots_04,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_LeatherShoes_001,UMPS-Modell des Gegenstücks
+Ash_Cloth_Linen_Body,Linen Shirt,Armor,SM_Torso_01,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_TShirt_001,UMPS-Modell des Gegenstücks
+Ash_Cloth_Linen_Feet,Shoes,Armor,SM_Boots_01,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_LeatherShoes_001,UMPS-Modell des Gegenstücks
+Ash_Cloth_Linen_Head,Linen Coif,Armor,SM_Head_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001,UMPS-Modell des Gegenstücks
+Ash_Cloth_Linen_Legs,Linen Trousers,Armor,SM_Bottom_01,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_001,UMPS-Modell des Gegenstücks
+Ash_Cloth_Paladin_Body,Plate Cuirass,Armor,SM_Vest_04,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,UMPS-Modell des Gegenstücks
 Ash_Cloth_Paladin_Feet,Plate Boots,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Cloth_Paladin_Hands,Plate Vambraces,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Gloves_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Paladin_Head,Paladin Helm,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Cloth_Paladin_Head,Paladin Helm,Armor,SM_Head_07,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001,UMPS-Modell des Gegenstücks
 Ash_Cloth_Paladin_Legs,Plate Greaves,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_005,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Rogue_Body,Rogue's Doublet,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Rogue_BodyB,Rogue's Doublet (Dark),Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Cloth_Rogue_Body,Rogue's Doublet,Armor,SM_Hoodie,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,UMPS-Modell des Gegenstücks
+Ash_Cloth_Rogue_BodyB,Rogue's Doublet (Dark),Armor,SM_Jacket_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,UMPS-Modell des Gegenstücks
 Ash_Cloth_Rogue_Feet,Rogue's Boots,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Cloth_Rogue_FeetB,Short Rogue's Boots,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Cloth_Rogue_Hands,Rogue's Gloves,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Gloves_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
@@ -55,10 +55,10 @@ Ash_Cloth_Rogue_Head,Rogue's Hood,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Mes
 Ash_Cloth_Rogue_HeadB,Assassin's Hood,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Cloth_Rogue_HeadMask,Masked Assassin's Hood,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Cloth_Rogue_Legs,Rogue's Trousers,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_005,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Wool_Body,Wool Doublet,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Cloth_Wool_Body,Wool Doublet,Armor,SM_LongShirt,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,UMPS-Modell des Gegenstücks
 Ash_Cloth_Wool_Feet,Wool Boots,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Cloth_Wool_Head,Wool Cap,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Wool_Legs,Wool Trousers,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_003,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Cloth_Wool_Legs,Wool Trousers,Armor,SM_Bottom_04,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_003,UMPS-Modell des Gegenstücks
 Ash_Copper_Ingot,Copper Ingot,Other,CopperIngot_Mesh,Ash,/Game/Vendor/ArtisanToolsPack/Meshes/CopperIngot_Mesh,Ash-Modell
 Ash_Copper_Lump,Copper Lump,Other,CopperLump_Mesh,Ash,/Game/Vendor/ArtisanToolsPack/Meshes/CopperLump_Mesh,Ash-Modell
 Ash_Egg_Cooked,Boiled Egg,Food,SM_AshEggCooked_001,Ash,/Game/Ash/Items/Food/Egg/SM_AshEggCooked_001,Ash-Modell
@@ -76,7 +76,7 @@ Ash_HealthPotion_3,Greater Healing Potion,Food,SM_AshHealthPotion_3_001,Ash,/Gam
 Ash_Hemp,Hemp,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Fiber_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Herb_Aconite,Monkshood,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flowers_Blue_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Herb_Moss,Moss,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Fiber_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Herb_Nettle,Nettle,Other,SM_WoodenLog_02,UMPS,/Game/Ash/Items/Resources/SM_AshHerb_Nettle,"Platzhalter, Ash-Modell nur in G:\Game"
+Ash_Herb_Nettle,Nettle,Other,SM_AshHerb_Nettle,Ash,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flowers_Red_001,Ash-Modell
 Ash_Herb_Yarrow,Yarrow,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flowers_Blue_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_HerbalPotion_3,Greater Herbal Potion,Food,SM_AshHerbalPotion_3_001,Ash,/Game/Ash/Items/Potions/HerbalPotion_3/SM_AshHerbalPotion_3_001,Ash-Modell
 Ash_Honey,Honey,Food,S_HoneyJar,Ash,/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Jars/S_HoneyJar,Ash-Modell
@@ -85,11 +85,11 @@ Ash_Knife,Knife,Melee Weapon,StoneCarvingKnife_Mesh,Ash,/Game/Vendor/ArtisanTool
 Ash_Knife_Copper,Copper Knife,Melee Weapon,SM_AshCopperKnife_Handle,Ash,/Game/Ash/Items/CopperKnife/SM_AshCopperKnife_Handle,Ash-Modell
 Ash_Knife_Iron,Iron Knife,Melee Weapon,SM_AshIronKnife_Handle,Ash,/Game/Ash/Items/IronKnife/SM_AshIronKnife_Handle,Ash-Modell
 Ash_Knife_Steel,Steel Knife,Melee Weapon,SM_AshSteelKnife_Handle,Ash,/Game/Ash/Items/SteelKnife/SM_AshSteelKnife_Handle,Ash-Modell
-Ash_Leather,Leather,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Cloth_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Leather,Leather,Other,SM_Leather,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Cloth_001,UMPS-Modell des Gegenstücks
 Ash_Linen,Linen,Other,SM_WoodenLog_02,UMPS,/Game/Vendor/FantasyInterior01/Meshes/SM_Cloth_01_01,"Platzhalter, Fremdpaket-Modell nur in G:\Game"
-Ash_Mushroom_FlyAgaric,Fly Agaric,Other,SM_WoodenLog_02,UMPS,/Game/Ash/Items/Resources/SM_AshPilz_FlyAgaric_v1,"Platzhalter, Ash-Modell nur in G:\Game"
-Ash_Mushroom_Honey,Honey Fungus,Food,SM_Apple,UMPS,/Game/Ash/Items/Resources/SM_AshPilz_Honey_v1,"Platzhalter, Ash-Modell nur in G:\Game"
-Ash_Mushroom_Porcini,Porcini,Food,SM_Apple,UMPS,/Game/Ash/Items/Resources/SM_AshPilz_Porcini_v1,"Platzhalter, Ash-Modell nur in G:\Game"
+Ash_Mushroom_FlyAgaric,Fly Agaric,Other,SM_AshPilz_FlyAgaric_v1,Ash,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flowers_Red_001,Ash-Modell
+Ash_Mushroom_Honey,Honey Fungus,Food,SM_AshPilz_Honey_v1,Ash,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Banana_001,Ash-Modell
+Ash_Mushroom_Porcini,Porcini,Food,SM_AshPilz_Porcini_v1,Ash,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Banana_001,Ash-Modell
 Ash_Ore_Copper,Copper Ore,Other,CopperOre_Mesh,Ash,/Game/Vendor/ArtisanToolsPack/Meshes/CopperOre_Mesh,Ash-Modell
 Ash_PlantString,Plant Cord,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Fiber_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Resin,Resin,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flowers_Red_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
@@ -116,11 +116,11 @@ Ash_AncientKnowledge,Ancient Knowledge,Other,SM_WoodenLog_02,UMPS,/Game/EasySurv
 Ash_Beet,Beet,Food,SM_AshTurnip_002,Ash,/Game/Ash/Items/Food/Turnip/SM_AshTurnip_002,Ash-Modell
 Ash_Flower_Blue,Blue Flowers,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flowers_Blue_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Cabbage,Cabbage,Food,SM_AshCabbage_001,Ash,/Game/Ash/Items/Food/Cabbage/SM_AshCabbage_001,Ash-Modell
-Ash_Clay,Clay,Other,SM_WoodenLog_02,UMPS,/Game/Ash/Items/Resources/SM_AshClay,"Platzhalter, Ash-Modell schon in H:\ASH"
+Ash_Clay,Clay,Other,SM_AshClay,Ash,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Clay_001,Ash-Modell
 Ash_Charcoal,Charcoal,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Charcoal_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Corn,Corn,Food,SM_AshCorn_002,Ash,/Game/Ash/Items/Food/Corn/SM_AshCorn_002,Ash-Modell
 Ash_Fertilizer,Fertilizer,Other,SM_AshFertilizer_001,Ash,/Game/Ash/Items/Farming/Fertilizer/SM_AshFertilizer_001,Ash-Modell
-Ash_Fiber,Fiber,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Fiber_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Fiber,Fiber,Other,SM_Cloth,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Fiber_001,UMPS-Modell des Gegenstücks
 Ash_Flint,Flint,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flint_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Fuel,Fuel,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Fuel_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Glass,Glass,Other,SM_WoodenLog_02,UMPS,/Game/Vendor/MedievalAlchemist/Meshes/Mesh_Components/SM_Glassware_001,"Platzhalter, Fremdpaket-Modell nur in G:\Game"
@@ -131,10 +131,10 @@ Ash_Iron_Ingot,Iron Ingot,Other,IronIngot_Mesh,Ash,/Game/Vendor/ArtisanToolsPack
 Ash_Ore_Iron,Iron Ore,Other,IronOre_Mesh,Ash,/Game/Vendor/ArtisanToolsPack/Meshes/IronOre_Mesh,Ash-Modell
 Ash_Jar,Jar,Other,SM_WoodenLog_02,UMPS,/Game/Vendor/FantasyInterior01/Meshes/SM_Jar_01,"Platzhalter, Fremdpaket-Modell nur in G:\Game"
 Ash_Key,Key,Other,SM_WoodenLog_02,UMPS,/Game/Vendor/Dungeon/Meshes/Props/SM_Key_00,"Platzhalter, Fremdpaket-Modell nur in G:\Game"
-Ash_Lockpick,Lockpick,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Lockpick_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Lockpick,Lockpick,Other,SM_Lockpick,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Lockpick_001,UMPS-Modell des Gegenstücks
 Ash_MetalLock,Metal Lock,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_LockChest_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_PalmLeaf,Palm Leaf,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Leaf_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Plank,Plank,Other,SM_WoodenLog_02,UMPS,/Game/Vendor/FantasyBundle/Meshes/SM_Planks,"Platzhalter, Fremdpaket-Modell nur in G:\Game"
+Ash_Plank,Plank,Other,SM_WoodenPlanks,UMPS,/Game/Vendor/FantasyBundle/Meshes/SM_Planks,UMPS-Modell des Gegenstücks
 Ash_Pumpkin,Pumpkin,Food,SM_AshPumpkin_001,Ash,/Game/Ash/Items/Food/Pumpkin/SM_AshPumpkin_001,Ash-Modell
 Ash_Flower_Red,Red Flowers,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Flowers_Red_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Sand,Sand,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_SandItem_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
@@ -142,33 +142,33 @@ Ash_Corn_Shredded,Shredded Corn,Other,SM_AshShreddedCorn_001,Ash,/Game/Ash/Items
 Ash_Stone,Stone,Other,StoneOre_Mesh,Ash,/Game/Vendor/ArtisanToolsPack/Meshes/StoneOre_Mesh,Ash-Modell
 Ash_Sulfur,Sulfur,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_Sulfur_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Wood,Wood,Other,SM_AshHolz_Weich,Ash,/Game/Ash/Items/Resources/SM_AshHolz_Weich,Ash-Modell
-Ash_Backpack,Backpack,Armor,SM_Backpack_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Backpacks/SM_Item_Backpack_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Bag_Cloth,Cloth Bag,Armor,SM_Backpack_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Backpacks/SM_Item_Backpack_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Backpack,Backpack,Armor,SM_Backpack_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Backpacks/SM_Item_Backpack_002,UMPS-Modell des Gegenstücks
+Ash_Bag_Cloth,Cloth Bag,Armor,SM_Backpack_01,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Backpacks/SM_Item_Backpack_001,UMPS-Modell des Gegenstücks
 Ash_Club_Huge,Huge Club,Melee Weapon,SM_Sword,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_TH_Club_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Cloth_BluePants,Blue Pants,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_003,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Jacket,Jacket,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_DarkLeather_Feet,Dark Leather Boots,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_003,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Cloth_Jacket,Jacket,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_001,UMPS-Modell des Gegenstücks
+Ash_Cloth_DarkLeather_Feet,Dark Leather Boots,Armor,SM_Boots_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_003,UMPS-Modell des Gegenstücks
 Ash_Cloth_DarkLeather_Hands,Dark Leather Gloves,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Gloves_003,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_DarkLeather_Legs,Dark Leather Pants,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_004,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Cloth_DarkLeather_Legs,Dark Leather Pants,Armor,SM_Bottom_06,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_004,UMPS-Modell des Gegenstücks
 Ash_Sword_Cutlass,Elegant Cutlass,Melee Weapon,SM_Sword,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_TH_Sword_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Cloth_Boots,Boots,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Cloth_Gold_Head,Gold Hat,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_003,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Gold_Body,Gold Jacket,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_003,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Bandana_Red,Red Bandana,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Bandana_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Cloth_Gold_Body,Gold Jacket,Armor,SM_Jacket_03,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_003,UMPS-Modell des Gegenstücks
+Ash_Cloth_Bandana_Red,Red Bandana,Armor,SM_Bandana,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Bandana_001,UMPS-Modell des Gegenstücks
 Ash_Cloth_Bandana_Yellow,Yellow Bandana,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Bandana_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Cloth_LightLeather_Feet,Light Leather Boots,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Boots_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Cloth_LightLeather_Hands,Light Leather Gloves,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Gloves_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_LightLeather_Legs,Light Leather Pants,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_005,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Metal_Head,Metal Hat,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Metal_Body,Metal Jacket,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Pants,Pants,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Cloth_LightLeather_Legs,Light Leather Pants,Armor,SM_Bottom_03,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_005,UMPS-Modell des Gegenstücks
+Ash_Cloth_Metal_Head,Metal Hat,Armor,SM_Head_06,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Hat_002,UMPS-Modell des Gegenstücks
+Ash_Cloth_Metal_Body,Metal Jacket,Armor,SM_Vest_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Jacket_002,UMPS-Modell des Gegenstücks
+Ash_Cloth_Pants,Pants,Armor,SM_Bottom_07,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_001,UMPS-Modell des Gegenstücks
 Ash_Cloth_Rope_Hands,Rope Gloves,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_RopeGloves_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Cloth_Rope_Legs,Rope Pants,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Cloth_Rope_Legs,Rope Pants,Armor,SM_Bottom_05,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_Pants_002,UMPS-Modell des Gegenstücks
 Ash_Cloth_Rope_Feet,Rope Shoes,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_RopeShoes_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Sword_RoughIron,Rough Iron Sword,Melee Weapon,SM_Sword,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_TH_Sword_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Cloth_Wood_Head,Wooden Hat,Armor,SM_Jacket,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Equip/SM_Dropped_WoodenHat_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_RepairKit,Simple Repair Kit,Other,SM_WoodenLog_02,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Items/SM_RepairKit_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Coins,Coins,Other,SM_WoodenLog_02,UMPS,/Game/Vendor/ModularLostRuinKit/Models/Props/Treasures/SM_Coin_1,"Platzhalter, Fremdpaket-Modell nur in G:\Game"
+Ash_Coins,Coins,Other,SM_Cash,UMPS,/Game/Vendor/ModularLostRuinKit/Models/Props/Treasures/SM_Coin_1,UMPS-Modell des Gegenstücks
 Ash_Hammer_Copper,Copper Hammer,Other,CopperRoundedMallet_Mesh,Ash,/Game/Vendor/ArtisanToolsPack/Meshes/CopperRoundedMallet_Mesh,Ash-Modell
 Ash_Hatchet_Copper,Copper Hatchet,Range Weapon,SM_AshCopperHatchet_Handle,Ash,/Game/Ash/Items/CopperHatchet/SM_AshCopperHatchet_Handle,Ash-Modell
 Ash_Hoe_Copper,Copper Hoe,Melee Weapon,CopperHoe_Mesh,Ash,/Game/Vendor/ArtisanToolsPack/Meshes/CopperHoe_Mesh,Ash-Modell
@@ -198,7 +198,7 @@ Ash_Essence_Distilled,Distilled Essence,Food,SM_AshDistilledEssence_001,Ash,/Gam
 Ash_Egg,Egg,Other,SM_AshEgg_001,Ash,/Game/Ash/Items/Food/Egg/SM_AshEgg_001,Ash-Modell
 Ash_Fish_Blue,Blue Fish,Food,SM_Fish_01a,Ash,/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/FishnMeat/SM_Fish_01a,Ash-Modell
 Ash_Fish_Orange,Orange Fish,Food,SM_Fish_01c,Ash,/Game/Vendor/HouseForge_01/Viking_Village_Props/Meshes/Props/FishnMeat/SM_Fish_01c,Ash-Modell
-Ash_FishingRod,Fishing Rod,Range Weapon,SM_FishingRod,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Fishing/SM_FishingRod_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_FishingRod,Fishing Rod,Range Weapon,SM_FishingRod,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Fishing/SM_FishingRod_001,UMPS-Modell des Gegenstücks
 Ash_HerbalPotion_2,Fortified Herbal Drink,Food,SM_AshFortifiedHerbalDrink_001,Ash,/Game/Ash/Items/Potions/FortifiedHerbalDrink/SM_AshFortifiedHerbalDrink_001,Ash-Modell
 Ash_HerbalPotion_1,Herbal Drink,Food,SM_AshHerbalDrink_001,Ash,/Game/Ash/Items/Potions/HerbalDrink/SM_AshHerbalDrink_001,Ash-Modell
 Ash_Pepper,Pepper,Food,SM_Pepper,Ash,/Game/Vendor/UltimateFarming/Meshes/SM_Pepper,Ash-Modell
@@ -220,7 +220,7 @@ Ash_Warhammer_Metal,Metal Hammer,Melee Weapon,SM_Sword,UMPS,/Game/EasySurvivalRP
 Ash_Polearm_Metal,Metal Polearm,Melee Weapon,SM_Sword,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Polearm_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
 Ash_Sword_Curved,Curved Sword,Melee Weapon,SM_Sword,Ash,/Game/Vendor/Weapon_Pack/Mesh/Weapons/Weapons_Kit/SM_Sword,Ash-Modell
 Ash_Sword_Rapier,Rapier,Melee Weapon,SM_Sword,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Sword_002,"Platzhalter, in G:\Game nur ESRPG-Modell"
-Ash_Sword,Sword,Melee Weapon,SM_Sword,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Sword_001,"Platzhalter, in G:\Game nur ESRPG-Modell"
+Ash_Sword,Sword,Melee Weapon,SM_Sword,UMPS,/Game/EasySurvivalRPG/Meshes/Props/Weapons/SM_Sword_001,UMPS-Modell des Gegenstücks
 Ash_Sword_Legend,Ancestral Blade,Melee Weapon,SM_AshLegendSword,Ash,/Game/Ash/Items/LegendSword/SM_AshLegendSword,Ash-Modell
 Ash_Sword_Steel,Steel Sword,Melee Weapon,SM_AshSteelSword,Ash,/Game/Ash/Items/SteelSword/SM_AshSteelSword,Ash-Modell
 Ash_Sword_Wood,Wooden Sword,Melee Weapon,SM_AshWoodSword,Ash,/Game/Ash/Items/WoodSword/SM_AshWoodSword,Ash-Modell

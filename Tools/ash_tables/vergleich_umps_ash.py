@@ -58,6 +58,7 @@ def weltmodell(a):
     w = welt.get(a)
     if not w: return ""
     if w["stand"] == "Ash-Modell": return f"Ash ({w['jetzt']})"
+    if w["stand"].startswith("UMPS-Modell"): return f"UMPS-Modell des Gegenstücks ({w['jetzt']})"
     s = w["stand"].replace("Platzhalter, ", "")
     return f"fehlt, Platzhalter {w['jetzt']} · {s}" + (f": {w['g_modell'].rsplit('/', 1)[-1]}" if w["g_modell"] and "ESRPG" not in s else "")
 daten = []

@@ -33,6 +33,10 @@ for root, _, fs in os.walk(G + "Ash/Content"):
     for f in fs:
         if f[:-7] in VORSCHLAG.values() and f.endswith(".uasset") and f[:-7] not in fund:
             fund[f[:-7]] = "/Game" + os.path.join(root, f)[len(G + "Ash/Content"):].replace("\\", "/")[:-7]
+alt_tab = {r[0]: r for r in csv.reader(open(H + "Saved/u3/vorher/DT_ItemData.csv", encoding="utf-8-sig"))}
+gegen = collections.defaultdict(set)   # Ash-ID -> Weltmodelle der ersetzten UMPS-Gegenstände (Vergleichsseite)
+for z in csv.DictReader(open(G + "Tools/ash_tables/vergleich_umps_ash.csv", encoding="utf-8-sig")):
+    if z["umps_id"] in alt_tab: gegen[z["ash_id"]].add(pfad(alt_tab[z["umps_id"]][14]))
 zeilen = []
 for r in neu:
     i = r[0]
@@ -40,6 +44,7 @@ for r in neu:
     jetzt = pfad(r[14]); g = drop.get(i) or drop.get(alt_von.get(i, ""), "")
     if art(jetzt) != "Ash" and art(g) != "Ash" and VORSCHLAG.get(i) in fund: g = fund[VORSCHLAG[i]]
     if art(jetzt) == "Ash": stand = "Ash-Modell"
+    elif jetzt in gegen.get(i, ()): stand = "UMPS-Modell des Gegenstücks"
     elif art(g) == "Ash" and datei(H, g): stand = "Platzhalter, Ash-Modell schon in H:\\ASH"
     elif art(g) == "Ash" and datei(G + "Ash/", g) and g.startswith("/Game/Vendor/"): stand = "Platzhalter, Fremdpaket-Modell nur in G:\\Game"
     elif art(g) == "Ash" and datei(G + "Ash/", g): stand = "Platzhalter, Ash-Modell nur in G:\\Game"
@@ -59,5 +64,8 @@ L = ["# U3a: Weltmodelle der Ash-Gegenstände", "",
      "", "## Liste", "", "| Ash-ID | Name | jetzt in der Welt | Modell in G:\\Game | Stand |", "|---|---|---|---|---|"]
 for z in sorted(zeilen, key=lambda z: (z["stand"], z["id"])):
     L.append(f"| `{z['id']}` | {z['name']} | {z['jetzt']} ({z['jetzt_art']}) | {z['g_modell'].rsplit('/', 1)[-1] or '–'} | {z['stand']} |")
-open(G + "docs/analysis/2026-11-05-u3a-weltmodelle.md", "w", encoding="utf-8").write("\n".join(L) + "\n")
+md = G + "docs/analysis/2026-11-05-u3a-weltmodelle.md"
+alt_md = open(md, encoding="utf-8").read() if os.path.exists(md) else ""
+hand = alt_md[alt_md.index("\n## Stand nach"):] if "\n## Stand nach" in alt_md else ""   # handgeschriebener Teil bleibt
+open(md, "w", encoding="utf-8").write("\n".join(L) + "\n" + hand)
 print(dict(c)); print(platz.most_common(8))
