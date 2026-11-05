@@ -16,7 +16,8 @@ MAP = {"Wood": "Ash_Wood", "WoodenStick": "Ash_Stick", "WoodenPlank": "Ash_Plank
        "CookedPork": "Ash_Meat_Cooked", "CookedChickenMeat": "Ash_Meat_Cooked", "BurntPork": "Ash_Meat_Burned", "BurntChickenMeat": "Ash_Meat_Burned",
        "CookedFish": "Ash_Fish_Blue_Cooked", "Arrow": "Ash_Arrow_Wood", "Bandage": "Ash_Bandage", "Potion": "Ash_HerbalPotion_1",
        "Carrot": "Ash_Carrot", "CarrotSeeds": "Ash_Seeds_Carrot", "Wheat": "Ash_Wheat", "WheatSeeds": "Ash_Seeds_Wheat", "HerbSeeds": "Ash_Seeds_Herb",
-       "Apple": "Ash_Apple", "Bread": "Ash_Bread", "BuildingPlan": "Ash_BuildingPlan"}
+       "Apple": "Ash_Apple", "Bread": "Ash_Bread", "BuildingPlan": "Ash_BuildingPlan",
+       "BlueFish": "Ash_Fish_Blue", "CookedBlueFish": "Ash_Fish_Blue_Cooked"}   # Veredeln nennt den Fisch so (in UMPS ein toter Name)
 A = "/Game/Ash/"
 BPS = [A + "Core/Others/BP_Holster_ArrowQuiver", A + "Core/Others/BP_Projectile_Arrow",          # p5 Bogen zuerst
        A + "Buildings/Blueprints/Final/BP_Campfire", A + "Buildings/Blueprints/Final/BP_Furnace",
@@ -39,7 +40,10 @@ def neu(v, setzen):
         return out, ch
     if isinstance(v, unreal.Map):
         out, ch = {}, False
-        for k in v.keys(): k2, c1 = neu(k, setzen); v2, c2 = neu(v[k], setzen); out[k2] = v2; ch |= c1 or c2
+        for k in v.keys():
+            k2, c1 = neu(k, setzen); v2, c2 = neu(v[k], setzen); ch |= c1 or c2
+            if k2 in out: print(TAG, "    doppelt nach Umstellen:", k, "->", k2, "(erster Eintrag bleibt)"); continue
+            out[k2] = v2
         return out, ch
     if hasattr(v, "export_text"):
         t = v.export_text(); t2 = text_neu(t)
@@ -58,8 +62,14 @@ def variablen(bp):
         bp = unreal.load_asset(eltern.rsplit(".", 1)[0]) if eltern.startswith("/Game/") else None
     return namen
 
+import struct
+def alte_ids_auf_platte(p):
+    b = open("H:/ASH/Content" + p[len("/Game"):] + ".uasset", "rb").read()
+    return [k for k in MAP if k != "Arrow" and struct.pack("<i", len(k) + 1) + k.encode() + b"\0" in b] or (["Arrow"] if "Arrow" in p else [])
 gesamt = 0
 for p in BPS:
+    # Absturz 05.11. 13:03: Bauteil-Vorlagen eines frisch kompilierten Blueprints lesen -> Zugriffsfehler. Nur anfassen, was die Datei verlangt.
+    if not alte_ids_auf_platte(p): print(TAG, p.split("/")[-1], "übersprungen (Datei ohne alte IDs)"); continue
     bp = unreal.load_asset(p)
     if not bp: print(TAG, "fehlt", p); continue
     funde = []
@@ -69,17 +79,25 @@ for p in BPS:
         for node, info in zip(ns, BT.get_node_infos(ns)):
             for pin in info.input_pins:
                 w = str(getattr(pin, "value", "") or "")
-                if w in MAP:
-                    funde.append(f"Knoten {g.get_name()}/{info.type_id}/{getattr(pin, 'name', '?')}: {w}")
-                    if not TROCKEN: BT.set_pin_value(pin.pin_id, MAP[w])
-    cdo = unreal.get_default_object(bp.generated_class())   # 2) Variablen-Standardwerte
-    for var in variablen(bp):
-        try: v = cdo.get_editor_property(var)
-        except Exception: continue
-        v2, ch = neu(v, not TROCKEN)
-        if ch:
-            funde.append(f"Variable {var}")
-            if not TROCKEN: cdo.set_editor_property(var, v2)
+                w2 = MAP.get(w) or text_neu(w)                   # genauer Wert oder Struktur-Text (ID="X")
+                if w2 != w:
+                    funde.append(f"Knoten {g.get_name()}/{info.type_id}/{getattr(pin, 'name', '?')}: {w[:80]}")
+                    if not TROCKEN: BT.set_pin_value(pin.pin_id, w2)
+    # 2) Variablen-Standardwerte: Klasse und Bauteil-Vorlagen (z. B. BPC_ItemRefinery im Lagerfeuer)
+    ziele = [(unreal.get_default_object(bp.generated_class()), bp)]
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem); SL = unreal.SubobjectDataBlueprintFunctionLibrary
+    for h in sds.k2_gather_subobject_data_for_blueprint(bp):
+        o = SL.get_object_for_blueprint(SL.get_data(h), bp)
+        kp = o.get_class().get_path_name() if o else ""
+        if kp.startswith("/Game/") and o != ziele[0][0]: ziele.append((o, unreal.load_asset(kp.rsplit(".", 1)[0])))
+    for obj, quelle in ziele:
+        for var in variablen(quelle):
+            try: v = obj.get_editor_property(var)
+            except Exception: continue
+            v2, ch = neu(v, not TROCKEN)
+            if ch:
+                funde.append(f"Variable {obj.get_name()}.{var}")
+                if not TROCKEN: obj.modify(); obj.set_editor_property(var, v2)
     if funde and not TROCKEN:
         BT.compile_blueprint(bp); unreal.EditorAssetLibrary.save_loaded_asset(bp, only_if_is_dirty=False)
     gesamt += len(funde)
