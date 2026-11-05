@@ -1,37 +1,37 @@
 ash_widget,rolle,umfang,aufgabe,ersetzt_umps,umps_quelle,server_befehl,client_ereignis,hinweis
 Style (Ordner),Schriften Oswald/Source Sans 3/Cormorant Garamond; Pinsel; Rahmen-Texturen,U4a,1,UMPS-Schriften,,,,Lizenz OFL in lager-lizenzen.md; SubtitleFontName in DefaultEngine.ini
-WBP_AshStatusRing,ein Statuskreis,U4a,1,W_ShortStat,BPC_PlayerStatsComponent,,,ESRPG-frei; direkt übernehmen
+WBP_AshStatusRing,ein Statuskreis,U4a,1,W_ShortStat,BPC_PlayerInventoryComponent (Gewicht; Armor Reduction; Armor Temperature) über W_PlayerStats.Update Short Stats,,,ESRPG-frei; direkt übernehmen
 WBP_AshKeyHints,Tastenhinweise,U4a,1,W_InputInfo / W_InputHelp,BP_PlayerController (Eingabegerät über IA_GamepadDetection/IA_KeyboardDetection),,,ESRPG-frei
-WBP_AshHint,Hinweis beim Anschauen,U4a,1,W_PlayerInteraction,Interaktion des Spielers (Ziel unter dem Fadenkreuz),,,ESRPG-frei; Quelle in Aufgabe 2 ablesen
+WBP_AshHint,Hinweis beim Anschauen,U4a,1,W_PlayerInteraction,BPC_AshPlayerInteractionComponent: Current Interaction Tag; Current Local Interaction Data,SERVER Interaction Hold; SERVER Interact with Item,,ESRPG-frei; Quelle abgelesen (umps-fenster-anbindung.md)
 WBP_AshReticle,Zielpunkt,U4a,1,W_Crosshair,BPC_HoldableComponent (gehaltener Gegenstand),,,ESRPG-frei
-WBP_AshCompass,Kompass statt Minikarte,U4a,1,W_Minimap,Kamera-Richtung; Marker aus BPC_MissionComponent (Add Marker),,,Minikarte bleibt aus (Urteil w_mini)
-WBP_AshLogLine,eine Zeile im Log,U4a,1,W_ShortNotification / W_Notification,BPC_PlayerInventoryComponent,,CLIENT Add Notification,auch BPC_MissionComponent ruft CLIENT Add Notification
+WBP_AshCompass,Kompass statt Minikarte,U4a,1,W_Minimap,Kamera-Richtung; Marker aus BPC_MissionComponent (Add Marker → W_HUD.Add Screen Marker),,,Minikarte bleibt aus (Urteil w_mini)
+WBP_AshLogLine,eine Zeile im Log,U4a,1,W_ShortNotification / W_Notification,BPC_MissionComponent (CLIENT Add Notification) → W_HUD.Create Notification,,CLIENT Add Notification,Aufrufer u. a. BPC_PlayerInventoryComponent; Bauplan; Waffen; Bett
 WBP_AshFigure,Figur im Inventar,U4a,1,W_ArmorPanel (Figur-Teil),BP_CharacterView,,,ESRPG-frei
-WBP_AshWindowFrame,Fenster-Ring mit Reitern,U4a,3,W_InventoryHUD,BPC_MasterInventoryComponent (InventoryHUD),,,Wurzel bleibt W_HUD über BPI_PlayerController.GetMainUI (Frage 6)
+WBP_AshWindowFrame,Fenster-Ring mit Reitern,U4a,3,W_InventoryHUD,W_HUD.W_InventoryHUD über BPI_PlayerController.GetMainUI; Öffnen über BPC_SharedActions.Toggle Menu,,,Wurzel bleibt W_HUD über BPI_PlayerController.GetMainUI (Frage 6)
 WBP_AshGroupHeader,Gruppenkopf in Listen,U4a,3,W_ItemCategoryButton,,,,Verweis ersetzen
 WBP_AshConfirm,Rückfrage-Dialog,U4a,3,,,,,Verweis ersetzen
 WBP_AshActionButton,Knopf mit Taste,U4a,3,W_Inventory_ItemOptions_ActionButton,,,,Verweis ersetzen
 WBP_AshInventory,Inventar §2 (neu),U4a,4,W_Inventory,BPC_PlayerInventoryComponent: Inventory and Slots; Inventory Size; Maximum Weight,SERVER Swap Items; SERVER Split Stack; SERVER Split Item Amount; SERVER Drop Item; SERVER Use Item,CLIENT Update Inventory and Slots; On Inventory Updated; CLIENT Reconstruct Inventory,BPC_MasterInventoryComponent.Get Local Player Inventory UI gibt W_Inventory zurück (Frage 6)
-WBP_AshItemSlot,Platz mit Zahl und Haltbarkeit (neu),U4a,4,W_ItemSlot / W_DragItem,S_InventoryItem (ID; Amount; Durability) + DT_ItemData,SERVER Swap Items; SERVER Split Stack; SERVER Drop Item,CLIENT Update Inventory and Slots (Update slots at indexes in ui),Zieh-Paket in Aufgabe 2 ablesen
+WBP_AshItemSlot,Platz mit Zahl und Haltbarkeit (neu),U4a,4,W_ItemSlot / W_DragItem,S_InventoryItem (ID; Amount; Durability) + DT_ItemData,SERVER Swap Items; SERVER Split Stack; SERVER Drop Item; SERVER Fast Switch; SERVER Drop Armor,CLIENT Update Inventory and Slots (Update slots at indexes in ui),Zieh-Paket W_DragItem (Cached Index; Cached Inventory; Cached Type); siehe umps-fenster-anbindung.md
 WBP_AshItemTooltip,Tooltip §1 (neu),U4a,4,W_Testing_ItemInfo / W_ItemInfo_RangeWeapon,DT_ItemData (Name; Description; Weight; Rarity; ArmorProperties),,,
 WBP_AshInvFilter,Filter und Suche,U4a,4,,DT_ItemData.ItemType,,,Verweis ersetzen; nur Anzeige
-WBP_AshItemValues,Wertekasten,U4a,4,W_Inventory (rechte Spalte),BPC_PlayerStatsComponent; Armor Slots,,CLIENT Update Armor,Verweis ersetzen
+WBP_AshItemValues,Wertekasten,U4a,4,W_Inventory (rechte Spalte),BPC_PlayerInventoryComponent: Armor; Armor Reduction; Armor Temperature,,CLIENT Update Armor,Verweis ersetzen
 WBP_AshCharacterValues,Werte der Figur,U4a,4,W_PlayerStats (Teil),BPC_PlayerStatsComponent: Maximum Health; Stamina; Current Temperature; Armor Temperature,,OnRep_Health,Nässe/Müdigkeit ausgeblendet bis U6
-(Ausrüstungsplätze),Kopf/Brust/Hände/Beine/Füße/Rucksack,U4a,4,W_ArmorPanel,BPC_PlayerInventoryComponent: Armor Slots,SERVER Apply Armor; SERVER Drop Armor,CLIENT Update Armor; OnRep_Armor,Zuordnung der Plätze nach Frage 3
+(Ausrüstungsplätze),Kopf/Brust/Hände/Beine/Füße/Rucksack,U4a,4,W_ArmorPanel,BPC_PlayerInventoryComponent: Armor (Plätze -2 bis -9),SERVER Drop Armor (SERVER Apply Armor liegt in BPC_PlayerComponent; nur Aussehen),CLIENT Update Armor; OnRep_Armor,Zuordnung der Plätze nach Frage 3
 WBP_AshRecipePanel,Rezeptliste mit Status,U4a,5,W_CraftingListing / W_CraftingRecipe,Crafting Data Table der Station (DT_Crafting_*); S_CraftingRequiement,SERVER Craft Item,CLIENT Update Crafting; CLIENT Open Crafting,Ash-Gruppen nach Frage 4
 WBP_AshCrafting,Herstellen §5 (neu),U4a,5,W_Crafting,BP_Crafting_Master (Crafting Data Table); Current Crafting ID,SERVER Craft Item; SERVER Decraft Item; SERVER Repair Item,CLIENT Open Crafting; CLIENT Update Crafting,Reiter Herstellen/Reparieren/Lager
-(Warteschlange),Aufträge der Station,U4a,5,W_CraftingQueue,BP_Crafting_Master,,CLIENT Update Crafting,zwei Spieler an einer Station prüfen
+(Warteschlange),Aufträge der Station,U4a,5,W_CraftingQueue,W_CraftingQueue im W_Crafting des Spielers (Zeitgeber beim Spieler),SERVER Craft Item; SERVER Repair Item (erst nach Ablauf),keins,zwei Spieler an einer Station prüfen
 WBP_AshStationBox,Kasten „Station“,U4a,5,W_Crafting (Kopf),BP_Crafting_Master,,,„wer arbeitet hier“ ausgeblendet bis U6
 WBP_AshPinnedRecipe,angeheftetes Rezept im HUD,U4a,5,,Rezept-Zeile; nur lokal gespeichert,,,Verweis ersetzen
 WBP_AshWorkbenchContainer,Werkbank-Fenster (alt),U4a,5,W_Crafting,BP_Workbench,,CLIENT Open Crafting,Kind von ESRPG: nur Aufbau abschauen
 (Feuer und Ofen),Brennstoffleiste und Lager,U4a,5,W_Refinery / W_Refinery_Item,BPC_ItemRefinery: Current Fuel; Max Fuel; Fuel Types,SERVER Add Refinery Item; SERVER Request Item Withdraw from Refinery,CLIENT Refresh Refinery,Reiter „Lager“ in WBP_AshCrafting
-WBP_AshLootFrame,Kiste §11 (Rahmen),U4a,6,W_Inventory (Kistenseite) / W_NearbyLoot,BPC_ChestInventoryComponent (Kind von BPC_MasterInventoryComponent); Current Opened Storage,SERVER Swap Items; SERVER Clear Current Storage,CLIENT Open Chest Inventory; On Storage Updated; Close Inventory Menu,„Alles nehmen“: eigener Befehl SERVER AshTransferAll nur wenn UMPS keinen hat
-WBP_AshHUD,HUD-Wurzel (neu),U4a,7,W_HUD,BPI_PlayerController.GetMainUI → W_HUD,,,Rückgabetyp ist W_HUD; rund 20 Blueprints rufen GetMainUI (Frage 6)
-WBP_AshVitals,Leben und Ausdauer,U4a,7,W_Health_Bar / W_Stat,BPC_PlayerStatsComponent: Maximum Health; Stamina; Stamina State,,OnRep_Health,Verweis ersetzen
-WBP_AshStatusRings,Hunger/Durst/Temperatur,U4a,7,W_PlayerStats / W_ShortStat,BPC_PlayerStatsComponent: Hunger; Thirst; Current Temperature; Max Temperature,SERVER Update Stats,,Nässe/Müdigkeit ausgeblendet bis U6
+WBP_AshLootFrame,Kiste §11 (Rahmen),U4a,6,W_Inventory (Kistenseite) / W_NearbyLoot,BPC_ChestInventoryComponent (Kind von BPC_MasterInventoryComponent); Current Opened Storage,SERVER Swap Items; SERVER Fast Switch; SERVER Clear Current Storage,CLIENT Open Chest Inventory; On Storage Updated; Close Inventory Menu,„Alles nehmen“ fehlt in UMPS: SERVER AshTransferAll nötig
+WBP_AshHUD,HUD-Wurzel (neu),U4a,7,W_HUD,BPI_PlayerController.GetMainUI → W_HUD,,,Rückgabetyp ist W_HUD; rund 40 Dateien nennen BPI_GetMainUI (Frage 6)
+WBP_AshVitals,Leben und Ausdauer,U4a,7,W_Stat (W_PlayerStats: W_Stat_Health; ProgressBar_Stamina),BPC_PlayerStatsComponent: Maximum Health; Stamina; Stamina State,,OnRep_Health,Verweis ersetzen
+WBP_AshStatusRings,Hunger/Durst/Temperatur,U4a,7,W_Stat (W_PlayerStats: W_Stat_Hunger; W_Stat_Thirst; W_Stat_Temperature; W_Stat_Toxicity),BPC_PlayerStatsComponent: Hunger; Thirst; Current Temperature; Max Temperature,SERVER Update Stats,,Nässe/Müdigkeit ausgeblendet bis U6
 (Zustände),Gift/Blutung/Temperatur,U4a,7,W_CharacterEffect,DT_CharacterEffects; BPC_PlayerStatsComponent.AddCharacterEffect,,,
-WBP_AshToolBox,Werkzeugkasten mit Haltbarkeit,U4a,7,W_Hotbar (gewählter Platz) / W_Ammo,BPC_HoldableComponent; Current Holdable Index; Durability,,CLIENT Set Holdable Index,Munition am Bogen bleibt UMPS
-WBP_AshHotbarLabels,Schnellleiste beschriftet,U4a,7,W_Hotbar,BPC_PlayerInventoryComponent: Current Holdable Index; Inventarplätze,SERVER Fast Switch,CLIENT Set Holdable Index,6 oder 9+1 nach Frage 2; Kind von ESRPG: neu bauen
+WBP_AshToolBox,Werkzeugkasten mit Haltbarkeit,U4a,7,W_Hotbar (gewählter Platz) / W_Ammo,BPC_PlayerInventoryComponent: Current Holdable Index; Durability des Inventarplatzes,,CLIENT Set Holdable Index,Munition am Bogen bleibt UMPS
+WBP_AshHotbarLabels,Schnellleiste beschriftet,U4a,7,W_Hotbar,BPC_PlayerInventoryComponent: Current Holdable Index; Inventarplätze,keins (Auswahl über IA_Slot_01–06 in ThirdPersonCharacter; SERVER Fast Switch ist Umlagern),CLIENT Set Holdable Index,6 oder 9+1 nach Frage 2; Kind von ESRPG: neu bauen
 WBP_AshPlaceHint,Setz-Hinweis beim Bauen,U4a,7,W_BuildingInfo,BP_Holdable_BuildingPlan,,,Verweis ersetzen
 WBP_AshWorldCharacterState,Zeit und Wetter,U4a,7,,BP_WeatherManager: Current Local Time; On Weather Changed,,,
 (Quest-Block),Aufgaben im HUD,U4a,7,W_InGameQuestPanel / W_Ingame_Objective,BPC_MissionComponent: Current Objectives; Current Objectives Progress,,CLIENT Update Sequence; CLIENT Start Mission,UMPS-Teil bleibt im neuen Rahmen
