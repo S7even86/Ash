@@ -1,5 +1,12 @@
 # Nacharbeit Kiste und Beute (Fassung 2) – Festlegungen S7even 08.10. (Mittag), abgenommen „Kiste etc passt“
 
+## Fassung 3 für U4a auf UMPS (S7even 05.11.2026; ersetzt die Spalten-Aufteilung unten, Kopfzeile bleibt)
+Gewählt auf der Seite „Ash Kiste“ (https://claude.ai/artifact/XrwcXhrYkEaX54D9qK1R87, Fassung „Knöpfe unter der Truhe“). Logik bei UMPS (`BPC_ChestInventoryComponent`, `CLIENT Open Chest Inventory`), Weg A.
+- **Kopfzeile:** kein Ring; Name des Behälters (Oswald) und Zeile darunter wie in Fassung 2.
+- **Zwei gleich große Kästen** nebeneinander, Ränder 8 %, oben 13 %, unten 17 % (Schnellleiste), Abstand 2 %: links „Dein Rucksack“ (Hinweis „Doppelklick legt um“, Gewicht unten), rechts der Behälter mit „n Fächer“. Beide **7 Spalten, gleiche große Fachgröße** (4,9 %).
+- **Knöpfe als Reihe unten im Behälter-Kasten**, Tasten an den Knöpfen: **Alles nehmen (T, gold) · Alles einlagern (G) · Gleiche stapeln (H) · Sortieren (F)**. Grab: nur Alles nehmen + Sortieren; Kadaver: nur Alles nehmen. Keine Tastenzeile, unten links nur Esc.
+- **Schnellleiste** wie in allen Fenstern gleich wie im Spiel unten in der Mitte.
+
 Vorschau (verbindlich): `docs/tests/seiten/ash-kiste-vorschau.html` (Artifact TCBw6rshsqt4pMvxx1J8ws; #truhe, #grab, #kadaver), Bild
 `docs/tests/bilder/interface/vorgabe/kiste-v2-vorschau.png`. Ersetzt das rohe ESRPG-Fenster (INVENTORY/LOOT/Take all) und den
 Task-5-Entwurf `WBP_AshLootFrame`; Weg A (ESRPG-Container-Widget umhängen).

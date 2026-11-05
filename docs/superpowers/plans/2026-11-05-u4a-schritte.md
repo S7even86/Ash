@@ -95,7 +95,7 @@ Alle 66 `WBP_Ash*` aus G:\Game stehen in der Liste, dazu die vier Fenster, die n
 
 ### Schritt 6: Kiste (Aufgabe 6)
 - Schritte:
-  - Kistenfenster mit Rucksack links, Tauschknopf in der Mitte, Behälter rechts.
+  - Kistenfenster nach Fassung 3 (S7even 05.11., [Vorgabe](../../proposals/2026-10-08-interface-fassung2/kiste.md) Abschnitt „Fassung 3“): Rucksack links, Behälter rechts, gleich groß; Knöpfe als Reihe unten im Behälter-Kasten.
   - Öffnen über `CLIENT Open Chest Inventory`, schließen über `Close Inventory Menu`.
   - „Alles nehmen“ und „Alles einlagern“: Wenn Schritt 2 keinen Befehl findet, kommt `SERVER AshTransferAll` mit einer Schleife über `SERVER Swap Items` dazu.
 - Prüfung: Hin und her ziehen, „Alles nehmen“, beide Spieler an derselben Kiste. Nichts verdoppelt sich, nach Speichern und Laden ist alles gleich.
