@@ -6,13 +6,14 @@ Quelle: Rezept-Ergebnis (nur wenn alle Zutaten selbst erreichbar sind, geschloss
 Nutzen: Zutat in einem Rezept (auch Reparatur), eigener Nutzen über Art (Rüstung, Essen, Waffe, Aufsatz) oder Halteklasse
         (Werkzeug, Bauteil, Essen), Nennung in einem Blueprint oder in DT_Missions (Brennstoff, Munition, Missionsziel).
 Grenze: Stationen werden nicht geprüft (Rezept gilt als erreichbar, wenn die Zutaten es sind). BP-Nennungen sind nur Hinweise,
-        die Spalte nennt die Dateien zum Nachsehen. Tabellen aus H:/ASH/Saved/u3/neu (Soll-Stand U3a).
+        die Spalte nennt die Dateien zum Nachsehen. Tabellen aus H:/ASH/Saved/m0/ist (vorher m0_export.py im Editor) oder dem Ordner im ersten Argument.
 Aufruf: python Tools/ash_tables/sinn_pruefung.py   -> Tools/ash_tables/sinn_pruefung.csv und Zusammenfassung
 """
 import csv, os, re, struct, collections, glob
 csv.field_size_limit(10**8)
 H, T = "H:/ASH/", "G:/Game/Tools/ash_tables/"
-NEU = H + "Saved/u3/neu/"
+import sys
+NEU = (sys.argv[1].rstrip("/") + "/") if len(sys.argv) > 1 else H + "Saved/m0/ist/"
 def rows(p): return list(csv.DictReader(open(p, encoding="utf-8-sig", newline="")))
 ID = re.compile(r'ID="([A-Za-z0-9_]+)"')
 
@@ -67,7 +68,8 @@ for k, r in items.items():
     if k.startswith(("Ash_Build_", "Ash_Deco_", "Ash_Farm_")): nutzen[k].add("Setzen (Bauteil)")
 
 # Geschlossen rechnen: Rezept-Ergebnis erreichbar, wenn alle Zutaten erreichbar sind
-erreichbar = {k for k, q in quelle.items() if q}
+# Nur heutige Quellen zählen; „geplant“ macht nichts erreichbar (sonst gelten Rezepte mit geplanten Zutaten schon als machbar)
+erreichbar = {k for k, q in quelle.items() if any(not x.startswith("geplant") for x in q)}
 neu = True
 while neu:
     neu = False
@@ -79,6 +81,8 @@ for st, erg, zut in rezepte:  # Rezepte mit fehlender Zutat trotzdem nennen
 
 def urteil(k):
     q = k in erreichbar
+    if not q and any(x.startswith("geplant") for x in quelle[k]):
+        return "Quelle erst mit " + ",".join(sorted({x.split()[1] for x in quelle[k] if x.startswith("geplant")}))
     q_sicher = any(not x.startswith(("geplant", "Welt-BP")) for x in quelle[k]) if q else False
     n = bool(nutzen[k]); n_sicher = any(not x.startswith("BP ") for x in nutzen[k])
     if not q and not n: return "weder Quelle noch Nutzen"
@@ -96,7 +100,7 @@ with open(aus, "w", encoding="utf-8-sig", newline="") as f:
 
 z = collections.Counter(urteil(k) for k in items)
 print(len(items), "Gegenstände:", dict(z))
-for u in ("weder Quelle noch Nutzen", "ohne Quelle", "ohne Nutzen"):
+for u in ("weder Quelle noch Nutzen", "ohne Quelle", "ohne Nutzen") + tuple(sorted({urteil(k) for k in items if urteil(k).startswith("Quelle erst")})):
     ks = sorted(k for k in items if urteil(k) == u)
     print("\n%s (%d): %s" % (u, len(ks), ", ".join(ks)))
 
