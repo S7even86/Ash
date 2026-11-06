@@ -45,7 +45,7 @@ kbd{font:500 .8em var(--f-head);border:1px solid var(--muted);padding:0 .35em;bo
   <div class="setup">
     <p><b>Vorher:</b> Editor → Play → Number of Players <b>2</b>, Net Mode „Play As Listen Server“, Network Emulation „Average“. Die Plätze 7–11 stehen in der Reihe hinter Platz 6 (Crafting Stations), je mit blauem Schild. Spieltexte sind englisch.</p>
     <p class="muted">Je Punkt ein Urteil wählen; bei „falsch“ kurz in die Notiz schreiben, was passiert ist. Alles wird sofort gespeichert.</p>
-    <div class="count" id="count"><span>Offen <b id="n-offen">32</b></span><span class="c-ok">Passt <b id="n-passt">0</b></span><span class="c-bad">Falsch <b id="n-falsch">0</b></span><span class="c-later">Später <b id="n-später">0</b></span></div>
+    <div class="count" id="count"><span>Offen <b id="n-offen">33</b></span><span class="c-ok">Passt <b id="n-passt">0</b></span><span class="c-bad">Falsch <b id="n-falsch">0</b></span><span class="c-later">Später <b id="n-später">0</b></span></div>
     <div class="status" id="status">Verbinde mit dem Speicher …</div>
   </div>
   <div id="list" style="display:grid;gap:12px"></div>
@@ -83,6 +83,7 @@ const P = [
   ["Nachtest 06.11. · Platz 7 (zu Punkt 10)", "Rechtsklick auf einen Gegenstand.", "Menü mit dunklem, deckendem Grund und Goldrand, Einträge gut lesbar, Destroy rot."],
   ["Nachtest 06.11. · Platz 8 (zu Punkt 12)", "An der Workbench mehrere Aufträge nacheinander starten (mit 10 und Craft mehrmals).", "Die Queue bleibt in ihrem Feld; sind es mehr, kann man darin scrollen."],
   ["Nachtest 06.11. · Platz 8 (zu Punkt 13)", "Backpack und Schnellleiste ganz füllen, an der Workbench etwas herstellen. Dann einen Platz frei machen und noch einmal.", "Voll: Meldung „Crafting Failed“, die Zutaten bleiben. Mit freiem Platz liegt das Hergestellte im Backpack. Falls doch etwas verschwindet: bitte notieren, was hergestellt wurde."],
+  ["Nachtest 06.11. · Platz 7 (zu Punkt 2)", "<kbd>Tab</kbd>, die Figur in der Mitte ansehen; dann einen Stone aus dem Backpack auf Ring oder Neck ziehen.", "Rechts unter Backpack und Shield stehen Ring, Ring, Neck. Stone lässt sich dort nicht ablegen (die Plätze nehmen nur Ringe und Ketten, die es noch nicht gibt). Auch bei vollem Backpack bleiben sie leer."],
   ["Nachtest 06.11. · Platz 7, beide Spieler (zu Punkt 1)", "Der Gast öffnet mit <kbd>Tab</kbd> das Fenster und wechselt mit <kbd>Q</kbd>/<kbd>E</kbd>.", "Q/E wechseln auch beim Gast die Reiter."],
 ];
 const list = document.getElementById("list");

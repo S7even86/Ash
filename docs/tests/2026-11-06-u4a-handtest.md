@@ -40,4 +40,5 @@ Stand 06.11.2026. Zwei Spieler: Editor → Play → Number of Players 2, Net Mod
 | 29 | Platz 7 | Rechtsklick | Menü deckend mit Goldrand, gut lesbar (zu 10) |
 | 30 | Platz 8 | Mehrere Aufträge an der Workbench | Queue bleibt im Feld, scrollt (zu 12) |
 | 31 | Platz 8 | Alles voll, herstellen; dann Platz frei, noch einmal | Voll: „Crafting Failed“, Zutaten bleiben; sonst im Backpack (zu 13) |
-| 32 | Platz 7, beide Spieler | Gast: Tab, Q/E | Reiter wechseln auch beim Gast (zu 1) |
+| 32 | Platz 7 | Tab, Figur ansehen, Stone auf Ring/Neck ziehen | Ring, Ring, Neck rechts; Stone wird abgewiesen; bleiben auch bei vollem Backpack leer (zu 2) |
+| 33 | Platz 7, beide Spieler | Gast: Tab, Q/E | Reiter wechseln auch beim Gast (zu 1) |
