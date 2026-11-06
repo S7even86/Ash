@@ -45,7 +45,7 @@ kbd{font:500 .8em var(--f-head);border:1px solid var(--muted);padding:0 .35em;bo
   <div class="setup">
     <p><b>Vorher:</b> Editor → Play → Number of Players <b>2</b>, Net Mode „Play As Listen Server“, Network Emulation „Average“. Die Plätze 7–11 stehen in der Reihe hinter Platz 6 (Crafting Stations), je mit blauem Schild. Spieltexte sind englisch.</p>
     <p class="muted">Je Punkt ein Urteil wählen; bei „falsch“ kurz in die Notiz schreiben, was passiert ist. Alles wird sofort gespeichert.</p>
-    <div class="count" id="count"><span>Offen <b id="n-offen">41</b></span><span class="c-ok">Passt <b id="n-passt">0</b></span><span class="c-bad">Falsch <b id="n-falsch">0</b></span><span class="c-later">Später <b id="n-später">0</b></span></div>
+    <div class="count" id="count"><span>Offen <b id="n-offen">42</b></span><span class="c-ok">Passt <b id="n-passt">0</b></span><span class="c-bad">Falsch <b id="n-falsch">0</b></span><span class="c-later">Später <b id="n-später">0</b></span></div>
     <div class="status" id="status">Verbinde mit dem Speicher …</div>
   </div>
   <div id="list" style="display:grid;gap:12px"></div>
@@ -91,8 +91,9 @@ const P = [
   ["Herstellen Fassung 4 · Platz 8", "All klicken, dann <kbd>Enter</kbd>; danach ein Rezept wählen und <kbd>F</kbd>, Fenster zu.", "All setzt die größte machbare Menge, daneben steht die Dauer (Time m:ss). Enter stellt her. Nach F steht rechts im Spiel „Pinned · <Name>“ mit Vorrat / Bedarf (grün/rot); F noch einmal löst es."],
   ["Herstellen Fassung 4 · Platz 8", "Mehrere Aufträge mit 10 starten, einen anklicken, dann Clear.", "Aufträge als Kacheln mit Bild, Restzeit und Fortschrittsstrich, Kopf „n running · Click an order to cancel it“; Klick bricht einen ab, Clear alle; Zutaten bleiben erhalten."],
   ["Herstellen Fassung 4 · Platz 8 Workbench", "An der Workbench (E): Gegenstände aus dem Backpack in die Fächer rechts daneben ziehen, Fenster zu und wieder auf, dann <kbd>T</kbd>.", "Rechts neben dem Backpack der Kasten „Workbench“ (4 × 4, gleich große Fächer) mit „<Name> is working here“. Die Sachen bleiben in der Werkbank liegen (auch nach Speichern und Laden); T bzw. Take all holt alles zurück."],
-  ["Herstellen Fassung 4 · Platz 8 Workbench", "Einen beschädigten Gegenstand wählen, <kbd>R</kbd> oder Repair; dann Repair all.", "Repair legt einen Reparaturauftrag in die Queue. Hinweis: Reparaturkosten gibt es bisher nur für die UMPS-Axt; für Ash-Gegenstände passiert noch nichts (Kosten fehlen)."],
+  ["Herstellen Fassung 4 · Platz 8 Workbench", "Einen beschädigten Gegenstand wählen, <kbd>R</kbd> oder Repair; dann Repair all.", "Repair legt einen Reparaturauftrag in die Queue. Hinweis: Reparaturkosten gibt es für 38 Ash-Werkzeuge und -Waffen (Hälfte der Herstellkosten)."],
   ["Herstellen Fassung 4 · überall", "Tab, die Schnellleiste unten im Fenster ansehen, etwas in der Hand halten.", "Nummern 1–9 und F in den Plätzen, darüber der Name des gehaltenen Gegenstands."],
+  ["Herstellen Fassung 4 · überall", "Tab, Reiter Crafting: auf die Gruppen-Überschrift „Tools“ klicken, dann noch einmal. Fenster zu und wieder auf.", "Erster Klick klappt die Gruppe zu (Zeichen „+“ vor dem Namen, Rezepte weg), zweiter Klick klappt sie auf (Zeichen „–“). Andere Gruppen bleiben, wie sie sind; der Zustand bleibt beim Wieder-Öffnen erhalten (bis zum Spielende)."],
 ];
 const list = document.getElementById("list");
 const status = document.getElementById("status");

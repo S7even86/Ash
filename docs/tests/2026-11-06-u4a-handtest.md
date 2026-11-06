@@ -53,5 +53,6 @@ Stand 06.11.2026. Zwei Spieler: Editor → Play → Number of Players 2, Net Mod
 | 37 | Platz 8 | All, Enter; F, Fenster zu | größte Menge, Time m:ss, Enter stellt her, angeheftetes Rezept im HUD |
 | 38 | Platz 8 | mehrere Aufträge, Klick, Clear | Kacheln mit Bild/Restzeit/Strich, „n running“, Abbruch einzeln und alle |
 | 39 | Platz 8 Workbench | Sachen in die Werkbank ziehen, T | Kasten „Workbench“ 4 × 4, Inhalt bleibt, T holt alles |
-| 40 | Platz 8 Workbench | R / Repair all | Reparaturauftrag; Kosten bisher nur für die UMPS-Axt |
+| 40 | Platz 8 Workbench | R / Repair all | Reparaturauftrag; Kosten für 38 Ash-Werkzeuge/-Waffen |
 | 41 | überall | Schnellleiste im Fenster | Nummern 1–9/F, Name des Gehaltenen darüber |
+| 42 | überall | Crafting: Klick auf Gruppen-Überschrift, noch einmal, Fenster zu/auf | Gruppe klappt zu („+“) und auf („–“), Zustand bleibt beim Wieder-Öffnen |
