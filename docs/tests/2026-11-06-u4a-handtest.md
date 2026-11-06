@@ -26,3 +26,18 @@ Stand 06.11.2026. Zwei Spieler: Editor → Play → Number of Players 2, Net Mod
 | 20 | Platz 10 | Torch aufheben, Tasten 1–9 und F drücken | Schnellleiste unten Mitte mit 9 Plätzen + F, echte Bilder, Name des Gehaltenen darunter; die Figur hält den gewählten Gegenstand; beim Gast ebenso |
 | 21 | Platz 11 „11 Fire“ | Holz und Rohfleisch aufheben, am Lagerfeuer (Campfire) und am Ofen (Furnace) interagieren | Brennstoff und Garen funktionieren wie bisher, Fenster im Ash-Aussehen |
 | 22 | überall | Tab in jedem Fenster | Dieselbe Schnellleiste steht unten in der Mitte |
+
+## Nachtest 06.11. (nach den ersten Urteilen)
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 23 | Platz 7 | Alles aufheben, Tab | Alles im Backpack, Schnellleiste leer, Torch auf F; Backpack zeigt nur eigene Plätze |
+| 24 | Platz 7 | Gegenstand aus dem Backpack auf die Schnellleiste ziehen, Zahl-Taste, zurückziehen | Ziehen in beide Richtungen, Rechtsklick dort geht, Figur hält ihn |
+| 25 | überall | Spiel neu starten (Play oder Hauptmenü) | Inventar beim Start zu |
+| 26 | Platz 7 | „lin“ suchen, Maus auf Bread, Entf, Enter | Brot weg (zu Punkt 7) |
+| 27 | Platz 7 | Teile auf die Schnellleiste, Shift+G, Enter | Backpack am Boden, Schnellleiste und F bleiben (zu 8) |
+| 28 | Platz 7 | Backpack durcheinander füllen, F | Nach Art, dann Name sortiert, Schnellleiste bleibt (zu 9) |
+| 29 | Platz 7 | Rechtsklick | Menü deckend mit Goldrand, gut lesbar (zu 10) |
+| 30 | Platz 8 | Mehrere Aufträge an der Workbench | Queue bleibt im Feld, scrollt (zu 12) |
+| 31 | Platz 8 | Alles voll, herstellen; dann Platz frei, noch einmal | Voll: „Crafting Failed“, Zutaten bleiben; sonst im Backpack (zu 13) |
+| 32 | Platz 7, beide Spieler | Gast: Tab, Q/E | Reiter wechseln auch beim Gast (zu 1) |
