@@ -23,6 +23,6 @@ Stand 06.11.2026. Zwei Spieler: Editor → Play → Number of Players 2, Net Mod
 | 17 | Platz 10 „10 HUD“ | Ohne Fenster: oben links | Siegel, rote Lebenslinie mit Zahl, gelbe Ausdauerlinie; Sprinten senkt Ausdauer |
 | 18 | Platz 10 | In die Cold zone gehen, warten | Kälte-Raute erscheint; bei Gefahr glimmt das Siegel in Kältefarbe |
 | 19 | Platz 10 | Treppe hoch, von der Kante (6 m) springen | Lebenslinie sinkt, weiße Spur |
-| 20 | Platz 10 | Torch aufheben, Tasten 1–9 und F drücken | Schnellleiste unten Mitte mit 9 Plätzen + F, echte Bilder, Name des Gehaltenen darüber; die Figur hält den gewählten Gegenstand; beim Gast ebenso |
+| 20 | Platz 10 | Torch aufheben, Tasten 1–9 und F drücken | Schnellleiste unten Mitte mit 9 Plätzen + F, echte Bilder, Name des Gehaltenen darunter; die Figur hält den gewählten Gegenstand; beim Gast ebenso |
 | 21 | Platz 11 „11 Fire“ | Holz und Rohfleisch aufheben, am Lagerfeuer (Campfire) und am Ofen (Furnace) interagieren | Brennstoff und Garen funktionieren wie bisher, Fenster im Ash-Aussehen |
 | 22 | überall | Tab in jedem Fenster | Dieselbe Schnellleiste steht unten in der Mitte |
