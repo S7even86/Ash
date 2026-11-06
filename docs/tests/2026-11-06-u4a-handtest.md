@@ -56,3 +56,5 @@ Stand 06.11.2026. Zwei Spieler: Editor → Play → Number of Players 2, Net Mod
 | 40 | Platz 8 Workbench | R / Repair all | Reparaturauftrag; Kosten für 38 Ash-Werkzeuge/-Waffen |
 | 41 | überall | Schnellleiste im Fenster | Nummern 1–9/F, Name des Gehaltenen darüber |
 | 42 | überall | Crafting: Klick auf Gruppen-Überschrift, noch einmal, Fenster zu/auf | Gruppe klappt zu („+“) und auf („–“), Zustand bleibt beim Wieder-Öffnen |
+| 43 | Platz 9 Truhe | Truhe mit Inhalt mit E öffnen | Inhalt sofort sichtbar, keine 2-Sekunden-Suche |
+| 44 | Platz 7 | zweimal Stone aufheben, Tab | ein Stapel im Backpack, Schnellleiste frei, Gewicht als ganze Zahl |

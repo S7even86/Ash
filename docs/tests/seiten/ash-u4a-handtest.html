@@ -45,7 +45,7 @@ kbd{font:500 .8em var(--f-head);border:1px solid var(--muted);padding:0 .35em;bo
   <div class="setup">
     <p><b>Vorher:</b> Editor → Play → Number of Players <b>2</b>, Net Mode „Play As Listen Server“, Network Emulation „Average“. Die Plätze 7–11 stehen in der Reihe hinter Platz 6 (Crafting Stations), je mit blauem Schild. Spieltexte sind englisch.</p>
     <p class="muted">Je Punkt ein Urteil wählen; bei „falsch“ kurz in die Notiz schreiben, was passiert ist. Alles wird sofort gespeichert.</p>
-    <div class="count" id="count"><span>Offen <b id="n-offen">42</b></span><span class="c-ok">Passt <b id="n-passt">0</b></span><span class="c-bad">Falsch <b id="n-falsch">0</b></span><span class="c-later">Später <b id="n-später">0</b></span></div>
+    <div class="count" id="count"><span>Offen <b id="n-offen">44</b></span><span class="c-ok">Passt <b id="n-passt">0</b></span><span class="c-bad">Falsch <b id="n-falsch">0</b></span><span class="c-later">Später <b id="n-später">0</b></span></div>
     <div class="status" id="status">Verbinde mit dem Speicher …</div>
   </div>
   <div id="list" style="display:grid;gap:12px"></div>
@@ -94,6 +94,8 @@ const P = [
   ["Herstellen Fassung 4 · Platz 8 Workbench", "Einen beschädigten Gegenstand wählen, <kbd>R</kbd> oder Repair; dann Repair all.", "Repair legt einen Reparaturauftrag in die Queue. Hinweis: Reparaturkosten gibt es für 38 Ash-Werkzeuge und -Waffen (Hälfte der Herstellkosten)."],
   ["Herstellen Fassung 4 · überall", "Tab, die Schnellleiste unten im Fenster ansehen, etwas in der Hand halten.", "Nummern 1–9 und F in den Plätzen, darüber der Name des gehaltenen Gegenstands."],
   ["Herstellen Fassung 4 · überall", "Tab, Reiter Crafting: auf die Gruppen-Überschrift „Tools“ klicken, dann noch einmal. Fenster zu und wieder auf.", "Erster Klick klappt die Gruppe zu (Zeichen „+“ vor dem Namen, Rezepte weg), zweiter Klick klappt sie auf (Zeichen „–“). Andere Gruppen bleiben, wie sie sind; der Zustand bleibt beim Wieder-Öffnen erhalten (bis zum Spielende)."],
+  ["Kiste · Platz 9 Truhe", "Mit E eine Truhe öffnen, in der etwas liegt (zum Beispiel den Apple aus Platz 7 vorher mit G einlagern, Fenster zu, wieder auf).", "Der Inhalt ist sofort zu sehen, keine Such-Animation und kein Warten von etwa 2 Sekunden mehr."],
+  ["Inventar · Platz 7", "Den Stone aus Platz 7 aufheben, dann noch einen Stone (oder dieselbe Sorte noch einmal) aufheben. Tab.", "Gleiche Gegenstände liegen in einem Stapel im Backpack (zum Beispiel 14 statt zweimal 7), die Schnellleiste 1–9 bleibt frei; das Gewicht oben steht als ganze Zahl („12 / 30 kg“)."],
 ];
 const list = document.getElementById("list");
 const status = document.getElementById("status");
