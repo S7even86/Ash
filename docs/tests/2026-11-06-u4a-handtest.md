@@ -42,3 +42,16 @@ Stand 06.11.2026. Zwei Spieler: Editor → Play → Number of Players 2, Net Mod
 | 31 | Platz 8 | Alles voll, herstellen; dann Platz frei, noch einmal | Voll: „Crafting Failed“, Zutaten bleiben; sonst im Backpack (zu 13) |
 | 32 | Platz 7 | Tab, Figur ansehen, Stone auf Ring/Neck ziehen | Ring, Ring, Neck rechts; Stone wird abgewiesen; bleiben auch bei vollem Backpack leer (zu 2) |
 | 33 | Platz 7, beide Spieler | Gast: Tab, Q/E | Reiter wechseln auch beim Gast (zu 1) |
+
+## Herstellen Fassung 4 (Bildrunde 06.11., alle 8 Abweichungen „wie Vorgabe“)
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 34 | Platz 8 | Tab, E, Filter, Suche | Gruppen mit Überschrift, keine doppelten, Statuszeile „All parts“ / „X missing n“ |
+| 35 | Platz 8 | Rezept mit vorhandenen Zutaten wählen | Zutaten im Backpack grün umrandet, Münzen neben dem Gewicht |
+| 36 | Platz 8 | Rezept ansehen, auch Kleidung | Werte Durability, Weight, Stack, Value; Kleidung Protection, Cold protection |
+| 37 | Platz 8 | All, Enter; F, Fenster zu | größte Menge, Time m:ss, Enter stellt her, angeheftetes Rezept im HUD |
+| 38 | Platz 8 | mehrere Aufträge, Klick, Clear | Kacheln mit Bild/Restzeit/Strich, „n running“, Abbruch einzeln und alle |
+| 39 | Platz 8 Workbench | Sachen in die Werkbank ziehen, T | Kasten „Workbench“ 4 × 4, Inhalt bleibt, T holt alles |
+| 40 | Platz 8 Workbench | R / Repair all | Reparaturauftrag; Kosten bisher nur für die UMPS-Axt |
+| 41 | überall | Schnellleiste im Fenster | Nummern 1–9/F, Name des Gehaltenen darüber |
