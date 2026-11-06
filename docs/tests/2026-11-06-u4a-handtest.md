@@ -10,7 +10,7 @@ Stand 06.11.2026. Zwei Spieler: Editor → Play → Number of Players 2, Net Mod
 | 4 | Platz 7 | Linen Shirt (Ash_Cloth_Linen_Body) und Linen Trousers anziehen (Doppelklick oder Rechtsklick → Use), wieder ausziehen | Figur trägt die Teile; rechts ändern sich Damage reduction und Cold protection |
 | 5 | Platz 7 | Maus über Stone, G drücken; dann T | Stone liegt am Boden und steht unter Nearby; T nimmt alles aus Nearby wieder auf |
 | 6 | Platz 7 | Maus über Apple, Entf, dann Enter | Rückfrage „Destroy …?“; nach Enter ist der Apfel weg und liegt nicht am Boden |
-| 7 | Platz 7 | Shift+G, dann Esc; noch einmal Shift+G, Enter | Erst Rückfrage abgebrochen, nichts passiert; dann liegt alles aus dem Rucksack am Boden |
+| 7 | Platz 7 | Shift+G, dann Esc; noch einmal Shift+G, Enter | Erst Rückfrage abgebrochen, nichts passiert; dann liegt alles aus dem Rucksack am Boden, die Schnellleiste (1–9 und F) bleibt |
 | 8 | Platz 7 | Rucksack bunt füllen, F | Ab Platz 11 nach Art (Werkzeug, Waffe, Kleidung, Essen, Material, Bauteil) und Name sortiert; Plätze 1–9 und F bleiben |
 | 9 | Platz 7 | Rechtsklick auf einen Gegenstand | Schmales dunkles Menü mit den Aktionen und rotem Destroy |
 | 10 | Platz 8 „8 Crafting“ | Gegenstände aufheben, Tab, E (Crafting) | Rezeptliste links, Backpack Mitte, Queue darunter, rechts Rezept mit Bild, Art, Beschreibung, Zutaten |
