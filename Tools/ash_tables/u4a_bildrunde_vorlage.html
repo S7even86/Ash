@@ -1,0 +1,119 @@
+<title>Bildrunde Herstellen U4a</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Vorgabe und Ist nebeneinander, darunter je Abweichung eine Entscheidung; Farben wie die U4a-Handtest-Seite */
+:root{--bg:#f3f1ec;--panel:#ffffff;--line:#d9d4c8;--fg:#1d1c1a;--muted:#6b665c;--gold:#a8771e;--ok:#3f7a2a;--bad:#b0433a;--later:#5a6f86;
+  --f-head:"Oswald","Arial Narrow",sans-serif;--f-body:"Source Sans 3","Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#111214;--panel:#1a1b1e;--line:#2e2f33;--fg:#efe9dc;--muted:#a9a294;--gold:#d9a84a;--ok:#8fb36a;--bad:#d46a5c;--later:#8fb0d0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111214;--panel:#1a1b1e;--line:#2e2f33;--fg:#efe9dc;--muted:#a9a294;--gold:#d9a84a;--ok:#8fb36a;--bad:#d46a5c;--later:#8fb0d0;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body)}
+.wrap{max-width:1200px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+h1{font:500 2rem/1.15 var(--f-head);letter-spacing:.02em;margin:0;text-wrap:balance}
+h2{font:500 1.2rem var(--f-head);letter-spacing:.04em;margin:8px 0 0}
+.eyebrow{font:500 .78rem var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+p{margin:0;max-width:72ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:800px){.pair{grid-template-columns:1fr}}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);padding:8px;display:grid;gap:6px;min-width:0}
+figure img{width:100%;height:auto;display:block;cursor:zoom-in}
+figcaption{font:500 .82rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.count{display:flex;flex-wrap:wrap;gap:8px 18px;font:500 .95rem var(--f-head);letter-spacing:.04em}
+.c-ok{color:var(--ok)}.c-bad{color:var(--bad)}.c-later{color:var(--later)}
+.card{background:var(--panel);border:1px solid var(--line);padding:14px 16px;display:grid;gap:8px}
+.card[data-v="vorgabe"]{border-left:4px solid var(--ok)}.card[data-v="lassen"]{border-left:4px solid var(--bad)}.card[data-v="später"]{border-left:4px solid var(--later)}
+.head{display:flex;gap:10px;align-items:baseline}
+.nr{font:500 1.15rem var(--f-head);color:var(--gold)}
+.tt{font:500 1.05rem var(--f-head);letter-spacing:.03em}
+.row{display:grid;grid-template-columns:6em 1fr;gap:4px 12px}
+.row>div{min-width:0}
+@media (max-width:520px){.row{grid-template-columns:1fr}}
+.lbl{font:600 .78rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.vote{display:flex;gap:8px;flex-wrap:wrap}
+button{font:500 .9rem var(--f-head);letter-spacing:.05em;text-transform:uppercase;color:var(--fg);background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tabs button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+button[aria-pressed="true"][data-w="vorgabe"]{color:var(--ok);border-color:var(--ok)}
+button[aria-pressed="true"][data-w="lassen"]{color:var(--bad);border-color:var(--bad)}
+button[aria-pressed="true"][data-w="später"]{color:var(--later);border-color:var(--later)}
+textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:6px 8px;width:100%;box-sizing:border-box;min-height:2.4em;resize:vertical}
+.status{font-size:.85rem;color:var(--muted)}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-items:center;z-index:20;padding:12px;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%}
+</style>
+<div class="wrap">
+  <div class="eyebrow">Ash · Kapitel U4a · Punkt 11 · Herstellen</div>
+  <h1>Bildrunde Herstellen</h1>
+  <p>Links die abgemachte Fassung 4 (Seite „Ash Herstellen“, 05.11.), rechts der Stand im Spiel heute. Bild antippen vergrößert. Darunter jede Abweichung einzeln: <b>wie Vorgabe</b> bauen, <b>so lassen</b> oder <b>später</b>. Spieltexte bleiben englisch (entschieden), das ist keine Abweichung.</p>
+  <div class="tabs"><button type="button" data-a="w" aria-pressed="true">An der Werkbank</button><button type="button" data-a="h" aria-pressed="false">Von Hand</button></div>
+  <div class="pair"><figure><figcaption>Vorgabe Fassung 4</figcaption><img id="iv" alt="Vorgabe Herstellen"></figure><figure><figcaption>Ist 06.11.</figcaption><img id="ii" alt="Herstellen im Spiel"></figure></div>
+  <h2>Abweichungen</h2>
+  <div class="count"><span>Offen <b id="n-offen">__N__</b></span><span class="c-ok">Wie Vorgabe <b id="n-vorgabe">0</b></span><span class="c-bad">So lassen <b id="n-lassen">0</b></span><span class="c-later">Später <b id="n-später">0</b></span></div>
+  <div class="status" id="status">Verbinde mit dem Speicher …</div>
+  <div id="list" style="display:grid;gap:12px"></div>
+</div>
+<script>
+const IMG = __IMG__;
+const A = __A__;
+const W = [["vorgabe", "wie Vorgabe"], ["lassen", "so lassen"], ["später", "später"]];
+const list = document.getElementById("list"), status = document.getElementById("status"), state = {};
+function view(k){
+  document.getElementById("iv").src = IMG["v" + k];
+  document.getElementById("ii").src = IMG["i" + k];
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.a === k));
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => view(b.dataset.a));
+document.querySelectorAll("figure img").forEach(im => im.onclick = () => {
+  const z = document.createElement("div"); z.className = "zoom";
+  const i = new Image(); i.src = im.src; i.alt = im.alt; z.appendChild(i);
+  z.onclick = () => z.remove(); document.body.appendChild(z);
+});
+view("w");
+function render(){
+  list.textContent = "";
+  A.forEach((a, i) => {
+    const id = "a" + String(i + 1).padStart(2, "0"), s = state[id] || {};
+    const c = document.createElement("section"); c.className = "card"; if (s.v) c.dataset.v = s.v;
+    c.innerHTML = `<div class="head"><span class="nr">${i + 1}</span><span class="tt"></span></div>
+      <div class="row"><div class="lbl">Vorgabe</div><div class="dv"></div><div class="lbl">Ist</div><div class="di"></div></div>
+      <div class="vote">${W.map(w => `<button type="button" data-w="${w[0]}" aria-pressed="${s.v === w[0]}">${w[1]}</button>`).join("")}</div>
+      <textarea id="n-${id}" placeholder="Notiz (z. B. „nur die Gruppen, Statuszeile nicht“)"></textarea>`;
+    c.querySelector(".tt").textContent = a[0];
+    c.querySelector(".dv").textContent = a[1];
+    c.querySelector(".di").textContent = a[2];
+    c.querySelector("textarea").value = s.n || "";
+    c.querySelectorAll("button").forEach(b => b.onclick = () => save(id, {v: b.dataset.w}));
+    c.querySelector("textarea").onchange = e => save(id, {n: e.target.value});
+    list.appendChild(c);
+  });
+  const n = {vorgabe: 0, lassen: 0, "später": 0};
+  Object.values(state).forEach(s => { if (n[s.v] !== undefined) n[s.v]++; });
+  for (const k in n) document.getElementById("n-" + k).textContent = n[k];
+  document.getElementById("n-offen").textContent = A.length - n.vorgabe - n.lassen - n["später"];
+}
+let db = null;
+async function save(id, patch){
+  state[id] = Object.assign({}, state[id], patch);
+  render();
+  if (!db) { status.textContent = "Nicht gespeichert: kein Speicher verbunden."; return; }
+  try { await db.doc("herstellen/" + id).set(Object.assign({}, state[id], {t: new Date().toISOString()})); status.textContent = "Gespeichert."; }
+  catch (e) { status.textContent = "Speichern fehlgeschlagen: " + (e && e.message || e); }
+}
+render();
+(async () => {
+  const t = setTimeout(() => { status.textContent = "Speicher antwortet nicht – Urteile bleiben nur in dieser Ansicht."; }, 10000);
+  try {
+    db = await window.claude?.use("db");
+    if (!db) { clearTimeout(t); status.textContent = "Kein Speicher in dieser Ansicht (nicht angemeldet?)."; return; }
+    db.collection("herstellen").onSnapshot(snap => {
+      clearTimeout(t);
+      snap.docs.forEach(d => { state[d.id] = Object.assign({}, d.data() || {}); });
+      const act = document.activeElement && document.activeElement.id;
+      if (!act || !act.startsWith("n-")) render();
+      status.textContent = "Verbunden – Urteile werden gespeichert.";
+    }, e => { clearTimeout(t); status.textContent = "Speicher-Fehler: " + (e && e.message || e); });
+  } catch (e) { clearTimeout(t); status.textContent = "Kein Speicher: " + (e && e.message || e); }
+})();
+</script>
