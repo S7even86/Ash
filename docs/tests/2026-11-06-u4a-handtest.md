@@ -1,0 +1,28 @@
+# Handtest U4a „Spiel-Fenster“ (H:\ASH, L_AshTests)
+
+Stand 06.11.2026. Zwei Spieler: Editor → Play → Number of Players 2, Net Mode „Play As Listen Server“, Network Emulation „Average“. Spieltexte englisch. Die Plätze 7–11 liegen in der Reihe hinter Platz 6 (Crafting Stations), je mit blauem Schild. Urteile: passt / falsch / später.
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 1 | überall | Tab drücken, dann Q und E mehrmals, Esc | Fenster-Ring oben: Inventory · Crafting · Skills · Journal · Map · Social; Q/E wechseln, aktiver Reiter groß mit Goldstrich; Esc schließt |
+| 2 | Platz 7 „7 Inventory“ | Alle Gegenstände am Boden aufheben, Tab | Links Backpack (5 Spalten) und Nearby, Mitte die eigene Figur mit Plätzen Head, Chest, Hands, Legs, Feet, Backpack, Shield, rechts Name und Werte |
+| 3 | Platz 7 | Filterknöpfe über dem Rucksack nacheinander anklicken, dann „Linen“ ins Suchfeld tippen | Nicht passende Plätze werden dunkel, der aktive Filter ist golden; Suche lässt nur Linen-Teile hell |
+| 4 | Platz 7 | Linen Shirt (Ash_Cloth_Linen_Body) und Linen Trousers anziehen (Doppelklick oder Rechtsklick → Use), wieder ausziehen | Figur trägt die Teile; rechts ändern sich Damage reduction und Cold protection |
+| 5 | Platz 7 | Maus über Stone, G drücken; dann T | Stone liegt am Boden und steht unter Nearby; T nimmt alles aus Nearby wieder auf |
+| 6 | Platz 7 | Maus über Apple, Entf, dann Enter | Rückfrage „Destroy …?“; nach Enter ist der Apfel weg und liegt nicht am Boden |
+| 7 | Platz 7 | Shift+G, dann Esc; noch einmal Shift+G, Enter | Erst Rückfrage abgebrochen, nichts passiert; dann liegt alles aus dem Rucksack am Boden |
+| 8 | Platz 7 | Rucksack bunt füllen, F | Ab Platz 11 nach Art (Werkzeug, Waffe, Kleidung, Essen, Material, Bauteil) und Name sortiert; Plätze 1–9 und F bleiben |
+| 9 | Platz 7 | Rechtsklick auf einen Gegenstand | Schmales dunkles Menü mit den Aktionen und rotem Destroy |
+| 10 | Platz 8 „8 Crafting“ | Gegenstände aufheben, Tab, E (Crafting) | Rezeptliste links, Backpack Mitte, Queue darunter, rechts Rezept mit Bild, Art, Beschreibung, Zutaten |
+| 11 | Platz 8 | Ein Rezept mit allen Zutaten wählen, Menge mit + auf 2, Craft | Zwei Aufträge in der Queue, danach die Gegenstände im Rucksack, Zutaten abgezogen |
+| 12 | Platz 8 | An der Werkbank (Workbench) und an der Tailor's Bench interagieren, je ein Rezept herstellen | Gleiches Fenster, Rezepte der Station |
+| 13 | Platz 8, beide Spieler | Beide stellen gleichzeitig an der Werkbank her | Jeder bekommt seinen Auftrag, nichts geht verloren |
+| 14 | Platz 9 „9 Chest“ | Gegenstände aufheben, Truhe „Fill me“ öffnen, G, dann T | Titel oben „Storage“ mit „n of m slots used“, Rucksack links, Truhe rechts, Knöpfe unten in der Truhe; G lagert alles ab Platz 11 ein, T nimmt alles zurück |
+| 15 | Platz 9 | Ein Teil in die Truhe ziehen, gleiches Teil im Rucksack lassen, H; dann F | H legt nur Gleiches dazu; F sortiert die Truhe |
+| 16 | Platz 9, beide Spieler | Gast öffnet die Truhe und drückt G und T, Gastgeber schaut zu | Alles landet in DIESER Truhe, nichts verdoppelt sich; nach Speichern und Laden gleich |
+| 17 | Platz 10 „10 HUD“ | Ohne Fenster: oben links | Siegel, rote Lebenslinie mit Zahl, gelbe Ausdauerlinie; Sprinten senkt Ausdauer |
+| 18 | Platz 10 | In die Cold zone gehen, warten | Kälte-Raute erscheint; bei Gefahr glimmt das Siegel in Kältefarbe |
+| 19 | Platz 10 | Treppe hoch, von der Kante (6 m) springen | Lebenslinie sinkt, weiße Spur |
+| 20 | Platz 10 | Torch aufheben, Tasten 1–9 und F drücken | Schnellleiste unten Mitte mit 9 Plätzen + F, echte Bilder, Name des Gehaltenen darüber; die Figur hält den gewählten Gegenstand; beim Gast ebenso |
+| 21 | Platz 11 „11 Fire“ | Holz und Rohfleisch aufheben, am Lagerfeuer (Campfire) und am Ofen (Furnace) interagieren | Brennstoff und Garen funktionieren wie bisher, Fenster im Ash-Aussehen |
+| 22 | überall | Tab in jedem Fenster | Dieselbe Schnellleiste steht unten in der Mitte |

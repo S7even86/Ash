@@ -1,0 +1,122 @@
+<title>Handtest U4a Spiel-Fenster</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: eine Spalte Karten je Prüfpunkt, oben Anleitung und Zähler; Ash-Fensterfarben */
+:root{
+  --bg:#f3f1ec; --panel:#ffffff; --line:#d9d4c8; --fg:#1d1c1a; --muted:#6b665c; --gold:#a8771e; --ok:#3f7a2a; --bad:#b0433a; --later:#5a6f86;
+  --f-head:"Oswald","Arial Narrow",sans-serif; --f-body:"Source Sans 3","Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#111214;--panel:#1a1b1e;--line:#2e2f33;--fg:#efe9dc;--muted:#a9a294;--gold:#d9a84a;--ok:#8fb36a;--bad:#d46a5c;--later:#8fb0d0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111214;--panel:#1a1b1e;--line:#2e2f33;--fg:#efe9dc;--muted:#a9a294;--gold:#d9a84a;--ok:#8fb36a;--bad:#d46a5c;--later:#8fb0d0;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body)}
+.wrap{max-width:860px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+h1{font:500 2rem/1.15 var(--f-head);letter-spacing:.02em;margin:0;text-wrap:balance}
+.eyebrow{font:500 .78rem var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+p{margin:0;max-width:68ch}
+.muted{color:var(--muted)}
+.setup{background:var(--panel);border:1px solid var(--line);padding:14px 16px;display:grid;gap:6px}
+.count{display:flex;flex-wrap:wrap;gap:8px 18px;font:500 .95rem var(--f-head);letter-spacing:.04em}
+.count span b{font-variant-numeric:tabular-nums}
+.c-ok{color:var(--ok)}.c-bad{color:var(--bad)}.c-later{color:var(--later)}
+.card{background:var(--panel);border:1px solid var(--line);padding:14px 16px;display:grid;gap:8px}
+.card[data-v="passt"]{border-left:4px solid var(--ok)}.card[data-v="falsch"]{border-left:4px solid var(--bad)}.card[data-v="später"]{border-left:4px solid var(--later)}
+.head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.nr{font:500 1.15rem var(--f-head);color:var(--gold);font-variant-numeric:tabular-nums}
+.ort{font:500 .82rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lbl{font:600 .78rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.row{display:grid;grid-template-columns:7.5em 1fr;gap:4px 12px}
+.row > div{min-width:0}
+@media (max-width:520px){.row{grid-template-columns:1fr}}
+.vote{display:flex;gap:8px;flex-wrap:wrap}
+button{font:500 .9rem var(--f-head);letter-spacing:.05em;text-transform:uppercase;color:var(--fg);background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button[aria-pressed="true"][data-w="passt"]{color:var(--ok);border-color:var(--ok)}
+button[aria-pressed="true"][data-w="falsch"]{color:var(--bad);border-color:var(--bad)}
+button[aria-pressed="true"][data-w="später"]{color:var(--later);border-color:var(--later)}
+textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:6px 8px;width:100%;box-sizing:border-box;min-height:2.4em;resize:vertical}
+.status{font-size:.85rem;color:var(--muted)}
+kbd{font:500 .8em var(--f-head);border:1px solid var(--muted);padding:0 .35em;border-radius:2px}
+</style>
+<div class="wrap">
+  <div class="eyebrow">Ash · Kapitel U4a · H:\ASH · L_AshTests</div>
+  <h1>Handtest Spiel-Fenster</h1>
+  <div class="setup">
+    <p><b>Vorher:</b> Editor → Play → Number of Players <b>2</b>, Net Mode „Play As Listen Server“, Network Emulation „Average“. Die Plätze 7–11 stehen in der Reihe hinter Platz 6 (Crafting Stations), je mit blauem Schild. Spieltexte sind englisch.</p>
+    <p class="muted">Je Punkt ein Urteil wählen; bei „falsch“ kurz in die Notiz schreiben, was passiert ist. Alles wird sofort gespeichert.</p>
+    <div class="count" id="count"><span>Offen <b id="n-offen">22</b></span><span class="c-ok">Passt <b id="n-passt">0</b></span><span class="c-bad">Falsch <b id="n-falsch">0</b></span><span class="c-later">Später <b id="n-später">0</b></span></div>
+    <div class="status" id="status">Verbinde mit dem Speicher …</div>
+  </div>
+  <div id="list" style="display:grid;gap:12px"></div>
+</div>
+<script>
+const P = [
+ ["überall", "<kbd>Tab</kbd>, dann <kbd>Q</kbd> und <kbd>E</kbd> mehrmals, dann <kbd>Esc</kbd>; noch einmal <kbd>Tab</kbd> und wieder <kbd>Tab</kbd>.", "Ring oben: Inventory · Crafting · Skills · Journal · Map · Social. Q/E wechseln, nur der aktive Reiter ist groß und hell mit Goldstrich. Esc und Tab schließen. Beim Spielstart ist kein Fenster offen."],
+ ["Platz 7 „7 Inventory“", "Alles vom Boden aufheben (E), dann <kbd>Tab</kbd>.", "Links Backpack (5 Spalten) und Nearby, Mitte deine Figur mit Head, Chest, Hands, Legs, Feet links und Backpack, Shield rechts, rechts dein Name und die Werte (Life, Stamina, Hunger …)."],
+ ["Platz 7", "Die Filterknöpfe über dem Rucksack nacheinander anklicken (Werkzeug: Stone Hatchet, Knife). Dann „lin“ ins Suchfeld tippen.", "Nicht passende Plätze werden dunkel, der aktive Filter wird golden. Stone Hatchet und Knife stehen unter Tools. Die Suche lässt nur Linen-Teile hell."],
+ ["Platz 7", "Linen Shirt und Linen Trousers anziehen (auf Head/Chest/Legs ziehen oder Rechtsklick → Use), wieder ausziehen.", "Die Figur trägt die Teile; rechts ändern sich Damage reduction und Cold protection. (Bekannt aus U3a: Ash-Kleidung hat teils noch keine Werte.)"],
+ ["Platz 7", "Maus über Stone halten, <kbd>G</kbd>; danach <kbd>T</kbd>.", "Stone liegt am Boden und steht unter Nearby; T nimmt alles aus Nearby wieder auf (bis zur Gewichtsgrenze)."],
+ ["Platz 7", "Maus über Apple, <kbd>Enter</kbd>.", "Der Apfel wird gegessen (Anzahl −1, Hunger steigt)."],
+ ["Platz 7", "Maus über Bread, <kbd>Entf</kbd>, dann <kbd>Enter</kbd>.", "Rückfrage „Destroy Bread?“; nach Enter ist das Brot weg und liegt nicht am Boden."],
+ ["Platz 7", "<kbd>Shift</kbd>+<kbd>G</kbd>, dann <kbd>Esc</kbd>. Danach noch einmal Shift+G und <kbd>Enter</kbd>, dann alles mit T wieder aufnehmen.", "Erst nur die Rückfrage zu, nichts passiert. Dann liegt der ganze Rucksack am Boden (auch die Schnellleiste – sag in der Notiz, ob das so bleiben soll)."],
+ ["Platz 7", "Rucksack bunt füllen (ab Platz 11), <kbd>F</kbd>.", "Ab Platz 11 nach Art (Werkzeug, Waffe, Kleidung, Essen, Material, Bauteil) und Name sortiert; Plätze 1–9 und F bleiben."],
+ ["Platz 7", "Rechtsklick auf einen Gegenstand.", "Schmales, deckendes, dunkles Menü mit den Aktionen und rotem Destroy (Del)."],
+ ["Platz 8 „8 Crafting“", "Alles aufheben, <kbd>Tab</kbd>, <kbd>E</kbd> (Crafting).", "Rezeptliste links, Backpack in der Mitte, Queue darunter, rechts Rezept mit Bild, Art, Beschreibung, Zutaten (Name links, Vorrat/Bedarf rechts), Amount − 1 + 10, Craft."],
+ ["Platz 8", "Ein Rezept mit allen Zutaten wählen, mit + auf 2, Craft.", "Zwei Aufträge in der Queue, danach die Gegenstände im Rucksack, Zutaten abgezogen."],
+ ["Platz 8", "An der Workbench und an der Tailor's Bench mit E interagieren, je ein Rezept herstellen.", "Es öffnet direkt der Reiter Crafting mit den Rezepten der Station; die Queue heißt „Queue · Workbench“ bzw. „Queue · Tailor's Bench“."],
+ ["Platz 8, beide Spieler", "Beide stellen gleichzeitig an der Workbench her.", "Jeder bekommt seinen Auftrag, nichts geht verloren."],
+ ["Platz 9 „9 Chest“", "Alles aufheben, Truhe „Fill me“ öffnen (E), <kbd>G</kbd>, dann <kbd>T</kbd>.", "Oben groß „STORAGE“ mit „n of m slots used“, kein Ring; Rucksack links, Truhe rechts, Knöpfe unten in der Truhe. G lagert alles ab Platz 11 ein, T nimmt alles zurück."],
+ ["Platz 9", "Ein Teil in die Truhe legen, das gleiche Teil auch im Rucksack lassen, <kbd>H</kbd>; dann <kbd>F</kbd>.", "H legt nur Gleiches dazu; F sortiert die Truhe."],
+ ["Platz 9, beide Spieler", "Der Gast öffnet „Fill me“ und drückt G und T; der Gastgeber schaut in dieselbe Truhe.", "Alles landet in DIESER Truhe, nichts verdoppelt sich; nach Speichern und Laden ist es gleich."],
+ ["Platz 10 „10 HUD“", "Ohne offenes Fenster nach oben links schauen, sprinten.", "Siegel, rote Lebenslinie mit Zahl, gelbe Ausdauerlinie; Sprinten senkt die Ausdauerlinie."],
+ ["Platz 10", "In die „Cold zone“ gehen und warten.", "Unter 5 °C erscheint die Kälte-Raute mit Symbol, bei Gefahr glimmt das Siegel in Kältefarbe."],
+ ["Platz 10", "Die Treppe hoch und von der Kante (6 m) springen.", "Die Lebenslinie sinkt; unter 25 glimmt das Siegel rot."],
+ ["Platz 10, beide Spieler", "Torch aufheben, Tasten <kbd>1</kbd>–<kbd>9</kbd> und <kbd>F</kbd> drücken.", "Schnellleiste unten Mitte: 9 Plätze und F (orange) mit echten Bildern, Name des Gehaltenen darüber; die Figur hält das Gewählte, beim Gast ebenso."],
+ ["Platz 11 „11 Fire“", "Holz und Rohfleisch aufheben; am Campfire interagieren (E), dann am Furnace.", "Campfire: rechts der Feuer-Kasten mit Brennstoffleiste (Fuel), Rucksack in der Mitte. Furnace: Reiter Crafting mit Ofen-Rezepten (ist eine Herstell-Station)."]
+];
+const list = document.getElementById("list");
+const status = document.getElementById("status");
+const state = {};
+function render(){
+  list.textContent = "";
+  P.forEach((p, i) => {
+    const id = "p" + String(i + 1).padStart(2, "0");
+    const s = state[id] || {};
+    const c = document.createElement("section");
+    c.className = "card"; if (s.v) c.dataset.v = s.v;
+    c.innerHTML = `<div class="head"><span class="nr">${i + 1}</span><span class="ort">${p[0]}</span></div>
+      <div class="row"><div class="lbl">So geht's</div><div>${p[1]}</div><div class="lbl">Erwartet</div><div>${p[2]}</div></div>
+      <div class="vote">${["passt", "falsch", "später"].map(w => `<button type="button" data-w="${w}" aria-pressed="${s.v === w}">${w}</button>`).join("")}</div>
+      <textarea id="n-${id}" placeholder="Notiz (was ist passiert?)">${s.n ? s.n.replace(/</g, "&lt;") : ""}</textarea>`;
+    c.querySelectorAll("button").forEach(b => b.onclick = () => save(id, {v: b.dataset.w}));
+    c.querySelector("textarea").onchange = e => save(id, {n: e.target.value});
+    list.appendChild(c);
+  });
+  const n = {passt: 0, falsch: 0, "später": 0};
+  Object.values(state).forEach(s => { if (n[s.v] !== undefined) n[s.v]++; });
+  for (const k in n) document.getElementById("n-" + k).textContent = n[k];
+  document.getElementById("n-offen").textContent = P.length - n.passt - n.falsch - n["später"];
+}
+let db = null;
+async function save(id, patch){
+  state[id] = Object.assign({}, state[id], patch);
+  render();
+  if (!db) { status.textContent = "Nicht gespeichert: kein Speicher verbunden."; return; }
+  try { await db.doc("urteil/" + id).set(Object.assign({}, state[id], {t: new Date().toISOString()})); status.textContent = "Gespeichert."; }
+  catch (e) { status.textContent = "Speichern fehlgeschlagen: " + (e && e.message || e); }
+}
+render();
+(async () => {
+  const t = setTimeout(() => { status.textContent = "Speicher antwortet nicht – Urteile bleiben nur in dieser Ansicht."; }, 10000);
+  try {
+    db = await window.claude?.use("db");
+    if (!db) { clearTimeout(t); status.textContent = "Kein Speicher in dieser Ansicht (nicht angemeldet?)."; return; }
+    db.collection("urteil").onSnapshot(snap => {
+      clearTimeout(t);
+      snap.docs.forEach(d => { const ta = document.getElementById("n-" + d.id); const keep = ta && document.activeElement === ta ? ta.value : null; state[d.id] = Object.assign({}, d.data() || {}); if (keep !== null) state[d.id].n = keep; });
+      render(); status.textContent = "Verbunden – Urteile werden gespeichert.";
+    }, e => { clearTimeout(t); status.textContent = "Speicher-Fehler: " + (e && e.message || e); });
+  } catch (e) { clearTimeout(t); status.textContent = "Kein Speicher: " + (e && e.message || e); }
+})();
+</script>
