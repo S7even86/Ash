@@ -193,6 +193,7 @@ Gesucht wurde nach `L_Lobby`, `L_Redirector`, `L_Showcase`, `L_Demo` und `L_AshT
 ## Neue Fragen für den Morgen
 7. **Startkarte und Menü-Szene:** UMPS startet über `L_Redirector` in die Lobby-Karte `L_Lobby` mit 3D-Figur (`BP_LobbyPod`). Die Ash-Vorgabe §15 hat ein Band links und ein Standbild rechts.
    - Vorschlag: **`L_Lobby` wird zu `L_AshLobby` und bleibt die Menükarte**, weil dort die Sitzungs-Logik hängt. Die 3D-Figur wird ausgeblendet, das Siegel-Bild liegt als Ebene davor. `L_Redirector` wird zu `L_AshStart`. Eine eigene neue Menükarte würde die Sitzungs-Logik zerreißen.
+   - **Antwort S7even (06.11.): Ja, so machen. Alles nach und nach auf Ash umstellen.**
 8. **Ladebildschirm: Plugin behalten oder eigener?** S7even hat gesagt: „alles ersetzen, was nicht unseren Namen trägt“. Das Plugin `UltimateLoadingScreen` zeigt seit eaffe8c schon Ash-Bilder und keinen UMPS-Text mehr.
    - Vorschlag: **eigener Ladebildschirm `WBP_AshLoadingScreen`** über `PreLoadMap`, das Plugin wird danach abgeschaltet und gelöscht. Das sind etwa 2 Stunden mehr, dafür gibt es keinen fremden Namen und ein Plugin weniger, das bei Engine-Updates brechen kann.
    - **Antwort S7even (05.11.): Das Plugin bleibt, es wird kein eigener Ladebildschirm gebaut.**
