@@ -175,7 +175,7 @@ Beim Wechsel Bogen → Schwert: Archiv-Umzug fertiger Unterlagen nach `docs/arch
 ## Vorgemerkte Einzelpunkte (zu den Kapiteln in ROADMAP.md)
 
 1. Ernte-Animationen für Axt und Spitzhacke (empfohlen) → [Abschluss 15.10.](analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md) §5
-2. Klettern und Überspringen (GASP-Traversal, Ausstieg aus dem Wasser) → [Runde B](superpowers/plans/2026-10-15-bewegung-runde-b.md) §9
+2. Klettern und Überspringen (GASP-Traversal, Ausstieg aus dem Wasser) → [Runde B](superpowers/plans/2026-10-15-bewegung-runde-b.md) §9 · **H:\ASH (06.11., S7even „festhalten“):** Die UMPS-Figur `ThirdPersonCharacter` hat keine Kletter-Komponente `BPC_MantleComponent` (auch im UMPS-Original nicht; liegt unter `Ash/Systems/Climbing`, Zusatz-Integration). `BFL_MantleExtension.IsMantling` meldete das bei jeder Abfrage („UMSE: ThirdPersonCharacter is missing BPC_MantleComponent“), die Meldung ist abgehängt (H:\ASH abd11e6), Klettern gibt es dort also nicht. Offen: Komponente einbauen und prüfen oder Ash-Klettern (GASP) übernehmen.
 3. Schwert-Kampf auf das Niveau des Faustkampfs bringen.
 4. Ausdauer-Management und Haltung „müde“ → [Zustands-Haltungen](analysis/2026-10-15-kapitel-zustands-haltungen.md)
 5. Kampf-Wumms: restliche Aufgaben → [Plan](superpowers/plans/2026-10-13-kampf-wumms.md)
