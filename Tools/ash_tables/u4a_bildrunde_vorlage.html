@@ -40,13 +40,16 @@ button[aria-pressed="true"][data-w="lassen"]{color:var(--bad);border-color:var(-
 button[aria-pressed="true"][data-w="später"]{color:var(--later);border-color:var(--later)}
 textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:6px 8px;width:100%;box-sizing:border-box;min-height:2.4em;resize:vertical}
 .status{font-size:.85rem;color:var(--muted)}
+.crops{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+@media (max-width:640px){.crops{grid-template-columns:1fr}}
+.crops figure{padding:6px;background:var(--bg)}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-items:center;z-index:20;padding:12px;cursor:zoom-out}
 .zoom img{max-width:100%;max-height:100%}
 </style>
 <div class="wrap">
   <div class="eyebrow">Ash · Kapitel U4a · Punkt 11 · Herstellen</div>
   <h1>Bildrunde Herstellen</h1>
-  <p>Links die abgemachte Fassung 4 (Seite „Ash Herstellen“, 05.11.), rechts der Stand im Spiel heute. Bild antippen vergrößert. Darunter jede Abweichung einzeln: <b>wie Vorgabe</b> bauen, <b>so lassen</b> oder <b>später</b>. Spieltexte bleiben englisch (entschieden), das ist keine Abweichung.</p>
+  <p>Links die abgemachte Fassung 4 (Seite „Ash Herstellen“, 05.11.), rechts der Stand im Spiel heute, beide an der Werkbank. Die roten Rahmen mit Nummer zeigen, wo die Abweichungen 1–8 sitzen. Darunter jede Abweichung mit Ausschnitt aus beiden Bildern: <b>wie Vorgabe</b> bauen, <b>so lassen</b> oder <b>später</b>. Jedes Bild antippen vergrößert. Spieltexte bleiben englisch (entschieden), das ist keine Abweichung.</p>
   <div class="tabs"><button type="button" data-a="w" aria-pressed="true">An der Werkbank</button><button type="button" data-a="h" aria-pressed="false">Von Hand</button></div>
   <div class="pair"><figure><figcaption>Vorgabe Fassung 4</figcaption><img id="iv" alt="Vorgabe Herstellen"></figure><figure><figcaption>Ist 06.11.</figcaption><img id="ii" alt="Herstellen im Spiel"></figure></div>
   <h2>Abweichungen</h2>
@@ -57,6 +60,7 @@ textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(
 <script>
 const IMG = __IMG__;
 const A = __A__;
+const CROP = __CROP__;
 const W = [["vorgabe", "wie Vorgabe"], ["lassen", "so lassen"], ["später", "später"]];
 const list = document.getElementById("list"), status = document.getElementById("status"), state = {};
 function view(k){
@@ -65,11 +69,12 @@ function view(k){
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.a === k));
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => view(b.dataset.a));
-document.querySelectorAll("figure img").forEach(im => im.onclick = () => {
+function zoomable(im){ im.onclick = () => {
   const z = document.createElement("div"); z.className = "zoom";
   const i = new Image(); i.src = im.src; i.alt = im.alt; z.appendChild(i);
   z.onclick = () => z.remove(); document.body.appendChild(z);
-});
+}; }
+document.querySelectorAll(".pair img").forEach(zoomable);
 view("w");
 function render(){
   list.textContent = "";
@@ -77,10 +82,14 @@ function render(){
     const id = "a" + String(i + 1).padStart(2, "0"), s = state[id] || {};
     const c = document.createElement("section"); c.className = "card"; if (s.v) c.dataset.v = s.v;
     c.innerHTML = `<div class="head"><span class="nr">${i + 1}</span><span class="tt"></span></div>
+      <div class="crops"><figure><figcaption>Vorgabe</figcaption><img class="cv" alt=""></figure><figure><figcaption>Ist</figcaption><img class="ci" alt=""></figure></div>
       <div class="row"><div class="lbl">Vorgabe</div><div class="dv"></div><div class="lbl">Ist</div><div class="di"></div></div>
       <div class="vote">${W.map(w => `<button type="button" data-w="${w[0]}" aria-pressed="${s.v === w[0]}">${w[1]}</button>`).join("")}</div>
       <textarea id="n-${id}" placeholder="Notiz (z. B. „nur die Gruppen, Statuszeile nicht“)"></textarea>`;
     c.querySelector(".tt").textContent = a[0];
+    c.querySelector(".cv").src = CROP[i][0]; c.querySelector(".cv").alt = "Vorgabe: " + a[0];
+    c.querySelector(".ci").src = CROP[i][1]; c.querySelector(".ci").alt = "Ist: " + a[0];
+    c.querySelectorAll(".crops img").forEach(zoomable);
     c.querySelector(".dv").textContent = a[1];
     c.querySelector(".di").textContent = a[2];
     c.querySelector("textarea").value = s.n || "";
