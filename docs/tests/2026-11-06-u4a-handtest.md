@@ -60,3 +60,4 @@ Stand 06.11.2026. Zwei Spieler: Editor → Play → Number of Players 2, Net Mod
 | 44 | Platz 7 | zweimal Stone aufheben, Tab | ein Stapel im Backpack, Schnellleiste frei, Gewicht als ganze Zahl |
 | 45 | Platz 6 Stationen | Mortar öffnen, Teil ins Fach daneben, T; dann Alchemy Station, Anvil | jede Station hat ihr Fach mit Stationsname, Take all/Repair/Repair all, T holt alles |
 | 46 | Platz 7 | Rechtsklick → Destroy, Maus über andere Fächer zu Yes; ebenso Entf | genau das gewählte Teil verschwindet |
+| 47 | Platz 7 | Knife/Apple mit der Maus auf Leiste 3 und 5 ziehen, eins zurück; Fenster zu, 3, 5, F | Ziehen in beide Richtungen; Tasten nehmen das Teil in die Hand |
