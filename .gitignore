@@ -41,3 +41,6 @@ graphify-out/
 __pycache__/
 Ash/Plugins/*/Intermediate/
 Ash/Plugins/*/Binaries/**/*.pdb
+
+# Obsidian-Tresor (nur Ansicht auf docs/)
+.obsidian/
