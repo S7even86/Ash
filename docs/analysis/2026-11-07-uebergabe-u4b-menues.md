@@ -6,7 +6,7 @@ Datum: 07.11.2026 · Erstellt im QA-Chat (Gesamtprüfung Fenster und Tasten), oh
 U4b gibt dem Spiel in H:\ASH die Ash-Menüs: Hauptmenü, Spielstände, Pause, Einstellungen, Koop (Eröffnen, Beitreten, Lobby), Ladebildschirm, große Karte, Händler und Kostenzeile am Hammer. Die Logik von Lobby und Sitzungen bleibt beim Paket. Danach trägt kein sichtbarer Text, kein Bild und kein Kartenname mehr einen Paketnamen. Alle Bildrunden sind entschieden. Der Bauplan steht fertig in [U4b-Schritte](../superpowers/plans/2026-11-05-u4b-schritte.md) (13 Schritte, 2–3 Bautage).
 
 ## Stand
-- **Voraussetzung:** U4a Spiel-Fenster ([Handtest](https://claude.ai/artifact/RX8K2QyLhPUvAp8MRy7r3Y), 48 Punkte) und die QA-Nachbesserung ([Handtest](https://claude.ai/artifact/T754u6UYmdt8epmpcLthxJ), 30 Punkte) müssen bestanden sein. Ohne das startet U4b nicht (CLAUDE.md, Entscheidung 0010).
+- **Voraussetzung:** U4a Spiel-Fenster ([Handtest](https://claude.ai/artifact/RX8K2QyLhPUvAp8MRy7r3Y), 48 Punkte) und die QA-Nachbesserung ([Handtest](https://claude.ai/artifact/T754u6UYmdt8epmpcLthxJ), 30 Punkte) müssen bestanden sein. Ohne das startet U4b nicht (CLAUDE.md, Entscheidung 0010). Stand 07.11. abends: Der QA-Handtest hat neue Nachbesserungen ergeben (Abschnitt „Ergebnis“ in `docs/tests/2026-11-07-qa-handtest.md`), die kommen vor U4b.
 - H:\ASH bis f4b0453. Fenster und Tasten sind geprüft, Bericht: [QA-Prüfung](2026-11-07-qa-pruefung.md).
 - Fragen 6, 7 und 8 aus dem Plan sind beantwortet:
   - Hülle behalten.

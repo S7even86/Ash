@@ -35,3 +35,22 @@ Projekt H:\ASH, Karte `L_AshTests`, Platz 12 „QA“ hinter Platz 11 (Händler,
 | 28 | Platz 11 | Campfire mit E | frei erreichbar, öffnet |
 | 29 | überall | Esc in Inventar, Crafting, Truhe Platz 9, Trader Platz 12, Karte; ohne Fenster | schließt jedes Fenster; sonst Pausenmenü |
 | 30 | Platz 7 | Teile aufheben, Rechtsklick-Menü: Esc; Del + Esc; Del + Enter | Esc schließt nur das Menü; Del fragt, Enter zerstört dieses Teil |
+
+## Ergebnis S7even (07.11. abends, aus der Seite gesichert)
+Passt 16, falsch 3, später 2, offen 9. Getestete Punkte werden nicht noch einmal abgefragt.
+
+- **Passt:** 1, 2, 3, 5, 6, 7, 8, 10, 12, 23, 24, 25, 26, 27, 28, 30. Notiz zu 26: Man sieht keinen Chat. Das Feld schließt zwar, aber geschriebene Nachrichten erscheinen nirgends.
+- **Falsch:**
+  - 4: „Wood“ lässt sich beim Händler nicht kaufen, vermutlich noch ein alter Paket-Eintrag.
+  - 13: In der Kiste wechseln Q/E die Seiten (Reiter). Das soll nicht so sein.
+  - 22: Die Tasten und Knöpfe im Rucksack sollen noch einmal komplett mit allen Funktionen besprochen werden.
+- **Später:** 11 (Steinwand nur mit Cupboard), 29 (Esc lässt sich im Editor nicht prüfen).
+- **Offen, ohne Urteil:** 9, 14, 15, 16, 17, 18, 19, 20, 21.
+
+### Neue Funde und Wünsche aus dem Spielen (S7even, Chat)
+1. Die meisten Fenster von Stationen, Kisten usw. lassen sich mit Q/E umblättern. Das ist nicht gut, Q/E soll dort nichts tun (wie 13).
+2. Man sieht keinen Textchat (wie 26).
+3. Stellt man mehrere Teile her, erscheinen sie erst alle zusammen im Inventar, wenn der ganze Auftrag fertig ist. Gewünscht: Jedes fertige Teil liegt sofort im Inventar.
+4. Das Bedienen mit der Maus ist fummelig. Wunsch: eine feste Maustaste für „Klick = übertragen“ und eine für „Klick = ausrüsten“. Welche Taste was macht, wird besprochen (zusammen mit 22).
+5. Stapel teilen geht nicht mehr. Gewünscht: Shift + Klick und Ziehen nimmt die Hälfte, Alt + Klick und Ziehen ein einzelnes Teil.
+6. Rückfragen (Destroy, Repair all) liegen nicht über dem Fenster, das Werkbank-Fach verdeckt sie ([Bild](bilder/2026-11-07-qa-rueckfrage-verdeckt.png)). Im selben Bild: Über der Werkbank steht „Alpha-79FD10B44A8669 is working here“, also eine Kennung statt eines Spielernamens. Außerdem trägt der Rucksack 51 von 40 kg.
