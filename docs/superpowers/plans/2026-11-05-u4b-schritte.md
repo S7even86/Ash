@@ -84,6 +84,7 @@ Spalten: `bereich`, `ash_widget`, `vorgabe`, `schritt`, `ersetzt_umps`, `umps_qu
   - Unten im Band die Gruppe aus `GameState.PlayerArray`, einladen über das Steam-Overlay.
   - Chip „Spiel läuft weiter“.
   - Den leeren `LaunchURL`-Knoten aus 623b49d entfernen.
+  - **S7even 08.11.:** „Change Viewport“ (Paket-Eintrag) fällt weg. Neu ein Eintrag **Hilfe** (Steuerung und kurze Erklärungen, Inhalt noch offen).
 - Prüfung: Esc öffnet und schließt. Beim Host fragt „Hauptmenü“ nach und sagt, dass die Welt für alle endet. Der Gast sieht „Speichern“ gedimmt. Zwei Fenster.
 - Commit: `s7games/Ash`.
 
