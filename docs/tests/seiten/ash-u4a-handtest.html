@@ -45,7 +45,7 @@ kbd{font:500 .8em var(--f-head);border:1px solid var(--muted);padding:0 .35em;bo
   <div class="setup">
     <p><b>Vorher:</b> Editor → Play → Number of Players <b>2</b>, Net Mode „Play As Listen Server“, Network Emulation „Average“. Die Plätze 7–11 stehen in der Reihe hinter Platz 6 (Crafting Stations), je mit blauem Schild. Spieltexte sind englisch.</p>
     <p class="muted">Je Punkt ein Urteil wählen; bei „falsch“ kurz in die Notiz schreiben, was passiert ist. Alles wird sofort gespeichert.</p>
-    <div class="count" id="count"><span>Offen <b id="n-offen">47</b></span><span class="c-ok">Passt <b id="n-passt">0</b></span><span class="c-bad">Falsch <b id="n-falsch">0</b></span><span class="c-later">Später <b id="n-später">0</b></span></div>
+    <div class="count" id="count"><span>Offen <b id="n-offen">48</b></span><span class="c-ok">Passt <b id="n-passt">0</b></span><span class="c-bad">Falsch <b id="n-falsch">0</b></span><span class="c-later">Später <b id="n-später">0</b></span></div>
     <div class="status" id="status">Verbinde mit dem Speicher …</div>
   </div>
   <div id="list" style="display:grid;gap:12px"></div>
@@ -98,7 +98,8 @@ const P = [
   ["Inventar · Platz 7", "Den Stone aus Platz 7 aufheben, dann noch einen Stone (oder dieselbe Sorte noch einmal) aufheben. Tab.", "Gleiche Gegenstände liegen in einem Stapel im Backpack (zum Beispiel 14 statt zweimal 7), die Schnellleiste 1–9 bleibt frei; das Gewicht oben steht als ganze Zahl („12 / 30 kg“)."],
   ["Herstellen · Platz 6 Stationen", "Mortar mit E öffnen, eine Sache aus dem Backpack in das Fach rechts daneben ziehen, <kbd>T</kbd>. Danach Alchemy Station und Anvil öffnen.", "Bei jeder Station steht neben dem Backpack ein eigenes Fach mit dem Namen der Station (zum Beispiel „Mortar“, „Alchemy Station“) und „… is working here“, darunter Take all, Repair und Repair all. T holt alles zurück."],
   ["Inventar · Platz 7", "Rechtsklick auf ein Teil im Backpack, im Menü „Destroy“ anklicken, mit der Maus über andere Fächer zum „Yes“ fahren und anklicken. Danach dasselbe mit Maus auf einem Teil und <kbd>Entf</kbd>, Maus wegbewegen, „Yes“ anklicken.", "Beide Male verschwindet genau das gewählte Teil, die übrigen bleiben."],
-  ["Schnellleiste · Platz 7", "Tab, Knife und Apple aus dem Backpack mit der Maus auf die Plätze 3 und 5 der Leiste unten ziehen; eins davon zurück in den Backpack ziehen. Fenster zu, dann <kbd>3</kbd>, <kbd>5</kbd>, <kbd>F</kbd> drücken.", "Ziehen geht in beide Richtungen; 3 nimmt das Knife in die Hand, 5 den Apple, F die Fackel."]
+  ["Schnellleiste · Platz 7", "Tab, Knife und Apple aus dem Backpack mit der Maus auf die Plätze 3 und 5 der Leiste unten ziehen; eins davon zurück in den Backpack ziehen. Fenster zu, dann <kbd>3</kbd>, <kbd>5</kbd>, <kbd>F</kbd> drücken.", "Ziehen geht in beide Richtungen; 3 nimmt das Knife in die Hand, 5 den Apple, F die Fackel."],
+  ["Schnellleiste und Alles nehmen · Platz 7, 8, 9", "Knife nacheinander auf die Plätze 6, 7, 8 und 9 der Leiste ziehen; jedes Mal Fenster zu, <kbd>F</kbd>, dann die Zahl. Danach an der Truhe „Fill me“ und an der Workbench etwas einlagern und mit <kbd>T</kbd> zurückholen.", "Jede Zahl nimmt nur ihr eigenes Teil, F nimmt immer die Fackel. T legt alles in den Backpack, gleiche Teile auf einen Stapel, die Leiste 1–9 bleibt frei."]
 ];
 const list = document.getElementById("list");
 const status = document.getElementById("status");
