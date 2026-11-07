@@ -26,3 +26,7 @@ Projekt H:\ASH, Karte `L_AshTests`, Platz 12 „QA“ hinter Platz 11 (Händler,
 | 19 | Platz 12 Trader | Angebot ansehen | Stone Hatchet statt Axe |
 | 20 | überall | Q/E im Ring; X, N, L im Spiel | kein Social; X/N/L tun nichts |
 | 21 | Bauen | Baumenü, Zäune an der Workbench | „Stone Wall“ usw., Zäune I/II/III |
+| 22 | Inventar | Tab, Knöpfe und Hinweiszeile ansehen; G, Shift+G | Drop G, Drop all Shift G, Destroy Del, Sort F; G lässt fallen, Shift+G fragt |
+| 23 | Platz 7/8 Kiste | H mit gleichem Teil im Backpack | nur Gleiches wandert in die Kiste |
+| 24 | Platz 12 Workbench | Shift+R | Rückfrage „Repair all …“, nicht „Drop all“ |
+| 25 | von Hand | +, -, 0, A, dann im Suchfeld tippen | Menge ±1, 10, All; beim Tippen keine Tasten |
