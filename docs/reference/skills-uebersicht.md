@@ -1,6 +1,6 @@
 # Skills in Ash: Übersicht
 
-Stand 07.11.2026. Ein Skill ist eine feste Anleitung in `.claude/skills/<name>/SKILL.md`, die Claude vor einer bestimmten Arbeit liest und befolgt. Eigene Skills regeln Abläufe in Ash. Fremde Skills (Paket gamedev-skills/awesome-gamedev-agent-skills, Apache-2.0, geholt 04.11. und 07.11.) sind Fachwissen; bei Widerspruch gelten CLAUDE.md und die vorhandenen Ash-Systeme, fertige Systeme werden nicht nach ihnen neu gebaut.
+Stand 07.11.2026. Ein Skill ist eine feste Anleitung in `.claude/skills/<name>/SKILL.md`, die Claude vor einer bestimmten Arbeit liest und befolgt. Eigene Skills regeln Abläufe in Ash. Fremde Skills (Paket gamedev-skills/awesome-gamedev-agent-skills, Apache-2.0, geholt 04.11. und 07.11., alle 23 Skills des Pakets) sind Fachwissen; bei Widerspruch gelten CLAUDE.md und die vorhandenen Ash-Systeme, fertige Systeme werden nicht nach ihnen neu gebaut.
 
 ## Eigene Skills (Abläufe in Ash)
 
@@ -9,6 +9,7 @@ Stand 07.11.2026. Ein Skill ist eine feste Anleitung in `.claude/skills/<name>/S
 | neue-waffe-werkzeug | Fester Ablauf für jede neue Waffe und jedes Werkzeug: Fragerunde, Gegenstands-Blueprint, Halter-Sockel, Animationen, Kampf-Schritte, Handtest, Eintrag in STAND.md | Sobald eine Waffe oder ein Werkzeug neu kommt, umgebaut oder auf Kampf-Niveau gebracht wird |
 | unterlagen-ablage | Wo welche Unterlage liegt, wie sie heißt und gegliedert ist; Routine am Chat-Ende (STAND.md, Gedächtnis, Landkarte) | Vor jedem Entwurf, Plan, Bericht, jeder Übergabe oder Handtest-Liste und am Ende jedes Chats |
 | projekt-aktualisieren | Großer Abgleich von STAND.md und ROADMAP.md mit Commits, Prüfseiten und Fristen, danach aufräumen und Übersichtsseite neu veröffentlichen | Auf Zuruf „Projekt aktualisieren“, „Stand abgleichen“, „aufräumen“ |
+| qa-pruefteam | Prüf-Team mit drei getrennten Prüfern (Fehler und Ausnutzen, Gleichgewicht, Bedienung), Beratungsrunde, sofortige Behebung, Bericht und Handtest-Seite | Auf „Prüf-Team“, „QA“, „Spiel prüfen“, „Balancing prüfen“ oder /qa-pruefteam |
 | video-analyse | YouTube-Video über Untertitel und Einzelbilder mit Zeitstempeln auswerten und das Gezeigte in Ash umsetzen | Sobald ein Video-Link kommt oder etwas „wie im Video“ gebaut werden soll |
 
 ## Fremde Skills: Spielgestaltung (allgemein, ohne Engine)
@@ -23,6 +24,14 @@ Stand 07.11.2026. Ein Skill ist eine feste Anleitung in `.claude/skills/<name>/S
 | game-ai | Entscheidungen von Gegnern und NPCs: Zustandsautomaten, Verhaltensbäume, Steuerverhalten, Wegfindung A* | Nur Prüfliste gegen Wolf und Tiere |
 | save-systems | Speichern und Laden: was gesichert wird, Dateiformat, Spielstand-Plätze, absturzsichere Schreibweise, Versionswechsel, Autospeichern | Nur Prüfliste; Speichern liegt bei UMPS |
 | survival-crafting | Sammeln, Rucksack, Herstellen und Technik-Baum, Bedürfnisse (Hunger, Durst, Kälte), Bauen | Nur Prüfliste gegen den Stand |
+| level-design | Spielbare Karten entwerfen: Blockout bis fertig, Spieler-Maße und Raster, Spannungskurve, Sperren und Hauptweg, Begegnungen planen | Nachschlagen für Testkarte und das Tal am Schluss |
+| procedural-gen | Inhalte erzeugen lassen: feste Zufallssaat, Rauschen für Gelände, Verliese aus Räumen und Gängen, gewichtete Beute-Tabellen | Nachschlagen bei Beute-Tabellen und Gelände |
+| input-systems | Eingabe-Aufbau: Tasten zu benannten Aktionen, Umbelegen mit Konfliktprüfung, Tastatur, Controller, Touch, Totzonen, Eingabe-Puffer, Barrierefreiheit | Prüfliste gegen Tastenbelegung und Einstellungen |
+| dialogue-systems | Verzweigte Gespräche: Knoten und Wahlmöglichkeiten mit Bedingungen und Variablen, Übersetzungshaken, Werkzeuge Ink und Yarn | Nachschlagen, wenn NPC-Gespräche kommen |
+| create-game-assets | Bildmaterial planen und prüfen: Kunst-Richtung, Stil-Bibel, Symbole, Texturen, Konzeptbilder, Herkunft festhalten | Nachschlagen bei Symbolen, Ladebildern, Lizenzen |
+| physics-tuning | Physik, die sich gut anfühlt: fester Zeitschritt, Masse und Luftwiderstand, Durchschlagen verhindern (CCD), Zittern beheben, Kollisionsschichten | Nachschlagen bei Pfeilen, Wurf, Wasser |
+| shader-programming | Shader-Grundlagen: Vertex zu Pixel, Koordinatenräume, UV-Rechnung, Effekte wie Auflösen, Umriss, Randlicht, Vignette | Nachschlagen bei Material-Effekten |
+| ai-behavior-trees-utility-ai | Eigene Verhaltensbaum-Laufzeit und Nutzen-KI (Bewertungskurven, Erwägungen), Mischform | Nur Prüfliste; in Unreal gilt unreal-behavior-trees |
 | rpg | Werte und Stufen, Rucksack und Ausrüstung, Aufträge, Verzweigte Gespräche, Kampf | Nur Prüfliste; nichts davon neu bauen, was UMPS hat |
 
 ## Fremde Skills: Unreal Engine 5
