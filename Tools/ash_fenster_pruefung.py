@@ -49,6 +49,11 @@ def goto(l, dist=170, pitch=-15, ang=90):
 def zu():
     if offen():
         [c for c in pc.get_components_by_class(unreal.ActorComponent) if "SharedActions" in c.get_class().get_name()][0].call_method("Close Inventory Menu")
+def amt(i):
+    m = re.search(r'ID_[^=]*="?([^",]*)"?,Amount_[^=]*=(\d+)', inv.get_editor_property("Inventory")[i].export_text())
+    return int(m.group(2)) if m and m.group(1) not in ("None", "") else 0
+def leer(): return [i for i in range(len(inv.get_editor_property("Inventory"))) if amt(i) == 0 and i not in getattr(unreal, "ash_s", ())][0]
+def holz(): return [i for i in range(len(inv.get_editor_property("Inventory"))) if "Ash_Wood" in inv.get_editor_property("Inventory")[i].export_text() and amt(i) > 3][0]
 def optionen(i): wi.call_method("Toggle Item Options Widget", (i, inv, wi.call_method("Get Slot", (i,))))
 """ % WORLD
 
@@ -92,6 +97,14 @@ STEPS = [
     ("C", "Kauf im Händlerfenster (Bread)", "'Ash_Bread' in items()"),
     ("K", "Tab"), ("C", "Tab schließt den Händler", 'not sicht("/Game/Ash/UI/W_Shop")'),
     ("K", "B"), ("C", "B nimmt den Bauplan", 'pawn.get_editor_property("Holdable Actor") and "BuildingPlan" in pawn.get_editor_property("Holdable Actor").get_class().get_name()'),
+    ("P", 'unreal.ash_s = (); a = holz(); n = amt(a); e = leer(); unreal.ash_s = (a, e, n); inv.call_method("SERVER Split Stack", (a, inv, -2 - e, inv))'),
+    ("C", "Alt-Teilen legt ein Stück ab", "amt(unreal.ash_s[1]) == 1 and amt(unreal.ash_s[0]) == unreal.ash_s[2] - 1"),
+    ("P", 'a, e1, n = unreal.ash_s; e = leer(); unreal.ash_s = (a, e1, n, e); inv.call_method("SERVER Split Stack", (a, inv, e, inv))'),
+    ("C", "Shift-Teilen legt die Hälfte ab", "amt(unreal.ash_s[3]) == (unreal.ash_s[2] - 1 + 1) // 2 and amt(unreal.ash_s[0]) == (unreal.ash_s[2] - 1) // 2"),
+    ("P", 'a, e1, n, e2 = unreal.ash_s; inv.call_method("SERVER Split Stack", (a, inv, -2 - e1, inv))'),
+    ("C", "Alt-Teilen auf denselben Stapel legt eins dazu", "amt(unreal.ash_s[1]) == 2 and amt(unreal.ash_s[0]) == (unreal.ash_s[2] - 1) // 2 - 1"),
+    ("P", 'a, e1, n, e2 = unreal.ash_s; inv.call_method("SERVER Swap Items", (e1, inv, a, inv)); inv.call_method("SERVER Swap Items", (e2, inv, a, inv))'),
+    ("C", "Ziehen auf denselben Gegenstand legt zusammen", "amt(unreal.ash_s[0]) == unreal.ash_s[2] and amt(unreal.ash_s[1]) == 0 and amt(unreal.ash_s[3]) == 0"),
 ]
 
 

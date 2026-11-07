@@ -62,7 +62,7 @@ Passt 16, falsch 3, später 2, offen 9. Getestete Punkte werden nicht noch einma
 - **Herstellen (Fund 3):** Jedes fertige Teil kommt sofort in den Rucksack.
 - **Rückfrage (Fund 6):** Liegt obenauf, ist deckend und wächst mit dem Text.
 - **Prüfskript:** `Tools/ash_fenster_pruefung.py` hat jetzt 31 Prüfungen (dazu Q/E an Kiste, Werkbank und Feuer, Kauf im Händlerfenster, Chat senden), 31/31.
-- **Offen:** Stapel teilen (Fund 5) wartet auf die Entscheidung zur Shift-Taste, weil Shift+Klick heute sofort überträgt (gehört zu Fund 4). Händlerfenster und -figur sind noch im Paket-Stil (U4b Schritt 10). Kennung statt Spielername über der Werkbank.
+- **Offen:** Händlerfenster und -figur sind noch im Paket-Stil (U4b Schritt 10). Kennung statt Spielername über der Werkbank.
 
 | Nr | Ort | So geht's | Erwartet |
 |---|---|---|---|
@@ -71,3 +71,19 @@ Passt 16, falsch 3, später 2, offen 9. Getestete Punkte werden nicht noch einma
 | 33 | überall | Enter, „Hallo“, Enter | Nachricht unten links, Feld zu |
 | 34 | überall | 4 × Wooden Stick herstellen | Stöcke kommen nach und nach, 4 Wood verbraucht |
 | 35 | Platz 12 Workbench | Shift+R oder Del | Rückfrage deckend obenauf, Text passt |
+| 36 | Rucksack, dann Platz 9 Truhe | Wood-Stapel mit Shift ziehen, mit Alt ziehen, mit Shift nur klicken | Shift+Ziehen: Hälfte im Zielfach. Alt+Ziehen: ein Stück. Shift+Klick ohne Ziehen: ganzer Stapel in die Truhe |
+
+### Stapel teilen am 07.11. nachts (H:\ASH 5eee06b), Nachtest-Punkt 36
+S7even hat entschieden: Shift+Klick ohne Ziehen überträgt weiter, Shift+Klick mit Ziehen legt die Hälfte ab, Alt+Klick mit Ziehen ein Stück. Vorher fing Shift+Klick das Ziehen gar nicht erst an, deshalb ging Teilen im Rucksack allein nie (S7even: „im Inventar geht Split nicht, in Werkbank und Kiste schon“).
+- **Fach:** Shift startet jetzt auch das Ziehen. Beim Loslassen entscheidet `AshDrop`: dasselbe Fach mit Shift = übertragen, Shift = Hälfte, Alt = eins, sonst tauschen oder zusammenlegen.
+- **Server:** Die Teil-Funktion rechnet die Mengen in `AshSplitAmts` (Hälfte oder eins). „Eins“ läuft über den vorhandenen Server-Aufruf mit Zielfach −(Fach+2), ausgepackt in `AshSplitPrep`. Ein neuer Server-Aufruf hätte Klicks im Editor gebraucht.
+- **Prüfskript:** 35 Prüfungen, 35/35 (dazu eins teilen, Hälfte teilen, eins auf vorhandenen Stapel, wieder zusammenlegen). Die Tasten selbst (Shift, Alt mit der Maus) prüft nur der Handtest.
+
+## Ergebnis S7even, zweite Runde (07.11. spät, aus der Seite gesichert)
+Nach der zweiten Runde: passt 31, falsch 4 (4, 14, 18, 22), später 1 (29). Punkt 36 ist noch offen. Getestete Punkte werden nicht noch einmal abgefragt.
+- **Neu passt:** 9, 11 (vorher „später“), 13 (nach der Q/E-Sperre), 15, 16, 17, 19, 20, 21 und die Nachtests 31 bis 35.
+- **Falsch:**
+  - 4: Wood lässt sich jetzt kaufen. Neu: „Jetzt kann man keine Sticks mehr verkaufen.“
+  - 14: An der Tailor's Bench sollen sich keine Werkzeuge reparieren lassen.
+  - 18: Die Reparatur bricht ab, aber es erscheint keine Meldung.
+  - 22: Unverändert, wird zusammen mit den Maustasten besprochen.
