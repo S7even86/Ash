@@ -54,3 +54,20 @@ Passt 16, falsch 3, später 2, offen 9. Getestete Punkte werden nicht noch einma
 4. Das Bedienen mit der Maus ist fummelig. Wunsch: eine feste Maustaste für „Klick = übertragen“ und eine für „Klick = ausrüsten“. Welche Taste was macht, wird besprochen (zusammen mit 22).
 5. Stapel teilen geht nicht mehr. Gewünscht: Shift + Klick und Ziehen nimmt die Hälfte, Alt + Klick und Ziehen ein einzelnes Teil.
 6. Rückfragen (Destroy, Repair all) liegen nicht über dem Fenster, das Werkbank-Fach verdeckt sie ([Bild](bilder/2026-11-07-qa-rueckfrage-verdeckt.png)). Im selben Bild: Über der Werkbank steht „Alpha-79FD10B44A8669 is working here“, also eine Kennung statt eines Spielernamens. Außerdem trägt der Rucksack 51 von 40 kg.
+
+### Behoben am 07.11. spät (H:\ASH 1e7ab05), Nachtest-Punkte 31–35
+- **Händler (zu 4):** Im Fenster schlug jeder Kauf still fehl. Das Fenster schickt den Gegenstandsnamen, die Händlertabelle hatte noch Zeilennamen aus dem Paket. Zeilen heißen jetzt wie der Gegenstand.
+- **Q/E (zu 13 und Fund 1):** Blättert nur noch im Fenster-Ring, der mit Tab oder M geöffnet wird, nicht an Stationen, Kisten und Feuer.
+- **Chat (zu 26 und Fund 2):** Nachrichten wurden nie gesendet. Das war mein eigener Fehler aus der Chat-Korrektur am Nachmittag (db71405), dort hing das Schließen am Sende-Zweig. Jetzt gilt: ohne Text schließen, mit Text senden und schließen.
+- **Herstellen (Fund 3):** Jedes fertige Teil kommt sofort in den Rucksack.
+- **Rückfrage (Fund 6):** Liegt obenauf, ist deckend und wächst mit dem Text.
+- **Prüfskript:** `Tools/ash_fenster_pruefung.py` hat jetzt 31 Prüfungen (dazu Q/E an Kiste, Werkbank und Feuer, Kauf im Händlerfenster, Chat senden), 31/31.
+- **Offen:** Stapel teilen (Fund 5) wartet auf die Entscheidung zur Shift-Taste, weil Shift+Klick heute sofort überträgt (gehört zu Fund 4). Händlerfenster und -figur sind noch im Paket-Stil (U4b Schritt 10). Kennung statt Spielername über der Werkbank.
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 31 | Platz 12 Trader | Wood und Plank im Fenster kaufen | je 3 Stück im Backpack, Münzen sinken |
+| 32 | Platz 9, 11, 12 | Q/E an Truhe, Campfire, Workbench | nichts blättert; mit Tab/M weiter wie bisher |
+| 33 | überall | Enter, „Hallo“, Enter | Nachricht unten links, Feld zu |
+| 34 | überall | 4 × Wooden Stick herstellen | Stöcke kommen nach und nach, 4 Wood verbraucht |
+| 35 | Platz 12 Workbench | Shift+R oder Del | Rückfrage deckend obenauf, Text passt |
