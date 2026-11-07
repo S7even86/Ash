@@ -1,11 +1,13 @@
 """U4a: Reparaturkosten für Ash-Werkzeuge und -Waffen in DT_Crafting_Repair (H:/ASH), S7even 06.11. „Ja“ (Hälfte der Herstellkosten).
-Je Werkzeug/Waffe mit Herstellrezept eine Zeile: Zeilenname = Gegenstands-ID, Zutaten = Hälfte des Rezepts (aufgerundet, mind. 1),
+Je Werkzeug/Waffe mit Herstellrezept eine Zeile: Zeilenname = Gegenstands-ID, Zutaten = Hälfte des Rezepts (abgerundet; Zutaten, die auf 0
+fallen, entfallen; bleibt keine, dann die häufigste mit 1; QA 07.11. Befund A11/B6, vorher aufgerundet mind. 1),
 Dauer = halbe Herstellzeit (mind. 2 s), Durability 1.0. Werkzeug/Waffe wie W_Inventory.AshCatOfID: Typ Range/Melee Weapon oder
-Werkzeug-Stichwort im Namen, ohne Bauteile und Fackeln. Vorhandene Zeilen bleiben. Vorher Sicherung nach Tools/ash_tables/backup/.
-Aufruf: <Engine-Python> Tools/ue_remote.py "G:/Game/Tools/ash_tables/u4a_reparatur.py" --timeout 300"""
+Werkzeug-Stichwort im Namen, ohne Bauteile und Fackeln. Vorhandene Zeilen bleiben; mit --neu werden die Ash_-Zeilen neu gerechnet. Vorher Sicherung nach Tools/ash_tables/backup/.
+Aufruf: <Engine-Python> Tools/ue_remote.py "G:/Game/Tools/ash_tables/u4a_reparatur.py [--neu]" --timeout 300"""
 import csv
 import io
 import math
+import sys
 import time
 import unreal
 
@@ -41,7 +43,11 @@ def art(iid):
 
 alt = LIB.export_data_table_to_csv_string(REP)
 open(f"G:/Game/Tools/ash_tables/backup/DT_Crafting_Repair_{time.strftime('%Y%m%d_%H%M%S')}.csv", "w", encoding="utf-8").write(alt)
-vorhanden = {r["---"] for r in rows(REP)}
+if "--neu" in sys.argv:  # QA 07.11.: eigene Ash_-Zeilen verwerfen und neu rechnen
+    _r = list(csv.reader(io.StringIO(alt)))
+    _o = io.StringIO(); csv.writer(_o, lineterminator="\n").writerows([z for z in _r if not z[0].startswith("Ash_")])
+    alt = _o.getvalue()
+vorhanden = {r["---"] for r in csv.DictReader(io.StringIO(alt))}
 kopf = alt.splitlines()[0]
 neu = []
 for name in ("Player", "Workbench", "Anvil", "MasonBench", "TailorBench", "Furnace", "Mortar", "TanningRack"):
@@ -52,9 +58,8 @@ for name in ("Player", "Workbench", "Anvil", "MasonBench", "TailorBench", "Furna
         iid = r["Crafted Item ID"]
         if not iid.startswith("Ash_") or "Torch" in iid or iid in vorhanden or art(iid) is None:
             continue
-        teile = []
-        for m in __import__("re").finditer(r'ID="([^"]+)",Amount=(\d+)', r["Recipe Items"]):
-            teile.append((m.group(1), max(1, math.ceil(int(m.group(2)) / 2))))
+        alle = [(m.group(1), int(m.group(2))) for m in __import__("re").finditer(r'ID="([^"]+)",Amount=(\d+)', r["Recipe Items"])]
+        teile = [(i, a // 2) for i, a in alle if a // 2 > 0] or [(max(alle, key=lambda x: x[1])[0], 1)] if alle else []
         if not teile:
             continue
         rec = ",".join(f'(ID=""{i}"",Amount={a},Cached Index=0,Inventory Reference=None,Durability=1.000000,Data Keys=,Data Values=)' for i, a in teile)

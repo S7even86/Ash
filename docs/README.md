@@ -34,6 +34,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 - `superpowers/specs/2026-10-31-stall-gehege-design.md` – Stall, Gehege, Trog und Anlocken
 - `superpowers/specs/2026-11-02-ressourcen-stein-erz-design.md` – Stein/Erz und Kadaver (Kapitel 3): Stein-Fehler, Stufen-Abbau, Fragen; Plan `superpowers/plans/2026-11-02-ressourcen-stein-erz.md`
 - `reference/schaden-werte.md` – alle Schadens-, Rüstungs- und Haltbarkeitswerte mit Quelle, Formel-Kette, Widersprüche (Kapitel 8); Entwurf `superpowers/specs/2026-11-02-schaden-eine-stelle-design.md`
+- `analysis/2026-11-07-qa-pruefung.md` – QA-Prüfung H:\ASH (drei Prüfer, Matrix, Prioritäten je Kapitel, Fragen); Handtest `tests/2026-11-07-qa-handtest.md`, Preisregel `Tools/ash_tables/qa_preise.py`
 - `analysis/2026-10-31-truhen-puppe-bericht.md` – drei Truhen, Kleiderpuppe, Stößel, Topf-Sperre (Kapitel 16)
 - `analysis/2026-10-30-tiere-einbau-bericht.md` – eingebaute Tiere, Verhaltensgruppen, offene Punkte
 - `tests/2026-10-09-abnahme.md` – Abnahme-Stand des Slice
