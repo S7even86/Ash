@@ -98,3 +98,7 @@ Nach der zweiten Runde: passt 31, falsch 4 (4, 14, 18, 22), später 1 (29). Punk
 |---|---|---|---|
 | 37 | Platz 6 und 8 | Tailor's Bench mit E öffnen, dann Anvil | Tailor's Bench: kein Repair. Anvil: Repair da |
 | 38 | Platz 12 Workbench | Beschädigtes Werkzeug reparieren, während der Wartezeit verschieben | Meldung „Repair cancelled“ oben rechts über dem Fenster |
+
+### Entscheidungen S7even (08.11.)
+- **4:** Sticks bleiben unverkäuflich, „sonst wird das so einfach, Geld zu bekommen“. Kein Umbau, Punkt erledigt.
+- **Kleidung:** Soll an der Tailor's Bench repariert werden. Stand heute: Kleidung nutzt sich nicht ab. Getragene Teile stehen nur als Name in den Kleidungsplätzen, ohne Haltbarkeit, und nichts zieht ihnen etwas ab. Reparieren braucht also zuerst Abnutzung.
