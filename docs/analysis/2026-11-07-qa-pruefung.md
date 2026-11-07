@@ -238,3 +238,29 @@ Entscheidungen auf der Seite [QA-Entscheidungen](https://claude.ai/artifact/P9hn
 **Geprüft im Play** (`qa_r2.py`, Spielstände vorher gesichert und Byte-gleich zurück): C1 Knopf nimmt das angeklickte Fach, Rand wandert mit; C2 12 eingeplant, zweites All blockiert; C10 Steinbeil Damage 30, Verband Health +40. Übrige Punkte nur im Handtest 12–21.
 
 **Offen**: A7 braucht einen Nahkampf-Banditen (im Paket nur `BP_AI_HumanRanged`), eigenes Kapitel vor dem Tester-Build; C7, C8 (HUD-Umbau), C9 Hinweisseiten, C11, C16, Tasten O/K/T für U4b; C15 bleibt nach Entscheidung aus dem U4a-Handtest.
+
+## Runde 3 und Gesamtprüfung Fenster und Tasten (07.11. nachmittags)
+Auftrag S7even: Tasten an allen Knöpfen, danach „alle Fenster, Funktionen, Tastenbelegung und Verknüpfungen prüfen, das muss jetzt funktionieren“.
+
+**Gebaut**
+- H:\ASH c650f4a: Tasten-Schilder an allen Knöpfen, Tastenlogik `W_Inventory.AshKey`, Tipp-Sperre `W_InventoryHUD.AshTyping`, Gamepad-Reiter ohne Social.
+- H:\ASH db71405: Chat `W_Chat.AshChatClose` (Enter ohne Text, Esc, Klick daneben schließen das Feld); Fensterfokus `W_InventoryHUD.AshFocusSelf` im Tick (Karte per M); Testkarte: Lagerfeuer Platz 11 aus dem Kletterblock von Platz 10 auf 9560/-1350.
+- H:\ASH f4b0453: Rechtsklick-Menü `W_Inventory.AshOptKey` vor `AshKey` (Esc schließt nur das Menü, Del fragt Destroy für das Menü-Teil).
+- `Tools/ash_fenster_pruefung.py`: 26 Prüfungen mit echten Tasten im Play, Spielstand gesichert und Byte-gleich zurück. Erster Lauf 26/26.
+
+**Geprüft**
+- Alle Aufrufe eigener Funktionen in 35 Fenster- und Kern-Blueprints mit ihren festen Werten (`node_infos`): keine weiteren verlorenen Werte.
+- Tastenbelegung: alle vier Eingabe-Kontexte, Tasten-Ereignisse in `BP_PlayerController` und `ThirdPersonCharacter`, alle Tasten-Schilder der Oberfläche gegen ihre Wirkung.
+- Im Play: Rucksack, Herstellen, Kiste (T, Shift+G, H, G, F), alle zehn Stationen per E, Ofen und Lagerfeuer, Händler, Bauen (B), Karte (M), Pause (P), Chat, Rechtsklick-Menü, Spieltasten nach dem Schließen.
+
+**Gelernt**
+- Ein Fenster, das per Tick den Fokus setzt, bekommt ihn nicht, wenn eine andere Seite des Umschalters sichtbar ist (Karte). Fokus gehört an den Rahmen, nicht an eine Seite.
+- Im Editor-Play beendet Esc das Play, solange kein Fenster den Fokus hat. Esc-Fälle ohne Fenster bleiben Handtest.
+- Händler und andere Halte-Interaktionen (0,5 s) gehen mit einem Tastendruck nicht; das Skript löst sie direkt aus.
+- Eine Überschneidungsprüfung der Testkarte (Grenzen aller `AshT_`-Teile) fand das verdeckte Lagerfeuer sofort; vorher war es nur mit E unauffällig „kaputt“.
+
+**Offen**
+- Handtest 1–29 durch S7even.
+- Waffenanzeige am Bogen (0/10, B SEMI, T Upgrade, Reload required) bleibt bis zum HUD-Umbau C8 (S7even 07.11.).
+- K (Sprechfunk, Selbstmord), H, L und Gamepad-Steuerkreuz unten sind belegt, ohne Wirkung (zu U4b mit O/K/T).
+- Gamepad: Taste rechts schließt bei offenem Rechtsklick-Menü Menü und Inventar zugleich (Paket-Verhalten, nicht geändert).

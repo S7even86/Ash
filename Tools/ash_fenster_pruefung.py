@@ -1,0 +1,201 @@
+"""Fenster- und Tastenprüfung für H:\\ASH (Gesamtprüfung 07.11.): öffnet und schließt alle Spielfenster im Play mit echten
+Tasten (Slate PressKey) und prüft nach jedem Schritt den Zustand. Nach jedem Umbau an Fenstern, Tasten oder Stationen laufen lassen.
+
+Aufruf (Git Bash, Editor H:\\ASH offen mit L_AshTests, kein Play):
+  MSYS_NO_PATHCONV=1 "G:/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ash_fenster_pruefung.py
+Ablauf: Spielstände nach H:/ASH/Saved/qa/fp_sicherung, Play 1 Spieler im eigenen Fenster 1600x900 (Lumen aus), Schritte, Play aus,
+Einstellungen und Spielstände zurück (Byte-Vergleich). Ausgabe je Schritt „ok“/„FALSCH“, am Ende ASH-FENSTER PASSED n/n bzw. FAILED.
+Grenzen: Esc nur, wenn ein Fenster den Fokus hat (sonst beendet Esc das Editor-Play); Halte-Interaktionen (Händler, 0,5 s) werden
+direkt ausgelöst; das Rechtsklick-Menü wird direkt geöffnet, die Tasten darin sind echt."""
+import json, os, shutil, subprocess, sys, tempfile, time, urllib.request, filecmp
+sys.stdout.reconfigure(encoding="utf-8")
+
+TAG = "ASH-FENSTER"
+MCP = "http://127.0.0.1:8000/mcp"
+LOCK = "H:/ASH/Saved/ash_pie.lock"
+SAVES = "H:/ASH/Saved/SaveGames"
+BACKUP = "H:/ASH/Saved/qa/fp_sicherung"
+PY = sys.executable
+WORLD = "unreal.EditorLevelLibrary.get_pie_worlds(False)[0]"
+
+# Im Editor vor jeder Prüfung: Namen für die Ausdrücke
+PRE = """import unreal, math, re
+w = %s
+pc = unreal.GameplayStatics.get_player_controller(w, 0)
+pawn = pc.get_controlled_pawn()
+hud = pc.call_method("BPI_GetMainUI")
+wih = hud.get_editor_property("W_InventoryHUD")
+wi = wih.get_editor_property("W_Inventory")
+INVC = unreal.load_class(None, "/Game/Ash/Core/Components/BPC_PlayerInventoryComponent.BPC_PlayerInventoryComponent_C")
+inv = pc.get_component_by_class(INVC) or pawn.get_component_by_class(INVC)
+def items():
+    out = []
+    for i, s in enumerate(inv.get_editor_property("Inventory")):
+        m = re.search(r'ID_[^=]*="?([^",]*)"?,Amount_[^=]*=(\\d+)', s.export_text())
+        if m and m.group(1) not in ("None", "") and int(m.group(2)) > 0: out.append(m.group(1))
+    return out
+def offen(): return hud.call_method("Is Interactable Widget Visible")
+def lay(): return wi.get_editor_property("AshLayoutState")
+def reiter(): return wih.get_editor_property("AshTab")
+def actor(l): return [x for x in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor) if x.get_actor_label() == l][0]
+def sicht(path):
+    c = unreal.load_class(None, path + "." + path.rsplit("/", 1)[1] + "_C")
+    return any(x.is_visible() for x in unreal.WidgetLibrary.get_all_widgets_of_class(w, c, False))
+def goto(l, dist=170, pitch=-15, ang=90):
+    t = actor(l).get_actor_location()
+    p = unreal.Vector(t.x + dist * math.cos(math.radians(ang)), t.y + dist * math.sin(math.radians(ang)), t.z + 100)
+    pawn.set_actor_location(p, False, True)
+    pc.set_control_rotation(unreal.Rotator(0, pitch, math.degrees(math.atan2(t.y - p.y, t.x - p.x))))
+def zu():
+    if offen():
+        [c for c in pc.get_components_by_class(unreal.ActorComponent) if "SharedActions" in c.get_class().get_name()][0].call_method("Close Inventory Menu")
+def optionen(i): wi.call_method("Toggle Item Options Widget", (i, inv, wi.call_method("Get Slot", (i,))))
+""" % WORLD
+
+# Schritte: ("K", Taste) echte Taste | ("P", Python) Vorbereitung | ("C", Name, Ausdruck) muss True ergeben
+OPT, FRAGE = 'wi.get_editor_property("W_Inventory_ItemOptions").is_visible()', 'wi.get_editor_property("AshConfirmBox").is_visible()'
+STEPS = [
+    ("P", 'inv.call_method("Add Item or Drop", ("Ash_Wood", 30, unreal.Vector(0, 0, 0))); inv.call_method("Add Item or Drop", ("Ash_Stone", 6, unreal.Vector(0, 0, 0)))'),
+    ("K", "Tab"), ("C", "Tab öffnet den Rucksack", "offen() and lay() == 0"),
+    ("K", "E"), ("C", "E wechselt zu Herstellen", "reiter() == 1"),
+    ("K", "Equals"), ("K", "Equals"), ("C", "+ erhöht die Menge", 'wi.get_editor_property("W_Crafting").get_editor_property("Amount") == 3'),
+    ("K", "Q"), ("C", "Q zurück zum Rucksack", "reiter() == 0"),
+    ("P", "optionen([i for i, s in enumerate(inv.get_editor_property('Inventory')) if 'Ash_Stone' in s.export_text()][0])"),
+    ("C", "Rechtsklick-Menü offen", OPT),
+    ("K", "Escape"), ("C", "Esc schließt nur das Menü", f"not {OPT} and offen()"),
+    ("P", "optionen([i for i, s in enumerate(inv.get_editor_property('Inventory')) if 'Ash_Stone' in s.export_text()][0])"),
+    ("K", "Delete"), ("C", "Del im Menü fragt Destroy", FRAGE),
+    ("K", "Escape"), ("C", "Esc auf die Frage zerstört nichts", f"not {FRAGE} and 'Ash_Stone' in items()"),
+    ("K", "Tab"), ("C", "Tab schließt", "not offen()"),
+    ("K", "Enter"), ("K", "Enter"), ("K", "Tab"), ("C", "Chat ohne Text schließt, Tab geht danach", "offen()"),
+    ("K", "Tab"), ("K", "M"), ("C", "M öffnet die Karte mit Fokus", "offen() and reiter() == 4 and wih.has_keyboard_focus()"),
+    ("K", "E"), ("C", "E auf der Karte wechselt den Reiter", "reiter() == 0"),
+    ("K", "Tab"), ("C", "Tab schließt die Karte", "not offen()"),
+    ("K", "P"), ("C", "P öffnet das Pausenmenü", 'sicht("/Game/Ash/UI/Mission/W_PauseMenu")'),
+    ("K", "P"), ("C", "P schließt das Pausenmenü", 'not sicht("/Game/Ash/UI/Mission/W_PauseMenu")'),
+    ("K", "C"), ("C", "Spieltaste C (Ducken) kommt an", 'pawn.get_editor_property("character_movement").is_crouching()'),
+    ("K", "C"),
+    ("P", 'goto("AshT_9_Truhe_Voll", 130, -25)'), ("K", "E"), ("C", "Kiste öffnet mit E", "offen() and lay() == 2"),
+    ("K", "Shift+G"), ("C", "Shift+G lagert alles ein", "'Ash_Wood' not in items()"),
+    ("K", "T"), ("C", "T nimmt alles", "'Ash_Wood' in items()"),
+    ("K", "Tab"), ("C", "Tab schließt die Kiste", "not offen()"),
+    ("P", 'goto("AshT_12_Werkbank")'), ("K", "E"), ("C", "Werkbank öffnet Herstellen", "offen() and lay() == 1"), ("P", "zu()"),
+    ("P", 'goto("AshT_6_Furnace")'), ("K", "E"), ("C", "Furnace öffnet", "offen()"), ("P", "zu()"),
+    ("P", 'goto("AshT_11_Lagerfeuer", 170, -45)'), ("K", "E"), ("C", "Lagerfeuer Platz 11 öffnet", "offen() and lay() == 3"), ("K", "Tab"),
+    ("P", 'actor("AshT_12_Haendler").call_method("BPI_Interaction_Interact", (pc, 0))'), ("C", "Händler-Fenster offen", 'sicht("/Game/Ash/UI/W_Shop")'),
+    ("K", "Tab"), ("C", "Tab schließt den Händler", 'not sicht("/Game/Ash/UI/W_Shop")'),
+    ("K", "B"), ("C", "B nimmt den Bauplan", 'pawn.get_editor_property("Holdable Actor") and "BuildingPlan" in pawn.get_editor_property("Holdable Actor").get_class().get_name()'),
+]
+
+
+def editor(code):
+    with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as f:
+        f.write(code)
+    try:
+        for _ in range(5):
+            r = subprocess.run([PY, "G:/Game/Tools/ue_remote.py", f.name, "--project", "Ash", "--timeout", "60"],
+                               capture_output=True, text=True, encoding="utf-8", errors="replace")
+            if r.returncode == 0 or "Remote party failed" not in r.stderr:
+                break
+            time.sleep(5)
+    finally:
+        os.unlink(f.name)
+    if r.returncode != 0:
+        raise RuntimeError((r.stdout + r.stderr).strip()[-600:])
+    return r.stdout
+
+
+class Mcp:
+    def __init__(self):
+        self.session, self.id = None, 10
+        self.rpc({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                  "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "ash-fenster", "version": "1"}}})
+        self.rpc({"jsonrpc": "2.0", "method": "notifications/initialized"}, answer=False)
+
+    def rpc(self, body, answer=True):
+        h = {"content-type": "application/json", "accept": "application/json, text/event-stream"}
+        if self.session:
+            h["mcp-session-id"] = self.session
+        req = urllib.request.Request(MCP, data=json.dumps(body).encode(), headers=h, method="POST")
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            self.session = self.session or resp.headers.get("mcp-session-id")
+            text = resp.read().decode("utf-8", "replace")
+        if answer:
+            return json.loads(next((l[6:] for l in text.splitlines() if l.startswith("data: ")), text))
+
+    def call(self, toolset, tool, args):
+        self.id += 1
+        return self.rpc({"jsonrpc": "2.0", "id": self.id, "method": "tools/call",
+                         "params": {"name": "call_tool", "arguments": {"toolset_name": toolset, "tool_name": tool, "arguments": args}}})
+
+
+def main():
+    before = editor("""import json, unreal
+if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
+    raise RuntimeError("Play läuft schon")
+cfg = unreal.get_default_object(unreal.ConfigSettingsToolset)
+SEC = ("Editor", "LevelEditor", "PlayIn")
+old = json.loads(cfg.call_method("GetSectionPropertyValues", (*SEC, ["PlayNumberOfClients", "NewWindowWidth", "NewWindowHeight", "NewWindowPosition"])))
+old["cvars"] = {n: unreal.SystemLibrary.get_console_variable_string_value(n) for n in ("r.Lumen.DiffuseIndirect.Allow", "r.Lumen.Reflections.Allow")}
+cfg.call_method("SetSectionProperties", (*SEC, json.dumps({"PlayNumberOfClients": 1, "NewWindowWidth": 1600, "NewWindowHeight": 900, "NewWindowPosition": {"x": 60, "y": 60}})))
+for n in old["cvars"]:
+    unreal.SystemLibrary.execute_console_command(None, n + " 0")
+print(json.dumps(old))
+""").strip().splitlines()[-1]
+    shutil.rmtree(BACKUP, ignore_errors=True)
+    shutil.copytree(SAVES, BACKUP)
+    ok, bad, mcp = 0, [], None
+    try:
+        mcp = Mcp()
+        mcp.call("EditorToolset.EditorAppToolset", "StartPIE", {"options": {"playMode": "PlayMode_InEditorFloating", "warmupSeconds": 8}})
+        for st in STEPS:
+            if st[0] == "K":
+                mcp.call("SlateInspectorToolset.SlateInspectorToolset", "PressKey", {"key": st[1]})
+                time.sleep(1.5)
+            elif st[0] == "P":
+                editor(PRE + st[1] + "\n")
+                time.sleep(1.0)
+            else:
+                out = editor(PRE + f"print('ERG', bool({st[2]}))\n")
+                good = "ERG True" in out
+                ok += good
+                if not good:
+                    bad.append(st[1])
+                print(f"{TAG} {'ok    ' if good else 'FALSCH'} {st[1]}", flush=True)
+    finally:
+        try:
+            if mcp:
+                mcp.call("EditorToolset.EditorAppToolset", "StopPIE", {})
+        except Exception as e:
+            print(f"{TAG} StopPIE: {e}")
+        time.sleep(3)
+        editor(f"""import json, unreal
+old = json.loads(r'''{before}''')
+cvars = old.pop("cvars")
+unreal.get_default_object(unreal.ConfigSettingsToolset).call_method("SetSectionProperties", ("Editor", "LevelEditor", "PlayIn", json.dumps(old)))
+for n, v in cvars.items():
+    unreal.SystemLibrary.execute_console_command(None, n + " " + v)
+""")
+        for f in os.listdir(BACKUP):
+            shutil.copy2(f"{BACKUP}/{f}", f"{SAVES}/{f}")
+        same = all(filecmp.cmp(f"{BACKUP}/{f}", f"{SAVES}/{f}", shallow=False) for f in os.listdir(BACKUP))
+        print(f"{TAG} Spielstände zurück: {'byte-gleich' if same else 'ABWEICHUNG'}")
+    n = sum(1 for s in STEPS if s[0] == "C")
+    print(f"{TAG} {'PASSED' if not bad and ok == n else 'FAILED'} {ok}/{n}" + (f" falsch: {'; '.join(bad)}" if bad else ""))
+    return 0 if not bad and ok == n else 1
+
+
+if __name__ == "__main__":
+    for _ in range(180):
+        if os.path.isfile(LOCK) and time.time() - os.path.getmtime(LOCK) < 900:
+            time.sleep(5)
+        else:
+            break
+    open(LOCK, "w").write(f"fenster_pruefung {os.getpid()} {time.strftime('%H:%M:%S')}\n")
+    try:
+        sys.exit(main())
+    except Exception as e:
+        print(f"{TAG} FAILED: {e}")
+        sys.exit(1)
+    finally:
+        os.remove(LOCK) if os.path.exists(LOCK) else None
