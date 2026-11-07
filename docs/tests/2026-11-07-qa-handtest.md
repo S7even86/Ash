@@ -5,33 +5,33 @@ Projekt H:\ASH, Karte `L_AshTests`, Platz 12 „QA“ hinter Platz 11 (Händler,
 
 | Nr | Ort | So geht's | Erwartet |
 |---|---|---|---|
-| 1 | Platz 12 Trader | Einmal „Wooden Plank“ kaufen | 3 Planken für 11 Münzen, Verkauf zeigt „+$ 1“ |
+| 1 | Platz 12 Trader | Einmal „Wooden Plank“ kaufen (fehlen Münzen: erst Punkt 3) | 3 Planken für 11 Münzen, Verkauf zeigt „+$ 1“ |
 | 2 | Platz 12 Trader | Eine Planke verkaufen | +1 Münze, kein Gewinn |
 | 3 | Platz 12 Trader | Cloth Bag vom Boden verkaufen | 48 Münzen (vorher 5000) |
 | 4 | Platz 12 Trader | Wood kaufen, von Hand Stick herstellen, Sticks verkaufen | 0 je Stick, kein Gewinn |
 | 5 | überall | Taste I | nichts öffnet sich (vorher „GIVE ITEM“-Fenster) |
 | 6 | Platz 12 Workbench | Stone Hatchet abnutzen (Baum in der Welt-Ecke), Tab › Repair | kostet 2 Wood |
-| 7 | von Hand | Tab › Crafting, Liste „By hand“ | kein Bandage aus Fiber, keine Bellows, Quench Trough, Grindstone, kein Wooden Plank, keine Axe; Workbench 7 Wood + 2 Stone |
+| 7 | überall | Tab › Crafting, Liste „By hand“ | kein Bandage aus Fiber, keine Bellows, Quench Trough, Grindstone, kein Wooden Plank, keine Axe; Workbench 7 Wood + 2 Stone |
 | 8 | Platz 12 Workbench | E, Rezepte ansehen | kein Leather Shirt, Garage Frame/Doors, Arrow aus Metal Scrap |
 | 9 | Platz 6 | Alchemy Station und Cooking Pot öffnen | kein Blue Drink, Stamina Potion, Burned Meat |
 | 10 | Platz 7 | Cloth Bag aufheben, Rechtsklick, anlegen | kein „Tear“, Schadensminderung bleibt gleich |
-| 11 | Bauen | Mallet von Hand (3 Wood), Baumenü: Stone Wall, Stone Door Frame | beide zeigen das Steinteil; ohne Cupboard „später“ |
-| 12 | Inventar | Fach anklicken (goldener Rand), Maus über andere Fächer zu Drop/Destroy | Knöpfe treffen das angeklickte Fach; G/Entf das überfahrene |
-| 13 | Platz 7/8 Kiste | G, dann Shift+G | G nichts, Shift+G lagert alles ein, Knopf „Shift G“, Titel = Name der Kiste |
+| 11 | Platz 3 | Mallet von Platz 3 (oder von Hand, 3 Wood von Platz 12), Baumenü: Stone Wall, Stone Door Frame | beide zeigen das Steinteil; ohne Cupboard „später“ |
+| 12 | Platz 7 | Teile aufheben, Fach anklicken (goldener Rand), Maus über andere Fächer zu Drop/Destroy | Knöpfe treffen das angeklickte Fach; G/Entf das überfahrene |
+| 13 | Platz 9 Truhe „Fill me“ | Teile aufheben, G, dann Shift+G | G nichts, Shift+G lagert alles ein, Knopf „Shift G“, Titel = Name der Kiste |
 | 14 | Platz 6 und 12 | Alchemy/Mortar und Workbench öffnen | Repair nur an Workbench, Anvil, Tailor's Bench |
 | 15 | Platz 12 Workbench | abgenutztes Stone Hatchet anklicken, Repair all | „Repair costs 2 Wood“, Repair all fragt nach |
-| 16 | von Hand | Wooden Stick: All + Craft zweimal | zweites Mal nichts eingereiht |
-| 17 | von Hand | Stone Hatchet, Bandage ansehen | Damage 30, Health +40 |
+| 16 | Platz 12 | 3 Wood aufheben, Wooden Stick: All + Craft zweimal | zweites Mal nichts eingereiht |
+| 17 | überall | Stone Hatchet, Bandage ansehen | Damage 30, Health +40 |
 | 18 | Platz 12 Workbench | Reparatur starten, Teil verschieben | Meldung „Repair cancelled“ |
 | 19 | Platz 12 Trader | Angebot ansehen | Stone Hatchet statt Axe |
 | 20 | überall | Q/E im Ring; X, N, L im Spiel | kein Social; X/N/L tun nichts |
-| 21 | Bauen | Baumenü, Zäune an der Workbench | „Stone Wall“ usw., Zäune I/II/III |
-| 22 | Inventar | Tab, Knöpfe und Hinweiszeile ansehen; G, Shift+G | Drop G, Drop all Shift G, Destroy Del, Sort F; G lässt fallen, Shift+G fragt |
-| 23 | Platz 7/8 Kiste | H mit gleichem Teil im Backpack | nur Gleiches wandert in die Kiste |
-| 24 | Platz 12 Workbench | Shift+R | Rückfrage „Repair all …“, nicht „Drop all“ |
-| 25 | von Hand | +, -, 0, A, dann im Suchfeld tippen | Menge ±1, 10, All; beim Tippen keine Tasten |
+| 21 | Platz 3 und 12 | Mallet von Platz 3, Baumenü; Zäune an der Workbench von Platz 12 | „Stone Wall“ usw., Zäune I/II/III |
+| 22 | Platz 7 | Teile aufheben, Tab, Knöpfe und Hinweiszeile ansehen; G, Shift+G | Drop G, Drop all Shift G, Destroy Del, Sort F; G lässt fallen, Shift+G fragt |
+| 23 | Platz 9 Truhe „Fill me“ | H mit gleichem Teil im Backpack | nur Gleiches wandert in die Kiste |
+| 24 | Platz 12 Workbench | Shift+R mit abgenutztem Stone Hatchet aus Punkt 6 | Rückfrage „Repair all …“, nicht „Drop all“ |
+| 25 | überall | +, -, 0, A, dann im Suchfeld tippen | Menge ±1, 10, All; beim Tippen keine Tasten |
 | 26 | überall | Enter, Enter; Enter, Esc; dann Tab, WASD | Chatfeld schließt, Tab und Laufen gehen |
 | 27 | überall | M, dann Q/E, Esc | Reiter wechseln, Esc schließt |
 | 28 | Platz 11 | Campfire mit E | frei erreichbar, öffnet |
-| 29 | überall | Esc in Inventar, Crafting, Kiste, Trader, Karte; ohne Fenster | schließt jedes Fenster; sonst Pausenmenü |
-| 30 | Inventar | Rechtsklick-Menü: Esc; Del + Esc; Del + Enter | Esc schließt nur das Menü; Del fragt, Enter zerstört dieses Teil |
+| 29 | überall | Esc in Inventar, Crafting, Truhe Platz 9, Trader Platz 12, Karte; ohne Fenster | schließt jedes Fenster; sonst Pausenmenü |
+| 30 | Platz 7 | Teile aufheben, Rechtsklick-Menü: Esc; Del + Esc; Del + Enter | Esc schließt nur das Menü; Del fragt, Enter zerstört dieses Teil |
