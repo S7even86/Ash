@@ -5,14 +5,24 @@ Projekt H:\ASH, Karte `L_AshTests`, Platz 12 „QA“ hinter Platz 11 (Händler,
 
 | Nr | Ort | So geht's | Erwartet |
 |---|---|---|---|
-| 1 | Platz 12 Trader | Einmal „Wooden Plank“ kaufen | 3 Planken für 4 Münzen, Verkauf zeigt „+$ 0“ |
-| 2 | Platz 12 Trader | Eine Planke verkaufen | Münzen bleiben gleich |
+| 1 | Platz 12 Trader | Einmal „Wooden Plank“ kaufen | 3 Planken für 11 Münzen, Verkauf zeigt „+$ 1“ |
+| 2 | Platz 12 Trader | Eine Planke verkaufen | +1 Münze, kein Gewinn |
 | 3 | Platz 12 Trader | Cloth Bag vom Boden verkaufen | 48 Münzen (vorher 5000) |
 | 4 | Platz 12 Trader | Wood kaufen, von Hand Stick herstellen, Sticks verkaufen | 0 je Stick, kein Gewinn |
 | 5 | überall | Taste I | nichts öffnet sich (vorher „GIVE ITEM“-Fenster) |
 | 6 | Platz 12 Workbench | Stone Hatchet abnutzen (Baum in der Welt-Ecke), Tab › Repair | kostet 2 Wood |
-| 7 | von Hand | Tab › Crafting, Liste „By hand“ | kein Bandage aus Fiber, keine Bellows, Quench Trough, Grindstone |
+| 7 | von Hand | Tab › Crafting, Liste „By hand“ | kein Bandage aus Fiber, keine Bellows, Quench Trough, Grindstone, kein Wooden Plank, keine Axe; Workbench 7 Wood + 2 Stone |
 | 8 | Platz 12 Workbench | E, Rezepte ansehen | kein Leather Shirt, Garage Frame/Doors, Arrow aus Metal Scrap |
 | 9 | Platz 6 | Alchemy Station und Cooking Pot öffnen | kein Blue Drink, Stamina Potion, Burned Meat |
 | 10 | Platz 7 | Cloth Bag aufheben, Rechtsklick, anlegen | kein „Tear“, Schadensminderung bleibt gleich |
 | 11 | Bauen | Mallet von Hand (3 Wood), Baumenü: Stone Wall, Stone Door Frame | beide zeigen das Steinteil; ohne Cupboard „später“ |
+| 12 | Inventar | Fach anklicken (goldener Rand), Maus über andere Fächer zu Drop/Destroy | Knöpfe treffen das angeklickte Fach; G/Entf das überfahrene |
+| 13 | Platz 7/8 Kiste | G, dann Shift+G | G nichts, Shift+G lagert alles ein, Knopf „Shift G“, Titel = Name der Kiste |
+| 14 | Platz 6 und 12 | Alchemy/Mortar und Workbench öffnen | Repair nur an Workbench, Anvil, Tailor's Bench |
+| 15 | Platz 12 Workbench | abgenutztes Stone Hatchet anklicken, Repair all | „Repair costs 2 Wood“, Repair all fragt nach |
+| 16 | von Hand | Wooden Stick: All + Craft zweimal | zweites Mal nichts eingereiht |
+| 17 | von Hand | Stone Hatchet, Bandage ansehen | Damage 30, Health +40 |
+| 18 | Platz 12 Workbench | Reparatur starten, Teil verschieben | Meldung „Repair cancelled“ |
+| 19 | Platz 12 Trader | Angebot ansehen | Stone Hatchet statt Axe |
+| 20 | überall | Q/E im Ring; X, N, L im Spiel | kein Social; X/N/L tun nichts |
+| 21 | Bauen | Baumenü, Zäune an der Workbench | „Stone Wall“ usw., Zäune I/II/III |

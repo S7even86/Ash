@@ -2,8 +2,8 @@
 AK47,AK-47,Range Weapon,prüfen (nur BP-Hinweis oder geplant),Welt-BP BP_AI_HumanRanged,"Art Range Weapon | BP BP_AI_HumanRanged,BP_Recycler | Halten BP_Holdable_RangeWeapon_Rifle_AK47"
 Addon_Flashlight,Flashlight,Range Weapon Attachment,ohne Quelle,,Art Range Weapon Attachment | BP BP_Recycler
 Addon_Laser,Laser,Range Weapon Attachment,ohne Quelle,,Art Range Weapon Attachment
-Apple,Apple,Food,ok,Händler,Art Food | Halten BP_Holdable_Edible_Food_Apple
-Arrow,Arrow,Other,prüfen (nur BP-Hinweis oder geplant),"Händler | Welt-BP BP_AIBase,BP_AI_HumanRanged,BP_Animal_Boar","BP BP_AIBase,BP_AI_HumanRanged,BP_Animal_Boar"
+Apple,Apple,Food,ohne Quelle,,Art Food | Halten BP_Holdable_Edible_Food_Apple
+Arrow,Arrow,Other,prüfen (nur BP-Hinweis oder geplant),"Welt-BP BP_AIBase,BP_AI_HumanRanged,BP_Animal_Boar","BP BP_AIBase,BP_AI_HumanRanged,BP_Animal_Boar"
 Ash_AncientKnowledge,Ancient Knowledge,Other,weder Quelle noch Nutzen,,
 Ash_Apple,Apple,Food,ok,"Händler | Spawner Food | Welt-BP BP_Environmental_TreeShort_Golden_03,BP_Environmental_TreeShort_Green_03,BP_Environmental_TreeShort_Snow_03 | geplant g1","Art Food | BP BP_Environmental_TreeShort_Golden_03,BP_Environmental_TreeShort_Green_03,BP_Environmental_TreeShort_Snow_03 | Halten BP_Holdable_Edible_Food_Apple"
 Ash_Arrow_Flint,Flint Arrow,Other,weder Quelle noch Nutzen,,
@@ -308,11 +308,11 @@ Ash_Farm_CropPlot_Large,Large Crop Plot,Other,ohne Quelle,Rezept Workbench (Zuta
 Ash_Farm_CropPlot_Medium,Medium Crop Plot,Other,ohne Quelle,Rezept Workbench (Zutat fehlt: Ash_Clay),Setzen (Bauteil)
 Ash_Farm_CropPlot_Small,Small Crop Plot,Other,ohne Quelle,Rezept Workbench (Zutat fehlt: Ash_Clay),Setzen (Bauteil)
 Ash_Farm_Fence_Gate_001,Simple Fence Gate,Other,ohne Quelle,Rezept Workbench (Zutat fehlt: Ash_Iron_Ingot),Setzen (Bauteil)
-Ash_Farm_Fence_Large_001,Large Fence,Other,ok,Rezept Workbench,Setzen (Bauteil)
-Ash_Farm_Fence_Large_002,Large Fence,Other,ok,Rezept Workbench,Setzen (Bauteil)
-Ash_Farm_Fence_Large_003,Large Fence,Other,ok,Rezept Workbench,Setzen (Bauteil)
-Ash_Farm_Fence_Short_001,Short Fence,Other,ok,Rezept Workbench,Setzen (Bauteil)
-Ash_Farm_Fence_Short_002,Short Fence,Other,ok,Rezept Workbench,Setzen (Bauteil)
+Ash_Farm_Fence_Large_001,Large Fence I,Other,ok,Rezept Workbench,Setzen (Bauteil)
+Ash_Farm_Fence_Large_002,Large Fence II,Other,ok,Rezept Workbench,Setzen (Bauteil)
+Ash_Farm_Fence_Large_003,Large Fence III,Other,ok,Rezept Workbench,Setzen (Bauteil)
+Ash_Farm_Fence_Short_001,Short Fence I,Other,ok,Rezept Workbench,Setzen (Bauteil)
+Ash_Farm_Fence_Short_002,Short Fence II,Other,ok,Rezept Workbench,Setzen (Bauteil)
 Ash_Farm_MudPile,Mud Pile,Other,ohne Quelle,Rezept Workbench (Zutat fehlt: Ash_Clay),Setzen (Bauteil)
 Ash_Farm_PigCoop,Pig Pen,Other,ok,Rezept Workbench | geplant g8,Setzen (Bauteil)
 Ash_Farm_PigFeeder,Pig Feeder,Other,Quelle erst mit g8,Rezept Workbench (Zutat fehlt: Ash_Beet) | geplant g8,Setzen (Bauteil)
@@ -341,13 +341,13 @@ Ash_Hammer_Bone,Bone Hammer,Melee Weapon,ohne Quelle,Rezept Player (Zutat fehlt:
 Ash_Hammer_Copper,Copper Hammer,Other,ohne Quelle,Rezept Anvil (Zutat fehlt: Ash_Copper_Ingot),Halten BP_Holdable_BuildingPlan
 Ash_Hammer_Iron,Iron Hammer,Other,ohne Quelle,"Rezept Anvil (Zutat fehlt: Ash_Handle_Oak,Ash_Iron_Ingot)",Halten BP_Holdable_BuildingPlan
 Ash_Hammer_Steel,Steel Hammer,Other,ohne Quelle,"Rezept Anvil (Zutat fehlt: Ash_Handle_Ash,Ash_Steel_Ingot)",Halten BP_Holdable_BuildingPlan
-Ash_Handle_Ash,Ash Handle,Other,ohne Quelle,Rezept Player (Zutat fehlt: Ash_Wood_Ash) | Rezept Workbench (Zutat fehlt: Ash_Wood_Ash),Zutat Anvil | Zutat Repair
-Ash_Handle_Oak,Oak Handle,Other,ohne Quelle,Rezept Player (Zutat fehlt: Ash_Wood_Oak) | Rezept Workbench (Zutat fehlt: Ash_Wood_Oak),Zutat Anvil | Zutat Repair
-Ash_Handle_Wood,Wooden Handle,Other,ok,Rezept Player,Zutat Anvil | Zutat Repair
+Ash_Handle_Ash,Ash Handle,Other,ohne Quelle,Rezept Player (Zutat fehlt: Ash_Wood_Ash) | Rezept Workbench (Zutat fehlt: Ash_Wood_Ash),Zutat Anvil
+Ash_Handle_Oak,Oak Handle,Other,ohne Quelle,Rezept Player (Zutat fehlt: Ash_Wood_Oak) | Rezept Workbench (Zutat fehlt: Ash_Wood_Oak),Zutat Anvil
+Ash_Handle_Wood,Wooden Handle,Other,ok,Rezept Player,Zutat Anvil
 Ash_Hatchet_Copper,Copper Hatchet,Range Weapon,ohne Quelle,Rezept Anvil (Zutat fehlt: Ash_Copper_Ingot),Art Range Weapon | Halten BP_Holdable_MeeleWeapon_Harvestable_Axe
 Ash_Hatchet_Metal,Metal Hatchet,Range Weapon,ohne Quelle,"Rezept Anvil (Zutat fehlt: Ash_Handle_Oak,Ash_Iron_Ingot)",Art Range Weapon | Halten BP_Holdable_MeeleWeapon_Harvestable_Axe
 Ash_Hatchet_Steel,Steel Hatchet,Range Weapon,ohne Quelle,"Rezept Anvil (Zutat fehlt: Ash_Handle_Ash,Ash_Steel_Ingot)",Art Range Weapon | Halten BP_Holdable_MeeleWeapon_Harvestable_Axe
-Ash_Hatchet_Stone,Stone Hatchet,Range Weapon,ok,Rezept Player | geplant g1,Art Range Weapon | Halten BP_Holdable_MeeleWeapon_Harvestable_Axe
+Ash_Hatchet_Stone,Stone Hatchet,Range Weapon,ok,Händler | Spawner Common | Spawner LootBox | Spawner ToolBox | Spawner Weapons | geplant g1,Art Range Weapon | Halten BP_Holdable_MeeleWeapon_Harvestable_Axe
 Ash_HealthPotion_2,Healing Potion,Food,ohne Quelle,"Rezept AlchemyTable (Zutat fehlt: Ash_Essence_Distilled,Ash_Herb_Yarrow)",Art Food | Halten BP_AshEdible_HealthPotion_2
 Ash_HealthPotion_3,Greater Healing Potion,Food,ohne Quelle,"Rezept AlchemyTable (Zutat fehlt: Ash_Essence_Distilled,Ash_Herb_Yarrow)",Art Food | Halten BP_AshEdible_HealthPotion_3
 Ash_Hemp,Hemp,Other,Quelle erst mit g2,geplant g2,Zutat Workbench
@@ -371,7 +371,7 @@ Ash_Knife,Knife,Melee Weapon,ok,Rezept Player,Art Melee Weapon | Halten BP_Holda
 Ash_Knife_Copper,Copper Knife,Melee Weapon,ohne Quelle,Rezept Anvil (Zutat fehlt: Ash_Copper_Ingot),Art Melee Weapon | Halten BP_Holdable_MeleeWeapon_Knife
 Ash_Knife_Iron,Iron Knife,Melee Weapon,ohne Quelle,"Rezept Anvil (Zutat fehlt: Ash_Handle_Oak,Ash_Iron_Ingot)",Art Melee Weapon | Halten BP_Holdable_MeleeWeapon_Knife
 Ash_Knife_Steel,Steel Knife,Melee Weapon,ohne Quelle,"Rezept Anvil (Zutat fehlt: Ash_Handle_Ash,Ash_Steel_Ingot)",Art Melee Weapon | Halten BP_Holdable_MeleeWeapon_Knife
-Ash_Leather,Leather,Other,"Quelle erst mit g1,g8",Rezept TanningRack (Zutat fehlt: Ash_Fur) | geplant g1 | geplant g8,Zutat Anvil | Zutat Repair | Zutat TailorBench
+Ash_Leather,Leather,Other,"Quelle erst mit g1,g8",Rezept TanningRack (Zutat fehlt: Ash_Fur) | geplant g1 | geplant g8,Zutat Anvil | Zutat TailorBench
 Ash_Linen,Linen,Other,ok,Rezept Player,Zutat Mortar | Zutat Player | Zutat Repair | Zutat TailorBench | Zutat Workbench
 Ash_Lockpick,Lockpick,Other,weder Quelle noch Nutzen,,
 Ash_Mallet,Mallet,Other,ok,Rezept Player,Halten BP_Holdable_BuildingPlan
@@ -390,8 +390,8 @@ Ash_Pickaxe_Copper,Copper Pickaxe,Range Weapon,ohne Quelle,Rezept Anvil (Zutat f
 Ash_Pickaxe_Metal,Metal Pickaxe,Range Weapon,ohne Quelle,"Rezept Anvil (Zutat fehlt: Ash_Handle_Oak,Ash_Iron_Ingot)",Art Range Weapon | Halten BP_Holdable_MeeleWeapon_Harvestable_Pickaxe
 Ash_Pickaxe_Steel,Steel Pickaxe,Range Weapon,ohne Quelle,"Rezept Anvil (Zutat fehlt: Ash_Handle_Ash,Ash_Steel_Ingot)",Art Range Weapon | Halten BP_Holdable_MeeleWeapon_Harvestable_Pickaxe
 Ash_Pickaxe_Stone,Stone Pickaxe,Range Weapon,ok,Rezept Player,Art Range Weapon | Halten BP_Holdable_MeeleWeapon_Harvestable_Pickaxe
-Ash_Plank,Plank,Other,ok,"Händler | Spawner Common | Spawner LootBox | Welt-BP BP_Environmental_WoodenBarricade,BP_Environmental_WoodenDoors,BP_Rafinery_Campfire","BP BP_Environmental_WoodenBarricade,BP_Environmental_WoodenDoors,BP_Rafinery_Campfire | Zutat Building | Zutat MasonBench | Zutat Player | Zutat Repair | Zutat Workbench"
-Ash_PlantString,Plant Cord,Other,ohne Quelle,Rezept Workbench (Zutat fehlt: Ash_Flax) | Rezept Workbench (Zutat fehlt: Ash_Hemp),Zutat Player | Zutat Repair | Zutat Workbench
+Ash_Plank,Plank,Other,ok,"Händler | Spawner Common | Spawner LootBox | Welt-BP BP_Environmental_WoodenBarricade,BP_Environmental_WoodenDoors,BP_Rafinery_Campfire","BP BP_Environmental_WoodenBarricade,BP_Environmental_WoodenDoors,BP_Rafinery_Campfire | Zutat Building | Zutat MasonBench | Zutat Repair | Zutat Workbench"
+Ash_PlantString,Plant Cord,Other,ohne Quelle,Rezept Workbench (Zutat fehlt: Ash_Flax) | Rezept Workbench (Zutat fehlt: Ash_Hemp),Zutat Player | Zutat Workbench
 Ash_Polearm_Bone,Bone Polearm,Melee Weapon,ohne Quelle,Rezept Player (Zutat fehlt: Ash_Bone),Art Melee Weapon | Halten BP_HoldableMeleeWeapon_Sword
 Ash_Polearm_Metal,Metal Polearm,Melee Weapon,ohne Quelle,Rezept Workbench (Zutat fehlt: Ash_Iron_Ingot),Art Melee Weapon | Halten BP_HoldableMeleeWeapon_Sword
 Ash_Pumpkin,Pumpkin,Food,Quelle erst mit g2,geplant g2,Art Food | Halten BP_AshEdible_Pumpkin
@@ -406,12 +406,12 @@ Ash_Seeds_Herb,Herb Seeds,Other,prüfen (nur BP-Hinweis oder geplant),"Welt-BP B
 Ash_Seeds_Pepper,Pepper Seeds,Other,Quelle erst mit g2,geplant g2,
 Ash_Seeds_Pumpkin,Pumpkin Seeds,Other,Quelle erst mit g2,geplant g2,
 Ash_Seeds_Wheat,Wheat Seeds,Other,prüfen (nur BP-Hinweis oder geplant),Welt-BP BP_Harvestable_Wheat,"BP BP_Enemy_Zombie,BP_Harvestable_Wheat | Halten BP_Holdable_Building"
-Ash_SharpStone,Sharp Stone,Melee Weapon,ok,Rezept Player,Art Melee Weapon | Halten BP_Holdable_MeleeWeapon_Knife | Zutat Player | Zutat Repair | Zutat Workbench
+Ash_SharpStone,Sharp Stone,Melee Weapon,ok,Rezept Player,Art Melee Weapon | Halten BP_Holdable_MeleeWeapon_Knife | Zutat Player | Zutat Workbench
 Ash_Shovel,Shovel,Melee Weapon,ohne Quelle,"Rezept Anvil (Zutat fehlt: Ash_Handle_Oak,Ash_Iron_Ingot)",Art Melee Weapon | Halten BP_Holdable_MeleeWeapon_Knife
 Ash_Shovel_Steel,Steel Shovel,Melee Weapon,ohne Quelle,"Rezept Anvil (Zutat fehlt: Ash_Handle_Ash,Ash_Steel_Ingot)",Art Melee Weapon | Halten BP_Holdable_MeleeWeapon_Knife
 Ash_Shovel_Stone,Stone Shovel,Melee Weapon,ok,Rezept Player,Art Melee Weapon | Halten BP_Holdable_MeleeWeapon_Knife
 Ash_Siegelkette,Seal Chain,Other,weder Quelle noch Nutzen,,
-Ash_Sinew,Sinew,Other,Quelle erst mit g8,geplant g8,Zutat Player | Zutat Repair | Zutat TailorBench | Zutat Workbench
+Ash_Sinew,Sinew,Other,Quelle erst mit g8,geplant g8,Zutat Player | Zutat TailorBench | Zutat Workbench
 Ash_Spear_Metal,Metal Spear,Range Weapon,ohne Quelle,Rezept Workbench (Zutat fehlt: Ash_Iron_Ingot),Art Range Weapon | Halten BP_Holdable_Spear
 Ash_Spear_Wood,Wooden Spear,Range Weapon,ok,Rezept Player,Art Range Weapon | Halten BP_Holdable_Spear
 Ash_StaminaPotion_2,Stamina Potion,Food,ohne Quelle,,Art Food | Halten BP_AshEdible_StaminaPotion_2
@@ -442,9 +442,9 @@ Ash_Wood,Wood,Other,ok,"Händler | Welt-BP BPC_ItemRefinery,BP_Environmental_Tre
 Ash_Wood_Ash,Ash Wood,Other,Quelle erst mit g1,geplant g1,Zutat Player | Zutat Workbench
 Ash_Wood_Oak,Oak Wood,Other,Quelle erst mit g1,geplant g1,Zutat Player | Zutat Repair | Zutat Workbench
 Ash_Wool,Wool,Other,Quelle erst mit g8,geplant g8,Zutat TailorBench
-Axe,Axe,Range Weapon,ok,Händler | Spawner Common | Spawner LootBox | Spawner ToolBox | Spawner Weapons | geplant g1,"Art Range Weapon | BP BP_Recycler,DT_Missions | Halten BP_Holdable_MeeleWeapon_Harvestable_Axe"
+Axe,Axe,Range Weapon,Quelle erst mit g1,geplant g1,"Art Range Weapon | BP BP_Recycler,DT_Missions | Halten BP_Holdable_MeeleWeapon_Harvestable_Axe"
 Backpack,Backpack,Armor,ohne Quelle,,"Art Armor | BP BPC_PlayerInventoryComponent,BP_CharacterView,BP_LobbyPod"
-Bandage,Bandage,Food,ok,Händler,Art Food | BP BP_Recycler | Halten BP_Holdable_Edible_Bandage
+Bandage,Bandage,Food,ohne Quelle,,Art Food | BP BP_Recycler | Halten BP_Holdable_Edible_Bandage
 Bandana,Bandana,Armor,ohne Quelle,,Art Armor
 Barrel_Silencer,Silencer,Range Weapon Attachment,ohne Quelle,,Art Range Weapon Attachment
 Bed,Bed,Other,ok,Rezept Player,Halten BP_Holdable_Building
@@ -453,7 +453,7 @@ BlackJacket,Black Jacket,Armor,ohne Quelle,,Art Armor
 BlackJeans,Black Jeans,Armor,ohne Quelle,,Art Armor
 BlackShorts,Black Shorts,Armor,ohne Quelle,,Art Armor
 Bow,Wooden Bow,Range Weapon,ohne Quelle,,Art Range Weapon | BP BP_Recycler | Halten BP_Holdable_RangeWeapon_Bow
-Bread,Bread,Food,ok,Händler,Art Food | Halten BP_Holdable_Edible_Food_Bread
+Bread,Bread,Food,ohne Quelle,,Art Food | Halten BP_Holdable_Edible_Food_Bread
 BrownMushroom,Brown Mushroom,Food,ohne Quelle,,Art Food | Halten BP_Holdable_Edible_Food_BrownMushroom
 BuildingPlan,Building Plan,Other,ohne Quelle,,Halten BP_Holdable_BuildingPlan
 BulletproofVest,Tactical Vest,Armor,ohne Quelle,,Art Armor
@@ -467,12 +467,12 @@ Campfire,Campfire,Other,ok,Rezept Player,Halten BP_Holdable_Building
 Candle,Candle,Other,ok,Rezept Workbench,Halten BP_Holdable_Building
 Cap,Cloth Cap,Armor,ohne Quelle,,Art Armor
 Carpet,Carpet,Other,ok,Rezept Workbench,Halten BP_Holdable_Building
-Carrot,Carrot,Food,ok,Händler | Welt-BP BP_Harvestable_Carrot,Art Food | BP BP_Harvestable_Carrot | Halten BP_Holdable_Edible_Food_Carrot
-CarrotSeeds,Carrot Seeds,Other,ok,Händler,Halten BP_Holdable_Building
+Carrot,Carrot,Food,prüfen (nur BP-Hinweis oder geplant),Welt-BP BP_Harvestable_Carrot,Art Food | BP BP_Harvestable_Carrot | Halten BP_Holdable_Edible_Food_Carrot
+CarrotSeeds,Carrot Seeds,Other,ohne Quelle,,Halten BP_Holdable_Building
 Cash,Cash,Other,prüfen (nur BP-Hinweis oder geplant),"Welt-BP BP_AI_HumanRanged,BP_Rafinery_Campfire,BP_Rafinery_Furnace","BP BPC_PlayerInventoryComponent,BP_AI_HumanRanged,BP_Rafinery_Campfire"
 ChickenCoop,Chicken Coop,Other,ok,Rezept Building,Halten BP_Holdable_Building
 ChocolateBar,Chocolate Bar,Food,ohne Quelle,,Art Food | Halten BP_Holdable_Edible_Food_ChocolateBar
-Cloth,Cloth,Other,prüfen (nur BP-Hinweis oder geplant),Händler,BP BP_Recycler
+Cloth,Cloth,Other,ohne Quelle,,BP BP_Recycler
 ClothShirt,Cloth Shirt,Armor,ohne Quelle,,Art Armor
 Codelock,Codelock,Other,ok,Rezept Player,"BP BP_BigChest,BP_Chest,BP_Ghost_Codelock | Halten BP_Holdable_Building"
 CookedChickenMeat,Cooked Chicken Meat,Food,ohne Quelle,,Art Food | Halten BP_Holdable_Edible_Food_CookedChicken
@@ -548,20 +548,20 @@ Spear,Spear,Range Weapon,ohne Quelle,,"Art Range Weapon | BP BP_Recycler,BP_Thro
 Stairs,Stairs,Other,ok,Rezept Building,Halten BP_Holdable_Building
 StairsCurved,Curved Stairs,Other,ok,Rezept Building,Halten BP_Holdable_Building
 StaticTorch,Static Torch Stick,Range Weapon,ok,Rezept Building,Art Range Weapon | Halten BP_Holdable_Building
-Stone,Stone,Other,ohne Nutzen,Händler,
-StoneDoorFrame,Wooden Door Frame,Other,ok,Rezept Building,Halten BP_Holdable_Building
-StoneFloor,Wooden Floor,Other,ok,Rezept Building,Halten BP_Holdable_Building
-StoneFloorAngled,Wooden Angled Floor,Other,ok,Rezept Building,Halten BP_Holdable_Building
-StoneFoundation,Wooden Foundation,Other,ok,Rezept Building,Halten BP_Holdable_Building
-StoneFoundationAngled,Wooden Angled Foundation,Other,ok,Rezept Building,Halten BP_Holdable_Building
-StoneGarageFrame,Wooden Garage Frame,Other,ohne Quelle,,Halten BP_Holdable_Building
-StoneHalfWall,Wooden Wall,Other,ok,Rezept Building,Halten BP_Holdable_Building
+Stone,Stone,Other,weder Quelle noch Nutzen,,
+StoneDoorFrame,Stone Door Frame,Other,ok,Rezept Building,Halten BP_Holdable_Building
+StoneFloor,Stone Floor,Other,ok,Rezept Building,Halten BP_Holdable_Building
+StoneFloorAngled,Stone Angled Floor,Other,ok,Rezept Building,Halten BP_Holdable_Building
+StoneFoundation,Stone Foundation,Other,ok,Rezept Building,Halten BP_Holdable_Building
+StoneFoundationAngled,Stone Angled Foundation,Other,ok,Rezept Building,Halten BP_Holdable_Building
+StoneGarageFrame,Stone Garage Frame,Other,ohne Quelle,,Halten BP_Holdable_Building
+StoneHalfWall,Stone Half Wall,Other,ok,Rezept Building,Halten BP_Holdable_Building
 StoneRoof,Stone Roof,Other,ohne Quelle,,Halten BP_Holdable_Building
-StoneStairs,Stairs,Other,ok,Rezept Building,Halten BP_Holdable_Building
-StoneStairsCurved,Curved Stairs,Other,ok,Rezept Building,Halten BP_Holdable_Building
-StoneWall,Wooden Wall,Other,ok,Rezept Building,Halten BP_Holdable_Building
-StoneWallEdge,Wooden Wall Edge,Other,ok,Rezept Building,Halten BP_Holdable_Building
-StoneWindowFrame,Wooden Window Frame,Other,ok,Rezept Building,Halten BP_Holdable_Building
+StoneStairs,Stone Stairs,Other,ok,Rezept Building,Halten BP_Holdable_Building
+StoneStairsCurved,Curved Stone Stairs,Other,ok,Rezept Building,Halten BP_Holdable_Building
+StoneWall,Stone Wall,Other,ok,Rezept Building,Halten BP_Holdable_Building
+StoneWallEdge,Stone Wall Edge,Other,ok,Rezept Building,Halten BP_Holdable_Building
+StoneWindowFrame,Stone Window Frame,Other,ok,Rezept Building,Halten BP_Holdable_Building
 StorageChest,Storage Chest,Range Weapon,ok,Rezept Building,Art Range Weapon | Halten BP_Holdable_Building
 Sweater,Sweater,Armor,ohne Quelle,,Art Armor
 Sword,Sword,Melee Weapon,ohne Quelle,,Art Melee Weapon | BP BP_Recycler | Halten BP_HoldableMeleeWeapon_Sword
@@ -579,11 +579,11 @@ WinterMilitaryHelmet,Winter Military Helmet,Armor,ohne Quelle,,Art Armor
 WinterMilitaryJacket,Winter Military Jacket,Armor,ohne Quelle,,Art Armor
 WinterMilitaryJeans,Winter Military Jeans,Armor,ohne Quelle,,Art Armor
 WinterMilitaryVest,Camo Military Vest,Armor,ohne Quelle,,Art Armor
-Wood,Wood,Other,ohne Nutzen,Händler,
+Wood,Wood,Other,weder Quelle noch Nutzen,,
 WoodenChair,Wooden Chair,Other,ok,Rezept Workbench,Halten BP_Holdable_Building
 WoodenGate,Wooden Gate,Other,ok,Rezept Building,Halten BP_Holdable_Building
-WoodenHalfWall,Wooden Wall,Other,ok,Rezept Building,Halten BP_Holdable_Building
-WoodenPlank,Wooden Plank,Other,prüfen (nur BP-Hinweis oder geplant),Händler,BP BP_Recycler
+WoodenHalfWall,Wooden Half Wall,Other,ok,Rezept Building,Halten BP_Holdable_Building
+WoodenPlank,Wooden Plank,Other,ohne Quelle,,BP BP_Recycler
 WoodenStick,Wooden Stick,Other,ohne Quelle,,BP BP_Recycler
 WoodenTable,Wooden Table,Other,ok,Rezept Workbench,Halten BP_Holdable_Building
 WoodenWall,Wooden Wall,Other,ok,Rezept Building,Halten BP_Holdable_Building

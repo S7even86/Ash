@@ -226,3 +226,15 @@ Nicht prüfbar: Bild, Ton, Maus/Tasten im Play.
 - Neu A18 (Kritisch bei Weitergabe): Cheat-Fenster W_InputInfo/W_Testing_ItemInfo („GIVE ITEM“) vom BP_PlayerController über Tastenereignisse I/P erreichbar; Server-Aufruf „Inv Linker Add Item Cheating“, Wirt immer, Gast mit „Allow Client Cheating“.
 - Neu A19 (Mittel): Preise widersprechen sich in beide Richtungen; ein Preisskript nötig.
 - Neu A20 (Mittel, Vermutung): Abriss-Beutel wird vermutlich nicht gespeichert.
+
+## Runde 2 (07.11. vormittags, nach den Entscheidungen von S7even)
+Entscheidungen auf der Seite [QA-Entscheidungen](https://claude.ai/artifact/P9hn1nj9UcU4xN6QeDSfvT) (`docs/analysis/2026-11-07-qa-entscheidungen.html`): C1 angeklicktes Fach, C5 bleibt (F wirkt je Fenster), C6 Shift+G, C4 nur Workbench/Anvil/Tailor's Bench, B4 Planke nur an der Workbench 1 Holz → 1, B3 Steinbeil statt Paket-Axt, B11 Codeschloss bleibt, A7 vor dem Tester-Build.
+
+**Gebaut**
+- H:\ASH 04e295c (Tabellen, `qa_tabellen.py --runde2`): B4 (Handrezept Planke raus, Werkbank-Handrezept 7 Holz + 2 Stein statt Planken, sonst Henne-Ei), B3 (Händler, vier Spawner, Handrezept Axe), C21 (zwölf Steinteile hießen „Wooden …“, Zäune I/II/III), Preise nach Regel neu (49 Verkaufspreise, Planke 1, drei Planken 11).
+- H:\ASH 1169a28 (Oberfläche): C1 `W_Inventory.AshPickHover/AshUsePick` + Bild `W_ItemSlot.AshPick`; C6 `AshKey`; C19 `AshChestName` (Build ID der Bau-Komponente); C4 `AshRepOk/AshRepVis`, `AshRepairSel` gesperrt; C2 `W_Crafting.AshReserved/AshCanMake/AshClampAmt` (vorher prüfte Craft nur die letzte Zutat); C3 `AshRepCostCalc/Tick`, `AshAskRepAll`, `AshDoYes` Fall 3; C22 `W_CraftingQueue.AshRepCheck`; C10 `AshRExtra/AshRDmgSet/AshRFoodSet` (Klassenwerte der Halteklasse); C20; C9 `W_InventoryHUD.AshTabStep` ohne Social; C17 `IMC_Default` ohne X/N/L; C8 Vorgabetext `W_ShortNotification`.
+- `sinn_pruefung.py`: Händler-Quelle über die Spalte Item ID statt jede Zelle.
+
+**Geprüft im Play** (`qa_r2.py`, Spielstände vorher gesichert und Byte-gleich zurück): C1 Knopf nimmt das angeklickte Fach, Rand wandert mit; C2 12 eingeplant, zweites All blockiert; C10 Steinbeil Damage 30, Verband Health +40. Übrige Punkte nur im Handtest 12–21.
+
+**Offen**: A7 braucht einen Nahkampf-Banditen (im Paket nur `BP_AI_HumanRanged`), eigenes Kapitel vor dem Tester-Build; C7, C8 (HUD-Umbau), C9 Hinweisseiten, C11, C16, Tasten O/K/T für U4b; C15 bleibt nach Entscheidung aus dem U4a-Handtest.

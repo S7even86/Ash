@@ -34,6 +34,22 @@ SETZEN = {  # Tabelle: {Zeile: {Spalte: Wert oder Funktion(alt)->neu}}
                            "Armor Properties": lambda a: a.replace("Armor Protection Percent=10.000000", "Armor Protection Percent=0.000000")}
                        for b in ("Ash_Backpack", "Ash_Bag_Cloth")}},
 }
+if "--runde2" in sys.argv:  # S7even 07.11. (Seite QA-Entscheidungen): B4 Planke nur an der Werkbank 1:1, B3 Paket-Axt -> Steinbeil, C21 Namen
+    STEIN = {"StoneWall": "Stone Wall", "StoneFloor": "Stone Floor", "StoneFoundation": "Stone Foundation", "StoneWallEdge": "Stone Wall Edge",
+             "StoneDoorFrame": "Stone Door Frame", "StoneStairs": "Stone Stairs", "StoneStairsCurved": "Curved Stone Stairs",
+             "StoneWindowFrame": "Stone Window Frame", "StoneFoundationAngled": "Stone Angled Foundation", "StoneFloorAngled": "Stone Angled Floor",
+             "StoneHalfWall": "Stone Half Wall", "StoneGarageFrame": "Stone Garage Frame", "WoodenHalfWall": "Wooden Half Wall",
+             **{f"Ash_Farm_Fence_Large_00{i}": f"Large Fence {r}" for i, r in ((1, "I"), (2, "II"), (3, "III"))},
+             **{f"Ash_Farm_Fence_Short_00{i}": f"Short Fence {r}" for i, r in ((1, "I"), (2, "II"))}}
+    hatchet = lambda sp: {"Axe": {sp: "Ash_Hatchet_Stone"}}
+    RAUS = {"DT_Crafting_Player": ["WoodenPlank", "Axe"]}
+    SETZEN = {
+        "DT_Crafting_Workbench": {"Ash_Plank": {"Recipe Items": lambda a: a.replace('ID="Ash_Wood",Amount=2', 'ID="Ash_Wood",Amount=1')}},
+        "DT_Crafting_Player": {"Workbench": {"Recipe Items": lambda a: re.sub(r'\(ID="Ash_Plank",[^)]*\),?', "", a.replace('ID="Ash_Wood",Amount=1', 'ID="Ash_Wood",Amount=7'))}},
+        "DT_ShopList": hatchet("Item ID"),
+        **{f"DT_ItemSpawner_{s}": hatchet("ID") for s in ("Common", "LootBox", "ToolBox", "Weapons")},
+        "DT_ItemData": {k: {"Name": v} for k, v in STEIN.items()},
+    }
 REZEPTE = sorted({a.rsplit("/", 1)[1].split(".")[0] for a in EAL.list_assets(P, recursive=False) if "DT_Crafting_" in a and "Repair" not in a})
 ALLE = sorted(set(RAUS) | set(SETZEN) | set(REZEPTE) | {"DT_ItemData", "DT_ShopList"})
 

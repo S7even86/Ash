@@ -1,0 +1,74 @@
+<title>QA-Entscheidungen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#f3f2ef; --card:#fbfaf8; --fg:#23211e; --muted:#6c675f; --line:#dcd8d0; --ember:#b4532a;
+  --f-display:"Spectral",Georgia,serif; --f-body:"Source Sans 3",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732; --ember:#e07a4c; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1917; --card:#22211e; --fg:#ece8e1; --muted:#a39d93; --line:#3a3732; --ember:#e07a4c; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 64px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+main{max-width:860px;margin:0 auto;display:grid;gap:18px}
+h1{font:700 1.8rem/1.15 var(--f-display);margin:0;text-wrap:balance}
+p{margin:0;max-width:68ch}
+.stats{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5;border-bottom:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:8px}
+.card.done{border-left:4px solid var(--ember)}
+.card h3{margin:0;font:600 1.02rem/1.3 var(--f-body)}
+.txt{font-size:.95rem;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 .92rem var(--f-body);cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:7px 12px;min-height:38px;text-align:left}
+button.on{background:var(--ember);border-color:var(--ember);color:var(--card)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+textarea{width:100%;box-sizing:border-box;min-height:2.3em;resize:vertical;font:inherit;font-size:.92rem;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+#status{font-size:.88rem;color:var(--muted)}
+</style>
+<main>
+  <h1>QA-Entscheidungen</h1>
+  <p>Acht offene Fragen aus der QA-Prüfung vom 07.11. Je Frage eine Antwort antippen, bei Bedarf eine Notiz. Die Kürzel in Klammern verweisen auf den Bericht.</p>
+  <p id="status">Speicher wird verbunden …</p>
+  <div class="stats" id="stats"></div>
+  <div id="list" style="display:grid;gap:10px"></div>
+</main>
+<script>
+const Q=[
+["c1","Rucksack-Knöpfe (C1)","Drop, Destroy und Repair wirken heute auf das Fach, über das die Maus zuletzt gefahren ist. Auf dem Weg zum Knopf überfährt sie andere Fächer und trifft das falsche. Die Tasten G und Entf bleiben in jedem Fall beim überfahrenen Fach.",["Angeklicktes Fach, goldener Rand","So lassen"]],
+["c5","Taste F (C5)","F schaltet das Licht und sortiert im Inventar bzw. heftet an. Doppelt belegt.",["F nur Licht, Sortieren/Anheften auf andere Taste","So lassen"]],
+["c6","Alles einlagern an der Kiste (C6)","„Alles einlagern“ hat an der Kiste keine Taste.",["Shift+G","Keine Taste nötig"]],
+["c4","Reparieren (C4)","Repair geht heute an jeder Station, auch am Lagerfeuer oder Kochtopf.",["Nur Workbench, Anvil, Tailor's Bench","An jeder Station"]],
+["b4","Planken von Hand (B4)","Von Hand und an der Workbench gelten unterschiedliche Mengen für Wooden Plank.",["1 Wood → 3 Plank","2 Wood → 1 Plank wie an der Workbench"]],
+["b3","Paket-Axt (B3)","Die Axt aus dem Grundpaket liegt beim Trader und in Kisten, passt aber nicht in die Werkzeugleiter.",["Durch Stone Hatchet ersetzen","Behalten"]],
+["b11","Codeschloss (B11)","Das Codeschloss stammt aus dem Grundpaket. Truhen lassen sich damit sperren, ein eigenes Ash-Schloss gibt es noch nicht.",["Behalten, bis es ein Ash-Schloss gibt","Entfernen"]],
+["a7","Gewehr-Gegner (A7)","Auf L_AshWorld stehen Gegner mit Gewehren aus dem Grundpaket. Passt nicht zum Stil.",["Vor dem Tester-Build gegen Nahkampf-Banditen tauschen","Lassen"]],
+];
+const st={}; let db=null;
+const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};
+function render(){
+  const list=document.getElementById("list"); list.innerHTML="";
+  Q.forEach(([id,titel,warum,opts],i)=>{
+    const s=st[id]||{}; const c=el("article","card"+(s.wahl?" done":""));
+    c.append(el("h3",null,(i+1)+". "+titel), el("p","txt",warum));
+    const row=el("div","row");
+    for(const o of opts){const b=el("button",s.wahl===o?"on":"",o); b.disabled=!db; b.setAttribute("aria-pressed",s.wahl===o); b.onclick=()=>save(id,{wahl:o}); row.append(b);}
+    const ta=el("textarea"); ta.placeholder="Notiz (optional)"; ta.value=s.notiz||""; ta.disabled=!db; ta.onchange=()=>save(id,{notiz:ta.value.trim()});
+    c.append(row,ta); list.append(c);
+  });
+  const n=Q.filter(([id])=>st[id]?.wahl).length;
+  document.getElementById("stats").textContent=n+" von "+Q.length+" entschieden";
+}
+async function save(id,patch){ st[id]={...(st[id]||{}),...patch,zeit:new Date().toISOString()}; render();
+  try{await db.collection("entscheidungen").doc(id).set(st[id]); setStatus("Gespeichert.");}catch(e){setStatus("Nicht gespeichert: "+(e?.message||e));} }
+function setStatus(t){document.getElementById("status").textContent=t;}
+render();
+(async()=>{
+  const t=setTimeout(()=>setStatus("Speicher antwortet nicht. Seite neu öffnen."),10000);
+  db=await window.claude?.use?.("db").catch(()=>null);
+  if(!db){clearTimeout(t);setStatus("Kein Speicher in dieser Ansicht. Bitte auf claude.ai angemeldet öffnen.");return;}
+  db.collection("entscheidungen").onSnapshot(q=>{clearTimeout(t);setStatus("Bereit. Antworten werden sofort gespeichert.");for(const d of q.docs) st[d.id]=d.data(); render();},e=>setStatus("Speicher-Fehler: "+(e?.message||e)));
+})();
+</script>

@@ -36,8 +36,7 @@ for p in glob.glob(NEU + "DT_ItemSpawner_*.csv"):
         if float(r.get("Chance") or 1) > 0 and int(r.get("Maximum Spawn Amount") or 1) > 0:
             quelle[r["ID"]].add("Spawner " + os.path.basename(p)[15:-4])
 for r in rows(NEU + "DT_ShopList.csv"):
-    for k, v in r.items():
-        if v in items: quelle[v].add("Händler")
+    quelle[r["Item ID"]].add("Händler")
 quelle["Ash_Torch"].add("Start")  # u3_start.py: eine Fackel
 
 # Geplant (U6a/U6b): jede bekannte ID im Text von u6a_welt.csv
