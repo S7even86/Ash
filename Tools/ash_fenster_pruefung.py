@@ -110,6 +110,8 @@ STEPS = [
     ("C", "Alt-Teilen auf denselben Stapel legt eins dazu", "amt(unreal.ash_s[1]) == 2 and amt(unreal.ash_s[0]) == (unreal.ash_s[2] - 1) // 2 - 1"),
     ("P", 'a, e1, n, e2 = unreal.ash_s; inv.call_method("SERVER Swap Items", (e1, inv, a, inv)); inv.call_method("SERVER Swap Items", (e2, inv, a, inv))'),
     ("C", "Ziehen auf denselben Gegenstand legt zusammen", "amt(unreal.ash_s[0]) == unreal.ash_s[2] and amt(unreal.ash_s[1]) == 0 and amt(unreal.ash_s[3]) == 0"),
+    ("K", "Tab"), ("P", 'inv.call_method("Add Item or Drop", ("Ash_Cloth_Linen_Body", 1, unreal.Vector(0, 0, 0))); i = [k for k in range(len(inv.get_editor_property("Inventory"))) if "Ash_Cloth_Linen_Body" in inv.get_editor_property("Inventory")[k].export_text()][0]; unreal.ash_a = (i, amt(i)); wi.call_method("AshUseOwn", (wi.call_method("Get Slot", (i,)),))'),
+    ("C", "Doppelklick-Weg: Linen Shirt wird angezogen", "amt(unreal.ash_a[0]) == 0"), ("K", "Tab"),
 ]
 
 

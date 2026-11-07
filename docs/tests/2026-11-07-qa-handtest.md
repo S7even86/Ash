@@ -102,3 +102,14 @@ Nach der zweiten Runde: passt 31, falsch 4 (4, 14, 18, 22), später 1 (29). Punk
 ### Entscheidungen S7even (08.11.)
 - **4:** Sticks bleiben unverkäuflich, „sonst wird das so einfach, Geld zu bekommen“. Kein Umbau, Punkt erledigt.
 - **Kleidung:** Soll an der Tailor's Bench repariert werden. Stand heute: Kleidung nutzt sich nicht ab. Getragene Teile stehen nur als Name in den Kleidungsplätzen, ohne Haltbarkeit, und nichts zieht ihnen etwas ab. Reparieren braucht also zuerst Abnutzung.
+
+### Maustasten (S7even 08.11., H:\ASH 416e71d), Nachtest-Punkt 39
+- Rechtsklick bleibt das Menü.
+- Neu: Doppelklick links auf ein Rucksackfach rüstet aus oder benutzt, wie Enter (nur eigene Gegenstände, nicht in der Kiste). Kleidung wird angezogen. Essen isst „Use“ auch per Enter nicht sofort.
+- Übertragen bleibt Shift+Klick, Teilen Shift/Alt + Ziehen.
+- Pausenmenü: „Change Viewport“ fällt weg, neuer Eintrag Hilfe, eingetragen im U4b-Plan Schritt 5.
+- Prüfskript: 39 Prüfungen, 39/39.
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 39 | Rucksack | Linen Shirt oder anderes Kleidungsstück doppelt anklicken | wird angezogen, Fach leer |
