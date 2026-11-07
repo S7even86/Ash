@@ -84,7 +84,7 @@ Spalten: `bereich`, `ash_widget`, `vorgabe`, `schritt`, `ersetzt_umps`, `umps_qu
   - Unten im Band die Gruppe aus `GameState.PlayerArray`, einladen über das Steam-Overlay.
   - Chip „Spiel läuft weiter“.
   - Den leeren `LaunchURL`-Knoten aus 623b49d entfernen.
-  - **S7even 08.11.:** „Change Viewport“ (Paket-Eintrag) fällt weg. Neu ein Eintrag **Hilfe**: ein Tutorial zum Durchklicken über viele Bereiche, schön sortiert (S7even 08.11.), z. B. Bewegung, Kampf, Fenster und Tasten, Herstellen, Bauen, Reparieren, Händler, Koop. Je Bereich Seiten mit Bild und kurzem Text, vor/zurück.
+  - **S7even 08.11.:** „Change Viewport“ (Paket-Eintrag) fällt weg. Neu ein Eintrag **Hilfe**: ein Tutorial zum Durchklicken über viele Bereiche, schön sortiert (S7even 08.11.), z. B. Bewegung, Kampf, Fenster und Tasten, Herstellen, Bauen, Reparieren, Händler, Koop. Je Bereich Seiten mit Bild und kurzem Text, vor/zurück. Rucksack-Seite mit der Tastenliste aus dem QA-Handtest (Doppelklick/Enter benutzen, Rechtsklick Menü, Shift+Klick übertragen, Shift/Alt+Ziehen teilen, G, Shift+G, Del, F, T, Q/E, Esc; S7even 08.11.).
 - Prüfung: Esc öffnet und schließt. Beim Host fragt „Hauptmenü“ nach und sagt, dass die Welt für alle endet. Der Gast sieht „Speichern“ gedimmt. Zwei Fenster.
 - Commit: `s7games/Ash`.
 
