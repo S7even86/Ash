@@ -87,3 +87,14 @@ Nach der zweiten Runde: passt 31, falsch 4 (4, 14, 18, 22), später 1 (29). Punk
   - 14: An der Tailor's Bench sollen sich keine Werkzeuge reparieren lassen.
   - 18: Die Reparatur bricht ab, aber es erscheint keine Meldung.
   - 22: Unverändert, wird zusammen mit den Maustasten besprochen.
+
+### Behoben am 08.11. (H:\ASH bf88659), Nachtest-Punkte 37 und 38
+- **14:** Reparieren geht nur noch an Workbench und Anvil, nicht mehr an der Tailor's Bench. Kleidung hat noch keine Reparatur-Rezepte, dort gab es nur Werkzeuge.
+- **18:** Die Meldung „Repair cancelled“ wurde gesendet, lag aber unter dem offenen Fenster. Der Meldungsbereich liegt jetzt zuoberst. Das gilt für alle Meldungen bei offenem Fenster.
+- **4:** Nicht geändert, wartet auf eine Entscheidung. Sticks sind nicht verkaufbar, weil der Händler nur Dinge mit Verkaufspreis über 0 anzeigt. Jeder Preis ab 1 brächte Gewinn: 1 Wood kostet 3, ergibt 4 Sticks.
+- **Prüfskript:** 38 Prüfungen, 38/38 (dazu Tailor's Bench ohne Reparatur, Anvil mit Reparatur, Abbruch-Meldung über dem Fenster).
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 37 | Platz 6 und 8 | Tailor's Bench mit E öffnen, dann Anvil | Tailor's Bench: kein Repair. Anvil: Repair da |
+| 38 | Platz 12 Workbench | Beschädigtes Werkzeug reparieren, während der Wartezeit verschieben | Meldung „Repair cancelled“ oben rechts über dem Fenster |
