@@ -34,3 +34,4 @@ Projekt H:\ASH, Karte `L_AshTests`, Platz 12 „QA“ hinter Platz 11 (Händler,
 | 27 | überall | M, dann Q/E, Esc | Reiter wechseln, Esc schließt |
 | 28 | Platz 11 | Campfire mit E | frei erreichbar, öffnet |
 | 29 | überall | Esc in Inventar, Crafting, Kiste, Trader, Karte; ohne Fenster | schließt jedes Fenster; sonst Pausenmenü |
+| 30 | Inventar | Rechtsklick-Menü: Esc; Del + Esc; Del + Enter | Esc schließt nur das Menü; Del fragt, Enter zerstört dieses Teil |
