@@ -75,6 +75,10 @@ const P=[
 ["q23","Platz 7 oder 8: Kiste, Taste H","Kiste mit E öffnen, ein Teil im Backpack haben, das auch in der Kiste liegt, und H drücken.","Nur gleiche Teile wandern in die Kiste (Stack same). Vorher lagerte H alles ein."],
 ["q24","Platz 12 Workbench: Shift+R","Workbench öffnen, abgenutztes Teil im Backpack, Shift+R drücken.","Rückfrage „Repair all damaged items? …“ (Enter ja, Esc nein). Vorher fragte Repair all „Drop all“ und hätte alles fallen lassen. Der Knopf zeigt „Shift R“."],
 ["q25","Von Hand: Menge per Taste","Tab › Crafting, Wooden Stick wählen. Nacheinander +, -, 0, A drücken (auch Ziffernblock), dann im Suchfeld oben links tippen.","+ und - ändern die Menge um 1, 0 setzt 10, A setzt „All“, C leert die Warteschlange. Beim Tippen im Suchfeld wirken diese Tasten und Q/E nicht."],
+["q26","Überall: Chat ohne Text (Fenster-Prüfung)","Enter drücken (Chatfeld unten links öffnet sich), gleich noch einmal Enter. Dann Enter und Esc. Danach Tab und W/A/S/D.","Das Chatfeld schließt sich beide Male wieder. Tab öffnet das Inventar, Laufen geht. Vorher blieb das Feld offen und schluckte alle Tasten."],
+["q27","Überall: Karte mit M","M drücken, dann Q und E, dann Esc.","Q und E wechseln die Reiter (Questlog, Inventory …), Esc schließt. Vorher wirkten auf der mit M geöffneten Karte keine Tasten."],
+["q28","Platz 11: Campfire","Zum Campfire in Platz 11 gehen und E drücken.","Das Feuer steht frei neben dem Kletterblock und öffnet sich. Vorher stand es im Block aus Platz 10 und war nicht erreichbar."],
+["q29","Überall: Esc in Fenstern","Nacheinander Tab, Crafting, eine Kiste, den Trader (E halten) und die Karte öffnen und jeweils Esc drücken.","Esc schließt jedes Fenster; ohne Fenster öffnet Esc das Pausenmenü. (Esc ließ sich im Editor-Play nicht prüfen, weil Esc dort Play beendet.)"],
 ];
 const st={}; let db=null;
 const el=(t,c,x)=>{const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e;};

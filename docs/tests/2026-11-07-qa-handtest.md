@@ -30,3 +30,7 @@ Projekt H:\ASH, Karte `L_AshTests`, Platz 12 „QA“ hinter Platz 11 (Händler,
 | 23 | Platz 7/8 Kiste | H mit gleichem Teil im Backpack | nur Gleiches wandert in die Kiste |
 | 24 | Platz 12 Workbench | Shift+R | Rückfrage „Repair all …“, nicht „Drop all“ |
 | 25 | von Hand | +, -, 0, A, dann im Suchfeld tippen | Menge ±1, 10, All; beim Tippen keine Tasten |
+| 26 | überall | Enter, Enter; Enter, Esc; dann Tab, WASD | Chatfeld schließt, Tab und Laufen gehen |
+| 27 | überall | M, dann Q/E, Esc | Reiter wechseln, Esc schließt |
+| 28 | Platz 11 | Campfire mit E | frei erreichbar, öffnet |
+| 29 | überall | Esc in Inventar, Crafting, Kiste, Trader, Karte; ohne Fenster | schließt jedes Fenster; sonst Pausenmenü |
