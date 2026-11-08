@@ -1,0 +1,857 @@
+# U4b Schritt 3: Ash-Hauptmenü in H:\ASH (Band, Einträge, Szene, Verdrahtung über W_LobbyMenu als Hülle).
+# Aufruf je Abschnitt (kein Play, Oberfläche Englisch):
+#   ue_remote.py "G:/Game/Tools/u4b_menue.py <abschnitt>" --project Ash --timeout 300
+#   lesen   nur lesen: Widget-Baum W_LobbyMenu, W_Credits, Schriften, Schriftgrößen der U4a-Fenster
+import sys
+import unreal
+from editor_toolset.toolsets.blueprint import BlueprintTools as BT
+from toolset_registry import tool_raising_exceptions
+
+TAG = "Ash menue:"
+ABSCHNITT = sys.argv[1] if len(sys.argv) > 1 else "lesen"
+if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
+    raise RuntimeError("Play läuft")
+eal = unreal.EditorAssetLibrary
+ar = unreal.AssetRegistryHelpers.get_asset_registry()
+
+
+def baum(pfad):
+    """Alle Widgets eines Widget-Blueprints: (Name, Klasse, Eltern, Sichtbarkeit)."""
+    unreal.load_asset(pfad)
+    name = pfad.rsplit("/", 1)[1]
+    wt = unreal.find_object(None, f"{pfad}.{name}:WidgetTree")
+    out = []
+    for w in unreal.ObjectIterator(unreal.Widget):
+        if w.get_outer() == wt:
+            sl = w.get_editor_property("slot")
+            par = sl.get_outer().get_name() if sl else "-"
+            out.append((w.get_name(), w.get_class().get_name(), par, str(w.get_editor_property("visibility")).split(".")[-1]))
+    return out
+
+
+if ABSCHNITT == "lesen":
+    for e in baum("/Game/Ash/UI/Lobby/W_LobbyMenu"):
+        print(TAG, "LobbyMenu", e)
+    for a in ar.get_assets_by_path("/Game/Ash/UI", recursive=True):
+        n = str(a.asset_name)
+        if "Credit" in n or n in ("W_Crafting", "W_InventoryHUD", "W_AshCraftHeader"):
+            print(TAG, "Asset", a.package_name, a.asset_class_path.asset_name)
+    for f in ("F_AshCinzel", "F_AshOswald", "F_AshSourceSans"):
+        cf = unreal.load_asset(f"/Game/Ash/UI/Style/{f}").get_editor_property("composite_font").export_text()
+        print(TAG, f, cf[:400])
+    for t in ("T_AshMenuLogo",):
+        print(TAG, t, eal.does_asset_exist(f"/Game/Ash/UI/Menus/{t}"))
+    # Schriftgrößen der U4a-Fenster (Vergleich mit der Fenster-Vorgabe)
+    for p in ("/Game/Ash/UI/W_Crafting", "/Game/Ash/UI/W_AshCraftHeader"):
+        if not eal.does_asset_exist(p):
+            continue
+        unreal.load_asset(p)
+        wt = unreal.find_object(None, f"{p}.{p.rsplit('/', 1)[1]}:WidgetTree")
+        for w in unreal.ObjectIterator(unreal.TextBlock):
+            if w.get_outer() == wt:
+                fi = w.get_editor_property("font")
+                fo = fi.get_editor_property("font_object")
+                print(TAG, p.rsplit("/", 1)[1], w.get_name(), repr(str(w.get_editor_property("text")))[:30],
+                      fo.get_name() if fo else None, fi.get_editor_property("typeface_font_name"), fi.get_editor_property("size"),
+                      fi.get_editor_property("letter_spacing"))
+
+
+# ===================== Bau-Helfer =====================
+import json
+MENUS = "/Game/Ash/UI/Menus"
+STYLE = "/Game/Ash/UI/Style"
+LOBBY = "/Game/Ash/UI/Lobby/W_LobbyMenu"
+P_ITEM, P_BAND, P_SZENE, P_MAIN = (f"{MENUS}/WBP_AshMenuItem", f"{MENUS}/WBP_AshMenuBand",
+                                   f"{MENUS}/WBP_AshMenuSzene", f"{MENUS}/WBP_AshMainMenu")
+P_CREDITS = "/Game/Ash/UI/Lobby/W_Credits"
+tools = unreal.AssetToolsHelpers.get_asset_tools()
+mel = unreal.MaterialEditingLibrary
+bel = unreal.BlueprintEditorLibrary
+meine = []   # eigene Pakete, die am Ende des Abschnitts gespeichert werden
+
+TX = {  # Texte aus Tools/ash_tables/ash_ui_strings.csv (Spalte de)
+    "me_continue": "Weiterspielen", "me_new": "Neues Spiel", "me_load": "Laden", "me_coop": "Koop beitreten",
+    "me_settings": "Einstellungen", "me_quit": "Beenden", "me_title": "ASH", "me_subtitle": "Arbeitstitel · Slice 0.1",
+    "me_version": "Slice 0.1 · Unreal Engine 5.8", "me_choose": "Wählen", "me_nosave": "kein Spielstand",
+    "me_quit_ask": "Das Spiel beenden?", "me_yes": "Ja", "me_cancel": "Abbrechen"}
+EINTRAEGE = ["me_continue", "me_new", "me_load", "me_coop", "me_settings", "me_quit"]
+
+
+def lin(hexc, a=1.0):
+    """'#RRGGBB' (sRGB) + Deckkraft -> LinearColor."""
+    def l(c):
+        c /= 255.0
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = [int(hexc[i:i + 2], 16) for i in (1, 3, 5)]
+    return unreal.LinearColor(l(r), l(g), l(b), a)
+
+
+def reg(tool, **args):
+    """UMG-Werkzeug über die Toolset-Registry (läuft synchron)."""
+    r = unreal.ToolsetRegistry.execute_tool("UMGToolSet.UMGToolSet", tool, json.dumps(args))
+    if str(r.error):
+        raise RuntimeError(f"{tool}: {r.error}")
+    v = json.loads(str(r.get_value_as_json_string()))
+    return json.loads(v) if isinstance(v, str) else v
+
+
+def ref(p):
+    return {"refPath": p}
+
+
+def bp_pfad(p):
+    return f"{p}.{p.rsplit('/', 1)[1]}"
+
+
+def w_(bp, name):
+    return unreal.find_object(None, f"{bp_pfad(bp)}:WidgetTree.{name}")
+
+
+def add(bp, cls, name, parent=None, idx=-1):
+    """Widget anlegen (gibt es den Namen schon, bleibt es stehen); cls = Klassenpfad."""
+    w = w_(bp, name)
+    if w:
+        return w
+    a = dict(widgetBlueprint=ref(bp_pfad(bp)), widgetClass=ref(cls), widgetDisplayName=name, childIndex=idx)
+    if parent:
+        a["parentWidget"] = ref(f"{bp_pfad(bp)}:WidgetTree.{parent}")
+    reg("AddWidget", **a)
+    w = w_(bp, name)
+    if not w:
+        raise RuntimeError(f"{name} nicht angelegt")
+    return w
+
+
+C = {n: f"/Script/UMG.{n}" for n in ("HorizontalBox", "VerticalBox", "Overlay", "SizeBox", "Image", "TextBlock",
+                                      "Border", "Button", "NamedSlot", "ScrollBox")}
+
+
+def slot(w, pad=None, h=None, v=None, fill=None):
+    s = w.get_editor_property("slot")
+    if pad is not None:
+        s.set_editor_property("padding", unreal.Margin(*pad))
+    if h:
+        s.set_editor_property("horizontal_alignment", getattr(unreal.HorizontalAlignment, "H_ALIGN_" + h))
+    if v:
+        s.set_editor_property("vertical_alignment", getattr(unreal.VerticalAlignment, "V_ALIGN_" + v))
+    if fill is not None:
+        sz = s.get_editor_property("size")
+        sz.set_editor_property("size_rule", unreal.SlateSizeRule.FILL if fill else unreal.SlateSizeRule.AUTOMATIC)
+        s.set_editor_property("size", sz)
+
+
+def font(fam, face, size, ls=0, mat=None):
+    fi = unreal.SlateFontInfo()
+    fi.set_editor_property("font_object", unreal.load_asset(f"{STYLE}/{fam}"))
+    fi.set_editor_property("typeface_font_name", face)
+    fi.set_editor_property("size", size)
+    fi.set_editor_property("letter_spacing", ls)
+    if mat:
+        fi.set_editor_property("font_material", unreal.load_asset(mat))
+    return fi
+
+
+SCHATTEN = lin("#000000", 0.9)   # §3b: Versatz (0, 1), #000000 (90 %)
+
+
+def text(w, t, fi, col, upper=False, shadow=None, wrap=False):
+    w.set_editor_property("text", unreal.Text(t))
+    w.set_editor_property("font", fi)
+    w.set_editor_property("color_and_opacity", unreal.SlateColor(specified_color=col))
+    if upper:
+        w.set_editor_property("text_transform_policy", unreal.TextTransformPolicy.TO_UPPER)
+    if shadow:
+        w.set_editor_property("shadow_offset", unreal.Vector2D(0, 1))
+        w.set_editor_property("shadow_color_and_opacity", shadow)
+    if wrap:
+        w.set_editor_property("auto_wrap_text", True)
+
+
+def brush(res=None, size=None, draw="IMAGE", tint=None, outline=None):
+    """SlateBrush; outline = (Breite, LinearColor), Ecken 0."""
+    b = unreal.SlateBrush()
+    if res:
+        b.set_editor_property("resource_object", unreal.load_asset(res))
+    if size:
+        isz = b.get_editor_property("image_size")
+        isz.import_text(f"(X={size[0]},Y={size[1]})")
+        b.set_editor_property("image_size", isz)
+    b.set_editor_property("draw_as", getattr(unreal.SlateBrushDrawType, draw))
+    if tint:
+        b.set_editor_property("tint_color", unreal.SlateColor(specified_color=tint))
+    if outline is not None:
+        o = b.get_editor_property("outline_settings")
+        wdt, col = outline
+        o.import_text(f"(CornerRadii=(X=0,Y=0,Z=0,W=0),Color=(SpecifiedColor=(R={col.r},G={col.g},B={col.b},A={col.a})),"
+                      f"Width={wdt},RoundingType=FixedRadius,bUseBrushTransparency=False)")
+        b.set_editor_property("outline_settings", o)
+    return b
+
+
+def image(w, b, col=None):
+    w.set_editor_property("brush", b)
+    if col:
+        w.set_editor_property("color_and_opacity", col)
+
+
+def vis(w, v):
+    w.set_editor_property("visibility", getattr(unreal.SlateVisibility, v))
+
+
+def drehen(w, grad):
+    t = unreal.WidgetTransform()
+    t.set_editor_property("angle", grad)
+    w.set_editor_property("render_transform", t)
+
+
+def neues_wbp(p):
+    if not eal.does_asset_exist(p):
+        folder, name = p.rsplit("/", 1)
+        tools.create_asset(name, folder, unreal.WidgetBlueprint, unreal.WidgetBlueprintFactory())
+        print(TAG, "angelegt", p)
+    meine.append(p)
+    return unreal.load_asset(p)
+
+
+def variable(bp, name, typ, editierbar=False, objekt=None, liste=False):
+    b = unreal.load_asset(bp)
+    if name in BT.list_variables(b):
+        return
+    ct = unreal.ContainerType.ARRAY if liste and hasattr(unreal, "ContainerType") else None
+    if objekt:
+        BT.add_object_variable(b, name, objekt, container_type=ct)
+    else:
+        BT.add_variable(b, name, typ, container_type=ct)
+    if editierbar:
+        BT.set_variable_instance_editable(b, name, True)
+
+
+def kompilieren(bp):
+    b = unreal.load_asset(bp)
+    bel.compile_blueprint(b)
+    st = str(b.get_editor_property("status")).split(".")[-1]
+    print(TAG, "kompiliert", bp, st)
+    return st
+
+
+def speichern():
+    for p in dict.fromkeys(meine):
+        print(TAG, "gespeichert" if eal.save_asset(p, only_if_is_dirty=False) else "NICHT gespeichert", p)
+
+
+# ---------- Material-Helfer (Muster setup_ui_style.py) ----------
+def node(m, cls, x, y, **props):
+    e = mel.create_material_expression(m, cls, x, y)
+    for k, v in props.items():
+        e.set_editor_property(k, v)
+    return e
+
+
+def link(a, a_out, b, b_in):
+    if not mel.connect_material_expressions(a, a_out, b, b_in):
+        raise RuntimeError(f"Verbindung {a.get_name()}.{a_out} -> {b.get_name()}.{b_in}")
+
+
+def op(m, cls, x, y, a, b, a_out="", b_out=""):
+    e = node(m, cls, x, y)
+    link(a, a_out, e, "A")
+    link(b, b_out, e, "B")
+    return e
+
+
+def const(m, x, y, v):
+    return node(m, unreal.MaterialExpressionConstant, x, y, r=v)
+
+
+def const3(m, x, y, c):
+    return node(m, unreal.MaterialExpressionConstant3Vector, x, y, constant=c)
+
+
+def mask(m, x, y, src, ch):
+    e = node(m, unreal.MaterialExpressionComponentMask, x, y, **{c: c == ch for c in ("r", "g", "b", "a")})
+    link(src, "", e, "")
+    return e
+
+
+def sat(m, x, y, src):
+    e = node(m, unreal.MaterialExpressionSaturate, x, y)
+    link(src, "", e, "")
+    return e
+
+
+def lerp(m, x, y, a, b, alpha):
+    e = node(m, unreal.MaterialExpressionLinearInterpolate, x, y)
+    link(a, "", e, "A")
+    link(b, "", e, "B")
+    link(alpha, "", e, "Alpha")
+    return e
+
+
+def rampe(m, x, y, s, lo, hi):
+    """saturate((s - lo) / (hi - lo))"""
+    d = op(m, unreal.MaterialExpressionSubtract, x, y, s, const(m, x - 150, y + 40, lo))
+    return sat(m, x + 300, y, op(m, unreal.MaterialExpressionDivide, x + 150, y, d, const(m, x, y + 80, hi - lo)))
+
+
+def wenn(m, x, y, a, b, groesser, kleiner):
+    e = node(m, unreal.MaterialExpressionIf, x, y)
+    link(a, "", e, "A")
+    link(b, "", e, "B")
+    link(groesser, "", e, "A > B")
+    link(groesser, "", e, "A == B")
+    link(kleiner, "", e, "A < B")
+    return e
+
+
+def material(name, build):
+    """UI-Material (durchscheinend); Farbe und Deckkraft jeweils mal Vertex-Farbe (Tönung bzw. Text-/Schattenfarbe)."""
+    path = f"{STYLE}/{name}"
+    if not eal.does_asset_exist(path):
+        m = tools.create_asset(name, STYLE, unreal.Material, unreal.MaterialFactoryNew())
+        m.set_editor_property("material_domain", unreal.MaterialDomain.MD_UI)
+        m.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+        rgb, alpha = build(m)
+        vc = node(m, unreal.MaterialExpressionVertexColor, -300, 500)
+        rgb2 = op(m, unreal.MaterialExpressionMultiply, 0, 0, rgb, vc)
+        a2 = op(m, unreal.MaterialExpressionMultiply, 0, 200, alpha, vc, b_out="A")
+        mel.connect_material_property(rgb2, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+        mel.connect_material_property(a2, "", unreal.MaterialProperty.MP_OPACITY)
+        mel.recompile_material(m)
+        print(TAG, "Material angelegt", path)
+    meine.append(path)
+
+
+def b_textgold(m):   # §3b Schriftzug: senkrecht #F6DD9E -> #C08F3A (55 %) -> #6E4E1D; Text-UV 0..1 liegt in TexCoord[1]
+    v = mask(m, -1200, 0, node(m, unreal.MaterialExpressionTextureCoordinate, -1400, 0, coordinate_index=1), "g")
+    c0, c1, c2 = const3(m, -900, -300, lin("#F6DD9E")), const3(m, -900, -200, lin("#C08F3A")), const3(m, -900, -100, lin("#6E4E1D"))
+    oben = lerp(m, -400, -250, c0, c1, rampe(m, -1000, 100, v, 0.0, 0.55))
+    unten = lerp(m, -400, -50, c1, c2, rampe(m, -1000, 300, v, 0.55, 1.0))
+    return wenn(m, -200, -150, v, const(m, -350, 100, 0.55), unten, oben), const(m, -200, 300, 1.0)
+
+
+def b_bandgrund(m):   # §3b Band: waagerecht #080808, 0 % (92 %) -> 75 % (80 %) -> 100 % (0 %)
+    u = mask(m, -1200, 0, node(m, unreal.MaterialExpressionTextureCoordinate, -1400, 0), "r")
+    a1 = lerp(m, -400, -100, const(m, -600, -150, 0.92), const(m, -600, -100, 0.80), rampe(m, -1000, 100, u, 0.0, 0.75))
+    a2 = lerp(m, -400, 100, const(m, -600, 150, 0.80), const(m, -600, 200, 0.0), rampe(m, -1000, 300, u, 0.75, 1.0))
+    return const3(m, -200, -200, lin("#080808")), wenn(m, -200, 0, u, const(m, -350, 250, 0.75), a2, a1)
+
+
+def b_vignette(m):   # Szene: oben und unten dunkel (je 28 % der Höhe, quadratisch auslaufend, höchstens 75 %)
+    v = mask(m, -1200, 0, node(m, unreal.MaterialExpressionTextureCoordinate, -1400, 0), "g")
+    oben = node(m, unreal.MaterialExpressionOneMinus, -500, -100)
+    link(rampe(m, -1000, -100, v, 0.0, 0.28), "", oben, "")
+    mx = op(m, unreal.MaterialExpressionMax, -350, 0, oben, rampe(m, -1000, 200, v, 0.72, 1.0))
+    a = op(m, unreal.MaterialExpressionMultiply, -150, 0, op(m, unreal.MaterialExpressionMultiply, -250, 0, mx, mx), const(m, -300, 150, 0.75))
+    return const3(m, -200, -200, lin("#000000")), a
+
+
+def b_knopfgold(m):   # §3b Hauptknopf: senkrecht #ECC777 -> #A8782B
+    v = mask(m, -800, 0, node(m, unreal.MaterialExpressionTextureCoordinate, -1000, 0), "g")
+    return lerp(m, -400, 0, const3(m, -600, -100, lin("#ECC777")), const3(m, -600, 0, lin("#A8782B")), v), const(m, -300, 200, 1.0)
+
+
+KNOPF_GRUND, KNOPF_RAND, HELL = lin("#0A0908", 0.30), lin("#C9963E", 0.55), lin("#F0CF7A")
+
+
+def taste_box(bp, name, parent, zeichen):   # Tasten-Kästchen (abgeleitet): wie Knopf, Innenabstand 2/6, Oswald 500 13
+    b = add(bp, C["Border"], name, parent)
+    b.set_editor_property("background", brush(draw="ROUNDED_BOX", tint=KNOPF_GRUND, outline=(1, KNOPF_RAND)))
+    b.set_editor_property("padding", unreal.Margin(6, 2, 6, 2))
+    t = add(bp, C["TextBlock"], name + "Text", name)
+    text(t, zeichen, font("F_AshOswald", "Regular", 13), HELL)
+    return b, t
+
+
+def kasten_brush():   # über heller Szene mind. 85 % deckend (Fenster-Vorgabe Teil 3), Rand wie Knopf
+    return brush(draw="ROUNDED_BOX", tint=lin("#0E0C0B", 0.92), outline=(1, KNOPF_RAND))
+
+
+def knopf_stil(haupt):
+    st = unreal.ButtonStyle()
+    if haupt:   # Verlauf #ECC777 -> #A8782B; Maus: Rand 2 px #F0CF7A
+        n = brush(res=f"{STYLE}/M_AshKnopfGold", draw="ROUNDED_BOX", tint=lin("#FFFFFF"), outline=(0, lin("#000000", 0)))
+        h = brush(res=f"{STYLE}/M_AshKnopfGold", draw="ROUNDED_BOX", tint=lin("#FFFFFF"), outline=(2, HELL))
+    else:       # Grund #0A0908 (30 %), Rand 1 px #C9963E (55 %); Maus: Rand 2 px #F0CF7A
+        n = brush(draw="ROUNDED_BOX", tint=KNOPF_GRUND, outline=(1, KNOPF_RAND))
+        h = brush(draw="ROUNDED_BOX", tint=KNOPF_GRUND, outline=(2, HELL))
+    for k, b in (("normal", n), ("hovered", h), ("pressed", h), ("disabled", n)):
+        st.set_editor_property(k, b)
+    st.set_editor_property("normal_padding", unreal.Margin(0, 0, 0, 0))
+    st.set_editor_property("pressed_padding", unreal.Margin(0, 1, 0, -1))   # gedrückt 1 px nach unten
+    return st
+
+
+if ABSCHNITT == "assets":
+    if not eal.does_asset_exist(f"{MENUS}/T_AshMenu_Siegelbild"):
+        t = unreal.AssetImportTask()
+        for k, v in dict(filename="G:/Game/docs/concept-art/ash-startmenue-siegel-A-v1.png", destination_path=MENUS,
+                         destination_name="T_AshMenu_Siegelbild", automated=True, replace_existing=False, save=False).items():
+            t.set_editor_property(k, v)
+        tools.import_asset_tasks([t])
+        print(TAG, "importiert", [o.get_path_name() for o in t.get_objects()])
+    tex = unreal.load_asset(f"{MENUS}/T_AshMenu_Siegelbild")
+    tex.set_editor_property("lod_group", unreal.TextureGroup.TEXTUREGROUP_UI)
+    tex.set_editor_property("srgb", True)
+    tex.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+    tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_EDITOR_ICON)
+    meine.append(f"{MENUS}/T_AshMenu_Siegelbild")
+    material("M_AshTextGold", b_textgold)
+    material("M_AshMenuBandGrund", b_bandgrund)
+    material("M_AshMenuVignette", b_vignette)
+    material("M_AshKnopfGold", b_knopfgold)
+    speichern()
+
+
+if ABSCHNITT == "item":
+    bp = P_ITEM
+    neues_wbp(bp)
+    z = add(bp, C["HorizontalBox"], "Zeile")
+    vis(z, "VISIBLE")   # Maus-Treffer für IsHovered, Kinder treffen nicht
+    rf = add(bp, C["SizeBox"], "RauteFeld", "Zeile")
+    rf.set_width_override(22)
+    slot(rf, v="TOP")
+    vis(rf, "HIT_TEST_INVISIBLE")
+    r = add(bp, C["Image"], "Raute", "RauteFeld")
+    image(r, brush(size=(8, 8)), HELL)       # 8 x 8, 45°, #F0CF7A, 22 px links vom Text, 7 px unter der Oberkante
+    slot(r, pad=(0, 7, 0, 0), h="LEFT", v="TOP")
+    drehen(r, 45.0)
+    r.set_editor_property("render_opacity", 0.0)
+    sp = add(bp, C["VerticalBox"], "Spalte", "Zeile")
+    vis(sp, "HIT_TEST_INVISIBLE")
+    kl = add(bp, C["Overlay"], "KopfUndLinie", "Spalte")
+    kopf = add(bp, C["HorizontalBox"], "Kopf", "KopfUndLinie")
+    t = add(bp, C["TextBlock"], "Text", "Kopf")
+    text(t, "Eintrag", font("F_AshCinzel", "SemiBold", 24, 140), lin("#C9BFA9"), upper=True, shadow=lin("#F0CF7A", 0.0))
+    slot(t, v="CENTER")
+    tb, _ = taste_box(bp, "Taste", "Kopf", "")
+    slot(tb, pad=(12, 0, 0, 0), v="CENTER")
+    vis(tb, "COLLAPSED")
+    ul = add(bp, C["Image"], "Unterlinie", "KopfUndLinie")
+    image(ul, brush(size=(134, 1)), lin("#C9963E", 0.65))   # 134 x 1, 6 px unter dem Text, links bündig
+    slot(ul, pad=(0, 0, 0, -7), h="LEFT", v="BOTTOM")
+    ul.set_editor_property("render_opacity", 0.0)
+    zt = add(bp, C["TextBlock"], "ZusatzText", "Spalte")
+    text(zt, "", font("F_AshSourceSans", "Regular", 12), lin("#B5AB97"))
+    vis(zt, "COLLAPSED")
+    for n, typ in (("Label", "text"), ("Zusatz", "text"), ("TasteZeichen", "text")):
+        variable(bp, n, typ, editierbar=True)
+    for n, typ in (("Gewaehlt", "bool"), ("Gedimmt", "bool"), ("Alpha", "float")):
+        variable(bp, n, typ)
+    for n in ("Text", "Taste", "TasteText", "Raute", "Unterlinie", "ZusatzText", "Kopf"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    kompilieren(bp)
+    speichern()
+
+
+if ABSCHNITT == "band":
+    bp = P_BAND
+    neues_wbp(bp)
+    bb = add(bp, C["SizeBox"], "BandBreite")
+    bb.set_width_override(518)                # 27 % von 1920
+    o = add(bp, C["Overlay"], "Band", "BandBreite")
+    slot(o, h="FILL", v="FILL")
+    g = add(bp, C["Image"], "Grund", "Band")
+    image(g, brush(res=f"{STYLE}/M_AshMenuBandGrund"))
+    slot(g, h="FILL", v="FILL")
+    for n, x, a in (("Linie1", 445, 0.60), ("Linie2", 450, 0.25)):   # bei 86 % (445 px), 4 px Abstand, 7 % bis 93 % der Höhe
+        l = add(bp, C["Image"], n, "Band")
+        image(l, brush(size=(1, 1)), lin("#C9963E", a))
+        slot(l, pad=(x, 76, 0, 76), h="LEFT", v="FILL")
+    ih = add(bp, C["VerticalBox"], "Inhalt", "Band")
+    slot(ih, pad=(50, 61, 50, 61), h="FILL", v="FILL")
+    sg = add(bp, C["Image"], "Siegel", "Inhalt")
+    image(sg, brush(res=f"{MENUS}/T_AshMenuLogo", size=(88, 88)))
+    slot(sg, h="LEFT")
+    sz = add(bp, C["TextBlock"], "Schriftzug", "Inhalt")
+    text(sz, TX["me_title"], font("F_AshCinzel", "Medium", 63, 200, mat=f"{STYLE}/M_AshTextGold"), lin("#FFFFFF"), shadow=SCHATTEN)
+    slot(sz, pad=(0, 8, 0, 0), h="LEFT")
+    ut = add(bp, C["TextBlock"], "Untertitel", "Inhalt")
+    text(ut, TX["me_subtitle"], font("F_AshCinzel", "Regular", 14, 200), lin("#B5AB97"), upper=True)
+    slot(ut, pad=(0, 7, 0, 0), h="LEFT")
+    ls = add(bp, C["NamedSlot"], "Liste", "Inhalt")
+    slot(ls, pad=(5, 50, 0, 0), h="FILL")     # Text 27 px eingerückt = 5 px + 22 px Rautenfeld im Eintrag
+    kompilieren(bp)
+    speichern()
+
+
+if ABSCHNITT == "szene":
+    bp = P_SZENE
+    neues_wbp(bp)
+    o = add(bp, C["Overlay"], "Szene")
+    vis(o, "HIT_TEST_INVISIBLE")
+    b = add(bp, C["Image"], "Bild", "Szene")
+    image(b, brush(res=f"{MENUS}/T_AshMenu_Siegelbild"), lin("#999999"))   # Helligkeit 60 % (sRGB 153/255)
+    slot(b, h="FILL", v="FILL")
+    v = add(bp, C["Image"], "Vignette", "Szene")
+    image(v, brush(res=f"{STYLE}/M_AshMenuVignette"))
+    slot(v, h="FILL", v="FILL")
+    reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.Bild"), bIsVariable=True)
+    kompilieren(bp)
+    speichern()
+
+
+if ABSCHNITT == "main":
+    bp = P_MAIN
+    neues_wbp(bp)
+    o = add(bp, C["Overlay"], "Wurzel")
+    band = add(bp, f"{bp_pfad(P_BAND)}_C", "Band", "Wurzel")
+    slot(band, h="LEFT", v="FILL")
+    if not w_(bp, "Liste"):
+        reg("SetNamedSlotContent", widgetBlueprint=ref(bp_pfad(bp)), hostWidget=ref(f"{bp_pfad(bp)}:WidgetTree.Band"),
+            slotName="Liste", widgetClass=ref(C["VerticalBox"]), widgetName="Liste")
+    for i, k in enumerate(EINTRAEGE):
+        e = add(bp, f"{bp_pfad(P_ITEM)}_C", f"E{i}", "Liste")
+        e.set_editor_property("Label", unreal.Text(TX[k]))
+        slot(e, pad=(0, 0, 0, 19 if i < len(EINTRAEGE) - 1 else 0), h="LEFT")   # Abstand zwischen Einträgen 19 px
+    ver = add(bp, C["TextBlock"], "Version", "Wurzel")
+    text(ver, TX["me_version"], font("F_AshSourceSans", "Regular", 12), lin("#B5AB97"))
+    slot(ver, pad=(50, 0, 0, 28), h="LEFT", v="BOTTOM")
+    un = add(bp, C["HorizontalBox"], "Unten", "Wurzel")
+    slot(un, pad=(0, 0, 50, 28), h="RIGHT", v="BOTTOM")
+    sn = add(bp, C["TextBlock"], "Spielername", "Unten")
+    text(sn, "", font("F_AshSourceSans", "Regular", 12), lin("#ECE4D2"))
+    slot(sn, v="CENTER")
+    te, _ = taste_box(bp, "TasteE", "Unten", "E")
+    slot(te, pad=(24, 0, 0, 0), v="CENTER")
+    wa = add(bp, C["TextBlock"], "Waehlen", "Unten")
+    text(wa, TX["me_choose"], font("F_AshSourceSans", "Regular", 12), lin("#B5AB97"))
+    slot(wa, pad=(6, 0, 0, 0), v="CENTER")
+    # Rückfrage Beenden: Abdunklung + Kasten mittig
+    rf = add(bp, C["Border"], "Rueckfrage", "Wurzel")
+    rf.set_editor_property("background", brush(tint=lin("#000000", 0.55)))
+    rf.set_editor_property("horizontal_alignment", unreal.HorizontalAlignment.H_ALIGN_CENTER)
+    rf.set_editor_property("vertical_alignment", unreal.VerticalAlignment.V_ALIGN_CENTER)
+    slot(rf, h="FILL", v="FILL")
+    vis(rf, "COLLAPSED")
+    rk = add(bp, C["Border"], "RueckKasten", "Rueckfrage")
+    rk.set_editor_property("background", kasten_brush())
+    rk.set_editor_property("padding", unreal.Margin(21, 21, 21, 21))   # Innenabstand 21 px
+    rs = add(bp, C["VerticalBox"], "RueckSpalte", "RueckKasten")
+    rt = add(bp, C["TextBlock"], "RueckText", "RueckSpalte")
+    text(rt, TX["me_quit_ask"], font("F_AshSourceSans", "Regular", 15), lin("#ECE4D2"))
+    rkn = add(bp, C["HorizontalBox"], "RueckKnoepfe", "RueckSpalte")
+    slot(rkn, pad=(0, 17, 0, 0), h="RIGHT")
+    kn = add(bp, C["Button"], "KnopfNein", "RueckKnoepfe")
+    kn.set_editor_property("widget_style", knopf_stil(False))
+    knt = add(bp, C["TextBlock"], "KnopfNeinText", "KnopfNein")
+    text(knt, TX["me_cancel"], font("F_AshOswald", "Regular", 13, 60), HELL, upper=True)   # Knopf: Oswald 500 13, LS 60
+    slot(knt, pad=(11, 7, 11, 7), h="CENTER", v="CENTER")
+    kj = add(bp, C["Button"], "KnopfJa", "RueckKnoepfe")
+    kj.set_editor_property("widget_style", knopf_stil(True))
+    slot(kj, pad=(8, 0, 0, 0))
+    kjs = add(bp, C["VerticalBox"], "KnopfJaSpalte", "KnopfJa")
+    slot(kjs, pad=(0, 0, 0, 0), h="FILL", v="FILL")
+    ok = add(bp, C["Image"], "KnopfJaOberkante", "KnopfJaSpalte")
+    image(ok, brush(size=(1, 1)), lin("#FFF0C8", 0.6))    # Oberkante 1 px #FFF0C8 (60 %)
+    slot(ok, h="FILL")
+    kjt = add(bp, C["TextBlock"], "KnopfJaText", "KnopfJaSpalte")
+    text(kjt, TX["me_yes"], font("F_AshCinzel", "SemiBold", 13, 60), lin("#1A130A"), upper=True)   # Hauptknopf: Cinzel 600 13
+    slot(kjt, pad=(11, 6, 11, 7), h="CENTER")
+    for n in ("Liste", "Rueckfrage", "Spielername", "KnopfJa", "KnopfNein") + tuple(f"E{i}" for i in range(6)):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    cdo = unreal.get_default_object(unreal.load_asset(bp).generated_class())
+    kompilieren(bp)
+    speichern()
+
+
+# ===================== Logik (Blueprint-DSL) =====================
+def lc(hexc, a=1.0):   # LinearColor als Text für DSL-Pins
+    c = lin(hexc, a)
+    return f"(R={c.r:.6f},G={c.g:.6f},B={c.b:.6f},A={c.a:.6f})"
+
+
+def sc(hexc, a=1.0):   # SlateColor als Text
+    return f"(SpecifiedColor={lc(hexc, a)},ColorUseRule=UseColor_Specified)"
+
+
+def graph_neu(b, name, params=()):
+    """Funktionsgraph anlegen (bleibt, wenn da) und leeren; params = [(Name, Typ, Eingang)]."""
+    if name not in [g.get_name() for g in BT.list_graphs(b)]:
+        BT.add_function_graph(b, name)
+        for pn, pt, inp in params:
+            BT.add_function_param(BT.get_graph(b, name), pn, pt, inp)
+    g = BT.get_graph(b, name)
+    leeren(g)
+    return g
+
+
+def leeren(g):
+    for n in BT.find_nodes(g, ""):
+        if not any(k in n.get_class().get_name() for k in ("FunctionEntry", "FunctionResult")):
+            BT.delete_node(n)
+
+
+def knopf_delegaten(g, paare):
+    """Bind-Event-Knoten: Delegate-Pin mit OutputDelegate des passenden eigenen Ereignisses verbinden."""
+    import re
+    k = lambda pid: re.sub(r"\(0x[0-9A-Fa-f]+\)", "", str(pid))   # PinID-Text ohne Speicheradresse
+    alle = BT.get_node_infos(BT.find_nodes(g, ""))
+    by_pin = {}
+    for ni in alle:
+        for p in list(ni.input_pins) + list(ni.output_pins):
+            by_pin[k(p.pin_id)] = ni
+    events = {}
+    for ni in alle:
+        for p in ni.output_pins:
+            if str(p.name) == "OutputDelegate":
+                events[str(ni.type_id).split("|")[-1]] = p.pin_id
+    print(TAG, "Ereignisse mit Delegat:", list(events))
+    n = 0
+    for ni in alle:
+        if "BindEventtoOnClicked" not in str(ni.type_id):
+            continue
+        selfp = next(p for p in ni.input_pins if str(p.name) == "self")
+        quelle = [str(by_pin[k(c)].type_id) for c in selfp.connected_pins if k(c) in by_pin]
+        getter = next((q.split("|")[-1] for q in quelle), "")
+        ev = paare.get(getter)
+        if ev:
+            dp = next(p for p in ni.input_pins if str(p.name) == "Delegate")
+            BT.connect_pins(events[ev], dp.pin_id)
+            n += 1
+            print(TAG, "verbunden", getter, "->", ev)
+    if n != len(paare):
+        raise RuntimeError(f"nur {n} von {len(paare)} Knopf-Delegaten verbunden")
+
+
+def schreiben(g, code):
+    with tool_raising_exceptions():
+        BT.write_graph_dsl(g, code)
+    print(TAG, "geschrieben", g.get_name())
+
+
+ITEM_ZUSTAND = f"""(fn Zustand (Wahl Dimm)
+  (Variables|Default|SetGewaehlt Wahl)
+  (Variables|Default|SetGedimmt Dimm)
+  (bind t (Variables|WBP_AshMenuItem|GetText))
+  (Widget|SetRenderOpacity (Variables|WBP_AshMenuItem|GetRaute) (select Wahl 1.0 0.0))
+  (Widget|SetRenderOpacity (Variables|WBP_AshMenuItem|GetUnterlinie) (select Wahl 1.0 0.0))
+  (if Wahl
+    (Class|Text|SetColorandOpacity :self t :ColorAndOpacity "{sc('#F0CF7A')}")
+    (Appearance|SetShadowColorandOpacity :self t :InShadowColorAndOpacity "{lc('#F0CF7A', 0.35)}")
+    (else
+      (Appearance|SetShadowColorandOpacity :self t :InShadowColorAndOpacity "{lc('#F0CF7A', 0.0)}")
+      (if Dimm
+        (Class|Text|SetColorandOpacity :self t :ColorAndOpacity "{sc('#C9BFA9', 0.4)}")
+        (else
+          (Class|Text|SetColorandOpacity :self t :ColorAndOpacity "{sc('#C9BFA9')}"))))))"""
+
+ITEM_EG = """(event UserInterface|EventPreConstruct (IsDesignTime)
+  (Widget|SetText(Text) (Variables|WBP_AshMenuItem|GetText) (Variables|Default|GetLabel))
+  (CallFunction|ZusatzSetzen :Neu (Variables|Default|GetZusatz))
+  (CallFunction|Zustand :Wahl (Variables|Default|GetGewaehlt) :Dimm (Variables|Default|GetGedimmt)))"""
+
+ITEM_ZUSATZ = """(fn ZusatzSetzen (Neu)
+  (Variables|Default|SetZusatz Neu)
+  (bind z (Variables|WBP_AshMenuItem|GetZusatzText))
+  (Widget|SetText(Text) z Neu)
+  (if (Utilities|Text|TextIsEmpty Neu)
+    (Widget|SetVisibility z "Collapsed")
+    (else
+      (Widget|SetVisibility z "HitTestInvisible"))))"""
+
+if ABSCHNITT == "logik_item":
+    b = unreal.load_asset(P_ITEM)
+    schreiben(graph_neu(b, "Zustand", [("Wahl", "bool", True), ("Dimm", "bool", True)]), ITEM_ZUSTAND)
+    schreiben(graph_neu(b, "ZusatzSetzen", [("Neu", "text", True)]), ITEM_ZUSATZ)
+    BT.compile_blueprint(b, True)
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    schreiben(eg, ITEM_EG)
+    meine.append(P_ITEM)
+    kompilieren(P_ITEM)
+    for gn in ("Zustand", "ZusatzSetzen", "EventGraph"):
+        print(TAG, gn, BT.read_graph_dsl(BT.get_graph(b, gn)).replace(chr(10), " ¶ ")[:2500])
+    speichern()
+
+
+LOB = '"/Game/Ash/UI/Lobby/W_LobbyMenu.W_LobbyMenu_C"'
+H, U = "(return (Widget|EventReply|Handled))", "(return (Widget|EventReply|Unhandled))"
+MAIN_ZEIGEN = """(fn Zeigen ()
+  (bind liste (Variables|WBP_AshMainMenu|GetListe))
+  (bind hat (Variables|Default|GetHatStand))
+  (bind aw (Variables|Default|GetAuswahl))
+  (for i (range 6)
+    (bind it (Utilities|Casting|CastToWBP_AshMenuItem :Object (Widget|Panel|GetChildAt liste i))
+      (:then
+        (Class|WBPAshMenuItem|Zustand :self it :Wahl (== i aw) :Dimm (and (== i 0) (not hat))))
+      (:CastFailed))))"""
+MAIN_SCHRITT = """(fn Schritt (Richtung)
+  (bind roh (+ (Variables|Default|GetAuswahl) Richtung))
+  (bind n (select (< roh 0) 5 (select (> roh 5) 0 roh)))
+  (if (and (== n 0) (not (Variables|Default|GetHatStand)))
+    (Variables|Default|SetAuswahl (select (> Richtung 0) 1 5))
+    (CallFunction|Zeigen)
+    (else
+      (Variables|Default|SetAuswahl n)
+      (CallFunction|Zeigen))))"""
+# Ziele: Laden und Neues Spiel öffnen vorerst beide W_SaveSelector über Start (Ziel folgt in Schritt 4),
+# Koop -> OpenServerMenu (Schritt 7), Einstellungen -> OpenOptions (Schritt 6)
+MAIN_BEST = """(fn Bestaetigen ()
+  (bind lob (Variables|Default|GetLobby))
+  (switch int (Variables|Default|GetAuswahl)
+    (:0
+      (if (Variables|Default|GetHatStand)
+        (Class|BPIGameInstance|BPIGameInstanceSetServerSaveName(Message) (Game|GetGameInstance) (Variables|Default|GetStandName))
+        (Class|WLobbyMenu|StartGame :self lob :Level (Variables|Default|GetStandLevel))))
+    (:1 (Class|WLobbyMenu|Start :self lob))
+    (:2 (Class|WLobbyMenu|Start :self lob))
+    (:3 (Class|WLobbyMenu|OpenServerMenu :self lob))
+    (:4 (Class|WLobbyMenu|OpenOptions :self lob))
+    (:5 (Widget|SetVisibility (Variables|WBP_AshMainMenu|GetRueckfrage) "Visible"))))"""
+MAIN_ANNEHMEN = """(fn Annehmen ()
+  (if (Widget|IsVisible (Variables|WBP_AshMainMenu|GetRueckfrage))
+    (Class|WLobbyMenu|ExitGame :self (Variables|Default|GetLobby))
+    (else
+      (CallFunction|Bestaetigen))))"""
+MAIN_ZURUECK = """(fn Zurueck ()
+  (bind rf (Variables|WBP_AshMainMenu|GetRueckfrage))
+  (if (Widget|IsVisible rf)
+    (Widget|SetVisibility rf "Collapsed")
+    (else
+      (Widget|SetVisibility rf "Visible"))))"""
+MAIN_KEY = f"""(fn OnKeyDown (MyGeometry InKeyEvent)
+  (if (Widget|Panel|HasAnyChildren (Class|WLobbyMenu|GetSecondaryMenu :self (Variables|Default|GetLobby)))
+    {U}
+    (else
+      (if (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Text) (Input|Key|GetKeyDisplayName (Input|KeyEvent|GetKey InKeyEvent))) "E")
+        (CallFunction|Annehmen)
+        {H}
+        (else
+          (switch Utilities|FlowControl|Switch|SwitchonEUINavigationAction (Input|KeyEvent|GetKeyEventNavigationAction InKeyEvent)
+            (:Accept (CallFunction|Annehmen) {H})
+            (:Back (CallFunction|Zurueck) {H})
+            (:Invalid
+              (if (Widget|IsVisible (Variables|WBP_AshMainMenu|GetRueckfrage))
+                {U}
+                (else
+                  (switch Utilities|FlowControl|Switch|SwitchonEUINavigation (Input|KeyEvent|GetKeyEventNavigationDirection InKeyEvent)
+                    (:Up (CallFunction|Schritt :Richtung -1) {H})
+                    (:Down (CallFunction|Schritt :Richtung 1) {H})
+                    (:Invalid {U})))))))))))"""
+MAIN_MAUS = f"""(fn OnMouseButtonDown (MyGeometry MouseEvent)
+  (if (Widget|IsVisible (Variables|WBP_AshMainMenu|GetRueckfrage))
+    {U}
+    (else
+      (if (Widget|IsHovered (Widget|Panel|GetChildAt (Variables|WBP_AshMainMenu|GetListe) (Variables|Default|GetAuswahl)))
+        (CallFunction|Bestaetigen)
+        {H}
+        (else
+          {U})))))"""
+MAIN_NAME = """(fn NameSetzen ()
+  (bind ps (Game|GetPlayerState 0))
+  (Utilities|IsValid ps
+    (:"Is Valid"
+      (Widget|SetText(Text) (Variables|WBP_AshMainMenu|GetSpielername) (Utilities|Text|ToText(String) (PlayerState|GetPlayerName ps)))
+      (Variables|Default|SetNameGesetzt true))
+    (:"Is Not Valid")))"""
+MAIN_EG = f"""(event Custom|BeendenJa
+  (Class|WLobbyMenu|ExitGame :self (Variables|Default|GetLobby)))
+
+(event Custom|BeendenNein
+  (Widget|SetVisibility (Variables|WBP_AshMainMenu|GetRueckfrage) "Collapsed"))
+
+(event UserInterface|EventConstruct
+  (Variables|Default|SetLobby (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass {LOB}) 0))
+  (Button|Event|BindEventtoOnClicked :self (Variables|WBP_AshMainMenu|GetKnopfJa))
+  (Button|Event|BindEventtoOnClicked :self (Variables|WBP_AshMainMenu|GetKnopfNein))
+  (Variables|Default|SetHatStand false)
+  (Variables|Default|SetBestZeit -1.0)
+  (bind saves (Class|BPIGameInstance|BPIGameInstanceGetSaves(Message) (Game|GetGameInstance)))
+  (for k (Utilities|Map|Keys saves)
+    (bind (d gefunden) (Utilities|Map|Find saves k))
+    (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData d))
+    (bind t (Math|DateTime|ToUnixTimestampDouble lp))
+    (if (and (SaveGame|DoesSaveGameExist k 0) (> t (Variables|Default|GetBestZeit)))
+      (Variables|Default|SetBestZeit t)
+      (Variables|Default|SetStandName k)
+      (Variables|Default|SetStandLevel lv)
+      (Variables|Default|SetHatStand true)))
+  (if (Variables|Default|GetHatStand)
+    (Variables|Default|SetAuswahl 0)
+    (else
+      (Variables|Default|SetAuswahl 1)
+      (Class|WBPAshMenuItem|ZusatzSetzen :self (Variables|WBP_AshMainMenu|GetE0) :Neu "{TX['me_nosave']}")))
+  (CallFunction|Zeigen)
+  (Widget|SetKeyboardFocus self))
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (if (not (Variables|Default|GetNameGesetzt))
+    (CallFunction|NameSetzen))
+  (if (not (Widget|Panel|HasAnyChildren (Class|WLobbyMenu|GetSecondaryMenu :self (Variables|Default|GetLobby))))
+    (if (not (Widget|HasAnyUserFocusedDescendants self))
+      (Widget|SetKeyboardFocus self))
+    (if (not (Widget|IsVisible (Variables|WBP_AshMainMenu|GetRueckfrage)))
+      (bind liste (Variables|WBP_AshMainMenu|GetListe))
+      (for i (range 6)
+        (if (and (Widget|IsHovered (Widget|Panel|GetChildAt liste i)) (!= i (Variables|Default|GetAuswahl)))
+          (if (or (!= i 0) (Variables|Default|GetHatStand))
+            (Variables|Default|SetAuswahl i)
+            (CallFunction|Zeigen)))))))"""
+
+SZENE_EG = """(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (bind t (Utilities|Time|GetRealTimeSeconds))
+  (Widget|Transform|SetRenderTranslation (Variables|WBP_AshMenuSzene|GetBild) (Math|Vector2D|MakeVector2D (* 18.0 (Math|Trig|Sin(Radians) (* t 0.05))) (* 8.0 (Math|Trig|Sin(Radians) (* t 0.037))))))"""
+
+if ABSCHNITT == "logik_szene":   # langsame Drift (§15); Bild 4 % größer, damit die Ränder nicht frei werden
+    b = unreal.load_asset(P_SZENE)
+    bild = w_(P_SZENE, "Bild")
+    t = unreal.WidgetTransform()
+    t.set_editor_property("scale", unreal.Vector2D(1.04, 1.04))
+    bild.set_editor_property("render_transform", t)
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    schreiben(eg, SZENE_EG)
+    meine.append(P_SZENE)
+    kompilieren(P_SZENE)
+    print(TAG, "Szene", BT.read_graph_dsl(eg).replace(chr(10), " ¶ ")[:800])
+    speichern()
+
+if ABSCHNITT == "logik_main":
+    b = unreal.load_asset(P_MAIN)
+    leeren(BT.get_graph(b, "EventGraph"))   # Reste eines abgebrochenen Laufs blockieren sonst das Kompilieren
+    for n, typ in (("Auswahl", "int"), ("HatStand", "bool"), ("StandName", "string"), ("StandLevel", "string"),
+                   ("BestZeit", "float"), ("NameGesetzt", "bool")):
+        variable(P_MAIN, n, typ)
+    if "Lobby" not in BT.list_variables(b):
+        BT.add_object_variable(b, "Lobby", unreal.load_asset(LOBBY).generated_class())
+    for gn, params in (("Zeigen", []), ("Schritt", [("Richtung", "int", True)]), ("Bestaetigen", []),
+                       ("Annehmen", []), ("Zurueck", []), ("NameSetzen", [])):
+        graph_neu(b, gn, params)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("Zeigen", MAIN_ZEIGEN), ("Schritt", MAIN_SCHRITT), ("Bestaetigen", MAIN_BEST),
+                     ("Annehmen", MAIN_ANNEHMEN), ("Zurueck", MAIN_ZURUECK), ("NameSetzen", MAIN_NAME)):
+        schreiben(BT.get_graph(b, gn), code)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("OnKeyDown", MAIN_KEY), ("OnMouseButtonDown", MAIN_MAUS)):
+        schreiben(graph_neu(b, gn), code)
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    try:   # die DSL verbindet keine Delegat-Pins: Kompilierfehler „Event Dispatcher pin is not connected“ ist hier erwartet
+        schreiben(eg, MAIN_EG)
+    except RuntimeError as e:
+        if "Event Dispatcher pin is not connected" not in str(e):
+            raise
+    knopf_delegaten(eg, {"GetKnopfJa": "BeendenJa", "GetKnopfNein": "BeendenNein"})
+    meine.append(P_MAIN)
+    kompilieren(P_MAIN)
+    unreal.get_default_object(b.generated_class()).set_editor_property("is_focusable", True)
+    kompilieren(P_MAIN)
+    for gn in ("Zeigen", "Bestaetigen", "OnKeyDown", "EventGraph"):
+        print(TAG, gn, BT.read_graph_dsl(BT.get_graph(b, gn)).replace(chr(10), " ¶ ")[:3000])
+    speichern()
+
+if ABSCHNITT == "lobby":   # Weg A Hülle: W_LobbyMenu bleibt, UMPS-Optik aus, Ash-Szene + Ash-Menü hinein
+    bp = LOBBY
+    sz = add(bp, f"{bp_pfad(P_SZENE)}_C", "AshSzene", "Widget", 1)       # über Image_1, unter MainMenu (bleibt beim Fenster-Öffnen)
+    slot(sz, h="FILL", v="FILL")
+    am = add(bp, f"{bp_pfad(P_MAIN)}_C", "AshMain", "MainMenu", 0)       # im MainMenu: blendet mit A_Blend aus, wenn ein Fenster offen ist
+    slot(am, h="FILL", v="FILL")
+    for n in ("HorizontalBox_0", "Image_126", "VerticalBox_1", "W_Chat"):
+        vis(w_(bp, n), "COLLAPSED")
+        print(TAG, "ausgeblendet", n)
+    meine.append(bp)
+    kompilieren(bp)
+    for e in baum(bp):
+        if e[2] in ("Widget", "MainMenu"):
+            print(TAG, "Baum", e)
+    speichern()
