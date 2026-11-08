@@ -31,3 +31,10 @@ Sichtung für S7evens Freigabe am Schluss. Gelöscht ist noch nichts. Jede Datei
 ## Offen
 - **Ordner `/Game/Dreamrise_UMSE/`** trägt den Paketnamen (47 Dateien: Fahrzeuge, Dialog-Grundlagen, Fahrzeug-Eingaben, Demo-Gras). Nach Nr. 1 und 2 bleiben `BP_UMSEVehicle` (von `BP_Holdable_TireRepair` genutzt), Dialoge und Eingaben. Frage an S7even: Fahrzeuge ganz raus oder Ordner umbenennen?
 - Prüfung nach dem Löschen: Editor neu starten, keine Kompilierfehler, Byte-Suche nach „UMSE“, „Dreamrise“, „dreamrise“ in sichtbaren Texten leer.
+
+## Freigabe S7even (Fragen-Seite 08.11. abends) und Ausführung
+- Nr. 1 und 2 (`L_Demo`, `L_Showcase`): nein, bleiben.
+- Nr. 3 (`T_Demo_*`): ja, aber nicht gelöscht, weil `L_Demo` bleibt und die Bilder nutzt.
+- Nr. 4 (Fallschirm-Bilder und -Klänge): ja, aber nicht gelöscht. Die Sichtung oben war falsch: `T_Parachute` und `T_Parachute_Normal` nutzt `MI_Parachute`, `WAV_ParachuteLoop_01` und `WAV_ParachuteStart` nutzt `CUE_Parachute`; beide stehen unter „Nicht löschen“. Die Dateien liegen auch nicht im Repo (BaseAssets). Erst mit dem Fallschirm zusammen.
+- Nr. 5, 6 und 8: erledigt. Dateien `SAVE_C4DA4D…`, `SAVE_F01EF…`, `SAVE_67278F…`, `SAVE_D1505…` („Welt 4“), `SAVE_48BE70…` („Welt 6“, darin landeten die Händler-Proben), `SAVE_C59170…` („My New Save 849422“) liegen jetzt in `H:/ASH/Saved/qa/loesch_sicherung_0811/entfernt`; die Einträge dazu und „Welt 3“ sind aus `SAVE_LocalData` entfernt, ausgewählt ist „Testwelt“ (`DefaultServerSave`). Vollständige Sicherung vorher: `H:/ASH/Saved/qa/loesch_sicherung_0811`.
+- Nr. 7 (`Ash_Coins`): kommt mit dem Umbau auf Kupfer, Silber, Gold.
