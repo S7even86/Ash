@@ -1,0 +1,7 @@
+Erzeugt am 08.11.2026 mit ElevenLabs Flows, Modell gpt-image-2.5-sunburst, 1280x720, ohne Siegel-Referenz (Flow „Ash Ladebilder Runde 2“ qBypvSt1h8lYvOXP3aoj). Auswahl S7even 08.11.: alle drei ins Spiel.
+Gemeinsamer Rahmen aller Prompts: "Loading-screen background artwork, wide 16:9, highest resolution, for an original dark medieval fantasy survival RPG. ... Realistic AAA game environment concept art, cinematic ... No people, no creatures. Bottom 15 percent naturally darker ... for a loading tip later. No text, no UI, no logo, no watermark, no runes or symbols, no neon, no oversaturation."
+
+DORF: ash-ladebild-dorf-v1.png — small early-medieval village of timber houses with thatched and shingle roofs on a calm river at dusk, wood smoke, wooden jetty with moored rowing boat, fenced vegetable plots, stone well, forested hills; warm amber window light against cool slate-blue sky.
+MOOR: ash-ladebild-moor-v1.png — misty moorland at dawn, weathered plank walkway across peat water and tussock grass, birches and dead trees, distant ruined stone watchtower in fog, low pale sun; cold desaturated green, grey and pale gold.
+WINTER: ash-ladebild-winter-v1.png — snowbound spruce forest in late afternoon, log woodcutter's hut with smoking chimney, felled trunks and chopping block with axe, footprints in deep snow, low winter sun, light snowfall.
+Offen (Tageslimit 08.11.): LAGER bei Nacht (Lagerfeuer, Kochtopf, Fellbettrolle, Unterstand) und MINE (Kupfermine mit Holzstützen, Erzkarren, Laternen).
