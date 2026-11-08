@@ -141,3 +141,11 @@ S7even (Video 23:52): Beim Verschieben im Rucksack blieb der Stapel oft liegen, 
 
 ## Ergebnis S7even, vierte Runde (08.11. nachts)
 - 41 falsch: „Jetzt wird es in die Aktionsleiste gelegt.“ (Das gesperrte Zusammenlegen hatte auch das Umräumen aus der Leiste in den Rucksack abgeschaltet.)
+
+### Split im Menü neu (08.11. nachts, H:\ASH 720901c), Nachtest-Punkt 42
+- Split nutzt jetzt dieselbe Teil-Funktion wie Shift+Ziehen und legt die gewählte Menge direkt in das erste freie Fach außerhalb der Leiste. Die Sperre aus 8c2dc07 ist zurückgenommen, das Umräumen aus der Leiste beim Aufheben wirkt wieder.
+- Im Play: 30 Wood, Split 10 → 20 bleiben in Fach 10, 10 liegen in Fach 11. Prüfskript 42/42.
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 42 | Rucksack | Rechtsklick auf einen Wood-Stapel › Split | Teil liegt in einem freien Rucksackfach, nicht in der Leiste |
