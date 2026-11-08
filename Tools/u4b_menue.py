@@ -965,7 +965,7 @@ if ABSCHNITT == "rahmen":   # WBP_AshWindowFrame nach §3b (Fenster, Ecken, Tite
     for w in (zl, zr):
         keinhit(w)
     ns = add(bp, C["NamedSlot"], "Inhalt", "Spalte")
-    slot(ns, pad=(0, 17, 0, 0), h="FILL")
+    slot(ns, pad=(0, 17, 0, 0), h="FILL", v="FILL", fill=True)   # Inhalt füllt den Kasten (Knöpfe unten)
     for n, h, v, pad, sx, sy in (("EckeOL", "LEFT", "TOP", (-2, -2, 0, 0), 1, 1), ("EckeOR", "RIGHT", "TOP", (0, -2, -2, 0), -1, 1),
                                  ("EckeUL", "LEFT", "BOTTOM", (-2, 0, 0, -2), 1, -1), ("EckeUR", "RIGHT", "BOTTOM", (0, 0, -2, -2), -1, -1)):
         e = add(bp, C["Image"], n, "Rahmen")
@@ -1001,7 +1001,8 @@ ITEM_ZUSTAND = f"""(fn Zustand (Wahl Dimm)
   (if Dimm
     (Variables|Default|SetGrund "{lc('#C9BFA9', 0.4)}")
     (else
-      (Variables|Default|SetGrund "{lc('#C9BFA9')}"))))"""
+      (Variables|Default|SetGrund "{lc('#C9BFA9')}")))
+  (CallFunction|Anwenden))"""
 ITEM_ANWENDEN = f"""(fn Anwenden ()
   (bind a (Variables|Default|GetAlpha))
   (bind t (Variables|WBP_AshMenuItem|GetText))
@@ -1618,4 +1619,595 @@ if ABSCHNITT == "s4_main":
     knopf_delegaten(eg, {"GetKnopfJa": "BeendenJa", "GetKnopfNein": "BeendenNein"})
     meine.append(P_MAIN)
     kompilieren(P_MAIN)
+    speichern()
+
+
+# ===================== Schritt 5: Pause (§16, Seite „Ash Pause“, Fassung „Altes Ash, aufgeräumt“) =====================
+P_PAUSE, P_HELP = f"{MENUS}/WBP_AshPauseMenu", f"{MENUS}/WBP_AshHelpWindow"
+W_PAUSE = "/Game/Ash/UI/Mission/W_PauseMenu"
+PAUSE_EINTRAEGE = [("Weiter", "Esc"), ("Tagebuch", ""), ("Karte", "M"), ("Fertigkeiten", ""), ("Einstellungen", ""),
+                   ("Speichern", ""), ("Laden", ""), ("Hilfe", ""), ("Hauptmenü", ""), ("Beenden", "")]
+HILFE_BEREICHE = ["Bewegung", "Kampf", "Fenster und Tasten", "Rucksack", "Herstellen", "Bauen", "Reparieren", "Händler", "Koop"]
+HILFE_SEITEN = [   # (Bereich, Titel, Text) – Tasten aus IMC_Default und den Tasten-Schildern der Fenster (U4a, QA 07.11.)
+    (0, "Laufen und Springen", "W A S D laufen, Maus umsehen.\nShift halten: sprinten.\nLeertaste: springen."),
+    (0, "Ducken, Liegen, Ausweichen", "Strg oder C: ducken.\nY: hinlegen.\nAlt: ausweichen (Rolle).\nV: Ansicht wechseln."),
+    (1, "Angreifen", "Linke Maustaste: angreifen oder benutzen.\nRechte Maustaste: zielen.\nR: nachladen."),
+    (1, "Schnellleiste", "1 bis 9: Platz der Schnellleiste nehmen.\nF: Licht."),
+    (2, "Fenster öffnen", "Tab: Rucksack.\nM: Karte.\nP: Pause.\nE: mit Dingen und Stationen umgehen."),
+    (2, "In den Fenstern", "Q und E: Reiter wechseln.\nEsc: schließen.\nEnter: bestätigen."),
+    (3, "Benutzen und Menü", "Doppelklick oder Enter: benutzen.\nRechtsklick: Menü am Gegenstand.\nShift+Klick: in das andere Fenster übertragen."),
+    (3, "Teilen und Ablegen", "Shift- oder Alt-Ziehen: Stapel teilen.\nG: ein Teil fallen lassen.\nEntf: zerstören (mit Rückfrage).\nF: sortieren."),
+    (3, "An der Kiste", "T: alles nehmen.\nShift+G: alles einlagern.\nEsc: Kiste schließen."),
+    (4, "Herstellen", "E an einer Station öffnet ihr Herstellen.\nRezept wählen, Enter: herstellen.\nF: Rezept anheften.\nAufträge laufen in der Reihe nacheinander."),
+    (5, "Bauen", "Bauen geht im Bereich einer eigenen Fahne.\nSchlafrolle und Lagerfeuer gehen überall.\nBauteile stellst du an der Werkbank her."),
+    (6, "Reparieren", "Reparieren geht an Werkbank, Amboss und Schneiderbank.\nIm Rucksack das Teil wählen, dann Reparieren."),
+    (7, "Handeln", "E gedrückt halten spricht den Händler an.\nIm Händlerfenster kaufen und verkaufen."),
+    (8, "Zusammen spielen", "In der Pause „Freunde einladen“ (Tab) öffnet die Steam-Einladung.\nNur der Gastgeber speichert und lädt."),
+]
+V5 = "Variables|WBP_AshPauseMenu|Get"
+VH = "Variables|WBP_AshHelpWindow|Get"
+
+BAND_EG = """(event UserInterface|EventPreConstruct (IsDesignTime)
+  (if (Variables|Default|GetKompakt)
+    (Widget|SetVisibility (Variables|WBP_AshMenuBand|GetSiegel) "Collapsed")
+    (Widget|SetVisibility (Variables|WBP_AshMenuBand|GetSchriftzug) "Collapsed")
+    (Widget|SetText(Text) (Variables|WBP_AshMenuBand|GetUntertitel) (Variables|Default|GetTitel))))"""
+ITEM_EG3 = ITEM_EG2.replace("""  (CallFunction|ZusatzSetzen :Neu (Variables|Default|GetZusatz))
+""", """  (CallFunction|ZusatzSetzen :Neu (Variables|Default|GetZusatz))
+  (Widget|SetText(Text) (Variables|WBP_AshMenuItem|GetTasteText) (Variables|Default|GetTasteZeichen))
+  (if (Utilities|Text|TextIsEmpty (Variables|Default|GetTasteZeichen))
+    (Widget|SetVisibility (Variables|WBP_AshMenuItem|GetTaste) "Collapsed")
+    (else
+      (Widget|SetVisibility (Variables|WBP_AshMenuItem|GetTaste) "HitTestInvisible")))
+""")
+
+if ABSCHNITT == "s5_band":   # Band: kompakte Form (ohne Siegel und Schriftzug, Titel klein) und Platz unten für die Gruppe
+    bp = P_BAND
+    add(bp, C["Overlay"], "Fueller", "Inhalt")
+    slot(w_(bp, "Fueller"), fill=True)
+    add(bp, C["NamedSlot"], "Unten", "Inhalt")
+    for n in ("Siegel", "Schriftzug", "Untertitel"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    variable(bp, "Kompakt", "bool", editierbar=True)
+    variable(bp, "Titel", "text", editierbar=True)
+    b = unreal.load_asset(bp)
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    BT.compile_blueprint(b, True)
+    schreiben(eg, BAND_EG)
+    meine.append(bp)
+    kompilieren(bp)
+    # Eintrag: Tasten-Kästchen aus TasteZeichen
+    b = unreal.load_asset(P_ITEM)
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    schreiben(eg, ITEM_EG3)
+    meine.append(P_ITEM)
+    kompilieren(P_ITEM)
+    speichern()
+
+
+def gruppe_dsl():
+    z = [f"""(fn Gruppe ()
+  (bind ps (Class|GameStateBase|GetPlayerArray (Game|GetGameState)))
+  (bind n (Utilities|Array|Length ps))
+  (Widget|SetText(Text) ({V5}GruppeKopf) (Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|Append "Gruppe · " (Utilities|String|ToString(Integer) n)) " von 4")))"""]
+    for i in range(4):
+        z.append(f"""  (if (> n {i})
+    (bind name{i} (PlayerState|GetPlayerName (Utilities|Array|Get(acopy) ps {i})))
+    (Widget|SetText(Text) ({V5}G{i}Name) (Utilities|Text|ToText(String) name{i}))
+    (Widget|SetText(Text) ({V5}G{i}Info) "{'Host · im Spiel' if i == 0 else 'im Spiel'}")
+    (Widget|SetText(Text) ({V5}G{i}Kurz) (Utilities|Text|ToText(String) (Utilities|String|GetSubstring name{i} 0 1)))
+    (Widget|SetRenderOpacity ({V5}G{i}Zeile) 1.0)
+    (else
+      (Widget|SetText(Text) ({V5}G{i}Name) "Freund einladen")
+      (Widget|SetText(Text) ({V5}G{i}Info) "Platz frei")
+      (Widget|SetText(Text) ({V5}G{i}Kurz) "+")
+      (Widget|SetRenderOpacity ({V5}G{i}Zeile) 0.55)))""")
+    return "\n".join(z) + ")"
+
+
+P_ZEIGEN = f"""(fn Zeigen ()
+  (bind liste ({V5}Liste))
+  (for i (range 10)
+    (bind it (Utilities|Casting|CastToWBP_AshMenuItem :Object (Widget|Panel|GetChildAt liste i))
+      (:then
+        (Class|WBPAshMenuItem|Zustand :self it :Wahl (== i (Variables|Default|GetAuswahl)) :Dimm (Utilities|Array|Get(acopy) (Variables|Default|GetDimm) i)))
+      (:CastFailed))))"""
+P_SCHRITT = """(fn Schritt (Richtung)
+  (bind roh (+ (Variables|Default|GetAuswahl) Richtung))
+  (Variables|Default|SetAuswahl (select (< roh 0) 9 (select (> roh 9) 0 roh)))
+  (if (Utilities|Array|Get(acopy) (Variables|Default|GetDimm) (Variables|Default|GetAuswahl))
+    (bind roh2 (+ (Variables|Default|GetAuswahl) Richtung))
+    (Variables|Default|SetAuswahl (select (< roh2 0) 9 (select (> roh2 9) 0 roh2))))
+  (CallFunction|Zeigen))"""
+P_FENSTER = f"""(fn FensterAuf (Klasse)
+  (bind w (UserInterface|CreateWidget Klasse (Widget|GetOwningPlayer)))
+  (bind sl (Widget|AddChildtoOverlay ({V5}Fenster) w))
+  (Layout|OverlaySlot|SetHorizontalAlignment sl "HAlign_Fill")
+  (Layout|OverlaySlot|SetVerticalAlignment sl "VAlign_Fill"))"""
+P_SPEICHERN = f"""(fn Speichern ()
+  (bind sys (Actor|GetComponentbyClass (Game|GetGameMode) "/Game/Ash/Core/Components/BPC_ServerSaveSystem.BPC_ServerSaveSystem_C"))
+  (Class|BPCServerSaveSystem|ServerSaveDataImmediate :self sys)
+  (bind name (Class|BPIGameInstance|BPIGameInstanceGetServerSaveName(Message) (Game|GetGameInstance)))
+  (bind (d gef) (Utilities|Map|Find (Class|BPIGameInstance|BPIGameInstanceGetSaves(Message) (Game|GetGameInstance)) name))
+  (if gef
+    (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData d))
+    (Class|BPIGameInstance|BPIGameInstanceCreateModifySave(Message) (Game|GetGameInstance) name (Utilities|Struct|MakeSSaveSelectorData sn (Math|DateTime|UTCNow) ct lv)))
+  (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P5) :Neu (Utilities|Text|ToText(String) (Utilities|String|Append "gespeichert · " (Utilities|String|ToString(Text) (Utilities|Text|AsTime(fromUTC) (Math|DateTime|UTCNow)))))))"""
+P_RUECK = f"""(fn RueckAuf (Modus)
+  (Variables|Default|SetRueckModus Modus)
+  (Widget|SetText(Text) ({V5}RueckText) (select (== Modus 1) "Zurück ins Hauptmenü?" "Das Spiel beenden?"))
+  (if (Variables|Default|GetIstHost)
+    (Widget|SetText(Text) ({V5}RueckHinweis) "Die Welt endet damit für alle Mitspieler.")
+    (else
+      (Widget|SetText(Text) ({V5}RueckHinweis) "Du verlässt die Welt; die anderen spielen weiter.")))
+  (Widget|SetVisibility ({V5}Rueckfrage) "Visible")
+  (Class|WBPAshWindowFrame|Oeffnen :self ({V5}RueckRahmen)))"""
+P_SA = "(Class|BFLShortcuts|GetSharedActionsComponent (Game|GetPlayerController 0))"
+P_BEST = f"""(fn Bestaetigen ()
+  (bind pm (Variables|Default|GetPause))
+  (switch int (Variables|Default|GetAuswahl)
+    (:0 (Class|WPauseMenu|ResumeClick :self pm))
+    (:1 (Class|BPCSharedActions|TogglePauseMenu :self {P_SA}) (Class|BPCSharedActions|ToggleMenu {P_SA} 0)
+        (bind h1 (Utilities|Casting|CastToW_HUD :Object (PlayerController|Player|BPIGetMainUI(Message) (Game|GetPlayerController 0)))
+          (:then (Class|WInventoryHUD|LoadQuestlog :self (Class|WHUD|GetW_InventoryHUD :self h1)))
+          (:CastFailed)))
+    (:2 (Class|BPCSharedActions|TogglePauseMenu :self {P_SA}) (Class|BPCSharedActions|ToggleMenu {P_SA} 1))
+    (:3 (Class|BPCSharedActions|TogglePauseMenu :self {P_SA}) (Class|BPCSharedActions|ToggleMenu {P_SA} 0)
+        (bind h3 (Utilities|Casting|CastToW_HUD :Object (PlayerController|Player|BPIGetMainUI(Message) (Game|GetPlayerController 0)))
+          (:then (Class|WInventoryHUD|LoadSkillTree :self (Class|WHUD|GetW_InventoryHUD :self h3)))
+          (:CastFailed)))
+    (:4 (Class|WPauseMenu|OptionsClick :self pm))
+    (:5 (if (Variables|Default|GetIstHost) (CallFunction|Speichern)))
+    (:6 (if (Variables|Default|GetIstHost) (bind w6 (UserInterface|CreateWidget "/Game/Ash/UI/Menus/WBP_AshSaveWindow.WBP_AshSaveWindow_C" (Widget|GetOwningPlayer))) (bind s6 (Widget|AddChildtoOverlay ({V5}Fenster) w6)) (Layout|OverlaySlot|SetHorizontalAlignment s6 "HAlign_Fill") (Layout|OverlaySlot|SetVerticalAlignment s6 "VAlign_Fill")))
+    (:7 (bind w7 (UserInterface|CreateWidget "/Game/Ash/UI/Menus/WBP_AshHelpWindow.WBP_AshHelpWindow_C" (Widget|GetOwningPlayer))) (bind s7 (Widget|AddChildtoOverlay ({V5}Fenster) w7)) (Layout|OverlaySlot|SetHorizontalAlignment s7 "HAlign_Fill") (Layout|OverlaySlot|SetVerticalAlignment s7 "VAlign_Fill"))
+    (:8 (CallFunction|RueckAuf :Modus 1))
+    (:9 (CallFunction|RueckAuf :Modus 2))))"""
+P_ANNEHMEN = f"""(fn Annehmen ()
+  (if (Widget|IsVisible ({V5}Rueckfrage))
+    (if (== (Variables|Default|GetRueckModus) 1)
+      (Class|BPIPlayerController|BPIPlayerControllerDisconnect(Message) (Game|GetPlayerController 0))
+      (else
+        (Game|QuitGame (Game|GetPlayerController 0))))
+    (else
+      (CallFunction|Bestaetigen))))"""
+P_KEY = f"""(fn OnKeyDown (MyGeometry InKeyEvent)
+  (if (or (Widget|Panel|HasAnyChildren ({V5}Fenster)) (Widget|Panel|HasAnyChildren (Class|WPauseMenu|GetSecondaryMenu :self (Variables|Default|GetPause))))
+    {U}
+    (else
+      (bind name (Utilities|String|ToString(Text) (Input|Key|GetKeyDisplayName (Input|KeyEvent|GetKey InKeyEvent))))
+      (if (Utilities|String|EqualExactly(String) name "E")
+        (CallFunction|Annehmen)
+        {H}
+        (elif (Utilities|String|EqualExactly(String) name "Tab")
+          (CallFunction|Einladen)
+          {H}
+          (elif (and (Utilities|String|EqualExactly(String) name "M") (not (Widget|IsVisible ({V5}Rueckfrage))))
+            (Variables|Default|SetAuswahl 2)
+            (CallFunction|Bestaetigen)
+            {H}
+            (else
+              (switch Utilities|FlowControl|Switch|SwitchonEUINavigationAction (Input|KeyEvent|GetKeyEventNavigationAction InKeyEvent)
+                (:Accept (CallFunction|Annehmen) {H})
+                (:Back
+                  (if (Widget|IsVisible ({V5}Rueckfrage))
+                    (Widget|SetVisibility ({V5}Rueckfrage) "Collapsed")
+                    (else
+                      (Class|WPauseMenu|ResumeClick :self (Variables|Default|GetPause))))
+                  {H})
+                (:Invalid
+                  (if (Widget|IsVisible ({V5}Rueckfrage))
+                    {U}
+                    (else
+                      (switch Utilities|FlowControl|Switch|SwitchonEUINavigation (Input|KeyEvent|GetKeyEventNavigationDirection InKeyEvent)
+                        (:Up (CallFunction|Schritt :Richtung -1) {H})
+                        (:Down (CallFunction|Schritt :Richtung 1) {H})
+                        (:Invalid {U})))))))))))))"""
+P_MAUS = f"""(fn OnMouseButtonDown (MyGeometry MouseEvent)
+  (if (or (Widget|IsVisible ({V5}Rueckfrage)) (Widget|Panel|HasAnyChildren ({V5}Fenster)))
+    {U}
+    (else
+      (if (Widget|IsHovered (Widget|Panel|GetChildAt ({V5}Liste) (Variables|Default|GetAuswahl)))
+        (CallFunction|Bestaetigen)
+        {H}
+        (else
+          {U})))))"""
+P_EINLADEN = """(fn Einladen ()
+  (Online|AdvancedExternalUI|ShowInviteUI (Game|GetPlayerController 0)
+    (:OnSuccess)
+    (:OnFailure)))"""
+P_EG = f"""(event Custom|KlickJa
+  (CallFunction|Annehmen))
+
+(event Custom|KlickNein
+  (Widget|SetVisibility ({V5}Rueckfrage) "Collapsed"))
+
+(event Custom|KlickEinladen
+  (CallFunction|Einladen))
+
+(event UserInterface|EventConstruct
+  (Variables|Default|SetPause (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass "{W_PAUSE}.W_PauseMenu_C") 0))
+  (Button|Event|BindEventtoOnClicked :self ({V5}RueckJa))
+  (Button|Event|BindEventtoOnClicked :self ({V5}RueckNein))
+  (Button|Event|BindEventtoOnClicked :self ({V5}KnopfEinladen))
+  (Variables|Default|SetIstHost (Networking|HasAuthority (Game|GetPlayerController 0)))
+  (bind gast (not (Variables|Default|GetIstHost)))
+  (Utilities|Array|Clear (Variables|Default|GetDimm))
+  (for i (range 10)
+    (Utilities|Array|Add (Variables|Default|GetDimm) (and gast (or (== i 5) (== i 6)))))
+  (if gast
+    (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P5) :Neu "nur der Host")
+    (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P6) :Neu "nur der Host"))
+  (Variables|Default|SetAuswahl 0)
+  (CallFunction|Gruppe)
+  (CallFunction|Zeigen)
+  (Widget|SetKeyboardFocus self))
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (bind umps (Widget|Panel|HasAnyChildren (Class|WPauseMenu|GetSecondaryMenu :self (Variables|Default|GetPause))))
+  (Widget|SetRenderOpacity self (select umps 0.0 1.0))
+  (if (not (or umps (Widget|Panel|HasAnyChildren ({V5}Fenster))))
+    (if (not (Widget|HasAnyUserFocusedDescendants self))
+      (Widget|SetKeyboardFocus self))
+    (if (not (Widget|IsVisible ({V5}Rueckfrage)))
+      (bind liste ({V5}Liste))
+      (for i (range 10)
+        (if (and (Widget|IsHovered (Widget|Panel|GetChildAt liste i)) (!= i (Variables|Default|GetAuswahl)))
+          (if (not (Utilities|Array|Get(acopy) (Variables|Default|GetDimm) i))
+            (Variables|Default|SetAuswahl i)
+            (CallFunction|Zeigen)))))))"""
+
+
+def gruppen_zeile(bp, i):
+    z = add(bp, C["HorizontalBox"], f"G{i}Zeile", "GruppeListe")
+    slot(z, pad=(0, 0, 0, 7), h="FILL")
+    sb = add(bp, C["SizeBox"], f"G{i}BildBox", f"G{i}Zeile")
+    sb.set_width_override(30)
+    sb.set_height_override(30)
+    slot(sb, v="CENTER")
+    bi = add(bp, C["Border"], f"G{i}Bild", f"G{i}BildBox")
+    bi.set_editor_property("background", brush(draw="ROUNDED_BOX", tint=lin("#2A2B30"), outline=(1, lin("#C9963E", 0.35))))
+    bi.set_editor_property("horizontal_alignment", unreal.HorizontalAlignment.H_ALIGN_CENTER)
+    bi.set_editor_property("vertical_alignment", unreal.VerticalAlignment.V_ALIGN_CENTER)
+    k = add(bp, C["TextBlock"], f"G{i}Kurz", f"G{i}Bild")
+    text(k, "+", font("F_AshOswald", "Regular", 13), lin("#ECE4D2"), upper=True)
+    tx = add(bp, C["VerticalBox"], f"G{i}Texte", f"G{i}Zeile")
+    slot(tx, pad=(10, 0, 0, 0), fill=True, v="CENTER")
+    n = add(bp, C["TextBlock"], f"G{i}Name", f"G{i}Texte")
+    text(n, "Freund einladen", font("F_AshSourceSans", "Regular", 14), lin("#ECE4D2"))
+    inf = add(bp, C["TextBlock"], f"G{i}Info", f"G{i}Texte")
+    text(inf, "Platz frei", font("F_AshSourceSans", "Regular", 12), lin("#A9A294"))
+    h = add(bp, C["TextBlock"], f"G{i}Host", f"G{i}Zeile")
+    text(h, "◆", font("F_AshSourceSans", "Regular", 12), lin("#D9A84A"))
+    slot(h, v="CENTER")
+    vis(h, "HIT_TEST_INVISIBLE" if i == 0 else "COLLAPSED")   # vorläufig: Platz 0 ist der Host
+    for nm in (f"G{i}Zeile", f"G{i}Name", f"G{i}Info", f"G{i}Kurz"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{nm}"), bIsVariable=True)
+
+
+if ABSCHNITT == "s5_pause":
+    bp = P_PAUSE
+    neues_wbp(bp)
+    o = add(bp, C["Overlay"], "Wurzel")
+    band = add(bp, f"{bp_pfad(P_BAND)}_C", "Band", "Wurzel")
+    slot(band, h="LEFT", v="FILL")
+    band.set_editor_property("Kompakt", True)
+    band.set_editor_property("Titel", unreal.Text("Pause"))
+    for slotname, wname in (("Liste", "Liste"), ("Unten", "Gruppe")):
+        if not w_(bp, wname):
+            reg("SetNamedSlotContent", widgetBlueprint=ref(bp_pfad(bp)), hostWidget=ref(f"{bp_pfad(bp)}:WidgetTree.Band"),
+                slotName=slotname, widgetClass=ref(C["VerticalBox"]), widgetName=wname)
+    for i, (lbl, ts) in enumerate(PAUSE_EINTRAEGE):
+        e = add(bp, f"{bp_pfad(P_ITEM)}_C", f"P{i}", "Liste")
+        e.set_editor_property("Label", unreal.Text(lbl))
+        e.set_editor_property("TasteZeichen", unreal.Text(ts))
+        if lbl == "Fertigkeiten":   # „und Berufe“ klein darunter, sonst ragt der Eintrag über die Bandlinie
+            e.set_editor_property("Zusatz", unreal.Text("und Berufe"))
+        slot(e, pad=(0, 0, 0, 14 if i < 9 else 0), h="LEFT")
+    gk = add(bp, C["TextBlock"], "GruppeKopf", "Gruppe")
+    text(gk, "Gruppe · 1 von 4", font("F_AshOswald", "Regular", 13, 80), lin("#D9A84A"), upper=True)
+    slot(gk, pad=(0, 0, 0, 10))
+    add(bp, C["VerticalBox"], "GruppeListe", "Gruppe")
+    for i in range(4):
+        gruppen_zeile(bp, i)
+    ke = knopf(bp, "KnopfEinladen", "Gruppe", "Freunde einladen", "Tab")
+    slot(ke, pad=(0, 6, 0, 0), h="LEFT")
+    # Chip oben rechts
+    ch = add(bp, C["Border"], "Chip", "Wurzel")
+    ch.set_editor_property("background", brush(draw="ROUNDED_BOX", tint=lin("#08080A", 0.75), outline=(1, lin("#FFFFFF", 0.12))))
+    ch.set_editor_property("padding", unreal.Margin(12, 5, 12, 5))
+    slot(ch, pad=(0, 43, 58, 0), h="RIGHT", v="TOP")
+    chh = add(bp, C["HorizontalBox"], "ChipZeile", "Chip")
+    dot = add(bp, C["Image"], "ChipPunkt", "ChipZeile")
+    image(dot, brush(draw="ROUNDED_BOX", size=(9, 9), tint=lin("#8FB36A")))
+    slot(dot, v="CENTER")
+    ct = add(bp, C["TextBlock"], "ChipText", "ChipZeile")
+    text(ct, "Spiel läuft weiter", font("F_AshOswald", "Regular", 13, 80), lin("#ECE4D2"), upper=True)
+    slot(ct, pad=(8, 0, 0, 0), v="CENTER")
+    # Tasten unten rechts: E Wählen · Esc Weiter
+    un = add(bp, C["HorizontalBox"], "Unten", "Wurzel")
+    slot(un, pad=(0, 0, 50, 28), h="RIGHT", v="BOTTOM")
+    for nm, z, t, padl in (("TasteE", "E", "Wählen", 0), ("TasteEsc", "Esc", "Weiter", 24)):
+        k, _ = taste_box(bp, nm, "Unten", z)
+        slot(k, pad=(padl, 0, 0, 0), v="CENTER")
+        tt = add(bp, C["TextBlock"], nm + "Wort", "Unten")
+        text(tt, t, font("F_AshSourceSans", "Regular", 12), lin("#B5AB97"))
+        slot(tt, pad=(6, 0, 0, 0), v="CENTER")
+    # Fenster-Platz (Laden, Hilfe) und Rückfrage
+    fe = add(bp, C["Overlay"], "Fenster", "Wurzel")
+    slot(fe, h="FILL", v="FILL")
+    vis(fe, "SELF_HIT_TEST_INVISIBLE")
+    rf = add(bp, C["Border"], "Rueckfrage", "Wurzel")
+    rf.set_editor_property("background", brush(tint=lin("#000000", 0.55)))
+    rf.set_editor_property("horizontal_alignment", unreal.HorizontalAlignment.H_ALIGN_CENTER)
+    rf.set_editor_property("vertical_alignment", unreal.VerticalAlignment.V_ALIGN_CENTER)
+    slot(rf, h="FILL", v="FILL")
+    vis(rf, "COLLAPSED")
+    rb = add(bp, C["SizeBox"], "RueckBreite", "Rueckfrage")
+    rb.set_width_override(470)
+    fr = add(bp, f"{bp_pfad(P_FRAME)}_C", "RueckRahmen", "RueckBreite")
+    fr.set_editor_property("Titel", unreal.Text("Verlassen"))
+    if not w_(bp, "RueckInhalt"):
+        reg("SetNamedSlotContent", widgetBlueprint=ref(bp_pfad(bp)), hostWidget=ref(f"{bp_pfad(bp)}:WidgetTree.RueckRahmen"),
+            slotName="Inhalt", widgetClass=ref(C["VerticalBox"]), widgetName="RueckInhalt")
+    rt = add(bp, C["TextBlock"], "RueckText", "RueckInhalt")
+    text(rt, "", font("F_AshSourceSans", "Regular", 15), lin("#ECE4D2"))
+    rh = add(bp, C["TextBlock"], "RueckHinweis", "RueckInhalt")
+    text(rh, "", font("F_AshSourceSans", "Regular", 13), lin("#B5AB97"), wrap=True)
+    slot(rh, pad=(0, 6, 0, 0))
+    rk = add(bp, C["HorizontalBox"], "RueckKnoepfe", "RueckInhalt")
+    slot(rk, pad=(0, 17, 0, 0), h="RIGHT")
+    knopf(bp, "RueckNein", "RueckKnoepfe", "Abbrechen", "Esc")
+    slot(knopf(bp, "RueckJa", "RueckKnoepfe", "Ja", "Enter", True), pad=(8, 0, 0, 0))
+    for n in ("Liste", "GruppeKopf", "Fenster", "Rueckfrage", "RueckRahmen", "RueckText", "RueckHinweis", "RueckJa", "RueckNein",
+              "KnopfEinladen") + tuple(f"P{i}" for i in range(10)):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    for n, typ in (("Auswahl", "int"), ("RueckModus", "int"), ("IstHost", "bool")):
+        variable(bp, n, typ)
+    b = unreal.load_asset(bp)
+    if "Dimm" not in BT.list_variables(b):
+        BT.add_variable(b, "Dimm", "bool", container_type=CT.ARRAY)
+    if "Pause" not in BT.list_variables(b):
+        BT.add_object_variable(b, "Pause", unreal.load_asset(W_PAUSE).generated_class())
+    leeren(BT.get_graph(b, "EventGraph"))
+    for gn, params in (("Gruppe", []), ("Zeigen", []), ("Schritt", [("Richtung", "int", True)]), ("Speichern", []),
+                       ("RueckAuf", [("Modus", "int", True)]), ("Bestaetigen", []), ("Annehmen", []), ("Einladen", [])):
+        graph_neu(b, gn, params)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("Gruppe", gruppe_dsl()), ("Zeigen", P_ZEIGEN), ("Schritt", P_SCHRITT),
+                     ("Speichern", P_SPEICHERN), ("RueckAuf", P_RUECK), ("Einladen", P_EINLADEN), ("Bestaetigen", P_BEST),
+                     ("Annehmen", P_ANNEHMEN)):
+        schreiben(BT.get_graph(b, gn), code)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("OnKeyDown", P_KEY), ("OnMouseButtonDown", P_MAUS)):
+        schreiben(graph_neu(b, gn), code)
+    eg = BT.get_graph(b, "EventGraph")
+    try:
+        schreiben(eg, P_EG)
+    except RuntimeError as e:
+        if "Event Dispatcher pin is not connected" not in str(e):
+            raise
+    knopf_delegaten(eg, {"GetRueckJa": "KlickJa", "GetRueckNein": "KlickNein", "GetKnopfEinladen": "KlickEinladen"})
+    kompilieren(bp)
+    unreal.get_default_object(b.generated_class()).set_editor_property("is_focusable", True)
+    kompilieren(bp)
+    speichern()
+
+
+# --- Hilfe: Bereiche links, Seite rechts, vor/zurück (S7even 08.11.) ---
+H_ZEIGEN = f"""(fn Zeigen ()
+  (bind s (Variables|Default|GetSeite))
+  (bind b (Utilities|Array|Get(acopy) (Variables|Default|GetSBereich) s))
+  (for i (range {len(HILFE_BEREICHE)})
+    (bind t (Utilities|Casting|CastToTextBlock :Object (Widget|Panel|GetChildAt ({VH}Bereiche) i))
+      (:then
+        (if (== i b)
+          (Class|Text|SetColorandOpacity :self t :ColorAndOpacity "{sc('#F0CF7A')}")
+          (else
+            (Class|Text|SetColorandOpacity :self t :ColorAndOpacity "{sc('#C9BFA9')}"))))
+      (:CastFailed)))
+  (Variables|Default|SetNr 0)
+  (Variables|Default|SetAnz 0)
+  (for j (range (Utilities|Array|Length (Variables|Default|GetSBereich)))
+    (if (== (Utilities|Array|Get(acopy) (Variables|Default|GetSBereich) j) b)
+      (Variables|Default|SetAnz (+ (Variables|Default|GetAnz) 1))
+      (if (<= j s)
+        (Variables|Default|SetNr (+ (Variables|Default|GetNr) 1)))))
+  (Widget|SetText(Text) ({VH}STitel) (Utilities|Text|ToText(String) (Utilities|Array|Get(acopy) (Variables|Default|GetTitelliste) s)))
+  (Widget|SetText(Text) ({VH}SText) (Utilities|Text|ToText(String) (Utilities|Array|Get(acopy) (Variables|Default|GetTextliste) s)))
+  (Widget|SetText(Text) ({VH}SZaehler) (Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append "Seite " (Utilities|String|ToString(Integer) (Variables|Default|GetNr))) " von ") (Utilities|String|ToString(Integer) (Variables|Default|GetAnz))))))"""
+H_BLAETTERN = """(fn Blaettern (Richtung)
+  (Variables|Default|SetSeite (Math|Integer|Clamp(Integer) (+ (Variables|Default|GetSeite) Richtung) 0 (- (Utilities|Array|Length (Variables|Default|GetSBereich)) 1)))
+  (CallFunction|Zeigen))"""
+H_BEREICH = """(fn BereichWahl (Ziel)
+  (bind z (Math|Integer|Clamp(Integer) Ziel 0 (- (Utilities|Array|Length (Variables|Default|GetSBereich)) 1)))
+  (Variables|Default|SetGefunden false)
+  (for j (range (Utilities|Array|Length (Variables|Default|GetSBereich)))
+    (if (and (not (Variables|Default|GetGefunden)) (== (Utilities|Array|Get(acopy) (Variables|Default|GetSBereich) j) Ziel))
+      (Variables|Default|SetSeite j)
+      (Variables|Default|SetGefunden true)))
+  (CallFunction|Zeigen))"""
+H_KEY = f"""(fn OnKeyDown (MyGeometry InKeyEvent)
+  (switch Utilities|FlowControl|Switch|SwitchonEUINavigationAction (Input|KeyEvent|GetKeyEventNavigationAction InKeyEvent)
+    (:Back (Widget|RemovefromParent self) {H})
+    (:Accept (CallFunction|Blaettern :Richtung 1) {H})
+    (:Invalid
+      (bind b (Utilities|Array|Get(acopy) (Variables|Default|GetSBereich) (Variables|Default|GetSeite)))
+      (switch Utilities|FlowControl|Switch|SwitchonEUINavigation (Input|KeyEvent|GetKeyEventNavigationDirection InKeyEvent)
+        (:Left (CallFunction|Blaettern :Richtung -1) {H})
+        (:Right (CallFunction|Blaettern :Richtung 1) {H})
+        (:Up (CallFunction|BereichWahl :Ziel (- b 1)) {H})
+        (:Down (CallFunction|BereichWahl :Ziel (+ b 1)) {H})
+        (:Invalid {U})))))"""
+H_MAUS = f"""(fn OnMouseButtonDown (MyGeometry MouseEvent)
+  (for i (range {len(HILFE_BEREICHE)})
+    (if (Widget|IsHovered (Widget|Panel|GetChildAt ({VH}Bereiche) i))
+      (CallFunction|BereichWahl :Ziel i)))
+  {H})"""
+H_EG = f"""(event Custom|KlickVor
+  (CallFunction|Blaettern :Richtung 1))
+
+(event Custom|KlickZurueck
+  (CallFunction|Blaettern :Richtung -1))
+
+(event Custom|KlickZu
+  (Widget|RemovefromParent self))
+
+(event UserInterface|EventConstruct
+  (Button|Event|BindEventtoOnClicked :self ({VH}KnopfVor))
+  (Button|Event|BindEventtoOnClicked :self ({VH}KnopfZurueck))
+  (Button|Event|BindEventtoOnClicked :self ({VH}KnopfZu))
+  (Variables|Default|SetSeite 0)
+  (CallFunction|Zeigen)
+  (Class|WBPAshWindowFrame|Oeffnen :self ({VH}HilfeRahmen))
+  (Widget|SetKeyboardFocus self))
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (if (not (Widget|HasAnyUserFocusedDescendants self))
+    (Widget|SetKeyboardFocus self)))"""
+
+if ABSCHNITT == "s5_hilfe":
+    bp = P_HELP
+    neues_wbp(bp)
+    add(bp, C["Overlay"], "Wurzel")
+    ab = add(bp, C["Image"], "Abdunklung", "Wurzel")
+    image(ab, brush(tint=lin("#08080A", 0.80)))
+    slot(ab, h="FILL", v="FILL")
+    gr = add(bp, C["SizeBox"], "Groesse", "Wurzel")
+    gr.set_width_override(1100)
+    gr.set_height_override(720)
+    slot(gr, h="CENTER", v="CENTER")
+    fr = add(bp, f"{bp_pfad(P_FRAME)}_C", "HilfeRahmen", "Groesse")
+    fr.set_editor_property("Titel", unreal.Text("Hilfe"))
+    if not w_(bp, "HilfeInhalt"):
+        reg("SetNamedSlotContent", widgetBlueprint=ref(bp_pfad(bp)), hostWidget=ref(f"{bp_pfad(bp)}:WidgetTree.HilfeRahmen"),
+            slotName="Inhalt", widgetClass=ref(C["HorizontalBox"]), widgetName="HilfeInhalt")
+    bb = add(bp, C["SizeBox"], "BereichBreite", "HilfeInhalt")
+    bb.set_width_override(270)
+    be = add(bp, C["VerticalBox"], "Bereiche", "BereichBreite")
+    for i, n in enumerate(HILFE_BEREICHE):
+        t = add(bp, C["TextBlock"], f"B{i}", "Bereiche")
+        text(t, n, font("F_AshCinzel", "Medium", 16, 60), lin("#C9BFA9"), upper=True)
+        slot(t, pad=(0, 0, 0, 13))
+        vis(t, "VISIBLE")
+    li = add(bp, C["Image"], "Trenner", "HilfeInhalt")
+    image(li, brush(size=(1, 1)), lin("#C9963E", 0.35))
+    slot(li, pad=(10, 0, 26, 0), v="FILL")
+    se = add(bp, C["VerticalBox"], "Seite", "HilfeInhalt")
+    slot(se, fill=True)
+    st = add(bp, C["TextBlock"], "STitel", "Seite")
+    text(st, "", font("F_AshCinzel", "Medium", 22, 100), lin("#ECE4D2"), upper=True, shadow=SCHATTEN)
+    sz = add(bp, C["TextBlock"], "SZaehler", "Seite")
+    text(sz, "", font("F_AshOswald", "Regular", 13, 60), lin("#A9A294"), upper=True)
+    slot(sz, pad=(0, 4, 0, 0))
+    sx = add(bp, C["TextBlock"], "SText", "Seite")
+    text(sx, "", font("F_AshSourceSans", "Regular", 17), lin("#ECE4D2"), wrap=True)
+    sx.set_editor_property("line_height_percentage", 1.25)
+    slot(sx, pad=(0, 18, 0, 0))
+    fu = add(bp, C["Overlay"], "Fueller", "Seite")
+    slot(fu, fill=True)
+    kn = add(bp, C["HorizontalBox"], "Knoepfe", "Seite")
+    slot(kn, h="RIGHT")
+    for n, lbl, ts, haupt in (("KnopfZu", "Schliessen", "Esc", False), ("KnopfZurueck", "Zurück", "‹", False), ("KnopfVor", "Weiter", "›", True)):
+        slot(knopf(bp, n, "Knoepfe", lbl, ts, haupt), pad=(8, 0, 0, 0))
+    for n in ("Bereiche", "STitel", "SZaehler", "SText", "HilfeRahmen", "KnopfVor", "KnopfZurueck", "KnopfZu"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    for n, typ in (("Seite", "int"), ("Nr", "int"), ("Anz", "int"), ("Gefunden", "bool")):
+        variable(bp, n, typ)
+    b = unreal.load_asset(bp)
+    for n, typ in (("SBereich", "int"), ("Titelliste", "string"), ("Textliste", "string")):   # nicht STitel/SText: so heißen die Textfelder
+        if n not in BT.list_variables(b):
+            BT.add_variable(b, n, typ, container_type=CT.ARRAY)
+    leeren(BT.get_graph(b, "EventGraph"))
+    for gn, params in (("Zeigen", []), ("Blaettern", [("Richtung", "int", True)]), ("BereichWahl", [("Ziel", "int", True)])):
+        graph_neu(b, gn, params)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("Zeigen", H_ZEIGEN), ("Blaettern", H_BLAETTERN), ("BereichWahl", H_BEREICH)):
+        schreiben(BT.get_graph(b, gn), code)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("OnKeyDown", H_KEY), ("OnMouseButtonDown", H_MAUS)):
+        schreiben(graph_neu(b, gn), code)
+    eg = BT.get_graph(b, "EventGraph")
+    try:
+        schreiben(eg, H_EG)
+    except RuntimeError as e:
+        if "Event Dispatcher pin is not connected" not in str(e):
+            raise
+    knopf_delegaten(eg, {"GetKnopfVor": "KlickVor", "GetKnopfZurueck": "KlickZurueck", "GetKnopfZu": "KlickZu"})
+    kompilieren(bp)
+    cdo = unreal.get_default_object(b.generated_class())
+    cdo.set_editor_property("is_focusable", True)
+    cdo.set_editor_property("SBereich", [s[0] for s in HILFE_SEITEN])
+    cdo.set_editor_property("Titelliste", [s[1] for s in HILFE_SEITEN])
+    cdo.set_editor_property("Textliste", [s[2] for s in HILFE_SEITEN])
+    kompilieren(bp)
+    print(TAG, "Seiten", len(unreal.get_default_object(b.generated_class()).get_editor_property("Titelliste")))
+    speichern()
+
+# --- W_PauseMenu als Hülle: UMPS-Liste aus, Ash-Pause hinein ---
+if ABSCHNITT == "s5_huelle":
+    bp = W_PAUSE
+    if not w_(bp, "AshPause"):
+        kinder = [e[0] for e in baum(bp) if e[2] == "Overlay_26"]
+        print(TAG, "Kinder Overlay_26", kinder)
+    ap = add(bp, f"{bp_pfad(P_PAUSE)}_C", "AshPause", "Overlay_26", 2)
+    slot(ap, h="FILL", v="FILL")
+    kinder = [e[0] for e in baum(bp) if e[2] == "Overlay_26"]
+    reg("MoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.AshPause"),
+        newParent=ref(f"{bp_pfad(bp)}:WidgetTree.Overlay_26"), childIndex=3)   # unter SecondaryMenu (UMPS-Einstellungen bis Schritt 6)
+    vis(w_(bp, "PrimaryMenu"), "COLLAPSED")
+    meine.append(bp)
+    kompilieren(bp)
+    for e in baum(bp):
+        if e[2] == "Overlay_26":
+            print(TAG, "Baum", e)
+    speichern()
+
+# --- Spielstand-Fenster auch in der Welt: Laden über servertravel, Zurück-Knopf der Lobby nur, wenn es sie gibt ---
+if ABSCHNITT == "s5_savewelt":
+    b = unreal.load_asset(P_SAVE)
+    laden = S_LADEN.replace("""    (Class|WLobbyMenu|StartGame :self (Variables|Default|GetLobby) :Level lv)
+    (Widget|RemovefromParent self)))""", """    (Widget|RemovefromParent self)
+    (Utilities|IsValid (Variables|Default|GetLobby)
+      (:"Is Valid"
+        (Class|WLobbyMenu|StartGame :self (Variables|Default|GetLobby) :Level lv))
+      (:"Is Not Valid"
+        (Development|ExecuteConsoleCommand (Utilities|String|Append (Utilities|String|Append "servertravel " lv) "?listen") (Game|GetPlayerController 0))))))""")
+    assert laden != S_LADEN
+    eg_neu = S_EG.replace("""(event UserInterface|EventDestruct
+  (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self (Variables|Default|GetLobby)) "Visible"))""", """(event UserInterface|EventDestruct
+  (Utilities|IsValid (Variables|Default|GetLobby)
+    (:"Is Valid"
+      (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self (Variables|Default|GetLobby)) "Visible"))
+    (:"Is Not Valid")))""").replace("""  (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self (Variables|Default|GetLobby)) "Collapsed")
+""", "").replace("""  (Widget|SetKeyboardFocus self))
+
+(event UserInterface|EventTick""", """  (Widget|SetKeyboardFocus self)
+  (Utilities|IsValid (Variables|Default|GetLobby)
+    (:"Is Valid"
+      (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self (Variables|Default|GetLobby)) "Collapsed"))
+    (:"Is Not Valid")))
+
+(event UserInterface|EventTick""")
+    assert eg_neu.count("IsValid") == 2
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    schreiben(graph_neu(b, "Laden"), laden)
+    try:
+        schreiben(eg, eg_neu)
+    except RuntimeError as e:
+        if "Event Dispatcher pin is not connected" not in str(e):
+            raise
+    knopf_delegaten(eg, {"GetKnopfLaden": "KlickLaden", "GetKnopfZurueck": "KlickZurueck", "GetKnopfLoeschen": "KlickLoeschen",
+                         "GetFrageJa": "KlickJa", "GetFrageNein": "KlickNein"})
+    meine.append(P_SAVE)
+    kompilieren(P_SAVE)
+    speichern()
+
+if ABSCHNITT == "s5_zustand":   # Zustand wendet Farbe sofort an (gedimmt sichtbar ohne Übergang)
+    b = unreal.load_asset(P_ITEM)
+    schreiben(graph_neu(b, "Zustand", [("Wahl", "bool", True), ("Dimm", "bool", True)]), ITEM_ZUSTAND)
+    meine.append(P_ITEM)
+    kompilieren(P_ITEM)
     speichern()
