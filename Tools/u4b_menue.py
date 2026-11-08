@@ -5608,3 +5608,484 @@ if ABSCHNITT == "s8v_allein":
     meine.append(LOBBY)
     kompilieren(LOBBY)
     speichern()
+
+
+# ===================== Nacharbeit Schritt 9: Karte (Fassung „Karte groß, Legende mit Häkchen“) =====================
+# Eigene Kartenpunkte statt der Paket-Marker: sechs Arten mit Häkchen in der Legende, Auswahl per Klick, F Ziel, Leertaste Marker,
+# Maßstab, deutsche Reiter. Grab = letzter Tod (am Spieler-Controller mitgeführt), eigener Marker übersteht Speichern und Laden.
+P_BIG = "/Game/Ash/UI/W_Bigmap"
+P_PIN = f"{MENUS}/WBP_AshKartenPin"
+VB = "Variables|W_Bigmap|Get"
+VP = "Variables|WBP_AshKartenPin|Get"
+KARTE_ARTEN = [   # Name, Zeichen, Farbe, Kurztext
+    ("Orte", "T_AshUI_Mark_Place", "#D9A84A", "Ein Ort mit Wappen. Hier gibt es Schutz, Handel oder Gefahr."),
+    ("Lager", "T_AshUI_Mark_Flag", "#C9963E", "Ein Bett: Hier wachst du nach dem Tod wieder auf."),
+    ("Mitspieler", "T_AshUI_Mark_Player", "#6FBF5A", "Ein Mitspieler aus deiner Gruppe."),
+    ("Grab", "T_AshUI_Mark_Grave", "#B5AB97", "Hier bist du zuletzt gestorben. Deine Sachen liegen noch dort."),
+    ("Questziel", "T_AshUI_Mark_Quest", "#F0CF7A", "Das Ziel deiner aktuellen Aufgabe."),
+    ("Eigene Marker", "T_AshUI_Mark_Place", "#ECE4D2", "Dein eigener Marker. Er bleibt nach dem Speichern erhalten."),
+]
+BRUSHES = f"{STYLE}/Brushes"
+PIN_ZEIGEN = "(fn ZeigenK ()\n" + "\n".join(
+    f'  (Widget|SetRenderOpacity ({VP}I{i}) (select (== (Variables|Default|GetArt) {i}) 1.0 0.0))' for i in range(6)) + f"""
+  (Widget|SetRenderOpacity ({VP}Name) (select (Utilities|Text|TextIsEmpty (Widget|GetText(Text) ({VP}Name))) 0.0 1.0)))"""
+
+if ABSCHNITT == "s9n_pin":
+    bp = P_PIN
+    neues_wbp(bp)
+    add(bp, C["VerticalBox"], "Wurzel")
+    g = add(bp, C["SizeBox"], "Groesse", "Wurzel")
+    g.set_width_override(30)
+    g.set_height_override(30)
+    slot(g, h="CENTER")
+    add(bp, C["Overlay"], "Bilder", "Groesse")
+    for i, (name, tex, farbe, _) in enumerate(KARTE_ARTEN):
+        im = add(bp, C["Image"], f"I{i}", "Bilder")
+        image(im, brush(res=f"{BRUSHES}/{tex}", size=(30, 30)), lin(farbe))
+        slot(im, h="FILL", v="FILL")
+    n = add(bp, C["TextBlock"], "Name", "Wurzel")
+    text(n, "", font("F_AshSourceSans", "SemiBold", 13), lin("#ECE4D2"), shadow=SCHATTEN)
+    slot(n, pad=(0, 2, 0, 0), h="CENTER")
+    for x in ["Name"] + [f"I{i}" for i in range(6)]:
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{x}"), bIsVariable=True)
+    variable(bp, "Art", "int")
+    b = unreal.load_asset(bp)
+    graph_neu(b, "ZeigenK")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "ZeigenK"), PIN_ZEIGEN)
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
+
+
+def feld(bp, name, parent, label, taste, haupt=False):
+    """Klickfeld im Knopf-Stil (Border statt Button: Klicks wertet die Karte zentral aus, kein Delegat nötig)."""
+    b = add(bp, C["Border"], name, parent)
+    if haupt:
+        b.set_editor_property("background", brush(res=f"{STYLE}/M_AshKnopfGold", draw="ROUNDED_BOX", tint=lin("#FFFFFF"), outline=(0, lin("#000000", 0))))
+    else:
+        b.set_editor_property("background", brush(draw="ROUNDED_BOX", tint=KNOPF_GRUND, outline=(1, KNOPF_RAND)))
+    b.set_editor_property("padding", unreal.Margin(11, 7, 11, 7))
+    h = add(bp, C["HorizontalBox"], name + "Inhalt", name)
+    t = add(bp, C["TextBlock"], name + "Text", name + "Inhalt")
+    text(t, label, font("F_AshCinzel" if haupt else "F_AshOswald", "SemiBold" if haupt else "Regular", 13, 60), lin("#1A130A") if haupt else HELL, upper=True)
+    slot(t, v="CENTER")
+    if taste:
+        k, _ = taste_box(bp, name + "Taste", name + "Inhalt", taste)
+        slot(k, pad=(8, 0, 0, 0), v="CENTER")
+    return b
+
+
+if ABSCHNITT == "s9n_layout":
+    bp = P_BIG
+    unreal.load_asset(bp)
+    # Karte nach links: rechts 25 % für die Seite
+    slot(w_(bp, "CanvasPanel_0"), pad=(0, 0, 470, 0))
+    vis(w_(bp, "AshTasten"), "COLLAPSED")
+    vis(w_(bp, "MarkerOverlay"), "COLLAPSED")      # Paket-Marker: ersetzt durch eigene Kartenpunkte
+    if not w_(bp, "AshPins"):
+        po = add(bp, C["Overlay"], "AshPins", "Overlay_0")
+        slot(po, h="FILL", v="FILL")
+        vis(po, "SELF_HIT_TEST_INVISIBLE")
+    # Ash-Rahmen um die Karte
+    if not w_(bp, "AshKartenRahmen"):
+        r = add(bp, C["Border"], "AshKartenRahmen", "Overlay_1")
+        r.set_editor_property("background", brush(draw="ROUNDED_BOX", tint=lin("#000000", 0.0), outline=(1, lin("#C9963E", 0.55))))
+        slot(r, pad=(20, 20, 490, 20), h="FILL", v="FILL")
+        vis(r, "HIT_TEST_INVISIBLE")
+    # Seite rechts
+    if not w_(bp, "AshSeite"):
+        sb = add(bp, C["SizeBox"], "AshSeiteBreite", "Overlay_1")
+        sb.set_width_override(440)
+        slot(sb, pad=(0, 20, 24, 20), h="RIGHT", v="FILL")
+        s = add(bp, C["Border"], "AshSeite", "AshSeiteBreite")
+        s.set_editor_property("background", kasten_brush())
+        s.set_editor_property("padding", unreal.Margin(22, 18, 22, 18))
+        sp = add(bp, C["VerticalBox"], "AshSeiteSpalte", "AshSeite")
+        t = add(bp, C["TextBlock"], "LegendeTitel", "AshSeiteSpalte")
+        text(t, "Legende", font("F_AshOswald", "Regular", 15, 120), HELL, upper=True)
+        slot(t, pad=(0, 0, 0, 10))
+        for i, (name, tex, farbe, _) in enumerate(KARTE_ARTEN):
+            z = add(bp, C["Border"], f"L{i}", "AshSeiteSpalte")
+            z.set_editor_property("background", brush(tint=lin("#000000", 0.0)))
+            z.set_editor_property("padding", unreal.Margin(0, 4, 0, 4))
+            h = add(bp, C["HorizontalBox"], f"L{i}Zeile", f"L{i}")
+            kb = add(bp, C["Border"], f"L{i}Box", f"L{i}Zeile")
+            kb.set_editor_property("background", brush(draw="ROUNDED_BOX", tint=lin("#0A0908", 0.6), outline=(1, KNOPF_RAND)))
+            kb.set_editor_property("padding", unreal.Margin(4, 0, 4, 0))
+            slot(kb, v="CENTER")
+            hk = add(bp, C["TextBlock"], f"L{i}Haken", f"L{i}Box")
+            text(hk, "✓", font("F_AshSourceSans", "SemiBold", 13), HELL)
+            ic = add(bp, C["Image"], f"L{i}Bild", f"L{i}Zeile")
+            image(ic, brush(res=f"{BRUSHES}/{tex}", size=(22, 22)), lin(farbe))
+            slot(ic, pad=(12, 0, 8, 0), v="CENTER")
+            lt = add(bp, C["TextBlock"], f"L{i}Text", f"L{i}Zeile")
+            text(lt, name, font("F_AshSourceSans", "Regular", 15), lin("#ECE4D2"))
+            slot(lt, v="CENTER")
+        li = add(bp, C["Image"], "AshTrenner", "AshSeiteSpalte")
+        image(li, brush(size=(1, 1)), lin("#C9963E", 0.45))
+        slot(li, pad=(0, 16, 0, 16), h="FILL")
+        gt = add(bp, C["TextBlock"], "GewTitel", "AshSeiteSpalte")
+        text(gt, "Nichts gewählt", font("F_AshCinzel", "SemiBold", 20, 40), lin("#F0CF7A"))
+        ga = add(bp, C["TextBlock"], "GewArt", "AshSeiteSpalte")
+        text(ga, "Klicke auf einen Punkt der Karte.", font("F_AshOswald", "Regular", 13, 80), lin("#B5AB97"), upper=True)
+        slot(ga, pad=(0, 4, 0, 8))
+        gx = add(bp, C["TextBlock"], "GewText", "AshSeiteSpalte")
+        text(gx, "", font("F_AshSourceSans", "Regular", 15), lin("#ECE4D2"), wrap=True)
+        kz = add(bp, C["HorizontalBox"], "AshKnoepfe", "AshSeiteSpalte")
+        slot(kz, pad=(0, 16, 0, 0))
+        feld(bp, "ZielKnopf", "AshKnoepfe", "Ziel setzen", "F", haupt=True)
+        feld(bp, "MarkerKnopf", "AshKnoepfe", "Marker setzen", "Leertaste")
+        slot(w_(bp, "MarkerKnopf"), pad=(10, 0, 0, 0))
+        fu = add(bp, C["Overlay"], "AshFuellung", "AshSeiteSpalte")
+        slot(fu, fill=True)
+        hi = add(bp, C["TextBlock"], "AshHinweis", "AshSeiteSpalte")
+        text(hi, "Rad: zoomen · Ziehen: verschieben · Doppelklick: Marker", font("F_AshSourceSans", "Regular", 12), lin("#8D887E"), wrap=True)
+        slot(hi, pad=(0, 0, 0, 10))
+        mz = add(bp, C["HorizontalBox"], "AshMassstab", "AshSeiteSpalte")
+        mb = add(bp, C["Image"], "MassBalken", "AshMassstab")
+        image(mb, brush(size=(120, 3)), lin("#D9A84A"))
+        slot(mb, v="CENTER")
+        mt = add(bp, C["TextBlock"], "MassText", "AshMassstab")
+        text(mt, "– m", font("F_AshOswald", "Regular", 13, 80), HELL)
+        slot(mt, pad=(10, 0, 0, 0), v="CENTER")
+    names = ["AshPins", "AshSeite", "GewTitel", "GewArt", "GewText", "ZielKnopf", "MarkerKnopf", "MassText"] + [f"L{i}" for i in range(6)] + [f"L{i}Haken" for i in range(6)]
+    for x in names:
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{x}"), bIsVariable=True)
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
+
+
+# Grab = letzter Tod: am Spieler-Controller (BPC_AshEinstellungen, läuft auf dem eigenen Rechner) jede Sekunde mitgeführt.
+# Neue Figur oder Sprung über 100 m in einer Sekunde auf derselben Karte = Tod und Wiederbelebung; der letzte Ort davor wird das Grab.
+K_GRAB = """(fn GrabPruefenE ()
+  (bind pc (Utilities|Casting|CastToPlayerController :Object (Components|GetOwner))
+    (:then
+      (if (Pawn|IsLocalController :self pc)
+        (bind p (Pawn|GetControlledPawn :self pc))
+        (bind karte (Game|GetCurrentLevelName true))
+        (Utilities|IsValid p
+          (:"Is Valid"
+            (if (and (or (!= p (Variables|Default|GetLetztePawn)) (> (Math|Vector|Distance(Vector) (Transformation|GetActorLocation p) (Variables|Default|GetLetzterOrt)) 10000.0)) (Utilities|String|EqualExactly(String) karte (Variables|Default|GetLetzteKarte)))   ; neue Figur oder Wiederbelebung (Paket versetzt dieselbe Figur, Sprung über 100 m)
+              (if (Variables|Default|GetHatOrt)
+                (Variables|Default|SetGrabOrt (Variables|Default|GetLetzterOrt))
+                (Variables|Default|SetHatGrab true)))
+            (Variables|Default|SetLetztePawn p)
+            (Variables|Default|SetLetzteKarte karte)
+            (Variables|Default|SetLetzterOrt (Transformation|GetActorLocation p))
+            (Variables|Default|SetHatOrt true))
+          (:"Is Not Valid"))))
+    (:CastFailed)))"""
+K_EG3 = K_EG2.replace("""    (CallFunction|LagerPruefen)))""", """    (CallFunction|LagerPruefen)
+    (CallFunction|GrabPruefenE)))""")
+assert K_EG3 != K_EG2
+
+if ABSCHNITT == "s9n_einst":
+    b = unreal.load_asset(P_EINSTK)
+    for n, t in (("LetzterOrt", "vector"), ("GrabOrt", "vector"), ("HatGrab", "bool"), ("HatOrt", "bool"), ("LetzteKarte", "string")):
+        variable(P_EINSTK, n, t)
+    if "LetztePawn" not in BT.list_variables(b):
+        BT.add_object_variable(b, "LetztePawn", unreal.Pawn.static_class())
+    graph_neu(b, "GrabPruefenE")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "GrabPruefenE"), K_GRAB)
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    schreiben(eg, K_EG3)
+    meine.append(P_EINSTK)
+    kompilieren(P_EINSTK)
+    speichern()
+
+
+
+ART_NAMEN = '(Utilities|String|ParseIntoArray "Ort|Lager|Mitspieler|Grab|Questziel|Eigener Marker" "|" true)'
+ART_TEXTE = '(Utilities|String|ParseIntoArray "' + "|".join(t[3] for t in KARTE_ARTEN) + '" "|" true)'
+CP = '"/Game/Ash/World/Actors/BP_Checkpoint.BP_Checkpoint_C"'
+MC_K = "(Class|BFLShortcuts|GetMissionComponent (Widget|GetOwningPlayer))"
+K_POS = f"""(fn PosK (Ort)
+  (bind (fx fy) (Math|Vector2D|BreakVector2D (Layout|CanvasSlot|GetSize (Slot|SlotAsCanvasSlot ({VB}FrameBorder)))))
+  (bind s (/ (Class|BPMapData|GetWorldSize :self (Variables|Default|GetMapData)) (/ (+ fx fy) 2.0)))
+  (bind (ox oy oz) (Math|Vector|BreakVector Ort))
+  (bind (mx my) (Math|Vector2D|BreakVector2D (Class|BPMapData|GetWorldMiddleCoordinations :self (Variables|Default|GetMapData))))
+  (return (Math|Vector2D|MakeVector2D (/ (- oy my) s) (/ (- mx ox) s))))"""   # wie der Paket-Pfeil: Welt-X nach oben, Welt-Y nach rechts
+K_PINNEU = f"""(fn PinNeuK (Art Ziel Ort Name)
+  (if (Utilities|Array|Get(acopy) (Variables|Default|GetSichtbar) Art)
+    (if (>= (Variables|Default|GetZaehler) (Utilities|Array|Length (Variables|Default|GetPinListe)))
+      (bind w (UserInterface|CreateWidget "/Game/Ash/UI/Menus/WBP_AshKartenPin.WBP_AshKartenPin_C" (Widget|GetOwningPlayer)))
+      (bind sl (Widget|AddChildtoOverlay ({VB}AshPins) w))
+      (Layout|OverlaySlot|SetHorizontalAlignment sl "HAlign_Center")
+      (Layout|OverlaySlot|SetVerticalAlignment sl "VAlign_Center")
+      (Utilities|Array|Add (Variables|Default|GetPinListe) w))
+    (bind p (Utilities|Array|Get(acopy) (Variables|Default|GetPinListe) (Variables|Default|GetZaehler)))
+    (Class|WBPAshKartenPin|SetArt Art :self p)
+    (Widget|SetText(Text) (Class|WBPAshKartenPin|GetName :self p) (Utilities|Text|ToText(String) (select (== Art 2) Name "")))
+    (Class|WBPAshKartenPin|ZeigenK :self p)
+    (Widget|SetVisibility p "Visible")
+    (Variables|Default|SetZaehler (+ (Variables|Default|GetZaehler) 1))
+    (Utilities|Array|Add (Variables|Default|GetPinZiele) Ziel)
+    (Utilities|Array|Add (Variables|Default|GetPinOrte) Ort)
+    (Utilities|Array|Add (Variables|Default|GetPinArten) Art)
+    (Utilities|Array|Add (Variables|Default|GetPinNamen) Name)))"""
+K_ORTE = [("/Game/Ash/World/Actors/BP_Safezone.BP_Safezone_C", 0, "Sicherer Ort"), ("/Game/Ash/World/Actors/BP_EnemyCamp.BP_EnemyCamp_C", 0, "Lager der Feinde"),
+          ("/Game/Ash/Buildings/Blueprints/Final/BP_Bed.BP_Bed_C", 1, "Bett"),
+          ("/Game/Ash/World/Actors/BP_CheckpointObjective.BP_CheckpointObjective_C", 4, "Questziel"), ("/Game/Ash/World/Actors/BP_Checkpoint.BP_Checkpoint_C", 5, "Eigener Marker")]
+K_BAUEN = "(fn PinsBauenK ()\n" + f"""  (Variables|Default|SetZaehler 0)
+  (Utilities|Array|Clear (Variables|Default|GetPinZiele))
+  (Utilities|Array|Clear (Variables|Default|GetPinOrte))
+  (Utilities|Array|Clear (Variables|Default|GetPinArten))
+  (Utilities|Array|Clear (Variables|Default|GetPinNamen))
+""" + "\n".join(f"""  (for a (Actor|GetAllActorsOfClass "{k}")
+    (CallFunction|PinNeuK :Art {art} :Ziel a :Ort (Transformation|GetActorLocation a) :Name "{n}"))""" for k, art, n in K_ORTE) + f"""
+  (bind k (Actor|GetComponentbyClass (Widget|GetOwningPlayer) "/Game/Ash/Core/Components/BPC_AshEinstellungen.BPC_AshEinstellungen_C"))
+  (if (Class|BPCAshEinstellungen|GetHatGrab :self k)
+    (CallFunction|PinNeuK :Art 3 :Ort (Class|BPCAshEinstellungen|GetGrabOrt :self k) :Name "Grab"))
+  (bind ps (Class|GameStateBase|GetPlayerArray (Game|GetGameState)))
+  (for i (range (Utilities|Array|Length ps))
+    (bind st (Utilities|Array|Get(acopy) ps i))
+    (bind p (PlayerState|GetPawn st))
+    (Utilities|IsValid p
+      (:"Is Valid"
+        (if (!= p (Player|GetOwningPlayerPawn))
+          (CallFunction|PinNeuK :Art 2 :Ziel p :Ort (Transformation|GetActorLocation p) :Name (Class|BFLOnlineSystem|GetPlayerName (Utilities|Casting|CastToPlayerController :Object (Pawn|GetController p))))))
+      (:"Is Not Valid")))
+  (bind pl (Variables|Default|GetPinListe))
+  (for i (range (Utilities|Array|Length pl))
+    (if (>= i (Variables|Default|GetZaehler))
+      (Widget|SetVisibility (Utilities|Array|Get(acopy) pl i) "Collapsed"))))"""
+K_GEWORT = f"""(fn GewOrtK ()
+  (bind z (Variables|Default|GetGewZiel))
+  (Utilities|IsValid z
+    (:"Is Valid"
+      (Variables|Default|SetGewOrt (Transformation|GetActorLocation z)))
+    (:"Is Not Valid")))"""
+K_SEITE = f"""(fn SeiteK ()
+  (if (Variables|Default|GetHatGew)
+    (CallFunction|GewOrtK)
+    (bind d (/ (Math|Vector|Distance(Vector) (Transformation|GetActorLocation (Player|GetOwningPlayerPawn)) (Variables|Default|GetGewOrt)) 100.0))
+    (Widget|SetText(Text) ({VB}GewTitel) (Utilities|Text|ToText(String) (Variables|Default|GetGewName)))
+    (Widget|SetText(Text) ({VB}GewArt) (Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|Append (Utilities|Array|Get(acopy) {ART_NAMEN} (Variables|Default|GetGewArtNr)) " · ") (Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Float|Round d)) " m"))))
+    (Widget|SetText(Text) ({VB}GewText) (Utilities|Text|ToText(String) (Utilities|Array|Get(acopy) {ART_TEXTE} (Variables|Default|GetGewArtNr))))))"""
+K_WAEHLEN = """(fn WaehlenK (Index)
+  (Variables|Default|SetHatGew true)
+  (Variables|Default|SetGewArtNr (Utilities|Array|Get(acopy) (Variables|Default|GetPinArten) Index))
+  (Variables|Default|SetGewZiel (Utilities|Array|Get(acopy) (Variables|Default|GetPinZiele) Index))
+  (Variables|Default|SetGewOrt (Utilities|Array|Get(acopy) (Variables|Default|GetPinOrte) Index))
+  (Variables|Default|SetGewName (Utilities|Array|Get(acopy) (Variables|Default|GetPinNamen) Index))
+  (CallFunction|SeiteK))"""
+K_HAKEN = "(fn HakenK ()\n" + "\n".join(
+    f'  (Widget|SetRenderOpacity ({VB}L{i}Haken) (select (Utilities|Array|Get(acopy) (Variables|Default|GetSichtbar) {i}) 1.0 0.0))' for i in range(6)) + ")"
+K_UMSCH = """(fn UmschaltenK (Art)
+  (Utilities|Array|SetArrayElem (Variables|Default|GetSichtbar) Art (not (Utilities|Array|Get(acopy) (Variables|Default|GetSichtbar) Art)) false)
+  (CallFunction|HakenK)
+  (CallFunction|PinsBauenK))"""
+K_ZIEL = f"""(fn ZielSetzenK ()
+  (if (Variables|Default|GetHatGew)
+    (CallFunction|GewOrtK)
+    (bind (x y z) (Math|Vector|BreakVector (Variables|Default|GetGewOrt)))
+    (if (> (Utilities|Array|Length (Actor|GetAllActorsOfClass {CP})) 0)
+      (Class|BPCMissionComponent|ToggleCheckpointMarker {MC_K} (Math|Vector2D|MakeVector2D x y)))
+    (Class|BPCMissionComponent|ToggleCheckpointMarker {MC_K} (Math|Vector2D|MakeVector2D x y))))"""
+K_HIER = f"""(fn MarkerHierK ()
+  (bind (x y z) (Math|Vector|BreakVector (Transformation|GetActorLocation (Player|GetOwningPlayerPawn))))
+  (Class|BPCMissionComponent|ToggleCheckpointMarker {MC_K} (Math|Vector2D|MakeVector2D x y)))"""
+K_KLICK = "(fn KlickK ()\n" + "\n".join(f"""  (if (Widget|IsHovered ({VB}L{i}))
+    (CallFunction|UmschaltenK :Art {i}))""" for i in range(6)) + f"""
+  (if (Widget|IsHovered ({VB}ZielKnopf))
+    (CallFunction|ZielSetzenK))
+  (if (Widget|IsHovered ({VB}MarkerKnopf))
+    (CallFunction|MarkerHierK))
+  (bind pl (Variables|Default|GetPinListe))
+  (for i (range (Variables|Default|GetZaehler))
+    (if (Widget|IsHovered (Utilities|Array|Get(acopy) pl i))
+      (CallFunction|WaehlenK :Index i))))"""
+K_TICK = f"""(fn TickK (Dt)
+  (if (< (Utilities|Array|Length (Variables|Default|GetSichtbar)) 6)
+    (for i (range 6)
+      (Utilities|Array|Add (Variables|Default|GetSichtbar) true))
+    (CallFunction|HakenK))
+  (Variables|Default|SetAkku (+ (Variables|Default|GetAkku) Dt))
+  (if (>= (Variables|Default|GetAkku) 0.5)
+    (Variables|Default|SetAkku 0.0)
+    (CallFunction|PinsBauenK)
+    (CallFunction|SeiteK))
+  (bind (fx fy) (Math|Vector2D|BreakVector2D (Layout|CanvasSlot|GetSize (Slot|SlotAsCanvasSlot ({VB}FrameBorder)))))
+  (bind m (/ (* 120.0 (/ (Class|BPMapData|GetWorldSize :self (Variables|Default|GetMapData)) (/ (+ fx fy) 2.0))) (* 100.0 (Variables|Default|GetZoom))))
+  (Widget|SetText(Text) ({VB}MassText) (Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Float|Round m)) " m")))
+  (bind pl (Variables|Default|GetPinListe))
+  (for i (range (Variables|Default|GetZaehler))
+    (bind w (Utilities|Array|Get(acopy) pl i))
+    (bind z (Utilities|Array|Get(acopy) (Variables|Default|GetPinZiele) i))
+    (bind gw (and (Variables|Default|GetHatGew) (and (== (Utilities|Array|Get(acopy) (Variables|Default|GetPinArten) i) (Variables|Default|GetGewArtNr)) (== z (Variables|Default|GetGewZiel)))))
+    (Widget|Transform|SetRenderScale w (Math|Vector2D|MakeVector2D (select gw 1.4 1.0) (select gw 1.4 1.0)))
+    (Utilities|IsValid z
+      (:"Is Valid"
+        (Widget|Transform|SetRenderTranslation w (CallFunction|PosK :Ort (Transformation|GetActorLocation z))))
+      (:"Is Not Valid"
+        (Widget|Transform|SetRenderTranslation w (CallFunction|PosK :Ort (Utilities|Array|Get(acopy) (Variables|Default|GetPinOrte) i)))))))"""
+K_DOWN = f"""(fn OnMouseButtonDown (MyGeometry MouseEvent)
+  (Variables|Default|SetDruckPos (Input|PointerEvent|GetScreenSpacePosition MouseEvent))
+  (Variables|Default|SetDraggingMap (not (Widget|IsHovered ({VB}AshSeite))))
+  {H})"""
+K_UP = f"""(fn OnMouseButtonUp (MyGeometry MouseEvent)
+  (Variables|Default|SetDraggingMap false)
+  (if (< (Math|Vector2D|Distance2D (Input|PointerEvent|GetScreenSpacePosition MouseEvent) (Variables|Default|GetDruckPos)) 6.0)
+    (CallFunction|KlickK))
+  {H})"""
+FB_POS = f"(Layout|CanvasSlot|GetPosition (Slot|SlotAsCanvasSlot ({VB}FrameBorder)))"
+
+
+def _schieb(dx, dy):   # Karte um (dx, dy) verschieben; px/py = aktuelle Lage
+    return f"(Layout|CanvasSlot|SetPosition (Slot|SlotAsCanvasSlot ({VB}FrameBorder)) (Math|Vector2D|MakeVector2D (+ px {dx}) (+ py {dy})))"
+
+
+K_KEY = f"""(fn OnKeyDown (MyGeometry InKeyEvent)
+  (bind name (Utilities|String|ToString(Text) (Input|Key|GetKeyDisplayName (Input|KeyEvent|GetKey InKeyEvent))))
+  (bind s (* 50.0 (Variables|Default|GetZoom)))
+  (bind ms (* s -1.0))
+  (bind (px py) (Math|Vector2D|BreakVector2D {FB_POS}))
+  (if (Utilities|String|EqualExactly(String) name "F")
+    (CallFunction|ZielSetzenK)
+    {H}
+    (elif (or (Utilities|String|EqualExactly(String) name "Space Bar") (Utilities|String|EqualExactly(String) name "Leertaste"))
+      (CallFunction|ToggleMarker)
+      {H}
+      (else
+        (switch Utilities|FlowControl|Switch|SwitchonEUINavigationAction (Input|KeyEvent|GetKeyEventNavigationAction InKeyEvent)
+          (:Accept (CallFunction|ToggleMarker) {H})
+          (:Invalid
+            (switch Utilities|FlowControl|Switch|SwitchonEUINavigation (Input|KeyEvent|GetKeyEventNavigationDirection InKeyEvent)
+              (:Left {_schieb("s", "0.0")} {H})
+              (:Right {_schieb("ms", "0.0")} {H})
+              (:Up {_schieb("0.0", "s")} {H})
+              (:Down {_schieb("0.0", "ms")} {H})
+              (:Invalid {U}))))))))"""
+
+if ABSCHNITT == "s9n_logik":
+    bp = P_BIG
+    b = unreal.load_asset(bp)
+    pin = unreal.load_asset(P_PIN).generated_class()
+    for n, t in (("Akku", "float"), ("Zaehler", "int"), ("GewOrt", "vector"), ("GewArtNr", "int"), ("GewName", "string"), ("HatGew", "bool"), ("DruckPos", "vector2d")):
+        variable(bp, n, t)
+    vs = BT.list_variables(b)
+    for n, t in (("Sichtbar", "bool"), ("PinOrte", "vector"), ("PinArten", "int"), ("PinNamen", "string")):
+        if n not in vs:
+            BT.add_variable(b, n, t, container_type=CT.ARRAY)
+    if "PinListe" not in vs:
+        BT.add_object_variable(b, "PinListe", pin, container_type=CT.ARRAY)
+    if "PinZiele" not in vs:
+        BT.add_object_variable(b, "PinZiele", unreal.Actor.static_class(), container_type=CT.ARRAY)
+    if "GewZiel" not in vs:
+        BT.add_object_variable(b, "GewZiel", unreal.Actor.static_class())
+    graph_neu(b, "PosK", [("Ort", "vector", True), ("Pos", "vector2d", False)])
+    g = graph_neu(b, "PinNeuK", [("Art", "int", True), ("Ort", "vector", True), ("Name", "string", True)])
+    if "Ziel" not in str(BT.read_graph_dsl(g)):
+        BT.add_object_function_param(g, "Ziel", unreal.Actor.static_class(), True)
+    for gn, params in (("PinsBauenK", []), ("GewOrtK", []), ("SeiteK", []), ("WaehlenK", [("Index", "int", True)]), ("HakenK", []),
+                       ("UmschaltenK", [("Art", "int", True)]), ("ZielSetzenK", []), ("MarkerHierK", []), ("KlickK", []), ("TickK", [("Dt", "float", True)])):
+        graph_neu(b, gn, params)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("PosK", K_POS), ("PinNeuK", K_PINNEU), ("PinsBauenK", K_BAUEN), ("GewOrtK", K_GEWORT), ("SeiteK", K_SEITE), ("WaehlenK", K_WAEHLEN),
+                     ("HakenK", K_HAKEN), ("UmschaltenK", K_UMSCH), ("ZielSetzenK", K_ZIEL), ("MarkerHierK", K_HIER), ("KlickK", K_KLICK), ("TickK", K_TICK)):
+        schreiben(BT.get_graph(b, gn), code)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("OnMouseButtonDown", K_DOWN), ("OnMouseButtonUp", K_UP), ("OnKeyDown", K_KEY)):
+        g = BT.get_graph(b, gn)
+        leeren(g)
+        schreiben(g, code)
+    # TickK am Anfang der Tick-Kette einhängen
+    eg = BT.get_graph(b, "EventGraph")
+    infos = BT.get_node_infos(BT.find_nodes(eg, ""))
+    if not any(str(n.type_id).endswith("|TickK") for n in infos):
+        tick = next(n for n in infos if "EventTick" in str(n.type_id))
+        then = next(p for p in tick.output_pins if str(p.name) == "then")
+        alt = list(then.connected_pins)
+        ids = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(eg, "TickK")]
+        ruf = BT.get_node_infos([BT.create_node(eg, [i for i in ids if i.endswith("|TickK")][0], unreal.IntPoint(-600, 900))])[0]
+        dt = next(p for p in tick.output_pins if str(p.name) == "InDeltaTime")
+        BT.connect_pins(then.pin_id, next(p for p in ruf.input_pins if str(p.name) == "execute").pin_id)
+        BT.connect_pins(dt.pin_id, next(p for p in ruf.input_pins if str(p.name) == "Dt").pin_id)
+        if alt:
+            BT.connect_pins(next(p for p in ruf.output_pins if str(p.name) == "then").pin_id, alt[0])
+    # Zoomzeile deutsch
+    import re
+    for gg in BT.list_graphs(b):
+        for ni in BT.get_node_infos(BT.find_nodes(gg, "")):
+            for pin_ in ni.input_pins:
+                v = str(getattr(pin_, "value", "") or "")
+                m = re.search(r'NSLOCTEXT\("([^"]*)", "([^"]*)", "Zoom: \{amount\}"\)$', v)
+                if m:
+                    BT.set_pin_value(pin_.pin_id, f'NSLOCTEXT("{m.group(1)}", "{m.group(2)}", "Zoom {{amount}}×")')
+                    print(TAG, "Zoomzeile deutsch")
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
+
+
+
+# Eigener Marker übersteht Speichern und Laden: der Weltdaten-Takt (Server) merkt sich je Spieler und Karte den Ort des
+# Paket-Ziel-Markers (BP_Checkpoint) und setzt ihn nach dem Laden einmal neu.
+W_TAKT_M = W_TAKT.replace("""                (Utilities|Map|Add ({SV}GetAshOrte :self sv) n (Transformation|GetActorTransform p))""".replace("{SV}", SV), """                (Utilities|Map|Add ({SV}GetAshOrte :self sv) n (Transformation|GetActorTransform p))
+                (bind cp (Class|BPCMissionComponent|GetCheckpointReference :self (Class|BFLShortcuts|GetMissionComponent (Utilities|Casting|CastToPlayerController :Object (Pawn|GetController p)))))
+                (Utilities|IsValid cp
+                  (:"Is Valid"
+                    (Utilities|Map|Add ({SV}GetAshMarker :self sv) n (Transformation|GetActorLocation cp)))
+                  (:"Is Not Valid"
+                    (Utilities|Map|Remove ({SV}GetAshMarker :self sv) n)))""".replace("{SV}", SV)).replace("""                  (if gef
+                    (Transformation|SetActorTransform :self p :NewTransform t)))))""", """                  (if gef
+                    (Transformation|SetActorTransform :self p :NewTransform t))
+                  (bind (mk mg) (Utilities|Map|Find ({SV}GetAshMarker :self sv) n))
+                  (if mg
+                    (Class|BPCMissionComponent|SERVERToggleCheckpointMarker (Class|BFLShortcuts|GetMissionComponent (Utilities|Casting|CastToPlayerController :Object (Pawn|GetController p))) mk true)))))""".replace("{SV}", SV))
+assert W_TAKT_M.count("AshMarker") == 3, W_TAKT_M.count("AshMarker")
+
+if ABSCHNITT == "s9n_takt":
+    sv = unreal.load_asset(P_SAVSV)
+    if "AshMarker" not in BT.list_variables(sv):
+        BT.add_variable(sv, "AshMarker", "vector", container_type=CT.MAP)
+        meine.append(P_SAVSV)
+        kompilieren(P_SAVSV)
+    b = unreal.load_asset(P_WELT)
+    g = BT.get_graph(b, "Takt")
+    leeren(g)
+    schreiben(g, eigen(W_TAKT_M, "W"))
+    meine.append(P_WELT)
+    kompilieren(P_WELT)
+    speichern()
+
+# Reiter der Ring-Fenster deutsch (S7even: Spiel deutsch). Gilt für alle Menü-Umschaltknöpfe in den Fenstern.
+REITER = {"Inventory": "Inventar", "Crafting": "Herstellen", "Skills": "Fertigkeiten", "Journal": "Tagebuch", "Map": "Karte",
+          "Social": "Gruppe", "Building": "Bauen", "Storage": "Lager", "Character": "Figur", "Settings": "Einstellungen"}
+
+if ABSCHNITT == "s9n_reiter":
+    sw = "W_MenuSwitchButton_C"
+    for a in ar.get_assets_by_path("/Game/Ash/UI", recursive=True):
+        if str(a.asset_class_path.asset_name) != "WidgetBlueprint":
+            continue
+        p = str(a.package_name)
+        geaendert = False
+        for name, klasse, eltern, sicht in baum(p):
+            if klasse != sw:
+                continue
+            w = w_(p, name)
+            alt = str(w.get_editor_property("Text"))
+            if alt in REITER:
+                w.set_editor_property("Text", unreal.Text(REITER[alt]))
+                print(TAG, p.rsplit("/", 1)[1], name, alt, "->", REITER[alt])
+                geaendert = True
+            elif alt and alt not in REITER.values():
+                print(TAG, "unbekannt", p.rsplit("/", 1)[1], name, alt)
+        if geaendert:
+            meine.append(p)
+            kompilieren(p)
+    speichern()
+
+
+if ABSCHNITT == "s9n_pos":   # nur die Lage der Kartenpunkte neu schreiben
+    b = unreal.load_asset(P_BIG)
+    g = BT.get_graph(b, "PosK")
+    leeren(g)
+    schreiben(g, K_POS)
+    meine.append(P_BIG)
+    kompilieren(P_BIG)
+    speichern()
