@@ -6989,3 +6989,21 @@ if ABSCHNITT == "s10n_filter":
     meine.append(bp)
     kompilieren(bp)
     speichern()
+
+
+# Überwacher 08.11.: zwei Rauten (Hunger, Durst) standen im Laden oben links neben dem Namen -> wie die Schnellleiste ausblenden
+S_LEISTE2 = S_LEISTE.replace("""        (Widget|SetVisibility (Class|WPlayerStats|GetAshLightBox :self ps) "SelfHitTestInvisible")""", """        (Widget|SetVisibility (Class|WPlayerStats|GetAshLightBox :self ps) "SelfHitTestInvisible")
+        (Widget|SetVisibility (Class|WPlayerStats|GetAshDiamonds :self ps) "SelfHitTestInvisible")""").replace("""          (Widget|SetVisibility (Class|WPlayerStats|GetAshLightBox :self ps) "Hidden")""", """          (Widget|SetVisibility (Class|WPlayerStats|GetAshLightBox :self ps) "Hidden")
+          (Widget|SetVisibility (Class|WPlayerStats|GetAshDiamonds :self ps) "Hidden")""")
+assert S_LEISTE2.count("AshDiamonds") == 2
+
+if ABSCHNITT == "s10n_rauten":
+    unreal.load_asset(P_STATS)
+    reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(P_STATS)), widget=ref(f"{bp_pfad(P_STATS)}:WidgetTree.AshDiamonds"), bIsVariable=True)
+    meine.append(P_STATS)
+    kompilieren(P_STATS)
+    b = unreal.load_asset(P_SHOP)
+    schreiben(graph_neu(b, "SchnellleisteK"), S_LEISTE2)
+    meine.append(P_SHOP)
+    kompilieren(P_SHOP)
+    speichern()
