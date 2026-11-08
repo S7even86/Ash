@@ -7660,3 +7660,97 @@ if ABSCHNITT == "h_ziehen":
     meine.append(bi)
     kompilieren(bi)
     speichern()
+
+
+
+# ===================== Münzbilder Gold, Silber, Kupfer und Fach-Symbol Münzstapel (Überwacher 08.11.) =====================
+# „Die drei Münzen sind nicht zu unterscheiden“: je Stufe ein eigenes Bild (Tools/ash_muenzen_bilder.py, Quelle
+# docs/concept-art/muenzen), etwa so hoch wie die Ziffern; das Rucksack-Fach zeigt einen Münzstapel statt des weißen Kreises.
+MUENZ_BILD = {"G": "T_AshMuenze_Gold", "S": "T_AshMuenze_Silber", "K": "T_AshMuenze_Kupfer"}
+ICONS = "/Game/Ash/UI/Icons"
+
+
+def ui_bild(datei, ziel, name):
+    if not eal.does_asset_exist(f"{ziel}/{name}"):
+        t = unreal.AssetImportTask()
+        for k, v in dict(filename=datei, destination_path=ziel, destination_name=name, automated=True, replace_existing=True, save=False).items():
+            t.set_editor_property(k, v)
+        tools.import_asset_tasks([t])
+    tex = unreal.load_asset(f"{ziel}/{name}")
+    tex.set_editor_property("lod_group", unreal.TextureGroup.TEXTUREGROUP_UI)
+    tex.set_editor_property("srgb", True)
+    tex.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+    tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_EDITOR_ICON)
+    meine.append(f"{ziel}/{name}")
+    return tex
+
+
+if ABSCHNITT == "w_muenzbilder":
+    q = "G:/Game/docs/concept-art/muenzen"
+    for n in list(MUENZ_BILD.values()) + ["T_AshIcon_UI_Muenzen"]:
+        ui_bild(f"{q}/{n}.png", ICONS, n)
+    bp = P_BETRAG
+    unreal.load_asset(bp)
+    for st in ("G", "S", "K"):
+        image(w_(bp, f"{st}_I"), brush(f"{ICONS}/{MUENZ_BILD[st]}", (17, 17)), lin("#FFFFFF"))
+        slot(w_(bp, f"{st}_I"), pad=(3, 0, 0, 1), v="CENTER")
+        slot(w_(bp, st), pad=(0, 0, 9, 0), v="CENTER")
+    meine.append(bp)
+    kompilieren(bp)
+    # Gegenstandstabelle: Cash-Symbol = Münzstapel
+    import csv, io, re
+    LIB = unreal.DataTableFunctionLibrary
+    dt = unreal.load_asset("/Game/Ash/Core/Data/Inventory/DT_ItemData")
+    alt = LIB.export_data_table_to_csv_string(dt)
+    r = list(csv.reader(io.StringIO(alt)))
+    sp = r[0].index("Item Icon")
+    for z in r[1:]:
+        if z[0] == "Cash":
+            z[sp] = f"{ICONS}/T_AshIcon_UI_Muenzen.T_AshIcon_UI_Muenzen"
+    fix = lambda c: re.sub(r"Hide Mesh=\(([^)\"]+)\)", lambda m: "Hide Mesh=(" + ",".join(f'"{x.strip()}"' for x in m[1].split(",")) + ")", c)
+    o = io.StringIO(); csv.writer(o, lineterminator="\n").writerows([[fix(c) for c in z] for z in r])
+    ok = LIB.fill_data_table_from_csv_string(dt, o.getvalue())
+    nach = {z[0]: z for z in csv.reader(io.StringIO(LIB.export_data_table_to_csv_string(dt)))}
+    abw = [z[0] for z in r[1:] if nach.get(z[0]) != z]
+    if ok and not abw:
+        meine.append("/Game/Ash/Core/Data/Inventory/DT_ItemData")
+        print(TAG, "Tabelle: Cash-Symbol Münzstapel")
+    else:
+        LIB.fill_data_table_from_csv_string(dt, alt)
+        print(TAG, "Tabelle ZURÜCK", abw[:5])
+    speichern()
+
+
+
+# ===================== Rucksack: eigener Name wie im Hauptmenü (Überwacher 08.11.: „Alpha-719536AB418AD4“) =====================
+INV_NAME = """(fn EigenerNameK ()
+  (bind id (Online|AdvancedFriends|SteamAPI|GetLocalSteamIDFromSteam))
+  (if (Online|AdvancedSessions|PlayerInfo|PlayerID|IsValidUniqueNetID id)
+    (bind n (Online|AdvancedFriends|SteamAPI|GetSteamPersonaName id))
+    (return n)
+    (else
+      (bind r (Utilities|Platform|GetPlatformUserName))
+      (return r))))"""
+INV_ROH = "(PlayerState|GetPlayerName (Game|GetPlayerState 0))"
+
+if ABSCHNITT == "inv_name":
+    bp = "/Game/Ash/UI/W_Inventory"
+    b = unreal.load_asset(bp)
+    graph_neu(b, "EigenerNameK", [("Name", "string", False)])
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "EigenerNameK"), INV_NAME)
+    BT.compile_blueprint(b, True)
+    # Quelle ist die gesicherte Fassung: Zurückschreiben des gelesenen Texts scheitert sonst, weil das Lesen
+    # GetMaximumHealth der gleichnamigen Funktion in BP_Environmental zuordnet (richtig: BPC_PlayerStatsComponent).
+    alt = open("G:/Game/Tools/ash_tables/backup/W_Inventory_AshValues_vor_name.txt", encoding="utf-8").read()
+    assert alt.count(INV_ROH) == 1 and alt.startswith("(fn AshValues ()\n"), alt[:80]
+    neu = (alt.replace("(fn AshValues ()\n", "(fn AshValues ()\n  (bind eigname (CallFunction|EigenerNameK))\n", 1)
+              .replace(INV_ROH, "eigname").replace("(Class|BPEnvironmental|GetMaximumHealth", "(Class|BPCPlayerStatsComponent|GetMaximumHealth")
+              .replace("(PlayerStatSystem|BPI_PlayerStats_GetPlayerStats ", "(PlayerStatSystem|BPIPlayerStatsGetPlayerStats(Message) "))
+    schreiben(graph_neu(b, "AshValues"), neu)
+    if "AshProbe" in [g.get_name() for g in BT.list_graphs(b)]:
+        unreal.BlueprintEditorLibrary.remove_function_graph(b, "AshProbe")
+    print(TAG, "AshValues", "EigenerNameK" in str(BT.read_graph_dsl(BT.get_graph(b, "AshValues"))))
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
