@@ -1,65 +1,109 @@
 # Roadmap Ash
 
-Wohin das Spiel geht und in welcher Reihenfolge. Einzelne offene Punkte stehen nicht hier, sondern in [STAND.md](STAND.md). Gepflegt wird die Datei vom Skill `projekt-aktualisieren` auf Zuruf. Den Kapitel-Stand trägt außerdem jeder Chat an seinem Ende nach (Skill `unterlagen-ablage`).
+Wohin das Spiel geht und in welcher Reihenfolge. Einzelne offene Punkte stehen nicht hier, sondern in [STAND.md](STAND.md). Den Kapitel-Stand trägt jeder Chat an seinem Ende nach (Skill `unterlagen-ablage`), den großen Abgleich macht der Skill `projekt-aktualisieren` auf Zuruf.
 
 Übersichtsseite: https://claude.ai/artifact/8An4ebYrMporyn7kJSB477
 
+## Auf einen Blick
+
+```
+Etappe 1  Umzug auf UMPS      ──►  M0 Koop spielbar ──► M1 Ash-Schleife ──► M2 Gleichstand
+Etappe 2  Slice bauen         ──►  Freundes-Test, Tag slice-01
+Etappe 3  Nach dem Slice      ──►  Hauptspiel Kapitel 1, danach Ausbau und Release auf Steam
+```
+
+- **Wo wir stehen (08.11.):** Etappe 1, M0 erreicht, Spiel-Fenster und Menüs gebaut. Als Nächstes: Fenster im Stil A3 nachziehen, dann die Probe der harten Teile (Nahkampf und Kleidung).
+- **Regel:** Ein Kapitel baut, kein neues ohne Handtest des vorigen ([Entscheidung 0010](decisions/0010-arbeitsweise-kapitel.md)).
+
+**Begriffe**
+- **UMPS:** das gekaufte Survival-Gerüst. Es liefert Technik (Koop, Speichern, Fällen, Bauen), Ash liefert Aussehen und Inhalt ([Entscheidung 0011](decisions/0011-umps-als-grundlage.md)). Gebaut wird in `H:\ASH`, die Unterlagen bleiben hier.
+- **U1–U6:** die Umzugs-Kapitel.
+- **M0, M1, M2:** Meilensteine, an denen das Spiel als Ganzes geprüft wird.
+- **Gleichstand:** Ash 2 kann mindestens alles, was der alte Tester-Build vom 03.11. konnte.
+- **Slice:** ein kleines, fertiges Stück des echten Spiels.
+- **Bautag:** 8 Stunden Arbeit im Editor, ohne Wartezeit auf Handtests.
+
 ## Ziel
 
-Der Vertical Slice „Der verschwundene Auftraggeber“: S7even und ein bis drei Freunde spielen die Questkette in zwei bis drei Stunden im Koop durch, in einem Waldtal, und es macht Spaß. Dazu gehören Überleben, Sammeln, Herstellen, Bauen, Kampf gegen Banditen und Tiere, ein General als Gegner und der Prolog der Hauptgeschichte. Fertig ist der Slice, wenn der Freundes-Test gelaufen ist. Vorlage: [Slice-Entwurf v2](superpowers/specs/2026-09-28-ash-slice-v2-design.md).
+Der Vertical Slice „Der verschwundene Auftraggeber“: S7even und ein bis drei Freunde spielen die Questkette in zwei bis drei Stunden im Koop durch, in einem Waldtal, und es macht Spaß. Dazu gehören Überleben, Sammeln, Herstellen, Bauen, Kampf gegen Banditen und Tiere, ein General als Gegner und der Prolog der Hauptgeschichte. Vorlage: [Slice-Entwurf v2](superpowers/specs/2026-09-28-ash-slice-v2-design.md).
 
-## Phase 1: Umzug auf UMPS bis zum Gleichstand
+## Etappe 1: Umzug auf UMPS bis zum Gleichstand
 
-Seit 04.11. ist UMPS die Grundlage ([Entscheidung 0011](decisions/0011-umps-als-grundlage.md)). Gebaut wird in `H:\ASH`, die Unterlagen bleiben hier. Reihenfolge, Aufwand und Meilensteine stehen nur im [Entwurf Roadmap spielbar](superpowers/specs/2026-11-05-roadmap-spielbar-umps-design.md) (§5 Reihenfolge, §6 danach). Arbeitsweise nach [Entscheidung 0010](decisions/0010-arbeitsweise-kapitel.md): ein Kapitel baut, kein neues ohne Handtest des vorigen.
+Genaue Begründungen, Abhängigkeiten und Aufwand: [Entwurf Roadmap spielbar](superpowers/specs/2026-11-05-roadmap-spielbar-umps-design.md).
 
-| Schritt | Kapitel | Stand | Unterlagen |
-|---|---|---|---|
-| – | U1 Probe | fertig, Handtest 9/9 (04.11.) | [Bericht](analysis/2026-11-04-umps-u1-bericht.md) |
-| – | U2 Aufräumen | fertig, Handtest 10/10 (04.11.) | [Bericht](analysis/2026-11-04-umps-u2-bericht.md) |
-| 0 | U3a Gegenstände | fertig, Handtest bestanden (05.11.) | [Bericht](analysis/2026-11-05-umps-u3a-bericht.md) |
-| 1 | M0 Koop spielbar | gebaut ohne Packen (05.11.); Packen und Steam offen | [Bericht](analysis/2026-11-05-m0-bericht.md) |
-| 2 | U4a Spiel-Fenster | gebaut (06.11.), Handtest und QA-Prüfung bestanden | [Bericht](analysis/2026-11-06-u4a-bericht.md) |
-| 3 | U4b Menüs | gebaut (08.11.), Handtest offen; Schritt 11 geht ins Bauen | [Bericht](analysis/2026-11-08-u4b-bericht.md) |
-| 3a | U4a-Fenster im Stil A3 nachziehen | offen, direkt nach U4b (S7even 08.11.) | STAND „Läuft gerade“ |
-| 3b | Probe der harten Teile (Nahkampf, Kleidung) | offen, nach U4b (S7even 08.11.) | [Übergabe](analysis/2026-11-08-uebergabe-probe-harte-teile.md) |
-| 4 | U3b Teil 1 Bauen | offen | [Schritte](superpowers/plans/2026-11-05-u3b-bauen-schritte.md) |
-| 5 | U6a Welt ohne Ställe | offen | [Schritte](superpowers/plans/2026-11-05-u6a-schritte.md) |
-| 6 | Tester-Karte füllen | offen | Entwurf §5 |
-| 7 | M1 Ash-Schleife (intern) | offen; Tor: spätestens rund 21 Bautage nach M0 | Entwurf §1 |
-| 8 | U3b Teil 2 Sonderformen | offen | [Schritte](superpowers/plans/2026-11-05-u3b-bauen-schritte.md) |
-| 9 | U5 Figur | offen | [Plan](superpowers/plans/2026-11-05-u5-figur.md) |
-| 10 | U6b Tiefe (Verderben, Baupläne, Stationsstufen, Pfeilarten, Ställe) | offen | [Plan](superpowers/plans/2026-11-05-u6-ash-eigenes.md) |
-| 11 | Schaden, Ash-Nahkampf, Waffenwerte; GASP vor M2 | offen | [Entwurf Schaden](superpowers/specs/2026-11-02-schaden-eine-stelle-design.md) |
-| 12 | M2 Gleichstand-Build | offen | [Plan Tester-Build](superpowers/plans/2026-11-05-tester-build.md) |
+| Nr | Kapitel | Was danach geht | Stand | Unterlagen |
+|---|---|---|---|---|
+| 1 | U1 Probe | UMPS läuft mit zwei Spielern im Editor | fertig, Handtest 9/9 (04.11.) | [Bericht](analysis/2026-11-04-umps-u1-bericht.md) |
+| 2 | U2 Aufräumen | Ordnung im Projekt, Ash-Ordner statt Paket-Ordner | fertig, Handtest 10/10 (04.11.) | [Bericht](analysis/2026-11-04-umps-u2-bericht.md) |
+| 3 | U3a Gegenstände | Rohstoffe und Gegenstände tragen Ash-Namen | fertig, Handtest bestanden (05.11.) | [Bericht](analysis/2026-11-05-umps-u3a-bericht.md) |
+| 4 | **M0 Koop spielbar** | zu zweit fällen, sammeln, herstellen, eine Wand setzen, kämpfen, speichern | gebaut (05.11.); Packen später, Steam mit echtem Konto ungeprüft | [Bericht](analysis/2026-11-05-m0-bericht.md) |
+| 5 | U4a Spiel-Fenster | Inventar, Herstellen, Kisten und HUD sehen nach Ash aus | fertig, Handtest und QA bestanden (06.11.) | [Bericht](analysis/2026-11-06-u4a-bericht.md) |
+| 6 | U4b Menüs | Hauptmenü, Lobby „Lager vor dem Aufbruch“, Pause im Ash-Stil | gebaut (08.11.), Handtest offen | [Bericht](analysis/2026-11-08-u4b-bericht.md) |
+| 7 | Fenster im Stil A3 nachziehen | Spiel-Fenster mit Rahmen, Ecken und Titeln wie die Menüs | **als Nächstes** (S7even 08.11.) | STAND „Läuft gerade“ |
+| 8 | Probe der harten Teile | Beleg, dass der Ash-Nahkampf und die Kleidung am MetaHuman auf UMPS laufen; Schätzung für GASP | offen, höchstens 2 Bautage | [Übergabe](analysis/2026-11-08-uebergabe-probe-harte-teile.md) |
+| 9 | U3b Teil 1 Bauen | Häuser aus Ash-Teilen, Fahne, alle Platzierbaren | offen | [Schritte](superpowers/plans/2026-11-05-u3b-bauen-schritte.md) |
+| 10 | U6a Welt ohne Ställe | jeder Rohstoff hat eine Quelle: Holzarten, Felsen, Tierbeute, Pflanzen, Brennstoff | offen | [Schritte](superpowers/plans/2026-11-05-u6a-schritte.md) |
+| 11 | Tester-Karte füllen | Beute, Pflanzen, Tiere und Gegner auf `L_AshWorld`; sie erscheinen nur in Spielernähe | offen | Entwurf §5 |
+| 12 | **M1 Ash-Schleife** | der ganze Ablauf von 4 mit Ash-Inhalt, Ash-Fenstern und Ash-Häusern | offen; spätestens rund 21 Bautage nach M0 | Entwurf §1 |
+| 13 | U3b Teil 2 Sonderformen | Dachschrägen, Ecken und die übrigen 61 Bauteile | offen | [Schritte](superpowers/plans/2026-11-05-u3b-bauen-schritte.md) |
+| 14 | U5 Figur | Ash-Figur mit Charaktererstellung und Kleidung | offen | [Plan](superpowers/plans/2026-11-05-u5-figur.md) |
+| 15 | U6b Tiefe | Verderben, Baupläne, Stationsstufen, Pfeilarten, Ställe mit Schaf | offen | [Plan](superpowers/plans/2026-11-05-u6-ash-eigenes.md) |
+| 16 | Schaden und Ash-Nahkampf (im Entwurf Schritt 11) | Kombo, Block, Parade, Hinrichtung, Waffenwerte aus einer Tabelle; Bewegung mit GASP | offen | [Entwurf Schaden](superpowers/specs/2026-11-02-schaden-eine-stelle-design.md) |
+| 17 | **M2 Gleichstand** | gepacktes Spiel, erster Koop über Steam, danach Weitergabe an die Tester | offen; rund 31–37 Bautage nach Start von M0 | [Plan Tester-Build](superpowers/plans/2026-11-05-tester-build.md) |
 
-**Was aus den alten ESRPG-Kapiteln 1–17 wird** (Lesart des Roadmap-Chats 08.11., von S7even noch nicht einzeln bestätigt; alte Tabelle im [Archiv](archiv/2026-11-08-roadmap-esrpg-kapitel.md)):
-- In U-Schritte aufgegangen: 1 Bogen (fertig; Pfeilarten → U6b), 2 Schwert und 8 Schaden → Schritt 11, 3 Stein/Erz/Kadaver → U6a, 4 Werkzeuge Teil 2 → U6a/U6b, 6 Bauen und 17 Flagge/Speichern → U3b (Speichern und Koop von UMPS), 10 Figuren → U5, 11 Charakter-Erstellung und 13 Kleidung → U5, 14 Tiere → U6b, 15 Farming → UMPS + U6a, 16 Stationen → U3a/U4a.
-- Nach dem Gleichstand: 7 Ausdauer/Müdigkeit (Zustände), 10 Gegner-KI, 12 Wetter (am Schluss).
-- Entfällt vorerst: 5 Ernte-Animationen (UMPS fällt und baut ab).
-- **Offen, S7even fragen:** 9 Klettern und Überspringen steht in keinem U-Kapitel.
+**Was aus den alten Kapiteln 1–17 vor UMPS wird** (Lesart vom 08.11., von S7even noch nicht einzeln bestätigt; alte Tabelle im [Archiv](archiv/2026-11-08-roadmap-esrpg-kapitel.md)):
+- **Steckt in Etappe 1:**
+  - Bogen (fertig; Pfeilarten kommen in 15)
+  - Schwert und Schaden (16)
+  - Stein, Erz und Kadaver (10)
+  - Werkzeuge Teil 2 (10 und 15)
+  - Bauen, Flagge und Speichern (9 und 13; Speichern und Koop liefert UMPS)
+  - Figuren, Charaktererstellung und Kleidung (14)
+  - Tiere (15)
+  - Farming (UMPS und 10)
+  - Stationen (schon in U3a und U4a)
+- **Steckt in Etappe 2:** Ausdauer und Müdigkeit, Gegner-KI, Wetter.
+- **Entfällt vorerst:** Ernte-Animationen, weil UMPS das Fällen und Abbauen schon kann.
+- **Offen, S7even fragen:** Klettern und Überspringen steht in keinem Kapitel.
 
-## Phase 2: Slice zusammensetzen
+## Etappe 2: Slice bauen
 
-Nach dem Gleichstand in der Reihenfolge aus [Entwurf Roadmap spielbar §6](superpowers/specs/2026-11-05-roadmap-spielbar-umps-design.md): Gegner und Wildtiere, Zustände, Fertigkeiten, Weltzustand/Siegel/Mana, Ruine und General, Questkette mit NPCs, dann Tal, Wetter, Politur und Freundes-Test. Inhalt der Pakete: [Slice-Entwurf v2](superpowers/specs/2026-09-28-ash-slice-v2-design.md); die alte Paket-Tabelle liegt im [Archiv](archiv/2026-11-08-roadmap-esrpg-kapitel.md).
+Startet nach M2. Jedes Kapitel endet mit einem Handtest im Koop. Inhalt im Einzelnen: [Slice-Entwurf v2](superpowers/specs/2026-09-28-ash-slice-v2-design.md). Den Aufwand schätzt jedes Kapitel bei seinem Start.
 
-**Abnahme des Slice:** Ein bis vier Spieler spielen die Questkette in zwei bis drei Stunden durch, ohne Absturz und mit Speichern und Laden im Koop. Der Kampf ist fordernd, aber fair. Siegel und Mana sind ohne Erklärung von außen verständlich. Das Spiel läuft mit 60 Bildern pro Sekunde.
+| Nr | Kapitel | Was danach geht |
+|---|---|---|
+| S1 | Gegner und Wildtiere | Banditen (drei Arten), Wolf, Bär und Hirsch jagen, fliehen und kämpfen; sie erscheinen nur in Spielernähe |
+| S2 | Zustände | Kälte durch Kleidung, Wetter und Feuer; Ausdauer und Müdigkeit spürbar |
+| S3 | Fertigkeiten durch Nutzung | Nahkampf, Fernkampf, Überleben und Handwerk steigen beim Tun; je zwei bis drei Vorteile |
+| S4 | Weltzustand, Siegel, Mana | ein beschädigtes Siegel reparieren, Mana-Sicht nach dem Erwachen, Heilung als einziger Zauber |
+| S5 | Ruine und General | Ruine als eigener Bereich, Skelett-Wache, General als Boss mit zwei Phasen |
+| S6 | Questkette, Dialoge, Dorf | „Der verschwundene Auftraggeber“ in acht Schritten, vier Dorf-NPCs, Journal, Koop-Abstimmung |
+| S7 | Tal, Wetter, Politur | echtes Waldtal statt Tester-Karte, Himmel und Wetter neu, 60 Bilder pro Sekunde, Abspann mit Lizenzen |
+| S8 | Freundes-Test | Fehler beheben, Tag `slice-01` |
 
-## Phase 3: Nach dem Slice
+Nicht auf dem Weg zum Slice, nur bei Bedarf: Klettern, Werkzeuge Teil 2, Wasser, Schild, Kirschholz.
 
-Grundlage sind [Konzept V1](konzept/2026-09-28-ash-konzept-v1.md) und die Stufen P1 und P2 aus Abschnitt G der [Ist-Soll-Analyse](analysis/2026-09-28-konzept-v1-ist-soll-analyse.md). Ziel des ganzen Spiels: eine Hauptstory von etwa 40 bis 70 Stunden, dazu Sandbox-Spielzeit. Ash erscheint auf Steam für PC, ist solo vollständig spielbar und im Koop mit gemeinsamer Welt. Wie der Release abläuft, wird nach dem Freundes-Test entschieden.
+**Der Slice ist fertig, wenn:** ein bis vier Spieler die Questkette in zwei bis drei Stunden durchspielen, ohne Absturz und mit Speichern und Laden im Koop. Der Kampf ist fordernd, aber fair. Siegel und Mana versteht man ohne Erklärung von außen. Das Spiel läuft mit 60 Bildern pro Sekunde.
+
+## Etappe 3: Nach dem Slice
+
+Ziel des ganzen Spiels: eine Hauptstory von etwa 40 bis 70 Stunden, dazu Sandbox-Spielzeit. Ash erscheint auf Steam für PC, ist allein vollständig spielbar und im Koop mit gemeinsamer Welt. Wie der Release abläuft, wird nach dem Freundes-Test entschieden. Grundlage: [Konzept V1](konzept/2026-09-28-ash-konzept-v1.md) und Abschnitt G der [Ist-Soll-Analyse](analysis/2026-09-28-konzept-v1-ist-soll-analyse.md).
 
 **Stufe P1: Hauptspiel Kapitel 1** (Reihenfolge nach Nutzen)
-1. Ordensruine als Sitz, mit Ausbaustufen.
-2. Kleine Siedlung mit Bewohnern, Berufen, Wachen und Bauhilfe.
-3. Sichtbare Jahreszeiten, dazu Landwirtschaft und Tierhaltung nach Jahreszeit (Grundlagen aus U6a und U6b).
-4. Ruf und Dialog-Bedingungen vollständig.
-5. Qualitätsstufen, Nebenhand, Kleidungsschichten, alle Herstell-Stationen.
-6. Reittiere.
-7. Zweite Region Hochland und Schnee, mit Verderbnis-Zuständen.
-8. Weltreaktion mit Bedrohungsstufe.
-9. Schnellreise per Kutsche, Karte aufdecken.
-10. Schwierigkeitsgrade.
-11. Quests für Kapitel 1, weitere Generäle, Einführung des Verräters.
+
+| Nr | Kapitel | Was danach geht |
+|---|---|---|
+| P1.1 | Ordensruine als Sitz | eigene Basis mit Ausbaustufen |
+| P1.2 | Kleine Siedlung | Bewohner mit Berufen, Wachen und Bauhilfe |
+| P1.3 | Jahreszeiten | sichtbare Jahreszeiten, Anbau und Tierhaltung danach |
+| P1.4 | Ruf und Dialoge | Ruf entscheidet, was NPCs sagen und anbieten |
+| P1.5 | Ausrüstung in der Tiefe | Qualitätsstufen, Nebenhand, Kleidungsschichten, alle Stationen |
+| P1.6 | Reittiere | reiten statt laufen |
+| P1.7 | Zweite Region | Hochland und Schnee, mit Verderbnis |
+| P1.8 | Weltreaktion | die Welt reagiert mit einer Bedrohungsstufe auf die Spieler |
+| P1.9 | Reisen und Karte | Kutsche als Schnellreise, Karte aufdecken |
+| P1.10 | Schwierigkeitsgrade | leicht bis schwer wählbar |
+| P1.11 | Quests Kapitel 1 | weitere Generäle, der Verräter tritt auf |
 
 **Stufe P2: Ausbau**
 - Weitere Regionen: Sumpf, Küste, Inseln, Unterwelt.
@@ -67,19 +111,22 @@ Grundlage sind [Konzept V1](konzept/2026-09-28-ash-konzept-v1.md) und die Stufen
 - Schleichen, Diebstahl und Recht in einfacher Form.
 - Weitere spielbare Völker auf MetaHuman-Grundlage.
 - Dedizierte Server.
-- Gamepad-Steuerung, danach Konsolen.
+- Gamepad, danach Konsolen.
 - Storymitte, Finale und mehrere Enden.
 - Hardcore-Modus und Vertonung.
 
 **Begleitend, ohne feste Stelle**
-- Himmel und Wetter neu, ganz am Schluss (S7even 07.10.). Ultra Dynamic Sky, Phase 2 am Schluss.
-- Schild zum Schwert, Kirschholz als Endgame-Holz, Halterungen auf drei Platz-Sockel am Körper, englische Übersetzung vollständig.
-- Kleinere Ideen und Wünsche stehen in STAND unter „Später / geparkt“ und im Ordner `brainstorming/`.
+- Schild zum Schwert.
+- Kirschholz als Endgame-Holz.
+- Halterungen auf drei Platz-Sockeln am Körper.
+- Englische Übersetzung vollständig.
+- Kleinere Ideen stehen in STAND unter „Später / geparkt“ und im Ordner `brainstorming/`.
 
 **Im Konzept noch offen** (Konzept V1 §48): Zahl der Siegel, alle Namen, maximale Koop-Zahl, Zauberliste, Berufe-Liste, Anzahl der Völker, Endgame, Zahl der Story-Kapitel.
 
 ## Letzte Pflege
 
+- 08.11.2026 spät: verständlicher gefasst (S7even): drei Etappen mit Bild „Auf einen Blick“, Begriffe erklärt, je Kapitel „Was danach geht“, Kapitel durchnummeriert (Etappe 1: 1–17, Slice S1–S8, danach P1.1–P1.11), Fenster A3 und Probe der harten Teile eingereiht.
 - 08.11.2026: Phase 1 auf den UMPS-Weg umgestellt (U-Schritte mit Stand, Verweis auf Entwurf Roadmap spielbar), alte ESRPG-Kapitel und Slice-Pakete ins Archiv, Zuordnung der alten Kapitel ergänzt, ESRPG-Abbau gestrichen.
 - 23.10.2026 abends: Phase 2 nach Slice-Entwurf v2 ergänzt (Pakete 9–15, Abnahme), Phase 3 nach Konzept V1 und Ist-Soll-Analyse (Stufen P1 und P2, Vision), Ziel auf zwei bis drei Stunden korrigiert.
 - 23.10.2026: Roadmap neu angelegt. Kapitel-Tabelle aus STAND.md übernommen, alte Roadmaps vom 02.10. und 08.10. nach `archiv/` verschoben.
