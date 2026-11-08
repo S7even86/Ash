@@ -6697,3 +6697,153 @@ if ABSCHNITT == "s10n_wieviele":
     meine.append(bp)
     kompilieren(bp)
     speichern()
+
+
+# ===================== Nacharbeit Schritt 10d: Beträge an einer Stelle, eindeutige Posten, Kopfzeile, Schnellleiste =====================
+# BetragK ist die einzige Stelle, die Münzbeträge als Text formt (S7even plant zwei Münzarten, 100 kleine = 1 große: Umbau nur hier).
+# Posten zeigen „Apple ×3 (je 4)  −18 Münzen“: ×3 = so oft gekauft (wie „Wie viele?“), je 4 = Stück pro Kauf laut Händler-Tabelle.
+S_BETRAG = """(fn BetragK (Wert Plus Kurz)
+  (bind z (Utilities|String|ToString(Integer) (select (< Wert 0) (* Wert -1) Wert)))
+  (bind v (select (< Wert 0) "−" (select (> Wert 0) (select Plus "+" "") "")))
+  (return (Utilities|String|Append (Utilities|String|Append v z) (select Kurz "" " Münzen"))))"""
+S_ZEIGEN3 = f"""(fn KorbZeigenK ()
+  (Variables|Default|SetSumme 0)
+  (bind kl ({VS}KorbListe))
+  (for i (range (Widget|Panel|GetChildrenCount kl))
+    (bind p (Utilities|Casting|CastToW_Shop_Item :Object (Widget|Panel|GetChildAt kl i))
+      (:then
+        (Variables|Default|SetSumme (+ (Variables|Default|GetSumme) (select (Class|WShopItem|GetPurchase :self p) (* (Class|WShopItem|GetPrice :self p) -1) (Class|WShopItem|GetPrice :self p)))))
+      (:CastFailed)))
+  (Widget|SetText(Text) ({VS}KorbSumme) (Utilities|Text|ToText(String) (Utilities|String|Append "Summe: " (CallFunction|BetragK :Wert (Variables|Default|GetSumme) :Plus true :Kurz false))))
+  (Widget|SetText(Text) ({VS}KorbDanach) (Utilities|Text|ToText(String) (Utilities|String|Append "Deine Münzen danach: " (CallFunction|BetragK :Wert (+ {S_MUENZEN} (Variables|Default|GetSumme)) :Plus false :Kurz false))))
+  (Widget|SetText(Text) ({VS}KorbGrund) (Utilities|Text|ToText(String) ""))
+  (Widget|SetText(Text) ({VS}VerkaufInfo) (Utilities|Text|ToText(String) (Utilities|String|Append "Gewicht " (Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Float|Round (Class|BPCMasterInventoryComponent|GetWeight :self {S_INV}))) (Utilities|String|Append " / " (Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Float|Round (Class|BPCMasterInventoryComponent|GetMaximumWeight :self {S_INV}))) " kg"))))))
+  (Widget|SetText(Text) ({VS}VerkaufMuenzen) (Utilities|Text|ToText(String) (CallFunction|BetragK :Wert {S_MUENZEN} :Plus false :Kurz true))))"""
+I_BETRAG = "(Class|WShop|BetragK :self (Variables|Default|GetShopWidgetReference) :Wert (select (Variables|Default|GetPurchase) (* (Variables|Default|GetPrice) -1) (Variables|Default|GetPrice)) :Plus true :Kurz {kurz})"
+I_FACH2 = I_FACH.replace(
+    """(Utilities|Text|ToText(String) (Utilities|String|Append (select (Variables|Default|GetPurchase) "−" "+") (Utilities|String|ToString(Integer) (Variables|Default|GetPrice))))""",
+    "(Utilities|Text|ToText(String) " + I_BETRAG.replace("{kurz}", "true") + ")")
+assert I_FACH2 != I_FACH
+I_POSTEN = f"""(fn PostenAnzeigeK ()
+  (bind (gueltig daten) (InventorySystem|GetItemDatafromID (Variables|Default|GetItemID)))
+  (bind dn (Utilities|Struct|BreakSInventoryItemData daten))
+  (bind n (Utilities|String|Append (Utilities|String|ToString(Name) dn) (Utilities|String|Append " ×" (Utilities|String|ToString(Integer) (Variables|Default|GetAnzahl)))))
+  (if (> (Variables|Default|GetAmount) 1)
+    (Widget|SetText(Text) ({VI}ItemName) (Utilities|Text|ToText(String) (Utilities|String|Append n (Utilities|String|Append " (je " (Utilities|String|Append (Utilities|String|ToString(Integer) (Variables|Default|GetAmount)) ")")))))
+    (else
+      (Widget|SetText(Text) ({VI}ItemName) (Utilities|Text|ToText(String) n))))
+  (Widget|SetText(Text) ({VI}TextPrice) (Utilities|Text|ToText(String) {I_BETRAG.replace("{kurz}", "true")})))"""
+I_TICK2 = """(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (if (Variables|Default|GetImKorb)
+    (CallFunction|PostenAnzeigeK)))"""
+
+
+def ereignis_loeschen(g, endung):
+    """Löscht die Kette eines Ereignisses (Knoten, die nur an ihm hängen); bricht ab, wenn ein anderes Ereignis berührt würde."""
+    knoten = BT.find_nodes(g, "")
+    infos = BT.get_node_infos(knoten)
+    start = [k for k, i in zip(knoten, infos) if str(i.type_id).endswith(endung)]
+    besucht, warte = {}, list(start)
+    while warte:
+        c = warte.pop()
+        if c.get_path_name() in besucht:
+            continue
+        besucht[c.get_path_name()] = c
+        for pin in c.list_all_pins():
+            for cp in pin.list_connected_pins():
+                warte.append(cp.get_owning_node())
+    fremd = [str(x.type_id) for x in BT.get_node_infos(list(besucht.values())) if str(x.type_id).startswith("AddEvent") and not str(x.type_id).endswith(endung)]
+    assert not fremd, f"Kette berührt fremde Ereignisse: {fremd}"
+    for n in besucht.values():
+        BT.delete_node(n)
+    print(TAG, "gelöscht", endung, len(besucht), "Knoten")
+
+
+if ABSCHNITT == "s10n_betrag":
+    bp = P_SHOP
+    b = unreal.load_asset(bp)
+    graph_neu(b, "BetragK", [("Wert", "int", True), ("Plus", "bool", True), ("Kurz", "bool", True), ("Text", "string", False)])
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "BetragK"), S_BETRAG)
+    schreiben(graph_neu(b, "KorbZeigenK"), S_ZEIGEN3)
+    # Kopf als eigene Zeile über den drei Kästen (Vorlage), nicht mehr frei auf der Fläche
+    unreal.load_asset(bp)
+    if not w_(bp, "KopfZeile"):
+        kz = add(bp, C["VerticalBox"], "KopfZeile", "VerticalBox_1", 0)
+        for i, n in enumerate(("TextBlock_155", "HaendlerOrt")):
+            reg("MoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"),
+                newParent=ref(f"{bp_pfad(bp)}:WidgetTree.KopfZeile"), childIndex=i)
+    slot(w_(bp, "KopfZeile"), pad=(4, 0, 0, 12))
+    w_(bp, "HaendlerOrt").set_editor_property("wrap_text_at", 0)
+    slot(w_(bp, "HaendlerOrt"), pad=(0, 2, 0, 0))
+    meine.append(bp)
+    kompilieren(bp)
+    # Eintrag: Fach-Preis und Posten über BetragK, Posten-Anzeige im Takt
+    bi = P_SHOPI
+    b_i = unreal.load_asset(bi)
+    graph_neu(b_i, "PostenAnzeigeK")
+    BT.compile_blueprint(b_i, True)
+    schreiben(BT.get_graph(b_i, "PostenAnzeigeK"), I_POSTEN)
+    schreiben(graph_neu(b_i, "FachK"), I_FACH2)
+    eg = BT.get_graph(b_i, "EventGraph")
+    if "PostenAnzeigeK" not in str(BT.read_graph_dsl(eg)):
+        ereignis_loeschen(eg, "EventTick")
+        schreiben(eg, I_TICK2)
+    meine.append(bi)
+    kompilieren(bi)
+    speichern()
+
+# Schnellleiste: hinter dem Laden war sie nur ein leerer Umriss -> solange der Laden offen ist, ganz ausblenden (Überwacher 08.11.)
+P_STATS = "/Game/Ash/UI/W_PlayerStats"
+S_LEISTE = """(fn SchnellleisteK (Zeigen)
+  (bind h (Utilities|Casting|CastToW_HUD :Object (PlayerController|Player|BPIGetMainUI(Message) (Widget|GetOwningPlayer)))
+    (:then
+      (bind ps (Class|WHUD|GetW_PlayerStats :self h))
+      (if Zeigen
+        (Widget|SetVisibility (Class|WPlayerStats|GetHotbar :self ps) "SelfHitTestInvisible")
+        (Widget|SetVisibility (Class|WPlayerStats|GetAshLightBox :self ps) "SelfHitTestInvisible")
+        (else
+          (Widget|SetVisibility (Class|WPlayerStats|GetHotbar :self ps) "Hidden")
+          (Widget|SetVisibility (Class|WPlayerStats|GetAshLightBox :self ps) "Hidden"))))
+    (:CastFailed)))"""
+S_KOPF2 = S_KOPF.replace("(fn KopfK ()\n", "(fn KopfK ()\n  (CallFunction|SchnellleisteK :Zeigen false)\n", 1)
+assert S_KOPF2 != S_KOPF
+S_ZU = """(event UserInterface|EventDestruct
+  (CallFunction|SchnellleisteK :Zeigen true))"""
+
+if ABSCHNITT == "s10n_leiste":
+    unreal.load_asset(P_STATS)
+    for n in ("Hotbar", "AshLightBox"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(P_STATS)), widget=ref(f"{bp_pfad(P_STATS)}:WidgetTree.{n}"), bIsVariable=True)
+    meine.append(P_STATS)
+    kompilieren(P_STATS)
+    b = unreal.load_asset(P_SHOP)
+    graph_neu(b, "SchnellleisteK", [("Zeigen", "bool", True)])
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "SchnellleisteK"), S_LEISTE)
+    schreiben(graph_neu(b, "KopfK"), S_KOPF2)
+    eg = BT.get_graph(b, "EventGraph")
+    if "EventDestruct" not in str(BT.read_graph_dsl(eg)):
+        schreiben(eg, S_ZU)
+    meine.append(P_SHOP)
+    kompilieren(P_SHOP)
+    speichern()
+
+
+# Korb-Posten: Betrag kurz mit Münzbild statt „Münzen“ (Platz in der Korb-Spalte)
+if ABSCHNITT == "s10n_zeile":
+    bi = P_SHOPI
+    unreal.load_asset(bi)
+    if not w_(bi, "ZeileMuenze"):
+        zm = add(bi, C["Image"], "ZeileMuenze", "HorizontalBox_46")
+        slot(zm, pad=(4, 0, 0, 0), v="CENTER")
+    w_(bi, "ZeileMuenze").set_editor_property("brush", brush(MUENZE, (14, 14)))
+    b_i = unreal.load_asset(bi)
+    schreiben(graph_neu(b_i, "PostenAnzeigeK"), I_POSTEN)
+    meine.append(bi)
+    kompilieren(bi)
+    b = unreal.load_asset(P_SHOP)
+    schreiben(graph_neu(b, "BetragK"), S_BETRAG)
+    meine.append(P_SHOP)
+    kompilieren(P_SHOP)
+    speichern()
