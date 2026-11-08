@@ -62,9 +62,8 @@ Genaue Begründungen, Abhängigkeiten und Aufwand: [Entwurf Roadmap spielbar](su
   - Tiere (15)
   - Farming (UMPS und 10)
   - Stationen (schon in U3a und U4a)
-- **Steckt in Etappe 2:** Ausdauer und Müdigkeit, Gegner-KI, Wetter.
+- **Steckt in Etappe 2:** Ausdauer und Müdigkeit, Gegner-KI, Klettern und Überspringen (S3, S7even 08.11.), Wetter.
 - **Entfällt vorerst:** Ernte-Animationen, weil UMPS das Fällen und Abbauen schon kann.
-- **Offen, S7even fragen:** Klettern und Überspringen steht in keinem Kapitel.
 
 ## Etappe 2: Slice bauen
 
@@ -74,14 +73,15 @@ Startet nach M2. Jedes Kapitel endet mit einem Handtest im Koop. Inhalt im Einze
 |---|---|---|
 | S1 | Gegner und Wildtiere | Banditen (drei Arten), Wolf, Bär und Hirsch jagen, fliehen und kämpfen; sie erscheinen nur in Spielernähe |
 | S2 | Zustände | Kälte durch Kleidung, Wetter und Feuer; Ausdauer und Müdigkeit spürbar |
-| S3 | Fertigkeiten durch Nutzung | Nahkampf, Fernkampf, Überleben und Handwerk steigen beim Tun; je zwei bis drei Vorteile |
-| S4 | Weltzustand, Siegel, Mana | ein beschädigtes Siegel reparieren, Mana-Sicht nach dem Erwachen, Heilung als einziger Zauber |
-| S5 | Ruine und General | Ruine als eigener Bereich, Skelett-Wache, General als Boss mit zwei Phasen |
-| S6 | Questkette, Dialoge, Dorf | „Der verschwundene Auftraggeber“ in acht Schritten, vier Dorf-NPCs, Journal, Koop-Abstimmung |
-| S7 | Tal, Wetter, Politur | echtes Waldtal statt Tester-Karte, Himmel und Wetter neu, 60 Bilder pro Sekunde, Abspann mit Lizenzen |
-| S8 | Freundes-Test | Fehler beheben, Tag `slice-01` |
+| S3 | Klettern und Überspringen | über Zäune, Mauern und Felsen springen und klettern, im Koop; baut auf der GASP-Bewegung aus Kapitel 16 auf und kommt vor Ruine und Tal, damit die Orte dafür gebaut werden (S7even 08.11.) |
+| S4 | Fertigkeiten durch Nutzung | Nahkampf, Fernkampf, Überleben und Handwerk steigen beim Tun; je zwei bis drei Vorteile |
+| S5 | Weltzustand, Siegel, Mana | ein beschädigtes Siegel reparieren, Mana-Sicht nach dem Erwachen, Heilung als einziger Zauber |
+| S6 | Ruine und General | Ruine als eigener Bereich, Skelett-Wache, General als Boss mit zwei Phasen |
+| S7 | Questkette, Dialoge, Dorf | „Der verschwundene Auftraggeber“ in acht Schritten, vier Dorf-NPCs, Journal, Koop-Abstimmung |
+| S8 | Tal, Wetter, Politur | echtes Waldtal statt Tester-Karte, Himmel und Wetter neu, 60 Bilder pro Sekunde, Abspann mit Lizenzen |
+| S9 | Freundes-Test | Fehler beheben, Tag `slice-01` |
 
-Nicht auf dem Weg zum Slice, nur bei Bedarf: Klettern, Werkzeuge Teil 2, Wasser, Schild, Kirschholz.
+Nicht auf dem Weg zum Slice, nur bei Bedarf: Werkzeuge Teil 2, Wasser, Schild, Kirschholz.
 
 **Der Slice ist fertig, wenn:** ein bis vier Spieler die Questkette in zwei bis drei Stunden durchspielen, ohne Absturz und mit Speichern und Laden im Koop. Der Kampf ist fordernd, aber fair. Siegel und Mana versteht man ohne Erklärung von außen. Das Spiel läuft mit 60 Bildern pro Sekunde.
 
@@ -126,7 +126,7 @@ Ziel des ganzen Spiels: eine Hauptstory von etwa 40 bis 70 Stunden, dazu Sandbox
 
 ## Letzte Pflege
 
-- 08.11.2026 spät: verständlicher gefasst (S7even): drei Etappen mit Bild „Auf einen Blick“, Begriffe erklärt, je Kapitel „Was danach geht“, Kapitel durchnummeriert (Etappe 1: 1–17, Slice S1–S8, danach P1.1–P1.11), Fenster A3 und Probe der harten Teile eingereiht.
+- 08.11.2026 spät: verständlicher gefasst (S7even): drei Etappen mit Bild „Auf einen Blick“, Begriffe erklärt, je Kapitel „Was danach geht“, Kapitel durchnummeriert (Etappe 1: 1–17, Slice S1–S9, danach P1.1–P1.11), Fenster A3 und Probe der harten Teile eingereiht; Klettern und Überspringen als S3 in den Slice (S7even).
 - 08.11.2026: Phase 1 auf den UMPS-Weg umgestellt (U-Schritte mit Stand, Verweis auf Entwurf Roadmap spielbar), alte ESRPG-Kapitel und Slice-Pakete ins Archiv, Zuordnung der alten Kapitel ergänzt, ESRPG-Abbau gestrichen.
 - 23.10.2026 abends: Phase 2 nach Slice-Entwurf v2 ergänzt (Pakete 9–15, Abnahme), Phase 3 nach Konzept V1 und Ist-Soll-Analyse (Stufen P1 und P2, Vision), Ziel auf zwei bis drei Stunden korrigiert.
 - 23.10.2026: Roadmap neu angelegt. Kapitel-Tabelle aus STAND.md übernommen, alte Roadmaps vom 02.10. und 08.10. nach `archiv/` verschoben.

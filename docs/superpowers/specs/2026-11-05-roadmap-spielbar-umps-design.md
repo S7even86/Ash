@@ -116,7 +116,7 @@ Von den 177 STAND-Punkten sind 74 hinfällig, 54 ziehen in U-Kapitel, 34 werden 
 5. **Ruine, Skelett-Wache, General** (Paket 11).
 6. **Questkette, Dialoge, NPCs** (Paket 12) aus UMPS-Missionen und -Dialogen umgebaut.
 7. **Tal**, **Wetter-Feinschliff**, **Politur** (Bildrate 60), **Freundes-Test** (Pakete 14–15).
-Klettern, Werkzeuge Teil 2, Wasser, Schild, Kirschholz: nach Bedarf, nicht auf dem Weg zum Slice.
+Werkzeuge Teil 2, Wasser, Schild, Kirschholz: nach Bedarf, nicht auf dem Weg zum Slice. **Klettern und Überspringen** gehört seit 08.11. auf den Weg zum Slice (S7even), nach den Zuständen und vor Ruine und Tal (ROADMAP S3).
 
 ### 7. Regeln, damit es schnell bleibt
 - **Handtest am selben oder nächsten Tag**, höchstens 10 Punkte je Seite, Koop-Punkte mit zwei Spielern.
