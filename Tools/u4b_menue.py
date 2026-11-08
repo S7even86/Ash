@@ -3106,3 +3106,22 @@ if ABSCHNITT == "s7_fenster":
     meine.append(P_MAIN)
     kompilieren(P_MAIN)
     speichern()
+
+if ABSCHNITT == "s8_schwarz":   # W_Black: Siegel mittig (Übergang mit Siegel, Plan Schritt 8)
+    bp = "/Game/Ash/UI/Lobby/W_Black"
+    if not w_(bp, "AshSiegel"):
+        if not w_(bp, "AshHuelle"):
+            r = reg("WrapWidgets", widgetBlueprint=ref(bp_pfad(bp)), widgets=[ref(f"{bp_pfad(bp)}:WidgetTree.Background")], wrapperClass=ref(C["Overlay"]))
+            print(TAG, "Hülle", str(r)[:200])
+            hu = [e[0] for e in baum(bp) if e[1] == "Overlay"][0]
+            reg("RenameWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{hu}"), newDisplayName="AshHuelle")
+        sg = add(bp, C["Image"], "AshSiegel", "AshHuelle")
+        image(sg, brush(res=f"{MENUS}/T_AshMenuLogo", size=(96, 96)))
+        slot(sg, h="CENTER", v="CENTER")
+        vis(sg, "HIT_TEST_INVISIBLE")
+        slot(w_(bp, "Background"), h="FILL", v="FILL")
+    meine.append(bp)
+    kompilieren(bp)
+    for e in baum(bp):
+        print(TAG, "Baum", e)
+    speichern()
