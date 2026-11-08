@@ -143,6 +143,7 @@ Spalten: `bereich`, `ash_widget`, `vorgabe`, `schritt`, `ersetzt_umps`, `umps_qu
 - Commit: `s7games/Ash`.
 
 ### Schritt 11: Kostenzeile und Lebensbalken am Hammer
+- **08.11. (S7even): gehört nicht mehr zu U4b, wird im Bauen-Kapitel gemacht.** Dort zuerst klären, ob mit dem Hammer oder über die Bauteile als Gegenstände gebaut wird.
 - **Aufbau nach S7even 05.11. abends** (Seite „Ash Bauanzeige“ https://claude.ai/artifact/AxPqGTQwZMEgNPtC7dQjzc):
   - **Beim Setzen** (Fassung „Stapel wie im alten Ash“): Kasten über der Schnellleiste mit Name und „noch n im Stapel“, Tasten LMT Setzen · R Drehen · Esc Abbrechen, fehlt die Fahne: rote Zeile „Hier fehlt deine Fahne · im Umkreis von 30 m einer Fahne bauen“. Keine Rohstoffkosten beim Setzen (Bauteile sind Gegenstände, U3b-Vorgabe).
   - **Beim Anschauen** (Fassung „Kasten mit Leben“): neben dem Zielpunkt Kasten mit Name, Material · Stufe, Lebensbalken mit Zahl, darunter R Reparieren (Kosten), E Aufwerten (Kosten), X Abbauen (Rückgabe).
