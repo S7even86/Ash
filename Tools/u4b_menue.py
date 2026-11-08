@@ -7933,3 +7933,26 @@ if ABSCHNITT == "pilz_ersatz":
         LIB.fill_data_table_from_csv_string(dt, alt)
         print(TAG, "Tabelle ZURÜCK", n, abw[:5])
     speichern()
+
+
+
+# ===================== Feuer „Im Feuer“/„Fertig“: Bild aus der Gegenstandstabelle (Überwacher 08.11.: weißes Kästchen bei Cooked Meat) =====================
+RB_CODE = """(fn AshBildK ()
+  (bind (gueltig daten) (InventorySystem|GetItemDatafromID (Variables|Default|GetItemID)))
+  (bind (dn dd dm dt ikon) (Utilities|Struct|BreakSInventoryItemData daten))
+  (if gueltig
+    (Appearance|SetBrushFromSoftTexture (Variables|W_Refinery_Item|GetItemIcon) ikon)))"""
+
+if ABSCHNITT == "feuer_bild":
+    bp = "/Game/Ash/UI/W_Refinery_Item"
+    b = unreal.load_asset(bp)
+    graph_neu(b, "AshBildK")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "AshBildK"), RB_CODE)
+    BT.compile_blueprint(b, True)
+    ziel = lambda ni, q: (str(ni.type_id).endswith("SetBrushFromTexture")
+                          and any(s is not None and str(s.type_id).endswith("GetItemIcon") for s in q.get("self", [])))
+    print(TAG, "eingehängt", nach_knoten_einhaengen(BT.get_graph(b, "EventGraph"), ziel, "AshBildK"))
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
