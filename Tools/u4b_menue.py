@@ -1639,7 +1639,7 @@ HILFE_SEITEN = [   # (Bereich, Titel, Text) – Tasten aus IMC_Default und den T
     (1, "Schnellleiste", "1 bis 9: Platz der Schnellleiste nehmen.\nF: Licht."),
     (2, "Fenster öffnen", "Tab: Rucksack.\nM: Karte.\nP: Pause.\nE: mit Dingen und Stationen umgehen."),
     (2, "In den Fenstern", "Q und E: Reiter wechseln.\nEsc: schließen.\nEnter: bestätigen."),
-    (3, "Benutzen und Menü", "Doppelklick oder Enter: benutzen.\nRechtsklick: Menü am Gegenstand.\nShift+Klick: in das andere Fenster übertragen."),
+    (3, "Benutzen und Menü", "Q und E: Reiter wechseln.\nDoppelklick oder Enter: benutzen.\nRechtsklick: Menü am Gegenstand.\nShift+Klick: in das andere Fenster übertragen."),
     (3, "Teilen und Ablegen", "Shift- oder Alt-Ziehen: Stapel teilen.\nG: ein Teil fallen lassen.\nEntf: zerstören (mit Rückfrage).\nF: sortieren."),
     (3, "An der Kiste", "T: alles nehmen.\nShift+G: alles einlagern.\nEsc: Kiste schließen."),
     (4, "Herstellen", "E an einer Station öffnet ihr Herstellen.\nRezept wählen, Enter: herstellen.\nF: Rezept anheften.\nAufträge laufen in der Reihe nacheinander."),
@@ -3916,7 +3916,7 @@ P5_EG = P_EG.replace("""  (Variables|Default|SetIstHost (Networking|HasAuthority
     (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P6) :Neu "nur der Host")
     (else
       (if sperre
-        (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P5) :Neu "nur im Bett, an der Bettrolle oder im Dorf")
+        (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P5) :Neu "nur im Bett oder im Dorf")
         (else
           (bind zl (CallFunction|ZuletztP))
           (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P5) :Neu (Utilities|Text|ToText(String) zl))))))""")
@@ -4123,20 +4123,14 @@ GRAFIK = [("ViewDistance", "Sichtweite", "Wie weit Dinge und Schatten in der Fer
 STEUER_TASTEN = [("Laufen", "W A S D"), ("Springen", "Leertaste"), ("Sprinten", "Shift"), ("Ducken", "Strg oder C"),
                  ("Benutzen", "E"), ("Rucksack", "Tab"), ("Karte", "M"), ("Tagebuch", "J"), ("Fertigkeiten", "K"),
                  ("Pause", "P"), ("Nahbereichs-Chat", "L")]
-CCBY = [("Medieval Burlap Sack Pack", "Animaster Studio"), ("Survival Kit – Bow", "Fab"), ("Arm Guard", "Multipainkiller Studio"),
-        ("Arm Piece Armor", "eissg"), ("Bed Low", "filthycent"), ("BlackSmith Free", "Red_Ilya"),
-        ("Bow and arrows", "alixor22 oder Severi"), ("Cool Bow", "Incg5764"), ("Flask", "Normal Map Enjoyer"),
-        ("Gambeson", "Leon.Steiner"), ("4 Piece Leather Armor – MetaHuman", "DevonLux"), ("Medieval clothing Free", "Red_Ilya"),
-        ("Medieval water Bag", "Sizu"), ("Dark Necromancer – Corrupted Staff & Skulls", "s8819296"),
-        ("Old Bed", "donnichols oder asin10009"), ("Palisade", "adam127"), ("Primal hunter", "minghau"),
-        ("Simple Medieval Helmet", "Marcin.Kwiatkowski"), ("Winter Coat", "KlyuckySnyuKi"), ("Bow & Arrow", "Froggreen"),
-        ("Free Action RPG Music Pack", "Chimera Forge Productions"), ("Fantasy Music Collection FREE", "Wiktoria Zac")]
+CCBY = [   # nur, was in H:\ASH liegt (Content/Vendor/Sketchfab, geprüft 08.11.); Lager-Inhalte kommen dazu, sobald sie umziehen
+        ("Bow & Arrow", "Froggreen"), ("Cool Bow", "Incg5764"), ("Medieval water Bag", "Sizu"), ("Primal hunter", "minghau")]
 SOFORT = " Wirkt sofort."
 EINST_N = [
     (0, "#", "Anzeige im Spiel", "", 0, ""),
 ] + [e for e in EINST if e[0] == 0 and e[1] in ("hud", "lebensanzeige", "kompass", "zahlen", "schaden", "textgroesse")] + [
     (0, "#", "Kamera", "", 0, ""),
-    (0, "cf:NewEnumerator11", "Sichtfeld Ich-Sicht", FOV, 2, "Wie weit du in der Ich-Sicht siehst, in Grad." + SOFORT),
+    (0, "cf:NewEnumerator11", "Sichtfeld Ich-Sicht", FOV, 4, "Wie weit du in der Ich-Sicht siehst, in Grad." + SOFORT),
     (0, "cf:NewEnumerator12", "Sichtfeld Dritte Person", FOV, 4, "Wie weit die Kamera hinter der Figur sieht, in Grad." + SOFORT),
     (0, "#", "Spiel", "", 0, ""),
     (0, "u:NewEnumerator11", "Untertitel", "An|Aus", 0, "Untertitel für Stimmen und Gespräche."),
@@ -4404,4 +4398,258 @@ if ABSCHNITT == "s6n_start":
         print(TAG, "Komponente am Controller", fail)
     meine.append(P_PC)
     kompilieren(P_PC)
+    speichern()
+
+
+# ===================== Nacharbeit Schritt 7: Lager vor dem Aufbruch (Lobby-Szene des Pakets mit Ash-Band), Schilder deutsch =====================
+P_INFO = "/Game/Ash/UI/Lobby/W_LobbyInfo"
+P_LAGER = f"{MENUS}/WBP_AshLager"
+P_LOBC = "/Game/Ash/Core/BP_LobbyController"
+INFO_TEXTE = {"READY": "Bereit", "NOT READY": "Wartet"}
+
+if ABSCHNITT == "s7n_info":   # Schild über den Figuren: deutsch, Ash-Schrift und -Farben (Logik bleibt)
+    import re
+    b = unreal.load_asset(P_INFO)
+    for g in BT.list_graphs(b):
+        for ni in BT.get_node_infos(BT.find_nodes(g, "")):
+            for pin in ni.input_pins:
+                v = str(getattr(pin, "value", "") or "")
+                m = re.search(r'NSLOCTEXT\("([^"]*)", "([^"]*)", "(.*)"\)$', v)
+                if m and m.group(3) in INFO_TEXTE:
+                    BT.set_pin_value(pin.pin_id, f'NSLOCTEXT("{m.group(1)}", "{m.group(2)}", "{INFO_TEXTE[m.group(3)]}")')
+                    print(TAG, "Text", m.group(3), "->", INFO_TEXTE[m.group(3)])
+                if v.startswith("(R=0.102708"):   # bereit: Gold statt Grün
+                    BT.set_pin_value(pin.pin_id, lc("#8A6A2A", 0.95))
+                if v.startswith("(R=0.250158"):   # wartet: dunkel statt Rot
+                    BT.set_pin_value(pin.pin_id, lc("#1A1714", 0.90))
+    w_(P_INFO, "PlayerName").set_editor_property("font", font("F_AshSourceSans", "Regular", 15))
+    w_(P_INFO, "PlayerName").set_editor_property("color_and_opacity", unreal.SlateColor(specified_color=lin("#ECE4D2")))
+    rt = w_(P_INFO, "Ready_Text")
+    rt.set_editor_property("font", font("F_AshOswald", "Regular", 12, 80))
+    rt.set_editor_property("text_transform_policy", unreal.TextTransformPolicy.TO_UPPER)
+    rt.set_editor_property("color_and_opacity", unreal.SlateColor(specified_color=HELL))
+    rt.set_editor_property("text", unreal.Text("Wartet"))
+    meine.append(P_INFO)
+    kompilieren(P_INFO)
+    speichern()
+
+LAGER_EINTRAEGE = [("Aufbrechen", "Enter"), ("Bereit", "R"), ("Freunde einladen", "Tab"), ("Welt-Einstellungen", ""), ("Zurück", "Esc")]
+VL = "Variables|WBP_AshLager|Get"
+LC_KOMP = "(Class|BFLLobby|GetLobbyComponent (Game|GetPlayerController 0))"
+L_ZEIGEN = f"""(fn Zeigen ()
+  (bind liste ({VL}Liste))
+  (for i (range 5)
+    (bind it (Utilities|Casting|CastToWBP_AshMenuItem :Object (Widget|Panel|GetChildAt liste i))
+      (:then
+        (Class|WBPAshMenuItem|Zustand :self it :Wahl (== i (Variables|Default|GetAuswahl)) :Dimm (Utilities|Array|Get(acopy) (Variables|Default|GetDimm) i)))
+      (:CastFailed))))"""
+L_SCHRITT = """(fn Schritt (Richtung)
+  (bind roh (+ (Variables|Default|GetAuswahl) Richtung))
+  (Variables|Default|SetAuswahl (select (< roh 0) 4 (select (> roh 4) 0 roh)))
+  (if (Utilities|Array|Get(acopy) (Variables|Default|GetDimm) (Variables|Default|GetAuswahl))
+    (bind roh2 (+ (Variables|Default|GetAuswahl) Richtung))
+    (Variables|Default|SetAuswahl (select (< roh2 0) 4 (select (> roh2 4) 0 roh2))))
+  (CallFunction|Zeigen))"""
+L_MENUE = """(fn MenueZeigen (An)
+  (bind lob (Variables|Default|GetLobby))
+  (Utilities|IsValid lob
+    (:"Is Valid"
+      (if An
+        (Widget|SetVisibility (Class|WLobbyMenu|GetAshMain :self lob) "SelfHitTestInvisible")
+        (Widget|SetVisibility (Class|WLobbyMenu|GetAshSzene :self lob) "SelfHitTestInvisible")
+        (else
+          (Widget|SetVisibility (Class|WLobbyMenu|GetAshMain :self lob) "Collapsed")
+          (Widget|SetVisibility (Class|WLobbyMenu|GetAshSzene :self lob) "Collapsed"))))
+    (:"Is Not Valid")))"""
+L_BEST = f"""(fn Bestaetigen ()
+  (switch int (Variables|Default|GetAuswahl)
+    (:0
+      (if (Variables|Default|GetIstHost)
+        (bind m (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass "/Game/Ash/UI/Menus/WBP_AshMainMenu.WBP_AshMainMenu_C") 0))
+        (if (Class|WBPAshMainMenu|GetHatStand :self m)
+          (Class|WBPAshMainMenu|Weiterspielen :self m)
+          (else
+            (Class|WBPAshMainMenu|NeuesSpiel :self m)))))
+    (:1 (Class|BPCLobbyComponent|ToggleReady {LC_KOMP}))
+    (:2 (Online|AdvancedExternalUI|ShowInviteUI (Game|GetPlayerController 0) (:OnSuccess) (:OnFailure)))
+    (:3
+      (if (Variables|Default|GetIstHost)
+        (bind w (UserInterface|CreateWidget "/Game/Ash/UI/Menus/WBP_AshCoop.WBP_AshCoop_C" (Widget|GetOwningPlayer)))
+        (bind sl (Widget|AddChildtoOverlay (Class|WLobbyMenu|GetSecondaryMenu :self (Variables|Default|GetLobby)) w))
+        (Layout|OverlaySlot|SetHorizontalAlignment sl "HAlign_Fill")
+        (Layout|OverlaySlot|SetVerticalAlignment sl "VAlign_Fill")))
+    (:4
+      (if (Variables|Default|GetIstHost)
+        (Widget|RemovefromParent self)
+        (else
+          (Development|ExecuteConsoleCommand "disconnect" (Game|GetPlayerController 0)))))))"""
+L_KEY = f"""(fn OnKeyDown (MyGeometry InKeyEvent)
+  (if (Widget|Panel|HasAnyChildren (Class|WLobbyMenu|GetSecondaryMenu :self (Variables|Default|GetLobby)))
+    {U}
+    (else
+      (bind name (Utilities|String|ToString(Text) (Input|Key|GetKeyDisplayName (Input|KeyEvent|GetKey InKeyEvent))))
+      (if (Utilities|String|EqualExactly(String) name "R")
+        (Variables|Default|SetAuswahl 1)
+        (CallFunction|Bestaetigen)
+        {H}
+        (elif (Utilities|String|EqualExactly(String) name "Tab")
+          (Variables|Default|SetAuswahl 2)
+          (CallFunction|Bestaetigen)
+          {H}
+          (else
+            (switch Utilities|FlowControl|Switch|SwitchonEUINavigationAction (Input|KeyEvent|GetKeyEventNavigationAction InKeyEvent)
+              (:Accept (CallFunction|Bestaetigen) {H})
+              (:Back (Variables|Default|SetAuswahl 4) (CallFunction|Bestaetigen) {H})
+              (:Invalid
+                (switch Utilities|FlowControl|Switch|SwitchonEUINavigation (Input|KeyEvent|GetKeyEventNavigationDirection InKeyEvent)
+                  (:Up (CallFunction|Schritt :Richtung -1) {H})
+                  (:Down (CallFunction|Schritt :Richtung 1) {H})
+                  (:Invalid {U}))))))))))"""
+L_MAUS = f"""(fn OnMouseButtonDown (MyGeometry MouseEvent)
+  (if (Widget|IsHovered (Widget|Panel|GetChildAt ({VL}Liste) (Variables|Default|GetAuswahl)))
+    (CallFunction|Bestaetigen)
+    {H}
+    (else
+      {U})))"""
+L_EG = f"""(event UserInterface|EventConstruct
+  (Variables|Default|SetLobby (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass "/Game/Ash/UI/Lobby/W_LobbyMenu.W_LobbyMenu_C") 0))
+  (Variables|Default|SetIstHost (Networking|HasAuthority (Game|GetPlayerController 0)))
+  (bind gast (not (Variables|Default|GetIstHost)))
+  (Utilities|Array|Clear (Variables|Default|GetDimm))
+  (for i (range 5)
+    (Utilities|Array|Add (Variables|Default|GetDimm) (and gast (or (== i 0) (== i 3)))))
+  (if gast
+    (Class|WBPAshMenuItem|ZusatzSetzen :self ({VL}L0) :Neu "nur der Host")
+    (Class|WBPAshMenuItem|ZusatzSetzen :self ({VL}L3) :Neu "nur der Host")
+    (Widget|SetText(Text) ({VL}ChipText) "Lager des Gastgebers")
+    (else
+      (bind (code gef) (Utilities|Map|Find (Class|SAVOptions|GetAshTexte {LOCAL}) "coop_code"))
+      (Widget|SetText(Text) ({VL}ChipText) (Utilities|Text|ToText(String) (select gef (Utilities|String|Append "Code " code) "Eigene Welt")))))
+  (CallFunction|MenueZeigen :An false)
+  (Variables|Default|SetAuswahl (select gast 1 0))
+  (CallFunction|Zeigen)
+  (Widget|SetKeyboardFocus self))
+
+(event UserInterface|EventDestruct
+  (CallFunction|MenueZeigen :An true))
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (bind lob (Variables|Default|GetLobby))
+  (if (not (Widget|Panel|HasAnyChildren (Class|WLobbyMenu|GetSecondaryMenu :self lob)))
+    (if (not (Widget|HasAnyUserFocusedDescendants self))
+      (Widget|SetKeyboardFocus self)))
+  (bind bereit (Class|BPCLobbyComponent|GetIsReady {LC_KOMP}))
+  (Class|WBPAshMenuItem|ZusatzSetzen :self ({VL}L1) :Neu (Utilities|Text|ToText(String) (select bereit "du bist bereit" "noch nicht bereit")))
+  (bind cd (Class|WLobbyMenu|GettxtCountdown :self lob))
+  (if (Widget|IsVisible cd)
+    (Widget|SetVisibility ({VL}Countdown) "HitTestInvisible")
+    (Widget|SetText(Text) ({VL}Countdown) (Utilities|Text|ToText(String) (Utilities|String|Append "Aufbruch in " (Utilities|String|ToString(Text) (Widget|GetText(Text) cd)))))
+    (else
+      (Widget|SetVisibility ({VL}Countdown) "Collapsed")))
+  (bind liste ({VL}Liste))
+  (for i (range 5)
+    (if (and (Widget|IsHovered (Widget|Panel|GetChildAt liste i)) (!= i (Variables|Default|GetAuswahl)))
+      (if (not (Utilities|Array|Get(acopy) (Variables|Default|GetDimm) i))
+        (Variables|Default|SetAuswahl i)
+        (CallFunction|Zeigen)))))"""
+
+if ABSCHNITT == "s7n_lager":
+    sv = unreal.load_asset(SAV_OPT)
+    if "AshTexte" not in BT.list_variables(sv):   # Texte zum Koop (Code, Weltname, Passwort) neben AshWerte
+        BT.add_variable(sv, "AshTexte", "string", container_type=CT.MAP)
+        meine.append(SAV_OPT)
+        kompilieren(SAV_OPT)
+    bp = P_LAGER
+    neues_wbp(bp)
+    add(bp, C["Overlay"], "Wurzel")
+    band = add(bp, f"{bp_pfad(P_BAND)}_C", "Band", "Wurzel")
+    slot(band, h="LEFT", v="FILL")
+    band.set_editor_property("Kompakt", True)
+    band.set_editor_property("Titel", unreal.Text("Lager vor dem Aufbruch"))
+    if not w_(bp, "Liste"):
+        reg("SetNamedSlotContent", widgetBlueprint=ref(bp_pfad(bp)), hostWidget=ref(f"{bp_pfad(bp)}:WidgetTree.Band"),
+            slotName="Liste", widgetClass=ref(C["VerticalBox"]), widgetName="Liste")
+    for i, (lbl, ts) in enumerate(LAGER_EINTRAEGE):
+        e = add(bp, f"{bp_pfad(P_ITEM)}_C", f"L{i}", "Liste")
+        e.set_editor_property("Label", unreal.Text(lbl))
+        e.set_editor_property("TasteZeichen", unreal.Text(ts))
+        slot(e, pad=(0, 0, 0, 30 if i == 3 else 8), h="LEFT")
+    ch = add(bp, C["Border"], "Chip", "Wurzel")
+    ch.set_editor_property("background", brush(draw="ROUNDED_BOX", tint=lin("#08080A", 0.80), outline=(1, lin("#C9963E", 0.45))))
+    ch.set_editor_property("padding", unreal.Margin(14, 6, 14, 6))
+    slot(ch, pad=(0, 43, 58, 0), h="RIGHT", v="TOP")
+    ct = add(bp, C["TextBlock"], "ChipText", "Chip")
+    text(ct, "Eigene Welt", font("F_AshOswald", "Regular", 15, 120), HELL, upper=True)
+    cd = add(bp, C["TextBlock"], "Countdown", "Wurzel")
+    text(cd, "", font("F_AshCinzel", "SemiBold", 34, 160), lin("#F0CF7A"), upper=True, shadow=SCHATTEN)
+    slot(cd, pad=(0, 120, 0, 0), h="CENTER", v="TOP")
+    vis(cd, "COLLAPSED")
+    un = add(bp, C["HorizontalBox"], "Unten", "Wurzel")
+    slot(un, pad=(0, 0, 50, 28), h="RIGHT", v="BOTTOM")
+    for nm, z, t, padl in (("TasteE", "Enter", "Wählen", 0), ("TasteR", "R", "Bereit", 24), ("TasteEsc", "Esc", "Zurück", 24)):
+        k, _ = taste_box(bp, nm, "Unten", z)
+        slot(k, pad=(padl, 0, 0, 0), v="CENTER")
+        tt = add(bp, C["TextBlock"], nm + "Wort", "Unten")
+        text(tt, t, font("F_AshSourceSans", "Regular", 12), lin("#B5AB97"))
+        slot(tt, pad=(6, 0, 0, 0), v="CENTER")
+    for n in ("Liste", "ChipText", "Countdown") + tuple(f"L{i}" for i in range(5)):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    for n, typ in (("Auswahl", "int"), ("IstHost", "bool")):
+        variable(bp, n, typ)
+    b = unreal.load_asset(bp)
+    if "Dimm" not in BT.list_variables(b):
+        BT.add_variable(b, "Dimm", "bool", container_type=CT.ARRAY)
+    if "Lobby" not in BT.list_variables(b):
+        BT.add_object_variable(b, "Lobby", unreal.load_asset(LOBBY).generated_class())
+    leeren(BT.get_graph(b, "EventGraph"))
+    for gn, params in (("Zeigen", []), ("Schritt", [("Richtung", "int", True)]), ("MenueZeigen", [("An", "bool", True)]), ("Bestaetigen", [])):
+        graph_neu(b, gn, params)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("Zeigen", L_ZEIGEN), ("Schritt", L_SCHRITT), ("MenueZeigen", L_MENUE), ("Bestaetigen", L_BEST)):
+        schreiben(BT.get_graph(b, gn), code)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("OnKeyDown", L_KEY), ("OnMouseButtonDown", L_MAUS)):
+        schreiben(graph_neu(b, gn), code)
+    schreiben(BT.get_graph(b, "EventGraph"), L_EG)
+    kompilieren(bp)
+    unreal.get_default_object(b.generated_class()).set_editor_property("is_focusable", True)
+    kompilieren(bp)
+    speichern()
+
+
+# --- Nacharbeit Schritt 7: Gast in der Lobby sieht sofort das Lager (Komponente auch am Lobby-Controller) ---
+K_LAGER = """(fn LagerPruefen ()
+  (if (and (not (Variables|Default|GetLagerOffen)) (not (Networking|HasAuthority (Game|GetPlayerController 0))))
+    (if (Utilities|String|EqualExactly(String) (Game|GetCurrentLevelName true) "L_AshLobby")
+      (bind lobs (Widget|GetAllWidgetsOfClass "/Game/Ash/UI/Lobby/W_LobbyMenu.W_LobbyMenu_C"))
+      (if (> (Utilities|Array|Length lobs) 0)
+        (Variables|Default|SetLagerOffen true)
+        (bind w (UserInterface|CreateWidget "/Game/Ash/UI/Menus/WBP_AshLager.WBP_AshLager_C" (Game|GetPlayerController 0)))
+        (UserInterface|Viewport|AddtoViewport w 20)))))"""
+K_EG2 = K_EG.replace("""    (CallFunction|WackelnE)))""", """    (CallFunction|WackelnE)
+    (CallFunction|LagerPruefen)))""")
+assert K_EG2 != K_EG
+
+if ABSCHNITT == "s7n_komp":
+    b = unreal.load_asset(P_EINSTK)
+    meine.append(P_EINSTK)
+    variable(P_EINSTK, "LagerOffen", "bool")
+    graph_neu(b, "LagerPruefen")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "LagerPruefen"), K_LAGER)
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    schreiben(eg, K_EG2)
+    kompilieren(P_EINSTK)
+    lob = unreal.load_asset(P_LOBC)
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    handles = sds.k2_gather_subobject_data_for_blueprint(lob)
+    namen = [str(unreal.SubobjectDataBlueprintFunctionLibrary.get_variable_name(sds.k2_find_subobject_data_from_handle(h))) for h in handles]
+    if "AshEinstellungen" not in namen:
+        p = unreal.AddNewSubobjectParams(parent_handle=handles[0], new_class=b.generated_class(), blueprint_context=lob)
+        h, fail = sds.add_new_subobject(p)
+        sds.rename_subobject(h, unreal.Text("AshEinstellungen"))
+        print(TAG, "Komponente am Lobby-Controller", fail)
+    meine.append(P_LOBC)
+    kompilieren(P_LOBC)
     speichern()
