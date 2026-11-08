@@ -5206,7 +5206,9 @@ ONL_NAME_S = """(fn GetPlayerNameFromString ()
   (bind n (Online|AdvancedFriends|SteamAPI|GetSteamPersonaName (Online|AdvancedFriends|SteamAPI|CreateSteamIDFromString "")))
   (return (select (Utilities|String|IsEmpty n) "Spieler" n)))"""
 ONL_ICON = f"""(fn GetPlayerIcon ()
-  (Online|AdvancedFriends|SteamAPI|GetSteamFriendAvatar (Online|AdvancedFriends|SteamAPI|CreateSteamIDFromString "")
+  (bind ps0 (Utilities|Array|Get(acopy) (Class|GameStateBase|GetPlayerArray (Game|GetGameState)) 0))   ; Gastgeber hat Kennung „demo“: sein Spielerzustand steht zuerst
+  (bind id (select (Utilities|String|EqualExactly(String) "§UID§" "demo") (Online|AdvancedSessions|PlayerInfo|PlayerID|GetUniqueNetIDFromPlayerState ps0) (Online|AdvancedFriends|SteamAPI|CreateSteamIDFromString "§UID§")))
+  (Online|AdvancedFriends|SteamAPI|GetSteamFriendAvatar id
     (:OnSuccess
       (return _returnvalue))
     (:AsyncLoading   ; Steam lädt das Bild noch: Siegel, W_LobbyInfo fragt später erneut
@@ -5237,8 +5239,12 @@ if ABSCHNITT == "s7v_online":
         if gn not in ("Get Player Name", "Get Player Unique ID"):   # Parameter mit Leerzeichen lässt sich in der DSL nicht nennen: Pin von Hand verbinden
             ns = BT.get_node_infos(BT.find_nodes(g, ""))
             ein = next(p for n in ns if str(n.type_id).startswith("|Get") for p in n.output_pins if str(p.name) == "Unique ID")
-            ziel = next(p for n in ns if "CreateSteamIDFromString" in str(n.type_id) for p in n.input_pins if str(p.type_id) == "String")
-            BT.connect_pins(ein.pin_id, ziel.pin_id)
+            ziele = [p for n in ns for p in n.input_pins if str(getattr(p, "value", "")) == "§UID§"]
+            if not ziele:   # alte Form ohne Platzhalter
+                ziele = [next(p for n in ns if "CreateSteamIDFromString" in str(n.type_id) for p in n.input_pins if str(p.type_id) == "String")]
+            for z in ziele:
+                BT.connect_pins(ein.pin_id, z.pin_id)
+            print(TAG, gn, "Kennung verbunden", len(ziele))
         print(TAG, "zurück", str(BT.read_graph_dsl(BT.get_graph(b, gn))).replace("\n", " ")[:900])
     meine.append(P_ONL)
     kompilieren(P_ONL)
@@ -5567,4 +5573,38 @@ if ABSCHNITT == "s7v_raus":
     kompilieren(ip)
     d = str(BT.read_graph_dsl(ieg))
     print(TAG, "Kick", d[d.find("OnClicked(btnKick)") - 8:][:300].replace(chr(10), " "))
+    speichern()
+
+
+# Steam: Aufbruch scheiterte im echten Spiel („Already have a listen socket on P2P vport 7777“, zurück ins Hauptmenü).
+# Nahtlose Reise behält die Netz-Verbindung beim Kartenwechsel; gilt für Lobby -> Welt und Laden in der Welt.
+if ABSCHNITT == "s8v_reise":
+    for p in ("/Game/Ash/Core/GM_Lobby", P_SGM):
+        b = unreal.load_asset(p)
+        unreal.get_default_object(b.generated_class()).set_editor_property("use_seamless_travel", True)
+        meine.append(p)
+        kompilieren(p)
+        print(TAG, p, unreal.get_default_object(b.generated_class()).get_editor_property("use_seamless_travel"))
+    speichern()
+
+
+# Allein kein 5-s-Countdown (das Paket reist bei Countdown 0 sofort, mit Schwarzblende); mit Mitspielern bleibt er 5 s.
+# Die große weiße Paket-Zahl: Farbe unsichtbar (Deckkraft allein reichte nicht, die Animation setzt sie).
+ALLEIN = '(Class|BPCLobbyComponent|SetHostCountdownTime (select (> (Utilities|Array|Length (Class|GameStateBase|GetPlayerArray (Game|GetGameState))) 1) 5 0) :self (Class|BFLLobby|GetLobbyComponent (Game|GetPlayerController 0)))'
+M_NEU_A = M_NEU.replace('  (Class|WLobbyMenu|StartGame :self (Variables|Default|GetLobby) :Level "L_AshWorld"))', f'  {ALLEIN}\n  (Class|WLobbyMenu|StartGame :self (Variables|Default|GetLobby) :Level "L_AshWorld"))')
+M_WEITER_A = M_WEITER.replace("    (Class|WLobbyMenu|StartGame :self (Variables|Default|GetLobby) :Level lv)))", f"    {ALLEIN}\n    (Class|WLobbyMenu|StartGame :self (Variables|Default|GetLobby) :Level lv)))")
+assert M_NEU_A != M_NEU and M_WEITER_A != M_WEITER
+if ABSCHNITT == "s8v_allein":
+    b = unreal.load_asset(P_MAIN)
+    for gn, code in (("NeuesSpiel", M_NEU_A), ("Weiterspielen", M_WEITER_A)):
+        g = BT.get_graph(b, gn)
+        leeren(g)
+        schreiben(g, code)
+    meine.append(P_MAIN)
+    kompilieren(P_MAIN)
+    t = w_(LOBBY, "txtCountdown")
+    t.set_editor_property("color_and_opacity", unreal.SlateColor(specified_color=lin("#FFFFFF", 0.0)))
+    t.set_editor_property("shadow_color_and_opacity", lin("#000000", 0.0))
+    meine.append(LOBBY)
+    kompilieren(LOBBY)
     speichern()
