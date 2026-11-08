@@ -7311,3 +7311,178 @@ if ABSCHNITT == "w_einbau":
     meine.append(pi)
     kompilieren(pi)
     speichern()
+
+
+# S7even 08.11. (Fragen-Seite): „Ash World“ lädt die Testinsel. Neues Spiel legt die Welt jetzt auf L_AshTests an (vorher L_AshWorld,
+# M0-Entscheidung). Koop und Weiterspielen starten weiter die Karte des gewählten Spielstands.
+NEU_KARTE = "L_AshTests"
+M_NEU_T = M_NEU_A.replace('"L_AshWorld"', f'"{NEU_KARTE}"')
+assert M_NEU_T.count(NEU_KARTE) == 2
+
+if ABSCHNITT == "aw_testinsel":
+    b = unreal.load_asset(P_MAIN)
+    g = BT.get_graph(b, "NeuesSpiel")
+    leeren(g)
+    schreiben(g, M_NEU_T)
+    meine.append(P_MAIN)
+    kompilieren(P_MAIN)
+    speichern()
+
+
+# ===================== Feuer-Fenster nach Herstellen-Fassung 3 (QA C7, S7even 08.11.: „jetzt“) =====================
+# Lagerfeuer und Ofen: neben dem Rucksack das Feuer mit Brennstoffleiste, Brennstoff- und Kochfächern. Die Fächer kommen aus den
+# Listen der Feuerstelle (Fuel Types, Final Refined Items); ein Klick legt ein Stück über den Paket-Weg SERVER Add Refinery Item
+# hinein (als Brennstoff bzw. zum Garen). „Im Feuer“ und „Fertig“ bleiben die Paket-Zeilen (Fortschritt, Klick nimmt Fertiges).
+P_FACH = f"{MENUS}/WBP_AshFeuerFach"
+P_REF = "/Game/Ash/UI/W_Refinery"
+VF = "Variables|WBP_AshFeuerFach|Get"
+VR = "Variables|W_Refinery|Get"
+F_INV = "(Class|BFLShortcuts|GetInventoryComponent (Widget|GetOwningPlayer))"
+F_ZAEHLEN = f"""(fn ZaehlenK ()
+  (bind n (Default|FindItemAmount {F_INV} (Variables|Default|GetItemID)))
+  (Widget|SetText(Text) ({VF}Zahl) (Utilities|Text|ToText(String) (Utilities|String|ToString(Integer) n)))
+  (Widget|SetRenderOpacity self (select (> n 0) 1.0 0.35)))"""
+F_LEGEN = f"""(fn LegenK ()
+  (bind inv {F_INV})
+  (bind liste (Class|BPCMasterInventoryComponent|GetInventory :self inv))
+  (bind gesucht (Utilities|String|ToString(Name) (Variables|Default|GetItemID)))
+  (Variables|Default|SetIndex -1)
+  (for i (range (Utilities|Array|Length liste))
+    (bind (id menge) (Utilities|Struct|BreakSInventoryItem (Utilities|Array|Get(acopy) liste i)))
+    (if (and (< (Variables|Default|GetIndex) 0) (and (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Name) id) gesucht) (> menge 0)))
+      (Variables|Default|SetIndex i)))
+  (if (>= (Variables|Default|GetIndex) 0)
+    (Class|BPCPlayerInventoryComponent|SERVERAddRefineryItem inv (Variables|Default|GetIndex) inv (Variables|Default|GetRC) (Variables|Default|GetBrennstoff) 1)))"""
+F_EG = f"""(event UserInterface|EventConstruct
+  (bind (gueltig daten) (InventorySystem|GetItemDatafromID (Variables|Default|GetItemID)))
+  (bind (dn dd dm dt ikon) (Utilities|Struct|BreakSInventoryItemData daten))
+  (Appearance|SetBrushFromSoftTexture ({VF}Bild) ikon)
+  (CallFunction|ZaehlenK))
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (CallFunction|ZaehlenK))"""
+F_MAUS = f"""(fn OnMouseButtonDown (MyGeometry MouseEvent)
+  (CallFunction|LegenK)
+  {H})"""
+
+
+def _faecher(keys, raster, brenn, z):
+    return f"""        (bind {z}k {keys})
+        (for {z} (range (Utilities|Array|Length {z}k))
+          (bind w (UserInterface|CreateWidget "{P_FACH}.WBP_AshFeuerFach_C" (Widget|GetOwningPlayer)))
+          (Class|WBPAshFeuerFach|SetItemID (Utilities|Array|Get(acopy) {z}k {z}) :self w)
+          (Class|WBPAshFeuerFach|SetBrennstoff {brenn} :self w)
+          (Class|WBPAshFeuerFach|SetRC rc :self w)
+          (Widget|AddChildtoUniformGrid ({VR}{raster}) w (/ {z} 4) (- {z} (* (/ {z} 4) 4))))"""
+
+
+R_FAECHER = f"""(fn AshFaecherK ()
+  (bind rc (Variables|Default|GetRefineryComponentReference))
+  (Utilities|IsValid rc
+    (:"Is Valid"
+      (if (== (Widget|Panel|GetChildrenCount ({VR}BrennFaecher)) 0)
+{_faecher("(Utilities|Map|Keys (Class|BPCItemRefinery|GetFuelTypes :self rc))", "BrennFaecher", "true", "i")}
+{_faecher("(Utilities|Map|Keys (Class|BPCItemRefinery|GetFinalRefinedItems :self rc))", "KochFaecher", "false", "j")}))
+    (:"Is Not Valid")))"""
+R_FUEL = f"""(fn UpdateFuel ()
+  (bind cf (Variables|Default|GetCurrentFuel))
+  (bind mf (Variables|Default|GetMaxFuel))
+  (Progress|SetPercent ({VR}Progress_Fuel) (/ cf mf))
+  (bind sek (Math|Float|Truncate cf))
+  (bind mi (/ sek 60))
+  (bind se (- sek (* mi 60)))
+  (Widget|SetText(Text) ({VR}Text_Fuel) (Utilities|Text|ToText(String) (Utilities|String|Append "Brennstoff · brennt noch " (Utilities|String|Append (Utilities|String|ToString(Integer) mi) (Utilities|String|Append (select (< se 10) ":0" ":") (Utilities|String|ToString(Integer) se))))))
+  (return))"""
+FEUER_TEXTE = {"TextBlock_8": "Feuer", "Text_Fuel_3": "Klick auf Brennstoff legt ein Stück nach, Klick auf Kochgut legt es ins Feuer. Fertiges nimmt ein Klick heraus.",
+               "Text_Fuel_2": "Brennstoff", "Text_Fuel_5": "Kochen", "Text_Fuel_1": "Im Feuer", "Text_Fuel_4": "Fertig"}   # Text_Fuel_1 ist die Überschrift, Text_Fuel_3 der Hinweis
+
+
+def nach_ereignis_einhaengen(g, endung, fn):
+    infos = BT.get_node_infos(BT.find_nodes(g, ""))
+    if any(str(n.type_id).endswith("|" + fn) for n in infos):
+        return "schon da"
+    ev = [n for n in infos if str(n.type_id).endswith(endung) and str(n.type_id).startswith("AddEvent")]
+    assert len(ev) == 1, [str(n.type_id) for n in ev]
+    then = next(p_ for p_ in ev[0].output_pins if str(p_.name) == "then")
+    alt = list(then.connected_pins)
+    ids = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(g, fn)]
+    neu = BT.get_node_infos([BT.create_node(g, [i for i in ids if i.endswith("|" + fn)][0], unreal.IntPoint(0, -300))])[0]
+    BT.connect_pins(then.pin_id, next(p_ for p_ in neu.input_pins if str(p_.name) == "execute").pin_id)
+    if alt:
+        BT.connect_pins(next(p_ for p_ in neu.output_pins if str(p_.name) == "then").pin_id, alt[0])
+    return "eingehängt"
+
+
+if ABSCHNITT == "feuer_fach":
+    bp = P_FACH
+    if not unreal.EditorAssetLibrary.does_asset_exist(bp):
+        neues_wbp(bp)
+    unreal.load_asset(bp)
+    if not w_(bp, "Rahmen"):
+        add(bp, C["Border"], "Rahmen")
+        sb = add(bp, C["SizeBox"], "Groesse", "Rahmen")
+        ov = add(bp, C["Overlay"], "Flaeche", "Groesse")
+        add(bp, C["Image"], "Bild", "Flaeche")
+        add(bp, C["TextBlock"], "Zahl", "Flaeche")
+    r = w_(bp, "Rahmen")
+    r.set_editor_property("background", kasten_brush())
+    r.set_editor_property("padding", unreal.Margin(0, 0, 0, 0))
+    w_(bp, "Groesse").set_width_override(72)
+    w_(bp, "Groesse").set_height_override(72)
+    w_(bp, "Bild").set_editor_property("brush", brush(size=(46, 46)))
+    slot(w_(bp, "Bild"), h="CENTER", v="CENTER")
+    text(w_(bp, "Zahl"), "0", font("F_AshOswald", "Regular", 14), lin("#ECE4D2"), shadow=SCHATTEN)
+    slot(w_(bp, "Zahl"), pad=(0, 0, 6, 3), h="RIGHT", v="BOTTOM")
+    for n in ("Bild", "Zahl"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    b = unreal.load_asset(bp)
+    variable(bp, "ItemID", "name")
+    variable(bp, "Brennstoff", "bool")
+    variable(bp, "Index", "int")
+    if "RC" not in BT.list_variables(b):
+        BT.add_object_variable(b, "RC", unreal.load_asset("/Game/Ash/Core/Components/BPC_ItemRefinery").generated_class())
+    graph_neu(b, "ZaehlenK")
+    graph_neu(b, "LegenK")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "ZaehlenK"), F_ZAEHLEN)
+    schreiben(BT.get_graph(b, "LegenK"), F_LEGEN)
+    schreiben(graph_neu(b, "OnMouseButtonDown"), F_MAUS)
+    eg = BT.get_graph(b, "EventGraph")
+    if "ZaehlenK" not in str(BT.read_graph_dsl(eg)):
+        schreiben(eg, F_EG)
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
+
+if ABSCHNITT == "feuer_fenster":
+    bp = P_REF
+    unreal.load_asset(bp)
+    for raster, spalte, alt in (("BrennFaecher", "VerticalBox_0", "fuelscrollbox"), ("KochFaecher", "VerticalBox", "SupportedItemsScrollbox")):
+        if not w_(bp, raster):
+            add(bp, UGP, raster, spalte)
+        rg = w_(bp, raster)
+        rg.set_editor_property("slot_padding", unreal.Margin(3, 3, 3, 3))
+        rg.set_editor_property("min_desired_slot_width", 78)
+        rg.set_editor_property("min_desired_slot_height", 78)
+        slot(rg, pad=(0, 6, 0, 0), h="LEFT")
+        w_(bp, alt).set_editor_property("visibility", unreal.SlateVisibility.COLLAPSED)
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{raster}"), bIsVariable=True)
+    for n, t in FEUER_TEXTE.items():
+        w_(bp, n).set_editor_property("text", unreal.Text(t))
+    w_(bp, "Text_Fuel_3").set_editor_property("auto_wrap_text", True)
+    # Fächer direkt unter die Brennstoffleiste (Vorlage), Hinweis darunter, dann Im Feuer und Fertig
+    reg("MoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.HorizontalBox_0"),
+        newParent=ref(f"{bp_pfad(bp)}:WidgetTree.VerticalBox_1"), childIndex=2)
+    pf = w_(bp, "Progress_Fuel")
+    pf.set_editor_property("fill_color_and_opacity", lin("#D9822B", 0.85))
+    w_(bp, "Text_Fuel").set_editor_property("color_and_opacity", unreal.SlateColor(specified_color=lin("#ECE4D2")))
+    b = unreal.load_asset(bp)
+    graph_neu(b, "AshFaecherK")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "AshFaecherK"), R_FAECHER)
+    schreiben(graph_neu(b, "Update Fuel"), R_FUEL)
+    BT.compile_blueprint(b, True)
+    print(TAG, "Takt", nach_ereignis_einhaengen(BT.get_graph(b, "EventGraph"), "EventTick", "AshFaecherK"))
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
