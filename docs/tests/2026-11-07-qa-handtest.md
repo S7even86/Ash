@@ -123,3 +123,9 @@ S7even (Video 23:52): Beim Verschieben im Rucksack blieb der Stapel oft liegen, 
 | Nr | Ort | So geht's | Erwartet |
 |---|---|---|---|
 | 40 | Rucksack und Platz 9 Truhe | Stapel mehrmals hintereinander auf leere Fächer ziehen, dazwischen kurz Shift drücken und loslassen | Stapel landet jedes Mal im Zielfach, nichts wird geteilt oder in die Truhe geschoben |
+
+## Ergebnis S7even, dritte Runde (08.11. nachts, aus der Seite gesichert)
+- **Passt:** 22 (besprochen), 37 (Reparatur nur Workbench/Anvil), 39 (Doppelklick), 40 (Verschieben).
+- **Falsch:**
+  - 36: „Jetzt geht das Teilen per Rechtsklick und Split nicht mehr, da es die geteilten Items auf den gleichen Slot legt.“
+  - 38: Abbruch-Meldung der Reparatur: „sieht man noch immer nichts“.
