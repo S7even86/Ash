@@ -6881,3 +6881,111 @@ if ABSCHNITT == "s10n_marker":
     meine.append(P_MARKER)
     kompilieren(P_MARKER)
     speichern()
+
+
+# ===================== Nacharbeit Schritt 10e: Kategorien und Suche über Kaufen und Verkaufen (S7even 08.11.) =====================
+# „Bei den trade Fenstern auch suchfunktion sowie Kategorien.“ Gleiche Filterzeile wie im Rucksack (W_Inventory.AshFilterRow):
+# 7 Arten mit denselben Symbolen und Tooltips, Suchfeld; Kategorie über W_Inventory.AshCatOfID (keine zweite Zuordnung).
+# Nicht passende Fächer 25 % (wie AshFilterTick). Klicks zentral in OnMouseButtonDown (Border statt Button, wie die Korb-Knöpfe).
+P_INV = "/Game/Ash/UI/W_Inventory"
+F_GOLD, F_WEISS = "(R=0.693872,G=0.391573,B=0.068478,A=1.000000)", "(R=1.000000,G=1.000000,B=1.000000,A=1.000000)"
+FILTER_SEITEN = (("Kauf", "VerticalBox", "KaufRaster"), ("Verkauf", "VerticalBox_0", "VerkaufRaster"))
+
+
+def _filter_dunkeln(seite, raster):
+    return f"""  (bind r{seite} ({VS}{raster}))
+  (Variables|Default|Set{seite}Text (Utilities|String|ToString(Text) (Widget|GetText(TextBox) ({VS}{seite}Suche))))
+  (for i (range (Widget|Panel|GetChildrenCount r{seite}))
+    (bind w (Widget|Panel|GetChildAt r{seite} i))
+    (bind e (Utilities|Casting|CastToW_Shop_Item :Object w)
+      (:then
+        (bind (c n) (Class|WInventory|AshCatOfID :self (Variables|Default|GetInvRef) :ID (Class|WShopItem|GetItemID :self e)))
+        (bind f (Variables|Default|Get{seite}Filter))
+        (bind q (Variables|Default|Get{seite}Text))
+        (Widget|SetRenderOpacity w (select (and (or (== f 0) (== c f)) (or (Utilities|String|IsEmpty q) (Utilities|String|Contains n q))) 1.0 0.25)))
+      (:CastFailed)))"""
+
+
+S_FILTER = "(fn FilterK ()\n  (Utilities|IsValid (Variables|Default|GetInvRef)\n    (:\"Is Valid\"\n" + \
+    "\n".join("  " + z for s_, _, r_ in FILTER_SEITEN for z in _filter_dunkeln(s_, r_).split("\n")) + ")\n    (:\"Is Not Valid\")))"
+S_INVREF = """(fn InvRefK ()
+  (bind h (Utilities|Casting|CastToW_HUD :Object (PlayerController|Player|BPIGetMainUI(Message) (Widget|GetOwningPlayer)))
+    (:then
+      (Variables|Default|SetInvRef (Class|WInventoryHUD|GetW_Inventory :self (Class|WHUD|GetW_InventoryHUD :self h))))
+    (:CastFailed)))"""
+
+
+def _setze(seite):
+    zeilen = [f"(fn {seite}SetzenK (I)", f"  (Variables|Default|Set{seite}Filter I)"]
+    for i in range(7):
+        zeilen.append(f"""  (if (== I {i})
+    (Appearance|SetBrushColor ({VS}{seite}F{i}) "{F_GOLD}")
+    (else
+      (Appearance|SetBrushColor ({VS}{seite}F{i}) "{F_WEISS}")))""")
+    return "\n".join(zeilen) + ")"
+
+
+S_KAUFSETZEN, S_VERKAUFSETZEN = _setze("Kauf"), _setze("Verkauf")
+# Klicks: vor dem letzten „sonst“ der Maus-Auswertung je Knopf ein Zweig
+_zweige = "".join(f"""
+          (elif (Widget|IsHovered ({VS}{s_}F{i}))
+            (CallFunction|{s_}SetzenK :I {i})
+            {H}""" for s_, _, _ in FILTER_SEITEN for i in range(7))
+S_MAUS3 = S_MAUS2.replace("""          (else
+            {U}))))))""".replace("{U}", U), _zweige.replace("\n          ", "\n          ") + """
+          (else
+            {U}""".replace("{U}", U) + ")" * (14 + 6))
+S_RASTER3 = S_RASTER2[:-1] + "\n  (CallFunction|FilterK))"
+S_KOPF3 = S_KOPF2.replace("(fn KopfK ()\n", "(fn KopfK ()\n  (CallFunction|InvRefK)\n", 1)
+
+if ABSCHNITT == "s10n_filter":
+    bp = P_SHOP
+    unreal.load_asset(P_INV)
+    vorlage = w_(P_INV, "AshFilter0")
+    fach_brush = vorlage.get_editor_property("widget_style").get_editor_property("normal")
+    such_stil = w_(P_INV, "AshSearch").get_editor_property("widget_style")
+    unreal.load_asset(bp)
+    for seite, spalte, _ in FILTER_SEITEN:
+        if not w_(bp, f"{seite}Filter"):
+            add(bp, C["HorizontalBox"], f"{seite}Filter", spalte, 0)
+            for i in range(7):
+                k = add(bp, C["Border"], f"{seite}F{i}", f"{seite}Filter")
+                sb = add(bp, C["SizeBox"], f"{seite}F{i}_S", f"{seite}F{i}")
+                add(bp, C["Image"], f"{seite}F{i}_I", f"{seite}F{i}_S")
+            add(bp, "/Script/UMG.EditableTextBox", f"{seite}Suche", f"{seite}Filter")
+        slot(w_(bp, f"{seite}Filter"), pad=(0, 0, 0, 8))
+        for i in range(7):
+            k = w_(bp, f"{seite}F{i}")
+            k.set_editor_property("background", fach_brush)
+            k.set_editor_property("padding", unreal.Margin(0, 0, 0, 0))
+            k.set_editor_property("brush_color", lin("#B1640F") if i == 0 else lin("#FFFFFF"))
+            k.set_editor_property("tool_tip_text", w_(P_INV, f"AshFilter{i}").get_editor_property("tool_tip_text"))
+            slot(k, pad=(0, 0, 4, 0), v="CENTER")
+            sb = w_(bp, f"{seite}F{i}_S")
+            sb.set_width_override(38)
+            sb.set_height_override(38)
+            im = w_(bp, f"{seite}F{i}_I")
+            im.set_editor_property("brush", w_(P_INV, f"AshFilter{i}_I").get_editor_property("brush"))
+            im.set_editor_property("visibility", unreal.SlateVisibility.HIT_TEST_INVISIBLE)
+            slot(im, h="CENTER", v="CENTER")
+        su = w_(bp, f"{seite}Suche")
+        su.set_editor_property("widget_style", such_stil)
+        su.set_editor_property("hint_text", w_(P_INV, "AshSearch").get_editor_property("hint_text"))
+        slot(su, pad=(4, 0, 0, 0), v="CENTER", fill=True)
+    names = [f"{s_}F{i}" for s_, _, _ in FILTER_SEITEN for i in range(7)] + ["KaufSuche", "VerkaufSuche"]
+    for n in names:
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    b = unreal.load_asset(bp)
+    for n, t in (("KaufFilter", "int"), ("VerkaufFilter", "int"), ("KaufText", "string"), ("VerkaufText", "string")):
+        variable(bp, n, t)
+    if "InvRef" not in BT.list_variables(b):
+        BT.add_object_variable(b, "InvRef", unreal.load_asset(P_INV).generated_class())
+    for gn, params in (("FilterK", []), ("InvRefK", []), ("KaufSetzenK", [("I", "int", True)]), ("VerkaufSetzenK", [("I", "int", True)])):
+        graph_neu(b, gn, params)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("InvRefK", S_INVREF), ("FilterK", S_FILTER), ("KaufSetzenK", S_KAUFSETZEN), ("VerkaufSetzenK", S_VERKAUFSETZEN),
+                     ("RasterK", S_RASTER3), ("KopfK", S_KOPF3), ("OnMouseButtonDown", S_MAUS3)):
+        schreiben(graph_neu(b, gn), code)
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
