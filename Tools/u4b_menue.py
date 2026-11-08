@@ -5420,3 +5420,151 @@ if ABSCHNITT == "s7v_countdown":   # große weiße Paket-Zahl unsichtbar; Sichtb
     meine.append(LOBBY)
     kompilieren(LOBBY)
     speichern()
+
+
+# L_AshLobby: vier Plätze ganz im Bild rechts vom Band (Kamera „CameraActor“, Sichtfeld 40°; Band endet bei −7°, rechter Rand +20°).
+# Vorher drei Plätze, der dritte bei +17° halb abgeschnitten, Platz für Spieler 4 fehlte. Winkel relativ zur Kamera, Abstand in cm.
+POD_ZIELE = {"BP_LobbyPod5": (-4.5, 820, -100.0), "BP_LobbyPod3": (1.8, 800, -87.0), "BP_LobbyPod4": (15.0, 760, -65.0)}
+if ABSCHNITT == "s7v_pods":
+    import math
+    unreal.EditorLoadingAndSavingUtils.load_map("/Game/Ash/World/Maps/L_AshLobby")
+    akt = {a.get_actor_label(): a for a in unreal.EditorLevelLibrary.get_all_level_actors()}
+    cam = akt["CameraActor"]
+    cl, cy = cam.get_actor_location(), cam.get_actor_rotation().yaw
+    if "BP_LobbyPod5" not in akt:
+        neu = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).duplicate_actor(akt["BP_LobbyPod3"])
+        neu.set_actor_label("BP_LobbyPod5")
+        akt["BP_LobbyPod5"] = neu
+    z = akt["BP_LobbyPod3"].get_actor_location().z
+    for name, (rel, dist, yaw) in POD_ZIELE.items():
+        d = math.radians(cy + rel)
+        a = akt[name]
+        a.set_actor_location(unreal.Vector(cl.x + math.cos(d) * dist, cl.y + math.sin(d) * dist, z), False, False)
+        a.set_actor_rotation(unreal.Rotator(roll=0.0, pitch=0.0, yaw=yaw), False)
+        print(TAG, name, a.get_actor_location())
+    unreal.EditorLoadingAndSavingUtils.save_current_level()
+
+
+# Rauswerfen im Ash-Stil: Knopf am Gast-Schild gold „×“, Rückfrage im Fensterkasten des Lagers (vorher rotes Paket-× ohne Rückfrage).
+L_RAUS_FN = f"""(fn RauswurfFragen (Id Name)
+  (Variables|Default|SetRausId Id)
+  (Widget|SetText(Text) ({VL}RausText) (Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|Append "„" Name) "“ aus dem Lager entfernen?")))
+  (Widget|SetVisibility ({VL}RausFrage) "Visible"))"""
+L_RAUS_EV = f"""
+
+(event Custom|RausJa
+  (Class|BPCLobbyComponent|IssueKickPlayer {LC_KOMP} (Variables|Default|GetRausId))
+  (Widget|SetVisibility ({VL}RausFrage) "Collapsed"))
+
+(event Custom|RausNein
+  (Widget|SetVisibility ({VL}RausFrage) "Collapsed"))"""
+L_EG_R = L_EG.replace("""  (CallFunction|MenueZeigen :An false)
+""", f"""  (Button|Event|BindEventtoOnClicked :self ({VL}RausJa))
+  (Button|Event|BindEventtoOnClicked :self ({VL}RausNein))
+  (CallFunction|MenueZeigen :An false)
+""", 1) + L_RAUS_EV
+assert L_EG_R.count("BindEventtoOnClicked") == 2
+L_OFFEN = f'(Widget|IsVisible ({VL}RausFrage))'
+L_KEY_R = L_KEY.replace(f"""(fn OnKeyDown (MyGeometry InKeyEvent)
+  (if (Widget|Panel|HasAnyChildren""", f"""(fn OnKeyDown (MyGeometry InKeyEvent)
+  (if {L_OFFEN}
+    (switch Utilities|FlowControl|Switch|SwitchonEUINavigationAction (Input|KeyEvent|GetKeyEventNavigationAction InKeyEvent)
+      (:Accept (Class|BPCLobbyComponent|IssueKickPlayer {LC_KOMP} (Variables|Default|GetRausId)) (Widget|SetVisibility ({VL}RausFrage) "Collapsed") {H})
+      (:Back (Widget|SetVisibility ({VL}RausFrage) "Collapsed") {H})
+      (:Invalid {H}))
+    (elif (Widget|Panel|HasAnyChildren""", 1)
+L_KEY_R = L_KEY_R[:-1] + "))"   # elif-Zweig schließen
+L_MAUS_R = L_MAUS.replace(f"""(fn OnMouseButtonDown (MyGeometry MouseEvent)
+  (if (Widget|IsHovered""", f"""(fn OnMouseButtonDown (MyGeometry MouseEvent)
+  (if {L_OFFEN}
+    {H}
+    (elif (Widget|IsHovered""", 1)
+L_MAUS_R = L_MAUS_R[:-1] + "))"
+I_KICK = """(fn KickFragen ()
+  (bind l (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass "/Game/Ash/UI/Menus/WBP_AshLager.WBP_AshLager_C") 0))
+  (Utilities|IsValid l
+    (:"Is Valid"
+      (Class|WBPAshLager|RauswurfFragen :self l :Id (Variables|Default|GetUniqueID) :Name (Utilities|String|ToString(Text) (Widget|GetText(Text) (Variables|W_LobbyInfo|GetPlayerName)))))
+    (:"Is Not Valid")))"""
+
+if ABSCHNITT == "s7v_raus":
+    bp = P_LAGER
+    if not w_(bp, "RausFrage"):
+        rf = add(bp, C["Border"], "RausFrage", "Wurzel")
+        rf.set_editor_property("background", brush(tint=lin("#08080A", 0.70)))
+        rf.set_editor_property("horizontal_alignment", unreal.HorizontalAlignment.H_ALIGN_CENTER)
+        rf.set_editor_property("vertical_alignment", unreal.VerticalAlignment.V_ALIGN_CENTER)
+        slot(rf, h="FILL", v="FILL")
+        rb = add(bp, C["SizeBox"], "RausBreite", "RausFrage")
+        rb.set_width_override(460)
+        add(bp, f"{bp_pfad(P_FRAME)}_C", "RausRahmen", "RausBreite")
+        reg("SetNamedSlotContent", widgetBlueprint=ref(bp_pfad(bp)), hostWidget=ref(f"{bp_pfad(bp)}:WidgetTree.RausRahmen"),
+            slotName="Inhalt", widgetClass=ref(C["VerticalBox"]), widgetName="RausInhalt")
+        t = add(bp, C["TextBlock"], "RausText", "RausInhalt")
+        text(t, "", font("F_AshSourceSans", "Regular", 15), lin("#ECE4D2"), wrap=True)
+        kb = add(bp, C["HorizontalBox"], "RausKnoepfe", "RausInhalt")
+        slot(kb, pad=(0, 17, 0, 0), h="RIGHT")
+        knopf(bp, "RausNein", "RausKnoepfe", "Zurück", None)
+        knopf(bp, "RausJa", "RausKnoepfe", "Entfernen", None, haupt=True)
+        slot(w_(bp, "RausJa"), pad=(10, 0, 0, 0))
+    w_(bp, "RausRahmen").set_editor_property("Titel", unreal.Text("Spieler entfernen"))
+    vis(w_(bp, "RausFrage"), "COLLAPSED")
+    for n in ("RausFrage", "RausText", "RausJa", "RausNein"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    variable(bp, "RausId", "string")
+    b = unreal.load_asset(bp)
+    leeren(BT.get_graph(b, "EventGraph"))   # halbe Bind-Knoten aus einem abgebrochenen Lauf weg
+    graph_neu(b, "RauswurfFragen", [("Id", "string", True), ("Name", "string", True)])
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "RauswurfFragen"), L_RAUS_FN)
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    try:
+        schreiben(eg, L_EG_R)
+    except RuntimeError as e:   # Delegat-Pins werden gleich danach verbunden
+        if "Event Dispatcher pin is not connected" not in str(e):
+            raise
+    print(TAG, "EG", str(BT.read_graph_dsl(eg))[-400:].replace(chr(10), " "))
+    knopf_delegaten(eg, {"GetRausJa": "CustomEvent", "GetRausNein": "CustomEvent_0"})   # Typ-Kennung der Ereignisse in Code-Reihenfolge
+    BT.compile_blueprint(b, True)
+    schreiben(graph_neu(b, "OnKeyDown"), L_KEY_R)
+    schreiben(graph_neu(b, "OnMouseButtonDown"), L_MAUS_R)
+    meine.append(bp)
+    kompilieren(bp)
+    # Schild: Knopf gold „×“, Klick fragt im Lager nach
+    ip = P_INFO
+    k = w_(ip, "btnKick")
+    k.set_editor_property("widget_style", knopf_stil(False))
+    if not w_(ip, "KickText"):
+        kt = add(ip, C["TextBlock"], "KickText", "btnKick")
+        text(kt, "×", font("F_AshCinzel", "SemiBold", 15), HELL)
+        slot(kt, pad=(6, 0, 6, 1), h="CENTER", v="CENTER")
+    wi = unreal.load_asset(ip)
+    graph_neu(wi, "KickFragen")
+    BT.compile_blueprint(wi, True)
+    schreiben(BT.get_graph(wi, "KickFragen"), I_KICK)
+    ieg = BT.get_graph(wi, "EventGraph")
+    knoten = BT.find_nodes(ieg, "")
+    infos = BT.get_node_infos(knoten)
+    ev = next(i for i, n in enumerate(infos) if "btnKick" in str(n.type_id) and "OnClicked" in str(n.type_id))
+    then = next(p for p in infos[ev].output_pins if str(p.name) == "then")
+    besucht, warte = {}, [knoten[ev]]   # alte Kette (direktes Rauswerfen) hinter dem Klick-Ereignis entfernen
+    while warte:
+        c = warte.pop()
+        if c.get_path_name() in besucht:
+            continue
+        besucht[c.get_path_name()] = c
+        for pin in c.list_all_pins():
+            for cp in pin.list_connected_pins():
+                warte.append(cp.get_owning_node())
+    for pfad, n in besucht.items():
+        if n != knoten[ev]:
+            BT.delete_node(n)
+    ids = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(ieg, "KickFragen")]
+    ruf = BT.get_node_infos([BT.create_node(ieg, [i for i in ids if i.endswith("|KickFragen")][0], unreal.IntPoint(600, 1200))])[0]
+    BT.connect_pins(then.pin_id, next(p for p in ruf.input_pins if str(p.name) == "execute").pin_id)
+    meine.append(ip)
+    kompilieren(ip)
+    d = str(BT.read_graph_dsl(ieg))
+    print(TAG, "Kick", d[d.find("OnClicked(btnKick)") - 8:][:300].replace(chr(10), " "))
+    speichern()
