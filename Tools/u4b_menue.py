@@ -2211,3 +2211,591 @@ if ABSCHNITT == "s5_zustand":   # Zustand wendet Farbe sofort an (gedimmt sichtb
     meine.append(P_ITEM)
     kompilieren(P_ITEM)
     speichern()
+
+
+# ===================== Schritt 6: Einstellungen (§17, Seite „Ash Einstellungen“, Fassung „Vollbild wie die Spiel-Fenster“) =====================
+P_SROW, P_SET = f"{MENUS}/WBP_AshSettingRow", f"{MENUS}/WBP_AshSettings"
+SAV_OPT = "/Game/Ash/Core/Save/SAV_Options"
+REITER = ["Spiel", "Anzeige", "Grafik", "Ton", "Steuerung", "Barrierefreiheit", "Über"]
+UMPS_SEITE = {2: "/Game/Ash/UI/Lobby/W_Option_Video.W_Option_Video_C", 3: "/Game/Ash/UI/Lobby/W_Option_Audio.W_Option_Audio_C",
+              4: "/Game/Ash/UI/Lobby/W_Option_Controlls.W_Option_Controlls_C"}
+FOLGT = " Gespeichert; im Spiel wirkt es mit dem HUD-Umbau."
+FOV = "|".join(str(x) for x in range(70, 115, 5))
+# (Reiter, Schlüssel, Name, Werte, Standard, Erklärung); Schlüssel „#“ = Gruppenkopf
+EINST = [
+    (0, "#", "Anzeige im Spiel", "", 0, ""),
+    (0, "hud", "HUD-Dichte", "Voll|Schlank|Aus", 0, "Wie viel die Anzeige im Spiel zeigt. Schlank blendet Leisten aus, solange sie nichts melden." + FOLGT),
+    (0, "lebensanzeige", "Lebensanzeige", "Rauten bei Bedarf|Immer", 0, "Rauten bei Bedarf: das Siegel glimmt erst bei Gefahr. Immer: die Rauten bleiben sichtbar." + FOLGT),
+    (0, "kompass", "Kompass", "An|Aus", 0, "Kompass am oberen Rand mit Lager, Mitspielern und Zielen." + FOLGT),
+    (0, "zahlen", "Zahlen an den Leisten", "An|Aus", 0, "Zeigt Werte wie 86 / 100 neben Leben und Ausdauer." + FOLGT),
+    (0, "schaden", "Schadenszahlen", "Aus|An", 0, "Zahlen über getroffenen Gegnern." + FOLGT),
+    (0, "textgroesse", "Textgröße", "Klein|Mittel|Groß", 1, "Größe der Schrift in Fenstern und Anzeigen." + FOLGT),
+    (0, "#", "Kamera", "", 0, ""),
+    (0, "fov_ich", "Sichtfeld Ich-Sicht", FOV, 4, "Wie weit du in der Ich-Sicht siehst, in Grad." + FOLGT),
+    (0, "fov_dritte", "Sichtfeld Dritte Person", FOV, 4, "Wie weit die Kamera hinter der Figur sieht, in Grad." + FOLGT),
+    (0, "#", "Spiel", "", 0, ""),
+    (0, "untertitel", "Untertitel", "An|Aus", 0, "Untertitel für Stimmen und Gespräche." + FOLGT),
+    (0, "hinweise", "Hinweise für Einsteiger", "An|Aus", 0, "Kurze Hinweise beim ersten Mal, z. B. an Stationen." + FOLGT),
+    (0, "autosave", "Autospeichern (nur Host)", "Aus|5 min|10 min|20 min", 2, "Wie oft der Gastgeber die Welt zusätzlich sichert. Die Welt speichert ohnehin laufend." + FOLGT),
+    (0, "sprache", "Sprache", "Deutsch|English", 0, "Sprache der Oberfläche. Wirkt nach einem Neustart." + FOLGT),
+    (1, "#", "Bildschirm", "", 0, ""),
+    (1, "fenster", "Fenstermodus", "Vollbild|Fenster|Randloses Fenster", 0, "Vollbild, eigenes Fenster oder randloses Fenster in Bildschirmgröße. Wirkt sofort."),
+    (1, "aufloesung", "Auflösung", "1280x720|1600x900|1920x1080|2560x1440|3840x2160", 2, "Bildpunkte des Spiels. Wirkt sofort."),
+    (1, "vsync", "VSync", "Aus|An", 0, "Gleicht die Bildrate an den Bildschirm an und verhindert Risse im Bild. Wirkt sofort."),
+    (1, "bildrate", "Bildrate", "30|60|120|144|Unbegrenzt", 4, "Höchstzahl der Bilder je Sekunde. Wirkt sofort."),
+    (5, "#", "Lesbarkeit", "", 0, ""),
+    (5, "textgroesse", "Textgröße", "Klein|Mittel|Groß", 1, "Gleiche Einstellung wie unter Spiel." + FOLGT),
+    (5, "untertitelgroesse", "Untertitelgröße", "Klein|Mittel|Groß", 1, "Größe der Untertitel." + FOLGT),
+    (5, "#", "Bewegung", "", 0, ""),
+    (5, "kameraschwanken", "Kameraschwanken", "An|Reduziert|Aus", 0, "Wie stark die Kamera beim Laufen und bei Treffern wackelt." + FOLGT),
+    (5, "farbenblind", "Farbenblind-Modus", "Aus", 0, "Kommt später."),
+    (6, "#", "Ash", "", 0, ""),
+    (6, "@", "Arbeitstitel · Slice 0.1", "", 0, "S7 Games"),
+    (6, "@", "Engine", "", 0, "Unreal Engine 5.8, Epic Games"),
+    (6, "#", "Schriften", "", 0, ""),
+    (6, "@", "Cinzel", "", 0, "Natanael Gama, SIL Open Font License 1.1"),
+    (6, "@", "Oswald", "", 0, "Vernon Adams u. a., SIL Open Font License 1.1"),
+    (6, "@", "Source Sans 3", "", 0, "Paul D. Hunt, Adobe, SIL Open Font License 1.1"),
+    (6, "#", "Weitere Inhalte", "", 0, ""),
+    (6, "@", "Modelle, Klänge und Animationen", "", 0, "Vollständige Liste mit Namensnennungen folgt im Abspann."),
+]
+VR = "Variables|WBP_AshSettingRow|Get"
+VS = "Variables|WBP_AshSettings|Get"
+GUS = "(Settings|GetGameUserSettings)"
+LOCAL = "(Class|BPIGameInstance|BPIGameInstanceGetLocalSaveObject(Message) (Game|GetGameInstance))"
+
+R_SETZEN = f"""(fn Setzen (NeuKey NeuLabel NeuWerte NeuStd NeuText)
+  (Variables|Default|SetKey NeuKey)
+  (Variables|Default|SetLabel NeuLabel)
+  (Variables|Default|SetStd NeuStd)
+  (Variables|Default|SetErklaerung NeuText)
+  (Variables|Default|SetWerte (Utilities|String|ParseIntoArray NeuWerte "|" true))
+  (bind kopf (Utilities|String|EqualExactly(String) NeuKey "#"))
+  (bind info (Utilities|String|EqualExactly(String) NeuKey "@"))
+  (Widget|SetText(Text) ({VR}Name) (Utilities|Text|ToText(String) NeuLabel))
+  (if kopf
+    (Widget|SetVisibility ({VR}Kopf) "HitTestInvisible")
+    (Widget|SetVisibility ({VR}Zeile) "Collapsed")
+    (Widget|SetText(Text) ({VR}Kopf) (Utilities|Text|ToText(String) NeuLabel))
+    (else
+      (Widget|SetVisibility ({VR}Kopf) "Collapsed")
+      (if info
+        (Widget|SetVisibility ({VR}Wert) "Collapsed")
+        (Widget|SetText(Text) ({VR}Info) (Utilities|Text|ToText(String) NeuText))
+        (Widget|SetVisibility ({VR}Info) "HitTestInvisible")
+        (else
+          (bind (gespeichert gef) (Utilities|Map|Find (Class|SAVOptions|GetAshWerte {LOCAL}) NeuKey))
+          (Variables|Default|SetIndex (select gef gespeichert NeuStd))
+          (CallFunction|Anzeigen))))))"""
+R_ANZEIGEN = f"""(fn Anzeigen ()
+  (bind w (Variables|Default|GetWerte))
+  (if (> (Utilities|Array|Length w) 0)
+    (Variables|Default|SetIndex (Math|Integer|Clamp(Integer) (Variables|Default|GetIndex) 0 (- (Utilities|Array|Length w) 1)))
+    (Widget|SetText(Text) ({VR}WertText) (Utilities|Text|ToText(String) (Utilities|Array|Get(acopy) w (Variables|Default|GetIndex))))))"""
+R_AENDERN = f"""(fn Aendern (Schritt)
+  (bind n (Utilities|Array|Length (Variables|Default|GetWerte)))
+  (if (and (> n 1) (not (Utilities|String|EqualExactly(String) (Variables|Default|GetKey) "#")))
+    (bind roh (+ (Variables|Default|GetIndex) Schritt))
+    (Variables|Default|SetIndex (select (< roh 0) (- n 1) (select (>= roh n) 0 roh)))
+    (CallFunction|Anzeigen)
+    (CallFunction|Uebernehmen)))"""
+R_UEBERNEHMEN = f"""(fn Uebernehmen ()
+  (bind save {LOCAL})
+  (Utilities|Map|Add (Class|SAVOptions|GetAshWerte save) (Variables|Default|GetKey) (Variables|Default|GetIndex))
+  (Class|BPIGameInstance|BPIGameInstanceRequestLocalSave(Message) (Game|GetGameInstance))
+  (bind key (Variables|Default|GetKey))
+  (bind i (Variables|Default|GetIndex))
+  (bind wert (Utilities|Array|Get(acopy) (Variables|Default|GetWerte) i))
+  (if (Utilities|String|EqualExactly(String) key "fenster")
+    (if (== i 0)
+      (Settings|SetFullscreenMode {GUS} "Fullscreen")
+      (elif (== i 1)
+        (Settings|SetFullscreenMode {GUS} "Windowed")
+        (else
+          (Settings|SetFullscreenMode {GUS} "WindowedFullscreen"))))
+    (Settings|ApplySettings {GUS} false)
+    (Settings|SaveSettings {GUS})
+    (elif (Utilities|String|EqualExactly(String) key "aufloesung")
+      (bind teile (Utilities|String|ParseIntoArray wert "x" true))
+      (Settings|SetScreenResolution {GUS} (Utilities|Struct|MakeIntPoint (Utilities|String|StringToInteger (Utilities|Array|Get(acopy) teile 0)) (Utilities|String|StringToInteger (Utilities|Array|Get(acopy) teile 1))))
+      (Settings|ApplySettings {GUS} false)
+      (Settings|SaveSettings {GUS})
+      (elif (Utilities|String|EqualExactly(String) key "vsync")
+        (Settings|SetVSyncEnabled {GUS} (== i 1))
+        (Settings|ApplySettings {GUS} false)
+        (Settings|SaveSettings {GUS})
+        (elif (Utilities|String|EqualExactly(String) key "bildrate")
+          (Settings|SetFrameRateLimit {GUS} (select (== i 4) 0.0 (Utilities|String|StringToFloat wert)))
+          (Settings|ApplySettings {GUS} false)
+          (Settings|SaveSettings {GUS}))))))"""
+R_ZUSTAND = """(fn Zustand (Wahl)
+  (Variables|Default|SetGewaehlt Wahl))"""
+R_EG = f"""(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (bind ziel (select (Variables|Default|GetGewaehlt) 1.0 0.0))
+  (if (!= (Variables|Default|GetAlpha) ziel)
+    (Variables|Default|SetAlpha (Math|Interpolation|FInterptoConstant (Variables|Default|GetAlpha) ziel InDeltaTime 6.666667))
+    (bind a (Variables|Default|GetAlpha))
+    (Widget|SetRenderOpacity ({VR}Grund) a)
+    (Widget|SetRenderOpacity ({VR}Raute) a)
+    (Class|Text|SetColorandOpacity :self ({VR}Name) :ColorAndOpacity (Utilities|Struct|MakeSlateColor :SpecifiedColor (Math|Color|Lerp(LinearColor) :A "{lc('#ECE4D2')}" :B "{GOLD_LC}" :Alpha a) :ColorUseRule "UseColor_Specified"))))"""
+R_MAUS = f"""(fn OnMouseButtonDown (MyGeometry MouseEvent)
+  (if (Widget|IsHovered ({VR}Links))
+    (CallFunction|Aendern :Schritt -1)
+    (else
+      (CallFunction|Aendern :Schritt 1)))
+  {H})"""
+
+
+def b_zeilegrund(m):   # §3b Zeile Maus/gewählt: waagerecht #C9963E (24 %) -> (0 %)
+    u = mask(m, -1000, 0, node(m, unreal.MaterialExpressionTextureCoordinate, -1200, 0), "r")
+    return const3(m, -200, -200, lin("#C9963E")), lerp(m, -400, 100, const(m, -600, 100, 0.24), const(m, -600, 150, 0.0), u)
+
+
+if ABSCHNITT == "s6_zeile":
+    material("M_AshZeileGrund", b_zeilegrund)
+    # SAV_Options: Ash-Werte (Schlüssel -> Index) im selben Platz wie die übrigen Einstellungen
+    so = unreal.load_asset(SAV_OPT)
+    if "AshWerte" not in BT.list_variables(so):
+        BT.add_variable(so, "AshWerte", "int", container_type=CT.MAP)
+        BT.compile_blueprint(so, True)
+    meine.append(SAV_OPT)
+    bp = P_SROW
+    neues_wbp(bp)
+    o = add(bp, C["Overlay"], "Rahmen")
+    vis(o, "VISIBLE")
+    g = add(bp, C["Image"], "Grund", "Rahmen")
+    image(g, brush(res=f"{STYLE}/M_AshZeileGrund"))
+    slot(g, h="FILL", v="FILL")
+    g.set_editor_property("render_opacity", 0.0)
+    vis(g, "HIT_TEST_INVISIBLE")
+    ln = add(bp, C["Image"], "Linie", "Rahmen")
+    image(ln, brush(size=(1, 1)), lin("#FFFFFF", 0.06))
+    slot(ln, h="FILL", v="BOTTOM")
+    vis(ln, "HIT_TEST_INVISIBLE")
+    kp = add(bp, C["TextBlock"], "Kopf", "Rahmen")
+    text(kp, "", font("F_AshOswald", "Regular", 13, 80), lin("#D9A84A"), upper=True)
+    slot(kp, pad=(10, 16, 10, 6))
+    vis(kp, "COLLAPSED")
+    z = add(bp, C["HorizontalBox"], "Zeile", "Rahmen")
+    slot(z, pad=(10, 7, 10, 7), h="FILL", v="CENTER")
+    vis(z, "SELF_HIT_TEST_INVISIBLE")
+    rt = add(bp, C["Image"], "Raute", "Zeile")
+    image(rt, brush(size=(7, 7)), HELL)
+    slot(rt, pad=(0, 0, 8, 0), v="CENTER")
+    drehen(rt, 45.0)
+    rt.set_editor_property("render_opacity", 0.0)
+    sp = add(bp, C["VerticalBox"], "Texte", "Zeile")
+    slot(sp, fill=True, v="CENTER")
+    nm = add(bp, C["TextBlock"], "Name", "Texte")
+    text(nm, "Einstellung", font("F_AshSourceSans", "Regular", 15), lin("#ECE4D2"))
+    inf = add(bp, C["TextBlock"], "Info", "Texte")
+    text(inf, "", font("F_AshSourceSans", "Regular", 13), lin("#A9A294"), wrap=True)
+    vis(inf, "COLLAPSED")
+    wt = add(bp, C["HorizontalBox"], "Wert", "Zeile")
+    slot(wt, v="CENTER")
+    vis(wt, "VISIBLE")
+    l = add(bp, C["TextBlock"], "Links", "Wert")
+    text(l, "‹", font("F_AshSourceSans", "Regular", 15), HELL)
+    vis(l, "VISIBLE")
+    sb = add(bp, C["SizeBox"], "WertBreite", "Wert")
+    sb.set_width_override(160)
+    wx = add(bp, C["TextBlock"], "WertText", "WertBreite")
+    text(wx, "", font("F_AshOswald", "Regular", 15), lin("#ECE4D2"))
+    wx.set_editor_property("justification", unreal.TextJustify.CENTER)
+    r = add(bp, C["TextBlock"], "Rechts", "Wert")
+    text(r, "›", font("F_AshSourceSans", "Regular", 15), HELL)
+    vis(r, "VISIBLE")
+    for n in ("Grund", "Kopf", "Zeile", "Raute", "Name", "Info", "Wert", "Links", "WertText", "Rechts"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    for n, typ in (("Key", "string"), ("Label", "string"), ("Erklaerung", "string"), ("Index", "int"), ("Std", "int"),
+                   ("Gewaehlt", "bool"), ("Alpha", "float")):
+        variable(bp, n, typ)
+    b = unreal.load_asset(bp)
+    if "Werte" not in BT.list_variables(b):
+        BT.add_variable(b, "Werte", "string", container_type=CT.ARRAY)
+    leeren(BT.get_graph(b, "EventGraph"))
+    for gn, params in (("Setzen", [("NeuKey", "string", True), ("NeuLabel", "string", True), ("NeuWerte", "string", True),
+                                   ("NeuStd", "int", True), ("NeuText", "string", True)]),
+                       ("Anzeigen", []), ("Aendern", [("Schritt", "int", True)]), ("Uebernehmen", []), ("Zustand", [("Wahl", "bool", True)])):
+        graph_neu(b, gn, params)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("Anzeigen", R_ANZEIGEN), ("Uebernehmen", R_UEBERNEHMEN), ("Zustand", R_ZUSTAND), ("Aendern", R_AENDERN), ("Setzen", R_SETZEN)):
+        schreiben(BT.get_graph(b, gn), code)
+    BT.compile_blueprint(b, True)
+    schreiben(graph_neu(b, "OnMouseButtonDown"), R_MAUS)
+    schreiben(BT.get_graph(b, "EventGraph"), R_EG)
+    meine.append(bp)
+    kompilieren(bp)
+    kompilieren(SAV_OPT)
+    speichern()
+
+
+S_ROWC = '"/Game/Ash/UI/Menus/WBP_AshSettingRow.WBP_AshSettingRow_C"'
+
+
+def umps_zweig(t):
+    cls = UMPS_SEITE[t]
+    k = cls.rsplit(".", 1)[1][:-2].replace("_", "")   # Endung _C abschneiden
+    return f"""(bind seite{t} (UserInterface|CreateWidget "{cls}" (Widget|GetOwningPlayer)))
+      (Widget|Panel|AddChild ({VS}Seite) seite{t})
+      (Variables|Default|SetUmps seite{t})
+      (Widget|SetVisibility (Widget|GetParent (Widget|GetParent (Class|{k}|GetDescriptionName :self seite{t}))) "Collapsed")"""
+
+
+E_REITER = f"""(fn ReiterZeigen (Nr)
+  (Variables|Default|SetTab Nr)
+  (for i (range {len(REITER)})
+    (bind kasten (Utilities|Casting|CastToVerticalBox :Object (Widget|Panel|GetChildAt ({VS}Reiter) i))
+      (:then
+        (bind t (Utilities|Casting|CastToTextBlock :Object (Widget|Panel|GetChildAt kasten 0))
+          (:then
+            (if (== i Nr)
+              (Class|Text|SetColorandOpacity :self t :ColorAndOpacity "{sc('#F0CF7A')}")
+              (else
+                (Class|Text|SetColorandOpacity :self t :ColorAndOpacity "{sc('#8D887E')}")))
+            (Widget|SetRenderOpacity (Widget|Panel|GetChildAt kasten 1) (select (== i Nr) 1.0 0.0)))
+          (:CastFailed)))
+      (:CastFailed)))
+  (Widget|SetText(Text) (Class|WBPAshWindowFrame|GetTitelText :self ({VS}SeiteRahmen)) (Utilities|Text|ToText(String) (Utilities|Array|Get(acopy) (Variables|Default|GetReiterNamen) Nr)))
+  (Widget|Panel|ClearChildren ({VS}Seite))
+  (Variables|Default|SetUmps)
+  (Variables|Default|SetAuswahl -1)
+  (if (== Nr 2)
+    {umps_zweig(2)}
+    (elif (== Nr 3)
+      {umps_zweig(3)}
+      (elif (== Nr 4)
+        {umps_zweig(4)}
+        (else
+          (CallFunction|ZeilenBauen :Nr Nr)))))
+  (CallFunction|Schritt :Richtung 1))"""
+E_ZEILEN = f"""(fn ZeilenBauen (Nr)
+  (for j (range (Utilities|Array|Length (Variables|Default|GetDTab)))
+    (if (== (Utilities|Array|Get(acopy) (Variables|Default|GetDTab) j) Nr)
+      (bind row (UserInterface|CreateWidget {S_ROWC} (Widget|GetOwningPlayer)))
+      (Class|WBPAshSettingRow|Setzen :self row :NeuKey (Utilities|Array|Get(acopy) (Variables|Default|GetDKey) j) :NeuLabel (Utilities|Array|Get(acopy) (Variables|Default|GetDLabel) j) :NeuWerte (Utilities|Array|Get(acopy) (Variables|Default|GetDWerte) j) :NeuStd (Utilities|Array|Get(acopy) (Variables|Default|GetDStd) j) :NeuText (Utilities|Array|Get(acopy) (Variables|Default|GetDText) j))
+      (Widget|Panel|AddChild ({VS}Seite) row)))
+  (if (== Nr 1)
+    (bind ui (UserInterface|CreateWidget "/Game/Ash/UI/Lobby/W_Option_UI.W_Option_UI_C" (Widget|GetOwningPlayer)))
+    (Widget|Panel|AddChild ({VS}Seite) ui)
+    (Variables|Default|SetUmps ui)
+    (Widget|SetVisibility (Widget|GetParent (Widget|GetParent (Class|WOptionUI|GetDescriptionName :self ui))) "Collapsed")))"""
+E_ZEILE_AT = """(fn ZeileAt (Nr)
+  (bind r (Utilities|Casting|CastToWBP_AshSettingRow :Object (Widget|Panel|GetChildAt (Variables|WBP_AshSettings|GetSeite) Nr))
+    (:then
+      (return r))
+    (:CastFailed
+      (return))))"""
+E_SCHRITT = f"""(fn Schritt (Richtung)
+  (bind n (Widget|Panel|GetChildrenCount ({VS}Seite)))
+  (Variables|Default|SetGefunden false)
+  (for k (range n)
+    (bind kand (+ (Variables|Default|GetAuswahl) (* Richtung (+ k 1))))
+    (if (and (not (Variables|Default|GetGefunden)) (and (>= kand 0) (< kand n)))
+      (bind r (CallFunction|ZeileAt :Nr kand))
+      (Utilities|IsValid r
+        (:"Is Valid"
+          (if (and (not (Utilities|String|EqualExactly(String) (Class|WBPAshSettingRow|GetKey :self r) "#")) (not (Utilities|String|EqualExactly(String) (Class|WBPAshSettingRow|GetKey :self r) "@")))
+            (Variables|Default|SetAuswahl kand)
+            (Variables|Default|SetGefunden true)))
+        (:"Is Not Valid"))))
+  (CallFunction|Zeigen))"""
+E_ZEIGEN = f"""(fn Zeigen ()
+  (for i (range (Widget|Panel|GetChildrenCount ({VS}Seite)))
+    (bind r (CallFunction|ZeileAt :Nr i))
+    (Utilities|IsValid r
+      (:"Is Valid"
+        (Class|WBPAshSettingRow|Zustand :self r :Wahl (== i (Variables|Default|GetAuswahl))))
+      (:"Is Not Valid")))
+  (bind a (CallFunction|ZeileAt :Nr (Variables|Default|GetAuswahl)))
+  (Utilities|IsValid a
+    (:"Is Valid"
+      (Widget|SetText(Text) ({VS}ETitel) (Utilities|Text|ToText(String) (Class|WBPAshSettingRow|GetLabel :self a)))
+      (Widget|SetText(Text) ({VS}EText) (Utilities|Text|ToText(String) (Class|WBPAshSettingRow|GetErklaerung :self a)))
+      (bind w (Class|WBPAshSettingRow|GetWerte :self a))
+      (if (> (Utilities|Array|Length w) 0)
+        (Widget|SetText(Text) ({VS}EStd) (Utilities|Text|ToText(String) (Utilities|String|Append "Standard: " (Utilities|Array|Get(acopy) w (Class|WBPAshSettingRow|GetStd :self a)))))
+        (else
+          (Widget|SetText(Text) ({VS}EStd) ""))))
+    (:"Is Not Valid"
+      (Widget|SetText(Text) ({VS}ETitel) "")
+      (Widget|SetText(Text) ({VS}EText) "Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.")
+      (Widget|SetText(Text) ({VS}EStd) ""))))"""
+E_STANDARD = f"""(fn Standard ()
+  (for i (range (Widget|Panel|GetChildrenCount ({VS}Seite)))
+    (bind r (CallFunction|ZeileAt :Nr i))
+    (Utilities|IsValid r
+      (:"Is Valid"
+        (if (> (Utilities|Array|Length (Class|WBPAshSettingRow|GetWerte :self r)) 0)
+          (Class|WBPAshSettingRow|SetIndex :self r :Index (Class|WBPAshSettingRow|GetStd :self r))
+          (Class|WBPAshSettingRow|Anzeigen :self r)
+          (Class|WBPAshSettingRow|Uebernehmen :self r)))
+      (:"Is Not Valid")))
+  (CallFunction|Zeigen))"""
+E_KEY = f"""(fn OnKeyDown (MyGeometry InKeyEvent)
+  (bind name (Utilities|String|ToString(Text) (Input|Key|GetKeyDisplayName (Input|KeyEvent|GetKey InKeyEvent))))
+  (if (Utilities|String|EqualExactly(String) name "Q")
+    (CallFunction|ReiterZeigen :Nr (select (== (Variables|Default|GetTab) 0) {len(REITER) - 1} (- (Variables|Default|GetTab) 1)))
+    {H}
+    (elif (Utilities|String|EqualExactly(String) name "E")
+      (CallFunction|ReiterZeigen :Nr (select (== (Variables|Default|GetTab) {len(REITER) - 1}) 0 (+ (Variables|Default|GetTab) 1)))
+      {H}
+      (elif (Utilities|String|EqualExactly(String) name "F")
+        (CallFunction|Standard)
+        {H}
+        (else
+          (switch Utilities|FlowControl|Switch|SwitchonEUINavigationAction (Input|KeyEvent|GetKeyEventNavigationAction InKeyEvent)
+            (:Back (Widget|RemovefromParent self) {H})
+            (:Accept
+              (bind a (CallFunction|ZeileAt :Nr (Variables|Default|GetAuswahl)))
+              (Utilities|IsValid a
+                (:"Is Valid" (Class|WBPAshSettingRow|Aendern :self a :Schritt 1) {H})
+                (:"Is Not Valid" {H})))
+            (:Invalid
+              (bind a2 (CallFunction|ZeileAt :Nr (Variables|Default|GetAuswahl)))
+              (switch Utilities|FlowControl|Switch|SwitchonEUINavigation (Input|KeyEvent|GetKeyEventNavigationDirection InKeyEvent)
+                (:Up (CallFunction|Schritt :Richtung -1) {H})
+                (:Down (CallFunction|Schritt :Richtung 1) {H})
+                (:Left
+                  (Utilities|IsValid a2
+                    (:"Is Valid" (Class|WBPAshSettingRow|Aendern :self a2 :Schritt -1) (CallFunction|Zeigen) {H})
+                    (:"Is Not Valid" {H})))
+                (:Right
+                  (Utilities|IsValid a2
+                    (:"Is Valid" (Class|WBPAshSettingRow|Aendern :self a2 :Schritt 1) (CallFunction|Zeigen) {H})
+                    (:"Is Not Valid" {H})))
+                (:Invalid {U})))))))))"""
+E_EG = f"""(event Custom|KlickStandard
+  (CallFunction|Standard))
+
+(event Custom|KlickZurueck
+  (Widget|RemovefromParent self))
+
+(event UserInterface|EventDestruct
+  (bind lob (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass "/Game/Ash/UI/Lobby/W_LobbyMenu.W_LobbyMenu_C") 0))
+  (Utilities|IsValid lob
+    (:"Is Valid"
+      (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self lob) "Visible"))
+    (:"Is Not Valid")))
+
+(event UserInterface|EventConstruct
+  (Button|Event|BindEventtoOnClicked :self ({VS}KnopfStandard))
+  (Button|Event|BindEventtoOnClicked :self ({VS}KnopfZurueck))
+  (CallFunction|ReiterZeigen :Nr 0)
+  (Class|WBPAshWindowFrame|Oeffnen :self ({VS}SeiteRahmen))
+  (Class|WBPAshWindowFrame|Oeffnen :self ({VS}ErklaerRahmen))
+  (Widget|SetKeyboardFocus self)
+  (bind lob (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass "/Game/Ash/UI/Lobby/W_LobbyMenu.W_LobbyMenu_C") 0))
+  (Utilities|IsValid lob
+    (:"Is Valid"
+      (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self lob) "Collapsed"))
+    (:"Is Not Valid")))
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (bind umps (Variables|Default|GetUmps))
+  (if (not (Widget|HasAnyUserFocusedDescendants self))
+    (Widget|SetKeyboardFocus self))
+  (for i (range (Widget|Panel|GetChildrenCount ({VS}Seite)))
+    (if (and (Widget|IsHovered (Widget|Panel|GetChildAt ({VS}Seite) i)) (!= i (Variables|Default|GetAuswahl)))
+      (bind r (CallFunction|ZeileAt :Nr i))
+      (Utilities|IsValid r
+        (:"Is Valid"
+          (if (not (or (Utilities|String|EqualExactly(String) (Class|WBPAshSettingRow|GetKey :self r) "#") (Utilities|String|EqualExactly(String) (Class|WBPAshSettingRow|GetKey :self r) "@")))
+            (Variables|Default|SetAuswahl i)
+            (CallFunction|Zeigen)))
+        (:"Is Not Valid"
+          (CallFunction|UmpsText))))))"""
+
+
+
+def reiter_kasten(bp, i, name):
+    v = add(bp, C["VerticalBox"], f"Reiter{i}", "Reiter")
+    slot(v, pad=(14 if i else 0, 0, 14, 0), v="CENTER")
+    t = add(bp, C["TextBlock"], f"Reiter{i}Text", f"Reiter{i}")
+    text(t, name, font("F_AshCinzel", "SemiBold", 16, 120), lin("#8D887E"), upper=True)
+    vis(t, "VISIBLE")
+    l = add(bp, C["Image"], f"Reiter{i}Linie", f"Reiter{i}")
+    image(l, brush(size=(1, 2)), lin("#D9A84A"))
+    slot(l, pad=(0, 4, 0, 0), h="FILL")
+    l.set_editor_property("render_opacity", 0.0)
+
+
+if ABSCHNITT == "s6_fenster":
+    bp = P_SET
+    neues_wbp(bp)
+    add(bp, C["Overlay"], "Wurzel")
+    ab = add(bp, C["Image"], "Abdunklung", "Wurzel")
+    image(ab, brush(tint=lin("#08080A", 0.78)))
+    slot(ab, h="FILL", v="FILL")
+    ring = add(bp, C["HorizontalBox"], "Ring", "Wurzel")
+    slot(ring, pad=(0, 32, 0, 0), h="CENTER", v="TOP")
+    tq, _ = taste_box(bp, "RingQ", "Ring", "Q")
+    slot(tq, pad=(0, 0, 18, 0), v="CENTER")
+    add(bp, C["HorizontalBox"], "Reiter", "Ring")
+    for i, n in enumerate(REITER):
+        reiter_kasten(bp, i, n)
+    te, _ = taste_box(bp, "RingE", "Ring", "E")
+    slot(te, pad=(18, 0, 0, 0), v="CENTER")
+    sr = add(bp, f"{bp_pfad(P_FRAME)}_C", "SeiteRahmen", "Wurzel")
+    slot(sr, pad=(96, 130, 826, 108), h="FILL", v="FILL")      # links 5 % bis 57 %
+    sr.set_editor_property("Titel", unreal.Text("Spiel"))
+    er = add(bp, f"{bp_pfad(P_FRAME)}_C", "ErklaerRahmen", "Wurzel")
+    slot(er, pad=(1133, 130, 96, 108), h="FILL", v="FILL")     # rechts 59 % bis 95 %
+    er.set_editor_property("Titel", unreal.Text("Erklärung"))
+    for host, inhalt in (("SeiteRahmen", "SeiteInhalt"), ("ErklaerRahmen", "ErklaerInhalt")):
+        if not w_(bp, inhalt):
+            reg("SetNamedSlotContent", widgetBlueprint=ref(bp_pfad(bp)), hostWidget=ref(f"{bp_pfad(bp)}:WidgetTree.{host}"),
+                slotName="Inhalt", widgetClass=ref(C["VerticalBox"]), widgetName=inhalt)
+    sb = add(bp, C["ScrollBox"], "Seite", "SeiteInhalt")
+    slot(sb, fill=True, h="FILL")
+    et = add(bp, C["TextBlock"], "ETitel", "ErklaerInhalt")
+    text(et, "", font("F_AshCinzel", "Medium", 20, 100), lin("#ECE4D2"), upper=True, shadow=SCHATTEN)
+    ex = add(bp, C["TextBlock"], "EText", "ErklaerInhalt")
+    text(ex, "", font("F_AshSourceSans", "Regular", 15), lin("#ECE4D2"), wrap=True)
+    slot(ex, pad=(0, 12, 0, 0))
+    es = add(bp, C["TextBlock"], "EStd", "ErklaerInhalt")
+    text(es, "", font("F_AshSourceSans", "Regular", 13), lin("#A9A294"))
+    slot(es, pad=(0, 12, 0, 0))
+    fu = add(bp, C["Overlay"], "Fueller", "ErklaerInhalt")
+    slot(fu, fill=True)
+    kn = add(bp, C["HorizontalBox"], "Knoepfe", "ErklaerInhalt")
+    slot(kn, h="RIGHT")
+    slot(knopf(bp, "KnopfStandard", "Knoepfe", "Standardwerte", "F"), pad=(0, 0, 0, 0))
+    slot(knopf(bp, "KnopfZurueck", "Knoepfe", "Zurück", "Esc", True), pad=(8, 0, 0, 0))
+    for n in ("Reiter", "SeiteRahmen", "ErklaerRahmen", "Seite", "ETitel", "EText", "EStd", "KnopfStandard", "KnopfZurueck"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    for n, typ in (("Tab", "int"), ("Auswahl", "int"), ("Gefunden", "bool")):
+        variable(bp, n, typ)
+    for k in ("W_Option_Video", "W_Option_Audio", "W_Option_Controlls", "W_Option_UI"):
+        unreal.load_asset(f"/Game/Ash/UI/Lobby/{k}")   # damit die DSL ihre Getter und Casts findet
+    b = unreal.load_asset(bp)
+    for n, typ in (("DTab", "int"), ("DKey", "string"), ("DLabel", "string"), ("DWerte", "string"), ("DStd", "int"), ("DText", "string"),
+                   ("ReiterNamen", "string")):
+        if n not in BT.list_variables(b):
+            BT.add_variable(b, n, typ, container_type=CT.ARRAY)
+    if "Umps" not in BT.list_variables(b):
+        BT.add_object_variable(b, "Umps", unreal.UserWidget.static_class())
+    leeren(BT.get_graph(b, "EventGraph"))
+    for gn, params in (("ZeilenBauen", [("Nr", "int", True)]), ("ReiterZeigen", [("Nr", "int", True)]), ("Schritt", [("Richtung", "int", True)]),
+                       ("Zeigen", []), ("Standard", []), ("UmpsText", [])):
+        graph_neu(b, gn, params)
+    gz = graph_neu(b, "ZeileAt", [("Nr", "int", True)])
+    try:   # Rückgabe „Zeile“ (schon da -> Fehler, dann bleibt sie)
+        BT.add_object_function_param(gz, "Zeile", unreal.load_asset(P_SROW).generated_class(), False)
+    except Exception as e:
+        print(TAG, "Zeile-Rückgabe", str(e)[-80:])
+    BT.compile_blueprint(b, True)
+    for gn, code in (("ZeileAt", E_ZEILE_AT), ("ZeilenBauen", E_ZEILEN), ("Zeigen", E_ZEIGEN), ("Standard", E_STANDARD),
+                     ("Schritt", E_SCHRITT), ("ReiterZeigen", E_REITER)):
+        schreiben(BT.get_graph(b, gn), code)
+    # UMPS-Seiten: Beschreibung der Seite in den Erklärkasten spiegeln (Casts verschachtelt, je Klasse eigener Getter)
+    def zweig(liste):
+        if not liste:
+            return ""
+        cls = liste[0]
+        k = cls.replace("_", "")
+        rest = zweig(liste[1:])
+        return f"""(bind c{k} (Utilities|Casting|CastTo{cls} :Object u)
+      (:then
+        (Widget|SetText(Text) ({VS}ETitel) (Widget|GetText(Text) (Class|{k}|GetDescriptionName :self c{k})))
+        (Widget|SetText(Text) ({VS}EText) (Widget|GetText(Text) (Class|{k}|GetDescriptionText :self c{k})))
+        (Widget|SetText(Text) ({VS}EStd) ""))
+      (:CastFailed {rest}))"""
+    umps = f"""(fn UmpsText ()
+  (bind u (Variables|Default|GetUmps))
+  {zweig(["W_Option_Video", "W_Option_Audio", "W_Option_Controlls", "W_Option_UI"])})"""
+    schreiben(BT.get_graph(b, "UmpsText"), umps)
+    BT.compile_blueprint(b, True)
+    schreiben(graph_neu(b, "OnKeyDown"), E_KEY)
+    eg = BT.get_graph(b, "EventGraph")
+    try:
+        schreiben(eg, E_EG)
+    except RuntimeError as e:
+        if "Event Dispatcher pin is not connected" not in str(e):
+            raise
+    knopf_delegaten(eg, {"GetKnopfStandard": "KlickStandard", "GetKnopfZurueck": "KlickZurueck"})
+    kompilieren(bp)
+    cdo = unreal.get_default_object(b.generated_class())
+    cdo.set_editor_property("is_focusable", True)
+    cdo.set_editor_property("DTab", [e[0] for e in EINST])
+    cdo.set_editor_property("DKey", [e[1] for e in EINST])
+    cdo.set_editor_property("DLabel", [e[2] for e in EINST])
+    cdo.set_editor_property("DWerte", [e[3] for e in EINST])
+    cdo.set_editor_property("DStd", [e[4] for e in EINST])
+    cdo.set_editor_property("DText", [e[5] for e in EINST])
+    cdo.set_editor_property("ReiterNamen", REITER)
+    kompilieren(bp)
+    print(TAG, "Zeilen", len(unreal.get_default_object(b.generated_class()).get_editor_property("DKey")))
+    speichern()
+
+if ABSCHNITT == "s6_umps":   # UMPS-Seiten und -Zeilen in Ash-Optik (§3b WBP_AshSettingRow), Logik bleibt
+    for k in ("W_Option_Video", "W_Option_Audio", "W_Option_Controlls", "W_Option_UI"):
+        p = f"/Game/Ash/UI/Lobby/{k}"
+        unreal.load_asset(p)
+        kopf = w_(p, "TextBlock_59")
+        if kopf:
+            kopf.set_editor_property("font", font("F_AshOswald", "Regular", 13, 80))
+            kopf.set_editor_property("color_and_opacity", unreal.SlateColor(specified_color=lin("#D9A84A")))
+            kopf.set_editor_property("text_transform_policy", unreal.TextTransformPolicy.TO_UPPER)
+        for bn in ("Border_103",):
+            bo = w_(p, bn)
+            if bo:
+                bo.set_editor_property("background", brush(tint=lin("#000000", 0.0)))
+        meine.append(p)
+        kompilieren(p)
+    for k in ("W_OptionButton_Video", "W_OptionButton_UI", "W_OptionButton_Controlls"):
+        p = f"/Game/Ash/UI/Lobby/{k}"
+        unreal.load_asset(p)
+        ot = w_(p, "OptionText")
+        ot.set_editor_property("font", font("F_AshSourceSans", "Regular", 15))
+        ot.set_editor_property("color_and_opacity", unreal.SlateColor(specified_color=lin("#ECE4D2")))
+        ot.set_editor_property("text_transform_policy", unreal.TextTransformPolicy.NONE)
+        for vn in ("Quality_Text", "TextBlock_70"):
+            v = w_(p, vn)
+            if v:
+                v.set_editor_property("font", font("F_AshOswald", "Regular", 15))
+                v.set_editor_property("color_and_opacity", unreal.SlateColor(specified_color=lin("#ECE4D2")))
+        bo = w_(p, "Border_0")
+        bo.set_editor_property("background", brush(draw="ROUNDED_BOX", tint=lin("#000000", 0.0), outline=(1, lin("#FFFFFF", 0.06))))
+        sl = w_(p, "Slider_330")
+        if sl:
+            sl.set_editor_property("slider_bar_color", lin("#C9963E", 0.45))
+            sl.set_editor_property("slider_handle_color", HELL)
+        meine.append(p)
+        kompilieren(p)
+    speichern()
+
+M_EINST = """(fn EinstellungenAuf ()
+  (bind w (UserInterface|CreateWidget "/Game/Ash/UI/Menus/WBP_AshSettings.WBP_AshSettings_C" (Widget|GetOwningPlayer)))
+  (bind sl (Widget|AddChildtoOverlay (Class|WLobbyMenu|GetSecondaryMenu :self (Variables|Default|GetLobby)) w))
+  (Layout|OverlaySlot|SetHorizontalAlignment sl "HAlign_Fill")
+  (Layout|OverlaySlot|SetVerticalAlignment sl "VAlign_Fill"))"""
+
+if ABSCHNITT == "s6_anbinden":
+    # Hauptmenü: Einstellungen -> Ash-Fenster
+    b = unreal.load_asset(P_MAIN)
+    graph_neu(b, "EinstellungenAuf")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "EinstellungenAuf"), M_EINST)
+    alt = "(:4 (Class|WLobbyMenu|OpenOptions :self lob))"
+    best = MAIN_BEST.replace("""    (:0
+      (if (Variables|Default|GetHatStand)
+        (Class|BPIGameInstance|BPIGameInstanceSetServerSaveName(Message) (Game|GetGameInstance) (Variables|Default|GetStandName))
+        (Class|WLobbyMenu|StartGame :self lob :Level (Variables|Default|GetStandLevel))))
+    (:1 (Class|WLobbyMenu|Start :self lob))
+    (:2 (Class|WLobbyMenu|Start :self lob))""", """    (:0 (CallFunction|Weiterspielen))
+    (:1 (CallFunction|NeuesSpiel))
+    (:2 (CallFunction|LadenAuf))""").replace('(:5 (Widget|SetVisibility (Variables|WBP_AshMainMenu|GetRueckfrage) "Visible"))', "(:5 (CallFunction|RueckAuf))").replace(alt, "(:4 (CallFunction|EinstellungenAuf))")
+    assert "EinstellungenAuf" in best and "LadenAuf" in best and "RueckAuf" in best
+    schreiben(graph_neu(b, "Bestaetigen"), best)
+    meine.append(P_MAIN)
+    kompilieren(P_MAIN)
+    # Pause: Einstellungen -> Ash-Fenster im eigenen Fenster-Platz
+    b = unreal.load_asset(P_PAUSE)
+    alt = "(:4 (Class|WPauseMenu|OptionsClick :self pm))"
+    assert alt in P_BEST
+    auf = '''(bind w4 (UserInterface|CreateWidget "/Game/Ash/UI/Menus/WBP_AshSettings.WBP_AshSettings_C" (Widget|GetOwningPlayer))) (bind s4 (Widget|AddChildtoOverlay ({V5}Fenster) w4)) (Layout|OverlaySlot|SetHorizontalAlignment s4 "HAlign_Fill") (Layout|OverlaySlot|SetVerticalAlignment s4 "VAlign_Fill")'''.replace("{V5}", V5)
+    schreiben(graph_neu(b, "Bestaetigen"), P_BEST.replace(alt, f"(:4 {auf})"))
+    meine.append(P_PAUSE)
+    kompilieren(P_PAUSE)
+    speichern()
