@@ -4,7 +4,7 @@ Ablauf in fester Reihenfolge. Urteile: passt / falsch / später. Punkte 8 und 17
 
 | Nr. | Ort | So geht's | Erwartet |
 |---|---|---|---|
-| 1 | Spielstart | Spiel starten (gepackt oder Standalone). | Ladebild füllt den Schirm, unten ein weicher dunkler Verlauf mit deutschem Tipp, unten rechts das Siegel dreht sich. Keine Engine-Meldung oben links. Danach das Ash-Hauptmenü. |
+| 1 | Spielstart | Spiel starten (gepackt oder Standalone). | Ladebild füllt den Schirm und wechselt zwischen 6 Bildern (Wald, Archiv, Gebirge, Dorf, Moor, Winter), unten ein weicher dunkler Verlauf mit deutschem Tipp, unten rechts das Siegel dreht sich. Keine Engine-Meldung oben links. Danach das Ash-Hauptmenü. |
 | 2 | Hauptmenü | Mit der Maus über die Einträge fahren und klicken. | Band links, Siegelbild driftet langsam, Einträge in Cinzel, unter „Weiterspielen“ Ort und Datum. Keine Tasten-Kästchen. Unten rechts dein Steam-Bild und Steam-Name. |
 | 3 | Einstellungen | Hauptmenü → Einstellungen, Reiter durchklicken, unter „Spiel“ einen Wert ändern. | Sieben Reiter, deutsche Zeilen, Erklärung rechts mit „Standard: …“; „Über“ zeigt die Namensnennungen. |
 | 4 | Neustart | Spiel ganz beenden, neu starten, Einstellungen öffnen. | Der geänderte Wert steht noch. |
