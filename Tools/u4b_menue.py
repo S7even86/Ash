@@ -5839,7 +5839,12 @@ K_BAUEN = "(fn PinsBauenK ()\n" + f"""  (Variables|Default|SetZaehler 0)
     (CallFunction|PinNeuK :Art {art} :Ziel a :Ort (Transformation|GetActorLocation a) :Name "{n}"))""" for k, art, n in K_ORTE) + f"""
   (bind k (Actor|GetComponentbyClass (Widget|GetOwningPlayer) "/Game/Ash/Core/Components/BPC_AshEinstellungen.BPC_AshEinstellungen_C"))
   (if (Class|BPCAshEinstellungen|GetHatGrab :self k)
-    (CallFunction|PinNeuK :Art 3 :Ort (Class|BPCAshEinstellungen|GetGrabOrt :self k) :Name "Grab"))
+    (CallFunction|PinNeuK :Art 3 :Ort (Class|BPCAshEinstellungen|GetGrabOrt :self k) :Name "Grab")
+    (if (Utilities|Array|Get(acopy) (Variables|Default|GetSichtbar) 3)   ; Grab ist wichtiger: zuoberst über Markern und Orten
+      (bind gp (Utilities|Array|Get(acopy) (Variables|Default|GetPinListe) (- (Variables|Default|GetZaehler) 1)))
+      (bind gs (Widget|AddChildtoOverlay ({VB}AshPins) gp))
+      (Layout|OverlaySlot|SetHorizontalAlignment gs "HAlign_Center")
+      (Layout|OverlaySlot|SetVerticalAlignment gs "VAlign_Center")))
   (bind ps (Class|GameStateBase|GetPlayerArray (Game|GetGameState)))
   (for i (range (Utilities|Array|Length ps))
     (bind st (Utilities|Array|Get(acopy) ps i))
@@ -6360,7 +6365,7 @@ if ABSCHNITT == "s10n_kamera":
     assert len(kam) == 1 and "BP_NPC_Trader" in kam[0].get_path_name(), [k.get_path_name() for k in kam]
     kam[0].modify()
     kam[0].set_editor_property("relative_location", unreal.Vector(141.4, 0.0, 62.5))
-    kam[0].set_editor_property("relative_rotation", unreal.Rotator(roll=0.0, pitch=0.0, yaw=-164.3))
+    kam[0].set_editor_property("relative_rotation", unreal.Rotator(roll=0.0, pitch=0.0, yaw=-159.3))   # 08.11.: weiter links, Kopf frei neben dem Laden
     print(TAG, "Laden-Kamera", kam[0].get_editor_property("relative_location"), kam[0].get_editor_property("relative_rotation"))
     meine.append(P_TRADER)
     kompilieren(P_TRADER)
@@ -6387,4 +6392,308 @@ if ABSCHNITT == "s10n_mitte":
     print(TAG, "Spalten", [hb.get_child_at(i).get_name() for i in range(hb.get_children_count())])
     meine.append(P_SHOP)
     kompilieren(P_SHOP)
+    speichern()
+
+# Überwacher-Liste Händler: Kaufen kostet -> rot mit „−“, Verkaufen bringt -> grün mit „+“ (Paket hatte es umgekehrt).
+# Tauscht in allen Auswahl-Knoten von W_Shop_Item die beiden Paketfarben und setzt „−“ vor den Kaufpreis.
+if ABSCHNITT == "s10n_farben":
+    GRUEN_P, ROT_P = "(R=0.099711,G=0.500000,B=0.094285,A=1.000000)", "(R=1.000000,G=0.300015,B=0.270164,A=1.000000)"
+    b = unreal.load_asset(P_SHOPI)
+    g = BT.get_graph(b, "EventGraph")
+    n_tausch = 0
+    tauschen = f'(select (Variables|Default|GetPurchase) "{GRUEN_P}"' in str(BT.read_graph_dsl(g))   # noch Paket-Reihenfolge?
+    for ni in BT.get_node_infos(BT.find_nodes(g, "")):
+        for p_ in ni.input_pins:
+            v = str(getattr(p_, "value", ""))
+            if v.endswith('"{price} Münzen")'):
+                BT.set_pin_value(p_.pin_id, v.replace('"{price} Münzen")', '"−{price} Münzen")'))
+                print(TAG, "Kaufpreis mit Minus")
+        if str(ni.type_id) != "Utilities|Select":
+            continue
+        opt = [p_ for p_ in ni.input_pins if str(p_.name).startswith("Option")]
+        werte = [str(getattr(p_, "value", "")) for p_ in opt]
+        if tauschen and len(opt) == 2 and sorted(werte) == sorted([GRUEN_P, ROT_P]):
+            BT.set_pin_value(opt[0].pin_id, werte[1])
+            BT.set_pin_value(opt[1].pin_id, werte[0])
+            n_tausch += 1
+        for p_ in opt:
+            v = str(getattr(p_, "value", ""))
+            if v.endswith('"{price} Münzen")'):
+                BT.set_pin_value(p_.pin_id, v.replace('"{price} Münzen")', '"−{price} Münzen")'))
+                print(TAG, "Kaufpreis mit Minus")
+    print(TAG, "Farben getauscht", n_tausch)
+    assert n_tausch >= 1 or not tauschen
+    meine.append(P_SHOPI)
+    kompilieren(P_SHOPI)
+    speichern()
+
+
+# Überwacher 08.11.: Grab lag unter dem eigenen Marker -> Grab-Punkt beim Aufbau ans Ende der Punkt-Ebene (zuoberst)
+if ABSCHNITT == "s9n_grab_oben":
+    b = unreal.load_asset(P_BIG)
+    schreiben(graph_neu(b, "PinsBauenK"), K_BAUEN)
+    meine.append(P_BIG)
+    kompilieren(P_BIG)
+    speichern()
+
+
+# ===================== Nacharbeit Schritt 10b: Raster mit Rucksack-Fächern, Ash-Rahmen, Münz-Symbol, Gewicht =====================
+# Vorlage „Handeln mit Korb“ (S7even 05.11.), Reihenfolge nach S7even 08.11. „Korb in der Mitte“: Kaufen | Korb | Verkaufen.
+# Die Paket-Listen BuyList/SellList bleiben (unsichtbar) und werden vom Paket gefüllt; RasterK hängt ihre Einträge im Takt
+# in die 5er-Raster um und schaltet sie auf Fach-Ansicht (FachK). Paket-Logik bleibt unberührt. Korb-Posten bleiben Zeilen.
+FACH = 92                                  # Rucksack-Fach W_ItemSlot (SizeBox_34)
+RASTER_B = 5 * (FACH + 4) + 16             # 5 Spalten + Rand + Rollbalken
+MUENZE = "/Game/Ash/UI/Icons/T_AshIcon_UI_Muenze"
+UGP = "/Script/UMG.UniformGridPanel"
+F_ROT, F_GRUEN = "(R=1.000000,G=0.300015,B=0.270164,A=1.000000)", "(R=0.099711,G=0.500000,B=0.094285,A=1.000000)"
+I_FACH = f"""(fn FachK ()
+  (Widget|SetVisibility ({VI}HorizontalBox_46) "Collapsed")
+  (Widget|RemovefromParent ({VI}TextBlock_194))
+  (Widget|SetVisibility ({VI}Fach) "HitTestInvisible")
+  (bind (gueltig daten) (InventorySystem|GetItemDatafromID (Variables|Default|GetItemID)))
+  (bind (dn dd dm dt ikon) (Utilities|Struct|BreakSInventoryItemData daten))
+  (Appearance|SetBrushFromSoftTexture ({VI}FachBild) ikon)
+  (Widget|SetText(Text) ({VI}FachPreis) (Utilities|Text|ToText(String) (Utilities|String|Append (select (Variables|Default|GetPurchase) "−" "+") (Utilities|String|ToString(Integer) (Variables|Default|GetPrice)))))
+  (if (Variables|Default|GetPurchase)
+    (Class|Text|SetColorandOpacity :self ({VI}FachPreis) :ColorAndOpacity (Utilities|Struct|MakeSlateColor :SpecifiedColor "{F_ROT}" :ColorUseRule "UseColor_Specified"))
+    (else
+      (Class|Text|SetColorandOpacity :self ({VI}FachPreis) :ColorAndOpacity (Utilities|Struct|MakeSlateColor :SpecifiedColor "{F_GRUEN}" :ColorUseRule "UseColor_Specified"))))
+  (if (> (Variables|Default|GetAmount) 1)
+    (Widget|SetText(Text) ({VI}FachMenge) (Utilities|Text|ToText(String) (Utilities|String|Append "×" (Utilities|String|ToString(Integer) (Variables|Default|GetAmount)))))
+    (else
+      (Widget|SetText(Text) ({VI}FachMenge) (Utilities|Text|ToText(String) "")))))"""
+
+
+def _umhaengen(liste, raster, nvar):
+    return f"""  (bind {liste} ({VS}{liste}))
+  (if (> (Widget|Panel|GetChildrenCount {liste}) 0)
+    (Widget|Panel|ClearChildren ({VS}{raster}))
+    (Variables|Default|Set{nvar} (Widget|Panel|GetChildrenCount {liste}))
+    (for k (range (Variables|Default|Get{nvar}))
+      (bind w (Utilities|Casting|CastToW_Shop_Item :Object (Widget|Panel|GetChildAt {liste} 0))
+        (:then
+          (Widget|AddChildtoUniformGrid ({VS}{raster}) w (/ k 5) (- k (* (/ k 5) 5)))
+          (Class|WShopItem|FachK :self w))
+        (:CastFailed
+          (Widget|RemovefromParent (Widget|Panel|GetChildAt {liste} 0))))))"""
+
+
+S_RASTER = "(fn RasterK ()\n" + _umhaengen("BuyList", "KaufRaster", "KaufN") + "\n" + _umhaengen("SellList", "VerkaufRaster", "VerkaufN") + ")"
+S_TICK = """(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (CallFunction|RasterK))"""
+S_INV = "(Class|BFLShortcuts|GetInventoryComponent (Game|GetPlayerController 0))"
+S_GEWICHT = f"""
+  (Widget|SetText(Text) ({VS}VerkaufInfo) (Utilities|Text|ToText(String) (Utilities|String|Append "Gewicht " (Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Float|Round (Class|BPCMasterInventoryComponent|GetWeight :self {S_INV}))) (Utilities|String|Append " / " (Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Float|Round (Class|BPCMasterInventoryComponent|GetMaximumWeight :self {S_INV}))) " kg"))))))
+  (Widget|SetText(Text) ({VS}VerkaufMuenzen) (Utilities|Text|ToText(String) (Utilities|String|ToString(Integer) {S_MUENZEN}))))"""
+S_ZEIGEN2 = S_ZEIGEN[:-1] + S_GEWICHT
+
+if ABSCHNITT == "s10n_raster":
+    # Eintrag: Fach-Ansicht (Rucksack-Fach mit Bild, Menge, Preis und Münz-Symbol)
+    bi = P_SHOPI
+    unreal.load_asset(bi)
+    if not w_(bi, "Fach"):
+        fa = add(bi, C["SizeBox"], "Fach", "VerticalBox_0", 0)
+        fa.set_width_override(FACH)
+        fa.set_height_override(FACH)
+        fa.set_editor_property("visibility", unreal.SlateVisibility.COLLAPSED)
+        ov = add(bi, C["Overlay"], "FachFlaeche", "Fach")
+        fb = add(bi, C["Image"], "FachBild", "FachFlaeche")
+        fb.set_editor_property("brush", brush(size=(58, 58)))
+        slot(fb, h="CENTER", v="CENTER")
+        fm = add(bi, C["TextBlock"], "FachMenge", "FachFlaeche")
+        text(fm, "", font("F_AshSourceSans", "SemiBold", 12), lin("#ECE4D2"))
+        slot(fm, pad=(6, 4, 0, 0), h="LEFT", v="TOP")
+        fz = add(bi, C["HorizontalBox"], "FachPreisZeile", "FachFlaeche")
+        slot(fz, pad=(0, 0, 6, 4), h="RIGHT", v="BOTTOM")
+        fp = add(bi, C["TextBlock"], "FachPreis", "FachPreisZeile")
+        text(fp, "", font("F_AshOswald", "Regular", 14), lin("#ECE4D2"))
+        slot(fp, v="CENTER")
+        fmz = add(bi, C["Image"], "FachMuenze", "FachPreisZeile")
+        fmz.set_editor_property("brush", brush(MUENZE, (14, 14)))
+        slot(fmz, pad=(3, 0, 0, 0), v="CENTER")
+    w_(bi, "FachMuenze").set_editor_property("brush", brush(MUENZE, (14, 14)))
+    for n in ("Fach", "FachBild", "FachMenge", "FachPreis", "HorizontalBox_46", "TextBlock_194"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bi)), widget=ref(f"{bp_pfad(bi)}:WidgetTree.{n}"), bIsVariable=True)
+    b_i = unreal.load_asset(bi)
+    graph_neu(b_i, "FachK")
+    BT.compile_blueprint(b_i, True)
+    schreiben(BT.get_graph(b_i, "FachK"), I_FACH)
+    meine.append(bi)
+    kompilieren(bi)
+    # Laden: je Spalte ein Ash-Fensterrahmen, Raster statt Listen
+    bp = P_SHOP
+    unreal.load_asset(bp)
+    for spalte, sb, liste, box, scroll, raster in (("VerticalBox", "SizeBox_0", "BuyList", "KaufBox", "KaufScroll", "KaufRaster"),
+                                                  ("VerticalBox_0", "SizeBox_1", "SellList", "VerkaufBox", "VerkaufScroll", "VerkaufRaster")):
+        w_(bp, sb).set_editor_property("visibility", unreal.SlateVisibility.COLLAPSED)   # Paket-Liste bleibt als Quelle
+        if not w_(bp, raster):
+            bx = add(bp, C["SizeBox"], box, spalte)
+            sc = add(bp, C["ScrollBox"], scroll, box)
+            add(bp, UGP, raster, scroll)
+        bx = w_(bp, box)
+        bx.set_width_override(RASTER_B)
+        bx.set_height_override(640)
+        rg = w_(bp, raster)
+        rg.set_editor_property("slot_padding", unreal.Margin(2, 2, 2, 2))
+        rg.set_editor_property("min_desired_slot_width", FACH + 4)
+        rg.set_editor_property("min_desired_slot_height", FACH + 4)
+        slot(rg, h="LEFT")   # sonst verteilt das Raster wenige Fächer über die ganze Breite
+    if not w_(bp, "VerkaufFuss"):
+        vf = add(bp, C["HorizontalBox"], "VerkaufFuss", "VerticalBox_0")
+        slot(vf, pad=(4, 8, 4, 0))
+        vi = add(bp, C["TextBlock"], "VerkaufInfo", "VerkaufFuss")
+        text(vi, "Gewicht – / – kg", font("F_AshSourceSans", "Regular", 14), lin("#B5AB97"))
+        slot(vi, v="CENTER", fill=True)
+        vm = add(bp, C["TextBlock"], "VerkaufMuenzen", "VerkaufFuss")
+        text(vm, "0", font("F_AshOswald", "Regular", 15), lin("#E6C784"))
+        slot(vm, v="CENTER")
+        mz = add(bp, C["Image"], "VerkaufMuenze", "VerkaufFuss")
+        mz.set_editor_property("brush", brush(MUENZE, (16, 16)))
+        slot(mz, pad=(4, 0, 0, 0), v="CENTER")
+    for spalte, rahmen, titel in (("VerticalBox", "KaufRahmen", "Kaufen"), ("KorbSpalte", "KorbRahmen", "Korb"), ("VerticalBox_0", "VerkaufRahmen", "Verkaufen")):
+        if not w_(bp, rahmen):
+            add(bp, f"{bp_pfad(P_FRAME)}_C", rahmen, "HorizontalBox_0")
+            hülle = "SizeBox" if rahmen == "KorbRahmen" else "VerticalBox"
+            reg("SetNamedSlotContent", widgetBlueprint=ref(bp_pfad(bp)), hostWidget=ref(f"{bp_pfad(bp)}:WidgetTree.{rahmen}"),
+                slotName="Inhalt", widgetClass=ref(C[hülle]), widgetName=rahmen + "Inhalt")
+            reg("MoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{spalte}"),
+                newParent=ref(f"{bp_pfad(bp)}:WidgetTree.{rahmen}Inhalt"), childIndex=0)
+        r = w_(bp, rahmen)
+        r.set_editor_property("Titel", unreal.Text(titel))
+        slot(r, pad=(0, 0, 0 if rahmen == "VerkaufRahmen" else 16, 0), v="FILL", fill=False)
+    w_(bp, "KorbRahmenInhalt").set_width_override(340)
+    w_(bp, "VerkaufMuenze").set_editor_property("brush", brush(MUENZE, (16, 16)))
+    w_(bp, "KorbKasten").set_editor_property("background", brush(draw="NO_DRAW_TYPE"))   # Rahmen kommt vom Fenster, kein Doppelrand
+    w_(bp, "KorbKasten").set_editor_property("padding", unreal.Margin(0, 0, 0, 0))
+    w_(bp, "Border_368").set_editor_property("visibility", unreal.SlateVisibility.COLLAPSED)   # Münzen stehen unter dem Rucksack; Schnellleiste frei
+    w_(bp, "HaendlerOrt").set_editor_property("wrap_text_at", 140)   # Ortszeile bricht um statt in den Kaufen-Rahmen zu laufen
+    for n in ("SellHeader", "SellHeader_1", "KorbKopf"):     # Titel steht jetzt im Rahmen
+        w_(bp, n).set_editor_property("visibility", unreal.SlateVisibility.COLLAPSED)
+    for n in ("KaufRaster", "VerkaufRaster", "VerkaufInfo", "VerkaufMuenzen", "BuyList", "SellList"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    b = unreal.load_asset(bp)
+    variable(bp, "KaufN", "int")
+    variable(bp, "VerkaufN", "int")
+    graph_neu(b, "RasterK")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "RasterK"), S_RASTER)
+    schreiben(graph_neu(b, "KorbZeigenK"), S_ZEIGEN2)
+    eg = BT.get_graph(b, "EventGraph")
+    if "EventTick" not in str(BT.read_graph_dsl(eg)):
+        schreiben(eg, S_TICK)
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
+
+
+# ===================== Nacharbeit Schritt 10c: „Wie viele?“ bei Stapeln =====================
+# Klick auf ein Fach: liegt mehr als eins (Verkauf: im Rucksack; Kauf: so oft die Münzen reichen), fragt ein Schieber oben im Korb
+# „Wie viele?“. Ein Posten trägt Anzahl und Gesamtpreis; „Handel abschließen“ handelt jeden Posten Anzahl-mal (Paket-Ereignisse).
+SL = "Class|Slider|"
+S_INKORB2 = f"""(fn InKorbK (Eintrag)
+  (bind inv {S_INV})
+  (if (Class|WShopItem|GetPurchase :self Eintrag)
+    (Variables|Default|SetWahlMax (/ {S_MUENZEN} (Class|WShopItem|GetPrice :self Eintrag)))
+    (else
+      (Variables|Default|SetWahlMax (Default|FindItemAmount inv (Class|WShopItem|GetItemID :self Eintrag)))))
+  (if (> (Variables|Default|GetWahlMax) 1)
+    (Variables|Default|SetWahlEintrag Eintrag)
+    ({SL}SetMinValue :self ({VS}WieVieleSchieber) :MinValue 1.0)
+    ({SL}SetMaxValue :self ({VS}WieVieleSchieber) :MaxValue (Math|Conversions|ToFloat(Integer) (Variables|Default|GetWahlMax)))
+    ({SL}SetStepSize :self ({VS}WieVieleSchieber) :StepSize 1.0)
+    ({SL}SetValue :self ({VS}WieVieleSchieber) :Value 1.0)
+    (Widget|SetVisibility ({VS}WieViele) "Visible")
+    (else
+      (CallFunction|PostenNeuK :Eintrag Eintrag :Anzahl 1))))"""
+S_POSTEN = f"""(fn PostenNeuK (Eintrag Anzahl)
+  (bind w (UserInterface|CreateWidget "/Game/Ash/UI/W_Shop_Item.W_Shop_Item_C" (Widget|GetOwningPlayer)))
+  (Class|WShopItem|SetItemID (Class|WShopItem|GetItemID :self Eintrag) :self w)
+  (Class|WShopItem|SetAmount (Class|WShopItem|GetAmount :self Eintrag) :self w)
+  (Class|WShopItem|SetPrice (* (Class|WShopItem|GetPrice :self Eintrag) Anzahl) :self w)
+  (Class|WShopItem|SetPurchase (Class|WShopItem|GetPurchase :self Eintrag) :self w)
+  (Class|WShopItem|SetShopWidgetReference self :self w)
+  (Class|WShopItem|SetImKorb true :self w)
+  (Class|WShopItem|SetAnzahl Anzahl :self w)
+  (Widget|Panel|AddChild ({VS}KorbListe) w)
+  (CallFunction|KorbZeigenK))"""
+S_WAHL_OK = """(fn WahlOkK ()
+  (Widget|SetVisibility ({VS}WieViele) "Collapsed")
+  (CallFunction|PostenNeuK :Eintrag (Variables|Default|GetWahlEintrag) :Anzahl (Math|Float|Round (Class|Slider|GetValue :self ({VS}WieVieleSchieber)))))""".replace("{VS}", VS)
+S_WAHL_ZAHL = f"""
+  (if (Widget|IsVisible ({VS}WieViele))
+    (Widget|SetText(Text) ({VS}WieVieleZahl) (Utilities|Text|ToText(String) (Utilities|String|Append "× " (Utilities|String|ToString(Integer) (Math|Float|Round ({SL}GetValue :self ({VS}WieVieleSchieber))))))))"""
+S_RASTER2 = S_RASTER[:-1] + S_WAHL_ZAHL + ")"
+S_ABSCHLUSS2 = S_ABSCHLUSS.replace("""            (Class|WShopItem|HandelnK :self p))""", """            (for j (range (Class|WShopItem|GetAnzahl :self p))
+              (Class|WShopItem|HandelnK :self p)))""")
+assert S_ABSCHLUSS2 != S_ABSCHLUSS
+S_MAUS2 = S_MAUS.replace("""      (else
+        {U}))))""".replace("{U}", U), """      (elif (Widget|IsHovered ({VS}WieVieleOk))
+        (CallFunction|WahlOkK)
+        {H}
+        (elif (Widget|IsHovered ({VS}WieVieleNein))
+          (Widget|SetVisibility ({VS}WieViele) "Collapsed")
+          {H}
+          (else
+            {U}))))))""".replace("{VS}", VS).replace("{H}", H).replace("{U}", U))
+assert S_MAUS2 != S_MAUS
+# Posten zeigt die Gesamtmenge hinter dem Namen (der Paket-Aufbau setzt den Namen beim Erzeugen, daher im Takt)
+I_TICK = """(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (if (Variables|Default|GetImKorb)
+    (bind st (* (Variables|Default|GetAmount) (Variables|Default|GetAnzahl)))
+    (if (> st 1)
+      (bind (gueltig daten) (InventorySystem|GetItemDatafromID (Variables|Default|GetItemID)))
+      (bind dn (Utilities|Struct|BreakSInventoryItemData daten))
+      (Widget|SetText(Text) (Variables|W_Shop_Item|GetItemName) (Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|ToString(Name) dn) (Utilities|String|Append " ×" (Utilities|String|ToString(Integer) st))))))))"""
+
+if ABSCHNITT == "s10n_wieviele":
+    bi = P_SHOPI
+    variable(bi, "Anzahl", "int")
+    b_i = unreal.load_asset(bi)
+    eg = BT.get_graph(b_i, "EventGraph")
+    if "EventTick" not in str(BT.read_graph_dsl(eg)):
+        schreiben(eg, I_TICK)
+    meine.append(bi)
+    kompilieren(bi)
+    bp = P_SHOP
+    unreal.load_asset(bp)
+    if not w_(bp, "WieViele"):
+        wv = add(bp, C["Border"], "WieViele", "KorbSpalte", 0)
+        wv.set_editor_property("background", kasten_brush())
+        wv.set_editor_property("padding", unreal.Margin(10, 8, 10, 10))
+        wv.set_editor_property("visibility", unreal.SlateVisibility.COLLAPSED)
+        slot(wv, pad=(0, 0, 0, 8))
+        wi = add(bp, C["VerticalBox"], "WieVieleInnen", "WieViele")
+        wt = add(bp, C["TextBlock"], "WieVieleTitel", "WieVieleInnen")
+        text(wt, "Wie viele?", font("F_AshCinzel", "Medium", 15, 80), lin("#E6C784"), upper=True)
+        wz = add(bp, C["HorizontalBox"], "WieVieleZeile", "WieVieleInnen")
+        slot(wz, pad=(0, 6, 0, 0))
+        ws = add(bp, "/Script/UMG.Slider", "WieVieleSchieber", "WieVieleZeile")
+        slot(ws, v="CENTER", fill=True)
+        wn = add(bp, C["TextBlock"], "WieVieleZahl", "WieVieleZeile")
+        text(wn, "× 1", font("F_AshOswald", "Regular", 16), lin("#ECE4D2"))
+        slot(wn, pad=(10, 0, 0, 0), v="CENTER")
+        wk = add(bp, C["HorizontalBox"], "WieVieleKnoepfe", "WieVieleInnen")
+        slot(wk, pad=(0, 8, 0, 0))
+        feld(bp, "WieVieleOk", "WieVieleKnoepfe", "In den Korb", "", haupt=True)
+        feld(bp, "WieVieleNein", "WieVieleKnoepfe", "Abbrechen", "")
+        slot(w_(bp, "WieVieleNein"), pad=(8, 0, 0, 0))
+    ws = w_(bp, "WieVieleSchieber")
+    ws.set_editor_property("slider_bar_color", lin("#5A5144"))
+    ws.set_editor_property("slider_handle_color", lin("#E6C784"))
+    for n in ("WieViele", "WieVieleSchieber", "WieVieleZahl", "WieVieleOk", "WieVieleNein"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    b = unreal.load_asset(bp)
+    variable(bp, "WahlMax", "int")
+    if "WahlEintrag" not in BT.list_variables(b):
+        BT.add_object_variable(b, "WahlEintrag", unreal.load_asset(P_SHOPI).generated_class())
+    g = graph_neu(b, "PostenNeuK")
+    if "Eintrag" not in str(BT.read_graph_dsl(g)):
+        BT.add_object_function_param(g, "Eintrag", unreal.load_asset(P_SHOPI).generated_class(), True)
+        BT.add_function_param(g, "Anzahl", "int", True)
+    graph_neu(b, "WahlOkK")
+    BT.compile_blueprint(b, True)
+    for gn, code in (("PostenNeuK", S_POSTEN), ("WahlOkK", S_WAHL_OK), ("InKorbK", S_INKORB2), ("AbschliessenK", S_ABSCHLUSS2), ("RasterK", S_RASTER2), ("OnMouseButtonDown", S_MAUS2)):
+        schreiben(graph_neu(b, gn), code)
+    meine.append(bp)
+    kompilieren(bp)
     speichern()
