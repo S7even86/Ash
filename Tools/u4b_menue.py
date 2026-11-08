@@ -3369,7 +3369,7 @@ W_TAKT = f"""(fn Takt (Dt)
         (for i (range (Utilities|Array|Length ps))
           (bind st (Utilities|Array|Get(acopy) ps i))
           (bind p (PlayerState|GetPawn st))
-          (bind n (CallFunction|AnzeigeName :Roh (PlayerState|GetPlayerName st)))
+          (bind n (Utilities|String|Append (Utilities|String|Append (Game|GetCurrentLevelName true) "|") (CallFunction|AnzeigeName :Roh (PlayerState|GetPlayerName st))))   ; je Karte: Testkarte und Welt teilen sich sonst den Standard-Spielstand
           (Utilities|IsValid p
             (:"Is Valid"
               (if (Utilities|Array|ContainsItem (Variables|Default|GetGesetzt) n)
@@ -3636,6 +3636,7 @@ N_DAUER = f"""(fn Dauer (Sek)
         (else
           (return {ap('(Utilities|String|ToString(Integer) m)', '" min"')}))))))"""
 # Zeile der Liste: „Tag 3 · 19:40 · Aschtal“ (alte Stände „– · Aschtal“); Hauptmenü: „Weltname · Tag 3, 19:40“
+# „New Save Game“ ist die Paket-Standardwelt DefaultServerSave (nur wenn im Editor eine Karte direkt startet): als „Testwelt“ zeigen.
 N_ZEILE_ROW = f"""(fn StandZeile (Daten)
   (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData Daten))
   (bind ort (CallFunction|OrtName :Level lv))
@@ -3649,14 +3650,14 @@ N_ZEILE_MAIN = f"""(fn StandZeile (Daten)
   (bind ort (CallFunction|OrtName :Level lv))
   (bind tu (CallFunction|TagUhr :Sv (CallFunction|StandLaden :Key (Variables|Default|GetStandName)) :Komma true))
   (if (Utilities|String|IsEmpty tu)
-    (return {ap('(Utilities|String|ToString(Name) sn)', '" · "', 'ort')})
+    (return {ap('(select (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Name) sn) "New Save Game") "Testwelt" (Utilities|String|ToString(Name) sn))', '" · "', 'ort')})
     (else
-      (return {ap('(Utilities|String|ToString(Name) sn)', '" · "', 'tu')}))))"""
+      (return {ap('(select (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Name) sn) "New Save Game") "Testwelt" (Utilities|String|ToString(Name) sn))', '" · "', 'tu')}))))"""
 N_ROW_SETZEN = f"""(fn Setzen (NeuKey NeuDaten)
   (Variables|Default|SetKey NeuKey)
   (Variables|Default|SetDaten NeuDaten)
   (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData NeuDaten))
-  (Widget|SetText(Text) (Variables|WBP_AshSaveRow|GetWelt) (Utilities|Text|ToText(Name) sn))
+  (Widget|SetText(Text) (Variables|WBP_AshSaveRow|GetWelt) (Utilities|Text|ToText(String) (select (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Name) sn) "New Save Game") "Testwelt" (Utilities|String|ToString(Name) sn))))
   (Widget|SetText(Text) (Variables|WBP_AshSaveRow|GetInfo) (Utilities|Text|ToText(String) (CallFunction|StandZeile :Daten NeuDaten)))
   (bind he (CallFunction|HerkunftText :Sv (CallFunction|StandLaden :Key NeuKey)))
   (Widget|SetText(Text) (Variables|WBP_AshSaveRow|GetHerkunft) (Utilities|Text|ToText(String) he))
@@ -3681,7 +3682,7 @@ N_DETAIL = f"""(fn Detail ()
       (bind (d g) (Utilities|Map|Find {GETSAVES} key))
       (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData d))
       (bind sv (CallFunction|StandLaden :Key key))
-      (Widget|SetText(Text) ({V}DWelt) (Utilities|Text|ToText(Name) sn))
+      (Widget|SetText(Text) ({V}DWelt) (Utilities|Text|ToText(String) (select (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Name) sn) "New Save Game") "Testwelt" (Utilities|String|ToString(Name) sn))))
       (Widget|SetText(Text) ({V}DZeile) (Utilities|Text|ToText(String) (CallFunction|StandZeile :Daten d)))
       (Widget|SetText(Text) ({V}WGespeichert) (Utilities|Text|ToText(String) {ap('(CallFunction|Datum :Zeit lp)', '" · "', '(CallFunction|HerkunftText :Sv sv)')}))
       (if (Utilities|String|EqualExactly(String) lv "L_AshWorld")
@@ -5144,4 +5145,278 @@ if ABSCHNITT == "s8n_siegel":
   (CallFunction|SiegelFolgen))""")
     meine.append(bp)
     kompilieren(bp)
+    speichern()
+
+
+# ===================== Nacharbeit Schritt 7 Teil 2: Menüs nur Klicken (S7even 08.11.) =====================
+# Tasten-Kästchen an Einträgen und Knöpfen sowie die Tastenzeile unten aus; Tastatur bleibt bedienbar.
+if ABSCHNITT == "s7v_tasten":
+    for bp in (f"{MENUS}/WBP_AshMainMenu", f"{MENUS}/WBP_AshPauseMenu", P_LAGER,   # Menü-Fenster: nur die Knopf-Kästchen
+               P_COOP, f"{MENUS}/WBP_AshSaveWindow", f"{MENUS}/WBP_AshSettings"):
+        for name, klasse, eltern, sicht in baum(bp):
+            w = w_(bp, name)
+            if klasse == "WBP_AshMenuItem_C":
+                if str(w.get_editor_property("TasteZeichen")):
+                    w.set_editor_property("TasteZeichen", unreal.Text(""))
+                    print(TAG, bp.rsplit("/", 1)[1], "Zeichen leer", name)
+            elif (name.startswith("Taste") and eltern == "Unten") or name.endswith("Taste") or (name == "Waehlen") or (name.endswith("Wort") and eltern == "Unten"):
+                if sicht != "COLLAPSED":
+                    vis(w, "COLLAPSED")
+                    print(TAG, bp.rsplit("/", 1)[1], "aus", name, eltern)
+        meine.append(bp)
+        kompilieren(bp)
+    speichern()
+
+
+# Rote Fehlertexte nie im Bild: Minikarte/Großkarte melden „No Map Data Actor“ nur noch ins Log (L_AshLobby hat keine Kartendaten).
+if ABSCHNITT == "s7v_minimap":
+    for bp in ("/Game/Ash/UI/W_Minimap", "/Game/Ash/UI/W_Bigmap"):
+        b = unreal.load_asset(bp)
+        for g in BT.list_graphs(b):
+            for ni in BT.get_node_infos(BT.find_nodes(g, "")):
+                if "PrintString" not in str(ni.type_id):
+                    continue
+                pins = {str(p.name): p for p in ni.input_pins}
+                if "No Map Data" in str(getattr(pins.get("InString"), "value", "")):
+                    BT.set_pin_value(pins["bPrintToScreen"].pin_id, "false")
+                    print(TAG, bp.rsplit("/", 1)[1], g.get_name(), "PrintString nur Log")
+        meine.append(bp)
+        kompilieren(bp)
+    speichern()
+
+
+# Online-Bibliothek: Name und Bild waren Platzhalter („Player“, Paket-Bild). Jetzt Steam-Name/-Bild, sonst Rechner-Name und Ash-Siegel.
+P_ONL = "/Game/Ash/Core/Libraries/BFL_OnlineSystem"
+ONL_NAME = """(fn GetPlayerName (Controller)
+  (bind st (Class|Controller|GetPlayerState :self Controller))
+  (Utilities|IsValid st
+    (:"Is Valid"
+      (bind roh (PlayerState|GetPlayerName st))
+      (bind i (Utilities|String|FindSubstring roh "-" false true -1))
+      (if (and (> i 0) (>= (- (Utilities|String|Len roh) i) 12))   ; ohne Steam: Rechner-Name mit Kennungs-Anhang
+        (if (Pawn|IsLocalController :self Controller)
+          (return (Utilities|Platform|GetPlatformUserName))
+          (else
+            (return (Utilities|String|Left roh i))))
+        (else
+          (return roh))))
+    (:"Is Not Valid"
+      (return "Spieler"))))"""
+ONL_NAME_S = """(fn GetPlayerNameFromString ()
+  (bind n (Online|AdvancedFriends|SteamAPI|GetSteamPersonaName (Online|AdvancedFriends|SteamAPI|CreateSteamIDFromString "")))
+  (return (select (Utilities|String|IsEmpty n) "Spieler" n)))"""
+ONL_ICON = f"""(fn GetPlayerIcon ()
+  (Online|AdvancedFriends|SteamAPI|GetSteamFriendAvatar (Online|AdvancedFriends|SteamAPI|CreateSteamIDFromString "")
+    (:OnSuccess
+      (return _returnvalue))
+    (:AsyncLoading   ; Steam lädt das Bild noch: Siegel, W_LobbyInfo fragt später erneut
+      (return "{MENUS}/T_AshMenuLogo.T_AshMenuLogo"))
+    (:OnFailure
+      (return "{MENUS}/T_AshMenuLogo.T_AshMenuLogo"))))"""
+
+# Kennung war fest „demo“ für alle: Lobby-Plätze fanden immer den ersten Platz (Bereit-Schild beim falschen Spieler),
+# Rauswerfen und Spielerdaten trafen alle. Gastgeber bleibt „demo“ (alte Spielstände laden weiter), Gäste bekommen ihre Netz-Kennung.
+ONL_UID = """(fn GetPlayerUniqueID (Controller)
+  (if (and (Networking|HasAuthority Controller) (Pawn|IsLocalController :self Controller))
+    (return "demo")
+    (else
+      (bind st (Class|Controller|GetPlayerState :self Controller))
+      (Utilities|IsValid st
+        (:"Is Valid"
+          (bind s (Online|AdvancedSessions|UniqueNetId|UniqueNetIdtoString (Online|AdvancedSessions|PlayerInfo|PlayerID|GetUniqueNetIDFromPlayerState st)))
+          (return (select (Utilities|String|IsEmpty s) (PlayerState|GetPlayerName st) s)))
+        (:"Is Not Valid"
+          (return ""))))))"""
+
+if ABSCHNITT == "s7v_online":
+    b = unreal.load_asset(P_ONL)
+    for gn, code in (("Get Player Name", ONL_NAME), ("Get Player Name From String", ONL_NAME_S), ("Get Player Icon", ONL_ICON), ("Get Player Unique ID", ONL_UID)):
+        g = BT.get_graph(b, gn)
+        leeren(g)
+        schreiben(g, code)
+        if gn not in ("Get Player Name", "Get Player Unique ID"):   # Parameter mit Leerzeichen lässt sich in der DSL nicht nennen: Pin von Hand verbinden
+            ns = BT.get_node_infos(BT.find_nodes(g, ""))
+            ein = next(p for n in ns if str(n.type_id).startswith("|Get") for p in n.output_pins if str(p.name) == "Unique ID")
+            ziel = next(p for n in ns if "CreateSteamIDFromString" in str(n.type_id) for p in n.input_pins if str(p.type_id) == "String")
+            BT.connect_pins(ein.pin_id, ziel.pin_id)
+        print(TAG, "zurück", str(BT.read_graph_dsl(BT.get_graph(b, gn))).replace("\n", " ")[:900])
+    meine.append(P_ONL)
+    kompilieren(P_ONL)
+    speichern()
+
+
+# Schild über den Figuren: Steam-Bild groß und nachladen (Steam liefert das Bild oft erst nach einem Moment).
+INFO_BILD = """(fn BildNach ()
+  (bind tex (Class|BFLOnlineSystem|GetPlayerIcon (Variables|Default|GetUniqueID)))   ; Bild setzen: Knoten von Hand (Name doppelt bei Border/Image)
+  (if (< (Variables|Default|GetBildVersuche) 5)
+    (Variables|Default|SetBildVersuche (+ (Variables|Default|GetBildVersuche) 1))
+    (Utilities|Time|SetTimerbyFunctionName self "BildNach" 1.0 false)))"""
+
+if ABSCHNITT == "s7v_lobbyinfo":
+    b = unreal.load_asset(P_ONL)
+    g = BT.get_graph(b, "Get Player Icon")
+    for n in BT.get_node_infos(BT.find_nodes(g, "")):
+        for p in n.input_pins:
+            if str(p.name) == "AvatarSize":
+                BT.set_pin_value(p.pin_id, "SteamAvatar_Large")
+    meine.append(P_ONL)
+    kompilieren(P_ONL)
+    w = unreal.load_asset(P_INFO)
+    variable(P_INFO, "BildVersuche", "int")
+    if "BildNach" not in [x.get_name() for x in BT.list_graphs(w)]:
+        BT.add_function_graph(w, "BildNach")
+    BT.compile_blueprint(w, True)
+    gb = BT.get_graph(w, "BildNach")
+    leeren(gb)
+    schreiben(gb, INFO_BILD)
+    ns = BT.get_node_infos(BT.find_nodes(gb, ""))
+    n1 = next(n for n in ns if str(n.type_id).endswith("|GetPlayerIcon"))   # reine Funktion
+    then1 = next(p for n in ns if str(n.type_id) == "|BildNach" for p in n.output_pins if str(p.name) == "then")
+    weiter = list(then1.connected_pins)[0]
+    ret = next(p for p in n1.output_pins if str(p.type_id).startswith("Texture"))
+    sb = BT.get_node_infos([BT.create_node(gb, "Appearance|SetBrushfromTexture", unreal.IntPoint(400, 200), unreal.Image.static_class())])[0]
+    gv = BT.get_node_infos([BT.create_node(gb, "Variables|W_LobbyInfo|GetPlayerIcon", unreal.IntPoint(200, 300))])[0]
+    sp = {str(p.name): p for p in sb.input_pins}
+    print(TAG, "Pins", list(sp), [str(p.name) for p in gv.output_pins])
+    BT.connect_pins(then1.pin_id, sp["execute"].pin_id)
+    BT.connect_pins(next(p for p in sb.output_pins if str(p.name) == "then").pin_id, weiter)
+    BT.connect_pins(gv.output_pins[0].pin_id, sp["self"].pin_id)
+    BT.connect_pins(ret.pin_id, sp["Texture"].pin_id)
+    eg = BT.get_graph(w, "EventGraph")
+    setz = [n for n in BT.get_node_infos(BT.find_nodes(eg, "")) if "SetBrushFromTexture" in str(n.type_id)][0]
+    aus = next(p for p in setz.output_pins if str(p.name) == "then")
+    if not list(aus.connected_pins):
+        ids = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(eg, "BildNach")]
+        print(TAG, "Typen", ids)
+        ruf = BT.create_node(eg, [i for i in ids if i.endswith("|BildNach")][0], unreal.IntPoint(1400, 0))
+        ri = BT.get_node_infos([ruf])[0]
+        BT.connect_pins(aus.pin_id, next(p for p in ri.input_pins if str(p.name) == "execute").pin_id)
+    meine.append(P_INFO)
+    kompilieren(P_INFO)
+    print(TAG, "EG", str(BT.read_graph_dsl(eg)).replace("\n", " ")[:600])
+    speichern()
+
+
+# Freie Plätze: weißes „+“ wird Ash-Knopf mit „+“ (Cinzel, Gold) und „Freund einladen“ (Oswald); Logik bleibt.
+P_PLUS = "/Game/Ash/UI/Lobby/W_InvitePlusButton"
+if ABSCHNITT == "s7v_plus":
+    bp = P_PLUS
+    btn = w_(bp, "btnInvite")
+    btn.set_editor_property("widget_style", knopf_stil(False))
+    if not w_(bp, "Inhalt"):
+        btn.clear_children()   # alter Text „+“ raus (Knopf nimmt nur ein Kind)
+    vb = add(bp, C["VerticalBox"], "Inhalt", "btnInvite")
+    slot(vb, pad=(18, 8, 18, 10), h="CENTER", v="CENTER")
+    pl = add(bp, C["TextBlock"], "Plus", "Inhalt")
+    text(pl, "+", font("F_AshCinzel", "SemiBold", 34), HELL, shadow=SCHATTEN)
+    slot(pl, h="CENTER")
+    sb = w_(bp, "SizeBox_0")   # war 50 x 50: Text lief heraus
+    sb.set_editor_property("width_override", 190.0)
+    sb.set_editor_property("height_override", 96.0)
+    fe = add(bp, C["TextBlock"], "FreundText", "Inhalt")
+    text(fe, "Freund einladen", font("F_AshOswald", "Regular", 13, 60), lin("#ECE4D2"), upper=True, shadow=SCHATTEN)
+    slot(fe, h="CENTER")
+    for e in baum(bp):
+        print(TAG, e)
+    meine.append(bp)
+    kompilieren(bp)
+    # Lobby-Platz: Einladungs-Widget in natürlicher Größe zeichnen (war fest 50 x 50)
+    pod = unreal.load_asset("/Game/Ash/Core/BP_LobbyPod")
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    for h in sds.k2_gather_subobject_data_for_blueprint(pod):
+        o = unreal.SubobjectDataBlueprintFunctionLibrary.get_object(sds.k2_find_subobject_data_from_handle(h))
+        if isinstance(o, unreal.WidgetComponent) and o.get_name().startswith("Invite"):
+            o.set_editor_property("draw_at_desired_size", True)
+    meine.append("/Game/Ash/Core/BP_LobbyPod")
+    kompilieren("/Game/Ash/Core/BP_LobbyPod")
+    speichern()
+
+
+# L_AshLobby: neuzeitliche Requisiten (Waffen, Munition, Militärkisten, Autowracks, Strommasten, Müll, Buggy) ausblenden.
+# Nur ausgeblendet und in den Ordner „Ausgeblendet_Neuzeit“ gelegt, nichts gelöscht; Lagerfeuer, Häuser, Holz und Werkzeug bleiben.
+NEUZEIT = ("SM_AK47", "SM_AmmoCrate", "SM_CarRuin", "SM_Dumpster", "SM_ElectricColumn", "SM_FuelTank", "SM_GasCanister",
+           "SM_GreaseGun", "SM_LootCrate", "SM_MilitaryTent", "SM_OilBarrel", "SM_Parachute", "SM_PistolBullet",
+           "SM_PistolMagazine", "SM_RustyTransformator", "SM_Scope_4X", "SM_TrashCan", "SM_TrashPile", "SM_WoodenMilitaryBox",
+           "SM_Bandage")
+NEUZEIT_LABEL = ("SK_Buggy", "SK_Scar", "SK_Colt", "SK_Glock", "SM_MagazineItem", "SM_RifleAmmo", "SM_SniperAmmo",
+                 "P_ExhaustSmoke", "Engine_Speed")
+if ABSCHNITT == "s7v_requisiten":
+    unreal.EditorLoadingAndSavingUtils.load_map("/Game/Ash/World/Maps/L_AshLobby")
+    n = 0
+    for a in unreal.EditorLevelLibrary.get_all_level_actors():
+        m = ""
+        for comp in a.get_components_by_class(unreal.StaticMeshComponent):
+            sm = comp.get_editor_property("static_mesh")
+            if sm:
+                m = sm.get_name()
+        if any(m.startswith(k) for k in NEUZEIT) or any(a.get_actor_label().startswith(k) for k in NEUZEIT_LABEL):
+            a.set_actor_hidden_in_game(True)
+            a.set_actor_enable_collision(False)
+            a.set_folder_path("Ausgeblendet_Neuzeit")
+            for comp in a.get_components_by_class(unreal.ActorComponent):
+                if isinstance(comp, (unreal.AudioComponent, unreal.ParticleSystemComponent)):
+                    comp.set_editor_property("auto_activate", False)
+            n += 1
+            print(TAG, "aus", a.get_actor_label(), m)
+    print(TAG, "ausgeblendet", n)
+    unreal.EditorLoadingAndSavingUtils.save_current_level()
+    unreal.EditorLoadingAndSavingUtils.load_map("/Game/Ash/World/Maps/L_AshTests")
+
+
+# Band-Breite je Verwendung (S7even 08.11.: „Freunde einladen“ und „Welt-Einstellungen“ liefen über die Bandlinie).
+# Linien hängen jetzt rechts (gleicher Abstand zur Kante wie vorher bei 518 px), Breite ist eine Eigenschaft (Standard 518), das Lager nimmt 620.
+BAND_EG_B = BAND_EG.replace("""(event UserInterface|EventPreConstruct (IsDesignTime)
+""", """(event UserInterface|EventPreConstruct (IsDesignTime)
+  (Layout|SizeBox|SetWidthOverride (Variables|WBP_AshMenuBand|GetBandBreite) (Variables|Default|GetBreite))
+""")
+assert BAND_EG_B != BAND_EG
+if ABSCHNITT == "s7v_band":
+    bp = P_BAND
+    for n, rechts in (("Linie1", 72), ("Linie2", 67)):
+        slot(w_(bp, n), pad=(0, 76, rechts, 76), h="RIGHT")
+    reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.BandBreite"), bIsVariable=True)
+    variable(bp, "Breite", "float", editierbar=True)
+    b = unreal.load_asset(bp)
+    BT.compile_blueprint(b, True)
+    unreal.get_default_object(b.generated_class()).set_editor_property("Breite", 518.0)
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    schreiben(eg, BAND_EG_B)
+    meine.append(bp)
+    kompilieren(bp)
+    for nutzer in (P_MAIN, f"{MENUS}/WBP_AshPauseMenu", P_LAGER):
+        bw = w_(nutzer, "Band")
+        if bw:
+            bw.set_editor_property("Breite", 620.0 if nutzer == P_LAGER else 518.0)
+            meine.append(nutzer)
+            kompilieren(nutzer)
+            print(TAG, "Band", nutzer.rsplit("/", 1)[1], bw.get_editor_property("Breite"))
+    speichern()
+
+
+if ABSCHNITT == "s7v_takt":   # Orte je Karte (Testkarte schrieb ihren Ort in DefaultServerSave, L_AshWorld versetzte die Figur dorthin -> Sturz)
+    b = unreal.load_asset(P_WELT)
+    g = BT.get_graph(b, "Takt")
+    leeren(g)
+    schreiben(g, eigen(W_TAKT, "W"))
+    meine.append(P_WELT)
+    kompilieren(P_WELT)
+    d = str(BT.read_graph_dsl(g))
+    print(TAG, "Takt", d[d.find("(for _index"):][:700].replace(chr(10), " "))
+    speichern()
+
+
+if ABSCHNITT == "s7v_abdunklung":   # Koop-Fenster: Abdunklung wie Fenstergrund (Überwacher Schritt 7: 0,55 -> 0,94)
+    image(w_(P_COOP, "Abdunklung"), brush(tint=lin("#08080A", 0.94)))
+    meine.append(P_COOP)
+    kompilieren(P_COOP)
+    speichern()
+
+
+
+if ABSCHNITT == "s7v_countdown":   # große weiße Paket-Zahl unsichtbar; Sichtbarkeit bleibt, das Lager liest sie für „Aufbruch in N“
+    w = w_(LOBBY, "txtCountdown")
+    w.set_editor_property("render_opacity", 0.0)
+    meine.append(LOBBY)
+    kompilieren(LOBBY)
     speichern()
