@@ -138,3 +138,6 @@ S7even (Video 23:52): Beim Verschieben im Rucksack blieb der Stapel oft liegen, 
 | Nr | Ort | So geht's | Erwartet |
 |---|---|---|---|
 | 41 | Rucksack | Rechtsklick auf einen Wood-Stapel › Split | Ein Teil des Stapels liegt danach in einem freien Fach, der Rest bleibt |
+
+## Ergebnis S7even, vierte Runde (08.11. nachts)
+- 41 falsch: „Jetzt wird es in die Aktionsleiste gelegt.“ (Das gesperrte Zusammenlegen hatte auch das Umräumen aus der Leiste in den Rucksack abgeschaltet.)
