@@ -6847,3 +6847,37 @@ if ABSCHNITT == "s10n_zeile":
     meine.append(P_SHOP)
     kompilieren(P_SHOP)
     speichern()
+
+# Paket-Marker ohne Namen (z. B. Bodengegenstände der Testkarte) zeigten oben links „None“ und „3 m“ (Überwacher 08.11.):
+# leerer Name heißt nichts anzeigen. AshNameK blendet Text und Entfernung aus und hängt direkt hinter dem Setzen des Namens.
+P_MARKER = "/Game/Ash/UI/W_Marker"
+M_NAME = """(fn AshNameK ()
+  (bind (m1 m2 m3 m4 m5 kopf) (Utilities|Struct|BreakSMarker (Variables|Default|GetMarkerData)))
+  (if (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Name) kopf) "None")
+    (Widget|SetVisibility (Variables|W_Marker|GetText) "Collapsed")
+    (Widget|SetVisibility (Variables|W_Marker|GetSideDistance) "Collapsed")))"""
+
+if ABSCHNITT == "s10n_marker":
+    b = unreal.load_asset(P_MARKER)
+    graph_neu(b, "AshNameK")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "AshNameK"), M_NAME)
+    BT.compile_blueprint(b, True)
+    g = BT.get_graph(b, "Construct Marker")
+    infos = BT.get_node_infos(BT.find_nodes(g, ""))
+    if not any(str(n.type_id).endswith("|AshNameK") for n in infos):
+        st = [n for n in infos if str(n.type_id) == "Widget|SetText(Text)"]
+        assert len(st) == 1, len(st)
+        then = next(p for p in st[0].output_pins if str(p.name) == "then")
+        alt = list(then.connected_pins)
+        ids = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(g, "AshNameK")]
+        neu = BT.get_node_infos([BT.create_node(g, [i for i in ids if i.endswith("|AshNameK")][0], unreal.IntPoint(600, 300))])[0]
+        if alt:
+            BT.disconnect_pins(then.pin_id, alt[0]) if hasattr(BT, "disconnect_pins") else None
+        BT.connect_pins(then.pin_id, next(p for p in neu.input_pins if str(p.name) == "execute").pin_id)
+        if alt:
+            BT.connect_pins(next(p for p in neu.output_pins if str(p.name) == "then").pin_id, alt[0])
+        print(TAG, "AshNameK eingehängt, danach", len(alt))
+    meine.append(P_MARKER)
+    kompilieren(P_MARKER)
+    speichern()
