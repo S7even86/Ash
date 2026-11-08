@@ -6089,3 +6089,302 @@ if ABSCHNITT == "s9n_pos":   # nur die Lage der Kartenpunkte neu schreiben
     meine.append(P_BIG)
     kompilieren(P_BIG)
     speichern()
+
+
+
+# ===================== Nacharbeit Schritt 10: Händler „Handeln mit Korb“ =====================
+# Klick auf einen Eintrag legt ihn in den Korb (statt sofort zu handeln). „Handel abschließen“ (Enter) ruft je Posten die
+# Paket-Ereignisse SERVER Purchase Item / SERVER Sell Item, vorher Münzprüfung; „Leeren“ (Entf). Klick auf einen Posten nimmt ihn heraus.
+P_SHOP, P_SHOPI = "/Game/Ash/UI/W_Shop", "/Game/Ash/UI/W_Shop_Item"
+P_TRADER = "/Game/Ash/Characters/Enemies/AI/Characters/NPC/BP_NPC_Trader"
+VS = "Variables|W_Shop|Get"
+VI = "Variables|W_Shop_Item|Get"
+HAENDLER_NAME = "Bertold"
+I_HANDELN = """(fn HandelnK ()
+  (bind inv (Class|BFLShortcuts|GetInventoryComponent (Game|GetPlayerController 0)))
+  (if (Variables|Default|GetPurchase)
+    (Class|BPCPlayerInventoryComponent|SERVERPurchaseItem inv (Variables|Default|GetItemID) (Class|WShop|GetAsDataTable :self (Variables|Default|GetShopWidgetReference)))
+    (else
+      (Class|BPCPlayerInventoryComponent|SERVERSellItem inv (Variables|Default|GetItemID)))))"""
+I_SELECT_NEU = """(event Custom|Select
+  (UserInterface|Animation|PlayAnimation :InAnimation (Variables|Animations|GetAnim_Clicked))
+  (Audio|PlaySound2D "/Game/Ash/Shared/BaseAssets/Audio/Sounds/Effects/WAV_UI_Click_01.WAV_UI_Click_01" 1.0 0.5)
+  (if (Variables|Default|GetImKorb)
+    (Class|WShop|AusKorbK :self (Variables|Default|GetShopWidgetReference) :Posten self)
+    (else
+      (Class|WShop|InKorbK :self (Variables|Default|GetShopWidgetReference) :Eintrag self))))"""
+S_INKORB = f"""(fn InKorbK (Eintrag)
+  (bind w (UserInterface|CreateWidget "/Game/Ash/UI/W_Shop_Item.W_Shop_Item_C" (Widget|GetOwningPlayer)))
+  (Class|WShopItem|SetItemID (Class|WShopItem|GetItemID :self Eintrag) :self w)
+  (Class|WShopItem|SetAmount 1 :self w)
+  (Class|WShopItem|SetPrice (Class|WShopItem|GetPrice :self Eintrag) :self w)
+  (Class|WShopItem|SetPurchase (Class|WShopItem|GetPurchase :self Eintrag) :self w)
+  (Class|WShopItem|SetShopWidgetReference self :self w)
+  (Class|WShopItem|SetImKorb true :self w)
+  (Widget|Panel|AddChild ({VS}KorbListe) w)
+  (if (Class|WShopItem|GetPurchase :self Eintrag)
+    (Class|Text|SetColorandOpacity :self (Class|WShopItem|GetTextPrice :self w) :ColorAndOpacity "{sc('#D46A5C')}")
+    (else
+      (Class|Text|SetColorandOpacity :self (Class|WShopItem|GetTextPrice :self w) :ColorAndOpacity "{sc('#8FB36A')}")))
+  (CallFunction|KorbZeigenK))"""
+S_AUSKORB = """(fn AusKorbK (Posten)
+  (Widget|RemovefromParent Posten)
+  (CallFunction|KorbZeigenK))"""
+S_MUENZEN = '(Default|FindItemAmount (Class|BFLShortcuts|GetInventoryComponent (Game|GetPlayerController 0)) "Cash")'
+S_ZEIGEN = f"""(fn KorbZeigenK ()
+  (Variables|Default|SetSumme 0)
+  (bind kl ({VS}KorbListe))
+  (for i (range (Widget|Panel|GetChildrenCount kl))
+    (bind p (Utilities|Casting|CastToW_Shop_Item :Object (Widget|Panel|GetChildAt kl i))
+      (:then
+        (Variables|Default|SetSumme (+ (Variables|Default|GetSumme) (select (Class|WShopItem|GetPurchase :self p) (* (Class|WShopItem|GetPrice :self p) -1) (Class|WShopItem|GetPrice :self p)))))
+      (:CastFailed)))
+  (Widget|SetText(Text) ({VS}KorbSumme) (Utilities|Text|ToText(String) (Utilities|String|Append "Summe: " (Utilities|String|Append (select (>= (Variables|Default|GetSumme) 0) "+" "") (Utilities|String|Append (Utilities|String|ToString(Integer) (Variables|Default|GetSumme)) " Münzen")))))
+  (Widget|SetText(Text) ({VS}KorbDanach) (Utilities|Text|ToText(String) (Utilities|String|Append "Deine Münzen danach: " (Utilities|String|ToString(Integer) (+ {S_MUENZEN} (Variables|Default|GetSumme))))))
+  (Widget|SetText(Text) ({VS}KorbGrund) (Utilities|Text|ToText(String) "")))"""
+S_ABSCHLUSS = f"""(fn AbschliessenK ()
+  (CallFunction|KorbZeigenK)
+  (if (< (+ {S_MUENZEN} (Variables|Default|GetSumme)) 0)
+    (Widget|SetText(Text) ({VS}KorbGrund) (Utilities|Text|ToText(String) "Dafür reichen deine Münzen nicht."))
+    (else
+      (bind kl ({VS}KorbListe))
+      (for i (range (Widget|Panel|GetChildrenCount kl))
+        (bind p (Utilities|Casting|CastToW_Shop_Item :Object (Widget|Panel|GetChildAt kl i))
+          (:then
+            (Class|WShopItem|HandelnK :self p))
+          (:CastFailed)))
+      (Widget|Panel|ClearChildren kl)
+      (CallFunction|KorbZeigenK))))"""
+S_LEEREN = f"""(fn LeerenK ()
+  (Widget|Panel|ClearChildren ({VS}KorbListe))
+  (CallFunction|KorbZeigenK))"""
+S_MAUS = f"""(fn OnMouseButtonDown (MyGeometry MouseEvent)
+  (if (Widget|IsHovered ({VS}KorbAbschluss))
+    (CallFunction|AbschliessenK)
+    {H}
+    (elif (Widget|IsHovered ({VS}KorbLeeren))
+      (CallFunction|LeerenK)
+      {H}
+      (else
+        {U}))))"""
+S_KEY = f"""(fn OnKeyDown (MyGeometry InKeyEvent)
+  (bind name (Utilities|String|ToString(Text) (Input|Key|GetKeyDisplayName (Input|KeyEvent|GetKey InKeyEvent))))
+  (if (Utilities|String|EqualExactly(String) name "Enter")
+    (CallFunction|AbschliessenK)
+    {H}
+    (elif (or (Utilities|String|EqualExactly(String) name "Delete") (Utilities|String|EqualExactly(String) name "Entf"))
+      (CallFunction|LeerenK)
+      {H}
+      (else
+        (switch Utilities|FlowControl|Switch|SwitchonEUINavigationAction (Input|KeyEvent|GetKeyEventNavigationAction InKeyEvent)
+          (:Back (Class|BPCSharedActions|CloseInventoryMenu (Class|BFLShortcuts|GetSharedActionsComponent (Game|GetPlayerController 0))) {H})
+          (:Invalid {U}))))))"""
+# Kopf: Händlername und Ort des nächsten Händlers (der Laden kennt nur seine Warenliste)
+S_KOPF = f"""(fn KopfK ()
+  (bind hs (Actor|GetAllActorsOfClass "/Game/Ash/Characters/Enemies/AI/Characters/NPC/BP_NPC_Trader.BP_NPC_Trader_C"))
+  (Variables|Default|SetBestAbstand 1000000000.0)
+  (for i (range (Utilities|Array|Length hs))
+    (bind h (Utilities|Array|Get(acopy) hs i))
+    (bind d (Math|Vector|Distance(Vector) (Transformation|GetActorLocation h) (Transformation|GetActorLocation (Player|GetOwningPlayerPawn))))
+    (if (< d (Variables|Default|GetBestAbstand))
+      (Variables|Default|SetBestAbstand d)
+      (Widget|SetText(Text) ({VS}TextBlock_155) (Utilities|Text|ToText(Name) (Class|BPNPCBase|GetNPCName :self h)))
+      (Widget|SetText(Text) ({VS}HaendlerOrt) (Utilities|Text|ToText(String) (Utilities|String|Append (Class|BPNPCTrader|GetAshOrt :self h) " · kauft und verkauft"))))))"""
+# Händler dreht sich zum Spieler, der handelt (Server; Bewegung wird repliziert)
+T_INTERACT = """(event InteractionSystem|EventBPI_Interaction_Interact (Instigator Flag)
+  (bind pc (Utilities|Casting|CastToPlayerController :Object Instigator)
+    (:then   ; zur Kamera des Spielers drehen (S7even: Händler schaut in die Kamera), Instigator ist die Spieler-Steuerung
+      (bind (r p y) (Math|Rotator|BreakRotator (Math|Rotator|FindLookAtRotation (Transformation|GetActorLocation self) (Camera|GetCameraLocation (Class|PlayerController|GetPlayerCameraManager :self pc)))))
+      (Transformation|SetActorRotation self (Math|Rotator|MakeRotator 0.0 0.0 y) false)
+      (Class|BPCAshDialoguePlayer|OpenShop (Class|BFLShortcuts|GetPlayerDialogueComponent Instigator) self))
+    (:CastFailed
+      (Class|BPCAshDialoguePlayer|OpenShop (Class|BFLShortcuts|GetPlayerDialogueComponent Instigator) self))))"""
+T_FLAGS = """(fn BPI_Interaction_GetFlagsData ()
+  (return (Utilities|Array|MakeArray (Utilities|Struct|MakeSInteractionSystemInteractionData (Utilities|String|Append "Handeln mit " (Utilities|String|ToString(Name) (Variables|Configuration|GetNPCName))) 0.5 false))))"""
+
+if ABSCHNITT == "s10n_haendler":
+    # Händler: Ash-Name, Ort, Ausrichtung, deutscher Hinweis
+    t = unreal.load_asset(P_TRADER)
+    variable(P_TRADER, "AshOrt", "string", editierbar=True)
+    BT.compile_blueprint(t, True)
+    cdo = unreal.get_default_object(t.generated_class())
+    cdo.set_editor_property("NPC Name", HAENDLER_NAME)
+    cdo.set_editor_property("AshOrt", "Wegstation")
+    eg = BT.get_graph(t, "EventGraph")
+    leeren(eg)
+    schreiben(eg, T_INTERACT)
+    g = BT.get_graph(t, "BPI_Interaction_GetFlagsData")
+    leeren(g)
+    schreiben(g, T_FLAGS)
+    meine.append(P_TRADER)
+    kompilieren(P_TRADER)
+    speichern()
+
+
+
+if ABSCHNITT == "s10n_korb":
+    # Eintrag: Handeln in eigene Funktion, Klick legt in den Korb bzw. nimmt heraus
+    bi = unreal.load_asset(P_SHOPI)
+    variable(P_SHOPI, "ImKorb", "bool")
+    ist_sel = lambda t: (t.endswith("Custom|Select") or t == "|Select")   # das Klick-Ereignis, nicht der Rechenknoten Utilities|Select
+    if not any(ist_sel(str(n.type_id)) for n in BT.get_node_infos(BT.find_nodes(BT.get_graph(bi, "EventGraph"), ""))):
+        schreiben(BT.get_graph(bi, "EventGraph"), I_SELECT_NEU)   # nach abgebrochenem Lauf fehlt das Ereignis
+    graph_neu(bi, "HandelnK")
+    BT.compile_blueprint(bi, True)
+    schreiben(BT.get_graph(bi, "HandelnK"), I_HANDELN)
+    meine.append(P_SHOPI)
+    # Laden: Korb-Spalte rechts (22 %), Kopf mit Ort
+    bp = P_SHOP
+    unreal.load_asset(bp)
+    if not w_(bp, "KorbSpalte"):
+        ks = add(bp, C["VerticalBox"], "KorbSpalte", "HorizontalBox_0")
+        sl = ks.get_editor_property("slot")
+        sz = sl.get_editor_property("size")
+        sz.set_editor_property("size_rule", unreal.SlateSizeRule.FILL)
+        sz.set_editor_property("value", 0.56)   # zwei Listen je 1,0 -> Korb etwa 22 %
+        sl.set_editor_property("size", sz)
+        slot(ks, pad=(16, 0, 0, 0))
+        kh = add(bp, C["Border"], "KorbKopf", "KorbSpalte")
+        kh.set_editor_property("background", brush(draw="ROUNDED_BOX", tint=lin("#0E0C0B", 0.88), outline=(1, KNOPF_RAND)))
+        kh.set_editor_property("padding", unreal.Margin(12, 8, 12, 8))
+        kt = add(bp, C["TextBlock"], "KorbTitel", "KorbKopf")
+        text(kt, "Korb", font("F_AshCinzel", "Medium", 18, 120), lin("#E6C784"), upper=True)
+        kb = add(bp, C["Border"], "KorbKasten", "KorbSpalte")
+        kb.set_editor_property("background", kasten_brush())
+        kb.set_editor_property("padding", unreal.Margin(10, 10, 10, 10))
+        slot(kb, pad=(0, 6, 0, 0), fill=True)
+        kv = add(bp, C["VerticalBox"], "KorbInnen", "KorbKasten")
+        kl = add(bp, C["ScrollBox"], "KorbListe", "KorbInnen")
+        slot(kl, fill=True)
+        for n, t, f in (("KorbSumme", "Summe: 0 Münzen", 15), ("KorbDanach", "Deine Münzen danach: –", 14), ("KorbGrund", "", 13)):
+            tb = add(bp, C["TextBlock"], n, "KorbInnen")
+            text(tb, t, font("F_AshSourceSans", "SemiBold" if n == "KorbSumme" else "Regular", f), lin("#D46A5C") if n == "KorbGrund" else lin("#ECE4D2"), wrap=True)
+            slot(tb, pad=(0, 6, 0, 0))
+        kk = add(bp, C["VerticalBox"], "KorbKnoepfe", "KorbInnen")
+        slot(kk, pad=(0, 10, 0, 0))
+        feld(bp, "KorbAbschluss", "KorbKnoepfe", "Handel abschließen", "Enter", haupt=True)
+        feld(bp, "KorbLeeren", "KorbKnoepfe", "Leeren", "Entf")
+        slot(w_(bp, "KorbLeeren"), pad=(0, 8, 0, 0))
+        hinw = add(bp, C["TextBlock"], "KorbHinweis", "KorbInnen")
+        text(hinw, "Klick auf eine Ware legt sie in den Korb, Klick im Korb nimmt sie heraus.", font("F_AshSourceSans", "Regular", 12), lin("#8D887E"), wrap=True)
+        slot(hinw, pad=(0, 10, 0, 0))
+    if not w_(bp, "HaendlerOrt"):
+        ho = add(bp, C["TextBlock"], "HaendlerOrt", "CanvasPanel_0")
+        text(ho, "Wegstation · kauft und verkauft", font("F_AshOswald", "Regular", 14, 80), lin("#B5AB97"), upper=True)
+    lay = w_(bp, "TextBlock_155").get_editor_property("slot").get_layout()   # Ort unter dem Händlernamen
+    off = lay.get_editor_property("offsets")
+    lay.set_editor_property("offsets", unreal.Margin(off.left, off.top + 40, 600, 24))
+    cs = w_(bp, "HaendlerOrt").get_editor_property("slot")
+    cs.set_layout(lay)
+    cs.set_auto_size(True)
+    for n in ("KorbListe", "KorbSumme", "KorbDanach", "KorbGrund", "KorbAbschluss", "KorbLeeren", "HaendlerOrt", "TextBlock_155"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    b = unreal.load_asset(bp)
+    variable(bp, "Summe", "int")
+    variable(bp, "BestAbstand", "float")
+    graph_neu(b, "AusKorbK")
+    g = BT.get_graph(b, "AusKorbK")
+    if "Posten" not in str(BT.read_graph_dsl(g)):
+        BT.add_object_function_param(g, "Posten", unreal.load_asset(P_SHOPI).generated_class(), True)
+    graph_neu(b, "InKorbK")
+    g = BT.get_graph(b, "InKorbK")
+    if "Eintrag" not in str(BT.read_graph_dsl(g)):
+        BT.add_object_function_param(g, "Eintrag", unreal.load_asset(P_SHOPI).generated_class(), True)
+    for gn in ("KorbZeigenK", "AbschliessenK", "LeerenK", "KopfK"):
+        graph_neu(b, gn)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("KorbZeigenK", S_ZEIGEN), ("AusKorbK", S_AUSKORB), ("InKorbK", S_INKORB), ("AbschliessenK", S_ABSCHLUSS), ("LeerenK", S_LEEREN), ("KopfK", S_KOPF)):
+        schreiben(BT.get_graph(b, gn), code)
+    for gn, code in (("OnMouseButtonDown", S_MAUS), ("OnKeyDown", S_KEY)):
+        schreiben(graph_neu(b, gn), code)
+    # Verkaufszeilen bekamen keinen Verweis auf den Laden (Paket übergab 0): self anschließen
+    g = BT.get_graph(b, "Update Sell List")
+    for n in BT.get_node_infos(BT.find_nodes(g, "")):
+        if "CreateWidget" in str(n.type_id) or "Create" in str(n.type_id):
+            for p_ in n.input_pins:
+                if "Shop Widget Reference" in str(p_.name) and not list(p_.connected_pins):
+                    selfn = BT.get_node_infos([BT.create_node(g, "Variables|Getareferencetoself", unreal.IntPoint(0, 600))])[0]
+                    BT.connect_pins(selfn.output_pins[0].pin_id, p_.pin_id)
+                    print(TAG, "Verkaufszeilen kennen jetzt den Laden")
+    # KopfK und KorbZeigenK beim Aktualisieren des Ladens
+    eg = BT.get_graph(b, "EventGraph")
+    infos = BT.get_node_infos(BT.find_nodes(eg, ""))
+    if not any(str(n.type_id).endswith("|KopfK") for n in infos):
+        ev = next(n for n in infos if "UpdateShop" in str(n.type_id) and any(str(p.name) == "then" for p in n.output_pins) and "Custom" in str(n.type_id) or str(n.type_id).endswith("|UpdateShop") and not any(str(p.name) == "execute" for p in n.input_pins))
+        then = next(p for p in ev.output_pins if str(p.name) == "then")
+        alt = list(then.connected_pins)
+        ids = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(eg, "KopfK")]
+        r1 = BT.get_node_infos([BT.create_node(eg, [i for i in ids if i.endswith("|KopfK")][0], unreal.IntPoint(-400, 700))])[0]
+        ids2 = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(eg, "KorbZeigenK")]
+        r2 = BT.get_node_infos([BT.create_node(eg, [i for i in ids2 if i.endswith("|KorbZeigenK")][0], unreal.IntPoint(-200, 700))])[0]
+        BT.connect_pins(then.pin_id, next(p for p in r1.input_pins if str(p.name) == "execute").pin_id)
+        BT.connect_pins(next(p for p in r1.output_pins if str(p.name) == "then").pin_id, next(p for p in r2.input_pins if str(p.name) == "execute").pin_id)
+        if alt:
+            BT.connect_pins(next(p for p in r2.output_pins if str(p.name) == "then").pin_id, alt[0])
+    meine.append(bp)
+    kompilieren(bp)
+    # Eintrag: Select neu (braucht die Korb-Funktionen des Ladens)
+    eg = BT.get_graph(bi, "EventGraph")
+    knoten = BT.find_nodes(eg, "")
+    infos = BT.get_node_infos(knoten)
+    sel = [i for i, n in enumerate(infos) if ist_sel(str(n.type_id)) and not any(str(p.name) == "execute" for p in n.input_pins)]
+    print(TAG, "Select-Ereignis", [str(infos[i].type_id) for i in sel])
+    besucht, warte = {}, [knoten[i] for i in sel]
+    while warte:
+        c = warte.pop()
+        if c.get_path_name() in besucht:
+            continue
+        besucht[c.get_path_name()] = c
+        for pin in c.list_all_pins():
+            for cp in pin.list_connected_pins():
+                warte.append(cp.get_owning_node())
+    fremd = [str(x.type_id) for x in BT.get_node_infos(list(besucht.values())) if str(x.type_id).startswith("AddEvent") and not ist_sel(str(x.type_id))]
+    assert not fremd, f"Select-Kette beruehrt fremde Ereignisse: {fremd}"   # Schutz vor dem Schaden vom 08.11.
+    print(TAG, "Select-Kette", len(besucht), "Knoten")
+    for n in besucht.values():
+        BT.delete_node(n)
+    try:
+        schreiben(eg, I_SELECT_NEU)
+    except RuntimeError as e:
+        print(TAG, "Select", str(e)[-300:])
+        raise
+    kompilieren(P_SHOPI)
+    speichern()
+
+# Laden-Kamera auf die Blickachse des Händlers (S7even: Händler schaut gerade in die Kamera). Vorher (137, 35, 62) mit -150°,
+# also schräg von der Seite. Gleicher Abstand, Händler bleibt etwa 16° links der Bildmitte (Platz für die Laden-Fenster rechts).
+if ABSCHNITT == "s10n_kamera":
+    t = unreal.load_asset(P_TRADER)
+    sds, SL = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem), unreal.SubobjectDataBlueprintFunctionLibrary
+    kam = [o for o in (SL.get_object_for_blueprint(SL.get_data(h), t) for h in sds.k2_gather_subobject_data_for_blueprint(t)) if o and o.get_class().get_name() == "CameraComponent"]
+    assert len(kam) == 1 and "BP_NPC_Trader" in kam[0].get_path_name(), [k.get_path_name() for k in kam]
+    kam[0].modify()
+    kam[0].set_editor_property("relative_location", unreal.Vector(141.4, 0.0, 62.5))
+    kam[0].set_editor_property("relative_rotation", unreal.Rotator(roll=0.0, pitch=0.0, yaw=-164.3))
+    print(TAG, "Laden-Kamera", kam[0].get_editor_property("relative_location"), kam[0].get_editor_property("relative_rotation"))
+    meine.append(P_TRADER)
+    kompilieren(P_TRADER)
+    speichern()
+
+# S7even 08.11.: „Korb in der Mitte!“ – Reihenfolge Kaufen | Korb | Verkaufen (Verkaufen-Spalte ans Ende umhängen, Abstände gleich)
+if ABSCHNITT == "s10n_mitte":
+    unreal.load_asset(P_SHOP)
+    hb = w_(P_SHOP, "HorizontalBox_0")
+    hb.modify()
+    vk = w_(P_SHOP, "VerticalBox_0")
+    if hb.get_child_index(vk) != 2:
+        hb.remove_child(vk)
+        sl = hb.add_child_to_horizontal_box(vk)
+        gr = sl.get_editor_property("size")
+        gr.set_editor_property("size_rule", unreal.SlateSizeRule.FILL)
+        gr.set_editor_property("value", 1.0)
+        sl.set_editor_property("size", gr)
+    ks = w_(P_SHOP, "KorbSpalte").get_editor_property("slot")
+    ks.set_editor_property("padding", unreal.Margin(0, 0, 50, 0))
+    gr = ks.get_editor_property("size")
+    gr.set_editor_property("value", 0.8)   # 0,56 war zu schmal für „Handel abschließen“ mit Taste
+    ks.set_editor_property("size", gr)
+    print(TAG, "Spalten", [hb.get_child_at(i).get_name() for i in range(hb.get_children_count())])
+    meine.append(P_SHOP)
+    kompilieren(P_SHOP)
+    speichern()
