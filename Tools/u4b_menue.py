@@ -4103,3 +4103,305 @@ if ABSCHNITT == "s5n_hilfe":
     kompilieren(bp)
     print(TAG, "Bilder", len(unreal.get_default_object(b.generated_class()).get_editor_property("Bildliste")))
     speichern()
+
+
+# ===================== Nacharbeit Schritt 6: Einstellungen ganz in Ash-Zeilen (§17), Werte wirken, Über mit Namensnennungen =====================
+# Schlüssel-Vorsilben: „g:“ Grafik über GameUserSettings, „l:“ Lumen (Konsolenbefehle), „c%:/cf:/cs:“ Paket-Map ControlSettings
+# (Prozent / Grad / Empfindlichkeit, Schlüssel = Enum-Name aus E_Control_Settings), „u:“ Paket-Map UISettings (An/Aus),
+# „k:“ Kamerawackeln (Kamera-Modifier). Ohne Vorsilbe wie bisher nur in SAV_Options.AshWerte.
+PROZENT = "|".join(f"{p} %" for p in range(0, 101, 5))
+QUALI = "Niedrig|Mittel|Hoch|Episch"
+EMPF = "|".join(str(x) for x in range(1, 11))
+GRAFIK = [("ViewDistance", "Sichtweite", "Wie weit Dinge und Schatten in der Ferne gezeichnet werden."),
+          ("AntiAliasing", "Kantenglättung", "Glättet treppige Kanten."),
+          ("PostProcessing", "Nachbearbeitung", "Bildeffekte wie Unschärfe, Leuchten und Farbstimmung."),
+          ("Shadow", "Schatten", "Schärfe und Reichweite der Schatten."),
+          ("Texture", "Texturen", "Schärfe der Oberflächen. Höher braucht mehr Grafikspeicher."),
+          ("VisualEffect", "Effekte", "Feuer, Funken, Staub und andere Teilchen."),
+          ("Foliage", "Vegetation", "Dichte und Reichweite von Gras und Büschen."),
+          ("Shading", "Schattierung", "Genauigkeit von Licht auf Oberflächen.")]
+STEUER_TASTEN = [("Laufen", "W A S D"), ("Springen", "Leertaste"), ("Sprinten", "Shift"), ("Ducken", "Strg oder C"),
+                 ("Benutzen", "E"), ("Rucksack", "Tab"), ("Karte", "M"), ("Tagebuch", "J"), ("Fertigkeiten", "K"),
+                 ("Pause", "P"), ("Nahbereichs-Chat", "L")]
+CCBY = [("Medieval Burlap Sack Pack", "Animaster Studio"), ("Survival Kit – Bow", "Fab"), ("Arm Guard", "Multipainkiller Studio"),
+        ("Arm Piece Armor", "eissg"), ("Bed Low", "filthycent"), ("BlackSmith Free", "Red_Ilya"),
+        ("Bow and arrows", "alixor22 oder Severi"), ("Cool Bow", "Incg5764"), ("Flask", "Normal Map Enjoyer"),
+        ("Gambeson", "Leon.Steiner"), ("4 Piece Leather Armor – MetaHuman", "DevonLux"), ("Medieval clothing Free", "Red_Ilya"),
+        ("Medieval water Bag", "Sizu"), ("Dark Necromancer – Corrupted Staff & Skulls", "s8819296"),
+        ("Old Bed", "donnichols oder asin10009"), ("Palisade", "adam127"), ("Primal hunter", "minghau"),
+        ("Simple Medieval Helmet", "Marcin.Kwiatkowski"), ("Winter Coat", "KlyuckySnyuKi"), ("Bow & Arrow", "Froggreen"),
+        ("Free Action RPG Music Pack", "Chimera Forge Productions"), ("Fantasy Music Collection FREE", "Wiktoria Zac")]
+SOFORT = " Wirkt sofort."
+EINST_N = [
+    (0, "#", "Anzeige im Spiel", "", 0, ""),
+] + [e for e in EINST if e[0] == 0 and e[1] in ("hud", "lebensanzeige", "kompass", "zahlen", "schaden", "textgroesse")] + [
+    (0, "#", "Kamera", "", 0, ""),
+    (0, "cf:NewEnumerator11", "Sichtfeld Ich-Sicht", FOV, 2, "Wie weit du in der Ich-Sicht siehst, in Grad." + SOFORT),
+    (0, "cf:NewEnumerator12", "Sichtfeld Dritte Person", FOV, 4, "Wie weit die Kamera hinter der Figur sieht, in Grad." + SOFORT),
+    (0, "#", "Spiel", "", 0, ""),
+    (0, "u:NewEnumerator11", "Untertitel", "An|Aus", 0, "Untertitel für Stimmen und Gespräche."),
+] + [e for e in EINST if e[0] == 0 and e[1] in ("hinweise", "autosave")] + [
+    (1, "#", "Bildschirm", "", 0, ""),
+] + [e for e in EINST if e[0] == 1 and e[1] != "#"] + [
+    (1, "#", "Oberfläche", "", 0, ""),
+    (1, "u:NewEnumerator0", "Minikarte", "An|Aus", 0, "Kleine Karte am Bildschirmrand."),
+    (1, "u:NewEnumerator1", "Chat", "An|Aus", 0, "Textchat im Spiel."),
+    (1, "u:NewEnumerator9", "Bildrate anzeigen", "Aus|An", 0, "Zeigt die Bilder je Sekunde in einer Ecke."),
+    (2, "#", "Qualität", "", 0, ""),
+] + [(2, f"g:{k}", n, QUALI, 3, t + SOFORT) for k, n, t in GRAFIK] + [
+    (2, "#", "Beleuchtung", "", 0, ""),
+    (2, "l:lumen", "Globale Beleuchtung (Lumen)", "An|Aus", 0, "Licht, das von Wänden und Boden zurückstrahlt. Aus spart viel Leistung, Innenräume werden dunkler." + SOFORT),
+    (3, "#", "Lautstärke", "", 0, ""),
+    (3, "c%:NewEnumerator9", "Gesamt", PROZENT, 15, "Lautstärke aller Klänge." + SOFORT),
+    (3, "c%:NewEnumerator13", "Musik", PROZENT, 20, "Lautstärke der Musik." + SOFORT),
+    (3, "c%:NewEnumerator14", "Welt", PROZENT, 20, "Wind, Tiere, Wasser und andere Klänge der Welt." + SOFORT),
+    (3, "c%:NewEnumerator15", "Effekte", PROZENT, 20, "Schläge, Schritte, Werkzeuge." + SOFORT),
+    (3, "c%:NewEnumerator17", "Stimmen", PROZENT, 20, "Gesprochene Texte." + SOFORT),
+    (3, "c%:NewEnumerator16", "Nahbereichs-Chat", PROZENT, 20, "Sprache der Mitspieler in deiner Nähe." + SOFORT),
+    (4, "#", "Maus", "", 0, ""),
+    (4, "cs:NewEnumerator0", "Mausempfindlichkeit", EMPF, 4, "Wie schnell sich die Kamera mit der Maus dreht." + SOFORT),
+    (4, "cs:NewEnumerator1", "Empfindlichkeit beim Zielen", EMPF, 4, "Wie schnell sich die Kamera beim Zielen dreht." + SOFORT),
+    (4, "#", "Tasten", "", 0, ""),
+] + [(4, "@", n, "", 0, t) for n, t in STEUER_TASTEN] + [
+    (5, "#", "Lesbarkeit", "", 0, ""),
+    (5, "textgroesse", "Textgröße", "Klein|Mittel|Groß", 1, "Gleiche Einstellung wie unter Spiel." + FOLGT),
+    (5, "untertitelgroesse", "Untertitelgröße", "Klein|Mittel|Groß", 1, "Größe der Untertitel." + FOLGT),
+    (5, "#", "Bewegung", "", 0, ""),
+    (5, "k:wackeln", "Kamerawackeln", "An|Aus", 0, "Wackeln der Kamera bei Treffern, Sprüngen und Landungen." + SOFORT),
+    (6, "#", "Ash", "", 0, ""),
+    (6, "@", "Arbeitstitel · Slice 0.1", "", 0, "S7 Games"),
+    (6, "@", "Engine", "", 0, "Unreal Engine 5.8, Epic Games"),
+    (6, "#", "Schriften", "", 0, ""),
+    (6, "@", "Cinzel", "", 0, "Natanael Gama · SIL Open Font License 1.1"),
+    (6, "@", "Oswald", "", 0, "Vernon Adams u. a. · SIL Open Font License 1.1"),
+    (6, "@", "Source Sans 3", "", 0, "Paul D. Hunt, Adobe · SIL Open Font License 1.1"),
+    (6, "#", "Namensnennungen (CC BY 4.0)", "", 0, ""),
+] + [(6, "@", t, "", 0, f"{a} · CC BY 4.0") for t, a in CCBY]
+UEBER_TEXT = "Wer an Ash mitgewirkt hat und unter welcher Lizenz Modelle, Musik und Schriften stehen. Die Liste ist nur zum Lesen; Esc führt zurück."
+CTRL_MAP = f"(Class|SAVOptions|GetControlSettings {LOCAL})"
+UI_MAP = f"(Class|SAVOptions|GetUISettings {LOCAL})"
+SOUND = {"NewEnumerator13": "SC_Music", "NewEnumerator14": "SC_World", "NewEnumerator15": "SC_Effects", "NewEnumerator16": "SC_VoiceChat",
+         "NewEnumerator17": "SC_Dubbing"}
+MIX = '"/Game/Ash/Shared/BaseAssets/Audio/Mix/SCM_Master.SCM_Master"'
+
+
+def sc_pfad(n):
+    return f'"/Game/Ash/Shared/BaseAssets/Audio/Mix/{n}.{n}"'
+
+
+def sonder_lesen():
+    """Index der Zeile aus dem echten Wert (-1 = kein Sonderschlüssel)."""
+    zweige = []
+    for k, _, _ in GRAFIK:
+        zweige.append((f'"g:{k}"', f"(bind gus{k} {GUS})\n        (bind q{k} (Settings|Get{k}Quality :self gus{k}))\n        (return q{k})"))
+    for e in ("NewEnumerator9", "NewEnumerator13", "NewEnumerator14", "NewEnumerator15", "NewEnumerator16", "NewEnumerator17"):
+        zweige.append((f'"c%:{e}"', f'(bind (v{e} f{e}) (Utilities|Map|Find {CTRL_MAP} "{e}"))\n        (return (select f{e} (Math|Float|Round (* v{e} 20.0)) -1))'))
+    for e in ("NewEnumerator0", "NewEnumerator1"):
+        zweige.append((f'"cs:{e}"', f'(bind (v{e} f{e}) (Utilities|Map|Find {CTRL_MAP} "{e}"))\n        (return (select f{e} (- (Math|Float|Round (* v{e} 10.0)) 1) -1))'))
+    for e in ("NewEnumerator11", "NewEnumerator12"):
+        zweige.append((f'"cf:{e}"', f'(bind (v{e} f{e}) (Utilities|Map|Find {CTRL_MAP} "{e}"))\n        (return (select f{e} (Utilities|Array|FindItem (Variables|Default|GetWerte) (Utilities|String|ToString(Integer) (Math|Float|Round v{e}))) -1))'))
+    for e, an in (("NewEnumerator11", True), ("NewEnumerator0", True), ("NewEnumerator1", True), ("NewEnumerator9", False)):
+        zweige.append((f'"u:{e}"', f'(bind (v{e}u f{e}u) (Utilities|Map|Find {UI_MAP} "{e}"))\n        (return (select f{e}u (select v{e}u {0 if an else 1} {1 if an else 0}) -1))'))
+    code = "(fn SonderLesen (Key)\n"
+    tiefe = 0
+    for i, (k, body) in enumerate(zweige):
+        pre = "  " * (tiefe + 1)
+        code += f"{pre}({'if' if i == 0 else 'elif'} (Utilities|String|EqualExactly(String) Key {k})\n{pre}  {body}\n"
+        tiefe += 1
+    code += "  " * (tiefe + 1) + "(else\n" + "  " * (tiefe + 2) + "(return -1))" + ")" * tiefe + ")"
+    return code
+
+
+def sonder_schreiben():
+    """Wert anwenden und im Paket-Speicher ablegen (Index i, Text wert)."""
+    z = []
+    for k, _, _ in GRAFIK:
+        z.append((f'"g:{k}"', f"(Settings|Set{k}Quality {GUS} i)\n        (Settings|ApplySettings {GUS} false)\n        (Settings|SaveSettings {GUS})"))
+    z.append(('"l:lumen"', '(Development|ExecuteConsoleCommand (select (== i 0) "r.DynamicGlobalIlluminationMethod 1" "r.DynamicGlobalIlluminationMethod 0") (Game|GetPlayerController 0))\n        (Development|ExecuteConsoleCommand (select (== i 0) "r.ReflectionMethod 1" "r.ReflectionMethod 2") (Game|GetPlayerController 0))'))
+    for e, sc in SOUND.items():
+        z.append((f'"c%:{e}"', f'(Utilities|Map|Add {CTRL_MAP} "{e}" (* i 0.05))\n        (bind (g{e} gf{e}) (Utilities|Map|Find {CTRL_MAP} "NewEnumerator9"))\n        (Audio|SetSoundMixClassOverride {MIX} {sc_pfad(sc)} (* (* i 0.05) (select gf{e} g{e} 1.0)) 1.0 0.0)'))
+    z.append(('"c%:NewEnumerator9"', f'(Utilities|Map|Add {CTRL_MAP} "NewEnumerator9" (* i 0.05))\n        (CallFunction|TonAlle)'))
+    for e in ("NewEnumerator0", "NewEnumerator1"):
+        z.append((f'"cs:{e}"', f'(Utilities|Map|Add {CTRL_MAP} "{e}" (* (+ i 1) 0.1))'))
+    for e in ("NewEnumerator11", "NewEnumerator12"):
+        z.append((f'"cf:{e}"', f'(Utilities|Map|Add {CTRL_MAP} "{e}" (Utilities|String|StringToFloat Wert))'))
+    for e, an in (("NewEnumerator11", True), ("NewEnumerator0", True), ("NewEnumerator1", True), ("NewEnumerator9", False)):
+        z.append((f'"u:{e}"', f'(Utilities|Map|Add {UI_MAP} "{e}" (== i {0 if an else 1}))'))
+    z.append(('"k:wackeln"', '(bind mod (Game|Player|FindCameraModifierbyClass (Game|GetPlayerCameraManager 0) "/Script/Engine.CameraModifier_CameraShake"))\n        (if (== i 0)\n          (CameraModifier|EnableModifier mod)\n          (else\n            (CameraModifier|DisableModifier mod true)))'))
+    code = "(fn SonderSchreiben (Key i Wert)\n"
+    tiefe = 0
+    for j, (k, body) in enumerate(z):
+        pre = "  " * (tiefe + 1)
+        code += f"{pre}({'if' if j == 0 else 'elif'} (Utilities|String|EqualExactly(String) Key {k})\n{pre}  {body}\n"
+        tiefe += 1
+    code += "  " * (tiefe + 1) + "(else)" + ")" * tiefe + ")"
+    return code
+
+
+R_TONALLE = f"""(fn TonAlle ()
+  (bind (g gf) (Utilities|Map|Find {CTRL_MAP} "NewEnumerator9"))
+  (bind gesamt (select gf g 1.0))
+""" + "".join(f"""  (bind (v{e} f{e}) (Utilities|Map|Find {CTRL_MAP} "{e}"))
+  (Audio|SetSoundMixClassOverride {MIX} {sc_pfad(sc)} (* gesamt (select f{e} v{e} 1.0)) 1.0 0.0)
+""" for e, sc in SOUND.items()) + ")"
+R_SETZEN_N = R_SETZEN.replace("""          (bind (gespeichert gef) (Utilities|Map|Find (Class|SAVOptions|GetAshWerte {LOCAL}) NeuKey))
+          (Variables|Default|SetIndex (select gef gespeichert NeuStd))""".replace("{LOCAL}", LOCAL), """          (bind (gespeichert gef) (Utilities|Map|Find (Class|SAVOptions|GetAshWerte {LOCAL}) NeuKey))
+          (bind sonder (CallFunction|SonderLesen :Key NeuKey))
+          (Variables|Default|SetIndex (select (>= sonder 0) sonder (select gef gespeichert NeuStd)))""".replace("{LOCAL}", LOCAL))
+assert R_SETZEN_N != R_SETZEN
+R_UEBERNEHMEN_N = R_UEBERNEHMEN.replace("""  (bind wert (Utilities|Array|Get(acopy) (Variables|Default|GetWerte) i))
+""", """  (bind wert (Utilities|Array|Get(acopy) (Variables|Default|GetWerte) i))
+  (CallFunction|SonderSchreiben :Key key :i i :Wert wert)
+  (Class|BPIGameInstance|BPIGameInstanceRequestLocalSave(Message) (Game|GetGameInstance))
+""")
+assert R_UEBERNEHMEN_N != R_UEBERNEHMEN
+E_REITER_N = E_REITER.replace(f"""  (if (== Nr 2)
+    {umps_zweig(2)}
+    (elif (== Nr 3)
+      {umps_zweig(3)}
+      (elif (== Nr 4)
+        {umps_zweig(4)}
+        (else
+          (CallFunction|ZeilenBauen :Nr Nr)))))""", """  (CallFunction|ZeilenBauen :Nr Nr)""")
+assert E_REITER_N != E_REITER
+E_ZEILEN_N = E_ZEILEN.replace(f"""  (if (== Nr 1)
+    (bind ui (UserInterface|CreateWidget "/Game/Ash/UI/Lobby/W_Option_UI.W_Option_UI_C" (Widget|GetOwningPlayer)))
+    (Widget|Panel|AddChild ({VS}Seite) ui)
+    (Variables|Default|SetUmps ui)
+    (Widget|SetVisibility (Widget|GetParent (Widget|GetParent (Class|WOptionUI|GetDescriptionName :self ui))) "Collapsed")))""", ")")
+assert E_ZEILEN_N != E_ZEILEN
+E_ZEIGEN_N = E_ZEIGEN.replace("""      (Widget|SetText(Text) ({VS}ETitel) "")
+      (Widget|SetText(Text) ({VS}EText) "Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.")""".replace("{VS}", VS), f"""      (if (== (Variables|Default|GetTab) 6)
+        (Widget|SetText(Text) ({VS}ETitel) "Über Ash")
+        (Widget|SetText(Text) ({VS}EText) "{UEBER_TEXT}")
+        (else
+          (Widget|SetText(Text) ({VS}ETitel) "")
+          (Widget|SetText(Text) ({VS}EText) "Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.")))""")
+assert E_ZEIGEN_N != E_ZEIGEN
+E_EG_N = E_EG.replace("""        (:"Is Not Valid"
+          (CallFunction|UmpsText))))))""", """        (:"Is Not Valid")))))""")
+assert E_EG_N != E_EG
+
+if ABSCHNITT == "s6n_zeile":
+    bp = P_SROW
+    b = unreal.load_asset(bp)
+    meine.append(bp)
+    for gn, params in (("SonderLesen", [("Key", "string", True), ("Index", "int", False)]),
+                       ("SonderSchreiben", [("Key", "string", True), ("i", "int", True), ("Wert", "string", True)]), ("TonAlle", [])):
+        graph_neu(b, gn, params)
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "TonAlle"), R_TONALLE)
+    schreiben(BT.get_graph(b, "SonderLesen"), sonder_lesen())
+    schreiben(BT.get_graph(b, "SonderSchreiben"), sonder_schreiben())
+    schreiben(BT.get_graph(b, "Setzen"), R_SETZEN_N)
+    schreiben(BT.get_graph(b, "Uebernehmen"), R_UEBERNEHMEN_N)
+    kompilieren(bp)
+    speichern()
+
+if ABSCHNITT == "s6n_fenster":
+    bp = P_SET
+    b = unreal.load_asset(bp)
+    meine.append(bp)
+    w_(bp, "Abdunklung").get_editor_property("brush").set_editor_property("tint_color", unreal.SlateColor(specified_color=lin("#08080A", 0.94)))
+    image(w_(bp, "Abdunklung"), brush(tint=lin("#08080A", 0.94)))
+    leeren(BT.get_graph(b, "UmpsText"))
+    for gn, code in (("ReiterZeigen", E_REITER_N), ("ZeilenBauen", E_ZEILEN_N), ("Zeigen", E_ZEIGEN_N)):
+        schreiben(BT.get_graph(b, gn), code)
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    try:
+        schreiben(eg, E_EG_N)
+    except RuntimeError as e:
+        if "Event Dispatcher pin is not connected" not in str(e):
+            raise
+    knopf_delegaten(eg, {"GetKnopfStandard": "KlickStandard", "GetKnopfZurueck": "KlickZurueck"})
+    bel.remove_function_graph(b, "UmpsText")
+    kompilieren(bp)
+    cdo = unreal.get_default_object(b.generated_class())
+    cdo.set_editor_property("DTab", [e[0] for e in EINST_N])
+    cdo.set_editor_property("DKey", [e[1] for e in EINST_N])
+    cdo.set_editor_property("DLabel", [e[2] for e in EINST_N])
+    cdo.set_editor_property("DWerte", [e[3] for e in EINST_N])
+    cdo.set_editor_property("DStd", [e[4] for e in EINST_N])
+    cdo.set_editor_property("DText", [e[5] for e in EINST_N])
+    kompilieren(bp)
+    print(TAG, "Zeilen", len(unreal.get_default_object(b.generated_class()).get_editor_property("DKey")))
+    # dunkler Grund auch hinter Spielständen und Hilfe (Kästen dürfen kein Menü durchscheinen lassen)
+    for p in (P_SAVE, P_HELP):
+        image(w_(p, "Abdunklung"), brush(tint=lin("#08080A", 0.94)))
+        meine.append(p)
+        kompilieren(p)
+    speichern()
+
+if ABSCHNITT == "s6n_grund":   # Fenstergrund nach Vorgabe Farben: Kästen mindestens 85 % deckend (vorher 80 % -> 66 %)
+    m = unreal.load_asset(f"{STYLE}/M_AshFensterGrund")
+    neu = {0.80: 0.94, 0.66: 0.88}
+    n = 0
+    for e in unreal.ObjectIterator(unreal.MaterialExpressionConstant):
+        if e.get_outer() == m:
+            r = round(e.get_editor_property("r"), 2)
+            if r in neu:
+                e.set_editor_property("r", neu[r])
+                n += 1
+    print(TAG, "Deckkraft geändert", n)
+    mel.recompile_material(m)
+    meine.append(f"{STYLE}/M_AshFensterGrund")
+    speichern()
+
+
+# --- Nacharbeit Schritt 6: Einstellungen beim Start anwenden (Lumen, Lautstärken, Kamerawackeln) – Komponente am Controller ---
+P_EINSTK = "/Game/Ash/Core/Components/BPC_AshEinstellungen"
+ASHW = f"(Class|SAVOptions|GetAshWerte {LOCAL})"
+K_ANWENDEN = f"""(fn AnwendenE ()
+  (bind (lu luf) (Utilities|Map|Find {ASHW} "l:lumen"))
+  (if (and luf (== lu 1))
+    (Development|ExecuteConsoleCommand "r.DynamicGlobalIlluminationMethod 0" (Game|GetPlayerController 0))
+    (Development|ExecuteConsoleCommand "r.ReflectionMethod 2" (Game|GetPlayerController 0)))
+  (CallFunction|TonAlleE))"""
+K_WACKELN = f"""(fn WackelnE ()
+  (bind (wa waf) (Utilities|Map|Find {ASHW} "k:wackeln"))
+  (if (and waf (== wa 1))
+    (bind mod (Game|Player|FindCameraModifierbyClass (Game|GetPlayerCameraManager 0) "/Script/Engine.CameraModifier_CameraShake"))
+    (Utilities|IsValid mod
+      (:"Is Valid"
+        (CameraModifier|DisableModifier mod true))
+      (:"Is Not Valid"))))"""
+K_EG = """(event EventBeginPlay
+  (CallFunction|AnwendenE))
+
+(event EventTick (DeltaSeconds)
+  (Variables|Default|SetAkku (+ (Variables|Default|GetAkku) DeltaSeconds))
+  (if (>= (Variables|Default|GetAkku) 1.0)
+    (Variables|Default|SetAkku 0.0)
+    (CallFunction|WackelnE)))"""
+
+if ABSCHNITT == "s6n_start":
+    if not eal.does_asset_exist(P_EINSTK):
+        f = unreal.BlueprintFactory()
+        f.set_editor_property("parent_class", unreal.ActorComponent)
+        tools.create_asset("BPC_AshEinstellungen", P_EINSTK.rsplit("/", 1)[0], unreal.Blueprint, f)
+    b = unreal.load_asset(P_EINSTK)
+    meine.append(P_EINSTK)
+    variable(P_EINSTK, "Akku", "float")
+    for gn in ("AnwendenE", "WackelnE", "TonAlleE"):
+        graph_neu(b, gn)
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "TonAlleE"), R_TONALLE.replace("(fn TonAlle ()", "(fn TonAlleE ()"))
+    schreiben(BT.get_graph(b, "AnwendenE"), K_ANWENDEN)
+    schreiben(BT.get_graph(b, "WackelnE"), K_WACKELN)
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    schreiben(eg, K_EG)
+    kompilieren(P_EINSTK)
+    pcb = unreal.load_asset(P_PC)
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    handles = sds.k2_gather_subobject_data_for_blueprint(pcb)
+    namen = [str(unreal.SubobjectDataBlueprintFunctionLibrary.get_variable_name(sds.k2_find_subobject_data_from_handle(h))) for h in handles]
+    if "AshEinstellungen" not in namen:
+        p = unreal.AddNewSubobjectParams(parent_handle=handles[0], new_class=b.generated_class(), blueprint_context=pcb)
+        h, fail = sds.add_new_subobject(p)
+        sds.rename_subobject(h, unreal.Text("AshEinstellungen"))
+        print(TAG, "Komponente am Controller", fail)
+    meine.append(P_PC)
+    kompilieren(P_PC)
+    speichern()
