@@ -4,7 +4,7 @@
 # VORBEREITET OHNE EDITOR, UNGEPRÜFT: zuerst „lesen“, dann die Namen in KAESTEN gegen H:/ASH/Saved/u4a_a3 prüfen.
 # Aufruf je Abschnitt (kein Play, Oberfläche Englisch, nur wenn kein anderer Chat im Editor baut):
 #   ue_remote.py "G:/Game/Tools/u4a_a3.py <abschnitt>" --project Ash --timeout 300
-# Abschnitte: lesen | rahmen | knoepfe | tasten | faecher | deutsch | hud
+# Abschnitte: lesen | rahmen | knoepfe | tasten | faecher | deutsch | hud | lesen_rest | rest (Aufgabe 10)
 import os
 import re
 import sys
@@ -47,6 +47,9 @@ def stil(w, fi, col, upper=True, shadow=None):
 ZIELE = ["W_InventoryHUD", "W_Inventory", "W_Crafting", "W_ItemSlot", "W_Hotbar", "W_PlayerStats", "W_Refinery", "W_ArmorPanel",
          "W_NearbyLoot", "W_CraftingListing", "W_CraftingQueue", "W_CraftingRecipe", "W_AshCraftHeader", "W_Inventory_ItemOptions",
          "W_Inventory_ItemOptions_ActionButton", "W_InputHelp", "W_MenuSwitchButton", "W_DragItem", "WBP_AshFeuerFach"]
+# Aufgabe 10: alle sichtbaren Widgets, die weder U4b noch dieser Plan schon abdecken (Spalte neu = ja)
+with open("G:/Game/Tools/ash_tables/u4a_a3_alle_fenster.csv", encoding="utf-8") as _f:
+    REST = [z["widget"] for z in __import__("csv").DictReader(_f) if z["neu"] == "ja"]
 PROPS = {"TextBlock": ("text", "font", "color_and_opacity", "text_transform_policy"),
          "Border": ("background", "padding"),
          "Image": ("brush", "color_and_opacity"),
@@ -64,10 +67,10 @@ def kurz(v, n=300):
     return s.replace("\n", " ")[:n]
 
 
-if A3 == "lesen":
+if A3 in ("lesen", "lesen_rest"):
     ziel = "H:/ASH/Saved/u4a_a3"
     os.makedirs(ziel, exist_ok=True)
-    for n in ZIELE:
+    for n in (ZIELE if A3 == "lesen" else REST):
         p = pfad(n)
         if not eal.does_asset_exist(p):
             print(TAG, "fehlt", p)
@@ -281,29 +284,34 @@ DE_EXTRA = {"drop all": "Alles fallenlassen", "sort": "Sortieren", "stack same":
             "workbench": "Werkbank"}   # nur, wo die Tabelle nichts hat; beim Lauf prüfen und in die Tabelle übernehmen
 TASTEN = {"t", "g", "h", "f", "r", "e", "q", "enter", "esc", "shift g", "del", "tab", "10", "+", "−", "-", "0"}
 
+def deutsch_baum(n, p):
+    """Baum-Texte über die Spalte en ersetzen; gibt die Zahl der ersetzten Texte zurück."""
+    neu = 0
+    for name, kl, par, _ in baum(p):
+        if kl != "TextBlock":
+            continue
+        w = w_(p, name)
+        alt = str(w.get_editor_property("text")).strip()
+        k = alt.lower()
+        if not k or k in TASTEN or not re.search("[a-z]", k):
+            continue
+        de = DE_EXTRA.get(k) or DE.get(k)
+        if de:
+            w.set_editor_property("text", unreal.Text(de))
+            neu += 1
+            print(TAG, n, name, repr(alt), "->", repr(de))
+        else:
+            print(TAG, "OHNE ÜBERSETZUNG", n, name, repr(alt))
+    return neu
+
+
 if A3 == "deutsch":
     for n in ZIELE:
         p = pfad(n)
         if not eal.does_asset_exist(p):
             continue
         unreal.load_asset(p)
-        neu = 0
-        for name, kl, par, _ in baum(p):
-            if kl != "TextBlock":
-                continue
-            w = w_(p, name)
-            alt = str(w.get_editor_property("text")).strip()
-            k = alt.lower()
-            if not k or k in TASTEN or not re.search("[a-z]", k):
-                continue
-            de = DE_EXTRA.get(k) or DE.get(k)
-            if de:
-                w.set_editor_property("text", unreal.Text(de))
-                neu += 1
-                print(TAG, n, name, repr(alt), "->", repr(de))
-            else:
-                print(TAG, "OHNE ÜBERSETZUNG", n, name, repr(alt))
-        if neu:
+        if deutsch_baum(n, p):
             meine.append(p)
             kompilieren(p)
     speichern()
@@ -362,4 +370,103 @@ if A3 == "hud":
             sb.set_height_override(38)
     meine.append(bp)
     kompilieren(bp)
+    speichern()
+
+
+# ===================== Aufgabe 10: Rest-Fenster in A3 (nur Aussehen; UNGEPRÜFT, vorbereitet 09.11. ohne Editor) =====================
+# Liste REST = Tools/ash_tables/u4a_a3_alle_fenster.csv, Spalte neu = ja. Funktion, Anordnung und Größen bleiben;
+# U3b (Bauen) und U5 (Dialog, Tod, Figur) bauen später um. Vorher „lesen_rest“ und FENSTER-Kästen eintragen.
+TEXT_A3 = lin("#ECE4D2")
+TITEL_A3 = lin("#E6C784")
+OHNE_KNOPF = {"W_RadialMenu", "W_RadialPart", "W_RadialPart_Building", "W_Skill", "W_SkillLine", "W_SkillTreeBuilder",
+              "W_SkillTree_Agility", "W_SkillTree_Power", "W_SkillTree_Survivor"}   # Buttons sind dort Grafik (Rad, Fertigkeits-Knoten)
+HUD_REST = {"W_Notification", "W_ShortNotification", "W_QuestLogUpdated", "W_EliminationNotification", "W_RestrictedAreaWarning",
+            "W_LevelUp", "W_MissionFinished", "W_Subtitle", "W_InGameQuestPanel", "W_Ingame_Objective", "W_PlayerInteraction",
+            "W_Damage", "W_Edible", "W_CharacterEffect", "W_Ammo", "W_3DAmmo", "W_Crosshair", "W_Marker", "W_Minimap",
+            "W_Health_Bar", "W_NPC_Nametag", "W_Playerlevel", "W_BuildingInfo", "W_InputInfo", "W_InputActionInfo", "W_Defeated"}
+HUD_KASTEN = {"W_PlayerInteraction", "W_InGameQuestPanel", "W_Ingame_Objective", "W_BuildingInfo"}   # §3: Kästen nur Quest, Hinweis, Bauen
+FENSTER = {   # Widget: (Kasten = Border um den ganzen Inhalt, Titel). Kasten None = nach „lesen_rest“ eintragen
+    "W_Menu": (None, "Tagebuch"), "W_SkillMenu": (None, "Fertigkeiten"), "W_Social": (None, "Gruppe"),
+    "W_InviteMenu": (None, "Einladen"), "W_Dialogue": (None, "Gespräch"), "W_Tutorial": (None, "Hilfe"),
+    "W_BuildingMenu": (None, "Bauen"), "W_Chat": (None, "Chat")}   # Gespräch: Name des NPC später über TitelSetzen (Aufgabe 2)
+ZAHL = re.compile(r"[\d\s.,:/%+\-−×]+")
+
+
+def neutral(c):
+    return max(c.r, c.g, c.b) - min(c.r, c.g, c.b) < 0.08
+
+
+def dunkel(c):
+    return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b < 0.06 and c.a >= 0.3
+
+
+def a3_text(w, hud, im_knopf):
+    gr = w.get_editor_property("font").get_editor_property("size")
+    t = str(w.get_editor_property("text")).strip()
+    alt = w.get_editor_property("color_and_opacity").get_editor_property("specified_color")
+    if im_knopf:
+        stil(w, font("F_AshOswald", "Regular", 13, 60), HELL)
+        return
+    if t and ZAHL.fullmatch(t):
+        fi, col = font("F_AshOswald", "Regular", gr), None
+    elif gr >= 18:
+        fi, col = font("F_AshCinzel", "SemiBold", gr, 120), TITEL_A3
+    else:
+        fi, col = font("F_AshSourceSans", "Regular", gr), None
+    if col is None:   # Signalfarben (rot, grün, Seltenheit) bleiben, nur Weiß/Grau wird Ash-Text bzw. Nebentext
+        col = (TEXT_A3 if alt.r > 0.5 else NEBEN) if neutral(alt) else alt
+    stil(w, fi, col, upper=False, shadow=SCHATTEN if hud else None)
+
+
+def a3_widget(n, p):
+    hud = n in HUD_REST
+    b = baum(p)
+    knoepfe = [] if n in OHNE_KNOPF else [e[0] for e in b if e[1] == "Button"]
+    rich, bilder = [], 0
+    for name, kl, par, _ in b:
+        w = w_(p, name)
+        if kl == "TextBlock":
+            a3_text(w, hud, any(k in knoepfe for k in vorfahren(b, name)))
+        elif kl == "RichTextBlock":
+            rich.append(name)
+        elif kl == "Border":
+            bg = w.get_editor_property("background")
+            if str(bg.get_editor_property("draw_as")).endswith("NO_DRAW_TYPE"):
+                continue
+            if dunkel(bg.get_editor_property("tint_color").get_editor_property("specified_color")):
+                if not hud:
+                    w.set_editor_property("background", kasten_brush())
+                elif n in HUD_KASTEN:   # §3 Kasten rgba(8,8,10,.6), Saum wie Fach
+                    w.set_editor_property("background", brush(draw="ROUNDED_BOX", tint=lin("#08080A", 0.6), outline=(1, lin("#C9963E", 0.32))))
+                else:                   # §3: HUD-Text ohne Kasten, nur Schatten
+                    w.set_editor_property("background", brush(draw="NO_DRAW_TYPE"))
+        elif kl == "ProgressBar":       # Grund wie Schieber-Spur (§3b), Füllfarbe bleibt
+            st = w.get_editor_property("widget_style")
+            st.set_editor_property("background_image", brush(draw="ROUNDED_BOX", tint=lin("#000000", 0.45), outline=(1, lin("#C9963E", 0.45))))
+            w.set_editor_property("widget_style", st)
+        elif kl == "Image":
+            bilder += 1
+    for k in knoepfe:
+        w_(p, k).set_editor_property("widget_style", knopf_stil(False))
+        knopf_schein(p, k)
+    kasten, titel = FENSTER.get(n, (None, None))
+    if kasten:
+        rahmen_um(p, kasten, None, kasten + "Rahmen", titel, None)
+    elif n in FENSTER:
+        print(TAG, "KASTEN OFFEN", n, "(FENSTER nach lesen_rest eintragen, sonst ohne Rahmen)")
+    de = deutsch_baum(n, p)
+    print(TAG, n, f"{'HUD' if hud else 'Fenster/Teil'}: {len(knoepfe)} Knöpfe, {de} Texte deutsch, Bilder {bilder} unverändert",
+          f"RichText (Stil-Tabelle prüfen): {rich}" if rich else "")
+
+
+if A3 == "rest":
+    for n in REST:
+        p = pfad(n)
+        if not eal.does_asset_exist(p):
+            print(TAG, "fehlt", p)
+            continue
+        unreal.load_asset(p)
+        a3_widget(n, p)
+        meine.append(p)
+        kompilieren(p)
     speichern()
