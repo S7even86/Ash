@@ -2799,3 +2799,310 @@ if ABSCHNITT == "s6_anbinden":
     meine.append(P_PAUSE)
     kompilieren(P_PAUSE)
     speichern()
+
+
+# ===================== Schritt 7: Koop (§18, Seite „Ash Koop“) =====================
+P_WROW, P_COOP = f"{MENUS}/WBP_AshWorldRow", f"{MENUS}/WBP_AshCoop"
+VW = "Variables|WBP_AshWorldRow|Get"
+VC = "Variables|WBP_AshCoop|Get"
+SBR = "/Script/OnlineSubsystemUtils.BlueprintSessionResult"
+
+W_SETZEN = f"""(fn Setzen (Neu)
+  (Variables|Default|SetErgebnis Neu)
+  (bind cur (Online|Session|GetCurrentPlayers Neu))
+  (bind max (Online|Session|GetMaxPlayers Neu))
+  (Widget|SetText(Text) ({VW}Name) (Utilities|Text|ToText(String) (Online|Session|GetServerName Neu)))
+  (Widget|SetText(Text) ({VW}Info) (Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append "Spieler " (Utilities|String|ToString(Integer) cur)) " / ") (Utilities|String|ToString(Integer) max)) " · Ping ") (Utilities|String|Append (Utilities|String|ToString(Integer) (Online|Session|GetPinginMs Neu)) " ms"))))
+  (if (>= cur max)
+    (Widget|SetVisibility ({VW}KnopfBeitreten) "Collapsed")
+    (Widget|SetVisibility ({VW}Voll) "HitTestInvisible")
+    (Widget|SetRenderOpacity ({VW}Texte) 0.5)))"""
+W_EG = f"""(event Custom|KlickBeitreten
+  (Class|BPCLobbyComponent|JoinToSession (Class|BFLLobby|GetLobbyComponent (Game|GetPlayerController 0)) (Variables|Default|GetErgebnis)))
+
+(event UserInterface|EventConstruct
+  (Button|Event|BindEventtoOnClicked :self ({VW}KnopfBeitreten)))"""
+
+if ABSCHNITT == "s7_zeile":
+    bp = P_WROW
+    neues_wbp(bp)
+    ab = add(bp, C["Border"], "Abstand")
+    ab.set_editor_property("background", brush(tint=lin("#000000", 0.0)))
+    ab.set_editor_property("padding", unreal.Margin(0, 0, 0, 6))
+    r = add(bp, C["Overlay"], "Rahmen", "Abstand")
+    g = add(bp, C["Image"], "Grund", "Rahmen")
+    image(g, brush(draw="ROUNDED_BOX", tint=lin("#121216", 0.5), outline=(1, lin("#FFFFFF", 0.08))))
+    slot(g, h="FILL", v="FILL")
+    z = add(bp, C["HorizontalBox"], "Zeile", "Rahmen")
+    slot(z, pad=(14, 10, 14, 10), h="FILL", v="CENTER")
+    tx = add(bp, C["VerticalBox"], "Texte", "Zeile")
+    slot(tx, fill=True, v="CENTER")
+    n = add(bp, C["TextBlock"], "Name", "Texte")
+    text(n, "Welt", font("F_AshCinzel", "Medium", 17, 60), lin("#ECE4D2"))
+    i = add(bp, C["TextBlock"], "Info", "Texte")
+    text(i, "", font("F_AshSourceSans", "Regular", 13), lin("#C9C2B4"))
+    v = add(bp, C["TextBlock"], "Voll", "Zeile")
+    text(v, "voll", font("F_AshOswald", "Regular", 12, 60), lin("#A9A294"), upper=True)
+    slot(v, v="CENTER")
+    vis(v, "COLLAPSED")
+    slot(knopf(bp, "KnopfBeitreten", "Zeile", "Beitreten", "", True), pad=(10, 0, 0, 0), v="CENTER")
+    for nm in ("Name", "Info", "Voll", "Texte", "KnopfBeitreten"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{nm}"), bIsVariable=True)
+    b = unreal.load_asset(bp)
+    if "Ergebnis" not in BT.list_variables(b):
+        BT.add_struct_variable(b, "Ergebnis", unreal.load_object(None, SBR))
+    leeren(BT.get_graph(b, "EventGraph"))
+    gs = graph_neu(b, "Setzen")
+    try:
+        BT.add_struct_function_param(gs, "Neu", unreal.load_object(None, SBR), True)
+    except Exception as e:
+        print(TAG, "Neu", str(e)[-60:])
+    BT.compile_blueprint(b, True)
+    schreiben(gs, W_SETZEN)
+    eg = BT.get_graph(b, "EventGraph")
+    try:
+        schreiben(eg, W_EG)
+    except RuntimeError as e:
+        if "Event Dispatcher pin is not connected" not in str(e):
+            raise
+    knopf_delegaten(eg, {"GetKnopfBeitreten": "KlickBeitreten"})
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
+
+C_TABS = ["Freunde", "Offene Welten", "Code"]
+C_REITER = f"""(fn ReiterZeigen (Nr)
+  (Variables|Default|SetTab Nr)
+  (for i (range 3)
+    (bind t (Utilities|Casting|CastToTextBlock :Object (Widget|Panel|GetChildAt ({VC}Reiter) i))
+      (:then
+        (if (== i Nr)
+          (Class|Text|SetColorandOpacity :self t :ColorAndOpacity "{sc('#F0CF7A')}")
+          (else
+            (Class|Text|SetColorandOpacity :self t :ColorAndOpacity "{sc('#8D887E')}"))))
+      (:CastFailed)))
+  (Widget|SetVisibility ({VC}TafelFreunde) "Collapsed")
+  (Widget|SetVisibility ({VC}TafelWelten) "Collapsed")
+  (Widget|SetVisibility ({VC}TafelCode) "Collapsed")
+  (if (== Nr 0)
+    (Widget|SetVisibility ({VC}TafelFreunde) "SelfHitTestInvisible")
+    (elif (== Nr 1)
+      (Widget|SetVisibility ({VC}TafelWelten) "SelfHitTestInvisible")
+      (else
+        (Widget|SetVisibility ({VC}TafelCode) "SelfHitTestInvisible"))))
+  (if (== Nr 1)
+    (CallFunction|Suchen)))"""
+C_SUCHEN = f"""(event Custom|Suchen
+  (Widget|Panel|ClearChildren ({VC}Welten))
+  (Widget|SetText(Text) ({VC}WeltenInfo) "Suche nach offenen Welten …")
+  (Online|AdvancedSessions|FindSessionsAdvanced (Game|GetPlayerController 0) 20 false "AllServers"
+    (:OnSuccess
+      (bind ergebnisse _results)
+      (for r ergebnisse
+        (bind row (UserInterface|CreateWidget "/Game/Ash/UI/Menus/WBP_AshWorldRow.WBP_AshWorldRow_C" (Widget|GetOwningPlayer)))
+        (Class|WBPAshWorldRow|Setzen :self row :Neu r)
+        (Widget|Panel|AddChild ({VC}Welten) row))
+      (Widget|SetText(Text) ({VC}WeltenInfo) (select (> (Utilities|Array|Length ergebnisse) 0) "Offene Welten ohne Passwort. Volle Welten sind gedimmt." "Keine offene Welt gefunden. Mit R neu suchen.")))
+    (:OnFailure
+      (Widget|SetText(Text) ({VC}WeltenInfo) "Suche nicht möglich (Steam nicht verbunden). Mit R neu versuchen."))))"""
+C_START = """(fn Starten ()
+  (bind m (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass "/Game/Ash/UI/Menus/WBP_AshMainMenu.WBP_AshMainMenu_C") 0))
+  (Widget|RemovefromParent self)
+  (if (Class|WBPAshMainMenu|GetHatStand :self m)
+    (Class|WBPAshMainMenu|Weiterspielen :self m)
+    (else
+      (Class|WBPAshMainMenu|NeuesSpiel :self m))))"""
+C_STAND = """(fn StandWaehlen ()
+  (bind w (UserInterface|CreateWidget "/Game/Ash/UI/Menus/WBP_AshSaveWindow.WBP_AshSaveWindow_C" (Widget|GetOwningPlayer)))
+  (Widget|RemovefromParent self)
+  (bind lob (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass "/Game/Ash/UI/Lobby/W_LobbyMenu.W_LobbyMenu_C") 0))
+  (bind sl (Widget|AddChildtoOverlay (Class|WLobbyMenu|GetSecondaryMenu :self lob) w))
+  (Layout|OverlaySlot|SetHorizontalAlignment sl "HAlign_Fill")
+  (Layout|OverlaySlot|SetVerticalAlignment sl "VAlign_Fill"))"""
+C_EINLADEN = """(fn Einladen ()
+  (Online|AdvancedExternalUI|ShowInviteUI (Game|GetPlayerController 0)
+    (:OnSuccess)
+    (:OnFailure)))"""
+C_FREUNDE = """(fn Freunde ()
+  (Online|AdvancedExternalUI|ShowFriendsUI (Game|GetPlayerController 0)
+    (:OnSuccess)
+    (:OnFailure)))"""
+C_KEY = f"""(fn OnKeyDown (MyGeometry InKeyEvent)
+  (bind name (Utilities|String|ToString(Text) (Input|Key|GetKeyDisplayName (Input|KeyEvent|GetKey InKeyEvent))))
+  (if (Utilities|String|EqualExactly(String) name "Q")
+    (CallFunction|ReiterZeigen :Nr (select (== (Variables|Default|GetTab) 0) 2 (- (Variables|Default|GetTab) 1)))
+    {H}
+    (elif (Utilities|String|EqualExactly(String) name "E")
+      (CallFunction|ReiterZeigen :Nr (select (== (Variables|Default|GetTab) 2) 0 (+ (Variables|Default|GetTab) 1)))
+      {H}
+      (elif (Utilities|String|EqualExactly(String) name "R")
+        (CallFunction|Suchen)
+        {H}
+        (elif (Utilities|String|EqualExactly(String) name "Tab")
+          (CallFunction|Einladen)
+          {H}
+          (else
+            (switch Utilities|FlowControl|Switch|SwitchonEUINavigationAction (Input|KeyEvent|GetKeyEventNavigationAction InKeyEvent)
+              (:Back (Widget|RemovefromParent self) {H})
+              (:Accept (CallFunction|Starten) {H})
+              (:Invalid {U}))))))))"""
+C_EG = f"""(event Custom|KlickFreunde
+  (CallFunction|Freunde))
+
+(event Custom|KlickAktualisieren
+  (CallFunction|Suchen))
+
+(event Custom|KlickEinladen
+  (CallFunction|Einladen))
+
+(event Custom|KlickStand
+  (CallFunction|StandWaehlen))
+
+(event Custom|KlickStart
+  (CallFunction|Starten))
+
+(event Custom|KlickZurueck
+  (Widget|RemovefromParent self))
+
+(event UserInterface|EventDestruct
+  (bind lob (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass "/Game/Ash/UI/Lobby/W_LobbyMenu.W_LobbyMenu_C") 0))
+  (Utilities|IsValid lob
+    (:"Is Valid"
+      (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self lob) "Visible"))
+    (:"Is Not Valid")))
+
+(event UserInterface|EventConstruct
+  (Button|Event|BindEventtoOnClicked :self ({VC}KnopfFreunde))
+  (Button|Event|BindEventtoOnClicked :self ({VC}KnopfAktualisieren))
+  (Button|Event|BindEventtoOnClicked :self ({VC}KnopfEinladen))
+  (Button|Event|BindEventtoOnClicked :self ({VC}KnopfStand))
+  (Button|Event|BindEventtoOnClicked :self ({VC}KnopfStart))
+  (Button|Event|BindEventtoOnClicked :self ({VC}KnopfZurueck))
+  (CallFunction|ReiterZeigen :Nr 0)
+  (Class|WBPAshWindowFrame|Oeffnen :self ({VC}BeitretenRahmen))
+  (Class|WBPAshWindowFrame|Oeffnen :self ({VC}EigeneRahmen))
+  (Widget|SetKeyboardFocus self)
+  (bind lob (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass "/Game/Ash/UI/Lobby/W_LobbyMenu.W_LobbyMenu_C") 0))
+  (Utilities|IsValid lob
+    (:"Is Valid"
+      (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self lob) "Collapsed"))
+    (:"Is Not Valid")))
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (if (not (Widget|HasAnyUserFocusedDescendants self))
+    (Widget|SetKeyboardFocus self)))"""
+
+
+def absatz(bp, name, parent, t, groesse=15, farbe="#ECE4D2", pad=(0, 0, 0, 12)):
+    w = add(bp, C["TextBlock"], name, parent)
+    text(w, t, font("F_AshSourceSans", "Regular", groesse), lin(farbe), wrap=True)
+    slot(w, pad=pad)
+    return w
+
+
+if ABSCHNITT == "s7_fenster":
+    unreal.load_asset(P_MAIN)
+    bp = P_COOP
+    neues_wbp(bp)
+    add(bp, C["Overlay"], "Wurzel")
+    ab = add(bp, C["Image"], "Abdunklung", "Wurzel")
+    image(ab, brush(tint=lin("#08080A", 0.55)))
+    slot(ab, h="FILL", v="FILL")
+    br = add(bp, f"{bp_pfad(P_FRAME)}_C", "BeitretenRahmen", "Wurzel")
+    slot(br, pad=(600, 130, 700, 108), h="FILL", v="FILL")
+    br.set_editor_property("Titel", unreal.Text("Beitreten"))
+    er = add(bp, f"{bp_pfad(P_FRAME)}_C", "EigeneRahmen", "Wurzel")
+    slot(er, pad=(1260, 130, 96, 108), h="FILL", v="FILL")
+    er.set_editor_property("Titel", unreal.Text("Eigene Welt"))
+    for host, inhalt in (("BeitretenRahmen", "BeitretenInhalt"), ("EigeneRahmen", "EigeneInhalt")):
+        if not w_(bp, inhalt):
+            reg("SetNamedSlotContent", widgetBlueprint=ref(bp_pfad(bp)), hostWidget=ref(f"{bp_pfad(bp)}:WidgetTree.{host}"),
+                slotName="Inhalt", widgetClass=ref(C["VerticalBox"]), widgetName=inhalt)
+    # Beitreten: Reiter Freunde · Offene Welten · Code
+    rz = add(bp, C["HorizontalBox"], "ReiterZeile", "BeitretenInhalt")
+    slot(rz, pad=(0, 0, 0, 14))
+    tq, _ = taste_box(bp, "ReiterQ", "ReiterZeile", "Q")
+    slot(tq, pad=(0, 0, 12, 0), v="CENTER")
+    add(bp, C["HorizontalBox"], "Reiter", "ReiterZeile")
+    for i, n in enumerate(C_TABS):
+        t = add(bp, C["TextBlock"], f"C{i}", "Reiter")
+        text(t, n, font("F_AshCinzel", "SemiBold", 14, 100), lin("#8D887E"), upper=True)
+        slot(t, pad=(0 if i == 0 else 18, 0, 0, 0), v="CENTER")
+    te, _ = taste_box(bp, "ReiterE", "ReiterZeile", "E")
+    slot(te, pad=(12, 0, 0, 0), v="CENTER")
+    ta = add(bp, C["Overlay"], "Tafel", "BeitretenInhalt")
+    slot(ta, fill=True, h="FILL")
+    tf = add(bp, C["VerticalBox"], "TafelFreunde", "Tafel")
+    absatz(bp, "FreundeText", "TafelFreunde", "Deine Steam-Freunde siehst du im Steam-Overlay. Spielt jemand Ash, trittst du dort mit „Spiel beitreten“ bei; Einladungen an dich nimmst du dort an.")
+    slot(knopf(bp, "KnopfFreunde", "TafelFreunde", "Steam-Freunde öffnen", "", False), h="LEFT")
+    tw = add(bp, C["VerticalBox"], "TafelWelten", "Tafel")
+    absatz(bp, "WeltenInfo", "TafelWelten", "", 13, "#A9A294")
+    sb = add(bp, C["ScrollBox"], "Welten", "TafelWelten")
+    slot(sb, fill=True, h="FILL")
+    slot(knopf(bp, "KnopfAktualisieren", "TafelWelten", "Aktualisieren", "R", False), pad=(0, 10, 0, 0), h="LEFT")
+    tc = add(bp, C["VerticalBox"], "TafelCode", "Tafel")
+    absatz(bp, "CodeTitel", "TafelCode", "Mit Einladungscode beitreten")
+    cf = add(bp, C["TextBlock"], "CodeFeld", "TafelCode")
+    text(cf, "ASH-____-____", font("F_AshOswald", "Regular", 22, 200), lin("#8D887E"))
+    slot(cf, pad=(0, 0, 0, 12))
+    absatz(bp, "CodeHinweis", "TafelCode", "Codes kommen mit der Steam-Anbindung. Bis dahin: Einladung über Steam.", 13, "#A9A294")
+    # Eigene Welt
+    absatz(bp, "EigeneText", "EigeneInhalt", "Deine Welt läuft als Steam-Sitzung für bis zu vier Spieler. Freunde treten über Steam bei oder kommen über deine Einladung.")
+    absatz(bp, "EigeneStand", "EigeneInhalt", "Start nimmt deinen neuesten Spielstand; ohne Spielstand beginnt eine neue Welt.", 13, "#A9A294")
+    slot(knopf(bp, "KnopfStand", "EigeneInhalt", "Spielstand wählen", "", False), pad=(0, 4, 0, 0), h="LEFT")
+    fu = add(bp, C["Overlay"], "Fueller", "EigeneInhalt")
+    slot(fu, fill=True)
+    kn = add(bp, C["HorizontalBox"], "Knoepfe", "EigeneInhalt")
+    slot(kn, h="RIGHT")
+    knopf(bp, "KnopfZurueck", "Knoepfe", "Zurück", "Esc", False)
+    slot(knopf(bp, "KnopfEinladen", "Knoepfe", "Freunde einladen", "Tab", False), pad=(8, 0, 0, 0))
+    slot(knopf(bp, "KnopfStart", "Knoepfe", "Start", "Enter", True), pad=(8, 0, 0, 0))
+    for n in ("Reiter", "TafelFreunde", "TafelWelten", "TafelCode", "Welten", "WeltenInfo", "BeitretenRahmen", "EigeneRahmen",
+              "KnopfFreunde", "KnopfAktualisieren", "KnopfEinladen", "KnopfStand", "KnopfStart", "KnopfZurueck"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    variable(bp, "Tab", "int")
+    b = unreal.load_asset(bp)
+    leeren(BT.get_graph(b, "EventGraph"))
+    if "Suchen" in [g.get_name() for g in BT.list_graphs(b)]:
+        unreal.BlueprintEditorLibrary.remove_function_graph(b, "Suchen")   # früherer Versuch als Funktion
+    for gn, params in (("ReiterZeigen", [("Nr", "int", True)]), ("Starten", []), ("StandWaehlen", []),
+                       ("Einladen", []), ("Freunde", [])):
+        graph_neu(b, gn, params)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("Starten", C_START), ("StandWaehlen", C_STAND), ("Einladen", C_EINLADEN), ("Freunde", C_FREUNDE)):
+        schreiben(BT.get_graph(b, gn), code)
+    BT.compile_blueprint(b, True)
+    eg = BT.get_graph(b, "EventGraph")
+    try:   # Suche wartet auf Steam -> als Ereignis im Ereignisgraphen
+        schreiben(eg, C_SUCHEN + chr(10) + chr(10) + C_EG)
+    except RuntimeError as e:
+        if "Event Dispatcher pin is not connected" not in str(e):
+            raise
+    knopf_delegaten(eg, {"GetKnopfFreunde": "KlickFreunde", "GetKnopfAktualisieren": "KlickAktualisieren", "GetKnopfEinladen": "KlickEinladen",
+                         "GetKnopfStand": "KlickStand", "GetKnopfStart": "KlickStart", "GetKnopfZurueck": "KlickZurueck"})
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "ReiterZeigen"), C_REITER)
+    schreiben(graph_neu(b, "OnKeyDown"), C_KEY)
+    kompilieren(bp)
+    unreal.get_default_object(b.generated_class()).set_editor_property("is_focusable", True)
+    kompilieren(bp)
+    # Hauptmenü: Koop beitreten -> Koop-Fenster
+    b = unreal.load_asset(P_MAIN)
+    graph_neu(b, "KoopAuf")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "KoopAuf"), M_EINST.replace("EinstellungenAuf", "KoopAuf").replace("WBP_AshSettings.WBP_AshSettings_C", "WBP_AshCoop.WBP_AshCoop_C"))
+    best = MAIN_BEST.replace("""    (:0
+      (if (Variables|Default|GetHatStand)
+        (Class|BPIGameInstance|BPIGameInstanceSetServerSaveName(Message) (Game|GetGameInstance) (Variables|Default|GetStandName))
+        (Class|WLobbyMenu|StartGame :self lob :Level (Variables|Default|GetStandLevel))))
+    (:1 (Class|WLobbyMenu|Start :self lob))
+    (:2 (Class|WLobbyMenu|Start :self lob))""", """    (:0 (CallFunction|Weiterspielen))
+    (:1 (CallFunction|NeuesSpiel))
+    (:2 (CallFunction|LadenAuf))""").replace('(:5 (Widget|SetVisibility (Variables|WBP_AshMainMenu|GetRueckfrage) "Visible"))', "(:5 (CallFunction|RueckAuf))").replace(
+        "(:4 (Class|WLobbyMenu|OpenOptions :self lob))", "(:4 (CallFunction|EinstellungenAuf))").replace(
+        "(:3 (Class|WLobbyMenu|OpenServerMenu :self lob))", "(:3 (CallFunction|KoopAuf))")
+    assert "KoopAuf" in best and "EinstellungenAuf" in best
+    schreiben(graph_neu(b, "Bestaetigen"), best)
+    meine.append(P_MAIN)
+    kompilieren(P_MAIN)
+    speichern()
