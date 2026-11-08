@@ -45,4 +45,4 @@ Klären, ob der Umzug auf UMPS (0011) richtig bleibt und welche Absicherungen fe
 ## Offene Fragen
 1. ~~Probe vor U4b?~~ **Ja (S7even 08.11.)**, [Übergabe](2026-11-08-uebergabe-probe-harte-teile.md).
 2. Stimmt das Tor von rund 21 Bautagen ab M0 (Punkt 3)?
-3. GASP: vor M2 (ESRPG-Agent) oder als eigenes Kapitel nach M2 (UMPS-Agent)?
+3. ~~GASP vor oder nach M2?~~ **Vor M2 (S7even 08.11.).** Aufwand schätzt die Probe.

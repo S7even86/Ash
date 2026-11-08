@@ -16,7 +16,7 @@ Das Streitgespräch hat ergeben: Was Ash ausmacht, ist in H:\ASH noch nicht bele
 2. **Nur lesen (halber Tag):** Wo hängen in H:\ASH Schwert, Treffer, Schaden und das Anziehen von Kleidung? Wo würde `AC_AshKampf` andocken? Ergebnis als kurze Liste.
 3. **Nahkampf:** `AC_AshKampf` mit den nötigen Animationen nach H:\ASH holen und an die UMPS-Figur und den UMPS-Schaden hängen. Ziel der Probe: Kombo, schwerer Schlag, Block und Parade mit dem Schwert, Kamerastoß beim Treffer.
 4. **Kleidung:** ein Leinenstück und die Unterhose am UMPS-MetaHuman, beim Anlegen sichtbar gewechselt, nach Laden noch da.
-5. **GASP nur ansehen:** Aufwand schätzen, ob Motion Matching auf `ABP_Human` geht. Nichts bauen.
+5. **GASP nur ansehen:** Aufwand schätzen, ob Motion Matching auf `ABP_Human` geht. Nichts bauen. GASP kommt vor M2 (S7even 08.11.), die Schätzung geht in die Roadmap.
 6. Koop mit zwei Fenstern (Listen Server), Platz auf der Testkarte, Handtest-Seite mit Urteils-Knöpfen.
 
 ## Regeln
@@ -27,4 +27,3 @@ Das Streitgespräch hat ergeben: Was Ash ausmacht, ist in H:\ASH noch nicht bele
 
 ## Offene Fragen an S7even
 1. Stimmt das Tor für M1 von rund 21 Bautagen ab M0?
-2. GASP vor M2 oder als eigenes Kapitel nach M2?
