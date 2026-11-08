@@ -1,6 +1,6 @@
 # Fensterläden und Stall-Türen mit E – Entwurf
 
-Stand 02.11.2026, Chat „Bauen“. Gebaut auf Platz 23 der [Reihenfolge](../../analysis/2026-11-01-reihenfolge-chats.md), im Spiel mit zwei Spielern geprüft (`Tools/check_laden.py`), Handtest offen. Abschnitt „Im Editor geklärt“ steht am Schluss.
+Stand 02.11.2026, Chat „Bauen“. Gebaut auf Platz 23 der [Reihenfolge](../../archiv/vor-umps/analysis/2026-11-01-reihenfolge-chats.md), im Spiel mit zwei Spielern geprüft (`Tools/check_laden.py`), Handtest offen. Abschnitt „Im Editor geklärt“ steht am Schluss.
 
 ## Ziel
 
@@ -11,7 +11,7 @@ Läden und Fenster lassen sich mit E öffnen und schließen. Nichts geht mehr vo
 - 01.11., über den Koordinator: „aktuell geht alle automatisch auf, das soll man aber mit E öffnen und schließen können“.
 - 01.11., Frage F17 auf der Koordinator-Seite: „Einzeln“. Jeder Laden am Stall geht für sich auf und zu, auch die oberen, nicht mit dem Tor gekoppelt.
 - 28.10., Handtest: Das Fenster lässt sich nicht öffnen.
-- Der [Bauteile-Entwurf](2026-10-27-bauteile-house-forge-design.md) hatte Läden zum Öffnen ausgeklammert. Das ist damit überholt.
+- Der [Bauteile-Entwurf](../../archiv/vor-umps/superpowers/specs/2026-10-27-bauteile-house-forge-design.md) hatte Läden zum Öffnen ausgeklammert. Das ist damit überholt.
 
 ## Lösung
 

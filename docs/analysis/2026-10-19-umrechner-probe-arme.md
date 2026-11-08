@@ -1,7 +1,7 @@
 # Umrechner-Probe Arme und Hände (19.10.2026, Chat „Vorlage“)
 
 Anlass: S7even gefallen die Bogen-Animationen nicht („viele Fehler, Gliedmaßen verdreht, läuft alles andere als rund“) und er überlegt,
-ein fertiges Kampf-Gerüst zu kaufen (siehe [Kampfgerüst-Sichtung](2026-10-19-kampfgeruest-sichtung.md)). Vor jeder Kaufentscheidung sollte
+ein fertiges Kampf-Gerüst zu kaufen (siehe [Kampfgerüst-Sichtung](../archiv/vor-umps/analysis/2026-10-19-kampfgeruest-sichtung.md)). Vor jeder Kaufentscheidung sollte
 geklärt sein, ob der MetaHuman-Umrechner die Ursache ist, denn jedes gekaufte Paket liefe durch denselben Umrechner.
 
 ## Gebaut

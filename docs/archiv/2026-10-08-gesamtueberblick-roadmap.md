@@ -84,21 +84,21 @@ Entwicklungskarten; Inhalte mit festem Ort (Dorf, Ruine, Banditenlager) entstehe
 
 **Für Schritt H (Ressourcen) vorgemerkt, S7even 15.10. (aus Kapitel Werkzeuge):** Bäume beim Beil-Treffer: **Baum zittert**, verliert **Blätter**, ggf. Material (Rinde/Späne am Baum), **Kerbe im Stamm**, die mit jedem Hieb tiefer wird. S7even will im Ressourcen-Kapitel dabei alles nochmal etwas anpassen. Im Werkzeug-Kapitel bleiben nur Holz-Ton + Späne und Kamera-Stoß. Ebenso für **Stein/Erz** bei Spitzhacken-Treffern: **Staubwölkchen**, **Funken bei Erz** und weitere Rückmeldung am Gestein (Risse, Zerfallen) hier; im Werkzeug-Kapitel nur Stein-Ton + Splitter und Kamera-Stoß. Ebenso **Kadaver nach dem Häuten** verändert (Fell weg).
 
-**Für Schritt H (Ressourcen), 16.10.:** Sichtungskarten Holz (114 Modelle) und Stein/Erz (168) im Lager gebaut, Auswahl durch S7even offen – Übersicht, Launcher-Liste und Lücken: `docs/analysis/2026-10-16-ressourcen-sichtung.md`.
+**Für Schritt H (Ressourcen), 16.10.:** Sichtungskarten Holz (114 Modelle) und Stein/Erz (168) im Lager gebaut, Auswahl durch S7even offen – Übersicht, Launcher-Liste und Lücken: `docs/archiv/vor-umps/analysis/2026-10-16-ressourcen-sichtung.md`.
 
 **Kapitel Ressourcen (Schritt H) – Übergabe 16.10.:** alles zu Holz, Stein, Erz, Kadaver gesammelt in `docs/analysis/2026-10-16-kapitel-ressourcen.md` (Vorgaben, Schnittstellen aus Kapitel Werkzeuge, Sichtung, Lücken, Startfragen). Erst nach dem Werkzeug-Kapitel.
 
 **Neues Kapitel Schaden (vorgemerkt 16.10., S7even):** alle Schadens- und Haltbarkeitswerte an einer Stelle einstellbar machen und abstimmen – u. a. Hiebe bis zum Fallen je Baumgröße und Werkzeug (Ressourcen-Kapitel baut sie einstellbar, Zahlen hier), Schaden eines fallenden Baums (Richtwert ein Viertel der Gesundheit + Umwerfen), Waffen-/Werkzeugschaden, Tierschaden. Lage in der Reihenfolge noch offen.
 
 **Für Schritt F (Animations-Kapitel) vorgemerkt, S7even 13.10.:**
-1. **Holster und Rückenslot** für Waffen – **gebaut 13.10.** (Animationen-Chat: AC_AshHolster, Einstellung „Waffen am Körper zeigen“; Bericht `docs/analysis/2026-10-13-nachtbericht-animationen.md`), Handtest offen.
+1. **Holster und Rückenslot** für Waffen – **gebaut 13.10.** (Animationen-Chat: AC_AshHolster, Einstellung „Waffen am Körper zeigen“; Bericht `docs/archiv/vor-umps/analysis/2026-10-13-nachtbericht-animationen.md`), Handtest offen.
 2. **Sprinten unterbricht das Schleichen nicht mehr** – geduckt sprinten = schneller schleichen; Animationen dafür aus dem Simple Survival Animation Pack.
 3. **Genaue Anleitung** zum Bearbeiten/Austauschen von Animationen mit Notifies – **geschrieben 13.10.**: `docs/anleitungen/editor-einstellungen.md` §42.
 4. **Eigene Ernte-Animationen** für Axt (Holz) und Spitzhacke (Stein/Erz) statt der Schlag-Animation (schon einmal gewünscht).
 5. **Kampf viel flüssiger**: aktuell wirken Angriffe wie aneinandergereihte Einzel-Animationen – Übergänge, Blenden, Kombo-Fluss (siehe Kombo-System), Trefferpausen.
 
 **15.10. spät (S7even): Grundgerüst Bewegung + Kampf ohne Waffen fertig** – Bericht, Fehler, Gelerntes und die vier gemerkten
-nächsten Schritte (Ernte-Animationen, Klettern/Überspringen, Schwert-Kampf, Ausdauer-Management): `docs/analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md`.
+nächsten Schritte (Ernte-Animationen, Klettern/Überspringen, Schwert-Kampf, Ausdauer-Management): `docs/archiv/vor-umps/analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md`.
 
 Parallel, wo es passt: ESRPG ablösen (Stufe 0 jederzeit, Stufen 1–2 klein, Stufe 3 mit D).
 
@@ -111,7 +111,7 @@ in einen neuen Strang.
 - Render-Auflösung als Einstellung (Entwurf https://claude.ai/artifact/Gf2BkRo1Q5JQoMdU9EkSvw).
 - ESRPG ablösen: Richtung, Zeitpunkt Stufe 1–2, Stufe 0 jetzt löschen?
 - Gegenstands-BPs: Handtest Block 9, dann Ja zur Übernahme in `main`.
-- Kern-Schleife: Fragerunde beantwortet 10.10. (`docs/analysis/2026-10-10-fragerunde-kernschleife-antworten.md`); offen: Testgelände-Speichern, Pfeil-Modell, Speer. Detailpläne 7c/7d/7e/8 fertig; 7c und 7d gebaut (10.10.).
+- Kern-Schleife: Fragerunde beantwortet 10.10. (`docs/archiv/vor-umps/analysis/2026-10-10-fragerunde-kernschleife-antworten.md`); offen: Testgelände-Speichern, Pfeil-Modell, Speer. Detailpläne 7c/7d/7e/8 fertig; 7c und 7d gebaut (10.10.).
 - Kern-Schleife: Wiedereinstieg am Bett oder Bett + Schlafrolle; Detailpläne 7c/7d/7e/8.
 - Wiedereinloggen (Abnahme cf27) genauer beschreiben.
 - Plan Teil 2 abnehmen (Namen Dorf/NPCs, Taste Mana-Sicht, Vision-Bilder, Ruined Crypt ja/nein); Ort der Ruine.

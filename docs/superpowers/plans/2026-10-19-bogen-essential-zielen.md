@@ -90,6 +90,6 @@ Melee-Automat des Pakets (01 → 02 → 05 → 07 → 09_RM2 Salto), Griff-Socke
 
 ## Abschluss
 - STAND.md: Bogen-Kapitel-Zeile auf „Zielen/Spannen Essential Bow, Handtest offen“, Punkte 1–4 als Handtest-Punkte.
-- Bericht `docs/analysis/2026-10-19-bogen-essential-abschluss.md` (Gebaut, Entscheidungen, Gelernt, Fehler, Offen).
+- Bericht `docs/archiv/vor-umps/analysis/2026-10-19-bogen-essential-abschluss.md` (Gebaut, Entscheidungen, Gelernt, Fehler, Offen).
 - Offen danach: Stil B/C als Spielerwahl (später), Nachladen aus Hüftköcher (nur falls Köcher an die Hüfte wandert), Bogen-Nahkampf aus
   `Sequence/Attack` prüfen (Kombo B1–B3 heute Archer).

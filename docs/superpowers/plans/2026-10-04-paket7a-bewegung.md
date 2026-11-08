@@ -8,7 +8,7 @@
 
 **Tech Stack:** UE 5.8.3, ESRPG V5, Blueprint-DSL über Epics Unreal MCP (`write_graph_dsl`, `add_function_graph`, `create_node`/`connect_pins`), Engine-Python über `Tools/ue_remote.py`, Prüfungen in Play mit 2 Fenstern (Listen Server) über `Tools/run_check.sh`.
 
-**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 „Kampf“ + Absatz „Fragerunde Kampf 03./04.10.“; Gliederung in `docs/superpowers/plans/2026-09-28-ash-slice-v2-teil1.md` Task 7 (7a). ESRPG-Befunde: `C:/Users/s7eve/AppData/Local/Temp/claude/G--Game/e414c90e-4408-497b-9d1a-8efd11624ab7/scratchpad/esrpg_combat_research.md` (Recherche 04.10.; in Task 1 nach `docs/reference/esrpg-intern.md` §7 übernehmen, der Scratchpad ist flüchtig).
+**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 „Kampf“ + Absatz „Fragerunde Kampf 03./04.10.“; Gliederung in `docs/archiv/vor-umps/superpowers/plans/2026-09-28-ash-slice-v2-teil1.md` Task 7 (7a). ESRPG-Befunde: `C:/Users/s7eve/AppData/Local/Temp/claude/G--Game/e414c90e-4408-497b-9d1a-8efd11624ab7/scratchpad/esrpg_combat_research.md` (Recherche 04.10.; in Task 1 nach `docs/reference/esrpg-intern.md` §7 übernehmen, der Scratchpad ist flüchtig).
 
 ## Global Constraints
 

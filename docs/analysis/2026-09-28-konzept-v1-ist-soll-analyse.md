@@ -10,8 +10,8 @@ Abschnitt C meine Empfehlung; D–H bauen auf diesen Empfehlungen auf. Was der N
 passe ich an. Die offenen Punkte aus V1 §48 bleiben offen (Abschnitt I).
 
 Kürzel: **ESRPG** = `Ash/Content/EasySurvivalRPG`, **BP** = `ESRPG/Blueprints`, **MGE** = Medieval Game
-Environment (Quixel, in `Ash/Content`, git-ignoriert), **SPEC** = `docs/superpowers/specs/2026-09-27-ash-vertical-slice-design.md`,
-**PLAN** = `docs/superpowers/plans/2026-09-27-ash-phase0-phase1.md`, **INV** = `docs/asset-inventory.md`,
+Environment (Quixel, in `Ash/Content`, git-ignoriert), **SPEC** = `docs/archiv/vor-umps/superpowers/specs/2026-09-27-ash-vertical-slice-design.md`,
+**PLAN** = `docs/archiv/vor-umps/superpowers/plans/2026-09-27-ash-phase0-phase1.md`, **INV** = `docs/asset-inventory.md`,
 **DEC1** = `docs/decisions/0001-world-partition.md`.
 
 ---
@@ -209,7 +209,7 @@ Aufwand in Arbeitswochen à 10 h (grob). Risiko: niedrig / mittel / hoch. Empfeh
 - Bewertung: erfüllt die Lore mechanisch mit ~2 Wochen Aufwand und lässt alle ESRPG-Zauberpfade intakt.
 
 **C.4 Lore: Aschfall/Glut/Wiederkehrer (Vorschlag 28.09.) vs. Wesen/Siegel/Nachfahren (V1)**
-- Ist: meine Vorschläge (unentschieden) in `docs/brainstorming/2026-09-28-vorschlaege.md`.
+- Ist: meine Vorschläge (unentschieden) in `docs/archiv/vor-umps/brainstorming/2026-09-28-vorschlaege.md`.
 - Soll: V1 §24–43.
 - Vorschlag: V1. Meine Lore-Vorschläge gelten als verworfen. **Behalten** wird nur die Mechanik hinter USP A („Region hat einen Zustand: befallen / umkämpft / befreit, Siedler kehren zurück“) – sie ist exakt die Umsetzung von V1 §30 (Verderbnis, Heilung sichtbar/dauerhaft/langsam) und §42 (Weltreaktion). Der Name „Ash“ ist im V1-Konzept nicht erklärt → offener Punkt (Namen sind laut §48 ohnehin offen).
 

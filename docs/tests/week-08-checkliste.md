@@ -51,7 +51,7 @@ Angreifers (Banditen folgen in 7b). Tasten: linke Alt = Ausweichen, Mausrad-Klic
   Kamera-Arm im Bild schon gerechnet hat; der Arm erbte die Figur-Drehung → ein Bild lang 90° (Seite) bzw. 180° (hinten)
   verdreht, nur im Host-Fenster („manchmal“ = nur Rollen zur Seite/nach hinten). Behoben: Kamera-Arm mit absoluter Drehung
   (`AC_AshCameraMode` BeginPlay, `Tools/add_first_person.mjs`); er folgt nur der Maus.
-- **Abgleich mit den Tutorials (03.10., `docs/analysis/2026-10-03-abgleich-tutorials.md`):** Rolle in der Luft, im Wasser
+- **Abgleich mit den Tutorials (03.10., `docs/archiv/vor-umps/analysis/2026-10-03-abgleich-tutorials.md`):** Rolle in der Luft, im Wasser
   und bei Übergewicht gesperrt (geprüft: Luft; Wasser/Übergewicht → Handtest k8); nach einer Treffer-Reaktion 2,5 s keine neue
   (gegen Dauer-Taumeln, geprüft) → Handtest t4.
 - [ ] **k8** Im Wasser und mit zu schwerem Rucksack keine Rolle · **t4** Mehrere schnelle Treffer hintereinander: nur eine

@@ -349,7 +349,7 @@ Werkzeug: `Tools/prepare_valley_streaming.py`.
   | `r.Shadow.Virtual.Enable 0` | virtuelle Schatten aus | 63 → 67 |
   | `r.Lumen.DiffuseIndirect.Allow 0` | Lumen-Licht aus (wie der Schalter in den Einstellungen) | 63 → 66 |
 
-  Bericht: `docs/analysis/2026-10-09-leistung-messung.md`. Die Einstellung „Render-Auflösung“ ist als Entwurf vorbereitet
+  Bericht: `docs/archiv/vor-umps/analysis/2026-10-09-leistung-messung.md`. Die Einstellung „Render-Auflösung“ ist als Entwurf vorbereitet
   (`docs/tests/seiten/ash-renderaufloesung-entwurf.html`), noch nicht gebaut.
 - **Absturz beim Play-Start (05.10. 22:44):** Der Editor hing 17 s beim Einrichten des Tons (Audiogerät „SteelSeries Sonar“) und
   stürzte dann ab. Nach einem Absturz beim Neustart **Wiederherstellen** wählen, dann Strg+Umschalt+S.
@@ -1576,7 +1576,7 @@ Rechner für sich; gestartet wird es beim ersten Nahkampf-Treffer (nur Pfeil-Tre
 
 ## 44 Bewegungs-Runde B (ab 15.10.2026)
 
-Plan: `docs/superpowers/plans/2026-10-15-bewegung-runde-b.md` (Reihenfolge S7even: Handlungen → Zustände → Kopf → Klettern → Schwimmen).
+Plan: `docs/archiv/vor-umps/superpowers/plans/2026-10-15-bewegung-runde-b.md` (Reihenfolge S7even: Handlungen → Zustände → Kopf → Klettern → Schwimmen).
 
 ### 44.1 Handlungen: Essen, Trinken, Ufer, Aufheben (Free100, 15.10.)
 
@@ -1666,7 +1666,7 @@ Das Werkzeug `Tools/ash_rpc.mjs` schaffte es am 14.10. nicht (veralteter Kamera-
 
 ## 45. Werkzeuge: Beil, Spitzhacke, Messer – wo stelle ich was ein? (Werkzeug-Kapitel, 16.10.)
 
-Entscheidungen: `docs/analysis/2026-10-15-kapitel-werkzeuge.md`; Bau: `Tools/add_werkzeug.mjs`, `Tools/werkzeug_setup.py`, `Tools/setup_haeuten.py`.
+Entscheidungen: `docs/archiv/vor-umps/analysis/2026-10-15-kapitel-werkzeuge.md`; Bau: `Tools/add_werkzeug.mjs`, `Tools/werkzeug_setup.py`, `Tools/setup_haeuten.py`.
 Alle Animationen kommen aus dem Simple Survival Pack, jede Zeile hat eine **eigene Kopie** in `Content/Ash/Characters/Animations/Werkzeug`.
 
 ### 45.1 Welche Animation bei welchem Hieb
@@ -1740,7 +1740,7 @@ im Spiel ansehen. Danach `Tools/griff_sockel.py uebernehmen`. Startlagen neu mes
 
 ## 46. Bäume fällen – wo was einstellen (Kapitel Ressourcen, Teil Holz, 16.10.)
 
-Vorgabe: `docs/superpowers/specs/2026-10-16-baeume-faellen-design.md`; Bau: `Tools/baum_setup.py`, `Tools/add_baum.mjs`; wie ESRPGs
+Vorgabe: `docs/archiv/vor-umps/superpowers/specs/2026-10-16-baeume-faellen-design.md`; Bau: `Tools/baum_setup.py`, `Tools/add_baum.mjs`; wie ESRPGs
 Baum innen arbeitet: `docs/reference/esrpg-baum.md`. Prüfungen: Teile `baum_*_bew` in `Tools/check_gasp_bewegung.py`.
 
 **So ist es aufgebaut:** Alle fällbaren Bäume sind Kinder von **`Content/Ash/Items/Resources/BP_AshTree_Base`** (selbst ein Kind von
@@ -1998,7 +1998,7 @@ Totholz und Äste, alles mit blauen Schildern. Der Mischwald als Foliage war nur
 
 ## 47. Bogen – wo stelle ich was ein? (Bogen-Kapitel, ab 17.10.)
 
-Vorgabe: `docs/superpowers/specs/2026-10-17-bogen-kapitel-design.md`; Plan `docs/superpowers/plans/2026-10-17-bogen-kapitel.md`.
+Vorgabe: `docs/archiv/vor-umps/superpowers/specs/2026-10-17-bogen-kapitel-design.md`; Plan `docs/superpowers/plans/2026-10-17-bogen-kapitel.md`.
 Bau: `Tools/add_bogen.mjs` (Logik), `Tools/bogen_setup.py` (Werte, Kopien, Zeilen, Speichern), Fakten aus der Vorab-Prüfung
 `Tools/bogen_fakten.py`. Prüfungen: `Tools/check_bogen.py` (Teile `kern`, `pfeile`, `bewegung`, …).
 
@@ -2507,7 +2507,7 @@ S7even: „einen mit den Anim_PS_ … powerfulSword“. Gleicher Bau wie §52.1,
 
 ## 53. Kleidung am MetaHuman – wo stelle ich was ein? (Kleidungs-Kapitel, 25.10.)
 
-Entwurf `docs/superpowers/specs/2026-10-25-kleidung-design.md`, Plan `docs/superpowers/plans/2026-10-25-kleidung.md`. Alles Eigene liegt unter
+Entwurf `docs/archiv/vor-umps/superpowers/specs/2026-10-25-kleidung-design.md`, Plan `docs/superpowers/plans/2026-10-25-kleidung.md`. Alles Eigene liegt unter
 `/Game/Ash/Characters/Player/Kleidung`.
 
 **So hängt es zusammen**
@@ -2756,7 +2756,7 @@ Alle 125 Bauteile (Stroh/Primitiv 47, Holz 39, Stein 39) kommen aus **einer** Qu
 
 ## 60. Testkarte V2 – wo stelle ich was ein? (28.10.)
 
-Karte `/Game/Ash/Dev/Maps/L_AshTests_V2`: kleines Dorf mit Marktplatz in der Mitte und 15 Räumen. Grundriss, Formen und Umzugsziele stehen in `Tools/testkarte_v2/umzug.json`, die Zeichnung auf der Raum-Seite https://claude.ai/artifact/StH9PxVmaAraMvuFerv1Cu. Entwurf: `docs/superpowers/specs/2026-10-28-testkarte-v2-design.md`.
+Karte `/Game/Ash/Dev/Maps/L_AshTests_V2`: kleines Dorf mit Marktplatz in der Mitte und 15 Räumen. Grundriss, Formen und Umzugsziele stehen in `Tools/testkarte_v2/umzug.json`, die Zeichnung auf der Raum-Seite https://claude.ai/artifact/StH9PxVmaAraMvuFerv1Cu. Entwurf: `docs/archiv/vor-umps/superpowers/specs/2026-10-28-testkarte-v2-design.md`.
 
 | Was | Wo |
 |---|---|
@@ -2786,7 +2786,7 @@ Ein Schild pro Raum, die Schrift schaut zum Marktplatz. Zwei Schilder Rücken an
 
 ## 61. Wasser-Plugins Riverology und Oceanology – wo stelle ich was ein? (29.10.)
 
-Beide Plugins liegen im Engine-Plugin-Ordner (`Engine/Plugins/Marketplace`) und sind in `Ash.uproject` eingeschaltet. Sichtbares Wasser kommt ab jetzt aus den Plugins, die Spielregeln (Schwimmen, Luft, Trinken, Nässe, Kälte) aus dem Ash-Wassersystem. Bericht: `docs/analysis/2026-10-29-wasser-plugins-bericht.md`.
+Beide Plugins liegen im Engine-Plugin-Ordner (`Engine/Plugins/Marketplace`) und sind in `Ash.uproject` eingeschaltet. Sichtbares Wasser kommt ab jetzt aus den Plugins, die Spielregeln (Schwimmen, Luft, Trinken, Nässe, Kälte) aus dem Ash-Wassersystem. Bericht: `docs/archiv/vor-umps/analysis/2026-10-29-wasser-plugins-bericht.md`.
 
 | Was | Wo |
 |---|---|

@@ -1,6 +1,6 @@
 # Handtest: Sichtbare Kleidung (25.10.2026)
 
-Plan: [2026-10-25-kleidung.md](../superpowers/plans/2026-10-25-kleidung.md) · Entwurf: [2026-10-25-kleidung-design.md](../superpowers/specs/2026-10-25-kleidung-design.md)
+Plan: [2026-10-25-kleidung.md](../superpowers/plans/2026-10-25-kleidung.md) · Entwurf: [2026-10-25-kleidung-design.md](../archiv/vor-umps/superpowers/specs/2026-10-25-kleidung-design.md)
 Prüfseite mit Urteils-Knöpfen: siehe STAND (Sammlung `handtest`). Play-Prüfungen `check_kleidung.py anlegen/fremd/alle/ich_sicht` am 25.10., `koop_beitritt/respawn/alle` am 27.10. grün; Speichern/Laden siehe Plan-Stand.
 Unterhose seit 27.10.: knielange Leinenhose `SK_AshBruche_Knie_MH` (S7even: „passt jetzt rundum“). Bildserie 27.10. auf der Prüfseite (acht Stücke, drei Sätze, 10 m / 30 m).
 

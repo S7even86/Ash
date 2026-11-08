@@ -8,7 +8,7 @@
 
 **Tech Stack:** UE 5.8 Python (`Tools/bewegung_setup.py`), Blueprint-DSL über MCP (`Tools/bewegung_abp.mjs`, `Tools/add_holster.mjs`), Prüfungen `Tools/check_gasp_bewegung.py` über `Tools/run_check.sh`.
 
-**Spec:** `docs/superpowers/specs/2026-10-13-bogen-animationen-design.md`
+**Spec:** `docs/archiv/vor-umps/superpowers/specs/2026-10-13-bogen-animationen-design.md`
 
 ## Global Constraints
 

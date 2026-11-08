@@ -1,6 +1,6 @@
 # Handtest Farming Teil 1 – Kern (Kapitel 15)
 
-Stand 28.10.2026, Chat „Farming“. Gebaut nach [Plan](../superpowers/plans/2026-10-28-farming.md), Entwurf [hier](../superpowers/specs/2026-10-28-farming-design.md). Urteile: passt / falsch / später, dazu eine Notiz.
+Stand 28.10.2026, Chat „Farming“. Gebaut nach [Plan](../superpowers/plans/2026-10-28-farming.md), Entwurf [hier](../archiv/vor-umps/superpowers/specs/2026-10-28-farming-design.md). Urteile: passt / falsch / später, dazu eine Notiz.
 
 **Vorbereitung:** Editor einmal neu starten. Auf `L_AshTests_V2` in Hof 7 Essen, Ecke „Kochen und Anbau“, liegen in der Kiste `Ash_Debug_Essen` Samen, Dünger, Gießkanne und Fleisch, Kupferbarren und Bretter gibt die Kiste `Ash_Debug_Metall` in Hof 5 Herstellen. Zeitraffer mit `slomo 30` in der Konsole: Ein Spieltag dauert dann 2 statt 60 Minuten, eine Rübe ist nach 2 Minuten reif, ein Beet trocknet nach 1 Minute aus; zurück mit `slomo 1`. Die drei schon stehenden Beete der Ecke sind schon Ash-Beete.
 

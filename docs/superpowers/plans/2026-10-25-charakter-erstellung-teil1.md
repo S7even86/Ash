@@ -2,7 +2,7 @@
 
 > Für Bauer-Sitzungen: superpowers:subagent-driven-development (empfohlen) oder superpowers:executing-plans, Aufgabe für Aufgabe. Kästchen `- [ ]` zum Abhaken.
 
-**Entwurf:** [2026-10-25-charakter-erstellung-design.md](../specs/2026-10-25-charakter-erstellung-design.md), von S7even am 25.10. freigegeben („ok lets go“). Vorbereitung und Probe: [analysis/2026-10-25-charakter-erstellung-vorbereitung.md](../../analysis/2026-10-25-charakter-erstellung-vorbereitung.md).
+**Entwurf:** [2026-10-25-charakter-erstellung-design.md](../../archiv/vor-umps/superpowers/specs/2026-10-25-charakter-erstellung-design.md), von S7even am 25.10. freigegeben („ok lets go“). Vorbereitung und Probe: [analysis/2026-10-25-charakter-erstellung-vorbereitung.md](../../archiv/vor-umps/analysis/2026-10-25-charakter-erstellung-vorbereitung.md).
 
 ## Ziel
 

@@ -1,6 +1,6 @@
 # Interface-Vorgabe HUD „Hexer-Grundriss“ (Stand 07.10.2026, 11:30, nach zwei Prüfdurchgängen)
 
-Ergebnis der drei Bildrunden vom 06.10.2026 (siehe `docs/analysis/2026-10-06-brainstorm-interface.md` §10 und
+Ergebnis der drei Bildrunden vom 06.10.2026 (siehe `docs/archiv/vor-umps/analysis/2026-10-06-brainstorm-interface.md` §10 und
 `docs/reference/hud-vorbilder.md`). S7even hat Vorschlag **19 „Synthese A: Hexer-Grundriss“** als Grundlage
 gewählt (Seite „Ash Interface Runde 3“, https://claude.ai/artifact/RxBN5sQX6e3k8t2Q1Ci7Yr). Diese Datei ist die
 Arbeitsvorgabe für alle HUD-Teile; Fenster und Menüs stehen in `docs/proposals/2026-10-06-interface-vorgabe-fenster.md`
@@ -187,4 +187,4 @@ Regel aus dem Plan bleibt: ESRPG-Logik nicht anfassen, nur Kind-Widgets, Texture
 3. Welt-Mana: nur in der Mana-Sicht (Glut-Rahmen) oder dauerhaft klein. → Plan Paket 13 Task 3: nur in der Mana-Sicht (`WBP_AshManaFrame`).
 4. Siegel-Risse im Medaillon und Kompass (Idee aus der Ideensammlung).
 5. Schriftprobe mit Umlauten im Spiel; Alternative zu Oswald, falls zu „modern“.
-6. Zeitpunkt: HUD-Umsetzung in Paket 13 (seit 07.10. das Interface-Paket, Plan `docs/superpowers/plans/2026-10-07-ash-interface-paket13.md`); die vorher entstehenden Fenster (Berufe, Fertigkeiten) bekommen schon Kasten-, Schrift- und Farbwerte aus Abschnitt 3.
+6. Zeitpunkt: HUD-Umsetzung in Paket 13 (seit 07.10. das Interface-Paket, Plan `docs/archiv/vor-umps/superpowers/plans/2026-10-07-ash-interface-paket13.md`); die vorher entstehenden Fenster (Berufe, Fertigkeiten) bekommen schon Kasten-, Schrift- und Farbwerte aus Abschnitt 3.

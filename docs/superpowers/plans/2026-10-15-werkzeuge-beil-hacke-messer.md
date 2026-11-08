@@ -13,8 +13,8 @@ per Weiche vor ESRPGs `TryToolInteraction` (nur Haltung `Tool`) und spielt Zeile
 **Tech Stack:** UE 5.8 Blueprints über Blueprint-DSL (`Tools/*.mjs`, MCP), Python im Editor (`Tools/ue_remote.py`), Play-Prüfungen
 `Tools/check_gasp_bewegung.py <teil>` über `Tools/run_check.sh`.
 
-**Spec:** [docs/superpowers/specs/2026-10-15-werkzeuge-beil-hacke-messer-design.md](../specs/2026-10-15-werkzeuge-beil-hacke-messer-design.md),
-Entscheidungen [docs/analysis/2026-10-15-kapitel-werkzeuge.md](../../analysis/2026-10-15-kapitel-werkzeuge.md).
+**Spec:** [docs/archiv/vor-umps/superpowers/specs/2026-10-15-werkzeuge-beil-hacke-messer-design.md](../../archiv/vor-umps/superpowers/specs/2026-10-15-werkzeuge-beil-hacke-messer-design.md),
+Entscheidungen [docs/archiv/vor-umps/analysis/2026-10-15-kapitel-werkzeuge.md](../../archiv/vor-umps/analysis/2026-10-15-kapitel-werkzeuge.md).
 
 ## Global Constraints
 

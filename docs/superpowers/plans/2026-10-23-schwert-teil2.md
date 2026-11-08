@@ -1,6 +1,6 @@
 # Plan: Schwert, Teil 2 – Kampf auf Faust-Niveau mit dem 9CG-Paket (Nacht 22./23.10.2026)
 
-Entwurf: [2026-10-21-schwert-design.md](../specs/2026-10-21-schwert-design.md). Freigabe S7even 22.10. nachts („passt, lets cook“) mit
+Entwurf: [2026-10-21-schwert-design.md](../../archiv/vor-umps/superpowers/specs/2026-10-21-schwert-design.md). Freigabe S7even 22.10. nachts („passt, lets cook“) mit
 den Vorschlägen aus dem Chat: Kombo 05, schwerer Schlag, Block/Block-Bruch wie Faust, Parade 0,2 s + Konter, Ziehen aus 9CG,
 Wurzelweg je Schlag höchstens 1,5 m, gilt für alle Schwerter. Teil 1 (Gegenstände) ist fertig: [Plan Teil 1](2026-10-21-schwert.md).
 
@@ -30,4 +30,4 @@ schwerer Schlag, Strg Block mit Parade und Konter, Block-Bruch, Lauf-Angriff, Hi
 
 ## Stand
 - 23.10. nachts: Aufgaben 1–5 und 7 gebaut, Aufgabe 6 (Ziehen) mit Kandidat 26 statt 9CG; Hinrichtung/Schleich bleiben auf den bisherigen
-  Clips. Prüfungen ohne Play grün, Play-Prüfungen und Handtest offen → [Nachtbericht](../../analysis/2026-10-23-schwert-teil2-nachtbericht.md).
+  Clips. Prüfungen ohne Play grün, Play-Prüfungen und Handtest offen → [Nachtbericht](../../archiv/vor-umps/analysis/2026-10-23-schwert-teil2-nachtbericht.md).

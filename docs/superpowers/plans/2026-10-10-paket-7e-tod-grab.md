@@ -8,7 +8,7 @@
 
 **Tech Stack:** UE 5.8.3, ESRPG V5, Blueprint-DSL über Epics Unreal MCP (`Tools/add_tod_grab.mjs`), Engine-Python über `Tools/ue_remote.py` (`Tools/setup_tod_grab.py`), Play-Prüfungen über `Tools/run_check.sh` (`Tools/check_tod_grab.py`), Git Bash.
 
-**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 „Tod, Speichern“ (Z. 142–145) und „Fragerunde Kampf“; Entwurf `docs/analysis/2026-10-09-kern-schleife-entwuerfe.md` „Paket 7e“; bindende Antworten `docs/analysis/2026-10-10-fragerunde-kernschleife-antworten.md` „7e“; Interface-Vorgabe `docs/proposals/2026-10-06-interface-vorgabe-fenster.md` §11 „Grab“, §12 „Tod“; Netz-Befunde `.superpowers/sdd/2026-10-07-ash-interface-paket13/final-review.md` (Important 1 und 2, Zusatzprüfung 3).
+**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 „Tod, Speichern“ (Z. 142–145) und „Fragerunde Kampf“; Entwurf `docs/archiv/vor-umps/analysis/2026-10-09-kern-schleife-entwuerfe.md` „Paket 7e“; bindende Antworten `docs/archiv/vor-umps/analysis/2026-10-10-fragerunde-kernschleife-antworten.md` „7e“; Interface-Vorgabe `docs/proposals/2026-10-06-interface-vorgabe-fenster.md` §11 „Grab“, §12 „Tod“; Netz-Befunde `.superpowers/sdd/2026-10-07-ash-interface-paket13/final-review.md` (Important 1 und 2, Zusatzprüfung 3).
 
 **Ausführung:** Start erst auf Zuruf von S7even. Schätzung **14–18 Stunden in drei Sitzungen** (Sitzung 1: Task 1–2, Sitzung 2: Task 3–5, Sitzung 3: Task 6–7). Vorher: Unreal-MCP verbunden, Editor-Sprache Englisch, `L_AshTests` geladen und **von S7even gespeichert** (Prüfungen laden die Karte nicht neu und speichern sie nie). Zweig `paket-7e` vom aktuellen Stand, Tag `vor-7e`; vor jedem Push `git fetch` (andere Chats committen mit). Ledger: `.superpowers/sdd/2026-10-10-paket-7e-tod-grab/progress.md`.
 
@@ -70,11 +70,11 @@
 ### Task 1: Vorab-Prüfung (nur lesen + eine Messung)
 
 **Files:**
-- Create: `docs/analysis/2026-10-10-tod-grab-vorabtest.md`
+- Create: `docs/archiv/vor-umps/analysis/2026-10-10-tod-grab-vorabtest.md`
 - Create: `Tools/spike_tod_grab.py` (Wegwerf, wird am Ende des Tasks gelöscht)
 
 **Interfaces:**
-- Produces: `docs/analysis/2026-10-10-tod-grab-vorabtest.md` mit den Antworten (a)–(i) unten und je einer **Entscheidung**. Tasks 2–6 lesen diese Datei; wo dort ein Name steht, ersetzt er den im Plan erwarteten Namen (im Ledger als Ruling vermerken).
+- Produces: `docs/archiv/vor-umps/analysis/2026-10-10-tod-grab-vorabtest.md` mit den Antworten (a)–(i) unten und je einer **Entscheidung**. Tasks 2–6 lesen diese Datei; wo dort ein Name steht, ersetzt er den im Plan erwarteten Namen (im Ledger als Ruling vermerken).
 
 - [ ] **Step 1: ESRPG-Graphen lesen (MCP, nur lesen)**
 
@@ -173,13 +173,13 @@ Zusätzlich (gleicher Lauf, von Hand mit S7even): echter Schwerthieb Host → Mi
 
 - [ ] **Step 3: Ergebnis aufschreiben**
 
-`docs/analysis/2026-10-10-tod-grab-vorabtest.md`: (a)–(i) mit Antwort, Messwert und Entscheidung; dazu „Eigenbeschuss heute: ja/nein (Leben x → y)“, „Strahl trifft schlafende Figur: ja/nein“, „Weg A/B“, „AfterRespawnDelay = …“.
+`docs/archiv/vor-umps/analysis/2026-10-10-tod-grab-vorabtest.md`: (a)–(i) mit Antwort, Messwert und Entscheidung; dazu „Eigenbeschuss heute: ja/nein (Leben x → y)“, „Strahl trifft schlafende Figur: ja/nein“, „Weg A/B“, „AfterRespawnDelay = …“.
 
 - [ ] **Step 4: Aufräumen und Commit**
 
 ```bash
 rm Tools/spike_tod_grab.py
-git add docs/analysis/2026-10-10-tod-grab-vorabtest.md .superpowers/sdd/2026-10-10-paket-7e-tod-grab/
+git add docs/archiv/vor-umps/analysis/2026-10-10-tod-grab-vorabtest.md .superpowers/sdd/2026-10-10-paket-7e-tod-grab/
 git commit -m "Paket 7e Task 1: Vorab-Prüfung Tod/Grab – ESRPG-Ablauf, Überschreibbarkeit, Messung Eigenbeschuss
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"

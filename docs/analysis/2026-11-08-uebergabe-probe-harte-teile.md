@@ -7,7 +7,7 @@ Das Streitgespräch hat ergeben: Was Ash ausmacht, ist in H:\ASH noch nicht bele
 
 ## Stand
 - H:\ASH bis 416e71d. Die Handtests von U4a ([Seite](https://claude.ai/artifact/RX8K2QyLhPUvAp8MRy7r3Y)) und der QA-Nachbesserung (`docs/tests/2026-11-07-qa-handtest.md`) müssen bestanden sein. Vorher startet die Probe nicht (Regel: kein neues Bau-Kapitel ohne Handtest).
-- Nahkampf in G:\Game: `Ash/Content/Ash/Systems/Combat/AC_AshKampf.uasset`, Aufbau `Tools/add_kampf.mjs`, `Tools/kampf_setup.py`, `Tools/schwert_kampf.py`. Berichte: [Schwert Teil 2](2026-10-23-schwert-teil2-nachtbericht.md), [Powerful Sword](2026-10-25-schwert-ps-bericht.md).
+- Nahkampf in G:\Game: `Ash/Content/Ash/Systems/Combat/AC_AshKampf.uasset`, Aufbau `Tools/add_kampf.mjs`, `Tools/kampf_setup.py`, `Tools/schwert_kampf.py`. Berichte: [Schwert Teil 2](../archiv/vor-umps/analysis/2026-10-23-schwert-teil2-nachtbericht.md), [Powerful Sword](../archiv/vor-umps/analysis/2026-10-25-schwert-ps-bericht.md).
 - Kleidung in G:\Game: `Tools/kleidung_setup.py`, `Tools/add_kleidung.mjs`, `Tools/check_kleidung.py`, Umbinden in Blender `Tools/blender/kleidung_umbinden.py`. Gedächtnis: kleidung-kapitel.
 - UMPS-Figur: `ABP_Human` mit State Machines, kein Motion Matching. Der UMPS-Nahkampf und die Kleidung laufen über das UMPS-Inventar.
 

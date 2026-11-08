@@ -15,7 +15,7 @@ Fall = feste Drehung um den Stammfuß aus replizierten Startwerten (Server besti
 (`Tools/baum_setup.py` über `Tools/ue_remote.py`), Play-Prüfungen `Tools/check_gasp_bewegung.py <teil>` über `Tools/run_check.sh`,
 Beute in `Tools/ash_tables/ash_loot_slice.csv` + `apply_loot.py`.
 
-**Spec:** [docs/superpowers/specs/2026-10-16-baeume-faellen-design.md](../specs/2026-10-16-baeume-faellen-design.md)
+**Spec:** [docs/archiv/vor-umps/superpowers/specs/2026-10-16-baeume-faellen-design.md](../../archiv/vor-umps/superpowers/specs/2026-10-16-baeume-faellen-design.md)
 
 ## Global Constraints
 

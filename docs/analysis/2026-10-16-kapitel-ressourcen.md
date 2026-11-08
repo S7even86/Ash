@@ -34,7 +34,7 @@ Beim Start des Kapitels: erst diese Datei, dann Fragen an S7even einzeln (Ablauf
 ## 3. Sichtung (16.10.) – Auswahl durch S7even offen
 
 - Lager-Karten `/Game/Sichtung/L_Sichtung_7_Holz` (114 Modelle) und `L_Sichtung_8_Stein` (168), je Pack eine Reihe, Nummern.
-- Übersicht mit Kurzurteilen, Launcher-Liste, Lücken: `docs/analysis/2026-10-16-ressourcen-sichtung.md`
+- Übersicht mit Kurzurteilen, Launcher-Liste, Lücken: `docs/archiv/vor-umps/analysis/2026-10-16-ressourcen-sichtung.md`
 - Nummern + Nanite/LOD/Dreiecke: `docs/reference/ressourcen-sichtung-karten.md`
 - Recherche: `docs/reference/ressourcen-sichtung-fab.md` (Fab/Cosmos), `docs/reference/ressourcen-sichtung-platte.md` (Platten/Lager)
 - Bau-Werkzeug: `Tools/lager_ressourcen_karte.py <holz|stein>` + `Tools/ressourcen_sichtung_packs.json` (Lager geschlossen, ohne Grafik)
@@ -87,7 +87,7 @@ Später, wenn ein Bauteil sie braucht: Black-Cherry-Scheite (138–141) und -Sta
 
 ## 7. Teil Holz gebaut (Bäume fällen, 16.10.)
 
-Vorgabe `docs/superpowers/specs/2026-10-16-baeume-faellen-design.md`, Bauplan `docs/superpowers/plans/2026-10-16-baeume-faellen.md` (Tasks 0–6).
+Vorgabe `docs/archiv/vor-umps/superpowers/specs/2026-10-16-baeume-faellen-design.md`, Bauplan `docs/superpowers/plans/2026-10-16-baeume-faellen.md` (Tasks 0–6).
 Gebaut: Kerbe je Hieb (4 Stufen), Zittern, Blätter, Knarzen, Fall vom Spieler weg mit Fallschaden und Umwerfen, Aufschlag mit Staub und
 Blätterwolke, Äste als Sammelgut, liegender Stamm in 3 Stücken mit Holz am Boden (besseres Beil = mehr Holz), Stumpf bleibt, Nachwachsen
 (Setzling nach 1,5, großer Baum nach 3 Spieltagen, nur ohne Spieler/Bauteil in der Nähe), Verrotten der Reste, Speichern/Laden und Spätbeitritt.
@@ -128,4 +128,4 @@ Folge: Buche gibt **Hartholz** (heute noch Weichholz über `Ash_Tree_Spruce_Stue
 
 Handtest S7even 02.11. auf `L_AshTests_V2`: Stein wird beim Abbau nicht beschädigt und verschwindet nach dem ersten Abbau nicht. Ursache ohne
 Editor eingegrenzt (wahrscheinlich ESRPG-Bauart Kern + Schalenstücke, Schalenstücke seit 04.10. entfernt), Fragen und Bauplan für Teil Stein/Erz
-und Kadaver: Entwurf `docs/superpowers/specs/2026-11-02-ressourcen-stein-erz-design.md`, Plan `docs/superpowers/plans/2026-11-02-ressourcen-stein-erz.md`.
+und Kadaver: Entwurf `docs/archiv/vor-umps/superpowers/specs/2026-11-02-ressourcen-stein-erz-design.md`, Plan `docs/archiv/vor-umps/superpowers/plans/2026-11-02-ressourcen-stein-erz.md`.

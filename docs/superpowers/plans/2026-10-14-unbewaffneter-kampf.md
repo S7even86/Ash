@@ -10,7 +10,7 @@
 
 **Tech Stack:** UE 5.8 Blueprints über Blueprint-DSL (`Tools/*.mjs`, MCP), Python im Editor (`ue_remote.py`), Run-on-Server per `Tools/ash_rpc.mjs`, Play-Prüfungen `Tools/check_gasp_bewegung.py` + `Tools/run_check.sh`.
 
-**Spec:** [docs/superpowers/specs/2026-10-14-unbewaffneter-kampf-design.md](../specs/2026-10-14-unbewaffneter-kampf-design.md)
+**Spec:** [docs/archiv/vor-umps/superpowers/specs/2026-10-14-unbewaffneter-kampf-design.md](../../archiv/vor-umps/superpowers/specs/2026-10-14-unbewaffneter-kampf-design.md)
 
 ## Global Constraints
 

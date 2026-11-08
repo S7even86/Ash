@@ -8,7 +8,7 @@ Stand: 06.10.2026, ca. 23:00 Ortszeit (gegen Git, Ash.log, Seiten-Datenbanken un
 
 - S7even hat gesagt: alles abspeichern, alle offenen Punkte und den Handtest-Lauf in den Chat „Offen“ schieben, dort macht er weiter.
 - Dieses Dokument enthält unsere Punkte (Crafting, Wasser) und die Punkte der Chats, die den Auftrag **nicht** bekommen haben: Assets in Fab/Cosmos Galerien, Fragen, Spielkonzept, Crafting-Stationen und Rezepte, Melty.gg (Plugins).
-- **Eigene Übergaben schicken:** P6 (Kampf, Banditen, Wetter; `docs/tests/2026-10-06-uebergabe-offen-kampf.md`, Seite „Ash Testlauf Offen“) und Mapbau (Tal, Seite „Ash Testlauf Tal“). Deren Punkte stehen hier nicht.
+- **Eigene Übergaben schicken:** P6 (Kampf, Banditen, Wetter; `docs/archiv/vor-umps/tests/2026-10-06-uebergabe-offen-kampf.md`, Seite „Ash Testlauf Offen“) und Mapbau (Tal, Seite „Ash Testlauf Tal“). Deren Punkte stehen hier nicht.
 - **Interface-Chat ist ausgenommen.** Er läuft noch. Nichts von dort anfassen.
 - Hier stehen nur Punkte, die jetzt noch offen sind. Erledigtes steht nur in Abschnitt 7.
 - Belege stehen kurz in Klammern. Uhrzeiten sind Ortszeit, außer sie sind mit „UTC“ markiert (Ash.log und Transkripte schreiben UTC, Ortszeit = UTC + 2).
@@ -180,7 +180,7 @@ Was der Chat „Offen“ (oder der genannte Chat) ohne S7even erledigen kann. Vo
    - `MH_Ash_M.uasset` → Entscheidung 5
    - `AC_AshTemperature.uasset` → Aufgabe 4
    - Konzept-Dateien (`konzept-v1.md`, `ASH_Konzept_V1.docx`, `build_concept_docx.py`, `docs/roadmap/`) → Entscheidung 10
-   - Interface-Chat: `docs/analysis/2026-10-06-brainstorm-interface.md`, `docs/reference/hud-vorbilder.md`, `docs/proposals/2026-10-06-interface-vorgabe-hud.md`. **Nicht anfassen, nicht committen.**
+   - Interface-Chat: `docs/archiv/vor-umps/analysis/2026-10-06-brainstorm-interface.md`, `docs/reference/hud-vorbilder.md`, `docs/proposals/2026-10-06-interface-vorgabe-hud.md`. **Nicht anfassen, nicht committen.**
    - Tal-Karte: `L_AshValley.umap` und 448 Einträge unter `__ExternalActors__`/`__ExternalObjects__` (348 geändert, 75 gelöscht, 25 neu). Das sind S7evens Kartenänderungen, Mapbau übergibt sie selbst. Einige Tal-Objekte stammen auch aus der Absturz-Wiederherstellung (Ash.log:2351ff).
 3. **Zwei Editoren laufen:** Ash (PID 26708, seit 05.10. 22:51, ohne Neustart) und AshLager (PID 56844, seit 06.10. 14:05). Das macht Play langsam (siehe Abschnitt 5, Punkt 1).
 4. **Crafting Stufe 1 ist fertig:** Tasks 1 bis 12, Durchsicht, Korrekturen. Alle automatischen Prüfungen grün (Crafting 23 von 23, Speicher-Prüfung der Setup-Skripte, drei Kampf-Prüfungen). Abschlussbericht: https://claude.ai/artifact/P21HZMAsnciufNor7jUaSu und `docs/analysis/2026-10-06-crafting-stufe1-abschluss.md`. Kleine zurückgestellte Punkte stehen dort (:36-59, zwei davon inzwischen erledigt). Alle Entscheidungen im Ledger `.superpowers/sdd/2026-10-05-crafting-stufe1/progress.md`.

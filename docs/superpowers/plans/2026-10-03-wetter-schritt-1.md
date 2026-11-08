@@ -8,7 +8,7 @@
 
 **Tech Stack:** Unreal Engine 5.8.3, Blueprint-DSL über Epic Unreal MCP (`write_graph_dsl`), Engine-Python über `Tools/ue_remote.py`, Prüfungen mit `Tools/run_check.sh`.
 
-**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` (Abschnitt „Wetter, Tag/Nacht, Jahreszeit“, Absatz „Fragerunde Wetter 03.10.“); Antworten im Detail: `docs/analysis/2026-10-02-fragenkatalog-wetter.md`.
+**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` (Abschnitt „Wetter, Tag/Nacht, Jahreszeit“, Absatz „Fragerunde Wetter 03.10.“); Antworten im Detail: `docs/archiv/vor-umps/analysis/2026-10-02-fragenkatalog-wetter.md`.
 
 ## Global Constraints
 

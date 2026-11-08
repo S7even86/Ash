@@ -15,7 +15,7 @@ Schaden, Status-Effekte, Fertigkeiten und Halterung bleiben die vorhandenen Syst
 (`Tools/add_bogen.mjs` neu, `Tools/bewegung_abp.mjs`, `Tools/ash_rpc.mjs`), Blender 5.2 (`Tools/blender/bogen_rig.py` neu), Prüfungen
 `Tools/check_bogen.py` (neu) über `Tools/run_check.sh`, Tabellen `Tools/ash_tables/*.csv`.
 
-**Spec:** `docs/superpowers/specs/2026-10-17-bogen-kapitel-design.md` (Entscheidungstabelle 1–15 geht diesem Plan vor).
+**Spec:** `docs/archiv/vor-umps/superpowers/specs/2026-10-17-bogen-kapitel-design.md` (Entscheidungstabelle 1–15 geht diesem Plan vor).
 
 ## Global Constraints
 

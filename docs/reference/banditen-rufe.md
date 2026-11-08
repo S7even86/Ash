@@ -69,7 +69,7 @@ mitbenutzen, später ein zweites Paket suchen.
 **Wie Banditen heute wahrnehmen** (`Tools/add_bandit.mjs`): Sehen/Hören macht die ESRPG-Wahrnehmung. Sie setzt **Ziel und
 Bedrohung**, und der Bandit kämpft sofort. Eigene Zustände gibt es nur für Kampfdinge (Ansturm, Taumeln, Flucht, Platz im Ring
 um das Ziel). Einen Zustand „misstrauisch/Wache“ gibt es **noch nicht** – der steht als Punkt 2 in
-`docs/analysis/2026-10-11-ki-verbesserung-ideen.md` (Wache → misstrauisch → Suche → Kampf → Rückzug); dort ist auch die
+`docs/archiv/vor-umps/analysis/2026-10-11-ki-verbesserung-ideen.md` (Wache → misstrauisch → Suche → Kampf → Rückzug); dort ist auch die
 Sichtprüfung als unzuverlässig vermerkt (Punkt 1) und „Anführer ruft Verstärkung“ (Punkt 3).
 
 Daraus folgt: **Entdecken, Angriff, Verfolgen, Entkommen** gehen schon heute mit vorhandenen Signalen. **Warnen** braucht den

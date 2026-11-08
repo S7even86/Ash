@@ -8,7 +8,7 @@
 
 **Tech Stack:** UE 5.8 Python (`ue_remote.py`), Blueprint-DSL über Epic Unreal MCP (`bewegung_abp.mjs`), Play-Prüfungen `check_gasp_bewegung.py` + `run_check.sh`.
 
-**Spec:** [docs/superpowers/specs/2026-10-13-grundbewegung-gasp-design.md](../specs/2026-10-13-grundbewegung-gasp-design.md)
+**Spec:** [docs/archiv/vor-umps/superpowers/specs/2026-10-13-grundbewegung-gasp-design.md](../../archiv/vor-umps/superpowers/specs/2026-10-13-grundbewegung-gasp-design.md)
 
 ## Global Constraints
 

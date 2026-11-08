@@ -8,7 +8,7 @@
 
 **Tech Stack:** UE 5.8, GASP 5.8 (PoseSearch, Chooser, …), Unreal-MCP (Blueprint-DSL über `http://127.0.0.1:8000/mcp`), Editor-Python über `Tools/ue_remote.py`, Play-Prüfungen über `Tools/run_check.sh`.
 
-**Spec:** Entscheidungen und Messungen in `docs/analysis/2026-10-11-gasp-probe-bericht.md` (Probe, Handtests 1–3) und `docs/analysis/2026-10-11-animations-kapitel-stand.md` §6 (S7even: „mach alles gasp“, Drehung „wie Souls“).
+**Spec:** Entscheidungen und Messungen in `docs/archiv/vor-umps/analysis/2026-10-11-gasp-probe-bericht.md` (Probe, Handtests 1–3) und `docs/analysis/2026-10-11-animations-kapitel-stand.md` §6 (S7even: „mach alles gasp“, Drehung „wie Souls“).
 
 ## Global Constraints
 

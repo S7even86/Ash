@@ -9,7 +9,7 @@ Stand: 2026-09-29 · Quelle: angepinnte Übersichtsnachrichten auf dem ESRPG-Dis
 
 ## Für unseren Plan relevant
 
-Plan: `docs/superpowers/plans/2026-09-27-ash-phase0-phase1.md`. ⭐ = zuerst ansehen.
+Plan: `docs/archiv/vor-umps/superpowers/plans/2026-09-27-ash-phase0-phase1.md`. ⭐ = zuerst ansehen.
 
 | Aufgabe | Tutorials |
 |---|---|

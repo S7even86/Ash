@@ -8,7 +8,7 @@
 
 **Tech Stack:** Unreal 5.8 Editor-Python über `Tools/ue_remote.py` (Engine-Python), Unreal MCP Blueprint-DSL (`Tools/add_*.mjs`-Muster), Git Bash, Tabellen-Werkzeuge unter `Tools/ash_tables/`.
 
-**Spec:** `docs/analysis/2026-10-09-kern-schleife-entwuerfe.md` (Abschnitt „Paket 7c“ und „Gilt für alle vier Pakete“) mit den bindenden Antworten `docs/analysis/2026-10-10-fragerunde-kernschleife-antworten.md` (§7c); Hintergrund Spec Slice v2 §4.2 (`docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md`), Gegenstands-BP-Spec `docs/superpowers/specs/2026-10-08-eigene-gegenstands-bps-design.md`.
+**Spec:** `docs/archiv/vor-umps/analysis/2026-10-09-kern-schleife-entwuerfe.md` (Abschnitt „Paket 7c“ und „Gilt für alle vier Pakete“) mit den bindenden Antworten `docs/archiv/vor-umps/analysis/2026-10-10-fragerunde-kernschleife-antworten.md` (§7c); Hintergrund Spec Slice v2 §4.2 (`docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md`), Gegenstands-BP-Spec `docs/superpowers/specs/2026-10-08-eigene-gegenstands-bps-design.md`.
 
 **Ausführung:** ein Bauer (superpowers:executing-plans), am Ende ein frischer Prüfer für den ganzen Zweig (Gedächtnis „Token sparen“). Schätzung **13–17 Stunden in drei Sitzungen** (Sitzung 1: Task 1–2, Sitzung 2: Task 3–4, Sitzung 3: Task 5–7). Start erst auf Zuruf von S7even.
 

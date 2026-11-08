@@ -8,7 +8,7 @@
 
 **Tech Stack:** UE 5.8, ESRPG V5, Editor-Python über `Tools/ue_remote.py`, Unreal MCP (Blueprint-DSL, AnimGraph-Knoten per `create_node`), Git Bash.
 
-**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 (Fragerunde Kampf: Wölfe nachts im Rudel 2–3, kreisen ein, fliehen verletzt) und §4.4; Plan Teil 1 `docs/superpowers/plans/2026-09-28-ash-slice-v2-teil1.md` Task 7 „7d“; Entwurf `docs/analysis/2026-10-09-kern-schleife-entwuerfe.md` „Paket 7d“; Antworten S7even `docs/analysis/2026-10-10-fragerunde-kernschleife-antworten.md` (bindend). Vorbilder: `Tools/add_bandit.mjs`, `Tools/add_bandit_camp.mjs`, `Tools/check_bandits.py`, `Tools/check_bandit_camp.py`, `Tools/setup_carcass.py`.
+**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 (Fragerunde Kampf: Wölfe nachts im Rudel 2–3, kreisen ein, fliehen verletzt) und §4.4; Plan Teil 1 `docs/archiv/vor-umps/superpowers/plans/2026-09-28-ash-slice-v2-teil1.md` Task 7 „7d“; Entwurf `docs/archiv/vor-umps/analysis/2026-10-09-kern-schleife-entwuerfe.md` „Paket 7d“; Antworten S7even `docs/archiv/vor-umps/analysis/2026-10-10-fragerunde-kernschleife-antworten.md` (bindend). Vorbilder: `Tools/add_bandit.mjs`, `Tools/add_bandit_camp.mjs`, `Tools/check_bandits.py`, `Tools/check_bandit_camp.py`, `Tools/setup_carcass.py`.
 
 **Ausführung und Umfang:** ein Bauer (superpowers:executing-plans) mit frischem Prüfer am Ende, oder subagent-driven; 8 Tasks, geschätzt **13–17 Stunden** in drei bis vier Sitzungen (Entwurf schätzte 8–12 h; mehr, weil Wölfe nun auch Banditen und Tiere angreifen und zwei Reviere aufs Testgelände kommen). Start nach Abschluss von 7c (Reihenfolge S7even 10.10.). Ledger: `.superpowers/sdd/2026-10-10-paket-7d-wolf/progress.md`.
 

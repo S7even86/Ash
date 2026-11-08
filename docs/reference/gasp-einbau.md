@@ -3,7 +3,7 @@
 > **Abgelöst am 12.10.2026** durch die eigene Bewegung: [bewegung-einbau.md](bewegung-einbau.md). GASP-Puppe entfernt; Rückweg Tag `vor-eigene-bewegung`.
 
 Bauplan: [2026-10-11-gasp-bewegung-mischform.md](../superpowers/plans/2026-10-11-gasp-bewegung-mischform.md).
-Probe davor: [2026-10-11-gasp-probe-bericht.md](../analysis/2026-10-11-gasp-probe-bericht.md) (Zweig `spike-gasp`).
+Probe davor: [2026-10-11-gasp-probe-bericht.md](../archiv/vor-umps/analysis/2026-10-11-gasp-probe-bericht.md) (Zweig `spike-gasp`).
 
 ## Herkunft
 

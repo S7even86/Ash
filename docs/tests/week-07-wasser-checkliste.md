@@ -4,7 +4,7 @@
 
 Stand: 06.10.2026 (Behälter mit Schlucken aus Crafting Task 10; Fluss und Seen im neuen Tal; 05.10.: Unterwasser-Bild, Eintauchen, Schwimmlage 12 cm, 45 s Luft, Ausdauer 80 s) · Tester: S7even · Karten: `L_AshTests` (Testbecken westlich der Testfläche, 21 m vom Rand) und `L_AshValley_Alt`
 (Archiv-Karte, alte Schwimmlage) sowie `L_AshValley` (neues Tal mit 248 Fluss-Abschnitten und 28 See-Streifen; Prüfung dort über `docs/tests/tal-handtest.md`, ta1/ta6/ta7). Plan: `docs/superpowers/plans/2026-10-04-wasser.md`, Spec:
-`docs/superpowers/specs/2026-10-04-wasser-design.md`. **Angeln ist zurückgestellt** (Vorgabe 04.10.) und fehlt hier. Abhaken auf der Seite
+`docs/archiv/vor-umps/superpowers/specs/2026-10-04-wasser-design.md`. **Angeln ist zurückgestellt** (Vorgabe 04.10.) und fehlt hier. Abhaken auf der Seite
 [Ash Testlauf Wasser](https://claude.ai/artifact/YWSEVfYwbFb5MZXXjFEAco) (privat; Quelle `docs/tests/seiten/ash-testlauf-wasser.html`).
 
 Play: 2 Spieler, Listen Server. Bedienung: **kurz E** auf die Wasserfläche = trinken, **E halten (ab 0,5 s)** = alle leeren

@@ -8,7 +8,7 @@
 
 **Tech Stack:** Unreal 5.8, Editor-Python über `Tools/ue_remote.py` (Engine-Python), Unreal MCP Blueprint-DSL (`Tools/add_*.mjs`), Git Bash, Play-Prüfungen über `Tools/run_check.sh`.
 
-**Spec:** `docs/analysis/2026-10-09-kern-schleife-entwuerfe.md` (Abschnitt „Paket 8“ und „Gilt für alle vier Pakete“), bindend ergänzt durch `docs/analysis/2026-10-10-fragerunde-kernschleife-antworten.md` (Abschnitt „8“); dazu `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 „Tod, Speichern“, §4.4 „Bauen“, §7 (Rückfall Koop-Laden) und der alte Schritt `docs/superpowers/plans/2026-09-28-ash-slice-v2-teil1.md` Task 8.
+**Spec:** `docs/archiv/vor-umps/analysis/2026-10-09-kern-schleife-entwuerfe.md` (Abschnitt „Paket 8“ und „Gilt für alle vier Pakete“), bindend ergänzt durch `docs/archiv/vor-umps/analysis/2026-10-10-fragerunde-kernschleife-antworten.md` (Abschnitt „8“); dazu `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 „Tod, Speichern“, §4.4 „Bauen“, §7 (Rückfall Koop-Laden) und der alte Schritt `docs/archiv/vor-umps/superpowers/plans/2026-09-28-ash-slice-v2-teil1.md` Task 8.
 
 **Ausführung:** Ein Bauer (executing-plans), am Ende ein frischer Prüfer für den ganzen Zweig. Schätzung **22–26 Stunden in vier Sitzungen** (Sitzung 1: Task 1–3, Sitzung 2: Task 4–6, Sitzung 3: Task 7–8, Sitzung 4: Task 9 mit S7even). Start erst nach Paket 7e und auf Zuruf.
 

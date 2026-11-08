@@ -1,6 +1,6 @@
 # Crafting Stufe 1 – Abschluss (06.10.2026)
 
-Plan `docs/superpowers/plans/2026-10-05-crafting-stufe1.md`, Spec `docs/superpowers/specs/2026-10-05-crafting-stufe1-design.md`. Alle 12 Aufgaben gebaut, Abschluss-Durchsicht durch einen frischen Prüfer, dessen wichtige Befunde behoben.
+Plan `docs/superpowers/plans/2026-10-05-crafting-stufe1.md`, Spec `docs/archiv/vor-umps/superpowers/specs/2026-10-05-crafting-stufe1-design.md`. Alle 12 Aufgaben gebaut, Abschluss-Durchsicht durch einen frischen Prüfer, dessen wichtige Befunde behoben.
 
 ## Was jetzt im Spiel ist
 

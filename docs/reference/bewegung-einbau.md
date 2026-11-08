@@ -3,7 +3,7 @@
 Bauplan: [2026-10-12-eigene-bewegung-survival-pack.md](../superpowers/plans/2026-10-12-eigene-bewegung-survival-pack.md).
 Löst die GASP-Mischform ab ([gasp-einbau.md](gasp-einbau.md), Rückweg Tag `vor-eigene-bewegung`).
 
-## Stand ab 12.10. nachmittags: Teilprojekt A „Ash-Figur“ (Entwurf `docs/superpowers/specs/2026-10-12-ash-figur-animation-design.md`)
+## Stand ab 12.10. nachmittags: Teilprojekt A „Ash-Figur“ (Entwurf `docs/archiv/vor-umps/superpowers/specs/2026-10-12-ash-figur-animation-design.md`)
 
 - **Chef ist `Bewegung/ABP_AshFigur`** (Kopie von `ABP_AshBewegung`) = Animations-Klasse von `CharacterMesh0`. Kette: Paket-Zustände →
   Ducken → Zwischenspeicher `AshVorOberkoerper` → Kanal **`UpperBody`** (ab `spine_01`) → Linked Anim Graph **`ABP_AshJessSchicht`**

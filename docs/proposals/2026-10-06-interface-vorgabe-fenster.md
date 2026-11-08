@@ -3,7 +3,7 @@
 Teil 1: Inventar, Tagebuch, Karte, Werkbank (06.10.). Teil 2: Fertigkeiten, Dialog und Abstimmung, Handel, Bauen, Kiste und Beute, Tod, Zauberbuch (07.10.). Teil 3: Hauptmenü, Pause, Einstellungen, Koop beitreten, Slice-Ende (07.10.). Damit sind alle Bildschirme des Slices festgelegt; die HUD-Vorgabe liegt daneben in `2026-10-06-interface-vorgabe-hud.md`.
 
 Ergebnis der Fenster-Runde vom 06.10.2026 (Seite „Ash Interface Fenster“, https://claude.ai/artifact/SJYvvvErxzafDwsczdh5jy;
-Urteile in `docs/analysis/2026-10-06-brainstorm-interface.md` §10, Vorbilder in `docs/reference/hud-vorbilder.md`).
+Urteile in `docs/archiv/vor-umps/analysis/2026-10-06-brainstorm-interface.md` §10, Vorbilder in `docs/reference/hud-vorbilder.md`).
 Gehört zur HUD-Vorgabe `docs/proposals/2026-10-06-interface-vorgabe-hud.md`; Optik (Schriften, Farben, Leisten) gilt
 von dort und wird hier nur ergänzt.
 
@@ -434,7 +434,7 @@ Der Abspann (Vorschlag 14) liegt später hinter „Credits“ im Hauptmenü und 
 ESRPG: neues `WBP_AshSliceEnd` (bereits in der Create-Liste von Plan Teil 2, Paket 13, Task 6); Auslöser aus dem letzten
 Quest-Task; Browser über `Launch URL`.
 
-## 20. Offen (Stand 07.10., 12:30; Umsetzung: Plan Paket 13 `docs/superpowers/plans/2026-10-07-ash-interface-paket13.md`)
+## 20. Offen (Stand 07.10., 12:30; Umsetzung: Plan Paket 13 `docs/archiv/vor-umps/superpowers/plans/2026-10-07-ash-interface-paket13.md`)
 
 1. 3D-Vorschau der Spielfigur im Inventar (ESRPG-Charaktervorschau prüfen) oder Silhouette. → entschieden 08.10. (Paket 13): Silhouette im Inventar (`WBP_AshFigure`, Task 4) und Silhouette-Kacheln in der Figurwahl (Task 6); eine sichtbare 3D-Figur-Vorschau folgt (P1).
 2. Karten-Aufdecken: Slice oder P1. → Plan Paket 13 (07.10.): P1.

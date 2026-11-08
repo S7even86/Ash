@@ -1,6 +1,6 @@
 # Vendor-Migrationen (Lager → Ash)
 
-Ablauf und Regeln: `docs/superpowers/specs/2026-09-30-ash-lager-design.md`. Lager: `G:\AshLager\AshLager`. Lizenzstand der Lager-Ordner: `docs/reference/lager-lizenzen.md`. Nicht im Git: `Ash/Content/Vendor/`.
+Ablauf und Regeln: `docs/archiv/vor-umps/superpowers/specs/2026-09-30-ash-lager-design.md`. Lager: `G:\AshLager\AshLager`. Lizenzstand der Lager-Ordner: `docs/reference/lager-lizenzen.md`. Nicht im Git: `Ash/Content/Vendor/`.
 
 Werkzeuge: `Tools/lager_sort_pack.py <Pack>` → `Tools/lager_deps.py <Pack> <Unterordner>` → (Ash zu) `Tools/lager_migrate.py <Pack> <Unterordner>` → (Ash offen) `Tools/check_vendor_migration.py <Pack>`. Aufruf jeweils über `Tools/ue_remote.py "<skript> <args>" --project AshLager|Ash`.
 

@@ -91,7 +91,7 @@ Alles mit dem Bogen kommt jetzt aus dem Paket Archer Animset Pro (deine Auswahl 
 ## Runde 5 – Zielen, Spannen, Schießen mit Essential Bow (19.–20.10.)
 
 Seit 19.10. kommen Zielen, Spannen, Lösen, Nachladen, Hüftschuss-Kombo und Nahkampf-Kette aus dem Paket **Essential Bow and Arrow**; die Bewegung bleibt Archer.
-Zum Abhaken: Seite **Handtest Bogen Essential** https://claude.ai/artifact/6frJJQJVKNsQGaUDAmjAvS. Urteile vom 20.10. abends und die Befunde: `docs/tests/2026-10-20-bogen-essential-handtest-befunde.md`.
+Zum Abhaken: Seite **Handtest Bogen Essential** https://claude.ai/artifact/6frJJQJVKNsQGaUDAmjAvS. Urteile vom 20.10. abends und die Befunde: `docs/archiv/vor-umps/tests/2026-10-20-bogen-essential-handtest-befunde.md`.
 
 | Nr. | Was tun | Worauf achten | Ergebnis 20.10. |
 |---|---|---|---|

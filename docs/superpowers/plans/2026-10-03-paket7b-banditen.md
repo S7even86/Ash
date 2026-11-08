@@ -8,7 +8,7 @@
 
 **Tech Stack:** UE 5.8.3, ESRPG V5, Epic Unreal MCP (Blueprint-DSL), Python im Editor, IK Retargeter.
 
-**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 (Fragerunde Kampf B1–B5), Plan `docs/superpowers/plans/2026-09-28-ash-slice-v2-teil1.md` Task 7b. Grundlagen: `docs/reference/esrpg-intern.md` §8 (KI, gelesen 03.10.), `docs/reference/esrpg-community-wissen.md` §1.5, `docs/analysis/2026-10-03-abgleich-tutorials.md` (+ Teil 2).
+**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 (Fragerunde Kampf B1–B5), Plan `docs/archiv/vor-umps/superpowers/plans/2026-09-28-ash-slice-v2-teil1.md` Task 7b. Grundlagen: `docs/reference/esrpg-intern.md` §8 (KI, gelesen 03.10.), `docs/reference/esrpg-community-wissen.md` §1.5, `docs/archiv/vor-umps/analysis/2026-10-03-abgleich-tutorials.md` (+ Teil 2).
 
 ## Global Constraints
 

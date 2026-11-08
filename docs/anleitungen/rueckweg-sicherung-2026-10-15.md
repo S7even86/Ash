@@ -51,7 +51,7 @@ Eigener Zweig mit dem alten Stand; zurück mit `git switch phase0-fundament`.
 ## Zusätzliche Kopien
 
 `Ash/Saved/Vergleich/<Name>_HEAD.uasset` = die 30 Unreal-Dateien im Stand **vor** der Sammel-Sicherung (für Vergleiche im Editor
-unter `/Temp/Vergleich/...` ladbar, siehe `docs/analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md` §3 „Wiederherstellen“).
+unter `/Temp/Vergleich/...` ladbar, siehe `docs/archiv/vor-umps/analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md` §3 „Wiederherstellen“).
 Automatische Editor-Sicherungen: `Ash/Saved/Autosaves/Game/...` (unter `/Temp/Autosaves/...` ladbar).
 
 ## Vergleich weiterführen

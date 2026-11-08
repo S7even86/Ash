@@ -212,7 +212,7 @@ Oft ist es aber **sauberer, die Marketplace-Pakete direkt aus der eigenen Fab-Bi
 
 ## 9. Nachtrag 2026-09-28 (Zweit-Scan: Fab, Laufwerke, Repos, alte Projekte)
 
-Quelle: drei Read-only-Scans am 28.09., Details in `docs/analysis/2026-09-28-fragerunde-konzept-v1.md` (4.14, 4.17a–c). Neue Fab-CSVs: `docs/fab-library/*_2026-09-28.csv`.
+Quelle: drei Read-only-Scans am 28.09., Details in `docs/archiv/vor-umps/analysis/2026-09-28-fragerunde-konzept-v1.md` (4.14, 4.17a–c). Neue Fab-CSVs: `docs/fab-library/*_2026-09-28.csv`.
 
 **Lizenz-Regel (Nutzer, 28.09.):** Pakete mit unsicherer Lizenz (❓/⚠️) dürfen in der Entwicklung als Platzhalter dienen, **müssen aber vor dem Release ersetzt sein**. Die Release-Checkliste prüft diese Liste.
 

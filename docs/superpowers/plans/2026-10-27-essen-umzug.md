@@ -147,7 +147,7 @@ Commit: Handtest-Liste.
 
 STAND.md: Eintrag „Essen-Umzug“ unter Handtests; ROADMAP-Kapitel nachziehen; Landkarte `docs/README.md`. Stationen-Modelle (Mörser, Mühlstein, Kessel,
 Pressfass, Vorrat) und das Kapitel Landwirtschaft (Beete, Ställe, Futter) als eigene nächste Schritte eintragen.
-**Stand 28.10.:** erledigt – Bericht `docs/analysis/2026-10-28-essen-umzug-bericht.md`, Kapitel 14 Farming und 15 Tiere in der ROADMAP, Stationen-Modelle als vorgemerkter Einzelpunkt in STAND.md.
+**Stand 28.10.:** erledigt – Bericht `docs/archiv/vor-umps/analysis/2026-10-28-essen-umzug-bericht.md`, Kapitel 14 Farming und 15 Tiere in der ROADMAP, Stationen-Modelle als vorgemerkter Einzelpunkt in STAND.md.
 
 ## Fortsetzung ohne S7even (Auftrag 28.10.: „das klingt gut“)
 
@@ -190,7 +190,7 @@ Lager-Karte Essen: neue Reihen nur hinten anhängen (Nummern bleiben). Vendor-Ä
     wilde Feldfrüchte (`pflanzen_setup.py pruefen`).
 12. Leistung der Pflanzen fürs Tal: Dreiecke, Nanite, Ausblend-Abstände der `FT_AshCollectable_Crop_*`; Ergebnis in die Anleitung §57.
 13. Lizenzen Food Pack 01 und Food and Feast gegen den Fab-Export (`docs/fab-library/`) prüfen, `lager-lizenzen.md` nachtragen.
-14. Kapitel-Bericht `docs/analysis/2026-10-28-essen-umzug-bericht.md` (Gebaut mit Commits, Entscheidungen, Gelernt, Fehler, Offen), STAND und ROADMAP aufräumen.
+14. Kapitel-Bericht `docs/archiv/vor-umps/analysis/2026-10-28-essen-umzug-bericht.md` (Gebaut mit Commits, Entscheidungen, Gelernt, Fehler, Offen), STAND und ROADMAP aufräumen.
 
 **E · Zur Auswahl vorbereiten (S7even wählt nur)**
 15. Neue Reihen hinten an die Lager-Karte Essen: Getränke (Flaschen, Krüge, Fläschchen), Stationen (Mörser, Mühlstein, Alchemie-Kessel, Pressfass, Vorrat),
@@ -198,4 +198,4 @@ Lager-Karte Essen: neue Reihen nur hinten anhängen (Nummern bleiben). Vendor-Ä
 
 Bleibt bei S7even: Handtest im Spiel, wilde Feldfrüchte ins Tal malen (Tal am Schluss).
 
-**Erledigt 28.10.:** A1–A5, B6–B8, C9 (C10 nur leere Beete, siehe Bericht), D11–D14, E15 – Bericht `docs/analysis/2026-10-28-essen-umzug-bericht.md`.
+**Erledigt 28.10.:** A1–A5, B6–B8, C9 (C10 nur leere Beete, siehe Bericht), D11–D14, E15 – Bericht `docs/archiv/vor-umps/analysis/2026-10-28-essen-umzug-bericht.md`.

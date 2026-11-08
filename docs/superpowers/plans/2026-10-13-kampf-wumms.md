@@ -8,7 +8,7 @@
 
 **Tech Stack:** UE 5.8 Blueprints, ESRPG V5, Unreal MCP, Python Remote Execution.
 
-**Spec:** Messung `docs/analysis/2026-10-13-cd-videoanalyse.md` (Runde 2, „Folgerung für Ash“); Einordnung `docs/analysis/2026-10-11-animations-kapitel-stand.md` §11 Schritt D; Stil-Vorgabe Crimson Desert (Memory 13.10.).
+**Spec:** Messung `docs/archiv/vor-umps/analysis/2026-10-13-cd-videoanalyse.md` (Runde 2, „Folgerung für Ash“); Einordnung `docs/analysis/2026-10-11-animations-kapitel-stand.md` §11 Schritt D; Stil-Vorgabe Crimson Desert (Memory 13.10.).
 
 ## Messwerte, die der Plan umsetzt (Crimson Desert, 13.10.)
 - Kein Treffer-Stocken; Rückstoß/Wegstoßen des Gegners 0,3–0,5 s; Kamera zieht 0,2–0,6 s weich mit; Gegner weichen in ~0,3 s aus und der Spieler setzt sofort nach.

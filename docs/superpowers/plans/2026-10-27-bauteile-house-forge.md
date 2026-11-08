@@ -8,7 +8,7 @@
 
 **Technik:** Unreal 5.8, Editor-Python über `Tools/ue_remote.py` (Engine-Python), Lager-Skripte ohne Fenster über `UnrealEditor-Cmd.exe -run=pythonscript`, Blueprint-DSL nur zum Lesen (`Tools/dump_bp_dsl.mjs`), Git Bash, Play-Prüfungen über `Tools/run_check.sh`.
 
-**Entwurf:** [2026-10-27-bauteile-house-forge-design.md](../specs/2026-10-27-bauteile-house-forge-design.md). Bindend sind auch die Nachträge unten unter „Abweichungen vom Entwurf“.
+**Entwurf:** [2026-10-27-bauteile-house-forge-design.md](../../archiv/vor-umps/superpowers/specs/2026-10-27-bauteile-house-forge-design.md). Bindend sind auch die Nachträge unten unter „Abweichungen vom Entwurf“.
 
 ## Ziel
 

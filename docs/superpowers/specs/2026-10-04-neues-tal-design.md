@@ -12,7 +12,7 @@ Eine neue Hauptkarte nach dem Taldesign vom 03.10. (Flusstal Variante A), gebaut
 | Gelände | Weg A: Heightmap per Skript nach dem Lageplan (§3), Import in Ash; S7even formt danach mit Brushify-Pinseln nach |
 | Name | Neue Karte `/Game/Ash/World/Maps/L_AshValley` (World Partition). Alte Karte → `/Game/Ash/Dev/Maps/L_AshValley_MGE` (Archiv, Dev wird nicht ausgeliefert). `EditorStartupMap`/`GameDefaultMap` bleiben unverändert gültig |
 | Übernahme | System kopieren (Himmel/Wetter `BP_AshDVS` + `BP_AshSkyDriver_DVS`, Spielmodus `BP_AshGameMode` in den World Settings, Nachbearbeitung, Wind, Navigation, RVT-Volumen – auf 2 km angepasst). Startbereich-Ressourcen und Banditenlager **neu** an den Plan-Plätzen. Testkisten/Kadaver nicht |
-| Fluss | Optik sofort (Water-Plugin `WaterBodyRiver` entlang der Rinne); Schwimmen/Tauchen/Trinken aus dem Wasser-Plan (`docs/superpowers/plans/2026-10-03-flusstal-wasser-material.md`, andere Sitzung) später |
+| Fluss | Optik sofort (Water-Plugin `WaterBodyRiver` entlang der Rinne); Schwimmen/Tauchen/Trinken aus dem Wasser-Plan (`docs/archiv/vor-umps/superpowers/plans/2026-10-03-flusstal-wasser-material.md`, andere Sitzung) später |
 | Material | Brushify `MI_Landscape_2041`; zusätzlich Layer **Acker** und **Feldweg** und Wetter-Funktion `MF_SnowandRain` (`Tools/setup_weather_ground.py`), zuerst im Lager getestet |
 | Gefahr | Fluss = Grenze: Osten (Dorf, Höfe, Felder, Südostwald) tagsüber ruhig; Westen = Wildnis (Banditen, Kreaturen, Siedlung, Ruine). **Nachts streifen Wölfe aus dem Südostwald bis an die Höfe** |
 | Start | Kurz vor dem Dorf an der Straße (ca. 350 m), Blick auf Wassermühle und Dorf; anfangs Ruhe |
@@ -45,7 +45,7 @@ Koordinaten in UE-Metern, Landschaft zentriert auf (0, 0): **+X = Norden, +Y = O
 
 **S7even (Hand, mit Fragen von Claude):** Gelände nachformen, Felder/Wege malen, Dorf aus Medieval Houses Vol 2 inkl. Brücke/Steg, Höfe, Wind- und Wassermühle, Wälder (Brushify Kiefer/Fichte, MAE-Eiche), Siedlung, Kreaturenlager, Ruine ausgestalten.
 
-**Nicht in diesem Vorhaben:** Megaplants (erst nach Ernte-Test, `docs/analysis/2026-10-04-megaplants-esrpg-abgleich.md`), Schwimmen/Tauchen/Trinken (Wasser-Plan), Items aus dem Lager-Scan, Data Layers verdorbenes Tal, Ruine als Level Instance (Paket 11).
+**Nicht in diesem Vorhaben:** Megaplants (erst nach Ernte-Test, `docs/archiv/vor-umps/analysis/2026-10-04-megaplants-esrpg-abgleich.md`), Schwimmen/Tauchen/Trinken (Wasser-Plan), Items aus dem Lager-Scan, Data Layers verdorbenes Tal, Ruine als Level Instance (Paket 11).
 
 ## 5. Prüfung
 - Heightmap: Vorschaubild mit Lageplan-Overlay (Freigabe S7even) + Skript-Prüfung an den Plan-Punkten: Dorf/Felder/Start < 8° Neigung, Flussrinne tiefer als beide Ufer, Lager und Ruine erhöht.

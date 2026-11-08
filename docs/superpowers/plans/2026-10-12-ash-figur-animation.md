@@ -14,7 +14,7 @@ und Zielen. Volle Paket-Aktionen laufen im Kanal `StateSlot` (in der Jess-Schich
 **Tech Stack:** UE 5.8 Editor-Python (`Tools/bewegung_setup.py`), Unreal MCP/DSL (`Tools/bewegung_abp.mjs`), Play-Prüfungen
 `Tools/run_check.sh` + `Tools/check_gasp_bewegung.py`.
 
-**Spec:** [2026-10-12-ash-figur-animation-design.md](../specs/2026-10-12-ash-figur-animation-design.md)
+**Spec:** [2026-10-12-ash-figur-animation-design.md](../../archiv/vor-umps/superpowers/specs/2026-10-12-ash-figur-animation-design.md)
 
 ## Global Constraints
 

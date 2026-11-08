@@ -1,6 +1,6 @@
 # Lizenzprüfung AshLager (alle Ordner in `G:\AshLager\AshLager\Content`)
 
-Stand: 2026-10-01, Nachträge 06.10.2026 · nur gelesen, kein Editor geöffnet, nichts im Lager oder in Ash verändert · Bezug: Lager-Spec `docs/superpowers/specs/2026-09-30-ash-lager-design.md` §5 Schritt 2
+Stand: 2026-10-01, Nachträge 06.10.2026 · nur gelesen, kein Editor geöffnet, nichts im Lager oder in Ash verändert · Bezug: Lager-Spec `docs/archiv/vor-umps/superpowers/specs/2026-09-30-ash-lager-design.md` §5 Schritt 2
 
 ## Methode (kurz)
 
@@ -275,7 +275,7 @@ Noch nicht im Lager (S7even 11.10.: „das letzte war nicht gut“ bzw. Launcher
 | `Vendor/HumanVocalizations` (7 Stimmen, 1034 Laute: Anstrengung, Schmerz, Tod, Atmen …) | Fab-Bibliothek S7even, Lager 15.10. | ✅ Fab-Standardlizenz (laut S7even in der Bibliothek) | Liste A4 Stimme (15.10.) |
 | `Vendor/Wary_NPC_Guards_Male` (45 englische Wachen-Rufe) | Fab (steht im Fab-Export 06.10.), Lager 15.10. | ✅ Fab-Standardlizenz | noch unbenutzt (Banditen-Rufe später) |
 | `Vendor/Free100Animations` (UE5-Mannequin + 100 Handlungs-Animationen) | ZIP `Downloads/Free100Animations.zip` (S7even 14.10., UE-5.8-Projekt); Quelle: YouTube-Kanal „Smartphone Poly“, eigene Mocap-Aufnahmen, frei verteilt – Download https://drive.google.com/file/d/1GUjf3mOJFUsqgvegQhdpgup9Axh5Ne3W/view | ✅ laut S7even 15.10. sauber (Download-Seite/Bedingungen als Beleg aufheben) | Überlebens-/Alltags-Handlungen, Zauber |
-| `ROG_Medieval_Beds` (Lager 23.10., danach `Vendor/ROG_Medieval_Beds`; 25 Bauteile, 3 Material-Instanzen, 4K-Texturen, UE 4.27) | ROG Modular Medieval Beds / Atlant Games (Fab-Seite https://www.fab.com/listings/564fdc17-d707-4e1a-9bcd-bfde88fa0bb5, 10,55 €), ZIP `Downloads/ROG Modular Medieval Beds 4.27.zip` (22.10.) | ❓ nicht im Fab-Export vom 02.10. (nur die Roben desselben Herstellers) – Kaufnachweis von S7even nennen oder vor Release kaufen | altes Bett (`BP_AshBed`), Sichtung [2026-10-23-downloads-sichtung.md](../analysis/2026-10-23-downloads-sichtung.md) |
+| `ROG_Medieval_Beds` (Lager 23.10., danach `Vendor/ROG_Medieval_Beds`; 25 Bauteile, 3 Material-Instanzen, 4K-Texturen, UE 4.27) | ROG Modular Medieval Beds / Atlant Games (Fab-Seite https://www.fab.com/listings/564fdc17-d707-4e1a-9bcd-bfde88fa0bb5, 10,55 €), ZIP `Downloads/ROG Modular Medieval Beds 4.27.zip` (22.10.) | ❓ nicht im Fab-Export vom 02.10. (nur die Roben desselben Herstellers) – Kaufnachweis von S7even nennen oder vor Release kaufen | altes Bett (`BP_AshBed`), Sichtung [2026-10-23-downloads-sichtung.md](../archiv/vor-umps/analysis/2026-10-23-downloads-sichtung.md) |
 | `ModularRogue` (Lager 25.10., 559 Dateien, 1,7 GB; 63 Skelettmodelle: Brust, Hosen, Stiefel, Handschuhe, Armschienen, Umhang mit Kapuze, Haare, Köpfe; weiblich **und** männlich, MetaHuman-Körpertyp groß/normal `tal_nrw`, Skelette `metahuman_base_skel` + UE5-Manny; Schau-Karte `Modular_Rogue_Overview`) | Modular Rogue – Metahuman 5.5, Fab-Kauf S7even 25.10. (ZIP `Downloads/Modular Rogue - Metahuman 5.5.zip`; Hersteller nicht im Paket genannt, Aufbau Base/CharacterParts wie Polyphoria) | ✅ Fab-Standardlizenz (Kauf) | Kleidungs-Kapitel: Kandidaten für Spieler (männliche Teile) und weibliche Figur; noch nicht gesichtet **In Ash seit 28.10.:** Schurken-Set (Wams 267, Hose 277, Stiefel 278, Handschuhe 275 + Armschienen 272, Kapuze 265) als Originale mit Originalmaterial in `Vendor/ModularRogue` (60 Dateien, Abhängigkeits-Hülle). Dazu Assassinen-Kapuze 262, Maske 263, Wams 268, kurze Stiefel 280. |
 | `Cultist` (Lager 25.10., 604 Dateien, 1,5 GB; 129 Skelettmodelle: Kutten, Kapuzen/Masken, Skelett-Helme, Hosen, Körperteile; männlich, `tal_nrw`; Schau-Karte `Cultist_Overview`, Animationen) | Cultist 5.4, Fab-Kauf S7even 25.10. (ZIP `Downloads/Cultist 5.4.zip`; Hersteller nicht im Paket genannt, Aufbau wie Polyphoria) | ✅ Fab-Standardlizenz (Kauf) | Gegner/Kult (Nekromant, Verderbnis) und Kapuzen für den Spieler; noch nicht gesichtet |
 | `Asian_Armour` (Lager 25.10., 861 Dateien, 2,2 GB; 89 Skelettmodelle: Brustpanzer mit Röcken, Roben, Helme, Waffen-Skelette Speer/Scheide; männlich, `tal_nrw`; Schau-Karte `Asian_Armour_overview`) | Asian Armour 5.3, Fab-Kauf S7even 25.10. (ZIP `Downloads/Asian Armour 5.3.zip`; Hersteller nicht im Paket genannt, Aufbau wie Polyphoria) | ✅ Fab-Standardlizenz (Kauf) | Stil fremd (ostasiatisch); allenfalls Einzelteile; noch nicht gesichtet |
@@ -337,7 +337,7 @@ Noch nicht im Lager (S7even 11.10.: „das letzte war nicht gut“ bzw. Launcher
 
 ## Nachtrag 19.10.2026 (Bogen-Sichtung, Lager-Karte `/Game/Sichtung/L_Sichtung_10_Bogen`)
 
-Bericht: `docs/analysis/2026-10-19-sichtung-boegen-pfeile-halter.md`. Neu ins Lager gekommen, damit alle Bögen, Pfeile und Halter auf einer Karte stehen:
+Bericht: `docs/archiv/vor-umps/analysis/2026-10-19-sichtung-boegen-pfeile-halter.md`. Neu ins Lager gekommen, damit alle Bögen, Pfeile und Halter auf einer Karte stehen:
 
 | Ordner im Lager | Produkt (Fab-Titel / Hersteller) | Lizenz | Stil passt zu Ash? | Beleg |
 |---|---|---|---|---|

@@ -1,6 +1,6 @@
 # Handtest Bauteile House Forge (Kapitel 6 Bauen)
 
-Stand 28.10.2026, Chat „Bauen“. Gebaut nach [Plan](../superpowers/plans/2026-10-27-bauteile-house-forge.md), Entwurf [hier](../superpowers/specs/2026-10-27-bauteile-house-forge-design.md). Urteile: passt / falsch / später, dazu eine Notiz.
+Stand 28.10.2026, Chat „Bauen“. Gebaut nach [Plan](../superpowers/plans/2026-10-27-bauteile-house-forge.md), Entwurf [hier](../archiv/vor-umps/superpowers/specs/2026-10-27-bauteile-house-forge-design.md). Urteile: passt / falsch / später, dazu eine Notiz.
 
 **Vorbereitung:** `L_AshTests_V2` im Editor, Play mit einem Spieler (für Punkt 12 zwei). Die Test-Kisten `Ash_Test_Kiste_Bau_Stroh`, `Ash_Test_Kiste_Bau_Holz`, `Ash_Test_Kiste_Bau_Stein` und `Ash_Test_Kiste_Bau_Stationen` in Hof 6 Bauen enthalten alle Teile je Stufe und die Stationen. Rohstoffe aus den Kisten „Rohstoffe Holz/Stein“ in Hof 5 Herstellen. Beruf Holz 2 für Stein-Teile: Konsole `ke * AshTestBeruf Holz 2`.
 

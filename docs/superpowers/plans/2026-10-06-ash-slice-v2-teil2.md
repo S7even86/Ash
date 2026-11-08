@@ -2,7 +2,7 @@
 
 > **Status: Entwurf vom 06.10.2026 (Nachtarbeit, zur Abnahme durch S7even).** Nichts hieraus ist gebaut. Schrittfolgen, die ESRPG-Signaturen brauchen, werden wie in Teil 1 zu Beginn des jeweiligen Pakets mit `list_functions`/`read_graph_dsl` nachgeschärft; Schnittstellen, Daten, Prüfungen und Abnahmen hier sind bindend.
 
-> **07.10.:** Das Interface ist ein eigenes Paket 13 (`docs/superpowers/plans/2026-10-07-ash-interface-paket13.md`); Politur ist Paket 14 (Task 7), der Freundes-Test Paket 15 (Task 8). In Task 5 ersetzt `DT_AshQuestInfo` das nicht existierende `DT_Quests`.
+> **07.10.:** Das Interface ist ein eigenes Paket 13 (`docs/archiv/vor-umps/superpowers/plans/2026-10-07-ash-interface-paket13.md`); Politur ist Paket 14 (Task 7), der Freundes-Test Paket 15 (Task 8). In Task 5 ersetzt `DT_AshQuestInfo` das nicht existierende `DT_Quests`.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -12,7 +12,7 @@
 
 **Tech Stack:** Unreal Engine 5.8.3 (Blueprints, World Partition + Runtime Data Layers, Level Instances, Level Sequence, Niagara, Post-Process-Materials, Gameplay Tags, OnlineSubsystemSteam), Epic Unreal MCP + All Toolsets, Python Remote Execution, Git + LFS.
 
-**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` (§4.2 Weltzustand/Siegel/Fertigkeiten/Magie/Quests, §4.4 Welt, §4.8–4.9 Inhalt und Questkette, §5 Pakete 9–15, §6 Qualität, §7 Risiken). Ergänzend: `docs/decisions/0002-fertigkeiten.md`, `0005-data-layers.md`, `0006-dialog-bedingungen.md`; Crafting-Spec `docs/superpowers/specs/2026-10-05-crafting-stufe1-design.md` (Berufe); Konzept V1 `docs/konzept/2026-09-28-ash-konzept-v1.md` §24–43 (Lore, Siegel, Magie, Prolog).
+**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` (§4.2 Weltzustand/Siegel/Fertigkeiten/Magie/Quests, §4.4 Welt, §4.8–4.9 Inhalt und Questkette, §5 Pakete 9–15, §6 Qualität, §7 Risiken). Ergänzend: `docs/decisions/0002-fertigkeiten.md`, `0005-data-layers.md`, `0006-dialog-bedingungen.md`; Crafting-Spec `docs/archiv/vor-umps/superpowers/specs/2026-10-05-crafting-stufe1-design.md` (Berufe); Konzept V1 `docs/konzept/2026-09-28-ash-konzept-v1.md` §24–43 (Lore, Siegel, Magie, Prolog).
 
 ## Stand heute (06.10.) und Voraussetzungen aus Teil 1
 
@@ -60,7 +60,7 @@ Fälle, die keine Aufgabe von allein abdeckt; jede Zeile bekommt ihren Test in d
 ## Animations-Kapitel (zwischen Paket 8 und 9, Entscheidung S7even 07.10.)
 
 > **Stand 11.10.2026:** Kapitel vorgezogen (vor Paket 8, S7even 11.10.). GASP-Probe gebaut (Zweig `spike-gasp`, Bericht
-> `docs/analysis/2026-10-11-gasp-probe-bericht.md`), Bestandsaufnahme und Sichtung mit Karten im Lager laufen
+> `docs/archiv/vor-umps/analysis/2026-10-11-gasp-probe-bericht.md`), Bestandsaufnahme und Sichtung mit Karten im Lager laufen
 > (`docs/analysis/2026-10-11-animations-kapitel-stand.md`). Neu entschieden: Schusswaffen fallen ganz weg, Gießkanne bleibt (Farming).
 
 > Eigener Abschnitt, **nach** Tag `slice-loop` (Paket 8) und **vor** Paket 9. Ein eigener Detailplan (superpowers:writing-plans) entsteht zu Beginn. Davor der GASP-Spike (≤ 2 Tage, Memory „GASP“) als Entscheidungshilfe.
@@ -261,7 +261,7 @@ Erfahrung je Stufe: `XPPerLevel = [20, 40, 70, 110, 160, 220, 290, 370, 460, 560
 
 ### Task 6: Interface – HUD, Fenster, Menüs (eigener Plan)
 
-Eigener Umsetzungsplan `docs/superpowers/plans/2026-10-07-ash-interface-paket13.md` (07.10.): sechs Tasks – Stil-Grundlage (Schriften, Farben, Pinsel, `BFL_AshUI`; läuft **vor Paket 9**), HUD-Gerüst mit Umbauweg (Entscheidung 0008), HUD „Hexer-Grundriss“, Fenster Teil 1 (Inventar, Tagebuch, Karte, Herstellen), Fenster Teil 2 (Fertigkeiten, Dialog und Abstimmung, Handel, Bauen, Beute, Tod, Zauberbuch, Schlafen, Vision), Menüs (Hauptmenü, Figurwahl, Pause, Einstellungen, Koop, Slice-Ende, Verbindungsfehler). Grundlage: `docs/proposals/2026-10-06-interface-vorgabe-hud.md` und `…-fenster.md`. Baut auf Paket 7e, 8 und 9–12; liefert `WBP_AshSliceEnd` (Task 5 ruft `SliceEndStart`), `WBP_AshPauseMenu` (Task 1 nutzt den Knopf „Fertigkeiten“), Stil-Grundlage für `WBP_AshSkillsWindow` (Task 1) und `WBP_AshVote` (Task 5). Abnahme und Tag `week-13` stehen dort.
+Eigener Umsetzungsplan `docs/archiv/vor-umps/superpowers/plans/2026-10-07-ash-interface-paket13.md` (07.10.): sechs Tasks – Stil-Grundlage (Schriften, Farben, Pinsel, `BFL_AshUI`; läuft **vor Paket 9**), HUD-Gerüst mit Umbauweg (Entscheidung 0008), HUD „Hexer-Grundriss“, Fenster Teil 1 (Inventar, Tagebuch, Karte, Herstellen), Fenster Teil 2 (Fertigkeiten, Dialog und Abstimmung, Handel, Bauen, Beute, Tod, Zauberbuch, Schlafen, Vision), Menüs (Hauptmenü, Figurwahl, Pause, Einstellungen, Koop, Slice-Ende, Verbindungsfehler). Grundlage: `docs/proposals/2026-10-06-interface-vorgabe-hud.md` und `…-fenster.md`. Baut auf Paket 7e, 8 und 9–12; liefert `WBP_AshSliceEnd` (Task 5 ruft `SliceEndStart`), `WBP_AshPauseMenu` (Task 1 nutzt den Knopf „Fertigkeiten“), Stil-Grundlage für `WBP_AshSkillsWindow` (Task 1) und `WBP_AshVote` (Task 5). Abnahme und Tag `week-13` stehen dort.
 
 ---
 
@@ -317,7 +317,7 @@ Eigener Umsetzungsplan `docs/superpowers/plans/2026-10-07-ash-interface-paket13.
 | 10 | 3 Siegel/Mana-Sicht/Heilung/Vision | Task 2 | 1,5 | Siegel steht bis Task 4 auf `L_AshTests` |
 | 11 | 4 Ruine/Kreaturen/General/Data Layers | Task 2, 3, Paket 7 (Banditen-Muster), Lager-Migrationen | 3 | S7even baut die Ruine parallel |
 | 12 | 5 Questkette/Dialoge/NPCs/Abstimmung | Task 3, 4, Paket 8 (Speichern) | 3 | Texte zuerst, S7even liest gegen |
-| 13 | 6 Interface (eigener Plan, 6 Tasks) | 7e, 8, 9–12 (Task 1 sofort; Tasks 2–3 HUD nach Paket 10; Tasks 4–6 nach 12) | 7 | `docs/superpowers/plans/2026-10-07-ash-interface-paket13.md` |
+| 13 | 6 Interface (eigener Plan, 6 Tasks) | 7e, 8, 9–12 (Task 1 sofort; Tasks 2–3 HUD nach Paket 10; Tasks 4–6 nach 12) | 7 | `docs/archiv/vor-umps/superpowers/plans/2026-10-07-ash-interface-paket13.md` |
 | 14 | 7 Politur/Leistung/Release-Checkliste | alle | 2 | HLOD mit geschlossenem Editor |
 | 15 | 8 Freundes-Test | Task 7 | 2 | Termin mit Freunden |
 
