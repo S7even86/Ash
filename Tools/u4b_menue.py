@@ -3237,7 +3237,7 @@ HILFS_PARAMS = {"Zwei": [("Zahl", "int", True), ("Text", "string", False)],
                 "AnzeigeName": [("Roh", "string", True), ("Name", "string", False)]}
 
 
-HELFER = ["Zwei", "UhrText", "AnzeigeName", "OrtName", "StandLaden", "TagUhr", "HerkunftText", "Datum", "Dauer", "StandZeile",
+HELFER = ["Zwei", "UhrText", "AnzeigeName", "SpielerName", "OrtName", "StandLaden", "TagUhr", "HerkunftText", "Datum", "Dauer", "StandZeile",
           "Uhrzeit", "UhrSetzen", "Figur", "GruppeText"]
 
 
@@ -3262,6 +3262,16 @@ def hilfs_fn(b, namen, suf=""):
         schreiben(BT.get_graph(b, n + suf), eigen(code[n], suf))
 
 
+P5_NAME_W = """(fn SpielerNameW (St)
+  (bind roh (PlayerState|GetPlayerName St))
+  (bind i (Utilities|String|FindSubstring roh "-" false true -1))
+  (if (and (> i 0) (>= (- (Utilities|String|Len roh) i) 12))
+    (if (== St (Class|Controller|GetPlayerState :self (Game|GetPlayerController 0)))   ; eigener Spieler (GetPlayerState 0 ist nur der erste Listeneintrag)
+      (return (Utilities|Platform|GetPlatformUserName))
+      (else
+        (return (Utilities|String|Left roh i))))
+    (else
+      (return roh))))"""
 W_UHRZEIT = f"""(fn Uhrzeit ()
   (bind wm (Actor|GetActorOfClass {WM_C}))
   (Utilities|IsValid wm
@@ -3289,14 +3299,14 @@ W_GRUPPE = """(fn GruppeText ()
   (Variables|Default|SetText "")
   (bind ps (Class|GameStateBase|GetPlayerArray (Game|GetGameState)))
   (for i (range (Utilities|Array|Length ps))
-    (bind n (CallFunction|AnzeigeName :Roh (PlayerState|GetPlayerName (Utilities|Array|Get(acopy) ps i))))
+    (bind n (CallFunction|SpielerName :St (Utilities|Array|Get(acopy) ps i)))
     (if (== i 0)
       (Variables|Default|SetText (Utilities|String|Append n " (Host)"))
       (else
         (Variables|Default|SetText (Utilities|String|Append (Variables|Default|GetText) (Utilities|String|Append ", " n))))))
   (return (Variables|Default|GetText)))"""
 W_FIGUR = f"""(fn Figur ()
-  (bind n (CallFunction|AnzeigeName :Roh (PlayerState|GetPlayerName (Game|GetPlayerState 0))))
+  (bind n (CallFunction|SpielerName :St (Class|Controller|GetPlayerState :self (Game|GetPlayerController 0))))
   (bind c (Utilities|Casting|CastToThirdPersonCharacter :Object (Game|GetPlayerPawn 0))
     (:then
       (Variables|Default|SetText (Utilities|String|Append n (Utilities|String|Append " · " (Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Float|Round (Class|ThirdPersonCharacter|GetHealth :self c))) " Leben"))))
@@ -3382,6 +3392,12 @@ if ABSCHNITT == "s4n_daten":
         leeren(BT.get_graph(b, "Takt"))   # alte Aufrufe zuerst weg, sonst scheitert das Kompilieren
     alt = [g.get_name() for g in BT.list_graphs(b)]
     hilfs_fn(b, ["Zwei", "AnzeigeName"], "W")
+    if "SpielerNameW" not in [g.get_name() for g in BT.list_graphs(b)]:
+        BT.add_function_graph(b, "SpielerNameW")
+        BT.add_function_param(BT.get_graph(b, "SpielerNameW"), "Name", "string", False)
+        BT.add_object_function_param(BT.get_graph(b, "SpielerNameW"), "St", unreal.PlayerState.static_class(), True)
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "SpielerNameW"), P5_NAME_W)
     for gn, params in (("Uhrzeit", [("Uhr", "float", False)]), ("UhrSetzen", [("Wert", "float", True)]),
                        ("GruppeText", [("Namen", "string", False)]), ("Figur", [("Werte", "string", False)]), ("Takt", [("Dt", "float", True)])):
         graph_neu(b, gn if gn == "Takt" else gn + "W", params)
@@ -3760,4 +3776,330 @@ if ABSCHNITT == "s4n_loeschen":   # Löschen entfernt auch die Spielstand-Datei
     meine.append(P_SAVE)
     schreiben(BT.get_graph(b, "Loeschen"), S_LOESCHEN.replace("{V}", V))
     kompilieren(P_SAVE)
+    speichern()
+
+
+# ===================== Nacharbeit Schritt 5: Pause (§16) – Namen, Zustand und Lebenslinie, J/K, Speicher-Sperre, Lücke, Host-Zeichen =====================
+# Ersetzt in WBP_AshPauseMenu die Graphen Gruppe, Speichern, OnKeyDown und EventGraph aus „s5_pause“.
+BED_C = '"/Game/Ash/Buildings/Blueprints/Final/BP_Bed.BP_Bed_C"'
+ZONE_C = '"/Game/Ash/World/Actors/BP_Safezone.BP_Safezone_C"'
+SGM_C = "Utilities|Casting|CastToSurvivalGamemode"
+
+P5_NAME = """(fn SpielerNameP (St)
+  (bind roh (PlayerState|GetPlayerName St))
+  (bind i (Utilities|String|FindSubstring roh "-" false true -1))
+  (if (and (> i 0) (>= (- (Utilities|String|Len roh) i) 12))
+    (if (== St (Class|Controller|GetPlayerState :self (Game|GetPlayerController 0)))   ; eigener Spieler (GetPlayerState 0 ist nur der erste Listeneintrag)
+      (return (Utilities|Platform|GetPlatformUserName))
+      (else
+        (return (Utilities|String|Left roh i))))
+    (else
+      (return roh))))"""
+P5_LAGER = f"""(fn LagerArtP (P Radius)
+  (Variables|Default|SetOrtText "")
+  (bind betten (Actor|GetAllActorsOfClass {BED_C}))
+  (for i (range (Utilities|Array|Length betten))
+    (if (< (Transformation|GetDistanceTo :self P :OtherActor (Utilities|Array|Get(acopy) betten i)) Radius)
+      (Variables|Default|SetOrtText "Bett")))
+  (bind zonen (Actor|GetAllActorsOfClass {ZONE_C}))
+  (for j (range (Utilities|Array|Length zonen))
+    (if (Collision|IsOverlappingActor :self (Utilities|Array|Get(acopy) zonen j) :Other P)
+      (Variables|Default|SetOrtText "Dorf")))
+  (return (Variables|Default|GetOrtText)))"""
+P5_SPORT = """(fn SpeicherOrtP ()
+  (bind p (Game|GetPlayerPawn 0))
+  (Utilities|IsValid p
+    (:"Is Valid"
+      (bind o (CallFunction|LagerArtP :P p :Radius 600.0))
+      (return o))
+    (:"Is Not Valid"
+      (return ""))))"""
+P5_ZEILE = """(fn ZeileP (Info Leben St Host)
+  (bind p (PlayerState|GetPawn St))
+  (Utilities|IsValid p
+    (:"Is Valid"
+      (bind ort (CallFunction|LagerArtP :P p :Radius 2000.0))
+      (bind zu (select (Utilities|String|IsEmpty ort) "unterwegs" "im Lager"))
+      (Widget|SetText(Text) Info (Utilities|Text|ToText(String) (select Host (Utilities|String|Append "Host · " zu) zu)))
+      (bind c (Utilities|Casting|CastToThirdPersonCharacter :Object p)
+        (:then
+          (Progress|SetPercent :self Leben :InPercent (/ (Class|ThirdPersonCharacter|GetHealth :self c) 100.0)))
+        (:CastFailed)))
+    (:"Is Not Valid"
+      (Widget|SetText(Text) Info (Utilities|Text|ToText(String) (select Host "Host · im Spiel" "im Spiel"))))))"""
+P5_ZULETZT = f"""(fn ZuletztP ()
+  (bind name (Class|BPIGameInstance|BPIGameInstanceGetServerSaveName(Message) (Game|GetGameInstance)))
+  (bind (d gef) (Utilities|Map|Find (Class|BPIGameInstance|BPIGameInstanceGetSaves(Message) (Game|GetGameInstance)) name))
+  (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData d))
+  (bind t (CallFunction|DatumP :Zeit lp))
+  (return (Utilities|String|Append "zuletzt " (Utilities|String|Replace t "heute " ""))))"""
+
+
+def p5_gruppe():
+    z = [f"""(fn Gruppe ()
+  (bind roh (Class|GameStateBase|GetPlayerArray (Game|GetGameState)))
+  (bind n (Utilities|Array|Length roh))
+  (Variables|Default|SetHostNr 0)
+  (for k (range n)
+    (if (< (Class|PlayerState|GetPlayerId :self (Utilities|Array|Get(acopy) roh k)) (Class|PlayerState|GetPlayerId :self (Utilities|Array|Get(acopy) roh (Variables|Default|GetHostNr))))
+      (Variables|Default|SetHostNr k)))
+  (Utilities|Array|Clear (Variables|Default|GetReihe))
+  (Utilities|Array|Add (Variables|Default|GetReihe) (Utilities|Array|Get(acopy) roh (Variables|Default|GetHostNr)))
+  (for k2 (range n)
+    (if (!= k2 (Variables|Default|GetHostNr))
+      (Utilities|Array|Add (Variables|Default|GetReihe) (Utilities|Array|Get(acopy) roh k2))))
+  (bind ps (Variables|Default|GetReihe))
+  (Widget|SetText(Text) ({V5}GruppeKopf) (Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|Append "Gruppe · " (Utilities|String|ToString(Integer) n)) " von 4")))"""]
+    for i in range(4):
+        z.append(f"""  (if (> n {i})
+    (bind st{i} (Utilities|Array|Get(acopy) ps {i}))
+    (bind name{i} (CallFunction|SpielerNameP :St st{i}))
+    (Widget|SetText(Text) ({V5}G{i}Name) (Utilities|Text|ToText(String) name{i}))
+    (Widget|SetText(Text) ({V5}G{i}Kurz) (Utilities|Text|ToText(String) (Utilities|String|GetSubstring name{i} 0 1)))
+    (Widget|SetRenderOpacity ({V5}G{i}Zeile) 1.0)
+    (Widget|SetVisibility ({V5}G{i}Leben) "HitTestInvisible")
+    (CallFunction|ZeileP :Info ({V5}G{i}Info) :Leben ({V5}G{i}Leben) :St st{i} :Host {'true' if i == 0 else 'false'})
+    (else
+      (Widget|SetText(Text) ({V5}G{i}Name) "Freund einladen")
+      (Widget|SetText(Text) ({V5}G{i}Info) "Platz frei")
+      (Widget|SetText(Text) ({V5}G{i}Kurz) "+")
+      (Widget|SetVisibility ({V5}G{i}Leben) "Collapsed")
+      (Widget|SetRenderOpacity ({V5}G{i}Zeile) 0.55)))""")
+    return "\n".join(z) + ")"
+
+
+P5_SPEICHERN = f"""(fn Speichern ()
+  (bind ort (CallFunction|SpeicherOrtP))
+  (if (not (Utilities|String|IsEmpty ort))
+    (bind gm ({SGM_C} :Object (Game|GetGameMode))
+      (:then
+        (Class|SAVServerData|SetAshHerkunft :self (Class|SurvivalGamemode|BPIServerSaveSystemGetServerSave :self gm) :AshHerkunft ort)
+        (bind sys (Actor|GetComponentbyClass (Game|GetGameMode) "/Game/Ash/Core/Components/BPC_ServerSaveSystem.BPC_ServerSaveSystem_C"))
+        (Class|BPCServerSaveSystem|ServerSaveDataImmediate :self sys)
+        (bind name (Class|BPIGameInstance|BPIGameInstanceGetServerSaveName(Message) (Game|GetGameInstance)))
+        (bind (d gef) (Utilities|Map|Find (Class|BPIGameInstance|BPIGameInstanceGetSaves(Message) (Game|GetGameInstance)) name))
+        (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData d))
+        (Class|BPIGameInstance|BPIGameInstanceCreateModifySave(Message) (Game|GetGameInstance) name (Utilities|Struct|MakeSSaveSelectorData sn (Math|DateTime|UTCNow) ct lv))
+        (bind z (CallFunction|ZuletztP))
+        (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P5) :Neu (Utilities|Text|ToText(String) (Utilities|String|Append "gespeichert · " (Utilities|String|Replace z "zuletzt " "")))))
+      (:CastFailed))))"""
+_alt = """          (elif (and (Utilities|String|EqualExactly(String) name "M") (not (Widget|IsVisible ({V5}Rueckfrage))))
+            (Variables|Default|SetAuswahl 2)""".replace("{V5}", V5)
+_neu = """          (elif (and (Utilities|String|EqualExactly(String) name "J") (not (Widget|IsVisible ({V5}Rueckfrage))))
+            (Variables|Default|SetAuswahl 1)
+            (CallFunction|Bestaetigen)
+            {H}
+          (elif (and (Utilities|String|EqualExactly(String) name "K") (not (Widget|IsVisible ({V5}Rueckfrage))))
+            (Variables|Default|SetAuswahl 3)
+            (CallFunction|Bestaetigen)
+            {H}
+          (elif (and (Utilities|String|EqualExactly(String) name "M") (not (Widget|IsVisible ({V5}Rueckfrage))))
+            (Variables|Default|SetAuswahl 2)""".replace("{V5}", V5).replace("{H}", H)
+assert _alt in P_KEY, "M-Zweig nicht gefunden"
+P5_KEY = P_KEY.replace(_alt, _neu) + "))"   # zwei elif mehr = zwei Ebenen mehr
+P5_EG = P_EG.replace("""  (Variables|Default|SetIstHost (Networking|HasAuthority (Game|GetPlayerController 0)))
+  (bind gast (not (Variables|Default|GetIstHost)))
+  (Utilities|Array|Clear (Variables|Default|GetDimm))
+  (for i (range 10)
+    (Utilities|Array|Add (Variables|Default|GetDimm) (and gast (or (== i 5) (== i 6)))))
+  (if gast
+    (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P5) :Neu "nur der Host")
+    (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P6) :Neu "nur der Host"))""".replace("{V5}", V5), f"""  (Variables|Default|SetIstHost (Networking|HasAuthority (Game|GetPlayerController 0)))
+  (bind gast (not (Variables|Default|GetIstHost)))
+  (bind ort (CallFunction|SpeicherOrtP))
+  (bind sperre (and (not gast) (Utilities|String|IsEmpty ort)))
+  (Utilities|Array|Clear (Variables|Default|GetDimm))
+  (for i (range 10)
+    (Utilities|Array|Add (Variables|Default|GetDimm) (or (and gast (or (== i 5) (== i 6))) (and sperre (== i 5)))))
+  (if gast
+    (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P5) :Neu "nur der Host")
+    (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P6) :Neu "nur der Host")
+    (else
+      (if sperre
+        (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P5) :Neu "nur im Bett, an der Bettrolle oder im Dorf")
+        (else
+          (bind zl (CallFunction|ZuletztP))
+          (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P5) :Neu (Utilities|Text|ToText(String) zl))))))""")
+assert P5_EG != P_EG, "Construct-Stelle nicht gefunden"
+
+if ABSCHNITT == "s5n_pause":
+    bp = P_PAUSE
+    b = unreal.load_asset(bp)
+    meine.append(bp)
+    # Tasten an Tagebuch und Fertigkeiten (§16, Fenster-Vorgabe Teil 2: K), Lücke vor Hauptmenü, Abstand zur Gruppe
+    w_(bp, "P1").set_editor_property("TasteZeichen", unreal.Text("J"))
+    w_(bp, "P3").set_editor_property("TasteZeichen", unreal.Text("K"))
+    for i in range(10):   # enger, damit die Gruppe mit vier Plätzen und Einladen-Knopf ins Band passt
+        slot(w_(bp, f"P{i}"), pad=(0, 0, 0, 28 if i == 7 else (4 if i < 9 else 0)))
+    slot(w_(bp, "GruppeKopf"), pad=(0, 16, 0, 8))
+    for i in range(4):
+        slot(w_(bp, f"G{i}Zeile"), pad=(0, 0, 0, 4), h="FILL")
+    for i in range(4):
+        # Host-Zeichen gold direkt hinter dem Namen statt am Bandrand
+        if not w_(bp, f"G{i}NameZeile"):
+            reg("WrapWidgets", widgetBlueprint=ref(bp_pfad(bp)), widgets=[ref(f"{bp_pfad(bp)}:WidgetTree.G{i}Name")], wrapperClass=ref(C["HorizontalBox"]))
+            hu = [e[0] for e in baum(bp) if e[2] == f"G{i}Texte" and e[1] == "HorizontalBox"][0]
+            reg("RenameWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{hu}"), newDisplayName=f"G{i}NameZeile")
+            reg("MoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.G{i}Host"),
+                newParent=ref(f"{bp_pfad(bp)}:WidgetTree.G{i}NameZeile"), childIndex=-1)
+        slot(w_(bp, f"G{i}Host"), pad=(6, 0, 0, 0), v="CENTER")
+        # kleine Lebenslinie unter dem Zustand
+        if not w_(bp, f"G{i}Leben"):
+            lbx = add(bp, C["SizeBox"], f"G{i}LebenBox", f"G{i}Texte")
+            lbx.set_height_override(3)
+            lbx.set_width_override(110)
+            slot(lbx, pad=(0, 4, 0, 0), h="LEFT")
+            lb = add(bp, f"/Script/UMG.ProgressBar", f"G{i}Leben", f"G{i}LebenBox")
+            st = lb.get_editor_property("widget_style")
+            st.set_editor_property("background_image", brush(draw="BOX", tint=lin("#FFFFFF", 0.10)))
+            st.set_editor_property("fill_image", brush(draw="BOX", tint=lin("#FFFFFF")))
+            lb.set_editor_property("widget_style", st)
+            lb.set_editor_property("fill_color_and_opacity", lin("#B8433A"))
+            lb.set_editor_property("percent", 1.0)
+            reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.G{i}Leben"), bIsVariable=True)
+    variable(bp, "OrtText", "string")
+    variable(bp, "HostNr", "int")
+    if "Reihe" not in BT.list_variables(b):   # Spieler in Anzeige-Reihenfolge, Host zuerst
+        BT.add_object_variable(b, "Reihe", unreal.PlayerState.static_class(), container_type=CT.ARRAY)
+    # Hilfsfunktionen (eigene Endung P, siehe eigen())
+    for gn, params in (("SpielerNameP", [("Name", "string", False)]), ("LagerArtP", [("Radius", "float", True), ("Art", "string", False)]),
+                       ("SpeicherOrtP", [("Art", "string", False)]), ("ZeileP", [("Host", "bool", True)]), ("ZuletztP", [("Text", "string", False)])):
+        neu = gn not in [x.get_name() for x in BT.list_graphs(b)]
+        g = graph_neu(b, gn, params)
+        if neu and gn == "SpielerNameP":
+            BT.add_object_function_param(g, "St", unreal.PlayerState.static_class(), True)
+        if neu and gn == "LagerArtP":
+            BT.add_object_function_param(g, "P", unreal.Actor.static_class(), True)
+        if neu and gn == "ZeileP":
+            BT.add_object_function_param(g, "Info", unreal.TextBlock.static_class(), True)
+            BT.add_object_function_param(g, "Leben", unreal.ProgressBar.static_class(), True)
+            BT.add_object_function_param(g, "St", unreal.PlayerState.static_class(), True)
+    graph_neu(b, "ZweiP", HILFS_PARAMS["Zwei"])
+    graph_neu(b, "DatumP", N_PARAMS["Datum"])
+    datum_param(b, "P")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "ZweiP"), eigen(H_ZWEI, "P"))
+    schreiben(BT.get_graph(b, "DatumP"), eigen(N_DATUM, "P"))
+    for gn, code in (("SpielerNameP", P5_NAME), ("LagerArtP", P5_LAGER), ("SpeicherOrtP", P5_SPORT), ("ZeileP", P5_ZEILE),
+                     ("ZuletztP", P5_ZULETZT), ("Gruppe", p5_gruppe()), ("Speichern", P5_SPEICHERN)):
+        schreiben(BT.get_graph(b, gn), code)
+    schreiben(graph_neu(b, "OnKeyDown"), P5_KEY)
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    try:
+        schreiben(eg, P5_EG)
+    except RuntimeError as e:
+        if "Event Dispatcher pin is not connected" not in str(e):
+            raise
+    knopf_delegaten(eg, {"GetRueckJa": "KlickJa", "GetRueckNein": "KlickNein", "GetKnopfEinladen": "KlickEinladen"})
+    kompilieren(bp)
+    speichern()
+
+
+# ===================== Nacharbeit Schritt 5: Tasten J (Tagebuch) und K (Fertigkeiten) im Spiel; Nahbereichs-Chat K -> L =====================
+# Der Eingabe-Graph des Controllers wird NICHT per DSL geschrieben (Zurücklesen verliert die Inhalte), nur zwei Knotenpaare dazu.
+P_PC = "/Game/Ash/Core/BP_PlayerController"
+P_IMC = "/Game/Ash/Core/Input/Player/IMC_Default"
+PC_TAGEBUCH = """(fn AshTagebuch ()
+  (bind sa (Class|BFLShortcuts|GetSharedActionsComponent self))
+  (Class|BPCSharedActions|ToggleMenu sa 0)
+  (bind h (Utilities|Casting|CastToW_HUD :Object (PlayerController|Player|BPIGetMainUI(Message) self))
+    (:then
+      (Class|WInventoryHUD|LoadQuestlog :self (Class|WHUD|GetW_InventoryHUD :self h)))
+    (:CastFailed)))"""
+PC_FERTIG = PC_TAGEBUCH.replace("AshTagebuch", "AshFertigkeiten").replace("LoadQuestlog", "LoadSkillTree")
+
+if ABSCHNITT == "s5n_tasten":
+    b = unreal.load_asset(P_PC)
+    for gn, code in (("AshTagebuch", PC_TAGEBUCH), ("AshFertigkeiten", PC_FERTIG)):
+        if gn not in [g.get_name() for g in BT.list_graphs(b)]:
+            BT.add_function_graph(b, gn)
+        g = BT.get_graph(b, gn)
+        leeren(g)
+        schreiben(g, code)
+    ig = BT.get_graph(b, "Input Graph")
+    da = {}
+    for n in BT.find_nodes(ig, ""):
+        if n.get_class().get_name() == "K2Node_InputKey":
+            da[str(n.get_editor_property("input_key").get_editor_property("key_name"))] = n
+    for taste, fn, y in (("J", "AshTagebuch", 3200), ("K", "AshFertigkeiten", 3400)):
+        if taste in da:
+            print(TAG, "Taste schon da", taste)
+            continue
+        ev = BT.create_node(ig, f"Input|KeyboardEvents|{taste}", unreal.IntPoint(-2400, y))
+        ids = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(ig, fn)]
+        ruf = BT.create_node(ig, [i for i in ids if i.endswith("|" + fn)][0], unreal.IntPoint(-2000, y))
+        ei, ri = BT.get_node_infos([ev, ruf])
+        aus = next(p for p in ei.output_pins if str(p.name) == "Pressed")
+        ein = next(p for p in ri.input_pins if str(p.name) == "execute")
+        BT.connect_pins(aus.pin_id, ein.pin_id)
+        print(TAG, "Taste", taste, "->", fn)
+    meine.append(P_PC)
+    kompilieren(P_PC)
+    # Nahbereichs-Chat (Paket) lag auf K; K gehört laut Fenster-Vorgabe Teil 2 den Fertigkeiten -> L (vorläufig, umkehrbar)
+    imc = unreal.load_asset(P_IMC)
+    dm = imc.get_editor_property("default_key_mappings")
+    ms = list(dm.get_editor_property("mappings"))
+    for m in ms:
+        if m.get_editor_property("action").get_name() == "IA_ProximityChat" and str(m.get_editor_property("key").get_editor_property("key_name")) == "K":
+            k = unreal.Key()
+            k.set_editor_property("key_name", "L")   # import_text liefert hier einen leeren Namen
+            m.set_editor_property("key", k)
+            print(TAG, "IA_ProximityChat K -> L")
+    dm.set_editor_property("mappings", ms)
+    imc.set_editor_property("default_key_mappings", dm)
+    meine.append(P_IMC)
+    speichern()
+
+if ABSCHNITT == "s5n_launch":   # leerer LaunchURL-Knoten aus 623b49d (Link dreamrise.ai) raus
+    b = unreal.load_asset(W_PAUSE)
+    for g in BT.list_graphs(b):
+        for n, ni in zip(BT.find_nodes(g, ""), BT.get_node_infos(BT.find_nodes(g, ""))):
+            if "LaunchURL" in str(ni.type_id):
+                BT.delete_node(n)
+                print(TAG, "LaunchURL entfernt aus", g.get_name())
+    meine.append(W_PAUSE)
+    kompilieren(W_PAUSE)
+    speichern()
+
+
+# ===================== Nacharbeit Schritt 5: Hilfe mit einem Bild je Seite (Ash-Symbole) =====================
+ICONS = "/Game/Ash/UI/Icons/T_AshIcon_"
+HILFE_BILDER = ["Ash_Cloth_Leather_Shoes", "UI_Person", "Weapon_Sword_Steel", "UI_Fackel", "UI_Kat_Alles", "UI_Pin", "Ash_Bandage",
+                "UI_Gewicht", "Ash_Build_ChestMedium", "Building_Workbench", "Tool_Mallet", "Ash_Build_Anvil", "UI_Muenze", "UI_Steam"]
+assert len(HILFE_BILDER) == len(HILFE_SEITEN)
+H_ZEIGEN_N = H_ZEIGEN.replace("""  (Widget|SetText(Text) ({VH}SText)""".replace("{VH}", VH), """  (Appearance|SetBrushfromTexture :self ({VH}SBild) :Texture (Utilities|Array|Get(acopy) (Variables|Default|GetBildliste) s))
+  (Widget|SetText(Text) ({VH}SText)""".replace("{VH}", VH))
+assert H_ZEIGEN_N != H_ZEIGEN
+
+if ABSCHNITT == "s5n_hilfe":
+    bp = P_HELP
+    b = unreal.load_asset(bp)
+    meine.append(bp)
+    if not w_(bp, "SBildKasten"):
+        kids = [e[0] for e in baum(bp) if e[2] == "Seite"]
+        k = add(bp, C["Border"], "SBildKasten", "Seite", 2)   # nach Titel und Zähler, vor dem Text
+        k.set_editor_property("background", brush(draw="ROUNDED_BOX", tint=lin("#0A0908", 0.55), outline=(1, lin("#C9963E", 0.32))))
+        k.set_editor_property("horizontal_alignment", unreal.HorizontalAlignment.H_ALIGN_CENTER)
+        k.set_editor_property("vertical_alignment", unreal.VerticalAlignment.V_ALIGN_CENTER)
+        k.set_editor_property("padding", unreal.Margin(0, 14, 0, 14))
+        slot(k, pad=(0, 16, 0, 0), h="FILL")
+        sb = add(bp, C["SizeBox"], "SBildGroesse", "SBildKasten")
+        sb.set_width_override(150)
+        sb.set_height_override(150)
+    if w_(bp, "SBild") and w_(bp, "SBild").get_class().get_name() == "Image":   # Border statt Image: der DSL-Knoten SetBrushfromTexture ist der Border-Knoten
+        reg("RemoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.SBild"))
+    if not w_(bp, "SBild"):
+        im = add(bp, C["Border"], "SBild", "SBildGroesse")
+        im.set_editor_property("background", brush(res=ICONS + HILFE_BILDER[0]))
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.SBild"), bIsVariable=True)
+    if "Bildliste" not in BT.list_variables(b):
+        BT.add_object_variable(b, "Bildliste", unreal.Texture2D.static_class(), container_type=CT.ARRAY)
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "Zeigen"), H_ZEIGEN_N)
+    kompilieren(bp)
+    cdo = unreal.get_default_object(b.generated_class())
+    cdo.set_editor_property("Bildliste", [unreal.load_asset(ICONS + n) for n in HILFE_BILDER])
+    kompilieren(bp)
+    print(TAG, "Bilder", len(unreal.get_default_object(b.generated_class()).get_editor_property("Bildliste")))
     speichern()
