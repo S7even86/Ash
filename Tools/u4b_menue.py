@@ -7754,3 +7754,101 @@ if ABSCHNITT == "inv_name":
     meine.append(bp)
     kompilieren(bp)
     speichern()
+
+
+
+# ===================== Rucksack-Fach der Münzen ohne Zahl (Überwacher 08.11.: „12.345“ im Fach verwirrt, der Wert steht unten) =====================
+# Update Data lässt sich nicht als Text zurückschreiben; darum hinter jedes SetText der Mengenzahl ein Aufruf von AshMuenzFachK.
+FM_CODE = """(fn AshMuenzFachK ()
+  (bind (id menge) (Utilities|Struct|BreakSInventoryItem (Variables|Default|GetItemData)))
+  (if (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Name) id) "Cash")
+    (Widget|SetText(Text) (Variables|W_ItemSlot|GetAmountText) (Utilities|Text|ToText(String) ""))))"""
+
+
+def nach_knoten_einhaengen(g, ist_ziel, fn):
+    """Hinter jeden Knoten, für den ist_ziel(info, quellen) gilt, einen Aufruf von fn setzen (then -> fn -> alter Nachfolger)."""
+    import re
+    k = lambda pid: re.sub(r"\(0x[0-9A-Fa-f]+\)", "", str(pid))
+    infos = BT.get_node_infos(BT.find_nodes(g, ""))
+    von = {k(p.pin_id): ni for ni in infos for p in ni.output_pins}
+    ids = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(g, fn)]
+    typ = [i for i in ids if i.endswith("|" + fn)][0]
+    n = 0
+    for ni in infos:
+        quellen = {str(p.name): [von.get(k(c)) for c in p.connected_pins] for p in ni.input_pins}
+        if not ist_ziel(ni, quellen):
+            continue
+        then = next(p for p in ni.output_pins if str(p.name) == "then")
+        alt = list(then.connected_pins)
+        nachfolger = [x for x in infos if any(k(p.pin_id) in [k(c) for c in alt] for p in x.input_pins)]
+        if any(str(x.type_id).endswith("|" + fn) for x in nachfolger):
+            continue   # schon eingehängt
+        neu = BT.get_node_infos([BT.create_node(g, typ, unreal.IntPoint(0, 0))])[0]
+        if alt:
+            BT.break_pins(then.pin_id, alt[0])
+        BT.connect_pins(then.pin_id, next(p for p in neu.input_pins if str(p.name) == "execute").pin_id)
+        if alt:
+            BT.connect_pins(next(p for p in neu.output_pins if str(p.name) == "then").pin_id, alt[0])
+        n += 1
+    return n
+
+
+if ABSCHNITT == "fach_muenzen":
+    bp = "/Game/Ash/UI/W_ItemSlot"
+    b = unreal.load_asset(bp)
+    graph_neu(b, "AshMuenzFachK")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "AshMuenzFachK"), FM_CODE)
+    BT.compile_blueprint(b, True)
+    ziel = lambda ni, q: (str(ni.type_id).endswith("SetText(Text)")
+                          and any(s is not None and str(s.type_id).endswith("GetAmountText") for s in q.get("self", [])))
+    print(TAG, "eingehängt", nach_knoten_einhaengen(BT.get_graph(b, "Update Data"), ziel, "AshMuenzFachK"))
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
+
+
+
+# ===================== Korb-Posten zweizeilig (Überwacher 08.11.) =====================
+# Zeile 1 der Name, darunter klein „×3 · je 4“; Betrag rechtsbündig in eigener Spalte, Betrag und − + auf Höhe der ersten Zeile.
+_NAME_ALT = I_POSTEN3[I_POSTEN3.index("  (if (> (Variables|Default|GetAmount) 1)"):I_POSTEN3.index("(Utilities|Text|ToText(String) n))))") + len("(Utilities|Text|ToText(String) n))))") + 1]
+assert _NAME_ALT.count("ItemName") == 2, _NAME_ALT
+_NAME_NEU = f"""  (Widget|SetText(Text) ({VI}ItemName) (Utilities|Text|ToText(String) (Utilities|String|ToString(Name) dn)))
+  (bind anz (Utilities|String|Append "×" (Utilities|String|ToString(Integer) (Variables|Default|GetAnzahl))))
+  (if (> (Variables|Default|GetAmount) 1)
+    (Widget|SetText(Text) ({VI}PostenUnter) (Utilities|Text|ToText(String) (Utilities|String|Append anz (Utilities|String|Append " · je " (Utilities|String|ToString(Integer) (Variables|Default|GetAmount))))))
+    (else
+      (Widget|SetText(Text) ({VI}PostenUnter) (Utilities|Text|ToText(String) anz))))
+"""
+I_POSTEN6 = I_POSTEN4.replace(_NAME_ALT, _NAME_NEU)
+assert I_POSTEN6 != I_POSTEN4
+
+if ABSCHNITT == "korb_zeile":
+    bi = P_SHOPI
+    unreal.load_asset(bi)
+    if not w_(bi, "PostenText"):
+        reg("WrapWidgets", widgetBlueprint=ref(bp_pfad(bi)), widgets=[ref(f"{bp_pfad(bi)}:WidgetTree.ItemName")], wrapperClass=ref(C["VerticalBox"]))
+        vb = [e[0] for e in baum(bi) if e[1] == "VerticalBox" and e[2] == "HorizontalBox_46"][0]
+        reg("RenameWidget", widgetBlueprint=ref(bp_pfad(bi)), widget=ref(f"{bp_pfad(bi)}:WidgetTree.{vb}"), newDisplayName="PostenText")
+        add(bi, C["TextBlock"], "PostenUnter", "PostenText")
+    if not w_(bi, "BetragSpalte"):
+        reg("WrapWidgets", widgetBlueprint=ref(bp_pfad(bi)), widgets=[ref(f"{bp_pfad(bi)}:WidgetTree.ZeileBetrag")], wrapperClass=ref(C["SizeBox"]))
+        sb = [e[0] for e in baum(bi) if e[1] == "SizeBox" and e[2] == "HorizontalBox_46"][0]
+        reg("RenameWidget", widgetBlueprint=ref(bp_pfad(bi)), widget=ref(f"{bp_pfad(bi)}:WidgetTree.{sb}"), newDisplayName="BetragSpalte")
+    slot(w_(bi, "PostenText"), pad=(8, 0, 0, 0), fill=True, v="TOP")
+    w_(bi, "ItemName").set_editor_property("auto_wrap_text", False)
+    w_(bi, "ItemName").set_editor_property("clipping", unreal.WidgetClipping.CLIP_TO_BOUNDS)
+    slot(w_(bi, "ItemName"), pad=(0, 0, 0, 0))
+    text(w_(bi, "PostenUnter"), "", font("F_AshSourceSans", "Regular", 12), lin("#9B9284"))
+    w_(bi, "BetragSpalte").set_width_override(64)
+    slot(w_(bi, "BetragSpalte"), pad=(6, 1, 0, 0), v="TOP")
+    slot(w_(bi, "ZeileBetrag"), h="RIGHT", v="TOP")
+    for n in ("Minus", "Plus"):
+        slot(w_(bi, n), pad=(6 if n == "Minus" else 3, 0, 0, 0), v="TOP")
+    reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bi)), widget=ref(f"{bp_pfad(bi)}:WidgetTree.PostenUnter"), bIsVariable=True)
+    b_i = unreal.load_asset(bi)
+    BT.compile_blueprint(b_i, True)
+    schreiben(graph_neu(b_i, "PostenAnzeigeK"), I_POSTEN6)
+    meine.append(bi)
+    kompilieren(bi)
+    speichern()
