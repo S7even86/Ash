@@ -855,3 +855,252 @@ if ABSCHNITT == "lobby":   # Weg A Hülle: W_LobbyMenu bleibt, UMPS-Optik aus, A
         if e[2] in ("Widget", "MainMenu"):
             print(TAG, "Baum", e)
     speichern()
+
+
+# ===================== Nacharbeit Schritt 3 (Überwacher 08.11.) =====================
+P_FRAME = f"{MENUS}/WBP_AshWindowFrame"
+GOLD_LC = lc("#F0CF7A")
+
+
+def b_fenstergrund(m):   # §3b Fenster: senkrecht #0E0C0B (80 %) oben -> #080808 (66 %) unten
+    v = mask(m, -1000, 0, node(m, unreal.MaterialExpressionTextureCoordinate, -1200, 0), "g")
+    return (lerp(m, -400, -100, const3(m, -600, -150, lin("#0E0C0B")), const3(m, -600, -50, lin("#080808")), v),
+            lerp(m, -400, 100, const(m, -600, 100, 0.80), const(m, -600, 150, 0.66), v))
+
+
+def b_zierlinie(m):   # §3b Titel-Zierlinie: waagerecht #C9963E, 0 % (0) -> 18 % (75 %) -> 82 % (75 %) -> 100 % (0)
+    u = mask(m, -1200, 0, node(m, unreal.MaterialExpressionTextureCoordinate, -1400, 0), "r")
+    links = rampe(m, -1000, 100, u, 0.0, 0.18)
+    eins_minus = node(m, unreal.MaterialExpressionOneMinus, -1100, 300)
+    link(u, "", eins_minus, "")
+    rechts = rampe(m, -1000, 300, eins_minus, 0.0, 0.18)
+    a = op(m, unreal.MaterialExpressionMultiply, -250, 200, op(m, unreal.MaterialExpressionMin, -400, 200, links, rechts), const(m, -400, 350, 0.75))
+    return const3(m, -200, -200, lin("#C9963E")), a
+
+
+if ABSCHNITT == "rahmen_assets":
+    if not eal.does_asset_exist(f"{STYLE}/T_AshFensterEcke"):
+        t = unreal.AssetImportTask()
+        for k, v in dict(filename="G:/Game/Tools/u4b_assets/T_AshFensterEcke.png", destination_path=STYLE,
+                         destination_name="T_AshFensterEcke", automated=True, replace_existing=False, save=False).items():
+            t.set_editor_property(k, v)
+        tools.import_asset_tasks([t])
+    tex = unreal.load_asset(f"{STYLE}/T_AshFensterEcke")
+    tex.set_editor_property("lod_group", unreal.TextureGroup.TEXTUREGROUP_UI)
+    tex.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+    tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_EDITOR_ICON)
+    meine.append(f"{STYLE}/T_AshFensterEcke")
+    material("M_AshFensterGrund", b_fenstergrund)
+    material("M_AshZierlinie", b_zierlinie)
+    speichern()
+
+FRAME_KURVE = """(fn Kurve (T)
+  (if (<= T 0.0)
+    (return 0.0)
+    (elif (< T 0.15)
+      (return (* (/ T 0.15) 0.65))
+      (elif (< T 0.3)
+        (return (+ 0.65 (* (/ (- T 0.15) 0.15) 0.27)))
+        (elif (< T 0.45)
+          (return (+ 0.92 (* (/ (- T 0.3) 0.15) 0.07)))
+          (elif (< T 0.6)
+            (return (+ 0.99 (* (/ (- T 0.45) 0.15) 0.01)))
+            (else
+              (return 1.0))))))))"""
+FRAME_KINDER = """(fn Kinder (Z)
+  (bind c (Utilities|Casting|CastToPanelWidget :Object (Widget|Panel|GetChildAt (Variables|WBP_AshWindowFrame|GetInhalt) 0))
+    (:then
+      (for i (range (Widget|Panel|GetChildrenCount c))
+        (bind k (CallFunction|Kurve :T (- Z (* 0.07 (+ i 1)))))
+        (Widget|SetRenderOpacity (Widget|Panel|GetChildAt c i) k)))
+    (:CastFailed)))"""
+FRAME_OEFFNEN = """(fn Oeffnen ()
+  (Variables|Default|SetZeit 0.0)
+  (Widget|SetRenderOpacity self 0.0))"""
+FRAME_EG = """(event UserInterface|EventPreConstruct (IsDesignTime)
+  (Widget|SetText(Text) (Variables|WBP_AshWindowFrame|GetTitelText) (Variables|Default|GetTitel))
+  (Variables|Default|SetZeit -1.0))
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (if (>= (Variables|Default|GetZeit) 0.0)
+    (Variables|Default|SetZeit (+ (Variables|Default|GetZeit) InDeltaTime))
+    (bind z (Variables|Default|GetZeit))
+    (bind k (CallFunction|Kurve :T z))
+    (Widget|SetRenderOpacity self k)
+    (Widget|Transform|SetRenderScale (Variables|WBP_AshWindowFrame|GetRahmen) (Math|Vector2D|MakeVector2D (+ 0.04 (* 0.96 k)) 1.0))
+    (CallFunction|Kinder :Z z)
+    (if (> z 1.2)
+      (Variables|Default|SetZeit -1.0))))"""
+
+if ABSCHNITT == "rahmen":   # WBP_AshWindowFrame nach §3b (Fenster, Ecken, Titel, Zierlinie, Öffnen 0,6 s)
+    bp = P_FRAME
+    neues_wbp(bp)
+    keinhit = lambda w: vis(w, "HIT_TEST_INVISIBLE")
+    r = add(bp, C["Overlay"], "Rahmen")
+    g = add(bp, C["Image"], "Grund", "Rahmen")
+    image(g, brush(res=f"{STYLE}/M_AshFensterGrund"))
+    slot(g, h="FILL", v="FILL")
+    keinhit(g)
+    for n, pad, wdt, col in (("Linie1", 0, 1, lin("#C9963E", 0.55)), ("Streifen", 1, 4, lin("#0C0B0A", 0.78)),
+                             ("Linie2", 5, 1, lin("#C9963E", 0.22))):
+        l = add(bp, C["Image"], n, "Rahmen")
+        image(l, brush(draw="ROUNDED_BOX", tint=lin("#000000", 0.0), outline=(wdt, col)))
+        slot(l, pad=(pad, pad, pad, pad), h="FILL", v="FILL")
+        keinhit(l)
+    sp = add(bp, C["VerticalBox"], "Spalte", "Rahmen")
+    slot(sp, pad=(21, 21, 21, 21), h="FILL", v="FILL")
+    tt = add(bp, C["TextBlock"], "TitelText", "Spalte")
+    text(tt, "Titel", font("F_AshCinzel", "Medium", 15, 180), lin("#E6C784"), upper=True, shadow=SCHATTEN)
+    slot(tt, h="LEFT")
+    z = add(bp, C["Overlay"], "Zier", "Spalte")
+    slot(z, pad=(0, 6, 0, 0), h="FILL")    # 11 px unter der Schriftlinie (Textblock reicht ~5 px unter die Linie)
+    zl = add(bp, C["Image"], "ZierLinie", "Zier")
+    image(zl, brush(res=f"{STYLE}/M_AshZierlinie", size=(1, 1)))
+    slot(zl, h="FILL", v="CENTER")
+    zr = add(bp, C["Image"], "ZierRaute", "Zier")
+    image(zr, brush(draw="ROUNDED_BOX", size=(8, 8), tint=lin("#16130F"), outline=(1, HELL)))
+    slot(zr, h="CENTER", v="CENTER")
+    drehen(zr, 45.0)
+    for w in (zl, zr):
+        keinhit(w)
+    ns = add(bp, C["NamedSlot"], "Inhalt", "Spalte")
+    slot(ns, pad=(0, 17, 0, 0), h="FILL")
+    for n, h, v, pad, sx, sy in (("EckeOL", "LEFT", "TOP", (-2, -2, 0, 0), 1, 1), ("EckeOR", "RIGHT", "TOP", (0, -2, -2, 0), -1, 1),
+                                 ("EckeUL", "LEFT", "BOTTOM", (-2, 0, 0, -2), 1, -1), ("EckeUR", "RIGHT", "BOTTOM", (0, 0, -2, -2), -1, -1)):
+        e = add(bp, C["Image"], n, "Rahmen")
+        image(e, brush(res=f"{STYLE}/T_AshFensterEcke", size=(38, 38)))
+        slot(e, pad=pad, h=h, v=v)
+        t = unreal.WidgetTransform()
+        t.set_editor_property("scale", unreal.Vector2D(sx, sy))
+        e.set_editor_property("render_transform", t)
+        keinhit(e)
+    for n in ("Rahmen", "TitelText", "Inhalt"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    variable(bp, "Titel", "text", editierbar=True)
+    variable(bp, "Zeit", "float")
+    b = unreal.load_asset(bp)
+    leeren(BT.get_graph(b, "EventGraph"))
+    graph_neu(b, "Kurve", [("T", "float", True), ("Wert", "float", False)])
+    graph_neu(b, "Kinder", [("Z", "float", True)])
+    graph_neu(b, "Oeffnen")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "Kurve"), FRAME_KURVE)
+    schreiben(BT.get_graph(b, "Kinder"), FRAME_KINDER)
+    schreiben(BT.get_graph(b, "Oeffnen"), FRAME_OEFFNEN)
+    schreiben(BT.get_graph(b, "EventGraph"), FRAME_EG)
+    kompilieren(bp)
+    for gn in ("Kurve", "Kinder", "EventGraph"):
+        print(TAG, gn, BT.read_graph_dsl(BT.get_graph(b, gn)).replace(chr(10), " ¶ ")[:1500])
+    speichern()
+
+# --- Eintrag: Übergang 0,15 s (Alpha läuft im Tick zum Ziel, Farbe/Raute/Linie/Schein folgen Alpha) ---
+ITEM_ZUSTAND = f"""(fn Zustand (Wahl Dimm)
+  (Variables|Default|SetGewaehlt Wahl)
+  (Variables|Default|SetGedimmt Dimm)
+  (if Dimm
+    (Variables|Default|SetGrund "{lc('#C9BFA9', 0.4)}")
+    (else
+      (Variables|Default|SetGrund "{lc('#C9BFA9')}"))))"""
+ITEM_ANWENDEN = f"""(fn Anwenden ()
+  (bind a (Variables|Default|GetAlpha))
+  (bind t (Variables|WBP_AshMenuItem|GetText))
+  (Widget|SetRenderOpacity (Variables|WBP_AshMenuItem|GetRaute) a)
+  (Widget|SetRenderOpacity (Variables|WBP_AshMenuItem|GetUnterlinie) a)
+  (Class|Text|SetColorandOpacity :self t :ColorAndOpacity (Utilities|Struct|MakeSlateColor :SpecifiedColor (Math|Color|Lerp(LinearColor) :A (Variables|Default|GetGrund) :B "{GOLD_LC}" :Alpha a) :ColorUseRule "UseColor_Specified"))
+  (Appearance|SetShadowColorandOpacity :self t :InShadowColorAndOpacity (Utilities|Struct|MakeLinearColor :R {lin('#F0CF7A').r:.6f} :G {lin('#F0CF7A').g:.6f} :B {lin('#F0CF7A').b:.6f} :A (* 0.35 a))))"""
+ITEM_EG2 = """(event UserInterface|EventPreConstruct (IsDesignTime)
+  (Widget|SetText(Text) (Variables|WBP_AshMenuItem|GetText) (Variables|Default|GetLabel))
+  (CallFunction|ZusatzSetzen :Neu (Variables|Default|GetZusatz))
+  (CallFunction|Zustand :Wahl (Variables|Default|GetGewaehlt) :Dimm (Variables|Default|GetGedimmt))
+  (Variables|Default|SetAlpha (select (Variables|Default|GetGewaehlt) 1.0 0.0))
+  (CallFunction|Anwenden))
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (bind ziel (select (Variables|Default|GetGewaehlt) 1.0 0.0))
+  (if (!= (Variables|Default|GetAlpha) ziel)
+    (Variables|Default|SetAlpha (Math|Interpolation|FInterptoConstant (Variables|Default|GetAlpha) ziel InDeltaTime 6.666667))
+    (CallFunction|Anwenden)))"""
+
+# --- Hauptmenü: Rückfrage im Fensterkasten, Avatar und Name ---
+MAIN_RUECKAUF = """(fn RueckAuf ()
+  (Widget|SetVisibility (Variables|WBP_AshMainMenu|GetRueckfrage) "Visible")
+  (Class|WBPAshWindowFrame|Oeffnen :self (Variables|WBP_AshMainMenu|GetRueckRahmen)))"""
+MAIN_NAME2 = """(fn NameSetzen ()
+  (Variables|Default|SetNameGesetzt true)
+  (bind id (Online|AdvancedFriends|SteamAPI|GetLocalSteamIDFromSteam))
+  (if (Online|AdvancedSessions|PlayerInfo|PlayerID|IsValidUniqueNetID id)
+    (bind n (Online|AdvancedFriends|SteamAPI|GetSteamPersonaName id))
+    (Widget|SetText(Text) (Variables|WBP_AshMainMenu|GetSpielername) (Utilities|Text|ToText(String) n))
+    (bind bild (Online|AdvancedFriends|SteamAPI|GetSteamFriendAvatar :UniqueNetId id :AvatarSize "SteamAvatar_Medium")
+      (:OnSuccess
+        (Appearance|SetBrushfromTexture :self (Variables|WBP_AshMainMenu|GetAvatar) :Texture bild))
+      (:AsyncLoading
+        (Variables|Default|SetNameGesetzt false))
+      (:OnFailure))
+    (else
+      (Widget|SetText(Text) (Variables|WBP_AshMainMenu|GetSpielername) (Utilities|Text|ToText(String) (Utilities|Platform|GetPlatformUserName))))))"""
+
+if ABSCHNITT == "nacharbeit":
+    # Eintrag
+    b = unreal.load_asset(P_ITEM)
+    variable(P_ITEM, "Grund", "LinearColor")
+    leeren(BT.get_graph(b, "EventGraph"))
+    graph_neu(b, "Anwenden")
+    BT.compile_blueprint(b, True)
+    schreiben(graph_neu(b, "Zustand", [("Wahl", "bool", True), ("Dimm", "bool", True)]), ITEM_ZUSTAND)
+    schreiben(BT.get_graph(b, "Anwenden"), ITEM_ANWENDEN)
+    schreiben(BT.get_graph(b, "EventGraph"), ITEM_EG2)
+    meine.append(P_ITEM)
+    kompilieren(P_ITEM)
+    # Hauptmenü: Baum
+    bp = P_MAIN
+    if not w_(bp, "RueckRahmen"):
+        reg("MoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.RueckSpalte"),
+            newParent=ref(f"{bp_pfad(bp)}:WidgetTree.Wurzel"), childIndex=-1)
+        reg("RemoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.RueckKasten"))
+        rb = add(bp, C["SizeBox"], "RueckBreite", "Rueckfrage")
+        rb.set_width_override(440)
+        fr = add(bp, f"{bp_pfad(P_FRAME)}_C", "RueckRahmen", "RueckBreite")
+        reg("SetNamedSlotContent", widgetBlueprint=ref(bp_pfad(bp)), hostWidget=ref(f"{bp_pfad(bp)}:WidgetTree.RueckRahmen"),
+            slotName="Inhalt", widgetClass=ref(C["VerticalBox"]), widgetName="RueckInhalt")
+        for i, n in enumerate(("RueckText", "RueckKnoepfe")):
+            reg("MoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"),
+                newParent=ref(f"{bp_pfad(bp)}:WidgetTree.RueckInhalt"), childIndex=i)
+        reg("RemoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.RueckSpalte"))
+    fr = w_(bp, "RueckRahmen")
+    fr.set_editor_property("Titel", unreal.Text(TX["me_quit"]))
+    slot(w_(bp, "RueckKnoepfe"), pad=(0, 17, 0, 0), h="RIGHT")
+    if not w_(bp, "Avatar"):
+        ab = add(bp, C["SizeBox"], "AvatarBox", "Unten", 0)
+        ab.set_width_override(38)                 # 2 % von 1920
+        ab.set_height_override(38)
+        slot(ab, v="CENTER")
+        av = add(bp, C["Border"], "Avatar", "AvatarBox")
+        av.set_editor_property("background", brush(res=f"{MENUS}/T_AshMenuLogo"))   # ohne Steam: Siegel als Platzhalter
+    slot(w_(bp, "Spielername"), pad=(10, 0, 0, 0), v="CENTER")
+    for n in ("RueckRahmen", "Avatar"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    # Hauptmenü: Logik
+    b = unreal.load_asset(bp)
+    leeren(BT.get_graph(b, "EventGraph"))
+    graph_neu(b, "RueckAuf")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "RueckAuf"), MAIN_RUECKAUF)
+    best = MAIN_BEST.replace('(:5 (Widget|SetVisibility (Variables|WBP_AshMainMenu|GetRueckfrage) "Visible"))', "(:5 (CallFunction|RueckAuf))")
+    zur = MAIN_ZURUECK.replace('(Widget|SetVisibility rf "Visible")', "(CallFunction|RueckAuf)")
+    assert best != MAIN_BEST and zur != MAIN_ZURUECK
+    schreiben(graph_neu(b, "Bestaetigen"), best)
+    schreiben(graph_neu(b, "Zurueck"), zur)
+    schreiben(graph_neu(b, "NameSetzen"), MAIN_NAME2)
+    eg = BT.get_graph(b, "EventGraph")
+    try:
+        schreiben(eg, MAIN_EG)
+    except RuntimeError as e:
+        if "Event Dispatcher pin is not connected" not in str(e):
+            raise
+    knopf_delegaten(eg, {"GetKnopfJa": "BeendenJa", "GetKnopfNein": "BeendenNein"})
+    meine.append(bp)
+    kompilieren(bp)
+    for gn in ("NameSetzen", "Zurueck"):
+        print(TAG, gn, BT.read_graph_dsl(BT.get_graph(b, gn)).replace(chr(10), " ¶ ")[:1500])
+    speichern()
