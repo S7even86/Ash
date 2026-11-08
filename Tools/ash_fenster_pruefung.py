@@ -3,7 +3,7 @@ Tasten (Slate PressKey) und prüft nach jedem Schritt den Zustand. Nach jedem Um
 
 Aufruf (Git Bash, Editor H:\\ASH offen mit L_AshTests, kein Play):
   MSYS_NO_PATHCONV=1 "G:/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ash_fenster_pruefung.py
-Ablauf: Spielstände nach H:/ASH/Saved/qa/fp_sicherung, Play 1 Spieler im eigenen Fenster 1600x900 (Lumen aus), Schritte, Play aus,
+Ablauf: Spielstände nach H:/ASH/Saved/qa/fp_sicherung, fester Prüf-Spielstand aus H:/ASH/Saved/qa/saves_v2 hinein, Play 1 Spieler im eigenen Fenster 1600x900 (Lumen aus), Schritte, Play aus,
 Einstellungen und Spielstände zurück (Byte-Vergleich). Ausgabe je Schritt „ok“/„FALSCH“, am Ende ASH-FENSTER PASSED n/n bzw. FAILED.
 Grenzen: Esc nur, wenn ein Fenster den Fokus hat (sonst beendet Esc das Editor-Play); Halte-Interaktionen (Händler, 0,5 s) werden
 direkt ausgelöst; das Rechtsklick-Menü wird direkt geöffnet, die Tasten darin sind echt."""
@@ -15,6 +15,7 @@ MCP = "http://127.0.0.1:8000/mcp"
 LOCK = "H:/ASH/Saved/ash_pie.lock"
 SAVES = "H:/ASH/Saved/SaveGames"
 BACKUP = "H:/ASH/Saved/qa/fp_sicherung"
+TESTSAVES = "H:/ASH/Saved/qa/saves_v2"  # fester Prüf-Spielstand (07.11. 13:49), damit S7evens aktueller Stand (z. B. Durst 0) die Prüfung nicht stört
 PY = sys.executable
 WORLD = "unreal.EditorLevelLibrary.get_pie_worlds(False)[0]"
 
@@ -110,8 +111,12 @@ STEPS = [
     ("C", "Alt-Teilen auf denselben Stapel legt eins dazu", "amt(unreal.ash_s[1]) == 2 and amt(unreal.ash_s[0]) == (unreal.ash_s[2] - 1) // 2 - 1"),
     ("P", 'a, e1, n, e2 = unreal.ash_s; inv.call_method("SERVER Swap Items", (e1, inv, a, inv)); inv.call_method("SERVER Swap Items", (e2, inv, a, inv))'),
     ("C", "Ziehen auf denselben Gegenstand legt zusammen", "amt(unreal.ash_s[0]) == unreal.ash_s[2] and amt(unreal.ash_s[1]) == 0 and amt(unreal.ash_s[3]) == 0"),
-    ("K", "Tab"), ("P", 'inv.call_method("Add Item or Drop", ("Ash_Cloth_Linen_Body", 1, unreal.Vector(0, 0, 0))); i = [k for k in range(len(inv.get_editor_property("Inventory"))) if "Ash_Cloth_Linen_Body" in inv.get_editor_property("Inventory")[k].export_text()][0]; unreal.ash_a = (i, amt(i)); wi.call_method("AshUseOwn", (wi.call_method("Get Slot", (i,)),))'),
-    ("C", "Doppelklick-Weg: Linen Shirt wird angezogen", "amt(unreal.ash_a[0]) == 0"), ("K", "Tab"),
+    ("K", "Tab"), ("P", 'inv.call_method("Add Item or Drop", ("Ash_Torch", 1, unreal.Vector(0, 0, 0))); i = [k for k in range(len(inv.get_editor_property("Inventory"))) if "Ash_Torch" in inv.get_editor_property("Inventory")[k].export_text()][0]; wi.call_method("AshUseOwn", (wi.call_method("Get Slot", (i,)),)); import time; time.sleep(1.5)'),
+    ("C", "Doppelklick-Weg: Torch kommt in die Hand", 'pawn.get_editor_property("Holdable Actor") is not None and "Torch" in pawn.get_editor_property("Holdable Actor").get_class().get_name()'), ("K", "Tab"),
+    ("K", "Tab"), ("P", 'unreal.ash_s = (); a = holz(); n = amt(a); b = leer(); unreal.ash_m = (a, n, b); wi.call_method("Get Slot", (a,)).call_method("Start Split Action"); wi.call_method("Get Slot", (b,)).call_method("Stop Split Action")'),
+    ("C", "Verschieben auf ein leeres Fach", "amt(unreal.ash_m[0]) == 0 and amt(unreal.ash_m[2]) == unreal.ash_m[1]"),
+    ("P", 'a, n, b = unreal.ash_m; unreal.ash_s = (b,); c = leer(); unreal.ash_m = (b, n, c); wi.call_method("Get Slot", (b,)).call_method("Start Split Action"); wi.call_method("Get Slot", (c,)).call_method("Stop Split Action")'),
+    ("C", "Gleich noch einmal verschieben (Zieh-Bild aufgeräumt)", "amt(unreal.ash_m[0]) == 0 and amt(unreal.ash_m[2]) == unreal.ash_m[1]"), ("K", "Tab"),
 ]
 
 
@@ -171,6 +176,8 @@ print(json.dumps(old))
 """).strip().splitlines()[-1]
     shutil.rmtree(BACKUP, ignore_errors=True)
     shutil.copytree(SAVES, BACKUP)
+    for f in os.listdir(TESTSAVES):
+        shutil.copy2(f"{TESTSAVES}/{f}", f"{SAVES}/{f}")
     ok, bad, mcp = 0, [], None
     try:
         mcp = Mcp()

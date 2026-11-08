@@ -113,3 +113,13 @@ Nach der zweiten Runde: passt 31, falsch 4 (4, 14, 18, 22), später 1 (29). Punk
 | Nr | Ort | So geht's | Erwartet |
 |---|---|---|---|
 | 39 | Rucksack | Linen Shirt oder anderes Kleidungsstück doppelt anklicken | wird angezogen, Fach leer |
+
+### Verschieben repariert (08.11. nachts, H:\ASH b394197), Nachtest-Punkt 40
+S7even (Video 23:52): Beim Verschieben im Rucksack blieb der Stapel oft liegen, einmal wurde halbiert, am Ende lag alles in der Kiste.
+- **Ursache:** Mein Teilen-Umbau las Shift und Alt beim Loslassen über den Spieler-Eingang. Der bekommt bei offenem Fenster kein Loslassen mit, Shift blieb also „gedrückt“ (z. B. nach Windows+Shift+R für die Aufnahme). Jedes Ablegen teilte dann, ein Klick übertrug. Außerdem blieb das Zieh-Bild nach dem Ablegen stehen, das nächste Ziehen griff aufs alte Fach.
+- **Behoben:** Shift und Alt kommen jetzt aus dem Maus-Ereignis selbst, das Zieh-Bild wird nach jedem Ablegen gelöscht.
+- **Prüfskript:** lädt jetzt einen festen Prüf-Spielstand (`H:/ASH/Saved/qa/saves_v2`), nicht S7evens aktuellen. Dessen Durst stand auf 0, die Figur lag nach 30 s am Boden. Neu: zweimal hintereinander verschieben, Doppelklick-Weg mit Torch. 41/41.
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 40 | Rucksack und Platz 9 Truhe | Stapel mehrmals hintereinander auf leere Fächer ziehen, dazwischen kurz Shift drücken und loslassen | Stapel landet jedes Mal im Zielfach, nichts wird geteilt oder in die Truhe geschoben |
