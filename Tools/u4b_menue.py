@@ -7900,3 +7900,36 @@ if ABSCHNITT == "hinweis_zurueck":
     kompilieren(bp)
     speichern()
     print(TAG, "Hinweis", w_(bp, "W_InputHelp_3").get_editor_property("Info"))
+
+
+
+# ===================== Steinpilz vorläufig mit Hallimasch-Modell (Überwacher 08.11.: NaN-Grenze von SM_AshPilz_Porcini_v1 legt den Editor lahm) =====================
+# Umkehrbar: Sicherung der Tabelle in Tools/ash_tables/backup, zurück mit PILZ_ALT. Der kaputte Pilz wird danach nirgends mehr geladen.
+PILZ_ALT = "/Game/Ash/Items/Resources/SM_AshPilz_Porcini_v1.SM_AshPilz_Porcini_v1"
+PILZ_NEU = "/Game/Ash/Items/Resources/SM_AshPilz_Honey_v1.SM_AshPilz_Honey_v1"
+
+if ABSCHNITT == "pilz_ersatz":
+    import csv, io, re, time
+    LIB = unreal.DataTableFunctionLibrary
+    dt = unreal.load_asset("/Game/Ash/Core/Data/Inventory/DT_ItemData")
+    alt = LIB.export_data_table_to_csv_string(dt)
+    open(f"G:/Game/Tools/ash_tables/backup/DT_ItemData_vor_pilz_{time.strftime('%Y%m%d_%H%M%S')}.csv", "w", encoding="utf-8").write(alt)
+    r = list(csv.reader(io.StringIO(alt)))
+    n = 0
+    for z in r[1:]:
+        for i, c in enumerate(z):
+            if PILZ_ALT in c:
+                z[i] = c.replace(PILZ_ALT, PILZ_NEU)
+                n += 1
+    fix = lambda c: re.sub(r"Hide Mesh=\(([^)\"]+)\)", lambda m: "Hide Mesh=(" + ",".join(f'"{x.strip()}"' for x in m[1].split(",")) + ")", c)
+    o = io.StringIO(); csv.writer(o, lineterminator="\n").writerows([[fix(c) for c in z] for z in r])
+    ok = LIB.fill_data_table_from_csv_string(dt, o.getvalue())
+    nach = {z[0]: z for z in csv.reader(io.StringIO(LIB.export_data_table_to_csv_string(dt)))}
+    abw = [z[0] for z in r[1:] if nach.get(z[0]) != z]
+    if ok and not abw and n:
+        meine.append("/Game/Ash/Core/Data/Inventory/DT_ItemData")
+        print(TAG, "Pilz ersetzt in", n, "Zellen")
+    else:
+        LIB.fill_data_table_from_csv_string(dt, alt)
+        print(TAG, "Tabelle ZURÜCK", n, abw[:5])
+    speichern()
