@@ -6,7 +6,7 @@ Datum: 07.11.2026 · Erstellt im QA-Chat (Gesamtprüfung Fenster und Tasten), oh
 U4b gibt dem Spiel in H:\ASH die Ash-Menüs: Hauptmenü, Spielstände, Pause, Einstellungen, Koop (Eröffnen, Beitreten, Lobby), Ladebildschirm, große Karte, Händler und Kostenzeile am Hammer. Die Logik von Lobby und Sitzungen bleibt beim Paket. Danach trägt kein sichtbarer Text, kein Bild und kein Kartenname mehr einen Paketnamen. Alle Bildrunden sind entschieden. Der Bauplan steht fertig in [U4b-Schritte](../superpowers/plans/2026-11-05-u4b-schritte.md) (13 Schritte, 2–3 Bautage).
 
 ## Stand
-- **Voraussetzung:** U4a Spiel-Fenster ([Handtest](https://claude.ai/artifact/RX8K2QyLhPUvAp8MRy7r3Y), 48 Punkte) und die QA-Nachbesserung ([Handtest](https://claude.ai/artifact/T754u6UYmdt8epmpcLthxJ), 30 Punkte) müssen bestanden sein. Ohne das startet U4b nicht (CLAUDE.md, Entscheidung 0010). Stand 07.11. abends: Der QA-Handtest hat neue Nachbesserungen ergeben (Abschnitt „Ergebnis“ in `docs/tests/2026-11-07-qa-handtest.md`), die kommen vor U4b.
+- **Voraussetzung:** U4a Spiel-Fenster ([Handtest](https://claude.ai/artifact/RX8K2QyLhPUvAp8MRy7r3Y), 48 Punkte) und die QA-Nachbesserung ([Handtest](https://claude.ai/artifact/T754u6UYmdt8epmpcLthxJ), 30 Punkte) müssen bestanden sein. Ohne das startet U4b nicht (CLAUDE.md, Entscheidung 0010). Stand 08.11. nachts: Die Nachbesserungen sind gebaut, der QA-Handtest ist bestanden (42 Punkte). S7even hat entschieden: U4b kommt vor der Probe der harten Teile.
 - H:\ASH bis f4b0453. Fenster und Tasten sind geprüft, Bericht: [QA-Prüfung](2026-11-07-qa-pruefung.md).
 - Fragen 6, 7 und 8 aus dem Plan sind beantwortet:
   - Hülle behalten.
@@ -18,13 +18,14 @@ U4b gibt dem Spiel in H:\ASH die Ash-Menüs: Hauptmenü, Spielstände, Pause, Ei
 ## Was der nächste Chat zuerst tut
 1. STAND und diese Übergabe lesen, dann die U4b-Schritte.
 2. Im Editor nachsehen, ob Play läuft, dann Schritt 1 „Ablesen“ (nur lesen, nichts speichern).
-3. Danach Schritt für Schritt nach Plan bauen. Nach jedem Umbau an Fenstern oder Tasten die Fenster- und Tastenprüfung laufen lassen (26 Prüfungen, muss grün bleiben):
+3. Danach Schritt für Schritt nach Plan bauen. Nach jedem Umbau an Fenstern oder Tasten die Fenster- und Tastenprüfung laufen lassen (42 Prüfungen, muss grün bleiben; lädt den festen Prüf-Spielstand `H:/ASH/Saved/qa/saves_v2`):
    ```
    MSYS_NO_PATHCONV=1 "G:/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ash_fenster_pruefung.py
    ```
    Neue Menüs (Pause, Hauptmenü, Karte, Händler) bekommen dort eigene Prüfschritte.
 
 ## Aus der QA nach U4b
+- **Pausenmenü:** „Change Viewport“ fällt weg, neu „Hilfe“ als Tutorial zum Durchklicken nach Bereichen, mit der Rucksack-Tastenliste (U4b-Plan Schritt 5, S7even 08.11.).
 - **Tasten ohne Wirkung entscheiden:** O (Emotes), K (Nahbereichs-Chat, dazu Suicide auf K), T (Aufwertmodus), H (UI ausblenden), L (Schwimmen an der Oberfläche) und Steuerkreuz unten (Begleiter rufen). Entweder belegen oder aus der Eingabe nehmen.
 - Feuer-Ansicht nach Vorgabe (C7), Hinweisseiten für Skills, Journal und Map (C9), eine Währung statt Cash und Ash_Coins (C16), Ton der Fenster (C11).
 - Am Gamepad schließt die rechte Taste bei offenem Rechtsklick-Menü auch das Inventar (Paket-Verhalten).
