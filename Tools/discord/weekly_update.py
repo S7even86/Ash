@@ -1,16 +1,17 @@
 """Wöchentliches Dev Update für den Discord-Server „Ash“.
 
-Sammelt die Commits der letzten 7 Tage aus G:/Game, fasst sie nach Thema
-(Text vor dem ersten Doppelpunkt) zusammen und schickt das Ergebnis über
-einen Discord-Webhook nach #dev-diary.
+Sammelt die Commits der letzten 7 Tage aus G:/Game, ordnet sie über THEMEN
+englischen Bereichen zu (nur Name und Anzahl, keine Commit-Texte nach außen)
+und schickt das Ergebnis nach #dev-diary.
 
 Versand: bevorzugt als Bot „Ash Setup“ über post.py (Token in
 %USERPROFILE%/.ash/discord_bot_token.txt), sonst per Webhook aus
 %USERPROFILE%/.ash/discord_webhook.txt oder ASH_DISCORD_WEBHOOK.
 Beides liegt außerhalb des Repos.
 
-Optional: Tools/discord/wochen-notiz.md. Wenn die Datei in den letzten
-7 Tagen geändert wurde, steht ihr Inhalt oben im Beitrag.
+Tools/discord/wochen-notiz.md: kurzer englischer Text der Woche (S7even 08.11.:
+Text oben, Themenliste darunter). Wenn die Datei in den letzten 7 Tagen
+geändert wurde, steht ihr Inhalt oben im Beitrag.
 
 Aufruf:  python weekly_update.py            schickt
          python weekly_update.py --dry-run  zeigt nur an
@@ -41,21 +42,43 @@ def commits():
     return [s for s in out if s.strip() and not IGNORE.match(s)]
 
 
+# Thema (Text vor dem ersten Doppelpunkt) -> englischer Name für Spieler. Erster Treffer gilt.
+# Nicht erfasste Themen (Stand, Pläne, Werkzeuge, Seiten) bleiben intern und erscheinen nicht.
+THEMEN = [
+    (r"Bau|Hausteil|Fahne|U3b|Kapitel 6", "Building"),
+    (r"U4|Interface|Oberfläche|Maustaste|Stapel|Verschieben|Fenster|Menü|Inventar|HUD|Ladebild|Lobby|Koop", "Menus and game windows"),
+    (r"Kleidung|Rüstung", "Clothing"),
+    (r"Bogen|Schwert|Nahkampf|Kampf|Waffe|Pfeil|Schaden", "Combat"),
+    (r"Charakter|Figur|MetaHuman", "Character"),
+    (r"Tier|Zucht|Stall|Wolf|Huhn|Schwein", "Animals"),
+    (r"Farming|Essen|Kochen|Pflanze", "Farming and food"),
+    (r"Station|Werkbank|Alchemie|Crafting|Herstell|Glasflasche|Schneider", "Crafting"),
+    (r"Rohstoff|Holz|Baum|Stein|Erz|U3a|U6a", "Resources"),
+    (r"Werkzeug|Axt|Hacke|Hammer", "Tools"),
+    (r"Himmel|Wetter|Wasser", "Sky, weather and water"),
+    (r"Testkarte|Testgelände|Tal|Karte", "World and test map"),
+    (r"Animation|Bewegung|GASP|Klettern", "Animation and movement"),
+    (r"QA|Prüf-Team", "Bug fixing"),
+    (r"UMPS|Umzug|U[1256]|M[012]|Tester-Build", "New game foundation"),
+]
+
+
 def build(subjects):
-    topics = collections.OrderedDict()
-    for s in subjects:  # neueste zuerst
+    counts = collections.Counter()
+    for s in subjects:
         topic, _, rest = s.partition(":")
-        topic = topic.strip() if rest else "Sonstiges"
-        topics.setdefault(topic, []).append(re.sub(r"\s*[–-]?\s*https?://\S+", "", rest or s).strip())  # keine Links nach außen
-    ranked = sorted(topics.items(), key=lambda kv: -len(kv[1]))[:MAX_TOPICS]
+        if not rest:
+            continue
+        name = next((n for pat, n in THEMEN if re.search(pat, topic)), None)
+        if name:
+            counts[name] += 1
 
     lines = [f"**Weekly dev update — {time.strftime('%d %b %Y')}**", ""]
     if NOTIZ.exists() and time.time() - NOTIZ.stat().st_mtime < DAYS * 86400:
         lines += [NOTIZ.read_text(encoding="utf-8").strip(), ""]
-    lines.append(f"{len(subjects)} commits in the last {DAYS} days. Where the work went:")
-    for topic, items in ranked:
-        lines.append(f"• **{topic}** ({len(items)}): {items[0]}")
-    lines += ["", "_Commit lines are in German, that is how we work. Ask in #game-questions if you want one translated._"]
+    if counts:
+        lines.append("Where the work went this week:")
+        lines += [f"• **{n}** — {c} {'change' if c == 1 else 'changes'}" for n, c in counts.most_common(MAX_TOPICS)]
     text = "\n".join(lines)
     return text[:1990] + "…" if len(text) > 2000 else text  # Discord-Grenze 2000 Zeichen
 
