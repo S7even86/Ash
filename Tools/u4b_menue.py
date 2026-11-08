@@ -4,7 +4,7 @@
 #   lesen   nur lesen: Widget-Baum W_LobbyMenu, W_Credits, Schriften, Schriftgrößen der U4a-Fenster
 import sys
 import unreal
-from editor_toolset.toolsets.blueprint import BlueprintTools as BT
+from editor_toolset.toolsets.blueprint import BlueprintTools as BT, ContainerType as CT
 from toolset_registry import tool_raising_exceptions
 
 TAG = "Ash menue:"
@@ -217,7 +217,7 @@ def variable(bp, name, typ, editierbar=False, objekt=None, liste=False):
     b = unreal.load_asset(bp)
     if name in BT.list_variables(b):
         return
-    ct = unreal.ContainerType.ARRAY if liste and hasattr(unreal, "ContainerType") else None
+    ct = CT.ARRAY if liste and hasattr(unreal, "ContainerType") else None
     if objekt:
         BT.add_object_variable(b, name, objekt, container_type=ct)
     else:
@@ -432,6 +432,7 @@ if ABSCHNITT == "item":
     ul.set_editor_property("render_opacity", 0.0)
     zt = add(bp, C["TextBlock"], "ZusatzText", "Spalte")
     text(zt, "", font("F_AshSourceSans", "Regular", 12), lin("#B5AB97"))
+    slot(zt, pad=(0, 9, 0, 0))   # unter der Unterlinie (6 px unter dem Text)
     vis(zt, "COLLAPSED")
     for n, typ in (("Label", "text"), ("Zusatz", "text"), ("TasteZeichen", "text")):
         variable(bp, n, typ, editierbar=True)
@@ -1103,4 +1104,518 @@ if ABSCHNITT == "nacharbeit":
     kompilieren(bp)
     for gn in ("NameSetzen", "Zurueck"):
         print(TAG, gn, BT.read_graph_dsl(BT.get_graph(b, gn)).replace(chr(10), " ¶ ")[:1500])
+    speichern()
+
+
+# ===================== Schritt 4: Spielstände (Seite „Ash Spielstände“, Fassung „Liste und großes Bild“) =====================
+P_BFL, P_ROW, P_SAVE = f"{MENUS}/BFL_AshMenue", f"{MENUS}/WBP_AshSaveRow", f"{MENUS}/WBP_AshSaveWindow"
+SSD = "/Game/Ash/Core/Structs/S_SaveSelectorData"
+
+
+def struct_ssd():
+    for p in (SSD, "/Game/Ash/UI/S_SaveSelectorData", "/Game/Ash/Core/S_SaveSelectorData"):
+        if eal.does_asset_exist(p):
+            return unreal.load_asset(p)
+    for a in ar.get_assets_by_path("/Game/Ash", recursive=True):
+        if str(a.asset_name) == "S_SaveSelectorData":
+            return unreal.load_asset(str(a.package_name))
+    raise RuntimeError("S_SaveSelectorData nicht gefunden")
+
+
+def hilfen(b):
+    """OrtName und StandZeile als eigene Funktionen im Widget (BFL-Funktionen findet die DSL nicht)."""
+    graph_neu(b, "OrtName", [("Level", "string", True), ("Ort", "string", False)])
+    g2 = graph_neu(b, "StandZeile")
+    if "Daten" not in str(BT.read_graph_dsl(g2)):
+        BT.add_struct_function_param(g2, "Daten", struct_ssd(), True)
+        BT.add_function_param(g2, "Zeile", "string", False)
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "OrtName"), BFL_ORT)
+    schreiben(BT.get_graph(b, "StandZeile"), BFL_ZEILE)
+    BT.compile_blueprint(b, True)
+
+
+def fid(g, name):
+    """eigene Funktion des Widgets: Aufruf über CallFunction"""
+    return f"CallFunction|{name}"
+    ids = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(g, name)]
+    ids = [i for i in ids if i.split("|")[-1].lower() == name.lower() and not i.startswith("Variables")]
+    if not ids:
+        raise RuntimeError(f"Knoten {name} nicht gefunden")
+    return ids[0]
+
+
+def knopf(bp, name, parent, label, taste, haupt=False):
+    """Knopf nach §3b mit Tasten-Kästchen rechts vom Text (Tasten an Knöpfen)."""
+    b = add(bp, C["Button"], name, parent)
+    b.set_editor_property("widget_style", knopf_stil(haupt))
+    h = add(bp, C["HorizontalBox"], name + "Inhalt", name)
+    slot(h, pad=(11, 7 if not haupt else 6, 11, 7), h="CENTER", v="CENTER")
+    t = add(bp, C["TextBlock"], name + "Text", name + "Inhalt")
+    if haupt:
+        text(t, label, font("F_AshCinzel", "SemiBold", 13, 60), lin("#1A130A"), upper=True)
+    else:
+        text(t, label, font("F_AshOswald", "Regular", 13, 60), HELL, upper=True)
+    slot(t, v="CENTER")
+    if taste:
+        k, _ = taste_box(bp, name + "Taste", name + "Inhalt", taste)
+        slot(k, pad=(8, 0, 0, 0), v="CENTER")
+    return b
+
+
+def wert_zeile(bp, parent, name, label):
+    h = add(bp, C["HorizontalBox"], name + "Zeile", parent)
+    slot(h, pad=(0, 6, 0, 0), h="FILL")
+    l = add(bp, C["TextBlock"], name + "Label", name + "Zeile")
+    text(l, label, font("F_AshSourceSans", "Regular", 13), lin("#A9A294"))
+    slot(l, fill=True)
+    v = add(bp, C["TextBlock"], name, name + "Zeile")
+    text(v, "", font("F_AshSourceSans", "Regular", 13), lin("#ECE4D2"))
+    return v
+
+
+BFL_ORT = """(fn OrtName (Level)
+  (if (Utilities|String|EqualExactly(String) Level "L_AshWorld")
+    (return "Aschtal")
+    (elif (Utilities|String|EqualExactly(String) Level "L_AshTests")
+      (return "Testgelände")
+      (else
+        (return Level)))))"""
+BFL_ZEILE = """(fn StandZeile (Daten)
+  (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData Daten))
+  (bind ort (CallFunction|OrtName :Level lv))
+  (return (Utilities|String|Append (Utilities|String|Append ort " · ") (Utilities|String|ToString(Text) (Utilities|Text|AsDateTime(fromUTC) lp)))))"""
+
+if ABSCHNITT == "s4_bfl":
+    if not eal.does_asset_exist(P_BFL):
+        tools.create_asset("BFL_AshMenue", MENUS, unreal.Blueprint, unreal.BlueprintFunctionLibraryFactory())
+    b = unreal.load_asset(P_BFL)
+    unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets([b])   # sonst fehlt der Graph-Editor für die DSL
+    graph_neu(b, "OrtName", [("Level", "string", True), ("Ort", "string", False)])
+    g2 = graph_neu(b, "StandZeile")
+    if "Daten" not in str(BT.read_graph_dsl(g2)):
+        BT.add_struct_function_param(g2, "Daten", struct_ssd(), True)
+        BT.add_function_param(g2, "Zeile", "string", False)
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "OrtName"), BFL_ORT)
+    schreiben(BT.get_graph(b, "StandZeile"), BFL_ZEILE)
+    meine.append(P_BFL)
+    kompilieren(P_BFL)
+    speichern()
+
+ROW_EG = """(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (bind ziel (select (Variables|Default|GetGewaehlt) 1.0 0.0))
+  (if (!= (Variables|Default|GetAlpha) ziel)
+    (Variables|Default|SetAlpha (Math|Interpolation|FInterptoConstant (Variables|Default|GetAlpha) ziel InDeltaTime 6.666667))
+    (Widget|SetRenderOpacity (Variables|WBP_AshSaveRow|GetGrundWahl) (Variables|Default|GetAlpha))))"""
+ROW_ZUSTAND = """(fn Zustand (Wahl)
+  (Variables|Default|SetGewaehlt Wahl))"""
+
+if ABSCHNITT == "s4_row":   # eine Zeile der Liste: Welt, „Ort · gespeichert“, Herkunft; gewählt Goldrahmen
+    bp = P_ROW
+    neues_wbp(bp)
+    ab = add(bp, C["Border"], "Abstand")
+    ab.set_editor_property("background", brush(tint=lin("#000000", 0.0)))
+    ab.set_editor_property("padding", unreal.Margin(0, 0, 0, 6))
+    vis(ab, "SELF_HIT_TEST_INVISIBLE")
+    r = add(bp, C["Overlay"], "Rahmen", "Abstand")
+    vis(r, "VISIBLE")
+    for n, tint, ol in (("GrundNormal", lin("#121216", 0.5), (1, lin("#FFFFFF", 0.08))),
+                        ("GrundWahl", lin("#D9A84A", 0.08), (1, lin("#D9A84A")))):
+        i = add(bp, C["Image"], n, "Rahmen")
+        image(i, brush(draw="ROUNDED_BOX", tint=tint, outline=ol))
+        slot(i, h="FILL", v="FILL")
+        vis(i, "HIT_TEST_INVISIBLE")
+    w_(bp, "GrundWahl").set_editor_property("render_opacity", 0.0)
+    z = add(bp, C["HorizontalBox"], "Zeile", "Rahmen")
+    slot(z, pad=(14, 10, 14, 10), h="FILL", v="CENTER")
+    vis(z, "HIT_TEST_INVISIBLE")
+    tx = add(bp, C["VerticalBox"], "Texte", "Zeile")
+    slot(tx, fill=True, v="CENTER")
+    we = add(bp, C["TextBlock"], "Welt", "Texte")
+    text(we, "Welt", font("F_AshCinzel", "Medium", 17, 60), lin("#ECE4D2"))
+    inf = add(bp, C["TextBlock"], "Info", "Texte")
+    text(inf, "", font("F_AshSourceSans", "Regular", 13), lin("#C9C2B4"))
+    he = add(bp, C["TextBlock"], "Herkunft", "Zeile")
+    text(he, "Autospeichern", font("F_AshOswald", "Regular", 12, 60), lin("#A9A294"), upper=True)   # UMPS speichert laufend
+    slot(he, v="CENTER")
+    for n in ("GrundWahl", "Welt", "Info", "Herkunft"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    variable(bp, "Key", "string")
+    variable(bp, "Gewaehlt", "bool")
+    variable(bp, "Alpha", "float")
+    b = unreal.load_asset(bp)
+    if "Daten" not in BT.list_variables(b):
+        BT.add_struct_variable(b, "Daten", struct_ssd())
+    leeren(BT.get_graph(b, "EventGraph"))
+    graph_neu(b, "Zustand", [("Wahl", "bool", True)])
+    gs = graph_neu(b, "Setzen", [("NeuKey", "string", True)])
+    if "NeuDaten" not in str(BT.read_graph_dsl(gs)):
+        BT.add_struct_function_param(gs, "NeuDaten", struct_ssd(), True)
+    BT.compile_blueprint(b, True)
+    hilfen(b)
+    zeile = fid(gs, "StandZeile")
+    schreiben(BT.get_graph(b, "Zustand"), ROW_ZUSTAND)
+    schreiben(gs, f"""(fn Setzen (NeuKey NeuDaten)
+  (Variables|Default|SetKey NeuKey)
+  (Variables|Default|SetDaten NeuDaten)
+  (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData NeuDaten))
+  (Widget|SetText(Text) (Variables|WBP_AshSaveRow|GetWelt) (Utilities|Text|ToText(Name) sn))
+  (Widget|SetText(Text) (Variables|WBP_AshSaveRow|GetInfo) (Utilities|Text|ToText(String) ({zeile} :Daten NeuDaten))))""")
+    schreiben(BT.get_graph(b, "EventGraph"), ROW_EG)
+    kompilieren(bp)
+    speichern()
+
+SAVE_LOB = LOB
+ROWC = '"/Game/Ash/UI/Menus/WBP_AshSaveRow.WBP_AshSaveRow_C"'
+GETSAVES = "(Class|BPIGameInstance|BPIGameInstanceGetSaves(Message) (Game|GetGameInstance))"
+V = "Variables|WBP_AshSaveWindow|Get"
+S_EINORDNEN = """(fn Einordnen (Key Zeit)
+  (bind zeiten (Variables|Default|GetZeiten))
+  (Variables|Default|SetPos (Utilities|Array|Length zeiten))
+  (for i (range (Utilities|Array|Length zeiten))
+    (if (and (> Zeit (Utilities|Array|Get(acopy) zeiten i)) (> (Variables|Default|GetPos) i))
+      (Variables|Default|SetPos i)))
+  (Utilities|Array|Insert (Variables|Default|GetKeys) Key (Variables|Default|GetPos))
+  (Utilities|Array|Insert zeiten Zeit (Variables|Default|GetPos)))"""
+S_FUELLEN = f"""(fn Fuellen ()
+  (bind liste ({V}Liste))
+  (Widget|Panel|ClearChildren liste)
+  (Utilities|Array|Clear (Variables|Default|GetKeys))
+  (Utilities|Array|Clear (Variables|Default|GetZeiten))
+  (bind saves {GETSAVES})
+  (for k (Utilities|Map|Keys saves)
+    (if (SaveGame|DoesSaveGameExist k 0)
+      (bind (d gef) (Utilities|Map|Find saves k))
+      (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData d))
+      (CallFunction|Einordnen :Key k :Zeit (Math|DateTime|ToUnixTimestampDouble lp))))
+  (for i (range (Utilities|Array|Length (Variables|Default|GetKeys)))
+    (bind key (Utilities|Array|Get(acopy) (Variables|Default|GetKeys) i))
+    (bind (d2 g2) (Utilities|Map|Find saves key))
+    (bind row (UserInterface|CreateWidget {ROWC} (Widget|GetOwningPlayer)))
+    (Class|WBPAshSaveRow|Setzen :self row :NeuKey key :NeuDaten d2)
+    (Widget|Panel|AddChild liste row)))"""
+S_DETAIL_T = """(fn Detail ()
+  (bind n (Utilities|Array|Length (Variables|Default|GetKeys)))
+  (if (== n 0)
+    (Widget|SetVisibility ({V}Leer) "HitTestInvisible")
+    (Widget|SetVisibility ({V}DetailDaten) "Hidden")
+    (Widget|SetVisibility ({V}KnopfLaden) "Collapsed")
+    (Widget|SetVisibility ({V}KnopfLoeschen) "Collapsed")
+    (else
+      (Widget|SetVisibility ({V}Leer) "Collapsed")
+      (Widget|SetVisibility ({V}DetailDaten) "SelfHitTestInvisible")
+      (Widget|SetVisibility ({V}KnopfLaden) "Visible")
+      (Widget|SetVisibility ({V}KnopfLoeschen) "Visible")
+      (bind key (Utilities|Array|Get(acopy) (Variables|Default|GetKeys) (Variables|Default|GetAuswahl)))
+      (bind (d g) (Utilities|Map|Find {GETSAVES} key))
+      (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData d))
+      (Widget|SetText(Text) ({V}DWelt) (Utilities|Text|ToText(Name) sn))
+      (Widget|SetText(Text) ({V}DZeile) (Utilities|Text|ToText(String) ({ZEILE} :Daten d)))
+      (Widget|SetText(Text) ({V}WGespeichert) (Utilities|Text|AsDateTime(fromUTC) lp))
+      (Widget|SetText(Text) ({V}WErstellt) (Utilities|Text|AsDateTime(fromUTC) ct))
+      (Widget|SetText(Text) ({V}WKarte) (Utilities|Text|ToText(String) ({ORT} :Level lv)))
+      (bind tex (Class|BFLAsh|GetLevelSaveImage lv))
+      (Utilities|IsValid tex
+        (:"Is Valid"
+          (Appearance|SetBrushfromTexture :self ({V}Bild) :Texture tex))
+        (:"Is Not Valid"
+          (Appearance|SetBrushfromTexture :self ({V}Bild) :Texture "/Game/Ash/UI/Menus/T_AshMenu_Siegelbild.T_AshMenu_Siegelbild"))))))"""
+S_ZEIGEN = f"""(fn Zeigen ()
+  (bind liste ({V}Liste))
+  (for i (range (Utilities|Array|Length (Variables|Default|GetKeys)))
+    (bind r (Utilities|Casting|CastToWBP_AshSaveRow :Object (Widget|Panel|GetChildAt liste i))
+      (:then
+        (Class|WBPAshSaveRow|Zustand :self r :Wahl (== i (Variables|Default|GetAuswahl))))
+      (:CastFailed)))
+  (CallFunction|Detail))"""
+S_SCHRITT = f"""(fn Schritt (Richtung)
+  (bind n (Utilities|Array|Length (Variables|Default|GetKeys)))
+  (if (> n 0)
+    (Variables|Default|SetAuswahl (Math|Integer|Clamp(Integer) (+ (Variables|Default|GetAuswahl) Richtung) 0 (- n 1)))
+    (CallFunction|Zeigen)
+    (Widget|ScrollWidgetIntoView ({V}Liste) (Widget|Panel|GetChildAt ({V}Liste) (Variables|Default|GetAuswahl)))))"""
+S_LADEN = f"""(fn Laden ()
+  (if (> (Utilities|Array|Length (Variables|Default|GetKeys)) 0)
+    (bind key (Utilities|Array|Get(acopy) (Variables|Default|GetKeys) (Variables|Default|GetAuswahl)))
+    (bind (d g) (Utilities|Map|Find {GETSAVES} key))
+    (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData d))
+    (Class|BPIGameInstance|BPIGameInstanceCreateModifySave(Message) (Game|GetGameInstance) key (Utilities|Struct|MakeSSaveSelectorData sn (Math|DateTime|UTCNow) ct lv))
+    (Class|BPIGameInstance|BPIGameInstanceSetServerSaveName(Message) (Game|GetGameInstance) key)
+    (Class|WLobbyMenu|StartGame :self (Variables|Default|GetLobby) :Level lv)
+    (Widget|RemovefromParent self)))"""
+S_LOESCHEN = f"""(fn Loeschen ()
+  (Widget|SetVisibility ({V}Rueckfrage) "Collapsed")
+  (if (> (Utilities|Array|Length (Variables|Default|GetKeys)) 0)
+    (Class|BPIGameInstance|BPIGameInstanceRemoveSavebyName(Message) (Game|GetGameInstance) (Utilities|Array|Get(acopy) (Variables|Default|GetKeys) (Variables|Default|GetAuswahl)))
+    (Variables|Default|SetAuswahl 0)
+    (CallFunction|Fuellen)
+    (CallFunction|Zeigen)))"""
+S_FRAGE = f"""(fn FrageAuf ()
+  (if (> (Utilities|Array|Length (Variables|Default|GetKeys)) 0)
+    (Widget|SetVisibility ({V}Rueckfrage) "Visible")
+    (Class|WBPAshWindowFrame|Oeffnen :self ({V}FrageRahmen))))"""
+S_KEY = f"""(fn OnKeyDown (MyGeometry InKeyEvent)
+  (bind name (Utilities|String|ToString(Text) (Input|Key|GetKeyDisplayName (Input|KeyEvent|GetKey InKeyEvent))))
+  (if (or (Utilities|String|EqualExactly(String) name "Delete") (Utilities|String|EqualExactly(String) name "Entf"))
+    (CallFunction|FrageAuf)
+    {H}
+    (else
+      (switch Utilities|FlowControl|Switch|SwitchonEUINavigationAction (Input|KeyEvent|GetKeyEventNavigationAction InKeyEvent)
+        (:Accept
+          (if (Widget|IsVisible ({V}Rueckfrage))
+            (CallFunction|Loeschen)
+            (else
+              (CallFunction|Laden)))
+          {H})
+        (:Back
+          (if (Widget|IsVisible ({V}Rueckfrage))
+            (Widget|SetVisibility ({V}Rueckfrage) "Collapsed")
+            (else
+              (Widget|RemovefromParent self)))
+          {H})
+        (:Invalid
+          (if (Widget|IsVisible ({V}Rueckfrage))
+            {U}
+            (else
+              (switch Utilities|FlowControl|Switch|SwitchonEUINavigation (Input|KeyEvent|GetKeyEventNavigationDirection InKeyEvent)
+                (:Up (CallFunction|Schritt :Richtung -1) {H})
+                (:Down (CallFunction|Schritt :Richtung 1) {H})
+                (:Invalid {U})))))))))"""
+S_MAUS = f"""(fn OnMouseButtonDown (MyGeometry MouseEvent)
+  (if (Widget|IsVisible ({V}Rueckfrage))
+    {U}
+    (else
+      (bind liste ({V}Liste))
+      (for i (range (Utilities|Array|Length (Variables|Default|GetKeys)))
+        (if (Widget|IsHovered (Widget|Panel|GetChildAt liste i))
+          (Variables|Default|SetAuswahl i)
+          (CallFunction|Zeigen)))
+      {H})))"""
+S_EG = f"""(event Custom|KlickLaden
+  (CallFunction|Laden))
+
+(event Custom|KlickZurueck
+  (Widget|RemovefromParent self))
+
+(event Custom|KlickLoeschen
+  (CallFunction|FrageAuf))
+
+(event Custom|KlickJa
+  (CallFunction|Loeschen))
+
+(event Custom|KlickNein
+  (Widget|SetVisibility ({V}Rueckfrage) "Collapsed"))
+
+(event UserInterface|EventDestruct
+  (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self (Variables|Default|GetLobby)) "Visible"))
+
+(event UserInterface|EventConstruct
+  (Variables|Default|SetLobby (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass {SAVE_LOB}) 0))
+  (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self (Variables|Default|GetLobby)) "Collapsed")
+  (Button|Event|BindEventtoOnClicked :self ({V}KnopfLaden))
+  (Button|Event|BindEventtoOnClicked :self ({V}KnopfZurueck))
+  (Button|Event|BindEventtoOnClicked :self ({V}KnopfLoeschen))
+  (Button|Event|BindEventtoOnClicked :self ({V}FrageJa))
+  (Button|Event|BindEventtoOnClicked :self ({V}FrageNein))
+  (Variables|Default|SetAuswahl 0)
+  (CallFunction|Fuellen)
+  (CallFunction|Zeigen)
+  (Class|WBPAshWindowFrame|Oeffnen :self ({V}ListeRahmen))
+  (Class|WBPAshWindowFrame|Oeffnen :self ({V}DetailRahmen))
+  (Widget|SetKeyboardFocus self))
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (if (not (Widget|HasAnyUserFocusedDescendants self))
+    (Widget|SetKeyboardFocus self)))"""
+
+if ABSCHNITT == "s4_fenster":
+    bp = P_SAVE
+    neues_wbp(bp)
+    o = add(bp, C["Overlay"], "Wurzel")
+    ab = add(bp, C["Image"], "Abdunklung", "Wurzel")
+    image(ab, brush(tint=lin("#08080A", 0.80)))
+    slot(ab, h="FILL", v="FILL")
+    # Reiter oben: Q Laden · Speichern E (Speichern nur im Spiel als Host -> hier grau)
+    ring = add(bp, C["HorizontalBox"], "Ring", "Wurzel")
+    slot(ring, pad=(0, 32, 0, 0), h="CENTER", v="TOP")
+    tq, _ = taste_box(bp, "RingQ", "Ring", "Q")
+    slot(tq, v="CENTER")
+    rl = add(bp, C["VerticalBox"], "ReiterLadenBox", "Ring")
+    slot(rl, pad=(26, 0, 0, 0), v="CENTER")
+    t = add(bp, C["TextBlock"], "ReiterLaden", "ReiterLadenBox")
+    text(t, "Laden", font("F_AshCinzel", "SemiBold", 18, 140), HELL, upper=True)
+    ln = add(bp, C["Image"], "ReiterLinie", "ReiterLadenBox")
+    image(ln, brush(size=(1, 2)), lin("#D9A84A"))
+    slot(ln, pad=(0, 4, 0, 0), h="FILL")
+    t = add(bp, C["TextBlock"], "ReiterSpeichern", "Ring")
+    text(t, "Speichern", font("F_AshCinzel", "SemiBold", 18, 140), lin("#8D887E"), upper=True)
+    slot(t, pad=(30, 0, 26, 6), v="CENTER")
+    te, _ = taste_box(bp, "RingE", "Ring", "E")
+    slot(te, v="CENTER")
+    # links die Liste (5 % bis 55 %), rechts Bild und Werte (57 % bis 95 %), oben 12 %, unten 10 %
+    lr = add(bp, f"{bp_pfad(P_FRAME)}_C", "ListeRahmen", "Wurzel")
+    slot(lr, pad=(96, 130, 864, 108), h="FILL", v="FILL")
+    lr.set_editor_property("Titel", unreal.Text("Spielstände"))
+    dr = add(bp, f"{bp_pfad(P_FRAME)}_C", "DetailRahmen", "Wurzel")
+    slot(dr, pad=(1094, 130, 96, 108), h="FILL", v="FILL")
+    dr.set_editor_property("Titel", unreal.Text("Laden"))
+    for host, inhalt in (("ListeRahmen", "ListeInhalt"), ("DetailRahmen", "DetailInhalt")):
+        if not w_(bp, inhalt):
+            reg("SetNamedSlotContent", widgetBlueprint=ref(bp_pfad(bp)), hostWidget=ref(f"{bp_pfad(bp)}:WidgetTree.{host}"),
+                slotName="Inhalt", widgetClass=ref(C["VerticalBox"]), widgetName=inhalt)
+    sb = add(bp, C["ScrollBox"], "Liste", "ListeInhalt")
+    slot(sb, fill=True, h="FILL")
+    leer = add(bp, C["TextBlock"], "Leer", "ListeInhalt")
+    text(leer, "Noch kein Spielstand.", font("F_AshSourceSans", "Regular", 15), lin("#B5AB97"))
+    vis(leer, "COLLAPSED")
+    dd = add(bp, C["VerticalBox"], "DetailDaten", "DetailInhalt")
+    slot(dd, fill=True, h="FILL")
+    bb = add(bp, C["SizeBox"], "BildBox", "DetailDaten")
+    bb.set_height_override(387)                  # 16:9 auf 688 px Innenbreite
+    bild = add(bp, C["Border"], "Bild", "BildBox")
+    bild.set_editor_property("background", brush(res=f"{MENUS}/T_AshMenu_Siegelbild"))
+    bild.set_editor_property("padding", unreal.Margin(0, 0, 0, 0))
+    rb = add(bp, C["Image"], "BildRand", "Bild")
+    image(rb, brush(draw="ROUNDED_BOX", tint=lin("#000000", 0.0), outline=(1, lin("#FFFFFF", 0.15))))
+    slot(rb, h="FILL", v="FILL")
+    dw = add(bp, C["TextBlock"], "DWelt", "DetailDaten")
+    text(dw, "", font("F_AshCinzel", "Medium", 24, 100), lin("#ECE4D2"), upper=True, shadow=SCHATTEN)
+    slot(dw, pad=(0, 16, 0, 0))
+    dz = add(bp, C["TextBlock"], "DZeile", "DetailDaten")
+    text(dz, "", font("F_AshSourceSans", "Regular", 14), lin("#C9C2B4"))
+    slot(dz, pad=(0, 4, 0, 10))
+    for n, lbl in (("WGespeichert", "Gespeichert"), ("WErstellt", "Angelegt"), ("WKarte", "Welt"), ("WVersion", "Version")):
+        wert_zeile(bp, "DetailDaten", n, lbl)
+    w_(bp, "WVersion").set_editor_property("text", unreal.Text("Slice 0.1"))
+    kn = add(bp, C["HorizontalBox"], "Knoepfe", "DetailInhalt")
+    slot(kn, pad=(0, 17, 0, 0), h="RIGHT")
+    for n, lbl, ts, haupt in (("KnopfLoeschen", "Löschen", "Entf", False), ("KnopfZurueck", "Zurück", "Esc", False),
+                              ("KnopfLaden", "Laden", "Enter", True)):
+        k = knopf(bp, n, "Knoepfe", lbl, ts, haupt)
+        slot(k, pad=(8, 0, 0, 0))
+    # Rückfrage Löschen
+    rf = add(bp, C["Border"], "Rueckfrage", "Wurzel")
+    rf.set_editor_property("background", brush(tint=lin("#000000", 0.55)))
+    rf.set_editor_property("horizontal_alignment", unreal.HorizontalAlignment.H_ALIGN_CENTER)
+    rf.set_editor_property("vertical_alignment", unreal.VerticalAlignment.V_ALIGN_CENTER)
+    slot(rf, h="FILL", v="FILL")
+    vis(rf, "COLLAPSED")
+    fb = add(bp, C["SizeBox"], "FrageBreite", "Rueckfrage")
+    fb.set_width_override(440)
+    fr = add(bp, f"{bp_pfad(P_FRAME)}_C", "FrageRahmen", "FrageBreite")
+    fr.set_editor_property("Titel", unreal.Text("Löschen"))
+    if not w_(bp, "FrageInhalt"):
+        reg("SetNamedSlotContent", widgetBlueprint=ref(bp_pfad(bp)), hostWidget=ref(f"{bp_pfad(bp)}:WidgetTree.FrageRahmen"),
+            slotName="Inhalt", widgetClass=ref(C["VerticalBox"]), widgetName="FrageInhalt")
+    ft = add(bp, C["TextBlock"], "FrageText", "FrageInhalt")
+    text(ft, "Diesen Spielstand löschen?", font("F_AshSourceSans", "Regular", 15), lin("#ECE4D2"))
+    fk = add(bp, C["HorizontalBox"], "FrageKnoepfe", "FrageInhalt")
+    slot(fk, pad=(0, 17, 0, 0), h="RIGHT")
+    knopf(bp, "FrageNein", "FrageKnoepfe", "Abbrechen", "Esc")
+    slot(knopf(bp, "FrageJa", "FrageKnoepfe", "Löschen", "Enter", True), pad=(8, 0, 0, 0))
+    for n in ("Liste", "Leer", "DetailDaten", "Bild", "DWelt", "DZeile", "WGespeichert", "WErstellt", "WKarte", "KnopfLaden",
+              "KnopfZurueck", "KnopfLoeschen", "Rueckfrage", "FrageRahmen", "FrageJa", "FrageNein", "ListeRahmen", "DetailRahmen"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    for n, typ in (("Auswahl", "int"), ("Pos", "int")):
+        variable(bp, n, typ)
+    b = unreal.load_asset(bp)
+    if "Keys" not in BT.list_variables(b):
+        BT.add_variable(b, "Keys", "string", container_type=CT.ARRAY)
+        BT.add_variable(b, "Zeiten", "float", container_type=CT.ARRAY)
+    if "Lobby" not in BT.list_variables(b):
+        BT.add_object_variable(b, "Lobby", unreal.load_asset(LOBBY).generated_class())
+    leeren(BT.get_graph(b, "EventGraph"))
+    for gn, params in (("Einordnen", [("Key", "string", True), ("Zeit", "float", True)]), ("Fuellen", []), ("Detail", []),
+                       ("Zeigen", []), ("Schritt", [("Richtung", "int", True)]), ("Laden", []), ("Loeschen", []), ("FrageAuf", [])):
+        graph_neu(b, gn, params)
+    BT.compile_blueprint(b, True)
+    hilfen(b)
+    gd = BT.get_graph(b, "Detail")
+    detail = S_DETAIL_T.replace("{V}", V).replace("{GETSAVES}", GETSAVES).replace("{ZEILE}", fid(gd, "StandZeile")).replace("{ORT}", fid(gd, "OrtName"))
+    for gn, code in (("Einordnen", S_EINORDNEN), ("Fuellen", S_FUELLEN), ("Detail", detail), ("Zeigen", S_ZEIGEN),
+                     ("Schritt", S_SCHRITT), ("Laden", S_LADEN), ("Loeschen", S_LOESCHEN), ("FrageAuf", S_FRAGE)):
+        schreiben(BT.get_graph(b, gn), code)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("OnKeyDown", S_KEY), ("OnMouseButtonDown", S_MAUS)):
+        schreiben(graph_neu(b, gn), code)
+    eg = BT.get_graph(b, "EventGraph")
+    try:
+        schreiben(eg, S_EG)
+    except RuntimeError as e:
+        if "Event Dispatcher pin is not connected" not in str(e):
+            raise
+    knopf_delegaten(eg, {"GetKnopfLaden": "KlickLaden", "GetKnopfZurueck": "KlickZurueck", "GetKnopfLoeschen": "KlickLoeschen",
+                         "GetFrageJa": "KlickJa", "GetFrageNein": "KlickNein"})
+    kompilieren(bp)
+    unreal.get_default_object(b.generated_class()).set_editor_property("is_focusable", True)
+    kompilieren(bp)
+    speichern()
+
+# --- Hauptmenü: Neues Spiel legt einen Stand an und startet, Laden öffnet das Ash-Fenster, Weiterspielen merkt „zuletzt gespielt“ ---
+M_NEU = f"""(fn NeuesSpiel ()
+  (Variables|Default|SetNeuId (InventorySystem|GenerateRandomTimestampID "SAVE_"))   ; reiner Knoten: einmal festhalten, sonst je Verwendung neu
+  (bind id (Variables|Default|GetNeuId))
+  (bind jetzt (Math|DateTime|UTCNow))
+  (bind name (Utilities|String|Append "Welt " (Utilities|String|ToString(Integer) (+ (Utilities|Map|Length {GETSAVES}) 1))))
+  (Class|BPIGameInstance|BPIGameInstanceCreateModifySave(Message) (Game|GetGameInstance) id (Utilities|Struct|MakeSSaveSelectorData (Utilities|String|StringToName name) jetzt jetzt "L_AshWorld"))
+  (SaveGame|SaveGametoSlot (SaveGame|CreateSaveGameObject "/Game/Ash/Core/Save/SAV_ServerData.SAV_ServerData_C") id 0)
+  (Class|BPIGameInstance|BPIGameInstanceSetServerSaveName(Message) (Game|GetGameInstance) id)
+  (Class|WLobbyMenu|StartGame :self (Variables|Default|GetLobby) :Level "L_AshWorld"))"""
+M_LADENAUF = """(fn LadenAuf ()
+  (bind w (UserInterface|CreateWidget "/Game/Ash/UI/Menus/WBP_AshSaveWindow.WBP_AshSaveWindow_C" (Widget|GetOwningPlayer)))
+  (bind sl (Widget|AddChildtoOverlay (Class|WLobbyMenu|GetSecondaryMenu :self (Variables|Default|GetLobby)) w))
+  (Layout|OverlaySlot|SetHorizontalAlignment sl "HAlign_Fill")
+  (Layout|OverlaySlot|SetVerticalAlignment sl "VAlign_Fill"))"""
+M_WEITER = f"""(fn Weiterspielen ()
+  (if (Variables|Default|GetHatStand)
+    (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData (Variables|Default|GetStandDaten)))
+    (Class|BPIGameInstance|BPIGameInstanceCreateModifySave(Message) (Game|GetGameInstance) (Variables|Default|GetStandName) (Utilities|Struct|MakeSSaveSelectorData sn (Math|DateTime|UTCNow) ct lv))
+    (Class|BPIGameInstance|BPIGameInstanceSetServerSaveName(Message) (Game|GetGameInstance) (Variables|Default|GetStandName))
+    (Class|WLobbyMenu|StartGame :self (Variables|Default|GetLobby) :Level lv)))"""
+
+if ABSCHNITT == "s4_main":
+    b = unreal.load_asset(P_MAIN)
+    if "StandDaten" not in BT.list_variables(b):
+        BT.add_struct_variable(b, "StandDaten", struct_ssd())
+    variable(P_MAIN, "NeuId", "string")
+    leeren(BT.get_graph(b, "EventGraph"))
+    for gn in ("NeuesSpiel", "LadenAuf", "Weiterspielen"):
+        graph_neu(b, gn)
+    BT.compile_blueprint(b, True)
+    hilfen(b)
+    zeile = fid(BT.get_graph(b, "NeuesSpiel"), "StandZeile")
+    schreiben(BT.get_graph(b, "NeuesSpiel"), M_NEU)
+    schreiben(BT.get_graph(b, "LadenAuf"), M_LADENAUF)
+    schreiben(BT.get_graph(b, "Weiterspielen"), M_WEITER)
+    alt0 = """    (:0
+      (if (Variables|Default|GetHatStand)
+        (Class|BPIGameInstance|BPIGameInstanceSetServerSaveName(Message) (Game|GetGameInstance) (Variables|Default|GetStandName))
+        (Class|WLobbyMenu|StartGame :self lob :Level (Variables|Default|GetStandLevel))))
+    (:1 (Class|WLobbyMenu|Start :self lob))
+    (:2 (Class|WLobbyMenu|Start :self lob))"""
+    best = MAIN_BEST.replace(alt0, """    (:0 (CallFunction|Weiterspielen))
+    (:1 (CallFunction|NeuesSpiel))
+    (:2 (CallFunction|LadenAuf))""").replace('(:5 (Widget|SetVisibility (Variables|WBP_AshMainMenu|GetRueckfrage) "Visible"))', "(:5 (CallFunction|RueckAuf))")
+    assert "LadenAuf" in best and "RueckAuf" in best
+    schreiben(graph_neu(b, "Bestaetigen"), best)
+    eg_neu = MAIN_EG.replace("""      (Variables|Default|SetStandLevel lv)
+""", """      (Variables|Default|SetStandLevel lv)
+      (Variables|Default|SetStandDaten d)
+""").replace("""  (if (Variables|Default|GetHatStand)
+    (Variables|Default|SetAuswahl 0)
+""", f"""  (if (Variables|Default|GetHatStand)
+    (Variables|Default|SetAuswahl 0)
+    (Class|WBPAshMenuItem|ZusatzSetzen :self (Variables|WBP_AshMainMenu|GetE0) :Neu (Utilities|Text|ToText(String) ({zeile} :Daten (Variables|Default|GetStandDaten))))
+""")
+    assert "SetStandDaten" in eg_neu and "ZusatzSetzen :self (Variables|WBP_AshMainMenu|GetE0) :Neu (Utilities" in eg_neu
+    eg = BT.get_graph(b, "EventGraph")
+    try:
+        schreiben(eg, eg_neu)
+    except RuntimeError as e:
+        if "Event Dispatcher pin is not connected" not in str(e):
+            raise
+    knopf_delegaten(eg, {"GetKnopfJa": "BeendenJa", "GetKnopfNein": "BeendenNein"})
+    meine.append(P_MAIN)
+    kompilieren(P_MAIN)
     speichern()
