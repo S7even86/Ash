@@ -7007,3 +7007,96 @@ if ABSCHNITT == "s10n_rauten":
     meine.append(P_SHOP)
     kompilieren(P_SHOP)
     speichern()
+
+
+# ===================== QA-Nachtrag: Tasten ohne Wirkung (Übergabe U4b, Überwacher: vorerst umkehrbar) =====================
+# O = Emote (es gibt keine Emotes), T und Steuerkreuz unten = Aufwertmodus, Steuerkreuz unten = Begleiter rufen (keine Begleiter):
+# aus IMC_Default nehmen. Die vollständigen Einträge stehen vorher in u4b_tasten_entfernt.json; „qa_tasten_zurueck“ setzt sie wieder ein.
+# Bleiben: L = Nahbereichs-Chat (seit Schritt 5), K = Fertigkeiten, Gamepad-Erkennung auf dem Steuerkreuz.
+P_IMC = "/Game/Ash/Core/Input/IMC_Default"
+TASTEN_RAUS = {("O", "IA_Emote"), ("T", "IA_UpgradeMode"), ("Gamepad_DPad_Down", "IA_UpgradeMode"), ("Gamepad_DPad_Down", "IA_CompanionCall")}
+TASTEN_DATEI = "G:/Game/Tools/ash_tables/u4b_tasten_entfernt.json"
+
+if ABSCHNITT in ("qa_tasten", "qa_tasten_zurueck"):
+    import json as _json
+    ar_ = unreal.AssetRegistryHelpers.get_asset_registry()
+    imc_pfad = [str(a.package_name) for a in ar_.get_assets_by_path("/Game/Ash", recursive=True)
+                if str(a.asset_class_path.asset_name) == "InputMappingContext" and str(a.asset_name) == "IMC_Default"][0]
+    imc = unreal.load_asset(imc_pfad)
+    km = imc.get_editor_property("default_key_mappings")
+    liste = list(km.get_editor_property("mappings"))
+    if ABSCHNITT == "qa_tasten":
+        raus = [m for m in liste if (str(m.get_editor_property("key").get_editor_property("key_name")), m.get_editor_property("action").get_name() if m.get_editor_property("action") else "") in TASTEN_RAUS]
+        if raus:
+            _json.dump([{"key": str(m.get_editor_property("key").get_editor_property("key_name")), "action": m.get_editor_property("action").get_path_name(),
+                         "text": m.export_text()} for m in raus], open(TASTEN_DATEI, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        km.set_editor_property("mappings", [m for m in liste if m not in raus])
+        print(TAG, "Tasten entfernt", [(str(m.get_editor_property("key").get_editor_property("key_name")), m.get_editor_property("action").get_name()) for m in raus])
+    else:
+        alt = _json.load(open(TASTEN_DATEI, encoding="utf-8"))
+        for e in alt:
+            m = unreal.EnhancedActionKeyMapping()
+            assert m.import_text(e["text"])
+            liste.append(m)
+        km.set_editor_property("mappings", liste)
+        print(TAG, "Tasten zurück", [e["key"] for e in alt])
+    imc.set_editor_property("default_key_mappings", km)
+    unreal.EditorAssetLibrary.save_loaded_asset(imc, False)
+    print(TAG, "gespeichert", imc_pfad)
+
+
+# Fensterprüfung 08.11.: Leertaste (Marker) und F (Ziel) kamen auf der Karte nie an. Der Fenster-Ring wertet Tasten vorab aus
+# (OnPreviewKeyDown -> AshInvKey) und behält den Fokus; AshInvKey reicht sie bisher nur an Rucksack/Herstellen weiter.
+# Neu: auf dem Reiter Karte (AshTab 4) gehen sie an W_Bigmap.AshKartenTasteK. (Ein erster Versuch mit Fokuswechsel ließ den Fokus
+# ins Leere laufen; „s9n_kartentasten“ nimmt ihn zurück.)
+K_TASTE = """(fn AshKartenTasteK (Name)
+  (if (Utilities|String|EqualExactly(String) Name "F")
+    (CallFunction|ZielSetzenK)
+    (return true)
+    (elif (or (Utilities|String|EqualExactly(String) Name "Space Bar") (Utilities|String|EqualExactly(String) Name "Leertaste"))
+      (CallFunction|MarkerHierK)
+      (return true)
+      (else
+        (return false)))))"""
+R_INVKEY = """(fn AshInvKey (K Shift)
+  (bind h (Class|WInventory|AshOptKey (Variables|W_InventoryHUD|GetW_Inventory) K))
+  (if h
+    (return true)
+    (elif (<= (Variables|Default|GetAshTab) 1)
+      (bind h1 (Class|WInventory|AshKey (Variables|W_InventoryHUD|GetW_Inventory) K Shift))
+      (return h1)
+      (elif (== (Variables|Default|GetAshTab) 4)
+        (bind h2 (Class|WBigmap|AshKartenTasteK :self (Variables|W_InventoryHUD|GetW_Bigmap) :Name K))
+        (return h2)
+        (else
+          (return false))))))"""
+P_RING = "/Game/Ash/UI/W_InventoryHUD"
+
+if ABSCHNITT == "s9n_kartentasten":
+    b = unreal.load_asset(P_BIG)
+    if "FokusK" in [g.get_name() for g in BT.list_graphs(b)]:
+        unreal.BlueprintEditorLibrary.remove_function_graph(b, "FokusK")
+    unreal.get_default_object(b.generated_class()).set_editor_property("is_focusable", False)
+    schreiben(graph_neu(b, "TickK"), K_TICK)
+    graph_neu(b, "AshKartenTasteK", [("Name", "string", True), ("Erledigt", "bool", False)])
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "AshKartenTasteK"), K_TASTE)
+    meine.append(P_BIG)
+    kompilieren(P_BIG)
+    r = unreal.load_asset(P_RING)
+    schreiben(graph_neu(r, "AshInvKey"), R_INVKEY)
+    meine.append(P_RING)
+    kompilieren(P_RING)
+    speichern()
+
+
+# Leertaste auf der Karte = Knopf „Marker setzen (Leertaste)“ (MarkerHierK), nicht die Paket-Funktion ToggleMarker
+K_KEY2 = K_KEY.replace("(CallFunction|ToggleMarker)", "(CallFunction|MarkerHierK)")
+assert K_KEY2.count("MarkerHierK") == 2
+
+if ABSCHNITT == "s9n_taste":
+    b = unreal.load_asset(P_BIG)
+    schreiben(graph_neu(b, "OnKeyDown"), K_KEY2)
+    meine.append(P_BIG)
+    kompilieren(P_BIG)
+    speichern()

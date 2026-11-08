@@ -1,0 +1,22 @@
+[
+ {
+  "key": "O",
+  "action": "/Game/Ash/Core/Input/Player/IA_Emote.IA_Emote",
+  "text": "(Triggers=,Modifiers=,Action=\"/Script/EnhancedInput.InputAction'/Game/Ash/Core/Input/Player/IA_Emote.IA_Emote'\",Key=O,SettingBehavior=InheritSettingsFromAction,PlayerMappableKeySettings=None)"
+ },
+ {
+  "key": "T",
+  "action": "/Game/Ash/Core/Input/Player/IA_UpgradeMode.IA_UpgradeMode",
+  "text": "(Triggers=,Modifiers=,Action=\"/Script/EnhancedInput.InputAction'/Game/Ash/Core/Input/Player/IA_UpgradeMode.IA_UpgradeMode'\",Key=T,SettingBehavior=InheritSettingsFromAction,PlayerMappableKeySettings=None)"
+ },
+ {
+  "key": "Gamepad_DPad_Down",
+  "action": "/Game/Ash/Core/Input/Player/IA_UpgradeMode.IA_UpgradeMode",
+  "text": "(Triggers=,Modifiers=,Action=\"/Script/EnhancedInput.InputAction'/Game/Ash/Core/Input/Player/IA_UpgradeMode.IA_UpgradeMode'\",Key=Gamepad_DPad_Down,SettingBehavior=InheritSettingsFromAction,PlayerMappableKeySettings=None)"
+ },
+ {
+  "key": "Gamepad_DPad_Down",
+  "action": "/Game/Ash/Core/Input/Player/IA_CompanionCall.IA_CompanionCall",
+  "text": "(Triggers=,Modifiers=,Action=\"/Script/EnhancedInput.InputAction'/Game/Ash/Core/Input/Player/IA_CompanionCall.IA_CompanionCall'\",Key=Gamepad_DPad_Down,SettingBehavior=InheritSettingsFromAction,PlayerMappableKeySettings=None)"
+ }
+]

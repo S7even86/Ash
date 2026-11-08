@@ -56,6 +56,11 @@ def amt(i):
 def leer(): return [i for i in range(len(inv.get_editor_property("Inventory"))) if amt(i) == 0 and i not in getattr(unreal, "ash_s", ())][0]
 def holz(): return [i for i in range(len(inv.get_editor_property("Inventory"))) if "Ash_Wood" in inv.get_editor_property("Inventory")[i].export_text() and amt(i) > 3][0]
 def optionen(i): wi.call_method("Toggle Item Options Widget", (i, inv, wi.call_method("Get Slot", (i,))))
+def alle(path): return list(unreal.WidgetLibrary.get_all_widgets_of_class(w, unreal.load_class(None, path + "." + path.rsplit("/", 1)[1] + "_C"), False))
+def shop(): return [x for x in alle("/Game/Ash/UI/W_Shop") if x.is_visible()][0]
+def ware(id_, kauf=True): return [x for x in alle("/Game/Ash/UI/W_Shop_Item") if str(x.get_editor_property("Item ID")) == id_ and x.get_editor_property("Purchase") == kauf and not x.get_editor_property("ImKorb")][0]
+def muenzen(): return sum(amt(i) for i in range(len(inv.get_editor_property("Inventory"))) if '"Cash"' in inv.get_editor_property("Inventory")[i].export_text() or "=Cash," in inv.get_editor_property("Inventory")[i].export_text())
+def leiste(): return hud.get_editor_property("W_PlayerStats").get_editor_property("Hotbar").get_visibility()
 """ % WORLD
 
 # Schritte: ("K", Taste) echte Taste | ("P", Python) Vorbereitung | ("C", Name, Ausdruck) muss True ergeben
@@ -78,10 +83,14 @@ STEPS = [
     ("K", "Enter"), ("P", 'chat = unreal.WidgetLibrary.get_all_widgets_of_class(w, unreal.load_class(None, "/Game/Ash/UI/Chat/W_Chat.W_Chat_C"), False)[0]; chat.get_editor_property("EditableTextBox_0").set_text(unreal.Text("Pruefung"))'),
     ("K", "Enter"), ("C", "Chat-Nachricht wird gesendet und angezeigt", "len(unreal.WidgetLibrary.get_all_widgets_of_class(w, unreal.load_class(None, '/Game/Ash/UI/Chat/W_ChatMsg.W_ChatMsg_C'), False)) > 0"),
     ("K", "Enter"), ("K", "Enter"), ("K", "Tab"), ("C", "Chat ohne Text schließt, Tab geht danach", "offen()"),
-    ("K", "Tab"), ("K", "M"), ("C", "M öffnet die Karte mit Fokus", "offen() and reiter() == 4 and wih.has_keyboard_focus()"),
+    ("K", "Tab"), ("K", "M"), ("C", "M öffnet die Karte mit Fokus", 'offen() and reiter() == 4 and (wih.has_keyboard_focus() or alle("/Game/Ash/UI/W_Bigmap")[0].has_keyboard_focus())'),
+    ("C", "Karte zeigt die Ash-Legende mit 6 Arten", 'all(alle("/Game/Ash/UI/W_Bigmap")[0].get_editor_property(f"L{i}").is_visible() for i in range(6))'),
+    ("P", 'unreal.ash_k = len(unreal.GameplayStatics.get_all_actors_of_class(w, unreal.load_class(None, "/Game/Ash/World/Actors/BP_Checkpoint.BP_Checkpoint_C")))'),
+    ("K", "SpaceBar"), ("C", "Leertaste auf der Karte schaltet den eigenen Marker um", 'len(unreal.GameplayStatics.get_all_actors_of_class(w, unreal.load_class(None, "/Game/Ash/World/Actors/BP_Checkpoint.BP_Checkpoint_C"))) != unreal.ash_k'),
     ("K", "E"), ("C", "E auf der Karte wechselt den Reiter", "reiter() == 0"),
     ("K", "Tab"), ("C", "Tab schließt die Karte", "not offen()"),
     ("K", "P"), ("C", "P öffnet das Pausenmenü", 'sicht("/Game/Ash/UI/Mission/W_PauseMenu")'),
+    ("C", "Pause zeigt das Ash-Band", 'sicht("/Game/Ash/UI/Menus/WBP_AshMenuBand")'),
     ("K", "P"), ("C", "P schließt das Pausenmenü", 'not sicht("/Game/Ash/UI/Mission/W_PauseMenu")'),
     ("K", "C"), ("C", "Spieltaste C (Ducken) kommt an", 'pawn.get_editor_property("character_movement").is_crouching()'),
     ("K", "C"),
@@ -99,9 +108,16 @@ STEPS = [
     ("P", 'goto("AshT_11_Lagerfeuer", 170, -45)'), ("K", "E"), ("C", "Lagerfeuer Platz 11 öffnet", "offen() and lay() == 3"),
     ("K", "Q"), ("C", "Q blättert am Lagerfeuer nicht", "offen() and lay() == 3"), ("K", "Tab"),
     ("P", 'actor("AshT_12_Haendler").call_method("BPI_Interaction_Interact", (pc, 0))'), ("C", "Händler-Fenster offen", 'sicht("/Game/Ash/UI/W_Shop")'),
-    ("P", 'inv.call_method("Add Item or Drop", ("Cash", 60, unreal.Vector(0, 0, 0))); [x for x in unreal.WidgetLibrary.get_all_widgets_of_class(w, unreal.load_class(None, "/Game/Ash/UI/W_Shop_Item.W_Shop_Item_C"), False) if str(x.get_editor_property("Item ID")) == "Ash_Bread" and x.get_editor_property("Purchase")][0].call_method("Select")'),
-    ("C", "Kauf im Händlerfenster (Bread)", "'Ash_Bread' in items()"),
+    ("C", "Schnellleiste im Laden ausgeblendet", "leiste() == unreal.SlateVisibility.HIDDEN"),
+    ("P", 'inv.call_method("Add Item or Drop", ("Cash", 60, unreal.Vector(0, 0, 0))); unreal.ash_c = muenzen(); shop().call_method("InKorbK", (ware("Ash_Bread"),))'),
+    ("C", "Wie viele? bei mehreren möglichen Käufen", 'shop().get_editor_property("WieViele").is_visible()'),
+    ("P", 'shop().get_editor_property("WieVieleSchieber").set_value(2.0); shop().call_method("WahlOkK")'),
+    ("C", "Korb: Brot ×2, Summe −48", 'shop().get_editor_property("KorbListe").get_children_count() == 1 and "48" in str(shop().get_editor_property("KorbSumme").get_text())'),
+    ("P", 'shop().call_method("AbschliessenK")'), ("C", "Handel abschließen: 48 Münzen weniger, Korb leer", "muenzen() == unreal.ash_c - 48 and shop().get_editor_property('KorbListe').get_children_count() == 0 and 'Ash_Bread' in items()"),
+    ("P", 'shop().call_method("KaufSetzenK", (4,)); shop().get_editor_property("KaufSuche").set_text(unreal.Text("Br"))'),
+    ("C", "Filter Nahrung und Suche „Br“: Brot hell, Apfel abgedunkelt", 'ware("Ash_Bread").get_render_opacity() == 1.0 and ware("Ash_Apple").get_render_opacity() < 0.5'),
     ("K", "Tab"), ("C", "Tab schließt den Händler", 'not sicht("/Game/Ash/UI/W_Shop")'),
+    ("C", "Schnellleiste nach dem Laden wieder da", "leiste() != unreal.SlateVisibility.HIDDEN"),
     ("K", "B"), ("C", "B nimmt den Bauplan", 'pawn.get_editor_property("Holdable Actor") and "BuildingPlan" in pawn.get_editor_property("Holdable Actor").get_class().get_name()'),
     ("P", 'unreal.ash_s = (); a = holz(); n = amt(a); e = leer(); unreal.ash_s = (a, e, n); inv.call_method("SERVER Split Stack", (a, inv, -2 - e, inv))'),
     ("C", "Alt-Teilen legt ein Stück ab", "amt(unreal.ash_s[1]) == 1 and amt(unreal.ash_s[0]) == unreal.ash_s[2] - 1"),
