@@ -4,7 +4,7 @@
 # VORBEREITET OHNE EDITOR, UNGEPRÜFT: zuerst „lesen“, dann die Namen in KAESTEN gegen H:/ASH/Saved/u4a_a3 prüfen.
 # Aufruf je Abschnitt (kein Play, Oberfläche Englisch, nur wenn kein anderer Chat im Editor baut):
 #   ue_remote.py "G:/Game/Tools/u4a_a3.py <abschnitt>" --project Ash --timeout 300
-# Abschnitte: lesen | rahmen | knoepfe | tasten | faecher | hud
+# Abschnitte: lesen | rahmen | knoepfe | tasten | faecher | deutsch | hud
 import os
 import re
 import sys
@@ -263,6 +263,57 @@ if A3 == "faecher":
     for bp in (P_SLOT, P_FEUERFACH):
         kompilieren(bp)
     speichern()
+
+
+# ===================== Aufgabe 6b: Fenstertexte deutsch (S7even 08.11. „Ja, deutsch“) =====================
+# Quelle: Tools/ash_tables/ash_ui_strings.csv (Key, de, en). Baum-Texte werden über die Spalte en gefunden und ersetzt.
+# Texte, die ein Graph setzt (Gewicht, Meldungen, „{0} läuft“ …), kommen im Graphen dran; dafür listet „deutsch“
+# englische Zeichenketten aus den gelesenen DSL-Dateien (H:/ASH/Saved/u4a_a3). Gegenstandsnamen bleiben englisch.
+import csv
+DE = {}
+with open("G:/Game/Tools/ash_tables/ash_ui_strings.csv", encoding="utf-8") as f:
+    for z in csv.DictReader(f):
+        DE.setdefault(z["en"].strip().lower(), z["de"])
+DE_EXTRA = {"drop all": "Alles fallenlassen", "sort": "Sortieren", "stack same": "Gleiche stapeln", "repair all": "Alles reparieren",
+            "yes": "Ja", "no": "Nein", "life": "Leben", "stamina": "Ausdauer", "hunger": "Hunger", "temperature": "Temperatur",
+            "poison": "Gift", "damage reduction": "Rüstung", "destroy?": "Zerstören?", "searching inventory": "Durchsuchen …",
+            "click an order to cancel it": "Klick auf einen Auftrag bricht ihn ab", "nearby": "In der Nähe", "storage": "Lager",
+            "workbench": "Werkbank"}   # nur, wo die Tabelle nichts hat; beim Lauf prüfen und in die Tabelle übernehmen
+TASTEN = {"t", "g", "h", "f", "r", "e", "q", "enter", "esc", "shift g", "del", "tab", "10", "+", "−", "-", "0"}
+
+if A3 == "deutsch":
+    for n in ZIELE:
+        p = pfad(n)
+        if not eal.does_asset_exist(p):
+            continue
+        unreal.load_asset(p)
+        neu = 0
+        for name, kl, par, _ in baum(p):
+            if kl != "TextBlock":
+                continue
+            w = w_(p, name)
+            alt = str(w.get_editor_property("text")).strip()
+            k = alt.lower()
+            if not k or k in TASTEN or not re.search("[a-z]", k):
+                continue
+            de = DE_EXTRA.get(k) or DE.get(k)
+            if de:
+                w.set_editor_property("text", unreal.Text(de))
+                neu += 1
+                print(TAG, n, name, repr(alt), "->", repr(de))
+            else:
+                print(TAG, "OHNE ÜBERSETZUNG", n, name, repr(alt))
+        if neu:
+            meine.append(p)
+            kompilieren(p)
+    speichern()
+    # englische Zeichenketten in Graphen (nur melden, der Bau-Chat ersetzt sie im Graphen)
+    ziel = "H:/ASH/Saved/u4a_a3"
+    for d in sorted(os.listdir(ziel)) if os.path.isdir(ziel) else []:
+        if d.endswith(".dsl"):
+            for s in set(re.findall(r'"([A-Za-z][A-Za-z ,.:!?\'/{}0-9-]{2,})"', open(f"{ziel}/{d}", encoding="utf-8").read())):
+                if " " in s or s.lower() in DE or s.lower() in DE_EXTRA:
+                    print(TAG, "GRAPH-TEXT", d, repr(s), "->", repr(DE_EXTRA.get(s.lower()) or DE.get(s.lower(), "?")))
 
 
 # ===================== Aufgabe 7: HUD oben links (§1a, §3a) =====================
