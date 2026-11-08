@@ -129,3 +129,12 @@ S7even (Video 23:52): Beim Verschieben im Rucksack blieb der Stapel oft liegen, 
 - **Falsch:**
   - 36: „Jetzt geht das Teilen per Rechtsklick und Split nicht mehr, da es die geteilten Items auf den gleichen Slot legt.“
   - 38: Abbruch-Meldung der Reparatur: „sieht man noch immer nichts“.
+
+### Behoben am 08.11. nachts (H:\ASH 8c2dc07), Nachtest-Punkt 41
+- **36 (Split im Menü):** Teilen über Rechtsklick › Split legte die Teile sofort wieder auf den alten Stapel. Ursache war das automatische Zusammenlegen gleicher Stapel nach jedem Hinzufügen (U4a, für Alles nehmen). Beim Teilen ist es jetzt gesperrt. Im Play: 30 Wood, Split 10 → 20 bleiben, 10 im freien Fach.
+- **38 (Abbruch-Meldung):** Im Play erscheint „Repair cancelled“ oben rechts über dem Fenster, sobald das Teil während der Reparatur nicht mehr in seinem Fach liegt. Die Meldung ist klein und nach etwa 3 s weg. Rückfrage an S7even, wie das Teil verschoben wurde.
+- **Prüfskript:** 42/42 (dazu Split im Menü).
+
+| Nr | Ort | So geht's | Erwartet |
+|---|---|---|---|
+| 41 | Rucksack | Rechtsklick auf einen Wood-Stapel › Split | Ein Teil des Stapels liegt danach in einem freien Fach, der Rest bleibt |

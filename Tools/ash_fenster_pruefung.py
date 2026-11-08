@@ -117,6 +117,8 @@ STEPS = [
     ("C", "Verschieben auf ein leeres Fach", "amt(unreal.ash_m[0]) == 0 and amt(unreal.ash_m[2]) == unreal.ash_m[1]"),
     ("P", 'a, n, b = unreal.ash_m; unreal.ash_s = (b,); c = leer(); unreal.ash_m = (b, n, c); wi.call_method("Get Slot", (b,)).call_method("Start Split Action"); wi.call_method("Get Slot", (c,)).call_method("Stop Split Action")'),
     ("C", "Gleich noch einmal verschieben (Zieh-Bild aufgeräumt)", "amt(unreal.ash_m[0]) == 0 and amt(unreal.ash_m[2]) == unreal.ash_m[1]"), ("K", "Tab"),
+    ("P", 'unreal.ash_s = (); a = holz(); n = amt(a); unreal.ash_t = (a, n, len([i for i in range(len(inv.get_editor_property("Inventory"))) if "Ash_Wood" in inv.get_editor_property("Inventory")[i].export_text() and amt(i) > 0])); inv.call_method("SERVER Split Item Amount", (a, inv, 2))'),
+    ("C", "Teilen über das Menü legt in ein anderes Fach", 'amt(unreal.ash_t[0]) == unreal.ash_t[1] - 2 and len([i for i in range(len(inv.get_editor_property("Inventory"))) if "Ash_Wood" in inv.get_editor_property("Inventory")[i].export_text() and amt(i) > 0]) == unreal.ash_t[2] + 1'),
 ]
 
 
