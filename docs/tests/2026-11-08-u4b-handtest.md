@@ -1,22 +1,26 @@
-# Handtest U4b Menüs (08.11.)
+# Handtest U4b Menüs (08.11., Stand nach der Nacharbeit)
 
-Ablauf in fester Reihenfolge. Urteile: passt / falsch / später. Punkt 8 braucht zwei Rechner mit Steam. Ladebildschirme erscheinen nur außerhalb des Editor-Play.
+Ablauf in fester Reihenfolge. Urteile: passt / falsch / später. Punkte 8 und 17 brauchen zwei Rechner mit Steam. Ladebildschirme erscheinen nur außerhalb des Editor-Play (gepacktes Spiel oder Standalone). Testkarte: `L_AshTests`, Hof 12 (Händler) und Hof 13 (Karte, Bett).
 
 | Nr. | Ort | So geht's | Erwartet |
 |---|---|---|---|
-| 1 | Start | Spiel starten (Editor-Play auf `L_AshStart` oder gepacktes Spiel). | Ash-Hauptmenü: Band links, Siegelbild driftet langsam, Einträge in Cinzel, unter Weiterspielen „Ort · Datum“, unten rechts Avatar und Name. |
-| 2 | Hauptmenü | ↑ und ↓ drücken, mit der Maus über die Einträge fahren, dann Esc. | Auswahl wechselt weich (Raute, Linie, Gold). Esc öffnet die Rückfrage „Beenden“ im Fensterkasten; Esc schließt sie. |
-| 3 | Einstellungen | Hauptmenü → Einstellungen. Q und E durch die Reiter, unter Spiel bei HUD-Dichte → drücken, dann F. | Sieben Reiter; Erklärung rechts mit „Standard: …“; → ändert den Wert, F setzt die Seite zurück; Grafik zeigt die Paket-Seite in Ash-Zeilen; Über zeigt die Schriften. |
-| 4 | Neustart | Einen Wert unter Spiel ändern, Spiel ganz beenden, neu starten, Einstellungen öffnen. | Der geänderte Wert steht noch. |
-| 5 | Laden | Hauptmenü → Laden. ↑ ↓, dann Entf, dann Esc. | Liste neueste zuerst, rechts Bild und Werte; Entf fragt nach; Esc schließt. |
-| 6 | Neues Spiel | Hauptmenü → Neues Spiel. | Eine neue „Welt N“ startet in `L_AshWorld`; im gepackten Spiel Ladebild mit deutschem Tipp und goldenem Drehzeichen. |
-| 7 | Koop | Hauptmenü → Koop beitreten. Q/E, R, Tab. | Kästen Beitreten (Freunde, Offene Welten, Code) und Eigene Welt; Tab öffnet die Steam-Einladung. |
-| 8 | Zwei Rechner | Host: Koop → Eigene Welt → Start. Gast: Steam-Freunde → „Spiel beitreten“. Gast verlässt die Welt und tritt neu bei. | Beide stehen in der Welt; der Gast kommt wieder hinein. |
+| 1 | Spielstart | Spiel starten (gepackt oder Standalone). | Ladebild füllt den Schirm, unten ein weicher dunkler Verlauf mit deutschem Tipp, unten rechts das Siegel dreht sich. Keine Engine-Meldung oben links. Danach das Ash-Hauptmenü. |
+| 2 | Hauptmenü | Mit der Maus über die Einträge fahren und klicken. | Band links, Siegelbild driftet langsam, Einträge in Cinzel, unter „Weiterspielen“ Ort und Datum. Keine Tasten-Kästchen. Unten rechts dein Steam-Bild und Steam-Name. |
+| 3 | Einstellungen | Hauptmenü → Einstellungen, Reiter durchklicken, unter „Spiel“ einen Wert ändern. | Sieben Reiter, deutsche Zeilen, Erklärung rechts mit „Standard: …“; „Über“ zeigt die Namensnennungen. |
+| 4 | Neustart | Spiel ganz beenden, neu starten, Einstellungen öffnen. | Der geänderte Wert steht noch. |
+| 5 | Laden | Hauptmenü → Laden, einen Stand anklicken, dann Löschen. | Liste neueste zuerst, rechts Bild, Tag, Uhrzeit, Spielzeit, Gruppe; Löschen fragt im Fensterkasten nach. |
+| 6 | Neues Spiel | Hauptmenü → Neues Spiel (allein). | Kein 5-s-Countdown; Ladebild mit Tipp und Siegel; „Welt N“ startet in `L_AshWorld`. |
+| 7 | Koop-Fenster | Hauptmenü → Koop. | Beitreten (Freunde, Einladungen an dich, Code mit Passwort) und Eigene Welt (Weltname, Spieler 2–4, Nur Freunde, Passwort, Tageslänge). |
+| 8 | Zwei Rechner | Host: Koop → Eigene Welt → Start. Gast: über die Steam-Einladung beitreten. Im „Lager vor dem Aufbruch“ beide „Bereit“, Host „Aufbrechen“. Danach Host: Gast mit dem goldenen × entfernen; Gast tritt neu bei. | Über jeder Figur Steam-Bild und Steam-Name, Bereit-Schild am richtigen Platz; „Aufbruch in 5“, beide stehen in der Welt. × fragt nach, der Gast landet im Hauptmenü und kommt wieder hinein. |
 | 9 | Pause | In der Welt P drücken (Host und Gast). | Ash-Pause mit Gruppe „2 von 4“; beim Gast sind Speichern und Laden gedimmt mit „nur der Host“. |
-| 10 | Pause | Host: Speichern wählen. | Zeile darunter „gespeichert · Uhrzeit“. |
-| 11 | Pause | Hilfe wählen; ↑ ↓ Bereiche, ← → Seiten, Esc. | Hilfe-Fenster mit neun Bereichen; Seite „x von y“; Esc schließt. |
-| 12 | Pause | Hauptmenü wählen, dann Enter. | Rückfrage mit Hinweis „Die Welt endet damit für alle Mitspieler“; danach Hauptmenü. |
-| 13 | Hauptmenü | Weiterspielen. | Der eben gespeicherte Stand lädt. |
-| 14 | Welt | M drücken, auf der Karte doppelklicken, M. | Karte im Pergament-Ton mit Tasten-Kasten; Doppelklick setzt einen Marker; M schließt. Schild Hof 13 „Karte“. |
-| 15 | Hof 12 | Am Trader E gedrückt halten, ein Bread kaufen. | Fenster „Kaufen / Verkaufen“ mit Münzen; die Münzen sinken, Bread liegt im Rucksack. |
-| 16 | Bauen | Kostenzeile und Leben am Hammer. | Später (wartet auf U3b). |
+| 10 | Hof 13 | Host: an das Bett (Bed) gehen, P → Speichern. | Zeile darunter „zuletzt hh:mm“; ohne Bett oder Dorf ist Speichern gedimmt mit Grund. |
+| 11 | Pause | Hilfe wählen, Bereiche und Seiten durchklicken. | Hilfe-Fenster mit neun Bereichen und Bild je Seite. |
+| 12 | Pause | Hauptmenü wählen und bestätigen. | Rückfrage „Die Welt endet damit für alle Mitspieler“; Ladebild; Hauptmenü ohne Siegel-Rest. |
+| 13 | Hauptmenü | Weiterspielen. | Gleicher Ort und gleiches Inventar wie beim Speichern. |
+| 14 | Hof 13 | M drücken. Auf einen Punkt der Karte klicken, F drücken, dann Leertaste. Mit dem Mausrad zoomen. | Große Karte mit Legende (sechs Arten mit Häkchen) und Maßstab; der gewählte Punkt zeigt die Entfernung; F setzt das Ziel; Leertaste setzt deinen Marker an deinem Ort; nach einem Tod liegt das Grab sichtbar über dem Marker. Zu zweit: Mitspieler grün mit Namen. |
+| 15 | Hof 12 | Die Münzen (Cash, 60) vor dem Trader vom Boden aufheben. Am Trader „Bertold“ E gedrückt halten. | Bertold dreht sich zu dir und schaut gerade in die Kamera. Laden: oben „Bertold · Wegstation · kauft und verkauft“, darunter Kaufen · Korb · Verkaufen im Ash-Rahmen; Fächer wie im Rucksack, Kaufpreis rot „−“, Verkaufspreis grün „+“, Ash-Münze. Schnellleiste und Rauten sind ausgeblendet. |
+| 16 | Hof 12 | Im Laden unter Kaufen auf Apple klicken, im Kasten „Wie viele?“ den Schieber auf 3 stellen, „In den Korb“. Unter Verkaufen auf Torch klicken. Dann Enter. | Korb: „Apple ×3 (je 4) −18“ und „Torch ×1 +5“, Summe −13, „Deine Münzen danach“ stimmt. Nach Enter ist der Korb leer, die Münzen unter Verkaufen entsprechen „danach“, 12 Apple liegen im Rucksack. Entf leert den Korb ohne Handel. |
+| 17 | Hof 12 | Zu zweit: der Gast handelt wie in Punkt 16. | Beim Gast stimmen Münzen und Rucksack, beim Host ändert sich nichts. |
+| 18 | Hof 12 | Im Laden über Kaufen das Symbol Food wählen und „Br“ ins Suchfeld tippen; über Verkaufen „Tor“ tippen. Laden mit Tab schließen. | Nur Bread bzw. Torch bleiben hell, der Rest ist abgedunkelt. Nach dem Schließen sind Schnellleiste und Rauten wieder da. |
+| 19 | Welt | O, T und am Gamepad Steuerkreuz unten drücken. | Nichts passiert (Emote, Aufwertmodus und Begleiter sind vorerst aus der Eingabe genommen). |
+| 20 | Bauen | Kostenzeile und Leben am Hammer. | Später (wartet auf U3b). |

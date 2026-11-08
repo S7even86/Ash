@@ -15,6 +15,8 @@ Sichtung für S7evens Freigabe am Schluss. Gelöscht ist noch nichts. Jede Datei
 | 4 | Fallschirm-Klang und -Bilder ohne Verwender | `T_Parachute`, `T_Parachute_Normal`, `WAV_ParachuteLoop_01`, `WAV_ParachuteStart` | ja | niemand |
 | 5 | Test-Spielstände vom 08.11. (U4b Schritt 4 und Nacharbeit) | Dateien `SAVE_C4DA4D…`, `SAVE_F01EF…`, `SAVE_67278F…` ohne Eintrag (UMPS löschte nur den Eintrag); `SAVE_D1505…` „Welt 4“ mit Eintrag; Eintrag „Welt 3“ (`SAVE_4217F5…`) ohne Datei | nein (Saved) | Laufzeitdaten |
 | 6 | Alter Spielstand, der auf `L_Demo` zeigt (Eintrag vom 05.11.) | Eintrag „My New Save 849422“ in `SAVE_LocalData` | nein (Saved) | Laufzeitdaten; im Lade-Fenster löschbar |
+| 7 | Zweite Währung (nur wenn S7even „Cash bleibt“ sagt, Frage C16) | Zeile `Ash_Coins` in `DT_ItemData`, Anzeige in `W_Inventory`, Testkiste `BP_AshTestKiste_2_Rohstoffe_1` | ja | Händler, Lagerfeuer und Beute nutzen `Cash` |
+| 8 | Händler-Proben im Testkarten-Spielstand (08.11. abends) | `DefaultServerSave` von `L_AshTests`: Münzen, Brot, Äpfel, Marker und Grab aus den Proben | nein (Saved) | Laufzeitdaten; die Fensterprüfung lädt ihren eigenen festen Stand |
 
 ## Nicht löschen, weil noch verwendet
 - **`T_Demo_Template`**: `BFL_Ash.GetLevelSaveImage` nimmt es als Bild für `L_AshTests`. Erst ein Ash-Bild einsetzen, dann löschen.
