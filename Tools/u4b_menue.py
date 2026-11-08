@@ -7852,3 +7852,51 @@ if ABSCHNITT == "korb_zeile":
     meine.append(bi)
     kompilieren(bi)
     speichern()
+
+
+
+# ===================== Inventar-Meldungen deutsch und kurz (Überwacher 08.11.: „−1 Wood“ statt „Removed 1x Wood from your Inventory“) =====================
+# Nur die Text-Pins der Paket-Meldungen in BPC_PlayerInventoryComponent (Add Item, Remove Item, Add Or Drop Item); Spielnamen bleiben englisch.
+MELDUNG_TEXTE = {"Item Removed": "Rucksack", "Item Obtained": "Rucksack", "Removed ": "−", "Added ": "+", "x ": " ", "x of ": " ",
+                 " from your Inventory": "", " to your inventory": "", "Inventory Full (Items Partially Added)": "Rucksack voll, nur ein Teil aufgenommen",
+                 "Inventory Full!": "Rucksack voll", "No items were added to your inventory": "Nichts aufgenommen",
+                 "Crafting Failed": "Herstellen nicht möglich", "You need at least 1 free slot for your new crafted item": "Der Rucksack braucht einen freien Platz.",
+                 "Purchase Failed": "Handel nicht möglich", "You need at least 1 free slot to purchase this item": "Der Rucksack braucht einen freien Platz.",
+                 "You need at least 1 free slot to sell this item": "Der Rucksack braucht einen freien Platz.", "Cannot remove armor": "Ablegen nicht möglich",
+                 "There are items in the armor slots or no space for removal,": "Im Rüstungsteil liegt noch etwas, oder der Rucksack ist voll."}
+
+if ABSCHNITT == "meldungen":
+    bp = "/Game/Ash/Core/Components/BPC_PlayerInventoryComponent"
+    b = unreal.load_asset(bp)
+    n = 0
+    for gn in ("Add Item", "Remove Item", "Add Or Drop Item", "Craft Item", "Purchase Item", "Sell Item", "EventGraph"):
+        g = BT.get_graph(b, gn)
+        for ni in BT.get_node_infos(BT.find_nodes(g, "")):
+            t = str(ni.type_id)
+            if not ("Append" in t or "AddNotification" in t):
+                continue
+            for p in ni.input_pins:
+                if p.connected_pins:
+                    continue
+                v = BT.get_pin_value(p.pin_id)
+                if v in MELDUNG_TEXTE:
+                    BT.set_pin_value(p.pin_id, MELDUNG_TEXTE[v])
+                    n += 1
+    print(TAG, "Meldungstexte ersetzt", n)
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
+
+
+
+# ===================== Tastenhinweis „Back“ → „Zurück“ (Überwacher 08.11., Feuer-Fenster; Hinweise gelten für den ganzen Fenster-Ring) =====================
+if ABSCHNITT == "hinweis_zurueck":
+    bp = "/Game/Ash/UI/W_Inventory"
+    unreal.load_asset(bp)
+    w = w_(bp, "W_InputHelp_3")
+    assert str(w.get_editor_property("Info")) in ("Back", "Zurück"), w.get_editor_property("Info")
+    w.set_editor_property("Info", unreal.Text("Zurück"))
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
+    print(TAG, "Hinweis", w_(bp, "W_InputHelp_3").get_editor_property("Info"))
