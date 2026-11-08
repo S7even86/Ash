@@ -37,6 +37,8 @@ Kein Blueprint unter `Ash/Content/Ash` verweist auf den Musikmanager oder die ES
 
 **Hörseite:** `G:\AshLager\Hoerprobe\index.html` zeigt alle ausgelesenen Stücke mit Urteils-Knöpfen. Sie bleibt lokal, weil die Musik Lizenzware ist. Neu erzeugen: `python -X utf8 Tools/hoerprobe.py --pruefen`.
 
+**Menü-Klänge (08.11.):** `G:\AshLager\Hoerprobe\Menue\index.html`, je Handlung (Öffnen, Schließen, Klick, Überfahren, Kauf, Fehler, Reiter) der jetzige Klang plus drei Vorschläge und der ganze Fundus (Ultimate UI & Menus SFX, Free Game Sound Effects, Holzkiste, Ash-Grundpaket, Engine). Auswahl bleibt im Browser, „Auswahl kopieren“ gibt den Text für den Chat. Neu erzeugen: `python -X utf8 Tools/menue_klaenge.py`.
+
 Am 01.11. neu ins Lager geholt:
 
 | Paket | Lager-Ordner | Hersteller | Lizenz | Stücke | Laufzeit |
