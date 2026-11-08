@@ -3158,3 +3158,45 @@ if ABSCHNITT == "s9_karte":   # W_Bigmap in Ash-Optik: Pergament-Ton, dunkler Ra
     meine.append(bp)
     kompilieren(bp)
     speichern()
+
+SHOP_TEXTE = {"Remaining Balance {cash}$": "Deine Münzen: {cash}", "CLICK TO SELL": "Klick: verkaufen", "CLICK TO PURCHASE": "Klick: kaufen",
+              "+$ {price}": "+{price} Münzen", "$ {price}": "{price} Münzen"}
+
+if ABSCHNITT == "s10_haendler":   # Händler: Ash-Münzen statt $, deutsche Texte, Ash-Schriften (Logik unverändert)
+    import re
+    for p in ("/Game/Ash/UI/W_Shop", "/Game/Ash/UI/W_Shop_Item"):
+        b = unreal.load_asset(p)
+        for g in BT.list_graphs(b):
+            for ni in BT.get_node_infos(BT.find_nodes(g, "")):
+                for pin in ni.input_pins:
+                    v = str(getattr(pin, "value", "") or "")
+                    m = re.search(r'NSLOCTEXT\("([^"]*)", "([^"]*)", "(.*)"\)$', v)
+                    if m and m.group(3) in SHOP_TEXTE:
+                        neu = f'NSLOCTEXT("{m.group(1)}", "{m.group(2)}", "{SHOP_TEXTE[m.group(3)]}")'
+                        BT.set_pin_value(pin.pin_id, neu)
+                        print(TAG, "Text", p.rsplit("/", 1)[1], m.group(3), "->", SHOP_TEXTE[m.group(3)])
+        meine.append(p)
+    bp = "/Game/Ash/UI/W_Shop"
+    for n, t in (("SellText", "Verkaufen"), ("SellText_1", "Kaufen"), ("TextBlock_155", "Händler")):
+        w = w_(bp, n)
+        w.set_editor_property("text", unreal.Text(t))
+        w.set_editor_property("font", font("F_AshCinzel", "Medium", 18 if n != "TextBlock_155" else 24, 120))
+        w.set_editor_property("text_transform_policy", unreal.TextTransformPolicy.TO_UPPER)
+        w.set_editor_property("color_and_opacity", unreal.SlateColor(specified_color=lin("#E6C784")))
+    for n in ("SellHeader", "SellHeader_1", "Border_368"):   # farbige Paket-Leisten -> Ash-Dunkel mit Goldrand
+        w_(bp, n).set_editor_property("background", brush(draw="ROUNDED_BOX", tint=lin("#0E0C0B", 0.88), outline=(1, KNOPF_RAND)))
+        w_(bp, n).set_editor_property("brush_color", lin("#FFFFFF"))
+    bal = w_(bp, "Balance")
+    bal.set_editor_property("font", font("F_AshOswald", "Regular", 15, 60))
+    bal.set_editor_property("color_and_opacity", unreal.SlateColor(specified_color=HELL))
+    bi = "/Game/Ash/UI/W_Shop_Item"
+    unreal.load_asset(bi)
+    w_(bi, "ItemName").set_editor_property("font", font("F_AshSourceSans", "Regular", 15))
+    tp = w_(bi, "TextPrice")
+    tp.set_editor_property("font", font("F_AshOswald", "Regular", 15))
+    tp.set_editor_property("color_and_opacity", unreal.SlateColor(specified_color=HELL))
+    for n in ("TextBlock_194", "TextBlock_274"):
+        w_(bi, n).set_editor_property("font", font("F_AshSourceSans", "Regular", 12))
+    for p in ("/Game/Ash/UI/W_Shop", "/Game/Ash/UI/W_Shop_Item"):
+        kompilieren(p)
+    speichern()
