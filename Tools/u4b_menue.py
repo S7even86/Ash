@@ -7100,3 +7100,214 @@ if ABSCHNITT == "s9n_taste":
     meine.append(P_BIG)
     kompilieren(P_BIG)
     speichern()
+
+
+# ===================== Währung Kupfer · Silber · Gold (S7even 08.11. abends) =====================
+# „Ich will die alte Währung nicht, muss auf Gold und Silber geändert werden“, Stufen Kupfer, Silber, Gold (100 Kupfer = 1 Silber,
+# 100 Silber = 1 Gold). Intern bleibt ein Wert in Kupfer (Gegenstand „Cash“, Preise in Kupfer). WBP_AshBetrag ist die einzige Stelle,
+# die den Wert in Stufen zerlegt und zeigt; die Münze ist das Ash-Liniensymbol, je Stufe eingefärbt.
+P_BETRAG = f"{MENUS}/WBP_AshBetrag"
+MUENZ_FARBE = {"G": "#E2B54A", "S": "#C9CDD3", "K": "#C27A4A"}
+VBT = "Variables|WBP_AshBetrag|Get"
+TOENE = {1: "(R=1.000000,G=0.300015,B=0.270164,A=1.000000)", 2: "(R=0.099711,G=0.500000,B=0.094285,A=1.000000)",
+         3: "(R=0.791298,G=0.571125,B=0.226966,A=1.000000)", 0: "(R=0.838799,G=0.775822,B=0.644480,A=1.000000)"}
+
+
+def _farbe_setzen(ton):
+    return "\n".join(f"""      (Class|Text|SetColorandOpacity :self ({VBT}{t}) :ColorAndOpacity (Utilities|Struct|MakeSlateColor :SpecifiedColor "{TOENE[ton]}" :ColorUseRule "UseColor_Specified"))"""
+                     for t in ("Zeichen", "G_T", "S_T", "K_T"))
+
+
+B_FARBE = "(fn FarbeK (Ton)\n" + "".join(f"""  (if (== Ton {t})
+{_farbe_setzen(t)})
+""" for t in (0, 1, 2, 3)) + ")"
+B_SETZE = f"""(fn SetzeK (Wert Plus Ton)
+  (bind a (select (< Wert 0) (* Wert -1) Wert))
+  (bind g (/ a 10000))
+  (bind s (- (/ a 100) (* g 100)))
+  (bind k (- a (* (/ a 100) 100)))
+  (Widget|SetText(Text) ({VBT}Zeichen) (Utilities|Text|ToText(String) (select (< Wert 0) "−" (select (> Wert 0) (select Plus "+" "") ""))))
+  (Widget|SetText(Text) ({VBT}G_T) (Utilities|Text|ToText(String) (Utilities|String|ToString(Integer) g)))
+  (Widget|SetText(Text) ({VBT}S_T) (Utilities|Text|ToText(String) (Utilities|String|ToString(Integer) s)))
+  (Widget|SetText(Text) ({VBT}K_T) (Utilities|Text|ToText(String) (Utilities|String|ToString(Integer) k)))
+  (if (> g 0)
+    (Widget|SetVisibility ({VBT}G) "SelfHitTestInvisible")
+    (else
+      (Widget|SetVisibility ({VBT}G) "Collapsed")))
+  (if (> s 0)
+    (Widget|SetVisibility ({VBT}S) "SelfHitTestInvisible")
+    (else
+      (Widget|SetVisibility ({VBT}S) "Collapsed")))
+  (if (or (> k 0) (== a 0))
+    (Widget|SetVisibility ({VBT}K) "SelfHitTestInvisible")
+    (else
+      (Widget|SetVisibility ({VBT}K) "Collapsed")))
+  (CallFunction|FarbeK :Ton Ton))"""
+B_PRE = """(event UserInterface|EventPreConstruct (IsDesignTime)
+  (CallFunction|SetzeK :Wert 12345 :Plus false :Ton 0))"""
+
+
+def betrag_setzen(ziel, wert, plus, ton):
+    return f"(Class|WBPAshBetrag|SetzeK :self {ziel} :Wert {wert} :Plus {plus} :Ton {ton})"
+
+
+I_FACH3 = f"""(fn FachK ()
+  (Widget|SetVisibility ({VI}HorizontalBox_46) "Collapsed")
+  (Widget|RemovefromParent ({VI}TextBlock_194))
+  (Widget|SetVisibility ({VI}Fach) "HitTestInvisible")
+  (bind (gueltig daten) (InventorySystem|GetItemDatafromID (Variables|Default|GetItemID)))
+  (bind (dn dd dm dt ikon) (Utilities|Struct|BreakSInventoryItemData daten))
+  (Appearance|SetBrushFromSoftTexture ({VI}FachBild) ikon)
+  {betrag_setzen(f"({VI}FachBetrag)", "(select (Variables|Default|GetPurchase) (* (Variables|Default|GetPrice) -1) (Variables|Default|GetPrice))", "true", "(select (Variables|Default|GetPurchase) 1 2)")}
+  (if (> (Variables|Default|GetAmount) 1)
+    (Widget|SetText(Text) ({VI}FachMenge) (Utilities|Text|ToText(String) (Utilities|String|Append "×" (Utilities|String|ToString(Integer) (Variables|Default|GetAmount)))))
+    (else
+      (Widget|SetText(Text) ({VI}FachMenge) (Utilities|Text|ToText(String) "")))))"""
+I_POSTEN3 = f"""(fn PostenAnzeigeK ()
+  (bind (gueltig daten) (InventorySystem|GetItemDatafromID (Variables|Default|GetItemID)))
+  (bind dn (Utilities|Struct|BreakSInventoryItemData daten))
+  (bind n (Utilities|String|Append (Utilities|String|ToString(Name) dn) (Utilities|String|Append " ×" (Utilities|String|ToString(Integer) (Variables|Default|GetAnzahl)))))
+  (if (> (Variables|Default|GetAmount) 1)
+    (Widget|SetText(Text) ({VI}ItemName) (Utilities|Text|ToText(String) (Utilities|String|Append n (Utilities|String|Append " (je " (Utilities|String|Append (Utilities|String|ToString(Integer) (Variables|Default|GetAmount)) ")")))))
+    (else
+      (Widget|SetText(Text) ({VI}ItemName) (Utilities|Text|ToText(String) n))))
+  {betrag_setzen(f"({VI}ZeileBetrag)", "(select (Variables|Default|GetPurchase) (* (Variables|Default|GetPrice) -1) (Variables|Default|GetPrice))", "true", "(select (Variables|Default|GetPurchase) 1 2)")})"""
+S_ZEIGEN5 = f"""(fn KorbZeigenK ()
+  (Variables|Default|SetSumme 0)
+  (bind kl ({VS}KorbListe))
+  (for i (range (Widget|Panel|GetChildrenCount kl))
+    (bind p (Utilities|Casting|CastToW_Shop_Item :Object (Widget|Panel|GetChildAt kl i))
+      (:then
+        (Variables|Default|SetSumme (+ (Variables|Default|GetSumme) (select (Class|WShopItem|GetPurchase :self p) (* (Class|WShopItem|GetPrice :self p) -1) (Class|WShopItem|GetPrice :self p)))))
+      (:CastFailed)))
+  (bind su (Variables|Default|GetSumme))
+  {betrag_setzen(f"({VS}SummeBetrag)", "su", "true", "(select (< su 0) 1 (select (> su 0) 2 0))")}
+  {betrag_setzen(f"({VS}DanachBetrag)", f"(+ {S_MUENZEN} su)", "false", "0")}
+  (Widget|SetText(Text) ({VS}KorbGrund) (Utilities|Text|ToText(String) ""))
+  (Widget|SetText(Text) ({VS}VerkaufInfo) (Utilities|Text|ToText(String) (Utilities|String|Append "Gewicht " (Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Float|Round (Class|BPCMasterInventoryComponent|GetWeight :self {S_INV}))) (Utilities|String|Append " / " (Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Float|Round (Class|BPCMasterInventoryComponent|GetMaximumWeight :self {S_INV}))) " kg"))))))
+  {betrag_setzen(f"({VS}VerkaufBetrag)", S_MUENZEN, "false", "3")})"""
+INV_BETRAG = f"""(fn AshBetragK ()
+  {betrag_setzen("(Variables|W_Inventory|GetAshBetrag)", '(Default|FindItemAmount (Class|BFLShortcuts|GetInventoryComponent (Game|GetPlayerController 0)) "Cash")', "false", "3")})"""
+
+
+def betrag_einsetzen(bp, name, parent, idx=-1):
+    if not w_(bp, name):
+        add(bp, f"{bp_pfad(P_BETRAG)}_C", name, parent, idx)
+    reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{name}"), bIsVariable=True)
+    return w_(bp, name)
+
+
+def kette_einhaengen(g, nach_typ, nach_ziel, fn):
+    """Ruft fn direkt nach dem Knoten nach_typ auf, dessen Ziel-Pin am Getter nach_ziel hängt (Kette wird umgesteckt)."""
+    infos = BT.get_node_infos(BT.find_nodes(g, ""))
+    if any(str(n.type_id).endswith("|" + fn) for n in infos):
+        return "schon da"
+    pfad = {str(n.node): n for n in infos}
+    treffer = []
+    for n in infos:
+        if str(n.type_id) != nach_typ:
+            continue
+        for p_ in n.input_pins:
+            for c in p_.connected_pins:
+                q = pfad.get(str(c.node))
+                if q is not None and str(q.type_id).endswith(nach_ziel):
+                    treffer.append(n)
+    assert len(treffer) == 1, len(treffer)
+    then = next(p_ for p_ in treffer[0].output_pins if str(p_.name) == "then")
+    alt = list(then.connected_pins)
+    ids = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(g, fn)]
+    neu = BT.get_node_infos([BT.create_node(g, [i for i in ids if i.endswith("|" + fn)][0], unreal.IntPoint(0, 900))])[0]
+    BT.connect_pins(then.pin_id, next(p_ for p_ in neu.input_pins if str(p_.name) == "execute").pin_id)
+    if alt:
+        BT.connect_pins(next(p_ for p_ in neu.output_pins if str(p_.name) == "then").pin_id, alt[0])
+    return "eingehängt"
+
+
+if ABSCHNITT == "w_betrag":
+    bp = P_BETRAG
+    if not unreal.EditorAssetLibrary.does_asset_exist(bp):
+        neues_wbp(bp)
+    unreal.load_asset(bp)
+    if not w_(bp, "Wurzel"):
+        add(bp, C["HorizontalBox"], "Wurzel")
+        z = add(bp, C["TextBlock"], "Zeichen", "Wurzel")
+        slot(z, v="CENTER")
+        for st in ("G", "S", "K"):
+            hb = add(bp, C["HorizontalBox"], st, "Wurzel")
+            slot(hb, pad=(0, 0, 6, 0), v="CENTER")
+            t = add(bp, C["TextBlock"], f"{st}_T", st)
+            slot(t, v="CENTER")
+            im = add(bp, C["Image"], f"{st}_I", st)
+            slot(im, pad=(3, 0, 0, 0), v="CENTER")
+    for t in ("Zeichen", "G_T", "S_T", "K_T"):
+        text(w_(bp, t), "", font("F_AshOswald", "Regular", 15), lin("#ECE4D2"))
+    for st in ("G", "S", "K"):
+        image(w_(bp, f"{st}_I"), brush(MUENZE, (14, 14)), lin(MUENZ_FARBE[st]))
+    for n in ("Zeichen", "G", "S", "K", "G_T", "S_T", "K_T"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    b = unreal.load_asset(bp)
+    graph_neu(b, "FarbeK", [("Ton", "int", True)])
+    graph_neu(b, "SetzeK", [("Wert", "int", True), ("Plus", "bool", True), ("Ton", "int", True)])
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "FarbeK"), B_FARBE)
+    schreiben(BT.get_graph(b, "SetzeK"), B_SETZE)
+    eg = BT.get_graph(b, "EventGraph")
+    if "SetzeK" not in str(BT.read_graph_dsl(eg)):
+        schreiben(eg, B_PRE)
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
+
+if ABSCHNITT == "w_einbau":
+    # Händler-Eintrag: Fach und Korb-Posten
+    bi = P_SHOPI
+    unreal.load_asset(bi)
+    betrag_einsetzen(bi, "FachBetrag", "FachPreisZeile", 0)
+    betrag_einsetzen(bi, "ZeileBetrag", "HorizontalBox_46")
+    for n in ("FachPreis", "FachMuenze", "TextPrice", "ZeileMuenze"):
+        w_(bi, n).set_editor_property("visibility", unreal.SlateVisibility.COLLAPSED)
+    b_i = unreal.load_asset(bi)
+    schreiben(graph_neu(b_i, "FachK"), I_FACH3)
+    schreiben(graph_neu(b_i, "PostenAnzeigeK"), I_POSTEN3)
+    meine.append(bi)
+    kompilieren(bi)
+    # Laden: Summe, danach, Münzen unter dem Rucksack
+    bp = P_SHOP
+    unreal.load_asset(bp)
+    for zeile, label, txt, bname in (("SummeZeile", "KorbSumme", "Summe:", "SummeBetrag"), ("DanachZeile", "KorbDanach", "Deine Münzen danach:", "DanachBetrag")):
+        if not w_(bp, zeile):
+            idx = [x[0] for x in baum(bp) if x[2] == "KorbInnen"].index(label) if False else -1
+            add(bp, C["HorizontalBox"], zeile, "KorbInnen", 1 if zeile == "SummeZeile" else 2)
+            reg("MoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{label}"),
+                newParent=ref(f"{bp_pfad(bp)}:WidgetTree.{zeile}"), childIndex=0)
+        slot(w_(bp, zeile), pad=(0, 6, 0, 0))
+        w_(bp, label).set_editor_property("text", unreal.Text(txt))
+        slot(w_(bp, label), pad=(0, 0, 8, 0), v="CENTER")
+        betrag_einsetzen(bp, bname, zeile)
+        slot(w_(bp, bname), v="CENTER")
+    betrag_einsetzen(bp, "VerkaufBetrag", "VerkaufFuss")
+    slot(w_(bp, "VerkaufBetrag"), v="CENTER")
+    for n in ("VerkaufMuenzen", "VerkaufMuenze"):
+        w_(bp, n).set_editor_property("visibility", unreal.SlateVisibility.COLLAPSED)
+    b = unreal.load_asset(bp)
+    schreiben(graph_neu(b, "KorbZeigenK"), S_ZEIGEN5)
+    if "BetragK" in [g.get_name() for g in BT.list_graphs(b)]:
+        unreal.BlueprintEditorLibrary.remove_function_graph(b, "BetragK")   # Anzeige läuft jetzt nur über WBP_AshBetrag
+    meine.append(bp)
+    kompilieren(bp)
+    # Rucksack-Fenster: Münzzeile
+    pi = "/Game/Ash/UI/W_Inventory"
+    unreal.load_asset(pi)
+    betrag_einsetzen(pi, "AshBetrag", "AshWeightRow")
+    slot(w_(pi, "AshBetrag"), pad=(8, 0, 0, 0), v="CENTER")
+    for n in ("AshCoins", "AshCoinIcon"):
+        w_(pi, n).set_editor_property("visibility", unreal.SlateVisibility.COLLAPSED)
+    bi2 = unreal.load_asset(pi)
+    graph_neu(bi2, "AshBetragK")
+    BT.compile_blueprint(bi2, True)
+    schreiben(BT.get_graph(bi2, "AshBetragK"), INV_BETRAG)
+    BT.compile_blueprint(bi2, True)
+    print(TAG, "Rucksack", kette_einhaengen(BT.get_graph(bi2, "AshIngTick"), "Widget|SetText(Text)", "|GetAshCoins", "AshBetragK"))
+    meine.append(pi)
+    kompilieren(pi)
+    speichern()
