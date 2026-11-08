@@ -149,3 +149,6 @@ S7even (Video 23:52): Beim Verschieben im Rucksack blieb der Stapel oft liegen, 
 | Nr | Ort | So geht's | Erwartet |
 |---|---|---|---|
 | 42 | Rucksack | Rechtsklick auf einen Wood-Stapel › Split | Teil liegt in einem freien Rucksackfach, nicht in der Leiste |
+
+## Ergebnis S7even, fünfte Runde (08.11. nachts)
+- 42 passt (Split im Menü). Offen bleibt nur 38 (Abbruch-Meldung, Rückfrage).
