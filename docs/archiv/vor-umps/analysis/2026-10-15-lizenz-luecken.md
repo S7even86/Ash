@@ -4,7 +4,7 @@ Stand: 15.10.2026 · nur gelesen, nichts geändert, kein Editor, kein Internet �
 
 Regel von S7even (13.10.): jetzt alles benutzen, Lizenzen gesammelt vor dem Release klären. Diese Datei ist die Sammelliste dafür.
 
-**Quellen:** `docs/reference/lager-lizenzen.md` (Lizenzliste, im Folgenden „Liste“), `docs/reference/vendor-migrationen.md`, `docs/asset-inventory.md` §9 („Fab-Pakete im Projekt“), Fab-Export `docs/fab-library/fab_library_2026-10-06.csv`, Ordner `Ash/Content/` und `Ash/Content/Vendor/`.
+**Quellen:** `docs/reference/lager-lizenzen.md` (Lizenzliste, im Folgenden „Liste“), `docs/reference/vendor-migrationen.md`, `docs/reference/asset-inventory.md` §9 („Fab-Pakete im Projekt“), Fab-Export `docs/fab-library/fab_library_2026-10-06.csv`, Ordner `Ash/Content/` und `Ash/Content/Vendor/`.
 **Nutzungsprüfung (grob):** `.uasset` lassen sich nicht durchsuchen. Geprüft wurde, ob `Tools/` (Tabellen wie `ash_meshes.csv`, `DT_Items.csv`, Bau-Skripte) oder `docs/anleitungen/editor-einstellungen.md` den Pfad `/Game/Vendor/<Ordner>/` benutzen, plus die abgeleiteten Animationsordner unter `Ash/Content/Ash/Characters/Animations/`. „nur Sichtung“ = nur auf Prüf-/Sichtungskarten oder in Kandidatenlisten.
 
 **Zeichen:** ✅ / ❓ / ❌ = so steht es in der Liste. **fehlt** = Ordner liegt in Ash, hat aber keine Zeile in der Liste. Die Spalte „Fab-Export 06.10.“ zeigt, ob der Titel in S7evens Fab-Bibliothek steht (P = Personal, Pro = Professional, UEM = UE Marketplace License).

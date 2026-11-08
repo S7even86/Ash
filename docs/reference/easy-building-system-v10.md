@@ -1,6 +1,6 @@
 # Easy Building System v10 – Digest der Dokumentation
 
-Quelle: `G:\Game\docs\Easy Building System v10 Documentation EN.pdf` (54 Seiten, englisch; Seitenangaben unten = aufgedruckte PDF-Seiten). Gelesen am 2026-09-28. Text vollständig per Textextraktion erfasst; die Screenshots (Blueprint-Details-Panels, Viewport-Ansichten der Socket-Komponenten) konnten nicht gerendert werden – der Digest stützt sich auf den Text und die Bildunterschriften/Überschriften.
+Quelle: `G:\Game\docs\reference\Easy Building System v10 Documentation EN.pdf` (54 Seiten, englisch; Seitenangaben unten = aufgedruckte PDF-Seiten). Gelesen am 2026-09-28. Text vollständig per Textextraktion erfasst; die Screenshots (Blueprint-Details-Panels, Viewport-Ansichten der Socket-Komponenten) konnten nicht gerendert werden – der Digest stützt sich auf den Text und die Bildunterschriften/Überschriften.
 
 Zweck: (a) einschätzen, was EBS über das ESRPG-Bausystem hinaus bietet, (b) wissen, wie man EBS integriert/erweitert, (c) Ideen für unser ESRPG-basiertes Bauen in Ash übernehmen.
 
@@ -11,7 +11,7 @@ Zweck: (a) einschätzen, was EBS über das ESRPG-Bausystem hinaus bietet, (b) wi
 ## 1. Überblick
 
 - **Produkt/Version:** Easy Building System v10 (Titel, S. 1).
-- **Engine:** Die Doku nennt ausdrücklich „a project for Unreal Engine 4“ (S. 1) und verlangt das **Apex Destruction**-Plugin (S. 50, S. 52). Apex ist in UE5 Legacy (siehe `docs/asset-inventory.md`). Die Fab-Version ist laut Inventar als 5.8-kompatibel gelistet – die PDF ist offensichtlich **älter als die aktuelle Fab-Version**; Abweichungen (Chaos statt Apex, Enhanced Input, neue Funktionen) sind im Spike zu prüfen.
+- **Engine:** Die Doku nennt ausdrücklich „a project for Unreal Engine 4“ (S. 1) und verlangt das **Apex Destruction**-Plugin (S. 50, S. 52). Apex ist in UE5 Legacy (siehe `docs/reference/asset-inventory.md`). Die Fab-Version ist laut Inventar als 5.8-kompatibel gelistet – die PDF ist offensichtlich **älter als die aktuelle Fab-Version**; Abweichungen (Chaos statt Apex, Enhanced Input, neue Funktionen) sind im Spike zu prüfen.
 - **Umfang (S. 1):** modulares Bauen; Subsysteme: Interaktion mit Objekten, Upgrade & Reparatur, Zerstörung von Gebäuden, Speichern/Laden der Gebäude, „privatization of territory“ (Claim) für Multiplayer, Ressourcen-Komponente. Für First-Person, Third-Person **und Top-Down** geeignet. **100 % Blueprints.**
 - **Struktur der Doku (S. 2–3):** 1 Interfaces · 2 Building system (BaseObject, Floor/Wall-Objekte, 15 modulare Teile, Building Component) · 3 Interaction system · 4 Guides (Integration, 8 Video-Tutorials).
 - **Lizenz/Support:** Keine Lizenzangaben in der PDF (nur Marketplace-Link, S. 1). Support über YouTube-Kanal „EasySystemsUE“ und Discord (S. 1). Es gilt die Fab-Standardlizenz (Inventar).

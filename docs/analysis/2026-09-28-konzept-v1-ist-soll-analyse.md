@@ -11,7 +11,7 @@ passe ich an. Die offenen Punkte aus V1 §48 bleiben offen (Abschnitt I).
 
 Kürzel: **ESRPG** = `Ash/Content/EasySurvivalRPG`, **BP** = `ESRPG/Blueprints`, **MGE** = Medieval Game
 Environment (Quixel, in `Ash/Content`, git-ignoriert), **SPEC** = `docs/archiv/vor-umps/superpowers/specs/2026-09-27-ash-vertical-slice-design.md`,
-**PLAN** = `docs/archiv/vor-umps/superpowers/plans/2026-09-27-ash-phase0-phase1.md`, **INV** = `docs/asset-inventory.md`,
+**PLAN** = `docs/archiv/vor-umps/superpowers/plans/2026-09-27-ash-phase0-phase1.md`, **INV** = `docs/reference/asset-inventory.md`,
 **DEC1** = `docs/decisions/0001-world-partition.md`.
 
 ---

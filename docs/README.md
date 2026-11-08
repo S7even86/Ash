@@ -43,9 +43,9 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 - `tests/2026-10-31-stationen-entscheidungen.md` – Vorschläge zu Kessel, Mühlstein, Pressfass, Bienenwachs, Seite `tests/seiten/stationen-entscheidungen.html`
 - `tests/2026-10-29-lagerfeuer-kochtopf-handtest.md` – Lagerfeuer mit Kochtopf (Kapitel 16), Seite `tests/seiten/lagerfeuer-kochtopf-handtest.html`
 - `tests/2026-10-29-schneiderbank-handtest.md` – Schneiderbank (Kapitel 16), Seite `tests/seiten/schneiderbank-handtest.html`
-- `asset-inventory.md` – wo Vorlagen und Assets auf den Platten liegen
+- `reference/asset-inventory.md` – wo Vorlagen und Assets auf den Platten liegen
 - `esrpg-changes.md` – Änderungen an der ESRPG-Vorlage
-- `setup-checkliste.md` – Einrichtung eines Rechners
+- `anleitungen/setup-checkliste.md` – Einrichtung eines Rechners
 
 ## Themen → Datei
 

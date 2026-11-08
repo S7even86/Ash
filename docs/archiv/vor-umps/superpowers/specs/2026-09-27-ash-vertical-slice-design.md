@@ -2,7 +2,7 @@
 
 > **Abgelöst am 2026-09-28 durch `2026-09-28-ash-slice-v2-design.md`** (Konzept V1). Tasks 1–5 des zugehörigen Plans sind erledigt; Tasks 6–8 bleiben gültig, der Rest wird durch Plan v2 ersetzt.
 > Stand: 2026-09-27 · Status: abgelöst · Autor: Claude mit S7even
-> Grundlage: Fragerunde und Brainstorming vom 2026-09-27, Recherche in `docs/unreal-direct-access-research.md`, Asset-Inventar in `docs/asset-inventory.md`, Spike-Test (a) bestanden (Blueprint lesen/schreiben/kompilieren über Unreal MCP).
+> Grundlage: Fragerunde und Brainstorming vom 2026-09-27, Recherche in `docs/unreal-direct-access-research.md`, Asset-Inventar in `docs/reference/asset-inventory.md`, Spike-Test (a) bestanden (Blueprint lesen/schreiben/kompilieren über Unreal MCP).
 
 ## 1. Ziel
 
@@ -22,7 +22,7 @@
 | Zugriff für Claude | Epics Unreal MCP + All Toolsets (Blueprint-DSL), Python Remote Execution; Editor-Sprache **Englisch** |
 | Programmiersprache | Blueprints. C++ nur, wenn ein System in Blueprints nachweislich zu langsam oder zu fehleranfällig ist (Kandidaten: Statik-Solver, Speichern mit World Partition). Visual Studio Build Tools werden erst dann installiert |
 | Versionierung | GitHub, privates Repo `S7even86/Ash`, Git LFS für `.uasset`, `.umap`, Medien. Fremdinhalte, die aus der eigenen Fab-Bibliothek wiederherstellbar sind (Medieval Game Environment, ca. 17 GB), werden nicht versioniert (siehe `README.md`). Wochenstände als Tags `week-NN` |
-| Assets | Nur Inhalte aus der eigenen Epic/Fab-Bibliothek (575 Titel, `docs/fab-library/`) gehen ins Spiel. Alles andere ist 🟡 Platzhalter und wird vor Release ersetzt oder gekauft. Liste: `docs/asset-inventory.md` |
+| Assets | Nur Inhalte aus der eigenen Epic/Fab-Bibliothek (575 Titel, `docs/fab-library/`) gehen ins Spiel. Alles andere ist 🟡 Platzhalter und wird vor Release ersetzt oder gekauft. Liste: `docs/reference/asset-inventory.md` |
 | Sprache im Spiel | Deutsch zuerst, Englisch als Quellsprache in den StringTables |
 | Code-Konventionen | Englische Bezeichner, Präfix `Ash` für neue Blueprints und Komponenten (`AC_AshTemperature`), Log-Präfix `Ash:` |
 | Hardware Referenz | RTX 5080, Ryzen 7 9800X3D, 32 GB; Ziel 60 FPS in 1440p |

@@ -3,7 +3,7 @@
 **Vorhaben (S7even):** Heute Abend baut S7even das Level weiter (Tal `L_AshValley`).
 
 **Was er dafuer braucht**
-- Mehr Ressourcen als nur Blueprints: Meshes, Foliage, Props aus den Paketen (siehe `docs/asset-inventory.md`, `docs/reference/mesh-quellen*.md`).
+- Mehr Ressourcen als nur Blueprints: Meshes, Foliage, Props aus den Paketen (siehe `docs/reference/asset-inventory.md`, `docs/reference/mesh-quellen*.md`).
 - Materialien mit mehreren Layern (Landscape-Layer-Blend: Gras, Erde, Fels, Schnee, Pfad usw.), nicht nur Einzelmaterialien.
 - Weiteres nach Bedarf waehrend des Bauens.
 

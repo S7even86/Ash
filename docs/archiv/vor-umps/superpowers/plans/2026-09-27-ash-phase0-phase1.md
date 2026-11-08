@@ -17,7 +17,7 @@
 - Content-Ordner: Die Struktur unter `Content/` legt S7even fest (Vorschlag `docs/proposals/2026-09-28-content-struktur.md`). Bis dahin keine neuen Content-Ordner ohne Rückfrage. Nicht-Asset-Dateien (CSV, JSON, Notizen, Skripte) liegen nie unter `Content/`, sondern in `Tools/` oder `docs/`.
 - Blueprints, kein C++ (Visual Studio ist nicht installiert). C++ nur nach dokumentierter Entscheidung in `docs/decisions/`.
 - Präfixe: neue Blueprints `BP_Ash*`, Komponenten `AC_Ash*`, Interfaces `BPI_Ash*`, Funktionsbibliotheken `BFL_Ash*`, DataTables `DT_Ash*`, StringTables `ST_Ash_*`, Karten `L_Ash*`. Log-Präfix `Ash:`.
-- Assets: nur Inhalte aus der eigenen Epic/Fab-Bibliothek (`docs/fab-library/owned-titles_2026-09-27.csv`) gehen ins Projekt; alles andere ist 🟡 Platzhalter und wird in `docs/asset-inventory.md` als solcher geführt.
+- Assets: nur Inhalte aus der eigenen Epic/Fab-Bibliothek (`docs/fab-library/owned-titles_2026-09-27.csv`) gehen ins Projekt; alles andere ist 🟡 Platzhalter und wird in `docs/reference/asset-inventory.md` als solcher geführt.
 - Versionierung: Git LFS für Binärdateien; ein Commit pro Arbeitspaket; Wochenstand als Tag `week-NN`; nie `--dangerously-skip-permissions`.
 - Koop-Regel: Ein Arbeitspaket ist erst fertig, wenn es mit Host und Client (PIE, 2 Spieler, Listen Server) lief.
 - Vor jeder Claude-Sitzung: S7even speichert alles (Strg+Shift+S) und committet. Claude nennt vorab die Assets, die er anfasst.

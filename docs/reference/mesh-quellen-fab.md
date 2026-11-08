@@ -226,4 +226,4 @@ Reihenfolge nach Spec-Abhängigkeit (Welt → Ruine → Gegner → Props → Waf
 
 Zweite Welle (P1): `Medieval Village` (Rossi, Nanite), `UCreate - Gothic Cathedral` (Ordensruine), `Dynamic Volumetric Sky`, `Horse Starter Kit`, `Ultimate Farming`, `Sunset - Modular Medieval Brick Buildings`, `Watermills`, `Procedural Spline Walls System`, `Water Materials`, `Werewolf`, `Pack of tree ents`, `Matte Painting Skybox Pack: Chaotic Skies`.
 
-Vor dem ersten Laden je Paket: Engine-Version im Launcher bestätigen, Texturen > 4K auf 4K begrenzen (Max Texture Size), statische Architektur/Fels auf Nanite prüfen, Vegetation mit LODs belassen; Ergebnis in `docs/asset-inventory.md` §9 nachtragen.
+Vor dem ersten Laden je Paket: Engine-Version im Launcher bestätigen, Texturen > 4K auf 4K begrenzen (Max Texture Size), statische Architektur/Fels auf Nanite prüfen, Vegetation mit LODs belassen; Ergebnis in `docs/reference/asset-inventory.md` §9 nachtragen.

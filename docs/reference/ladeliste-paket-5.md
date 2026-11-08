@@ -30,7 +30,7 @@ Stand 2026-09-29. Für Plan v2 Teil 1, Task 5 (Ressourcen, Zerlegen, Rezepte, Kl
 1. **Epic Games Launcher** → *Unreal Engine* → *Bibliothek* → Reiter *Fab-Bibliothek* → Paket suchen.
 2. **Add to Project**: Bei 5.8 ✓ erscheint `Ash` direkt. Bei älterer Version (5.3/5.4/5.7): Häkchen **„Show all projects“** setzen, `Ash` wählen, Versionswarnung mit *Add* bestätigen (reine Content-Pakete funktionieren in 5.8; der Editor speichert sie beim ersten Speichern neu). Ist *Add to Project* ausgegraut: *Create Project* mit 5.8 in `G:\Game\Spike\Import58` und mir Bescheid sagen.
 3. Das Paket landet unter `Ash/Content/<Paketordner>/`. **Nicht selbst verschieben.** Claude verschiebt es per `Tools/move_content.py`-Aufruf nach `/Game/Vendor/<Paketordner>/` und trägt den `[CoreRedirects]`-Eintrag in `DefaultEngine.ini` ein (gleiches Verfahren wie beim Quixel-Umzug), dann `.gitignore`-Muster `Ash/Content/Vendor/<Paketordner>/` (Fab-Inhalte werden nicht versioniert).
-4. Claude prüft im Log „Failed to load“, setzt Nanite/LODs/4K-Cap wie in der Tabelle (Python über `ue_remote.py`, Editor offen) und trägt Paket + Version in `docs/asset-inventory.md` §9 ein.
+4. Claude prüft im Log „Failed to load“, setzt Nanite/LODs/4K-Cap wie in der Tabelle (Python über `ue_remote.py`, Editor offen) und trägt Paket + Version in `docs/reference/asset-inventory.md` §9 ein.
 5. Erst danach entstehen die Kind-Blueprints aus Task 5 (`BP_AshTree_Oak`, `BP_AshMine_Copper`, `BP_AshCollectable_*`, `BP_AshBedroll`) mit Verweisen auf `/Game/Vendor/...`.
 
 **Reihenfolge und Zeit:** Pakete 1–8 in einer Sitzung (Downloads zusammen ca. 6–8 GB, MAE Oak allein ~3 GB); Claude-Nacharbeit ca. 1 Stunde. Vor dem Start: Editor gespeichert, Commit der anderen Sitzung abgeschlossen (die Ladeliste ist für die ausführende Sitzung gedacht).
@@ -62,7 +62,7 @@ Offen für die ausführende Sitzung (Task 5, Schritt 0):
 3. 4K-Cap, Nanite auf Lost-Ruins-Felsen und Interior-Props, LODs der Beeren/Eichen prüfen; Kollision prüfen.
 4. Launcher-Befund: „Zum Projekt hinzufügen“ listet Ash nur, wenn `CreatedProjectPaths=G:/Game` in `%LOCALAPPDATA%\EpicGamesLauncher\Saved\Config\WindowsEditor\GameUserSettings.ini` steht (oder über das Fab-Fenster im Editor).
 5. `Ash/MAEOakForest.png` (Paket-Vorschaubild im Projektordner) kann gelöscht werden.
-6. Eintrag in `docs/asset-inventory.md` §9 (Paket, Version, Ordner).
+6. Eintrag in `docs/reference/asset-inventory.md` §9 (Paket, Version, Ordner).
 
 ## 6. Stand 2026-09-30, später: Umzug nach `Vendor/` erledigt
 

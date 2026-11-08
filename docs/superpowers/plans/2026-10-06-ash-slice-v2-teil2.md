@@ -32,7 +32,7 @@ Gebaut (lokal committet, teils nicht gepusht): Pakete 1–5 abgenommen (`week-02
 - Texte: Deutsch zuerst in `ST_Ash_*` (Spalten `de` führend, `en`), Tabellen-Texte `NSLOCTEXT`; keine Hersteller-Doku wörtlich.
 - Koop: 4 Spieler im Slice, Auslegung 8; ein Paket ist erst fertig, wenn es mit Host und Client lief (PIE, 2 Spieler, Listen Server). Tasten, die bei offenem ESRPG-Fenster gebraucht werden, sind UI-Knöpfe (Lehre 06.10.).
 - Ein Commit pro Arbeitspaket, Tags `week-NN` nach Abnahme, Abschluss `slice-01`. **Push nur nach ausdrücklichem Ja von S7even** (mehrere Sitzungen committen lokal). Nie `--dangerously-skip-permissions`, nie `git checkout` auf Ordner mit fremder Arbeit.
-- Lizenzen: nur ✅-Pakete (`docs/asset-inventory.md` §9, `docs/reference/lager-lizenzen.md`); ❓/⚠️ höchstens als gekennzeichneter Platzhalter, vor Release ersetzt; CC-BY in die Credits.
+- Lizenzen: nur ✅-Pakete (`docs/reference/asset-inventory.md` §9, `docs/reference/lager-lizenzen.md`); ❓/⚠️ höchstens als gekennzeichneter Platzhalter, vor Release ersetzt; CC-BY in die Credits.
 
 ## Review Focus
 
@@ -275,7 +275,7 @@ Eigener Umsetzungsplan `docs/archiv/vor-umps/superpowers/plans/2026-10-07-ash-in
 - Create: `Tools/check_perf.py` (Bilder/s an 5 Messpunkten), `Tools/check_localization.py`, `Tools/release_checklist.py` (Platzhalter-Scan), `docs/tests/release-checkliste.md`, `docs/tests/week-14-checkliste.md`
 
 **Interfaces:**
-- Consumes: alle Pakete; `docs/analysis/2026-10-01-offene-punkte.md` (bekannte Lücken), `docs/asset-inventory.md` §9 (❓/⚠️-Liste), `docs/reference/lager-lizenzen.md`, CC-BY-Liste.
+- Consumes: alle Pakete; `docs/analysis/2026-10-01-offene-punkte.md` (bekannte Lücken), `docs/reference/asset-inventory.md` §9 (❓/⚠️-Liste), `docs/reference/lager-lizenzen.md`, CC-BY-Liste.
 - Produces: Interface aus Paket 13 nachgezogen (Handtest-Befunde), Abspann; alle sichtbaren Texte deutsch, Englisch über `Localization Dashboard` kompiliert; `Dev/`, Test-Kisten (`Ash_Dev_TestKiste_*`), Kampfecke, Übungsplatz aus dem Build ausgeschlossen; 60 FPS-Ziel geprüft im **Standalone** (nicht PIE) an 5 Messpunkten (Dorf, Wald, Banditenlager, Ruine, Fluss) mit 2 Spielern; Release-Checkliste erfüllt.
 
 - [ ] **Schritt 1: Bekannte Lücken abarbeiten** — Liste aus `offene-punkte.md` Abschnitt B/C/D und den Handtest-Befunden aller Pakete sichten; Ruling je Punkt: beheben / dokumentiert verschieben (P1). Pflicht: Figur legt sich ins Bett; Bett-Freigabe ohne Abbauen; ESRPG `LoadData_BPI`-Fehler beim Laden mitten im Spiel; englisches Schild „The Inn“.

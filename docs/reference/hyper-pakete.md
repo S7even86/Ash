@@ -311,7 +311,7 @@ Kein Kauf jetzt. Stattdessen gibt es feste Prüfpunkte entlang der Roadmap.
   - Die 5 `BP_AshTree` setzen sich nie zurück.
   - Für den künftigen Fluss fehlen PhysicsVolumes.
   - ESRPG-Skills (Woodcutting, Miner) müssen in Paket 9 umgedeutet oder ausgeblendet werden.
-- **Veraltete Doku:** `docs/asset-inventory.md` Z. 125 führt „Stab (Magie)“ und „Hoch – beste Vorlage“ für Combat. Beides ist widerlegt: der Stab ist reiner Nahkampf, die Bewertung ist höchstens „nur Ideen“.
+- **Veraltete Doku:** `docs/reference/asset-inventory.md` Z. 125 führt „Stab (Magie)“ und „Hoch – beste Vorlage“ für Combat. Beides ist widerlegt: der Stab ist reiner Nahkampf, die Bewertung ist höchstens „nur Ideen“.
 - **Nicht im Editor getestet**, weil die Projekte nicht geöffnet werden durften: alle Aussagen zu Koop-Fehlern wie Geister-Bäumen, Geister-Beeren und doppelten Stufen. Sie stammen aus dem Bytecode und den Flags, nicht aus einem echten Spieltest.
 ---
 

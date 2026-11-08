@@ -68,4 +68,4 @@ Summe Slice-Käufe ≈ 90–140 $; mit P1 ≈ 250–350 $ – innerhalb des 500-
 2. Import-Einstellung: Texturen „Max Texture Size 4096“, keine Quelldateien (`Lost Ruins`: „Don't Import“).
 3. Statische Meshes: Nanite an (Architektur, Fels, Props), Vegetation LODs prüfen, Skeletal Meshes LODs erzeugen (Reduction 50/25/12 %).
 4. Kollision prüfen (Megascans oft ohne einfache Kollision → Complex as Simple oder Auto-Convex).
-5. Ergebnis (Paket, Version, Nanite/LOD, Texturbudget) in `docs/asset-inventory.md` §9 nachtragen; Lizenzstufe „Personal“/CC-BY in die Release-Checkliste.
+5. Ergebnis (Paket, Version, Nanite/LOD, Texturbudget) in `docs/reference/asset-inventory.md` §9 nachtragen; Lizenzstufe „Personal“/CC-BY in die Release-Checkliste.

@@ -1,6 +1,6 @@
 # Mesh-Katalog: was auf Platte, im Projekt und in den Repos schon liegt
 
-Stand 2026-09-29, nur gelesen (kein Editor, kein MCP). Nur Pakete mit belegter Lizenz (`docs/asset-inventory.md` §9 „Lizenzabgleich“). Nanite/LOD-Angaben aus Dateinamen und Herkunft (Quixel = Nanite), nicht gemessen.
+Stand 2026-09-29, nur gelesen (kein Editor, kein MCP). Nur Pakete mit belegter Lizenz (`docs/reference/asset-inventory.md` §9 „Lizenzabgleich“). Nanite/LOD-Angaben aus Dateinamen und Herkunft (Quixel = Nanite), nicht gemessen.
 
 **Drei Korrekturen zu früheren Annahmen:** MGE `Megascans\3D_Assets` hat 129 Ordner / 152 Meshes (nicht ~1.100); SoulCave enthält **keine** Höhlen-Meshes (nur Material + Leiter); Elite_Landscapes enthält **keine** Meshes (Heightmaps, Materialien) und ist in §9 nicht als ✅ belegt.
 

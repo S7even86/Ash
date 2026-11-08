@@ -3,7 +3,7 @@
 > Stand 23.10.2026, Chat „UMSE-Sichtung“. Lesende Sichtung des Fab-Vorlagenprojekts unter `C:\Users\s7eve\Downloads\Neuer Ordner\Ultimate Multiplayer Survival Engine 5.8\UltimateMultiplayerSurviv` (Dreamrise Studios). Nichts davon wurde nach Ash kopiert.
 
 **Kurz erklärt:**
-- **UMSP:** Ultimate Multiplayer Survival Pack V6, das ältere Paket desselben Herstellers. S7even hat es gekauft (bestätigt 30.09.), Urteil damals: „Referenz und Bauplan, nicht Code-Basis“ (`docs/asset-inventory.md`).
+- **UMSP:** Ultimate Multiplayer Survival Pack V6, das ältere Paket desselben Herstellers. S7even hat es gekauft (bestätigt 30.09.), Urteil damals: „Referenz und Bauplan, nicht Code-Basis“ (`docs/reference/asset-inventory.md`).
 - **UMSE:** der Nachfolger, laut Fab-Seite „fully replicated, Blueprint only“. Innen heißt die Spielinstanz noch `BP_GameInstance_UMSP`, es ist also dasselbe Gerüst, weitergebaut.
 - **ESRPG:** Easy Survival RPG, die Basis von Ash (eingefroren seit 08.10., Entscheidung 0009).
 

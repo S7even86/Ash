@@ -99,6 +99,6 @@ Eine Frage pro Nachricht; Antworten werden hier festgehalten. Abkürzung „C.x�
 
 ## Aufgaben für den Nutzer (aus den Antworten)
 
-- [x] **Fab-Bibliothek exportieren** (4.2) – erledigt 28.09., Abgleich in `docs/asset-inventory.md` §9 „Lizenzabgleich“. ~~Anleitung:~~: auf https://www.fab.com/library anmelden → F12 → Konsole → Schnipsel aus `docs/unreal-direct-access-research.md` §4.2 einfügen → Enter → heruntergeladene `fab_library.json` nach `G:\Game\docs\fab-library\` legen → Bescheid sagen.
+- [x] **Fab-Bibliothek exportieren** (4.2) – erledigt 28.09., Abgleich in `docs/reference/asset-inventory.md` §9 „Lizenzabgleich“. ~~Anleitung:~~: auf https://www.fab.com/library anmelden → F12 → Konsole → Schnipsel aus `docs/unreal-direct-access-research.md` §4.2 einfügen → Enter → heruntergeladene `fab_library.json` nach `G:\Game\docs\fab-library\` legen → Bescheid sagen.
 - [ ] **Herkunft von `0_Import/Ship`** (Repo S7even86/Fantasy, 4.8): Paketname nennen, falls bekannt – sonst bleibt der Ordner unbenutzt.
 - ~~Scar001-Effekte benennen~~ – entfällt: der Scan fand dort keine eigenen Niagara-Systeme (alle aus sA_Megapack, M5, Realistic Starter, Surface Footstep).
