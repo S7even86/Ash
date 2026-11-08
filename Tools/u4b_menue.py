@@ -5056,3 +5056,92 @@ if ABSCHNITT == "s7n_laden":   # Laden aus der Pause (Welt ohne Lobby): Server-R
     schreiben(BT.get_graph(b, "Laden"), S_LADEN)
     kompilieren(P_SAVE)
     speichern()
+
+
+if ABSCHNITT == "s5n_hilfetext":   # Hilfe-Texte neu auf den CDO (Q/E an der Rucksack-Seite)
+    b = unreal.load_asset(P_HELP)
+    cdo = unreal.get_default_object(b.generated_class())
+    cdo.set_editor_property("Textliste", [s[2] for s in HILFE_SEITEN])
+    meine.append(P_HELP)
+    kompilieren(P_HELP)
+    print(TAG, "Rucksack-Seite", cdo.get_editor_property("Textliste")[6][:40])
+    speichern()
+
+
+# ===================== Nacharbeit Schritt 8: Siegel folgt der Deckkraft des schwarzen Grunds (W_Black, W_FadeFromBlack) =====================
+P_BLACK = "/Game/Ash/UI/Lobby/W_Black"
+P_FADE = "/Game/Ash/UI/W_FadeFromBlack"
+
+
+def siegel_folgen(bp, grund):
+    """Funktion SiegelFolgen + Tick-Ereignis als einzelne Knoten (der Ereignisgraph des Pakets bleibt sonst unberührt)."""
+    b = unreal.load_asset(bp)
+    vk = "Variables|" + bp.rsplit("/", 1)[1] + "|Get"
+    code = f"""(fn SiegelFolgen ()
+  (bind (r g bl a) (Utilities|Struct|BreakLinearColor (Class|Image|GetColorandOpacity :self ({vk}{grund}))))
+  (Widget|SetRenderOpacity ({vk}AshSiegel) (* (Widget|GetRenderOpacity ({vk}{grund})) a)))"""
+    eg0 = BT.get_graph(b, "EventGraph")
+    for n in BT.find_nodes(eg0, ""):   # alte Aufrufe (ggf. auf die Funktion eines anderen Widgets aufgelöst) weg
+        if str(BT.get_node_infos([n])[0].type_id).endswith("|SiegelFolgen"):
+            BT.delete_node(n)
+    for n in (grund, "AshSiegel"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    graph_neu(b, "SiegelFolgen")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "SiegelFolgen"), code)
+    eg = BT.get_graph(b, "EventGraph")
+    ticks = [n for n in BT.find_nodes(eg, "") if "EventTick" in str(BT.get_node_infos([n])[0].type_id)]
+    if ticks:
+        tick = ticks[0]
+    else:
+        tick = BT.create_node(eg, "AddEvent|UserInterface|EventTick", unreal.IntPoint(-800, 1400))
+    ti = BT.get_node_infos([tick])[0]
+    aus = next(p for p in ti.output_pins if str(p.name) == "then")
+    if not list(aus.connected_pins):
+        ids = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(eg, "SiegelFolgen")]
+        ruf = BT.create_node(eg, [i for i in ids if i.endswith("|SiegelFolgen")][0], unreal.IntPoint(-400, 1400), b.generated_class())
+        ri = BT.get_node_infos([ruf])[0]
+        BT.connect_pins(aus.pin_id, next(p for p in ri.input_pins if str(p.name) == "execute").pin_id)
+    meine.append(bp)
+    kompilieren(bp)
+
+
+if ABSCHNITT == "s8n_siegel":
+    siegel_folgen(P_BLACK, "Background")
+    # W_FadeFromBlack: Siegel mittig wie in W_Black, folgt dem schwarzen Bild
+    bp = P_FADE
+    if not w_(bp, "AshSiegel"):
+        s = add(bp, C["Image"], "AshSiegel", "CanvasPanel_0")
+        image(s, brush(res=f"{MENUS}/T_AshMenuLogo", size=(96, 96)))
+        cs = s.get_editor_property("slot")
+        cs.set_anchors(unreal.Anchors(minimum=unreal.Vector2D(0.5, 0.5), maximum=unreal.Vector2D(0.5, 0.5)))
+        cs.set_alignment(unreal.Vector2D(0.5, 0.5))
+        cs.set_position(unreal.Vector2D(0, 0))
+        cs.set_size(unreal.Vector2D(96, 96))
+        vis(s, "HIT_TEST_INVISIBLE")
+    # Ereignisgraph klein und vollständig lesbar -> neu schreiben, Tick ruft SiegelFolgen
+    b = unreal.load_asset(bp)
+    for n in ("Image_28", "AshSiegel"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    graph_neu(b, "SiegelFolgen")
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "SiegelFolgen"), """(fn SiegelFolgen ()
+  (bind (r g bl a) (Utilities|Struct|BreakLinearColor (Class|Image|GetColorandOpacity :self (Variables|W_FadeFromBlack|GetImage_28))))
+  (Widget|SetRenderOpacity (Variables|W_FadeFromBlack|GetAshSiegel) (* (Widget|GetRenderOpacity (Variables|W_FadeFromBlack|GetImage_28)) a)))""")
+    schreiben(eg, """(event UserInterface|EventConstruct
+  (bind _hud (PlayerController|Player|BPIGetMainUI(Message) (Game|GetPlayerController 0)))
+  (Widget|SetVisibility _hud "Collapsed")
+  (UserInterface|Animation|PlayAnimation :InAnimation (Variables|Animations|GetAnim_Blend) :StartAtTime 0.0 :NumLoopsToPlay 1 :PlaybackSpeed 0.5)
+  (Utilities|FlowControl|Delay 5.000000)
+  (Widget|RemoveFromParent)
+  (Utilities|FlowControl|Delay 3.000000)
+  (bind _hud_1 (PlayerController|Player|BPIGetMainUI(Message) (Game|GetPlayerController 0)))
+  (Widget|SetVisibility _hud_1 "SelfHitTestInvisible"))
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (CallFunction|SiegelFolgen))""")
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
