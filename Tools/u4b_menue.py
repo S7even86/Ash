@@ -7486,3 +7486,177 @@ if ABSCHNITT == "feuer_fenster":
     meine.append(bp)
     kompilieren(bp)
     speichern()
+
+
+# ===================== Händler: Ziehen in den Korb und Stückzahl je Posten (S7even 08.11. abends) =====================
+# „Ziehen zusätzlich bauen. Und man soll auch die Stückzahl ändern können.“ Ziehen wie im Rucksack ohne Paket-Drag: Maus drücken
+# merkt sich das Fach, ab 8 px folgt ein Bild dem Zeiger, Loslassen über dem Korb legt hinein, ein Posten außerhalb des Korbs fliegt
+# raus; ohne Bewegung bleibt es ein Klick. Posten haben − und + (Verkauf höchstens so viele, wie im Rucksack liegen).
+ZIEH_ICON = "(bind (gueltig daten) (InventorySystem|GetItemDatafromID (Class|WShopItem|GetItemID :self e)))"
+S_ZSTART = f"""(fn ZiehStartK (Eintrag)
+  (Variables|Default|SetZiehEintrag Eintrag)
+  (Variables|Default|SetGedrueckt true)
+  (Variables|Default|SetZieht false)
+  (Variables|Default|SetZiehStart (Viewport|GetMousePositiononPlatform)))"""
+S_ZTICK = f"""(fn ZiehTickK ()
+  (if (Variables|Default|GetGedrueckt)
+    (bind pos (Viewport|GetMousePositiononPlatform))
+    (if (and (not (Variables|Default|GetZieht)) (> (Math|Vector2D|Distance2D pos (Variables|Default|GetZiehStart)) 8.0))
+      (Variables|Default|SetZieht true)
+      (bind e (Variables|Default|GetZiehEintrag))
+      {ZIEH_ICON}
+      (bind (dn dd dm dt ikon) (Utilities|Struct|BreakSInventoryItemData daten))
+      (Appearance|SetBrushFromSoftTexture ({VS}ZiehBild) ikon)
+      (Widget|SetVisibility ({VS}ZiehBild) "HitTestInvisible"))
+    (if (Variables|Default|GetZieht)
+      (bind (lx ly) (Math|Vector2D|BreakVector2D (UserInterface|Geometry|AbsolutetoLocal(Vector) (Widget|GetCachedGeometry ({VS}CanvasPanel_0)) pos)))
+      (Layout|CanvasSlot|SetPosition (Slot|SlotasCanvasSlot ({VS}ZiehBild)) (Math|Vector2D|MakeVector2D (- lx 28.0) (- ly 28.0))))))"""
+S_ZENDE = f"""(fn ZiehEndeK ()
+  (Variables|Default|SetGedrueckt false)
+  (Variables|Default|SetZieht false)
+  (Widget|SetVisibility ({VS}ZiehBild) "Collapsed"))"""
+KLICK_TON = '(Audio|PlaySound2D "/Game/Ash/Shared/BaseAssets/Audio/Sounds/Effects/WAV_UI_Click_01.WAV_UI_Click_01" 1.0 0.5)'
+S_ZUP = f"""(fn OnMouseButtonUp (MyGeometry MouseEvent)
+  (if (Variables|Default|GetGedrueckt)
+    (bind e (Variables|Default|GetZiehEintrag))
+    (bind ueber (UserInterface|Geometry|IsUnderLocation (Widget|GetCachedGeometry ({VS}KorbKasten)) (Input|PointerEvent|GetScreenSpacePosition MouseEvent)))
+    (bind drin (Class|WShopItem|GetImKorb :self e))
+    (if (or (Variables|Default|GetZieht) (> (Math|Vector2D|Distance2D (Input|PointerEvent|GetScreenSpacePosition MouseEvent) (Variables|Default|GetZiehStart)) 8.0))   ; schnelles Ziehen ohne Takt dazwischen
+      (if (and (not drin) ueber)
+        (CallFunction|InKorbK :Eintrag e)
+        (CallFunction|ZiehEndeK)
+        {H}
+        (elif (and drin (not ueber))
+          (CallFunction|AusKorbK :Posten e)
+          (CallFunction|ZiehEndeK)
+          {H}
+          (else
+            (CallFunction|ZiehEndeK)
+            {H})))
+      (else
+        {KLICK_TON}
+        (if drin
+          (CallFunction|AusKorbK :Posten e)
+          (CallFunction|ZiehEndeK)
+          {H}
+          (else
+            (CallFunction|InKorbK :Eintrag e)
+            (CallFunction|ZiehEndeK)
+            {H}))))
+    (else
+      {U})))"""
+S_RASTER4 = S_RASTER3[:-1] + "\n  (CallFunction|ZiehTickK))"
+S_POSTEN2 = S_POSTEN.replace("  (Class|WShopItem|SetImKorb true :self w)\n", "  (Class|WShopItem|SetImKorb true :self w)\n  (Class|WShopItem|SetEinzelpreis (Class|WShopItem|GetPrice :self Eintrag) :self w)\n")
+assert S_POSTEN2 != S_POSTEN
+I_DOWN = f"""(fn OnMouseButtonDown (MyGeometry MouseEvent)
+  (if (and (Variables|Default|GetImKorb) (UserInterface|Geometry|IsUnderLocation (Widget|GetCachedGeometry ({VI}Minus)) (Input|PointerEvent|GetScreenSpacePosition MouseEvent)))
+    (CallFunction|MengeK :D -1)
+    {H}
+    (elif (and (Variables|Default|GetImKorb) (UserInterface|Geometry|IsUnderLocation (Widget|GetCachedGeometry ({VI}Plus)) (Input|PointerEvent|GetScreenSpacePosition MouseEvent)))
+      (CallFunction|MengeK :D 1)
+      {H}
+      (elif (Input|PointerEvent|IsMouseButtonDown MouseEvent "LeftMouseButton")
+        (Class|WShop|ZiehStartK :self (Variables|Default|GetShopWidgetReference) :Eintrag self)
+        {H}
+        (else
+          {U})))))"""
+I_MENGE = f"""(fn MengeK (D)
+  (bind neu (+ (Variables|Default|GetAnzahl) D))
+  (bind hoechst (select (Variables|Default|GetPurchase) 9999 (Default|FindItemAmount (Class|BFLShortcuts|GetInventoryComponent (Widget|GetOwningPlayer)) (Variables|Default|GetItemID))))
+  (if (and (>= neu 1) (<= neu hoechst))
+    (Variables|Default|SetPrice (* (Variables|Default|GetEinzelpreis) neu))   ; erst Preis: neu ist ein reiner Knoten und läse nach SetAnzahl die neue Anzahl
+    (Variables|Default|SetAnzahl neu)
+    (Class|WShop|KorbZeigenK :self (Variables|Default|GetShopWidgetReference))))"""
+I_POSTEN4 = I_POSTEN3[:-1] + f"""
+  (Widget|SetVisibility ({VI}Minus) "Visible")
+  (Widget|SetVisibility ({VI}Plus) "Visible")
+  (Widget|SetVisibility ({VI}TextBlock_194) "Collapsed")
+  (Widget|SetVisibility ({VI}TextBlock_274) "Collapsed"))"""   # Paket-Hover blendet im Korb sonst Beschreibung und „Klick: kaufen“ ein
+
+I_POSTEN5 = I_POSTEN4.replace('" (je "', '"\n(je "')   # zweite Zeile statt Umbruch mitten im Wort
+assert I_POSTEN5 != I_POSTEN4
+# Paket färbt Zeile bei Maus/Fokus rot und den Namen schwarz (alte Listenansicht); im Takt danach Ash-Farben setzen.
+I_FARBE = """(fn AshFarbeK ()
+  (if (and (Variables|Default|GetImKorb) (Widget|IsHovered self))
+    (Appearance|SetBrushColor (Variables|W_Shop_Item|GetBackground) "(R=0.850000,G=0.620000,B=0.250000,A=0.120000)")
+    (else
+      (Appearance|SetBrushColor (Variables|W_Shop_Item|GetBackground) "(R=0.000000,G=0.000000,B=0.000000,A=0.100000)")))
+  (Class|Text|SetColorandOpacity :self (Variables|W_Shop_Item|GetItemName) :ColorAndOpacity (Utilities|Struct|MakeSlateColor :SpecifiedColor "(R=0.930000,G=0.890000,B=0.820000,A=1.000000)" :ColorUseRule "UseColor_Specified")))"""
+
+# Gleiche Ware ein zweites Mal in den Korb: Anzahl am vorhandenen Posten erhöhen statt eines zweiten Postens.
+_P_KOPF = "(fn PostenNeuK (Eintrag Anzahl)\n"
+assert S_POSTEN2.startswith(_P_KOPF)
+S_POSTEN3 = _P_KOPF + f"""  (Variables|Default|SetGefunden false)
+  (bind kl ({VS}KorbListe))
+  (for i (range (Widget|Panel|GetChildrenCount kl))
+    (bind p (Utilities|Casting|CastToW_Shop_Item :Object (Widget|Panel|GetChildAt kl i))
+      (:then
+        (if (and (not (Variables|Default|GetGefunden)) (and (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Name) (Class|WShopItem|GetItemID :self p)) (Utilities|String|ToString(Name) (Class|WShopItem|GetItemID :self Eintrag))) (== (select (Class|WShopItem|GetPurchase :self p) 1 0) (select (Class|WShopItem|GetPurchase :self Eintrag) 1 0))))
+          (Variables|Default|SetGefunden true)
+          (Class|WShopItem|MengeK :self p :D Anzahl)))
+      (:CastFailed)))
+  (if (not (Variables|Default|GetGefunden))
+""" + S_POSTEN2[len(_P_KOPF):-1] + "))"
+
+if ABSCHNITT == "h_ziehen":
+    bi = P_SHOPI
+    unreal.load_asset(bi)
+    for n, zeichen in (("Minus", "−"), ("Plus", "+")):
+        if not w_(bi, n):
+            k = add(bi, C["Border"], n, "HorizontalBox_46")
+            t = add(bi, C["TextBlock"], n + "Text", n)
+        k = w_(bi, n)
+        k.set_editor_property("background", brush(draw="ROUNDED_BOX", tint=KNOPF_GRUND, outline=(1, KNOPF_RAND)))
+        k.set_editor_property("padding", unreal.Margin(7, 0, 7, 1))
+        k.set_editor_property("visibility", unreal.SlateVisibility.COLLAPSED)
+        slot(k, pad=(6 if n == "Minus" else 3, 0, 0, 0), v="CENTER")
+        text(w_(bi, n + "Text"), zeichen, font("F_AshOswald", "Regular", 15), HELL)
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bi)), widget=ref(f"{bp_pfad(bi)}:WidgetTree.{n}"), bIsVariable=True)
+    variable(bi, "Einzelpreis", "int")
+    slot(w_(bi, "ItemName"), fill=True)   # Name nimmt den freien Platz, Betrag und − + stehen rechts
+    w_(bi, "ItemName").set_editor_property("auto_wrap_text", True)   # „Apple ×3 (je 4)“ bricht um statt in den Preis zu laufen
+    slot(w_(bi, "ZeileBetrag"), pad=(6, 0, 0, 0), v="CENTER")
+    b_i = unreal.load_asset(bi)
+    graph_neu(b_i, "MengeK", [("D", "int", True)])
+    BT.compile_blueprint(b_i, True)
+    schreiben(BT.get_graph(b_i, "MengeK"), I_MENGE)
+    schreiben(graph_neu(b_i, "PostenAnzeigeK"), I_POSTEN5)
+    schreiben(graph_neu(b_i, "AshFarbeK"), I_FARBE)
+    BT.compile_blueprint(b_i, True)
+    print(TAG, "Farbe", nach_ereignis_einhaengen(BT.get_graph(b_i, "EventGraph"), "EventTick", "AshFarbeK"))
+    meine.append(bi)
+    kompilieren(bi)
+    bp = P_SHOP
+    unreal.load_asset(bp)
+    if not w_(bp, "ZiehBild"):
+        add(bp, C["Image"], "ZiehBild", "CanvasPanel_0")
+    w_(bp, "KorbHinweis").set_editor_property("text", unreal.Text("Klick oder Ziehen legt eine Ware in den Korb, Ziehen aus dem Korb nimmt sie heraus. − und + ändern die Anzahl."))
+    zb = w_(bp, "ZiehBild")
+    zb.set_editor_property("brush", brush(size=(56, 56)))
+    zb.set_editor_property("visibility", unreal.SlateVisibility.COLLAPSED)
+    zs = zb.get_editor_property("slot")
+    zs.set_auto_size(True)
+    for n in ("ZiehBild", "CanvasPanel_0", "KorbKasten"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    b = unreal.load_asset(bp)
+    for n, t in (("Gedrueckt", "bool"), ("Zieht", "bool"), ("ZiehStart", "vector2d"), ("Gefunden", "bool")):
+        variable(bp, n, t)
+    if "ZiehEintrag" not in BT.list_variables(b):
+        BT.add_object_variable(b, "ZiehEintrag", unreal.load_asset(P_SHOPI).generated_class())
+    graph_neu(b, "ZiehStartK")
+    g = BT.get_graph(b, "ZiehStartK")
+    if "Eintrag" not in str(BT.read_graph_dsl(g)):
+        BT.add_object_function_param(g, "Eintrag", unreal.load_asset(P_SHOPI).generated_class(), True)
+    for gn in ("ZiehTickK", "ZiehEndeK"):
+        graph_neu(b, gn)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("ZiehStartK", S_ZSTART), ("ZiehTickK", S_ZTICK), ("ZiehEndeK", S_ZENDE), ("OnMouseButtonUp", S_ZUP),
+                     ("RasterK", S_RASTER4), ("PostenNeuK", S_POSTEN3)):
+        schreiben(graph_neu(b, gn), code)
+    meine.append(bp)
+    kompilieren(bp)
+    b_i = unreal.load_asset(bi)
+    schreiben(graph_neu(b_i, "OnMouseButtonDown"), I_DOWN)   # vorher Paket: Klick = Select sofort beim Drücken
+    meine.append(bi)
+    kompilieren(bi)
+    speichern()
