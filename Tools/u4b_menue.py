@@ -3125,3 +3125,36 @@ if ABSCHNITT == "s8_schwarz":   # W_Black: Siegel mittig (Übergang mit Siegel, 
     for e in baum(bp):
         print(TAG, "Baum", e)
     speichern()
+
+if ABSCHNITT == "s9_karte":   # W_Bigmap in Ash-Optik: Pergament-Ton, dunkler Rand, Ash-Zoomzeile, Tasten-Kasten statt englischer Hinweise
+    bp = "/Game/Ash/UI/W_Bigmap"
+    unreal.load_asset(bp)
+    m = w_(bp, "Map")
+    m.set_editor_property("color_and_opacity", lin("#E6D3A8"))          # Pergament-Ton über der Kartenfläche
+    b60 = w_(bp, "Border_60")
+    print(TAG, "Border_60 vorher", b60.get_editor_property("background").export_text()[:160])
+    bg = b60.get_editor_property("background")
+    bg.set_editor_property("tint_color", unreal.SlateColor(specified_color=lin("#0E0C0B", 0.92)))
+    b60.set_editor_property("background", bg)
+    b60.set_editor_property("brush_color", lin("#FFFFFF"))
+    tz = w_(bp, "TextZoom")
+    tz.set_editor_property("font", font("F_AshOswald", "Regular", 15, 80))
+    tz.set_editor_property("color_and_opacity", unreal.SlateColor(specified_color=HELL))
+    vis(w_(bp, "HorizontalBox_0"), "COLLAPSED")
+    k = add(bp, C["Border"], "AshTasten", "Overlay_1")
+    k.set_editor_property("background", brush(draw="ROUNDED_BOX", tint=lin("#0E0C0B", 0.88), outline=(1, KNOPF_RAND)))
+    k.set_editor_property("padding", unreal.Margin(14, 10, 14, 10))
+    slot(k, pad=(0, 0, 24, 24), h="RIGHT", v="BOTTOM")
+    vis(k, "HIT_TEST_INVISIBLE")
+    sp = add(bp, C["VerticalBox"], "AshTastenSpalte", "AshTasten")
+    for i, (taste, was) in enumerate((("Rad", "Zoomen"), ("Ziehen", "Karte verschieben"), ("Doppelklick", "Marker setzen"), ("M", "Karte schließen"))):
+        z = add(bp, C["HorizontalBox"], f"AshTaste{i}", "AshTastenSpalte")
+        slot(z, pad=(0, 0 if i == 0 else 6, 0, 0))
+        tb, _ = taste_box(bp, f"AshTaste{i}Box", f"AshTaste{i}", taste)
+        slot(tb, v="CENTER")
+        t = add(bp, C["TextBlock"], f"AshTaste{i}Text", f"AshTaste{i}")
+        text(t, was, font("F_AshSourceSans", "Regular", 14), lin("#ECE4D2"))
+        slot(t, pad=(10, 0, 0, 0), v="CENTER")
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
