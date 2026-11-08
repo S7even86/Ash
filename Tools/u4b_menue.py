@@ -1161,6 +1161,8 @@ def knopf(bp, name, parent, label, taste, haupt=False):
     if taste:
         k, _ = taste_box(bp, name + "Taste", name + "Inhalt", taste)
         slot(k, pad=(8, 0, 0, 0), v="CENTER")
+    if eal.does_asset_exist(P_HOVER):
+        knopf_schein(bp, name)   # gemeinsamer Baustein: Rand und Schein mit Übergang (Nacharbeit Schritt 4)
     return b
 
 
@@ -1348,7 +1350,9 @@ S_LADEN = f"""(fn Laden ()
 S_LOESCHEN = f"""(fn Loeschen ()
   (Widget|SetVisibility ({V}Rueckfrage) "Collapsed")
   (if (> (Utilities|Array|Length (Variables|Default|GetKeys)) 0)
-    (Class|BPIGameInstance|BPIGameInstanceRemoveSavebyName(Message) (Game|GetGameInstance) (Utilities|Array|Get(acopy) (Variables|Default|GetKeys) (Variables|Default|GetAuswahl)))
+    (bind weg (Utilities|Array|Get(acopy) (Variables|Default|GetKeys) (Variables|Default|GetAuswahl)))
+    (SaveGame|DeleteGameinSlot weg 0)   ; UMPS nimmt nur den Listeneintrag weg, die Datei bliebe liegen
+    (Class|BPIGameInstance|BPIGameInstanceRemoveSavebyName(Message) (Game|GetGameInstance) weg)
     (Variables|Default|SetAuswahl 0)
     (CallFunction|Fuellen)
     (CallFunction|Zeigen)))"""
@@ -1409,7 +1413,7 @@ S_EG = f"""(event Custom|KlickLaden
   (Widget|SetVisibility ({V}Rueckfrage) "Collapsed"))
 
 (event UserInterface|EventDestruct
-  (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self (Variables|Default|GetLobby)) "Visible"))
+  (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self (Variables|Default|GetLobby)) "Collapsed"))
 
 (event UserInterface|EventConstruct
   (Variables|Default|SetLobby (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass {SAVE_LOB}) 0))
@@ -2176,10 +2180,10 @@ if ABSCHNITT == "s5_savewelt":
         (Development|ExecuteConsoleCommand (Utilities|String|Append (Utilities|String|Append "servertravel " lv) "?listen") (Game|GetPlayerController 0))))))""")
     assert laden != S_LADEN
     eg_neu = S_EG.replace("""(event UserInterface|EventDestruct
-  (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self (Variables|Default|GetLobby)) "Visible"))""", """(event UserInterface|EventDestruct
+  (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self (Variables|Default|GetLobby)) "Collapsed"))""", """(event UserInterface|EventDestruct
   (Utilities|IsValid (Variables|Default|GetLobby)
     (:"Is Valid"
-      (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self (Variables|Default|GetLobby)) "Visible"))
+      (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self (Variables|Default|GetLobby)) "Collapsed"))
     (:"Is Not Valid")))""").replace("""  (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self (Variables|Default|GetLobby)) "Collapsed")
 """, "").replace("""  (Widget|SetKeyboardFocus self))
 
@@ -2575,7 +2579,7 @@ E_EG = f"""(event Custom|KlickStandard
   (bind lob (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass "/Game/Ash/UI/Lobby/W_LobbyMenu.W_LobbyMenu_C") 0))
   (Utilities|IsValid lob
     (:"Is Valid"
-      (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self lob) "Visible"))
+      (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self lob) "Collapsed"))
     (:"Is Not Valid")))
 
 (event UserInterface|EventConstruct
@@ -2968,7 +2972,7 @@ C_EG = f"""(event Custom|KlickFreunde
   (bind lob (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass "/Game/Ash/UI/Lobby/W_LobbyMenu.W_LobbyMenu_C") 0))
   (Utilities|IsValid lob
     (:"Is Valid"
-      (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self lob) "Visible"))
+      (Widget|SetVisibility (Class|WLobbyMenu|GetBackButton :self lob) "Collapsed"))
     (:"Is Not Valid")))
 
 (event UserInterface|EventConstruct
@@ -3199,4 +3203,561 @@ if ABSCHNITT == "s10_haendler":   # Händler: Ash-Münzen statt $, deutsche Text
         w_(bi, n).set_editor_property("font", font("F_AshSourceSans", "Regular", 12))
     for p in ("/Game/Ash/UI/W_Shop", "/Game/Ash/UI/W_Shop_Item"):
         kompilieren(p)
+    speichern()
+
+
+# ===================== Nacharbeit Schritt 4: Weltdaten im Spielstand (Tag, Uhrzeit, Spielzeit, Gruppe, Figur, Herkunft) =====================
+P_SAVSV = "/Game/Ash/Core/Save/SAV_ServerData"
+P_WELT = "/Game/Ash/Core/Components/BPC_AshWeltDaten"
+P_SGM = "/Game/Ash/Core/SurvivalGamemode"
+WM_C = '"/Game/Ash/World/Actors/BP_WeatherManager.BP_WeatherManager_C"'
+UDS_C = '"/Game/UltraDynamicSky/Blueprints/Ultra_Dynamic_Sky.Ultra_Dynamic_Sky_C"'
+INV_C = '"/Game/Ash/Core/Components/BPC_MasterInventoryComponent.BPC_MasterInventoryComponent_C"'
+SV = "Class|SAVServerData|"
+
+# gemeinsame Hilfsfunktionen (je Blueprint eingesetzt, weil die DSL keine BFL-Funktionen findet)
+H_ZWEI = """(fn Zwei (Zahl)
+  (if (< Zahl 10)
+    (return (Utilities|String|Append "0" (Utilities|String|ToString(Integer) Zahl)))
+    (else
+      (return (Utilities|String|ToString(Integer) Zahl)))))"""
+H_UHRTEXT = """(fn UhrText (Uhr)
+  (bind h (Math|Float|Truncate (/ Uhr 100.0)))
+  (bind m (Math|Float|Truncate (* (- (/ Uhr 100.0) h) 60.0)))
+  (bind mm (CallFunction|Zwei :Zahl m))
+  (return (Utilities|String|Append (Utilities|String|ToString(Integer) h) (Utilities|String|Append ":" mm))))"""
+H_NAME = """(fn AnzeigeName (Roh)
+  (bind i (Utilities|String|FindSubstring Roh "-" false true -1))
+  (if (and (> i 0) (>= (- (Utilities|String|Len Roh) i) 12))
+    (return (Utilities|String|Left Roh i))
+    (else
+      (return Roh))))"""
+HILFS_PARAMS = {"Zwei": [("Zahl", "int", True), ("Text", "string", False)],
+                "UhrText": [("Uhr", "float", True), ("Text", "string", False)],
+                "AnzeigeName": [("Roh", "string", True), ("Name", "string", False)]}
+
+
+HELFER = ["Zwei", "UhrText", "AnzeigeName", "OrtName", "StandLaden", "TagUhr", "HerkunftText", "Datum", "Dauer", "StandZeile",
+          "Uhrzeit", "UhrSetzen", "Figur", "GruppeText"]
+
+
+def eigen(code, suf):
+    """Hilfsfunktionen je Blueprint eindeutig benennen: die DSL löst CallFunction|Name sonst auf gleichnamige Funktionen
+    anderer Blueprints auf (z. B. OrtName aus WBP_AshMainMenu in WBP_AshSaveRow)."""
+    import re
+    if not suf:
+        return code
+    for n in HELFER:
+        code = re.sub(r"\(fn %s " % n, "(fn %s%s " % (n, suf), code)
+        code = re.sub(r"CallFunction\|%s(?=[\s)])" % n, "CallFunction|%s%s" % (n, suf), code)
+    return code
+
+
+def hilfs_fn(b, namen, suf=""):
+    for n in namen:
+        graph_neu(b, n + suf, HILFS_PARAMS[n])
+    BT.compile_blueprint(b, True)
+    code = {"Zwei": H_ZWEI, "UhrText": H_UHRTEXT, "AnzeigeName": H_NAME}
+    for n in namen:
+        schreiben(BT.get_graph(b, n + suf), eigen(code[n], suf))
+
+
+W_UHRZEIT = f"""(fn Uhrzeit ()
+  (bind wm (Actor|GetActorOfClass {WM_C}))
+  (Utilities|IsValid wm
+    (:"Is Valid"
+      (return (Class|BPWeatherManager|GetCurrentTime :self wm)))
+    (:"Is Not Valid"
+      (bind uds (Actor|GetActorOfClass {UDS_C}))
+      (Utilities|IsValid uds
+        (:"Is Valid"
+          (return (Class|UltraDynamicSky|GetTimeOfDay :self uds)))
+        (:"Is Not Valid"
+          (return -1.0))))))"""
+W_UHRSETZEN = f"""(fn UhrSetzen (Wert)
+  (bind wm (Actor|GetActorOfClass {WM_C}))
+  (Utilities|IsValid wm
+    (:"Is Valid"
+      (Class|BPWeatherManager|SetCurrentTime Wert :self wm))
+    (:"Is Not Valid"
+      (bind uds (Actor|GetActorOfClass {UDS_C}))
+      (Utilities|IsValid uds
+        (:"Is Valid"
+          (Class|UltraDynamicSky|SetTimeOfDay Wert :self uds))
+        (:"Is Not Valid")))))"""
+W_GRUPPE = """(fn GruppeText ()
+  (Variables|Default|SetText "")
+  (bind ps (Class|GameStateBase|GetPlayerArray (Game|GetGameState)))
+  (for i (range (Utilities|Array|Length ps))
+    (bind n (CallFunction|AnzeigeName :Roh (PlayerState|GetPlayerName (Utilities|Array|Get(acopy) ps i))))
+    (if (== i 0)
+      (Variables|Default|SetText (Utilities|String|Append n " (Host)"))
+      (else
+        (Variables|Default|SetText (Utilities|String|Append (Variables|Default|GetText) (Utilities|String|Append ", " n))))))
+  (return (Variables|Default|GetText)))"""
+W_FIGUR = f"""(fn Figur ()
+  (bind n (CallFunction|AnzeigeName :Roh (PlayerState|GetPlayerName (Game|GetPlayerState 0))))
+  (bind c (Utilities|Casting|CastToThirdPersonCharacter :Object (Game|GetPlayerPawn 0))
+    (:then
+      (Variables|Default|SetText (Utilities|String|Append n (Utilities|String|Append " · " (Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Float|Round (Class|ThirdPersonCharacter|GetHealth :self c))) " Leben"))))
+      (bind inv (Actor|GetComponentbyClass (Game|GetPlayerController 0) {INV_C}))   ; Inventar hängt am Controller
+      (Utilities|IsValid inv
+        (:"Is Valid"
+        (bind w (Math|Float|Round (* (Class|BPCMasterInventoryComponent|GetWeight :self inv) 10.0)))
+        (Variables|Default|SetText (Utilities|String|Append (Variables|Default|GetText) (Utilities|String|Append " · " (Utilities|String|Append (Utilities|String|ToString(Integer) (/ w 10)) (Utilities|String|Append "," (Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Integer|%(Integer) w 10)) " kg"))))))
+        (return (Variables|Default|GetText)))
+        (:"Is Not Valid"
+          (return (Variables|Default|GetText)))))
+    (:CastFailed
+      (return n))))"""
+W_TAKT = f"""(fn Takt (Dt)
+  (bind gm (Utilities|Casting|CastToSurvivalGamemode :Object (Game|GetGameMode))
+    (:then
+      (bind sv (Class|SurvivalGamemode|BPIServerSaveSystemGetServerSave :self gm))
+      (Utilities|IsValid sv
+        (:"Is Valid"
+        (if (not (Variables|Default|GetBereit))
+          (Variables|Default|SetBereit true)
+          (if (< ({SV}GetAshTag :self sv) 1)
+            ({SV}SetAshTag :self sv :AshTag 1)
+            (else
+              (if (>= ({SV}GetAshUhrzeit :self sv) 0.0)
+                (CallFunction|UhrSetzen :Wert ({SV}GetAshUhrzeit :self sv)))))
+          (bind u0 (CallFunction|Uhrzeit))
+          (Variables|Default|SetLetzte u0))
+        (bind uhr (CallFunction|Uhrzeit))
+        (if (< uhr (- (Variables|Default|GetLetzte) 1200.0))
+          ({SV}SetAshTag :self sv :AshTag (+ ({SV}GetAshTag :self sv) 1)))
+        (Variables|Default|SetLetzte uhr)
+        ({SV}SetAshUhrzeit :self sv :AshUhrzeit uhr)
+        ({SV}SetAshSpielzeit :self sv :AshSpielzeit (+ ({SV}GetAshSpielzeit :self sv) Dt))
+        (bind gr (CallFunction|GruppeText))
+        ({SV}SetAshGruppe :self sv :AshGruppe gr)
+        (bind fi (CallFunction|Figur))
+        ({SV}SetAshFigur :self sv :AshFigur fi)
+        (bind ps (Class|GameStateBase|GetPlayerArray (Game|GetGameState)))
+        (for i (range (Utilities|Array|Length ps))
+          (bind st (Utilities|Array|Get(acopy) ps i))
+          (bind p (PlayerState|GetPawn st))
+          (bind n (CallFunction|AnzeigeName :Roh (PlayerState|GetPlayerName st)))
+          (Utilities|IsValid p
+            (:"Is Valid"
+              (if (Utilities|Array|ContainsItem (Variables|Default|GetGesetzt) n)
+                (Utilities|Map|Add ({SV}GetAshOrte :self sv) n (Transformation|GetActorTransform p))
+                (else
+                  (Utilities|Array|Add (Variables|Default|GetGesetzt) n)
+                  (bind (t gef) (Utilities|Map|Find ({SV}GetAshOrte :self sv) n))
+                  (if gef
+                    (Transformation|SetActorTransform :self p :NewTransform t)))))
+            (:"Is Not Valid"))))
+        (:"Is Not Valid")))
+    (:CastFailed)))"""
+W_EG = """(event EventTick (DeltaSeconds)
+  (Variables|Default|SetAkku (+ (Variables|Default|GetAkku) DeltaSeconds))
+  (if (>= (Variables|Default|GetAkku) 1.0)
+    (CallFunction|Takt :Dt (Variables|Default|GetAkku))
+    (Variables|Default|SetAkku 0.0)))"""
+
+if ABSCHNITT == "s4n_daten":
+    sv = unreal.load_asset(P_SAVSV)
+    for n, t in (("AshTag", "int"), ("AshUhrzeit", "float"), ("AshSpielzeit", "float"), ("AshGruppe", "string"),
+                 ("AshFigur", "string"), ("AshHerkunft", "string")):
+        if n not in BT.list_variables(sv):
+            BT.add_variable(sv, n, t)
+    if "AshOrte" not in BT.list_variables(sv):   # Ort je Spieler (Anzeigename -> Transform); UMPS speichert nur den Respawn-Punkt
+        BT.add_variable(sv, "AshOrte", "Transform", container_type=CT.MAP)
+    meine.append(P_SAVSV)
+    kompilieren(P_SAVSV)
+    if not eal.does_asset_exist(P_WELT):
+        f = unreal.BlueprintFactory()
+        f.set_editor_property("parent_class", unreal.ActorComponent)
+        tools.create_asset("BPC_AshWeltDaten", P_WELT.rsplit("/", 1)[0], unreal.Blueprint, f)
+    b = unreal.load_asset(P_WELT)
+    meine.append(P_WELT)
+    for n, t in (("Akku", "float"), ("Letzte", "float"), ("Bereit", "bool"), ("Text", "string")):
+        variable(P_WELT, n, t)
+    if "Gesetzt" not in BT.list_variables(b):   # Spieler, deren Ort schon zurückgesetzt ist
+        BT.add_variable(b, "Gesetzt", "string", container_type=CT.ARRAY)
+    if "Takt" in [g.get_name() for g in BT.list_graphs(b)]:
+        leeren(BT.get_graph(b, "Takt"))   # alte Aufrufe zuerst weg, sonst scheitert das Kompilieren
+    alt = [g.get_name() for g in BT.list_graphs(b)]
+    hilfs_fn(b, ["Zwei", "AnzeigeName"], "W")
+    for gn, params in (("Uhrzeit", [("Uhr", "float", False)]), ("UhrSetzen", [("Wert", "float", True)]),
+                       ("GruppeText", [("Namen", "string", False)]), ("Figur", [("Werte", "string", False)]), ("Takt", [("Dt", "float", True)])):
+        graph_neu(b, gn if gn == "Takt" else gn + "W", params)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("UhrzeitW", W_UHRZEIT), ("UhrSetzenW", W_UHRSETZEN), ("GruppeTextW", W_GRUPPE), ("FigurW", W_FIGUR), ("Takt", W_TAKT)):
+        schreiben(BT.get_graph(b, gn), eigen(code, "W"))
+    for n in ("Zwei", "AnzeigeName", "Uhrzeit", "UhrSetzen", "GruppeText", "Figur"):
+        if n in alt:
+            bel.remove_function_graph(b, n)
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    schreiben(eg, W_EG)
+    kompilieren(P_WELT)
+    # an den Spielmodus hängen (nur auf dem Server vorhanden)
+    sgm = unreal.load_asset(P_SGM)
+    sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    handles = sds.k2_gather_subobject_data_for_blueprint(sgm)
+    namen = [str(unreal.SubobjectDataBlueprintFunctionLibrary.get_variable_name(sds.k2_find_subobject_data_from_handle(h))) for h in handles]
+    if "AshWeltDaten" not in namen:
+        p = unreal.AddNewSubobjectParams(parent_handle=handles[0], new_class=b.generated_class(), blueprint_context=sgm)
+        h, fail = sds.add_new_subobject(p)
+        print(TAG, "Komponente", fail)
+        sds.rename_subobject(h, unreal.Text("AshWeltDaten"))
+    meine.append(P_SGM)
+    kompilieren(P_SGM)
+    speichern()
+
+
+# ===================== Nacharbeit Schritt 4, Punkt 9: gemeinsamer Knopf-Baustein (§3b Maus: Rand 2 px #F0CF7A, Schein #D9A84A 40 %, Übergang 0,15 s) =====================
+# WBP_AshButtonHover sitzt in jedem Ash-Knopf (Button -> Overlay „<Name>Huelle“ -> [Hover, Inhalt]) und blendet Rand und Schein weich ein,
+# solange der Knopf unter der Maus liegt oder per Tastatur gewählt ist. So erben alle Fenster, die knopf() benutzen, dasselbe Verhalten.
+P_HOVER = f"{MENUS}/WBP_AshButtonHover"
+HOVER_EG = """(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (bind knopf (Widget|GetParent (Widget|GetParent self)))
+  (bind ziel (select (or (Widget|IsHovered knopf) (Widget|HasKeyboardFocus knopf)) 1.0 0.0))
+  (if (!= (Variables|Default|GetAlpha) ziel)
+    (Variables|Default|SetAlpha (Math|Interpolation|FInterptoConstant (Variables|Default|GetAlpha) ziel InDeltaTime 6.666667))
+    (Widget|SetRenderOpacity (Variables|WBP_AshButtonHover|GetSchein) (Variables|Default|GetAlpha))
+    (Widget|SetRenderOpacity (Variables|WBP_AshButtonHover|GetRand) (Variables|Default|GetAlpha))))"""
+
+if ABSCHNITT == "s4n_hover":
+    if not eal.does_asset_exist(f"{STYLE}/T_AshKnopfSchein"):
+        t = unreal.AssetImportTask()
+        for k, v in dict(filename="G:/Game/Tools/u4b_assets/T_AshKnopfSchein.png", destination_path=STYLE,
+                         destination_name="T_AshKnopfSchein", automated=True, replace_existing=False, save=False).items():
+            t.set_editor_property(k, v)
+        tools.import_asset_tasks([t])
+    tex = unreal.load_asset(f"{STYLE}/T_AshKnopfSchein")
+    tex.set_editor_property("lod_group", unreal.TextureGroup.TEXTUREGROUP_UI)
+    tex.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS)
+    meine.append(f"{STYLE}/T_AshKnopfSchein")
+    bp = P_HOVER
+    neues_wbp(bp)
+    o = add(bp, C["Overlay"], "Wurzel")
+    vis(o, "HIT_TEST_INVISIBLE")
+    s = add(bp, C["Image"], "Schein", "Wurzel")
+    sb = brush(res=f"{STYLE}/T_AshKnopfSchein", draw="BOX", tint=lin("#D9A84A", 0.40))
+    sb.set_editor_property("margin", unreal.Margin(0.5, 0.5, 0.5, 0.5))
+    image(s, sb)
+    slot(s, pad=(-16, -16, -16, -16), h="FILL", v="FILL")
+    r = add(bp, C["Image"], "Rand", "Wurzel")
+    image(r, brush(draw="ROUNDED_BOX", tint=lin("#000000", 0.0), outline=(2, HELL)))
+    slot(r, h="FILL", v="FILL")
+    for n in ("Schein", "Rand"):
+        w_(bp, n).set_editor_property("render_opacity", 0.0)
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    variable(bp, "Alpha", "float")
+    b = unreal.load_asset(bp)
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    schreiben(eg, HOVER_EG)
+    kompilieren(bp)
+    speichern()
+
+
+def knopf_schein(bp, name):
+    """Button <name>: Inhalt in Overlay „<name>Huelle“ packen und WBP_AshButtonHover dazulegen (idempotent).
+    Der Maus-Zustand des Buttons selbst bleibt wie normal, Rand und Schein kommen weich aus dem Hover-Baustein."""
+    btn = w_(bp, name)
+    st = btn.get_editor_property("widget_style")
+    st.set_editor_property("hovered", st.get_editor_property("normal"))
+    st.set_editor_property("pressed", st.get_editor_property("normal"))
+    btn.set_editor_property("widget_style", st)
+    if w_(bp, name + "Hover"):
+        for e in baum(bp):
+            if e[2] == name + "Huelle" and e[0] != name + "Hover" and (e[0].endswith("Inhalt") or e[0].endswith("Text")):
+                haupt = "KnopfGold" in str(st.get_editor_property("normal").get_editor_property("resource_object"))
+                slot(w_(bp, e[0]), pad=(11, 6 if haupt else 7, 11, 7), h="CENTER", v="CENTER")
+        return
+    kids = [e for e in baum(bp) if e[2] == name]
+    if not kids:
+        return
+    if kids[0][1] == "Overlay":   # schon eingepackt (abgebrochener Lauf)
+        kind = w_(bp, [e[0] for e in baum(bp) if e[2] == kids[0][0]][0])
+        pad, ha, va = unreal.Margin(11, 7, 11, 7), unreal.HorizontalAlignment.H_ALIGN_CENTER, unreal.VerticalAlignment.V_ALIGN_CENTER
+    else:
+        kind = w_(bp, kids[0][0])
+        ks = kind.get_editor_property("slot")
+        pad, ha, va = ks.get_editor_property("padding"), ks.get_editor_property("horizontal_alignment"), ks.get_editor_property("vertical_alignment")
+        reg("WrapWidgets", widgetBlueprint=ref(bp_pfad(bp)), widgets=[ref(f"{bp_pfad(bp)}:WidgetTree.{kids[0][0]}")], wrapperClass=ref(C["Overlay"]))
+    hu = [e[0] for e in baum(bp) if e[2] == name][0]
+    if hu != name + "Huelle":
+        reg("RenameWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{hu}"), newDisplayName=name + "Huelle")
+    h = w_(bp, name + "Huelle")
+    hs = h.get_editor_property("slot")
+    hs.set_editor_property("padding", unreal.Margin(0, 0, 0, 0))
+    hs.set_editor_property("horizontal_alignment", unreal.HorizontalAlignment.H_ALIGN_FILL)
+    hs.set_editor_property("vertical_alignment", unreal.VerticalAlignment.V_ALIGN_FILL)
+    ks = kind.get_editor_property("slot")
+    if kind.get_name().endswith("Inhalt") or kind.get_name().endswith("Text"):   # Knopf nach §3b: Innenabstand 7 / 11 px
+        haupt = "KnopfGold" in str(st.get_editor_property("normal").get_editor_property("resource_object"))
+        pad = unreal.Margin(11, 6 if haupt else 7, 11, 7)
+        ha, va = unreal.HorizontalAlignment.H_ALIGN_CENTER, unreal.VerticalAlignment.V_ALIGN_CENTER
+    ks.set_editor_property("padding", pad)
+    ks.set_editor_property("horizontal_alignment", ha)
+    ks.set_editor_property("vertical_alignment", va)
+    hv = add(bp, f"{bp_pfad(P_HOVER)}_C", name + "Hover", name + "Huelle", 0)
+    slot(hv, pad=(0, 0, 0, 0), h="FILL", v="FILL")
+    vis(hv, "HIT_TEST_INVISIBLE")
+
+
+KNOPF_BPS = [P_MAIN, f"{MENUS}/WBP_AshSaveWindow", f"{MENUS}/WBP_AshPauseMenu", f"{MENUS}/WBP_AshSettings", f"{MENUS}/WBP_AshCoop",
+             f"{MENUS}/WBP_AshHelpWindow", f"{MENUS}/WBP_AshWorldRow"]
+
+if ABSCHNITT == "s4n_knoepfe":   # alle vorhandenen Ash-Knöpfe umstellen
+    for bp in KNOPF_BPS:
+        if not eal.does_asset_exist(bp):
+            continue
+        namen = [e[0] for e in baum(bp) if e[1] == "Button"]
+        for n in namen:
+            knopf_schein(bp, n)
+        print(TAG, bp.rsplit("/", 1)[1], "Knöpfe", namen)
+        meine.append(bp)
+        kompilieren(bp)
+    speichern()
+
+
+# ===================== Nacharbeit Schritt 4: Fenster Spielstände nach Vorlage (Zeile, Detail, Datum, Bild, Weiterspielen) =====================
+SVC = '"/Game/Ash/Core/Save/SAV_ServerData.SAV_ServerData_C"'
+
+
+def ap(*x):
+    return x[0] if len(x) == 1 else f"(Utilities|String|Append {x[0]} {ap(*x[1:])})"
+
+
+N_ORT = """(fn OrtName (Level)
+  (if (Utilities|String|EqualExactly(String) Level "L_AshWorld")
+    (return "Aschtal")
+    (elif (Utilities|String|EqualExactly(String) Level "L_AshTests")
+      (return "Testgelände")
+      (else
+        (return "unbekannter Ort")))))"""
+N_LADE = f"""(fn StandLaden (Key)
+  (bind sv (Utilities|Casting|CastToSAV_ServerData :Object (SaveGame|LoadGameFromSlot Key 0))
+    (:then
+      (return sv))
+    (:CastFailed
+      (return (Variables|Default|GetLeerStand)))))"""
+N_TAGUHR = f"""(fn TagUhr (Sv Komma)
+  (Utilities|IsValid Sv
+    (:"Is Not Valid"
+      (return ""))
+    (:"Is Valid"
+      (bind tag ({SV}GetAshTag :self Sv))
+      (if (< tag 1)
+        (return "")
+        (else
+          (bind uhr ({SV}GetAshUhrzeit :self Sv))
+          (if (< uhr 0.0)
+            (return {ap('"Tag "', '(Utilities|String|ToString(Integer) tag)')})
+            (else
+              (bind ut (CallFunction|UhrText :Uhr uhr))
+              (return {ap('"Tag "', '(Utilities|String|ToString(Integer) tag)', '(select Komma ", " " · ")', 'ut')}))))))))"""
+N_HERKUNFT = f"""(fn HerkunftText (Sv)
+  (Utilities|IsValid Sv
+    (:"Is Not Valid"
+      (return "Autospeichern"))
+    (:"Is Valid"
+      (if (Utilities|String|IsEmpty ({SV}GetAshHerkunft :self Sv))
+        (return "Autospeichern")
+        (else
+          (return ({SV}GetAshHerkunft :self Sv)))))))"""
+N_DATUM = f"""(fn Datum (Zeit)
+  (bind u (Math|DateTime|ToUnixTimestampDouble Zeit))
+  (if (< u 1735776000.0)
+    (return "–")
+    (else
+      (bind off (- (Math|DateTime|ToUnixTimestampDouble (Math|DateTime|Now)) (Math|DateTime|ToUnixTimestampDouble (Math|DateTime|UTCNow))))
+      (bind lokal (+ u off))
+      (bind tag (Math|Float|Floor (/ lokal 86400.0)))
+      (bind heute (Math|Float|Floor (/ (+ (Math|DateTime|ToUnixTimestampDouble (Math|DateTime|UTCNow)) off) 86400.0)))
+      (bind sek (- lokal (* tag 86400.0)))
+      (bind h (Math|Float|Truncate (/ sek 3600.0)))
+      (bind mi (CallFunction|Zwei :Zahl (Math|Float|Truncate (/ (- sek (* h 3600.0)) 60.0))))
+      (bind uhr {ap('(Utilities|String|ToString(Integer) h)', '":"', 'mi')})
+      (if (== tag heute)
+        (return {ap('"heute "', 'uhr')})
+        (elif (== tag (- heute 1))
+          (return {ap('"gestern "', 'uhr')})
+          (else
+            (bind d (Math|DateTime|FromUnixTimestamp (Math|Float|Truncate lokal)))
+            (bind tt (CallFunction|Zwei :Zahl (Math|DateTime|GetDay d)))
+            (bind mo (CallFunction|Zwei :Zahl (Math|DateTime|GetMonth d)))
+            (return {ap('tt', '"."', 'mo', '"."', '(Utilities|String|ToString(Integer) (Math|DateTime|GetYear d))', '" "', 'uhr')})))))))"""
+N_DAUER = f"""(fn Dauer (Sek)
+  (if (< Sek 60.0)
+    (return "–")
+    (else
+      (bind h (Math|Float|Truncate (/ Sek 3600.0)))
+      (bind m (Math|Float|Truncate (/ (- Sek (* h 3600.0)) 60.0)))
+      (if (> h 0)
+        (return {ap('(Utilities|String|ToString(Integer) h)', '" h "', '(Utilities|String|ToString(Integer) m)', '" min"')})
+        (else
+          (return {ap('(Utilities|String|ToString(Integer) m)', '" min"')}))))))"""
+# Zeile der Liste: „Tag 3 · 19:40 · Aschtal“ (alte Stände „– · Aschtal“); Hauptmenü: „Weltname · Tag 3, 19:40“
+N_ZEILE_ROW = f"""(fn StandZeile (Daten)
+  (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData Daten))
+  (bind ort (CallFunction|OrtName :Level lv))
+  (bind tu (CallFunction|TagUhr :Sv (CallFunction|StandLaden :Key (Variables|Default|GetKey)) :Komma false))
+  (if (Utilities|String|IsEmpty tu)
+    (return {ap('"– · "', 'ort')})
+    (else
+      (return {ap('tu', '" · "', 'ort')}))))"""
+N_ZEILE_MAIN = f"""(fn StandZeile (Daten)
+  (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData Daten))
+  (bind ort (CallFunction|OrtName :Level lv))
+  (bind tu (CallFunction|TagUhr :Sv (CallFunction|StandLaden :Key (Variables|Default|GetStandName)) :Komma true))
+  (if (Utilities|String|IsEmpty tu)
+    (return {ap('(Utilities|String|ToString(Name) sn)', '" · "', 'ort')})
+    (else
+      (return {ap('(Utilities|String|ToString(Name) sn)', '" · "', 'tu')}))))"""
+N_ROW_SETZEN = f"""(fn Setzen (NeuKey NeuDaten)
+  (Variables|Default|SetKey NeuKey)
+  (Variables|Default|SetDaten NeuDaten)
+  (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData NeuDaten))
+  (Widget|SetText(Text) (Variables|WBP_AshSaveRow|GetWelt) (Utilities|Text|ToText(Name) sn))
+  (Widget|SetText(Text) (Variables|WBP_AshSaveRow|GetInfo) (Utilities|Text|ToText(String) (CallFunction|StandZeile :Daten NeuDaten)))
+  (bind he (CallFunction|HerkunftText :Sv (CallFunction|StandLaden :Key NeuKey)))
+  (Widget|SetText(Text) (Variables|WBP_AshSaveRow|GetHerkunft) (Utilities|Text|ToText(String) he))
+  (if (Utilities|String|EqualExactly(String) he "Autospeichern")
+    (Class|Text|SetColorandOpacity :self (Variables|WBP_AshSaveRow|GetHerkunft) :ColorAndOpacity "{sc("#A9A294")}")
+    (else
+      (Class|Text|SetColorandOpacity :self (Variables|WBP_AshSaveRow|GetHerkunft) :ColorAndOpacity "{sc("#F0CF7A")}"))))"""
+N_DETAIL = f"""(fn Detail ()
+  (bind n (Utilities|Array|Length (Variables|Default|GetKeys)))
+  (if (== n 0)
+    (Widget|SetVisibility ({V}Leer) "HitTestInvisible")
+    (Widget|SetVisibility ({V}DetailDaten) "Hidden")
+    (Widget|SetVisibility ({V}KnopfLaden) "Collapsed")
+    (Widget|SetVisibility ({V}KnopfLoeschen) "Collapsed")
+    (else
+      (Widget|SetVisibility ({V}Leer) "Collapsed")
+      (Widget|SetVisibility ({V}DetailDaten) "SelfHitTestInvisible")
+      (Widget|SetVisibility ({V}KnopfLaden) "Visible")
+      (Widget|SetVisibility ({V}KnopfLoeschen) "Visible")
+      (bind key (Utilities|Array|Get(acopy) (Variables|Default|GetKeys) (Variables|Default|GetAuswahl)))
+      (Variables|Default|SetKey key)
+      (bind (d g) (Utilities|Map|Find {GETSAVES} key))
+      (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData d))
+      (bind sv (CallFunction|StandLaden :Key key))
+      (Widget|SetText(Text) ({V}DWelt) (Utilities|Text|ToText(Name) sn))
+      (Widget|SetText(Text) ({V}DZeile) (Utilities|Text|ToText(String) (CallFunction|StandZeile :Daten d)))
+      (Widget|SetText(Text) ({V}WGespeichert) (Utilities|Text|ToText(String) {ap('(CallFunction|Datum :Zeit lp)', '" · "', '(CallFunction|HerkunftText :Sv sv)')}))
+      (if (Utilities|String|EqualExactly(String) lv "L_AshWorld")
+        (Appearance|SetBrushfromTexture :self ({V}Bild) :Texture "/Game/Ash/UI/Menus/T_AshLoad_Wald.T_AshLoad_Wald")
+        (else
+          (Appearance|SetBrushfromTexture :self ({V}Bild) :Texture "/Game/Ash/UI/Menus/T_AshMenu_Siegelbild.T_AshMenu_Siegelbild")))
+      (Utilities|IsValid sv
+        (:"Is Valid"
+        (Widget|SetText(Text) ({V}WSpielzeit) (Utilities|Text|ToText(String) (CallFunction|Dauer :Sek ({SV}GetAshSpielzeit :self sv))))
+        (Widget|SetText(Text) ({V}WGruppe) (Utilities|Text|ToText(String) (select (Utilities|String|IsEmpty ({SV}GetAshGruppe :self sv)) "–" ({SV}GetAshGruppe :self sv))))
+        (Widget|SetText(Text) ({V}WFigur) (Utilities|Text|ToText(String) (select (Utilities|String|IsEmpty ({SV}GetAshFigur :self sv)) "–" ({SV}GetAshFigur :self sv))))
+        )
+        (:"Is Not Valid"
+          (Widget|SetText(Text) ({V}WSpielzeit) "–")
+          (Widget|SetText(Text) ({V}WGruppe) "–")
+          (Widget|SetText(Text) ({V}WFigur) "–"))))))"""
+N_PARAMS = {"OrtName": [("Level", "string", True), ("Ort", "string", False)], "StandLaden": [("Key", "string", True)],
+            "TagUhr": [("Komma", "bool", True), ("Text", "string", False)], "HerkunftText": [("Text", "string", False)],
+            "Datum": [("Text", "string", False)], "Dauer": [("Sek", "float", True), ("Text", "string", False)],
+            "StandZeile": [("Zeile", "string", False)]}
+N_CODE = {"OrtName": N_ORT, "StandLaden": N_LADE, "TagUhr": N_TAGUHR, "HerkunftText": N_HERKUNFT, "Datum": N_DATUM, "Dauer": N_DAUER}
+
+
+def stand_fn(b, namen, zeile, suf=""):
+    """Hilfsfunktionen für Spielstände in Blueprint b anlegen (Objekt-/Struktur-Parameter von Hand)."""
+    svk = unreal.load_asset(P_SAVSV).generated_class()
+    if "LeerStand" not in BT.list_variables(b):
+        BT.add_object_variable(b, "LeerStand", svk)
+    for n in ["Zwei", "UhrText"]:
+        graph_neu(b, n + suf, HILFS_PARAMS[n])
+    for n in namen + ["StandZeile"]:
+        g = graph_neu(b, n + suf, N_PARAMS[n])
+        dsl = str(BT.read_graph_dsl(g))
+        if n == "StandLaden" and "Sv" not in dsl:
+            BT.add_object_function_param(g, "Sv", svk, False)
+        if n in ("TagUhr", "HerkunftText") and "Sv" not in dsl:
+            BT.add_object_function_param(g, "Sv", svk, True)
+        if n == "StandZeile" and "Daten" not in dsl:
+            BT.add_struct_function_param(g, "Daten", struct_ssd(), True)
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "Zwei" + suf), eigen(H_ZWEI, suf))
+    schreiben(BT.get_graph(b, "UhrText" + suf), eigen(H_UHRTEXT, suf))
+    for n in namen:
+        schreiben(BT.get_graph(b, n + suf), eigen(N_CODE[n], suf))
+    schreiben(BT.get_graph(b, "StandZeile" + suf), eigen(zeile, suf))
+
+
+def datum_param(b, suf=""):
+    g = BT.get_graph(b, "Datum" + suf)
+    if "Zeit" not in str(BT.read_graph_dsl(g)):
+        BT.add_struct_function_param(g, "Zeit", unreal.DateTime.static_struct(), True)
+
+
+if ABSCHNITT == "s4n_row":
+    bp = P_ROW
+    b = unreal.load_asset(bp)
+    meine.append(bp)
+    alt = [g.get_name() for g in BT.list_graphs(b)]
+    leeren(BT.get_graph(b, "Setzen"))
+    stand_fn(b, ["OrtName", "StandLaden", "TagUhr", "HerkunftText"], N_ZEILE_ROW, "R")
+    schreiben(BT.get_graph(b, "Setzen"), eigen(N_ROW_SETZEN, "R"))
+    for n in ("Zwei", "UhrText", "OrtName", "StandLaden", "TagUhr", "HerkunftText", "StandZeile"):
+        if n in alt:
+            bel.remove_function_graph(b, n)
+    kompilieren(bp)
+    speichern()
+
+if ABSCHNITT == "s4n_fenster":
+    bp = P_SAVE
+    b = unreal.load_asset(bp)
+    meine.append(bp)
+    # Detail: Angelegt und Welt (interner Kartenname) fallen weg, dazu Spielzeit, Gruppe, Figur
+    for n in ("WErstellt", "WKarte"):
+        if w_(bp, n + "Zeile"):
+            reg("RemoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}Zeile"))
+    for i, (n, lbl) in enumerate((("WSpielzeit", "Spielzeit"), ("WGruppe", "Gruppe"), ("WFigur", "Figur"))):
+        if not w_(bp, n):
+            h = add(bp, C["HorizontalBox"], n + "Zeile", "DetailDaten", 4 + i)
+            slot(h, pad=(0, 6, 0, 0), h="FILL")
+            l = add(bp, C["TextBlock"], n + "Label", n + "Zeile")
+            text(l, lbl, font("F_AshSourceSans", "Regular", 13), lin("#A9A294"))
+            slot(l, fill=True)
+            v = add(bp, C["TextBlock"], n, n + "Zeile")
+            text(v, "–", font("F_AshSourceSans", "Regular", 13), lin("#ECE4D2"))
+            reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    # Reiter Speichern: Grund für das Grau
+    if not w_(bp, "SpeichernGrund"):
+        g = add(bp, C["TextBlock"], "SpeichernGrund", "Wurzel")
+        text(g, "Speichern nur im Spiel, nur der Host", font("F_AshSourceSans", "Regular", 12), lin("#8D887E"))
+        slot(g, pad=(150, 74, 0, 0), h="CENTER", v="TOP")
+    w_(bp, "Bild").set_editor_property("background", brush(res=f"{MENUS}/T_AshMenu_Siegelbild"))
+    variable(bp, "Key", "string")
+    leeren(BT.get_graph(b, "Detail"))   # alte Detail-Knoten zeigen auf entfernte Zeilen
+    alt = [g.get_name() for g in BT.list_graphs(b)]
+    graph_neu(b, "DatumF", N_PARAMS["Datum"])
+    datum_param(b, "F")
+    stand_fn(b, ["OrtName", "StandLaden", "TagUhr", "HerkunftText", "Datum", "Dauer"], N_ZEILE_ROW, "F")
+    schreiben(BT.get_graph(b, "Detail"), eigen(N_DETAIL.replace("{V}", V).replace("{GETSAVES}", GETSAVES), "F"))
+    for n in ("Zwei", "UhrText", "OrtName", "StandLaden", "TagUhr", "HerkunftText", "Datum", "Dauer", "StandZeile"):
+        if n in alt:
+            bel.remove_function_graph(b, n)
+    kompilieren(bp)
+    speichern()
+
+if ABSCHNITT == "s4n_main":
+    b = unreal.load_asset(P_MAIN)
+    meine.append(P_MAIN)
+    stand_fn(b, ["OrtName", "StandLaden", "TagUhr"], N_ZEILE_MAIN)
+    kompilieren(P_MAIN)
+    speichern()
+
+
+if ABSCHNITT == "s4n_loeschen":   # Löschen entfernt auch die Spielstand-Datei
+    b = unreal.load_asset(P_SAVE)
+    meine.append(P_SAVE)
+    schreiben(BT.get_graph(b, "Loeschen"), S_LOESCHEN.replace("{V}", V))
+    kompilieren(P_SAVE)
     speichern()

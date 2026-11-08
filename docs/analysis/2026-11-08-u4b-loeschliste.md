@@ -13,7 +13,7 @@ Sichtung für S7evens Freigabe am Schluss. Gelöscht ist noch nichts. Jede Datei
 | 2 | Demo-Karte | `/Game/Dreamrise_UMSE/Levels/L_Showcase` | ja | niemand |
 | 3 | 32 Demo-Bilder `T_Demo_*` | `/Game/Ash/Shared/BaseAssets/Assets/Art/UI/` (und `Minimap/T_Demo_Minimap`) | ja | nur `L_Demo`. Nach Nr. 1 frei |
 | 4 | Fallschirm-Klang und -Bilder ohne Verwender | `T_Parachute`, `T_Parachute_Normal`, `WAV_ParachuteLoop_01`, `WAV_ParachuteStart` | ja | niemand |
-| 5 | Test-Spielstände vom 08.11. (U4b Schritt 4) | `H:\ASH\Saved\SaveGames\SAVE_C4DA4D…`, `SAVE_F01EF…`, `SAVE_D1505…` samt ihren Einträgen in `SAVE_LocalData` | nein (Saved) | Laufzeitdaten |
+| 5 | Test-Spielstände vom 08.11. (U4b Schritt 4 und Nacharbeit) | Dateien `SAVE_C4DA4D…`, `SAVE_F01EF…`, `SAVE_67278F…` ohne Eintrag (UMPS löschte nur den Eintrag); `SAVE_D1505…` „Welt 4“ mit Eintrag; Eintrag „Welt 3“ (`SAVE_4217F5…`) ohne Datei | nein (Saved) | Laufzeitdaten |
 | 6 | Alter Spielstand, der auf `L_Demo` zeigt (Eintrag vom 05.11.) | Eintrag „My New Save 849422“ in `SAVE_LocalData` | nein (Saved) | Laufzeitdaten; im Lade-Fenster löschbar |
 
 ## Nicht löschen, weil noch verwendet
