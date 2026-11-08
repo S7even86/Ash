@@ -185,3 +185,54 @@ Diese Namen nutzen andere Blueprints. Herkunft: **D** = in den DSL-Graphen geseh
 - Loslassen außerhalb eines Platzes und jeder Reiterwechsel werfen den ganzen Stapel weg: für Ash entscheiden, ob das so bleiben soll.
 - Warteschlange beim Spieler: Zutaten werden erst am Ende geprüft und abgezogen; zwei Spieler an einer Station arbeiten unabhängig.
 - Plan Schritt 3 prüft „Q/E wechselt die Reiter“, UMPS nutzt A/D und Schultertasten.
+
+## 8. Menüs (U4b, Schritt 1)
+Stand 08.11., im Editor gelesen (H:\ASH 720901c), nichts gespeichert. Graphen als Text: `H:/ASH/Saved/u4b_dsl/<Blueprint>__<Graph>.dsl`, dazu `__graphs.txt` und `__vars.txt` je Blueprint (18 Blueprints, 145 Graphen, alle lesbar). Lese-Skript: `Tools/u4b_ablesen.py`.
+
+### Welt eröffnen, laden, beitreten
+- **Sitzung:** `BP_LobbyController.AshSteamSitzung` (BeginPlay, 1 s Verzug, nur lokal und mit Autorität): DestroySession → CreateAdvancedSession (4 Plätze). Das Menü kann es selbst rufen.
+- **Start im Lobby-Menü** (`W_LobbyMenu.Start`): Host öffnet `W_SaveSelector`, sonst nur Bereit umschalten. Läuft der Countdown, stoppt Start ihn.
+- **Spielstand wählen** (`W_SaveSelectorItem.Select`): `BPI_GameInstance_SetServerSaveName` → `W_LobbyMenu.StartGame(Level aus S_SaveSelectorData)`.
+- **StartGame:** nur Host; alle bereit (`IsEverybodyReady`) → `BPC_LobbyComponent.StartHostCountdown(Level, HostCountdownTime)`, sonst Chat „Players are not ready!“. Gast: Bereit umschalten.
+- **StartHostCountdown → HostGame(Level, Delay):** `CLIENTOnHosted` an alle Lobby-Controller (Abblenden, Pods aus, Eingabe nur Spiel), dann `servertravel <Level>?listen` per Konsole. Kein OpenLevel.
+- **Beitreten mit Einladung:** `BP_AshGameInstance.OnSessionInviteAccepted` → DestroySession → JoinSession.
+- **Beitreten mit Suchergebnis:** `BPC_LobbyComponent.JointoSession(Session)` → DestroySession → JoinSession → `CLIENTOnHosted(1)`; Fehler nur als PrintString.
+- **Sitzungen suchen:** gibt es nicht (kein `FindSessionsAdvanced`), bleibt Aufgabe für Schritt 7.
+- **Feste Ziele im Menü:** `OpenTutorial` → `StartHostCountdown("L_AshWorld")`, `PlayDemo` → `servertravel L_AshWorld?listen`. `OpenServerMenu` und `AddFriendsMenu` sind leer (PrintString "").
+- **Kick:** `IssueKickPlayer(UniqueID)` → `Disconnect` beim Betroffenen: `OpenLevel(<aktuelle Karte>, listen)`.
+
+### Wer OpenLevel ruft
+| Blueprint | Ereignis | Ziel |
+|---|---|---|
+| `BP_PlayerController` | `BPI_PlayerController_Disconnect` (lokal) und `CLIENTDisconnect` | `L_Redirector` |
+| `BPC_LobbyComponent` | `Disconnect` (Kick) | aktuelle Karte, Option `listen` |
+- Alle übrigen Kartenwechsel laufen über `servertravel` (oben).
+- Die Kartenwahl im Spielstand-Fenster kommt nicht aus einem Graphen: `W_SaveSelector.GetSelectedLevel` liest den gewählten `W_LevelChooser`-Eintrag (dessen Feld `LevelName` steht im Widget-Baum). Darum fand die Byte-Suche `L_AshTests`, `L_Demo` und `L_Showcase` in `W_SaveSelector`, aber keinen Graphen dazu.
+- `L_AshTests`, `L_Demo` in `BP_PlayerController` (Byte-Suche) stehen in keinem Graphen: Reste in Feldern oder Standardwerten, in Schritt 2 im Editor prüfen.
+
+### Wo die Einstellungen gespeichert werden
+- Spielstand-Platz `SAVE_LocalData`, Klasse `SAV_Options` (Felder Video Settings, Control Settings, UI Settings, Saves, Current Selected Save). Angelegt und geladen in `BP_AshGameInstance.Init`, Variable `Local Save`; geschrieben über `BPI_GameInstance_RequestLocalSave`.
+- Video, Steuerung und UI sind Maps (Aufzählung → Wert). Geschrieben wird in den Knöpfen `W_OptionButton_*` (nicht ausgelesen), die Seiten `W_Option_*` zeigen nur Beschreibungen.
+- **Ton** steht in der Map Control Settings: Schlüssel 9 = Gesamt, 13 Musik, 14 Welt, 15 Effekte, 16 Sprachchat, 17 Vertonung; `BPC_LobbyComponent.LoadOptions` setzt damit `SCM_Master` (je Klasse Wert × Gesamt). Video: je Eintrag `sg.*`-Konsolenbefehl.
+- **Tastenbelegung:** Enhanced Input User Settings (`IMC_Default` registriert in `BP_LobbyController.BeginPlay`), nicht in `SAV_Options`.
+- Fest in `BP_AshGameInstance.Init`: `sg.resolutionquality 90`, `t.maxfps 120`, `r.Streaming.Poolsize 0` u. a.; überschreibt bei jedem Start.
+- Ash-Felder (Spiel-Seite, Lebensanzeige) kommen in Schritt 6 als neue Schlüssel in dieselben Maps oder als eigene Felder in `SAV_Options`.
+
+### Spielstand: was es für „Tag · Uhrzeit · Ort“ gibt
+- **Liste der Stände:** `SAV_Options.Saves` (Map Platzname → `S_SaveSelectorData`). Felder nur `SaveName`, `CreatedTimestamp`, `LastPlayedTimestamp`, `Level`. Bild je Karte über `BFL_Ash.GetLevelSaveImage(Level)`.
+- **Welt-Stand:** eigener Platz je Stand (`SAVE_<Zeitstempel>`), Klasse `SAV_ServerData` (Players Save, Build Saves, Vehicle Saves). Geladen von `BPC_ServerSaveSystem.LoadSave` über den Namen aus der GameInstance; gespeichert verzögert (`SaveServerData`, AsyncSaveGameToSlot) oder sofort.
+- **Je Spieler** (`S_PlayerSave` in Players Save): u. a. `Time`, `RespawnPoint`, `RespawnBuilding`, `Level`, `Health`, Inventar.
+- **Ergebnis:** Uhrzeit gibt es (`S_PlayerSave.Time`, je Spieler). **Tag und Ort fehlen.** Für die Zeile braucht Schritt 4 neue Felder in `S_SaveSelectorData` (Tag, Uhrzeit, Ortsname, Herkunft Autospeichern/Bettrolle/Bett, Spielzeit), beim Speichern mitgeschrieben. `LastPlayedTimestamp` wird beim Anlegen auf `2025.01.01-00.00.00` gesetzt, ob es später nachgeführt wird, ist nicht ausgelesen.
+- „Weiterspielen“ (neuester Stand) muss nach `LastPlayedTimestamp` sortieren, sobald das nachgeführt wird.
+
+### Pause
+- `W_PauseMenu`: Weiter (`TogglePauseMenu` in `BPC_SharedActions`), Einstellungen (`W_Options` im SecondaryMenu), Disconnect (Host „Exit Game“, Gast anderer Text) → `BPI_PlayerController_Disconnect` → `L_Redirector`, Viewmode (wird Hilfe), Respawn (9 999 999 Schaden), Credits leer, Featureslist → Ash-Discord.
+- Ein leerer `LaunchURL` (623b49d) steht nicht im gelesenen Graphen, das Ereignis Credits ist leer; ob ein unverbundener Knoten liegt, in Schritt 5 im Editor ansehen. Der verbliebene `LaunchURL` (Featureslist, auch `W_LobbyMenu.OpenCredits`) ist der Ash-Discord `discord.gg/da2UfGsZff` von Platz 14, kein Paket-Link.
+- Gruppe: kein Teil der Pause, kommt in Schritt 5 neu (`GameState.PlayerArray`).
+
+### Karte und Händler (Kurzblick)
+- `W_Bigmap`: Marker über `Add Bigmap Marker`, Zoom, Ziehen, Doppelklick; einziger Aufruf in die Missionen: `ToggleCheckpointMarker`. Felder `Map Data`, `Marker References`, `Bigmap Material`.
+- `W_Shop`: nur `Update Buy List`, `Update Sell List`, `OnKeyDown`; keine Server-Ereignisse im Fenster selbst (Kauf und Verkauf liegen in `W_Shop_Item` und `BPC_PlayerInventoryComponent`, Schritt 10).
+
+### Beim Beenden des Editors
+- `read_graph_dsl` markiert die 18 gelesenen Blueprints als ungespeichert: im Fenster „Save Content“ **Don't Save**.
