@@ -45,15 +45,15 @@ Gewählt nach acht Runden auf der Seite „Ash Lebensanzeige“ (https://claude.
 
 | Teil | Position und Größe | Farbe | Sichtbar |
 |---|---|---|---|
-| Siegel | links 2 %, oben 4 %, Ø 4,4 % | Konzept-Siegel A | immer; glimmt kräftig (Schein 1,6 %, pulst 1,4 s) in der Farbe der Gefahr bei Blutung, Gift, Kälte, Hitze oder einem Wert ≤ 25 |
-| Lebenslinie | 0,9 % rechts vom Siegel, 15 % × 0,46 %, goldene Endkappe 0,08 % | `#C8382C`, Trefferspur `#EFE9DC` 78 %, zieht 0,7 s nach | immer; Zahl 0,72 % Oswald rechts daneben |
-| Ausdauerlinie | darunter, 11,7 % × 0,3 %, Endkappe | `#D9B24A` | immer, keine Zahl |
-| Rauten | Reihe unter den Linien, je 1,6 %, Abstand 1 %, Zahl 0,7 % darunter | Hunger `#B8933C`, Durst `#4F8FD0`, Kälte `#6FB4E8`, Hitze `#E08A3A`, Gift `#8FB36A`, Luft `#9FD3E6`; Füllung = Stand | Hunger oder Durst < 50, Temperatur < 5 °C oder > 32 °C, Gift > 0, Luft nur unter Wasser; pulst ab ≤ 25; Ein- und Ausblenden 0,4 s |
+| Siegel | links 2 %, oben 4 %, Ø 6,4 % (vorher 4,4 %, S7even 08.11. „oben links größer“) | Konzept-Siegel A | immer; glimmt kräftig (Schein 1,6 %, pulst 1,4 s) in der Farbe der Gefahr bei Blutung, Gift, Kälte, Hitze oder einem Wert ≤ 25 |
+| Lebenslinie | 0,9 % rechts vom Siegel, 20 % × 0,62 %, goldene Endkappe 0,08 % | `#C8382C`, Trefferspur `#EFE9DC` 78 %, zieht 0,7 s nach | immer; Zahl 0,95 % Oswald rechts daneben |
+| Ausdauerlinie | darunter, 15,6 % × 0,42 %, Endkappe | `#D9B24A` | immer, keine Zahl |
+| Rauten | Reihe unter den Linien, je 2 %, Abstand 1 %, Zahl 0,7 % darunter | Hunger `#B8933C`, Durst `#4F8FD0`, Kälte `#6FB4E8`, Hitze `#E08A3A`, Gift `#8FB36A`, Luft `#9FD3E6`; Füllung = Stand | Hunger oder Durst < 50, Temperatur < 5 °C oder > 32 °C, Gift > 0, Luft nur unter Wasser; pulst ab ≤ 25; Ein- und Ausblenden 0,4 s |
 | Zustände | hinter den Rauten, feiner Trennstrich, je Ø 1,75 % | Farbe des Zustands | solange er wirkt |
 
 - Kein Gewicht, kein Schaden, keine Rüstung im HUD (S7even 05.11.); sie stehen im Inventar unter der Figur.
 - Ausdauer nicht an der Figur (S7even 05.11.). Keine Statuskreise mehr, Müdigkeit kommt ab U6 als Raute.
-- Die Zahl am Leben liegt mit 0,72 % bewusst unter der Untergrenze aus §3 (0,8 %), weil die Zahlen kleiner sein sollen.
+- Maße oben links seit 08.11. um rund ein Drittel größer (Stilseite Runde 2, alle Teile im selben Verhältnis). Die Zahl am Leben liegt damit mit 0,95 % wieder über der Untergrenze aus §3.
 
 **Schnellleiste für U4a bestätigt (S7even 05.11.2026, Seite „Ash Schnellleiste“ https://claude.ai/artifact/5wW7xH4atNiytf6unmVUBK, Fassung „Nach der Vorgabe vom Oktober“):** genau die Zeile „Schnellleiste“ in §1 (9 Plätze à 4,2 %, Nummer, Anzahl, Haltbarkeit, goldener Rand, Name darunter, Lichtplatz F abgesetzt), dazu eine Brennleiste unter dem Lichtplatz, solange das Licht brennt. In den Plätzen stehen die **echten Gegenstandsbilder** (Item-Icons aus U3a), keine Strichsymbole. Dieselbe Leiste steht in allen Fenstern an derselben Stelle (Herstellen Fassung 4).
 
@@ -74,6 +74,90 @@ Gewählt nach acht Runden auf der Seite „Ash Lebensanzeige“ (https://claude.
 - **Text:** ohne Kasten, Schlagschatten `0 1px 2px schwarz`; Kästen nur für Quest-Liste, Werkzeug, Hinweis.
 - **Symbole:** eine Linienstärke, weiß, 24er-Raster; Quelle `Craft Resources Icons` (migrieren) oder eigene; keine Emoji.
 - **Ton:** kurze Materialklänge (Leder, Eisen, Pergament), kein Piepen.
+
+### 3a. Fensterstil „Schlank“ (S7even 08.11.2026, gilt für alle Fenster)
+
+Gewählt auf der Seite „Ash Oberfläche Stil“ (https://claude.ai/artifact/YPdLRi5Ldsz6RvJ85RyWkF): Runde 1 „Geschmiedet“, Runde 2 Fassung **A3 Schlank**. Gilt für **alle** Fenster, auch die nicht auf der Seite gezeigten: HUD, Inventar, Herstellen, Kisten und Stationen, Hauptmenü, Lobby, Spielstände, Pause mit Hilfe, Einstellungen, Karte, Händler, Credits, Bau-Fenster, Hinweise und Tooltips, Meldungen sowie jedes spätere Fenster. Anordnung und Inhalte bleiben wie in U4a/U4b entschieden; nur die Optik folgt dieser Liste. Maße in % der Bildbreite (1 em = 1 %).
+
+| Teil | Optik |
+|---|---|
+| Farben | Messing `#C9963E`, Messing hell `#F0CF7A`, Titel `#E6C784`, Text `#ECE4D2`, Nebentext `#B5AB97` (ergänzen die Farben oben; Leben, Ausdauer, Rauten bleiben) |
+| Fenster | Grund von `rgba(14,12,11,.8)` oben nach `rgba(8,8,8,.66)` unten, das Spielbild scheint durch; kein äußerer Rand. Innen feine Doppellinie: 0,06 em Messing 55 %, dann 0,28 em dunkel `rgba(12,11,10,.78)`, dann 0,05 em Messing 22 %. Weicher Schatten 2 em, 40 % schwarz |
+| Ecken | Zierecke an allen vier Ecken, 2 em groß: Messinglinie mit Rundbogen, feine zweite Linie innen, kleiner Bogen an beiden Enden, Raute in der Spitze, Farbe `#E9C77E` |
+| Titel | Großbuchstaben, Sperrung 0,18 em, Farbe `#E6C784`, dunkler Schein; darunter Zierlinie aus Messing 75 %, an beiden Enden ausgeblendet, mit Raute (0,44 em) in der Mitte |
+| Fächer | Grund `rgba(10,9,8,.45)`, Linie 0,05 em Messing 32 %; unter der Maus und gewählt: Rand Messing hell, innerer Schein, Fach hebt sich 0,06 em |
+| Knöpfe | fast durchsichtig `rgba(10,9,8,.3)`, Linie 0,05 em Messing 55 %, Schrift Messing hell; unter der Maus heller Rand und Schein; Hauptknopf voll Gold (`#ECC777` → `#A8782B`) mit dunkler Schrift |
+| Menüband links | Verlauf von 92 % schwarz nach durchsichtig rechts; senkrechte feine Doppellinie (Messing 60 % / 25 %) bei 86 % der Bandbreite; gewählter Eintrag mit Raute davor und feiner Unterlinie (7 em, Messing 65 %) |
+| Reiter | gewählter Reiter Messing hell mit kleiner Raute darunter |
+| HUD-Linien | feiner Messingsaum um Lebens- und Ausdauerlinie, Endkappe als Raute |
+| Öffnen | Fenster ziehen von der Mitte zu den Seiten auf, 0,6 s, Teile gestaffelt je 70 ms |
+
+- **Schriften (S7even 08.11.):** `Cinzel` (OFL) für Fenstertitel, Menüeinträge, Schriftzug und Untertitel im Menüband und den Hauptknopf; Oswald 500 für Knöpfe, Tasten, Werte und Zahlen; Source Sans 3 für Fließtext und Zeilen. Einzelwerte in §3b.
+- **Umsetzung:** im U4b-Chat über die Bausteine `WBP_AshWindowFrame` (Fenster, Ecken, Titel), `WBP_AshMenuBand`, `WBP_AshMenuItem` und `WBP_AshSettingRow`, in einem Durchgang; HUD und U4a-Fenster ziehen über dieselben Bausteine nach.
+
+### 3b. Werte je Baustein (A3, zum Einbauen ohne Rückfrage)
+
+Pixel bei 1920 × 1080 (UMG-Bezugsgröße, DPI-Faktor 1,0; 1 % Bildbreite = 19,2 px). Farben als Hex mit Deckkraft in Klammern. Schriften (S7even 08.11.): **Cinzel** für das Große (Fenstertitel, Menüeinträge, Schriftzug ASH, Untertitel im Band, Schrift des Hauptknopfs), **Oswald 500** für das Kleine (Knöpfe, Tasten-Kästchen, Werte, Zahlen), **Source Sans 3** für Fließtext und Zeilen. Cinzel (OFL) führt U4b nach `/Game/Ash/UI/Style` ein, samt Eintrag in `docs/reference/lager-lizenzen.md`. Schatten in UMG ohne Weichzeichnung: Versatz (0, 1), Farbe `#000000` (90 %). Werte mit „abgeleitet“ standen nicht auf der Stilseite und folgen den gezeigten Teilen.
+
+**`WBP_AshWindowFrame`**
+
+| Teil | Wert |
+|---|---|
+| Grund | senkrechter Verlauf `#0E0C0B` (80 %) oben → `#080808` (66 %) unten |
+| Innenlinie 1 | 1 px `#C9963E` (55 %), bündig am Rand |
+| Zwischenstreifen | 4 px `#0C0B0A` (78 %) |
+| Innenlinie 2 | 1 px `#C9963E` (22 %), also 5–6 px vom Rand |
+| Äußerer Rand | keiner |
+| Schatten außen | `#000000` (40 %), 38 px weich (Bild `T_AshShadowSoft` als 9-Slice oder weglassen, wenn kein weicher Schatten möglich) |
+| Innenabstand | 21 px |
+| Ecken | 38 × 38 px, 2 px über den Rand nach außen; eine Textur (SVG unten, als PNG 128 × 128 einführen), für die anderen Ecken gespiegelt (Scale −1) |
+| Titel | Cinzel 500, 15 px, Großbuchstaben, Letter Spacing 180, `#E6C784`, Schatten wie oben |
+| Titel-Zierlinie | 11 px unter der Schriftlinie, 1 px hoch, volle Breite; Verlauf waagerecht: 0 % `#C9963E` (0 %) → 18 % `#C9963E` (75 %) → 82 % `#C9963E` (75 %) → 100 % (0 %); Abstand zum Inhalt 17 px |
+| Titel-Raute | 8 × 8 px, 45° gedreht, mittig auf der Zierlinie, Füllung `#16130F`, Rand 1 px `#F0CF7A` |
+| Fach (Slot) | Grund `#0A0908` (45 %), Rand 1 px `#C9963E` (32 %); Maus/gewählt: Rand 2 px `#F0CF7A`, Schein `#D9A84A` (45 %), 1 px nach oben; Übergang 0,15 s |
+| Knopf | Oswald 500, 13 px, Großbuchstaben, Letter Spacing 60, Innenabstand 7 / 11 px; Grund `#0A0908` (30 %), Rand 1 px `#C9963E` (55 %), Schrift `#F0CF7A`; Maus: Rand 2 px `#F0CF7A`, Schein `#D9A84A` (40 %); gedrückt 1 px nach unten; Übergang 0,15 s |
+| Hauptknopf | Cinzel 600, 13 px, sonst wie Knopf; Verlauf `#ECC777` → `#A8782B` senkrecht, Schrift `#1A130A`, Oberkante 1 px `#FFF0C8` (60 %) |
+| Öffnen | 0,6 s; Deckkraft 0 → 1 und Aufdecken von der Mitte (links und rechts gleichzeitig, z. B. Masken-Parameter am RetainerBox 0 → 1); Kurve cubic-bezier(0,3; 0,7; 0,2; 1), als Schlüssel: 0 s = 0, 0,15 s = 0,65, 0,3 s = 0,92, 0,45 s = 0,99, 0,6 s = 1; Kinder gestaffelt, je Index 0,07 s später |
+
+Ecke (oben links; Farbe `#E9C77E`):
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g fill="none" stroke="#e9c77e" stroke-linecap="round"><path d="M2.5 46V11a8.5 8.5 0 0 1 8.5-8.5H46" stroke-width="2.2"/><path d="M8 46V17a9 9 0 0 1 9-9h29" stroke-width=".9" opacity=".55"/><path d="M2.5 27c6 0 9.5 3.5 9.5 9.5M27 2.5c0 6 3.5 9.5 9.5 9.5" stroke-width="1.3"/><path d="M7 3 11 7 7 11 3 7z" fill="#e9c77e" stroke="none"/></g></svg>
+```
+
+**`WBP_AshMenuBand`**
+
+| Teil | Wert |
+|---|---|
+| Größe | links, volle Höhe, 27 % Breite (518 px); Innenabstand oben/unten 61 px, seitlich 50 px |
+| Grund | waagerechter Verlauf `#080808`: 0 % (92 %) → 75 % (80 %) → 100 % (0 %) |
+| Doppellinie | senkrecht bei 86 % der Bandbreite, von 7 % bis 93 % der Höhe; links 1 px `#C9963E` (60 %), 4 px Abstand, rechts 1 px `#C9963E` (25 %) |
+| Siegel | 88 px breit, oben |
+| Schriftzug ASH | Cinzel 500, 63 px, Letter Spacing 200, Verlauf senkrecht `#F6DD9E` → `#C08F3A` (55 %) → `#6E4E1D`, Schatten wie oben; 8 px unter dem Siegel |
+| Untertitel | Cinzel 400, 14 px, Großbuchstaben, Letter Spacing 200, `#B5AB97`, 7 px darunter |
+| Menüliste | 50 px unter dem Untertitel, 27 px eingerückt, Abstand zwischen Einträgen 19 px |
+
+**`WBP_AshMenuItem`**
+
+| Teil | Wert |
+|---|---|
+| Text | Cinzel 600, 24 px, Großbuchstaben, Letter Spacing 140, `#C9BFA9` |
+| Maus / gewählt | Text `#F0CF7A`, Schatten `#F0CF7A` (35 %) |
+| Raute | nur bei Maus/gewählt: 8 × 8 px, 45°, `#F0CF7A`, 22 px links vom Text, 7 px unter der Oberkante |
+| Unterlinie | nur gewählt: 134 px breit, 1 px `#C9963E` (65 %), 6 px unter dem Text, links bündig |
+| Zusatzzeile | Source Sans 3 400, 12 px, `#B5AB97`, ohne Großbuchstaben |
+| Taste (abgeleitet) | Kästchen wie Knopf: Rand 1 px `#C9963E` (55 %), Grund `#0A0908` (30 %), Oswald 500 13 px `#F0CF7A`, Innenabstand 2 / 6 px, 12 px rechts vom Text |
+| Übergang | 0,15 s |
+
+**`WBP_AshSettingRow`** (abgeleitet von den Listenzeilen der Stilseite)
+
+| Teil | Wert |
+|---|---|
+| Zeile | Source Sans 3 400, 15 px, `#ECE4D2`; Innenabstand 7 / 10 px; Trennlinie unten 1 px `#FFFFFF` (6 %) |
+| Maus / gewählt | Grund waagerechter Verlauf `#C9963E` (24 %) → (0 %); gewählt: Text `#F0CF7A`, Raute 7 × 7 px `#F0CF7A` 8 px links der Zeile |
+| ‹ Wert › | Wert Oswald 500 15 px `#ECE4D2`, Breite fest 160 px mittig; Pfeile ‹ › 15 px `#F0CF7A`, Maus: Schatten `#F0CF7A` (35 %) |
+| Schieber | Spur 160 × 4 px `#000000` (45 %) mit Saum 1 px `#C9963E` (45 %); Füllung `#C9963E`; Griff Raute 10 × 10 px `#F0CF7A`; Zahl rechts Oswald 500 15 px |
+| Übergang | 0,15 s |
 
 ## 4. Abbildung auf ESRPG (für die Umsetzung, Paket 13 bzw. früher)
 
