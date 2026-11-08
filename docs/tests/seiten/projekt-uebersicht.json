@@ -1,21 +1,101 @@
 {
-  "datum": "2026-10-23",
-  "aktuell": "Kapitel 2 Schwert-Kampf läuft. Der erste Abgleich steht noch aus.",
+  "datum": "2026-11-08",
+  "aktuell": "Umzug auf UMPS: U4b Menüs gebaut, Handtest offen. Danach U4a-Fenster im Stil A3, dann Probe der harten Teile.",
   "kapitel": [
-    {"nr": "1", "name": "Bogen", "stand": "fertig"},
-    {"nr": "2", "name": "Schwert-Kampf", "stand": "laeuft"},
-    {"nr": "3", "name": "Stein, Erz, Kadaver", "stand": "offen"},
-    {"nr": "4", "name": "Werkzeuge Teil 2", "stand": "offen"},
-    {"nr": "5", "name": "Ernte-Animationen", "stand": "offen"},
-    {"nr": "6", "name": "Bauen und Speichern", "stand": "offen"},
-    {"nr": "7", "name": "Ausdauer, müde", "stand": "offen"},
-    {"nr": "8", "name": "Schaden", "stand": "offen"},
-    {"nr": "9", "name": "Klettern", "stand": "offen"},
-    {"nr": "10", "name": "Figuren, Gegner-KI", "stand": "offen"}
+    {
+      "nr": "U1",
+      "name": "Probe",
+      "stand": "fertig"
+    },
+    {
+      "nr": "U2",
+      "name": "Aufräumen",
+      "stand": "fertig"
+    },
+    {
+      "nr": "U3a",
+      "name": "Gegenstände",
+      "stand": "fertig"
+    },
+    {
+      "nr": "M0",
+      "name": "Koop spielbar (ohne Packen)",
+      "stand": "laeuft"
+    },
+    {
+      "nr": "U4a",
+      "name": "Spiel-Fenster",
+      "stand": "fertig"
+    },
+    {
+      "nr": "U4b",
+      "name": "Menüs",
+      "stand": "laeuft"
+    },
+    {
+      "nr": "U3b",
+      "name": "Bauen Teil 1",
+      "stand": "offen"
+    },
+    {
+      "nr": "U6a",
+      "name": "Welt ohne Ställe",
+      "stand": "offen"
+    },
+    {
+      "nr": "M1",
+      "name": "Ash-Schleife",
+      "stand": "offen"
+    },
+    {
+      "nr": "U5",
+      "name": "Figur",
+      "stand": "offen"
+    },
+    {
+      "nr": "U6b",
+      "name": "Tiefe",
+      "stand": "offen"
+    },
+    {
+      "nr": "11",
+      "name": "Schaden, Nahkampf",
+      "stand": "offen"
+    },
+    {
+      "nr": "M2",
+      "name": "Gleichstand-Build",
+      "stand": "offen"
+    }
   ],
-  "entscheiden": [],
+  "entscheiden": [
+    {
+      "id": "2026-11-08-2300-1",
+      "text": "Klettern und Überspringen (altes Kapitel 9)",
+      "grund": "Steht in keinem U-Kapitel und nicht in Phase 2. Einplanen oder nach Bedarf später?"
+    },
+    {
+      "id": "2026-11-08-2300-2",
+      "text": "Zuordnung der alten ESRPG-Kapitel 1–17 in ROADMAP.md",
+      "grund": "Lesart des Roadmap-Chats, von S7even noch nicht einzeln bestätigt."
+    }
+  ],
   "handtests": [
-    {"name": "Offene Handtests (Sammelseite)", "url": "https://claude.ai/artifact/4EiJZbZf59Rm9aEpBHDqQY", "stand": "B1–B4 ohne Urteil, Rest später"}
+    {
+      "name": "U4b Menüs (21 Punkte)",
+      "url": "https://claude.ai/artifact/4PbY8G4N9MsVVBbjVWHzrf",
+      "stand": "offen"
+    },
+    {
+      "name": "U3a-Handtest, M0-Prüfpunkte K1, L2, L3, L4, L6",
+      "url": "https://claude.ai/artifact/22Tg94VDrmgcqcqSWRz7QT",
+      "stand": "zurückgesetzt, später"
+    }
   ],
-  "geaendert": ["Seite neu angelegt."]
+  "geaendert": [
+    "ROADMAP: Phase 1 = UMPS-Schritte U1–M2 mit Stand, alte ESRPG-Kapitel und Slice-Pakete ins Archiv.",
+    "STAND: von 230 auf 53 KB; altes Ash (ESRPG) unverändert nach archiv/2026-11-08-stand-altes-ash.md.",
+    "Erledigte UMPS-Einträge von „Läuft“ nach „Fertig“ verschoben.",
+    "Prüfseiten nicht einzeln gelesen (73 Seiten)."
+  ]
 }
