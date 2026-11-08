@@ -26,4 +26,4 @@ Das Streitgespräch hat ergeben: Was Ash ausmacht, ist in H:\ASH noch nicht bele
 - Fallen aus U1–U4a beachten (Gedächtnis umps-wechsel). Keine Paket-Namen im Projekt.
 
 ## Offene Fragen an S7even
-1. Stimmt das Tor für M1 von rund 21 Bautagen ab M0?
+Keine. Entschieden 08.11.: Tor M1 nach rund 21 Bautagen ab M0, GASP vor M2.
