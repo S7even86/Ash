@@ -383,3 +383,97 @@ if U10 == "hauptknopf":
     meine.append(p)
     kompilieren(p)
     speichern()
+
+
+# ===================== Sprache L2b Art a (Leitung 09.11.): feste Graph-Texte über ST_AshUI =====================
+# Je Zeile der Umsetzungsliste (art a/b+a): in Widget/Funktion jedes ToText(String) mit Literal = Englisch oder Deutsch des Schlüssels
+# durch MakeTextfromStringTable(Advanced)(ST_AshUI, Key) ersetzen (Ausgänge umgesteckt, alter Knoten gelöscht).
+def l2b_ersetze(g, texte, key, kp):
+    infos = BT.get_node_infos(BT.find_nodes(g, ""))
+    n = 0
+    for ni in infos:
+        if not str(ni.type_id).endswith("ToText(String)"):
+            continue
+        pin = next((p for p in ni.input_pins if str(p.name) == "InString"), None)
+        if pin is None or list(pin.connected_pins) or str(pin.value).strip() not in texte:
+            continue
+        ziele = [c for p in ni.output_pins for c in p.connected_pins]
+        neu = BT.get_node_infos([BT.create_node(g, "Utilities|Text|MakeTextfromStringTable(Advanced)", unreal.IntPoint(0, 0))])[0]
+        for p in neu.input_pins:
+            if str(p.name) == "TableId":
+                BT.set_pin_value(p.pin_id, ST_ID)
+            elif str(p.name) == "Key":
+                BT.set_pin_value(p.pin_id, key)
+        aus = next(p for p in neu.output_pins if str(p.name) == "ReturnValue")
+        BT.delete_node(ni.node)
+        for z in ziele:
+            BT.connect_pins(aus.pin_id, z)
+        n += 1
+    return n
+
+
+if U10 == "l2b_a":
+    import csv as _c, collections as _col
+    tab = {z["Key"]: (z["SourceString"].strip(), z["de"].strip()) for z in _c.DictReader(open(ST_CSV, encoding="utf-8"))}
+    zeilen = [z for z in _c.DictReader(open("G:/Game/Tools/ash_tables/ash_st_texte_umsetzung.csv", encoding="utf-8")) if z["art"] in ("a", "b+a") and z["key"]]
+    zahl, fehlt = _col.Counter(), []
+    for z in zeilen:
+        key = z["key"].split()[0]
+        if key not in tab:
+            fehlt.append((z["widget"], key, "kein Key")); continue
+        p = pfad(z["widget"])
+        if not eal.does_asset_exist(p):
+            fehlt.append((z["widget"], key, "kein Widget")); continue
+        b = unreal.load_asset(p)
+        gn = [x.get_name() for x in BT.list_graphs(b) if x.get_name() == z["funktion"]] or ["EventGraph"]
+        n = l2b_ersetze(BT.get_graph(b, gn[0]), set(tab[key]), key, p)
+        if n:
+            zahl[z["widget"]] += n
+            meine.append(p)
+        else:
+            fehlt.append((z["widget"], key, z["funktion"]))
+    print(TAG, "L2b a ersetzt", dict(zahl), "ohne Treffer", len(fehlt))
+    for f in fehlt[:40]:
+        print(TAG, "OHNE", ascii(f))
+    for p in dict.fromkeys(meine):
+        kompilieren(p)
+    speichern()
+
+
+# ===================== Prüfer 2.1/2.4 (Leitung 09.11.): Rauten-Zahlen lesbar, Feuer-Anordnung wie Inventar (Rucksack links) =====================
+if U10 == "f13_rauten":
+    ps = P_STATS
+    unreal.load_asset(ps)
+    for k in ("Hunger", "Thirst", "Cold", "Heat", "Poison", "Air"):
+        w = w_(ps, f"AshD{k}_N")
+        if w:
+            fi = w.get_editor_property("font")
+            fi.set_editor_property("size", 14)
+            w.set_editor_property("font", fi)
+            w.set_editor_property("shadow_offset", unreal.Vector2D(0, 1))
+            w.set_editor_property("shadow_color_and_opacity", lin("#000000", 0.9))
+    meine.append(ps)
+    p = P_INV
+    b = unreal.load_asset(p)
+    g = BT.get_graph(b, "AshLayout")
+    n = 0
+    for ni in BT.get_node_infos(BT.find_nodes(g, "")):
+        for pin in ni.input_pins:
+            if str(pin.value) == "(Minimum=(X=0.282500,Y=0.120000),Maximum=(X=0.717500,Y=0.660000))":
+                n += 1   # Fall 1 (Herstellen) und 3 (Feuer) haben denselben Wert; nur Feuer ändern: Fall 3 ist der zweite Treffer
+    treffer = 0
+    for ni in BT.get_node_infos(BT.find_nodes(g, "")):
+        for pin in ni.input_pins:
+            if str(pin.value) == "(Minimum=(X=0.282500,Y=0.120000),Maximum=(X=0.717500,Y=0.660000))":
+                treffer += 1
+                if treffer == 2:
+                    BT.set_pin_value(pin.pin_id, "(Minimum=(X=0.050000,Y=0.120000),Maximum=(X=0.490100,Y=0.660000))")
+    s = w_(p, "AshRefineryBox").get_editor_property("slot")
+    ld = s.get_editor_property("layout_data"); an = ld.get_editor_property("anchors")
+    an.set_editor_property("minimum", unreal.Vector2D(0.5055, 0.12)); an.set_editor_property("maximum", unreal.Vector2D(0.73, 0.83))
+    ld.set_editor_property("anchors", an); s.set_editor_property("layout_data", ld)
+    print(TAG, "Anker-Treffer", n)
+    meine.append(p)
+    for x in (ps, p):
+        kompilieren(x)
+    speichern()
