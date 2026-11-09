@@ -99,7 +99,20 @@ Bewertet wird je Kandidat: a) Skelett, b) Bewegungsumfang, c) Koop, d) Technik u
 
 **Urteil Runde 3:** Als Grundlage nein (Einzelspieler, UE4-Skelett, Blueprint-Geflecht). Als **Quelle für Klettern, Leitern, Schwimmen und Verletzt-Posen** die beste der Sichtung, und als Vorlage für die Kletter-Logik von Slice-Punkt S3, nur mit geklärter Lizenz und eigener Replikation.
 
-## Runde 4: Kandidat 3 Action Adventure Movement (offen)
+## Runde 4: Kandidat 3 Action Adventure Movement System 2.0.17 (09.11., 17:39–17:43, Editor E:\Testprojekte\ActionAdventureMovement, 3,9 GB)
+
+**Was es ist:** „Action-Adventure Movement System“ (AAMS) von Travisty Games, Version 2.0.17, reines Blueprint-Paket mit einer Schaukarte (`AAMSShowcase`: Vaulting/Mantling, Kanten, Seile, Balken, Wandlauf, Schwimmen, Aufzug). Zwei Spielfiguren: `BP_ExampleCharacter` (Zustandsautomat) und `BP_ExampleCharacter_MotionMatching` (Standard der Karte). Editorstart 30 s.
+
+| Punkt | Befund |
+|---|---|
+| a) Skelett | Träger **UE5-Mannequin `SK_Mannequin`** (Manny-Skelett, eigenes Maskottchen-Mesh). Motion-Matching-Clips liegen auf dem UEFN-Mannequin (`Demo/MotionMatching/Characters/UEFN_Mannequin`). **MetaHuman-Beispiel mitgeliefert:** `BP_RetargetedMetaHuman_MM` und `_SM` mit **modularem** MetaHuman (Body, Face, Hoodie, Pants, Shoes als eigene Bauteile auf `metahuman_base_skel`) hinter `ABP_GenericRetarget`, genau das Muster der Ash-Kleidung (Leader-Pose, getrennte Teile). `MH_Ash_M` einhängen: Bauteile tauschen, Umrechner prüfen, etwa ein halber Tag. Der Träger ist derselbe wie bei der UMPS-Figur (Manny), damit entfällt ein Skelettwechsel. |
+| b) Umfang | 1294 Sequenzen, 187 Montagen, 55 Pose-Search-Datenbanken, 3 Chooser. Gehen 247, Laufen 248 (darunter Wandlauf), Sprint 45, Ducken 244, Springen 92, **Klettern/Kante/Traversal 159** (gestütztes und freies Hängen, Mantling, Balken, Seile), **Schwimmen 21** (Tauchen, Sprung ins Wasser), Rolle 8. **Fehlt:** Reiten 0, Nahkampf 0, Block 0, Zustände 0. |
+| c) Koop | **Im Play belegt** (Listen Server, 2 Spieler): beide spawnen als `BP_ExampleCharacter_MotionMatching`, keine Fehler im Log, die Bewegungs-Bauteile `AC_Climb`, `AC_Action`, `AC_Adventure`, `AC_State`, `AC_Interact` replizieren, `ReplicateMovement` an. Wirt- und Gastbild zeigen jeweils beide Figuren (`tests/bilder/2026-11-09-bewegung/aams-wirt-laufen.png`, `aams-gast-laufen.png`). Positionsvergleich wieder durch vertauschte Namen unbrauchbar (10 m = Spawn-Abstand). |
+| d) Technik | `Character` + CharacterMovement, Logik in wenigen Blueprint-Bauteilen (Climb, Action, Adventure, State, Interact, Footsteps, Compass, Elevator, PreCMCTick), Motion Matching optional, kein C++, kein eigenes Inventar oder Speichern. **Zu UMPS:** derselbe Träger (Manny, CMC), Bauteile statt Basisklasse, keine Überschneidung mit Inventar, Speichern oder Sitzungen: der am leichtesten einhängbare Kandidat. Schätzung Einbau in H:\ASH (Klettern, Mantling, Schwimmen an `ThirdPersonCharacter`, Kletterkanten in den Bauteilen): 3–4 Bautage. Risiko: Reibung mit UMPS-Zuständen (Schwimmen hat UMPS schon als State in `ABP_Human`), Kamera-Übergaben. |
+| e) Gefühl | Bilder: Maskottchen im Lauf vor der Mantling-Wand, Gast steht daneben; Bewegung sauber, aber neutral, Demo im Comic-Stil. Wucht entsteht nicht durch das Paket; Traversal-Montagen sind nutzbar, Stil kommt aus Ash. |
+| f) Lizenz | Fab-Produkt von Travisty Games (Doku travistygames.com), **nicht im Fab-Export vom 28.09.**: Kaufnachweis bei S7even erfragen. Marktplatz-Standardlizenz vermutet. |
+
+**Urteil Runde 4:** Bester Kandidat für **Klettern, Mantling, Seile und Schwimmen** als Zusatz zur UMPS-Figur: gleicher Träger, Bauteile ohne Gerüst, Koop läuft, MetaHuman-Beispiel modular wie bei Ash. Fortbewegungs-Kern und Kampf liefert es nicht.
 
 ## Runde 5: Vergleich und Empfehlung (offen)
 

@@ -508,3 +508,17 @@ Nur gelesen, nichts geändert. Grundregel: Nutzen ist erlaubt, auch ohne Kaufnac
 - House Forge, Medieval Alchemist, Scavengers Loot Pack
 - `bow_arrow`
 - Namensnennungen im Abspann: Paket-Abspann `W_Credits` am 05.11. gelöscht, vor dem Release braucht Ash einen eigenen Abspann (Sketchfab CC-BY, dazu die CC-BY-Pakete im alten Ash, sobald sie umziehen)
+
+
+## Nachtrag 09.11.2026 (Bewegungs-Sichtung für den MetaHuman, nur Testprojekte, nichts in Ash oder im Lager)
+
+Bericht: `docs/analysis/2026-11-09-bewegung-metahuman-vergleich.md`. Keines dieser Pakete liegt im Lager oder in H:\ASH; die Zeilen halten Herkunft und Nachweis-Stand fest, bevor etwas übernommen wird.
+
+| Paket (Testprojekt) | Produkt / Hersteller | Lizenz | Beleg |
+|---|---|---|---|
+| Epic Game Animation Sample 5.8 (`G:\UnrealProjects\GameAnimationSample`) | Game Animation Sample / Epic Games (Fab 880e319a-a59e-4ed2-b268-b32dac7fa016) | ✅ kostenlos, Standardlizenz, Kennzeichen „Verwendung mit KI zulässig: Nein“ (nicht als KI-Trainingsmaterial) | Fab-Export 28.09.2026 (`fab_library.json`), im Besitz seit 28.09. |
+| GASP_MP 5.7 mit Mutable (`E:\Testprojekte\GASP_MP57_MUTABLE`) | Epics GASP 5.7 plus fremde Mehrspieler-/Mutable-Schicht, Autor unbekannt (keine Hinweise in Widgets oder Menüs) | ❓ Herkunft und Lizenz der Zusatzschicht klären (Fab, Patreon, GitHub?) | nur das Projekt selbst |
+| ACF Ultimate 4.5 + FullSample (`G:\ACFTest`) | Ascent Combat Framework Ultimate / Dark Tower Interactive (Fab) | ❓ nicht im Fab-Export vom 28.09.; Kaufnachweis bei S7even | Projekt angelegt 09.11. aus Download |
+| Combat Master Combat Anims Bundle (in `G:\ACFTest`) | siehe Nachtrag 25.10. | ❓ wie dort, kein Kaufnachweis | – |
+| AGLS v2.0.0 (`Downloads\AGLS v2 5.8`) | Advanced Game Locomotion System v2 / Jakub W. (Patreon) | ❓ Patreon-Bedingungen je Stufe; Nachweis bei S7even | Download-Ordner |
+| Action-Adventure Movement System 2.0.17 (`E:\Testprojekte\ActionAdventureMovement`) | Travisty Games (Fab, Doku travistygames.com) | ❓ nicht im Fab-Export vom 28.09.; Kaufnachweis bei S7even | Projekt in `E:\Testprojekte` |
