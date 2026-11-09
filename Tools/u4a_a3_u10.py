@@ -1511,7 +1511,7 @@ if U10 == "l2b_d":
     G = lambda bp, n: BT.get_graph(unreal.load_asset(bp), n)
     erg = {}
     erg["Werkbank-Titel"] = bank_titel(G(P_INV, "AshBenchFind"))
-    erg["Gift"] = gift_wert(G(P_INV, "AshValues"))
+    # Gift: von der Leitung schon behoben (H:/ASH 7c90d7d), gift_wert hier nicht mehr aufrufen
     erg["Haltbarkeit"] = haltbarkeit_zeile(P_CRAFT)
     # Interaktion
     pcp = "/Game/Ash/Core/BP_PlayerController"
@@ -1546,7 +1546,7 @@ if U10 == "l2b_d":
     erg["Karte Art"] = kette(gk, "{0} · {1} m", "map.pin_kind_dist", uebersetze=(0,))
     erg["Karte Text"] = wort_ziel(gk, "GetGewText")
     print(TAG, "L2b d", erg)
-    print(TAG, "erwartet: Werkbank-Titel 1, Gift 1, Haltbarkeit 1, Interaktion ≥1, Lager je 1, Koop 1, Weltzeile 1, Posten Name ≥1,",
+    print(TAG, "erwartet: Werkbank-Titel 1, Haltbarkeit 1, Interaktion ≥1, Lager je 1, Koop 1, Weltzeile 1, Posten Name ≥1,",
           "Posten je ≥1, Posten · je 1, Karte Listen 2, Karte Art 1, Karte Text 1")
     for p in (P_INV, P_CRAFT, pcp, pfad("WBP_AshLager"), pfad("WBP_AshCoop"), pfad("WBP_AshWorldRow"), psi, pfad("W_Bigmap")):
         meine.append(p)
