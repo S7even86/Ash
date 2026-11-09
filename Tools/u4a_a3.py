@@ -20,8 +20,16 @@ P_FEUERFACH = f"{MENUS}/WBP_AshFeuerFach"
 NEBEN = lin("#B5AB97")
 
 
+_PFADE = {}
+
+
 def pfad(n):
-    return f"{MENUS}/{n}" if n.startswith("WBP_") else f"{UI}/{n}"
+    """Paketpfad eines Widgets unter /Game/Ash/UI (auch in Unterordnern wie Chat/, Lobby/, Mission/)."""
+    if not _PFADE:
+        for a in ar.get_assets_by_path("/Game/Ash/UI", recursive=True):
+            if str(a.asset_class_path.asset_name) == "WidgetBlueprint":
+                _PFADE.setdefault(str(a.asset_name), str(a.package_name))
+    return _PFADE.get(n, f"{MENUS}/{n}" if n.startswith("WBP_") else f"{UI}/{n}")
 
 
 def eltern(bp, name):
@@ -440,7 +448,7 @@ HUD_REST = {"W_Notification", "W_ShortNotification", "W_QuestLogUpdated", "W_Eli
 HUD_KASTEN = {"W_PlayerInteraction", "W_InGameQuestPanel", "W_Ingame_Objective", "W_BuildingInfo"}   # §3: Kästen nur Quest, Hinweis, Bauen
 FENSTER = {   # Widget: (Kasten = Border um den ganzen Inhalt, Titel). Kasten None = nach „lesen_rest“ eintragen
     "W_Menu": (None, "Journal"), "W_SkillMenu": (None, "Skills"),
-    "W_InviteMenu": (None, "Invite"), "W_Dialogue": (None, "Conversation"), "W_Tutorial": (None, "Help"),
+    "W_InviteMenu": ("Border_0", "Invite"), "W_Dialogue": ("Border_2", "Conversation"), "W_Tutorial": ("Border_52", "Help"),
     "W_BuildingMenu": (None, "Build"), "W_Chat": (None, "Chat"), "W_Customization": (None, "Character")}   # Titel englisch (Quelle), deutsch über die Übersetzung; Gespräch: NPC-Name über TitelSetzen (Aufgabe 2)
 ZAHL = re.compile(r"[\d\s.,:/%+\-−×]+")
 
@@ -507,7 +515,7 @@ def a3_widget(n, p):
         rahmen_um(p, kasten, None, kasten + "Rahmen", titel, None)
     elif n in FENSTER:
         print(TAG, "KASTEN OFFEN", n, "(FENSTER nach lesen_rest eintragen, sonst ohne Rahmen)")
-    de = quelle_en_baum(n, p)
+    de = 0   # Texte nicht hier umschreiben (unreal.Text löscht Schlüssel); das macht „sprache_baum“ über ST_AshUI (Leitung 09.11.)
     for name, kl, *_ in baum(p):   # Paket-Reste melden (Plan 10i)
         w = w_(p, name)
         if kl == "TextBlock" and re.search(r"\$|UMPS|UMSE|Dreamrise", str(w.get_editor_property("text"))):
@@ -520,8 +528,10 @@ def a3_widget(n, p):
           f"RichText (Stil-Tabelle prüfen): {rich}" if rich else "")
 
 
+REST_AUS = {"W_Dialogue"}   # kompiliert nach dem Umbau mit „No input structure to break for S Dialogue Branch“ (09.11.) -> 10e prüft
+
 if A3 == "rest":
-    for n in REST:
+    for n in [x for x in REST if x not in REST_AUS]:
         p = pfad(n)
         if not eal.does_asset_exist(p):
             print(TAG, "fehlt", p)
@@ -981,3 +991,111 @@ if A3 == "inhalte":
     for p in dict.fromkeys(meine):
         kompilieren(p)
     speichern()
+
+
+# ===================== Sprache L2a: Designer-Texte ohne Schlüssel auf ST_AshUI (Leitung 09.11.) =====================
+# Texte, die per Python (unreal.Text) oder als kulturfreie Texte im Baum stehen, haben keinen Schlüssel und fehlen im Gather.
+# Der Lauf setzt sie auf text_from_string_table: zuerst Ersatzliste (Widget + heutiger Text), sonst „src:<Englisch>“ (deutscher Text
+# über u4_texte.csv auf Englisch abgebildet). Texte mit Schlüssel (NSLOCTEXT, Paket) bleiben; die laufen über die PO.
+# „sprache_baum_probe“ zählt nur, „sprache_baum“ schreibt und speichert.
+TEXT_EIGENSCHAFTEN = ("text", "Label", "Titel", "Zusatz", "TasteZeichen", "hint_text")
+
+
+def de_nach_en():
+    import csv as _c
+    m = {}
+    for z in _c.DictReader(open("G:/Game/Tools/ash_tables/u4_texte.csv", encoding="utf-8")):
+        if z["de"].strip() and z["en"].strip():
+            m.setdefault(z["de"].strip(), z["en"].strip())
+    return m
+
+
+def ersatz_je_widget():
+    import csv as _c
+    m = {}
+    for z in _c.DictReader(open("G:/Game/Tools/ash_tables/ash_st_texte_ersatz.csv", encoding="utf-8")):
+        m.setdefault((z["widget"], z["heute"].strip()), z["key"])
+        m.setdefault(("*", z["heute"].strip()), z["key"])          # gleicher Text in einem anderen Widget
+    return m
+
+
+def _tabellen_maps():
+    import csv as _c
+    de, en = {}, {}
+    for z in _c.DictReader(open(ST_CSV, encoding="utf-8")):
+        if z["Key"].startswith("src:"):
+            continue
+        de.setdefault(z["de"].strip(), z["Key"])
+        en.setdefault(z["SourceString"].strip(), z["Key"])
+    return de, en
+
+
+DE_KEY, EN_KEY = _tabellen_maps()   # deutscher bzw. englischer Text -> erster sprechender Schlüssel
+
+
+def aus_tabelle(tx):
+    for f in ("text_is_from_string_table", "is_text_from_string_table"):
+        if hasattr(unreal.TextLibrary, f):
+            return getattr(unreal.TextLibrary, f)(tx)
+    return False
+
+
+def schluessel_fuer(widget, roh, ersatz, d2e):
+    t = roh.strip()
+    if not t or ZAHL.fullmatch(t):
+        return None
+    for k in (ersatz.get((widget, t)), ersatz.get(("?", t)), ersatz.get(("*", t)), DE_KEY.get(t), EN_KEY.get(t)):
+        if k and unreal.StringTableLibrary.is_registered_table_entry(ST_ID, k):
+            return k
+    en = d2e.get(t, t)
+    k = "src:" + en
+    return k if unreal.StringTableLibrary.is_registered_table_entry(ST_ID, k) else None
+
+
+if A3 in ("sprache_baum_probe", "sprache_baum"):
+    import collections as _col
+    ersatz, d2e = ersatz_je_widget(), de_nach_en()
+    zahl, fehlt = _col.Counter(), _col.defaultdict(list)
+    wbps = [str(a.package_name) for a in ar.get_assets_by_path("/Game/Ash/UI", recursive=True) if str(a.asset_class_path.asset_name) == "WidgetBlueprint"]
+    for p in wbps:
+        n = p.rsplit("/", 1)[1]
+        if n in ("W_Testing_ItemInfo",):
+            continue
+        unreal.load_asset(p)
+        geaendert = False
+        for name, kl, par, _ in baum(p):
+            w = w_(p, name)
+            for ei in TEXT_EIGENSCHAFTEN:
+                try:
+                    tx = w.get_editor_property(ei)
+                except Exception:
+                    continue
+                if not isinstance(tx, unreal.Text):
+                    continue
+                roh = str(tx)
+                if not roh.strip() or aus_tabelle(tx):
+                    continue
+                if not unreal.TextLibrary.text_is_culture_invariant(tx):
+                    zahl["mit Schlüssel"] += 1
+                    continue
+                k = schluessel_fuer(n, roh, ersatz, d2e)
+                if not k:
+                    if roh.strip() and not ZAHL.fullmatch(roh.strip()):
+                        fehlt[n].append(roh.strip()[:40])
+                    continue
+                zahl["umgestellt"] += 1
+                if A3 == "sprache_baum":
+                    w.set_editor_property(ei, unreal.TextLibrary.text_from_string_table(ST_ID, k))
+                    geaendert = True
+        if geaendert:
+            meine.append(p)
+    print(TAG, "Baum-Texte", dict(zahl), "ohne Eintrag", sum(len(v) for v in fehlt.values()))
+    import json as _j, os as _o
+    _o.makedirs("H:/ASH/Saved/qa/loc", exist_ok=True)
+    _j.dump({n: sorted(set(v)) for n, v in fehlt.items()}, open("H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    for n, v in sorted(fehlt.items()):
+        print(TAG, "FEHLT", n, ascii(v[:14]))
+    if A3 == "sprache_baum":
+        for p in dict.fromkeys(meine):
+            kompilieren(p)
+        speichern()
