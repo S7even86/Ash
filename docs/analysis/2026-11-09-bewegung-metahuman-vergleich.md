@@ -176,6 +176,49 @@ Kein Kandidat deckt alles ab, und zwei (ACF, GASP_MP) sind zweite Gerüste, die 
 ### Fragen an S7even (eine Frage: die Urteile auf der Seite)
 Auf der Artifact-Seite je Kandidat „Ja als Quelle / Nein / Später“ und die Wahl der Mischung. Dazu die Kaufnachweise für ACF Ultimate, AGLS v2 und Action Adventure Movement sowie die Herkunft von GASP_MP (Nachweise stehen in STAND unter „Wartet auf S7even“).
 
+## Einbau-Einschätzung für das heutige H:\ASH (09.11., 18:00, offline abgelesen)
+
+### Was die UMPS-Figur heute ist
+- `ThirdPersonCharacter`: `Character` mit CharacterMovement, Träger `SKM_Manny` auf **`SK_Mannequin` (UE5)**, Anim-Klasse `ABP_Human` (3,2 MB, UE5-Manny-Skelett), Ich-Sicht über `BPC_SPFP_PlayerComponent` + `ABP_SPFP_Manny_FirstPerson` (eigenes Arm-Modell), MetaHuman-Teile folgen über `ABP_Retarget_Metahuman` (Retarget Pose From Mesh, `RTG_metahuman`).
+- `ABP_Human`: Zustandsautomaten Idle/Moving mit Direction, Speed, Leaning, Turning, dazu **Swimming**, Crouch, Sprint, Ragdoll, Overlay (`UpperBody`-Slot für Werkzeuge und Waffen über `PDA_SPFP_HoldableAnimSettings`), Fahrzeug-Interface, Slots `DefaultSlot`, `UpperBody`. Eingaben: IA_Move, Look, Jump, Crouch, **Prone**, Sprint, **Roll**, Aim, Primary, Interact, Slot_01–09, Reload, Emote, Drone, UpgradeMode, SurvivalSense; ein Kontext `IMC_Default`.
+- UMPS-Animationen sind dünn: UE5_Manny 171 Dateien (84 MB, 40 Montagen), UE4_Manny 69 (8 Montagen), Metahuman 29 (10 Montagen). Das ist der Grund, warum die Bewegung heute flach wirkt, und zugleich der Grund, warum der Tausch überschaubar bleibt: nur rund 50 Montagen hängen am Träger.
+- Plugins fehlen alle: PoseSearch, Chooser, MotionWarping, AnimationWarping, AnimationLocomotionLibrary, BlendStack, CurveExpression (in H:\ASH nur MCP, Python, Water, Oceanology, Vehicles, LiveLink, Steam, AdvancedSessions). Mover wird nicht gebraucht.
+- Platz: H: 165 GB frei, Content 17,9 GB (BaseAssets 7,4 GB, nicht im Git). GASP-Animationen UEFN 2,7 GB plus Datenbanken.
+
+### Die drei Nahtstellen
+1. **Skelett.** GASP liegt auf dem UEFN-Mannequin, UMPS auf dem UE5-Manny. Drei Wege: (A) `SK_UEFN_Mannequin` als **kompatibles Skelett** von `SK_Mannequin` eintragen (gleiche Knochennamen, andere Proportionen): GASP-Clips laufen direkt auf dem Manny-Träger, kleine Fußfehler per IK; billigster Weg, aber Wirkung auf die Pose-Search-Datenbanken ungeprüft. (B) Träger auf `SKM_UEFN_Mannequin` tauschen und die rund 50 UMPS-Montagen mit dem IK-Umrechner UE5→UEFN umrechnen (GASP liefert den Umrechner in Gegenrichtung); MetaHuman-Kette auf `RTG_UEFN_to_Metahuman_nrw` umhängen; sauberster Weg, 1 Tag Mehrarbeit. (C) GASP auf Manny umrechnen und 155 Datenbanken neu bauen: nicht empfohlen. **Vorschlag: A als halbtägige Probe, sonst B.**
+2. **Anim-Blueprint.** GASPs Chooser verlangen genau die Klasse `SandboxCharacter_CMC_ABP` (Lehre 11.10.). Daher nicht kopieren, sondern GASPs ABP als **verknüpften Anim-Graph (Linked Anim Graph) in `ABP_Human` einhängen**: Bodenbewegung (Stand, Gehen, Laufen, Sprint, Ducken, Springen, Rutschen, Traversal) kommt aus GASP, alles andere bleibt UMPS (Schwimmen, Liegen, Ragdoll, Fahrzeug, Ich-Sicht, Overlay-Slot für Werkzeuge und Waffen, Emotes, Rolle). `ThirdPersonCharacter` bekommt das Interface `BPI_SandboxCharacter_Pawn` (Struktur `S_CharacterPropertiesForAnimation`: Geschwindigkeit, Beschleunigung, Gangart, Haltung, Bodenkontakt) aus seinen UMPS-Werten. Eingaben: UMPS-Tasten bleiben, GASP-Gangart aus IA_Sprint/IA_Crouch abgeleitet.
+3. **Koop.** CharacterMovement repliziert Geschwindigkeit und Beschleunigung, daraus baut GASP die Trajektorie der Fremdspieler; 11.10. veranschlagte „Netz-Glättung 1–2 Tage“. Messbar mit zwei Fenstern (Gast läuft, Wirt-Bild ohne Rutschen).
+
+### Zugewinn
+- Bewegung mit Gewicht: Starts, Stopps, Drehungen, Lehnen, Ducken/Schleichen, Rutschen, Hindernis-Übergänge aus 2050 Clips statt 171; der größte sichtbare Sprung Richtung Crimson-Desert-Stil, der mit Animationen allein möglich ist.
+- Slice-Punkt S3 (Klettern und Überspringen) wird zur Hälfte miterledigt (Vault, Hurdle, Mantle, Cliff), die andere Hälfte kommt mit den AAMS-Bauteilen.
+- Später anschließbar: GASP-Interaktionen (Stoßen, Tackle, Takedown) für Hinrichtungen, Physics-Control-Stürze, Idle-Pausen.
+- Kostenlos, Standardlizenz, keine Paket-Spuren nötig (Ordner `/Game/Vendor/GASP/`).
+
+### Risiken (Gewichtung)
+| Risiko | Wahrscheinlichkeit | Folge | Gegenmittel |
+|---|---|---|---|
+| Kompatibles Skelett (A) verbiegt Pose-Suche oder Füße | mittel | Weg B nötig, +1 Tag | halbe Tages-Probe mit Abbruchkriterium |
+| Chooser/Interface-Kopplung an die Sandbox-Klasse | hoch (bekannt) | Schritt 2 wächst auf 4 Tage | GASP-ABP unverändert als verknüpfter Graph, Interface auf der UMPS-Figur |
+| UMPS-Funktionen am ABP brechen (Schwimmen, Liegen, Werkzeug-Overlay, Ich-Sicht, Emotes) | mittel | Regressionen im Spiel | Hybrid statt Ersatz, Prüfliste je Funktion, Testkarte |
+| Fremdspieler rutschen (Trajektorie) | mittel | Koop sieht schlechter aus als heute | Messung mit zwei Fenstern vor dem Abschluss, Glättung 1–2 Tage |
+| Traversal braucht Kantendaten an Ash-Bauteilen (House Forge) | hoch | ohne Daten kein Vault an eigenen Mauern | Skript für Quaderteile, Rest von Hand; Umfang in Schritt 3 |
+| Speicher und Git: 2,7 GB Animationen | sicher | LFS-Budget, Klonzeit | wie BaseAssets: `/Game/Vendor/GASP` in `.gitignore` + Sicherung `H:/ASH_Sicherung` |
+| Erster Editorstart baut 155 Datenbanken, RAM beim Koop-Play | sicher | Minuten Wartezeit, Bluescreen-Gefahr bei Bildschirm aus | Datenbanken einmal bauen, Play nur mit Bildschirm an |
+| MetaHuman-Umrechnung wird sichtbarer (Becken, Hände) | mittel | wie heute, nur auffälliger | U5 u3 zuerst (Becken 86 cm), Finger-Ketten prüfen |
+| Zeit: 9–12 Bautage vor Bauen und Welt | sicher | M1 rückt um rund zwei Wochen | S7even hat die Reihenfolge am 09.11. so entschieden; Probe-Tag als Ausstieg |
+
+### Was nicht geht oder nicht mitkommt
+- Kein Schwimmen, Liegen, Reiten, Nahkampf aus GASP: bleibt UMPS bzw. Ash.
+- GASP-Kamera (GameplayCamera) und GASP-Eingabe werden nicht übernommen.
+- NPCs bleiben vorerst auf `ABP_Human`; Motion Matching für viele NPCs kostet Leistung und Datenbank-Speicher.
+
+### Aufwand und Reihenfolge
+Nach Probe Nr. 8 und U5 u1–u3: **Probe-Tag** (Skelett A gegen B, Linked Anim Graph läuft, 2 Spieler) → Entscheidung → Schritte 1–4 (4–6 Tage) → AAMS-Klettern (3–4 Tage) → Zustands-Overlay (1–2 Tage). Zusammen 9–12 Bautage, mit Puffer 14. Ausstieg nach dem Probe-Tag kostet einen Tag.
+
+**Kleiner Weg, falls die Zeit fehlt:** `ABP_Human` behalten und nur GASP-Clips (Idle-Pausen, Drehungen, Schleichen, Rutschen, Landungen) in die vorhandenen Zustände legen: 1–2 Tage, etwa ein Drittel des Gefühls, kein Traversal.
+
 ## Lizenz und Herkunft (für `docs/reference/lager-lizenzen.md`)
 - Combat Master Combat Anims Bundle: laut Lizenzliste (Nachtrag 25.10.) ohne Kaufnachweis, vor Verwendung klären.
 - GASP: Epic, kostenlos, Standardlizenz, Kennzeichen „Verwendung mit KI zulässig: Nein“ (Gedächtnis gasp). Herkunft der MP-/Mutable-Fassung in Runde 4 prüfen.
