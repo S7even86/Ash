@@ -1,5 +1,5 @@
 # U5 u6.2 (trocken vorbereitet 09.11. nachts, nicht gelaufen): Bauteil AC_AshFigur neu in H:\ASH (ohne ESRPG), Listen wie apply_figur.py sie
-# erwartet (Kategorie Ash|Figur|Listen), Wahl als Zahlenliste AshFigurCode (Entwurf u6, 17 Felder), „Component Replicates“ an.
+# erwartet (Kategorie Ash|Figur|Listen), Wahl als Zahlenliste AshFigurCode (Entwurf u6, 18 Felder), „Component Replicates“ an.
 # Danach: python Tools/ue_remote.py "G:/Game/Tools/ash_tables/apply_figur.py --check" (Listen aus den CSV einspielen/prüfen), dann die Logik
 # (Anwenden/Zufall/Finde*-Funktionen) aus add_figur.mjs mit bt_dsl.write_fn portieren – DSL dort nutzt benannte Pins (:Zeile …), die dieser
 # Schreiber verwirft: VOR dem Portieren alle Aufrufe auf positional umstellen und jede Funktion einzeln mit compile_errors gegenprüfen.
