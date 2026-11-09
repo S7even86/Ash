@@ -4,6 +4,9 @@
 #   Koop (2 Welten): „Customization Data“ (S_PlayerCustomization) jedes Spielers ist in Wirt- und Gastwelt gleich (Überwacher 09.11., 7a).
 #   SCHRITT 04 (Griff): Steinaxt und Schwert nacheinander ins Inventar („Add Item or Drop“) und in die Hand („Async Load Holdable“), je ein Bild
 #   u3_04_griff_axt/schwert.png, Höhen Becken/Ballen/Hände und Abstand Hand–Gehaltenes; Fußballen-Ziel ab Schritt 4: 0 bis +2 cm (Überwacher 09.11.).
+#   SCHRITT 07 (Koop, 2 Welten): 7c Nahbilder des Wirts aus der Sicht des Gastes (UMPS entfernt nur die EIGENEN Kopfteile, sobald die Kamera vor
+#   der Figur steht – Messlauf 09.11.): Gast per Server vor bzw. neben den Wirt gesetzt, Blick auf den Kopf, HighResShot 5760x3240 in der Gastwelt,
+#   Kopfposition im Bild nach u3_07_gast.json (Ausschnitt macht Tools/u5_u3_ausschnitt.py), Bilder u3_07_gast_vorn/seite_voll.png.
 #   Nahbilder K1–K4 (SCHRITT 01 oder 07): Gesichts-Mesh der eigenen Figur im Play zeitweise tauschen, Kamera vor dem Kopf, nichts speichern (7b).
 # Kontrollbilder: HighResShot 1920x1080 → Saved/Screenshots/WindowsEditor/, danach nach H:/ASH/Saved/qa/u5/u3_<SCHRITT>_*.png bzw. u3_koepfe_K1..K4.png.
 # Schritt-Nummer über Datei H:/ASH/Saved/qa/u5/SCHRITT (Standard „03“). Ergebnis im Log: ASH-U3-CHECK PASSED | FAILED: …
@@ -260,6 +263,61 @@ def griff_tick(welten):
     return False
 
 
+ANSICHTEN = (("vorn", 0.0), ("seite", 90.0))   # Winkel zur Blickrichtung des Wirts
+
+
+def gast_start(welten):
+    """7c: Nahbilder des Wirts aus der Gast-Sicht. Welt 0 = Wirt (Server), Welt 1 = Gast."""
+    if len(welten) < 2:
+        print(f"{TAG} Hinweis: nur eine Welt, Gast-Nahbilder übersprungen")
+        return False
+    srv, gw = welten[0], welten[1]
+    alle = lambda w: unreal.GameplayStatics.get_all_actors_of_class(w, cls)
+    g = {"srv": srv, "welt": gw, "i": 0, "t": st["t"], "shots": [], "json": [],
+         "wirt_srv": next((c for c in alle(srv) if c.is_locally_controlled()), None),
+         "gast_srv": next((c for c in alle(srv) if not c.is_locally_controlled()), None),
+         "gast_lok": next((c for c in alle(gw) if c.is_locally_controlled()), None),
+         "wirt_gast": next((c for c in alle(gw) if not c.is_locally_controlled()), None)}
+    if any(g[k] is None for k in ("wirt_srv", "gast_srv", "gast_lok", "wirt_gast")):
+        print(f"{TAG} Hinweis: Gast-Nahbilder übersprungen, Figuren unvollständig: {[(k, g[k] is not None) for k in ('wirt_srv', 'gast_srv', 'gast_lok', 'wirt_gast')]}")
+        return False
+    st["gast"] = g
+    return True
+
+
+def gast_tick(welten):
+    g = st["gast"]
+    if g["i"] >= len(ANSICHTEN):
+        return True
+    name, winkel = ANSICHTEN[g["i"]]
+    dt = st["t"] - g["t"]
+    if g.get("gesetzt") != g["i"]:
+        g["gesetzt"] = g["i"]
+        wirt = g["wirt_srv"]
+        richtung = wirt.get_actor_forward_vector().rotate_angle_axis(winkel, unreal.Vector(0.0, 0.0, 1.0))
+        ziel = wirt.get_actor_location() + richtung * 130.0
+        g["gast_srv"].set_actor_location(ziel, False, True)          # Server setzt den Gast → repliziert zum Gast
+        kopf = komp(g["wirt_gast"], "BodyMesh").get_socket_location("head")
+        rot = unreal.MathLibrary.find_look_at_rotation(ziel + unreal.Vector(0.0, 0.0, 60.0), kopf)
+        pc = unreal.GameplayStatics.get_player_controller(g["welt"], 0)
+        pc.set_control_rotation(unreal.Rotator(0.0, rot.pitch - 4.0, rot.yaw))
+        print(f"{TAG} 7c {name}: Gast {winkel:.0f}° vor den Wirt gesetzt, Blick auf den Kopf")
+    elif dt >= 3.0 and g.get("geknipst") != g["i"]:
+        g["geknipst"] = g["i"]
+        pc = unreal.GameplayStatics.get_player_controller(g["welt"], 0)
+        kopf = komp(g["wirt_gast"], "BodyMesh").get_socket_location("head")
+        ok, punkt = pc.project_world_location_to_screen(kopf, False)
+        groesse = unreal.WidgetLayoutLibrary.get_viewport_size(g["welt"])
+        g["json"].append({"name": name, "x": punkt.x / groesse.x if groesse.x else 0.5, "y": punkt.y / groesse.y if groesse.y else 0.5, "ok": bool(ok)})
+        teile = [c.get_name() for c in g["wirt_gast"].get_components_by_class(unreal.GroomComponent)]
+        print(f"{TAG} 7c {name}: Kopf im Gastbild bei ({g['json'][-1]['x']:.2f}, {g['json'][-1]['y']:.2f}) ok={ok} | Grooms am Wirt (Gastwelt): {len(teile)} | Gesicht {'ja' if gesicht(g['wirt_gast']) else 'nein'}")
+        unreal.SystemLibrary.execute_console_command(g["welt"], "HighResShot 5760x3240")
+        g["shots"].append(name)
+    elif dt >= 5.0:
+        g["i"], g["t"] = g["i"] + 1, st["t"]
+    return False
+
+
 def bilder_kopieren(anzahl, namen):
     dateien = sorted(glob.glob(f"{SHOTS}/HighresScreenshot*.png"), key=os.path.getmtime)[-anzahl:] if anzahl else []
     for f, name in zip(dateien, namen):
@@ -317,12 +375,18 @@ def tick_innen(dt):
             print(f"{TAG} geprüfte Figuren: {n}")
             if n == 0:
                 st["errs"].append("keine Figur gefunden")
-            if SCHRITT in ("01", "07") and kopf_start(welten):
+            if SCHRITT == "01" and kopf_start(welten):
                 st["phase"] = "koepfe"
             elif SCHRITT == "04" and griff_start(welten):
                 st["phase"] = "griff"
+            elif SCHRITT == "07" and gast_start(welten):
+                st["phase"] = "gast"
             else:
                 st["phase"] = "schluss"
+    elif st["phase"] == "gast":
+        if gast_tick(welten):
+            st["phase"] = "schluss"
+            st["schluss_t"] = st["t"]
     elif st["phase"] == "griff":
         if griff_tick(welten):
             st["phase"] = "schluss"
@@ -332,8 +396,14 @@ def tick_innen(dt):
             st["phase"] = "schluss"
             st["schluss_t"] = st["t"]
     if st["phase"] == "schluss":
-        if (st["kopf_shots"] or st["griff_shots"]) and st["t"] - st.get("schluss_t", st["t"]) < 1.5:
+        gast_shots = st.get("gast", {}).get("shots", [])
+        if (st["kopf_shots"] or st["griff_shots"] or gast_shots) and st["t"] - st.get("schluss_t", st["t"]) < 2.5:
             return   # letzte Bilder landen noch auf der Platte
+        if gast_shots:
+            bilder_kopieren(len(gast_shots), [f"u3_07_gast_{n}_voll.png" for n in gast_shots])
+            import json
+            with open(f"{QA}/u3_07_gast.json", "w", encoding="utf-8") as hj:
+                json.dump(st["gast"]["json"], hj)
         if st["kopf_shots"]:
             bilder_kopieren(len(st["kopf_shots"]), [f"u3_koepfe_{k.split('_')[-1]}.png" for k in st["kopf_shots"]])
         if st["griff_shots"]:
