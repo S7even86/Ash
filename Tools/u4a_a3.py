@@ -999,7 +999,7 @@ if A3 == "inhalte":
 # Der Lauf setzt sie auf text_from_string_table: zuerst Ersatzliste (Widget + heutiger Text), sonst „src:<Englisch>“ (deutscher Text
 # über u4_texte.csv auf Englisch abgebildet). Texte mit Schlüssel (NSLOCTEXT, Paket) bleiben; die laufen über die PO.
 # „sprache_baum_probe“ zählt nur, „sprache_baum“ schreibt und speichert.
-TEXT_EIGENSCHAFTEN = ("text", "Label", "Titel", "Zusatz", "TasteZeichen", "hint_text")
+TEXT_EIGENSCHAFTEN = ("text", "Label", "Titel", "Zusatz", "TasteZeichen", "hint_text", "Info")   # Info: Tastenleiste W_InputHelp (09.11.)
 
 
 def de_nach_en():
@@ -1076,7 +1076,7 @@ if A3 in ("sprache_baum_probe", "sprache_baum"):
                 roh = str(tx)
                 if not roh.strip() or aus_tabelle(tx):
                     continue
-                if not unreal.TextLibrary.text_is_culture_invariant(tx):
+                if not unreal.TextLibrary.text_is_culture_invariant(tx) and ei != "Info":   # Info-Schlüssel des Pakets fehlen im Gather (09.11.)
                     zahl["mit Schlüssel"] += 1
                     continue
                 k = schluessel_fuer(n, roh, ersatz, d2e)

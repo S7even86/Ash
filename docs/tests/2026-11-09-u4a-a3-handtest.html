@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Handtest U4a in A3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Eine Spalte Prüfpunkte, Ash-Farben (Gold auf Dunkel), Urteil je Punkt gespeichert. Aufbau wie Handtest U4b. */
+:root{--bg:#f4efe4;--fl:#fffaf0;--fg:#1c1813;--mut:#6b6253;--gold:#9a6e22;--linie:#d8cdb6;--ok:#3f7a3a;--bad:#a83a2c;--spaet:#7a6a3a;
+--f-titel:"Cinzel",Georgia,serif;--f-text:"Source Sans 3","Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e0c0b;--fl:#17140f;--fg:#ece4d2;--mut:#a9a294;--gold:#f0cf7a;--linie:#3a3226;--ok:#8fb36a;--bad:#e07a6a;--spaet:#d9c38a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0c0b;--fl:#17140f;--fg:#ece4d2;--mut:#a9a294;--gold:#f0cf7a;--linie:#3a3226;--ok:#8fb36a;--bad:#e07a6a;--spaet:#d9c38a;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-text);font-size:16px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+h1{font-family:var(--f-titel);font-weight:600;letter-spacing:.06em;font-size:1.7rem;margin:0;text-wrap:balance}
+h2{font-family:var(--f-titel);font-weight:600;letter-spacing:.05em;font-size:1.15rem;margin:12px 0 0;color:var(--gold)}
+.kopf p{margin:6px 0 0;color:var(--mut);max-width:65ch}
+.zaehler{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:600}
+.punkt{background:var(--fl);border:1px solid var(--linie);border-radius:4px;padding:14px 16px;display:grid;gap:8px;min-width:0}
+.punkt header{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.nr{font-family:var(--f-titel);color:var(--gold);font-size:1.2rem;min-width:1.6em}
+.ort{font-family:var(--f-titel);letter-spacing:.05em}
+.status{margin-left:auto;font-size:.85rem;color:var(--mut)}
+.punkt p{margin:0;overflow-wrap:anywhere}
+code{font-size:.9em;background:var(--bg);border:1px solid var(--linie);border-radius:3px;padding:0 4px}
+.urteil{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--linie);border-radius:3px;padding:5px 14px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button[aria-pressed="true"][data-w="passt"]{border-color:var(--ok);color:var(--ok);font-weight:600}
+button[aria-pressed="true"][data-w="falsch"]{border-color:var(--bad);color:var(--bad);font-weight:600}
+button[aria-pressed="true"][data-w="spaeter"]{border-color:var(--spaet);color:var(--spaet);font-weight:600}
+textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--linie);border-radius:3px;padding:6px 8px;width:100%;box-sizing:border-box;min-height:2.4em;resize:vertical}
+.hinweis{font-size:.9rem;color:var(--mut)}
+</style></head><body>
+<div class="wrap">
+<div class="kopf"><h1>Handtest U4a in A3</h1>
+<p>Stand 09.11.: alle Spiel-Fenster im Ash-Stil A3 (Rahmen, Knöpfe, Fächer, Reiter, HUD) und Englisch/Deutsch über die Zeile „Sprache“. Testkarte <code>L_AshTests</code>: Hof 7 Inventar, Hof 9 Kiste, Hof 11 Lagerfeuer, Hof 12 Werkbank und Trader. Ablauf von oben nach unten, jedes Urteil wird sofort gespeichert.</p>
+<p><span class="zaehler" id="zaehler">0 von 26 beurteilt</span> · <span id="speicher" class="hinweis">Speicher wird verbunden …</span></p></div>
+<div id="liste"></div>
+</div>
+<script>
+const P=[
+["Sprache","Spiel starten. Settings → Game → Language auf Deutsch, dann zurück auf English.","Alle Fenster wechseln sofort die Sprache; auf Deutsch keine englischen Wörter außer Tasten (Enter, Esc). Nach einem Neustart steht die gewählte Sprache noch."],
+["Hauptmenü","Hauptmenü ansehen, auf Englisch und auf Deutsch.","CONTINUE / WEITERSPIELEN, NEW GAME, LOAD, JOIN CO-OP, SETTINGS / EINSTELLUNGEN, QUIT. Die Zeile unter „Continue“ (Welt, Tag) in der gewählten Sprache."],
+["Hof 7","Tab drücken.","Inventar zieht von der Mitte auf (0,6 s). Vier Kästen mit Ash-Rahmen und Titel: Backpack, Nearby, Equipment, Stats. Rucksack zeigt drei Reihen, die Tastenzeile unten rechts liegt nicht im Stats-Rahmen."],
+["Hof 7","Mit der Maus über Fächer und Knöpfe fahren, ein Fach anklicken.","Nur das Fach oder der Knopf unter der Maus bekommt einen hellen Rand mit Schein; alle anderen bleiben ruhig (feiner Messing-Rand). Das gewählte Fach hat einen goldenen Rand."],
+["Hof 7","Q und E drücken.","Reiter in Cinzel, der aktive hell mit kleiner Raute darunter; leises Blättern-Geräusch; das neue Fenster öffnet mit Animation."],
+["Hof 7","Rechtsklick auf ein Fach, dann Destroy, dann Esc.","Menü und Rückfrage im Ash-Kasten; Esc schließt nur das Menü."],
+["Hof 9","Vor der Kiste E drücken.","Rucksack links, Kiste rechts, Rahmen-Titel = Kistenname, kein großer Kopf darüber. Knöpfe Take all (T), Store all (Shift G), Stack same (H), Sort (F)."],
+["Hof 12","Werkbank mit E öffnen.","Rahmen Recipes, Backpack, Workbench, Queue · Workbench, Recipe. Nur EIN Suchfeld oben in Recipes. Der gesperrte Herstellen-Knopf ist dunkel mit lesbarer Schrift „Not enough items“, frei ist er gold."],
+["Hof 12","In der Mengenzeile −, +, 10, All drücken.","„−“ und „+“ gleich groß und lesbar, Amount steht nicht am Knopf an."],
+["Hof 11","Am Lagerfeuer E drücken, Wood als Fuel, Raw Meat zum Cook.","Rucksack links, Feuer rechts (wie im Inventar). Fuel- und Cook-Fächer gleich groß; leere Arten gedimmt ohne „0“. Fleisch erscheint unter „In the fire“, später unter „Done“, ein Klick nimmt es heraus."],
+["Hof 12","Am Trader Bertold E halten.","Buy · Basket · Sell im Ash-Stil mit Gold/Silber/Kupfer; Texte in der gewählten Sprache."],
+["Überall","HUD oben links ansehen.","Siegel groß, Lebens- und Ausdauerlinie mit Messingsaum und Rauten-Kappen; Zahlen unter den Rauten gut lesbar."],
+["Überall","Tab → Skills.","Drei Rahmen Power, Agility, Survivor; Zeilen Level, XP, Next level wie in den Einstellungen; Points rechts."],
+["Überall","Tab → Journal.","Links Rahmen Journal (volle Höhe) mit der Quest-Liste, rechts Rahmen Quest; schlanke Messing-Zeile „Main quest“, Knopf „Activate quest“ im Ash-Stil."],
+["Überall","Tab → Map.","Karte und Legende im Ash-Stil, Texte in der gewählten Sprache."],
+["Hof 7","Bauplan (B) in die Hand nehmen.","Bau-Hinweis rechts unten im HUD-Kasten, Tasten als Kästchen (R, AIM), Mengen rot wenn sie fehlen."],
+["Überall","P → Settings, alle Reiter durchklicken, einen Wert ändern.","Zeilen, Werte und Erklärung rechts in der gewählten Sprache, auch „Default: …“/„Standard: …“."],
+["Hof 12","Bertold ansprechen (Gespräch).","Gesprächsfenster im Ash-Stil (Schriften, Kasten), Antworten anklickbar."],
+["Überall","Etwas aufheben.","Meldung oben rechts „Backpack / +1 …“ in der gewählten Sprache."],
+["Konsole","Sterben bzw. niedergeschlagen werden (Koop).","Tod- und Niedergeschlagen-Anzeige in Cinzel/Source Sans mit Schatten, Taste E als Kästchen."],
+["Lobby","Figur-Anpassung öffnen, Farbe und Teil wechseln.","Rahmen Character / Figur, Felder wie Fächer, Pfeilknöpfe im Ash-Stil."],
+["Hof 12","Werkbank: Rezept Codelock suchen.","Gibt es nicht mehr (umkehrbar entfernt)."],
+["Überall","X und die alten Emote-Tasten (Gamepad Steuerkreuz) drücken.","Nichts passiert, keine Fehlermeldung."],
+["Überall","Spiel im Fenster mit 1280 × 720 starten.","Alle Fenster sichtbar, nichts abgeschnitten."],
+["Zwei Rechner","Gast öffnet Inventar, Kiste und Werkbank.","Wie beim Host; das Fenster des Hosts bleibt zu."],
+["Überall","Ton an: Fenster öffnen/schließen, Reiter wechseln, über Knöpfe fahren.","Die sieben Ash-Klänge (wie U4b), keine alten Paket-Klicks an den Reitern."]];
+const N=P.length;const SAMMLUNG='urteile_u4a_a3';const st={};
+const liste=document.getElementById('liste');
+P.forEach((p,i)=>{const nr=i+1;const a=document.createElement('article');a.className='punkt';a.dataset.nr=nr;
+a.innerHTML=`<header><span class="nr">${nr}</span><span class="ort"></span><span class="status" aria-live="polite"></span></header><p><b>So geht's:</b> <span class="so"></span></p><p><b>Erwartet:</b> <span class="er"></span></p><div class="urteil" role="group" aria-label="Urteil Punkt ${nr}"><button data-w="passt">passt</button><button data-w="falsch">falsch</button><button data-w="spaeter">später</button></div><textarea placeholder="Notiz (was war falsch?)"></textarea>`;
+a.querySelector('.ort').textContent=p[0];a.querySelector('.so').textContent=p[1];a.querySelector('.er').textContent=p[2];liste.appendChild(a);});
+const setS=t=>document.getElementById('speicher').textContent=t;
+function zeigen(){let n=0;document.querySelectorAll('.punkt').forEach(el=>{const s=st[el.dataset.nr]||{};if(s.wert)n++;
+el.querySelectorAll('.urteil button').forEach(b=>b.setAttribute('aria-pressed',String(s.wert===b.dataset.w)));
+const ta=el.querySelector('textarea');if(document.activeElement!==ta)ta.value=s.notiz||'';});
+document.getElementById('zaehler').textContent=n+' von '+N+' beurteilt';}
+let db=null;
+async function sichern(nr,patch){st[nr]={...(st[nr]||{}),...patch,zeit:new Date().toISOString()};zeigen();
+ if(!db){setS('Nicht gespeichert: in dieser Ansicht gibt es keinen Speicher.');return}
+ try{await db.collection(SAMMLUNG).doc('p'+nr).set(st[nr]);setS('Gespeichert.')}catch(e){setS('Nicht gespeichert: '+(e&&e.message||e))}}
+document.addEventListener('click',e=>{const b=e.target.closest('.urteil button');if(!b)return;sichern(b.closest('.punkt').dataset.nr,{wert:b.dataset.w})});
+document.addEventListener('change',e=>{if(e.target.tagName==='TEXTAREA')sichern(e.target.closest('.punkt').dataset.nr,{notiz:e.target.value})});
+zeigen();
+(async()=>{const t=setTimeout(()=>setS('Speicher antwortet nicht; Urteile bleiben nur in dieser Ansicht.'),10000);
+ try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}
+ if(!db){clearTimeout(t);setS('Kein Speicher in dieser Ansicht.');return}
+ db.collection(SAMMLUNG).onSnapshot(q=>{clearTimeout(t);q.docs.forEach(d=>st[d.id.slice(1)]=d.data());setS('Bereit. Urteile werden sofort gespeichert.');zeigen()},e=>{clearTimeout(t);setS('Speicher-Fehler: '+(e&&e.message||e))});
+})();
+</script>
+</body></html>

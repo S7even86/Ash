@@ -612,12 +612,13 @@ L_KOPF = _ersetze(S_KOPF3, _ORT_ALT, f"""      {_txk("mo", "TXK", "{0} · buys a
       (Widget|SetText(Text) ({VS}HaendlerOrt) (Utilities|Text|ToText(String) {_rp(_t("mo"), "{0}", "(Class|BPNPCTrader|GetAshOrt :self h)")}))""")
 # Feuer: Restzeit
 _FU_ALT = """  (Widget|SetText(Text) ({VR}Text_Fuel) (Utilities|Text|ToText(String) (Utilities|String|Append "Brennstoff · brennt noch " (Utilities|String|Append (Utilities|String|ToString(Integer) mi) (Utilities|String|Append (select (< se 10) ":0" ":") (Utilities|String|ToString(Integer) se))))))"""
-L_FUEL = _ersetze(R_FUEL, _FU_ALT.replace("{VR}", VR), f"""  {_txk("mf", "TXK", "Fuel · burns for {0}:{1}")}
-  (Widget|SetText(Text) ({VR}Text_Fuel) (Utilities|Text|ToText(String) {_rp(_rp(_t("mf"), "{0}", "(Utilities|String|ToString(Integer) mi)"), "{1}", '(Utilities|String|Append (select (< se 10) "0" "") (Utilities|String|ToString(Integer) se))')}))""")
+L_FUEL = _ersetze(R_FUEL, _FU_ALT.replace("{VR}", VR), f"""  {_txk("mfx", "TXK", "Fuel · burns for {0}:{1}")}
+  (Widget|SetText(Text) ({VR}Text_Fuel) (Utilities|Text|ToText(String) {_rp(_rp(_t("mfx"), "{0}", "(Utilities|String|ToString(Integer) mi)"), "{1}", '(Utilities|String|Append (select (< se 10) "0" "") (Utilities|String|ToString(Integer) se))')}))""")
 # Werkbank (F15): Name aus AshEigenerName statt PlayerState
 _WB_ALT = '(Widget|SetText(Text) (Variables|W_Inventory|GetAshBenchWho) (Utilities|Text|ToText(String) (Utilities|String|Append (PlayerState|GetPlayerName (Game|GetPlayerState 0)) " is working here")))'
 _WB_NEU = f"""{_txk("mwb", "AshTxKInv", "{0} is working here")}
-    (Widget|SetText(Text) (Variables|W_Inventory|GetAshBenchWho) (Utilities|Text|ToText(String) {_rp(_t("mwb"), "{0}", "(Variables|Default|GetAshEigenerName)")}))"""
+    (bind wbn (CallFunction|EigenerNameK))
+    (Widget|SetText(Text) (Variables|W_Inventory|GetAshBenchWho) (Utilities|Text|ToText(String) {_rp(_t("mwb"), "{0}", "wbn")}))"""
 
 L2B_B = [   # (Blueprint, Name der AshTxK-Kopie, [(Graph, Code)], Suffix für eigen())
     (P_MAIN, "AshTxKMain", [("OrtName", L_ORT), ("TagUhr", L_TAGUHR), ("StandZeile", L_ZEILE_MAIN)], ""),
@@ -643,12 +644,155 @@ if U10 == "l2b_b":
     txk_fn(P_INV, "AshTxKInv")
     g = BT.get_graph(b, "AshBenchTick")
     alt = str(BT.read_graph_dsl(g))
+    if "AshBenchSet" not in alt:   # Graph nach abgebrochenem Lauf leer: gesicherte Fassung (Baum-Abzug 09.11. 08:55)
+        alt = open("H:/ASH/Saved/u4a_a3/W_Inventory__AshBenchTick.dsl", encoding="utf-8").read()
+    alt = re.sub(r"\(CallFunction\|AshBenchSet (\d+) ", r"(CallFunction|AshBenchSet :I \1 :W ", alt)   # Lesefassung ist positional, Schreiben braucht Namen
     if _WB_ALT not in alt:
         raise RuntimeError("AshBenchTick: Zeile „is working here“ nicht gefunden (Graph geändert?) – Werkbank ausgelassen")
     leeren(g)
     schreiben(g, alt.replace(_WB_ALT, _WB_NEU, 1))
     meine.append(P_INV)
     print(TAG, "W_Inventory AshBenchTick", kompilieren(P_INV))
+    speichern()
+
+
+# ===================== Rest-Funde (Leitung 09.11., gemeinsames Konzept Abschnitt 3) =====================
+# 1. Tastenhinweis „Zurück“ (W_InputHelp_3.Info) war fest deutsch → me.back. 2. F2: Rucksack- und Kisten-Bildlauf zeigen unten einen
+# dunklen Rand, solange es weitergeht (angeschnittene Reihe liest sich als „mehr“). 3. F1: AshLayout schaltet AshFigBox über den
+# Namen (Variable AshFigBox; GetWidgetFromName ist in Blueprints nicht aufrufbar) statt über die Stelle in AshCanvas. 4. F10: Werkbank-Suche mit kurzem Hinweis wie im Inventar.
+# ponytail: Rand als Farbband ohne Verlauf (keine Verlaufs-Textur im Projekt); Verlauf, falls S7even es weicher will.
+def fig_getter(b, g):
+    """AshFigBox als Variable (Getter nach Namen), Ausgabe-Pin eines neuen Getters."""
+    reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(P_INV)), widget=ref(f"{bp_pfad(P_INV)}:WidgetTree.AshFigBox"), bIsVariable=True)
+    BT.compile_blueprint(b, True)
+    typ = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(g, "AshFigBox")]
+    print(TAG, "Getter-Typen", typ)
+    n = BT.get_node_infos([BT.create_node(g, [t for t in typ if t.endswith("GetAshFigBox")][0], unreal.IntPoint(200, 0))])[0]
+    return n.output_pins[0].pin_id
+
+
+if U10 == "rest_funde":
+    bp = P_INV
+    b = unreal.load_asset(bp)
+    w_(bp, "W_InputHelp_3").set_editor_property("Info", unreal.TextLibrary.text_from_string_table(ST_ID, "me.back"))
+    for n in ("ScrollBox_82", "ScrollBox"):
+        w = w_(bp, n)
+        st = w.get_editor_property("widget_style")
+        br = unreal.SlateBrush()
+        br.set_editor_property("draw_as", unreal.SlateBrushDrawType.IMAGE)
+        isz = br.get_editor_property("image_size")
+        isz.import_text("(X=8,Y=28)")
+        br.set_editor_property("image_size", isz)
+        br.set_editor_property("tint_color", unreal.SlateColor(specified_color=unreal.LinearColor(0.004, 0.004, 0.005, 0.85)))
+        st.set_editor_property("bottom_shadow_brush", br)
+        w.set_editor_property("widget_style", st)
+    g = BT.get_graph(b, "AshLayout")
+    infos = BT.get_node_infos(BT.find_nodes(g, ""))
+    gca = [n for n in infos if str(n.type_id).endswith("Panel|GetChildAt")]
+    if not gca and not any(str(n.type_id).endswith("GetAshFigBox") for n in infos):   # nach abgebrochenem Lauf: freier W-Pin an AshVis
+        frei = [p.pin_id for n in infos if str(n.type_id).endswith("|AshVis") for p in n.input_pins if str(p.name) == "W" and not p.connected_pins]
+        assert len(frei) == 1, frei
+        BT.connect_pins(fig_getter(b, g), frei[0])
+    if gca:
+        assert len(gca) == 1, len(gca)
+        ziel = [c for p in gca[0].output_pins if str(p.name) == "ReturnValue" for c in p.connected_pins]
+        quelle = [re.sub(r"\(0x[0-9A-Fa-f]+\)", "", str(c)) for p in gca[0].input_pins if str(p.name) == "self" for c in p.connected_pins]
+        for n in infos:   # GetAshCanvas vor GetChildAt mit entfernen
+            if quelle and str(n.type_id).endswith("GetAshCanvas") and any(re.sub(r"\(0x[0-9A-Fa-f]+\)", "", str(p.pin_id)) == quelle[0] for p in n.output_pins):
+                BT.delete_node(n.node)
+        BT.delete_node(gca[0].node)
+        for z in ziel:
+            BT.connect_pins(fig_getter(b, g), z)
+    print(TAG, "AshLayout", [z.strip() for z in BT.read_graph_dsl(g).splitlines() if "AshFigBox" in z or "GetChildAt" in z])
+    meine.append(bp)
+    cb = "/Game/Ash/UI/W_Crafting"
+    unreal.load_asset(cb)
+    for name, kl, par, _ in baum(cb):
+        w = w_(cb, name)
+        if isinstance(w, unreal.EditableTextBox) and "Search recipe" in str(w.get_editor_property("hint_text")):
+            w.set_editor_property("hint_text", unreal.TextLibrary.text_from_string_table(ST_ID, "src:Search …"))
+            print(TAG, "Suche", name)
+            meine.append(cb)
+    for p in dict.fromkeys(meine):
+        kompilieren(p)
+    speichern()
+
+
+# ===================== Ring auf Deutsch (Leitung 09.11., Bild ring_de_inventar) =====================
+# 1. Knopfzeilen laufen auf Deutsch über den Kasten (SORTIEREN ragt in Ausrüstung): ScaleBox „nur verkleinern“ um die Zeile.
+# 2. Ausrüstungsfach „Chest“ lief über src:Chest = Kiste → eq.chest (Brust).
+SKALIER_ZEILEN = [(P_INV, "AshBagBtns")]
+
+
+def skalier_um(bp, inhalt):
+    sb = inhalt + "_Skal"
+    if not w_(bp, sb):
+        par = eltern(bp, inhalt)
+        alt = w_(bp, inhalt).get_editor_property("slot")
+        add(bp, "/Script/UMG.ScaleBox", sb, par, [c.get_name() for c in w_(bp, par).get_all_children()].index(inhalt))   # Slot-Reihenfolge, nicht kinder()
+        neu = w_(bp, sb).get_editor_property("slot")
+        for pr in ("padding", "horizontal_alignment", "vertical_alignment", "size", "layout_data", "z_order"):
+            try:
+                neu.set_editor_property(pr, alt.get_editor_property(pr))
+            except Exception:
+                pass
+        reg("MoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{inhalt}"),
+            newParent=ref(f"{bp_pfad(bp)}:WidgetTree.{sb}"), childIndex=0)
+    s = w_(bp, sb)
+    s.set_editor_property("stretch", unreal.Stretch.SCALE_TO_FIT)
+    s.set_editor_property("stretch_direction", unreal.StretchDirection.DOWN_ONLY)
+    print(TAG, "ScaleBox", bp.rsplit("/", 1)[1], inhalt, "in", eltern(bp, sb))
+
+
+if U10 == "ring_de":
+    for bp, n in SKALIER_ZEILEN:
+        unreal.load_asset(bp)
+        skalier_um(bp, n)
+        meine.append(bp)
+    # Erstlauf setzte die ScaleBox an Platz 0 (kinder() ist nicht die Slot-Reihenfolge): zurück unter das Raster
+    ord_ = [c.get_name() for c in w_(P_INV, "AshBagBox_V").get_all_children()]
+    print(TAG, "Rucksack vorher", ord_)
+    if ord_.index("AshBagBtns_Skal") != ord_.index("AshGridSize") + 1:
+        ziel = ord_.index("AshGridSize") + 1   # MoveWidget zählt den eigenen Platz mit
+        reg("MoveWidget", widgetBlueprint=ref(bp_pfad(P_INV)), widget=ref(f"{bp_pfad(P_INV)}:WidgetTree.AshBagBtns_Skal"),
+            newParent=ref(f"{bp_pfad(P_INV)}:WidgetTree.AshBagBox_V"), childIndex=ziel)
+    print(TAG, "Rucksack nachher", [c.get_name() for c in w_(P_INV, "AshBagBox_V").get_all_children()])
+    ap = pfad("W_ArmorPanel")
+    unreal.load_asset(ap)
+    for name, kl, par, _ in baum(ap):
+        w = w_(ap, name)
+        if isinstance(w, unreal.TextBlock) and str(w.get_editor_property("text")).strip().lower() == "chest":
+            w.set_editor_property("text", unreal.TextLibrary.text_from_string_table(ST_ID, "eq.chest"))
+            print(TAG, "Brust", name)
+            meine.append(ap)
+    for p in dict.fromkeys(meine):
+        kompilieren(p)
+    speichern()
+
+
+# ===================== Konzept 2.6/2.8 (Leitung 09.11., Bilder ring_de_fertigkeiten/tagebuch) =====================
+# Fertigkeiten: Paket-Tastenzeile „LMB Wählen · TAB Inventar schließen“ aus (Esc = Zurück überall). Tagebuch: die zwei leeren
+# Kategorie-Knöpfe neben „ALLE QUESTS“ werden Pfeilknöpfe ‹ › im A3-Stil (Funktion des Pakets bleibt, Gamepad blendet sie weiter aus).
+if U10 == "tasten_pfeile":
+    sm = pfad("W_SkillMenu")
+    unreal.load_asset(sm)
+    for n in ("W_InputHelp_3", "W_InputHelp"):
+        w_(sm, n).set_visibility(unreal.SlateVisibility.COLLAPSED)
+    meine.append(sm)
+    mn = pfad("W_Menu")
+    unreal.load_asset(mn)
+    spiegel = w_(mn, "Category_Left").get_editor_property("render_transform").get_editor_property("scale").x < 0
+    print(TAG, "Category_Left gespiegelt", spiegel)
+    for n, z in (("Category_Left", "\u203a" if spiegel else "\u2039"), ("Category_Right", "\u203a")):   # Paket spiegelt den linken Knopf
+        t = n + "_T"
+        if not w_(mn, t):
+            add(mn, C["TextBlock"], t, n)
+        stil(w_(mn, t), font("F_AshOswald", "Regular", 18), TEXT_HELL2, upper=False)
+        w_(mn, t).set_editor_property("text", unreal.Text(z))
+        knopf_a3(mn, n, t)
+    meine.append(mn)
+    for p in dict.fromkeys(meine):
+        kompilieren(p)
     speichern()
 
 
@@ -917,4 +1061,37 @@ if U10 == "l2b_c":
     for p in (pc, ph, pl, pr, pq):
         meine.append(p)
         print(TAG, p.rsplit("/", 1)[1], kompilieren(p))
+    speichern()
+
+
+# ===================== Tastenleiste ohne Doppel (Leitung 09.11., Bild ring_de_inventar: 4 Zeilen ragen in den Werte-Rahmen) =====================
+# Ablegen, Alle ablegen, Zerstören, Sortieren, Alles nehmen stehen schon als Knöpfe mit Taste im Rucksack bzw. In der Nähe.
+# Die Leiste zeigt nur noch Benutzen, Menü, Reiter, Zurück. AshLayout: Show-Eingang dieser AshVis-Aufrufe fest auf false.
+DOPPEL_HINWEIS = {"drop", "drop all", "destroy", "take all", "sort"}
+if U10 == "hinweis_kurz":
+    bp = P_INV
+    b = unreal.load_asset(bp)
+    namen = {n for n, kl, par, _ in baum(bp) if n.startswith("W_InputHelp")
+             and str(w_(bp, n).get_editor_property("Info")).strip().lower() in DOPPEL_HINWEIS}
+    print(TAG, "doppelt", sorted(namen))
+    k = lambda pid: re.sub(r"\(0x[0-9A-Fa-f]+\)", "", str(pid))
+    for gn in ("AshLayout", "AshHintVis"):
+        g = BT.get_graph(b, gn)
+        infos = BT.get_node_infos(BT.find_nodes(g, ""))
+        quelle = {k(p.pin_id) for n in infos if any(str(n.type_id).endswith("GetW_InputHelp" + s) for s in [x[len("W_InputHelp"):] for x in namen]) for p in n.output_pins}
+        z = 0
+        for n in infos:
+            if not str(n.type_id).endswith("|AshVis"):
+                continue
+            w = next(p for p in n.input_pins if str(p.name) == "W")
+            if not any(k(c) in quelle for c in w.connected_pins):
+                continue
+            show = next(p for p in n.input_pins if str(p.name) == "Show")
+            for c in list(show.connected_pins):
+                BT.break_pins(c, show.pin_id)
+            BT.set_pin_value(show.pin_id, "false")
+            z += 1
+        print(TAG, gn, "aus", z)
+    meine.append(bp)
+    kompilieren(bp)
     speichern()
