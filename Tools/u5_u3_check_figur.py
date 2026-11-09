@@ -111,18 +111,21 @@ def kopf_start(welten):
         print(f"{TAG} Hinweis: Nahbilder K1–K4 übersprungen (Figur/Gesicht/Köpfe fehlen)")
         return False
     st["pawn"], st["face"], st["orig"] = pawn, face, face.get_skeletal_mesh_asset()
-    kopf = pawn.get_components_by_class(unreal.SkeletalMeshComponent)
+    # Kein neuer Kamera-Actor (in PIE-Welten per Python nicht spawnbar): Figur zur Kamera drehen, Kamera-Arm kurz und auf Kopfhöhe
+    boom = komp(pawn, "CameraBoom")
+    kam = komp(pawn, "FollowCamera")
+    st["pc"] = unreal.GameplayStatics.get_player_controller(w, 0)
+    st["alt"] = (pawn.get_actor_rotation(), boom.get_editor_property("target_arm_length"), boom.get_editor_property("socket_offset"),
+                 kam.get_editor_property("field_of_view") if kam else None, st["pc"].get_control_rotation())
+    yaw = st["pc"].get_control_rotation().yaw
+    pawn.set_actor_rotation(unreal.Rotator(0.0, 0.0, yaw + 180.0), False)      # Gesicht zur Kamera
+    st["pc"].set_control_rotation(unreal.Rotator(0.0, -8.0, yaw))             # leicht von oben
+    boom.set_editor_property("target_arm_length", 110.0)
     body = komp(pawn, "BodyMesh")
-    kopfpunkt = body.get_socket_location("head")
-    vorn = pawn.get_actor_forward_vector()
-    pos = unreal.Vector(kopfpunkt.x + vorn.x * 70, kopfpunkt.y + vorn.y * 70, kopfpunkt.z + 8)
-    cam = w.spawn_actor_from_class(unreal.CameraActor, pos, unreal.MathLibrary.find_look_at_rotation(pos, kopfpunkt)) if hasattr(w, "spawn_actor_from_class") else \
-        unreal.GameplayStatics.begin_deferred_actor_spawn_from_class(w, unreal.CameraActor, unreal.Transform(pos, unreal.MathLibrary.find_look_at_rotation(pos, kopfpunkt), unreal.Vector(1, 1, 1)))
-    if cam is not None and not hasattr(w, "spawn_actor_from_class"):
-        unreal.GameplayStatics.finish_spawning_actor(cam, unreal.Transform(pos, unreal.MathLibrary.find_look_at_rotation(pos, kopfpunkt), unreal.Vector(1, 1, 1)))
-    cam.camera_component.set_editor_property("field_of_view", 35.0)
-    st["cam"], st["pc"] = cam, unreal.GameplayStatics.get_player_controller(w, 0)
-    st["pc"].set_view_target_with_blend(cam, 0.0)
+    kopf_z = body.get_socket_location("head").z - pawn.get_actor_location().z
+    boom.set_editor_property("socket_offset", unreal.Vector(0.0, 0.0, kopf_z + 6.0))
+    if kam:
+        kam.set_editor_property("field_of_view", 35.0)
     st["kopf"], st["kopf_t"] = 0, st["t"]
     return True
 
@@ -130,15 +133,28 @@ def kopf_start(welten):
 def kopf_tick(welten):
     i = st["kopf"]
     if i >= len(KOEPFE):
-        st["face"].set_skeletal_mesh_asset(st["orig"])
-        st["pc"].set_view_target_with_blend(st["pawn"], 0.0)
+        face = gesicht(st["pawn"]) or st["face"]
+        face.set_skeletal_mesh_asset(st["orig"])
+        rot, arm, off, fov, ctrl = st["alt"]
+        st["pawn"].set_actor_rotation(rot, False)
+        boom = komp(st["pawn"], "CameraBoom")
+        boom.set_editor_property("target_arm_length", arm)
+        boom.set_editor_property("socket_offset", off)
+        kam = komp(st["pawn"], "FollowCamera")
+        if kam and fov is not None:
+            kam.set_editor_property("field_of_view", fov)
+        st["pc"].set_control_rotation(ctrl)
         return True
     dt = st["t"] - st["kopf_t"]
-    if dt < 0.05:
-        st["face"].set_skeletal_mesh_asset(unreal.load_asset(KOEPFE[i][1]))
-    elif 1.5 <= dt < 1.55:
+    face = gesicht(st["pawn"]) or st["face"]     # UMPS kann die Gesichts-Komponente neu anlegen → je Tick neu auflösen
+    st["face"] = face
+    if dt < 0.05 and st.get("kopf_gesetzt") != i:
+        face.set_skeletal_mesh_asset(unreal.load_asset(KOEPFE[i][1]))
+        st["kopf_gesetzt"] = i
+    elif dt >= 1.5 and st.get("kopf_geknipst") != i:       # genau ein Bild je Kopf (09.11.: Zeitfenster traf zwei Ticks)
         unreal.SystemLibrary.execute_console_command(welten[0], "HighResShot 1920x1080")
         st["kopf_shots"].append(KOEPFE[i][0])
+        st["kopf_geknipst"] = i
     elif dt >= 2.5:
         st["kopf"], st["kopf_t"] = i + 1, st["t"]
     return False
@@ -152,13 +168,38 @@ def bilder_kopieren(anzahl, namen):
 
 
 def tick(dt):
+    try:
+        tick_innen(dt)
+    except Exception as e:  # noqa: BLE001  Ausfallsicherung (Lehre 09.11.: ein Fehler im Tick lief sonst endlos weiter und flutete das Log)
+        print(f"{TAG} FAILED: Fehler im Prüf-Tick: {e.__class__.__name__}: {e}")
+        st["phase"] = "ende"
+        unreal.unregister_slate_post_tick_callback(h)
+        if les.is_in_play_in_editor():
+            les.editor_request_end_play()
+
+
+def tick_innen(dt):
     st["t"] += dt
     if st["phase"] == "ende":
         if not les.is_in_play_in_editor():
             unreal.unregister_slate_post_tick_callback(h)
         return
     welten = unreal.EditorLevelLibrary.get_pie_worlds(False)
+    if st["t"] > 13.0 and not welten:
+        raise RuntimeError("keine PIE-Welt mehr (Play beendet?)")
     if st["phase"] == "messen":
+        if st["t"] > 7.0 and not st.get("schulter"):            # UMPS startet in der Ich-Sicht (Träger unsichtbar) → für Bilder in die Schulter-Sicht
+            for w in welten:
+                for ch in unreal.GameplayStatics.get_all_actors_of_class(w, cls):
+                    if ch.is_locally_controlled():
+                        for fn in ("Set ViewMode", "SERVER Set ViewMode"):   # Namen aus der Namenstabelle des Blueprints (09.11.)
+                            try:
+                                ch.call_method(fn, args=(False,))
+                                print(f"{TAG} Schulter-Sicht über „{fn}“ gesetzt")
+                                break
+                            except Exception as e:  # noqa: BLE001
+                                print(f"{TAG} Hinweis: {fn}: {str(e)[:120]}")
+            st["schulter"] = True
         if st["t"] > 10.0 and st["shots"] == 0:
             for w in welten:
                 unreal.SystemLibrary.execute_console_command(w, "HighResShot 1920x1080")
