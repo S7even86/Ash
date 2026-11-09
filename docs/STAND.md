@@ -61,6 +61,7 @@ Altes Ash (`G:\Game`, ESRPG-Gerüst) bleibt bis M2 der Rückfall, dort wird nich
 
 ## Fragen für morgens
 Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage hier ein: Datum, Chat, Frage, gewählter Weg (CLAUDE.md „Nachtbetrieb“). Morgens beantwortet S7even die Fragen, dann kommen sie weg.
+- **09.11. 23:05, Überwacher U4b:** Den Rest von U4b (Ofen-Bild, sieben Menü-Klänge, Fensterprüfung grün, Abschluss) nachts in einem neuen Chat starten? Gewählt: nicht gestartet, weil U5 u3 gerade im Editor H:\ASH baut (nur ein Kapitel im Editor). Start-Text liegt bereit in [Übergabe](analysis/2026-11-09-uebergabe-u4b-rest.md).
 
 ## Fertig (kurz, neueste oben)
 - **Entscheidung MetaHuman-Umrechnung (S7even 09.11. abends, über die Leitung):** zur Laufzeit umrechnen, nicht die Animationen; UMPS-Weg bleibt (Manny-Träger, `ABP_Retarget_Metahuman`, Kleidung per Leader-Pose), Einzelfall-Umrechnung nur für greifende Hände; Prüfpunkte Becken 86 cm, Füße, Finger, `check_player_hair.py`. Eingetragen in [U5-Plan](superpowers/plans/2026-11-05-u5-figur.md) und [Bewegungs-Sichtung](analysis/2026-11-09-bewegung-metahuman-vergleich.md).
