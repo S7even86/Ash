@@ -849,6 +849,8 @@ src:Agility,Agility,Gewandtheit
 src:Power,Power,Kraft
 src:Quest,Quest,Quest
 src:Survivor,Survivor,Überleben
+src:on the way,on the way,unterwegs
+src:{0} is working here,{0} is working here,{0} arbeitet hier
 about.bow_arrow,Bow & Arrow,Bow & Arrow
 about.cinzel,Cinzel,Cinzel
 about.cool_bow,Cool Bow,Cool Bow
@@ -914,6 +916,7 @@ craft.queue_by_hand,Queue · by hand,Warteschlange · aus der Hand
 craft.repair_all,Repair all,Alles reparieren
 craft.search_recipe,Search recipe …,Rezept suchen …
 craft.time_0_00,Time 0:00,Zeit 0:00
+craft.works,{0} is working here,{0} arbeitet hier
 eq.backpack,Backpack,Rucksack
 eq.feet,Feet,Füße
 eq.hands,Hands,Hände
@@ -1587,6 +1590,7 @@ pause.invite_friends,Invite friends,Freunde einladen
 pause.last_at,last {0},zuletzt {0}
 pause.leave,Leave,Verlassen
 pause.movement_and_jumping,Movement and jumping,Laufen und Springen
+pause.on_the_way,on the way,unterwegs
 pause.only_in_a_bed_or,only in a bed or in the village,nur im Bett oder im Dorf
 pause.open_windows,Open windows,Fenster öffnen
 pause.row_host,Host · {0},Host · {0}

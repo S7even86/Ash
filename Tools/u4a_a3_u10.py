@@ -477,3 +477,176 @@ if U10 == "f13_rauten":
     for x in (ps, p):
         kompilieren(x)
     speichern()
+
+
+# ===================== Sprache L2b Art b (Leitung 09.11.): Format-Texte und Hilfsfunktionen übersetzt (UNGEPRÜFT) =====================
+# Muster wie u4b „sprache_einstellungen“: AshTxK (src:<Englisch> aus ST_AshUI, sonst Text selbst) je Blueprint unter eigenem Namen
+# (CallFunction|Name löst sonst auf gleichnamige Funktionen anderer Blueprints auf), Muster holen, {0}/{1} per String|Replace füllen.
+# AshTxK-Aufrufe stehen immer als eigene (bind …). Nur skripteigene Funktionen aus u4b_menue.py werden neu geschrieben (aus den
+# Konstanten dort); AshBenchTick (W_Inventory) wird gelesen und nur in der einen Zeile geändert.
+# Offen (nächster Schub): Lager (Code/Aufbruch/Rauswurf), Koop-Code, Hilfe-Seitenzahl, Weltzeile, Karte (Art · m), Händlerposten (je).
+def txk_fn(bp, name):
+    b = unreal.load_asset(bp)
+    g = graph_neu(b, name, [("S", "string", True), ("T", "text", False)])
+    BT.compile_blueprint(b, True)
+    schreiben(g, ASH_TXK.replace("(fn AshTxK (S)", f"(fn {name} (S)", 1))
+    BT.compile_blueprint(b, True)
+
+
+def neu_schreiben(bp, graph, code):
+    b = unreal.load_asset(bp)
+    g = BT.get_graph(b, graph)
+    if g is None:
+        raise RuntimeError(f"{bp}: Graph {graph} fehlt")
+    leeren(g)
+    schreiben(g, code)
+
+
+def _t(v):
+    return f"(Utilities|String|ToString(Text) {v})"
+
+
+def _rp(s, a, b_):
+    return f'(Utilities|String|Replace {s} "{a}" {b_})'
+
+
+def _txk(var, fn, en):
+    return f'(bind {var} (CallFunction|{fn} :S "{en}"))'
+
+
+L_ORT = """(fn OrtName (Level)
+  (bind t1 (CallFunction|TXK :S "Aschtal"))
+  (bind t2 (CallFunction|TXK :S "Proving grounds"))
+  (bind t3 (CallFunction|TXK :S "unknown place"))
+  (if (Utilities|String|EqualExactly(String) Level "L_AshWorld")
+    (return (Utilities|String|ToString(Text) t1))
+    (elif (Utilities|String|EqualExactly(String) Level "L_AshTests")
+      (return (Utilities|String|ToString(Text) t2))
+      (else
+        (return (Utilities|String|ToString(Text) t3))))))"""
+_TAG = "(Utilities|String|ToString(Integer) tag)"
+L_TAGUHR = _ersetze(_ersetze(N_TAGUHR,
+    f"""          (bind uhr ({SV}GetAshUhrzeit :self Sv))""",
+    f"""          (bind uhr ({SV}GetAshUhrzeit :self Sv))
+          {_txk("m1", "TXK", "Day {0}")}
+          {_txk("m2", "TXK", "Day {0} · {1}")}
+          {_txk("m3", "TXK", "Day {0}, {1}")}"""),
+    f"(return {ap(chr(34) + 'Tag ' + chr(34), _TAG)})", f'(return {_rp(_t("m1"), "{0}", _TAG)})')
+L_TAGUHR = _ersetze(L_TAGUHR, f"""(return {ap(chr(34) + 'Tag ' + chr(34), _TAG, '(select Komma ", " " · ")', 'ut')})""",
+                    f"""(return {_rp(_rp(f'(select Komma {_t("m3")} {_t("m2")})', "{0}", _TAG), "{1}", "ut")})""")
+L_HERKUNFT = f"""(fn HerkunftText (Sv)
+  (bind ta (CallFunction|TXK :S "Autosave"))
+  (Utilities|IsValid Sv
+    (:"Is Not Valid"
+      (return {_t("ta")}))
+    (:"Is Valid"
+      (if (Utilities|String|IsEmpty ({SV}GetAshHerkunft :self Sv))
+        (return {_t("ta")})
+        (else
+          (bind th (CallFunction|TXK :S ({SV}GetAshHerkunft :self Sv)))
+          (return {_t("th")}))))))"""
+L_DATUM = _ersetze(_ersetze(_ersetze(N_DATUM,
+    "      (if (== tag heute)", f"""      {_txk("mh", "TXK", "today {0}")}
+      {_txk("mg", "TXK", "yesterday {0}")}
+      (if (== tag heute)"""),
+    f"(return {ap(chr(34) + 'heute ' + chr(34), 'uhr')})", f'(return {_rp(_t("mh"), "{0}", "uhr")})'),
+    f"(return {ap(chr(34) + 'gestern ' + chr(34), 'uhr')})", f'(return {_rp(_t("mg"), "{0}", "uhr")})')
+_NAME = '(select (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Name) sn) "New Save Game") (Utilities|String|ToString(Text) tw) (Utilities|String|ToString(Name) sn))'
+L_ZEILE_MAIN = f"""(fn StandZeile (Daten)
+  (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData Daten))
+  (bind ort (CallFunction|OrtName :Level lv))
+  (bind tu (CallFunction|TagUhr :Sv (CallFunction|StandLaden :Key (Variables|Default|GetStandName)) :Komma true))
+  (bind tw (CallFunction|TXK :S "Test world"))
+  (bind mz (CallFunction|TXK :S "{{0}} · {{1}}"))
+  (bind z1 {_rp(_t("mz"), "{0}", _NAME)})
+  (if (Utilities|String|IsEmpty tu)
+    (return {_rp("z1", "{1}", "ort")})
+    (else
+      (return {_rp("z1", "{1}", "tu")}))))"""
+L_ZEILE_ROW = f"""(fn StandZeile (Daten)
+  (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData Daten))
+  (bind ort (CallFunction|OrtName :Level lv))
+  (bind tu (CallFunction|TagUhr :Sv (CallFunction|StandLaden :Key (Variables|Default|GetKey)) :Komma false))
+  (bind mz (CallFunction|TXK :S "{{0}} · {{1}}"))
+  (bind z1 {_rp(_t("mz"), "{1}", "ort")})
+  (if (Utilities|String|IsEmpty tu)
+    (return {_rp("z1", "{0}", chr(34) + "–" + chr(34))})
+    (else
+      (return {_rp("z1", "{0}", "tu")}))))"""
+assert N_ZEILE_ROW.count("GetKey") == 1 and N_ZEILE_MAIN.count("GetStandName") == 1   # Bindungen wie in u4b_menue.py
+# Pausemenü
+L_LAGER = _ersetze(_ersetze(P5_LAGER, '(Variables|Default|SetOrtText "Bett")', '(Variables|Default|SetOrtText "Bed")'),
+                   '(Variables|Default|SetOrtText "Dorf")', '(Variables|Default|SetOrtText "Village")')   # gespeicherter Ort künftig englisch (src:Bed/src:Village)
+L_ZULETZT = _ersetze(P5_ZULETZT, """  (return (Utilities|String|Append "zuletzt " (Utilities|String|Replace t "heute " ""))))""",
+    f"""  {_txk("mh", "TXK", "today {0}")}
+  {_txk("ml", "TXK", "last {0}")}
+  (bind vorn {_rp(_t("mh"), "{0}", '""')})
+  (return {_rp(_t("ml"), "{0}", '(Utilities|String|Replace t vorn "")')}))""")
+L_ZEILE_P = _ersetze(_ersetze(_ersetze(P5_ZEILE,
+    "  (bind p (PlayerState|GetPawn St))", f"""  {_txk("mh", "TXK", "Host · {0}")}
+  {_txk("tw", "TXK", "on the way")}
+  {_txk("tl", "TXK", "in camp")}
+  {_txk("tg", "TXK", "in game")}
+  (bind p (PlayerState|GetPawn St))"""),
+    '(bind zu (select (Utilities|String|IsEmpty ort) "unterwegs" "im Lager"))', f'(bind zu (select (Utilities|String|IsEmpty ort) {_t("tw")} {_t("tl")}))'),
+    '(select Host (Utilities|String|Append "Host · " zu) zu)', f'(select Host {_rp(_t("mh"), "{0}", "zu")} zu)')
+L_ZEILE_P = _ersetze(L_ZEILE_P, '(select Host "Host · im Spiel" "im Spiel")', f'(select Host {_rp(_t("mh"), "{0}", _t("tg"))} {_t("tg")})')
+_GK = f"""  (Widget|SetText(Text) ({V5}GruppeKopf) (Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|Append "Gruppe · " (Utilities|String|ToString(Integer) n)) " von 4")))"""
+L_GRUPPE = _ersetze(p5_gruppe(), _GK, f"""  {_txk("mgk", "TXK", "Group · {0} of 4")}
+  (Widget|SetText(Text) ({V5}GruppeKopf) (Utilities|Text|ToText(String) {_rp(_t("mgk"), "{0}", "(Utilities|String|ToString(Integer) n)")}))""")
+L_SPEICHERN = _ersetze(P5_SPEICHERN, """        (bind z (CallFunction|ZuletztP))
+        (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P5) :Neu (Utilities|Text|ToText(String) (Utilities|String|Append "gespeichert · " (Utilities|String|Replace z "zuletzt " ""))))""".replace("{V5}", V5),
+    f"""        (bind z (CallFunction|ZuletztP))
+        {_txk("ms", "TXK", "saved · {0}")}
+        {_txk("ml", "TXK", "last {0}")}
+        (bind vorn {_rp(_t("ml"), "{0}", '""')})
+        (Class|WBPAshMenuItem|ZusatzSetzen :self ({V5}P5) :Neu (Utilities|Text|ToText(String) {_rp(_t("ms"), "{0}", '(Utilities|String|Replace z vorn "")')}))""")
+# Händler: Gewicht (KorbZeigenK) und Ort (KopfK)
+_W = f"(Utilities|String|ToString(Integer) (Math|Float|Round (Class|BPCMasterInventoryComponent|GetWeight :self {S_INV})))"
+_WM = f"(Utilities|String|ToString(Integer) (Math|Float|Round (Class|BPCMasterInventoryComponent|GetMaximumWeight :self {S_INV})))"
+_GEW_ALT = f"""  (Widget|SetText(Text) ({VS}VerkaufInfo) (Utilities|Text|ToText(String) (Utilities|String|Append "Gewicht " (Utilities|String|Append {_W} (Utilities|String|Append " / " (Utilities|String|Append {_WM} " kg"))))))"""
+L_KORB = _ersetze(S_ZEIGEN5, _GEW_ALT, f"""  {_txk("mw", "TXK", "Weight {0} / {1} kg")}
+  (Widget|SetText(Text) ({VS}VerkaufInfo) (Utilities|Text|ToText(String) {_rp(_rp(_t("mw"), "{0}", _W), "{1}", _WM)}))""")
+_ORT_ALT = f"""      (Widget|SetText(Text) ({VS}HaendlerOrt) (Utilities|Text|ToText(String) (Utilities|String|Append (Class|BPNPCTrader|GetAshOrt :self h) " · kauft und verkauft")))"""
+L_KOPF = _ersetze(S_KOPF3, _ORT_ALT, f"""      {_txk("mo", "TXK", "{0} · buys and sells")}
+      (Widget|SetText(Text) ({VS}HaendlerOrt) (Utilities|Text|ToText(String) {_rp(_t("mo"), "{0}", "(Class|BPNPCTrader|GetAshOrt :self h)")}))""")
+# Feuer: Restzeit
+_FU_ALT = """  (Widget|SetText(Text) ({VR}Text_Fuel) (Utilities|Text|ToText(String) (Utilities|String|Append "Brennstoff · brennt noch " (Utilities|String|Append (Utilities|String|ToString(Integer) mi) (Utilities|String|Append (select (< se 10) ":0" ":") (Utilities|String|ToString(Integer) se))))))"""
+L_FUEL = _ersetze(R_FUEL, _FU_ALT.replace("{VR}", VR), f"""  {_txk("mf", "TXK", "Fuel · burns for {0}:{1}")}
+  (Widget|SetText(Text) ({VR}Text_Fuel) (Utilities|Text|ToText(String) {_rp(_rp(_t("mf"), "{0}", "(Utilities|String|ToString(Integer) mi)"), "{1}", '(Utilities|String|Append (select (< se 10) "0" "") (Utilities|String|ToString(Integer) se))')}))""")
+# Werkbank (F15): Name aus AshEigenerName statt PlayerState
+_WB_ALT = '(Widget|SetText(Text) (Variables|W_Inventory|GetAshBenchWho) (Utilities|Text|ToText(String) (Utilities|String|Append (PlayerState|GetPlayerName (Game|GetPlayerState 0)) " is working here")))'
+_WB_NEU = f"""{_txk("mwb", "AshTxKInv", "{0} is working here")}
+    (Widget|SetText(Text) (Variables|W_Inventory|GetAshBenchWho) (Utilities|Text|ToText(String) {_rp(_t("mwb"), "{0}", "(Variables|Default|GetAshEigenerName)")}))"""
+
+L2B_B = [   # (Blueprint, Name der AshTxK-Kopie, [(Graph, Code)], Suffix für eigen())
+    (P_MAIN, "AshTxKMain", [("OrtName", L_ORT), ("TagUhr", L_TAGUHR), ("StandZeile", L_ZEILE_MAIN)], ""),
+    (P_ROW, "AshTxKRow", [("OrtNameR", L_ORT), ("TagUhrR", L_TAGUHR), ("HerkunftTextR", L_HERKUNFT), ("StandZeileR", L_ZEILE_ROW)], "R"),
+    (P_SAVE, "AshTxKSave", [("OrtNameF", L_ORT), ("TagUhrF", L_TAGUHR), ("HerkunftTextF", L_HERKUNFT), ("DatumF", L_DATUM),
+                            ("StandZeileF", L_ZEILE_ROW)], "F"),
+    (P_PAUSE, "AshTxKPause", [("DatumP", L_DATUM), ("LagerArtP", L_LAGER), ("ZuletztP", L_ZULETZT), ("ZeileP", L_ZEILE_P),
+                              ("Gruppe", L_GRUPPE), ("Speichern", L_SPEICHERN)], "P"),
+    (P_SHOP, "AshTxKShop", [("KorbZeigenK", L_KORB), ("KopfK", L_KOPF)], ""),
+    (P_REF, "AshTxKFire", [("Update Fuel", L_FUEL)], ""),
+]
+
+if U10 == "l2b_b":
+    for nm in [x[1] for x in L2B_B] + ["AshTxKInv"]:   # eindeutige Namen (eine Kopie je Blueprint)
+        assert sum(nm == y[1] for y in L2B_B) <= 1, nm
+    for bp, fn, graphen, suf in L2B_B:
+        txk_fn(bp, fn)
+        for gn, code in graphen:
+            neu_schreiben(bp, gn, eigen(code.replace("CallFunction|TXK ", f"CallFunction|{fn} "), suf))
+        meine.append(bp)
+        print(TAG, bp.rsplit("/", 1)[1], fn, [g for g, _ in graphen], kompilieren(bp))
+    b = unreal.load_asset(P_INV)
+    txk_fn(P_INV, "AshTxKInv")
+    g = BT.get_graph(b, "AshBenchTick")
+    alt = str(BT.read_graph_dsl(g))
+    if _WB_ALT not in alt:
+        raise RuntimeError("AshBenchTick: Zeile „is working here“ nicht gefunden (Graph geändert?) – Werkbank ausgelassen")
+    leeren(g)
+    schreiben(g, alt.replace(_WB_ALT, _WB_NEU, 1))
+    meine.append(P_INV)
+    print(TAG, "W_Inventory AshBenchTick", kompilieren(P_INV))
+    speichern()

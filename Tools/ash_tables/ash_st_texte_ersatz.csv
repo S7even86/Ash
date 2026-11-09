@@ -985,6 +985,7 @@ save.row,Bruchstücke + ToText(String),Spielstand-Helfer,Hilfsfunktion StandZeil
 save.day,Bruchstücke + ToText(String),Spielstand-Helfer,Hilfsfunktion TagUhr → Format Text,Tools/u4b_menue.py fn TagUhr
 save.day_time,Bruchstücke + ToText(String),Spielstand-Helfer,Hilfsfunktion TagUhr → Format Text,Tools/u4b_menue.py fn TagUhr
 save.day_time_comma,Bruchstücke + ToText(String),Spielstand-Helfer,Hilfsfunktion TagUhr → Format Text,Tools/u4b_menue.py fn TagUhr
+pause.on_the_way,unterwegs,Spielstand-Helfer,Rückgabe der Hilfsfunktion,"fn ZeileP (Pausemenü, Mitspieler außerhalb des Lagers)"
 save.place_aschtal,Aschtal,Spielstand-Helfer,Rückgabe der Hilfsfunktion,"fn OrtName: Ortsname, Englisch noch offen (S7even)"
 save.place_unknown,unbekannter Ort,Spielstand-Helfer,Rückgabe der Hilfsfunktion,fn OrtName
 coop.code,Code,WBP_AshCoop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
@@ -1738,6 +1739,7 @@ inv.player_inventory,Rucksack,W_Inventory,Baum oder Standardwert,
 inv.search,Search …,W_Inventory,Baum oder Standardwert,
 me.back,Zurück,W_Inventory,Baum oder Standardwert,
 eq.backpack,Rucksack,W_Inventory,Graph kette_einhaengen,Tools/u4b_menue.py:7313
+craft.works,Bruchstücke + ToText(String),W_Inventory,Hilfsfunktion AshBenchTick → Format Text,Tools/u4b_menue.py fn AshBenchTick
 save.group,Gruppe,W_InventoryHUD,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 win.crafting,Herstellen,W_InventoryHUD,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 win.inventory,Inventar,W_InventoryHUD,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json

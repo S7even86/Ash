@@ -132,11 +132,13 @@ FORMATE = [  # Key, EN, DE, Argumente, Widget, Bruchstück der Append-Kette in u
  ("pause.last_at", "last {0}", "zuletzt {0}", "{0} Datum ohne „heute“ (DatumP)", "WBP_AshPauseMenu", "fn:ZuletztP"),
  ("shop.item_each", "{0} (each {1})", "{0} (je {1})", "{0} Gegenstandsname (über src:), {1} Stückzahl", "W_Shop_Item", "fn:PostenAnzeigeK"),
  ("map.pin_kind_dist", "{0} · {1} m", "{0} · {1} m", "{0} Art des Markers (über src:), {1} Abstand", "W_Bigmap", "fn:SeiteK"),
+ ("craft.works", "{0} is working here", "{0} arbeitet hier", "{0} Spielername (AshEigenerName)", "W_Inventory", "fn:AshBenchTick"),
 ]
 # Feste Schlüssel für Rückgaben der Spielstand-Helfer (Art a), Key, EN, DE, Fundstelle
 HELFER_KEYS = [
  ("save.place_aschtal", "Aschtal", "Aschtal", "fn OrtName: Ortsname, Englisch noch offen (S7even)"),
  ("save.place_unknown", "unknown place", "unbekannter Ort", "fn OrtName"),
+ ("pause.on_the_way", "on the way", "unterwegs", "fn ZeileP (Pausemenü, Mitspieler außerhalb des Lagers)"),
 ]
 
 # Rahmentitel der Aufgaben 10c/10d (u4a_a3_u10.py, rahmen_um liest frame.<titel klein>)
