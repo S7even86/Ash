@@ -1,6 +1,10 @@
 Key,SourceString,de,argumente,widget,fundstellen
 coop.world_info,Players {0} / {1} · Ping {2} ms,Spieler {0} / {1} · Ping {2} ms,"{0} Spieler, {1} Höchstzahl, {2} Ping",WBP_AshWorldRow,Tools/u4b_menue.py:2824
 coop.your_code,Your code: {0},Dein Code: {0},{0} Einladungscode,WBP_AshCoop,Tools/u4b_menue.py:4869
+craft.missing,{0} missing {1},{0} fehlt {1},"{0} Gegenstandsname (über src:), {1} fehlende Anzahl",W_Crafting,Tools/u4b_menue.py fn AshCStatus
+craft.queue_at,Queue · {0},Warteschlange · {0},{0} Station (über src:) oder „by hand“,W_Crafting,Tools/u4b_menue.py fn AshRecipeTick
+craft.queue_running,{0} running · Click an order to cancel it,{0} laufen · Klick auf einen Auftrag bricht ihn ab,{0} Zahl der Aufträge,W_Crafting,Tools/u4b_menue.py fn AshCQTick
+craft.time_at,Time {0},Zeit {0},{0} Minuten (danach :ss),W_Crafting,Tools/u4b_menue.py fn AshRecipeExtra
 craft.works,{0} is working here,{0} arbeitet hier,{0} Spielername (AshEigenerName),W_Inventory,Tools/u4b_menue.py fn AshBenchTick
 fire.fuel_left,Fuel · burns for {0}:{1},Brennstoff · brennt noch {0}:{1},"{0} Minuten, {1} Sekunden zweistellig",W_Refinery,Tools/u4b_menue.py:7397
 game.new_quest_quest_has_been,"New Quest - {quest}, has been added",Neue Quest: {quest},wie im Text,BPC_MissionComponent,

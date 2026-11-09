@@ -133,7 +133,29 @@ FORMATE = [  # Key, EN, DE, Argumente, Widget, Bruchstück der Append-Kette in u
  ("shop.item_each", "{0} (each {1})", "{0} (je {1})", "{0} Gegenstandsname (über src:), {1} Stückzahl", "W_Shop_Item", "fn:PostenAnzeigeK"),
  ("map.pin_kind_dist", "{0} · {1} m", "{0} · {1} m", "{0} Art des Markers (über src:), {1} Abstand", "W_Bigmap", "fn:SeiteK"),
  ("craft.works", "{0} is working here", "{0} arbeitet hier", "{0} Spielername (AshEigenerName)", "W_Inventory", "fn:AshBenchTick"),
+ # L2b c (Leitung 09.11.): Werkbank/Herstellen
+ ("craft.missing", "{0} missing {1}", "{0} fehlt {1}", "{0} Gegenstandsname (über src:), {1} fehlende Anzahl", "W_Crafting", "fn:AshCStatus"),
+ ("craft.time_at", "Time {0}", "Zeit {0}", "{0} Minuten (danach :ss)", "W_Crafting", "fn:AshRecipeExtra"),
+ ("craft.queue_at", "Queue · {0}", "Warteschlange · {0}", "{0} Station (über src:) oder „by hand“", "W_Crafting", "fn:AshRecipeTick"),
+ ("craft.queue_running", "{0} running · Click an order to cancel it", "{0} laufen · Klick auf einen Auftrag bricht ihn ab",
+  "{0} Zahl der Aufträge", "W_Crafting", "fn:AshCQTick"),
 ]
+# Wörter der Werkbank, die Graphen als Zeichenkette setzen (Anzeige über MakeTextfromStringTable(ST, „src:“ + Wort)), EN -> DE
+CRAFT_WORTE = [
+ ("Tools", "Werkzeuge"), ("Weapons", "Waffen"), ("Clothing", "Kleidung"), ("Survival", "Überleben"), ("Material", "Material"),
+ ("Building parts", "Bauteile"), ("Other", "Sonstiges"),
+ ("Food", "Nahrung"), ("Tool", "Werkzeug"), ("Weapon", "Waffe"), ("Building part", "Bauteil"), ("Attachment", "Aufsatz"),
+ ("Protection", "Schutz"), ("Durability", "Haltbarkeit"), ("Weight", "Gewicht"), ("Cold protection", "Kälteschutz"), ("Stack", "Stapel"),
+ ("Value", "Wert"), ("Damage", "Schaden"), ("Health", "Leben"), ("Water", "Wasser"), ("All parts", "Alle Teile da"),
+ ("by hand", "aus der Hand"), ("Click an order to cancel it", "Klick auf einen Auftrag bricht ihn ab"),
+ ("Alchemy Station", "Alchemiestation"), ("Anvil", "Amboss"), ("Bee Skep", "Bienenkorb"), ("Building", "Bauen"),
+ ("Charcoal Kiln", "Köhlermeiler"), ("Cooking Pot", "Kochtopf"), ("Furnace", "Ofen"), ("Mason's Bench", "Steinmetzbank"),
+ ("Mortar", "Mörser"), ("Press Barrel", "Pressfass"), ("Tailor's Bench", "Schneiderbank"), ("Tanning Rack", "Gerbgestell"),
+ ("Water Storage", "Wasserfass"), ("Well", "Brunnen"), ("Workbench", "Werkbank"),
+]
+# Korrekturen der Leitung (09.11.), damit der nächste Bau sie nicht überschreibt
+DE_KORREKTUR = {"eq.feet": "FÜSSE", "src:Shield": "Schild", "key.drop": "Ablegen", "u4a.drop_all": "Alle ablegen",
+                "grp.tools": "Werkzeuge", "src:Tools": "Werkzeuge"}   # Gruppenkopf „Tools“ ist Mehrzahl (src:Tools für W_Crafting)
 # Feste Schlüssel für Rückgaben der Spielstand-Helfer (Art a), Key, EN, DE, Fundstelle
 HELFER_KEYS = [
  ("save.place_aschtal", "Aschtal", "Aschtal", "fn OrtName: Ortsname, Englisch noch offen (S7even)"),
@@ -597,6 +619,8 @@ def main():
         datum("W_Bigmap ART_NAMEN", i, n)
     for i, k in enumerate(ns["KARTE_ARTEN"]):
         datum("W_Bigmap ART_TEXTE", i, k[3])
+    for i, (en, de) in enumerate(CRAFT_WORTE):
+        datum("W_Crafting Wörter", i, de, en)
     for i, h in enumerate(("Bett", "Dorf", "Autospeichern")):
         datum("SpeicherOrtP/HerkunftText (gespeicherter Ort)", i, h)
         datum("alte Spielstände (deutsch gespeichert)", i, h, h)
@@ -605,6 +629,8 @@ def main():
     for d in daten:
         k, de = d["key"], d["de"]
         alt_de = vorher_src.get(k) or (tab[k]["de"] if k in tab else None)
+        if k in tab and tab[k]["de"] == tab[k]["SourceString"] != de:   # unübersetzter Gegenstandsname (DE = EN): das Wort gewinnt
+            tab[k]["de"] = alt_de = de
         if alt_de is not None and alt_de != de:
             konflikt.append(f"{k}: {alt_de} / {de}")
             continue
@@ -619,6 +645,9 @@ def main():
             tab[k] = {"Key": k, "SourceString": z["SourceString"], "de": z["de"]}
             ersatz += [e for e in ersatz_vorher if e["key"] == k]
 
+    for k, de in DE_KORREKTUR.items():   # auch fremde Zeilen (src:-Zeilen, die ash_st_quelle_als_key.py stehen lässt)
+        for z in [tab[k]] if k in tab else [z for z in fremd if z["Key"] == k]:
+            z["de"] = de
     assert not fehlt, "ohne Übersetzung: " + " | ".join(sorted(set(fehlt))[:40])
     zeilen = sorted(tab.values(), key=lambda r: r["Key"])
     with open(f"{HIER}/ash_st_texte.csv", "w", encoding="utf-8", newline="") as f:

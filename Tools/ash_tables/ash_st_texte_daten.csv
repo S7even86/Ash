@@ -531,6 +531,45 @@ W_Bigmap ART_TEXTE,2,Ein Mitspieler aus deiner Gruppe.,A player from your group.
 W_Bigmap ART_TEXTE,3,Hier bist du zuletzt gestorben. Deine Sachen liegen noch dort.,You last died here. Your belongings are still there.,src:You last died here. Your belongings are still there.
 W_Bigmap ART_TEXTE,4,Das Ziel deiner aktuellen Aufgabe.,The goal of your current task.,src:The goal of your current task.
 W_Bigmap ART_TEXTE,5,Dein eigener Marker. Er bleibt nach dem Speichern erhalten.,Your own marker. It stays after saving.,src:Your own marker. It stays after saving.
+W_Crafting Wörter,0,Werkzeuge,Tools,src:Tools
+W_Crafting Wörter,1,Waffen,Weapons,src:Weapons
+W_Crafting Wörter,2,Kleidung,Clothing,src:Clothing
+W_Crafting Wörter,3,Überleben,Survival,src:Survival
+W_Crafting Wörter,4,Material,Material,src:Material
+W_Crafting Wörter,5,Bauteile,Building parts,src:Building parts
+W_Crafting Wörter,6,Sonstiges,Other,src:Other
+W_Crafting Wörter,7,Nahrung,Food,src:Food
+W_Crafting Wörter,8,Werkzeug,Tool,src:Tool
+W_Crafting Wörter,9,Waffe,Weapon,src:Weapon
+W_Crafting Wörter,10,Bauteil,Building part,src:Building part
+W_Crafting Wörter,11,Aufsatz,Attachment,src:Attachment
+W_Crafting Wörter,12,Schutz,Protection,src:Protection
+W_Crafting Wörter,13,Haltbarkeit,Durability,src:Durability
+W_Crafting Wörter,14,Gewicht,Weight,src:Weight
+W_Crafting Wörter,15,Kälteschutz,Cold protection,src:Cold protection
+W_Crafting Wörter,16,Stapel,Stack,src:Stack
+W_Crafting Wörter,17,Wert,Value,src:Value
+W_Crafting Wörter,18,Schaden,Damage,src:Damage
+W_Crafting Wörter,19,Leben,Health,src:Health
+W_Crafting Wörter,20,Wasser,Water,src:Water
+W_Crafting Wörter,21,Alle Teile da,All parts,src:All parts
+W_Crafting Wörter,22,aus der Hand,by hand,src:by hand
+W_Crafting Wörter,23,Klick auf einen Auftrag bricht ihn ab,Click an order to cancel it,src:Click an order to cancel it
+W_Crafting Wörter,24,Alchemiestation,Alchemy Station,src:Alchemy Station
+W_Crafting Wörter,25,Amboss,Anvil,src:Anvil
+W_Crafting Wörter,26,Bienenkorb,Bee Skep,src:Bee Skep
+W_Crafting Wörter,27,Bauen,Building,src:Building
+W_Crafting Wörter,28,Köhlermeiler,Charcoal Kiln,src:Charcoal Kiln
+W_Crafting Wörter,29,Kochtopf,Cooking Pot,src:Cooking Pot
+W_Crafting Wörter,30,Ofen,Furnace,src:Furnace
+W_Crafting Wörter,31,Steinmetzbank,Mason's Bench,src:Mason's Bench
+W_Crafting Wörter,32,Mörser,Mortar,src:Mortar
+W_Crafting Wörter,33,Pressfass,Press Barrel,src:Press Barrel
+W_Crafting Wörter,34,Schneiderbank,Tailor's Bench,src:Tailor's Bench
+W_Crafting Wörter,35,Gerbgestell,Tanning Rack,src:Tanning Rack
+W_Crafting Wörter,36,Wasserfass,Water Storage,src:Water Storage
+W_Crafting Wörter,37,Brunnen,Well,src:Well
+W_Crafting Wörter,38,Werkbank,Workbench,src:Workbench
 SpeicherOrtP/HerkunftText (gespeicherter Ort),0,Bett,Bed,src:Bed
 alte Spielstände (deutsch gespeichert),0,Bett,Bett,src:Bett
 SpeicherOrtP/HerkunftText (gespeicherter Ort),1,Dorf,Village,src:Village

@@ -18,6 +18,7 @@ frame.help,Help,Hilfe
 frame.build,Build,Bauen
 frame.chat,Chat,Chat
 frame.character,Character,Figur
+eq.chest,Chest,Brust
 src:A bed: you wake here after death.,A bed: you wake here after death.,Ein Bett: Hier wachst du nach dem Tod wieder auf.
 src:A carved handle for copper-tier tools.,A carved handle for copper-tier tools.,Ein geschnitzter Griff für Kupferwerkzeuge.
 src:A compact decorative wooden table.,A compact decorative wooden table.,Ein kleiner Holztisch.
@@ -194,8 +195,8 @@ src:Done,Done,Fertig
 src:Door Frame,Door Frame,Türrahmen
 src:Double-click,Double-click,Doppelklick
 src:Drag,Drag,Ziehen
-src:Drop,Drop,Fallenlassen
-src:Drop all,Drop all,Alles fallenlassen
+src:Drop,Drop,Ablegen
+src:Drop all,Drop all,Alle ablegen
 src:Dummy,Dummy,Übungspuppe
 src:E,E,E
 src:Effects,Effects,Effekte
@@ -686,7 +687,7 @@ src:This thing can be built in an open field or used as a barricade around the b
 src:Timber Wall,Timber Wall,Fachwerkwand
 src:Timber wall from beams and boards.,Timber wall from beams and boards.,Fachwerkwand aus Balken und Brettern.
 src:Time 0:00,Time 0:00,Zeit 0:00
-src:Tools,Tools,Werkzeug
+src:Tools,Tools,Werkzeuge
 src:Torch,Torch,Fackel
 src:Total:,Total:,Summe:
 src:Total: 0 coins,Total: 0 coins,Summe: 0 Münzen
@@ -851,6 +852,10 @@ src:Quest,Quest,Quest
 src:Survivor,Survivor,Überleben
 src:on the way,on the way,unterwegs
 src:{0} is working here,{0} is working here,{0} arbeitet hier
+src:Queue · {0},Queue · {0},Warteschlange · {0}
+src:Time {0},Time {0},Zeit {0}
+src:{0} missing {1},{0} missing {1},{0} fehlt {1}
+src:{0} running · Click an order to cancel it,{0} running · Click an order to cancel it,{0} laufen · Klick auf einen Auftrag bricht ihn ab
 about.bow_arrow,Bow & Arrow,Bow & Arrow
 about.cinzel,Cinzel,Cinzel
 about.cool_bow,Cool Bow,Cool Bow
@@ -912,13 +917,17 @@ craft.amount,Amount,Menge
 craft.clear,Clear,Leeren
 craft.fuel,Fuel,Brennstoff
 craft.ingredients,Ingredients,Zutaten
+craft.missing,{0} missing {1},{0} fehlt {1}
+craft.queue_at,Queue · {0},Warteschlange · {0}
 craft.queue_by_hand,Queue · by hand,Warteschlange · aus der Hand
+craft.queue_running,{0} running · Click an order to cancel it,{0} laufen · Klick auf einen Auftrag bricht ihn ab
 craft.repair_all,Repair all,Alles reparieren
 craft.search_recipe,Search recipe …,Rezept suchen …
 craft.time_0_00,Time 0:00,Zeit 0:00
+craft.time_at,Time {0},Zeit {0}
 craft.works,{0} is working here,{0} arbeitet hier
 eq.backpack,Backpack,Rucksack
-eq.feet,Feet,Füße
+eq.feet,Feet,FÜSSE
 eq.hands,Hands,Hände
 eq.head,Head,Kopf
 eq.legs,Legs,Beine
@@ -934,7 +943,7 @@ frame.power,Power,Kraft
 frame.quest,Quest,Quest
 frame.survivor,Survivor,Überleben
 game.new_quest_quest_has_been,"New Quest - {quest}, has been added",Neue Quest: {quest}
-grp.tools,Tools,Werkzeug
+grp.tools,Tools,Werkzeuge
 help.buttons,Buttons,Knöpfe
 help.close,Close,Schliessen
 help.combat,Combat,Kampf
@@ -1487,7 +1496,7 @@ key.buy,Buy,Kaufen
 key.cancel,Cancel,Abbrechen
 key.continue,Continue,Weiter
 key.craft,Craft,Herstellen
-key.drop,Drop,Fallenlassen
+key.drop,Drop,Ablegen
 key.no,No,Nein
 key.pin,Pin,Anheften
 key.repair,Repair,Reparieren
@@ -1825,14 +1834,16 @@ src:9mm Ammunition,9mm Ammunition,9mm Ammunition
 src:ACOG Scope,ACOG Scope,ACOG Scope
 src:AK-47,AK-47,AK-47
 src:Accuracy of light on surfaces. Takes effect immediately.,Accuracy of light on surfaces. Takes effect immediately.,Genauigkeit von Licht auf Oberflächen. Wirkt sofort.
-src:Alchemy Station,Alchemy Station,Alchemy Station
+src:Alchemy Station,Alchemy Station,Alchemiestation
+src:All parts,All parts,Alle Teile da
 src:Ancestral Blade,Ancestral Blade,Ancestral Blade
 src:Ancient Knowledge,Ancient Knowledge,Ancient Knowledge
-src:Anvil,Anvil,Anvil
+src:Anvil,Anvil,Amboss
 src:Arrow,Arrow,Arrow
 src:Ash Handle,Ash Handle,Ash Handle
 src:Ash Wood,Ash Wood,Ash Wood
 src:Assassin's Hood,Assassin's Hood,Assassin's Hood
+src:Attachment,Attachment,Aufsatz
 src:Attacking,Attacking,Angreifen
 src:Autospeichern,Autospeichern,Autospeichern
 src:Axe,Axe,Axe
@@ -1866,7 +1877,10 @@ src:Book of Knowledge,Book of Knowledge,Book of Knowledge
 src:Boots,Boots,Boots
 src:Bow,Bow,Bow
 src:Brown Mushroom,Brown Mushroom,Brown Mushroom
+src:Building,Building,Bauen
 src:Building Plan,Building Plan,Building Plan
+src:Building part,Building part,Bauteil
+src:Building parts,Building parts,Bauteile
 src:Burgher's Jacket,Burgher's Jacket,Burgher's Jacket
 src:Burgher's Trousers,Burgher's Trousers,Burgher's Trousers
 src:Burned Meat,Burned Meat,Burned Meat
@@ -1887,7 +1901,7 @@ src:Chainmail Coif,Chainmail Coif,Chainmail Coif
 src:Chainmail Gloves,Chainmail Gloves,Chainmail Gloves
 src:Chainmail Leggings,Chainmail Leggings,Chainmail Leggings
 src:Chainmail Shirt,Chainmail Shirt,Chainmail Shirt
-src:Charcoal Kiln,Charcoal Kiln,Charcoal Kiln
+src:Charcoal Kiln,Charcoal Kiln,Köhlermeiler
 src:Chicken Feeder,Chicken Feeder,Chicken Feeder
 src:Chocolate Bar,Chocolate Bar,Chocolate Bar
 src:Clay,Clay,Clay
@@ -1895,6 +1909,7 @@ src:Clay Jug,Clay Jug,Clay Jug
 src:Cloth,Cloth,Cloth
 src:Cloth Cap,Cloth Cap,Cloth Cap
 src:Cloth Shirt,Cloth Shirt,Cloth Shirt
+src:Clothing,Clothing,Kleidung
 src:Coins,Coins,Coins
 "src:Compass at the top edge with camp, players and objectives. Saved; takes effect in game with the HUD rework.","Compass at the top edge with camp, players and objectives. Saved; takes effect in game with the HUD rework.","Kompass am oberen Rand mit Lager, Mitspielern und Zielen. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau."
 src:Cooked Blue Fish,Cooked Blue Fish,Cooked Blue Fish
@@ -1902,7 +1917,7 @@ src:Cooked Chicken Meat,Cooked Chicken Meat,Cooked Chicken Meat
 src:Cooked Meat,Cooked Meat,Cooked Meat
 src:Cooked Orange Fish,Cooked Orange Fish,Cooked Orange Fish
 src:Cooked Pork,Cooked Pork,Cooked Pork
-src:Cooking Pot,Cooking Pot,Cooking Pot
+src:Cooking Pot,Cooking Pot,Kochtopf
 src:Copper Hammer,Copper Hammer,Copper Hammer
 src:Copper Hatchet,Copper Hatchet,Copper Hatchet
 src:Copper Hoe,Copper Hoe,Copper Hoe
@@ -1926,6 +1941,7 @@ Alt: ausweichen (Rolle).
 V: Ansicht wechseln."
 src:Cupboard,Cupboard,Cupboard
 src:Curved Sword,Curved Sword,Curved Sword
+src:Damage,Damage,Schaden
 src:Dark Leather Boots,Dark Leather Boots,Dark Leather Boots
 src:Dark Leather Gloves,Dark Leather Gloves,Dark Leather Gloves
 src:Dark Leather Pants,Dark Leather Pants,Dark Leather Pants
@@ -1935,6 +1951,7 @@ src:Desert Military Jeans,Desert Military Jeans,Desert Military Jeans
 src:Diamonds when needed: the seal glows only in danger. Always: the diamonds stay visible. Saved; takes effect in game with the HUD rework.,Diamonds when needed: the seal glows only in danger. Always: the diamonds stay visible. Saved; takes effect in game with the HUD rework.,Rauten bei Bedarf: das Siegel glimmt erst bei Gefahr. Immer: die Rauten bleiben sichtbar. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.
 src:Distilled Essence,Distilled Essence,Distilled Essence
 src:Dorf,Dorf,Dorf
+src:Durability,Durability,Haltbarkeit
 "src:E at a station opens its crafting.
 Choose a recipe, Enter: craft.
 F: pin the recipe.
@@ -1960,10 +1977,11 @@ src:Flax,Flax,Flax
 src:Flint,Flint,Flint
 src:Flint Arrow,Flint Arrow,Flint Arrow
 src:Fly Agaric,Fly Agaric,Fly Agaric
+src:Food,Food,Nahrung
 src:Fortified Herbal Drink,Fortified Herbal Drink,Fortified Herbal Drink
 src:Friends only,Friends only,Nur Freunde
 src:Fuel,Fuel,Fuel
-src:Furnace,Furnace,Furnace
+src:Furnace,Furnace,Ofen
 src:Gas mask,Gas mask,Gas mask
 src:Glass,Glass,Glass
 src:Gold Hat,Gold Hat,Gold Hat
@@ -1978,6 +1996,7 @@ src:HUD,HUD,Anzeige
 src:Hardwood Bow,Hardwood Bow,Hardwood Bow
 src:Hat,Hat,Hat
 src:Healing Potion,Healing Potion,Healing Potion
+src:Health,Health,Leben
 src:Heavy Crossbow,Heavy Crossbow,Heavy Crossbow
 src:Hemp,Hemp,Hemp
 src:Herb Seeds,Herb Seeds,Herb Seeds
@@ -2048,7 +2067,8 @@ src:MRE,MRE,MRE
 src:Machette,Machette,Machette
 src:Mannequin,Mannequin,Mannequin
 src:Masked Assassin's Hood,Masked Assassin's Hood,Masked Assassin's Hood
-src:Mason's Bench,Mason's Bench,Mason's Bench
+src:Mason's Bench,Mason's Bench,Steinmetzbank
+src:Material,Material,Material
 src:Meat Stew,Meat Stew,Meat Stew
 src:Medium Crop Plot,Medium Crop Plot,Medium Crop Plot
 src:Metal Axe,Metal Axe,Metal Axe
@@ -2077,6 +2097,7 @@ src:Oak Handle,Oak Handle,Oak Handle
 src:Oak Wood,Oak Wood,Oak Wood
 src:Off,Off,Aus
 src:Orange Fish,Orange Fish,Orange Fish
+src:Other,Other,Sonstiges
 src:Paladin Helm,Paladin Helm,Paladin Helm
 src:Palm Leaf,Palm Leaf,Palm Leaf
 src:Pants,Pants,Pants
@@ -2098,7 +2119,8 @@ src:Players,Players,Spieler
 src:Playing together,Playing together,Zusammen spielen
 src:Pointed Hat,Pointed Hat,Pointed Hat
 src:Porcini,Porcini,Porcini
-src:Press Barrel,Press Barrel,Press Barrel
+src:Press Barrel,Press Barrel,Pressfass
+src:Protection,Protection,Schutz
 src:Pumpkin,Pumpkin,Pumpkin
 src:Pumpkin Seeds,Pumpkin Seeds,Pumpkin Seeds
 src:Purple Berries,Purple Berries,Purple Berries
@@ -2150,7 +2172,7 @@ src:Sand,Sand,Sand
 src:Seal Chain,Seal Chain,Seal Chain
 src:Sentry,Sentry,Sentry
 src:Sharpness and range of shadows. Takes effect immediately.,Sharpness and range of shadows. Takes effect immediately.,Schärfe und Reichweite der Schatten. Wirkt sofort.
-src:Shield,Shield,Shield
+src:Shield,Shield,Schild
 "src:Shift or Alt drag: split a stack.
 G: drop one item.
 Del: destroy (asks first).
@@ -2186,6 +2208,7 @@ src:Soda,Soda,Soda
 src:Spare Tire,Spare Tire,Spare Tire
 src:Spear,Spear,Spear
 src:Spoken lines. Takes effect immediately.,Spoken lines. Takes effect immediately.,Gesprochene Texte. Wirkt sofort.
+src:Stack,Stack,Stapel
 src:Stamina Potion,Stamina Potion,Stamina Potion
 src:Steel Arrow,Steel Arrow,Steel Arrow
 src:Steel Hammer,Steel Hammer,Steel Hammer
@@ -2202,6 +2225,7 @@ src:Stone Door,Stone Door,Stone Door
 src:Stone Roof,Stone Roof,Stone Roof
 src:Sulfur,Sulfur,Sulfur
 src:Surface sharpness. Higher needs more video memory. Takes effect immediately.,Surface sharpness. Higher needs more video memory. Takes effect immediately.,Schärfe der Oberflächen. Höher braucht mehr Grafikspeicher. Wirkt sofort.
+src:Survival,Survival,Überleben
 src:Sweater,Sweater,Sweater
 src:Sword,Sword,Sword
 "src:T: take all.
@@ -2226,8 +2250,10 @@ src:Teammate,Teammate,Mitspieler
 src:The goal of your current task.,The goal of your current task.,Das Ziel deiner aktuellen Aufgabe.
 src:The most players the world can have.,The most players the world can have.,Wie viele Spieler die Welt höchstens hat.
 src:Throwing Blade,Throwing Blade,Throwing Blade
+src:Tool,Tool,Werkzeug
 src:Trading,Trading,Handeln
 src:Unfired Clay Jug,Unfired Clay Jug,Unfired Clay Jug
+src:Value,Value,Wert
 src:Vegetable Soup,Vegetable Soup,Vegetable Soup
 src:Village,Village,Dorf
 src:Voices of players near you. Takes effect immediately.,Voices of players near you. Takes effect immediately.,Sprache der Mitspieler in deiner Nähe. Wirkt sofort.
@@ -2239,9 +2265,13 @@ Hold Shift: sprint.
 Space: jump.","W A S D laufen, Maus umsehen.
 Shift halten: sprinten.
 Leertaste: springen."
-src:Water Storage,Water Storage,Water Storage
+src:Water,Water,Wasser
+src:Water Storage,Water Storage,Wasserfass
 src:WaterBottle,WaterBottle,WaterBottle
 src:Watering Can,Watering Can,Watering Can
+src:Weapon,Weapon,Waffe
+src:Weapons,Weapons,Waffen
+src:Weight,Weight,Gewicht
 src:Wheat,Wheat,Wheat
 src:Wheat Seeds,Wheat Seeds,Wheat Seeds
 src:Wild Berries,Wild Berries,Wild Berries
@@ -2272,6 +2302,7 @@ Bedroll and campfire work anywhere.
 You craft building parts at the workbench.","Bauen geht im Bereich einer eigenen Fahne.
 Schlafrolle und Lagerfeuer gehen überall.
 Bauteile stellst du an der Werkbank her."
+src:by hand,by hand,aus der Hand
 tip.at_a_chest_t_takes,"At a chest, T takes everything out and Shift+G puts everything in.","An der Kiste nimmt T alles heraus, Shift+G legt alles hinein."
 tip.hold_e_to_speak_to,Hold E to speak to a trader.,E gedrückt halten spricht einen Händler an.
 tip.in_every_window_q_and,"In every window, Q and E switch tabs.",In jedem Fenster wechselst du die Reiter mit Q und E.
@@ -2283,7 +2314,7 @@ tip.you_can_build_within_reach,You can build within reach of your own flag. Bedr
 u4a.click_an_order_to_cancel_it,Click an order to cancel it,Klick auf einen Auftrag bricht ihn ab
 u4a.damage_reduction,Damage reduction,Rüstung
 u4a.destroy,Destroy?,Zerstören?
-u4a.drop_all,Drop all,Alles fallenlassen
+u4a.drop_all,Drop all,Alle ablegen
 u4a.life,Life,Leben
 u4a.poison,Poison,Gift
 u4a.stack_same,Stack same,Gleiche stapeln

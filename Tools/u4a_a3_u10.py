@@ -650,3 +650,271 @@ if U10 == "l2b_b":
     meine.append(P_INV)
     print(TAG, "W_Inventory AshBenchTick", kompilieren(P_INV))
     speichern()
+
+
+# ===================== Sprache L2b c (Leitung 09.11.): Werkbank/Herstellen deutsch (UNGEPRÜFT, ohne Editor vorbereitet) =====================
+# Die Graphen hier (AshC*, AshR*, W_CraftingListing …) stammen nicht aus u4b_menue.py. Darum KEIN Neuschreiben ganzer Funktionen,
+# sondern Knoten-Eingriffe (nur reine Knoten: Append, Replace, ToString(Text/Name), MakeTextfromStringTable(Advanced)):
+#   wort   ToText(String)/ToText(Name) -> MakeTextfromStringTable(ST, Append("src:", x))       (Wörter, Gegenstandsnamen)
+#   satz   Append(Text, Literal) bzw. Append(Literal, x) -> Replace(ST-Muster, "{0}", x)        (Time {0}, Queue · {0}, {0} running …)
+#   fehlt  Append(Append(Name, " missing "), n) -> Replace(Replace(„{0} missing {1}“, …), …)
+#   zeile  Zeichenkette an einem Eingang -> ToString(MakeTextfromStringTable(ST, „src:“ + x))  (Gruppenkopf, Klapp-Vergleich)
+# Fundstellen (Graphen gelesen 09.11., H:/ASH/Saved/u4a_a3/*.dsl):
+#   W_Crafting.AshCRegroupNow   Gruppenköpfe Tools/Weapons/… (ToText aus select)                     -> wort
+#   W_AshCraftHeader.AshFoldSet Kopf „+  Tools“; erkennt die Gruppe per Contains(Kopftext, "Tools") -> zeile an Kopf UND an jedem
+#                               Contains-Wort (sonst klappt im Deutschen die falsche Gruppe); „Building“ -> „Building parts“
+#   W_Crafting.AshCStatus       „All parts“ (wort), „<Name> missing <n>“ (fehlt, Name über src:)
+#   W_Crafting.AshRStatsTick    Durability/Protection, Weight, Stack/Cold protection, Value          -> wort
+#   W_Crafting.AshRDmgSet/AshRFoodSet  Damage; Food/Health/Water                                    -> wort
+#   W_Crafting.AshRecipeTick    Art (AshTypeText: Food, Tool, Weapon, Material …) -> wort; „Queue · “ + Station/„by hand“ -> zeile + satz
+#   W_Crafting.AshRecipeExtra   „Time “ + m (danach :ss)                                             -> satz (Zeit {0})
+#   W_Crafting.AshCQTick        „{n} running · Click an order…“ -> satz; „Click an order to cancel it“ -> zeile
+#   W_CraftingListing/W_CraftingRecipe.EventGraph  Name (ToText(Name))                              -> wort (Name)
+#   W_Crafting „Update Crafting Information“, W_CraftingQueue.EventGraph  FormatText {name} (FName) -> Argument als Text über src:
+# Gegenstandsnamen (F19): Name ist FName ohne Schlüssel -> „src:<Name>“ (alle 538 Namen aus dem DT-Export vom 05.11. in ST_AshUI;
+# neue Gegenstände brauchen einen neuen Export, sonst „MISSING“). Beschreibungen sind FText mit Schlüssel -> laufen über die PO.
+MAKE_ST = "Utilities|Text|MakeTextfromStringTable(Advanced)"
+CRAFT_WOERTER = {"Tools", "Weapons", "Clothing", "Survival", "Material", "Building parts", "Other", "Food", "Tool", "Weapon",
+                 "Building part", "Attachment", "Protection", "Durability", "Weight", "Cold protection", "Stack", "Value", "Damage",
+                 "Health", "Water", "All parts"}
+
+
+def _kp(pid):
+    return re.sub(r"\(0x[0-9A-Fa-f]+\)", "", str(pid))
+
+
+def _infos(g):
+    infos = BT.get_node_infos(BT.find_nodes(g, ""))
+    pins = {}
+    for ni in infos:
+        for p in list(ni.input_pins) + list(ni.output_pins):
+            pins[_kp(p.pin_id)] = (ni, p)
+    return infos, pins
+
+
+def _pin(ni, name, aus=False):
+    return next(p for p in (ni.output_pins if aus else ni.input_pins) if str(p.name) == name)
+
+
+def _neu(g, typ, werte=None):
+    ni = BT.get_node_infos([BT.create_node(g, typ, unreal.IntPoint(0, 0))])[0]
+    for p in ni.input_pins:
+        if werte and str(p.name) in werte:
+            BT.set_pin_value(p.pin_id, werte[str(p.name)])
+    return ni
+
+
+def _quelle(p, pins):
+    c = list(p.connected_pins)
+    return pins.get(_kp(c[0])) if c else None
+
+
+def _st_aus(g, quelle_pin=None, literal=None, name=False, key=None):
+    """Text-Ausgang von MakeTextfromStringTable(ST, Key); Key = key, „src:“+literal oder Append("src:", Quelle)."""
+    mt = _neu(g, MAKE_ST, {"TableId": ST_ID})
+    if key or literal is not None:
+        BT.set_pin_value(_pin(mt, "Key").pin_id, key or "src:" + literal)
+    else:
+        if name:
+            tn = _neu(g, "Utilities|String|ToString(Name)")
+            BT.connect_pins(quelle_pin, _pin(tn, "InName").pin_id)
+            quelle_pin = _pin(tn, "ReturnValue", True).pin_id
+        ap_ = _neu(g, "Utilities|String|Append", {"A": "src:"})
+        BT.connect_pins(quelle_pin, _pin(ap_, "B").pin_id)
+        BT.connect_pins(_pin(ap_, "ReturnValue", True).pin_id, _pin(mt, "Key").pin_id)
+    return _pin(mt, "ReturnValue", True).pin_id
+
+
+def _als_string(g, text_pin):
+    ts = _neu(g, "Utilities|String|ToString(Text)")
+    BT.connect_pins(text_pin, _pin(ts, "InText").pin_id)
+    return _pin(ts, "ReturnValue", True).pin_id
+
+
+def _umstecken(ni, neu_aus):
+    ziele = [c for p in ni.output_pins for c in p.connected_pins]
+    BT.delete_node(ni.node)
+    for z in ziele:
+        BT.connect_pins(neu_aus, z)
+
+
+def _optionen_ok(p, pins, woerter, tiefe=0):
+    """Eingang ist ein Wort aus der Liste oder ein select, dessen Wahl-Eingänge (rekursiv) nur Wörter sind."""
+    if not list(p.connected_pins):
+        return str(p.value).strip() in woerter
+    q = _quelle(p, pins)
+    if not q or "select" not in str(q[0].type_id).lower() or tiefe > 8:
+        return False
+    opts = [x for x in q[0].input_pins if not re.match(r"(Index|b?Pick|Condition|self)", str(x.name), re.I)]
+    return bool(opts) and all(_optionen_ok(x, pins, woerter, tiefe + 1) for x in opts)
+
+
+def wort(g, woerter=None, quelle_typ=None, namen=False):
+    """ToText(String) mit Wort-Eingang (oder Eingang aus quelle_typ) bzw. alle ToText(Name) -> MakeText(ST, „src:“ + x)."""
+    n = 0
+    while True:
+        infos, pins = _infos(g)
+        treffer = None
+        for ni in infos:
+            t = str(ni.type_id)
+            if namen and t.endswith("ToText(Name)"):
+                q = _quelle(_pin(ni, "InName"), pins)
+                if q and "BreakSInventoryItemData" in str(q[0].type_id):   # nur Gegenstandsnamen
+                    treffer = (ni, _pin(ni, "InName"), True)
+            elif not namen and t.endswith("ToText(String)"):
+                p = _pin(ni, "InString")
+                q = _quelle(p, pins)
+                if (woerter and _optionen_ok(p, pins, woerter)) or (quelle_typ and q and str(q[0].type_id).endswith(quelle_typ)):
+                    treffer = (ni, p, False)
+            if treffer:
+                break
+        if not treffer:
+            return n
+        ni, p, ist_name = treffer
+        if list(p.connected_pins):
+            aus = _st_aus(g, quelle_pin=list(p.connected_pins)[0], name=ist_name)
+        else:
+            aus = _st_aus(g, literal=str(p.value).strip())
+        _umstecken(ni, aus)
+        n += 1
+
+
+def zeile(g, ni, pin_name):
+    """Zeichenkette an Eingang pin_name (Literal oder Verbindung) durch ToString(MakeText(ST, „src:“ + x)) ersetzen."""
+    p = _pin(ni, pin_name)
+    c = list(p.connected_pins)
+    if c:
+        BT.break_pins(c[0], p.pin_id)
+        aus = _st_aus(g, quelle_pin=c[0])
+    else:
+        aus = _st_aus(g, literal=str(p.value).strip())
+    BT.connect_pins(_als_string(g, aus), p.pin_id)
+
+
+def satz(g, literal, key, n_erwartet=1):
+    """Append mit einem Literal-Eingang == literal -> Replace(ToString(MakeText(ST, key)), "{0}", anderer Eingang)."""
+    n = 0
+    while True:
+        infos, pins = _infos(g)
+        ap_ = next((ni for ni in infos if str(ni.type_id).endswith("String|Append") and any(
+            not list(p.connected_pins) and str(p.value) == literal for p in ni.input_pins if str(p.name) in ("A", "B"))), None)
+        if not ap_:
+            break
+        anderer = next(p for p in ap_.input_pins if str(p.name) in ("A", "B") and str(p.value) != literal)
+        rp = _neu(g, "Utilities|String|Replace", {"From": "{0}"})
+        BT.connect_pins(_als_string(g, _st_aus(g, key=key)), _pin(rp, "SourceString").pin_id)
+        if list(anderer.connected_pins):
+            BT.connect_pins(list(anderer.connected_pins)[0], _pin(rp, "To").pin_id)
+        else:
+            BT.set_pin_value(_pin(rp, "To").pin_id, str(anderer.value))
+        _umstecken(ap_, _pin(rp, "ReturnValue", True).pin_id)
+        n += 1
+    if n != n_erwartet:
+        print(TAG, "ACHTUNG satz", repr(literal), "Treffer", n, "erwartet", n_erwartet)
+    return n
+
+
+def fehlt_satz(g, key="craft.missing"):
+    """Append(Append(Name, " missing "), n) -> Replace(Replace(Muster, "{0}", Name), "{1}", n)."""
+    infos, pins = _infos(g)
+    innen = next(ni for ni in infos if str(ni.type_id).endswith("String|Append") and str(_pin(ni, "B").value) == " missing ")
+    aussen = None
+    for ni in infos:   # das äußere Append hängt mit A am inneren
+        if str(ni.type_id).endswith("String|Append"):
+            q = _quelle(_pin(ni, "A"), pins)
+            if q and q[0].node == innen.node:
+                aussen = ni
+    name_q = list(_pin(innen, "A").connected_pins)[0]
+    zahl_q = list(_pin(aussen, "B").connected_pins)[0]
+    r1 = _neu(g, "Utilities|String|Replace", {"From": "{0}"})
+    BT.connect_pins(_als_string(g, _st_aus(g, key=key)), _pin(r1, "SourceString").pin_id)
+    BT.connect_pins(name_q, _pin(r1, "To").pin_id)
+    r2 = _neu(g, "Utilities|String|Replace", {"From": "{1}"})
+    BT.connect_pins(_pin(r1, "ReturnValue", True).pin_id, _pin(r2, "SourceString").pin_id)
+    BT.connect_pins(zahl_q, _pin(r2, "To").pin_id)
+    _umstecken(aussen, _pin(r2, "ReturnValue", True).pin_id)
+    BT.delete_node(innen.node)
+
+
+def format_name_arg(g, arg="name"):
+    """FormatText-Argument {name} (FName) -> Text über src: (Name des Gegenstands)."""
+    n = 0
+    infos, pins = _infos(g)
+    for ni in infos:
+        if "FormatText" not in str(ni.type_id):
+            continue
+        p = next((x for x in ni.input_pins if str(x.name) == arg), None)
+        if p is None or not list(p.connected_pins):
+            continue
+        q = _quelle(p, pins)
+        if q and "MakeTextfromStringTable" in str(q[0].type_id):
+            continue   # schon umgestellt
+        c = list(p.connected_pins)[0]
+        BT.break_pins(c, p.pin_id)
+        try:   # Platzhalter-Eingang war als Name aufgelöst; lehnt er Text ab, bleibt die alte Verbindung
+            BT.connect_pins(_st_aus(g, quelle_pin=c, name=True), p.pin_id)
+            n += 1
+        except Exception as e:
+            BT.connect_pins(c, p.pin_id)
+            print(TAG, "ACHTUNG FormatText {name} nicht umgestellt:", e)
+    return n
+
+
+if U10 == "l2b_c":
+    pc, ph, pl, pr, pq = P_CRAFT, pfad("W_AshCraftHeader"), pfad("W_CraftingListing"), pfad("W_CraftingRecipe"), pfad("W_CraftingQueue")
+    b = unreal.load_asset(pc)
+    G = lambda bp, n: BT.get_graph(unreal.load_asset(bp), n)
+    erg = {}
+    erg["Gruppenkopf"] = wort(G(pc, "AshCRegroupNow"), CRAFT_WOERTER)
+    erg["Status Wort"] = wort(G(pc, "AshCStatus"), CRAFT_WOERTER)
+    erg["Status Name"] = wort(G(pc, "AshCStatus"), namen=True)
+    fehlt_satz(G(pc, "AshCStatus"))
+    erg["Rezept Werte"] = wort(G(pc, "AshRStatsTick"), CRAFT_WOERTER)
+    erg["Schaden"] = wort(G(pc, "AshRDmgSet"), CRAFT_WOERTER)
+    erg["Essen"] = wort(G(pc, "AshRFoodSet"), CRAFT_WOERTER)
+    erg["Art"] = wort(G(pc, "AshRecipeTick"), quelle_typ="AshTypeText")
+    g = G(pc, "AshRecipeTick")   # Warteschlangen-Titel: Station übersetzen, dann „Queue · {0}“
+    infos, pins = _infos(g)
+    kopf = next(ni for ni in infos if str(ni.type_id).endswith("String|Append") and str(_pin(ni, "A").value) == "Queue · ")
+    zeile(g, kopf, "B")
+    satz(g, "Queue · ", "craft.queue_at")
+    satz(G(pc, "AshRecipeExtra"), "Time ", "craft.time_at")
+    g = G(pc, "AshCQTick")
+    infos, pins = _infos(g)
+    for ni in infos:   # „Click an order to cancel it“ als Wahl-Literal
+        for p in ni.input_pins:
+            if not list(p.connected_pins) and str(p.value) == "Click an order to cancel it":
+                zeile(g, ni, str(p.name))
+                break
+    satz(g, " running · Click an order to cancel it", "craft.queue_running")
+    erg["Rezept-Name"] = format_name_arg(G(pc, "Update Crafting Information"))
+    # Gruppenkopf im Kopf-Widget: Anzeige und Klapp-Vergleich über dieselbe Übersetzung
+    g = G(ph, "AshFoldSet")
+    infos, pins = _infos(g)
+    for ni in infos:
+        if str(ni.type_id).endswith("String|Contains"):
+            s = _pin(ni, "Substring")
+            if not list(s.connected_pins) and str(s.value) == "Building":
+                BT.set_pin_value(s.pin_id, "Building parts")
+    n_cont = 0
+    while True:
+        infos, pins = _infos(g)
+        ni = next((x for x in infos if str(x.type_id).endswith("String|Contains") and not list(_pin(x, "Substring").connected_pins)
+                   and str(_pin(x, "Substring").value) in CRAFT_WOERTER), None)
+        if not ni:
+            break
+        zeile(g, ni, "Substring")
+        n_cont += 1
+    infos, pins = _infos(g)
+    kopf = next((ni for ni in infos if str(ni.type_id).endswith("String|Append") and _optionen_ok(_pin(ni, "B"), pins, CRAFT_WOERTER)), None)
+    if kopf:
+        zeile(g, kopf, "B")
+    erg["Klapp-Vergleiche"], erg["Kopf"] = n_cont, bool(kopf)
+    erg["Liste Name"] = wort(G(pl, "EventGraph"), namen=True)
+    erg["Zutat Name"] = wort(G(pr, "EventGraph"), namen=True)
+    erg["Warteschlange Name"] = format_name_arg(G(pq, "EventGraph"))
+    print(TAG, "L2b c", erg)
+    for p in (pc, ph, pl, pr, pq):
+        meine.append(p)
+        print(TAG, p.rsplit("/", 1)[1], kompilieren(p))
+    speichern()
