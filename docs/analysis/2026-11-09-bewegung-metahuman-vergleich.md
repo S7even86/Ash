@@ -114,9 +114,65 @@ Bewertet wird je Kandidat: a) Skelett, b) Bewegungsumfang, c) Koop, d) Technik u
 
 **Urteil Runde 4:** Bester Kandidat für **Klettern, Mantling, Seile und Schwimmen** als Zusatz zur UMPS-Figur: gleicher Träger, Bauteile ohne Gerüst, Koop läuft, MetaHuman-Beispiel modular wie bei Ash. Fortbewegungs-Kern und Kampf liefert es nicht.
 
-## Runde 5: Vergleich und Empfehlung (offen)
+## Runde 5: Vergleich und Empfehlung (09.11., 17:45)
 
-## Weitere Möglichkeiten und Ideen (wird je Runde ergänzt)
+### Bewertung (0 = nein, 1 = schwach, 2 = brauchbar, 3 = gut)
+
+| Kandidat | a) Skelett / MetaHuman | b) Umfang | c) Koop | d) Technik zu UMPS | e) Gefühl | f) Lizenz | Summe |
+|---|---|---|---|---|---|---|---|
+| Epic GASP 5.8 | 2 (Laufzeit-Umrechnung wie Kellan) | 2 (Fortbewegung, Traversal, Rutschen; kein Schwimmen, Reiten, Kampf) | 3 (Play belegt, 60 cm) | 3 (CMC-Variante, keine Überschneidung) | 3 (Motion Matching, gewichtige Übergänge) | 3 (Epic, kostenlos) | **16** |
+| GASP_MP 5.7 + Mutable | 2 | 2 | 1 (Mover, in 5.8 nicht prüfbar) | 0 (zweites Gerüst, in 5.8 kaputt) | 0 (nicht messbar) | 1 (Herkunft unklar) | 6 |
+| ACF Ultimate 4.5 | 2 | 3 (Reiten, Schwimmen, Klettern, Kampf) | 3 (Play belegt) | 0 (komplettes C++-Gerüst) | 1 | 1 (Kaufnachweis offen) | 10 |
+| AGLS v2 | 1 (UE4-Skelett) | 3 (Klettern 269, Schwimmen, Verletzt-Posen) | 0 (Einzelspieler) | 1 (Blueprint-Geflecht) | 2 | 1 (Patreon, offen) | 8 |
+| Action Adventure Movement 2.0.17 | 3 (Manny-Träger, modularer MetaHuman) | 2 (nur Klettern, Mantling, Seile, Schwimmen) | 3 (Play belegt) | 3 (Bauteile, kein Gerüst) | 2 | 1 (Kaufnachweis offen) | 14 |
+
+### Empfehlung: Mischung statt Paket
+
+Kein Kandidat deckt alles ab, und zwei (ACF, GASP_MP) sind zweite Gerüste, die Entscheidung 0011 ausschließt. Die beste Mischung für die UMPS-Figur `ThirdPersonCharacter`:
+
+1. **Fortbewegung aus Epic GASP 5.8** (CMC-Variante): Gehen, Laufen, Sprint, Ducken, Springen, Rutschen, Traversal (Vault, Hurdle, Mantle, Cliff), Starts, Stopps, Drehungen per Motion Matching. Der UMPS-Weg bleibt: Manny-Träger trägt die Animation, `MH_Ash_M` folgt über `ABP_Retarget_Metahuman` (Retarget Pose From Mesh). Nur die Zustandsautomaten Idle/Moving in `ABP_Human` werden durch das Motion-Matching-Graphstück ersetzt, die UMPS-Slots für Werkzeuge, Waffen, Fällen bleiben.
+2. **Klettern, Mantling, Seile, Schwimmen aus Action Adventure Movement**: Bauteile `AC_Climb`, `AC_Action`, `AC_Adventure` an die UMPS-Figur, gleicher Manny-Träger, repliziert. Vorher prüfen, ob das UMPS-Schwimmen (`ABP_Human` Zustand Swimming) reicht. Deckt Slice-Punkt S3 (Klettern und Überspringen) ab.
+3. **Kampf aus Ash** (Probe der harten Teile, Nr. 8, und Schaden Nr. 10): `AC_AshKampf`, Montagen 9CG und Powerful Sword in Slots, Kamerastoß. Kein Sichtungs-Kandidat liefert Kampf-Fortbewegung im Crimson-Desert-Stil; GASPs Interaktionen (Stoßen, Tackle, Takedown) sind die Vorlage für Hinrichtungen.
+4. **Zustands-Haltungen** (müde, kalt, verletzt) als eigene Overlay-Schicht im ABP, Posen aus AGLS (`ALSP2_Injured_*`, nur mit geklärter Lizenz) oder einem kleinen Fab-Paket.
+5. **Reiten** nicht aus dieser Sichtung: ACFs Reiter-Bauteil ist nur Vorlage; eigenes Kapitel später.
+
+### Umbau-Plan für H:\ASH (nach der Probe Nr. 8 und U5 u1–u3)
+
+| Schritt | Was | Prüfung | Schätzung |
+|---|---|---|---|
+| 0 | U5 u1–u3: `MH_Ash_M` ist die Spielfigur, Laufzeit-Umrechnung von Manny, Becken auf 86 cm, Koop mit zwei Fenstern | Nahbilder, `check_player_hair.py`, 2 Spieler | 1 Tag (steht im U5-Plan) |
+| 1 | GASP 5.8 umziehen: UEFN-Mannequin, Animationen, 155 Pose-Search-Datenbanken, Chooser, `SandboxCharacter_CMC_ABP`, `AC_TraversalLogic`, MotionWarping; Ordner `/Game/Vendor/GASP/`, Herkunft in die Lizenzliste | Registry-Prüfung, keine Verweise ins Testprojekt | 0,5 Tag |
+| 2 | Manny-Träger der UMPS-Figur auf UEFN-Mannequin + angepasstes GASP-ABP: Interface `BPI_SandboxCharacter_Pawn` auf UMPS-Werte (Geschwindigkeit, Gangart, Ducken, Sprung) abbilden, UMPS-Slots einbauen, `ABP_Retarget_Metahuman` auf den neuen Träger zeigen | Stand, Gehen, Laufen, Sprint, Ducken, Springen, Stopp, Drehen am MetaHuman; Werkzeug- und Waffen-Montagen laufen | 2–3 Tage |
+| 3 | Traversal: Hindernisse der Ash-Bauteile (Zaun, Mauer, Fels) mit GASP-Traversal-Daten, Eingabe auf UMPS-Taste | Vault, Hurdle, Mantle an drei Hindernissen, Koop | 1 Tag |
+| 4 | Koop-Feinheit: Trajektorie der Fremdspieler fürs Motion Matching (Pose-History aus repliziertem Tempo), zwei Fenster, Lauf und Stopp beim Gast ohne Rutschen | Gast-Bild beim Wirt, Wirt-Bild beim Gast | 1 Tag |
+| 5 | AAMS-Bauteile Klettern, Mantling, Seile (und Schwimmen, falls UMPS nicht reicht) an die Figur, Kletterkanten an Bauteilen, Montagen auf Träger umrechnen | Kante greifen, hochziehen, Seil, Schwimmen; Koop | 3–4 Tage |
+| 6 | Zustands-Overlay (müde, kalt, verletzt) mit Posen, Schalter aus den UMPS-Werten | drei Haltungen im Play, Koop | 1–2 Tage |
+| | **Summe nach Schritt 0** | | **9–12 Bautage** (Roadmap Nr. 10 „Bewegung mit GASP“, S3) |
+
+### Risiken
+- Chooser und ABP von GASP verlangen die Sandbox-Klasse bzw. das Interface; die Probe vom 11.10. umging das mit einer versteckten Puppe. Falls nötig wieder so, sonst Interface nachbauen (Schritt 2 kann auf 4 Tage wachsen).
+- Umrechnung Manny→MetaHuman zur Laufzeit: Haltung (Becken 86 cm, Füße), Hände; gilt schon heute für UMPS, wird mit Motion Matching nur sichtbarer.
+- Speicher: GASP-Inhalt rund 7 GB, UMPS-Großordner 7,5 GB; erster Editorstart baut Pose-Datenbanken (Minuten), Grafikspeicher beim Play mit zwei Fenstern beobachten (Bluescreen 0x18).
+- Koop: GASP ist nicht für Mehrspieler gebaut; Fremdspieler brauchen eine saubere Trajektorie, sonst rutschen sie (Schritt 4).
+- Mover (GASP-Standard) bleibt außen vor: experimentell, bricht in 5.7→5.8, passt nicht zu UMPS.
+- Lizenzen: GASP trägt das Kennzeichen „KI-Nutzung nein“ (nur Trainingsverbot, Spielnutzung frei); AAMS, ACF, AGLS ohne Kaufnachweis im Export; GASP_MP ohne Herkunft.
+- Reihenfolge: erst Probe Nr. 8 und U5 u1–u3 (Entscheidung 0010), dann dieser Plan als Kapitel Nr. 10.
+
+### Weitere Möglichkeiten und Ideen (Nutzen / Aufwand)
+| Idee | Nutzen | Aufwand |
+|---|---|---|
+| Epic GASP direkt mit `MH_Ash_M` (Empfehlung oben) | gewichtige Fortbewegung, Traversal, Rutschen, kostenlos | 4–6 Tage (Schritte 1–4) |
+| GASP-Interaktionen (Stoßen, Tackle, Takedown) als Hinrichtungs-Vorlage | Crimson-Desert-Wucht im Nahkampf | 2 Tage, nach Kampf-Kapitel |
+| GASP Physics Control: Fallen, Verletzung, Aufstehen per Ragdoll | glaubwürdige Stürze von Klippen und Dächern | 1–2 Tage, Beta-Plugin, Koop prüfen |
+| Zustands-Overlay mit Posen (AGLS Injured oder Fab-Paket „Injured/Exhausted“) | Hunger, Kälte, Verletzung sichtbar, passt zu U6b | 1–2 Tage plus Lizenz |
+| UMPS-Schwimmen behalten statt AAMS | spart 1 Tag, weniger Reibung | 0,5 Tag Prüfung |
+| Reiten: eigenes Fab-Paket (Pferd mit Reiter-Animationen) oder ACF-Reiter als Vorlage | Tal-Größe später, Transport | 3–5 Tage, eigenes Kapitel nach Gleichstand |
+| Combat Master (Lager) für Kampf-Fortbewegung (Powerful Sword) | wuchtige Waffenhaltung beim Gehen | 1 Tag, Lizenz klären |
+| Mutable-Kleidung (Beispiel GASP_MP) als Alternative zu Masken | ein Mesh statt Bauteile, Leistung | nur prüfen (Roadmap 148), nicht jetzt |
+| Kamera: GASP-GameplayCamera gegen UMPS-Kamera | filmischere Kamera | später, Kamera-Kapitel; UMPS-Kamera bleibt |
+
+### Fragen an S7even (eine Frage: die Urteile auf der Seite)
+Auf der Artifact-Seite je Kandidat „Ja als Quelle / Nein / Später“ und die Wahl der Mischung. Dazu die Kaufnachweise für ACF Ultimate, AGLS v2 und Action Adventure Movement sowie die Herkunft von GASP_MP (Nachweise stehen in STAND unter „Wartet auf S7even“).
 
 ## Lizenz und Herkunft (für `docs/reference/lager-lizenzen.md`)
 - Combat Master Combat Anims Bundle: laut Lizenzliste (Nachtrag 25.10.) ohne Kaufnachweis, vor Verwendung klären.
