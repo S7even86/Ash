@@ -55,8 +55,8 @@ def check(ch):
         errs.append(f"Körper ist {body.get_skeletal_mesh_asset().get_name()}")
     h = {b: round(body.get_socket_location(b).z - boden, 1) for b in ("pelvis", "ball_l", "ball_r", "hand_l", "hand_r", "head")}
     info.append(f"Höhen {h}")
-    if not 84 <= h["pelvis"] <= 88:
-        errs.append(f"Becken {h['pelvis']} cm (Soll 84–88)")
+    if not 88 <= h["pelvis"] <= 95:   # Ash-Körper: Becken 96,1 in Ruhepose wie Manny 95,9 (09.11.), Idle ≈ 91; das alte Soll 86 galt für Oskar
+        errs.append(f"Becken {h['pelvis']} cm (Soll 88–95)")
     if h["ball_l"] > 9 or h["ball_r"] > 9:
         errs.append(f"Fußballen {h['ball_l']}/{h['ball_r']} cm (Zehenspitzen?)")
     if mesh is not None:
@@ -118,14 +118,15 @@ def kopf_start(welten):
     st["alt"] = (pawn.get_actor_rotation(), boom.get_editor_property("target_arm_length"), boom.get_editor_property("socket_offset"),
                  kam.get_editor_property("field_of_view") if kam else None, st["pc"].get_control_rotation())
     yaw = st["pc"].get_control_rotation().yaw
-    pawn.set_actor_rotation(unreal.Rotator(0.0, 0.0, yaw + 180.0), False)      # Gesicht zur Kamera
-    st["pc"].set_control_rotation(unreal.Rotator(0.0, -8.0, yaw))             # leicht von oben
-    boom.set_editor_property("target_arm_length", 110.0)
+    # Kamera vor das Gesicht: Steuer-Drehung um 180° (Kamera-Arm folgt der Steuerung); die Figur selbst nicht drehen
+    # (Drehen der Figur ließ den Kopf aus dem Bild verschwinden, 09.11.)
+    st["pc"].set_control_rotation(unreal.Rotator(0.0, -8.0, yaw + 180.0))
+    boom.set_editor_property("target_arm_length", 260.0)           # nicht näher: UMPS blendet Kopfteile bei naher Kamera aus (09.11.)
     body = komp(pawn, "BodyMesh")
     kopf_z = body.get_socket_location("head").z - pawn.get_actor_location().z
-    boom.set_editor_property("socket_offset", unreal.Vector(0.0, 0.0, kopf_z + 6.0))
+    boom.set_editor_property("socket_offset", unreal.Vector(0.0, 0.0, kopf_z + 4.0))
     if kam:
-        kam.set_editor_property("field_of_view", 35.0)
+        kam.set_editor_property("field_of_view", 18.0)             # Nahbild über den Blickwinkel statt über den Abstand
     st["kopf"], st["kopf_t"] = 0, st["t"]
     return True
 
@@ -133,10 +134,13 @@ def kopf_start(welten):
 def kopf_tick(welten):
     i = st["kopf"]
     if i >= len(KOEPFE):
-        face = gesicht(st["pawn"]) or st["face"]
-        face.set_skeletal_mesh_asset(st["orig"])
+        face = gesicht(st["pawn"])
+        if face is not None and st["orig"] is not None:
+            try:
+                face.set_skeletal_mesh_asset(st["orig"])
+            except Exception as e:  # noqa: BLE001
+                print(f"{TAG} Hinweis: Original-Gesicht nicht zurückgesetzt: {str(e)[:100]}")
         rot, arm, off, fov, ctrl = st["alt"]
-        st["pawn"].set_actor_rotation(rot, False)
         boom = komp(st["pawn"], "CameraBoom")
         boom.set_editor_property("target_arm_length", arm)
         boom.set_editor_property("socket_offset", off)
@@ -146,15 +150,24 @@ def kopf_tick(welten):
         st["pc"].set_control_rotation(ctrl)
         return True
     dt = st["t"] - st["kopf_t"]
-    face = gesicht(st["pawn"]) or st["face"]     # UMPS kann die Gesichts-Komponente neu anlegen → je Tick neu auflösen
+    face = gesicht(st["pawn"])                   # UMPS legt die Gesichts-Komponente neu an (z. B. nach Sichtwechsel) → je Tick neu auflösen, nie alte Zeiger nutzen
+    if face is None:
+        if dt > 3.0:                             # nicht endlos warten (09.11.: Play lief sonst weiter)
+            meshes = [(c.get_name(), c.get_skeletal_mesh_asset().get_name() if c.get_skeletal_mesh_asset() else None) for c in st["pawn"].get_components_by_class(unreal.SkeletalMeshComponent)]
+            print(f"{TAG} Hinweis: Nahbilder abgebrochen, keine Gesichts-Komponente mehr; Skelett-Meshes: {meshes}")
+            return True
+        return False                             # noch keine Gesichts-Komponente → nächsten Tick abwarten
     st["face"] = face
     if dt < 0.05 and st.get("kopf_gesetzt") != i:
         ziel = unreal.load_asset(KOEPFE[i][1])
-        if face.get_skeletal_mesh_asset() != ziel:              # gleiches Mesh nicht neu setzen (Neu-Setzen ließ den Kopf verschwinden, 09.11.)
-            anim_cls = face.get_anim_class()
-            face.set_skeletal_mesh_asset(ziel)
-            if anim_cls:
-                face.set_anim_instance_class(anim_cls)           # Gesichts-ABP neu starten (Copy Pose vom Körper)
+        try:
+            if face.get_skeletal_mesh_asset() != ziel:          # gleiches Mesh nicht neu setzen (Neu-Setzen ließ den Kopf verschwinden, 09.11.)
+                anim_cls = face.get_editor_property("anim_class")
+                face.set_skeletal_mesh_asset(ziel)
+                if anim_cls:
+                    face.set_anim_instance_class(anim_cls)       # Gesichts-ABP neu starten (Copy Pose vom Körper)
+        except Exception as e:  # noqa: BLE001
+            print(f"{TAG} Hinweis: Kopf {KOEPFE[i][0]} nicht gesetzt: {str(e)[:100]}")
         st["kopf_gesetzt"] = i
     elif dt >= 1.5 and st.get("kopf_geknipst") != i:       # genau ein Bild je Kopf (09.11.: Zeitfenster traf zwei Ticks)
         unreal.SystemLibrary.execute_console_command(welten[0], "HighResShot 1920x1080")
