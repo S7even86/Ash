@@ -4,7 +4,7 @@
 # VORBEREITET OHNE EDITOR, UNGEPRÜFT: zuerst „lesen“, dann die Namen in KAESTEN gegen H:/ASH/Saved/u4a_a3 prüfen.
 # Aufruf je Abschnitt (kein Play, Oberfläche Englisch, nur wenn kein anderer Chat im Editor baut):
 #   ue_remote.py "G:/Game/Tools/u4a_a3.py <abschnitt>" --project Ash --timeout 300
-# Abschnitte: lesen | rahmen | knoepfe | tasten | faecher | quelle_en (L2) | hud | lesen_rest | rest (Aufgabe 10) | tasten_raus, tasten_zurueck (10j)
+# Abschnitte: lesen | rahmen | knoepfe | tasten | faecher | quelle_en (L2) | hud | lesen_rest | rest (Aufgabe 10) | tasten_raus, tasten_zurueck (10j) | codeschloss_raus, codeschloss_zurueck (10l, je Karte)
 import os
 import re
 import sys
@@ -520,3 +520,118 @@ if A3 in ("tasten_raus", "tasten_zurueck"):
     imc.set_editor_property("default_key_mappings", km)
     unreal.EditorAssetLibrary.save_loaded_asset(imc, False)
     print(TAG, "gespeichert", imc_pfad)
+
+
+# ===================== Aufgabe 10l: Codeschloss umkehrbar raus (UNGEPRÜFT) =====================
+# S7even 09.11.: Codeschloss raus, auch an Kisten und Türen. Ohne Rezept und ohne Fundstelle gibt es keinen Codeschloss-Gegenstand,
+# also kann niemand eins an Kiste oder Tür setzen. Darum: Rezeptzeilen raus (DT_Crafting_Player/Workbench), in der offenen Karte
+# Spawner mit „Codelock“ und das Zier-Modell SM_Codelock entfernen, Codeschlösser aus Behältern nehmen. Alles in
+# u4a_codeschloss_entfernt.json; „codeschloss_zurueck“ setzt es wieder ein. Kartenteil je Karte einzeln: Karte öffnen, Abschnitt laufen.
+# BP_Codelock_C-Actors werden nur gemeldet: dieselbe Klasse dient auch dem einfachen Türschloss (u3b_bauteile.csv), das bleibt.
+CODE_ID = "Codelock"
+CODE_DATEI = "G:/Game/Tools/ash_tables/u4a_codeschloss_entfernt.json"
+CODE_TABELLEN = ("DT_Crafting_Player", "DT_Crafting_Workbench")
+
+if A3 in ("codeschloss_raus", "codeschloss_zurueck"):
+    import csv as _csv, io as _io, json as _json
+    if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
+        raise RuntimeError(TAG + " Play läuft")
+    LIB = unreal.DataTableFunctionLibrary
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    karte = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_path_name().split(".")[0]
+    sich = _json.load(open(CODE_DATEI, encoding="utf-8")) if os.path.exists(CODE_DATEI) else {"tabellen": {}, "karten": {}}
+    ar_ = unreal.AssetRegistryHelpers.get_asset_registry()
+    tab_pfade = {str(a.asset_name): str(a.package_name) for a in ar_.get_assets_by_path("/Game/Ash", recursive=True)
+                 if str(a.asset_name) in CODE_TABELLEN and str(a.asset_class_path.asset_name) == "DataTable"}
+    ID_RE = re.compile(r'ID(?:_\d+_[0-9A-F]+)?="' + CODE_ID + '"')
+
+    def code_im(text):
+        return bool(ID_RE.search(text))
+
+    if A3 == "codeschloss_raus":
+        for name, pfad in tab_pfade.items():   # Rezepte
+            dt = unreal.load_asset(pfad)
+            zeilen = list(_csv.reader(_io.StringIO(LIB.export_data_table_to_csv_string(dt))))
+            kopf, rest = zeilen[0], zeilen[1:]
+            sp = kopf.index("Crafted Item ID")
+            raus = [z for z in rest if z[sp] == CODE_ID]
+            if not raus:
+                continue
+            sich["tabellen"].setdefault(name, {"kopf": kopf, "zeilen": []})["zeilen"] += raus   # Vorhandenes bleibt in der Sicherung
+            out = _io.StringIO()
+            _csv.writer(out, lineterminator="\n").writerows([kopf] + [z for z in rest if z[sp] != CODE_ID])
+            assert LIB.fill_data_table_from_csv_string(dt, out.getvalue()), name
+            unreal.EditorAssetLibrary.save_loaded_asset(dt, False)
+            print(TAG, "Rezepte raus", name, [z[0] for z in raus])
+        k = sich["karten"].setdefault(karte, {"actors": [], "behaelter": []})
+        for a in eas.get_all_level_actors():   # Karte
+            kl = a.get_class().get_name()
+            e = None
+            if kl == "BP_ItemSpawner_C" and code_im(a.get_editor_property("Override Item").export_text()):
+                e = {"art": "spawner", "override": a.get_editor_property("Override Item").export_text()}
+            elif kl == "StaticMeshActor" and a.static_mesh_component.static_mesh and a.static_mesh_component.static_mesh.get_name() == "SM_Codelock":
+                e = {"art": "modell", "mesh": a.static_mesh_component.static_mesh.get_path_name()}
+            elif kl == "BP_Codelock_C":
+                print(TAG, "MELDUNG BP_Codelock auf der Karte, von Hand prüfen (Codeschloss oder Türschloss):", a.get_actor_label())
+            for c in a.get_components_by_class(unreal.ActorComponent):   # Behälter-Inhalt
+                if "InventoryComponent" not in c.get_class().get_name():
+                    continue
+                try:
+                    items = list(c.get_editor_property("Items"))
+                except Exception:
+                    continue
+                weg = [(i, x.export_text()) for i, x in enumerate(items) if code_im(x.export_text())]
+                if weg:
+                    k["behaelter"].append({"actor": a.get_actor_label(), "komponente": c.get_name(), "eintraege": weg})
+                    c.set_editor_property("Items", [x for i, x in enumerate(items) if i not in {j for j, _ in weg}])
+                    print(TAG, "aus Behälter", a.get_actor_label(), len(weg))
+            if e:
+                t = a.get_actor_transform()
+                r = t.rotation.rotator()
+                e.update({"klasse": a.get_class().get_path_name(), "label": a.get_actor_label(), "ordner": str(a.get_folder_path()),
+                          "ort": [t.translation.x, t.translation.y, t.translation.z], "dreh": [r.roll, r.pitch, r.yaw],
+                          "groesse": [t.scale3d.x, t.scale3d.y, t.scale3d.z]})
+                k["actors"].append(e)
+                eas.destroy_actor(a)
+                print(TAG, "Actor raus", e["art"], e["label"])
+        _json.dump(sich, open(CODE_DATEI, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        unreal.EditorLevelLibrary.save_current_level()
+        print(TAG, "Codeschloss raus, Sicherung", CODE_DATEI)
+    else:
+        for name, s in sich["tabellen"].items():   # Rezepte zurück
+            dt = unreal.load_asset(tab_pfade[name])
+            zeilen = list(_csv.reader(_io.StringIO(LIB.export_data_table_to_csv_string(dt))))
+            da = {z[0] for z in zeilen[1:]}
+            out = _io.StringIO()
+            _csv.writer(out, lineterminator="\n").writerows(zeilen + [z for z in s["zeilen"] if z[0] not in da])
+            assert LIB.fill_data_table_from_csv_string(dt, out.getvalue()), name
+            unreal.EditorAssetLibrary.save_loaded_asset(dt, False)
+            print(TAG, "Rezepte zurück", name)
+        sich["tabellen"] = {}
+        k = sich["karten"].pop(karte, {"actors": [], "behaelter": []})
+        for e in k["actors"]:   # Actors dieser Karte neu setzen
+            a = eas.spawn_actor_from_class(unreal.load_class(None, e["klasse"]), unreal.Vector(*e["ort"]), unreal.Rotator(*e["dreh"]))
+            a.set_actor_scale3d(unreal.Vector(*e["groesse"]))
+            a.set_actor_label(e["label"])
+            a.set_folder_path(e["ordner"])
+            if e["art"] == "modell":
+                a.static_mesh_component.set_static_mesh(unreal.load_asset(e["mesh"]))
+            else:
+                v = a.get_editor_property("Override Item")
+                assert v.import_text(e["override"]), e["label"]
+                a.set_editor_property("Override Item", v)
+            print(TAG, "Actor zurück", e["label"])
+        alle = {a.get_actor_label(): a for a in eas.get_all_level_actors()}
+        for b in k["behaelter"]:   # Behälter-Inhalt zurück an alte Stelle
+            c = next(c for c in alle[b["actor"]].get_components_by_class(unreal.ActorComponent) if c.get_name() == b["komponente"])
+            items = list(c.get_editor_property("Items"))
+            assert items, "leerer Behälter: Struktur-Vorlage fehlt, von Hand einsetzen"
+            for i, text in b["eintraege"]:
+                x = type(items[0])()
+                assert x.import_text(text)
+                items.insert(min(i, len(items)), x)
+            c.set_editor_property("Items", items)
+            print(TAG, "Behälter zurück", b["actor"])
+        _json.dump(sich, open(CODE_DATEI, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        unreal.EditorLevelLibrary.save_current_level()
+        print(TAG, "Codeschloss zurück für", karte)
