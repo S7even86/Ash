@@ -1763,3 +1763,29 @@ if U10 == "posten_je":
     meine.append(psi)
     print(TAG, "W_Shop_Item", kompilieren(psi))
     speichern()
+
+
+# ===================== F32 Nachbesserung (Leitung 09.11.): kaelte nahm BPCPlayerInventoryComponent.GetArmorTemperature ohne Ziel =====================
+# (Kompilierfehler „Target must have a connection“). Richtig: BPCPlayerStatsComponent.GetArmorTemperature mit Ziel = der vorhandene
+# GetComponentByClass(BPC_PlayerStatsComponent) in AshValues. Danach Kälteschutz-Zeile wieder sichtbar.
+if U10 == "kaelte2":
+    b = unreal.load_asset(P_INV)
+    g = BT.get_graph(b, "AshValues")
+    infos = BT.get_node_infos(BT.find_nodes(g, ""))
+    alt = [n for n in infos if "GetArmorTemperature" in str(n.type_id)]
+    print(TAG, "Typen", [str(n.type_id) for n in alt])
+    comp = [n for n in infos if str(n.type_id).endswith("GetComponentByClass")]
+    assert len(alt) == 1 and len(comp) == 1, (len(alt), len(comp))
+    ziele = [c for p in alt[0].output_pins for c in p.connected_pins]
+    BT.delete_node(alt[0].node)
+    neu = BT.get_node_infos([BT.create_node(g, "Class|BPCPlayerStatsComponent|GetArmorTemperature", unreal.IntPoint(400, 600))])[0]
+    BT.connect_pins(next(p for p in comp[0].output_pins if str(p.name) == "ReturnValue").pin_id, next(p for p in neu.input_pins if str(p.name) == "self").pin_id)
+    aus = next(p for p in neu.output_pins)
+    for z in ziele:
+        BT.connect_pins(aus.pin_id, z)
+    print(TAG, "Kälteschutz", [l.strip()[:200] for l in BT.read_graph_dsl(g).splitlines() if "AshNumCold" in l])
+    unreal.load_asset(P_INV)
+    w_(P_INV, "AshRowCold").set_visibility(unreal.SlateVisibility.SELF_HIT_TEST_INVISIBLE)
+    meine.append(P_INV)
+    print(TAG, "Kompilieren", kompilieren(P_INV))
+    speichern()
