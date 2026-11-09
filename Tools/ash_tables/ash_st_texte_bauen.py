@@ -63,6 +63,42 @@ ZUSATZ_EN = {
  "Leertaste": "Space", "Strg oder C": "Ctrl or C", "W A S D": "W A S D", "Shift": "Shift", "An": "On", "Aus": "Off",
  "Voll": "Full", "Schlank": "Slim", "5 min": "5 min", "10 min": "10 min", "20 min": "20 min",
 }
+# Designer-Texte (Baum), die im Editor ohne Eintrag gefunden wurden (Leitung 09.11., H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json).
+# (EN, DE) je Widget; Tasten, Symbole, Platzhalter, Markennamen und Ortsnamen brauchen keine Zeile. „heute“ ist DE, außer in BAUM_EN.
+BAUM_EN = {"W_Inventory", "W_ArmorPanel", "W_Crafting", "W_AshCraftHeader", "W_PlayerStats"}
+BAUM = {
+ "WBP_AshPauseMenu": [("Cancel", "Abbrechen"), ("Invite friends", "Freunde einladen"), ("Yes", "Ja"), ("Leave", "Verlassen")],
+ "WBP_AshHelpWindow": [("Crafting", "Herstellen"), ("Combat", "Kampf"), ("Co-op", "Koop"), ("Repairing", "Reparieren"), ("Close", "Schliessen")],
+ "W_LobbyInfo": [("Waiting", "Wartet")],
+ "WBP_AshLager": [("Set out", "Aufbrechen"), ("Ready", "Bereit"), ("Remove", "Entfernen"), ("Invite friends", "Freunde einladen"),
+                  ("Camp before setting out", "Lager vor dem Aufbruch"), ("Remove player", "Spieler entfernen")],
+ "WBP_AshCoop": [("Refresh", "Aktualisieren"), ("Code", "Code"), ("Invitations for you", "Einladungen an dich"), ("Friends", "Freunde"),
+                 ("Invite friends", "Freunde einladen"), ("Join with invite code", "Mit Einladungscode beitreten"), ("Open worlds", "Offene Welten"),
+                 ("Password (empty = none)", "Passwort (leer = ohne)"), ("Start", "Start")],
+ "WBP_AshMainMenu": [("Cancel", "Abbrechen"), ("Yes", "Ja"), ("Join co-op", "Koop beitreten"), ("Continue", "Weiterspielen")],
+ "WBP_AshSaveWindow": [("Cancel", "Abbrechen"), ("Saved", "Gespeichert"), ("Group", "Gruppe"), ("Playtime", "Spielzeit"), ("Version", "Version")],
+ "WBP_AshSaveRow": [("Autosave", "Autospeichern")],
+ "WBP_AshSettings": [("HUD", "Anzeige"), ("Accessibility", "Barrierefreiheit"), ("Graphics", "Grafik"), ("Defaults", "Standardwerte"),
+                     ("Controls", "Steuerung"), ("Audio", "Ton")],
+ "W_Inventory": [("Cold protection", "Kälteschutz"), ("Damage reduction", "Rüstung"), ("Destroy?", "Zerstören?"), ("Drop", "Fallenlassen"),
+                 ("Drop all", "Alles fallenlassen"), ("Hunger", "Hunger"), ("Life", "Leben"), ("No", "Nein"), ("Player", "Spieler"),
+                 ("Poison", "Gift"), ("Repair", "Reparieren"), ("Repair all", "Alles reparieren"), ("Sort", "Sortieren"),
+                 ("Stack same", "Gleiche stapeln"), ("Stamina", "Ausdauer"), ("Store all", "Alles einlagern"), ("Take all", "Alles nehmen"),
+                 ("Temperature", "Temperatur"), ("Thirst", "Durst"), ("Yes", "Ja")],
+ "W_InventoryHUD": [("Group", "Gruppe"), ("Crafting", "Herstellen"), ("Inventory", "Inventar")],
+ "W_Bigmap": [("Double-click", "Doppelklick"), ("My markers", "Eigene Marker"), ("Grave", "Grab"), ("Pan map", "Karte verschieben"),
+              ("Legend", "Legende"), ("Place marker", "Marker setzen"), ("Teammates", "Mitspieler"), ("Places", "Orte"),
+              ("Quest objective", "Questziel"), ("Wheel", "Rad"), ("Drag", "Ziehen"), ("Set waypoint", "Ziel setzen"), ("Zoom", "Zoomen")],
+ "W_PlayerStats": [("Pinned", "Angeheftet")],
+ "W_Shop": [("Cancel", "Abbrechen"), ("Your coins after:", "Deine Münzen danach:"), ("Add to basket", "In den Korb"), ("Buy", "Kaufen"),
+            ("Basket", "Korb"), ("Clear", "Leeren"), ("Total:", "Summe:"), ("Sell", "Verkaufen"), ("How many?", "Wie viele?")],
+ "W_ArmorPanel": [("Feet", "Füße"), ("Hands", "Hände"), ("Head", "Kopf"), ("Legs", "Beine"), ("Neck", "Hals"), ("Ring", "Ring"), ("Shield", "Schild")],
+ "W_Crafting": [("All", "Alle"), ("Amount", "Menge"), ("Clear", "Leeren"), ("Click an order to cancel it", "Klick auf einen Auftrag bricht ihn ab"),
+                ("Craft", "Herstellen"), ("Ingredients", "Zutaten"), ("Pin", "Anheften"), ("Time 0:00", "Zeit 0:00")],
+ "W_AshCraftHeader": [("Tools", "Werkzeug")],
+ "W_Refinery": [("Fuel", "Brennstoff"), ("Done", "Fertig"), ("In the fire", "Im Feuer"), ("Cook", "Kochen")],
+ "WBP_AshWorldRow": [("full", "voll")],
+}
 # Format-Texte (FText-Format) für die Stellen „ToText(String) mit festem Text“ in u4_graph_texte.csv
 FORMATE = [  # Key, EN, DE, Argumente, Widget, Zeilen in u4b_menue.py
  ("pause.group_count", "Group · {0} of 4", "Gruppe · {0} von 4", "{0} Spielerzahl", "WBP_AshPauseMenu", [1703, 3876]),
@@ -181,7 +217,7 @@ def main():
     ersatz_vorher = lesen(f"{HIER}/ash_st_texte_ersatz.csv") if os.path.exists(f"{HIER}/ash_st_texte_ersatz.csv") else []
     meine = {z["key"] for z in ersatz_vorher}
     fremd = [z for z in vorher if z["Key"] not in meine]   # Zeilen anderer Chats (frame.* der Leitung …): bleiben, wie sie sind
-    alt = {(z["SourceString"], z["de"]): z["Key"] for z in vorher if z["Key"] in meine}
+    alt = {(z["SourceString"], z["de"]): z["Key"] for z in vorher if z["Key"] in meine and not z["Key"].startswith("src:")}
     alt_item = {z["Key"]: z for z in vorher if z["Key"] in meine}
     fremd_keys = {z["Key"] for z in fremd}
 
@@ -304,6 +340,13 @@ def main():
         for nr in zeilen:
             ersatz.append({"key": k, "heute": "Bruchstücke + ToText(String)", "widget": w, "ort": "Graph: Append-Kette → Format Text",
                            "fundstelle": f"Tools/u4b_menue.py:{nr}"})
+
+    # 7. Designer-Texte (Baum) ohne Eintrag, aus dem Editor gelesen (Leitung 09.11.); nach den Formaten, damit kein Key überschrieben wird
+    for w, paare in BAUM.items():
+        for en, de in paare:
+            k = schluessel(bereich(w), en, de)
+            ersatz.append({"key": k, "heute": en if w in BAUM_EN else de, "widget": w, "ort": "Baum (Designer)",
+                           "fundstelle": "H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json"})
 
     # Eigene Keys des letzten Laufs, die nicht mehr entstehen (z. B. Text läuft jetzt über die PO), bleiben: sie können schon verdrahtet sein
     for k, z in alt_item.items():

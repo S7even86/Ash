@@ -867,6 +867,15 @@ tip.only_the_host_saves_the,Nur der Gastgeber speichert. Die Welt sichert sich l
 tip.repair_tools_and_weapons_at,"Werkzeuge und Waffen reparierst du an Werkbank, Amboss oder Schneiderbank.",DefaultGame.ini,Ladetipp NSLOCTEXT → LOCTABLE,AshTip1
 tip.split_stacks_by_dragging_with,Stapel teilst du mit Shift- oder Alt-Ziehen.,DefaultGame.ini,Ladetipp NSLOCTEXT → LOCTABLE,AshTip6
 tip.you_can_build_within_reach,Bauen geht im Umkreis deiner eigenen Fahne. Schlafrolle und Lagerfeuer gehen überall.,DefaultGame.ini,Ladetipp NSLOCTEXT → LOCTABLE,AshTip0
+coop.code,Code,WBP_AshCoop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+coop.friends,Freunde,WBP_AshCoop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+coop.invitations_for_you,Einladungen an dich,WBP_AshCoop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+coop.join_with_invite_code,Mit Einladungscode beitreten,WBP_AshCoop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+coop.open_worlds,Offene Welten,WBP_AshCoop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+coop.password_empty_none,Passwort (leer = ohne),WBP_AshCoop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+coop.refresh,Aktualisieren,WBP_AshCoop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+host.start,Start,WBP_AshCoop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+pause.invite_friends,Freunde einladen,WBP_AshCoop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 coop.choose_a_save,Spielstand wählen,WBP_AshCoop,Baum oder Standardwert,
 coop.friends_playing_ash_are_at,"Freunde, die Ash spielen, stehen oben. Offline gedimmt.",WBP_AshCoop,Baum oder Standardwert,
 coop.loading_friends,Freunde werden geladen …,WBP_AshCoop,Baum oder Standardwert,
@@ -908,6 +917,11 @@ coop.offline,offline,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4704
 coop.online,online,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4701
 coop.playing_ash_full_or_private,spielt Ash · voll oder privat,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4698
 coop.playing_ash_world_open,spielt Ash · Welt offen,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4695
+help.close,Schliessen,WBP_AshHelpWindow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+help.combat,Kampf,WBP_AshHelpWindow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+help.repairing,Reparieren,WBP_AshHelpWindow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+win.coop,Koop,WBP_AshHelpWindow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+win.crafting,Herstellen,WBP_AshHelpWindow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 me.back,Zurück,WBP_AshHelpWindow,Baum oder Standardwert,
 w2.trade_role,Händler,WBP_AshHelpWindow,Baum oder Standardwert,
 help.page,Bruchstücke + ToText(String),WBP_AshHelpWindow,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:2028
@@ -917,6 +931,12 @@ map.a_place_with_a_crest,"Ein Ort mit Wappen. Hier gibt es Schutz, Handel oder G
 map.a_player_from_your_group,Ein Mitspieler aus deiner Gruppe.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5626
 map.you_last_died_here_your,Hier bist du zuletzt gestorben. Deine Sachen liegen noch dort.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5627
 map.your_own_marker_it_stays,Dein eigener Marker. Er bleibt nach dem Speichern erhalten.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5629
+lobby.camp_before_setting_out,Lager vor dem Aufbruch,WBP_AshLager,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+lobby.ready,Bereit,WBP_AshLager,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+lobby.remove,Entfernen,WBP_AshLager,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+lobby.remove_player,Spieler entfernen,WBP_AshLager,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+lobby.set_out,Aufbrechen,WBP_AshLager,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+pause.invite_friends,Freunde einladen,WBP_AshLager,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 lobby.hosts_camp,Lager des Gastgebers,WBP_AshLager,Baum oder Standardwert,
 lobby.not_ready_yet,noch nicht bereit,WBP_AshLager,Baum oder Standardwert,
 lobby.own_world,Eigene Welt,WBP_AshLager,Baum oder Standardwert,
@@ -933,6 +953,10 @@ me.onlyhost,nur der Host,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py
 lobby.code,Bruchstücke + ToText(String),WBP_AshLager,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:4553
 lobby.departing,Bruchstücke + ToText(String),WBP_AshLager,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:4572
 lobby.kick_ask,Bruchstücke + ToText(String),WBP_AshLager,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:5457
+key.cancel,Abbrechen,WBP_AshMainMenu,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+key.yes,Ja,WBP_AshMainMenu,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+me.continue,Weiterspielen,WBP_AshMainMenu,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+me.coop,Koop beitreten,WBP_AshMainMenu,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 me.choose,Wählen,WBP_AshMainMenu,Baum oder Standardwert,
 me.nosave,kein Spielstand,WBP_AshMainMenu,Baum oder Standardwert,
 me.version,Slice 0.1 · Unreal Engine 5.8,WBP_AshMainMenu,Baum oder Standardwert,
@@ -940,6 +964,10 @@ me.load,Laden,WBP_AshMainMenu,Skript-Text,Tools/u4b_menue.py:73
 me.new,Neues Spiel,WBP_AshMainMenu,Skript-Text,Tools/u4b_menue.py:73
 me.quit,Beenden,WBP_AshMainMenu,Skript-Text,Tools/u4b_menue.py:74
 me.subtitle,Arbeitstitel · Slice 0.1,WBP_AshMenuBand,Baum oder Standardwert,
+key.cancel,Abbrechen,WBP_AshPauseMenu,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+key.yes,Ja,WBP_AshPauseMenu,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+pause.invite_friends,Freunde einladen,WBP_AshPauseMenu,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+pause.leave,Verlassen,WBP_AshPauseMenu,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 me.choose,Wählen,WBP_AshPauseMenu,Baum oder Standardwert,
 me.free,Platz frei,WBP_AshPauseMenu,Baum oder Standardwert,
 me.main_ask,Zurück ins Hauptmenü?,WBP_AshPauseMenu,Baum oder Standardwert,
@@ -977,9 +1005,15 @@ pause.row_host,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-Kett
 pause.saved_at,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:1746
 pause.saved_at,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:3908
 pause.confirm,Bestätigen,WBP_AshPauseMenu,Skript-Text,Tools/u4b_menue.py:8080
+set.autosave,Autospeichern,WBP_AshSaveRow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 save.test_world,Testwelt,WBP_AshSaveRow,Baum oder Standardwert,
 save.test_world,Testwelt,WBP_AshSaveRow,Graph Setzen,Tools/u4b_menue.py:3660
 settings.world,Welt,WBP_AshSaveRow,Skript-Text,Tools/u4b_menue.py:1238
+key.cancel,Abbrechen,WBP_AshSaveWindow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+save.group,Gruppe,WBP_AshSaveWindow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+save.playtime,Spielzeit,WBP_AshSaveWindow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+save.saved,Gespeichert,WBP_AshSaveWindow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+save.version,Version,WBP_AshSaveWindow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 me.back,Zurück,WBP_AshSaveWindow,Baum oder Standardwert,
 save.delete,Löschen,WBP_AshSaveWindow,Baum oder Standardwert,
 save.delete_this_save,Diesen Spielstand löschen?,WBP_AshSaveWindow,Baum oder Standardwert,
@@ -994,6 +1028,12 @@ set.tab_game,Spiel,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:2228
 settings.how_long_a_day_lasts,Wie lange ein Tag in der Welt dauert.,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:4862
 settings.maximum_number_of_players_in,Wie viele Spieler die Welt höchstens hat.,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:4858
 settings.on_only_steam_friends_can,An: nur Steam-Freunde sehen und betreten die Welt.,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:4860
+set.hud,Anzeige,WBP_AshSettings,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+set.tab_access,Barrierefreiheit,WBP_AshSettings,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+set.tab_audio,Ton,WBP_AshSettings,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+set.tab_gfx,Grafik,WBP_AshSettings,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+set.tab_input,Steuerung,WBP_AshSettings,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+settings.defaults,Standardwerte,WBP_AshSettings,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 me.back,Zurück,WBP_AshSettings,Baum oder Standardwert,
 settings.about,Über,WBP_AshSettings,Baum oder Standardwert,
 settings.about_ash,Über Ash,WBP_AshSettings,Baum oder Standardwert,
@@ -1419,8 +1459,30 @@ settings.volume,Lautstärke,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4173
 settings.volume_of_all_sounds,Lautstärke aller Klänge.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4174
 settings.wind_animals_water_and_other,"Wind, Tiere, Wasser und andere Klänge der Welt.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4176
 settings.world,Welt,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4176
+coop.full,voll,WBP_AshWorldRow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 coop.world_info,Bruchstücke + ToText(String),WBP_AshWorldRow,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:2824
 settings.world,Welt,WBP_AshWorldRow,Skript-Text,Tools/u4b_menue.py:2850
+eq.feet,Feet,W_ArmorPanel,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+eq.hands,Hands,W_ArmorPanel,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+eq.head,Head,W_ArmorPanel,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+eq.legs,Legs,W_ArmorPanel,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+inv.neck,Neck,W_ArmorPanel,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+inv.ring,Ring,W_ArmorPanel,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+inv.shield,Shield,W_ArmorPanel,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+grp.tools,Tools,W_AshCraftHeader,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+map.double_click,Doppelklick,W_Bigmap,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+map.drag,Ziehen,W_Bigmap,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+map.grave,Grab,W_Bigmap,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+map.legend,Legende,W_Bigmap,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+map.my_markers,Eigene Marker,W_Bigmap,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+map.pan_map,Karte verschieben,W_Bigmap,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+map.place_marker,Marker setzen,W_Bigmap,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+map.places,Orte,W_Bigmap,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+map.quest_objective,Questziel,W_Bigmap,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+map.set_waypoint,Ziel setzen,W_Bigmap,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+map.teammates,Mitspieler,W_Bigmap,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+map.wheel,Rad,W_Bigmap,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+map.zoom,Zoomen,W_Bigmap,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 map.close_map,Karte schließen,W_Bigmap,Baum oder Standardwert,
 map.nothing_selected,Nichts gewählt,W_Bigmap,Baum oder Standardwert,
 map.wheel_zoom_drag_move_double,Rad: zoomen · Ziehen: verschieben · Doppelklick: Marker,W_Bigmap,Baum oder Standardwert,
@@ -1430,6 +1492,14 @@ chat.configuration,Configuration,W_Chat,Baum oder Standardwert,
 chat.press,Press,W_Chat,Baum oder Standardwert,
 chat.to_chat,to Chat,W_Chat,Baum oder Standardwert,
 chat.configuration,Configuration,W_ChatMsg,Baum oder Standardwert,
+craft.amount,Amount,W_Crafting,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+craft.clear,Clear,W_Crafting,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+craft.ingredients,Ingredients,W_Crafting,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+craft.time_0_00,Time 0:00,W_Crafting,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+flt.all,All,W_Crafting,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+key.craft,Craft,W_Crafting,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+key.pin,Pin,W_Crafting,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+u4a.click_an_order_to_cancel_it,Click an order to cancel it,W_Crafting,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 craft.queue_by_hand,Queue · by hand,W_Crafting,Baum oder Standardwert,
 craft.search_recipe,Search recipe …,W_Crafting,Baum oder Standardwert,
 chat.configuration,Configuration,W_HUD,Baum oder Standardwert,
@@ -1437,10 +1507,33 @@ hud.controls_input_bindings,"CONTROLS
 INPUT BINDINGS",W_InputInfo,Baum oder Standardwert,
 hud.give_item_amount_items,"GIVE ITEM
 ({amount}) Items",W_InputInfo,Baum oder Standardwert,
+craft.repair_all,Repair all,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+inv.player,Player,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+key.drop,Drop,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+key.no,No,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+key.repair,Repair,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+key.sort,Sort,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+key.take_all,Take all,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+key.yes,Yes,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+u4a.damage_reduction,Damage reduction,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+u4a.destroy,Destroy?,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+u4a.drop_all,Drop all,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+u4a.life,Life,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+u4a.poison,Poison,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+u4a.stack_same,Stack same,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+u4a.stamina,Stamina,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+val.hunger,Hunger,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+val.insulation,Cold protection,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+val.temp,Temperature,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+val.thirst,Thirst,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+w2.loot_store_all,Store all,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 inv.player_inventory,Rucksack,W_Inventory,Baum oder Standardwert,
 inv.search,Search …,W_Inventory,Baum oder Standardwert,
 me.back,Zurück,W_Inventory,Baum oder Standardwert,
 eq.backpack,Rucksack,W_Inventory,Graph kette_einhaengen,Tools/u4b_menue.py:7310
+save.group,Gruppe,W_InventoryHUD,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+win.crafting,Herstellen,W_InventoryHUD,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+win.inventory,Inventar,W_InventoryHUD,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 inv.common,Common /,W_Inventory_ItemOptions,Baum oder Standardwert,
 inv.epic,Epic /,W_Inventory_ItemOptions,Baum oder Standardwert,
 inv.legendary,Legendary /,W_Inventory_ItemOptions,Baum oder Standardwert,
@@ -1450,6 +1543,7 @@ hud.attack_wear_wear,Attack Wear: {wear},W_ItemInfo_RangeWeapon,Baum oder Standa
 hud.default_recoil_n_a,Default Recoil: N/A,W_ItemInfo_RangeWeapon,Baum oder Standardwert,
 hud.default_recoil_vertical_ud_side,Default Recoil: {vertical} UD | {side} LR,W_ItemInfo_RangeWeapon,Baum oder Standardwert,
 hud.fire_rate_n_a,Fire Rate: N/A,W_ItemInfo_RangeWeapon,Baum oder Standardwert,
+lobby.waiting,Wartet,W_LobbyInfo,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 key.continue,Weiter,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1637
 me.quit,Beenden,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1638
 me.save,Speichern,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1638
@@ -1460,12 +1554,26 @@ pause.split_and_drop,Teilen und Ablegen,W_PauseMenu,Skript-Text,Tools/u4b_menue.
 pause.use_and_menu,Benutzen und Menü,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1647
 pause.windows_and_keys,Fenster und Tasten,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1639
 hud.root,Root,W_PlayerInteraction,Baum oder Standardwert,
+hud.pinned,Pinned,W_PlayerStats,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 hud.area,Area,W_PlayerStats,Baum oder Standardwert,
 hud.gamepad_system,Gamepad System,W_PlayerStats,Baum oder Standardwert,
 hud.player_stats,Player Stats,W_PlayerStats,Baum oder Standardwert,
 hud.quickslots,Quickslots,W_PlayerStats,Baum oder Standardwert,
+craft.fuel,Brennstoff,W_Refinery,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+fire.cook,Kochen,W_Refinery,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+fire.done,Fertig,W_Refinery,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+fire.in_the_fire,Im Feuer,W_Refinery,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 fire.click_fuel_to_add_a,"Klick auf Brennstoff legt ein Stück nach, Klick auf Kochgut legt es ins Feuer. Fertiges nimmt ein Klick heraus.",W_Refinery,Baum oder Standardwert,
 fire.fuel_left,Bruchstücke + ToText(String),W_Refinery,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:7394
+craft.clear,Leeren,W_Shop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+key.buy,Kaufen,W_Shop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+key.cancel,Abbrechen,W_Shop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+key.sell,Verkaufen,W_Shop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+shop.add_to_basket,In den Korb,W_Shop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+shop.basket,Korb,W_Shop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+shop.how_many,Wie viele?,W_Shop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+shop.total_2,Summe:,W_Shop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+shop.your_coins_after,Deine Münzen danach:,W_Shop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 inv.search,Search …,W_Shop,Baum oder Standardwert,
 shop.complete_trade,Handel abschließen,W_Shop,Baum oder Standardwert,
 shop.waystation_buys_and_sells,Wegstation · kauft und verkauft,W_Shop,Baum oder Standardwert,

@@ -68,9 +68,13 @@ src:A wall with an opening for a window.,A wall with an opening for a window.,Ei
 src:A wooden furniture piece for base decoration.,A wooden furniture piece for base decoration.,Ein Möbelstück aus Holz für dein Lager.
 src:About,About,Über
 src:About Ash,About Ash,Über Ash
+src:Accessibility,Accessibility,Barrierefreiheit
 src:Accuracy of light on surfaces.,Accuracy of light on surfaces.,Genauigkeit von Licht auf Oberflächen.
+src:Add to basket,Add to basket,In den Korb
 src:Aim sensitivity,Aim sensitivity,Empfindlichkeit beim Zielen
+src:All,All,Alle
 src:Always,Always,Immer
+src:Amount,Amount,Menge
 src:An electronic lock secured by a passcode for doors and chests.,An electronic lock secured by a passcode for doors and chests.,Ein Schloss mit Zahlencode für Türen und Kisten.
 src:Anti-aliasing,Anti-aliasing,Kantenglättung
 src:Apple,Apple,Apfel
@@ -80,11 +84,14 @@ src:Ash,Ash,Ash
 src:At the chest,At the chest,An der Kiste
 src:Attack Wear: {wear},Attack Wear: {wear},Abnutzung je Angriff: {wear}
 src:Attributions (CC BY 4.0),Attributions (CC BY 4.0),Namensnennungen (CC BY 4.0)
+src:Audio,Audio,Ton
+src:Autosave,Autosave,Autospeichern
 src:Autosave (host only),Autosave (host only),Autospeichern (nur Host)
 src:Back to the main menu?,Back to the main menu?,Zurück ins Hauptmenü?
 src:Backpack,Backpack,Rucksack
 "src:Backpack full, only part picked up","Backpack full, only part picked up","Rucksack voll, nur ein Teil aufgenommen"
 src:Bandage,Bandage,Verband
+src:Basket,Basket,Korb
 src:Bed,Bed,Bett
 src:Bee Skep,Bee Skep,Bienenkorb
 src:Beginner hints,Beginner hints,Hinweise für Einsteiger
@@ -97,6 +104,7 @@ src:Build,Build,Bauen
 src:Building part made of beams and boards.,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
 src:Bundled dry stalks. Thatches roofs and burns well.,Bundled dry stalks. Thatches roofs and burns well.,Gebündelte trockene Halme. Deckt Dächer und brennt gut.
 src:Buttons,Buttons,Knöpfe
+src:Buy,Buy,Kaufen
 "src:CONTROLS
 INPUT BINDINGS","CONTROLS
 INPUT BINDINGS","STEUERUNG
@@ -105,7 +113,9 @@ src:Camera,Camera,Kamera
 src:Camera shake,Camera shake,Kamerawackeln
 "src:Camera shake on hits, jumps and landings.","Camera shake on hits, jumps and landings.","Wackeln der Kamera bei Treffern, Sprüngen und Landungen."
 src:Camera sway,Camera sway,Kameraschwanken
+src:Camp before setting out,Camp before setting out,Lager vor dem Aufbruch
 src:Campfire,Campfire,Lagerfeuer
+src:Cancel,Cancel,Abbrechen
 src:Candle,Candle,Kerze
 src:Cannot craft,Cannot craft,Herstellen nicht möglich
 src:Cannot drop,Cannot drop,Ablegen nicht möglich
@@ -121,17 +131,24 @@ src:Chest,Chest,Kiste
 src:Chicken Coop,Chicken Coop,Hühnerstall
 src:Choose a save,Choose a save,Spielstand wählen
 src:Cinzel,Cinzel,Cinzel
+src:Clear,Clear,Leeren
 src:Click a point on the map.,Click a point on the map.,Klicke auf einen Punkt der Karte.
 src:Click a ware to put it in the basket; click it in the basket to take it out.,Click a ware to put it in the basket; click it in the basket to take it out.,"Klick auf eine Ware legt sie in den Korb, Klick im Korb nimmt sie heraus."
+src:Click an order to cancel it,Click an order to cancel it,Klick auf einen Auftrag bricht ihn ab
 "src:Click fuel to add a piece, click food to put it on the fire. Click finished food to take it out.","Click fuel to add a piece, click food to put it on the fire. Click finished food to take it out.","Klick auf Brennstoff legt ein Stück nach, Klick auf Kochgut legt es ins Feuer. Fertiges nimmt ein Klick heraus."
 src:Click or drag a ware into the basket; drag it out to remove it. − and + change the amount.,Click or drag a ware into the basket; drag it out to remove it. − and + change the amount.,"Klick oder Ziehen legt eine Ware in den Korb, Ziehen aus dem Korb nimmt sie heraus. − und + ändern die Anzahl."
+src:Close,Close,Schliessen
 src:Close map,Close map,Karte schließen
 src:Cloth Bag,Cloth Bag,Stoffbeutel
+src:Co-op,Co-op,Koop
 src:Coarse linen woven from plant fiber.,Coarse linen woven from plant fiber.,"Grobes Leinen, aus Pflanzenfaser gewebt."
+src:Code,Code,Code
 src:Code {0},Code {0},Code {0}
 src:Codelock,Codelock,Codeschloss
 src:Codes arrive with the Steam connection. Until then: invite via Steam.,Codes arrive with the Steam connection. Until then: invite via Steam.,Codes kommen mit der Steam-Anbindung. Bis dahin: Einladung über Steam.
+src:Cold protection,Cold protection,Kälteschutz
 src:Colour-blind mode,Colour-blind mode,Farbenblind-Modus
+src:Combat,Combat,Kampf
 src:Coming later.,Coming later.,Kommt später.
 src:Common /,Common /,Einfach /
 src:Compass,Compass,Kompass
@@ -140,22 +157,27 @@ src:Complete trade,Complete trade,Handel abschließen
 src:Compost Bin,Compost Bin,Komposter
 src:Configuration,Configuration,Einstellungen
 src:Confirm,Confirm,Bestätigen
-src:Continue,Continue,Weiter
+src:Controls,Controls,Steuerung
 src:Conversation,Conversation,Gespräch
+src:Cook,Cook,Kochen
 src:Cool Bow,Cool Bow,Cool Bow
 src:Covered Wooden Table,Covered Wooden Table,Gedeckter Holztisch
+src:Craft,Craft,Herstellen
+src:Crafting,Crafting,Herstellen
 src:Crafting Workbench,Crafting Workbench,Werkbank
 src:Crouch,Crouch,Ducken
 src:Ctrl or C,Ctrl or C,Strg oder C
 src:Curved Stairs,Curved Stairs,Wendeltreppe
 src:Curved Stone Stairs,Curved Stone Stairs,Stein-Wendeltreppe
 src:Damage numbers,Damage numbers,Schadenszahlen
+src:Damage reduction,Damage reduction,Rüstung
 src:Day length,Day length,Tageslänge
 src:Decorated Stool,Decorated Stool,Verzierter Hocker
 "src:Decorative post, snaps to the ends of fences and gates.","Decorative post, snaps to the ends of fences and gates.","Zierpfosten, rastet an den Enden von Zäunen und Toren ein."
 src:Default Recoil: N/A,Default Recoil: N/A,Rückstoß: –
 src:Default Recoil: {vertical} UD | {side} LR,Default Recoil: {vertical} UD | {side} LR,Rückstoß: {vertical} hoch | {side} seitlich
 src:Default: {0},Default: {0},Standard: {0}
+src:Defaults,Defaults,Standardwerte
 src:Delete,Delete,Löschen
 src:Delete this save?,Delete this save?,Diesen Spielstand löschen?
 "src:Delicately collected strands of plant. Perfect for making thread, cloth or rope.","Delicately collected strands of plant. Perfect for making thread, cloth or rope.","Sorgsam gesammelte Pflanzenfasern. Gut für Garn, Stoff oder Seil."
@@ -163,11 +185,17 @@ src:Density and range of grass and bushes.,Density and range of grass and bushes
 src:Departing in {0},Departing in {0},Aufbruch in {0}
 src:Description,Description,Erklärung
 src:Destroy,Destroy,Zerstören
+src:Destroy?,Destroy?,Zerstören?
 src:Deutsch,Deutsch,Deutsch
 src:Diamonds when needed,Diamonds when needed,Rauten bei Bedarf
 src:Diamonds when needed: the seal glows only in danger. Always: the diamonds stay visible.,Diamonds when needed: the seal glows only in danger. Always: the diamonds stay visible.,Rauten bei Bedarf: das Siegel glimmt erst bei Gefahr. Immer: die Rauten bleiben sichtbar.
 src:Display,Display,Bildschirm
+src:Done,Done,Fertig
 src:Door Frame,Door Frame,Türrahmen
+src:Double-click,Double-click,Doppelklick
+src:Drag,Drag,Ziehen
+src:Drop,Drop,Fallenlassen
+src:Drop all,Drop all,Alles fallenlassen
 src:Dummy,Dummy,Übungspuppe
 src:E,E,E
 src:Effects,Effects,Effekte
@@ -178,6 +206,7 @@ src:Epic,Epic,Episch
 src:Epic /,Epic /,Episch /
 src:Equipment,Equipment,Ausrüstung
 src:Essential fasteners used in construction and crafting.,Essential fasteners used in construction and crafting.,Unentbehrlich zum Bauen und Herstellen.
+src:Feet,Feet,Füße
 src:Fiber,Fiber,Faser
 "src:Field of view behind the character, in degrees.","Field of view behind the character, in degrees.","Wie weit die Kamera hinter der Figur sieht, in Grad."
 "src:Field of view in first person, in degrees.","Field of view in first person, in degrees.","Wie weit du in der Ich-Sicht siehst, in Grad."
@@ -195,6 +224,7 @@ src:Fortified Spiked Wall,Fortified Spiked Wall,Verstärkter Pfahlwall
 "src:Fortified wooden wall. Careful, its sharp spikes cause damage.","Fortified wooden wall. Careful, its sharp spikes cause damage.","Verstärkte Holzwand. Vorsicht, die spitzen Pfähle verletzen."
 src:Frame rate,Frame rate,Bildrate
 src:Free slot,Free slot,Platz frei
+src:Friends,Friends,Freunde
 src:Friends playing Ash are at the top. Offline friends are dimmed.,Friends playing Ash are at the top. Offline friends are dimmed.,"Freunde, die Ash spielen, stehen oben. Offline gedimmt."
 src:Froggreen · CC BY 4.0,Froggreen · CC BY 4.0,Froggreen · CC BY 4.0
 src:Fuel · burns for {0}:{1},Fuel · burns for {0}:{1},Brennstoff · brennt noch {0}:{1}
@@ -211,14 +241,18 @@ src:Game resolution in pixels. Takes effect immediately.,Game resolution in pixe
 src:Gamepad System,Gamepad System,Gamepad
 src:Glass Bottle,Glass Bottle,Glasflasche
 src:Global illumination (Lumen),Global illumination (Lumen),Globale Beleuchtung (Lumen)
+src:Graphics,Graphics,Grafik
+src:Grave,Grave,Grab
+src:Group,Group,Gruppe
 src:Group · 1 of 4,Group · 1 of 4,Gruppe · 1 von 4
 src:Group · {0} of 4,Group · {0} of 4,Gruppe · {0} von 4
-src:HUD,HUD,Anzeige im Spiel
 src:HUD density,HUD density,HUD-Dichte
 src:Half a ceiling for corners.,Half a ceiling for corners.,Eine halbe Decke für Ecken.
 src:Half a foundation for corners and bay windows.,Half a foundation for corners and bay windows.,Ein halbes Fundament für Ecken und Erker.
 src:Half a stone ceiling for corners.,Half a stone ceiling for corners.,Eine halbe Steindecke für Ecken.
 src:Half a stone foundation for corners.,Half a stone foundation for corners.,Ein halbes Steinfundament für Ecken.
+src:Hands,Hands,Hände
+src:Head,Head,Kopf
 src:Health display,Health display,Lebensanzeige
 "src:Heavy workbench with drawers. Linen, wool and leather are sewn into clothing here.","Heavy workbench with drawers. Linen, wool and leather are sewn into clothing here.","Schwere Werkbank mit Schubladen. Hier nähst du Leinen, Wolle und Leder zu Kleidung."
 src:Help,Help,Hilfe
@@ -232,20 +266,30 @@ src:How far objects and shadows are drawn in the distance.,How far objects and s
 src:How fast the camera turns while aiming.,How fast the camera turns while aiming.,Wie schnell sich die Kamera beim Zielen dreht.
 src:How fast the camera turns with the mouse.,How fast the camera turns with the mouse.,Wie schnell sich die Kamera mit der Maus dreht.
 src:How long a day lasts in the world.,How long a day lasts in the world.,Wie lange ein Tag in der Welt dauert.
+src:How many?,How many?,Wie viele?
 src:How much the HUD shows. Slim hides bars while they have nothing to report.,How much the HUD shows. Slim hides bars while they have nothing to report.,"Wie viel die Anzeige im Spiel zeigt. Schlank blendet Leisten aus, solange sie nichts melden."
 src:How much the camera shakes when moving and on hits.,How much the camera shakes when moving and on hits.,Wie stark die Kamera beim Laufen und bei Treffern wackelt.
 src:How often the host makes an extra backup. The world saves continuously anyway.,How often the host makes an extra backup. The world saves continuously anyway.,Wie oft der Gastgeber die Welt zusätzlich sichert. Die Welt speichert ohnehin laufend.
 src:Huge Club,Huge Club,Schwere Keule
+src:Hunger,Hunger,Hunger
 "src:Image effects such as blur, bloom and colour grading.","Image effects such as blur, bloom and colour grading.","Bildeffekte wie Unschärfe, Leuchten und Farbstimmung."
 "src:In every window, Q and E switch tabs.","In every window, Q and E switch tabs.",In jedem Fenster wechselst du die Reiter mit Q und E.
+src:In the fire,In the fire,Im Feuer
 src:Incg5764 · CC BY 4.0,Incg5764 · CC BY 4.0,Incg5764 · CC BY 4.0
+src:Ingredients,Ingredients,Zutaten
 src:Interface,Interface,Oberfläche
+src:Interface language.,Interface language.,Sprache der Oberfläche.
 src:Interface language. Takes effect after a restart.,Interface language. Takes effect after a restart.,Sprache der Oberfläche. Wirkt nach einem Neustart.
+src:Inventory,Inventory,Inventar
+src:Invitations for you,Invitations for you,Einladungen an dich
 src:Invite,Invite,Einladen
 src:Invite a friend,Invite a friend,Freund einladen
+src:Invite friends,Invite friends,Freunde einladen
 src:Invite friends via Steam from the pause menu with Tab.,Invite friends via Steam from the pause menu with Tab.,Freunde lädst du in der Pause mit Tab über Steam ein.
 src:J,J,J
 src:Join,Join,Beitreten
+src:Join co-op,Join co-op,Koop beitreten
+src:Join with invite code,Join with invite code,Mit Einladungscode beitreten
 src:Journal,Journal,Tagebuch
 src:Jump,Jump,Springen
 src:K,K,K
@@ -258,7 +302,11 @@ src:Large,Large,Groß
 src:Large Fence I,Large Fence I,Hoher Zaun I
 src:Large Fence II,Large Fence II,Hoher Zaun II
 src:Large Fence III,Large Fence III,Hoher Zaun III
+src:Leave,Leave,Verlassen
+src:Legend,Legend,Legende
 src:Legendary /,Legendary /,Legendär /
+src:Legs,Legs,Beine
+src:Life,Life,Leben
 src:Light bouncing off walls and floor. Off saves a lot of performance; interiors get darker.,Light bouncing off walls and floor. Off saves a lot of performance; interiors get darker.,"Licht, das von Wänden und Boden zurückstrahlt. Aus spart viel Leistung, Innenräume werden dunkler."
 src:Lighting,Lighting,Beleuchtung
 src:Linen,Linen,Leinen
@@ -314,12 +362,15 @@ src:Move,Move,Laufen
 src:Movement and jumping,Movement and jumping,Laufen und Springen
 src:Music,Music,Musik
 src:Music volume.,Music volume.,Lautstärke der Musik.
+src:My markers,My markers,Eigene Marker
 src:Nails,Nails,Nägel
 src:Natanael Gama · SIL Open Font License 1.1,Natanael Gama · SIL Open Font License 1.1,Natanael Gama · SIL Open Font License 1.1
 "src:Natanael Gama, SIL Open Font License 1.1","Natanael Gama, SIL Open Font License 1.1","Natanael Gama, SIL Open Font License 1.1"
 src:Nearby,Nearby,In der Nähe
+src:Neck,Neck,Hals
 "src:New Quest - {quest}, has been added","New Quest - {quest}, has been added",Neue Quest: {quest}
 src:New game,New game,Neues Spiel
+src:No,No,Nein
 src:No Steam friends found.,No Steam friends found.,Keine Steam-Freunde gefunden.
 src:No open invitations. Steam invitations appear here.,No open invitations. Steam invitations appear here.,Keine offene Einladung. Einladungen über Steam erscheinen hier.
 src:No open world found. Press R to search again.,No open world found. Press R to search again.,Keine offene Welt gefunden. Mit R neu suchen.
@@ -336,6 +387,7 @@ src:On: only Steam friends can see and join the world.,On: only Steam friends ca
 src:Only the host saves. The world keeps saving itself.,Only the host saves. The world keeps saving itself.,Nur der Gastgeber speichert. Die Welt sichert sich laufend selbst.
 src:Open Steam friends,Open Steam friends,Steam-Freunde öffnen
 src:Open windows,Open windows,Fenster öffnen
+src:Open worlds,Open worlds,Offene Welten
 src:Open worlds without a password. Full worlds are dimmed.,Open worlds without a password. Full worlds are dimmed.,Offene Welten ohne Passwort. Volle Welten sind gedimmt.
 src:Oswald,Oswald,Oswald
 src:Outlandish Carpet,Outlandish Carpet,Fremdländischer Teppich
@@ -355,6 +407,8 @@ src:Page {0} of {1},Page {0} of {1},Seite {0} von {1}
 "src:Painting ""Night""","Painting ""Night""",Gemälde „Nacht“
 "src:Painting ""Old Camp""","Painting ""Old Camp""",Gemälde „Altes Lager“
 "src:Painting ""Pier""","Painting ""Pier""",Gemälde „Steg“
+src:Pan map,Pan map,Karte verschieben
+src:Password (empty = none),Password (empty = none),Passwort (leer = ohne)
 "src:Password, if the world has one","Password, if the world has one","Passwort, falls die Welt eins hat"
 src:Patterned Carpet,Patterned Carpet,Gemusterter Teppich
 "src:Paul D. Hunt, Adobe · SIL Open Font License 1.1","Paul D. Hunt, Adobe · SIL Open Font License 1.1","Paul D. Hunt, Adobe · SIL Open Font License 1.1"
@@ -362,17 +416,25 @@ src:Patterned Carpet,Patterned Carpet,Gemusterter Teppich
 src:Pause,Pause,Pause
 "src:Perfect for cooking meat, staying warm, and providing light.","Perfect for cooking meat, staying warm, and providing light.","Zum Fleischbraten, Wärmen und als Licht."
 src:Pig Pen,Pig Pen,Schweinekoben
+src:Pin,Pin,Anheften
+src:Pinned,Pinned,Angeheftet
+src:Place marker,Place marker,Marker setzen
 src:Place materials along with blueprints in this to create certain advanced forged items.,Place materials along with blueprints in this to create certain advanced forged items.,Hier stellst du mit Material und Bauplan bessere geschmiedete Dinge her.
+src:Places,Places,Orte
 src:Plank,Plank,Brett
 src:Planter,Planter,Pflanzkasten
+src:Player,Player,Spieler
 src:Player Stats,Player Stats,Werte
 src:Players {0} / {1} · Ping {2} ms,Players {0} / {1} · Ping {2} ms,Spieler {0} / {1} · Ping {2} ms
+src:Playtime,Playtime,Spielzeit
+src:Poison,Poison,Gift
 src:Post-processing,Post-processing,Nachbearbeitung
 src:Press,Press,Drücke
 src:Primal hunter,Primal hunter,Primal hunter
 src:Proving grounds,Proving grounds,Testgelände
 src:Proximity chat,Proximity chat,Nahbereichs-Chat
 src:Quality,Quality,Qualität
+src:Quest objective,Quest objective,Questziel
 src:Queue,Queue,Warteschlange
 src:Queue · by hand,Queue · by hand,Warteschlange · aus der Hand
 src:Quickslots,Quickslots,Schnellleiste
@@ -380,14 +442,22 @@ src:Quit,Quit,Beenden
 src:Quit the game?,Quit the game?,Das Spiel beenden?
 src:Rare /,Rare /,Selten /
 src:Readability,Readability,Lesbarkeit
+src:Ready,Ready,Bereit
 src:Recipe,Recipe,Rezept
 src:Recipes,Recipes,Rezepte
 src:Recycled metal used in advanced crafting.,Recycled metal used in advanced crafting.,Altes Metall für bessere Arbeiten.
 src:Red Carpet,Red Carpet,Roter Teppich
 src:Reduced,Reduced,Reduziert
+src:Refresh,Refresh,Aktualisieren
+src:Remove,Remove,Entfernen
+src:Remove player,Remove player,Spieler entfernen
 src:Remove “{0}” from the camp?,Remove “{0}” from the camp?,„{0}“ aus dem Lager entfernen?
+src:Repair,Repair,Reparieren
+src:Repair all,Repair all,Alles reparieren
 "src:Repair tools and weapons at the workbench, anvil or tailor's bench.","Repair tools and weapons at the workbench, anvil or tailor's bench.","Werkzeuge und Waffen reparierst du an Werkbank, Amboss oder Schneiderbank."
+src:Repairing,Repairing,Reparieren
 src:Resolution,Resolution,Auflösung
+src:Ring,Ring,Ring
 src:Root,Root,Wurzel
 src:Rope Gloves,Rope Gloves,Seilhandschuhe
 src:Rope Pants,Rope Pants,Seilhose
@@ -397,6 +467,7 @@ src:Round Old Carpet,Round Old Carpet,Runder alter Teppich
 src:S7 Games,S7 Games,S7 Games
 src:Same setting as under Game.,Same setting as under Game.,Gleiche Einstellung wie unter Spiel.
 src:Save,Save,Speichern
+src:Saved,Saved,Gespeichert
 src:Saved; takes effect in game with the HUD rework.,Saved; takes effect in game with the HUD rework.,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.
 src:Saves,Saves,Spielstände
 "src:Saving only in game, host only","Saving only in game, host only","Speichern nur im Spiel, nur der Host"
@@ -408,6 +479,9 @@ src:Search …,Search …,Suchen …
 src:Searching for open worlds …,Searching for open worlds …,Suche nach offenen Welten …
 src:Searching …,Searching …,Suche …
 src:Select,Select,Wählen
+src:Sell,Sell,Verkaufen
+src:Set out,Set out,Aufbrechen
+src:Set waypoint,Set waypoint,Ziel setzen
 src:Shading,Shading,Schattierung
 src:Shadows,Shadows,Schatten
 src:Sharp Stone,Sharp Stone,Scharfer Stein
@@ -448,6 +522,7 @@ src:Small map at the edge of the screen.,Small map at the edge of the screen.,Kl
 src:Smooths jagged edges.,Smooths jagged edges.,Glättet treppige Kanten.
 src:Soft and pleasant to the touch. Used to decorate your house.,Soft and pleasant to the touch. Used to decorate your house.,Weich und angenehm. Schmückt dein Haus.
 "src:Something is still in the armour piece, or the backpack is full.","Something is still in the armour piece, or the backpack is full.","Im Rüstungsteil liegt noch etwas, oder der Rucksack ist voll."
+src:Sort,Sort,Sortieren
 src:Source Sans 3,Source Sans 3,Source Sans 3
 src:Space,Space,Leertaste
 src:Spiked Gate,Spiked Gate,Pfahltor
@@ -456,9 +531,12 @@ src:Split and drop,Split and drop,Teilen und Ablegen
 src:Split stacks by dragging with Shift or Alt.,Split stacks by dragging with Shift or Alt.,Stapel teilst du mit Shift- oder Alt-Ziehen.
 src:Spoken lines.,Spoken lines.,Gesprochene Texte.
 src:Sprint,Sprint,Sprinten
+src:Stack same,Stack same,Gleiche stapeln
 src:Stairs,Stairs,Treppe
 src:Stairs to the next storey.,Stairs to the next storey.,Treppe ins nächste Stockwerk.
+src:Stamina,Stamina,Ausdauer
 src:Standing Torch,Standing Torch,Standfackel
+src:Start,Start,Start
 "src:Start loads your latest save; without one, a new world begins.","Start loads your latest save; without one, a new world begins.",Start nimmt deinen neuesten Spielstand; ohne Spielstand beginnt eine neue Welt.
 src:Static Torch Stick,Static Torch Stick,Fackelstab
 src:Stats,Stats,Werte
@@ -517,6 +595,7 @@ src:Stone Window Frame,Stone Window Frame,Stein-Fensterrahmen
 "src:Stone well with a shingle roof. Gives endless water: fill waterskins, clay jugs and bottles here.","Stone well with a shingle roof. Gives endless water: fill waterskins, clay jugs and bottles here.","Steinbrunnen mit Schindeldach. Gibt Wasser ohne Ende: Hier füllst du Wasserschläuche, Tonkrüge und Flaschen."
 src:Storage,Storage,Lager
 src:Storage Chest,Storage Chest,Truhe
+src:Store all,Store all,Alles einlagern
 src:Straw,Straw,Stroh
 "src:Straw skep on an old tree stump. Give the bees yarrow and they make honey and wax; while they work, they swarm at the entrance.","Straw skep on an old tree stump. Give the bees yarrow and they make honey and wax; while they work, they swarm at the entrance.","Strohkorb auf einem alten Baumstumpf. Gib den Bienen Schafgarbe, dann machen sie Honig und Wachs; solange sie arbeiten, schwärmen sie am Flugloch."
 src:Strong and reliable part of a tree. Used in crafting. This one is an excellent fuel.,Strong and reliable part of a tree. Used in crafting. This one is an excellent fuel.,Festes Holz vom Baum. Zum Herstellen und ein guter Brennstoff.
@@ -533,8 +612,11 @@ src:Subtitles for voices and conversations.,Subtitles for voices and conversatio
 src:Surface sharpness. Higher needs more video memory.,Surface sharpness. Higher needs more video memory.,Schärfe der Oberflächen. Höher braucht mehr Grafikspeicher.
 src:Tab,Tab,Tab
 src:Tailor's Bench,Tailor's Bench,Schneiderbank
+src:Take all,Take all,Alles nehmen
 src:Takes effect immediately.,Takes effect immediately.,Wirkt sofort.
 src:Tanning Rack,Tanning Rack,Gerbgestell
+src:Teammates,Teammates,Mitspieler
+src:Temperature,Temperature,Temperatur
 src:Test world,Test world,Testwelt
 src:Text chat in game.,Text chat in game.,Textchat im Spiel.
 src:Text size,Text size,Textgröße
@@ -592,6 +674,7 @@ src:The load-bearing floor of every house. Needs firm ground.,The load-bearing f
 src:The usual wooden gate.,The usual wooden gate.,Ein gewöhnliches Holztor.
 src:These pants are an indicator of carelessness and laziness. But they look stylish.,These pants are an indicator of carelessness and laziness. But they look stylish.,Diese Hose verrät Nachlässigkeit. Aber sie sieht gut aus.
 src:Third-person field of view,Third-person field of view,Sichtfeld Dritte Person
+src:Thirst,Thirst,Durst
 "src:This bed may not be the most comfortable, but it serves as your respawn point.","This bed may not be the most comfortable, but it serves as your respawn point.","Nicht das bequemste Bett, aber hier wachst du nach dem Tod wieder auf."
 src:This ends the world for all players.,This ends the world for all players.,Die Welt endet damit für alle Mitspieler.
 src:This simple stone contraption can be used to grind resources into new substances.,This simple stone contraption can be used to grind resources into new substances.,"Ein schlichtes Steingerät, das Rohstoffe zu neuen Stoffen zerreibt."
@@ -602,7 +685,10 @@ src:This thing can be built in an open field or used as a barricade around the b
 "src:Three-metre stone fence with posts, snaps to the next section.","Three-metre stone fence with posts, snaps to the next section.","Drei Meter Steinzaun mit Pfosten, rastet am nächsten Stück ein."
 src:Timber Wall,Timber Wall,Fachwerkwand
 src:Timber wall from beams and boards.,Timber wall from beams and boards.,Fachwerkwand aus Balken und Brettern.
+src:Time 0:00,Time 0:00,Zeit 0:00
+src:Tools,Tools,Werkzeug
 src:Torch,Torch,Fackel
+src:Total:,Total:,Summe:
 src:Total: 0 coins,Total: 0 coins,Summe: 0 Münzen
 src:Total: {0} coins,Total: {0} coins,Summe: {0} Münzen
 src:Trader,Trader,Händler
@@ -622,6 +708,7 @@ src:VSync,VSync,VSync
 src:Vegetation,Vegetation,Vegetation
 src:Vernon Adams et al. · SIL Open Font License 1.1,Vernon Adams et al. · SIL Open Font License 1.1,Vernon Adams u. a. · SIL Open Font License 1.1
 "src:Vernon Adams et al., SIL Open Font License 1.1","Vernon Adams et al., SIL Open Font License 1.1","Vernon Adams u. a., SIL Open Font License 1.1"
+src:Version,Version,Version
 src:Very valuable building resource. This one is made of wood.,Very valuable building resource. This one is made of wood.,Wertvolles Baumaterial aus Holz.
 src:View distance,View distance,Sichtweite
 src:Voices,Voices,Stimmen
@@ -629,6 +716,7 @@ src:Voices of players near you.,Voices of players near you.,Sprache der Mitspiel
 src:Volume,Volume,Lautstärke
 src:Volume of all sounds.,Volume of all sounds.,Lautstärke aller Klänge.
 src:W A S D,W A S D,W A S D
+src:Waiting,Waiting,Wartet
 src:Wall Torch,Wall Torch,Wandfackel
 "src:Wall under a sloped roof, left side.","Wall under a sloped roof, left side.","Wand unter einem Schrägdach, linke Seite."
 "src:Wall under a sloped roof, right side.","Wall under a sloped roof, right side.","Wand unter einem Schrägdach, rechte Seite."
@@ -638,6 +726,7 @@ src:Waystation · buys and sells,Waystation · buys and sells,Wegstation · kauf
 src:Weight {0} / {1} kg,Weight {0} / {1} kg,Gewicht {0} / {1} kg
 src:Weight – / – kg,Weight – / – kg,Gewicht – / – kg
 src:Well,Well,Brunnen
+src:Wheel,Wheel,Rad
 src:Wheel: zoom · Drag: move · Double-click: marker,Wheel: zoom · Drag: move · Double-click: marker,Rad: zoomen · Ziehen: verschieben · Doppelklick: Marker
 "src:Who worked on Ash and under which licences its models, music and fonts are used. The list is read-only; Esc goes back.","Who worked on Ash and under which licences its models, music and fonts are used. The list is read-only; Esc goes back.","Wer an Ash mitgewirkt hat und unter welcher Lizenz Modelle, Musik und Schriften stehen. Die Liste ist nur zum Lesen; Esc führt zurück."
 "src:Wind, animals, water and other sounds of the world.","Wind, animals, water and other sounds of the world.","Wind, Tiere, Wasser und andere Klänge der Welt."
@@ -704,6 +793,7 @@ src:World,World,Welt
 src:World name,World name,Name der Welt
 src:World settings,World settings,Welt-Einstellungen
 src:Years of not-so-honest hard work has worn away these once pristine gloves.,Years of not-so-honest hard work has worn away these once pristine gloves.,Jahre nicht ganz ehrlicher Arbeit haben diese Handschuhe abgewetzt.
+src:Yes,Yes,Ja
 src:You can build within reach of your own flag. Bedroll and campfire work anywhere.,You can build within reach of your own flag. Bedroll and campfire work anywhere.,Bauen geht im Umkreis deiner eigenen Fahne. Schlafrolle und Lagerfeuer gehen überall.
 src:You don't have enough coins for that.,You don't have enough coins for that.,Dafür reichen deine Münzen nicht.
 src:You last died here. Your belongings are still there.,You last died here. Your belongings are still there.,Hier bist du zuletzt gestorben. Deine Sachen liegen noch dort.
@@ -711,12 +801,15 @@ src:You leave the world; the others play on.,You leave the world; the others pla
 "src:Your Steam friends are in the Steam overlay. If someone is playing Ash, join them there with “Join Game”; accept invitations to you there.","Your Steam friends are in the Steam overlay. If someone is playing Ash, join them there with “Join Game”; accept invitations to you there.","Deine Steam-Freunde siehst du im Steam-Overlay. Spielt jemand Ash, trittst du dort mit „Spiel beitreten“ bei; Einladungen an dich nimmst du dort an."
 src:Your best friend in the dark. Handmade. Gives light.,Your best friend in the dark. Handmade. Gives light.,"Dein bester Freund im Dunkeln. Von Hand gemacht, spendet Licht."
 src:Your code: {0},Your code: {0},Dein Code: {0}
+src:Your coins after:,Your coins after:,Deine Münzen danach:
 src:Your coins after: {0},Your coins after: {0},Deine Münzen danach: {0}
 src:Your coins after: –,Your coins after: –,Deine Münzen danach: –
 "src:Your flag. Within its radius the land is yours, and only there can you build. Bedroll and campfire work anywhere.","Your flag. Within its radius the land is yours, and only there can you build. Bedroll and campfire work anywhere.","Deine Fahne. In ihrem Umkreis gehört das Land dir, nur dort kannst du bauen. Schlafrolle und Lagerfeuer gehen überall."
 src:Your own marker. It stays after saving.,Your own marker. It stays after saving.,Dein eigener Marker. Er bleibt nach dem Speichern erhalten.
 src:Your world runs as a Steam session for up to four players. Friends join via Steam or through your invitation.,Your world runs as a Steam session for up to four players. Friends join via Steam or through your invitation.,Deine Welt läuft als Steam-Sitzung für bis zu vier Spieler. Freunde treten über Steam bei oder kommen über deine Einladung.
+src:Zoom,Zoom,Zoomen
 src:and professions,and professions,und Berufe
+src:full,full,voll
 src:host only,host only,nur der Host
 src:in camp,in camp,im Lager
 src:in game,in game,im Spiel
@@ -762,10 +855,15 @@ chat.configuration,Configuration,Einstellungen
 chat.press,Press,Drücke
 chat.to_chat,to Chat,zum Schreiben
 coop.choose_a_save,Choose a save,Spielstand wählen
+coop.code,Code,Code
+coop.friends,Friends,Freunde
 coop.friends_playing_ash_are_at,Friends playing Ash are at the top. Offline friends are dimmed.,"Freunde, die Ash spielen, stehen oben. Offline gedimmt."
+coop.full,full,voll
+coop.invitations_for_you,Invitations for you,Einladungen an dich
 coop.invite,Invite,Einladen
 coop.invited,invited,eingeladen
 coop.join,Join,Beitreten
+coop.join_with_invite_code,Join with invite code,Mit Einladungscode beitreten
 coop.loading_friends,Loading friends …,Freunde werden geladen …
 coop.no_open_invitations_steam_invitations,No open invitations. Steam invitations appear here.,Keine offene Einladung. Einladungen über Steam erscheinen hier.
 coop.no_open_world_found_press,No open world found. Press R to search again.,Keine offene Welt gefunden. Mit R neu suchen.
@@ -774,9 +872,12 @@ coop.no_world_found_with_this,No world found with this code.,Keine Welt mit dies
 coop.offline,offline,offline
 coop.online,ONLINE,online
 coop.open_steam_friends,Open Steam friends,Steam-Freunde öffnen
+coop.open_worlds,Open worlds,Offene Welten
 coop.open_worlds_without_a_password,Open worlds without a password. Full worlds are dimmed.,Offene Welten ohne Passwort. Volle Welten sind gedimmt.
+coop.password_empty_none,Password (empty = none),Passwort (leer = ohne)
 coop.playing_ash_full_or_private,playing Ash · full or private,spielt Ash · voll oder privat
 coop.playing_ash_world_open,playing Ash · world open,spielt Ash · Welt offen
+coop.refresh,Refresh,Aktualisieren
 coop.search_unavailable_steam_not_connected,Search unavailable (Steam not connected).,Suche nicht möglich (Steam nicht verbunden).
 coop.search_unavailable_steam_not_connected_2,Search unavailable (Steam not connected). Press R to retry.,Suche nicht möglich (Steam nicht verbunden). Mit R neu versuchen.
 coop.searching,Searching …,Suche …
@@ -785,16 +886,35 @@ coop.steam_not_connected_your_friends,Steam not connected. Your friends appear h
 coop.the_code_is_created_on,The code is created on first start.,Der Code entsteht beim ersten Start.
 coop.world_info,Players {0} / {1} · Ping {2} ms,Spieler {0} / {1} · Ping {2} ms
 coop.your_code,Your code: {0},Dein Code: {0}
+craft.amount,Amount,Menge
+craft.clear,Clear,Leeren
+craft.fuel,Fuel,Brennstoff
+craft.ingredients,Ingredients,Zutaten
 craft.queue_by_hand,Queue · by hand,Warteschlange · aus der Hand
+craft.repair_all,Repair all,Alles reparieren
 craft.search_recipe,Search recipe …,Rezept suchen …
+craft.time_0_00,Time 0:00,Zeit 0:00
 eq.backpack,Backpack,Rucksack
+eq.feet,Feet,Füße
+eq.hands,Hands,Hände
+eq.head,Head,Kopf
+eq.legs,Legs,Beine
 figv.haut_mittel,Medium,Mittel
 fire.click_fuel_to_add_a,"Click fuel to add a piece, click food to put it on the fire. Click finished food to take it out.","Klick auf Brennstoff legt ein Stück nach, Klick auf Kochgut legt es ins Feuer. Fertiges nimmt ein Klick heraus."
+fire.cook,Cook,Kochen
+fire.done,Done,Fertig
 fire.fuel_left,Fuel · burns for {0}:{1},Brennstoff · brennt noch {0}:{1}
+fire.in_the_fire,In the fire,Im Feuer
+flt.all,All,Alle
 game.new_quest_quest_has_been,"New Quest - {quest}, has been added",Neue Quest: {quest}
+grp.tools,Tools,Werkzeug
 help.buttons,Buttons,Knöpfe
+help.close,Close,Schliessen
+help.combat,Combat,Kampf
 help.page,Page {0} of {1},Seite {0} von {1}
+help.repairing,Repairing,Reparieren
 host.day,Day length,Tageslänge
+host.start,Start,Start
 hud.area,Area,Gebiet
 hud.attack_wear_wear,Attack Wear: {wear},Abnutzung je Angriff: {wear}
 hud.controls_input_bindings,"CONTROLS
@@ -807,6 +927,7 @@ hud.gamepad_system,Gamepad System,Gamepad
 hud.give_item_amount_items,"GIVE ITEM
 ({amount}) Items","GEGENSTAND GEBEN
 ({amount}) Stück"
+hud.pinned,Pinned,Angeheftet
 hud.player_stats,Player Stats,Werte
 hud.quickslots,Quickslots,Schnellleiste
 hud.root,Root,Wurzel
@@ -814,9 +935,13 @@ hud.shell,Shell,Hülle
 inv.common,Common /,Einfach /
 inv.epic,Epic /,Episch /
 inv.legendary,Legendary /,Legendär /
+inv.neck,Neck,Hals
+inv.player,Player,Spieler
 inv.player_inventory,PLAYER INVENTORY,Rucksack
 inv.rare,Rare /,Selten /
+inv.ring,Ring,Ring
 inv.search,Search …,Suchen …
+inv.shield,Shield,Schild
 inv.uncommon,Uncommon /,Ungewöhnlich /
 item.ash_apple.name,Apple,Apfel
 item.ash_bag_cloth.desc,Sturdy cloth bag. Used for storing and carrying extra items that don't fit in your pockets.,"Stabiler Stoffbeutel. Trägt, was nicht mehr in die Taschen passt."
@@ -1330,8 +1455,19 @@ item.woodenwallpillars.desc,Structural supports for wooden walls.,Stützen für 
 item.woodenwallpillars.name,Wooden Wall Pillars,Holz-Wandpfeiler
 item.workbench.desc,A crafting station used to create advanced equipment.,Eine Werkstatt für bessere Ausrüstung.
 item.workbench.name,Crafting Workbench,Werkbank
+key.buy,Buy,Kaufen
+key.cancel,Cancel,Abbrechen
 key.continue,Continue,Weiter
+key.craft,Craft,Herstellen
+key.drop,Drop,Fallenlassen
+key.no,No,Nein
+key.pin,Pin,Anheften
+key.repair,Repair,Reparieren
+key.sell,Sell,Verkaufen
+key.sort,Sort,Sortieren
+key.take_all,Take all,Alles nehmen
 key.use,Use,Benutzen
+key.yes,Yes,Ja
 keys.crouch,Crouch,Ducken
 keys.ctrl_or_c,Ctrl or C,Strg oder C
 keys.e,E,E
@@ -1347,24 +1483,45 @@ keys.space,Space,Leertaste
 keys.sprint,Sprint,Sprinten
 keys.tab,Tab,Tab
 keys.w_a_s_d,W A S D,W A S D
+lobby.camp_before_setting_out,Camp before setting out,Lager vor dem Aufbruch
 lobby.code,Code {0},Code {0}
 lobby.departing,Departing in {0},Aufbruch in {0}
 lobby.hosts_camp,Host's camp,Lager des Gastgebers
 lobby.kick_ask,Remove “{0}” from the camp?,„{0}“ aus dem Lager entfernen?
 lobby.not_ready_yet,not ready yet,noch nicht bereit
 lobby.own_world,Own world,Eigene Welt
+lobby.ready,Ready,Bereit
+lobby.remove,Remove,Entfernen
+lobby.remove_player,Remove player,Spieler entfernen
+lobby.set_out,Set out,Aufbrechen
+lobby.waiting,Waiting,Wartet
 lobby.you_are_ready,you are ready,du bist bereit
 map.a_bed_you_wake_here,A bed: you wake here after death.,Ein Bett: Hier wachst du nach dem Tod wieder auf.
 map.a_place_with_a_crest,"A place with a crest. Shelter, trade or danger.","Ein Ort mit Wappen. Hier gibt es Schutz, Handel oder Gefahr."
 map.a_player_from_your_group,A player from your group.,Ein Mitspieler aus deiner Gruppe.
 map.close_map,Close map,Karte schließen
+map.double_click,Double-click,Doppelklick
+map.drag,Drag,Ziehen
 map.enemy_camp,Enemy camp,Lager der Feinde
+map.grave,Grave,Grab
+map.legend,Legend,Legende
+map.my_markers,My markers,Eigene Marker
 map.nothing_selected,Nothing selected,Nichts gewählt
+map.pan_map,Pan map,Karte verschieben
+map.place_marker,Place marker,Marker setzen
+map.places,Places,Orte
+map.quest_objective,Quest objective,Questziel
+map.set_waypoint,Set waypoint,Ziel setzen
+map.teammates,Teammates,Mitspieler
+map.wheel,Wheel,Rad
 map.wheel_zoom_drag_move_double,Wheel: zoom · Drag: move · Double-click: marker,Rad: zoomen · Ziehen: verschieben · Doppelklick: Marker
 map.you_last_died_here_your,You last died here. Your belongings are still there.,Hier bist du zuletzt gestorben. Deine Sachen liegen noch dort.
 map.your_own_marker_it_stays,Your own marker. It stays after saving.,Dein eigener Marker. Er bleibt nach dem Speichern erhalten.
+map.zoom,Zoom,Zoomen
 me.back,Back,Zurück
 me.choose,Select,Wählen
+me.continue,Continue,Weiterspielen
+me.coop,Join co-op,Koop beitreten
 me.free,Free slot,Platz frei
 me.journal,Journal,Tagebuch
 me.load,Load,Laden
@@ -1397,6 +1554,8 @@ pause.group_count,Group · {0} of 4,Gruppe · {0} von 4
 pause.host_in_game,Host · in game,Host · im Spiel
 pause.in_game,in game,im Spiel
 pause.invite_a_friend,Invite a friend,Freund einladen
+pause.invite_friends,Invite friends,Freunde einladen
+pause.leave,Leave,Verlassen
 pause.movement_and_jumping,Movement and jumping,Laufen und Springen
 pause.only_in_a_bed_or,only in a bed or in the village,nur im Bett oder im Dorf
 pause.open_windows,Open windows,Fenster öffnen
@@ -1409,17 +1568,27 @@ pause.windows_and_keys,Windows and keys,Fenster und Tasten
 pause.you_leave_the_world_the,You leave the world; the others play on.,Du verlässt die Welt; die anderen spielen weiter.
 save.delete,Delete,Löschen
 save.delete_this_save,Delete this save?,Diesen Spielstand löschen?
+save.group,Group,Gruppe
 save.off,Off,aus
+save.playtime,Playtime,Spielzeit
+save.saved,Saved,Gespeichert
 save.saves,Saves,Spielstände
 save.test_world,Test world,Testwelt
+save.version,Version,Version
+set.autosave,Autosave,Autospeichern
 set.compass,Compass,Kompass
 set.density,HUD density,HUD-Dichte
 set.dmgnum,Damage numbers,Schadenszahlen
 set.hints,Beginner hints,Hinweise für Einsteiger
+set.hud,HUD,Anzeige
 set.lang,Language,Sprache
 set.numbers,Numbers on bars,Zahlen an den Leisten
 set.subtitles,Subtitles,Untertitel
+set.tab_access,Accessibility,Barrierefreiheit
+set.tab_audio,Audio,Ton
 set.tab_game,Game,Spiel
+set.tab_gfx,Graphics,Grafik
+set.tab_input,Controls,Steuerung
 set.textsize,Text size,Textgröße
 settings.about,About,Über
 settings.about_ash,About Ash,Über Ash
@@ -1441,6 +1610,7 @@ settings.colour_blind_mode,Colour-blind mode,Farbenblind-Modus
 settings.coming_later,Coming later.,Kommt später.
 settings.compass_at_the_top_edge,"Compass at the top edge with camp, players and objectives.","Kompass am oberen Rand mit Lager, Mitspielern und Zielen."
 settings.default,Default: {0},Standard: {0}
+settings.defaults,Defaults,Standardwerte
 settings.density_and_range_of_grass,Density and range of grass and bushes.,Dichte und Reichweite von Gras und Büschen.
 settings.description,Description,Erklärung
 settings.diamonds_when_needed,Diamonds when needed,Rauten bei Bedarf
@@ -1528,17 +1698,22 @@ settings.wind_animals_water_and_other,"Wind, animals, water and other sounds of 
 settings.window,Window,Fenster
 settings.window_mode,Window mode,Fenstermodus
 settings.world,World,Welt
+shop.add_to_basket,Add to basket,In den Korb
 shop.amount_each,{0} · each {1},{0} · je {1}
+shop.basket,Basket,Korb
 shop.coins_after,Your coins after: {0},Deine Münzen danach: {0}
 shop.complete_trade,Complete trade,Handel abschließen
+shop.how_many,How many?,Wie viele?
 shop.price_coins,{price} coins,{price} Münzen
 shop.price_coins_2,−{price} coins,−{price} Münzen
 shop.total,Total: {0} coins,Summe: {0} Münzen
+shop.total_2,Total:,Summe:
 shop.trader_place,{0} · buys and sells,{0} · kauft und verkauft
 shop.waystation_buys_and_sells,Waystation · buys and sells,Wegstation · kauft und verkauft
 shop.weight,Weight {0} / {1} kg,Gewicht {0} / {1} kg
 shop.weight_kg,Weight – / – kg,Gewicht – / – kg
 shop.you_dont_have_enough_coins,You don't have enough coins for that.,Dafür reichen deine Münzen nicht.
+shop.your_coins_after,Your coins after:,Deine Münzen danach:
 src:.338 Lapua Magnum Ammunition,.338 Lapua Magnum Ammunition,.338 Lapua Magnum Ammunition
 src:45mm NATO Ammunition,45mm NATO Ammunition,45mm NATO Ammunition
 src:9mm Ammunition,9mm Ammunition,9mm Ammunition
@@ -1850,6 +2025,14 @@ tip.only_the_host_saves_the,Only the host saves. The world keeps saving itself.,
 tip.repair_tools_and_weapons_at,"Repair tools and weapons at the workbench, anvil or tailor's bench.","Werkzeuge und Waffen reparierst du an Werkbank, Amboss oder Schneiderbank."
 tip.split_stacks_by_dragging_with,Split stacks by dragging with Shift or Alt.,Stapel teilst du mit Shift- oder Alt-Ziehen.
 tip.you_can_build_within_reach,You can build within reach of your own flag. Bedroll and campfire work anywhere.,Bauen geht im Umkreis deiner eigenen Fahne. Schlafrolle und Lagerfeuer gehen überall.
+u4a.click_an_order_to_cancel_it,Click an order to cancel it,Klick auf einen Auftrag bricht ihn ab
+u4a.damage_reduction,Damage reduction,Rüstung
+u4a.destroy,Destroy?,Zerstören?
+u4a.drop_all,Drop all,Alles fallenlassen
+u4a.life,Life,Leben
+u4a.poison,Poison,Gift
+u4a.stack_same,Stack same,Gleiche stapeln
+u4a.stamina,Stamina,Ausdauer
 ui.and_professions,and professions,und Berufe
 ui.back,Back,zurück
 ui.backpack_full_only_part_picked,"Backpack full, only part picked up","Rucksack voll, nur ein Teil aufgenommen"
@@ -1877,6 +2060,14 @@ ui.world_settings,World settings,Welt-Einstellungen
 ui.your_coins_after,Your coins after: –,Deine Münzen danach: –
 ui.your_steam_friends_are_in,"Your Steam friends are in the Steam overlay. If someone is playing Ash, join them there with “Join Game”; accept invitations to you there.","Deine Steam-Freunde siehst du im Steam-Overlay. Spielt jemand Ash, trittst du dort mit „Spiel beitreten“ bei; Einladungen an dich nimmst du dort an."
 ui.your_world_runs_as_a,Your world runs as a Steam session for up to four players. Friends join via Steam or through your invitation.,Deine Welt läuft als Steam-Sitzung für bis zu vier Spieler. Freunde treten über Steam bei oder kommen über deine Einladung.
+val.hunger,Hunger,Hunger
+val.insulation,Cold protection,Kälteschutz
+val.temp,Temperature,Temperatur
+val.thirst,Thirst,Durst
+w2.loot_store_all,Store all,Alles einlagern
 w2.trade_role,Trader,Händler
+win.coop,Co-op,Koop
+win.crafting,Crafting,Herstellen
+win.inventory,Inventory,Inventar
 win.pause,Pause,Pause
 win.skills,Skills,Fertigkeiten
