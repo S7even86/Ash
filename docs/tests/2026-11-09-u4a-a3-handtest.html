@@ -34,25 +34,28 @@ textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(
 <div class="wrap">
 <div class="kopf"><h1>Handtest U4a in A3</h1>
 <p>Stand 09.11.: alle Spiel-Fenster im Ash-Stil A3 (Rahmen, Knöpfe, Fächer, Reiter, HUD) und Englisch/Deutsch über die Zeile „Sprache“. Testkarte <code>L_AshTests</code>: Hof 7 Inventar, Hof 9 Kiste, Hof 11 Lagerfeuer, Hof 12 Werkbank und Trader. Ablauf von oben nach unten, jedes Urteil wird sofort gespeichert.</p>
-<p><span class="zaehler" id="zaehler">0 von 26 beurteilt</span> · <span id="speicher" class="hinweis">Speicher wird verbunden …</span></p></div>
+<p><span class="zaehler" id="zaehler">0 von 30 beurteilt</span> · <span id="speicher" class="hinweis">Speicher wird verbunden …</span></p></div>
 <div id="liste"></div>
 </div>
 <script>
 const P=[
 ["Sprache","Spiel starten. Settings → Game → Language auf Deutsch, dann zurück auf English.","Alle Fenster wechseln sofort die Sprache; auf Deutsch keine englischen Wörter außer Tasten (Enter, Esc). Nach einem Neustart steht die gewählte Sprache noch."],
 ["Hauptmenü","Hauptmenü ansehen, auf Englisch und auf Deutsch.","CONTINUE / WEITERSPIELEN, NEW GAME, LOAD, JOIN CO-OP, SETTINGS / EINSTELLUNGEN, QUIT. Die Zeile unter „Continue“ (Welt, Tag) in der gewählten Sprache."],
-["Hof 7","Tab drücken.","Inventar zieht von der Mitte auf (0,6 s). Vier Kästen mit Ash-Rahmen und Titel: Backpack, Nearby, Equipment, Stats. Rucksack zeigt drei Reihen, die Tastenzeile unten rechts liegt nicht im Stats-Rahmen."],
+["Hof 7","Tab drücken.","Inventar zieht von der Mitte auf (0,6 s). Vier Kästen mit Ash-Rahmen und Titel: Backpack, Nearby, Equipment, Stats. Rucksack zeigt ganze Reihen. Tastenleiste unten rechts nur Enter Use, RMB Menu, Q/E Tabs, Esc Back. Auf Deutsch passt die Knopfzeile (Ablegen, Alle ablegen …) in den Rucksack."],
+["Hof 7","Stats ansehen.","Poison 0 % bei frischem Spieler; Cold protection = Wärme der angelegten Kleidung (ohne Kleidung 0 °C)."],
 ["Hof 7","Mit der Maus über Fächer und Knöpfe fahren, ein Fach anklicken.","Nur das Fach oder der Knopf unter der Maus bekommt einen hellen Rand mit Schein; alle anderen bleiben ruhig (feiner Messing-Rand). Das gewählte Fach hat einen goldenen Rand."],
 ["Hof 7","Q und E drücken.","Reiter in Cinzel, der aktive hell mit kleiner Raute darunter; leises Blättern-Geräusch; das neue Fenster öffnet mit Animation."],
 ["Hof 7","Rechtsklick auf ein Fach, dann Destroy, dann Esc.","Menü und Rückfrage im Ash-Kasten; Esc schließt nur das Menü."],
-["Hof 9","Vor der Kiste E drücken.","Rucksack links, Kiste rechts, Rahmen-Titel = Kistenname, kein großer Kopf darüber. Knöpfe Take all (T), Store all (Shift G), Stack same (H), Sort (F)."],
-["Hof 12","Werkbank mit E öffnen.","Rahmen Recipes, Backpack, Workbench, Queue · Workbench, Recipe. Nur EIN Suchfeld oben in Recipes. Der gesperrte Herstellen-Knopf ist dunkel mit lesbarer Schrift „Not enough items“, frei ist er gold."],
+["Hof 9","Vor der Kiste E drücken.","Rucksack links, Kiste rechts, Rahmen-Titel = Kistenname. „20 slots“, drei ganze Reihen bis zu den Knöpfen. Knöpfe Take all (T), Store all (Shift G), Stack same (H), Sort (F)."],
+["Hof 9","Alten Spielstand mit gefüllter Kiste laden (vor heute gespeichert).","Kiste hat 20 Plätze, nichts vom alten Inhalt fehlt."],
+["Hof 12","Werkbank mit E öffnen.","Rahmen Recipes, Backpack, Workbench, Queue · Workbench, Recipe. Nur EIN Suchfeld. Über dem Lager „<dein Name> is working here“. Gesperrter Knopf dunkel „Not enough items“ (DE „Material fehlt“), frei gold."],
+["Hof 12","Rezept Stick (Material) wählen.","Keine Haltbarkeit; Stack und Weight in einer Zeile, Value darunter."],
 ["Hof 12","In der Mengenzeile −, +, 10, All drücken.","„−“ und „+“ gleich groß und lesbar, Amount steht nicht am Knopf an."],
 ["Hof 11","Am Lagerfeuer E drücken, Wood als Fuel, Raw Meat zum Cook.","Rucksack links, Feuer rechts (wie im Inventar). Fuel- und Cook-Fächer gleich groß; leere Arten gedimmt ohne „0“. Fleisch erscheint unter „In the fire“, später unter „Done“, ein Klick nimmt es heraus."],
 ["Hof 12","Am Trader Bertold E halten.","Buy · Basket · Sell im Ash-Stil mit Gold/Silber/Kupfer; Texte in der gewählten Sprache."],
 ["Überall","HUD oben links ansehen.","Siegel groß, Lebens- und Ausdauerlinie mit Messingsaum und Rauten-Kappen; Zahlen unter den Rauten gut lesbar."],
 ["Überall","Tab → Skills.","Drei Rahmen Power, Agility, Survivor; Zeilen Level, XP, Next level wie in den Einstellungen; Points rechts."],
-["Überall","Tab → Journal.","Links Rahmen Journal (volle Höhe) mit der Quest-Liste, rechts Rahmen Quest; schlanke Messing-Zeile „Main quest“, Knopf „Activate quest“ im Ash-Stil."],
+["Überall","Tab → Journal.","Links Rahmen Journal mit ‹ All quests ›, rechts Rahmen Quest; Belohnungen mit Siegel, Werte in Gold, „Survivor points“; Knopf „Activate quest“ im Ash-Stil. (Liste links ist noch leer, bekannter Punkt.)"],
 ["Überall","Tab → Map.","Karte und Legende im Ash-Stil, Texte in der gewählten Sprache."],
 ["Hof 7","Bauplan (B) in die Hand nehmen.","Bau-Hinweis rechts unten im HUD-Kasten, Tasten als Kästchen (R, AIM), Mengen rot wenn sie fehlen."],
 ["Überall","P → Settings, alle Reiter durchklicken, einen Wert ändern.","Zeilen, Werte und Erklärung rechts in der gewählten Sprache, auch „Default: …“/„Standard: …“."],
