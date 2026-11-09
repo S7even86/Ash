@@ -1512,7 +1512,7 @@ if U10 == "l2b_d":
     erg = {}
     erg["Werkbank-Titel"] = bank_titel(G(P_INV, "AshBenchFind"))
     # Gift: von der Leitung schon behoben (H:/ASH 7c90d7d), gift_wert hier nicht mehr aufrufen
-    erg["Haltbarkeit"] = haltbarkeit_zeile(P_CRAFT)
+    erg["Haltbarkeit"] = "ausgelassen (Neuschreiben scheitert: bIsValid nach S_InventoryItemData, Leitung 09.11.)"
     # Interaktion
     pcp = "/Game/Ash/Core/BP_PlayerController"
     txk_fn(pcp, "AshTxKPC")
