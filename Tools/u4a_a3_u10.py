@@ -1121,3 +1121,59 @@ if U10 == "chat_hinweis":
     meine.append(bp)
     kompilieren(bp)
     speichern()
+
+
+# ===================== Sprache L2b c2 (Leitung 09.11.): Nachbesserung l2b_c auf dem gespeicherten Stand (UNGEPRÜFT) =====================
+# Befund l2b_c: „Gruppenkopf 0, Kopf False“ – die Erkennung über select-Knoten griff im Editor nicht (Typ-Kennung des select anders).
+# Die Contains-Wörter in AshFoldSet waren schon übersetzt, die Köpfe nicht: Contains("Tools", "Werkzeuge") = falsch -> Gruppe 6 „Other“.
+# Jetzt über das Ziel des SetText (Getter-Name), unabhängig vom select: ToText(String) vor SetText(<Getter>) -> MakeText(ST, „src:“ + x).
+# Gegenstandsnamen/-beschreibungen ohne Deutsch (Bone, Oak Wood …) kommen über die Tabelle (u4_uebersetzung.csv, Neubau + „st“ + PO).
+def vor_settext(g, getter_ende):
+    """ToText(String)-Knoten, die SetText mit einem Ziel aus <getter_ende> speisen."""
+    infos, pins = _infos(g)
+    out = []
+    for ni in infos:
+        if not str(ni.type_id).endswith("SetText(Text)"):
+            continue
+        quellen = [_quelle(p, pins) for p in ni.input_pins]
+        if not any(q and str(q[0].type_id).endswith(getter_ende) for q in quellen):
+            continue
+        out += [q[0] for q in quellen if q and str(q[0].type_id).endswith("ToText(String)")]
+    return out
+
+
+def wort_ziel(g, getter_ende):
+    n = 0
+    for tt in vor_settext(g, getter_ende):
+        p = _pin(tt, "InString")
+        c = list(p.connected_pins)
+        aus = _st_aus(g, quelle_pin=c[0]) if c else _st_aus(g, literal=str(p.value).strip())
+        _umstecken(tt, aus)
+        n += 1
+    return n
+
+
+if U10 == "l2b_c2":
+    pc, ph = P_CRAFT, pfad("W_AshCraftHeader")
+    G = lambda bp, n: BT.get_graph(unreal.load_asset(bp), n)
+    erg = {"Gruppenkopf": wort_ziel(G(pc, "AshCRegroupNow"), "GetT")}
+    g = G(ph, "AshFoldSet")   # Kopf „+  <Gruppe>“: nur der Gruppenname (Eingang B des Append) über src:
+    kopf = 0
+    for tt in vor_settext(g, "GetT"):
+        infos, pins = _infos(g)
+        q = _quelle(_pin(tt, "InString"), pins)
+        if q and str(q[0].type_id).endswith("String|Append"):
+            b_ = _pin(q[0], "B")
+            vq = _quelle(b_, pins)
+            if not (vq and str(vq[0].type_id).endswith("ToString(Text)")):   # nicht doppelt
+                zeile(g, q[0], "B")
+                kopf += 1
+    erg["Kopf"] = kopf
+    erg["Werte"] = sum(wort_ziel(G(pc, "AshRStatsTick"), x) for x in ("GetAshRS0_L", "GetAshRS1_L", "GetAshRS2_L", "GetAshRS3_L"))
+    erg["Essen"] = sum(wort_ziel(G(pc, "AshRFoodSet"), x) for x in ("GetAshRS2_L", "GetAshRS3_L"))
+    erg["Art"] = wort_ziel(G(pc, "AshRecipeTick"), "GetAshRType")
+    print(TAG, "L2b c2", erg, "(erwartet: Gruppenkopf 1, Kopf 1, Werte 2, Essen 1, Art 1)")
+    for p in (pc, ph):
+        meine.append(p)
+        print(TAG, p.rsplit("/", 1)[1], kompilieren(p))
+    speichern()

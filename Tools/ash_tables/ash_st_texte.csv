@@ -856,6 +856,8 @@ src:Queue · {0},Queue · {0},Warteschlange · {0}
 src:Time {0},Time {0},Zeit {0}
 src:{0} missing {1},{0} missing {1},{0} fehlt {1}
 src:{0} running · Click an order to cancel it,{0} running · Click an order to cancel it,{0} laufen · Klick auf einen Auftrag bricht ihn ab
+src:Menu,Menu,Menü
+src:Tabs,Tabs,Reiter
 about.bow_arrow,Bow & Arrow,Bow & Arrow
 about.cinzel,Cinzel,Cinzel
 about.cool_bow,Cool Bow,Cool Bow
@@ -1839,43 +1841,43 @@ src:All parts,All parts,Alle Teile da
 src:Ancestral Blade,Ancestral Blade,Ancestral Blade
 src:Ancient Knowledge,Ancient Knowledge,Ancient Knowledge
 src:Anvil,Anvil,Amboss
-src:Arrow,Arrow,Arrow
-src:Ash Handle,Ash Handle,Ash Handle
-src:Ash Wood,Ash Wood,Ash Wood
+src:Arrow,Arrow,Pfeil
+src:Ash Handle,Ash Handle,Eschengriff
+src:Ash Wood,Ash Wood,Eschenholz
 src:Assassin's Hood,Assassin's Hood,Assassin's Hood
 src:Attachment,Attachment,Aufsatz
 src:Attacking,Attacking,Angreifen
 src:Autospeichern,Autospeichern,Autospeichern
-src:Axe,Axe,Axe
+src:Axe,Axe,Axt
 src:Bandana,Bandana,Bandana
 src:Bedroll,Bedroll,Bedroll
 src:Beeswax,Beeswax,Beeswax
-src:Beet,Beet,Beet
+src:Beet,Beet,Rübe
 src:Beet Seeds,Beet Seeds,Beet Seeds
-src:Bellows,Bellows,Bellows
+src:Bellows,Bellows,Blasebalg
 src:Bett,Bett,Bett
-src:Big Pot,Big Pot,Big Pot
+src:Big Pot,Big Pot,Großer Blumentopf
 src:Black Jacket,Black Jacket,Black Jacket
 src:Black Jeans,Black Jeans,Black Jeans
 src:Black Shorts,Black Shorts,Black Shorts
 "src:Blows, footsteps, tools. Takes effect immediately.","Blows, footsteps, tools. Takes effect immediately.","Schläge, Schritte, Werkzeuge. Wirkt sofort."
-src:Blue Drink,Blue Drink,Blue Drink
-src:Blue Fish,Blue Fish,Blue Fish
-src:Blue Flower Pot,Blue Flower Pot,Blue Flower Pot
-src:Blue Flowers,Blue Flowers,Blue Flowers
+src:Blue Drink,Blue Drink,Blauer Trank
+src:Blue Fish,Blue Fish,Blauer Fisch
+src:Blue Flower Pot,Blue Flower Pot,Blauer Blumentopf
+src:Blue Flowers,Blue Flowers,Blaue Blumen
 src:Blue Pants,Blue Pants,Blue Pants
 src:Blueberries,Blueberries,Blueberries
-src:Boiled Egg,Boiled Egg,Boiled Egg
-src:Bolt,Bolt,Bolt
-src:Bone,Bone,Bone
+src:Boiled Egg,Boiled Egg,Gekochtes Ei
+src:Bolt,Bolt,Bolzen
+src:Bone,Bone,Knochen
 src:Bone Arm,Bone Arm,Bone Arm
 src:Bone Crossbow,Bone Crossbow,Bone Crossbow
-src:Bone Hammer,Bone Hammer,Bone Hammer
+src:Bone Hammer,Bone Hammer,Knochenhammer
 src:Bone Leg,Bone Leg,Bone Leg
-src:Bone Polearm,Bone Polearm,Bone Polearm
+src:Bone Polearm,Bone Polearm,Knochen-Stangenwaffe
 src:Book of Knowledge,Book of Knowledge,Book of Knowledge
 src:Boots,Boots,Boots
-src:Bow,Bow,Bow
+src:Bow,Bow,Bogen
 src:Brown Mushroom,Brown Mushroom,Brown Mushroom
 src:Building,Building,Bauen
 src:Building Plan,Building Plan,Building Plan
@@ -1883,11 +1885,11 @@ src:Building part,Building part,Bauteil
 src:Building parts,Building parts,Bauteile
 src:Burgher's Jacket,Burgher's Jacket,Burgher's Jacket
 src:Burgher's Trousers,Burgher's Trousers,Burgher's Trousers
-src:Burned Meat,Burned Meat,Burned Meat
+src:Burned Meat,Burned Meat,Verbranntes Fleisch
 src:Burnt Chicken Meat,Burnt Chicken Meat,Burnt Chicken Meat
 src:Burnt Pork,Burnt Pork,Burnt Pork
 src:CRAFT,CRAFT,Herstellen
-src:Cabbage,Cabbage,Cabbage
+src:Cabbage,Cabbage,Kohl
 src:Cabbage Seeds,Cabbage Seeds,Cabbage Seeds
 "src:Camera shake on hits, jumps and landings. Takes effect immediately.","Camera shake on hits, jumps and landings. Takes effect immediately.","Wackeln der Kamera bei Treffern, Sprüngen und Landungen. Wirkt sofort."
 src:Camo Military Helmet,Camo Military Helmet,Camo Military Helmet
@@ -1902,31 +1904,31 @@ src:Chainmail Gloves,Chainmail Gloves,Chainmail Gloves
 src:Chainmail Leggings,Chainmail Leggings,Chainmail Leggings
 src:Chainmail Shirt,Chainmail Shirt,Chainmail Shirt
 src:Charcoal Kiln,Charcoal Kiln,Köhlermeiler
-src:Chicken Feeder,Chicken Feeder,Chicken Feeder
+src:Chicken Feeder,Chicken Feeder,Hühnerfutterkasten
 src:Chocolate Bar,Chocolate Bar,Chocolate Bar
-src:Clay,Clay,Clay
-src:Clay Jug,Clay Jug,Clay Jug
+src:Clay,Clay,Lehm
+src:Clay Jug,Clay Jug,Tonkrug
 src:Cloth,Cloth,Cloth
 src:Cloth Cap,Cloth Cap,Cloth Cap
 src:Cloth Shirt,Cloth Shirt,Cloth Shirt
 src:Clothing,Clothing,Kleidung
 src:Coins,Coins,Coins
 "src:Compass at the top edge with camp, players and objectives. Saved; takes effect in game with the HUD rework.","Compass at the top edge with camp, players and objectives. Saved; takes effect in game with the HUD rework.","Kompass am oberen Rand mit Lager, Mitspielern und Zielen. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau."
-src:Cooked Blue Fish,Cooked Blue Fish,Cooked Blue Fish
+src:Cooked Blue Fish,Cooked Blue Fish,Gebratener blauer Fisch
 src:Cooked Chicken Meat,Cooked Chicken Meat,Cooked Chicken Meat
-src:Cooked Meat,Cooked Meat,Cooked Meat
-src:Cooked Orange Fish,Cooked Orange Fish,Cooked Orange Fish
+src:Cooked Meat,Cooked Meat,Gebratenes Fleisch
+src:Cooked Orange Fish,Cooked Orange Fish,Gebratener oranger Fisch
 src:Cooked Pork,Cooked Pork,Cooked Pork
 src:Cooking Pot,Cooking Pot,Kochtopf
-src:Copper Hammer,Copper Hammer,Copper Hammer
-src:Copper Hatchet,Copper Hatchet,Copper Hatchet
-src:Copper Hoe,Copper Hoe,Copper Hoe
-src:Copper Ingot,Copper Ingot,Copper Ingot
-src:Copper Knife,Copper Knife,Copper Knife
-src:Copper Lump,Copper Lump,Copper Lump
-src:Copper Ore,Copper Ore,Copper Ore
-src:Copper Pickaxe,Copper Pickaxe,Copper Pickaxe
-src:Corn,Corn,Corn
+src:Copper Hammer,Copper Hammer,Kupferhammer
+src:Copper Hatchet,Copper Hatchet,Kupferbeil
+src:Copper Hoe,Copper Hoe,Kupferhacke
+src:Copper Ingot,Copper Ingot,Kupferbarren
+src:Copper Knife,Copper Knife,Kupfermesser
+src:Copper Lump,Copper Lump,Kupferklumpen
+src:Copper Ore,Copper Ore,Kupfererz
+src:Copper Pickaxe,Copper Pickaxe,Kupferspitzhacke
+src:Corn,Corn,Mais
 src:Corn Seeds,Corn Seeds,Corn Seeds
 "src:Crouch, prone, dodge","Crouch, prone, dodge","Ducken, Liegen, Ausweichen"
 "src:Ctrl or C: crouch.
@@ -1939,8 +1941,8 @@ V: switch view.","Strg oder C: ducken.
 Y: hinlegen.
 Alt: ausweichen (Rolle).
 V: Ansicht wechseln."
-src:Cupboard,Cupboard,Cupboard
-src:Curved Sword,Curved Sword,Curved Sword
+src:Cupboard,Cupboard,Schrank
+src:Curved Sword,Curved Sword,Krummschwert
 src:Damage,Damage,Schaden
 src:Dark Leather Boots,Dark Leather Boots,Dark Leather Boots
 src:Dark Leather Gloves,Dark Leather Gloves,Dark Leather Gloves
@@ -1949,7 +1951,7 @@ src:Density and range of grass and bushes. Takes effect immediately.,Density and
 src:Desert Military Helmet,Desert Military Helmet,Desert Military Helmet
 src:Desert Military Jeans,Desert Military Jeans,Desert Military Jeans
 src:Diamonds when needed: the seal glows only in danger. Always: the diamonds stay visible. Saved; takes effect in game with the HUD rework.,Diamonds when needed: the seal glows only in danger. Always: the diamonds stay visible. Saved; takes effect in game with the HUD rework.,Rauten bei Bedarf: das Siegel glimmt erst bei Gefahr. Immer: die Rauten bleiben sichtbar. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.
-src:Distilled Essence,Distilled Essence,Distilled Essence
+src:Distilled Essence,Distilled Essence,Destillierte Essenz
 src:Dorf,Dorf,Dorf
 src:Durability,Durability,Haltbarkeit
 "src:E at a station opens its crafting.
@@ -1962,54 +1964,54 @@ Orders run one after another in the queue.","E an einer Station öffnet ihr Hers
 Rezept wählen, Enter: herstellen.
 F: Rezept anheften.
 Aufträge laufen in der Reihe nacheinander."
-src:Egg,Egg,Egg
-src:Elegant Cutlass,Elegant Cutlass,Elegant Cutlass
+src:Egg,Egg,Ei
+src:Elegant Cutlass,Elegant Cutlass,Edler Säbel
 src:Extended Rifle Magazine,Extended Rifle Magazine,Extended Rifle Magazine
 src:Feather,Feather,Feather
 src:Fertilizer,Fertilizer,Fertilizer
-src:Festive Table,Festive Table,Festive Table
+src:Festive Table,Festive Table,Festtafel
 "src:Field of view behind the character, in degrees. Takes effect immediately.","Field of view behind the character, in degrees. Takes effect immediately.","Wie weit die Kamera hinter der Figur sieht, in Grad. Wirkt sofort."
 "src:Field of view in first person, in degrees. Takes effect immediately.","Field of view in first person, in degrees. Takes effect immediately.","Wie weit du in der Ich-Sicht siehst, in Grad. Wirkt sofort."
 "src:Fire, sparks, dust and other particles. Takes effect immediately.","Fire, sparks, dust and other particles. Takes effect immediately.","Feuer, Funken, Staub und andere Teilchen. Wirkt sofort."
-src:Fishing Rod,Fishing Rod,Fishing Rod
+src:Fishing Rod,Fishing Rod,Angel
 src:Flashlight,Flashlight,Flashlight
-src:Flax,Flax,Flax
-src:Flint,Flint,Flint
+src:Flax,Flax,Flachs
+src:Flint,Flint,Feuerstein
 src:Flint Arrow,Flint Arrow,Flint Arrow
 src:Fly Agaric,Fly Agaric,Fly Agaric
 src:Food,Food,Nahrung
-src:Fortified Herbal Drink,Fortified Herbal Drink,Fortified Herbal Drink
+src:Fortified Herbal Drink,Fortified Herbal Drink,Starker Kräutertrank
 src:Friends only,Friends only,Nur Freunde
 src:Fuel,Fuel,Fuel
 src:Furnace,Furnace,Ofen
 src:Gas mask,Gas mask,Gas mask
-src:Glass,Glass,Glass
+src:Glass,Glass,Glas
 src:Gold Hat,Gold Hat,Gold Hat
 src:Gold Ingot,Gold Ingot,Gold Ingot
 src:Gold Jacket,Gold Jacket,Gold Jacket
 src:Gold Plate,Gold Plate,Gold Plate
-src:Greater Healing Potion,Greater Healing Potion,Greater Healing Potion
-src:Greater Herbal Potion,Greater Herbal Potion,Greater Herbal Potion
-src:Greater Stamina Potion,Greater Stamina Potion,Greater Stamina Potion
-src:Grindstone,Grindstone,Grindstone
+src:Greater Healing Potion,Greater Healing Potion,Großer Heiltrank
+src:Greater Herbal Potion,Greater Herbal Potion,Großer Kräutertrank
+src:Greater Stamina Potion,Greater Stamina Potion,Großer Ausdauertrank
+src:Grindstone,Grindstone,Schleifstein
 src:HUD,HUD,Anzeige
-src:Hardwood Bow,Hardwood Bow,Hardwood Bow
+src:Hardwood Bow,Hardwood Bow,Hartholzbogen
 src:Hat,Hat,Hat
-src:Healing Potion,Healing Potion,Healing Potion
+src:Healing Potion,Healing Potion,Heiltrank
 src:Health,Health,Leben
-src:Heavy Crossbow,Heavy Crossbow,Heavy Crossbow
-src:Hemp,Hemp,Hemp
+src:Heavy Crossbow,Heavy Crossbow,Schwere Armbrust
+src:Hemp,Hemp,Hanf
 src:Herb Seeds,Herb Seeds,Herb Seeds
-src:Herbal Base,Herbal Base,Herbal Base
-src:Herbal Drink,Herbal Drink,Herbal Drink
-src:Herbal Tea,Herbal Tea,Herbal Tea
-src:Hide,Hide,Hide
+src:Herbal Base,Herbal Base,Kräutergrundlage
+src:Herbal Drink,Herbal Drink,Kräutertrank
+src:Herbal Tea,Herbal Tea,Kräutertee
+src:Hide,Hide,Fell
 "src:Hold E to talk to the trader.
 Buy and sell in the trader window.","Hold E to talk to the trader.
 Buy and sell in the trader window.","E gedrückt halten spricht den Händler an.
 Im Händlerfenster kaufen und verkaufen."
 src:Holographic Scope,Holographic Scope,Holographic Scope
-src:Honey,Honey,Honey
+src:Honey,Honey,Honig
 src:Honey Fungus,Honey Fungus,Honey Fungus
 src:Hoodie,Hoodie,Hoodie
 src:How far objects and shadows are drawn in the distance. Takes effect immediately.,How far objects and shadows are drawn in the distance. Takes effect immediately.,Wie weit Dinge und Schatten in der Ferne gezeichnet werden. Wirkt sofort.
@@ -2026,28 +2028,28 @@ src:In the windows,In the windows,In den Fenstern
 src:In-game display,In-game display,Anzeige im Spiel
 src:Interface language. Takes effect immediately.,Interface language. Takes effect immediately.,Sprache der Oberfläche. Wirkt sofort.
 src:Iron Arrow,Iron Arrow,Iron Arrow
-src:Iron Hammer,Iron Hammer,Iron Hammer
-src:Iron Hoe,Iron Hoe,Iron Hoe
-src:Iron Ingot,Iron Ingot,Iron Ingot
-src:Iron Knife,Iron Knife,Iron Knife
-src:Iron Lump,Iron Lump,Iron Lump
-src:Iron Ore,Iron Ore,Iron Ore
+src:Iron Hammer,Iron Hammer,Eisenhammer
+src:Iron Hoe,Iron Hoe,Eisenhacke
+src:Iron Ingot,Iron Ingot,Eisenbarren
+src:Iron Knife,Iron Knife,Eisenmesser
+src:Iron Lump,Iron Lump,Eisenklumpen
+src:Iron Ore,Iron Ore,Eisenerz
 src:Jacket,Jacket,Jacket
-src:Jar,Jar,Jar
+src:Jar,Jar,Glas mit Deckel
 src:Jeans,Jeans,Jeans
 src:Key,Key,Key
 src:Large Backpack,Large Backpack,Large Backpack
-src:Large Crop Plot,Large Crop Plot,Large Crop Plot
-src:Large Fence,Large Fence,Large Fence
+src:Large Crop Plot,Large Crop Plot,Großes Beet
+src:Large Fence,Large Fence,Hoher Zaun
 src:Large Storage Chest,Large Storage Chest,Large Storage Chest
 src:Laser,Laser,Laser
-src:Leather,Leather,Leather
-src:Leather Boots,Leather Boots,Leather Boots
+src:Leather,Leather,Leder
+src:Leather Boots,Leather Boots,Lederstiefel
 src:Leather Cap,Leather Cap,Leather Cap
-src:Leather Doublet,Leather Doublet,Leather Doublet
+src:Leather Doublet,Leather Doublet,Lederwams
 src:Leather Gloves,Leather Gloves,Leather Gloves
 src:Leather Shoes,Leather Shoes,Leather Shoes
-src:Leather Trousers,Leather Trousers,Leather Trousers
+src:Leather Trousers,Leather Trousers,Lederhose
 "src:Left mouse button: attack or use.
 Right mouse button: aim.
 R: reload.","Left mouse button: attack or use.
@@ -2065,38 +2067,38 @@ src:Lockpick,Lockpick,Lockpick
 src:M4,M4,M4
 src:MRE,MRE,MRE
 src:Machette,Machette,Machette
-src:Mannequin,Mannequin,Mannequin
+src:Mannequin,Mannequin,Kleiderpuppe
 src:Masked Assassin's Hood,Masked Assassin's Hood,Masked Assassin's Hood
 src:Mason's Bench,Mason's Bench,Steinmetzbank
 src:Material,Material,Material
-src:Meat Stew,Meat Stew,Meat Stew
-src:Medium Crop Plot,Medium Crop Plot,Medium Crop Plot
-src:Metal Axe,Metal Axe,Metal Axe
-src:Metal Door Lock,Metal Door Lock,Metal Door Lock
-src:Metal Hammer,Metal Hammer,Metal Hammer
-src:Metal Hat,Metal Hat,Metal Hat
-src:Metal Hatchet,Metal Hatchet,Metal Hatchet
-src:Metal Jacket,Metal Jacket,Metal Jacket
+src:Meat Stew,Meat Stew,Fleischeintopf
+src:Medium Crop Plot,Medium Crop Plot,Mittleres Beet
+src:Metal Axe,Metal Axe,Metallaxt
+src:Metal Door Lock,Metal Door Lock,Metall-Türschloss
+src:Metal Hammer,Metal Hammer,Metallhammer
+src:Metal Hat,Metal Hat,Metallhut
+src:Metal Hatchet,Metal Hatchet,Metallbeil
+src:Metal Jacket,Metal Jacket,Metalljacke
 src:Metal Lock,Metal Lock,Metal Lock
-src:Metal Pickaxe,Metal Pickaxe,Metal Pickaxe
-src:Metal Polearm,Metal Polearm,Metal Polearm
-src:Metal Spear,Metal Spear,Metal Spear
-src:Metal Trap,Metal Trap,Metal Trap
+src:Metal Pickaxe,Metal Pickaxe,Metallspitzhacke
+src:Metal Polearm,Metal Polearm,Metall-Stangenwaffe
+src:Metal Spear,Metal Spear,Metallspeer
+src:Metal Trap,Metal Trap,Metallfalle
 src:Military Boots,Military Boots,Military Boots
 src:Military Top,Military Top,Military Top
 src:Molotov,Molotov,Molotov
 src:Monkshood,Monkshood,Monkshood
-src:Moss,Moss,Moss
-src:Mud Pile,Mud Pile,Mud Pile
+src:Moss,Moss,Moos
+src:Mud Pile,Mud Pile,Schlammhaufen
 src:Music volume. Takes effect immediately.,Music volume. Takes effect immediately.,Lautstärke der Musik. Wirkt sofort.
 src:My marker,My marker,Eigener Marker
-src:Nettle,Nettle,Nettle
+src:Nettle,Nettle,Brennnessel
 src:Night Vission,Night Vission,Night Vission
 src:Numbers above enemies you hit. Saved; takes effect in game with the HUD rework.,Numbers above enemies you hit. Saved; takes effect in game with the HUD rework.,Zahlen über getroffenen Gegnern. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.
-src:Oak Handle,Oak Handle,Oak Handle
-src:Oak Wood,Oak Wood,Oak Wood
+src:Oak Handle,Oak Handle,Eichengriff
+src:Oak Wood,Oak Wood,Eichenholz
 src:Off,Off,Aus
-src:Orange Fish,Orange Fish,Orange Fish
+src:Orange Fish,Orange Fish,Oranger Fisch
 src:Other,Other,Sonstiges
 src:Paladin Helm,Paladin Helm,Paladin Helm
 src:Palm Leaf,Palm Leaf,Palm Leaf
@@ -2105,12 +2107,12 @@ src:Parachute,Parachute,Parachute
 src:Pepper,Pepper,Pepper
 src:Pepper Seeds,Pepper Seeds,Pepper Seeds
 src:Pickaxe,Pickaxe,Pickaxe
-src:Pig Feeder,Pig Feeder,Pig Feeder
+src:Pig Feeder,Pig Feeder,Schweinetrog
 src:Pills,Pills,Pills
-src:Pirate's Shelf,Pirate's Shelf,Pirate's Shelf
+src:Pirate's Shelf,Pirate's Shelf,Piratenregal
 src:Pistol Extended Magazine,Pistol Extended Magazine,Pistol Extended Magazine
 src:Place,Place,Ort
-src:Plant Cord,Plant Cord,Plant Cord
+src:Plant Cord,Plant Cord,Pflanzenschnur
 src:Plate Boots,Plate Boots,Plate Boots
 src:Plate Cuirass,Plate Cuirass,Plate Cuirass
 src:Plate Greaves,Plate Greaves,Plate Greaves
@@ -2141,18 +2143,18 @@ Esc: close.
 Enter: confirm.","Q und E: Reiter wechseln.
 Esc: schließen.
 Enter: bestätigen."
-src:Quench Trough,Quench Trough,Quench Trough
+src:Quench Trough,Quench Trough,Abschrecktrog
 src:REPAIR,REPAIR,Reparieren
 src:Rapier,Rapier,Rapier
 src:Raspberries,Raspberries,Raspberries
 src:Raw Blue Fish,Raw Blue Fish,Raw Blue Fish
 src:Raw Chicken Meat,Raw Chicken Meat,Raw Chicken Meat
-src:Raw Meat,Raw Meat,Raw Meat
+src:Raw Meat,Raw Meat,Rohes Fleisch
 src:Raw Pork,Raw Pork,Raw Pork
 src:Red Bandana,Red Bandana,Red Bandana
-src:Red Drink,Red Drink,Red Drink
-src:Red Flower Pot,Red Flower Pot,Red Flower Pot
-src:Red Flowers,Red Flowers,Red Flowers
+src:Red Drink,Red Drink,Roter Trank
+src:Red Flower Pot,Red Flower Pot,Roter Blumentopf
+src:Red Flowers,Red Flowers,Rote Blumen
 src:Red Mushroom,Red Mushroom,Red Mushroom
 "src:Repair at the workbench, anvil and tailor bench.
 Choose the item in the backpack, then Repair.","Repair at the workbench, anvil and tailor bench.
@@ -2166,11 +2168,11 @@ src:Rogue's Doublet (Dark),Rogue's Doublet (Dark),Rogue's Doublet (Dark)
 src:Rogue's Gloves,Rogue's Gloves,Rogue's Gloves
 src:Rogue's Hood,Rogue's Hood,Rogue's Hood
 src:Rogue's Trousers,Rogue's Trousers,Rogue's Trousers
-src:Rough Iron Sword,Rough Iron Sword,Rough Iron Sword
+src:Rough Iron Sword,Rough Iron Sword,Grobes Eisenschwert
 src:Same setting as under Game. Saved; takes effect in game with the HUD rework.,Same setting as under Game. Saved; takes effect in game with the HUD rework.,Gleiche Einstellung wie unter Spiel. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.
 src:Sand,Sand,Sand
 src:Seal Chain,Seal Chain,Seal Chain
-src:Sentry,Sentry,Sentry
+src:Sentry,Sentry,Selbstschussanlage
 src:Sharpness and range of shadows. Takes effect immediately.,Sharpness and range of shadows. Takes effect immediately.,Schärfe und Reichweite der Schatten. Wirkt sofort.
 src:Shield,Shield,Schild
 "src:Shift or Alt drag: split a stack.
@@ -2183,23 +2185,23 @@ F: sort.","Shift- oder Alt-Ziehen: Stapel teilen.
 G: ein Teil fallen lassen.
 Entf: zerstören (mit Rückfrage).
 F: sortieren."
-src:Shoes,Shoes,Shoes
-src:Short Fence,Short Fence,Short Fence
+src:Shoes,Shoes,Schuhe
+src:Short Fence,Short Fence,Niedriger Zaun
 src:Short Rogue's Boots,Short Rogue's Boots,Short Rogue's Boots
 "src:Short hints the first time, e.g. at stations. Saved; takes effect in game with the HUD rework.","Short hints the first time, e.g. at stations. Saved; takes effect in game with the HUD rework.","Kurze Hinweise beim ersten Mal, z. B. an Stationen. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau."
 src:Shorts,Shorts,Shorts
 src:ShotgunShells,ShotgunShells,ShotgunShells
-src:Shovel,Shovel,Shovel
+src:Shovel,Shovel,Schaufel
 src:Shows values like 86 / 100 next to health and stamina. Saved; takes effect in game with the HUD rework.,Shows values like 86 / 100 next to health and stamina. Saved; takes effect in game with the HUD rework.,Zeigt Werte wie 86 / 100 neben Leben und Ausdauer. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.
-src:Shredded Corn,Shredded Corn,Shredded Corn
+src:Shredded Corn,Shredded Corn,Maisschrot
 src:Silencer,Silencer,Silencer
-src:Simple Fence Gate,Simple Fence Gate,Simple Fence Gate
+src:Simple Fence Gate,Simple Fence Gate,Einfaches Zauntor
 src:Simple Repair Kit,Simple Repair Kit,Simple Repair Kit
-src:Sinew,Sinew,Sinew
+src:Sinew,Sinew,Sehne
 src:Size of text in windows and the HUD. Saved; takes effect in game with the HUD rework.,Size of text in windows and the HUD. Saved; takes effect in game with the HUD rework.,Größe der Schrift in Fenstern und Anzeigen. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.
 src:Size of the subtitles. Saved; takes effect in game with the HUD rework.,Size of the subtitles. Saved; takes effect in game with the HUD rework.,Größe der Untertitel. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.
 src:Small Backpack,Small Backpack,Small Backpack
-src:Small Crop Plot,Small Crop Plot,Small Crop Plot
+src:Small Crop Plot,Small Crop Plot,Kleines Beet
 src:Smooths jagged edges. Takes effect immediately.,Smooths jagged edges. Takes effect immediately.,Glättet treppige Kanten. Wirkt sofort.
 src:Sneakers,Sneakers,Sneakers
 src:Sniper Rifle Extended Magazine,Sniper Rifle Extended Magazine,Sniper Rifle Extended Magazine
@@ -2209,19 +2211,19 @@ src:Spare Tire,Spare Tire,Spare Tire
 src:Spear,Spear,Spear
 src:Spoken lines. Takes effect immediately.,Spoken lines. Takes effect immediately.,Gesprochene Texte. Wirkt sofort.
 src:Stack,Stack,Stapel
-src:Stamina Potion,Stamina Potion,Stamina Potion
+src:Stamina Potion,Stamina Potion,Ausdauertrank
 src:Steel Arrow,Steel Arrow,Steel Arrow
-src:Steel Hammer,Steel Hammer,Steel Hammer
-src:Steel Hatchet,Steel Hatchet,Steel Hatchet
-src:Steel Hoe,Steel Hoe,Steel Hoe
-src:Steel Ingot,Steel Ingot,Steel Ingot
-src:Steel Knife,Steel Knife,Steel Knife
-src:Steel Lump,Steel Lump,Steel Lump
-src:Steel Pickaxe,Steel Pickaxe,Steel Pickaxe
-src:Steel Shovel,Steel Shovel,Steel Shovel
-src:Steel Sword,Steel Sword,Steel Sword
-src:Stone Arched Door,Stone Arched Door,Stone Arched Door
-src:Stone Door,Stone Door,Stone Door
+src:Steel Hammer,Steel Hammer,Stahlhammer
+src:Steel Hatchet,Steel Hatchet,Stahlbeil
+src:Steel Hoe,Steel Hoe,Stahlhacke
+src:Steel Ingot,Steel Ingot,Stahlbarren
+src:Steel Knife,Steel Knife,Stahlmesser
+src:Steel Lump,Steel Lump,Stahlklumpen
+src:Steel Pickaxe,Steel Pickaxe,Stahlspitzhacke
+src:Steel Shovel,Steel Shovel,Stahlschaufel
+src:Steel Sword,Steel Sword,Stahlschwert
+src:Stone Arched Door,Stone Arched Door,Steinbogentür
+src:Stone Door,Stone Door,Steintür
 src:Stone Roof,Stone Roof,Stone Roof
 src:Sulfur,Sulfur,Sulfur
 src:Surface sharpness. Higher needs more video memory. Takes effect immediately.,Surface sharpness. Higher needs more video memory. Takes effect immediately.,Schärfe der Oberflächen. Höher braucht mehr Grafikspeicher. Wirkt sofort.
@@ -2249,12 +2251,12 @@ src:Tactical Vest,Tactical Vest,Tactical Vest
 src:Teammate,Teammate,Mitspieler
 src:The goal of your current task.,The goal of your current task.,Das Ziel deiner aktuellen Aufgabe.
 src:The most players the world can have.,The most players the world can have.,Wie viele Spieler die Welt höchstens hat.
-src:Throwing Blade,Throwing Blade,Throwing Blade
+src:Throwing Blade,Throwing Blade,Wurfklinge
 src:Tool,Tool,Werkzeug
 src:Trading,Trading,Handeln
-src:Unfired Clay Jug,Unfired Clay Jug,Unfired Clay Jug
+src:Unfired Clay Jug,Unfired Clay Jug,Ungebrannter Tonkrug
 src:Value,Value,Wert
-src:Vegetable Soup,Vegetable Soup,Vegetable Soup
+src:Vegetable Soup,Vegetable Soup,Gemüsesuppe
 src:Village,Village,Dorf
 src:Voices of players near you. Takes effect immediately.,Voices of players near you. Takes effect immediately.,Sprache der Mitspieler in deiner Nähe. Wirkt sofort.
 src:Volume of all sounds. Takes effect immediately.,Volume of all sounds. Takes effect immediately.,Lautstärke aller Klänge. Wirkt sofort.
@@ -2274,26 +2276,26 @@ src:Weapons,Weapons,Waffen
 src:Weight,Weight,Gewicht
 src:Wheat,Wheat,Wheat
 src:Wheat Seeds,Wheat Seeds,Wheat Seeds
-src:Wild Berries,Wild Berries,Wild Berries
+src:Wild Berries,Wild Berries,Wildbeeren
 "src:Wind, animals, water and other sounds of the world. Takes effect immediately.","Wind, animals, water and other sounds of the world. Takes effect immediately.","Wind, Tiere, Wasser und andere Klänge der Welt. Wirkt sofort."
 src:Winter Military Helmet,Winter Military Helmet,Winter Military Helmet
 src:Winter Military Jacket,Winter Military Jacket,Winter Military Jacket
 src:Winter Military Jeans,Winter Military Jeans,Winter Military Jeans
-src:Wooden Arrow,Wooden Arrow,Wooden Arrow
+src:Wooden Arrow,Wooden Arrow,Holzpfeil
 src:Wooden Bow,Wooden Bow,Wooden Bow
-src:Wooden Doors,Wooden Doors,Wooden Doors
-src:Wooden Garage Doors,Wooden Garage Doors,Wooden Garage Doors
-src:Wooden Garage Frame,Wooden Garage Frame,Wooden Garage Frame
-src:Wooden Plank,Wooden Plank,Wooden Plank
-src:Wooden Stick,Wooden Stick,Wooden Stick
-src:Wooden Sword,Wooden Sword,Wooden Sword
-src:Wool,Wool,Wool
+src:Wooden Doors,Wooden Doors,Holztüren
+src:Wooden Garage Doors,Wooden Garage Doors,Holztor
+src:Wooden Garage Frame,Wooden Garage Frame,Torrahmen
+src:Wooden Plank,Wooden Plank,Holzbrett
+src:Wooden Stick,Wooden Stick,Holzstock
+src:Wooden Sword,Wooden Sword,Holzschwert
+src:Wool,Wool,Wolle
 src:Wool Boots,Wool Boots,Wool Boots
 src:Wool Cap,Wool Cap,Wool Cap
-src:Wool Doublet,Wool Doublet,Wool Doublet
-src:Wool Trousers,Wool Trousers,Wool Trousers
+src:Wool Doublet,Wool Doublet,Wollwams
+src:Wool Trousers,Wool Trousers,Wollhose
 src:Worms,Worms,Worms
-src:Yarrow,Yarrow,Yarrow
+src:Yarrow,Yarrow,Schafgarbe
 src:Yellow Bandana,Yellow Bandana,Yellow Bandana
 "src:You can build within the area of your own flag.
 Bedroll and campfire work anywhere.
@@ -2357,5 +2359,3 @@ win.crafting,Crafting,Herstellen
 win.inventory,Inventory,Inventar
 win.pause,Pause,Pause
 win.skills,Skills,Fertigkeiten
-src:Menu,Menu,Menü
-src:Tabs,Tabs,Reiter
