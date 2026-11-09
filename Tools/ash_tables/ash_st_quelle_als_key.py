@@ -20,7 +20,9 @@ def bauen(zeilen):
         de_je_en.setdefault(z["SourceString"], set()).add(z["de"])
     eindeutig = {en: next(iter(de)) for en, de in de_je_en.items() if len(de) == 1 and en.strip()}
     mehrdeutig = sorted(en for en, de in de_je_en.items() if len(de) > 1)
-    neu = sprechend + [{"Key": QUELLE + en, "SourceString": en, "de": de} for en, de in sorted(eindeutig.items())]
+    alt = [z for z in zeilen if z["Key"].startswith(QUELLE)]   # vorhandene src:-Zeilen bleiben (z. B. Gegenstandsnamen des Planers)
+    da = {z["Key"] for z in alt}
+    neu = sprechend + alt + [{"Key": QUELLE + en, "SourceString": en, "de": de} for en, de in sorted(eindeutig.items()) if QUELLE + en not in da]
     return neu, mehrdeutig
 
 
@@ -29,7 +31,7 @@ def selbstpruefung():
          {"Key": "c.z", "SourceString": "Back", "de": "Zurück"}, {"Key": "src:Old", "SourceString": "Old", "de": "Alt"}]
     neu, mehr = bauen(z)
     assert mehr == ["Chest"], mehr
-    assert [r["Key"] for r in neu] == ["a.x", "b.y", "c.z", "src:Back"], neu
+    assert [r["Key"] for r in neu] == ["a.x", "b.y", "c.z", "src:Old", "src:Back"], neu
     print("Selbstprüfung grün")
 
 

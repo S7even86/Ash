@@ -4159,6 +4159,7 @@ EINST_N = [
     (0, "#", "Spiel", "", 0, ""),
     (0, "u:NewEnumerator11", "Untertitel", "An|Aus", 0, "Untertitel für Stimmen und Gespräche."),
 ] + [e for e in EINST if e[0] == 0 and e[1] in ("hinweise", "autosave")] + [
+    (0, "s:sprache", "Sprache", "English|Deutsch", 0, "Sprache der Oberfläche." + SOFORT),   # Leitung 09.11.: Englisch Quelle, Deutsch Übersetzung
     (1, "#", "Bildschirm", "", 0, ""),
 ] + [e for e in EINST if e[0] == 1 and e[1] != "#"] + [
     (1, "#", "Oberfläche", "", 0, ""),
@@ -4220,6 +4221,7 @@ def sonder_lesen():
         zweige.append((f'"cf:{e}"', f'(bind (v{e} f{e}) (Utilities|Map|Find {CTRL_MAP} "{e}"))\n        (return (select f{e} (Utilities|Array|FindItem (Variables|Default|GetWerte) (Utilities|String|ToString(Integer) (Math|Float|Round v{e}))) -1))'))
     for e, an in (("NewEnumerator11", True), ("NewEnumerator0", True), ("NewEnumerator1", True), ("NewEnumerator9", False)):
         zweige.append((f'"u:{e}"', f'(bind (v{e}u f{e}u) (Utilities|Map|Find {UI_MAP} "{e}"))\n        (return (select f{e}u (select v{e}u {0 if an else 1} {1 if an else 0}) -1))'))
+    zweige.append(('"s:sprache"', '(bind kult (Utilities|Internationalization|GetCurrentCulture))\n        (return (select (Utilities|String|StartsWith kult "de") 1 0))'))
     code = "(fn SonderLesen (Key)\n"
     tiefe = 0
     for i, (k, body) in enumerate(zweige):
@@ -4245,6 +4247,7 @@ def sonder_schreiben():
         z.append((f'"cf:{e}"', f'(Utilities|Map|Add {CTRL_MAP} "{e}" (Utilities|String|StringToFloat Wert))'))
     for e, an in (("NewEnumerator11", True), ("NewEnumerator0", True), ("NewEnumerator1", True), ("NewEnumerator9", False)):
         z.append((f'"u:{e}"', f'(Utilities|Map|Add {UI_MAP} "{e}" (== i {0 if an else 1}))'))
+    z.append(('"s:sprache"', '(Utilities|Internationalization|SetCurrentCulture (select (== i 0) "en" "de") true)'))   # speichert im Spiel (nicht im Editor)
     z.append(('"k:wackeln"', '(bind mod (Game|Player|FindCameraModifierbyClass (Game|GetPlayerCameraManager 0) "/Script/Engine.CameraModifier_CameraShake"))\n        (if (== i 0)\n          (CameraModifier|EnableModifier mod)\n          (else\n            (CameraModifier|DisableModifier mod true)))'))
     code = "(fn SonderSchreiben (Key i Wert)\n"
     tiefe = 0
@@ -8171,4 +8174,23 @@ if ABSCHNITT == "hover_sicht":
     schreiben(eg, HOVER_EG2)
     meine.append(P_HOVER)
     kompilieren(P_HOVER)
+    speichern()
+
+
+# ===================== Sprache: Zeile „Sprache“ (English|Deutsch) wirkt sofort (Leitung 09.11., S7even: erst Englisch, Deutsch über die Einstellung) =====================
+if ABSCHNITT == "sprache_zeile":
+    bp = P_SROW
+    b = unreal.load_asset(bp)
+    for gn, code in (("SonderLesen", sonder_lesen()), ("SonderSchreiben", sonder_schreiben())):
+        leeren(BT.get_graph(b, gn))
+        schreiben(BT.get_graph(b, gn), code)
+    meine.append(bp)
+    kompilieren(bp)
+    b = unreal.load_asset(P_SET)
+    cdo = unreal.get_default_object(b.generated_class())
+    for n, i in (("DTab", 0), ("DKey", 1), ("DLabel", 2), ("DWerte", 3), ("DStd", 4), ("DText", 5)):
+        cdo.set_editor_property(n, [e[i] for e in EINST_N])
+    meine.append(P_SET)
+    kompilieren(P_SET)
+    print(TAG, "Zeilen", len(cdo.get_editor_property("DKey")), "Sprache bei", list(cdo.get_editor_property("DKey")).index("s:sprache"))
     speichern()
