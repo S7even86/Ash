@@ -61,7 +61,6 @@ Altes Ash (`G:\Game`, ESRPG-Gerüst) bleibt bis M2 der Rückfall, dort wird nich
 
 ## Fragen für morgens
 Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage hier ein: Datum, Chat, Frage, gewählter Weg (CLAUDE.md „Nachtbetrieb“). Morgens beantwortet S7even die Fragen, dann kommen sie weg.
-- **09.11. 23:05, Überwacher U4b:** Den Rest von U4b (Ofen-Bild, sieben Menü-Klänge, Fensterprüfung grün, Abschluss) nachts in einem neuen Chat starten? Gewählt: nicht gestartet, weil U5 u3 gerade im Editor H:\ASH baut (nur ein Kapitel im Editor). Start-Text liegt bereit in [Übergabe](analysis/2026-11-09-uebergabe-u4b-rest.md).
 - **09.11. nachts, Überwacher U5 (gesammelt aus U5-Plan, u6-Entwurf, Probe-Plan GASP-Puppe), je mit vorläufigem Weg:**
   1. Ich-Sicht (u4) in U5 einplanen? UMPS zeigt im MetaHuman-Zweig keine Arme (Träger unsichtbar), Kopfschatten über Cast Hidden Shadow. Vorläufig: nach u5 eingeplant, gebaut erst nach Antwort.
   2. Frau (`MH_Ash_F`, F1 ist umgezogen) in U5 oder später? Vorläufig: später, eigener Abend.
