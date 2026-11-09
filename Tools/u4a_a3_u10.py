@@ -1587,6 +1587,15 @@ if U10 == "l2b_d2":
         BT.connect_pins(dann.pin_id, _pin(call, "execute").pin_id)
         BT.connect_pins(wert, _pin(call, "Wert").pin_id)
         print(TAG, "AshRS0Sicht eingehängt hinter SetText(AshRS0_V), Nachfolger", len(weiter))
+    # Nachtrag (Leitung 09.11.): Händlerposten haben seit I_POSTEN5 einen Zeilenumbruch vor „(je“ – l2b_d fand darum 0.
+    # „Weltzeile 2“ in l2b_d: dieselbe Kette in zwei Graphen von WBP_AshWorldRow, beide umgestellt (richtig so).
+    psi = pfad("W_Shop_Item")
+    for g_ in BT.list_graphs(unreal.load_asset(psi)):
+        name_strings(g_)
+    nje = kette_ueberall(psi, "{0}\n(je {1})", "shop.item_each_nl") + kette_ueberall(psi, "{0} ×{1}\n(je {2})", "shop.item_times_each_nl")
+    print(TAG, "Posten je (mit Umbruch)", nje, "(erwartet ≥1)")
+    meine.append(psi)
+    print(TAG, "W_Shop_Item", kompilieren(psi))
     meine.append(P_CRAFT)
     print(TAG, "W_Crafting", kompilieren(P_CRAFT))
     speichern()

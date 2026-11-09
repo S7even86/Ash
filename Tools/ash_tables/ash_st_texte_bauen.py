@@ -139,6 +139,8 @@ FORMATE = [  # Key, EN, DE, Argumente, Widget, Bruchstück der Append-Kette in u
  ("craft.queue_at", "Queue · {0}", "Warteschlange · {0}", "{0} Station (über src:) oder „by hand“", "W_Crafting", "fn:AshRecipeTick"),
  ("craft.queue_running", "{0} running · Click an order to cancel it", "{0} laufen · Klick auf einen Auftrag bricht ihn ab",
   "{0} Zahl der Aufträge", "W_Crafting", "fn:AshCQTick"),
+ ("shop.item_each_nl", "{0}\n(each {1})", "{0}\n(je {1})", "{0} Name ×Anzahl, {1} Stückzahl (zweite Zeile)", "W_Shop_Item", "fn:PostenAnzeigeK"),
+ ("shop.item_times_each_nl", "{0} ×{1}\n(each {2})", "{0} ×{1}\n(je {2})", "{0} Name, {1} Anzahl, {2} Stückzahl", "W_Shop_Item", "fn:PostenAnzeigeK"),
  ("inv.slots_n", "{0} slots", "{0} Fächer", "{0} Zahl der Fächer der Kiste", "W_Inventory", "fn:AshChestInfo"),
  ("inv.slots_used", "{0} of {1} slots used", "{0} von {1} Fächern belegt", "{0} belegte, {1} alle Fächer", "W_Inventory", "fn:AshChestInfo"),
 ]
