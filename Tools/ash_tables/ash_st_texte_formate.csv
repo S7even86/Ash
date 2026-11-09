@@ -36,13 +36,6 @@ save.yesterday,yesterday {0},gestern {0},{0} Uhrzeit h:mm,Spielstand-Helfer,Tool
 settings.default,Default: {0},Standard: {0},{0} Standardwert (Text der Wahl),WBP_AshSettings,Tools/u4b_menue.py:2526
 shop.amount_each,{0} · each {1},{0} · je {1},"{0} Anzahl, {1} Stückzahl je Posten",W_Shop_Item,Tools/u4b_menue.py:7822
 shop.coins_after,Your coins after: {0},Deine Münzen danach: {0},{0} Münzen nach dem Handel,W_Shop,Tools/u4b_menue.py:6151; Tools/u4b_menue.py:6721
-shop.item_each,{0} (each {1}),{0} (je {1}),"{0} Gegenstandsname (über src:), {1} Stückzahl",W_Shop_Item,Tools/u4b_menue.py fn PostenAnzeigeK
-shop.item_each_nl,"{0}
-(each {1})","{0}
-(je {1})","{0} Name ×Anzahl, {1} Stückzahl (zweite Zeile)",W_Shop_Item,Tools/u4b_menue.py fn PostenAnzeigeK
-shop.item_times_each_nl,"{0} ×{1}
-(each {2})","{0} ×{1}
-(je {2})","{0} Name, {1} Anzahl, {2} Stückzahl",W_Shop_Item,Tools/u4b_menue.py fn PostenAnzeigeK
 shop.price_coins,{price} coins,{price} Münzen,wie im Text,"?, W_Shop_Item",Tools/u4b_menue.py:3172; Tools/u4b_menue.py:6411; Tools/u4b_menue.py:6412; Tools/u4b_menue.py:6424; Tools/u4b_menue.py:6425
 shop.price_coins_2,−{price} coins,−{price} Münzen,wie im Text,W_Shop_Item,Tools/u4b_menue.py:6412; Tools/u4b_menue.py:6425
 shop.total,Total: {0} coins,Summe: {0} Münzen,{0} Betrag mit Vorzeichen,W_Shop,Tools/u4b_menue.py:6150; Tools/u4b_menue.py:6720

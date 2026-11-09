@@ -840,7 +840,6 @@ src:last {0},last {0},zuletzt {0}
 src:today {0},today {0},heute {0}
 src:unknown place,unknown place,unbekannter Ort
 src:yesterday {0},yesterday {0},gestern {0}
-src:{0} (each {1}),{0} (each {1}),{0} (je {1})
 src:{0} h {1} min,{0} h {1} min,{0} h {1} min
 src:{0} min,{0} min,{0} min
 src:{0} · {1},{0} · {1},{0} · {1}
@@ -860,14 +859,6 @@ src:Menu,Menu,Menü
 src:Tabs,Tabs,Reiter
 src:{0} of {1} slots used,{0} of {1} slots used,{0} von {1} Fächern belegt
 src:{0} slots,{0} slots,{0} Fächer
-"src:{0}
-(each {1})","{0}
-(each {1})","{0}
-(je {1})"
-"src:{0} ×{1}
-(each {2})","{0} ×{1}
-(each {2})","{0} ×{1}
-(je {2})"
 about.bow_arrow,Bow & Arrow,Bow & Arrow
 about.cinzel,Cinzel,Cinzel
 about.cool_bow,Cool Bow,Cool Bow
@@ -1772,13 +1763,6 @@ shop.basket,Basket,Korb
 shop.coins_after,Your coins after: {0},Deine Münzen danach: {0}
 shop.complete_trade,Complete trade,Handel abschließen
 shop.how_many,How many?,Wie viele?
-shop.item_each,{0} (each {1}),{0} (je {1})
-shop.item_each_nl,"{0}
-(each {1})","{0}
-(je {1})"
-shop.item_times_each_nl,"{0} ×{1}
-(each {2})","{0} ×{1}
-(je {2})"
 shop.price_coins,{price} coins,{price} Münzen
 shop.price_coins_2,−{price} coins,−{price} Münzen
 shop.total,Total: {0} coins,Summe: {0} Münzen

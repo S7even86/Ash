@@ -1859,9 +1859,6 @@ shop.weight,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format 
 shop.weight,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:7190
 shop.weight,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6489
 shop.amount_each,Bruchstücke + ToText(String),W_Shop_Item,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:7822
-shop.item_each,Bruchstücke + ToText(String),W_Shop_Item,Hilfsfunktion PostenAnzeigeK → Format Text,Tools/u4b_menue.py fn PostenAnzeigeK
-shop.item_each_nl,Bruchstücke + ToText(String),W_Shop_Item,Hilfsfunktion PostenAnzeigeK → Format Text,Tools/u4b_menue.py fn PostenAnzeigeK
-shop.item_times_each_nl,Bruchstücke + ToText(String),W_Shop_Item,Hilfsfunktion PostenAnzeigeK → Format Text,Tools/u4b_menue.py fn PostenAnzeigeK
 shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6411
 shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6412
 shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6424

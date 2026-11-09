@@ -130,7 +130,6 @@ FORMATE = [  # Key, EN, DE, Argumente, Widget, Bruchstück der Append-Kette in u
  ("save.duration_hm", "{0} h {1} min", "{0} h {1} min", "{0} Stunden, {1} Minuten", "Spielstand-Helfer", "fn:Dauer"),
  ("save.duration_m", "{0} min", "{0} min", "{0} Minuten", "Spielstand-Helfer", "fn:Dauer"),
  ("pause.last_at", "last {0}", "zuletzt {0}", "{0} Datum ohne „heute“ (DatumP)", "WBP_AshPauseMenu", "fn:ZuletztP"),
- ("shop.item_each", "{0} (each {1})", "{0} (je {1})", "{0} Gegenstandsname (über src:), {1} Stückzahl", "W_Shop_Item", "fn:PostenAnzeigeK"),
  ("map.pin_kind_dist", "{0} · {1} m", "{0} · {1} m", "{0} Art des Markers (über src:), {1} Abstand", "W_Bigmap", "fn:SeiteK"),
  ("craft.works", "{0} is working here", "{0} arbeitet hier", "{0} Spielername (AshEigenerName)", "W_Inventory", "fn:AshBenchTick"),
  # L2b c (Leitung 09.11.): Werkbank/Herstellen
@@ -139,8 +138,6 @@ FORMATE = [  # Key, EN, DE, Argumente, Widget, Bruchstück der Append-Kette in u
  ("craft.queue_at", "Queue · {0}", "Warteschlange · {0}", "{0} Station (über src:) oder „by hand“", "W_Crafting", "fn:AshRecipeTick"),
  ("craft.queue_running", "{0} running · Click an order to cancel it", "{0} laufen · Klick auf einen Auftrag bricht ihn ab",
   "{0} Zahl der Aufträge", "W_Crafting", "fn:AshCQTick"),
- ("shop.item_each_nl", "{0}\n(each {1})", "{0}\n(je {1})", "{0} Name ×Anzahl, {1} Stückzahl (zweite Zeile)", "W_Shop_Item", "fn:PostenAnzeigeK"),
- ("shop.item_times_each_nl", "{0} ×{1}\n(each {2})", "{0} ×{1}\n(je {2})", "{0} Name, {1} Anzahl, {2} Stückzahl", "W_Shop_Item", "fn:PostenAnzeigeK"),
  ("inv.slots_n", "{0} slots", "{0} Fächer", "{0} Zahl der Fächer der Kiste", "W_Inventory", "fn:AshChestInfo"),
  ("inv.slots_used", "{0} of {1} slots used", "{0} von {1} Fächern belegt", "{0} belegte, {1} alle Fächer", "W_Inventory", "fn:AshChestInfo"),
 ]
@@ -169,6 +166,9 @@ CRAFT_WORTE = [
  ("Search trash bin", "Mülltonne durchsuchen"), ("Revive", "Aufhelfen"), ("Activate", "Aktivieren"), ("Deactivate", "Deaktivieren"),
  ("Interact", "Benutzen"),
 ]
+# Bewusst entfernte Schlüssel (samt src:-Zeilen): die Stelle gibt es nicht mehr (Händlerposten heute I_POSTEN6, Leitung 09.11.)
+ENTFERNT = {"shop.item_each", "shop.item_each_nl", "shop.item_times_each_nl",
+            "src:{0} (each {1})", "src:{0}\n(each {1})", "src:{0} ×{1}\n(each {2})"}
 # Korrekturen der Leitung (09.11.), damit der nächste Bau sie nicht überschreibt
 DE_KORREKTUR = {"eq.feet": "FÜSSE", "src:Shield": "Schild", "key.drop": "Ablegen", "u4a.drop_all": "Alle ablegen",
                 "grp.tools": "Werkzeuge", "src:Tools": "Werkzeuge"}   # Gruppenkopf „Tools“ ist Mehrzahl (src:Tools für W_Crafting)
@@ -310,7 +310,7 @@ MANUELL = [  # „ToText(String) aus Variable“: (Widget, Funktion, Suchmuster 
  ("W_Bigmap", "TickK", "", "–", "", "", "Maßstab in m"),
  ("W_ItemSlot", "", "", "–", "", "", "leer bzw. Hilfsausdruck im Skript"),
  ("W_Shop", "", "", "–", "", "", "Zahlen, Vorzeichen, leerer Grund"),
- ("W_Shop_Item", "PostenAnzeigeK", '" (je "', "b", "shop.item_each", "{0} Gegenstandsname über src:, {1} Stückzahl", ""),
+ ("W_Shop_Item", "PostenAnzeigeK", '" (je "', "–", "", "", "alte Fassung (I_POSTEN/I_POSTEN3); heute I_POSTEN6 ohne „(je …)“"),
  ("W_Shop_Item", "PostenAnzeigeK", "ItemName", "c", "src:<Name>", "", C_HINWEIS + " (Gegenstandsname, alle 538 Namen vorhanden)"),
  ("W_Shop_Item", "", "", "–", "", "", "Preis, Menge, leer"),
 ]
@@ -388,7 +388,7 @@ def main():
     vorher = lesen(f"{HIER}/ash_st_texte.csv") if os.path.exists(f"{HIER}/ash_st_texte.csv") else []
     ersatz_vorher = lesen(f"{HIER}/ash_st_texte_ersatz.csv") if os.path.exists(f"{HIER}/ash_st_texte_ersatz.csv") else []
     meine = {z["key"] for z in ersatz_vorher}
-    fremd = [z for z in vorher if z["Key"] not in meine]   # Zeilen anderer Chats (frame.* der Leitung …): bleiben, wie sie sind
+    fremd = [z for z in vorher if z["Key"] not in meine and z["Key"] not in ENTFERNT]   # Zeilen anderer Chats (frame.* der Leitung …): bleiben, wie sie sind
     alt = {(z["SourceString"], z["de"]): z["Key"] for z in vorher if z["Key"] in meine and not z["Key"].startswith("src:")}
     alt_item = {z["Key"]: z for z in vorher if z["Key"] in meine}
     fremd_keys = {z["Key"] for z in fremd}
@@ -657,7 +657,7 @@ def main():
 
     # Eigene Keys des letzten Laufs, die nicht mehr entstehen (z. B. Text läuft jetzt über die PO), bleiben: sie können schon verdrahtet sein
     for k, z in alt_item.items():
-        if k not in tab:
+        if k not in tab and k not in ENTFERNT:
             tab[k] = {"Key": k, "SourceString": z["SourceString"], "de": z["de"]}
             ersatz += [e for e in ersatz_vorher if e["key"] == k]
 

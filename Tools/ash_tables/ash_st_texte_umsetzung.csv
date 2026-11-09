@@ -119,10 +119,10 @@ W_Shop_Item,FachK,SetText auf FachMenge · ToText(String),–,,,6465,"Preis, Men
 W_Shop_Item,FachK,SetText auf FachMenge · ToText(String),–,,,6467,"Preis, Menge, leer"
 W_Shop_Item,FachK,SetText auf FachMenge · ToText(String),–,,,7166,"Preis, Menge, leer"
 W_Shop_Item,FachK,SetText auf FachMenge · ToText(String),–,,,7168,"Preis, Menge, leer"
-W_Shop_Item,PostenAnzeigeK,"SetText auf ItemName · ToText(String) · "" (je """,b,shop.item_each,"{0} Gegenstandsname über src:, {1} Stückzahl",6735,
+W_Shop_Item,PostenAnzeigeK,"SetText auf ItemName · ToText(String) · "" (je """,–,,,6735,alte Fassung (I_POSTEN/I_POSTEN3); heute I_POSTEN6 ohne „(je …)“
 W_Shop_Item,PostenAnzeigeK,SetText auf ItemName · ToText(String) · ItemName,c,src:<Name>,,6737,"MakeTextfromStringTable(ST_AshUI, Concat(""src:"", x)); Liste englisch laut ash_st_texte_daten.csv (Gegenstandsname, alle 538 Namen vorhanden)"
 W_Shop_Item,PostenAnzeigeK,SetText auf TextPrice · ToText(String),–,,,6738,"Preis, Menge, leer"
-W_Shop_Item,PostenAnzeigeK,"SetText auf ItemName · ToText(String) · "" (je """,b,shop.item_each,"{0} Gegenstandsname über src:, {1} Stückzahl",7174,
+W_Shop_Item,PostenAnzeigeK,"SetText auf ItemName · ToText(String) · "" (je """,–,,,7174,alte Fassung (I_POSTEN/I_POSTEN3); heute I_POSTEN6 ohne „(je …)“
 W_Shop_Item,PostenAnzeigeK,SetText auf ItemName · ToText(String) · ItemName,c,src:<Name>,,7176,"MakeTextfromStringTable(ST_AshUI, Concat(""src:"", x)); Liste englisch laut ash_st_texte_daten.csv (Gegenstandsname, alle 538 Namen vorhanden)"
 W_Shop_Item,WahlOkK,SetText auf ItemName · ToText(String),–,,,6649,"Eigenname, bleibt"
 W_Shop_Item,nach_knoten_einhaengen,SetText auf ItemName · ToText(String),–,,,7819,"Eigenname, bleibt"
