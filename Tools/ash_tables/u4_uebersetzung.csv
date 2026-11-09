@@ -916,3 +916,32 @@ A glass bottle. Holds 8 sips.,Eine Glasflasche. Fasst 8 Schlucke.,DT_ItemData,Be
 Simple wooden club.,Einfache Holzkeule.,DT_ItemData,Beschreibung
 Your best friend in the dark. Handmade. Gives light.,"Dein bester Freund im Dunkeln. Von Hand gemacht, spendet Licht.",DT_ItemData,Beschreibung
 Simple wooden spear. An easily made melee weapon.,Einfacher Holzspeer. Eine leicht gemachte Nahkampfwaffe.,DT_ItemData,Beschreibung
+ coins, Münzen,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+ kg, kg,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+ ms, ms,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+ of , von ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+ of 4, von 4,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+ · Ping , · Ping ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+ · each , · je ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+ · buys and sells, · kauft und verkauft,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+Departing in ,Aufbruch in ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+Fuel · burns for ,Brennstoff · brennt noch ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+Code ,Code ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+Your code: ,Dein Code: ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+Your coins after: ,Deine Münzen danach: ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+Weight ,Gewicht ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+Group · ,Gruppe · ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+Host · ,Host · ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+Page ,Seite ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+Players ,Spieler ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+Default: ,Standard: ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+Total: ,Summe: ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+saved · ,gespeichert · ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+last ,zuletzt ,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen
+Remove “,„,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen; EN-Satzbau anders: Remove “{name}” from the camp?
+” from the camp?,“ aus dem Lager entfernen?,,Graph-Bruchstück: in L2 zu einem Format-Text-Muster zusammenführen; EN-Satzbau anders: Remove “{name}” from the camp?
+You don't have enough coins for that.,Dafür reichen deine Münzen nicht.,,
+The code is created on first start.,Der Code entsteht beim ersten Start.,,
+No Steam friends found.,Keine Steam-Freunde gefunden.,,
+Open worlds without a password. Full worlds are dimmed.,Offene Welten ohne Passwort. Volle Welten sind gedimmt.,,
+Test world,Testwelt,,

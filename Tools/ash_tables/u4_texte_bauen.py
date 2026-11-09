@@ -136,6 +136,11 @@ def main():
     sinn = [z for z in csv.DictReader(open(f"{HIER}/sinn_pruefung.csv", encoding="utf-8-sig")) if z["urteil"] == "ok"]
     namen = sorted({z["name"].strip() for z in sinn if z["name"].strip()})   # Gegenstandsnamen (S7even 09.11.: übersetzen), nur Sinn „ok“
     namen_ids = {z["id"] for z in sinn}
+    for z in csv.DictReader(open(f"{HIER}/u4_graph_texte.csv", encoding="utf-8", newline="")):   # Graph-Literale (u4_graph_texte_bauen.py zuerst)
+        for s in filter(None, (t.strip() for t in z["text"].split(" | "))):
+            e = zeilen.setdefault(s, {"quelle": set(), "lok": set()})
+            e["quelle"].add(z["widget"])
+            e["lok"].add("prüfen")
     for s in skript_texte():
         if s not in zeilen:
             zeilen[s] = {"quelle": {"u4b_menue.py"}, "lok": {"prüfen"}}
