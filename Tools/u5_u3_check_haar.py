@@ -71,6 +71,13 @@ def check(ch):
             errs.append(f"{ga.get_name()} Materialien={have} (Soll {want})")
         if bind is None:
             hinweise.append(f"{ga.get_name()} ohne Bindung (u2-Hülle hat keine *_Binding-Assets; Haar folgt keiner Mimik – Entscheidung Überwacher 09.11.)")
+    wimpern = [gc for gc in grooms if gc.get_editor_property("groom_asset") and "Eyelashes" in gc.get_editor_property("groom_asset").get_name()]
+    if not wimpern:
+        errs.append("keine Wimpern (Schritt 6c UpdateEyelashes)")
+    for gc in wimpern:
+        eltern = gc.get_attach_parent()
+        if eltern is None or eltern not in faces:
+            errs.append(f"Wimpern hängen nicht am Gesicht (Eltern {eltern.get_name() if eltern else None})")
     syncs = ch.get_components_by_class(unreal.LODSyncComponent)
     if not syncs:
         hinweise.append("kein LODSync (Haare wählen ihre Stufe selbst; Nachtrag Schritt 6, wenn sie auf Entfernung verschwinden)")
@@ -152,10 +159,18 @@ def tick_innen(dt):
             unreal.unregister_slate_post_tick_callback(h)
         return
     welten = unreal.EditorLevelLibrary.get_pie_worlds(False)
-    if st["t"] > 10.0 and not welten:
+    if st.get("t0") is None:                                   # warten, bis jede Welt einen eigenen Spieler hat (2 Spieler starten langsamer, 09.11.)
+        if welten and all(any(ch.is_locally_controlled() for ch in unreal.GameplayStatics.get_all_actors_of_class(w, cls)) for w in welten):
+            st["t0"] = st["t"]
+            print(f"{TAG} Welten bereit nach {st['t']:.1f} s: {len(welten)}")
+        elif st["t"] > 90.0:
+            raise RuntimeError("Welten/Spieler nach 90 s nicht bereit")
+        return
+    tz = st["t"] - st["t0"]
+    if tz > 4.0 and not welten:
         raise RuntimeError("keine PIE-Welt mehr (Play beendet?)")
     if st["phase"] == "warten":
-        if st["t"] > 6.0 and not st.get("vorher"):            # Messung VOR dem Sichtwechsel (09.11.: UMPS legt Kopfteile beim Wechsel neu an – Bindungen danach weg?)
+        if tz > 2.0 and not st.get("vorher"):            # Messung VOR dem Sichtwechsel (09.11.: UMPS legt Kopfteile beim Wechsel neu an – Bindungen danach weg?)
             st["vorher"] = True
             for w in welten:
                 for ch in unreal.GameplayStatics.get_all_actors_of_class(w, cls):
@@ -175,7 +190,7 @@ def tick_innen(dt):
                         face = next((c for c in ch.get_components_by_class(unreal.SkeletalMeshComponent) if c.get_skeletal_mesh_asset() and "FaceMesh" in c.get_skeletal_mesh_asset().get_name()), None)
                         ziel = b.get_editor_property("target_skeletal_mesh") if b else None
                         print(f"{TAG} Diagnose {ga.get_name()}: Bindung von Hand → {gc.get_editor_property('binding_asset').get_name() if gc.get_editor_property('binding_asset') else 'ABGELEHNT'} | Ziel {ziel.get_name() if ziel else None} | Gesicht {face.get_skeletal_mesh_asset().get_name() if face else None} | Eltern {gc.get_attach_parent().get_name() if gc.get_attach_parent() else None}")
-        if st["t"] > 7.0:
+        if tz > 3.0:
             w = welten[0]
             st["pawn"] = next((ch for ch in unreal.GameplayStatics.get_all_actors_of_class(w, cls) if ch.is_locally_controlled()), None)
             st["pc"] = unreal.GameplayStatics.get_player_controller(w, 0)
@@ -183,7 +198,7 @@ def tick_innen(dt):
                 st["pawn"].call_method("Set ViewMode", args=(False, True))   # Schulter-Sicht samt Kopfteilen (Namenstabelle 09.11.)
             st["phase"] = "messen"
     elif st["phase"] == "messen":
-        if st["t"] > 10.0:
+        if tz > 6.0:
             n = 0
             for w in welten:
                 for ch in unreal.GameplayStatics.get_all_actors_of_class(w, cls):

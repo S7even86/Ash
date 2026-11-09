@@ -343,10 +343,19 @@ def tick_innen(dt):
             unreal.unregister_slate_post_tick_callback(h)
         return
     welten = unreal.EditorLevelLibrary.get_pie_worlds(False)
-    if st["t"] > 13.0 and not welten:
+    if st.get("t0") is None:                                   # warten, bis jede Welt einen eigenen Spieler hat (2 Spieler: ~15–25 s, 09.11.)
+        erwartet = 2 if SCHRITT == "07" else 1
+        if len(welten) >= erwartet and all(any(ch.is_locally_controlled() for ch in unreal.GameplayStatics.get_all_actors_of_class(w, cls)) for w in welten):
+            st["t0"] = st["t"]
+            print(f"{TAG} Welten bereit nach {st['t']:.1f} s: {len(welten)}")
+        elif st["t"] > 90.0:
+            raise RuntimeError(f"Welten/Spieler nach 90 s nicht bereit ({len(welten)} Welten, erwartet {erwartet})")
+        return
+    tz = st["t"] - st["t0"]
+    if tz > 6.0 and not welten:
         raise RuntimeError("keine PIE-Welt mehr (Play beendet?)")
     if st["phase"] == "messen":
-        if st["t"] > 7.0 and not st.get("schulter"):            # UMPS startet in der Ich-Sicht (Träger unsichtbar) → für Bilder in die Schulter-Sicht
+        if tz > 3.0 and not st.get("schulter"):            # UMPS startet in der Ich-Sicht (Träger unsichtbar) → für Bilder in die Schulter-Sicht
             for w in welten:
                 for ch in unreal.GameplayStatics.get_all_actors_of_class(w, cls):
                     if ch.is_locally_controlled():
@@ -358,11 +367,11 @@ def tick_innen(dt):
                             except Exception as e:  # noqa: BLE001
                                 print(f"{TAG} Hinweis: {fn}: {str(e)[:120]}")
             st["schulter"] = True
-        if st["t"] > 10.0 and st["shots"] == 0:
+        if tz > 6.0 and st["shots"] == 0:
             for w in welten:
                 unreal.SystemLibrary.execute_console_command(w, "HighResShot 1920x1080")
             st["shots"] = len(welten)
-        if st["t"] > 13.0:
+        if tz > 9.0:
             n = 0
             for w in welten:
                 for ch in unreal.GameplayStatics.get_all_actors_of_class(w, cls):
