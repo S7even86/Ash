@@ -96,3 +96,7 @@ Schritte im Editor (Freigabe S7even 05.11.: „lass U3 den Fix jetzt bauen“). 
 5. Prüfung: `vergleich_umps_ash.py` neu laufen lassen. „Noch in“ nennt bei den Rohstoffen nur noch `BP_Recycler` und die Schrott-Teile (`Nails`, `MetalScrap`). Diese fallen mit dem UMPS-Bau weg, dafür gibt es eine Löschfrage an S7even. Dazu ein kurzes Play-Stück: Bogen schießen, Stein aufheben.
 
 Zusammen etwa 1 Stunde 30 Minuten.
+
+## Aus STAND übernommen (09.11.2026)
+
+- **U3a-Fix nach Handtest p3/p5 (05.11. nachmittags, H:\ASH e3264ca, 0ea92f9, gepusht):** Köcher und Pfeil-Geschoss suchten im Graphen noch fest `Arrow` (U3a hatte nur Standardwerte umgestellt). Jetzt `Ash_Arrow_Wood`. Lagerfeuer, Ofen, Veredeln, Beute von Wildschwein, Huhn, Zombie und Fernkämpfer, Missionsziele auf Ash-IDs, zwei Steine an Platz 2 auf `L_AshWorld`. Huhn und Schwein braten beide zu Raw Meat (10 s). Nachprüfen: p3b, p5b, p12, p13 auf der Handtest-Seite. Zwei Editor-Abstürze durch meine Skripte (veraltete Bauteil-Vorlage nach Kompilieren, fester PNG-Exporter), beide behoben. [Vergleich Rohstoffe](analysis/2026-11-05-u3a-rohstoffe-vergleich.md). **Wartet auf S7even:** Urteile auf der [Vergleichsseite UMPS gegen Ash](https://claude.ai/artifact/X3nra3wCHsEGUZz4CtH96X) (99 UMPS-Gegenstände, 42 Ash-Rohstoffe ohne Quelle; 32 Ash-Gegenstände tragen noch UMPS- oder Holz-Platzhalter-Symbol). Löschliste: `Nails`, `MetalScrap`.

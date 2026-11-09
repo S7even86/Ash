@@ -1,101 +1,126 @@
 {
-  "datum": "2026-11-08",
-  "aktuell": "Umzug auf UMPS: U4b Menüs gebaut, Handtest offen. Danach U4a-Fenster im Stil A3, dann Probe der harten Teile.",
-  "kapitel": [
-    {
-      "nr": "U1",
-      "name": "Probe",
-      "stand": "fertig"
-    },
-    {
-      "nr": "U2",
-      "name": "Aufräumen",
-      "stand": "fertig"
-    },
-    {
-      "nr": "U3a",
-      "name": "Gegenstände",
-      "stand": "fertig"
-    },
-    {
-      "nr": "M0",
-      "name": "Koop spielbar (ohne Packen)",
-      "stand": "laeuft"
-    },
-    {
-      "nr": "U4a",
-      "name": "Spiel-Fenster",
-      "stand": "fertig"
-    },
-    {
-      "nr": "U4b",
-      "name": "Menüs",
-      "stand": "laeuft"
-    },
-    {
-      "nr": "U3b",
-      "name": "Bauen Teil 1",
-      "stand": "offen"
-    },
-    {
-      "nr": "U6a",
-      "name": "Welt ohne Ställe",
-      "stand": "offen"
-    },
-    {
-      "nr": "M1",
-      "name": "Ash-Schleife",
-      "stand": "offen"
-    },
-    {
-      "nr": "U5",
-      "name": "Figur",
-      "stand": "offen"
-    },
-    {
-      "nr": "U6b",
-      "name": "Tiefe",
-      "stand": "offen"
-    },
-    {
-      "nr": "11",
-      "name": "Schaden, Nahkampf",
-      "stand": "offen"
-    },
-    {
-      "nr": "M2",
-      "name": "Gleichstand-Build",
-      "stand": "offen"
-    }
-  ],
-  "entscheiden": [
-    {
-      "id": "2026-11-08-2300-1",
-      "text": "Klettern und Überspringen (altes Kapitel 9)",
-      "grund": "Steht in keinem U-Kapitel und nicht in Phase 2. Einplanen oder nach Bedarf später?"
-    },
-    {
-      "id": "2026-11-08-2300-2",
-      "text": "Zuordnung der alten ESRPG-Kapitel 1–17 in ROADMAP.md",
-      "grund": "Lesart des Roadmap-Chats, von S7even noch nicht einzeln bestätigt."
-    }
-  ],
-  "handtests": [
-    {
-      "name": "U4b Menüs (21 Punkte)",
-      "url": "https://claude.ai/artifact/4PbY8G4N9MsVVBbjVWHzrf",
-      "stand": "offen"
-    },
-    {
-      "name": "U3a-Handtest, M0-Prüfpunkte K1, L2, L3, L4, L6",
-      "url": "https://claude.ai/artifact/22Tg94VDrmgcqcqSWRz7QT",
-      "stand": "zurückgesetzt, später"
-    }
-  ],
-  "geaendert": [
-    "ROADMAP: Phase 1 = UMPS-Schritte U1–M2 mit Stand, alte ESRPG-Kapitel und Slice-Pakete ins Archiv.",
-    "STAND: von 230 auf 53 KB; altes Ash (ESRPG) unverändert nach archiv/2026-11-08-stand-altes-ash.md.",
-    "Erledigte UMPS-Einträge von „Läuft“ nach „Fertig“ verschoben.",
-    "Prüfseiten nicht einzeln gelesen (73 Seiten)."
-  ]
+ "datum": "2026-11-09",
+ "aktuell": "Fenster im Stil A3 fertig (Handtest bestanden). U4b Menüs wartet auf den Handtest. Als Nächstes die Probe der harten Teile; daneben eigene Runden für die drei Truhen aus dem alten Ash und die restliche Übersetzung.",
+ "kapitel": [
+  {
+   "nr": "1",
+   "name": "U1 Probe",
+   "stand": "fertig"
+  },
+  {
+   "nr": "2",
+   "name": "U2 Aufräumen",
+   "stand": "fertig"
+  },
+  {
+   "nr": "3",
+   "name": "U3a Gegenstände",
+   "stand": "fertig"
+  },
+  {
+   "nr": "4",
+   "name": "M0 Koop spielbar",
+   "stand": "laeuft"
+  },
+  {
+   "nr": "5",
+   "name": "U4a Spiel-Fenster",
+   "stand": "fertig"
+  },
+  {
+   "nr": "6",
+   "name": "U4b Menüs",
+   "stand": "laeuft"
+  },
+  {
+   "nr": "7",
+   "name": "Fenster im Stil A3 nachziehen",
+   "stand": "fertig"
+  },
+  {
+   "nr": "8",
+   "name": "Probe der harten Teile",
+   "stand": "offen"
+  },
+  {
+   "nr": "9",
+   "name": "U3b Teil 1 Bauen",
+   "stand": "offen"
+  },
+  {
+   "nr": "10",
+   "name": "U6a Welt ohne Ställe",
+   "stand": "offen"
+  },
+  {
+   "nr": "11",
+   "name": "Tester-Karte füllen",
+   "stand": "offen"
+  },
+  {
+   "nr": "12",
+   "name": "M1 Ash-Schleife",
+   "stand": "offen"
+  },
+  {
+   "nr": "13",
+   "name": "U3b Teil 2 Sonderformen",
+   "stand": "offen"
+  },
+  {
+   "nr": "14",
+   "name": "U5 Figur",
+   "stand": "offen"
+  },
+  {
+   "nr": "15",
+   "name": "U6b Tiefe",
+   "stand": "offen"
+  },
+  {
+   "nr": "16",
+   "name": "Schaden und Ash-Nahkampf (im Entwurf Schritt 11)",
+   "stand": "offen"
+  },
+  {
+   "nr": "17",
+   "name": "M2 Gleichstand",
+   "stand": "offen"
+  }
+ ],
+ "entscheiden": [
+  {
+   "id": "2026-11-08-2300-1",
+   "text": "Klettern und Überspringen (altes Kapitel 9)",
+   "grund": "Steht in keinem U-Kapitel und nicht in Phase 2. Einplanen oder nach Bedarf später?"
+  },
+  {
+   "id": "2026-11-08-2300-2",
+   "text": "Zuordnung der alten ESRPG-Kapitel 1–17 in ROADMAP.md",
+   "grund": "Lesart des Roadmap-Chats, von S7even noch nicht einzeln bestätigt."
+  }
+ ],
+ "handtests": [
+  {
+   "name": "U4b Menüs (22 Punkte)",
+   "url": "https://claude.ai/artifact/4PbY8G4N9MsVVBbjVWHzrf",
+   "stand": "offen, noch keine Urteile"
+  },
+  {
+   "name": "U4a Spiel-Fenster, Punkte 23–48",
+   "url": "https://claude.ai/artifact/RX8K2QyLhPUvAp8MRy7r3Y",
+   "stand": "offen (Optik inzwischen in „Fenster im Stil A3“ abgenommen)"
+  },
+  {
+   "name": "U3a-Handtest, M0-Prüfpunkte K1, L2, L3, L4, L6",
+   "url": "https://claude.ai/artifact/22Tg94VDrmgcqcqSWRz7QT",
+   "stand": "zurückgesetzt, später"
+  }
+ ],
+ "geaendert": [
+  "Kapitel 7 „Fenster im Stil A3“ fertig: Handtest 09.11. bestanden (26 von 29 passt, 3 später).",
+  "STAND: 33 zu lange Einträge auf eine Zeile gekürzt, Einzelheiten in den Kapitel-Berichten bzw. archiv/stand-fertig.md.",
+  "STAND „Aktuelles Kapitel“ und ROADMAP „Letzte Pflege“ nachgezogen.",
+  "Prüfseiten gelesen: U4a in A3 (29 Urteile), U4b (noch keine Urteile), alte U4a-Seite (nichts Neues seit 06.11.); übrige Seiten nicht einzeln gelesen."
+ ]
 }

@@ -29,3 +29,7 @@ UMPS wird zum Ash-Kern. Jedes UMPS-Teil bekommt **ein** Urteil (behalten, umbaue
 ## Offene Fragen an S7even
 1. Welche UMPS-Teile umbauen, welche raus (Urteil in Schritt 1)?
 2. Bleibt der Cupboard als Bedingung fürs Abreißen (passt zu „Fahne zum Bauen“)?
+
+## Aus STAND übernommen (09.11.2026)
+
+- **Kapitel U1 Probe fertig (04.11., H:\ASH), [Handtest](https://claude.ai/artifact/AxkeS1nLCqGLhC75Cmq6kr) bestanden (9 von 9, nach drei Runden):** Timber Wall (House-Forge-Modell) als Gegenstand an der UMPS-Werkbank, Setzen mit UMPS-Vorschau und Einrasten bei Server und Client, Abriss gibt die Wand zurück, Speichern und Laden automatisch, Willkommens-Seite beim Play-Start weg, House Forge unter `/Game/Vendor/HouseForge_01`. Rund 4 Stunden mit Tests. **Entscheidung 0011 ist damit endgültig.** Nächstes: U2 im eigenen Chat, [Übergabe U2](analysis/2026-11-04-umps-u2-uebergabe.md). [Bericht](analysis/2026-11-04-umps-u1-bericht.md). Test-Helfer zurückgebaut (S7even), Test-Spielstand mit den Test-Wänden als `Saved/SaveGames/DefaultServerSave.sav.u1test_beiseite` umbenannt, UMPS startet mit leerer Welt. **Studio „S7 Games“** (04.11.): H:\ASH liegt jetzt im eigenen Git `s7games/Ash` (privat), große, wiederherstellbare Ordner stehen nicht darin (`H:\ASH\WIEDERHERSTELLEN.md`, House-Forge-Sicherung `H:\ASH_Sicherung\Vendor`).

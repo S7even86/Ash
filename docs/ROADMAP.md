@@ -126,7 +126,6 @@ Ziel des ganzen Spiels: eine Hauptstory von etwa 40 bis 70 Stunden, dazu Sandbox
 
 ## Letzte Pflege
 
+- 09.11.2026: Kapitel 7 (Fenster im Stil A3) fertig, Handtest bestanden; U4b wartet auf Handtest; nach S7even zwei eigene Runden vor Kapitel 8 möglich: Kisten (drei Truhen aus dem alten Ash) und Übersetzung; STAND gekürzt (33 lange Einträge in Berichte/Archiv).
 - 08.11.2026 spät: verständlicher gefasst (S7even): drei Etappen mit Bild „Auf einen Blick“, Begriffe erklärt, je Kapitel „Was danach geht“, Kapitel durchnummeriert (Etappe 1: 1–17, Slice S1–S9, danach P1.1–P1.11), Fenster A3 und Probe der harten Teile eingereiht; Klettern und Überspringen als S3 in den Slice (S7even).
 - 08.11.2026: Phase 1 auf den UMPS-Weg umgestellt (U-Schritte mit Stand, Verweis auf Entwurf Roadmap spielbar), alte ESRPG-Kapitel und Slice-Pakete ins Archiv, Zuordnung der alten Kapitel ergänzt, ESRPG-Abbau gestrichen.
-- 23.10.2026 abends: Phase 2 nach Slice-Entwurf v2 ergänzt (Pakete 9–15, Abnahme), Phase 3 nach Konzept V1 und Ist-Soll-Analyse (Stufen P1 und P2, Vision), Ziel auf zwei bis drei Stunden korrigiert.
-- 23.10.2026: Roadmap neu angelegt. Kapitel-Tabelle aus STAND.md übernommen, alte Roadmaps vom 02.10. und 08.10. nach `archiv/` verschoben.

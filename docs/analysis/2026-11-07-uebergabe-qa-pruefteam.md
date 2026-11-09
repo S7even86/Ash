@@ -26,3 +26,7 @@ CLAUDE.md, Skill unterlagen-ablage am Ende. Kein neues Bau-Kapitel nebenbei; Beh
 /qa-pruefteam
 Lies zuerst docs/analysis/2026-11-07-uebergabe-qa-pruefteam.md. Dann stell mir deine eine Frage zur Reihenfolge.
 ```
+
+## Aus STAND übernommen (09.11.2026)
+
+- **Skills vollständig und Prüf-Team-Skill (07.11. vormittags, ohne Editor):** alle 23 Skills aus gamedev-skills/awesome-gamedev-agent-skills in `.claude/skills/` (neu: rpg, game-ui-ux, audio-design, performance-optimization, unreal-blueprints, -enhanced-input, -niagara, -behavior-trees, level-design, procedural-gen, input-systems, dialogue-systems, create-game-assets, physics-tuning, shader-programming, ai-behavior-trees-utility-ai), eigener Skill `qa-pruefteam` (drei Prüfer, Beratung, sofortige Behebung), Übersicht [skills-uebersicht.md](reference/skills-uebersicht.md) und [Seite](https://claude.ai/artifact/Abwb4yzZ3ANWAX6GBcgcVr), Übergabe für den Prüf-Chat [2026-11-07-uebergabe-qa-pruefteam.md](analysis/2026-11-07-uebergabe-qa-pruefteam.md). Nächster Schritt: Prüf-Chat starten, sobald U4a-Handtest (47 Punkte) geurteilt ist.

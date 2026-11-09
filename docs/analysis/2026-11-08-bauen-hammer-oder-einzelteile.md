@@ -74,3 +74,7 @@ Hammer im Conan-Stil: Fenster oder Rad mit Gruppen, Pipette, später Rohstoffe a
 - Entscheidung von S7even: Einzelteile bleiben, Hammer oder Mittelweg.
 - Falls Hammer: Fenster oder Rad mit Gruppen? Woher kommen die Rohstoffe (nur Rucksack oder auch nahe Kisten)? Welche Teile bleiben Gegenstände?
 - Im Spiel nachprüfen, ob der UMPS-Bauplan mit Ash-Teilen läuft (Einrasten, Koop, Speichern). Bisher nur aus den Dateien gelesen.
+
+## Aus STAND übernommen (09.11.2026)
+
+- **U4b Schritt 11 (Bauanzeige am Hammer) wandert ins Bauen-Kapitel (S7even 08.11.).** Offen dort zuerst: Bauen mit dem Hammer oder über die Bauteile als Gegenstände, noch nicht entschieden. Für und Wider, UMPS-Bauplan mit Rad (Aufwerten, Reparieren, Abreißen) und Conan-Lösung (Fenster, Pipette, Rohstoffe aus Kisten) samt Tendenz: [Brainstorming 08.11.](analysis/2026-11-08-bauen-hammer-oder-einzelteile.md).

@@ -27,3 +27,7 @@ Das Streitgespräch hat ergeben: Was Ash ausmacht, ist in H:\ASH noch nicht bele
 
 ## Offene Fragen an S7even
 Keine. Entschieden 08.11.: Tor M1 nach rund 21 Bautagen ab M0, GASP vor M2.
+
+## Aus STAND übernommen (09.11.2026)
+
+- **Streitgespräch UMPS gegen ESRPG (08.11., ohne Editor):** UMPS bleibt, G:\Game bis M2 Rückfall. **Probe der harten Teile (Nahkampf, Kleidung, 1–2 T) kommt vor U4b (S7even 08.11.)**, [Übergabe](analysis/2026-11-08-uebergabe-probe-harte-teile.md). GASP kommt vor M2, Tor M1 nach rund 21 Bautagen ab M0, ohne nachträgliche Umstellungen (beides S7even 08.11.) ([Bericht](analysis/2026-11-08-umps-gegen-esrpg-streitgespraech.md)).

@@ -54,3 +54,7 @@ U4b gibt dem Spiel in H:\ASH die Ash-Menüs: Hauptmenü, Spielstände, Pause, Ei
 ```
 Kapitel U4b Menüs. Lies zuerst docs/analysis/2026-11-07-uebergabe-u4b-menues.md, dann docs/STAND.md und den Plan docs/superpowers/plans/2026-11-05-u4b-schritte.md. Starte mit Schritt 1 (Ablesen), vorher prüfen, ob Play läuft.
 ```
+
+## Aus STAND übernommen (09.11.2026)
+
+- **Übergabe U4b Menüs (07.11. abends, QA-Chat, ohne Bau):** [Übergabe](analysis/2026-11-07-uebergabe-u4b-menues.md) mit Start-Text. Startet erst, wenn die Handtests U4a und QA bestanden sind. Dabei die Orte im [QA-Handtest](https://claude.ai/artifact/T754u6UYmdt8epmpcLthxJ) mit `L_AshTests` abgeglichen: Kiste steht auf Platz 9 (nicht 7/8), Punkte ohne Ort haben jetzt einen Platz. Händler `AshT_12_Haendler` steht im Play an Platz 12, sieht aber noch wie die Paket-Figur „Joe“ aus (silbern, Paketname über dem Kopf); Aussehen und Name gehören zu U4b Schritt 10 bzw. U5.

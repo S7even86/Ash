@@ -264,3 +264,7 @@ Auftrag S7even: Tasten an allen Knöpfen, danach „alle Fenster, Funktionen, Ta
 - Waffenanzeige am Bogen (0/10, B SEMI, T Upgrade, Reload required) bleibt bis zum HUD-Umbau C8 (S7even 07.11.).
 - K (Sprechfunk, Selbstmord), H, L und Gamepad-Steuerkreuz unten sind belegt, ohne Wirkung (zu U4b mit O/K/T).
 - Gamepad: Taste rechts schließt bei offenem Rechtsklick-Menü Menü und Inventar zugleich (Paket-Verhalten, nicht geändert).
+
+## Aus STAND übernommen (09.11.2026)
+
+- **QA-Prüfung 07.11. (Prüf-Leitung, drei Prüfer, H:\ASH bis f4b0453, gepusht), [Bericht](analysis/2026-11-07-qa-pruefung.md), [Handtest](https://claude.ai/artifact/T754u6UYmdt8epmpcLthxJ) ([Liste](tests/2026-11-07-qa-handtest.md), 42 Punkte) **bestanden 08.11.**, [Entscheidungen](https://claude.ai/artifact/P9hn1nj9UcU4xN6QeDSfvT), Testkarte `L_AshTests` Platz 12 „QA“ (ed3e50e).** Handtest bestanden, offen: die Punkte unten.
