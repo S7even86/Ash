@@ -215,6 +215,7 @@ if A3 == "rahmen":
 # ===================== Aufgabe 3: Knöpfe und Tasten-Kästchen =====================
 KNOPF_ZIELE = [P_INV, P_CRAFT, f"{UI}/W_Refinery", f"{UI}/W_Inventory_ItemOptions_ActionButton"]
 HAUPT = {"ButtonCraftItem"}            # Hauptknopf (Gold, Cinzel): nur Herstellen
+KOMPAKT = {"Button_56", "AddAmount", "AshR10", "AshRAll"}
 
 
 def vorfahren(b, name):
@@ -241,8 +242,10 @@ if A3 == "knoepfe":
         knoepfe = [e[0] for e in baum(bp) if e[1] == "Button"]
         for n in knoepfe:
             st = knopf_stil(n in HAUPT)
-            if n in HAUPT:   # gesperrt („NOT ENOUGH ITEMS“) wie ein normaler Knopf, nicht gold
-                st.set_editor_property("disabled", knopf_stil(False).get_editor_property("normal"))
+            if n in HAUPT:   # gesperrt („NOT ENOUGH ITEMS“): gedämpftes Gold (40 %), die dunkle Cinzel-Schrift bleibt lesbar
+                gb = knopf_stil(True).get_editor_property("normal")   # (dunkler Grund wie normale Knöpfe ließ die Schrift verschwinden, Bild a3 09.11.)
+                gb.set_editor_property("tint_color", unreal.SlateColor(lin("#FFFFFF", 0.7)))
+                st.set_editor_property("disabled", gb)
             w_(bp, n).set_editor_property("widget_style", st)
             knopf_schein(bp, n)
         b = baum(bp)
@@ -260,8 +263,8 @@ if A3 == "knoepfe":
                 stil(w_(bp, n), font("F_AshOswald", "Regular", 13, 60), HELL)
         for n in knoepfe:   # Innenabstand 7 / 11 für Text-Knöpfe (U4a-Hülle „_H“); Filter-Knöpfe (_S) bleiben 0
             for k in kinder(bp, n + "Huelle"):
-                if k.endswith("_H"):
-                    slot(w_(bp, k), pad=(11, 7, 11, 7), h="CENTER", v="CENTER")
+                if k.endswith("_H"):   # Mengenzeile (−, +, 10, All) ist schmal: kompakter, sonst wird „−“ gestaucht (Bild a3 09.11.)
+                    slot(w_(bp, k), pad=(6, 3, 6, 3) if n in KOMPAKT else (11, 7, 11, 7), h="CENTER", v="CENTER")
         print(TAG, bp.rsplit("/", 1)[1], len(knoepfe), "Knöpfe")
         meine.append(bp)
         kompilieren(bp)

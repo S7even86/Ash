@@ -378,7 +378,7 @@ def knopf_stil(haupt):
         st.set_editor_property(k, b)
     st.set_editor_property("normal_padding", unreal.Margin(0, 0, 0, 0))
     st.set_editor_property("pressed_padding", unreal.Margin(0, 1, 0, -1))   # gedrückt 1 px nach unten
-    return st
+    return knopf_klang(st) if "knopf_klang" in globals() else st   # Klick/Überfahren-Klang bleibt bei jedem Neu-Stil (Abschnitt klaenge)
 
 
 if ABSCHNITT == "assets":
