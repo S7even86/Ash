@@ -1396,7 +1396,10 @@ def kette_ueberall(bp, de_muster, key, uebersetze=()):
 def name_strings(g):
     """ToString(Name) aus BreakSInventoryItemData -> ToString(MakeText(ST, „src:“ + Name)) (Gegenstandsname als Zeichenkette)."""
     infos, pins = _infos(g)   # einmal sammeln: der Ersatz legt selbst ein ToString(Name) an (sonst Endlosschleife)
-    ziele = [x for x in infos if str(x.type_id).endswith("ToString(Name)") and (lambda q: q and "BreakSInventoryItemData" in str(q[0].type_id))(
+    def schon(x):   # eigener Ersatz: ToString(Name) -> Append("src:", …)
+        return any(str(_pin(pins[_kp(z)][0], "A").value) == "src:" for z in _pin(x, "ReturnValue", True).connected_pins
+                   if _kp(z) in pins and str(pins[_kp(z)][0].type_id).endswith("String|Append"))
+    ziele = [x for x in infos if str(x.type_id).endswith("ToString(Name)") and not schon(x) and (lambda q: q and "BreakSInventoryItemData" in str(q[0].type_id))(
         _quelle(_pin(x, "InName"), pins))]
     for ni in ziele:
         q = list(_pin(ni, "InName").connected_pins)[0]
@@ -1590,8 +1593,7 @@ if U10 == "l2b_d2":
     # Nachtrag (Leitung 09.11.): Händlerposten haben seit I_POSTEN5 einen Zeilenumbruch vor „(je“ – l2b_d fand darum 0.
     # „Weltzeile 2“ in l2b_d: dieselbe Kette in zwei Graphen von WBP_AshWorldRow, beide umgestellt (richtig so).
     psi = pfad("W_Shop_Item")
-    for g_ in BT.list_graphs(unreal.load_asset(psi)):
-        name_strings(g_)
+    # name_strings lief schon in l2b_d (Posten Name); kein zweiter Lauf
     nje = kette_ueberall(psi, "{0}\n(je {1})", "shop.item_each_nl") + kette_ueberall(psi, "{0} ×{1}\n(je {2})", "shop.item_times_each_nl")
     print(TAG, "Posten je (mit Umbruch)", nje, "(erwartet ≥1)")
     meine.append(psi)
