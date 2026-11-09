@@ -176,7 +176,7 @@ Kein Kandidat deckt alles ab, und zwei (ACF, GASP_MP) sind zweite Gerüste, die 
 ### Fragen an S7even (eine Frage: die Urteile auf der Seite)
 Auf der Artifact-Seite je Kandidat „Ja als Quelle / Nein / Später“ und die Wahl der Mischung. Dazu die Kaufnachweise für ACF Ultimate, AGLS v2 und Action Adventure Movement sowie die Herkunft von GASP_MP (Nachweise stehen in STAND unter „Wartet auf S7even“).
 
-## Einbau-Einschätzung für das heutige H:\ASH (09.11., 18:00, offline abgelesen)
+## Einbau-Einschätzung für das heutige H:\ASH (09.11., 18:00, offline abgelesen; Stand vor der Gegenprobe, Korrekturen im Abschnitt „Gegenprobe“)
 
 ### Was die UMPS-Figur heute ist
 - `ThirdPersonCharacter`: `Character` mit CharacterMovement, Träger `SKM_Manny` auf **`SK_Mannequin` (UE5)**, Anim-Klasse `ABP_Human` (3,2 MB, UE5-Manny-Skelett), Ich-Sicht über `BPC_SPFP_PlayerComponent` + `ABP_SPFP_Manny_FirstPerson` (eigenes Arm-Modell), MetaHuman-Teile folgen über `ABP_Retarget_Metahuman` (Retarget Pose From Mesh, `RTG_metahuman`).
@@ -221,6 +221,47 @@ Nach Probe Nr. 8 und U5 u1–u3: **Probe-Tag** (Skelett A gegen B, Linked Anim G
 
 **Kleiner Weg, falls die Zeit fehlt:** `ABP_Human` behalten und nur GASP-Clips (Idle-Pausen, Drehungen, Schleichen, Rutschen, Landungen) in die vorhandenen Zustände legen: 1–2 Tage, etwa ein Drittel des Gefühls, kein Traversal.
 
+## Gegenprobe durch zwei unabhängige Prüfer (09.11., 18:45; Auftrag S7even)
+
+Beide Prüfer haben nur gelesen (Skelett-Knochen, Namens-Tabellen und Verweise aus den `.uasset`-Dateien geparst, Logs, Fab-Export), keinen Editor gestartet. Volltexte: [Gegenprobe A: MetaHuman und Animationen](2026-11-09-bewegung-gegenprobe-a.md), [Gegenprobe B: Gesamtbericht](2026-11-09-bewegung-gegenprobe-b.md). Von 26 Stichproben stimmen 20, zwei sind falsch, vier ungenau. Die Richtung der Empfehlung hält, die Nahtstellen-Analyse der Einbau-Einschätzung nicht in allen Teilen. **Die Korrekturen unten gelten; die Einbau-Einschätzung oben ist der Stand vor der Gegenprobe.**
+
+### Was falsch oder zu optimistisch war
+| Behauptung oben | Befund der Prüfer | Folge |
+|---|---|---|
+| Weg A: UEFN-Mannequin als kompatibles Skelett, „kleine Fußfehler“ | Skelette geparst: UMPS-Manny 161 Knochen, UEFN 91 (87 gemeinsam, 74 Twist-Helfer nur Manny). **Bindepose weicht im Mittel 10,4° ab, Hände 25°, Finger 20–28°, `spine_01` 18°**, Becken 2,8 cm tiefer. Kein Skelett trägt einen Kompatibel-Eintrag; Epic selbst nutzt für Manny den IK-Umrechner `RTG_UEFN_to_UE5_Mannequin`. | **Weg A entfällt.** Griffe und Hände würden sichtbar brechen. |
+| Weg B: „rund 50 UMPS-Montagen umrechnen, 1 Tag“ | Am Träger hängen **171 Assets** (120 Sequenzen, 40 Montagen, 7 Blendspaces, 4 ABP) plus Sockel, virtuelle Knochen, Fuß-Control-Rig, Ich-Sicht-ABP und die MetaHuman-Kette; ein Umrechner UE5→UEFN existiert nicht. | Weg B = 3–4 Tage und Handtest aller Griffe; nur letzter Rückfall. |
+| „Mover wird nicht gebraucht“ | `SandboxCharacter_CMC_ABP` importiert `/Script/Mover` und `/Script/MovieSceneAnimMixer`, `AC_TraversalLogic` ebenfalls Mover. | Plugins Mover, NetworkPrediction, MovieSceneAnimMixer, DrawDebugLibrary müssen an (Mover-Pawn bleibt ungenutzt); dazu 27 `DDCvar`-Konsolenvariablen und PoseSearch-Einstellungen aus GASPs `DefaultEngine.ini`. |
+| MetaHuman-Kette „`RTG_metahuman`“ | Kette ist `BFL_Metahuman` → `ABP_Retarget_Metahuman` → **`RTG_UE5Manny_Metahuman`** (Quelle `SKM_Manny`, Retarget-Pose Oskar `m_tal_nrw`). Körpermesh der Figur ist `SKM_Manny_Simple`. | Name korrigiert; Kette bleibt bei Weg C und D unverändert. |
+| „`MH_Ash_M` ersetzt Oskar, Kette unverändert“ | `SKM_MH_Ash_M_BodyMesh` hängt am **Plugin-Skelett** `/MetaHumanCharacter/…/metahuman_base_skel` (Creator-Körper, kein fester Körpertyp); Oskar am `/Game/MetaHumans/Common/…`-Skelett (gleiche 354 Knochen, anderes Asset). Plugin `MetaHumanCharacter` ist in H:\ASH **nicht aktiv**. | U5 u2/u3: Plugin einschalten oder Körper umhängen, Retarget-Pose am Creator-Körper prüfen (Becken 86 cm, Fußballen, Mittelhand). An die Leitung gemeldet. |
+| „Linked Anim Graph in `ABP_Human`“ | Braucht gleiches Skelett (also A oder B); Notifies der GASP-Clips und `AC_TraversalLogic` rufen `BPI_SandboxCharacter_ABP` auf der besitzenden Anim-Instanz und liefen ins Leere; das Pawn-Interface hat 11 Funktionen, die Struktur 19 Felder, deren Berechnung in `SandboxCharacter_CMC` steckt (rund 1 Tag Portierung). | Statt Linked Graph die **Puppe** (unten). |
+| Koop GASP „✓ belegt“ | Belegt ist nur der **Mover-Pawn**; die empfohlene CMC-Variante lief heute nicht im Koop. Die Probe vom 11.10. hat Koop mit Puppe und MetaHuman bestanden. | Koop der CMC-Puppe im Probe-Tag messen; Matrix korrigiert. |
+| AAMS „Motion-Matching-Clips auf UEFN“ | AAMS liefert GASP-Clips (905 `M_Neutral_*`), 55 Datenbanken und Schema **auf `SK_Mannequin` (UE5-Manny)**. | AAMS beweist, dass GASP-Clips auf den UMPS-Träger umgerechnet werden können (Weg C). |
+| Zahlen GASP 2050/143 | 2008 Sequenzen, 137 Montagen (Dateinamen); GASP_MP 16 statt 15 kaputte Blueprints; AGLS ist echtes C++ (302 cpp-Dateien). | Größenordnung stimmt; Matrix korrigiert. |
+| Fehlende Lehren vom 11.10. | T-Pose bis zum ersten Update, Bein-Kette bis Fußballen, Tick-Reihenfolge (`AddTickPrerequisiteComponent`, sonst 90° verdreht), Drehrate 540°/s, Fußschritt-Brücke (eine Elternklasse statt 2000 Clips), Enum-Konflikte `E_Stance`/`E_MovementMode`, Root-Motion-Op auf `root`, `_MH1`-Falle. | In den Probe-Tag und Schritt 2 aufgenommen. |
+| Matrix | AAMS Rutschen „–“ → ✓ 11 (Slide 4 + SlopeSlide 7); AAMS Leitern „–“ → ✓ 14; GASP Koop → (✓) nur Mover-Pawn; AGLS C++; GASP Lizenz Personal + KI-Kennzeichen; ACF mit Combat-Master-Hinweis. | Matrix berichtigt (Anhang und Seite). |
+
+### Berichtigte Empfehlung für den Einbau
+**Weg D „Puppe“ (Prüfer A) als Hauptweg:** eine unsichtbare `SKM_UEFN_Mannequin`-Komponente an `ThirdPersonCharacter` trägt das **unveränderte** `SandboxCharacter_CMC_ABP` (Chooser, Notifies, Traversal bleiben intern); `ThirdPersonCharacter` bekommt `BPI_SandboxCharacter_Pawn` (19 Felder, Logik aus `SandboxCharacter_CMC` portiert), MotionWarping und `AC_TraversalLogic` als Bauteile; `ABP_Human` holt vor seinen Zustandsautomaten die Bodenbewegung per `RetargetPoseFromMesh` von der Puppe mit Epics fertigem `RTG_UEFN_to_UE5_Mannequin`; Swimming, Prone, Leiter, Gleiten, Fahrzeug, Ragdoll, Overlay, Hand-IK, Slots und Ich-Sicht bleiben wie heute; der MetaHuman folgt wie heute über `RTG_UE5Manny_Metahuman`. **Null umgerechnete Animationen** (weder UMPS 171 noch GASP 2008), Epics eigenes Muster (`BP_Manny`), am 11.10. im Koop bestanden. Preis: zweite Laufzeit-Umrechnung je Spielerfigur (NPCs nicht betroffen), Tick-Reihenfolge Puppe → Träger → MetaHuman.
+
+**Weg C (Prüfer B) als Alternative:** GASP-Clips einmalig per Skript mit `RTG_UEFN_to_UE5_Mannequin` auf `SK_Mannequin` umrechnen und 155 Datenbanken + 33 Schemata neu bauen (1,5–2,5 Tage, so hat es AAMS gemacht); dann läuft das GASP-ABP direkt am Träger ohne Puppe und ohne zweite Umrechnung. Widerspricht aber dem Wunsch, wenig umzurechnen (2008 Clips, Hand-Artefakte möglich), und braucht die `_MH1`- und Root-Motion-Regeln.
+
+**Wege A und B entfallen.** Entscheidung D gegen C im **Probe-Tag** (Puppe im Koop mit zwei Fenstern, Bildrate mit zwei Umrechnungen, Chooser nur mit Interface, Drehlogik gegen UMPS-Kamera).
+
+### Berichtigter Plan und Aufwand
+| Schritt | Änderung gegenüber oben |
+|---|---|
+| 0 | wie oben; **zusätzlich** Plugin `MetaHumanCharacter` in H:\ASH oder Körper auf das Common-Skelett umhängen, Retarget-Pose am Creator-Körper prüfen |
+| 1 | Plugins: PoseSearch, Chooser, MotionWarping, AnimationWarping, AnimationLocomotionLibrary, BlendStack, CurveExpression, **Mover, NetworkPrediction, MovieSceneAnimMixer, DrawDebugLibrary**; 27 `DDCvar`-Variablen und PoseSearch-Einstellungen übernehmen; Enum-Konflikte `E_MovementMode`/`E_Stance` vorab umbenennen |
+| Probe-Tag | neu: D gegen C, Koop mit CMC-Puppe messen, Bildrate, T-Pose/Tick-Reihenfolge, Drehrate; Ausstieg möglich |
+| 2 | Puppe statt Linked Graph; Interface mit 19 Feldern portieren; Fußschritt-Brücke; 2–3 Tage |
+| 3 | Traversal-Kantendaten für 197 Bauteile: Skript für Quaderteile, Rest Hand; 1–2 Tage |
+| 4 | Koop-Messung bleibt (CMC noch nicht belegt) |
+| 5 | **Lizenz-Tor vor AAMS**: Kaufnachweis, sonst Klettern eigenes Kapitel; 4–6 statt 3–4 Tage |
+| Summe | **11–15 Bautage** nach Schritt 0 (9–12 nur bei glattem Probe-Tag) |
+
+### Was die Prüfer bestätigt haben
+Zahlen der Pose-Search-Datenbanken und Chooser aller Pakete, UMPS-Animationsbestand 171/69/29, Bauteile und Größen der Figuren, alle Log-Aussagen der Play-Läufe, Lizenzlage (GASP im Fab-Export, ACF/AAMS/AGLS nicht), Chooser-Bindung an `SandboxCharacter_CMC_ABP`, UEFN-Knochen als Teilmenge der Manny-Knochen, das Nein zu ACF, AGLS und GASP_MP als Grundlage, AAMS als bester Zusatz (eher unterbewertet: Motion Matching auf dem UMPS-Skelett, Rutschen, Leitern). NPCs nutzen `ABP_AIHuman`, `ABP_Zombie` usw., nicht `ABP_Human`; die NPC-Leistung bleibt unberührt.
+
 ## Lizenz und Herkunft (für `docs/reference/lager-lizenzen.md`)
 - Combat Master Combat Anims Bundle: laut Lizenzliste (Nachtrag 25.10.) ohne Kaufnachweis, vor Verwendung klären.
 - GASP: Epic, kostenlos, Standardlizenz, Kennzeichen „Verwendung mit KI zulässig: Nein“ (Gedächtnis gasp). Herkunft der MP-/Mutable-Fassung in Runde 4 prüfen.
@@ -236,11 +277,11 @@ Nach Probe Nr. 8 und U5 u1–u3: **Probe-Tag** (Skelett A gegen B, Linked Anim G
 | Starts, Stopps, Drehungen, Lehnen | ✓ | (✓) | (✓) | ✓ | ✓ |
 | Ducken, Schleichen | ✓ 478 | ✓ 244 | ✓ 272 | ✓ 320 + Stealth | ✓ 283 |
 | Springen, Fallen, Landen | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Rutschen | ✓ 40 | – | – | (✓) Fallschaden/Rutsch | ✓ 40 |
+| Rutschen | ✓ 40 | ✓ 11 | – | (✓) Fallschaden/Rutsch | ✓ 40 |
 | Rolle, Ausweichen | – (nur Landerolle) | (✓) 8 | ✓ 14 + 5 Montagen | ✓ 19 | – |
 | Traversal: Vault, Hurdle, Mantle | ✓ 79 | ✓ | ✓ | ✓ | ✓ 78 |
 | Klettern an Kanten, freies Hängen | – | ✓ 159 | ✓ 57 + 25 | ✓ 269 (+ Pickel) | – |
-| Leitern | – | – | ✓ | ✓ | – |
+| Leitern | – | ✓ 14 | ✓ | ✓ | – |
 | Seile, Balken, Wandlauf | – | ✓ | – | – | – |
 | Schwimmen, Tauchen | – | ✓ 21 | (✓) 6 | ✓ 16 | – |
 | Reiten | – | – | ✓ Pferd, Wyvern | – | – |
@@ -255,18 +296,18 @@ Nach Probe Nr. 8 und U5 u1–u3: **Probe-Tag** (Skelett A gegen B, Linked Anim G
 | Schusswaffen | – | – | ✓ | ✓ Gewehr | ✓ modular |
 | Smart Objects, Sitzen | ✓ | (✓) Plattenspieler | – | (✓) Türen, Hebel | ✓ |
 | Fahrzeuge, Boot | – | – | ✓ | (✓) Pickup | – |
-| Koop: Bewegung repliziert | ✓ belegt | ✓ belegt | ✓ belegt | – Einzelspieler | (✓) angelegt, 5.8 nicht prüfbar |
+| Koop: Bewegung repliziert | (✓) belegt nur mit Mover-Pawn, CMC offen | ✓ belegt | ✓ belegt | – Einzelspieler | (✓) angelegt, 5.8 nicht prüfbar |
 | Lobby, Sitzungen, Steam | – | – | – | – | ✓ |
 | Inventar, Ausrüstung | – | – | ✓ eigenes | (✓) Gegenstände | ✓ eigenes |
 | Speichern | – | (✓) einfach | ✓ eigenes System | – | – |
 | Bausystem, Quests, Dialoge, KI | – (NPC-Patrouille) | – | ✓ alles | (✓) KI | (✓) KI-Controller |
 | MetaHuman-Beispiel | ✓ Kellan (Laufzeit) | ✓ modular | (✓) nur NPC | (✓) verschmolzen | ✓ Mutable |
-| Träger-Skelett | UEFN-Mannequin | UE5-Manny | UEFN-Mannequin | UE4-Mannequin | UEFN-Mannequin |
+| Träger-Skelett | UEFN-Mannequin | UE5-Manny (auch die MM-Clips) | UEFN-Mannequin | UE4-Mannequin | UEFN-Mannequin |
 | Bewegungs-Technik | Mover 2.0 oder CMC | CMC | CMC (ACF-Unterklasse) | CMC | Mover 2.0 |
-| Blueprint oder C++ | Blueprint | Blueprint | C++ (62 Module) | Blueprint + C++-Knoten | Blueprint |
+| Blueprint oder C++ | Blueprint | Blueprint | C++ (62 Module) | Blueprint + C++-Plugins (302 cpp) | Blueprint |
 | Läuft in 5.8 | ✓ | ✓ | (✓) UI-Fehler | ✓ | – 15 Blueprints kaputt |
-| Lizenz | Epic, frei | Fab, Nachweis offen | Fab, Nachweis offen | Patreon, Nachweis offen | Herkunft unklar |
-| Umfang: Clips / Datenbanken | 2050 / 155 | 1294 / 55 | 1417 + 502 / 55 | 2912 / 275 | 1637 / 154 |
+| Lizenz | Epic, frei (Personal), KI-Kennzeichen | Fab, Nachweis offen | Fab, Nachweis offen; Combat Master offen | Patreon, Nachweis offen | Herkunft unklar |
+| Umfang: Clips / Datenbanken | 2008 / 155 | 1294 / 55 | 1417 + 502 / 55 | 2912 / 275 | 1637 / 154 |
 | Passt zu UMPS als Grundlage | ✓ Fortbewegung | ✓ Zusatz-Bauteile | – zweites Gerüst | – | – zweites Gerüst |
 
 ### Einzelheiten je Paket
