@@ -7956,3 +7956,167 @@ if ABSCHNITT == "feuer_bild":
     meine.append(bp)
     kompilieren(bp)
     speichern()
+
+
+
+# ===================== Sieben Menü-Klänge (S7even 08.11., Übergabe U4b-Rest Punkt 2; Assets /Game/Ash/Audio/UI, Klasse SC_Effects) =====================
+# Klick/Überfahren: Klang im Button-Stil (Slate spielt ihn selbst) für alle Knöpfe unter /Game/Ash/UI; Menüeinträge und Einstellungszeilen
+# beim Wechsel der Wahl; Öffnen/Schließen am Fenster-Ring (W_HUD ToggleInventoryHUD), an Pause-/Lobby-Unterfenstern und am Fensterkasten;
+# Reiter bei Q/E und ReiterZeigen; Kauf/Fehler beim Handel abschließen; Fehler auch beim Bestätigen eines gedimmten Menüeintrags.
+TON = {k: f"/Game/Ash/Audio/UI/SFX_AshUI_{k}.SFX_AshUI_{k}" for k in ("Open", "Close", "Click", "Hover", "Buy", "Error", "Tab")}
+
+
+def SPIEL(k):
+    return f'(Audio|PlaySound2D "{TON[k]}" 1.0 1.0)'
+
+
+def ton_fn(b, name, code, params=()):
+    g = graph_neu(b, name, params)
+    BT.compile_blueprint(b, True)
+    schreiben(g, code)
+
+
+def ton_einhaengen(g, ist_ziel, fn, pins=()):
+    """Wie nach_knoten_einhaengen für genau einen Zielknoten; verbindet zusätzlich Ausgänge des Ziels mit Eingängen von fn (pins)."""
+    infos = BT.get_node_infos(BT.find_nodes(g, ""))
+    for n in infos:   # falscher Aufruf aus einem früheren Lauf (Funktion eines anderen Bausteins) -> weg
+        if str(n.type_id).startswith("Class|") and str(n.type_id).endswith("|" + fn):
+            BT.delete_node(n.node)
+    infos = BT.get_node_infos(BT.find_nodes(g, ""))
+    if any(str(n.type_id).endswith("|" + fn) for n in infos):
+        return "schon da"
+    ziel = [n for n in infos if ist_ziel(n)]
+    assert len(ziel) == 1, (fn, [str(n.type_id) for n in ziel])
+    ids = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(g, fn)]
+    ids = [i for i in ids if i.endswith("|" + fn) and not i.startswith("Class|")]   # eigene Funktion, nicht die gleichnamige eines anderen Bausteins
+    assert len(ids) == 1, ids
+    neu = BT.get_node_infos([BT.create_node(g, ids[0], unreal.IntPoint(0, -400))])[0]
+    then = next(p for p in ziel[0].output_pins if str(p.name) == "then")
+    alt = list(then.connected_pins)
+    if alt:
+        BT.break_pins(then.pin_id, alt[0])
+    BT.connect_pins(then.pin_id, next(p for p in neu.input_pins if str(p.name) == "execute").pin_id)
+    if alt:
+        BT.connect_pins(next(p for p in neu.output_pins if str(p.name) == "then").pin_id, alt[0])
+    for von, nach in pins:
+        BT.connect_pins(next(p for p in ziel[0].output_pins if str(p.name) == von).pin_id,
+                        next(p for p in neu.input_pins if str(p.name) == nach).pin_id)
+    return "eingehängt"
+
+
+def eintrag(gname):   # Funktionseintrag: Typ „|<Graph ohne Leerzeichen>“, kein execute-Eingang
+    return lambda n: str(n.type_id) == "|" + gname and not any(str(p.name) == "execute" for p in n.input_pins)
+
+
+def ereignis(endung):
+    return lambda n: str(n.type_id).startswith("AddEvent") and str(n.type_id).endswith(endung)
+
+
+def knopf_klang(st, druck="Click"):
+    for feld, k in (("pressed_slate_sound", druck), ("hovered_slate_sound", "Hover")):
+        s = unreal.SlateSound()
+        s.set_editor_property("resource_object", unreal.load_asset(TON[k].split(".")[0]))
+        st.set_editor_property(feld, s)
+    return st
+
+
+if ABSCHNITT == "klaenge":
+    for k, p in TON.items():
+        assert eal.does_asset_exist(p.split(".")[0]), p
+    # 1) Knöpfe: Klick und Überfahren im Stil (Testfenster ausgenommen)
+    nk = 0
+    wbps = [str(a.package_name) for a in ar.get_assets_by_path("/Game/Ash/UI", recursive=True)
+            if str(a.asset_class_path.asset_name) == "WidgetBlueprint" and str(a.asset_name) != "W_Testing_ItemInfo"]
+    trees = {}
+    for p in wbps:
+        unreal.load_asset(p)
+        wt = unreal.find_object(None, f"{bp_pfad(p)}:WidgetTree")
+        if wt:
+            trees[wt] = p
+    for btn in unreal.ObjectIterator(unreal.Button):
+        p = trees.get(btn.get_outer())
+        if not p:
+            continue
+        btn.set_editor_property("widget_style", knopf_klang(btn.get_editor_property("widget_style")))
+        meine.append(p)
+        nk += 1
+    print(TAG, "Knöpfe mit Klang", nk, "in", len(set(meine)), "Blueprints")
+    # 2) Menüeinträge und Einstellungszeilen: Überfahren, wenn die Wahl neu kommt
+    for bp in (P_ITEM, f"{MENUS}/WBP_AshSettingRow"):
+        b = unreal.load_asset(bp)
+        e = [n for n in BT.get_node_infos(BT.find_nodes(BT.get_graph(b, "Zustand"), "")) if eintrag("Zustand")(n)][0]
+        wahl = [str(p.name) for p in e.output_pins if str(p.name) != "then"][0]
+        mv = "AshTonWahl" + bp.rsplit("_", 1)[1]   # eigener Name je Baustein: Gewaehlt gibt es in mehreren, die DSL nimmt dann den falschen
+        if mv not in BT.list_variables(b):
+            variable(bp, mv, "bool")
+        ton_fn(b, "AshTonWahlK", f"""(fn AshTonWahlK (Wahl)
+  (if (and Wahl (not (Variables|Default|Get{mv})))
+    {SPIEL("Hover")})
+  (Variables|Default|Set{mv} Wahl))""", [("Wahl", "bool", True)])
+        print(TAG, bp.rsplit("/", 1)[1], "Wahl", wahl, ton_einhaengen(BT.get_graph(b, "Zustand"), eintrag("Zustand"), "AshTonWahlK", [(wahl, "Wahl")]))
+        meine.append(bp)
+    b = unreal.load_asset(f"{MENUS}/WBP_AshSettingRow")
+    ton_fn(b, "AshTonKlickK", f"(fn AshTonKlickK ()\n  {SPIEL('Click')})")
+    print(TAG, "SettingRow Aendern", ton_einhaengen(BT.get_graph(b, "Aendern"), eintrag("Aendern"), "AshTonKlickK"))
+    # 3) Bestätigen in den Menüs: Klick, bei gedimmtem Eintrag Fehler
+    for bp in (P_MAIN, f"{MENUS}/WBP_AshPauseMenu", f"{MENUS}/WBP_AshLager"):
+        b = unreal.load_asset(bp)
+        n = bp.rsplit("/", 1)[1]
+        if w_(bp, "Liste"):
+            code = f"""(bind it (Utilities|Casting|CastToWBP_AshMenuItem :Object (Widget|Panel|GetChildAt (Variables|{n}|GetListe) (Variables|Default|GetAuswahl)))
+    (:then
+      (if (Class|WBPAshMenuItem|GetGedimmt :self it)
+        {SPIEL("Error")}
+        (else
+          {SPIEL("Click")})))
+    (:CastFailed
+      {SPIEL("Click")}))"""
+        else:
+            code = SPIEL("Click")
+        ton_fn(b, "AshTonBestK", f"(fn AshTonBestK ()\n  {code})")
+        print(TAG, n, "Bestätigen", bool(w_(bp, "Liste")), ton_einhaengen(BT.get_graph(b, "Bestaetigen"), eintrag("Bestaetigen"), "AshTonBestK"))
+        meine.append(bp)
+    # 4) Reiter: Einstellungen und Koop (nur bei echtem Wechsel), Fenster-Ring Q/E (nur wenn geblättert wird)
+    for bp in (f"{MENUS}/WBP_AshSettings", f"{MENUS}/WBP_AshCoop"):
+        b = unreal.load_asset(bp)
+        ton_fn(b, "AshTonReiterK", f"""(fn AshTonReiterK (Nr)
+  (if (!= Nr (Variables|Default|GetTab))
+    {SPIEL("Tab")}))""", [("Nr", "int", True)])
+        print(TAG, bp.rsplit("/", 1)[1], "Reiter", ton_einhaengen(BT.get_graph(b, "ReiterZeigen"), eintrag("ReiterZeigen"), "AshTonReiterK", [("Nr", "Nr")]))
+        meine.append(bp)
+    bp = "/Game/Ash/UI/W_InventoryHUD"
+    b = unreal.load_asset(bp)
+    ton_fn(b, "AshTonReiterK", f"(fn AshTonReiterK ()\n  {SPIEL('Tab')})")
+    print(TAG, "Fenster-Ring Q/E", ton_einhaengen(BT.get_graph(b, "AshTabStep"), lambda n: str(n.type_id).endswith("FlowControl|Branch"), "AshTonReiterK"))
+    meine.append(bp)
+    # 5) Öffnen/Schließen: Fenster-Ring, Pause- und Lobby-Unterfenster, Fensterkasten
+    bp = "/Game/Ash/UI/W_HUD"
+    b = unreal.load_asset(bp)
+    ton_fn(b, "AshTonFensterK", f"""(fn AshTonFensterK (Offen)
+  (if Offen
+    {SPIEL("Open")}
+    (else
+      {SPIEL("Close")})))""", [("Offen", "bool", True)])
+    print(TAG, "Fenster-Ring", ton_einhaengen(BT.get_graph(b, "EventGraph"), ereignis("|ToggleInventoryHUD"), "AshTonFensterK", [("Toggle", "Offen")]))
+    meine.append(bp)
+    for bp, gn, k in (("/Game/Ash/UI/Mission/W_PauseMenu", "Open Window", "Open"), ("/Game/Ash/UI/Mission/W_PauseMenu", "Close Window", "Close"),
+                      ("/Game/Ash/UI/Lobby/W_LobbyMenu", "Open Window", "Open"), ("/Game/Ash/UI/Lobby/W_LobbyMenu", "Close Window", "Close"),
+                      (f"{MENUS}/WBP_AshWindowFrame", "Oeffnen", "Open")):
+        b = unreal.load_asset(bp)
+        fn = f"AshTon{k}K"
+        if fn not in [g.get_name() for g in BT.list_graphs(b)]:
+            ton_fn(b, fn, f"(fn {fn} ()\n  {SPIEL(k)})")
+        print(TAG, bp.rsplit("/", 1)[1], gn, ton_einhaengen(BT.get_graph(b, gn), eintrag(gn.replace(" ", "")), fn))
+        meine.append(bp)
+    # 6) Handel abschließen: Kauf nach dem Leeren des Korbs, Fehler bei zu wenig Münzen
+    bp = "/Game/Ash/UI/W_Shop"
+    b = unreal.load_asset(bp)
+    ton_fn(b, "AshTonKaufK", f"(fn AshTonKaufK ()\n  {SPIEL('Buy')})")
+    ton_fn(b, "AshTonFehlerK", f"(fn AshTonFehlerK ()\n  {SPIEL('Error')})")
+    g = BT.get_graph(b, "AbschliessenK")
+    print(TAG, "Kauf", ton_einhaengen(g, lambda n: str(n.type_id).endswith("ClearChildren"), "AshTonKaufK"))
+    print(TAG, "Fehler", ton_einhaengen(g, lambda n: str(n.type_id).endswith("SetText(Text)"), "AshTonFehlerK"))
+    meine.append(bp)
+    for p in dict.fromkeys(meine):
+        kompilieren(p)
+    speichern()
