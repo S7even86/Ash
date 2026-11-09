@@ -33,13 +33,30 @@ Bewertet wird je Kandidat: a) Skelett, b) Bewegungsumfang, c) Koop, d) Technik u
 
 **Nebenbefund:** Der Editor von Kandidat 4 (GASP_MP, Prozess 6036) läuft seit 16:35 und baut gerade die Pose-Search-Datenbanken (Log `LogPoseSearch … BuildIndex`). H:\ASH ist zu. Kein zweiter Editor offen.
 
-## Runde 1: ACF Ultimate 4.5 (offen)
+## Runde 1: Kandidat 4 GASP_MP (09.11., 17:05–17:20, Editor E:\Testprojekte\GASP_MP57_MUTABLE)
 
-## Runde 2: AGLS v2 (offen)
+**Was es ist:** Epics Game Animation Sample 5.7 (ReadMe-Text im Projekt ist Epics Original) plus eine fremde Mehrspieler-Schicht: Lobby und Sitzungen (`GM_Session`, `PC_Session`, `BP_GI_MS`, `BP_PlayerState_MP`, AdvancedSessions), Inventar-, Waffen- und XP-Bauteile (`InventoryComponent`, `WeaponComponent`, modulare Schusswaffen unter `Weapon/`), dazu **Mutable**-Charakteranpassung für MetaHumans (`CO_Metahuman`, Kazoo, Rhea, Kato) und ein Overlay-System im ALS-Stil (Posen Injured, HandsTied, Bow, Pistol, Rifle …). Kein C++-Quelltext, alles Blueprint. 14,3 GB auf der Platte, Editor 7,3 GB RAM, 7,2 GB Grafikspeicher.
 
-## Runde 3: Action Adventure Movement (offen)
+| Punkt | Befund |
+|---|---|
+| a) Skelett | Träger ist das **UEFN-Mannequin** (`SKM_UEFN_Mannequin`, `SandboxCharacter_Mover_ABP`). MetaHumans hängen als Kopf/Körper-Bauteile daran und folgen über `ABP_GenericRetarget` (Laufzeit-Umrechnung, Umrechner `RTG_UEFN_to_Kazoo` usw.); Kleidung über Mutable-Bauteile (`Head_CSK`, `Body_CSK`). `MH_Ash_M` würde wie Kazoo eingehängt: ein Umrechner UEFN→MetaHuman, Bauteile tauschen. Aufwand mittel (halber Tag), kein Umrechnen der 1637 Animationen nötig. |
+| b) Umfang | 1637 Sequenzen, 154 Pose-Search-Datenbanken, 14 Chooser. Gehen 441, Laufen 448, Sprint 96, Ducken 283, Springen 142, Traversal (Vault/Hurdle/Mantle/Cliff) 78, Rutschen 40, Aufstehen 2, Landerolle 2. **Fehlt:** Schwimmen 0, Reiten 0, Ausweichrolle (nur Landerolle), Nahkampf (5 Fremd-Clips), Zustände nur als 4 Injured-Posen im Overlay. |
+| c) Koop | Mehrspieler ist angelegt: Pawn `Actor Replicates`, Bewegung über **Mover + NetworkPrediction** (`ReplicateMovement` aus, Mover repliziert selbst), MotionWarping/Interact/Weapon/XP repliziert. **Nicht geprüft:** Im 5.8-Play spawnte nur ein `SpectatorPawn`, weil die Figur nicht kompiliert (siehe d). |
+| d) Technik | Motion Matching + **Mover 2.0** (experimentell) + Mutable (Beta), nur Blueprint. **5.7-gebunden:** nach der Umstellung auf 5.8 haben 15 Blueprints Kompilierfehler, darunter die Bewegungs-Kerne `BP_MovementMode_Walking/Falling/Slide` (Mover-Schnittstelle geändert: „Sim Context“ an `Generate Move` muss verdrahtet sein) und `SandboxCharacter_Mover`, `Mover_*`, `CustomizationManager_*` (Mutable: `CustomizableObjectInstance` nicht mehr sichtbar, Pin „Never Skip Update“ an `UpdateSkeletalMeshAsync` weg). Rund 25 Knoten in 15 Blueprints, bezifferbar, aber Handarbeit. **Zu UMPS:** Die UMPS-Figur ist ein `Character` mit CharacterMovement (`ThirdPersonCharacter`, `ABP_Human`); dieses Paket ersetzt die Figur komplett durch einen Mover-Pawn und bringt eigenes Inventar, Waffen und Sitzungen mit: ein zweites Gerüst, genau das, was Entscheidung 0011 verbietet. Brauchbar wären nur Einzelteile (Overlay-System, Mutable-Beispiel). |
+| e) Gefühl | Nicht messbar, Play zeigte nur den Zuschauer (Bild `Saved/Screenshots/WindowsEditor/HighresScreenshot00001.png`). Das Gefühl von Motion Matching wird am Epic-Original 5.8 geprüft (`G:\UnrealProjects\GameAnimationSample`, Runde 1b). |
+| f) Lizenz | Grundlage Epic GASP (Fab, kostenlos, Standardlizenz, Kennzeichen „KI-Nutzung nein“). Die Mehrspieler-/Mutable-Schicht trägt keine Autor-Hinweise (Widgets und Menüs durchsucht): **Herkunft bei S7even erfragen** (Fab, Patreon, GitHub?), vor jeder Übernahme. |
 
-## Runde 4: GASP_MP (offen)
+**Urteil Runde 1:** Als Ganzes kein Kandidat für Ash (zweites Gerüst, Mover experimentell, in 5.8 kaputt, Herkunft unklar). Wert als Nachschlagewerk: wie man GASP mit MetaHuman, Mutable und Mehrspieler verbindet.
+
+**Lehren:** Blueprint-Kompilierfehler blockieren Play mit einem Dialog, den `confirm_pie_dialog.ps1` nur mit Fokus schließt; ohne Benutzer am Rechner hilft nur ein Mausklick auf die Knopfposition (Fenster-Rechteck + 528/366). `LevelEditorPlaySettings` sind per Python mit den C++-Namen lesbar (`PlayNumberOfClients`), `PlayNetMode` nicht; Spielerzahl und Netzmodus vor dem Editorstart in `Saved/Config/WindowsEditor/EditorPerProjectUserSettings.ini` setzen. „Standalone“ mit 2 Spielern erzeugt im Play nur eine Welt.
+
+## Runde 1b: Epic GASP 5.8 direkt (G:\UnrealProjects\GameAnimationSample) (offen)
+
+## Runde 2: Kandidat 1 ACF Ultimate 4.5 (offen)
+
+## Runde 3: Kandidat 2 AGLS v2 (offen)
+
+## Runde 4: Kandidat 3 Action Adventure Movement (offen)
 
 ## Runde 5: Vergleich und Empfehlung (offen)
 
