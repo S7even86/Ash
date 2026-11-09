@@ -310,3 +310,76 @@ if U10 == "u10c_hoehe":
     meine.append(p)
     kompilieren(p)
     speichern()
+
+
+# ===================== F17 (Leitung 09.11.): Paket-Suchfeld „Search“ in Herstellen nie einblenden (Ash hat AshCSearch) =====================
+# Das Paket setzt es bei Maus/Tastatur auf „Visible“ (EventGraph: select HasGamepadInput "Collapsed" "Visible") -> zweites Suchfeld.
+if U10 == "f17_suche":
+    p = pfad("W_Crafting")
+    b = unreal.load_asset(p)
+    n = 0
+    for ni in BT.get_node_infos(BT.find_nodes(BT.get_graph(b, "EventGraph"), "")):
+        for pin in ni.input_pins:
+            if str(pin.value) == "Visible" and not list(pin.connected_pins) and "Select" in str(ni.type_id):
+                BT.set_pin_value(pin.pin_id, "Collapsed")
+                n += 1
+    print(TAG, "Search-Zweige auf Collapsed", n)
+    vis(w_(p, "Search"), "COLLAPSED")
+    meine.append(p)
+    kompilieren(p)
+    speichern()
+
+
+# ===================== F12 (Leitung 09.11.): Feuer-Fächer gleich groß, leere Art ohne „0“ =====================
+FACH_ZAEHLEN2 = """(fn ZaehlenK ()
+  (bind inv (Class|BFLShortcuts|GetInventoryComponent (Widget|GetOwningPlayer)))
+  (bind n (Default|FindItemAmount inv (Variables|Default|GetItemID)))
+  (if (> n 0)
+    (Widget|SetText(Text) (Variables|WBP_AshFeuerFach|GetZahl) (Utilities|Text|ToText(String) (Utilities|String|ToString(Integer) n)))
+    (Widget|SetRenderOpacity self 1.0)
+    (else
+      (Widget|SetText(Text) (Variables|WBP_AshFeuerFach|GetZahl) (Utilities|Text|ToText(String) ""))
+      (Widget|SetRenderOpacity self 0.35))))"""
+
+if U10 == "f12_feuer":
+    p = f"{MENUS}/WBP_AshFeuerFach"
+    b = unreal.load_asset(p)
+    g = BT.get_graph(b, "ZaehlenK")
+    leeren(g)
+    schreiben(g, FACH_ZAEHLEN2)
+    sb = w_(p, "Groesse")
+    sb.set_width_override(56)
+    sb.set_height_override(56)
+    meine.append(p)
+    kompilieren(p)
+    speichern()
+
+
+# ===================== Prüfer 09.11.: gesperrter Hauptknopf lesbar (Gold auf Gold) =====================
+# Schrift nimmt die Vordergrundfarbe des Knopfs: aktiv Gold-Grund + dunkle Schrift, gesperrt dunkler Grund + helle Schrift.
+if U10 == "hauptknopf":
+    p = P_CRAFT
+    unreal.load_asset(p)
+    btn = w_(p, "ButtonCraftItem")
+    st = btn.get_editor_property("widget_style")
+    st.set_editor_property("disabled", knopf_stil(False).get_editor_property("normal"))
+    dunkel_fg = unreal.SlateColor(specified_color=lin("#1A130A"))
+    for f in ("normal_foreground", "hovered_foreground", "pressed_foreground"):
+        st.set_editor_property(f, dunkel_fg)
+    st.set_editor_property("disabled_foreground", unreal.SlateColor(specified_color=lin("#B5AB97")))
+    btn.set_editor_property("widget_style", st)
+    fg = unreal.SlateColor()
+    fg.set_editor_property("color_use_rule", unreal.SlateColorStylingMode.USE_COLOR_FOREGROUND)
+    b = baum(p)
+    n = 0
+    for name, kl, par, _ in b:
+        if kl == "TextBlock" and "ButtonCraftItem" in vorfahren(b, name):
+            if any(v.endswith("K") or v.endswith("_K") for v in vorfahren(b, name)):   # Tasten-Kästchen behält helle Schrift
+                w_(p, name).set_editor_property("color_and_opacity", unreal.SlateColor(specified_color=HELL))
+                continue
+            w_(p, name).set_editor_property("color_and_opacity", fg)
+            n += 1
+    print(TAG, "Hauptknopf: Texte mit Vordergrundfarbe", n)
+    meine.append(p)
+    kompilieren(p)
+    speichern()
