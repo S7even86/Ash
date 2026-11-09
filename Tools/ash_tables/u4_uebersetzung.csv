@@ -945,3 +945,163 @@ The code is created on first start.,Der Code entsteht beim ersten Start.,,
 No Steam friends found.,Keine Steam-Freunde gefunden.,,
 Open worlds without a password. Full worlds are dimmed.,Offene Welten ohne Passwort. Volle Welten sind gedimmt.,,
 Test world,Testwelt,,
+Wooden Bark,Rinde,,
+Brown Mushrooms,Braune Pilze,,
+Herb,Kraut,,
+Purple Berries,Lila Beeren,,
+Red Mushrooms,Rote Pilze,,
+Stones,Steine,,
+Wooden Sticks,Äste,,
+Wheat,Weizen,,
+{Name} has left the lobby!,{Name} hat das Lager verlassen.,,
+{Player} has joined lobby!,{Player} ist im Lager angekommen.,,
+Crook,Gauner,,
++ 1 Agility Point,+ 1 Gewandtheitspunkt,,Fertigkeiten (Aufgabe 10d)
+Agility Rank Up,Gewandtheit steigt,,Fertigkeiten (Aufgabe 10d)
++ 1 Power Point,+ 1 Kraftpunkt,,Fertigkeiten (Aufgabe 10d)
++ {Amount} XP,+ {Amount} EP,,Fertigkeiten (Aufgabe 10d)
+Power Rank Up,Kraft steigt,,Fertigkeiten (Aufgabe 10d)
+Survivor Rank Up,Überleben steigt,,Fertigkeiten (Aufgabe 10d)
++ 1 Survivor Point,+ 1 Überlebenspunkt,,Fertigkeiten (Aufgabe 10d)
+Survivor Points,Überlebenspunkte,,Fertigkeiten (Aufgabe 10d)
+"Joshua said that Dave is running our of ammo. That could be a problem, especially in a zombie apocalypse.","Joshua sagt, Dave geht die Munition aus. Das kann gefährlich werden.",,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Dave's Ammunition,Daves Munition,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+"First, I should get some weapons to fight zombies. Maybye a machette is a good idea.",Zuerst brauche ich eine Waffe. Eine Machete wäre gut.,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Get a machette,Besorge eine Machete,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Get some Weaponry,Besorge Waffen,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+"Now when I have a good melee weapon, it is time to kill some zombies. They drop ammo kinda often.",Mit einer guten Nahkampfwaffe kann ich mich den Untoten stellen. Sie lassen oft Munition fallen.,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Kill Zombies,Besiege Untote,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Get Pistol ammunition,Besorge Pistolenmunition,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Find Ammo,Finde Munition,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+This is a simple preview of our Mission System. Here you can describe everything about this quest.,Eine einfache Vorschau des Quest-Systems.,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Demo Quest,Probe-Quest,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Get your items ready,Mach deine Sachen bereit,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Pickup Axe,Nimm die Axt,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Pickup Pickaxe,Nimm die Spitzhacke,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Tutorial,Einführung,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Let's mine some items,Bau etwas ab,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Dave has something to tell you,Dave will dir etwas sagen,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Go to Dave,Geh zu Dave,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Dave wants to talk with you,Dave will mit dir reden,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Talk to Dave,Sprich mit Dave,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Go talk to Loba,Geh zu Loba,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Talk to Loba,Sprich mit Loba,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Joe wants to fish with me. At least I will have something to eat...,Joe will mit mir angeln. Dann habe ich wenigstens etwas zu essen.,,
+Fishing with Joe,Angeln mit Joe,,
+Go and catch some fishes,Fang ein paar Fische,,
+Fishes catched,Fische gefangen,,EN-Quelle berichtigen: Fish caught
+Talk to Joe.,Sprich mit Joe.,,
+Talk to Joe,Sprich mit Joe,,
+Eliminate bandits nearby Scrap Yard.,Vertreibe die Banditen beim Schrottplatz.,,Ort „Scrap Yard“ passt nicht zu Ash
+Bandits eliminated,Banditen besiegt,,
+Bandits Revenge,Rache der Banditen,,
+Joe needs my help with some things. I believe it shouldn't be something dangerous.,Joe braucht meine Hilfe. Gefährlich soll es nicht sein.,,
+Helping Joe,Hilfe für Joe,,
+Prepare for fight,Mach dich kampfbereit,,
+Bandage crafted,Verband hergestellt,,
+Clear The Bridge area.,Säubere die Gegend an der Brücke.,,
+Clear an area nearby bridge,Säubere die Gegend an der Brücke,,
+Go an meet Joe.,Triff dich mit Joe.,,EN-Quelle berichtigen: and
+Eliminate all bandits nearby airdrop.,Besiege alle Banditen beim Abwurf.,,Abwurf (Airdrop) passt nicht zu Ash
+Banditcamp Eliminated,Banditenlager besiegt,,
+Meet Joe.,Triff Joe.,,
+You need more resources. Go and get some!,Du brauchst mehr Rohstoffe. Hol welche!,,
+More Resources,Mehr Rohstoffe,,
+Cut some trees,Fälle ein paar Bäume,,
+Mine some stones,Brich ein paar Steine,,
+Collect Stone,Sammle Stein,,
+Get scrap from barrels,Hol Altmetall aus Fässern,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Collect Metal Scrap,Sammle Altmetall,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Need a workbench for complex crafting,Für bessere Arbeiten brauchst du eine Werkbank,,
+Craft a workbench,Baue eine Werkbank,,
+"Let's get started. Collect some resources which can help you in game. Basic resources can be found on the ground, try to find them.",Fang an. Sammle Rohstoffe; die einfachsten liegen am Boden.,,
+Collect basic resources from the ground,Sammle Rohstoffe vom Boden,,
+Wood Collected,Holz gesammelt,,
+Stone Collected,Stein gesammelt,,
+Let's get started,Der Anfang,,
+"Perfect, Collect some cloth from herbs",Gut. Sammle Fasern von Pflanzen,,
+Collect Cloth,Sammle Fasern,,
+"Nice, now craft some items","Gut, jetzt stell etwas her",,
+Open menu and Craft an Axe,Öffne das Herstellen und mach ein Beil,,
+"Gabriel asked me for help, I should do it, for the villagers good.",Gabriel bittet mich um Hilfe. Für das Dorf sollte ich sie leisten.,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+The Supplies,Die Vorräte,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Time to clean some villages!,"Zeit, die Dörfer zu säubern!",,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Zombies Eliminated,Untote besiegt,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+"Gabriel wanted some supplies, so let's get them fast.",Gabriel braucht Vorräte. Beeil dich.,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Collect Bandages,Sammle Verbände,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Collect Rifle Ammunition,Sammle Gewehrmunition,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Collect Bread,Sammle Brot,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Find Supplies,Finde Vorräte,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Zombies are always around you. Go and kill them to feel more safe.,"Die Untoten sind überall. Besiege sie, dann bist du sicherer.",,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+The Warrior,Der Krieger,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Use Workbench to Craft Machette,Stell an der Werkbank eine Machete her,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Get a Machette,Besorge eine Machete,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Need Some Weapon,Du brauchst eine Waffe,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Visit Small Town,Geh in die Kleinstadt,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Follow Marker,Folge der Markierung,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Small Town,Kleinstadt,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Investigate Small Town,Erkunde die Kleinstadt,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Fight,Kampf,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Eliminate every Zombie in the Town,Besiege alle Untoten in der Stadt,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Clear Hill Town,Säubere die Hügelstadt,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Zombie Town,Stadt der Untoten,,"Paket-Quest (Zombies, Munition, Dorf-Demo): Inhalt passt nicht zu Ash, Quests in eigenem Kapitel ersetzen"
+Allows you to unlock new skill abilities.,Schaltet neue Fertigkeiten frei.,,Fertigkeiten (Aufgabe 10d)
+Allows you to unlock new skill abilities,Schaltet neue Fertigkeiten frei,,Fertigkeiten (Aufgabe 10d)
+Athlete,Athlet,,Fertigkeiten (Aufgabe 10d)
+Increasing Stamina by 25%.,Ausdauer + 25 %.,,Fertigkeiten (Aufgabe 10d)
+Runner,Läufer,,Fertigkeiten (Aufgabe 10d)
+Increasing Stamina by 50%.,Ausdauer + 50 %.,,Fertigkeiten (Aufgabe 10d)
+Sprinter,Sprinter,,Fertigkeiten (Aufgabe 10d)
+Decreasing Fall Damage by 20%.,Fallschaden − 20 %.,,Fertigkeiten (Aufgabe 10d)
+Jumper,Springer,,Fertigkeiten (Aufgabe 10d)
+Here you can describe what the skill is about,Beschreibung der Fertigkeit,,Platzhalter im Paket
+Here you can describe what the skill is about.,Beschreibung der Fertigkeit.,,Platzhalter im Paket
+Custom Skill,Eigene Fertigkeit,,Platzhalter im Paket
+Your meele damage will be increased by 10%,Nahkampfschaden + 10 %,,Fertigkeiten (Aufgabe 10d); EN-Quelle berichtigen: melee
+Warrior,Krieger,,Fertigkeiten (Aufgabe 10d)
+Your meele damage will be increased by 20%,Nahkampfschaden + 20 %,,Fertigkeiten (Aufgabe 10d); EN-Quelle berichtigen: melee
+Profesional,Meister,,Fertigkeiten (Aufgabe 10d); EN-Quelle berichtigen: Professional
+Improves aim stability by 25%. (Less hand shaking),"Ruhigeres Zielen, + 25 %.",,Fertigkeiten (Aufgabe 10d)
+Steady hands,Ruhige Hand,,Fertigkeiten (Aufgabe 10d)
+Hunger speed will be decreased by 20%.,Hunger − 20 %.,,Fertigkeiten (Aufgabe 10d)
+Hunger Endurance,Hungerfest,,Fertigkeiten (Aufgabe 10d)
+Thirst speed will be decreased by 20%.,Durst − 20 %.,,Fertigkeiten (Aufgabe 10d)
+Thirst Endurance,Durstfest,,Fertigkeiten (Aufgabe 10d)
+Damage reduced by 10%,Schaden − 10 %,,Fertigkeiten (Aufgabe 10d)
+Damage Resistance,Zähigkeit,,Fertigkeiten (Aufgabe 10d)
+Damage reduced by 20%,Schaden − 20 %,,Fertigkeiten (Aufgabe 10d)
+Damage Resistance Plus,Große Zähigkeit,,Fertigkeiten (Aufgabe 10d)
+You are now entering restricted Combat Zone.,Du betrittst Kampfgebiet.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+"Lock and load! No second chances, over.",Waffen bereit! Keine zweite Chance. Ende.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+(Apologizes to Annimal),(entschuldigt sich beim Tier),,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+(Approaching dangerous area.),(nähert sich gefährlichem Gebiet),,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+(Deployed Drone),(Drohne gestartet),,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+(Found some stuff),(hat etwas gefunden),,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+Ugh... (Slurs on infected.),Ugh … (flucht über die Untoten),,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+Incomming!,Achtung!,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+That's promotion worthy performance.,Das verdient eine Beförderung.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+You are not the same rookie who stepped in here.,Du bist nicht mehr der Neuling von früher.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+Feels good sir! But I know there is more to prove.,Danke! Aber ich muss mich noch beweisen.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+They said you wouldn't last a day.,"Sie sagten, du hältst keinen Tag durch.",,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+Now look at you! Promotion granted.,Und jetzt sieh dich an! Beförderung gewährt.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+"Appreciate it commander, mission is not over yet.",Danke. Der Auftrag ist noch nicht vorbei.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+I need immediate assistance.... I am bleeding out!,Ich brauche sofort Hilfe … ich verblute!,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+Negative. No allies nearby. Retreat and apply medication over.,Negativ. Niemand in der Nähe. Zieh dich zurück und versorg dich. Ende.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+Damn it!,Verdammt!,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+"Commander, I am back online!",Ich bin zurück!,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+"Good to know you are still alive, over.","Gut, dass du lebst. Ende.",,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+Updated mission orders.,Neue Befehle.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+"Check your map, execute immediately. Over.",Sieh auf die Karte und handle sofort. Ende.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+"Objective updated,","Ziel geändert,",,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+"No time to waste soldier, over.",Keine Zeit verlieren. Ende.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+Orders changed.,Befehle geändert.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+"Adapt, react, complete the mission. Over.","Anpassen, handeln, Auftrag erfüllen. Ende.",,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+Mission update received.,Neue Lage erhalten.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+"Standby for new instructions, over.",Warte auf neue Befehle. Ende.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+Objective modified.,Ziel geändert.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+"Proceed according new parameters, over.",Weiter nach neuer Lage. Ende.,,"Paket-Funk (Militär): passt nicht zu Ash, Auslöser abschalten wie bei W_QuestLogUpdated"
+Multiplayer,Mehrspieler,,
+{weight}㎏ per unit.,{weight} kg je Stück.,,
+"Hey there, this is a tutorial hox! You can ad info into your child BP_Tutorial Actor and set anything anytime!",Hilfe-Text des Pakets.,,Paket-Text: in Aufgabe 10h durch Ash-Hilfe ersetzen
+Demo Tutorial,Hilfe,,Paket-Text: in Aufgabe 10h durch Ash-Hilfe ersetzen
+E,O,@W_Minimap_C:WidgetTree.txtNorth_2,Kompass: Osten; sonst ist E eine Taste und bleibt
