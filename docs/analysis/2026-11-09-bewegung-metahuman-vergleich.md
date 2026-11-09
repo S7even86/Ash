@@ -223,3 +223,54 @@ Nach Probe Nr. 8 und U5 u1–u3: **Probe-Tag** (Skelett A gegen B, Linked Anim G
 - Combat Master Combat Anims Bundle: laut Lizenzliste (Nachtrag 25.10.) ohne Kaufnachweis, vor Verwendung klären.
 - GASP: Epic, kostenlos, Standardlizenz, Kennzeichen „Verwendung mit KI zulässig: Nein“ (Gedächtnis gasp). Herkunft der MP-/Mutable-Fassung in Runde 4 prüfen.
 - ACF Ultimate, AGLS v2, Action Adventure Movement: in den Runden 1–3 prüfen.
+
+## Anhang: Funktionen je Paket (aus Bauteilen, Namenslisten und Zählungen, 09.11.)
+
+### Epic Game Animation Sample 5.8 (`G:\UnrealProjects\GameAnimationSample`)
+- Fortbewegung per Motion Matching: Stand, Gehen, Laufen (Jog), Sprint, Starts, Stopps, Drehungen auf der Stelle, Pivots, Lehnen (Lean-Blendspaces), Idle-Pausen, Strafe-Modus, Gangart-Wechsel (IA_Walk, IA_Sprint).
+- Ducken und Schleichen (478 Clips), Springen, Fallen, Landen (leicht, schwer), Rutschen (Slide, Übergang in Sprint).
+- Traversal: Vault, Hurdle, Mantle, Klippenkante fangen (Catch Cliff), mit Chooser und Motion Warping; Hindernisse brauchen Kantendaten (Interface).
+- Interaktionen zwischen Figuren: Stoßen, Tackle, Takedown aus allen Winkeln, im Stehen, Gehen, Laufen (40 Clips).
+- Physics Control: Ragdoll-Pawn mit Fallschutz, Verletzungen, Rudern, Rolle, Aufstehen vorn/hinten per Motion Matching (57 Clips), eigener Spielmodus `GM_Sandbox_Ragdoll`.
+- Smart Objects: Sitzen auf Bänken, Interaktions-Montagen, NPC mit StateTree-Patrouille, NPC-Karte.
+- Blick-Steuerung (Look-At POI) per Control Rig (experimentell), Locomotor-Beispiel (Lauf-Mech).
+- Sichtwechsel der Figur: Manny, Quinn, Echo, Twinblast, UE4-Mannequin, MetaHuman Kellan über Laufzeit-Umrechnung (`ABP_GenericRetarget`, 8 IK-Umrechner).
+- Zwei Figuren: `SandboxCharacter_Mover` (Mover 2.0) und `SandboxCharacter_CMC` (CharacterMovement); Gameplay-Kamera, Fußschritt-Ereignisse (Foley), Debug-Anzeige (GameAnimationWidget).
+- Eingaben: Move, Look, Walk, Sprint, Crouch, Jump, Traverse, Strafe, Aim, Interact, Takedown, TriggerRagdoll, NextPawn, NextVisualOverride, TeleportToTarget, TwinStick-Aim.
+- Zahlen: 2050 Sequenzen, 143 Montagen, 155 Pose-Search-Datenbanken, 15 Chooser. **Nicht drin:** Schwimmen, Reiten, Nahkampf, Waffen, Inventar, Speichern, Mehrspieler-Lobby.
+
+### GASP_MP 5.7 + Mutable (`E:\Testprojekte\GASP_MP57_MUTABLE`)
+- Alles aus GASP 5.7 (Fortbewegung, Ducken, Springen, Traversal, Rutschen, Smart Objects, Locomotor; 1637 Clips, 154 Datenbanken; ohne die 5.8-Interaktionen und ohne Ragdoll-Pawn).
+- Mehrspieler-Schicht: Lobby mit Spielerplätzen (auch Team-Deathmatch), Sitzungen über AdvancedSessions/Steam (`GM_Session`, `PC_Session`), Spielinstanz, PlayerState, Spielmodus-Liste mit Optionen, Figur-Farbwahl (DT_CharacterCustomization), Zuschauer-Kamera, Todeskamera.
+- Inventar mit replizierten Fächern, Zerlegen (Dismantle), automatisches Aufheben, Hand-/Beutel-/Rucksack-/Helm-Plätze, Inspektor.
+- Waffen-Bauteil mit modularen Schusswaffen (Läufe, Körper, Griffe, Magazine, Visiere, Schäfte als Mutable-Objekte), Sprengstoff-Bauteil, XP-Bauteil, KI-Controller, Spawnpunkte.
+- Mutable-Charakteranpassung: Kopf, Stiefel, Cyborg-Arme, Augen, Grooms, zwei MetaHumans (Kazoo, Rhea) plus Kato, Kleidungs-Bauteile (Top, Bottom, Shoes), MetaHuman-LiveLink-ABP.
+- Overlay-System im ALS-Stil: Grundposen ALS/GASP/männlich/weiblich, Overlays Fass, Fernglas, Bogen, Kiste, gefesselte Hände, verletzt, Pistole, Gewehr.
+- **Stand 5.8:** 15 Blueprints kompilieren nicht (Mover-Modi, Mutable-Knoten). Herkunft der Zusatzschicht unbekannt.
+
+### ACF Ultimate 4.5 + FullSample + Combat Master (`G:\ACFTest`)
+- Spieler-Bauteile: Interaktion, Vault, Dialog, Ragdoll, Ich-Sicht, Reiter (Pferd, Wyvern), Team, Schaden, Ausrüstung/Inventar, GAS-Statistik (Leben, Ausdauer, Werte, Stufen), Effekte, Animations-Master, Schießen, Deckungshaltung (Block, Parade), Fähigkeiten/Aktionen, Status-Effekte, Leiter, Klettern, Traversal, Figur-Initialisierung, eigene CharacterMovement, Umriss, Kombo, Fertigkeitsbaum, Fach-Verwaltung, Motion Matching (GASP-Einbau mit 55 Datenbanken).
+- Gerüst-Module (62, C++): KI-Framework (Gruppen, Routinen, Begleiter, Wahrnehmungs-Gitter), Aktionen, RPG-System (Attribute, Stufen), Bausystem, Cheat-Manager, Kombo-Graph mit Editor, Dialogsystem mit Editor, Ich-Sicht, GAS, Ladebildschirm, Lokalisierung, Karten (Minimap, Weltkarte), Moralsystem, Questsystem mit Editor, Speichersystem, Fertigkeitsbaum, Editor-Erweiterungen und Assistent.
+- FullSample: offene Welt mit Händlern (Kaufen, Verkaufen, Münzen), Gegnern (Nahkampf, Schusswaffe, Spinne, Hinterhalt, Übungspuppe), Begleiter, NPC-Tagesabläufe, Boot, Auto, Pferd, Wyvern, Beute, MetaHuman-NPC, Menükarte; Oberfläche für Inventar, Ausrüstung, Werte, Attribute, Quests, Spielstände, Bauen, Handel.
+- Bewegung und Kampf (1417 Clips, 141 Montagen): Gehen 335, Laufen 239, Sprint 46, Ducken 272, Springen 79, Klettern/Vault/Leiter 57 + 25 Montagen, Schwimmen 6, Ausweichen/Rolle 14 + 5, Reiten 21 + 5, Angriff/Kombo 75 + 19, Block/Parade 10 + 2, Hinrichtung 1, Treffer/Tod 12, Sprungangriff.
+- Combat Master (502 Clips, UE4-Mannequin): Handsome Sword V1/V2, Powerful Sword, Dynamic Sword & Shield V1–V3, Katana V1–V3, Twin Sword, Hand-to-Hand (Faustkampf), je mit Demo-Karte.
+- **Stand 5.8:** 13 Oberflächen-Blueprints mit Kompilierfehlern, Umrechner-Profil wirft Laufzeitfehler; Kaufnachweis offen.
+
+### AGLS v2.0.0 (`Downloads\AGLS v2 5.8`)
+- Fortbewegung im ALS-Stil mit Motion Matching (275 Datenbanken, 2912 Clips): Gehen, Laufen, Sprint, Schleichen (Stealth), Ducken 320, Springen 208, Drehen, Lehnen, Bewegungs-Parameter-Steuerung, Aufzeichnungsszene für eigene Bewegungen.
+- Klettern (269 Clips): dynamisches Kantenklettern v2 (gestützt, freies Hängen, Ecken, Sprung zur nächsten Kante), Pickel-Klettern mit Kletterhalterungen, Leitern (hoch, runter, rutschen, aufspringen), Kletter-Navigation für KI, „sich gegenseitig hochhelfen“, Kletter-Volumen zum Anpassen.
+- Schwimmen 16 (Tauchen, ins Wasser fallen, Übergänge), Deckungssystem v2 (geduckt, stehend, links/rechts), Traversal-Aktionen (Vault), Rutschen und Fallschaden, Rolle 19, Aufstehen 4, Verletzt-Posen 14 (links/rechts, oben/unten), Trefferreaktionen 93.
+- Nahkampf-Bauteil (Faustkampf, Trefferreaktionen nach Körperteil, 80 Clips), Waffen-Interaktion (Gewehr Perun-x16 mit Schießen und Nachladen, Granate, Fernglas, Axt, Messer, Bogen als Halter-Plätze), Gegenstands-Interaktion.
+- KI: Menschen-KI (9 Beispielszenen), Zombie-KI mit eigener Fortbewegung, Kletter-Navigationslinks; Fahrzeug zum Einsteigen (Pickup, Chaos Vehicles).
+- Umgebung: Türen, Schubladen, Tore, Hebel, Knöpfe, Kippschrank, schweres Objekt heben, Seil-Bauteil (Cable), Prototyp-Baukasten (Grid-Level, Blockout).
+- Technik: eigene Anim-Knoten (C++), GAS (IWALS), CombatCore, Kamera-Manager mit Verhalten, Figur-Konfigurator, MetaHuman-Beispiel Taro (verschmolzen) und Manny-Umrechnung, Spielmodus nur Einzelspieler.
+
+### Action-Adventure Movement System 2.0.17 (`E:\Testprojekte\ActionAdventureMovement`)
+- Fortbewegung wahlweise Zustandsautomat oder Motion Matching (55 Datenbanken, 1294 Clips): Gehen 247, Laufen 248, Sprint 45, Ducken 244, Springen 92, Rolle 8, Wandlauf mit Seitenwechsel.
+- Klettern und Traversal (159 Clips): Kanten gestützt und freies Hängen, Greifen nach oben/unten/seitlich, Ecken, Mantling, Vaulting, Balkengang (Beam), Seile und Hakenpunkte (Seillängen 500/750/1000), Kletter-IK, Zustands-Notifies.
+- Schwimmen 21: Schwimmen, Tauchen, Sprung ins Wasser, Arschbombe (Cannonball).
+- Bauteile: Climb, Action, Adventure, State, Interact, Footsteps, Compass, Elevator (Aufzug), PreCMCTick; Interaktionsobjekte (Plattenspieler), Tötungs-Volumen, Speichern (BP_SaveGame), Tutorial-Aktoren, Kompass-Anzeige.
+- Figuren: Travisty-Maskottchen, MetaHuman-Beispiele modular (Body, Face, Hoodie, Pants, Shoes) für beide Bewegungsarten, umgerechnete Beispiele (`ABP_GenericRetarget`).
+- Schaukarte `AAMSShowcase` mit Zonen für Vaulting/Mantling, Kanten, Seile, Wasser, Aufzug; Mehrspieler-Bauteile replizieren.
+- **Nicht drin:** Kampf, Waffen, Reiten, Zustände, Inventar.
+
