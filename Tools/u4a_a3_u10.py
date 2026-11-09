@@ -1275,3 +1275,248 @@ if U10 == "nahe_leiste":
     meine.append(P_INV)
     kompilieren(P_INV)
     speichern()
+
+
+# ===================== Sprache L2b d (Leitung 09.11.): Werkbank-Titel, Interaktion, Prüfer-Funde, Rest-Formate (UNGEPRÜFT) =====================
+# 1. „LANGE · WERKBANK“: W_Inventory.AshBenchFind nimmt den Titel als RightChop(Warteschlangen-Kopf, 8) – das schnitt „Queue · “ ab;
+#    deutsch („Warteschlange · …“) bleibt „lange · …“. Jetzt: Kopf ohne das übersetzte Präfix von craft.queue_at (Replace).
+# 2. Interaktion („Open Campfire“): S_InteractionSystem_InteractionData.Interaction String ist ein FString (kein Gather). BP_PlayerController
+#    wandelt ihn an einer Stelle (ToText(String) -> UpdateInfo) um. Dort steht jetzt AshTxKPC (src:<Englisch>, sonst der Text selbst).
+# 3. Prüfer: „Gift 50 %“ ist ein Fehler – W_Inventory.AshValues zeigte die Höchsttemperatur; jetzt Toxicity des Spielerwerte-Bausteins.
+#    Rezeptblatt: Zeile AshRS0 (Haltbarkeit/Schutz) nur, wenn Schutz oder Haltbarkeit > 0. „Wert 0“ beim Holzstock: Tabelle hat Sell Price 0.
+#    Tagebuch „XP“: Text-„XP“ ist über die PO schon „EP“; das große grüne „XP“ ist die Textur T_XP (Bild, nicht übersetzbar).
+# 4. Rest-Formate über kette(): Append-Ketten werden mit dem deutschen Muster verglichen und durch Replace(ST-Muster, {n}, …) ersetzt.
+def _blaetter(ni, pins, out, appends):
+    appends.append(ni)
+    for pn in ("A", "B"):
+        p = _pin(ni, pn)
+        q = _quelle(p, pins)
+        if q and str(q[0].type_id).endswith("String|Append") and len(list(_pin(q[0], "ReturnValue", True).connected_pins)) == 1:
+            _blaetter(q[0], pins, out, appends)   # nur Append, das allein in diese Kette führt (geteilte Zwischenwerte bleiben Argument)
+        elif list(p.connected_pins):
+            out.append(("arg", list(p.connected_pins)[0]))
+        else:
+            v = str(p.value)
+            if out and out[-1][0] == "lit":
+                out[-1] = ("lit", out[-1][1] + v)
+            elif v:
+                out.append(("lit", v))
+
+
+def kette(g, de_muster, key, uebersetze=()):
+    """Append-Kette, die dem deutschen Muster entspricht ({0}, {1} … = Verbindungen), -> Replace-Kette über ST-Muster key.
+    uebersetze: Nummern der Argumente, die zusätzlich über src: laufen (z. B. Kartenart)."""
+    teile = [t for t in re.split(r"(\{\d\})", de_muster) if t]
+    n = 0
+    while True:
+        infos, pins = _infos(g)
+        aps = [ni for ni in infos if str(ni.type_id).endswith("String|Append")]
+        innen = set()
+        for ni in aps:
+            for pn in ("A", "B"):
+                q = _quelle(_pin(ni, pn), pins)
+                if q and str(q[0].type_id).endswith("String|Append"):
+                    innen.add(q[0].node)
+        treffer = None
+        for top in [ni for ni in aps if ni.node not in innen]:
+            blatt, alle = [], []
+            _blaetter(top, pins, blatt, alle)
+            if len(blatt) != len(teile):
+                continue
+            args = {}
+            ok = True
+            for (art, wert), t in zip(blatt, teile):
+                m = re.fullmatch(r"\{(\d)\}", t)
+                if m and art == "arg":
+                    args[int(m.group(1))] = wert
+                elif not m and art == "lit" and wert == t:
+                    continue
+                else:
+                    ok = False
+                    break
+            if ok:
+                treffer = (top, alle, args)
+                break
+        if not treffer:
+            return n
+        top, alle, args = treffer
+        cur = _als_string(g, _st_aus(g, key=key))
+        for i in sorted(args):
+            quelle = args[i]
+            if i in uebersetze:
+                quelle = _als_string(g, _st_aus(g, quelle_pin=quelle))
+            rp = _neu(g, "Utilities|String|Replace", {"From": "{%d}" % i})
+            BT.connect_pins(cur, _pin(rp, "SourceString").pin_id)
+            BT.connect_pins(quelle, _pin(rp, "To").pin_id)
+            cur = _pin(rp, "ReturnValue", True).pin_id
+        _umstecken(top, cur)
+        for ni in alle:
+            if ni.node != top.node:
+                BT.delete_node(ni.node)
+        n += 1
+
+
+def kette_ueberall(bp, de_muster, key, uebersetze=()):
+    b = unreal.load_asset(bp)
+    return sum(kette(g, de_muster, key, uebersetze) for g in BT.list_graphs(b))
+
+
+def name_strings(g):
+    """ToString(Name) aus BreakSInventoryItemData -> ToString(MakeText(ST, „src:“ + Name)) (Gegenstandsname als Zeichenkette)."""
+    infos, pins = _infos(g)   # einmal sammeln: der Ersatz legt selbst ein ToString(Name) an (sonst Endlosschleife)
+    ziele = [x for x in infos if str(x.type_id).endswith("ToString(Name)") and (lambda q: q and "BreakSInventoryItemData" in str(q[0].type_id))(
+        _quelle(_pin(x, "InName"), pins))]
+    for ni in ziele:
+        q = list(_pin(ni, "InName").connected_pins)[0]
+        _umstecken(ni, _als_string(g, _st_aus(g, quelle_pin=q, name=True)))
+    return len(ziele)
+
+
+def typ_von(g, ende):
+    t = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(g, ende)]
+    t = [x for x in t if x.endswith(ende)]
+    return t[0] if t else None
+
+
+def txk_vor_aufruf(g, fn, aufruf_teil):
+    """ToText(String) vor einem Aufruf (Typ enthält aufruf_teil) -> Aufruf von fn (AshTxK-Kopie, mit Ablauf) davor."""
+    infos, pins = _infos(g)
+    n = 0
+    for tt in [ni for ni in infos if str(ni.type_id).endswith("ToText(String)")]:
+        infos, pins = _infos(g)
+        tt = next((x for x in infos if x.node == tt.node), None)
+        if tt is None:
+            continue
+        ziele = list(_pin(tt, "ReturnValue", True).connected_pins)
+        verbr = [pins[_kp(z)][0] for z in ziele if _kp(z) in pins]
+        if not verbr or not any(aufruf_teil in str(v.type_id) for v in verbr):
+            continue
+        typ = typ_von(g, fn)
+        if not typ:
+            print(TAG, "ACHTUNG", fn, "im Graphen nicht aufrufbar")
+            return n
+        call = BT.get_node_infos([BT.create_node(g, typ, unreal.IntPoint(0, 0))])[0]
+        ziel = next(v for v in verbr if aufruf_teil in str(v.type_id))
+        ex = next(p for p in ziel.input_pins if str(p.name) in ("execute", "exec"))
+        for c in list(ex.connected_pins):
+            BT.break_pins(c, ex.pin_id)
+            BT.connect_pins(c, _pin(call, "execute").pin_id)
+        BT.connect_pins(_pin(call, "then", True).pin_id, ex.pin_id)
+        s = _pin(tt, "InString")
+        if list(s.connected_pins):
+            BT.connect_pins(list(s.connected_pins)[0], _pin(call, "S").pin_id)
+        else:
+            BT.set_pin_value(_pin(call, "S").pin_id, str(s.value))
+        t_aus = _pin(call, "T", True).pin_id
+        for z in ziele:
+            BT.connect_pins(t_aus, z)
+        BT.delete_node(tt.node)
+        n += 1
+    return n
+
+
+def bank_titel(g):
+    """RightChop(Kopf, 8) -> Replace(Kopf, Präfix aus craft.queue_at, "")."""
+    infos, pins = _infos(g)
+    rc = next((ni for ni in infos if str(ni.type_id).endswith("String|RightChop")), None)
+    if not rc:
+        return 0
+    quelle = list(_pin(rc, "SourceString").connected_pins)[0]
+    vorn = _neu(g, "Utilities|String|Replace", {"From": "{0}", "To": ""})
+    BT.connect_pins(_als_string(g, _st_aus(g, key="craft.queue_at")), _pin(vorn, "SourceString").pin_id)
+    rp = _neu(g, "Utilities|String|Replace", {"To": ""})
+    BT.connect_pins(quelle, _pin(rp, "SourceString").pin_id)
+    BT.connect_pins(_pin(vorn, "ReturnValue", True).pin_id, _pin(rp, "From").pin_id)
+    _umstecken(rc, _pin(rp, "ReturnValue", True).pin_id)
+    return 1
+
+
+def gift_wert(g):
+    """AshNumPoison: Truncate(_max_temperature) -> Truncate(Toxicity des Spielerwerte-Bausteins)."""
+    infos, pins = _infos(g)
+    st = next((ni for ni in infos if str(ni.type_id).endswith("SetText(Text)") and any(
+        (lambda q: q and str(q[0].type_id).endswith("GetAshNumPoison"))(_quelle(p, pins)) for p in ni.input_pins)), None)
+    komp = next((ni for ni in infos if "GetComponentByClass" in str(ni.type_id)), None)
+    typ = typ_von(g, "GetToxicity")
+    if not (st and komp and typ):
+        print(TAG, "ACHTUNG Gift: SetText", bool(st), "Baustein", bool(komp), "Getter", typ)
+        return 0
+    # Kette rückwärts: SetText <- ToText <- Append(A) <- ToString(Integer) <- Truncate(<- _max_temperature)
+    tt = next(q for q in (_quelle(p, pins) for p in st.input_pins) if q and str(q[0].type_id).endswith("ToText(String)"))[0]
+    ap_ = _quelle(_pin(tt, "InString"), pins)[0]
+    ts = _quelle(_pin(ap_, "A"), pins)[0]
+    tr = _quelle(next(p for p in ts.input_pins if list(p.connected_pins)), pins)[0]
+    assert "Truncate" in str(tr.type_id), tr.type_id
+    tr_in = next(p for p in tr.input_pins if list(p.connected_pins))
+    get = BT.get_node_infos([BT.create_node(g, typ, unreal.IntPoint(0, 0))])[0]
+    BT.connect_pins(_pin(komp, "ReturnValue", True).pin_id, _pin(get, "self").pin_id)
+    BT.break_pins(list(tr_in.connected_pins)[0], tr_in.pin_id)
+    BT.connect_pins(get.output_pins[0].pin_id, tr_in.pin_id)
+    return 1
+
+
+def haltbarkeit_zeile(bp):
+    """AshRStatsTick: Zeile AshRS0 nur zeigen, wenn Schutz (Rüstung) oder Haltbarkeit > 0 (Material: keine Haltbarkeit)."""
+    b = unreal.load_asset(bp)
+    reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.AshRS0"), bIsVariable=True)
+    BT.compile_blueprint(b, True)
+    g = BT.get_graph(b, "AshRStatsTick")
+    alt = str(BT.read_graph_dsl(g))
+    z = next((l for l in alt.splitlines() if "GetAshRS0_V" in l), "")
+    m = re.search(r"\(select (\S+) \(Utilities\|String\|Append.*?\(select \(> (\(Utilities\|Struct\|BreakSCraftingRequiement \S+\)) 0\.0\)", z)
+    if not m or "GetAshRS0)" in alt:
+        print(TAG, "ACHTUNG Haltbarkeit: Muster nicht gefunden oder schon da")
+        return 0
+    zeile_ = f'  (Widget|SetVisibility (Variables|W_Crafting|GetAshRS0) (select (or {m.group(1)} (> {m.group(2)} 0.0)) "Visible" "Collapsed"))'
+    neu = re.sub(r"(\n\s*\(CallFunction\|AshRExtra\)\))\s*$", "\n" + zeile_ + r"\1", alt)
+    assert neu != alt
+    leeren(g)
+    schreiben(g, neu)
+    return 1
+
+
+if U10 == "l2b_d":
+    G = lambda bp, n: BT.get_graph(unreal.load_asset(bp), n)
+    erg = {}
+    erg["Werkbank-Titel"] = bank_titel(G(P_INV, "AshBenchFind"))
+    erg["Gift"] = gift_wert(G(P_INV, "AshValues"))
+    erg["Haltbarkeit"] = haltbarkeit_zeile(P_CRAFT)
+    # Interaktion
+    pcp = "/Game/Ash/Core/BP_PlayerController"
+    txk_fn(pcp, "AshTxKPC")
+    erg["Interaktion"] = sum(txk_vor_aufruf(g, "AshTxKPC", "UpdateInfo") for g in BT.list_graphs(unreal.load_asset(pcp)))
+    # Rest-Formate
+    erg["Lager Code"] = kette_ueberall(pfad("WBP_AshLager"), "Code {0}", "lobby.code")
+    erg["Lager Aufbruch"] = kette_ueberall(pfad("WBP_AshLager"), "Aufbruch in {0}", "lobby.departing")
+    erg["Lager Rauswurf"] = kette_ueberall(pfad("WBP_AshLager"), "„{0}“ aus dem Lager entfernen?", "lobby.kick_ask")
+    erg["Koop Code"] = kette_ueberall(pfad("WBP_AshCoop"), "Dein Code: {0}", "coop.your_code")
+    erg["Weltzeile"] = kette_ueberall(pfad("WBP_AshWorldRow"), "Spieler {0} / {1} · Ping {2} ms", "coop.world_info")
+    psi = pfad("W_Shop_Item")
+    erg["Posten Name"] = sum(name_strings(g) for g in BT.list_graphs(unreal.load_asset(psi)))
+    erg["Posten je"] = kette_ueberall(psi, "{0} (je {1})", "shop.item_each")
+    erg["Posten · je"] = kette_ueberall(psi, "{0} · je {1}", "shop.amount_each")
+    # Karte: Arten und Kurztexte englisch (Quelle), Anzeige über src:
+    import csv as _c
+    d = list(_c.DictReader(open("G:/Game/Tools/ash_tables/ash_st_texte_daten.csv", encoding="utf-8")))
+    en = lambda liste: "|".join(z["en"] for z in sorted((z for z in d if z["liste"] == liste), key=lambda z: int(z["nr"])))
+    de = lambda liste: "|".join(z["de"] for z in sorted((z for z in d if z["liste"] == liste), key=lambda z: int(z["nr"])))
+    gk = G(pfad("W_Bigmap"), "SeiteK")
+    infos, pins = _infos(gk)
+    n_arr = 0
+    for ni in infos:
+        if str(ni.type_id).endswith("ParseIntoArray"):
+            s = _pin(ni, "SourceString")
+            for liste in ("W_Bigmap ART_NAMEN", "W_Bigmap ART_TEXTE"):
+                if not list(s.connected_pins) and str(s.value) == de(liste):
+                    BT.set_pin_value(s.pin_id, en(liste))
+                    n_arr += 1
+    erg["Karte Listen"] = n_arr
+    erg["Karte Art"] = kette(gk, "{0} · {1} m", "map.pin_kind_dist", uebersetze=(0,))
+    erg["Karte Text"] = wort_ziel(gk, "GetGewText")
+    print(TAG, "L2b d", erg)
+    print(TAG, "erwartet: Werkbank-Titel 1, Gift 1, Haltbarkeit 1, Interaktion ≥1, Lager je 1, Koop 1, Weltzeile 1, Posten Name ≥1,",
+          "Posten je ≥1, Posten · je 1, Karte Listen 2, Karte Art 1, Karte Text 1")
+    for p in (P_INV, P_CRAFT, pcp, pfad("WBP_AshLager"), pfad("WBP_AshCoop"), pfad("WBP_AshWorldRow"), psi, pfad("W_Bigmap")):
+        meine.append(p)
+        print(TAG, p.rsplit("/", 1)[1], kompilieren(p))
+    speichern()

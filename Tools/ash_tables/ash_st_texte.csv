@@ -1840,6 +1840,8 @@ src:9mm Ammunition,9mm Ammunition,9mm Ammunition
 src:ACOG Scope,ACOG Scope,ACOG Scope
 src:AK-47,AK-47,AK-47
 src:Accuracy of light on surfaces. Takes effect immediately.,Accuracy of light on surfaces. Takes effect immediately.,Genauigkeit von Licht auf Oberflächen. Wirkt sofort.
+src:Activate,Activate,Aktivieren
+src:Activate Camp,Activate Camp,Lager aktivieren
 src:Alchemy Station,Alchemy Station,Alchemiestation
 src:All parts,All parts,Alle Teile da
 src:Ancestral Blade,Ancestral Blade,Ancestral Blade
@@ -1912,6 +1914,8 @@ src:Chicken Feeder,Chicken Feeder,Hühnerfutterkasten
 src:Chocolate Bar,Chocolate Bar,Chocolate Bar
 src:Clay,Clay,Lehm
 src:Clay Jug,Clay Jug,Tonkrug
+src:Close Door,Close Door,Tür schließen
+src:Close Gate,Close Gate,Tor schließen
 src:Cloth,Cloth,Cloth
 src:Cloth Cap,Cloth Cap,Cloth Cap
 src:Cloth Shirt,Cloth Shirt,Cloth Shirt
@@ -1951,12 +1955,14 @@ src:Damage,Damage,Schaden
 src:Dark Leather Boots,Dark Leather Boots,Dark Leather Boots
 src:Dark Leather Gloves,Dark Leather Gloves,Dark Leather Gloves
 src:Dark Leather Pants,Dark Leather Pants,Dark Leather Pants
+src:Deactivate,Deactivate,Deaktivieren
 src:Density and range of grass and bushes. Takes effect immediately.,Density and range of grass and bushes. Takes effect immediately.,Dichte und Reichweite von Gras und Büschen. Wirkt sofort.
 src:Desert Military Helmet,Desert Military Helmet,Desert Military Helmet
 src:Desert Military Jeans,Desert Military Jeans,Desert Military Jeans
 src:Diamonds when needed: the seal glows only in danger. Always: the diamonds stay visible. Saved; takes effect in game with the HUD rework.,Diamonds when needed: the seal glows only in danger. Always: the diamonds stay visible. Saved; takes effect in game with the HUD rework.,Rauten bei Bedarf: das Siegel glimmt erst bei Gefahr. Immer: die Rauten bleiben sichtbar. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.
 src:Distilled Essence,Distilled Essence,Destillierte Essenz
 src:Dorf,Dorf,Dorf
+src:Drink Water,Drink Water,Wasser trinken
 src:Durability,Durability,Haltbarkeit
 "src:E at a station opens its crafting.
 Choose a recipe, Enter: craft.
@@ -2030,6 +2036,10 @@ Only the host saves and loads.","In der Pause „Freunde einladen“ (Tab) öffn
 Nur der Gastgeber speichert und lädt."
 src:In the windows,In the windows,In den Fenstern
 src:In-game display,In-game display,Anzeige im Spiel
+src:Interact,Interact,Benutzen
+src:Interact Doors,Interact Doors,Tür bedienen
+src:Interact Garage Doors,Interact Garage Doors,Tor bedienen
+src:Interact window,Interact window,Fenster bedienen
 src:Interface language. Takes effect immediately.,Interface language. Takes effect immediately.,Sprache der Oberfläche. Wirkt sofort.
 src:Iron Arrow,Iron Arrow,Iron Arrow
 src:Iron Hammer,Iron Hammer,Eisenhammer
@@ -2068,6 +2078,8 @@ src:Light Leather Pants,Light Leather Pants,Light Leather Pants
 src:Light bouncing off walls and floor. Off saves a lot of performance; interiors get darker. Takes effect immediately.,Light bouncing off walls and floor. Off saves a lot of performance; interiors get darker. Takes effect immediately.,"Licht, das von Wänden und Boden zurückstrahlt. Aus spart viel Leistung, Innenräume werden dunkler. Wirkt sofort."
 src:Linen Coif,Linen Coif,Linen Coif
 src:Lockpick,Lockpick,Lockpick
+src:Loot Dead Body,Loot Dead Body,Leiche durchsuchen
+src:Loot toolbox,Loot toolbox,Werkzeugkiste durchsuchen
 src:M4,M4,M4
 src:MRE,MRE,MRE
 src:Machette,Machette,Machette
@@ -2103,6 +2115,18 @@ src:Numbers above enemies you hit. Saved; takes effect in game with the HUD rewo
 src:Oak Handle,Oak Handle,Eichengriff
 src:Oak Wood,Oak Wood,Eichenholz
 src:Off,Off,Aus
+src:Open Campfire,Open Campfire,Lagerfeuer öffnen
+src:Open Container,Open Container,Behälter öffnen
+src:Open Door,Open Door,Tür öffnen
+src:Open Furnace,Open Furnace,Ofen öffnen
+src:Open Gate,Open Gate,Tor öffnen
+src:Open Shop,Open Shop,Handeln
+src:Open Stash,Open Stash,Versteck öffnen
+src:Open Storage,Open Storage,Kiste öffnen
+src:Open Stuck Hood,Open Stuck Hood,Klemmende Klappe öffnen
+src:Open Trunk,Open Trunk,Truhe öffnen
+src:Open Turret Storage,Open Turret Storage,Geschützlager öffnen
+src:Open storage,Open storage,Lager öffnen
 src:Orange Fish,Orange Fish,Oranger Fisch
 src:Other,Other,Sonstiges
 src:Paladin Helm,Paladin Helm,Paladin Helm
@@ -2112,6 +2136,8 @@ src:Parachute,Parachute,Parachute
 src:Pepper,Pepper,Pepper
 src:Pepper Seeds,Pepper Seeds,Pepper Seeds
 src:Pickaxe,Pickaxe,Pickaxe
+src:Pickup Arrow,Pickup Arrow,Pfeil aufheben
+src:Pickup Spear,Pickup Spear,Speer aufheben
 src:Pig Feeder,Pig Feeder,Schweinetrog
 src:Pills,Pills,Pills
 src:Pirate's Shelf,Pirate's Shelf,Piratenregal
@@ -2166,6 +2192,7 @@ Choose the item in the backpack, then Repair.","Repair at the workbench, anvil a
 Choose the item in the backpack, then Repair.","Reparieren geht an Werkbank, Amboss und Schneiderbank.
 Im Rucksack das Teil wählen, dann Reparieren."
 src:Resin,Resin,Resin
+src:Revive,Revive,Aufhelfen
 src:Rocket,Rocket,Rocket
 src:Rogue's Boots,Rogue's Boots,Rogue's Boots
 src:Rogue's Doublet,Rogue's Doublet,Rogue's Doublet
@@ -2177,6 +2204,8 @@ src:Rough Iron Sword,Rough Iron Sword,Grobes Eisenschwert
 src:Same setting as under Game. Saved; takes effect in game with the HUD rework.,Same setting as under Game. Saved; takes effect in game with the HUD rework.,Gleiche Einstellung wie unter Spiel. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.
 src:Sand,Sand,Sand
 src:Seal Chain,Seal Chain,Seal Chain
+src:Search Airdrop,Search Airdrop,Abwurf durchsuchen
+src:Search trash bin,Search trash bin,Mülltonne durchsuchen
 src:Sentry,Sentry,Selbstschussanlage
 src:Sharpness and range of shadows. Takes effect immediately.,Sharpness and range of shadows. Takes effect immediately.,Schärfe und Reichweite der Schatten. Wirkt sofort.
 src:Shield,Shield,Schild

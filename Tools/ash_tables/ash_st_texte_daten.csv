@@ -572,6 +572,35 @@ W_Crafting Wörter,37,Brunnen,Well,src:Well
 W_Crafting Wörter,38,Werkbank,Workbench,src:Workbench
 W_Crafting Wörter,39,Bewegung,Movement,src:Movement
 W_Crafting Wörter,40,Händler,Traders,src:Traders
+W_Crafting Wörter,41,Lager aktivieren,Activate Camp,src:Activate Camp
+W_Crafting Wörter,42,Tür schließen,Close Door,src:Close Door
+W_Crafting Wörter,43,Tor schließen,Close Gate,src:Close Gate
+W_Crafting Wörter,44,Wasser trinken,Drink Water,src:Drink Water
+W_Crafting Wörter,45,Fenster bedienen,Interact window,src:Interact window
+W_Crafting Wörter,46,Tür bedienen,Interact Doors,src:Interact Doors
+W_Crafting Wörter,47,Tor bedienen,Interact Garage Doors,src:Interact Garage Doors
+W_Crafting Wörter,48,Leiche durchsuchen,Loot Dead Body,src:Loot Dead Body
+W_Crafting Wörter,49,Werkzeugkiste durchsuchen,Loot toolbox,src:Loot toolbox
+W_Crafting Wörter,50,Lagerfeuer öffnen,Open Campfire,src:Open Campfire
+W_Crafting Wörter,51,Behälter öffnen,Open Container,src:Open Container
+W_Crafting Wörter,52,Tür öffnen,Open Door,src:Open Door
+W_Crafting Wörter,53,Ofen öffnen,Open Furnace,src:Open Furnace
+W_Crafting Wörter,54,Tor öffnen,Open Gate,src:Open Gate
+W_Crafting Wörter,55,Handeln,Open Shop,src:Open Shop
+W_Crafting Wörter,56,Versteck öffnen,Open Stash,src:Open Stash
+W_Crafting Wörter,57,Kiste öffnen,Open Storage,src:Open Storage
+W_Crafting Wörter,58,Lager öffnen,Open storage,src:Open storage
+W_Crafting Wörter,59,Klemmende Klappe öffnen,Open Stuck Hood,src:Open Stuck Hood
+W_Crafting Wörter,60,Truhe öffnen,Open Trunk,src:Open Trunk
+W_Crafting Wörter,61,Geschützlager öffnen,Open Turret Storage,src:Open Turret Storage
+W_Crafting Wörter,62,Pfeil aufheben,Pickup Arrow,src:Pickup Arrow
+W_Crafting Wörter,63,Speer aufheben,Pickup Spear,src:Pickup Spear
+W_Crafting Wörter,64,Abwurf durchsuchen,Search Airdrop,src:Search Airdrop
+W_Crafting Wörter,65,Mülltonne durchsuchen,Search trash bin,src:Search trash bin
+W_Crafting Wörter,66,Aufhelfen,Revive,src:Revive
+W_Crafting Wörter,67,Aktivieren,Activate,src:Activate
+W_Crafting Wörter,68,Deaktivieren,Deactivate,src:Deactivate
+W_Crafting Wörter,69,Benutzen,Interact,src:Interact
 SpeicherOrtP/HerkunftText (gespeicherter Ort),0,Bett,Bed,src:Bed
 alte Spielstände (deutsch gespeichert),0,Bett,Bett,src:Bett
 SpeicherOrtP/HerkunftText (gespeicherter Ort),1,Dorf,Village,src:Village

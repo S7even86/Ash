@@ -156,6 +156,16 @@ CRAFT_WORTE = [
  ("Water Storage", "Wasserfass"), ("Well", "Brunnen"), ("Workbench", "Werkbank"),
  # Bereiche der Ash-Hilfe (WBP_AshHelpWindow B0–B8, l2b_hilfe)
  ("Movement", "Bewegung"), ("Traders", "Händler"),
+ # Interaktions-Hinweise in der Welt (S_InteractionSystem_InteractionData.Interaction String, aus den Blueprints gelesen; l2b_d)
+ ("Activate Camp", "Lager aktivieren"), ("Close Door", "Tür schließen"), ("Close Gate", "Tor schließen"), ("Drink Water", "Wasser trinken"),
+ ("Interact window", "Fenster bedienen"), ("Interact Doors", "Tür bedienen"), ("Interact Garage Doors", "Tor bedienen"),
+ ("Loot Dead Body", "Leiche durchsuchen"), ("Loot toolbox", "Werkzeugkiste durchsuchen"), ("Open Campfire", "Lagerfeuer öffnen"),
+ ("Open Container", "Behälter öffnen"), ("Open Door", "Tür öffnen"), ("Open Furnace", "Ofen öffnen"), ("Open Gate", "Tor öffnen"),
+ ("Open Shop", "Handeln"), ("Open Stash", "Versteck öffnen"), ("Open Storage", "Kiste öffnen"), ("Open storage", "Lager öffnen"),
+ ("Open Stuck Hood", "Klemmende Klappe öffnen"), ("Open Trunk", "Truhe öffnen"), ("Open Turret Storage", "Geschützlager öffnen"),
+ ("Pickup Arrow", "Pfeil aufheben"), ("Pickup Spear", "Speer aufheben"), ("Search Airdrop", "Abwurf durchsuchen"),
+ ("Search trash bin", "Mülltonne durchsuchen"), ("Revive", "Aufhelfen"), ("Activate", "Aktivieren"), ("Deactivate", "Deaktivieren"),
+ ("Interact", "Benutzen"),
 ]
 # Korrekturen der Leitung (09.11.), damit der nächste Bau sie nicht überschreibt
 DE_KORREKTUR = {"eq.feet": "FÜSSE", "src:Shield": "Schild", "key.drop": "Ablegen", "u4a.drop_all": "Alle ablegen",
