@@ -35,7 +35,7 @@ Grundlage: Prüfer-Sicht `2026-11-09-u4-konzept-pruefer.md`, Fundliste `2026-11-
 3. **Inventar:** F2 ganze Reihen, F1 Ausrüstungs-Kasten über Namen, F3 Umriss-Symbole je Fach.
 4. **Baumodus-Hinweis und Interaktion (F21):** feste Stelle Mitte unten, A3-Hinweisleiste.
 5. **Chat-Hinweis (F22):** nur im Koop mit Mitspieler, drei Sekunden nach neuer Nachricht.
-6. **Rezeptliste (F11):** eindeutige Namen, Fackeln in eigene Gruppe, Sinn-Prüfung je Rezept.
+6. **Rezeptliste (F11):** später, mit S7even (Fackeln und alle Werkzeuge gemeinsam: Rezepte, Namen, Animationen; S7even 09.11.).
 7. **Kiste:** Platzzahl eine Schreibweise (F7); 14 oder 20 Plätze (F6) → Frage an S7even.
 8. **F18:** `BFL_OnlineSystem.GetPlayerName` (Steam) auf Aufrufer prüfen, wie Punkt 2.5 merken.
 9. **Rest-Fenster mit Bild EN/DE:** Dialog, Karte, Lobby-Figur, Niedergeschlagen, Ash-Hilfe.

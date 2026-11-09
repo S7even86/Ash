@@ -1562,7 +1562,10 @@ if U10 == "l2b_d":
 # per DSL geschrieben, kein Neuschreiben vorhandener Graphen) und ein Aufruf hinter dem vorhandenen SetText(AshRS0_V).
 # Regel: Zeile AshRS0 (Haltbarkeit/Schutz) sichtbar, außer der Wert ist „–“ (= keine Rüstung und Haltbarkeit 0, z. B. Material).
 RS0_SICHT = """(fn AshRS0Sicht (Wert)
-  (Widget|SetVisibility (Variables|W_Crafting|GetAshRS0) (select (Utilities|String|EqualExactly(String) Wert "–") "Collapsed" "Visible")))"""
+  (if (Utilities|String|EqualExactly(String) Wert "–")
+    (Widget|SetVisibility (Variables|W_Crafting|GetAshRS0) "Collapsed")
+    (else
+      (Widget|SetVisibility (Variables|W_Crafting|GetAshRS0) "Visible"))))"""   # select mit Texten passt nicht in den Sichtbarkeits-Eingang (Leitung)
 
 if U10 == "l2b_d2":
     b = unreal.load_asset(P_CRAFT)
@@ -1600,4 +1603,25 @@ if U10 == "l2b_d2":
     print(TAG, "W_Shop_Item", kompilieren(psi))
     meine.append(P_CRAFT)
     print(TAG, "W_Crafting", kompilieren(P_CRAFT))
+    speichern()
+
+
+# ===================== Haltbarkeit bei Material aus (Prüfer e, Leitung 09.11.) =====================
+# Der Stock hat in den Rezeptdaten Haltbarkeit 2, darum zeigte AshRS0Sicht die Zeile weiter. Zusätzlich: Art = „Material“ (im
+# Text der Art-Zeile AshRType, verglichen mit src:Material in der gewählten Sprache) → Zeile aus.
+RS0_SICHT2 = """(fn AshRS0Sicht (Wert)
+  (bind typ (Utilities|String|ToString(Text) (Widget|GetText(Text) (Variables|W_Crafting|GetAshRType))))
+  (bind mat (Utilities|String|ToString(Text) (Utilities|Text|MakeTextfromStringTable(Advanced) "/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI" "src:Material")))
+  (if (or (Utilities|String|EqualExactly(String) Wert "\u2013") (Utilities|String|EqualExactly(String) typ mat))
+    (Widget|SetVisibility (Variables|W_Crafting|GetAshRS0) "Collapsed")
+    (else
+      (Widget|SetVisibility (Variables|W_Crafting|GetAshRS0) "Visible"))))"""
+if U10 == "l2b_d3":
+    b = unreal.load_asset(P_CRAFT)
+    g = BT.get_graph(b, "AshRS0Sicht")
+    leeren(g)
+    schreiben(g, RS0_SICHT2)
+    print(TAG, "AshRS0Sicht", [l.strip() for l in BT.read_graph_dsl(g).splitlines()][:3])
+    meine.append(P_CRAFT)
+    kompilieren(P_CRAFT)
     speichern()
