@@ -13,6 +13,7 @@ Jeder Spieler stellt sich vor dem Aufbruch in der Lobby „Lager vor dem Aufbruc
 - Menüs (08.11.): nur Klicken, keine Tasten-Kästchen, kein Paket-Logo, Band passt bei jeder Größe (1280–1920 geprüft), wenig UI. Esc = Zurück überall.
 - Sprache (09.11., für immer): Englisch als Quelle, Deutsch über Settings → Language.
 - Qualität: Haare müssen auf jedem Kopf sitzen; „fertig“ nur mit Nahbild von vorn je Kopf.
+- Köpfe (S7even 09.11. abends, über den Überwacher): Die vier Vorlagen K1–K4 aus dem alten Ash bleiben. Die Kopf-Liste kommt aus `ash_figur_teile.csv`, nicht fest auf vier; neue Köpfe hängen hinten an (Kopf backen, Grooms binden, Zeile ergänzen), alte Spielstände bleiben gültig.
 
 ## Lösung
 
