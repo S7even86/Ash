@@ -1889,3 +1889,150 @@ if U10 == "knocked_linie":
     meine.append(ps)
     print(TAG, kompilieren(ps))
     speichern()
+
+
+# ===================== Einstellungen (S7even 09.11., Video): Reiter nur Q/E, Rahmen überlagert, Titel deutsch =====================
+# 1. Reiter per Klick (Regel „Menüs nur Klicken“): OnMouseButtonDown prüft, über welchem Reiter die Maus ist; Reiter-Kästen hit-testbar.
+# 2. Rahmen hatten feste Pixel-Abstände für 16:9 (links 96…826, rechts ab 1133) – im breiten Fenster schob sich der linke unter den
+#    rechten (Werte hinter „Description“). Jetzt liegen beide in einer mittigen 16:9-Fläche (SizeBox 1920) wie die U4a-Fenster.
+# 3. Rahmentitel kam aus ReiterNamen (deutsch) per ToText → englische Namen + MakeTextfromStringTable(src:<Name>).
+P_SETW = "/Game/Ash/UI/Menus/WBP_AshSettings"
+SET_MAUS = """(fn OnMouseButtonDown (MyGeometry MouseEvent)
+  (for i (range 7)
+    (if (Widget|IsHovered (Widget|Panel|GetChildAt (Variables|WBP_AshSettings|GetReiter) i))
+      (CallFunction|ReiterZeigen :Nr i)))
+  (return (Widget|EventReply|Handled)))"""
+if U10 == "einst_fix":
+    b = unreal.load_asset(P_SETW)
+    # 3. Titel
+    cdo = unreal.get_default_object(b.generated_class())
+    cdo.set_editor_property("ReiterNamen", ["Game", "HUD", "Graphics", "Audio", "Controls", "Accessibility", "About"])
+    g = BT.get_graph(b, "ReiterZeigen")
+    k = lambda pid: re.sub(r"\(0x[0-9A-Fa-f]+\)", "", str(pid))
+    infos = BT.get_node_infos(BT.find_nodes(g, ""))
+    get_ = [n for n in infos if "Array|Get" in str(n.type_id)]
+    tt = [n for n in infos if str(n.type_id).endswith("ToText(String)")]
+    ziel_tt = None
+    for n in tt:
+        ein = n.input_pins[0]
+        if any(k(c) in {k(p.pin_id) for a in get_ for p in a.output_pins} for c in ein.connected_pins):
+            ziel_tt = n
+    if ziel_tt:
+        quelle = list(ziel_tt.input_pins[0].connected_pins)[0]
+        ziele = [c for p in ziel_tt.output_pins for c in p.connected_pins]
+        BT.delete_node(ziel_tt.node)
+        ap = BT.get_node_infos([BT.create_node(g, "Utilities|String|Append", unreal.IntPoint(0, 400))])[0]
+        mt = BT.get_node_infos([BT.create_node(g, "Utilities|Text|MakeTextfromStringTable(Advanced)", unreal.IntPoint(300, 400))])[0]
+        BT.set_pin_value(next(p for p in ap.input_pins if str(p.name) == "A").pin_id, "src:")
+        BT.connect_pins(quelle, next(p for p in ap.input_pins if str(p.name) == "B").pin_id)
+        BT.set_pin_value(next(p for p in mt.input_pins if str(p.name) == "TableId").pin_id, "/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI")
+        BT.connect_pins(next(p for p in ap.output_pins if str(p.name) == "ReturnValue").pin_id, next(p for p in mt.input_pins if str(p.name) == "Key").pin_id)
+        for z in ziele:
+            BT.connect_pins(next(p for p in mt.output_pins if str(p.name) == "ReturnValue").pin_id, z)
+    print(TAG, "Titel", [l.strip()[:160] for l in BT.read_graph_dsl(g).splitlines() if "TitelText" in l])
+    # 1. Klick
+    funcs = [str(x) for x in BT.list_graphs(b)] if hasattr(BT, "list_graphs") else []
+    gm = BT.get_graph(b, "OnMouseButtonDown") if any("OnMouseButtonDown" in f for f in funcs) else graph_neu(b, "OnMouseButtonDown")
+    leeren(gm)
+    schreiben(gm, SET_MAUS)
+    for i in range(7):
+        w_(P_SETW, f"Reiter{i}").set_visibility(unreal.SlateVisibility.VISIBLE)
+    # 2. 16:9-Fläche
+    if w_(P_SETW, "Mitte169"):
+        w_(P_SETW, "Mitte169").set_width_override(1920.0)
+    if not w_(P_SETW, "Mitte169"):
+        sbx = add(P_SETW, C["SizeBox"], "Mitte169", "Wurzel")
+        sbx.set_width_override(1920.0)   # setzt auch den Schalter „Override“ (set_editor_property tut das nicht)
+        slot(sbx, h="CENTER", v="FILL")
+        add(P_SETW, C["Overlay"], "Mitte169O", "Mitte169")
+        for n, pad in (("SeiteRahmen", (96, 130, 826, 108)), ("ErklaerRahmen", (1133, 130, 96, 108))):
+            reg("MoveWidget", widgetBlueprint=ref(bp_pfad(P_SETW)), widget=ref(f"{bp_pfad(P_SETW)}:WidgetTree.{n}"),
+                newParent=ref(f"{bp_pfad(P_SETW)}:WidgetTree.Mitte169O"), childIndex=-1)
+            slot(w_(P_SETW, n), pad=pad, h="FILL", v="FILL")
+    print(TAG, "Wurzel", [c.get_name() for c in w_(P_SETW, "Wurzel").get_all_children()], [c.get_name() for c in w_(P_SETW, "Mitte169O").get_all_children()])
+    meine.append(P_SETW)
+    print(TAG, kompilieren(P_SETW))
+    speichern()
+
+
+# ===================== Einstellungszeile: Pfeile ‹ › mit größerer Klickfläche (Leitung 09.11.) =====================
+# „‹“ war ~6 px breit; ein Klick knapp daneben traf die Zeile und zählte hoch (R_MAUS: nicht über Links → +1).
+if U10 == "pfeil_flaeche":
+    pr = "/Game/Ash/UI/Menus/WBP_AshSettingRow"
+    unreal.load_asset(pr)
+    for n in ("Links", "Rechts"):
+        t = w_(pr, n)
+        t.set_editor_property("min_desired_width", 28.0)
+        t.set_editor_property("justification", unreal.TextJustify.CENTER)
+    meine.append(pr)
+    print(TAG, kompilieren(pr))
+    speichern()
+
+
+# ===================== Beenden-Rückfrage: Klick auf „Yes“ kam nicht an (S7even 09.11.: „mehrfach Yes drücken“) =====================
+# Im Play: Maus über KnopfJa (IsHovered true), Mausdruck setzt den Knopf aber nicht auf „gedrückt“; direkter Aufruf BeendenJa beendet.
+# Absicherung: OnMouseButtonDown des Hauptmenüs wertet bei offener Rückfrage Ja/Nein selbst aus (wirkt beim Drücken).
+MAIN_MAUS2 = """(fn OnMouseButtonDown (MyGeometry MouseEvent)
+  (if (Widget|IsVisible (Variables|WBP_AshMainMenu|GetRueckfrage))
+    (if (Widget|IsHovered (Variables|WBP_AshMainMenu|GetKnopfJa))
+      (Class|WLobbyMenu|ExitGame :self (Variables|Default|GetLobby))
+      (return (Widget|EventReply|Handled))
+      (elif (Widget|IsHovered (Variables|WBP_AshMainMenu|GetKnopfNein))
+        (Widget|SetVisibility (Variables|WBP_AshMainMenu|GetRueckfrage) "Collapsed")
+        (return (Widget|EventReply|Handled))
+        (else
+          (return (Widget|EventReply|Unhandled)))))
+    (else
+      (if (Widget|IsHovered (Widget|Panel|GetChildAt (Variables|WBP_AshMainMenu|GetListe) (Variables|Default|GetAuswahl)))
+        (CallFunction|Bestaetigen)
+        (return (Widget|EventReply|Handled))
+        (else
+          (return (Widget|EventReply|Unhandled)))))))"""
+# Nach rueck_fokus unnötig (Knopf nimmt den Druck selbst): beenden_klick_zurueck stellt die Fassung aus u4b_menue.py her.
+MAIN_MAUS_ALT = """(fn OnMouseButtonDown (MyGeometry MouseEvent)
+  (if (Widget|IsVisible (Variables|WBP_AshMainMenu|GetRueckfrage))
+    (return (Widget|EventReply|Unhandled))
+    (else
+      (if (Widget|IsHovered (Widget|Panel|GetChildAt (Variables|WBP_AshMainMenu|GetListe) (Variables|Default|GetAuswahl)))
+        (CallFunction|Bestaetigen)
+        (return (Widget|EventReply|Handled))
+        (else
+          (return (Widget|EventReply|Unhandled)))))))"""
+if U10 == "beenden_klick_zurueck":
+    pm = "/Game/Ash/UI/Menus/WBP_AshMainMenu"
+    b = unreal.load_asset(pm)
+    g = BT.get_graph(b, "OnMouseButtonDown")
+    leeren(g)
+    schreiben(g, MAIN_MAUS_ALT)
+    meine.append(pm)
+    print(TAG, kompilieren(pm))
+    speichern()
+
+if U10 == "beenden_klick":
+    pm = "/Game/Ash/UI/Menus/WBP_AshMainMenu"
+    b = unreal.load_asset(pm)
+    g = BT.get_graph(b, "OnMouseButtonDown")
+    leeren(g)
+    schreiben(g, MAIN_MAUS2)
+    meine.append(pm)
+    print(TAG, kompilieren(pm))
+    speichern()
+
+
+# ===================== Rückfrage-Knöpfe nicht fokussierbar (Ursache „mehrfach Yes“) =====================
+# Der Tick des Hauptmenüs (und der Pause) setzt den Tastatur-Fokus zurück aufs Fenster; ein Knopf, der beim Drücken den Fokus nimmt,
+# verliert ihn im nächsten Bild und bricht den Druck ab (OnClicked kommt nie). Ohne Fokus bleibt der Druck stehen. Tastatur: E/Esc.
+RUECK_KNOEPFE = {"WBP_AshMainMenu": ("KnopfJa", "KnopfNein"), "WBP_AshPauseMenu": ("RueckJa", "RueckNein"),
+                 "WBP_AshSaveWindow": ("FrageJa", "FrageNein"), "WBP_AshLager": ("RausJa", "RausNein")}
+if U10 == "rueck_fokus":
+    for bpn, knoepfe in RUECK_KNOEPFE.items():
+        p = pfad(bpn)
+        unreal.load_asset(p)
+        for k in knoepfe:
+            if w_(p, k):
+                w_(p, k).set_editor_property("is_focusable", False)
+                print(TAG, bpn, k, "nicht fokussierbar")
+        meine.append(p)
+    for p in dict.fromkeys(meine):
+        kompilieren(p)
+    speichern()
