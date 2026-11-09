@@ -139,6 +139,14 @@ HELFER_KEYS = [
  ("save.place_unknown", "unknown place", "unbekannter Ort", "fn OrtName"),
 ]
 
+# Rahmentitel der Aufgaben 10c/10d (u4a_a3_u10.py, rahmen_um liest frame.<titel klein>)
+RAHMEN_KEYS = [
+ ("frame.quest", "Quest", "Quest", "W_Menu"),
+ ("frame.survivor", "Survivor", "Überleben", "W_SkillCategoryMenu"),
+ ("frame.agility", "Agility", "Gewandtheit", "W_SkillCategoryMenu"),
+ ("frame.power", "Power", "Kraft", "W_SkillCategoryMenu"),
+]
+
 # Ash-Menüs vor Paket-Schlüsseln (Leitung 09.11.: „Einstellungen“ wurde über chat.configuration zu „Configuration“).
 # Widget -> Schlüssel aus ash_ui_strings.csv (Unterstrich → Punkt) bzw. vorhandene Ash-Schlüssel; stehen in der Ersatzliste ganz oben.
 VORRANG = {
@@ -475,6 +483,10 @@ def main():
     for k, en, de, fund in HELFER_KEYS:
         tab[k] = {"Key": k, "SourceString": en, "de": de}
         ersatz.append({"key": k, "heute": de, "widget": "Spielstand-Helfer", "ort": "Rückgabe der Hilfsfunktion", "fundstelle": fund})
+    for k, en, de, w in RAHMEN_KEYS:
+        assert k not in fremd_keys, k
+        tab[k] = {"Key": k, "SourceString": en, "de": de}
+        ersatz.append({"key": k, "heute": en, "widget": w, "ort": "Rahmentitel (u4a_a3_u10.py)", "fundstelle": "Tools/u4a_a3_u10.py"})
 
     # 7. Designer-Texte (Baum) ohne Eintrag, aus dem Editor gelesen (Leitung 09.11.); nach den Formaten, damit kein Key überschrieben wird
     for w, paare in BAUM.items():

@@ -845,6 +845,10 @@ src:{0} min,{0} min,{0} min
 src:{0} · {1},{0} · {1},{0} · {1}
 src:{0} · {1} m,{0} · {1} m,{0} · {1} m
 src:{0}.{1}.{2} {3},{0}.{1}.{2} {3},{0}.{1}.{2} {3}
+src:Agility,Agility,Gewandtheit
+src:Power,Power,Kraft
+src:Quest,Quest,Quest
+src:Survivor,Survivor,Überleben
 about.bow_arrow,Bow & Arrow,Bow & Arrow
 about.cinzel,Cinzel,Cinzel
 about.cool_bow,Cool Bow,Cool Bow
@@ -922,6 +926,10 @@ fire.done,Done,Fertig
 fire.fuel_left,Fuel · burns for {0}:{1},Brennstoff · brennt noch {0}:{1}
 fire.in_the_fire,In the fire,Im Feuer
 flt.all,All,Alle
+frame.agility,Agility,Gewandtheit
+frame.power,Power,Kraft
+frame.quest,Quest,Quest
+frame.survivor,Survivor,Überleben
 game.new_quest_quest_has_been,"New Quest - {quest}, has been added",Neue Quest: {quest}
 grp.tools,Tools,Werkzeug
 help.buttons,Buttons,Knöpfe

@@ -1751,6 +1751,7 @@ hud.default_recoil_n_a,Default Recoil: N/A,W_ItemInfo_RangeWeapon,Baum oder Stan
 hud.default_recoil_vertical_ud_side,Default Recoil: {vertical} UD | {side} LR,W_ItemInfo_RangeWeapon,Baum oder Standardwert,
 hud.fire_rate_n_a,Fire Rate: N/A,W_ItemInfo_RangeWeapon,Baum oder Standardwert,
 lobby.waiting,Wartet,W_LobbyInfo,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
+frame.quest,Quest,W_Menu,Rahmentitel (u4a_a3_u10.py),Tools/u4a_a3_u10.py
 key.continue,Weiter,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1637
 me.quit,Beenden,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1638
 me.save,Speichern,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1638
@@ -1804,6 +1805,9 @@ shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6424
 shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6425
 shop.price_coins_2,−{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6412
 shop.price_coins_2,−{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6425
+frame.agility,Agility,W_SkillCategoryMenu,Rahmentitel (u4a_a3_u10.py),Tools/u4a_a3_u10.py
+frame.power,Power,W_SkillCategoryMenu,Rahmentitel (u4a_a3_u10.py),Tools/u4a_a3_u10.py
+frame.survivor,Survivor,W_SkillCategoryMenu,Rahmentitel (u4a_a3_u10.py),Tools/u4a_a3_u10.py
 src:Autospeichern,Autospeichern,alte,Daten alte Spielstände (deutsch gespeichert) (src:-Suche),Tools/u4b_menue.py alte Spielstände (deutsch gespeichert)[2]
 src:Bett,Bett,alte,Daten alte Spielstände (deutsch gespeichert) (src:-Suche),Tools/u4b_menue.py alte Spielstände (deutsch gespeichert)[0]
 src:Dorf,Dorf,alte,Daten alte Spielstände (deutsch gespeichert) (src:-Suche),Tools/u4b_menue.py alte Spielstände (deutsch gespeichert)[1]

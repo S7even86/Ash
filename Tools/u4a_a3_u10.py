@@ -1,0 +1,301 @@
+# U4a Aufgabe 10c/10d/10f/10h/10k (Leitung 09.11., S7even „mach alles fertig“): Tagebuch, Fertigkeiten, Bauen, Tod, Figur im Stil A3.
+# Nur Baum, Optik und Anordnung, keine neue Spiellogik. Eigene Datei (u4a_a3.py hat offene Änderungen der Leitung); lädt u4a_a3.py
+# als Helfer (rahmen_um, a3-Farben, stil, fach_brush, lage …). Widget-Namen aus H:/ASH/Saved/u4a_a3/<W>__baum.txt (gelesen 09.11.).
+# VORBEREITET OHNE EDITOR, UNGEPRÜFT. Vorher Abschnitt „st“ in u4a_a3.py (neue Rahmentitel frame.quest/survivor/agility/power).
+# Aufruf je Abschnitt (kein Play, Oberfläche Englisch):
+#   ue_remote.py "G:/Game/Tools/u4a_a3_u10.py <abschnitt>" --project Ash --timeout 300
+# Abschnitte: u10c_tagebuch | u10d_fertigkeiten | u10f_bauen | u10h_tod | u10k_figur
+import sys
+
+U10 = sys.argv[1] if len(sys.argv) > 1 else ""
+sys.argv = [sys.argv[0], "-"]   # u4a_a3.py nur als Helfer laden: kein Abschnitt heißt „-“
+exec(open("G:/Game/Tools/u4a_a3.py", encoding="utf-8").read())
+TAG = "Ash u10:"
+KOPF_FARBE = lin("#D9A84A")   # Zeilenkopf wie WBP_AshSettingRow.Kopf (Oswald 13, Sperrung 80, groß)
+TEXT_HELL2 = lin("#D8CFBE")
+
+
+def pruefe(bp, namen):
+    unreal.load_asset(bp)
+    fehlt = [n for n in namen if not w_(bp, n)]
+    if fehlt:
+        raise RuntimeError(f"{bp}: Widgets fehlen {fehlt} (Baum neu lesen: u4a_a3.py lesen_rest)")
+
+
+def kasten_um(bp, inhalt, kname):
+    """Leere Border mit Platz und Slot-Werten des Inhalts davor, damit rahmen_um den Inhalt hineinziehen kann (idempotent)."""
+    if w_(bp, kname):
+        return
+    par = eltern(bp, inhalt)
+    alt = w_(bp, inhalt).get_editor_property("slot")
+    add(bp, C["Border"], kname, par, kinder(bp, par).index(inhalt))
+    neu = w_(bp, kname).get_editor_property("slot")
+    for pr in ("padding", "horizontal_alignment", "vertical_alignment", "size", "layout_data", "z_order"):
+        try:
+            neu.set_editor_property(pr, alt.get_editor_property(pr))
+        except Exception:
+            pass
+
+
+def rahmen(bp, inhalt, kname, titel, kopf=None):
+    kasten_um(bp, inhalt, kname)
+    rahmen_um(bp, kname, inhalt, kname + "Rahmen", titel, kopf)
+    w_(bp, kname + "Rahmen").set_editor_property("SelbstOeffnen", True)   # öffnet mit der Rahmen-Animation (0,6 s)
+
+
+def linie_unten(bp, overlay, name):
+    """Haarlinie 1 px unten wie WBP_AshSettingRow.Linie."""
+    ln = add(bp, C["Image"], name, overlay)
+    image(ln, brush(size=(1, 1)), lin("#FFFFFF", 0.06))
+    slot(ln, h="FILL", v="BOTTOM")
+    vis(ln, "HIT_TEST_INVISIBLE")
+
+
+def ohne_grund(w, pad=None):
+    w.set_editor_property("background", brush(draw="NO_DRAW_TYPE"))
+    if pad:
+        w.set_editor_property("padding", unreal.Margin(*pad))
+
+
+def spur(pb):   # Fortschritt wie Schieber-Spur (§3b), Füllung bleibt
+    st = pb.get_editor_property("widget_style")
+    st.set_editor_property("background_image", brush(draw="ROUNDED_BOX", tint=lin("#000000", 0.45), outline=(1, lin("#C9963E", 0.45))))
+    pb.set_editor_property("widget_style", st)
+
+
+def hud_kasten():   # §3 HUD-Kasten rgba(8,8,10,.6), Saum wie Fach
+    return brush(draw="ROUNDED_BOX", tint=lin("#08080A", 0.6), outline=(1, lin("#C9963E", 0.32)))
+
+
+def taste_grund():  # Tasten-Kästchen wie taste_box
+    return brush(draw="ROUNDED_BOX", tint=KNOPF_GRUND, outline=(1, KNOPF_RAND))
+
+
+def knopf_a3(bp, name, inhalt):
+    """Nebenknopf (dunkel, Messingrand, Schein) mit Innenabstand 11/7; Inhalt = Box im Button."""
+    w_(bp, name).set_editor_property("widget_style", knopf_stil(False))
+    knopf_schein(bp, name)
+    slot(w_(bp, inhalt), pad=(11, 7, 11, 7), h="CENTER", v="CENTER")
+
+
+def messing_zeile(bp, border, text, bild=None):
+    """Gelber Balken -> schlanke Messing-Zeile: Grund Messing 12 %, Rand 1 px Messing 45 %, Kopfschrift Oswald 13."""
+    b = w_(bp, border)
+    b.set_editor_property("background", brush(draw="ROUNDED_BOX", tint=lin("#C9963E", 0.12), outline=(1, lin("#C9963E", 0.45))))
+    b.set_editor_property("padding", unreal.Margin(10, 4, 10, 4))
+    stil(w_(bp, text), font("F_AshOswald", "Regular", 13, 80), KOPF_FARBE)
+    if bild:
+        w_(bp, bild).set_editor_property("color_and_opacity", HELL)
+
+
+def farbtext(c):
+    return f"(R={c.r:.6f},G={c.g:.6f},B={c.b:.6f},A={c.a:.6f})"
+
+
+def farben_tauschen(bp, graph, tausch):
+    """Nur feste Farbwerte an vorhandenen Knoten ersetzen (keine neue Logik): tausch = [(Knotentyp-Teil, alter Wert-Anfang, neuer Wert)]."""
+    b = unreal.load_asset(bp)
+    n = 0
+    for ni in BT.get_node_infos(BT.find_nodes(BT.get_graph(b, graph), "")):
+        for typ, alt, neu in tausch:
+            if typ in str(ni.type_id):
+                for p in ni.input_pins:
+                    if str(p.value).startswith(alt):
+                        BT.set_pin_value(p.pin_id, neu)
+                        n += 1
+    print(TAG, bp.rsplit("/", 1)[1], graph, "Farbwerte getauscht", n)
+
+
+def feld_grund(w, dunkel_):
+    """Kasten, den der Graph per SetBrushColor einfärbt: Pinsel weiß mit Rand, Grundfarbe über brush_color (sonst bleibt alles schwarz)."""
+    w.set_editor_property("background", brush(draw="ROUNDED_BOX", tint=lin("#FFFFFF"), outline=(1, lin("#C9963E", 0.32))))
+    w.set_editor_property("brush_color", dunkel_)
+
+
+MESSING_AKTIV = lin("#C9963E", 0.35)
+
+
+def fertig(liste):
+    for p in dict.fromkeys(liste):
+        meine.append(p)
+        kompilieren(p)
+    speichern()
+
+
+# ===================== 10c Tagebuch (§3): Rahmen um Liste und Detail, Messing-Zeile, Knöpfe =====================
+if U10 == "u10c_tagebuch":
+    pm, pq, pc, pl, pr = pfad("W_Menu"), pfad("W_QuestInformation"), pfad("W_QuestLogCategory"), pfad("W_Quest_InQuestLog"), pfad("W_RewardItem")
+    pruefe(pm, ["QuestLogPanel", "W_QuestInformation", "Image_47", "HorizontalBox_1"])
+    pruefe(pq, ["Border", "TextBlock_146", "Image_100", "Border_0", "Border_1", "Border_2", "QuestTitle", "QuestOverviewText",
+                "Description_Text", "TextBlock", "Level_Text", "QuestMode_Text", "MaxPlayers_Text", "Interaction_Button",
+                "Interaction_Button_1", "Invite_Button", "HorizontalBox_157", "HorizontalBox", "HorizontalBox_158",
+                "Button_Text", "Button_Text_1", "TextBlock_0"])
+    pruefe(pc, ["Border_0", "TextBlock_146", "Image_100"])
+    pruefe(pl, ["Border_0", "Quest_Name", "Quest_Level"])
+    pruefe(pr, ["Border_29", "AmountText", "Name"])
+    # zwei Kästen wie im Inventar: links Liste „Journal“, rechts Auftrag „Quest“; Trennstrich entfällt
+    rahmen(pm, "QuestLogPanel", "AshQList", "Journal")
+    rahmen(pm, "W_QuestInformation", "AshQInfo", "Quest")
+    vis(w_(pm, "Image_47"), "COLLAPSED")
+    # Auftrag: gelber Balken „MAIN QUEST“ -> Messing-Zeile, Kästen innen wie Fächer, Schrift nach §3a
+    messing_zeile(pq, "Border", "TextBlock_146", "Image_100")
+    for b in ("Border_0", "Border_1", "Border_2"):
+        w_(pq, b).set_editor_property("background", fach_brush())
+    w_(pq, "Border_1").set_editor_property("padding", unreal.Margin(10, 6, 10, 6))
+    w_(pq, "Border_2").set_editor_property("padding", unreal.Margin(10, 6, 10, 6))
+    stil(w_(pq, "QuestTitle"), font("F_AshCinzel", "SemiBold", 30, 60), TITEL_A3, upper=False)
+    stil(w_(pq, "QuestOverviewText"), font("F_AshOswald", "Regular", 13, 80), KOPF_FARBE)
+    stil(w_(pq, "Description_Text"), font("F_AshSourceSans", "Regular", 15), TEXT_HELL2, upper=False)
+    for t in ("TextBlock", "QuestMode_Text"):
+        stil(w_(pq, t), font("F_AshSourceSans", "Regular", 13), NEBEN)
+    for t in ("Level_Text", "MaxPlayers_Text"):
+        stil(w_(pq, t), font("F_AshOswald", "Regular", 15), TEXT_A3, upper=False)
+    for k, inhalt in (("Interaction_Button", "HorizontalBox_157"), ("Interaction_Button_1", "HorizontalBox"), ("Invite_Button", "HorizontalBox_158")):
+        knopf_a3(pq, k, inhalt)
+    for t in ("Button_Text", "Button_Text_1", "TextBlock_0"):
+        stil(w_(pq, t), font("F_AshOswald", "Regular", 13, 60), HELL)
+    # Liste: Gruppenkopf ebenfalls Messing-Zeile, Einträge wie Fächer
+    messing_zeile(pc, "Border_0", "TextBlock_146", "Image_100")
+    feld_grund(w_(pl, "Border_0"), lin("#0A0908", 0.45))   # aktiver Auftrag: Graph färbt grün -> Messing
+    farben_tauschen(pl, "Load Quest Log Widget", [("SetBrushColor", "(R=0.150948,G=0.500000", farbtext(MESSING_AKTIV))])
+    stil(w_(pl, "Quest_Name"), font("F_AshSourceSans", "Regular", 15), TEXT_A3, upper=False)
+    stil(w_(pl, "Quest_Level"), font("F_AshSourceSans", "Regular", 12), NEBEN, upper=False)
+    # Belohnungen wie Fächer, Zahl Oswald (Signalfarbe bleibt)
+    w_(pr, "Border_29").set_editor_property("background", fach_brush())
+    stil(w_(pr, "Name"), font("F_AshSourceSans", "Regular", 15), TEXT_A3, upper=False)
+    w_(pr, "AmountText").set_editor_property("font", font("F_AshOswald", "Regular", 15))
+    fertig([pm, pq, pc, pl, pr])
+
+
+# ===================== 10d Fertigkeiten (§7): drei Kästen mit Rahmen, Werte-Zeilen wie WBP_AshSettingRow =====================
+SK_REIHEN = [("Border_6", "Overlay_2", "TextBlock_2", "Level_Text"), ("Border_8", "Overlay_3", "TextBlock_4", "XP_Text"),
+             ("Border_5", "Overlay_4", "TextBlock_6", "NextLevel_Text")]
+
+if U10 == "u10d_fertigkeiten":
+    pk, ps, pt = pfad("W_SkillCategoryMenu"), pfad("W_SkillCategory"), pfad("W_SkillTreeMenu")
+    pruefe(pk, ["W_SkillCategory_2", "W_SkillCategory_3", "W_SkillCategory_4"])
+    pruefe(ps, ["Border_0", "Border_1", "Border_2", "Border_3", "Border_4", "SizeBox_1", "ProgressBar", "Overlay_5", "TextBlock_8",
+                "Points_Text"] + [x for r in SK_REIHEN for x in r])
+    # Reihenfolge im Bild r_fertigkeiten.png: Survivor, Agility, Power (Instanzen _2, _3, _4); Titel fest, der Name im Kasten entfällt
+    for inst, titel in (("W_SkillCategory_2", "Survivor"), ("W_SkillCategory_3", "Agility"), ("W_SkillCategory_4", "Power")):
+        rahmen(pk, inst, "AshSk" + inst[-1], titel)
+    vis(w_(ps, "SizeBox_1"), "COLLAPSED")   # Kopf „SURVIVOR / Level“ steht jetzt im Rahmen
+    for b in ("Border_1", "Border_2", "Border_4"):
+        ohne_grund(w_(ps, b))
+    for b, ov, lab, wert in SK_REIHEN:   # Zeile: kein Kasten, Haarlinie unten, Name links, Zahl rechts
+        ohne_grund(w_(ps, b), (10, 7, 10, 7))
+        linie_unten(ps, ov, "AshLinie_" + b)
+        stil(w_(ps, lab), font("F_AshSourceSans", "Regular", 15), TEXT_A3, upper=False)
+        stil(w_(ps, wert), font("F_AshOswald", "Regular", 15), TEXT_A3, upper=False)
+        slot(w_(ps, wert), h="RIGHT", v="CENTER")
+    ohne_grund(w_(ps, "Border_3"), (10, 7, 10, 7))   # Punkte: Kopf links, Zahl groß rechts
+    linie_unten(ps, "Overlay_5", "AshLinie_Border_3")
+    stil(w_(ps, "TextBlock_8"), font("F_AshOswald", "Regular", 13, 80), KOPF_FARBE)
+    stil(w_(ps, "Points_Text"), font("F_AshOswald", "Regular", 24), HELL, upper=False)
+    slot(w_(ps, "Points_Text"), h="RIGHT", v="CENTER")
+    spur(w_(ps, "ProgressBar"))
+    liste = [pk, ps]
+    if eal.does_asset_exist(pt):   # Fertigkeitsbaum einer Gruppe: gleiche Zeilen-Optik, Kästen wie Fächer
+        unreal.load_asset(pt)
+        for b in ("Border_0", "Border_1", "Border_2", "Border_3", "Border_5", "Border_6", "Border_7"):
+            if w_(pt, b):
+                w_(pt, b).set_editor_property("background", fach_brush())
+        for lab in ("TextBlock_5", "TextBlock_6", "TextBlock_7", "TextBlock_2"):
+            if w_(pt, lab):
+                stil(w_(pt, lab), font("F_AshSourceSans", "Regular", 15), TEXT_A3, upper=False)
+        for z in ("Level_Text", "XP_Text", "NextLevel_Text"):
+            if w_(pt, z):
+                stil(w_(pt, z), font("F_AshOswald", "Regular", 15), TEXT_A3, upper=False)
+        for k in ("TextBlock_12", "TextBlock_15", "Status_Text"):
+            if w_(pt, k):
+                stil(w_(pt, k), font("F_AshOswald", "Regular", 13, 80), KOPF_FARBE)
+        if w_(pt, "SkillCategory_Text"):
+            stil(w_(pt, "SkillCategory_Text"), font("F_AshCinzel", "SemiBold", 24, 60), TITEL_A3, upper=False)
+        if w_(pt, "SkillName_Text"):
+            stil(w_(pt, "SkillName_Text"), font("F_AshCinzel", "SemiBold", 20, 60), TITEL_A3, upper=False)
+        if w_(pt, "SkillPoints_Text"):
+            stil(w_(pt, "SkillPoints_Text"), font("F_AshOswald", "Regular", 24), HELL, upper=False)
+        if w_(pt, "Description_Text"):
+            stil(w_(pt, "Description_Text"), font("F_AshSourceSans", "Regular", 15), TEXT_HELL2, upper=False)
+        if w_(pt, "ProgressBar"):
+            spur(w_(pt, "ProgressBar"))
+        liste.append(pt)
+    fertig(liste)
+
+
+# ===================== 10f Bauen: HUD-Stil (Kasten 60 %, Tasten als Kästchen, Source Sans 13) =====================
+if U10 == "u10f_bauen":
+    pres, pinfo = pfad("W_BuildingResources"), pfad("W_BuildingInfo")
+    pruefe(pres, ["txtMode", "SelectBuildHelp", "Border_1", "Resources", "Image_4", "Image", "InputText", "InputText_1",
+                  "TextHold", "TextInteract", "TextHold_1", "TextInteract_1", "Overlay_5", "Overlay"])
+    pruefe(pinfo, ["TextFuel", "BuildingHealth"])
+    for b in ("SelectBuildHelp", "Border_1"):
+        w_(pres, b).set_editor_property("background", hud_kasten())
+        w_(pres, b).set_editor_property("padding", unreal.Margin(12, 6, 12, 6))
+    stil(w_(pres, "txtMode"), font("F_AshOswald", "Regular", 13, 80), KOPF_FARBE, shadow=SCHATTEN)
+    for t in ("TextHold", "TextInteract", "TextHold_1", "TextInteract_1"):
+        stil(w_(pres, t), font("F_AshSourceSans", "Regular", 13), TEXT_A3, upper=False, shadow=SCHATTEN)
+    for bild, t in (("Image_4", "InputText"), ("Image", "InputText_1")):   # Paket-Tastenbild -> Ash-Kästchen
+        image(w_(pres, bild), taste_grund())
+        stil(w_(pres, t), font("F_AshOswald", "Regular", 13), HELL, upper=False)
+        slot(w_(pres, t), pad=(6, 2, 6, 2), h="CENTER", v="CENTER")
+    stil(w_(pinfo, "TextFuel"), font("F_AshOswald", "Regular", 13), TEXT_A3, upper=False, shadow=SCHATTEN)
+    spur(w_(pinfo, "BuildingHealth"))
+    liste = [pres, pinfo]
+    for n in ("W_RadialPart", "W_RadialPart_Building"):   # Bau-Rad: Beschreibung wie HUD-Text (Rad-Grafik bleibt)
+        p = pfad(n)
+        pruefe(p, ["TextBlock_50", "TextBlock"])
+        stil(w_(p, "TextBlock_50"), font("F_AshCinzel", "SemiBold", 18, 60), TITEL_A3, upper=False, shadow=SCHATTEN)
+        stil(w_(p, "TextBlock"), font("F_AshSourceSans", "Regular", 13), TEXT_A3, upper=False, shadow=SCHATTEN)
+        liste.append(p)
+    fertig(liste)
+
+
+# ===================== 10h Tod: W_Defeated und Niedergeschlagen-Anzeige in W_PlayerStats =====================
+if U10 == "u10h_tod":
+    pd = pfad("W_Defeated")
+    pruefe(pd, ["TextBlock_30", "LevelText"])
+    stil(w_(pd, "TextBlock_30"), font("F_AshCinzel", "SemiBold", 40, 120), TITEL_A3, shadow=SCHATTEN)
+    stil(w_(pd, "LevelText"), font("F_AshSourceSans", "Regular", 18), TEXT_A3, upper=False, shadow=SCHATTEN)
+    pruefe(P_STATS, ["TextKnocked", "TextHold", "TextInteract", "KnockedButtonImg", "InputText", "Image_68"])
+    stil(w_(P_STATS, "TextKnocked"), font("F_AshCinzel", "SemiBold", 32, 120), TITEL_A3, shadow=SCHATTEN)
+    for t in ("TextHold", "TextInteract"):
+        stil(w_(P_STATS, t), font("F_AshSourceSans", "Regular", 15), TEXT_A3, upper=False, shadow=SCHATTEN)
+    image(w_(P_STATS, "KnockedButtonImg"), taste_grund())   # Taste als Kästchen
+    stil(w_(P_STATS, "InputText"), font("F_AshOswald", "Regular", 13), HELL, upper=False)
+    slot(w_(P_STATS, "InputText"), pad=(6, 2, 6, 2), h="CENTER", v="CENTER")
+    image(w_(P_STATS, "Image_68"), hud_kasten())             # Grund der Hinweiszeile wie HUD-Kasten
+    fertig([pd, P_STATS])
+
+
+# ===================== 10k Figur (Lobby): Rahmen „Character“, Zeilen wie Einstellungen, Farbfelder wie Fächer =====================
+if U10 == "u10k_figur":
+    pc = pfad("W_Customization")
+    pruefe(pc, ["ScrollBox_0", "VerticalBox_0", "TextBlock"])
+    rahmen(pc, "ScrollBox_0", "AshFig", "Character", "VerticalBox_0")   # Kopf „CUSTOMIZATION“ steht jetzt im Rahmen
+    liste = [pc]
+    for n in ("W_Customization_Color", "W_Customization_Item", "W_Customization_Gender"):
+        p = pfad(n)
+        pruefe(p, ["Border_0", "Text"])
+        feld_grund(w_(p, "Border_0"), lin("#020202", 0.6))   # wie der Graph beim Verlassen setzt
+        w_(p, "Border_0").set_editor_property("padding", unreal.Margin(10, 7, 10, 7))
+        if n != "W_Customization_Color":   # Maus/Fokus: Paket-Orange mit schwarzer Schrift -> Messing, Schrift bleibt hell
+            farben_tauschen(p, "EventGraph", [("SetBrushColor", "(R=1.000000,G=0.520000", farbtext(MESSING_AKTIV)),
+                                              ("ContentColor", "(R=0.000000,G=0.000000,B=0.000000", farbtext(lin("#FFFFFF")))])
+        stil(w_(p, "Text"), font("F_AshOswald", "Regular", 13, 80), KOPF_FARBE)
+        if w_(p, "ItemName"):
+            stil(w_(p, "ItemName"), font("F_AshSourceSans", "Regular", 15), TEXT_A3, upper=False)
+        for k in ("Previous", "Next"):   # Pfeilknöpfe: Ash-Knopf ohne Schein (Inhalt ist ein Bild)
+            if w_(p, k):
+                w_(p, k).set_editor_property("widget_style", knopf_stil(False))
+        liste.append(p)
+    pb = pfad("W_ColorButton")   # Farbfeld: Grund weiß (SetBackgroundColor färbt), Rand wie Fach, Maus 2 px hell
+    pruefe(pb, ["Button_41"])
+    st = unreal.ButtonStyle()
+    n_ = brush(draw="ROUNDED_BOX", tint=lin("#FFFFFF"), outline=(1, lin("#C9963E", 0.32)))
+    h_ = brush(draw="ROUNDED_BOX", tint=lin("#FFFFFF"), outline=(2, HELL))
+    for k, b in (("normal", n_), ("hovered", h_), ("pressed", h_), ("disabled", n_)):
+        st.set_editor_property(k, b)
+    w_(pb, "Button_41").set_editor_property("widget_style", st)
+    liste.append(pb)
+    fertig(liste)
