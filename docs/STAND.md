@@ -10,7 +10,7 @@ Hier steht, wo das Spiel gerade steht und was offen ist. Es ist die **einzige** 
 
 ## Kapitel
 
-Gebaut wird seit 04.11. auf UMPS in `H:\ASH` ([Entscheidung 0011](decisions/0011-umps-als-grundlage.md)). Aktuelles Kapitel: **Fenster im Stil A3** fertig (Handtest 09.11. bestanden); U4b Menüs wartet auf den Handtest. Als Nächstes laut Reihenfolge die Probe der harten Teile, daneben die Runden Kisten (drei Truhen) und Übersetzung. Reihenfolge und Stand je Kapitel: [ROADMAP.md](ROADMAP.md).
+Gebaut wird seit 04.11. auf UMPS in `H:\ASH` ([Entscheidung 0011](decisions/0011-umps-als-grundlage.md)). Aktuelles Kapitel: **Fenster im Stil A3** fertig (Handtest 09.11. bestanden); U4b Menüs wartet auf den Handtest. Als Nächstes die Probe der harten Teile, dann zuerst MetaHuman (U5 Figur) und Funktionen (Schaden, Nahkampf, GASP), danach Bauen und Welt (S7even 09.11.); daneben die Runden Kisten (drei Truhen) und Übersetzung. Reihenfolge und Stand je Kapitel: [ROADMAP.md](ROADMAP.md).
 
 Altes Ash (`G:\Game`, ESRPG-Gerüst) bleibt bis M2 der Rückfall, dort wird nichts mehr gebaut. Seine offenen Punkte, Einzelpunkte, Ideen und alten Fertig-Zeilen stehen unverändert im [Archiv altes Ash](archiv/2026-11-08-stand-altes-ash.md). Welcher Punkt in welches U-Kapitel umzieht, hinfällig ist oder nach dem Gleichstand kommt: [STAND-Sichtung 05.11.](analysis/2026-11-05-stand-sichtung-umzug.md). Jedes U-Kapitel holt sich zu Beginn seine Punkte von dort.
 
