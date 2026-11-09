@@ -2393,3 +2393,5 @@ win.inventory,Inventory,Inventar
 win.pause,Pause,Pause
 win.skills,Skills,Fertigkeiten
 key.delete,Del,Entf
+hud.knocked_out,Knocked out,Niedergeschlagen
+hud.being_revived,Being revived,Wirst wiederbelebt

@@ -1839,3 +1839,53 @@ if U10 == "taste_entf":
     for p in dict.fromkeys(meine):
         kompilieren(p)
     speichern()
+
+
+# ===================== Niedergeschlagen im Ash-Stil (Prüfer lehnte r10_tod ab, 09.11.) =====================
+# UpdateKnockedState: Text über ST_AshUI (hud.knocked_out / hud.being_revived), Schrift Messing statt Rosa, Siegel statt Paket-Warndreieck
+# (Messing), Linie bleibt rot (Rot nur für die Linie). Nur Pin-Werte, kein leeren/schreiben.
+KN_TAUSCH = [
+    ('"YOU ARE KNOCKED"', 'LOCTABLE("/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI", "hud.knocked_out")'),
+    ('"BEING REVIVED!"', 'LOCTABLE("/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI", "hud.being_revived")'),
+    ("(R=1.000000,G=0.505882,B=0.443137,A=1.000000)", "(R=0.871367,G=0.623960,B=0.194618,A=1.000000)"),
+    ("(R=0.521173,G=1.000000,B=0.647914,A=1.000000)", "(R=0.693872,G=0.651406,B=0.552011,A=1.000000)"),
+    ("/Game/Ash/Shared/BaseAssets/Assets/Art/UI/T_Alert_UI.T_Alert_UI", "/Game/Ash/UI/Style/Brushes/T_AshUI_Siegel.T_AshUI_Siegel"),
+    ("(R=1.000000,G=0.176471,B=0.164706,A=1.000000)", "(R=0.871367,G=0.623960,B=0.194618,A=1.000000)"),
+]
+if U10 == "knocked":
+    b = unreal.load_asset(P_STATS)
+    z = 0
+    for gn in ("Update Knocked State", "EventGraph"):
+        g = BT.get_graph(b, gn)
+        for ni in BT.get_node_infos(BT.find_nodes(g, "")):
+            for p in ni.input_pins:
+                v = str(p.value)
+                for alt, neu in KN_TAUSCH:
+                    if alt.strip('"') and (v == alt.strip('"') or (alt.startswith('"') and alt.strip('"') in v and "NSLOCTEXT" in v) or (not alt.startswith('"') and alt in v)):
+                        BT.set_pin_value(p.pin_id, neu if alt.startswith('"') else v.replace(alt, neu))
+                        z += 1
+                        break
+    print(TAG, "Niedergeschlagen Pins", z)
+    unreal.load_asset(P_STATS)
+    w_(P_STATS, "ImageKnocked").set_editor_property("brush", w_(P_STATS, "ImageKnocked").get_editor_property("brush"))
+    meine.append(P_STATS)
+    print(TAG, kompilieren(P_STATS))
+    speichern()
+
+
+# ===================== Niedergeschlagen-Linie wie Lebenslinie (Prüfer 09.11.) =====================
+# W_Stat (Klasse) ist nur noch beim Niedergeschlagen sichtbar (die alten HUD-Werte darin sind seit A7 ausgeblendet). Spur mit Messingsaum,
+# kein „+“-Symbol, kein Paket-Kasten; Höhe 12 wie die Lebenslinie. Füllfarbe kommt weiter aus UpdateKnockedState (rot).
+if U10 == "knocked_linie":
+    ps = pfad("W_Stat")
+    unreal.load_asset(ps)
+    spur(w_(ps, "Progress"))
+    w_(ps, "Icon").set_visibility(unreal.SlateVisibility.COLLAPSED)
+    bd = w_(ps, "Border")
+    br = bd.get_editor_property("background")
+    br.set_editor_property("tint_color", unreal.SlateColor(specified_color=lin("#000000", 0.0)))
+    bd.set_editor_property("background", br)
+    w_(ps, "SizeBox_5").set_editor_property("height_override", 12.0)
+    meine.append(ps)
+    print(TAG, kompilieren(ps))
+    speichern()
