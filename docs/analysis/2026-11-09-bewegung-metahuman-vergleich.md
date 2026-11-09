@@ -2,6 +2,8 @@
 
 Datum: 09.11.2026 (Loop, Runde 0 begonnen 16:35) · Auftrag S7even · Bezug: [Entscheidung 0011](../decisions/0011-umps-als-grundlage.md), [Plan U5 Figur](../superpowers/plans/2026-11-05-u5-figur.md), [Übergabe Probe der harten Teile](2026-11-08-uebergabe-probe-harte-teile.md), Gedächtnis gasp, metahuman-retarget-lessons
 
+Artifact-Seite mit Bildern, Bewertung und Urteils-Knöpfen: https://claude.ai/artifact/Qu6bJNNSh2acf1u83bb31E (Quelle `../tests/seiten/2026-11-09-bewegung-metahuman-vergleich.html`, Urteile in der Sammlung `bewertung`, Wahl in `wahl/bewegung-2026-11-09`).
+
 Arbeitsort dieses Chats: Worktree `G:\Game\.claude\worktrees\metahuman-ash-movement-review-942465`, Zweig `claude/metahuman-ash-movement-review-942465` (nur `docs`, `Tools`, `.claude` ausgecheckt). Die Zeilen in STAND.md und README.md liegen auf diesem Zweig und kommen erst mit dem Zusammenführen nach `phase0-fundament`.
 
 ## Worum es geht
