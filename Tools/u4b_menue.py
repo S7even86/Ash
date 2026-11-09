@@ -8194,3 +8194,87 @@ if ABSCHNITT == "sprache_zeile":
     kompilieren(P_SET)
     print(TAG, "Zeilen", len(cdo.get_editor_property("DKey")), "Sprache bei", list(cdo.get_editor_property("DKey")).index("s:sprache"))
     speichern()
+
+
+# ===================== Sprache L2b: Einstellungszeilen englisch als Quelle, Anzeige über ST_AshUI (Leitung 09.11.) =====================
+# Name, Werte und Erklärung kommen als Zeichenketten aus den Daten (DLabel/DWerte/DText). Sie werden englisch (Quelle); die Zeile zeigt sie
+# über AshTxK: „src:<Englisch>“ in ST_AshUI, sonst den Text selbst (Zahlen, Auflösungen). „Default: {0}“ wird aus übersetzten Teilen gebaut.
+ST_REF = "/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"
+ASH_TXK = f"""(fn AshTxK (S)
+  (bind k (Utilities|String|Append "src:" S))
+  (if (Utilities|StringTable|IsStringTableEntryRegistered "{ST_REF}" k)
+    (bind t (Utilities|Text|MakeTextfromStringTable(Advanced) "{ST_REF}" k))
+    (return t)
+    (else
+      (bind t2 (Utilities|Text|ToText(String) S))
+      (return t2))))"""
+_SR = "Variables|WBP_AshSettingRow|Get"
+_SS = "Variables|WBP_AshSettings|Get"
+
+
+def _ersetze(code, alt, neu):
+    assert code.count(alt) >= 1, alt[:80]
+    return code.replace(alt, neu)
+
+
+R_SETZEN_L = _ersetze(_ersetze(_ersetze(R_SETZEN_N,
+    f"  (Widget|SetText(Text) ({_SR}Name) (Utilities|Text|ToText(String) NeuLabel))",
+    f"  (bind tl (CallFunction|AshTxK :S NeuLabel))\n  (Widget|SetText(Text) ({_SR}Name) tl)"),
+    f"    (Widget|SetText(Text) ({_SR}Kopf) (Utilities|Text|ToText(String) NeuLabel))",
+    f"    (Widget|SetText(Text) ({_SR}Kopf) tl)"),
+    f"        (Widget|SetText(Text) ({_SR}Info) (Utilities|Text|ToText(String) NeuText))",
+    f"        (bind ti (CallFunction|AshTxK :S NeuText))\n        (Widget|SetText(Text) ({_SR}Info) ti)")
+R_ANZEIGEN_L = _ersetze(R_ANZEIGEN,
+    f"    (Widget|SetText(Text) ({_SR}WertText) (Utilities|Text|ToText(String) (Utilities|Array|Get(acopy) w (Variables|Default|GetIndex))))",
+    f"    (bind tw (CallFunction|AshTxK :S (Utilities|Array|Get(acopy) w (Variables|Default|GetIndex))))\n    (Widget|SetText(Text) ({_SR}WertText) tw)")
+E_ZEIGEN_L = _ersetze(_ersetze(_ersetze(E_ZEIGEN_N,
+    f"      (Widget|SetText(Text) ({_SS}ETitel) (Utilities|Text|ToText(String) (Class|WBPAshSettingRow|GetLabel :self a)))",
+    f"      (bind ta (Class|WBPAshSettingRow|AshTxK :self a :S (Class|WBPAshSettingRow|GetLabel :self a)))\n      (Widget|SetText(Text) ({_SS}ETitel) ta)"),
+    f"      (Widget|SetText(Text) ({_SS}EText) (Utilities|Text|ToText(String) (Class|WBPAshSettingRow|GetErklaerung :self a)))",
+    f"      (bind te (Class|WBPAshSettingRow|AshTxK :self a :S (Class|WBPAshSettingRow|GetErklaerung :self a)))\n      (Widget|SetText(Text) ({_SS}EText) te)"),
+    f"""        (Widget|SetText(Text) ({_SS}EStd) (Utilities|Text|ToText(String) (Utilities|String|Append "Standard: " (Utilities|Array|Get(acopy) w (Class|WBPAshSettingRow|GetStd :self a)))))""",
+    f"""        (bind tstd (Class|WBPAshSettingRow|AshTxK :self a :S "Default: {{0}}"))
+        (bind twert (Class|WBPAshSettingRow|AshTxK :self a :S (Utilities|Array|Get(acopy) w (Class|WBPAshSettingRow|GetStd :self a))))
+        (Widget|SetText(Text) ({_SS}EStd) (Utilities|Text|ToText(String) (Utilities|String|Replace (Utilities|String|ToString(Text) tstd) "{{0}}" (Utilities|String|ToString(Text) twert))))""")
+
+
+def _en_texte():
+    import csv as _c
+    m = {}
+    for z in _c.DictReader(open("G:/Game/Tools/ash_tables/ash_st_texte.csv", encoding="utf-8")):
+        if z["de"].strip() and z["SourceString"].strip():
+            m.setdefault(z["de"].strip(), z["SourceString"].strip())
+    return m
+
+
+def _nach_en(s, m):
+    if "|" in s:
+        return "|".join(_nach_en(x, m) for x in s.split("|"))
+    return m.get(s.strip(), s)
+
+
+if ABSCHNITT == "sprache_einstellungen":
+    b = unreal.load_asset(P_SROW)
+    g = graph_neu(b, "AshTxK", [("S", "string", True), ("T", "text", False)])
+    BT.compile_blueprint(b, True)
+    schreiben(g, ASH_TXK)
+    BT.compile_blueprint(b, True)
+    for gn, code in (("Setzen", R_SETZEN_L), ("Anzeigen", R_ANZEIGEN_L)):
+        leeren(BT.get_graph(b, gn))
+        schreiben(BT.get_graph(b, gn), code)
+    meine.append(P_SROW)
+    kompilieren(P_SROW)
+    bs = unreal.load_asset(P_SET)
+    leeren(BT.get_graph(bs, "Zeigen"))
+    schreiben(BT.get_graph(bs, "Zeigen"), E_ZEIGEN_L)
+    m = _en_texte()
+    cdo = unreal.get_default_object(bs.generated_class())
+    fehlt = set()
+    for feld, i in (("DLabel", 2), ("DWerte", 3), ("DText", 5)):
+        neu = [_nach_en(e[i], m) for e in EINST_N]
+        fehlt |= {x for e, n in zip(EINST_N, neu) for x in [n] if n == e[i] and e[i] and any(ch in e[i] for ch in "äöüßÄÖÜ")}
+        cdo.set_editor_property(feld, neu)
+    meine.append(P_SET)
+    kompilieren(P_SET)
+    print(TAG, "Einstellungen englisch;", len(fehlt), "deutsche Texte ohne Englisch:", ascii(sorted(fehlt)[:20]))
+    speichern()

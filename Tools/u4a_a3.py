@@ -1113,3 +1113,30 @@ if A3 == "rest_einzeln":   # ein Widget des Rest-Durchgangs, z. B. „rest_einze
         speichern()
     else:
         print(TAG, "NICHT gespeichert, Status", st)
+
+
+# ===================== F23: Ash-Menüs „Settings“ statt Paket-„Configuration“ (Leitung 09.11.) =====================
+UMLEITEN = {"Configuration": "me.settings"}   # englischer Text in Ash-Fenstern -> eigener Schlüssel
+
+if A3 == "st_umleiten":
+    n_um = 0
+    for a in ar.get_assets_by_path("/Game/Ash/UI/Menus", recursive=True):
+        if str(a.asset_class_path.asset_name) != "WidgetBlueprint":
+            continue
+        p = str(a.package_name)
+        unreal.load_asset(p)
+        for name, kl, par, _ in baum(p):
+            w = w_(p, name)
+            for ei in TEXT_EIGENSCHAFTEN:
+                try:
+                    tx = w.get_editor_property(ei)
+                except Exception:
+                    continue
+                if isinstance(tx, unreal.Text) and str(tx).strip() in UMLEITEN:
+                    w.set_editor_property(ei, st_text(UMLEITEN[str(tx).strip()]))
+                    meine.append(p)
+                    n_um += 1
+    print(TAG, "umgeleitet", n_um)
+    for p in dict.fromkeys(meine):
+        kompilieren(p)
+    speichern()
