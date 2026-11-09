@@ -1552,3 +1552,41 @@ if U10 == "l2b_d":
         meine.append(p)
         print(TAG, p.rsplit("/", 1)[1], kompilieren(p))
     speichern()
+
+
+# ===================== L2b d2 (Leitung 09.11.): Haltbarkeit nur als Knoten-Eingriff (UNGEPRÜFT) =====================
+# l2b_d brach beim Zurückschreiben von AshRStatsTick ab (Lesefassung nicht verlustfrei). Jetzt: NEUE eigene Funktion AshRS0Sicht (frisch
+# per DSL geschrieben, kein Neuschreiben vorhandener Graphen) und ein Aufruf hinter dem vorhandenen SetText(AshRS0_V).
+# Regel: Zeile AshRS0 (Haltbarkeit/Schutz) sichtbar, außer der Wert ist „–“ (= keine Rüstung und Haltbarkeit 0, z. B. Material).
+RS0_SICHT = """(fn AshRS0Sicht (Wert)
+  (Widget|SetVisibility (Variables|W_Crafting|GetAshRS0) (select (Utilities|String|EqualExactly(String) Wert "–") "Collapsed" "Visible")))"""
+
+if U10 == "l2b_d2":
+    b = unreal.load_asset(P_CRAFT)
+    reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(P_CRAFT)), widget=ref(f"{bp_pfad(P_CRAFT)}:WidgetTree.AshRS0"), bIsVariable=True)
+    BT.compile_blueprint(b, True)
+    g_fn = graph_neu(b, "AshRS0Sicht", [("Wert", "string", True)])
+    BT.compile_blueprint(b, True)
+    schreiben(g_fn, RS0_SICHT)
+    BT.compile_blueprint(b, True)
+    g = BT.get_graph(b, "AshRStatsTick")
+    infos, pins = _infos(g)
+    if any(str(ni.type_id).endswith("AshRS0Sicht") for ni in infos):
+        print(TAG, "AshRS0Sicht schon eingehängt")
+    else:
+        st = next(ni for ni in infos if str(ni.type_id).endswith("SetText(Text)") and any(
+            (lambda q: q and str(q[0].type_id).endswith("GetAshRS0_V"))(_quelle(p, pins)) for p in ni.input_pins))
+        tt = next(q for q in (_quelle(p, pins) for p in st.input_pins) if q and str(q[0].type_id).endswith("ToText(String)"))[0]
+        wert = list(_pin(tt, "InString").connected_pins)[0]          # die Zeichenkette, die AshRS0_V zeigt
+        call = BT.get_node_infos([BT.create_node(g, typ_von(g, "AshRS0Sicht"), unreal.IntPoint(0, 0))])[0]
+        dann = _pin(st, "then", True)
+        weiter = list(dann.connected_pins)
+        for z in weiter:                                              # SetText -> AshRS0Sicht -> bisheriger Nachfolger
+            BT.break_pins(dann.pin_id, z)
+            BT.connect_pins(_pin(call, "then", True).pin_id, z)
+        BT.connect_pins(dann.pin_id, _pin(call, "execute").pin_id)
+        BT.connect_pins(wert, _pin(call, "Wert").pin_id)
+        print(TAG, "AshRS0Sicht eingehängt hinter SetText(AshRS0_V), Nachfolger", len(weiter))
+    meine.append(P_CRAFT)
+    print(TAG, "W_Crafting", kompilieren(P_CRAFT))
+    speichern()
