@@ -71,6 +71,7 @@ Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage 
   6. Creator (u6-Entwurf): drei Reiter Body · Hair · Marks; Kamera-Schwenk auf den eigenen Pod-Platz statt Spiegel-Platz; Back mit Rückfrage; Random mit Tattoo nur jedes vierte Mal; Appearance nur in der Lobby. Vorläufig alles so.
   7. Probe-Tag GASP-Puppe (Plan 2026-11-09): Figur-Drehung wie UMPS; Probe auf eigenem Zweig; Rückfall Weg C (GASP-Clips einmal umrechnen) erlaubt; UMPS-Overlay-Posen behalten; Puppe nicht für NPCs; GASP-Clips nur in der Sicherung. Vorläufig alles so.
   8. Nahbilder K2–K4: im Play nicht machbar (UMPS blendet Kopf des eigenen Spielers aus), auf den u6-Handtest verschoben. Zur Kenntnis.
+  9. Creator-Fenster (u6.5, 10.11. 00:05, Chat U5-Figur, Entscheidung Überwacher nach Nachtregel): `WBP_AshCharacterPick` per `add_figur_menu.mjs` über den MCP-Server des H:\ASH-Editors portieren (Weg vom 26.10.), nur die Graph-Logik in `AC_AshFigur` mit `Tools/bt_dsl.py`. Bedingung: erst Probe mit einem kleinen Fenster-Teil, Rücklesen, dann das Band.
   9. Löschfragen für den Schluss (nichts gelöscht): Altlast `Koepfe/Tmp/Unpacked` (69 tote Verweise), Probe-Kopie `BFL_Ash_Probe` in `/Game/Ash/Dev/U5`, Oskar und Epic-Standardkleidung laut U5-Plan.
 
 ## Fertig (kurz, neueste oben)
