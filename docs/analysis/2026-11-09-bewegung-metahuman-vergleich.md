@@ -224,7 +224,51 @@ Nach Probe Nr. 8 und U5 u1–u3: **Probe-Tag** (Skelett A gegen B, Linked Anim G
 - GASP: Epic, kostenlos, Standardlizenz, Kennzeichen „Verwendung mit KI zulässig: Nein“ (Gedächtnis gasp). Herkunft der MP-/Mutable-Fassung in Runde 4 prüfen.
 - ACF Ultimate, AGLS v2, Action Adventure Movement: in den Runden 1–3 prüfen.
 
-## Anhang: Funktionen je Paket (aus Bauteilen, Namenslisten und Zählungen, 09.11.)
+## Anhang: Funktionen je Paket
+
+### Funktionen im Vergleich (✓ ja · (✓) teilweise oder schwach · – nein)
+
+| Funktion | GASP 5.8 | AAMS 2.0 | ACF 4.5 | AGLS v2 | GASP_MP |
+|---|---|---|---|---|---|
+| Gehen, Laufen, Sprint | ✓ Motion Matching | ✓ MM oder Zustände | ✓ MM (GASP-Einbau) | ✓ MM (ALS-Stil) | ✓ MM |
+| Starts, Stopps, Drehungen, Lehnen | ✓ | (✓) | (✓) | ✓ | ✓ |
+| Ducken, Schleichen | ✓ 478 | ✓ 244 | ✓ 272 | ✓ 320 + Stealth | ✓ 283 |
+| Springen, Fallen, Landen | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Rutschen | ✓ 40 | – | – | (✓) Fallschaden/Rutsch | ✓ 40 |
+| Rolle, Ausweichen | – (nur Landerolle) | (✓) 8 | ✓ 14 + 5 Montagen | ✓ 19 | – |
+| Traversal: Vault, Hurdle, Mantle | ✓ 79 | ✓ | ✓ | ✓ | ✓ 78 |
+| Klettern an Kanten, freies Hängen | – | ✓ 159 | ✓ 57 + 25 | ✓ 269 (+ Pickel) | – |
+| Leitern | – | – | ✓ | ✓ | – |
+| Seile, Balken, Wandlauf | – | ✓ | – | – | – |
+| Schwimmen, Tauchen | – | ✓ 21 | (✓) 6 | ✓ 16 | – |
+| Reiten | – | – | ✓ Pferd, Wyvern | – | – |
+| Liegen (Prone) | – | – | – | – | – |
+| Deckungssystem | – | – | – | ✓ | – |
+| Ragdoll, Aufstehen | ✓ Physics Control, 57 | – | ✓ Bauteil | (✓) 4 | – |
+| Zustandsposen (verletzt, müde, kalt) | (✓) 1 Pose | – | – | ✓ 14 verletzt | (✓) Overlay verletzt |
+| Nahkampf mit Waffen, Kombos | – | – | ✓ 75 + 19, Kombo-Graph | – | – |
+| Faustkampf | – | – | (✓) | ✓ 80 | – |
+| Block, Parade | – | – | ✓ | – | – |
+| Hinrichtung, Takedown | ✓ Interaktionen 40 | – | (✓) 1 | – | – |
+| Schusswaffen | – | – | ✓ | ✓ Gewehr | ✓ modular |
+| Smart Objects, Sitzen | ✓ | (✓) Plattenspieler | – | (✓) Türen, Hebel | ✓ |
+| Fahrzeuge, Boot | – | – | ✓ | (✓) Pickup | – |
+| Koop: Bewegung repliziert | ✓ belegt | ✓ belegt | ✓ belegt | – Einzelspieler | (✓) angelegt, 5.8 nicht prüfbar |
+| Lobby, Sitzungen, Steam | – | – | – | – | ✓ |
+| Inventar, Ausrüstung | – | – | ✓ eigenes | (✓) Gegenstände | ✓ eigenes |
+| Speichern | – | (✓) einfach | ✓ eigenes System | – | – |
+| Bausystem, Quests, Dialoge, KI | – (NPC-Patrouille) | – | ✓ alles | (✓) KI | (✓) KI-Controller |
+| MetaHuman-Beispiel | ✓ Kellan (Laufzeit) | ✓ modular | (✓) nur NPC | (✓) verschmolzen | ✓ Mutable |
+| Träger-Skelett | UEFN-Mannequin | UE5-Manny | UEFN-Mannequin | UE4-Mannequin | UEFN-Mannequin |
+| Bewegungs-Technik | Mover 2.0 oder CMC | CMC | CMC (ACF-Unterklasse) | CMC | Mover 2.0 |
+| Blueprint oder C++ | Blueprint | Blueprint | C++ (62 Module) | Blueprint + C++-Knoten | Blueprint |
+| Läuft in 5.8 | ✓ | ✓ | (✓) UI-Fehler | ✓ | – 15 Blueprints kaputt |
+| Lizenz | Epic, frei | Fab, Nachweis offen | Fab, Nachweis offen | Patreon, Nachweis offen | Herkunft unklar |
+| Umfang: Clips / Datenbanken | 2050 / 155 | 1294 / 55 | 1417 + 502 / 55 | 2912 / 275 | 1637 / 154 |
+| Passt zu UMPS als Grundlage | ✓ Fortbewegung | ✓ Zusatz-Bauteile | – zweites Gerüst | – | – zweites Gerüst |
+
+### Einzelheiten je Paket
+ (aus Bauteilen, Namenslisten und Zählungen, 09.11.)
 
 ### Epic Game Animation Sample 5.8 (`G:\UnrealProjects\GameAnimationSample`)
 - Fortbewegung per Motion Matching: Stand, Gehen, Laufen (Jog), Sprint, Starts, Stopps, Drehungen auf der Stelle, Pivots, Lehnen (Lean-Blendspaces), Idle-Pausen, Strafe-Modus, Gangart-Wechsel (IA_Walk, IA_Sprint).
