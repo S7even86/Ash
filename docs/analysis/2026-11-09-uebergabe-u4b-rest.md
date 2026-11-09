@@ -47,6 +47,12 @@ Offen:
 1. Prüfen, ob Play läuft; `git fetch` und `git status` in G:\Game und H:\ASH.
 2. Punkt 3 (Fensterprüfung) zuerst laufen lassen, weil er den Ist-Stand zeigt. Danach die Punkte 2, 1 und 4.
 
+## Ursache der Editor-Hänger (gefunden 09.11. vormittags, Leitung U4a/U4b)
+- Ein Speicherabbild des hängenden Editors (`H:/ASH/Saved/qa/haenger_20261109_081139.dmp`) zeigt den Spiel-Thread wartend in `steamclient64`. Aufgerufen wurde das über AdvancedSteamSessions aus `W_Inventory.EigenerNameK`. Diese Funktion holte den Rucksack-Namen bei jeder Aktualisierung des offenen Rucksacks neu von Steam.
+- Kurze Wartezeiten verschluckten Tasten (die roten Punkte der Fensterprüfung), lange ließen den Editor hängen. Die 3D-Figur und die Werkzeug-Aufrufe waren nur der Zeitpunkt, nicht die Ursache.
+- Behoben: Der Name wird nur einmal geholt und gemerkt (H:\ASH 2db4abe, Abschnitt `inv_name_einmal`). Danach lief die Fensterprüfung zweimal mit 52/52.
+- Regel: Die Steam-API (AdvancedSteam) nie in Tick oder in häufigen Aktualisierungen aufrufen. Beim nächsten Hänger zuerst ein Abbild ziehen, dann beenden.
+
 ## Regeln (Lehren dieser Nacht)
 - **Editor-Hänger:** Der Editor hing fünfmal und war einmal ganz weg. Jedes Mal war der Fenster-Ring offen (Rucksack oder Feuer, mit 3D-Figur), und dann kam ein Werkzeug-Aufruf: Play beenden, `AppActivate`, Slate-Abfragen (Windows, WaitFor) oder ein Python-Aufruf. Darum:
   - Kein `AppActivate`.
