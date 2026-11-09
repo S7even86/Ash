@@ -4,6 +4,8 @@
 # Bricht ab, wenn das Feld oder die Funktion fehlt. Aufruf: python Tools/ue_remote.py "G:/Game/Tools/u5_u6_03_anwenden.py" --project Ash --timeout 120
 import unreal
 from editor_toolset.toolsets.blueprint import BlueprintTools as BT
+import sys
+sys.path.insert(0, "G:/Game/Tools")   # ue_remote führt das Skript im Editor aus; Tools liegt nicht im Pfad
 import bt_dsl
 
 TAG = "ASH-U6-03"

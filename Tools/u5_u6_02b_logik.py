@@ -7,6 +7,8 @@
 # schreiben → zurücklesen → kompilieren → Kompilierfehler zählen (bt_dsl.write_fn bricht ab). Reihenfolge: Aufgerufene zuerst.
 # Aufruf: python Tools/ue_remote.py "G:/Game/Tools/u5_u6_02b_logik.py" --project Ash --timeout 300
 import unreal
+import sys
+sys.path.insert(0, "G:/Game/Tools")   # ue_remote führt das Skript im Editor aus; Tools liegt nicht im Pfad
 import bt_dsl
 
 TAG = "ASH-U6-02b"

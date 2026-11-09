@@ -5,6 +5,8 @@
 # Schreiber verwirft: VOR dem Portieren alle Aufrufe auf positional umstellen und jede Funktion einzeln mit compile_errors gegenprüfen.
 # Aufruf: python Tools/ue_remote.py "G:/Game/Tools/u5_u6_02_ac_figur.py" --project Ash --timeout 180
 import unreal
+import sys
+sys.path.insert(0, "G:/Game/Tools")   # ue_remote führt das Skript im Editor aus; Tools liegt nicht im Pfad
 import bt_dsl
 
 TAG = "ASH-U6-02"
