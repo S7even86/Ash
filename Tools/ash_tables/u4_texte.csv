@@ -1,617 +1,823 @@
 en,de,heute,uebersetzbar,sichtbar,quelle,hinweis
-Hidden,,en,ja,ja,BPC_AI_DataComponent,
-Idle,,en,ja,ja,BPC_AI_DataComponent,
-In Action,,en,ja,ja,BPC_AI_DataComponent,
-Suspicious,,en,ja,ja,BPC_AI_DataComponent,
-Visible,,en,ja,ja,BPC_AI_DataComponent,
-Custom Transform,,en,ja,ja,BPC_AshDialoguePlayer,
-Speaker Shoulder,,en,ja,ja,BPC_AshDialoguePlayer,
-Bigmap,,en,ja,ja,BPC_MissionComponent W_Marker,
-Collect,,en,ja,ja,BPC_MissionComponent,
-Follow,,en,ja,ja,BPC_MissionComponent,
-Interact,,en,ja,ja,BPC_MissionComponent W_BuildingResources W_InputHelp W_PlayerInteraction,
-Kill,,en,ja,ja,BPC_MissionComponent,
-"New Quest - {quest}, has been added",,en,ja,ja,BPC_MissionComponent,
-Abilities,,en,ja,ja,BPC_PlayerInventoryComponent,
-Armor,,en,ja,ja,BPC_PlayerInventoryComponent W_Crafting W_Inventory W_Inventory_ItemOptions,
+Hidden,Verborgen,en,ja,ja,BPC_AI_DataComponent,
+Idle,Ruhig,en,ja,ja,BPC_AI_DataComponent,
+In Action,Im Kampf,en,ja,ja,BPC_AI_DataComponent,
+Suspicious,Misstrauisch,en,ja,ja,BPC_AI_DataComponent,
+Visible,Entdeckt,en,ja,ja,BPC_AI_DataComponent,
+Custom Transform,Eigene Lage,en,ja,ja,BPC_AshDialoguePlayer,
+Speaker Shoulder,Über der Schulter,en,ja,ja,BPC_AshDialoguePlayer,
+Bigmap,Karte,en,ja,ja,BPC_MissionComponent W_Marker,
+Collect,Sammeln,en,ja,ja,BPC_MissionComponent,
+Follow,Folgen,en,ja,ja,BPC_MissionComponent,
+Interact,Benutzen,en,ja,ja,BPC_MissionComponent W_BuildingResources W_InputHelp W_PlayerInteraction,
+Kill,Besiegen,en,ja,ja,BPC_MissionComponent,
+"New Quest - {quest}, has been added",Neue Quest: {quest},en,ja,ja,BPC_MissionComponent,
+Abilities,Fähigkeiten,en,ja,ja,BPC_PlayerInventoryComponent,
+Armor,RÜSTUNG,en,ja,ja,BPC_PlayerInventoryComponent W_Crafting W_Inventory W_Inventory_ItemOptions,
 Backpack,Rucksack,en,ja,ja,BPC_PlayerInventoryComponent ThirdPersonCharacter,
-Battle,,en,ja,ja,BPC_PlayerInventoryComponent,
+Battle,Kampf,en,ja,ja,BPC_PlayerInventoryComponent,
 Chest,Brust,en,ja,ja,BPC_PlayerInventoryComponent ThirdPersonCharacter,
 Feet,Füße,en,ja,ja,BPC_PlayerInventoryComponent ThirdPersonCharacter,
 Food,Nahrung,en,ja,ja,BPC_PlayerInventoryComponent W_Crafting W_Inventory W_Inventory_ItemOptions,
 Head,Kopf,en,ja,ja,BPC_PlayerInventoryComponent ThirdPersonCharacter,
-Improve your skill tree to be more powerfull!,,en,ja,ja,BPC_PlayerInventoryComponent,
+Improve your skill tree to be more powerfull!,"Bau deine Fertigkeiten aus, dann wirst du stärker.",en,ja,ja,BPC_PlayerInventoryComponent,Paket-Ladetipp; EN-Quelle berichtigen: powerful
 Legs,Beine,en,ja,ja,BPC_PlayerInventoryComponent ThirdPersonCharacter,
-Like our product? Don't forget to rate us.,,en,ja,ja,BPC_PlayerInventoryComponent,
-Loot as much items as possible!,,en,ja,ja,BPC_PlayerInventoryComponent,
-Looting,,en,ja,ja,BPC_PlayerInventoryComponent,
-Mask,,en,ja,ja,BPC_PlayerInventoryComponent ThirdPersonCharacter,
-Melee Weapon,,en,ja,ja,BPC_PlayerInventoryComponent W_Crafting W_Inventory W_Inventory_ItemOptions,
-Other,,en,ja,ja,BPC_PlayerInventoryComponent W_Crafting W_Inventory W_Inventory_ItemOptions,
-Prefer using range weapons to keep distance from enemies.,,en,ja,ja,BPC_PlayerInventoryComponent,
-Range Weapon,,en,ja,ja,BPC_PlayerInventoryComponent W_Crafting W_Inventory W_Inventory_ItemOptions,
-Range Weapon Attachment,,en,ja,ja,BPC_PlayerInventoryComponent W_Crafting W_Inventory W_Inventory_ItemOptions,
-Respawning...,,en,ja,ja,BPC_PlayerInventoryComponent,
-Shield,,en,ja,ja,BPC_PlayerInventoryComponent ThirdPersonCharacter,
-Throwable objects can be usefull in combat!,,en,ja,ja,BPC_PlayerInventoryComponent,
-Throwables,,en,ja,ja,BPC_PlayerInventoryComponent,
-Vest,,en,ja,ja,BPC_PlayerInventoryComponent ThirdPersonCharacter,
-Boss,,en,ja,ja,BPC_Player_ExperienceComponent,
-Hitman,,en,ja,ja,BPC_Player_ExperienceComponent,
-Thug,,en,ja,ja,BPC_Player_ExperienceComponent,
-Lockpick,,en,ja,ja,BPC_SharedActions,
-Pressing Control,,en,ja,ja,BPC_SharedActions,
-Wilderness,,en,ja,ja,BP_EnemyCamp W_Minimap,
-{Player} has joined the game.,,en,ja,ja,BP_PlayerController,
-{Player} has left the game.,,en,ja,ja,BP_PlayerController,
-,"An der Kiste nimmt T alles heraus, Shift+G legt alles hinein.",de,ja,ja,DefaultGame.ini AshTip2,
-,Bauen geht im Umkreis deiner eigenen Fahne. Schlafrolle und Lagerfeuer gehen überall.,de,ja,ja,DefaultGame.ini AshTip0,
-,E gedrückt halten spricht einen Händler an.,de,ja,ja,DefaultGame.ini AshTip7,
-,Freunde lädst du in der Pause mit Tab über Steam ein.,de,ja,ja,DefaultGame.ini AshTip5,
-,In jedem Fenster wechselst du die Reiter mit Q und E.,de,ja,ja,DefaultGame.ini AshTip3,
-,Nur der Gastgeber speichert. Die Welt sichert sich laufend selbst.,de,ja,ja,DefaultGame.ini AshTip4,
-,Stapel teilst du mit Shift- oder Alt-Ziehen.,de,ja,ja,DefaultGame.ini AshTip6,
-,"Werkzeuge und Waffen reparierst du an Werkbank, Amboss oder Schneiderbank.",de,ja,ja,DefaultGame.ini AshTip1,
+Like our product? Don't forget to rate us.,"Gefällt dir das Spiel? Vergiss nicht, es zu bewerten.",en,ja,ja,BPC_PlayerInventoryComponent,Paket-Werbung: in 10i entfernen
+Loot as much items as possible!,"Nimm mit, was du tragen kannst.",en,ja,ja,BPC_PlayerInventoryComponent,Paket-Ladetipp; EN-Quelle berichtigen: many items
+Looting,Plündern,en,ja,ja,BPC_PlayerInventoryComponent,
+Mask,Maske,en,ja,ja,BPC_PlayerInventoryComponent ThirdPersonCharacter,
+Melee Weapon,Nahkampfwaffe,en,ja,ja,BPC_PlayerInventoryComponent W_Crafting W_Inventory W_Inventory_ItemOptions,
+Other,Sonstiges,en,ja,ja,BPC_PlayerInventoryComponent W_Crafting W_Inventory W_Inventory_ItemOptions,
+Prefer using range weapons to keep distance from enemies.,Fernwaffen halten Feinde auf Abstand.,en,ja,ja,BPC_PlayerInventoryComponent,
+Range Weapon,Fernwaffe,en,ja,ja,BPC_PlayerInventoryComponent W_Crafting W_Inventory W_Inventory_ItemOptions,
+Range Weapon Attachment,Fernwaffen-Aufsatz,en,ja,ja,BPC_PlayerInventoryComponent W_Crafting W_Inventory W_Inventory_ItemOptions,
+Respawning...,Du erwachst …,en,ja,ja,BPC_PlayerInventoryComponent,
+Shield,Schild,en,ja,ja,BPC_PlayerInventoryComponent ThirdPersonCharacter,
+Throwable objects can be usefull in combat!,Wurfwaffen helfen im Kampf.,en,ja,ja,BPC_PlayerInventoryComponent,Paket-Ladetipp; EN-Quelle berichtigen: useful
+Throwables,Wurfwaffen,en,ja,ja,BPC_PlayerInventoryComponent,
+Vest,Wams,en,ja,ja,BPC_PlayerInventoryComponent ThirdPersonCharacter,
+Boss,Anführer,en,ja,ja,BPC_Player_ExperienceComponent,
+Hitman,Meuchler,en,ja,ja,BPC_Player_ExperienceComponent,Paket-Text: in Aufgabe 10 durch Ash-Text ersetzen oder ausblenden
+Thug,Schläger,en,ja,ja,BPC_Player_ExperienceComponent,Paket-Text: in Aufgabe 10 durch Ash-Text ersetzen oder ausblenden
+Lockpick,Dietrich,en,ja,ja,BPC_SharedActions,
+Pressing Control,Gedrückt halten,en,ja,ja,BPC_SharedActions,
+Wilderness,Wildnis,en,ja,ja,BP_EnemyCamp W_Minimap,
+{Player} has joined the game.,{Player} ist der Welt beigetreten.,en,ja,ja,BP_PlayerController,
+{Player} has left the game.,{Player} hat die Welt verlassen.,en,ja,ja,BP_PlayerController,
+Apple,Apfel,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Bandage,Verband,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Bed,Bett,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Bee Skep,Bienenkorb,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Boiled Water,Abgekochtes Wasser,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Bread,Brot,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Campfire,Lagerfeuer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Candle,Kerze,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Carpet,Teppich,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Carrot,Möhre,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Carrot Seeds,Möhrensamen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Charcoal,Holzkohle,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Chest,Kiste,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Chicken Coop,Hühnerstall,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Cloth Bag,Stoffbeutel,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Codelock,Codeschloss,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2); Codeschloss raus (10l)
+Compost Bin,Komposter,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Covered Wooden Table,Gedeckter Holztisch,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Crafting Workbench,Werkbank,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Curved Stairs,Wendeltreppe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Curved Stone Stairs,Stein-Wendeltreppe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Decorated Stool,Verzierter Hocker,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Door Frame,Türrahmen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Dummy,Übungspuppe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Fiber,Faser,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Fish Soup,Fischsuppe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Flag,Fahne,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Fortified Spiked Wall,Verstärkter Pfahlwall,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Glass Bottle,Glasflasche,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Huge Club,Schwere Keule,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Knife,Messer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Larder,Vorratskammer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Large Fence I,Hoher Zaun I,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Large Fence II,Hoher Zaun II,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Large Fence III,Hoher Zaun III,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Linen,Leinen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Linen Shirt,Leinenhemd,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Linen Trousers,Leinenhose,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Mage's Shelf,Magierregal,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Mallet,Holzhammer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Mortar,Mörser,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Nails,Nägel,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Old Carpet,Alter Teppich,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Outlandish Carpet,Fremdländischer Teppich,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+"Painting ""Big Rock""",Gemälde „Großer Fels“,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+"Painting ""Bloody Sunset""",Gemälde „Blutroter Abend“,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+"Painting ""CrabsBurger""",Gemälde „Krabbenschmaus“,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+"Painting ""Dark Dungeons""",Gemälde „Finstere Verliese“,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+"Painting ""Free Dawn""",Gemälde „Freie Morgenröte“,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+"Painting ""Island""",Gemälde „Insel“,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+"Painting ""Jess in the Jungle""",Gemälde „Jess im Dschungel“,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+"Painting ""Lonely Boat""",Gemälde „Einsames Boot“,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+"Painting ""Night Moon""",Gemälde „Nachtmond“,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+"Painting ""Night""",Gemälde „Nacht“,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+"Painting ""Old Camp""",Gemälde „Altes Lager“,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+"Painting ""Pier""",Gemälde „Steg“,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Patterned Carpet,Gemusterter Teppich,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Pig Pen,Schweinekoben,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Plank,Brett,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Planter,Pflanzkasten,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Red Carpet,Roter Teppich,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Rope Gloves,Seilhandschuhe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Rope Pants,Seilhose,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Rope Shoes,Seilschuhe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Round Exquisite Carpet,Runder Prunkteppich,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Round Old Carpet,Runder alter Teppich,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Scrap Metal,Altmetall,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Sharp Stone,Scharfer Stein,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Shingle Roof,Schindeldach,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Short Fence I,Niedriger Zaun I,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Short Fence II,Niedriger Zaun II,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Simple Chest,Einfache Kiste,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Simple Door Lock,Einfaches Türschloss,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Simple Stool,Einfacher Hocker,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Simple Wooden Table,Einfacher Holztisch,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Sloped Wall Left,Schrägwand links,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Sloped Wall Right,Schrägwand rechts,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Small Carpet,Kleiner Teppich,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Small Planter,Kleiner Pflanzkasten,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Small Wooden Table,Kleiner Holztisch,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Spiked Gate,Pfahltor,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Spiked Wall,Pfahlwall,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stairs,Treppe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Standing Torch,Standfackel,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Static Torch Stick,Fackelstab,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stick,Stock,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone,Stein,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Angled Floor,Stein-Schrägboden,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Angled Foundation,Stein-Schrägfundament,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Arched Door Frame,Stein-Bogentürrahmen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Arched Window Shutter Left,Stein-Bogenfensterladen links,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Arched Window Shutter Right,Stein-Bogenfensterladen rechts,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Arched Window Wall,Stein-Bogenfensterwand,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Beam 1 m,Steinbalken 1 m,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Beam 2 m,Steinbalken 2 m,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Ceiling,Steindecke,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Door Frame,Stein-Türrahmen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Double Ramp,Stein-Doppelrampe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Edge Trim 1,Stein-Kantenleiste 1,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Edge Trim 2,Stein-Kantenleiste 2,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Fence,Steinzaun,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Fence Post,Stein-Zaunpfosten,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Floor,Steinboden,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Foundation,Steinfundament,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Gate,Steintor,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Half Ramp,Stein-Halbrampe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Half Stair Railing,Stein-Halbtreppengeländer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Half Stairs,Stein-Halbtreppe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Half Wall,Stein-Halbwand,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Hatchet,Steinbeil,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Inverted Triangle Roof,Stein-Dreiecksdach umgekehrt,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Long Stair Railing,Stein-Langtreppengeländer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Long Stairs,Stein-Langtreppe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Pickaxe,Steinspitzhacke,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Pillar,Steinsäule,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Railing,Steingeländer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Ramp,Steinrampe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Roof Corner Inner,Stein-Dachecke innen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Roof Corner Outer,Stein-Dachecke außen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Roof End Left,Stein-Dachabschluss links,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Roof End Right,Stein-Dachabschluss rechts,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Roof Overhang,Stein-Dachüberstand,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Shovel,Steinschaufel,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Sloped Wall Left,Stein-Schrägwand links,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Sloped Wall Right,Stein-Schrägwand rechts,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Stair Railing,Stein-Treppengeländer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Stairs,Steintreppe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Timber Frame,Steinfachwerk,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Triangle Roof,Stein-Dreiecksdach,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Wall,Steinwand,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Wall Edge,Stein-Wandkante,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Window,Steinfenster,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Stone Window Frame,Stein-Fensterrahmen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Storage Chest,Truhe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Straw,Stroh,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Sturdy Stool,Stabiler Hocker,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Tailor's Bench,Schneiderbank,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Tanning Rack,Gerbgestell,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Beam 1 m,Strohbalken 1 m,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Beam 2 m,Strohbalken 2 m,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Ceiling,Strohdecke,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Door,Strohtür,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Door Frame,Stroh-Türrahmen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Double Ramp,Stroh-Doppelrampe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Double Stair Railing,Stroh-Doppeltreppengeländer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Double Stair Railing Variant 2,Stroh-Doppeltreppengeländer Variante 2,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Double Stairs,Stroh-Doppeltreppe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Edge Trim,Stroh-Kantenleiste,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Foundation,Strohfundament,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Half Ramp,Stroh-Halbrampe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Half Stair Railing,Stroh-Halbtreppengeländer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Half Stair Railing Variant 2,Stroh-Halbtreppengeländer Variante 2,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Half Stairs,Stroh-Halbtreppe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Inverted Triangle Roof,Stroh-Dreiecksdach umgekehrt,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Inverted Triangle Roof Variant 2,Stroh-Dreiecksdach umgekehrt Variante 2,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Pillar,Strohsäule,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Railing,Strohgeländer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Railing Variant 2,Strohgeländer Variante 2,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Ramp,Strohrampe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Roof,Strohdach,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Roof Corner Inner,Stroh-Dachecke innen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Roof Corner Inner Variant 2,Stroh-Dachecke innen Variante 2,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Roof Corner Outer,Stroh-Dachecke außen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Roof Corner Outer Variant 2,Stroh-Dachecke außen Variante 2,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Roof End Left,Stroh-Dachabschluss links,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Roof End Right,Stroh-Dachabschluss rechts,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Roof Overhang,Stroh-Dachüberstand,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Roof Overhang Variant 2,Stroh-Dachüberstand Variante 2,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Roof Variant 2,Strohdach Variante 2,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Sloped Wall Left,Stroh-Schrägwand links,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Sloped Wall Right,Stroh-Schrägwand rechts,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Stair Railing,Stroh-Treppengeländer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Stairs,Strohtreppe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Timber Frame,Strohfachwerk,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Triangle Ceiling,Stroh-Dreiecksdecke,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Triangle Foundation,Stroh-Dreiecksfundament,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Triangle Roof,Stroh-Dreiecksdach,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Triangle Roof Variant 2,Stroh-Dreiecksdach Variante 2,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Wall,Strohwand,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Wall Variant 2,Strohwand Variante 2,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Window,Strohfenster,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Window Wall,Stroh-Fensterwand,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatch Window Wall Variant 2,Stroh-Fensterwand Variante 2,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Thatched Roof,Reetdach,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Timber Wall,Fachwerkwand,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Torch,Fackel,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Triangle Ceiling,Dreiecksdecke,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Triangle Foundation,Dreiecksfundament,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Triangle Stone Ceiling,Stein-Dreiecksdecke,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Triangle Stone Foundation,Stein-Dreiecksfundament,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wall Torch,Wandfackel,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Waterskin,Wasserschlauch,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Well,Brunnen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Window Frame,Fensterrahmen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wood,Holz,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Angled Floor,Holz-Schrägboden,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Angled Foundation,Holz-Schrägfundament,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Arched Door,Holz-Bogentür,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Arched Door Frame,Holz-Bogentürrahmen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Arched Window Wall,Holz-Bogenfensterwand,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Beam 1 m,Holzbalken 1 m,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Beam 2 m,Holzbalken 2 m,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Ceiling,Holzdecke,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Chair,Holzstuhl,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Club,Holzkeule,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Door,Holztür,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Door Frame,Holz-Türrahmen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Double Ramp,Holz-Doppelrampe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Double Stair Railing,Holz-Doppeltreppengeländer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Double Stairs,Holz-Doppeltreppe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Fence,Holzzaun,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Fence Post,Holz-Zaunpfosten,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Floor,Holzboden,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Foundation,Holzfundament,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Gate,Holztor,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Half Ramp,Holz-Halbrampe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Half Stair Railing,Holz-Halbtreppengeländer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Half Stairs,Holz-Halbtreppe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Half Wall,Holz-Halbwand,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Handle,Holzgriff,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Hat,Holzhut,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Inverted Triangle Roof,Holz-Dreiecksdach umgekehrt,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Large Window Wall,Holz-Großfensterwand,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Pillar,Holzsäule,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Railing,Holzgeländer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Ramp,Holzrampe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Roof,Holzdach,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Roof Corner Inner,Holz-Dachecke innen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Roof Corner Outer,Holz-Dachecke außen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Roof End Left,Holz-Dachabschluss links,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Roof End Right,Holz-Dachabschluss rechts,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Roof Overhang,Holz-Dachüberstand,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Spear,Holzspeer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Stair Railing,Holz-Treppengeländer,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Stairs,Holztreppe,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Table,Holztisch,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Timber Frame,Holzfachwerk,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Triangle Roof,Holz-Dreiecksdach,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Wall,Holzwand,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Wall Edge,Holz-Wandkante,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Wall Pillars,Holz-Wandpfeiler,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Window,Holzfenster,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Window Frame,Holz-Fensterrahmen,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Window Shutter Left,Holz-Fensterladen links,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Wooden Window Shutter Right,Holz-Fensterladen rechts,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+Workbench,Werkbank,en,nein,ja,DT_ItemData,Name heute ohne Schlüssel (L2)
+"At a chest, T takes everything out and Shift+G puts everything in.","An der Kiste nimmt T alles heraus, Shift+G legt alles hinein.",de,ja,ja,DefaultGame.ini AshTip2,
+Hold E to speak to a trader.,E gedrückt halten spricht einen Händler an.,de,ja,ja,DefaultGame.ini AshTip7,
+"In every window, Q and E switch tabs.",In jedem Fenster wechselst du die Reiter mit Q und E.,de,ja,ja,DefaultGame.ini AshTip3,
+Invite friends via Steam from the pause menu with Tab.,Freunde lädst du in der Pause mit Tab über Steam ein.,de,ja,ja,DefaultGame.ini AshTip5,
+Only the host saves. The world keeps saving itself.,Nur der Gastgeber speichert. Die Welt sichert sich laufend selbst.,de,ja,ja,DefaultGame.ini AshTip4,
+"Repair tools and weapons at the workbench, anvil or tailor's bench.","Werkzeuge und Waffen reparierst du an Werkbank, Amboss oder Schneiderbank.",de,ja,ja,DefaultGame.ini AshTip1,
+Split stacks by dragging with Shift or Alt.,Stapel teilst du mit Shift- oder Alt-Ziehen.,de,ja,ja,DefaultGame.ini AshTip6,
+You can build within reach of your own flag. Bedroll and campfire work anywhere.,Bauen geht im Umkreis deiner eigenen Fahne. Schlafrolle und Lagerfeuer gehen überall.,de,ja,ja,DefaultGame.ini AshTip0,
 Beard,BART,en,ja,ja,ThirdPersonCharacter W_Customization W_Customization_Color W_Customization_Item,
-Cover,,en,ja,ja,ThirdPersonCharacter,
-Eyebrows,,en,ja,ja,ThirdPersonCharacter W_Customization W_Customization_Color W_Customization_Item,
-Eyes Color,,en,ja,ja,ThirdPersonCharacter W_Customization W_Customization_Color W_Customization_Item,
+Cover,Deckung,en,ja,ja,ThirdPersonCharacter,
+Eyebrows,Augenbrauen,en,ja,ja,ThirdPersonCharacter W_Customization W_Customization_Color W_Customization_Item,
+Eyes Color,Augenfarbe,en,ja,ja,ThirdPersonCharacter W_Customization W_Customization_Color W_Customization_Item,
 Face,GESICHT,en,ja,ja,ThirdPersonCharacter W_Customization W_Customization_Color W_Customization_Item,
-Female,,en,ja,ja,ThirdPersonCharacter W_ArmorPanel W_Customization_Gender,
+Female,Frau,en,ja,ja,ThirdPersonCharacter W_ArmorPanel W_Customization_Gender,
 Hair,HAAR,en,ja,ja,ThirdPersonCharacter W_Customization W_Customization_Color W_Customization_Item,
 Hair Color,HAARFARBE,en,ja,ja,ThirdPersonCharacter W_Customization W_Customization_Color W_Customization_Item,
-Ladder,,en,ja,ja,ThirdPersonCharacter,
-Left,,en,ja,ja,ThirdPersonCharacter,
-Male,,en,ja,ja,ThirdPersonCharacter W_ArmorPanel W_Customization_Gender,
-Metahuman,,en,ja,ja,ThirdPersonCharacter W_ArmorPanel W_Customization_Gender,
+Ladder,Leiter,en,ja,ja,ThirdPersonCharacter,
+Left,Links,en,ja,ja,ThirdPersonCharacter,
+Male,Mann,en,ja,ja,ThirdPersonCharacter W_ArmorPanel W_Customization_Gender,
+Metahuman,Metahuman,de,ja,ja,ThirdPersonCharacter W_ArmorPanel W_Customization_Gender,
 None,Keine,en,ja,ja,ThirdPersonCharacter,
 Normal,Normal,de,ja,ja,ThirdPersonCharacter,
-Passenger 1,,en,ja,ja,ThirdPersonCharacter,
-Passenger 2,,en,ja,ja,ThirdPersonCharacter,
-Passenger Static 1,,en,ja,ja,ThirdPersonCharacter,
-Passenger Static 2,,en,ja,ja,ThirdPersonCharacter,
-Passenger Static 3,,en,ja,ja,ThirdPersonCharacter,
-Possessed Driver,,en,ja,ja,ThirdPersonCharacter,
-Right,,en,ja,ja,ThirdPersonCharacter,
-Skin Color,,en,ja,ja,ThirdPersonCharacter W_Customization W_Customization_Color W_Customization_Item,
-Sliding,,en,ja,ja,ThirdPersonCharacter,
-Underwear Color,,en,ja,ja,ThirdPersonCharacter W_Customization W_Customization_Color W_Customization_Item,
-Vehicle Driver,,en,ja,ja,ThirdPersonCharacter,
-Vehicle Passenger,,en,ja,ja,ThirdPersonCharacter,
-Vehicle Static Passenger,,en,ja,ja,ThirdPersonCharacter,
+Passenger 1,Mitfahrer 1,en,ja,ja,ThirdPersonCharacter,"Fahrzeug, nicht im Spiel"
+Passenger 2,Mitfahrer 2,en,ja,ja,ThirdPersonCharacter,"Fahrzeug, nicht im Spiel"
+Passenger Static 1,Mitfahrer fest 1,en,ja,ja,ThirdPersonCharacter,"Fahrzeug, nicht im Spiel"
+Passenger Static 2,Mitfahrer fest 2,en,ja,ja,ThirdPersonCharacter,"Fahrzeug, nicht im Spiel"
+Passenger Static 3,Mitfahrer fest 3,en,ja,ja,ThirdPersonCharacter,"Fahrzeug, nicht im Spiel"
+Possessed Driver,Fahrer,en,ja,ja,ThirdPersonCharacter,"Fahrzeug, nicht im Spiel"
+Right,Rechts,en,ja,ja,ThirdPersonCharacter,
+Skin Color,Hautfarbe,en,ja,ja,ThirdPersonCharacter W_Customization W_Customization_Color W_Customization_Item,
+Sliding,Rutschen,en,ja,ja,ThirdPersonCharacter,
+Underwear Color,Farbe der Unterwäsche,en,ja,ja,ThirdPersonCharacter W_Customization W_Customization_Color W_Customization_Item,
+Vehicle Driver,Fahrer,en,ja,ja,ThirdPersonCharacter,"Fahrzeug, nicht im Spiel"
+Vehicle Passenger,Mitfahrer,en,ja,ja,ThirdPersonCharacter,"Fahrzeug, nicht im Spiel"
+Vehicle Static Passenger,Mitfahrer fest,en,ja,ja,ThirdPersonCharacter,"Fahrzeug, nicht im Spiel"
 Back,Zurück,de,nein,ja,WBP_AshCoop WBP_AshHelpWindow WBP_AshLager WBP_AshSaveWindow WBP_AshSettings W_Inventory,
-Freunde werden geladen …,,en,ja,ja,WBP_AshCoop,
-,Keine Welt mit diesem Code gefunden.,de,ja,ja,WBP_AshCoop,
-,Keine offene Einladung. Einladungen über Steam erscheinen hier.,de,nein,ja,WBP_AshCoop,
-,Spielstand wählen,de,nein,ja,WBP_AshCoop,
-,"Steam nicht verbunden. Deine Freunde erscheinen hier, sobald Steam läuft.",de,ja,ja,WBP_AshCoop,
-,Steam-Freunde öffnen,de,nein,ja,WBP_AshCoop,
-,Suche nach offenen Welten …,de,ja,ja,WBP_AshCoop,
-,Suche nicht möglich (Steam nicht verbunden).,de,ja,ja,WBP_AshCoop,
-,Suche nicht möglich (Steam nicht verbunden). Mit R neu versuchen.,de,ja,ja,WBP_AshCoop,
-Suche …,,en,ja,ja,WBP_AshCoop,
-Beitreten,,en,ja,ja,WBP_AshFriendRow,
-Einladen,,en,ja,ja,WBP_AshFriendRow,
-eingeladen,,en,ja,ja,WBP_AshFriendRow,
-offline,,en,ja,ja,WBP_AshFriendRow,
-online,,en,ja,ja,WBP_AshFriendRow,
-,spielt Ash · Welt offen,de,ja,ja,WBP_AshFriendRow,
-,spielt Ash · voll oder privat,de,ja,ja,WBP_AshFriendRow,
+Choose a save,Spielstand wählen,de,nein,ja,WBP_AshCoop,
+Loading friends …,Freunde werden geladen …,de,ja,ja,WBP_AshCoop,
+No open invitations. Steam invitations appear here.,Keine offene Einladung. Einladungen über Steam erscheinen hier.,de,nein,ja,WBP_AshCoop,
+No world found with this code.,Keine Welt mit diesem Code gefunden.,de,ja,ja,WBP_AshCoop,
+Open Steam friends,Steam-Freunde öffnen,de,nein,ja,WBP_AshCoop,
+Search unavailable (Steam not connected).,Suche nicht möglich (Steam nicht verbunden).,de,ja,ja,WBP_AshCoop,
+Search unavailable (Steam not connected). Press R to retry.,Suche nicht möglich (Steam nicht verbunden). Mit R neu versuchen.,de,ja,ja,WBP_AshCoop,
+Searching for open worlds …,Suche nach offenen Welten …,de,ja,ja,WBP_AshCoop,
+Searching …,Suche …,de,ja,ja,WBP_AshCoop,
+Steam not connected. Your friends appear here once Steam is running.,"Steam nicht verbunden. Deine Freunde erscheinen hier, sobald Steam läuft.",de,ja,ja,WBP_AshCoop,
+Invite,Einladen,de,ja,ja,WBP_AshFriendRow,
+Join,Beitreten,de,ja,ja,WBP_AshFriendRow,
+ONLINE,online,de,ja,ja,WBP_AshFriendRow,
+invited,eingeladen,de,ja,ja,WBP_AshFriendRow,
+offline,offline,de,ja,ja,WBP_AshFriendRow,
+playing Ash · full or private,spielt Ash · voll oder privat,de,ja,ja,WBP_AshFriendRow,
+playing Ash · world open,spielt Ash · Welt offen,de,ja,ja,WBP_AshFriendRow,
 Trader,Händler,de,nein,ja,WBP_AshHelpWindow W_Shop,
-Lager des Gastgebers,,en,ja,ja,WBP_AshLager,
+Host's camp,Lager des Gastgebers,de,ja,ja,WBP_AshLager,
 Select,Wählen,de,nein,ja,WBP_AshLager WBP_AshMainMenu WBP_AshPauseMenu,
 host only,nur der Host,de,ja,ja,WBP_AshLager WBP_AshPauseMenu,
 Slice 0.1 · Unreal Engine 5.8,Slice 0.1 · Unreal Engine 5.8,de,nein,ja,WBP_AshMainMenu,
 no saved game,kein Spielstand,de,ja,ja,WBP_AshMainMenu,
 Working title · Slice 0.1,Arbeitstitel · Slice 0.1,de,nein,ja,WBP_AshMenuBand,
-,Die Welt endet damit für alle Mitspieler.,de,ja,ja,WBP_AshPauseMenu,
-,Du verlässt die Welt; die anderen spielen weiter.,de,ja,ja,WBP_AshPauseMenu,
 Free slot,Platz frei,de,ja,ja,WBP_AshPauseMenu,
-,Freund einladen,de,ja,ja,WBP_AshPauseMenu,
 Game keeps running,Spiel läuft weiter,de,nein,ja,WBP_AshPauseMenu,
-Gruppe · 1 von 4,,en,nein,ja,WBP_AshPauseMenu,
+Group · 1 of 4,Gruppe · 1 von 4,de,nein,ja,WBP_AshPauseMenu,
+Invite a friend,Freund einladen,de,ja,ja,WBP_AshPauseMenu,
 Main menu,Hauptmenü,de,nein,ja,WBP_AshPauseMenu,
-,nur im Bett oder im Dorf,de,ja,ja,WBP_AshPauseMenu,
-,Diesen Spielstand löschen?,de,nein,ja,WBP_AshSaveWindow,
-,Löschen,de,nein,ja,WBP_AshSaveWindow,
-,Spielstände,de,nein,ja,WBP_AshSaveWindow,
-,Erklärung,de,nein,ja,WBP_AshSettings,
-,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,de,ja,ja,WBP_AshSettings,
-,"Wer an Ash mitgewirkt hat und unter welcher Lizenz Modelle, Musik und Schriften stehen. Die Liste ist nur zum Lesen; Esc führt zurück.",de,ja,ja,WBP_AshSettings,
-,Über,de,nein,ja,WBP_AshSettings,
-,Über Ash,de,ja,ja,WBP_AshSettings,
-/ {max},,en,ja,ja,W_3DAmmo,
-9mm,,en,ja,ja,W_3DAmmo,
-{amount} mag,,en,ja,ja,W_3DAmmo,
-AUTO,,en,ja,ja,W_Ammo,
-Auto,,en,ja,ja,W_Ammo,
-BURST,,en,ja,ja,W_Ammo,
-Burst,,en,ja,ja,W_Ammo,
-Firemode,,en,ja,ja,W_Ammo,
-Glock,,en,ja,ja,W_Ammo,
-RELOAD REQUIED,,en,ja,ja,W_Ammo,
-SEMI,,en,ja,ja,W_Ammo,
-Single,,en,ja,ja,W_Ammo,
+This ends the world for all players.,Die Welt endet damit für alle Mitspieler.,de,ja,ja,WBP_AshPauseMenu,
+You leave the world; the others play on.,Du verlässt die Welt; die anderen spielen weiter.,de,ja,ja,WBP_AshPauseMenu,
+only in a bed or in the village,nur im Bett oder im Dorf,de,ja,ja,WBP_AshPauseMenu,
+Delete,Löschen,de,nein,ja,WBP_AshSaveWindow,
+Delete this save?,Diesen Spielstand löschen?,de,nein,ja,WBP_AshSaveWindow,
+Saves,Spielstände,de,nein,ja,WBP_AshSaveWindow,
+About,Über,de,nein,ja,WBP_AshSettings,
+About Ash,Über Ash,de,ja,ja,WBP_AshSettings,
+Description,Erklärung,de,nein,ja,WBP_AshSettings,
+Hover over a row; a click changes the value.,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,de,ja,ja,WBP_AshSettings,
+"Who worked on Ash and under which licences its models, music and fonts are used. The list is read-only; Esc goes back.","Wer an Ash mitgewirkt hat und unter welcher Lizenz Modelle, Musik und Schriften stehen. Die Liste ist nur zum Lesen; Esc führt zurück.",de,ja,ja,WBP_AshSettings,
+/ {max},/ {max},de,ja,ja,W_3DAmmo,
+9mm,9 mm,en,ja,ja,W_3DAmmo,Paket-Text: in Aufgabe 10 durch Ash-Text ersetzen oder ausblenden (Schusswaffe)
+{amount} mag,{amount} Magazine,en,ja,ja,W_3DAmmo,
+AUTO,Dauerfeuer,en,ja,ja,W_Ammo,
+Auto,Dauerfeuer,en,ja,ja,W_Ammo,
+BURST,Salve,en,ja,ja,W_Ammo,
+Burst,Salve,en,ja,ja,W_Ammo,
+Firemode,Feuermodus,en,ja,ja,W_Ammo,
+Glock,Glock,de,ja,ja,W_Ammo,Paket-Text: in Aufgabe 10 durch Ash-Text ersetzen oder ausblenden (Schusswaffe)
+RELOAD REQUIED,NACHLADEN,en,ja,ja,W_Ammo,EN-Quelle berichtigen: RELOAD REQUIRED
+SEMI,EINZEL,en,ja,ja,W_Ammo,
+Single,Einzeln,en,ja,ja,W_Ammo,
 Upgrade,Aufwerten,en,ja,ja,W_Ammo W_RadialPart_Building,
-ARMOR,,en,ja,ja,W_ArmorPanel,
-Armor Shield,,en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
-Armor Temperature: 0,,en,ja,ja,W_ArmorPanel,
-Armor [Backpack],,en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
-Armor [Bottom],,en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
-Armor [Chest],,en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
-Armor [Helmet],,en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
-Armor [Mask],,en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
-Armor [Shoes],,en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
-Armor [Vest],,en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
-Armor temperature: {temp} °C,,en,ja,ja,W_ArmorPanel,
-Damage Reduction: None,,en,ja,ja,W_ArmorPanel,
-Damage Reduction: {reduction}%,,en,ja,ja,W_ArmorPanel,
-Face mask,,en,ja,ja,W_ArmorPanel,
-Item,,en,ja,ja,W_ArmorPanel W_BuildingMenu W_CraftingListing W_CraftingQueue W_CraftingRecipe W_Customization_Color W_Customization_Item W_Inventory W_InventoryHUD W_ItemSlot W_NearbyLoot W_Refinery_Item W_Shop_Item,
-METAHUMAN Character does not apply clothing intentionaly - you need to add your own MH clothes.,,en,ja,ja,W_ArmorPanel,
-Repair Slot,,en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
-{hg}%,,en,ja,ja,W_ArmorPanel,
-{hp}%,,en,ja,ja,W_ArmorPanel,
-{temp},,en,ja,ja,W_ArmorPanel,
-{th}%,,en,ja,ja,W_ArmorPanel,
-{to}%,,en,ja,ja,W_ArmorPanel,
-Close Inventory,,en,ja,ja,W_Bigmap W_SkillMenu,
-,Karte schließen,de,nein,ja,W_Bigmap,
-,Nichts gewählt,de,nein,ja,W_Bigmap,
-Place Marker,,en,ja,ja,W_Bigmap,
-Rad: zoomen · Ziehen: verschieben · Doppelklick: Marker,,en,nein,ja,W_Bigmap,
-Zoom In,,en,ja,ja,W_Bigmap,
-Zoom Out,,en,ja,ja,W_Bigmap,
-Zoom {amount}×,,en,ja,ja,W_Bigmap,
-Zoom:,,en,ja,ja,W_Bigmap,
-BUILD MENU,,en,ja,ja,W_BuildingButton,
-{amount} / {max} HP,,en,ja,ja,W_BuildingInfo,
-AIM,,en,ja,ja,W_BuildingResources,
+ARMOR,RÜSTUNG,en,ja,ja,W_ArmorPanel,
+Armor Shield,Rüstungsschild,en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
+Armor Temperature: 0,Wärme der Rüstung: 0,en,ja,ja,W_ArmorPanel,
+Armor [Backpack],Rüstung [Rucksack],en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
+Armor [Bottom],Rüstung [Beine],en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
+Armor [Chest],Rüstung [Brust],en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
+Armor [Helmet],Rüstung [Kopf],en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
+Armor [Mask],Rüstung [Maske],en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
+Armor [Shoes],Rüstung [Füße],en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
+Armor [Vest],Rüstung [Wams],en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
+Armor temperature: {temp} °C,Wärme der Rüstung: {temp} °C,en,ja,ja,W_ArmorPanel,
+Damage Reduction: None,Schadensminderung: keine,en,ja,ja,W_ArmorPanel,
+Damage Reduction: {reduction}%,Schadensminderung: {reduction} %,en,ja,ja,W_ArmorPanel,
+Face mask,Gesichtsmaske,en,ja,ja,W_ArmorPanel,
+Item,Gegenstand,en,ja,ja,W_ArmorPanel W_BuildingMenu W_CraftingListing W_CraftingQueue W_CraftingRecipe W_Customization_Color W_Customization_Item W_Inventory W_InventoryHUD W_ItemSlot W_NearbyLoot W_Refinery_Item W_Shop_Item,
+METAHUMAN Character does not apply clothing intentionaly - you need to add your own MH clothes.,MetaHuman-Figuren tragen absichtlich keine Paket-Kleidung.,en,ja,ja,W_ArmorPanel,Paket-Text: in Aufgabe 10 durch Ash-Text ersetzen oder ausblenden
+Repair Slot,Reparaturfach,en,ja,ja,W_ArmorPanel W_Inventory W_InventoryHUD W_ItemSlot,
+{hg}%,{hg} %,en,ja,ja,W_ArmorPanel,
+{hp}%,{hp} %,en,ja,ja,W_ArmorPanel,
+{temp},{temp},de,ja,ja,W_ArmorPanel,
+{th}%,{th} %,en,ja,ja,W_ArmorPanel,
+{to}%,{to} %,en,ja,ja,W_ArmorPanel,
+Close Inventory,Inventar schließen,en,ja,ja,W_Bigmap W_SkillMenu,
+Close map,Karte schließen,de,nein,ja,W_Bigmap,
+Nothing selected,Nichts gewählt,de,nein,ja,W_Bigmap,
+Place Marker,Marker setzen,en,ja,ja,W_Bigmap,
+Wheel: zoom · Drag: move · Double-click: marker,Rad: zoomen · Ziehen: verschieben · Doppelklick: Marker,de,nein,ja,W_Bigmap,
+Zoom In,Näher,en,ja,ja,W_Bigmap,
+Zoom Out,Ferner,en,ja,ja,W_Bigmap,
+Zoom {amount}×,Maßstab {amount}×,en,ja,ja,W_Bigmap,
+Zoom:,Maßstab:,en,ja,ja,W_Bigmap,
+BUILD MENU,BAUEN,en,ja,ja,W_BuildingButton,
+{amount} / {max} HP,{amount} / {max} LP,en,ja,ja,W_BuildingInfo,
+AIM,ZIELEN,en,ja,ja,W_BuildingResources,
 Build,Bauen,en,ja,ja,W_BuildingResources W_HUD,
-Build Mode,,en,ja,ja,W_BuildingResources,
-Building Mode,,en,ja,ja,W_BuildingResources,
-HOLD,,en,ja,ja,W_BuildingResources W_InputHelp W_PlayerInteraction,
-Interaction Mode,,en,ja,ja,W_BuildingResources,
-PRESS,,en,ja,ja,W_BuildingResources W_PlayerStats,
-to Build Mode,,en,ja,ja,W_BuildingResources,
-to Interaction Mode,,en,ja,ja,W_BuildingResources,
-to Select Building,,en,ja,ja,W_BuildingResources,
-to Switch mode,,en,ja,ja,W_BuildingResources,
-Bleeding,,en,ja,ja,W_CharacterEffect,
-Click here and type to chat,,en,ja,ja,W_Chat,
-Configuration,,en,ja,ja,W_Chat W_ChatMsg W_HUD,
-Press,,en,ja,ja,W_Chat,
-[ ENTER ],,en,ja,ja,W_Chat,
-to Chat,,en,ja,ja,W_Chat,
-Hello world!,,en,ja,ja,W_ChatMsg,
-Playername,,en,ja,ja,W_ChatMsg W_LobbyMenu W_PlayerStats,
-OK,,en,ja,unklar,W_Codelock,
-XXXX,,en,ja,unklar,W_Codelock,
-{Text}0,,en,ja,unklar,W_Codelock,
-{Text}1,,en,ja,unklar,W_Codelock,
-{Text}2,,en,ja,unklar,W_Codelock,
-{Text}3,,en,ja,unklar,W_Codelock,
-{Text}4,,en,ja,unklar,W_Codelock,
-{Text}5,,en,ja,unklar,W_Codelock,
-{Text}6,,en,ja,unklar,W_Codelock,
-{Text}7,,en,ja,unklar,W_Codelock,
-{Text}8,,en,ja,unklar,W_Codelock,
-{Text}9,,en,ja,unklar,W_Codelock,
-1x Item,,en,ja,ja,W_Crafting,
+Build Mode,Bauen,en,ja,ja,W_BuildingResources,
+Building Mode,Bauen,en,ja,ja,W_BuildingResources,
+HOLD,HALTEN,en,ja,ja,W_BuildingResources W_InputHelp W_PlayerInteraction,
+Interaction Mode,Benutzen,en,ja,ja,W_BuildingResources,
+PRESS,Drücke,en,ja,ja,W_BuildingResources W_PlayerStats,
+to Build Mode,zum Bauen,en,ja,ja,W_BuildingResources,
+to Interaction Mode,zum Benutzen,en,ja,ja,W_BuildingResources,
+to Select Building,Bauteil wählen,en,ja,ja,W_BuildingResources,
+to Switch mode,Modus wechseln,en,ja,ja,W_BuildingResources,
+Bleeding,Blutung,en,ja,ja,W_CharacterEffect,
+Click here and type to chat,Hier klicken und schreiben,en,ja,ja,W_Chat,
+Configuration,Einstellungen,en,ja,ja,W_Chat W_ChatMsg W_HUD,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Press,Drücke,en,ja,ja,W_Chat,
+[ ENTER ],[ EINGABE ],en,ja,ja,W_Chat,
+to Chat,zum Schreiben,en,ja,ja,W_Chat,
+Hello world!,Hallo Welt!,en,ja,ja,W_ChatMsg,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Playername,Spielername,en,ja,ja,W_ChatMsg W_LobbyMenu W_PlayerStats,"Platzhalter im Baum, zur Laufzeit ersetzt"
+1x Item,1× Gegenstand,en,ja,ja,W_Crafting,"Platzhalter im Baum, zur Laufzeit ersetzt"
 CRAFT,Herstellen,en,ja,ja,W_Crafting,
-CRAFT ITEM,,en,ja,ja,W_Crafting,
+CRAFT ITEM,HERSTELLEN,en,ja,ja,W_Crafting,
 CRAFTING,Herstellen,en,ja,ja,W_Crafting,
-Craft time,,en,ja,ja,W_Crafting,
-Crafting time: {sec} seconds,,en,ja,ja,W_Crafting,
-INSERT ITEM TO REPAIR,,en,ja,ja,W_Crafting,
-NOT ENOUGH ITEMS,,en,ja,ja,W_Crafting,
+Craft time,Herstelldauer,en,ja,ja,W_Crafting,
+Crafting time: {sec} seconds,Herstelldauer: {sec} Sekunden,en,ja,ja,W_Crafting,
+INSERT ITEM TO REPAIR,GEGENSTAND ZUM REPARIEREN EINLEGEN,en,ja,ja,W_Crafting,
+NOT ENOUGH ITEMS,NICHT GENUG MATERIAL,en,ja,ja,W_Crafting,
 QUEUE,Warteschlange,en,ja,ja,W_Crafting,
-Queue · by hand,,en,nein,ja,W_Crafting,
+Queue · by hand,Warteschlange · aus der Hand,en,nein,ja,W_Crafting,
 REPAIR,Reparieren,en,ja,ja,W_Crafting,
-REPAIR ITEM,,en,ja,ja,W_Crafting,
-Search recipe …,,en,nein,ja,W_Crafting,
-{name},,en,ja,ja,W_Crafting,
-{amount}x {name},,en,ja,ja,W_CraftingQueue W_Refinery_Item,
-{time}s,,en,ja,ja,W_CraftingQueue,
-{current} / {requied},,en,ja,ja,W_CraftingRecipe,
-CUSTOMIZATION,,en,ja,ja,W_Customization W_LobbyMenu,
-Gender,GESCHLECHT,en,ja,unklar,W_Customization_Gender,
-Item Name,,en,ja,unklar,W_Customization_Gender W_Customization_Item,
-DOMINATING,,en,ja,ja,W_Defeated,
-the enemy teritory,,en,ja,ja,W_Defeated,
-Citizen,,en,ja,ja,W_Dialogue,
+REPAIR ITEM,REPARIEREN,en,ja,ja,W_Crafting,
+Search recipe …,Rezept suchen …,en,nein,ja,W_Crafting,
+{name},{name},de,ja,ja,W_Crafting,
+{amount}x {name},{amount}× {name},en,ja,ja,W_CraftingQueue W_Refinery_Item,
+{time}s,{time} s,en,ja,ja,W_CraftingQueue,
+{current} / {requied},{current} / {requied},de,ja,ja,W_CraftingRecipe,"Argumentname {requied} bleibt, sonst bricht Format Text"
+CUSTOMIZATION,FIGUR,en,ja,ja,W_Customization W_LobbyMenu,
+Gender,GESCHLECHT,en,ja,ja,W_Customization_Gender,
+Item Name,Gegenstand,en,ja,ja,W_Customization_Gender W_Customization_Item,"Platzhalter im Baum, zur Laufzeit ersetzt"
+DOMINATING,ÜBERLEGEN,en,ja,ja,W_Defeated,Paket-Text: in Aufgabe 10 durch Ash-Text ersetzen oder ausblenden
+the enemy teritory,das Feindesland,en,ja,ja,W_Defeated,EN-Quelle berichtigen: territory
+Citizen,Bürger,en,ja,ja,W_Dialogue,"Platzhalter im Baum, zur Laufzeit ersetzt"
 Continue,Weiter,en,ja,ja,W_Dialogue,
-Exit Dialogue,,en,ja,ja,W_Dialogue,
-I have nothing to say... so.... yeah... bye...,,en,ja,ja,W_Dialogue,
-Your response:,,en,ja,ja,W_Dialogue,
-Answer,,en,ja,ja,W_Dialogue_Reply,
-[ SPRINT ] to Exit consumption,,en,ja,ja,W_Edible,
-ELIMINATED,,en,ja,ja,W_EliminationNotification,
-KNOCKED OUT,,en,ja,ja,W_EliminationNotification,
-Player,,en,ja,ja,W_EliminationNotification W_LobbyInfo,
-Controls & Cheats,,en,ja,ja,W_HUD,
-Emote,,en,ja,ja,W_HUD,
+Exit Dialogue,Gespräch beenden,en,ja,ja,W_Dialogue,
+I have nothing to say... so.... yeah... bye...,Ich habe nichts zu sagen. Leb wohl.,en,ja,ja,W_Dialogue,Paket-Text: in Aufgabe 10 durch Ash-Text ersetzen oder ausblenden
+Your response:,Deine Antwort:,en,ja,ja,W_Dialogue,
+Answer,Antwort,en,ja,ja,W_Dialogue_Reply,"Platzhalter im Baum, zur Laufzeit ersetzt"
+[ SPRINT ] to Exit consumption,[ SPRINTEN ] bricht das Essen ab,en,ja,ja,W_Edible,
+ELIMINATED,BESIEGT,en,ja,ja,W_EliminationNotification,
+KNOCKED OUT,NIEDERGESCHLAGEN,en,ja,ja,W_EliminationNotification,
+Player,Spieler,en,ja,ja,W_EliminationNotification W_LobbyInfo,
+Controls & Cheats,Steuerung und Schummeln,en,ja,ja,W_HUD,Paket-Text: in Aufgabe 10 durch Ash-Text ersetzen oder ausblenden
+Emote,Geste,en,ja,ja,W_HUD,
 Inventory,Inventar,en,ja,ja,W_HUD,
-{dg} °,,en,ja,ja,W_HUD,
-AI Name,,en,ja,ja,W_Health_Bar,
-Lv. {level},,en,ja,ja,W_Health_Bar,
-{amount},,en,ja,ja,W_Hotbar,
-Sequence,,en,ja,ja,W_InGameQuestPanel,
-Sequence Description,,en,ja,ja,W_InGameQuestPanel,
-{Hours}:{Minutes}:{Seconds},,en,ja,ja,W_InGameQuestPanel,
-{Minutes}:{Seconds},,en,ja,ja,W_InGameQuestPanel,
-Checkbox,,en,ja,ja,W_Ingame_Objective,
-Here Is The Objective Title,,en,ja,ja,W_Ingame_Objective,
-Progressbar,,en,ja,ja,W_Ingame_Objective,
-{Actuall Progress} / {Maximum Progress},,en,ja,ja,W_Ingame_Objective,
-Action,,en,ja,ja,W_InputActionInfo,
-Key,,en,ja,ja,W_InputActionInfo,
-Allow Client Cheating,,en,ja,ja,W_InputInfo,
+{dg} °,{dg} °,de,ja,ja,W_HUD,
+AI Name,Name,en,ja,ja,W_Health_Bar,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Lv. {level},St. {level},en,ja,ja,W_Health_Bar,
+{amount},{amount},de,ja,ja,W_Hotbar,
+Sequence,Abschnitt,en,ja,ja,W_InGameQuestPanel,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Sequence Description,Beschreibung des Abschnitts,en,ja,ja,W_InGameQuestPanel,"Platzhalter im Baum, zur Laufzeit ersetzt"
+{Hours}:{Minutes}:{Seconds},{Hours}:{Minutes}:{Seconds},de,ja,ja,W_InGameQuestPanel,
+{Minutes}:{Seconds},{Minutes}:{Seconds},de,ja,ja,W_InGameQuestPanel,
+Checkbox,Kästchen,en,ja,ja,W_Ingame_Objective,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Here Is The Objective Title,Hier steht das Ziel,en,ja,ja,W_Ingame_Objective,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Progressbar,Fortschritt,en,ja,ja,W_Ingame_Objective,"Platzhalter im Baum, zur Laufzeit ersetzt"
+{Actuall Progress} / {Maximum Progress},{Actuall Progress} / {Maximum Progress},de,ja,ja,W_Ingame_Objective,"Argumentname {Actuall Progress} bleibt, sonst bricht Format Text"
+Action,Aktion,en,ja,ja,W_InputActionInfo,
+Key,Taste,en,ja,ja,W_InputActionInfo,
+Allow Client Cheating,Schummeln für Gäste erlauben,en,ja,ja,W_InputInfo,Paket-Text: in Aufgabe 10 durch Ash-Text ersetzen oder ausblenden
 "CONTROLS
-INPUT BINDINGS",,en,ja,ja,W_InputInfo,
-Day Time,,en,ja,ja,W_InputInfo,
-Exit,,en,ja,ja,W_InputInfo W_SkillTreeMenu,
-GIVE ITEM,,en,ja,ja,W_InputInfo,
+INPUT BINDINGS","STEUERUNG
+TASTENBELEGUNG",en,ja,ja,W_InputInfo,
+Day Time,Tageszeit,en,ja,ja,W_InputInfo,
+Exit,Verlassen,en,ja,ja,W_InputInfo W_SkillTreeMenu,
+GIVE ITEM,GEGENSTAND GEBEN,en,ja,ja,W_InputInfo,
 "GIVE ITEM
-({amount}) Items",,en,ja,ja,W_InputInfo,
-Keep Inventory after Death,,en,ja,ja,W_InputInfo,
-SERVER SETTINGS,,en,ja,ja,W_InputInfo,
-Search,,en,ja,ja,W_InputInfo,
-Weather,,en,ja,ja,W_InputInfo,
-EXTERNAL INVENTORY,,en,ja,ja,W_Inventory,
-Inventory Weight,,en,ja,ja,W_Inventory,
-LOOT NEARBY,,en,ja,ja,W_Inventory,
-PLAYER INVENTORY,,en,ja,ja,W_Inventory,
+({amount}) Items","GEGENSTAND GEBEN
+({amount}) Stück",en,ja,ja,W_InputInfo,
+Keep Inventory after Death,Inventar nach dem Tod behalten,en,ja,ja,W_InputInfo,
+SERVER SETTINGS,WELT-EINSTELLUNGEN,en,ja,ja,W_InputInfo,
+Search,Suchen,en,ja,ja,W_InputInfo,
+Weather,Wetter,en,ja,ja,W_InputInfo,
+EXTERNAL INVENTORY,BEHÄLTER,en,ja,ja,W_Inventory,
+Inventory Weight,Traglast,en,ja,ja,W_Inventory,
+LOOT NEARBY,IN DER NÄHE,en,ja,ja,W_Inventory,
+PLAYER INVENTORY,RUCKSACK,en,ja,ja,W_Inventory,
 SEARCHING INVENTORY,Durchsuchen …,en,ja,ja,W_Inventory,
 Search …,Suchen …,en,nein,ja,W_Inventory W_Shop,
-{currentweight} / {maxweight} kg,,en,ja,ja,W_Inventory,
-ADDON,,en,ja,ja,W_InventoryAttachment,
-Attachment,,en,ja,ja,W_InventoryAttachment,
-BARREL,,en,ja,ja,W_InventoryAttachment,
-BRL,,en,ja,ja,W_InventoryAttachment,
-Barrell,,en,ja,ja,W_InventoryAttachment,
-MAGAZINE,,en,ja,ja,W_InventoryAttachment,
-Magazine,,en,ja,ja,W_InventoryAttachment,
-SCOPE,,en,ja,ja,W_InventoryAttachment,
-Scope,,en,ja,ja,W_InventoryAttachment,
-LEVEL {level},,en,ja,ja,W_InventoryHUD,
-LVL 1,,en,ja,ja,W_InventoryHUD,
+{currentweight} / {maxweight} kg,{currentweight} / {maxweight} kg,de,ja,ja,W_Inventory,
+ADDON,ZUSATZ,en,ja,ja,W_InventoryAttachment,
+Attachment,Aufsatz,en,ja,ja,W_InventoryAttachment,
+BARREL,LAUF,en,ja,ja,W_InventoryAttachment,
+BRL,LAUF,en,ja,ja,W_InventoryAttachment,
+Barrell,Lauf,en,ja,ja,W_InventoryAttachment,EN-Quelle berichtigen: Barrel
+MAGAZINE,Magazin,en,ja,ja,W_InventoryAttachment,
+Magazine,Magazin,en,ja,ja,W_InventoryAttachment,
+SCOPE,Visier,en,ja,ja,W_InventoryAttachment,
+Scope,Visier,en,ja,ja,W_InventoryAttachment,
+LEVEL {level},STUFE {level},en,ja,ja,W_InventoryHUD,
+LVL 1,ST. 1,en,ja,ja,W_InventoryHUD,"Platzhalter im Baum, zur Laufzeit ersetzt"
 Common,Einfach,en,ja,ja,W_Inventory_ItemOptions,
-Common /,,en,ja,ja,W_Inventory_ItemOptions,
-Epic,,en,ja,ja,W_Inventory_ItemOptions,
-Epic /,,en,ja,ja,W_Inventory_ItemOptions,
-,Hover on an Item to provide a detailed description of it.,de,ja,ja,W_Inventory_ItemOptions,
-Legendary,,en,ja,ja,W_Inventory_ItemOptions,
-Legendary /,,en,ja,ja,W_Inventory_ItemOptions,
+Common /,Einfach /,en,ja,ja,W_Inventory_ItemOptions,
+Epic,Episch,en,ja,ja,W_Inventory_ItemOptions,
+Epic /,Episch /,en,ja,ja,W_Inventory_ItemOptions,
+Hover on an Item to provide a detailed description of it.,"Zeig mit der Maus auf einen Gegenstand, um ihn genau zu sehen.",en,ja,ja,W_Inventory_ItemOptions,
+Legendary,Legendär,en,ja,ja,W_Inventory_ItemOptions,
+Legendary /,Legendär /,en,ja,ja,W_Inventory_ItemOptions,
 Rare,Selten,en,ja,ja,W_Inventory_ItemOptions,
-Rare /,,en,ja,ja,W_Inventory_ItemOptions,
-Select Item,,en,ja,ja,W_Inventory_ItemOptions,
-Uncommon,,en,ja,ja,W_Inventory_ItemOptions,
-Uncommon /,,en,ja,ja,W_Inventory_ItemOptions,
-Weapon,,en,ja,ja,W_Inventory_ItemOptions,
-Action amount: {amount},,en,ja,ja,W_Inventory_ItemOptions_ActionButton,
-Add Fuel to Refinery,,en,ja,ja,W_Inventory_ItemOptions_ActionButton,
-Add Item to Refinery,,en,ja,ja,W_Inventory_ItemOptions_ActionButton,
-Text,,en,ja,ja,W_Inventory_ItemOptions_ActionButton,
-Unload Weapon,,en,ja,ja,W_Inventory_ItemOptions_ActionButton,
-BACK TO MENU,,en,ja,ja,W_InviteMenu,
-INVITE PLAYERS,,en,ja,ja,W_InviteMenu,
-THE START UP MISSION,,en,ja,ja,W_InviteMenu W_QuestInformation,
-ATTACHMENTS,,en,ja,ja,W_ItemInfo_RangeWeapon,
-Attack Wear: {wear},,en,ja,ja,W_ItemInfo_RangeWeapon,
-Damage 35 HP,,en,ja,ja,W_ItemInfo_RangeWeapon,
-Damage {dmg} HP on direct hit,,en,ja,ja,W_ItemInfo_RangeWeapon,
-Default Recoil,,en,ja,ja,W_ItemInfo_RangeWeapon,
-Default Recoil: N/A,,en,ja,ja,W_ItemInfo_RangeWeapon,
-Default Recoil: {vertical} UD | {side} LR,,en,ja,ja,W_ItemInfo_RangeWeapon,
-Fire Rate,,en,ja,ja,W_ItemInfo_RangeWeapon,
-Fire Rate: N/A,,en,ja,ja,W_ItemInfo_RangeWeapon,
-Fire Rate: {rate},,en,ja,ja,W_ItemInfo_RangeWeapon,
-Wear per Reload,,en,ja,ja,W_ItemInfo_RangeWeapon,
-Wear per Reload: {rate},,en,ja,ja,W_ItemInfo_RangeWeapon,
-0 kg,,en,ja,ja,W_ItemSlot,
-{current},,en,ja,ja,W_ItemSlot,
-{weight} kg,,en,ja,ja,W_ItemSlot,
-LEVEL UP,,en,ja,ja,W_LevelUp,
-You have now reached Level  {lvl},,en,ja,ja,W_LevelUp,
-You have now reached level X,,en,ja,ja,W_LevelUp,
-Bereit,,en,ja,ja,W_LobbyInfo,
-Wartet,,en,ja,ja,W_LobbyInfo,
+Rare /,Selten /,en,ja,ja,W_Inventory_ItemOptions,
+Select Item,Gegenstand wählen,en,ja,ja,W_Inventory_ItemOptions,
+Uncommon,Ungewöhnlich,en,ja,ja,W_Inventory_ItemOptions,
+Uncommon /,Ungewöhnlich /,en,ja,ja,W_Inventory_ItemOptions,
+Weapon,Waffe,en,ja,ja,W_Inventory_ItemOptions,
+Action amount: {amount},Anzahl: {amount},en,ja,ja,W_Inventory_ItemOptions_ActionButton,
+Add Fuel to Refinery,Brennstoff nachlegen,en,ja,ja,W_Inventory_ItemOptions_ActionButton,
+Add Item to Refinery,Ins Feuer legen,en,ja,ja,W_Inventory_ItemOptions_ActionButton,
+TEXT,Text,de,ja,ja,W_Inventory_ItemOptions_ActionButton,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Unload Weapon,Entladen,en,ja,ja,W_Inventory_ItemOptions_ActionButton,
+BACK TO MENU,ZURÜCK ZUM MENÜ,en,ja,ja,W_InviteMenu,
+INVITE PLAYERS,Spieler einladen,en,ja,ja,W_InviteMenu,
+THE START UP MISSION,DIE ERSTE AUFGABE,en,ja,ja,W_InviteMenu W_QuestInformation,"Platzhalter im Baum, zur Laufzeit ersetzt"
+ATTACHMENTS,AUFSÄTZE,en,ja,ja,W_ItemInfo_RangeWeapon,
+Attack Wear: {wear},Abnutzung je Angriff: {wear},en,ja,ja,W_ItemInfo_RangeWeapon,
+Damage 35 HP,Schaden 35 LP,en,ja,ja,W_ItemInfo_RangeWeapon,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Damage {dmg} HP on direct hit,Schaden {dmg} LP bei vollem Treffer,en,ja,ja,W_ItemInfo_RangeWeapon,
+Default Recoil,Rückstoß,en,ja,ja,W_ItemInfo_RangeWeapon,
+Default Recoil: N/A,Rückstoß: –,en,ja,ja,W_ItemInfo_RangeWeapon,
+Default Recoil: {vertical} UD | {side} LR,Rückstoß: {vertical} hoch | {side} seitlich,en,ja,ja,W_ItemInfo_RangeWeapon,
+Fire Rate,Schussfolge,en,ja,ja,W_ItemInfo_RangeWeapon,
+Fire Rate: N/A,Schussfolge: –,en,ja,ja,W_ItemInfo_RangeWeapon,
+Fire Rate: {rate},Schussfolge: {rate},en,ja,ja,W_ItemInfo_RangeWeapon,
+Wear per Reload,Abnutzung je Nachladen,en,ja,ja,W_ItemInfo_RangeWeapon,
+Wear per Reload: {rate},Abnutzung je Nachladen: {rate},en,ja,ja,W_ItemInfo_RangeWeapon,
+0 kg,0 kg,de,ja,ja,W_ItemSlot,
+{current},{current},de,ja,ja,W_ItemSlot,
+{weight} kg,{weight} kg,de,ja,ja,W_ItemSlot,
+LEVEL UP,AUFSTIEG,en,ja,ja,W_LevelUp,
+You have now reached Level  {lvl},Du hast Stufe {lvl} erreicht,en,ja,ja,W_LevelUp,EN-Quelle berichtigen: doppeltes Leerzeichen
+You have now reached level X,Du hast Stufe X erreicht,en,ja,ja,W_LevelUp,"Platzhalter im Baum, zur Laufzeit ersetzt"
+READY,Bereit,de,ja,ja,W_LobbyInfo,
+Waiting,Wartet,de,ja,ja,W_LobbyInfo,
 Back,Zurück,en,ja,ja,W_LobbyMenu W_PauseMenu,
-CANCEL START,,en,ja,ja,W_LobbyMenu,
-ESC,,en,ja,ja,W_LobbyMenu W_PauseMenu,
-GO!,,en,ja,ja,W_LobbyMenu,
-NOT READY,,en,ja,ja,W_LobbyMenu,
-ONLINE,,en,ja,ja,W_LobbyMenu,
-OPTIONS,,en,ja,ja,W_LobbyMenu,
-PLAY DEMO,,en,ja,ja,W_LobbyMenu,
-Players are not ready!,,en,ja,ja,W_LobbyMenu,
+CANCEL START,AUFBRUCH ABBRECHEN,en,ja,ja,W_LobbyMenu,
+ESC,ESC,de,ja,ja,W_LobbyMenu W_PauseMenu,
+GO!,LOS!,en,ja,ja,W_LobbyMenu,
+NOT READY,NICHT BEREIT,en,ja,ja,W_LobbyMenu,
+ONLINE,ONLINE,de,ja,ja,W_LobbyMenu,
+OPTIONS,Einstellungen,en,ja,ja,W_LobbyMenu,
+PLAY DEMO,DEMO SPIELEN,en,ja,ja,W_LobbyMenu,Paket-Text: in Aufgabe 10 durch Ash-Text ersetzen oder ausblenden
+Players are not ready!,Noch sind nicht alle bereit.,en,ja,ja,W_LobbyMenu,
 QUIT,Beenden,en,ja,ja,W_LobbyMenu,
-READY,,en,ja,ja,W_LobbyMenu,
-SHOWCASE DEMO,,en,ja,ja,W_LobbyMenu,
-START GAME,,en,ja,ja,W_LobbyMenu,
-{name}   {ping}ms   {fps}FPS,,en,ja,ja,W_LobbyMenu W_PlayerStats,
-Mission Objective,,en,ja,ja,W_Marker,
-{Distance} m,,en,ja,ja,W_Marker,
-ALL QUESTS,,en,ja,ja,W_Menu,
+READY,BEREIT,en,ja,ja,W_LobbyMenu,
+SHOWCASE DEMO,VORFÜHRUNG,en,ja,ja,W_LobbyMenu,Paket-Text: in Aufgabe 10 durch Ash-Text ersetzen oder ausblenden
+START GAME,AUFBRECHEN,en,ja,ja,W_LobbyMenu,
+{name}   {ping}ms   {fps}FPS,{name}   {ping} ms   {fps} FPS,en,ja,ja,W_LobbyMenu W_PlayerStats,
+Mission Objective,Questziel,en,ja,ja,W_Marker,
+{Distance} m,{Distance} m,de,ja,ja,W_Marker,
+ALL QUESTS,ALLE QUESTS,en,ja,ja,W_Menu,
 All,Alle,en,ja,ja,W_Menu W_QuestInformation W_QuestLogCategory W_Quest_InQuestLog,
-COMPLETED QUESTS,,en,ja,ja,W_Menu W_QuestLogCategory,
-MAIN QUESTS,,en,ja,ja,W_Menu W_QuestLogCategory,
+COMPLETED QUESTS,ERLEDIGTE QUESTS,en,ja,ja,W_Menu W_QuestLogCategory,
+MAIN QUESTS,HAUPTQUESTS,en,ja,ja,W_Menu W_QuestLogCategory,
 Main Quest,Hauptquest,en,ja,ja,W_Menu W_QuestInformation W_QuestLogCategory W_Quest_InQuestLog,
 SIDE QUESTS,Nebenquests,en,ja,ja,W_Menu W_QuestLogCategory,
-Side Quest,,en,ja,ja,W_Menu W_QuestInformation W_QuestLogCategory W_Quest_InQuestLog,
-TEXT,,en,ja,ja,W_MenuSwitchButton,
-{hr}:{min},,en,ja,ja,W_Minimap,
-| Wilderness,,en,ja,ja,W_Minimap,
-| {location},,en,ja,ja,W_Minimap,
-MISSION COMPLETED,,en,ja,ja,W_MissionFinished,
-MISSION FAILED,,en,ja,ja,W_MissionFinished,
-Mission Completed,,en,ja,ja,W_MissionFinished,
-Mission Name,,en,ja,ja,W_MissionFinished,
-NPC,,en,ja,ja,W_NPC_Nametag,
-{count}x {name},,en,ja,ja,W_NearbyLoot,
-CREDITS,,en,ja,ja,W_PauseMenu,
-Change Viewmode,,en,ja,ja,W_PauseMenu,
-Disconnect,,en,ja,ja,W_PauseMenu,
-Exit Game,,en,ja,ja,W_PauseMenu,
-Options,,en,ja,ja,W_PauseMenu,
-Respawn,,en,ja,ja,W_PauseMenu,
+Side Quest,NEBENQUEST,en,ja,ja,W_Menu W_QuestInformation W_QuestLogCategory W_Quest_InQuestLog,
+TEXT,TEXT,de,ja,ja,W_MenuSwitchButton,"Platzhalter im Baum, zur Laufzeit ersetzt"
+{hr}:{min},{hr}:{min},de,ja,ja,W_Minimap,
+| Wilderness,| Wildnis,en,ja,ja,W_Minimap,
+| {location},| {location},de,ja,ja,W_Minimap,
+MISSION COMPLETED,Quest erfüllt,en,ja,ja,W_MissionFinished,
+MISSION FAILED,QUEST GESCHEITERT,en,ja,ja,W_MissionFinished,
+Mission Completed,Quest erfüllt,en,ja,ja,W_MissionFinished,
+Mission Name,Questname,en,ja,ja,W_MissionFinished,"Platzhalter im Baum, zur Laufzeit ersetzt"
+NPC,Bewohner,en,ja,ja,W_NPC_Nametag,"Platzhalter im Baum, zur Laufzeit ersetzt"
+{count}x {name},{count}× {name},en,ja,ja,W_NearbyLoot,
+CREDITS,MITWIRKENDE,en,ja,ja,W_PauseMenu,
+Change Viewmode,Ansicht wechseln,en,ja,ja,W_PauseMenu,
+Disconnect,Verbindung trennen,en,ja,ja,W_PauseMenu,
+Exit Game,Spiel beenden,en,ja,ja,W_PauseMenu,
+Options,Einstellungen,en,ja,ja,W_PauseMenu,
+Respawn,Wieder erwachen,en,ja,ja,W_PauseMenu,
 Resume,Weiter,en,ja,ja,W_PauseMenu,
-After,,en,ja,ja,W_PlayerInteraction,
-After 2,,en,ja,ja,W_PlayerInteraction,
-Before,,en,ja,ja,W_PlayerInteraction,
-Root,,en,ja,ja,W_PlayerInteraction,
-+ {armortemp} °C,,en,ja,ja,W_PlayerStats,
-- {armorred} % dmg,,en,ja,ja,W_PlayerStats,
-Area,,en,ja,ja,W_PlayerStats,
-BEING REVIVED!,,en,ja,ja,W_PlayerStats,
-City Monument,,en,ja,ja,W_PlayerStats,
-Gamepad System,,en,ja,ja,W_PlayerStats,
-Give Up,,en,ja,ja,W_PlayerStats,
-Level {lvl},,en,ja,ja,W_PlayerStats,
-Player Stats,,en,ja,ja,W_PlayerStats,
-Quickslots,,en,ja,ja,W_PlayerStats,
-Take Cover,,en,ja,ja,W_PlayerStats,
-Welcome to,,en,ja,ja,W_PlayerStats,
-YOU ARE IN A RESTRICTED AREA,,en,ja,ja,W_PlayerStats,
-YOU ARE IN A SAFE ZONE,,en,ja,ja,W_PlayerStats,
-YOU ARE KNOCKED,,en,ja,ja,W_PlayerStats,
-YOU GOT KNOCKED OUT,,en,ja,ja,W_PlayerStats,
-Your Inventory is getting heavy,,en,ja,ja,W_PlayerStats,
-{current} / {max} kg,,en,ja,ja,W_PlayerStats,
-{xp_current} / {xp_max} XP,,en,ja,ja,W_PlayerStats,
-Player Name,,en,ja,ja,W_Player_In_Log W_Playerlevel,
-Level 01,,en,ja,ja,W_Playerlevel,
-Level {lvl} {suffix},,en,ja,ja,W_Playerlevel,
-+{Number} points,,en,ja,ja,W_QuestInformation,
-+{Number} xp,,en,ja,ja,W_QuestInformation,
-Activate Quest,,en,ja,ja,W_QuestInformation,
-Agility Points,,en,ja,ja,W_QuestInformation,
-Deactive Quest,,en,ja,ja,W_QuestInformation,
-Experience Points,,en,ja,ja,W_QuestInformation W_RewardItem,
-Invite Players,,en,ja,ja,W_QuestInformation,
-Level Required,,en,ja,ja,W_QuestInformation,
+After,Danach,en,ja,ja,W_PlayerInteraction,"Platzhalter im Baum, zur Laufzeit ersetzt"
+After 2,Danach 2,en,ja,ja,W_PlayerInteraction,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Before,Davor,en,ja,ja,W_PlayerInteraction,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Root,Wurzel,en,ja,ja,W_PlayerInteraction,"Platzhalter im Baum, zur Laufzeit ersetzt"
++ {armortemp} °C,+ {armortemp} °C,de,ja,ja,W_PlayerStats,
+- {armorred} % dmg,- {armorred} % Schaden,en,ja,ja,W_PlayerStats,
+Area,Gebiet,en,ja,ja,W_PlayerStats,
+BEING REVIVED!,DU WIRST WIEDERBELEBT!,en,ja,ja,W_PlayerStats,
+City Monument,Stadtdenkmal,en,ja,ja,W_PlayerStats,Paket-Text: in Aufgabe 10 durch Ash-Text ersetzen oder ausblenden
+Gamepad System,Gamepad,en,ja,ja,W_PlayerStats,Paket-Text: in Aufgabe 10 durch Ash-Text ersetzen oder ausblenden
+Give Up,Aufgeben,en,ja,ja,W_PlayerStats,
+Level {lvl},Stufe {lvl},en,ja,ja,W_PlayerStats,
+Player Stats,Werte,en,ja,ja,W_PlayerStats,
+Quickslots,Schnellleiste,en,ja,ja,W_PlayerStats,
+Take Cover,In Deckung,en,ja,ja,W_PlayerStats,
+Welcome to,Willkommen in,en,ja,ja,W_PlayerStats,
+YOU ARE IN A RESTRICTED AREA,DU BIST IM SPERRGEBIET,en,ja,ja,W_PlayerStats,
+YOU ARE IN A SAFE ZONE,DU BIST IN SICHERHEIT,en,ja,ja,W_PlayerStats,
+YOU ARE KNOCKED,DU BIST NIEDERGESCHLAGEN,en,ja,ja,W_PlayerStats,
+YOU GOT KNOCKED OUT,DU WURDEST NIEDERGESCHLAGEN,en,ja,ja,W_PlayerStats,
+Your Inventory is getting heavy,Dein Rucksack wird schwer,en,ja,ja,W_PlayerStats,
+{current} / {max} kg,{current} / {max} kg,de,ja,ja,W_PlayerStats,
+{xp_current} / {xp_max} XP,{xp_current} / {xp_max} EP,en,ja,ja,W_PlayerStats,
+Player Name,Spielername,en,ja,ja,W_Player_In_Log W_Playerlevel,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Level 01,Stufe 01,en,ja,ja,W_Playerlevel,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Level {lvl} {suffix},Stufe {lvl} {suffix},en,ja,ja,W_Playerlevel,
++{Number} points,+{Number} Punkte,en,ja,ja,W_QuestInformation,
++{Number} xp,+{Number} EP,en,ja,ja,W_QuestInformation,
+Activate Quest,Quest verfolgen,en,ja,ja,W_QuestInformation,
+Agility Points,Gewandtheitspunkte,en,ja,ja,W_QuestInformation,
+Deactive Quest,Nicht verfolgen,en,ja,ja,W_QuestInformation,EN-Quelle berichtigen: Deactivate
+Experience Points,Erfahrung,en,ja,ja,W_QuestInformation W_RewardItem,
+Invite Players,Spieler einladen,en,ja,ja,W_QuestInformation,
+Level Required,Benötigte Stufe,en,ja,ja,W_QuestInformation,
 MAIN QUEST,Hauptquest,en,ja,ja,W_QuestInformation,
-MULTIPLAYER | Max. Players,,en,ja,ja,W_QuestInformation,
-Multiplayer | Max. Players,,en,ja,ja,W_QuestInformation,
-Power Points,,en,ja,ja,W_QuestInformation,
+MULTIPLAYER | Max. Players,Mehrspieler | Höchstens,en,ja,ja,W_QuestInformation,
+Multiplayer | Max. Players,Mehrspieler | Höchstens,en,ja,ja,W_QuestInformation,
+Power Points,Kraftpunkte,en,ja,ja,W_QuestInformation,
 Quest,QUEST,de,ja,ja,W_QuestInformation W_QuestLogCategory,
-Quest overview,,en,ja,ja,W_QuestInformation,
-SIDE QUEST,,en,ja,ja,W_QuestInformation,
-Singleplayer,,en,ja,ja,W_QuestInformation W_Quest_InQuestLog,
-Surivor Points,,en,ja,ja,W_QuestInformation,
-This is a startup mission for our system which works as a preview into the system. We designed the system to be complex and easy to use. Have a nice day and have fun with the system. :),,en,ja,ja,W_QuestInformation,
-Quest Log Updated,,en,ja,ja,W_QuestLogUpdated,
-Your Quest log has been updated!,,en,ja,ja,W_QuestLogUpdated,
-Required level 1,,en,ja,ja,W_Quest_InQuestLog,
-The Startup Mission,,en,ja,ja,W_Quest_InQuestLog,
-Slot Name,,en,ja,ja,W_RadialPart W_RadialPart_Building,
-This is item description,,en,ja,ja,W_RadialPart W_RadialPart_Building,
-Add health to your building.,,en,ja,ja,W_RadialPart_Building,
-Already Repaired,,en,ja,ja,W_RadialPart_Building,
-Cannot Demolish,,en,ja,ja,W_RadialPart_Building,
-Cannot Repair,,en,ja,ja,W_RadialPart_Building,
-Cannot Upgrade,,en,ja,ja,W_RadialPart_Building,
-Demolish,,en,ja,ja,W_RadialPart_Building,
-Demolish your base for more space.,,en,ja,ja,W_RadialPart_Building,
+Quest overview,Überblick,en,ja,ja,W_QuestInformation,
+SIDE QUEST,NEBENQUEST,en,ja,ja,W_QuestInformation,
+Singleplayer,Allein,en,ja,ja,W_QuestInformation W_Quest_InQuestLog,
+Surivor Points,Überlebenspunkte,en,ja,ja,W_QuestInformation,EN-Quelle berichtigen: Survivor
+This is a startup mission for our system which works as a preview into the system. We designed the system to be complex and easy to use. Have a nice day and have fun with the system. :),"Eine erste Aufgabe, die zeigt, wie Quests ablaufen.",en,ja,ja,W_QuestInformation,Paket-Text: in Aufgabe 10 durch Ash-Text ersetzen oder ausblenden
+Quest Log Updated,Tagebuch ergänzt,en,ja,ja,W_QuestLogUpdated,
+Your Quest log has been updated!,Neuer Eintrag im Tagebuch.,en,ja,ja,W_QuestLogUpdated,
+Required level 1,Benötigt Stufe 1,en,ja,ja,W_Quest_InQuestLog,"Platzhalter im Baum, zur Laufzeit ersetzt"
+The Startup Mission,Die erste Aufgabe,en,ja,ja,W_Quest_InQuestLog,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Slot Name,Name,en,ja,ja,W_RadialPart W_RadialPart_Building,"Platzhalter im Baum, zur Laufzeit ersetzt"
+This is item description,Beschreibung,en,ja,ja,W_RadialPart W_RadialPart_Building,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Add health to your building.,Bessert das Bauteil aus.,en,ja,ja,W_RadialPart_Building,
+Already Repaired,Schon heil,en,ja,ja,W_RadialPart_Building,
+Cannot Demolish,Abreißen nicht möglich,en,ja,ja,W_RadialPart_Building,
+Cannot Repair,Reparieren nicht möglich,en,ja,ja,W_RadialPart_Building,
+Cannot Upgrade,Aufwerten nicht möglich,en,ja,ja,W_RadialPart_Building,
+Demolish,Abreißen,en,ja,ja,W_RadialPart_Building,
+Demolish your base for more space.,Reißt das Bauteil ab und schafft Platz.,en,ja,ja,W_RadialPart_Building,
 Repair,Reparieren,en,ja,ja,W_RadialPart_Building,
-This building cannot be upgrade.,,en,ja,ja,W_RadialPart_Building,
-This building has maximum health possible.,,en,ja,ja,W_RadialPart_Building,
-Upgrade your base to new structure.,,en,ja,ja,W_RadialPart_Building,
-You have no permissions to demolish this building.,,en,ja,ja,W_RadialPart_Building,
-You have no permissions to repair this building.,,en,ja,ja,W_RadialPart_Building,
-You have no permissions to upgrade this building.,,en,ja,ja,W_RadialPart_Building,
-FUEL 0 / 300,,en,ja,ja,W_Refinery,
-,"Klick auf Brennstoff legt ein Stück nach, Klick auf Kochgut legt es ins Feuer. Fertiges nimmt ein Klick heraus.",de,nein,ja,W_Refinery,
-{tremain}s,,en,ja,ja,W_Refinery_Item,
-No damage and enemies are restricted,,en,ja,ja,W_RestrictedAreaWarning,
-SAFEZONE AREA,,en,ja,ja,W_RestrictedAreaWarning,
-WARNING,,en,ja,ja,W_RestrictedAreaWarning,
-You have entered a restricted area,,en,ja,ja,W_RestrictedAreaWarning,
-$ 0 Remaining balance,,en,ja,ja,W_Shop,Paket-Rest $
-,Deine Münzen danach:,de,nein,ja,W_Shop,
-,Deine Münzen: {cash},de,ja,ja,W_Shop,
-Gewicht – / – kg,,en,nein,ja,W_Shop,
-,Handel abschließen,de,nein,ja,W_Shop,
-,Wegstation · kauft und verkauft,de,nein,ja,W_Shop,
-,+{price} Münzen,de,ja,ja,W_Shop_Item,
-CLICK TO PURCHASE,,en,ja,ja,W_Shop_Item,
-Klick: kaufen,,en,ja,ja,W_Shop_Item,
-Klick: verkaufen,,en,ja,ja,W_Shop_Item,
+This building cannot be upgrade.,Dieses Bauteil lässt sich nicht aufwerten.,en,ja,ja,W_RadialPart_Building,EN-Quelle berichtigen: upgraded
+This building has maximum health possible.,Das Bauteil ist unversehrt.,en,ja,ja,W_RadialPart_Building,
+Upgrade your base to new structure.,Wertet das Bauteil zur nächsten Stufe auf.,en,ja,ja,W_RadialPart_Building,
+You have no permissions to demolish this building.,Du darfst dieses Bauteil nicht abreißen.,en,ja,ja,W_RadialPart_Building,
+You have no permissions to repair this building.,Du darfst dieses Bauteil nicht reparieren.,en,ja,ja,W_RadialPart_Building,
+You have no permissions to upgrade this building.,Du darfst dieses Bauteil nicht aufwerten.,en,ja,ja,W_RadialPart_Building,
+"Click fuel to add a piece, click food to put it on the fire. Click finished food to take it out.","Klick auf Brennstoff legt ein Stück nach, Klick auf Kochgut legt es ins Feuer. Fertiges nimmt ein Klick heraus.",de,nein,ja,W_Refinery,
+FUEL 0 / 300,BRENNSTOFF 0 / 300,en,ja,ja,W_Refinery,"Platzhalter im Baum, zur Laufzeit ersetzt"
+{tremain}s,{tremain} s,en,ja,ja,W_Refinery_Item,
+No damage and enemies are restricted,"Kein Schaden, Feinde bleiben fern",en,ja,ja,W_RestrictedAreaWarning,
+SAFEZONE AREA,SICHERER ORT,en,ja,ja,W_RestrictedAreaWarning,
+WARNING,WARNUNG,en,ja,ja,W_RestrictedAreaWarning,
+You have entered a restricted area,Du betrittst Sperrgebiet,en,ja,ja,W_RestrictedAreaWarning,
+$ 0 Remaining balance,0 Münzen übrig,en,ja,ja,W_Shop,Paket-Rest $: in 10b/Händler durch Münzen ersetzen; Paket-Rest $
+Complete trade,Handel abschließen,de,nein,ja,W_Shop,
+Waystation · buys and sells,Wegstation · kauft und verkauft,de,nein,ja,W_Shop,
+Weight – / – kg,Gewicht – / – kg,de,nein,ja,W_Shop,
+Your coins after:,Deine Münzen danach:,de,nein,ja,W_Shop,
+Your coins: {cash},Deine Münzen: {cash},de,ja,ja,W_Shop,
++{price} coins,+{price} Münzen,de,ja,ja,W_Shop_Item,
+CLICK TO PURCHASE,KLICKEN ZUM KAUFEN,en,ja,ja,W_Shop_Item,
+Click: buy,Klick: kaufen,de,ja,ja,W_Shop_Item,
+Click: sell,Klick: verkaufen,de,ja,ja,W_Shop_Item,
 Settings,Einstellungen,en,ja,ja,W_Skill,
-AGILITY,,en,ja,ja,W_SkillCategory W_SkillTreeMenu,
-Agility,,en,ja,ja,W_SkillCategory W_SkillTreeMenu,
+AGILITY,Gewandtheit,en,ja,ja,W_SkillCategory W_SkillTreeMenu,
+Agility,Gewandtheit,en,ja,ja,W_SkillCategory W_SkillTreeMenu,
 Level,Stufe,en,ja,ja,W_SkillCategory W_SkillTreeMenu,
-NAME,Name,de,ja,ja,W_SkillCategory,
-Next level,,en,ja,ja,W_SkillCategory,
-POINTS,,en,ja,ja,W_SkillCategory W_SkillTreeMenu,
-POWER,,en,ja,ja,W_SkillCategory,
-Power,,en,ja,ja,W_SkillCategory W_SkillTreeMenu,
-SURVIVOR,,en,ja,ja,W_SkillCategory,
-Survivor,,en,ja,ja,W_SkillCategory W_SkillTreeMenu,
-XP,,en,ja,ja,W_SkillCategory W_SkillTreeMenu,
+Next level,Nächste Stufe,en,ja,ja,W_SkillCategory,
+POINTS,Punkte,en,ja,ja,W_SkillCategory W_SkillTreeMenu,
+POWER,Kraft,en,ja,ja,W_SkillCategory,
+Power,Kraft,en,ja,ja,W_SkillCategory W_SkillTreeMenu,
+SURVIVOR,Überleben,en,ja,ja,W_SkillCategory,
+Slot Name,Name,de,ja,ja,W_SkillCategory,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Survivor,Überleben,en,ja,ja,W_SkillCategory W_SkillTreeMenu,
+XP,EP,en,ja,ja,W_SkillCategory W_SkillTreeMenu,
 Select,Wählen,en,ja,ja,W_SkillMenu W_SkillTreeMenu,
-1 Skill Point,,en,ja,ja,W_SkillTreeMenu,
+1 Skill Point,1 Fertigkeitspunkt,en,ja,ja,W_SkillTreeMenu,"Platzhalter im Baum, zur Laufzeit ersetzt"
 ACTIVE,Aktiv,en,ja,ja,W_SkillTreeMenu,
-Activate,,en,ja,ja,W_SkillTreeMenu,
-LMB,,en,ja,ja,W_SkillTreeMenu,
-LOCKED,,en,ja,ja,W_SkillTreeMenu,
-Next Level,,en,ja,ja,W_SkillTreeMenu,
-Point,,en,ja,ja,W_SkillTreeMenu,
-Points,,en,ja,ja,W_SkillTreeMenu,
-REQUIRES:,,en,ja,ja,W_SkillTreeMenu,
-RMB,,en,ja,ja,W_SkillTreeMenu,
-STATUS,,en,ja,ja,W_SkillTreeMenu,
-Skill Name,,en,ja,ja,W_SkillTreeMenu,
-This is a description text for selected skill. Here you can describe what does the skill do and why you should unlock this skill.,,en,ja,ja,W_SkillTreeMenu,
-{Amount} {Skill Type} Skill {Point},,en,ja,ja,W_SkillTreeMenu,
-Speaker,,en,ja,ja,W_Subtitle,
-Spoken text,,en,ja,ja,W_Subtitle,
-Tutorial Name,,en,ja,ja,W_Tutorial,
-,"""{price} Münzen"")",de,prüfen,ja,u4b_menue.py,
-,"""−{price} Münzen"")",de,prüfen,ja,u4b_menue.py,
-,Ablegen nicht möglich,de,prüfen,ja,u4b_menue.py,
-,An der Kiste,de,prüfen,ja,u4b_menue.py,
-,An: nur Steam-Freunde sehen und betreten die Welt.,de,prüfen,ja,u4b_menue.py,
-,Anzeige im Spiel,de,prüfen,ja,u4b_menue.py,
-,Auflösung,de,prüfen,ja,u4b_menue.py,
-,Autospeichern (nur Host),de,prüfen,ja,u4b_menue.py,
+Activate,Freischalten,en,ja,ja,W_SkillTreeMenu,
+LMB,LMT,en,ja,ja,W_SkillTreeMenu,
+LOCKED,GESPERRT,en,ja,ja,W_SkillTreeMenu,
+Next Level,Nächste Stufe,en,ja,ja,W_SkillTreeMenu,
+Point,Punkt,en,ja,ja,W_SkillTreeMenu,
+Points,Punkte,en,ja,ja,W_SkillTreeMenu,
+REQUIRES:,BENÖTIGT:,en,ja,ja,W_SkillTreeMenu,
+RMB,RMT,en,ja,ja,W_SkillTreeMenu,
+STATUS,ZUSTAND,en,ja,ja,W_SkillTreeMenu,
+Skill Name,Fertigkeit,en,ja,ja,W_SkillTreeMenu,"Platzhalter im Baum, zur Laufzeit ersetzt"
+This is a description text for selected skill. Here you can describe what does the skill do and why you should unlock this skill.,Beschreibung der gewählten Fertigkeit.,en,ja,ja,W_SkillTreeMenu,"Platzhalter im Baum, zur Laufzeit ersetzt"
+{Amount} {Skill Type} Skill {Point},{Amount} {Point} ({Skill Type}),en,ja,ja,W_SkillTreeMenu,
+Speaker,Sprecher,en,ja,ja,W_Subtitle,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Spoken text,Gesprochener Text,en,ja,ja,W_Subtitle,"Platzhalter im Baum, zur Laufzeit ersetzt"
+Tutorial Name,Hilfe,en,ja,ja,W_Tutorial,"Platzhalter im Baum, zur Laufzeit ersetzt"
+A bed: you wake here after death.,Ein Bett: Hier wachst du nach dem Tod wieder auf.,de,prüfen,ja,u4b_menue.py,
+"A place with a crest. Shelter, trade or danger.","Ein Ort mit Wappen. Hier gibt es Schutz, Handel oder Gefahr.",de,prüfen,ja,u4b_menue.py,
+A player from your group.,Ein Mitspieler aus deiner Gruppe.,de,prüfen,ja,u4b_menue.py,
+Accuracy of light on surfaces.,Genauigkeit von Licht auf Oberflächen.,de,prüfen,ja,u4b_menue.py,
+Anti-aliasing,Kantenglättung,de,prüfen,ja,u4b_menue.py,
+At the chest,An der Kiste,de,prüfen,ja,u4b_menue.py,
+Autosave (host only),Autospeichern (nur Host),de,prüfen,ja,u4b_menue.py,
 Back,zurück,de,prüfen,ja,u4b_menue.py,
 Back to the main menu?,Zurück ins Hauptmenü?,de,prüfen,ja,u4b_menue.py,
+"Backpack full, only part picked up","Rucksack voll, nur ein Teil aufgenommen",de,prüfen,ja,u4b_menue.py,
 Beginner hints,Hinweise für Einsteiger,de,prüfen,ja,u4b_menue.py,
-,Benutzen und Menü,de,prüfen,ja,u4b_menue.py,
-,"Bildeffekte wie Unschärfe, Leuchten und Farbstimmung.",de,prüfen,ja,u4b_menue.py,
-,Codes kommen mit der Steam-Anbindung. Bis dahin: Einladung über Steam.,de,prüfen,ja,u4b_menue.py,
-,Construct-Stelle nicht gefunden,de,prüfen,ja,u4b_menue.py,
+"Blows, footsteps, tools.","Schläge, Schritte, Werkzeuge.",de,prüfen,ja,u4b_menue.py,
+Buttons,Knöpfe,de,prüfen,ja,u4b_menue.py,
+"Camera shake on hits, jumps and landings.","Wackeln der Kamera bei Treffern, Sprüngen und Landungen.",de,prüfen,ja,u4b_menue.py,
+Cannot craft,Herstellen nicht möglich,de,prüfen,ja,u4b_menue.py,
+Cannot drop,Ablegen nicht möglich,de,prüfen,ja,u4b_menue.py,
+Cannot trade,Handel nicht möglich,de,prüfen,ja,u4b_menue.py,
+Click a point on the map.,Klicke auf einen Punkt der Karte.,de,prüfen,ja,u4b_menue.py,
+Click a ware to put it in the basket; click it in the basket to take it out.,"Klick auf eine Ware legt sie in den Korb, Klick im Korb nimmt sie heraus.",de,prüfen,ja,u4b_menue.py,
+Click or drag a ware into the basket; drag it out to remove it. − and + change the amount.,"Klick oder Ziehen legt eine Ware in den Korb, Ziehen aus dem Korb nimmt sie heraus. − und + ändern die Anzahl.",de,prüfen,ja,u4b_menue.py,
+Codes arrive with the Steam connection. Until then: invite via Steam.,Codes kommen mit der Steam-Anbindung. Bis dahin: Einladung über Steam.,de,prüfen,ja,u4b_menue.py,
+Coins,Münzen,de,prüfen,ja,u4b_menue.py,
+Coming later.,Kommt später.,de,prüfen,ja,u4b_menue.py,
+"Compass at the top edge with camp, players and objectives.","Kompass am oberen Rand mit Lager, Mitspielern und Zielen.",de,prüfen,ja,u4b_menue.py,
+Confirm,Bestätigen,de,prüfen,ja,u4b_menue.py,
 Continue,Weiter,de,prüfen,ja,u4b_menue.py,
+Ctrl or C,Strg oder C,de,prüfen,ja,u4b_menue.py,
 Day length,Tageslänge,de,prüfen,ja,u4b_menue.py,
-,Deckkraft geändert,de,prüfen,ja,u4b_menue.py,
-,Dein eigener Marker. Er bleibt nach dem Speichern erhalten.,de,prüfen,ja,u4b_menue.py,
-,Deine Münzen danach: –,de,prüfen,ja,u4b_menue.py,
-,"Deine Steam-Freunde siehst du im Steam-Overlay. Spielt jemand Ash, trittst du dort mit „Spiel beitreten“ bei; Einladungen an dich nimmst du dort an.",de,prüfen,ja,u4b_menue.py,
-,Deine Welt läuft als Steam-Sitzung für bis zu vier Spieler. Freunde treten über Steam bei oder kommen über deine Einladung.,de,prüfen,ja,u4b_menue.py,
-,Den Code nennt dir der Gastgeber; er steht in seinem Lager oben rechts.,de,prüfen,ja,u4b_menue.py,
-,Dichte und Reichweite von Gras und Büschen.,de,prüfen,ja,u4b_menue.py,
-,"EText) ""Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert."")))",de,prüfen,ja,u4b_menue.py,
-,Eigene Welt,de,prüfen,ja,u4b_menue.py,
-,Ein Bett: Hier wachst du nach dem Tod wieder auf.,de,prüfen,ja,u4b_menue.py,
-,Ein Mitspieler aus deiner Gruppe.,de,prüfen,ja,u4b_menue.py,
-,"Ein Ort mit Wappen. Hier gibt es Schutz, Handel oder Gefahr.",de,prüfen,ja,u4b_menue.py,
-,"Eingabefeld im Ash-Stil (Oswald, dunkler Grund, Rand wie Knopf).",de,prüfen,ja,u4b_menue.py,
-,Einladungen an dich,de,prüfen,ja,u4b_menue.py,
-,Ereignisse mit Delegat:,de,prüfen,ja,u4b_menue.py,
-,Fenster und Tasten,de,prüfen,ja,u4b_menue.py,
-,Fenster öffnen,de,prüfen,ja,u4b_menue.py,
-,"Feuer, Funken, Staub und andere Teilchen.",de,prüfen,ja,u4b_menue.py,
-,"Freunde, die Ash spielen, stehen oben. Offline gedimmt.",de,prüfen,ja,u4b_menue.py,
-,"Funktionsgraph anlegen (bleibt, wenn da) und leeren; params = [(Name, Typ, Eingang)].",de,prüfen,ja,u4b_menue.py,
+Density and range of grass and bushes.,Dichte und Reichweite von Gras und Büschen.,de,prüfen,ja,u4b_menue.py,
+Diamonds when needed: the seal glows only in danger. Always: the diamonds stay visible.,Rauten bei Bedarf: das Siegel glimmt erst bei Gefahr. Immer: die Rauten bleiben sichtbar.,de,prüfen,ja,u4b_menue.py,
+Enemy camp,Lager der Feinde,de,prüfen,ja,u4b_menue.py,
+"Field of view behind the character, in degrees.","Wie weit die Kamera hinter der Figur sieht, in Grad.",de,prüfen,ja,u4b_menue.py,
+"Field of view in first person, in degrees.","Wie weit du in der Ich-Sicht siehst, in Grad.",de,prüfen,ja,u4b_menue.py,
+"Fire, sparks, dust and other particles.","Feuer, Funken, Staub und andere Teilchen.",de,prüfen,ja,u4b_menue.py,
+Friends playing Ash are at the top. Offline friends are dimmed.,"Freunde, die Ash spielen, stehen oben. Offline gedimmt.",de,prüfen,ja,u4b_menue.py,
+"Fullscreen, window or borderless window at screen size. Takes effect immediately.","Vollbild, eigenes Fenster oder randloses Fenster in Bildschirmgröße. Wirkt sofort.",de,prüfen,ja,u4b_menue.py,
 Game,Spiel,de,prüfen,ja,u4b_menue.py,
-,Genauigkeit von Licht auf Oberflächen.,de,prüfen,ja,u4b_menue.py,
-,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,de,prüfen,ja,u4b_menue.py,
-,Gleiche Einstellung wie unter Spiel.,de,prüfen,ja,u4b_menue.py,
-,Gleicht die Bildrate an den Bildschirm an und verhindert Risse im Bild. Wirkt sofort.,de,prüfen,ja,u4b_menue.py,
-,Glättet treppige Kanten.,de,prüfen,ja,u4b_menue.py,
-,Größe der Schrift in Fenstern und Anzeigen.,de,prüfen,ja,u4b_menue.py,
-,Größe der Untertitel.,de,prüfen,ja,u4b_menue.py,
-,Handel nicht möglich,de,prüfen,ja,u4b_menue.py,
-,Handeln mit,de,prüfen,ja,u4b_menue.py,
-,Herstellen nicht möglich,de,prüfen,ja,u4b_menue.py,
-,Hier bist du zuletzt gestorben. Deine Sachen liegen noch dort.,de,prüfen,ja,u4b_menue.py,
-,Hilfsfunktionen für Spielstände in Blueprint b anlegen (Objekt-/Struktur-Parameter von Hand).,de,prüfen,ja,u4b_menue.py,
-,Host · im Spiel,de,prüfen,ja,u4b_menue.py,
-,Höchstzahl der Bilder je Sekunde. Wirkt sofort.,de,prüfen,ja,u4b_menue.py,
-,Hülle,de,prüfen,ja,u4b_menue.py,
-,"Im Rüstungsteil liegt noch etwas, oder der Rucksack ist voll.",de,prüfen,ja,u4b_menue.py,
-,Index der Zeile aus dem echten Wert (-1 = kein Sonderschlüssel).,de,prüfen,ja,u4b_menue.py,
-,Kantenglättung,de,prüfen,ja,u4b_menue.py,
-,Kaufpreis mit Minus,de,prüfen,ja,u4b_menue.py,
-,Keine offene Welt gefunden. Mit R neu suchen.,de,prüfen,ja,u4b_menue.py,
-,Kette berührt fremde Ereignisse:,de,prüfen,ja,u4b_menue.py,
-,"Klick auf eine Ware legt sie in den Korb, Klick im Korb nimmt sie heraus.",de,prüfen,ja,u4b_menue.py,
-,"Klick oder Ziehen legt eine Ware in den Korb, Ziehen aus dem Korb nimmt sie heraus. − und + ändern die Anzahl.",de,prüfen,ja,u4b_menue.py,
-,Klicke auf einen Punkt der Karte.,de,prüfen,ja,u4b_menue.py,
-,"Klickfeld im Knopf-Stil (Border statt Button: Klicks wertet die Karte zentral aus, kein Delegat nötig).",de,prüfen,ja,u4b_menue.py,
-,Knopf nach §3b mit Tasten-Kästchen rechts vom Text (Tasten an Knöpfen).,de,prüfen,ja,u4b_menue.py,
-,Knöpfe,de,prüfen,ja,u4b_menue.py,
-,Kommt später.,de,prüfen,ja,u4b_menue.py,
-,"Kompass am oberen Rand mit Lager, Mitspielern und Zielen.",de,prüfen,ja,u4b_menue.py,
-,"Kurze Hinweise beim ersten Mal, z. B. an Stationen.",de,prüfen,ja,u4b_menue.py,
-,Laden-Kamera,de,prüfen,ja,u4b_menue.py,
-,Lager der Feinde,de,prüfen,ja,u4b_menue.py,
-,Laufen und Springen,de,prüfen,ja,u4b_menue.py,
-,Lautstärke,de,prüfen,ja,u4b_menue.py,
-,Lautstärke aller Klänge.,de,prüfen,ja,u4b_menue.py,
-,Lautstärke der Musik.,de,prüfen,ja,u4b_menue.py,
-,"Licht, das von Wänden und Boden zurückstrahlt. Aus spart viel Leistung, Innenräume werden dunkler.",de,prüfen,ja,u4b_menue.py,
+HUD,Anzeige im Spiel,de,prüfen,ja,u4b_menue.py,
+Host · in game,Host · im Spiel,de,prüfen,ja,u4b_menue.py,
+How far objects and shadows are drawn in the distance.,Wie weit Dinge und Schatten in der Ferne gezeichnet werden.,de,prüfen,ja,u4b_menue.py,
+How fast the camera turns while aiming.,Wie schnell sich die Kamera beim Zielen dreht.,de,prüfen,ja,u4b_menue.py,
+How fast the camera turns with the mouse.,Wie schnell sich die Kamera mit der Maus dreht.,de,prüfen,ja,u4b_menue.py,
+How long a day lasts in the world.,Wie lange ein Tag in der Welt dauert.,de,prüfen,ja,u4b_menue.py,
+How much the HUD shows. Slim hides bars while they have nothing to report.,"Wie viel die Anzeige im Spiel zeigt. Schlank blendet Leisten aus, solange sie nichts melden.",de,prüfen,ja,u4b_menue.py,
+How much the camera shakes when moving and on hits.,Wie stark die Kamera beim Laufen und bei Treffern wackelt.,de,prüfen,ja,u4b_menue.py,
+How often the host makes an extra backup. The world saves continuously anyway.,Wie oft der Gastgeber die Welt zusätzlich sichert. Die Welt speichert ohnehin laufend.,de,prüfen,ja,u4b_menue.py,
+"Image effects such as blur, bloom and colour grading.","Bildeffekte wie Unschärfe, Leuchten und Farbstimmung.",de,prüfen,ja,u4b_menue.py,
+Interface,Oberfläche,de,prüfen,ja,u4b_menue.py,
+Interface language. Takes effect after a restart.,Sprache der Oberfläche. Wirkt nach einem Neustart.,de,prüfen,ja,u4b_menue.py,"L5: Neustart-Hinweis fällt weg, wenn SetCurrentCulture sofort wirkt"
+Light bouncing off walls and floor. Off saves a lot of performance; interiors get darker.,"Licht, das von Wänden und Boden zurückstrahlt. Aus spart viel Leistung, Innenräume werden dunkler.",de,prüfen,ja,u4b_menue.py,
 Load,Laden,de,prüfen,ja,u4b_menue.py,
-,"Löscht die Kette eines Ereignisses (Knoten, die nur an ihm hängen); bricht ab, wenn ein anderes Ereignis berührt würde.",de,prüfen,ja,u4b_menue.py,
-,M-Zweig nicht gefunden,de,prüfen,ja,u4b_menue.py,
-,"Modelle, Klänge und Animationen",de,prüfen,ja,u4b_menue.py,
-,Münzen,de,prüfen,ja,u4b_menue.py,
-,Name der Welt,de,prüfen,ja,u4b_menue.py,
+Matches the frame rate to the display and prevents tearing. Takes effect immediately.,Gleicht die Bildrate an den Bildschirm an und verhindert Risse im Bild. Wirkt sofort.,de,prüfen,ja,u4b_menue.py,
+Maximum frames per second. Takes effect immediately.,Höchstzahl der Bilder je Sekunde. Wirkt sofort.,de,prüfen,ja,u4b_menue.py,
+Maximum number of players in the world.,Wie viele Spieler die Welt höchstens hat.,de,prüfen,ja,u4b_menue.py,
+"Models, sounds and animations","Modelle, Klänge und Animationen",de,prüfen,ja,u4b_menue.py,
+Movement and jumping,Laufen und Springen,de,prüfen,ja,u4b_menue.py,
+Music volume.,Lautstärke der Musik.,de,prüfen,ja,u4b_menue.py,
 New game,Neues Spiel,de,prüfen,ja,u4b_menue.py,
-,Noch kein Spielstand.,de,prüfen,ja,u4b_menue.py,
-Numbers on bars,Zahlen an den Leisten,de,prüfen,ja,u4b_menue.py,
-,Oberfläche,de,prüfen,ja,u4b_menue.py,
+No open world found. Press R to search again.,Keine offene Welt gefunden. Mit R neu suchen.,de,prüfen,ja,u4b_menue.py,
+No save yet.,Noch kein Spielstand.,de,prüfen,ja,u4b_menue.py,
+Numbers above enemies you hit.,Zahlen über getroffenen Gegnern.,de,prüfen,ja,u4b_menue.py,
 Off,aus,de,prüfen,ja,u4b_menue.py,
-,"Passwort, falls die Welt eins hat",de,prüfen,ja,u4b_menue.py,
-,Play läuft,de,prüfen,ja,u4b_menue.py,
-,Qualität,de,prüfen,ja,u4b_menue.py,
+On: only Steam friends can see and join the world.,An: nur Steam-Freunde sehen und betreten die Welt.,de,prüfen,ja,u4b_menue.py,
+Open windows,Fenster öffnen,de,prüfen,ja,u4b_menue.py,
+Own world,Eigene Welt,de,prüfen,ja,u4b_menue.py,
+"Password, if the world has one","Passwort, falls die Welt eins hat",de,prüfen,ja,u4b_menue.py,
+Proving grounds,Testgelände,de,prüfen,ja,u4b_menue.py,
+Quality,Qualität,de,prüfen,ja,u4b_menue.py,
 Quit,Beenden,de,prüfen,ja,u4b_menue.py,
 Quit the game?,Das Spiel beenden?,de,prüfen,ja,u4b_menue.py,
-,Rauten bei Bedarf: das Siegel glimmt erst bei Gefahr. Immer: die Rauten bleiben sichtbar.,de,prüfen,ja,u4b_menue.py,
-,"Rucksack voll, nur ein Teil aufgenommen",de,prüfen,ja,u4b_menue.py,
+Resolution,Auflösung,de,prüfen,ja,u4b_menue.py,
+Same setting as under Game.,Gleiche Einstellung wie unter Spiel.,de,prüfen,ja,u4b_menue.py,
 Save,Speichern,de,prüfen,ja,u4b_menue.py,
-,"Schläge, Schritte, Werkzeuge.",de,prüfen,ja,u4b_menue.py,
-,Schärfe der Oberflächen. Höher braucht mehr Grafikspeicher.,de,prüfen,ja,u4b_menue.py,
-,Schärfe und Reichweite der Schatten.,de,prüfen,ja,u4b_menue.py,
-,"Speichern nur im Spiel, nur der Host",de,prüfen,ja,u4b_menue.py,
-,Sprache der Mitspieler in deiner Nähe.,de,prüfen,ja,u4b_menue.py,
-,Sprache der Oberfläche. Wirkt nach einem Neustart.,de,prüfen,ja,u4b_menue.py,
-,Start nimmt deinen neuesten Spielstand; ohne Spielstand beginnt eine neue Welt.,de,prüfen,ja,u4b_menue.py,
-,Strg oder C,de,prüfen,ja,u4b_menue.py,
-,Summe: 0 Münzen,de,prüfen,ja,u4b_menue.py,
-,Tabelle ZURÜCK,de,prüfen,ja,u4b_menue.py,
-,Tabelle: Cash-Symbol Münzstapel,de,prüfen,ja,u4b_menue.py,
-,Tasten zurück,de,prüfen,ja,u4b_menue.py,
-,Teilen und Ablegen,de,prüfen,ja,u4b_menue.py,
-,Testgelände,de,prüfen,ja,u4b_menue.py,
+Saved; takes effect in game with the HUD rework.,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,de,prüfen,ja,u4b_menue.py,
+"Saving only in game, host only","Speichern nur im Spiel, nur der Host",de,prüfen,ja,u4b_menue.py,
+Sharpness and range of shadows.,Schärfe und Reichweite der Schatten.,de,prüfen,ja,u4b_menue.py,
+Shell,Hülle,de,prüfen,ja,u4b_menue.py,Bedeutung im Skript prüfen
+Shop camera,Laden-Kamera,de,prüfen,ja,u4b_menue.py,
+Shows frames per second in a corner.,Zeigt die Bilder je Sekunde in einer Ecke.,de,prüfen,ja,u4b_menue.py,
+Shows values like 86 / 100 next to health and stamina.,Zeigt Werte wie 86 / 100 neben Leben und Ausdauer.,de,prüfen,ja,u4b_menue.py,
+Size of text in windows and the HUD.,Größe der Schrift in Fenstern und Anzeigen.,de,prüfen,ja,u4b_menue.py,
+Size of the subtitles.,Größe der Untertitel.,de,prüfen,ja,u4b_menue.py,
+Smooths jagged edges.,Glättet treppige Kanten.,de,prüfen,ja,u4b_menue.py,
+"Something is still in the armour piece, or the backpack is full.","Im Rüstungsteil liegt noch etwas, oder der Rucksack ist voll.",de,prüfen,ja,u4b_menue.py,
+Split and drop,Teilen und Ablegen,de,prüfen,ja,u4b_menue.py,
+"Start loads your latest save; without one, a new world begins.",Start nimmt deinen neuesten Spielstand; ohne Spielstand beginnt eine neue Welt.,de,prüfen,ja,u4b_menue.py,
+Subtitle size,Untertitelgröße,de,prüfen,ja,u4b_menue.py,
+Subtitles for voices and conversations.,Untertitel für Stimmen und Gespräche.,de,prüfen,ja,u4b_menue.py,
+Surface sharpness. Higher needs more video memory.,Schärfe der Oberflächen. Höher braucht mehr Grafikspeicher.,de,prüfen,ja,u4b_menue.py,
+Text chat in game.,Textchat im Spiel.,de,prüfen,ja,u4b_menue.py,
 Text size,Textgröße,de,prüfen,ja,u4b_menue.py,
-,Textchat im Spiel.,de,prüfen,ja,u4b_menue.py,
-,UI-Material (durchscheinend); Farbe und Deckkraft jeweils mal Vertex-Farbe (Tönung bzw. Text-/Schattenfarbe).,de,prüfen,ja,u4b_menue.py,
-,UMG-Werkzeug über die Toolset-Registry (läuft synchron).,de,prüfen,ja,u4b_menue.py,
-,Untertitel für Stimmen und Gespräche.,de,prüfen,ja,u4b_menue.py,
-,Untertitelgröße,de,prüfen,ja,u4b_menue.py,
-,Verkaufszeilen kennen jetzt den Laden,de,prüfen,ja,u4b_menue.py,
-,"Vollbild, eigenes Fenster oder randloses Fenster in Bildschirmgröße. Wirkt sofort.",de,prüfen,ja,u4b_menue.py,
-,Vollständige Liste mit Namensnennungen folgt im Abspann.,de,prüfen,ja,u4b_menue.py,
-,"Wackeln der Kamera bei Treffern, Sprüngen und Landungen.",de,prüfen,ja,u4b_menue.py,
-,Welt,de,prüfen,ja,u4b_menue.py,
-,Welt-Einstellungen,de,prüfen,ja,u4b_menue.py,
-,"Wert anwenden und im Paket-Speicher ablegen (Index i, Text wert).",de,prüfen,ja,u4b_menue.py,
-,Wie lange ein Tag in der Welt dauert.,de,prüfen,ja,u4b_menue.py,
-,Wie oft der Gastgeber die Welt zusätzlich sichert. Die Welt speichert ohnehin laufend.,de,prüfen,ja,u4b_menue.py,
-,Wie schnell sich die Kamera beim Zielen dreht.,de,prüfen,ja,u4b_menue.py,
-,Wie schnell sich die Kamera mit der Maus dreht.,de,prüfen,ja,u4b_menue.py,
-,Wie stark die Kamera beim Laufen und bei Treffern wackelt.,de,prüfen,ja,u4b_menue.py,
-,"Wie viel die Anzeige im Spiel zeigt. Schlank blendet Leisten aus, solange sie nichts melden.",de,prüfen,ja,u4b_menue.py,
-,Wie viele Spieler die Welt höchstens hat.,de,prüfen,ja,u4b_menue.py,
-,Wie weit Dinge und Schatten in der Ferne gezeichnet werden.,de,prüfen,ja,u4b_menue.py,
-,"Wie weit die Kamera hinter der Figur sieht, in Grad.",de,prüfen,ja,u4b_menue.py,
-,"Wie weit du in der Ich-Sicht siehst, in Grad.",de,prüfen,ja,u4b_menue.py,
-,"Wind, Tiere, Wasser und andere Klänge der Welt.",de,prüfen,ja,u4b_menue.py,
-,Zahlen über getroffenen Gegnern.,de,prüfen,ja,u4b_menue.py,
-,Zeigt Werte wie 86 / 100 neben Leben und Ausdauer.,de,prüfen,ja,u4b_menue.py,
-,Zeigt die Bilder je Sekunde in einer Ecke.,de,prüfen,ja,u4b_menue.py,
-,Zeile-Rückgabe,de,prüfen,ja,u4b_menue.py,
-,du bist bereit,de,prüfen,ja,u4b_menue.py,
-,eingehängt,de,prüfen,ja,u4b_menue.py,
-,gelöscht,de,prüfen,ja,u4b_menue.py,
-,im Lager,de,prüfen,ja,u4b_menue.py,
-,im Spiel,de,prüfen,ja,u4b_menue.py,
-,nicht angelegt,de,prüfen,ja,u4b_menue.py,
-,nicht gefunden,de,prüfen,ja,u4b_menue.py,
-,noch nicht bereit,de,prüfen,ja,u4b_menue.py,
-,nur,de,prüfen,ja,u4b_menue.py,
-,und Berufe,de,prüfen,ja,u4b_menue.py,
-,{price} Münzen,de,prüfen,ja,u4b_menue.py,
+The full list with credits follows in the end credits.,Vollständige Liste mit Namensnennungen folgt im Abspann.,de,prüfen,ja,u4b_menue.py,
+The host gives you the code; it is shown at the top right of their camp.,Den Code nennt dir der Gastgeber; er steht in seinem Lager oben rechts.,de,prüfen,ja,u4b_menue.py,
+Total: 0 coins,Summe: 0 Münzen,de,prüfen,ja,u4b_menue.py,
+Trading with,Handeln mit,de,prüfen,ja,u4b_menue.py,
+Use and menu,Benutzen und Menü,de,prüfen,ja,u4b_menue.py,
+Voices of players near you.,Sprache der Mitspieler in deiner Nähe.,de,prüfen,ja,u4b_menue.py,
+Volume,Lautstärke,de,prüfen,ja,u4b_menue.py,
+Volume of all sounds.,Lautstärke aller Klänge.,de,prüfen,ja,u4b_menue.py,
+"Wind, animals, water and other sounds of the world.","Wind, Tiere, Wasser und andere Klänge der Welt.",de,prüfen,ja,u4b_menue.py,
+Windows and keys,Fenster und Tasten,de,prüfen,ja,u4b_menue.py,
+World,Welt,de,prüfen,ja,u4b_menue.py,
+World name,Name der Welt,de,prüfen,ja,u4b_menue.py,
+World settings,Welt-Einstellungen,de,prüfen,ja,u4b_menue.py,
+You last died here. Your belongings are still there.,Hier bist du zuletzt gestorben. Deine Sachen liegen noch dort.,de,prüfen,ja,u4b_menue.py,
+"Your Steam friends are in the Steam overlay. If someone is playing Ash, join them there with “Join Game”; accept invitations to you there.","Deine Steam-Freunde siehst du im Steam-Overlay. Spielt jemand Ash, trittst du dort mit „Spiel beitreten“ bei; Einladungen an dich nimmst du dort an.",de,prüfen,ja,u4b_menue.py,
+Your coins after: –,Deine Münzen danach: –,de,prüfen,ja,u4b_menue.py,
+Your own marker. It stays after saving.,Dein eigener Marker. Er bleibt nach dem Speichern erhalten.,de,prüfen,ja,u4b_menue.py,
+Your world runs as a Steam session for up to four players. Friends join via Steam or through your invitation.,Deine Welt läuft als Steam-Sitzung für bis zu vier Spieler. Freunde treten über Steam bei oder kommen über deine Einladung.,de,prüfen,ja,u4b_menue.py,
+and professions,und Berufe,de,prüfen,ja,u4b_menue.py,
+in camp,im Lager,de,prüfen,ja,u4b_menue.py,
+in game,im Spiel,de,prüfen,ja,u4b_menue.py,
+not ready yet,noch nicht bereit,de,prüfen,ja,u4b_menue.py,
+only,nur,de,prüfen,ja,u4b_menue.py,
+you are ready,du bist bereit,de,prüfen,ja,u4b_menue.py,
+{price} coins,{price} Münzen,de,prüfen,ja,u4b_menue.py,
+−{price} coins,−{price} Münzen,de,prüfen,ja,u4b_menue.py,

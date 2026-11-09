@@ -6,6 +6,7 @@ ohne Schlüssel (FText::FromString/ToText(String), nicht übersetzbar) = int8 -1
 import ast, csv, os, re, struct
 
 ROOT = "H:/ASH/Content/Ash"
+UEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "u4_uebersetzung.csv")
 HIER = os.path.dirname(os.path.abspath(__file__))
 KOMPONENTEN = ["BPC_MissionComponent", "BPC_PlayerInventoryComponent", "BPC_SharedActions", "BPC_Player_ExperienceComponent",
                "BPC_AshDialoguePlayer", "BP_PlayerController", "ThirdPersonCharacter", "BPC_AshEinstellungen", "BPC_AshWeltDaten",
@@ -18,7 +19,7 @@ META = {"completed", "default", "appearance", "style", "behavior", "interaction"
         "notification name", "multiplayer", "widgets references", "mission timer", "minimap system", "quest database", "screen",
         "minimap", "text block", "textblock", "button", "events", "variables", "functions", "graph", "config", "debug"}
 DE_WORT = re.compile(r"[äöüÄÖÜß]|\b(der|die|das|und|nicht|mit|für|ist|du|dein|deine|noch|nur|ein|eine|zu|im|auf|wird|kein|"
-                     r"alles|aus|an|bei|nach|vom|zum|zur|wie|oder|hier|jetzt|Welt|Spiel|Freund|Laden|Speichern|Zurück|Weiter|Beenden)\b")
+                     r"alles|aus|bei|nach|vom|zum|zur|wie|oder|hier|jetzt|Welt|Spiel|Freund|Laden|Speichern|Zurück|Weiter|Beenden)\b")
 
 
 def fstr(d, i):
@@ -72,6 +73,8 @@ def skript_texte():
     out = set()
     for s in kand:
         s = s.strip()
+        if re.match(r'(\w+\)\s*)?"', s):   # Bruchstück aus einem DSL-Text: EText) "…")) bzw. "…")
+            s = re.sub(r'^(\w+\)\s*)?"', "", s).rstrip('")').strip()
         if not (2 <= len(s) <= 300) or "\n" in s or re.search(r"/Game/|/Script/|\||_[A-Za-z]|\.py|[<>=]{2}|\b[A-Z][a-z]+[A-Z]\w*", s):
             continue
         if DE_WORT.search(s) and re.search(r"[A-Za-zÄÖÜäöü]{3}", s) and not re.search(r"\b(def|import|print|unreal|self|Abschnitt|Skript|Graph)\b", s):
@@ -85,6 +88,14 @@ def main():
     for z in csv.DictReader(open(f"{HIER}/ash_ui_strings.csv", encoding="utf-8")):
         de_en.setdefault(z["de"].strip().lower(), z["en"].strip())
         en_de.setdefault(z["en"].strip().lower(), z["de"].strip())
+    ueb = list(csv.DictReader(open(UEB, encoding="utf-8"))) if os.path.exists(UEB) else []   # L3, von Hand gepflegt, geht vor
+    gg = {z["en"]: z["de"] for z in ueb if z["bereich"] == "DT_ItemData"}
+    hinw = {(z["en"] or z["de"]).lower(): z["hinweis"] for z in ueb if z["hinweis"]}
+    hinw.update({z["de"].lower(): z["hinweis"] for z in ueb if z["hinweis"] and z["de"]})
+    for z in ueb:
+        if z["bereich"] == "" and z["en"] and z["de"]:
+            de_en[z["de"].strip().lower()] = z["en"].strip()
+            en_de[z["en"].strip().lower()] = z["de"].strip()
     dateien = {}
     for dd, _, fs in os.walk(f"{ROOT}/UI"):
         for f in fs:
@@ -111,17 +122,22 @@ def main():
     for k, s in re.findall(r'NSLOCTEXT\("ULSLoadingScreen", "(AshTip\d+)", "([^"]+)"\)', ini):
         zeilen.setdefault(s, {"quelle": set(), "lok": set()})["quelle"].add("DefaultGame.ini " + k)
         zeilen[s]["lok"].add("ja")
+    namen = sorted({z["name"].strip() for z in csv.DictReader(open(f"{HIER}/sinn_pruefung.csv", encoding="utf-8-sig"))
+                    if z["urteil"] == "ok" and z["name"].strip()})   # Gegenstandsnamen (S7even 09.11.: übersetzen), nur Sinn „ok“
     for s in skript_texte():
         if s not in zeilen:
             zeilen[s] = {"quelle": {"u4b_menue.py"}, "lok": {"prüfen"}}
     raus = []
     for s, e in zeilen.items():
-        ist_de = bool(DE_WORT.search(s)) or s.lower() in de_en
+        sk = s.replace("\r\n", "\n").lower()   # Assets haben Windows-Umbrüche, die Übersetzungsdatei nicht
+        if hinw.get(sk, "").startswith("raus"):
+            continue   # Skript-Meldungen aus u4b_menue.py, kein Spieltext
+        ist_de = bool(DE_WORT.search(s)) or sk in de_en
         if ist_de:
-            en, de = de_en.get(s.lower(), ""), s
+            en, de = de_en.get(sk, ""), s
         else:
-            en, de = s, en_de.get(s.lower(), "")
-        hinweis = []
+            en, de = s, en_de.get(sk, "")
+        hinweis = [hinw[sk]] if sk in hinw else []
         if "$" in s:
             hinweis.append("Paket-Rest $")
         if re.search(r"UMPS|UMSE|Dreamrise", s, re.I):
@@ -130,6 +146,9 @@ def main():
         sv = "ja" if any(sicht.get(q, "ja") == "ja" for q in e["quelle"]) else "unklar"   # Komponenten, ini und Skript zählen als sichtbar
         raus.append({"en": en, "de": de, "heute": "de" if ist_de else "en", "uebersetzbar": lok, "sichtbar": sv,
                      "quelle": " ".join(sorted(e["quelle"])), "hinweis": "; ".join(hinweis)})
+    for s in namen:   # eigene Zeilen, auch wenn derselbe Text in der Oberfläche steht (Chest = Kiste, nicht Brust)
+        raus.append({"en": s, "de": gg.get(s) or en_de.get(s.lower(), ""), "heute": "en", "uebersetzbar": "nein", "sichtbar": "ja", "quelle": "DT_ItemData",
+                     "hinweis": "; ".join(filter(None, ["Name heute ohne Schlüssel (L2)", hinw.get(s.lower(), "") if s in gg else ""]))})
     raus.sort(key=lambda r: (r["quelle"].split(" ")[0], r["en"] or r["de"]))
     with open(f"{HIER}/u4_texte.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["en", "de", "heute", "uebersetzbar", "sichtbar", "quelle", "hinweis"], lineterminator="\n")
@@ -139,7 +158,7 @@ def main():
     print(f"Texte {n}: heute deutsch {sum(r['heute'] == 'de' for r in raus)}, englisch {sum(r['heute'] == 'en' for r in raus)}; "
           f"EN fehlt {sum(not r['en'] for r in raus)}, DE fehlt {sum(not r['de'] for r in raus)}; "
           f"nicht übersetzbar (ohne Schlüssel) {sum(r['uebersetzbar'] == 'nein' for r in raus)}, teils {sum(r['uebersetzbar'] == 'teils' for r in raus)}; "
-          f"Paket-Reste {sum(bool(r['hinweis']) for r in raus)}")
+          f"Paket-Reste {sum('Paket' in r['hinweis'] for r in raus)}; Gegenstandsnamen {len(namen)}")
 
 
 if __name__ == "__main__":
