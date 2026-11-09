@@ -858,3 +858,721 @@ ui.your_world_runs_as_a,Your world runs as a Steam session for up to four player
 w2.trade_role,Trader,Händler
 win.pause,Pause,Pause
 win.skills,Skills,Fertigkeiten
+src:A bed: you wake here after death.,A bed: you wake here after death.,Ein Bett: Hier wachst du nach dem Tod wieder auf.
+src:A carved handle for copper-tier tools.,A carved handle for copper-tier tools.,Ein geschnitzter Griff für Kupferwerkzeuge.
+src:A compact decorative wooden table.,A compact decorative wooden table.,Ein kleiner Holztisch.
+src:A compact planter for limited crop growth.,A compact planter for limited crop growth.,Ein kleines Beet für wenige Pflanzen.
+src:A crafting station used to create advanced equipment.,A crafting station used to create advanced equipment.,Eine Werkstatt für bessere Ausrüstung.
+src:A decorative floor covering to personalize your base.,A decorative floor covering to personalize your base.,"Ein Teppich, der dein Lager wohnlich macht."
+src:A glass bottle. Holds 8 sips.,A glass bottle. Holds 8 sips.,Eine Glasflasche. Fasst 8 Schlucke.
+"src:A heavy two-handed piece of wood. Use it! If that fails, run away!","A heavy two-handed piece of wood. Use it! If that fails, run away!","Ein schweres Holz für beide Hände. Zuschlagen, und wenn das nicht hilft: laufen."
+src:A large bin for increasing the rate of food decay.,A large bin for increasing the rate of food decay.,"Ein großer Kasten, in dem Essen schneller verrottet."
+src:A large farming container for growing crops.,A large farming container for growing crops.,Ein großes Beet für Feldfrüchte.
+"src:A large stone pickaxe for mining stone, flint, ore and more.","A large stone pickaxe for mining stone, flint, ore and more.","Eine große Steinspitzhacke für Stein, Feuerstein, Erz und mehr."
+src:A large wooden gate for base entry.,A large wooden gate for base entry.,Ein großes Holztor als Zugang zum Lager.
+src:A leather skin for water. Holds 3 sips and slowly leaks.,A leather skin for water. Holds 3 sips and slowly leaks.,Ein Lederschlauch für Wasser. Fasst 3 Schlucke und leckt langsam.
+src:A low parapet of stone.,A low parapet of stone.,Eine niedrige Brüstung aus Stein.
+src:A low railing for edges and stairs.,A low railing for edges and stairs.,Ein niedriges Geländer für Kanten und Treppen.
+"src:A masonry floor, far sturdier than wood.","A masonry floor, far sturdier than wood.","Ein gemauerter Boden, viel fester als Holz."
+src:A masonry wall with wooden beams.,A masonry wall with wooden beams.,Eine gemauerte Wand mit Holzbalken.
+src:A masonry way up onto a foundation.,A masonry way up onto a foundation.,Ein gemauerter Aufgang auf ein Fundament.
+src:A mountable torch providing steady wall-mounted light.,A mountable torch providing steady wall-mounted light.,"Eine Fackel für die Wand, gibt stetiges Licht."
+"src:A place where two pigs make three pigs! No, this is not a place for cloning!","A place where two pigs make three pigs! No, this is not a place for cloning!",Hier werden aus zwei Schweinen drei.
+"src:A place with a crest. Shelter, trade or danger.","A place with a crest. Shelter, trade or danger.","Ein Ort mit Wappen. Hier gibt es Schutz, Handel oder Gefahr."
+src:A placeable fire source used for cooking and warmth.,A placeable fire source used for cooking and warmth.,Eine Feuerstelle zum Kochen und Wärmen.
+src:A placeable item used to set your respawn point.,A placeable item used to set your respawn point.,Hier wachst du nach dem Tod wieder auf.
+src:A placeable light source that illuminates surrounding areas.,A placeable light source that illuminates surrounding areas.,"Ein Licht, das die Umgebung erhellt."
+src:A player from your group.,A player from your group.,Ein Mitspieler aus deiner Gruppe.
+src:A product of wood combustion.,A product of wood combustion.,"Bleibt übrig, wenn Holz verbrennt."
+src:A regular wooden fence.,A regular wooden fence.,Ein gewöhnlicher Holzzaun.
+src:A secure container for storing valuable items.,A secure container for storing valuable items.,Ein sicherer Behälter für Wertvolles.
+src:A sharp stone for harvesting resources.,A sharp stone for harvesting resources.,Ein scharfer Stein zum Sammeln von Rohstoffen.
+src:A sharp stone hatchet for harvesting wood from trees.,A sharp stone hatchet for harvesting wood from trees.,Ein scharfes Steinbeil zum Holzschlagen.
+src:A sharpened stone on a wooden handle. For butchering hunted animals.,A sharpened stone on a wooden handle. For butchering hunted animals.,Ein geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere.
+src:A simple decorative seating item.,A simple decorative seating item.,Eine schlichte Sitzgelegenheit.
+src:A simple linen shirt. Airy and hardly warm.,A simple linen shirt. Airy and hardly warm.,"Ein schlichtes Leinenhemd. Luftig, wärmt kaum."
+"src:A sloped roof of planks, tighter than straw.","A sloped roof of planks, tighter than straw.","Ein Schrägdach aus Schindeln, dichter als Stroh."
+src:A sloped roof of wood and straw.,A sloped roof of wood and straw.,Ein Schrägdach aus Holz und Stroh.
+src:A sloped way up onto a foundation.,A sloped way up onto a foundation.,Ein schräger Aufgang auf ein Fundament.
+src:A small chest to store goods in.,A small chest to store goods in.,Eine kleine Kiste für Vorräte.
+src:A small light source for indoor illumination.,A small light source for indoor illumination.,Ein kleines Licht für drinnen.
+src:A solid ceiling and floor for the upper storey.,A solid ceiling and floor for the upper storey.,Feste Decke und Boden für das obere Stockwerk.
+src:A stone wall with an opening for a door.,A stone wall with an opening for a door.,Eine Steinwand mit Öffnung für eine Tür.
+src:A stone wall with an opening for a window.,A stone wall with an opening for a window.,Eine Steinwand mit Öffnung für ein Fenster.
+"src:A straight, dry branch from the bushes. For tool handles, torches and making fire.","A straight, dry branch from the bushes. For tool handles, torches and making fire.","Ein gerader, trockener Ast aus dem Gebüsch. Für Werkzeuggriffe, Fackeln und zum Feuermachen."
+src:A structure used to raise chickens for food.,A structure used to raise chickens for food.,Hier ziehst du Hühner auf.
+src:A torch on a small piece of wood that lights the immediate area.,A torch on a small piece of wood that lights the immediate area.,"Eine Fackel auf einem Holzfuß, erhellt die nahe Umgebung."
+src:A torch on a wood connector that lights the immediate area. Must be placed on a wall.,A torch on a wood connector that lights the immediate area. Must be placed on a wall.,"Eine Fackel an einem Holzhalter, erhellt die nahe Umgebung. Gehört an eine Wand."
+src:A wall with an opening for a door.,A wall with an opening for a door.,Eine Wand mit Öffnung für eine Tür.
+src:A wall with an opening for a window.,A wall with an opening for a window.,Eine Wand mit Öffnung für ein Fenster.
+src:A wooden furniture piece for base decoration.,A wooden furniture piece for base decoration.,Ein Möbelstück aus Holz für dein Lager.
+src:About,About,Über
+src:About Ash,About Ash,Über Ash
+src:Accuracy of light on surfaces.,Accuracy of light on surfaces.,Genauigkeit von Licht auf Oberflächen.
+src:Aim sensitivity,Aim sensitivity,Empfindlichkeit beim Zielen
+src:Always,Always,Immer
+src:An electronic lock secured by a passcode for doors and chests.,An electronic lock secured by a passcode for doors and chests.,Ein Schloss mit Zahlencode für Türen und Kisten.
+src:Anti-aliasing,Anti-aliasing,Kantenglättung
+src:Apple,Apple,Apfel
+src:Area,Area,Gebiet
+src:Ash,Ash,Ash
+"src:At a chest, T takes everything out and Shift+G puts everything in.","At a chest, T takes everything out and Shift+G puts everything in.","An der Kiste nimmt T alles heraus, Shift+G legt alles hinein."
+src:At the chest,At the chest,An der Kiste
+src:Attack Wear: {wear},Attack Wear: {wear},Abnutzung je Angriff: {wear}
+src:Attributions (CC BY 4.0),Attributions (CC BY 4.0),Namensnennungen (CC BY 4.0)
+src:Autosave (host only),Autosave (host only),Autospeichern (nur Host)
+src:Back to the main menu?,Back to the main menu?,Zurück ins Hauptmenü?
+src:Backpack,Backpack,Rucksack
+"src:Backpack full, only part picked up","Backpack full, only part picked up","Rucksack voll, nur ein Teil aufgenommen"
+src:Bandage,Bandage,Verband
+src:Bed,Bed,Bett
+src:Bee Skep,Bee Skep,Bienenkorb
+src:Beginner hints,Beginner hints,Hinweise für Einsteiger
+"src:Blows, footsteps, tools.","Blows, footsteps, tools.","Schläge, Schritte, Werkzeuge."
+src:Boiled Water,Boiled Water,Abgekochtes Wasser
+src:Borderless window,Borderless window,Randloses Fenster
+src:Bow & Arrow,Bow & Arrow,Bow & Arrow
+src:Bread,Bread,Brot
+src:Build,Build,Bauen
+src:Building part made of beams and boards.,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+src:Bundled dry stalks. Thatches roofs and burns well.,Bundled dry stalks. Thatches roofs and burns well.,Gebündelte trockene Halme. Deckt Dächer und brennt gut.
+src:Buttons,Buttons,Knöpfe
+"src:CONTROLS
+INPUT BINDINGS","CONTROLS
+INPUT BINDINGS","STEUERUNG
+TASTENBELEGUNG"
+src:Camera,Camera,Kamera
+src:Camera shake,Camera shake,Kamerawackeln
+"src:Camera shake on hits, jumps and landings.","Camera shake on hits, jumps and landings.","Wackeln der Kamera bei Treffern, Sprüngen und Landungen."
+src:Camera sway,Camera sway,Kameraschwanken
+src:Campfire,Campfire,Lagerfeuer
+src:Candle,Candle,Kerze
+src:Cannot craft,Cannot craft,Herstellen nicht möglich
+src:Cannot drop,Cannot drop,Ablegen nicht möglich
+src:Cannot trade,Cannot trade,Handel nicht möglich
+src:Carpet,Carpet,Teppich
+src:Carrot,Carrot,Möhre
+src:Carrot Seeds,Carrot Seeds,Möhrensamen
+src:Ceiling and floor for the upper storey.,Ceiling and floor for the upper storey.,Decke und Boden für das obere Stockwerk.
+src:Character,Character,Figur
+src:Charcoal,Charcoal,Holzkohle
+src:Chat,Chat,Chat
+src:Chest,Chest,Kiste
+src:Chicken Coop,Chicken Coop,Hühnerstall
+src:Choose a save,Choose a save,Spielstand wählen
+src:Cinzel,Cinzel,Cinzel
+src:Click a point on the map.,Click a point on the map.,Klicke auf einen Punkt der Karte.
+src:Click a ware to put it in the basket; click it in the basket to take it out.,Click a ware to put it in the basket; click it in the basket to take it out.,"Klick auf eine Ware legt sie in den Korb, Klick im Korb nimmt sie heraus."
+"src:Click fuel to add a piece, click food to put it on the fire. Click finished food to take it out.","Click fuel to add a piece, click food to put it on the fire. Click finished food to take it out.","Klick auf Brennstoff legt ein Stück nach, Klick auf Kochgut legt es ins Feuer. Fertiges nimmt ein Klick heraus."
+src:Click or drag a ware into the basket; drag it out to remove it. − and + change the amount.,Click or drag a ware into the basket; drag it out to remove it. − and + change the amount.,"Klick oder Ziehen legt eine Ware in den Korb, Ziehen aus dem Korb nimmt sie heraus. − und + ändern die Anzahl."
+src:Close map,Close map,Karte schließen
+src:Cloth Bag,Cloth Bag,Stoffbeutel
+src:Coarse linen woven from plant fiber.,Coarse linen woven from plant fiber.,"Grobes Leinen, aus Pflanzenfaser gewebt."
+src:Code {0},Code {0},Code {0}
+src:Codelock,Codelock,Codeschloss
+src:Codes arrive with the Steam connection. Until then: invite via Steam.,Codes arrive with the Steam connection. Until then: invite via Steam.,Codes kommen mit der Steam-Anbindung. Bis dahin: Einladung über Steam.
+src:Colour-blind mode,Colour-blind mode,Farbenblind-Modus
+src:Coming later.,Coming later.,Kommt später.
+src:Common /,Common /,Einfach /
+src:Compass,Compass,Kompass
+"src:Compass at the top edge with camp, players and objectives.","Compass at the top edge with camp, players and objectives.","Kompass am oberen Rand mit Lager, Mitspielern und Zielen."
+src:Complete trade,Complete trade,Handel abschließen
+src:Compost Bin,Compost Bin,Komposter
+src:Configuration,Configuration,Einstellungen
+src:Confirm,Confirm,Bestätigen
+src:Continue,Continue,Weiter
+src:Conversation,Conversation,Gespräch
+src:Cool Bow,Cool Bow,Cool Bow
+src:Covered Wooden Table,Covered Wooden Table,Gedeckter Holztisch
+src:Crafting Workbench,Crafting Workbench,Werkbank
+src:Crouch,Crouch,Ducken
+src:Ctrl or C,Ctrl or C,Strg oder C
+src:Curved Stairs,Curved Stairs,Wendeltreppe
+src:Curved Stone Stairs,Curved Stone Stairs,Stein-Wendeltreppe
+src:Damage numbers,Damage numbers,Schadenszahlen
+src:Day length,Day length,Tageslänge
+src:Decorated Stool,Decorated Stool,Verzierter Hocker
+"src:Decorative post, snaps to the ends of fences and gates.","Decorative post, snaps to the ends of fences and gates.","Zierpfosten, rastet an den Enden von Zäunen und Toren ein."
+src:Default Recoil: N/A,Default Recoil: N/A,Rückstoß: –
+src:Default Recoil: {vertical} UD | {side} LR,Default Recoil: {vertical} UD | {side} LR,Rückstoß: {vertical} hoch | {side} seitlich
+src:Default: {0},Default: {0},Standard: {0}
+src:Delete,Delete,Löschen
+src:Delete this save?,Delete this save?,Diesen Spielstand löschen?
+"src:Delicately collected strands of plant. Perfect for making thread, cloth or rope.","Delicately collected strands of plant. Perfect for making thread, cloth or rope.","Sorgsam gesammelte Pflanzenfasern. Gut für Garn, Stoff oder Seil."
+src:Density and range of grass and bushes.,Density and range of grass and bushes.,Dichte und Reichweite von Gras und Büschen.
+src:Departing in {0},Departing in {0},Aufbruch in {0}
+src:Description,Description,Erklärung
+src:Destroy,Destroy,Zerstören
+src:Deutsch,Deutsch,Deutsch
+src:Diamonds when needed,Diamonds when needed,Rauten bei Bedarf
+src:Diamonds when needed: the seal glows only in danger. Always: the diamonds stay visible.,Diamonds when needed: the seal glows only in danger. Always: the diamonds stay visible.,Rauten bei Bedarf: das Siegel glimmt erst bei Gefahr. Immer: die Rauten bleiben sichtbar.
+src:Display,Display,Bildschirm
+src:Door Frame,Door Frame,Türrahmen
+src:Dummy,Dummy,Übungspuppe
+src:E,E,E
+src:Effects,Effects,Effekte
+src:Enemy camp,Enemy camp,Lager der Feinde
+src:Engine,Engine,Engine
+src:English,English,English
+src:Epic,Epic,Episch
+src:Epic /,Epic /,Episch /
+src:Equipment,Equipment,Ausrüstung
+src:Essential fasteners used in construction and crafting.,Essential fasteners used in construction and crafting.,Unentbehrlich zum Bauen und Herstellen.
+src:Fiber,Fiber,Faser
+"src:Field of view behind the character, in degrees.","Field of view behind the character, in degrees.","Wie weit die Kamera hinter der Figur sieht, in Grad."
+"src:Field of view in first person, in degrees.","Field of view in first person, in degrees.","Wie weit du in der Ich-Sicht siehst, in Grad."
+src:Fire,Fire,Feuer
+src:Fire Rate: N/A,Fire Rate: N/A,Schussfolge: –
+"src:Fire, sparks, dust and other particles.","Fire, sparks, dust and other particles.","Feuer, Funken, Staub und andere Teilchen."
+src:First-person field of view,First-person field of view,Sichtfeld Ich-Sicht
+src:Fish Soup,Fish Soup,Fischsuppe
+src:Fish cooked in the pot. Eases hunger and restores health while digesting.,Fish cooked in the pot. Eases hunger and restores health while digesting.,"Im Topf gekochter Fisch. Lindert den Hunger und heilt, solange er verdaut wird."
+src:Flag,Flag,Fahne
+src:Fonts,Fonts,Schriften
+"src:For personal use only. You need a key to open it. Don't lose the key, or craft a new one!","For personal use only. You need a key to open it. Don't lose the key, or craft a new one!","Nur für dich. Zum Öffnen brauchst du den Schlüssel. Verlier ihn nicht, sonst musst du einen neuen herstellen."
+src:For those that like to feel the deck beneath their feet and the sand between their toes.,For those that like to feel the deck beneath their feet and the sand between their toes.,"Für alle, die Planken unter den Füßen und Sand zwischen den Zehen spüren wollen."
+src:Fortified Spiked Wall,Fortified Spiked Wall,Verstärkter Pfahlwall
+"src:Fortified wooden wall. Careful, its sharp spikes cause damage.","Fortified wooden wall. Careful, its sharp spikes cause damage.","Verstärkte Holzwand. Vorsicht, die spitzen Pfähle verletzen."
+src:Frame rate,Frame rate,Bildrate
+src:Free slot,Free slot,Platz frei
+src:Friends playing Ash are at the top. Offline friends are dimmed.,Friends playing Ash are at the top. Offline friends are dimmed.,"Freunde, die Ash spielen, stehen oben. Offline gedimmt."
+src:Froggreen · CC BY 4.0,Froggreen · CC BY 4.0,Froggreen · CC BY 4.0
+src:Fuel · burns for {0}:{1},Fuel · burns for {0}:{1},Brennstoff · brennt noch {0}:{1}
+src:Full,Full,Voll
+src:Fullscreen,Fullscreen,Vollbild
+"src:Fullscreen, window or borderless window at screen size. Takes effect immediately.","Fullscreen, window or borderless window at screen size. Takes effect immediately.","Vollbild, eigenes Fenster oder randloses Fenster in Bildschirmgröße. Wirkt sofort."
+"src:GIVE ITEM
+({amount}) Items","GIVE ITEM
+({amount}) Items","GEGENSTAND GEBEN
+({amount}) Stück"
+src:Game,Game,Spiel
+src:Game keeps running,Game keeps running,Spiel läuft weiter
+src:Game resolution in pixels. Takes effect immediately.,Game resolution in pixels. Takes effect immediately.,Bildpunkte des Spiels. Wirkt sofort.
+src:Gamepad System,Gamepad System,Gamepad
+src:Glass Bottle,Glass Bottle,Glasflasche
+src:Global illumination (Lumen),Global illumination (Lumen),Globale Beleuchtung (Lumen)
+src:Group · 1 of 4,Group · 1 of 4,Gruppe · 1 von 4
+src:Group · {0} of 4,Group · {0} of 4,Gruppe · {0} von 4
+src:HUD,HUD,Anzeige im Spiel
+src:HUD density,HUD density,HUD-Dichte
+src:Half a ceiling for corners.,Half a ceiling for corners.,Eine halbe Decke für Ecken.
+src:Half a foundation for corners and bay windows.,Half a foundation for corners and bay windows.,Ein halbes Fundament für Ecken und Erker.
+src:Half a stone ceiling for corners.,Half a stone ceiling for corners.,Eine halbe Steindecke für Ecken.
+src:Half a stone foundation for corners.,Half a stone foundation for corners.,Ein halbes Steinfundament für Ecken.
+src:Health display,Health display,Lebensanzeige
+"src:Heavy workbench with drawers. Linen, wool and leather are sewn into clothing here.","Heavy workbench with drawers. Linen, wool and leather are sewn into clothing here.","Schwere Werkbank mit Schubladen. Hier nähst du Leinen, Wolle und Leder zu Kleidung."
+src:Help,Help,Hilfe
+src:High,High,Hoch
+src:Hold E to speak to a trader.,Hold E to speak to a trader.,E gedrückt halten spricht einen Händler an.
+src:Host · in game,Host · in game,Host · im Spiel
+src:Host · {0},Host · {0},Host · {0}
+src:Host's camp,Host's camp,Lager des Gastgebers
+src:Hover over a row; a click changes the value.,Hover over a row; a click changes the value.,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.
+src:How far objects and shadows are drawn in the distance.,How far objects and shadows are drawn in the distance.,Wie weit Dinge und Schatten in der Ferne gezeichnet werden.
+src:How fast the camera turns while aiming.,How fast the camera turns while aiming.,Wie schnell sich die Kamera beim Zielen dreht.
+src:How fast the camera turns with the mouse.,How fast the camera turns with the mouse.,Wie schnell sich die Kamera mit der Maus dreht.
+src:How long a day lasts in the world.,How long a day lasts in the world.,Wie lange ein Tag in der Welt dauert.
+src:How much the HUD shows. Slim hides bars while they have nothing to report.,How much the HUD shows. Slim hides bars while they have nothing to report.,"Wie viel die Anzeige im Spiel zeigt. Schlank blendet Leisten aus, solange sie nichts melden."
+src:How much the camera shakes when moving and on hits.,How much the camera shakes when moving and on hits.,Wie stark die Kamera beim Laufen und bei Treffern wackelt.
+src:How often the host makes an extra backup. The world saves continuously anyway.,How often the host makes an extra backup. The world saves continuously anyway.,Wie oft der Gastgeber die Welt zusätzlich sichert. Die Welt speichert ohnehin laufend.
+src:Huge Club,Huge Club,Schwere Keule
+"src:Image effects such as blur, bloom and colour grading.","Image effects such as blur, bloom and colour grading.","Bildeffekte wie Unschärfe, Leuchten und Farbstimmung."
+"src:In every window, Q and E switch tabs.","In every window, Q and E switch tabs.",In jedem Fenster wechselst du die Reiter mit Q und E.
+src:Incg5764 · CC BY 4.0,Incg5764 · CC BY 4.0,Incg5764 · CC BY 4.0
+src:Interface,Interface,Oberfläche
+src:Interface language. Takes effect after a restart.,Interface language. Takes effect after a restart.,Sprache der Oberfläche. Wirkt nach einem Neustart.
+src:Invite,Invite,Einladen
+src:Invite a friend,Invite a friend,Freund einladen
+src:Invite friends via Steam from the pause menu with Tab.,Invite friends via Steam from the pause menu with Tab.,Freunde lädst du in der Pause mit Tab über Steam ein.
+src:J,J,J
+src:Join,Join,Beitreten
+src:Journal,Journal,Tagebuch
+src:Jump,Jump,Springen
+src:K,K,K
+src:Keys,Keys,Tasten
+src:Knife,Knife,Messer
+src:L,L,L
+src:Language,Language,Sprache
+src:Larder,Larder,Vorratskammer
+src:Large,Large,Groß
+src:Large Fence I,Large Fence I,Hoher Zaun I
+src:Large Fence II,Large Fence II,Hoher Zaun II
+src:Large Fence III,Large Fence III,Hoher Zaun III
+src:Legendary /,Legendary /,Legendär /
+src:Light bouncing off walls and floor. Off saves a lot of performance; interiors get darker.,Light bouncing off walls and floor. Off saves a lot of performance; interiors get darker.,"Licht, das von Wänden und Boden zurückstrahlt. Aus spart viel Leistung, Innenräume werden dunkler."
+src:Lighting,Lighting,Beleuchtung
+src:Linen,Linen,Leinen
+src:Linen Shirt,Linen Shirt,Leinenhemd
+src:Linen Trousers,Linen Trousers,Leinenhose
+src:Linen strips with yarrow. Stops bleeding.,Linen strips with yarrow. Stops bleeding.,Leinenstreifen mit Schafgarbe. Stillt Blutungen.
+src:Load,Load,Laden
+src:Loading friends …,Loading friends …,Freunde werden geladen …
+src:Low,Low,Niedrig
+src:M,M,M
+src:Mage's Shelf,Mage's Shelf,Magierregal
+src:Main menu,Main menu,Hauptmenü
+src:Mallet,Mallet,Holzhammer
+src:Map,Map,Karte
+src:Masonry building part with timber beams.,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+src:Masonry stairs to the next storey.,Masonry stairs to the next storey.,Gemauerte Treppe ins nächste Stockwerk.
+src:Master,Master,Gesamt
+src:Matches the frame rate to the display and prevents tearing. Takes effect immediately.,Matches the frame rate to the display and prevents tearing. Takes effect immediately.,Gleicht die Bildrate an den Bildschirm an und verhindert Risse im Bild. Wirkt sofort.
+src:Maximum frames per second. Takes effect immediately.,Maximum frames per second. Takes effect immediately.,Höchstzahl der Bilder je Sekunde. Wirkt sofort.
+src:Maximum number of players in the world.,Maximum number of players in the world.,Wie viele Spieler die Welt höchstens hat.
+src:Medieval water Bag,Medieval water Bag,Medieval water Bag
+src:Medium,Medium,Mittel
+src:Minimap,Minimap,Minikarte
+"src:Models, sounds and animations","Models, sounds and animations","Modelle, Klänge und Animationen"
+src:Modular stone angled floor.,Modular stone angled floor.,Stein-Schrägboden.
+src:Modular stone angled foundation.,Modular stone angled foundation.,Stein-Schrägfundament.
+src:Modular stone curved stairs.,Modular stone curved stairs.,Stein-Wendeltreppe.
+src:Modular stone door frame.,Modular stone door frame.,Stein-Türrahmen.
+src:Modular stone floor.,Modular stone floor.,Steinboden.
+src:Modular stone foundation.,Modular stone foundation.,Steinfundament.
+src:Modular stone stairs.,Modular stone stairs.,Steintreppe.
+src:Modular stone wall edge.,Modular stone wall edge.,Stein-Wandkante.
+src:Modular stone wall.,Modular stone wall.,Steinwand.
+src:Modular stone window frame.,Modular stone window frame.,Stein-Fensterrahmen.
+src:Modular wooden angled floor.,Modular wooden angled floor.,Holz-Schrägboden.
+src:Modular wooden angled foundation.,Modular wooden angled foundation.,Holz-Schrägfundament.
+src:Modular wooden curved stairs.,Modular wooden curved stairs.,Holz-Wendeltreppe.
+src:Modular wooden door frame.,Modular wooden door frame.,Holz-Türrahmen.
+src:Modular wooden floor.,Modular wooden floor.,Holzboden.
+src:Modular wooden foundation.,Modular wooden foundation.,Holzfundament.
+src:Modular wooden roof.,Modular wooden roof.,Holzdach.
+src:Modular wooden stairs.,Modular wooden stairs.,Holztreppe.
+src:Modular wooden wall edge.,Modular wooden wall edge.,Holz-Wandkante.
+src:Modular wooden wall.,Modular wooden wall.,Holzwand.
+src:Modular wooden window frame.,Modular wooden window frame.,Holz-Fensterrahmen.
+src:Modular wooden window.,Modular wooden window.,Holzfenster.
+src:More content,More content,Weitere Inhalte
+src:Mortar,Mortar,Mörser
+src:Motion,Motion,Bewegung
+src:Mouse,Mouse,Maus
+src:Mouse sensitivity,Mouse sensitivity,Mausempfindlichkeit
+src:Move,Move,Laufen
+src:Movement and jumping,Movement and jumping,Laufen und Springen
+src:Music,Music,Musik
+src:Music volume.,Music volume.,Lautstärke der Musik.
+src:Nails,Nails,Nägel
+src:Natanael Gama · SIL Open Font License 1.1,Natanael Gama · SIL Open Font License 1.1,Natanael Gama · SIL Open Font License 1.1
+"src:Natanael Gama, SIL Open Font License 1.1","Natanael Gama, SIL Open Font License 1.1","Natanael Gama, SIL Open Font License 1.1"
+src:Nearby,Nearby,In der Nähe
+"src:New Quest - {quest}, has been added","New Quest - {quest}, has been added",Neue Quest: {quest}
+src:New game,New game,Neues Spiel
+src:No Steam friends found.,No Steam friends found.,Keine Steam-Freunde gefunden.
+src:No open invitations. Steam invitations appear here.,No open invitations. Steam invitations appear here.,Keine offene Einladung. Einladungen über Steam erscheinen hier.
+src:No open world found. Press R to search again.,No open world found. Press R to search again.,Keine offene Welt gefunden. Mit R neu suchen.
+src:No save yet.,No save yet.,Noch kein Spielstand.
+src:No world found with this code.,No world found with this code.,Keine Welt mit diesem Code gefunden.
+"src:Not too trendy hat. But head protection is more important, isn't it?","Not too trendy hat. But head protection is more important, isn't it?","Kein schöner Hut. Aber der Kopf ist wichtiger, nicht wahr?"
+src:Nothing selected,Nothing selected,Nichts gewählt
+src:Numbers above enemies you hit.,Numbers above enemies you hit.,Zahlen über getroffenen Gegnern.
+src:Numbers on bars,Numbers on bars,Zahlen an den Leisten
+src:ONLINE,ONLINE,online
+src:Old Carpet,Old Carpet,Alter Teppich
+src:On,On,An
+src:On: only Steam friends can see and join the world.,On: only Steam friends can see and join the world.,An: nur Steam-Freunde sehen und betreten die Welt.
+src:Only the host saves. The world keeps saving itself.,Only the host saves. The world keeps saving itself.,Nur der Gastgeber speichert. Die Welt sichert sich laufend selbst.
+src:Open Steam friends,Open Steam friends,Steam-Freunde öffnen
+src:Open windows,Open windows,Fenster öffnen
+src:Open worlds without a password. Full worlds are dimmed.,Open worlds without a password. Full worlds are dimmed.,Offene Welten ohne Passwort. Volle Welten sind gedimmt.
+src:Oswald,Oswald,Oswald
+src:Outlandish Carpet,Outlandish Carpet,Fremdländischer Teppich
+src:Own world,Own world,Eigene Welt
+src:P,P,P
+src:PLAYER INVENTORY,PLAYER INVENTORY,Rucksack
+src:Page {0} of {1},Page {0} of {1},Seite {0} von {1}
+"src:Painting ""Big Rock""","Painting ""Big Rock""",Gemälde „Großer Fels“
+"src:Painting ""Bloody Sunset""","Painting ""Bloody Sunset""",Gemälde „Blutroter Abend“
+"src:Painting ""CrabsBurger""","Painting ""CrabsBurger""",Gemälde „Krabbenschmaus“
+"src:Painting ""Dark Dungeons""","Painting ""Dark Dungeons""",Gemälde „Finstere Verliese“
+"src:Painting ""Free Dawn""","Painting ""Free Dawn""",Gemälde „Freie Morgenröte“
+"src:Painting ""Island""","Painting ""Island""",Gemälde „Insel“
+"src:Painting ""Jess in the Jungle""","Painting ""Jess in the Jungle""",Gemälde „Jess im Dschungel“
+"src:Painting ""Lonely Boat""","Painting ""Lonely Boat""",Gemälde „Einsames Boot“
+"src:Painting ""Night Moon""","Painting ""Night Moon""",Gemälde „Nachtmond“
+"src:Painting ""Night""","Painting ""Night""",Gemälde „Nacht“
+"src:Painting ""Old Camp""","Painting ""Old Camp""",Gemälde „Altes Lager“
+"src:Painting ""Pier""","Painting ""Pier""",Gemälde „Steg“
+"src:Password, if the world has one","Password, if the world has one","Passwort, falls die Welt eins hat"
+src:Patterned Carpet,Patterned Carpet,Gemusterter Teppich
+"src:Paul D. Hunt, Adobe · SIL Open Font License 1.1","Paul D. Hunt, Adobe · SIL Open Font License 1.1","Paul D. Hunt, Adobe · SIL Open Font License 1.1"
+"src:Paul D. Hunt, Adobe, SIL Open Font License 1.1","Paul D. Hunt, Adobe, SIL Open Font License 1.1","Paul D. Hunt, Adobe, SIL Open Font License 1.1"
+src:Pause,Pause,Pause
+"src:Perfect for cooking meat, staying warm, and providing light.","Perfect for cooking meat, staying warm, and providing light.","Zum Fleischbraten, Wärmen und als Licht."
+src:Pig Pen,Pig Pen,Schweinekoben
+src:Place materials along with blueprints in this to create certain advanced forged items.,Place materials along with blueprints in this to create certain advanced forged items.,Hier stellst du mit Material und Bauplan bessere geschmiedete Dinge her.
+src:Plank,Plank,Brett
+src:Planter,Planter,Pflanzkasten
+src:Player Stats,Player Stats,Werte
+src:Players {0} / {1} · Ping {2} ms,Players {0} / {1} · Ping {2} ms,Spieler {0} / {1} · Ping {2} ms
+src:Post-processing,Post-processing,Nachbearbeitung
+src:Press,Press,Drücke
+src:Primal hunter,Primal hunter,Primal hunter
+src:Proving grounds,Proving grounds,Testgelände
+src:Proximity chat,Proximity chat,Nahbereichs-Chat
+src:Quality,Quality,Qualität
+src:Queue,Queue,Warteschlange
+src:Queue · by hand,Queue · by hand,Warteschlange · aus der Hand
+src:Quickslots,Quickslots,Schnellleiste
+src:Quit,Quit,Beenden
+src:Quit the game?,Quit the game?,Das Spiel beenden?
+src:Rare /,Rare /,Selten /
+src:Readability,Readability,Lesbarkeit
+src:Recipe,Recipe,Rezept
+src:Recipes,Recipes,Rezepte
+src:Recycled metal used in advanced crafting.,Recycled metal used in advanced crafting.,Altes Metall für bessere Arbeiten.
+src:Red Carpet,Red Carpet,Roter Teppich
+src:Reduced,Reduced,Reduziert
+src:Remove “{0}” from the camp?,Remove “{0}” from the camp?,„{0}“ aus dem Lager entfernen?
+"src:Repair tools and weapons at the workbench, anvil or tailor's bench.","Repair tools and weapons at the workbench, anvil or tailor's bench.","Werkzeuge und Waffen reparierst du an Werkbank, Amboss oder Schneiderbank."
+src:Resolution,Resolution,Auflösung
+src:Root,Root,Wurzel
+src:Rope Gloves,Rope Gloves,Seilhandschuhe
+src:Rope Pants,Rope Pants,Seilhose
+src:Rope Shoes,Rope Shoes,Seilschuhe
+src:Round Exquisite Carpet,Round Exquisite Carpet,Runder Prunkteppich
+src:Round Old Carpet,Round Old Carpet,Runder alter Teppich
+src:S7 Games,S7 Games,S7 Games
+src:Same setting as under Game.,Same setting as under Game.,Gleiche Einstellung wie unter Spiel.
+src:Save,Save,Speichern
+src:Saved; takes effect in game with the HUD rework.,Saved; takes effect in game with the HUD rework.,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.
+src:Saves,Saves,Spielstände
+"src:Saving only in game, host only","Saving only in game, host only","Speichern nur im Spiel, nur der Host"
+src:Scrap Metal,Scrap Metal,Altmetall
+src:Search recipe …,Search recipe …,Rezept suchen …
+src:Search unavailable (Steam not connected).,Search unavailable (Steam not connected).,Suche nicht möglich (Steam nicht verbunden).
+src:Search unavailable (Steam not connected). Press R to retry.,Search unavailable (Steam not connected). Press R to retry.,Suche nicht möglich (Steam nicht verbunden). Mit R neu versuchen.
+src:Search …,Search …,Suchen …
+src:Searching for open worlds …,Searching for open worlds …,Suche nach offenen Welten …
+src:Searching …,Searching …,Suche …
+src:Select,Select,Wählen
+src:Shading,Shading,Schattierung
+src:Shadows,Shadows,Schatten
+src:Sharp Stone,Sharp Stone,Scharfer Stein
+src:Sharpness and range of shadows.,Sharpness and range of shadows.,Schärfe und Reichweite der Schatten.
+"src:Shelf with sacks, clay jugs and onion braids. Food stored here spoils four times slower.","Shelf with sacks, clay jugs and onion braids. Food stored here spoils four times slower.","Regal mit Säcken, Tonkrügen und Zwiebelzöpfen. Essen verdirbt hier viermal langsamer."
+src:Shell,Shell,Hülle
+src:Shift,Shift,Shift
+src:Shingle Roof,Shingle Roof,Schindeldach
+src:Shop camera,Shop camera,Laden-Kamera
+src:Short Fence I,Short Fence I,Niedriger Zaun I
+src:Short Fence II,Short Fence II,Niedriger Zaun II
+"src:Short hints the first time, e.g. at stations.","Short hints the first time, e.g. at stations.","Kurze Hinweise beim ersten Mal, z. B. an Stationen."
+src:Show frame rate,Show frame rate,Bildrate anzeigen
+src:Shows frames per second in a corner.,Shows frames per second in a corner.,Zeigt die Bilder je Sekunde in einer Ecke.
+src:Shows values like 86 / 100 next to health and stamina.,Shows values like 86 / 100 next to health and stamina.,Zeigt Werte wie 86 / 100 neben Leben und Ausdauer.
+src:Simple Chest,Simple Chest,Einfache Kiste
+src:Simple Door Lock,Simple Door Lock,Einfaches Türschloss
+src:Simple Stool,Simple Stool,Einfacher Hocker
+src:Simple Wooden Table,Simple Wooden Table,Einfacher Holztisch
+"src:Simple building part made of branches, rope and straw.","Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+src:Simple linen trousers. Airy and hardly warm.,Simple linen trousers. Airy and hardly warm.,"Eine schlichte Leinenhose. Luftig, wärmt kaum."
+src:Simple stone. Heavy and sturdy.,Simple stone. Heavy and sturdy.,Einfacher Stein. Schwer und fest.
+src:Simple wooden club.,Simple wooden club.,Einfache Holzkeule.
+src:Simple wooden spear. An easily made melee weapon.,Simple wooden spear. An easily made melee weapon.,Einfacher Holzspeer. Eine leicht gemachte Nahkampfwaffe.
+src:Size of text in windows and the HUD.,Size of text in windows and the HUD.,Größe der Schrift in Fenstern und Anzeigen.
+src:Size of the subtitles.,Size of the subtitles.,Größe der Untertitel.
+src:Sizu · CC BY 4.0,Sizu · CC BY 4.0,Sizu · CC BY 4.0
+src:Skills,Skills,Fertigkeiten
+src:Slice 0.1 · Unreal Engine 5.8,Slice 0.1 · Unreal Engine 5.8,Slice 0.1 · Unreal Engine 5.8
+src:Slim,Slim,Schlank
+src:Sloped Wall Left,Sloped Wall Left,Schrägwand links
+src:Sloped Wall Right,Sloped Wall Right,Schrägwand rechts
+src:Small,Small,Klein
+src:Small Carpet,Small Carpet,Kleiner Teppich
+src:Small Planter,Small Planter,Kleiner Pflanzkasten
+src:Small Wooden Table,Small Wooden Table,Kleiner Holztisch
+src:Small map at the edge of the screen.,Small map at the edge of the screen.,Kleine Karte am Bildschirmrand.
+src:Smooths jagged edges.,Smooths jagged edges.,Glättet treppige Kanten.
+src:Soft and pleasant to the touch. Used to decorate your house.,Soft and pleasant to the touch. Used to decorate your house.,Weich und angenehm. Schmückt dein Haus.
+"src:Something is still in the armour piece, or the backpack is full.","Something is still in the armour piece, or the backpack is full.","Im Rüstungsteil liegt noch etwas, oder der Rucksack ist voll."
+src:Source Sans 3,Source Sans 3,Source Sans 3
+src:Space,Space,Leertaste
+src:Spiked Gate,Spiked Gate,Pfahltor
+src:Spiked Wall,Spiked Wall,Pfahlwall
+src:Split and drop,Split and drop,Teilen und Ablegen
+src:Split stacks by dragging with Shift or Alt.,Split stacks by dragging with Shift or Alt.,Stapel teilst du mit Shift- oder Alt-Ziehen.
+src:Spoken lines.,Spoken lines.,Gesprochene Texte.
+src:Sprint,Sprint,Sprinten
+src:Stairs,Stairs,Treppe
+src:Stairs to the next storey.,Stairs to the next storey.,Treppe ins nächste Stockwerk.
+src:Standing Torch,Standing Torch,Standfackel
+"src:Start loads your latest save; without one, a new world begins.","Start loads your latest save; without one, a new world begins.",Start nimmt deinen neuesten Spielstand; ohne Spielstand beginnt eine neue Welt.
+src:Static Torch Stick,Static Torch Stick,Fackelstab
+src:Stats,Stats,Werte
+src:Steam not connected. Your friends appear here once Steam is running.,Steam not connected. Your friends appear here once Steam is running.,"Steam nicht verbunden. Deine Freunde erscheinen hier, sobald Steam läuft."
+src:Stick,Stick,Stock
+src:Stone,Stone,Stein
+src:Stone Angled Floor,Stone Angled Floor,Stein-Schrägboden
+src:Stone Angled Foundation,Stone Angled Foundation,Stein-Schrägfundament
+src:Stone Arched Door Frame,Stone Arched Door Frame,Stein-Bogentürrahmen
+src:Stone Arched Window Shutter Left,Stone Arched Window Shutter Left,Stein-Bogenfensterladen links
+src:Stone Arched Window Shutter Right,Stone Arched Window Shutter Right,Stein-Bogenfensterladen rechts
+src:Stone Arched Window Wall,Stone Arched Window Wall,Stein-Bogenfensterwand
+src:Stone Beam 1 m,Stone Beam 1 m,Steinbalken 1 m
+src:Stone Beam 2 m,Stone Beam 2 m,Steinbalken 2 m
+src:Stone Ceiling,Stone Ceiling,Steindecke
+src:Stone Door Frame,Stone Door Frame,Stein-Türrahmen
+src:Stone Double Ramp,Stone Double Ramp,Stein-Doppelrampe
+src:Stone Edge Trim 1,Stone Edge Trim 1,Stein-Kantenleiste 1
+src:Stone Edge Trim 2,Stone Edge Trim 2,Stein-Kantenleiste 2
+src:Stone Fence,Stone Fence,Steinzaun
+src:Stone Fence Post,Stone Fence Post,Stein-Zaunpfosten
+src:Stone Floor,Stone Floor,Steinboden
+src:Stone Foundation,Stone Foundation,Steinfundament
+src:Stone Gate,Stone Gate,Steintor
+src:Stone Half Ramp,Stone Half Ramp,Stein-Halbrampe
+src:Stone Half Stair Railing,Stone Half Stair Railing,Stein-Halbtreppengeländer
+src:Stone Half Stairs,Stone Half Stairs,Stein-Halbtreppe
+src:Stone Half Wall,Stone Half Wall,Stein-Halbwand
+src:Stone Hatchet,Stone Hatchet,Steinbeil
+src:Stone Inverted Triangle Roof,Stone Inverted Triangle Roof,Stein-Dreiecksdach umgekehrt
+src:Stone Long Stair Railing,Stone Long Stair Railing,Stein-Langtreppengeländer
+src:Stone Long Stairs,Stone Long Stairs,Stein-Langtreppe
+src:Stone Pickaxe,Stone Pickaxe,Steinspitzhacke
+src:Stone Pillar,Stone Pillar,Steinsäule
+src:Stone Railing,Stone Railing,Steingeländer
+src:Stone Ramp,Stone Ramp,Steinrampe
+src:Stone Roof Corner Inner,Stone Roof Corner Inner,Stein-Dachecke innen
+src:Stone Roof Corner Outer,Stone Roof Corner Outer,Stein-Dachecke außen
+src:Stone Roof End Left,Stone Roof End Left,Stein-Dachabschluss links
+src:Stone Roof End Right,Stone Roof End Right,Stein-Dachabschluss rechts
+src:Stone Roof Overhang,Stone Roof Overhang,Stein-Dachüberstand
+src:Stone Shovel,Stone Shovel,Steinschaufel
+src:Stone Sloped Wall Left,Stone Sloped Wall Left,Stein-Schrägwand links
+src:Stone Sloped Wall Right,Stone Sloped Wall Right,Stein-Schrägwand rechts
+src:Stone Stair Railing,Stone Stair Railing,Stein-Treppengeländer
+src:Stone Stairs,Stone Stairs,Steintreppe
+src:Stone Timber Frame,Stone Timber Frame,Steinfachwerk
+src:Stone Triangle Roof,Stone Triangle Roof,Stein-Dreiecksdach
+src:Stone Wall,Stone Wall,Steinwand
+src:Stone Wall Edge,Stone Wall Edge,Stein-Wandkante
+src:Stone Window,Stone Window,Steinfenster
+src:Stone Window Frame,Stone Window Frame,Stein-Fensterrahmen
+"src:Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.","Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.","Steinschaufel. Grab im Gras nach Lehm und Würmern zum Angeln, im Sand nach Sand."
+"src:Stone wall under a sloped roof, left side.","Stone wall under a sloped roof, left side.","Steinwand unter einem Schrägdach, linke Seite."
+"src:Stone wall under a sloped roof, right side.","Stone wall under a sloped roof, right side.","Steinwand unter einem Schrägdach, rechte Seite."
+"src:Stone well with a shingle roof. Gives endless water: fill waterskins, clay jugs and bottles here.","Stone well with a shingle roof. Gives endless water: fill waterskins, clay jugs and bottles here.","Steinbrunnen mit Schindeldach. Gibt Wasser ohne Ende: Hier füllst du Wasserschläuche, Tonkrüge und Flaschen."
+src:Storage,Storage,Lager
+src:Storage Chest,Storage Chest,Truhe
+src:Straw,Straw,Stroh
+"src:Straw skep on an old tree stump. Give the bees yarrow and they make honey and wax; while they work, they swarm at the entrance.","Straw skep on an old tree stump. Give the bees yarrow and they make honey and wax; while they work, they swarm at the entrance.","Strohkorb auf einem alten Baumstumpf. Gib den Bienen Schafgarbe, dann machen sie Honig und Wachs; solange sie arbeiten, schwärmen sie am Flugloch."
+src:Strong and reliable part of a tree. Used in crafting. This one is an excellent fuel.,Strong and reliable part of a tree. Used in crafting. This one is an excellent fuel.,Festes Holz vom Baum. Zum Herstellen und ein guter Brennstoff.
+src:Structural supports for wooden walls.,Structural supports for wooden walls.,Stützen für Holzwände.
+src:Sturdy Stool,Sturdy Stool,Stabiler Hocker
+src:Sturdy cloth bag. Used for storing and carrying extra items that don't fit in your pockets.,Sturdy cloth bag. Used for storing and carrying extra items that don't fit in your pockets.,"Stabiler Stoffbeutel. Trägt, was nicht mehr in die Taschen passt."
+src:Sturdy wooden chest of boards and beams. Holds twenty slots.,Sturdy wooden chest of boards and beams. Holds twenty slots.,Stabile Kiste aus Brettern und Balken. Fasst zwanzig Fächer.
+src:Sturdy wooden mallet. Used for repairing and improving buildings.,Sturdy wooden mallet. Used for repairing and improving buildings.,Stabiler Holzhammer. Repariert und verbessert Bauten.
+src:Sturdy wooden stool. Used to decorate your house.,Sturdy wooden stool. Used to decorate your house.,Stabiler Holzhocker. Schmückt dein Haus.
+src:Sturdy wooden table. Used to decorate your house.,Sturdy wooden table. Used to decorate your house.,Stabiler Holztisch. Schmückt dein Haus.
+src:Subtitle size,Subtitle size,Untertitelgröße
+src:Subtitles,Subtitles,Untertitel
+src:Subtitles for voices and conversations.,Subtitles for voices and conversations.,Untertitel für Stimmen und Gespräche.
+src:Surface sharpness. Higher needs more video memory.,Surface sharpness. Higher needs more video memory.,Schärfe der Oberflächen. Höher braucht mehr Grafikspeicher.
+src:Tab,Tab,Tab
+src:Tailor's Bench,Tailor's Bench,Schneiderbank
+src:Takes effect immediately.,Takes effect immediately.,Wirkt sofort.
+src:Tanning Rack,Tanning Rack,Gerbgestell
+src:Test world,Test world,Testwelt
+src:Text chat in game.,Text chat in game.,Textchat im Spiel.
+src:Text size,Text size,Textgröße
+src:Textures,Textures,Texturen
+src:Thatch Beam 1 m,Thatch Beam 1 m,Strohbalken 1 m
+src:Thatch Beam 2 m,Thatch Beam 2 m,Strohbalken 2 m
+src:Thatch Ceiling,Thatch Ceiling,Strohdecke
+src:Thatch Door,Thatch Door,Strohtür
+src:Thatch Door Frame,Thatch Door Frame,Stroh-Türrahmen
+src:Thatch Double Ramp,Thatch Double Ramp,Stroh-Doppelrampe
+src:Thatch Double Stair Railing,Thatch Double Stair Railing,Stroh-Doppeltreppengeländer
+src:Thatch Double Stair Railing Variant 2,Thatch Double Stair Railing Variant 2,Stroh-Doppeltreppengeländer Variante 2
+src:Thatch Double Stairs,Thatch Double Stairs,Stroh-Doppeltreppe
+src:Thatch Edge Trim,Thatch Edge Trim,Stroh-Kantenleiste
+src:Thatch Foundation,Thatch Foundation,Strohfundament
+src:Thatch Half Ramp,Thatch Half Ramp,Stroh-Halbrampe
+src:Thatch Half Stair Railing,Thatch Half Stair Railing,Stroh-Halbtreppengeländer
+src:Thatch Half Stair Railing Variant 2,Thatch Half Stair Railing Variant 2,Stroh-Halbtreppengeländer Variante 2
+src:Thatch Half Stairs,Thatch Half Stairs,Stroh-Halbtreppe
+src:Thatch Inverted Triangle Roof,Thatch Inverted Triangle Roof,Stroh-Dreiecksdach umgekehrt
+src:Thatch Inverted Triangle Roof Variant 2,Thatch Inverted Triangle Roof Variant 2,Stroh-Dreiecksdach umgekehrt Variante 2
+src:Thatch Pillar,Thatch Pillar,Strohsäule
+src:Thatch Railing,Thatch Railing,Strohgeländer
+src:Thatch Railing Variant 2,Thatch Railing Variant 2,Strohgeländer Variante 2
+src:Thatch Ramp,Thatch Ramp,Strohrampe
+src:Thatch Roof,Thatch Roof,Strohdach
+src:Thatch Roof Corner Inner,Thatch Roof Corner Inner,Stroh-Dachecke innen
+src:Thatch Roof Corner Inner Variant 2,Thatch Roof Corner Inner Variant 2,Stroh-Dachecke innen Variante 2
+src:Thatch Roof Corner Outer,Thatch Roof Corner Outer,Stroh-Dachecke außen
+src:Thatch Roof Corner Outer Variant 2,Thatch Roof Corner Outer Variant 2,Stroh-Dachecke außen Variante 2
+src:Thatch Roof End Left,Thatch Roof End Left,Stroh-Dachabschluss links
+src:Thatch Roof End Right,Thatch Roof End Right,Stroh-Dachabschluss rechts
+src:Thatch Roof Overhang,Thatch Roof Overhang,Stroh-Dachüberstand
+src:Thatch Roof Overhang Variant 2,Thatch Roof Overhang Variant 2,Stroh-Dachüberstand Variante 2
+src:Thatch Roof Variant 2,Thatch Roof Variant 2,Strohdach Variante 2
+src:Thatch Sloped Wall Left,Thatch Sloped Wall Left,Stroh-Schrägwand links
+src:Thatch Sloped Wall Right,Thatch Sloped Wall Right,Stroh-Schrägwand rechts
+src:Thatch Stair Railing,Thatch Stair Railing,Stroh-Treppengeländer
+src:Thatch Stairs,Thatch Stairs,Strohtreppe
+src:Thatch Timber Frame,Thatch Timber Frame,Strohfachwerk
+src:Thatch Triangle Ceiling,Thatch Triangle Ceiling,Stroh-Dreiecksdecke
+src:Thatch Triangle Foundation,Thatch Triangle Foundation,Stroh-Dreiecksfundament
+src:Thatch Triangle Roof,Thatch Triangle Roof,Stroh-Dreiecksdach
+src:Thatch Triangle Roof Variant 2,Thatch Triangle Roof Variant 2,Stroh-Dreiecksdach Variante 2
+src:Thatch Wall,Thatch Wall,Strohwand
+src:Thatch Wall Variant 2,Thatch Wall Variant 2,Strohwand Variante 2
+src:Thatch Window,Thatch Window,Strohfenster
+src:Thatch Window Wall,Thatch Window Wall,Stroh-Fensterwand
+src:Thatch Window Wall Variant 2,Thatch Window Wall Variant 2,Stroh-Fensterwand Variante 2
+src:Thatched Roof,Thatched Roof,Reetdach
+src:The code is created on first start.,The code is created on first start.,Der Code entsteht beim ersten Start.
+src:The full list with credits follows in the end credits.,The full list with credits follows in the end credits.,Vollständige Liste mit Namensnennungen folgt im Abspann.
+src:The host gives you the code; it is shown at the top right of their camp.,The host gives you the code; it is shown at the top right of their camp.,Den Code nennt dir der Gastgeber; er steht in seinem Lager oben rechts.
+src:The load-bearing floor of every house. Needs firm ground.,The load-bearing floor of every house. Needs firm ground.,Der tragende Boden jedes Hauses. Braucht festen Grund.
+src:The usual wooden gate.,The usual wooden gate.,Ein gewöhnliches Holztor.
+src:These pants are an indicator of carelessness and laziness. But they look stylish.,These pants are an indicator of carelessness and laziness. But they look stylish.,Diese Hose verrät Nachlässigkeit. Aber sie sieht gut aus.
+src:Third-person field of view,Third-person field of view,Sichtfeld Dritte Person
+"src:This bed may not be the most comfortable, but it serves as your respawn point.","This bed may not be the most comfortable, but it serves as your respawn point.","Nicht das bequemste Bett, aber hier wachst du nach dem Tod wieder auf."
+src:This ends the world for all players.,This ends the world for all players.,Die Welt endet damit für alle Mitspieler.
+src:This simple stone contraption can be used to grind resources into new substances.,This simple stone contraption can be used to grind resources into new substances.,"Ein schlichtes Steingerät, das Rohstoffe zu neuen Stoffen zerreibt."
+src:This thing can be built in an open field or used as a barricade around the base.,This thing can be built in an open field or used as a barricade around the base.,Steht frei im Feld oder als Sperre um dein Lager.
+"src:Three-metre fence with posts, snaps to the next section.","Three-metre fence with posts, snaps to the next section.","Drei Meter Zaun mit Pfosten, rastet am nächsten Stück ein."
+"src:Three-metre gate in the stone fence. When open, the pen counts as open.","Three-metre gate in the stone fence. When open, the pen counts as open.","Drei Meter breites Tor im Steinzaun. Steht es offen, gilt das Gehege als offen."
+"src:Three-metre gate. When open, the pen counts as open.","Three-metre gate. When open, the pen counts as open.","Drei Meter breites Tor. Steht es offen, gilt das Gehege als offen."
+"src:Three-metre stone fence with posts, snaps to the next section.","Three-metre stone fence with posts, snaps to the next section.","Drei Meter Steinzaun mit Pfosten, rastet am nächsten Stück ein."
+src:Timber Wall,Timber Wall,Fachwerkwand
+src:Timber wall from beams and boards.,Timber wall from beams and boards.,Fachwerkwand aus Balken und Brettern.
+src:Torch,Torch,Fackel
+src:Total: 0 coins,Total: 0 coins,Summe: 0 Münzen
+src:Total: {0} coins,Total: {0} coins,Summe: {0} Münzen
+src:Trader,Trader,Händler
+src:Trading with,Trading with,Handeln mit
+src:Triangle Ceiling,Triangle Ceiling,Dreiecksdecke
+src:Triangle Foundation,Triangle Foundation,Dreiecksfundament
+src:Triangle Stone Ceiling,Triangle Stone Ceiling,Stein-Dreiecksdecke
+src:Triangle Stone Foundation,Triangle Stone Foundation,Stein-Dreiecksfundament
+src:Uncommon /,Uncommon /,Ungewöhnlich /
+src:Unlimited,Unlimited,Unbegrenzt
+"src:Unreal Engine 5.8, Epic Games","Unreal Engine 5.8, Epic Games","Unreal Engine 5.8, Epic Games"
+src:Use,Use,Benutzen
+src:Use and menu,Use and menu,Benutzen und Menü
+src:Used for training and weapon damage testing.,Used for training and weapon damage testing.,Zum Üben und um den Schaden von Waffen zu prüfen.
+src:Used to decorate your house.,Used to decorate your house.,Schmückt dein Haus.
+src:VSync,VSync,VSync
+src:Vegetation,Vegetation,Vegetation
+src:Vernon Adams et al. · SIL Open Font License 1.1,Vernon Adams et al. · SIL Open Font License 1.1,Vernon Adams u. a. · SIL Open Font License 1.1
+"src:Vernon Adams et al., SIL Open Font License 1.1","Vernon Adams et al., SIL Open Font License 1.1","Vernon Adams u. a., SIL Open Font License 1.1"
+src:Very valuable building resource. This one is made of wood.,Very valuable building resource. This one is made of wood.,Wertvolles Baumaterial aus Holz.
+src:View distance,View distance,Sichtweite
+src:Voices,Voices,Stimmen
+src:Voices of players near you.,Voices of players near you.,Sprache der Mitspieler in deiner Nähe.
+src:Volume,Volume,Lautstärke
+src:Volume of all sounds.,Volume of all sounds.,Lautstärke aller Klänge.
+src:W A S D,W A S D,W A S D
+src:Wall Torch,Wall Torch,Wandfackel
+"src:Wall under a sloped roof, left side.","Wall under a sloped roof, left side.","Wand unter einem Schrägdach, linke Seite."
+"src:Wall under a sloped roof, right side.","Wall under a sloped roof, right side.","Wand unter einem Schrägdach, rechte Seite."
+"src:Water boiled in the pot, served in a cup. Quenches thirst without making you sick.","Water boiled in the pot, served in a cup. Quenches thirst without making you sick.","Im Topf abgekochtes Wasser, im Becher. Löscht den Durst, ohne krank zu machen."
+src:Waterskin,Waterskin,Wasserschlauch
+src:Waystation · buys and sells,Waystation · buys and sells,Wegstation · kauft und verkauft
+src:Weight {0} / {1} kg,Weight {0} / {1} kg,Gewicht {0} / {1} kg
+src:Weight – / – kg,Weight – / – kg,Gewicht – / – kg
+src:Well,Well,Brunnen
+src:Wheel: zoom · Drag: move · Double-click: marker,Wheel: zoom · Drag: move · Double-click: marker,Rad: zoomen · Ziehen: verschieben · Doppelklick: Marker
+"src:Who worked on Ash and under which licences its models, music and fonts are used. The list is read-only; Esc goes back.","Who worked on Ash and under which licences its models, music and fonts are used. The list is read-only; Esc goes back.","Wer an Ash mitgewirkt hat und unter welcher Lizenz Modelle, Musik und Schriften stehen. Die Liste ist nur zum Lesen; Esc führt zurück."
+"src:Wind, animals, water and other sounds of the world.","Wind, animals, water and other sounds of the world.","Wind, Tiere, Wasser und andere Klänge der Welt."
+src:Window,Window,Fenster
+src:Window Frame,Window Frame,Fensterrahmen
+src:Window mode,Window mode,Fenstermodus
+src:Windows and keys,Windows and keys,Fenster und Tasten
+src:Wood,Wood,Holz
+src:Wooden Angled Floor,Wooden Angled Floor,Holz-Schrägboden
+src:Wooden Angled Foundation,Wooden Angled Foundation,Holz-Schrägfundament
+src:Wooden Arched Door,Wooden Arched Door,Holz-Bogentür
+src:Wooden Arched Door Frame,Wooden Arched Door Frame,Holz-Bogentürrahmen
+src:Wooden Arched Window Wall,Wooden Arched Window Wall,Holz-Bogenfensterwand
+src:Wooden Beam 1 m,Wooden Beam 1 m,Holzbalken 1 m
+src:Wooden Beam 2 m,Wooden Beam 2 m,Holzbalken 2 m
+src:Wooden Ceiling,Wooden Ceiling,Holzdecke
+src:Wooden Chair,Wooden Chair,Holzstuhl
+src:Wooden Club,Wooden Club,Holzkeule
+src:Wooden Door,Wooden Door,Holztür
+src:Wooden Door Frame,Wooden Door Frame,Holz-Türrahmen
+src:Wooden Double Ramp,Wooden Double Ramp,Holz-Doppelrampe
+src:Wooden Double Stair Railing,Wooden Double Stair Railing,Holz-Doppeltreppengeländer
+src:Wooden Double Stairs,Wooden Double Stairs,Holz-Doppeltreppe
+src:Wooden Fence,Wooden Fence,Holzzaun
+src:Wooden Fence Post,Wooden Fence Post,Holz-Zaunpfosten
+src:Wooden Floor,Wooden Floor,Holzboden
+src:Wooden Foundation,Wooden Foundation,Holzfundament
+src:Wooden Gate,Wooden Gate,Holztor
+src:Wooden Half Ramp,Wooden Half Ramp,Holz-Halbrampe
+src:Wooden Half Stair Railing,Wooden Half Stair Railing,Holz-Halbtreppengeländer
+src:Wooden Half Stairs,Wooden Half Stairs,Holz-Halbtreppe
+src:Wooden Half Wall,Wooden Half Wall,Holz-Halbwand
+src:Wooden Handle,Wooden Handle,Holzgriff
+src:Wooden Hat,Wooden Hat,Holzhut
+src:Wooden Inverted Triangle Roof,Wooden Inverted Triangle Roof,Holz-Dreiecksdach umgekehrt
+src:Wooden Large Window Wall,Wooden Large Window Wall,Holz-Großfensterwand
+src:Wooden Pillar,Wooden Pillar,Holzsäule
+src:Wooden Railing,Wooden Railing,Holzgeländer
+src:Wooden Ramp,Wooden Ramp,Holzrampe
+src:Wooden Roof,Wooden Roof,Holzdach
+src:Wooden Roof Corner Inner,Wooden Roof Corner Inner,Holz-Dachecke innen
+src:Wooden Roof Corner Outer,Wooden Roof Corner Outer,Holz-Dachecke außen
+src:Wooden Roof End Left,Wooden Roof End Left,Holz-Dachabschluss links
+src:Wooden Roof End Right,Wooden Roof End Right,Holz-Dachabschluss rechts
+src:Wooden Roof Overhang,Wooden Roof Overhang,Holz-Dachüberstand
+src:Wooden Spear,Wooden Spear,Holzspeer
+src:Wooden Stair Railing,Wooden Stair Railing,Holz-Treppengeländer
+src:Wooden Stairs,Wooden Stairs,Holztreppe
+src:Wooden Table,Wooden Table,Holztisch
+src:Wooden Timber Frame,Wooden Timber Frame,Holzfachwerk
+src:Wooden Triangle Roof,Wooden Triangle Roof,Holz-Dreiecksdach
+src:Wooden Wall,Wooden Wall,Holzwand
+src:Wooden Wall Edge,Wooden Wall Edge,Holz-Wandkante
+src:Wooden Wall Pillars,Wooden Wall Pillars,Holz-Wandpfeiler
+src:Wooden Window,Wooden Window,Holzfenster
+src:Wooden Window Frame,Wooden Window Frame,Holz-Fensterrahmen
+src:Wooden Window Shutter Left,Wooden Window Shutter Left,Holz-Fensterladen links
+src:Wooden Window Shutter Right,Wooden Window Shutter Right,Holz-Fensterladen rechts
+src:Wooden chicken coop. This is where eggs turn into chickens.,Wooden chicken coop. This is where eggs turn into chickens.,Hühnerstall aus Holz. Hier werden aus Eiern Hühner.
+"src:Wooden frame with cords. Hides are tanned into leather here; while tanning, the hide hangs in the frame.","Wooden frame with cords. Hides are tanned into leather here; while tanning, the hide hangs in the frame.",Holzrahmen mit Schnüren. Hier gerbst du Häute zu Leder; währenddessen hängt die Haut im Rahmen.
+src:Workbench,Workbench,Werkbank
+src:Working title · Slice 0.1,Working title · Slice 0.1,Arbeitstitel · Slice 0.1
+src:World,World,Welt
+src:World name,World name,Name der Welt
+src:World settings,World settings,Welt-Einstellungen
+src:Years of not-so-honest hard work has worn away these once pristine gloves.,Years of not-so-honest hard work has worn away these once pristine gloves.,Jahre nicht ganz ehrlicher Arbeit haben diese Handschuhe abgewetzt.
+src:You can build within reach of your own flag. Bedroll and campfire work anywhere.,You can build within reach of your own flag. Bedroll and campfire work anywhere.,Bauen geht im Umkreis deiner eigenen Fahne. Schlafrolle und Lagerfeuer gehen überall.
+src:You don't have enough coins for that.,You don't have enough coins for that.,Dafür reichen deine Münzen nicht.
+src:You last died here. Your belongings are still there.,You last died here. Your belongings are still there.,Hier bist du zuletzt gestorben. Deine Sachen liegen noch dort.
+src:You leave the world; the others play on.,You leave the world; the others play on.,Du verlässt die Welt; die anderen spielen weiter.
+"src:Your Steam friends are in the Steam overlay. If someone is playing Ash, join them there with “Join Game”; accept invitations to you there.","Your Steam friends are in the Steam overlay. If someone is playing Ash, join them there with “Join Game”; accept invitations to you there.","Deine Steam-Freunde siehst du im Steam-Overlay. Spielt jemand Ash, trittst du dort mit „Spiel beitreten“ bei; Einladungen an dich nimmst du dort an."
+src:Your best friend in the dark. Handmade. Gives light.,Your best friend in the dark. Handmade. Gives light.,"Dein bester Freund im Dunkeln. Von Hand gemacht, spendet Licht."
+src:Your code: {0},Your code: {0},Dein Code: {0}
+src:Your coins after: {0},Your coins after: {0},Deine Münzen danach: {0}
+src:Your coins after: –,Your coins after: –,Deine Münzen danach: –
+"src:Your flag. Within its radius the land is yours, and only there can you build. Bedroll and campfire work anywhere.","Your flag. Within its radius the land is yours, and only there can you build. Bedroll and campfire work anywhere.","Deine Fahne. In ihrem Umkreis gehört das Land dir, nur dort kannst du bauen. Schlafrolle und Lagerfeuer gehen überall."
+src:Your own marker. It stays after saving.,Your own marker. It stays after saving.,Dein eigener Marker. Er bleibt nach dem Speichern erhalten.
+src:Your world runs as a Steam session for up to four players. Friends join via Steam or through your invitation.,Your world runs as a Steam session for up to four players. Friends join via Steam or through your invitation.,Deine Welt läuft als Steam-Sitzung für bis zu vier Spieler. Freunde treten über Steam bei oder kommen über deine Einladung.
+src:and professions,and professions,und Berufe
+src:host only,host only,nur der Host
+src:in camp,in camp,im Lager
+src:in game,in game,im Spiel
+src:invited,invited,eingeladen
+src:minghau · CC BY 4.0,minghau · CC BY 4.0,minghau · CC BY 4.0
+src:no saved game,no saved game,kein Spielstand
+src:not ready yet,not ready yet,noch nicht bereit
+src:offline,offline,offline
+src:only,only,nur
+src:only in a bed or in the village,only in a bed or in the village,nur im Bett oder im Dorf
+src:playing Ash · full or private,playing Ash · full or private,spielt Ash · voll oder privat
+src:playing Ash · world open,playing Ash · world open,spielt Ash · Welt offen
+src:saved · {0},saved · {0},gespeichert · {0}
+src:to Chat,to Chat,zum Schreiben
+src:you are ready,you are ready,du bist bereit
+src:{0} · buys and sells,{0} · buys and sells,{0} · kauft und verkauft
+src:{0} · each {1},{0} · each {1},{0} · je {1}
+src:{price} coins,{price} coins,{price} Münzen
+src:−{price} coins,−{price} coins,−{price} Münzen
