@@ -1728,3 +1728,26 @@ if U10 == "survivor":
     meine.append(qi)
     kompilieren(qi)
     speichern()
+
+
+# ===================== Tagebuch-Belohnung nachgebessert (Prüfer lehnte ab, 09.11.) =====================
+# T_AshMenu_Siegelbild ist ein gemaltes Menübild (bräunlich, verwaschen) → klares HUD-Siegel T_AshUI_Siegel.
+# Grün kam aus W_RewardItem.AmountText (fest 0.98 G) → Gold A3.
+if U10 == "belohnung":
+    qi = pfad("W_QuestInformation")
+    bq = unreal.load_asset(qi)
+    gq = BT.get_graph(bq, "Set Reward Widgets")
+    z = 0
+    for ni in BT.get_node_infos(BT.find_nodes(gq, "")):
+        for p in ni.input_pins:
+            if "T_AshMenu_Siegelbild" in str(p.value):
+                BT.set_pin_value(p.pin_id, "/Game/Ash/UI/Style/Brushes/T_AshUI_Siegel.T_AshUI_Siegel")
+                z += 1
+    print(TAG, "Siegel", z)
+    ri = pfad("W_RewardItem")
+    unreal.load_asset(ri)
+    w_(ri, "AmountText").set_editor_property("color_and_opacity", unreal.SlateColor(specified_color=lin("#F0CF7A")))
+    for p in (qi, ri):
+        meine.append(p)
+        kompilieren(p)
+    speichern()
