@@ -920,3 +920,64 @@ if A3 == "reiter":
     meine.append(P_TAB)
     kompilieren(P_TAB)
     speichern()
+
+
+# ===================== Aufgabe 6: Inhalte und Kleinteile (Leitung 09.11.) =====================
+# Werte-Kasten (Name Cinzel 24, Zeilen Source Sans 15, Zahlen Oswald 15), Kasten endet über der Tastenzeile (lag darüber),
+# „Im Feuer“/„Fertig“ ohne Umbruch, Suchfelder wie Fächer, Brennstoff-Leiste wie Schieber-Spur. Kleinteile (Rezeptzeile, Gruppenkopf,
+# Rechtsklick-Menü, Tastenhilfe, Warteschlange, Zutaten, In der Nähe, Ziehbild) über a3_widget, aber OHNE Textumschreibung: Texte
+# kommen über die String-Tabelle (L2), unreal.Text würde den Übersetzungsschlüssel der Paket-Texte löschen.
+KLEINTEILE = ["W_CraftingListing", "W_AshCraftHeader", "W_Inventory_ItemOptions", "W_Inventory_ItemOptions_ActionButton",
+              "W_CraftingQueue", "W_CraftingRecipe", "W_NearbyLoot", "W_DragItem"]
+
+if A3 == "inhalte":
+    unreal.load_asset(P_INV)
+    stil(w_(P_INV, "AshValName"), font("F_AshCinzel", "SemiBold", 24, 60), lin("#E6C784"), upper=False)
+    for name, kl, par, _ in baum(P_INV):
+        if kl != "TextBlock" or not (par.startswith("AshRow")):
+            continue
+        if name.startswith("AshNum"):
+            stil(w_(P_INV, name), font("F_AshOswald", "Regular", 15), lin("#ECE4D2"), upper=False)
+        elif name.endswith("_L"):
+            stil(w_(P_INV, name), font("F_AshSourceSans", "Regular", 15), lin("#ECE4D2"), upper=False)
+    s = w_(P_INV, "AshValuesBox").get_editor_property("slot")
+    ld = s.get_editor_property("layout_data"); an = ld.get_editor_property("anchors")
+    an.set_editor_property("maximum", unreal.Vector2D(0.95, 0.86))
+    ld.set_editor_property("anchors", an); s.set_editor_property("layout_data", ld)
+    for bp, n in ((P_INV, "AshSearch"), (P_CRAFT, "AshCSearch")):
+        unreal.load_asset(bp)
+        w = w_(bp, n)
+        st = w.get_editor_property("widget_style")
+        for f in ("background_image_normal", "background_image_hovered", "background_image_focused", "background_image_read_only"):
+            st.set_editor_property(f, fach_brush())
+        w.set_editor_property("widget_style", st)
+    pr = f"{UI}/W_Refinery"
+    unreal.load_asset(pr)
+    for n in ("Text_Fuel_1", "Text_Fuel_4"):
+        w_(pr, n).set_editor_property("auto_wrap_text", False)
+    pf = w_(pr, "Progress_Fuel")
+    st = pf.get_editor_property("widget_style")
+    st.set_editor_property("background_image", brush(draw="ROUNDED_BOX", tint=lin("#000000", 0.45), outline=(1, lin("#C9963E", 0.45))))
+    pf.set_editor_property("widget_style", st)
+    meine += [P_INV, P_CRAFT, pr]
+    _alt_quelle = quelle_en_baum
+    quelle_en_baum = lambda n, p: 0   # Texte erst mit L2 (String-Tabelle)
+    for n in KLEINTEILE:
+        p = pfad(n)
+        if not eal.does_asset_exist(p):
+            print(TAG, "fehlt", p)
+            continue
+        unreal.load_asset(p)
+        a3_widget(n, p)
+        meine.append(p)
+    quelle_en_baum = _alt_quelle
+    ih = pfad("W_InputHelp")   # Tastenhilfe: kein Kasten je Hinweis, nur Schrift (Taste Oswald 13 hell, Text Source Sans 12 Nebentext)
+    unreal.load_asset(ih)
+    stil(w_(ih, "InputKey"), font("F_AshOswald", "Regular", 13), HELL, upper=False)
+    stil(w_(ih, "TextInput"), font("F_AshSourceSans", "Regular", 12), NEBEN, upper=False)
+    meine.append(ih)
+    unreal.load_asset(pfad("W_AshCraftHeader"))
+    stil(w_(pfad("W_AshCraftHeader"), "T"), font("F_AshOswald", "Regular", 13, 140), NEBEN)   # Gruppenkopf nach Plan
+    for p in dict.fromkeys(meine):
+        kompilieren(p)
+    speichern()
