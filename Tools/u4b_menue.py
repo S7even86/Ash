@@ -8146,3 +8146,29 @@ if ABSCHNITT == "inv_name_einmal":
     meine.append(bp)
     kompilieren(bp)
     speichern()
+
+
+# ===================== Überfahren-Rand war dauerhaft an (Leitung 09.11.) =====================
+# Ein Image mit DrawAs RoundedBox zeichnet seinen Outline-Rand in UE 5.8 auch bei RenderOpacity 0 (Probe im Play: Rand ausgeblendet
+# -> grelle Ränder an Fächern und Knöpfen weg). Darum schaltet der Hover-Baustein den Rand zusätzlich über die Sichtbarkeit.
+HOVER_EG2 = """(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (bind knopf (Widget|GetParent (Widget|GetParent self)))
+  (bind ziel (select (or (Widget|IsHovered knopf) (Widget|HasKeyboardFocus knopf)) 1.0 0.0))
+  (if (!= (Variables|Default|GetAlpha) ziel)
+    (Variables|Default|SetAlpha (Math|Interpolation|FInterptoConstant (Variables|Default|GetAlpha) ziel InDeltaTime 6.666667))
+    (Widget|SetRenderOpacity (Variables|WBP_AshButtonHover|GetSchein) (Variables|Default|GetAlpha))
+    (Widget|SetRenderOpacity (Variables|WBP_AshButtonHover|GetRand) (Variables|Default|GetAlpha))
+    (if (> (Variables|Default|GetAlpha) 0.5)
+      (Widget|SetVisibility (Variables|WBP_AshButtonHover|GetRand) "HitTestInvisible")
+      (else
+        (Widget|SetVisibility (Variables|WBP_AshButtonHover|GetRand) "Collapsed")))))"""
+
+if ABSCHNITT == "hover_sicht":
+    b = unreal.load_asset(P_HOVER)
+    vis(w_(P_HOVER, "Rand"), "COLLAPSED")
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    schreiben(eg, HOVER_EG2)
+    meine.append(P_HOVER)
+    kompilieren(P_HOVER)
+    speichern()

@@ -298,6 +298,12 @@ if A3 == "faecher":
     image(w_(P_SLOT, "AshSlotBg"), fach_brush())
     stil(w_(P_SLOT, "AmountText"), font("F_AshSourceSans", "SemiBold", 12), lin("#ECE4D2"), upper=False, shadow=SCHATTEN)  # wie FachMenge im Händler
     w_(P_SLOT, "SlotNumber").set_editor_property("color_and_opacity", unreal.SlateColor(specified_color=NEBEN))
+    # Maus: Rand 2 px + Schein wie die Knöpfe (WBP_AshButtonHover prüft IsHovered von SizeBox_34 = ganzes Fach), über dem Grund
+    hv = add(P_SLOT, f"{bp_pfad(P_HOVER)}_C", "AshSlotHover", "Overlay_125", 1)
+    vis(hv, "HIT_TEST_INVISIBLE")
+    slot(hv, h="FILL", v="FILL")
+    # gewählt (AshPick, C1): Rand 2 px #F0CF7A statt Paket-Rand
+    image(w_(P_SLOT, "AshPick"), brush(draw="ROUNDED_BOX", tint=lin("#000000", 0.0), outline=(2, HELL)))
     unreal.load_asset(P_FEUERFACH)
     w_(P_FEUERFACH, "Rahmen").set_editor_property("background", fach_brush())
     meine += [P_SLOT, P_FEUERFACH]
