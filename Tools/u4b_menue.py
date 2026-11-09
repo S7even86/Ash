@@ -8120,3 +8120,29 @@ if ABSCHNITT == "klaenge":
     for p in dict.fromkeys(meine):
         kompilieren(p)
     speichern()
+
+
+# ===================== Editor-Hänger: Rucksack-Name nur einmal von Steam holen (Abbild 09.11. 08:11) =====================
+# Der Haupt-Thread hing in steamclient64 (SleepConditionVariableSRW), gerufen aus AdvancedSteamSessions über EigenerNameK, das
+# AshValues bei jeder Aktualisierung des offenen Rucksacks aufruft. Jetzt fragt EigenerNameK Steam einmal und merkt sich den Namen.
+INV_NAME2 = """(fn EigenerNameK ()
+  (if (== (Utilities|String|Len (Variables|Default|GetAshEigenerName)) 0)
+    (bind id (Online|AdvancedFriends|SteamAPI|GetLocalSteamIDFromSteam))
+    (if (Online|AdvancedSessions|PlayerInfo|PlayerID|IsValidUniqueNetID id)
+      (Variables|Default|SetAshEigenerName (Online|AdvancedFriends|SteamAPI|GetSteamPersonaName id))
+      (else
+        (Variables|Default|SetAshEigenerName (Utilities|Platform|GetPlatformUserName)))))
+  (bind e (Variables|Default|GetAshEigenerName))
+  (return e))"""
+
+if ABSCHNITT == "inv_name_einmal":
+    bp = "/Game/Ash/UI/W_Inventory"
+    variable(bp, "AshEigenerName", "string")
+    b = unreal.load_asset(bp)
+    BT.compile_blueprint(b, True)
+    leeren(BT.get_graph(b, "EigenerNameK"))
+    schreiben(BT.get_graph(b, "EigenerNameK"), INV_NAME2)
+    print(TAG, "EigenerNameK", BT.read_graph_dsl(BT.get_graph(b, "EigenerNameK")))
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
