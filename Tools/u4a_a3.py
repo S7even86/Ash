@@ -867,3 +867,56 @@ if A3 == "titel_oeffnen":
     for p in (P_INV, P_CRAFT, pr):
         kompilieren(p)
     speichern()
+
+
+# ===================== Aufgabe 5: Reiter im Fenster-Ring (Leitung 09.11.) =====================
+# W_MenuSwitchButton wie die Reiter der Einstellungen (§3a „Reiter“): Cinzel SemiBold 16, Sperrung 120, Großbuchstaben, sonst #8D887E,
+# Maus #D8CFBE, aktiv #F0CF7A; kein Größensprung mehr (vorher 20/12). Statt des Goldstrichs Image_84 eine Raute 8 × 8 px (45°) unter dem
+# aktiven Reiter. Paket-Klänge (WAV_UI_Click_02 beim Überfahren und Wechsel, Click_01 beim Klick) durch Ash-Klänge ersetzt; der Wechsel
+# klingt über AshTabStep/Klick; beim Wechsel kommt zusätzlich der leise Überfahren-Klang (ponytail: Wechsel-Zweig nicht getrennt).
+P_TAB = f"{UI}/W_MenuSwitchButton"
+TAB_AKTIV = """(fn AshActive (On)
+  (bind t (Variables|W_MenuSwitchButton|GetTextBlock_26))
+  (bind r (Variables|W_MenuSwitchButton|GetImage_84))
+  (Appearance|SetFontSize t 16.0)
+  (if On
+    (Class|Text|SetColorandOpacity :self t :ColorAndOpacity "(SpecifiedColor=(R=0.871367,G=0.623960,B=0.194618,A=1.000000),ColorUseRule=UseColor_Specified)")
+    (Widget|SetRenderOpacity r 1.0)
+    (else
+      (if (Widget|IsHovered self)
+        (Class|Text|SetColorandOpacity :self t :ColorAndOpacity "(SpecifiedColor=(R=0.686685,G=0.623960,B=0.508881,A=1.000000),ColorUseRule=UseColor_Specified)")
+        (else
+          (Class|Text|SetColorandOpacity :self t :ColorAndOpacity "(SpecifiedColor=(R=0.266356,G=0.246201,B=0.208637,A=1.000000),ColorUseRule=UseColor_Specified)")))
+      (Widget|SetRenderOpacity r 0.0))))"""
+
+if A3 == "reiter":
+    b = unreal.load_asset(P_TAB)
+    stil(w_(P_TAB, "TextBlock_26"), font("F_AshCinzel", "SemiBold", 16, 120), lin("#8D887E"))
+    r = w_(P_TAB, "Image_84")
+    image(r, brush(size=(8, 8), draw="IMAGE", tint=HELL))
+    r.set_editor_property("color_and_opacity", lin("#FFFFFF"))   # alte Strichfarbe (Messing) färbte die Raute orange
+    sl = r.get_editor_property("slot")
+    sl.set_editor_property("horizontal_alignment", unreal.HorizontalAlignment.H_ALIGN_CENTER)
+    sl.set_editor_property("padding", unreal.Margin(0, 4, 0, 0))
+    drehen(r, 45.0)
+    leeren(BT.get_graph(b, "AshActive"))
+    schreiben(BT.get_graph(b, "AshActive"), TAB_AKTIV)
+    neu = {"/Game/Ash/Shared/BaseAssets/Audio/Sounds/UI/WAV_UI_Click_02.WAV_UI_Click_02": None,
+           "/Game/Ash/Shared/BaseAssets/Audio/Sounds/Effects/WAV_UI_Click_01.WAV_UI_Click_01": TON["Tab"]}
+    n = 0
+    for gn in ("EventGraph", "OnMouseButtonDown"):
+        for ni in BT.get_node_infos(BT.find_nodes(BT.get_graph(b, gn), "")):
+            if not str(ni.type_id).endswith("Audio|PlaySound2D"):
+                continue
+            s = next(p for p in ni.input_pins if str(p.name) == "Sound")
+            if str(s.value) in neu:
+                ziel = neu[str(s.value)] or TON["Hover"]   # Click_02 (Überfahren und Wechsel) -> leiser Überfahren-Klang
+                BT.set_pin_value(s.pin_id, ziel)
+                for x in ni.input_pins:
+                    if str(x.name) in ("VolumeMultiplier", "PitchMultiplier"):
+                        BT.set_pin_value(x.pin_id, "1.0")
+                n += 1
+    print(TAG, "Klänge ersetzt", n)
+    meine.append(P_TAB)
+    kompilieren(P_TAB)
+    speichern()
