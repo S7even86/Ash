@@ -149,7 +149,12 @@ def kopf_tick(welten):
     face = gesicht(st["pawn"]) or st["face"]     # UMPS kann die Gesichts-Komponente neu anlegen → je Tick neu auflösen
     st["face"] = face
     if dt < 0.05 and st.get("kopf_gesetzt") != i:
-        face.set_skeletal_mesh_asset(unreal.load_asset(KOEPFE[i][1]))
+        ziel = unreal.load_asset(KOEPFE[i][1])
+        if face.get_skeletal_mesh_asset() != ziel:              # gleiches Mesh nicht neu setzen (Neu-Setzen ließ den Kopf verschwinden, 09.11.)
+            anim_cls = face.get_anim_class()
+            face.set_skeletal_mesh_asset(ziel)
+            if anim_cls:
+                face.set_anim_instance_class(anim_cls)           # Gesichts-ABP neu starten (Copy Pose vom Körper)
         st["kopf_gesetzt"] = i
     elif dt >= 1.5 and st.get("kopf_geknipst") != i:       # genau ein Bild je Kopf (09.11.: Zeitfenster traf zwei Ticks)
         unreal.SystemLibrary.execute_console_command(welten[0], "HighResShot 1920x1080")
@@ -192,9 +197,9 @@ def tick_innen(dt):
             for w in welten:
                 for ch in unreal.GameplayStatics.get_all_actors_of_class(w, cls):
                     if ch.is_locally_controlled():
-                        for fn in ("Set ViewMode", "SERVER Set ViewMode"):   # Namen aus der Namenstabelle des Blueprints (09.11.)
+                        for fn, args in (("Set ViewMode", (False, True)), ("SERVER Set ViewMode", (False,))):   # Namen aus der Namenstabelle (09.11.); Set ViewMode(First Person, Force) schaltet Kamera UND Kopfteile
                             try:
-                                ch.call_method(fn, args=(False,))
+                                ch.call_method(fn, args=args)
                                 print(f"{TAG} Schulter-Sicht über „{fn}“ gesetzt")
                                 break
                             except Exception as e:  # noqa: BLE001
