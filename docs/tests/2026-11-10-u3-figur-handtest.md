@@ -1,9 +1,8 @@
 # Handtest: U5 u3 – MH_Ash_M ist die Spielfigur (10.11.2026)
 
 Gebaut im Chat „U5-Figur“ (09.11. 21:12–23:29) auf UMPS in `H:\ASH`, Testkarte `L_AshTests`. Skript-Prüfungen grün: `u5_u3_check_figur.py`
-(Schritte 01, 03, 03b, 04), `u5_u3_check_haar.py` (Schritt 6). Noch nicht gelaufen: Schritt 7 (Koop) und Schritt 8 (Spiegel-Ecke) – Punkte 9–12
-sind Platzhalter, bis die Bilder da sind. Was hier steht, hat außer dem Überwacher noch kein Mensch gesehen.
-Urteile: passt / falsch / später. Interaktive Seite: `docs/tests/seiten/2026-11-10-u3-figur-handtest.html` (noch nicht veröffentlicht).
+(Schritte 01, 03, 03b, 04), `u5_u3_check_haar.py` (Schritt 6). Schritt 7 (Koop) und 8 (Spiegel-Ecke) sind gelaufen (10.11. nachts): Koop 7a grün, Gast-Bild zeigt den Wirt ohne Haar (offen, STAND Frage 10); Spiegel-Ecke mit drei Kameras liefert die Nahbilder. Was hier steht, hat außer dem Überwacher noch kein Mensch gesehen.
+Urteile: passt / falsch / später. Interaktive Seite: https://claude.ai/artifact/86rytUD8fBTUBrAfeDVZxr (veröffentlicht 10.11. 00:55, Urteile in der Sammlung `handtest`; Quelle `docs/tests/seiten/2026-11-10-u3-figur-handtest.html`).
 
 Spielnamen englisch (Gegenstände, Menüpunkte), Text Deutsch. Werkzeuge liegen im Inventar auf den Plätzen 10 und 11 (Hotbar), die Spiegel-Ecke steht im
 Hof „Character“ der Testkarte (Schritt 8).
