@@ -1,7 +1,7 @@
 Key,SourceString,de,argumente,widget,fundstellen
 coop.world_info,Players {0} / {1} · Ping {2} ms,Spieler {0} / {1} · Ping {2} ms,"{0} Spieler, {1} Höchstzahl, {2} Ping",WBP_AshWorldRow,Tools/u4b_menue.py:2824
-coop.your_code,Your code: {0},Dein Code: {0},{0} Einladungscode,WBP_AshCoop,Tools/u4b_menue.py:4866
-fire.fuel_left,Fuel · burns for {0}:{1},Brennstoff · brennt noch {0}:{1},"{0} Minuten, {1} Sekunden zweistellig",W_Refinery,Tools/u4b_menue.py:7394
+coop.your_code,Your code: {0},Dein Code: {0},{0} Einladungscode,WBP_AshCoop,Tools/u4b_menue.py:4869
+fire.fuel_left,Fuel · burns for {0}:{1},Brennstoff · brennt noch {0}:{1},"{0} Minuten, {1} Sekunden zweistellig",W_Refinery,Tools/u4b_menue.py:7397
 game.new_quest_quest_has_been,"New Quest - {quest}, has been added",Neue Quest: {quest},wie im Text,BPC_MissionComponent,
 help.page,Page {0} of {1},Seite {0} von {1},"{0} Seite, {1} Seitenzahl",WBP_AshHelpWindow,Tools/u4b_menue.py:2028
 hud.attack_wear_wear,Attack Wear: {wear},Abnutzung je Angriff: {wear},wie im Text,W_ItemInfo_RangeWeapon,
@@ -9,17 +9,29 @@ hud.default_recoil_vertical_ud_side,Default Recoil: {vertical} UD | {side} LR,R�
 hud.give_item_amount_items,"GIVE ITEM
 ({amount}) Items","GEGENSTAND GEBEN
 ({amount}) Stück",wie im Text,W_InputInfo,
-lobby.code,Code {0},Code {0},{0} Einladungscode,WBP_AshLager,Tools/u4b_menue.py:4553
-lobby.departing,Departing in {0},Aufbruch in {0},{0} Countdown,WBP_AshLager,Tools/u4b_menue.py:4572
-lobby.kick_ask,Remove “{0}” from the camp?,„{0}“ aus dem Lager entfernen?,{0} Spielername,WBP_AshLager,Tools/u4b_menue.py:5457
+lobby.code,Code {0},Code {0},{0} Einladungscode,WBP_AshLager,Tools/u4b_menue.py:4556
+lobby.departing,Departing in {0},Aufbruch in {0},{0} Countdown,WBP_AshLager,Tools/u4b_menue.py:4575
+lobby.kick_ask,Remove “{0}” from the camp?,„{0}“ aus dem Lager entfernen?,{0} Spielername,WBP_AshLager,Tools/u4b_menue.py:5460
+map.pin_kind_dist,{0} · {1} m,{0} · {1} m,"{0} Art des Markers (über src:), {1} Abstand",W_Bigmap,Tools/u4b_menue.py fn SeiteK
 pause.group_count,Group · {0} of 4,Gruppe · {0} von 4,{0} Spielerzahl,WBP_AshPauseMenu,Tools/u4b_menue.py:1703; Tools/u4b_menue.py:3876
+pause.last_at,last {0},zuletzt {0},{0} Datum ohne „heute“ (DatumP),WBP_AshPauseMenu,Tools/u4b_menue.py fn ZuletztP
 pause.row_host,Host · {0},Host · {0},{0} Zustand des Mitspielers,WBP_AshPauseMenu,Tools/u4b_menue.py:3847
 pause.saved_at,saved · {0},gespeichert · {0},{0} Uhrzeit (AsTime),WBP_AshPauseMenu,Tools/u4b_menue.py:1746; Tools/u4b_menue.py:3908
+save.date,{0}.{1}.{2} {3},{0}.{1}.{2} {3},"{0} Tag, {1} Monat, {2} Jahr, {3} Uhrzeit",Spielstand-Helfer,Tools/u4b_menue.py fn Datum
+save.day,Day {0},Tag {0},{0} Tag,Spielstand-Helfer,Tools/u4b_menue.py fn TagUhr
+save.day_time,Day {0} · {1},Tag {0} · {1},"{0} Tag, {1} Uhrzeit (UhrText)",Spielstand-Helfer,Tools/u4b_menue.py fn TagUhr
+save.day_time_comma,"Day {0}, {1}","Tag {0}, {1}","{0} Tag, {1} Uhrzeit (UhrText); Komma = true",Spielstand-Helfer,Tools/u4b_menue.py fn TagUhr
+save.duration_hm,{0} h {1} min,{0} h {1} min,"{0} Stunden, {1} Minuten",Spielstand-Helfer,Tools/u4b_menue.py fn Dauer
+save.duration_m,{0} min,{0} min,{0} Minuten,Spielstand-Helfer,Tools/u4b_menue.py fn Dauer
+save.row,{0} · {1},{0} · {1},"{0} Weltname oder Tag/Uhrzeit, {1} Ort oder Tag/Uhrzeit (alle als Text)",Spielstand-Helfer,Tools/u4b_menue.py fn StandZeile
+save.today,today {0},heute {0},{0} Uhrzeit h:mm,Spielstand-Helfer,Tools/u4b_menue.py fn Datum
+save.yesterday,yesterday {0},gestern {0},{0} Uhrzeit h:mm,Spielstand-Helfer,Tools/u4b_menue.py fn Datum
 settings.default,Default: {0},Standard: {0},{0} Standardwert (Text der Wahl),WBP_AshSettings,Tools/u4b_menue.py:2526
-shop.amount_each,{0} · each {1},{0} · je {1},"{0} Anzahl, {1} Stückzahl je Posten",W_Shop_Item,Tools/u4b_menue.py:7819
-shop.coins_after,Your coins after: {0},Deine Münzen danach: {0},{0} Münzen nach dem Handel,W_Shop,Tools/u4b_menue.py:6148; Tools/u4b_menue.py:6718
+shop.amount_each,{0} · each {1},{0} · je {1},"{0} Anzahl, {1} Stückzahl je Posten",W_Shop_Item,Tools/u4b_menue.py:7822
+shop.coins_after,Your coins after: {0},Deine Münzen danach: {0},{0} Münzen nach dem Handel,W_Shop,Tools/u4b_menue.py:6151; Tools/u4b_menue.py:6721
+shop.item_each,{0} (each {1}),{0} (je {1}),"{0} Gegenstandsname (über src:), {1} Stückzahl",W_Shop_Item,Tools/u4b_menue.py fn PostenAnzeigeK
 shop.price_coins,{price} coins,{price} Münzen,wie im Text,"?, W_Shop_Item",Tools/u4b_menue.py:3172; Tools/u4b_menue.py:6411; Tools/u4b_menue.py:6412; Tools/u4b_menue.py:6424; Tools/u4b_menue.py:6425
 shop.price_coins_2,−{price} coins,−{price} Münzen,wie im Text,W_Shop_Item,Tools/u4b_menue.py:6412; Tools/u4b_menue.py:6425
-shop.total,Total: {0} coins,Summe: {0} Münzen,{0} Betrag mit Vorzeichen,W_Shop,Tools/u4b_menue.py:6147; Tools/u4b_menue.py:6717
-shop.trader_place,{0} · buys and sells,{0} · kauft und verkauft,{0} Ort des Händlers,W_Shop,Tools/u4b_menue.py:6197
-shop.weight,Weight {0} / {1} kg,Gewicht {0} / {1} kg,"{0} Last, {1} Traglast",W_Shop,Tools/u4b_menue.py:6486; Tools/u4b_menue.py:6720; Tools/u4b_menue.py:7187
+shop.total,Total: {0} coins,Summe: {0} Münzen,{0} Betrag mit Vorzeichen,W_Shop,Tools/u4b_menue.py:6150; Tools/u4b_menue.py:6720
+shop.trader_place,{0} · buys and sells,{0} · kauft und verkauft,{0} Ort des Händlers,W_Shop,Tools/u4b_menue.py:6200
+shop.weight,Weight {0} / {1} kg,Gewicht {0} / {1} kg,"{0} Last, {1} Traglast",W_Shop,Tools/u4b_menue.py:6723; Tools/u4b_menue.py:7190; Tools/u4b_menue.py:6489

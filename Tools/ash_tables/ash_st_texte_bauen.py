@@ -100,26 +100,52 @@ BAUM = {
  "WBP_AshWorldRow": [("full", "voll")],
 }
 # Format-Texte (FText-Format) für die Stellen „ToText(String) mit festem Text“ in u4_graph_texte.csv
-FORMATE = [  # Key, EN, DE, Argumente, Widget, Zeilen in u4b_menue.py
- ("pause.group_count", "Group · {0} of 4", "Gruppe · {0} von 4", "{0} Spielerzahl", "WBP_AshPauseMenu", [1703, 3876]),
- ("pause.saved_at", "saved · {0}", "gespeichert · {0}", "{0} Uhrzeit (AsTime)", "WBP_AshPauseMenu", [1746, 3908]),
- ("pause.row_host", "Host · {0}", "Host · {0}", "{0} Zustand des Mitspielers", "WBP_AshPauseMenu", [3847]),
- ("lobby.code", "Code {0}", "Code {0}", "{0} Einladungscode", "WBP_AshLager", [4553]),
- ("lobby.departing", "Departing in {0}", "Aufbruch in {0}", "{0} Countdown", "WBP_AshLager", [4572]),
- ("lobby.kick_ask", "Remove “{0}” from the camp?", "„{0}“ aus dem Lager entfernen?", "{0} Spielername", "WBP_AshLager", [5457]),
- ("help.page", "Page {0} of {1}", "Seite {0} von {1}", "{0} Seite, {1} Seitenzahl", "WBP_AshHelpWindow", [2028]),
- ("settings.default", "Default: {0}", "Standard: {0}", "{0} Standardwert (Text der Wahl)", "WBP_AshSettings", [2526]),
+FORMATE = [  # Key, EN, DE, Argumente, Widget, Bruchstück der Append-Kette in u4_graph_texte.csv bzw. „fn:<Hilfsfunktion>“
+ ("pause.group_count", "Group · {0} of 4", "Gruppe · {0} von 4", "{0} Spielerzahl", "WBP_AshPauseMenu", "Gruppe · "),
+ ("pause.saved_at", "saved · {0}", "gespeichert · {0}", "{0} Uhrzeit (AsTime)", "WBP_AshPauseMenu", "gespeichert · "),
+ ("pause.row_host", "Host · {0}", "Host · {0}", "{0} Zustand des Mitspielers", "WBP_AshPauseMenu", "Host · "),
+ ("lobby.code", "Code {0}", "Code {0}", "{0} Einladungscode", "WBP_AshLager", "Code "),
+ ("lobby.departing", "Departing in {0}", "Aufbruch in {0}", "{0} Countdown", "WBP_AshLager", "Aufbruch in "),
+ ("lobby.kick_ask", "Remove “{0}” from the camp?", "„{0}“ aus dem Lager entfernen?", "{0} Spielername", "WBP_AshLager", "“ aus dem Lager entfernen?"),
+ ("help.page", "Page {0} of {1}", "Seite {0} von {1}", "{0} Seite, {1} Seitenzahl", "WBP_AshHelpWindow", "Seite "),
+ ("settings.default", "Default: {0}", "Standard: {0}", "{0} Standardwert (Text der Wahl)", "WBP_AshSettings", "Standard: "),
  ("coop.world_info", "Players {0} / {1} · Ping {2} ms", "Spieler {0} / {1} · Ping {2} ms", "{0} Spieler, {1} Höchstzahl, {2} Ping",
-  "WBP_AshWorldRow", [2824]),
- ("coop.your_code", "Your code: {0}", "Dein Code: {0}", "{0} Einladungscode", "WBP_AshCoop", [4866]),
+  "WBP_AshWorldRow", "Spieler "),
+ ("coop.your_code", "Your code: {0}", "Dein Code: {0}", "{0} Einladungscode", "WBP_AshCoop", "Dein Code: "),
  ("fire.fuel_left", "Fuel · burns for {0}:{1}", "Brennstoff · brennt noch {0}:{1}", "{0} Minuten, {1} Sekunden zweistellig",
-  "W_Refinery", [7394]),
- ("shop.total", "Total: {0} coins", "Summe: {0} Münzen", "{0} Betrag mit Vorzeichen", "W_Shop", [6147, 6717]),
- ("shop.coins_after", "Your coins after: {0}", "Deine Münzen danach: {0}", "{0} Münzen nach dem Handel", "W_Shop", [6148, 6718]),
- ("shop.trader_place", "{0} · buys and sells", "{0} · kauft und verkauft", "{0} Ort des Händlers", "W_Shop", [6197]),
- ("shop.weight", "Weight {0} / {1} kg", "Gewicht {0} / {1} kg", "{0} Last, {1} Traglast", "W_Shop", [6486, 6720, 7187]),
- ("shop.amount_each", "{0} · each {1}", "{0} · je {1}", "{0} Anzahl, {1} Stückzahl je Posten", "W_Shop_Item", [7819]),
+  "W_Refinery", "Brennstoff · brennt noch "),
+ ("shop.total", "Total: {0} coins", "Summe: {0} Münzen", "{0} Betrag mit Vorzeichen", "W_Shop", "Summe: "),
+ ("shop.coins_after", "Your coins after: {0}", "Deine Münzen danach: {0}", "{0} Münzen nach dem Handel", "W_Shop", "Deine Münzen danach: "),
+ ("shop.trader_place", "{0} · buys and sells", "{0} · kauft und verkauft", "{0} Ort des Händlers", "W_Shop", " · kauft und verkauft"),
+ ("shop.weight", "Weight {0} / {1} kg", "Gewicht {0} / {1} kg", "{0} Last, {1} Traglast", "W_Shop", "Gewicht "),
+ ("shop.amount_each", "{0} · each {1}", "{0} · je {1}", "{0} Anzahl, {1} Stückzahl je Posten", "W_Shop_Item", " · je "),
+ # L2b (Leitung 09.11.): Laufzeit-Texte der Spielstand-, Pausen-, Karten- und Händler-Helfer
+ ("save.row", "{0} · {1}", "{0} · {1}", "{0} Weltname oder Tag/Uhrzeit, {1} Ort oder Tag/Uhrzeit (alle als Text)", "Spielstand-Helfer", "fn:StandZeile"),
+ ("save.day", "Day {0}", "Tag {0}", "{0} Tag", "Spielstand-Helfer", "fn:TagUhr"),
+ ("save.day_time", "Day {0} · {1}", "Tag {0} · {1}", "{0} Tag, {1} Uhrzeit (UhrText)", "Spielstand-Helfer", "fn:TagUhr"),
+ ("save.day_time_comma", "Day {0}, {1}", "Tag {0}, {1}", "{0} Tag, {1} Uhrzeit (UhrText); Komma = true", "Spielstand-Helfer", "fn:TagUhr"),
+ ("save.today", "today {0}", "heute {0}", "{0} Uhrzeit h:mm", "Spielstand-Helfer", "fn:Datum"),
+ ("save.yesterday", "yesterday {0}", "gestern {0}", "{0} Uhrzeit h:mm", "Spielstand-Helfer", "fn:Datum"),
+ ("save.date", "{0}.{1}.{2} {3}", "{0}.{1}.{2} {3}", "{0} Tag, {1} Monat, {2} Jahr, {3} Uhrzeit", "Spielstand-Helfer", "fn:Datum"),
+ ("save.duration_hm", "{0} h {1} min", "{0} h {1} min", "{0} Stunden, {1} Minuten", "Spielstand-Helfer", "fn:Dauer"),
+ ("save.duration_m", "{0} min", "{0} min", "{0} Minuten", "Spielstand-Helfer", "fn:Dauer"),
+ ("pause.last_at", "last {0}", "zuletzt {0}", "{0} Datum ohne „heute“ (DatumP)", "WBP_AshPauseMenu", "fn:ZuletztP"),
+ ("shop.item_each", "{0} (each {1})", "{0} (je {1})", "{0} Gegenstandsname (über src:), {1} Stückzahl", "W_Shop_Item", "fn:PostenAnzeigeK"),
+ ("map.pin_kind_dist", "{0} · {1} m", "{0} · {1} m", "{0} Art des Markers (über src:), {1} Abstand", "W_Bigmap", "fn:SeiteK"),
 ]
+# Feste Schlüssel für Rückgaben der Spielstand-Helfer (Art a), Key, EN, DE, Fundstelle
+HELFER_KEYS = [
+ ("save.place_aschtal", "Aschtal", "Aschtal", "fn OrtName: Ortsname, Englisch noch offen (S7even)"),
+ ("save.place_unknown", "unknown place", "unbekannter Ort", "fn OrtName"),
+]
+
+# Ash-Menüs vor Paket-Schlüsseln (Leitung 09.11.: „Einstellungen“ wurde über chat.configuration zu „Configuration“).
+# Widget -> Schlüssel aus ash_ui_strings.csv (Unterstrich → Punkt) bzw. vorhandene Ash-Schlüssel; stehen in der Ersatzliste ganz oben.
+VORRANG = {
+ "WBP_AshMainMenu": ["me.continue", "me.new", "me.load", "me.coop", "me.settings", "me.quit"],
+ "WBP_AshPauseMenu": ["me.resume", "me.journal", "me.map", "win.skills", "me.settings", "me.save", "me.load", "frame.help", "me.mainmenu", "me.quit"],
+ "WBP_AshCoop": ["host.players"],
+}
 
 
 def slug(t, n=5):
@@ -142,11 +168,13 @@ def lesen(p, **kw):
 def einst_listen():
     """EINST, EINST_N und Hilfslisten aus u4b_menue.py (nur reine Zuweisungen ausführen)."""
     src = open(U4B, encoding="utf-8").read()
-    ns, namen = {}, {"FOLGT", "SOFORT", "FOV", "PROZENT", "QUALI", "EMPF", "GRAFIK", "STEUER_TASTEN", "CCBY", "EINST", "EINST_N"}
+    ns, namen = {}, {"FOLGT", "SOFORT", "FOV", "PROZENT", "QUALI", "EMPF", "GRAFIK", "STEUER_TASTEN", "CCBY", "EINST", "EINST_N",
+                     "REITER", "HILFE_SEITEN", "KARTE_ARTEN"}
     for n in ast.parse(src).body:
-        if isinstance(n, ast.Assign) and len(n.targets) == 1 and getattr(n.targets[0], "id", "") in namen:
+        name = getattr(n.targets[0], "id", "") if isinstance(n, ast.Assign) and len(n.targets) == 1 else ""
+        if name in namen and name not in ns:   # erste Zuweisung gilt (REITER gibt es zweimal: Einstellungen, später Ring-Fenster)
             exec(compile(ast.Module([n], []), U4B, "exec"), ns)
-            ns.setdefault("_zeile", {})[n.targets[0].id] = n.lineno
+            ns.setdefault("_zeile", {})[name] = n.lineno
     return ns
 
 
@@ -200,6 +228,102 @@ def po_msgids():
     if not os.path.exists(PO):
         return set()
     return {m for m in re.findall(r'^msgid "((?:[^"\\]|\\.)*)"', open(PO, encoding="utf-8-sig").read(), re.M) if m}
+
+
+# L2b-Umsetzung je Graph-Stelle (Leitung 09.11.): a = MakeTextfromStringTable(Advanced) mit festem Key, b = Format Text (Key + Argumente),
+# c = Daten englisch, Anzeige MakeTextfromStringTable(ST, Concat("src:", x)), – = bleibt (Zahl, Zeichen, Name, leer)
+C_HINWEIS = 'MakeTextfromStringTable(ST_AshUI, Concat("src:", x)); Liste englisch laut ash_st_texte_daten.csv'
+MANUELL = [  # „ToText(String) aus Variable“: (Widget, Funktion, Suchmuster in der Zeile, Art, Key, Argumente, Hinweis)
+ ("WBP_AshBetrag", "SetzeK", "", "–", "", "", "Vorzeichen und Münzzahlen"),
+ ("WBP_AshCoop", "ZeilenAnlegen", "Weltname", "–", "", "", "Eingabe des Spielers"),
+ ("WBP_AshFeuerFach", "ZaehlenK", "", "–", "", "", "Anzahl"),
+ ("WBP_AshHelpWindow", "Zeigen", "GetTitelliste", "c", "src:<Titel>", "", C_HINWEIS + " (Titelliste)"),
+ ("WBP_AshHelpWindow", "Zeigen", "GetTextliste", "c", "src:<Text>", "", C_HINWEIS + " (Textliste)"),
+ ("WBP_AshMainMenu", "Weiterspielen", "StandDaten", "b", "save.row", "{0} Weltname (Text; „New Save Game“ → save.test_world), {1} TagUhr mit Komma",
+  "StandZeile gibt Text zurück (siehe Hilfsfunktionen); ToText entfällt"),
+ ("WBP_AshPauseMenu", "Speichern", "ToText(String) zl", "b", "pause.last_at", "{0} DatumP ohne „heute“", "ZuletztP gibt Text zurück; String-Replace „heute “ entfällt"),
+ ("WBP_AshSaveRow", "Setzen", "GetHerkunft", "c", "src:<Herkunft>", "", C_HINWEIS + " (gespeicherter Ort, siehe SpeicherOrtP)"),
+ ("WBP_AshSaveRow", "Setzen", "NeuDaten", "b", "save.row", "{0} TagUhr ohne Komma oder „–“, {1} OrtName", "StandZeile gibt Text zurück"),
+ ("WBP_AshSaveWindow", "Detail", "WKarte", "a", "save.place_aschtal | ui.proving_grounds | save.place_unknown", "", "OrtName gibt Text zurück"),
+ ("WBP_AshSaveWindow", "Detail", "WGespeichert", "b", "save.row", "{0} Datum (save.today / save.yesterday / save.date), {1} HerkunftText (src:)", ""),
+ ("WBP_AshSaveWindow", "Detail", "WSpielzeit", "b", "save.duration_hm | save.duration_m", "{0} Stunden, {1} Minuten", "Dauer gibt Text zurück; „–“ bleibt"),
+ ("WBP_AshSaveWindow", "Detail", "WGruppe", "–", "", "", "Spielernamen"),
+ ("WBP_AshSaveWindow", "Detail", "WFigur", "–", "", "", "Figurname"),
+ ("WBP_AshSaveWindow", "Detail", "Daten d", "b", "save.row", "wie WBP_AshSaveRow", "StandZeile gibt Text zurück"),
+ ("WBP_AshSettingRow", "Anzeigen", "WertText", "c", "src:<Wert>", "", C_HINWEIS + " (DWerte / NeuWerte)"),
+ ("WBP_AshSettingRow", "Setzen", "Kopf", "c", "src:<Label>", "", C_HINWEIS + " (DLabel / NeuLabel)"),
+ ("WBP_AshSettingRow", "Setzen", "Info", "c", "src:<Text>", "", C_HINWEIS + " (DText / NeuText)"),
+ ("WBP_AshSettings", "ReiterZeigen", "GetReiterNamen", "c", "src:<Reiter>", "", C_HINWEIS + " (ReiterNamen)"),
+ ("WBP_AshSettings", "Zeigen", "GetLabel", "c", "src:<Label>", "", C_HINWEIS + " (Label der Zeile)"),
+ ("WBP_AshSettings", "Zeigen", "GetErklaerung", "c", "src:<Text>", "", C_HINWEIS + " (Erklärung der Zeile)"),
+ ("W_Bigmap", "SeiteK", "GetGewName", "–", "", "", "Name des Markers (Ort oder Spieler)"),
+ ("W_Bigmap", "SeiteK", "GewText", "c", "src:<Kurztext>", "", C_HINWEIS + " (ART_TEXTE)"),   # vor GewArt: die Zeile enthält GetGewArtNr
+ ("W_Bigmap", "SeiteK", "GewArt", "b", "map.pin_kind_dist", "{0} ART_NAMEN englisch über src:, {1} Abstand gerundet", ""),
+ ("W_Bigmap", "TickK", "", "–", "", "", "Maßstab in m"),
+ ("W_ItemSlot", "", "", "–", "", "", "leer bzw. Hilfsausdruck im Skript"),
+ ("W_Shop", "", "", "–", "", "", "Zahlen, Vorzeichen, leerer Grund"),
+ ("W_Shop_Item", "PostenAnzeigeK", '" (je "', "b", "shop.item_each", "{0} Gegenstandsname über src:, {1} Stückzahl", ""),
+ ("W_Shop_Item", "PostenAnzeigeK", "ItemName", "c", "src:<Name>", "", C_HINWEIS + " (Gegenstandsname, alle 538 Namen vorhanden)"),
+ ("W_Shop_Item", "", "", "–", "", "", "Preis, Menge, leer"),
+]
+HELFER_UMSETZUNG = [  # Hilfsfunktionen, die heute Zeichenketten bauen: (Funktion, Suchmuster, Art, Key, Argumente, Hinweis)
+ ("StandZeile", 'Append " · "', "b", "save.row", "{0}/{1} wie oben", "Rückgabe Text statt String; „Testwelt“ → save.test_world"),
+ ("TagUhr", '"Tag "', "b", "save.day | save.day_time | save.day_time_comma", "{0} Tag, {1} UhrText", "Komma wählt den Key"),
+ ("Datum / DatumP", '"heute " / "gestern "', "b", "save.today | save.yesterday | save.date", "{0} Uhrzeit bzw. {0}.{1}.{2} {3}", ""),
+ ("Dauer", '" h " / " min"', "b", "save.duration_hm | save.duration_m", "{0} Stunden, {1} Minuten", "„–“ bleibt"),
+ ("OrtName", 'return "Aschtal"', "a", "save.place_aschtal | ui.proving_grounds | save.place_unknown", "", "Englisch für Aschtal offen (S7even)"),
+ ("HerkunftText", 'return "Autospeichern"', "c", "src:Autosave", "", "gespeicherter Ort über src:; alte Stände (Bett/Dorf/Autospeichern) haben eigene src:-Zeilen"),
+ ("SpeicherOrtP", 'SetOrtText "Bett" / "Dorf"', "c", "src:Bed | src:Village", "", "künftig englisch speichern: Bed, Village"),
+ ("ZuletztP", 'Append "zuletzt "', "b", "pause.last_at", "{0} DatumP-Text", ""),
+ ("BetragK", '" Münzen"', "–", "", "", "nur noch mit Kurz = true aufrufen; die Münzen stehen im Format shop.total"),
+]
+
+
+def umsetzung(graph, ersatz, format_zeilen):
+    """ash_st_texte_umsetzung.csv: je Graph-Stelle die Ziel-Umsetzung (a/b/c/–) mit Key und Argumenten."""
+    zeilen_text = open(U4B, encoding="utf-8").read().split("\n")
+    je_zeile = {}
+    for e in ersatz:
+        if e["fundstelle"].startswith("Tools/u4b_menue.py:"):
+            je_zeile.setdefault(int(e["fundstelle"].split(":")[1]), {})[e["heute"].strip()] = e["key"]
+    fmt_je_zeile = {z: k for k, zs in format_zeilen.items() for z in zs}
+    fmt = {f[0]: f for f in FORMATE}
+    out = []
+    for g in graph:
+        nr, z = int(g["zeile"]), zeilen_text[int(g["zeile"]) - 1]
+        m = re.search(r"SetText\(Text(?:Box)?\) \((?:\{\w+\}|Variables\|\w+\|Get|Class\|\w+\|Get)(\w+)", z)
+        ziel = f"SetText auf {m.group(1)}" if m else ("ZusatzSetzen" if "ZusatzSetzen" in z else "Ausdruck")
+        r = {"widget": g["widget"], "funktion": g["funktion"], "zeile": nr}
+        teile = [t for t in g["text"].split(" | ") if t]
+        if g["art"] == "ToText(String) aus Name":
+            r.update(knoten=f"{ziel} · ToText(String)", art="–", key="", argumente="", hinweis="Eigenname, bleibt")
+        elif g["art"] == "ToText(String) aus Variable":
+            treffer = [x for x in MANUELL if x[0] == g["widget"] and x[1] in ("", g["funktion"]) and x[2] in z]
+            assert treffer, (g["widget"], g["funktion"], nr)
+            _, _, muster, art, key, arg, hinw = treffer[0]
+            r.update(knoten=f"{ziel} · ToText(String)" + (f" · {muster}" if muster else ""), art=art, key=key, argumente=arg, hinweis=hinw)
+        else:
+            arten, keys, args = [], [], []
+            if nr in fmt_je_zeile:
+                k = fmt_je_zeile[nr]
+                arten.append("b"), keys.append(k), args.append(fmt[k][3])
+            for t in teile:
+                k = je_zeile.get(nr, {}).get(t.strip())
+                if k and k not in keys:
+                    arten.append("a"), keys.append(k)
+            assert keys, (g["widget"], nr, teile)
+            r.update(knoten=f"{ziel} · " + " / ".join(f'„{t}“' for t in teile), art="+".join(dict.fromkeys(arten)), key=" | ".join(keys),
+                     argumente="; ".join(args), hinweis="Append-Kette → Format Text" if "b" in arten else "Text-Pin → MakeTextfromStringTable(Advanced)")
+        out.append(r)
+    for fn, muster, art, key, arg, hinw in HELFER_UMSETZUNG:
+        out.append({"widget": "Spielstand-, Pause- und Händler-Helfer", "funktion": fn, "zeile": "", "knoten": muster, "art": art, "key": key,
+                    "argumente": arg, "hinweis": hinw})
+    with open(f"{HIER}/ash_st_texte_umsetzung.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["widget", "funktion", "knoten", "art", "key", "argumente", "zeile", "hinweis"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(out)
+    from collections import Counter
+    print(f"Umsetzung: {len(out)} Stellen {dict(Counter(r['art'] for r in out))}")
 
 
 def main():
@@ -268,11 +392,16 @@ def main():
                 mit_de(anhang.strip(), "settings", "WBP_AshSettings", "Daten DText (Anhang)", fund)
 
     # 2. Graph-Stellen: ganze Texte aus u4_graph_texte.csv (Bruchstücke → Formate unten)
-    format_zeilen = {z for f in FORMATE for z in f[5]}
+    graph = lesen(f"{HIER}/u4_graph_texte.csv")
+    format_zeilen = {}   # Key -> Zeilen in u4b_menue.py, über das Bruchstück gefunden (Zeilennummern wandern mit dem Skript)
+    for k, en, de, arg, w, frag in FORMATE:
+        format_zeilen[k] = [int(g["zeile"]) for g in graph if g["widget"] == w and frag in g["text"].split(" | ")]
+        assert format_zeilen[k] or frag.startswith("fn:"), f"Format {k}: Bruchstück „{frag}“ nicht in u4_graph_texte.csv"
+    alle_format_zeilen = {z for v in format_zeilen.values() for z in v}
     bruch = set()   # Bruchstücke der Append-Ketten (Leerzeichen am Rand, Anführungszeichen): gehen in die Formate
-    for g in lesen(f"{HIER}/u4_graph_texte.csv"):
+    for g in graph:
         for t in filter(None, g["text"].split(" | ")):
-            if int(g["zeile"]) in format_zeilen and (t != t.strip() or t.strip() in ("„",) or t.startswith("“")):
+            if int(g["zeile"]) in alle_format_zeilen and (t != t.strip() or t.strip() in ("„",) or t.startswith("“")):
                 bruch.add(t.strip())
                 continue
             mit_de(t.strip(), bereich(g["widget"]), g["widget"], f"Graph {g['funktion']}", f"{g['datei']}:{g['zeile']}")
@@ -334,12 +463,18 @@ def main():
             ersatz.append({"key": k, "heute": en, "widget": "DT_ItemData", "ort": f"Laufzeit-Suche AshT, Zeile {z['---']} Spalte Name",
                            "fundstelle": f'MakeTextfromStringTable("{ST_ID}", "{k}")'})
 
-    # 6. Formate
-    for k, en, de, arg, w, zeilen in FORMATE:
+    # 6. Formate und feste Schlüssel der Helfer
+    for k, en, de, arg, w, frag in FORMATE:
         tab[k] = {"Key": k, "SourceString": en, "de": de}
-        for nr in zeilen:
+        for nr in format_zeilen[k]:
             ersatz.append({"key": k, "heute": "Bruchstücke + ToText(String)", "widget": w, "ort": "Graph: Append-Kette → Format Text",
                            "fundstelle": f"Tools/u4b_menue.py:{nr}"})
+        if frag.startswith("fn:"):
+            ersatz.append({"key": k, "heute": "Bruchstücke + ToText(String)", "widget": w, "ort": f"Hilfsfunktion {frag[3:]} → Format Text",
+                           "fundstelle": f"Tools/u4b_menue.py fn {frag[3:]}"})
+    for k, en, de, fund in HELFER_KEYS:
+        tab[k] = {"Key": k, "SourceString": en, "de": de}
+        ersatz.append({"key": k, "heute": de, "widget": "Spielstand-Helfer", "ort": "Rückgabe der Hilfsfunktion", "fundstelle": fund})
 
     # 7. Designer-Texte (Baum) ohne Eintrag, aus dem Editor gelesen (Leitung 09.11.); nach den Formaten, damit kein Key überschrieben wird
     for w, paare in BAUM.items():
@@ -347,6 +482,122 @@ def main():
             k = schluessel(bereich(w), en, de)
             ersatz.append({"key": k, "heute": en if w in BAUM_EN else de, "widget": w, "ort": "Baum (Designer)",
                            "fundstelle": "H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json"})
+
+    # 8. Vorrang: Ash-Menüs vor Paket-Schlüsseln (stehen in der Ersatzliste ganz oben)
+    ash_rows = {z["Key"].replace("_", ".", 1).lower(): (z["en"].strip(), z["de"].strip()) for z in lesen(f"{HIER}/ash_ui_strings.csv")}
+    ash_rows["frame.help"] = ("Help", "Hilfe")   # Pausemenü „Hilfe“; frame.help gehört der Leitung, hier nur gleicher Text
+    vorrang = []
+    for w, keys in VORRANG.items():
+        for k in keys:
+            en, de = ash_rows[k]
+            if k == "frame.help":
+                k = "me.help"
+            assert k not in tab or (tab[k]["SourceString"], tab[k]["de"]) == (en, de), (k, tab.get(k), en, de)
+            fz = next((z for z in fremd if z["Key"] == k), None)
+            if fz:   # z. B. me.settings, von der Leitung schon angelegt: gleicher Text, Zeile bleibt fremd
+                assert (fz["SourceString"], fz["de"]) == (en, de), (k, fz, en, de)
+            else:
+                tab[k] = {"Key": k, "SourceString": en, "de": de}
+            nach_paar.setdefault((en, de), k)
+            vorrang.append({"key": k, "heute": de, "widget": w, "ort": "Vorrang: Ash-Menü vor Paket-Schlüssel",
+                            "fundstelle": "Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler"})
+
+    # 9. Daten-Arrays werden englisch, Anzeige über MakeTextfromStringTable(ST, Concat("src:", x)) (Art c, Leitung 09.11.):
+    #    jedes Label, jeder Wert und jeder Text braucht eine Zeile src:<EN>; Zahlen bleiben, bekommen aber auch eine Zeile (nie MISSING)
+    EN_DATEN = {"Ort": "Place", "Lager": "Camp", "Mitspieler": "Teammate", "Grab": "Grave", "Questziel": "Quest objective",
+                "Eigener Marker": "My marker", "Bett": "Bed", "Dorf": "Village", "Autospeichern": "Autosave",
+                "Über": "About", "Nur Freunde": "Friends only", "Tageslänge": "Day length",
+                "Wie viele Spieler die Welt höchstens hat.": "The most players the world can have.",
+                "An: nur Steam-Freunde sehen und betreten die Welt.": "On: only Steam friends can see and join the world.",
+                "Wie lange ein Tag in der Welt dauert.": "How long a day lasts in the world.", "Tab": "Tab",
+                "Anzeige im Spiel": "In-game display",   # nicht „HUD“: src:HUD ist schon der Reiter „Anzeige“
+                "Das Ziel deiner aktuellen Aufgabe.": "The goal of your current task.",
+                # Hilfeseiten (HILFE_SEITEN), Titel und Texte ohne Übersetzung in u4_texte
+                "Ducken, Liegen, Ausweichen": "Crouch, prone, dodge", "Angreifen": "Attacking", "In den Fenstern": "In the windows",
+                "Handeln": "Trading", "Zusammen spielen": "Playing together",
+                "W A S D laufen, Maus umsehen.\nShift halten: sprinten.\nLeertaste: springen.":
+                    "W A S D to move, mouse to look around.\nHold Shift: sprint.\nSpace: jump.",
+                "Strg oder C: ducken.\nY: hinlegen.\nAlt: ausweichen (Rolle).\nV: Ansicht wechseln.":
+                    "Ctrl or C: crouch.\nY: go prone.\nAlt: dodge (roll).\nV: switch view.",
+                "Linke Maustaste: angreifen oder benutzen.\nRechte Maustaste: zielen.\nR: nachladen.":
+                    "Left mouse button: attack or use.\nRight mouse button: aim.\nR: reload.",
+                "1 bis 9: Platz der Schnellleiste nehmen.\nF: Licht.": "1 to 9: take a hotbar slot.\nF: light.",
+                "Tab: Rucksack.\nM: Karte.\nP: Pause.\nE: mit Dingen und Stationen umgehen.":
+                    "Tab: backpack.\nM: map.\nP: pause.\nE: interact with things and stations.",
+                "Q und E: Reiter wechseln.\nEsc: schließen.\nEnter: bestätigen.": "Q and E: switch tabs.\nEsc: close.\nEnter: confirm.",
+                "Q und E: Reiter wechseln.\nDoppelklick oder Enter: benutzen.\nRechtsklick: Menü am Gegenstand.\nShift+Klick: in das andere Fenster übertragen.":
+                    "Q and E: switch tabs.\nDouble-click or Enter: use.\nRight-click: item menu.\nShift+click: move to the other window.",
+                "Shift- oder Alt-Ziehen: Stapel teilen.\nG: ein Teil fallen lassen.\nEntf: zerstören (mit Rückfrage).\nF: sortieren.":
+                    "Shift or Alt drag: split a stack.\nG: drop one item.\nDel: destroy (asks first).\nF: sort.",
+                "T: alles nehmen.\nShift+G: alles einlagern.\nEsc: Kiste schließen.": "T: take all.\nShift+G: store all.\nEsc: close the chest.",
+                "E an einer Station öffnet ihr Herstellen.\nRezept wählen, Enter: herstellen.\nF: Rezept anheften.\nAufträge laufen in der Reihe nacheinander.":
+                    "E at a station opens its crafting.\nChoose a recipe, Enter: craft.\nF: pin the recipe.\nOrders run one after another in the queue.",
+                "Bauen geht im Bereich einer eigenen Fahne.\nSchlafrolle und Lagerfeuer gehen überall.\nBauteile stellst du an der Werkbank her.":
+                    "You can build within the area of your own flag.\nBedroll and campfire work anywhere.\nYou craft building parts at the workbench.",
+                "Reparieren geht an Werkbank, Amboss und Schneiderbank.\nIm Rucksack das Teil wählen, dann Reparieren.":
+                    "Repair at the workbench, anvil and tailor bench.\nChoose the item in the backpack, then Repair.",
+                "E gedrückt halten spricht den Händler an.\nIm Händlerfenster kaufen und verkaufen.":
+                    "Hold E to talk to the trader.\nBuy and sell in the trader window.",
+                "In der Pause „Freunde einladen“ (Tab) öffnet die Steam-Einladung.\nNur der Gastgeber speichert und lädt.":
+                    "In the pause menu, “Invite friends” (Tab) opens the Steam invite.\nOnly the host saves and loads."}
+    daten = []
+
+    def en_von(de):
+        de = de.strip()
+        if de in EN_DATEN:
+            return EN_DATEN[de]
+        if not re.search(r"[A-Za-zÄÖÜäöü]{2}", de) or re.fullmatch(r"\d+ ?(min|%)?|\d+x\d+", de):
+            return de
+        en = de_en.get(de)
+        if en is None:
+            fehlt.append(de)
+        return en
+
+    def datum(liste, nr, de, en=None):
+        en = en if en is not None else en_von(de)
+        if en:
+            daten.append({"liste": liste, "nr": nr, "de": de.strip(), "en": en, "key": "src:" + en})
+
+    for i, (tab_nr, sch, label, werte, std, text) in enumerate(ns["EINST_N"]):
+        datum("EINST_N.DLabel", i, label)
+        for w in werte.split("|") if werte else []:
+            datum("EINST_N.DWerte", i, w)
+        if text:
+            anhang = next((a for a in (ns["FOLGT"], ns["SOFORT"]) if text.endswith(a) and text not in de_en), "")
+            haupt = text[:-len(anhang)] if anhang else text
+            teile = [en_von(t) for t in (haupt, anhang) if t.strip()]
+            if all(teile):
+                datum("EINST_N.DText", i, text, " ".join(teile))
+    for m in re.finditer(r':NeuLabel "([^"]*)" :NeuWerte "([^"]*)" :NeuStd \d+ :NeuText "([^"]*)"', open(U4B, encoding="utf-8").read()):
+        datum("Setzen-Aufruf NeuLabel", 0, m.group(1))
+        for w in m.group(2).split("|"):
+            datum("Setzen-Aufruf NeuWerte", 0, w)
+        datum("Setzen-Aufruf NeuText", 0, m.group(3))
+    for i, r in enumerate(ns["REITER"]):
+        datum("WBP_AshSettings.ReiterNamen", i, r)
+    for i, (_, titel, text) in enumerate(ns["HILFE_SEITEN"]):
+        datum("WBP_AshHelpWindow.Titelliste", i, titel)
+        datum("WBP_AshHelpWindow.Textliste", i, text)
+    art_namen = re.search(r'^ART_NAMEN = .*?ParseIntoArray "([^"]*)"', open(U4B, encoding="utf-8").read(), re.M).group(1)
+    for i, n in enumerate(art_namen.split("|")):
+        datum("W_Bigmap ART_NAMEN", i, n)
+    for i, k in enumerate(ns["KARTE_ARTEN"]):
+        datum("W_Bigmap ART_TEXTE", i, k[3])
+    for i, h in enumerate(("Bett", "Dorf", "Autospeichern")):
+        datum("SpeicherOrtP/HerkunftText (gespeicherter Ort)", i, h)
+        datum("alte Spielstände (deutsch gespeichert)", i, h, h)
+    konflikt = []
+    vorher_src = {z["Key"]: z["de"] for z in fremd if z["Key"].startswith("src:")}
+    for d in daten:
+        k, de = d["key"], d["de"]
+        alt_de = vorher_src.get(k) or (tab[k]["de"] if k in tab else None)
+        if alt_de is not None and alt_de != de:
+            konflikt.append(f"{k}: {alt_de} / {de}")
+            continue
+        if k not in tab and k not in vorher_src:
+            tab[k] = {"Key": k, "SourceString": d["en"], "de": de}
+            ersatz.append({"key": k, "heute": de, "widget": d["liste"].split(".")[0].split(" ")[0], "ort": f"Daten {d['liste']} (src:-Suche)",
+                           "fundstelle": f"Tools/u4b_menue.py {d['liste']}[{d['nr']}]"})
 
     # Eigene Keys des letzten Laufs, die nicht mehr entstehen (z. B. Text läuft jetzt über die PO), bleiben: sie können schon verdrahtet sein
     for k, z in alt_item.items():
@@ -370,6 +621,12 @@ def main():
         w.writeheader()
         w.writerows(fm)
     ersatz.sort(key=lambda e: (e["widget"], e["ort"], e["key"]))
+    ersatz = vorrang + ersatz   # Vorrang zuerst: der Umstell-Lauf nimmt den ersten Treffer DE -> Key
+    with open(f"{HIER}/ash_st_texte_daten.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["liste", "nr", "de", "en", "key"], lineterminator="\n")
+        w.writeheader()
+        w.writerows(daten)
+    umsetzung(graph, ersatz, format_zeilen)
     with open(f"{HIER}/ash_st_texte_ersatz.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["key", "heute", "widget", "ort", "fundstelle"], lineterminator="\n")
         w.writeheader()
@@ -377,6 +634,7 @@ def main():
     from collections import Counter
     print(f"ST_AshUI {len(zeilen)} eigene + {len(fremd)} fremde Keys ({dict(Counter('src' if k['Key'].startswith('src:') else k['Key'].split('.')[0] for k in zeilen))}); Formate {len(fm)}; "
           f"Ersatz-Stellen {len(ersatz)} in {len({e['widget'] for e in ersatz})} Widgets/Quellen; Gather-Quelle {'PO' if os.path.exists(PO) else 'Export'}")
+    print(f"Daten englisch (Art c): {len(daten)} Einträge, {len({d['key'] for d in daten})} src:-Schlüssel; Konflikte {len(konflikt)}: {konflikt[:12]}")
     return zeilen + [{**z, "fremd": 1} for z in fremd]
 
 

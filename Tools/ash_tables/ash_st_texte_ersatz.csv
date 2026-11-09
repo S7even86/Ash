@@ -1,4 +1,21 @@
 key,heute,widget,ort,fundstelle
+me.continue,Weiterspielen,WBP_AshMainMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+me.new,Neues Spiel,WBP_AshMainMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+me.load,Laden,WBP_AshMainMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+me.coop,Koop beitreten,WBP_AshMainMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+me.settings,Einstellungen,WBP_AshMainMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+me.quit,Beenden,WBP_AshMainMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+me.resume,Weiter,WBP_AshPauseMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+me.journal,Tagebuch,WBP_AshPauseMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+me.map,Karte,WBP_AshPauseMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+win.skills,Fertigkeiten,WBP_AshPauseMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+me.settings,Einstellungen,WBP_AshPauseMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+me.save,Speichern,WBP_AshPauseMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+me.load,Laden,WBP_AshPauseMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+me.help,Hilfe,WBP_AshPauseMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+me.mainmenu,Hauptmenü,WBP_AshPauseMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+me.quit,Beenden,WBP_AshPauseMenu,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
+host.players,Spieler,WBP_AshCoop,Vorrang: Ash-Menü vor Paket-Schlüssel,Tools/u4b_menue.py TX/PAUSE_EINTRAEGE/coop_spieler
 key.continue,Weiter,?,Skript-Text,Tools/u4b_menue.py:1940
 key.continue,Weiter,?,Skript-Text,Tools/u4b_menue.py:2121
 me.load,Laden,?,Skript-Text,Tools/u4b_menue.py:1472
@@ -867,6 +884,109 @@ tip.only_the_host_saves_the,Nur der Gastgeber speichert. Die Welt sichert sich l
 tip.repair_tools_and_weapons_at,"Werkzeuge und Waffen reparierst du an Werkbank, Amboss oder Schneiderbank.",DefaultGame.ini,Ladetipp NSLOCTEXT → LOCTABLE,AshTip1
 tip.split_stacks_by_dragging_with,Stapel teilst du mit Shift- oder Alt-Ziehen.,DefaultGame.ini,Ladetipp NSLOCTEXT → LOCTABLE,AshTip6
 tip.you_can_build_within_reach,Bauen geht im Umkreis deiner eigenen Fahne. Schlafrolle und Lagerfeuer gehen überall.,DefaultGame.ini,Ladetipp NSLOCTEXT → LOCTABLE,AshTip0
+src:In-game display,Anzeige im Spiel,EINST_N,Daten EINST_N.DLabel (src:-Suche),Tools/u4b_menue.py EINST_N.DLabel[0]
+src:Accuracy of light on surfaces. Takes effect immediately.,Genauigkeit von Licht auf Oberflächen. Wirkt sofort.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[32]
+"src:Blows, footsteps, tools. Takes effect immediately.","Schläge, Schritte, Werkzeuge. Wirkt sofort.",EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[39]
+"src:Camera shake on hits, jumps and landings. Takes effect immediately.","Wackeln der Kamera bei Treffern, Sprüngen und Landungen. Wirkt sofort.",EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[61]
+"src:Compass at the top edge with camp, players and objectives. Saved; takes effect in game with the HUD rework.","Kompass am oberen Rand mit Lager, Mitspielern und Zielen. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.",EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[3]
+src:Density and range of grass and bushes. Takes effect immediately.,Dichte und Reichweite von Gras und Büschen. Wirkt sofort.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[31]
+src:Diamonds when needed: the seal glows only in danger. Always: the diamonds stay visible. Saved; takes effect in game with the HUD rework.,Rauten bei Bedarf: das Siegel glimmt erst bei Gefahr. Immer: die Rauten bleiben sichtbar. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[2]
+"src:Field of view behind the character, in degrees. Takes effect immediately.","Wie weit die Kamera hinter der Figur sieht, in Grad. Wirkt sofort.",EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[9]
+"src:Field of view in first person, in degrees. Takes effect immediately.","Wie weit du in der Ich-Sicht siehst, in Grad. Wirkt sofort.",EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[8]
+"src:Fire, sparks, dust and other particles. Takes effect immediately.","Feuer, Funken, Staub und andere Teilchen. Wirkt sofort.",EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[30]
+src:How far objects and shadows are drawn in the distance. Takes effect immediately.,Wie weit Dinge und Schatten in der Ferne gezeichnet werden. Wirkt sofort.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[25]
+src:How fast the camera turns while aiming. Takes effect immediately.,Wie schnell sich die Kamera beim Zielen dreht. Wirkt sofort.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[44]
+src:How fast the camera turns with the mouse. Takes effect immediately.,Wie schnell sich die Kamera mit der Maus dreht. Wirkt sofort.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[43]
+src:How much the HUD shows. Slim hides bars while they have nothing to report. Saved; takes effect in game with the HUD rework.,"Wie viel die Anzeige im Spiel zeigt. Schlank blendet Leisten aus, solange sie nichts melden. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.",EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[1]
+src:How often the host makes an extra backup. The world saves continuously anyway. Saved; takes effect in game with the HUD rework.,Wie oft der Gastgeber die Welt zusätzlich sichert. Die Welt speichert ohnehin laufend. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[13]
+"src:Image effects such as blur, bloom and colour grading. Takes effect immediately.","Bildeffekte wie Unschärfe, Leuchten und Farbstimmung. Wirkt sofort.",EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[27]
+src:Interface language. Takes effect immediately.,Sprache der Oberfläche. Wirkt sofort.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[14]
+src:Light bouncing off walls and floor. Off saves a lot of performance; interiors get darker. Takes effect immediately.,"Licht, das von Wänden und Boden zurückstrahlt. Aus spart viel Leistung, Innenräume werden dunkler. Wirkt sofort.",EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[34]
+src:Music volume. Takes effect immediately.,Lautstärke der Musik. Wirkt sofort.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[37]
+src:Numbers above enemies you hit. Saved; takes effect in game with the HUD rework.,Zahlen über getroffenen Gegnern. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[5]
+src:Same setting as under Game. Saved; takes effect in game with the HUD rework.,Gleiche Einstellung wie unter Spiel. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[58]
+src:Sharpness and range of shadows. Takes effect immediately.,Schärfe und Reichweite der Schatten. Wirkt sofort.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[28]
+"src:Short hints the first time, e.g. at stations. Saved; takes effect in game with the HUD rework.","Kurze Hinweise beim ersten Mal, z. B. an Stationen. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.",EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[12]
+src:Shows values like 86 / 100 next to health and stamina. Saved; takes effect in game with the HUD rework.,Zeigt Werte wie 86 / 100 neben Leben und Ausdauer. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[4]
+src:Size of text in windows and the HUD. Saved; takes effect in game with the HUD rework.,Größe der Schrift in Fenstern und Anzeigen. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[6]
+src:Size of the subtitles. Saved; takes effect in game with the HUD rework.,Größe der Untertitel. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[59]
+src:Smooths jagged edges. Takes effect immediately.,Glättet treppige Kanten. Wirkt sofort.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[26]
+src:Spoken lines. Takes effect immediately.,Gesprochene Texte. Wirkt sofort.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[40]
+src:Surface sharpness. Higher needs more video memory. Takes effect immediately.,Schärfe der Oberflächen. Höher braucht mehr Grafikspeicher. Wirkt sofort.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[29]
+src:Voices of players near you. Takes effect immediately.,Sprache der Mitspieler in deiner Nähe. Wirkt sofort.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[41]
+src:Volume of all sounds. Takes effect immediately.,Lautstärke aller Klänge. Wirkt sofort.,EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[36]
+"src:Wind, animals, water and other sounds of the world. Takes effect immediately.","Wind, Tiere, Wasser und andere Klänge der Welt. Wirkt sofort.",EINST_N,Daten EINST_N.DText (src:-Suche),Tools/u4b_menue.py EINST_N.DText[38]
+src:0 %,0 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:1,1,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[43]
+src:10,10,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[43]
+src:10 %,10 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:10 min,10 min,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[13]
+src:100,100,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[8]
+src:100 %,100 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:105,105,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[8]
+src:110,110,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[8]
+src:120,120,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[19]
+src:1280x720,1280x720,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[17]
+src:144,144,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[19]
+src:15 %,15 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:1600x900,1600x900,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[17]
+src:1920x1080,1920x1080,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[17]
+src:2,2,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[43]
+src:20 %,20 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:20 min,20 min,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[13]
+src:25 %,25 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:2560x1440,2560x1440,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[17]
+src:3,3,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[43]
+src:30,30,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[19]
+src:30 %,30 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:35 %,35 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:3840x2160,3840x2160,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[17]
+src:4,4,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[43]
+src:40 %,40 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:45 %,45 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:5,5,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[43]
+src:5 %,5 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:5 min,5 min,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[13]
+src:50 %,50 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:55 %,55 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:6,6,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[43]
+src:60,60,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[19]
+src:60 %,60 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:65 %,65 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:7,7,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[43]
+src:70,70,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[8]
+src:70 %,70 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:75,75,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[8]
+src:75 %,75 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:8,8,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[43]
+src:80,80,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[8]
+src:80 %,80 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:85,85,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[8]
+src:85 %,85 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:9,9,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[43]
+src:90,90,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[8]
+src:90 %,90 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:95,95,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[8]
+src:95 %,95 %,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[36]
+src:Off,Aus,EINST_N,Daten EINST_N.DWerte (src:-Suche),Tools/u4b_menue.py EINST_N.DWerte[1]
+src:Friends only,Nur Freunde,Setzen-Aufruf,Daten Setzen-Aufruf NeuLabel (src:-Suche),Tools/u4b_menue.py Setzen-Aufruf NeuLabel[0]
+src:Players,Spieler,Setzen-Aufruf,Daten Setzen-Aufruf NeuLabel (src:-Suche),Tools/u4b_menue.py Setzen-Aufruf NeuLabel[0]
+src:The most players the world can have.,Wie viele Spieler die Welt höchstens hat.,Setzen-Aufruf,Daten Setzen-Aufruf NeuText (src:-Suche),Tools/u4b_menue.py Setzen-Aufruf NeuText[0]
+src:30 min,30 min,Setzen-Aufruf,Daten Setzen-Aufruf NeuWerte (src:-Suche),Tools/u4b_menue.py Setzen-Aufruf NeuWerte[0]
+src:60 min,60 min,Setzen-Aufruf,Daten Setzen-Aufruf NeuWerte (src:-Suche),Tools/u4b_menue.py Setzen-Aufruf NeuWerte[0]
+src:90 min,90 min,Setzen-Aufruf,Daten Setzen-Aufruf NeuWerte (src:-Suche),Tools/u4b_menue.py Setzen-Aufruf NeuWerte[0]
+src:Village,Dorf,SpeicherOrtP/HerkunftText,Daten SpeicherOrtP/HerkunftText (gespeicherter Ort) (src:-Suche),Tools/u4b_menue.py SpeicherOrtP/HerkunftText (gespeicherter Ort)[1]
+save.date,Bruchstücke + ToText(String),Spielstand-Helfer,Hilfsfunktion Datum → Format Text,Tools/u4b_menue.py fn Datum
+save.today,Bruchstücke + ToText(String),Spielstand-Helfer,Hilfsfunktion Datum → Format Text,Tools/u4b_menue.py fn Datum
+save.yesterday,Bruchstücke + ToText(String),Spielstand-Helfer,Hilfsfunktion Datum → Format Text,Tools/u4b_menue.py fn Datum
+save.duration_hm,Bruchstücke + ToText(String),Spielstand-Helfer,Hilfsfunktion Dauer → Format Text,Tools/u4b_menue.py fn Dauer
+save.duration_m,Bruchstücke + ToText(String),Spielstand-Helfer,Hilfsfunktion Dauer → Format Text,Tools/u4b_menue.py fn Dauer
+save.row,Bruchstücke + ToText(String),Spielstand-Helfer,Hilfsfunktion StandZeile → Format Text,Tools/u4b_menue.py fn StandZeile
+save.day,Bruchstücke + ToText(String),Spielstand-Helfer,Hilfsfunktion TagUhr → Format Text,Tools/u4b_menue.py fn TagUhr
+save.day_time,Bruchstücke + ToText(String),Spielstand-Helfer,Hilfsfunktion TagUhr → Format Text,Tools/u4b_menue.py fn TagUhr
+save.day_time_comma,Bruchstücke + ToText(String),Spielstand-Helfer,Hilfsfunktion TagUhr → Format Text,Tools/u4b_menue.py fn TagUhr
+save.place_aschtal,Aschtal,Spielstand-Helfer,Rückgabe der Hilfsfunktion,"fn OrtName: Ortsname, Englisch noch offen (S7even)"
+save.place_unknown,unbekannter Ort,Spielstand-Helfer,Rückgabe der Hilfsfunktion,fn OrtName
 coop.code,Code,WBP_AshCoop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 coop.friends,Freunde,WBP_AshCoop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 coop.invitations_for_you,Einladungen an dich,WBP_AshCoop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
@@ -895,14 +1015,14 @@ me.back,Zurück,WBP_AshCoop,Baum oder Standardwert,
 coop.no_open_world_found_press,Keine offene Welt gefunden. Mit R neu suchen.,WBP_AshCoop,Graph ReiterZeigen,Tools/u4b_menue.py:2914
 coop.open_worlds_without_a_password,Offene Welten ohne Passwort. Volle Welten sind gedimmt.,WBP_AshCoop,Graph ReiterZeigen,Tools/u4b_menue.py:2914
 coop.searching_for_open_worlds,Suche nach offenen Welten …,WBP_AshCoop,Graph ReiterZeigen,Tools/u4b_menue.py:2906
-coop.the_code_is_created_on,Der Code entsteht beim ersten Start.,WBP_AshCoop,Graph ZeilenAnlegen,Tools/u4b_menue.py:4866
-coop.friends_playing_ash_are_at,"Freunde, die Ash spielen, stehen oben. Offline gedimmt.",WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4794
-coop.loading_friends,Freunde werden geladen …,WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4787
-coop.no_steam_friends_found,Keine Steam-Freunde gefunden.,WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4794
-coop.no_world_found_with_this,Keine Welt mit diesem Code gefunden.,WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4813
-coop.searching,Suche …,WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4799
-coop.steam_not_connected_your_friends,"Steam nicht verbunden. Deine Freunde erscheinen hier, sobald Steam läuft.",WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4796
-coop.your_code,Bruchstücke + ToText(String),WBP_AshCoop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:4866
+coop.the_code_is_created_on,Der Code entsteht beim ersten Start.,WBP_AshCoop,Graph ZeilenAnlegen,Tools/u4b_menue.py:4869
+coop.friends_playing_ash_are_at,"Freunde, die Ash spielen, stehen oben. Offline gedimmt.",WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4797
+coop.loading_friends,Freunde werden geladen …,WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4790
+coop.no_steam_friends_found,Keine Steam-Freunde gefunden.,WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4797
+coop.no_world_found_with_this,Keine Welt mit diesem Code gefunden.,WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4816
+coop.searching,Suche …,WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4802
+coop.steam_not_connected_your_friends,"Steam nicht verbunden. Deine Freunde erscheinen hier, sobald Steam läuft.",WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4799
+coop.your_code,Bruchstücke + ToText(String),WBP_AshCoop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:4869
 coop.invite,Einladen,WBP_AshFriendRow,Baum oder Standardwert,
 coop.invited,eingeladen,WBP_AshFriendRow,Baum oder Standardwert,
 coop.join,Beitreten,WBP_AshFriendRow,Baum oder Standardwert,
@@ -910,13 +1030,13 @@ coop.offline,offline,WBP_AshFriendRow,Baum oder Standardwert,
 coop.online,online,WBP_AshFriendRow,Baum oder Standardwert,
 coop.playing_ash_full_or_private,spielt Ash · voll oder privat,WBP_AshFriendRow,Baum oder Standardwert,
 coop.playing_ash_world_open,spielt Ash · Welt offen,WBP_AshFriendRow,Baum oder Standardwert,
-coop.invite,Einladen,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4702
-coop.invited,eingeladen,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4718
-coop.join,Beitreten,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4696
-coop.offline,offline,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4704
-coop.online,online,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4701
-coop.playing_ash_full_or_private,spielt Ash · voll oder privat,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4698
-coop.playing_ash_world_open,spielt Ash · Welt offen,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4695
+coop.invite,Einladen,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4705
+coop.invited,eingeladen,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4721
+coop.join,Beitreten,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4699
+coop.offline,offline,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4707
+coop.online,online,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4704
+coop.playing_ash_full_or_private,spielt Ash · voll oder privat,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4701
+coop.playing_ash_world_open,spielt Ash · Welt offen,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4698
 help.close,Schliessen,WBP_AshHelpWindow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 help.combat,Kampf,WBP_AshHelpWindow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 help.repairing,Reparieren,WBP_AshHelpWindow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
@@ -924,6 +1044,85 @@ win.coop,Koop,WBP_AshHelpWindow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_ei
 win.crafting,Herstellen,WBP_AshHelpWindow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 me.back,Zurück,WBP_AshHelpWindow,Baum oder Standardwert,
 w2.trade_role,Händler,WBP_AshHelpWindow,Baum oder Standardwert,
+"src:1 to 9: take a hotbar slot.
+F: light.","1 bis 9: Platz der Schnellleiste nehmen.
+F: Licht.",WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Textliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Textliste[3]
+"src:Ctrl or C: crouch.
+Y: go prone.
+Alt: dodge (roll).
+V: switch view.","Strg oder C: ducken.
+Y: hinlegen.
+Alt: ausweichen (Rolle).
+V: Ansicht wechseln.",WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Textliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Textliste[1]
+"src:E at a station opens its crafting.
+Choose a recipe, Enter: craft.
+F: pin the recipe.
+Orders run one after another in the queue.","E an einer Station öffnet ihr Herstellen.
+Rezept wählen, Enter: herstellen.
+F: Rezept anheften.
+Aufträge laufen in der Reihe nacheinander.",WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Textliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Textliste[9]
+"src:Hold E to talk to the trader.
+Buy and sell in the trader window.","E gedrückt halten spricht den Händler an.
+Im Händlerfenster kaufen und verkaufen.",WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Textliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Textliste[12]
+"src:In the pause menu, “Invite friends” (Tab) opens the Steam invite.
+Only the host saves and loads.","In der Pause „Freunde einladen“ (Tab) öffnet die Steam-Einladung.
+Nur der Gastgeber speichert und lädt.",WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Textliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Textliste[13]
+"src:Left mouse button: attack or use.
+Right mouse button: aim.
+R: reload.","Linke Maustaste: angreifen oder benutzen.
+Rechte Maustaste: zielen.
+R: nachladen.",WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Textliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Textliste[2]
+"src:Q and E: switch tabs.
+Double-click or Enter: use.
+Right-click: item menu.
+Shift+click: move to the other window.","Q und E: Reiter wechseln.
+Doppelklick oder Enter: benutzen.
+Rechtsklick: Menü am Gegenstand.
+Shift+Klick: in das andere Fenster übertragen.",WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Textliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Textliste[6]
+"src:Q and E: switch tabs.
+Esc: close.
+Enter: confirm.","Q und E: Reiter wechseln.
+Esc: schließen.
+Enter: bestätigen.",WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Textliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Textliste[5]
+"src:Repair at the workbench, anvil and tailor bench.
+Choose the item in the backpack, then Repair.","Reparieren geht an Werkbank, Amboss und Schneiderbank.
+Im Rucksack das Teil wählen, dann Reparieren.",WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Textliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Textliste[11]
+"src:Shift or Alt drag: split a stack.
+G: drop one item.
+Del: destroy (asks first).
+F: sort.","Shift- oder Alt-Ziehen: Stapel teilen.
+G: ein Teil fallen lassen.
+Entf: zerstören (mit Rückfrage).
+F: sortieren.",WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Textliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Textliste[7]
+"src:T: take all.
+Shift+G: store all.
+Esc: close the chest.","T: alles nehmen.
+Shift+G: alles einlagern.
+Esc: Kiste schließen.",WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Textliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Textliste[8]
+"src:Tab: backpack.
+M: map.
+P: pause.
+E: interact with things and stations.","Tab: Rucksack.
+M: Karte.
+P: Pause.
+E: mit Dingen und Stationen umgehen.",WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Textliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Textliste[4]
+"src:W A S D to move, mouse to look around.
+Hold Shift: sprint.
+Space: jump.","W A S D laufen, Maus umsehen.
+Shift halten: sprinten.
+Leertaste: springen.",WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Textliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Textliste[0]
+"src:You can build within the area of your own flag.
+Bedroll and campfire work anywhere.
+You craft building parts at the workbench.","Bauen geht im Bereich einer eigenen Fahne.
+Schlafrolle und Lagerfeuer gehen überall.
+Bauteile stellst du an der Werkbank her.",WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Textliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Textliste[10]
+src:Attacking,Angreifen,WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Titelliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Titelliste[2]
+src:CRAFT,Herstellen,WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Titelliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Titelliste[9]
+"src:Crouch, prone, dodge","Ducken, Liegen, Ausweichen",WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Titelliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Titelliste[1]
+src:In the windows,In den Fenstern,WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Titelliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Titelliste[5]
+src:Playing together,Zusammen spielen,WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Titelliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Titelliste[13]
+src:REPAIR,Reparieren,WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Titelliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Titelliste[11]
+src:Trading,Handeln,WBP_AshHelpWindow,Daten WBP_AshHelpWindow.Titelliste (src:-Suche),Tools/u4b_menue.py WBP_AshHelpWindow.Titelliste[12]
 help.page,Bruchstücke + ToText(String),WBP_AshHelpWindow,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:2028
 help.buttons,Knöpfe,WBP_AshHelpWindow,Skript-Text,Tools/u4b_menue.py:3555
 map.a_bed_you_wake_here,Ein Bett: Hier wachst du nach dem Tod wieder auf.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5625
@@ -944,15 +1143,15 @@ lobby.you_are_ready,du bist bereit,WBP_AshLager,Baum oder Standardwert,
 me.back,Zurück,WBP_AshLager,Baum oder Standardwert,
 me.choose,Wählen,WBP_AshLager,Baum oder Standardwert,
 me.onlyhost,nur der Host,WBP_AshLager,Baum oder Standardwert,
-lobby.hosts_camp,Lager des Gastgebers,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4550
-lobby.not_ready_yet,noch nicht bereit,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4568
-lobby.own_world,Eigene Welt,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4553
-lobby.you_are_ready,du bist bereit,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4568
-me.onlyhost,nur der Host,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4548
-me.onlyhost,nur der Host,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4549
-lobby.code,Bruchstücke + ToText(String),WBP_AshLager,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:4553
-lobby.departing,Bruchstücke + ToText(String),WBP_AshLager,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:4572
-lobby.kick_ask,Bruchstücke + ToText(String),WBP_AshLager,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:5457
+lobby.hosts_camp,Lager des Gastgebers,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4553
+lobby.not_ready_yet,noch nicht bereit,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4571
+lobby.own_world,Eigene Welt,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4556
+lobby.you_are_ready,du bist bereit,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4571
+me.onlyhost,nur der Host,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4551
+me.onlyhost,nur der Host,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4552
+lobby.code,Bruchstücke + ToText(String),WBP_AshLager,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:4556
+lobby.departing,Bruchstücke + ToText(String),WBP_AshLager,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:4575
+lobby.kick_ask,Bruchstücke + ToText(String),WBP_AshLager,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:5460
 key.cancel,Abbrechen,WBP_AshMainMenu,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 key.yes,Ja,WBP_AshMainMenu,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 me.continue,Weiterspielen,WBP_AshMainMenu,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
@@ -1004,6 +1203,7 @@ pause.group_count,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-K
 pause.row_host,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:3847
 pause.saved_at,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:1746
 pause.saved_at,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:3908
+pause.last_at,Bruchstücke + ToText(String),WBP_AshPauseMenu,Hilfsfunktion ZuletztP → Format Text,Tools/u4b_menue.py fn ZuletztP
 pause.confirm,Bestätigen,WBP_AshPauseMenu,Skript-Text,Tools/u4b_menue.py:8080
 set.autosave,Autospeichern,WBP_AshSaveRow,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 save.test_world,Testwelt,WBP_AshSaveRow,Baum oder Standardwert,
@@ -1392,9 +1592,10 @@ settings.unlimited,Unbegrenzt,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Z
 settings.unlimited,Unbegrenzt,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
 settings.window,Fenster,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
 settings.window,Fenster,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
-settings.about_ash,Über Ash,WBP_AshSettings,Graph TonAlle,Tools/u4b_menue.py:4293
-settings.hover_over_a_row_a,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,WBP_AshSettings,Graph TonAlle,Tools/u4b_menue.py:4292
-settings.hover_over_a_row_a,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,WBP_AshSettings,Graph TonAlle,Tools/u4b_menue.py:4297
+src:HUD,Anzeige,WBP_AshSettings,Daten WBP_AshSettings.ReiterNamen (src:-Suche),Tools/u4b_menue.py WBP_AshSettings.ReiterNamen[1]
+settings.about_ash,Über Ash,WBP_AshSettings,Graph TonAlle,Tools/u4b_menue.py:4296
+settings.hover_over_a_row_a,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,WBP_AshSettings,Graph TonAlle,Tools/u4b_menue.py:4295
+settings.hover_over_a_row_a,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,WBP_AshSettings,Graph TonAlle,Tools/u4b_menue.py:4300
 settings.hover_over_a_row_a,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,WBP_AshSettings,Graph Zeigen,Tools/u4b_menue.py:2531
 settings.default,Bruchstücke + ToText(String),WBP_AshSettings,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:2526
 about.models_sounds_and_animations,"Modelle, Klänge und Animationen",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2269
@@ -1486,6 +1687,12 @@ map.zoom,Zoomen,W_Bigmap,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.j
 map.close_map,Karte schließen,W_Bigmap,Baum oder Standardwert,
 map.nothing_selected,Nichts gewählt,W_Bigmap,Baum oder Standardwert,
 map.wheel_zoom_drag_move_double,Rad: zoomen · Ziehen: verschieben · Doppelklick: Marker,W_Bigmap,Baum oder Standardwert,
+src:Camp,Lager,W_Bigmap,Daten W_Bigmap ART_NAMEN (src:-Suche),Tools/u4b_menue.py W_Bigmap ART_NAMEN[1]
+src:My marker,Eigener Marker,W_Bigmap,Daten W_Bigmap ART_NAMEN (src:-Suche),Tools/u4b_menue.py W_Bigmap ART_NAMEN[5]
+src:Place,Ort,W_Bigmap,Daten W_Bigmap ART_NAMEN (src:-Suche),Tools/u4b_menue.py W_Bigmap ART_NAMEN[0]
+src:Teammate,Mitspieler,W_Bigmap,Daten W_Bigmap ART_NAMEN (src:-Suche),Tools/u4b_menue.py W_Bigmap ART_NAMEN[2]
+src:The goal of your current task.,Das Ziel deiner aktuellen Aufgabe.,W_Bigmap,Daten W_Bigmap ART_TEXTE (src:-Suche),Tools/u4b_menue.py W_Bigmap ART_TEXTE[4]
+map.pin_kind_dist,Bruchstücke + ToText(String),W_Bigmap,Hilfsfunktion SeiteK → Format Text,Tools/u4b_menue.py fn SeiteK
 map.enemy_camp,Lager der Feinde,W_Bigmap,Skript-Text,Tools/u4b_menue.py:5833
 hud.shell,Hülle,W_Black,Skript-Text,Tools/u4b_menue.py:3124
 chat.configuration,Configuration,W_Chat,Baum oder Standardwert,
@@ -1530,7 +1737,7 @@ w2.loot_store_all,Store all,W_Inventory,Baum (Designer),H:/ASH/Saved/qa/loc/baum
 inv.player_inventory,Rucksack,W_Inventory,Baum oder Standardwert,
 inv.search,Search …,W_Inventory,Baum oder Standardwert,
 me.back,Zurück,W_Inventory,Baum oder Standardwert,
-eq.backpack,Rucksack,W_Inventory,Graph kette_einhaengen,Tools/u4b_menue.py:7310
+eq.backpack,Rucksack,W_Inventory,Graph kette_einhaengen,Tools/u4b_menue.py:7313
 save.group,Gruppe,W_InventoryHUD,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 win.crafting,Herstellen,W_InventoryHUD,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 win.inventory,Inventar,W_InventoryHUD,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
@@ -1564,7 +1771,7 @@ fire.cook,Kochen,W_Refinery,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintra
 fire.done,Fertig,W_Refinery,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 fire.in_the_fire,Im Feuer,W_Refinery,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 fire.click_fuel_to_add_a,"Klick auf Brennstoff legt ein Stück nach, Klick auf Kochgut legt es ins Feuer. Fertiges nimmt ein Klick heraus.",W_Refinery,Baum oder Standardwert,
-fire.fuel_left,Bruchstücke + ToText(String),W_Refinery,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:7394
+fire.fuel_left,Bruchstücke + ToText(String),W_Refinery,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:7397
 craft.clear,Leeren,W_Shop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 key.buy,Kaufen,W_Shop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 key.cancel,Abbrechen,W_Shop,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
@@ -1580,19 +1787,23 @@ shop.waystation_buys_and_sells,Wegstation · kauft und verkauft,W_Shop,Baum oder
 shop.weight_kg,Gewicht – / – kg,W_Shop,Baum oder Standardwert,
 shop.you_dont_have_enough_coins,Dafür reichen deine Münzen nicht.,W_Shop,Baum oder Standardwert,
 w2.trade_role,Händler,W_Shop,Baum oder Standardwert,
-shop.you_dont_have_enough_coins,Dafür reichen deine Münzen nicht.,W_Shop,Graph AbschliessenK,Tools/u4b_menue.py:6153
-shop.coins_after,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6148
-shop.coins_after,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6718
-shop.total,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6147
-shop.total,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6717
-shop.trader_place,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6197
-shop.weight,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6486
-shop.weight,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6720
-shop.weight,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:7187
-shop.amount_each,Bruchstücke + ToText(String),W_Shop_Item,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:7819
+shop.you_dont_have_enough_coins,Dafür reichen deine Münzen nicht.,W_Shop,Graph AbschliessenK,Tools/u4b_menue.py:6156
+shop.coins_after,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6151
+shop.coins_after,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6721
+shop.total,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6150
+shop.total,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6720
+shop.trader_place,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6200
+shop.weight,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6723
+shop.weight,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:7190
+shop.weight,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6489
+shop.amount_each,Bruchstücke + ToText(String),W_Shop_Item,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:7822
+shop.item_each,Bruchstücke + ToText(String),W_Shop_Item,Hilfsfunktion PostenAnzeigeK → Format Text,Tools/u4b_menue.py fn PostenAnzeigeK
 shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6411
 shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6412
 shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6424
 shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6425
 shop.price_coins_2,−{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6412
 shop.price_coins_2,−{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6425
+src:Autospeichern,Autospeichern,alte,Daten alte Spielstände (deutsch gespeichert) (src:-Suche),Tools/u4b_menue.py alte Spielstände (deutsch gespeichert)[2]
+src:Bett,Bett,alte,Daten alte Spielstände (deutsch gespeichert) (src:-Suche),Tools/u4b_menue.py alte Spielstände (deutsch gespeichert)[0]
+src:Dorf,Dorf,alte,Daten alte Spielstände (deutsch gespeichert) (src:-Suche),Tools/u4b_menue.py alte Spielstände (deutsch gespeichert)[1]

@@ -1,36 +1,36 @@
 datei,zeile,widget,funktion,art,text,en,umstellen
-Tools/u4b_menue.py,7129,WBP_AshBetrag,SetzeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,7130,WBP_AshBetrag,SetzeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,7131,WBP_AshBetrag,SetzeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
 Tools/u4b_menue.py,7132,WBP_AshBetrag,SetzeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,7133,WBP_AshBetrag,SetzeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,7134,WBP_AshBetrag,SetzeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,7135,WBP_AshBetrag,SetzeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
 Tools/u4b_menue.py,2906,WBP_AshCoop,ReiterZeigen,fester Text am Text-Pin,Suche nach offenen Welten …,Searching for open worlds …,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
 Tools/u4b_menue.py,2914,WBP_AshCoop,ReiterZeigen,fester Text am Text-Pin,Offene Welten ohne Passwort. Volle Welten sind gedimmt. | Keine offene Welt gefunden. Mit R neu suchen.,Open worlds without a password. Full worlds are dimmed. | No open world found. Press R to search again.,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4864,WBP_AshCoop,ZeilenAnlegen,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,4866,WBP_AshCoop,ZeilenAnlegen,ToText(String) mit festem Text,Dein Code:  | Der Code entsteht beim ersten Start.,Your code:  | The code is created on first start.,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,4787,WBP_AshCoop,eingabe,fester Text am Text-Pin,Freunde werden geladen …,Loading friends …,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4794,WBP_AshCoop,eingabe,fester Text am Text-Pin,"Freunde, die Ash spielen, stehen oben. Offline gedimmt. | Keine Steam-Freunde gefunden.",Friends playing Ash are at the top. Offline friends are dimmed. | No Steam friends found.,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4796,WBP_AshCoop,eingabe,fester Text am Text-Pin,"Steam nicht verbunden. Deine Freunde erscheinen hier, sobald Steam läuft.",Steam not connected. Your friends appear here once Steam is running.,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4799,WBP_AshCoop,eingabe,fester Text am Text-Pin,Suche …,Searching …,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4813,WBP_AshCoop,eingabe,fester Text am Text-Pin,Keine Welt mit diesem Code gefunden.,No world found with this code.,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,7343,WBP_AshFeuerFach,ZaehlenK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,4692,WBP_AshFriendRow,Setzen,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
-Tools/u4b_menue.py,4695,WBP_AshFriendRow,Setzen,fester Text am Text-Pin,spielt Ash · Welt offen,playing Ash · world open,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4696,WBP_AshFriendRow,Setzen,fester Text am Text-Pin,Beitreten,Join,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4698,WBP_AshFriendRow,Setzen,fester Text am Text-Pin,spielt Ash · voll oder privat,playing Ash · full or private,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4701,WBP_AshFriendRow,Setzen,fester Text am Text-Pin,online,online,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4702,WBP_AshFriendRow,Setzen,fester Text am Text-Pin,Einladen,Invite,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4704,WBP_AshFriendRow,Setzen,fester Text am Text-Pin,offline,offline,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4718,WBP_AshFriendRow,Setzen,fester Text am Text-Pin,eingeladen,invited,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4867,WBP_AshCoop,ZeilenAnlegen,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,4869,WBP_AshCoop,ZeilenAnlegen,ToText(String) mit festem Text,Dein Code:  | Der Code entsteht beim ersten Start.,Your code:  | The code is created on first start.,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
+Tools/u4b_menue.py,4790,WBP_AshCoop,eingabe,fester Text am Text-Pin,Freunde werden geladen …,Loading friends …,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4797,WBP_AshCoop,eingabe,fester Text am Text-Pin,"Freunde, die Ash spielen, stehen oben. Offline gedimmt. | Keine Steam-Freunde gefunden.",Friends playing Ash are at the top. Offline friends are dimmed. | No Steam friends found.,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4799,WBP_AshCoop,eingabe,fester Text am Text-Pin,"Steam nicht verbunden. Deine Freunde erscheinen hier, sobald Steam läuft.",Steam not connected. Your friends appear here once Steam is running.,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4802,WBP_AshCoop,eingabe,fester Text am Text-Pin,Suche …,Searching …,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4816,WBP_AshCoop,eingabe,fester Text am Text-Pin,Keine Welt mit diesem Code gefunden.,No world found with this code.,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,7346,WBP_AshFeuerFach,ZaehlenK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,4695,WBP_AshFriendRow,Setzen,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
+Tools/u4b_menue.py,4698,WBP_AshFriendRow,Setzen,fester Text am Text-Pin,spielt Ash · Welt offen,playing Ash · world open,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4699,WBP_AshFriendRow,Setzen,fester Text am Text-Pin,Beitreten,Join,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4701,WBP_AshFriendRow,Setzen,fester Text am Text-Pin,spielt Ash · voll oder privat,playing Ash · full or private,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4704,WBP_AshFriendRow,Setzen,fester Text am Text-Pin,online,online,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4705,WBP_AshFriendRow,Setzen,fester Text am Text-Pin,Einladen,Invite,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4707,WBP_AshFriendRow,Setzen,fester Text am Text-Pin,offline,offline,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4721,WBP_AshFriendRow,Setzen,fester Text am Text-Pin,eingeladen,invited,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
 Tools/u4b_menue.py,2026,WBP_AshHelpWindow,Zeigen,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
 Tools/u4b_menue.py,2027,WBP_AshHelpWindow,Zeigen,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
 Tools/u4b_menue.py,2028,WBP_AshHelpWindow,Zeigen,ToText(String) mit festem Text,Seite  |  von ,Page  |  of ,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,4548,WBP_AshLager,OnMouseButtonDown,fester Text am Text-Pin,nur der Host,host only,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4549,WBP_AshLager,OnMouseButtonDown,fester Text am Text-Pin,nur der Host,host only,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4550,WBP_AshLager,OnMouseButtonDown,fester Text am Text-Pin,Lager des Gastgebers,Host's camp,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4553,WBP_AshLager,OnMouseButtonDown,ToText(String) mit festem Text,Code  | Eigene Welt,Code  | Own world,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,4568,WBP_AshLager,OnMouseButtonDown,ToText(String) mit festem Text,du bist bereit | noch nicht bereit,you are ready | not ready yet,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,4572,WBP_AshLager,OnMouseButtonDown,ToText(String) mit festem Text,Aufbruch in ,Departing in ,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,5457,WBP_AshLager,RauswurfFragen,ToText(String) mit festem Text,“ aus dem Lager entfernen?,” from the camp?,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
+Tools/u4b_menue.py,4551,WBP_AshLager,OnMouseButtonDown,fester Text am Text-Pin,nur der Host,host only,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4552,WBP_AshLager,OnMouseButtonDown,fester Text am Text-Pin,nur der Host,host only,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4553,WBP_AshLager,OnMouseButtonDown,fester Text am Text-Pin,Lager des Gastgebers,Host's camp,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4556,WBP_AshLager,OnMouseButtonDown,ToText(String) mit festem Text,Code  | Eigene Welt,Code  | Own world,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
+Tools/u4b_menue.py,4571,WBP_AshLager,OnMouseButtonDown,ToText(String) mit festem Text,du bist bereit | noch nicht bereit,you are ready | not ready yet,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
+Tools/u4b_menue.py,4575,WBP_AshLager,OnMouseButtonDown,ToText(String) mit festem Text,Aufbruch in ,Departing in ,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
+Tools/u4b_menue.py,5460,WBP_AshLager,RauswurfFragen,ToText(String) mit festem Text,“ aus dem Lager entfernen?,” from the camp?,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
 Tools/u4b_menue.py,745,WBP_AshMainMenu,NameSetzen,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
 Tools/u4b_menue.py,1035,WBP_AshMainMenu,NameSetzen,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
 Tools/u4b_menue.py,1043,WBP_AshMainMenu,NameSetzen,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
@@ -77,54 +77,54 @@ Tools/u4b_menue.py,2284,WBP_AshSettingRow,Setzen,ToText(String) aus Name,,,"blei
 Tools/u4b_menue.py,2288,WBP_AshSettingRow,Setzen,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
 Tools/u4b_menue.py,2293,WBP_AshSettingRow,Setzen,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
 Tools/u4b_menue.py,2468,WBP_AshSettings,ReiterZeigen,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,4292,WBP_AshSettings,TonAlle,fester Text am Text-Pin,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,Hover over a row; a click changes the value.,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4293,WBP_AshSettings,TonAlle,fester Text am Text-Pin,Über Ash,About Ash,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,4297,WBP_AshSettings,TonAlle,fester Text am Text-Pin,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,Hover over a row; a click changes the value.,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4295,WBP_AshSettings,TonAlle,fester Text am Text-Pin,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,Hover over a row; a click changes the value.,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4296,WBP_AshSettings,TonAlle,fester Text am Text-Pin,Über Ash,About Ash,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,4300,WBP_AshSettings,TonAlle,fester Text am Text-Pin,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,Hover over a row; a click changes the value.,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
 Tools/u4b_menue.py,2522,WBP_AshSettings,Zeigen,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
 Tools/u4b_menue.py,2523,WBP_AshSettings,Zeigen,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
 Tools/u4b_menue.py,2526,WBP_AshSettings,Zeigen,ToText(String) mit festem Text,Standard: ,Default: ,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
 Tools/u4b_menue.py,2531,WBP_AshSettings,Zeigen,fester Text am Text-Pin,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,Hover over a row; a click changes the value.,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,5014,WBP_AshWorldRow,EigenschaftW,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
-Tools/u4b_menue.py,5016,WBP_AshWorldRow,EigenschaftW,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
+Tools/u4b_menue.py,5017,WBP_AshWorldRow,EigenschaftW,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
+Tools/u4b_menue.py,5019,WBP_AshWorldRow,EigenschaftW,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
 Tools/u4b_menue.py,2823,WBP_AshWorldRow,Setzen,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
 Tools/u4b_menue.py,2824,WBP_AshWorldRow,Setzen,ToText(String) mit festem Text,Spieler  |  · Ping  |  ms,Players  |  · Ping  |  ms,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,5822,W_Bigmap,PinNeuK,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
-Tools/u4b_menue.py,5871,W_Bigmap,SeiteK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,5872,W_Bigmap,SeiteK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,5873,W_Bigmap,SeiteK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,5919,W_Bigmap,TickK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,7310,W_Inventory,kette_einhaengen,fester Text am Text-Pin,Rucksack,Backpack,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
-Tools/u4b_menue.py,7765,W_ItemSlot,AshMuenzFachK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,7814,W_ItemSlot,nach_knoten_einhaengen,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,7394,W_Refinery,UpdateFuel,ToText(String) mit festem Text,Brennstoff · brennt noch ,Fuel · burns for ,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,6153,W_Shop,AbschliessenK,ToText(String) mit festem Text,Dafür reichen deine Münzen nicht.,You don't have enough coins for that.,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,6197,W_Shop,KopfK,ToText(String) mit festem Text, · kauft und verkauft, · buys and sells,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,6147,W_Shop,KorbZeigenK,ToText(String) mit festem Text,Summe:  |  Münzen,Total:  |  coins,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,6148,W_Shop,KorbZeigenK,ToText(String) mit festem Text,Deine Münzen danach: ,Your coins after: ,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,6149,W_Shop,KorbZeigenK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,6717,W_Shop,KorbZeigenK,ToText(String) mit festem Text,Summe: ,Total: ,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,6718,W_Shop,KorbZeigenK,ToText(String) mit festem Text,Deine Münzen danach: ,Your coins after: ,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,6719,W_Shop,KorbZeigenK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,6720,W_Shop,KorbZeigenK,ToText(String) mit festem Text,Gewicht  |  kg,Weight  |  kg,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,6721,W_Shop,KorbZeigenK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,5825,W_Bigmap,PinNeuK,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
+Tools/u4b_menue.py,5874,W_Bigmap,SeiteK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,5875,W_Bigmap,SeiteK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,5876,W_Bigmap,SeiteK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,5922,W_Bigmap,TickK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,7313,W_Inventory,kette_einhaengen,fester Text am Text-Pin,Rucksack,Backpack,"Text-Pin mit Schlüssel (Weg aus L0), Quelltext EN"
+Tools/u4b_menue.py,7768,W_ItemSlot,AshMuenzFachK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,7817,W_ItemSlot,nach_knoten_einhaengen,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,7397,W_Refinery,UpdateFuel,ToText(String) mit festem Text,Brennstoff · brennt noch ,Fuel · burns for ,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
+Tools/u4b_menue.py,6156,W_Shop,AbschliessenK,ToText(String) mit festem Text,Dafür reichen deine Münzen nicht.,You don't have enough coins for that.,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
+Tools/u4b_menue.py,6200,W_Shop,KopfK,ToText(String) mit festem Text, · kauft und verkauft, · buys and sells,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
+Tools/u4b_menue.py,6150,W_Shop,KorbZeigenK,ToText(String) mit festem Text,Summe:  |  Münzen,Total:  |  coins,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
+Tools/u4b_menue.py,6151,W_Shop,KorbZeigenK,ToText(String) mit festem Text,Deine Münzen danach: ,Your coins after: ,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
+Tools/u4b_menue.py,6152,W_Shop,KorbZeigenK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,6720,W_Shop,KorbZeigenK,ToText(String) mit festem Text,Summe: ,Total: ,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
+Tools/u4b_menue.py,6721,W_Shop,KorbZeigenK,ToText(String) mit festem Text,Deine Münzen danach: ,Your coins after: ,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
+Tools/u4b_menue.py,6722,W_Shop,KorbZeigenK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,6723,W_Shop,KorbZeigenK,ToText(String) mit festem Text,Gewicht  |  kg,Weight  |  kg,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
 Tools/u4b_menue.py,6724,W_Shop,KorbZeigenK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,6725,W_Shop,KorbZeigenK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,7186,W_Shop,KorbZeigenK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,7187,W_Shop,KorbZeigenK,ToText(String) mit festem Text,Gewicht  |  kg,Weight  |  kg,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,6486,W_Shop,RasterK,ToText(String) mit festem Text,Gewicht  |  kg,Weight  |  kg,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,6487,W_Shop,RasterK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,6624,W_Shop,WahlOkK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,6456,W_Shop_Item,FachK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,6462,W_Shop_Item,FachK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,6464,W_Shop_Item,FachK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,7163,W_Shop_Item,FachK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,7165,W_Shop_Item,FachK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,6732,W_Shop_Item,PostenAnzeigeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,6734,W_Shop_Item,PostenAnzeigeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,6727,W_Shop,KorbZeigenK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,6728,W_Shop,KorbZeigenK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,7189,W_Shop,KorbZeigenK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,7190,W_Shop,KorbZeigenK,ToText(String) mit festem Text,Gewicht  |  kg,Weight  |  kg,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
+Tools/u4b_menue.py,6489,W_Shop,RasterK,ToText(String) mit festem Text,Gewicht  |  kg,Weight  |  kg,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
+Tools/u4b_menue.py,6490,W_Shop,RasterK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,6627,W_Shop,WahlOkK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,6459,W_Shop_Item,FachK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,6465,W_Shop_Item,FachK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,6467,W_Shop_Item,FachK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,7166,W_Shop_Item,FachK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,7168,W_Shop_Item,FachK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
 Tools/u4b_menue.py,6735,W_Shop_Item,PostenAnzeigeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,7171,W_Shop_Item,PostenAnzeigeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,7173,W_Shop_Item,PostenAnzeigeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
-Tools/u4b_menue.py,6646,W_Shop_Item,WahlOkK,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
-Tools/u4b_menue.py,7816,W_Shop_Item,nach_knoten_einhaengen,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
-Tools/u4b_menue.py,7819,W_Shop_Item,nach_knoten_einhaengen,ToText(String) mit festem Text, · je , · each ,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
-Tools/u4b_menue.py,7821,W_Shop_Item,nach_knoten_einhaengen,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,6737,W_Shop_Item,PostenAnzeigeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,6738,W_Shop_Item,PostenAnzeigeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,7174,W_Shop_Item,PostenAnzeigeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,7176,W_Shop_Item,PostenAnzeigeK,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text
+Tools/u4b_menue.py,6649,W_Shop_Item,WahlOkK,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
+Tools/u4b_menue.py,7819,W_Shop_Item,nach_knoten_einhaengen,ToText(String) aus Name,,,"bleibt (Eigenname, nicht übersetzen)"
+Tools/u4b_menue.py,7822,W_Shop_Item,nach_knoten_einhaengen,ToText(String) mit festem Text, · je , · each ,"Format Text: Muster als Text-Pin (EN), Zahlen/Namen als Argumente"
+Tools/u4b_menue.py,7824,W_Shop_Item,nach_knoten_einhaengen,ToText(String) aus Variable,,,prüfen: Herkunft der Zeichenkette; sichtbarer Text → FText-Variable bzw. Format Text

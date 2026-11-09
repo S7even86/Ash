@@ -1,0 +1,139 @@
+widget,funktion,knoten,art,key,argumente,zeile,hinweis
+WBP_AshBetrag,SetzeK,SetText auf Zeichen · ToText(String),–,,,7132,Vorzeichen und Münzzahlen
+WBP_AshBetrag,SetzeK,SetText auf G_T · ToText(String),–,,,7133,Vorzeichen und Münzzahlen
+WBP_AshBetrag,SetzeK,SetText auf S_T · ToText(String),–,,,7134,Vorzeichen und Münzzahlen
+WBP_AshBetrag,SetzeK,SetText auf K_T · ToText(String),–,,,7135,Vorzeichen und Münzzahlen
+WBP_AshCoop,ReiterZeigen,SetText auf WeltenInfo · „Suche nach offenen Welten …“,a,coop.searching_for_open_worlds,,2906,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshCoop,ReiterZeigen,SetText auf WeltenInfo · „Offene Welten ohne Passwort. Volle Welten sind gedimmt.“ / „Keine offene Welt gefunden. Mit R neu suchen.“,a,coop.open_worlds_without_a_password | coop.no_open_world_found_press,,2914,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshCoop,ZeilenAnlegen,SetText auf Weltname · ToText(String) · Weltname,–,,,4867,Eingabe des Spielers
+WBP_AshCoop,ZeilenAnlegen,SetText auf CodeAnzeige · „Dein Code: “ / „Der Code entsteht beim ersten Start.“,b+a,coop.your_code | coop.the_code_is_created_on,{0} Einladungscode,4869,Append-Kette → Format Text
+WBP_AshCoop,eingabe,SetText auf FreundeInfo · „Freunde werden geladen …“,a,coop.loading_friends,,4790,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshCoop,eingabe,"SetText auf FreundeInfo · „Freunde, die Ash spielen, stehen oben. Offline gedimmt.“ / „Keine Steam-Freunde gefunden.“",a,coop.friends_playing_ash_are_at | coop.no_steam_friends_found,,4797,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshCoop,eingabe,"SetText auf FreundeInfo · „Steam nicht verbunden. Deine Freunde erscheinen hier, sobald Steam läuft.“",a,coop.steam_not_connected_your_friends,,4799,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshCoop,eingabe,SetText auf CodeStatus · „Suche …“,a,coop.searching,,4802,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshCoop,eingabe,SetText auf CodeStatus · „Keine Welt mit diesem Code gefunden.“,a,coop.no_world_found_with_this,,4816,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshFeuerFach,ZaehlenK,SetText auf Zahl · ToText(String),–,,,7346,Anzahl
+WBP_AshFriendRow,Setzen,SetText auf Name · ToText(String),–,,,4695,"Eigenname, bleibt"
+WBP_AshFriendRow,Setzen,SetText auf Status · „spielt Ash · Welt offen“,a,coop.playing_ash_world_open,,4698,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshFriendRow,Setzen,SetText auf KnopfText · „Beitreten“,a,coop.join,,4699,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshFriendRow,Setzen,SetText auf Status · „spielt Ash · voll oder privat“,a,coop.playing_ash_full_or_private,,4701,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshFriendRow,Setzen,SetText auf Status · „online“,a,coop.online,,4704,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshFriendRow,Setzen,SetText auf KnopfText · „Einladen“,a,coop.invite,,4705,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshFriendRow,Setzen,SetText auf Status · „offline“,a,coop.offline,,4707,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshFriendRow,Setzen,SetText auf Status · „eingeladen“,a,coop.invited,,4721,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshHelpWindow,Zeigen,SetText auf STitel · ToText(String) · GetTitelliste,c,src:<Titel>,,2026,"MakeTextfromStringTable(ST_AshUI, Concat(""src:"", x)); Liste englisch laut ash_st_texte_daten.csv (Titelliste)"
+WBP_AshHelpWindow,Zeigen,SetText auf SText · ToText(String) · GetTextliste,c,src:<Text>,,2027,"MakeTextfromStringTable(ST_AshUI, Concat(""src:"", x)); Liste englisch laut ash_st_texte_daten.csv (Textliste)"
+WBP_AshHelpWindow,Zeigen,SetText auf SZaehler · „Seite “ / „ von “,b,help.page,"{0} Seite, {1} Seitenzahl",2028,Append-Kette → Format Text
+WBP_AshLager,OnMouseButtonDown,ZusatzSetzen · „nur der Host“,a,me.onlyhost,,4551,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshLager,OnMouseButtonDown,ZusatzSetzen · „nur der Host“,a,me.onlyhost,,4552,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshLager,OnMouseButtonDown,SetText auf ChipText · „Lager des Gastgebers“,a,lobby.hosts_camp,,4553,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshLager,OnMouseButtonDown,SetText auf ChipText · „Code “ / „Eigene Welt“,b+a,lobby.code | lobby.own_world,{0} Einladungscode,4556,Append-Kette → Format Text
+WBP_AshLager,OnMouseButtonDown,ZusatzSetzen · „du bist bereit“ / „noch nicht bereit“,a,lobby.you_are_ready | lobby.not_ready_yet,,4571,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshLager,OnMouseButtonDown,SetText auf Countdown · „Aufbruch in “,b,lobby.departing,{0} Countdown,4575,Append-Kette → Format Text
+WBP_AshLager,RauswurfFragen,SetText auf RausText · „“ aus dem Lager entfernen?“,b,lobby.kick_ask,{0} Spielername,5460,Append-Kette → Format Text
+WBP_AshMainMenu,NameSetzen,SetText auf Spielername · ToText(String),–,,,745,"Eigenname, bleibt"
+WBP_AshMainMenu,NameSetzen,SetText auf Spielername · ToText(String),–,,,1035,"Eigenname, bleibt"
+WBP_AshMainMenu,NameSetzen,SetText auf Spielername · ToText(String),–,,,1043,"Eigenname, bleibt"
+WBP_AshMainMenu,Weiterspielen,ZusatzSetzen · ToText(String) · StandDaten,b,save.row,"{0} Weltname (Text; „New Save Game“ → save.test_world), {1} TagUhr mit Komma",1619,StandZeile gibt Text zurück (siehe Hilfsfunktionen); ToText entfällt
+WBP_AshPauseMenu,Einladen,ZusatzSetzen · „nur der Host“,a,me.onlyhost,,1849,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshPauseMenu,Einladen,ZusatzSetzen · „nur der Host“,a,me.onlyhost,,1850,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshPauseMenu,Gruppe,SetText auf GruppeKopf · „Gruppe · “ / „ von 4“,b,pause.group_count,{0} Spielerzahl,1703,Append-Kette → Format Text
+WBP_AshPauseMenu,Gruppe,SetText auf G · ToText(String),–,,,1707,"Eigenname, bleibt"
+WBP_AshPauseMenu,Gruppe,SetText auf G · ToText(String),–,,,1709,"Eigenname, bleibt"
+WBP_AshPauseMenu,Gruppe,SetText auf G · „Freund einladen“,a,pause.invite_a_friend,,1712,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshPauseMenu,Gruppe,SetText auf G · „Platz frei“,a,me.free,,1713,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshPauseMenu,Gruppe,SetText auf GruppeKopf · „Gruppe · “ / „ von 4“,b,pause.group_count,{0} Spielerzahl,3876,Append-Kette → Format Text
+WBP_AshPauseMenu,Gruppe,SetText auf G · ToText(String),–,,,3881,"Eigenname, bleibt"
+WBP_AshPauseMenu,Gruppe,SetText auf G · ToText(String),–,,,3882,"Eigenname, bleibt"
+WBP_AshPauseMenu,Gruppe,SetText auf G · „Freund einladen“,a,pause.invite_a_friend,,3887,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshPauseMenu,Gruppe,SetText auf G · „Platz frei“,a,me.free,,3888,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshPauseMenu,RueckAuf,SetText auf RueckText · „Zurück ins Hauptmenü?“ / „Das Spiel beenden?“,a,me.main_ask | me.quit_ask,,1749,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshPauseMenu,RueckAuf,SetText auf RueckHinweis · „Die Welt endet damit für alle Mitspieler.“,a,pause.this_ends_the_world_for,,1751,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshPauseMenu,RueckAuf,SetText auf RueckHinweis · „Du verlässt die Welt; die anderen spielen weiter.“,a,pause.you_leave_the_world_the,,1753,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshPauseMenu,Speichern,ZusatzSetzen · „gespeichert · “,b,pause.saved_at,{0} Uhrzeit (AsTime),1746,Append-Kette → Format Text
+WBP_AshPauseMenu,Speichern,ZusatzSetzen · „gespeichert · “ / „zuletzt “,b,pause.saved_at,{0} Uhrzeit (AsTime),3908,Append-Kette → Format Text
+WBP_AshPauseMenu,Speichern,ZusatzSetzen · „nur der Host“,a,me.onlyhost,,3930,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshPauseMenu,Speichern,ZusatzSetzen · „nur der Host“,a,me.onlyhost,,3931,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshPauseMenu,Speichern,ZusatzSetzen · „nur der Host“,a,me.onlyhost,,3939,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshPauseMenu,Speichern,ZusatzSetzen · „nur der Host“,a,me.onlyhost,,3940,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshPauseMenu,Speichern,ZusatzSetzen · „nur im Bett oder im Dorf“,a,pause.only_in_a_bed_or,,3943,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshPauseMenu,Speichern,ZusatzSetzen · ToText(String) · ToText(String) zl,b,pause.last_at,{0} DatumP ohne „heute“,3946,ZuletztP gibt Text zurück; String-Replace „heute “ entfällt
+WBP_AshPauseMenu,ZeileP,Ausdruck · „Host · “,b,pause.row_host,{0} Zustand des Mitspielers,3847,Append-Kette → Format Text
+WBP_AshPauseMenu,ZeileP,Ausdruck · „Host · im Spiel“ / „im Spiel“,a,pause.host_in_game | pause.in_game,,3853,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshSaveRow,Setzen,SetText auf Info · ToText(String) · NeuDaten,b,save.row,"{0} TagUhr ohne Komma oder „–“, {1} OrtName",1267,StandZeile gibt Text zurück
+WBP_AshSaveRow,Setzen,SetText auf Welt · „Testwelt“,a,save.test_world,,3660,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshSaveRow,Setzen,SetText auf Info · ToText(String) · NeuDaten,b,save.row,"{0} TagUhr ohne Komma oder „–“, {1} OrtName",3661,StandZeile gibt Text zurück
+WBP_AshSaveRow,Setzen,SetText auf Herkunft · ToText(String) · GetHerkunft,c,src:<Herkunft>,,3663,"MakeTextfromStringTable(ST_AshUI, Concat(""src:"", x)); Liste englisch laut ash_st_texte_daten.csv (gespeicherter Ort, siehe SpeicherOrtP)"
+WBP_AshSaveWindow,Detail,SetText auf DZeile · ToText(String) · Daten d,b,save.row,wie WBP_AshSaveRow,1317,StandZeile gibt Text zurück
+WBP_AshSaveWindow,Detail,SetText auf WKarte · ToText(String) · WKarte,a,save.place_aschtal | ui.proving_grounds | save.place_unknown,,1320,OrtName gibt Text zurück
+WBP_AshSaveWindow,Detail,SetText auf DWelt · „Testwelt“,a,save.test_world,,3685,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshSaveWindow,Detail,SetText auf DZeile · ToText(String) · Daten d,b,save.row,wie WBP_AshSaveRow,3686,StandZeile gibt Text zurück
+WBP_AshSaveWindow,Detail,SetText auf WGespeichert · ToText(String) · WGespeichert,b,save.row,"{0} Datum (save.today / save.yesterday / save.date), {1} HerkunftText (src:)",3687,
+WBP_AshSaveWindow,Detail,SetText auf WSpielzeit · ToText(String) · WSpielzeit,b,save.duration_hm | save.duration_m,"{0} Stunden, {1} Minuten",3694,Dauer gibt Text zurück; „–“ bleibt
+WBP_AshSaveWindow,Detail,SetText auf WGruppe · ToText(String) · WGruppe,–,,,3695,Spielernamen
+WBP_AshSaveWindow,Detail,SetText auf WFigur · ToText(String) · WFigur,–,,,3696,Figurname
+WBP_AshSettingRow,Anzeigen,SetText auf WertText · ToText(String) · WertText,c,src:<Wert>,,2303,"MakeTextfromStringTable(ST_AshUI, Concat(""src:"", x)); Liste englisch laut ash_st_texte_daten.csv (DWerte / NeuWerte)"
+WBP_AshSettingRow,Setzen,SetText auf Name · ToText(String),–,,,2284,"Eigenname, bleibt"
+WBP_AshSettingRow,Setzen,SetText auf Kopf · ToText(String) · Kopf,c,src:<Label>,,2288,"MakeTextfromStringTable(ST_AshUI, Concat(""src:"", x)); Liste englisch laut ash_st_texte_daten.csv (DLabel / NeuLabel)"
+WBP_AshSettingRow,Setzen,SetText auf Info · ToText(String) · Info,c,src:<Text>,,2293,"MakeTextfromStringTable(ST_AshUI, Concat(""src:"", x)); Liste englisch laut ash_st_texte_daten.csv (DText / NeuText)"
+WBP_AshSettings,ReiterZeigen,SetText auf TitelText · ToText(String) · GetReiterNamen,c,src:<Reiter>,,2468,"MakeTextfromStringTable(ST_AshUI, Concat(""src:"", x)); Liste englisch laut ash_st_texte_daten.csv (ReiterNamen)"
+WBP_AshSettings,TonAlle,SetText auf EText · „Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.“,a,settings.hover_over_a_row_a,,4295,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshSettings,TonAlle,SetText auf ETitel · „Über Ash“,a,settings.about_ash,,4296,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshSettings,TonAlle,SetText auf EText · „Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.“,a,settings.hover_over_a_row_a,,4300,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshSettings,Zeigen,SetText auf ETitel · ToText(String) · GetLabel,c,src:<Label>,,2522,"MakeTextfromStringTable(ST_AshUI, Concat(""src:"", x)); Liste englisch laut ash_st_texte_daten.csv (Label der Zeile)"
+WBP_AshSettings,Zeigen,SetText auf EText · ToText(String) · GetErklaerung,c,src:<Text>,,2523,"MakeTextfromStringTable(ST_AshUI, Concat(""src:"", x)); Liste englisch laut ash_st_texte_daten.csv (Erklärung der Zeile)"
+WBP_AshSettings,Zeigen,SetText auf EStd · „Standard: “,b,settings.default,{0} Standardwert (Text der Wahl),2526,Append-Kette → Format Text
+WBP_AshSettings,Zeigen,SetText auf EText · „Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.“,a,settings.hover_over_a_row_a,,2531,Text-Pin → MakeTextfromStringTable(Advanced)
+WBP_AshWorldRow,EigenschaftW,SetText auf Name · ToText(String),–,,,5017,"Eigenname, bleibt"
+WBP_AshWorldRow,EigenschaftW,SetText auf Name · ToText(String),–,,,5019,"Eigenname, bleibt"
+WBP_AshWorldRow,Setzen,SetText auf Name · ToText(String),–,,,2823,"Eigenname, bleibt"
+WBP_AshWorldRow,Setzen,SetText auf Info · „Spieler “ / „ · Ping “ / „ ms“,b,coop.world_info,"{0} Spieler, {1} Höchstzahl, {2} Ping",2824,Append-Kette → Format Text
+W_Bigmap,PinNeuK,SetText auf Name · ToText(String),–,,,5825,"Eigenname, bleibt"
+W_Bigmap,SeiteK,SetText auf GewTitel · ToText(String) · GetGewName,–,,,5874,Name des Markers (Ort oder Spieler)
+W_Bigmap,SeiteK,SetText auf GewArt · ToText(String) · GewArt,b,map.pin_kind_dist,"{0} ART_NAMEN englisch über src:, {1} Abstand gerundet",5875,
+W_Bigmap,SeiteK,SetText auf GewText · ToText(String) · GewText,c,src:<Kurztext>,,5876,"MakeTextfromStringTable(ST_AshUI, Concat(""src:"", x)); Liste englisch laut ash_st_texte_daten.csv (ART_TEXTE)"
+W_Bigmap,TickK,SetText auf MassText · ToText(String),–,,,5922,Maßstab in m
+W_Inventory,kette_einhaengen,Ausdruck · „Rucksack“,a,eq.backpack,,7313,Text-Pin → MakeTextfromStringTable(Advanced)
+W_ItemSlot,AshMuenzFachK,SetText auf AmountText · ToText(String),–,,,7768,leer bzw. Hilfsausdruck im Skript
+W_ItemSlot,nach_knoten_einhaengen,Ausdruck · ToText(String),–,,,7817,leer bzw. Hilfsausdruck im Skript
+W_Refinery,UpdateFuel,SetText auf Text_Fuel · „Brennstoff · brennt noch “,b,fire.fuel_left,"{0} Minuten, {1} Sekunden zweistellig",7397,Append-Kette → Format Text
+W_Shop,AbschliessenK,SetText auf KorbGrund · „Dafür reichen deine Münzen nicht.“,a,shop.you_dont_have_enough_coins,,6156,Text-Pin → MakeTextfromStringTable(Advanced)
+W_Shop,KopfK,SetText auf HaendlerOrt · „ · kauft und verkauft“,b,shop.trader_place,{0} Ort des Händlers,6200,Append-Kette → Format Text
+W_Shop,KorbZeigenK,SetText auf KorbSumme · „Summe: “ / „ Münzen“,b,shop.total,{0} Betrag mit Vorzeichen,6150,Append-Kette → Format Text
+W_Shop,KorbZeigenK,SetText auf KorbDanach · „Deine Münzen danach: “,b,shop.coins_after,{0} Münzen nach dem Handel,6151,Append-Kette → Format Text
+W_Shop,KorbZeigenK,SetText auf KorbGrund · ToText(String),–,,,6152,"Zahlen, Vorzeichen, leerer Grund"
+W_Shop,KorbZeigenK,SetText auf KorbSumme · „Summe: “,b,shop.total,{0} Betrag mit Vorzeichen,6720,Append-Kette → Format Text
+W_Shop,KorbZeigenK,SetText auf KorbDanach · „Deine Münzen danach: “,b,shop.coins_after,{0} Münzen nach dem Handel,6721,Append-Kette → Format Text
+W_Shop,KorbZeigenK,SetText auf KorbGrund · ToText(String),–,,,6722,"Zahlen, Vorzeichen, leerer Grund"
+W_Shop,KorbZeigenK,SetText auf VerkaufInfo · „Gewicht “ / „ kg“,b,shop.weight,"{0} Last, {1} Traglast",6723,Append-Kette → Format Text
+W_Shop,KorbZeigenK,SetText auf VerkaufMuenzen · ToText(String),–,,,6724,"Zahlen, Vorzeichen, leerer Grund"
+W_Shop,KorbZeigenK,Ausdruck · ToText(String),–,,,6727,"Zahlen, Vorzeichen, leerer Grund"
+W_Shop,KorbZeigenK,Ausdruck · ToText(String),–,,,6728,"Zahlen, Vorzeichen, leerer Grund"
+W_Shop,KorbZeigenK,SetText auf KorbGrund · ToText(String),–,,,7189,"Zahlen, Vorzeichen, leerer Grund"
+W_Shop,KorbZeigenK,SetText auf VerkaufInfo · „Gewicht “ / „ kg“,b,shop.weight,"{0} Last, {1} Traglast",7190,Append-Kette → Format Text
+W_Shop,RasterK,SetText auf VerkaufInfo · „Gewicht “ / „ kg“,b,shop.weight,"{0} Last, {1} Traglast",6489,Append-Kette → Format Text
+W_Shop,RasterK,SetText auf VerkaufMuenzen · ToText(String),–,,,6490,"Zahlen, Vorzeichen, leerer Grund"
+W_Shop,WahlOkK,SetText auf WieVieleZahl · ToText(String),–,,,6627,"Zahlen, Vorzeichen, leerer Grund"
+W_Shop_Item,FachK,SetText auf FachPreis · ToText(String),–,,,6459,"Preis, Menge, leer"
+W_Shop_Item,FachK,SetText auf FachMenge · ToText(String),–,,,6465,"Preis, Menge, leer"
+W_Shop_Item,FachK,SetText auf FachMenge · ToText(String),–,,,6467,"Preis, Menge, leer"
+W_Shop_Item,FachK,SetText auf FachMenge · ToText(String),–,,,7166,"Preis, Menge, leer"
+W_Shop_Item,FachK,SetText auf FachMenge · ToText(String),–,,,7168,"Preis, Menge, leer"
+W_Shop_Item,PostenAnzeigeK,"SetText auf ItemName · ToText(String) · "" (je """,b,shop.item_each,"{0} Gegenstandsname über src:, {1} Stückzahl",6735,
+W_Shop_Item,PostenAnzeigeK,SetText auf ItemName · ToText(String) · ItemName,c,src:<Name>,,6737,"MakeTextfromStringTable(ST_AshUI, Concat(""src:"", x)); Liste englisch laut ash_st_texte_daten.csv (Gegenstandsname, alle 538 Namen vorhanden)"
+W_Shop_Item,PostenAnzeigeK,SetText auf TextPrice · ToText(String),–,,,6738,"Preis, Menge, leer"
+W_Shop_Item,PostenAnzeigeK,"SetText auf ItemName · ToText(String) · "" (je """,b,shop.item_each,"{0} Gegenstandsname über src:, {1} Stückzahl",7174,
+W_Shop_Item,PostenAnzeigeK,SetText auf ItemName · ToText(String) · ItemName,c,src:<Name>,,7176,"MakeTextfromStringTable(ST_AshUI, Concat(""src:"", x)); Liste englisch laut ash_st_texte_daten.csv (Gegenstandsname, alle 538 Namen vorhanden)"
+W_Shop_Item,WahlOkK,SetText auf ItemName · ToText(String),–,,,6649,"Eigenname, bleibt"
+W_Shop_Item,nach_knoten_einhaengen,SetText auf ItemName · ToText(String),–,,,7819,"Eigenname, bleibt"
+W_Shop_Item,nach_knoten_einhaengen,SetText auf PostenUnter · „ · je “,b,shop.amount_each,"{0} Anzahl, {1} Stückzahl je Posten",7822,Append-Kette → Format Text
+W_Shop_Item,nach_knoten_einhaengen,SetText auf PostenUnter · ToText(String),–,,,7824,"Preis, Menge, leer"
+"Spielstand-, Pause- und Händler-Helfer",StandZeile,"Append "" · """,b,save.row,{0}/{1} wie oben,,Rückgabe Text statt String; „Testwelt“ → save.test_world
+"Spielstand-, Pause- und Händler-Helfer",TagUhr,"""Tag """,b,save.day | save.day_time | save.day_time_comma,"{0} Tag, {1} UhrText",,Komma wählt den Key
+"Spielstand-, Pause- und Händler-Helfer",Datum / DatumP,"""heute "" / ""gestern """,b,save.today | save.yesterday | save.date,{0} Uhrzeit bzw. {0}.{1}.{2} {3},,
+"Spielstand-, Pause- und Händler-Helfer",Dauer,""" h "" / "" min""",b,save.duration_hm | save.duration_m,"{0} Stunden, {1} Minuten",,„–“ bleibt
+"Spielstand-, Pause- und Händler-Helfer",OrtName,"return ""Aschtal""",a,save.place_aschtal | ui.proving_grounds | save.place_unknown,,,Englisch für Aschtal offen (S7even)
+"Spielstand-, Pause- und Händler-Helfer",HerkunftText,"return ""Autospeichern""",c,src:Autosave,,,gespeicherter Ort über src:; alte Stände (Bett/Dorf/Autospeichern) haben eigene src:-Zeilen
+"Spielstand-, Pause- und Händler-Helfer",SpeicherOrtP,"SetOrtText ""Bett"" / ""Dorf""",c,src:Bed | src:Village,,,"künftig englisch speichern: Bed, Village"
+"Spielstand-, Pause- und Händler-Helfer",ZuletztP,"Append ""zuletzt """,b,pause.last_at,{0} DatumP-Text,,
+"Spielstand-, Pause- und Händler-Helfer",BetragK,""" Münzen""",–,,,,nur noch mit Kurz = true aufrufen; die Münzen stehen im Format shop.total

@@ -1,0 +1,539 @@
+liste,nr,de,en,key
+EINST_N.DLabel,0,Anzeige im Spiel,In-game display,src:In-game display
+EINST_N.DLabel,1,HUD-Dichte,HUD density,src:HUD density
+EINST_N.DWerte,1,Voll,Full,src:Full
+EINST_N.DWerte,1,Schlank,Slim,src:Slim
+EINST_N.DWerte,1,Aus,Off,src:Off
+EINST_N.DText,1,"Wie viel die Anzeige im Spiel zeigt. Schlank blendet Leisten aus, solange sie nichts melden. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.",How much the HUD shows. Slim hides bars while they have nothing to report. Saved; takes effect in game with the HUD rework.,src:How much the HUD shows. Slim hides bars while they have nothing to report. Saved; takes effect in game with the HUD rework.
+EINST_N.DLabel,2,Lebensanzeige,Health display,src:Health display
+EINST_N.DWerte,2,Rauten bei Bedarf,Diamonds when needed,src:Diamonds when needed
+EINST_N.DWerte,2,Immer,Always,src:Always
+EINST_N.DText,2,Rauten bei Bedarf: das Siegel glimmt erst bei Gefahr. Immer: die Rauten bleiben sichtbar. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,Diamonds when needed: the seal glows only in danger. Always: the diamonds stay visible. Saved; takes effect in game with the HUD rework.,src:Diamonds when needed: the seal glows only in danger. Always: the diamonds stay visible. Saved; takes effect in game with the HUD rework.
+EINST_N.DLabel,3,Kompass,Compass,src:Compass
+EINST_N.DWerte,3,An,On,src:On
+EINST_N.DWerte,3,Aus,Off,src:Off
+EINST_N.DText,3,"Kompass am oberen Rand mit Lager, Mitspielern und Zielen. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.","Compass at the top edge with camp, players and objectives. Saved; takes effect in game with the HUD rework.","src:Compass at the top edge with camp, players and objectives. Saved; takes effect in game with the HUD rework."
+EINST_N.DLabel,4,Zahlen an den Leisten,Numbers on bars,src:Numbers on bars
+EINST_N.DWerte,4,An,On,src:On
+EINST_N.DWerte,4,Aus,Off,src:Off
+EINST_N.DText,4,Zeigt Werte wie 86 / 100 neben Leben und Ausdauer. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,Shows values like 86 / 100 next to health and stamina. Saved; takes effect in game with the HUD rework.,src:Shows values like 86 / 100 next to health and stamina. Saved; takes effect in game with the HUD rework.
+EINST_N.DLabel,5,Schadenszahlen,Damage numbers,src:Damage numbers
+EINST_N.DWerte,5,Aus,Off,src:Off
+EINST_N.DWerte,5,An,On,src:On
+EINST_N.DText,5,Zahlen über getroffenen Gegnern. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,Numbers above enemies you hit. Saved; takes effect in game with the HUD rework.,src:Numbers above enemies you hit. Saved; takes effect in game with the HUD rework.
+EINST_N.DLabel,6,Textgröße,Text size,src:Text size
+EINST_N.DWerte,6,Klein,Small,src:Small
+EINST_N.DWerte,6,Mittel,Medium,src:Medium
+EINST_N.DWerte,6,Groß,Large,src:Large
+EINST_N.DText,6,Größe der Schrift in Fenstern und Anzeigen. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,Size of text in windows and the HUD. Saved; takes effect in game with the HUD rework.,src:Size of text in windows and the HUD. Saved; takes effect in game with the HUD rework.
+EINST_N.DLabel,7,Kamera,Camera,src:Camera
+EINST_N.DLabel,8,Sichtfeld Ich-Sicht,First-person field of view,src:First-person field of view
+EINST_N.DWerte,8,70,70,src:70
+EINST_N.DWerte,8,75,75,src:75
+EINST_N.DWerte,8,80,80,src:80
+EINST_N.DWerte,8,85,85,src:85
+EINST_N.DWerte,8,90,90,src:90
+EINST_N.DWerte,8,95,95,src:95
+EINST_N.DWerte,8,100,100,src:100
+EINST_N.DWerte,8,105,105,src:105
+EINST_N.DWerte,8,110,110,src:110
+EINST_N.DText,8,"Wie weit du in der Ich-Sicht siehst, in Grad. Wirkt sofort.","Field of view in first person, in degrees. Takes effect immediately.","src:Field of view in first person, in degrees. Takes effect immediately."
+EINST_N.DLabel,9,Sichtfeld Dritte Person,Third-person field of view,src:Third-person field of view
+EINST_N.DWerte,9,70,70,src:70
+EINST_N.DWerte,9,75,75,src:75
+EINST_N.DWerte,9,80,80,src:80
+EINST_N.DWerte,9,85,85,src:85
+EINST_N.DWerte,9,90,90,src:90
+EINST_N.DWerte,9,95,95,src:95
+EINST_N.DWerte,9,100,100,src:100
+EINST_N.DWerte,9,105,105,src:105
+EINST_N.DWerte,9,110,110,src:110
+EINST_N.DText,9,"Wie weit die Kamera hinter der Figur sieht, in Grad. Wirkt sofort.","Field of view behind the character, in degrees. Takes effect immediately.","src:Field of view behind the character, in degrees. Takes effect immediately."
+EINST_N.DLabel,10,Spiel,Game,src:Game
+EINST_N.DLabel,11,Untertitel,Subtitles,src:Subtitles
+EINST_N.DWerte,11,An,On,src:On
+EINST_N.DWerte,11,Aus,Off,src:Off
+EINST_N.DText,11,Untertitel für Stimmen und Gespräche.,Subtitles for voices and conversations.,src:Subtitles for voices and conversations.
+EINST_N.DLabel,12,Hinweise für Einsteiger,Beginner hints,src:Beginner hints
+EINST_N.DWerte,12,An,On,src:On
+EINST_N.DWerte,12,Aus,Off,src:Off
+EINST_N.DText,12,"Kurze Hinweise beim ersten Mal, z. B. an Stationen. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.","Short hints the first time, e.g. at stations. Saved; takes effect in game with the HUD rework.","src:Short hints the first time, e.g. at stations. Saved; takes effect in game with the HUD rework."
+EINST_N.DLabel,13,Autospeichern (nur Host),Autosave (host only),src:Autosave (host only)
+EINST_N.DWerte,13,Aus,Off,src:Off
+EINST_N.DWerte,13,5 min,5 min,src:5 min
+EINST_N.DWerte,13,10 min,10 min,src:10 min
+EINST_N.DWerte,13,20 min,20 min,src:20 min
+EINST_N.DText,13,Wie oft der Gastgeber die Welt zusätzlich sichert. Die Welt speichert ohnehin laufend. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,How often the host makes an extra backup. The world saves continuously anyway. Saved; takes effect in game with the HUD rework.,src:How often the host makes an extra backup. The world saves continuously anyway. Saved; takes effect in game with the HUD rework.
+EINST_N.DLabel,14,Sprache,Language,src:Language
+EINST_N.DWerte,14,English,English,src:English
+EINST_N.DWerte,14,Deutsch,Deutsch,src:Deutsch
+EINST_N.DText,14,Sprache der Oberfläche. Wirkt sofort.,Interface language. Takes effect immediately.,src:Interface language. Takes effect immediately.
+EINST_N.DLabel,15,Bildschirm,Display,src:Display
+EINST_N.DLabel,16,Fenstermodus,Window mode,src:Window mode
+EINST_N.DWerte,16,Vollbild,Fullscreen,src:Fullscreen
+EINST_N.DWerte,16,Fenster,Window,src:Window
+EINST_N.DWerte,16,Randloses Fenster,Borderless window,src:Borderless window
+EINST_N.DText,16,"Vollbild, eigenes Fenster oder randloses Fenster in Bildschirmgröße. Wirkt sofort.","Fullscreen, window or borderless window at screen size. Takes effect immediately.","src:Fullscreen, window or borderless window at screen size. Takes effect immediately."
+EINST_N.DLabel,17,Auflösung,Resolution,src:Resolution
+EINST_N.DWerte,17,1280x720,1280x720,src:1280x720
+EINST_N.DWerte,17,1600x900,1600x900,src:1600x900
+EINST_N.DWerte,17,1920x1080,1920x1080,src:1920x1080
+EINST_N.DWerte,17,2560x1440,2560x1440,src:2560x1440
+EINST_N.DWerte,17,3840x2160,3840x2160,src:3840x2160
+EINST_N.DText,17,Bildpunkte des Spiels. Wirkt sofort.,Game resolution in pixels. Takes effect immediately.,src:Game resolution in pixels. Takes effect immediately.
+EINST_N.DLabel,18,VSync,VSync,src:VSync
+EINST_N.DWerte,18,Aus,Off,src:Off
+EINST_N.DWerte,18,An,On,src:On
+EINST_N.DText,18,Gleicht die Bildrate an den Bildschirm an und verhindert Risse im Bild. Wirkt sofort.,Matches the frame rate to the display and prevents tearing. Takes effect immediately.,src:Matches the frame rate to the display and prevents tearing. Takes effect immediately.
+EINST_N.DLabel,19,Bildrate,Frame rate,src:Frame rate
+EINST_N.DWerte,19,30,30,src:30
+EINST_N.DWerte,19,60,60,src:60
+EINST_N.DWerte,19,120,120,src:120
+EINST_N.DWerte,19,144,144,src:144
+EINST_N.DWerte,19,Unbegrenzt,Unlimited,src:Unlimited
+EINST_N.DText,19,Höchstzahl der Bilder je Sekunde. Wirkt sofort.,Maximum frames per second. Takes effect immediately.,src:Maximum frames per second. Takes effect immediately.
+EINST_N.DLabel,20,Oberfläche,Interface,src:Interface
+EINST_N.DLabel,21,Minikarte,Minimap,src:Minimap
+EINST_N.DWerte,21,An,On,src:On
+EINST_N.DWerte,21,Aus,Off,src:Off
+EINST_N.DText,21,Kleine Karte am Bildschirmrand.,Small map at the edge of the screen.,src:Small map at the edge of the screen.
+EINST_N.DLabel,22,Chat,Chat,src:Chat
+EINST_N.DWerte,22,An,On,src:On
+EINST_N.DWerte,22,Aus,Off,src:Off
+EINST_N.DText,22,Textchat im Spiel.,Text chat in game.,src:Text chat in game.
+EINST_N.DLabel,23,Bildrate anzeigen,Show frame rate,src:Show frame rate
+EINST_N.DWerte,23,Aus,Off,src:Off
+EINST_N.DWerte,23,An,On,src:On
+EINST_N.DText,23,Zeigt die Bilder je Sekunde in einer Ecke.,Shows frames per second in a corner.,src:Shows frames per second in a corner.
+EINST_N.DLabel,24,Qualität,Quality,src:Quality
+EINST_N.DLabel,25,Sichtweite,View distance,src:View distance
+EINST_N.DWerte,25,Niedrig,Low,src:Low
+EINST_N.DWerte,25,Mittel,Medium,src:Medium
+EINST_N.DWerte,25,Hoch,High,src:High
+EINST_N.DWerte,25,Episch,Epic,src:Epic
+EINST_N.DText,25,Wie weit Dinge und Schatten in der Ferne gezeichnet werden. Wirkt sofort.,How far objects and shadows are drawn in the distance. Takes effect immediately.,src:How far objects and shadows are drawn in the distance. Takes effect immediately.
+EINST_N.DLabel,26,Kantenglättung,Anti-aliasing,src:Anti-aliasing
+EINST_N.DWerte,26,Niedrig,Low,src:Low
+EINST_N.DWerte,26,Mittel,Medium,src:Medium
+EINST_N.DWerte,26,Hoch,High,src:High
+EINST_N.DWerte,26,Episch,Epic,src:Epic
+EINST_N.DText,26,Glättet treppige Kanten. Wirkt sofort.,Smooths jagged edges. Takes effect immediately.,src:Smooths jagged edges. Takes effect immediately.
+EINST_N.DLabel,27,Nachbearbeitung,Post-processing,src:Post-processing
+EINST_N.DWerte,27,Niedrig,Low,src:Low
+EINST_N.DWerte,27,Mittel,Medium,src:Medium
+EINST_N.DWerte,27,Hoch,High,src:High
+EINST_N.DWerte,27,Episch,Epic,src:Epic
+EINST_N.DText,27,"Bildeffekte wie Unschärfe, Leuchten und Farbstimmung. Wirkt sofort.","Image effects such as blur, bloom and colour grading. Takes effect immediately.","src:Image effects such as blur, bloom and colour grading. Takes effect immediately."
+EINST_N.DLabel,28,Schatten,Shadows,src:Shadows
+EINST_N.DWerte,28,Niedrig,Low,src:Low
+EINST_N.DWerte,28,Mittel,Medium,src:Medium
+EINST_N.DWerte,28,Hoch,High,src:High
+EINST_N.DWerte,28,Episch,Epic,src:Epic
+EINST_N.DText,28,Schärfe und Reichweite der Schatten. Wirkt sofort.,Sharpness and range of shadows. Takes effect immediately.,src:Sharpness and range of shadows. Takes effect immediately.
+EINST_N.DLabel,29,Texturen,Textures,src:Textures
+EINST_N.DWerte,29,Niedrig,Low,src:Low
+EINST_N.DWerte,29,Mittel,Medium,src:Medium
+EINST_N.DWerte,29,Hoch,High,src:High
+EINST_N.DWerte,29,Episch,Epic,src:Epic
+EINST_N.DText,29,Schärfe der Oberflächen. Höher braucht mehr Grafikspeicher. Wirkt sofort.,Surface sharpness. Higher needs more video memory. Takes effect immediately.,src:Surface sharpness. Higher needs more video memory. Takes effect immediately.
+EINST_N.DLabel,30,Effekte,Effects,src:Effects
+EINST_N.DWerte,30,Niedrig,Low,src:Low
+EINST_N.DWerte,30,Mittel,Medium,src:Medium
+EINST_N.DWerte,30,Hoch,High,src:High
+EINST_N.DWerte,30,Episch,Epic,src:Epic
+EINST_N.DText,30,"Feuer, Funken, Staub und andere Teilchen. Wirkt sofort.","Fire, sparks, dust and other particles. Takes effect immediately.","src:Fire, sparks, dust and other particles. Takes effect immediately."
+EINST_N.DLabel,31,Vegetation,Vegetation,src:Vegetation
+EINST_N.DWerte,31,Niedrig,Low,src:Low
+EINST_N.DWerte,31,Mittel,Medium,src:Medium
+EINST_N.DWerte,31,Hoch,High,src:High
+EINST_N.DWerte,31,Episch,Epic,src:Epic
+EINST_N.DText,31,Dichte und Reichweite von Gras und Büschen. Wirkt sofort.,Density and range of grass and bushes. Takes effect immediately.,src:Density and range of grass and bushes. Takes effect immediately.
+EINST_N.DLabel,32,Schattierung,Shading,src:Shading
+EINST_N.DWerte,32,Niedrig,Low,src:Low
+EINST_N.DWerte,32,Mittel,Medium,src:Medium
+EINST_N.DWerte,32,Hoch,High,src:High
+EINST_N.DWerte,32,Episch,Epic,src:Epic
+EINST_N.DText,32,Genauigkeit von Licht auf Oberflächen. Wirkt sofort.,Accuracy of light on surfaces. Takes effect immediately.,src:Accuracy of light on surfaces. Takes effect immediately.
+EINST_N.DLabel,33,Beleuchtung,Lighting,src:Lighting
+EINST_N.DLabel,34,Globale Beleuchtung (Lumen),Global illumination (Lumen),src:Global illumination (Lumen)
+EINST_N.DWerte,34,An,On,src:On
+EINST_N.DWerte,34,Aus,Off,src:Off
+EINST_N.DText,34,"Licht, das von Wänden und Boden zurückstrahlt. Aus spart viel Leistung, Innenräume werden dunkler. Wirkt sofort.",Light bouncing off walls and floor. Off saves a lot of performance; interiors get darker. Takes effect immediately.,src:Light bouncing off walls and floor. Off saves a lot of performance; interiors get darker. Takes effect immediately.
+EINST_N.DLabel,35,Lautstärke,Volume,src:Volume
+EINST_N.DLabel,36,Gesamt,Master,src:Master
+EINST_N.DWerte,36,0 %,0 %,src:0 %
+EINST_N.DWerte,36,5 %,5 %,src:5 %
+EINST_N.DWerte,36,10 %,10 %,src:10 %
+EINST_N.DWerte,36,15 %,15 %,src:15 %
+EINST_N.DWerte,36,20 %,20 %,src:20 %
+EINST_N.DWerte,36,25 %,25 %,src:25 %
+EINST_N.DWerte,36,30 %,30 %,src:30 %
+EINST_N.DWerte,36,35 %,35 %,src:35 %
+EINST_N.DWerte,36,40 %,40 %,src:40 %
+EINST_N.DWerte,36,45 %,45 %,src:45 %
+EINST_N.DWerte,36,50 %,50 %,src:50 %
+EINST_N.DWerte,36,55 %,55 %,src:55 %
+EINST_N.DWerte,36,60 %,60 %,src:60 %
+EINST_N.DWerte,36,65 %,65 %,src:65 %
+EINST_N.DWerte,36,70 %,70 %,src:70 %
+EINST_N.DWerte,36,75 %,75 %,src:75 %
+EINST_N.DWerte,36,80 %,80 %,src:80 %
+EINST_N.DWerte,36,85 %,85 %,src:85 %
+EINST_N.DWerte,36,90 %,90 %,src:90 %
+EINST_N.DWerte,36,95 %,95 %,src:95 %
+EINST_N.DWerte,36,100 %,100 %,src:100 %
+EINST_N.DText,36,Lautstärke aller Klänge. Wirkt sofort.,Volume of all sounds. Takes effect immediately.,src:Volume of all sounds. Takes effect immediately.
+EINST_N.DLabel,37,Musik,Music,src:Music
+EINST_N.DWerte,37,0 %,0 %,src:0 %
+EINST_N.DWerte,37,5 %,5 %,src:5 %
+EINST_N.DWerte,37,10 %,10 %,src:10 %
+EINST_N.DWerte,37,15 %,15 %,src:15 %
+EINST_N.DWerte,37,20 %,20 %,src:20 %
+EINST_N.DWerte,37,25 %,25 %,src:25 %
+EINST_N.DWerte,37,30 %,30 %,src:30 %
+EINST_N.DWerte,37,35 %,35 %,src:35 %
+EINST_N.DWerte,37,40 %,40 %,src:40 %
+EINST_N.DWerte,37,45 %,45 %,src:45 %
+EINST_N.DWerte,37,50 %,50 %,src:50 %
+EINST_N.DWerte,37,55 %,55 %,src:55 %
+EINST_N.DWerte,37,60 %,60 %,src:60 %
+EINST_N.DWerte,37,65 %,65 %,src:65 %
+EINST_N.DWerte,37,70 %,70 %,src:70 %
+EINST_N.DWerte,37,75 %,75 %,src:75 %
+EINST_N.DWerte,37,80 %,80 %,src:80 %
+EINST_N.DWerte,37,85 %,85 %,src:85 %
+EINST_N.DWerte,37,90 %,90 %,src:90 %
+EINST_N.DWerte,37,95 %,95 %,src:95 %
+EINST_N.DWerte,37,100 %,100 %,src:100 %
+EINST_N.DText,37,Lautstärke der Musik. Wirkt sofort.,Music volume. Takes effect immediately.,src:Music volume. Takes effect immediately.
+EINST_N.DLabel,38,Welt,World,src:World
+EINST_N.DWerte,38,0 %,0 %,src:0 %
+EINST_N.DWerte,38,5 %,5 %,src:5 %
+EINST_N.DWerte,38,10 %,10 %,src:10 %
+EINST_N.DWerte,38,15 %,15 %,src:15 %
+EINST_N.DWerte,38,20 %,20 %,src:20 %
+EINST_N.DWerte,38,25 %,25 %,src:25 %
+EINST_N.DWerte,38,30 %,30 %,src:30 %
+EINST_N.DWerte,38,35 %,35 %,src:35 %
+EINST_N.DWerte,38,40 %,40 %,src:40 %
+EINST_N.DWerte,38,45 %,45 %,src:45 %
+EINST_N.DWerte,38,50 %,50 %,src:50 %
+EINST_N.DWerte,38,55 %,55 %,src:55 %
+EINST_N.DWerte,38,60 %,60 %,src:60 %
+EINST_N.DWerte,38,65 %,65 %,src:65 %
+EINST_N.DWerte,38,70 %,70 %,src:70 %
+EINST_N.DWerte,38,75 %,75 %,src:75 %
+EINST_N.DWerte,38,80 %,80 %,src:80 %
+EINST_N.DWerte,38,85 %,85 %,src:85 %
+EINST_N.DWerte,38,90 %,90 %,src:90 %
+EINST_N.DWerte,38,95 %,95 %,src:95 %
+EINST_N.DWerte,38,100 %,100 %,src:100 %
+EINST_N.DText,38,"Wind, Tiere, Wasser und andere Klänge der Welt. Wirkt sofort.","Wind, animals, water and other sounds of the world. Takes effect immediately.","src:Wind, animals, water and other sounds of the world. Takes effect immediately."
+EINST_N.DLabel,39,Effekte,Effects,src:Effects
+EINST_N.DWerte,39,0 %,0 %,src:0 %
+EINST_N.DWerte,39,5 %,5 %,src:5 %
+EINST_N.DWerte,39,10 %,10 %,src:10 %
+EINST_N.DWerte,39,15 %,15 %,src:15 %
+EINST_N.DWerte,39,20 %,20 %,src:20 %
+EINST_N.DWerte,39,25 %,25 %,src:25 %
+EINST_N.DWerte,39,30 %,30 %,src:30 %
+EINST_N.DWerte,39,35 %,35 %,src:35 %
+EINST_N.DWerte,39,40 %,40 %,src:40 %
+EINST_N.DWerte,39,45 %,45 %,src:45 %
+EINST_N.DWerte,39,50 %,50 %,src:50 %
+EINST_N.DWerte,39,55 %,55 %,src:55 %
+EINST_N.DWerte,39,60 %,60 %,src:60 %
+EINST_N.DWerte,39,65 %,65 %,src:65 %
+EINST_N.DWerte,39,70 %,70 %,src:70 %
+EINST_N.DWerte,39,75 %,75 %,src:75 %
+EINST_N.DWerte,39,80 %,80 %,src:80 %
+EINST_N.DWerte,39,85 %,85 %,src:85 %
+EINST_N.DWerte,39,90 %,90 %,src:90 %
+EINST_N.DWerte,39,95 %,95 %,src:95 %
+EINST_N.DWerte,39,100 %,100 %,src:100 %
+EINST_N.DText,39,"Schläge, Schritte, Werkzeuge. Wirkt sofort.","Blows, footsteps, tools. Takes effect immediately.","src:Blows, footsteps, tools. Takes effect immediately."
+EINST_N.DLabel,40,Stimmen,Voices,src:Voices
+EINST_N.DWerte,40,0 %,0 %,src:0 %
+EINST_N.DWerte,40,5 %,5 %,src:5 %
+EINST_N.DWerte,40,10 %,10 %,src:10 %
+EINST_N.DWerte,40,15 %,15 %,src:15 %
+EINST_N.DWerte,40,20 %,20 %,src:20 %
+EINST_N.DWerte,40,25 %,25 %,src:25 %
+EINST_N.DWerte,40,30 %,30 %,src:30 %
+EINST_N.DWerte,40,35 %,35 %,src:35 %
+EINST_N.DWerte,40,40 %,40 %,src:40 %
+EINST_N.DWerte,40,45 %,45 %,src:45 %
+EINST_N.DWerte,40,50 %,50 %,src:50 %
+EINST_N.DWerte,40,55 %,55 %,src:55 %
+EINST_N.DWerte,40,60 %,60 %,src:60 %
+EINST_N.DWerte,40,65 %,65 %,src:65 %
+EINST_N.DWerte,40,70 %,70 %,src:70 %
+EINST_N.DWerte,40,75 %,75 %,src:75 %
+EINST_N.DWerte,40,80 %,80 %,src:80 %
+EINST_N.DWerte,40,85 %,85 %,src:85 %
+EINST_N.DWerte,40,90 %,90 %,src:90 %
+EINST_N.DWerte,40,95 %,95 %,src:95 %
+EINST_N.DWerte,40,100 %,100 %,src:100 %
+EINST_N.DText,40,Gesprochene Texte. Wirkt sofort.,Spoken lines. Takes effect immediately.,src:Spoken lines. Takes effect immediately.
+EINST_N.DLabel,41,Nahbereichs-Chat,Proximity chat,src:Proximity chat
+EINST_N.DWerte,41,0 %,0 %,src:0 %
+EINST_N.DWerte,41,5 %,5 %,src:5 %
+EINST_N.DWerte,41,10 %,10 %,src:10 %
+EINST_N.DWerte,41,15 %,15 %,src:15 %
+EINST_N.DWerte,41,20 %,20 %,src:20 %
+EINST_N.DWerte,41,25 %,25 %,src:25 %
+EINST_N.DWerte,41,30 %,30 %,src:30 %
+EINST_N.DWerte,41,35 %,35 %,src:35 %
+EINST_N.DWerte,41,40 %,40 %,src:40 %
+EINST_N.DWerte,41,45 %,45 %,src:45 %
+EINST_N.DWerte,41,50 %,50 %,src:50 %
+EINST_N.DWerte,41,55 %,55 %,src:55 %
+EINST_N.DWerte,41,60 %,60 %,src:60 %
+EINST_N.DWerte,41,65 %,65 %,src:65 %
+EINST_N.DWerte,41,70 %,70 %,src:70 %
+EINST_N.DWerte,41,75 %,75 %,src:75 %
+EINST_N.DWerte,41,80 %,80 %,src:80 %
+EINST_N.DWerte,41,85 %,85 %,src:85 %
+EINST_N.DWerte,41,90 %,90 %,src:90 %
+EINST_N.DWerte,41,95 %,95 %,src:95 %
+EINST_N.DWerte,41,100 %,100 %,src:100 %
+EINST_N.DText,41,Sprache der Mitspieler in deiner Nähe. Wirkt sofort.,Voices of players near you. Takes effect immediately.,src:Voices of players near you. Takes effect immediately.
+EINST_N.DLabel,42,Maus,Mouse,src:Mouse
+EINST_N.DLabel,43,Mausempfindlichkeit,Mouse sensitivity,src:Mouse sensitivity
+EINST_N.DWerte,43,1,1,src:1
+EINST_N.DWerte,43,2,2,src:2
+EINST_N.DWerte,43,3,3,src:3
+EINST_N.DWerte,43,4,4,src:4
+EINST_N.DWerte,43,5,5,src:5
+EINST_N.DWerte,43,6,6,src:6
+EINST_N.DWerte,43,7,7,src:7
+EINST_N.DWerte,43,8,8,src:8
+EINST_N.DWerte,43,9,9,src:9
+EINST_N.DWerte,43,10,10,src:10
+EINST_N.DText,43,Wie schnell sich die Kamera mit der Maus dreht. Wirkt sofort.,How fast the camera turns with the mouse. Takes effect immediately.,src:How fast the camera turns with the mouse. Takes effect immediately.
+EINST_N.DLabel,44,Empfindlichkeit beim Zielen,Aim sensitivity,src:Aim sensitivity
+EINST_N.DWerte,44,1,1,src:1
+EINST_N.DWerte,44,2,2,src:2
+EINST_N.DWerte,44,3,3,src:3
+EINST_N.DWerte,44,4,4,src:4
+EINST_N.DWerte,44,5,5,src:5
+EINST_N.DWerte,44,6,6,src:6
+EINST_N.DWerte,44,7,7,src:7
+EINST_N.DWerte,44,8,8,src:8
+EINST_N.DWerte,44,9,9,src:9
+EINST_N.DWerte,44,10,10,src:10
+EINST_N.DText,44,Wie schnell sich die Kamera beim Zielen dreht. Wirkt sofort.,How fast the camera turns while aiming. Takes effect immediately.,src:How fast the camera turns while aiming. Takes effect immediately.
+EINST_N.DLabel,45,Tasten,Keys,src:Keys
+EINST_N.DLabel,46,Laufen,Move,src:Move
+EINST_N.DText,46,W A S D,W A S D,src:W A S D
+EINST_N.DLabel,47,Springen,Jump,src:Jump
+EINST_N.DText,47,Leertaste,Space,src:Space
+EINST_N.DLabel,48,Sprinten,Sprint,src:Sprint
+EINST_N.DText,48,Shift,Shift,src:Shift
+EINST_N.DLabel,49,Ducken,Crouch,src:Crouch
+EINST_N.DText,49,Strg oder C,Ctrl or C,src:Ctrl or C
+EINST_N.DLabel,50,Benutzen,Use,src:Use
+EINST_N.DText,50,E,E,src:E
+EINST_N.DLabel,51,Rucksack,Backpack,src:Backpack
+EINST_N.DText,51,Tab,Tab,src:Tab
+EINST_N.DLabel,52,Karte,Map,src:Map
+EINST_N.DText,52,M,M,src:M
+EINST_N.DLabel,53,Tagebuch,Journal,src:Journal
+EINST_N.DText,53,J,J,src:J
+EINST_N.DLabel,54,Fertigkeiten,Skills,src:Skills
+EINST_N.DText,54,K,K,src:K
+EINST_N.DLabel,55,Pause,Pause,src:Pause
+EINST_N.DText,55,P,P,src:P
+EINST_N.DLabel,56,Nahbereichs-Chat,Proximity chat,src:Proximity chat
+EINST_N.DText,56,L,L,src:L
+EINST_N.DLabel,57,Lesbarkeit,Readability,src:Readability
+EINST_N.DLabel,58,Textgröße,Text size,src:Text size
+EINST_N.DWerte,58,Klein,Small,src:Small
+EINST_N.DWerte,58,Mittel,Medium,src:Medium
+EINST_N.DWerte,58,Groß,Large,src:Large
+EINST_N.DText,58,Gleiche Einstellung wie unter Spiel. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,Same setting as under Game. Saved; takes effect in game with the HUD rework.,src:Same setting as under Game. Saved; takes effect in game with the HUD rework.
+EINST_N.DLabel,59,Untertitelgröße,Subtitle size,src:Subtitle size
+EINST_N.DWerte,59,Klein,Small,src:Small
+EINST_N.DWerte,59,Mittel,Medium,src:Medium
+EINST_N.DWerte,59,Groß,Large,src:Large
+EINST_N.DText,59,Größe der Untertitel. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,Size of the subtitles. Saved; takes effect in game with the HUD rework.,src:Size of the subtitles. Saved; takes effect in game with the HUD rework.
+EINST_N.DLabel,60,Bewegung,Motion,src:Motion
+EINST_N.DLabel,61,Kamerawackeln,Camera shake,src:Camera shake
+EINST_N.DWerte,61,An,On,src:On
+EINST_N.DWerte,61,Aus,Off,src:Off
+EINST_N.DText,61,"Wackeln der Kamera bei Treffern, Sprüngen und Landungen. Wirkt sofort.","Camera shake on hits, jumps and landings. Takes effect immediately.","src:Camera shake on hits, jumps and landings. Takes effect immediately."
+EINST_N.DLabel,62,Ash,Ash,src:Ash
+EINST_N.DLabel,63,Arbeitstitel · Slice 0.1,Working title · Slice 0.1,src:Working title · Slice 0.1
+EINST_N.DText,63,S7 Games,S7 Games,src:S7 Games
+EINST_N.DLabel,64,Engine,Engine,src:Engine
+EINST_N.DText,64,"Unreal Engine 5.8, Epic Games","Unreal Engine 5.8, Epic Games","src:Unreal Engine 5.8, Epic Games"
+EINST_N.DLabel,65,Schriften,Fonts,src:Fonts
+EINST_N.DLabel,66,Cinzel,Cinzel,src:Cinzel
+EINST_N.DText,66,Natanael Gama · SIL Open Font License 1.1,Natanael Gama · SIL Open Font License 1.1,src:Natanael Gama · SIL Open Font License 1.1
+EINST_N.DLabel,67,Oswald,Oswald,src:Oswald
+EINST_N.DText,67,Vernon Adams u. a. · SIL Open Font License 1.1,Vernon Adams et al. · SIL Open Font License 1.1,src:Vernon Adams et al. · SIL Open Font License 1.1
+EINST_N.DLabel,68,Source Sans 3,Source Sans 3,src:Source Sans 3
+EINST_N.DText,68,"Paul D. Hunt, Adobe · SIL Open Font License 1.1","Paul D. Hunt, Adobe · SIL Open Font License 1.1","src:Paul D. Hunt, Adobe · SIL Open Font License 1.1"
+EINST_N.DLabel,69,Namensnennungen (CC BY 4.0),Attributions (CC BY 4.0),src:Attributions (CC BY 4.0)
+EINST_N.DLabel,70,Bow & Arrow,Bow & Arrow,src:Bow & Arrow
+EINST_N.DText,70,Froggreen · CC BY 4.0,Froggreen · CC BY 4.0,src:Froggreen · CC BY 4.0
+EINST_N.DLabel,71,Cool Bow,Cool Bow,src:Cool Bow
+EINST_N.DText,71,Incg5764 · CC BY 4.0,Incg5764 · CC BY 4.0,src:Incg5764 · CC BY 4.0
+EINST_N.DLabel,72,Medieval water Bag,Medieval water Bag,src:Medieval water Bag
+EINST_N.DText,72,Sizu · CC BY 4.0,Sizu · CC BY 4.0,src:Sizu · CC BY 4.0
+EINST_N.DLabel,73,Primal hunter,Primal hunter,src:Primal hunter
+EINST_N.DText,73,minghau · CC BY 4.0,minghau · CC BY 4.0,src:minghau · CC BY 4.0
+Setzen-Aufruf NeuLabel,0,Spieler,Players,src:Players
+Setzen-Aufruf NeuWerte,0,2,2,src:2
+Setzen-Aufruf NeuWerte,0,3,3,src:3
+Setzen-Aufruf NeuWerte,0,4,4,src:4
+Setzen-Aufruf NeuText,0,Wie viele Spieler die Welt höchstens hat.,The most players the world can have.,src:The most players the world can have.
+Setzen-Aufruf NeuLabel,0,Nur Freunde,Friends only,src:Friends only
+Setzen-Aufruf NeuWerte,0,Aus,Off,src:Off
+Setzen-Aufruf NeuWerte,0,An,On,src:On
+Setzen-Aufruf NeuText,0,An: nur Steam-Freunde sehen und betreten die Welt.,On: only Steam friends can see and join the world.,src:On: only Steam friends can see and join the world.
+Setzen-Aufruf NeuLabel,0,Tageslänge,Day length,src:Day length
+Setzen-Aufruf NeuWerte,0,30 min,30 min,src:30 min
+Setzen-Aufruf NeuWerte,0,60 min,60 min,src:60 min
+Setzen-Aufruf NeuWerte,0,90 min,90 min,src:90 min
+Setzen-Aufruf NeuText,0,Wie lange ein Tag in der Welt dauert.,How long a day lasts in the world.,src:How long a day lasts in the world.
+WBP_AshSettings.ReiterNamen,0,Spiel,Game,src:Game
+WBP_AshSettings.ReiterNamen,1,Anzeige,HUD,src:HUD
+WBP_AshSettings.ReiterNamen,2,Grafik,Graphics,src:Graphics
+WBP_AshSettings.ReiterNamen,3,Ton,Audio,src:Audio
+WBP_AshSettings.ReiterNamen,4,Steuerung,Controls,src:Controls
+WBP_AshSettings.ReiterNamen,5,Barrierefreiheit,Accessibility,src:Accessibility
+WBP_AshSettings.ReiterNamen,6,Über,About,src:About
+WBP_AshHelpWindow.Titelliste,0,Laufen und Springen,Movement and jumping,src:Movement and jumping
+WBP_AshHelpWindow.Textliste,0,"W A S D laufen, Maus umsehen.
+Shift halten: sprinten.
+Leertaste: springen.","W A S D to move, mouse to look around.
+Hold Shift: sprint.
+Space: jump.","src:W A S D to move, mouse to look around.
+Hold Shift: sprint.
+Space: jump."
+WBP_AshHelpWindow.Titelliste,1,"Ducken, Liegen, Ausweichen","Crouch, prone, dodge","src:Crouch, prone, dodge"
+WBP_AshHelpWindow.Textliste,1,"Strg oder C: ducken.
+Y: hinlegen.
+Alt: ausweichen (Rolle).
+V: Ansicht wechseln.","Ctrl or C: crouch.
+Y: go prone.
+Alt: dodge (roll).
+V: switch view.","src:Ctrl or C: crouch.
+Y: go prone.
+Alt: dodge (roll).
+V: switch view."
+WBP_AshHelpWindow.Titelliste,2,Angreifen,Attacking,src:Attacking
+WBP_AshHelpWindow.Textliste,2,"Linke Maustaste: angreifen oder benutzen.
+Rechte Maustaste: zielen.
+R: nachladen.","Left mouse button: attack or use.
+Right mouse button: aim.
+R: reload.","src:Left mouse button: attack or use.
+Right mouse button: aim.
+R: reload."
+WBP_AshHelpWindow.Titelliste,3,Schnellleiste,Quickslots,src:Quickslots
+WBP_AshHelpWindow.Textliste,3,"1 bis 9: Platz der Schnellleiste nehmen.
+F: Licht.","1 to 9: take a hotbar slot.
+F: light.","src:1 to 9: take a hotbar slot.
+F: light."
+WBP_AshHelpWindow.Titelliste,4,Fenster öffnen,Open windows,src:Open windows
+WBP_AshHelpWindow.Textliste,4,"Tab: Rucksack.
+M: Karte.
+P: Pause.
+E: mit Dingen und Stationen umgehen.","Tab: backpack.
+M: map.
+P: pause.
+E: interact with things and stations.","src:Tab: backpack.
+M: map.
+P: pause.
+E: interact with things and stations."
+WBP_AshHelpWindow.Titelliste,5,In den Fenstern,In the windows,src:In the windows
+WBP_AshHelpWindow.Textliste,5,"Q und E: Reiter wechseln.
+Esc: schließen.
+Enter: bestätigen.","Q and E: switch tabs.
+Esc: close.
+Enter: confirm.","src:Q and E: switch tabs.
+Esc: close.
+Enter: confirm."
+WBP_AshHelpWindow.Titelliste,6,Benutzen und Menü,Use and menu,src:Use and menu
+WBP_AshHelpWindow.Textliste,6,"Q und E: Reiter wechseln.
+Doppelklick oder Enter: benutzen.
+Rechtsklick: Menü am Gegenstand.
+Shift+Klick: in das andere Fenster übertragen.","Q and E: switch tabs.
+Double-click or Enter: use.
+Right-click: item menu.
+Shift+click: move to the other window.","src:Q and E: switch tabs.
+Double-click or Enter: use.
+Right-click: item menu.
+Shift+click: move to the other window."
+WBP_AshHelpWindow.Titelliste,7,Teilen und Ablegen,Split and drop,src:Split and drop
+WBP_AshHelpWindow.Textliste,7,"Shift- oder Alt-Ziehen: Stapel teilen.
+G: ein Teil fallen lassen.
+Entf: zerstören (mit Rückfrage).
+F: sortieren.","Shift or Alt drag: split a stack.
+G: drop one item.
+Del: destroy (asks first).
+F: sort.","src:Shift or Alt drag: split a stack.
+G: drop one item.
+Del: destroy (asks first).
+F: sort."
+WBP_AshHelpWindow.Titelliste,8,An der Kiste,At the chest,src:At the chest
+WBP_AshHelpWindow.Textliste,8,"T: alles nehmen.
+Shift+G: alles einlagern.
+Esc: Kiste schließen.","T: take all.
+Shift+G: store all.
+Esc: close the chest.","src:T: take all.
+Shift+G: store all.
+Esc: close the chest."
+WBP_AshHelpWindow.Titelliste,9,Herstellen,CRAFT,src:CRAFT
+WBP_AshHelpWindow.Textliste,9,"E an einer Station öffnet ihr Herstellen.
+Rezept wählen, Enter: herstellen.
+F: Rezept anheften.
+Aufträge laufen in der Reihe nacheinander.","E at a station opens its crafting.
+Choose a recipe, Enter: craft.
+F: pin the recipe.
+Orders run one after another in the queue.","src:E at a station opens its crafting.
+Choose a recipe, Enter: craft.
+F: pin the recipe.
+Orders run one after another in the queue."
+WBP_AshHelpWindow.Titelliste,10,Bauen,Build,src:Build
+WBP_AshHelpWindow.Textliste,10,"Bauen geht im Bereich einer eigenen Fahne.
+Schlafrolle und Lagerfeuer gehen überall.
+Bauteile stellst du an der Werkbank her.","You can build within the area of your own flag.
+Bedroll and campfire work anywhere.
+You craft building parts at the workbench.","src:You can build within the area of your own flag.
+Bedroll and campfire work anywhere.
+You craft building parts at the workbench."
+WBP_AshHelpWindow.Titelliste,11,Reparieren,REPAIR,src:REPAIR
+WBP_AshHelpWindow.Textliste,11,"Reparieren geht an Werkbank, Amboss und Schneiderbank.
+Im Rucksack das Teil wählen, dann Reparieren.","Repair at the workbench, anvil and tailor bench.
+Choose the item in the backpack, then Repair.","src:Repair at the workbench, anvil and tailor bench.
+Choose the item in the backpack, then Repair."
+WBP_AshHelpWindow.Titelliste,12,Handeln,Trading,src:Trading
+WBP_AshHelpWindow.Textliste,12,"E gedrückt halten spricht den Händler an.
+Im Händlerfenster kaufen und verkaufen.","Hold E to talk to the trader.
+Buy and sell in the trader window.","src:Hold E to talk to the trader.
+Buy and sell in the trader window."
+WBP_AshHelpWindow.Titelliste,13,Zusammen spielen,Playing together,src:Playing together
+WBP_AshHelpWindow.Textliste,13,"In der Pause „Freunde einladen“ (Tab) öffnet die Steam-Einladung.
+Nur der Gastgeber speichert und lädt.","In the pause menu, “Invite friends” (Tab) opens the Steam invite.
+Only the host saves and loads.","src:In the pause menu, “Invite friends” (Tab) opens the Steam invite.
+Only the host saves and loads."
+W_Bigmap ART_NAMEN,0,Ort,Place,src:Place
+W_Bigmap ART_NAMEN,1,Lager,Camp,src:Camp
+W_Bigmap ART_NAMEN,2,Mitspieler,Teammate,src:Teammate
+W_Bigmap ART_NAMEN,3,Grab,Grave,src:Grave
+W_Bigmap ART_NAMEN,4,Questziel,Quest objective,src:Quest objective
+W_Bigmap ART_NAMEN,5,Eigener Marker,My marker,src:My marker
+W_Bigmap ART_TEXTE,0,"Ein Ort mit Wappen. Hier gibt es Schutz, Handel oder Gefahr.","A place with a crest. Shelter, trade or danger.","src:A place with a crest. Shelter, trade or danger."
+W_Bigmap ART_TEXTE,1,Ein Bett: Hier wachst du nach dem Tod wieder auf.,A bed: you wake here after death.,src:A bed: you wake here after death.
+W_Bigmap ART_TEXTE,2,Ein Mitspieler aus deiner Gruppe.,A player from your group.,src:A player from your group.
+W_Bigmap ART_TEXTE,3,Hier bist du zuletzt gestorben. Deine Sachen liegen noch dort.,You last died here. Your belongings are still there.,src:You last died here. Your belongings are still there.
+W_Bigmap ART_TEXTE,4,Das Ziel deiner aktuellen Aufgabe.,The goal of your current task.,src:The goal of your current task.
+W_Bigmap ART_TEXTE,5,Dein eigener Marker. Er bleibt nach dem Speichern erhalten.,Your own marker. It stays after saving.,src:Your own marker. It stays after saving.
+SpeicherOrtP/HerkunftText (gespeicherter Ort),0,Bett,Bed,src:Bed
+alte Spielstände (deutsch gespeichert),0,Bett,Bett,src:Bett
+SpeicherOrtP/HerkunftText (gespeicherter Ort),1,Dorf,Village,src:Village
+alte Spielstände (deutsch gespeichert),1,Dorf,Dorf,src:Dorf
+SpeicherOrtP/HerkunftText (gespeicherter Ort),2,Autospeichern,Autosave,src:Autosave
+alte Spielstände (deutsch gespeichert),2,Autospeichern,Autospeichern,src:Autospeichern
