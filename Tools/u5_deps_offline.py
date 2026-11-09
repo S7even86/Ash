@@ -16,7 +16,11 @@ FREMD = re.compile(rb"/(?:MetaHumanCharacter|Game/EasySurvivalRPG)/[A-Za-z0-9_\-
 AUSSCHLUSS = ("AC_AshKleidung", "AC_AshFigur", "WBP_AshCharacterPick", "BP_AshPlayerCharacter", "BP_AshPlayerCharacter_F", "ABP_AshFigur", "SG_AshFigur",
               # Creator-Quellassets (Klasse MetaHumanCharacter, nur mit Plugin ladbar, nicht fürs Spiel): bleiben in G:\Game
               "MH_Ash_M", "MH_Ash_F", "MH_Ash_M_K1", "MH_Ash_M_K2", "MH_Ash_M_K3", "MH_Ash_M_K4", "MH_Ash_F_K1")
+import csv
+FREMD_KLEIDUNG = sorted({r["mesh"] for r in csv.DictReader(open("G:/Game/Tools/ash_tables/ash_kleidung.csv", encoding="utf-8"))
+                         if r["mesh"] and r["mesh"].startswith("/Game/Vendor/")})   # Fremd-Kleidung der 36 Stücke (Plan-Zeile „nur benutzte Dateien“)
 ZEILEN = {  # Tabelle „Bestand Ash“ im U5-Plan
+    "Fremd-Kleidung": FREMD_KLEIDUNG,
     "MH_Ash_M": ["/Game/MetaHumans/MH_Ash_M"],
     "Common": ["/Game/MetaHumans/Common"],
     "Characters/MetaHumans": ["/Game/Ash/Characters/MetaHumans"],
@@ -54,7 +58,7 @@ os.makedirs(AUSGABE, exist_ok=True)
 kopieren = "--kopieren" in sys.argv
 gesamt_neu, fremd = {}, {}
 for zeile, ordner in ZEILEN.items():
-    seeds = [p for o in ordner for p in pakete_in(o)]
+    seeds = [p for o in ordner for p in (pakete_in(o) if datei(o, QUELLE) is None else [o])]
     seen, todo, fehlt, aussen = set(), list(seeds), [], set()
     while todo:
         pkg = todo.pop()
@@ -78,7 +82,7 @@ for zeile, ordner in ZEILEN.items():
                 todo.append(ref)
     vorhanden = sorted(p for p in seen if datei(p, QUELLE))
     neu = [p for p in vorhanden if not datei(p, ZIEL)]
-    direkt = [p for p in neu if any(p.startswith(o + "/") for o in ordner)]
+    direkt = [p for p in neu if any(p.startswith(o + "/") or p == o for o in ordner)]
     huelle = [p for p in neu if p not in direkt]
     mb = sum(groesse(datei(p, QUELLE)) for p in neu) / 2**20
     print(f"U5-DEPS {zeile}: {len(seeds)} Pakete im Ordner, {len(vorhanden)} erreichbar, {len(neu)} fehlen in H:\\ASH ({mb:.0f} MB: {len(direkt)} im Ordner, {len(huelle)} Hülle), {len(fehlt)} Verweise ins Leere")
@@ -91,7 +95,7 @@ for zeile, ordner in ZEILEN.items():
     for p in direkt:
         gesamt_neu.setdefault(p, []).append(zeile)
 
-huelle_fremd = sorted(p for p in gesamt_neu if not any(p.startswith(o + "/") for z in ZEILEN.values() for o in z))
+huelle_fremd = sorted(p for p in gesamt_neu if not any(p.startswith(o + "/") or p == o for z in ZEILEN.values() for o in z))
 from collections import Counter
 praefix = Counter("/".join(p.split("/")[:4]) for p in gesamt_neu)
 print(f"U5-DEPS gesamt eindeutig: {len(gesamt_neu)} Pakete, {sum(groesse(datei(p, QUELLE)) for p in gesamt_neu) / 2**20:.0f} MB; je Wurzel: " + ", ".join(f"{k} {v}" for k, v in praefix.most_common()))
