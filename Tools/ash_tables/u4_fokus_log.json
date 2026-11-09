@@ -1,0 +1,81 @@
+{
+ "/Game/Ash/UI/Lobby/W_LobbyMenu": [
+  "BackButton"
+ ],
+ "/Game/Ash/UI/Lobby/W_LobbyInfo": [
+  "btnKick"
+ ],
+ "/Game/Ash/UI/Menus/WBP_AshCoop": [
+  "KnopfAktualisieren",
+  "KnopfCode",
+  "KnopfEinladen",
+  "KnopfFreunde",
+  "KnopfStand",
+  "KnopfStart",
+  "KnopfZurueck"
+ ],
+ "/Game/Ash/UI/Menus/WBP_AshFriendRow": [
+  "Knopf"
+ ],
+ "/Game/Ash/UI/Menus/WBP_AshSaveWindow": [
+  "KnopfLaden",
+  "KnopfLoeschen",
+  "KnopfZurueck"
+ ],
+ "/Game/Ash/UI/Menus/WBP_AshSettings": [
+  "KnopfStandard",
+  "KnopfZurueck"
+ ],
+ "/Game/Ash/UI/W_Inventory": [
+  "AshBenchRep",
+  "AshBenchRepAll",
+  "AshBenchTake",
+  "AshBtnDestroy",
+  "AshBtnDrop",
+  "AshBtnDropAll",
+  "AshBtnSort",
+  "AshConfirmNo",
+  "AshConfirmYes",
+  "AshCSort",
+  "AshCStack",
+  "AshCStore",
+  "AshCTake",
+  "AshFilter0",
+  "AshFilter1",
+  "AshFilter2",
+  "AshFilter3",
+  "AshFilter4",
+  "AshFilter5",
+  "AshFilter6"
+ ],
+ "/Game/Ash/UI/W_Crafting": [
+  "AshCF0",
+  "AshCF1",
+  "AshCF2",
+  "AshCF3",
+  "AshCF4",
+  "AshCF5",
+  "AshCF6",
+  "AshCQClear",
+  "AshR10",
+  "AshRAll",
+  "AshRPin"
+ ],
+ "/Game/Ash/UI/W_Inventory_ItemOptions": [
+  "AshMenuDestroy"
+ ],
+ "/Game/Ash/UI/Menus/WBP_AshWorldRow": [
+  "KnopfBeitreten"
+ ],
+ "/Game/Ash/UI/Menus/WBP_AshPauseMenu": [
+  "KnopfEinladen"
+ ],
+ "/Game/Ash/UI/Mission/W_PauseMenu": [
+  "BackButton"
+ ],
+ "/Game/Ash/UI/Menus/WBP_AshHelpWindow": [
+  "KnopfZurueck",
+  "KnopfZu",
+  "KnopfVor"
+ ]
+}

@@ -2036,3 +2036,35 @@ if U10 == "rueck_fokus":
     for p in dict.fromkeys(meine):
         kompilieren(p)
     speichern()
+
+
+# ===================== Alle Ash-Knöpfe nicht fokussierbar (S7even 09.11.: „bei den anklickbaren Dingern mehrfach drücken“) =====================
+# Viele Fenster setzen im Tick den Tastatur-Fokus aufs Fenster zurück (Hauptmenü, Pause, Einstellungen, Inventar AshFocusTick …). Ein Knopf,
+# der beim Drücken den Fokus nimmt, verliert ihn im nächsten Bild und bricht den Klick ab. Bedienung ist Maus + Tasten am Fenster
+# (OnKeyDown), keine Fokus-Navigation – darum alle Buttons unter /Game/Ash/UI is_focusable = False. Zurück: Liste FOKUS_LOG.
+if U10 == "knoepfe_fokus":
+    import json as _j
+    log = {}
+    for a in ar.get_assets_by_path("/Game/Ash/UI", recursive=True):
+        if str(a.asset_class_path.asset_name) != "WidgetBlueprint":
+            continue
+        p = str(a.package_name)
+        try:
+            unreal.load_asset(p)
+            tree = baum(p)
+        except Exception:
+            continue
+        geaendert = []
+        for n, kl, par, _ in tree:
+            w = w_(p, n)
+            if isinstance(w, unreal.Button) and w.get_editor_property("is_focusable"):
+                w.set_editor_property("is_focusable", False)
+                geaendert.append(n)
+        if geaendert:
+            log[p] = geaendert
+            meine.append(p)
+    open("G:/Game/Tools/ash_tables/u4_fokus_log.json", "w", encoding="utf-8").write(_j.dumps(log, ensure_ascii=False, indent=1))
+    print(TAG, "Knöpfe", sum(len(v) for v in log.values()), "in", len(log), "Fenstern")
+    for p in dict.fromkeys(meine):
+        kompilieren(p)
+    speichern()
