@@ -1,4 +1,4 @@
-# Handtest U4b Menüs (08.11., Stand nach S7evens Antworten)
+# Handtest U4b Menüs (08.11., Stand nach S7evens Antworten; 09.11. Punkt 22 Klänge)
 
 Ablauf in fester Reihenfolge. Urteile: passt / falsch / später. Punkte 8 und 17 brauchen zwei Rechner mit Steam. Ladebildschirme erscheinen nur außerhalb des Editor-Play (gepacktes Spiel oder Standalone). Testkarte: `L_AshTests`, Hof 12 (Händler) und Hof 13 (Karte, Bett).
 
@@ -25,3 +25,4 @@ Ablauf in fester Reihenfolge. Urteile: passt / falsch / später. Punkte 8 und 17
 | 19 | Welt | O, T und am Gamepad Steuerkreuz unten drücken. | Nichts passiert (Emote, Aufwertmodus und Begleiter sind vorerst aus der Eingabe genommen). |
 | 20 | Bauen | Kostenzeile und Leben am Hammer. | Später (wartet auf U3b). |
 | 21 | Hof 11 | Am Lagerfeuer (Fire) E drücken, Holz (Wood) aus dem Rucksack haben. Unter Brennstoff auf Wood klicken, unter Kochen auf Raw Meat. | Feuer-Fenster neben dem Rucksack: Leiste „Brennstoff · brennt noch m:ss“ wächst; Fleisch liegt unter „Im Feuer“ und erscheint gegart unter „Fertig“, ein Klick nimmt es heraus. |
+| 22 | Überall | Ton an. Tab, P und M öffnen und schließen; Q/E wechselt Reiter; mit der Maus über Knöpfe und Menüeinträge fahren und klicken; beim Trader „Handel abschließen“, einmal mit zu wenig Münzen. Dann Einstellungen → Ton → „Effekte“ auf 0 stellen und Tab drücken. | Sieben eigene Klänge: Öffnen (Beutel), Schließen, Klick, leises Überfahren, Münzen beim Kauf, dumpfer Fehler bei zu wenig Münzen oder gedimmten Einträgen, Blättern beim Reiterwechsel. Alle etwa gleich laut; bei „Effekte“ 0 ist nichts mehr zu hören. |

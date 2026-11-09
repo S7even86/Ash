@@ -38,7 +38,7 @@ Genaue Begründungen, Abhängigkeiten und Aufwand: [Entwurf Roadmap spielbar](su
 | 3 | U3a Gegenstände | Rohstoffe und Gegenstände tragen Ash-Namen | fertig, Handtest bestanden (05.11.) | [Bericht](analysis/2026-11-05-umps-u3a-bericht.md) |
 | 4 | **M0 Koop spielbar** | zu zweit fällen, sammeln, herstellen, eine Wand setzen, kämpfen, speichern | gebaut (05.11.); Packen später, Steam mit echtem Konto ungeprüft | [Bericht](analysis/2026-11-05-m0-bericht.md) |
 | 5 | U4a Spiel-Fenster | Inventar, Herstellen, Kisten und HUD sehen nach Ash aus | fertig, Handtest und QA bestanden (06.11.) | [Bericht](analysis/2026-11-06-u4a-bericht.md) |
-| 6 | U4b Menüs | Hauptmenü, Lobby „Lager vor dem Aufbruch“, Pause im Ash-Stil | gebaut (08.11.), Handtest offen | [Bericht](analysis/2026-11-08-u4b-bericht.md) |
+| 6 | U4b Menüs | Hauptmenü, Lobby „Lager vor dem Aufbruch“, Pause im Ash-Stil | gebaut (09.11., mit Klängen, Prüfung 52/52), Handtest offen (22 Punkte) | [Bericht](analysis/2026-11-08-u4b-bericht.md) |
 | 7 | Fenster im Stil A3 nachziehen | Spiel-Fenster mit Rahmen, Ecken und Titeln wie die Menüs | **als Nächstes** (S7even 08.11.) | STAND „Läuft gerade“ |
 | 8 | Probe der harten Teile | Beleg, dass der Ash-Nahkampf und die Kleidung am MetaHuman auf UMPS laufen; Schätzung für GASP | offen, höchstens 2 Bautage | [Übergabe](analysis/2026-11-08-uebergabe-probe-harte-teile.md) |
 | 9 | U3b Teil 1 Bauen | Häuser aus Ash-Teilen, Fahne, alle Platzierbaren | offen | [Schritte](superpowers/plans/2026-11-05-u3b-bauen-schritte.md) |
