@@ -858,6 +858,8 @@ src:{0} missing {1},{0} missing {1},{0} fehlt {1}
 src:{0} running · Click an order to cancel it,{0} running · Click an order to cancel it,{0} laufen · Klick auf einen Auftrag bricht ihn ab
 src:Menu,Menu,Menü
 src:Tabs,Tabs,Reiter
+src:{0} of {1} slots used,{0} of {1} slots used,{0} von {1} Fächern belegt
+src:{0} slots,{0} slots,{0} Fächer
 about.bow_arrow,Bow & Arrow,Bow & Arrow
 about.cinzel,Cinzel,Cinzel
 about.cool_bow,Cool Bow,Cool Bow
@@ -981,6 +983,8 @@ inv.rare,Rare /,Selten /
 inv.ring,Ring,Ring
 inv.search,Search …,Suchen …
 inv.shield,Shield,Schild
+inv.slots_n,{0} slots,{0} Fächer
+inv.slots_used,{0} of {1} slots used,{0} von {1} Fächern belegt
 inv.uncommon,Uncommon /,Ungewöhnlich /
 item.ash_apple.name,Apple,Apfel
 item.ash_bag_cloth.desc,Sturdy cloth bag. Used for storing and carrying extra items that don't fit in your pockets.,"Stabiler Stoffbeutel. Trägt, was nicht mehr in die Taschen passt."
@@ -2038,10 +2042,10 @@ src:Jacket,Jacket,Jacket
 src:Jar,Jar,Glas mit Deckel
 src:Jeans,Jeans,Jeans
 src:Key,Key,Key
-src:Large Backpack,Large Backpack,Large Backpack
+src:Large Backpack,Large Backpack,Großer Rucksack
 src:Large Crop Plot,Large Crop Plot,Großes Beet
 src:Large Fence,Large Fence,Hoher Zaun
-src:Large Storage Chest,Large Storage Chest,Large Storage Chest
+src:Large Storage Chest,Large Storage Chest,Große Vorratskiste
 src:Laser,Laser,Laser
 src:Leather,Leather,Leder
 src:Leather Boots,Leather Boots,Lederstiefel
@@ -2089,6 +2093,7 @@ src:Military Top,Military Top,Military Top
 src:Molotov,Molotov,Molotov
 src:Monkshood,Monkshood,Monkshood
 src:Moss,Moss,Moos
+src:Movement,Movement,Bewegung
 src:Mud Pile,Mud Pile,Schlammhaufen
 src:Music volume. Takes effect immediately.,Music volume. Takes effect immediately.,Lautstärke der Musik. Wirkt sofort.
 src:My marker,My marker,Eigener Marker
@@ -2200,7 +2205,7 @@ src:Simple Repair Kit,Simple Repair Kit,Simple Repair Kit
 src:Sinew,Sinew,Sehne
 src:Size of text in windows and the HUD. Saved; takes effect in game with the HUD rework.,Size of text in windows and the HUD. Saved; takes effect in game with the HUD rework.,Größe der Schrift in Fenstern und Anzeigen. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.
 src:Size of the subtitles. Saved; takes effect in game with the HUD rework.,Size of the subtitles. Saved; takes effect in game with the HUD rework.,Größe der Untertitel. Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.
-src:Small Backpack,Small Backpack,Small Backpack
+src:Small Backpack,Small Backpack,Kleiner Rucksack
 src:Small Crop Plot,Small Crop Plot,Kleines Beet
 src:Smooths jagged edges. Takes effect immediately.,Smooths jagged edges. Takes effect immediately.,Glättet treppige Kanten. Wirkt sofort.
 src:Sneakers,Sneakers,Sneakers
@@ -2253,6 +2258,7 @@ src:The goal of your current task.,The goal of your current task.,Das Ziel deine
 src:The most players the world can have.,The most players the world can have.,Wie viele Spieler die Welt höchstens hat.
 src:Throwing Blade,Throwing Blade,Wurfklinge
 src:Tool,Tool,Werkzeug
+src:Traders,Traders,Händler
 src:Trading,Trading,Handeln
 src:Unfired Clay Jug,Unfired Clay Jug,Ungebrannter Tonkrug
 src:Value,Value,Wert

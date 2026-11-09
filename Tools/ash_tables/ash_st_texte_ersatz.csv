@@ -1721,11 +1721,13 @@ src:Durability,Haltbarkeit,W_Crafting,Daten W_Crafting Wörter (src:-Suche),Tool
 src:Food,Nahrung,W_Crafting,Daten W_Crafting Wörter (src:-Suche),Tools/u4b_menue.py W_Crafting Wörter[7]
 src:Health,Leben,W_Crafting,Daten W_Crafting Wörter (src:-Suche),Tools/u4b_menue.py W_Crafting Wörter[19]
 src:Material,Material,W_Crafting,Daten W_Crafting Wörter (src:-Suche),Tools/u4b_menue.py W_Crafting Wörter[4]
+src:Movement,Bewegung,W_Crafting,Daten W_Crafting Wörter (src:-Suche),Tools/u4b_menue.py W_Crafting Wörter[39]
 src:Other,Sonstiges,W_Crafting,Daten W_Crafting Wörter (src:-Suche),Tools/u4b_menue.py W_Crafting Wörter[6]
 src:Protection,Schutz,W_Crafting,Daten W_Crafting Wörter (src:-Suche),Tools/u4b_menue.py W_Crafting Wörter[12]
 src:Stack,Stapel,W_Crafting,Daten W_Crafting Wörter (src:-Suche),Tools/u4b_menue.py W_Crafting Wörter[16]
 src:Survival,Überleben,W_Crafting,Daten W_Crafting Wörter (src:-Suche),Tools/u4b_menue.py W_Crafting Wörter[3]
 src:Tool,Werkzeug,W_Crafting,Daten W_Crafting Wörter (src:-Suche),Tools/u4b_menue.py W_Crafting Wörter[8]
+src:Traders,Händler,W_Crafting,Daten W_Crafting Wörter (src:-Suche),Tools/u4b_menue.py W_Crafting Wörter[40]
 src:Value,Wert,W_Crafting,Daten W_Crafting Wörter (src:-Suche),Tools/u4b_menue.py W_Crafting Wörter[17]
 src:Water,Wasser,W_Crafting,Daten W_Crafting Wörter (src:-Suche),Tools/u4b_menue.py W_Crafting Wörter[20]
 src:Weapon,Waffe,W_Crafting,Daten W_Crafting Wörter (src:-Suche),Tools/u4b_menue.py W_Crafting Wörter[9]
@@ -1766,6 +1768,8 @@ inv.search,Search …,W_Inventory,Baum oder Standardwert,
 me.back,Zurück,W_Inventory,Baum oder Standardwert,
 eq.backpack,Rucksack,W_Inventory,Graph kette_einhaengen,Tools/u4b_menue.py:7313
 craft.works,Bruchstücke + ToText(String),W_Inventory,Hilfsfunktion AshBenchTick → Format Text,Tools/u4b_menue.py fn AshBenchTick
+inv.slots_n,Bruchstücke + ToText(String),W_Inventory,Hilfsfunktion AshChestInfo → Format Text,Tools/u4b_menue.py fn AshChestInfo
+inv.slots_used,Bruchstücke + ToText(String),W_Inventory,Hilfsfunktion AshChestInfo → Format Text,Tools/u4b_menue.py fn AshChestInfo
 save.group,Gruppe,W_InventoryHUD,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 win.crafting,Herstellen,W_InventoryHUD,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json
 win.inventory,Inventar,W_InventoryHUD,Baum (Designer),H:/ASH/Saved/qa/loc/baum_ohne_eintrag.json

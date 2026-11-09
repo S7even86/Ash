@@ -570,6 +570,8 @@ W_Crafting Wörter,35,Gerbgestell,Tanning Rack,src:Tanning Rack
 W_Crafting Wörter,36,Wasserfass,Water Storage,src:Water Storage
 W_Crafting Wörter,37,Brunnen,Well,src:Well
 W_Crafting Wörter,38,Werkbank,Workbench,src:Workbench
+W_Crafting Wörter,39,Bewegung,Movement,src:Movement
+W_Crafting Wörter,40,Händler,Traders,src:Traders
 SpeicherOrtP/HerkunftText (gespeicherter Ort),0,Bett,Bed,src:Bed
 alte Spielstände (deutsch gespeichert),0,Bett,Bett,src:Bett
 SpeicherOrtP/HerkunftText (gespeicherter Ort),1,Dorf,Village,src:Village

@@ -1364,3 +1364,7 @@ Wooden Plank,Holzbrett,DT_ItemData,"L2b c2: Werkbank-Rezept, ohne Sinn ok (Leitu
 Processed wood used in advanced crafting recipes.,Bearbeitetes Holz für bessere Rezepte.,DT_ItemData,"L2b c2: Werkbank-Rezept, ohne Sinn ok (Leitung 09.11.)"
 Wooden Stick,Holzstock,DT_ItemData,"L2b c2: Werkbank-Rezept, ohne Sinn ok (Leitung 09.11.)"
 A simple crafting component used in basic recipes.,Ein einfaches Bauteil für Grundrezepte.,DT_ItemData,"L2b c2: Werkbank-Rezept, ohne Sinn ok (Leitung 09.11.)"
+Large Storage Chest,Große Vorratskiste,DT_ItemData,L2b c3: Kiste/Behälter im Rahmen-Titel (Leitung 09.11.)
+Large Backpack,Großer Rucksack,DT_ItemData,L2b c3: Kiste/Behälter im Rahmen-Titel (Leitung 09.11.)
+Small Backpack,Kleiner Rucksack,DT_ItemData,L2b c3: Kiste/Behälter im Rahmen-Titel (Leitung 09.11.)
+Medieval water Bag,Wasserschlauch,DT_ItemData,L2b c3: Kiste/Behälter im Rahmen-Titel (Leitung 09.11.)

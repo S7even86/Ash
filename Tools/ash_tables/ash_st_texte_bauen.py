@@ -139,6 +139,8 @@ FORMATE = [  # Key, EN, DE, Argumente, Widget, Bruchstück der Append-Kette in u
  ("craft.queue_at", "Queue · {0}", "Warteschlange · {0}", "{0} Station (über src:) oder „by hand“", "W_Crafting", "fn:AshRecipeTick"),
  ("craft.queue_running", "{0} running · Click an order to cancel it", "{0} laufen · Klick auf einen Auftrag bricht ihn ab",
   "{0} Zahl der Aufträge", "W_Crafting", "fn:AshCQTick"),
+ ("inv.slots_n", "{0} slots", "{0} Fächer", "{0} Zahl der Fächer der Kiste", "W_Inventory", "fn:AshChestInfo"),
+ ("inv.slots_used", "{0} of {1} slots used", "{0} von {1} Fächern belegt", "{0} belegte, {1} alle Fächer", "W_Inventory", "fn:AshChestInfo"),
 ]
 # Wörter der Werkbank, die Graphen als Zeichenkette setzen (Anzeige über MakeTextfromStringTable(ST, „src:“ + Wort)), EN -> DE
 CRAFT_WORTE = [
@@ -152,6 +154,8 @@ CRAFT_WORTE = [
  ("Charcoal Kiln", "Köhlermeiler"), ("Cooking Pot", "Kochtopf"), ("Furnace", "Ofen"), ("Mason's Bench", "Steinmetzbank"),
  ("Mortar", "Mörser"), ("Press Barrel", "Pressfass"), ("Tailor's Bench", "Schneiderbank"), ("Tanning Rack", "Gerbgestell"),
  ("Water Storage", "Wasserfass"), ("Well", "Brunnen"), ("Workbench", "Werkbank"),
+ # Bereiche der Ash-Hilfe (WBP_AshHelpWindow B0–B8, l2b_hilfe)
+ ("Movement", "Bewegung"), ("Traders", "Händler"),
 ]
 # Korrekturen der Leitung (09.11.), damit der nächste Bau sie nicht überschreibt
 DE_KORREKTUR = {"eq.feet": "FÜSSE", "src:Shield": "Schild", "key.drop": "Ablegen", "u4a.drop_all": "Alle ablegen",

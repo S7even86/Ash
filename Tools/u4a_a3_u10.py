@@ -1177,3 +1177,78 @@ if U10 == "l2b_c2":
         meine.append(p)
         print(TAG, p.rsplit("/", 1)[1], kompilieren(p))
     speichern()
+
+
+# ===================== Sprache L2b c3 (Leitung 09.11., Nachtrag zu c2): Kisten-Info und Kistenname (UNGEPRÜFT) =====================
+# W_Inventory.AshChestInfo: Zeile 13 „<n> slots“ -> inv.slots_n „{0} slots“; Zeile 14 „<k> of <n> slots used“ -> inv.slots_used.
+# W_Inventory.AshChestName: Kistenname = Gegenstandsname (ToText(Name)) -> src:<Name>; der Rahmen übernimmt ihn über AshTitelK.
+# Fehlt ein Name in der Tabelle, bleibt der Rahmen beim Standardtitel frame.storage „Storage“ = „Lager“ (schon übersetzt).
+def zwei_satz(g, lit1, lit2, key):
+    """Append(Append(x, lit1), Append(y, lit2)) -> Replace(Replace(Muster, "{0}", x), "{1}", y)."""
+    infos, pins = _infos(g)
+    ap_ = [ni for ni in infos if str(ni.type_id).endswith("String|Append")]
+    x = next((ni for ni in ap_ if not list(_pin(ni, "B").connected_pins) and str(_pin(ni, "B").value) == lit1), None)
+    y = next((ni for ni in ap_ if not list(_pin(ni, "B").connected_pins) and str(_pin(ni, "B").value) == lit2), None)
+    if not (x and y):
+        print(TAG, "ACHTUNG zwei_satz", repr(lit1), repr(lit2), "nicht gefunden (schon umgestellt?)")
+        return 0
+    def von(ni, pn):
+        q = _quelle(_pin(ni, pn), pins)
+        return q[0].node if q else None
+    z = next(ni for ni in ap_ if von(ni, "A") == x.node and von(ni, "B") == y.node)
+    xq, yq = list(_pin(x, "A").connected_pins)[0], list(_pin(y, "A").connected_pins)[0]
+    r1 = _neu(g, "Utilities|String|Replace", {"From": "{0}"})
+    BT.connect_pins(_als_string(g, _st_aus(g, key=key)), _pin(r1, "SourceString").pin_id)
+    BT.connect_pins(xq, _pin(r1, "To").pin_id)
+    r2 = _neu(g, "Utilities|String|Replace", {"From": "{1}"})
+    BT.connect_pins(_pin(r1, "ReturnValue", True).pin_id, _pin(r2, "SourceString").pin_id)
+    BT.connect_pins(yq, _pin(r2, "To").pin_id)
+    _umstecken(z, _pin(r2, "ReturnValue", True).pin_id)
+    BT.delete_node(x.node)
+    BT.delete_node(y.node)
+    return 1
+
+
+if U10 == "l2b_c3":
+    G = lambda bp, n: BT.get_graph(unreal.load_asset(bp), n)
+    g = G(P_INV, "AshChestInfo")
+    erg = {"slots_used": zwei_satz(g, " of ", " slots used", "inv.slots_used"), "slots": satz(g, " slots", "inv.slots_n")}
+    erg["Kistenname"] = wort(G(P_INV, "AshChestName"), namen=True)
+    print(TAG, "L2b c3", erg, "(erwartet: slots_used 1, slots 1, Kistenname 2)")
+    meine.append(P_INV)
+    print(TAG, "W_Inventory", kompilieren(P_INV))
+    speichern()
+
+
+# ===================== Sprache L2b Hilfe (Leitung 09.11.): Ash-Hilfe mit englischer Quelle (UNGEPRÜFT) =====================
+# WBP_AshHelpWindow: Titelliste/Textliste (CDO) werden ENGLISCH (Quelle, aus Tools/ash_tables/ash_st_texte_daten.csv), die Anzeige
+# läuft über AshTxKHelp („src:<Englisch>“, sonst Text selbst); Seitenzahl „Page {0} of {1}“ (help.page); Bereiche B0–B8 über src:.
+# Zeigen wird aus der Konstante H_ZEIGEN_N in u4b_menue.py neu geschrieben (Muster wie l2b_b).
+HILFE_BEREICHE_EN = ["Movement", "Combat", "Windows and keys", "Backpack", "Crafting", "Building", "Repairing", "Traders", "Co-op"]
+assert len(HILFE_BEREICHE_EN) == len(HILFE_BEREICHE)
+_HZ_T = f"""  (Widget|SetText(Text) ({VH}STitel) (Utilities|Text|ToText(String) (Utilities|Array|Get(acopy) (Variables|Default|GetTitelliste) s)))"""
+_HZ_X = f"""  (Widget|SetText(Text) ({VH}SText) (Utilities|Text|ToText(String) (Utilities|Array|Get(acopy) (Variables|Default|GetTextliste) s)))"""
+_HZ_S = f"""  (Widget|SetText(Text) ({VH}SZaehler) (Utilities|Text|ToText(String) (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append "Seite " (Utilities|String|ToString(Integer) (Variables|Default|GetNr))) " von ") (Utilities|String|ToString(Integer) (Variables|Default|GetAnz)))))"""
+L_HZEIGEN = _ersetze(_ersetze(_ersetze(H_ZEIGEN_N, _HZ_T, f"""  (bind ht (CallFunction|AshTxKHelp :S (Utilities|Array|Get(acopy) (Variables|Default|GetTitelliste) s)))
+  (Widget|SetText(Text) ({VH}STitel) ht)"""), _HZ_X, f"""  (bind hx (CallFunction|AshTxKHelp :S (Utilities|Array|Get(acopy) (Variables|Default|GetTextliste) s)))
+  (Widget|SetText(Text) ({VH}SText) hx)"""), _HZ_S, f"""  (bind hs (CallFunction|AshTxKHelp :S "Page {{0}} of {{1}}"))
+  (Widget|SetText(Text) ({VH}SZaehler) (Utilities|Text|ToText(String) {_rp(_rp(_t("hs"), "{0}", "(Utilities|String|ToString(Integer) (Variables|Default|GetNr))"), "{1}", "(Utilities|String|ToString(Integer) (Variables|Default|GetAnz))")}))""")
+
+if U10 == "l2b_hilfe":
+    import csv as _c
+    d = list(_c.DictReader(open("G:/Game/Tools/ash_tables/ash_st_texte_daten.csv", encoding="utf-8")))
+    titel = [z["en"] for z in sorted((z for z in d if z["liste"] == "WBP_AshHelpWindow.Titelliste"), key=lambda z: int(z["nr"]))]
+    texte = [z["en"] for z in sorted((z for z in d if z["liste"] == "WBP_AshHelpWindow.Textliste"), key=lambda z: int(z["nr"]))]
+    assert len(titel) == len(texte) == len(HILFE_SEITEN), (len(titel), len(texte))
+    b = unreal.load_asset(P_HELP)
+    txk_fn(P_HELP, "AshTxKHelp")
+    neu_schreiben(P_HELP, "Zeigen", L_HZEIGEN)
+    cdo = unreal.get_default_object(b.generated_class())
+    cdo.set_editor_property("Titelliste", titel)
+    cdo.set_editor_property("Textliste", texte)
+    for i, en in enumerate(HILFE_BEREICHE_EN):
+        if w_(P_HELP, f"B{i}"):
+            w_(P_HELP, f"B{i}").set_editor_property("text", st_text("src:" + en))
+    meine.append(P_HELP)
+    print(TAG, "Hilfe englisch:", titel[0], "|", texte[0][:40], "|", kompilieren(P_HELP))
+    speichern()

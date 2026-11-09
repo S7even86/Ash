@@ -14,6 +14,8 @@ hud.default_recoil_vertical_ud_side,Default Recoil: {vertical} UD | {side} LR,R�
 hud.give_item_amount_items,"GIVE ITEM
 ({amount}) Items","GEGENSTAND GEBEN
 ({amount}) Stück",wie im Text,W_InputInfo,
+inv.slots_n,{0} slots,{0} Fächer,{0} Zahl der Fächer der Kiste,W_Inventory,Tools/u4b_menue.py fn AshChestInfo
+inv.slots_used,{0} of {1} slots used,{0} von {1} Fächern belegt,"{0} belegte, {1} alle Fächer",W_Inventory,Tools/u4b_menue.py fn AshChestInfo
 lobby.code,Code {0},Code {0},{0} Einladungscode,WBP_AshLager,Tools/u4b_menue.py:4556
 lobby.departing,Departing in {0},Aufbruch in {0},{0} Countdown,WBP_AshLager,Tools/u4b_menue.py:4575
 lobby.kick_ask,Remove “{0}” from the camp?,„{0}“ aus dem Lager entfernen?,{0} Spielername,WBP_AshLager,Tools/u4b_menue.py:5460
