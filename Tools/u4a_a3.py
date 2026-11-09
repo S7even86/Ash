@@ -4,7 +4,7 @@
 # VORBEREITET OHNE EDITOR, UNGEPRÜFT: zuerst „lesen“, dann die Namen in KAESTEN gegen H:/ASH/Saved/u4a_a3 prüfen.
 # Aufruf je Abschnitt (kein Play, Oberfläche Englisch, nur wenn kein anderer Chat im Editor baut):
 #   ue_remote.py "G:/Game/Tools/u4a_a3.py <abschnitt>" --project Ash --timeout 300
-# Abschnitte: lesen | rahmen | knoepfe | tasten | faecher | deutsch | hud | lesen_rest | rest (Aufgabe 10)
+# Abschnitte: lesen | rahmen | knoepfe | tasten | faecher | quelle_en (L2) | hud | lesen_rest | rest (Aufgabe 10)
 import os
 import re
 import sys
@@ -48,7 +48,7 @@ ZIELE = ["W_InventoryHUD", "W_Inventory", "W_Crafting", "W_ItemSlot", "W_Hotbar"
          "W_NearbyLoot", "W_CraftingListing", "W_CraftingQueue", "W_CraftingRecipe", "W_AshCraftHeader", "W_Inventory_ItemOptions",
          "W_Inventory_ItemOptions_ActionButton", "W_InputHelp", "W_MenuSwitchButton", "W_DragItem", "WBP_AshFeuerFach"]
 # Aufgabe 10: alle sichtbaren Widgets, die weder U4b noch dieser Plan schon abdecken (Spalte neu = ja)
-with open("G:/Game/Tools/ash_tables/u4a_a3_alle_fenster.csv", encoding="utf-8") as _f:
+with open("G:/Game/Tools/ash_tables/u4_alle_fenster.csv", encoding="utf-8") as _f:
     REST = [z["widget"] for z in __import__("csv").DictReader(_f) if z["neu"] == "ja"]
 PROPS = {"TextBlock": ("text", "font", "color_and_opacity", "text_transform_policy"),
          "Border": ("background", "padding"),
@@ -105,18 +105,18 @@ if A3 in ("lesen", "lesen_rest"):
 
 
 # ===================== Aufgabe 1: Rahmen um die Kästen (Muster Händler s10n_raster) =====================
-KAESTEN = [   # (Blueprint, Kasten, Inhalt oder None = einziges Kind, Rahmen, Titel, Titeltext der Kopfzeile)
-    (P_INV, "AshBagBox", "AshBagBox_V", "AshBagRahmen", "Rucksack", "AshBagHead_T"),
-    (P_INV, "AshNearbyBox", "AshNearbyBox_V", "AshNearbyRahmen", "In der Nähe", "AshNearbyHead_T"),
-    (P_INV, "AshFigBox", "W_ArmorPanel", "AshFigRahmen", "Ausrüstung", None),
-    (P_INV, "AshValuesBox", "AshValuesBox_V", "AshValuesRahmen", "Werte", None),
-    (P_INV, "AshChestBox", "AshChestBox_V", "AshChestRahmen", "Lager", "AshChestHead_T"),        # Titel wechselt (Aufgabe 2)
-    (P_INV, "AshBenchBox", "AshBenchV", "AshBenchRahmen", "Werkbank", "AshBenchHead_T"),        # Titel wechselt (Aufgabe 2)
-    (P_INV, "AshRefineryBox", "W_Refinery", "AshRefineryRahmen", "Feuer", None),                # Titel aus W_Refinery.TextBlock_8
-    (P_INV, "AshConfirmBox", "AshConfirmBox_V", "AshConfirmRahmen", "Zerstören", None),
-    (P_CRAFT, "AshCListBox", None, "AshCListRahmen", "Rezepte", None),
-    (P_CRAFT, "AshCRecipeBox", None, "AshCRecipeRahmen", "Rezept", None),
-    (P_CRAFT, "AshCQueueBox", None, "AshCQueueRahmen", "Warteschlange", "AshCQueueHead_T"),     # Titel wechselt (Aufgabe 2)
+KAESTEN = [   # (Blueprint, Kasten, Inhalt oder None = einziges Kind, Rahmen, Titel EN = Quelle, Titeltext der Kopfzeile); DE über die Übersetzung
+    (P_INV, "AshBagBox", "AshBagBox_V", "AshBagRahmen", "Backpack", "AshBagHead_T"),
+    (P_INV, "AshNearbyBox", "AshNearbyBox_V", "AshNearbyRahmen", "Nearby", "AshNearbyHead_T"),
+    (P_INV, "AshFigBox", "W_ArmorPanel", "AshFigRahmen", "Equipment", None),
+    (P_INV, "AshValuesBox", "AshValuesBox_V", "AshValuesRahmen", "Stats", None),
+    (P_INV, "AshChestBox", "AshChestBox_V", "AshChestRahmen", "Storage", "AshChestHead_T"),        # Titel wechselt (Aufgabe 2)
+    (P_INV, "AshBenchBox", "AshBenchV", "AshBenchRahmen", "Workbench", "AshBenchHead_T"),        # Titel wechselt (Aufgabe 2)
+    (P_INV, "AshRefineryBox", "W_Refinery", "AshRefineryRahmen", "Fire", None),                # Titel aus W_Refinery.TextBlock_8
+    (P_INV, "AshConfirmBox", "AshConfirmBox_V", "AshConfirmRahmen", "Destroy", None),
+    (P_CRAFT, "AshCListBox", None, "AshCListRahmen", "Recipes", None),
+    (P_CRAFT, "AshCRecipeBox", None, "AshCRecipeRahmen", "Recipe", None),
+    (P_CRAFT, "AshCQueueBox", None, "AshCQueueRahmen", "Queue", "AshCQueueHead_T"),     # Titel wechselt (Aufgabe 2)
 ]
 NEBENTEXTE = [(P_INV, "Text_InventoryWeight"), (P_INV, "AshChestSlots"), (P_INV, "AshBenchWho"), (P_CRAFT, "AshCQueueHead_R")]
 
@@ -268,24 +268,31 @@ if A3 == "faecher":
     speichern()
 
 
-# ===================== Aufgabe 6b: Fenstertexte deutsch (S7even 08.11. „Ja, deutsch“) =====================
-# Quelle: Tools/ash_tables/ash_ui_strings.csv (Key, de, en). Baum-Texte werden über die Spalte en gefunden und ersetzt.
-# Texte, die ein Graph setzt (Gewicht, Meldungen, „{0} läuft“ …), kommen im Graphen dran; dafür listet „deutsch“
-# englische Zeichenketten aus den gelesenen DSL-Dateien (H:/ASH/Saved/u4a_a3). Gegenstandsnamen bleiben englisch.
+# ===================== Aufgabe L2: Quelltexte englisch (S7even 09.11.: erst Englisch, Deutsch über die Einstellung) =====================
+# Ersetzt das feste Eindeutschen vom 08.11. Deutsche Baum-Texte bekommen den EN-Text aus Tools/ash_tables/u4_texte.csv;
+# Deutsch kommt danach als Übersetzung über Localization Dashboard, PO und .locres (Plan Aufgaben L1–L5).
+# Graph-Literale (FString + ToText(String) sind nie übersetzbar) meldet der Abschnitt nur, umgebaut wird im Graphen.
 import csv
-DE = {}
+EN = {}
+with open("G:/Game/Tools/ash_tables/u4_texte.csv", encoding="utf-8") as f:
+    for z in csv.DictReader(f):
+        if z["heute"] == "de" and z["en"]:
+            EN[z["de"].strip().lower()] = z["en"].strip()
 with open("G:/Game/Tools/ash_tables/ash_ui_strings.csv", encoding="utf-8") as f:
     for z in csv.DictReader(f):
-        DE.setdefault(z["en"].strip().lower(), z["de"])
-DE_EXTRA = {"drop all": "Alles fallenlassen", "sort": "Sortieren", "stack same": "Gleiche stapeln", "repair all": "Alles reparieren",
-            "yes": "Ja", "no": "Nein", "life": "Leben", "stamina": "Ausdauer", "hunger": "Hunger", "temperature": "Temperatur",
-            "poison": "Gift", "damage reduction": "Rüstung", "destroy?": "Zerstören?", "searching inventory": "Durchsuchen …",
-            "click an order to cancel it": "Klick auf einen Auftrag bricht ihn ab", "nearby": "In der Nähe", "storage": "Lager",
-            "workbench": "Werkbank"}   # nur, wo die Tabelle nichts hat; beim Lauf prüfen und in die Tabelle übernehmen
+        EN.setdefault(z["de"].strip().lower(), z["en"].strip())
 TASTEN = {"t", "g", "h", "f", "r", "e", "q", "enter", "esc", "shift g", "del", "tab", "10", "+", "−", "-", "0"}
+with open("G:/Game/Tools/ash_tables/u4_alle_fenster.csv", encoding="utf-8") as _f:
+    SICHTBAR = [z["widget"] for z in csv.DictReader(_f) if z["sichtbar"] == "ja"]
 
-def deutsch_baum(n, p):
-    """Baum-Texte über die Spalte en ersetzen; gibt die Zahl der ersetzten Texte zurück."""
+
+def setze_text(w, s):
+    """Weg aus Aufgabe L0 eintragen (nur einer mit Schlüssel landet im Gather). Vorläufig unreal.Text."""
+    w.set_editor_property("text", unreal.Text(s))
+
+
+def quelle_en_baum(n, p):
+    """Deutsche Baum-Texte auf den englischen Quelltext setzen; gibt die Zahl der geänderten Texte zurück."""
     neu = 0
     for name, kl, par, _ in baum(p):
         if kl != "TextBlock":
@@ -293,35 +300,37 @@ def deutsch_baum(n, p):
         w = w_(p, name)
         alt = str(w.get_editor_property("text")).strip()
         k = alt.lower()
-        if not k or k in TASTEN or not re.search("[a-z]", k):
+        if not k or k in TASTEN or not re.search("[a-zäöü]", k):
             continue
-        de = DE_EXTRA.get(k) or DE.get(k)
-        if de:
-            w.set_editor_property("text", unreal.Text(de))
+        en = EN.get(k)
+        if en and en != alt:
+            setze_text(w, en)
             neu += 1
-            print(TAG, n, name, repr(alt), "->", repr(de))
-        else:
-            print(TAG, "OHNE ÜBERSETZUNG", n, name, repr(alt))
+            print(TAG, n, name, repr(alt), "->", repr(en))
+        elif re.search(r"[äöüÄÖÜß]", alt):
+            print(TAG, "OHNE EN", n, name, repr(alt), "(erst in u4_texte.csv ergänzen)")
     return neu
 
 
-if A3 == "deutsch":
-    for n in ZIELE:
+if A3 == "quelle_en":
+    for n in SICHTBAR:
         p = pfad(n)
         if not eal.does_asset_exist(p):
             continue
         unreal.load_asset(p)
-        if deutsch_baum(n, p):
+        if quelle_en_baum(n, p):
             meine.append(p)
             kompilieren(p)
     speichern()
-    # englische Zeichenketten in Graphen (nur melden, der Bau-Chat ersetzt sie im Graphen)
-    ziel = "H:/ASH/Saved/u4a_a3"
+    ziel = "H:/ASH/Saved/u4a_a3"   # Graph-Texte aus lesen/lesen_rest: deutsche brauchen EN, ToText(String) muss Text-Pin werden
     for d in sorted(os.listdir(ziel)) if os.path.isdir(ziel) else []:
         if d.endswith(".dsl"):
-            for s in set(re.findall(r'"([A-Za-z][A-Za-z ,.:!?\'/{}0-9-]{2,})"', open(f"{ziel}/{d}", encoding="utf-8").read())):
-                if " " in s or s.lower() in DE or s.lower() in DE_EXTRA:
-                    print(TAG, "GRAPH-TEXT", d, repr(s), "->", repr(DE_EXTRA.get(s.lower()) or DE.get(s.lower(), "?")))
+            g = open(f"{ziel}/{d}", encoding="utf-8").read()
+            for s in sorted(set(re.findall(r'"([^"\n]{3,200})"', g))):
+                if " " in s and re.search(r"[A-Za-zÄÖÜäöü]{3}", s) and "|" not in s:
+                    print(TAG, "GRAPH-TEXT", d, repr(s), "EN:", repr(EN.get(s.lower(), s if not re.search(r"[äöüß]", s) else "?")))
+            if "ToText(String)" in g:
+                print(TAG, "TOTEXT-STRING", d, g.count("ToText(String)"), "Stellen (nicht übersetzbar, auf Text umbauen)")
 
 
 # ===================== Aufgabe 7: HUD oben links (§1a, §3a) =====================
@@ -374,7 +383,7 @@ if A3 == "hud":
 
 
 # ===================== Aufgabe 10: Rest-Fenster in A3 (nur Aussehen; UNGEPRÜFT, vorbereitet 09.11. ohne Editor) =====================
-# Liste REST = Tools/ash_tables/u4a_a3_alle_fenster.csv, Spalte neu = ja. Funktion, Anordnung und Größen bleiben;
+# Liste REST = Tools/ash_tables/u4_alle_fenster.csv, Spalte neu = ja. Funktion, Anordnung und Größen bleiben;
 # U3b (Bauen) und U5 (Dialog, Tod, Figur) bauen später um. Vorher „lesen_rest“ und FENSTER-Kästen eintragen.
 TEXT_A3 = lin("#ECE4D2")
 TITEL_A3 = lin("#E6C784")
@@ -386,9 +395,9 @@ HUD_REST = {"W_Notification", "W_ShortNotification", "W_QuestLogUpdated", "W_Eli
             "W_Health_Bar", "W_NPC_Nametag", "W_Playerlevel", "W_BuildingInfo", "W_InputInfo", "W_InputActionInfo", "W_Defeated"}
 HUD_KASTEN = {"W_PlayerInteraction", "W_InGameQuestPanel", "W_Ingame_Objective", "W_BuildingInfo"}   # §3: Kästen nur Quest, Hinweis, Bauen
 FENSTER = {   # Widget: (Kasten = Border um den ganzen Inhalt, Titel). Kasten None = nach „lesen_rest“ eintragen
-    "W_Menu": (None, "Tagebuch"), "W_SkillMenu": (None, "Fertigkeiten"), "W_Social": (None, "Gruppe"),
-    "W_InviteMenu": (None, "Einladen"), "W_Dialogue": (None, "Gespräch"), "W_Tutorial": (None, "Hilfe"),
-    "W_BuildingMenu": (None, "Bauen"), "W_Chat": (None, "Chat")}   # Gespräch: Name des NPC später über TitelSetzen (Aufgabe 2)
+    "W_Menu": (None, "Journal"), "W_SkillMenu": (None, "Skills"),
+    "W_InviteMenu": (None, "Invite"), "W_Dialogue": (None, "Conversation"), "W_Tutorial": (None, "Help"),
+    "W_BuildingMenu": (None, "Build"), "W_Chat": (None, "Chat")}   # Titel englisch (Quelle), deutsch über die Übersetzung; Gespräch: NPC-Name über TitelSetzen (Aufgabe 2)
 ZAHL = re.compile(r"[\d\s.,:/%+\-−×]+")
 
 
@@ -454,8 +463,16 @@ def a3_widget(n, p):
         rahmen_um(p, kasten, None, kasten + "Rahmen", titel, None)
     elif n in FENSTER:
         print(TAG, "KASTEN OFFEN", n, "(FENSTER nach lesen_rest eintragen, sonst ohne Rahmen)")
-    de = deutsch_baum(n, p)
-    print(TAG, n, f"{'HUD' if hud else 'Fenster/Teil'}: {len(knoepfe)} Knöpfe, {de} Texte deutsch, Bilder {bilder} unverändert",
+    de = quelle_en_baum(n, p)
+    for name, kl, *_ in baum(p):   # Paket-Reste melden (Plan 10i)
+        w = w_(p, name)
+        if kl == "TextBlock" and re.search(r"\$|UMPS|UMSE|Dreamrise", str(w.get_editor_property("text"))):
+            print(TAG, "PAKET-REST", n, name, repr(str(w.get_editor_property("text"))))
+        if kl == "Image":
+            res = w.get_editor_property("brush").get_editor_property("resource_object")
+            if res and re.search(r"Logo|UMSE|Dreamrise|UMPS", res.get_path_name(), re.I):
+                print(TAG, "PAKET-REST", n, name, res.get_path_name())
+    print(TAG, n, f"{'HUD' if hud else 'Fenster/Teil'}: {len(knoepfe)} Knöpfe, {de} Texte auf EN-Quelle, Bilder {bilder} unverändert",
           f"RichText (Stil-Tabelle prüfen): {rich}" if rich else "")
 
 

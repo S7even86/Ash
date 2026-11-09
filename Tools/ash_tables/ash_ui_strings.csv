@@ -517,3 +517,13 @@ st_masonbench,Steinmetzbank,Mason Bench
 st_alchemytable,Alchemiestation,Alchemy Table
 st_pressbarrel,Pressfass,Press Barrel
 st_millstone,Mühlstein,Millstone
+u4a_drop_all,Alles fallenlassen,Drop all
+u4a_stack_same,Gleiche stapeln,Stack same
+u4a_life,Leben,Life
+u4a_stamina,Ausdauer,Stamina
+u4a_poison,Gift,Poison
+u4a_damage_reduction,Rüstung,Damage reduction
+u4a_destroy,Zerstören?,Destroy?
+u4a_searching_inventory,Durchsuchen …,Searching inventory
+u4a_click_an_order_to_cancel_it,Klick auf einen Auftrag bricht ihn ab,Click an order to cancel it
+u4a_nearby,In der Nähe,Nearby
