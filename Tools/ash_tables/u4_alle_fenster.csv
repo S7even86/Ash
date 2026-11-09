@@ -55,11 +55,11 @@ W_QuestInformation,/Game/Ash/UI/Mission/W_QuestInformation,ja,Reiter Journal,Pak
 W_QuestLogCategory,/Game/Ash/UI/Mission/W_QuestLogCategory,ja,Reiter Journal,Paket,nein,nein,ja,Schriften; kasten_brush oder Fach-Pinsel; WBP_AshButtonHover,
 W_Quest_InQuestLog,/Game/Ash/UI/Mission/W_Quest_InQuestLog,ja,Reiter Journal,Paket,nein,nein,ja,Schriften; kasten_brush oder Fach-Pinsel; WBP_AshButtonHover,
 W_RewardItem,/Game/Ash/UI/Mission/W_RewardItem,ja,Belohnung in W_QuestInformation,Paket,nein,nein,ja,Schriften; kasten_brush oder Fach-Pinsel; WBP_AshButtonHover,
-W_Stat,/Game/Ash/UI/PlayerStats/W_Stat,unklar,U4a blendet StatsVerticalBox aus (u4a_hud.py); übrig W_Stat_Knocked im KnockedOverlay – ob Niedergeschlagen in Ash vorkommt ist offen,Paket,nein,nein,nein,,Tod
+W_Stat,/Game/Ash/UI/PlayerStats/W_Stat,ja,"W_Stat_Knocked im KnockedOverlay von W_PlayerStats („YOU GOT KNOCKED OUT“, „Give Up“) beim Niederschlagen; übrige W_Stat von U4a ausgeblendet",Paket,nein,nein,ja,Schriften mit Schatten (§3); Balken mit Messing-Saum,Tod
 W_RadialMenu,/Game/Ash/UI/RadialMenu/W_RadialMenu,ja,BP_Holdable_BuildingPlan (Bauplan in DT_ItemData),Paket,nein,nein,ja,Schriften; kasten_brush oder Fach-Pinsel; WBP_AshButtonHover,Bauen
 W_RadialPart,/Game/Ash/UI/RadialMenu/W_RadialPart,ja,Teil von W_RadialMenu,Paket,nein,nein,ja,Schriften; kasten_brush oder Fach-Pinsel; WBP_AshButtonHover,Bauen
 W_RadialPart_Building,/Game/Ash/UI/RadialMenu/W_RadialPart_Building,ja,BP_Holdable_BuildingPlan,Paket,nein,nein,ja,Schriften; kasten_brush oder Fach-Pinsel; WBP_AshButtonHover,Bauen
-W_RadialPart_Emotes,/Game/Ash/UI/RadialMenu/W_RadialPart_Emotes,unklar,ThirdPersonCharacter; Taste O aus IMC_Default genommen (u4b_tasten_entfernt.json) aber IA_Emote steht noch in IMC_Default,Paket,nein,nein,nein,,
+W_RadialPart_Emotes,/Game/Ash/UI/RadialMenu/W_RadialPart_Emotes,nein,"nur über IA_Emote; U4b nahm O, die restlichen Tasten kommen in Aufgabe 10j umkehrbar raus (keine Emotes in Ash)",–,nein,nein,nein,,
 W_SkillTreeBuilder,/Game/Ash/UI/SkillTree/Parent/W_SkillTreeBuilder,ja,Elternklasse der drei Fertigkeitsbäume,Paket,nein,nein,ja,Schriften; kasten_brush oder Fach-Pinsel; WBP_AshButtonHover,
 W_Skill,/Game/Ash/UI/SkillTree/W_Skill,ja,Reiter Skills (W_InventoryHUD Seite 2; Taste K seit U4b),Paket,nein,nein,ja,Schriften; kasten_brush oder Fach-Pinsel; WBP_AshButtonHover,
 W_SkillCategory,/Game/Ash/UI/SkillTree/W_SkillCategory,ja,Reiter Skills,Paket,nein,nein,ja,Schriften; kasten_brush oder Fach-Pinsel; WBP_AshButtonHover,
@@ -97,7 +97,7 @@ W_EliminationNotification,/Game/Ash/UI/W_EliminationNotification,ja,W_PlayerStat
 W_FadeFromBlack,/Game/Ash/UI/W_FadeFromBlack,ja,ThirdPersonCharacter; nur schwarze Blende,"schwarz, passt",entfällt,nein,nein,,
 W_Grenade,/Game/Ash/UI/W_Grenade,unklar,BP_Throwable_Object; Molotov steht in DT_ItemData und der Wurfspeer erbt von BP_Throwable_Object; ob die Anzeige beim Speer erscheint ist offen,Paket,nein,nein,nein,,
 W_HUD,/Game/Ash/UI/W_HUD,ja,Wurzel aller Spiel-Anzeigen,"Ash U4a, A3 offen",nein,ja,nein,,
-W_HUD_Drone,/Game/Ash/UI/W_HUD_Drone,unklar,BP_PlayerCharacter_Drone über ThirdPersonCharacter; IA_DeployDrone (X) steht noch in IMC_Default; Wirkung offen (QA 07.11.),Paket,nein,nein,nein,,
+W_HUD_Drone,/Game/Ash/UI/W_HUD_Drone,nein,nur über IA_DeployDrone (X); die Taste kommt in Aufgabe 10j umkehrbar aus IMC_Default (Drohne hat in Ash keine Funktion),–,nein,nein,nein,,
 W_Health_Bar,/Game/Ash/UI/W_Health_Bar,ja,BPC_AI_DataComponent (Lebensbalken über Gegnern und Bossen),Paket,nein,nein,ja,Schriften mit Schatten (§3); Kasten 60 % nur Hinweis/Quest/Bauen,
 W_Hotbar,/Game/Ash/UI/W_Hotbar,ja,in W_PlayerStats,"Ash U4a, A3 offen",nein,ja,nein,,
 W_InputHelp,/Game/Ash/UI/W_InputHelp,ja,in W_HUD und W_Inventory,"Ash U4a, A3 offen",nein,ja,nein,,

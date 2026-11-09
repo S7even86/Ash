@@ -4,7 +4,7 @@
 # VORBEREITET OHNE EDITOR, UNGEPRÜFT: zuerst „lesen“, dann die Namen in KAESTEN gegen H:/ASH/Saved/u4a_a3 prüfen.
 # Aufruf je Abschnitt (kein Play, Oberfläche Englisch, nur wenn kein anderer Chat im Editor baut):
 #   ue_remote.py "G:/Game/Tools/u4a_a3.py <abschnitt>" --project Ash --timeout 300
-# Abschnitte: lesen | rahmen | knoepfe | tasten | faecher | quelle_en (L2) | hud | lesen_rest | rest (Aufgabe 10)
+# Abschnitte: lesen | rahmen | knoepfe | tasten | faecher | quelle_en (L2) | hud | lesen_rest | rest (Aufgabe 10) | tasten_raus, tasten_zurueck (10j)
 import os
 import re
 import sys
@@ -392,7 +392,7 @@ OHNE_KNOPF = {"W_RadialMenu", "W_RadialPart", "W_RadialPart_Building", "W_Skill"
 HUD_REST = {"W_Notification", "W_ShortNotification", "W_QuestLogUpdated", "W_EliminationNotification", "W_RestrictedAreaWarning",
             "W_LevelUp", "W_MissionFinished", "W_Subtitle", "W_InGameQuestPanel", "W_Ingame_Objective", "W_PlayerInteraction",
             "W_Damage", "W_Edible", "W_CharacterEffect", "W_Ammo", "W_3DAmmo", "W_Crosshair", "W_Marker", "W_Minimap",
-            "W_Health_Bar", "W_NPC_Nametag", "W_Playerlevel", "W_BuildingInfo", "W_InputInfo", "W_InputActionInfo", "W_Defeated"}
+            "W_Health_Bar", "W_NPC_Nametag", "W_Playerlevel", "W_BuildingInfo", "W_InputInfo", "W_InputActionInfo", "W_Defeated", "W_Stat"}
 HUD_KASTEN = {"W_PlayerInteraction", "W_InGameQuestPanel", "W_Ingame_Objective", "W_BuildingInfo"}   # §3: Kästen nur Quest, Hinweis, Bauen
 FENSTER = {   # Widget: (Kasten = Border um den ganzen Inhalt, Titel). Kasten None = nach „lesen_rest“ eintragen
     "W_Menu": (None, "Journal"), "W_SkillMenu": (None, "Skills"),
@@ -487,3 +487,36 @@ if A3 == "rest":
         meine.append(p)
         kompilieren(p)
     speichern()
+
+
+# ===================== Aufgabe 10j: Paket-Tasten ohne Ash-Funktion umkehrbar raus (UNGEPRÜFT) =====================
+# Drohne (IA_DeployDrone, X) und Emotes (IA_Emote, jede noch belegte Taste; U4b nahm schon O) haben in Ash keine Funktion.
+# Muster U4b „qa_tasten“, aber eigene Datei, damit u4b_tasten_entfernt.json nicht überschrieben wird. Zurück: „tasten_zurueck“.
+AKTIONEN_RAUS = {"IA_DeployDrone", "IA_Emote"}
+TASTEN_DATEI_A3 = "G:/Game/Tools/ash_tables/u4a_tasten_entfernt.json"
+
+if A3 in ("tasten_raus", "tasten_zurueck"):
+    import json as _json
+    ar_ = unreal.AssetRegistryHelpers.get_asset_registry()
+    imc_pfad = [str(a.package_name) for a in ar_.get_assets_by_path("/Game/Ash", recursive=True)
+                if str(a.asset_class_path.asset_name) == "InputMappingContext" and str(a.asset_name) == "IMC_Default"][0]
+    imc = unreal.load_asset(imc_pfad)
+    km = imc.get_editor_property("default_key_mappings")
+    liste = list(km.get_editor_property("mappings"))
+    if A3 == "tasten_raus":
+        raus = [m for m in liste if m.get_editor_property("action") and m.get_editor_property("action").get_name() in AKTIONEN_RAUS]
+        if raus and not os.path.exists(TASTEN_DATEI_A3):   # nie eine vorhandene Sicherung überschreiben
+            _json.dump([{"key": str(m.get_editor_property("key").get_editor_property("key_name")), "action": m.get_editor_property("action").get_path_name(),
+                         "text": m.export_text()} for m in raus], open(TASTEN_DATEI_A3, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        km.set_editor_property("mappings", [m for m in liste if m not in raus])
+        print(TAG, "Tasten entfernt", [(str(m.get_editor_property("key").get_editor_property("key_name")), m.get_editor_property("action").get_name()) for m in raus])
+    else:
+        for e in _json.load(open(TASTEN_DATEI_A3, encoding="utf-8")):
+            m = unreal.EnhancedActionKeyMapping()
+            assert m.import_text(e["text"])
+            liste.append(m)
+        km.set_editor_property("mappings", liste)
+        print(TAG, "Tasten zurück")
+    imc.set_editor_property("default_key_mappings", km)
+    unreal.EditorAssetLibrary.save_loaded_asset(imc, False)
+    print(TAG, "gespeichert", imc_pfad)
