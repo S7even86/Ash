@@ -1,0 +1,1183 @@
+key,heute,widget,ort,fundstelle
+key.continue,Weiter,?,Skript-Text,Tools/u4b_menue.py:1940
+key.continue,Weiter,?,Skript-Text,Tools/u4b_menue.py:2121
+me.load,Laden,?,Skript-Text,Tools/u4b_menue.py:1472
+me.load,Laden,?,Skript-Text,Tools/u4b_menue.py:1504
+me.load,Laden,?,Skript-Text,Tools/u4b_menue.py:1540
+me.save,Speichern,?,Skript-Text,Tools/u4b_menue.py:1462
+me.save,Speichern,?,Skript-Text,Tools/u4b_menue.py:1983
+me.save,Speichern,?,Skript-Text,Tools/u4b_menue.py:1988
+me.save,Speichern,?,Skript-Text,Tools/u4b_menue.py:4008
+save.off,aus,?,Skript-Text,Tools/u4b_menue.py:5366
+set.tab_game,Spiel,?,Skript-Text,Tools/u4b_menue.py:2650
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,?,Skript-Text,Tools/u4b_menue.py
+settings.world,Welt,?,Skript-Text,Tools/u4b_menue.py:1239
+settings.world,Welt,?,Skript-Text,Tools/u4b_menue.py:1245
+settings.world,Welt,?,Skript-Text,Tools/u4b_menue.py:1498
+shop.price_coins,{price} Münzen,?,Skript-Text,Tools/u4b_menue.py:3172
+ui.and_professions,und Berufe,?,Skript-Text,Tools/u4b_menue.py:1915
+ui.back,zurück,?,Skript-Text,Tools/u4b_menue.py:5248
+ui.backpack_full_only_part_picked,"Rucksack voll, nur ein Teil aufgenommen",?,Skript-Text,Tools/u4b_menue.py:7861
+ui.cannot_craft,Herstellen nicht möglich,?,Skript-Text,Tools/u4b_menue.py:7863
+ui.cannot_drop,Ablegen nicht möglich,?,Skript-Text,Tools/u4b_menue.py:7865
+ui.cannot_trade,Handel nicht möglich,?,Skript-Text,Tools/u4b_menue.py:7864
+ui.click_a_point_on_the,Klicke auf einen Punkt der Karte.,?,Skript-Text,Tools/u4b_menue.py:5731
+ui.click_a_ware_to_put,"Klick auf eine Ware legt sie in den Korb, Klick im Korb nimmt sie heraus.",?,Skript-Text,Tools/u4b_menue.py:6274
+ui.click_or_drag_a_ware,"Klick oder Ziehen legt eine Ware in den Korb, Ziehen aus dem Korb nimmt sie heraus. − und + ändern die Anzahl.",?,Skript-Text,Tools/u4b_menue.py:7633
+ui.codes_arrive_with_the_steam,Codes kommen mit der Steam-Anbindung. Bis dahin: Einladung über Steam.,?,Skript-Text,Tools/u4b_menue.py:3057
+ui.in_camp,im Lager,?,Skript-Text,Tools/u4b_menue.py:3846
+ui.no_save_yet,Noch kein Spielstand.,?,Skript-Text,Tools/u4b_menue.py:1480
+ui.only,nur,?,Skript-Text,Tools/u4b_menue.py
+ui.password_if_the_world_has,"Passwort, falls die Welt eins hat",?,Skript-Text,Tools/u4b_menue.py:4892
+ui.proving_grounds,Testgelände,?,Skript-Text,Tools/u4b_menue.py:1184
+ui.proving_grounds,Testgelände,?,Skript-Text,Tools/u4b_menue.py:3573
+ui.saving_only_in_game_host,"Speichern nur im Spiel, nur der Host",?,Skript-Text,Tools/u4b_menue.py:3774
+ui.shop_camera,Laden-Kamera,?,Skript-Text,Tools/u4b_menue.py:6369
+ui.something_is_still_in_the,"Im Rüstungsteil liegt noch etwas, oder der Rucksack ist voll.",?,Skript-Text,Tools/u4b_menue.py:7866
+ui.start_loads_your_latest_save,Start nimmt deinen neuesten Spielstand; ohne Spielstand beginnt eine neue Welt.,?,Skript-Text,Tools/u4b_menue.py:3060
+ui.the_host_gives_you_the,Den Code nennt dir der Gastgeber; er steht in seinem Lager oben rechts.,?,Skript-Text,Tools/u4b_menue.py:4894
+ui.total_0_coins,Summe: 0 Münzen,?,Skript-Text,Tools/u4b_menue.py:6264
+ui.trading_with,Handeln mit,?,Skript-Text,Tools/u4b_menue.py
+ui.world_name,Name der Welt,?,Skript-Text,Tools/u4b_menue.py:4899
+ui.world_settings,Welt-Einstellungen,?,Skript-Text,Tools/u4b_menue.py:4460
+ui.your_coins_after,Deine Münzen danach: –,?,Skript-Text,Tools/u4b_menue.py:6264
+ui.your_steam_friends_are_in,"Deine Steam-Freunde siehst du im Steam-Overlay. Spielt jemand Ash, trittst du dort mit „Spiel beitreten“ bei; Einladungen an dich nimmst du dort an.",?,Skript-Text,Tools/u4b_menue.py:3045
+ui.your_world_runs_as_a,Deine Welt läuft als Steam-Sitzung für bis zu vier Spieler. Freunde treten über Steam bei oder kommen über deine Einladung.,?,Skript-Text,Tools/u4b_menue.py:3059
+game.new_quest_quest_has_been,"New Quest - {quest}, has been added",BPC_MissionComponent,Baum oder Standardwert,
+item.ash_apple.name,Apple,DT_ItemData,Zeile Ash_Apple Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_apple.name"")"
+item.ash_bag_cloth.desc,Sturdy cloth bag. Used for storing and carrying extra items that don't fit in your pockets.,DT_ItemData,Zeile Ash_Bag_Cloth Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_bag_cloth.desc"")"
+item.ash_bag_cloth.name,Cloth Bag,DT_ItemData,Zeile Ash_Bag_Cloth Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_bag_cloth.name"")"
+item.ash_bandage.desc,Linen strips with yarrow. Stops bleeding.,DT_ItemData,Zeile Ash_Bandage Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_bandage.desc"")"
+item.ash_bandage.name,Bandage,DT_ItemData,Zeile Ash_Bandage Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_bandage.name"")"
+item.ash_bread.name,Bread,DT_ItemData,Zeile Ash_Bread Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_bread.name"")"
+item.ash_build_bed.desc,"This bed may not be the most comfortable, but it serves as your respawn point.",DT_ItemData,Zeile Ash_Build_Bed Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_bed.desc"")"
+item.ash_build_bed.name,Bed,DT_ItemData,Zeile Ash_Build_Bed Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_bed.name"")"
+item.ash_build_beeskep.desc,"Straw skep on an old tree stump. Give the bees yarrow and they make honey and wax; while they work, they swarm at the entrance.",DT_ItemData,Zeile Ash_Build_BeeSkep Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_beeskep.desc"")"
+item.ash_build_beeskep.name,Bee Skep,DT_ItemData,Zeile Ash_Build_BeeSkep Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_beeskep.name"")"
+item.ash_build_campfire.desc,"Perfect for cooking meat, staying warm, and providing light.",DT_ItemData,Zeile Ash_Build_Campfire Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_campfire.desc"")"
+item.ash_build_campfire.name,Campfire,DT_ItemData,Zeile Ash_Build_Campfire Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_campfire.name"")"
+item.ash_build_ceiling.desc,Ceiling and floor for the upper storey.,DT_ItemData,Zeile Ash_Build_Ceiling Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_ceiling.desc"")"
+item.ash_build_ceiling.name,Wooden Ceiling,DT_ItemData,Zeile Ash_Build_Ceiling Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_ceiling.name"")"
+item.ash_build_chest.desc,A small chest to store goods in.,DT_ItemData,Zeile Ash_Build_Chest Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_chest.desc"")"
+item.ash_build_chest.name,Simple Chest,DT_ItemData,Zeile Ash_Build_Chest Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_chest.name"")"
+item.ash_build_chestmedium.desc,Sturdy wooden chest of boards and beams. Holds twenty slots.,DT_ItemData,Zeile Ash_Build_ChestMedium Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_chestmedium.desc"")"
+item.ash_build_chestmedium.name,Chest,DT_ItemData,Zeile Ash_Build_ChestMedium Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_chestmedium.name"")"
+item.ash_build_compostbin.desc,A large bin for increasing the rate of food decay.,DT_ItemData,Zeile Ash_Build_CompostBin Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_compostbin.desc"")"
+item.ash_build_compostbin.name,Compost Bin,DT_ItemData,Zeile Ash_Build_CompostBin Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_compostbin.name"")"
+item.ash_build_door.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_Door Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_door.desc"")"
+item.ash_build_door.name,Wooden Door,DT_ItemData,Zeile Ash_Build_Door Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_door.name"")"
+item.ash_build_doorarc.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_DoorArc Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_doorarc.desc"")"
+item.ash_build_doorarc.name,Wooden Arched Door,DT_ItemData,Zeile Ash_Build_DoorArc Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_doorarc.name"")"
+item.ash_build_doorframe.desc,A wall with an opening for a door.,DT_ItemData,Zeile Ash_Build_DoorFrame Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_doorframe.desc"")"
+item.ash_build_doorframe.name,Door Frame,DT_ItemData,Zeile Ash_Build_DoorFrame Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_doorframe.name"")"
+item.ash_build_doorframearc.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_DoorFrameArc Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_doorframearc.desc"")"
+item.ash_build_doorframearc.name,Wooden Arched Door Frame,DT_ItemData,Zeile Ash_Build_DoorFrameArc Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_doorframearc.name"")"
+item.ash_build_doorlock_simple.desc,"For personal use only. You need a key to open it. Don't lose the key, or craft a new one!",DT_ItemData,Zeile Ash_Build_DoorLock_Simple Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_doorlock_simple.desc"")"
+item.ash_build_doorlock_simple.name,Simple Door Lock,DT_ItemData,Zeile Ash_Build_DoorLock_Simple Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_doorlock_simple.name"")"
+item.ash_build_dummy.desc,Used for training and weapon damage testing.,DT_ItemData,Zeile Ash_Build_Dummy Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_dummy.desc"")"
+item.ash_build_dummy.name,Dummy,DT_ItemData,Zeile Ash_Build_Dummy Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_dummy.name"")"
+item.ash_build_fence.desc,A low railing for edges and stairs.,DT_ItemData,Zeile Ash_Build_Fence Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_fence.desc"")"
+item.ash_build_fence.name,Wooden Railing,DT_ItemData,Zeile Ash_Build_Fence Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_fence.name"")"
+item.ash_build_flag.desc,"Your flag. Within its radius the land is yours, and only there can you build. Bedroll and campfire work anywhere.",DT_ItemData,Zeile Ash_Build_Flag Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_flag.desc"")"
+item.ash_build_flag.name,Flag,DT_ItemData,Zeile Ash_Build_Flag Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_flag.name"")"
+item.ash_build_foundation.desc,The load-bearing floor of every house. Needs firm ground.,DT_ItemData,Zeile Ash_Build_Foundation Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_foundation.desc"")"
+item.ash_build_foundation.name,Wooden Foundation,DT_ItemData,Zeile Ash_Build_Foundation Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_foundation.name"")"
+item.ash_build_larder.desc,"Shelf with sacks, clay jugs and onion braids. Food stored here spoils four times slower.",DT_ItemData,Zeile Ash_Build_Larder Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_larder.desc"")"
+item.ash_build_larder.name,Larder,DT_ItemData,Zeile Ash_Build_Larder Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_larder.name"")"
+item.ash_build_mortar.desc,This simple stone contraption can be used to grind resources into new substances.,DT_ItemData,Zeile Ash_Build_Mortar Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_mortar.desc"")"
+item.ash_build_mortar.name,Mortar,DT_ItemData,Zeile Ash_Build_Mortar Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_mortar.name"")"
+item.ash_build_pillar.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_Pillar Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_pillar.desc"")"
+item.ash_build_pillar.name,Wooden Pillar,DT_ItemData,Zeile Ash_Build_Pillar Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_pillar.name"")"
+item.ash_build_pillarbeam1.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_PillarBeam1 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_pillarbeam1.desc"")"
+item.ash_build_pillarbeam1.name,Wooden Beam 1 m,DT_ItemData,Zeile Ash_Build_PillarBeam1 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_pillarbeam1.name"")"
+item.ash_build_pillarbeam2.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_PillarBeam2 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_pillarbeam2.desc"")"
+item.ash_build_pillarbeam2.name,Wooden Beam 2 m,DT_ItemData,Zeile Ash_Build_PillarBeam2 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_pillarbeam2.name"")"
+item.ash_build_prim_border.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_Border Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_border.desc"")"
+item.ash_build_prim_border.name,Thatch Edge Trim,DT_ItemData,Zeile Ash_Build_Prim_Border Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_border.name"")"
+item.ash_build_prim_ceiling.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_Ceiling Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_ceiling.desc"")"
+item.ash_build_prim_ceiling.name,Thatch Ceiling,DT_ItemData,Zeile Ash_Build_Prim_Ceiling Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_ceiling.name"")"
+item.ash_build_prim_door.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_Door Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_door.desc"")"
+item.ash_build_prim_door.name,Thatch Door,DT_ItemData,Zeile Ash_Build_Prim_Door Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_door.name"")"
+item.ash_build_prim_doorframe.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_DoorFrame Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_doorframe.desc"")"
+item.ash_build_prim_doorframe.name,Thatch Door Frame,DT_ItemData,Zeile Ash_Build_Prim_DoorFrame Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_doorframe.name"")"
+item.ash_build_prim_fence.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_Fence Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_fence.desc"")"
+item.ash_build_prim_fence.name,Thatch Railing,DT_ItemData,Zeile Ash_Build_Prim_Fence Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_fence.name"")"
+item.ash_build_prim_fence2.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_Fence2 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_fence2.desc"")"
+item.ash_build_prim_fence2.name,Thatch Railing Variant 2,DT_ItemData,Zeile Ash_Build_Prim_Fence2 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_fence2.name"")"
+item.ash_build_prim_foundation.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_Foundation Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_foundation.desc"")"
+item.ash_build_prim_foundation.name,Thatch Foundation,DT_ItemData,Zeile Ash_Build_Prim_Foundation Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_foundation.name"")"
+item.ash_build_prim_pillar.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_Pillar Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_pillar.desc"")"
+item.ash_build_prim_pillar.name,Thatch Pillar,DT_ItemData,Zeile Ash_Build_Prim_Pillar Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_pillar.name"")"
+item.ash_build_prim_pillarbeam1.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_PillarBeam1 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_pillarbeam1.desc"")"
+item.ash_build_prim_pillarbeam1.name,Thatch Beam 1 m,DT_ItemData,Zeile Ash_Build_Prim_PillarBeam1 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_pillarbeam1.name"")"
+item.ash_build_prim_pillarbeam2.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_PillarBeam2 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_pillarbeam2.desc"")"
+item.ash_build_prim_pillarbeam2.name,Thatch Beam 2 m,DT_ItemData,Zeile Ash_Build_Prim_PillarBeam2 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_pillarbeam2.name"")"
+item.ash_build_prim_ramp.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_Ramp Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_ramp.desc"")"
+item.ash_build_prim_ramp.name,Thatch Ramp,DT_ItemData,Zeile Ash_Build_Prim_Ramp Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_ramp.name"")"
+item.ash_build_prim_rampdouble.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_RampDouble Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_rampdouble.desc"")"
+item.ash_build_prim_rampdouble.name,Thatch Double Ramp,DT_ItemData,Zeile Ash_Build_Prim_RampDouble Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_rampdouble.name"")"
+item.ash_build_prim_ramphalf.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_RampHalf Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_ramphalf.desc"")"
+item.ash_build_prim_ramphalf.name,Thatch Half Ramp,DT_ItemData,Zeile Ash_Build_Prim_RampHalf Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_ramphalf.name"")"
+item.ash_build_prim_roof.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_Roof Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roof.desc"")"
+item.ash_build_prim_roof.name,Thatch Roof,DT_ItemData,Zeile Ash_Build_Prim_Roof Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roof.name"")"
+item.ash_build_prim_roof2.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_Roof2 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roof2.desc"")"
+item.ash_build_prim_roof2.name,Thatch Roof Variant 2,DT_ItemData,Zeile Ash_Build_Prim_Roof2 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roof2.name"")"
+item.ash_build_prim_roofcornerin.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_RoofCornerIn Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofcornerin.desc"")"
+item.ash_build_prim_roofcornerin.name,Thatch Roof Corner Inner,DT_ItemData,Zeile Ash_Build_Prim_RoofCornerIn Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofcornerin.name"")"
+item.ash_build_prim_roofcornerin2.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_RoofCornerIn2 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofcornerin2.desc"")"
+item.ash_build_prim_roofcornerin2.name,Thatch Roof Corner Inner Variant 2,DT_ItemData,Zeile Ash_Build_Prim_RoofCornerIn2 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofcornerin2.name"")"
+item.ash_build_prim_roofcornerout.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_RoofCornerOut Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofcornerout.desc"")"
+item.ash_build_prim_roofcornerout.name,Thatch Roof Corner Outer,DT_ItemData,Zeile Ash_Build_Prim_RoofCornerOut Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofcornerout.name"")"
+item.ash_build_prim_roofcornerout2.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_RoofCornerOut2 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofcornerout2.desc"")"
+item.ash_build_prim_roofcornerout2.name,Thatch Roof Corner Outer Variant 2,DT_ItemData,Zeile Ash_Build_Prim_RoofCornerOut2 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofcornerout2.name"")"
+item.ash_build_prim_roofend_l.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_RoofEnd_L Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofend_l.desc"")"
+item.ash_build_prim_roofend_l.name,Thatch Roof End Left,DT_ItemData,Zeile Ash_Build_Prim_RoofEnd_L Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofend_l.name"")"
+item.ash_build_prim_roofend_r.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_RoofEnd_R Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofend_r.desc"")"
+item.ash_build_prim_roofend_r.name,Thatch Roof End Right,DT_ItemData,Zeile Ash_Build_Prim_RoofEnd_R Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofend_r.name"")"
+item.ash_build_prim_roofoverhang.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_RoofOverhang Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofoverhang.desc"")"
+item.ash_build_prim_roofoverhang.name,Thatch Roof Overhang,DT_ItemData,Zeile Ash_Build_Prim_RoofOverhang Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofoverhang.name"")"
+item.ash_build_prim_roofoverhang2.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_RoofOverhang2 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofoverhang2.desc"")"
+item.ash_build_prim_roofoverhang2.name,Thatch Roof Overhang Variant 2,DT_ItemData,Zeile Ash_Build_Prim_RoofOverhang2 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_roofoverhang2.name"")"
+item.ash_build_prim_rooftriangle.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_RoofTriangle Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_rooftriangle.desc"")"
+item.ash_build_prim_rooftriangle.name,Thatch Triangle Roof,DT_ItemData,Zeile Ash_Build_Prim_RoofTriangle Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_rooftriangle.name"")"
+item.ash_build_prim_rooftriangle2.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_RoofTriangle2 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_rooftriangle2.desc"")"
+item.ash_build_prim_rooftriangle2.name,Thatch Triangle Roof Variant 2,DT_ItemData,Zeile Ash_Build_Prim_RoofTriangle2 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_rooftriangle2.name"")"
+item.ash_build_prim_rooftriangleinv.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_RoofTriangleInv Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_rooftriangleinv.desc"")"
+item.ash_build_prim_rooftriangleinv.name,Thatch Inverted Triangle Roof,DT_ItemData,Zeile Ash_Build_Prim_RoofTriangleInv Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_rooftriangleinv.name"")"
+item.ash_build_prim_rooftriangleinv2.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_RoofTriangleInv2 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_rooftriangleinv2.desc"")"
+item.ash_build_prim_rooftriangleinv2.name,Thatch Inverted Triangle Roof Variant 2,DT_ItemData,Zeile Ash_Build_Prim_RoofTriangleInv2 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_rooftriangleinv2.name"")"
+item.ash_build_prim_stairs.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_Stairs Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairs.desc"")"
+item.ash_build_prim_stairs.name,Thatch Stairs,DT_ItemData,Zeile Ash_Build_Prim_Stairs Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairs.name"")"
+item.ash_build_prim_stairsdouble.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_StairsDouble Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairsdouble.desc"")"
+item.ash_build_prim_stairsdouble.name,Thatch Double Stairs,DT_ItemData,Zeile Ash_Build_Prim_StairsDouble Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairsdouble.name"")"
+item.ash_build_prim_stairshalf.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_StairsHalf Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairshalf.desc"")"
+item.ash_build_prim_stairshalf.name,Thatch Half Stairs,DT_ItemData,Zeile Ash_Build_Prim_StairsHalf Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairshalf.name"")"
+item.ash_build_prim_stairsrailing.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_StairsRailing Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairsrailing.desc"")"
+item.ash_build_prim_stairsrailing.name,Thatch Stair Railing,DT_ItemData,Zeile Ash_Build_Prim_StairsRailing Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairsrailing.name"")"
+item.ash_build_prim_stairsrailingdouble.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_StairsRailingDouble Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairsrailingdouble.desc"")"
+item.ash_build_prim_stairsrailingdouble.name,Thatch Double Stair Railing,DT_ItemData,Zeile Ash_Build_Prim_StairsRailingDouble Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairsrailingdouble.name"")"
+item.ash_build_prim_stairsrailingdouble2.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_StairsRailingDouble2 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairsrailingdouble2.desc"")"
+item.ash_build_prim_stairsrailingdouble2.name,Thatch Double Stair Railing Variant 2,DT_ItemData,Zeile Ash_Build_Prim_StairsRailingDouble2 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairsrailingdouble2.name"")"
+item.ash_build_prim_stairsrailinghalf.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_StairsRailingHalf Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairsrailinghalf.desc"")"
+item.ash_build_prim_stairsrailinghalf.name,Thatch Half Stair Railing,DT_ItemData,Zeile Ash_Build_Prim_StairsRailingHalf Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairsrailinghalf.name"")"
+item.ash_build_prim_stairsrailinghalf2.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_StairsRailingHalf2 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairsrailinghalf2.desc"")"
+item.ash_build_prim_stairsrailinghalf2.name,Thatch Half Stair Railing Variant 2,DT_ItemData,Zeile Ash_Build_Prim_StairsRailingHalf2 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_stairsrailinghalf2.name"")"
+item.ash_build_prim_timberframe.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_TimberFrame Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_timberframe.desc"")"
+item.ash_build_prim_timberframe.name,Thatch Timber Frame,DT_ItemData,Zeile Ash_Build_Prim_TimberFrame Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_timberframe.name"")"
+item.ash_build_prim_triangleceiling.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_TriangleCeiling Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_triangleceiling.desc"")"
+item.ash_build_prim_triangleceiling.name,Thatch Triangle Ceiling,DT_ItemData,Zeile Ash_Build_Prim_TriangleCeiling Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_triangleceiling.name"")"
+item.ash_build_prim_trianglefoundation.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_TriangleFoundation Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_trianglefoundation.desc"")"
+item.ash_build_prim_trianglefoundation.name,Thatch Triangle Foundation,DT_ItemData,Zeile Ash_Build_Prim_TriangleFoundation Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_trianglefoundation.name"")"
+item.ash_build_prim_trianglewall_left.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_TriangleWall_Left Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_trianglewall_left.desc"")"
+item.ash_build_prim_trianglewall_left.name,Thatch Sloped Wall Left,DT_ItemData,Zeile Ash_Build_Prim_TriangleWall_Left Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_trianglewall_left.name"")"
+item.ash_build_prim_trianglewall_right.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_TriangleWall_Right Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_trianglewall_right.desc"")"
+item.ash_build_prim_trianglewall_right.name,Thatch Sloped Wall Right,DT_ItemData,Zeile Ash_Build_Prim_TriangleWall_Right Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_trianglewall_right.name"")"
+item.ash_build_prim_wall.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_Wall Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_wall.desc"")"
+item.ash_build_prim_wall.name,Thatch Wall,DT_ItemData,Zeile Ash_Build_Prim_Wall Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_wall.name"")"
+item.ash_build_prim_wall2.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_Wall2 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_wall2.desc"")"
+item.ash_build_prim_wall2.name,Thatch Wall Variant 2,DT_ItemData,Zeile Ash_Build_Prim_Wall2 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_wall2.name"")"
+item.ash_build_prim_window.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_Window Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_window.desc"")"
+item.ash_build_prim_window.name,Thatch Window,DT_ItemData,Zeile Ash_Build_Prim_Window Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_window.name"")"
+item.ash_build_prim_windowframe.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_WindowFrame Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_windowframe.desc"")"
+item.ash_build_prim_windowframe.name,Thatch Window Wall,DT_ItemData,Zeile Ash_Build_Prim_WindowFrame Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_windowframe.name"")"
+item.ash_build_prim_windowframe2.desc,"Simple building part made of branches, rope and straw.",DT_ItemData,Zeile Ash_Build_Prim_WindowFrame2 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_windowframe2.desc"")"
+item.ash_build_prim_windowframe2.name,Thatch Window Wall Variant 2,DT_ItemData,Zeile Ash_Build_Prim_WindowFrame2 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_prim_windowframe2.name"")"
+item.ash_build_ramp.desc,A sloped way up onto a foundation.,DT_ItemData,Zeile Ash_Build_Ramp Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_ramp.desc"")"
+item.ash_build_ramp.name,Wooden Ramp,DT_ItemData,Zeile Ash_Build_Ramp Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_ramp.name"")"
+item.ash_build_rampdouble.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_RampDouble Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_rampdouble.desc"")"
+item.ash_build_rampdouble.name,Wooden Double Ramp,DT_ItemData,Zeile Ash_Build_RampDouble Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_rampdouble.name"")"
+item.ash_build_ramphalf.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_RampHalf Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_ramphalf.desc"")"
+item.ash_build_ramphalf.name,Wooden Half Ramp,DT_ItemData,Zeile Ash_Build_RampHalf Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_ramphalf.name"")"
+item.ash_build_roof.desc,A sloped roof of wood and straw.,DT_ItemData,Zeile Ash_Build_Roof Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_roof.desc"")"
+item.ash_build_roof.name,Thatched Roof,DT_ItemData,Zeile Ash_Build_Roof Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_roof.name"")"
+item.ash_build_roofcornerin.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_RoofCornerIn Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_roofcornerin.desc"")"
+item.ash_build_roofcornerin.name,Wooden Roof Corner Inner,DT_ItemData,Zeile Ash_Build_RoofCornerIn Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_roofcornerin.name"")"
+item.ash_build_roofcornerout.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_RoofCornerOut Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_roofcornerout.desc"")"
+item.ash_build_roofcornerout.name,Wooden Roof Corner Outer,DT_ItemData,Zeile Ash_Build_RoofCornerOut Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_roofcornerout.name"")"
+item.ash_build_roofend_l.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_RoofEnd_L Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_roofend_l.desc"")"
+item.ash_build_roofend_l.name,Wooden Roof End Left,DT_ItemData,Zeile Ash_Build_RoofEnd_L Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_roofend_l.name"")"
+item.ash_build_roofend_r.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_RoofEnd_R Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_roofend_r.desc"")"
+item.ash_build_roofend_r.name,Wooden Roof End Right,DT_ItemData,Zeile Ash_Build_RoofEnd_R Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_roofend_r.name"")"
+item.ash_build_roofoverhang.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_RoofOverhang Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_roofoverhang.desc"")"
+item.ash_build_roofoverhang.name,Wooden Roof Overhang,DT_ItemData,Zeile Ash_Build_RoofOverhang Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_roofoverhang.name"")"
+item.ash_build_rooftriangle.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_RoofTriangle Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_rooftriangle.desc"")"
+item.ash_build_rooftriangle.name,Wooden Triangle Roof,DT_ItemData,Zeile Ash_Build_RoofTriangle Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_rooftriangle.name"")"
+item.ash_build_rooftriangleinv.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_RoofTriangleInv Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_rooftriangleinv.desc"")"
+item.ash_build_rooftriangleinv.name,Wooden Inverted Triangle Roof,DT_ItemData,Zeile Ash_Build_RoofTriangleInv Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_rooftriangleinv.name"")"
+item.ash_build_spikedwall.desc,This thing can be built in an open field or used as a barricade around the base.,DT_ItemData,Zeile Ash_Build_SpikedWall Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_spikedwall.desc"")"
+item.ash_build_spikedwall.name,Spiked Wall,DT_ItemData,Zeile Ash_Build_SpikedWall Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_spikedwall.name"")"
+item.ash_build_spikedwall_fortified.desc,"Fortified wooden wall. Careful, its sharp spikes cause damage.",DT_ItemData,Zeile Ash_Build_SpikedWall_Fortified Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_spikedwall_fortified.desc"")"
+item.ash_build_spikedwall_fortified.name,Fortified Spiked Wall,DT_ItemData,Zeile Ash_Build_SpikedWall_Fortified Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_spikedwall_fortified.name"")"
+item.ash_build_spikedwall_gate.desc,The usual wooden gate.,DT_ItemData,Zeile Ash_Build_SpikedWall_Gate Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_spikedwall_gate.desc"")"
+item.ash_build_spikedwall_gate.name,Spiked Gate,DT_ItemData,Zeile Ash_Build_SpikedWall_Gate Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_spikedwall_gate.name"")"
+item.ash_build_stairs.desc,Stairs to the next storey.,DT_ItemData,Zeile Ash_Build_Stairs Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stairs.desc"")"
+item.ash_build_stairs.name,Wooden Stairs,DT_ItemData,Zeile Ash_Build_Stairs Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stairs.name"")"
+item.ash_build_stairsdouble.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_StairsDouble Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stairsdouble.desc"")"
+item.ash_build_stairsdouble.name,Wooden Double Stairs,DT_ItemData,Zeile Ash_Build_StairsDouble Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stairsdouble.name"")"
+item.ash_build_stairshalf.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_StairsHalf Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stairshalf.desc"")"
+item.ash_build_stairshalf.name,Wooden Half Stairs,DT_ItemData,Zeile Ash_Build_StairsHalf Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stairshalf.name"")"
+item.ash_build_stairsrailing.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_StairsRailing Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stairsrailing.desc"")"
+item.ash_build_stairsrailing.name,Wooden Stair Railing,DT_ItemData,Zeile Ash_Build_StairsRailing Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stairsrailing.name"")"
+item.ash_build_stairsrailingdouble.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_StairsRailingDouble Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stairsrailingdouble.desc"")"
+item.ash_build_stairsrailingdouble.name,Wooden Double Stair Railing,DT_ItemData,Zeile Ash_Build_StairsRailingDouble Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stairsrailingdouble.name"")"
+item.ash_build_stairsrailinghalf.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_StairsRailingHalf Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stairsrailinghalf.desc"")"
+item.ash_build_stairsrailinghalf.name,Wooden Half Stair Railing,DT_ItemData,Zeile Ash_Build_StairsRailingHalf Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stairsrailinghalf.name"")"
+item.ash_build_stone_border1.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_Border1 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_border1.desc"")"
+item.ash_build_stone_border1.name,Stone Edge Trim 1,DT_ItemData,Zeile Ash_Build_Stone_Border1 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_border1.name"")"
+item.ash_build_stone_border2.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_Border2 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_border2.desc"")"
+item.ash_build_stone_border2.name,Stone Edge Trim 2,DT_ItemData,Zeile Ash_Build_Stone_Border2 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_border2.name"")"
+item.ash_build_stone_ceiling.desc,A solid ceiling and floor for the upper storey.,DT_ItemData,Zeile Ash_Build_Stone_Ceiling Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_ceiling.desc"")"
+item.ash_build_stone_ceiling.name,Stone Ceiling,DT_ItemData,Zeile Ash_Build_Stone_Ceiling Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_ceiling.name"")"
+item.ash_build_stone_doorframe.desc,A stone wall with an opening for a door.,DT_ItemData,Zeile Ash_Build_Stone_DoorFrame Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_doorframe.desc"")"
+item.ash_build_stone_doorframe.name,Stone Door Frame,DT_ItemData,Zeile Ash_Build_Stone_DoorFrame Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_doorframe.name"")"
+item.ash_build_stone_doorframearc.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_DoorFrameArc Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_doorframearc.desc"")"
+item.ash_build_stone_doorframearc.name,Stone Arched Door Frame,DT_ItemData,Zeile Ash_Build_Stone_DoorFrameArc Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_doorframearc.name"")"
+item.ash_build_stone_fence.desc,A low parapet of stone.,DT_ItemData,Zeile Ash_Build_Stone_Fence Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_fence.desc"")"
+item.ash_build_stone_fence.name,Stone Railing,DT_ItemData,Zeile Ash_Build_Stone_Fence Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_fence.name"")"
+item.ash_build_stone_foundation.desc,"A masonry floor, far sturdier than wood.",DT_ItemData,Zeile Ash_Build_Stone_Foundation Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_foundation.desc"")"
+item.ash_build_stone_foundation.name,Stone Foundation,DT_ItemData,Zeile Ash_Build_Stone_Foundation Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_foundation.name"")"
+item.ash_build_stone_pillar.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_Pillar Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_pillar.desc"")"
+item.ash_build_stone_pillar.name,Stone Pillar,DT_ItemData,Zeile Ash_Build_Stone_Pillar Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_pillar.name"")"
+item.ash_build_stone_pillarbeam1.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_PillarBeam1 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_pillarbeam1.desc"")"
+item.ash_build_stone_pillarbeam1.name,Stone Beam 1 m,DT_ItemData,Zeile Ash_Build_Stone_PillarBeam1 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_pillarbeam1.name"")"
+item.ash_build_stone_pillarbeam2.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_PillarBeam2 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_pillarbeam2.desc"")"
+item.ash_build_stone_pillarbeam2.name,Stone Beam 2 m,DT_ItemData,Zeile Ash_Build_Stone_PillarBeam2 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_pillarbeam2.name"")"
+item.ash_build_stone_ramp.desc,A masonry way up onto a foundation.,DT_ItemData,Zeile Ash_Build_Stone_Ramp Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_ramp.desc"")"
+item.ash_build_stone_ramp.name,Stone Ramp,DT_ItemData,Zeile Ash_Build_Stone_Ramp Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_ramp.name"")"
+item.ash_build_stone_rampdouble.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_RampDouble Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_rampdouble.desc"")"
+item.ash_build_stone_rampdouble.name,Stone Double Ramp,DT_ItemData,Zeile Ash_Build_Stone_RampDouble Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_rampdouble.name"")"
+item.ash_build_stone_ramphalf.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_RampHalf Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_ramphalf.desc"")"
+item.ash_build_stone_ramphalf.name,Stone Half Ramp,DT_ItemData,Zeile Ash_Build_Stone_RampHalf Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_ramphalf.name"")"
+item.ash_build_stone_roof.desc,"A sloped roof of planks, tighter than straw.",DT_ItemData,Zeile Ash_Build_Stone_Roof Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_roof.desc"")"
+item.ash_build_stone_roof.name,Shingle Roof,DT_ItemData,Zeile Ash_Build_Stone_Roof Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_roof.name"")"
+item.ash_build_stone_roofcornerin.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_RoofCornerIn Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_roofcornerin.desc"")"
+item.ash_build_stone_roofcornerin.name,Stone Roof Corner Inner,DT_ItemData,Zeile Ash_Build_Stone_RoofCornerIn Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_roofcornerin.name"")"
+item.ash_build_stone_roofcornerout.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_RoofCornerOut Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_roofcornerout.desc"")"
+item.ash_build_stone_roofcornerout.name,Stone Roof Corner Outer,DT_ItemData,Zeile Ash_Build_Stone_RoofCornerOut Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_roofcornerout.name"")"
+item.ash_build_stone_roofend_l.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_RoofEnd_L Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_roofend_l.desc"")"
+item.ash_build_stone_roofend_l.name,Stone Roof End Left,DT_ItemData,Zeile Ash_Build_Stone_RoofEnd_L Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_roofend_l.name"")"
+item.ash_build_stone_roofend_r.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_RoofEnd_R Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_roofend_r.desc"")"
+item.ash_build_stone_roofend_r.name,Stone Roof End Right,DT_ItemData,Zeile Ash_Build_Stone_RoofEnd_R Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_roofend_r.name"")"
+item.ash_build_stone_roofoverhang.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_RoofOverhang Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_roofoverhang.desc"")"
+item.ash_build_stone_roofoverhang.name,Stone Roof Overhang,DT_ItemData,Zeile Ash_Build_Stone_RoofOverhang Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_roofoverhang.name"")"
+item.ash_build_stone_rooftriangle.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_RoofTriangle Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_rooftriangle.desc"")"
+item.ash_build_stone_rooftriangle.name,Stone Triangle Roof,DT_ItemData,Zeile Ash_Build_Stone_RoofTriangle Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_rooftriangle.name"")"
+item.ash_build_stone_rooftriangleinv.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_RoofTriangleInv Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_rooftriangleinv.desc"")"
+item.ash_build_stone_rooftriangleinv.name,Stone Inverted Triangle Roof,DT_ItemData,Zeile Ash_Build_Stone_RoofTriangleInv Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_rooftriangleinv.name"")"
+item.ash_build_stone_stairs.desc,Masonry stairs to the next storey.,DT_ItemData,Zeile Ash_Build_Stone_Stairs Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_stairs.desc"")"
+item.ash_build_stone_stairs.name,Stone Stairs,DT_ItemData,Zeile Ash_Build_Stone_Stairs Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_stairs.name"")"
+item.ash_build_stone_stairshalf.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_StairsHalf Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_stairshalf.desc"")"
+item.ash_build_stone_stairshalf.name,Stone Half Stairs,DT_ItemData,Zeile Ash_Build_Stone_StairsHalf Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_stairshalf.name"")"
+item.ash_build_stone_stairslong.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_StairsLong Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_stairslong.desc"")"
+item.ash_build_stone_stairslong.name,Stone Long Stairs,DT_ItemData,Zeile Ash_Build_Stone_StairsLong Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_stairslong.name"")"
+item.ash_build_stone_stairsrailing.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_StairsRailing Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_stairsrailing.desc"")"
+item.ash_build_stone_stairsrailing.name,Stone Stair Railing,DT_ItemData,Zeile Ash_Build_Stone_StairsRailing Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_stairsrailing.name"")"
+item.ash_build_stone_stairsrailinghalf.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_StairsRailingHalf Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_stairsrailinghalf.desc"")"
+item.ash_build_stone_stairsrailinghalf.name,Stone Half Stair Railing,DT_ItemData,Zeile Ash_Build_Stone_StairsRailingHalf Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_stairsrailinghalf.name"")"
+item.ash_build_stone_stairsrailinglong.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_StairsRailingLong Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_stairsrailinglong.desc"")"
+item.ash_build_stone_stairsrailinglong.name,Stone Long Stair Railing,DT_ItemData,Zeile Ash_Build_Stone_StairsRailingLong Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_stairsrailinglong.name"")"
+item.ash_build_stone_timberframe.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_TimberFrame Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_timberframe.desc"")"
+item.ash_build_stone_timberframe.name,Stone Timber Frame,DT_ItemData,Zeile Ash_Build_Stone_TimberFrame Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_timberframe.name"")"
+item.ash_build_stone_triangleceiling.desc,Half a stone ceiling for corners.,DT_ItemData,Zeile Ash_Build_Stone_TriangleCeiling Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_triangleceiling.desc"")"
+item.ash_build_stone_triangleceiling.name,Triangle Stone Ceiling,DT_ItemData,Zeile Ash_Build_Stone_TriangleCeiling Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_triangleceiling.name"")"
+item.ash_build_stone_trianglefoundation.desc,Half a stone foundation for corners.,DT_ItemData,Zeile Ash_Build_Stone_TriangleFoundation Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_trianglefoundation.desc"")"
+item.ash_build_stone_trianglefoundation.name,Triangle Stone Foundation,DT_ItemData,Zeile Ash_Build_Stone_TriangleFoundation Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_trianglefoundation.name"")"
+item.ash_build_stone_trianglewall_left.desc,"Stone wall under a sloped roof, left side.",DT_ItemData,Zeile Ash_Build_Stone_TriangleWall_Left Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_trianglewall_left.desc"")"
+item.ash_build_stone_trianglewall_left.name,Stone Sloped Wall Left,DT_ItemData,Zeile Ash_Build_Stone_TriangleWall_Left Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_trianglewall_left.name"")"
+item.ash_build_stone_trianglewall_right.desc,"Stone wall under a sloped roof, right side.",DT_ItemData,Zeile Ash_Build_Stone_TriangleWall_Right Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_trianglewall_right.desc"")"
+item.ash_build_stone_trianglewall_right.name,Stone Sloped Wall Right,DT_ItemData,Zeile Ash_Build_Stone_TriangleWall_Right Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_trianglewall_right.name"")"
+item.ash_build_stone_wall.desc,A masonry wall with wooden beams.,DT_ItemData,Zeile Ash_Build_Stone_Wall Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_wall.desc"")"
+item.ash_build_stone_wall.name,Stone Wall,DT_ItemData,Zeile Ash_Build_Stone_Wall Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_wall.name"")"
+item.ash_build_stone_window.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_Window Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_window.desc"")"
+item.ash_build_stone_window.name,Stone Window,DT_ItemData,Zeile Ash_Build_Stone_Window Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_window.name"")"
+item.ash_build_stone_windowframe.desc,A stone wall with an opening for a window.,DT_ItemData,Zeile Ash_Build_Stone_WindowFrame Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_windowframe.desc"")"
+item.ash_build_stone_windowframe.name,Stone Window Frame,DT_ItemData,Zeile Ash_Build_Stone_WindowFrame Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_windowframe.name"")"
+item.ash_build_stone_windowframearc.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_WindowFrameArc Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_windowframearc.desc"")"
+item.ash_build_stone_windowframearc.name,Stone Arched Window Wall,DT_ItemData,Zeile Ash_Build_Stone_WindowFrameArc Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_windowframearc.name"")"
+item.ash_build_stone_windowshutterarc_l.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_WindowShutterArc_L Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_windowshutterarc_l.desc"")"
+item.ash_build_stone_windowshutterarc_l.name,Stone Arched Window Shutter Left,DT_ItemData,Zeile Ash_Build_Stone_WindowShutterArc_L Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_windowshutterarc_l.name"")"
+item.ash_build_stone_windowshutterarc_r.desc,Masonry building part with timber beams.,DT_ItemData,Zeile Ash_Build_Stone_WindowShutterArc_R Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_windowshutterarc_r.desc"")"
+item.ash_build_stone_windowshutterarc_r.name,Stone Arched Window Shutter Right,DT_ItemData,Zeile Ash_Build_Stone_WindowShutterArc_R Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_stone_windowshutterarc_r.name"")"
+item.ash_build_tailorbench.desc,"Heavy workbench with drawers. Linen, wool and leather are sewn into clothing here.",DT_ItemData,Zeile Ash_Build_TailorBench Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_tailorbench.desc"")"
+item.ash_build_tailorbench.name,Tailor's Bench,DT_ItemData,Zeile Ash_Build_TailorBench Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_tailorbench.name"")"
+item.ash_build_tanningrack.desc,"Wooden frame with cords. Hides are tanned into leather here; while tanning, the hide hangs in the frame.",DT_ItemData,Zeile Ash_Build_TanningRack Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_tanningrack.desc"")"
+item.ash_build_tanningrack.name,Tanning Rack,DT_ItemData,Zeile Ash_Build_TanningRack Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_tanningrack.name"")"
+item.ash_build_timberframe.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_TimberFrame Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_timberframe.desc"")"
+item.ash_build_timberframe.name,Wooden Timber Frame,DT_ItemData,Zeile Ash_Build_TimberFrame Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_timberframe.name"")"
+item.ash_build_triangleceiling.desc,Half a ceiling for corners.,DT_ItemData,Zeile Ash_Build_TriangleCeiling Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_triangleceiling.desc"")"
+item.ash_build_triangleceiling.name,Triangle Ceiling,DT_ItemData,Zeile Ash_Build_TriangleCeiling Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_triangleceiling.name"")"
+item.ash_build_trianglefoundation.desc,Half a foundation for corners and bay windows.,DT_ItemData,Zeile Ash_Build_TriangleFoundation Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_trianglefoundation.desc"")"
+item.ash_build_trianglefoundation.name,Triangle Foundation,DT_ItemData,Zeile Ash_Build_TriangleFoundation Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_trianglefoundation.name"")"
+item.ash_build_trianglewall_left.desc,"Wall under a sloped roof, left side.",DT_ItemData,Zeile Ash_Build_TriangleWall_Left Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_trianglewall_left.desc"")"
+item.ash_build_trianglewall_left.name,Sloped Wall Left,DT_ItemData,Zeile Ash_Build_TriangleWall_Left Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_trianglewall_left.name"")"
+item.ash_build_trianglewall_right.desc,"Wall under a sloped roof, right side.",DT_ItemData,Zeile Ash_Build_TriangleWall_Right Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_trianglewall_right.desc"")"
+item.ash_build_trianglewall_right.name,Sloped Wall Right,DT_ItemData,Zeile Ash_Build_TriangleWall_Right Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_trianglewall_right.name"")"
+item.ash_build_wall.desc,Timber wall from beams and boards.,DT_ItemData,Zeile Ash_Build_Wall Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_wall.desc"")"
+item.ash_build_wall.name,Timber Wall,DT_ItemData,Zeile Ash_Build_Wall Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_wall.name"")"
+item.ash_build_well.desc,"Stone well with a shingle roof. Gives endless water: fill waterskins, clay jugs and bottles here.",DT_ItemData,Zeile Ash_Build_Well Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_well.desc"")"
+item.ash_build_well.name,Well,DT_ItemData,Zeile Ash_Build_Well Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_well.name"")"
+item.ash_build_windowframe.desc,A wall with an opening for a window.,DT_ItemData,Zeile Ash_Build_WindowFrame Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_windowframe.desc"")"
+item.ash_build_windowframe.name,Window Frame,DT_ItemData,Zeile Ash_Build_WindowFrame Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_windowframe.name"")"
+item.ash_build_windowframearc.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_WindowFrameArc Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_windowframearc.desc"")"
+item.ash_build_windowframearc.name,Wooden Arched Window Wall,DT_ItemData,Zeile Ash_Build_WindowFrameArc Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_windowframearc.name"")"
+item.ash_build_windowframelarge.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_WindowFrameLarge Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_windowframelarge.desc"")"
+item.ash_build_windowframelarge.name,Wooden Large Window Wall,DT_ItemData,Zeile Ash_Build_WindowFrameLarge Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_windowframelarge.name"")"
+item.ash_build_windowshutter_l.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_WindowShutter_L Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_windowshutter_l.desc"")"
+item.ash_build_windowshutter_l.name,Wooden Window Shutter Left,DT_ItemData,Zeile Ash_Build_WindowShutter_L Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_windowshutter_l.name"")"
+item.ash_build_windowshutter_r.desc,Building part made of beams and boards.,DT_ItemData,Zeile Ash_Build_WindowShutter_R Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_windowshutter_r.desc"")"
+item.ash_build_windowshutter_r.name,Wooden Window Shutter Right,DT_ItemData,Zeile Ash_Build_WindowShutter_R Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_windowshutter_r.name"")"
+item.ash_build_workbench.desc,Place materials along with blueprints in this to create certain advanced forged items.,DT_ItemData,Zeile Ash_Build_Workbench Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_workbench.desc"")"
+item.ash_build_workbench.name,Workbench,DT_ItemData,Zeile Ash_Build_Workbench Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_workbench.name"")"
+item.ash_build_zaun.desc,"Three-metre fence with posts, snaps to the next section.",DT_ItemData,Zeile Ash_Build_Zaun Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_zaun.desc"")"
+item.ash_build_zaun.name,Wooden Fence,DT_ItemData,Zeile Ash_Build_Zaun Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_zaun.name"")"
+item.ash_build_zaunpfosten.desc,"Decorative post, snaps to the ends of fences and gates.",DT_ItemData,Zeile Ash_Build_ZaunPfosten Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_zaunpfosten.desc"")"
+item.ash_build_zaunpfosten.name,Wooden Fence Post,DT_ItemData,Zeile Ash_Build_ZaunPfosten Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_zaunpfosten.name"")"
+item.ash_build_zaunpfosten_stein.desc,"Decorative post, snaps to the ends of fences and gates.",DT_ItemData,Zeile Ash_Build_ZaunPfosten_Stein Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_zaunpfosten_stein.desc"")"
+item.ash_build_zaunpfosten_stein.name,Stone Fence Post,DT_ItemData,Zeile Ash_Build_ZaunPfosten_Stein Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_zaunpfosten_stein.name"")"
+item.ash_build_zauntor.desc,"Three-metre gate. When open, the pen counts as open.",DT_ItemData,Zeile Ash_Build_ZaunTor Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_zauntor.desc"")"
+item.ash_build_zauntor.name,Wooden Gate,DT_ItemData,Zeile Ash_Build_ZaunTor Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_zauntor.name"")"
+item.ash_build_zauntor_stein.desc,"Three-metre gate in the stone fence. When open, the pen counts as open.",DT_ItemData,Zeile Ash_Build_ZaunTor_Stein Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_zauntor_stein.desc"")"
+item.ash_build_zauntor_stein.name,Stone Gate,DT_ItemData,Zeile Ash_Build_ZaunTor_Stein Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_zauntor_stein.name"")"
+item.ash_build_zaun_stein.desc,"Three-metre stone fence with posts, snaps to the next section.",DT_ItemData,Zeile Ash_Build_Zaun_Stein Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_zaun_stein.desc"")"
+item.ash_build_zaun_stein.name,Stone Fence,DT_ItemData,Zeile Ash_Build_Zaun_Stein Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_build_zaun_stein.name"")"
+item.ash_carrot.name,Carrot,DT_ItemData,Zeile Ash_Carrot Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_carrot.name"")"
+item.ash_charcoal.desc,A product of wood combustion.,DT_ItemData,Zeile Ash_Charcoal Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_charcoal.desc"")"
+item.ash_charcoal.name,Charcoal,DT_ItemData,Zeile Ash_Charcoal Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_charcoal.name"")"
+item.ash_cloth_linen_body.desc,A simple linen shirt. Airy and hardly warm.,DT_ItemData,Zeile Ash_Cloth_Linen_Body Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_cloth_linen_body.desc"")"
+item.ash_cloth_linen_body.name,Linen Shirt,DT_ItemData,Zeile Ash_Cloth_Linen_Body Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_cloth_linen_body.name"")"
+item.ash_cloth_linen_legs.desc,Simple linen trousers. Airy and hardly warm.,DT_ItemData,Zeile Ash_Cloth_Linen_Legs Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_cloth_linen_legs.desc"")"
+item.ash_cloth_linen_legs.name,Linen Trousers,DT_ItemData,Zeile Ash_Cloth_Linen_Legs Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_cloth_linen_legs.name"")"
+item.ash_cloth_rope_feet.desc,For those that like to feel the deck beneath their feet and the sand between their toes.,DT_ItemData,Zeile Ash_Cloth_Rope_Feet Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_cloth_rope_feet.desc"")"
+item.ash_cloth_rope_feet.name,Rope Shoes,DT_ItemData,Zeile Ash_Cloth_Rope_Feet Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_cloth_rope_feet.name"")"
+item.ash_cloth_rope_hands.desc,Years of not-so-honest hard work has worn away these once pristine gloves.,DT_ItemData,Zeile Ash_Cloth_Rope_Hands Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_cloth_rope_hands.desc"")"
+item.ash_cloth_rope_hands.name,Rope Gloves,DT_ItemData,Zeile Ash_Cloth_Rope_Hands Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_cloth_rope_hands.name"")"
+item.ash_cloth_rope_legs.desc,These pants are an indicator of carelessness and laziness. But they look stylish.,DT_ItemData,Zeile Ash_Cloth_Rope_Legs Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_cloth_rope_legs.desc"")"
+item.ash_cloth_rope_legs.name,Rope Pants,DT_ItemData,Zeile Ash_Cloth_Rope_Legs Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_cloth_rope_legs.name"")"
+item.ash_cloth_wood_head.desc,"Not too trendy hat. But head protection is more important, isn't it?",DT_ItemData,Zeile Ash_Cloth_Wood_Head Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_cloth_wood_head.desc"")"
+item.ash_cloth_wood_head.name,Wooden Hat,DT_ItemData,Zeile Ash_Cloth_Wood_Head Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_cloth_wood_head.name"")"
+item.ash_club_huge.desc,"A heavy two-handed piece of wood. Use it! If that fails, run away!",DT_ItemData,Zeile Ash_Club_Huge Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_club_huge.desc"")"
+item.ash_club_huge.name,Huge Club,DT_ItemData,Zeile Ash_Club_Huge Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_club_huge.name"")"
+item.ash_club_wood.desc,Simple wooden club.,DT_ItemData,Zeile Ash_Club_Wood Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_club_wood.desc"")"
+item.ash_club_wood.name,Wooden Club,DT_ItemData,Zeile Ash_Club_Wood Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_club_wood.name"")"
+item.ash_deco_carpet_001.desc,Soft and pleasant to the touch. Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Carpet_001 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_carpet_001.desc"")"
+item.ash_deco_carpet_001.name,Red Carpet,DT_ItemData,Zeile Ash_Deco_Carpet_001 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_carpet_001.name"")"
+item.ash_deco_carpet_002.desc,Soft and pleasant to the touch. Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Carpet_002 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_carpet_002.desc"")"
+item.ash_deco_carpet_002.name,Patterned Carpet,DT_ItemData,Zeile Ash_Deco_Carpet_002 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_carpet_002.name"")"
+item.ash_deco_carpet_003.desc,Soft and pleasant to the touch. Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Carpet_003 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_carpet_003.desc"")"
+item.ash_deco_carpet_003.name,Old Carpet,DT_ItemData,Zeile Ash_Deco_Carpet_003 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_carpet_003.name"")"
+item.ash_deco_carpet_004.desc,Soft and pleasant to the touch. Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Carpet_004 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_carpet_004.desc"")"
+item.ash_deco_carpet_004.name,Outlandish Carpet,DT_ItemData,Zeile Ash_Deco_Carpet_004 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_carpet_004.name"")"
+item.ash_deco_carpet_005.desc,Soft and pleasant to the touch. Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Carpet_005 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_carpet_005.desc"")"
+item.ash_deco_carpet_005.name,Round Old Carpet,DT_ItemData,Zeile Ash_Deco_Carpet_005 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_carpet_005.name"")"
+item.ash_deco_carpet_006.desc,Soft and pleasant to the touch. Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Carpet_006 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_carpet_006.desc"")"
+item.ash_deco_carpet_006.name,Round Exquisite Carpet,DT_ItemData,Zeile Ash_Deco_Carpet_006 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_carpet_006.name"")"
+item.ash_deco_carpet_007.desc,Soft and pleasant to the touch. Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Carpet_007 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_carpet_007.desc"")"
+item.ash_deco_carpet_007.name,Small Carpet,DT_ItemData,Zeile Ash_Deco_Carpet_007 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_carpet_007.name"")"
+item.ash_deco_picture_001.desc,Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Picture_001 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_001.desc"")"
+item.ash_deco_picture_001.name,"Painting ""Jess in the Jungle""",DT_ItemData,Zeile Ash_Deco_Picture_001 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_001.name"")"
+item.ash_deco_picture_002.desc,Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Picture_002 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_002.desc"")"
+item.ash_deco_picture_002.name,"Painting ""Pier""",DT_ItemData,Zeile Ash_Deco_Picture_002 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_002.name"")"
+item.ash_deco_picture_003.desc,Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Picture_003 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_003.desc"")"
+item.ash_deco_picture_003.name,"Painting ""Bloody Sunset""",DT_ItemData,Zeile Ash_Deco_Picture_003 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_003.name"")"
+item.ash_deco_picture_004.desc,Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Picture_004 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_004.desc"")"
+item.ash_deco_picture_004.name,"Painting ""Old Camp""",DT_ItemData,Zeile Ash_Deco_Picture_004 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_004.name"")"
+item.ash_deco_picture_005.desc,Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Picture_005 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_005.desc"")"
+item.ash_deco_picture_005.name,"Painting ""Island""",DT_ItemData,Zeile Ash_Deco_Picture_005 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_005.name"")"
+item.ash_deco_picture_006.desc,Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Picture_006 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_006.desc"")"
+item.ash_deco_picture_006.name,"Painting ""Dark Dungeons""",DT_ItemData,Zeile Ash_Deco_Picture_006 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_006.name"")"
+item.ash_deco_picture_007.desc,Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Picture_007 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_007.desc"")"
+item.ash_deco_picture_007.name,"Painting ""Big Rock""",DT_ItemData,Zeile Ash_Deco_Picture_007 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_007.name"")"
+item.ash_deco_picture_008.desc,Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Picture_008 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_008.desc"")"
+item.ash_deco_picture_008.name,"Painting ""CrabsBurger""",DT_ItemData,Zeile Ash_Deco_Picture_008 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_008.name"")"
+item.ash_deco_picture_009.desc,Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Picture_009 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_009.desc"")"
+item.ash_deco_picture_009.name,"Painting ""Night""",DT_ItemData,Zeile Ash_Deco_Picture_009 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_009.name"")"
+item.ash_deco_picture_010.desc,Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Picture_010 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_010.desc"")"
+item.ash_deco_picture_010.name,"Painting ""Night Moon""",DT_ItemData,Zeile Ash_Deco_Picture_010 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_010.name"")"
+item.ash_deco_picture_011.desc,Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Picture_011 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_011.desc"")"
+item.ash_deco_picture_011.name,"Painting ""Lonely Boat""",DT_ItemData,Zeile Ash_Deco_Picture_011 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_011.name"")"
+item.ash_deco_picture_012.desc,Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Picture_012 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_012.desc"")"
+item.ash_deco_picture_012.name,"Painting ""Free Dawn""",DT_ItemData,Zeile Ash_Deco_Picture_012 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_picture_012.name"")"
+item.ash_deco_shelf_002.desc,Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Shelf_002 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_shelf_002.desc"")"
+item.ash_deco_shelf_002.name,Mage's Shelf,DT_ItemData,Zeile Ash_Deco_Shelf_002 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_shelf_002.name"")"
+item.ash_deco_stool_001.desc,Sturdy wooden stool. Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Stool_001 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_stool_001.desc"")"
+item.ash_deco_stool_001.name,Simple Stool,DT_ItemData,Zeile Ash_Deco_Stool_001 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_stool_001.name"")"
+item.ash_deco_stool_002.desc,Sturdy wooden stool. Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Stool_002 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_stool_002.desc"")"
+item.ash_deco_stool_002.name,Decorated Stool,DT_ItemData,Zeile Ash_Deco_Stool_002 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_stool_002.name"")"
+item.ash_deco_stool_003.desc,Sturdy wooden stool. Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Stool_003 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_stool_003.desc"")"
+item.ash_deco_stool_003.name,Sturdy Stool,DT_ItemData,Zeile Ash_Deco_Stool_003 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_stool_003.name"")"
+item.ash_deco_table_001.desc,Sturdy wooden table. Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Table_001 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_table_001.desc"")"
+item.ash_deco_table_001.name,Simple Wooden Table,DT_ItemData,Zeile Ash_Deco_Table_001 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_table_001.name"")"
+item.ash_deco_table_002.desc,Sturdy wooden table. Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Table_002 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_table_002.desc"")"
+item.ash_deco_table_002.name,Small Wooden Table,DT_ItemData,Zeile Ash_Deco_Table_002 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_table_002.name"")"
+item.ash_deco_table_003.desc,Sturdy wooden table. Used to decorate your house.,DT_ItemData,Zeile Ash_Deco_Table_003 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_table_003.desc"")"
+item.ash_deco_table_003.name,Covered Wooden Table,DT_ItemData,Zeile Ash_Deco_Table_003 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_table_003.name"")"
+item.ash_deco_torch_standing.desc,A torch on a small piece of wood that lights the immediate area.,DT_ItemData,Zeile Ash_Deco_Torch_Standing Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_torch_standing.desc"")"
+item.ash_deco_torch_standing.name,Standing Torch,DT_ItemData,Zeile Ash_Deco_Torch_Standing Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_torch_standing.name"")"
+item.ash_deco_torch_wall.desc,A torch on a wood connector that lights the immediate area. Must be placed on a wall.,DT_ItemData,Zeile Ash_Deco_Torch_Wall Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_torch_wall.desc"")"
+item.ash_deco_torch_wall.name,Wall Torch,DT_ItemData,Zeile Ash_Deco_Torch_Wall Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_deco_torch_wall.name"")"
+item.ash_farm_chickencoop.desc,Wooden chicken coop. This is where eggs turn into chickens.,DT_ItemData,Zeile Ash_Farm_ChickenCoop Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_farm_chickencoop.desc"")"
+item.ash_farm_chickencoop.name,Chicken Coop,DT_ItemData,Zeile Ash_Farm_ChickenCoop Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_farm_chickencoop.name"")"
+item.ash_farm_fence_large_001.desc,A regular wooden fence.,DT_ItemData,Zeile Ash_Farm_Fence_Large_001 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_farm_fence_large_001.desc"")"
+item.ash_farm_fence_large_001.name,Large Fence I,DT_ItemData,Zeile Ash_Farm_Fence_Large_001 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_farm_fence_large_001.name"")"
+item.ash_farm_fence_large_002.desc,A regular wooden fence.,DT_ItemData,Zeile Ash_Farm_Fence_Large_002 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_farm_fence_large_002.desc"")"
+item.ash_farm_fence_large_002.name,Large Fence II,DT_ItemData,Zeile Ash_Farm_Fence_Large_002 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_farm_fence_large_002.name"")"
+item.ash_farm_fence_large_003.desc,A regular wooden fence.,DT_ItemData,Zeile Ash_Farm_Fence_Large_003 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_farm_fence_large_003.desc"")"
+item.ash_farm_fence_large_003.name,Large Fence III,DT_ItemData,Zeile Ash_Farm_Fence_Large_003 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_farm_fence_large_003.name"")"
+item.ash_farm_fence_short_001.desc,A regular wooden fence.,DT_ItemData,Zeile Ash_Farm_Fence_Short_001 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_farm_fence_short_001.desc"")"
+item.ash_farm_fence_short_001.name,Short Fence I,DT_ItemData,Zeile Ash_Farm_Fence_Short_001 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_farm_fence_short_001.name"")"
+item.ash_farm_fence_short_002.desc,A regular wooden fence.,DT_ItemData,Zeile Ash_Farm_Fence_Short_002 Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_farm_fence_short_002.desc"")"
+item.ash_farm_fence_short_002.name,Short Fence II,DT_ItemData,Zeile Ash_Farm_Fence_Short_002 Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_farm_fence_short_002.name"")"
+item.ash_farm_pigcoop.desc,"A place where two pigs make three pigs! No, this is not a place for cloning!",DT_ItemData,Zeile Ash_Farm_PigCoop Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_farm_pigcoop.desc"")"
+item.ash_farm_pigcoop.name,Pig Pen,DT_ItemData,Zeile Ash_Farm_PigCoop Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_farm_pigcoop.name"")"
+item.ash_fiber.desc,"Delicately collected strands of plant. Perfect for making thread, cloth or rope.",DT_ItemData,Zeile Ash_Fiber Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_fiber.desc"")"
+item.ash_fiber.name,Fiber,DT_ItemData,Zeile Ash_Fiber Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_fiber.name"")"
+item.ash_food_fishsoup.desc,Fish cooked in the pot. Eases hunger and restores health while digesting.,DT_ItemData,Zeile Ash_Food_FishSoup Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_food_fishsoup.desc"")"
+item.ash_food_fishsoup.name,Fish Soup,DT_ItemData,Zeile Ash_Food_FishSoup Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_food_fishsoup.name"")"
+item.ash_glassbottle.desc,A glass bottle. Holds 8 sips.,DT_ItemData,Zeile Ash_GlassBottle Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_glassbottle.desc"")"
+item.ash_glassbottle.name,Glass Bottle,DT_ItemData,Zeile Ash_GlassBottle Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_glassbottle.name"")"
+item.ash_handle_wood.desc,A carved handle for copper-tier tools.,DT_ItemData,Zeile Ash_Handle_Wood Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_handle_wood.desc"")"
+item.ash_handle_wood.name,Wooden Handle,DT_ItemData,Zeile Ash_Handle_Wood Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_handle_wood.name"")"
+item.ash_hatchet_stone.desc,A sharp stone hatchet for harvesting wood from trees.,DT_ItemData,Zeile Ash_Hatchet_Stone Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_hatchet_stone.desc"")"
+item.ash_hatchet_stone.name,Stone Hatchet,DT_ItemData,Zeile Ash_Hatchet_Stone Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_hatchet_stone.name"")"
+item.ash_knife.desc,A sharpened stone on a wooden handle. For butchering hunted animals.,DT_ItemData,Zeile Ash_Knife Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_knife.desc"")"
+item.ash_knife.name,Knife,DT_ItemData,Zeile Ash_Knife Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_knife.name"")"
+item.ash_linen.desc,Coarse linen woven from plant fiber.,DT_ItemData,Zeile Ash_Linen Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_linen.desc"")"
+item.ash_linen.name,Linen,DT_ItemData,Zeile Ash_Linen Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_linen.name"")"
+item.ash_mallet.desc,Sturdy wooden mallet. Used for repairing and improving buildings.,DT_ItemData,Zeile Ash_Mallet Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_mallet.desc"")"
+item.ash_mallet.name,Mallet,DT_ItemData,Zeile Ash_Mallet Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_mallet.name"")"
+item.ash_pickaxe_stone.desc,"A large stone pickaxe for mining stone, flint, ore and more.",DT_ItemData,Zeile Ash_Pickaxe_Stone Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_pickaxe_stone.desc"")"
+item.ash_pickaxe_stone.name,Stone Pickaxe,DT_ItemData,Zeile Ash_Pickaxe_Stone Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_pickaxe_stone.name"")"
+item.ash_plank.desc,Very valuable building resource. This one is made of wood.,DT_ItemData,Zeile Ash_Plank Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_plank.desc"")"
+item.ash_plank.name,Plank,DT_ItemData,Zeile Ash_Plank Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_plank.name"")"
+item.ash_seeds_carrot.name,Carrot Seeds,DT_ItemData,Zeile Ash_Seeds_Carrot Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_seeds_carrot.name"")"
+item.ash_sharpstone.desc,A sharp stone for harvesting resources.,DT_ItemData,Zeile Ash_SharpStone Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_sharpstone.desc"")"
+item.ash_sharpstone.name,Sharp Stone,DT_ItemData,Zeile Ash_SharpStone Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_sharpstone.name"")"
+item.ash_shovel_stone.desc,"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.",DT_ItemData,Zeile Ash_Shovel_Stone Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_shovel_stone.desc"")"
+item.ash_shovel_stone.name,Stone Shovel,DT_ItemData,Zeile Ash_Shovel_Stone Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_shovel_stone.name"")"
+item.ash_spear_wood.desc,Simple wooden spear. An easily made melee weapon.,DT_ItemData,Zeile Ash_Spear_Wood Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_spear_wood.desc"")"
+item.ash_spear_wood.name,Wooden Spear,DT_ItemData,Zeile Ash_Spear_Wood Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_spear_wood.name"")"
+item.ash_stick.desc,"A straight, dry branch from the bushes. For tool handles, torches and making fire.",DT_ItemData,Zeile Ash_Stick Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_stick.desc"")"
+item.ash_stick.name,Stick,DT_ItemData,Zeile Ash_Stick Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_stick.name"")"
+item.ash_stone.desc,Simple stone. Heavy and sturdy.,DT_ItemData,Zeile Ash_Stone Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_stone.desc"")"
+item.ash_stone.name,Stone,DT_ItemData,Zeile Ash_Stone Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_stone.name"")"
+item.ash_straw.desc,Bundled dry stalks. Thatches roofs and burns well.,DT_ItemData,Zeile Ash_Straw Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_straw.desc"")"
+item.ash_straw.name,Straw,DT_ItemData,Zeile Ash_Straw Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_straw.name"")"
+item.ash_torch.desc,Your best friend in the dark. Handmade. Gives light.,DT_ItemData,Zeile Ash_Torch Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_torch.desc"")"
+item.ash_torch.name,Torch,DT_ItemData,Zeile Ash_Torch Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_torch.name"")"
+item.ash_water_boiled.desc,"Water boiled in the pot, served in a cup. Quenches thirst without making you sick.",DT_ItemData,Zeile Ash_Water_Boiled Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_water_boiled.desc"")"
+item.ash_water_boiled.name,Boiled Water,DT_ItemData,Zeile Ash_Water_Boiled Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_water_boiled.name"")"
+item.ash_waterskin.desc,A leather skin for water. Holds 3 sips and slowly leaks.,DT_ItemData,Zeile Ash_Waterskin Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_waterskin.desc"")"
+item.ash_waterskin.name,Waterskin,DT_ItemData,Zeile Ash_Waterskin Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_waterskin.name"")"
+item.ash_wood.desc,Strong and reliable part of a tree. Used in crafting. This one is an excellent fuel.,DT_ItemData,Zeile Ash_Wood Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_wood.desc"")"
+item.ash_wood.name,Wood,DT_ItemData,Zeile Ash_Wood Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_wood.name"")"
+item.bed.desc,A placeable item used to set your respawn point.,DT_ItemData,Zeile Bed Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.bed.desc"")"
+item.bed.name,Bed,DT_ItemData,Zeile Bed Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.bed.name"")"
+item.campfire.desc,A placeable fire source used for cooking and warmth.,DT_ItemData,Zeile Campfire Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.campfire.desc"")"
+item.campfire.name,Campfire,DT_ItemData,Zeile Campfire Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.campfire.name"")"
+item.candle.desc,A small light source for indoor illumination.,DT_ItemData,Zeile Candle Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.candle.desc"")"
+item.candle.name,Candle,DT_ItemData,Zeile Candle Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.candle.name"")"
+item.carpet.desc,A decorative floor covering to personalize your base.,DT_ItemData,Zeile Carpet Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.carpet.desc"")"
+item.carpet.name,Carpet,DT_ItemData,Zeile Carpet Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.carpet.name"")"
+item.chickencoop.desc,A structure used to raise chickens for food.,DT_ItemData,Zeile ChickenCoop Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.chickencoop.desc"")"
+item.chickencoop.name,Chicken Coop,DT_ItemData,Zeile ChickenCoop Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.chickencoop.name"")"
+item.codelock.desc,An electronic lock secured by a passcode for doors and chests.,DT_ItemData,Zeile Codelock Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.codelock.desc"")"
+item.codelock.name,Codelock,DT_ItemData,Zeile Codelock Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.codelock.name"")"
+item.doorframe.desc,Modular wooden door frame.,DT_ItemData,Zeile DoorFrame Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.doorframe.desc"")"
+item.doorframe.name,Wooden Door Frame,DT_ItemData,Zeile DoorFrame Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.doorframe.name"")"
+item.floor.desc,Modular wooden floor.,DT_ItemData,Zeile Floor Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.floor.desc"")"
+item.floor.name,Wooden Floor,DT_ItemData,Zeile Floor Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.floor.name"")"
+item.floorangled.desc,Modular wooden angled floor.,DT_ItemData,Zeile FloorAngled Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.floorangled.desc"")"
+item.floorangled.name,Wooden Angled Floor,DT_ItemData,Zeile FloorAngled Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.floorangled.name"")"
+item.foundation.desc,Modular wooden foundation.,DT_ItemData,Zeile Foundation Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.foundation.desc"")"
+item.foundation.name,Wooden Foundation,DT_ItemData,Zeile Foundation Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.foundation.name"")"
+item.foundationangled.desc,Modular wooden angled foundation.,DT_ItemData,Zeile FoundationAngled Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.foundationangled.desc"")"
+item.foundationangled.name,Wooden Angled Foundation,DT_ItemData,Zeile FoundationAngled Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.foundationangled.name"")"
+item.metalscrap.desc,Recycled metal used in advanced crafting.,DT_ItemData,Zeile MetalScrap Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.metalscrap.desc"")"
+item.metalscrap.name,Scrap Metal,DT_ItemData,Zeile MetalScrap Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.metalscrap.name"")"
+item.nails.desc,Essential fasteners used in construction and crafting.,DT_ItemData,Zeile Nails Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.nails.desc"")"
+item.nails.name,Nails,DT_ItemData,Zeile Nails Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.nails.name"")"
+item.planter.desc,A large farming container for growing crops.,DT_ItemData,Zeile Planter Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.planter.desc"")"
+item.planter.name,Planter,DT_ItemData,Zeile Planter Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.planter.name"")"
+item.roof.desc,Modular wooden roof.,DT_ItemData,Zeile Roof Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.roof.desc"")"
+item.roof.name,Wooden Roof,DT_ItemData,Zeile Roof Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.roof.name"")"
+item.smallplanter.desc,A compact planter for limited crop growth.,DT_ItemData,Zeile SmallPlanter Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.smallplanter.desc"")"
+item.smallplanter.name,Small Planter,DT_ItemData,Zeile SmallPlanter Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.smallplanter.name"")"
+item.smallwoodentable.desc,A compact decorative wooden table.,DT_ItemData,Zeile SmallWoodenTable Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.smallwoodentable.desc"")"
+item.smallwoodentable.name,Small Wooden Table,DT_ItemData,Zeile SmallWoodenTable Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.smallwoodentable.name"")"
+item.stairs.desc,Modular wooden stairs.,DT_ItemData,Zeile Stairs Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stairs.desc"")"
+item.stairs.name,Stairs,DT_ItemData,Zeile Stairs Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stairs.name"")"
+item.stairscurved.desc,Modular wooden curved stairs.,DT_ItemData,Zeile StairsCurved Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stairscurved.desc"")"
+item.stairscurved.name,Curved Stairs,DT_ItemData,Zeile StairsCurved Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stairscurved.name"")"
+item.statictorch.desc,A placeable light source that illuminates surrounding areas.,DT_ItemData,Zeile StaticTorch Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.statictorch.desc"")"
+item.statictorch.name,Static Torch Stick,DT_ItemData,Zeile StaticTorch Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.statictorch.name"")"
+item.stonedoorframe.desc,Modular stone door frame.,DT_ItemData,Zeile StoneDoorFrame Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonedoorframe.desc"")"
+item.stonedoorframe.name,Stone Door Frame,DT_ItemData,Zeile StoneDoorFrame Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonedoorframe.name"")"
+item.stonefloor.desc,Modular stone floor.,DT_ItemData,Zeile StoneFloor Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonefloor.desc"")"
+item.stonefloor.name,Stone Floor,DT_ItemData,Zeile StoneFloor Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonefloor.name"")"
+item.stonefloorangled.desc,Modular stone angled floor.,DT_ItemData,Zeile StoneFloorAngled Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonefloorangled.desc"")"
+item.stonefloorangled.name,Stone Angled Floor,DT_ItemData,Zeile StoneFloorAngled Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonefloorangled.name"")"
+item.stonefoundation.desc,Modular stone foundation.,DT_ItemData,Zeile StoneFoundation Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonefoundation.desc"")"
+item.stonefoundation.name,Stone Foundation,DT_ItemData,Zeile StoneFoundation Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonefoundation.name"")"
+item.stonefoundationangled.desc,Modular stone angled foundation.,DT_ItemData,Zeile StoneFoundationAngled Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonefoundationangled.desc"")"
+item.stonefoundationangled.name,Stone Angled Foundation,DT_ItemData,Zeile StoneFoundationAngled Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonefoundationangled.name"")"
+item.stonehalfwall.desc,Modular stone wall.,DT_ItemData,Zeile StoneHalfWall Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonehalfwall.desc"")"
+item.stonehalfwall.name,Stone Half Wall,DT_ItemData,Zeile StoneHalfWall Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonehalfwall.name"")"
+item.stonestairs.desc,Modular stone stairs.,DT_ItemData,Zeile StoneStairs Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonestairs.desc"")"
+item.stonestairs.name,Stone Stairs,DT_ItemData,Zeile StoneStairs Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonestairs.name"")"
+item.stonestairscurved.desc,Modular stone curved stairs.,DT_ItemData,Zeile StoneStairsCurved Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonestairscurved.desc"")"
+item.stonestairscurved.name,Curved Stone Stairs,DT_ItemData,Zeile StoneStairsCurved Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonestairscurved.name"")"
+item.stonewall.desc,Modular stone wall.,DT_ItemData,Zeile StoneWall Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonewall.desc"")"
+item.stonewall.name,Stone Wall,DT_ItemData,Zeile StoneWall Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonewall.name"")"
+item.stonewalledge.desc,Modular stone wall edge.,DT_ItemData,Zeile StoneWallEdge Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonewalledge.desc"")"
+item.stonewalledge.name,Stone Wall Edge,DT_ItemData,Zeile StoneWallEdge Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonewalledge.name"")"
+item.stonewindowframe.desc,Modular stone window frame.,DT_ItemData,Zeile StoneWindowFrame Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonewindowframe.desc"")"
+item.stonewindowframe.name,Stone Window Frame,DT_ItemData,Zeile StoneWindowFrame Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.stonewindowframe.name"")"
+item.storagechest.desc,A secure container for storing valuable items.,DT_ItemData,Zeile StorageChest Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.storagechest.desc"")"
+item.storagechest.name,Storage Chest,DT_ItemData,Zeile StorageChest Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.storagechest.name"")"
+item.walledge.desc,Modular wooden wall edge.,DT_ItemData,Zeile WallEdge Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.walledge.desc"")"
+item.walledge.name,Wooden Wall Edge,DT_ItemData,Zeile WallEdge Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.walledge.name"")"
+item.walltorch.desc,A mountable torch providing steady wall-mounted light.,DT_ItemData,Zeile WallTorch Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.walltorch.desc"")"
+item.walltorch.name,Wall Torch,DT_ItemData,Zeile WallTorch Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.walltorch.name"")"
+item.window.desc,Modular wooden window.,DT_ItemData,Zeile Window Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.window.desc"")"
+item.window.name,Wooden Window,DT_ItemData,Zeile Window Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.window.name"")"
+item.windowframe.desc,Modular wooden window frame.,DT_ItemData,Zeile WindowFrame Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.windowframe.desc"")"
+item.windowframe.name,Wooden Window Frame,DT_ItemData,Zeile WindowFrame Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.windowframe.name"")"
+item.woodenchair.desc,A simple decorative seating item.,DT_ItemData,Zeile WoodenChair Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.woodenchair.desc"")"
+item.woodenchair.name,Wooden Chair,DT_ItemData,Zeile WoodenChair Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.woodenchair.name"")"
+item.woodengate.desc,A large wooden gate for base entry.,DT_ItemData,Zeile WoodenGate Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.woodengate.desc"")"
+item.woodengate.name,Wooden Gate,DT_ItemData,Zeile WoodenGate Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.woodengate.name"")"
+item.woodenhalfwall.desc,Modular stone wall.,DT_ItemData,Zeile WoodenHalfWall Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.woodenhalfwall.desc"")"
+item.woodenhalfwall.name,Wooden Half Wall,DT_ItemData,Zeile WoodenHalfWall Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.woodenhalfwall.name"")"
+item.woodentable.desc,A wooden furniture piece for base decoration.,DT_ItemData,Zeile WoodenTable Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.woodentable.desc"")"
+item.woodentable.name,Wooden Table,DT_ItemData,Zeile WoodenTable Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.woodentable.name"")"
+item.woodenwall.desc,Modular wooden wall.,DT_ItemData,Zeile WoodenWall Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.woodenwall.desc"")"
+item.woodenwall.name,Wooden Wall,DT_ItemData,Zeile WoodenWall Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.woodenwall.name"")"
+item.woodenwallpillars.desc,Structural supports for wooden walls.,DT_ItemData,Zeile WoodenWallPillars Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.woodenwallpillars.desc"")"
+item.woodenwallpillars.name,Wooden Wall Pillars,DT_ItemData,Zeile WoodenWallPillars Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.woodenwallpillars.name"")"
+item.workbench.desc,A crafting station used to create advanced equipment.,DT_ItemData,Zeile Workbench Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.workbench.desc"")"
+item.workbench.name,Crafting Workbench,DT_ItemData,Zeile Workbench Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.workbench.name"")"
+tip.at_a_chest_t_takes,"An der Kiste nimmt T alles heraus, Shift+G legt alles hinein.",DefaultGame.ini,Ladetipp NSLOCTEXT → LOCTABLE,AshTip2
+tip.hold_e_to_speak_to,E gedrückt halten spricht einen Händler an.,DefaultGame.ini,Ladetipp NSLOCTEXT → LOCTABLE,AshTip7
+tip.in_every_window_q_and,In jedem Fenster wechselst du die Reiter mit Q und E.,DefaultGame.ini,Ladetipp NSLOCTEXT → LOCTABLE,AshTip3
+tip.invite_friends_via_steam_from,Freunde lädst du in der Pause mit Tab über Steam ein.,DefaultGame.ini,Ladetipp NSLOCTEXT → LOCTABLE,AshTip5
+tip.only_the_host_saves_the,Nur der Gastgeber speichert. Die Welt sichert sich laufend selbst.,DefaultGame.ini,Ladetipp NSLOCTEXT → LOCTABLE,AshTip4
+tip.repair_tools_and_weapons_at,"Werkzeuge und Waffen reparierst du an Werkbank, Amboss oder Schneiderbank.",DefaultGame.ini,Ladetipp NSLOCTEXT → LOCTABLE,AshTip1
+tip.split_stacks_by_dragging_with,Stapel teilst du mit Shift- oder Alt-Ziehen.,DefaultGame.ini,Ladetipp NSLOCTEXT → LOCTABLE,AshTip6
+tip.you_can_build_within_reach,Bauen geht im Umkreis deiner eigenen Fahne. Schlafrolle und Lagerfeuer gehen überall.,DefaultGame.ini,Ladetipp NSLOCTEXT → LOCTABLE,AshTip0
+coop.choose_a_save,Spielstand wählen,WBP_AshCoop,Baum oder Standardwert,
+coop.friends_playing_ash_are_at,"Freunde, die Ash spielen, stehen oben. Offline gedimmt.",WBP_AshCoop,Baum oder Standardwert,
+coop.loading_friends,Freunde werden geladen …,WBP_AshCoop,Baum oder Standardwert,
+coop.no_open_invitations_steam_invitations,Keine offene Einladung. Einladungen über Steam erscheinen hier.,WBP_AshCoop,Baum oder Standardwert,
+coop.no_open_world_found_press,Keine offene Welt gefunden. Mit R neu suchen.,WBP_AshCoop,Baum oder Standardwert,
+coop.no_steam_friends_found,Keine Steam-Freunde gefunden.,WBP_AshCoop,Baum oder Standardwert,
+coop.no_world_found_with_this,Keine Welt mit diesem Code gefunden.,WBP_AshCoop,Baum oder Standardwert,
+coop.open_steam_friends,Steam-Freunde öffnen,WBP_AshCoop,Baum oder Standardwert,
+coop.open_worlds_without_a_password,Offene Welten ohne Passwort. Volle Welten sind gedimmt.,WBP_AshCoop,Baum oder Standardwert,
+coop.search_unavailable_steam_not_connected,Suche nicht möglich (Steam nicht verbunden).,WBP_AshCoop,Baum oder Standardwert,
+coop.search_unavailable_steam_not_connected_2,Suche nicht möglich (Steam nicht verbunden). Mit R neu versuchen.,WBP_AshCoop,Baum oder Standardwert,
+coop.searching,Suche …,WBP_AshCoop,Baum oder Standardwert,
+coop.searching_for_open_worlds,Suche nach offenen Welten …,WBP_AshCoop,Baum oder Standardwert,
+coop.steam_not_connected_your_friends,"Steam nicht verbunden. Deine Freunde erscheinen hier, sobald Steam läuft.",WBP_AshCoop,Baum oder Standardwert,
+coop.the_code_is_created_on,Der Code entsteht beim ersten Start.,WBP_AshCoop,Baum oder Standardwert,
+me.back,Zurück,WBP_AshCoop,Baum oder Standardwert,
+coop.no_open_world_found_press,Keine offene Welt gefunden. Mit R neu suchen.,WBP_AshCoop,Graph ReiterZeigen,Tools/u4b_menue.py:2914
+coop.open_worlds_without_a_password,Offene Welten ohne Passwort. Volle Welten sind gedimmt.,WBP_AshCoop,Graph ReiterZeigen,Tools/u4b_menue.py:2914
+coop.searching_for_open_worlds,Suche nach offenen Welten …,WBP_AshCoop,Graph ReiterZeigen,Tools/u4b_menue.py:2906
+coop.the_code_is_created_on,Der Code entsteht beim ersten Start.,WBP_AshCoop,Graph ZeilenAnlegen,Tools/u4b_menue.py:4866
+coop.friends_playing_ash_are_at,"Freunde, die Ash spielen, stehen oben. Offline gedimmt.",WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4794
+coop.loading_friends,Freunde werden geladen …,WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4787
+coop.no_steam_friends_found,Keine Steam-Freunde gefunden.,WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4794
+coop.no_world_found_with_this,Keine Welt mit diesem Code gefunden.,WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4813
+coop.searching,Suche …,WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4799
+coop.steam_not_connected_your_friends,"Steam nicht verbunden. Deine Freunde erscheinen hier, sobald Steam läuft.",WBP_AshCoop,Graph eingabe,Tools/u4b_menue.py:4796
+coop.your_code,Bruchstücke + ToText(String),WBP_AshCoop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:4866
+coop.invite,Einladen,WBP_AshFriendRow,Baum oder Standardwert,
+coop.invited,eingeladen,WBP_AshFriendRow,Baum oder Standardwert,
+coop.join,Beitreten,WBP_AshFriendRow,Baum oder Standardwert,
+coop.offline,offline,WBP_AshFriendRow,Baum oder Standardwert,
+coop.online,online,WBP_AshFriendRow,Baum oder Standardwert,
+coop.playing_ash_full_or_private,spielt Ash · voll oder privat,WBP_AshFriendRow,Baum oder Standardwert,
+coop.playing_ash_world_open,spielt Ash · Welt offen,WBP_AshFriendRow,Baum oder Standardwert,
+coop.invite,Einladen,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4702
+coop.invited,eingeladen,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4718
+coop.join,Beitreten,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4696
+coop.offline,offline,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4704
+coop.online,online,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4701
+coop.playing_ash_full_or_private,spielt Ash · voll oder privat,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4698
+coop.playing_ash_world_open,spielt Ash · Welt offen,WBP_AshFriendRow,Graph Setzen,Tools/u4b_menue.py:4695
+me.back,Zurück,WBP_AshHelpWindow,Baum oder Standardwert,
+w2.trade_role,Händler,WBP_AshHelpWindow,Baum oder Standardwert,
+help.page,Bruchstücke + ToText(String),WBP_AshHelpWindow,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:2028
+help.buttons,Knöpfe,WBP_AshHelpWindow,Skript-Text,Tools/u4b_menue.py:3555
+map.a_bed_you_wake_here,Ein Bett: Hier wachst du nach dem Tod wieder auf.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5622
+map.a_place_with_a_crest,"Ein Ort mit Wappen. Hier gibt es Schutz, Handel oder Gefahr.",WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5621
+map.a_player_from_your_group,Ein Mitspieler aus deiner Gruppe.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5623
+map.you_last_died_here_your,Hier bist du zuletzt gestorben. Deine Sachen liegen noch dort.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5624
+map.your_own_marker_it_stays,Dein eigener Marker. Er bleibt nach dem Speichern erhalten.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5626
+lobby.hosts_camp,Lager des Gastgebers,WBP_AshLager,Baum oder Standardwert,
+lobby.not_ready_yet,noch nicht bereit,WBP_AshLager,Baum oder Standardwert,
+lobby.own_world,Eigene Welt,WBP_AshLager,Baum oder Standardwert,
+lobby.you_are_ready,du bist bereit,WBP_AshLager,Baum oder Standardwert,
+me.back,Zurück,WBP_AshLager,Baum oder Standardwert,
+me.choose,Wählen,WBP_AshLager,Baum oder Standardwert,
+me.onlyhost,nur der Host,WBP_AshLager,Baum oder Standardwert,
+lobby.hosts_camp,Lager des Gastgebers,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4550
+lobby.not_ready_yet,noch nicht bereit,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4568
+lobby.own_world,Eigene Welt,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4553
+lobby.you_are_ready,du bist bereit,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4568
+me.onlyhost,nur der Host,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4548
+me.onlyhost,nur der Host,WBP_AshLager,Graph OnMouseButtonDown,Tools/u4b_menue.py:4549
+lobby.code,Bruchstücke + ToText(String),WBP_AshLager,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:4553
+lobby.departing,Bruchstücke + ToText(String),WBP_AshLager,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:4572
+lobby.kick_ask,Bruchstücke + ToText(String),WBP_AshLager,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:5457
+me.choose,Wählen,WBP_AshMainMenu,Baum oder Standardwert,
+me.nosave,kein Spielstand,WBP_AshMainMenu,Baum oder Standardwert,
+me.version,Slice 0.1 · Unreal Engine 5.8,WBP_AshMainMenu,Baum oder Standardwert,
+me.load,Laden,WBP_AshMainMenu,Skript-Text,Tools/u4b_menue.py:73
+me.new,Neues Spiel,WBP_AshMainMenu,Skript-Text,Tools/u4b_menue.py:73
+me.quit,Beenden,WBP_AshMainMenu,Skript-Text,Tools/u4b_menue.py:74
+me.subtitle,Arbeitstitel · Slice 0.1,WBP_AshMenuBand,Baum oder Standardwert,
+me.choose,Wählen,WBP_AshPauseMenu,Baum oder Standardwert,
+me.free,Platz frei,WBP_AshPauseMenu,Baum oder Standardwert,
+me.main_ask,Zurück ins Hauptmenü?,WBP_AshPauseMenu,Baum oder Standardwert,
+me.mainmenu,Hauptmenü,WBP_AshPauseMenu,Baum oder Standardwert,
+me.onlyhost,nur der Host,WBP_AshPauseMenu,Baum oder Standardwert,
+me.quit_ask,Das Spiel beenden?,WBP_AshPauseMenu,Baum oder Standardwert,
+me.running,Spiel läuft weiter,WBP_AshPauseMenu,Baum oder Standardwert,
+pause.group_1_of_4,Gruppe · 1 von 4,WBP_AshPauseMenu,Baum oder Standardwert,
+pause.host_in_game,Host · im Spiel,WBP_AshPauseMenu,Baum oder Standardwert,
+pause.in_game,im Spiel,WBP_AshPauseMenu,Baum oder Standardwert,
+pause.invite_a_friend,Freund einladen,WBP_AshPauseMenu,Baum oder Standardwert,
+pause.only_in_a_bed_or,nur im Bett oder im Dorf,WBP_AshPauseMenu,Baum oder Standardwert,
+pause.this_ends_the_world_for,Die Welt endet damit für alle Mitspieler.,WBP_AshPauseMenu,Baum oder Standardwert,
+pause.you_leave_the_world_the,Du verlässt die Welt; die anderen spielen weiter.,WBP_AshPauseMenu,Baum oder Standardwert,
+me.onlyhost,nur der Host,WBP_AshPauseMenu,Graph Einladen,Tools/u4b_menue.py:1849
+me.onlyhost,nur der Host,WBP_AshPauseMenu,Graph Einladen,Tools/u4b_menue.py:1850
+me.free,Platz frei,WBP_AshPauseMenu,Graph Gruppe,Tools/u4b_menue.py:1713
+me.free,Platz frei,WBP_AshPauseMenu,Graph Gruppe,Tools/u4b_menue.py:3888
+pause.invite_a_friend,Freund einladen,WBP_AshPauseMenu,Graph Gruppe,Tools/u4b_menue.py:1712
+pause.invite_a_friend,Freund einladen,WBP_AshPauseMenu,Graph Gruppe,Tools/u4b_menue.py:3887
+me.main_ask,Zurück ins Hauptmenü?,WBP_AshPauseMenu,Graph RueckAuf,Tools/u4b_menue.py:1749
+me.quit_ask,Das Spiel beenden?,WBP_AshPauseMenu,Graph RueckAuf,Tools/u4b_menue.py:1749
+pause.this_ends_the_world_for,Die Welt endet damit für alle Mitspieler.,WBP_AshPauseMenu,Graph RueckAuf,Tools/u4b_menue.py:1751
+pause.you_leave_the_world_the,Du verlässt die Welt; die anderen spielen weiter.,WBP_AshPauseMenu,Graph RueckAuf,Tools/u4b_menue.py:1753
+me.onlyhost,nur der Host,WBP_AshPauseMenu,Graph Speichern,Tools/u4b_menue.py:3930
+me.onlyhost,nur der Host,WBP_AshPauseMenu,Graph Speichern,Tools/u4b_menue.py:3931
+me.onlyhost,nur der Host,WBP_AshPauseMenu,Graph Speichern,Tools/u4b_menue.py:3939
+me.onlyhost,nur der Host,WBP_AshPauseMenu,Graph Speichern,Tools/u4b_menue.py:3940
+pause.only_in_a_bed_or,nur im Bett oder im Dorf,WBP_AshPauseMenu,Graph Speichern,Tools/u4b_menue.py:3943
+pause.host_in_game,Host · im Spiel,WBP_AshPauseMenu,Graph ZeileP,Tools/u4b_menue.py:3853
+pause.in_game,im Spiel,WBP_AshPauseMenu,Graph ZeileP,Tools/u4b_menue.py:3853
+pause.group_count,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:1703
+pause.group_count,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:3876
+pause.row_host,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:3847
+pause.saved_at,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:1746
+pause.saved_at,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:3908
+pause.confirm,Bestätigen,WBP_AshPauseMenu,Skript-Text,Tools/u4b_menue.py:8077
+save.test_world,Testwelt,WBP_AshSaveRow,Baum oder Standardwert,
+save.test_world,Testwelt,WBP_AshSaveRow,Graph Setzen,Tools/u4b_menue.py:3660
+settings.world,Welt,WBP_AshSaveRow,Skript-Text,Tools/u4b_menue.py:1238
+me.back,Zurück,WBP_AshSaveWindow,Baum oder Standardwert,
+save.delete,Löschen,WBP_AshSaveWindow,Baum oder Standardwert,
+save.delete_this_save,Diesen Spielstand löschen?,WBP_AshSaveWindow,Baum oder Standardwert,
+save.saves,Spielstände,WBP_AshSaveWindow,Baum oder Standardwert,
+save.test_world,Testwelt,WBP_AshSaveWindow,Baum oder Standardwert,
+save.test_world,Testwelt,WBP_AshSaveWindow,Graph Detail,Tools/u4b_menue.py:3685
+me.load,Laden,WBP_AshSaveWindow,Skript-Text,Tools/u4b_menue.py:1457
+me.load,Laden,WBP_AshSaveWindow,Skript-Text,Tools/u4b_menue.py:1547
+save.off,aus,WBP_AshSaveWindow,Skript-Text,Tools/u4b_menue.py:5165
+host.day,Tageslänge,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:4859
+set.tab_game,Spiel,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:2228
+settings.how_long_a_day_lasts,Wie lange ein Tag in der Welt dauert.,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:4859
+settings.maximum_number_of_players_in,Wie viele Spieler die Welt höchstens hat.,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:4855
+settings.on_only_steam_friends_can,An: nur Steam-Freunde sehen und betreten die Welt.,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:4857
+me.back,Zurück,WBP_AshSettings,Baum oder Standardwert,
+settings.about,Über,WBP_AshSettings,Baum oder Standardwert,
+settings.about_ash,Über Ash,WBP_AshSettings,Baum oder Standardwert,
+settings.description,Erklärung,WBP_AshSettings,Baum oder Standardwert,
+settings.hover_over_a_row_a,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,WBP_AshSettings,Baum oder Standardwert,
+settings.who_worked_on_ash_and,"Wer an Ash mitgewirkt hat und unter welcher Lizenz Modelle, Musik und Schriften stehen. Die Liste ist nur zum Lesen; Esc führt zurück.",WBP_AshSettings,Baum oder Standardwert,
+about.bow_arrow,Bow & Arrow,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+about.cinzel,Cinzel,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+about.cinzel,Cinzel,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+about.cool_bow,Cool Bow,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+about.engine,Engine,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+about.engine,Engine,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+about.medieval_water_bag,Medieval water Bag,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+about.models_sounds_and_animations,"Modelle, Klänge und Animationen",WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+about.oswald,Oswald,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+about.oswald,Oswald,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+about.primal_hunter,Primal hunter,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+about.source_sans_3,Source Sans 3,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+about.source_sans_3,Source Sans 3,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+eq.backpack,Rucksack,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+key.use,Benutzen,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+keys.crouch,Ducken,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+keys.jump,Springen,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+keys.move,Laufen,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+keys.sprint,Sprinten,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+me.journal,Tagebuch,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+me.map,Karte,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+me.subtitle,Arbeitstitel · Slice 0.1,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+me.subtitle,Arbeitstitel · Slice 0.1,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+set.compass,Kompass,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+set.compass,Kompass,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+set.density,HUD-Dichte,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+set.density,HUD-Dichte,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+set.dmgnum,Schadenszahlen,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+set.dmgnum,Schadenszahlen,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+set.hints,Hinweise für Einsteiger,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+set.hints,Hinweise für Einsteiger,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+set.lang,Sprache,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+set.numbers,Zahlen an den Leisten,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+set.numbers,Zahlen an den Leisten,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+set.subtitles,Untertitel,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+set.subtitles,Untertitel,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+set.textsize,Textgröße,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+set.textsize,Textgröße,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+set.textsize,Textgröße,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+set.textsize,Textgröße,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.aim_sensitivity,Empfindlichkeit beim Zielen,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.anti_aliasing,Kantenglättung,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.autosave_host_only,Autospeichern (nur Host),WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+settings.autosave_host_only,Autospeichern (nur Host),WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.camera_shake,Kamerawackeln,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.camera_sway,Kameraschwanken,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+settings.chat,Chat,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.colour_blind_mode,Farbenblind-Modus,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+settings.effects,Effekte,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.effects,Effekte,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.first_person_field_of_view,Sichtfeld Ich-Sicht,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+settings.first_person_field_of_view,Sichtfeld Ich-Sicht,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.frame_rate,Bildrate,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+settings.frame_rate,Bildrate,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.global_illumination_lumen,Globale Beleuchtung (Lumen),WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.health_display,Lebensanzeige,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+settings.health_display,Lebensanzeige,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.master,Gesamt,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.minimap,Minikarte,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.mouse_sensitivity,Mausempfindlichkeit,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.music,Musik,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.post_processing,Nachbearbeitung,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.proximity_chat,Nahbereichs-Chat,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.proximity_chat,Nahbereichs-Chat,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.resolution,Auflösung,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+settings.resolution,Auflösung,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.shading,Schattierung,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.shadows,Schatten,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.show_frame_rate,Bildrate anzeigen,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.subtitle_size,Untertitelgröße,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+settings.subtitle_size,Untertitelgröße,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.textures,Texturen,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.third_person_field_of_view,Sichtfeld Dritte Person,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+settings.third_person_field_of_view,Sichtfeld Dritte Person,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.vegetation,Vegetation,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.view_distance,Sichtweite,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.voices,Stimmen,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.vsync,VSync,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+settings.vsync,VSync,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.window_mode,Fenstermodus,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+settings.window_mode,Fenstermodus,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+settings.world,Welt,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+win.pause,Pause,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+win.skills,Fertigkeiten,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
+set.tab_game,Spiel,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST (Zeile 2234)
+set.tab_game,Spiel,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST_N (Zeile 4153)
+settings.ash,Ash,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST (Zeile 2234)
+settings.ash,Ash,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST_N (Zeile 4153)
+settings.attributions_cc_by_4_0,Namensnennungen (CC BY 4.0),WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST_N (Zeile 4153)
+settings.camera,Kamera,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST (Zeile 2234)
+settings.camera,Kamera,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST_N (Zeile 4153)
+settings.display,Bildschirm,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST (Zeile 2234)
+settings.display,Bildschirm,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST_N (Zeile 4153)
+settings.fonts,Schriften,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST (Zeile 2234)
+settings.fonts,Schriften,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST_N (Zeile 4153)
+settings.hud,Anzeige im Spiel,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST (Zeile 2234)
+settings.hud,Anzeige im Spiel,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST_N (Zeile 4153)
+settings.interface,Oberfläche,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST_N (Zeile 4153)
+settings.keys,Tasten,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST_N (Zeile 4153)
+settings.lighting,Beleuchtung,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST_N (Zeile 4153)
+settings.more_content,Weitere Inhalte,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST (Zeile 2234)
+settings.motion,Bewegung,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST (Zeile 2234)
+settings.motion,Bewegung,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST_N (Zeile 4153)
+settings.mouse,Maus,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST_N (Zeile 4153)
+settings.quality,Qualität,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST_N (Zeile 4153)
+settings.readability,Lesbarkeit,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST (Zeile 2234)
+settings.readability,Lesbarkeit,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST_N (Zeile 4153)
+settings.volume,Lautstärke,WBP_AshSettings,Daten DLabel (Gruppenkopf),u4b_menue.py EINST_N (Zeile 4153)
+about.froggreen_cc_by_4_0,Froggreen · CC BY 4.0,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+about.incg5764_cc_by_4_0,Incg5764 · CC BY 4.0,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+about.minghau_cc_by_4_0,minghau · CC BY 4.0,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+about.natanael_gama_sil_open_font,"Natanael Gama, SIL Open Font License 1.1",WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+about.natanael_gama_sil_open_font_2,Natanael Gama · SIL Open Font License 1.1,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+about.paul_d_hunt_adobe_sil,"Paul D. Hunt, Adobe, SIL Open Font License 1.1",WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+about.paul_d_hunt_adobe_sil_2,"Paul D. Hunt, Adobe · SIL Open Font License 1.1",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+about.s7_games,S7 Games,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+about.s7_games,S7 Games,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+about.sizu_cc_by_4_0,Sizu · CC BY 4.0,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+about.the_full_list_with_credits,Vollständige Liste mit Namensnennungen folgt im Abspann.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+about.unreal_engine_5_8_epic,"Unreal Engine 5.8, Epic Games",WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+about.unreal_engine_5_8_epic,"Unreal Engine 5.8, Epic Games",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+about.vernon_adams_et_al_sil,"Vernon Adams u. a., SIL Open Font License 1.1",WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+about.vernon_adams_et_al_sil_2,Vernon Adams u. a. · SIL Open Font License 1.1,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+keys.ctrl_or_c,Strg oder C,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+keys.e,E,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+keys.j,J,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+keys.k,K,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+keys.l,L,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+keys.m,M,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+keys.p,P,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+keys.shift,Shift,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+keys.space,Leertaste,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+keys.tab,Tab,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+keys.w_a_s_d,W A S D,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.accuracy_of_light_on_surfaces,Genauigkeit von Licht auf Oberflächen.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.blows_footsteps_tools,"Schläge, Schritte, Werkzeuge.",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.camera_shake_on_hits_jumps,"Wackeln der Kamera bei Treffern, Sprüngen und Landungen.",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.coming_later,Kommt später.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.compass_at_the_top_edge,"Kompass am oberen Rand mit Lager, Mitspielern und Zielen.",WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.compass_at_the_top_edge,"Kompass am oberen Rand mit Lager, Mitspielern und Zielen.",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.density_and_range_of_grass,Dichte und Reichweite von Gras und Büschen.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.diamonds_when_needed_the_seal,Rauten bei Bedarf: das Siegel glimmt erst bei Gefahr. Immer: die Rauten bleiben sichtbar.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.diamonds_when_needed_the_seal,Rauten bei Bedarf: das Siegel glimmt erst bei Gefahr. Immer: die Rauten bleiben sichtbar.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.field_of_view_behind_the,"Wie weit die Kamera hinter der Figur sieht, in Grad.",WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.field_of_view_behind_the,"Wie weit die Kamera hinter der Figur sieht, in Grad.",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.field_of_view_in_first,"Wie weit du in der Ich-Sicht siehst, in Grad.",WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.field_of_view_in_first,"Wie weit du in der Ich-Sicht siehst, in Grad.",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.fire_sparks_dust_and_other,"Feuer, Funken, Staub und andere Teilchen.",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.fullscreen_window_or_borderless_window,"Vollbild, eigenes Fenster oder randloses Fenster in Bildschirmgröße. Wirkt sofort.",WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.fullscreen_window_or_borderless_window,"Vollbild, eigenes Fenster oder randloses Fenster in Bildschirmgröße. Wirkt sofort.",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.game_resolution_in_pixels_takes,Bildpunkte des Spiels. Wirkt sofort.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.game_resolution_in_pixels_takes,Bildpunkte des Spiels. Wirkt sofort.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.how_far_objects_and_shadows,Wie weit Dinge und Schatten in der Ferne gezeichnet werden.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.how_fast_the_camera_turns,Wie schnell sich die Kamera mit der Maus dreht.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.how_fast_the_camera_turns_2,Wie schnell sich die Kamera beim Zielen dreht.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.how_much_the_camera_shakes,Wie stark die Kamera beim Laufen und bei Treffern wackelt.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.how_much_the_hud_shows,"Wie viel die Anzeige im Spiel zeigt. Schlank blendet Leisten aus, solange sie nichts melden.",WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.how_much_the_hud_shows,"Wie viel die Anzeige im Spiel zeigt. Schlank blendet Leisten aus, solange sie nichts melden.",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.how_often_the_host_makes,Wie oft der Gastgeber die Welt zusätzlich sichert. Die Welt speichert ohnehin laufend.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.how_often_the_host_makes,Wie oft der Gastgeber die Welt zusätzlich sichert. Die Welt speichert ohnehin laufend.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.image_effects_such_as_blur,"Bildeffekte wie Unschärfe, Leuchten und Farbstimmung.",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.interface_language_takes_effect_after,Sprache der Oberfläche. Wirkt nach einem Neustart.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.light_bouncing_off_walls_and,"Licht, das von Wänden und Boden zurückstrahlt. Aus spart viel Leistung, Innenräume werden dunkler.",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.matches_the_frame_rate_to,Gleicht die Bildrate an den Bildschirm an und verhindert Risse im Bild. Wirkt sofort.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.matches_the_frame_rate_to,Gleicht die Bildrate an den Bildschirm an und verhindert Risse im Bild. Wirkt sofort.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.maximum_frames_per_second_takes,Höchstzahl der Bilder je Sekunde. Wirkt sofort.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.maximum_frames_per_second_takes,Höchstzahl der Bilder je Sekunde. Wirkt sofort.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.music_volume,Lautstärke der Musik.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.numbers_above_enemies_you_hit,Zahlen über getroffenen Gegnern.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.numbers_above_enemies_you_hit,Zahlen über getroffenen Gegnern.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.same_setting_as_under_game,Gleiche Einstellung wie unter Spiel.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.same_setting_as_under_game,Gleiche Einstellung wie unter Spiel.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.sharpness_and_range_of_shadows,Schärfe und Reichweite der Schatten.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.short_hints_the_first_time,"Kurze Hinweise beim ersten Mal, z. B. an Stationen.",WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.short_hints_the_first_time,"Kurze Hinweise beim ersten Mal, z. B. an Stationen.",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.shows_frames_per_second_in,Zeigt die Bilder je Sekunde in einer Ecke.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.shows_values_like_86_100,Zeigt Werte wie 86 / 100 neben Leben und Ausdauer.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.shows_values_like_86_100,Zeigt Werte wie 86 / 100 neben Leben und Ausdauer.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.size_of_text_in_windows,Größe der Schrift in Fenstern und Anzeigen.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.size_of_text_in_windows,Größe der Schrift in Fenstern und Anzeigen.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.size_of_the_subtitles,Größe der Untertitel.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.size_of_the_subtitles,Größe der Untertitel.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.small_map_at_the_edge,Kleine Karte am Bildschirmrand.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.smooths_jagged_edges,Glättet treppige Kanten.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.spoken_lines,Gesprochene Texte.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.subtitles_for_voices_and_conversations,Untertitel für Stimmen und Gespräche.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
+settings.subtitles_for_voices_and_conversations,Untertitel für Stimmen und Gespräche.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.surface_sharpness_higher_needs_more,Schärfe der Oberflächen. Höher braucht mehr Grafikspeicher.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.text_chat_in_game,Textchat im Spiel.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.voices_of_players_near_you,Sprache der Mitspieler in deiner Nähe.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.volume_of_all_sounds,Lautstärke aller Klänge.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.wind_animals_water_and_other,"Wind, Tiere, Wasser und andere Klänge der Welt.",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST (Zeile 2234)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST (Zeile 2234)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST (Zeile 2234)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST (Zeile 2234)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST (Zeile 2234)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST (Zeile 2234)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST (Zeile 2234)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST (Zeile 2234)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST (Zeile 2234)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST (Zeile 2234)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST (Zeile 2234)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST (Zeile 2234)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST (Zeile 2234)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST (Zeile 2234)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST (Zeile 2234)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.de,Deutsch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.en,English,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.full,Voll,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.full,Voll,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.high,Hoch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.high,Hoch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.high,Hoch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.high,Hoch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.high,Hoch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.high,Hoch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.high,Hoch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.high,Hoch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.large,Groß,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.large,Groß,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.large,Groß,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.large,Groß,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.large,Groß,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.large,Groß,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.low,Niedrig,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.low,Niedrig,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.low,Niedrig,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.low,Niedrig,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.low,Niedrig,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.low,Niedrig,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.low,Niedrig,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.low,Niedrig,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.off,Aus,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.on,An,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.slim,Schlank,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.slim,Schlank,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.small,Klein,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.small,Klein,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.small,Klein,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.small,Klein,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.small,Klein,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+opt.small,Klein,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+settings.always,Immer,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+settings.always,Immer,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+settings.borderless_window,Randloses Fenster,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+settings.borderless_window,Randloses Fenster,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+settings.diamonds_when_needed,Rauten bei Bedarf,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+settings.diamonds_when_needed,Rauten bei Bedarf,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+settings.epic,Episch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+settings.epic,Episch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+settings.epic,Episch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+settings.epic,Episch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+settings.epic,Episch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+settings.epic,Episch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+settings.epic,Episch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+settings.epic,Episch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+settings.fullscreen,Vollbild,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+settings.fullscreen,Vollbild,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+settings.reduced,Reduziert,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+settings.unlimited,Unbegrenzt,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+settings.unlimited,Unbegrenzt,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+settings.window,Fenster,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+settings.window,Fenster,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
+settings.about_ash,Über Ash,WBP_AshSettings,Graph TonAlle,Tools/u4b_menue.py:4293
+settings.hover_over_a_row_a,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,WBP_AshSettings,Graph TonAlle,Tools/u4b_menue.py:4292
+settings.hover_over_a_row_a,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,WBP_AshSettings,Graph TonAlle,Tools/u4b_menue.py:4297
+settings.hover_over_a_row_a,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.,WBP_AshSettings,Graph Zeigen,Tools/u4b_menue.py:2531
+settings.default,Bruchstücke + ToText(String),WBP_AshSettings,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:2526
+about.models_sounds_and_animations,"Modelle, Klänge und Animationen",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2269
+about.the_full_list_with_credits,Vollständige Liste mit Namensnennungen folgt im Abspann.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2269
+keys.ctrl_or_c,Strg oder C,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4147
+set.hints,Hinweise für Einsteiger,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2247
+set.tab_game,Spiel,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2245
+set.tab_game,Spiel,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4159
+set.textsize,Textgröße,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2241
+set.textsize,Textgröße,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2256
+set.textsize,Textgröße,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4185
+settings.accuracy_of_light_on_surfaces,Genauigkeit von Licht auf Oberflächen.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4146
+settings.anti_aliasing,Kantenglättung,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4140
+settings.autosave_host_only,Autospeichern (nur Host),WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2248
+settings.blows_footsteps_tools,"Schläge, Schritte, Werkzeuge.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4176
+settings.camera_shake_on_hits_jumps,"Wackeln der Kamera bei Treffern, Sprüngen und Landungen.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4188
+settings.coming_later,Kommt später.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2260
+settings.compass_at_the_top_edge,"Kompass am oberen Rand mit Lager, Mitspielern und Zielen.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2238
+settings.density_and_range_of_grass,Dichte und Reichweite von Gras und Büschen.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4145
+settings.diamonds_when_needed_the_seal,Rauten bei Bedarf: das Siegel glimmt erst bei Gefahr. Immer: die Rauten bleiben sichtbar.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2237
+settings.field_of_view_behind_the,"Wie weit die Kamera hinter der Figur sieht, in Grad.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2244
+settings.field_of_view_behind_the,"Wie weit die Kamera hinter der Figur sieht, in Grad.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4158
+settings.field_of_view_in_first,"Wie weit du in der Ich-Sicht siehst, in Grad.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2243
+settings.field_of_view_in_first,"Wie weit du in der Ich-Sicht siehst, in Grad.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4157
+settings.fire_sparks_dust_and_other,"Feuer, Funken, Staub und andere Teilchen.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4144
+settings.fullscreen_window_or_borderless_window,"Vollbild, eigenes Fenster oder randloses Fenster in Bildschirmgröße. Wirkt sofort.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2251
+settings.how_far_objects_and_shadows,Wie weit Dinge und Schatten in der Ferne gezeichnet werden.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4139
+settings.how_fast_the_camera_turns,Wie schnell sich die Kamera mit der Maus dreht.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4180
+settings.how_fast_the_camera_turns_2,Wie schnell sich die Kamera beim Zielen dreht.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4181
+settings.how_much_the_camera_shakes,Wie stark die Kamera beim Laufen und bei Treffern wackelt.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2259
+settings.how_much_the_hud_shows,"Wie viel die Anzeige im Spiel zeigt. Schlank blendet Leisten aus, solange sie nichts melden.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2236
+settings.how_often_the_host_makes,Wie oft der Gastgeber die Welt zusätzlich sichert. Die Welt speichert ohnehin laufend.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2248
+settings.hud,Anzeige im Spiel,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2235
+settings.hud,Anzeige im Spiel,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4154
+settings.image_effects_such_as_blur,"Bildeffekte wie Unschärfe, Leuchten und Farbstimmung.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4141
+settings.interface,Oberfläche,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4164
+settings.interface_language_takes_effect_after,Sprache der Oberfläche. Wirkt nach einem Neustart.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2249
+settings.light_bouncing_off_walls_and,"Licht, das von Wänden und Boden zurückstrahlt. Aus spart viel Leistung, Innenräume werden dunkler.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4171
+settings.matches_the_frame_rate_to,Gleicht die Bildrate an den Bildschirm an und verhindert Risse im Bild. Wirkt sofort.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2253
+settings.maximum_frames_per_second_takes,Höchstzahl der Bilder je Sekunde. Wirkt sofort.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2254
+settings.music_volume,Lautstärke der Musik.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4174
+settings.numbers_above_enemies_you_hit,Zahlen über getroffenen Gegnern.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2240
+settings.quality,Qualität,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4168
+settings.resolution,Auflösung,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2252
+settings.same_setting_as_under_game,Gleiche Einstellung wie unter Spiel.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2256
+settings.same_setting_as_under_game,Gleiche Einstellung wie unter Spiel.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4185
+settings.sharpness_and_range_of_shadows,Schärfe und Reichweite der Schatten.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4142
+settings.shows_frames_per_second_in,Zeigt die Bilder je Sekunde in einer Ecke.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4167
+settings.shows_values_like_86_100,Zeigt Werte wie 86 / 100 neben Leben und Ausdauer.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2239
+settings.size_of_text_in_windows,Größe der Schrift in Fenstern und Anzeigen.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2241
+settings.size_of_the_subtitles,Größe der Untertitel.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2257
+settings.size_of_the_subtitles,Größe der Untertitel.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4186
+settings.smooths_jagged_edges,Glättet treppige Kanten.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4140
+settings.subtitle_size,Untertitelgröße,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2257
+settings.subtitle_size,Untertitelgröße,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4186
+settings.subtitles_for_voices_and_conversations,Untertitel für Stimmen und Gespräche.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2246
+settings.subtitles_for_voices_and_conversations,Untertitel für Stimmen und Gespräche.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4160
+settings.surface_sharpness_higher_needs_more,Schärfe der Oberflächen. Höher braucht mehr Grafikspeicher.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4143
+settings.text_chat_in_game,Textchat im Spiel.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4166
+settings.voices_of_players_near_you,Sprache der Mitspieler in deiner Nähe.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4178
+settings.volume,Lautstärke,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4172
+settings.volume_of_all_sounds,Lautstärke aller Klänge.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4173
+settings.wind_animals_water_and_other,"Wind, Tiere, Wasser und andere Klänge der Welt.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4175
+settings.world,Welt,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4175
+coop.world_info,Bruchstücke + ToText(String),WBP_AshWorldRow,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:2824
+settings.world,Welt,WBP_AshWorldRow,Skript-Text,Tools/u4b_menue.py:2850
+map.close_map,Karte schließen,W_Bigmap,Baum oder Standardwert,
+map.nothing_selected,Nichts gewählt,W_Bigmap,Baum oder Standardwert,
+map.wheel_zoom_drag_move_double,Rad: zoomen · Ziehen: verschieben · Doppelklick: Marker,W_Bigmap,Baum oder Standardwert,
+map.enemy_camp,Lager der Feinde,W_Bigmap,Skript-Text,Tools/u4b_menue.py:5830
+hud.shell,Hülle,W_Black,Skript-Text,Tools/u4b_menue.py:3124
+chat.configuration,Configuration,W_Chat,Baum oder Standardwert,
+chat.press,Press,W_Chat,Baum oder Standardwert,
+chat.to_chat,to Chat,W_Chat,Baum oder Standardwert,
+chat.configuration,Configuration,W_ChatMsg,Baum oder Standardwert,
+craft.queue_by_hand,Queue · by hand,W_Crafting,Baum oder Standardwert,
+craft.search_recipe,Search recipe …,W_Crafting,Baum oder Standardwert,
+key.continue,Continue,W_Dialogue,Baum oder Standardwert,
+chat.configuration,Configuration,W_HUD,Baum oder Standardwert,
+hud.controls_input_bindings,"CONTROLS
+INPUT BINDINGS",W_InputInfo,Baum oder Standardwert,
+hud.give_item_amount_items,"GIVE ITEM
+({amount}) Items",W_InputInfo,Baum oder Standardwert,
+inv.player_inventory,Rucksack,W_Inventory,Baum oder Standardwert,
+inv.search,Search …,W_Inventory,Baum oder Standardwert,
+me.back,Zurück,W_Inventory,Baum oder Standardwert,
+eq.backpack,Rucksack,W_Inventory,Graph kette_einhaengen,Tools/u4b_menue.py:7310
+inv.common,Common /,W_Inventory_ItemOptions,Baum oder Standardwert,
+inv.epic,Epic /,W_Inventory_ItemOptions,Baum oder Standardwert,
+inv.legendary,Legendary /,W_Inventory_ItemOptions,Baum oder Standardwert,
+inv.rare,Rare /,W_Inventory_ItemOptions,Baum oder Standardwert,
+inv.uncommon,Uncommon /,W_Inventory_ItemOptions,Baum oder Standardwert,
+hud.attack_wear_wear,Attack Wear: {wear},W_ItemInfo_RangeWeapon,Baum oder Standardwert,
+hud.default_recoil_n_a,Default Recoil: N/A,W_ItemInfo_RangeWeapon,Baum oder Standardwert,
+hud.default_recoil_vertical_ud_side,Default Recoil: {vertical} UD | {side} LR,W_ItemInfo_RangeWeapon,Baum oder Standardwert,
+hud.fire_rate_n_a,Fire Rate: N/A,W_ItemInfo_RangeWeapon,Baum oder Standardwert,
+key.continue,Weiter,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1637
+me.quit,Beenden,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1638
+me.save,Speichern,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1638
+pause.at_the_chest,An der Kiste,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1649
+pause.movement_and_jumping,Laufen und Springen,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1641
+pause.open_windows,Fenster öffnen,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1645
+pause.split_and_drop,Teilen und Ablegen,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1648
+pause.use_and_menu,Benutzen und Menü,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1647
+pause.windows_and_keys,Fenster und Tasten,W_PauseMenu,Skript-Text,Tools/u4b_menue.py:1639
+hud.root,Root,W_PlayerInteraction,Baum oder Standardwert,
+hud.area,Area,W_PlayerStats,Baum oder Standardwert,
+hud.gamepad_system,Gamepad System,W_PlayerStats,Baum oder Standardwert,
+hud.player_stats,Player Stats,W_PlayerStats,Baum oder Standardwert,
+hud.quickslots,Quickslots,W_PlayerStats,Baum oder Standardwert,
+fire.click_fuel_to_add_a,"Klick auf Brennstoff legt ein Stück nach, Klick auf Kochgut legt es ins Feuer. Fertiges nimmt ein Klick heraus.",W_Refinery,Baum oder Standardwert,
+fire.fuel_left,Bruchstücke + ToText(String),W_Refinery,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:7394
+inv.search,Search …,W_Shop,Baum oder Standardwert,
+shop.complete_trade,Handel abschließen,W_Shop,Baum oder Standardwert,
+shop.waystation_buys_and_sells,Wegstation · kauft und verkauft,W_Shop,Baum oder Standardwert,
+shop.weight_kg,Gewicht – / – kg,W_Shop,Baum oder Standardwert,
+shop.you_dont_have_enough_coins,Dafür reichen deine Münzen nicht.,W_Shop,Baum oder Standardwert,
+w2.trade_role,Händler,W_Shop,Baum oder Standardwert,
+shop.you_dont_have_enough_coins,Dafür reichen deine Münzen nicht.,W_Shop,Graph AbschliessenK,Tools/u4b_menue.py:6153
+shop.coins_after,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6148
+shop.coins_after,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6718
+shop.total,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6147
+shop.total,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6717
+shop.trader_place,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6197
+shop.weight,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6486
+shop.weight,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6720
+shop.weight,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:7187
+shop.amount_each,Bruchstücke + ToText(String),W_Shop_Item,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:7819
+shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6408
+shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6409
+shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6421
+shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6422
+shop.price_coins_2,−{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6409
+shop.price_coins_2,−{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6422

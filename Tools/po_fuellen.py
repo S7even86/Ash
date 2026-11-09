@@ -5,11 +5,13 @@ Aufruf:
   python -I Tools/po_fuellen.py <Game.manifest> <Game.po> baut die PO aus dem Gather-Manifest neu (msgctxt "Namespace,Key")
   python -I Tools/po_fuellen.py --pruefen                 Selbstprüfung ohne Dateien
 Danach im Dashboard: Import → Compile (de/Game.locres).
-Zuordnung über den Quelltext (msgid = EN). Gibt es denselben EN-Text mehrfach (Chest = Kiste/Brust), entscheidet die Spalte
+Zuordnung über den Quelltext (msgid = EN); Einträge der String-Tabelle (msgctxt "AshUI,<Key>") über den Key aus st_ashui.csv. Gibt es denselben EN-Text mehrfach (Chest = Kiste/Brust), entscheidet die Spalte
 „quelle“ gegen SourceLocation bzw. Pfad; Gegenstandsnamen gelten nur für DT_ItemData. Schreibt die msgid ohne Treffer nach <Ziel>_ohne_treffer.csv (msgid, msgctxt, quelle)."""
 import csv, json, os, re, sys
 
 LISTE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ash_tables", "u4_texte.csv")
+ST_CSV = os.path.join(os.path.dirname(LISTE), "st_ashui.csv")   # String-Tabelle ST_AshUI (st_ashui_bauen.py)
+ST_NS = "AshUI"
 ESC = {"\\": "\\\\", '"': '\\"', "\n": "\\n", "\r": "\\r", "\t": "\\t"}
 
 
@@ -23,6 +25,13 @@ def unesc(s):
 
 def norm(s):
     return s.replace("\r\n", "\n").strip().lower()
+
+
+def st_laden(pfad=ST_CSV):
+    """Key -> DE aus st_ashui.csv (leer, wenn es die Datei nicht gibt)."""
+    if not os.path.exists(pfad):
+        return {}
+    return {z["Key"]: z["de"] for z in csv.DictReader(open(pfad, encoding="utf-8", newline="")) if z["de"]}
 
 
 def liste_laden(pfad=LISTE):
@@ -82,7 +91,7 @@ def waehlen(kand, ort):
     return None if all(any(q.startswith("@") for q in quellen) for _, quellen in kand) else kand[0][0]
 
 
-def po_fuellen(text, tab):
+def po_fuellen(text, tab, st=None):
     """Füllt msgstr in PO-Text. Gibt (neuer Text, gefüllt, ohne Treffer) zurück."""
     bloecke, gefuellt, fehlt = text.replace("\r\n", "\n").split("\n\n"), 0, []
     for i, b in enumerate(bloecke):
@@ -92,10 +101,14 @@ def po_fuellen(text, tab):
         src = unesc(m.group(1) + "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(2))))
         if not src:
             continue   # Kopf
-        kand = tab.get(norm(src))
-        de = waehlen(kand, b) if kand else None
+        ctx = re.search(r'^msgctxt "((?:[^"\\]|\\.)*)"', b, re.M)
+        ns, _, key = unesc(ctx.group(1)).partition(",") if ctx else ("", "", "")
+        if ns == ST_NS:   # String-Tabelle ST_AshUI: Zuordnung über den Key, nicht über den Text
+            de = (st or {}).get(key)
+        else:
+            kand = tab.get(norm(src))
+            de = waehlen(kand, b) if kand else None
         if de is None:
-            ctx = re.search(r'^msgctxt "((?:[^"\\]|\\.)*)"', b, re.M)
             ort = re.search(r"^#\. SourceLocation:\s*(.+)$", b, re.M)
             fehlt.append((src, unesc(ctx.group(1)) if ctx else "", ort.group(1).strip() if ort else ""))
             continue
@@ -145,19 +158,22 @@ def pruefen():
     assert neu.count('msgstr "Brust"') == 1 and 'msgstr "alt"' not in neu
     assert 'msgstr "Karte schließen"' in neu and 'msgstr "Sag „hallo“\\njetzt"' in neu
     man = {"Namespace": "", "Children": [{"Source": {"Text": "Close map"}, "Keys": [{"Key": "K9", "Path": "/Game/Ash/UI/W_Bigmap"}]}],
-           "Subnamespaces": [{"Namespace": "AshUI", "Children": [{"Source": {"Text": "Chest"},
+           "Subnamespaces": [{"Namespace": "AshItems", "Children": [{"Source": {"Text": "Chest"},
                               "Keys": [{"Key": "K8", "Path": "/Game/Ash/Core/Data/Inventory/DT_ItemData.DT_ItemData"}]}]}]}
     neu, n, fehlt = manifest_zu_po(man, tab)
-    assert n == 2 and not fehlt and 'msgctxt "AshUI,K8"\nmsgid "Chest"\nmsgstr "Kiste"' in neu and 'msgctxt ",K9"' in neu, neu
+    assert n == 2 and not fehlt and 'msgctxt "AshItems,K8"\nmsgid "Chest"\nmsgstr "Kiste"' in neu and 'msgctxt ",K9"' in neu, neu
     tab2 = {"e": [("O", ["@W_Minimap_C:WidgetTree.txtNorth_2"])]}
     po2 = ('#. SourceLocation:\t/Game/Ash/UI/W_Minimap.W_Minimap_C:WidgetTree.txtNorth_2.Text\nmsgctxt ",A"\nmsgid "E"\nmsgstr ""\n\n'
            '#. SourceLocation:\t/Game/Ash/UI/W_PlayerInteraction.W_PlayerInteraction_C:WidgetTree.InputText.Text\nmsgctxt ",B"\nmsgid "E"\nmsgstr ""\n')
     neu, n, fehlt = po_fuellen(po2, tab2)
     assert n == 1 and neu.count('msgstr "O"') == 1 and [f[1] for f in fehlt] == [",B"], (n, fehlt)
     assert einordnen("E", fehlt[0][2]).startswith("gleich lassen") and einordnen("Floor", "/Game/Ash/X/E_BuildingPart.E_BuildingPart.D").startswith("nie")
+    po3 = ('msgctxt "AshUI,shop.total"\nmsgid "Total: {0} coins"\nmsgstr ""\n\nmsgctxt "AshUI,fehlt.key"\nmsgid "Close map"\nmsgstr ""\n')
+    neu, n, fehlt = po_fuellen(po3, {"close map": [("Karte schließen", [])]}, {"shop.total": "Summe: {0} Münzen"})
+    assert n == 1 and 'msgstr "Summe: {0} Münzen"' in neu and fehlt == [("Close map", "AshUI,fehlt.key", "")], (n, fehlt)   # ST nur über Key
     echt = liste_laden()
     assert all(de for v in echt.values() for de, _ in v), "u4_texte.csv hat leere DE"
-    print("Selbstprüfung ok;", len(echt), "EN-Texte in der Liste")
+    print("Selbstprüfung ok;", len(echt), "EN-Texte in der Liste;", len(st_laden()), "Keys in st_ashui.csv")
 
 
 if __name__ == "__main__":
@@ -172,7 +188,7 @@ if __name__ == "__main__":
         neu, n, fehlt = manifest_zu_po(json.loads(lesen(a[0])), tab)
         ziel = a[1] if len(a) == 2 else os.path.join(os.path.dirname(a[0]), "de", "Game.po")
     else:
-        neu, n, fehlt = po_fuellen(lesen(a[0]), tab)
+        neu, n, fehlt = po_fuellen(lesen(a[0]), tab, st_laden())
         ziel = a[1] if len(a) == 2 else a[0]
     os.makedirs(os.path.dirname(os.path.abspath(ziel)), exist_ok=True)
     open(ziel, "w", encoding="utf-8-sig", newline="\n").write(neu)   # mit BOM wie der Export des Dashboards

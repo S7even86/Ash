@@ -1,0 +1,841 @@
+Key,SourceString,de
+about.bow_arrow,Bow & Arrow,Bow & Arrow
+about.cinzel,Cinzel,Cinzel
+about.cool_bow,Cool Bow,Cool Bow
+about.engine,Engine,Engine
+about.froggreen_cc_by_4_0,Froggreen · CC BY 4.0,Froggreen · CC BY 4.0
+about.incg5764_cc_by_4_0,Incg5764 · CC BY 4.0,Incg5764 · CC BY 4.0
+about.medieval_water_bag,Medieval water Bag,Medieval water Bag
+about.minghau_cc_by_4_0,minghau · CC BY 4.0,minghau · CC BY 4.0
+about.models_sounds_and_animations,"Models, sounds and animations","Modelle, Klänge und Animationen"
+about.natanael_gama_sil_open_font,"Natanael Gama, SIL Open Font License 1.1","Natanael Gama, SIL Open Font License 1.1"
+about.natanael_gama_sil_open_font_2,Natanael Gama · SIL Open Font License 1.1,Natanael Gama · SIL Open Font License 1.1
+about.oswald,Oswald,Oswald
+about.paul_d_hunt_adobe_sil,"Paul D. Hunt, Adobe, SIL Open Font License 1.1","Paul D. Hunt, Adobe, SIL Open Font License 1.1"
+about.paul_d_hunt_adobe_sil_2,"Paul D. Hunt, Adobe · SIL Open Font License 1.1","Paul D. Hunt, Adobe · SIL Open Font License 1.1"
+about.primal_hunter,Primal hunter,Primal hunter
+about.s7_games,S7 Games,S7 Games
+about.sizu_cc_by_4_0,Sizu · CC BY 4.0,Sizu · CC BY 4.0
+about.source_sans_3,Source Sans 3,Source Sans 3
+about.the_full_list_with_credits,The full list with credits follows in the end credits.,Vollständige Liste mit Namensnennungen folgt im Abspann.
+about.unreal_engine_5_8_epic,"Unreal Engine 5.8, Epic Games","Unreal Engine 5.8, Epic Games"
+about.vernon_adams_et_al_sil,"Vernon Adams et al., SIL Open Font License 1.1","Vernon Adams u. a., SIL Open Font License 1.1"
+about.vernon_adams_et_al_sil_2,Vernon Adams et al. · SIL Open Font License 1.1,Vernon Adams u. a. · SIL Open Font License 1.1
+chat.configuration,Configuration,Einstellungen
+chat.press,Press,Drücke
+chat.to_chat,to Chat,zum Schreiben
+coop.choose_a_save,Choose a save,Spielstand wählen
+coop.friends_playing_ash_are_at,Friends playing Ash are at the top. Offline friends are dimmed.,"Freunde, die Ash spielen, stehen oben. Offline gedimmt."
+coop.invite,Invite,Einladen
+coop.invited,invited,eingeladen
+coop.join,Join,Beitreten
+coop.loading_friends,Loading friends …,Freunde werden geladen …
+coop.no_open_invitations_steam_invitations,No open invitations. Steam invitations appear here.,Keine offene Einladung. Einladungen über Steam erscheinen hier.
+coop.no_open_world_found_press,No open world found. Press R to search again.,Keine offene Welt gefunden. Mit R neu suchen.
+coop.no_steam_friends_found,No Steam friends found.,Keine Steam-Freunde gefunden.
+coop.no_world_found_with_this,No world found with this code.,Keine Welt mit diesem Code gefunden.
+coop.offline,offline,offline
+coop.online,ONLINE,online
+coop.open_steam_friends,Open Steam friends,Steam-Freunde öffnen
+coop.open_worlds_without_a_password,Open worlds without a password. Full worlds are dimmed.,Offene Welten ohne Passwort. Volle Welten sind gedimmt.
+coop.playing_ash_full_or_private,playing Ash · full or private,spielt Ash · voll oder privat
+coop.playing_ash_world_open,playing Ash · world open,spielt Ash · Welt offen
+coop.search_unavailable_steam_not_connected,Search unavailable (Steam not connected).,Suche nicht möglich (Steam nicht verbunden).
+coop.search_unavailable_steam_not_connected_2,Search unavailable (Steam not connected). Press R to retry.,Suche nicht möglich (Steam nicht verbunden). Mit R neu versuchen.
+coop.searching,Searching …,Suche …
+coop.searching_for_open_worlds,Searching for open worlds …,Suche nach offenen Welten …
+coop.steam_not_connected_your_friends,Steam not connected. Your friends appear here once Steam is running.,"Steam nicht verbunden. Deine Freunde erscheinen hier, sobald Steam läuft."
+coop.the_code_is_created_on,The code is created on first start.,Der Code entsteht beim ersten Start.
+coop.world_info,Players {0} / {1} · Ping {2} ms,Spieler {0} / {1} · Ping {2} ms
+coop.your_code,Your code: {0},Dein Code: {0}
+craft.queue_by_hand,Queue · by hand,Warteschlange · aus der Hand
+craft.search_recipe,Search recipe …,Rezept suchen …
+eq.backpack,Backpack,Rucksack
+figv.haut_mittel,Medium,Mittel
+fire.click_fuel_to_add_a,"Click fuel to add a piece, click food to put it on the fire. Click finished food to take it out.","Klick auf Brennstoff legt ein Stück nach, Klick auf Kochgut legt es ins Feuer. Fertiges nimmt ein Klick heraus."
+fire.fuel_left,Fuel · burns for {0}:{1},Brennstoff · brennt noch {0}:{1}
+game.new_quest_quest_has_been,"New Quest - {quest}, has been added",Neue Quest: {quest}
+help.buttons,Buttons,Knöpfe
+help.page,Page {0} of {1},Seite {0} von {1}
+host.day,Day length,Tageslänge
+hud.area,Area,Gebiet
+hud.attack_wear_wear,Attack Wear: {wear},Abnutzung je Angriff: {wear}
+hud.controls_input_bindings,"CONTROLS
+INPUT BINDINGS","STEUERUNG
+TASTENBELEGUNG"
+hud.default_recoil_n_a,Default Recoil: N/A,Rückstoß: –
+hud.default_recoil_vertical_ud_side,Default Recoil: {vertical} UD | {side} LR,Rückstoß: {vertical} hoch | {side} seitlich
+hud.fire_rate_n_a,Fire Rate: N/A,Schussfolge: –
+hud.gamepad_system,Gamepad System,Gamepad
+hud.give_item_amount_items,"GIVE ITEM
+({amount}) Items","GEGENSTAND GEBEN
+({amount}) Stück"
+hud.player_stats,Player Stats,Werte
+hud.quickslots,Quickslots,Schnellleiste
+hud.root,Root,Wurzel
+hud.shell,Shell,Hülle
+inv.common,Common /,Einfach /
+inv.epic,Epic /,Episch /
+inv.legendary,Legendary /,Legendär /
+inv.player_inventory,PLAYER INVENTORY,Rucksack
+inv.rare,Rare /,Selten /
+inv.search,Search …,Suchen …
+inv.uncommon,Uncommon /,Ungewöhnlich /
+item.ash_apple.name,Apple,Apfel
+item.ash_bag_cloth.desc,Sturdy cloth bag. Used for storing and carrying extra items that don't fit in your pockets.,"Stabiler Stoffbeutel. Trägt, was nicht mehr in die Taschen passt."
+item.ash_bag_cloth.name,Cloth Bag,Stoffbeutel
+item.ash_bandage.desc,Linen strips with yarrow. Stops bleeding.,Leinenstreifen mit Schafgarbe. Stillt Blutungen.
+item.ash_bandage.name,Bandage,Verband
+item.ash_bread.name,Bread,Brot
+item.ash_build_bed.desc,"This bed may not be the most comfortable, but it serves as your respawn point.","Nicht das bequemste Bett, aber hier wachst du nach dem Tod wieder auf."
+item.ash_build_bed.name,Bed,Bett
+item.ash_build_beeskep.desc,"Straw skep on an old tree stump. Give the bees yarrow and they make honey and wax; while they work, they swarm at the entrance.","Strohkorb auf einem alten Baumstumpf. Gib den Bienen Schafgarbe, dann machen sie Honig und Wachs; solange sie arbeiten, schwärmen sie am Flugloch."
+item.ash_build_beeskep.name,Bee Skep,Bienenkorb
+item.ash_build_campfire.desc,"Perfect for cooking meat, staying warm, and providing light.","Zum Fleischbraten, Wärmen und als Licht."
+item.ash_build_campfire.name,Campfire,Lagerfeuer
+item.ash_build_ceiling.desc,Ceiling and floor for the upper storey.,Decke und Boden für das obere Stockwerk.
+item.ash_build_ceiling.name,Wooden Ceiling,Holzdecke
+item.ash_build_chest.desc,A small chest to store goods in.,Eine kleine Kiste für Vorräte.
+item.ash_build_chest.name,Simple Chest,Einfache Kiste
+item.ash_build_chestmedium.desc,Sturdy wooden chest of boards and beams. Holds twenty slots.,Stabile Kiste aus Brettern und Balken. Fasst zwanzig Fächer.
+item.ash_build_chestmedium.name,Chest,Kiste
+item.ash_build_compostbin.desc,A large bin for increasing the rate of food decay.,"Ein großer Kasten, in dem Essen schneller verrottet."
+item.ash_build_compostbin.name,Compost Bin,Komposter
+item.ash_build_door.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_door.name,Wooden Door,Holztür
+item.ash_build_doorarc.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_doorarc.name,Wooden Arched Door,Holz-Bogentür
+item.ash_build_doorframe.desc,A wall with an opening for a door.,Eine Wand mit Öffnung für eine Tür.
+item.ash_build_doorframe.name,Door Frame,Türrahmen
+item.ash_build_doorframearc.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_doorframearc.name,Wooden Arched Door Frame,Holz-Bogentürrahmen
+item.ash_build_doorlock_simple.desc,"For personal use only. You need a key to open it. Don't lose the key, or craft a new one!","Nur für dich. Zum Öffnen brauchst du den Schlüssel. Verlier ihn nicht, sonst musst du einen neuen herstellen."
+item.ash_build_doorlock_simple.name,Simple Door Lock,Einfaches Türschloss
+item.ash_build_dummy.desc,Used for training and weapon damage testing.,Zum Üben und um den Schaden von Waffen zu prüfen.
+item.ash_build_dummy.name,Dummy,Übungspuppe
+item.ash_build_fence.desc,A low railing for edges and stairs.,Ein niedriges Geländer für Kanten und Treppen.
+item.ash_build_fence.name,Wooden Railing,Holzgeländer
+item.ash_build_flag.desc,"Your flag. Within its radius the land is yours, and only there can you build. Bedroll and campfire work anywhere.","Deine Fahne. In ihrem Umkreis gehört das Land dir, nur dort kannst du bauen. Schlafrolle und Lagerfeuer gehen überall."
+item.ash_build_flag.name,Flag,Fahne
+item.ash_build_foundation.desc,The load-bearing floor of every house. Needs firm ground.,Der tragende Boden jedes Hauses. Braucht festen Grund.
+item.ash_build_foundation.name,Wooden Foundation,Holzfundament
+item.ash_build_larder.desc,"Shelf with sacks, clay jugs and onion braids. Food stored here spoils four times slower.","Regal mit Säcken, Tonkrügen und Zwiebelzöpfen. Essen verdirbt hier viermal langsamer."
+item.ash_build_larder.name,Larder,Vorratskammer
+item.ash_build_mortar.desc,This simple stone contraption can be used to grind resources into new substances.,"Ein schlichtes Steingerät, das Rohstoffe zu neuen Stoffen zerreibt."
+item.ash_build_mortar.name,Mortar,Mörser
+item.ash_build_pillar.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_pillar.name,Wooden Pillar,Holzsäule
+item.ash_build_pillarbeam1.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_pillarbeam1.name,Wooden Beam 1 m,Holzbalken 1 m
+item.ash_build_pillarbeam2.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_pillarbeam2.name,Wooden Beam 2 m,Holzbalken 2 m
+item.ash_build_prim_border.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_border.name,Thatch Edge Trim,Stroh-Kantenleiste
+item.ash_build_prim_ceiling.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_ceiling.name,Thatch Ceiling,Strohdecke
+item.ash_build_prim_door.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_door.name,Thatch Door,Strohtür
+item.ash_build_prim_doorframe.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_doorframe.name,Thatch Door Frame,Stroh-Türrahmen
+item.ash_build_prim_fence.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_fence.name,Thatch Railing,Strohgeländer
+item.ash_build_prim_fence2.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_fence2.name,Thatch Railing Variant 2,Strohgeländer Variante 2
+item.ash_build_prim_foundation.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_foundation.name,Thatch Foundation,Strohfundament
+item.ash_build_prim_pillar.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_pillar.name,Thatch Pillar,Strohsäule
+item.ash_build_prim_pillarbeam1.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_pillarbeam1.name,Thatch Beam 1 m,Strohbalken 1 m
+item.ash_build_prim_pillarbeam2.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_pillarbeam2.name,Thatch Beam 2 m,Strohbalken 2 m
+item.ash_build_prim_ramp.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_ramp.name,Thatch Ramp,Strohrampe
+item.ash_build_prim_rampdouble.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_rampdouble.name,Thatch Double Ramp,Stroh-Doppelrampe
+item.ash_build_prim_ramphalf.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_ramphalf.name,Thatch Half Ramp,Stroh-Halbrampe
+item.ash_build_prim_roof.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_roof.name,Thatch Roof,Strohdach
+item.ash_build_prim_roof2.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_roof2.name,Thatch Roof Variant 2,Strohdach Variante 2
+item.ash_build_prim_roofcornerin.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_roofcornerin.name,Thatch Roof Corner Inner,Stroh-Dachecke innen
+item.ash_build_prim_roofcornerin2.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_roofcornerin2.name,Thatch Roof Corner Inner Variant 2,Stroh-Dachecke innen Variante 2
+item.ash_build_prim_roofcornerout.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_roofcornerout.name,Thatch Roof Corner Outer,Stroh-Dachecke außen
+item.ash_build_prim_roofcornerout2.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_roofcornerout2.name,Thatch Roof Corner Outer Variant 2,Stroh-Dachecke außen Variante 2
+item.ash_build_prim_roofend_l.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_roofend_l.name,Thatch Roof End Left,Stroh-Dachabschluss links
+item.ash_build_prim_roofend_r.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_roofend_r.name,Thatch Roof End Right,Stroh-Dachabschluss rechts
+item.ash_build_prim_roofoverhang.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_roofoverhang.name,Thatch Roof Overhang,Stroh-Dachüberstand
+item.ash_build_prim_roofoverhang2.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_roofoverhang2.name,Thatch Roof Overhang Variant 2,Stroh-Dachüberstand Variante 2
+item.ash_build_prim_rooftriangle.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_rooftriangle.name,Thatch Triangle Roof,Stroh-Dreiecksdach
+item.ash_build_prim_rooftriangle2.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_rooftriangle2.name,Thatch Triangle Roof Variant 2,Stroh-Dreiecksdach Variante 2
+item.ash_build_prim_rooftriangleinv.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_rooftriangleinv.name,Thatch Inverted Triangle Roof,Stroh-Dreiecksdach umgekehrt
+item.ash_build_prim_rooftriangleinv2.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_rooftriangleinv2.name,Thatch Inverted Triangle Roof Variant 2,Stroh-Dreiecksdach umgekehrt Variante 2
+item.ash_build_prim_stairs.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_stairs.name,Thatch Stairs,Strohtreppe
+item.ash_build_prim_stairsdouble.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_stairsdouble.name,Thatch Double Stairs,Stroh-Doppeltreppe
+item.ash_build_prim_stairshalf.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_stairshalf.name,Thatch Half Stairs,Stroh-Halbtreppe
+item.ash_build_prim_stairsrailing.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_stairsrailing.name,Thatch Stair Railing,Stroh-Treppengeländer
+item.ash_build_prim_stairsrailingdouble.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_stairsrailingdouble.name,Thatch Double Stair Railing,Stroh-Doppeltreppengeländer
+item.ash_build_prim_stairsrailingdouble2.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_stairsrailingdouble2.name,Thatch Double Stair Railing Variant 2,Stroh-Doppeltreppengeländer Variante 2
+item.ash_build_prim_stairsrailinghalf.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_stairsrailinghalf.name,Thatch Half Stair Railing,Stroh-Halbtreppengeländer
+item.ash_build_prim_stairsrailinghalf2.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_stairsrailinghalf2.name,Thatch Half Stair Railing Variant 2,Stroh-Halbtreppengeländer Variante 2
+item.ash_build_prim_timberframe.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_timberframe.name,Thatch Timber Frame,Strohfachwerk
+item.ash_build_prim_triangleceiling.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_triangleceiling.name,Thatch Triangle Ceiling,Stroh-Dreiecksdecke
+item.ash_build_prim_trianglefoundation.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_trianglefoundation.name,Thatch Triangle Foundation,Stroh-Dreiecksfundament
+item.ash_build_prim_trianglewall_left.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_trianglewall_left.name,Thatch Sloped Wall Left,Stroh-Schrägwand links
+item.ash_build_prim_trianglewall_right.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_trianglewall_right.name,Thatch Sloped Wall Right,Stroh-Schrägwand rechts
+item.ash_build_prim_wall.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_wall.name,Thatch Wall,Strohwand
+item.ash_build_prim_wall2.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_wall2.name,Thatch Wall Variant 2,Strohwand Variante 2
+item.ash_build_prim_window.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_window.name,Thatch Window,Strohfenster
+item.ash_build_prim_windowframe.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_windowframe.name,Thatch Window Wall,Stroh-Fensterwand
+item.ash_build_prim_windowframe2.desc,"Simple building part made of branches, rope and straw.","Einfaches Bauteil aus Ästen, Seil und Stroh."
+item.ash_build_prim_windowframe2.name,Thatch Window Wall Variant 2,Stroh-Fensterwand Variante 2
+item.ash_build_ramp.desc,A sloped way up onto a foundation.,Ein schräger Aufgang auf ein Fundament.
+item.ash_build_ramp.name,Wooden Ramp,Holzrampe
+item.ash_build_rampdouble.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_rampdouble.name,Wooden Double Ramp,Holz-Doppelrampe
+item.ash_build_ramphalf.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_ramphalf.name,Wooden Half Ramp,Holz-Halbrampe
+item.ash_build_roof.desc,A sloped roof of wood and straw.,Ein Schrägdach aus Holz und Stroh.
+item.ash_build_roof.name,Thatched Roof,Reetdach
+item.ash_build_roofcornerin.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_roofcornerin.name,Wooden Roof Corner Inner,Holz-Dachecke innen
+item.ash_build_roofcornerout.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_roofcornerout.name,Wooden Roof Corner Outer,Holz-Dachecke außen
+item.ash_build_roofend_l.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_roofend_l.name,Wooden Roof End Left,Holz-Dachabschluss links
+item.ash_build_roofend_r.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_roofend_r.name,Wooden Roof End Right,Holz-Dachabschluss rechts
+item.ash_build_roofoverhang.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_roofoverhang.name,Wooden Roof Overhang,Holz-Dachüberstand
+item.ash_build_rooftriangle.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_rooftriangle.name,Wooden Triangle Roof,Holz-Dreiecksdach
+item.ash_build_rooftriangleinv.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_rooftriangleinv.name,Wooden Inverted Triangle Roof,Holz-Dreiecksdach umgekehrt
+item.ash_build_spikedwall.desc,This thing can be built in an open field or used as a barricade around the base.,Steht frei im Feld oder als Sperre um dein Lager.
+item.ash_build_spikedwall.name,Spiked Wall,Pfahlwall
+item.ash_build_spikedwall_fortified.desc,"Fortified wooden wall. Careful, its sharp spikes cause damage.","Verstärkte Holzwand. Vorsicht, die spitzen Pfähle verletzen."
+item.ash_build_spikedwall_fortified.name,Fortified Spiked Wall,Verstärkter Pfahlwall
+item.ash_build_spikedwall_gate.desc,The usual wooden gate.,Ein gewöhnliches Holztor.
+item.ash_build_spikedwall_gate.name,Spiked Gate,Pfahltor
+item.ash_build_stairs.desc,Stairs to the next storey.,Treppe ins nächste Stockwerk.
+item.ash_build_stairs.name,Wooden Stairs,Holztreppe
+item.ash_build_stairsdouble.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_stairsdouble.name,Wooden Double Stairs,Holz-Doppeltreppe
+item.ash_build_stairshalf.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_stairshalf.name,Wooden Half Stairs,Holz-Halbtreppe
+item.ash_build_stairsrailing.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_stairsrailing.name,Wooden Stair Railing,Holz-Treppengeländer
+item.ash_build_stairsrailingdouble.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_stairsrailingdouble.name,Wooden Double Stair Railing,Holz-Doppeltreppengeländer
+item.ash_build_stairsrailinghalf.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_stairsrailinghalf.name,Wooden Half Stair Railing,Holz-Halbtreppengeländer
+item.ash_build_stone_border1.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_border1.name,Stone Edge Trim 1,Stein-Kantenleiste 1
+item.ash_build_stone_border2.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_border2.name,Stone Edge Trim 2,Stein-Kantenleiste 2
+item.ash_build_stone_ceiling.desc,A solid ceiling and floor for the upper storey.,Feste Decke und Boden für das obere Stockwerk.
+item.ash_build_stone_ceiling.name,Stone Ceiling,Steindecke
+item.ash_build_stone_doorframe.desc,A stone wall with an opening for a door.,Eine Steinwand mit Öffnung für eine Tür.
+item.ash_build_stone_doorframe.name,Stone Door Frame,Stein-Türrahmen
+item.ash_build_stone_doorframearc.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_doorframearc.name,Stone Arched Door Frame,Stein-Bogentürrahmen
+item.ash_build_stone_fence.desc,A low parapet of stone.,Eine niedrige Brüstung aus Stein.
+item.ash_build_stone_fence.name,Stone Railing,Steingeländer
+item.ash_build_stone_foundation.desc,"A masonry floor, far sturdier than wood.","Ein gemauerter Boden, viel fester als Holz."
+item.ash_build_stone_foundation.name,Stone Foundation,Steinfundament
+item.ash_build_stone_pillar.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_pillar.name,Stone Pillar,Steinsäule
+item.ash_build_stone_pillarbeam1.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_pillarbeam1.name,Stone Beam 1 m,Steinbalken 1 m
+item.ash_build_stone_pillarbeam2.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_pillarbeam2.name,Stone Beam 2 m,Steinbalken 2 m
+item.ash_build_stone_ramp.desc,A masonry way up onto a foundation.,Ein gemauerter Aufgang auf ein Fundament.
+item.ash_build_stone_ramp.name,Stone Ramp,Steinrampe
+item.ash_build_stone_rampdouble.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_rampdouble.name,Stone Double Ramp,Stein-Doppelrampe
+item.ash_build_stone_ramphalf.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_ramphalf.name,Stone Half Ramp,Stein-Halbrampe
+item.ash_build_stone_roof.desc,"A sloped roof of planks, tighter than straw.","Ein Schrägdach aus Schindeln, dichter als Stroh."
+item.ash_build_stone_roof.name,Shingle Roof,Schindeldach
+item.ash_build_stone_roofcornerin.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_roofcornerin.name,Stone Roof Corner Inner,Stein-Dachecke innen
+item.ash_build_stone_roofcornerout.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_roofcornerout.name,Stone Roof Corner Outer,Stein-Dachecke außen
+item.ash_build_stone_roofend_l.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_roofend_l.name,Stone Roof End Left,Stein-Dachabschluss links
+item.ash_build_stone_roofend_r.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_roofend_r.name,Stone Roof End Right,Stein-Dachabschluss rechts
+item.ash_build_stone_roofoverhang.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_roofoverhang.name,Stone Roof Overhang,Stein-Dachüberstand
+item.ash_build_stone_rooftriangle.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_rooftriangle.name,Stone Triangle Roof,Stein-Dreiecksdach
+item.ash_build_stone_rooftriangleinv.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_rooftriangleinv.name,Stone Inverted Triangle Roof,Stein-Dreiecksdach umgekehrt
+item.ash_build_stone_stairs.desc,Masonry stairs to the next storey.,Gemauerte Treppe ins nächste Stockwerk.
+item.ash_build_stone_stairs.name,Stone Stairs,Steintreppe
+item.ash_build_stone_stairshalf.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_stairshalf.name,Stone Half Stairs,Stein-Halbtreppe
+item.ash_build_stone_stairslong.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_stairslong.name,Stone Long Stairs,Stein-Langtreppe
+item.ash_build_stone_stairsrailing.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_stairsrailing.name,Stone Stair Railing,Stein-Treppengeländer
+item.ash_build_stone_stairsrailinghalf.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_stairsrailinghalf.name,Stone Half Stair Railing,Stein-Halbtreppengeländer
+item.ash_build_stone_stairsrailinglong.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_stairsrailinglong.name,Stone Long Stair Railing,Stein-Langtreppengeländer
+item.ash_build_stone_timberframe.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_timberframe.name,Stone Timber Frame,Steinfachwerk
+item.ash_build_stone_triangleceiling.desc,Half a stone ceiling for corners.,Eine halbe Steindecke für Ecken.
+item.ash_build_stone_triangleceiling.name,Triangle Stone Ceiling,Stein-Dreiecksdecke
+item.ash_build_stone_trianglefoundation.desc,Half a stone foundation for corners.,Ein halbes Steinfundament für Ecken.
+item.ash_build_stone_trianglefoundation.name,Triangle Stone Foundation,Stein-Dreiecksfundament
+item.ash_build_stone_trianglewall_left.desc,"Stone wall under a sloped roof, left side.","Steinwand unter einem Schrägdach, linke Seite."
+item.ash_build_stone_trianglewall_left.name,Stone Sloped Wall Left,Stein-Schrägwand links
+item.ash_build_stone_trianglewall_right.desc,"Stone wall under a sloped roof, right side.","Steinwand unter einem Schrägdach, rechte Seite."
+item.ash_build_stone_trianglewall_right.name,Stone Sloped Wall Right,Stein-Schrägwand rechts
+item.ash_build_stone_wall.desc,A masonry wall with wooden beams.,Eine gemauerte Wand mit Holzbalken.
+item.ash_build_stone_wall.name,Stone Wall,Steinwand
+item.ash_build_stone_window.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_window.name,Stone Window,Steinfenster
+item.ash_build_stone_windowframe.desc,A stone wall with an opening for a window.,Eine Steinwand mit Öffnung für ein Fenster.
+item.ash_build_stone_windowframe.name,Stone Window Frame,Stein-Fensterrahmen
+item.ash_build_stone_windowframearc.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_windowframearc.name,Stone Arched Window Wall,Stein-Bogenfensterwand
+item.ash_build_stone_windowshutterarc_l.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_windowshutterarc_l.name,Stone Arched Window Shutter Left,Stein-Bogenfensterladen links
+item.ash_build_stone_windowshutterarc_r.desc,Masonry building part with timber beams.,Gemauertes Bauteil mit Holzbalken.
+item.ash_build_stone_windowshutterarc_r.name,Stone Arched Window Shutter Right,Stein-Bogenfensterladen rechts
+item.ash_build_tailorbench.desc,"Heavy workbench with drawers. Linen, wool and leather are sewn into clothing here.","Schwere Werkbank mit Schubladen. Hier nähst du Leinen, Wolle und Leder zu Kleidung."
+item.ash_build_tailorbench.name,Tailor's Bench,Schneiderbank
+item.ash_build_tanningrack.desc,"Wooden frame with cords. Hides are tanned into leather here; while tanning, the hide hangs in the frame.",Holzrahmen mit Schnüren. Hier gerbst du Häute zu Leder; währenddessen hängt die Haut im Rahmen.
+item.ash_build_tanningrack.name,Tanning Rack,Gerbgestell
+item.ash_build_timberframe.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_timberframe.name,Wooden Timber Frame,Holzfachwerk
+item.ash_build_triangleceiling.desc,Half a ceiling for corners.,Eine halbe Decke für Ecken.
+item.ash_build_triangleceiling.name,Triangle Ceiling,Dreiecksdecke
+item.ash_build_trianglefoundation.desc,Half a foundation for corners and bay windows.,Ein halbes Fundament für Ecken und Erker.
+item.ash_build_trianglefoundation.name,Triangle Foundation,Dreiecksfundament
+item.ash_build_trianglewall_left.desc,"Wall under a sloped roof, left side.","Wand unter einem Schrägdach, linke Seite."
+item.ash_build_trianglewall_left.name,Sloped Wall Left,Schrägwand links
+item.ash_build_trianglewall_right.desc,"Wall under a sloped roof, right side.","Wand unter einem Schrägdach, rechte Seite."
+item.ash_build_trianglewall_right.name,Sloped Wall Right,Schrägwand rechts
+item.ash_build_wall.desc,Timber wall from beams and boards.,Fachwerkwand aus Balken und Brettern.
+item.ash_build_wall.name,Timber Wall,Fachwerkwand
+item.ash_build_well.desc,"Stone well with a shingle roof. Gives endless water: fill waterskins, clay jugs and bottles here.","Steinbrunnen mit Schindeldach. Gibt Wasser ohne Ende: Hier füllst du Wasserschläuche, Tonkrüge und Flaschen."
+item.ash_build_well.name,Well,Brunnen
+item.ash_build_windowframe.desc,A wall with an opening for a window.,Eine Wand mit Öffnung für ein Fenster.
+item.ash_build_windowframe.name,Window Frame,Fensterrahmen
+item.ash_build_windowframearc.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_windowframearc.name,Wooden Arched Window Wall,Holz-Bogenfensterwand
+item.ash_build_windowframelarge.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_windowframelarge.name,Wooden Large Window Wall,Holz-Großfensterwand
+item.ash_build_windowshutter_l.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_windowshutter_l.name,Wooden Window Shutter Left,Holz-Fensterladen links
+item.ash_build_windowshutter_r.desc,Building part made of beams and boards.,Bauteil aus Balken und Brettern.
+item.ash_build_windowshutter_r.name,Wooden Window Shutter Right,Holz-Fensterladen rechts
+item.ash_build_workbench.desc,Place materials along with blueprints in this to create certain advanced forged items.,Hier stellst du mit Material und Bauplan bessere geschmiedete Dinge her.
+item.ash_build_workbench.name,Workbench,Werkbank
+item.ash_build_zaun.desc,"Three-metre fence with posts, snaps to the next section.","Drei Meter Zaun mit Pfosten, rastet am nächsten Stück ein."
+item.ash_build_zaun.name,Wooden Fence,Holzzaun
+item.ash_build_zaun_stein.desc,"Three-metre stone fence with posts, snaps to the next section.","Drei Meter Steinzaun mit Pfosten, rastet am nächsten Stück ein."
+item.ash_build_zaun_stein.name,Stone Fence,Steinzaun
+item.ash_build_zaunpfosten.desc,"Decorative post, snaps to the ends of fences and gates.","Zierpfosten, rastet an den Enden von Zäunen und Toren ein."
+item.ash_build_zaunpfosten.name,Wooden Fence Post,Holz-Zaunpfosten
+item.ash_build_zaunpfosten_stein.desc,"Decorative post, snaps to the ends of fences and gates.","Zierpfosten, rastet an den Enden von Zäunen und Toren ein."
+item.ash_build_zaunpfosten_stein.name,Stone Fence Post,Stein-Zaunpfosten
+item.ash_build_zauntor.desc,"Three-metre gate. When open, the pen counts as open.","Drei Meter breites Tor. Steht es offen, gilt das Gehege als offen."
+item.ash_build_zauntor.name,Wooden Gate,Holztor
+item.ash_build_zauntor_stein.desc,"Three-metre gate in the stone fence. When open, the pen counts as open.","Drei Meter breites Tor im Steinzaun. Steht es offen, gilt das Gehege als offen."
+item.ash_build_zauntor_stein.name,Stone Gate,Steintor
+item.ash_carrot.name,Carrot,Möhre
+item.ash_charcoal.desc,A product of wood combustion.,"Bleibt übrig, wenn Holz verbrennt."
+item.ash_charcoal.name,Charcoal,Holzkohle
+item.ash_cloth_linen_body.desc,A simple linen shirt. Airy and hardly warm.,"Ein schlichtes Leinenhemd. Luftig, wärmt kaum."
+item.ash_cloth_linen_body.name,Linen Shirt,Leinenhemd
+item.ash_cloth_linen_legs.desc,Simple linen trousers. Airy and hardly warm.,"Eine schlichte Leinenhose. Luftig, wärmt kaum."
+item.ash_cloth_linen_legs.name,Linen Trousers,Leinenhose
+item.ash_cloth_rope_feet.desc,For those that like to feel the deck beneath their feet and the sand between their toes.,"Für alle, die Planken unter den Füßen und Sand zwischen den Zehen spüren wollen."
+item.ash_cloth_rope_feet.name,Rope Shoes,Seilschuhe
+item.ash_cloth_rope_hands.desc,Years of not-so-honest hard work has worn away these once pristine gloves.,Jahre nicht ganz ehrlicher Arbeit haben diese Handschuhe abgewetzt.
+item.ash_cloth_rope_hands.name,Rope Gloves,Seilhandschuhe
+item.ash_cloth_rope_legs.desc,These pants are an indicator of carelessness and laziness. But they look stylish.,Diese Hose verrät Nachlässigkeit. Aber sie sieht gut aus.
+item.ash_cloth_rope_legs.name,Rope Pants,Seilhose
+item.ash_cloth_wood_head.desc,"Not too trendy hat. But head protection is more important, isn't it?","Kein schöner Hut. Aber der Kopf ist wichtiger, nicht wahr?"
+item.ash_cloth_wood_head.name,Wooden Hat,Holzhut
+item.ash_club_huge.desc,"A heavy two-handed piece of wood. Use it! If that fails, run away!","Ein schweres Holz für beide Hände. Zuschlagen, und wenn das nicht hilft: laufen."
+item.ash_club_huge.name,Huge Club,Schwere Keule
+item.ash_club_wood.desc,Simple wooden club.,Einfache Holzkeule.
+item.ash_club_wood.name,Wooden Club,Holzkeule
+item.ash_deco_carpet_001.desc,Soft and pleasant to the touch. Used to decorate your house.,Weich und angenehm. Schmückt dein Haus.
+item.ash_deco_carpet_001.name,Red Carpet,Roter Teppich
+item.ash_deco_carpet_002.desc,Soft and pleasant to the touch. Used to decorate your house.,Weich und angenehm. Schmückt dein Haus.
+item.ash_deco_carpet_002.name,Patterned Carpet,Gemusterter Teppich
+item.ash_deco_carpet_003.desc,Soft and pleasant to the touch. Used to decorate your house.,Weich und angenehm. Schmückt dein Haus.
+item.ash_deco_carpet_003.name,Old Carpet,Alter Teppich
+item.ash_deco_carpet_004.desc,Soft and pleasant to the touch. Used to decorate your house.,Weich und angenehm. Schmückt dein Haus.
+item.ash_deco_carpet_004.name,Outlandish Carpet,Fremdländischer Teppich
+item.ash_deco_carpet_005.desc,Soft and pleasant to the touch. Used to decorate your house.,Weich und angenehm. Schmückt dein Haus.
+item.ash_deco_carpet_005.name,Round Old Carpet,Runder alter Teppich
+item.ash_deco_carpet_006.desc,Soft and pleasant to the touch. Used to decorate your house.,Weich und angenehm. Schmückt dein Haus.
+item.ash_deco_carpet_006.name,Round Exquisite Carpet,Runder Prunkteppich
+item.ash_deco_carpet_007.desc,Soft and pleasant to the touch. Used to decorate your house.,Weich und angenehm. Schmückt dein Haus.
+item.ash_deco_carpet_007.name,Small Carpet,Kleiner Teppich
+item.ash_deco_picture_001.desc,Used to decorate your house.,Schmückt dein Haus.
+item.ash_deco_picture_001.name,"Painting ""Jess in the Jungle""",Gemälde „Jess im Dschungel“
+item.ash_deco_picture_002.desc,Used to decorate your house.,Schmückt dein Haus.
+item.ash_deco_picture_002.name,"Painting ""Pier""",Gemälde „Steg“
+item.ash_deco_picture_003.desc,Used to decorate your house.,Schmückt dein Haus.
+item.ash_deco_picture_003.name,"Painting ""Bloody Sunset""",Gemälde „Blutroter Abend“
+item.ash_deco_picture_004.desc,Used to decorate your house.,Schmückt dein Haus.
+item.ash_deco_picture_004.name,"Painting ""Old Camp""",Gemälde „Altes Lager“
+item.ash_deco_picture_005.desc,Used to decorate your house.,Schmückt dein Haus.
+item.ash_deco_picture_005.name,"Painting ""Island""",Gemälde „Insel“
+item.ash_deco_picture_006.desc,Used to decorate your house.,Schmückt dein Haus.
+item.ash_deco_picture_006.name,"Painting ""Dark Dungeons""",Gemälde „Finstere Verliese“
+item.ash_deco_picture_007.desc,Used to decorate your house.,Schmückt dein Haus.
+item.ash_deco_picture_007.name,"Painting ""Big Rock""",Gemälde „Großer Fels“
+item.ash_deco_picture_008.desc,Used to decorate your house.,Schmückt dein Haus.
+item.ash_deco_picture_008.name,"Painting ""CrabsBurger""",Gemälde „Krabbenschmaus“
+item.ash_deco_picture_009.desc,Used to decorate your house.,Schmückt dein Haus.
+item.ash_deco_picture_009.name,"Painting ""Night""",Gemälde „Nacht“
+item.ash_deco_picture_010.desc,Used to decorate your house.,Schmückt dein Haus.
+item.ash_deco_picture_010.name,"Painting ""Night Moon""",Gemälde „Nachtmond“
+item.ash_deco_picture_011.desc,Used to decorate your house.,Schmückt dein Haus.
+item.ash_deco_picture_011.name,"Painting ""Lonely Boat""",Gemälde „Einsames Boot“
+item.ash_deco_picture_012.desc,Used to decorate your house.,Schmückt dein Haus.
+item.ash_deco_picture_012.name,"Painting ""Free Dawn""",Gemälde „Freie Morgenröte“
+item.ash_deco_shelf_002.desc,Used to decorate your house.,Schmückt dein Haus.
+item.ash_deco_shelf_002.name,Mage's Shelf,Magierregal
+item.ash_deco_stool_001.desc,Sturdy wooden stool. Used to decorate your house.,Stabiler Holzhocker. Schmückt dein Haus.
+item.ash_deco_stool_001.name,Simple Stool,Einfacher Hocker
+item.ash_deco_stool_002.desc,Sturdy wooden stool. Used to decorate your house.,Stabiler Holzhocker. Schmückt dein Haus.
+item.ash_deco_stool_002.name,Decorated Stool,Verzierter Hocker
+item.ash_deco_stool_003.desc,Sturdy wooden stool. Used to decorate your house.,Stabiler Holzhocker. Schmückt dein Haus.
+item.ash_deco_stool_003.name,Sturdy Stool,Stabiler Hocker
+item.ash_deco_table_001.desc,Sturdy wooden table. Used to decorate your house.,Stabiler Holztisch. Schmückt dein Haus.
+item.ash_deco_table_001.name,Simple Wooden Table,Einfacher Holztisch
+item.ash_deco_table_002.desc,Sturdy wooden table. Used to decorate your house.,Stabiler Holztisch. Schmückt dein Haus.
+item.ash_deco_table_002.name,Small Wooden Table,Kleiner Holztisch
+item.ash_deco_table_003.desc,Sturdy wooden table. Used to decorate your house.,Stabiler Holztisch. Schmückt dein Haus.
+item.ash_deco_table_003.name,Covered Wooden Table,Gedeckter Holztisch
+item.ash_deco_torch_standing.desc,A torch on a small piece of wood that lights the immediate area.,"Eine Fackel auf einem Holzfuß, erhellt die nahe Umgebung."
+item.ash_deco_torch_standing.name,Standing Torch,Standfackel
+item.ash_deco_torch_wall.desc,A torch on a wood connector that lights the immediate area. Must be placed on a wall.,"Eine Fackel an einem Holzhalter, erhellt die nahe Umgebung. Gehört an eine Wand."
+item.ash_deco_torch_wall.name,Wall Torch,Wandfackel
+item.ash_farm_chickencoop.desc,Wooden chicken coop. This is where eggs turn into chickens.,Hühnerstall aus Holz. Hier werden aus Eiern Hühner.
+item.ash_farm_chickencoop.name,Chicken Coop,Hühnerstall
+item.ash_farm_fence_large_001.desc,A regular wooden fence.,Ein gewöhnlicher Holzzaun.
+item.ash_farm_fence_large_001.name,Large Fence I,Hoher Zaun I
+item.ash_farm_fence_large_002.desc,A regular wooden fence.,Ein gewöhnlicher Holzzaun.
+item.ash_farm_fence_large_002.name,Large Fence II,Hoher Zaun II
+item.ash_farm_fence_large_003.desc,A regular wooden fence.,Ein gewöhnlicher Holzzaun.
+item.ash_farm_fence_large_003.name,Large Fence III,Hoher Zaun III
+item.ash_farm_fence_short_001.desc,A regular wooden fence.,Ein gewöhnlicher Holzzaun.
+item.ash_farm_fence_short_001.name,Short Fence I,Niedriger Zaun I
+item.ash_farm_fence_short_002.desc,A regular wooden fence.,Ein gewöhnlicher Holzzaun.
+item.ash_farm_fence_short_002.name,Short Fence II,Niedriger Zaun II
+item.ash_farm_pigcoop.desc,"A place where two pigs make three pigs! No, this is not a place for cloning!",Hier werden aus zwei Schweinen drei.
+item.ash_farm_pigcoop.name,Pig Pen,Schweinekoben
+item.ash_fiber.desc,"Delicately collected strands of plant. Perfect for making thread, cloth or rope.","Sorgsam gesammelte Pflanzenfasern. Gut für Garn, Stoff oder Seil."
+item.ash_fiber.name,Fiber,Faser
+item.ash_food_fishsoup.desc,Fish cooked in the pot. Eases hunger and restores health while digesting.,"Im Topf gekochter Fisch. Lindert den Hunger und heilt, solange er verdaut wird."
+item.ash_food_fishsoup.name,Fish Soup,Fischsuppe
+item.ash_glassbottle.desc,A glass bottle. Holds 8 sips.,Eine Glasflasche. Fasst 8 Schlucke.
+item.ash_glassbottle.name,Glass Bottle,Glasflasche
+item.ash_handle_wood.desc,A carved handle for copper-tier tools.,Ein geschnitzter Griff für Kupferwerkzeuge.
+item.ash_handle_wood.name,Wooden Handle,Holzgriff
+item.ash_hatchet_stone.desc,A sharp stone hatchet for harvesting wood from trees.,Ein scharfes Steinbeil zum Holzschlagen.
+item.ash_hatchet_stone.name,Stone Hatchet,Steinbeil
+item.ash_knife.desc,A sharpened stone on a wooden handle. For butchering hunted animals.,Ein geschärfter Stein an einem Holzgriff. Zum Zerlegen erlegter Tiere.
+item.ash_knife.name,Knife,Messer
+item.ash_linen.desc,Coarse linen woven from plant fiber.,"Grobes Leinen, aus Pflanzenfaser gewebt."
+item.ash_linen.name,Linen,Leinen
+item.ash_mallet.desc,Sturdy wooden mallet. Used for repairing and improving buildings.,Stabiler Holzhammer. Repariert und verbessert Bauten.
+item.ash_mallet.name,Mallet,Holzhammer
+item.ash_pickaxe_stone.desc,"A large stone pickaxe for mining stone, flint, ore and more.","Eine große Steinspitzhacke für Stein, Feuerstein, Erz und mehr."
+item.ash_pickaxe_stone.name,Stone Pickaxe,Steinspitzhacke
+item.ash_plank.desc,Very valuable building resource. This one is made of wood.,Wertvolles Baumaterial aus Holz.
+item.ash_plank.name,Plank,Brett
+item.ash_seeds_carrot.name,Carrot Seeds,Möhrensamen
+item.ash_sharpstone.desc,A sharp stone for harvesting resources.,Ein scharfer Stein zum Sammeln von Rohstoffen.
+item.ash_sharpstone.name,Sharp Stone,Scharfer Stein
+item.ash_shovel_stone.desc,"Stone shovel. To get clay and worms for fishing, dig grass. To get sand, dig sand.","Steinschaufel. Grab im Gras nach Lehm und Würmern zum Angeln, im Sand nach Sand."
+item.ash_shovel_stone.name,Stone Shovel,Steinschaufel
+item.ash_spear_wood.desc,Simple wooden spear. An easily made melee weapon.,Einfacher Holzspeer. Eine leicht gemachte Nahkampfwaffe.
+item.ash_spear_wood.name,Wooden Spear,Holzspeer
+item.ash_stick.desc,"A straight, dry branch from the bushes. For tool handles, torches and making fire.","Ein gerader, trockener Ast aus dem Gebüsch. Für Werkzeuggriffe, Fackeln und zum Feuermachen."
+item.ash_stick.name,Stick,Stock
+item.ash_stone.desc,Simple stone. Heavy and sturdy.,Einfacher Stein. Schwer und fest.
+item.ash_stone.name,Stone,Stein
+item.ash_straw.desc,Bundled dry stalks. Thatches roofs and burns well.,Gebündelte trockene Halme. Deckt Dächer und brennt gut.
+item.ash_straw.name,Straw,Stroh
+item.ash_torch.desc,Your best friend in the dark. Handmade. Gives light.,"Dein bester Freund im Dunkeln. Von Hand gemacht, spendet Licht."
+item.ash_torch.name,Torch,Fackel
+item.ash_water_boiled.desc,"Water boiled in the pot, served in a cup. Quenches thirst without making you sick.","Im Topf abgekochtes Wasser, im Becher. Löscht den Durst, ohne krank zu machen."
+item.ash_water_boiled.name,Boiled Water,Abgekochtes Wasser
+item.ash_waterskin.desc,A leather skin for water. Holds 3 sips and slowly leaks.,Ein Lederschlauch für Wasser. Fasst 3 Schlucke und leckt langsam.
+item.ash_waterskin.name,Waterskin,Wasserschlauch
+item.ash_wood.desc,Strong and reliable part of a tree. Used in crafting. This one is an excellent fuel.,Festes Holz vom Baum. Zum Herstellen und ein guter Brennstoff.
+item.ash_wood.name,Wood,Holz
+item.bed.desc,A placeable item used to set your respawn point.,Hier wachst du nach dem Tod wieder auf.
+item.bed.name,Bed,Bett
+item.campfire.desc,A placeable fire source used for cooking and warmth.,Eine Feuerstelle zum Kochen und Wärmen.
+item.campfire.name,Campfire,Lagerfeuer
+item.candle.desc,A small light source for indoor illumination.,Ein kleines Licht für drinnen.
+item.candle.name,Candle,Kerze
+item.carpet.desc,A decorative floor covering to personalize your base.,"Ein Teppich, der dein Lager wohnlich macht."
+item.carpet.name,Carpet,Teppich
+item.chickencoop.desc,A structure used to raise chickens for food.,Hier ziehst du Hühner auf.
+item.chickencoop.name,Chicken Coop,Hühnerstall
+item.codelock.desc,An electronic lock secured by a passcode for doors and chests.,Ein Schloss mit Zahlencode für Türen und Kisten.
+item.codelock.name,Codelock,Codeschloss
+item.doorframe.desc,Modular wooden door frame.,Holz-Türrahmen.
+item.doorframe.name,Wooden Door Frame,Holz-Türrahmen
+item.floor.desc,Modular wooden floor.,Holzboden.
+item.floor.name,Wooden Floor,Holzboden
+item.floorangled.desc,Modular wooden angled floor.,Holz-Schrägboden.
+item.floorangled.name,Wooden Angled Floor,Holz-Schrägboden
+item.foundation.desc,Modular wooden foundation.,Holzfundament.
+item.foundation.name,Wooden Foundation,Holzfundament
+item.foundationangled.desc,Modular wooden angled foundation.,Holz-Schrägfundament.
+item.foundationangled.name,Wooden Angled Foundation,Holz-Schrägfundament
+item.metalscrap.desc,Recycled metal used in advanced crafting.,Altes Metall für bessere Arbeiten.
+item.metalscrap.name,Scrap Metal,Altmetall
+item.nails.desc,Essential fasteners used in construction and crafting.,Unentbehrlich zum Bauen und Herstellen.
+item.nails.name,Nails,Nägel
+item.planter.desc,A large farming container for growing crops.,Ein großes Beet für Feldfrüchte.
+item.planter.name,Planter,Pflanzkasten
+item.roof.desc,Modular wooden roof.,Holzdach.
+item.roof.name,Wooden Roof,Holzdach
+item.smallplanter.desc,A compact planter for limited crop growth.,Ein kleines Beet für wenige Pflanzen.
+item.smallplanter.name,Small Planter,Kleiner Pflanzkasten
+item.smallwoodentable.desc,A compact decorative wooden table.,Ein kleiner Holztisch.
+item.smallwoodentable.name,Small Wooden Table,Kleiner Holztisch
+item.stairs.desc,Modular wooden stairs.,Holztreppe.
+item.stairs.name,Stairs,Treppe
+item.stairscurved.desc,Modular wooden curved stairs.,Holz-Wendeltreppe.
+item.stairscurved.name,Curved Stairs,Wendeltreppe
+item.statictorch.desc,A placeable light source that illuminates surrounding areas.,"Ein Licht, das die Umgebung erhellt."
+item.statictorch.name,Static Torch Stick,Fackelstab
+item.stonedoorframe.desc,Modular stone door frame.,Stein-Türrahmen.
+item.stonedoorframe.name,Stone Door Frame,Stein-Türrahmen
+item.stonefloor.desc,Modular stone floor.,Steinboden.
+item.stonefloor.name,Stone Floor,Steinboden
+item.stonefloorangled.desc,Modular stone angled floor.,Stein-Schrägboden.
+item.stonefloorangled.name,Stone Angled Floor,Stein-Schrägboden
+item.stonefoundation.desc,Modular stone foundation.,Steinfundament.
+item.stonefoundation.name,Stone Foundation,Steinfundament
+item.stonefoundationangled.desc,Modular stone angled foundation.,Stein-Schrägfundament.
+item.stonefoundationangled.name,Stone Angled Foundation,Stein-Schrägfundament
+item.stonehalfwall.desc,Modular stone wall.,Steinwand.
+item.stonehalfwall.name,Stone Half Wall,Stein-Halbwand
+item.stonestairs.desc,Modular stone stairs.,Steintreppe.
+item.stonestairs.name,Stone Stairs,Steintreppe
+item.stonestairscurved.desc,Modular stone curved stairs.,Stein-Wendeltreppe.
+item.stonestairscurved.name,Curved Stone Stairs,Stein-Wendeltreppe
+item.stonewall.desc,Modular stone wall.,Steinwand.
+item.stonewall.name,Stone Wall,Steinwand
+item.stonewalledge.desc,Modular stone wall edge.,Stein-Wandkante.
+item.stonewalledge.name,Stone Wall Edge,Stein-Wandkante
+item.stonewindowframe.desc,Modular stone window frame.,Stein-Fensterrahmen.
+item.stonewindowframe.name,Stone Window Frame,Stein-Fensterrahmen
+item.storagechest.desc,A secure container for storing valuable items.,Ein sicherer Behälter für Wertvolles.
+item.storagechest.name,Storage Chest,Truhe
+item.walledge.desc,Modular wooden wall edge.,Holz-Wandkante.
+item.walledge.name,Wooden Wall Edge,Holz-Wandkante
+item.walltorch.desc,A mountable torch providing steady wall-mounted light.,"Eine Fackel für die Wand, gibt stetiges Licht."
+item.walltorch.name,Wall Torch,Wandfackel
+item.window.desc,Modular wooden window.,Holzfenster.
+item.window.name,Wooden Window,Holzfenster
+item.windowframe.desc,Modular wooden window frame.,Holz-Fensterrahmen.
+item.windowframe.name,Wooden Window Frame,Holz-Fensterrahmen
+item.woodenchair.desc,A simple decorative seating item.,Eine schlichte Sitzgelegenheit.
+item.woodenchair.name,Wooden Chair,Holzstuhl
+item.woodengate.desc,A large wooden gate for base entry.,Ein großes Holztor als Zugang zum Lager.
+item.woodengate.name,Wooden Gate,Holztor
+item.woodenhalfwall.desc,Modular stone wall.,Steinwand.
+item.woodenhalfwall.name,Wooden Half Wall,Holz-Halbwand
+item.woodentable.desc,A wooden furniture piece for base decoration.,Ein Möbelstück aus Holz für dein Lager.
+item.woodentable.name,Wooden Table,Holztisch
+item.woodenwall.desc,Modular wooden wall.,Holzwand.
+item.woodenwall.name,Wooden Wall,Holzwand
+item.woodenwallpillars.desc,Structural supports for wooden walls.,Stützen für Holzwände.
+item.woodenwallpillars.name,Wooden Wall Pillars,Holz-Wandpfeiler
+item.workbench.desc,A crafting station used to create advanced equipment.,Eine Werkstatt für bessere Ausrüstung.
+item.workbench.name,Crafting Workbench,Werkbank
+key.continue,Continue,Weiter
+key.use,Use,Benutzen
+keys.crouch,Crouch,Ducken
+keys.ctrl_or_c,Ctrl or C,Strg oder C
+keys.e,E,E
+keys.j,J,J
+keys.jump,Jump,Springen
+keys.k,K,K
+keys.l,L,L
+keys.m,M,M
+keys.move,Move,Laufen
+keys.p,P,P
+keys.shift,Shift,Shift
+keys.space,Space,Leertaste
+keys.sprint,Sprint,Sprinten
+keys.tab,Tab,Tab
+keys.w_a_s_d,W A S D,W A S D
+lobby.code,Code {0},Code {0}
+lobby.departing,Departing in {0},Aufbruch in {0}
+lobby.hosts_camp,Host's camp,Lager des Gastgebers
+lobby.kick_ask,Remove “{0}” from the camp?,„{0}“ aus dem Lager entfernen?
+lobby.not_ready_yet,not ready yet,noch nicht bereit
+lobby.own_world,Own world,Eigene Welt
+lobby.you_are_ready,you are ready,du bist bereit
+map.a_bed_you_wake_here,A bed: you wake here after death.,Ein Bett: Hier wachst du nach dem Tod wieder auf.
+map.a_place_with_a_crest,"A place with a crest. Shelter, trade or danger.","Ein Ort mit Wappen. Hier gibt es Schutz, Handel oder Gefahr."
+map.a_player_from_your_group,A player from your group.,Ein Mitspieler aus deiner Gruppe.
+map.close_map,Close map,Karte schließen
+map.enemy_camp,Enemy camp,Lager der Feinde
+map.nothing_selected,Nothing selected,Nichts gewählt
+map.wheel_zoom_drag_move_double,Wheel: zoom · Drag: move · Double-click: marker,Rad: zoomen · Ziehen: verschieben · Doppelklick: Marker
+map.you_last_died_here_your,You last died here. Your belongings are still there.,Hier bist du zuletzt gestorben. Deine Sachen liegen noch dort.
+map.your_own_marker_it_stays,Your own marker. It stays after saving.,Dein eigener Marker. Er bleibt nach dem Speichern erhalten.
+me.back,Back,Zurück
+me.choose,Select,Wählen
+me.free,Free slot,Platz frei
+me.journal,Journal,Tagebuch
+me.load,Load,Laden
+me.main_ask,Back to the main menu?,Zurück ins Hauptmenü?
+me.mainmenu,Main menu,Hauptmenü
+me.map,Map,Karte
+me.new,New game,Neues Spiel
+me.nosave,no saved game,kein Spielstand
+me.onlyhost,host only,nur der Host
+me.quit,Quit,Beenden
+me.quit_ask,Quit the game?,Das Spiel beenden?
+me.running,Game keeps running,Spiel läuft weiter
+me.save,Save,Speichern
+me.subtitle,Working title · Slice 0.1,Arbeitstitel · Slice 0.1
+me.version,Slice 0.1 · Unreal Engine 5.8,Slice 0.1 · Unreal Engine 5.8
+opt.de,Deutsch,Deutsch
+opt.en,English,English
+opt.full,Full,Voll
+opt.high,High,Hoch
+opt.large,Large,Groß
+opt.low,Low,Niedrig
+opt.off,Off,Aus
+opt.on,On,An
+opt.slim,Slim,Schlank
+opt.small,Small,Klein
+pause.at_the_chest,At the chest,An der Kiste
+pause.confirm,Confirm,Bestätigen
+pause.group_1_of_4,Group · 1 of 4,Gruppe · 1 von 4
+pause.group_count,Group · {0} of 4,Gruppe · {0} von 4
+pause.host_in_game,Host · in game,Host · im Spiel
+pause.in_game,in game,im Spiel
+pause.invite_a_friend,Invite a friend,Freund einladen
+pause.movement_and_jumping,Movement and jumping,Laufen und Springen
+pause.only_in_a_bed_or,only in a bed or in the village,nur im Bett oder im Dorf
+pause.open_windows,Open windows,Fenster öffnen
+pause.row_host,Host · {0},Host · {0}
+pause.saved_at,saved · {0},gespeichert · {0}
+pause.split_and_drop,Split and drop,Teilen und Ablegen
+pause.this_ends_the_world_for,This ends the world for all players.,Die Welt endet damit für alle Mitspieler.
+pause.use_and_menu,Use and menu,Benutzen und Menü
+pause.windows_and_keys,Windows and keys,Fenster und Tasten
+pause.you_leave_the_world_the,You leave the world; the others play on.,Du verlässt die Welt; die anderen spielen weiter.
+save.delete,Delete,Löschen
+save.delete_this_save,Delete this save?,Diesen Spielstand löschen?
+save.off,Off,aus
+save.saves,Saves,Spielstände
+save.test_world,Test world,Testwelt
+set.compass,Compass,Kompass
+set.density,HUD density,HUD-Dichte
+set.dmgnum,Damage numbers,Schadenszahlen
+set.hints,Beginner hints,Hinweise für Einsteiger
+set.lang,Language,Sprache
+set.numbers,Numbers on bars,Zahlen an den Leisten
+set.subtitles,Subtitles,Untertitel
+set.tab_game,Game,Spiel
+set.textsize,Text size,Textgröße
+settings.about,About,Über
+settings.about_ash,About Ash,Über Ash
+settings.accuracy_of_light_on_surfaces,Accuracy of light on surfaces.,Genauigkeit von Licht auf Oberflächen.
+settings.aim_sensitivity,Aim sensitivity,Empfindlichkeit beim Zielen
+settings.always,Always,Immer
+settings.anti_aliasing,Anti-aliasing,Kantenglättung
+settings.ash,Ash,Ash
+settings.attributions_cc_by_4_0,Attributions (CC BY 4.0),Namensnennungen (CC BY 4.0)
+settings.autosave_host_only,Autosave (host only),Autospeichern (nur Host)
+settings.blows_footsteps_tools,"Blows, footsteps, tools.","Schläge, Schritte, Werkzeuge."
+settings.borderless_window,Borderless window,Randloses Fenster
+settings.camera,Camera,Kamera
+settings.camera_shake,Camera shake,Kamerawackeln
+settings.camera_shake_on_hits_jumps,"Camera shake on hits, jumps and landings.","Wackeln der Kamera bei Treffern, Sprüngen und Landungen."
+settings.camera_sway,Camera sway,Kameraschwanken
+settings.chat,Chat,Chat
+settings.colour_blind_mode,Colour-blind mode,Farbenblind-Modus
+settings.coming_later,Coming later.,Kommt später.
+settings.compass_at_the_top_edge,"Compass at the top edge with camp, players and objectives.","Kompass am oberen Rand mit Lager, Mitspielern und Zielen."
+settings.default,Default: {0},Standard: {0}
+settings.density_and_range_of_grass,Density and range of grass and bushes.,Dichte und Reichweite von Gras und Büschen.
+settings.description,Description,Erklärung
+settings.diamonds_when_needed,Diamonds when needed,Rauten bei Bedarf
+settings.diamonds_when_needed_the_seal,Diamonds when needed: the seal glows only in danger. Always: the diamonds stay visible.,Rauten bei Bedarf: das Siegel glimmt erst bei Gefahr. Immer: die Rauten bleiben sichtbar.
+settings.display,Display,Bildschirm
+settings.effects,Effects,Effekte
+settings.epic,Epic,Episch
+settings.field_of_view_behind_the,"Field of view behind the character, in degrees.","Wie weit die Kamera hinter der Figur sieht, in Grad."
+settings.field_of_view_in_first,"Field of view in first person, in degrees.","Wie weit du in der Ich-Sicht siehst, in Grad."
+settings.fire_sparks_dust_and_other,"Fire, sparks, dust and other particles.","Feuer, Funken, Staub und andere Teilchen."
+settings.first_person_field_of_view,First-person field of view,Sichtfeld Ich-Sicht
+settings.fonts,Fonts,Schriften
+settings.frame_rate,Frame rate,Bildrate
+settings.fullscreen,Fullscreen,Vollbild
+settings.fullscreen_window_or_borderless_window,"Fullscreen, window or borderless window at screen size. Takes effect immediately.","Vollbild, eigenes Fenster oder randloses Fenster in Bildschirmgröße. Wirkt sofort."
+settings.game_resolution_in_pixels_takes,Game resolution in pixels. Takes effect immediately.,Bildpunkte des Spiels. Wirkt sofort.
+settings.global_illumination_lumen,Global illumination (Lumen),Globale Beleuchtung (Lumen)
+settings.health_display,Health display,Lebensanzeige
+settings.hover_over_a_row_a,Hover over a row; a click changes the value.,Mit der Maus über eine Zeile fahren; ein Klick ändert den Wert.
+settings.how_far_objects_and_shadows,How far objects and shadows are drawn in the distance.,Wie weit Dinge und Schatten in der Ferne gezeichnet werden.
+settings.how_fast_the_camera_turns,How fast the camera turns with the mouse.,Wie schnell sich die Kamera mit der Maus dreht.
+settings.how_fast_the_camera_turns_2,How fast the camera turns while aiming.,Wie schnell sich die Kamera beim Zielen dreht.
+settings.how_long_a_day_lasts,How long a day lasts in the world.,Wie lange ein Tag in der Welt dauert.
+settings.how_much_the_camera_shakes,How much the camera shakes when moving and on hits.,Wie stark die Kamera beim Laufen und bei Treffern wackelt.
+settings.how_much_the_hud_shows,How much the HUD shows. Slim hides bars while they have nothing to report.,"Wie viel die Anzeige im Spiel zeigt. Schlank blendet Leisten aus, solange sie nichts melden."
+settings.how_often_the_host_makes,How often the host makes an extra backup. The world saves continuously anyway.,Wie oft der Gastgeber die Welt zusätzlich sichert. Die Welt speichert ohnehin laufend.
+settings.hud,HUD,Anzeige im Spiel
+settings.image_effects_such_as_blur,"Image effects such as blur, bloom and colour grading.","Bildeffekte wie Unschärfe, Leuchten und Farbstimmung."
+settings.interface,Interface,Oberfläche
+settings.interface_language_takes_effect_after,Interface language. Takes effect after a restart.,Sprache der Oberfläche. Wirkt nach einem Neustart.
+settings.keys,Keys,Tasten
+settings.light_bouncing_off_walls_and,Light bouncing off walls and floor. Off saves a lot of performance; interiors get darker.,"Licht, das von Wänden und Boden zurückstrahlt. Aus spart viel Leistung, Innenräume werden dunkler."
+settings.lighting,Lighting,Beleuchtung
+settings.master,Master,Gesamt
+settings.matches_the_frame_rate_to,Matches the frame rate to the display and prevents tearing. Takes effect immediately.,Gleicht die Bildrate an den Bildschirm an und verhindert Risse im Bild. Wirkt sofort.
+settings.maximum_frames_per_second_takes,Maximum frames per second. Takes effect immediately.,Höchstzahl der Bilder je Sekunde. Wirkt sofort.
+settings.maximum_number_of_players_in,Maximum number of players in the world.,Wie viele Spieler die Welt höchstens hat.
+settings.minimap,Minimap,Minikarte
+settings.more_content,More content,Weitere Inhalte
+settings.motion,Motion,Bewegung
+settings.mouse,Mouse,Maus
+settings.mouse_sensitivity,Mouse sensitivity,Mausempfindlichkeit
+settings.music,Music,Musik
+settings.music_volume,Music volume.,Lautstärke der Musik.
+settings.numbers_above_enemies_you_hit,Numbers above enemies you hit.,Zahlen über getroffenen Gegnern.
+settings.on_only_steam_friends_can,On: only Steam friends can see and join the world.,An: nur Steam-Freunde sehen und betreten die Welt.
+settings.post_processing,Post-processing,Nachbearbeitung
+settings.proximity_chat,Proximity chat,Nahbereichs-Chat
+settings.quality,Quality,Qualität
+settings.readability,Readability,Lesbarkeit
+settings.reduced,Reduced,Reduziert
+settings.resolution,Resolution,Auflösung
+settings.same_setting_as_under_game,Same setting as under Game.,Gleiche Einstellung wie unter Spiel.
+settings.saved_takes_effect_in_game,Saved; takes effect in game with the HUD rework.,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.
+settings.shading,Shading,Schattierung
+settings.shadows,Shadows,Schatten
+settings.sharpness_and_range_of_shadows,Sharpness and range of shadows.,Schärfe und Reichweite der Schatten.
+settings.short_hints_the_first_time,"Short hints the first time, e.g. at stations.","Kurze Hinweise beim ersten Mal, z. B. an Stationen."
+settings.show_frame_rate,Show frame rate,Bildrate anzeigen
+settings.shows_frames_per_second_in,Shows frames per second in a corner.,Zeigt die Bilder je Sekunde in einer Ecke.
+settings.shows_values_like_86_100,Shows values like 86 / 100 next to health and stamina.,Zeigt Werte wie 86 / 100 neben Leben und Ausdauer.
+settings.size_of_text_in_windows,Size of text in windows and the HUD.,Größe der Schrift in Fenstern und Anzeigen.
+settings.size_of_the_subtitles,Size of the subtitles.,Größe der Untertitel.
+settings.small_map_at_the_edge,Small map at the edge of the screen.,Kleine Karte am Bildschirmrand.
+settings.smooths_jagged_edges,Smooths jagged edges.,Glättet treppige Kanten.
+settings.spoken_lines,Spoken lines.,Gesprochene Texte.
+settings.subtitle_size,Subtitle size,Untertitelgröße
+settings.subtitles_for_voices_and_conversations,Subtitles for voices and conversations.,Untertitel für Stimmen und Gespräche.
+settings.surface_sharpness_higher_needs_more,Surface sharpness. Higher needs more video memory.,Schärfe der Oberflächen. Höher braucht mehr Grafikspeicher.
+settings.takes_effect_immediately,Takes effect immediately.,Wirkt sofort.
+settings.text_chat_in_game,Text chat in game.,Textchat im Spiel.
+settings.textures,Textures,Texturen
+settings.third_person_field_of_view,Third-person field of view,Sichtfeld Dritte Person
+settings.unlimited,Unlimited,Unbegrenzt
+settings.vegetation,Vegetation,Vegetation
+settings.view_distance,View distance,Sichtweite
+settings.voices,Voices,Stimmen
+settings.voices_of_players_near_you,Voices of players near you.,Sprache der Mitspieler in deiner Nähe.
+settings.volume,Volume,Lautstärke
+settings.volume_of_all_sounds,Volume of all sounds.,Lautstärke aller Klänge.
+settings.vsync,VSync,VSync
+settings.who_worked_on_ash_and,"Who worked on Ash and under which licences its models, music and fonts are used. The list is read-only; Esc goes back.","Wer an Ash mitgewirkt hat und unter welcher Lizenz Modelle, Musik und Schriften stehen. Die Liste ist nur zum Lesen; Esc führt zurück."
+settings.wind_animals_water_and_other,"Wind, animals, water and other sounds of the world.","Wind, Tiere, Wasser und andere Klänge der Welt."
+settings.window,Window,Fenster
+settings.window_mode,Window mode,Fenstermodus
+settings.world,World,Welt
+shop.amount_each,{0} · each {1},{0} · je {1}
+shop.coins_after,Your coins after: {0},Deine Münzen danach: {0}
+shop.complete_trade,Complete trade,Handel abschließen
+shop.price_coins,{price} coins,{price} Münzen
+shop.price_coins_2,−{price} coins,−{price} Münzen
+shop.total,Total: {0} coins,Summe: {0} Münzen
+shop.trader_place,{0} · buys and sells,{0} · kauft und verkauft
+shop.waystation_buys_and_sells,Waystation · buys and sells,Wegstation · kauft und verkauft
+shop.weight,Weight {0} / {1} kg,Gewicht {0} / {1} kg
+shop.weight_kg,Weight – / – kg,Gewicht – / – kg
+shop.you_dont_have_enough_coins,You don't have enough coins for that.,Dafür reichen deine Münzen nicht.
+tip.at_a_chest_t_takes,"At a chest, T takes everything out and Shift+G puts everything in.","An der Kiste nimmt T alles heraus, Shift+G legt alles hinein."
+tip.hold_e_to_speak_to,Hold E to speak to a trader.,E gedrückt halten spricht einen Händler an.
+tip.in_every_window_q_and,"In every window, Q and E switch tabs.",In jedem Fenster wechselst du die Reiter mit Q und E.
+tip.invite_friends_via_steam_from,Invite friends via Steam from the pause menu with Tab.,Freunde lädst du in der Pause mit Tab über Steam ein.
+tip.only_the_host_saves_the,Only the host saves. The world keeps saving itself.,Nur der Gastgeber speichert. Die Welt sichert sich laufend selbst.
+tip.repair_tools_and_weapons_at,"Repair tools and weapons at the workbench, anvil or tailor's bench.","Werkzeuge und Waffen reparierst du an Werkbank, Amboss oder Schneiderbank."
+tip.split_stacks_by_dragging_with,Split stacks by dragging with Shift or Alt.,Stapel teilst du mit Shift- oder Alt-Ziehen.
+tip.you_can_build_within_reach,You can build within reach of your own flag. Bedroll and campfire work anywhere.,Bauen geht im Umkreis deiner eigenen Fahne. Schlafrolle und Lagerfeuer gehen überall.
+ui.and_professions,and professions,und Berufe
+ui.back,Back,zurück
+ui.backpack_full_only_part_picked,"Backpack full, only part picked up","Rucksack voll, nur ein Teil aufgenommen"
+ui.cannot_craft,Cannot craft,Herstellen nicht möglich
+ui.cannot_drop,Cannot drop,Ablegen nicht möglich
+ui.cannot_trade,Cannot trade,Handel nicht möglich
+ui.click_a_point_on_the,Click a point on the map.,Klicke auf einen Punkt der Karte.
+ui.click_a_ware_to_put,Click a ware to put it in the basket; click it in the basket to take it out.,"Klick auf eine Ware legt sie in den Korb, Klick im Korb nimmt sie heraus."
+ui.click_or_drag_a_ware,Click or drag a ware into the basket; drag it out to remove it. − and + change the amount.,"Klick oder Ziehen legt eine Ware in den Korb, Ziehen aus dem Korb nimmt sie heraus. − und + ändern die Anzahl."
+ui.codes_arrive_with_the_steam,Codes arrive with the Steam connection. Until then: invite via Steam.,Codes kommen mit der Steam-Anbindung. Bis dahin: Einladung über Steam.
+ui.in_camp,in camp,im Lager
+ui.no_save_yet,No save yet.,Noch kein Spielstand.
+ui.only,only,nur
+ui.password_if_the_world_has,"Password, if the world has one","Passwort, falls die Welt eins hat"
+ui.proving_grounds,Proving grounds,Testgelände
+ui.saving_only_in_game_host,"Saving only in game, host only","Speichern nur im Spiel, nur der Host"
+ui.shop_camera,Shop camera,Laden-Kamera
+ui.something_is_still_in_the,"Something is still in the armour piece, or the backpack is full.","Im Rüstungsteil liegt noch etwas, oder der Rucksack ist voll."
+ui.start_loads_your_latest_save,"Start loads your latest save; without one, a new world begins.",Start nimmt deinen neuesten Spielstand; ohne Spielstand beginnt eine neue Welt.
+ui.the_host_gives_you_the,The host gives you the code; it is shown at the top right of their camp.,Den Code nennt dir der Gastgeber; er steht in seinem Lager oben rechts.
+ui.total_0_coins,Total: 0 coins,Summe: 0 Münzen
+ui.trading_with,Trading with,Handeln mit
+ui.world_name,World name,Name der Welt
+ui.world_settings,World settings,Welt-Einstellungen
+ui.your_coins_after,Your coins after: –,Deine Münzen danach: –
+ui.your_steam_friends_are_in,"Your Steam friends are in the Steam overlay. If someone is playing Ash, join them there with “Join Game”; accept invitations to you there.","Deine Steam-Freunde siehst du im Steam-Overlay. Spielt jemand Ash, trittst du dort mit „Spiel beitreten“ bei; Einladungen an dich nimmst du dort an."
+ui.your_world_runs_as_a,Your world runs as a Steam session for up to four players. Friends join via Steam or through your invitation.,Deine Welt läuft als Steam-Sitzung für bis zu vier Spieler. Freunde treten über Steam bei oder kommen über deine Einladung.
+w2.trade_role,Trader,Händler
+win.pause,Pause,Pause
+win.skills,Skills,Fertigkeiten
