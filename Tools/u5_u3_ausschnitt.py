@@ -5,7 +5,7 @@ import sys
 from PIL import Image
 
 QA = "H:/ASH/Saved/qa/u5"
-B, H = 1200, 960
+B, H = 1600, 1280
 punkte = json.load(open(f"{QA}/u3_07_gast.json", encoding="utf-8"))
 for p in punkte:
     quelle = f"{QA}/u3_07_gast_{p['name']}_voll.png"

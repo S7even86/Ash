@@ -52,7 +52,8 @@ def spieler_name(ch):
 def check(ch):
     errs, info = [], []
     body = komp(ch, "BodyMesh")
-    mesh = komp(ch, "Mesh")
+    mesh = komp(ch, "Mesh") or next((c for c in ch.get_components_by_class(unreal.SkeletalMeshComponent)
+                                    if c.get_skeletal_mesh_asset() and "Manny" in c.get_skeletal_mesh_asset().get_name()), None)   # Träger (fremde Figur: anderer Name, 10.11.)
     boden = ch.get_actor_location().z - ch.capsule_component.get_scaled_capsule_half_height()
     if body is None or body.get_skeletal_mesh_asset() is None:
         return ["BodyMesh ohne Modell (Metahuman-Zweig nicht aktiv?)"], info
@@ -74,6 +75,16 @@ def check(ch):
             errs.append("Träger nicht auf Always Tick Pose / Forced LOD 1 (Schritt 2)")
     grooms = ch.get_components_by_class(unreal.GroomComponent)
     info.append(f"Gesicht={'ja' if gesicht(ch) else 'nein'} Grooms={len(grooms)}")
+    if not ch.is_locally_controlled():                     # 10.11.: Wirt beim Gast kahl und in A-Pose → Zustand der fremden Figur mitschreiben
+        anim = body.get_editor_property("anim_class")
+        info.append(f"fremd: ABP={anim.get_name() if anim else None} Träger-Tick={str(mesh.get_editor_property('visibility_based_anim_tick_option')).split('.')[-1] if mesh else None} "
+                    f"Träger-ABP={(mesh.get_editor_property('anim_class').get_name() if mesh and mesh.get_editor_property('anim_class') else None)} "
+                    f"Träger spielt={mesh.is_playing() if mesh else None} Grooms sichtbar={[ (g.is_visible(), g.get_editor_property('render_in_main_pass'), g.get_editor_property('binding_asset') is not None, g.get_material(0).get_name() if g.get_material(0) else None) for g in grooms]} "
+                    f"Gesicht sichtbar={gesicht(ch).is_visible() if gesicht(ch) else None} Leader-Gesicht={(gesicht(ch).get_editor_property('leader_pose_component').get_name() if gesicht(ch) and gesicht(ch).get_editor_property('leader_pose_component') else None)} "
+                    f"Gesicht ForcedLOD={gesicht(ch).get_editor_property('forced_lod_model') if gesicht(ch) else None} Gesicht-ABP={(gesicht(ch).get_editor_property('anim_class').get_name() if gesicht(ch) and gesicht(ch).get_editor_property('anim_class') else None)} "
+                    f"Groom-Eltern={[ (g.get_attach_parent().get_name() if g.get_attach_parent() else None, round((g.get_world_location() - body.get_socket_location('head')).length(), 0)) for g in grooms]} "
+                    f"Gesicht–Kopf={round((gesicht(ch).get_world_location() - body.get_socket_location('head')).length(), 0) if gesicht(ch) else None} Gesicht-Tick={str(gesicht(ch).get_editor_property('visibility_based_anim_tick_option')).split('.')[-1] if gesicht(ch) else None} "
+                    f"Gesicht-Kopfknochen={round(gesicht(ch).get_socket_location('head').z - boden, 0) if gesicht(ch) else None}")
     if gesicht(ch) is None:
         errs.append("kein Gesicht")
     for t in ("Torso", "Bottom", "Feet", "Head", "Vest", "Mask"):
@@ -92,13 +103,15 @@ def koop_aussehen(welten):
         print(f"{TAG} Hinweis: nur eine Welt, Koop-Prüfung 7a übersprungen")
         return []
     texte = {}
-    for w in welten:
+    for wi, w in enumerate(welten):                      # Welten heißen gleich (L_AshTests) → Index als Schlüssel (10.11.)
         for ch in unreal.GameplayStatics.get_all_actors_of_class(w, cls):
             comp = komp(ch, "BP_PlayerComponent")
             if comp is None:
                 continue
             daten = comp.get_editor_property("Customization Data")
-            texte.setdefault(spieler_name(ch), {})[w.get_name()[:14]] = daten.export_text() if hasattr(daten, "export_text") else str(daten)
+            # Rolle statt Spielername (Namen weichen je PIE-Fenster ab, 10.11.): Wirt = in Welt 0 eigen, Gast = in Welt 0 fremd
+            rolle = ("Wirt" if ch.is_locally_controlled() else "Gast") if wi == 0 else ("Gast" if ch.is_locally_controlled() else "Wirt")
+            texte.setdefault(rolle, {})[f"Welt{wi}"] = daten.export_text() if hasattr(daten, "export_text") else str(daten)
     errs = []
     for name, je_welt in texte.items():
         werte = set(je_welt.values())
@@ -263,7 +276,7 @@ def griff_tick(welten):
     return False
 
 
-ANSICHTEN = (("vorn", 0.0), ("seite", 90.0))   # Winkel zur Blickrichtung des Wirts
+ANSICHTEN = (("vorn", 0.0), ("seite", 90.0), ("fuesse", 90.0))   # Winkel zur Blickrichtung des Wirts; „fuesse“: Blick auf den Boden am Wirt (Diagnose 10.11.: Haar am Fuß?)
 
 
 def gast_start(welten):
@@ -293,27 +306,50 @@ def gast_tick(welten):
     dt = st["t"] - g["t"]
     if g.get("gesetzt") != g["i"]:
         g["gesetzt"] = g["i"]
-        wirt = g["wirt_srv"]
-        richtung = wirt.get_actor_forward_vector().rotate_angle_axis(winkel, unreal.Vector(0.0, 0.0, 1.0))
-        ziel = wirt.get_actor_location() + richtung * 130.0
-        g["gast_srv"].set_actor_location(ziel, False, True)          # Server setzt den Gast → repliziert zum Gast
+        gast, wirt = g["gast_srv"], g["wirt_srv"]
+        # Der Wirt lässt sich im Stand nicht drehen (UMPS richtet nach Bewegung aus) → ihn so stellen, dass seine Blickrichtung F zum Gast zeigt:
+        # P = Gast − F·300 (0° = von vorn), seitlich: um 90° um den Gast gedreht. Abstand 3 m: aus 1,3 m zeigt die fremde Figur kein Haar (LOD, 10.11.).
+        F = wirt.get_actor_forward_vector()
+        richtung = (-F).rotate_angle_axis(winkel, unreal.Vector(0.0, 0.0, 1.0))
+        ziel = gast.get_actor_location() + richtung * 300.0
+        wirt.set_actor_location(ziel, False, True)
         kopf = komp(g["wirt_gast"], "BodyMesh").get_socket_location("head")
         rot = unreal.MathLibrary.find_look_at_rotation(ziel + unreal.Vector(0.0, 0.0, 60.0), kopf)
         pc = unreal.GameplayStatics.get_player_controller(g["welt"], 0)
         pc.set_control_rotation(unreal.Rotator(0.0, rot.pitch - 4.0, rot.yaw))
         print(f"{TAG} 7c {name}: Gast {winkel:.0f}° vor den Wirt gesetzt, Blick auf den Kopf")
-    elif dt >= 3.0 and g.get("geknipst") != g["i"]:
-        g["geknipst"] = g["i"]
+    elif dt >= 2.0 and g.get("gezielt") != g["i"]:
+        g["gezielt"] = g["i"]
         pc = unreal.GameplayStatics.get_player_controller(g["welt"], 0)
         kopf = komp(g["wirt_gast"], "BodyMesh").get_socket_location("head")
-        ok, punkt = pc.project_world_location_to_screen(kopf, False)
+        auge = g["gast_lok"].get_actor_location() + unreal.Vector(0.0, 0.0, 60.0)
+        if name == "fuesse":
+            kopf = g["wirt_gast"].get_actor_location() - unreal.Vector(0.0, 0.0, 85.0)
+        auge = unreal.GameplayStatics.get_player_controller(g["welt"], 0).player_camera_manager.get_camera_location()   # von der Kamera aus zielen
+        rot = unreal.MathLibrary.find_look_at_rotation(auge, kopf)
+        pc.set_control_rotation(unreal.Rotator(0.0, rot.pitch - 4.0, rot.yaw))
+        print(f"{TAG} 7c {name}: nachgezielt, Gast–Wirt {round((g['gast_lok'].get_actor_location() - g['wirt_gast'].get_actor_location()).length(), 0)} cm")
+    elif dt >= 4.0 and g.get("geknipst") != g["i"]:
+        g["geknipst"] = g["i"]
+        def sicht(ch, wer):   # Diagnose 10.11.: zeichnet der Renderer die Grooms? Besitzer-Flags?
+            aus = []
+            for c in list(ch.get_components_by_class(unreal.GroomComponent)) + ([gesicht(ch)] if gesicht(ch) else []):
+                aus.append(f"{c.get_name()[-12:]}:gezeichnet={c.was_recently_rendered(0.2)} onlyOwner={c.get_editor_property('only_owner_see')} ownerNoSee={c.get_editor_property('owner_no_see')} Besitzer={c.get_owner().get_name()[-4:]}")
+            print(f"{TAG} 7c Sicht {wer}: {aus}")
+        sicht(g["gast_lok"], "eigen (Gast)")
+        sicht(g["wirt_gast"], "fremd (Wirt beim Gast)")
+        pc = unreal.GameplayStatics.get_player_controller(g["welt"], 0)
+        kopf = komp(g["wirt_gast"], "BodyMesh").get_socket_location("head")
+        punkt = pc.project_world_location_to_screen(kopf, False)          # gibt nur Vector2D zurück (10.11.)
+        ok = bool(punkt.x or punkt.y)
         groesse = unreal.WidgetLayoutLibrary.get_viewport_size(g["welt"])
         g["json"].append({"name": name, "x": punkt.x / groesse.x if groesse.x else 0.5, "y": punkt.y / groesse.y if groesse.y else 0.5, "ok": bool(ok)})
         teile = [c.get_name() for c in g["wirt_gast"].get_components_by_class(unreal.GroomComponent)]
+        print(f"{TAG} 7c {name}: Wirt beim Gast jetzt Höhen {hoehen(g['wirt_gast'])}, Gesicht–Kopf {round((gesicht(g['wirt_gast']).get_world_location() - komp(g['wirt_gast'], 'BodyMesh').get_socket_location('head')).length(), 0) if gesicht(g['wirt_gast']) else None}")
         print(f"{TAG} 7c {name}: Kopf im Gastbild bei ({g['json'][-1]['x']:.2f}, {g['json'][-1]['y']:.2f}) ok={ok} | Grooms am Wirt (Gastwelt): {len(teile)} | Gesicht {'ja' if gesicht(g['wirt_gast']) else 'nein'}")
         unreal.SystemLibrary.execute_console_command(g["welt"], "HighResShot 5760x3240")
         g["shots"].append(name)
-    elif dt >= 5.0:
+    elif dt >= 6.0:
         g["i"], g["t"] = g["i"] + 1, st["t"]
     return False
 
@@ -348,6 +384,10 @@ def tick_innen(dt):
         if len(welten) >= erwartet and all(any(ch.is_locally_controlled() for ch in unreal.GameplayStatics.get_all_actors_of_class(w, cls)) for w in welten):
             st["t0"] = st["t"]
             print(f"{TAG} Welten bereit nach {st['t']:.1f} s: {len(welten)}")
+            if SCHRITT == "07":                                # Experiment 10.11.: Skin-Cache-Budget (Standard 128 MB) für zwei MetaHumans je Fenster anheben
+                for w in welten:
+                    unreal.SystemLibrary.execute_console_command(w, "r.SkinCache.SceneMemoryLimitInMB 2048")
+                print(f"{TAG} Experiment: r.SkinCache.SceneMemoryLimitInMB 2048 in {len(welten)} Welten gesetzt")
         elif st["t"] > 90.0:
             raise RuntimeError(f"Welten/Spieler nach 90 s nicht bereit ({len(welten)} Welten, erwartet {erwartet})")
         return
@@ -377,7 +417,7 @@ def tick_innen(dt):
                 for ch in unreal.GameplayStatics.get_all_actors_of_class(w, cls):
                     n += 1
                     e, info = check(ch)
-                    print(f"{TAG} {w.get_name()[:14]}/{ch.get_name()}: " + " | ".join(info))
+                    print(f"{TAG} {w.get_name()[:14]}/{ch.get_name()} ({'eigen' if ch.is_locally_controlled() else 'fremd'}): " + " | ".join(info))
                     st["errs"] += [f"{w.get_name()[:12]}/{ch.get_name()}: {x}" for x in e]
             st["errs"] += koop_aussehen(welten)
             bilder_kopieren(st["shots"], [f"u3_{SCHRITT}_{i + 1}.png" for i in range(st["shots"])])
