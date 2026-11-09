@@ -5,13 +5,13 @@ Aufruf:
   python -I Tools/po_fuellen.py <Game.manifest> <Game.po> baut die PO aus dem Gather-Manifest neu (msgctxt "Namespace,Key")
   python -I Tools/po_fuellen.py --pruefen                 Selbstprüfung ohne Dateien
 Danach im Dashboard: Import → Compile (de/Game.locres).
-Zuordnung über den Quelltext (msgid = EN); Einträge der String-Tabelle (msgctxt "AshUI,<Key>") über den Key aus st_ashui.csv. Gibt es denselben EN-Text mehrfach (Chest = Kiste/Brust), entscheidet die Spalte
+Zuordnung über den Quelltext (msgid = EN); Einträge der String-Tabelle (msgctxt "ST_AshUI,<Key>") über den Key aus ash_st_texte.csv. Gibt es denselben EN-Text mehrfach (Chest = Kiste/Brust), entscheidet die Spalte
 „quelle“ gegen SourceLocation bzw. Pfad; Gegenstandsnamen gelten nur für DT_ItemData. Schreibt die msgid ohne Treffer nach <Ziel>_ohne_treffer.csv (msgid, msgctxt, quelle)."""
 import csv, json, os, re, sys
 
 LISTE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ash_tables", "u4_texte.csv")
-ST_CSV = os.path.join(os.path.dirname(LISTE), "st_ashui.csv")   # String-Tabelle ST_AshUI (st_ashui_bauen.py)
-ST_NS = "AshUI"
+ST_CSV = os.path.join(os.path.dirname(LISTE), "ash_st_texte.csv")   # String-Tabelle ST_AshUI (ash_st_texte_bauen.py)
+ST_NS = "ST_AshUI"
 ESC = {"\\": "\\\\", '"': '\\"', "\n": "\\n", "\r": "\\r", "\t": "\\t"}
 
 
@@ -28,7 +28,7 @@ def norm(s):
 
 
 def st_laden(pfad=ST_CSV):
-    """Key -> DE aus st_ashui.csv (leer, wenn es die Datei nicht gibt)."""
+    """Key -> DE aus ash_st_texte.csv (leer, wenn es die Datei nicht gibt)."""
     if not os.path.exists(pfad):
         return {}
     return {z["Key"]: z["de"] for z in csv.DictReader(open(pfad, encoding="utf-8", newline="")) if z["de"]}
@@ -168,12 +168,12 @@ def pruefen():
     neu, n, fehlt = po_fuellen(po2, tab2)
     assert n == 1 and neu.count('msgstr "O"') == 1 and [f[1] for f in fehlt] == [",B"], (n, fehlt)
     assert einordnen("E", fehlt[0][2]).startswith("gleich lassen") and einordnen("Floor", "/Game/Ash/X/E_BuildingPart.E_BuildingPart.D").startswith("nie")
-    po3 = ('msgctxt "AshUI,shop.total"\nmsgid "Total: {0} coins"\nmsgstr ""\n\nmsgctxt "AshUI,fehlt.key"\nmsgid "Close map"\nmsgstr ""\n')
+    po3 = ('msgctxt "ST_AshUI,shop.total"\nmsgid "Total: {0} coins"\nmsgstr ""\n\nmsgctxt "ST_AshUI,fehlt.key"\nmsgid "Close map"\nmsgstr ""\n')
     neu, n, fehlt = po_fuellen(po3, {"close map": [("Karte schließen", [])]}, {"shop.total": "Summe: {0} Münzen"})
-    assert n == 1 and 'msgstr "Summe: {0} Münzen"' in neu and fehlt == [("Close map", "AshUI,fehlt.key", "")], (n, fehlt)   # ST nur über Key
+    assert n == 1 and 'msgstr "Summe: {0} Münzen"' in neu and fehlt == [("Close map", "ST_AshUI,fehlt.key", "")], (n, fehlt)   # ST nur über Key
     echt = liste_laden()
     assert all(de for v in echt.values() for de, _ in v), "u4_texte.csv hat leere DE"
-    print("Selbstprüfung ok;", len(echt), "EN-Texte in der Liste;", len(st_laden()), "Keys in st_ashui.csv")
+    print("Selbstprüfung ok;", len(echt), "EN-Texte in der Liste;", len(st_laden()), "Keys in ash_st_texte.csv")
 
 
 if __name__ == "__main__":

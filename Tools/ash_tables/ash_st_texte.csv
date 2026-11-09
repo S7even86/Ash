@@ -1,4 +1,23 @@
 Key,SourceString,de
+frame.backpack,Backpack,Rucksack
+frame.nearby,Nearby,In der Nähe
+frame.equipment,Equipment,Ausrüstung
+frame.stats,Stats,Werte
+frame.storage,Storage,Lager
+frame.workbench,Workbench,Werkbank
+frame.fire,Fire,Feuer
+frame.destroy,Destroy,Zerstören
+frame.recipes,Recipes,Rezepte
+frame.recipe,Recipe,Rezept
+frame.queue,Queue,Warteschlange
+frame.journal,Journal,Tagebuch
+frame.skills,Skills,Fertigkeiten
+frame.invite,Invite,Einladen
+frame.conversation,Conversation,Gespräch
+frame.help,Help,Hilfe
+frame.build,Build,Bauen
+frame.chat,Chat,Chat
+frame.character,Character,Figur
 about.bow_arrow,Bow & Arrow,Bow & Arrow
 about.cinzel,Cinzel,Cinzel
 about.cool_bow,Cool Bow,Cool Bow

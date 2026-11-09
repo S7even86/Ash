@@ -1,16 +1,17 @@
-"""String-Tabelle ST_AshUI (Namespace „AshUI“) für alle Ash-eigenen Texte, ohne Editor (Plan U4a in A3, L2 nach Probe L0).
+"""String-Tabelle ST_AshUI (Namespace „ST_AshUI“) für alle Ash-eigenen Texte, ohne Editor (Plan U4a in A3, L2 nach Probe L0).
 L0 (Leitung 09.11.): Texte aus Python (unreal.Text) und DSL-Literalen haben keinen Schlüssel und fehlen im Gather. Sie kommen
-Dateiname st_ashui*, nicht st_ash_ui*: Windows unterscheidet keine Großschreibung, Tools/ash_tables/ST_Ash_UI.csv gehört zum alten Ash.
+Dateiname ash_st_texte*, nicht st_ash_ui*: Windows unterscheidet keine Großschreibung, Tools/ash_tables/ST_Ash_UI.csv gehört zum alten Ash.
+Zeilen anderer Chats (Keys ohne Eintrag in ash_st_texte_ersatz.csv, z. B. frame.* der Leitung) bleiben unverändert erhalten.
 in die Tabelle; Designer per TextLibrary.text_from_string_table, Graph per MakeTextfromStringTable(Advanced), Daten per LOCTABLE.
 
 Schreibt nach Tools/ash_tables:
-  st_ashui.csv          Key,SourceString,de        (Import in /Game/Ash/UI/Localization/ST_AshUI; SourceString = EN)
-  st_ashui_formate.csv  Key,SourceString,de,argumente,widget,fundstellen   (FText-Format, Argumente {0} …)
-  st_ashui_ersatz.csv   key,heute,widget,ort,fundstelle   (jede Stelle, die der Umstell-Lauf ersetzt)
+  ash_st_texte.csv          Key,SourceString,de        (Import in /Game/Ash/UI/Localization/ST_AshUI; SourceString = EN)
+  ash_st_texte_formate.csv  Key,SourceString,de,argumente,widget,fundstellen   (FText-Format, Argumente {0} …)
+  ash_st_texte_ersatz.csv   key,heute,widget,ort,fundstelle   (jede Stelle, die der Umstell-Lauf ersetzt)
 Quellen: u4_texte.csv, u4_uebersetzung.csv, ash_ui_strings.csv, u4_graph_texte.csv, sinn_pruefung.csv, Tools/u4b_menue.py
 (EINST, EINST_N, GRAFIK, STEUER_TASTEN, CCBY), DT_ItemData-Beschreibungen aus dem Gather (H:/ASH/Content/Localization/Game/de/Game.po,
-nur gelesen; sonst Export H:/ASH/Saved/m0/ist). Schlüssel bleiben beim Neubau gleich (alte st_ashui.csv wird gelesen).
-Aufruf: python -I Tools/ash_tables/st_ashui_bauen.py   (Selbstprüfung läuft immer mit)"""
+nur gelesen; sonst Export H:/ASH/Saved/m0/ist). Schlüssel bleiben beim Neubau gleich (alte ash_st_texte.csv wird gelesen).
+Aufruf: python -I Tools/ash_tables/ash_st_texte_bauen.py   (Selbstprüfung läuft immer mit)"""
 import ast, csv, os, re
 
 HIER = os.path.dirname(os.path.abspath(__file__))
@@ -176,8 +177,12 @@ def main():
     item_de = {z["en"]: z["de"] for z in texte if z["quelle"] == "DT_ItemData" and z["de"]}   # u4_texte: Namen auch aus ash_ui_strings
     item_de.update({z["en"]: z["de"] for z in ueb if z["bereich"] == "DT_ItemData"})
     ash_key = {(z["en"].strip(), z["de"].strip()): z["Key"].replace("_", ".", 1).lower() for z in lesen(f"{HIER}/ash_ui_strings.csv")}
-    alt = {(z["SourceString"], z["de"]): z["Key"] for z in lesen(f"{HIER}/st_ashui.csv")} if os.path.exists(f"{HIER}/st_ashui.csv") else {}
-    alt_item = {z["Key"]: z for z in lesen(f"{HIER}/st_ashui.csv")} if alt else {}
+    vorher = lesen(f"{HIER}/ash_st_texte.csv") if os.path.exists(f"{HIER}/ash_st_texte.csv") else []
+    meine = {z["key"] for z in lesen(f"{HIER}/ash_st_texte_ersatz.csv")} if os.path.exists(f"{HIER}/ash_st_texte_ersatz.csv") else set()
+    fremd = [z for z in vorher if z["Key"] not in meine]   # Zeilen anderer Chats (frame.* der Leitung …): bleiben, wie sie sind
+    alt = {(z["SourceString"], z["de"]): z["Key"] for z in vorher if z["Key"] in meine}
+    alt_item = {z["Key"]: z for z in vorher if z["Key"] in meine}
+    fremd_keys = {z["Key"] for z in fremd}
 
     tab, nach_paar, ersatz, fehlt = {}, {}, [], []
 
@@ -185,9 +190,9 @@ def main():
         if (en, de) in nach_paar:
             return nach_paar[(en, de)]
         k = alt.get((en, de)) or ash_key.get((en, de)) or f"{ber}.{slug(en)}"
-        if k in tab and (tab[k]["SourceString"], tab[k]["de"]) != (en, de):
+        if k in fremd_keys or k in tab and (tab[k]["SourceString"], tab[k]["de"]) != (en, de):
             i = 2
-            while f"{k}_{i}" in tab:
+            while f"{k}_{i}" in tab or f"{k}_{i}" in fremd_keys:
                 i += 1
             k = f"{k}_{i}"
         tab[k] = {"Key": k, "SourceString": en, "de": de}
@@ -287,28 +292,28 @@ def main():
 
     assert not fehlt, "ohne Übersetzung: " + " | ".join(sorted(set(fehlt))[:40])
     zeilen = sorted(tab.values(), key=lambda r: r["Key"])
-    with open(f"{HIER}/st_ashui.csv", "w", encoding="utf-8", newline="") as f:
+    with open(f"{HIER}/ash_st_texte.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["Key", "SourceString", "de"], lineterminator="\n")
         w.writeheader()
-        w.writerows(zeilen)
+        w.writerows([{k: z[k] for k in ("Key", "SourceString", "de")} for z in fremd] + zeilen)   # fremde Zeilen zuerst, unverändert
     fm = [{"Key": r["Key"], "SourceString": r["SourceString"], "de": r["de"],
            "argumente": next((f[3] for f in FORMATE if f[0] == r["Key"]), "wie im Text"),
            "widget": ", ".join(sorted({e["widget"] for e in ersatz if e["key"] == r["Key"]})),
            "fundstellen": "; ".join(e["fundstelle"] for e in ersatz if e["key"] == r["Key"] and e["fundstelle"])}
           for r in zeilen if re.search(r"\{[^}]*\}", r["SourceString"])]
-    with open(f"{HIER}/st_ashui_formate.csv", "w", encoding="utf-8", newline="") as f:
+    with open(f"{HIER}/ash_st_texte_formate.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(fm[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(fm)
     ersatz.sort(key=lambda e: (e["widget"], e["ort"], e["key"]))
-    with open(f"{HIER}/st_ashui_ersatz.csv", "w", encoding="utf-8", newline="") as f:
+    with open(f"{HIER}/ash_st_texte_ersatz.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["key", "heute", "widget", "ort", "fundstelle"], lineterminator="\n")
         w.writeheader()
         w.writerows(ersatz)
     from collections import Counter
-    print(f"ST_AshUI {len(zeilen)} Keys ({dict(Counter(k['Key'].split('.')[0] for k in zeilen))}); Formate {len(fm)}; "
+    print(f"ST_AshUI {len(zeilen)} eigene + {len(fremd)} fremde Keys ({dict(Counter(k['Key'].split('.')[0] for k in zeilen))}); Formate {len(fm)}; "
           f"Ersatz-Stellen {len(ersatz)} in {len({e['widget'] for e in ersatz})} Widgets/Quellen; Gather-Quelle {'PO' if os.path.exists(PO) else 'Export'}")
-    return zeilen
+    return zeilen + [{**z, "fremd": 1} for z in fremd]
 
 
 def pruefen(zeilen):
@@ -318,7 +323,7 @@ def pruefen(zeilen):
     assert all(z["SourceString"] and z["de"] for z in zeilen), "leere Felder"
     paare = {}
     for z in zeilen:   # gleiches EN mit anderem DE hat eigenen Key; gleiches Paar nur einmal (außer Gegenstände je ID)
-        if not z["Key"].startswith("item."):
+        if not z["Key"].startswith("item.") and not z.get("fremd"):
             assert (z["SourceString"], z["de"]) not in paare, z
             paare[(z["SourceString"], z["de"])] = z["Key"]
     for z in zeilen:   # Format-Argumente in EN und DE gleich
