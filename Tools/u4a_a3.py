@@ -745,3 +745,116 @@ if A3 == "fig_name":
     meine.append(bp)
     kompilieren(bp)
     speichern()
+
+
+# ===================== Aufgabe 2: Wechselnde Titel im Rahmen und Öffnen 0,6 s (Leitung 09.11.) =====================
+# Rahmen: TitelSetzen(Neu) setzt Titel nur bei Änderung. SelbstOeffnen (je Instanz): Takt-Lücke > 0,25 s (unsichtbar, dann wieder
+# sichtbar) startet Oeffnen. Inventar/Herstellen kopieren je Takt den Text der ausgeblendeten Kopfzeile in den Rahmen (Kiste, Werkbank,
+# Warteschlange). Doppelte Überschriften weg: AshChestTitle (großer Kistenkopf) und W_Refinery.TextBlock_8 („Feuer“).
+P_FRAME_ = "/Game/Ash/UI/Menus/WBP_AshWindowFrame"
+TITEL_SETZEN = """(fn TitelSetzen (Neu)
+  (if (not (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Text) Neu) (Utilities|String|ToString(Text) (Variables|Default|GetTitel))))
+    (Variables|Default|SetTitel Neu)
+    (Widget|SetText(Text) (Variables|WBP_AshWindowFrame|GetTitelText) Neu)))"""
+FRAME_EG2 = """(event UserInterface|EventPreConstruct (IsDesignTime)
+  (Widget|SetText(Text) (Variables|WBP_AshWindowFrame|GetTitelText) (Variables|Default|GetTitel))
+  (Variables|Default|SetZeit -1.0))
+
+(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (bind jetzt (Utilities|Time|GetRealTimeSeconds))
+  (if (and (Variables|Default|GetSelbstOeffnen) (> (- jetzt (Variables|Default|GetLetzterTakt)) 0.25))
+    (CallFunction|Oeffnen))
+  (Variables|Default|SetLetzterTakt jetzt)
+  (if (>= (Variables|Default|GetZeit) 0.0)
+    (Variables|Default|SetZeit (+ (Variables|Default|GetZeit) InDeltaTime))
+    (bind z (Variables|Default|GetZeit))
+    (bind k (CallFunction|Kurve :T z))
+    (Widget|SetRenderOpacity self k)
+    (Widget|Transform|SetRenderScale (Variables|WBP_AshWindowFrame|GetRahmen) (Math|Vector2D|MakeVector2D (+ 0.04 (* 0.96 k)) 1.0))
+    (CallFunction|Kinder :Z z)
+    (if (> z 1.2)
+      (Variables|Default|SetZeit -1.0))))"""
+
+
+def titel_kopie(n, kasten_getter, kopf_getter):
+    return f"""  (bind {n} (Utilities|Casting|CastToWBP_AshWindowFrame :Object (Widget|Panel|GetContent {kasten_getter}))
+    (:then
+      (Class|WBPAshWindowFrame|TitelSetzen :self {n} :Neu (Widget|GetText(Text) {kopf_getter})))
+    (:CastFailed))"""
+
+
+if A3 == "titel_oeffnen":
+    fb = unreal.load_asset(P_FRAME_)
+    variable(P_FRAME_, "SelbstOeffnen", "bool", editierbar=True)
+    variable(P_FRAME_, "LetzterTakt", "float")
+    if "TitelSetzen" not in [x.get_name() for x in BT.list_graphs(fb)]:
+        BT.add_function_graph(fb, "TitelSetzen")
+        BT.add_function_param(BT.get_graph(fb, "TitelSetzen"), "Neu", "text", True)
+    BT.compile_blueprint(fb, True)
+    leeren(BT.get_graph(fb, "TitelSetzen"))
+    schreiben(BT.get_graph(fb, "TitelSetzen"), TITEL_SETZEN)
+    eg = BT.get_graph(fb, "EventGraph")
+    leeren(eg)
+    schreiben(eg, FRAME_EG2)
+    meine.append(P_FRAME_)
+    kompilieren(P_FRAME_)
+    # Inventar: Kiste und Werkbank
+    b = unreal.load_asset(P_INV)
+    # eine Cast-Verzweigung beendet den Ablauf (DSL) -> Werkbank in eigener Funktion, aus beiden Zweigen gerufen
+    code2 = "(fn AshTitel2K ()\n" + titel_kopie("fb", "(Variables|W_Inventory|GetAshBenchBox)", "(Variables|W_Inventory|GetAshBenchHead_T)") + ")"
+    code = ("(fn AshTitelK ()\n" + titel_kopie("fk", "(Variables|W_Inventory|GetAshChestBox)", "(Variables|W_Inventory|GetAshChestHead_T)") + ")") \
+        .replace("(Variables|W_Inventory|GetAshChestHead_T))))", "(Variables|W_Inventory|GetAshChestHead_T)))\n      (CallFunction|AshTitel2K))") \
+        .replace("(:CastFailed))", "(:CastFailed\n      (CallFunction|AshTitel2K)))")
+    assert code.count("AshTitel2K") == 2, code
+    for gn in ("AshTitel2K", "AshTitelK"):
+        if gn not in [x.get_name() for x in BT.list_graphs(b)]:
+            BT.add_function_graph(b, gn)
+    BT.compile_blueprint(b, True)
+    for gn, c in (("AshTitel2K", code2), ("AshTitelK", code)):
+        leeren(BT.get_graph(b, gn))
+        BT.compile_blueprint(b, True)
+        schreiben(BT.get_graph(b, gn), c)
+    BT.compile_blueprint(b, True)
+    print(TAG, "AshTick", ton_einhaengen(BT.get_graph(b, "AshTick"), eintrag("AshTick"), "AshTitelK"))
+    # großer Kistenkopf aus: AshLayout zeigt ihn nicht mehr (Show fest auf false)
+    g = BT.get_graph(b, "AshLayout")
+    k = lambda pid: re.sub(r"\(0x[0-9A-Fa-f]+\)", "", str(pid))
+    infos = BT.get_node_infos(BT.find_nodes(g, ""))
+    von = {k(p.pin_id): n for n in infos for p in n.output_pins}
+    for n in infos:
+        if not str(n.type_id).endswith("|AshVis"):
+            continue
+        w = next(p for p in n.input_pins if str(p.name) == "W")
+        if any(str(von[k(c)].type_id).endswith("GetAshChestTitle") for c in w.connected_pins if k(c) in von):
+            s = next(p for p in n.input_pins if str(p.name) == "Show")
+            for c in list(s.connected_pins):
+                BT.break_pins(c, s.pin_id)
+            BT.set_pin_value(s.pin_id, "false")
+            print(TAG, "AshChestTitle aus")
+    vis(w_(P_INV, "AshChestTitle"), "COLLAPSED")
+    # Rahmen der U4a-Fenster öffnen sich selbst
+    for bp, kasten, inhalt, rname, titel, kopf in KAESTEN:
+        unreal.load_asset(bp)
+        w_(bp, rname).set_editor_property("SelbstOeffnen", True)
+    meine.append(P_INV)
+    # Feuer: Überschrift „Feuer“ im Inhalt aus (steht im Rahmen)
+    pr = f"{UI}/W_Refinery"
+    unreal.load_asset(pr)
+    vis(w_(pr, "TextBlock_8"), "COLLAPSED")
+    meine.append(pr)
+    # Herstellen: Warteschlange (Kasten ohne Getter -> Platz in AshCCanvas)
+    cb = unreal.load_asset(P_CRAFT)
+    idx = "-"   # Rahmen ist hier Variable (Getter da)
+    code = """(fn AshTitelK ()
+  (Class|WBPAshWindowFrame|TitelSetzen :self (Variables|W_Crafting|GetAshCQueueRahmen) :Neu (Widget|GetText(Text) (Variables|W_Crafting|GetAshCQueueHead_T))))"""
+    if "AshTitelK" not in [x.get_name() for x in BT.list_graphs(cb)]:
+        BT.add_function_graph(cb, "AshTitelK")
+    BT.compile_blueprint(cb, True)
+    leeren(BT.get_graph(cb, "AshTitelK"))
+    schreiben(BT.get_graph(cb, "AshTitelK"), code)
+    BT.compile_blueprint(cb, True)
+    print(TAG, "AshRecipeTick", ton_einhaengen(BT.get_graph(cb, "AshRecipeTick"), eintrag("AshRecipeTick"), "AshTitelK"), "Index", idx)
+    meine.append(P_CRAFT)
+    for p in (P_INV, P_CRAFT, pr):
+        kompilieren(p)
+    speichern()
