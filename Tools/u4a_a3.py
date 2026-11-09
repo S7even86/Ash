@@ -378,7 +378,7 @@ if A3 == "quelle_en":
 
 
 # ===================== Aufgabe 7: HUD oben links (§1a, §3a) =====================
-HUD_TEILE = {"AshSealGlow", "AshSeal", "AshLife", "AshLifeCap", "AshLifeNum", "AshStam", "AshStamCap", "AshDiamonds", "AshHotName",
+HUD_TEILE = {"AshPinBox", "AshSealGlow", "AshSeal", "AshLife", "AshLifeCap", "AshLifeNum", "AshStam", "AshStamCap", "AshDiamonds", "AshHotName",
              "AshLifeSaum", "AshStamSaum"}
 
 
