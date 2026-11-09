@@ -5,7 +5,7 @@ Aufruf:
   python -I Tools/po_fuellen.py <Game.manifest> <Game.po> baut die PO aus dem Gather-Manifest neu (msgctxt "Namespace,Key")
   python -I Tools/po_fuellen.py --beide [Quelle] [Ziel]   liest <Quelle>/en|de/Game.po (Standard H:/ASH/Content/Localization/Game, nur lesen),
                                                           schreibt <Ziel>/en_Game.po und de_Game.po (Standard H:/ASH/Saved/qa/loc) + je _ohne_treffer.csv
-      en: deutsche Quelle (u4_texte heute=de, ash_st_texte_ersatz „heute“) -> msgstr = Englisch; englische Quelle bleibt (Quelle gilt)
+      en: deutsche Quelle (u4_texte heute=de, ash_st_texte_ersatz „heute“) -> msgstr = Englisch; englische Quelle -> msgstr leer (Quelle gilt)
       de: englische Quelle -> Deutsch, deutsche Quelle -> msgstr = msgid, ST_AshUI (auch src:-Keys) -> Spalte de
   python -I Tools/po_fuellen.py --pruefen                 Selbstprüfung ohne Dateien
 Danach im Dashboard: Import → Compile (de/Game.locres).
@@ -62,14 +62,14 @@ ERSATZ = os.path.join(os.path.dirname(LISTE), "ash_st_texte_ersatz.csv")
 def de_quellen_laden():
     """Texte, die heute noch deutsch im Spiel stehen: norm(DE) -> (DE, EN). Aus u4_texte (heute=de) und ash_st_texte_ersatz.csv (heute)."""
     out = {}
-    for z in csv.DictReader(open(LISTE, encoding="utf-8", newline="")):
-        if z["heute"] == "de" and z["de"] and z["en"]:
-            out.setdefault(norm(z["de"]), (z["de"], z["en"]))
-    if os.path.exists(ERSATZ) and os.path.exists(ST_CSV):
+    if os.path.exists(ERSATZ) and os.path.exists(ST_CSV):   # zuerst die String-Tabelle, damit EN dort und in der PO gleich lautet
         en = {z["Key"]: z["SourceString"] for z in csv.DictReader(open(ST_CSV, encoding="utf-8", newline=""))}
         for z in csv.DictReader(open(ERSATZ, encoding="utf-8", newline="")):
             if z["key"] in en and norm(z["heute"]) != norm(en[z["key"]]) and "ToText" not in z["heute"]:
                 out.setdefault(norm(z["heute"]), (z["heute"], en[z["key"]]))
+    for z in csv.DictReader(open(LISTE, encoding="utf-8", newline="")):
+        if z["heute"] == "de" and z["de"] and z["en"] and norm(z["de"]) != norm(z["en"]):   # gleich geschrieben = englische Quelle
+            out.setdefault(norm(z["de"]), (z["de"], z["en"]))
     return out
 
 
@@ -153,18 +153,28 @@ def po_fuellen(text, tab, st=None):
     return bloecke_fuellen(text, finde)
 
 
-def sieht_deutsch_aus(src, b):
-    # ponytail: Umlaute oder Ash-eigenes Widget (U4b-Graphen mit deutscher Quelle); Paket-Texte gelten als englisch
+def sieht_deutsch_aus(src, b, en_bekannt=()):
+    # ponytail: Umlaute oder Ash-eigenes Widget (U4b-Graphen mit deutscher Quelle); Paket-Texte, bekanntes Englisch und Zeichen gelten als englisch
+    if norm(src) in en_bekannt or not re.search(r"[A-Za-zÄÖÜäöü]{2}", src):
+        return False
     return bool(re.search(r"[äöüÄÖÜß„“]", src)) or "/WBP_Ash" in b
 
 
-def po_fuellen_en(text, de_en, st=None):
-    """en-PO: deutsche Quelle -> msgstr = Englisch; englische Quelle und ST_AshUI bleiben (Quelle gilt). Ohne Treffer = deutsch ohne EN."""
+def en_bekannt_laden():
+    """norm(EN) aus u4_texte (Spalte en) und ash_st_texte (SourceString)."""
+    s = {norm(z["en"]) for z in csv.DictReader(open(LISTE, encoding="utf-8", newline="")) if z["en"]}
+    if os.path.exists(ST_CSV):
+        s |= {norm(z["SourceString"]) for z in csv.DictReader(open(ST_CSV, encoding="utf-8", newline=""))}
+    return s
+
+
+def po_fuellen_en(text, de_en, en_bekannt=()):
+    """en-PO: deutsche Quelle -> msgstr = Englisch; englische Quelle und ST_AshUI -> msgstr leer (Quelle gilt). Ohne Treffer = deutsch ohne EN."""
     def finde(src, ns, key, b):
         en = de_en.get(norm(src))
         if en is not None and ns != ST_NS:
             return en[1]
-        return None if ns != ST_NS and sieht_deutsch_aus(src, b) else False
+        return None if ns != ST_NS and sieht_deutsch_aus(src, b, en_bekannt) else ""
     return bloecke_fuellen(text, finde)
 
 
@@ -249,8 +259,8 @@ def pruefen():
            '#. SourceLocation:\t/Game/Ash/UI/WBP_AshCoop.X\nmsgctxt "[A],4"\nmsgid "Freunde"\nmsgstr ""\n\n'
            'msgctxt "ST_AshUI,src:Yes\\\\, go"\nmsgid "Yes, go"\nmsgstr ""\n')
     neu, n, fehlt = po_fuellen_en(po4, {"rucksack": ("Rucksack", "Backpack")})
-    assert n == 1 and 'msgid "Rucksack"\nmsgstr "Backpack"' in neu and 'msgstr "Close map"' in neu, neu
-    assert [f[0] for f in fehlt] == ["Größe", "Freunde"] and zaehlen(neu) == (3, 2), (fehlt, zaehlen(neu))
+    assert 'msgid "Rucksack"\nmsgstr "Backpack"' in neu and 'msgid "Close map"\nmsgstr ""' in neu, neu
+    assert [f[0] for f in fehlt] == ["Größe", "Freunde"] and zaehlen(neu) == (2, 3), (fehlt, zaehlen(neu))
     neu, n, fehlt = po_fuellen(po4, {}, {"src:Yes, go": "Ja, los"})
     assert 'msgstr "Ja, los"' in neu and n == 1, neu   # Komma im Key (UE schreibt „\,“)
     echt = liste_laden()
@@ -269,7 +279,7 @@ if __name__ == "__main__":
         tab, st, de_en = liste_laden(), st_laden(), de_quellen_laden()
         for spr in ("en", "de"):
             text = lesen(os.path.join(quelle, spr, "Game.po"))
-            neu, n, fehlt = po_fuellen_en(text, de_en) if spr == "en" else po_fuellen(text, tab, st)
+            neu, n, fehlt = po_fuellen_en(text, de_en, en_bekannt_laden()) if spr == "en" else po_fuellen(text, tab, st)
             datei = os.path.join(ziel, f"{spr}_Game.po")
             open(datei, "w", encoding="utf-8-sig", newline="\n").write(neu)
             liste_schreiben(os.path.splitext(datei)[0] + "_ohne_treffer.csv", fehlt)
