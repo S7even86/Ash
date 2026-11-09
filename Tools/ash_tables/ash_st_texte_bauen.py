@@ -37,7 +37,7 @@ ZUSATZ_EN = {
  "Klein": "Small", "Mittel": "Medium", "Groß": "Large", "Kamera": "Camera", "Sichtfeld Ich-Sicht": "First-person field of view",
  "Sichtfeld Dritte Person": "Third-person field of view", "Spiel": "Game", "Untertitel": "Subtitles",
  "Hinweise für Einsteiger": "Beginner hints", "Kurze Hinweise beim ersten Mal, z. B. an Stationen.": "Short hints the first time, e.g. at stations.",
- "Sprache": "Language", "Deutsch": "Deutsch", "English": "English", "Bildschirm": "Display", "Fenstermodus": "Window mode",
+ "Sprache": "Language", "Sprache der Oberfläche.": "Interface language.", "Deutsch": "Deutsch", "English": "English", "Bildschirm": "Display", "Fenstermodus": "Window mode",
  "Vollbild": "Fullscreen", "Fenster": "Window", "Randloses Fenster": "Borderless window", "Auflösung": "Resolution",
  "Bildpunkte des Spiels. Wirkt sofort.": "Game resolution in pixels. Takes effect immediately.", "VSync": "VSync",
  "Bildrate": "Frame rate", "Unbegrenzt": "Unlimited", "Lesbarkeit": "Readability", "Untertitelgröße": "Subtitle size",
@@ -178,7 +178,8 @@ def main():
     item_de.update({z["en"]: z["de"] for z in ueb if z["bereich"] == "DT_ItemData"})
     ash_key = {(z["en"].strip(), z["de"].strip()): z["Key"].replace("_", ".", 1).lower() for z in lesen(f"{HIER}/ash_ui_strings.csv")}
     vorher = lesen(f"{HIER}/ash_st_texte.csv") if os.path.exists(f"{HIER}/ash_st_texte.csv") else []
-    meine = {z["key"] for z in lesen(f"{HIER}/ash_st_texte_ersatz.csv")} if os.path.exists(f"{HIER}/ash_st_texte_ersatz.csv") else set()
+    ersatz_vorher = lesen(f"{HIER}/ash_st_texte_ersatz.csv") if os.path.exists(f"{HIER}/ash_st_texte_ersatz.csv") else []
+    meine = {z["key"] for z in ersatz_vorher}
     fremd = [z for z in vorher if z["Key"] not in meine]   # Zeilen anderer Chats (frame.* der Leitung …): bleiben, wie sie sind
     alt = {(z["SourceString"], z["de"]): z["Key"] for z in vorher if z["Key"] in meine}
     alt_item = {z["Key"]: z for z in vorher if z["Key"] in meine}
@@ -283,12 +284,32 @@ def main():
             ersatz.append({"key": k, "heute": en, "widget": "DT_ItemData", "ort": f"Zeile {z['id']} Spalte {'Name' if art == 'name' else 'Description'}",
                            "fundstelle": f'LOCTABLE("{ST_ID}", "{k}")'})
 
-    # 5. Formate
+    # 5. Laufzeit-Suche AshT(Name) (Leitung 09.11.): src:<Name> für ALLE Namen aus DT_ItemData, auch ohne Sinn „ok“,
+    #    damit die Suche nie „MISSING“ liefert; DE = Übersetzung, sonst EN. Vorhandene src:-Zeilen (Leitung) bleiben.
+    csv.field_size_limit(10 ** 8)
+    schon = fremd_keys | set(tab)
+    for z in lesen(EXPORT, enc="utf-8-sig"):
+        m = re.match(r'NSLOCTEXT\(".*?", ".*?", "(.*)"\)$', z["Name"], re.S)
+        en = (m.group(1).replace("\\'", "'") if m else z["Name"]).strip()
+        k = "src:" + en
+        if en and k not in schon:
+            schon.add(k)
+            tab[k] = {"Key": k, "SourceString": en, "de": item_de.get(en) or en}
+            ersatz.append({"key": k, "heute": en, "widget": "DT_ItemData", "ort": f"Laufzeit-Suche AshT, Zeile {z['---']} Spalte Name",
+                           "fundstelle": f'MakeTextfromStringTable("{ST_ID}", "{k}")'})
+
+    # 6. Formate
     for k, en, de, arg, w, zeilen in FORMATE:
         tab[k] = {"Key": k, "SourceString": en, "de": de}
         for nr in zeilen:
             ersatz.append({"key": k, "heute": "Bruchstücke + ToText(String)", "widget": w, "ort": "Graph: Append-Kette → Format Text",
                            "fundstelle": f"Tools/u4b_menue.py:{nr}"})
+
+    # Eigene Keys des letzten Laufs, die nicht mehr entstehen (z. B. Text läuft jetzt über die PO), bleiben: sie können schon verdrahtet sein
+    for k, z in alt_item.items():
+        if k not in tab:
+            tab[k] = {"Key": k, "SourceString": z["SourceString"], "de": z["de"]}
+            ersatz += [e for e in ersatz_vorher if e["key"] == k]
 
     assert not fehlt, "ohne Übersetzung: " + " | ".join(sorted(set(fehlt))[:40])
     zeilen = sorted(tab.values(), key=lambda r: r["Key"])
@@ -311,7 +332,7 @@ def main():
         w.writeheader()
         w.writerows(ersatz)
     from collections import Counter
-    print(f"ST_AshUI {len(zeilen)} eigene + {len(fremd)} fremde Keys ({dict(Counter(k['Key'].split('.')[0] for k in zeilen))}); Formate {len(fm)}; "
+    print(f"ST_AshUI {len(zeilen)} eigene + {len(fremd)} fremde Keys ({dict(Counter('src' if k['Key'].startswith('src:') else k['Key'].split('.')[0] for k in zeilen))}); Formate {len(fm)}; "
           f"Ersatz-Stellen {len(ersatz)} in {len({e['widget'] for e in ersatz})} Widgets/Quellen; Gather-Quelle {'PO' if os.path.exists(PO) else 'Export'}")
     return zeilen + [{**z, "fremd": 1} for z in fremd]
 
@@ -319,11 +340,13 @@ def main():
 def pruefen(zeilen):
     keys = [z["Key"] for z in zeilen]
     assert len(keys) == len(set(keys)), "doppelte Keys"
-    assert all(re.fullmatch(r"[a-z0-9_]+(\.[a-z0-9_]+)+", k) for k in keys), [k for k in keys if not re.fullmatch(r"[a-z0-9_]+(\.[a-z0-9_]+)+", k)][:5]
+    sprechend = [k for k in keys if not k.startswith("src:")]   # src:<Englisch> = Quell-Schlüssel für die Laufzeit-Suche
+    assert all(re.fullmatch(r"[a-z0-9_]+(\.[a-z0-9_]+)+", k) for k in sprechend), [k for k in sprechend if not re.fullmatch(r"[a-z0-9_]+(\.[a-z0-9_]+)+", k)][:5]
+    assert all(z["Key"] == "src:" + z["SourceString"] for z in zeilen if z["Key"].startswith("src:")), "src:-Key ungleich Quelltext"
     assert all(z["SourceString"] and z["de"] for z in zeilen), "leere Felder"
     paare = {}
-    for z in zeilen:   # gleiches EN mit anderem DE hat eigenen Key; gleiches Paar nur einmal (außer Gegenstände je ID)
-        if not z["Key"].startswith("item.") and not z.get("fremd"):
+    for z in zeilen:   # gleiches EN mit anderem DE hat eigenen Key; gleiches Paar nur einmal (außer Gegenstände je ID und src:)
+        if not z["Key"].startswith(("item.", "src:")) and not z.get("fremd"):
             assert (z["SourceString"], z["de"]) not in paare, z
             paare[(z["SourceString"], z["de"])] = z["Key"]
     for z in zeilen:   # Format-Argumente in EN und DE gleich

@@ -8,7 +8,7 @@ me.save,Speichern,?,Skript-Text,Tools/u4b_menue.py:1462
 me.save,Speichern,?,Skript-Text,Tools/u4b_menue.py:1983
 me.save,Speichern,?,Skript-Text,Tools/u4b_menue.py:1988
 me.save,Speichern,?,Skript-Text,Tools/u4b_menue.py:4008
-save.off,aus,?,Skript-Text,Tools/u4b_menue.py:5366
+save.off,aus,?,Skript-Text,Tools/u4b_menue.py:5369
 set.tab_game,Spiel,?,Skript-Text,Tools/u4b_menue.py:2650
 settings.saved_takes_effect_in_game,Gespeichert; im Spiel wirkt es mit dem HUD-Umbau.,?,Skript-Text,Tools/u4b_menue.py
 settings.world,Welt,?,Skript-Text,Tools/u4b_menue.py:1239
@@ -16,34 +16,337 @@ settings.world,Welt,?,Skript-Text,Tools/u4b_menue.py:1245
 settings.world,Welt,?,Skript-Text,Tools/u4b_menue.py:1498
 shop.price_coins,{price} Münzen,?,Skript-Text,Tools/u4b_menue.py:3172
 ui.and_professions,und Berufe,?,Skript-Text,Tools/u4b_menue.py:1915
-ui.back,zurück,?,Skript-Text,Tools/u4b_menue.py:5248
-ui.backpack_full_only_part_picked,"Rucksack voll, nur ein Teil aufgenommen",?,Skript-Text,Tools/u4b_menue.py:7861
-ui.cannot_craft,Herstellen nicht möglich,?,Skript-Text,Tools/u4b_menue.py:7863
-ui.cannot_drop,Ablegen nicht möglich,?,Skript-Text,Tools/u4b_menue.py:7865
-ui.cannot_trade,Handel nicht möglich,?,Skript-Text,Tools/u4b_menue.py:7864
-ui.click_a_point_on_the,Klicke auf einen Punkt der Karte.,?,Skript-Text,Tools/u4b_menue.py:5731
-ui.click_a_ware_to_put,"Klick auf eine Ware legt sie in den Korb, Klick im Korb nimmt sie heraus.",?,Skript-Text,Tools/u4b_menue.py:6274
-ui.click_or_drag_a_ware,"Klick oder Ziehen legt eine Ware in den Korb, Ziehen aus dem Korb nimmt sie heraus. − und + ändern die Anzahl.",?,Skript-Text,Tools/u4b_menue.py:7633
+ui.back,zurück,?,Skript-Text,Tools/u4b_menue.py:5251
+ui.backpack_full_only_part_picked,"Rucksack voll, nur ein Teil aufgenommen",?,Skript-Text,Tools/u4b_menue.py:7864
+ui.cannot_craft,Herstellen nicht möglich,?,Skript-Text,Tools/u4b_menue.py:7866
+ui.cannot_drop,Ablegen nicht möglich,?,Skript-Text,Tools/u4b_menue.py:7868
+ui.cannot_trade,Handel nicht möglich,?,Skript-Text,Tools/u4b_menue.py:7867
+ui.click_a_point_on_the,Klicke auf einen Punkt der Karte.,?,Skript-Text,Tools/u4b_menue.py:5734
+ui.click_a_ware_to_put,"Klick auf eine Ware legt sie in den Korb, Klick im Korb nimmt sie heraus.",?,Skript-Text,Tools/u4b_menue.py:6277
+ui.click_or_drag_a_ware,"Klick oder Ziehen legt eine Ware in den Korb, Ziehen aus dem Korb nimmt sie heraus. − und + ändern die Anzahl.",?,Skript-Text,Tools/u4b_menue.py:7636
 ui.codes_arrive_with_the_steam,Codes kommen mit der Steam-Anbindung. Bis dahin: Einladung über Steam.,?,Skript-Text,Tools/u4b_menue.py:3057
 ui.in_camp,im Lager,?,Skript-Text,Tools/u4b_menue.py:3846
 ui.no_save_yet,Noch kein Spielstand.,?,Skript-Text,Tools/u4b_menue.py:1480
 ui.only,nur,?,Skript-Text,Tools/u4b_menue.py
-ui.password_if_the_world_has,"Passwort, falls die Welt eins hat",?,Skript-Text,Tools/u4b_menue.py:4892
+ui.password_if_the_world_has,"Passwort, falls die Welt eins hat",?,Skript-Text,Tools/u4b_menue.py:4895
 ui.proving_grounds,Testgelände,?,Skript-Text,Tools/u4b_menue.py:1184
 ui.proving_grounds,Testgelände,?,Skript-Text,Tools/u4b_menue.py:3573
 ui.saving_only_in_game_host,"Speichern nur im Spiel, nur der Host",?,Skript-Text,Tools/u4b_menue.py:3774
-ui.shop_camera,Laden-Kamera,?,Skript-Text,Tools/u4b_menue.py:6369
-ui.something_is_still_in_the,"Im Rüstungsteil liegt noch etwas, oder der Rucksack ist voll.",?,Skript-Text,Tools/u4b_menue.py:7866
+ui.shop_camera,Laden-Kamera,?,Skript-Text,Tools/u4b_menue.py:6372
+ui.something_is_still_in_the,"Im Rüstungsteil liegt noch etwas, oder der Rucksack ist voll.",?,Skript-Text,Tools/u4b_menue.py:7869
 ui.start_loads_your_latest_save,Start nimmt deinen neuesten Spielstand; ohne Spielstand beginnt eine neue Welt.,?,Skript-Text,Tools/u4b_menue.py:3060
-ui.the_host_gives_you_the,Den Code nennt dir der Gastgeber; er steht in seinem Lager oben rechts.,?,Skript-Text,Tools/u4b_menue.py:4894
-ui.total_0_coins,Summe: 0 Münzen,?,Skript-Text,Tools/u4b_menue.py:6264
+ui.the_host_gives_you_the,Den Code nennt dir der Gastgeber; er steht in seinem Lager oben rechts.,?,Skript-Text,Tools/u4b_menue.py:4897
+ui.total_0_coins,Summe: 0 Münzen,?,Skript-Text,Tools/u4b_menue.py:6267
 ui.trading_with,Handeln mit,?,Skript-Text,Tools/u4b_menue.py
-ui.world_name,Name der Welt,?,Skript-Text,Tools/u4b_menue.py:4899
-ui.world_settings,Welt-Einstellungen,?,Skript-Text,Tools/u4b_menue.py:4460
-ui.your_coins_after,Deine Münzen danach: –,?,Skript-Text,Tools/u4b_menue.py:6264
+ui.world_name,Name der Welt,?,Skript-Text,Tools/u4b_menue.py:4902
+ui.world_settings,Welt-Einstellungen,?,Skript-Text,Tools/u4b_menue.py:4463
+ui.your_coins_after,Deine Münzen danach: –,?,Skript-Text,Tools/u4b_menue.py:6267
 ui.your_steam_friends_are_in,"Deine Steam-Freunde siehst du im Steam-Overlay. Spielt jemand Ash, trittst du dort mit „Spiel beitreten“ bei; Einladungen an dich nimmst du dort an.",?,Skript-Text,Tools/u4b_menue.py:3045
 ui.your_world_runs_as_a,Deine Welt läuft als Steam-Sitzung für bis zu vier Spieler. Freunde treten über Steam bei oder kommen über deine Einladung.,?,Skript-Text,Tools/u4b_menue.py:3059
 game.new_quest_quest_has_been,"New Quest - {quest}, has been added",BPC_MissionComponent,Baum oder Standardwert,
+src:AK-47,AK-47,DT_ItemData,"Laufzeit-Suche AshT, Zeile AK47 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:AK-47"")"
+src:Flashlight,Flashlight,DT_ItemData,"Laufzeit-Suche AshT, Zeile Addon_Flashlight Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Flashlight"")"
+src:Laser,Laser,DT_ItemData,"Laufzeit-Suche AshT, Zeile Addon_Laser Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Laser"")"
+src:Arrow,Arrow,DT_ItemData,"Laufzeit-Suche AshT, Zeile Arrow Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Arrow"")"
+src:Ancient Knowledge,Ancient Knowledge,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_AncientKnowledge Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Ancient Knowledge"")"
+src:Flint Arrow,Flint Arrow,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Arrow_Flint Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Flint Arrow"")"
+src:Iron Arrow,Iron Arrow,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Arrow_Iron Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Iron Arrow"")"
+src:Steel Arrow,Steel Arrow,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Arrow_Steel Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Steel Arrow"")"
+src:Wooden Arrow,Wooden Arrow,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Arrow_Wood Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wooden Arrow"")"
+src:Metal Axe,Metal Axe,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Axe_Metal Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Metal Axe"")"
+src:Worms,Worms,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Bait_Worms Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Worms"")"
+src:Bedroll,Bedroll,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Bedroll Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Bedroll"")"
+src:Beeswax,Beeswax,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Beeswax Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Beeswax"")"
+src:Beet,Beet,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Beet Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Beet"")"
+src:Wild Berries,Wild Berries,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Berries Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wild Berries"")"
+src:Blueberries,Blueberries,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Berries_Blueberry Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Blueberries"")"
+src:Raspberries,Raspberries,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Berries_Raspberry Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Raspberries"")"
+src:Bolt,Bolt,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Bolt Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Bolt"")"
+src:Bone,Bone,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Bone Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Bone"")"
+src:Book of Knowledge,Book of Knowledge,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_BookOfKnowledge Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Book of Knowledge"")"
+src:Bow,Bow,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Bow Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Bow"")"
+src:Hardwood Bow,Hardwood Bow,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Bow_Hunter Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Hardwood Bow"")"
+src:Legendary Bow,Legendary Bow,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Bow_Legend Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Legendary Bow"")"
+src:Alchemy Station,Alchemy Station,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Build_AlchemyTable Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Alchemy Station"")"
+src:Anvil,Anvil,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Build_Anvil Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Anvil"")"
+src:Bellows,Bellows,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Build_Bellows Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Bellows"")"
+src:Charcoal Kiln,Charcoal Kiln,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Build_CharcoalKiln Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Charcoal Kiln"")"
+src:Cooking Pot,Cooking Pot,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Build_CookingPot Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Cooking Pot"")"
+src:Metal Door Lock,Metal Door Lock,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Build_DoorLock_Metal Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Metal Door Lock"")"
+src:Grindstone,Grindstone,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Build_Grindstone Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Grindstone"")"
+src:Mannequin,Mannequin,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Build_Mannequin Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Mannequin"")"
+src:Mason's Bench,Mason's Bench,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Build_MasonBench Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Mason's Bench"")"
+src:Press Barrel,Press Barrel,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Build_PressBarrel Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Press Barrel"")"
+src:Quench Trough,Quench Trough,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Build_QuenchTrough Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Quench Trough"")"
+src:Stone Door,Stone Door,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Build_Stone_Door Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Stone Door"")"
+src:Stone Arched Door,Stone Arched Door,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Build_Stone_DoorArc Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Stone Arched Door"")"
+src:Metal Trap,Metal Trap,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Build_Trap Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Metal Trap"")"
+src:Water Storage,Water Storage,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Build_WaterStorage Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Water Storage"")"
+src:Cabbage,Cabbage,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cabbage Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Cabbage"")"
+src:Clay,Clay,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Clay Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Clay"")"
+src:Clay Jug,Clay Jug,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_ClayJug Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Clay Jug"")"
+src:Unfired Clay Jug,Unfired Clay Jug,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_ClayJug_Raw Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Unfired Clay Jug"")"
+src:Red Bandana,Red Bandana,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Bandana_Red Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Red Bandana"")"
+src:Yellow Bandana,Yellow Bandana,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Bandana_Yellow Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Yellow Bandana"")"
+src:Blue Pants,Blue Pants,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_BluePants Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Blue Pants"")"
+src:Chainmail Shirt,Chainmail Shirt,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Chain_Body Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Chainmail Shirt"")"
+src:Chainmail Boots,Chainmail Boots,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Chain_Feet Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Chainmail Boots"")"
+src:Chainmail Gloves,Chainmail Gloves,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Chain_Hands Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Chainmail Gloves"")"
+src:Chainmail Coif,Chainmail Coif,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Chain_Head Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Chainmail Coif"")"
+src:Chainmail Leggings,Chainmail Leggings,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Chain_Legs Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Chainmail Leggings"")"
+src:Burgher's Jacket,Burgher's Jacket,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Civil_Body Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Burgher's Jacket"")"
+src:Pointed Hat,Pointed Hat,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Civil_Head Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Pointed Hat"")"
+src:Burgher's Trousers,Burgher's Trousers,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Civil_Legs Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Burgher's Trousers"")"
+src:Dark Leather Boots,Dark Leather Boots,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_DarkLeather_Feet Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Dark Leather Boots"")"
+src:Dark Leather Gloves,Dark Leather Gloves,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_DarkLeather_Hands Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Dark Leather Gloves"")"
+src:Dark Leather Pants,Dark Leather Pants,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_DarkLeather_Legs Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Dark Leather Pants"")"
+src:Gold Jacket,Gold Jacket,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Gold_Body Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Gold Jacket"")"
+src:Gold Hat,Gold Hat,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Gold_Head Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Gold Hat"")"
+src:Jacket,Jacket,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Jacket Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Jacket"")"
+src:Leather Doublet,Leather Doublet,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Leather_Body Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Leather Doublet"")"
+src:Leather Boots,Leather Boots,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Leather_Feet Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Leather Boots"")"
+src:Leather Gloves,Leather Gloves,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Leather_Hands Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Leather Gloves"")"
+src:Leather Cap,Leather Cap,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Leather_Head Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Leather Cap"")"
+src:Leather Trousers,Leather Trousers,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Leather_Legs Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Leather Trousers"")"
+src:Leather Shoes,Leather Shoes,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Leather_Shoes Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Leather Shoes"")"
+src:Light Leather Boots,Light Leather Boots,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_LightLeather_Feet Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Light Leather Boots"")"
+src:Light Leather Gloves,Light Leather Gloves,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_LightLeather_Hands Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Light Leather Gloves"")"
+src:Light Leather Pants,Light Leather Pants,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_LightLeather_Legs Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Light Leather Pants"")"
+src:Shoes,Shoes,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Linen_Feet Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Shoes"")"
+src:Linen Coif,Linen Coif,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Linen_Head Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Linen Coif"")"
+src:Metal Jacket,Metal Jacket,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Metal_Body Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Metal Jacket"")"
+src:Metal Hat,Metal Hat,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Metal_Head Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Metal Hat"")"
+src:Plate Cuirass,Plate Cuirass,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Paladin_Body Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Plate Cuirass"")"
+src:Plate Boots,Plate Boots,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Paladin_Feet Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Plate Boots"")"
+src:Plate Vambraces,Plate Vambraces,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Paladin_Hands Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Plate Vambraces"")"
+src:Paladin Helm,Paladin Helm,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Paladin_Head Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Paladin Helm"")"
+src:Plate Greaves,Plate Greaves,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Paladin_Legs Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Plate Greaves"")"
+src:Pants,Pants,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Pants Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Pants"")"
+src:Rogue's Doublet,Rogue's Doublet,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Rogue_Body Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Rogue's Doublet"")"
+src:Rogue's Doublet (Dark),Rogue's Doublet (Dark),DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Rogue_BodyB Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Rogue's Doublet (Dark)"")"
+src:Rogue's Boots,Rogue's Boots,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Rogue_Feet Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Rogue's Boots"")"
+src:Short Rogue's Boots,Short Rogue's Boots,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Rogue_FeetB Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Short Rogue's Boots"")"
+src:Rogue's Gloves,Rogue's Gloves,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Rogue_Hands Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Rogue's Gloves"")"
+src:Rogue's Hood,Rogue's Hood,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Rogue_Head Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Rogue's Hood"")"
+src:Assassin's Hood,Assassin's Hood,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Rogue_HeadB Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Assassin's Hood"")"
+src:Masked Assassin's Hood,Masked Assassin's Hood,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Rogue_HeadMask Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Masked Assassin's Hood"")"
+src:Rogue's Trousers,Rogue's Trousers,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Rogue_Legs Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Rogue's Trousers"")"
+src:Wool Doublet,Wool Doublet,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Wool_Body Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wool Doublet"")"
+src:Wool Boots,Wool Boots,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Wool_Feet Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wool Boots"")"
+src:Wool Cap,Wool Cap,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Wool_Head Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wool Cap"")"
+src:Wool Trousers,Wool Trousers,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Cloth_Wool_Legs Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wool Trousers"")"
+src:Bone Arm,Bone Arm,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Club_BoneArm Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Bone Arm"")"
+src:Bone Leg,Bone Leg,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Club_BoneLeg Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Bone Leg"")"
+src:Coins,Coins,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Coins Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Coins"")"
+src:Copper Ingot,Copper Ingot,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Copper_Ingot Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Copper Ingot"")"
+src:Copper Lump,Copper Lump,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Copper_Lump Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Copper Lump"")"
+src:Corn,Corn,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Corn Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Corn"")"
+src:Shredded Corn,Shredded Corn,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Corn_Shredded Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Shredded Corn"")"
+src:Bone Crossbow,Bone Crossbow,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Crossbow_Bone Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Bone Crossbow"")"
+src:Heavy Crossbow,Heavy Crossbow,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Crossbow_Heavy Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Heavy Crossbow"")"
+src:Big Pot,Big Pot,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Deco_Pot_001 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Big Pot"")"
+src:Red Flower Pot,Red Flower Pot,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Deco_Pot_002 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Red Flower Pot"")"
+src:Blue Flower Pot,Blue Flower Pot,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Deco_Pot_003 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Blue Flower Pot"")"
+src:Pirate's Shelf,Pirate's Shelf,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Deco_Shelf_001 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Pirate's Shelf"")"
+src:Festive Table,Festive Table,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Deco_Table_004 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Festive Table"")"
+src:Blue Drink,Blue Drink,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Drink_Blue Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Blue Drink"")"
+src:Red Drink,Red Drink,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Drink_Red Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Red Drink"")"
+src:Egg,Egg,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Egg Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Egg"")"
+src:Boiled Egg,Boiled Egg,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Egg_Cooked Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Boiled Egg"")"
+src:Distilled Essence,Distilled Essence,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Essence_Distilled Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Distilled Essence"")"
+src:Chicken Feeder,Chicken Feeder,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Farm_ChickenFeeder Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Chicken Feeder"")"
+src:Large Crop Plot,Large Crop Plot,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Farm_CropPlot_Large Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Large Crop Plot"")"
+src:Medium Crop Plot,Medium Crop Plot,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Farm_CropPlot_Medium Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Medium Crop Plot"")"
+src:Small Crop Plot,Small Crop Plot,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Farm_CropPlot_Small Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Small Crop Plot"")"
+src:Simple Fence Gate,Simple Fence Gate,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Farm_Fence_Gate_001 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Simple Fence Gate"")"
+src:Large Fence,Large Fence,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Farm_Fence_Large_001 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Large Fence"")"
+src:Short Fence,Short Fence,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Farm_Fence_Short_001 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Short Fence"")"
+src:Mud Pile,Mud Pile,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Farm_MudPile Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Mud Pile"")"
+src:Pig Feeder,Pig Feeder,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Farm_PigFeeder Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Pig Feeder"")"
+src:Feather,Feather,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Feather Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Feather"")"
+src:Fertilizer,Fertilizer,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Fertilizer Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Fertilizer"")"
+src:Blue Fish,Blue Fish,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Fish_Blue Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Blue Fish"")"
+src:Orange Fish,Orange Fish,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Fish_Orange Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Orange Fish"")"
+src:Cooked Orange Fish,Cooked Orange Fish,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Fish_Orange_Cooked Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Cooked Orange Fish"")"
+src:Flax,Flax,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Flax Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Flax"")"
+src:Flint,Flint,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Flint Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Flint"")"
+src:Blue Flowers,Blue Flowers,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Flower_Blue Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Blue Flowers"")"
+src:Red Flowers,Red Flowers,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Flower_Red Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Red Flowers"")"
+src:Meat Stew,Meat Stew,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Food_Stew Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Meat Stew"")"
+src:Vegetable Soup,Vegetable Soup,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Food_VegSoup Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Vegetable Soup"")"
+src:Fuel,Fuel,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Fuel Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Fuel"")"
+src:Hide,Hide,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Fur Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Hide"")"
+src:Glass,Glass,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Glass Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Glass"")"
+src:Gold Ingot,Gold Ingot,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Gold_Ingot Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Gold Ingot"")"
+src:Gold Plate,Gold Plate,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Gold_Plate Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Gold Plate"")"
+src:Bone Hammer,Bone Hammer,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Hammer_Bone Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Bone Hammer"")"
+src:Copper Hammer,Copper Hammer,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Hammer_Copper Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Copper Hammer"")"
+src:Iron Hammer,Iron Hammer,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Hammer_Iron Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Iron Hammer"")"
+src:Steel Hammer,Steel Hammer,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Hammer_Steel Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Steel Hammer"")"
+src:Ash Handle,Ash Handle,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Handle_Ash Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Ash Handle"")"
+src:Oak Handle,Oak Handle,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Handle_Oak Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Oak Handle"")"
+src:Copper Hatchet,Copper Hatchet,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Hatchet_Copper Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Copper Hatchet"")"
+src:Metal Hatchet,Metal Hatchet,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Hatchet_Metal Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Metal Hatchet"")"
+src:Steel Hatchet,Steel Hatchet,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Hatchet_Steel Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Steel Hatchet"")"
+src:Greater Healing Potion,Greater Healing Potion,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_HealthPotion_3 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Greater Healing Potion"")"
+src:Hemp,Hemp,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Hemp Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Hemp"")"
+src:Monkshood,Monkshood,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Herb_Aconite Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Monkshood"")"
+src:Moss,Moss,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Herb_Moss Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Moss"")"
+src:Nettle,Nettle,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Herb_Nettle Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Nettle"")"
+src:Yarrow,Yarrow,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Herb_Yarrow Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Yarrow"")"
+src:Herbal Base,Herbal Base,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_HerbalBase Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Herbal Base"")"
+src:Herbal Drink,Herbal Drink,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_HerbalPotion_1 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Herbal Drink"")"
+src:Fortified Herbal Drink,Fortified Herbal Drink,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_HerbalPotion_2 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Fortified Herbal Drink"")"
+src:Greater Herbal Potion,Greater Herbal Potion,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_HerbalPotion_3 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Greater Herbal Potion"")"
+src:Copper Hoe,Copper Hoe,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Hoe_Copper Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Copper Hoe"")"
+src:Iron Hoe,Iron Hoe,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Hoe_Iron Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Iron Hoe"")"
+src:Steel Hoe,Steel Hoe,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Hoe_Steel Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Steel Hoe"")"
+src:Honey,Honey,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Honey Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Honey"")"
+src:Iron Ingot,Iron Ingot,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Iron_Ingot Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Iron Ingot"")"
+src:Iron Lump,Iron Lump,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Iron_Lump Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Iron Lump"")"
+src:Jar,Jar,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Jar Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Jar"")"
+src:Key,Key,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Key Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Key"")"
+src:Copper Knife,Copper Knife,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Knife_Copper Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Copper Knife"")"
+src:Iron Knife,Iron Knife,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Knife_Iron Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Iron Knife"")"
+src:Steel Knife,Steel Knife,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Knife_Steel Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Steel Knife"")"
+src:Burned Meat,Burned Meat,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Meat_Burned Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Burned Meat"")"
+src:Cooked Meat,Cooked Meat,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Meat_Cooked Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Cooked Meat"")"
+src:Raw Meat,Raw Meat,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Meat_Raw Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Raw Meat"")"
+src:Metal Lock,Metal Lock,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_MetalLock Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Metal Lock"")"
+src:Fly Agaric,Fly Agaric,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Mushroom_FlyAgaric Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Fly Agaric"")"
+src:Honey Fungus,Honey Fungus,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Mushroom_Honey Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Honey Fungus"")"
+src:Porcini,Porcini,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Mushroom_Porcini Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Porcini"")"
+src:Copper Ore,Copper Ore,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Ore_Copper Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Copper Ore"")"
+src:Iron Ore,Iron Ore,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Ore_Iron Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Iron Ore"")"
+src:Palm Leaf,Palm Leaf,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_PalmLeaf Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Palm Leaf"")"
+src:Pepper,Pepper,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Pepper Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Pepper"")"
+src:Copper Pickaxe,Copper Pickaxe,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Pickaxe_Copper Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Copper Pickaxe"")"
+src:Metal Pickaxe,Metal Pickaxe,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Pickaxe_Metal Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Metal Pickaxe"")"
+src:Steel Pickaxe,Steel Pickaxe,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Pickaxe_Steel Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Steel Pickaxe"")"
+src:Plant Cord,Plant Cord,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_PlantString Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Plant Cord"")"
+src:Bone Polearm,Bone Polearm,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Polearm_Bone Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Bone Polearm"")"
+src:Metal Polearm,Metal Polearm,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Polearm_Metal Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Metal Polearm"")"
+src:Pumpkin,Pumpkin,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Pumpkin Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Pumpkin"")"
+src:Simple Repair Kit,Simple Repair Kit,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_RepairKit Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Simple Repair Kit"")"
+src:Resin,Resin,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Resin Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Resin"")"
+src:Sand,Sand,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Sand Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Sand"")"
+src:Beet Seeds,Beet Seeds,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Seeds_Beet Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Beet Seeds"")"
+src:Cabbage Seeds,Cabbage Seeds,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Seeds_Cabbage Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Cabbage Seeds"")"
+src:Corn Seeds,Corn Seeds,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Seeds_Corn Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Corn Seeds"")"
+src:Pepper Seeds,Pepper Seeds,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Seeds_Pepper Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Pepper Seeds"")"
+src:Pumpkin Seeds,Pumpkin Seeds,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Seeds_Pumpkin Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Pumpkin Seeds"")"
+src:Shovel,Shovel,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Shovel Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Shovel"")"
+src:Steel Shovel,Steel Shovel,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Shovel_Steel Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Steel Shovel"")"
+src:Seal Chain,Seal Chain,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Siegelkette Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Seal Chain"")"
+src:Sinew,Sinew,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Sinew Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Sinew"")"
+src:Metal Spear,Metal Spear,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Spear_Metal Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Metal Spear"")"
+src:Stamina Potion,Stamina Potion,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_StaminaPotion_2 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Stamina Potion"")"
+src:Greater Stamina Potion,Greater Stamina Potion,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_StaminaPotion_3 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Greater Stamina Potion"")"
+src:Steel Ingot,Steel Ingot,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Steel_Ingot Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Steel Ingot"")"
+src:Steel Lump,Steel Lump,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Steel_Lump Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Steel Lump"")"
+src:Sulfur,Sulfur,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Sulfur Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Sulfur"")"
+src:Curved Sword,Curved Sword,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Sword_Curved Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Curved Sword"")"
+src:Elegant Cutlass,Elegant Cutlass,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Sword_Cutlass Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Elegant Cutlass"")"
+src:Ancestral Blade,Ancestral Blade,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Sword_Legend Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Ancestral Blade"")"
+src:Rapier,Rapier,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Sword_Rapier Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Rapier"")"
+src:Rough Iron Sword,Rough Iron Sword,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Sword_RoughIron Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Rough Iron Sword"")"
+src:Steel Sword,Steel Sword,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Sword_Steel Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Steel Sword"")"
+src:Wooden Sword,Wooden Sword,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Sword_Wood Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wooden Sword"")"
+src:Herbal Tea,Herbal Tea,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Tea_Herbal Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Herbal Tea"")"
+src:Throwing Blade,Throwing Blade,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_ThrowingBlade Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Throwing Blade"")"
+src:Metal Hammer,Metal Hammer,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Warhammer_Metal Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Metal Hammer"")"
+src:Watering Can,Watering Can,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_WateringCan Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Watering Can"")"
+src:Ash Wood,Ash Wood,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Wood_Ash Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Ash Wood"")"
+src:Oak Wood,Oak Wood,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Wood_Oak Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Oak Wood"")"
+src:Wool,Wool,DT_ItemData,"Laufzeit-Suche AshT, Zeile Ash_Wool Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wool"")"
+src:Axe,Axe,DT_ItemData,"Laufzeit-Suche AshT, Zeile Axe Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Axe"")"
+src:Bandana,Bandana,DT_ItemData,"Laufzeit-Suche AshT, Zeile Bandana Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Bandana"")"
+src:Silencer,Silencer,DT_ItemData,"Laufzeit-Suche AshT, Zeile Barrel_Silencer Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Silencer"")"
+src:Black Jacket,Black Jacket,DT_ItemData,"Laufzeit-Suche AshT, Zeile BlackJacket Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Black Jacket"")"
+src:Black Jeans,Black Jeans,DT_ItemData,"Laufzeit-Suche AshT, Zeile BlackJeans Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Black Jeans"")"
+src:Black Shorts,Black Shorts,DT_ItemData,"Laufzeit-Suche AshT, Zeile BlackShorts Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Black Shorts"")"
+src:Wooden Bow,Wooden Bow,DT_ItemData,"Laufzeit-Suche AshT, Zeile Bow Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wooden Bow"")"
+src:Brown Mushroom,Brown Mushroom,DT_ItemData,"Laufzeit-Suche AshT, Zeile BrownMushroom Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Brown Mushroom"")"
+src:Building Plan,Building Plan,DT_ItemData,"Laufzeit-Suche AshT, Zeile BuildingPlan Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Building Plan"")"
+src:Tactical Vest,Tactical Vest,DT_ItemData,"Laufzeit-Suche AshT, Zeile BulletproofVest Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Tactical Vest"")"
+src:Burnt Chicken Meat,Burnt Chicken Meat,DT_ItemData,"Laufzeit-Suche AshT, Zeile BurntChickenMeat Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Burnt Chicken Meat"")"
+src:Burnt Pork,Burnt Pork,DT_ItemData,"Laufzeit-Suche AshT, Zeile BurntPork Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Burnt Pork"")"
+src:Camo Military Helmet,Camo Military Helmet,DT_ItemData,"Laufzeit-Suche AshT, Zeile CamoMilitaryHelmet Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Camo Military Helmet"")"
+src:Camo Military Jacket,Camo Military Jacket,DT_ItemData,"Laufzeit-Suche AshT, Zeile CamoMilitaryJacket Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Camo Military Jacket"")"
+src:Camo Military Jeans,Camo Military Jeans,DT_ItemData,"Laufzeit-Suche AshT, Zeile CamoMilitaryJeans Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Camo Military Jeans"")"
+src:Camo Military Vest,Camo Military Vest,DT_ItemData,"Laufzeit-Suche AshT, Zeile CamoMilitaryVest Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Camo Military Vest"")"
+src:Cloth Cap,Cloth Cap,DT_ItemData,"Laufzeit-Suche AshT, Zeile Cap Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Cloth Cap"")"
+src:Cash,Cash,DT_ItemData,"Laufzeit-Suche AshT, Zeile Cash Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Cash"")"
+src:Chocolate Bar,Chocolate Bar,DT_ItemData,"Laufzeit-Suche AshT, Zeile ChocolateBar Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Chocolate Bar"")"
+src:Cloth,Cloth,DT_ItemData,"Laufzeit-Suche AshT, Zeile Cloth Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Cloth"")"
+src:Cloth Shirt,Cloth Shirt,DT_ItemData,"Laufzeit-Suche AshT, Zeile ClothShirt Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Cloth Shirt"")"
+src:Cooked Chicken Meat,Cooked Chicken Meat,DT_ItemData,"Laufzeit-Suche AshT, Zeile CookedChickenMeat Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Cooked Chicken Meat"")"
+src:Cooked Blue Fish,Cooked Blue Fish,DT_ItemData,"Laufzeit-Suche AshT, Zeile CookedFish Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Cooked Blue Fish"")"
+src:Cooked Pork,Cooked Pork,DT_ItemData,"Laufzeit-Suche AshT, Zeile CookedPork Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Cooked Pork"")"
+src:Cupboard,Cupboard,DT_ItemData,"Laufzeit-Suche AshT, Zeile Cupboard Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Cupboard"")"
+src:Desert Military Helmet,Desert Military Helmet,DT_ItemData,"Laufzeit-Suche AshT, Zeile DesertMilitaryHelmet Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Desert Military Helmet"")"
+src:Desert Military Jeans,Desert Military Jeans,DT_ItemData,"Laufzeit-Suche AshT, Zeile DesertMilitaryJeans Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Desert Military Jeans"")"
+src:Wooden Doors,Wooden Doors,DT_ItemData,"Laufzeit-Suche AshT, Zeile Doors Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wooden Doors"")"
+src:Raw Blue Fish,Raw Blue Fish,DT_ItemData,"Laufzeit-Suche AshT, Zeile Fish Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Raw Blue Fish"")"
+src:Fishing Rod,Fishing Rod,DT_ItemData,"Laufzeit-Suche AshT, Zeile FishingRod Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Fishing Rod"")"
+src:Furnace,Furnace,DT_ItemData,"Laufzeit-Suche AshT, Zeile Furnace Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Furnace"")"
+src:Wooden Garage Doors,Wooden Garage Doors,DT_ItemData,"Laufzeit-Suche AshT, Zeile GarageDoors Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wooden Garage Doors"")"
+src:Wooden Garage Frame,Wooden Garage Frame,DT_ItemData,"Laufzeit-Suche AshT, Zeile GarageFrame Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wooden Garage Frame"")"
+src:Gas mask,Gas mask,DT_ItemData,"Laufzeit-Suche AshT, Zeile GasMask Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Gas mask"")"
+src:Hat,Hat,DT_ItemData,"Laufzeit-Suche AshT, Zeile Hat Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Hat"")"
+src:Herb Seeds,Herb Seeds,DT_ItemData,"Laufzeit-Suche AshT, Zeile HerbSeeds Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Herb Seeds"")"
+src:Hoodie,Hoodie,DT_ItemData,"Laufzeit-Suche AshT, Zeile Hoodie Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Hoodie"")"
+src:Jeans,Jeans,DT_ItemData,"Laufzeit-Suche AshT, Zeile Jeans Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Jeans"")"
+src:Large Backpack,Large Backpack,DT_ItemData,"Laufzeit-Suche AshT, Zeile LargeBackpack Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Large Backpack"")"
+src:Large Storage Chest,Large Storage Chest,DT_ItemData,"Laufzeit-Suche AshT, Zeile LargeStorageChest Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Large Storage Chest"")"
+src:Leather,Leather,DT_ItemData,"Laufzeit-Suche AshT, Zeile Leather Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Leather"")"
+src:Lockpick,Lockpick,DT_ItemData,"Laufzeit-Suche AshT, Zeile Lockpick Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Lockpick"")"
+src:M4,M4,DT_ItemData,"Laufzeit-Suche AshT, Zeile M4 Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:M4"")"
+src:MRE,MRE,DT_ItemData,"Laufzeit-Suche AshT, Zeile MRE Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:MRE"")"
+src:Machette,Machette,DT_ItemData,"Laufzeit-Suche AshT, Zeile Machette Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Machette"")"
+src:Pistol Extended Magazine,Pistol Extended Magazine,DT_ItemData,"Laufzeit-Suche AshT, Zeile Magazine_PistolExtended Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Pistol Extended Magazine"")"
+src:Extended Rifle Magazine,Extended Rifle Magazine,DT_ItemData,"Laufzeit-Suche AshT, Zeile Magazine_RifleExtended Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Extended Rifle Magazine"")"
+src:Sniper Rifle Extended Magazine,Sniper Rifle Extended Magazine,DT_ItemData,"Laufzeit-Suche AshT, Zeile Magazine_SniperExtended Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Sniper Rifle Extended Magazine"")"
+src:Military Boots,Military Boots,DT_ItemData,"Laufzeit-Suche AshT, Zeile MilitaryBoots Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Military Boots"")"
+src:Military Top,Military Top,DT_ItemData,"Laufzeit-Suche AshT, Zeile MilitaryShirt Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Military Top"")"
+src:Molotov,Molotov,DT_ItemData,"Laufzeit-Suche AshT, Zeile Molotov Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Molotov"")"
+src:Night Vission,Night Vission,DT_ItemData,"Laufzeit-Suche AshT, Zeile NightVision Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Night Vission"")"
+src:Parachute,Parachute,DT_ItemData,"Laufzeit-Suche AshT, Zeile Parachute Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Parachute"")"
+src:Pickaxe,Pickaxe,DT_ItemData,"Laufzeit-Suche AshT, Zeile Pickaxe Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Pickaxe"")"
+src:Pills,Pills,DT_ItemData,"Laufzeit-Suche AshT, Zeile Pills Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Pills"")"
+src:9mm Ammunition,9mm Ammunition,DT_ItemData,"Laufzeit-Suche AshT, Zeile PistolAmmo Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:9mm Ammunition"")"
+src:Healing Potion,Healing Potion,DT_ItemData,"Laufzeit-Suche AshT, Zeile Potion Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Healing Potion"")"
+src:Purple Berries,Purple Berries,DT_ItemData,"Laufzeit-Suche AshT, Zeile PurpleBerries Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Purple Berries"")"
+src:Raw Chicken Meat,Raw Chicken Meat,DT_ItemData,"Laufzeit-Suche AshT, Zeile RawChickenMeat Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Raw Chicken Meat"")"
+src:Raw Pork,Raw Pork,DT_ItemData,"Laufzeit-Suche AshT, Zeile RawPork Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Raw Pork"")"
+src:Red Mushroom,Red Mushroom,DT_ItemData,"Laufzeit-Suche AshT, Zeile RedMushroom Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Red Mushroom"")"
+src:45mm NATO Ammunition,45mm NATO Ammunition,DT_ItemData,"Laufzeit-Suche AshT, Zeile RifleAmmo Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:45mm NATO Ammunition"")"
+src:Rocket,Rocket,DT_ItemData,"Laufzeit-Suche AshT, Zeile Rocket Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Rocket"")"
+src:ACOG Scope,ACOG Scope,DT_ItemData,"Laufzeit-Suche AshT, Zeile Scope_Acog Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:ACOG Scope"")"
+src:Holographic Scope,Holographic Scope,DT_ItemData,"Laufzeit-Suche AshT, Zeile Scope_Holo Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Holographic Scope"")"
+src:Sniper Scope,Sniper Scope,DT_ItemData,"Laufzeit-Suche AshT, Zeile Scope_Sniper Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Sniper Scope"")"
+src:Shield,Shield,DT_ItemData,"Laufzeit-Suche AshT, Zeile Shield Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Shield"")"
+src:Shorts,Shorts,DT_ItemData,"Laufzeit-Suche AshT, Zeile Shorts Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Shorts"")"
+src:ShotgunShells,ShotgunShells,DT_ItemData,"Laufzeit-Suche AshT, Zeile ShotgunShells Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:ShotgunShells"")"
+src:Small Backpack,Small Backpack,DT_ItemData,"Laufzeit-Suche AshT, Zeile SmallBackpack Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Small Backpack"")"
+src:Boots,Boots,DT_ItemData,"Laufzeit-Suche AshT, Zeile SmallBoots Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Boots"")"
+src:Sneakers,Sneakers,DT_ItemData,"Laufzeit-Suche AshT, Zeile Sneakers Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Sneakers"")"
+src:.338 Lapua Magnum Ammunition,.338 Lapua Magnum Ammunition,DT_ItemData,"Laufzeit-Suche AshT, Zeile SniperAmmo Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:.338 Lapua Magnum Ammunition"")"
+src:Soda,Soda,DT_ItemData,"Laufzeit-Suche AshT, Zeile Soda Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Soda"")"
+src:Spear,Spear,DT_ItemData,"Laufzeit-Suche AshT, Zeile Spear Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Spear"")"
+src:Stone Roof,Stone Roof,DT_ItemData,"Laufzeit-Suche AshT, Zeile StoneRoof Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Stone Roof"")"
+src:Sweater,Sweater,DT_ItemData,"Laufzeit-Suche AshT, Zeile Sweater Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Sweater"")"
+src:Sword,Sword,DT_ItemData,"Laufzeit-Suche AshT, Zeile Sword Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Sword"")"
+src:Spare Tire,Spare Tire,DT_ItemData,"Laufzeit-Suche AshT, Zeile Tire Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Spare Tire"")"
+src:Sentry,Sentry,DT_ItemData,"Laufzeit-Suche AshT, Zeile Turret Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Sentry"")"
+src:WaterBottle,WaterBottle,DT_ItemData,"Laufzeit-Suche AshT, Zeile WaterBottle Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:WaterBottle"")"
+src:Wheat,Wheat,DT_ItemData,"Laufzeit-Suche AshT, Zeile Wheat Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wheat"")"
+src:Wheat Seeds,Wheat Seeds,DT_ItemData,"Laufzeit-Suche AshT, Zeile WheatSeeds Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wheat Seeds"")"
+src:Winter Military Helmet,Winter Military Helmet,DT_ItemData,"Laufzeit-Suche AshT, Zeile WinterMilitaryHelmet Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Winter Military Helmet"")"
+src:Winter Military Jacket,Winter Military Jacket,DT_ItemData,"Laufzeit-Suche AshT, Zeile WinterMilitaryJacket Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Winter Military Jacket"")"
+src:Winter Military Jeans,Winter Military Jeans,DT_ItemData,"Laufzeit-Suche AshT, Zeile WinterMilitaryJeans Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Winter Military Jeans"")"
+src:Wooden Plank,Wooden Plank,DT_ItemData,"Laufzeit-Suche AshT, Zeile WoodenPlank Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wooden Plank"")"
+src:Wooden Stick,Wooden Stick,DT_ItemData,"Laufzeit-Suche AshT, Zeile WoodenStick Spalte Name","MakeTextfromStringTable(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""src:Wooden Stick"")"
 item.ash_apple.name,Apple,DT_ItemData,Zeile Ash_Apple Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_apple.name"")"
 item.ash_bag_cloth.desc,Sturdy cloth bag. Used for storing and carrying extra items that don't fit in your pockets.,DT_ItemData,Zeile Ash_Bag_Cloth Spalte Description,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_bag_cloth.desc"")"
 item.ash_bag_cloth.name,Cloth Bag,DT_ItemData,Zeile Ash_Bag_Cloth Spalte Name,"LOCTABLE(""/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"", ""item.ash_bag_cloth.name"")"
@@ -609,11 +912,11 @@ me.back,Zurück,WBP_AshHelpWindow,Baum oder Standardwert,
 w2.trade_role,Händler,WBP_AshHelpWindow,Baum oder Standardwert,
 help.page,Bruchstücke + ToText(String),WBP_AshHelpWindow,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:2028
 help.buttons,Knöpfe,WBP_AshHelpWindow,Skript-Text,Tools/u4b_menue.py:3555
-map.a_bed_you_wake_here,Ein Bett: Hier wachst du nach dem Tod wieder auf.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5622
-map.a_place_with_a_crest,"Ein Ort mit Wappen. Hier gibt es Schutz, Handel oder Gefahr.",WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5621
-map.a_player_from_your_group,Ein Mitspieler aus deiner Gruppe.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5623
-map.you_last_died_here_your,Hier bist du zuletzt gestorben. Deine Sachen liegen noch dort.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5624
-map.your_own_marker_it_stays,Dein eigener Marker. Er bleibt nach dem Speichern erhalten.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5626
+map.a_bed_you_wake_here,Ein Bett: Hier wachst du nach dem Tod wieder auf.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5625
+map.a_place_with_a_crest,"Ein Ort mit Wappen. Hier gibt es Schutz, Handel oder Gefahr.",WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5624
+map.a_player_from_your_group,Ein Mitspieler aus deiner Gruppe.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5626
+map.you_last_died_here_your,Hier bist du zuletzt gestorben. Deine Sachen liegen noch dort.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5627
+map.your_own_marker_it_stays,Dein eigener Marker. Er bleibt nach dem Speichern erhalten.,WBP_AshKartenPin,Skript-Text,Tools/u4b_menue.py:5629
 lobby.hosts_camp,Lager des Gastgebers,WBP_AshLager,Baum oder Standardwert,
 lobby.not_ready_yet,noch nicht bereit,WBP_AshLager,Baum oder Standardwert,
 lobby.own_world,Eigene Welt,WBP_AshLager,Baum oder Standardwert,
@@ -673,7 +976,7 @@ pause.group_count,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-K
 pause.row_host,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:3847
 pause.saved_at,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:1746
 pause.saved_at,Bruchstücke + ToText(String),WBP_AshPauseMenu,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:3908
-pause.confirm,Bestätigen,WBP_AshPauseMenu,Skript-Text,Tools/u4b_menue.py:8077
+pause.confirm,Bestätigen,WBP_AshPauseMenu,Skript-Text,Tools/u4b_menue.py:8080
 save.test_world,Testwelt,WBP_AshSaveRow,Baum oder Standardwert,
 save.test_world,Testwelt,WBP_AshSaveRow,Graph Setzen,Tools/u4b_menue.py:3660
 settings.world,Welt,WBP_AshSaveRow,Skript-Text,Tools/u4b_menue.py:1238
@@ -685,12 +988,12 @@ save.test_world,Testwelt,WBP_AshSaveWindow,Baum oder Standardwert,
 save.test_world,Testwelt,WBP_AshSaveWindow,Graph Detail,Tools/u4b_menue.py:3685
 me.load,Laden,WBP_AshSaveWindow,Skript-Text,Tools/u4b_menue.py:1457
 me.load,Laden,WBP_AshSaveWindow,Skript-Text,Tools/u4b_menue.py:1547
-save.off,aus,WBP_AshSaveWindow,Skript-Text,Tools/u4b_menue.py:5165
-host.day,Tageslänge,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:4859
+save.off,aus,WBP_AshSaveWindow,Skript-Text,Tools/u4b_menue.py:5168
+host.day,Tageslänge,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:4862
 set.tab_game,Spiel,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:2228
-settings.how_long_a_day_lasts,Wie lange ein Tag in der Welt dauert.,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:4859
-settings.maximum_number_of_players_in,Wie viele Spieler die Welt höchstens hat.,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:4855
-settings.on_only_steam_friends_can,An: nur Steam-Freunde sehen und betreten die Welt.,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:4857
+settings.how_long_a_day_lasts,Wie lange ein Tag in der Welt dauert.,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:4862
+settings.maximum_number_of_players_in,Wie viele Spieler die Welt höchstens hat.,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:4858
+settings.on_only_steam_friends_can,An: nur Steam-Freunde sehen und betreten die Welt.,WBP_AshSettingRow,Skript-Text,Tools/u4b_menue.py:4860
 me.back,Zurück,WBP_AshSettings,Baum oder Standardwert,
 settings.about,Über,WBP_AshSettings,Baum oder Standardwert,
 settings.about_ash,Über Ash,WBP_AshSettings,Baum oder Standardwert,
@@ -729,6 +1032,7 @@ set.dmgnum,Schadenszahlen,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zei
 set.hints,Hinweise für Einsteiger,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
 set.hints,Hinweise für Einsteiger,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
 set.lang,Sprache,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
+set.lang,Sprache,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
 set.numbers,Zahlen an den Leisten,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
 set.numbers,Zahlen an den Leisten,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST_N (Zeile 4153)
 set.subtitles,Untertitel,WBP_AshSettings,Daten DLabel,u4b_menue.py EINST (Zeile 2234)
@@ -858,6 +1162,7 @@ settings.how_much_the_hud_shows,"Wie viel die Anzeige im Spiel zeigt. Schlank bl
 settings.how_often_the_host_makes,Wie oft der Gastgeber die Welt zusätzlich sichert. Die Welt speichert ohnehin laufend.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
 settings.how_often_the_host_makes,Wie oft der Gastgeber die Welt zusätzlich sichert. Die Welt speichert ohnehin laufend.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
 settings.image_effects_such_as_blur,"Bildeffekte wie Unschärfe, Leuchten und Farbstimmung.",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
+settings.interface_language,Sprache der Oberfläche.,WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
 settings.interface_language_takes_effect_after,Sprache der Oberfläche. Wirkt nach einem Neustart.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
 settings.light_bouncing_off_walls_and,"Licht, das von Wänden und Boden zurückstrahlt. Aus spart viel Leistung, Innenräume werden dunkler.",WBP_AshSettings,Daten DText,u4b_menue.py EINST_N (Zeile 4153)
 settings.matches_the_frame_rate_to,Gleicht die Bildrate an den Bildschirm an und verhindert Risse im Bild. Wirkt sofort.,WBP_AshSettings,Daten DText,u4b_menue.py EINST (Zeile 2234)
@@ -934,6 +1239,7 @@ settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anh
 settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
 settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
 settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
+settings.takes_effect_immediately,Wirkt sofort.,WBP_AshSettings,Daten DText (Anhang),u4b_menue.py EINST_N (Zeile 4153)
 figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
 figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
 figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
@@ -949,7 +1255,9 @@ figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile
 figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
 figv.haut_mittel,Mittel,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
 opt.de,Deutsch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.de,Deutsch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
 opt.en,English,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
+opt.en,English,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
 opt.full,Voll,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST (Zeile 2234)
 opt.full,Voll,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
 opt.high,Hoch,WBP_AshSettings,Daten DWerte,u4b_menue.py EINST_N (Zeile 4153)
@@ -1057,12 +1365,12 @@ set.tab_game,Spiel,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2245
 set.tab_game,Spiel,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4159
 set.textsize,Textgröße,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2241
 set.textsize,Textgröße,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2256
-set.textsize,Textgröße,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4185
+set.textsize,Textgröße,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4186
 settings.accuracy_of_light_on_surfaces,Genauigkeit von Licht auf Oberflächen.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4146
 settings.anti_aliasing,Kantenglättung,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4140
 settings.autosave_host_only,Autospeichern (nur Host),WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2248
-settings.blows_footsteps_tools,"Schläge, Schritte, Werkzeuge.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4176
-settings.camera_shake_on_hits_jumps,"Wackeln der Kamera bei Treffern, Sprüngen und Landungen.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4188
+settings.blows_footsteps_tools,"Schläge, Schritte, Werkzeuge.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4177
+settings.camera_shake_on_hits_jumps,"Wackeln der Kamera bei Treffern, Sprüngen und Landungen.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4189
 settings.coming_later,Kommt später.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2260
 settings.compass_at_the_top_edge,"Kompass am oberen Rand mit Lager, Mitspielern und Zielen.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2238
 settings.density_and_range_of_grass,Dichte und Reichweite von Gras und Büschen.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4145
@@ -1074,49 +1382,49 @@ settings.field_of_view_in_first,"Wie weit du in der Ich-Sicht siehst, in Grad.",
 settings.fire_sparks_dust_and_other,"Feuer, Funken, Staub und andere Teilchen.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4144
 settings.fullscreen_window_or_borderless_window,"Vollbild, eigenes Fenster oder randloses Fenster in Bildschirmgröße. Wirkt sofort.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2251
 settings.how_far_objects_and_shadows,Wie weit Dinge und Schatten in der Ferne gezeichnet werden.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4139
-settings.how_fast_the_camera_turns,Wie schnell sich die Kamera mit der Maus dreht.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4180
-settings.how_fast_the_camera_turns_2,Wie schnell sich die Kamera beim Zielen dreht.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4181
+settings.how_fast_the_camera_turns,Wie schnell sich die Kamera mit der Maus dreht.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4181
+settings.how_fast_the_camera_turns_2,Wie schnell sich die Kamera beim Zielen dreht.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4182
 settings.how_much_the_camera_shakes,Wie stark die Kamera beim Laufen und bei Treffern wackelt.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2259
 settings.how_much_the_hud_shows,"Wie viel die Anzeige im Spiel zeigt. Schlank blendet Leisten aus, solange sie nichts melden.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2236
 settings.how_often_the_host_makes,Wie oft der Gastgeber die Welt zusätzlich sichert. Die Welt speichert ohnehin laufend.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2248
 settings.hud,Anzeige im Spiel,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2235
 settings.hud,Anzeige im Spiel,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4154
 settings.image_effects_such_as_blur,"Bildeffekte wie Unschärfe, Leuchten und Farbstimmung.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4141
-settings.interface,Oberfläche,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4164
+settings.interface,Oberfläche,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4165
 settings.interface_language_takes_effect_after,Sprache der Oberfläche. Wirkt nach einem Neustart.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2249
-settings.light_bouncing_off_walls_and,"Licht, das von Wänden und Boden zurückstrahlt. Aus spart viel Leistung, Innenräume werden dunkler.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4171
+settings.light_bouncing_off_walls_and,"Licht, das von Wänden und Boden zurückstrahlt. Aus spart viel Leistung, Innenräume werden dunkler.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4172
 settings.matches_the_frame_rate_to,Gleicht die Bildrate an den Bildschirm an und verhindert Risse im Bild. Wirkt sofort.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2253
 settings.maximum_frames_per_second_takes,Höchstzahl der Bilder je Sekunde. Wirkt sofort.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2254
-settings.music_volume,Lautstärke der Musik.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4174
+settings.music_volume,Lautstärke der Musik.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4175
 settings.numbers_above_enemies_you_hit,Zahlen über getroffenen Gegnern.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2240
-settings.quality,Qualität,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4168
+settings.quality,Qualität,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4169
 settings.resolution,Auflösung,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2252
 settings.same_setting_as_under_game,Gleiche Einstellung wie unter Spiel.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2256
-settings.same_setting_as_under_game,Gleiche Einstellung wie unter Spiel.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4185
+settings.same_setting_as_under_game,Gleiche Einstellung wie unter Spiel.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4186
 settings.sharpness_and_range_of_shadows,Schärfe und Reichweite der Schatten.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4142
-settings.shows_frames_per_second_in,Zeigt die Bilder je Sekunde in einer Ecke.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4167
+settings.shows_frames_per_second_in,Zeigt die Bilder je Sekunde in einer Ecke.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4168
 settings.shows_values_like_86_100,Zeigt Werte wie 86 / 100 neben Leben und Ausdauer.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2239
 settings.size_of_text_in_windows,Größe der Schrift in Fenstern und Anzeigen.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2241
 settings.size_of_the_subtitles,Größe der Untertitel.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2257
-settings.size_of_the_subtitles,Größe der Untertitel.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4186
+settings.size_of_the_subtitles,Größe der Untertitel.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4187
 settings.smooths_jagged_edges,Glättet treppige Kanten.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4140
 settings.subtitle_size,Untertitelgröße,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2257
-settings.subtitle_size,Untertitelgröße,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4186
+settings.subtitle_size,Untertitelgröße,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4187
 settings.subtitles_for_voices_and_conversations,Untertitel für Stimmen und Gespräche.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:2246
 settings.subtitles_for_voices_and_conversations,Untertitel für Stimmen und Gespräche.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4160
 settings.surface_sharpness_higher_needs_more,Schärfe der Oberflächen. Höher braucht mehr Grafikspeicher.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4143
-settings.text_chat_in_game,Textchat im Spiel.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4166
-settings.voices_of_players_near_you,Sprache der Mitspieler in deiner Nähe.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4178
-settings.volume,Lautstärke,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4172
-settings.volume_of_all_sounds,Lautstärke aller Klänge.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4173
-settings.wind_animals_water_and_other,"Wind, Tiere, Wasser und andere Klänge der Welt.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4175
-settings.world,Welt,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4175
+settings.text_chat_in_game,Textchat im Spiel.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4167
+settings.voices_of_players_near_you,Sprache der Mitspieler in deiner Nähe.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4179
+settings.volume,Lautstärke,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4173
+settings.volume_of_all_sounds,Lautstärke aller Klänge.,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4174
+settings.wind_animals_water_and_other,"Wind, Tiere, Wasser und andere Klänge der Welt.",WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4176
+settings.world,Welt,WBP_AshSettings,Skript-Text,Tools/u4b_menue.py:4176
 coop.world_info,Bruchstücke + ToText(String),WBP_AshWorldRow,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:2824
 settings.world,Welt,WBP_AshWorldRow,Skript-Text,Tools/u4b_menue.py:2850
 map.close_map,Karte schließen,W_Bigmap,Baum oder Standardwert,
 map.nothing_selected,Nichts gewählt,W_Bigmap,Baum oder Standardwert,
 map.wheel_zoom_drag_move_double,Rad: zoomen · Ziehen: verschieben · Doppelklick: Marker,W_Bigmap,Baum oder Standardwert,
-map.enemy_camp,Lager der Feinde,W_Bigmap,Skript-Text,Tools/u4b_menue.py:5830
+map.enemy_camp,Lager der Feinde,W_Bigmap,Skript-Text,Tools/u4b_menue.py:5833
 hud.shell,Hülle,W_Black,Skript-Text,Tools/u4b_menue.py:3124
 chat.configuration,Configuration,W_Chat,Baum oder Standardwert,
 chat.press,Press,W_Chat,Baum oder Standardwert,
@@ -1124,7 +1432,6 @@ chat.to_chat,to Chat,W_Chat,Baum oder Standardwert,
 chat.configuration,Configuration,W_ChatMsg,Baum oder Standardwert,
 craft.queue_by_hand,Queue · by hand,W_Crafting,Baum oder Standardwert,
 craft.search_recipe,Search recipe …,W_Crafting,Baum oder Standardwert,
-key.continue,Continue,W_Dialogue,Baum oder Standardwert,
 chat.configuration,Configuration,W_HUD,Baum oder Standardwert,
 hud.controls_input_bindings,"CONTROLS
 INPUT BINDINGS",W_InputInfo,Baum oder Standardwert,
@@ -1175,9 +1482,9 @@ shop.weight,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format 
 shop.weight,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:6720
 shop.weight,Bruchstücke + ToText(String),W_Shop,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:7187
 shop.amount_each,Bruchstücke + ToText(String),W_Shop_Item,Graph: Append-Kette → Format Text,Tools/u4b_menue.py:7819
-shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6408
-shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6409
-shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6421
-shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6422
-shop.price_coins_2,−{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6409
-shop.price_coins_2,−{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6422
+shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6411
+shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6412
+shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6424
+shop.price_coins,{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6425
+shop.price_coins_2,−{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6412
+shop.price_coins_2,−{price} Münzen,W_Shop_Item,Skript-Text,Tools/u4b_menue.py:6425

@@ -18,8 +18,8 @@ pause.saved_at,saved · {0},gespeichert · {0},{0} Uhrzeit (AsTime),WBP_AshPause
 settings.default,Default: {0},Standard: {0},{0} Standardwert (Text der Wahl),WBP_AshSettings,Tools/u4b_menue.py:2526
 shop.amount_each,{0} · each {1},{0} · je {1},"{0} Anzahl, {1} Stückzahl je Posten",W_Shop_Item,Tools/u4b_menue.py:7819
 shop.coins_after,Your coins after: {0},Deine Münzen danach: {0},{0} Münzen nach dem Handel,W_Shop,Tools/u4b_menue.py:6148; Tools/u4b_menue.py:6718
-shop.price_coins,{price} coins,{price} Münzen,wie im Text,"?, W_Shop_Item",Tools/u4b_menue.py:3172; Tools/u4b_menue.py:6408; Tools/u4b_menue.py:6409; Tools/u4b_menue.py:6421; Tools/u4b_menue.py:6422
-shop.price_coins_2,−{price} coins,−{price} Münzen,wie im Text,W_Shop_Item,Tools/u4b_menue.py:6409; Tools/u4b_menue.py:6422
+shop.price_coins,{price} coins,{price} Münzen,wie im Text,"?, W_Shop_Item",Tools/u4b_menue.py:3172; Tools/u4b_menue.py:6411; Tools/u4b_menue.py:6412; Tools/u4b_menue.py:6424; Tools/u4b_menue.py:6425
+shop.price_coins_2,−{price} coins,−{price} Münzen,wie im Text,W_Shop_Item,Tools/u4b_menue.py:6412; Tools/u4b_menue.py:6425
 shop.total,Total: {0} coins,Summe: {0} Münzen,{0} Betrag mit Vorzeichen,W_Shop,Tools/u4b_menue.py:6147; Tools/u4b_menue.py:6717
 shop.trader_place,{0} · buys and sells,{0} · kauft und verkauft,{0} Ort des Händlers,W_Shop,Tools/u4b_menue.py:6197
 shop.weight,Weight {0} / {1} kg,Gewicht {0} / {1} kg,"{0} Last, {1} Traglast",W_Shop,Tools/u4b_menue.py:6486; Tools/u4b_menue.py:6720; Tools/u4b_menue.py:7187

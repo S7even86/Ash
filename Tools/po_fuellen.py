@@ -3,6 +3,10 @@
 Aufruf:
   python -I Tools/po_fuellen.py <Game.po>                 füllt msgstr der vom Dashboard exportierten PO (überschreibt sie)
   python -I Tools/po_fuellen.py <Game.manifest> <Game.po> baut die PO aus dem Gather-Manifest neu (msgctxt "Namespace,Key")
+  python -I Tools/po_fuellen.py --beide [Quelle] [Ziel]   liest <Quelle>/en|de/Game.po (Standard H:/ASH/Content/Localization/Game, nur lesen),
+                                                          schreibt <Ziel>/en_Game.po und de_Game.po (Standard H:/ASH/Saved/qa/loc) + je _ohne_treffer.csv
+      en: deutsche Quelle (u4_texte heute=de, ash_st_texte_ersatz „heute“) -> msgstr = Englisch; englische Quelle bleibt (Quelle gilt)
+      de: englische Quelle -> Deutsch, deutsche Quelle -> msgstr = msgid, ST_AshUI (auch src:-Keys) -> Spalte de
   python -I Tools/po_fuellen.py --pruefen                 Selbstprüfung ohne Dateien
 Danach im Dashboard: Import → Compile (de/Game.locres).
 Zuordnung über den Quelltext (msgid = EN); Einträge der String-Tabelle (msgctxt "ST_AshUI,<Key>") über den Key aus ash_st_texte.csv. Gibt es denselben EN-Text mehrfach (Chest = Kiste/Brust), entscheidet die Spalte
@@ -46,10 +50,27 @@ def liste_laden(pfad=LISTE):
         for z in csv.DictReader(open(ueb, encoding="utf-8", newline="")):
             if z["en"] and z["de"] and (norm(z["en"]) not in tab or z["bereich"].startswith("@")):
                 tab.setdefault(norm(z["en"]), []).append((z["de"], z["bereich"].split()))
-    for z in zeilen:   # Quelle noch deutsch (vor L2): msgstr = derselbe deutsche Text
-        if z["heute"] == "de" and z["de"] and norm(z["de"]) not in tab:
-            tab[norm(z["de"])] = [(z["de"], z["quelle"].split())]
+    for k, (de, _) in de_quellen_laden().items():   # Quelle noch deutsch (vor L2): msgstr = derselbe deutsche Text
+        if k not in tab:
+            tab[k] = [(de, [])]
     return tab
+
+
+ERSATZ = os.path.join(os.path.dirname(LISTE), "ash_st_texte_ersatz.csv")
+
+
+def de_quellen_laden():
+    """Texte, die heute noch deutsch im Spiel stehen: norm(DE) -> (DE, EN). Aus u4_texte (heute=de) und ash_st_texte_ersatz.csv (heute)."""
+    out = {}
+    for z in csv.DictReader(open(LISTE, encoding="utf-8", newline="")):
+        if z["heute"] == "de" and z["de"] and z["en"]:
+            out.setdefault(norm(z["de"]), (z["de"], z["en"]))
+    if os.path.exists(ERSATZ) and os.path.exists(ST_CSV):
+        en = {z["Key"]: z["SourceString"] for z in csv.DictReader(open(ST_CSV, encoding="utf-8", newline=""))}
+        for z in csv.DictReader(open(ERSATZ, encoding="utf-8", newline="")):
+            if z["key"] in en and norm(z["heute"]) != norm(en[z["key"]]) and "ToText" not in z["heute"]:
+                out.setdefault(norm(z["heute"]), (z["heute"], en[z["key"]]))
+    return out
 
 
 FENSTER = os.path.join(os.path.dirname(LISTE), "u4_alle_fenster.csv")
@@ -91,31 +112,70 @@ def waehlen(kand, ort):
     return None if all(any(q.startswith("@") for q in quellen) for _, quellen in kand) else kand[0][0]
 
 
-def po_fuellen(text, tab, st=None):
-    """Füllt msgstr in PO-Text. Gibt (neuer Text, gefüllt, ohne Treffer) zurück."""
+MSGID = re.compile(r'^msgid "((?:[^"\\]|\\.)*)"((?:\n"(?:[^"\\]|\\.)*")*)', re.M)
+MSGSTR = re.compile(r'^msgstr "((?:[^"\\]|\\.)*)"((?:\n"(?:[^"\\]|\\.)*")*)', re.M)
+
+
+def zusammen(m):
+    return unesc(m.group(1) + "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(2))))
+
+
+def bloecke_fuellen(text, finde):
+    """finde(src, ns, key, block) -> neuer msgstr | None (ohne Treffer) | False (unverändert, kein Fehlen)."""
     bloecke, gefuellt, fehlt = text.replace("\r\n", "\n").split("\n\n"), 0, []
     for i, b in enumerate(bloecke):
-        m = re.search(r'^msgid "((?:[^"\\]|\\.)*)"((?:\n"(?:[^"\\]|\\.)*")*)', b, re.M)
-        if not m:
-            continue
-        src = unesc(m.group(1) + "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(2))))
-        if not src:
+        m = MSGID.search(b)
+        if not m or not zusammen(m):
             continue   # Kopf
+        src = zusammen(m)
         ctx = re.search(r'^msgctxt "((?:[^"\\]|\\.)*)"', b, re.M)
-        ns, _, key = unesc(ctx.group(1)).partition(",") if ctx else ("", "", "")
-        if ns == ST_NS:   # String-Tabelle ST_AshUI: Zuordnung über den Key, nicht über den Text
-            de = (st or {}).get(key)
-        else:
-            kand = tab.get(norm(src))
-            de = waehlen(kand, b) if kand else None
-        if de is None:
-            ort = re.search(r"^#\. SourceLocation:\s*(.+)$", b, re.M)
-            fehlt.append((src, unesc(ctx.group(1)) if ctx else "", ort.group(1).strip() if ort else ""))
+        ctxt = unesc(ctx.group(1)) if ctx else ""
+        ns, _, key = ctxt.partition(",")
+        neu = finde(src, ns, key.replace("\\,", ","), b)
+        if neu is False:
             continue
-        b = re.sub(r'^msgstr "(?:[^"\\]|\\.)*"(\n"(?:[^"\\]|\\.)*")*', lambda _: f'msgstr "{esc(de)}"', b, flags=re.M)
-        bloecke[i] = b
+        if neu is None:
+            ort = re.search(r"^#\. SourceLocation:\s*(.+)$", b, re.M)
+            fehlt.append((src, ctxt, ort.group(1).strip() if ort else ""))
+            continue
+        bloecke[i] = MSGSTR.sub(lambda _: f'msgstr "{esc(neu)}"', b)
         gefuellt += 1
     return "\n\n".join(bloecke), gefuellt, fehlt
+
+
+def po_fuellen(text, tab, st=None):
+    """Füllt msgstr (de) in PO-Text. Gibt (neuer Text, gefüllt, ohne Treffer) zurück."""
+    def finde(src, ns, key, b):
+        if ns == ST_NS:   # String-Tabelle ST_AshUI: Zuordnung über den Key, nicht über den Text
+            return (st or {}).get(key)
+        kand = tab.get(norm(src))
+        return waehlen(kand, b) if kand else None
+    return bloecke_fuellen(text, finde)
+
+
+def sieht_deutsch_aus(src, b):
+    # ponytail: Umlaute oder Ash-eigenes Widget (U4b-Graphen mit deutscher Quelle); Paket-Texte gelten als englisch
+    return bool(re.search(r"[äöüÄÖÜß„“]", src)) or "/WBP_Ash" in b
+
+
+def po_fuellen_en(text, de_en, st=None):
+    """en-PO: deutsche Quelle -> msgstr = Englisch; englische Quelle und ST_AshUI bleiben (Quelle gilt). Ohne Treffer = deutsch ohne EN."""
+    def finde(src, ns, key, b):
+        en = de_en.get(norm(src))
+        if en is not None and ns != ST_NS:
+            return en[1]
+        return None if ns != ST_NS and sieht_deutsch_aus(src, b) else False
+    return bloecke_fuellen(text, finde)
+
+
+def zaehlen(text):
+    """(msgstr gefüllt, msgstr leer) ohne Kopf."""
+    voll = leer = 0
+    for b in text.split("\n\n"):
+        m, s = MSGID.search(b), MSGSTR.search(b)
+        if m and s and zusammen(m):
+            voll, leer = (voll + 1, leer) if zusammen(s) else (voll, leer + 1)
+    return voll, leer
 
 
 KOPF = ('msgid ""\nmsgstr ""\n"Project-Id-Version: Game\\n"\n"Language: de\\n"\n"MIME-Version: 1.0\\n"\n'
@@ -138,6 +198,19 @@ def manifest_zu_po(manifest, tab):
         ctx = esc(ns.replace(",", "\\,") + "," + key)
         teile.append(f'#. Key:\t{key}\n#. SourceLocation:\t{pfad}\n#: {pfad}\nmsgctxt "{ctx}"\nmsgid "{esc(src)}"\nmsgstr ""\n')
     return po_fuellen("\n".join(teile), tab)
+
+
+QUELLE_ORDNER = "H:/ASH/Content/Localization/Game"   # nur lesen
+ZIEL_ORDNER = "H:/ASH/Saved/qa/loc"
+
+
+def liste_schreiben(liste, fehlt):
+    from collections import Counter
+    with open(liste, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["msgid", "msgctxt", "SourceLocation", "einordnung"])
+        w.writerows([*e, einordnen(e[0], e[2])] for e in fehlt)
+    print(" ", os.path.basename(liste), dict(Counter(einordnen(e[0], e[2]).split(":")[0] for e in fehlt)))
 
 
 def lesen(pfad):
@@ -171,15 +244,37 @@ def pruefen():
     po3 = ('msgctxt "ST_AshUI,shop.total"\nmsgid "Total: {0} coins"\nmsgstr ""\n\nmsgctxt "ST_AshUI,fehlt.key"\nmsgid "Close map"\nmsgstr ""\n')
     neu, n, fehlt = po_fuellen(po3, {"close map": [("Karte schließen", [])]}, {"shop.total": "Summe: {0} Münzen"})
     assert n == 1 and 'msgstr "Summe: {0} Münzen"' in neu and fehlt == [("Close map", "ST_AshUI,fehlt.key", "")], (n, fehlt)   # ST nur über Key
+    po4 = ('#. SourceLocation:\t/Game/Ash/UI/WBP_AshSettings.X\nmsgctxt "[A],1"\nmsgid "Rucksack"\nmsgstr "Rucksack"\n\n'
+           'msgctxt "[A],2"\nmsgid "Close map"\nmsgstr "Close map"\n\nmsgctxt "[A],3"\nmsgid "Größe"\nmsgstr "Größe"\n\n'
+           '#. SourceLocation:\t/Game/Ash/UI/WBP_AshCoop.X\nmsgctxt "[A],4"\nmsgid "Freunde"\nmsgstr ""\n\n'
+           'msgctxt "ST_AshUI,src:Yes\\\\, go"\nmsgid "Yes, go"\nmsgstr ""\n')
+    neu, n, fehlt = po_fuellen_en(po4, {"rucksack": ("Rucksack", "Backpack")})
+    assert n == 1 and 'msgid "Rucksack"\nmsgstr "Backpack"' in neu and 'msgstr "Close map"' in neu, neu
+    assert [f[0] for f in fehlt] == ["Größe", "Freunde"] and zaehlen(neu) == (3, 2), (fehlt, zaehlen(neu))
+    neu, n, fehlt = po_fuellen(po4, {}, {"src:Yes, go": "Ja, los"})
+    assert 'msgstr "Ja, los"' in neu and n == 1, neu   # Komma im Key (UE schreibt „\,“)
     echt = liste_laden()
     assert all(de for v in echt.values() for de, _ in v), "u4_texte.csv hat leere DE"
-    print("Selbstprüfung ok;", len(echt), "EN-Texte in der Liste;", len(st_laden()), "Keys in ash_st_texte.csv")
+    print("Selbstprüfung ok;", len(echt), "Texte in der Liste;", len(de_quellen_laden()), "deutsche Quellen;", len(st_laden()), "Keys in ash_st_texte.csv")
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a == ["--pruefen"]:
         pruefen()
+        sys.exit()
+    if a[:1] == ["--beide"]:
+        quelle, ziel = (a[1:] + [QUELLE_ORDNER, ZIEL_ORDNER][len(a) - 1:])[:2]
+        os.makedirs(ziel, exist_ok=True)
+        tab, st, de_en = liste_laden(), st_laden(), de_quellen_laden()
+        for spr in ("en", "de"):
+            text = lesen(os.path.join(quelle, spr, "Game.po"))
+            neu, n, fehlt = po_fuellen_en(text, de_en) if spr == "en" else po_fuellen(text, tab, st)
+            datei = os.path.join(ziel, f"{spr}_Game.po")
+            open(datei, "w", encoding="utf-8-sig", newline="\n").write(neu)
+            liste_schreiben(os.path.splitext(datei)[0] + "_ohne_treffer.csv", fehlt)
+            voll, leer = zaehlen(neu)
+            print(f"{datei}: {n} msgstr gesetzt; danach {voll} gefüllt, {leer} leer; {len(fehlt)} ohne Treffer")
         sys.exit()
     if len(a) not in (1, 2):
         sys.exit(__doc__)
@@ -193,10 +288,5 @@ if __name__ == "__main__":
     os.makedirs(os.path.dirname(os.path.abspath(ziel)), exist_ok=True)
     open(ziel, "w", encoding="utf-8-sig", newline="\n").write(neu)   # mit BOM wie der Export des Dashboards
     liste = os.path.splitext(ziel)[0] + "_ohne_treffer.csv"
-    with open(liste, "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(["msgid", "msgctxt", "quelle", "einordnung"])
-        w.writerows([*f, einordnen(f[0], f[2])] for f in fehlt)
-    from collections import Counter
-    print(dict(Counter(einordnen(f[0], f[2]).split(":")[0] for f in fehlt)))
+    liste_schreiben(liste, fehlt)
     print(f"{ziel}: {n} msgstr gefüllt, {len(fehlt)} msgid ohne Treffer -> {liste}")
