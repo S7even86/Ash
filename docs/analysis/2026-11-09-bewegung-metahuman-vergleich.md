@@ -262,6 +262,34 @@ Beide Prüfer haben nur gelesen (Skelett-Knochen, Namens-Tabellen und Verweise a
 ### Was die Prüfer bestätigt haben
 Zahlen der Pose-Search-Datenbanken und Chooser aller Pakete, UMPS-Animationsbestand 171/69/29, Bauteile und Größen der Figuren, alle Log-Aussagen der Play-Läufe, Lizenzlage (GASP im Fab-Export, ACF/AAMS/AGLS nicht), Chooser-Bindung an `SandboxCharacter_CMC_ABP`, UEFN-Knochen als Teilmenge der Manny-Knochen, das Nein zu ACF, AGLS und GASP_MP als Grundlage, AAMS als bester Zusatz (eher unterbewertet: Motion Matching auf dem UMPS-Skelett, Rutschen, Leitern). NPCs nutzen `ABP_AIHuman`, `ABP_Zombie` usw., nicht `ABP_Human`; die NPC-Leistung bleibt unberührt.
 
+## Tabelle je Bewegungsart: Grundart und Tausch (10.11., 0:15)
+
+**Entscheidung S7even (10.11., 0:10, nach Ansicht aller Kandidaten):** GASP_MP 5.7 + Mutable fällt weg (läuft in 5.8 nicht). ACF und Action Adventure Movement sind „ganz ok“, daraus dürfen Mechaniken genommen werden. Vorgehen: **eine Grundart, dann je Bewegungsart tauschen**, nicht jedes Paket als Ganzes. Grundart ist GASP 5.8 (frei, 5.8, MetaHuman-Beispiel, Weg „Puppe“ ohne Umrechnen); AAMS liefert Klettern, Leitern, Seile; ACF und AGLS liefern nur Clips; Kampf bleibt Ash. Summe passt zur Schätzung 11–15 Bautage (ohne „später“).
+
+| Bewegungsart | Grundart / Quelle | Clips | Lücke / offen | Aufwand |
+|---|---|---|---|---|
+| Unbewaffnet gehen, laufen, sprinten; Starts, Stopps, Drehen, Lehnen | **GASP 5.8** (Grundart, Weg „Puppe“) | 2008 Clips, 155 Datenbanken | keine; Koop der CMC-Puppe im Probe-Tag messen | Probe-Tag + Schritt 2 (3–4 Tage) |
+| Ducken, Schleichen | GASP | 478 | keine | dabei |
+| Springen, Fallen, Landen, Landerolle | GASP | dabei | keine | dabei |
+| Traversal: Vault, Hurdle, Mantle | GASP | 79 | Kanten-Marker an Ash-Bauteilen (UMPS-Hausteile) | 0,5 Tag |
+| Rutschen | GASP | 40 | keine | dabei |
+| Ragdoll, Aufstehen | GASP (Physics Control) | 57 | Tod/Grab aus Paket 7e anbinden | 0,5 Tag |
+| Klettern an Kanten, freies Hängen | **AAMS** (Bauteil, Manny-Skelett, Koop belegt) | 159 | Lizenz-Tor Kaufnachweis; Kletterkanten setzen | 2–3 Tage |
+| Leitern, Seile, Balken | AAMS | 14 Leitern + Seile | Lizenz-Tor | 1 Tag |
+| Schwimmen, Tauchen | **UMPS** `ABP_Human` hat Schwimmen; sonst AAMS | AAMS 21 | erst prüfen, ob UMPS reicht (Wasser-System Ash) | 0–1 Tag |
+| Liegen (Prone) | UMPS `ABP_Human` | dabei | kein Paket hat es sonst | dabei |
+| Rollen, Ausweichen | Clips aus AAMS (8) oder ACF (14 + 5 Montagen), als Montage in Ash | 8 / 19 | ACF-Clips einmal UEFN→Manny umrechnen (Skript) | 0,5–1 Tag |
+| Bewaffnete Fortbewegung (Waffe in der Hand) | **Ash-Kampf**: vorhandene Sätze (Schwert, Bogen, Werkzeug) als Oberkörper-Schicht über GASP | Ash-Lager 1879 FBX | Schicht-Trennung (Upper Body Slot) auf der Puppe | 1–2 Tage |
+| Nahkampf: Angriffe, Kombos, schwere Kombo, Aufladen | **Ash-Kampf** (Kombo-System, Schwert Teil 1–3) | Ash | ACF-Clips (75 + 19) nur als Quelle für Lücken, kein ACF-Gerüst | je Waffe laut Skill neue-waffe-werkzeug |
+| Block, Parade | ACF-Clips als Quelle, Logik in Ash | ACF ✓ | kein Schild im Slice (Entscheidung) | später |
+| Faustkampf | AGLS (80) oder ACF, nur Clips | 80 | Lizenz AGLS (Patreon) klären | später |
+| Bogen | Ash (Essential Bow, Bogen-Kapitel) | Ash | Reste STAND Punkt 17 | dabei |
+| Hinrichtung, Takedown | GASP Interaktionen | 40 | Paare je Gegner (Falle Hinrichtungs-Paare) | später |
+| Zustandsposen verletzt, müde, kalt | AGLS verletzt (14); müde/kalt aus dem Lager (Quaternius CC0) oder selbst | 14 + Lager | kalt und müde hat kein Paket; Lizenz AGLS | 1–2 Tage |
+| Sitzen, Smart Objects | GASP | ✓ | nach dem Slice | später |
+| Reiten | ACF nur als Idee (Pferd, Wyvern) | – | nicht im Slice | – |
+| Deckungssystem | – | – | nicht nötig (nur AGLS, Einzelspieler) | – |
+
 ## Lizenz und Herkunft (für `docs/reference/lager-lizenzen.md`)
 - Combat Master Combat Anims Bundle: laut Lizenzliste (Nachtrag 25.10.) ohne Kaufnachweis, vor Verwendung klären.
 - GASP: Epic, kostenlos, Standardlizenz, Kennzeichen „Verwendung mit KI zulässig: Nein“ (Gedächtnis gasp). Herkunft der MP-/Mutable-Fassung in Runde 4 prüfen.
