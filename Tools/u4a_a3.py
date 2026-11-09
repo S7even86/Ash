@@ -121,6 +121,23 @@ KAESTEN = [   # (Blueprint, Kasten, Inhalt oder None = einziges Kind, Rahmen, Ti
 NEBENTEXTE = [(P_INV, "Text_InventoryWeight"), (P_INV, "AshChestSlots"), (P_INV, "AshBenchWho"), (P_CRAFT, "AshCQueueHead_R")]
 
 
+# Sprache (L0, 09.11.): Texte nur über die String-Tabelle ST_AshUI (Quelle Tools/ash_tables/st_ash_ui.csv, Englisch;
+# Deutsch über die Übersetzung). unreal.Text(...) und DSL-Literale haben keinen Schlüssel und landen nicht im Gather.
+ST_PATH = "/Game/Ash/UI/Localization/ST_AshUI"
+ST_ID = ST_PATH + ".ST_AshUI"
+ST_CSV = "G:/Game/Tools/ash_tables/ash_st_texte.csv"   # nicht st_ash_ui.csv: unter Windows dieselbe Datei wie die alte ST_Ash_UI.csv
+
+
+def st_text(key):
+    if not unreal.StringTableLibrary.is_registered_table_entry(ST_ID, key):
+        raise RuntimeError(f"ST_AshUI ohne Eintrag {key} (erst Abschnitt st laufen lassen)")
+    return unreal.TextLibrary.text_from_string_table(ST_ID, key)
+
+
+def titel_key(titel):
+    return "frame." + titel.lower()
+
+
 def fig_kasten(bp):
     """W_ArmorPanel liegt ohne Kasten im Canvas: Border mit derselben Lage davor, Panel hinein (Name und Variable bleiben)."""
     if w_(bp, "AshFigBox"):
@@ -149,7 +166,7 @@ def rahmen_um(bp, kasten, inhalt, rname, titel, kopf):
             newParent=ref(f"{bp_pfad(bp)}:WidgetTree.{kasten}"), childIndex=0)
         slot(w_(bp, inhalt), h="FILL", v="FILL")
     slot(w_(bp, rname), pad=(0, 0, 0, 0), h="FILL", v="FILL")
-    w_(bp, rname).set_editor_property("Titel", unreal.Text(titel))
+    w_(bp, rname).set_editor_property("Titel", st_text(titel_key(titel)))
     k = w_(bp, kasten)
     k.set_editor_property("background", brush(draw="NO_DRAW_TYPE"))   # Grund und Linien malt der Rahmen
     k.set_editor_property("padding", unreal.Margin(0, 0, 0, 0))
@@ -157,6 +174,24 @@ def rahmen_um(bp, kasten, inhalt, rname, titel, kopf):
         vis(w_(bp, kopf), "COLLAPSED")                                   # Titel steht jetzt im Rahmen
     reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{rname}"), bIsVariable=True)
 
+
+if A3 == "st":
+    import csv as _csv, io as _io
+    if not eal.does_asset_exist(ST_PATH):
+        unreal.AssetToolsHelpers.get_asset_tools().create_asset("ST_AshUI", ST_PATH.rsplit("/", 1)[0], unreal.StringTable, unreal.StringTableFactory())
+    st = unreal.load_asset(ST_PATH)
+    zeilen = list(_csv.DictReader(open(ST_CSV, encoding="utf-8")))
+    assert len({z["Key"] for z in zeilen}) == len(zeilen), "doppelte Keys"
+    out = _io.StringIO(); w = _csv.writer(out, lineterminator="\n"); w.writerow(["Key", "SourceString"])
+    for z in zeilen:
+        w.writerow([z["Key"], z["SourceString"]])
+    have = {k: unreal.StringTableLibrary.get_table_entry_source_string(ST_ID, k) for k in unreal.StringTableLibrary.get_keys_from_string_table(ST_ID)}
+    if have != {z["Key"]: z["SourceString"] for z in zeilen}:
+        st.modify()
+        assert unreal.StringTableLibrary.import_table_from_csv_string(ST_ID, out.getvalue()), "ST nicht eingelesen"
+        meine.append(ST_PATH)
+    print(TAG, "ST_AshUI", len(zeilen), "Einträge, Namespace", unreal.StringTableLibrary.get_table_namespace(ST_ID))
+    speichern()
 
 if A3 == "rahmen":
     for bp in (P_INV, P_CRAFT):
@@ -635,3 +670,78 @@ if A3 in ("codeschloss_raus", "codeschloss_zurueck"):
         _json.dump(sich, open(CODE_DATEI, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         unreal.EditorLevelLibrary.save_current_level()
         print(TAG, "Codeschloss zurück für", karte)
+
+
+# ===================== Nacharbeit Aufgabe 1 (Leitung 09.11.): Ausrüstungs-Kasten mit ausblenden, Rucksack höher =====================
+# AshLayout blendete nur W_ArmorPanel aus; der neue Kasten AshFigBox (mit Rahmen) blieb bei Kiste, Werkbank und Feuer stehen.
+# Jetzt schaltet AshLayout den Kasten. Rucksack im Inventar-Zustand bis 0,70 (vorher 0,589, zwei Reihen sichtbar), In der Nähe darunter.
+if A3 == "fig_sicht":
+    bp = P_INV
+    b = unreal.load_asset(bp)
+    g = BT.get_graph(b, "AshLayout")
+    # ToggleWidgetAsVariable legt hier keinen Getter an (geprüft 09.11.) -> Kasten über W_ArmorPanel.GetParent schalten
+    _d = BT.read_graph_dsl(g)
+    if "(Widget|GetParent (Variables|W_Inventory|GetW_ArmorPanel))" not in _d and "GetChildAt (Variables|W_Inventory|GetAshCanvas)" not in _d:   # fig_name ersetzt GetParent
+        k = lambda pid: re.sub(r"\(0x[0-9A-Fa-f]+\)", "", str(pid))
+        infos = BT.get_node_infos(BT.find_nodes(g, ""))
+        vis_ws = {k(p.pin_id): p for n in infos if str(n.type_id).endswith("|AshVis") for p in n.input_pins if str(p.name) == "W"}
+        alt = [n for n in infos if str(n.type_id).endswith("GetW_ArmorPanel")
+               and any(k(c) in vis_ws for p in n.output_pins for c in p.connected_pins)]
+        assert len(alt) == 1, len(alt)
+        ziel = vis_ws[[k(c) for p in alt[0].output_pins for c in p.connected_pins if k(c) in vis_ws][0]]
+        BT.break_pins(alt[0].output_pins[0].pin_id, ziel.pin_id)
+        gp = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(g, "GetParent")]
+        par = BT.get_node_infos([BT.create_node(g, [i for i in gp if i.endswith("Widget|GetParent")][0], unreal.IntPoint(200, 0))])[0]
+        BT.connect_pins(alt[0].output_pins[0].pin_id, next(p for p in par.input_pins if str(p.name) == "self").pin_id)
+        BT.connect_pins(next(p for p in par.output_pins if str(p.name) == "ReturnValue").pin_id, ziel.pin_id)
+        print(TAG, "AshLayout schaltet AshFigBox (über GetParent)")
+    n_anker = 0
+    for n in BT.get_node_infos(BT.find_nodes(g, "")):
+        for p in n.input_pins:
+            if "Y=0.589400" in str(p.value):
+                BT.set_pin_value(p.pin_id, str(p.value).replace("Y=0.589400", "Y=0.700000"))
+                n_anker += 1
+    print(TAG, "Rucksack-Anker", n_anker)
+    s = w_(bp, "AshNearbyBox").get_editor_property("slot")
+    ld = s.get_editor_property("layout_data")
+    an = ld.get_editor_property("anchors")
+    an.set_editor_property("minimum", unreal.Vector2D(0.05, 0.725))
+    ld.set_editor_property("anchors", an)
+    s.set_editor_property("layout_data", ld)
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
+
+
+# ===================== Nacharbeit Aufgabe 1b (Leitung 09.11.): Ausrüstungs-Kasten über seinen Platz in AshCanvas =====================
+# W_ArmorPanel liegt im Rahmen-Platz (NamedSlot): GetParent erreicht AshFigBox nicht, und ToggleWidgetAsVariable legt in
+# W_Inventory keinen Getter an (geprüft 09.11.). AshLayout schaltet darum GetChildAt(AshCanvas, Index von AshFigBox).
+# ponytail: fester Index; nach jedem Umbau der AshCanvas-Kinder diesen Abschnitt erneut laufen lassen (prüft und setzt den Index neu).
+if A3 == "fig_name":
+    bp = P_INV
+    b = unreal.load_asset(bp)
+    idx = [c.get_name() for c in w_(bp, "AshCanvas").get_all_children()].index("AshFigBox")   # echte Reihenfolge im Panel
+    g = BT.get_graph(b, "AshLayout")
+    infos = BT.get_node_infos(BT.find_nodes(g, ""))
+    par = [n for n in infos if str(n.type_id).endswith("Widget|GetParent")]
+    gca = [n for n in infos if str(n.type_id).endswith("Panel|GetChildAt")]
+    if par:
+        assert len(par) == 1, len(par)
+        ziel = [c for p in par[0].output_pins for c in p.connected_pins][0]
+        quelle = [c for p in par[0].input_pins if str(p.name) == "self" for c in p.connected_pins]
+        for n in infos:   # GetW_ArmorPanel-Getter vor GetParent mit entfernen
+            if quelle and any(re.sub(r"\(0x[0-9A-Fa-f]+\)", "", str(p.pin_id)) == re.sub(r"\(0x[0-9A-Fa-f]+\)", "", str(quelle[0])) for p in n.output_pins):
+                BT.delete_node(n.node)
+        BT.delete_node(par[0].node)
+        cv = BT.get_node_infos([BT.create_node(g, "Variables|W_Inventory|GetAshCanvas", unreal.IntPoint(0, 0))])[0]
+        ga = BT.get_node_infos([BT.create_node(g, [str(getattr(x, "type_id", x)) for x in BT.find_node_types(g, "GetChildAt") if str(getattr(x, "type_id", x)).endswith("Panel|GetChildAt")][0], unreal.IntPoint(200, 0))])[0]
+        BT.connect_pins(cv.output_pins[0].pin_id, next(p for p in ga.input_pins if str(p.name) == "self").pin_id)
+        BT.connect_pins(next(p for p in ga.output_pins if str(p.name) == "ReturnValue").pin_id, ziel)
+        gca = [ga]
+    assert len(gca) == 1, len(gca)
+    BT.set_pin_value(next(p for p in gca[0].input_pins if str(p.name) == "Index").pin_id, str(idx))
+    BT.compile_blueprint(b, True)
+    print(TAG, "AshFigBox Index", idx, [z.strip() for z in BT.read_graph_dsl(g).splitlines() if "GetChildAt" in z])
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
