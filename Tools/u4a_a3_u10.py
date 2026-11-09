@@ -1751,3 +1751,15 @@ if U10 == "belohnung":
         meine.append(p)
         kompilieren(p)
     speichern()
+
+
+# ===================== Posten je (Leitung 09.11.): Händlerposten mit Zeilenumbruch vor „(je“ (UNGEPRÜFT) =====================
+# Eigener Abschnitt, weil l2b_d2 nicht erneut laufen darf (würde AshRS0Sicht der Leitung überschreiben). Nur kette() in W_Shop_Item;
+# Gegenstandsnamen sind schon über name_strings (l2b_d) übersetzt. Ein zweiter Lauf findet nichts mehr (Zähler 0).
+if U10 == "posten_je":
+    psi = pfad("W_Shop_Item")
+    nje = kette_ueberall(psi, "{0}\n(je {1})", "shop.item_each_nl") + kette_ueberall(psi, "{0} ×{1}\n(je {2})", "shop.item_times_each_nl")
+    print(TAG, "Posten je (mit Umbruch)", nje, "(erwartet ≥1)")
+    meine.append(psi)
+    print(TAG, "W_Shop_Item", kompilieren(psi))
+    speichern()
