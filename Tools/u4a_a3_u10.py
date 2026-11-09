@@ -1819,3 +1819,23 @@ if U10 == "ability_ruhe":
     meine.append(p)
     kompilieren(p)
     speichern()
+
+
+# ===================== Tastenzeichen Entf/Del sprachabhängig (Leitung 09.11., Bild g22_1280_haendler: „Entf“ im englischen Spiel) =====================
+if U10 == "taste_entf":
+    z = 0
+    for n in ("W_Shop", "WBP_AshSaveWindow", "W_Inventory", "W_Inventory_ItemOptions", "W_Crafting"):
+        p = pfad(n)
+        unreal.load_asset(p)
+        hit = False
+        for name, kl, par, _ in baum(p):
+            if kl == "TextBlock" and str(w_(p, name).get_editor_property("text")).strip() in ("Entf", "Del"):
+                w_(p, name).set_editor_property("text", unreal.TextLibrary.text_from_string_table(ST_ID, "key.delete"))
+                z += 1
+                hit = True
+        if hit:
+            meine.append(p)
+    print(TAG, "Entf/Del", z)
+    for p in dict.fromkeys(meine):
+        kompilieren(p)
+    speichern()
