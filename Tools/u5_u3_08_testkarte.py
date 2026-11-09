@@ -1,37 +1,87 @@
-# U5 u3 Schritt 8 (trocken vorbereitet 09.11., Zusatz Überwacher): Testkarte L_AshTests_V2 – Platz „Figur“.
-#   Hat der Schneiderhof die Spiegel-Ecke mit den drei Kameras (V2_Kleidung_Kamera_vorn/seitlich/hinten, neues.py spiegel_ecke), wird sie
-#   genutzt; fehlt eine Kamera, legt das Skript die Spiegel-Ecke dort erst an (Kameras, Boden, Licht). Dazu blaues Schild „Character“
-#   (englischer Spielname) und Prüfpunkt AshT_Figur_P. Ersetzt nur eigene Teile (Ordner V2/Neu/Figur).
-#   Speichert die Karte nur, wenn vorher keine fremden ungespeicherten Änderungen offen waren.
-# Aufruf im Editor (V2 offen, kein Play): python Tools/ue_remote.py "G:/Game/Tools/u5_u3_08_testkarte.py" --project Ash   → Log ASH-U3-08
+# U5 u3 Schritt 8 (10.11., H:\ASH): Testkarte L_AshTests – Hof „14 Character“ rechts neben Hof 13 (Reihe y = −800, Abstand 900).
+#   Blaues Schild „14 Character“ (Kopie des Schilds von Platz 1 wie u3_testkarte.py), Spiegel-Ecke: Prüfpunkt AshT_14_Figur_P in der Mitte,
+#   drei Kameras (AshT_14_Kamera_vorn/seitlich/hinten, 2,8 m, 1,65 m hoch, Blick auf 1,55 m, Blickwinkel 22°) und ein Flächenlicht – die Prüfung
+#   u5_u3_check_spiegel.py schaltet die Sicht auf die Kameras (UMPS blendet eigene Kopfteile nur bei der eigenen Kamera aus, Messlauf 09.11.).
+#   Kleines Schild „Stand on the mark – the mirror cameras show your face“. Wiederholbar: eigene Teile (Ordner AshTests/14_Character) werden ersetzt.
+#   Speichert die Karte nur, wenn vorher keine fremden ungespeicherten Kartenänderungen offen waren.
+# Aufruf (L_AshTests offen, kein Play): python Tools/ue_remote.py "G:/Game/Tools/u5_u3_08_testkarte.py" --project Ash --timeout 120   → Log ASH-U3-08
+import math
 import unreal
 
-src = open("G:/Game/Tools/testkarte_v2/neues.py", encoding="utf-8").read()
-exec(src[:src.index("def kletterstrecke")])   # welt, setzen, platte, schild, vorn, spiegel_ecke, R, eas, les, ues
-TAG, ORDNER = "ASH-U3-08", "Figur"
-KAMERAS = ["V2_Kleidung_Kamera_vorn", "V2_Kleidung_Kamera_seitlich", "V2_Kleidung_Kamera_hinten"]
-w = ues.get_editor_world()
-if ues.get_game_world() or not w:
-    unreal.log(f"{TAG} FAILED Play läuft")
-elif w.get_name() != "L_AshTests_V2":
-    unreal.log(f"{TAG} FAILED offen ist {w.get_name()}")
-else:
-    schon_offen = bool(unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages())
-    alt = [a for a in eas.get_all_level_actors() if str(a.get_folder_path()) == f"V2/Neu/{ORDNER}"]
-    for a in alt:
-        eas.destroy_actor(a)
-    marken = {a.get_actor_label() for a in eas.get_all_level_actors()}
-    fehlende = [k for k in KAMERAS if k not in marken]
-    neu_gebaut = False
-    if fehlende:
-        for a in [a for a in eas.get_all_level_actors() if str(a.get_folder_path()) == "V2/Neu/Kleidung/Spiegel"]:
-            eas.destroy_actor(a)
-        spiegel_ecke()
-        neu_gebaut = True
-        unreal.log(f"{TAG} Spiegel-Ecke neu angelegt (fehlten: {fehlende})")
-    schild("kleidung", 13, 6 + 2.0 * vorn("kleidung"), 230, "Character", "V2_Schild_Figur", ORDNER, 45)
-    p = welt("kleidung", 13, 6 - 3.5 * vorn("kleidung")); p.z = 60
-    setzen(eas.spawn_actor_from_class(unreal.TargetPoint, p, unreal.Rotator(0, 0, 0)), "AshT_Figur_P", ORDNER)
-    ok = False if schon_offen else les.save_current_level()
-    unreal.log(f"{TAG} PASSED Schild „Character“ und Prüfpunkt an der Spiegel-Ecke (Kameras {'neu' if neu_gebaut else 'vorhanden'}); "
-               f"{len(alt)} alte Teile ersetzt; gespeichert={ok}; fremde Änderungen vorher offen={schon_offen}")
+TAG = "ASH-U3-08"
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+if les.is_in_play_in_editor():
+    raise RuntimeError(f"{TAG}: Play läuft")
+eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+if not world.get_path_name().startswith("/Game/Ash/World/Maps/L_AshTests"):
+    raise RuntimeError(f"{TAG}: offen ist {world.get_path_name()}, erwartet L_AshTests")
+ORDNER = "AshTests/14_Character"
+X, Y0 = 12300.0, -800.0            # Schild 13 steht bei x 11400 → nächster Platz im Raster 900
+schon_offen = [p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
+alle = eas.get_all_level_actors()
+schild1 = next(a for a in alle if a.get_actor_label() == "AshT_1_TimberWall_Schild")
+p1 = next(a for a in alle if a.get_actor_label() == "AshT_1_TimberWall_Werkbank").get_actor_location()
+alt = [a for a in alle if str(a.get_folder_path()) == ORDNER]
+for a in alt:
+    eas.destroy_actor(a)
+
+
+def boden(x, y):
+    ignorieren = []
+    for _ in range(8):
+        hits = unreal.SystemLibrary.line_trace_multi(world, unreal.Vector(x, y, p1.z + 5000), unreal.Vector(x, y, p1.z - 8000),
+                                                     unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, ignorieren, unreal.DrawDebugTrace.NONE, True)
+        if not hits:
+            return p1.z
+        weiter = False
+        for h in hits:
+            t = h.to_tuple()
+            akt = t[9]
+            if isinstance(akt, unreal.Actor) and "Landscape" in akt.get_class().get_name():
+                return t[4].z
+            if t[0] and isinstance(akt, unreal.Actor):
+                ignorieren.append(akt)
+                weiter = True
+        if not weiter:
+            break
+    return p1.z
+
+
+def schild(text, x, y, label, hoehe=320, gross=True):
+    s = eas.duplicate_actor(schild1)
+    s.set_actor_location(unreal.Vector(x, y, boden(x, y) + hoehe), False, False)
+    s.text_render.set_text(unreal.Text(text))
+    if not gross:
+        s.text_render.set_editor_property("world_size", s.text_render.get_editor_property("world_size") * 0.5)
+    s.set_actor_label(label)
+    s.set_folder_path(ORDNER)
+    return s
+
+
+def setzen(a, label):
+    a.set_actor_label(label)
+    a.set_folder_path(ORDNER)
+    return a
+
+
+schild("14 Character", X, Y0, "AshT_14_Character_Schild")
+mx, my = X, Y0 - 700.0                                  # Spiegel-Ecke vor dem Schild (Richtung −y wie die Stationen der anderen Höfe)
+mz = boden(mx, my)
+setzen(eas.spawn_actor_from_class(unreal.TargetPoint, unreal.Vector(mx, my, mz + 10)), "AshT_14_Figur_P")
+schild("Stand on the mark – the mirror cameras show your face", mx, my + 260, "AshT_14_Spiegel_Schild", hoehe=200, gross=False)
+for name, winkel in (("vorn", -90), ("seitlich", 0), ("hinten", 90)):    # vorn = von −y her, die Figur schaut vom Schild weg (−y)
+    w = math.radians(winkel)
+    p = unreal.Vector(mx + 280 * math.cos(w), my + 280 * math.sin(w), mz + 165)          # Kopfhöhe (Kopf ≈ 1,65 m), Blick auf 1,55 m
+    blick = unreal.MathLibrary.find_look_at_rotation(p, unreal.Vector(mx, my, mz + 155))
+    kam = eas.spawn_actor_from_class(unreal.CameraActor, p, blick)
+    kam.camera_component.set_editor_property("field_of_view", 22.0)                  # Kopf etwa ein Drittel der Bildhöhe (Überwacher 09.11.)
+    setzen(kam, f"AshT_14_Kamera_{name}")
+w = math.radians(-45)
+p = unreal.Vector(mx + 220 * math.cos(w), my + 220 * math.sin(w), mz + 260)
+licht = eas.spawn_actor_from_class(unreal.RectLight, p, unreal.MathLibrary.find_look_at_rotation(p, unreal.Vector(mx, my, mz + 120)))
+licht.rect_light_component.set_editor_property("intensity", 8.0)
+setzen(licht, "AshT_14_Licht")
+ok = None if schon_offen else les.save_current_level()
+print(f"{TAG} {'PASSED' if ok or schon_offen == [] else 'HINWEIS'} Hof 14 Character bei x={X:.0f}: Schild, Prüfpunkt, 3 Kameras, Licht; {len(alt)} alte Teile ersetzt; "
+      f"gespeichert={ok}; fremde Kartenänderungen vorher offen={schon_offen}")

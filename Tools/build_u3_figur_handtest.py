@@ -9,11 +9,16 @@ from PIL import Image
 
 MD = "G:/Game/docs/tests/2026-11-10-u3-figur-handtest.md"
 ZIEL = "G:/Game/docs/tests/seiten/2026-11-10-u3-figur-handtest.html"
-BILDER = [("u3_03b_1", "Schulter-Sicht nach Schritt 3b: Ash-Mann, Bruche ohne Hautflecken (Punkt 1, 4)"),
+BILDER = [("u3_08_spiegel_vorn", "Spiegel-Ecke, Kamera vorn: Head 1 mit Buzz Cut, Stubble, Flat Thick Brows (Punkt 2)"),
+          ("u3_08_spiegel_seitlich", "Spiegel-Ecke, Kamera seitlich (Punkt 3)"),
+          ("u3_08_spiegel_hinten", "Spiegel-Ecke, Kamera hinten: Bürstenschnitt am Hinterkopf (Punkt 3)"),
+          ("u3_03b_1", "Schulter-Sicht nach Schritt 3b: Ash-Mann, Bruche ohne Hautflecken (Punkt 1, 4)"),
           ("u3_04_griff_axt", "Stone Hatchet in der rechten Hand (Punkt 5)"),
           ("u3_04_griff_schwert", "Sword in der rechten Hand (Punkt 6)"),
-          ("u3_06_haar_3m", "Haar bei etwa 2 m von hinten nach Schritt 6: Bürstenschnitt sichtbar (Punkt 3, 7)")]
-PLATZHALTER = ["Punkt 2/3 von vorn und seitlich: Bilder aus Schritt 7 (Gast-Sicht) folgen", "Punkt 9–11: Koop und Spiegel-Ecke folgen mit Schritt 7 und 8"]
+          ("u3_06_haar_3m", "Haar bei etwa 2 m von hinten nach Schritt 6 (Punkt 7)"),
+          ("u3_07_1", "Koop, Fenster des Wirts: Gast rechts mit Haar (Punkt 9)"),
+          ("u3_07_gast_vorn_voll", "Koop, Fenster des Gastes: Gast vorn mit Haar, Wirt hinten OHNE Haar – offener Befund Frage 10 (Punkt 9)")]
+PLATZHALTER = []
 
 
 def uri(p, breite=900, q=80):
