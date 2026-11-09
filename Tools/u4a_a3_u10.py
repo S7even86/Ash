@@ -11,6 +11,21 @@ U10 = sys.argv[1] if len(sys.argv) > 1 else ""
 sys.argv = [sys.argv[0], "-"]   # u4a_a3.py nur als Helfer laden: kein Abschnitt heißt „-“
 exec(open("G:/Game/Tools/u4a_a3.py", encoding="utf-8").read())
 TAG = "Ash u10:"
+# Speicher-Sperre (Leitung 09.11., Vorfall kaelte): speichern() speichert nicht, wenn in diesem Lauf ein Blueprint mit Fehler kompilierte.
+_KOMPILIEREN_U4B, _SPEICHERN_U4B, _KOMPILIER_FEHLER = kompilieren, speichern, []
+
+
+def kompilieren(bp):
+    st = _KOMPILIEREN_U4B(bp)
+    if "ERROR" in str(st).upper():
+        _KOMPILIER_FEHLER.append(bp)
+    return st
+
+
+def speichern():
+    if _KOMPILIER_FEHLER:
+        raise RuntimeError(f"Kompilierfehler, NICHT gespeichert: {_KOMPILIER_FEHLER} (Editor ohne Speichern neu starten)")
+    _SPEICHERN_U4B()
 KOPF_FARBE = lin("#D9A84A")   # Zeilenkopf wie WBP_AshSettingRow.Kopf (Oswald 13, Sperrung 80, groß)
 TEXT_HELL2 = lin("#D8CFBE")
 
