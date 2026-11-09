@@ -1625,3 +1625,40 @@ if U10 == "l2b_d3":
     meine.append(P_CRAFT)
     kompilieren(P_CRAFT)
     speichern()
+
+
+# ===================== F32 (Leitung 09.11.): Kälteschutz im Werte-Kasten (UNGEPRÜFT, nur Knoten-Eingriff) =====================
+# W_Inventory.AshValues zeigte bei „Cold protection“ CalculateArmorReduction (Schadensminderung, ohne ×100). Der Kälteschutz aller
+# angelegten Kleidung liegt im Paket schon summiert vor: BPC_PlayerStatsComponent „Armor Temperature“ (vom Inventar über
+# SerArmorTemperature gesetzt; Summe aus SItemArmorProperties.TemperaturetoAdd). Darum keine neue Summen-Funktion: nur die eine
+# Verbindung Truncate(CalculateArmorReduction) -> Truncate(Armor Temperature des Spielerwerte-Bausteins) wird umgehängt.
+if U10 == "kaelte":
+    g = BT.get_graph(unreal.load_asset(P_INV), "AshValues")
+    infos, pins = _infos(g)
+    st = next(ni for ni in infos if str(ni.type_id).endswith("SetText(Text)") and any(
+        (lambda q: q and str(q[0].type_id).endswith("GetAshNumCold"))(_quelle(p, pins)) for p in ni.input_pins))
+    tt = next(q for q in (_quelle(p, pins) for p in st.input_pins) if q and str(q[0].type_id).endswith("ToText(String)"))[0]
+    ap_ = _quelle(_pin(tt, "InString"), pins)[0]
+    ts = _quelle(_pin(ap_, "A"), pins)[0]
+    tr = _quelle(next(p for p in ts.input_pins if list(p.connected_pins)), pins)[0]
+    assert "Truncate" in str(tr.type_id), tr.type_id
+    tr_in = next(p for p in tr.input_pins if list(p.connected_pins))
+    alt = _quelle(tr_in, pins)[0]
+    komp = next((ni for ni in infos if "GetComponentByClass" in str(ni.type_id)
+                 and "BPC_PlayerStatsComponent" in " ".join(str(p.value) for p in ni.input_pins)), None) \
+        or next((ni for ni in infos if "GetComponentByClass" in str(ni.type_id)), None)
+    typ = typ_von(g, "GetArmorTemperature")
+    if str(alt.type_id).endswith("GetArmorTemperature"):
+        print(TAG, "Kälteschutz schon umgehängt")
+    elif not (komp and typ):
+        kand = [str(getattr(x, "type_id", x)) for x in BT.find_node_types(g, "Temperature")]
+        raise RuntimeError(f"Kälteschutz: Baustein {bool(komp)}, Getter {typ}; Kandidaten {kand[:12]}")
+    else:
+        get = BT.get_node_infos([BT.create_node(g, typ, unreal.IntPoint(0, 0))])[0]
+        BT.connect_pins(_pin(komp, "ReturnValue", True).pin_id, _pin(get, "self").pin_id)
+        BT.break_pins(list(tr_in.connected_pins)[0], tr_in.pin_id)
+        BT.connect_pins(get.output_pins[0].pin_id, tr_in.pin_id)
+        print(TAG, "Kälteschutz: Truncate hängt jetzt an", typ, "(vorher", str(alt.type_id) + ")")
+    meine.append(P_INV)
+    print(TAG, "W_Inventory", kompilieren(P_INV))
+    speichern()
