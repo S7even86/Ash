@@ -397,7 +397,7 @@ HUD_KASTEN = {"W_PlayerInteraction", "W_InGameQuestPanel", "W_Ingame_Objective",
 FENSTER = {   # Widget: (Kasten = Border um den ganzen Inhalt, Titel). Kasten None = nach „lesen_rest“ eintragen
     "W_Menu": (None, "Journal"), "W_SkillMenu": (None, "Skills"),
     "W_InviteMenu": (None, "Invite"), "W_Dialogue": (None, "Conversation"), "W_Tutorial": (None, "Help"),
-    "W_BuildingMenu": (None, "Build"), "W_Chat": (None, "Chat")}   # Titel englisch (Quelle), deutsch über die Übersetzung; Gespräch: NPC-Name über TitelSetzen (Aufgabe 2)
+    "W_BuildingMenu": (None, "Build"), "W_Chat": (None, "Chat"), "W_Customization": (None, "Character")}   # Titel englisch (Quelle), deutsch über die Übersetzung; Gespräch: NPC-Name über TitelSetzen (Aufgabe 2)
 ZAHL = re.compile(r"[\d\s.,:/%+\-−×]+")
 
 

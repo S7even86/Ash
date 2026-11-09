@@ -6,11 +6,11 @@ W_Dialogue,/Game/Ash/UI/Dialogue/W_Dialogue,ja,BPC_AshDialoguePlayer; Händler B
 W_Dialogue_Reply,/Game/Ash/UI/Dialogue/W_Dialogue_Reply,ja,Antwortzeile in W_Dialogue,Paket,nein,nein,ja,Schriften; kasten_brush oder Fach-Pinsel; WBP_AshButtonHover,Dialog
 W_Subtitle,/Game/Ash/UI/Dialogue/W_Subtitle,ja,W_PlayerStats.Add Subtitle (gerufen von BPC_AshDialoguePlayer),Paket,nein,nein,ja,Schriften mit Schatten (§3); Kasten 60 % nur Hinweis/Quest/Bauen,Dialog
 W_Black,/Game/Ash/UI/Lobby/W_Black,ja,Ladebildschirm (Plugin); U4b Schritt 8 Siegel,A3 (U4b),ja,nein,nein,,
-W_ColorButton,/Game/Ash/UI/Lobby/W_ColorButton,unklar,nur in W_Customization_Color; ob W_Customization in Ash noch aufgeht ist offen,Paket,nein,nein,nein,,Figur
-W_Customization,/Game/Ash/UI/Lobby/W_Customization,unklar,L_AshLobby und W_LobbyMenu verweisen; U4b: Paket-Lobby verborgen und Figur wählen kommt mit U5,Paket,nein,nein,nein,,Figur
-W_Customization_Color,/Game/Ash/UI/Lobby/W_Customization_Color,unklar,Teil von W_Customization,Paket,nein,nein,nein,,Figur
-W_Customization_Gender,/Game/Ash/UI/Lobby/W_Customization_Gender,unklar,Teil von W_Customization,Paket,nein,nein,nein,,Figur
-W_Customization_Item,/Game/Ash/UI/Lobby/W_Customization_Item,unklar,Teil von W_Customization,Paket,nein,nein,nein,,Figur
+W_ColorButton,/Game/Ash/UI/Lobby/W_ColorButton,ja,nur in W_Customization_Color; ob W_Customization in Ash noch aufgeht ist offen; S7even 09.11.: Figur-Anpassung in der Lobby im Ash-Stil (Aufgabe 10k),Paket,nein,nein,ja,WBP_AshWindowFrame; WBP_AshButtonHover; Cinzel/Oswald/Source Sans 3,Figur
+W_Customization,/Game/Ash/UI/Lobby/W_Customization,ja,L_AshLobby und W_LobbyMenu verweisen; U4b: Paket-Lobby verborgen und Figur wählen kommt mit U5; S7even 09.11.: Figur-Anpassung in der Lobby im Ash-Stil (Aufgabe 10k),Paket,nein,nein,ja,WBP_AshWindowFrame; WBP_AshButtonHover; Cinzel/Oswald/Source Sans 3,Figur
+W_Customization_Color,/Game/Ash/UI/Lobby/W_Customization_Color,ja,Teil von W_Customization; S7even 09.11.: Figur-Anpassung in der Lobby im Ash-Stil (Aufgabe 10k),Paket,nein,nein,ja,WBP_AshWindowFrame; WBP_AshButtonHover; Cinzel/Oswald/Source Sans 3,Figur
+W_Customization_Gender,/Game/Ash/UI/Lobby/W_Customization_Gender,ja,Teil von W_Customization; S7even 09.11.: Figur-Anpassung in der Lobby im Ash-Stil (Aufgabe 10k),Paket,nein,nein,ja,WBP_AshWindowFrame; WBP_AshButtonHover; Cinzel/Oswald/Source Sans 3,Figur
+W_Customization_Item,/Game/Ash/UI/Lobby/W_Customization_Item,ja,Teil von W_Customization; S7even 09.11.: Figur-Anpassung in der Lobby im Ash-Stil (Aufgabe 10k),Paket,nein,nein,ja,WBP_AshWindowFrame; WBP_AshButtonHover; Cinzel/Oswald/Source Sans 3,Figur
 W_InputActionInfo,/Game/Ash/UI/Lobby/W_InputActionInfo,ja,Zeile in W_InputInfo (BP_PlayerController erzeugt),Paket,nein,nein,ja,Schriften mit Schatten (§3); Kasten 60 % nur Hinweis/Quest/Bauen,
 W_InputOption,/Game/Ash/UI/Lobby/W_InputOption,nein,nur in W_Option_Controlls; U4b Nacharbeit 6: Einstellungen ohne Paket-Seiten,–,nein,nein,nein,,
 W_InvitePlusButton,/Game/Ash/UI/Lobby/W_InvitePlusButton,ja,BP_LobbyPod; U4b Nacharbeit 7 „+ Freund einladen“ im Ash-Stil,A3 (U4b),ja,nein,nein,,
@@ -83,7 +83,7 @@ W_BuildingMenu,/Game/Ash/UI/W_BuildingMenu,ja,über W_BuildingButton,Paket,nein,
 W_BuildingResources,/Game/Ash/UI/W_BuildingResources,ja,BP_Holdable_BuildingPlan (Kosten),Paket,nein,nein,ja,Schriften; kasten_brush oder Fach-Pinsel; WBP_AshButtonHover,Bauen
 W_CardButton,/Game/Ash/UI/W_CardButton,nein,nur in W_Options und W_SaveSelector (beide ersetzt),–,nein,nein,nein,,
 W_CharacterEffect,/Game/Ash/UI/W_CharacterEffect,ja,ThirdPersonCharacter (Zustands-Symbole),Paket,nein,nein,ja,Schriften mit Schatten (§3); Kasten 60 % nur Hinweis/Quest/Bauen,
-W_Codelock,/Game/Ash/UI/W_Codelock,unklar,Codeschloss-Gegenstand steht in DT_ItemData; BP_Codelock hängt an BP_Chest/BP_BigChest/Türen; ob der Gegenstand eine Quelle hat ist offen,Paket,nein,nein,nein,,Bauen
+W_Codelock,/Game/Ash/UI/W_Codelock,nein,"Codeschloss-Gegenstand steht in DT_ItemData; BP_Codelock hängt an BP_Chest/BP_BigChest/Türen; ob der Gegenstand eine Quelle hat ist offen; S7even 09.11.: Codeschloss raus, umkehrbar (Aufgabe 10l)",Paket,nein,nein,nein,,Bauen
 W_Crafting,/Game/Ash/UI/W_Crafting,ja,in W_Inventory,"Ash U4a, A3 offen",nein,ja,nein,,
 W_CraftingListing,/Game/Ash/UI/W_CraftingListing,ja,in W_Crafting,"Ash U4a, A3 offen",nein,ja,nein,,
 W_CraftingQueue,/Game/Ash/UI/W_CraftingQueue,ja,in W_Crafting,"Ash U4a, A3 offen",nein,ja,nein,,
