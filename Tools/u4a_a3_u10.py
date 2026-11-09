@@ -1252,3 +1252,26 @@ if U10 == "l2b_hilfe":
     meine.append(P_HELP)
     print(TAG, "Hilfe englisch:", titel[0], "|", texte[0][:40], "|", kompilieren(P_HELP))
     speichern()
+
+
+# ===================== Kiste 20 Plätze (S7even 09.11. über Prüfer, F6) =====================
+# BP_BigChest: Inventory Size 14 → 20 (gesetzt per Skript kisten3, Commit H:\ASH). Der Kisten-Bildlauf war auf 272 px begrenzt
+# (drei Reihen, darunter leer) → Grenze 600, damit alle Reihen bis zu den Knöpfen sichtbar sind.
+if U10 == "kiste_hoehe":
+    unreal.load_asset(P_INV)
+    w_(P_INV, "SizeBox").set_editor_property("max_desired_height", 600.0)
+    meine.append(P_INV)
+    kompilieren(P_INV)
+    speichern()
+
+
+
+# ===================== Prüfer-Fund c (09.11.): Bildlauf-Rest unter „In der Nähe“ =====================
+# NearbyLoot zeigte unter „Alles nehmen“ Laufleiste und Griff, obwohl nichts in der Nähe lag (Kasten zu niedrig für den Inhalt).
+# Die Leiste ist dort aus; das Mausrad blättert weiter.
+if U10 == "nahe_leiste":
+    unreal.load_asset(P_INV)
+    w_(P_INV, "NearbyLoot").set_editor_property("scroll_bar_visibility", unreal.SlateVisibility.COLLAPSED)
+    meine.append(P_INV)
+    kompilieren(P_INV)
+    speichern()

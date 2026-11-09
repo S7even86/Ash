@@ -12,7 +12,7 @@ Grundlage: Prüfer-Sicht `2026-11-09-u4-konzept-pruefer.md`, Fundliste `2026-11-
 | A7 Rauten-Zahlen | erledigt: 14 px, hell, Schatten | f13_rauten |
 | 2.3.3 gesperrter Hauptknopf | erledigt: dunkler Knopf, helle Schrift; frei Gold | hauptknopf |
 | F9 Mengenzeile | erledigt (kompakt, gleich breit) | knoepfe |
-| A10 Tagebuch/Fertigkeiten | umgebaut nach Fenster-Vorgabe (Rahmen, Zeilen wie Settings) | u10c/u10d, Bilder r_* |
+| A10 Tagebuch/Fertigkeiten | umgebaut nach Fenster-Vorgabe (Rahmen, Zeilen wie Settings) | u10c/u10d; Bilder nach dem Umbau: ring_en_/ring_de_fertigkeiten, ring_en_/ring_de_tagebuch (die r_* von 11:11 zeigen noch den Paket-Aufbau) |
 | 10e Dialog | ohne Rahmen im A3-Stil; Rahmen um Eltern-Widget bleibt Konzeptpunkt 3.4 | 80ab0eb |
 | 10j/10l | Sicherung: `Tools/ash_tables/u4a_tasten_entfernt.json`, `u4a_codeschloss_entfernt.json` | fd68afd |
 | HUD blaues „S“, Streifen | Testkarten-Schilder in der Welt, kein HUD | Bild a7_1920_hud |
@@ -20,16 +20,17 @@ Grundlage: Prüfer-Sicht `2026-11-09-u4-konzept-pruefer.md`, Fundliste `2026-11-
 
 ## 2. Gemeinsame Entscheidungen
 
-1. **Eine Anordnung für alle Stationen:** Rucksack links an der Stelle des Inventars, Station rechts. Gilt für Kiste, Werkbank, Feuer, Schneiderbank, Alchemie.
+1. **Eine Anordnung für alle Stationen:** Rucksack links an der Stelle des Inventars, Station rechts. Gilt für Kiste, Feuer, Schneiderbank, Alchemie. **Ausnahme Werkbank:** Rezepte links, Rucksack zweite Spalte, Werkbank dritte, Rezept rechts (Herstellen Fassung 4) – nicht umbauen.
 2. **Gesperrt = dunkel, frei = Gold.** Für alle Hauptknöpfe (U4a und U4b).
 3. **Hover nur unter der Maus**, über Sichtbarkeit geschaltet (Slate zeichnet den Rand sonst immer). Gilt für alle Knöpfe und Fächer.
 4. **Texte:** Designer-Texte über ST_AshUI, Laufzeit-Texte über AshTxK/„src:<Englisch>“, Formate über eigene Schlüssel (l2b_b). Gegenstandsnamen werden übersetzt (S7even).
 5. **Steam nie pro Bild abfragen:** Spielername einmal holen und merken (Hänger-Ursache 09.11.).
-6. **Paket-Tastenzeilen** („LMB Select · TAB Close“) fallen weg, Esc = Zurück überall.
+6. **Paket-Tastenzeilen** („LMB Select · TAB Close“) fallen weg, Esc = Zurück überall. Die Tasten-Kästchen an den Knöpfen der Spielfenster bleiben (S7even 05.11., Herstellen Fassung 4).
+7. **Chat-Hinweis entfällt ganz** (statt „im Koop drei Sekunden“); Enter öffnet den Chat weiter, Beleg bei der Koop-Probe.
 
 ## 3. Offen, Reihenfolge
 
-1. **Laufzeit-Formate l2b_b** (Hauptmenü-Zeile „World · Day“, Händler-Summen, Feuer-Rest, Werkbank „{0} is working here“ mit Spielername statt Kennung = F15, F23-Rest). Planer liefert, Leitung baut und prüft im Spiel EN/DE.
+1. **Laufzeit-Formate l2b_b** (erledigt e239a80; Feuer „Fuel · burns for“ und „Esc Back“ im englischen Spiel belegt: r4_feuer_en, st_de_feuer) (Hauptmenü-Zeile „World · Day“, Händler-Summen, Feuer-Rest, Werkbank „{0} is working here“ mit Spielername statt Kennung = F15, F23-Rest). Planer liefert, Leitung baut und prüft im Spiel EN/DE.
 2. **Bildpaar EN/DE vom Fenster-Ring** im echten Spiel (`-culture=en/de`).
 3. **Inventar:** F2 ganze Reihen, F1 Ausrüstungs-Kasten über Namen, F3 Umriss-Symbole je Fach.
 4. **Baumodus-Hinweis und Interaktion (F21):** feste Stelle Mitte unten, A3-Hinweisleiste.
