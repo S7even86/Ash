@@ -1804,3 +1804,18 @@ if U10 == "kaelte2":
     meine.append(P_INV)
     print(TAG, "Kompilieren", kompilieren(P_INV))
     speichern()
+
+
+# ===================== Fehlerflut W_Ability (S7even 09.11.: „ganz viele Fehlermeldungen im Message Log“) =====================
+# W_PlayerStats.W_Ability_Drone (Mapping „Drone“) fragt per Timer jede Sekunde die Taste ab; seit 10j gibt es die Belegung nicht mehr
+# → „index 0 from array of length 0“ + „Accessed None CurrentKey“ je Sekunde. Beide Fähigkeits-Anzeigen sind ausgeblendet; leerer
+# Mapping Name → PreConstruct nimmt Shortcut Text (X/F) und startet keinen Timer. Zurück: Mapping Name wieder „Drone“/„Sense“.
+if U10 == "ability_ruhe":
+    p = pfad("W_PlayerStats")
+    unreal.load_asset(p)
+    for n in ("W_Ability_Drone", "W_Ability_SurvivalSense"):
+        w_(p, n).set_editor_property("Mapping Name", unreal.Name(""))
+        print(TAG, n, "Mapping leer")
+    meine.append(p)
+    kompilieren(p)
+    speichern()
