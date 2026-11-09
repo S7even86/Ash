@@ -299,3 +299,14 @@ if U10 == "u10k_figur":
     w_(pb, "Button_41").set_editor_property("widget_style", st)
     liste.append(pb)
     fertig(liste)
+
+
+# ===================== Leitung 09.11.: Tagebuch-Liste so hoch wie die Quest (Bild r_tagebuch: Liste nur so hoch wie ihr Inhalt) =====================
+if U10 == "u10c_hoehe":
+    p = pfad("W_Menu")
+    unreal.load_asset(p)
+    sl = w_(p, "AshQList").get_editor_property("slot")
+    sl.set_editor_property("vertical_alignment", unreal.VerticalAlignment.V_ALIGN_FILL)
+    meine.append(p)
+    kompilieren(p)
+    speichern()
