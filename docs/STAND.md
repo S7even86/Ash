@@ -61,6 +61,7 @@ Altes Ash (`G:\Game`, ESRPG-Gerüst) bleibt bis M2 der Rückfall, dort wird nich
 Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage hier ein: Datum, Chat, Frage, gewählter Weg (CLAUDE.md „Nachtbetrieb“). Morgens beantwortet S7even die Fragen, dann kommen sie weg.
 
 ## Fertig (kurz, neueste oben)
+- **Entscheidung MetaHuman-Umrechnung (S7even 09.11. abends, über die Leitung):** zur Laufzeit umrechnen, nicht die Animationen; UMPS-Weg bleibt (Manny-Träger, `ABP_Retarget_Metahuman`, Kleidung per Leader-Pose), Einzelfall-Umrechnung nur für greifende Hände; Prüfpunkte Becken 86 cm, Füße, Finger, `check_player_hair.py`. Eingetragen in [U5-Plan](superpowers/plans/2026-11-05-u5-figur.md) und [Bewegungs-Sichtung](analysis/2026-11-09-bewegung-metahuman-vergleich.md).
 - **Nachtbetrieb (09.11.):** Gekürzt am 09.11.2026, [Einzelheiten](archiv/stand-fertig.md).
 - **Unterlagen aufgeräumt (08.11., Aufräum-Chat):** STAND nur noch UMPS, altes Ash in [Archiv](archiv/2026-11-08-stand-altes-ash.md), ROADMAP Phase 1 = U-Schritte (05a269654); 153 alte Unterlagen nach `archiv/vor-umps/`, Verweise nachgezogen (6180c9439).
 - **Skills vollständig und Prüf-Team-Skill (07.11. vormittags, ohne Editor):** [skills-uebersicht.md](reference/skills-uebersicht.md) Gekürzt am 09.11.2026, [Bericht](analysis/2026-11-07-uebergabe-qa-pruefteam.md).
