@@ -1,0 +1,12 @@
+[
+ {
+  "key": "Gamepad_DPad_Left",
+  "action": "/Game/Ash/Core/Input/Player/IA_DeployDrone.IA_DeployDrone",
+  "text": "(Triggers=,Modifiers=,Action=\"/Script/EnhancedInput.InputAction'/Game/Ash/Core/Input/Player/IA_DeployDrone.IA_DeployDrone'\",Key=Gamepad_DPad_Left,SettingBehavior=InheritSettingsFromAction,PlayerMappableKeySettings=None)"
+ },
+ {
+  "key": "Gamepad_DPad_Up",
+  "action": "/Game/Ash/Core/Input/Player/IA_Emote.IA_Emote",
+  "text": "(Triggers=,Modifiers=,Action=\"/Script/EnhancedInput.InputAction'/Game/Ash/Core/Input/Player/IA_Emote.IA_Emote'\",Key=Gamepad_DPad_Up,SettingBehavior=InheritSettingsFromAction,PlayerMappableKeySettings=None)"
+ }
+]

@@ -1,0 +1,50 @@
+{
+ "tabellen": {
+  "DT_Crafting_Player": {
+   "kopf": [
+    "---",
+    "Crafted Item ID",
+    "Crafted Item Base Amount",
+    "Recipe Items",
+    "Crafting Time",
+    "Durability"
+   ],
+   "zeilen": [
+    [
+     "Codelock",
+     "Codelock",
+     "1",
+     "((ID=\"MetalScrap\",Amount=5,Cached Index=0,Inventory Reference=None,Durability=1.000000,Data Keys=,Data Values=))",
+     "1.000000",
+     "1.000000"
+    ]
+   ]
+  },
+  "DT_Crafting_Workbench": {
+   "kopf": [
+    "---",
+    "Crafted Item ID",
+    "Crafted Item Base Amount",
+    "Recipe Items",
+    "Crafting Time",
+    "Durability"
+   ],
+   "zeilen": [
+    [
+     "Codelock",
+     "Codelock",
+     "1",
+     "((ID=\"MetalScrap\",Amount=5,Cached Index=0,Inventory Reference=None,Durability=1.000000,Data Keys=,Data Values=))",
+     "1.000000",
+     "1.000000"
+    ]
+   ]
+  }
+ },
+ "karten": {
+  "/Game/Ash/World/Maps/L_AshTests": {
+   "actors": [],
+   "behaelter": []
+  }
+ }
+}
