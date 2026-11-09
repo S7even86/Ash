@@ -62,7 +62,7 @@ Altes Ash (`G:\Game`, ESRPG-Gerüst) bleibt bis M2 der Rückfall, dort wird nich
 ## Fragen für morgens
 Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage hier ein: Datum, Chat, Frage, gewählter Weg (CLAUDE.md „Nachtbetrieb“). Morgens beantwortet S7even die Fragen, dann kommen sie weg.
 - **09.11. nachts, Überwacher U5 (gesammelt aus U5-Plan, u6-Entwurf, Probe-Plan GASP-Puppe), je mit vorläufigem Weg:**
-  1. Ich-Sicht (u4) in U5 einplanen? UMPS zeigt im MetaHuman-Zweig keine Arme (Träger unsichtbar), Kopfschatten über Cast Hidden Shadow. Vorläufig: nach u5 eingeplant, gebaut erst nach Antwort.
+  1. Ich-Sicht (u4) in U5 einplanen? UMPS zeigt im MetaHuman-Zweig keine Arme (Träger unsichtbar), Kopfschatten über Cast Hidden Shadow. **Beantwortet S7even 09.11. 23:30: Ja**, u4 wird nach u5 gebaut.
   2. Frau (`MH_Ash_F`, F1 ist umgezogen) in U5 oder später? Vorläufig: später, eigener Abend.
   3. Hände-Platz: UMPS-Platz Vest als „Hands“ nutzen? Vorläufig ja (u5).
   4. 20 Ash-Kleidungsstücke ohne MetaHuman-Modell (Liste im U5-Plan unter u5): auf das nächste Ash-Set zeigen? Vorläufig ja, Ersatz mit der Bildsichtung.
