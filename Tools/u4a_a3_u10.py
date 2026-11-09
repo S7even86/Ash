@@ -1277,6 +1277,38 @@ if U10 == "nahe_leiste":
     speichern()
 
 
+# ===================== Gift 50 % bei frischem Spieler (Prüfer d, S7even „Gift ist Vergiftung“, 09.11.) =====================
+# AshValues setzte AshNumPoison aus dem Ausgang „Max Temperature“ (50) von BPI_PlayerStats_GetPlayerStats. Das HUD liest „Toxicity“.
+# Knoten-Eingriff: der Truncate vor AshNumPoison bekommt den Ausgang Toxicity desselben Aufrufs.
+if U10 == "gift_wert":
+    b = unreal.load_asset(P_INV)
+    g = BT.get_graph(b, "AshValues")
+    k = lambda pid: re.sub(r"\(0x[0-9A-Fa-f]+\)", "", str(pid))
+    infos = BT.get_node_infos(BT.find_nodes(g, ""))
+    stats = [n for n in infos if "GetPlayerStats" in str(n.type_id)]
+    assert len(stats) == 1, [str(n.type_id) for n in stats]
+    aus = {str(p.name): p for p in stats[0].output_pins}
+    print(TAG, "Ausgänge", list(aus))
+    maxt = next(p for nm, p in aus.items() if "max" in nm.lower() and "temp" in nm.lower())
+    tox = next(p for nm, p in aus.items() if "tox" in nm.lower())
+    ziele = [c for c in maxt.connected_pins]
+    poison_get = {k(p.pin_id) for n in infos if str(n.type_id).endswith("GetAshNumPoison") for p in n.output_pins}
+    z = 0
+    for n in infos:   # Truncate, dessen Ergebnis über Append/ToText in SetText(AshNumPoison) läuft: nur Truncates am Max-Temperature-Ausgang
+        if not str(n.type_id).endswith("Truncate"):
+            continue
+        ein = next(p for p in n.input_pins)
+        if any(k(c) == k(maxt.pin_id) for c in ein.connected_pins):
+            BT.break_pins(maxt.pin_id, ein.pin_id)
+            BT.connect_pins(tox.pin_id, ein.pin_id)
+            z += 1
+    print(TAG, "Gift umgehängt", z, [l.strip() for l in BT.read_graph_dsl(g).splitlines() if "AshNumPoison" in l])
+    assert z == 1, z
+    meine.append(P_INV)
+    kompilieren(P_INV)
+    speichern()
+
+
 # ===================== Sprache L2b d (Leitung 09.11.): Werkbank-Titel, Interaktion, Prüfer-Funde, Rest-Formate (UNGEPRÜFT) =====================
 # 1. „LANGE · WERKBANK“: W_Inventory.AshBenchFind nimmt den Titel als RightChop(Warteschlangen-Kopf, 8) – das schnitt „Queue · “ ab;
 #    deutsch („Warteschlange · …“) bleibt „lange · …“. Jetzt: Kopf ohne das übersetzte Präfix von craft.queue_at (Replace).
