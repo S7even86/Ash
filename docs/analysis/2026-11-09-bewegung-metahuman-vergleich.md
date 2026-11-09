@@ -84,7 +84,20 @@ Bewertet wird je Kandidat: a) Skelett, b) Bewegungsumfang, c) Koop, d) Technik u
 
 **Lehren:** Kompilierfehler-Dialog hat bei 656×342 die Knöpfe an gleicher Stelle von rechts unten (Play −140/−18). Actor-Namen zwischen PIE-Welten sind nicht verlässlich gleich; Spieler über `PlayerState`/Controller zuordnen. Zweiter PlayerStart der Demo liegt im Wasser.
 
-## Runde 3: Kandidat 2 AGLS v2 (offen)
+## Runde 3: Kandidat 2 AGLS v2.0.0 (09.11., 17:36–17:40, Editor aus `Downloads\AGLS v2 5.8`, 6,2 GB)
+
+**Was es ist:** „Advanced Game Locomotion System“ v2 von Jakub W. (Patreon), Nachfolger von ALS V4: Blueprint-Projekt mit sieben eigenen Plugins (`ClimbingNavigation`, `CombatCore`, `IWALS_AbilitySystem`, `JakubAnimNodes`, `JakubCableComponent`, `HelpfulFunctions`, `GraphDebbuger`), 19 Karten (Blockout-Teststrecken, Zombie- und Menschen-KI-Szenen). Editorstart 48 s. Alte Ash-Unterlagen dazu: Entwurf `archiv/vor-umps/superpowers/specs/2026-11-02-agls-nutzung-design.md` (nur Klettern, Überspringen, Schwimmen übernehmen).
+
+| Punkt | Befund |
+|---|---|
+| a) Skelett | Träger `AnimMan` auf **`ALS_Mannequin_Skeleton` (UE4-Mannequin)** mit `AGLS_PlayerAnimBP`. MetaHuman-Beispiel `ALS_Taro_CharacterBP`: ein **verschmolzenes** MetaHuman-Mesh (`SK_MetahumanTaro_Combined`, eigenes Skelett und AnimBP) plus Manny-Umrechnungs-Mesh (`Manny_BetterRetarget_AnimInst`). Für `MH_Ash_M` passt der Verschmelz-Weg nicht (Ash-Kleidung ist modular mit Masken); bliebe Laufzeit-Umrechnung UE4→MetaHuman vom AnimMan-Träger, etwa 1 Tag, mit den bekannten UE4-Fallen (Mittelhand-Ketten, [Gedächtnis metahuman-retarget-lessons]). |
+| b) Umfang | 2912 Sequenzen, 519 Montagen, 275 Pose-Search-Datenbanken (Motion Matching für die Fortbewegung), 13 Chooser. Gehen 575, Laufen 474, Sprint 51, Ducken 320, Springen 208, **Klettern/Kante/Leiter/Traversal 269** (freies Hängen, Pickel-Klettern, Leitern, Kletter-Navigation für KI), **Schwimmen 16** (Tauchen, ins Wasser fallen), Rolle 19, Nahkampf 80 (Faustkampf, Trefferreaktionen), Treffer/Tod 93, **Verletzt-Posen 14** (`ALSP2_Injured_*`), Deckungssystem, Rutschen/Fallschaden. **Fehlt:** Reiten 0, Block/Parade 0, Waffenkampf. |
+| c) Koop | **Nur Einzelspieler gedacht** (`ALS_GameMode_SP`): Im Play mit 2 Spielern spawnen beide als `ALS_AnimMan_CharacterBP`, Positionen stimmen (0 cm, `ReplicateMovement` an), aber kein einziges Bewegungs-Bauteil repliziert (`repl=False` bei Klettern, Schwimmen, Deckung, Nahkampf, Traversal, Bewegungs-Parametern), der Gast wirft Fehler („Only Local Player Controllers can be assigned to widgets“, `GetPlayerCharacter` None) und seine Kamera steckt im Blockout (`tests/bilder/2026-11-09-bewegung/agls-gast-laufen.png` einfarbig). Koop-Fähigkeit wäre ein eigener Umbau. |
+| d) Technik | `Character` + CharacterMovement, Logik in Blueprint-Bauteilen (`BP_DynamicClimbingComponent_v2`, `BP_SwimmingComponent`, `BP_LadderClimbingComponent`, `BP_TraversalActionsComponent`, `BP_CoverSystemV2`, `BP_MeleeCombatComponent`, `BP_FallDamageAndSliding`, `BP_MatchedMontageComponent`, `MovementParamsControl`), eigene C++-Anim-Knoten, GAS, eigener Kamera-Manager. **Zu UMPS:** CMC passt, aber die Bauteile hängen an `ALS_Base_CharacterBP` und am UE4-Skelett-AnimBP; UMPS-Figur ist Manny (UE5). Übernahme = Bauteile lösen + 2912 Clips oder zumindest Klettern/Schwimmen auf Manny umrechnen + Replikation nachbauen: 5–8 Bautage, hohes Risiko. Kein Konflikt mit Inventar/Speichern (hat keins). |
+| e) Gefühl | Wirt-Bild (`agls-wirt-laufen.png`): AnimMan mit Gewehr im Lauf, reaktionsschnell im ALS-Stil, Blockout-Welt. Stärke ist das Klettern (Hängen, Pickel), nicht Wucht; filmischer Eindruck kommt aus dem Paket nicht. |
+| f) Lizenz | Patreon-Produkt (Jakub W.), nicht im Fab-Export; Lizenzbedingungen hängen an der Patreon-Stufe. **Nachweis und Bedingungen bei S7even erfragen**, bevor ein Clip nach H:\ASH geht. |
+
+**Urteil Runde 3:** Als Grundlage nein (Einzelspieler, UE4-Skelett, Blueprint-Geflecht). Als **Quelle für Klettern, Leitern, Schwimmen und Verletzt-Posen** die beste der Sichtung, und als Vorlage für die Kletter-Logik von Slice-Punkt S3, nur mit geklärter Lizenz und eigener Replikation.
 
 ## Runde 4: Kandidat 3 Action Adventure Movement (offen)
 
