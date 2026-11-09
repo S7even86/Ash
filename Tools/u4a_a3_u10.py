@@ -1095,3 +1095,29 @@ if U10 == "hinweis_kurz":
     meine.append(bp)
     kompilieren(bp)
     speichern()
+
+
+# ===================== F22 Chat-Hinweis (Leitung 09.11., Konzept 3.5) =====================
+# „Press [ENTER] to Chat“ stand dauerhaft unten links (wenig UI). Der Hinweis bleibt aus; Enter öffnet den Chat wie bisher.
+# ponytail: ganz aus statt „nur im Koop“; Koop-Bedingung nachrüsten, falls S7even den Hinweis im Koop vermisst.
+if U10 == "chat_hinweis":
+    bp = pfad("W_Chat")
+    b = unreal.load_asset(bp)
+    g = BT.get_graph(b, "EventGraph")
+    k = lambda pid: re.sub(r"\(0x[0-9A-Fa-f]+\)", "", str(pid))
+    infos = BT.get_node_infos(BT.find_nodes(g, ""))
+    hb = {k(p.pin_id) for n in infos if str(n.type_id).endswith("GetHorizontalBox_0") for p in n.output_pins}
+    z = 0
+    for n in infos:
+        if not str(n.type_id).endswith("Widget|SetVisibility"):
+            continue
+        ziel = next(p for p in n.input_pins if str(p.name) == "self")
+        vis = next(p for p in n.input_pins if str(p.name) == "InVisibility")
+        if any(k(c) in hb for c in ziel.connected_pins) and not vis.connected_pins and "Collapsed" not in str(vis.value):
+            BT.set_pin_value(vis.pin_id, "Collapsed")
+            z += 1
+    print(TAG, "Chat-Hinweis aus", z)
+    w_(bp, "HorizontalBox_0").set_visibility(unreal.SlateVisibility.COLLAPSED)
+    meine.append(bp)
+    kompilieren(bp)
+    speichern()
