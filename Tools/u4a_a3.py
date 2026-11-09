@@ -10,6 +10,7 @@ import re
 import sys
 
 A3 = sys.argv[1] if len(sys.argv) > 1 else "lesen"
+RE_NAME = sys.argv[2] if len(sys.argv) > 2 else ""
 sys.argv = [sys.argv[0], "-"]   # u4b_menue.py nur als Helfer laden: kein Abschnitt heißt „-“, dort läuft nichts
 exec(open("G:/Game/Tools/u4b_menue.py", encoding="utf-8").read())
 TAG = "Ash a3:"
@@ -448,7 +449,7 @@ HUD_REST = {"W_Notification", "W_ShortNotification", "W_QuestLogUpdated", "W_Eli
 HUD_KASTEN = {"W_PlayerInteraction", "W_InGameQuestPanel", "W_Ingame_Objective", "W_BuildingInfo"}   # §3: Kästen nur Quest, Hinweis, Bauen
 FENSTER = {   # Widget: (Kasten = Border um den ganzen Inhalt, Titel). Kasten None = nach „lesen_rest“ eintragen
     "W_Menu": (None, "Journal"), "W_SkillMenu": (None, "Skills"),
-    "W_InviteMenu": ("Border_0", "Invite"), "W_Dialogue": ("Border_2", "Conversation"), "W_Tutorial": ("Border_52", "Help"),
+    "W_InviteMenu": ("Border_0", "Invite"), "W_Dialogue": (None, "Conversation"), "W_Tutorial": ("Border_52", "Help"),
     "W_BuildingMenu": (None, "Build"), "W_Chat": (None, "Chat"), "W_Customization": (None, "Character")}   # Titel englisch (Quelle), deutsch über die Übersetzung; Gespräch: NPC-Name über TitelSetzen (Aufgabe 2)
 ZAHL = re.compile(r"[\d\s.,:/%+\-−×]+")
 
@@ -528,7 +529,7 @@ def a3_widget(n, p):
           f"RichText (Stil-Tabelle prüfen): {rich}" if rich else "")
 
 
-REST_AUS = {"W_Dialogue"}   # kompiliert nach dem Umbau mit „No input structure to break for S Dialogue Branch“ (09.11.) -> 10e prüft
+REST_AUS = set()   # W_Dialogue: Rahmen um Border_2 brach den Graphen („No input structure to break“), jetzt ohne Rahmen   # kompiliert nach dem Umbau mit „No input structure to break for S Dialogue Branch“ (09.11.) -> 10e prüft
 
 if A3 == "rest":
     for n in [x for x in REST if x not in REST_AUS]:
@@ -1099,3 +1100,16 @@ if A3 in ("sprache_baum_probe", "sprache_baum"):
         for p in dict.fromkeys(meine):
             kompilieren(p)
         speichern()
+
+
+if A3 == "rest_einzeln":   # ein Widget des Rest-Durchgangs, z. B. „rest_einzeln W_Dialogue“ (Name als 2. Argument über RE_NAME)
+    n = RE_NAME
+    p = pfad(n)
+    unreal.load_asset(p)
+    a3_widget(n, p)
+    st = kompilieren(p)
+    if "UP_TO_DATE" in st:
+        meine.append(p)
+        speichern()
+    else:
+        print(TAG, "NICHT gespeichert, Status", st)
