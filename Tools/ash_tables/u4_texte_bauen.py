@@ -62,6 +62,17 @@ def sauber(s):
     return s
 
 
+def beschreibungen(ids):
+    """Beschreibungen der Gegenstände mit Sinn „ok“ aus dem Tabellen-Export (Text aus NSLOCTEXT, \\' → ')."""
+    csv.field_size_limit(10 ** 8)
+    out = set()
+    for z in csv.DictReader(open("H:/ASH/Saved/m0/ist/DT_ItemData.csv", encoding="utf-8-sig", newline="")):
+        m = re.match(r'NSLOCTEXT\(".*?", ".*?", "(.*)"\)$', z["Description"], re.S)
+        if z["---"] in ids and m and m.group(1).strip():
+            out.add(m.group(1).replace("\\'", "'").replace('\\"', '"'))
+    return sorted(out)
+
+
 def skript_texte():
     """Deutsche Texte, die U4b per Skript in Bäume und Graphen schrieb (Graph-Literale sind oft FString → nicht übersetzbar)."""
     src = open(os.path.join(HIER, "..", "u4b_menue.py"), encoding="utf-8").read()
@@ -122,8 +133,9 @@ def main():
     for k, s in re.findall(r'NSLOCTEXT\("ULSLoadingScreen", "(AshTip\d+)", "([^"]+)"\)', ini):
         zeilen.setdefault(s, {"quelle": set(), "lok": set()})["quelle"].add("DefaultGame.ini " + k)
         zeilen[s]["lok"].add("ja")
-    namen = sorted({z["name"].strip() for z in csv.DictReader(open(f"{HIER}/sinn_pruefung.csv", encoding="utf-8-sig"))
-                    if z["urteil"] == "ok" and z["name"].strip()})   # Gegenstandsnamen (S7even 09.11.: übersetzen), nur Sinn „ok“
+    sinn = [z for z in csv.DictReader(open(f"{HIER}/sinn_pruefung.csv", encoding="utf-8-sig")) if z["urteil"] == "ok"]
+    namen = sorted({z["name"].strip() for z in sinn if z["name"].strip()})   # Gegenstandsnamen (S7even 09.11.: übersetzen), nur Sinn „ok“
+    namen_ids = {z["id"] for z in sinn}
     for s in skript_texte():
         if s not in zeilen:
             zeilen[s] = {"quelle": {"u4b_menue.py"}, "lok": {"prüfen"}}
@@ -149,6 +161,9 @@ def main():
     for s in namen:   # eigene Zeilen, auch wenn derselbe Text in der Oberfläche steht (Chest = Kiste, nicht Brust)
         raus.append({"en": s, "de": gg.get(s) or en_de.get(s.lower(), ""), "heute": "en", "uebersetzbar": "nein", "sichtbar": "ja", "quelle": "DT_ItemData",
                      "hinweis": "; ".join(filter(None, ["Name heute ohne Schlüssel (L2)", hinw.get(s.lower(), "") if s in gg else ""]))})
+    for s in beschreibungen(namen_ids):   # haben Schlüssel (NSLOCTEXT), Quelle: Export H:/ASH/Saved/m0/ist (m0_export.py)
+        raus.append({"en": s, "de": gg.get(s, ""), "heute": "en", "uebersetzbar": "ja", "sichtbar": "ja", "quelle": "DT_ItemData",
+                     "hinweis": hinw.get(s.lower(), "Beschreibung")})
     raus.sort(key=lambda r: (r["quelle"].split(" ")[0], r["en"] or r["de"]))
     with open(f"{HIER}/u4_texte.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["en", "de", "heute", "uebersetzbar", "sichtbar", "quelle", "hinweis"], lineterminator="\n")
@@ -158,7 +173,7 @@ def main():
     print(f"Texte {n}: heute deutsch {sum(r['heute'] == 'de' for r in raus)}, englisch {sum(r['heute'] == 'en' for r in raus)}; "
           f"EN fehlt {sum(not r['en'] for r in raus)}, DE fehlt {sum(not r['de'] for r in raus)}; "
           f"nicht übersetzbar (ohne Schlüssel) {sum(r['uebersetzbar'] == 'nein' for r in raus)}, teils {sum(r['uebersetzbar'] == 'teils' for r in raus)}; "
-          f"Paket-Reste {sum('Paket' in r['hinweis'] for r in raus)}; Gegenstandsnamen {len(namen)}")
+          f"Paket-Reste {sum('Paket' in r['hinweis'] for r in raus)}; Gegenstandsnamen {len(namen)}, Beschreibungen {sum(r['uebersetzbar'] == 'ja' and r['quelle'] == 'DT_ItemData' for r in raus)}")
 
 
 if __name__ == "__main__":
