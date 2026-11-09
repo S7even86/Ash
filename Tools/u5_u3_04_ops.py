@@ -3,7 +3,7 @@
 # Offset Goals (Vorgaben, für spätere Griff-Korrekturen). Pelvis Motion, FK Chains, Speed Planting, Run IK Rig, Pole Vector bleiben;
 # Stride Warp bleibt aus. Werte wie Epic RTG_metahuman (H:/ASH/Saved/u5_u1/_umrechner.txt): LeftArm/RightArm BlendToSource 1,0 +
 # ApplyPelvisOffset 1,0; LeftLeg/RightLeg ApplyPelvisOffset 1,0. In 5.8 sind Blend to Source und Offset Goals Kinder von „Run IK Rig“
-# (IKRetargeterController.h: AddRetargetOp(Typ, ElternOp), SetParentOpByName). Mehrfach ausführbar (vorhandene Ops bleiben).
+# (IKRetargeterController.h: AddRetargetOp(Typ) + SetParentOpByName; Typ als Pfad „/Script/IKRig.IKRetarget…Op“, der bloße Name gibt -1). Mehrfach ausführbar.
 # Aufruf: python Tools/ue_remote.py "G:/Game/Tools/u5_u3_04_ops.py" --project Ash --timeout 120
 import unreal
 
@@ -27,34 +27,27 @@ def finde(klassenteil):
 
 
 def op_anlegen(typ, klassenteil, eltern=None):
-    """typ = Struct-Name ohne F (z. B. IKRetargetBlendToSourceOp). Gibt den Index zurück."""
+    """typ = Struct-Name ohne F (z. B. IKRetargetBlendToSourceOp); 5.8 verlangt den Pfad /Script/IKRig.<Typ>. Gibt den Index zurück."""
     i = finde(klassenteil)
     if i >= 0:
         print(f"{TAG} {typ} schon vorhanden (Index {i})")
         return i
-    i = -1
-    try:
-        i = rc.add_retarget_op(typ)                              # Fassung mit Typ-Namen (FString)
-    except Exception as e:  # noqa: BLE001
-        print(f"{TAG} add_retarget_op('{typ}') nicht möglich ({e.__class__.__name__}), versuche Struct-Fassung")
+    i = rc.add_retarget_op(f"/Script/IKRig.{typ}")
     if i < 0:
-        struct = getattr(unreal, typ).static_struct()
-        i = rc.add_retarget_op(struct, unreal.Name(eltern) if eltern else unreal.Name())
-    if i < 0:
-        raise RuntimeError(f"{TAG}: {typ} konnte nicht angelegt werden")
+        raise RuntimeError(f"{TAG}: {typ} konnte nicht angelegt werden (add_retarget_op -1)")
     name = str(rc.get_op_name(i))
     if eltern:
-        try:
-            ok = rc.set_parent_op_by_name(name, eltern)
-            print(f"{TAG} {name} unter {eltern} eingeordnet: {ok}")
-        except Exception as e:  # noqa: BLE001
-            print(f"{TAG} set_parent_op_by_name nicht möglich: {e}")
-    rc.run_op_initial_setup(i)
-    print(f"{TAG} {typ} angelegt als „{name}“ (Index {i})")
+        ok = rc.set_parent_op_by_name(name, eltern)
+        print(f"{TAG} {name} unter {eltern} eingeordnet: {ok}")
+        if not ok:
+            raise RuntimeError(f"{TAG}: {name} ließ sich nicht unter „{eltern}“ einordnen")
+    rc.run_op_initial_setup(finde(klassenteil))
+    print(f"{TAG} {typ} angelegt als „{name}“ (Index {finde(klassenteil)})")
     return finde(klassenteil)
 
 
 print(f"{TAG} vorher: {stack()}")
+print(f"{TAG} Controller-Methoden mit op: {[m for m in dir(rc) if 'op' in m.lower()]}")
 if finde("RunIKRig") < 0:
     raise RuntimeError(f"{TAG}: Run-IK-Rig-Op fehlt, Stapel unerwartet")
 

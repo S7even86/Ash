@@ -2,6 +2,8 @@
 #   Körper = SKM_MH_Ash_M_BodyMesh; Becken über Boden 84–88 cm (Soll ≈ 86); Fußballen ≤ 9 cm; Gesicht und Grooms vorhanden;
 #   Träger Mesh: Always Tick Pose + Forced LOD 1; Leader der Kleidungsteile = BodyMesh (sonst Hinweis für Schritt 5).
 #   Koop (2 Welten): „Customization Data“ (S_PlayerCustomization) jedes Spielers ist in Wirt- und Gastwelt gleich (Überwacher 09.11., 7a).
+#   SCHRITT 04 (Griff): Steinaxt und Schwert nacheinander ins Inventar („Add Item or Drop“) und in die Hand („Async Load Holdable“), je ein Bild
+#   u3_04_griff_axt/schwert.png, Höhen Becken/Ballen/Hände und Abstand Hand–Gehaltenes; Fußballen-Ziel ab Schritt 4: 0 bis +2 cm (Überwacher 09.11.).
 #   Nahbilder K1–K4 (SCHRITT 01 oder 07): Gesichts-Mesh der eigenen Figur im Play zeitweise tauschen, Kamera vor dem Kopf, nichts speichern (7b).
 # Kontrollbilder: HighResShot 1920x1080 → Saved/Screenshots/WindowsEditor/, danach nach H:/ASH/Saved/qa/u5/u3_<SCHRITT>_*.png bzw. u3_koepfe_K1..K4.png.
 # Schritt-Nummer über Datei H:/ASH/Saved/qa/u5/SCHRITT (Standard „03“). Ergebnis im Log: ASH-U3-CHECK PASSED | FAILED: …
@@ -26,7 +28,8 @@ les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if les.is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft schon")
 cls = unreal.load_asset("/Game/Ash/Core/ThirdPersonCharacter").generated_class()
-st = {"t": 0.0, "phase": "messen", "shots": 0, "errs": [], "kopf": 0, "kopf_t": 0.0, "kopf_shots": [], "orig": None, "face": None, "pc": None, "cam": None, "pawn": None}
+WAFFEN = (("axt", "Ash_Hatchet_Stone"), ("schwert", "Ash_Sword"))   # Zeilen in DT_ItemData (H:/ASH)
+st = {"t": 0.0, "phase": "messen", "griff_shots": [], "shots": 0, "errs": [], "kopf": 0, "kopf_t": 0.0, "kopf_shots": [], "orig": None, "face": None, "pc": None, "cam": None, "pawn": None}
 
 
 def komp(ch, name):
@@ -39,7 +42,7 @@ def gesicht(ch):
 
 
 def spieler_name(ch):
-    ps = ch.get_player_state()
+    ps = ch.get_editor_property("player_state")
     return ps.get_player_name() if ps else ch.get_name()
 
 
@@ -59,6 +62,8 @@ def check(ch):
         errs.append(f"Becken {h['pelvis']} cm (Soll 88–95)")
     if h["ball_l"] > 9 or h["ball_r"] > 9:
         errs.append(f"Fußballen {h['ball_l']}/{h['ball_r']} cm (Zehenspitzen?)")
+    if SCHRITT >= "04" and not (0 <= h["ball_l"] <= 2 and 0 <= h["ball_r"] <= 2):   # Ziel nach den Ops (Überwacher 09.11.): 0 bis +2 cm, sonst Pelvis-Versatz nachstellen
+        errs.append(f"Fußballen {h['ball_l']}/{h['ball_r']} cm (Ziel 0 bis +2)")
     if mesh is not None:
         tick_opt, lod = mesh.get_editor_property("visibility_based_anim_tick_option"), mesh.get_editor_property("forced_lod_model")
         info.append(f"Träger Tick={tick_opt} ForcedLOD={lod} sichtbar={mesh.get_editor_property('render_in_main_pass')}")
@@ -178,6 +183,83 @@ def kopf_tick(welten):
     return False
 
 
+def hoehen(pawn):
+    body = komp(pawn, "BodyMesh")
+    boden = pawn.get_actor_location().z - pawn.capsule_component.get_scaled_capsule_half_height()
+    return {b: round(body.get_socket_location(b).z - boden, 1) for b in ("pelvis", "ball_l", "ball_r", "hand_l", "hand_r")}
+
+
+def griff_start(welten):
+    """SCHRITT 04: eigene Figur der Wirt-Welt, Axt und Schwert nacheinander in die Hand (UMPS: Add Item or Drop → Async Load Holdable)."""
+    w = welten[0]
+    pawn = next((ch for ch in unreal.GameplayStatics.get_all_actors_of_class(w, cls) if ch.is_locally_controlled()), None)
+    inv = None
+    # UMPS: BPC_PlayerInventoryComponent sitzt am Spieler-Controller (BFL_Shortcuts „Get Inventory Component“ nimmt den Controller), nicht an der Figur
+    for a in ((pawn, unreal.GameplayStatics.get_player_controller(w, 0), pawn.get_editor_property("player_state")) if pawn else ()):
+        inv = next((c for c in a.get_components_by_class(unreal.ActorComponent) if "InventoryComponent" in c.get_class().get_name()), None) if a else None
+        if inv is not None:
+            break
+    if inv is None:
+        print(f"{TAG} Hinweis: Griff-Prüfung übersprungen (Figur oder Inventar-Bauteil fehlt); Controller-Bauteile: "
+              f"{[c.get_class().get_name() for c in unreal.GameplayStatics.get_player_controller(w, 0).get_components_by_class(unreal.ActorComponent)] if pawn else None}")
+        return False
+    st["pawn"], st["inv"], st["waffe"], st["waffe_t"] = pawn, inv, 0, st["t"]
+    return True
+
+
+def griff_tick(welten):
+    i = st["waffe"]
+    if i >= len(WAFFEN):
+        return True
+    name, item = WAFFEN[i]
+    dt = st["t"] - st["waffe_t"]
+    inv, pawn = st["inv"], st["pawn"]
+    if st.get("waffe_gesetzt") != i:
+        st["waffe_gesetzt"] = i
+        fehler = None
+        for args in ((item, 1, unreal.Vector(0.0, 0.0, 0.0)),):   # BPC_MasterInventoryComponent „Add Item or Drop“(Item ID, Amount, Drop Location) – Eingangsknoten 09.11.
+            try:
+                inv.call_method("Add Item or Drop", args=args)
+                fehler = None
+                break
+            except Exception as e:  # noqa: BLE001
+                fehler = f"{e.__class__.__name__}: {str(e)[:120]}"
+        if fehler:
+            st["errs"].append(f"{name}: Add Item or Drop fehlgeschlagen ({fehler})")
+            return True
+        liste = inv.get_editor_property("Inventory")
+        idx = next((k for k, e in enumerate(liste) if item in e.export_text()), -1)
+        if idx < 0:
+            st["errs"].append(f"{name}: {item} nach dem Hinzufügen nicht im Inventar")
+            return True
+        try:
+            inv.call_method("Async Load Holdable", args=(idx, inv))
+        except Exception as e:  # noqa: BLE001
+            st["errs"].append(f"{name}: Async Load Holdable fehlgeschlagen ({str(e)[:120]})")
+            return True
+        print(f"{TAG} {name}: {item} auf Platz {idx} in die Hand")
+    elif dt >= 3.0 and st.get("waffe_geknipst") != i:
+        st["waffe_geknipst"] = i
+        unreal.SystemLibrary.execute_console_command(welten[0], "HighResShot 1920x1080")
+        st["griff_shots"].append(name)
+        h = hoehen(pawn)
+        try:
+            held = pawn.get_editor_property("Holdable Actor")
+        except Exception:  # noqa: BLE001
+            held = None
+        body = komp(pawn, "BodyMesh")
+        if held:
+            ort = held.get_actor_location()
+            d = {s: round((body.get_socket_location(s) - ort).length(), 1) for s in ("hand_r", "hand_l")}
+            print(f"{TAG} Griff {name}: Höhen {h} | gehalten={held.get_class().get_name()} | Abstand Hand–Gehaltenes {d}")
+        else:
+            print(f"{TAG} Griff {name}: Höhen {h} | nichts in der Hand")
+            st["errs"].append(f"{name}: nach 3 s nichts in der Hand")
+    elif dt >= 4.0:
+        st["waffe"], st["waffe_t"] = i + 1, st["t"]
+    return False
+
+
 def bilder_kopieren(anzahl, namen):
     dateien = sorted(glob.glob(f"{SHOTS}/HighresScreenshot*.png"), key=os.path.getmtime)[-anzahl:] if anzahl else []
     for f, name in zip(dateien, namen):
@@ -235,16 +317,27 @@ def tick_innen(dt):
             print(f"{TAG} geprüfte Figuren: {n}")
             if n == 0:
                 st["errs"].append("keine Figur gefunden")
-            st["phase"] = "koepfe" if SCHRITT in ("01", "07") and kopf_start(welten) else "schluss"
+            if SCHRITT in ("01", "07") and kopf_start(welten):
+                st["phase"] = "koepfe"
+            elif SCHRITT == "04" and griff_start(welten):
+                st["phase"] = "griff"
+            else:
+                st["phase"] = "schluss"
+    elif st["phase"] == "griff":
+        if griff_tick(welten):
+            st["phase"] = "schluss"
+            st["schluss_t"] = st["t"]
     elif st["phase"] == "koepfe":
         if kopf_tick(welten):
             st["phase"] = "schluss"
             st["schluss_t"] = st["t"]
     if st["phase"] == "schluss":
-        if st["kopf_shots"] and st["t"] - st.get("schluss_t", st["t"]) < 1.5:
+        if (st["kopf_shots"] or st["griff_shots"]) and st["t"] - st.get("schluss_t", st["t"]) < 1.5:
             return   # letzte Bilder landen noch auf der Platte
         if st["kopf_shots"]:
             bilder_kopieren(len(st["kopf_shots"]), [f"u3_koepfe_{k.split('_')[-1]}.png" for k in st["kopf_shots"]])
+        if st["griff_shots"]:
+            bilder_kopieren(len(st["griff_shots"]), [f"u3_04_griff_{n}.png" for n in st["griff_shots"]])
         print(f"{TAG} " + ("PASSED" if not st["errs"] else "FAILED: " + " | ".join(st["errs"])))
         st["phase"] = "ende"
         les.editor_request_end_play()
