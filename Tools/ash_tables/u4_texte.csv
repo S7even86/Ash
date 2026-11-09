@@ -801,7 +801,7 @@ Quest,QUEST,de,ja,ja,W_QuestInformation W_QuestLogCategory,
 Quest overview,Überblick,en,ja,ja,W_QuestInformation,
 SIDE QUEST,NEBENQUEST,en,ja,ja,W_QuestInformation,
 Singleplayer,Allein,en,ja,ja,W_QuestInformation W_Quest_InQuestLog,
-Surivor Points,Überlebenspunkte,en,ja,ja,W_QuestInformation,EN-Quelle berichtigen: Survivor
+Survivor Points,Überlebenspunkte,en,ja,ja,W_QuestInformation,EN-Quelle berichtigen: Survivor
 This is a startup mission for our system which works as a preview into the system. We designed the system to be complex and easy to use. Have a nice day and have fun with the system. :),"Eine erste Aufgabe, die zeigt, wie Quests ablaufen.",en,ja,ja,W_QuestInformation,Paket-Text: in Aufgabe 10 durch Ash-Text ersetzen oder ausblenden
 Quest Log Updated,Tagebuch ergänzt,en,ja,ja,W_QuestLogUpdated,
 Your Quest log has been updated!,Neuer Eintrag im Tagebuch.,en,ja,ja,W_QuestLogUpdated,

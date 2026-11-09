@@ -1627,6 +1627,54 @@ if U10 == "l2b_d3":
     speichern()
 
 
+# ===================== Prüfer-Auflagen 09.11. nachmittags (Leitung) =====================
+# 1. Rezeptblatt ohne Haltbarkeit rückt nach: Stack (0,0), Weight (0,1), Value (1,0); mit Haltbarkeit wie bisher.
+# 2. F32 bis zur richtigen Summe: Zeile „Cold protection“ im Inventar aus (zeigte Schadensminderung).
+# 3. Tagebuch-Belohnung: Bild T_XP (Buchstaben im Bild, nicht übersetzbar) → Siegel ohne Buchstaben, Gold statt Grün.
+RS0_SICHT3 = """(fn AshRS0Sicht (Wert)
+  (if (or (Utilities|String|EqualExactly(String) Wert "\u2013") (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Text) (Widget|GetText(Text) (Variables|W_Crafting|GetAshRType))) (Utilities|String|ToString(Text) (Utilities|Text|MakeTextfromStringTable(Advanced) "/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI" "src:Material"))))
+    (Widget|SetVisibility (Variables|W_Crafting|GetAshRS0) "Collapsed")
+    (Layout|UniformGridSlot|SetRow (Slot|SlotasUniformGridSlot (Variables|W_Crafting|GetAshRS2)) 0)
+    (Layout|UniformGridSlot|SetRow (Slot|SlotasUniformGridSlot (Variables|W_Crafting|GetAshRS3)) 1)
+    (Layout|UniformGridSlot|SetColumn (Slot|SlotasUniformGridSlot (Variables|W_Crafting|GetAshRS3)) 0)
+    (else
+      (Widget|SetVisibility (Variables|W_Crafting|GetAshRS0) "Visible")
+      (Layout|UniformGridSlot|SetRow (Slot|SlotasUniformGridSlot (Variables|W_Crafting|GetAshRS2)) 1)
+      (Layout|UniformGridSlot|SetRow (Slot|SlotasUniformGridSlot (Variables|W_Crafting|GetAshRS3)) 1)
+      (Layout|UniformGridSlot|SetColumn (Slot|SlotasUniformGridSlot (Variables|W_Crafting|GetAshRS3)) 1))))"""
+SIEGEL = "/Game/Ash/UI/Menus/T_AshMenu_Siegelbild.T_AshMenu_Siegelbild"
+if U10 == "pruefer_auflagen":
+    b = unreal.load_asset(P_CRAFT)
+    for n in ("AshRS2", "AshRS3"):
+        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(P_CRAFT)), widget=ref(f"{bp_pfad(P_CRAFT)}:WidgetTree.{n}"), bIsVariable=True)
+    BT.compile_blueprint(b, True)
+    g = BT.get_graph(b, "AshRS0Sicht")
+    leeren(g)
+    schreiben(g, RS0_SICHT3)
+    meine.append(P_CRAFT)
+    unreal.load_asset(P_INV)
+    w_(P_INV, "AshRowCold").set_visibility(unreal.SlateVisibility.COLLAPSED)
+    meine.append(P_INV)
+    qi = pfad("W_QuestInformation")
+    bq = unreal.load_asset(qi)
+    gq = BT.get_graph(bq, "Set Reward Widgets")
+    z = 0
+    for ni in BT.get_node_infos(BT.find_nodes(gq, "")):
+        pins = list(ni.input_pins)
+        if any("T_XP" in str(p.value) for p in pins):
+            for p in pins:
+                if "T_XP" in str(p.value):
+                    BT.set_pin_value(p.pin_id, SIEGEL)
+                    z += 1
+                elif "G=0.982251" in str(p.value):
+                    BT.set_pin_value(p.pin_id, "(R=0.871367,G=0.623960,B=0.194618,A=1.000000)")
+    print(TAG, "XP-Bild ersetzt", z)
+    meine.append(qi)
+    for p in dict.fromkeys(meine):
+        kompilieren(p)
+    speichern()
+
+
 # ===================== F32 (Leitung 09.11.): Kälteschutz im Werte-Kasten (UNGEPRÜFT, nur Knoten-Eingriff) =====================
 # W_Inventory.AshValues zeigte bei „Cold protection“ CalculateArmorReduction (Schadensminderung, ohne ×100). Der Kälteschutz aller
 # angelegten Kleidung liegt im Paket schon summiert vor: BPC_PlayerStatsComponent „Armor Temperature“ (vom Inventar über
@@ -1661,4 +1709,22 @@ if U10 == "kaelte":
         print(TAG, "Kälteschutz: Truncate hängt jetzt an", typ, "(vorher", str(alt.type_id) + ")")
     meine.append(P_INV)
     print(TAG, "W_Inventory", kompilieren(P_INV))
+    speichern()
+
+
+# ===================== EN-Quelle „Surivor Points“ → „Survivor Points“ (Paket-Tippfehler, u4_texte Z.804 „EN-Quelle berichtigen“) =====================
+if U10 == "survivor":
+    qi = pfad("W_QuestInformation")
+    bq = unreal.load_asset(qi)
+    z = 0
+    for gn in ("Set Reward Widgets",):
+        gq = BT.get_graph(bq, gn)
+        for ni in BT.get_node_infos(BT.find_nodes(gq, "")):
+            for p in ni.input_pins:
+                if "Surivor" in str(p.value):
+                    BT.set_pin_value(p.pin_id, str(p.value).replace("Surivor", "Survivor"))
+                    z += 1
+    print(TAG, "Survivor", z)
+    meine.append(qi)
+    kompilieren(qi)
     speichern()
