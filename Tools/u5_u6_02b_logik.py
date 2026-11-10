@@ -7,6 +7,7 @@
 # schreiben → zurücklesen → kompilieren → Kompilierfehler zählen (bt_dsl.write_fn bricht ab). Reihenfolge: Aufgerufene zuerst.
 # DSL-Lehren (Proben 10.11.): `bind` ist einmalig (kein Neu-Binden im Schleifenlauf) → Zähler über Mitgliedsvariablen Zaehler/ErsteZeile;
 # negative Zahl nur als (- 0 1); unbekanntes Symbol oder Regelbruch verwirft den GANZEN Rumpf ohne Fehler → immer zurücklesen (write_fn).
+# Namen Anwenden/Zufall/Verbinden tragen seit 10.11. 02:10 die Vorsilbe Figur (Kollision mit gleichnamigen Funktionen anderer Klassen, u6.2c).
 # Aufruf: python Tools/ue_remote.py "G:/Game/Tools/u5_u6_02b_logik.py" --project Ash --timeout 300
 import unreal
 import sys
@@ -105,7 +106,7 @@ bt_dsl.write_fn(bp, "SetzeMaske", [("Comp", SKC), ("Param", "name"), ("Tex", OBJ
     (if (Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName mid) "None")
       (Rendering|Material|SetTextureParameterValue mid Param (Utilities|Casting|CastToTexture Tex)))))""", muss=("SetTextureParameterValue",))
 
-bt_dsl.write_fn(bp, "Verbinden", [("Body", SKC), ("Face", SKC), ("Hair", GRC), ("Beard", GRC), ("Brows", GRC), ("Lashes", GRC)], """(fn Verbinden (Body Face Hair Beard Brows Lashes)
+bt_dsl.write_fn(bp, "FigurVerbinden", [("Body", SKC), ("Face", SKC), ("Hair", GRC), ("Beard", GRC), ("Brows", GRC), ("Lashes", GRC)], """(fn FigurVerbinden (Body Face Hair Beard Brows Lashes)
   ; Bauteile der Figur merken (UMPS legt sie in Update Customization an; Namen sind generisch)
   (Variables|Default|SetBody Body)
   (Variables|Default|SetFace Face)
@@ -162,7 +163,7 @@ def TATTOO(feld, farbfeld, n):
     (Rendering|Material|SetVectorParameterValueonMaterials {V("Body")} "AshTattooColor{n}" {AT("FarbenFarbe", f"ci{n}")}))"""
 
 
-ANWENDEN = f"""(fn Anwenden (Code)
+ANWENDEN = f"""(fn FigurAnwenden (Code)
   ; Code (AshFigurCode) auf die verbundenen Bauteile anwenden; wiederholbar. Felder: {", ".join(FELDER)}
   (Variables|Ash|Figur|SetAshFigurCode Code)
   (if (and {OK(V("Face"))} {OK(V("Body"))})
@@ -214,7 +215,7 @@ ANWENDEN = f"""(fn Anwenden (Code)
     (Rendering|Material|SetScalarParameterValueonMaterials {V("Face")} "AshAge" alterS)
     (Rendering|Material|SetScalarParameterValueonMaterials {V("Body")} "AshAge" alterS)
     (Rendering|Material|SetScalarParameterValueonMaterials {V("Face")} "Micro Skin Normal Strength" (+ 1.0 (* alterS 2.0)))))"""
-for n in ("Anwenden", "Zufall"):                      # Doppelgänger „_0“ aus dem Entfern-Versuch 10.11. (remove_function_graph ließ den Namen kurz belegt) zurückbenennen
+for n in ("FigurAnwenden", "FigurZufall"):                      # Doppelgänger „_0“ aus dem Entfern-Versuch 10.11. (remove_function_graph ließ den Namen kurz belegt) zurückbenennen
     gs = bt_dsl.graphs(bp)
     if f"{n}_0" in gs and n not in gs:
         unreal.BlueprintEditorLibrary.rename_graph(gs[f"{n}_0"], n)
@@ -222,11 +223,11 @@ for n in ("Anwenden", "Zufall"):                      # Doppelgänger „_0“ a
     elif f"{n}_0" in gs:
         BT.remove_function_graph(bp, f"{n}_0")
         print(f"{TAG} {n}_0 entfernt")
-dsl = bt_dsl.write_fn(bp, "Anwenden", [("Code", "int", "in", "ARRAY")], ANWENDEN,
+dsl = bt_dsl.write_fn(bp, "FigurAnwenden", [("Code", "int", "in", "ARRAY")], ANWENDEN,
                       muss=("SetSkeletalMeshAsset", "SetGroomAsset", "SetBindingAsset", "AshTattooColor3", "Micro Skin Normal Strength"))
 print(f"{TAG} Anwenden: {len(dsl)} Zeichen DSL")
 
-bt_dsl.write_fn(bp, "Zufall", [("Code", "int", "out", "ARRAY")], f"""(fn Zufall ()
+bt_dsl.write_fn(bp, "FigurZufall", [("Code", "int", "out", "ARRAY")], f"""(fn FigurZufall ()
   ; Zufallscode: je Feld Zufallsindex in der Liste der Art; Tattoos meist leer (27.10.: nur jedes vierte Mal)
   (bind code (Utilities|Array|MakeArray 0))
   (Utilities|Array|Clear code)
