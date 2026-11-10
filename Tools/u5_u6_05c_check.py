@@ -194,8 +194,9 @@ def innen(dt):
         st["phase"], st["ts"] = "code_a", st["t"]
     elif st["phase"] == "code_a" and st["t"] - st["ts"] > 2.0:
         # Wirk-Beleg u6.2 (Überwacher 02:00): zwei Codes direkt am Bauteil anwenden, je Nahbild von vorn
-        ac = widgets(w, PICK)[0].get_editor_property("Figur")
-        ac.call_method("FigurAnwenden", args=([0] * 18,))
+        f = widgets(w, PICK)[0]
+        f.get_editor_property("Figur").call_method("FigurAnwenden", args=([0] * 18,))
+        f.call_method("FensterAnzeigen")                       # Band-Werte nachziehen (aq: direkter Aufruf am Bauteil ließ die Anzeige stehen)
         st["phase"], st["ts"] = "code_a_bild", st["t"]
     elif st["phase"] == "code_a_bild" and st["t"] - st["ts"] > 2.5:
         ac = widgets(w, PICK)[0].get_editor_property("Figur")
@@ -203,13 +204,16 @@ def innen(dt):
         schuss(w, "code_a")
         st["phase"], st["ts"] = "code_b", st["t"]
     elif st["phase"] == "code_b" and st["t"] - st["ts"] > 2.0:
-        ac = widgets(w, PICK)[0].get_editor_property("Figur")
-        ac.call_method("FigurAnwenden", args=([1, 3, 5, 4, 3, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1],))   # K2, Haut 4, Haar Layered, Haarfarbe 5, Bart Curly, Alter reif, Schmutz leicht
+        f = widgets(w, PICK)[0]
+        f.get_editor_property("Figur").call_method("FigurAnwenden", args=([1, 3, 5, 4, 3, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],))   # K2, Haut 4, Haar Layered, Haarfarbe 5, Bart Full, Brauen Dense, Augen 2; ohne Alter/Schmutz (ar: Fleckenmuster getrennt belegen)
+        f.call_method("FensterAnzeigen")
         st["phase"], st["ts"] = "code_b_bild", st["t"]
     elif st["phase"] == "code_b_bild" and st["t"] - st["ts"] > 2.5:
         ac = widgets(w, PICK)[0].get_editor_property("Figur")
         za = figur_assets(ac)
-        print(f"{TAG} Code B {list(ac.get_editor_property('AshFigurCode'))}: {za}")
+        print(f"{TAG} Code B {list(ac.get_editor_property('AshFigurCode'))}: {za} | Band Head-Zeile: '{fval0(widgets(w, PICK)[0])}'")
+        if fval0(widgets(w, PICK)[0]) != "Head 2":
+            st["errs"].append(f"Band zeigt nach Code B '{fval0(widgets(w, PICK)[0])}' statt Head 2 (aq)")
         if za.get("face") == "SKM_MH_Ash_M_K1_FaceMesh":
             st["errs"].append("Code B: Gesicht blieb K1")
         schuss(w, "code_b")

@@ -42,6 +42,17 @@ def st(key):
     return unreal.TextLibrary.text_from_string_table(ST_ID, key)
 
 
+def st_marke(bp, was):
+    """ae erledigt, wenn KnopfWeiter vor KnopfVerwerfen steht (Reihenfolge im FrageKnoepfe)."""
+    if was != "ae":
+        return False
+    fk = w_(bp, "FrageKnoepfe")
+    if not fk:
+        return False
+    kinder = [fk.get_child_at(i).get_name() for i in range(fk.get_children_count())]
+    return kinder[:1] == ["KnopfWeiter"]
+
+
 def pfeil(bp, name, parent, zeichen):
     b = add(bp, C["Button"], name, parent)
     b.set_editor_property("widget_style", knopf_stil(False))
@@ -126,7 +137,10 @@ if ABSCHNITT_U6 in ("designer", "alles"):
     slot(ft, pad=(0, 0, 0, 16), h="CENTER")
     fk = add(bp, C["HorizontalBox"], "FrageKnoepfe", "FrageInhalt")
     slot(fk, h="CENTER")
-    for j, (n, key, haupt) in enumerate((("KnopfVerwerfen", "fig.discard_yes", True), ("KnopfWeiter", "fig.discard_no", False))):
+    for n in ("KnopfVerwerfen", "KnopfWeiter"):                                    # ae) Vorgabe = Keep editing: Knoepfe neu mit getauschter Betonung
+        if w_(bp, n) and not st_marke(bp, "ae"):
+            reg("RemoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"))
+    for j, (n, key, haupt) in enumerate((("KnopfWeiter", "fig.discard_no", True), ("KnopfVerwerfen", "fig.discard_yes", False))):
         k = knopf(bp, n, "FrageKnoepfe", "", "", haupt)
         w_(bp, n + "Text").set_editor_property("text", st(key))
         slot(k, pad=(0 if j == 0 else 10, 0, 0, 0))
@@ -283,10 +297,16 @@ F_VERWERFEN = f"""(fn FensterVerwerfen ()
 
 LAGER_C = '"/Game/Ash/UI/Menus/WBP_AshLager.WBP_AshLager_C"'
 F_LAGER = f"""(fn FensterLager (An)
-  ; Lager-Band während des Creators ausblenden (Entwurf: das Band wechselt den Inhalt – hier Ausblenden statt Umbau)
+  ; Lager-Band, „ESC Back“ (W_LobbyMenu.BackWidget) und die Pod-Schilder (Invite Widget, Player Info) während des Creators ausblenden (Mängel aa, ac)
   (bind lager (Widget|GetAllWidgetsOfClass {LAGER_C}))
   (for l lager
-    (Widget|SetVisibility l (select An {VIS("SelfHitTestInvisible")} {VIS("Collapsed")}))))"""
+    (Widget|SetVisibility l (select An {VIS("SelfHitTestInvisible")} {VIS("Collapsed")})))
+  (if {OK("(Variables|Default|GetLobby)")}
+    (Widget|SetVisibility (Class|WLobbyMenu|GetBackWidget :self (Variables|Default|GetLobby)) (select An {VIS("SelfHitTestInvisible")} {VIS("Collapsed")})))
+  (bind pods (Actor|GetAllActorsOfClass "{POD_C}"))
+  (for p pods
+    (Rendering|SetVisibility (Class|BPLobbyPod|GetInviteWidget :self p) An false)
+    (Rendering|SetVisibility (Class|BPLobbyPod|GetPlayerInfo :self p) An false)))"""
 
 F_KEY = f"""(fn OnKeyDown (MyGeometry InKeyEvent)
   (switch Utilities|FlowControl|Switch|SwitchonEUINavigationAction (Input|KeyEvent|GetKeyEventNavigationAction InKeyEvent)
@@ -348,7 +368,7 @@ if ABSCHNITT_U6 in ("logik", "alles"):
             ("FensterReiter", [("Index", "int")], F_REITER, ("FRow15", "Reiter2Text")),
             ("FensterZufall", [], F_ZUFALL, ("FigurZufall",)),
             ("FensterGesicht", [("An", "bool")], F_GESICHT, ("fig.full", "SetViewTarget", "FindLook")),
-            ("FensterLager", [("An", "bool")], F_LAGER, ("WBP_AshLager",)),
+            ("FensterLager", [("An", "bool")], F_LAGER, ("WBP_AshLager", "BackWidget", "InviteWidget")),
             ("FensterSchliessen", [], F_SCHLIESSEN, ("RemoveFromParent", "DestroyActor")),
             ("FensterVerwerfen", [], F_VERWERFEN, ("GetCodeAlt",)),
             ("FensterFertig", [], F_FERTIG, ("FensterSchliessen",)),

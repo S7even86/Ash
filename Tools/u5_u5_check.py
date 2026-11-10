@@ -57,12 +57,17 @@ def zustand(ch):
     return {"torso": tm.get_name() if tm else None, **masken}
 
 
-def anlegen(ch, zeile):
+HOSE = "Ash_Cloth_Linen_Legs"
+
+
+def anlegen(ch, zeile, legs=None):
     pc = pcomp(ch)
     arm = pc.get_editor_property("Player Armor")          # Variable ist nicht von außen setzbar → über das Server-Ereignis (SetWithNotify → OnRep → ApplyArmor)
     import re
     txt = arm.export_text()                              # Feldnamen tragen einen GUID-Anhang (ChestArmor_6_…) → über den Export-Text setzen
     txt2 = re.sub(r'(ChestArmor_[0-9A-F_]+=)"[^"]*"', lambda m: f'{m.group(1)}"{zeile}"', txt)
+    if legs is not None:
+        txt2 = re.sub(r'(LegsArmor_[0-9A-F_]+=)"[^"]*"', lambda m: f'{m.group(1)}"{legs}"', txt2)
     if txt2 == txt:
         raise RuntimeError(f"ChestArmor im Export nicht gefunden: {txt[:150]}")
     arm.import_text(txt2)
@@ -79,6 +84,32 @@ def anlegen(ch, zeile):
 def schuss(w, name):
     unreal.SystemLibrary.execute_console_command(w, "HighResShot 1920x1080")
     st["shots"].append(name)
+
+
+def kamera_vorn(w, ch, an):
+    # Nahbild von vorn (Pflicht fuer Kleidung, Mangel q): Figur auf den Spiegel-Punkt AshT_14_Figur_P (Blick -y) und Sicht auf die feste Kamera
+    # AshT_14_Kamera_vorn (Hof 14, Schritt 8); Python kann im Play keine Kamera spawnen. FOV der Kopie auf 40, damit der Rumpf ins Bild passt.
+    pc = unreal.GameplayStatics.get_player_controller(w, 0)
+    if not an:
+        pc.set_view_target_with_blend(ch, 0.0)
+        return
+    punkt = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.TargetPoint) if "AshT_14_Figur_P" in a.get_actor_label()), None)
+    kam = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.CameraActor) if "AshT_14_Kamera_vorn" in a.get_actor_label()), None)
+    if not punkt or not kam:
+        st["errs"].append(f"Spiegel-Ecke fehlt (Punkt {bool(punkt)}, Kamera {bool(kam)})")
+        return
+    ch.set_actor_location_and_rotation(punkt.get_actor_location() + unreal.Vector(0, 0, 90), unreal.Rotator(0.0, 0.0, -90.0), False, True)
+    pc.set_control_rotation(unreal.Rotator(0.0, 0.0, -90.0))   # UMPS dreht die Figur nach der Steuer-Rotation; sonst Profil (Bild 03:49)
+    kam.camera_component.set_editor_property("field_of_view", 55.0)   # Rumpf und Hose im Bild
+    pc.set_view_target_with_blend(kam, 0.0)
+
+
+def grooms(ch):
+    out = []
+    for g in ch.get_components_by_class(unreal.GroomComponent):
+        ga = g.get_editor_property("groom_asset")
+        out.append((ga.get_name() if ga else None, g.is_visible(), g.get_editor_property("owner_no_see")))
+    return out
 
 
 def tick(dt):
@@ -108,12 +139,18 @@ def innen(dt):
         st["t0"], st["ts"] = st["t"], st["t"]
     ch = eigener(w)
     if st["phase"] == "warten" and st["t"] - st["ts"] > 1.0 and not st.get("tp"):
-        ch.call_method("Set ViewMode", args=(False, True))      # UMPS startet in der Ich-Sicht → Schulter-Sicht für die Bilder
+        ch.call_method("Set ViewMode", args=(False, True))      # UMPS startet in der Ich-Sicht -> Schulter-Sicht fuer die Bilder
         st["tp"] = True
     elif st["phase"] == "warten" and st["t"] - st["ts"] > 3.5:
         z = zustand(ch)
-        print(f"{TAG} Standard: {z}")
+        print(f"{TAG} Standard: {z} | Grooms: {grooms(ch)}")
+        if not any(v for _, v, _ in grooms(ch)):
+            st["errs"].append("Spielfigur ohne sichtbares Haar (Mangel s)")
         schuss(w, "bruche")
+        kamera_vorn(w, ch, True)
+        st["phase"], st["ts"] = "bruche_vorn", st["t"]
+    elif st["phase"] == "bruche_vorn" and st["t"] - st["ts"] > 1.0:
+        schuss(w, "bruche_vorn")
         st["phase"], st["ts"] = "anlegen", st["t"]
     elif st["phase"] == "anlegen" and st["t"] - st["ts"] > 0.6:
         anlegen(ch, HEMD)
@@ -135,21 +172,40 @@ def innen(dt):
             st["errs"].append(f"AshMask_Body {z.get('AshMask_Body')} statt T_AshClothMask_LinenShirt")
         if z.get("AshMask_Legs") != "T_AshClothMask_Knee":
             st["errs"].append(f"AshMask_Legs {z.get('AshMask_Legs')} statt T_AshClothMask_Knee (Bruche)")
-        schuss(w, "hemd")
-        st["phase"], st["ts"] = "ablegen", st["t"]
-    elif st["phase"] == "ablegen" and st["t"] - st["ts"] > 0.6:
-        anlegen(ch, "None")
-        st["phase"], st["ts"] = "ohne", st["t"]
-    elif st["phase"] == "ohne" and st["t"] - st["ts"] > 2.5:
+        schuss(w, "hemd_vorn")
+        st["phase"], st["ts"] = "hose", st["t"]
+    elif st["phase"] == "hose" and st["t"] - st["ts"] > 1.0:
+        anlegen(ch, HEMD, legs=HOSE)
+        st["phase"], st["ts"] = "hose_bild", st["t"]
+    elif st["phase"] == "hose_bild" and st["t"] - st["ts"] > 4.0:
         z = zustand(ch)
-        print(f"{TAG} ohne: {z}")
+        bottom = komp(ch, "Bottom")
+        bm = bottom.get_skeletal_mesh_asset().get_name() if bottom and bottom.get_skeletal_mesh_asset() else None
+        print(f"{TAG} Hose: {z} | Bottom {bm}")
+        if bm != "SK_AshLinen_Pants_MH":
+            st["errs"].append(f"Bottom {bm} statt SK_AshLinen_Pants_MH (Bruche-Wechsel)")
+        if z.get("AshMask_Legs") != "T_AshClothMask_LinenPants":
+            st["errs"].append(f"AshMask_Legs {z.get('AshMask_Legs')} statt T_AshClothMask_LinenPants")
+        schuss(w, "hose_vorn")
+        st["phase"], st["ts"] = "ablegen", st["t"]
+    elif st["phase"] == "ablegen" and st["t"] - st["ts"] > 1.0:
+        anlegen(ch, "None", legs="None")
+        st["phase"], st["ts"] = "ohne", st["t"]
+    elif st["phase"] == "ohne" and st["t"] - st["ts"] > 4.0:
+        z = zustand(ch)
+        bottom = komp(ch, "Bottom")
+        bm = bottom.get_skeletal_mesh_asset().get_name() if bottom and bottom.get_skeletal_mesh_asset() else None
+        print(f"{TAG} ohne: {z} | Bottom {bm}")
         if z.get("torso") == "SK_AshLinen_Shirt_MH":
             st["errs"].append("Torso nach dem Ablegen noch das Hemd")
         if z.get("AshMask_Body") != "T_AshClothMask_White":
             st["errs"].append(f"AshMask_Body nach dem Ablegen {z.get('AshMask_Body')} statt White")
-        schuss(w, "ohne")
+        if z.get("AshMask_Legs") != "T_AshClothMask_Knee":
+            st["errs"].append(f"AshMask_Legs nach dem Ablegen {z.get('AshMask_Legs')} statt Knee")
+        schuss(w, "ohne_vorn")
         st["phase"], st["ts"] = "schluss", st["t"]
     elif st["phase"] == "schluss" and st["t"] - st["ts"] > 1.5:
+        kamera_vorn(w, ch, False)
         dateien = sorted((f for f in glob.glob(f"{SHOTS}/HighresScreenshot*.png") if os.path.getmtime(f) > START), key=os.path.getmtime)[-len(st["shots"]):]
         for f, n in zip(dateien, st["shots"]):
             shutil.copy2(f, f"{QA}/u5_{'koop_' if KOOP else ''}{n}.png")
