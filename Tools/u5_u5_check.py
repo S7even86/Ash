@@ -99,7 +99,8 @@ def kamera_vorn(w, ch, an):
         st["errs"].append(f"Spiegel-Ecke fehlt (Punkt {bool(punkt)}, Kamera {bool(kam)})")
         return
     ch.set_actor_location_and_rotation(punkt.get_actor_location() + unreal.Vector(0, 0, 90), unreal.Rotator(0.0, 0.0, -90.0), False, True)
-    pc.set_control_rotation(unreal.Rotator(0.0, 0.0, -90.0))   # UMPS dreht die Figur nach der Steuer-Rotation; sonst Profil (Bild 03:49)
+    if not KOOP:
+        pc.set_control_rotation(unreal.Rotator(0.0, 0.0, -90.0))   # UMPS dreht die Figur nach der Steuer-Rotation; sonst Profil (Bild 03:49)
     kam.camera_component.set_editor_property("field_of_view", 55.0)   # Rumpf und Hose im Bild
     pc.set_view_target_with_blend(kam, 0.0)
 
@@ -134,12 +135,18 @@ def innen(dt):
         if st["t"] > 90:
             raise RuntimeError("Welt/Spieler nach 90 s nicht bereit")
         return
-    w = ws[-1] if KOOP else ws[0]          # Koop: Gast-Welt steuert, gemessen wird zusätzlich in der Wirt-Welt
+    w = ws[0]                               # immer Wirt-Welt (Server); Koop: angelegt wird an der Figur des Gastes (Server-Ereignis laeuft dort wirklich auf dem Server)
     if st["t0"] is None:
         st["t0"], st["ts"] = st["t"], st["t"]
     ch = eigener(w)
+    if KOOP:                                # Zielfigur = der Gast aus Sicht des Wirts (nicht lokal gesteuert)
+        ch = next((c for c in unreal.GameplayStatics.get_all_actors_of_class(w, cls) if not c.is_locally_controlled()), None)
+        if ch is None:
+            if st["t"] > 90:
+                raise RuntimeError("Gast-Figur in der Wirt-Welt nach 90 s nicht da")
+            return
     if st["phase"] == "warten" and st["t"] - st["ts"] > 1.0 and not st.get("tp"):
-        ch.call_method("Set ViewMode", args=(False, True))      # UMPS startet in der Ich-Sicht -> Schulter-Sicht fuer die Bilder
+        eigener(w).call_method("Set ViewMode", args=(False, True))      # UMPS startet in der Ich-Sicht -> Schulter-Sicht fuer die Bilder
         st["tp"] = True
     elif st["phase"] == "warten" and st["t"] - st["ts"] > 3.5:
         z = zustand(ch)
@@ -159,13 +166,14 @@ def innen(dt):
         z = zustand(ch)
         print(f"{TAG} Hemd: {z}")
         if KOOP:
-            fremd = next((c for c in unreal.GameplayStatics.get_all_actors_of_class(ws[0], cls) if not c.is_locally_controlled()), None)
-            zf = zustand(fremd) if fremd else None
-            print(f"{TAG} Koop, Wirt sieht Gast: {zf}")
-            if not zf or zf.get("torso") != "SK_AshLinen_Shirt_MH":
-                st["errs"].append(f"Wirt sieht am Gast Torso {zf.get('torso') if zf else None}")
-            if zf and zf.get("AshMask_Body") != "T_AshClothMask_LinenShirt":
-                st["errs"].append(f"Wirt sieht am Gast AshMask_Body {zf.get('AshMask_Body')}")
+            gast = eigener(ws[-1]) if len(ws) > 1 else None
+            zg = zustand(gast) if gast else None
+            print(f"{TAG} Koop: Wirt sieht am Gast {z} | Gast sieht an sich {zg}")
+            if not zg or zg.get("torso") != "SK_AshLinen_Shirt_MH":
+                st["errs"].append(f"Gast sieht an sich Torso {zg.get('torso') if zg else None}")
+            if zg and zg.get("AshMask_Body") != "T_AshClothMask_LinenShirt":
+                st["errs"].append(f"Gast sieht an sich AshMask_Body {zg.get('AshMask_Body')}")
+            schuss(ws[-1], "gast_eigen")        # Bild aus dem Gast-Fenster (zweiter Spieler)
         if z.get("torso") != "SK_AshLinen_Shirt_MH":
             st["errs"].append(f"Torso {z.get('torso')} statt SK_AshLinen_Shirt_MH")
         if z.get("AshMask_Body") != "T_AshClothMask_LinenShirt":
