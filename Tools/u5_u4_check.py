@@ -4,7 +4,7 @@
 #   Blickfeld 90 ± 1; Träger „Mesh“ nicht im Hauptpass (kein Arm-Modell, u4.4); Blick −80°: Kamera über den Füßen (ball-Sockel im Bild = Kamera
 #   höchstens 40 cm vor den Füßen). Schulter-Sicht danach: owner_no_see aus, Arm > 100. Koop (2 Welten): fremde Figur zeigt Kopf (owner_no_see egal,
 #   sie ist nicht Besitzer) – geprüft wird, dass die fremde Figur Gesicht + Grooms sichtbar hat (is_visible, render_in_main_pass).
-# Bilder: u4_ichsicht_1.png (Ich-Sicht geradeaus), u4_ichsicht_unten.png (−80°), u4_schulter.png. Log: ASH-U4-CHECK PASSED | FAILED: …
+# Bilder: u4_ichsicht_1.png (Ich-Sicht geradeaus), u4_ichsicht_45.png (−45°), u4_ichsicht_unten.png (−80°), u4_schulter.png. Log: ASH-U4-CHECK PASSED | FAILED: …
 # Aufruf: python Tools/ue_remote.py "G:/Game/Tools/u5_u4_check.py" --project Ash --timeout 180
 import glob
 import os
@@ -59,6 +59,9 @@ def messen(w, name):
          "traeger_hauptpass": traeger.get_editor_property("render_in_main_pass") if traeger else None,
          "fuesse": round(min(kam.z - body.get_socket_location(b).z for b in ("ball_l", "ball_r")), 0),
          "kopf_z": round(kam.z - body.get_socket_location("head").z, 0),
+         "vorn": round(ch.get_actor_transform().inverse_transform_location(kam).x, 0),   # u4.8: Kamera höchstens EyeMaxForward (30 cm) vor der Figurenmitte
+         "offset": str(boom.get_editor_property("target_offset")) if boom else None,
+         "figur_tick": [(c.get_name(), c.is_component_tick_enabled()) for c in ch.get_components_by_class(unreal.ActorComponent) if "Figur" in c.get_name() or "Figur" in c.get_class().get_name()],
          "pitch": round(pc.player_camera_manager.get_camera_rotation().pitch, 0),
          "kamera_pitch": round(komp(ch, "FollowCamera").get_world_rotation().pitch, 0) if komp(ch, "FollowCamera") else None}
     kams = [(c.get_name(), c.is_active(), round(c.get_world_rotation().pitch, 0), round((c.get_world_location() - kam).length(), 0), c.get_attach_parent().get_name() if c.get_attach_parent() else None, str(c.get_attach_socket_name())) for c in ch.get_components_by_class(unreal.CameraComponent)]
@@ -140,12 +143,24 @@ def tick_innen(dt):
     elif st["phase"] == "ich_bild" and st["t"] - st["ts"] > 0.4:
         pc = unreal.GameplayStatics.get_player_controller(w, 0)
         rot = pc.get_control_rotation()
-        pc.set_control_rotation(unreal.Rotator(0.0, -80.0, rot.yaw))
+        pc.set_control_rotation(unreal.Rotator(0.0, -45.0, rot.yaw))
+        st["phase"], st["ts"] = "halb", st["t"]
+    elif st["phase"] == "halb" and st["t"] - st["ts"] > 1.0:
+        m = messen(w, "Ich-Sicht −45°")
+        if m["vorn"] > 32:
+            st["errs"].append(f"Blick −45°: Kamera {m['vorn']} cm vor der Figurenmitte (Soll ≤ 30, u4.8)")
+        schuss(w, "ichsicht_45")
+        st["phase"], st["ts"] = "halb_bild", st["t"]
+    elif st["phase"] == "halb_bild" and st["t"] - st["ts"] > 0.4:
+        pc = unreal.GameplayStatics.get_player_controller(w, 0)
+        pc.set_control_rotation(unreal.Rotator(0.0, -80.0, pc.get_control_rotation().yaw))
         st["phase"], st["ts"] = "unten", st["t"]
-    elif st["phase"] == "unten" and st["t"] - st["ts"] > 0.7:
+    elif st["phase"] == "unten" and st["t"] - st["ts"] > 1.0:
         m = messen(w, "Ich-Sicht −80°")
         if m["fuesse"] is not None and m["fuesse"] < 40:
             st["errs"].append(f"Blick nach unten: Kamera nur {m['fuesse']} cm über den Füßen (Blick ins Hemd?)")
+        if m["vorn"] > 32:
+            st["errs"].append(f"Blick −80°: Kamera {m['vorn']} cm vor der Figurenmitte (Soll ≤ 30, u4.8)")
         schuss(w, "ichsicht_unten")
         st["phase"], st["ts"] = "unten_bild", st["t"]
     elif st["phase"] == "unten_bild" and st["t"] - st["ts"] > 0.4:
