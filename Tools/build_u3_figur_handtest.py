@@ -17,7 +17,12 @@ BILDER = [("u3_08_spiegel_vorn", "Spiegel-Ecke, Kamera vorn: Head 1 mit Buzz Cut
           ("u3_04_griff_schwert", "Sword in der rechten Hand (Punkt 6)"),
           ("u3_06_haar_3m", "Haar bei etwa 2 m von hinten nach Schritt 6 (Punkt 7)"),
           ("u3_07_1", "Koop, Fenster des Wirts: Gast rechts mit Haar (Punkt 9)"),
-          ("u3_07_gast_vorn_voll", "Koop, Fenster des Gastes: Gast vorn mit Haar, Wirt hinten OHNE Haar – offener Befund Frage 10 (Punkt 9)")]
+          ("u3_07_gast_vorn_voll", "Koop, Fenster des Gastes: Gast vorn mit Haar, Wirt hinten OHNE Haar – offener Befund Frage 10 (Punkt 9)"),
+          ("u4_ichsicht_unten", "Ich-Sicht, Blick nach unten: Zehen und Schatten (Punkt 12)"),
+          ("u4_06_axt", "Ich-Sicht mit Stone Hatchet (Punkt 14)"),
+          ("u6_05_band", "Lobby: Appearance-Kasten, Kamera auf der eigenen Figur (Punkt 15)"),
+          ("u6_05_gesicht", "Lobby: Face-Zoom nach Head ‹ › (Head 2, Punkt 16–17)"),
+          ("u5_hemd", "Leinenhemd angelegt, Bruche bleibt (Punkt 20)")]
 PLATZHALTER = []
 
 
@@ -51,7 +56,7 @@ karten = "".join(f'''
 
 bilder = "".join(f'<figure><img src="{uri(f"H:/ASH/Saved/qa/u5/{k}.png")}" alt="{t}" width="900" height="506"><figcaption>{t}</figcaption></figure>' for k, t in BILDER) + "".join(f'<figure class="platz"><div class="leer">Bild folgt</div><figcaption>{t}</figcaption></figure>' for t in PLATZHALTER)
 
-html = f'''<title>U3 Figur Handtest</title>
+html = f'''<title>U5 Figur Handtest</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: eine Spalte; oben vier Spielbilder als Belege, darunter je Prüfpunkt eine Karte mit Urteilszeile. */
@@ -85,7 +90,7 @@ figcaption {{ font-size: 13px; color: var(--mute); }}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@400;600&display=swap">
 <main>
-  <h1>U3 Figur Handtest</h1>
+  <h1>U5 Figur Handtest</h1>
   <div class="vorwort">
     <p>{len(punkte)} Punkte zur MetaHuman-Spielfigur in H:/ASH (U5 Schritt u3: Ash-Mann statt Manny, Bruche, Werkzeuggriff, Haar, Koop, Spiegel-Ecke). Die Skript-Prüfungen waren grün; hier urteilt ein Mensch über Aussehen, Sitz der Haare und Griff. Punkte 9–12 warten auf Schritt 7 und 8.</p>
     <p>Je Punkt ein Urteil, Notiz nur wenn etwas auffällt.</p>

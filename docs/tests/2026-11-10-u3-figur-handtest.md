@@ -1,7 +1,7 @@
-# Handtest: U5 u3 – MH_Ash_M ist die Spielfigur (10.11.2026)
+# Handtest: U5 Figur – MH_Ash_M ist die Spielfigur, Ich-Sicht, Creator, Leinenhemd (10.11.2026)
 
 Gebaut im Chat „U5-Figur“ (09.11. 21:12–23:29) auf UMPS in `H:\ASH`, Testkarte `L_AshTests`. Skript-Prüfungen grün: `u5_u3_check_figur.py`
-(Schritte 01, 03, 03b, 04), `u5_u3_check_haar.py` (Schritt 6). Schritt 7 (Koop) und 8 (Spiegel-Ecke) sind gelaufen (10.11. nachts): Koop 7a grün, Gast-Bild zeigt den Wirt ohne Haar (offen, STAND Frage 10); Spiegel-Ecke mit drei Kameras liefert die Nahbilder. Was hier steht, hat außer dem Überwacher noch kein Mensch gesehen.
+(Schritte 01, 03, 03b, 04), `u5_u3_check_haar.py` (Schritt 6), `u5_u4_check.py`/`u5_u4_06_werkzeuge.py` (Ich-Sicht), `u5_u6_05c_check.py` (Creator in der Lobby), `u5_u5_check.py` (Leinenhemd). Nacht 10.11.: u4 Ich-Sicht, u6 Creator-Band und u5 Mechanik gebaut (Punkte 12–20). Schritt 7 (Koop) und 8 (Spiegel-Ecke) sind gelaufen (10.11. nachts): Koop 7a grün, Gast-Bild zeigt den Wirt ohne Haar (offen, STAND Frage 10); Spiegel-Ecke mit drei Kameras liefert die Nahbilder. Was hier steht, hat außer dem Überwacher noch kein Mensch gesehen.
 Urteile: passt / falsch / später. Interaktive Seite: https://claude.ai/artifact/86rytUD8fBTUBrAfeDVZxr (veröffentlicht 10.11. 00:55, Urteile in der Sammlung `handtest`; Quelle `docs/tests/seiten/2026-11-10-u3-figur-handtest.html`).
 
 Spielnamen englisch (Gegenstände, Menüpunkte), Text Deutsch. Werkzeuge liegen im Inventar auf den Plätzen 10 und 11 (Hotbar), die Spiegel-Ecke steht im
@@ -20,4 +20,12 @@ Hof „Character“ der Testkarte (Schritt 8).
 | 9 | Koop (Listen Server, 2 Fenster) | Gast tritt bei, beide stehen voreinander | Gast sieht den Wirt mit Kopf, Haar, Bart, Brauen; Wirt sieht den Gast genauso (Schritt 7, Bilder folgen) |
 | 10 | Koop | Beide drücken V (Ich-Sicht) und zurück | Jeder sieht den anderen weiter mit Kopf und Haar; keiner sieht sich selbst ohne Kopf in der Schulter-Sicht (Schritt 7) |
 | 11 | Spiegel-Ecke | Schild lesen, Prüfpunkt vor dem Spiegel | Blaues Schild „Character“, Spiegel zeigt die ganze Figur, Prüfpunkt steht so, dass das Gesicht ein Drittel der Spiegelhöhe füllt (Schritt 8) |
-| 12 | Ich-Sicht | V drücken, nach unten sehen | Hinweis: Arme und Körper in der Ich-Sicht kommen erst mit u4 (True First Person); hier nur prüfen, dass nichts ins Gesicht ragt und der Wechsel zurück sauber ist |
+| 12 | Ich-Sicht | V drücken, nach unten sehen | Kamera sitzt im Auge (u4): Körper und Zehen sind zu sehen, kein Kopf ragt ins Bild, Schatten von Kopf und Haar liegt am Boden; V zurück: Schulter-Sicht sauber mit Kopf |
+| 13 | Hof „Character“, Prüfpunkt „Press V – first person“ | V drücken, geradeaus und nach unten sehen, Blickfeld beurteilen | Horizont in Augenhöhe, Blickfeld 85 (UMPS-Vorgabe; Ash wollte 90 – STAND Frage 12), nichts verzerrt |
+| 14 | Ich-Sicht, Hotbar Platz 10 und 11 | Stone Hatchet, dann Sword in die Hand nehmen | Werkzeug rechts unten im Bild, Griff in der Hand, nichts schwebt; beim Schlagen bleibt die Kamera ruhig |
+| 15 | Lobby „Camp before setting out“ | Eintrag Appearance wählen | Kasten rechts im Ash-Stil: Titel Appearance, Steam-Name, Reiter Body · Hair · Marks, Zeilen Head/Skin/Eyes/Age/Grime; die Kamera fährt auf die eigene Figur (ganz, links des Kastens) |
+| 16 | Lobby, Appearance | Bei Head ‹ › drücken, dann Reiter Hair, Beard ‹ › | Kopf und Bart wechseln sofort an der eigenen Lobby-Figur (Head 1–4, Bärte); Werte stehen gold in der Mitte |
+| 17 | Lobby, Appearance | Face drücken, dann Full; Random | Face zoomt auf den Kopf (Bart, Brauen sichtbar), Full zeigt die ganze Figur; Random würfelt alle Zeilen |
+| 18 | Lobby, Appearance | Back oder Esc | Figur zurück auf den Stand beim Öffnen, Kamera fährt zurück ins Lager; Done schließt nur (Senden/Speichern kommt mit dem Feld AshFigurCode, STAND Frage 13) |
+| 19 | Hof „Character“, Schild „Choose your look in the lobby“ | Prüfpunkt links der Spiegel-Ecke | Blaues Schild, Prüfpunkt vor dem Spiegel; hier später das in der Lobby gewählte Aussehen von vorn prüfen (noch ohne Übertragung) |
+| 20 | Hof „Clothes“, Kiste | Linen Shirt nehmen und anlegen (Chest) | Leinenhemd mit Gürtel sitzt am Körper, keine Haut sticht durch Ärmel oder Rumpf, Bruche bleibt an; ablegen: nackter Oberkörper, Bruche weiter mit Knie-Maske |
