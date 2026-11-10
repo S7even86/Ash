@@ -67,6 +67,21 @@ Vorschlag, noch nicht bestätigt: Das Lager erscheint nur, wenn die Welt für an
 - Pausenmenü im Spiel, außer dem Knopf „Create backup“ (Speicher-Umbau, Aufgabe 8).
 - Dedicated Server, Steam Cloud.
 
+## Vorläufige Entscheidungen (10.11. nachts, Nachtbetrieb, bis S7even morgens antwortet)
+Stehen auch in `docs/STAND.md` unter „Fragen für morgens“.
+- Editor-Karte: Feuerstelle bei Nacht, Figur im Feuerschein.
+- Lager: unverändert, bis geklärt ist, was „schön machen“ meint.
+- Jeder Charakter hat einen frei wählbaren Namen, vorbelegt mit dem Steam-Namen.
+- Delete gibt es, mit Rückfrage. Die Datei wird beiseitegelegt (`CHAR_<Id>_DELETED`), nicht gelöscht.
+- Reise-Regel ist nach dem Anlegen fest. „Who may join“ bleibt änderbar.
+- Keine zusätzliche Rückfrage vor dem Beitritt.
+- Mittlere Reise-Stufe ist immer vorgewählt.
+- „World only“ bleibt als Nebenknopf, die Rückfrage nennt das Verdoppeln.
+- Lager nur bei offener Welt.
+- Band: Continue, Worlds, Join Co-op, Characters, Configuration, Quit.
+- Continue bei nicht erreichbarer Freundes-Welt: grau mit Grund, darunter die letzte eigene Welt.
+- Gebaute Menüs werden nach den neuen Seiten auf die kleineren Nebentexte nachgezogen.
+
 ## Offene Fragen
 1. Reihenfolge der sechs Einträge: Characters weiter oben?
 2. Delete in Characters anbieten oder weglassen?

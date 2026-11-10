@@ -86,6 +86,21 @@ Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage 
   22. **Nachtrag 07:35 (av, Bau-Chat U5):** Ganzkörperbilder bleiben gleich den Vorn-Bildern, obwohl der PlayerCameraManager zur Aufnahmezeit Blickfeld 85 und Neigung −12,5° meldet (Log `ASH-U5-CHECK ganz …`). HighResShot folgt bei `PlayNumberOfClients=2` offenbar nicht der Sicht der Wirt-Welt (gleiche Ursache wie ba, Koop-Bilder ohne Figur). Vorschlag morgens: `PlayNumberOfClients` auf 1 (aj, Editor geschlossen) und `u5_u5_check.py` erneut; dann sollten `u5_*_ganz.png` Kopf bis Füße zeigen. Prüfung selbst PASSED (Werte), Commit G:/Game folgt mit diesem Eintrag.
   9. Löschfragen für den Schluss (nichts gelöscht): Altlast `Koepfe/Tmp/Unpacked` (69 tote Verweise), Probe-Kopie `BFL_Ash_Probe` in `/Game/Ash/Dev/U5`, Oskar und Epic-Standardkleidung laut U5-Plan.
 
+- **10.11. nachts, Prüf-Chat (Hauptmenü und Speicher-Umbau), je mit vorläufigem Weg; Einzelheiten im [Entwurf Hauptmenü](superpowers/specs/2026-11-10-hauptmenue-ablauf-design.md):**
+  1. Welche Kulisse hat die eigene Karte für den Charakter-Editor? Vorläufig: Feuerstelle bei Nacht, Figur im Feuerschein.
+  2. Lager „kann man schön machen“: Was genau (Kulisse, Licht, Aufstellung, Feuer)? Vorläufig: nichts geändert, wartet auf die Antwort.
+  3. Bekommt jeder Charakter einen frei wählbaren Namen? Vorläufig: ja, vorbelegt mit dem Steam-Namen.
+  4. Delete in Characters anbieten? Vorläufig: ja, mit Rückfrage; die Datei wird nicht gelöscht, sondern als `CHAR_<Id>_DELETED` beiseitegelegt.
+  5. Reise-Regel einer Welt später änderbar? Vorläufig: nein, fest nach dem Anlegen; „Who may join“ bleibt änderbar.
+  6. Rückfrage vor dem Beitritt, wenn Vorräte zurückbleiben? Vorläufig: nein, die Anzeige rechts genügt.
+  7. Mittlere Reise-Stufe immer vorgewählt, auch bei „Nobody“? Vorläufig: ja.
+  8. „World only“ beim Zurückholen sichtbar? Vorläufig: ja, als Nebenknopf, die Rückfrage nennt das Verdoppeln.
+  9. Lager nur bei offener Welt? Vorläufig: ja; Solo-Welt und Beitritt in eine laufende Welt führen direkt ins Spiel.
+  10. Reihenfolge im Band? Vorläufig: Continue, Worlds, Join Co-op, Characters, Configuration, Quit.
+  11. Continue, wenn die letzte Welt einem Freund gehört, der nicht online ist? Vorläufig: grau mit Grund, darunter die letzte eigene Welt.
+  12. Die schon gebauten Menüs auf die kleineren Nebentexte nachziehen? Vorläufig: ja, als eigener Schritt im Plan, nach den neuen Seiten.
+  13. Folge-Chat für den Speicher-Umbau („Einparken plus Prüfung“): Die Karte liegt bereit, die App lässt den Start nur auf S7evens Wort zu. Modell Haiku oder Sonnet? Vorläufig: nicht gestartet, der Speicher-Umbau steht seit 10.11. abends bei Aufgabe 3 ([Übergabe](analysis/2026-11-10-uebergabe-speicher-umbau.md)).
+
 ## Fertig (kurz, neueste oben)
 - **Bewegungs-Sichtung für den MetaHuman (09.11. ab 16:35, Loop, Testprojekte, kein Bau in H:\ASH):** Runde 0 fertig: `MH_Ash_M` fehlt in H:\ASH (Spielfigur ist Oskar über `BFL_Ash`, `ABP_Human` am Manny, kein Motion Matching); für Priorität 1 fehlen u1–u3 aus dem [U5-Plan](superpowers/plans/2026-11-05-u5-figur.md) … Gekürzt am 10.11.2026, [Einzelheiten](analysis/2026-11-09-bewegung-metahuman-vergleich.md).
 - **U4a-Fenster in A3 (09.11., Leitung): fertig, Handtest bestanden** Gekürzt am 09.11.2026, [Bericht](analysis/2026-11-09-u4a-a3-bericht.md).

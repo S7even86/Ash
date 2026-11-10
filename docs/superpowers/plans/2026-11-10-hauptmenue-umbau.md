@@ -1,0 +1,162 @@
+# Plan: Hauptmenü-Umbau (Struktur nach Absicht)
+
+Stand: 10.11.2026 nachts. Status: Plan, nichts gebaut. Entwurf dazu: [Hauptmenü: Ablauf und Struktur](../specs/2026-11-10-hauptmenue-ablauf-design.md), Bilder: [Ash Hauptmenü Ablauf](https://claude.ai/artifact/EtP9YwMNVjNA4UZmRDVn6V) (Fassung 6). Wer baut, liest beide.
+
+> Für Bau-Chats: Aufgabe für Aufgabe abarbeiten, Kästchen abhaken. Skill `superpowers:executing-plans` oder `superpowers:subagent-driven-development`.
+> Geschrieben im Nachtbetrieb. Der Entwurf enthält vorläufige Entscheidungen, die S7even morgens bestätigt oder ändert (`docs/STAND.md`, „Fragen für morgens“). Vor Baubeginn dort nachsehen.
+
+## Ziel
+Das Hauptmenü bekommt die Struktur Continue · Worlds · Join Co-op · Characters · Configuration · Quit. Die neuen Seiten sehen aus wie die gebauten Menüs und sind aus denselben Bausteinen gebaut.
+
+## Lösung in drei Sätzen
+- Ein neues Bau-Skript `Tools/hm_menue.py` lädt `Tools/u4b_menue.py` als Helfer (Muster `Tools/u5_u6_05_fenster.py`) und hat je Aufgabe einen Abschnitt.
+- Neue Seiten sind eigene Widgets unter `/Game/Ash/UI/Menus/`, gebaut aus `WBP_AshWindowFrame`, den Zeilen-Mustern und den Knopf-Helfern. Vorhandene Seiten werden kopiert und umgebaut, nicht neu erfunden.
+- Die Daten kommen aus dem Speicher-Umbau. Solange der nicht fertig ist, zeigt jede Seite Daten aus einer Platzhalter-Funktion, die später durch den echten Aufruf ersetzt wird.
+
+## Feste Vorgaben (gelten für jede Aufgabe)
+- **Größen-Regel (S7even 10.11.):** Groß und hell ist nur, was man anklicken kann, dazu die Überschriften. Klein und grau ist alles, was nur Zusatzinfo ist. Werte in UMG-Punkt, weil die gebauten Menüs die Zahlen so eintragen:
+
+  | Rolle | Schrift | Größe | Sperrung | Farbe |
+  |---|---|---|---|---|
+  | Band-Eintrag | Cinzel SemiBold | 24 | 140 | `#C9BFA9`, gewählt `#F0CF7A` |
+  | Fenstertitel | Cinzel Medium | 18 | 180 | `#E6C784` |
+  | Name im rechten Fenster | Cinzel Medium | 28 | 60 | `#ECE4D2` |
+  | Zeilen-Name | Cinzel Medium | 19 | 60 | `#ECE4D2` |
+  | Knopf | Oswald | 12 | 60 | `#ECE4D2` |
+  | Hauptknopf | Cinzel SemiBold | 12 | 60 | `#1A130A` auf Gold |
+  | Einstellungs-Zeile, Wert mit ‹ › | Source Sans 13, Oswald 14 | – | – | `#ECE4D2`, Wert `#F0CF7A` |
+  | Zusatzinfo: Unterzeile im Band | Source Sans | 8 | – | `#8D887E` |
+  | Zusatzinfo: Info-Zeile, Wertzeilen | Source Sans | 9 | – | `#8D887E`, Wert `#B5AB97` |
+  | Zusatzinfo: Zeile unter dem Namen | Source Sans | 9 | – | `#8D887E` |
+  | Zusatzinfo: Marke rechts in der Zeile | Oswald | 8 | 80 | `#8D887E`, abweichend `#C9963E` |
+
+  Diese Werte entsprechen Fassung 6 der Bild-Seite (dort Pixel bei 1920 Breite, hier durch 4/3 geteilt). Als Konstanten oben in `hm_menue.py` ablegen und nur von dort nehmen.
+- Nur Klicken: keine Tasten-Kästchen (`knopf(..., taste=None)`), die Tastatur bleibt bedienbar.
+- Jede neue Seite sitzt in der mittigen 16:9-Fläche (`Mitte169`, SizeBox mit `set_width_override(1920.0)`), Rahmen oben 130, unten 108, links und rechts 96.
+- Alle Buttons `is_focusable = False`. Die Seite holt sich den Tastatur-Fokus selbst.
+- Texte nur über `ST_AshUI`, Englisch zuerst. Neue Schlüssel `hm.*` in `Tools/ash_tables/ash_st_texte.csv`, einspielen mit `u4a_a3.py st`, danach die Zahl der Tabellenzeilen mit vorher vergleichen.
+- Fremde Paket-Graphen nicht neu schreiben, nur knotengenau einhängen. Eigene Graphen per DSL, benannte Parameter, vor dem Speichern kompilieren.
+- Editor-Regeln aus `CLAUDE.md`: Play-Status prüfen, Oberfläche Englisch, kein `reload_packages`, `ash_pie.lock` beachten, nichts löschen.
+- Bilder für Belege mit `Tools/pie_fenster_bild.ps1`, bei 1280×720, 1920×1080 und 2560×1440.
+
+## Worauf die Abnahme besonders achtet
+1. **Breitbild:** Rahmen dürfen sich bei 2560 und 3440 nicht überlappen (Aufgabe 2, Prüfung).
+2. **Lange Namen:** Ein Welt- oder Charaktername mit 30 Zeichen und ein deutscher Text dürfen keine Zeile sprengen (Aufgabe 2 und 6).
+3. **Leere Listen:** keine Welt, kein Charakter, keine Sicherung, kein Freund online. Jede Seite zeigt dann einen Satz statt einer leeren Fläche (je Seite).
+4. **Erster Start:** ohne Charakter führt jeder Einstieg zuerst ins Aussehen-Fenster und danach ans Ziel (Aufgabe 8).
+5. **Zurück:** Esc geht auf jeder Seite genau eine Ebene zurück und nie ins Leere (Aufgabe 9).
+
+## Voraussetzungen
+- S7even hat die vorläufigen Entscheidungen im Entwurf bestätigt oder geändert.
+- Der Editor ist frei (U5 abgenommen oder pausiert).
+- S7even hat die neuen Dateien in `H:\ASH\Content` freigegeben:
+  - `/Game/Ash/UI/Menus/WBP_AshWorlds`, `WBP_AshNewWorld`, `WBP_AshBackups`, `WBP_AshCharacters`, `WBP_AshCharacterRow`, `WBP_AshBackupRow`
+  - `/Game/Ash/World/Maps/L_AshCharakter` (eigene Karte für den Editor)
+- Für echte Daten: Speicher-Umbau Aufgabe 2 (Charakter-Datei), 6 (Reise-Stufe) und 8 (Sicherungen). Ohne sie laufen die Seiten mit Platzhalter-Daten.
+- Git-Tag in `H:\ASH`: `vor-hauptmenue-umbau`.
+
+## Neue Teile
+| Teil | Aufgabe |
+|---|---|
+| `Tools/hm_menue.py` | Bau-Skript, Abschnitte `basis`, `band`, `worlds`, `neuewelt`, `backups`, `coop`, `characters`, `aussehen`, `start`, `groessen` |
+| `Tools/hm_pruefung.py` | Prüfskript mit Bildern, je Abschnitt ein Fall |
+| `BFL_AshMenuDaten` (Funktionsbibliothek, über `BlueprintFunctionLibraryFactory`) | eine Stelle für alle Menü-Daten: `Charaktere()`, `AktuellerCharakter()`, `Welten()`, `WeltEinzelheiten(Key)`, `Sicherungen(Key)`. Erst Platzhalter, später Aufrufe in den Speicher-Umbau |
+
+## Aufgaben
+
+### Aufgabe 1: Basis
+- [ ] **Schritt 1:** `Tools/hm_menue.py` anlegen: Kopf wie `u5_u6_05_fenster.py` (`sys.argv` umlegen, `exec` von `u4b_menue.py`), darunter die Größen-Konstanten aus „Feste Vorgaben“ und die Helfer `st(key)` und `mitte169(bp)` (SizeBox plus Overlay nach `u4a_a3_u10.py` `einst_fix`).
+- [ ] **Schritt 2:** Texte sammeln: alle englischen und deutschen Texte der Bild-Seite als Schlüssel `hm.*` in `ash_st_texte.csv` eintragen (Band-Einträge, Fenstertitel, Knöpfe, Wertzeilen-Labels, Leer-Sätze, Rückfragen). Einspielen, Zeilenzahl vorher und nachher vergleichen.
+- [ ] **Schritt 3:** `BFL_AshMenuDaten` mit Platzhalter-Daten anlegen: zwei Charaktere, zwei Welten, vier Sicherungen, wie auf der Bild-Seite.
+- [ ] **Prüfung:** `hm_pruefung.py basis`: Alle `hm.*`-Schlüssel sind in `ST_AshUI`, keine alte Zeile fehlt, `BFL_AshMenuDaten.Welten()` liefert zwei Einträge.
+- [ ] **Commit:** `H:\ASH` und `G:\Game` „Hauptmenü 1: Bau-Skript, Texte, Menü-Daten“.
+
+### Aufgabe 2: Worlds (aus der Spielstände-Seite)
+- [ ] **Schritt 1:** `WBP_AshSaveWindow` nach `WBP_AshWorlds` duplizieren, `WBP_AshSaveRow` bleibt die Zeile. Das Original bleibt unverändert, bis Aufgabe 3 das Band umstellt.
+- [ ] **Schritt 2:** Reiter-Ring (`Ring`, Kästchen Q und E, `SpeichernGrund`) aus der Kopie nehmen. Beide Rahmen in `Mitte169` ziehen.
+- [ ] **Schritt 3:** Rechts: Fenstertitel „Enter“, Bild, Name (Größe 28), Zeile darunter, drei Wertzeilen (`wert_zeile`): „Guests may bring“, „<Charakter> left here“, „Last backup“. Knöpfe: Backups, Settings, Back, Hauptknopf „Enter as <Charakter>“.
+- [ ] **Schritt 4:** Links unten ein Knopf „New World“. Leer-Satz „No world yet.“
+- [ ] **Schritt 5:** Marke rechts in der Zeile: „Solo“, „Friends“ oder „Everyone“ aus „Who may join“.
+- [ ] **Schritt 6:** Größen-Regel anwenden: Info-Zeile, Marke, Zeile unter dem Namen und Wertzeilen auf die Zusatzinfo-Werte.
+- [ ] **Schritt 7:** Enter: wie heute Laden (`CreateModifySave`, `SetServerSaveName`, `StartGame`). Ist „Who may join“ nicht „Nobody“, geht es ins Lager, sonst direkt in die Welt.
+- [ ] **Prüfung:** `hm_pruefung.py worlds`: Bilder bei 1280, 1920, 2560 und 3440 Breite. In jedem Bild liegt der rechte Rand des linken Rahmens links vom linken Rand des rechten (Lage über `BFL_AshUI.ScreenRect`). Ein Weltname mit 30 Zeichen bleibt in der Zeile. Mit leerer Liste steht der Leer-Satz da. Kein Widget mit „Taste“ im Namen ist sichtbar.
+- [ ] **Commit:** `H:\ASH` „Hauptmenü 2: Seite Worlds“.
+
+### Aufgabe 3: Band und Continue
+- [ ] **Schritt 1:** `EINTRAEGE` in `WBP_AshMainMenu` auf sechs neue Schlüssel: `hm.continue`, `hm.worlds`, `hm.coop`, `hm.characters`, `hm.config`, `hm.quit`. Der `switch` in `Bestaetigen`: 0 Weiterspielen, 1 `WBP_AshWorlds` öffnen, 2 Koop-Seite wie bisher, 3 `WBP_AshCharacters` öffnen, 4 Einstellungen, 5 Rückfrage Beenden.
+- [ ] **Schritt 2:** Unterzeile von Continue: „<Charakter> · <Welt> · Day N, HH:MM“ aus `BFL_AshMenuDaten`. Ohne Stand ist der Eintrag gedimmt wie heute.
+- [ ] **Schritt 3:** Unten rechts (`Unten`): statt des Steam-Namens der Name des gewählten Charakters, das Steam-Bild bleibt.
+- [ ] **Schritt 4:** Größen-Regel: Untertitel, Unterzeile und Versionszeile auf Zusatzinfo-Werte.
+- [ ] **Schritt 5:** Continue bei nicht erreichbarer Freundes-Welt: gedimmt, Unterzeile „<Host> is offline“, und der Klick führt nach Worlds.
+- [ ] **Prüfung:** `hm_pruefung.py band`: Bild bei 1280 und 1920. Sechs Einträge, der längste („Configuration“) endet vor der Band-Linie. Klick auf jeden Eintrag öffnet die richtige Seite (Klasse des obersten Widgets im SecondaryMenu). Die Unterzeile nennt den Charakter.
+- [ ] **Commit:** `H:\ASH` „Hauptmenü 3: Band mit sechs Einträgen“.
+
+### Aufgabe 4: New World (Muster Einstellungen)
+- [ ] **Schritt 1:** `WBP_AshNewWorld`: zwei Rahmen in `Mitte169`. Links „New World“ mit drei Zeilen: Weltname (Eingabefeld), „Guests may bring“ und „Who may join“ als `WBP_AshSettingRow` mit ‹ Wert ›.
+- [ ] **Schritt 2:** Rechts die Erklärung zur gewählten Zeile wie in `WBP_AshSettings`: gewählter Wert groß (28), ein Satz Zusatzinfo, darunter die anderen Werte als Wertzeilen. Knöpfe Back und Hauptknopf „Create“.
+- [ ] **Schritt 3:** Vorgaben: „Gear and skills“ und „Friends“. Create legt die Welt an wie heute „Neues Spiel“ (`M_NEU`) und schreibt die beiden Werte in den Welt-Stand (`AshReiseStufe` aus dem Speicher-Umbau, „Who may join“ in die Sitzungs-Einstellung).
+- [ ] **Schritt 4:** Leerer oder doppelter Weltname: Create ist gedimmt, unter dem Feld steht der Grund.
+- [ ] **Prüfung:** `hm_pruefung.py neuewelt`: Bild bei 1280 und 1920. ‹ › wechselt die drei Stufen im Kreis, die Erklärung rechts wechselt mit. Mit leerem Namen ist Create gedimmt. Nach Create steht die Welt in Worlds, die Welt-Datei enthält die gewählte Stufe.
+- [ ] **Commit:** `H:\ASH` „Hauptmenü 4: Seite New World“.
+
+### Aufgabe 5: Backups
+- [ ] **Schritt 1:** `WBP_AshBackups` und `WBP_AshBackupRow` als Kopien von `WBP_AshWorlds` und `WBP_AshSaveRow`. Links „Backups“, rechts „Restore“.
+- [ ] **Schritt 2:** Zeile: Zeitpunkt als Name, darunter Welt und Spieltag, Marke „Automatic“ oder golden „Named“.
+- [ ] **Schritt 3:** Rechts: Bild, Zeitpunkt groß, zwei Wertzeilen („<Charakter> in this backup“, „Lost in this world“). Knöpfe Back, „World only“, Hauptknopf „World and character“.
+- [ ] **Schritt 4:** Beide Knöpfe öffnen die Rückfrage (`FrageRahmen`, 440 breit). Der Text nennt, was verloren geht; bei „World only“ zusätzlich, dass der Charakter behält, was die Welt zurückbekommt.
+- [ ] **Schritt 5:** Aufruf `SicherungZurueckholen(n, MitCharakter)` aus dem Speicher-Umbau, bis dahin Platzhalter mit Log-Zeile.
+- [ ] **Prüfung:** `hm_pruefung.py backups`: Bild bei 1280 und 1920. Benannte Sicherung ist golden markiert. Ohne Sicherung steht der Leer-Satz. „World only“ zeigt die Rückfrage mit dem Zusatz, Nein schließt sie ohne Aufruf.
+- [ ] **Commit:** `H:\ASH` „Hauptmenü 5: Seite Backups“.
+
+### Aufgabe 6: Join Co-op
+- [ ] **Schritt 1:** In `WBP_AshWorldRow` rechts die Reise-Regel der Welt als Marke (Zusatzinfo-Größe, golden bei „Everything“ und „World characters only“). Die Regel kommt aus den Sitzungs-Einstellungen, die der Host beim Start setzt.
+- [ ] **Schritt 2:** In `WBP_AshCoop` das rechte Fenster „Join“: Name groß, Zeile darunter, drei Wertzeilen („Guests may bring“, „You bring“, „Stays in <Welt>“). Bei der strengen Regel stattdessen ein Satz „You start with a new character in this world.“ oder „Your character in this world: Level N“.
+- [ ] **Schritt 3:** Hauptknopf „Join as <Charakter>“. Der Teil „Eröffnen“ der Koop-Seite entfällt, weil Worlds ihn ersetzt: ausblenden, nicht löschen.
+- [ ] **Schritt 4:** Größen-Regel auf die Zeilen der Koop-Seite. `WBP_AshCoop` in `Mitte169`, falls noch nicht.
+- [ ] **Prüfung:** `hm_pruefung.py coop`: Bild bei 1280 und 1920. Zwei Spieler im Editor-Play: Die Zeile der Host-Welt zeigt dessen Regel. Bei der strengen Regel steht rechts der Ersatz-Satz. Ohne Freund online steht der Leer-Satz.
+- [ ] **Commit:** `H:\ASH` „Hauptmenü 6: Join Co-op mit Reise-Regel“.
+
+### Aufgabe 7: Characters
+- [ ] **Schritt 1:** `WBP_AshCharacters` und `WBP_AshCharacterRow` als Kopien von Worlds und der Zeile. Links „Characters“, rechts „Character“.
+- [ ] **Schritt 2:** Zeile: Name, darunter „Last in <Welt> · N h played“, Marke „Level N“.
+- [ ] **Schritt 3:** Rechts: Bild der Figur allein vor schönem Hintergrund, Name groß, Zeile darunter, drei Wertzeilen (Skills, Carries, Last world). Knöpfe Delete, Appearance, Back, Hauptknopf „Choose“. Links unten „New Character“.
+- [ ] **Schritt 4:** Das Bild: eine Aufnahme der Figur auf der Editor-Karte aus Aufgabe 8 (SceneCapture auf ein RenderTarget, beim Wählen der Zeile neu). Bis Aufgabe 8 fertig ist, ein festes Platzhalter-Bild.
+- [ ] **Schritt 5:** Choose setzt `AshCurrentCharacter` und geht zurück ins Hauptmenü. Delete öffnet die Rückfrage und legt die Datei als `CHAR_<Id>_DELETED` beiseite.
+- [ ] **Prüfung:** `hm_pruefung.py characters`: Bild bei 1280 und 1920. Nach Choose steht der Name unten rechts im Hauptmenü und in der Unterzeile von Continue. Nach Delete fehlt der Charakter in der Liste, die Datei `CHAR_<Id>_DELETED` liegt vor und ist byte-gleich mit der alten.
+- [ ] **Commit:** `H:\ASH` „Hauptmenü 7: Seite Characters“.
+
+### Aufgabe 8: Appearance auf eigener Karte
+- [ ] **Schritt 1:** Karte `L_AshCharakter` anlegen: klein, ohne World Partition. Kulisse nach S7evens Antwort (vorläufig Feuerstelle bei Nacht). Ein fester Platz für die Figur, ein Hauptlicht von vorn links (EV100 0,9 wie im alten Editor), Hintergrund dunkel und unscharf (Tiefenschärfe der Kamera).
+- [ ] **Schritt 2:** Kamera-Werte aus dem alten Editor: ganze Figur Abstand 420 cm, FOV 50, Figur links der Bildmitte; Gesicht 150 cm, FOV 30. Fahrt 0,6 s.
+- [ ] **Schritt 3:** Auf der Karte steht ein `BP_LobbyPod` oder eine eigene Figur mit `AC_AshFigur`. `WBP_AshCharacterPick` nimmt diese Figur statt des Pods im Lager (Funktion `FensterPod`/`FensterFigur` in `u5_u6_05_fenster.py` bekommt eine zweite Quelle).
+- [ ] **Schritt 4:** Fenster rechts in den Goldrahmen (`rahmen_um`), Titel „Appearance“. Unter dem Titel das Namensfeld (EditableText, höchstens 20 Zeichen, vorbelegt mit dem Steam-Namen), sofern S7even den eigenen Namen bestätigt.
+- [ ] **Schritt 5:** Wechsel: „New Character“ und „Appearance“ in Characters laden die Karte `L_AshCharakter` mit dem Fenster. Done schreibt Aussehen und Namen in die Charakter-Datei und geht zurück nach Characters. Back verwirft mit Rückfrage.
+- [ ] **Schritt 6:** Im Lager den Eintrag Appearance aus dem Band nehmen (`u5_u6_05b_lager_eintrag.py` rückwärts: Eintrag ausblenden, nicht löschen).
+- [ ] **Prüfung:** `hm_pruefung.py aussehen`: Bild der ganzen Figur und des Gesichts bei 1920. Im Bild steht genau eine Figur. ‹ › am Kopf ändert die Figur sichtbar (zwei Bilder, verschieden). Nach Done enthält die Charakter-Datei den neuen Code und Namen. Das Lager hat fünf Einträge.
+- [ ] **Commit:** `H:\ASH` „Hauptmenü 8: Appearance auf eigener Karte“.
+
+### Aufgabe 9: Erster Start, Lager-Regel, Zurück
+- [ ] **Schritt 1:** Erster Start: Gibt es keinen Charakter, öffnen Worlds, Join Co-op und Continue zuerst Appearance. Nach Done geht es dorthin weiter, wo man hinwollte (gemerktes Ziel in `WBP_AshMainMenu`).
+- [ ] **Schritt 2:** Lager-Regel: Enter in einer Welt mit „Nobody“ startet direkt (`StartGame` ohne Lager). Beitritt in eine laufende Welt landet direkt im Spiel, in eine noch nicht gestartete im Lager.
+- [ ] **Schritt 3:** Zurück: Esc und Back gehen auf jeder Seite genau eine Ebene zurück (Rückfrage zu, dann Seite zu, dann Hauptmenü). Als Kette im Prüfskript durchgehen.
+- [ ] **Prüfung:** `hm_pruefung.py start`: Ohne Charakter-Datei öffnet Worlds das Aussehen-Fenster, nach Done ist Worlds offen. Solo-Welt: nach Enter läuft das Spiel, das Lager-Widget war nie sichtbar. Von jeder der sieben Seiten führt Esc in höchstens drei Schritten ins Hauptmenü, nie auf einen leeren Bildschirm.
+- [ ] **Commit:** `H:\ASH` „Hauptmenü 9: erster Start, Lager-Regel, Zurück“.
+
+### Aufgabe 10: Gebaute Menüs nachziehen, Handtest
+- [ ] **Schritt 1:** Größen-Regel auf die schon gebauten Menüs: Lager-Band (Unterzeile „not ready yet“, Kopfzeile), Pausenmenü, Einstellungen (Erklärtext rechts), Rückfragen. Je Menü ein Bild vorher und nachher.
+- [ ] **Schritt 2:** `Tools/ash_fenster_pruefung.py` laufen lassen: weiter 52 von 52.
+- [ ] **Schritt 3:** Sprachbeleg im eigenständigen Spiel: `-game -culture=en` und `-game -culture=de`, je ein Bild von Hauptmenü, Worlds und Characters. Kein deutscher Text sprengt einen Knopf.
+- [ ] **Schritt 4:** Testkarte `L_AshTests`: Schild und Prüfpunkt „Menü“ im passenden Hof, `Tools/testkarte_v2/umzug.json` nachziehen.
+- [ ] **Schritt 5:** Handtest als Artifact-Seite mit Urteils-Knöpfen, Liste in `docs/tests/2026-11-10-hauptmenue-handtest.md`: je Seite ein Punkt, dazu erster Start, Solo ohne Lager, Koop mit Lager, Zurück-Kette, Breitbild.
+- [ ] **Commit:** `H:\ASH` und `G:\Game` „Hauptmenü 10: gebaute Menüs nachgezogen, Handtest“.
+
+## Abschluss
+- Bericht nach `docs/analysis/` (Gebaut mit Commits · Entscheidungen · Gelernt · Fehler · Offen).
+- `docs/STAND.md` und Kapitel-Tabelle in `docs/ROADMAP.md` nachtragen.
+- Löschliste für S7even: `WBP_AshSaveWindow` (ersetzt durch `WBP_AshWorlds`), der ausgeblendete Teil „Eröffnen“ in `WBP_AshCoop`, der ausgeblendete Lager-Eintrag Appearance.
+
+## Was dieser Plan nicht baut
+- Die Speicher-Logik selbst ([Plan Speicher-Umbau](2026-11-10-speicher-umbau.md)).
+- Das Lager „schön machen“: wartet auf S7evens Antwort, was gemeint ist.
+- Die Frau als Figur, Barbier im Spiel.
+- Controller-Bedienung über das hinaus, was die gebauten Menüs heute können.
