@@ -7,6 +7,7 @@ import glob
 import os
 import shutil
 import time
+import sys
 import unreal
 
 TAG = "ASH-U6-05c"
@@ -45,10 +46,21 @@ def widgets(w, cls):
     return [x for x in unreal.WidgetLibrary.get_all_widgets_of_class(w, cls, False) if x.is_in_viewport() or x.get_parent() is not None]
 
 
+GROESSE = next((a for a in sys.argv if "x" in a and a.replace("x", "").isdigit()), None)   # z. B. 1280x720: Client-Fenster vor den Bildern umstellen (Mangel d, Bandgrößen)
+SUFFIX = f"_{GROESSE.split('x')[0]}" if GROESSE else ""
+
+
+def groesse_setzen():
+    import subprocess
+    b, h = GROESSE.split("x")
+    subprocess.Popen(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-File", "G:/Game/Tools/pie_fenster_groesse.ps1", b, h, "NetMode"], creationflags=0x08000000)
+    print(f"{TAG} Fenstergröße {GROESSE} angestoßen")
+
+
 def schuss(w, name):
     # HighResShot und „Shot showui“ nehmen im Play-Fenster keine Oberfläche mit (10.11.) → Windows-Bild des PIE-Fensters über pie_fenster_bild.ps1
     import subprocess
-    ziel = f"{QA}/{'u6_02_' if name.startswith('code_') else 'u6_05_'}{name}.png"
+    ziel = f"{QA}/{'u6_02_' if name.startswith('code_') else 'u6_05_'}{name}{SUFFIX}.png"
     subprocess.Popen(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-File", "G:/Game/Tools/pie_fenster_bild.ps1", ziel, "NetMode"],   # einziges Play-Fenster: Client 1 (Gast-Welt)
                      creationflags=0x08000000)   # nicht warten (Editor-Thread), keine Konsole; Bild liegt nach ~1 s unter QA
     print(f"{TAG} Bild {name} angestoßen -> {ziel}")
@@ -128,6 +140,8 @@ def innen(dt):
         elif st["t"] > 60:
             raise RuntimeError("Lager-Band nach 60 s nicht da")
     elif st["phase"] == "lager_bild" and st["t"] - st["ts"] > 1.0:
+        if GROESSE:
+            groesse_setzen()
         schuss(w, "lager")
         st["phase"], st["ts"] = "oeffnen", st["t"]
     elif st["phase"] == "oeffnen" and st["t"] - st["ts"] > 0.5:

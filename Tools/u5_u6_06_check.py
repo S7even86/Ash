@@ -11,7 +11,10 @@ import unreal
 TAG = "ASH-U6-06-CHECK"
 QA = "H:/ASH/Saved/qa/u5"
 SHOTS = "H:/ASH/Saved/Screenshots/WindowsEditor"
-CODE_B = [1, 3, 5, 4, 3, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]      # wie u5_u6_05c_check: K2, Haut 4, Haar Layered, Bart Full, Brauen Dense
+import sys
+K3 = "k3" in sys.argv                                                  # Aufruf "… u5_u6_06_check.py k3": Kopf 3 mit Haar und Material (Frage 11a Beleg)
+CODE_B = ([2] if K3 else [1]) + [3, 5, 4, 3, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]      # wie u5_u6_05c_check: K2 (oder K3), Haut 4, Haar Layered, Bart Full, Brauen Dense
+KOPF = "K3" if K3 else "K2"
 CODE_A = [0] * 18
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if les.is_in_play_in_editor():
@@ -116,8 +119,10 @@ def innen(dt):
         st["phase"], st["ts"] = "bild_vor", st["t"]
     elif st["phase"] == "bild_vor":
         z = zustand(ch)
-        if not z["face"] or "K2" not in z["face"]:
-            st["errs"].append(f"Lauf 2: Gesicht {z['face']} statt K2")
+        if not z["face"] or KOPF not in z["face"]:
+            st["errs"].append(f"Lauf 2: Gesicht {z['face']} statt {KOPF}")
+        if K3 and not any("_K3" in g for g in z["grooms"]):
+            st["errs"].append(f"Lauf 2: keine K3-Grooms an der Figur: {z['grooms']}")
         ch.call_method("Set ViewMode", args=(False, True))
         kamera_vorn(w, ch)
         st["phase"], st["ts"] = "bild", st["t"]
@@ -137,8 +142,8 @@ def innen(dt):
         print(f"{TAG} zurückgesetzt: {zustand(ch)}")
         dateien = sorted((f for f in glob.glob(f"{SHOTS}/HighresScreenshot*.png") if os.path.getmtime(f) > START), key=os.path.getmtime)[-len(st["shots"]):]
         for f, n in zip(dateien, st["shots"]):
-            shutil.copy2(f, f"{QA}/u6_06_{n}.png")
-            print(f"{TAG} Bild {QA}/u6_06_{n}.png")
+            shutil.copy2(f, f"{QA}/u6_06_{n}{'_k3' if K3 else ''}.png")
+            print(f"{TAG} Bild {QA}/u6_06_{n}{'_k3' if K3 else ''}.png")
         print(f"{TAG} " + ("PASSED" if not st["errs"] else "FAILED: " + " | ".join(st["errs"])))
         st["phase"] = "ende"
         les.editor_request_end_play()
