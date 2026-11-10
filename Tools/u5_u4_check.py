@@ -59,12 +59,17 @@ def messen(w, name):
          "traeger_hauptpass": traeger.get_editor_property("render_in_main_pass") if traeger else None,
          "fuesse": round(min(kam.z - body.get_socket_location(b).z for b in ("ball_l", "ball_r")), 0),
          "kopf_z": round(kam.z - body.get_socket_location("head").z, 0),
-         "pitch": round(pc.player_camera_manager.get_camera_rotation().pitch, 0)}
+         "pitch": round(pc.player_camera_manager.get_camera_rotation().pitch, 0),
+         "kamera_pitch": round(komp(ch, "FollowCamera").get_world_rotation().pitch, 0) if komp(ch, "FollowCamera") else None}
+    kams = [(c.get_name(), c.is_active(), round(c.get_world_rotation().pitch, 0), round((c.get_world_location() - kam).length(), 0), c.get_attach_parent().get_name() if c.get_attach_parent() else None, str(c.get_attach_socket_name())) for c in ch.get_components_by_class(unreal.CameraComponent)]
+    m["kameras"] = kams   # (Name, aktiv, Neigung, Abstand zur Sicht-Kamera, Eltern, Sockel) – welche Kamera liefert das Bild? (10.11.)
     print(f"{TAG} {name}: {m}")
     return m
 
 
 def schuss(w, name):
+    pc = unreal.GameplayStatics.get_player_controller(w, 0)
+    print(f"{TAG} Bild {name}: Kamera-Neigung {round(pc.player_camera_manager.get_camera_rotation().pitch, 0)}°, Höhe {round(pc.player_camera_manager.get_camera_location().z, 0)}, Zeit {time.time() - START:.1f} s")
     unreal.SystemLibrary.execute_console_command(w, "HighResShot 1920x1080")
     st["shots"].append(name)
 
@@ -104,9 +109,11 @@ def tick_innen(dt):
         if any(m["owner_no_see"]):
             st["errs"].append("Schulter-Sicht: Kopfteile owner_no_see")
         schuss(w, "schulter")
+        st["phase"], st["ts"] = "schulter_bild", st["t"]
+    elif st["phase"] == "schulter_bild" and st["t"] - st["ts"] > 0.4:   # HighResShot greift erst im nächsten Bild → Zustand erst danach ändern
         eigener(w).call_method("Set ViewMode", args=(True, True))
         st["phase"], st["ts"] = "ich", st["t"]
-    elif st["phase"] == "ich" and st["t"] - st["ts"] > 0.5:
+    elif st["phase"] == "ich" and st["t"] - st["ts"] > 1.5:        # 1,5 s: Kamera-Überblendung von UMPS abwarten (10.11.)
         m = messen(w, "Ich-Sicht")
         if not all(m["owner_no_see"]):                        # Diagnose 10.11.: Funktion direkt rufen → greift sie, liegt es am Einhängen in Set ViewMode
             try:
@@ -126,9 +133,11 @@ def tick_innen(dt):
             st["errs"].append(f"Kamera {m['kopf_z']} cm über dem Kopfknochen (Soll etwa +6)")
         if m["traeger_hauptpass"]:
             st["errs"].append("Träger Mesh im Hauptpass (Arm-Modell sichtbar, u4.4)")
-        if abs(m["pitch"]) > 15:
-            st["errs"].append(f"Blick geradeaus hat Neigung {m['pitch']}° (Sockel-Drehung, u4.2b)")
+        if abs(m["pitch"]) > 15 or (m["kamera_pitch"] is not None and abs(m["kamera_pitch"]) > 15):
+            st["errs"].append(f"Blick geradeaus hat Neigung {m['pitch']}°/Kamera {m['kamera_pitch']}° (Sockel-Drehung, u4.2b)")
         schuss(w, "ichsicht_1")
+        st["phase"], st["ts"] = "ich_bild", st["t"]
+    elif st["phase"] == "ich_bild" and st["t"] - st["ts"] > 0.4:
         pc = unreal.GameplayStatics.get_player_controller(w, 0)
         rot = pc.get_control_rotation()
         pc.set_control_rotation(unreal.Rotator(0.0, -80.0, rot.yaw))
@@ -138,6 +147,8 @@ def tick_innen(dt):
         if m["fuesse"] is not None and m["fuesse"] < 40:
             st["errs"].append(f"Blick nach unten: Kamera nur {m['fuesse']} cm über den Füßen (Blick ins Hemd?)")
         schuss(w, "ichsicht_unten")
+        st["phase"], st["ts"] = "unten_bild", st["t"]
+    elif st["phase"] == "unten_bild" and st["t"] - st["ts"] > 0.4:
         pc = unreal.GameplayStatics.get_player_controller(w, 0)
         pc.set_control_rotation(unreal.Rotator(0.0, 0.0, pc.get_control_rotation().yaw))
         eigener(w).call_method("Set ViewMode", args=(False, True))
