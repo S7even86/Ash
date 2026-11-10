@@ -72,7 +72,7 @@ schild("14 Character", X, Y0, "AshT_14_Character_Schild")
 mx, my = X, Y0 - 700.0                                  # Spiegel-Ecke vor dem Schild (Richtung −y wie die Stationen der anderen Höfe)
 mz = boden(mx, my)
 setzen(eas.spawn_actor_from_class(unreal.TargetPoint, unreal.Vector(mx, my, mz + 10)), "AshT_14_Figur_P")
-schild("Stand on the mark – the mirror cameras show your face", mx, my + 260, "AshT_14_Spiegel_Schild", hoehe=200, gross=False)
+schild("Stand on the mark – the mirror cameras show your face", mx, my - 470, "AshT_14_Spiegel_Schild", hoehe=200, gross=False)   # 10.11. 07:15 (Mangel az): hinter der Kamera „vorn“ (3,2 m), nicht mehr spiegelverkehrt im Bild; die Figur auf der Marke liest es
 for name, winkel in (("vorn", -90), ("seitlich", 0), ("hinten", 90)):    # vorn = von −y her, die Figur schaut vom Schild weg (−y)
     w = math.radians(winkel)
     p = unreal.Vector(mx + 320 * math.cos(w), my + 320 * math.sin(w), mz + 165)          # 10.11. Überwacher: Kopf war oben angeschnitten → Kopfhöhe, Blick waagerecht, 3,2 m

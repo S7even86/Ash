@@ -219,7 +219,10 @@ def innen(dt):
     elif st["phase"] == "ganz_fov" and st["t"] - st["ts"] > 0.4:
         kam = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.CameraActor) if "AshT_14_Kamera_vorn" in a.get_actor_label()), None)
         if kam:
-            kam.camera_component.set_editor_property("field_of_view", 80.0)
+            st["kam_rot"] = kam.get_actor_rotation()
+            huefte = ch.get_actor_location()                                   # Blick auf die Hüfte, Blickfeld 85: Kopf bis Füße (Bild 06:07 endete am Oberschenkel)
+            kam.set_actor_rotation(unreal.MathLibrary.find_look_at_rotation(kam.get_actor_location(), huefte), False)
+            kam.camera_component.set_editor_property("field_of_view", 85.0)
         st["phase"], st["ts"] = "ganz_bild", st["t"]
     elif st["phase"] == "ganz_bild" and st["t"] - st["ts"] > 0.8:
         name, nxt = st["ganz"]
@@ -227,6 +230,8 @@ def innen(dt):
         kam = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.CameraActor) if "AshT_14_Kamera_vorn" in a.get_actor_label()), None)
         if kam:
             kam.camera_component.set_editor_property("field_of_view", 55.0)
+            if st.get("kam_rot"):
+                kam.set_actor_rotation(st["kam_rot"], False)
         st["phase"], st["ts"] = nxt, st["t"]
     elif st["phase"] == "schluss" and st["t"] - st["ts"] > 1.5:
         kamera_vorn(w, ch, False)

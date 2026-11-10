@@ -62,10 +62,10 @@ def innen(dt):
             raise RuntimeError(f"Schild {bool(schild)} / Prüfpunkt {bool(punkt)} fehlt (u5_u6_10_testkarte.py zuerst)")
         ch.call_method("Set ViewMode", args=(False, True))
         ziel = schild.get_actor_location()
-        richtung = (ziel - punkt.get_actor_location())
+        richtung = schild.get_actor_forward_vector()                         # Vorderseite des Schilds (Bild 07:05 war von hinten, spiegelverkehrt)
         richtung.z = 0.0
         richtung = richtung.normal()
-        stand = ziel - richtung * 350.0 + unreal.Vector(0.0, 0.0, 90.0)
+        stand = ziel + richtung * 350.0 + unreal.Vector(0.0, 0.0, 90.0)
         blick = unreal.MathLibrary.find_look_at_rotation(stand, ziel)
         ch.set_actor_location_and_rotation(stand, unreal.Rotator(0.0, 0.0, blick.yaw), False, True)
         pc.set_control_rotation(unreal.Rotator(0.0, 5.0, blick.yaw))
