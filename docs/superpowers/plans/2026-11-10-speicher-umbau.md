@@ -47,7 +47,7 @@ Diese fünf Fälle deckt der normale Ablauf nicht ab. Jeder hat seine Prüfung i
 |---|---|
 | `SAV_AshCharacter` | Charakter-Datei. Variablen: `CharacterId` (Text), `CharacterName` (Text), `Version` (Zahl, Start 1), `SaveNr` (Zahl), `PlayerData` (`S_PlayerSave`), `CustomizationData` (`S_PlayerCustomization`), `AshFigurCode` (Zahlen-Liste). Platzname `CHAR_<CharacterId>`. |
 | `SAV_Options` (vorhanden) | zwei neue Variablen: `AshCharacters` (Map CharacterId → Name), `AshCurrentCharacter` (Text). |
-| `SAV_ServerData` (vorhanden) | drei neue Variablen: `AshReiseStufe` (Zahl, Vorgabe 1), `AshCharSaveNr` (Map CharacterId → Zahl), `AshSchluesselVersion` (Zahl, 0 = alte Schlüssel). |
+| `SAV_ServerData` (vorhanden) | vier neue Variablen: `AshReiseStufe` (Zahl, Vorgabe 1), `AshCharSaveNr` (Map CharacterId → Zahl), `AshSchluesselVersion` (Zahl, 0 = alte Schlüssel), `AshUidZuChar` (Map Steam-Kennung → CharacterId). |
 | `AC_AshCharakterClient` | Seite des Spielers: Datei laden, an den Host schicken, zurückkommenden Stand schreiben. |
 | `BPC_AshCharakterServer` | Seite des Hosts: Schlüssel-Zuordnung, Eintragen, Zusammenführen, Prüfen, Zurückschicken. |
 | `Tools/ash_charakter_pruefung.py` | Prüfskript nach dem Muster von `Tools/check_kisten_koop.py`. Wächst mit jeder Aufgabe. |
@@ -62,6 +62,8 @@ Ohne diese Probe steht der Rest auf Annahmen. Gebaut wird nur in einem Wegwerf-B
 - [ ] **Schritt 3:** Größe messen. Zwei Spieler im Editor-Play, Gast mit vollem Rucksack (alle Plätze belegt, dazu volle Rüstung). Das Ereignis über einen Zeitgeber im Blueprint auslösen, der Host schreibt die Zahl der angekommenen Gegenstände ins Log.
 - [ ] **Schritt 4:** Rückweg messen. Variable `ProbeStand` (`S_PlayerSave`, repliziert, mit RepNotify) an einer Komponente des PlayerControllers. Der Host setzt sie, der Gast schreibt im RepNotify die Zahl der Gegenstände ins Log.
 - [ ] **Prüfung:** `Ash.log` zeigt auf Host und Gast dieselbe Zahl wie der Rucksack. Kommt weniger an oder bricht die Verbindung ab, wird das Inventar in Teilen geschickt (je 20 Plätze ein Aufruf); das dann in Aufgabe 4 und 5 so bauen.
+- [ ] **Schritt 5: Rechte an Bauten lesen.** Schon bekannt (10.11., aus den Dateien gelesen): `S_BuildSave` hat die Felder `PlayerList` und `Cupboard`, `BPC_BuildingComponent` die Variable `Cupboard ID`; `S_PlayerSave.TeamMembers` nennt andere Spieler. Noch zu lesen, nur lesend: welcher Blueprint `PlayerList` schreibt und prüft (Fahne oder Schrank), und ob dort und in `TeamMembers` der Text aus `GetPlayerUniqueID` steht. Vermutung: ja, also Steam-Kennung und für den Host `demo`.
+- [ ] **Schritt 6: Entscheidung von S7even einholen**, bevor Aufgabe 3 beginnt. Empfehlung: Rechte an Bauten und Team bleiben an der Steam-Kennung (am Konto, nicht am Charakter). Dann findet jeder Charakter eines Spielers die eigene Basis, und an diesen Stellen ändert sich nichts. Dazu die Frage, ob der Host-Schlüssel `demo` dort durch die echte Steam-Kennung ersetzt werden soll, damit eine weitergegebene Welt die Rechte des alten Hosts nicht an den neuen vererbt. Antwort als Abschnitt „Rechte an Bauten“ unten in diesen Plan schreiben.
 - [ ] **Abschluss:** Ergebnis als Abschnitt „Probe“ unten in diesen Plan schreiben. Probe-Blueprint nicht löschen, in die Löschliste für S7even eintragen. Commit in `G:\Game`: „Speicher-Umbau Aufgabe 1: Probe Netzereignis und Größe“.
 
 ### Aufgabe 2: Charakter-Datei und Verzeichnis
@@ -84,7 +86,9 @@ Ohne diese Probe steht der Rest auf Annahmen. Gebaut wird nur in einem Wegwerf-B
 - [ ] **Schritt 3:** In `BPC_ServerSaveSystem` je einen Knoten einhängen: in `BPI_ServerSaveSystem_GetPlayerSave` vor beide `Map Find`, im Ereignis `SetPlayerSave` vor `Map Add`. Eingang `Player UID` läuft durch `Schluessel`. Nicht neu schreiben. Danach mit `get_node_infos` prüfen, dass alle drei Stellen verbunden sind.
 - [ ] **Schritt 4:** `BPC_LobbyComponent` liest die Map an drei Stellen direkt (`Map Find _players_save`, Ereignisse `CLIENTLoadPod` zweimal und `CLIENTSetupMainPod`). Dort ebenfalls `Schluessel` davorhängen.
 - [ ] **Schritt 5:** Funktion `AltenEintragUebernehmen(PlayerUID, CharacterId)`: Liegt unter der Charakter-ID kein Eintrag, aber unter der UID einer, wird er unter die Charakter-ID gelegt und der alte Schlüssel entfernt. Danach `AshSchluesselVersion` = 1 setzen, wenn kein alter Schlüssel mehr da ist.
-- [ ] **Prüfung (Skript):** `ash_charakter_pruefung.py schluessel`: Schalter aus, Spielstand-Kopie mit `demo`-Eintrag laden, Play starten: Inventar wie vorher (Zahl der Gegenstände gleich der in der Datei). Schalter an, `UidZuChar` von Hand gefüllt, `AltenEintragUebernehmen` aufrufen: Die Map hat denselben Eintrag unter der Charakter-ID, der Schlüssel `demo` fehlt, die Zahl der Einträge ist gleich.
+- [ ] **Schritt 6: Abwesende Spieler.** `BPC_SocialSystem` liest die Einträge anderer Team-Mitglieder über deren Steam-Kennung, auch wenn sie nicht verbunden sind. Darum die Zuordnung zusätzlich im Welt-Stand halten: neue Variable `AshUidZuChar` (Map Text → Text) in `SAV_ServerData`, bei jedem `Eintragen` nachgeführt. `Schluessel` sieht erst in `UidZuChar` nach, dann in `AshUidZuChar`. Gilt je Steam-Kennung der zuletzt gespielte Charakter.
+- [ ] **Schritt 7:** Nur falls S7even in Aufgabe 1 das Ersetzen von `demo` gewählt hat: die dort gelesenen Stellen für `PlayerList` und `TeamMembers` einmal umschreiben (`demo` → Steam-Kennung des Hosts), zusammen mit `AshSchluesselVersion` = 1.
+- [ ] **Prüfung (Skript):** `ash_charakter_pruefung.py schluessel`: Schalter aus, Spielstand-Kopie mit `demo`-Eintrag laden, Play starten: Inventar wie vorher (Zahl der Gegenstände gleich der in der Datei). Schalter an, `UidZuChar` von Hand gefüllt, `AltenEintragUebernehmen` aufrufen: Die Map hat denselben Eintrag unter der Charakter-ID, der Schlüssel `demo` fehlt, die Zahl der Einträge ist gleich. Team-Fall mit zwei Spielern: Gast tritt dem Team des Hosts bei und trennt die Verbindung; der Host verlässt danach das Team (`Disconnect From Team`): kein „Accessed None“ im Log, und im Eintrag des abwesenden Gasts fehlt der Host in `TeamMembers`. Bau-Fall: Der Host setzt vor dem Umstellen eine Fahne und ein Bauteil; nach dem Umstellen kann er dort weiter bauen und abreißen.
 - [ ] **Commit:** `H:\ASH` „Speicher-Umbau 3: Spieler-Eintrag unter Charakter-ID“.
 
 ### Aufgabe 4: Beitritt (Datei zum Host)
@@ -148,12 +152,22 @@ Ohne diese Probe steht der Rest auf Annahmen. Gebaut wird nur in einem Wegwerf-B
 - [ ] **Prüfung (Skript):** `ash_charakter_pruefung.py sicherung`: zwölf Sicherungen auslösen, es gibt genau zehn Plätze `_B0` bis `_B9`, die ältesten zwei sind überschrieben. Eine benannte Sicherung übersteht weitere zwölf. Nach `SicherungZurueckholen(3, wahr)` sind Welt-Datei und Charakter-Datei byte-gleich mit Platz 3.
 - [ ] **Commit:** `H:\ASH` „Speicher-Umbau 8: zehn Sicherungen im Wechsel, benannte Sicherung“.
 
-### Aufgabe 9: Testkarte, Handtest, Einschalten
+### Aufgabe 9: Pause nur allein
+Unabhängig vom Schalter und vom Rest. Laut Entwurf startet das Spiel immer als Listen-Server, auch allein.
+
+- [ ] **Schritt 1:** Lesen, was `BPC_SharedActions.TogglePauseMenu` heute tut (pausiert es das Spiel oder öffnet es nur das Menü?). Nur lesen.
+- [ ] **Schritt 2:** Eigene Funktion `PauseErlaubt() → Wahrheitswert` am `SurvivalGamemode`: wahr, wenn genau ein Spieler verbunden ist.
+- [ ] **Schritt 3:** Hinter dem Öffnen des Pausenmenüs einen Aufruf einhängen: Ist `PauseErlaubt` wahr, `SetGamePaused(true)`; beim Schließen immer `SetGamePaused(false)`.
+- [ ] **Schritt 4:** Am `SurvivalGamemode` das Ereignis für einen neuen Spieler (`OnPostLogin`) anlegen: `SetGamePaused(false)`. Das Pausenmenü des Hosts bleibt offen, das Spiel läuft weiter.
+- [ ] **Prüfung (Skript):** `ash_charakter_pruefung.py pause`: allein, Pausenmenü auf: Die Spielzeit steht (zwei Messungen im Abstand von 2 s sind gleich). Zweiter Spieler tritt bei: Die Spielzeit läuft wieder, das Menü ist noch offen. Mit zwei Spielern Menü auf: Die Spielzeit läuft.
+- [ ] **Commit:** `H:\ASH` „Speicher-Umbau 9: Pause nur allein“.
+
+### Aufgabe 10: Testkarte, Handtest, Einschalten
 - [ ] **Schritt 1:** Testkarte `L_AshTests`: im passenden Hof ein blaues Schild „Speichern“ mit Prüfpunkt, daneben eine Kiste mit einem Schwert und 20 Holz für den Reise-Test. `Tools/testkarte_v2/umzug.json` nachziehen.
 - [ ] **Schritt 2:** Zwei-Client-Test über echtes Steam mit zwei Rechnern oder zwei Konten. Vorher prüfen, ob der Gast-Schlüssel die Steam-Kennung ist und nicht der Name (Log-Zeile aus `Eintragen`).
 - [ ] **Schritt 3:** Handtest als Artifact-Seite mit Urteils-Knöpfen (passt / falsch / später), Liste dazu in `docs/tests/2026-11-10-speicher-umbau-handtest.md`. Punkte: allein spielen und neu laden; Gast tritt bei und behält seinen Rucksack; Gast spielt danach allein in neuer Welt weiter (Ausrüstung da, Holz nicht); Gast kehrt zurück (Holz wieder da, Bett gilt); Host gibt die Welt-Datei weiter (neuer Host hat seinen eigenen Charakter, nicht den des alten); Sicherung anlegen und zurückholen; Stufe 2 nimmt keinen fremden Charakter an.
 - [ ] **Schritt 4:** Erst nach bestandenem Handtest den Schalter `AshCharakterDateiAn` auf an stellen. Das alte Verhalten bleibt als Rückweg im Projekt.
-- [ ] **Commit:** `H:\ASH` „Speicher-Umbau 9: Testkarte, Schalter an nach Handtest“.
+- [ ] **Commit:** `H:\ASH` „Speicher-Umbau 10: Testkarte, Schalter an nach Handtest“.
 
 ## Abschluss
 - Bericht nach `docs/analysis/` (Gebaut mit Commits · Entscheidungen · Gelernt · Fehler · Offen).
@@ -164,8 +178,7 @@ Ohne diese Probe steht der Rest auf Annahmen. Gebaut wird nur in einem Wegwerf-B
 - Charakterwahl, Weltwahl mit Reise-Stufe und die Sicherungs-Liste im Hauptmenü (Schritt 4 der Reihenfolge).
 - Steam Cloud (braucht die eigene Steam-AppId).
 - Trennung der Quests in Welt-Quest und persönlich (Ash-Quests sind noch nicht gebaut; bis dahin bleiben die UMPS-Missions-Felder weltgebunden).
-- Rechte an Bauten (Steam-Konto oder Charakter-ID): Frage im Entwurf offen, heute nicht gelesen, woran UMPS den Besitz hängt.
+- Umstellung des Host-Schlüssels `demo` in den Bau-Rechten, falls S7even sie in Aufgabe 1 nicht will.
 - Dedicated Server.
-- Pause nur allein (Regel am GameMode, gehört zum Hauptmenü-Schritt).
 - Bei Stufe 2 bleibt der Host-Schlüssel `demo`: Wer eine solche Welt-Datei übernimmt, bekommt den Charakter des alten Hosts.
 - Ablage für Sachen des Gasts in der Welt des Hosts.
