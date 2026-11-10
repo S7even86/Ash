@@ -1,0 +1,171 @@
+# Plan: Speicher-Umbau (Charakter-Datei neben dem Welt-Stand)
+
+Stand: 10.11.2026. Status: Plan, nichts gebaut. Entwurf dazu: [Charakter und Welt getrennt speichern](../specs/2026-11-10-charakter-welt-trennung-design.md). Wer baut, liest beide.
+
+> Für Bau-Chats: Aufgabe für Aufgabe abarbeiten, Kästchen abhaken. Skill `superpowers:executing-plans` oder `superpowers:subagent-driven-development`.
+
+## Ziel
+Jeder Charakter liegt als eigene Datei auf dem PC seines Spielers und lässt sich in jede Welt mitnehmen. Der Welt-Stand von UMPS bleibt, wie er ist.
+
+## Lösung in drei Sätzen
+- UMPS speichert weiter in `SAV_ServerData.Players Save`. Geändert wird nur, unter welchem Schlüssel ein Eintrag liegt (Charakter-ID statt `demo` oder Steam-Kennung).
+- Beim Beitritt schickt der Spieler seine Charakter-Datei an den Host. Der Host trägt sie in die Map ein, bevor die UMPS-Komponenten laden.
+- Bei jedem Welt-Speichern geht der Eintrag zurück an den Spieler, der ihn in seine Datei schreibt. Beide tragen dieselbe Speichernummer.
+
+## Feste Vorgaben (aus dem Entwurf, gelten für jede Aufgabe)
+- Neu neben alt: Ein Schalter `AshCharakterDateiAn` (in `BP_AshGameInstance`, anfangs aus) schaltet alles Neue ab. Aus = heutiges Verhalten, unverändert.
+- Keine neuen Felder in UMPS-Strukturen (`S_PlayerSave`, `S_PlayerCustomization`): Es gibt kein Werkzeug dafür. Neue Daten sind Variablen in Blueprints.
+- Fremde UMPS-Graphen nie per DSL neu schreiben, nur einzelne Knoten einhängen. Neue Logik in eigene Funktionen.
+- Reise-Stufen je Welt: 0 „alles reist“, 1 „Ausrüstung und Können“ (Voreinstellung), 2 „nur Charaktere dieser Welt“.
+- Stufe 1: Es reisen Gegenstände der Arten Waffe, Rüstung, Kleidung, Werkzeug sowie Stufe und Fertigkeiten. Vorräte, Rohstoffe, Bauteile und Quest-Gegenstände bleiben im Welt-Eintrag des Charakters und sind bei der Rückkehr wieder da.
+- Weltgebunden in jeder Stufe: `RespawnPoint`, `RespawnBuilding`, `TeamMembers`, `Time`, Missions-Felder (`Questlog`, `CompletedQuests`, `CurrentMission`).
+- Prüfung beim Beitritt nur einfach: unbekannte Gegenstände raus, Mengen auf die Stapelgröße kürzen.
+- Texte zuerst Englisch in `ST_AshUI`, Deutsch als Übersetzung.
+- Editor-Regeln aus `CLAUDE.md`: Play-Status prüfen, Oberfläche Englisch, nach DSL speichern, kein `reload_packages`, `ash_pie.lock` beachten.
+- Vor jedem Play-Lauf S7evens Spielstände in `H:/ASH/Saved/SaveGames` beiseitelegen, danach zurück und mit `cmp` prüfen.
+- Aufrufe aus Editor-Python laufen nie übers Netz. Koop-Belege nur über echte Wege (Zeitgeber im Blueprint, Tasten-Einspeisung) und über die geschriebenen Dateien.
+
+## Worauf die Abnahme besonders achtet
+Diese fünf Fälle deckt der normale Ablauf nicht ab. Jeder hat seine Prüfung in der genannten Aufgabe.
+1. **Absturz zwischen Welt- und Charakter-Speichern:** Speichernummern weichen ab. Erwartet: kein Verlust von Ausrüstung, Vorräte kommen aus der Welt (Aufgabe 5).
+2. **Charakter-Datei kaputt oder nicht lesbar:** Erwartet: Meldung, kein neuer Charakter über die alte Datei, Datei bleibt liegen (Aufgabe 2).
+3. **Dieselbe Charakter-ID zweimal in einer Welt** (kopierte Datei): Erwartet: zweiter Beitritt wird abgelehnt (Aufgabe 4).
+4. **Alter Spielstand mit `demo`- und Steam-Schlüsseln:** Erwartet: Eintrag wird einmal übernommen, nichts geht verloren (Aufgabe 3).
+5. **Rucksack voll beim Zusammenführen** (Ausrüstung aus der Datei plus Vorräte aus der Welt): Erwartet: Überzähliges liegt als Beutel bei der Figur (Aufgabe 6).
+
+## Voraussetzungen
+- U5 (MetaHuman) und der Charakter-Editor sind abgenommen, der Editor ist frei.
+- S7even hat diese neuen Dateien in `H:\ASH\Content` freigegeben:
+  - `/Game/Ash/Core/Save/SAV_AshCharacter` (Speicher-Klasse)
+  - `/Game/Ash/Core/Components/BPC_AshCharakterServer` (am `SurvivalGamemode`)
+  - `/Game/Ash/Core/Components/AC_AshCharakterClient` (am `BP_PlayerController` und `BP_LobbyController`)
+- Git-Tag in `H:\ASH`: `vor-speicher-umbau`.
+- Gelesen: Abschnitt „Gelesener Stand“ im Entwurf, Abschriften in `H:/ASH/Saved/cw_dsl` und `u4b_dsl`.
+
+## Neue Teile und ihre Aufgabe
+| Teil | Aufgabe |
+|---|---|
+| `SAV_AshCharacter` | Charakter-Datei. Variablen: `CharacterId` (Text), `CharacterName` (Text), `Version` (Zahl, Start 1), `SaveNr` (Zahl), `PlayerData` (`S_PlayerSave`), `CustomizationData` (`S_PlayerCustomization`), `AshFigurCode` (Zahlen-Liste). Platzname `CHAR_<CharacterId>`. |
+| `SAV_Options` (vorhanden) | zwei neue Variablen: `AshCharacters` (Map CharacterId → Name), `AshCurrentCharacter` (Text). |
+| `SAV_ServerData` (vorhanden) | drei neue Variablen: `AshReiseStufe` (Zahl, Vorgabe 1), `AshCharSaveNr` (Map CharacterId → Zahl), `AshSchluesselVersion` (Zahl, 0 = alte Schlüssel). |
+| `AC_AshCharakterClient` | Seite des Spielers: Datei laden, an den Host schicken, zurückkommenden Stand schreiben. |
+| `BPC_AshCharakterServer` | Seite des Hosts: Schlüssel-Zuordnung, Eintragen, Zusammenführen, Prüfen, Zurückschicken. |
+| `Tools/ash_charakter_pruefung.py` | Prüfskript nach dem Muster von `Tools/check_kisten_koop.py`. Wächst mit jeder Aufgabe. |
+
+## Aufgaben
+
+### Aufgabe 1: Probe der zwei unsicheren Stellen
+Ohne diese Probe steht der Rest auf Annahmen. Gebaut wird nur in einem Wegwerf-Blueprint unter `/Game/Ash/Dev/SpeicherProbe/`.
+
+- [ ] **Schritt 1:** Netzereignis mit Parametern anlegen. Bekannt: Die DSL kann benutzerdefinierten Ereignissen keine Parameter geben, und „Run on Server“ geht nur über `Tools/ash_rpc.mjs`. Nacheinander versuchen: `BlueprintTools` (`describe_toolset` nach einem Werkzeug für Ereignis-Parameter durchsehen), dann Editor-Python am `K2Node_CustomEvent`, dann die Oberfläche über SlateInspector. Ziel: ein Ereignis `SERVERProbe (Id: Text, Daten: S_PlayerSave)` mit „Run on Server“ und „Reliable“.
+- [ ] **Schritt 2:** Geht keiner der drei Wege, legt S7even die drei Ereignisse aus Aufgabe 4 und 5 von Hand an. Dafür eine Anleitung mit Bild als § in `docs/anleitungen/editor-einstellungen.md` schreiben und hier anhalten.
+- [ ] **Schritt 3:** Größe messen. Zwei Spieler im Editor-Play, Gast mit vollem Rucksack (alle Plätze belegt, dazu volle Rüstung). Das Ereignis über einen Zeitgeber im Blueprint auslösen, der Host schreibt die Zahl der angekommenen Gegenstände ins Log.
+- [ ] **Schritt 4:** Rückweg messen. Variable `ProbeStand` (`S_PlayerSave`, repliziert, mit RepNotify) an einer Komponente des PlayerControllers. Der Host setzt sie, der Gast schreibt im RepNotify die Zahl der Gegenstände ins Log.
+- [ ] **Prüfung:** `Ash.log` zeigt auf Host und Gast dieselbe Zahl wie der Rucksack. Kommt weniger an oder bricht die Verbindung ab, wird das Inventar in Teilen geschickt (je 20 Plätze ein Aufruf); das dann in Aufgabe 4 und 5 so bauen.
+- [ ] **Abschluss:** Ergebnis als Abschnitt „Probe“ unten in diesen Plan schreiben. Probe-Blueprint nicht löschen, in die Löschliste für S7even eintragen. Commit in `G:\Game`: „Speicher-Umbau Aufgabe 1: Probe Netzereignis und Größe“.
+
+### Aufgabe 2: Charakter-Datei und Verzeichnis
+- [ ] **Schritt 1:** `SAV_AshCharacter` anlegen (Elternklasse SaveGame) mit den sieben Variablen aus der Tabelle.
+- [ ] **Schritt 2:** In `SAV_Options` die Variablen `AshCharacters` und `AshCurrentCharacter` anlegen (`add_variable`), kompilieren, speichern.
+- [ ] **Schritt 3:** Schalter `AshCharakterDateiAn` (Wahrheitswert, Vorgabe aus) in `BP_AshGameInstance`.
+- [ ] **Schritt 4:** `AC_AshCharakterClient` anlegen mit vier Funktionen:
+  - `CharakterNeu(Name) → CharacterId`: neue GUID als Text, leere `PlayerData`, `SaveNr` 0, Datei schreiben, in `AshCharacters` eintragen, als `AshCurrentCharacter` setzen.
+  - `CharakterLaden() → (Gefunden, Lesbar, Datei)`: liest `CHAR_<AshCurrentCharacter>`. Gibt es keinen aktuellen Charakter und ist `AshCharacters` leer, ruft sie `CharakterNeu` mit dem Steam-Namen. Gibt es den Platz, aber das Laden oder der Cast schlägt fehl: `Lesbar` = falsch, nichts schreiben.
+  - `CharakterSchreiben(PlayerData, SaveNr)`: schreibt nur, wenn `SaveNr` größer oder gleich der Nummer in der Datei ist.
+  - `CharakterPlatzName(CharacterId) → Text`: `CHAR_` + Id. Im Editor-Play hängt sie die Fensterkennung an (Teil `UEDPIE_<n>` aus dem Pfad der Welt), damit Host und Gast auf einem PC verschiedene Dateien haben.
+- [ ] **Schritt 5:** Komponente an `BP_PlayerController` und `BP_LobbyController` hängen. Noch kein Aufruf.
+- [ ] **Schritt 6:** Meldung „Character file could not be read. It was left untouched.“ in `ST_AshUI` (mit `de`), angezeigt über `CLIENTAddNotification`, wenn `Lesbar` falsch ist.
+- [ ] **Prüfung (Skript, ohne Play):** `ash_charakter_pruefung.py datei`: ruft `CharakterNeu("Test")`, liest die Datei mit `load_game_from_slot` zurück, erwartet gleiche Id und `SaveNr` 0. Schreibt mit Nummer 5, dann mit Nummer 3: Datei behält 5. Ersetzt die Datei durch 10 Bytes Unsinn: `CharakterLaden` meldet `Lesbar` falsch, die Datei ist danach byte-gleich (`cmp`).
+- [ ] **Commit:** `H:\ASH` „Speicher-Umbau 2: Charakter-Datei und Verzeichnis“.
+
+### Aufgabe 3: Schlüssel auf Charakter-ID umstellen
+- [ ] **Schritt 1:** `BPC_AshCharakterServer` anlegen, an `SurvivalGamemode` hängen. Variable `UidZuChar` (Map Text → Text, nicht gespeichert). Dieselbe Map zusätzlich in `BP_AshGameInstance` halten, weil der Wechsel von der Lobby in die Welt den GameMode neu anlegt.
+- [ ] **Schritt 2:** Funktion `Schluessel(PlayerUID) → Text`: Ist der Schalter aus, steht die UID nicht in `UidZuChar` oder hat die Welt Stufe 2, kommt die UID unverändert zurück. Sonst die Charakter-ID. Bei Stufe 2 bleibt der Schlüssel also die Steam-Kennung wie heute: Eine fremde Charakter-ID vorzuzeigen bringt dann nichts.
+- [ ] **Schritt 3:** In `BPC_ServerSaveSystem` je einen Knoten einhängen: in `BPI_ServerSaveSystem_GetPlayerSave` vor beide `Map Find`, im Ereignis `SetPlayerSave` vor `Map Add`. Eingang `Player UID` läuft durch `Schluessel`. Nicht neu schreiben. Danach mit `get_node_infos` prüfen, dass alle drei Stellen verbunden sind.
+- [ ] **Schritt 4:** `BPC_LobbyComponent` liest die Map an drei Stellen direkt (`Map Find _players_save`, Ereignisse `CLIENTLoadPod` zweimal und `CLIENTSetupMainPod`). Dort ebenfalls `Schluessel` davorhängen.
+- [ ] **Schritt 5:** Funktion `AltenEintragUebernehmen(PlayerUID, CharacterId)`: Liegt unter der Charakter-ID kein Eintrag, aber unter der UID einer, wird er unter die Charakter-ID gelegt und der alte Schlüssel entfernt. Danach `AshSchluesselVersion` = 1 setzen, wenn kein alter Schlüssel mehr da ist.
+- [ ] **Prüfung (Skript):** `ash_charakter_pruefung.py schluessel`: Schalter aus, Spielstand-Kopie mit `demo`-Eintrag laden, Play starten: Inventar wie vorher (Zahl der Gegenstände gleich der in der Datei). Schalter an, `UidZuChar` von Hand gefüllt, `AltenEintragUebernehmen` aufrufen: Die Map hat denselben Eintrag unter der Charakter-ID, der Schlüssel `demo` fehlt, die Zahl der Einträge ist gleich.
+- [ ] **Commit:** `H:\ASH` „Speicher-Umbau 3: Spieler-Eintrag unter Charakter-ID“.
+
+### Aufgabe 4: Beitritt (Datei zum Host)
+- [ ] **Schritt 1:** Ereignis `SERVERCharakterMelden (CharacterId, CharacterName, SaveNr, PlayerData)` in `AC_AshCharakterClient`, „Run on Server“, „Reliable“, angelegt auf dem Weg aus Aufgabe 1.
+- [ ] **Schritt 2:** Auf dem Host ruft es `BPC_AshCharakterServer.Eintragen(Controller, CharacterId, SaveNr, PlayerData)`:
+  1. Steht die Charakter-ID schon bei einem anderen verbundenen Spieler in `UidZuChar`: ablehnen. Der Spieler bekommt die Meldung „This character is already in this world.“ und wird über `BPI_PlayerController_Disconnect` getrennt.
+  2. `UidZuChar` füllen (GameMode und GameInstance).
+  3. `AltenEintragUebernehmen` aufrufen.
+  4. Weiter mit dem Zusammenführen aus Aufgabe 6. Bis Aufgabe 6 gebaut ist: Gibt es keinen Welt-Eintrag, den Stand aus der Datei eintragen, sonst den Welt-Eintrag lassen.
+  5. Variable `Eingetragen` (repliziert) am `AC_AshCharakterClient` dieses Spielers auf wahr setzen.
+- [ ] **Schritt 3:** Reihenfolge sichern. Heute laden die Komponenten von selbst (`BPC_PlayerInventoryComponent.SERVERLoadData` aus BeginPlay, `BPC_PlayerComponent.LoadPlayer`). Bei eingeschaltetem Schalter müssen sie warten: An beiden Stellen vor dem Laden einen Knoten einhängen, der auf `Eingetragen` wartet (Zeitgeber alle 0,1 s, höchstens 10 s, danach Meldung und Trennen). Erst messen, ob die Reihenfolge ohne Warten schon stimmt; wenn ja, das Warten trotzdem bauen, weil die Reihenfolge über Steam anders sein kann.
+- [ ] **Schritt 4:** Der Spieler ruft beim BeginPlay seines Controllers (Lobby und Welt) `CharakterLaden` und dann `SERVERCharakterMelden`. Ist `Lesbar` falsch: nicht melden, Meldung zeigen, zurück ins Hauptmenü.
+- [ ] **Prüfung (Skript, zwei Spieler im Editor-Play):** `ash_charakter_pruefung.py beitritt`: Zwei Charakter-Dateien mit verschiedenen Rucksäcken vorbereiten (Host 3 Gegenstände, Gast 7), leere Welt. Nach dem Start liest das Skript auf dem Host die Rucksäcke beider Figuren: 3 und 7. Zweiter Lauf mit derselben Datei für beide Fenster: Der Gast ist nach 5 s nicht mehr verbunden, im Log steht die Ablehnung.
+- [ ] **Commit:** `H:\ASH` „Speicher-Umbau 4: Charakter beim Beitritt eintragen“.
+
+### Aufgabe 5: Rückweg (Stand zum Spieler) mit gemeinsamer Speichernummer
+- [ ] **Schritt 1:** Am `AC_AshCharakterClient` zwei replizierte Variablen: `StandVomHost` (`S_PlayerSave`) und `StandNr` (Zahl, mit RepNotify). Komponenten am PlayerController gehen nur an ihren Besitzer.
+- [ ] **Schritt 2:** In `BPC_ServerSaveSystem` hinter den beiden Speicher-Aufrufen (`SaveServerData` nach „Completed“ und `ServerSaveDataImmediate`) je einen Aufruf `BPC_AshCharakterServer.AlleZurueckschicken` einhängen.
+- [ ] **Schritt 3:** `AlleZurueckschicken`: für jeden verbundenen Spieler mit Eintrag in `UidZuChar` die Nummer in `AshCharSaveNr` um 1 erhöhen, den Eintrag in `StandVomHost` legen, dann `StandNr` setzen. Die erhöhte Nummer gehört in denselben Speichervorgang wie der Welt-Stand: Darum die Nummern vor dem Schreiben erhöhen und das Schicken nach dem Schreiben auslösen.
+- [ ] **Schritt 4:** `OnRep_StandNr` beim Spieler ruft `CharakterSchreiben(StandVomHost, StandNr)`. Der Host selbst hat kein RepNotify: `AlleZurueckschicken` ruft für den lokalen Controller `CharakterSchreiben` direkt.
+- [ ] **Schritt 5:** Bei Stufe 1 enthält der zurückgeschickte Stand alles, auch die Vorräte. Die Datei ist damit immer ein vollständiges Abbild des Charakters in der zuletzt gespielten Welt.
+- [ ] **Prüfung (Skript, zwei Spieler):** `ash_charakter_pruefung.py rueckweg`: Der Gast hebt über Tasten-Einspeisung einen Gegenstand auf. Nach 3 s hat seine Datei einen Gegenstand mehr und dieselbe Nummer wie `AshCharSaveNr` im Welt-Stand. Dann den Gast-Prozess hart beenden und neu beitreten: Der Rucksack ist derselbe. **Absturz-Fall:** Welt-Datei nach dem Lauf durch die Kopie von vor dem Aufheben ersetzen, neu starten: Nummern weichen ab, der Gast hat seine Ausrüstung aus der Datei, im Log steht „SaveNr differs“.
+- [ ] **Commit:** `H:\ASH` „Speicher-Umbau 5: Stand zurück an den Spieler, gemeinsame Speichernummer“.
+
+### Aufgabe 6: Zusammenführen nach Reise-Stufe und Prüfung beim Beitritt
+- [ ] **Schritt 1:** Arten lesen. `E_ItemType` und die Gegenstands-Tabelle ansehen und die Liste der reisenden Arten festlegen. Als Abschnitt „Reisende Arten“ unten in diesen Plan schreiben und S7even zeigen, bevor weitergebaut wird.
+- [ ] **Schritt 2:** Funktion `ReistMit(ItemID) → Wahrheitswert` in `BPC_AshCharakterServer`: wahr für die Arten aus Schritt 1, falsch für alles andere und für Quest-Gegenstände.
+- [ ] **Schritt 3:** Funktion `Bereinigen(PlayerData) → PlayerData`: entfernt Gegenstände, deren ID nicht in der Tabelle steht, und kürzt Mengen auf die Stapelgröße. Jeder Eingriff kommt mit ID und Menge ins Log.
+- [ ] **Schritt 4:** Funktion `Zusammenfuehren(AusDatei, AusWelt, HatWeltEintrag, NrDatei, NrWelt, Stufe) → PlayerData`:
+  - Stufe 2: `AusWelt`, wenn es einen Welt-Eintrag gibt, sonst ein leerer Anfangsstand. Die Datei wird nicht gelesen, `AltenEintragUebernehmen` läuft nicht, und der Rückweg aus Aufgabe 5 schreibt nicht in die Charakter-Datei.
+  - Kein Welt-Eintrag, Stufe 0: `AusDatei`. Stufe 1: `AusDatei` ohne die Gegenstände, für die `ReistMit` falsch ist.
+  - Welt-Eintrag vorhanden und Nummern gleich: `AusWelt` unverändert.
+  - Welt-Eintrag vorhanden und Nummern verschieden, Stufe 0: `AusDatei`, aber die weltgebundenen Felder aus `AusWelt`.
+  - Welt-Eintrag vorhanden und Nummern verschieden, Stufe 1: Stufe, Fertigkeiten, Werte, Rüstung, Halter und reisende Gegenstände aus `AusDatei`; nicht reisende Gegenstände und weltgebundene Felder aus `AusWelt`. Reisende Gegenstände behalten ihren Platz. Vorräte behalten ihren Platz, wenn er frei ist, sonst den ersten freien.
+- [ ] **Schritt 5:** Findet ein Vorrat keinen Platz, kommt er in einen Beutel bei der Figur (`BP_StorageStash`, wie `BPC_PlayerInventoryComponent.SpawnDeathItems` es macht). Meldung „Your pack was full. The rest lies in a bag at your feet.“
+- [ ] **Schritt 6:** `Eintragen` aus Aufgabe 4 ruft jetzt `Bereinigen`, dann `Zusammenfuehren`, und schreibt das Ergebnis über `SetPlayerSave`.
+- [ ] **Schritt 7:** `AshReiseStufe` wird beim Anlegen einer Welt gesetzt. Bis das Hauptmenü die Auswahl hat (Schritt 4 der Reihenfolge), gilt die Vorgabe 1; zum Prüfen setzt das Skript den Wert in der Datei.
+- [ ] **Prüfung (Skript):** `ash_charakter_pruefung.py stufen` spielt eine Tabelle durch. Charakter mit Schwert, Axt und 20 Holz:
+  | Fall | Erwartet im Rucksack |
+  |---|---|
+  | neue Welt, Stufe 0 | Schwert, Axt, 20 Holz |
+  | neue Welt, Stufe 1 | Schwert, Axt |
+  | neue Welt, Stufe 2 | Anfangsstand |
+  | Rückkehr in die alte Welt (dort 20 Holz), Stufe 1, in der Zwischenzeit ein Bogen dazu | Schwert, Axt, Bogen, 20 Holz |
+  | wie zuvor, aber Rucksack in der Datei voll mit Ausrüstung | Ausrüstung im Rucksack, Beutel mit 20 Holz bei der Figur |
+  | Datei mit unbekannter ID `Ash_GibtEsNicht` und 9999 Holz, Stufe 0 | unbekannter Gegenstand fehlt, Holz auf Stapelgröße gekürzt, zwei Log-Zeilen |
+  | Rückkehr, Bett in der alten Welt gesetzt | Figur erscheint am Bett |
+- [ ] **Commit:** `H:\ASH` „Speicher-Umbau 6: Reise-Stufen, Zusammenführen, Beitritts-Prüfung“.
+
+### Aufgabe 7: Aussehen je Charakter
+- [ ] **Schritt 1:** Heute liegt das Aussehen in `SAV_Customization`, eine Datei je PC (`AC_AshFigur.FigurSpeichern` und `FigurLaden`, `BPC_LobbyComponent` „Save Customization“). Bei eingeschaltetem Schalter schreiben und lesen diese Stellen zusätzlich `CustomizationData` und `AshFigurCode` in `SAV_AshCharacter`.
+- [ ] **Schritt 2:** Beim Wechsel des aktuellen Charakters (`AshCurrentCharacter` gesetzt) kopiert `AC_AshCharakterClient` das Aussehen aus der Charakter-Datei nach `SAV_Customization`. So bleibt der UMPS-Weg unverändert, und er zeigt immer das Aussehen des gewählten Charakters.
+- [ ] **Prüfung (Skript):** `ash_charakter_pruefung.py aussehen`: zwei Charaktere mit verschiedenem `AshFigurCode` anlegen, zwischen beiden wechseln, je ein Bild der Figur von vorn im Play. Die Codes an der Figur stimmen mit der jeweiligen Datei überein.
+- [ ] **Commit:** `H:\ASH` „Speicher-Umbau 7: Aussehen in der Charakter-Datei“.
+
+### Aufgabe 8: Sicherungen
+- [ ] **Schritt 1:** Funktion `SicherungAnlegen(Name)` in `BPC_AshCharakterServer`: schreibt den Welt-Stand unter `<Welt>_B<n>` und den Charakter des Hosts unter `CHAR_<Id>_B<n>`, `n` läuft von 0 bis 9 im Kreis. Ein Verzeichnis (`AshSicherungen`: Liste aus Nummer, Zeit, Name, Speichernummer) liegt als Variable in `SAV_ServerData`. Benannte Sicherungen (Name nicht leer) bekommen eigene Plätze `_N<Zähler>` und werden nie überschrieben.
+- [ ] **Schritt 2:** Selbsttätig: eine Sicherung beim Laden der Welt und danach alle 10 Minuten Spielzeit.
+- [ ] **Schritt 3:** Gäste sichern ihren Charakter auf dieselbe Weise selbst (`AC_AshCharakterClient`, Plätze `CHAR_<Id>_B<n>`), ausgelöst durch dieselbe Nummer vom Host.
+- [ ] **Schritt 4:** Funktion `SicherungZurueckholen(n, MitCharakter)`: kopiert die Plätze zurück. Aufruf aus dem Hauptmenü kommt in Schritt 4 der Reihenfolge; hier nur die Funktion und der Knopf „Create backup“ im Pausenmenü (`WBP_AshPauseMenu`).
+- [ ] **Prüfung (Skript):** `ash_charakter_pruefung.py sicherung`: zwölf Sicherungen auslösen, es gibt genau zehn Plätze `_B0` bis `_B9`, die ältesten zwei sind überschrieben. Eine benannte Sicherung übersteht weitere zwölf. Nach `SicherungZurueckholen(3, wahr)` sind Welt-Datei und Charakter-Datei byte-gleich mit Platz 3.
+- [ ] **Commit:** `H:\ASH` „Speicher-Umbau 8: zehn Sicherungen im Wechsel, benannte Sicherung“.
+
+### Aufgabe 9: Testkarte, Handtest, Einschalten
+- [ ] **Schritt 1:** Testkarte `L_AshTests`: im passenden Hof ein blaues Schild „Speichern“ mit Prüfpunkt, daneben eine Kiste mit einem Schwert und 20 Holz für den Reise-Test. `Tools/testkarte_v2/umzug.json` nachziehen.
+- [ ] **Schritt 2:** Zwei-Client-Test über echtes Steam mit zwei Rechnern oder zwei Konten. Vorher prüfen, ob der Gast-Schlüssel die Steam-Kennung ist und nicht der Name (Log-Zeile aus `Eintragen`).
+- [ ] **Schritt 3:** Handtest als Artifact-Seite mit Urteils-Knöpfen (passt / falsch / später), Liste dazu in `docs/tests/2026-11-10-speicher-umbau-handtest.md`. Punkte: allein spielen und neu laden; Gast tritt bei und behält seinen Rucksack; Gast spielt danach allein in neuer Welt weiter (Ausrüstung da, Holz nicht); Gast kehrt zurück (Holz wieder da, Bett gilt); Host gibt die Welt-Datei weiter (neuer Host hat seinen eigenen Charakter, nicht den des alten); Sicherung anlegen und zurückholen; Stufe 2 nimmt keinen fremden Charakter an.
+- [ ] **Schritt 4:** Erst nach bestandenem Handtest den Schalter `AshCharakterDateiAn` auf an stellen. Das alte Verhalten bleibt als Rückweg im Projekt.
+- [ ] **Commit:** `H:\ASH` „Speicher-Umbau 9: Testkarte, Schalter an nach Handtest“.
+
+## Abschluss
+- Bericht nach `docs/analysis/` (Gebaut mit Commits · Entscheidungen · Gelernt · Fehler · Offen).
+- `docs/STAND.md` und Kapitel-Tabelle in `docs/ROADMAP.md` nachtragen.
+- Löschliste für S7even: Probe-Blueprints aus Aufgabe 1, Abschriften `H:/ASH/Saved/cw_dsl`.
+
+## Was dieser Plan nicht baut
+- Charakterwahl, Weltwahl mit Reise-Stufe und die Sicherungs-Liste im Hauptmenü (Schritt 4 der Reihenfolge).
+- Steam Cloud (braucht die eigene Steam-AppId).
+- Trennung der Quests in Welt-Quest und persönlich (Ash-Quests sind noch nicht gebaut; bis dahin bleiben die UMPS-Missions-Felder weltgebunden).
+- Rechte an Bauten (Steam-Konto oder Charakter-ID): Frage im Entwurf offen, heute nicht gelesen, woran UMPS den Besitz hängt.
+- Dedicated Server.
+- Pause nur allein (Regel am GameMode, gehört zum Hauptmenü-Schritt).
+- Bei Stufe 2 bleibt der Host-Schlüssel `demo`: Wer eine solche Welt-Datei übernimmt, bekommt den Charakter des alten Hosts.
+- Ablage für Sachen des Gasts in der Welt des Hosts.
