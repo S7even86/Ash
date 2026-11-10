@@ -35,7 +35,7 @@ Diese fünf Fälle deckt der normale Ablauf nicht ab. Jeder hat seine Prüfung i
 
 ## Voraussetzungen
 - U5 (MetaHuman) und der Charakter-Editor sind abgenommen, der Editor ist frei.
-- S7even hat diese neuen Dateien in `H:\ASH\Content` freigegeben:
+- Freigegeben (S7even 10.11.): diese neuen Dateien in `H:\ASH\Content`:
   - `/Game/Ash/Core/Save/SAV_AshCharacter` (Speicher-Klasse)
   - `/Game/Ash/Core/Components/BPC_AshCharakterServer` (am `SurvivalGamemode`)
   - `/Game/Ash/Core/Components/AC_AshCharakterClient` (am `BP_PlayerController` und `BP_LobbyController`)
