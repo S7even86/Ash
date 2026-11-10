@@ -12,6 +12,12 @@ Das Hauptmenü führt mit wenigen Klicks dorthin, wo der Spieler hinwill, auch m
 - Menüs werden nur geklickt, keine Tasten-Kästchen (08.11.).
 - Texte zuerst Englisch, Deutsch als Übersetzung (09.11.).
 - Struktur „nach Absicht“ gewählt (10.11., Vorschlag 3 von drei Bäumen).
+- Urteile zur Bild-Seite (10.11. abends, alle acht Bilder „Ändern“):
+  - Überschriften groß, alles Nebensächliche kleiner: Untertitel, Unterzeile mit Spielstand, Tag und Uhrzeit, „not ready yet“, Wertzeilen.
+  - Characters: im Bild nur der eine Charakter, mit schönem Hintergrund.
+  - Appearance: Editor ähnlich dem alten Ash, aber im neuen Stil. Die Figur steht allein, der Blick liegt auf ihr.
+  - New World: etwas kleiner und übersichtlicher.
+- Folge für den Bau: Die gebauten Menüs tragen die Pixelwerte der Vorgabe als Punkt ein und sind damit ein Drittel größer. Die neuen Seiten nehmen für Nebentexte die Pixelwerte (Unterzeile 12–13, Wertzeilen 13–14, Zeile unter dem Namen 15) und für Überschriften größere Werte (Fenstertitel 24, Name im Fenster 38). Ob die schon gebauten Menüs nachgezogen werden, ist offen (Frage 10).
 
 ## Lösung
 
@@ -67,6 +73,7 @@ Vorschlag, noch nicht bestätigt: Das Lager erscheint nur, wenn die Welt für an
 6. Mittlere Reise-Stufe vorgewählt, auch bei „Nobody“?
 7. „World only“ beim Zurückholen sichtbar lassen (kann Gegenstände verdoppeln)?
 8. Lager nur bei offener Welt?
+10. Sollen die schon gebauten Menüs (Hauptmenü-Band, Spielstände, Koop, Lager) dieselben kleineren Nebentexte bekommen?
 9. Continue, wenn die letzte Welt einem Freund gehört, der nicht online ist: grau mit Grund und Rückfall auf die letzte eigene Welt (Vorschlag).
 
 ## Quellen
