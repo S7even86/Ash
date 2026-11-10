@@ -51,6 +51,8 @@ Stand: 10.11.2026. Status: Vorschlag, noch nicht entschieden, nichts gebaut. Zie
 
 **Frühere Stände (entschieden, S7even 10.11.):** Je Welt und Charakter 10 Sicherungen im Wechsel plus Index (wie Enshrouded). Jeder Stand enthält Welt und Charakter-Kopie vom selben Zeitpunkt. Zurückholen in der Weltwahl: „Welt und Charakter“ (Standard) oder „Nur Welt“. Dazu „Sicherung anlegen“ im Pausenmenü (benannt, wird nie überschrieben). Menü-Folgen: Charakterwahl vor Weltwahl, Spielstände-Seite wird Weltwahl.
 
+**Reise-Grenze (entschieden, S7even 10.11.):** Mit dem Charakter reisen Ausrüstung (Waffen, Rüstung, Kleidung, Werkzeuge, getragen oder im Rucksack) und Können (Stufe, Fertigkeiten). In der Welt bleiben Vorräte und Rohstoffe (Essen, Tränke, Pfeile, Bauteile), Quest-Gegenstände, Bett und Grab. Das begrenzt Duplikate und Schummeln (Punkt 1 und 6), verhindert sie aber nicht. Noch Vorschlag, nicht entschieden: Welt-Einstellung des Hosts („alles“, „Ausrüstung und Können“, „nur Charaktere dieser Welt“) und eine Prüfung beim Beitritt.
+
 **Bau-Sicherheit:** Neues Speichern neben dem alten UMPS-Speichern bauen, altes erst nach bestandenem Zwei-Client-Test abschalten. Vorher Git-Tag als Rücksprung.
 
 ## Was nicht dazugehört
