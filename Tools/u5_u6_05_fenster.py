@@ -216,7 +216,9 @@ F_ANZEIGEN = F_ANZEIGEN.replace("Append figv. ", 'Append "figv." ')
 
 F_ANWENDEN = f"""(fn FensterAnwenden ()
   (if {OK(AC)}
-    (Class|ACAshFigur|FigurAnwenden :self {AC} :Code ({VD}GetCode)))
+    (Class|ACAshFigur|FigurAnwenden :self {AC} :Code ({VD}GetCode))
+    (Class|ACAshFigur|FigurSpeichern :self {AC}))
+  ; u6.4: Done schreibt den Code in den UMPS-Spielstand SAV_Customization (u5_u6_06_spielstand.py), im Spiel liest FigurLaden ihn
   (CallFunction|FensterAnzeigen))"""
 
 F_WECHSEL = f"""(fn FensterWechsel (Feld Art Richtung)

@@ -16,7 +16,7 @@ TAG = "ASH-U4-08"
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft – erst beenden")
 bp = unreal.load_asset("/Game/Ash/Characters/Player/Figur/AC_AshFigur")
-bt_dsl.ensure_vars(bp, [("EyeMaxForward", "float")])
+bt_dsl.ensure_vars(bp, [("EyeMaxForward", "float"), ("FigurGeladen", "bool")])   # FigurGeladen: u6.3, einmal je Spielfigur
 BT.set_variable_category(bp, "EyeMaxForward", "Default")     # Kategorie ändert den DSL-Pfad (Variables|<Kategorie>|Get…), 10.11.
 cdo = unreal.get_default_object(bp.generated_class())
 cdo.set_editor_property("EyeMaxForward", 30.0)
@@ -32,6 +32,11 @@ for n in ("FigurDiagA", "FigurDiagB"):                        # Diagnose-Graphen
 F = """(fn FigurAugenBegrenzen (DeltaSeconds)
   (bind ch (Utilities|Casting|CastToThirdPersonCharacter :Object (Components|GetOwner))
     (:then
+      ; u6.3 (10.11. 07:05): gespeicherten Aussehen-Code einmal laden, sobald die Figur dem oertlichen Spieler gehoert. Der Einhaengepunkt in
+      ; Update Customization laeuft beim Erscheinen noch vor der Besitznahme (IsLocallyControlled falsch); hier ist der Besitz sicher da.
+      (if (and (== (Variables|Default|GetFigurGeladen) false) (Pawn|IsLocallyControlled :self ch))
+        (Variables|Default|SetFigurGeladen true)
+        (CallFunction|FigurLaden))
       (bind boom (Class|ThirdPersonCharacter|GetCameraBoom :self ch))
       ; nur in der Ich-Sicht: UMPS haengt den Boom dort an den Sockel AshEyes (u4.2). Der Boom folgt dem Sockel fest, darum nicht die
       ; Position setzen (die Animation schiebt sie je Bild wieder vor), sondern den TargetOffset des Federarms wie im alten Ash
@@ -49,7 +54,7 @@ F = """(fn FigurAugenBegrenzen (DeltaSeconds)
                         (Math|Vector|MakeVector :X 0.0 :Y 0.0 :Z 0.0))
         :self boom))
     (:CastFailed)))"""
-dsl = bt_dsl.write_fn(bp, "FigurAugenBegrenzen", [("DeltaSeconds", "float")], F, muss=("GetAttachParent", "SetTargetOffset", "Min"))
+dsl = bt_dsl.write_fn(bp, "FigurAugenBegrenzen", [("DeltaSeconds", "float")], F, muss=("GetAttachParent", "SetTargetOffset", "Min", "FigurLaden", "IsLocallyControlled"))
 print(TAG, "Funktion", len(dsl))
 
 # EventGraph: Tick → FigurAugenBegrenzen (BeginPlay-Ereignis bleibt leer wie bisher)
