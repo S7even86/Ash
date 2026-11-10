@@ -1,0 +1,67 @@
+# Übergabe: Speicher-Umbau (Charakter und Welt getrennt speichern)
+
+Stand 10.11.2026, abends. Plan: [Speicher-Umbau](../superpowers/plans/2026-11-10-speicher-umbau.md). Entwurf: [Charakter und Welt getrennt speichern](../superpowers/specs/2026-11-10-charakter-welt-trennung-design.md).
+
+## Worum es geht
+
+Jeder Charakter liegt als eigene Datei beim Spieler, der UMPS-Welt-Stand bleibt. Mehr im Plan. Die Lage ist anders als der Plan an einigen Stellen annimmt; das steht unten.
+
+## Stand
+
+- **Aufgabe 1 (Probe): abgeschlossen**, Commit `449e4fb7f` (G:\Game). Ergebnis: Ereignis mit Parametern und Run on Server von Hand angelegt; Netzaufruf mit dem vollsten echten Spielstand (12 von 24 belegt) gemessen; Rückweg per RepNotify bestätigt. Einschränkung: nicht voll. Die Messung mit echtem vollem Rucksack bleibt offen (Aufgabe 4).
+- **Aufgabe 2: Teil fertig**, Commit `2aa47e5` (H:\ASH) und `63df958` (G:\Game). Offen: Texte in `ST_AshUI` (Aufgabe 10), Beleg Optionen-Eintrag im Play (Aufgabe 4). Schadensfälle gemessen: Länge 0 und halbe Länge lesbar=falsch, kein Absturz; 16 überschriebene Bytes laden ohne Fehler (bekannte Grenze).
+- **Aufgabe 3 (neu): teilweise**, Commits `32e8074` (alt, Komponente), `7c8123c` (H:\ASH, `SAV_ServerData`), `e499afc4a` und `249d4e5c2` (G:\Game, Plan). Offen: `Einparken`, Prüfung `parken`.
+- **Aufgabe 4 bis 10: nicht begonnen.**
+
+## Was der nächste Chat zuerst tut
+
+1. Prüfen: Editor läuft, kein Play, kein Lock (`ash_pie.lock` in `H:\ASH\Saved`). Spielstände per md5 gegen `SaveGames_vorher.md5` prüfen (die Liste liegt im Scratchpad des alten Chats; wenn sie fehlt, neu erzeugen, bevor etwas gestartet wird).
+2. **Nur** `Einparken` plus Prüfung `parken` (Plan, Aufgabe 3 neu, vier Fälle).
+3. Danach nur diese Datei und den Plan committen, Stand in `docs/STAND.md` in der Zeile „Charakter und Welt getrennt speichern“ nachtragen. Editor offen lassen.
+
+## Was im Plan nicht steht
+
+**Werkzeuge, die funktionieren:**
+- BlueprintTools: `create` (Blueprints, auch Kinder von Spielklassen über `…_C`), `add_variable` (Grundtypen, Text-Listen und Maps von Grundtypen), `add_struct_variable` (einzelne Struct-Variable), `add_function_graph`, `add_function_param` (Grundtypen), `add_struct_function_param` (`struct_type`, Pfad `/Game/Ash/Core/Structs/...`), `write_graph_dsl`, `read_graph_dsl`, `connect_pins`, `create_node`, `set_pin_value`, `compile_blueprint`, `set_variable_replication`.
+- Python in der Editor-Sitzung (`Tools/ue_remote.py` mit dem Engine-Python): Blueprint speichern (`save_loaded_asset`), Save-Dateien lesen (`GameplayStatics.load_game_from_slot`), Konfiguration über `ConfigSettingsToolset` (Container `Editor`, Kategorie `LevelEditor`, Sektion `PlayIn`, Eigenschaft `PlayNumberOfClients`).
+- Komponenten an Blueprints hängen: Python `SubobjectDataSubsystem` (`k2_gather_subobject_data_for_blueprint`, `add_new_subobject`), danach kompilieren und speichern.
+- Karten: `LevelEditorSubsystem.new_level`, `load_level`, `save_current_level`; GameMode der Karte über `world.get_world_settings().set_editor_property("default_game_mode", …)`.
+
+**Was nicht geht oder nur mit Umwegen:**
+- **Ereignis mit Parametern:** Mit den Werkzeugen nicht anlegbar (`add_function_param` nur für Funktionen). Von Hand über das Details-Feld „Inputs“ ging es; das Namensfeld ist aber mit Tastatur schwer zu bearbeiten (Strg+A und Rücktaste wirken nicht; Eingaben hängen sich an „NewParam“ an). Lösung: Name im Editor überschreiben oder die Zeile löschen und neu anlegen.
+- **Map mit Struct-Werten:** `add_variable` kennt `S_PlayerSave` nicht als Map-Typ. Ersatz: Speicher-Platz je Charakter.
+- **Struct-Pins:** Pin-Namen tragen Suffixe wie `ID_2_1F44…`. Positionsargumente gehen bei Struct-Make-Knoten nicht. Ein Array mit 24 Plätzen per `MakeArray` geht nicht (nur ein Pin). `SetMembersinSPlayerSave` zeigt keinen Inventar-Pin.
+- **Zwei-Spieler-Start:** Einstellung `PlayNumberOfClients` = 2 über den Konfigurations-Weg, dann `editor_request_begin_play`. Der Zeitgeber im Blueprint läuft; Log-Zeilen mit `LogBlueprintUserMessages`. Die Zeile `Join request: …L_AshStart` ist keine Zielkarte (Hauptchat-Befund).
+- **Zugriff vom GameMode-Bauteil auf `SAV_ServerData`:** `BPC_ServerSaveSystem` ist eine Komponente am GameMode. Vom eigenen Bauteil aus gehen nur Aufrufe über die Schnittstelle `BPI_ServerSaveSystem` (`GetPlayerSave`, `SetPlayerSave`). Die exec-Kette in `BPI_ServerSaveSystem_GetPlayerSave` (IsValid → Branch → Map Find) konnte ich nicht sicher lesen; der Aufruf dort ist **nicht** verdrahtet.
+- **Pure Knoten werden mehrfach ausgewertet:** `Guid|NewGuid` und `CreateSaveGameObject` in einem reinen Ausdruck liefern bei jedem Verbraucher neue Werte. Abhilfe: in einer eigenen Funktion mit Rückgabe holen (`CharakterIdNeu`), dann nur die Variable lesen.
+- **Kopie statt Original:** Eine geladene Spielstand-Kopie und das `GetLocalSaveObject` der Spielinstanz sind verschiedene Objekte. Beim Eintragen in `AshCharacters` über die Spielinstanz arbeiten (`CharakterEintragen`). Im Editor-Skript gibt es keine Spielinstanz, dort bleibt der Eintrag ungeprüft.
+- **Editor-Python-Test von Funktionen am CDO:** Funktionen mit Struct-Parameter nimmt `call_method` mit `None` nicht an. Die Funktion `CharakterSchreiben` lässt sich so nicht prüfen. Für echte Werte braucht es einen Struct-Eintrag aus einem Spielstand.
+
+**Abstürze und verlorene Änderungen:**
+- Crash 1: Laden einer 10-Byte-Datei ohne Kopf „SAVG“ (Assertion „FName's 1023 max length exceeded“). Crash-Ordner `H:/ASH/Saved/Crashes/UECC-Windows-3E19731C4A0741D82025C6ABDC8FC964_0000`. Vom Hauptchat als bekannte Grenze festgelegt („im gepackten Spiel ungeprüft“). Die drei realen Schadensfälle stürzen nicht ab.
+- Nach dem Absturz gingen ungespeicherte Änderungen verloren: `CharakterEintragen`, der Umbau in `CharakterNeu` und die Ergänzung im Schreib-Fall. Danach von Hand neu angelegt. **Lehre: nach jedem Teilschritt speichern.**
+- Ungespeichert im Editor (muss beim nächsten Editor-Ende „Don't Save“ sein): die Test-Funktion `AshSchluessel` in `BPC_ServerSaveSystem`. Die Datei auf der Platte ist unverändert (`git status` leer).
+
+**Spielstände und Play:**
+- Vor jedem Play: `H:\ASH\Saved\SaveGames` als `SaveGames_speicher_beiseiteN` umbenennen, neuen Ordner `SaveGames` anlegen, nur die Kopie hineinlegen, Lock `ash_pie.lock` anlegen. Nach dem Play Lock löschen, Ordner zurückbenennen, mit md5 gegen die Sicherung prüfen. Die Sicherung der Originale liegt im Scratchpad (`SaveGames_vorher.md5`).
+- Keine Originale löschen. Die Testordner heißen `SaveGames_probe_lauf2` bis `…lauf9` und stehen auf der Löschliste.
+- Wiederherstellungsdatei nicht wegschieben.
+
+**Löschliste (nichts gelöscht, S7even gibt frei):**
+- `H:/ASH/Saved/SaveGames_probe_lauf2` … `SaveGames_probe_lauf9`, `SaveGames_speicher_beiseite…` (falls noch vorhanden).
+- In `H:\ASH\Content\Ash\Dev\SpeicherProbe\`: `BP_SpeicherProbe`, `BP_SpeicherProbeController`, `BP_SpeicherProbeGM`, `L_SpeicherProbe`, `BP_SpeicherProbeGM2`, `BP_SpeicherProbeController2`.
+- In `BPC_ServerSaveSystem`: `AshSchluessel` (nur Editor).
+- In `BPC_AshCharakterServer`: `Schluessel` (nicht gebraucht, sobald `Einparken` steht).
+- `ProbeFuellen`, `ProbeInv` (nicht angelegt), `ProbeLauf`, `ZaehleBelegt`, `OnRep_ProbeStand` sind Teil des Probe-Controllers und mit ihm zu löschen.
+
+## Stand `BPC_AshCharakterServer` (Komponente am SurvivalGamemode)
+
+- Funktion `Schluessel(PlayerUID) → Text`: Schalter aus oder keine Zuordnung → UID; sonst Charakter-ID. Nicht gebraucht, sobald die Schlüssel-Umstellung verworfen ist (Plan „Aufgabe 3 neu“).
+- Variable `UidZuChar` (Map Text→Text). Dieselbe Map liegt zusätzlich in `BP_AshGameInstance`.
+
+## Offene Fragen an S7even
+
+1. Zu Aufgabe 3 neu: Welt und Park-Plätze — genügt ein Park-Platz je Charakter und Welt, oder soll die Welt-Kennung im Platznamen stehen (ist im Plan so vorgesehen: `<Welt>_PARK_<CharacterId>`)?
+2. Zu Aufgabe 4: Der Beleg „Eintrag unter der Kennung des Spielers“ braucht einen Zwei-Client-Lauf im Play. Darf der Lauf mit eigenem Test-Spielstand laufen (Originale bleiben beiseite)?
+3. Ob der Host-Schlüssel `demo` in den Bau-Rechten ersetzt wird, bleibt offen, bis die Quelle von `GetPlayerID` gelesen ist.
+4. Die drei Bezeichnungen der Ereignisse aus Aufgabe 4 und 5 sind im Plan nicht eindeutig (nur `SERVERCharakterMelden` ist benannt).
