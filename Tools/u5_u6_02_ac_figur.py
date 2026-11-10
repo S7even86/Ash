@@ -8,6 +8,8 @@ import unreal
 import sys
 sys.path.insert(0, "G:/Game/Tools")   # ue_remote führt das Skript im Editor aus; Tools liegt nicht im Pfad
 import bt_dsl
+import importlib
+importlib.reload(bt_dsl)   # der Editor hält das Modul im Speicher; Änderungen sonst erst nach Editor-Neustart (10.11.)
 
 TAG = "ASH-U6-02"
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
@@ -32,6 +34,9 @@ VARS = [
     ("FarbenArt", "name", L), ("FarbenZeile", "name", L), ("FarbenName", "string", L), ("FarbenFarbe", unreal.LinearColor.static_struct(), L),
     ("FarbenP1", "float", L), ("FarbenP2", "float", L),
     ("BindKopf", "name", L), ("BindGroom", "name", L), ("BindAsset", OBJ, L), ("BindGroomAsset", OBJ, L),
+    # Zusatzlisten, die apply_figur.py mit einspielt (BindSchluessel „Kopf+Groom“, geordnete Zeilen je Art; 10.11.)
+    *[(n, "name", L) for n in ("BindSchluessel", "KopfZeilen", "HaarZeilen", "BartZeilen", "BrauenZeilen", "HauttonZeilen", "HaarfarbeZeilen", "AugenZeilen",
+                                "NarbeZeilen", "TaetowierungZeilen", "SommersprossenZeilen", "AlterZeilen", "SchmutzZeilen", "TattoofarbeZeilen")],
     ("AshFigurCode", "int", {"container": "ARRAY", "category": "Ash|Figur", "rep": "Replicated"}),
     ("Face", unreal.SkeletalMeshComponent.static_class(), {"category": "Default"}), ("Body", unreal.SkeletalMeshComponent.static_class(), {"category": "Default"}),
     ("Hair", unreal.GroomComponent.static_class(), {"category": "Default"}), ("Beard", unreal.GroomComponent.static_class(), {"category": "Default"}),

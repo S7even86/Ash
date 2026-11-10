@@ -10,6 +10,8 @@ import unreal
 import sys
 sys.path.insert(0, "G:/Game/Tools")   # ue_remote führt das Skript im Editor aus; Tools liegt nicht im Pfad
 import bt_dsl
+import importlib
+importlib.reload(bt_dsl)   # der Editor hält das Modul im Speicher; Änderungen sonst erst nach Editor-Neustart (10.11.)
 
 TAG = "ASH-U6-02b"
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
@@ -64,6 +66,15 @@ bt_dsl.write_fn(bp, "FarbZeileVon", [("Art", "name"), ("Index", "int"), ("Zeile"
       (if (Utilities|Name|Equal(Name) erste "None") (bind erste {AT("FarbenZeile", "k")}))
       (if (== n Index) (return {AT("FarbenZeile", "k")}))))
   (return erste))""", muss=("FarbenArt", "FarbenZeile"))
+
+bt_dsl.write_fn(bp, "AnzahlVon", [("Art", "name"), ("Anzahl", "int", "out")], f"""(fn AnzahlVon (Art)
+  ; Zeilen der Art in Teile- oder Farbenliste (für Zufall und die ‹ ›-Grenzen des Fensters)
+  (bind n 0)
+  (for k (range (Utilities|Array|Length {L("TeileArt")}))
+    (if (Utilities|Name|Equal(Name) {AT("TeileArt", "k")} Art) (bind n (+ n 1))))
+  (for k (range (Utilities|Array|Length {L("FarbenArt")}))
+    (if (Utilities|Name|Equal(Name) {AT("FarbenArt", "k")} Art) (bind n (+ n 1))))
+  (return n))""", muss=("TeileArt", "FarbenArt"))
 
 bt_dsl.write_fn(bp, "FindeTeilIndex", [("Zeile", "name"), ("Index", "int", "out")], f"""(fn FindeTeilIndex (Zeile)
   (return (Utilities|Array|FindItem {L("TeileZeile")} Zeile)))""", muss=("FindItem",))

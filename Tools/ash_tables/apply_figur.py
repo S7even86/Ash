@@ -55,6 +55,13 @@ teile = sorted(lies("ash_figur_teile.csv"), key=lambda r: (ARTEN_TEILE.index(r["
 farben = lies("ash_figur_farben.csv")
 bind = lies("ash_figur_bindungen.csv")
 grooms_kopf = {(g["kopf"], g["groom"]): g["asset"] for g in lies("ash_figur_grooms.csv")} if os.path.exists(os.path.join(HERE, "ash_figur_grooms.csv")) else {}
+# H:\ASH (10.11.): die Plugin-Grooms (/MetaHumanCharacter/…) gibt es dort nicht; als Grundlage dient die K1-Kopie aus ash_figur_grooms.csv
+# (Anwenden nimmt ohnehin BindGroomAsset je Kopf, TeileAsset ist nur der Rückfall).
+for r in teile:
+    if r["asset"].startswith("/MetaHumanCharacter/") and not eal.does_asset_exist(r["asset"]):
+        ersatz = grooms_kopf.get(("Kopf_K1", r["row"]), "")
+        print(f"{TAG} {r['row']}: Plugin-Groom fehlt -> {ersatz or 'leer'}")
+        r["asset"] = ersatz
 bad = [r["row"] for r in teile if r["art"] not in ARTEN_TEILE or r["geschlecht"] not in ("M", "F", "MF")]
 bad += [r["row"] for r in farben if r["art"] not in ARTEN_FARBEN]
 if bad:
