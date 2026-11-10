@@ -1,7 +1,7 @@
 # Bildschirmfoto eines Play-Fensters (PIE „… Preview …“) als PNG, samt Oberfläche. HighResShot und „Shot showui“ nehmen im Play-Fenster
 # keine Slate-Oberfläche mit (10.11.), darum hier über Windows: erstes Fenster des Editors, dessen Titel das Suchwort enthält.
-# Fenstertitel im Play: „Ash Preview [NetMode: …]“ → Suchwort NetMode (Preview passte auch auf die Claude-App). Kopiert vom Bildschirm,
-# das Play-Fenster muss dafür vorn liegen (PrintWindow verklemmt mit dem Editor-Thread). Aufruf: powershell -NoProfile -ExecutionPolicy Bypass -File Tools/pie_fenster_bild.ps1 <ziel.png> [Suchwort=NetMode]
+# Fenstertitel im Play: „Ash Preview [NetMode: …]“ → Suchwort NetMode (Preview passte auch auf die Claude-App). Zeichnet per PrintWindow (auch verdeckt);
+# der Aufrufer darf nicht auf das Skript warten (Popen), sonst Verklemmung mit dem Editor-Thread. Aufruf: powershell -NoProfile -ExecutionPolicy Bypass -File Tools/pie_fenster_bild.ps1 <ziel.png> [Suchwort=NetMode]
 param([Parameter(Mandatory=$true)][string]$Ziel, [string]$Suchwort = "NetMode")
 Add-Type -AssemblyName System.Drawing
 Add-Type @"
@@ -30,18 +30,25 @@ $cb = [W32+EnumWindowsProc]{ param($h, $l)
   return $true }
 [void][W32]::EnumWindows($cb, [IntPtr]::Zero)
 if ($treffer -eq [IntPtr]::Zero) { Write-Output "KEIN-FENSTER $Suchwort"; exit 2 }
-$vorher = [W32]::GetForegroundWindow()
-[void][W32]::ShowWindow($treffer, 9); [void][W32]::SetForegroundWindow($treffer)   # nach vorn holen, sonst kopiert man das davorliegende Fenster
-Start-Sleep -Milliseconds 450
 $r = New-Object W32+RECT; [void][W32]::GetClientRect($treffer, [ref]$r)
 $p = New-Object W32+POINT; $p.X = 0; $p.Y = 0; [void][W32]::ClientToScreen($treffer, [ref]$p)
 $w = $r.R - $r.L; $h = $r.B - $r.T
 if ($w -lt 10 -or $h -lt 10) { Write-Output "FENSTER-LEER"; exit 3 }
+# PrintWindow mit PW_RENDERFULLCONTENT zeichnet das Fenster auch verdeckt (DWM-Inhalt). Der Aufrufer darf dabei NICHT auf uns warten
+# (Popen ohne Warten), sonst Verklemmung mit dem Editor-Thread, der die Fensternachricht beantworten muss (10.11.).
+$wr = New-Object W32+RECT; [void][W32]::GetWindowRect($treffer, [ref]$wr)
+$fw = $wr.R - $wr.L; $fh = $wr.B - $wr.T
+$ganz = New-Object System.Drawing.Bitmap $fw, $fh
+$gg = [System.Drawing.Graphics]::FromImage($ganz)
+$hdc = $gg.GetHdc()
+$ok = [W32]::PrintWindow($treffer, $hdc, 2)
+$gg.ReleaseHdc($hdc)
 $bmp = New-Object System.Drawing.Bitmap $w, $h
 $g = [System.Drawing.Graphics]::FromImage($bmp)
-$g.CopyFromScreen($p.X, $p.Y, 0, 0, $bmp.Size)   # kein PrintWindow: das wartet auf den Editor-Thread, der gerade das Prüfskript ausführt (Verklemmung 10.11.)
+if ($ok) { $g.DrawImage($ganz, 0, 0, (New-Object System.Drawing.Rectangle ($p.X - $wr.L), ($p.Y - $wr.T), $w, $h), [System.Drawing.GraphicsUnit]::Pixel); $art = "PrintWindow" }
+else { $g.CopyFromScreen($p.X, $p.Y, 0, 0, $bmp.Size); $art = "Bildschirm" }
+$gg.Dispose(); $ganz.Dispose()
 $dir = Split-Path -Parent $Ziel; if ($dir -and -not (Test-Path $dir)) { New-Item -ItemType Directory -Force $dir | Out-Null }
 $bmp.Save($Ziel, [System.Drawing.Imaging.ImageFormat]::Png)
 $g.Dispose(); $bmp.Dispose()
-if ($vorher -ne [IntPtr]::Zero) { [void][W32]::SetForegroundWindow($vorher) }
-Write-Output "BILD $Ziel ${w}x${h}"
+Write-Output "BILD $Ziel ${w}x${h} $art"

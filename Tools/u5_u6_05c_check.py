@@ -124,7 +124,7 @@ def innen(dt):
         print(f"{TAG} Lager-Auswahl jetzt {lager.get_editor_property('Auswahl')}")
         lager.call_method("Bestaetigen")
         st["phase"], st["ts"] = "band", st["t"]
-    elif st["phase"] == "band" and st["t"] - st["ts"] > 1.5:
+    elif st["phase"] == "band" and st["t"] - st["ts"] > 2.0:
         fen = widgets(w, PICK)
         if not fen:
             st["errs"].append("Creator-Band nach Appearance nicht geöffnet")
@@ -144,7 +144,7 @@ def innen(dt):
             st["errs"].append(f"FVal0 zeigt '{st['val0']}'")
         schuss(w, "band")
         st["phase"], st["ts"] = "wechsel", st["t"]
-    elif st["phase"] == "wechsel" and st["t"] - st["ts"] > 0.5:
+    elif st["phase"] == "wechsel" and st["t"] - st["ts"] > 2.0:
         f = widgets(w, PICK)[0]
         f.call_method("FensterWechsel", args=(0, "Kopf", 1))
         st["phase"], st["ts"] = "kopf2", st["t"]
@@ -161,7 +161,20 @@ def innen(dt):
         if code and code[0] != 1:
             st["errs"].append(f"Code[0] = {code[0]} statt 1")
         schuss(w, "kopf2")
+        st["phase"], st["ts"] = "gesicht", st["t"]
+    elif st["phase"] == "gesicht" and st["t"] - st["ts"] > 1.0:
+        f = widgets(w, PICK)[0]
+        f.call_method("FensterGesicht", args=(True,))
+        kam = f.get_editor_property("Kamera")
+        print(f"{TAG} Gesicht an: Kamera {kam.get_actor_location() if kam else None}, Sicht {unreal.GameplayStatics.get_player_controller(w, 0).player_camera_manager.get_camera_location()}")
+        if not kam:
+            st["errs"].append("keine Creator-Kamera (Bühne)")
+        st["phase"], st["ts"] = "gesicht_bild", st["t"]
+    elif st["phase"] == "gesicht_bild" and st["t"] - st["ts"] > 1.5:
+        schuss(w, "gesicht")
         st["phase"], st["ts"] = "zurueck", st["t"]
+    elif st["phase"] == "zurueck" and st["t"] - st["ts"] < 2.5:
+        return                                               # Fensterkopie braucht ~1 s; erst danach Back (sonst zeigt das Bild die Rückblende)
     elif st["phase"] == "zurueck" and st["t"] - st["ts"] > 0.5:
         f = widgets(w, PICK)[0]
         f.call_method("FensterZurueck")

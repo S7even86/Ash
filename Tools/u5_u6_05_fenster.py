@@ -202,19 +202,48 @@ F_ZUFALL = f"""(fn FensterZufall ()
     (CallFunction|FensterAnwenden)))"""
 
 F_GESICHT = f"""(fn FensterGesicht (An)
-  ; Kamera-Fahrt kommt in u6.6 (Bühne); hier nur Zustand und Knopftext Face/Full
+  ; Bühne (u6.6): eigene Kamera vor dem eigenen Pod – ganze Figur (420 cm, FOV 50, Figur links der Mitte) oder Gesicht (150 cm vor dem Kopfknochen, FOV 30);
+  ; Werte aus dem alten Creator, relativ zum Pod. Erste Nutzung legt die Kamera an und merkt sich die alte Sicht (Lobby-CameraActor).
   ({VD}SetGesichtAn An)
-  (Widget|SetText(Text) ({VP}KnopfGesichtText) (select An {STK('"fig.full"')} {STK('"fig.face"')})))"""
+  (Widget|SetText(Text) ({VP}KnopfGesichtText) (select An {STK('"fig.full"')} {STK('"fig.face"')}))
+  (if {OK(POD)}
+    (if (not {OK("(Variables|Default|GetKamera)")})
+      ({VD}SetAlteSicht (Pawn|GetViewTarget :self (Game|GetPlayerController 0)))
+      (bind k (Game|SpawnActorfromClass :Class "/Script/Engine.CameraActor" :SpawnTransform (Transformation|GetActorTransform {POD})))
+      ({VD}SetKamera (Utilities|Casting|CastToCameraActor :Object k)))
+    (bind p (Transformation|GetActorLocation {POD}))
+    ; Blickrichtung = vom Pod zur Lobby-Kamera (die Pods zeigen mit „vorn“ von ihr weg); Höhe aus dem Pod, nicht aus der Kamera
+    (bind d (Math|Vector|Normalize2D(Vector) (- (Transformation|GetActorLocation (Variables|Default|GetAlteSicht)) p) 0.0001))
+    (bind kopf (Transformation|GetSocketLocation (Utilities|Casting|CastToSceneComponent :Object (Class|BPLobbyPod|GetRetargetBody :self {POD})) "head"))
+    (bind mitte (+ p (Math|Vector|MakeVector 0.0 0.0 90.0)))
+    (bind zielR (select An (+ kopf (Math|Vector|MakeVector 0.0 0.0 (- 0.0 15.0))) mitte))   ; Gesicht: Kopfknochen des Trägers liegt ~15 cm über dem MetaHuman-Gesicht (Bild 03:07)
+    (bind dist (select An 150.0 420.0))
+    (bind seit (select An 12.0 60.0))
+    (bind dv (* d (Math|Vector|MakeVector dist dist dist)))             ; Vektor × Zahl als Vektor × Vektor (ein vector*float-Knoten fehlt der DSL)
+    (bind ort0 (+ zielR dv))
+    (bind r (Math|Vector|GetRightVector (Math|Rotator|FindLookatRotation ort0 zielR)))
+    (bind ziel (+ zielR (* r (Math|Vector|MakeVector seit seit seit))))
+    (bind ort (+ ziel dv))
+    (Transformation|SetActorLocationAndRotation (Variables|Default|GetKamera) ort (Math|Rotator|FindLookatRotation ort ziel) false false)
+    (Class|CameraComponent|SetFieldOfView :self (Class|CameraActor|GetCameraComponent :self (Variables|Default|GetKamera)) :FieldOfView (select An 30.0 50.0))
+    (Game|Player|SetViewTargetwithBlend :self (Game|GetPlayerController 0) :NewViewTarget (Variables|Default|GetKamera) :BlendTime 0.6 :BlendFunc "VTBlend_Cubic" :BlendExp 2.0 :bLockOutgoing false)))"""
+
+F_SCHLIESSEN = f"""(fn FensterSchliessen ()
+  ; Sicht zurück auf die Lobby-Kamera, eigene Kamera weg, Band schließen
+  (if {OK("(Variables|Default|GetKamera)")}
+    (Game|Player|SetViewTargetwithBlend :self (Game|GetPlayerController 0) :NewViewTarget (Variables|Default|GetAlteSicht) :BlendTime 0.6 :BlendFunc "VTBlend_Cubic" :BlendExp 2.0 :bLockOutgoing false)
+    (Actor|DestroyActor (Variables|Default|GetKamera)))
+  (Widget|RemoveFromParent self))"""
 
 F_FERTIG = f"""(fn FensterFertig ()
   ; u6.4: Senden über SERVER Set Customization Data und Save Customization, sobald S_PlayerCustomization das Feld AshFigurCode hat (STAND Frage 13)
-  (Widget|RemovefromParent self))"""
+  (CallFunction|FensterSchliessen))"""
 
 F_ZURUECK = f"""(fn FensterZurueck ()
-  ; Änderungen verwerfen: Stand beim Öffnen zurück auf die Figur (Rückfrage „Discard changes?“ folgt mit u6.6)
+  ; Änderungen verwerfen: Stand beim Öffnen zurück auf die Figur (Rückfrage „Discard changes?“ folgt)
   ({VD}SetCode ({VD}GetCodeAlt))
   (CallFunction|FensterAnwenden)
-  (Widget|RemovefromParent self))"""
+  (CallFunction|FensterSchliessen))"""
 
 F_KEY = f"""(fn OnKeyDown (MyGeometry InKeyEvent)
   (switch Utilities|FlowControl|Switch|SwitchonEUINavigationAction (Input|KeyEvent|GetKeyEventNavigationAction InKeyEvent)
@@ -249,6 +278,11 @@ EG = f"""(event UserInterface|EventConstruct
 
 if ABSCHNITT_U6 in ("logik", "alles"):
     b = unreal.load_asset(P_PICK)
+    bt_dsl.ensure_vars(b, [("Kamera", unreal.CameraActor.static_class(), {}), ("AlteSicht", unreal.Actor.static_class(), {})])   # Bühne u6.6
+    for g_alt in BT.list_graphs(b):                      # erst alle Fenster-Graphen leeren: ein kaputter Rest (z. B. Spawn ohne Transform) lässt sonst jede Kompilierung scheitern
+        if g_alt.get_name().startswith("Fenster"):
+            leeren(g_alt)
+    BT.compile_blueprint(b, True)
     for alt_g in ("PodFinden", "FigurHolen", "Anzeigen", "Anwenden", "Wechsel", "ReiterZeigen", "Zufall", "Gesicht", "Fertig", "Zurueck"):   # Namen vor 02:10 (Kollisionen)
         if alt_g in bt_dsl.graphs(b):
             BT.remove_function_graph(b, alt_g)
@@ -262,8 +296,9 @@ if ABSCHNITT_U6 in ("logik", "alles"):
             ("FensterWechsel", [("Feld", "int"), ("Art", "name"), ("Richtung", "int")], F_WECHSEL, ("AnzahlVon", "SetArrayElem")),
             ("FensterReiter", [("Index", "int")], F_REITER, ("FRow15", "Reiter2Text")),
             ("FensterZufall", [], F_ZUFALL, ("FigurZufall",)),
-            ("FensterGesicht", [("An", "bool")], F_GESICHT, ("fig.full",)),
-            ("FensterFertig", [], F_FERTIG, ("RemoveFromParent",)),
+            ("FensterGesicht", [("An", "bool")], F_GESICHT, ("fig.full", "SetViewTarget", "FindLook")),
+            ("FensterSchliessen", [], F_SCHLIESSEN, ("RemoveFromParent", "DestroyActor")),
+            ("FensterFertig", [], F_FERTIG, ("FensterSchliessen",)),
             ("FensterZurueck", [], F_ZURUECK, ("GetCodeAlt",))):
         bt_dsl.write_fn(b, name, params, code, muss=muss)
         print(TAG, "Funktion", name)
