@@ -70,16 +70,23 @@ def ensure_vars(bp, vars_):
             vorhanden = False
         if not vorhanden:
             cont = opt.get("container")
+            if isinstance(cont, str):                                   # Toolset erwartet sein eigenes Enum (10.11.)
+                from editor_toolset.toolsets.blueprint import ContainerType as CT
+                cont = getattr(CT, cont)
             if isinstance(typ, str):
-                BT.add_variable(bp, name, typ, cont)
+                BT.add_variable(bp, name, typ, container_type=cont)   # 4. Positionsparameter ist graph (10.11.)
             elif isinstance(typ, unreal.Class):
-                BT.add_object_variable(bp, name, typ, cont)
+                BT.add_object_variable(bp, name, typ, container_type=cont)
             else:
-                BT.add_struct_variable(bp, name, typ, cont)
+                BT.add_struct_variable(bp, name, typ, container_type=cont)
             if opt.get("category"):
                 BT.set_variable_category(bp, name, opt["category"])
         if opt.get("rep"):
-            BT.set_variable_replication(bp, name, opt["rep"])
+            rep = opt["rep"]
+            try:
+                BT.set_variable_replication(bp, name, rep)
+            except TypeError:                                           # Enum statt Text (BlueprintVariableReplication.REPLICATED)
+                BT.set_variable_replication(bp, name, getattr(unreal.BlueprintVariableReplication, {"Replicated": "REPLICATED", "RepNotify": "REP_NOTIFY"}.get(rep, rep)))
     BT.compile_blueprint(bp)
     cdo = unreal.get_default_object(bp.generated_class())
     for v in vars_:
