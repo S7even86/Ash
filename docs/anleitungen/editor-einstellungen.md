@@ -2836,3 +2836,31 @@ Infinity am Meer immer aus lassen: Ein unendliches Meer läge auch im Teich und 
 20. Eine Variable mit Kategorie liegt in der DSL unter `Variables|<Kategorie>|Get…`; ohne Kategorie `Variables|Default|Get…`. `set_variable_category` auf „Default“ greift nicht nachträglich.
 21. Ein fest angehängter Boom (Attach an Sockel) lässt sich nicht per `SetWorldLocation` je Tick versetzen – die Animation schiebt ihn im selben Bild zurück. Weg: TargetOffset des Federarms, Tick-Gruppe des Bauteils auf Post-Physik (`primary_component_tick.tick_group`).
 22. `BT.remove_function_graph(bp, name)` nimmt den Namen, nicht den Graphen. Ein Bauteil tickt am Spieler nur, wenn es dort auch angehängt ist (`AC_AshFigur` saß bis u4.8 nur am Lobby-Pod).
+
+## 63. Speicher-Umbau: Netzereignisse mit Parametern von Hand anlegen (10.11., Plan Speicher-Umbau, Aufgabe 1 Schritt 2)
+Nur nötig, weil die Werkzeuge Ereignisse keine Parameter geben. Danach prüft Claude die Ereignisse über die Werkzeuge.
+
+**Vorab:** Editor offen, kein Play. `BP_SpeicherProbe` (Ordner `/Game/Ash/Dev/SpeicherProbe/`) öffnen. Die Oberfläche ist englisch.
+
+**A. Fehlerhaftes Ereignis aufräumen**
+1. Im Graphen (EventGraph) den Ereignis-Knoten `SERVERProbe` anklicken.
+2. Im Details-Bereich unter „Inputs“ die fehlerhafte Zeile („NewParamIdIdId“) mit dem Papierkorb-Symbol löschen.
+
+**B. Ereignis `SERVERProbe` mit Parametern (Probe)**
+1. Knoten `SERVERProbe` anklicken. Im Details-Bereich bei „Inputs“ auf das **+** klicken. Es erscheint eine Zeile „NewParam“.
+2. Name: Feld anklicken, alles löschen, `Id` eintragen, Enter.
+3. Typ: Auswahl öffnen, **Text** wählen.
+4. Nochmal **+** klicken, Name `Daten`, Typ **Struct**, dann in der zweiten Auswahl **S_PlayerSave** wählen (Ordner `Ash/Core/Structs`).
+5. Bei „Replicates“ (Details) **Run on Server** wählen. „Reliable“ anhaken.
+6. Kompilieren (Compile), dann speichern (Strg+S).
+
+**C. Ereignis `SERVERCharakterMelden` (Aufgabe 4 Schritt 1)**
+1. Diesen Ereignis-Knoten nicht im Probe-Blueprint anlegen, sondern im Blueprint `AC_AshCharakterClient`, sobald Aufgabe 2 es angelegt hat. Vorher nicht möglich.
+2. Dort per Rechtsklick auf den Graphen „Add Custom Event“, Name `SERVERCharakterMelden`.
+3. Parameter per **+** in dieser Reihenfolge: `CharacterId` (Text), `CharacterName` (Text), `SaveNr` (Integer), `PlayerData` (Struct `S_PlayerSave`).
+4. Replicates: **Run on Server**, Reliable an.
+5. Kompilieren, speichern.
+
+**Prüfung:** Claude liest die Ereignisse danach aus und meldet Name, Parameter, Typen und die Flags.
+
+**Offen:** Aufgabe 5 nennt im Plan kein Ereignis, nur Variablen. Die dritte Ereignis-Anlage aus dem Plan ist deshalb unklar; bitte S7even klären, bevor sie gemacht wird.

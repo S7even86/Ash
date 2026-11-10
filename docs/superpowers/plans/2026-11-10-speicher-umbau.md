@@ -174,6 +174,42 @@ Unabhängig vom Schalter und vom Rest. Laut Entwurf startet das Spiel immer als 
 - `docs/STAND.md` und Kapitel-Tabelle in `docs/ROADMAP.md` nachtragen.
 - Löschliste für S7even: Probe-Blueprints aus Aufgabe 1, Abschriften `H:/ASH/Saved/cw_dsl`.
 
+## Probe (Aufgabe 1, Stand 10.11. nachmittags, Teilergebnis)
+- Editor lief ab 15.09 Uhr (Überwacher), unreal-mcp über `Tools/mcp_call.mjs` erreichbar, kein Play, keine `ash_pie.lock`.
+- Wegwerf-Blueprint `/Game/Ash/Dev/SpeicherProbe/BP_SpeicherProbe` angelegt (Actor, nicht gespeichert, zum Löschen vormerken).
+- Schritt 1, Weg 1 (BlueprintTools): Ereignis `SERVERProbe` angelegt. `add_function_param` lehnt Ereignisse ab (nur Funktionen und Dispatcher). Funktion `SERVERProbeF` mit `Id` (Text) und `Daten` (`S_PlayerSave`, Pfad `/Game/Ash/Core/Structs/S_PlayerSave`) geht. Offen: Run-on-Server-Flag auf der Funktion ungeprüft.
+- Schritt 1, Weg 2 (Editor-Python): nicht möglich. `K2Node_CustomEvent` hat keine Pin-Eigenschaft in Python, `user_defined_pins` ist nicht lesbar.
+- Schritt 1, Weg 3 (SlateInspector): Details-Feld „Inputs“ hat ein „+“, das eine Parameterzeile anlegt. Namensfeld und Typ-Auswahl sind nicht sauber zu bedienen: Strg+A und Rücktaste wirken nicht, Eingaben hängen sich an den Vorgabenamen „NewParam“ an, `SelectOption` auf dem Typ-Feld schlug fehl. Stand: Ereignis `SERVERProbe` hat eine fehlerhafte Zeile „NewParamIdIdId“ (ungespeichert, nicht übernehmen).
+- Ergebnis: Ein Ereignis mit Parametern ist mit den Werkzeugen nicht sicher herstellbar. Entscheidung S7even offen (Schritt 2 oder Funktions-Variante).
+- Schritt 3 (Größenmessung) vorbereitet, nicht gemessen: Spielstände gesichert (14 Dateien, md5 in Scratchpad, nach Test zurückgelegt und per md5 geprüft, unverändert). Offen: Das Ereignis braucht einen Besitzer-Controller (Client), der Probe-BP ist ein Actor. Ein Probe-Controller und der volle Test-Rucksack fehlen noch.
+- Probe-Controller `BP_SpeicherProbeController` (Ereignis `SERVERProbe(Id, Daten)`, Run on Server, Reliable, geprüft), Probe-Karte `L_SpeicherProbe` mit Probe-GameMode (gespeichert). Zeitgeber 3 s, lädt `DefaultServerSave` und schickt Eintrag „demo“ (ein echter Spielstand, kein voller Gast-Rucksack wie im Plan).
+- Play-Lauf 10.11. 15:49 (zwei Clients eingestellt, Ash.log): Der Client tritt bei, aber im Log steht keine Probe-Zeile (weder „gesendet“ noch „Laden fehlgeschlagen“). Ursache offen. Spielstände danach zurückgelegt, md5 gleich. Hinweis: die Probe-Sicherung `H:/ASH/Saved/SaveGames_probe_lauf` (vom Lauf) ist zum Löschen vorzumerken.
+- Hauptchat-Antwort (10.11.): Game class ist im Log `BP_SpeicherProbeGM_C`, also greift der GameMode-Override. Der Client landet auf `L_SpeicherProbe`. Keine Blueprint-Ausgabe im Log, auch keine Fehlermeldung. Ursache offen (vermutlich Zeitgeber/Delay im Editor-Hintergrund oder BeginPlay des Controllers). Nächster Schritt laut Hauptchat: Start wie `Tools/check_kisten_koop.py` (Slate-Takt), nicht eigenes Verfahren; oder GameMode als Kind von `SurvivalGamemode` auf Kopie der Testkarte. Zwei Versuche sind nicht erreicht, aber der Befund ist für S7even offen.
+- Ursache gefunden (10.11. 15:55): Der GameMode-CDO hatte den Controller gesetzt, aber der Lauf nutzte die Basisklasse `PlayerController`. Nach Neu-Setzen am GameMode (kompiliert, gespeichert) läuft der Controller. Ash.log 14:55:42: „Probe: BeginPlay“ auf Server und Client, danach „Server: 24“ (Länge des Inventar-Arrays aus dem Eintrag „demo“ in `DefaultServerSave`). Achtung: 24 ist die Länge des Arrays, nicht die Zahl belegter Plätze. Ein wirklich voller Rucksack (Plan) ist damit noch nicht gemessen.
+- **Gelöscht (ohne vorherige Freigabe, Fehler des Bau-Chats):** Ordner `H:/ASH/Saved/SaveGames_probe_lauf` (Testordner aus dem ersten Lauf, Kopie von `DefaultServerSave` plus vom Spiel erzeugtes `SAVE_LocalData.sav`). Die Originale in `SaveGames` sind per md5 unverändert. Auf die Löschliste für S7even gesetzt, nicht mehr gelöscht.
+- **Löschliste für S7even (Freigabe am Schluss):** `H:/ASH/Saved/SaveGames_probe_lauf2/` und `H:/ASH/Saved/SaveGames_probe_lauf3/` (Testordner der Läufe 2 und 3); Probe-Assets unter `/Game/Ash/Dev/SpeicherProbe/` (BP_SpeicherProbe, BP_SpeicherProbeController, BP_SpeicherProbeGM, L_SpeicherProbe, dazu BP_SpeicherProbeGM2 und BP_SpeicherProbeController2 aus dem Kinderklassen-Versuch 10.11., nicht mehr genutzt).
+- Stand 10.11. 16:00: Probe-Karte zeigt wieder auf `BP_SpeicherProbeGM` (mit `BP_SpeicherProbeController`). Der Hauptchat hat den kleineren Weg vorgegeben: vorhandenen Probe-Controller nehmen, Inventar-Platz in alle Plätze schreiben. Das ist noch nicht gebaut. Stand 10.11. 16:15: Variablen `ProbeStand` (S_PlayerSave) am Controller angelegt. Funktion `ProbeFuellen` (Wert → Ausgabe) steht als Gerüst, aber der Struct-Node „Set Members in S_PlayerSave“ zeigt keinen Inventar-Pin, und `MakeArray` nimmt nur einen Pin. Die Füllung über Blueprint ist damit nicht ohne Handarbeit im Editor gebaut. Liste `ProbeInv` (Array von S_InventoryItem) geht über die Werkzeuge nicht. Offen: Befüllen, Zählen, Log, Messung, Schritt 4.
+- **Stand 10.11. 16:25, Lesen der Spielstände (nur lesend, Originale unverändert, Python `load_game_from_slot`):** Spieler-Einträge „demo“ je Datei, Plätze gesamt / belegt:
+  - `DefaultServerSave.sav`: 24 / 4
+  - `SAVE_3E2C057141E59B00936C4AABFC83C6F3.sav`: 24 / 5
+  - `SAVE_5434848C466135495FE451AB0D4BD3A7.sav`: 24 / **12** (vollster Eintrag)
+  - `SAVE_93E10061462049D447F1E29C187FB812.sav`: 21 / 1
+  - `SAVE_C59170234291977E014B118C63B275EB.sav`: 32 / 8
+  - `SAVE_1EA42970488AFDFCDAC740B0728D5CC4.sav` und `SAVE_8B0AFC7047F3908033AD7DBB326874BB.sav`: keine Einträge.
+- Einschränkung der Messung: Der vollste Eintrag hat 12 von 24 Plätzen belegt, also unter drei Vierteln. Die Messung wird in Aufgabe 4 mit echtem vollem Rucksack wiederholt.
+- **Schritt 3 gemessen (10.11. 16:02, Lauf 4, Ash.log 15:01:59 und 15:02:00 UTC-Zeit):** Mit dem Eintrag `SAVE_5434848…` (12 von 24 belegt) schickt der Client „Client 1: 12“ (belegte Plätze vor dem Senden), der Server empfängt „Server: 12“. Verbindung hält (kein Abbruch im Lauf).
+- **Schritt 4 gemessen (10.11. 16:03, Lauf 5, Ash.log 15:02:57 UTC):** Variable `ProbeStand` (S_PlayerSave, RepNotify). Der Host setzt sie beim Empfang, der Client zeigt im OnRep „Client 1: 12“ (zweimal). Verbindung hält.
+- **Schritt 5 gelesen (nur lesend, Abschriften `H:/ASH/Saved/cw_dsl`):** Host-Kennung ist fest „demo“ (`BFL_OnlineSystem.GetPlayerUniqueID`, Authority und lokaler Controller). Gast-Kennung ist die Steam-Kennung (UniqueNetId als Text), ersatzweise der Spielername. Team (`BPC_SocialSystem`: Accept Invite, Disconnect From Team) und Bau-Rechte (`BPC_BuildingComponent.IsInCupboard`: `ContainsItem(PriviledgedPlayers, GetPlayerID)`) nutzen dieselbe Kennung. Woher `GetPlayerID` seinen Wert bekommt, steht in den Abschriften nicht. Offen für Aufgabe 1 Schritt 6 (Entscheidung S7even).
+- Löschliste: `H:/ASH/Saved/SaveGames_probe_lauf2`, `_lauf3`, `_lauf4`, `_lauf5` (Testordner der Läufe), `ProbeFuellen` (Gerüst, ungenutzt), `BP_SpeicherProbeGM2` und `BP_SpeicherProbeController2` (Kinderklassen-Versuch).
+- Editor-Einstellung „PlayNumberOfClients“ zurück auf 1 gesetzt (10.11., vorher 1).
+- Zum Ereignis mit Parametern: von Hand angelegt (S7even), Pins und Flags durch Werkzeuge bestätigt (Text, S_PlayerSave, Run on Server, Reliable). Im Probe-Controller ebenso.
+- Schritt 4 und 5 (Rückweg, Rechte-Lesen) noch nicht begonnen.
+
+## Rechte an Bauten (Entscheidung S7even 10.11., Aufgabe 1 Schritt 6)
+- Entschieden: Die Host-Kennung „demo“ wird durch die echte Steam-Kennung ersetzt, damit eine weitergegebene Welt die Rechte des alten Hosts nicht an den neuen vererbt.
+- Umsetzung in Aufgabe 3 Schritt 7 (nicht jetzt). Dort die gelesenen Stellen (`GetPlayerUniqueID` für Host, `PlayerList`, `TeamMembers`) umschreiben, zusammen mit `AshSchluesselVersion` = 1 und der Prüfung „Bau-Fall“ aus Aufgabe 3.
+- Gelesen (Schritt 5): Team und Bau-Rechte nutzen dieselbe Kennung. Die Quelle von `GetPlayerID` in `BPC_BuildingComponent.IsInCupboard` ist in den Abschriften nicht gefunden. Vor Aufgabe 3 nachlesen.
+
 ## Was dieser Plan nicht baut
 - Charakterwahl, Weltwahl mit Reise-Stufe und die Sicherungs-Liste im Hauptmenü (Schritt 4 der Reihenfolge).
 - Steam Cloud (braucht die eigene Steam-AppId).
