@@ -60,8 +60,8 @@ Altes Ash (`G:\Game`, ESRPG-Gerüst) bleibt bis M2 der Rückfall, dort wird nich
 - **Offene Fragen aus dem Umzug (08.11., Aufräum-Chat):** Klettern und Überspringen (altes Kapitel 9) steht in keinem U-Kapitel; dazu die Fragen unter „Unsicher“ in der [STAND-Sichtung](analysis/2026-11-05-stand-sichtung-umzug.md) (Stein/Erz, Bewegung, Einstellungen, Stall), soweit nicht schon entschieden. S7even 09.11.: bleibt.
 
 ## Fragen für morgens
-- **Prüf-Team (Skill qa-pruefteam), Frage vom 07.11.:** Dürfen die Prüfer Rezeptwerte in den Tabellen direkt ändern oder nur vorschlagen? Nachts entschieden nach vorsichtigstem Weg: nur vorschlagen, bis S7even ja sagt. ([Übergabe](analysis/2026-11-07-uebergabe-qa-pruefteam.md))
 Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage hier ein: Datum, Chat, Frage, gewählter Weg (CLAUDE.md „Nachtbetrieb“). Morgens beantwortet S7even die Fragen, dann kommen sie weg.
+- **Prüf-Team (Skill qa-pruefteam), Frage vom 07.11.:** Dürfen die Prüfer Rezeptwerte in den Tabellen direkt ändern oder nur vorschlagen? Nachts entschieden nach vorsichtigstem Weg: nur vorschlagen, bis S7even ja sagt. ([Übergabe](analysis/2026-11-07-uebergabe-qa-pruefteam.md))
 - **09.11. nachts, Überwacher U5 (gesammelt aus U5-Plan, u6-Entwurf, Probe-Plan GASP-Puppe), je mit vorläufigem Weg:**
   1. Ich-Sicht (u4) in U5 einplanen? UMPS zeigt im MetaHuman-Zweig keine Arme (Träger unsichtbar), Kopfschatten über Cast Hidden Shadow. **Beantwortet S7even 09.11. 23:30: Ja**, u4 wird nach u5 gebaut.
   2. Frau (`MH_Ash_F`, F1 ist umgezogen) in U5 oder später? Vorläufig: später, eigener Abend.
