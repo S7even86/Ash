@@ -25,17 +25,24 @@ OK = lambda x: f'(Utilities|String|NotEqualExactly(String) (Utilities|GetObjectN
 
 
 def platz(name, param, leer):
-    # Maske für einen Platz: Zeile gefunden und Maske gesetzt → Maske, sonst `leer`
+    # Maske für einen Platz: Zeile gefunden und Maske gesetzt → Maske, sonst `leer`; gesetzt an der dynamischen Instanz des Körper-Slots 0
     return f"""
   (bind i{name} (Utilities|Array|FindItem {L("Zeilen")} {name}))
   (bind m{name} (select (>= i{name} 0) (Utilities|Array|Get(acopy) {L("Masken")} (Math|Integer|Max(Integer) i{name} 0)) {leer}))
   (bind t{name} (select {OK(f"m{name}")} m{name} {leer}))
-  (Rendering|Material|SetTextureParameterValueonMaterials (Variables|Default|GetBody) "{param}" (Utilities|Casting|CastToTexture t{name}))"""
+  (Rendering|Material|SetTextureParameterValue (Variables|Default|GetMid) "{param}" (Utilities|Casting|CastToTexture t{name}))"""
 
 
 MASKEN = f"""(fn KleidungMasken (Chest Legs Feet Hands)
-  ; Haut-Masken am Körpermaterial je angelegtem Stück; ohne Stück weiß, ohne Hose die Bruche-Maske (Knie)
+  ; Haut-Masken am Körpermaterial je angelegtem Stück; ohne Stück weiß, ohne Hose die Bruche-Maske (Knie).
+  ; Es gibt kein SetTextureParameterValueOnMaterials → dynamische Instanz von Slot 0 (MI_Body_Baked) einmal anlegen und merken
   (if {OK("(Variables|Default|GetBody)")}
+    (bind m0 (Rendering|Material|GetMaterial (Variables|Default|GetBody) 0))
+    (bind mid0 (Utilities|Casting|CastToMaterialInstanceDynamic :Object m0))
+    (if {OK("mid0")}
+      (Variables|Default|SetMid mid0)
+      (else
+        (Variables|Default|SetMid (Rendering|Material|CreateDynamicMaterialInstance (Variables|Default|GetBody) 0 m0))))
     {platz("Chest", "AshMask_Body", F("Weiss"))}
     {platz("Legs", "AshMask_Legs", F("BrucheMaske"))}
     {platz("Feet", "AshMask_Feet", F("Weiss"))}
@@ -44,6 +51,7 @@ MASKEN = f"""(fn KleidungMasken (Chest Legs Feet Hands)
 VERBINDEN = """(fn KleidungVerbinden (Body)
   (Variables|Default|SetBody Body))"""
 
+bt_dsl.ensure_vars(ac, [("Mid", unreal.MaterialInstanceDynamic.static_class(), {"category": "Default"})])
 bt_dsl.write_fn(ac, "KleidungVerbinden", [("Body", unreal.SkeletalMeshComponent.static_class())], VERBINDEN, muss=("SetBody",))
 bt_dsl.write_fn(ac, "KleidungMasken", [("Chest", "name"), ("Legs", "name"), ("Feet", "name"), ("Hands", "name")], MASKEN,
                 muss=("AshMask_Body", "AshMask_Legs", "AshMask_Feet", "AshMask_Hands", "BrucheMaske"))
@@ -72,20 +80,35 @@ else:
                           muss=("KleidungMasken", "KleidungVerbinden"))
     i = dsl.find("BreakSPlayerArmor")
     print(f"{TAG} Zerlegung: {dsl[max(0, i - 120):i + 40].replace(chr(10), ' ')}")
-    # Aufruf hinter dem Ereignis ApplyArmor (lokaler Zweig nach OnRep und Server-Zweig laufen beide hier durch)
-    neu, vor = bt_dsl.hook_after(eg, "ApplyArmor", "Class|BPCPlayerComponent|AshKleidungMasken", (2600, 900))
-    print(f"{TAG} Aufruf eingehängt hinter {vor.get_name() if hasattr(vor, 'get_name') else vor}")
-    # Struktur-Pin des Ereignisses an den Aufruf
-    vi = BT.get_node_infos([vor])[0] if hasattr(vor, "get_name") else None
-    ni = BT.get_node_infos([neu])[0]
-    if vi:
-        quelle = next((p for p in vi.output_pins if "Armor" in str(p.name)), None)
-        ziel = next((p for p in ni.input_pins if str(p.name) == "PlayerArmor"), None)
-        if quelle and ziel:
-            BT.connect_pins(quelle.pin_id, ziel.pin_id)
-            print(f"{TAG} {quelle.name} → PlayerArmor verbunden")
-        else:
-            raise RuntimeError(f"{TAG}: Pins nicht gefunden ({[str(p.name) for p in vi.output_pins]} / {[str(p.name) for p in ni.input_pins]})")
+    # Aufruf hinter „Apply Armor Meshes“ (einziger Aufruf im Ereignis ApplyArmor; ein Ereignisknoten hat keinen execute-Eingang für hook_after)
+    alle = BT.find_nodes(eg, "")
+    infos = BT.get_node_infos(alle)
+    meshes = [(k, i) for k, i in zip(alle, infos) if "ApplyArmorMeshes" in str(getattr(i, "type_id", ""))]
+    if len(meshes) != 1:
+        raise RuntimeError(f"{TAG}: ApplyArmorMeshes-Aufrufe: {len(meshes)}")
+    quelle_pin = next(p for p in meshes[0][1].input_pins if "Armor" in str(p.name))
+    quelle = list(quelle_pin.connected_pins)
+    if len(quelle) != 1:
+        raise RuntimeError(f"{TAG}: Struktur-Eingang von ApplyArmorMeshes hat {len(quelle)} Quellen")
+    then = next(p for p in meshes[0][1].output_pins if str(p.name) == "then")
+    typen = [str(x) for x in BT.find_node_types(eg, "AshKleidungMasken")]
+    print(f"{TAG} Knotentypen für den Aufruf: {typen}")
+    typ = next((t for t in typen if "AshKleidungMasken" in t), None)
+    if typ is None:
+        raise RuntimeError(f"{TAG}: kein Knotentyp für AshKleidungMasken (Blueprint kompiliert?)")
+    if list(then.connected_pins):
+        neu, _ = bt_dsl.hook_after(eg, "ApplyArmorMeshes", typ, (2600, 900))
+    else:   # ApplyArmorMeshes ist der letzte Knoten der Kette → einfach anhängen
+        neu = BT.get_node_infos([BT.create_node(eg, typ, unreal.IntPoint(2600, 900))])[0]
+        BT.connect_pins(then.pin_id, next(p for p in neu.input_pins if str(p.name) in ("execute", "exec")).pin_id)
+    ziel = next(p for p in neu.input_pins if str(p.name) == "PlayerArmor")
+    BT.connect_pins(quelle[0], ziel.pin_id)
+    print(f"{TAG} Aufruf hinter ApplyArmorMeshes eingehängt, PlayerArmor von derselben Quelle ({quelle_pin.name})")
+    # Reihenfolge der Struktur-Felder prüfen (Zerlegung ist positional: Head Chest Legs Feet Backpack Vest Mask erwartet)
+    hg = BT.get_graph(pc, "AshKleidungMasken")
+    for k, i in zip(BT.find_nodes(hg, ""), BT.get_node_infos(BT.find_nodes(hg, ""))):
+        if "BreakSPlayerArmor" in str(getattr(i, "type_id", "")):
+            print(f"{TAG} Break-Pins: {[str(p.name).split('_')[0] for p in i.output_pins]}")
     _, n0 = bt_dsl.compile_errors(pc.get_name())
     BT.compile_blueprint(pc)
     fehler, _ = bt_dsl.compile_errors(pc.get_name(), n0)
