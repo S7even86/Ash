@@ -17,13 +17,23 @@ def graphs(bp):
 def ensure_fn(bp, name, params=()):
     """params: (Name, Typ, Richtung, Container) – Typ: 'bool'/'int'/'float'/'string'/'name' | UClass | UScriptStruct; Richtung 'in'/'out'."""
     g = graphs(bp).get(name)
-    if g is not None:
-        return g
-    g = BT.add_function_graph(bp, name)
+    vorhanden = set()
+    if g is not None:                      # bestehender Graph: nur fehlende Parameter nachziehen (nach einem Abbruch fehlten sie, 10.11.)
+        for k in BT.find_nodes(g, ""):
+            if "FunctionEntry" in k.get_name() or "FunctionResult" in k.get_name():
+                i = BT.get_node_infos([k])[0]
+                vorhanden |= {str(p.name) for p in list(i.output_pins) + list(i.input_pins)}
+    else:
+        g = BT.add_function_graph(bp, name)
     for p in params:
+        if p[0] in vorhanden:
+            continue
         pn, pt = p[0], p[1]
         inp = (p[2] if len(p) > 2 else "in") != "out"
         cont = p[3] if len(p) > 3 else None
+        if isinstance(cont, str):                                       # Toolset-Enum statt Text (10.11.)
+            from editor_toolset.toolsets.blueprint import ContainerType as CT
+            cont = getattr(CT, cont)
         if isinstance(pt, str):
             BT.add_function_param(g, pn, pt, inp, cont)
         elif isinstance(pt, unreal.Class):
