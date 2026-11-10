@@ -74,7 +74,7 @@ Stand: 10.11.2026. Status: Vorschlag, noch nicht entschieden, nichts gebaut. Zie
 6. **Gegenstands-Duplikate:** Ein Gegenstand kann beim Wechsel gleichzeitig im Charakter und in der Welt sein (Ablage, Beutel, Schlafrolle). Das ist ein Dupe-Risiko.
 
 **Technik**
-7. **Zuordnung:** Gelesen (10.11.): Host fester Text `demo`, Gast Steam-Kennung, ersatzweise Spielername (siehe „Gelesener Stand“). Offen bleibt, ob Rechte an Bauten am Steam-Konto oder an der Charakter-ID hängen sollen.
+7. **Zuordnung:** Gelesen (10.11.): Host fester Text `demo`, Gast Steam-Kennung, ersatzweise Spielername (siehe „Gelesener Stand“). Entschieden (S7even 10.11.): Rechte an Bauten und Team hängen am Steam-Konto, nicht an der Charakter-ID. Offen: ob der Host-Schlüssel `demo` dort durch die Steam-Kennung ersetzt wird ([Plan](../plans/2026-11-10-speicher-umbau.md), Aufgabe 1).
 8. **Quest-Logik:** Entschieden (S7even 10.11.): Jede Quest ist Welt-Quest (Siegel, Bosse, NPCs, Region; Stand in der Welt, Hauptquests nur hier) oder persönlich (Tagebuch, Rezepte, Fertigkeiten, Lore; Stand im Charakter). Bedingungen fragen Welt-Dinge in der Welt ab, persönliche im Charakter. Welt-Abschluss gibt allen anwesenden Charakteren einen Tagebuch-Eintrag. Belohnung einmal je Charakter (Markierung im Charakter). Ist der Charakter weiter als die Welt, hilft er dort mit, ohne zweite Belohnung, und behält sein Wissen.
 9. **Dedicated Server:** offen sind der Server-Build ohne Grafik, das Steam-Konto des Servers und die Lobby ohne Listen-Server.
 10. **Mehrere Charaktere:** Entschieden (S7even 10.11.): mehrere Charaktere je Spieler. Reihenfolge: erst Charakter wählen, dann Welt bzw. Spielstand.
