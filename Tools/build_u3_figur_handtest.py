@@ -12,6 +12,7 @@ ZIEL = "G:/Game/docs/tests/seiten/2026-11-10-u3-figur-handtest.html"
 BILDER = [("u3_08_spiegel_vorn", "Spiegel-Ecke, Kamera vorn: Head 1 mit Buzz Cut, Stubble, Flat Thick Brows (Punkt 2)"),
           ("u3_08_spiegel_seitlich", "Spiegel-Ecke, Kamera seitlich (Punkt 3)"),
           ("u3_08_spiegel_hinten", "Spiegel-Ecke, Kamera hinten: Bürstenschnitt am Hinterkopf (Punkt 3)"),
+          ("u3_08_spiegel_wimpern", "Spiegel-Ecke, Kamera vorn mit Blickfeld 8: Augenpartie mit Wimpern, Brauen und Bartstoppeln (Punkt 2)"),
           ("u3_03b_1", "Schulter-Sicht nach Schritt 3b: Ash-Mann, Bruche ohne Hautflecken (Punkt 1, 4)"),
           ("u3_04_griff_axt", "Stone Hatchet in der rechten Hand (Punkt 5)"),
           ("u3_04_griff_schwert", "Sword in der rechten Hand (Punkt 6)"),

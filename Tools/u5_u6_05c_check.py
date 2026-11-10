@@ -189,8 +189,26 @@ def innen(dt):
         if not kam:
             st["errs"].append("keine Creator-Kamera (Bühne)")
         st["phase"], st["ts"] = "gesicht_bild", st["t"]
-    elif st["phase"] == "gesicht_bild" and st["t"] - st["ts"] > 1.5:
+    elif st["phase"] == "gesicht_bild" and st["t"] - st["ts"] > 3.0:          # Fensterkopie startet erst nach ~1 s PowerShell-Anlauf: länger warten, sonst Bild mitten in der Kamerafahrt (10.11. 05:50)
         schuss(w, "gesicht")
+        st["phase"], st["ts"] = "wimpern_an", st["t"]
+    elif st["phase"] == "wimpern_an" and st["t"] - st["ts"] > 3.5:          # erst nach der Fensterkopie „gesicht“ umstellen: die Kopie hinkt ~3 s (PowerShell-Anlauf), sonst zeigt „gesicht“ schon den Zoom (10.11. 06:00)
+        f = widgets(w, PICK)[0]
+        kam = f.get_editor_property("Kamera")                               # Wimpern-Nahbild (Überwacher, Schritt-8-Nachlieferung): dieselbe Kamera, Blickfeld 10, Blick auf die Augen
+        pod = f.get_editor_property("Pod")
+        face = next((c for c in pod.get_components_by_class(unreal.SkeletalMeshComponent) if c.get_skeletal_mesh_asset() and "FaceMesh" in c.get_skeletal_mesh_asset().get_name()), None) if pod else None
+        if kam and face:
+            augen = face.get_socket_location("head") + unreal.Vector(0.0, 0.0, 8.0)
+            kam.set_actor_rotation(unreal.MathLibrary.find_look_at_rotation(kam.get_actor_location(), augen), False)
+            kam.camera_component.set_editor_property("field_of_view", 10.0)
+        st["phase"], st["ts"] = "wimpern", st["t"]
+    elif st["phase"] == "wimpern" and st["t"] - st["ts"] > 1.5:
+        schuss(w, "wimpern")
+        st["phase"], st["ts"] = "wimpern_aus", st["t"]
+    elif st["phase"] == "wimpern_aus" and st["t"] - st["ts"] > 4.0:          # Zoom erst nach der Kopie zurücknehmen
+        kam = widgets(w, PICK)[0].get_editor_property("Kamera")
+        if kam:
+            kam.camera_component.set_editor_property("field_of_view", 30.0)
         st["phase"], st["ts"] = "code_a", st["t"]
     elif st["phase"] == "code_a" and st["t"] - st["ts"] > 2.0:
         # Wirk-Beleg u6.2 (Überwacher 02:00): zwei Codes direkt am Bauteil anwenden, je Nahbild von vorn

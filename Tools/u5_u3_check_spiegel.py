@@ -16,7 +16,7 @@ les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if les.is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft schon")
 cls = unreal.load_asset("/Game/Ash/Core/ThirdPersonCharacter").generated_class()
-KAMERAS = ("vorn", "seitlich", "hinten")
+KAMERAS = ("vorn", "seitlich", "hinten", "wimpern")   # wimpern = Kamera vorn mit Blickfeld 8 auf den Kopf (Überwacher: Wimpern-Nahbild, 10.11.)
 st = {"t": 0.0, "t0": None, "phase": "warten", "i": 0, "errs": [], "shots": []}
 START = time.time()
 
@@ -72,9 +72,13 @@ def tick_innen(dt):
         st["phase"], st["ts"] = "kamera", st["t"]
     elif st["phase"] == "kamera" and st["t"] - st["ts"] > 2.0:
         name = KAMERAS[st["i"]]
-        kam = actor(w, f"AshT_14_Kamera_{name}")
+        kam = actor(w, f"AshT_14_Kamera_{'vorn' if name == 'wimpern' else name}")
         if kam is None:
             raise RuntimeError(f"Kamera AshT_14_Kamera_{name} fehlt")
+        if name == "wimpern":                                           # Nahbild der Augenpartie: Blick auf den Kopfknochen, Blickfeld 8
+            kopf = pawn.get_components_by_class(unreal.SkeletalMeshComponent)[0].get_socket_location("head") + unreal.Vector(0.0, 0.0, 8.0)
+            kam.set_actor_rotation(unreal.MathLibrary.find_look_at_rotation(kam.get_actor_location(), kopf), False)
+            kam.camera_component.set_editor_property("field_of_view", 8.0)
         pc.set_view_target_with_blend(kam, 0.0)
         st["phase"], st["ts"] = "bild", st["t"]
     elif st["phase"] == "bild" and st["t"] - st["ts"] > 1.5:
@@ -85,6 +89,10 @@ def tick_innen(dt):
                    "ownerNoSee": [g.get_editor_property("owner_no_see") for g in grooms] + ([f.get_editor_property("owner_no_see")] if f else []),
                    "Abstand Kamera–Kopf": round((pc.player_camera_manager.get_camera_location() - pawn.get_components_by_class(unreal.SkeletalMeshComponent)[0].get_socket_location("head")).length(), 0)}
         print(f"{TAG} {name}: {zustand}")
+        if name == "wimpern":
+            zustand["Wimpern"] = [g.get_editor_property("groom_asset").get_name() for g in grooms if g.get_editor_property("groom_asset") and "Eyelashes" in g.get_editor_property("groom_asset").get_name()]
+            if not zustand["Wimpern"]:
+                st["errs"].append("kein Wimpern-Groom an der Spielfigur")
         if f is None or not zustand["Gesicht"] or not all(zustand["Grooms"]) or len(grooms) < 3:
             st["errs"].append(f"{name}: Kopfteile nicht gezeichnet ({zustand})")
         unreal.SystemLibrary.execute_console_command(w, "HighResShot 1920x1080")
@@ -96,6 +104,9 @@ def tick_innen(dt):
             st["phase"], st["ts"] = "kamera", st["t"]
     elif st["phase"] == "schluss" and st["t"] - st["ts"] > 1.5:
         pc.set_view_target_with_blend(pawn, 0.0)
+        kv = actor(w, "AshT_14_Kamera_vorn")
+        if kv:
+            kv.camera_component.set_editor_property("field_of_view", 30.0)   # Karte bleibt wie gebaut (Play-Kopie, nicht gespeichert)
         dateien = sorted((f for f in glob.glob(f"{SHOTS}/HighresScreenshot*.png") if os.path.getmtime(f) > START), key=os.path.getmtime)[-len(st["shots"]):]
         for f, n in zip(dateien, st["shots"]):
             shutil.copy2(f, f"{QA}/u3_08_spiegel_{n}.png")
@@ -105,6 +116,10 @@ def tick_innen(dt):
         les.editor_request_end_play()
 
 
+welt_jetzt = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_path_name()
+if not welt_jetzt.startswith("/Game/Ash/World/Maps/L_AshTests"):          # nach der Lobby-Prüfung ist L_AshLobby offen – dort gibt es keine Spielfigur (10.11.)
+    print(f"{TAG} lade L_AshTests (offen war {welt_jetzt})")
+    unreal.EditorLoadingAndSavingUtils.load_map("/Game/Ash/World/Maps/L_AshTests")
 les.editor_request_begin_play()
 h = unreal.register_slate_post_tick_callback(tick)
 print(f"{TAG} gestartet")
