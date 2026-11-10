@@ -12,18 +12,17 @@ SETZEN = "--setzen" in sys.argv
 eal = unreal.EditorAssetLibrary
 imc = unreal.load_asset("/Game/Ash/Core/Input/Player/IMC_Default")
 ia = unreal.load_asset("/Game/Ash/Core/Input/Player/IA_ChangeView")
-tasten = [str(m.key.key_name) for m in imc.get_editor_property("mappings") if m.action == ia]
-print(f"{TAG} IA_ChangeView Tasten: {tasten}")
+mappings = list(imc.default_key_mappings.mappings)        # 5.8: Zuordnungen liegen in default_key_mappings.mappings (10.11.)
+tasten = [str(m.key.get_editor_property("key_name")) for m in mappings if m.action == ia]
+print(f"{TAG} IMC_Default {len(mappings)} Zuordnungen; IA_ChangeView Tasten: {tasten}")
 if SETZEN and "V" not in tasten:
-    neu = unreal.Array(unreal.EnhancedActionKeyMapping)
-    for m in imc.get_editor_property("mappings"):
+    for m in mappings:
         if m.action == ia:
-            m.key = unreal.Key(key_name="V")
-        neu.append(m)
-    imc.modify()
-    imc.set_editor_property("mappings", neu)
+            imc.unmap_key(ia, m.key)
+    imc.map_key(ia, unreal.Key(key_name="V"))
     eal.save_loaded_asset(imc, only_if_is_dirty=False)
-    print(f"{TAG} IA_ChangeView → V gesetzt, IMC_Default gespeichert")
+    jetzt = [str(m.key.get_editor_property("key_name")) for m in imc.default_key_mappings.mappings if m.action == ia]
+    print(f"{TAG} IA_ChangeView → V gesetzt ({jetzt}), IMC_Default gespeichert")
 
 bp = unreal.load_asset("/Game/Ash/Core/ThirdPersonCharacter")
 sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)

@@ -46,17 +46,19 @@ def messen(w, name):
     pc = unreal.GameplayStatics.get_player_controller(w, 0)
     f = gesicht(ch)
     kam = pc.player_camera_manager.get_camera_location()
-    augen = (f.get_socket_location("FACIAL_L_Eye") + f.get_socket_location("FACIAL_R_Eye")) * 0.5 if f else None
+    body = komp(ch, "BodyMesh")
+    augen = body.get_socket_location("AshEyes") if body and body.does_socket_exist("AshEyes") else None   # Sockel aus u4.2 (Gesichts-Sockel FACIAL_* liefern den Komponentenursprung, 10.11.)
     teile = kopfteile(ch)
     boom = komp(ch, "CameraBoom")
     fov = pc.player_camera_manager.get_fov_angle()
-    traeger = komp(ch, "Mesh")
+    traeger = komp(ch, "Mesh") or komp(ch, "CharacterMesh0")      # Träger heißt CharacterMesh0 (10.11.)
     m = {"kamera_augen": round((kam - augen).length(), 1) if augen else None,
          "owner_no_see": [t.get_editor_property("owner_no_see") for t in teile],
          "hidden_shadow": [t.get_editor_property("cast_hidden_shadow") for t in teile],
          "fov": round(fov, 1), "arm": round(boom.get_editor_property("target_arm_length"), 0) if boom else None,
          "traeger_hauptpass": traeger.get_editor_property("render_in_main_pass") if traeger else None,
-         "fuesse": round(min(kam.z - komp(ch, "BodyMesh").get_socket_location(b).z for b in ("ball_l", "ball_r")), 0)}
+         "fuesse": round(min(kam.z - body.get_socket_location(b).z for b in ("ball_l", "ball_r")), 0),
+         "kopf_z": round(kam.z - body.get_socket_location("head").z, 0)}
     print(f"{TAG} {name}: {m}")
     return m
 
@@ -105,6 +107,12 @@ def tick_innen(dt):
         st["phase"], st["ts"] = "ich", st["t"]
     elif st["phase"] == "ich" and st["t"] - st["ts"] > 0.5:
         m = messen(w, "Ich-Sicht")
+        if not all(m["owner_no_see"]):                        # Diagnose 10.11.: Funktion direkt rufen → greift sie, liegt es am Einhängen in Set ViewMode
+            try:
+                eigener(w).call_method("AshHeadForOwner", args=(True,))
+                m2 = messen(w, "Ich-Sicht nach direktem AshHeadForOwner(True)")
+            except Exception as e:  # noqa: BLE001
+                print(f"{TAG} Diagnose: AshHeadForOwner nicht aufrufbar: {str(e)[:160]}")
         if m["kamera_augen"] is None or m["kamera_augen"] > 12:
             st["errs"].append(f"Kamera {m['kamera_augen']} cm von den Augen (Soll ≤ 12)")
         if not all(m["owner_no_see"]):

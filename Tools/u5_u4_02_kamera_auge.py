@@ -20,28 +20,31 @@ for pfad in ("/Game/MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh", "/Game/Meta
         print(f"{TAG} fehlt: {pfad}")
         continue
     mesh = unreal.load_asset(pfad)
-    sockets = list(mesh.get_editor_property("sockets"))
-    if any(str(s.get_editor_property("socket_name")) == "AshEyes" for s in sockets):
+    if mesh.find_socket("AshEyes") is not None:                 # „sockets“ ist geschützt → find_socket/add_socket (10.11.)
         print(f"{TAG} {mesh.get_name()}: Sockel AshEyes vorhanden")
         continue
     s = unreal.SkeletalMeshSocket(outer=mesh)
     s.set_editor_property("socket_name", "AshEyes")
     s.set_editor_property("bone_name", "head")
     s.set_editor_property("relative_location", AUGE)
-    sockets.append(s)
     mesh.modify()
-    mesh.set_editor_property("sockets", sockets)
+    mesh.add_socket(s, False)
     eal.save_loaded_asset(mesh, only_if_is_dirty=False)
+    if mesh.find_socket("AshEyes") is None:
+        raise RuntimeError(f"{TAG}: Sockel AshEyes an {mesh.get_name()} nicht angelegt")
     print(f"{TAG} {mesh.get_name()}: Sockel AshEyes am Knochen head ({AUGE}) angelegt, gespeichert")
 
 # b) Attach-Knoten im EventGraph: CameraBoom → Mesh "head"  ⇒  CameraBoom → BodyMesh "AshEyes"
 bp = unreal.load_asset("/Game/Ash/Core/ThirdPersonCharacter")
 g = {x.get_name(): x for x in BT.list_graphs(bp)}["EventGraph"]
 kandidaten = []
-for k in BT.find_nodes(g, "AttachComponentToComponent"):
-    info = BT.get_node_infos([k])[0]
+alle = BT.find_nodes(g, "")                                  # find_nodes(Name) findet Engine-Funktionen nicht; über type_id der Knoten-Infos suchen (10.11.)
+infos = BT.get_node_infos(alle)
+for k, info in zip(alle, infos):
+    if str(getattr(info, "type_id", "")) != "Transformation|AttachComponentToComponent":
+        continue
     pins = {str(p.name): p for p in info.input_pins}
-    if "SocketName" in pins and str(pins["SocketName"].value) == "head":
+    if "SocketName" in pins and str(pins["SocketName"].value) in ("head", "AshEyes"):
         kandidaten.append((k, info, pins))
 if len(kandidaten) != 1:
     raise RuntimeError(f"{TAG}: Attach-Knoten mit Sockel „head“ nicht eindeutig ({len(kandidaten)}); von Hand: Set ViewMode → Attach Component To Component (CameraBoom) Parent = BodyMesh, Socket = AshEyes")
@@ -57,11 +60,12 @@ if str(pins["SocketName"].value) != "AshEyes":
 
 # c) Versätze 6/3 cm → 0 (nur die beiden Literale im Ich-Sicht-Zweig)
 n = 0
-for k in BT.find_nodes(g, "SetRelativeLocation"):
-    info = BT.get_node_infos([k])[0]
+for k, info in zip(alle, infos):
+    if str(getattr(info, "type_id", "")) != "Transformation|SetRelativeLocation":
+        continue
     pins = {str(p.name): p for p in info.input_pins}
-    wert = str(pins.get("NewLocation").value) if pins.get("NewLocation") else ""
-    if wert.replace(" ", "") in ("6.000000,0.000000,0.000000", "3.000000,0.000000,0.000000"):
+    wert = str(pins["NewLocation"].value) if pins.get("NewLocation") else ""
+    if wert.replace(" ", "").startswith(("6.000000,0.000000,0.0", "3.000000,0.000000,0.0")):
         BT.set_pin_value(pins["NewLocation"].pin_id, "0.000000,0.000000,0.000000")
         n += 1
 print(f"{TAG} Versatz-Literale auf 0 gesetzt: {n} (erwartet 2)")

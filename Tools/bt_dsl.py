@@ -88,8 +88,10 @@ def ensure_vars(bp, vars_):
 
 def hook_after(g, such, neuer_knoten_typ, pos=(2400, 600)):
     """Einen Aufruf-Knoten hinter den eindeutigen Knoten `such` in die Exec-Kette hängen (Pin-Chirurgie wie 6b/6c). Gibt die DSL zurück."""
-    kn = BT.find_nodes(g, such)
-    kn = [k for k in kn if any(str(p.name) in ("execute", "exec") and len(list(p.connected_pins)) > 0 for p in BT.get_node_infos([k])[0].input_pins)]
+    alle = BT.find_nodes(g, "")                              # find_nodes(Name) findet Engine-/Klassen-Funktionen nicht → type_id der Knoten-Infos (10.11.)
+    kn = [k for k, info in zip(alle, BT.get_node_infos(alle))
+          if (such in str(getattr(info, "type_id", "")) or such in k.get_name())
+          and any(str(p.name) in ("execute", "exec") and len(list(p.connected_pins)) > 0 for p in info.input_pins)]
     if len(kn) != 1:
         raise RuntimeError(f"bt_dsl: Knoten {such} nicht eindeutig ({len(kn)})")
     info = BT.get_node_infos(kn)[0]

@@ -10,6 +10,8 @@ from editor_toolset.toolsets.blueprint import BlueprintTools as BT
 import sys
 sys.path.insert(0, "G:/Game/Tools")   # ue_remote führt das Skript im Editor aus; Tools liegt nicht im Pfad
 import bt_dsl
+import importlib
+importlib.reload(bt_dsl)   # der Editor hält das Modul im Speicher; Änderungen sonst erst nach Editor-Neustart (10.11.)
 
 TAG = "ASH-U4-03"
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
@@ -38,28 +40,54 @@ print(dsl)
 graphen = bt_dsl.graphs(bp)
 # 1) Set ViewMode: hinter Set First Person View, Argument = Ereignis-Pin „First Person“ (Pin-Wert nach dem Einhängen verbinden)
 eg = graphen["EventGraph"]
-if "AshHeadForOwner" not in str(BT.read_graph_dsl(eg)):
-    neu, dsl_eg = bt_dsl.hook_after(eg, "SetFirstPersonView", "CallFunction|AshHeadForOwner", (900, 2400))
-    # Bool-Eingang mit dem Ereignis-Ausgang „First Person“ verbinden: Quelle = Pin, der auch den Set-First-Person-View-Knoten speist
-    sfpv = [k for k in BT.find_nodes(eg, "SetFirstPersonView") if any(len(list(p.connected_pins)) for p in BT.get_node_infos([k])[0].input_pins if str(p.name) in ("execute", "exec"))][0]
-    quelle = next(p for p in BT.get_node_infos([sfpv])[0].input_pins if str(p.name).replace(" ", "") in ("FirstPersonView", "NewFirstPersonView", "FirstPerson", "InFirstPerson", "Value"))
+def hat_aufruf(g):
+    alle_ = BT.find_nodes(g, "")
+    return any("AshHeadForOwner" in str(getattr(i, "type_id", "")) for i in BT.get_node_infos(alle_))
+
+
+if not hat_aufruf(eg):
+    # Ziel: der Set-First-Person-View-Knoten im Ereignis „Set ViewMode“ (then → Message-Knoten); der Server-Zwilling hat keinen then-Anschluss
+    alle = BT.find_nodes(eg, "")
+    ziel = [(k, info) for k, info in zip(alle, BT.get_node_infos(alle))
+            if str(getattr(info, "type_id", "")).endswith("SetFirstPersonView")
+            and any(str(p.name) == "then" and len(list(p.connected_pins)) == 1 for p in info.output_pins)]
+    if len(ziel) != 1:
+        raise RuntimeError(f"{TAG}: Set First Person View mit then-Anschluss nicht eindeutig ({len(ziel)})")
+    k, info = ziel[0]
+    then = next(p for p in info.output_pins if str(p.name) == "then")
+    alt_ziel = list(then.connected_pins)[0]
+    quelle = next(p for p in info.input_pins if str(p.name).replace(" ", "") == "FirstPersonView")
+    bool_quelle = list(quelle.connected_pins)[0]
+    neu = BT.get_node_infos([BT.create_node(eg, "CallFunction|AshHeadForOwner", unreal.IntPoint(900, 2400))])[0]
+    exe = next(p for p in neu.input_pins if str(p.name) in ("execute", "exec"))
+    neu_then = next(p for p in neu.output_pins if str(p.name) == "then")
     bool_pin = next(p for p in neu.input_pins if str(p.name) == "FirstPerson")
-    BT.connect_pins(list(quelle.connected_pins)[0], bool_pin.pin_id)
-    print(f"{TAG} Aufruf in Set ViewMode eingehängt")
+    BT.break_pins(then.pin_id, alt_ziel)
+    BT.connect_pins(then.pin_id, exe.pin_id)
+    BT.connect_pins(neu_then.pin_id, alt_ziel)
+    BT.connect_pins(bool_quelle, bool_pin.pin_id)
+    print(f"{TAG} Aufruf in Set ViewMode eingehängt (hinter {k.get_name()})")
 # 2) Update Customization: hinter UseUnbakedScalpSkin mit Get First Person View
 uc = graphen["Update Customization"]
-if "AshHeadForOwner" not in str(BT.read_graph_dsl(uc)):
+if not hat_aufruf(uc):
     neu, _ = bt_dsl.hook_after(uc, "UseUnbakedScalpSkin", "CallFunction|AshHeadForOwner", (2200, 1000))
     getter = BT.get_node_infos([BT.create_node(uc, "Class|BPCPlayerComponent|GetFirstPersonView", unreal.IntPoint(1900, 1100))])[0]
-    komp = BT.get_node_infos([BT.create_node(uc, "Variables|Default|GetBP_PlayerComponent", unreal.IntPoint(1700, 1100))])[0]
+    komp = None
+    for typ in ("|GetBP_PlayerComponent", "Variables|Default|GetBP_PlayerComponent", "Variables|Components|GetBP_PlayerComponent"):   # DSL zeigt „(|GetBP_PlayerComponent)“ (10.11.)
+        try:
+            kn = BT.create_node(uc, typ, unreal.IntPoint(1700, 1100))
+            komp = BT.get_node_infos([kn])[0]
+            break
+        except Exception as e:  # noqa: BLE001
+            print(f"{TAG} Hinweis: Getter {typ}: {str(e)[:80]}")
+    if komp is None:                                      # vorhandenen Getter im Graphen mitbenutzen
+        alle_uc = BT.find_nodes(uc, "")
+        komp = next(info for k, info in zip(alle_uc, BT.get_node_infos(alle_uc)) if str(getattr(info, "type_id", "")).endswith("GetBP_PlayerComponent"))
     BT.connect_pins(next(p for p in komp.output_pins if str(p.name) != "self").pin_id, next(p for p in getter.input_pins if str(p.name) in ("self", "Target")).pin_id)
     BT.connect_pins(next(p for p in getter.output_pins if str(p.name) != "self").pin_id, next(p for p in neu.input_pins if str(p.name) == "FirstPerson").pin_id)
     print(f"{TAG} Aufruf in Update Customization eingehängt")
 for name in ("EventGraph", "Update Customization"):
-    d = str(BT.read_graph_dsl(graphen[name]))
-    i = d.find("AshHeadForOwner")
-    print(f"{TAG} {name}: …{d[max(0, i - 160):i + 160]}…")
-    if i < 0:
+    if not hat_aufruf(graphen[name]):
         raise RuntimeError(f"{TAG}: Aufruf in {name} fehlt – NICHT gespeichert")
 _, n0 = bt_dsl.compile_errors(bp.get_name())
 BT.compile_blueprint(bp)
