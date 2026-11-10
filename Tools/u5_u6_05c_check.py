@@ -34,8 +34,9 @@ START = time.time()
 
 
 def welt():
-    # Gast-Welt (letztes Play-Fenster „Client 1“): der Host läuft im Editor-Viewport ohne eigenes Fenster; beim Gast legt LagerPruefen das Lager selbst an
-    ws = unreal.EditorLevelLibrary.get_pie_worlds(False)
+    # Gast-Welt (letztes Play-Fenster „Client 1“); Übergangswelt „Untitled“ beim Netz-Beitritt ausgelassen. Nicht festhalten: die Fassung mit
+    # fester Welt scheiterte (02:55), die dynamische Wahl je Tick lief viermal durch (02:06–02:44).
+    ws = [x for x in unreal.EditorLevelLibrary.get_pie_worlds(False) if x.get_name().startswith("L_Ash")]
     return ws[-1] if ws else None
 
 
@@ -136,6 +137,10 @@ def innen(dt):
                 break
             lager.call_method("Schritt", args=(1,))
         print(f"{TAG} Lager-Auswahl jetzt {lager.get_editor_property('Auswahl')}")
+        if lager.get_editor_property("Auswahl") != 4:         # das Lager folgt im Tick dem Mauszeiger; 5 = Zurück = disconnect beim Gast (02:58: Play-Ende)
+            st["errs"].append(f"Lager-Auswahl {lager.get_editor_property('Auswahl')} statt 4 – nicht bestätigt")
+            st["phase"], st["ts"] = "schluss", st["t"]
+            return
         lager.call_method("Bestaetigen")
         st["phase"], st["ts"] = "band", st["t"]
     elif st["phase"] == "band" and st["t"] - st["ts"] > 2.0:
@@ -251,6 +256,10 @@ _bp = unreal.load_asset("/Game/Ash/UI/Lobby/WBP_AshCharacterPick")
 unreal.BlueprintEditorLibrary.compile_blueprint(_bp)
 if "ERROR" in str(_bp.get_editor_property("status")).upper():
     raise RuntimeError(f"{TAG}: WBP_AshCharacterPick kompiliert nicht ({_bp.get_editor_property('status')}) – kein Play")
+import subprocess
+subprocess.Popen(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command",
+                  "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point(5, 5)"],
+                 creationflags=0x08000000)   # Mauszeiger in die Ecke: das Lager-Band wählt per Hover, „Zurück“ beim Gast trennt die Verbindung
 les.editor_request_begin_play()
 h = unreal.register_slate_post_tick_callback(tick)
 print(f"{TAG} gestartet")

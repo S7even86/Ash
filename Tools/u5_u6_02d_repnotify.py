@@ -19,8 +19,13 @@ print(f"{TAG} Replikation: {BT.get_variable_replication(bp, 'AshFigurCode')} | O
 if onrep is None:
     onrep = "OnRep_AshFigurCode"
     bt_dsl.ensure_fn(bp, onrep, [])
+bt_dsl.ensure_vars(bp, [("InOnRep", "bool", {"category": "Ash|Figur|Intern"})])
 bt_dsl.write_fn(bp, onrep, [], f"""(fn {onrep} ()
-  ; Code kam über das Netz → auf die verbundenen Bauteile anwenden (FigurVerbinden muss vorher gelaufen sein, sonst tut FigurAnwenden nichts)
-  (CallFunction|FigurAnwenden :Code (Variables|Ash|Figur|GetAshFigurCode)))""", muss=("FigurAnwenden",))
+  ; Code kam über das Netz → anwenden. Merker gegen Rekursion: FigurAnwenden setzt AshFigurCode, und das Setzen einer RepNotify-Variablen
+  ; ruft OnRep im Blueprint sofort wieder auf (02:51 Endlosrekursion, Engine trennte die Verbindung)
+  (if (not (Variables|Ash|Figur|Intern|GetInOnRep))
+    (Variables|Ash|Figur|Intern|SetInOnRep true)
+    (CallFunction|FigurAnwenden :Code (Variables|Ash|Figur|GetAshFigurCode))
+    (Variables|Ash|Figur|Intern|SetInOnRep false)))""", muss=("FigurAnwenden", "InonRep"))   # Rücklesen schreibt den Variablennamen klein: InonRep
 unreal.EditorAssetLibrary.save_loaded_asset(bp, only_if_is_dirty=False)
 print(f"{TAG} PASSED {onrep} geschrieben, gespeichert")
