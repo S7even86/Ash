@@ -58,7 +58,8 @@ def messen(w, name):
          "fov": round(fov, 1), "arm": round(boom.get_editor_property("target_arm_length"), 0) if boom else None,
          "traeger_hauptpass": traeger.get_editor_property("render_in_main_pass") if traeger else None,
          "fuesse": round(min(kam.z - body.get_socket_location(b).z for b in ("ball_l", "ball_r")), 0),
-         "kopf_z": round(kam.z - body.get_socket_location("head").z, 0)}
+         "kopf_z": round(kam.z - body.get_socket_location("head").z, 0),
+         "pitch": round(pc.player_camera_manager.get_camera_rotation().pitch, 0)}
     print(f"{TAG} {name}: {m}")
     return m
 
@@ -119,10 +120,14 @@ def tick_innen(dt):
             st["errs"].append(f"Kopfteile nicht owner_no_see: {m['owner_no_see']}")
         if not all(m["hidden_shadow"]):
             st["errs"].append(f"Kopfteile ohne cast_hidden_shadow: {m['hidden_shadow']}")
-        if abs(m["fov"] - 90) > 1:
-            st["errs"].append(f"Blickfeld {m['fov']} (Soll 90)")
+        if abs(m["fov"] - 85) > 1 and abs(m["fov"] - 90) > 1:     # UMPS: Ich-Sicht = Video-Blickfeld × 0,85 (100 → 85); Soll 90 aus Ash offen → STAND Frage (10.11.)
+            st["errs"].append(f"Blickfeld {m['fov']} (UMPS 85 oder Ash 90 erwartet)")
+        if m["kopf_z"] is not None and abs(m["kopf_z"]) > 15:
+            st["errs"].append(f"Kamera {m['kopf_z']} cm über dem Kopfknochen (Soll etwa +6)")
         if m["traeger_hauptpass"]:
             st["errs"].append("Träger Mesh im Hauptpass (Arm-Modell sichtbar, u4.4)")
+        if abs(m["pitch"]) > 15:
+            st["errs"].append(f"Blick geradeaus hat Neigung {m['pitch']}° (Sockel-Drehung, u4.2b)")
         schuss(w, "ichsicht_1")
         pc = unreal.GameplayStatics.get_player_controller(w, 0)
         rot = pc.get_control_rotation()
