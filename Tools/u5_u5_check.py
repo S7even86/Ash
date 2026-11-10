@@ -7,10 +7,12 @@
 import glob
 import os
 import shutil
+import sys
 import time
 import unreal
 
 TAG = "ASH-U5-CHECK"
+KOOP = "koop" in sys.argv   # u5.11: Gast legt an (Welt 1, Server-RPC), der Wirt (Welt 0) muss das Hemd an der Gast-Figur sehen (PlayNumberOfClients=2)
 QA = "H:/ASH/Saved/qa/u5"
 SHOTS = "H:/ASH/Saved/Screenshots/WindowsEditor"
 HEMD = "Ash_Cloth_Linen_Body"
@@ -18,6 +20,11 @@ os.makedirs(QA, exist_ok=True)
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if les.is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft schon")
+welt_jetzt = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_path_name()
+if not welt_jetzt.startswith("/Game/Ash/World/Maps/L_AshTests"):          # nach der Lobby-Prüfung ist L_AshLobby offen – dort gibt es keine Spielfigur
+    if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
+        raise RuntimeError(f"{TAG}: offene Kartenänderungen in {welt_jetzt} – nicht gewechselt")
+    unreal.EditorLoadingAndSavingUtils.load_map("/Game/Ash/World/Maps/L_AshTests")
 cls = unreal.load_asset("/Game/Ash/Core/ThirdPersonCharacter").generated_class()
 st = {"t": 0.0, "phase": "warten", "errs": [], "shots": [], "t0": None, "ts": 0.0}
 START = time.time()
@@ -92,11 +99,11 @@ def innen(dt):
             unreal.unregister_slate_post_tick_callback(h)
         return
     ws = unreal.EditorLevelLibrary.get_pie_worlds(False)
-    if not ws or not eigener(ws[0]):
+    if not ws or not all(eigener(x) for x in ws) or (KOOP and len(ws) < 2):
         if st["t"] > 90:
             raise RuntimeError("Welt/Spieler nach 90 s nicht bereit")
         return
-    w = ws[0]
+    w = ws[-1] if KOOP else ws[0]          # Koop: Gast-Welt steuert, gemessen wird zusätzlich in der Wirt-Welt
     if st["t0"] is None:
         st["t0"], st["ts"] = st["t"], st["t"]
     ch = eigener(w)
@@ -114,6 +121,14 @@ def innen(dt):
     elif st["phase"] == "hemd" and st["t"] - st["ts"] > 4.0:
         z = zustand(ch)
         print(f"{TAG} Hemd: {z}")
+        if KOOP:
+            fremd = next((c for c in unreal.GameplayStatics.get_all_actors_of_class(ws[0], cls) if not c.is_locally_controlled()), None)
+            zf = zustand(fremd) if fremd else None
+            print(f"{TAG} Koop, Wirt sieht Gast: {zf}")
+            if not zf or zf.get("torso") != "SK_AshLinen_Shirt_MH":
+                st["errs"].append(f"Wirt sieht am Gast Torso {zf.get('torso') if zf else None}")
+            if zf and zf.get("AshMask_Body") != "T_AshClothMask_LinenShirt":
+                st["errs"].append(f"Wirt sieht am Gast AshMask_Body {zf.get('AshMask_Body')}")
         if z.get("torso") != "SK_AshLinen_Shirt_MH":
             st["errs"].append(f"Torso {z.get('torso')} statt SK_AshLinen_Shirt_MH")
         if z.get("AshMask_Body") != "T_AshClothMask_LinenShirt":
@@ -137,8 +152,8 @@ def innen(dt):
     elif st["phase"] == "schluss" and st["t"] - st["ts"] > 1.5:
         dateien = sorted((f for f in glob.glob(f"{SHOTS}/HighresScreenshot*.png") if os.path.getmtime(f) > START), key=os.path.getmtime)[-len(st["shots"]):]
         for f, n in zip(dateien, st["shots"]):
-            shutil.copy2(f, f"{QA}/u5_{n}.png")
-            print(f"{TAG} Bild {QA}/u5_{n}.png")
+            shutil.copy2(f, f"{QA}/u5_{'koop_' if KOOP else ''}{n}.png")
+            print(f"{TAG} Bild {QA}/u5_{'koop_' if KOOP else ''}{n}.png")
         print(f"{TAG} " + ("PASSED" if not st["errs"] else "FAILED: " + " | ".join(st["errs"])))
         st["phase"] = "ende"
         les.editor_request_end_play()
