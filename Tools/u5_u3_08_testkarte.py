@@ -15,14 +15,17 @@ if les.is_in_play_in_editor():
 eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
 if not world.get_path_name().startswith("/Game/Ash/World/Maps/L_AshTests"):
-    raise RuntimeError(f"{TAG}: offen ist {world.get_path_name()}, erwartet L_AshTests")
+    if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
+        raise RuntimeError(f"{TAG}: offene Kartenänderungen in {world.get_path_name()} – nicht gewechselt")
+    unreal.EditorLoadingAndSavingUtils.load_map("/Game/Ash/World/Maps/L_AshTests")
+    world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
 ORDNER = "AshTests/14_Character"
 X, Y0 = 12300.0, -800.0            # Schild 13 steht bei x 11400 → nächster Platz im Raster 900
 schon_offen = [p.get_name() for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
 alle = eas.get_all_level_actors()
 schild1 = next(a for a in alle if a.get_actor_label() == "AshT_1_TimberWall_Schild")
 p1 = next(a for a in alle if a.get_actor_label() == "AshT_1_TimberWall_Werkbank").get_actor_location()
-alt = [a for a in alle if str(a.get_folder_path()) == ORDNER]
+alt = [a for a in alle if str(a.get_folder_path()) == ORDNER and not a.get_actor_label().startswith(("AshT_14_IchSicht_", "AshT_14_Aussehen_"))]   # u4.7/u6.10 bleiben
 for a in alt:
     eas.destroy_actor(a)
 
@@ -72,10 +75,10 @@ setzen(eas.spawn_actor_from_class(unreal.TargetPoint, unreal.Vector(mx, my, mz +
 schild("Stand on the mark – the mirror cameras show your face", mx, my + 260, "AshT_14_Spiegel_Schild", hoehe=200, gross=False)
 for name, winkel in (("vorn", -90), ("seitlich", 0), ("hinten", 90)):    # vorn = von −y her, die Figur schaut vom Schild weg (−y)
     w = math.radians(winkel)
-    p = unreal.Vector(mx + 280 * math.cos(w), my + 280 * math.sin(w), mz + 165)          # Kopfhöhe (Kopf ≈ 1,65 m), Blick auf 1,55 m
-    blick = unreal.MathLibrary.find_look_at_rotation(p, unreal.Vector(mx, my, mz + 155))
+    p = unreal.Vector(mx + 300 * math.cos(w), my + 300 * math.sin(w), mz + 150)          # 10.11. Überwacher: Kopf war oben angeschnitten → tiefer, etwas weiter, Blick auf 1,45 m
+    blick = unreal.MathLibrary.find_look_at_rotation(p, unreal.Vector(mx, my, mz + 145))
     kam = eas.spawn_actor_from_class(unreal.CameraActor, p, blick)
-    kam.camera_component.set_editor_property("field_of_view", 22.0)                  # Kopf etwa ein Drittel der Bildhöhe (Überwacher 09.11.)
+    kam.camera_component.set_editor_property("field_of_view", 26.0)                  # ganzer Kopf mit Luft darüber, Kopf etwa ein Drittel der Bildhöhe
     setzen(kam, f"AshT_14_Kamera_{name}")
 w = math.radians(-45)
 p = unreal.Vector(mx + 220 * math.cos(w), my + 220 * math.sin(w), mz + 260)

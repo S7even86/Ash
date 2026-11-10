@@ -25,12 +25,16 @@ if not b:
 l4 = w_(bp, "L4")
 l4.set_editor_property("Label", unreal.TextLibrary.text_from_string_table(ST_ID, "fig.appearance"))
 l4.set_editor_property("TasteZeichen", unreal.Text(""))
+l5 = w_(bp, "L5")
+if l5:
+    l5.set_editor_property("Label", unreal.Text("Back"))          # Mangel c: englisch wie die anderen Einträge
+    l5.set_editor_property("TasteZeichen", unreal.Text(""))      # Mangel b: kein Tasten-Kästchen (Menüs nur Klicken)
 slot(l4, pad=(0, 0, 0, 8), h="LEFT")
 slot(w_(bp, "L3"), pad=(0, 0, 0, 8), h="LEFT")
 slot(l4, pad=(0, 0, 0, 30), h="LEFT")
 if not w_(bp, "L5"):
     e = add(bp, f"{bp_pfad(P_ITEM)}_C", "L5", "Liste")
-    e.set_editor_property("Label", unreal.Text("Zurück"))
+    e.set_editor_property("Label", unreal.Text("Back"))
     e.set_editor_property("TasteZeichen", unreal.Text("Esc"))
     slot(e, pad=(0, 0, 0, 8), h="LEFT")
     reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.L5"), bIsVariable=True)
@@ -56,6 +60,10 @@ best = L_BEST.replace(alt4, f"""    (:4
 key = L_KEY.replace("(:Back (Variables|Default|SetAuswahl 4) (CallFunction|Bestaetigen)", "(:Back (Variables|Default|SetAuswahl 5) (CallFunction|Bestaetigen)")
 assert "SetAuswahl 5" in key
 eg_code = L_EG.replace("(range 5)", "(range 6)")
+# Mangel c (Überwacher 10.11.): gemischte Sprachen im Lager → Englisch als Quelle (Regel 09.11.); Deutsch kommt über die String-Tabelle
+for de, en in (("nur der Host", "host only"), ("noch nicht bereit", "not ready yet"), ("du bist bereit", "you are ready"),
+               ("Lager des Gastgebers", "Host's camp"), ("Eigene Welt", "Own world"), ("Aufbruch in ", "Setting out in "), ("Code ", "Code ")):
+    eg_code = eg_code.replace(f'"{de}"', f'"{en}"')
 assert eg_code.count("(range 6)") == 2
 
 leeren(BT.get_graph(b, "EventGraph"))
