@@ -115,15 +115,39 @@ if ABSCHNITT_U6 in ("designer", "alles"):
         k = knopf(bp, n, "Knoepfe", "", "", haupt)
         w_(bp, n + "Text").set_editor_property("text", st(key))
         slot(k, pad=(0 if j == 0 else 8, 0, 0, 0))
-    alle_var = ["Titel", "SpielerName", "Zeilen", "Knoepfe"] + [f"Reiter{k}" for k in range(3)] + [f"Reiter{k}Text" for k in range(3)] + \
+    fr = add(bp, C["Border"], "Frage", "Wurzel")                                  # Rückfrage Back nach Änderungen (u6.7)
+    fr.set_editor_property("background", kasten_brush())
+    fr.set_editor_property("padding", unreal.Margin(28, 22, 28, 22))
+    slot(fr, h="CENTER", v="CENTER")
+    vis(fr, "COLLAPSED")
+    fi = add(bp, C["VerticalBox"], "FrageInhalt", "Frage")
+    ft = add(bp, C["TextBlock"], "FrageText", "FrageInhalt")
+    text(ft, "", font("F_AshCinzel", "SemiBold", 20, 80), GOLD, upper=True)
+    ft.set_editor_property("text", st("fig.discard"))
+    slot(ft, pad=(0, 0, 0, 16), h="CENTER")
+    fk = add(bp, C["HorizontalBox"], "FrageKnoepfe", "FrageInhalt")
+    slot(fk, h="CENTER")
+    for j, (n, key, haupt) in enumerate((("KnopfVerwerfen", "fig.discard_yes", True), ("KnopfWeiter", "fig.discard_no", False))):
+        k = knopf(bp, n, "FrageKnoepfe", "", "", haupt)
+        w_(bp, n + "Text").set_editor_property("text", st(key))
+        slot(k, pad=(0 if j == 0 else 10, 0, 0, 0))
+    alle_var = ["Titel", "SpielerName", "Zeilen", "Knoepfe", "Frage", "KnopfVerwerfen", "KnopfWeiter"] + [f"Reiter{k}" for k in range(3)] + [f"Reiter{k}Text" for k in range(3)] + \
         [f"FRow{i}" for i in range(18)] + [f"FVal{i}" for i in range(18)] + [f"FPrev{i}" for i in range(18)] + [f"FNext{i}" for i in range(18)] + \
         [n for n, _, _ in KNOEPFE] + [n + "Text" for n, _, _ in KNOEPFE]
+    antwort = reg("GetWidgets", widgetBlueprint=ref(bp_pfad(bp)))
+    if isinstance(antwort, dict):
+        antwort = antwort.get("widgets") or antwort.get("returnValue", {}).get("widgets") or []
+    ist_var = {w.get("widgetName"): bool(w.get("bIsVariable")) for w in antwort}
+    if not ist_var:
+        raise RuntimeError(f"{TAG}: GetWidgets lieferte keine Liste: {str(reg('GetWidgets', widgetBlueprint=ref(bp_pfad(bp))))[:200]}")
     for n in alle_var:
-        reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+        if not ist_var.get(n, False):                      # „Toggle“ schaltet um: bei schon gesetzten Variablen NICHT erneut rufen (Lauf 02:29 schaltete alle aus)
+            reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+    print(TAG, "Widget-Variablen gesetzt:", sum(1 for n in alle_var if not ist_var.get(n, False)), "von", len(alle_var))
     b = unreal.load_asset(bp)
     bt_dsl.ensure_vars(b, [("Code", "int", {"container": "ARRAY"}), ("CodeAlt", "int", {"container": "ARRAY"}), ("Reiter", "int", {}), ("GesichtAn", "bool", {}),
                            ("Lobby", unreal.load_asset(LOBBY).generated_class(), {}), ("Pod", unreal.load_asset("/Game/Ash/Core/BP_LobbyPod").generated_class(), {}),
-                           ("Figur", unreal.load_asset(AC_PFAD).generated_class(), {})])
+                           ("Figur", unreal.load_asset(AC_PFAD).generated_class(), {}), ("Geaendert", "bool", {})])
     kompilieren(bp)
     print(TAG, "Designer:", len(baum(bp)), "Elemente")
     speichern()
@@ -181,6 +205,7 @@ F_ANWENDEN = f"""(fn FensterAnwenden ()
 
 F_WECHSEL = f"""(fn FensterWechsel (Feld Art Richtung)
   ; ‹ › : Index im Feld mit Umlauf über die Zeilenzahl der Art
+  ({VD}SetGeaendert true)
   (if {OK(AC)}
     (bind n (Class|ACAshFigur|AnzahlVon :self {AC} :Art Art))
     (if (> n 0)
@@ -196,6 +221,7 @@ F_REITER = f"""(fn FensterReiter (Index)
   {" ".join(f'(Widget|SetVisibility ({VP}FRow{i}) (select (== Index {k}) {VIS("SelfHitTestInvisible")} {VIS("Collapsed")}))' for k, rows in enumerate(REITER) for i in rows)})"""
 
 F_ZUFALL = f"""(fn FensterZufall ()
+  ({VD}SetGeaendert true)
   (if {OK(AC)}
     (bind c (Class|ACAshFigur|FigurZufall :self {AC}))
     ({VD}SetCode c)
@@ -233,6 +259,7 @@ F_SCHLIESSEN = f"""(fn FensterSchliessen ()
   (if {OK("(Variables|Default|GetKamera)")}
     (Game|Player|SetViewTargetwithBlend :self (Game|GetPlayerController 0) :NewViewTarget (Variables|Default|GetAlteSicht) :BlendTime 0.6 :BlendFunc "VTBlend_Cubic" :BlendExp 2.0 :bLockOutgoing false)
     (Actor|DestroyActor (Variables|Default|GetKamera)))
+  (CallFunction|FensterLager :An true)
   (Widget|RemoveFromParent self))"""
 
 F_FERTIG = f"""(fn FensterFertig ()
@@ -240,14 +267,33 @@ F_FERTIG = f"""(fn FensterFertig ()
   (CallFunction|FensterSchliessen))"""
 
 F_ZURUECK = f"""(fn FensterZurueck ()
-  ; Änderungen verwerfen: Stand beim Öffnen zurück auf die Figur (Rückfrage „Discard changes?“ folgt)
+  ; Back/Esc: ohne Änderung sofort zu; mit Änderung Rückfrage „Discard changes?“ (Entwurf §1)
+  (if ({VD}GetGeaendert)
+    (Widget|SetVisibility ({VP}Frage) {VIS("Visible")})
+    (else
+      (CallFunction|FensterVerwerfen))))"""
+
+F_VERWERFEN = f"""(fn FensterVerwerfen ()
+  ; Stand beim Öffnen zurück auf die Figur, dann schließen
   ({VD}SetCode ({VD}GetCodeAlt))
   (CallFunction|FensterAnwenden)
   (CallFunction|FensterSchliessen))"""
 
+LAGER_C = '"/Game/Ash/UI/Menus/WBP_AshLager.WBP_AshLager_C"'
+F_LAGER = f"""(fn FensterLager (An)
+  ; Lager-Band während des Creators ausblenden (Entwurf: das Band wechselt den Inhalt – hier Ausblenden statt Umbau)
+  (bind lager (Widget|GetAllWidgetsOfClass {LAGER_C}))
+  (for l lager
+    (Widget|SetVisibility l (select An {VIS("SelfHitTestInvisible")} {VIS("Collapsed")}))))"""
+
 F_KEY = f"""(fn OnKeyDown (MyGeometry InKeyEvent)
   (switch Utilities|FlowControl|Switch|SwitchonEUINavigationAction (Input|KeyEvent|GetKeyEventNavigationAction InKeyEvent)
-    (:Back (CallFunction|FensterZurueck) (return (Widget|EventReply|Handled)))
+    (:Back
+      (if (Widget|IsVisible ({VP}Frage))
+        (Widget|SetVisibility ({VP}Frage) {VIS("Collapsed")})
+        (else
+          (CallFunction|FensterZurueck)))
+      (return (Widget|EventReply|Handled)))
     (:Accept (return (Widget|EventReply|Unhandled)))
     (:Invalid (return (Widget|EventReply|Unhandled)))))"""
 
@@ -258,7 +304,8 @@ for i in range(18):
 for k in range(3):
     EVENTS.append((f"GetReiter{k}", f"KlickReiter{k}", f"(CallFunction|FensterReiter :Index {k})"))
 EVENTS += [("GetKnopfZufall", "KlickZufall", "(CallFunction|FensterZufall)"), ("GetKnopfGesicht", "KlickGesicht", f"(CallFunction|FensterGesicht :An (not ({VD}GetGesichtAn)))"),
-           ("GetKnopfFertig", "KlickFertig", "(CallFunction|FensterFertig)"), ("GetKnopfZurueck", "KlickZurueck", "(CallFunction|FensterZurueck)")]
+           ("GetKnopfFertig", "KlickFertig", "(CallFunction|FensterFertig)"), ("GetKnopfZurueck", "KlickZurueck", "(CallFunction|FensterZurueck)"),
+           ("GetKnopfVerwerfen", "KlickVerwerfen", "(CallFunction|FensterVerwerfen)"), ("GetKnopfWeiter", "KlickWeiter", f'(Widget|SetVisibility ({VP}Frage) {VIS("Collapsed")})')]
 
 EG = f"""(event UserInterface|EventConstruct
   ({VD}SetLobby (Utilities|Array|Get(acopy) (Widget|GetAllWidgetsOfClass "{LOBBY}.W_LobbyMenu_C") 0))
@@ -271,6 +318,8 @@ EG = f"""(event UserInterface|EventConstruct
   (CallFunction|FensterAnwenden)
   (CallFunction|FensterReiter :Index 0)
   (CallFunction|FensterGesicht :An false)
+  (CallFunction|FensterLager :An false)
+  ({VD}SetGeaendert false)
   {" ".join(f"(Button|Event|BindEventtoOnClicked :self ({VP}{g[3:]}))" for g, _, _ in EVENTS)}
   (Widget|SetKeyboardFocus self))
 
@@ -279,8 +328,8 @@ EG = f"""(event UserInterface|EventConstruct
 if ABSCHNITT_U6 in ("logik", "alles"):
     b = unreal.load_asset(P_PICK)
     bt_dsl.ensure_vars(b, [("Kamera", unreal.CameraActor.static_class(), {}), ("AlteSicht", unreal.Actor.static_class(), {})])   # Bühne u6.6
-    for g_alt in BT.list_graphs(b):                      # erst alle Fenster-Graphen leeren: ein kaputter Rest (z. B. Spawn ohne Transform) lässt sonst jede Kompilierung scheitern
-        if g_alt.get_name().startswith("Fenster"):
+    for g_alt in BT.list_graphs(b):                      # erst alle Fenster-Graphen UND den EventGraph leeren: ein kaputter Rest (Spawn ohne Transform, verwaiste
+        if g_alt.get_name().startswith("Fenster") or g_alt.get_name() in ("EventGraph", "OnKeyDown"):   # Bind-Event-Knoten) lässt sonst jede Kompilierung scheitern
             leeren(g_alt)
     BT.compile_blueprint(b, True)
     for alt_g in ("PodFinden", "FigurHolen", "Anzeigen", "Anwenden", "Wechsel", "ReiterZeigen", "Zufall", "Gesicht", "Fertig", "Zurueck"):   # Namen vor 02:10 (Kollisionen)
@@ -297,9 +346,11 @@ if ABSCHNITT_U6 in ("logik", "alles"):
             ("FensterReiter", [("Index", "int")], F_REITER, ("FRow15", "Reiter2Text")),
             ("FensterZufall", [], F_ZUFALL, ("FigurZufall",)),
             ("FensterGesicht", [("An", "bool")], F_GESICHT, ("fig.full", "SetViewTarget", "FindLook")),
+            ("FensterLager", [("An", "bool")], F_LAGER, ("WBP_AshLager",)),
             ("FensterSchliessen", [], F_SCHLIESSEN, ("RemoveFromParent", "DestroyActor")),
+            ("FensterVerwerfen", [], F_VERWERFEN, ("GetCodeAlt",)),
             ("FensterFertig", [], F_FERTIG, ("FensterSchliessen",)),
-            ("FensterZurueck", [], F_ZURUECK, ("GetCodeAlt",))):
+            ("FensterZurueck", [], F_ZURUECK, ("GetGeaendert",))):
         bt_dsl.write_fn(b, name, params, code, muss=muss)
         print(TAG, "Funktion", name)
     eg = BT.get_graph(b, "EventGraph")

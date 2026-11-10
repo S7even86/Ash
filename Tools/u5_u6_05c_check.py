@@ -177,11 +177,32 @@ def innen(dt):
         return                                               # Fensterkopie braucht ~1 s; erst danach Back (sonst zeigt das Bild die Rückblende)
     elif st["phase"] == "zurueck" and st["t"] - st["ts"] > 0.5:
         f = widgets(w, PICK)[0]
-        f.call_method("FensterZurueck")
+        lager = widgets(w, LAGER)
+        if lager and lager[0].is_visible():
+            st["errs"].append("Lager-Band während des Creators sichtbar")
+        f.call_method("FensterZurueck")                          # nach Änderungen → Rückfrage „Discard changes?“ (u6.7)
+        st["phase"], st["ts"] = "frage", st["t"]
+    elif st["phase"] == "frage" and st["t"] - st["ts"] > 0.8:
+        f = widgets(w, PICK)
+        if not f:
+            st["errs"].append("Band nach Back ohne Rückfrage geschlossen (Geaendert war gesetzt)")
+            st["phase"], st["ts"] = "schluss", st["t"]
+            return
+        frage = f[0].get_editor_property("Frage")
+        if not frage or not frage.is_visible():
+            st["errs"].append("Rückfrage nach Back nicht sichtbar")
+        schuss(w, "frage")
+        st["phase"], st["ts"] = "verwerfen", st["t"]
+    elif st["phase"] == "verwerfen" and st["t"] - st["ts"] > 2.0:
+        widgets(w, PICK)[0].call_method("FensterVerwerfen")
         st["phase"], st["ts"] = "zu", st["t"]
-    elif st["phase"] == "zu" and st["t"] - st["ts"] > 1.0:
+    elif st["phase"] == "zu" and st["t"] - st["ts"] > 1.5:
         if widgets(w, PICK):
-            st["errs"].append("Band nach Back noch offen")
+            st["errs"].append("Band nach Verwerfen noch offen")
+        lager = widgets(w, LAGER)
+        if not lager or not lager[0].is_visible():
+            st["errs"].append("Lager-Band nach dem Schließen nicht wieder sichtbar")
+        ac = None
         st["phase"], st["ts"] = "schluss", st["t"]
     elif st["phase"] == "schluss" and st["t"] - st["ts"] > 1.0:
         print(f"{TAG} " + ("PASSED" if not st["errs"] else "FAILED: " + " | ".join(st["errs"])))
@@ -189,6 +210,11 @@ def innen(dt):
         les.editor_request_end_play()
 
 
+# Vor dem Play: das Band muss kompilieren, sonst hält ein modaler Dialog „Blueprint Asset Compilation Error“ den Editor an (10.11. 02:31)
+_bp = unreal.load_asset("/Game/Ash/UI/Lobby/WBP_AshCharacterPick")
+unreal.BlueprintEditorLibrary.compile_blueprint(_bp)
+if "ERROR" in str(_bp.get_editor_property("status")).upper():
+    raise RuntimeError(f"{TAG}: WBP_AshCharacterPick kompiliert nicht ({_bp.get_editor_property('status')}) – kein Play")
 les.editor_request_begin_play()
 h = unreal.register_slate_post_tick_callback(tick)
 print(f"{TAG} gestartet")
