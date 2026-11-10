@@ -34,8 +34,9 @@ START = time.time()
 
 
 def welt():
+    # Gast-Welt (letztes Play-Fenster „Client 1“): der Host läuft im Editor-Viewport ohne eigenes Fenster; beim Gast legt LagerPruefen das Lager selbst an
     ws = unreal.EditorLevelLibrary.get_pie_worlds(False)
-    return ws[0] if ws else None
+    return ws[-1] if ws else None
 
 
 def widgets(w, cls):
@@ -44,7 +45,12 @@ def widgets(w, cls):
 
 
 def schuss(w, name):
-    unreal.SystemLibrary.execute_console_command(w, "Shot showui")   # HighResShot nimmt die Oberfläche nicht mit (10.11.)
+    # HighResShot und „Shot showui“ nehmen im Play-Fenster keine Oberfläche mit (10.11.) → Windows-Bild des PIE-Fensters über pie_fenster_bild.ps1
+    import subprocess
+    ziel = f"{QA}/u6_05_{name}.png"
+    subprocess.Popen(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-File", "G:/Game/Tools/pie_fenster_bild.ps1", ziel, "NetMode"],   # einziges Play-Fenster: Client 1 (Gast-Welt)
+                     creationflags=0x08000000)   # nicht warten (Editor-Thread), keine Konsole; Bild liegt nach ~1 s unter QA
+    print(f"{TAG} Bild {name} angestoßen -> {ziel}")
     st["shots"].append(name)
 
 
@@ -111,7 +117,9 @@ def innen(dt):
         st["phase"], st["ts"] = "oeffnen", st["t"]
     elif st["phase"] == "oeffnen" and st["t"] - st["ts"] > 0.5:
         lager = widgets(w, LAGER)[0]
-        for _ in range(4):                       # Auswahl ist nicht von außen setzbar → viermal Schritt(+1): 0 → 4 = Appearance
+        for _ in range(8):                       # Auswahl ist nicht von außen setzbar → Schritt(+1), bis 4 = Appearance (Gast überspringt 0 und 3)
+            if lager.get_editor_property("Auswahl") == 4:
+                break
             lager.call_method("Schritt", args=(1,))
         print(f"{TAG} Lager-Auswahl jetzt {lager.get_editor_property('Auswahl')}")
         lager.call_method("Bestaetigen")
@@ -163,10 +171,6 @@ def innen(dt):
             st["errs"].append("Band nach Back noch offen")
         st["phase"], st["ts"] = "schluss", st["t"]
     elif st["phase"] == "schluss" and st["t"] - st["ts"] > 1.0:
-        dateien = sorted((f for f in glob.glob(f"{SHOTS}/ScreenShot*.png") if os.path.getmtime(f) > START), key=os.path.getmtime)[-len(st["shots"]):]
-        for f, n in zip(dateien, st["shots"]):
-            shutil.copy2(f, f"{QA}/u6_05_{n}.png")
-            print(f"{TAG} Bild {QA}/u6_05_{n}.png")
         print(f"{TAG} " + ("PASSED" if not st["errs"] else "FAILED: " + " | ".join(st["errs"])))
         st["phase"] = "ende"
         les.editor_request_end_play()
