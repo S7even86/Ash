@@ -56,12 +56,11 @@ def pfeil(bp, name, parent, zeichen):
 if ABSCHNITT_U6 in ("designer", "alles"):
     bp = P_PICK
     neues_wbp(bp)
-    for alt_name in ("Titel", "FRow0", "FLabelBox0", "FLabel0", "FPrev0", "FPrevText0", "FVal0", "FNext0", "FNextText0"):   # Probe 5a aufräumen
-        w = w_(bp, alt_name)
-        if w and alt_name in ("Titel", "FRow0"):
-            reg("RemoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{alt_name}"))
     root = w_(bp, "Root")
-    if root and root.get_class().get_name() == "VerticalBox":
+    if root and root.get_class().get_name() == "VerticalBox":                     # nur die alte Probe 5a aufräumen (Titel/FRow0 hingen an Root)
+        for alt_name in ("Titel", "FRow0"):
+            if w_(bp, alt_name):
+                reg("RemoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{alt_name}"))
         reg("RemoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.Root"))
     add(bp, C["Overlay"], "Wurzel")
     kasten = add(bp, C["Border"], "Kasten", "Wurzel")
@@ -134,6 +133,9 @@ if ABSCHNITT_U6 in ("designer", "alles"):
     alle_var = ["Titel", "SpielerName", "Zeilen", "Knoepfe", "Frage", "KnopfVerwerfen", "KnopfWeiter"] + [f"Reiter{k}" for k in range(3)] + [f"Reiter{k}Text" for k in range(3)] + \
         [f"FRow{i}" for i in range(18)] + [f"FVal{i}" for i in range(18)] + [f"FPrev{i}" for i in range(18)] + [f"FNext{i}" for i in range(18)] + \
         [n for n, _, _ in KNOEPFE] + [n + "Text" for n, _, _ in KNOEPFE]
+    # Reihenfolge sichern (ein früherer Lauf hängte Titel und Head-Zeile ans Ende): Titel oben im Inhalt, FRow0 oben in den Zeilen
+    for kind, eltern in (("Titel", "Inhalt"), ("FRow0", "Zeilen")):
+        reg("MoveWidget", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{kind}"), newParent=ref(f"{bp_pfad(bp)}:WidgetTree.{eltern}"), childIndex=0)
     antwort = reg("GetWidgets", widgetBlueprint=ref(bp_pfad(bp)))
     if isinstance(antwort, dict):
         antwort = antwort.get("widgets") or antwort.get("returnValue", {}).get("widgets") or []
