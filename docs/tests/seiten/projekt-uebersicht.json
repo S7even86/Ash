@@ -1,6 +1,6 @@
 {
- "datum": "2026-11-09",
- "aktuell": "Fenster im Stil A3 fertig (Handtest bestanden). U4b Menüs wartet auf den Handtest. Als Nächstes die Probe der harten Teile; daneben eigene Runden für die drei Truhen aus dem alten Ash und die restliche Übersetzung.",
+ "datum": "2026-11-10",
+ "aktuell": "U5 Figur läuft (MetaHuman, Ich-Sicht und Creator-Kern gebaut, Kleidung offen). U4b Menüs wartet auf den Handtest. Neu: Charakter und Welt getrennt speichern (mehrere Charaktere, erst Charakter, dann Welt); UMPS-Speichern wird gerade ausgelesen, danach gemeinsame Planung.",
  "kapitel": [
   {
    "nr": "1",
@@ -44,42 +44,42 @@
   },
   {
    "nr": "9",
-   "name": "U3b Teil 1 Bauen",
-   "stand": "offen"
+   "name": "U5 Figur (MetaHuman)",
+   "stand": "laeuft"
   },
   {
    "nr": "10",
-   "name": "U6a Welt ohne Ställe",
+   "name": "Schaden und Ash-Nahkampf",
    "stand": "offen"
   },
   {
    "nr": "11",
-   "name": "Tester-Karte füllen",
+   "name": "U3b Teil 1 Bauen",
    "stand": "offen"
   },
   {
    "nr": "12",
-   "name": "M1 Ash-Schleife",
+   "name": "U6a Welt ohne Ställe",
    "stand": "offen"
   },
   {
    "nr": "13",
-   "name": "U3b Teil 2 Sonderformen",
+   "name": "Tester-Karte füllen",
    "stand": "offen"
   },
   {
    "nr": "14",
-   "name": "U5 Figur",
+   "name": "M1 Ash-Schleife",
    "stand": "offen"
   },
   {
    "nr": "15",
-   "name": "U6b Tiefe",
+   "name": "U3b Teil 2 Sonderformen",
    "stand": "offen"
   },
   {
    "nr": "16",
-   "name": "Schaden und Ash-Nahkampf (im Entwurf Schritt 11)",
+   "name": "U6b Tiefe",
    "stand": "offen"
   },
   {
@@ -90,14 +90,24 @@
  ],
  "entscheiden": [
   {
-   "id": "2026-11-08-2300-1",
-   "text": "Klettern und Überspringen (altes Kapitel 9)",
-   "grund": "Steht in keinem U-Kapitel und nicht in Phase 2. Einplanen oder nach Bedarf später?"
+   "id": "2026-11-10-1415-1",
+   "text": "M0-Einträge unter „Läuft gerade“ (M0 Koop spielbar, M0 Prüfpunkte später, Koop über Steam)",
+   "grund": "M0 ist seit 05.11. gebaut; vermutlich gehören sie nach „Fertig“ bzw. „Wartet auf S7even“ (Steam-Test mit Freund)."
   },
   {
-   "id": "2026-11-08-2300-2",
-   "text": "Zuordnung der alten ESRPG-Kapitel 1–17 in ROADMAP.md",
-   "grund": "Lesart des Roadmap-Chats, von S7even noch nicht einzeln bestätigt."
+   "id": "2026-11-10-1415-2",
+   "text": "U4b Menüs steht doppelt (Läuft gerade und Wartet auf S7even)",
+   "grund": "Gebaut 09.11., wartet nur auf den Handtest; der Eintrag unter „Läuft gerade“ ist vermutlich überholt."
+  },
+  {
+   "id": "2026-11-10-1415-3",
+   "text": "Oberfläche: Stil-Runde 1 (08.11.) unter „Läuft gerade“",
+   "grund": "Der Stil A3 ist entschieden und gebaut (Kapitel 7 fertig); vermutlich erledigt."
+  },
+  {
+   "id": "2026-11-10-1415-4",
+   "text": "Kapitel 8 „Probe der harten Teile“ steht noch offen vor U5",
+   "grund": "U5 läuft schon und deckt Kleidung am MetaHuman ab; Nahkampf-Probe und GASP-Puppe sind noch nicht gemacht. Streichen, in U5/Kapitel 10 aufgehen lassen oder bleibt?"
   }
  ],
  "handtests": [
@@ -118,9 +128,10 @@
   }
  ],
  "geaendert": [
-  "Kapitel 7 „Fenster im Stil A3“ fertig: Handtest 09.11. bestanden (26 von 29 passt, 3 später).",
-  "STAND: 33 zu lange Einträge auf eine Zeile gekürzt, Einzelheiten in den Kapitel-Berichten bzw. archiv/stand-fertig.md.",
-  "STAND „Aktuelles Kapitel“ und ROADMAP „Letzte Pflege“ nachgezogen.",
-  "Prüfseiten gelesen: U4a in A3 (29 Urteile), U4b (noch keine Urteile), alte U4a-Seite (nichts Neues seit 06.11.); übrige Seiten nicht einzeln gelesen."
+  "Abgleich-Skript repariert: Es übersah alle Commits des Tags nach der Pflege (git --since ohne Uhrzeit). Ursache für veraltete Übersichten.",
+  "STAND: 12 überlange Einträge gekürzt (größter 25 000 Zeichen), Einzelheiten im U5-Plan, in der Bewegungs-Sichtung und im Archiv; U4a in A3 und Bewegungs-Sichtung nach „Fertig“; „Aktuelles Kapitel“ auf U5.",
+  "ROADMAP: U5-Stand, Bewegungs-Entscheidung (GASP als Grundart) und das neue Thema Charakter-Welt-Trennung nachgetragen.",
+  "Antworten der Übersichtsseite umgesetzt: Klettern und Überspringen „bleibt“ (in STAND vermerkt); ESRPG-Zuordnung „bleibt“ (steht nur in ROADMAP, unverändert).",
+  "Prüfseiten nicht einzeln gelesen (U4b-Seite: keine Urteile gefunden). Selbst prüfen."
  ]
 }

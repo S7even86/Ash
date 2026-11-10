@@ -12,7 +12,7 @@ Etappe 2  Slice bauen         ──►  Freundes-Test, Tag slice-01
 Etappe 3  Nach dem Slice      ──►  Hauptspiel Kapitel 1, danach Ausbau und Release auf Steam
 ```
 
-- **Wo wir stehen (09.11.):** Etappe 1, M0 erreicht, Spiel-Fenster, Menüs und Fenster im Stil A3 fertig. Als Nächstes: Probe der harten Teile, dann zuerst der MetaHuman (U5 Figur) und die Funktionen (Schaden, Nahkampf, Bewegung mit GASP), erst danach Bauen und Welt (S7even 09.11.).
+- **Wo wir stehen (10.11.):** Etappe 1, M0 erreicht, Spiel-Fenster und Fenster im Stil A3 fertig, Menüs gebaut (Handtest offen). U5 Figur läuft. Danach die Funktionen (Schaden, Nahkampf, Bewegung mit GASP), erst dann Bauen und Welt (S7even 09.11.). Neu im Gespräch: Charakter und Welt getrennt speichern (siehe unter der Tabelle).
 - **Regel:** Ein Kapitel baut, kein neues ohne Handtest des vorigen ([Entscheidung 0010](decisions/0010-arbeitsweise-kapitel.md)).
 
 **Begriffe**
@@ -41,8 +41,8 @@ Genaue Begründungen, Abhängigkeiten und Aufwand: [Entwurf Roadmap spielbar](su
 | 6 | U4b Menüs | Hauptmenü, Lobby „Lager vor dem Aufbruch“, Pause im Ash-Stil | gebaut (09.11., mit Klängen, Prüfung 52/52), Handtest offen (22 Punkte) | [Bericht](analysis/2026-11-08-u4b-bericht.md) |
 | 7 | Fenster im Stil A3 nachziehen | Spiel-Fenster mit Rahmen, Ecken und Titeln wie die Menüs | **fertig** 09.11., Handtest bestanden (26/29 passt, Rest später) | [Bericht](analysis/2026-11-09-u4a-a3-bericht.md) |
 | 8 | Probe der harten Teile | Beleg, dass der Ash-Nahkampf und die Kleidung am MetaHuman auf UMPS laufen; Schätzung für GASP | offen, höchstens 2 Bautage; Schrittliste GASP-Puppe in Vorbereitung (Chat „Packs“, 09.11.) | [Übergabe](analysis/2026-11-08-uebergabe-probe-harte-teile.md) |
-| 9 | U5 Figur (MetaHuman) | Ash-Figur mit Charaktererstellung und Kleidung | läuft seit 09.11. abends (Überwacher-Chat U5, Bau-Chat „metahuman“): u1–u3 Figur und Vorlagen wie im alten Ash, u5 Kleidung, u6 Creator mit Oberfläche, u7 Handtest; Regel 0010 für U5 ausgesetzt | [Plan](superpowers/plans/2026-11-05-u5-figur.md) |
-| 10 | Schaden und Ash-Nahkampf (im Entwurf Schritt 11) | Kombo, Block, Parade, Hinrichtung, Waffenwerte aus einer Tabelle; Bewegung mit GASP | offen; vorgezogen direkt nach U5 (S7even 09.11.) | [Entwurf Schaden](superpowers/specs/2026-11-02-schaden-eine-stelle-design.md), Bewegungs-Sichtung 09.11. [Bericht](analysis/2026-11-09-bewegung-metahuman-vergleich.md) (Empfehlung: GASP-Fortbewegung + AAMS-Klettern + Ash-Kampf, 9–12 Bautage) |
+| 9 | U5 Figur (MetaHuman) | Ash-Figur mit Charaktererstellung und Kleidung | läuft seit 09.11. abends: u1–u4 (Figur, Vorlagen, Ich-Sicht) und Creator-Kern u6.1–u6.4 gebaut und abgenommen, Kleidung erst als Mechanik (ein Stück); offen übrige Kleidung, Koop-Haare, u7 Handtest; Regel 0010 für U5 ausgesetzt | [Plan](superpowers/plans/2026-11-05-u5-figur.md) |
+| 10 | Schaden und Ash-Nahkampf (im Entwurf Schritt 11) | Kombo, Block, Parade, Hinrichtung, Waffenwerte aus einer Tabelle; Bewegung mit GASP | offen; vorgezogen direkt nach U5 (S7even 09.11.); Bewegung: eine Grundart GASP, dann je Bewegungsart tauschen (S7even 10.11.) | [Entwurf Schaden](superpowers/specs/2026-11-02-schaden-eine-stelle-design.md), Bewegungs-Sichtung 09.11. [Bericht](analysis/2026-11-09-bewegung-metahuman-vergleich.md) (Empfehlung: GASP-Fortbewegung + AAMS-Klettern + Ash-Kampf, 9–12 Bautage) |
 | 11 | U3b Teil 1 Bauen | Häuser aus Ash-Teilen, Fahne, alle Platzierbaren | offen | [Schritte](superpowers/plans/2026-11-05-u3b-bauen-schritte.md) |
 | 12 | U6a Welt ohne Ställe | jeder Rohstoff hat eine Quelle: Holzarten, Felsen, Tierbeute, Pflanzen, Brennstoff | offen | [Schritte](superpowers/plans/2026-11-05-u6a-schritte.md) |
 | 13 | Tester-Karte füllen | Beute, Pflanzen, Tiere und Gegner auf `L_AshWorld`; sie erscheinen nur in Spielernähe | offen | Entwurf §5 |
@@ -50,6 +50,8 @@ Genaue Begründungen, Abhängigkeiten und Aufwand: [Entwurf Roadmap spielbar](su
 | 15 | U3b Teil 2 Sonderformen | Dachschrägen, Ecken und die übrigen 61 Bauteile | offen | [Schritte](superpowers/plans/2026-11-05-u3b-bauen-schritte.md) |
 | 16 | U6b Tiefe | Verderben, Baupläne, Stationsstufen, Pfeilarten, Ställe mit Schaf | offen | [Plan](superpowers/plans/2026-11-05-u6-ash-eigenes.md) |
 | 17 | **M2 Gleichstand** | gepacktes Spiel, erster Koop über Steam, danach Weitergabe an die Tester | offen; rund 31–37 Bautage nach Start von M0 | [Plan Tester-Build](superpowers/plans/2026-11-05-tester-build.md) |
+
+**Neu im Gespräch (10.11.): Charakter und Welt getrennt speichern.** Mehrere Charaktere je Spieler, erst Charakter, dann Welt; Welt auf Host oder später Server; Quests getrennt in Welt und persönlich; 10 Sicherungen je Welt und Charakter. Vorbild Enshrouded. Betrifft U4b (Charakterwahl, Weltwahl) und das UMPS-Speichern. Platz in der Reihenfolge wird mit S7even geplant. [Entwurf](superpowers/specs/2026-11-10-charakter-welt-trennung-design.md)
 
 **Was aus den alten Kapiteln 1–17 vor UMPS wird** (Lesart vom 08.11., von S7even noch nicht einzeln bestätigt; alte Tabelle im [Archiv](archiv/2026-11-08-roadmap-esrpg-kapitel.md)):
 - **Steckt in Etappe 1:**
@@ -126,7 +128,6 @@ Ziel des ganzen Spiels: eine Hauptstory von etwa 40 bis 70 Stunden, dazu Sandbox
 
 ## Letzte Pflege
 
+- 10.11.2026: U5-Stand nachgetragen, Bewegungs-Entscheidung (GASP als Grundart) bei Kapitel 10, Charakter-Welt-Trennung als neues Thema vermerkt; STAND entschlackt (12 lange Einträge in U5-Plan, Bewegungs-Sichtung, Archiv); Abgleich-Skript zählt jetzt auch Commits des Pflegetags.
 - 09.11.2026 abends (S7even): Reihenfolge geändert – nach der Probe der harten Teile zuerst U5 Figur (MetaHuman) und Schaden/Nahkampf mit GASP (jetzt 9 und 10), danach Bauen und Welt.
 - 09.11.2026: Kapitel 7 (Fenster im Stil A3) fertig, Handtest bestanden; U4b wartet auf Handtest; nach S7even zwei eigene Runden vor Kapitel 8 möglich: Kisten (drei Truhen aus dem alten Ash) und Übersetzung; STAND gekürzt (33 lange Einträge in Berichte/Archiv).
-- 08.11.2026 spät: verständlicher gefasst (S7even): drei Etappen mit Bild „Auf einen Blick“, Begriffe erklärt, je Kapitel „Was danach geht“, Kapitel durchnummeriert (Etappe 1: 1–17, Slice S1–S9, danach P1.1–P1.11), Fenster A3 und Probe der harten Teile eingereiht; Klettern und Überspringen als S3 in den Slice (S7even).
-- 08.11.2026: Phase 1 auf den UMPS-Weg umgestellt (U-Schritte mit Stand, Verweis auf Entwurf Roadmap spielbar), alte ESRPG-Kapitel und Slice-Pakete ins Archiv, Zuordnung der alten Kapitel ergänzt, ESRPG-Abbau gestrichen.

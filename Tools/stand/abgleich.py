@@ -129,7 +129,7 @@ def _entschluessle(roh):
 def commits_seit(datum, cwd=ROOT):
     """Liste [kurz-hash, datum, betreff] oder None, wenn Git nicht lesbar ist."""
     try:
-        r = subprocess.run(["git", "log", f"--since={datum.isoformat()}", "--format=%h%x09%ad%x09%s",
+        r = subprocess.run(["git", "log", f"--since={datum.isoformat()} 00:00", "--format=%h%x09%ad%x09%s",
                             "--date=short"], cwd=cwd, capture_output=True, check=True)
     except (OSError, subprocess.CalledProcessError):
         return None
