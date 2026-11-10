@@ -17,6 +17,9 @@ Das Hauptmenü führt mit wenigen Klicks dorthin, wo der Spieler hinwill, auch m
   - Characters: im Bild nur der eine Charakter, mit schönem Hintergrund.
   - Appearance: Editor ähnlich dem alten Ash, aber im neuen Stil. Die Figur steht allein, der Blick liegt auf ihr.
   - New World: etwas kleiner und übersichtlicher.
+- Zweite Runde (10.11. abends, Fassung 6): Hauptmenü, Worlds, New World, Backups, Join Co-op und Characters „Passt“. Die Regel dazu: Groß und hell ist nur, was man anklicken kann, dazu die Überschriften. Klein und grau ist alles, was nur Zusatzinfo ist (S7even zum Hauptmenü: „Runa – Ashen Vale kleiner. Das meinte ich“).
+  - Appearance „Ändern“: Im Editor steht der Charakter separat auf einer eigenen Karte, nicht im Lager.
+  - Lager „Ändern“: „Diese kann man schön machen.“ Die Szene soll schön gestaltet werden; was genau, ist noch zu klären (Frage 11).
 - Folge für den Bau: Die gebauten Menüs tragen die Pixelwerte der Vorgabe als Punkt ein und sind damit ein Drittel größer. Die neuen Seiten nehmen für Nebentexte die Pixelwerte (Unterzeile 12–13, Wertzeilen 13–14, Zeile unter dem Namen 15) und für Überschriften größere Werte (Fenstertitel 24, Name im Fenster 38). Ob die schon gebauten Menüs nachgezogen werden, ist offen (Frage 10).
 
 ## Lösung
@@ -51,7 +54,7 @@ Hauptmenü                  (unten rechts: der gewählte Charakter)
 | Backups | Spielstände-Seite | zehn automatische, benannte golden; „World only“ und „World and character“ |
 | Join Co-op | gebaute Koop-Seite (`WBP_AshCoop`, `WBP_AshWorldRow`) | Reise-Regel je Zeile; rechts, was mitkommt und was zurückbleibt |
 | Characters | Spielstände-Seite | Liste der Charakter-Dateien; rechts Figur, Können, Ausrüstung |
-| Appearance | gebautes Fenster `WBP_AshCharacterPick` | Namensfeld statt Steam-Name (falls entschieden); Aufruf aus Characters statt aus dem Lager |
+| Appearance | gebautes Fenster `WBP_AshCharacterPick`, Fenster im Goldrahmen rechts | eigene Karte nur für den Editor, Figur allein links der Mitte im Licht; Namensfeld statt Steam-Name (falls entschieden); Aufruf aus Characters statt aus dem Lager |
 | Lager | gebautes Lager | Eintrag Appearance entfällt |
 
 Bauweise: Abschnitte in `Tools/u4b_menue.py` bzw. Folgeskript nach dem Muster von `Tools/u5_u6_05_fenster.py`, Bausteine `WBP_AshWindowFrame`, `WBP_AshMenuItem`, Hilfsfunktionen `knopf`, `wert_zeile`, `rahmen_um`. Neue Seiten mit der mittigen 16:9-Fläche (`Mitte169`), ohne Tasten-Kästchen, Texte über `ST_AshUI`.
@@ -73,6 +76,8 @@ Vorschlag, noch nicht bestätigt: Das Lager erscheint nur, wenn die Welt für an
 6. Mittlere Reise-Stufe vorgewählt, auch bei „Nobody“?
 7. „World only“ beim Zurückholen sichtbar lassen (kann Gegenstände verdoppeln)?
 8. Lager nur bei offener Welt?
+11. Lager: Was heißt „schön machen“ (Kulisse, Licht, Aufstellung der Figuren, Feuer)?
+12. Eigene Karte für den Editor: welche Kulisse (z. B. Siegelwand, Feuerstelle bei Nacht, neutraler Raum)?
 10. Sollen die schon gebauten Menüs (Hauptmenü-Band, Spielstände, Koop, Lager) dieselben kleineren Nebentexte bekommen?
 9. Continue, wenn die letzte Welt einem Freund gehört, der nicht online ist: grau mit Grund und Rückfall auf die letzte eigene Welt (Vorschlag).
 
