@@ -9,8 +9,10 @@ csv.field_size_limit(10**8)
 TAG = "ASH-U3EIN"
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor(): raise RuntimeError(f"{TAG}: Play läuft")
 assert unreal.Paths.get_project_file_path().endswith("ASH/Ash.uproject"), unreal.Paths.get_project_file_path()
-VORHER, NEU, P = "H:/ASH/Saved/u3/vorher", "H:/ASH/Saved/u3/neu", "/Game/Ash/Core/Data/Inventory/"
-EINGESPIELT = "H:/ASH/Saved/u3/eingespielt"
+ORDNER = sys.argv[1] if len(sys.argv) > 1 and re.fullmatch(r"u\d+[a-z]?", sys.argv[1]) else "u3"   # Ordner-Parameter (u5.3, 10.11.): Saved/<ordner>/vorher|neu|eingespielt
+if ORDNER != "u3": sys.argv = [sys.argv[0]] + sys.argv[2:]
+VORHER, NEU, P = f"H:/ASH/Saved/{ORDNER}/vorher", f"H:/ASH/Saved/{ORDNER}/neu", "/Game/Ash/Core/Data/Inventory/"
+EINGESPIELT = f"H:/ASH/Saved/{ORDNER}/eingespielt"
 LIB, EAL = unreal.DataTableFunctionLibrary, unreal.EditorAssetLibrary
 STRUCT = "/Game/Ash/Core/Structs/S_CraftingRequiement"
 
