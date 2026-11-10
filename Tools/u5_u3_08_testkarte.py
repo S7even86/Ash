@@ -75,10 +75,10 @@ setzen(eas.spawn_actor_from_class(unreal.TargetPoint, unreal.Vector(mx, my, mz +
 schild("Stand on the mark – the mirror cameras show your face", mx, my + 260, "AshT_14_Spiegel_Schild", hoehe=200, gross=False)
 for name, winkel in (("vorn", -90), ("seitlich", 0), ("hinten", 90)):    # vorn = von −y her, die Figur schaut vom Schild weg (−y)
     w = math.radians(winkel)
-    p = unreal.Vector(mx + 300 * math.cos(w), my + 300 * math.sin(w), mz + 150)          # 10.11. Überwacher: Kopf war oben angeschnitten → tiefer, etwas weiter, Blick auf 1,45 m
-    blick = unreal.MathLibrary.find_look_at_rotation(p, unreal.Vector(mx, my, mz + 145))
+    p = unreal.Vector(mx + 320 * math.cos(w), my + 320 * math.sin(w), mz + 165)          # 10.11. Überwacher: Kopf war oben angeschnitten → Kopfhöhe, Blick waagerecht, 3,2 m
+    blick = unreal.MathLibrary.find_look_at_rotation(p, unreal.Vector(mx, my, mz + 165))  # Scheitel der Figur liegt bei ≈ 1,85 m (Bild 03:56: Kamera 1,50 → Kopf oben raus)
     kam = eas.spawn_actor_from_class(unreal.CameraActor, p, blick)
-    kam.camera_component.set_editor_property("field_of_view", 26.0)                  # ganzer Kopf mit Luft darüber, Kopf etwa ein Drittel der Bildhöhe
+    kam.camera_component.set_editor_property("field_of_view", 30.0)                  # ganzer Kopf mit Luft darüber, Kopf etwa ein Drittel der Bildhöhe
     setzen(kam, f"AshT_14_Kamera_{name}")
 w = math.radians(-45)
 p = unreal.Vector(mx + 220 * math.cos(w), my + 220 * math.sin(w), mz + 260)
