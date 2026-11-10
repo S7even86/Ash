@@ -22,6 +22,7 @@ BILDER = [("u3_08_spiegel_vorn", "Spiegel-Ecke, Kamera vorn: Head 1 mit Buzz Cut
           ("u4_06_axt", "Ich-Sicht mit Stone Hatchet (Punkt 14)"),
           ("u6_05_band", "Lobby: Appearance-Kasten, Kamera auf der eigenen Figur (Punkt 15)"),
           ("u6_05_gesicht", "Lobby: Face-Zoom nach Head ‹ › (Head 2, Punkt 16–17)"),
+          ("u6_05_frage", "Lobby: Rückfrage „Discard changes?“ nach Back (Punkt 18)"),
           ("u5_hemd", "Leinenhemd angelegt, Bruche bleibt (Punkt 20)")]
 PLATZHALTER = []
 
