@@ -115,6 +115,10 @@ Offen: Schritt 6 (Meldung in `ST_AshUI`): Der Versuch, die Tabelle per Python zu
 - [ ] **Commit:** `H:\ASH` „Speicher-Umbau 3: Spieler-Eintrag unter Charakter-ID“.
 
 ### Aufgabe 4: Beitritt (Datei zum Host)
+> **Klarstellungen des Überwachers (10.11. nachts) zu den Fragen aus der [Übergabe](../../analysis/2026-11-10-uebergabe-speicher-umbau.md):**
+> - Es gibt nur **ein** Netzereignis mit Parametern: `SERVERCharakterMelden (CharacterId, CharacterName, SaveNr, PlayerData)` in `AC_AshCharakterClient`. Der Rückweg in Aufgabe 5 braucht kein Ereignis, er läuft über die replizierten Variablen `StandVomHost` und `StandNr` mit RepNotify. Die „drei Ereignisse“ in Aufgabe 1 Schritt 2 sind damit überholt; S7even muss nur dieses eine von Hand anlegen.
+> - Der Platzname eines geparkten Charakters bleibt `<Weltname>_PARK_<CharacterId>`, also mit der Welt vorn. Ein Charakter kann in mehreren Welten geparkt sein.
+> - Zwei-Spieler-Läufe dürfen mit einem eigenen Test-Spielstand laufen, solange S7evens Originale beiseiteliegen und danach per Prüfsumme verglichen werden.
 - [ ] **Schritt 1:** Ereignis `SERVERCharakterMelden (CharacterId, CharacterName, SaveNr, PlayerData)` in `AC_AshCharakterClient`, „Run on Server“, „Reliable“, angelegt auf dem Weg aus Aufgabe 1.
 - [ ] **Schritt 2:** Auf dem Host ruft es `BPC_AshCharakterServer.Eintragen(Controller, CharacterId, SaveNr, PlayerData)`:
   1. Steht die Charakter-ID schon bei einem anderen verbundenen Spieler in `UidZuChar`: ablehnen. Der Spieler bekommt die Meldung „This character is already in this world.“ und wird über `BPI_PlayerController_Disconnect` getrennt.
