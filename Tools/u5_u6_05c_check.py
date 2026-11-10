@@ -47,11 +47,25 @@ def widgets(w, cls):
 def schuss(w, name):
     # HighResShot und „Shot showui“ nehmen im Play-Fenster keine Oberfläche mit (10.11.) → Windows-Bild des PIE-Fensters über pie_fenster_bild.ps1
     import subprocess
-    ziel = f"{QA}/u6_05_{name}.png"
+    ziel = f"{QA}/{'u6_02_' if name.startswith('code_') else 'u6_05_'}{name}.png"
     subprocess.Popen(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-File", "G:/Game/Tools/pie_fenster_bild.ps1", ziel, "NetMode"],   # einziges Play-Fenster: Client 1 (Gast-Welt)
                      creationflags=0x08000000)   # nicht warten (Editor-Thread), keine Konsole; Bild liegt nach ~1 s unter QA
     print(f"{TAG} Bild {name} angestoßen -> {ziel}")
     st["shots"].append(name)
+
+
+def figur_assets(ac):
+    out = {}
+    try:
+        f = ac.get_editor_property("Face")
+        out["face"] = f.get_skeletal_mesh_asset().get_name() if f and f.get_skeletal_mesh_asset() else None
+        for n in ("Hair", "Beard", "Brows"):
+            g = ac.get_editor_property(n)
+            ga = g.get_editor_property("groom_asset") if g else None
+            out[n.lower()] = ga.get_name() if ga else None
+    except Exception as e:  # noqa: BLE001
+        out["fehler"] = str(e)[:80]
+    return out
 
 
 def fval0(fenster):
@@ -172,6 +186,28 @@ def innen(dt):
         st["phase"], st["ts"] = "gesicht_bild", st["t"]
     elif st["phase"] == "gesicht_bild" and st["t"] - st["ts"] > 1.5:
         schuss(w, "gesicht")
+        st["phase"], st["ts"] = "code_a", st["t"]
+    elif st["phase"] == "code_a" and st["t"] - st["ts"] > 2.0:
+        # Wirk-Beleg u6.2 (Überwacher 02:00): zwei Codes direkt am Bauteil anwenden, je Nahbild von vorn
+        ac = widgets(w, PICK)[0].get_editor_property("Figur")
+        ac.call_method("FigurAnwenden", args=([0] * 18,))
+        st["phase"], st["ts"] = "code_a_bild", st["t"]
+    elif st["phase"] == "code_a_bild" and st["t"] - st["ts"] > 2.5:
+        ac = widgets(w, PICK)[0].get_editor_property("Figur")
+        print(f"{TAG} Code A {list(ac.get_editor_property('AshFigurCode'))}: {figur_assets(ac)}")
+        schuss(w, "code_a")
+        st["phase"], st["ts"] = "code_b", st["t"]
+    elif st["phase"] == "code_b" and st["t"] - st["ts"] > 2.0:
+        ac = widgets(w, PICK)[0].get_editor_property("Figur")
+        ac.call_method("FigurAnwenden", args=([1, 3, 5, 4, 3, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1],))   # K2, Haut 4, Haar Layered, Haarfarbe 5, Bart Curly, Alter reif, Schmutz leicht
+        st["phase"], st["ts"] = "code_b_bild", st["t"]
+    elif st["phase"] == "code_b_bild" and st["t"] - st["ts"] > 2.5:
+        ac = widgets(w, PICK)[0].get_editor_property("Figur")
+        za = figur_assets(ac)
+        print(f"{TAG} Code B {list(ac.get_editor_property('AshFigurCode'))}: {za}")
+        if za.get("face") == "SKM_MH_Ash_M_K1_FaceMesh":
+            st["errs"].append("Code B: Gesicht blieb K1")
+        schuss(w, "code_b")
         st["phase"], st["ts"] = "zurueck", st["t"]
     elif st["phase"] == "zurueck" and st["t"] - st["ts"] < 2.5:
         return                                               # Fensterkopie braucht ~1 s; erst danach Back (sonst zeigt das Bild die Rückblende)
