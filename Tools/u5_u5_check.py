@@ -42,7 +42,7 @@ def zustand(ch):
     masken = {}
     if isinstance(mid, unreal.MaterialInstanceDynamic):
         for n in ("AshMask_Body", "AshMask_Legs"):
-            t = mid.k2_get_texture_parameter_value(n)
+            t = mid.get_texture_parameter_value(n)
             masken[n] = t.get_name() if t else None
     else:
         masken["mid"] = mid.get_name() if mid else None
@@ -52,10 +52,21 @@ def zustand(ch):
 
 def anlegen(ch, zeile):
     pc = pcomp(ch)
-    arm = pc.get_editor_property("Player Armor")
-    arm.set_editor_property("Chest Armor", zeile)
-    pc.set_editor_property("Player Armor", arm)
-    pc.call_method("ApplyArmor", args=(arm,))
+    arm = pc.get_editor_property("Player Armor")          # Variable ist nicht von außen setzbar → über das Server-Ereignis (SetWithNotify → OnRep → ApplyArmor)
+    import re
+    txt = arm.export_text()                              # Feldnamen tragen einen GUID-Anhang (ChestArmor_6_…) → über den Export-Text setzen
+    txt2 = re.sub(r'(ChestArmor_[0-9A-F_]+=)"[^"]*"', lambda m: f'{m.group(1)}"{zeile}"', txt)
+    if txt2 == txt:
+        raise RuntimeError(f"ChestArmor im Export nicht gefunden: {txt[:150]}")
+    arm.import_text(txt2)
+    wie = []
+    for name in ("SERVER Apply Armor",):
+        try:
+            pc.call_method(name, args=(arm,))
+            wie.append(name)
+        except Exception as e:  # noqa: BLE001
+            wie.append(f"{name}: {str(e)[:50]}")
+    print(f"{TAG} anlegen {zeile}: {wie} | Player Armor jetzt: {pc.get_editor_property('Player Armor').export_text()[:200]}")
 
 
 def schuss(w, name):
@@ -89,7 +100,10 @@ def innen(dt):
     if st["t0"] is None:
         st["t0"], st["ts"] = st["t"], st["t"]
     ch = eigener(w)
-    if st["phase"] == "warten" and st["t"] - st["ts"] > 3.0:
+    if st["phase"] == "warten" and st["t"] - st["ts"] > 1.0 and not st.get("tp"):
+        ch.call_method("Set ViewMode", args=(False, True))      # UMPS startet in der Ich-Sicht → Schulter-Sicht für die Bilder
+        st["tp"] = True
+    elif st["phase"] == "warten" and st["t"] - st["ts"] > 3.5:
         z = zustand(ch)
         print(f"{TAG} Standard: {z}")
         schuss(w, "bruche")
@@ -97,7 +111,7 @@ def innen(dt):
     elif st["phase"] == "anlegen" and st["t"] - st["ts"] > 0.6:
         anlegen(ch, HEMD)
         st["phase"], st["ts"] = "hemd", st["t"]
-    elif st["phase"] == "hemd" and st["t"] - st["ts"] > 2.5:
+    elif st["phase"] == "hemd" and st["t"] - st["ts"] > 4.0:
         z = zustand(ch)
         print(f"{TAG} Hemd: {z}")
         if z.get("torso") != "SK_AshLinen_Shirt_MH":
