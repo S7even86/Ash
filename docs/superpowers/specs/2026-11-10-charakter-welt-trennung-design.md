@@ -89,6 +89,12 @@ Stand: 10.11.2026. Status: Vorschlag, noch nicht entschieden, nichts gebaut. Zie
 - Reicht „neue Welt“ für das Weiterspielen allein, oder muss eine Kopie der Welt entstehen?
 - Passt „ein Charakter pro Stand“ zum Ziel „mehrere Charaktere“?
 
+## Reihenfolge (entschieden, S7even 10.11.)
+1. MetaHuman-Integration abschließen (U5 läuft, Handtest zuerst).
+2. Charakter-Editor (baut auf der fertigen Figur auf).
+3. Speicher-Umbau: Charakter-Datei, Charakter-ID als Schlüssel, Eintragen beim Beitritt, Rückweg beim Speichern, Sicherungen. Davor Git-Tag, danach Zwei-Client-Test; die Lobby (Rüstung aus dem Welt-Stand) zieht mit um.
+4. Hauptmenü: erst Charakterwahl, dann Weltwahl mit Reise-Stufen und Sicherungen; Pause nur allein. Entwurf ohne Editor ist vorher möglich.
+
 ## Nächste Schritte (nicht gebaut)
 1. Entscheidungen zu Punkt 1, 3, 5 und 10.
 2. Erledigt 10.11.: Lesen der UMPS-Speicher-Graphen (`BPC_ServerSaveSystem`, `S_PlayerSave`) im Editor, ohne Änderung.
