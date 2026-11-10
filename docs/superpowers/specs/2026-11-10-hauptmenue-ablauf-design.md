@@ -1,0 +1,74 @@
+# Hauptmenü: Ablauf und Struktur (Entwurf)
+
+Stand: 10.11.2026. Status: Struktur entschieden, Einzelfragen offen, nichts gebaut. Gehört zu [Charakter und Welt getrennt speichern](2026-11-10-charakter-welt-trennung-design.md), Schritt 4 der Reihenfolge. Bilder: [Ash Hauptmenü Ablauf](https://claude.ai/artifact/EtP9YwMNVjNA4UZmRDVn6V).
+
+## Ziel
+Das Hauptmenü führt mit wenigen Klicks dorthin, wo der Spieler hinwill, auch mit mehreren Charakteren und mehreren Welten. Es bleibt im Aufbau und Stil der gebauten Menüs.
+
+## Vorgaben von S7even
+- Mehrere Charaktere je Spieler, jeder als eigene Datei (10.11.).
+- Die Charakter-Erstellung zieht aus dem Lager ins Hauptmenü um (10.11.).
+- Stil und Bauweise wie die vorhandenen Menüs: „nach dem alten Muster“, „schön clean“ (10.11.).
+- Menüs werden nur geklickt, keine Tasten-Kästchen (08.11.).
+- Texte zuerst Englisch, Deutsch als Übersetzung (09.11.).
+- Struktur „nach Absicht“ gewählt (10.11., Vorschlag 3 von drei Bäumen).
+
+## Lösung
+
+### Struktur (entschieden)
+```
+Hauptmenü                  (unten rechts: der gewählte Charakter)
+├─ Continue                → Spiel
+├─ Worlds                  (ersetzt New Game und Load)
+│  ├─ Welt wählen          → Enter → (Lager) → Spiel
+│  ├─ New World
+│  └─ Backups
+├─ Join Co-op              (bleibt, wie gebaut)
+│  └─ Friends · Open Worlds · Code → Join → (Lager) → Spiel
+├─ Characters              (neu)
+│  ├─ Choose
+│  ├─ New Character        → Aussehen
+│  └─ Appearance · Delete
+├─ Configuration
+└─ Quit
+```
+- Das Band behält sechs Einträge. Jeder liegt eine Ebene tief.
+- Der gewählte Charakter ist gemerkt. Er steht unten rechts im Hauptmenü und in der Unterzeile von Continue. Mit ihm betritt man Welten und tritt bei; die Hauptknöpfe nennen ihn („Enter as Runa“, „Join as Runa“).
+- Erster Start ohne Charakter: Jeder Einstieg öffnet zuerst das Aussehen-Fenster und führt danach dorthin weiter, wo man hinwollte.
+- Esc geht überall genau eine Ebene zurück.
+
+### Seiten und ihr Muster
+| Seite | Gebaut nach | Neu daran |
+|---|---|---|
+| Worlds | Spielstände-Seite (`WBP_AshSaveWindow`, `WBP_AshSaveRow`) | Reiter entfallen; rechts Reise-Regel, „left here“, letzte Sicherung; Knöpfe Backups, Settings, New World |
+| New World | Einstellungen (`WBP_AshSettingRow`, Erklärung rechts) | Weltname, „Guests may bring“ (drei Stufen), „Who may join“ |
+| Backups | Spielstände-Seite | zehn automatische, benannte golden; „World only“ und „World and character“ |
+| Join Co-op | gebaute Koop-Seite (`WBP_AshCoop`, `WBP_AshWorldRow`) | Reise-Regel je Zeile; rechts, was mitkommt und was zurückbleibt |
+| Characters | Spielstände-Seite | Liste der Charakter-Dateien; rechts Figur, Können, Ausrüstung |
+| Appearance | gebautes Fenster `WBP_AshCharacterPick` | Namensfeld statt Steam-Name (falls entschieden); Aufruf aus Characters statt aus dem Lager |
+| Lager | gebautes Lager | Eintrag Appearance entfällt |
+
+Bauweise: Abschnitte in `Tools/u4b_menue.py` bzw. Folgeskript nach dem Muster von `Tools/u5_u6_05_fenster.py`, Bausteine `WBP_AshWindowFrame`, `WBP_AshMenuItem`, Hilfsfunktionen `knopf`, `wert_zeile`, `rahmen_um`. Neue Seiten mit der mittigen 16:9-Fläche (`Mitte169`), ohne Tasten-Kästchen, Texte über `ST_AshUI`.
+
+### Lager
+Vorschlag, noch nicht bestätigt: Das Lager erscheint nur, wenn die Welt für andere offen ist. Solo-Welt und Beitritt in eine laufende Welt führen direkt ins Spiel.
+
+## Was nicht dazugehört
+- Die Speicher-Logik dahinter ([Plan Speicher-Umbau](../plans/2026-11-10-speicher-umbau.md)).
+- Pausenmenü im Spiel, außer dem Knopf „Create backup“ (Speicher-Umbau, Aufgabe 8).
+- Dedicated Server, Steam Cloud.
+
+## Offene Fragen
+1. Reihenfolge der sechs Einträge: Characters weiter oben?
+2. Delete in Characters anbieten oder weglassen?
+3. Bekommt jeder Charakter einen frei wählbaren Namen (statt Steam-Name)?
+4. Welt-Einstellungen später änderbar, oder Reise-Regel nach dem Anlegen fest?
+5. Rückfrage vor dem Beitritt, wenn Vorräte zurückbleiben?
+6. Mittlere Reise-Stufe vorgewählt, auch bei „Nobody“?
+7. „World only“ beim Zurückholen sichtbar lassen (kann Gegenstände verdoppeln)?
+8. Lager nur bei offener Welt?
+9. Continue, wenn die letzte Welt einem Freund gehört, der nicht online ist: grau mit Grund und Rückfall auf die letzte eigene Welt (Vorschlag).
+
+## Quellen
+- Vorbilder und Spielerwünsche (10.11. gesucht): Valheim (Kette Charakter → Welt, Mod „SkipMenu“ überspringt sie: [Nexus Mods](https://www.nexusmods.com/valheim/mods/813)), Terraria (Einstieg nach Absicht: [Wiki](https://terraria.wiki.gg/wiki/Guide%3ASetting_up_Steam_Multiplayer)), Enshrouded (Play → Private / Host / Join: [GameServerKings](https://www.gameserverkings.com/knowledge-base/enshrouded/how-to-play-with-friends/)), Wunsch nach Continue mit letztem Charakter ([Icarus](https://icarus.featureupvote.com/suggestions/340055/suggestion-continue-button-on-main-screen)), Menü-Leitfaden ([Kotaku](https://kotaku.com/the-ten-commandments-of-video-game-menus-5955855)). Echte Forum-Diskussionen zur Frage „Charakter vor Welt“ wurden nicht gefunden.
+- Bauweise der vorhandenen Menüs: `Tools/u4b_menue.py`, `Tools/u4a_a3.py`, `Tools/u5_u6_05_fenster.py`, [Interface-Vorgabe HUD](../../proposals/2026-10-06-interface-vorgabe-hud.md) §3a/§3b, [U4b-Bericht](../../analysis/2026-11-08-u4b-bericht.md).
