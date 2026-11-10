@@ -11,6 +11,8 @@ from editor_toolset.toolsets.blueprint import BlueprintTools as BT
 import sys
 sys.path.insert(0, "G:/Game/Tools")   # ue_remote führt das Skript im Editor aus; Tools liegt nicht im Pfad
 import bt_dsl
+import importlib
+importlib.reload(bt_dsl)   # der Editor hält das Modul im Speicher; Änderungen sonst erst nach Editor-Neustart (10.11.)
 
 TAG = "ASH-U3-06c"
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
