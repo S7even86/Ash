@@ -2395,3 +2395,117 @@ win.skills,Skills,Fertigkeiten
 key.delete,Del,Entf
 hud.knocked_out,Knocked out,Niedergeschlagen
 hud.being_revived,Being revived,Wirst wiederbelebt
+fig.appearance,Appearance,Aussehen
+fig.tab_body,Body,Körper
+fig.tab_hair,Hair,Haar
+fig.tab_marks,Marks,Zeichen
+fig.head,Head,Kopf
+fig.skin,Skin,Haut
+fig.eyes,Eyes,Augen
+fig.age,Age,Alter
+fig.grime,Grime,Schmutz
+fig.hair,Hair,Haar
+fig.hair_color,Hair color,Haarfarbe
+fig.beard,Beard,Bart
+fig.beard_color,Beard color,Bartfarbe
+fig.brows,Brows,Brauen
+fig.scar,Scar,Narbe
+fig.tattoo1,Tattoo 1,Tätowierung 1
+fig.tattoo2,Tattoo 2,Tätowierung 2
+fig.tattoo3,Tattoo 3,Tätowierung 3
+fig.color,Color,Farbe
+fig.freckles,Freckles,Sommersprossen
+fig.random,Random,Zufall
+fig.face,Face,Gesicht
+fig.full,Full,Ganz
+fig.done,Done,Fertig
+fig.back,Back,Zurück
+fig.discard,Discard changes?,Änderungen verwerfen?
+fig.discard_yes,Discard,Verwerfen
+fig.discard_no,Keep editing,Weiter bearbeiten
+figv.kopf_k1,Head 1,Kopf 1
+figv.kopf_k2,Head 2,Kopf 2
+figv.kopf_k3,Head 3,Kopf 3
+figv.kopf_k4,Head 4,Kopf 4
+figv.haar_keins,Bald,Kahl
+figv.haar_brushcut,Brush cut,Bürstenschnitt
+figv.haar_buzzcut,Buzz cut,Stoppeln
+figv.haar_messy,Messy,Zerzaust
+figv.haar_pulledback,Pulled back,Zurückgekämmt
+figv.haar_layered,Layered,Halblang
+figv.haar_lang,Long,Lang
+figv.haar_balding,Balding,Schütter
+figv.bart_keiner,Shaved,Rasiert
+figv.bart_stoppeln,Stubble,Stoppeln
+figv.bart_kurz,Short,Kurz
+figv.bart_curly,Curly,Lockig
+figv.bart_voll,Full beard,Vollbart
+figv.bart_kinn,Goatee,Kinnbart
+figv.brauen_flatthick,Thick,Kräftig
+figv.brauen_dense,Dense,Dicht
+figv.brauen_shaded,Fine,Fein
+figv.narbe_keine,None,Keine
+figv.narbe_braue,Brow,Braue
+figv.narbe_wange,Cheek,Wange
+figv.narbe_lippe,Lip,Lippe
+figv.taetowierung_keine,None,Keine
+figv.taetowierung_stirn,Brow knot,Stirnknoten
+figv.taetowierung_wange,Claws,Krallen
+figv.taetowierung_hals,Neck knot,Halsknoten
+figv.taetowierung_rabe,Raven wing,Rabenschwinge
+figv.taetowierung_runenkreis,Rune circle,Runenkreis
+figv.taetowierung_triskele,Spiral,Spirale
+figv.taetowierung_kinn,Chin runes,Kinnrunen
+figv.taetowierung_armbaender,Arm bands,Armbänder
+figv.taetowierung_runenaermel,Rune sleeves,Runenärmel
+figv.taetowierung_krieger,Warrior,Krieger
+figv.taetowierung_waid,Woad stripe,Waidstreifen
+figv.taetowierung_bartrunen,Jaw runes,Kieferrunen
+figv.taetowierung_schlaefen,Temple knots,Schläfenknoten
+figv.taetowierung_aermelrechts,Right sleeve,Ärmel rechts
+figv.taetowierung_aermellinks,Left sleeve,Ärmel links
+figv.taetowierung_aermelbeide,Both sleeves,Beide Ärmel
+figv.taetowierung_schulter,Shoulder runes,Schulterrunen
+figv.taetowierung_brustrabe,Chest raven,Brust-Rabe
+figv.taetowierung_brustknoten,Chest knot,Brustknoten
+figv.taetowierung_weltenbaum,World tree (back),Weltenbaum (Rücken)
+figv.taetowierung_rippen,Rib runes,Rippenrunen
+figv.taetowierung_runenganz,Rune lines (full),Runenlinien (ganz)
+figv.taetowierung_kriegsbemalung,War paint,Kriegsbemalung
+figv.sommersprossen_keine,None,Keine
+figv.sommersprossen_leicht,Light,Leicht
+figv.sommersprossen_stark,Strong,Stark
+figv.alter_jung,Young,Jung
+figv.alter_mittel,Middle-aged,Mittel
+figv.alter_reif,Mature,Reif
+figv.alter_alt,Old,Alt
+figv.schmutz_sauber,Clean,Sauber
+figv.schmutz_leicht,Light,Leicht
+figv.schmutz_stark,Heavy,Stark
+figv.haut_hell,Fair,Hell
+figv.haut_blass,Pale,Blass
+figv.haut_gebraeunt,Tanned,Gebräunt
+figv.haut_braun,Brown,Braun
+figv.haut_dunkel,Dark,Dunkel
+figv.haarfarbe_schwarz,Black,Schwarz
+figv.haarfarbe_dunkelbraun,Dark brown,Dunkelbraun
+figv.haarfarbe_braun,Brown,Braun
+figv.haarfarbe_kastanie,Chestnut,Kastanie
+figv.haarfarbe_rot,Red,Rot
+figv.haarfarbe_dunkelblond,Dark blond,Dunkelblond
+figv.haarfarbe_blond,Blond,Blond
+figv.haarfarbe_grau,Grey,Grau
+figv.augen_braun,Brown,Braun
+figv.augen_haselnuss,Hazel,Haselnuss
+figv.augen_gruen,Green,Grün
+figv.augen_blau,Blue,Blau
+figv.augen_grau,Grey,Grau
+figv.augen_dunkel,Dark,Dunkel
+figv.tattoo_tinte,Ink,Tinte
+figv.tattoo_schwarz,Black,Schwarz
+figv.tattoo_waid,Woad blue,Waidblau
+figv.tattoo_roetel,Red ochre,Rötel
+figv.tattoo_ocker,Ochre,Ocker
+figv.tattoo_moos,Moss green,Moosgrün
+figv.tattoo_asche,Ash grey,Aschgrau
+figv.tattoo_erde,Earth brown,Erdbraun
