@@ -1,6 +1,6 @@
 # Übergabe U5 Figur – Nacht 09./10.11.2026 (Chat „metahuman“)
 
-Für den Folge-Chat. Stand 10.11. 04:10. Alles Weitere steht in [U5-Plan](2026-11-05-u5-figur.md) (Abschnitte „u3 …“, „u4 Ich-Sicht gebaut“, „u6 …“, „u5 Mechanik“), in [STAND](../../STAND.md) (U5-Zeile, Fragen 9–13) und in der [Anleitung](../../anleitungen/editor-einstellungen.md) (Lehren U5 u3, u4, u6).
+Für den Folge-Chat. Stand 10.11. 08:00 (Nachtrag: Block 1–4 des Folgechat-Auftrags abgearbeitet, Einzelheiten STAND Fragen 15–20). Alles Weitere steht in [U5-Plan](2026-11-05-u5-figur.md) (Abschnitte „u3 …“, „u4 Ich-Sicht gebaut“, „u6 …“, „u5 Mechanik“), in [STAND](../../STAND.md) (U5-Zeile, Fragen 9–13) und in der [Anleitung](../../anleitungen/editor-einstellungen.md) (Lehren U5 u3, u4, u6).
 
 ## Stand
 - **u3 Figur:** fertig bis auf Koop-Haare (fremde Figur beim Gast kahl, Frage 10). Wimpern (6c) per Pin-Chirurgie, fest auf K1 (Auflage: je Kopf aus `ash_figur_grooms.csv`, offen). Spiegel-Ecke Hof 14 mit drei Kameras; Köpfe in den Spiegelbildern oben angeschnitten (Kameras tiefer, offen), Schädel-Vergleich K1 gegen altes Ash offen, Wimpern-Nahbild offen.
@@ -18,8 +18,10 @@ Für den Folge-Chat. Stand 10.11. 04:10. Alles Weitere steht in [U5-Plan](2026-1
 - Blueprint-DSL: `bind` einmalig, Zähler über Mitgliedsvariablen; `(- 0 1)`; `==`; eigene Aufrufe nur mit benannten Pins und eindeutigen Namen; Fehler nur als `LogScript: Warning … in:` im Log; `ToggleWidgetAsVariable` schaltet um; Play mit kaputtem Blueprint öffnet einen modalen Dialog (Esc/WM_CLOSE auf `UnrealWindow`).
 - Netz: RepNotify-Variable in einer Funktion setzen, die OnRep ruft → Endlosrekursion, Verbindung weg → Merker. `call_method` auf Server-Ereignisse läuft beim Gast lokal (kein RPC). Lager-Band wählt per Maus-Hover; „Zurück“ beim Gast = disconnect.
 
-## Nächste Schritte (Reihenfolge Überwacher)
-1. u4 Blick nach unten mit 30-cm-Begrenzung (Vorlage altes Ash), Bilder −45°/−80°.
-2. Schritt-8-Nachlieferung: Spiegelkameras tiefer, K1-Schädel gegen altes Ash, Wimpern-Nahbild.
-3. u6.3/u6.4 auf die Variable umstellen (Transport Lobby → Figur, Speichern nur an vorhandener UMPS-Stelle), K3-Materialien, DE, Auflösungen.
-4. u5 nach der Kleidungs-Sichtung, u7 Handtest mit zwei Spielern.
+## Nächste Schritte (Stand 08:00, nach Abarbeitung von Block 1–4)
+Erledigt in der Nacht (Belege in STAND 15–20): Creator-Mängel a–c, g–l, n, q, u, w–y, aa, ac, ae–ai, ak (Log), al, an, ap, aq, at, au; Spiegelkameras; u4.8 Blick nach unten 30 cm (−45°/−80°); K1-Schädel identisch; Wimpern-Nahbilder; u6.3/u6.4 Spielstand-Weg (Done speichert, Spielfigur lädt); K3-Materialien; Bandgrößen 1280×720 und 1700×1440.
+1. Koop-Übertragung des Aussehens (Handtest Punkt 22, STAND 15 bb): Custom-Event „Run on Server“ in `AC_AshFigur` von Hand anlegen (Python darf die FunctionFlags nicht setzen), das `AshFigurCode` setzt; `FigurLaden` ruft es statt `FigurAnwenden`. Zwei-Spieler-Bild als Beleg, danach `PlayNumberOfClients` zurück auf 1 (aj).
+2. Deutsch: Gather → `po_fuellen.py --beide` → Import → Compile (Dashboard oder Commandlet, STAND 20 Frage), Beleg Band in Deutsch.
+3. Morgens entscheiden: 30 oder 15 cm Blick nach unten (STAND 16), Nachtentscheidung 13 bestätigen (ao).
+4. Offene Bild-Mängel: Schulter-Hals-Kante (e/o/ab/as, Modell), Licht von vorn im Creator (m), Schmutz-Maske (ar), Bruche-Material und Ganzkörperbild je Kleidungsstück (av/ax), Schilder spiegelverkehrt in u5-Bildern (az), Koop-Kleidungsbilder ohne Figur (ba), Bild des Schilds Aussehen (t), Editor-Neustart (v).
+5. u7 Handtest mit zwei Spielern.
