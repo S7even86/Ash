@@ -158,7 +158,8 @@ def innen(dt):
         st["phase"], st["ts"] = "bruche_vorn", st["t"]
     elif st["phase"] == "bruche_vorn" and st["t"] - st["ts"] > 1.0:
         schuss(w, "bruche_vorn")
-        st["phase"], st["ts"] = "anlegen", st["t"]
+        st["ganz"] = ("bruche_ganz", "anlegen")                      # Mangel av: dazu ein Ganzkörperbild (Blickfeld 80) je Stück
+        st["phase"], st["ts"] = "ganz_fov", st["t"]
     elif st["phase"] == "anlegen" and st["t"] - st["ts"] > 0.6:
         anlegen(ch, HEMD)
         st["phase"], st["ts"] = "hemd", st["t"]
@@ -181,7 +182,8 @@ def innen(dt):
         if z.get("AshMask_Legs") != "T_AshClothMask_Knee":
             st["errs"].append(f"AshMask_Legs {z.get('AshMask_Legs')} statt T_AshClothMask_Knee (Bruche)")
         schuss(w, "hemd_vorn")
-        st["phase"], st["ts"] = "hose", st["t"]
+        st["ganz"] = ("hemd_ganz", "hose")                      # Mangel av: dazu ein Ganzkörperbild (Blickfeld 80) je Stück
+        st["phase"], st["ts"] = "ganz_fov", st["t"]
     elif st["phase"] == "hose" and st["t"] - st["ts"] > 1.0:
         anlegen(ch, HEMD, legs=HOSE)
         st["phase"], st["ts"] = "hose_bild", st["t"]
@@ -195,7 +197,8 @@ def innen(dt):
         if z.get("AshMask_Legs") != "T_AshClothMask_LinenPants":
             st["errs"].append(f"AshMask_Legs {z.get('AshMask_Legs')} statt T_AshClothMask_LinenPants")
         schuss(w, "hose_vorn")
-        st["phase"], st["ts"] = "ablegen", st["t"]
+        st["ganz"] = ("hose_ganz", "ablegen")                      # Mangel av: dazu ein Ganzkörperbild (Blickfeld 80) je Stück
+        st["phase"], st["ts"] = "ganz_fov", st["t"]
     elif st["phase"] == "ablegen" and st["t"] - st["ts"] > 1.0:
         anlegen(ch, "None", legs="None")
         st["phase"], st["ts"] = "ohne", st["t"]
@@ -211,7 +214,20 @@ def innen(dt):
         if z.get("AshMask_Legs") != "T_AshClothMask_Knee":
             st["errs"].append(f"AshMask_Legs nach dem Ablegen {z.get('AshMask_Legs')} statt Knee")
         schuss(w, "ohne_vorn")
-        st["phase"], st["ts"] = "schluss", st["t"]
+        st["ganz"] = ("ohne_ganz", "schluss")                      # Mangel av: dazu ein Ganzkörperbild (Blickfeld 80) je Stück
+        st["phase"], st["ts"] = "ganz_fov", st["t"]
+    elif st["phase"] == "ganz_fov" and st["t"] - st["ts"] > 0.4:
+        kam = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.CameraActor) if "AshT_14_Kamera_vorn" in a.get_actor_label()), None)
+        if kam:
+            kam.camera_component.set_editor_property("field_of_view", 80.0)
+        st["phase"], st["ts"] = "ganz_bild", st["t"]
+    elif st["phase"] == "ganz_bild" and st["t"] - st["ts"] > 0.8:
+        name, nxt = st["ganz"]
+        schuss(w, name)
+        kam = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.CameraActor) if "AshT_14_Kamera_vorn" in a.get_actor_label()), None)
+        if kam:
+            kam.camera_component.set_editor_property("field_of_view", 55.0)
+        st["phase"], st["ts"] = nxt, st["t"]
     elif st["phase"] == "schluss" and st["t"] - st["ts"] > 1.5:
         kamera_vorn(w, ch, False)
         dateien = sorted((f for f in glob.glob(f"{SHOTS}/HighresScreenshot*.png") if os.path.getmtime(f) > START), key=os.path.getmtime)[-len(st["shots"]):]
