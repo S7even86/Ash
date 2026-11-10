@@ -226,6 +226,9 @@ def innen(dt):
         st["phase"], st["ts"] = "ganz_bild", st["t"]
     elif st["phase"] == "ganz_bild" and st["t"] - st["ts"] > 0.8:
         name, nxt = st["ganz"]
+        kam = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.CameraActor) if "AshT_14_Kamera_vorn" in a.get_actor_label()), None)
+        pcm = unreal.GameplayStatics.get_player_controller(w, 0).player_camera_manager
+        print(f"{TAG} ganz {name}: Sicht-FOV {round(pcm.get_fov_angle(), 1)}, Neigung {round(pcm.get_camera_rotation().pitch, 1)}, Kamera {bool(kam)}")
         schuss(w, name)
         kam = next((a for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.CameraActor) if "AshT_14_Kamera_vorn" in a.get_actor_label()), None)
         if kam:
