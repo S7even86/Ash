@@ -110,6 +110,7 @@ def test_uebernehmen():
 
 
 def test_bericht():
+    am.STAND.write_bytes(STAND.encode("utf-8"))
     am.AUTOSAVES.mkdir(parents=True, exist_ok=True)
     (am.AUTOSAVES / "PackageRestoreData_nachtwache_20261112_013000.json").write_text("{}", encoding="utf-8")
     (am.AUTOSAVES / "PackageRestoreData_nachtwache_20261111_120000.json").write_text("{}", encoding="utf-8")
