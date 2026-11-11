@@ -298,6 +298,13 @@ def schritt(w, s):
             pod.call_method("Load Pod", (namen[i], f"T{i}", i % 2 == 0, None))
         print(f"{TAG} pods {len(pods)} gefunden, {min(len(pods), s['n'])} belegt")
         return True
+    if op == "zeige":   # Widget einer Klasse erzeugen und einblenden (Bildpruefung eigener Fenster in der Lager-Karte): cls
+        wc = klasse(s["cls"])
+        pc_ = unreal.GameplayStatics.get_player_controller(w, 0)
+        wd = unreal.WidgetBlueprintLibrary.create(w, wc, pc_)
+        wd.add_to_viewport(50)
+        print(f"{TAG} zeige {s['cls'].rsplit('/', 1)[1]} -> {wd.get_name()}")
+        return True
     if op == "podinfo":   # je Lager-Platz: Skelett-Bauteile mit Mesh, Sichtbarkeit und Gier (Körper-Prüfung)
         pc = unreal.load_asset("/Game/Ash/Core/BP_LobbyPod").generated_class()
         for pod in sorted(unreal.GameplayStatics.get_all_actors_of_class(w, pc), key=lambda a: a.get_name()):
