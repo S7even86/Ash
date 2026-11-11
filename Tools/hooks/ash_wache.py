@@ -37,6 +37,11 @@ SKRIPT_RELOAD = re.compile(r"reload_packages")
 CONTENT = re.compile(r"^(g:/game/ash/content|h:/ash/content)/", re.I)
 NACHT_HINWEIS = (" Nachts gesperrt: vorsichtigsten Weg nehmen und die Frage in docs/STAND.md"
                  " unter „Fragen für morgens“ eintragen.")
+VERWAIST = timedelta(minutes=45)
+EIGENES_PLAY = timedelta(minutes=2)
+PIE_START = "Created PIE world"
+PIE_ENDE = "Shutting down PIE"
+LOGZEIT = re.compile(r"^\[(\d{4})\.(\d\d)\.(\d\d)-(\d\d)\.(\d\d)\.(\d\d)")
 
 
 def nacht(jetzt):
@@ -74,6 +79,107 @@ def skripte(befehl, cwd):
     return "\n".join(texte)
 
 
+def editor_laeuft():
+    try:
+        aus = subprocess.run(["tasklist", "/FI", "IMAGENAME eq UnrealEditor.exe", "/NH"],
+                             capture_output=True, text=True, timeout=5).stdout
+        return "UnrealEditor.exe" in aus
+    except Exception:
+        return True  # im Zweifel als laufend werten
+
+
+def skript_laeuft():
+    cmd = ("(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match "
+           "'ue_remote\\.py|run_check' }).Count")
+    try:
+        aus = subprocess.run(["powershell", "-NoProfile", "-Command", cmd],
+                             capture_output=True, text=True, timeout=10).stdout.strip()
+        return aus not in ("", "0")
+    except Exception:
+        return True  # im Zweifel Sperre nicht übernehmen
+
+
+def aktives_log():
+    kandidaten = [p for p in LOGDIR.glob("Ash*.log") if "-backup-" not in p.name]
+    return max(kandidaten, key=lambda p: p.stat().st_mtime, default=None)
+
+
+def play_status():
+    """(laeuft, start_utc) aus dem Ende des aktiven Editor-Logs (Logzeiten sind UTC)."""
+    log = aktives_log()
+    if log is None:
+        return False, None
+    with open(log, "rb") as f:
+        f.seek(max(0, log.stat().st_size - 2_000_000))
+        zeilen = f.read().decode("utf-8", "replace").splitlines()
+    start = ende = None
+    for i, zeile in enumerate(zeilen):
+        if PIE_START in zeile:
+            start = i
+        elif PIE_ENDE in zeile:
+            ende = i
+    if start is None or (ende is not None and ende > start) or not editor_laeuft():
+        return False, None
+    m = LOGZEIT.match(zeilen[start])
+    return True, (datetime(*map(int, m.groups()), tzinfo=timezone.utc) if m else None)
+
+
+def lies_sperre():
+    try:
+        return json.loads(SPERRE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def schreibe_sperre(daten, neu):
+    text = json.dumps(daten, ensure_ascii=False)
+    if neu:  # exklusiv anlegen: FileExistsError, wenn ein anderer Chat schneller war
+        fd = os.open(SPERRE, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(text)
+    else:
+        tmp = SPERRE.with_suffix(".tmp")
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, SPERRE)
+
+
+def uhr(iso_oder_zeit):
+    t = datetime.fromisoformat(iso_oder_zeit) if isinstance(iso_oder_zeit, str) else iso_oder_zeit
+    return t.astimezone().strftime("%H:%M")
+
+
+def editor_regel(sid, cwd, jetzt):
+    """Play- und Sperrprüfung für einen Editorzugriff; holt oder erneuert die Sperre."""
+    sperre = lies_sperre()
+    eigen = sperre is not None and sperre.get("chat") == sid
+    if sperre and not eigen:
+        if jetzt - datetime.fromisoformat(sperre["zuletzt"]) >= VERWAIST and not skript_laeuft():
+            protokoll(jetzt, sid, "SPERRE ÜBERNOMMEN", f"verwaist von {sperre['chat'][:8]}", "")
+            SPERRE.unlink(missing_ok=True)
+            sperre = None
+        else:
+            return "sperren", (f"Editor gehört Chat {sperre['chat'][:8]} seit {uhr(sperre['geholt'])} Uhr."
+                               " Nur ohne Editor vorbereiten (Entscheidung 0010)")
+    laeuft, start = play_status()
+    if laeuft:
+        ohne_play = datetime.fromisoformat(sperre["ohne_play"]) if eigen and sperre.get("ohne_play") else None
+        if not (ohne_play and start and timedelta(0) <= start - ohne_play <= EIGENES_PLAY):
+            seit = uhr(start) if start else "?"
+            return "sperren", (f"Play läuft seit {seit} Uhr und wurde nicht von diesem Chat gestartet."
+                               " Warten, bis Play beendet ist (CLAUDE.md, Editor und Play)")
+    daten = sperre if eigen else {"chat": sid, "ordner": cwd, "geholt": jetzt.isoformat()}
+    daten["zuletzt"] = jetzt.isoformat()
+    if not laeuft:
+        daten["ohne_play"] = jetzt.isoformat()
+    try:
+        schreibe_sperre(daten, neu=not eigen)
+    except FileExistsError:
+        return "sperren", "Ein anderer Chat hat den Editor gerade übernommen. Nur ohne Editor vorbereiten"
+    if not eigen:
+        protokoll(jetzt, sid, "SPERRE GEHOLT", "", cwd or "")
+    return None
+
+
 def gefahr(tool, eingabe, cwd):
     """Regeln ohne Editorzustand. Rückgabe (art, grund) oder None; art 'sperren' oder 'fragen'."""
     if tool == "Bash":
@@ -103,9 +209,18 @@ def gefahr(tool, eingabe, cwd):
 
 def entscheide(ereignis, jetzt):
     """Hauptregel. jetzt: Zeit mit Zeitzone (UTC). Rückgabe (art, grund) oder None."""
+    sid = ereignis.get("session_id", "?")
+    if ereignis.get("hook_event_name") == "SessionEnd":
+        sperre = lies_sperre()
+        if sperre and sperre.get("chat") == sid:
+            SPERRE.unlink(missing_ok=True)
+            protokoll(jetzt, sid, "SPERRE FREI", "Chat beendet", "")
+        return None
     tool = ereignis.get("tool_name", "")
     eingabe = ereignis.get("tool_input") or {}
-    ergebnis = gefahr(tool, eingabe, ereignis.get("cwd"))
+    cwd = ereignis.get("cwd")
+    ergebnis = editor_regel(sid, cwd, jetzt) if editor_zugriff(tool, eingabe) else None
+    ergebnis = ergebnis or gefahr(tool, eingabe, cwd)
     if ergebnis and ergebnis[0] == "fragen" and nacht(jetzt):
         ergebnis = ("sperren", ergebnis[1] + "." + NACHT_HINWEIS)
     return ergebnis

@@ -132,6 +132,65 @@ def test_main():
     assert code == 0 and out == ""
 
 
+def test_sperre():
+    frisch()
+    assert art(bash(REMOTE, sid="A")) is None                       # A holt die Sperre
+    assert json.loads(w.SPERRE.read_text(encoding="utf-8"))["chat"] == "A"
+    assert art(bash(REMOTE, sid="B")) == "sperren"                  # B wird abgewiesen
+    assert "Editor gehört Chat A" in w.entscheide(mcp(sid="B"), TAG)[1]
+    assert art(bash("git status", sid="B")) is None                 # ohne Editor frei
+    assert art(bash(REMOTE, sid="A"), TAG + timedelta(minutes=10)) is None
+    # 46 Minuten ohne Nutzung, kein Skript läuft -> B übernimmt
+    assert art(bash(REMOTE, sid="B"), TAG + timedelta(minutes=56)) is None
+    assert json.loads(w.SPERRE.read_text(encoding="utf-8"))["chat"] == "B"
+    # verwaist, aber ein Editorskript läuft noch -> keine Übernahme
+    w.skript_laeuft = lambda: True
+    assert art(bash(REMOTE, sid="A"), TAG + timedelta(minutes=120)) == "sperren"
+    w.skript_laeuft = lambda: False
+    # Chat-Ende: fremdes Ende gibt nicht frei, eigenes schon
+    w.entscheide({"hook_event_name": "SessionEnd", "session_id": "A"}, TAG)
+    assert w.SPERRE.exists()
+    w.entscheide({"hook_event_name": "SessionEnd", "session_id": "B"}, TAG)
+    assert not w.SPERRE.exists()
+    assert "SPERRE FREI" in w.PROTOKOLL.read_text(encoding="utf-8")
+
+
+def test_play():
+    # S7even spielt: Play läuft, kein Chat hat kurz davor zugegriffen
+    frisch()
+    log_schreiben(PIE_START)
+    assert "Play läuft seit" in w.entscheide(bash(REMOTE, sid="A"), TAG + timedelta(minutes=1))[1]
+    assert not w.SPERRE.exists()
+    # eigener Play-Start: A greift 12:00:00 ohne Play zu, Play startet 12:00:30 -> A darf weiter, B nicht
+    frisch()
+    assert art(bash(REMOTE, sid="A"), TAG) is None
+    log_schreiben(PIE_START)
+    assert art(bash(REMOTE, sid="A"), TAG + timedelta(minutes=1)) is None
+    assert art(mcp(sid="B"), TAG + timedelta(minutes=1)) == "sperren"
+    # Play beendet
+    log_schreiben(PIE_START, PIE_ENDE)
+    assert art(bash(REMOTE, sid="A"), TAG + timedelta(minutes=6)) is None
+    # Play laut Log, aber kein Editor mehr (Absturz) -> kein Play
+    frisch()
+    log_schreiben(PIE_START)
+    w.editor_laeuft = lambda: False
+    assert art(bash(REMOTE, sid="A"), TAG + timedelta(minutes=1)) is None
+    w.editor_laeuft = lambda: True
+    # Backup-Logs zählen nicht
+    frisch()
+    (w.LOGDIR / "Ash-backup-2026.11.11-10.00.00.log").write_text(PIE_START + "\n", encoding="utf-8")
+    assert art(bash(REMOTE, sid="A"), TAG) is None
+
+
+def test_log_wahl():
+    # Ash_2.log ist neuer als Ash.log -> Ash_2.log gilt
+    frisch()
+    os.utime(w.LOGDIR / "Ash.log", (1, 1))
+    (w.LOGDIR / "Ash_2.log").write_text(PIE_START + "\n", encoding="utf-8")
+    assert art(bash(REMOTE, sid="A"), TAG + timedelta(minutes=1)) == "sperren"
+    (w.LOGDIR / "Ash_2.log").unlink()
+
+
 if __name__ == "__main__":
     tests = [f for n, f in sorted(globals().items()) if n.startswith("test_")]
     for t in tests:
