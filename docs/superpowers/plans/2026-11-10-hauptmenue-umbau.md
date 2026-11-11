@@ -145,10 +145,10 @@ Das Hauptmenü bekommt die Struktur Continue · Worlds · Join Co-op · Characte
 - [ ] **Commit:** `H:\ASH` „Hauptmenü 8: Appearance auf eigener Karte“.
 
 ### Aufgabe 9: Erster Start, Lager-Regel, Zurück
-- [ ] **Schritt 1:** Erster Start: Gibt es keinen Charakter, öffnen Worlds, Join Co-op und Continue zuerst Appearance. Nach Done geht es dorthin weiter, wo man hinwollte (gemerktes Ziel in `WBP_AshMainMenu`).
-- [ ] **Schritt 2:** Lager-Regel: Enter in einer Welt mit „Nobody“ startet direkt (`StartGame` ohne Lager). Beitritt in eine laufende Welt landet direkt im Spiel, in eine noch nicht gestartete im Lager.
-- [ ] **Schritt 3:** Zurück: Esc und Back gehen auf jeder Seite genau eine Ebene zurück (Rückfrage zu, dann Seite zu, dann Hauptmenü). Als Kette im Prüfskript durchgehen.
-- [ ] **Prüfung:** `hm_pruefung.py start`: Ohne Charakter-Datei öffnet Worlds das Aussehen-Fenster, nach Done ist Worlds offen. Solo-Welt: nach Enter läuft das Spiel, das Lager-Widget war nie sichtbar. Von jeder der sieben Seiten führt Esc in höchstens drei Schritten ins Hauptmenü, nie auf einen leeren Bildschirm.
+- [ ] **Schritt 1 (offen, wartet auf die Freigabe der Editor-Figur, Aufgabe 8 a, b, d):** Erster Start: Gibt es keinen Charakter, öffnen Worlds, Join Co-op und Continue zuerst Appearance. Nach Done geht es dorthin weiter, wo man hinwollte (gemerktes Ziel in `WBP_AshMainMenu`).
+- [x] **Schritt 2 (11.11., Bau-Chat 5):** Lager-Regel: Enter in einer Welt mit „Nobody“ startet direkt (`StartGame` ohne Lager). Beitritt in eine laufende Welt landet direkt im Spiel, in eine noch nicht gestartete im Lager. Beleg: „Who may join“ liegt jetzt in der Welt-Datei (`SAV_ServerData.AshWerDarf`, New World schreibt es beim Anlegen und im Änderungs-Modus, Worlds liest es); Play: Welt mit Nobody → Enter, Lager nie da, `servertravel L_AshWorld` abgesetzt; Welt mit Everyone → Enter, Lager da. Beitritt in laufende Welt: nicht prüfbar ohne zweiten Rechner.
+- [x] **Schritt 3 (11.11.):** Zurück: Esc und Back gehen auf jeder Seite genau eine Ebene zurück (Rückfrage zu, dann Seite zu, dann Hauptmenü). Als Kette im Prüfskript durchgehen. Beleg: `hm_pruefung.py zurueck` 6 von 6 (Worlds, New World, Backups, Characters mit Rückfrage, Join Co-op, Lager; Coop hat jetzt `HmZurueck`). Nicht in der Kette: das Aussehen-Fenster (Pick).
+- [~] **Prüfung (Teil: Zurück-Kette und Solo/Offen belegt, erster Start offen):** `hm_pruefung.py start`: Ohne Charakter-Datei öffnet Worlds das Aussehen-Fenster, nach Done ist Worlds offen. Solo-Welt: nach Enter läuft das Spiel, das Lager-Widget war nie sichtbar. Von jeder der sieben Seiten führt Esc in höchstens drei Schritten ins Hauptmenü, nie auf einen leeren Bildschirm.
 - [ ] **Commit:** `H:\ASH` „Hauptmenü 9: erster Start, Lager-Regel, Zurück“.
 
 ### Aufgabe 9a: Lager-Szene (S7even 11.11.)
