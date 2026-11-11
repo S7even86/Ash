@@ -84,6 +84,8 @@ Der Speicher-Chat liefert zuerst. Er schreibt die genauen Namen und Parameter se
 - [ ] **Prüfung:** alle Prüfskripte beider Pläne noch einmal hintereinander (`parken_cases2`, `beitritt`, `rueckweg`, `stufen`, `aussehen`, `sicherung`, `pause`, `hm_pruefung` alle Abschnitte, `anschluss` alle Abschnitte) und `Tools/ash_fenster_pruefung.py` (52 von 52). Ergebnis als Tabelle in den Plan.
 - [ ] **Commit:** `H:\ASH` „Anschluss 6: Charakter-Datei eingeschaltet“. Tag `nach-anschluss`.
 
+> **Aufgabe 6 vorbereitet (Speicher-Chat, 11.11. abends), Schalter noch aus.** Bereit: `normalspiel.py` (Schalter aus 4/4, an 5/5 mit Charaktername), `alterstand.py` (Schritt 2: Kopie von SAVE_C59 als Welt, Schalter an, 3 von 3: Welt-Eintrag `demo` und Rucksack der Figur wie in der Datei, 8 Einträge, IDs und Mengen gleich), `beitritt_lauf.sh` und `stufen_lauf.sh` (zwei Spieler / ein Spieler, brechen bei Sperre ab), `reise.py`, `letztewelt.py`. Für Schritt 3 (zwei Spiel-Fenster ohne Steam) fehlt noch ein Skript; es braucht echte Prozesse (`UnrealEditor.exe -game` zweimal) und die Hinweisliste. Schalter erst umlegen, wenn der Menü-Chat seine Anschluss-Teile gemeldet hat.
+
 ### Aufgabe 7: Handtest und Abschluss
 - [ ] **Schritt 1:** Eine gemeinsame Handtest-Liste `docs/tests/2026-11-11-menue-speicher-handtest.md` aus [Speicher-Handtest](../../tests/2026-11-10-speicher-umbau-handtest.md) und den Menü-Seiten: je Punkt Nummer, Ort, „So geht's“, „Erwartet“. Die geratenen Namen im alten Entwurf durch die echten ersetzen. Punkte, die zwei Rechner brauchen, als „nicht prüfbar ohne zweiten Rechner“ kennzeichnen.
 - [ ] **Schritt 2:** Handtest als Artifact-Seite mit Urteils-Knöpfen (passt / falsch / später) und Notizfeld, Bilder der Seiten eingebettet.

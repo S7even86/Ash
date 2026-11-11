@@ -6,8 +6,8 @@ S=/h/ASH/Saved
 B=$S/SaveGames_speicher_beiseite_$2
 mv $S/SaveGames $B && mkdir $S/SaveGames
 cp $B/DefaultServerSave.sav $B/SAVE_C59170234291977E014B118C63B275EB.sav $B/SAVE_LocalData.sav $B/SAVE_Customization.sav $S/SaveGames/
-[ -n "$EXTRA" ] && cp $EXTRA $S/SaveGames/
 [ -n "$FULL" ] && cp $B/*.sav $S/SaveGames/
+[ -n "$EXTRA" ] && cp $EXTRA $S/SaveGames/
 touch $S/ash_pie.lock
 PY="/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe"
 cd /g/Game
