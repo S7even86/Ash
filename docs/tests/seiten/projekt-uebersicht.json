@@ -1,6 +1,6 @@
 {
- "datum": "2026-11-10",
- "aktuell": "U5 Figur läuft (MetaHuman, Ich-Sicht und Creator-Kern gebaut, Kleidung offen). U4b Menüs wartet auf den Handtest. Neu: Charakter und Welt getrennt speichern (mehrere Charaktere, erst Charakter, dann Welt); UMPS-Speichern wird gerade ausgelesen, danach gemeinsame Planung.",
+ "datum": "2026-11-11",
+ "aktuell": "U5 Figur: Überwacher-Chat am 11.11. beendet. Abgenommen sind Blick nach unten, Aussehen speichern/laden im Einzelspieler und das Band bei 1280×720; offen Kleidung, Creator-Bild, Koop, 2560×1440 und Deutsch. Der Speicher-Umbau (Charakter und Welt getrennt) läuft im Bau-Chat bei Aufgabe 3 (Einparken, Prüfung auf L_AshTests). U4b Menüs wartet auf den Handtest.",
  "kapitel": [
   {
    "nr": "1",
@@ -92,46 +92,50 @@
   {
    "id": "2026-11-10-1415-1",
    "text": "M0-Einträge unter „Läuft gerade“ (M0 Koop spielbar, M0 Prüfpunkte später, Koop über Steam)",
-   "grund": "M0 ist seit 05.11. gebaut; vermutlich gehören sie nach „Fertig“ bzw. „Wartet auf S7even“ (Steam-Test mit Freund)."
+   "grund": "Du hast „streichen“ mit der Notiz „später“ gewählt. Unklar: jetzt streichen oder erst später? Bis dahin bleiben sie in STAND."
   },
   {
-   "id": "2026-11-10-1415-2",
-   "text": "U4b Menüs steht doppelt (Läuft gerade und Wartet auf S7even)",
-   "grund": "Gebaut 09.11., wartet nur auf den Handtest; der Eintrag unter „Läuft gerade“ ist vermutlich überholt."
-  },
-  {
-   "id": "2026-11-10-1415-3",
-   "text": "Oberfläche: Stil-Runde 1 (08.11.) unter „Läuft gerade“",
-   "grund": "Der Stil A3 ist entschieden und gebaut (Kapitel 7 fertig); vermutlich erledigt."
-  },
-  {
-   "id": "2026-11-10-1415-4",
-   "text": "Kapitel 8 „Probe der harten Teile“ steht noch offen vor U5",
-   "grund": "U5 läuft schon und deckt Kleidung am MetaHuman ab; Nahkampf-Probe und GASP-Puppe sind noch nicht gemacht. Streichen, in U5/Kapitel 10 aufgehen lassen oder bleibt?"
+   "id": "2026-11-11-1400-1",
+   "text": "Gedächtnisdateien esrpg-abbau, esrpg-docs, esrpg-discord-tutorials, esrpg-community-wissen und die Zeile ESRPG im Gedächtnis-Index",
+   "grund": "Die ESRPG-Unterlagen sind gelöscht, die Lehren stehen in docs/reference/esrpg-lehren.md; die Gedächtnisdateien verweisen ins Leere. Löschen oder zu einem Verweis auf die Lehren-Datei kürzen?"
   }
  ],
  "handtests": [
   {
    "name": "U4b Menüs (22 Punkte)",
    "url": "https://claude.ai/artifact/4PbY8G4N9MsVVBbjVWHzrf",
-   "stand": "offen, noch keine Urteile"
+   "stand": "offen"
   },
   {
    "name": "U4a Spiel-Fenster, Punkte 23–48",
    "url": "https://claude.ai/artifact/RX8K2QyLhPUvAp8MRy7r3Y",
-   "stand": "offen (Optik inzwischen in „Fenster im Stil A3“ abgenommen)"
+   "stand": "offen (Optik in „Fenster im Stil A3“ abgenommen)"
   },
   {
-   "name": "U3a-Handtest, M0-Prüfpunkte K1, L2, L3, L4, L6",
+   "name": "QA-Handtest 07.11.",
+   "url": "https://claude.ai/artifact/T754u6UYmdt8epmpcLthxJ",
+   "stand": "Behebungen laufen, Nachtest-Punkte offen"
+  },
+  {
+   "name": "Bewegungs-Sichtung: Vergleichsseite",
+   "url": "https://claude.ai/artifact/Qu6bJNNSh2acf1u83bb31E",
+   "stand": "wartet auf deine Urteile"
+  },
+  {
+   "name": "U3a-Handtest, M0-Prüfpunkte",
    "url": "https://claude.ai/artifact/22Tg94VDrmgcqcqSWRz7QT",
-   "stand": "zurückgesetzt, später"
+   "stand": "später"
+  },
+  {
+   "name": "U5 Figur: Kleidung, Creator-Bild, Koop, 2560×1440, Deutsch",
+   "stand": "nicht abgenommen, siehe Abschluss-Bericht U5"
   }
  ],
  "geaendert": [
-  "Abgleich-Skript repariert: Es übersah alle Commits des Tags nach der Pflege (git --since ohne Uhrzeit). Ursache für veraltete Übersichten.",
-  "STAND: 12 überlange Einträge gekürzt (größter 25 000 Zeichen), Einzelheiten im U5-Plan, in der Bewegungs-Sichtung und im Archiv; U4a in A3 und Bewegungs-Sichtung nach „Fertig“; „Aktuelles Kapitel“ auf U5.",
-  "ROADMAP: U5-Stand, Bewegungs-Entscheidung (GASP als Grundart) und das neue Thema Charakter-Welt-Trennung nachgetragen.",
-  "Antworten der Übersichtsseite umgesetzt: Klettern und Überspringen „bleibt“ (in STAND vermerkt); ESRPG-Zuordnung „bleibt“ (steht nur in ROADMAP, unverändert).",
-  "Prüfseiten nicht einzeln gelesen (U4b-Seite: keine Urteile gefunden). Selbst prüfen."
+  "ESRPG aufgeräumt: Handbücher und Nachschlagewerke gelöscht, Erfahrungen und Fallen in docs/reference/esrpg-lehren.md gesichert; fünf ESRPG-Skripte und Spike/ESRPG gelöscht (deine Freigabe).",
+  "Tools: 704 Skripte des alten Ash nach Tools/archiv-altes-ash verschoben, Verweise in Unterlagen und Skripten nachgezogen (Liste: docs/analysis/2026-11-11-tools-sortierung.md).",
+  "STAND: vier lange Einträge gekürzt, BPC_ServerSaveSystem-Rückholung und Speicher-Umbau-Frage 1 nachgetragen; ROADMAP und Landkarte angeglichen.",
+  "Antworten umgesetzt: U4b-Doppelung, Stil-Runde 1 „bleibt“ (in STAND vermerkt); Kapitel 8 „bleibt“ (ROADMAP unverändert); M0-Punkt: streichen mit Notiz „später“ ist unklar, neu gefragt.",
+  "Prüfseiten nicht einzeln gelesen, bitte selbst prüfen. Der Speicher-Umbau-Eintrag in STAND ist noch zu lang, der Bau-Chat schreibt dort gerade."
  ]
 }
