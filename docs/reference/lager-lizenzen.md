@@ -525,3 +525,4 @@ Bericht: `docs/analysis/2026-11-09-bewegung-metahuman-vergleich.md`. Keines dies
 | Combat Master Combat Anims Bundle (in `G:\ACFTest`) | siehe Nachtrag 25.10. | ❓ wie dort, kein Kaufnachweis | – |
 | AGLS v2.0.0 (`Downloads\AGLS v2 5.8`) | Advanced Game Locomotion System v2 / Jakub W. (Patreon) | ❓ Patreon-Bedingungen je Stufe; Nachweis bei S7even | Download-Ordner |
 | Action-Adventure Movement System 2.0.17 (`E:\Testprojekte\ActionAdventureMovement`) | Travisty Games (Fab, Doku travistygames.com) | ❓ nicht im Fab-Export vom 28.09.; Kaufnachweis bei S7even | Projekt in `E:\Testprojekte` |
+| Claude-Code-Game-Studios (22 Skills, 12 Agenten, 27 Rollen im Lager, Hilfsdateien in `.claude/`, Unreal-5.8-Referenz in `docs/reference/unreal-5.8/`) | Donchitos (GitHub), ZIP vom 04.11. | ✅ MIT, Lizenztext `.claude/docs/LICENSE-game-studios.txt`; geändert: Skills nur per Befehl, bei Agenten `memory` und `skills` entfernt | 11.11., ohne Hooks, Regeln, settings.json |

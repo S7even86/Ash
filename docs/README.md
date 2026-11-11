@@ -87,6 +87,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 | Fremde Spiele, Stil | `reference/fremde-spiele-analyse.md`, `archiv/vor-umps/analysis/2026-10-13-cd-videoanalyse.md` |
 | YouTube-Videos auswerten und nachbauen | Skill `.claude/skills/video-analyse/SKILL.md`, Skript `aufbereiten.py` im selben Ordner |
 | Symbole Beeren, Pilze, Harz, Kräuter: Nachwahl | Seite `tests/seiten/symbole-auswahl.html` (`Tools/build_symbole_auswahl.py`), Entwürfe `Tools/blender/symbole_entwuerfe.py` |
+| Unreal 5.8: Neuerungen, veraltete Aufrufe, Module (aus dem Studio-Paket) | `reference/unreal-5.8/VERSION.md` und Nachbardateien |
 | Alle Skills, kurz erklärt | `reference/skills-uebersicht.md`, Seite https://claude.ai/artifact/Abwb4yzZ3ANWAX6GBcgcVr |
 | Projekt-Pflege (STAND, Roadmap abgleichen) | Skill `.claude/skills/projekt-aktualisieren/SKILL.md`, `ROADMAP.md`, `superpowers/specs/2026-10-23-projekt-aktualisieren-design.md`, `archiv/vor-umps/superpowers/plans/2026-10-23-projekt-aktualisieren.md`, Skript `Tools/stand/abgleich.py`, Seite `tests/seiten/projekt-uebersicht.html` |
 | Zustände (müde, kalt, verletzt) | `archiv/vor-umps/analysis/2026-10-15-kapitel-zustands-haltungen.md` |

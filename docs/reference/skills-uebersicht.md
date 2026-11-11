@@ -1,6 +1,6 @@
 # Skills in Ash: Übersicht
 
-Stand 07.11.2026. Ein Skill ist eine feste Anleitung in `.claude/skills/<name>/SKILL.md`, die Claude vor einer bestimmten Arbeit liest und befolgt. Eigene Skills regeln Abläufe in Ash. Fremde Skills (Paket gamedev-skills/awesome-gamedev-agent-skills, Apache-2.0, geholt 04.11. und 07.11., alle 23 Skills des Pakets) sind Fachwissen; bei Widerspruch gelten CLAUDE.md und die vorhandenen Ash-Systeme, fertige Systeme werden nicht nach ihnen neu gebaut.
+Stand 11.11.2026. Ein Skill ist eine feste Anleitung in `.claude/skills/<name>/SKILL.md`, die Claude vor einer bestimmten Arbeit liest und befolgt. Eigene Skills regeln Abläufe in Ash. Fremde Skills (Paket gamedev-skills/awesome-gamedev-agent-skills, Apache-2.0, geholt 04.11. und 07.11., alle 23 Skills des Pakets) sind Fachwissen; bei Widerspruch gelten CLAUDE.md und die vorhandenen Ash-Systeme, fertige Systeme werden nicht nach ihnen neu gebaut.
 
 ## Eigene Skills (Abläufe in Ash)
 
@@ -44,6 +44,54 @@ Stand 07.11.2026. Ein Skill ist eine feste Anleitung in `.claude/skills/<name>/S
 | unreal-behavior-trees | Gegner-Verhalten mit Verhaltensbaum und Blackboard: Selector, Sequence, Tasks, Decorators, Services, Start aus dem AIController | Nachschlagen bei Wolf, Tieren, späteren Gegnern |
 | unreal-packaging | Paket bauen und ausliefern: Package Project, Development gegen Shipping, Cooking, Standardkarte, Kommandozeile BuildCookRun | Aktiv nutzen beim Tester-Build |
 | steam-publish | Veröffentlichung auf Steam: Depots und Pakete, Hochladen mit steamcmd, Zweig live schalten, Prüflisten vor dem Start | Aktiv nutzen, wenn das Steam-Kapitel dran ist |
+
+## Studio-Paket (Claude-Code-Game-Studios, MIT, seit 11.11.)
+
+Diese Skills laufen nur, wenn S7even sie mit Schrägstrich aufruft (z. B. `/balance-check Tools/ash_tables/…csv`). Sie kosten sonst keinen Platz im Chat. Ihre Ordner-Angaben übersetzt die Brücken-Zeile in CLAUDE.md auf Ash. Hooks und Regeln des Pakets sind nicht installiert.
+
+| Skill | Wofür | Einsatz in Ash |
+|---|---|---|
+| balance-check | Zahlen auf Ausreißer prüfen: Schaden, Kosten, Fortschritt, Beute, Wirtschaft | Rezept- und Werkzeug-Tabellen, Prüfer B |
+| perf-profile | Leistung gegen ein Bildzeit-Budget auswerten, Engstellen benennen | bei Rucklern, mit Profiler-Daten |
+| ux-review | Fenster und Menüs gegen Bedien-Grundsätze und Barrierefreiheit prüfen | Fenster-Fassungen, Prüfer C |
+| ux-design | Bedien-Entwurf für ein Fenster oder HUD-Teil schreiben, mit Vorlagen | neue Fenster vor dem Bau |
+| bug-report | Fehler sauber aufschreiben: Schritte, Erwartet, Tatsächlich, Schwere | Funde aus Handtests |
+| bug-triage | Fehlerliste ordnen nach Schwere und Dringlichkeit | nach großen Testrunden |
+| playtest-report | Spieltest auswerten: Beobachtungen, Reibung, Maßnahmen | nach Tests mit Mitspielern |
+| qa-plan | Prüfplan für ein Kapitel: was, wie, womit belegt | vor einem Handtest |
+| release-checklist | Prüfliste vor einem Build: Inhalt, Technik, Plattform | Tester-Build |
+| launch-checklist | Prüfliste vor der Veröffentlichung, nur auf ausdrücklichen Befehl | Steam-Start |
+| scope-check | Umfang gegen den Plan halten, Ausuferung zeigen | Roadmap-Abgleich |
+| consistency-check | Widersprüche zwischen Unterlagen finden (Namen, Werte, Regeln) | Vorgaben gegen Tabellen |
+| content-audit | Geplanten gegen vorhandenen Inhalt zählen | Gegenstände, Rezepte, Bauteile |
+| asset-audit | Dateien auf Namen, Größe und Format prüfen | Content-Ordner, nur lesen |
+| localize | Texte für Übersetzung vorbereiten und prüfen | Englisch zuerst, Deutsch danach |
+| vertical-slice | Den spielbaren Ausschnitt planen und abnehmen | Slice-Abnahme |
+| team-combat | Kampf-Runde mit mehreren Rollen (Design, Technik, Ton, QA) | Kampf-Kapitel |
+| team-ui | UI-Runde: Bedien-Entwurf, Umsetzung, Prüfung | U4a, U4b |
+| team-qa | QA-Runde mit Plan, Tests und Bericht | Ergänzung zu qa-pruefteam |
+| team-audio | Ton-Runde: Leitung, Geräusche, Einbau | Ton-Kapitel |
+| team-polish | Feinschliff-Runde: Leistung, Gefühl, Bild | vor einem Build |
+| team-level | Karten-Runde: Aufbau, Begegnungen, Fluss | Testkarte, Tal |
+
+### Agenten (Rollen für Hilfsagenten, `.claude/agents/`)
+
+| Agent | Fachgebiet |
+|---|---|
+| ue-blueprint-specialist | Blueprint-Aufbau, saubere Graphen, Grenze zu C++ |
+| ue-gas-specialist | Fähigkeiten-System (GAS): Fähigkeiten, Effekte, Attribute |
+| ue-replication-specialist | Koop: Replikation, RPCs, Host gegen Gast |
+| ue-umg-specialist | Fenster in UMG: Aufbau, Bindungen, Leistung |
+| qa-lead | Prüf-Strategie, Fehler-Einstufung, Freigabe |
+| economy-designer | Rohstoffe, Kosten, Quellen und Senken |
+| performance-analyst | Messen, Budgets, Engstellen |
+| network-programmer | Netzcode und Sitzungen |
+| ui-programmer | UI-Umsetzung und Datenanbindung |
+| game-designer | Regeln, Schleifen, Gleichgewicht |
+| level-designer | Kartenaufbau und Begegnungen |
+| sound-designer | Geräusche und ihre Einbindung |
+
+27 weitere Rollen (z. B. creative-director, producer, ux-designer, technical-artist, writer) liegen ungeladen in `.claude/agenten-lager/` und werden nur gelesen, wenn ein Skill sie verlangt. Die Unreal-5.8-Referenz liegt in `docs/reference/unreal-5.8/`.
 
 ## Skills außerhalb des Projekts (immer da)
 
