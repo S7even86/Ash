@@ -7,6 +7,14 @@ Stand: 11.11.2026, 22:50. Für einen frischen Chat. Der alte Überwacher-Chat (1
 - **Bauer: Sonnet.** Als Helfer über das Agent-Werkzeug (`subagent_type: general-purpose`, `model: sonnet`) oder als eigener Chat. Mängel gehen als genauer Auftrag zurück an den Bauer.
 - Opus als Bauer nur, wenn Sonnet an einer schweren Stelle scheitert.
 
+## Der Prüfer haftet für das Gebaute (S7even 11.11.)
+Der Prüfer behandelt alles Gebaute wie seinen eigenen Code. Er nimmt nichts ab, wofür er nicht selbst geradestehen würde.
+- Er versteht, was gebaut wurde und warum es so gelöst ist (Diff, Generator-Skript, betroffene Funktionen ansehen), nicht nur das Bild.
+- Er sucht selbst nach Fehlern: Randfälle, leere Daten, Koop-Gast, Schalter an und aus, Rückweg, was der Bauer nicht geprüft hat.
+- Flickwerk nimmt er nicht ab. Er verlangt die Lösung an der Wurzel, auch wenn das Bild schon stimmt.
+- „Nicht belegbar“ ist kein Abschluss: Er plant den Beleg (Testdaten, Play-Schritt) und lässt ihn bauen.
+- Was er abnimmt, meldet er S7even als geprüft; was nicht, als offen mit Grund.
+
 ## So bleibt es schnell und sparsam
 - Ein bis zwei Punkte je Bauer, mit Vorgabe zur Wurzel (nicht flicken: vorhandenen Weg des Pakets aufrufen statt Einzelteile nachbauen).
 - Der Bauer liest nur `CLAUDE.md` und [die Kurz-Übergabe](2026-11-11-bau-kurzuebergabe.md), nicht die lange Kette. (Die Kurz-Übergabe schreibt der letzte Helfer am Ende; fehlt sie, zuerst von einem Haiku-Helfer aus der [Hauptmenü-Übergabe](2026-11-11-hauptmenue-uebergabe.md) ziehen lassen.)
