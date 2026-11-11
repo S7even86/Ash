@@ -55,20 +55,9 @@ Altes Ash (`G:\Game`, ESRPG-Gerüst) bleibt bis M2 der Rückfall, dort wird nich
 Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage hier ein: Datum, Chat, Frage, gewählter Weg (CLAUDE.md „Nachtbetrieb“). Morgens beantwortet S7even die Fragen, dann kommen sie weg. Erledigte Meldungen und Nachträge der Nächte vom 09. bis 11.11. stehen im [Archiv](archiv/stand-fertig.md) unter „Aus STAND übernommen (11.11.2026, Straffung)“.
 
 **Allgemein**
-- **Prüf-Team (07.11.):** Dürfen die Prüfer Rezeptwerte direkt ändern oder nur vorschlagen? Vorläufig: nur vorschlagen. ([Übergabe](analysis/2026-11-07-uebergabe-qa-pruefteam.md))
-- **Folge-Chat „Einparken plus Prüfung“ (Speicher-Umbau):** Modell Haiku oder Sonnet? Aufgabe 3 ist inzwischen fertig; vermutlich hinfällig, bitte bestätigen.
 
 **U5 Figur (Nacht 09./10.11., Überwacher U5), je mit vorläufigem Weg**
-- Frau (`MH_Ash_F`) in U5 oder später? Vorläufig: später, eigener Abend.
-- Hände-Platz: UMPS-Platz Vest als „Hands“ nutzen? Vorläufig ja.
 - 20 Ash-Kleidungsstücke ohne MetaHuman-Modell (Liste im U5-Plan unter u5): auf das nächste Ash-Set zeigen? Vorläufig ja.
-- AdvancedSessions für Koop über Steam behalten? Vorläufig ja.
-- Creator: drei Reiter Body · Hair · Marks, Kamera-Schwenk auf den eigenen Pod-Platz statt Spiegel-Platz, Back mit Rückfrage, Random mit Tattoo nur jedes vierte Mal, Appearance nur in der Lobby. Vorläufig alles so.
-- Probe-Tag GASP-Puppe: Figur-Drehung wie UMPS, eigener Zweig, Rückfall Weg C erlaubt, UMPS-Overlay-Posen behalten, Puppe nicht für NPCs. Vorläufig alles so.
-- Nahbilder K2–K4 im Play nicht machbar (UMPS blendet den eigenen Kopf aus), verschoben auf den u6-Handtest. Zur Kenntnis.
-- Creator-Fenster `WBP_AshCharacterPick` per `add_figur_menu.mjs` über den MCP-Server des H:\ASH-Editors portieren (erst Probe mit kleinem Teil). Vorläufig ja.
-- Creator-Daten: Spalte `reihenfolge` in `ash_figur_teile.csv` zählt über Arten hinweg (Index = Zeilenposition je Art, Spalte unbenutzt; bereinigen?); Schild der Spiegel-Ecke „Character“; 114 englische Creator-Texte aus `u6_creator_texte_vorschlag.csv` einpflegen. Vorläufig wie vorgeschlagen.
-- Blickfeld Ich-Sicht: UMPS rechnet 0,85 × Video-FOV (85 bei Vorgabe 100), Ash-Entscheidung 02.10. war 90. Faktor auf 0,9 oder fest 90? Vorläufig: UMPS-Wert bleibt.
 - Aussehen-Code: `AshFigurCode` bleibt eigene replizierte Variable in `AC_AshFigur` (kein Feld in `S_PlayerCustomization`, Werkzeug kann Strukturfelder nicht anlegen). So lassen oder morgens das Feld von Hand in die Struktur? Siehe Abschluss-Bericht U5 (Fragen 13 und 16).
 - Schilder: „14 Character“ (Hof-Raster) und „Press V“ stehen hinter der Figur und erscheinen spiegelverkehrt: versetzen oder Kamera-Hintergrund ändern? Ganzkörperbilder `u5_*_ganz.png` gleichen den Vorn-Bildern: `PlayNumberOfClients` auf 1 setzen (Editor geschlossen) und `u5_u5_check.py` wiederholen?
 - Löschfragen für den Schluss (nichts gelöscht): `Koepfe/Tmp/Unpacked` (69 tote Verweise), Probe-Kopie `BFL_Ash_Probe` in `/Game/Ash/Dev/U5`, Oskar und Epic-Standardkleidung laut U5-Plan.
