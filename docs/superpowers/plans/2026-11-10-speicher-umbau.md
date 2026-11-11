@@ -268,6 +268,14 @@ Englisch ist die Quelle, Deutsch die Übersetzung. Im Blueprint steht bis Aufgab
 
 Weitere Zeilen kommen mit Aufgabe 4 („This character is already in this world.“, „Your pack was full. The rest lies in a bag at your feet.“ aus Aufgabe 6, „Charakter-Datei ohne Kopf“ nicht).
 
+## Reisende Arten (Aufgabe 6 Schritt 1, Vorschlag 11.11., wartet auf S7even)
+Gelesen aus `DT_ItemData` (589 Zeilen) und `E_ItemType`. Arten in der Tabelle: Other 365, Armor 94, Food 62, Range Weapon 32, Melee Weapon 30, Range Weapon Attachment 6. Eine Quest-Art oder -Spalte gibt es nicht.
+- **Reist mit (Stufe 1):** Art `Melee Weapon` (Schwerter, Messer, Keulen, Hacken, Schaufeln, Wurfklinge), `Armor` (Rüstung und Kleidung), `Range Weapon Attachment`, `Range Weapon` (Bögen, Armbrüste, Speere, Äxte, Spitzhacken, Angeln, Fackel in der Hand). Dazu aus `Other` die Werkzeuge mit Halteklasse: `Ash_Hammer_Copper`, `Ash_Hammer_Iron`, `Ash_Hammer_Steel`, `Ash_Mallet`.
+- **Ausnahmen, bleiben in der Welt:** In `Range Weapon` stehen auch Bauteile (`StaticTorch`, `WallTorch`, `StorageChest`, `LargeStorageChest`, erkennbar an gesetzten `Building Data`) und der Verbrauchsgegenstand `Molotov`.
+- **Bleibt in der Welt:** `Food` (Essen, Trinken, Verbände), `Other` außer den vier Hämmern (Rohstoffe, Munition und Pfeile, Bauteile, Samen, Baupläne, Möbel).
+- **Regel für `ReistMit`:** Art in {Melee Weapon, Range Weapon, Armor, Range Weapon Attachment} und `Building Data` leer und nicht `Molotov`; dazu die vier Hämmer namentlich. Neue Werkzeuge mit Art `Other` müssen in diese Liste (Hinweis für den Skill neue-waffe-werkzeug).
+- **Frage an S7even:** Pfeile und Munition bleiben nach dieser Regel in der Welt (Vorrat). Passt das, oder sollen sie mit dem Bogen reisen?
+
 ## Was dieser Plan nicht baut
 - Charakterwahl, Weltwahl mit Reise-Stufe und die Sicherungs-Liste im Hauptmenü (Schritt 4 der Reihenfolge).
 - Steam Cloud (braucht die eigene Steam-AppId).
