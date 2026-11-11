@@ -1,0 +1,150 @@
+<title>Ash Morgen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: eine schmale Lesespalte, oben Nachtzahlen, darunter Fragen je Gruppe als Karten */
+:root{--bg:#f6f6f2;--fg:#1c1d1a;--mute:#66675f;--card:#ffffff;--line:#dfdfd6;--ok:#2d7a4c;--warn:#94600a;--bad:#b0261d;--acc:#2f4fb8;--acc-fg:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141513;--fg:#e9e9e3;--mute:#9a9b92;--card:#1d1e1b;--line:#33342f;--ok:#62c48d;--warn:#e2a849;--bad:#f0766b;--acc:#8fa3ff;--acc-fg:#10142a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141513;--fg:#e9e9e3;--mute:#9a9b92;--card:#1d1e1b;--line:#33342f;--ok:#62c48d;--warn:#e2a849;--bad:#f0766b;--acc:#8fa3ff;--acc-fg:#10142a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:720px;margin:0 auto;padding-block:20px 48px}
+h1{font-size:24px;margin:0 0 2px;text-wrap:balance}
+h2{font-size:17px;margin:28px 0 10px}
+h3{font-size:12px;margin:20px 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.mute{color:var(--mute)}
+.zahlen{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.zahl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0;font-variant-numeric:tabular-nums}
+.zahl b{display:block;font-size:20px}
+.listen{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+summary{cursor:pointer;font-weight:600}
+details ul{margin:8px 0 0;padding-left:18px}
+details li{overflow-wrap:anywhere}
+.frage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;min-width:0}
+.frage p{margin:0 0 6px;overflow-wrap:anywhere}
+.weg{color:var(--mute);font-size:14px}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button{font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;padding:6px 14px;cursor:pointer}
+button.haupt{background:var(--acc);border-color:var(--acc);color:var(--acc-fg)}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+textarea{width:100%;min-height:72px;margin-top:8px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.status{font-size:14px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+</style>
+<main>
+  <h1>Morgen</h1>
+  <p id="stand" class="mute">wird geladen …</p>
+  <section><h2>Nacht</h2><div id="nacht" class="mute">Noch kein Bericht. Er kommt jeden Morgen um 8:05 Uhr.</div></section>
+  <section><h2>Fragen für morgens</h2><div id="fragen" class="mute">Noch keine Fragen.</div></section>
+</main>
+<script>
+const $ = s => document.querySelector(s)
+function el(tag, attrs, ...kinder) {
+  const e = document.createElement(tag)
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v)
+    else e.setAttribute(k, v)
+  }
+  for (const k of kinder.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : String(k))
+  return e
+}
+const uhr = iso => new Date(iso).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' })
+let db = null, bericht = null, fragen = [], antworten = {}, offen = null, meldung = ''
+
+function liste(titel, eintraege) {
+  return el('details', {}, el('summary', {}, `${titel} (${eintraege.length})`),
+    eintraege.length ? el('ul', {}, eintraege.map(t => el('li', {}, t))) : el('p', { class: 'mute' }, 'nichts'))
+}
+const zahl = (wert, name) => el('div', { class: 'zahl' }, el('b', {}, wert), name)
+const fehlt = t => t && typeof t === 'object' && !Array.isArray(t) && 'fehler' in t
+
+function nachtZeichnen() {
+  const ziel = $('#nacht')
+  ziel.replaceChildren()
+  if (!bericht) { ziel.className = 'mute'; ziel.append('Noch kein Bericht. Er kommt jeden Morgen um 8:05 Uhr.'); return }
+  const b = bericht.bericht || {}
+  const commits = fehlt(b.commits) ? [] : b.commits || []
+  const wache = fehlt(b.wache) ? {} : b.wache || {}
+  const chats = fehlt(b.chats) ? [] : b.chats || []
+  const log = fehlt(b.log) ? null : b.log
+  ziel.className = ''
+  ziel.append(
+    el('p', { class: 'mute' }, `Seit ${uhr(b.fenster_ab)} · erstellt ${uhr(bericht.erstellt)}`),
+    el('div', { class: 'zahlen' },
+      zahl(commits.length, 'Commits'),
+      zahl(fehlt(b.neustarts) ? '?' : b.neustarts, 'Editor-Neustarts'),
+      zahl(Object.values(wache).reduce((a, n) => a + n, 0), 'Wache-Einträge'),
+      zahl(log ? log.summe_fehler : '?', 'Log-Fehler')),
+    el('div', { class: 'listen' },
+      liste('Commits', commits.map(c => `${uhr(c.zeit)} ${c.text}`)),
+      liste('Nachtwache', fehlt(b.nachtwache) ? [] : b.nachtwache || []),
+      liste('Ash-Wache', Object.entries(wache).map(([was, n]) => `${was}: ${n}`)),
+      liste('Chats', chats.map(c => `${c.zustand} · ${c.titel} · ${uhr(c.aktualisiert)}`))))
+}
+
+async function antworten_(id, wahl, text) {
+  if (!db) return
+  try {
+    await db.doc('antworten/' + id).set({ wahl, text: text || '', zeit: new Date().toISOString(), uebernommen: false })
+    offen = null
+    meldung = ''
+  } catch (e) {
+    meldung = 'Antwort nicht gespeichert: ' + (e && e.message || e) + '. Bitte erneut tippen.'
+  }
+  zeichnen()
+}
+
+function frageZeichnen(f) {
+  const a = antworten[f.id]
+  const karte = el('div', { class: 'frage' }, el('p', {}, f.text), f.vorlaeufig ? el('p', { class: 'weg' }, 'Vorläufig: ' + f.vorlaeufig) : null)
+  if (a) {
+    const was = a.wahl === 'bestaetigt' ? 'bestätigt' : a.wahl === 'anders' ? 'anders: ' + a.text : 'später'
+    const stand = a.uebernommen ? (a.hinweis ? 'nicht übernommen (' + a.hinweis + ')' : 'übernommen') : 'beantwortet, wird übernommen'
+    karte.append(el('p', { class: 'status ' + (a.uebernommen && !a.hinweis ? 'ok' : 'warn') }, `${was} · ${stand}`))
+  }
+  if (db && !(a && a.uebernommen)) {
+    karte.append(el('div', { class: 'knoepfe' },
+      el('button', { class: 'haupt', onclick: () => antworten_(f.id, 'bestaetigt', '') }, 'Bestätigen'),
+      el('button', { onclick: () => { offen = offen === f.id ? null : f.id; zeichnen() } }, 'Anders'),
+      el('button', { onclick: () => antworten_(f.id, 'spaeter', '') }, 'Später')))
+    if (offen === f.id) {
+      const feld = el('textarea', { id: 'antwort-' + f.id, placeholder: 'Deine Antwort …' })
+      karte.append(feld, el('div', { class: 'knoepfe' },
+        el('button', { class: 'haupt', onclick: () => feld.value.trim() && antworten_(f.id, 'anders', feld.value.trim()) }, 'Senden')))
+    }
+  }
+  return karte
+}
+
+function fragenZeichnen() {
+  const ziel = $('#fragen')
+  ziel.replaceChildren()
+  if (!fragen.length) { ziel.className = 'mute'; ziel.append('Keine offenen Fragen.'); return }
+  ziel.className = ''
+  let gruppe = null
+  for (const f of [...fragen].sort((x, y) => (x.nr ?? 0) - (y.nr ?? 0))) {
+    if (f.gruppe !== gruppe) { gruppe = f.gruppe; ziel.append(el('h3', {}, gruppe || 'Allgemein')) }
+    ziel.append(frageZeichnen(f))
+  }
+}
+
+function zeichnen() {
+  nachtZeichnen()
+  fragenZeichnen()
+  const n = fragen.filter(f => !antworten[f.id]).length
+  const s = $('#stand')
+  s.className = meldung ? 'bad' : 'mute'
+  s.textContent = meldung || (db ? `${n} von ${fragen.length} Fragen offen` : 'Ohne Anmeldung nur lesbar.')
+}
+
+claude.use('db').then(d => {
+  db = d
+  if (!d) { $('#stand').textContent = 'Keine Datenbank erreichbar. Bitte angemeldet öffnen.'; return }
+  const warte = setTimeout(() => { $('#stand').textContent = 'Daten kommen nicht an. Seite später neu öffnen.' }, 10000)
+  const fertig = () => clearTimeout(warte)
+  const fehler = e => { fertig(); meldung = 'Fehler beim Laden: ' + (e && e.message || e); zeichnen() }
+  d.doc('bericht/aktuell').onSnapshot(s => { fertig(); bericht = s.exists ? s.data() : null; zeichnen() }, fehler)
+  d.collection('fragen').onSnapshot(q => { fertig(); fragen = q.docs.map(x => ({ id: x.id, ...x.data() })); zeichnen() }, fehler)
+  d.collection('antworten').onSnapshot(q => { fertig(); antworten = Object.fromEntries(q.docs.map(x => [x.id, x.data()])); zeichnen() }, fehler)
+})
+</script>
