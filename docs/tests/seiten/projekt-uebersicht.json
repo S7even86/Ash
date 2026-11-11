@@ -39,53 +39,158 @@
   },
   {
    "nr": "8",
-   "name": "Probe der harten Teile",
-   "stand": "offen"
-  },
-  {
-   "nr": "9",
    "name": "U5 Figur (MetaHuman)",
    "stand": "laeuft"
   },
   {
-   "nr": "10",
-   "name": "Schaden und Ash-Nahkampf",
-   "stand": "offen"
+   "name": "Probe der harten Teile",
+   "stand": "offen",
+   "nr": "9"
   },
   {
-   "nr": "11",
-   "name": "U3b Teil 1 Bauen",
-   "stand": "offen"
+   "name": "Schaden an einer Stelle",
+   "stand": "offen",
+   "nr": "10"
   },
   {
-   "nr": "12",
-   "name": "U6a Welt ohne Ställe",
-   "stand": "offen"
+   "name": "Kombo-Fenster",
+   "stand": "offen",
+   "nr": "11"
   },
   {
-   "nr": "13",
+   "name": "Block und Parade",
+   "stand": "offen",
+   "nr": "12"
+  },
+  {
+   "name": "Taumeln",
+   "stand": "offen",
+   "nr": "13"
+  },
+  {
+   "name": "Lauf- und Schleich-Angriff",
+   "stand": "offen",
+   "nr": "14"
+  },
+  {
+   "name": "Hinrichtung",
+   "stand": "offen",
+   "nr": "15"
+  },
+  {
+   "name": "Feinschliff der Waffen",
+   "stand": "offen",
+   "nr": "16"
+  },
+  {
+   "name": "GASP als Grundart",
+   "stand": "offen",
+   "nr": "17"
+  },
+  {
+   "name": "Bewegungsarten tauschen",
+   "stand": "offen",
+   "nr": "18"
+  },
+  {
+   "name": "Hausteile anlegen",
+   "stand": "offen",
+   "nr": "19"
+  },
+  {
+   "name": "Aufwerten",
+   "stand": "offen",
+   "nr": "20"
+  },
+  {
+   "name": "Rückgabe und Fahne",
+   "stand": "offen",
+   "nr": "21"
+  },
+  {
+   "name": "Platzierbares",
+   "stand": "offen",
+   "nr": "22"
+  },
+  {
+   "name": "Testkarte und Handtest Bauen",
+   "stand": "offen",
+   "nr": "23"
+  },
+  {
+   "name": "Fällen und Abbauen",
+   "stand": "offen",
+   "nr": "24"
+  },
+  {
+   "name": "Sammelpflanzen",
+   "stand": "offen",
+   "nr": "25"
+  },
+  {
+   "name": "Ställe",
+   "stand": "offen",
+   "nr": "26"
+  },
+  {
    "name": "Tester-Karte füllen",
-   "stand": "offen"
+   "stand": "offen",
+   "nr": "27"
   },
   {
-   "nr": "14",
    "name": "M1 Ash-Schleife",
-   "stand": "offen"
+   "stand": "offen",
+   "nr": "28"
   },
   {
-   "nr": "15",
-   "name": "U3b Teil 2 Sonderformen",
-   "stand": "offen"
+   "name": "Sonderformen",
+   "stand": "offen",
+   "nr": "29"
   },
   {
-   "nr": "16",
-   "name": "U6b Tiefe",
-   "stand": "offen"
+   "name": "Verderben",
+   "stand": "offen",
+   "nr": "30"
   },
   {
-   "nr": "17",
+   "name": "Baupläne",
+   "stand": "offen",
+   "nr": "31"
+  },
+  {
+   "name": "Stationsstufen",
+   "stand": "offen",
+   "nr": "32"
+  },
+  {
+   "name": "Pfeilarten",
+   "stand": "offen",
+   "nr": "33"
+  },
+  {
+   "name": "Startkarten und Paketspuren",
+   "stand": "offen",
+   "nr": "34"
+  },
+  {
+   "name": "Steam und Koop",
+   "stand": "offen",
+   "nr": "35"
+  },
+  {
+   "name": "Packen und Prüfen",
+   "stand": "offen",
+   "nr": "36"
+  },
+  {
+   "name": "Koop mit Freund",
+   "stand": "offen",
+   "nr": "37"
+  },
+  {
    "name": "M2 Gleichstand",
-   "stand": "offen"
+   "stand": "offen",
+   "nr": "38"
   }
  ],
  "entscheiden": [],
@@ -121,6 +226,7 @@
   }
  ],
  "geaendert": [
+  "Roadmap: kommende Punkte in 30 kleine Kapitel nach Spielgefühl gegliedert (Kämpfen, Bewegen, Bauen, Welt, Tiefe, Tester-Build); jedes Kapitel bekommt einen eigenen Handtest (S7even 11.11.).",
   "Antworten umgesetzt: M0-Punkte (M0 Koop spielbar, M0 Prüfpunkte, Koop über Steam) aus STAND gestrichen, Text im Archiv; Gedächtnisdateien zu ESRPG erledigt.",
   "ESRPG aufgeräumt: Unterlagen, fünf Skripte und Spike/ESRPG gelöscht, Erfahrungen und Fallen in docs/reference/esrpg-lehren.md gesichert; Gedächtnisdateien dazu gekürzt.",
   "Tools: 704 Skripte des alten Ash nach Tools/archiv-altes-ash verschoben, Verweise nachgezogen (Liste: docs/analysis/2026-11-11-tools-sortierung.md).",
