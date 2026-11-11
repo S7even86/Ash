@@ -1,0 +1,10 @@
+import unreal
+sav = unreal.load_asset("/Game/Ash/Core/Save/SAV_AshCharacter")
+cdo = unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Save/SAV_AshCharacter.SAV_AshCharacter_C"))
+cdo.set_editor_property("Version", 1)
+unreal.BlueprintEditorLibrary.compile_blueprint(sav)
+print("PROBE ach version", unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Save/SAV_AshCharacter.SAV_AshCharacter_C")).get_editor_property("Version"))
+print("PROBE ach saved", unreal.EditorAssetLibrary.save_loaded_asset(sav, only_if_is_dirty=False))
+opt = unreal.load_asset("/Game/Ash/Core/Save/SAV_Options")
+unreal.BlueprintEditorLibrary.compile_blueprint(opt)
+print("PROBE opt saved", unreal.EditorAssetLibrary.save_loaded_asset(opt, only_if_is_dirty=False))

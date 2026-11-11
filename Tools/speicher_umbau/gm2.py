@@ -1,0 +1,10 @@
+import unreal
+gm = unreal.load_asset("/Game/Ash/Dev/SpeicherProbe/BP_SpeicherProbeGM2")
+gmc = unreal.load_class(None, "/Game/Ash/Dev/SpeicherProbe/BP_SpeicherProbeGM2.BP_SpeicherProbeGM2_C")
+pcc = unreal.load_class(None, "/Game/Ash/Dev/SpeicherProbe/BP_SpeicherProbeController2.BP_SpeicherProbeController2_C")
+cdo = unreal.get_default_object(gmc)
+cdo.modify()
+cdo.set_editor_property("player_controller_class", pcc)
+unreal.BlueprintEditorLibrary.compile_blueprint(gm)
+print("PROBE gm2 saved", unreal.EditorAssetLibrary.save_loaded_asset(gm, only_if_is_dirty=False))
+print("PROBE pc2", unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Dev/SpeicherProbe/BP_SpeicherProbeGM2.BP_SpeicherProbeGM2_C")).get_editor_property("player_controller_class"))

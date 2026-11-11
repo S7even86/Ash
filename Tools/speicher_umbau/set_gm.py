@@ -1,0 +1,13 @@
+import unreal
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+gm = unreal.load_asset("/Game/Ash/Dev/SpeicherProbe/BP_SpeicherProbeGM")
+gmc = unreal.load_class(None, "/Game/Ash/Dev/SpeicherProbe/BP_SpeicherProbeGM.BP_SpeicherProbeGM_C")
+cdo = unreal.get_default_object(gmc)
+cdo.set_editor_property("player_controller_class", unreal.load_class(None, "/Game/Ash/Dev/SpeicherProbe/BP_SpeicherProbeController.BP_SpeicherProbeController_C"))
+print("PROBE gm saved", unreal.EditorAssetLibrary.save_loaded_asset(gm, only_if_is_dirty=False))
+world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+ws = world.get_world_settings()
+ws.set_editor_property("default_game_mode", gmc)
+print("PROBE world gm", ws.get_editor_property("default_game_mode"))
+print("PROBE level saved", les.save_current_level())
+print("PROBE world name", world.get_name())

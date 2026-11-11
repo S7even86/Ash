@@ -1,0 +1,5 @@
+(fn ProbeFuellen (Wert)
+  (bind neu (Utilities|Struct|MakeSInventoryItem :ID_2_1F4451EE4759095BA0D31BB237483A5E "Workbench_Sword" :Amount_5_1F2975454CE296A7C7033BA39535256F 1 :Durability_17_EACE862B4A67C4626DE918B12D7D20BB 100.0))
+  (bind liste (Utilities|Array|MakeArray neu))
+  (bind ausgabe (Utilities|Struct|SetmembersinSPlayerSave :StructRef Wert :Inventory liste))
+  (return ausgabe))

@@ -1,0 +1,11 @@
+import unreal
+sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+comp = unreal.load_class(None, "/Game/Ash/Core/Components/BPC_AshCharakterServer.BPC_AshCharakterServer_C")
+bp = unreal.load_asset("/Game/Ash/Core/SurvivalGamemode")
+handles = sub.k2_gather_subobject_data_for_blueprint(bp)
+before = len(handles)
+params = unreal.AddNewSubobjectParams(parent_handle=handles[0], new_class=comp, blueprint_context=bp)
+new_handle, fail = sub.add_new_subobject(params)
+print("PROBE gm before", before, "fail", fail)
+unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+print("PROBE gm saved", unreal.EditorAssetLibrary.save_loaded_asset(bp, only_if_is_dirty=False), "after", len(sub.k2_gather_subobject_data_for_blueprint(bp)))

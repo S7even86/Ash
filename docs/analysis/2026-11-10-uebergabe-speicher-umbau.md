@@ -2,6 +2,13 @@
 
 Stand 10.11.2026, abends. Plan: [Speicher-Umbau](../superpowers/plans/2026-11-10-speicher-umbau.md). Entwurf: [Charakter und Welt getrennt speichern](../superpowers/specs/2026-11-10-charakter-welt-trennung-design.md).
 
+## Nachtrag 11.11. mittags (Überwacher): Endstand des ersten Bau-Chats
+- **Gebaut und committet:** `Einparken(PlayerUID, CharacterId) → Gefunden, AusWelt` in `BPC_AshCharakterServer` (H:\ASH `b9fcb13`), Plan-Eintrag `6edc2b952`. `BPC_ServerSaveSystem` ist wieder im Stand des Repos (aus Git zurückgeholt, Freigabe S7even 11.11.).
+- **Gesichert:** Alle Skripte und DSL-Texte des ersten Bau-Chats liegen jetzt in `Tools/speicher_umbau/` (70 Dateien, vorher nur in seinem Arbeitsordner). Wichtig: `parken_cases.py` und `parken_run.py` (Prüfung der Park-Fälle im Play), `einp1.dsl` bis `einp6.dsl` (Stände von `Einparken`, `einp6.dsl` ist der letzte), `SaveGames_vorher.md5` (Prüfsummen von S7evens Spielständen), `pie_start.py`, `pie_end.py`, `mcp_raw.mjs`. Das im Plan genannte `Tools/ash_charakter_pruefung.py` gibt es nicht; die Prüfungen liegen als Einzelskripte dort.
+- **Fehler in `Einparken`, vom Überwacher im Log gefunden (Ash.log 11.11. 12:19:39 UTC):** Meldet sich Charakter B unter einer Kennung, unter der Charakter A liegt, gibt die Funktion `Gefunden = True` und als `AusWelt` den Eintrag von A mit 12 Gegenständen zurück („PROBE C2 demo->ChB True AusWelt items 12“). Richtig wäre `Gefunden = False` und ein leerer `AusWelt`, sonst erbt B den Rucksack von A. Die Prüfung hat das nicht bemerkt, weil sie für Fall 2 nur die Park-Datei und die Zuordnung ansah.
+- **Schwäche der Prüfung:** Die Park-Datei `…_PARK_ChA.sav` lag schon vor Fall 1 im Testordner („PROBE C1 files“ zeigt sie). Ob Fall 2 sie wirklich geschrieben hat, ist damit nicht belegt. Die Prüfung muss mit einem Ordner ohne Park-Dateien beginnen und die Änderungszeit der Datei vergleichen.
+- **Folge:** Aufgabe 3 gilt als „Teil fertig, offen: Rückgabe bei fremdem Charakter, saubere Prüfung“. Das ist die erste Arbeit des Folge-Chats.
+
 ## Worum es geht
 
 Jeder Charakter liegt als eigene Datei beim Spieler, der UMPS-Welt-Stand bleibt. Mehr im Plan. Die Lage ist anders als der Plan an einigen Stellen annimmt; das steht unten.
