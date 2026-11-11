@@ -43,69 +43,51 @@ Begründungen, Abhängigkeiten, Aufwand: [Entwurf Roadmap spielbar](superpowers/
 
 Zum Speicher-Umbau: mehrere Charaktere je Spieler, erst Charakter, dann Welt; Welt auf Host oder später Server; Quests getrennt in Welt und persönlich; 10 Sicherungen je Welt und Charakter (Vorbild Enshrouded). Betrifft Charakterwahl, Weltwahl und das UMPS-Speichern. Reihenfolge entschieden: MetaHuman, Charakter-Editor, Speicher-Umbau, Hauptmenü.
 
-### Als Nächstes, in dieser Reihenfolge
+### Als Nächstes
 
-Jeder Block ist in kleine Kapitel geteilt (etwa ein halber bis ein Bautag). Aufwand in Stunden aus den Plänen, noch nicht neu geschätzt. Handtest je Kapitel nach Regel 0010; ob kleine Kapitel zu einem Handtest zusammenfallen dürfen, entscheidet S7even.
+Nach Spielgefühl gegliedert, jedes Kapitel etwa ein halber bis ein Bautag (Stunden aus den Plänen, noch nicht neu geschätzt). Reihenfolge der Gruppen: Kämpfen, Bewegen, Bauen, Welt, dann **M1**; danach Tiefe, Tester-Build, **M2**. Handtest je Kapitel nach Regel 0010; ob kleine Kapitel einen Handtest teilen dürfen, entscheidet S7even.
 
-**A. Probe der harten Teile** ([Übergabe](analysis/2026-11-08-uebergabe-probe-harte-teile.md))
+**Kämpfen** ([Schaden](superpowers/specs/2026-11-02-schaden-eine-stelle-design.md), Aufgaben g11–g15 im [Plan U6](superpowers/plans/2026-11-05-u6-ash-eigenes.md), [Übergabe Probe](analysis/2026-11-08-uebergabe-probe-harte-teile.md))
+- Probe der harten Teile: Beleg, dass Ash-Nahkampf und Kleidung am MetaHuman auf UMPS laufen (höchstens 2 Bautage)
+- Schaden an einer Stelle: alle Schadens-, Rüstungs- und Haltbarkeitswerte aus einer Tabelle
+- Kombo-Fenster und schwere Kombo (8 h)
+- Block und Parade ohne Schild (6 h)
+- Taumeln mit Kamerastoß (5 h)
+- Lauf- und Schleich-Angriff (3 h)
+- Hinrichtung (6 h)
+- Feinschliff der Waffen (6 h)
 
-| Nr | Kapitel | Was danach geht | Aufwand |
-|---|---|---|---|
-| A1 | Probe der harten Teile | Beleg, dass Ash-Nahkampf und Kleidung am MetaHuman auf UMPS laufen; Schätzung für GASP | höchstens 2 Bautage |
+**Bewegen** ([Bewegungs-Sichtung](analysis/2026-11-09-bewegung-metahuman-vergleich.md), Empfehlung 9–12 Bautage mit dem Kampf)
+- GASP als Grundart: Gehen, Laufen, Springen am MetaHuman (S7even 10.11.)
+- Bewegungsarten tauschen: je Art die beste Quelle einsetzen (Klettern, Schwimmen)
 
-**B. Schaden, Bewegung und Ash-Nahkampf** (direkt nach U5; Entwurf [Schaden](superpowers/specs/2026-11-02-schaden-eine-stelle-design.md), [Bewegungs-Sichtung](analysis/2026-11-09-bewegung-metahuman-vergleich.md), Aufgaben g11–g15 im [Plan U6](superpowers/plans/2026-11-05-u6-ash-eigenes.md))
+**Bauen** ([Schritte](superpowers/plans/2026-11-05-u3b-bauen-schritte.md))
+- Hausteile anlegen: Häuser aus Ash-Teilen, Gruppe für Gruppe
+- Aufwerten der Bauteile
+- Rückgabe beim Abriss und Fahne als Land-Anspruch
+- Platzierbares: Betten, Stationen, Dekoration
+- Testkarte und Handtest Bauen
 
-| Nr | Kapitel | Was danach geht | Aufwand |
-|---|---|---|---|
-| B1 | Schaden an einer Stelle | alle Schadens-, Rüstungs- und Haltbarkeitswerte aus einer Tabelle, Schreib- und Prüfskript | offen |
-| B2 | Bewegung: GASP als Grundart | Gehen, Laufen, Springen mit GASP am MetaHuman (S7even 10.11.) | Empfehlung gesamt 9–12 Bautage mit B3 bis B8 und Klettern |
-| B3 | Kombo-Fenster und schwere Kombo | Ash-Kombos mit Zeitfenster | 8 h |
-| B4 | Block und Parade ohne Schild | Parade mit Konter | 6 h |
-| B5 | Taumeln mit Kamerastoß | Treffer wirken spürbar | 5 h |
-| B6 | Lauf- und Schleich-Angriff | Angriff aus dem Lauf und aus der Hocke | 3 h |
-| B7 | Hinrichtung | Hinrichtungen am Boden und stehend | 6 h |
-| B8 | Feinschliff der Waffen | Werte und Gefühl der Waffen angleichen | 6 h |
-| B9 | Bewegungsarten tauschen | je Bewegungsart die beste Quelle (Klettern, Schwimmen) einsetzen | offen |
+**Welt** ([Schritte](superpowers/plans/2026-11-05-u6a-schritte.md))
+- Fällen und Abbauen mit Ash-Holzgruppen: Bäume, Felsen, Tierbeute (8 h)
+- Sammelpflanzen: 37 Pflanzen mit Beute (5 h)
+- Ställe nach UMPS-Züchten: Holzstall, Futtertrog, 15 Nutztiere (9 h)
+- Tester-Karte füllen: Beute, Pflanzen, Tiere, Gegner auf `L_AshWorld`, nur in Spielernähe
+- **M1 Ash-Schleife:** der ganze Ablauf von M0 mit Ash-Inhalt, -Fenstern und -Häusern, spätestens rund 21 Bautage nach M0
 
-**C. Bauen** ([Schritte](superpowers/plans/2026-11-05-u3b-bauen-schritte.md))
+**Tiefe nach M1** ([Plan U6](superpowers/plans/2026-11-05-u6-ash-eigenes.md))
+- Sonderformen: Dachschrägen, Ecken, übrige 61 Bauteile
+- Verderben (10 h)
+- Baupläne und gelernte Rezepte (10 h)
+- Stationsstufen (4 h)
+- Weitere Pfeilarten (5 h)
 
-| Nr | Kapitel | Was danach geht | Aufwand |
-|---|---|---|---|
-| C1 | Hausteile anlegen | Häuser aus Ash-Teilen, Gruppe für Gruppe | offen |
-| C2 | Aufwerten | Bauteile Stufe für Stufe aufwerten | offen |
-| C3 | Rückgabe und Fahne | Abriss gibt Material zurück, Fahne als Land-Anspruch | offen |
-| C4 | Platzierbares | alle Platzierbaren (Betten, Stationen, Dekoration) | offen |
-| C5 | Testkarte und Handtest Bauen | Plätze auf `L_AshTests`, Handtest U3b | offen |
-
-**D. Welt** ([Schritte](superpowers/plans/2026-11-05-u6a-schritte.md))
-
-| Nr | Kapitel | Was danach geht | Aufwand |
-|---|---|---|---|
-| D1 | Fällen und Abbauen mit Ash-Holzgruppen | Bäume, Felsen, Tierbeute mit Ash-Gruppen | 8 h |
-| D2 | Sammelpflanzen | 37 Sammelpflanzen mit Beute | 5 h |
-| D3 | Ställe nach UMPS-Züchten | Holzstall, Futtertrog, 15 Nutztiere | 9 h |
-| D4 | Tester-Karte füllen | Beute, Pflanzen, Tiere, Gegner auf `L_AshWorld`, nur in Spielernähe | offen (Entwurf §5) |
-| M1 | **Ash-Schleife** | der ganze Ablauf von M0 mit Ash-Inhalt, -Fenstern und -Häusern | spätestens rund 21 Bautage nach M0 (Entwurf §1) |
-
-**E. Tiefe nach M1** ([Plan U6](superpowers/plans/2026-11-05-u6-ash-eigenes.md))
-
-| Nr | Kapitel | Was danach geht | Aufwand |
-|---|---|---|---|
-| E1 | Sonderformen | Dachschrägen, Ecken, übrige 61 Bauteile | offen |
-| E2 | Verderben | Essen verdirbt, Vorräte haben Frist | 10 h |
-| E3 | Baupläne und gelernte Rezepte | Rezepte durch Pläne freischalten | 10 h |
-| E4 | Stationsstufen | Stationen aufwerten | 4 h |
-| E5 | Weitere Pfeilarten | Pfeile mit eigenen Wirkungen | 5 h |
-
-**F. Tester-Build** ([Plan](superpowers/plans/2026-11-05-tester-build.md))
-
-| Nr | Kapitel | Was danach geht | Aufwand |
-|---|---|---|---|
-| F1 | Startkarten und Paketspuren | Kartenliste, Paket-Namen aus dem Spiel entfernt | 6 h |
-| F2 | Steam und Koop | Koop über Steam wie im alten Build | 4 h |
-| F3 | Packen und Prüfen | Packaging-Einstellungen, Packen, Prüfung im Paket allein | 6 h |
-| F4 | Koop mit dem Freund und Weitergabe | Test über Steam, Weitergabe an die Tester | 3 h plus Termin |
-| M2 | **Gleichstand** | gepacktes Spiel, erster Koop über Steam | rund 31–37 Bautage nach Start von M0 |
+**Tester-Build** ([Plan](superpowers/plans/2026-11-05-tester-build.md))
+- Startkarten und Paketspuren entfernen (6 h)
+- Steam und Koop wie im alten Build (4 h)
+- Packen und Prüfen im Paket allein (6 h)
+- Koop mit dem Freund über Steam, Weitergabe an die Tester (3 h plus Termin)
+- **M2 Gleichstand:** gepacktes Spiel, erster Koop über Steam, rund 31–37 Bautage nach Start von M0
 
 Eigene Runden nach Wunsch von S7even, vor Schaden/Nahkampf möglich: Kisten (drei Truhen aus dem alten Ash) und Übersetzung.
 
@@ -171,6 +153,6 @@ Ziel: Hauptstory von etwa 40 bis 70 Stunden plus Sandbox, Steam, PC, allein voll
 
 ## Letzte Pflege
 
-- 11.11.2026: „Als Nächstes“ in kleine Kapitel A1 bis F4 geteilt (aus den Aufgaben der Pläne); Roadmap neu gegliedert, Speicher-Umbau als eigene Zeile.
+- 11.11.2026: „Als Nächstes“ in kleine Kapitel geteilt und nach Spielgefühl gegliedert (Kämpfen, Bewegen, Bauen, Welt, Tiefe, Tester-Build); Roadmap neu gegliedert, Speicher-Umbau als eigene Zeile.
 - 10.11.2026: U5-Stand nachgetragen, Bewegungs-Entscheidung (GASP als Grundart), Charakter-Welt-Trennung als neues Thema.
 - 09.11.2026 abends (S7even): Reihenfolge geändert, nach der Probe der harten Teile zuerst U5 und Schaden/Nahkampf mit GASP, dann Bauen und Welt.
