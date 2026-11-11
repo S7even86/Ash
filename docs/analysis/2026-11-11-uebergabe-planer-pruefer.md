@@ -52,6 +52,8 @@ Seit 23 Uhr dazu, am Bild geprüft:
 
 12.11. 0:35: Handtest-Seite Menü/Speicher veröffentlicht, 34 Punkte, Urteile im Seitenspeicher (Sammlung `bewertung`, lädt beim Öffnen): https://claude.ai/artifact/SgTFrrkkXQ5sgTzCgcfkUp (G:\Game `187b98529`, Code geprüft). Wird nach dem laufenden Bau um neue Punkte ergänzt.
 
+12.11. 1 Uhr: Alter Überwacher-Chat beendet, sein Bauer hat nichts gebaut (zwei breite Scans haben den Editor eine Stunde blockiert; nie wieder ganz /Game scannen). Namens-Befund: `PlayerName` in 19 Dateien; für die Schlüssel-Frage reicht die enge Liste BPC_SocialSystem, BPC_PlayerComponent, BPC_LobbyComponent, BP_Holdable_Building, BP_Holdable_BuildingPlan, S_PlayerInfo; Chat und W_Subtitle rufen BFL.GetPlayerName direkt. Wurzeln Aussehen: leerer AshFigurCode → Anzeige 0 = Brown; FensterPod lädt leeres MakeSPlayerSave statt CHAR_<id>. Bauer für Aussehen läuft (wartet auf den Editor). Editor-Neustart durch den Planer wurde von der Rechte-Prüfung abgelehnt.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
