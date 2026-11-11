@@ -1,6 +1,6 @@
 # Nacharbeit Dialog und Abstimmung (Fassung 2) – Festlegungen S7even 08.10. (Nachmittag), abgenommen „passt“
 
-Vorschau (verbindlich): `docs/tests/seiten/ash-dialog-vorschau.html` (Artifact 8nmCRdihX5Abq6Lo2kjBi9; #gespraech, #abstimmung), Bild
+Vorschau (verbindlich): `docs/archiv/vor-umps/tests/seiten/ash-dialog-vorschau.html` (Artifact 8nmCRdihX5Abq6Lo2kjBi9; #gespraech, #abstimmung), Bild
 `docs/tests/bilder/interface/vorgabe/dialog-v2-vorschau.png`. Basis: Task-5-Entwurf `WBP_AshDialogueFrame` + `WBP_AshVote`, ESRPG
 `UI_Dialogue`/`UI_DialogueReply` umgehängt (Weg A). NPCs/Dialoge kommen mit Paket 12 (Test: ESRPG-Demo-NPC).
 

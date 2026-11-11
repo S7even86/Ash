@@ -113,7 +113,7 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
 - `check_hud.py` drückte seit dem 19.10. die falsche Licht-Taste (F statt T); berichtigt.
 
 ## Offen
-- **Handtest** [Bauteile](https://claude.ai/artifact/SnkaqbGNpuwCwb2HYZbRQR) ([Liste](../../../tests/2026-10-28-bauteile-handtest.md)): Punkte 1 und 6 passen, 2, 3, 5 nach den Fixes neu urteilen, Punkt 4 mit der Notiz „verstehe ich nicht“, Punkte 7 bis 23 offen. [Tiere](https://claude.ai/artifact/Dj2VWvMnN6n1fDRyn7Tezx) Punkt 16. Danach Kapitel 6 in STAND und ROADMAP schließen und „Fertig“ aufräumen.
+- **Handtest** [Bauteile](https://claude.ai/artifact/SnkaqbGNpuwCwb2HYZbRQR) ([Liste](../../../archiv/vor-umps/tests/2026-10-28-bauteile-handtest.md)): Punkte 1 und 6 passen, 2, 3, 5 nach den Fixes neu urteilen, Punkt 4 mit der Notiz „verstehe ich nicht“, Punkte 7 bis 23 offen. [Tiere](https://claude.ai/artifact/Dj2VWvMnN6n1fDRyn7Tezx) Punkt 16. Danach Kapitel 6 in STAND und ROADMAP schließen und „Fertig“ aufräumen.
 - Bauvorschau: Schatten, Rückseite, Puppe und Pflanzen sind nur aus Dateien abgeleitet, Urteil in Handtest Punkt 23.
 - Englische Hinweise „Open“ und „Close“ wirken nach dem nächsten Editor-Neustart.
 - Grenzen, bewusst nicht behoben, Folge nur beim Abriss oder selten:

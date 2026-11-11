@@ -139,7 +139,7 @@ Kürbis-Stufen 1/2 über Skalierung.
 Prüfung: je Pflanze säen, wachsen lassen (Testzeit verkürzen), ernten; Koop: zweiter Spieler sieht dieselbe Stufe. Commit.
 
 ### Aufgabe 6 – Handtest – ✅ ausgelesen 28.10.: 17 passt, G2 falsch (Gießkanne → Kapitel 4), C1/E1/F1/G4 später
-**Stand:** Seite https://claude.ai/artifact/5YtwT3BhUmBP11xbhdcnGa, Liste `docs/tests/2026-10-27-essen-umzug-handtest.md`; Kiste „Zutaten aller Stationen“ (`Ash_Debug_Werkbereich`) um Ei, fünf Samen und Dünger ergänzt.
+**Stand:** Seite https://claude.ai/artifact/5YtwT3BhUmBP11xbhdcnGa, Liste `docs/archiv/vor-umps/tests/2026-10-27-essen-umzug-handtest.md`; Kiste „Zutaten aller Stationen“ (`Ash_Debug_Werkbereich`) um Ei, fünf Samen und Dünger ergänzt.
 Schritte: Handtest-Seite (Artifact mit Urteils-Knöpfen) mit je einem Punkt pro Gegenstand, Rezept und Pflanze; Ergebnis in `docs/tests/`.
 Commit: Handtest-Liste.
 

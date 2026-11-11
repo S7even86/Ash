@@ -167,4 +167,4 @@ Scan: 0 kaputte Material-Instanzen in den neuen Packs, statische Verweisprüfung
   - Die Demo ist düster, weil sie keinen echten Himmel hat: nur eine Himmelskuppel mit HDR-Bild, Sonnenstärke 2 bei warmen 5.500 K, feste Belichtung, warmes Nebel-Gegenlicht.
   - Übernommen: Nebelfarben, Streuung und Albedo der Demo (`Tools/archiv-altes-ash/tune_brushify_atmosphere.py`). Ferne Berge wirken dadurch klarer und bläulicher.
   - Noch nicht wirksam: die Nebeldichte über `DVSFogScale` (Variable jetzt pro Karte einstellbar, Messwert bleibt aber 0,0375, Ursache offen) und eine dunklere Belichtung (−2,2 statt −1,5, kaum Wirkung; wird vermutlich vom Belichtungs-Ausgleich des Himmelstreibers überstimmt).
-- **Vorschläge Fluss, POIs, Tarnung:** `docs/analysis/2026-10-05-brushify-tal-vorschlaege.md`, Karte `docs/tests/bilder/brushify_tal_vorschlag.png`.
+- **Vorschläge Fluss, POIs, Tarnung:** `docs/archiv/vor-umps/analysis/2026-10-05-brushify-tal-vorschlaege.md`, Karte `docs/tests/bilder/brushify_tal_vorschlag.png`.

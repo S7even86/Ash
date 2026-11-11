@@ -26,5 +26,5 @@ Datum: 2026-09-27 · Status: **entschieden** · Bezug: Spec Abschnitt 4.4 und 7,
 
 ## Offene Punkte
 - `LoadData_BPI`-Meldungen auf `Demo_Multiplayer` (SpawnPoint, Spieler-Charakter) sind auf der WP-Karte nicht aufgetreten; Ursache dort noch offen, für Ash nicht blockierend.
-- Laden aus dem Pausemenü ist bei ESRPG Einzelspieler (siehe `docs/tests/week-01-checkliste.md`); Koop-Laden für Ash in Woche 11.
+- Laden aus dem Pausemenü ist bei ESRPG Einzelspieler (siehe `docs/archiv/vor-umps/tests/week-01-checkliste.md`); Koop-Laden für Ash in Woche 11.
 - Abgelegte Items: Beim ersten Test (Demo_Multiplayer) war ein abgelegter Trank nach dem Laden weg; auf `Demo_WP` blieben abgelegte Items erhalten. Vermutlich war der Trank nach dem Speichern abgelegt worden. Beobachten.

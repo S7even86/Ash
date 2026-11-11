@@ -1,6 +1,6 @@
 # Nacharbeit Tagebuch (Fassung 2) – Festlegungen S7even 08.10. (Vormittag), abgenommen „passt“
 
-Vorschau (verbindlich): `docs/tests/seiten/ash-tagebuch-vorschau.html` (Artifact TKuBpPAvkmmrKYbGa5JiqV; #quest, #notiz), Bild
+Vorschau (verbindlich): `docs/archiv/vor-umps/tests/seiten/ash-tagebuch-vorschau.html` (Artifact TKuBpPAvkmmrKYbGa5JiqV; #quest, #notiz), Bild
 `docs/tests/bilder/interface/vorgabe/tagebuch-v2-vorschau.png`. Rahmen/Ring aus „Inventar Fassung 2“. Kein Cormorant mehr im Tagebuch.
 
 - **Kopfzeile:** nur der Ring (Tagebuch aktiv). Tag/Uhrzeit nicht mehr in der Kopfzeile, sondern in der Kennzeile des Quest-Kastens.

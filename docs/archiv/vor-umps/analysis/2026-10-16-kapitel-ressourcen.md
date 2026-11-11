@@ -92,7 +92,7 @@ Gebaut: Kerbe je Hieb (4 Stufen), Zittern, Blätter, Knarzen, Fall vom Spieler w
 Blätterwolke, Äste als Sammelgut, liegender Stamm in 3 Stücken mit Holz am Boden (besseres Beil = mehr Holz), Stumpf bleibt, Nachwachsen
 (Setzling nach 1,5, großer Baum nach 3 Spieltagen, nur ohne Spieler/Bauteil in der Nähe), Verrotten der Reste, Speichern/Laden und Spätbeitritt.
 Echte Modelle eingetragen (Tabelle §6, Buchen-Texturen auf 4K). Einstellungen: Anleitung `docs/anleitungen/editor-einstellungen.md` §46;
-Handtest für S7even: `docs/tests/baeume-faellen-handtest.md`; ESRPG-Baum innen: `docs/reference/esrpg-lehren.md`.
+Handtest für S7even: `docs/archiv/vor-umps/tests/baeume-faellen-handtest.md`; ESRPG-Baum innen: `docs/reference/esrpg-lehren.md`.
 
 **Prüfungen am 16.10. abends (nach dem Modell-Tausch, ein Spieler, leichte Grafik):** `baum_kerbe_bew`, `baum_fall_bew`, `baum_zerlegen_bew`,
 `baum_reste_bew`, `baum_nachwachsen_bew`, `baum_speicher_bew`, `werkzeug_fx_bew` – alle bestanden. Die Zwei-Spieler-Prüfungen

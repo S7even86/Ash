@@ -2,7 +2,7 @@
 
 Auftrag S7even 17.10.: „Suche die anderen pflanzlichen Rohstoffe, die wir noch brauchen, auch einen Busch für Stöcke usw. Erstelle einen
 Einbauplan, mindestens 2 Beispiele pro Rohstoff. Sprich dich mit dem Waffen-Chat ab.“ Gehört zum Kapitel Ressourcen (Roadmap Schritt H),
-Teil Pflanzen. Holz, Bäume, Totholz und Äste sind fertig (siehe `docs/analysis/2026-10-16-kapitel-ressourcen.md`).
+Teil Pflanzen. Holz, Bäume, Totholz und Äste sind fertig (siehe `docs/archiv/vor-umps/analysis/2026-10-16-kapitel-ressourcen.md`).
 
 **Nur gesucht und geplant – noch nichts gebaut.** Absprache Waffen-Chat (17.10. nachts): Er baut den Spieler-Bogen im Editor; ich baue erst
 nach seinem „frei“. Er braucht von hier **Eisenhut** (`Ash_Herb_Aconite`, Giftpfeil) und **Harz** (`Ash_Resin`, Feuerpfeil) – beide sind unten eingeplant.

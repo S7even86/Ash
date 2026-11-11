@@ -2,7 +2,7 @@
 
 Auftrag S7even 11.10.: „Mach die Kupfer-Stufe und alle Klumpen.“ Entscheidungen 11.10.: Werkzeug-Reihenfolge Stein → Kupfer → Eisen →
 Stahl → Endstufe (Bronze/Zinn entfallen); Klumpen sind ein Zwischenschritt (Erz → Schmelzofen → Klumpen → Amboss → Barren);
-Barren entstehen an einem neuen Amboss. Leiter: `docs/analysis/2026-10-05-crafting-leiter.md` (Stufe 2/3 ergänzt).
+Barren entstehen an einem neuen Amboss. Leiter: `docs/archiv/vor-umps/analysis/2026-10-05-crafting-leiter.md` (Stufe 2/3 ergänzt).
 Modelle: Artisan Tools Pack (`/Game/Vendor/ArtisanToolsPack/Meshes`), Amboss aus MGE (`BlacksmithAnvilA/C/E`, Auswahl per Bild).
 
 ## Neue Gegenstände

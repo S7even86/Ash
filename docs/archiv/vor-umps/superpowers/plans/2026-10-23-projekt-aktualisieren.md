@@ -611,7 +611,7 @@ Erst werden die Grundsysteme auf Crimson-Desert-Niveau gebracht, ein Kapitel nac
 |---|---|---|---|---|
 | 1 | <Zeile 1 aus STAND: Kapitel> | <Zeile 1 aus STAND: Stand> | abgenommen 21.10. | [Abschluss](analysis/2026-10-19-bogen-essential-abschluss.md) |
 | 2 | <Zeile 2 aus STAND: Kapitel> | <Zeile 2 aus STAND: Stand> | offen | [Entwurf](superpowers/specs/2026-10-21-schwert-design.md), [Handtest](tests/schwert-handtest.md) |
-| 3 | <Zeile 3 aus STAND: Kapitel> | – | – | [Kapitel Ressourcen](analysis/2026-10-16-kapitel-ressourcen.md) |
+| 3 | <Zeile 3 aus STAND: Kapitel> | – | – | [Kapitel Ressourcen](../../analysis/2026-10-16-kapitel-ressourcen.md) |
 | 4 | <Zeile 4 aus STAND: Kapitel> | – | – | [Kapitel Werkzeuge](analysis/2026-10-15-kapitel-werkzeuge.md) |
 | 5 | <Zeile 5 aus STAND: Kapitel> | – | – | [Abschluss 15.10.](analysis/2026-10-15-abschluss-grundgeruest-bewegung-faust.md) §5 |
 | 6 | <Zeile 6 aus STAND: Kapitel> | – | – | – |

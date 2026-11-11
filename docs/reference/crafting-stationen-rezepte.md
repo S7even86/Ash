@@ -1,6 +1,6 @@
 # Crafting-Stationen und Rezepte (Ist-Stand)
 
-Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export aus dem Live-Editor, 03.11.2026). `Ash_*` = eigene Rezepte, alles andere ESRPG-Original. Die Listen enthalten nur die Start-Rezepte; alle weiteren Rezepte werden über Baupläne oder Berufsstufen gelernt (siehe `docs/analysis/2026-10-05-crafting-leiter.md`).
+Quelle: `Tools/ash_tables/DT_CraftingLists.json` + `DT_Blueprints.json` (Export aus dem Live-Editor, 03.11.2026). `Ash_*` = eigene Rezepte, alles andere ESRPG-Original. Die Listen enthalten nur die Start-Rezepte; alle weiteren Rezepte werden über Baupläne oder Berufsstufen gelernt (siehe `docs/archiv/vor-umps/analysis/2026-10-05-crafting-leiter.md`).
 
 ## Character (77 Start-Rezepte)
 

@@ -8,7 +8,7 @@
 
 **Tech Stack:** UE 5.8, ESRPG-Blueprints, Blueprint-DSL über MCP (`Tools/add_*.mjs`, englische Editor-Oberfläche), Editor-Python über `Tools/ue_remote.py`, Prüfläufe im Editor mit 2 Spielern über `Tools/run_check.sh`.
 
-**Spec:** `docs/archiv/vor-umps/superpowers/specs/2026-10-05-crafting-stufe1-design.md` (freigegeben von S7even am 05.10.). Entscheidungen: `docs/archiv/vor-umps/analysis/2026-10-05-brainstorm-crafting.md`. Leiter: `docs/analysis/2026-10-05-crafting-leiter.md`. ESRPG-Befunde: `docs/archiv/vor-umps/analysis/2026-10-05-esrpg-crafting-intern.md`. Rezept-Gruppen: `docs/analysis/crafting-gruppen.json` (erzeugt von `Tools/archiv-altes-ash/crafting_gruppen.py`).
+**Spec:** `docs/archiv/vor-umps/superpowers/specs/2026-10-05-crafting-stufe1-design.md` (freigegeben von S7even am 05.10.). Entscheidungen: `docs/archiv/vor-umps/analysis/2026-10-05-brainstorm-crafting.md`. Leiter: `docs/archiv/vor-umps/analysis/2026-10-05-crafting-leiter.md`. ESRPG-Befunde: `docs/archiv/vor-umps/analysis/2026-10-05-esrpg-crafting-intern.md`. Rezept-Gruppen: `docs/archiv/vor-umps/analysis/crafting-gruppen.json` (erzeugt von `Tools/archiv-altes-ash/crafting_gruppen.py`).
 
 ## Global Constraints
 

@@ -46,7 +46,7 @@ gestrichelter Kreis (Paket 12). Mitspieler erscheinen ohne Tag. Ohne getaggte Ac
 Vorlage: Vorschläge 17/18/19/20 der Seite „Ash Interface Fenster“, Werte in `docs/proposals/2026-10-06-interface-vorgabe-fenster.md`
 §1–§5. Kontrollbilder (1920 × 1080, Task 4): `inventar.png`, `inventar-tooltip.png`, `tagebuch.png`,
 `karte.png`, `herstellen-hand.png`, `herstellen-werkbank.png`, `herstellen-lagerfeuer.png` unter `docs/tests/bilder/interface/`;
-seit der Inventar-Fassung 2 (08.10.) dazu `inventar-filter.png`, `berufe.png`, `zauberbuch.png` (Vorschau: `docs/tests/seiten/ash-inventar-vorschau.html`).
+seit der Inventar-Fassung 2 (08.10.) dazu `inventar-filter.png`, `berufe.png`, `zauberbuch.png` (Vorschau: `docs/archiv/vor-umps/tests/seiten/ash-inventar-vorschau.html`).
 Eine Demo-Quest für das Tagebuch startet `ke * AshTestQuest` (Konsole im Play-Fenster).
 
 - [ ] **fe1** Anordnung Inventar (Fassung 2): links Filterzeile + Suchfeld, Raster (5 breit, Symbole kleiner), Knöpfe Fallenlassen · Zerstören · Sortieren, darunter Gewichtsleiste mit Zahl und Münzen; Mitte die Silhouette als dünner Umriss mittig im Fenster, links Kopf/Brust/Hände/Beine/Füße, rechts Halskette/Ring 1/Ring 2 (gedimmt, Tooltip „Kommt mit der Siegelkette.“) und Rucksack; rechts Spielername, Leben/Ausdauer mit Zahl, Werte mit Symbol (ohne Gewicht). Wie die Vorschau?

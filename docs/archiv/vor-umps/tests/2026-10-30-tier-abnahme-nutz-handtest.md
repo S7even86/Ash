@@ -1,6 +1,6 @@
 # Handtest: Abnahme Nutztiere
 
-Karte im Lager: `/Game/Sichtung/L_Sichtung_18_Tiere`. Seite: `tests/seiten/tier-abnahme-nutz.html`. Je Punkt ein Modell wählen. Urteile: passt / falsch / später.
+Karte im Lager: `/Game/Sichtung/L_Sichtung_18_Tiere`. Seite: `archiv/vor-umps/tests/seiten/tier-abnahme-nutz.html`. Je Punkt ein Modell wählen. Urteile: passt / falsch / später.
 
 1. **Huhn und Henne.** **Ort:** Lager, Karte `L_Sichtung_18_Tiere`, Nummern T42, T54, T81 (Actor `Karte_T0001` usw.). **So geht's:** Actor im Outliner wählen, mit F heranfahren, Clips im Animations-Fenster des Modells abspielen. **Erwartet:** Passt als Henne; Grundlage für Hahn und Küken.
 2. **Schwein.** **Ort:** Lager, Karte `L_Sichtung_18_Tiere`, Nummern T45, T101 (Actor `Karte_T0001` usw.). **So geht's:** Actor im Outliner wählen, mit F heranfahren, Clips im Animations-Fenster des Modells abspielen. **Erwartet:** Passt als Sau; Grundlage für Ferkel.

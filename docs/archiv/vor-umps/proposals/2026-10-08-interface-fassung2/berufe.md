@@ -1,6 +1,6 @@
 # Berufe und Fertigkeiten – Festlegungen S7even 08.10. (Vormittag), „Rest in Paket 9“
 
-Vorschau: `docs/tests/seiten/ash-berufe-vorschau.html` (Artifact HdZWFiPKr6GvwcbCieHhPV; #liste, #skills), Bild
+Vorschau: `docs/archiv/vor-umps/tests/seiten/ash-berufe-vorschau.html` (Artifact HdZWFiPKr6GvwcbCieHhPV; #liste, #skills), Bild
 `docs/tests/bilder/interface/vorgabe/berufe-fertigkeiten-vorschau.png`. Beide Seiten sind Ring-Reiter im Rahmen aus „Inventar Fassung 2“.
 
 ## Berufe (gewählt: Liste + Karte)

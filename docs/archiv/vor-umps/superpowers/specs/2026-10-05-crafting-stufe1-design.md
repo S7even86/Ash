@@ -3,7 +3,7 @@
 **Status:** freigegeben von S7even am 05.10. („Passt“); gebaut 05./06.10. nach `docs/superpowers/plans/2026-10-05-crafting-stufe1.md` (Stand und Abweichungen im Ledger `.superpowers/sdd/2026-10-05-crafting-stufe1/progress.md`). Offen nur die Endstufe (Lore).
 
 **Grundlagen:** Entscheidungen `docs/archiv/vor-umps/analysis/2026-10-05-brainstorm-crafting.md` (Nr. 1–15), Leiter
-`docs/analysis/2026-10-05-crafting-leiter.md`, Rezept-Gruppen `docs/analysis/crafting-gruppen.json` (von S7even am 05.10.
+`docs/archiv/vor-umps/analysis/2026-10-05-crafting-leiter.md`, Rezept-Gruppen `docs/archiv/vor-umps/analysis/crafting-gruppen.json` (von S7even am 05.10.
 durchgegangen), ESRPG-Befunde `docs/archiv/vor-umps/analysis/2026-10-05-esrpg-crafting-intern.md`, ARK-Regeln
 `docs/archiv/vor-umps/analysis/2026-10-05-ark-crafting-recherche.md`.
 

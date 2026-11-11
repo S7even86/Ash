@@ -86,7 +86,7 @@ Entwicklungskarten; Inhalte mit festem Ort (Dorf, Ruine, Banditenlager) entstehe
 
 **Für Schritt H (Ressourcen), 16.10.:** Sichtungskarten Holz (114 Modelle) und Stein/Erz (168) im Lager gebaut, Auswahl durch S7even offen – Übersicht, Launcher-Liste und Lücken: `docs/archiv/vor-umps/analysis/2026-10-16-ressourcen-sichtung.md`.
 
-**Kapitel Ressourcen (Schritt H) – Übergabe 16.10.:** alles zu Holz, Stein, Erz, Kadaver gesammelt in `docs/analysis/2026-10-16-kapitel-ressourcen.md` (Vorgaben, Schnittstellen aus Kapitel Werkzeuge, Sichtung, Lücken, Startfragen). Erst nach dem Werkzeug-Kapitel.
+**Kapitel Ressourcen (Schritt H) – Übergabe 16.10.:** alles zu Holz, Stein, Erz, Kadaver gesammelt in `docs/archiv/vor-umps/analysis/2026-10-16-kapitel-ressourcen.md` (Vorgaben, Schnittstellen aus Kapitel Werkzeuge, Sichtung, Lücken, Startfragen). Erst nach dem Werkzeug-Kapitel.
 
 **Neues Kapitel Schaden (vorgemerkt 16.10., S7even):** alle Schadens- und Haltbarkeitswerte an einer Stelle einstellbar machen und abstimmen – u. a. Hiebe bis zum Fallen je Baumgröße und Werkzeug (Ressourcen-Kapitel baut sie einstellbar, Zahlen hier), Schaden eines fallenden Baums (Richtwert ein Viertel der Gesundheit + Umwerfen), Waffen-/Werkzeugschaden, Tierschaden. Lage in der Reihenfolge noch offen.
 

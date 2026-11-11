@@ -350,7 +350,7 @@ Werkzeug: `Tools/archiv-altes-ash/prepare_valley_streaming.py`.
   | `r.Lumen.DiffuseIndirect.Allow 0` | Lumen-Licht aus (wie der Schalter in den Einstellungen) | 63 → 66 |
 
   Bericht: `docs/archiv/vor-umps/analysis/2026-10-09-leistung-messung.md`. Die Einstellung „Render-Auflösung“ ist als Entwurf vorbereitet
-  (`docs/tests/seiten/ash-renderaufloesung-entwurf.html`), noch nicht gebaut.
+  (`docs/archiv/vor-umps/tests/seiten/ash-renderaufloesung-entwurf.html`), noch nicht gebaut.
 - **Absturz beim Play-Start (05.10. 22:44):** Der Editor hing 17 s beim Einrichten des Tons (Audiogerät „SteelSeries Sonar“) und
   stürzte dann ab. Nach einem Absturz beim Neustart **Wiederherstellen** wählen, dann Strg+Umschalt+S.
 
@@ -1736,7 +1736,7 @@ im Spiel ansehen. Danach `Tools/archiv-altes-ash/griff_sockel.py uebernehmen`. S
 - Funken + Klirren (Beil/Messer am Stein/Erz): `AC_AshWerkzeug` → Funktion **WzFunkenSpielen** (Effekt `P_Sparks_E`, drei Klirr-Geräusche).
 - Schwung-Ton: Spur **AshTon** in den Werkzeug-Kopien (Lautstärke/Höhe in `werkzeug_setup.py`, `SCHWUNG_*`).
 - Häuten: Spur **AshHaeuten** in den Häuten-Kopien (Schnitt-Ton provisorisch, kleines Blut an der rechten Hand).
-- Baum zittert, Kerbe, Staub, Kadaver ohne Fell: kommt im **Ressourcen-Kapitel** (`docs/analysis/2026-10-16-kapitel-ressourcen.md`).
+- Baum zittert, Kerbe, Staub, Kadaver ohne Fell: kommt im **Ressourcen-Kapitel** (`docs/archiv/vor-umps/analysis/2026-10-16-kapitel-ressourcen.md`).
 
 ## 46. Bäume fällen – wo was einstellen (Kapitel Ressourcen, Teil Holz, 16.10.)
 
@@ -1917,7 +1917,7 @@ dann bei Claude Teil `baeume` laufen lassen (nur Wind/Dichte/Ausblenden neu setz
 Schon gemalte Bäume auf einer Karte übernehmen Modell und Einstellungen, wenn die Karte geöffnet wird; danach die Karte speichern.
 Die Schatten-Reichweite der Sonne ist keine Baum-Einstellung (gilt für alle Schatten) und kommt später als Grafik-Qualitätsstufe.
 
-**Was der Wind wirklich kostet (Waldtest-Diagnose 16.10., `docs/analysis/2026-10-16-waldtest.md`):** Bei Eiche und Buche geht die meiste Bildzeit in die
+**Was der Wind wirklich kostet (Waldtest-Diagnose 16.10., `docs/archiv/vor-umps/analysis/2026-10-16-waldtest.md`):** Bei Eiche und Buche geht die meiste Bildzeit in die
 Schatten, weil sich bewegende Blätter ihren Schatten in jedem Bild neu zeichnen lassen. Die Wind-Grenze (15 m) hilft dabei nur wenig, denn solange der Wind an
 einem Sammel-Bauteil überhaupt an ist, wird sein ganzer Schatten neu gezeichnet. Viel schneller wird es nur mit **„Schatten festhalten“**: am Bauteil bzw.
 Foliage-Typ Suchwort **Shadow Cache Invalidation Behavior** = *Static* (oder *Rigid*) – dann bewegen sich die Blätter, ihr Schatten aber nicht mit
@@ -1930,7 +1930,7 @@ einem Ersatzmodell (bei den Buchen 13.000 bis 119.000 Dreiecke je Baum). Seit 16
 Grafikspeicher, aber keine Bildzeit – die wirksamen Hebel bleiben Dichte und Schatten-Reichweite. Wo: Modell
 `Content/Vendor/EuropeanBeech/Geometry/PivotPainter/SM_EuropeanBeech_Forest_05_PP` (ebenso `_06`, `_07`) öffnen → Suchwort
 **Ray Tracing Proxy** → *Enabled* an, *Fallback Target* = *Percent Triangles*, *Fallback Triangle Percent* je Modell (Werte im Bericht
-`docs/analysis/2026-10-16-waldtest.md`, vierte Messung). `Forest_08` bleibt aus (sein Ersatzmodell hat schon nur 13.000 Dreiecke).
+`docs/archiv/vor-umps/analysis/2026-10-16-waldtest.md`, vierte Messung). `Forest_08` bleibt aus (sein Ersatzmodell hat schon nur 13.000 Dreiecke).
 Der Ordner `Vendor` ist nicht in Git – die Einstellung lebt nur auf diesem PC; `setup_foliage_resources.py buche_rt` setzt sie wieder
 (z. B. nach neuem Herunterladen). Zurückstellen: *Enabled* aus.
 

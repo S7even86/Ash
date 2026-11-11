@@ -14,7 +14,7 @@
 - Von Claude gesetzt und noch nicht bestätigt: Plätze 10/20/40 und die Zutaten der Truhen. Das Metallschloss fällt als Zutat der großen Truhe weg.
 
 ## Geprüft
-Koop im Play: `check_truhen`, `check_puppe`, `check_stoessel`. Nur Wirt: `check_topf_doppelt`, `check_truhen_bauen` (Rezeptkette ohne Play, Zerstören gibt die Zutaten zurück). Tabellen: `check_recipe_info`, `check_crafting_lists`. Unterseite der mittleren Truhe von unten angesehen, keine Löcher zu erkennen (Bild `tests/seiten/truhe-mittel-unten.png`, Unterseite liegt im Schatten). Nicht automatisch geprüft: Herstellen im Spiel und das Setzen mit der Bau-Vorschau; das steht im Handtest.
+Koop im Play: `check_truhen`, `check_puppe`, `check_stoessel`. Nur Wirt: `check_topf_doppelt`, `check_truhen_bauen` (Rezeptkette ohne Play, Zerstören gibt die Zutaten zurück). Tabellen: `check_recipe_info`, `check_crafting_lists`. Unterseite der mittleren Truhe von unten angesehen, keine Löcher zu erkennen (Bild `archiv/vor-umps/tests/seiten/truhe-mittel-unten.png`, Unterseite liegt im Schatten). Nicht automatisch geprüft: Herstellen im Spiel und das Setzen mit der Bau-Vorschau; das steht im Handtest.
 
 ## Gelernt
 - DSL-Argumente benannt schreiben: `(Components|SetIsReplicated true)` tut nichts, richtig ist `:ShouldReplicate true`.

@@ -1,7 +1,7 @@
 # Entwurf: Rohstoffe Stein/Erz und Kadaver (Kapitel 3) – 02.11.2026
 
 Vorbereitung ohne Editor (02.11. nachts, Koordinator-Hilfsagent). Grundlage: Kapitel-Bericht
-`docs/analysis/2026-10-16-kapitel-ressourcen.md`, Vorbild Teil Holz (`docs/archiv/vor-umps/superpowers/specs/2026-10-16-baeume-faellen-design.md`).
+`docs/archiv/vor-umps/analysis/2026-10-16-kapitel-ressourcen.md`, Vorbild Teil Holz (`docs/archiv/vor-umps/superpowers/specs/2026-10-16-baeume-faellen-design.md`).
 Bauplan: `docs/archiv/vor-umps/superpowers/plans/2026-11-02-ressourcen-stein-erz.md`. Die offenen Fragen in §5 stellt der Bau-Chat S7even einzeln.
 
 ## 1. Ziel

@@ -1,7 +1,7 @@
 # Ash – Vertical Slice v2 „Der verschwundene Auftraggeber“: Design-Spezifikation
 
 > Stand: 2026-09-28 · Status: zur Abnahme · Autor: Claude mit S7even
-> Grundlage: Konzept V1 (`docs/konzept/2026-09-28-ash-konzept-v1.md`), Ist/Soll-Analyse (`docs/analysis/2026-09-28-konzept-v1-ist-soll-analyse.md`), Fragerunde mit 47 Antworten (`docs/archiv/vor-umps/analysis/2026-09-28-fragerunde-konzept-v1.md`), Asset-Inventar §9 (`docs/reference/asset-inventory.md`), Entscheidung World Partition (`docs/decisions/0001-world-partition.md`).
+> Grundlage: Konzept V1 (`docs/konzept/2026-09-28-ash-konzept-v1.md`), Ist/Soll-Analyse (`docs/archiv/vor-umps/analysis/2026-09-28-konzept-v1-ist-soll-analyse.md`), Fragerunde mit 47 Antworten (`docs/archiv/vor-umps/analysis/2026-09-28-fragerunde-konzept-v1.md`), Asset-Inventar §9 (`docs/reference/asset-inventory.md`), Entscheidung World Partition (`docs/decisions/0001-world-partition.md`).
 > Löst ab: `2026-09-27-ash-vertical-slice-design.md`. Deren Tasks 1–5 sind erledigt, Task 6–8 des zugehörigen Plans bleiben gültig (mit den Änderungen in §10).
 
 ## 1. Ziel

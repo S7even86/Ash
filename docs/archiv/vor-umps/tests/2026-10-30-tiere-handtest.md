@@ -1,6 +1,6 @@
 # Handtest: Tiere
 
-Karte `L_AshTests_V2`. Prüfpunkte heißen `V2_tier_<Tier>_P` (Ordner `V2/Neu/Tiere`). Seite: `tests/seiten/tiere-handtest.html`. Urteile: passt / falsch / später.
+Karte `L_AshTests_V2`. Prüfpunkte heißen `V2_tier_<Tier>_P` (Ordner `V2/Neu/Tiere`). Seite: `archiv/vor-umps/tests/seiten/tiere-handtest.html`. Urteile: passt / falsch / später.
 
 1. **Angreifer.** **Ort:** Wiese westlich des Dorfs. **So geht's:** Zu `V2_tier_WolfEinzel_P`, dann Alphawolf, Bär, Barghest, Ripper Dog, Krokodil, Viper, Skorpion. **Erwartet:** Das Tier sieht dich, kommt, beißt, läuft und stirbt mit passender Animation.
 2. **Wehrhafte Tiere.** **Ort:** Wiesen östlich, südlich und nördlich des Dorfs. **So geht's:** Wildschwein, Wildsau, Hirsch, Stier, Eber, Bock, Widder, Hahn schlagen. **Erwartet:** Sie lassen dich in Ruhe, bis du zuschlägst, dann wehren sie sich.

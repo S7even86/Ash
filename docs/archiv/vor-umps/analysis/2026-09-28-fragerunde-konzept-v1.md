@@ -1,6 +1,6 @@
 # Fragerunde zum Konzept V1 – Protokoll
 
-Stand: 2026-09-28. Grundlage: `docs/analysis/2026-09-28-konzept-v1-ist-soll-analyse.md`.
+Stand: 2026-09-28. Grundlage: `docs/archiv/vor-umps/analysis/2026-09-28-konzept-v1-ist-soll-analyse.md`.
 Eine Frage pro Nachricht; Antworten werden hier festgehalten. Abkürzung „C.x“ = Konflikt aus Abschnitt C der Analyse.
 
 ## Block 1 – Konflikte (Abschnitt C)

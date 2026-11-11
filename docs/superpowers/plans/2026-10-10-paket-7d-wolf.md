@@ -65,7 +65,7 @@
 
 **Files:**
 - Create: `Tools/archiv-altes-ash/probe_wolf.py` (bleibt als Nachschlage-Werkzeug, ändert nichts)
-- Create: `docs/analysis/2026-10-10-paket-7d-wolf-vorabpruefung.md`
+- Create: `docs/archiv/vor-umps/analysis/2026-10-10-paket-7d-wolf-vorabpruefung.md`
 
 **Interfaces:**
 - Produces: die Analyse-Datei mit den Abschnitten V1–V7 unten. Tasks 2–7 lesen sie; jede Stelle im Plan, die „laut V…“ sagt, nimmt den Wert von dort. Weicht ein Name ab, wird er im jeweiligen Skript ersetzt und im Ledger notiert.
@@ -172,7 +172,7 @@ Expected: Zeilen `ASH-WOLFPROBE V1 …` bis `V7 …`, am Ende `ASH-WOLFPROBE fer
 
 - [ ] **Step 4: Ergebnis aufschreiben**
 
-`docs/analysis/2026-10-10-paket-7d-wolf-vorabpruefung.md` mit je einem Abschnitt und daraus der **Festlegung**:
+`docs/archiv/vor-umps/analysis/2026-10-10-paket-7d-wolf-vorabpruefung.md` mit je einem Abschnitt und daraus der **Festlegung**:
 - **V1:** Kapsel (Radius = halbe Breite, halbe Höhe = halbe Höhe der Grenzen, auf 5 cm gerundet), Modell-Versatz z = −halbe Höhe, Modell-Drehung (Kopf zeigt nach +X → yaw 0; nach +Y → yaw −90; nach −Y → yaw 90), Länge `ANIM_Wolf_Death` → `CarcassDelay` (Länge + 0,1 s), Root Motion der benutzten Sequenzen (Bite, GetHit*, Death, IdleBreathe, Walk, Run) – muss **aus** sein, sonst die `_RM`-freien Fassungen nehmen und vermerken.
 - **V2:** echte Namen für `WalkSpeed`/`RunSpeed`/`MeleeDistance`/`AlarmRadius`/`DestroyCharacterTimer`/`FirstAttackAnims` usw. (Tabelle „Plan-Name → ESRPG-Name“); Liste der Jess-Bauteile (Skelett- und Static-Mesh-Bauteile außer `CharacterMesh0`); ob das Construction Script `Mesh` setzt (→ Task 3 leert es im Kind); Verhalten von `TryAttack` bei leerer `FirstAttackAnims` (erwartet: kein Schlag; sonst Task 3 Step 6 Rückfall); `LootHandle` leer → kein Beutel (sonst Task 6 setzt `DropWeaponItemOnDeath`/`SpawnDeathLoot`-Schalter laut Graph); genaue Namen der Ziel-Funktionen für `Hunt` (Task 7); `IsAlive` repliziert ja/nein (nur Info – der Wolf nutzt eigene Zeitwerte).
 - **V3:** Name des Sack-Bauteils von `BP_AshCarcass` (wird im Kind unsichtbar), Interaktions-Kugel.
@@ -183,7 +183,7 @@ Expected: Zeilen `ASH-WOLFPROBE V1 …` bis `V7 …`, am Ende `ASH-WOLFPROBE fer
 - [ ] **Step 5: Commit**
 
 ```bash
-git add Tools/archiv-altes-ash/probe_wolf.py docs/analysis/2026-10-10-paket-7d-wolf-vorabpruefung.md
+git add Tools/archiv-altes-ash/probe_wolf.py docs/archiv/vor-umps/analysis/2026-10-10-paket-7d-wolf-vorabpruefung.md
 git commit -m "Paket 7d Task 1: Vorab-Prüfung Wolf (Modell, ESRPG-Grundfigur, Kadaver, Knoten-Kennungen, Testgelände)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
@@ -629,7 +629,7 @@ Die Namen in `BASE_VALUES`, `JESS_PARTS`, `CAPSULE`, `MESH_Z`, `MESH_YAW` laut V
 #                                                     Sequenzen: setup_wolf_anim.py)
 #   /Game/Ash/Characters/Enemies/BP_AshEnemy_Wolf    Kind von ESRPG BP_Character_Base (Rezept ESRPG-Tier-Video,
 #     esrpg-community-wissen §1.6): Hauptmodell SK_Wolf + ABP_AshWolf, Jess-Teile leer, Fraktion Wolf, KI Detour-Controller,
-#     Werte laut Vorab-Prüfung V2 (docs/analysis/2026-10-10-paket-7d-wolf-vorabpruefung.md).
+#     Werte laut Vorab-Prüfung V2 (docs/archiv/vor-umps/analysis/2026-10-10-paket-7d-wolf-vorabpruefung.md).
 # Mehrfach ausführbar (setzt Werte jedes Mal neu). Aufruf: ue_remote.py "G:/Game/Tools/archiv-altes-ash/create_wolf.py" --project Ash --timeout 300
 import unreal
 
@@ -2203,7 +2203,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 **Files:**
 - Create: `Tools/archiv-altes-ash/check_wolf_all.sh`
 - Modify: `Tools/archiv-altes-ash/check_wolf.py` (Teil `koop`)
-- Modify: `docs/tests/2026-10-09-abnahme-punkte.json` (Gruppe „Wolf (7d)“), `docs/tests/seiten/ash-abnahme.html`, `docs/tests/2026-10-09-abnahme.md` (erzeugt)
+- Modify: `docs/archiv/vor-umps/tests/2026-10-09-abnahme-punkte.json` (Gruppe „Wolf (7d)“), `docs/archiv/vor-umps/tests/seiten/ash-abnahme.html`, `docs/archiv/vor-umps/tests/2026-10-09-abnahme.md` (erzeugt)
 - Modify: `docs/analysis/2026-10-08-gesamtueberblick-roadmap.md` (Zeile 7d), Ledger
 
 **Interfaces:**
@@ -2344,7 +2344,7 @@ Expected: `ASH-WOLFCHECK PASSED (0 Fehler)`. Bei Rot: Ursache im Ledger, Fix, h�
 
 - [ ] **Step 5: Handtest-Punkte auf die Abnahme-Seite**
 
-An `docs/tests/2026-10-09-abnahme-punkte.json` (Liste) anhängen, je Eintrag `{"gruppe": "Wolf (7d)", "id": …, "text": …, "erwartet": …, "status": "offen", "notiz": "", "raum": …, "quelle": "Paket 7d <Datum>"}`:
+An `docs/archiv/vor-umps/tests/2026-10-09-abnahme-punkte.json` (Liste) anhängen, je Eintrag `{"gruppe": "Wolf (7d)", "id": …, "text": …, "erwartet": …, "status": "offen", "notiz": "", "raum": …, "quelle": "Paket 7d <Datum>"}`:
 
 | id | raum | text | erwartet |
 |---|---|---|---|
@@ -2361,7 +2361,7 @@ An `docs/tests/2026-10-09-abnahme-punkte.json` (Liste) anhängen, je Eintrag `{"
 
 Dann:
 ```bash
-python Tools/archiv-altes-ash/build_abnahme.py docs/tests/2026-10-09-abnahme-punkte.json
+python Tools/archiv-altes-ash/build_abnahme.py docs/archiv/vor-umps/tests/2026-10-09-abnahme-punkte.json
 ```
 und die Seite per Artifact-Werkzeug auf dieselbe Adresse neu veröffentlichen (`https://claude.ai/artifact/JymP8Q1RJRocW6vEQ9q8et`, vorher `action: "read"`, damit vorhandene Stände erhalten bleiben). S7even den Link mit dem Hinweis „Gruppe Wolf (7d), Testgelände Wolfsfeld nördlich der Kampfecke“ geben.
 
@@ -2370,7 +2370,7 @@ und die Seite per Artifact-Werkzeug auf dieselbe Adresse neu veröffentlichen (`
 Roadmap `docs/analysis/2026-10-08-gesamtueberblick-roadmap.md` §1: Zeile „Paket 7c/7d/7e“ → 7d „gebaut, Handtest offen“. Ledger mit allen Rulings und Messwerten.
 
 ```bash
-git add Tools/archiv-altes-ash/check_wolf.py Tools/archiv-altes-ash/check_wolf_all.sh docs/tests/2026-10-09-abnahme-punkte.json docs/tests/seiten/ash-abnahme.html docs/tests/2026-10-09-abnahme.md docs/analysis/2026-10-08-gesamtueberblick-roadmap.md .superpowers/sdd/2026-10-10-paket-7d-wolf/progress.md
+git add Tools/archiv-altes-ash/check_wolf.py Tools/archiv-altes-ash/check_wolf_all.sh docs/archiv/vor-umps/tests/2026-10-09-abnahme-punkte.json docs/archiv/vor-umps/tests/seiten/ash-abnahme.html docs/archiv/vor-umps/tests/2026-10-09-abnahme.md docs/analysis/2026-10-08-gesamtueberblick-roadmap.md .superpowers/sdd/2026-10-10-paket-7d-wolf/progress.md
 git commit -m "Paket 7d Task 8: Koop-Prüfung Wolf (Mitspieler gejagt, Biss/Treffer/Tod/Kadaver kommen an), Sammellauf check_wolf_all, Handtest-Punkte w7d-1..10 auf der Abnahme-Seite
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"

@@ -145,7 +145,7 @@ Ordner kopieren, Apex aktivieren, im GameMode `BP_EBS_PlayerController` als Play
 
 ## 5. Features im Vergleich zu ESRPG
 
-ESRPG-Spalte nach `docs/analysis/2026-09-28-konzept-v1-ist-soll-analyse.md` und Editor-Befunden; „?“ = in ESRPG noch nicht geprüft.
+ESRPG-Spalte nach `docs/archiv/vor-umps/analysis/2026-09-28-konzept-v1-ist-soll-analyse.md` und Editor-Befunden; „?“ = in ESRPG noch nicht geprüft.
 
 | Feature | EBS (Doku) | ESRPG (soweit bekannt) | Nutzen für Ash |
 |---|---|---|---|

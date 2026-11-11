@@ -51,7 +51,7 @@ Startwerte für den Feinschliff im Spiel.
 
 | Bereich | Position / Größe | Inhalt |
 |---|---|---|
-Fassung 2 (S7even 08.10., Vorschau `docs/tests/seiten/ash-inventar-vorschau.html`, Bild `docs/tests/bilder/interface/vorgabe/inventar-v2-vorschau.png`):
+Fassung 2 (S7even 08.10., Vorschau `docs/archiv/vor-umps/tests/seiten/ash-inventar-vorschau.html`, Bild `docs/tests/bilder/interface/vorgabe/inventar-v2-vorschau.png`):
 
 | Bereich | Position / Größe | Inhalt |
 |---|---|---|

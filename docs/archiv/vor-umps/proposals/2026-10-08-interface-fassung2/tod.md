@@ -1,6 +1,6 @@
 # Nacharbeit Tod und Am Boden (Fassung 2) – Festlegungen S7even 08.10. (Nachmittag), abgenommen „passt“
 
-Vorschau (verbindlich): `docs/tests/seiten/ash-tod-vorschau.html` (Artifact 2gLXiUPmPjgrXKJLibLaoJ; #tod, #boden), Bild
+Vorschau (verbindlich): `docs/archiv/vor-umps/tests/seiten/ash-tod-vorschau.html` (Artifact 2gLXiUPmPjgrXKJLibLaoJ; #tod, #boden), Bild
 `docs/tests/bilder/interface/vorgabe/tod-v2-vorschau.png`. Basis: Task-5 `WBP_AshDeathMenu`/`WBP_AshDeathScreen`, `WBP_AshDowned`.
 
 ## Gefallen

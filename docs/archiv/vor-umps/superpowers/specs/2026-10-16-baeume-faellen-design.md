@@ -1,7 +1,7 @@
 # Vorgabe: Bäume fällen (Kapitel Ressourcen, Teil Holz) – 16.10.2026
 
 Entschieden von S7even am 16.10. in zehn Einzelfragen, Entwurf freigegeben („ok“). Grundlage: Kapitel-Übergabe
-`docs/analysis/2026-10-16-kapitel-ressourcen.md`. Diese Vorgabe gilt für **das Verhalten** beim Fällen; welche Baumarten und Modelle
+`docs/archiv/vor-umps/analysis/2026-10-16-kapitel-ressourcen.md`. Diese Vorgabe gilt für **das Verhalten** beim Fällen; welche Baumarten und Modelle
 ins Spiel kommen, klären Sichtung und Waldtest getrennt (siehe §8).
 
 ## 1. Ziel

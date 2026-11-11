@@ -2,7 +2,7 @@
 
 Auftrag von S7even (28./29.10.): Riverology und Oceanology aus dem Download-Ordner einbauen, „wir benutzen das ab jetzt“. Voll funktionsfähig mit allen Spielerfunktionen, ohne Unterbrechung, Entscheidungen selbst treffen, die Abstimmung mit den anderen Chats läuft über diesen Chat. Zusatz: Auch der Fluss soll das Unterwasser-Bild des Plugins zeigen, weil „das Design der Packs halt gut ist“.
 
-Handtest: [Liste](../../../tests/2026-10-29-wasser-plugins-handtest.md), Seite mit Urteils-Knöpfen https://claude.ai/artifact/PvLTn4LKkgK7PDZezUNXXW
+Handtest: [Liste](../../../archiv/vor-umps/tests/2026-10-29-wasser-plugins-handtest.md), Seite mit Urteils-Knöpfen https://claude.ai/artifact/PvLTn4LKkgK7PDZezUNXXW
 
 ## Gebaut
 

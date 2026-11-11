@@ -1,6 +1,6 @@
 # Handtest: Abnahme Wild und Gegner
 
-Karte im Lager: `/Game/Sichtung/L_Sichtung_18_Tiere`. Seite: `tests/seiten/tier-abnahme-wild.html`. Je Punkt ein Modell wählen. Urteile: passt / falsch / später.
+Karte im Lager: `/Game/Sichtung/L_Sichtung_18_Tiere`. Seite: `archiv/vor-umps/tests/seiten/tier-abnahme-wild.html`. Je Punkt ein Modell wählen. Urteile: passt / falsch / später.
 
 1. **Wolf.** **Ort:** Lager, Karte `L_Sichtung_18_Tiere`, Nummern T7, T25, T24, T92, T26 (Actor `Karte_T0001` usw.). **So geht's:** Actor im Outliner wählen, mit F heranfahren, Clips im Animations-Fenster des Modells abspielen. **Erwartet:** Ein Modell taugt als normaler Wolf im Rudel.
 2. **Alphawolf.** **Ort:** Lager, Karte `L_Sichtung_18_Tiere`, Nummern T33, T34, T35 (Actor `Karte_T0001` usw.). **So geht's:** Actor im Outliner wählen, mit F heranfahren, Clips im Animations-Fenster des Modells abspielen. **Erwartet:** Wirkt deutlich gefährlicher als der normale Wolf.

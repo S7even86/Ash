@@ -1,7 +1,7 @@
 # Abschluss Chat „Ressourcen bearbeiten“ (16.–17.10.2026)
 
 Kapitel Ressourcen (Roadmap Schritt H), Teile **Holz** und **Pflanzen**. Stein/Erz und Kadaver sind noch nicht begonnen.
-Ausführlich: `docs/analysis/2026-10-16-kapitel-ressourcen.md` (Kapitel), `2026-10-16-waldtest.md` (Leistung),
+Ausführlich: `docs/archiv/vor-umps/analysis/2026-10-16-kapitel-ressourcen.md` (Kapitel), `2026-10-16-waldtest.md` (Leistung),
 `2026-10-17-pflanzen-rohstoffe-einbauplan.md` (Pflanzen §1–§9).
 
 ## Gebaut (mit Commits)
@@ -70,7 +70,7 @@ Bauskript `Tools/archiv-altes-ash/pflanzen_setup.py`. Teil 2 im Editor (15caee11
 
 ## Offen
 
-- **Handtests für S7even:** Pflanzen `docs/archiv/vor-umps/tests/2026-10-17-pflanzen-handtest.md`; Bäume fällen `docs/tests/baeume-faellen-handtest.md`
+- **Handtests für S7even:** Pflanzen `docs/archiv/vor-umps/tests/2026-10-17-pflanzen-handtest.md`; Bäume fällen `docs/archiv/vor-umps/tests/baeume-faellen-handtest.md`
   (u. a. Schatten am sonnigen Waldrand, dünner unsichtbarer „Stab“ am liegenden Stamm).
 - **Pflanzen Schritt 4:** eigene Symbole (heute Paprika/Zucker/Blumen/Faser als Platzhalter) und Boden-Modelle.
 - **Pflanzen als Foliage malen:** Foliage-Typen `FT_AshCollectable_*` sind angelegt, aber noch nirgends gemalt (Tal wird am Schluss neu gebaut).

@@ -1,6 +1,6 @@
 # Nacharbeit Zauberbuch (Fassung 2) – Festlegungen S7even 08.10. (Vormittag), abgenommen „passt“
 
-Vorschau (verbindlich): `docs/tests/seiten/ash-zauberbuch-vorschau.html` (Artifact MstpH4UW4FDW9L3xhzraYQ; #bekannt, #unbekannt),
+Vorschau (verbindlich): `docs/archiv/vor-umps/tests/seiten/ash-zauberbuch-vorschau.html` (Artifact MstpH4UW4FDW9L3xhzraYQ; #bekannt, #unbekannt),
 Bild `docs/tests/bilder/interface/vorgabe/zauberbuch-v2-vorschau.png`. Eigener Ring-Reiter (kein Inventar-Unterreiter mehr); Daten aus
 `ST_AshSpellInfo` (Task 5, Schlüssel `<SpellID>.<Feld>`, `_ids`) + ESRPG-Fähigkeit (`Spell_Healing`); Rest mit **Paket 10**.
 

@@ -391,7 +391,7 @@ cd /g/Game && git add Tools Ash/Content/EasySurvivalRPG/Blueprints/DataTables &&
 ### Task 4: Lokaler Koop-Test (Woche-1-Abschluss)
 
 **Files:**
-- Create: `G:\Game\Tools\pie_two_players.py`, `docs/tests/week-01-checkliste.md`
+- Create: `G:\Game\Tools\pie_two_players.py`, `docs/archiv/vor-umps/tests/week-01-checkliste.md`
 
 **Interfaces:**
 - Produces: `Tools/archiv-altes-ash/pie_two_players.py` setzt die PIE-Einstellungen auf 2 Spieler / Listen Server; wiederverwendbar in jeder Koop-Prüfung.
@@ -414,7 +414,7 @@ Ausführen mit `ue_remote.py`. Erwartet: `ASH-PIE clients= 2 netmode= PlayNetMod
 
 - [ ] **Schritt 2: Checkliste anlegen** (Claude)
 
-`docs/tests/week-01-checkliste.md`:
+`docs/archiv/vor-umps/tests/week-01-checkliste.md`:
 
 ```markdown
 # Woche 1: Koop-Test (2 Fenster, Demo_Multiplayer)

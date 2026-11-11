@@ -1,6 +1,6 @@
 # Handtest: Abnahme Fische
 
-Karte im Lager: `/Game/Sichtung/L_Sichtung_18_Tiere`. Seite: `tests/seiten/tier-abnahme-fische.html`. Je Punkt ein Modell wählen. Urteile: passt / falsch / später.
+Karte im Lager: `/Game/Sichtung/L_Sichtung_18_Tiere`. Seite: `archiv/vor-umps/tests/seiten/tier-abnahme-fische.html`. Je Punkt ein Modell wählen. Urteile: passt / falsch / später.
 
 1. **Barsch.** **Ort:** Lager, Karte `L_Sichtung_18_Tiere`, Nummern T104 (Actor `Karte_T0001` usw.). **So geht's:** Actor im Outliner wählen, mit F heranfahren, Clips im Animations-Fenster des Modells abspielen. **Erwartet:** Passt als Barsch.
 2. **Forelle.** **Ort:** Lager, Karte `L_Sichtung_18_Tiere`, Nummern T109, T57, T108 (Actor `Karte_T0001` usw.). **So geht's:** Actor im Outliner wählen, mit F heranfahren, Clips im Animations-Fenster des Modells abspielen. **Erwartet:** Ein Modell taugt als Forelle.

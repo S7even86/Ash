@@ -1,6 +1,6 @@
 # Handtest: Test-Figur für Schwert-Animationssätze (24.10.)
 
-**Interaktive Seite:** https://claude.ai/artifact/3AuLiHM9uGpzHYxUKxVtMB (Urteile und Notizen je Punkt, Urteil je Satz und Sieger-Wahl; Speicher-Sammlungen `bewertung`, `saetze`, Dokument `wahl/sieger`; Quelle der Seite `docs/tests/seiten/2026-10-24-anim-testfigur-handtest.html`).
+**Interaktive Seite:** https://claude.ai/artifact/3AuLiHM9uGpzHYxUKxVtMB (Urteile und Notizen je Punkt, Urteil je Satz und Sieger-Wahl; Speicher-Sammlungen `bewertung`, `saetze`, Dokument `wahl/sieger`; Quelle der Seite `docs/archiv/vor-umps/tests/seiten/2026-10-24-anim-testfigur-handtest.html`).
 
 Bedienung: Anleitung §51. Urteile je Punkt: passt / falsch / später. Bei den Sätzen bitte zusätzlich sagen, welcher gefällt.
 

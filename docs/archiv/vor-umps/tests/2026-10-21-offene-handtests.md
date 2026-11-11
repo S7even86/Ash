@@ -23,7 +23,7 @@ Urteile: **passt / falsch / später**. Befunde unten eintragen oder im Chat nenn
 | Nr. | Ort | So geht's | Erwartet | Urteil |
 |---|---|---|---|---|
 | B1 | Hof 4 Rohstoffe, Pflanzenreihe | Liste [2026-10-17-pflanzen-handtest.md](2026-10-17-pflanzen-handtest.md) abarbeiten (14 Punkte, ansehen, sammeln, essen, verderben, nachwachsen) | wie dort je Punkt beschrieben | |
-| B2 | Hof 4 Rohstoffe | Liste [baeume-faellen-handtest.md](../../../tests/baeume-faellen-handtest.md), Gruppen 1–3 und 6 (Hiebe, Fall, Zerlegen, Äste/Totholz). Gruppe 4 steht unter C, Gruppe 5 dauert lange und kann warten | wie dort, Fragen dort beantworten (Kerbe flach, Fallzeit, Steinbeil doppelt) | |
+| B2 | Hof 4 Rohstoffe | Liste [baeume-faellen-handtest.md](../../../archiv/vor-umps/tests/baeume-faellen-handtest.md), Gruppen 1–3 und 6 (Hiebe, Fall, Zerlegen, Äste/Totholz). Gruppe 4 steht unter C, Gruppe 5 dauert lange und kann warten | wie dort, Fragen dort beantworten (Kerbe flach, Fallzeit, Steinbeil doppelt) | |
 | B3 | Hof 5 Herstellen | Seite https://claude.ai/artifact/2oHCJoqfi3xZfYTH69YrvK bzw. Liste [2026-10-17-schmiede-handtest.md](2026-10-17-schmiede-handtest.md) (16 Punkte). Vorher Konsole `ke * AshTestBeruf Schmieden 3` und `ke * AshTestBeruf Holz 3`, Schmelzofen neu bauen | Amboss-Stufen, Stahl, Stiele, neue Werkzeuge, Pfeilarten, Schleifstein wie dort | |
 | B4 | mehrere Höfe | Seite https://claude.ai/artifact/PheLriAxEX5wEoUhm6dGdR, Handtest 4 Animationen (45 Punkte: Halterungen, geduckt sprinten, Kampf, Sitzen) | wie dort. Teile davon kann der Bogen- und Schwert-Umbau überholt haben, solche Punkte mit „später“ markieren | |
 
@@ -40,7 +40,7 @@ Einstellen: Pfeil neben ▶ → Modes „Standalone Game“, Number of Players =
 | C5 | Marktplatz, zwei Fenster | beide Spieler ziehen Waffen und stecken sie weg (Hüfte, Rücken) | jeder sieht beim anderen die Waffe am richtigen Platz am Körper. Die Menüzeile „Waffen am Körper zeigen“ ist noch nicht gebaut und fehlt hier | später |
 | C6 | Hof 4 Rohstoffe, zwei Fenster | Bäume-Liste Gruppe 4: einer fällt, der Gast hackt, Gast tritt während eines Falls bei | beide sehen Kerbe, Fall, Stamm, Holz. Fall läuft beim Gast sauber zu Ende | später |
 
-C1 bis C4 sind die Abnahme Block 8 (Seite JymP8Q1RJRocW6vEQ9q8et, Liste [2026-10-09-abnahme.md](../../../tests/2026-10-09-abnahme.md) Abschnitt 8).
+C1 bis C4 sind die Abnahme Block 8 (Seite JymP8Q1RJRocW6vEQ9q8et, Liste [2026-10-09-abnahme.md](../../../archiv/vor-umps/tests/2026-10-09-abnahme.md) Abschnitt 8).
 
 ## D. Im eigenen Spielfenster (nicht Editor-Play)
 

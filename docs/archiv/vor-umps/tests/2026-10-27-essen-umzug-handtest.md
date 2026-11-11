@@ -1,7 +1,7 @@
 # Handtest Essen-Umzug (27.10.2026)
 
 Gebaut im Chat „Essen-Packs“ nach Plan `docs/superpowers/plans/2026-10-27-essen-umzug.md`, Aufgaben 1–5. Nummern in Klammern
-sind die Nummern der Lager-Karte `L_Sichtung_13_Essen`. Interaktive Seite mit Urteils-Knöpfen: https://claude.ai/artifact/5YtwT3BhUmBP11xbhdcnGa (Quelle `docs/tests/seiten/essen-umzug-handtest.html`, Urteile in der Sammlung `bewertung`).
+sind die Nummern der Lager-Karte `L_Sichtung_13_Essen`. Interaktive Seite mit Urteils-Knöpfen: https://claude.ai/artifact/5YtwT3BhUmBP11xbhdcnGa (Quelle `docs/archiv/vor-umps/tests/seiten/essen-umzug-handtest.html`, Urteile in der Sammlung `bewertung`).
 
 **Vorher:** In Ash Play im Editor mit 1 Spieler auf `L_AshTests_V2`. Die **Kiste „Zutaten aller Stationen“** in **Hof 5 Herstellen**
 enthält jetzt auch Ei, die fünf Samensorten und Dünger. Alle Pflanzen brauchen 5 min zum Reifen, mit Dünger auf dem Beet schneller.
@@ -37,7 +37,7 @@ Urteile: passt / falsch / später. **Ergebnis 28.10. (S7even):** 17 passt, G2 fa
 
 ## Reste (28.10. nachmittags)
 
-Eigene Seite mit Urteils-Knöpfen: https://claude.ai/artifact/2Kah4yMfMRfUFf8PkaNFrh (Quelle `docs/tests/seiten/essen-reste-handtest.html`, Urteile in der Sammlung `bewertung`). **Vorher:** Editor neu starten (neue Sprachdateien); Englisch im Editor-Play über Edit → Editor Preferences → General → Region & Language → Preview Game Language.
+Eigene Seite mit Urteils-Knöpfen: https://claude.ai/artifact/2Kah4yMfMRfUFf8PkaNFrh (Quelle `docs/archiv/vor-umps/tests/seiten/essen-reste-handtest.html`, Urteile in der Sammlung `bewertung`). **Vorher:** Editor neu starten (neue Sprachdateien); Englisch im Editor-Play über Edit → Editor Preferences → General → Region & Language → Preview Game Language.
 
 | Nr. | Ort | So geht's | Erwartet | Urteil |
 |---|---|---|---|---|

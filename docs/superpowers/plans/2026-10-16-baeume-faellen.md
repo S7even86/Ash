@@ -130,7 +130,7 @@ if PART == "baum_mess_bew":
 
 ### Task 6: Werte, Anleitung, Handtest, Abschluss
 
-**Files:** Modify `docs/anleitungen/editor-einstellungen.md` (neuer Abschnitt „Bäume fällen – wo was einstellen“), `docs/analysis/2026-10-16-kapitel-ressourcen.md`, `docs/analysis/2026-10-08-gesamtueberblick-roadmap.md`; Create `docs/tests/baeume-faellen-handtest.md`
+**Files:** Modify `docs/anleitungen/editor-einstellungen.md` (neuer Abschnitt „Bäume fällen – wo was einstellen“), `docs/archiv/vor-umps/analysis/2026-10-16-kapitel-ressourcen.md`, `docs/analysis/2026-10-08-gesamtueberblick-roadmap.md`; Create `docs/archiv/vor-umps/tests/baeume-faellen-handtest.md`
 
 - [ ] **Step 1:** Anleitung: jede Variable aus §5 der Vorgabe mit Ort (`BP_AshTree_Base` → Klassen-Standard, je Baum-BP überschreibbar), Bedeutung, Standardwert; Beute in `ash_loot_slice.csv` + `apply_loot.py`; neue Baumart anlegen = Kind von `BP_AshTree_Base`, `DefaultMesh`/`CuttedMesh`/`SetzlingMesh`, `StueckLootHandle`, Foliage-Typ über `setup_foliage_resources.py`.
 - [ ] **Step 2:** Handtest-Seite für S7even (Testkarte `L_AshTests`, Raum „Ernte“): Kerbe/Zittern/Blätter ansehen, Knarzen hören, unter fallendem Baum stehen, Stamm zerlegen, Äste/Holz aufheben, Koop-Lauf; Gefühl der Fallgeschwindigkeit und Lautstärke abfragen. **Lücken zur Info:** echter Baumfall-/Aufprall-Ton fehlt (Platzhalter: `Impact_Wood` tiefer gestimmt, Knarzen `A_Creak_01` aus dem Lager); Hinfall-Animation fehlt (nur Wegschleudern) → Animations-Kapitel.

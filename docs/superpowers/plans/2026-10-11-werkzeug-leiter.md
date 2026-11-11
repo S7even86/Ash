@@ -11,7 +11,7 @@ Stahl-/Stiel-Aussehen = Kopien der Artisan-Modelle mit eigenen Materialien (`Too
 Bauteil `AC_AshStationLevel` (zählt Erweiterungen im Umkreis, liefert Stufe), Rezepte bekommen eine Mindest-Stationsstufe, die
 `AC_AshProfessions` beim Anzeigen prüft. Schärfen = ESRPG-Status-Effekt `Effect_AshSharpened` (`Damage.Melee%` 0,10) + Trefferzähler.
 
-**Spec:** `docs/analysis/2026-10-05-crafting-leiter.md`, Abschnitt „Werkzeug- und Pfeil-Leiter“ (11.10.).
+**Spec:** `docs/archiv/vor-umps/analysis/2026-10-05-crafting-leiter.md`, Abschnitt „Werkzeug- und Pfeil-Leiter“ (11.10.).
 
 ## Global Constraints
 

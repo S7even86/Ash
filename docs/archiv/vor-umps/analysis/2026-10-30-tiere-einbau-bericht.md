@@ -29,7 +29,7 @@ S7even 30.10.: alles eigenständig prüfen, Tiere einbauen und animieren, alle s
 - `AC_AshKampf.DrehTick` meldet im Play tausendfach „Accessed None GetController“. Es gehört zur Spielerfigur, nicht zu den Tieren, und ist nicht behoben.
 
 ## Offen
-- Handtest: `tests/seiten/tiere-handtest.html`. Koop, Bildrate und echter Pfeilschuss auf Adler und Fische sind ungeprüft, Critters-Kulisse nicht im Bild geprüft.
+- Handtest: `archiv/vor-umps/tests/seiten/tiere-handtest.html`. Koop, Bildrate und echter Pfeilschuss auf Adler und Fische sind ungeprüft, Critters-Kulisse nicht im Bild geprüft.
 - Nicht gebaut: 3 Felle und zufällige Farbtöne, zufällige Größen, Fangen der Fische mit der Angel, Quest-Einbindung des Alphawolfs.
 - Krake läuft an Land, Fische leben nur im Badeteich, Adler nur auf der Testkarte. Einzelne Tiere haben Ersatz-Clips: Viper, Skorpion und die Tiere aus Animal Pack Ultra haben keine Treffer-Reaktion.
 - AnimX T24 hat 487.000 Ecken; als Einzeltier gedacht, Leistung nicht gemessen.
@@ -49,7 +49,7 @@ Entwurf: `superpowers/specs/2026-10-31-stall-gehege-design.md`. Ersetzt die Zuch
 - **Entscheidungen:** Fläche des Umrisses bestimmt die Tierzahl, alle Arten teilen sie (Huhn 2 m², Schwein, Schaf, Ziege 6 m², Rind 12 m², höchstens 20 je Art). Die Prüfung rechnet nur mit der Lage der Zaunteile, Hänge stören also nicht. Tore sind so lang wie ein Zaunfeld.
 - **Im Spiel geprüft:** Gehege dicht 144 m², Tor auf und zu, fehlendes Feld, nur eigener Trog, Füttern, Paarung, Jungtier, Platzgrenze, Folgen mit Futter, Aufnahme ins Gehege, Zahlen speichern und laden.
 - **Nicht geprüft:** Bauen und Einrasten von Hand, Laufen zum Trog im Bild, Eier und Wolle im Stall, Fütterung gemischter Gehege, Laden über das Hauptmenü, Koop, Bildrate.
-- **Offen:** Modelle (Stall ist vorläufig der Brushify-Heuschuppen, Zaun und Tor Windmills, Trog Medieval Game Environment; Vergleichsseite `tests/seiten/stall-vergleich.html`). Der Trog nimmt noch jeden Gegenstand an. Beim Laden mitten im Spiel blieb ein altes Tier stehen.
+- **Offen:** Modelle (Stall ist vorläufig der Brushify-Heuschuppen, Zaun und Tor Windmills, Trog Medieval Game Environment; Vergleichsseite `archiv/vor-umps/tests/seiten/stall-vergleich.html`). Der Trog nimmt noch jeden Gegenstand an. Beim Laden mitten im Spiel blieb ein altes Tier stehen.
 - **Gelöscht (Ja von S7even, 31.10.):** `BP_AshZucht_<Art>` und die Tabellenzeilen `Ash_Zucht_*`, `Ash_Build_Zucht_*`, `Ash_Recipe_Zucht_*`, Sicherung in `Tools/ash_tables/backup/*_ZuchtAlt_*`.
 - **Gelernt:** Actor-Tags an ESRPG-Bauteilen sind im Spiel leer, deshalb über Klassen suchen. `select` im DSL rechnet beide Zweige, ein Array-Zugriff auf ein leeres Feld wirft dann Fehler. Abgebrochene DSL-Läufe lassen Knoten stehen, die jeden Compile stoppen.
 

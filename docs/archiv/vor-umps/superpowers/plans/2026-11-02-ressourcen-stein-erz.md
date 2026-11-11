@@ -132,11 +132,11 @@ Schritte:
    `L_AshTests_V2.umap` beachten, Commit der Karte nur in Absprache).
 2. Handtest-Liste `docs/tests/2026-11-02-stein-erz-kadaver-handtest.md` (je Punkt Nummer, Ort, So geht's, Erwartet; Urteile passt/falsch/später):
    Stein-Stufen, Stein weg, Beute am Boden, Erz-Funken, Beil am Stein, Nachwachsen, Speichern, Koop, Kadaver Fell weg, Messer-Stufen,
-   Verrotten. Seite mit Urteils-Knöpfen (Muster `docs/tests/seiten/rohstoffe-karte-handtest.html`, Sammlung `handtest`) neu veröffentlichen
+   Verrotten. Seite mit Urteils-Knöpfen (Muster `docs/archiv/vor-umps/tests/seiten/rohstoffe-karte-handtest.html`, Sammlung `handtest`) neu veröffentlichen
    oder die Seite GiMdXojZx4s5usBCpMYFSH erweitern; Verweis in STAND.
 3. Anleitung: neuer § in `docs/anleitungen/editor-einstellungen.md` „Stein und Erz – wo was einstellen“ (Variablen `Ash|Stein`, Modelle je Stufe,
    Beutezeilen, Kadaver-Faktoren, Skripte).
-4. Abschluss: Kapitel-Bericht `docs/analysis/2026-10-16-kapitel-ressourcen.md` um „Teil Stein/Erz und Kadaver gebaut“ ergänzen (Commits,
+4. Abschluss: Kapitel-Bericht `docs/archiv/vor-umps/analysis/2026-10-16-kapitel-ressourcen.md` um „Teil Stein/Erz und Kadaver gebaut“ ergänzen (Commits,
    Entscheidungen, Gelernt, Fehler, Offen), STAND und ROADMAP Kapitel 3 (Stand, Handtest offen), Gedächtnis nur für Fallen.
 
 Prüfung: Alle Prüfteile grün (`stein_mess_bew`, `stein_fx_bew`, `stein_nachwachsen_bew`, `stein_speicher_bew`, `stein_koop_bew`, `kadaver_bew`),

@@ -1,6 +1,6 @@
 # Handtest Pflanzen-Rohstoffe (17.10.2026)
 
-Gebaut im Chat „Ressourcen bearbeiten“ (Einbauplan `docs/analysis/2026-10-17-pflanzen-rohstoffe-einbauplan.md` §8–§9).
+Gebaut im Chat „Ressourcen bearbeiten“ (Einbauplan `docs/archiv/vor-umps/analysis/2026-10-17-pflanzen-rohstoffe-einbauplan.md` §8–§9).
 Ort: Testkarte `L_AshTests_V2`, Hof 4 Rohstoffe, Pflanzenreihe (blaue Schilder am Boden, von rechts nach links:
 Schafgarbe … Schilf E).
 
