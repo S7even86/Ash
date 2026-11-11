@@ -331,6 +331,11 @@ def schritt(w, s):
                 except Exception as e:  # noqa: BLE001
                     print(f"{TAG} animinfo {a.get_name()} {c.get_name()} ? {str(e)[:80]}")
         return True
+    if op == "schalter":   # Schalter AshCharakterDateiAn im Standardobjekt der Spielinstanz setzen (nur im Speicher, nicht gespeichert): v
+        cdo_ = unreal.get_default_object(unreal.load_asset("/Game/Ash/Core/BP_AshGameInstance").generated_class())
+        cdo_.set_editor_property("AshCharakterDateiAn", bool(s["v"]), unreal.PropertyAccessChangeNotifyMode.NEVER)
+        print(f"{TAG} schalter = {cdo_.get_editor_property('AshCharakterDateiAn')}")
+        return True
     if op == "ende":
         st["ende"] = True
         return True
