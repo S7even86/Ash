@@ -11,8 +11,8 @@ darauf umgehängt. Sie überschreibt ESRPGs `HitTree` (Kerbe/Zittern/Blätter), 
 `TraceDealDamage_Server` → Baum; der Haken `AshWerkzeugHolz` im Spieler wird **nicht** angefasst (Absprache Werkzeug-Chat 16.10.).
 Fall = feste Drehung um den Stammfuß aus replizierten Startwerten (Server bestimmt), Kerbe = Decal am Stamm (gilt für alle Packs gleich).
 
-**Tech Stack:** UE 5.8 Blueprints über Blueprint-DSL (`Tools/add_baum.mjs` nach Muster `Tools/add_werkzeug.mjs`, MCP), Python im Editor
-(`Tools/baum_setup.py` über `Tools/ue_remote.py`), Play-Prüfungen `Tools/check_gasp_bewegung.py <teil>` über `Tools/run_check.sh`,
+**Tech Stack:** UE 5.8 Blueprints über Blueprint-DSL (`Tools/archiv-altes-ash/add_baum.mjs` nach Muster `Tools/archiv-altes-ash/add_werkzeug.mjs`, MCP), Python im Editor
+(`Tools/archiv-altes-ash/baum_setup.py` über `Tools/ue_remote.py`), Play-Prüfungen `Tools/archiv-altes-ash/check_gasp_bewegung.py <teil>` über `Tools/run_check.sh`,
 Beute in `Tools/ash_tables/ash_loot_slice.csv` + `apply_loot.py`.
 
 **Spec:** [docs/archiv/vor-umps/superpowers/specs/2026-10-16-baeume-faellen-design.md](../../archiv/vor-umps/superpowers/specs/2026-10-16-baeume-faellen-design.md)
@@ -39,7 +39,7 @@ Beute in `Tools/ash_tables/ash_loot_slice.csv` + `apply_loot.py`.
 
 ### Task 0: Lesen und messen – wie arbeitet `BP_Tree_Base` heute?
 
-**Files:** Create `.superpowers/sdd/2026-10-16-baeume-faellen/esrpg-baum.md`, `Tools/baum_setup.py` (Teil `lesen`); Modify `Tools/check_gasp_bewegung.py` (Teil `baum_mess_bew`)
+**Files:** Create `.superpowers/sdd/2026-10-16-baeume-faellen/esrpg-baum.md`, `Tools/archiv-altes-ash/baum_setup.py` (Teil `lesen`); Modify `Tools/archiv-altes-ash/check_gasp_bewegung.py` (Teil `baum_mess_bew`)
 
 **Interfaces:** Produces die Signaturen, auf die Tasks 1–5 bauen (Namen unten sind aus der Datei `BP_Tree_Base.uasset` gelesen, Parameter fehlen noch).
 
@@ -56,12 +56,12 @@ if PART == "baum_mess_bew":
             [(8.5 + i * 1.2, f) for i in range(40) for f in (swing, swing_release, baum_mess_probe)][:120] + [(57.0, baum_mess_end), (57.3, None)]
 ```
   `baum(name)` = Actor mit diesem Label; `baum_leben`/`inv_zahl` als kleine Helfer neben `wz_vor`; `baum_mess_end` druckt die Liste mit `TAG` und meldet `err`, wenn nie `Destructed`. Schritte mit gleicher Zeit sortiert wie in den anderen Teilen.
-- [ ] **Step 4:** Lauf `Tools/run_check.sh "Tools/check_gasp_bewegung.py baum_mess_bew" ASH-GASPCHECK`. Erwartet: PASSED, Liste der Hiebe bis zum Fall (heutiger Stand), Stumpf erscheint sofort.
-- [ ] **Step 5:** `esrpg-baum.md` um „Folgerungen“ ergänzen (genaue Parameter-Namen für Tasks 1–5). Commit `Tools/check_gasp_bewegung.py`, `Tools/baum_setup.py`, `.superpowers/sdd/2026-10-16-baeume-faellen/`.
+- [ ] **Step 4:** Lauf `Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py baum_mess_bew" ASH-GASPCHECK`. Erwartet: PASSED, Liste der Hiebe bis zum Fall (heutiger Stand), Stumpf erscheint sofort.
+- [ ] **Step 5:** `esrpg-baum.md` um „Folgerungen“ ergänzen (genaue Parameter-Namen für Tasks 1–5). Commit `Tools/archiv-altes-ash/check_gasp_bewegung.py`, `Tools/archiv-altes-ash/baum_setup.py`, `.superpowers/sdd/2026-10-16-baeume-faellen/`.
 
 ### Task 1: `BP_AshTree_Base` + Kerbe, Zittern, Blätter je Hieb
 
-**Files:** Modify `Tools/baum_setup.py` (Teile `basis`, `kerbe_material`, `werte`, `speichern`); Create `Tools/add_baum.mjs` (Schritt `kerbe`); Modify `Tools/check_gasp_bewegung.py` (Teil `baum_kerbe_bew`)
+**Files:** Modify `Tools/archiv-altes-ash/baum_setup.py` (Teile `basis`, `kerbe_material`, `werte`, `speichern`); Create `Tools/archiv-altes-ash/add_baum.mjs` (Schritt `kerbe`); Modify `Tools/archiv-altes-ash/check_gasp_bewegung.py` (Teil `baum_kerbe_bew`)
 
 **Interfaces:**
 - Produces an `BP_AshTree_Base`: Variablen `KerbeStufe` (int, RepNotify `OnRep_KerbeStufe`), `KerbeStufen` (int, 4), `KerbeYaw` (float, repliziert), `KerbeHoehe` (float cm, 60), `ZitternGrad` (float, 1.5), `ZitternDauer` (float s, 0.6), `BlaetterEffekt` (NiagaraSystem, `NS_FallingLeaves` aus MGE), Komponente `Kerbe` (DecalComponent an `Mesh`).
@@ -69,14 +69,14 @@ if PART == "baum_mess_bew":
 
 - [ ] **Step 1: Prüfung zuerst.** Teil `baum_kerbe_bew`: Steinbeil vor `Ash_Test_Eiche`, 3 Hiebe; nach jedem: `KerbeStufe` steigt (1,2,3 bei 4 Stufen und genug Leben, sonst monoton), Decal sichtbar (`Kerbe.is_visible()`), `Mesh`-Drehung weicht während 0,3 s nach dem Hieb um > 0,3° ab und ist nach 1 s wieder 0 ± 0,05°.
 - [ ] **Step 2:** Lauf → FAILED (`KerbeStufe` gibt es nicht).
-- [ ] **Step 3:** `baum_setup.py basis`: `BP_AshTree_Base` als Kind von `BP_Tree_Base` anlegen (Muster `child_bp` aus `Tools/setup_foliage_resources.py`), Variablen oben, DecalComponent `Kerbe` an `Mesh` (Höhe `KerbeHoehe`, unsichtbar), alle `BP_AshTree_*` unter `/Game/Ash/Items/Resources` und die Klassen der Test-Bäume auf `BP_AshTree_Base` umhängen (`BlueprintEditorLibrary.reparent_blueprint`), dann kompilieren. `werte`: Leben je Baum-BP nach Größe = gewünschte Steinbeil-Hiebe × Holzschaden des Steinbeils (`DT_Items`): junger Baum/Setzling-Größe 5, mittlere Fichte 10, große Eiche 15 (Spec §2, einstellbar). `kerbe_material`: Decal-Material `M_AshKerbe` (Deferred Decal, DBuffer Farbe+Normal+Rauheit; Holzfarbe aus `T_Timbers_BC`/`_N` von LakeTown kopiert nach `/Game/Ash/Items/Resources/Baum/`, Maske = Keilform per Gradient, Parameter `Tiefe` 0–1) + Instanz `MI_AshKerbe`.
+- [ ] **Step 3:** `baum_setup.py basis`: `BP_AshTree_Base` als Kind von `BP_Tree_Base` anlegen (Muster `child_bp` aus `Tools/archiv-altes-ash/setup_foliage_resources.py`), Variablen oben, DecalComponent `Kerbe` an `Mesh` (Höhe `KerbeHoehe`, unsichtbar), alle `BP_AshTree_*` unter `/Game/Ash/Items/Resources` und die Klassen der Test-Bäume auf `BP_AshTree_Base` umhängen (`BlueprintEditorLibrary.reparent_blueprint`), dann kompilieren. `werte`: Leben je Baum-BP nach Größe = gewünschte Steinbeil-Hiebe × Holzschaden des Steinbeils (`DT_Items`): junger Baum/Setzling-Größe 5, mittlere Fichte 10, große Eiche 15 (Spec §2, einstellbar). `kerbe_material`: Decal-Material `M_AshKerbe` (Deferred Decal, DBuffer Farbe+Normal+Rauheit; Holzfarbe aus `T_Timbers_BC`/`_N` von LakeTown kopiert nach `/Game/Ash/Items/Resources/Baum/`, Maske = Keilform per Gradient, Parameter `Tiefe` 0–1) + Instanz `MI_AshKerbe`.
 - [ ] **Step 4:** `add_baum.mjs kerbe`: `HitTree` überschreiben – erst `Parent:HitTree`, dann (Server) `KerbeStufe = min(KerbeStufen, ceil((1 − Leben/MaxLeben) × KerbeStufen))`, beim ersten Treffer `KerbeYaw` = Richtung vom Schläger (`DamageCauser`) zum Stamm, dann `BaumHiebFx` (Multicast). `OnRep_KerbeStufe` → `AshKerbeSetzen`. `BaumHiebFx`: Zeitachse `ZitternDauer` dreht `Mesh` gedämpft (Sinus × Abklingen, Amplitude `ZitternGrad`, Achse quer zur Hiebrichtung); Niagara `BlaetterEffekt` an der Kronenmitte (`Mesh`-Bounds oberes Drittel), Dauer 1,5 s. Danach `ash_rpc.mjs … BaumHiebFx --multicast` (wie im Werkzeug-Kapitel).
 - [ ] **Step 5:** `baum_setup.py speichern`, Lauf `baum_kerbe_bew` → PASSED. Kontrollbild der Kerbe (1 Bild).
 - [ ] **Step 6:** Commit (Skripte, `BP_AshTree_Base`, umgehängte BPs, `/Game/Ash/Items/Resources/Baum/`).
 
 ### Task 2: Knarzen, Fall, Fallschaden, Aufschlag, Krone und Äste
 
-**Files:** Modify `Tools/add_baum.mjs` (Schritt `fall`), `Tools/baum_setup.py` (`werte`: Knarz-Ton aus dem Lager kopieren); Modify `Tools/check_gasp_bewegung.py` (Teil `baum_fall_bew`)
+**Files:** Modify `Tools/archiv-altes-ash/add_baum.mjs` (Schritt `fall`), `Tools/archiv-altes-ash/baum_setup.py` (`werte`: Knarz-Ton aus dem Lager kopieren); Modify `Tools/archiv-altes-ash/check_gasp_bewegung.py` (Teil `baum_fall_bew`)
 
 **Interfaces:**
 - Consumes `KerbeYaw`, `KerbeStufe` (Task 1).
@@ -92,7 +92,7 @@ if PART == "baum_mess_bew":
 
 ### Task 3: Stamm zerlegen, Holz am Boden, besseres Beil = mehr Holz
 
-**Files:** Modify `Tools/add_baum.mjs` (Schritt `zerlegen`), `Tools/ash_tables/ash_loot_slice.csv`, `Tools/check_gasp_bewegung.py` (Teil `baum_zerlegen_bew`)
+**Files:** Modify `Tools/archiv-altes-ash/add_baum.mjs` (Schritt `zerlegen`), `Tools/ash_tables/ash_loot_slice.csv`, `Tools/archiv-altes-ash/check_gasp_bewegung.py` (Teil `baum_zerlegen_bew`)
 
 **Interfaces:**
 - Consumes `Liegt` (Task 2).
@@ -106,7 +106,7 @@ if PART == "baum_mess_bew":
 
 ### Task 4: Nachwachsen mit Setzling + Verrotten der Reste
 
-**Files:** Modify `Tools/add_baum.mjs` (Schritt `nachwachsen`), `Tools/check_gasp_bewegung.py` (Teile `baum_nachwachsen_bew`, `baum_reste_bew`)
+**Files:** Modify `Tools/archiv-altes-ash/add_baum.mjs` (Schritt `nachwachsen`), `Tools/archiv-altes-ash/check_gasp_bewegung.py` (Teile `baum_nachwachsen_bew`, `baum_reste_bew`)
 
 **Interfaces:**
 - Consumes `Liegt`, `RestStuecke`, `RespawnTime`/`CheckRespawn`/`RespawnTree` (ESRPG, Task 0).
@@ -119,7 +119,7 @@ if PART == "baum_mess_bew":
 
 ### Task 5: Speichern und Koop
 
-**Files:** Modify `Tools/add_baum.mjs` (Schritt `speicher`), `Tools/check_gasp_bewegung.py` (Teile `baum_speicher_bew`, `baum_koop_bew`)
+**Files:** Modify `Tools/archiv-altes-ash/add_baum.mjs` (Schritt `speicher`), `Tools/archiv-altes-ash/check_gasp_bewegung.py` (Teile `baum_speicher_bew`, `baum_koop_bew`)
 
 **Interfaces:** Consumes alle Zustände aus Tasks 1–4. Produces Overrides `GetFormattedVariables_BPI`/`LoadData_BPI` (bzw. die in Task 0 gefundenen Namen) mit Einträgen `KerbeStufe`, `KerbeYaw`, `FallYaw`, `FallWinkel`, `Liegt`, `RestStuecke`, `ResteAlter`.
 
@@ -142,5 +142,5 @@ if PART == "baum_mess_bew":
 ## Hinweise für Ausführende
 
 - Vorgabe-Abweichungen bewusst (S7even informiert 16.10.): Treffer am **Baum** (`HitTree` überschreiben) statt am Spieler-Haken `AshWerkzeugHolz` – gleiche Treffer, aber keine Konflikte mit dem Werkzeug-Chat; **Kerbe als Decal** statt Material-Maske (funktioniert für alle Packs ohne deren Materialien zu ändern); **Zittern** = kleine gedämpfte Drehung des ganzen Baums (Kronen-Wind hängt am Material jedes Packs); **Foliage-Tausch** wie heute über ESRPGs Nähe-Tausch (`BP_FoliageCheckerComponent`) statt erst beim ersten Hieb; **Beute** über Ash-Zeilen in `DT_LootLists` statt neuer Tabelle.
-- Nach jedem DSL-Schritt: `ue_remote.py "G:/Game/Tools/baum_setup.py speichern"`; Multicast-Ereignisse mit `Tools/ash_rpc.mjs` auf Multicast stellen.
+- Nach jedem DSL-Schritt: `ue_remote.py "G:/Game/Tools/archiv-altes-ash/baum_setup.py speichern"`; Multicast-Ereignisse mit `Tools/ash_rpc.mjs` auf Multicast stellen.
 - Modelle der Test-Bäume sind Platzhalter, die Auswahl (Sichtung, Waldtest) ändert nur `DefaultMesh`/`CuttedMesh`/`SetzlingMesh` je Baum-BP.

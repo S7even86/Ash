@@ -13,7 +13,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, "apply_slice.py"), encoding="utf-8").read()
 exec(src.split("items_src = read_source")[0].replace("HERE = os.path.dirname(os.path.abspath(__file__))", f"HERE = {HERE!r}"))
-exec(open("G:/Game/Tools/build_items_plan.py", encoding="utf-8").read())
+exec(open("G:/Game/Tools/archiv-altes-ash/build_items_plan.py", encoding="utf-8").read())
 exec(open("G:/Game/Tools/hausteile_plan.py", encoding="utf-8").read())
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError("ASH apply_build_items: Play läuft")

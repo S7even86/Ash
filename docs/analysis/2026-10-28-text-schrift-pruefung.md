@@ -97,7 +97,7 @@ keine kaputten Zeichen, keine geraden Anführungszeichen in deutschen Texten. �
 ## Offen
 1. **Einfache Tooltips in Engine-Schrift (Roboto): erledigt 01.11.** Neue Funktion `BFL_AshUI.SetAshTip` zeigt sie über `UI_DescriptionToolTip`.
    Getauscht: Filter-Symbole im Inventar (`WBP_AshInvFilter`), Halskette/Ringe (`WBP_AshFigure`), Reparieren-Knopf (`WBP_AshHUD`), `BtnFill` in
-   `WellContainer`/`WaterStorageContainer` (`Tools/fix_tooltips_ash.mjs`). `BtnRepair`/`BtnRepairAll` in `WBP_AshWorkbenchContainer` bleiben: Die Knopfzeile ist
+   `WellContainer`/`WaterStorageContainer` (`Tools/archiv-altes-ash/fix_tooltips_ash.mjs`). `BtnRepair`/`BtnRepairAll` in `WBP_AshWorkbenchContainer` bleiben: Die Knopfzeile ist
    zugeklappt, ihre Tooltips erscheinen nie. Beim echten Überfahren im Bild gesehen.
 2. **Namensfeld der Figur: erledigt 01.11.** Es war belegt Roboto Bold 24, weil `setup_figur.py` die Schrift von `FVal0` kopierte, das erst zur Laufzeit Ash-Schrift bekommt.
    Jetzt Source Sans Bold 19, `check_schrift.py` prüft es.

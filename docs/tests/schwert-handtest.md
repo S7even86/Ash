@@ -5,7 +5,7 @@ Prüfseite mit Urteils-Knöpfen (Teil 1, Teil 2, Kampfbewegung, Entscheidungen E
 Seit 23.10. abends (Teil 3): Schläge, Stehen und Kampfbewegung aus BCD CoolSword V3, schwere Kombo mit Aufladen – Punkte 12, 13, 21, 22, 24, 25 gelten dafür.
 
 Stand 22.10.2026. Plan: [2026-10-21-schwert.md](../superpowers/plans/2026-10-21-schwert.md). Ort für alle Punkte: `L_AshTests_V2`,
-Testkiste mit der Beute-Liste `Ash_Debug_Metall` in Hof 5 Herstellen (enthält Eisen-, Holz-, Stahlschwert und Ahnenklinge). Seit 24.10. liegen alle vier auch auf dem Schwert-Tisch in Hof 2 Waffen (`Tools/place_schwert_tisch.py`). Urteile: passt / falsch / später.
+Testkiste mit der Beute-Liste `Ash_Debug_Metall` in Hof 5 Herstellen (enthält Eisen-, Holz-, Stahlschwert und Ahnenklinge). Seit 24.10. liegen alle vier auch auf dem Schwert-Tisch in Hof 2 Waffen (`Tools/archiv-altes-ash/place_schwert_tisch.py`). Urteile: passt / falsch / später.
 Die Angriffs-Animationen sind noch die alten ESRPG-Einhand-Clips – sie kommen in Teil 2 neu. Hier geht es nur um Gegenstand, Lage und Werte.
 
 | Nr. | So geht's | Erwartet | Urteil |
@@ -40,7 +40,7 @@ Hof 3 Kampf mit Übungspuppe `Kampf_Puppe_A` und Banditen `Kampf_Bandit_A`. Ein 
 | 17 | Geduckt hinter ahnungslosen Banditen + Linksklick; wehrlosen Banditen von vorn. | Schleich-Angriff bzw. Hinrichtung wie bisher (bisherige Clips, gepaart mit der Gegner-Animation). | |
 | 18 | Wie weit tragen die Hiebe? Mehrere Kombos hintereinander. | Höchstens etwa 1 m je Hieb, Figur rutscht nicht aus der Kapsel. | |
 | 19 | Mit Faust und Bogen kurz gegenprüfen (Faust-Kombo, Faust-Block, Bogen-Nahkampf F). | Alles wie vorher. | |
-| 20 | (23.10. früh von Claude erledigt: schwert_rechts_bew, schwert_kampf_bew, faust_block_bew, faust_kombo_bew PASSED; mittags nach der Überarbeitung erneut schwert_rechts_bew, schwert_kampf_bew, faust_haltung_bew, schwert_lauf_bew PASSED) Play-Prüfungen (Bildschirm an): `Tools/run_check.sh "Tools/check_gasp_bewegung.py schwert_rechts_bew" ASH-GASPBEW` und `schwert_kampf_bew`, dazu `faust_kombo_bew`, `faust_block_bew`. | PASSED. | |
+| 20 | (23.10. früh von Claude erledigt: schwert_rechts_bew, schwert_kampf_bew, faust_block_bew, faust_kombo_bew PASSED; mittags nach der Überarbeitung erneut schwert_rechts_bew, schwert_kampf_bew, faust_haltung_bew, schwert_lauf_bew PASSED) Play-Prüfungen (Bildschirm an): `Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py schwert_rechts_bew" ASH-GASPBEW` und `schwert_kampf_bew`, dazu `faust_kombo_bew`, `faust_block_bew`. | PASSED. | |
 | 21 | Schwert gezogen: stehen, gehen (Gehen-Taste), joggen, sprinten – je vorwärts. | Ganzer Körper in 9CG-Kampfhaltung (leicht geduckt, Schwert in der rechten Hand), Füße rutschen nicht, Übergänge weich (0,2 s). Kein Wechsel in die alte Einhand-Haltung. | |
 | 22 | Schwert gezogen, Strg halten und seitwärts/rückwärts/schräg laufen (A, D, S). | Echte Seitschritte und Rückwärts-Schritte aus 9CG, Hüfte verdreht nicht; Block-Deckung oben bleibt. Tempo im Block (läuft wie ohne Block) passend oder zu schnell? | |
 | 23 | Schwert gezogen ducken, springen, schwimmen; Schwert wegstecken und laufen. | Geduckt das bisherige Schleichen, Sprung/Wasser wie bisher; weggesteckt wieder die normale Bewegung. Fehlt beim Anlaufen/Anhalten ein Schritt (9CG Start/Stopp noch nicht eingebaut)? | |

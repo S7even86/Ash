@@ -449,7 +449,7 @@ print(vorher, (n.get_class().get_name(), n.get_editor_property("BuildingObjectHa
 ```
 Mit einer aufgewerteten Wand (nach (f)) zeigt die Probe auch, ob das Stein-Modell nach dem Laden kommt. Aufruf:
 `bash Tools/run_check.sh "Tools/spike_hausteile.py laden" ASH-SPIKEHAUS`. Vorher den Graph lesen:
-`MSYS_NO_PATHCONV=1 node Tools/dump_bp_dsl.mjs .superpowers/sdd/2026-10-28-bauteile/graphs/BP_GameInstance.dsl /Game/EasySurvivalRPG/Blueprints/Game/GameInstance/BP_GameInstance`.
+`MSYS_NO_PATHCONV=1 node Tools/archiv-altes-ash/dump_bp_dsl.mjs .superpowers/sdd/2026-10-28-bauteile/graphs/BP_GameInstance.dsl /Game/EasySurvivalRPG/Blueprints/Game/GameInstance/BP_GameInstance`.
 
 ---
 

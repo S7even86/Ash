@@ -2,7 +2,7 @@
 # Gleiche Form wie die mittlere Truhe (Eckpfosten, Wände, überstehender Deckel), nur kleiner: Rumpf aus liegenden Stöcken zwischen vier dicken Pfosten,
 # Deckel aus Querstöcken mit Strohbündeln darauf, Bindungen aus Strohseil. Innen ein Kasten, damit man durch die Fugen nicht ins Leere sieht.
 # Pivot unten Mitte, Vorderseite -Y. Materialslots: M_Holz (UV: u entlang des Stocks, 1 Kachel = 100 cm), M_Stroh (u entlang, 1 Kachel = 20 cm).
-# Material setzt Tools/setup_truhen.py in Ash. Export: Tools/blender/out/SM_AshChest_Small.fbx (Meter, +Z oben).
+# Material setzt Tools/archiv-altes-ash/setup_truhen.py in Ash. Export: Tools/blender/out/SM_AshChest_Small.fbx (Meter, +Z oben).
 # Aufruf: "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python Tools/blender/make_truhe_klein.py
 import math
 import os

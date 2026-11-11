@@ -2,7 +2,7 @@
 
 Chat „Kampfsteuerung Nahkampf“. S7even: „wechsele die animation im nahkampfmodus zu den neuen aus dem handtohand“.
 Interaktive Prüfseite mit Urteils-Knöpfen: https://claude.ai/artifact/9eSeHCzidSigcNcyqJ3vMi.
-Anleitung §43.1 (Zuordnung), Bauskript `Tools/kampf_setup.py`, Auswahl `Tools/kampf_auswahl.txt`.
+Anleitung §43.1 (Zuordnung), Bauskript `Tools/archiv-altes-ash/kampf_setup.py`, Auswahl `Tools/archiv-altes-ash/kampf_auswahl.txt`.
 
 Ort für alle Punkte: L_AshTests_V2, Hof 3 Kampf mit Testpuppe, **keine Waffe in der Hand** (leeres Schnellleisten-Fach).
 Play-Prüfungen faust_kombo_bew, faust_schwer_bew, faust_haltung_bew, faust_block_bew: PASSED 25.10. früh.

@@ -1,11 +1,11 @@
 # Bericht: Truhen, Kleiderpuppe und Reste (Kapitel 16, 31.10.)
 
 ## Gebaut
-- Drei Truhen: klein aus Stöcken und Stroh (10 Plätze, eigenes Blender-Modell), mittel aus Holz (20, Warzone Nr. 138 ohne Metall), groß aus Hartholz und Eisen (40, Warzone Nr. 139). Bauskript `Tools/setup_truhen.py`, Commit `35fb6c9f9`.
-- Kleiderpuppe Variante B: `BP_AshMannequin` mit MetaHuman-Körper in Holz und `AC_AshPuppe`, zeigt dieselben Kleidungsmodelle wie der Spieler. `Tools/setup_kleiderpuppe.py`.
+- Drei Truhen: klein aus Stöcken und Stroh (10 Plätze, eigenes Blender-Modell), mittel aus Holz (20, Warzone Nr. 138 ohne Metall), groß aus Hartholz und Eisen (40, Warzone Nr. 139). Bauskript `Tools/archiv-altes-ash/setup_truhen.py`, Commit `35fb6c9f9`.
+- Kleiderpuppe Variante B: `BP_AshMannequin` mit MetaHuman-Körper in Holz und `AC_AshPuppe`, zeigt dieselben Kleidungsmodelle wie der Spieler. `Tools/archiv-altes-ash/setup_kleiderpuppe.py`.
 - Mörser: `AC_AshRuehren` lässt den Stößel kreisen, solange gearbeitet wird.
 - Kochtopf: zweiter Topf auf demselben Feuer nicht baubar.
-- Symbole: Honig und drei Gerichte mit sichtbarem Inhalt (`Tools/build_essen_symbole.py`), dazu die Puppe.
+- Symbole: Honig und drei Gerichte mit sichtbarem Inhalt (`Tools/archiv-altes-ash/build_essen_symbole.py`), dazu die Puppe.
 - Berufsangaben nachgezogen (`setup_crafting.py`, 431 Rezepte), damit die mittlere Truhe mit Holz 2 freigeschaltet wird.
 - Testkarte: Truhen im Hof Bauen, Puppen im Hof Kleidung.
 

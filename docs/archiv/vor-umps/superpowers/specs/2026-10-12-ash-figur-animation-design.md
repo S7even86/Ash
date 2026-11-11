@@ -74,7 +74,7 @@ Schnittstellen, die `ABP_AshPlayer_MH` heute nutzt (`BPI_Character`, `BPI_Player
 
 ## Prüfungen und Abnahme
 
-- Play-Prüfungen (`Tools/check_gasp_bewegung.py`, Teile `*_bew` auf die neue Klasse umgestellt): Stehen, Laufen, Ducken, Sprung,
+- Play-Prüfungen (`Tools/archiv-altes-ash/check_gasp_bewegung.py`, Teile `*_bew` auf die neue Klasse umgestellt): Stehen, Laufen, Ducken, Sprung,
   Rolle, Haltungswechsel, Wasser, Ich-Sicht, Kamera, Tod, Schritte; neu: **Kombo** (3 Klicks → Angriff 1/2/3), **Treffer**
   (Trainingspuppe verliert Leben), **Angriff aus dem Lauf**, **Block**, **Bogen spannen/schießen**, **Treffer-Reaktion**;
   **Koop** (2 Fenster, nur Bildschirm an).

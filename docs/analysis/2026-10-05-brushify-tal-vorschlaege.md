@@ -2,7 +2,7 @@
 
 Auftrag S7even (04.10. nachts): „Vorschläge, wie wir die Map anpassen, dass nicht jeder erkennt, dass es die aus Brushify ist. Wo soll der Fluss hin? Die Assets sind gut verteilt, das können wir als Überlegung für die Positionierung unserer POIs nutzen.“
 
-Grundlage: Vermessung der Karte (`Tools/map_survey.py` → `Ash/Saved/Valley/survey.json`, 16-m-Raster). Karte mit Vorschlägen: `docs/tests/bilder/brushify_tal_vorschlag.png` (Norden = +X oben, Osten = +Y rechts, Raster 200 m).
+Grundlage: Vermessung der Karte (`Tools/archiv-altes-ash/map_survey.py` → `Ash/Saved/Valley/survey.json`, 16-m-Raster). Karte mit Vorschlägen: `docs/tests/bilder/brushify_tal_vorschlag.png` (Norden = +X oben, Osten = +Y rechts, Raster 200 m).
 
 ## Was die Karte hergibt
 - **Landschaft:** 2.040 × 2.040 m, 1–218 m hoch, überwiegend hügelig bis bergig. Felsrücken liegen ringförmig um ein zentrales Becken.

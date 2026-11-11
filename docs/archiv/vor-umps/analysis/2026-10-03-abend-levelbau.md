@@ -19,7 +19,7 @@
 - Offen: MW Landscape Auto Material (Fab-Besitz, nicht auf Platte) auf UE-5.8-Tauglichkeit pruefen; Procedural Biomes 5.8 aus Fab.
 
 **Hinweise**
-- Weather-Material-Funktion `MF_SnowandRain` steckt in den 8 Master-Materialien (`Tools/setup_weather_ground.py`). Neue Layer-Materialien muessen das ebenfalls bekommen, sonst bleiben sie bei Regen/Schnee trocken.
+- Weather-Material-Funktion `MF_SnowandRain` steckt in den 8 Master-Materialien (`Tools/archiv-altes-ash/setup_weather_ground.py`). Neue Layer-Materialien muessen das ebenfalls bekommen, sonst bleiben sie bei Regen/Schnee trocken.
 - Vendor-Dateien vor dem Bearbeiten sichern (nicht in Git).
 - Nicht in `L_AshValley` eingreifen, solange S7even dort baut (Session „Fragen“ / Handarbeit).
 - Content-Ordner nur nach Rueckfrage anfassen (agreed Struktur).

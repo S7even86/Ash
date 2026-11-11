@@ -1,6 +1,6 @@
 # Vorab-Prüfung Paket 7d – Wolf (10.10.2026)
 
-Plan `docs/superpowers/plans/2026-10-10-paket-7d-wolf.md` Task 1. Nur gelesen (`Tools/probe_wolf.py`, MCP `list_variables`/`list_graphs`,
+Plan `docs/superpowers/plans/2026-10-10-paket-7d-wolf.md` Task 1. Nur gelesen (`Tools/archiv-altes-ash/probe_wolf.py`, MCP `list_variables`/`list_graphs`,
 Abzüge in `.superpowers/sdd/2026-10-08-eigene-gegenstands-bps/graphs/BP_Character_Base__*`), nichts geändert oder gespeichert.
 
 ## V1 Wolf-Modell (`/Game/Vendor/AnimalVarietyPack/Wolf/Meshes/SK_Wolf`)

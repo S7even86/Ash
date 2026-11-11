@@ -333,7 +333,7 @@ cd /g/Game && git tag -a week-01-start -m "Ash: Projekt und LFS stehen" && git p
 - Modify (im Editor): `DT_CraftingLists`, `DT_LootLists`, `DT_TradeLists`, `DT_StartingEquipment`, `DT_SpawnSettings` (Zeilen, die moderne Items referenzieren)
 
 **Interfaces:**
-- Produces: `Tools/export_tables.py` exportiert jede ESRPG-DataTable nach `Tools/ash_tables/<Name>.csv` (Text im Repo, Grundlage für alle späteren Inhaltsänderungen).
+- Produces: `Tools/archiv-altes-ash/export_tables.py` exportiert jede ESRPG-DataTable nach `Tools/ash_tables/<Name>.csv` (Text im Repo, Grundlage für alle späteren Inhaltsänderungen).
 
 - [ ] **Schritt 1: Tabellen als CSV exportieren** (Claude)
 
@@ -394,7 +394,7 @@ cd /g/Game && git add Tools Ash/Content/EasySurvivalRPG/Blueprints/DataTables &&
 - Create: `G:\Game\Tools\pie_two_players.py`, `docs/tests/week-01-checkliste.md`
 
 **Interfaces:**
-- Produces: `Tools/pie_two_players.py` setzt die PIE-Einstellungen auf 2 Spieler / Listen Server; wiederverwendbar in jeder Koop-Prüfung.
+- Produces: `Tools/archiv-altes-ash/pie_two_players.py` setzt die PIE-Einstellungen auf 2 Spieler / Listen Server; wiederverwendbar in jeder Koop-Prüfung.
 
 - [ ] **Schritt 1: PIE-Einstellungen setzen** (Claude)
 
@@ -434,7 +434,7 @@ Ausführen mit `ue_remote.py`. Erwartet: `ASH-PIE clients= 2 netmode= PlayNetMod
 - [ ] **Schritt 4: Commit und Tag** (Claude)
 
 ```bash
-cd /g/Game && git add Tools/pie_two_players.py docs/tests && git commit -m "Ash: PIE-Koop-Setup und Woche-1-Checkliste" && git tag -a week-01 -m "Woche 1: Projekt, LFS, Aufräumen, lokaler Koop" && git push origin main week-01
+cd /g/Game && git add Tools/archiv-altes-ash/pie_two_players.py docs/tests && git commit -m "Ash: PIE-Koop-Setup und Woche-1-Checkliste" && git tag -a week-01 -m "Woche 1: Projekt, LFS, Aufräumen, lokaler Koop" && git push origin main week-01
 ```
 
 ## Phase 0, Woche 2
@@ -496,7 +496,7 @@ Auf `Demo_WP`: PIE (1 Spieler). S7even baut 2 Fundamente direkt am Spawn und lä
 - [ ] **Schritt 8: Commit** (Claude)
 
 ```bash
-cd /g/Game && git add Tools/count_actors.py docs/decisions && git commit -m "Ash: Spike World Partition mit Entscheidung"
+cd /g/Game && git add Tools/archiv-altes-ash/count_actors.py docs/decisions && git commit -m "Ash: Spike World Partition mit Entscheidung"
 ```
 
 ### Task 6: Medieval Game Environment migrieren und `L_AshValley` anlegen
@@ -511,7 +511,7 @@ cd /g/Game && git add Tools/count_actors.py docs/decisions && git commit -m "Ash
 
 - [x] **Schritt 1: MGE-Inhalte ins Projekt** (Claude) — *ausgeführt 2026-09-28 abweichend:* `I:\MedievalGameEnvironment\Content` per `robocopy` direkt nach `G:\Game\Ash\Content` kopiert (Pfade `/Game/Maps`, `/Game/Megascans` … bleiben wie im Sample), kein Zwischenprojekt, kein Klick für S7even. Die Ordner sind per `.gitignore` vom Repo ausgeschlossen (Wiederherstellung: `README.md`). Die spätere Ordnerstruktur (`docs/proposals/2026-09-28-content-struktur.md`) kann sie per Editor-„Move“ unter einen Vendor-Ordner verschieben.
 
-- [x] **Schritt 2: Karte anlegen** (Claude) — *ausgeführt:* `/Game/Maps/MedievalVillage_P_WP` geladen und per `EditorLoadingAndSavingUtils.save_map` als `/Game/Ash/Maps/L_AshValley` gespeichert (`Tools/copy_valley.py`); 6.061 Actor-Deskriptoren wie in der Quelle (`Tools/wp_count.py`).
+- [x] **Schritt 2: Karte anlegen** (Claude) — *ausgeführt:* `/Game/Maps/MedievalVillage_P_WP` geladen und per `EditorLoadingAndSavingUtils.save_map` als `/Game/Ash/Maps/L_AshValley` gespeichert (`Tools/archiv-altes-ash/copy_valley.py`); 6.061 Actor-Deskriptoren wie in der Quelle (`Tools/archiv-altes-ash/wp_count.py`).
 
 - [ ] **Schritt 3: GameMode, PlayerStarts, Standardkarte setzen** (Claude) — *teilweise:* Standardkarten und DX12/SM6 in `DefaultEngine.ini` gesetzt, zwei PlayerStarts bei (0,0,220)/(0,400,220) gespawnt. **Offen:** GameMode-Override der Karte prüfen (`world.get_world_settings()`), PlayerStarts auf den Dorfplatz verschieben (S7even bestätigt anhand eines Viewport-Bildes).
 
@@ -573,7 +573,7 @@ Die folgenden Aufgaben stehen fest in Umfang, Schnittstellen und Abnahme. Ihre S
 
 ### Task 7: MetaHuman-Spielercharakter mit ESRPG-Animationen (Woche 3)
 
-**Files:** `/Game/Ash/Characters/MetaHumans/{MH_Ash_M, MH_Ash_F}` (Presets aus der Bibliothek), `/Game/Ash/Characters/BP_AshPlayerCharacter` (Kind von ESRPGs Spieler-Charakter), `/Game/Ash/Characters/Anim/{IKR_UE4ToMetaHuman, ABP_AshPlayer}`, `Tools/retarget_anims.py`
+**Files:** `/Game/Ash/Characters/MetaHumans/{MH_Ash_M, MH_Ash_F}` (Presets aus der Bibliothek), `/Game/Ash/Characters/BP_AshPlayerCharacter` (Kind von ESRPGs Spieler-Charakter), `/Game/Ash/Characters/Anim/{IKR_UE4ToMetaHuman, ABP_AshPlayer}`, `Tools/archiv-altes-ash/retarget_anims.py`
 
 **Interfaces:**
 - Consumes: ESRPGs Spieler-Charakter-Blueprint (Pfad per `find_assets` `name: "Character_Player"`), dessen Anim-BP und Skelett `UE4_Mannequin`.

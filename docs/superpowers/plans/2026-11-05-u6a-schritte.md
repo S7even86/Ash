@@ -104,7 +104,7 @@ Spalten: `ash_teil, art, ash_quelle, umps_gegenstueck, ziel_pfad_h_ash, eltern_b
 
 #### g1.2 Umzugsliste ohne Editor (30 min)
 - Tun: Eine Liste für g1, g2 und g8, damit der Editor nur einmal wechselt. Alle Zeilen mit `aktion = umziehen` aus der CSV:
-  `python -I /g/Game/Tools/lager_deps_offline.py H:/ASH/Saved/u6a/umzug.txt --quelle G:/Game/Ash/Content --ziel H:/ASH/Content /Game/Ash/Items/Resources/SM_AshTree_Spruce_Gruen /Game/Ash/Items/Resources/SM_AshPilz_Porcini_v1 … /Game/Ash/Systems/Farming/Stall /Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stall /Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Trog /Game/Ash/Characters/Animals/M_AshStier`, dazu die Modellpfade aus den Spalten `notiz` der Baum-, Fels- und Pflanzenzeilen sowie Tier-Modelle und Animationen.
+  `python -I /g/Game/Tools/archiv-altes-ash/lager_deps_offline.py H:/ASH/Saved/u6a/umzug.txt --quelle G:/Game/Ash/Content --ziel H:/ASH/Content /Game/Ash/Items/Resources/SM_AshTree_Spruce_Gruen /Game/Ash/Items/Resources/SM_AshPilz_Porcini_v1 … /Game/Ash/Systems/Farming/Stall /Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Stall /Game/Ash/UI/Icons/T_AshIcon_Ash_Build_Trog /Game/Ash/Characters/Animals/M_AshStier`, dazu die Modellpfade aus den Spalten `notiz` der Baum-, Fels- und Pflanzenzeilen sowie Tier-Modelle und Animationen.
 - CSV: alle 32 Zeilen `umziehen`.
 - Prüfung: Liste ohne `/Game/EasySurvivalRPG`, ohne `BP_AshEnemy_Wolf`, ohne BlackCherryBrokenTrunks01. Größe je Paket notiert (EuropeanBeech: nur die vier Buchen).
 - Koop: –.
@@ -118,7 +118,7 @@ Spalten: `ash_teil, art, ash_quelle, umps_gegenstueck, ziel_pfad_h_ash, eltern_b
 
 #### g1.4 Umzug (45 min)
 - Tun: H:\ASH-Editor zu, G:\Game-Editor offen.
-  `"$PY" /g/Game/Tools/ue_remote.py "G:/Game/Tools/lager_migrate.py H:/ASH/Saved/u6a/umzug.txt H:/ASH/Content" --timeout 1200`
+  `"$PY" /g/Game/Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/lager_migrate.py H:/ASH/Saved/u6a/umzug.txt H:/ASH/Content" --timeout 1200`
   Danach G:\Game-Editor schließen („Don't Save“, Pakete ansehen).
 - CSV: alle Zeilen `umziehen`.
 - Prüfung: Dateizahl je Ordner gleich der Liste. Keine Datei in H:\ASH überschrieben.
@@ -126,7 +126,7 @@ Spalten: `ash_teil, art, ash_quelle, umps_gegenstueck, ziel_pfad_h_ash, eltern_b
 
 #### g1.5 Prüfen und Lizenzen (30 min)
 - Tun: H:\ASH-Editor öffnen. Play prüfen. Je Paket
-  `"$PY" /g/Game/Tools/ue_remote.py "G:/Game/Tools/check_vendor_migration.py Vendor/<Paket>" --timeout 600`, ebenso für `Ash/Items/Resources`, `Ash/Systems/Farming/Stall`, `Ash/UI/Icons`.
+  `"$PY" /g/Game/Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/check_vendor_migration.py Vendor/<Paket>" --timeout 600`, ebenso für `Ash/Items/Resources`, `Ash/Systems/Farming/Stall`, `Ash/UI/Icons`.
   Herkunft in `docs/reference/lager-lizenzen.md` mit Ziel H:\ASH.
 - CSV: alle Zeilen `umziehen`.
 - Prüfung: alles grün, keine fehlende Textur im Log.

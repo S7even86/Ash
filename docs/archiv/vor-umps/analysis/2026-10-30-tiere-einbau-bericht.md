@@ -3,7 +3,7 @@
 S7even 30.10.: alles eigenständig prüfen, Tiere einbauen und animieren, alle sollen funktionieren, Beute und KI in Gruppen wie Flüchten oder Angreifen je Tierart.
 
 ## Gebaut
-- **35 Bodentiere** als Kinder von `BP_AshEnemy_Wolf` unter `/Game/Ash/Characters/Animals` mit eigenem Animations-Blueprint, Kadaver unter `/Game/Ash/Items/Animals`, Werte in `DT_AshEnemyAttributes`. Bau: `Tools/create_tiere.py`, `Tools/add_wolf.mjs tiere` und `abp`.
+- **35 Bodentiere** als Kinder von `BP_AshEnemy_Wolf` unter `/Game/Ash/Characters/Animals` mit eigenem Animations-Blueprint, Kadaver unter `/Game/Ash/Items/Animals`, Werte in `DT_AshEnemyAttributes`. Bau: `Tools/archiv-altes-ash/create_tiere.py`, `Tools/archiv-altes-ash/add_wolf.mjs tiere` und `abp`.
 - **Drei Verhaltensgruppen** (`AC_AshWolf.Behavior`). Greift an: Einzelwolf, Alphawolf, Bär, Barghest, Ripper Dog, Krokodil, Viper, Skorpion. Wehrt sich nach Treffer: Wildschwein, Wildsau, Hirsch, Stier, Eber, Bock, Widder, Hahn. Flieht: alle übrigen, über `PreyTick`.
 - **Herde** `BP_AshAnimalHerd`: Tiere erscheinen nur nahe am Spieler, verschwinden in der Ferne, Rückkehr nach Spieltagen.
 - **Adler und 5 Fischarten** als `BP_AshAmbient_*`: ziehen Kreise, Treffer gibt Kadaver.
@@ -12,7 +12,7 @@ S7even 30.10.: alles eigenständig prüfen, Tiere einbauen und animieren, alle s
 - **Testkarte:** Ordner `V2/Neu/Tiere`, Herden, Schilder, Prüfpunkte `V2_tier_<Id>_P`, Navigations-Volumen, Critters-Kulisse. Skript `Tools/testkarte_v2/tiere.py`.
 
 ## Geprüft
-- `Tools/check_tiere_alle.py` im Play: alle Bodentiere erscheinen, haben ihren Animations-Blueprint, sterben und hinterlassen einen Kadaver mit Beuteliste. Der Bär erschien im Durchlauf nicht, weil der Prüfpunkt im Hang lag; direkt geprüft erscheint er.
+- `Tools/archiv-altes-ash/check_tiere_alle.py` im Play: alle Bodentiere erscheinen, haben ihren Animations-Blueprint, sterben und hinterlassen einen Kadaver mit Beuteliste. Der Bär erschien im Durchlauf nicht, weil der Prüfpunkt im Hang lag; direkt geprüft erscheint er.
 - Biss belegt bei Barghest und Skorpion. Flucht belegt bei Hirschkuh, Kuh. Adler, Barsch, Hai: Kreisbewegung, Treffer über `apply_damage`, Kadaver.
 
 ## Entscheidungen
@@ -38,8 +38,8 @@ S7even 30.10.: alles eigenständig prüfen, Tiere einbauen und animieren, alle s
 ## Nachtrag Zucht (30.10.)
 - **Gebaut:** `AC_AshZucht`, `BP_AshZuchtBase`, `BP_AshZucht_<Huhn|Schwein|Rind|Schaf|Ziege>` unter `/Game/Ash/Systems/Farming`. Bauen an der Werkbank (20 Holz, 10 Fasern, 2 Fleisch), jeder Trog bringt ein Startpaar mit. Testkarte: Ordner `V2/Neu/Zucht`.
 - **Regel:** täglich 1 Futter; mit Futter, mindestens einem lebenden Weibchen und Männchen und unter 8 Tieren kommt täglich ein Jungtier, alle 2 Tage wird eines erwachsen (Zufall männlich/weiblich). Hühner legen Eier, Schafe geben Wolle in den Trog.
-- **Geprüft:** Huhn über 8 Spieltage mit `Tools/check_zucht.py`: Geburt, Wachsen, Futterverbrauch, Hahn getötet -> keine Geburt bis ein Jungtier zum Hahn wurde.
-- **Speichern (gelöst):** Zahlen stehen in der Werteliste der Zuchtstelle (`BP_AshZuchtBase.GetFormattedVariables_BPI`), `LoadData_BPI` liest sie zurück und stellt die Tiere neu auf. Geprüft mit `Tools/check_zucht_save.py` im laufenden Spiel über `SaveLevelData`/`LoadLevelData`: 2 Hennen gespeichert, getötet, geladen -> wieder 2, keine doppelten Tiere, ein Trog. Noch nicht geprüft: echter Spielstand auf der Platte über das Hauptmenü, von Hand gebauter Trog.
+- **Geprüft:** Huhn über 8 Spieltage mit `Tools/archiv-altes-ash/check_zucht.py`: Geburt, Wachsen, Futterverbrauch, Hahn getötet -> keine Geburt bis ein Jungtier zum Hahn wurde.
+- **Speichern (gelöst):** Zahlen stehen in der Werteliste der Zuchtstelle (`BP_AshZuchtBase.GetFormattedVariables_BPI`), `LoadData_BPI` liest sie zurück und stellt die Tiere neu auf. Geprüft mit `Tools/archiv-altes-ash/check_zucht_save.py` im laufenden Spiel über `SaveLevelData`/`LoadLevelData`: 2 Hennen gespeichert, getötet, geladen -> wieder 2, keine doppelten Tiere, ein Trog. Noch nicht geprüft: echter Spielstand auf der Platte über das Hauptmenü, von Hand gebauter Trog.
 - **Gelernt:** `LoadData_BPI` der Bau-Basis ist nachgebaut, Parent-Knoten gehen im DSL nicht. Ändert ESRPG die Basis, muss die Kopie mit. Beim Laden mitten im Spiel meldet ESRPG „Issue in the LoadData_BPI … BP_AshPlayerCharacter“, das gehört zur Spielfigur und nicht zur Zucht.
 - **Offen:** Tiere bleiben nicht im Gehege, Zaun fehlt; Trogmodell für Rind, Schaf, Ziege ist der leere Schweinetrog; Symbol vorerst vom Vorrat; Milch fehlt als Gegenstand; Tempo (täglich) nicht abgestimmt.
 

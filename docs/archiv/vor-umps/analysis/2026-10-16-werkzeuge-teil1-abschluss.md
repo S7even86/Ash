@@ -67,9 +67,9 @@ Task 8: complete (Gesamtprüfung opus, Critical 1 + Important 2/5 behoben, Handt
 ## Nachtrag 16.10. nachmittags – Griffe, Stiele, linke Hand, Handtest
 
 ### Gebaut
-- Griffe selbst eingestellt: Sockel am Körper (Knochen `hand_r`), Werkzeug `Tools/griff_sockel.py` (`anlegen`, `liste`, `uebernehmen`, `zusammenlegen`, `links`, `links_stiel`, `haeuten_anlegen`). Commits fde7f92a0, a06c1ca82, 47c672962, b0554236b.
+- Griffe selbst eingestellt: Sockel am Körper (Knochen `hand_r`), Werkzeug `Tools/archiv-altes-ash/griff_sockel.py` (`anlegen`, `liste`, `uebernehmen`, `zusammenlegen`, `links`, `links_stiel`, `haeuten_anlegen`). Commits fde7f92a0, a06c1ca82, 47c672962, b0554236b.
 - Halten-Griff: eigene Sockel für die beidhändigen Schleifen, das Bauteil schaltet beim Halten um (GriffOptik). a06c1ca82.
-- Gleich lange Stiele: alle Beile 83 cm, alle Spitzhacken 88 cm mit 1,25-fach dickerem Stiel, der Kopf bleibt (`Tools/werkzeug_stiele.py`). Kupfer-, Eisen- und Stahlmesser haben einen 0,6-fach dünneren Griff (`messer_griff`). c8c87e3c3, 51165f3d9, 65b6074cb.
+- Gleich lange Stiele: alle Beile 83 cm, alle Spitzhacken 88 cm mit 1,25-fach dickerem Stiel, der Kopf bleibt (`Tools/archiv-altes-ash/werkzeug_stiele.py`). Kupfer-, Eisen- und Stahlmesser haben einen 0,6-fach dünneren Griff (`messer_griff`). c8c87e3c3, 51165f3d9, 65b6074cb.
 - Namen englisch: `AshGrip_Hatchet` / `_Hold`, `AshGrip_Pickaxe` / `_Hold`, `AshGrip_Knife` (Kupfer, Eisen, Stahl), `AshGrip_StoneKnife`, `AshGrip_Skinning`, `AshLeftHand_*`, Modelle `SM_Ash<Werkzeug>_Handle`. 9516d567d.
 - Linke Hand am Stiel: zweite Two-Bone-IK `hand_l` in `ABP_AshFigur`, gesteuert von `AC_AshWerkzeug.LinksOptik`. Sie greift nur in der Zweihand-Halte-Pose der Spitzhacke und in den Halten-Schleifen, nicht bei Hieben. 796f3ac87, ed695cdcd, b3e59a967.
 - Halten-Schleife sperrt Laufen und Drehen (`SperreOptik`), auch während eines Werkzeug-Hiebs. Loslaufen bricht die End-Animation ab. 7c1bd5b6d, c178355a1.

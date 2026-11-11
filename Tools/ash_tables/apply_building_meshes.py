@@ -1,6 +1,6 @@
-# Asset-Leiter Stufe 1, Block B (Tools/building_meshes_plan.py): schreibt je Bauobjekt Class, StaticMesh und CorrectMeshTransform
+# Asset-Leiter Stufe 1, Block B (Tools/archiv-altes-ash/building_meshes_plan.py): schreibt je Bauobjekt Class, StaticMesh und CorrectMeshTransform
 # in DT_BuildingObjects; die Flagge (Building_Totem) bekommt Name/Beschreibung „Flagge“ in DT_BuildingObjects und DT_Items.
-# Vorher Tools/setup_building_meshes.py (Kindklassen). Über CSV mit Table aus apply_slice.py: alle unberührten Zeilen müssen
+# Vorher Tools/archiv-altes-ash/setup_building_meshes.py (Kindklassen). Über CSV mit Table aus apply_slice.py: alle unberührten Zeilen müssen
 # gleich bleiben (sonst neu laden, nichts speichern). Sicherung backup/<Tabelle>_BuildingMeshes_<Zeit>.csv. Änderung → docs/esrpg-changes.md.
 # Aufruf im laufenden Editor (kein Play): ue_remote.py "G:/Game/Tools/ash_tables/apply_building_meshes.py [--dry]"
 import os
@@ -9,7 +9,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, "apply_slice.py"), encoding="utf-8").read()
 exec(src.split("items_src = read_source")[0].replace("HERE = os.path.dirname(os.path.abspath(__file__))", f"HERE = {HERE!r}"))
-exec(open("G:/Game/Tools/building_meshes_plan.py", encoding="utf-8").read())
+exec(open("G:/Game/Tools/archiv-altes-ash/building_meshes_plan.py", encoding="utf-8").read())
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError("ASH apply_building_meshes: Play läuft")
 dry = "--dry" in sys.argv
@@ -22,7 +22,7 @@ for row, p in PLAN.items():
     if not unreal.EditorAssetLibrary.does_asset_exist(p["mesh"]):
         raise RuntimeError(f"ASH apply_building_meshes: Modell fehlt {p['mesh']}")
     if p["cls"] and not unreal.EditorAssetLibrary.does_asset_exist(p["cls"]):
-        raise RuntimeError(f"ASH apply_building_meshes: Klasse fehlt {p['cls']} – erst Tools/setup_building_meshes.py")
+        raise RuntimeError(f"ASH apply_building_meshes: Klasse fehlt {p['cls']} – erst Tools/archiv-altes-ash/setup_building_meshes.py")
 buildings, items = Table("DT_BuildingObjects"), Table("DT_Items")
 changed = {"DT_BuildingObjects": [], "DT_Items": []}
 for row, p in PLAN.items():
@@ -73,4 +73,4 @@ for t in (buildings, items):
             w.writerows([t.before[k] for k in keys])
         print(f"ASH Sicherung {path}")
         t.commit()
-print("ASH apply_building_meshes fertig – danach: Tools/export_tables.py, Tools/run_check.sh Tools/check_building_meshes.py")
+print("ASH apply_building_meshes fertig – danach: Tools/archiv-altes-ash/export_tables.py, Tools/run_check.sh Tools/archiv-altes-ash/check_building_meshes.py")

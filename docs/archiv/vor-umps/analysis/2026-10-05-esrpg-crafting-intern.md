@@ -8,7 +8,7 @@ Nur gelesen. Nichts geändert, nichts kompiliert, nichts gespeichert, kein Spiel
 
 | Kürzel | Bedeutung |
 |---|---|
-| **belegt (Graph)** | im Blueprint-Graphen gelesen (`Tools/ash_dsl_read.mjs`), Fundstelle steht dabei |
+| **belegt (Graph)** | im Blueprint-Graphen gelesen (`Tools/archiv-altes-ash/ash_dsl_read.mjs`), Fundstelle steht dabei |
 | **belegt (Datei)** | Standardwert oder Replikations-Kennzeichen direkt aus der `.uasset`-Datei auf der Platte gelesen (Namens-Tabelle + Eigenschafts-Einträge). Nicht im Editor gegengeprüft |
 | **belegt (Tabelle)** | aus `Tools/ash_tables/*.json` (Export 29.09./04.10.) |
 | **abgeleitet** | aus mehreren belegten Stellen gefolgert, nicht im Spiel getestet |

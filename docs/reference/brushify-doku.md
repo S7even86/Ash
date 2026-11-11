@@ -33,7 +33,7 @@ Brushify liegt in Ash unter `/Game/Vendor/Brushify` (Pfade in der Doku beginnen 
 - **SmartBrush** (nicht-destruktive Pinsel): Funktioniert nur bei quadratischer Landschaft mit Mitte im Nullpunkt. Unser Tal ist so nicht aufgebaut, also nicht nutzen.
 - Die Videos (14 Stück, meist aus UE4-Zeiten) ließen sich nicht auslesen: YouTube gibt mir keine Transkripte.
 
-## 4. Nachgeschaut in den Ash-Dateien (07.10., nur gelesen, `Tools/probe_brushify.py`, `probe_brushify2.py`)
+## 4. Nachgeschaut in den Ash-Dateien (07.10., nur gelesen, `Tools/archiv-altes-ash/probe_brushify.py`, `probe_brushify2.py`)
 
 Das Tal nutzt `Vendor/Brushify/Maps/Fantasy/MaterialOverrides/MI_Landscape_2041`. Darin sind Tessellation, RVT, POM und Triplanar aus. Gut für die Leistung.
 

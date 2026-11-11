@@ -37,13 +37,13 @@ dazu die Musterreihe im Rohstoffhof (Schilder „Stein 1“, „Stein 2“, „E
 
 **Werkzeuge:** Treffer laufen über ESRPGs `TraceDealDamage_Server` (Box vor der Figur, Reichweite = Attribut `AttackRange` 150 der
 Werkzeuge; `docs/reference/esrpg-lehren.md` Z. 128), beim tiefen Hieb über Ashs eigene Marke `AN_AshToolTrace` →
-`AshWerkzeugTrace` (`Tools/add_werkzeug.mjs` Z. 459–467). Der Schaden kommt aus `GetMiningDamage` = Attribut
+`AshWerkzeugTrace` (`Tools/archiv-altes-ash/add_werkzeug.mjs` Z. 459–467). Der Schaden kommt aus `GetMiningDamage` = Attribut
 `EasyRPG.Attributes.Base.MiningDamage` des Gegenstands (`Tools/ash_tables/DT_Items.csv`, Spalte `EquipmentAttributes`):
 Steinspitzhacke 15, Kupferspitzhacke 20, Steinbeil 5. Der Ash-Haken `AshWerkzeugErz` (Kamera-Stoß, Funken bei falschem Werkzeug)
 gibt den Wert unverändert zurück (`add_werkzeug.mjs` Z. 553–563).
 
-**Lebenspunkte und Beute:** `MaxDurability`/`Durability` 120 am Klassen-Standard (`Tools/add_stone_mines.py` Z. 24–26,
-`Tools/create_resources.py` Kupfer), `CanRespawn` wahr, `RespawnTime` 900 s. Beute je Stufe `Ash_Mine_Stone_Stage` = Stein 4–7,
+**Lebenspunkte und Beute:** `MaxDurability`/`Durability` 120 am Klassen-Standard (`Tools/archiv-altes-ash/add_stone_mines.py` Z. 24–26,
+`Tools/archiv-altes-ash/create_resources.py` Kupfer), `CanRespawn` wahr, `RespawnTime` 900 s. Beute je Stufe `Ash_Mine_Stone_Stage` = Stein 4–7,
 Feuerstein 40 % 1–2 (`Tools/ash_tables/DT_LootLists.csv` Zeile 72; Kupfer Zeile 64: Kupfererz 3–6, Stein 4–8, Feuerstein 50 %).
 
 **Hypothesen, geordnet nach Wahrscheinlichkeit:**
@@ -51,11 +51,11 @@ Feuerstein 40 % 1–2 (`Tools/ash_tables/DT_LootLists.csv` Zeile 72; Kupfer Zeil
 1. **Bauart von ESRPG, kein Bruch in der Kette (etwa 70 %).** ESRPGs Fels besteht aus einem **Kern** (`MainStaticMesh`) und **vier
    Schalenstücken** (`StaticMeshStage1–4`), die bei 75/50/25/0 % Haltbarkeit abfallen (`docs/reference/hyper-pakete.md` Z. 321;
    `docs/archiv/vor-umps/analysis/2026-10-04-kaufempfehlung-abbau-steine.md`: „beim Abbauen sieht man keinen stückweisen Fortschritt“). Ash hat am
-   04.10. **alle Schalenstücke und Splitter entfernt** (`Tools/realistic_resources.py` Z. 75–81 `NO_STAGES`; `Tools/add_stone_mines.py`
+   04.10. **alle Schalenstücke und Splitter entfernt** (`Tools/archiv-altes-ash/realistic_resources.py` Z. 75–81 `NO_STAGES`; `Tools/archiv-altes-ash/add_stone_mines.py`
    Z. 24–25 `StaticMeshStage1–4 = None`). Folge: Jeder Hieb zieht Haltbarkeit ab (Steinspitzhacke: 8 Hiebe bis Stufe 4, Beute alle
    2 Hiebe), aber **nichts verändert sich sichtbar**, und **der Kern bleibt immer stehen**; nach Stufe 4 ist der Fels „abgebaut“
    (`DestructedStage4`), das Modell bleibt, Nachwachsen nach 900 s stellt nur Haltbarkeit und Stufen zurück. Das ist genau die Meldung
-   von S7even. Dass der Schaden ankommt, zeigte die Prüfung vom 04.10. (`Tools/check_valley_resources.py` `hit_rock`: 3 × `HitMine` 40
+   von S7even. Dass der Schaden ankommt, zeigte die Prüfung vom 04.10. (`Tools/archiv-altes-ash/check_valley_resources.py` `hit_rock`: 3 × `HitMine` 40
    → `DestructedStage4` wahr, Beute erschien).
 2. **Treffer kommt an flachen, abgesenkten Brocken nicht an (etwa 20 %).** Befund 16.10. (`add_werkzeug.mjs` Z. 455–457): ESRPGs
    Schlag-Kasten ist 20 cm hoch ab Kapselmitte und trifft flache Steine nur mit Blick steil nach unten; der tiefe Hieb zieht einen

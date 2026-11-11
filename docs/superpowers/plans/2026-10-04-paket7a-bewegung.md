@@ -41,16 +41,16 @@
 Der Blueprint-DSL kann keine „Run on Server“-Ereignisse anlegen. Ausweichen braucht aber einen Server-Befehl vom Client. Spike: ein Custom Event per DSL anlegen und seine `FunctionFlags` per Python auf Server + Reliable setzen.
 
 **Files:**
-- Create: `Tools/spike_server_rpc.py`, `Tools/check_server_rpc.py`
+- Create: `Tools/spike_server_rpc.py`, `Tools/archiv-altes-ash/check_server_rpc.py`
 - Modify: `docs/reference/esrpg-lehren.md` (neuer Abschnitt „7. Kampf“ aus dem Recherche-Bericht)
 
 **Interfaces:**
 - Produces: Hilfsfunktion `make_server_event(bp_path, event_name)` in `Tools/ash_rpc.py` (für Task 6) – setzt `FUNC_Net | FUNC_NetServer | FUNC_NetReliable` am `K2Node_CustomEvent` und kompiliert. Ergebnis im Ledger: „RPC per Python möglich: ja/nein“.
 
-- [ ] **Step 1: Prüfung schreiben** – `Tools/check_server_rpc.py`: Play (2 Fenster), im **Client**-Pawn `AshRpcProbe` aufrufen (`call_method`), nach 1 s im **Server**-Pawn derselben Figur die Variable `AshRpcCount` lesen; erwartet 1. (Pawn des Mitspielers in der Server-Welt = zweiter `BP_AshPlayerCharacter`, der nicht lokal gesteuert ist.)
+- [ ] **Step 1: Prüfung schreiben** – `Tools/archiv-altes-ash/check_server_rpc.py`: Play (2 Fenster), im **Client**-Pawn `AshRpcProbe` aufrufen (`call_method`), nach 1 s im **Server**-Pawn derselben Figur die Variable `AshRpcCount` lesen; erwartet 1. (Pawn des Mitspielers in der Server-Welt = zweiter `BP_AshPlayerCharacter`, der nicht lokal gesteuert ist.)
 
 ```python
-# Prüfung Server-Befehl (Paket 7a Task 1). Aufruf: Tools/run_check.sh Tools/check_server_rpc.py ASH-RPCCHECK
+# Prüfung Server-Befehl (Paket 7a Task 1). Aufruf: Tools/run_check.sh Tools/archiv-altes-ash/check_server_rpc.py ASH-RPCCHECK
 import unreal
 TAG = "ASH-RPCCHECK"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -107,7 +107,7 @@ les.editor_request_begin_play()
 h = unreal.register_slate_post_tick_callback(tick)
 ```
 
-- [ ] **Step 2: Laufen lassen – scheitert** (Funktion `AshRpcProbe` fehlt). Run: `Tools/run_check.sh Tools/check_server_rpc.py ASH-RPCCHECK` · Expected: `FAILED` (Ausnahme „AshRpcProbe“).
+- [ ] **Step 2: Laufen lassen – scheitert** (Funktion `AshRpcProbe` fehlt). Run: `Tools/run_check.sh Tools/archiv-altes-ash/check_server_rpc.py ASH-RPCCHECK` · Expected: `FAILED` (Ausnahme „AshRpcProbe“).
 
 - [ ] **Step 3: Probe bauen** – per MCP an `BP_AshPlayerCharacter`: Variable `AshRpcCount` (int), Custom Event `AshServerRpcProbe` (`add_event`), dessen Körper `(Variables|Default|SetAshRpcCount (+ (Variables|Default|GetAshRpcCount) 1))` (über `create_node`+`connect_pins`, da Event-Graph), Funktion `AshRpcProbe` = Aufruf des Events. Dann `Tools/spike_server_rpc.py`:
 
@@ -130,23 +130,23 @@ Falls `K2Node_CustomEvent` in Python nicht erreichbar ist oder `function_flags` 
 
 - [ ] **Step 4: Prüfung grün** – Expected: `ASH-RPCCHECK PASSED`, Zähler 1. Danach Probe-Variable/Event/Funktion wieder entfernen (`remove_variable`, `delete_node`, `remove_function_graph`), `Tools/ash_rpc.py` mit `make_server_event()` aus dem Spike behalten.
 - [ ] **Step 5: ESRPG-Befunde sichern** – Recherche-Bericht als `docs/reference/esrpg-lehren.md` §7 „Kampf“ (Schadensweg, Block, Angriff, Ausdauer, Treffer-Reaktion, Lebensbalken/Schadenszahlen, Tod/Respawn) – nur Fakten mit Funktionsnamen.
-- [ ] **Step 6: Commit** – `git add Tools/spike_server_rpc.py Tools/ash_rpc.py Tools/check_server_rpc.py docs/reference/esrpg-lehren.md Ash/Content/Ash/Characters/Player/BP_AshPlayerCharacter.uasset` · `git commit -m "Paket 7a Task 1: Server-Befehl per Python (Spike), ESRPG-Kampf-Befunde"`
+- [ ] **Step 6: Commit** – `git add Tools/spike_server_rpc.py Tools/ash_rpc.py Tools/archiv-altes-ash/check_server_rpc.py docs/reference/esrpg-lehren.md Ash/Content/Ash/Characters/Player/BP_AshPlayerCharacter.uasset` · `git commit -m "Paket 7a Task 1: Server-Befehl per Python (Spike), ESRPG-Kampf-Befunde"`
 
 ---
 
 ### Task 2: Testpuppen, Kampfwerte, Ausdauer
 
 **Files:**
-- Create: `Tools/setup_combat.py` (Kampfwerte am Spieler-CDO, Standard Schadenszahlen aus), `Tools/place_combat_dummies.py` (zwei Puppen auf `L_AshTests`), `Tools/add_combat.mjs` (Variablen; wächst in Task 3–7), `Tools/check_combat.py` (Prüfung; wächst in Task 3–7)
+- Create: `Tools/archiv-altes-ash/setup_combat.py` (Kampfwerte am Spieler-CDO, Standard Schadenszahlen aus), `Tools/place_combat_dummies.py` (zwei Puppen auf `L_AshTests`), `Tools/archiv-altes-ash/add_combat.mjs` (Variablen; wächst in Task 3–7), `Tools/archiv-altes-ash/check_combat.py` (Prüfung; wächst in Task 3–7)
 - Modify: `BP_AshPlayerCharacter` (Variablen, Standardwerte), `L_AshTests` (Ordner „Kampftest“)
 
 **Interfaces:**
 - Produces (Variablen an `BP_AshPlayerCharacter`, Kategorie `Ash|Combat`): `ParryWindow 0.2`, `BlockConeDegrees 120.0`, `BlockStaminaCost 10.0`, `StaggerSeconds 1.5`; Zustand `AshBlockStart: float` (Server). Die Werte für Lock-on (`LockOnRange 2500.0`, `LockOnConeDegrees 60.0`, `TargetBarSeconds 5.0`) liegen an `AC_AshLockOn` (Task 4), die fürs Ausweichen (`DodgeStaminaCost 20.0`, `DodgeCooldown 0.8`, `DodgeIFrames 0.3`, Zustand `LastDodge`) an `AC_AshDodge` (Task 6) – `setup_combat.py` setzt sie dort, sobald es die Bauteile gibt. ESRPG-Werte am Kind-CDO: `AttackEnergyConsumption` = −15 (bzw. +15, **gleiche Vorzeichen-Konvention wie der ESRPG-Standard** – in Step 3 lesen), `BlockEnergyRestorationTime` = 1.0.
 - Testpuppen: `Kampf_Puppe_A` (2 m vor dem Testpunkt), `Kampf_Puppe_B` (6 m daneben) – `BP_Character_Human_Melee`, `auto_possess_ai = DISABLED` (stehen still, greifen nicht an), Ordner „Kampftest“, Tag `AshKampfPuppe`; Testpunkt = Label `Kampf_Testpunkt` (TargetPoint).
 
-- [ ] **Step 1: Prüfung schreiben** – `Tools/check_combat.py` Teil „Daten“ (ohne Play): Variablen da und Werte wie oben; `AttackEnergyConsumption` Betrag 15; `BlockEnergyRestorationTime` 1.0; auf `L_AshTests` zwei Actors mit Tag `AshKampfPuppe`, ohne KI-Besitz; Teil „Ausdauer“ (Play): Host-Figur `ChangeEnergy(-15, False)` (Vorzeichen wie ESRPG), Energie merken; nach 0,7 s **nicht** gestiegen (Pause 1 s), nach 2,5 s gestiegen. Grundgerüst (Welten, `tick`, `STEPS`) wie `Tools/check_weather_control.py`.
+- [ ] **Step 1: Prüfung schreiben** – `Tools/archiv-altes-ash/check_combat.py` Teil „Daten“ (ohne Play): Variablen da und Werte wie oben; `AttackEnergyConsumption` Betrag 15; `BlockEnergyRestorationTime` 1.0; auf `L_AshTests` zwei Actors mit Tag `AshKampfPuppe`, ohne KI-Besitz; Teil „Ausdauer“ (Play): Host-Figur `ChangeEnergy(-15, False)` (Vorzeichen wie ESRPG), Energie merken; nach 0,7 s **nicht** gestiegen (Pause 1 s), nach 2,5 s gestiegen. Grundgerüst (Welten, `tick`, `STEPS`) wie `Tools/archiv-altes-ash/check_weather_control.py`.
 - [ ] **Step 2: Laufen lassen – scheitert** (Variablen fehlen). Expected: `FAILED`.
-- [ ] **Step 3: Bauen** – `add_combat.mjs` (`ensureVars` wie `Tools/add_weather_control.mjs`), dann `setup_combat.py`: CDO lesen (`AttackEnergyConsumption`, `BlockEnergyRestorationTime`, `BaseEnergyRestoration`, Attribut `EnergyRegeneration` des Spieler-Presets in `DT_Attributes`), Werte setzen, Speichern. **Falls `EnergyRegeneration` > 0:** diese zweite, nie pausierte Regeneration (`BP_Character_Base.UpdateStates`) macht die 1-s-Pause wirkungslos → im Ash-Spieler-Preset auf 0 und `BaseEnergyRestoration` um denselben Wert erhöhen (Ruling + `reference/esrpg-lehren.md`, falls ESRPG-Tabelle). Schadenszahlen: Standard der Spieleinstellung `ShowFloatingText` (in `BP_GameSave_Settings`/`BP_GameInstance`, Befund §6) auf `false`; prüfen, dass das ESRPG-Einstellungsmenü den Schalter zeigt (Zeile vorhanden → nichts weiter; sonst Zeile wie `WBP_AshLumenOption` ergänzen). `place_combat_dummies.py` setzt Puppen + Testpunkt (Höhe per Linien-Abfrage auf den Boden).
+- [ ] **Step 3: Bauen** – `add_combat.mjs` (`ensureVars` wie `Tools/archiv-altes-ash/add_weather_control.mjs`), dann `setup_combat.py`: CDO lesen (`AttackEnergyConsumption`, `BlockEnergyRestorationTime`, `BaseEnergyRestoration`, Attribut `EnergyRegeneration` des Spieler-Presets in `DT_Attributes`), Werte setzen, Speichern. **Falls `EnergyRegeneration` > 0:** diese zweite, nie pausierte Regeneration (`BP_Character_Base.UpdateStates`) macht die 1-s-Pause wirkungslos → im Ash-Spieler-Preset auf 0 und `BaseEnergyRestoration` um denselben Wert erhöhen (Ruling + `reference/esrpg-lehren.md`, falls ESRPG-Tabelle). Schadenszahlen: Standard der Spieleinstellung `ShowFloatingText` (in `BP_GameSave_Settings`/`BP_GameInstance`, Befund §6) auf `false`; prüfen, dass das ESRPG-Einstellungsmenü den Schalter zeigt (Zeile vorhanden → nichts weiter; sonst Zeile wie `WBP_AshLumenOption` ergänzen). `place_combat_dummies.py` setzt Puppen + Testpunkt (Höhe per Linien-Abfrage auf den Boden).
 - [ ] **Step 4: Prüfung grün** – Expected: `ASH-COMBATCHECK PASSED`.
 - [ ] **Step 5: Rückfall** – `check_survival.py`, `check_first_person.py` → `PASSED`.
 - [ ] **Step 6: Commit** – Skripte, `BP_AshPlayerCharacter`, Einstellungs-Asset, Karten-Actors der Testkarte (nur neue Puppen/Testpunkt).
@@ -156,7 +156,7 @@ Falls `K2Node_CustomEvent` in Python nicht erreichbar ist oder `function_flags` 
 ### Task 3: Block nur nach vorn, Block-Ausdauer, Parieren
 
 **Files:**
-- Modify: `Tools/add_combat.mjs` (Override `CheckBlocking`, Neuschrieb `SetBlockingMode`, Hilfsfunktion `AshAngleTo`), `Tools/check_combat.py` (Teil „Block“)
+- Modify: `Tools/archiv-altes-ash/add_combat.mjs` (Override `CheckBlocking`, Neuschrieb `SetBlockingMode`, Hilfsfunktion `AshAngleTo`), `Tools/archiv-altes-ash/check_combat.py` (Teil „Block“)
 
 **Interfaces:**
 - Consumes: Variablen aus Task 2; ESRPG `IsBlocking`, `ShouldBlocking`, `DoesDamageBreakBlock(DamageData)`, `ChangeEnergy(Value, Percent)`, `Energy`, `ResetInteractionStates`, `TryPlayMontageOrAnimation`, `DefaultHitReactionAnim`.
@@ -251,15 +251,15 @@ Knotennamen vor dem Schreiben mit `find_node_types` (+ `context_pins: []`) best�
 
 - [ ] **Step 4: Prüfung grün** – Expected: `ASH-COMBATCHECK PASSED`, Ausgabe je Ablauf (z. B. „von hinten: −30“, „pariert: Puppe reagiert“).
 - [ ] **Step 5: Rückfall** – `check_survival.py`, `check_first_person.py`, `check_campfire_damage.py` (Feuer-Schaden läuft über denselben Weg!) → `PASSED`.
-- [ ] **Step 6: Commit** – `Tools/add_combat.mjs`, `Tools/check_combat.py`, `BP_AshPlayerCharacter` · Message „Paket 7a Task 3: Block nur nach vorn, Block kostet Ausdauer, Parieren“.
+- [ ] **Step 6: Commit** – `Tools/archiv-altes-ash/add_combat.mjs`, `Tools/archiv-altes-ash/check_combat.py`, `BP_AshPlayerCharacter` · Message „Paket 7a Task 3: Block nur nach vorn, Block kostet Ausdauer, Parieren“.
 
 ---
 
 ### Task 4: Lock-on, Lebensbalken am Ziel, Schadenszahlen-Schalter
 
 **Files:**
-- Create: `/Game/Ash/Systems/Combat/AC_AshLockOn` (ActorComponent, nur lokal), `Tools/add_lockon.mjs`
-- Modify: `Ash/Config/DefaultInput.ini` (`+ActionMappings=(ActionName="AshLockOn",…,Key=MiddleMouseButton)`), `BP_AshPlayerCharacter` (Bauteil + Taste), `Tools/check_combat.py` (Teil „Lock-on“)
+- Create: `/Game/Ash/Systems/Combat/AC_AshLockOn` (ActorComponent, nur lokal), `Tools/archiv-altes-ash/add_lockon.mjs`
+- Modify: `Ash/Config/DefaultInput.ini` (`+ActionMappings=(ActionName="AshLockOn",…,Key=MiddleMouseButton)`), `BP_AshPlayerCharacter` (Bauteil + Taste), `Tools/archiv-altes-ash/check_combat.py` (Teil „Lock-on“)
 
 **Interfaces:**
 - Consumes: eigene Variablen `LockOnRange`, `LockOnConeDegrees`, `TargetBarSeconds` (Kategorie `Ash|Combat`, Werte über `setup_combat.py`); ESRPG `BP_Character_Base.StateWidget` (Widget-Bauteil, `UI_WorldCharacterState`), `IsAlive`.
@@ -289,7 +289,7 @@ await writeFn(LO, "FindTarget", [["Best", { class: "/Game/EasySurvivalRPG/Bluepr
   (return ${V("BestTarget")}))`);
 ```
 
-dazu `ToggleLockOn` (frei ↔ `FindTarget`), `TickLockOn(DeltaSeconds)` (Ziel prüfen/ersetzen, `RInterpTo` der Kontroll-Gier zum Ziel, 8/s), `UpdateBars()` (alle 0,2 s per Timer: Sichtbarkeit der `StateWidget`s), `NoteHit(Target)`. Knotennamen per `find_node_types` bestätigen (`IsA` → ggf. Cast + Erfolgs-Zweig; `GetAllActorsOfClass` mit Klassen-Pin). Bauteil am Spieler: `SubobjectDataSubsystem` wie `AC_AshTemperature` (Tools/setup_paket6.py). Taste `AshLockOn` → `ToggleLockOn` wie `AshToggleCamera` in `Tools/add_first_person.mjs` (Event-Knoten + `connect_pins`). `NoteHit`: im ESRPG-Treffer des Spielers – Hook prüfen (`TraceDealDamage_Server` liegt auf dem Server; der Balken ist lokal) → einfachster Weg: im Client `PlayHitReaction_BPI` (Angreifer-Kamerawackeln, Befund §3) des Spielers überschreiben/anhängen und dort `NoteHit(LockedTarget oder nächster Gegner vor der Kamera)`; Entscheidung im Ledger.
+dazu `ToggleLockOn` (frei ↔ `FindTarget`), `TickLockOn(DeltaSeconds)` (Ziel prüfen/ersetzen, `RInterpTo` der Kontroll-Gier zum Ziel, 8/s), `UpdateBars()` (alle 0,2 s per Timer: Sichtbarkeit der `StateWidget`s), `NoteHit(Target)`. Knotennamen per `find_node_types` bestätigen (`IsA` → ggf. Cast + Erfolgs-Zweig; `GetAllActorsOfClass` mit Klassen-Pin). Bauteil am Spieler: `SubobjectDataSubsystem` wie `AC_AshTemperature` (Tools/archiv-altes-ash/setup_paket6.py). Taste `AshLockOn` → `ToggleLockOn` wie `AshToggleCamera` in `Tools/add_first_person.mjs` (Event-Knoten + `connect_pins`). `NoteHit`: im ESRPG-Treffer des Spielers – Hook prüfen (`TraceDealDamage_Server` liegt auf dem Server; der Balken ist lokal) → einfachster Weg: im Client `PlayHitReaction_BPI` (Angreifer-Kamerawackeln, Befund §3) des Spielers überschreiben/anhängen und dort `NoteHit(LockedTarget oder nächster Gegner vor der Kamera)`; Entscheidung im Ledger.
 - [ ] **Step 4: Prüfung grün** – Expected: `PASSED` mit „Lock-on A“, „Kamera folgt (x°)“, „Balken A an, B aus“, „Ziel tot → B“, „zu weit → frei“.
 - [ ] **Step 5: Rückfall** – `check_first_person.py` (Kamera!), `check_survival.py` → `PASSED`.
 - [ ] **Step 6: Commit** – `DefaultInput.ini`, `AC_AshLockOn`, `BP_AshPlayerCharacter`, Skripte.
@@ -300,7 +300,7 @@ dazu `ToggleLockOn` (frei ↔ `FindTarget`), `TickLockOn(DeltaSeconds)` (Ziel pr
 
 **Files:**
 - S7even: Close Combat Animset (Fab, 5.6) ins Lager-Projekt `G:\AshLager` holen (wie Wolf, `docs/reference/vendor-migrationen.md`).
-- Claude: `Tools/lager_deps.py`/`lager_migrate.py` für die ausgewählten Animationen nach `Content/Vendor/CloseCombatAnimset/`; Retarget auf MetaHuman (`Tools/retarget_anims.py`-Weg, Ziel `Content/Ash/Characters/Animations/Retargeted/<Name>_MH`); Montagen `AM_AshDodge_{F,B,L,R}` und `AM_AshHitReact_{F,B,L,R}` in `Content/Ash/Systems/Combat/`; Zeilen `Ash_Dodge_{F,B,L,R}`, `Ash_HitReact_{F,B,L,R}` in `DT_AshAnimations_Player` (eigene Kopie, kein ESRPG-Eingriff); Prüfung `Tools/check_combat_anims.py`.
+- Claude: `Tools/archiv-altes-ash/lager_deps.py`/`lager_migrate.py` für die ausgewählten Animationen nach `Content/Vendor/CloseCombatAnimset/`; Retarget auf MetaHuman (`Tools/archiv-altes-ash/retarget_anims.py`-Weg, Ziel `Content/Ash/Characters/Animations/Retargeted/<Name>_MH`); Montagen `AM_AshDodge_{F,B,L,R}` und `AM_AshHitReact_{F,B,L,R}` in `Content/Ash/Systems/Combat/`; Zeilen `Ash_Dodge_{F,B,L,R}`, `Ash_HitReact_{F,B,L,R}` in `DT_AshAnimations_Player` (eigene Kopie, kein ESRPG-Eingriff); Prüfung `Tools/check_combat_anims.py`.
 
 **Interfaces:**
 - Produces: 8 Montagen mit Wurzelbewegung (Ausweichen ca. 3 m, 0,6–0,8 s), Slot wie ESRPG-Angriffe (`Shooting`) bzw. der Slot, den `TryPlayMontageOrAnimation` erwartet; Tabellenzeilen für `TryPlayMontageOrAnimation`.
@@ -309,7 +309,7 @@ dazu `ToggleLockOn` (frei ↔ `FindTarget`), `TickLockOn(DeltaSeconds)` (Ziel pr
 - [ ] **Step 2: Laufen lassen – scheitert.**
 - [ ] **Step 3: S7even** lädt Close Combat Animset ins Lager (Anleitung im Chat, ein Schritt nach dem anderen). **Bildvergleich:** Claude rendert je Kandidat (Ausweichen vorn/hinten/seitlich, Treffer vorn/hinten/links/rechts) ein Bild/kurzes Video im Lager, S7even wählt.
 - [ ] **Step 4: Migrieren, umrechnen, Montagen, Tabellenzeilen** (Claude).
-- [ ] **Step 5: Prüfung grün**; Lager-Prüfung `Tools/check_vendor_migration.py` → `PASSED`.
+- [ ] **Step 5: Prüfung grün**; Lager-Prüfung `Tools/archiv-altes-ash/check_vendor_migration.py` → `PASSED`.
 - [ ] **Step 6: Commit** – Vendor-Ordner (nur ausgewählte Animationen + Abhängigkeiten), umgerechnete Animationen, Montagen, Tabelle, Skripte; Eintrag in `docs/reference/vendor-migrationen.md`.
 
 ---
@@ -317,8 +317,8 @@ dazu `ToggleLockOn` (frei ↔ `FindTarget`), `TickLockOn(DeltaSeconds)` (Ziel pr
 ### Task 6: Ausweichen
 
 **Files:**
-- Create: `/Game/Ash/Systems/Combat/AC_AshDodge`, `Tools/add_dodge.mjs`
-- Modify: `DefaultInput.ini` (`AshDodge` = Left Alt; mit Task 4 zusammen eintragen, dann nur ein Editor-Neustart), `BP_AshPlayerCharacter`, `Tools/check_combat.py` (Teil „Ausweichen“)
+- Create: `/Game/Ash/Systems/Combat/AC_AshDodge`, `Tools/archiv-altes-ash/add_dodge.mjs`
+- Modify: `DefaultInput.ini` (`AshDodge` = Left Alt; mit Task 4 zusammen eintragen, dann nur ein Editor-Neustart), `BP_AshPlayerCharacter`, `Tools/archiv-altes-ash/check_combat.py` (Teil „Ausweichen“)
 
 **Interfaces:**
 - Consumes: Server-Befehl aus Task 1 (oder ESRPG-Rückfall), Montagen-Zeilen aus Task 5, eigene Variablen `DodgeStaminaCost`, `DodgeCooldown`, `DodgeIFrames`, `LastDodge` (Kategorie `Ash|Combat`, Werte über `setup_combat.py`), ESRPG `IsAttacking`, `UpperBody`, `Energy`, `ChangeEnergy`, `IsAlive`.
@@ -336,7 +336,7 @@ dazu `ToggleLockOn` (frei ↔ `FindTarget`), `TickLockOn(DeltaSeconds)` (Ziel pr
 ### Task 7: Treffer-Reaktion nach Richtung
 
 **Files:**
-- Modify: `Tools/add_combat.mjs` (`CheckBlocking` setzt vor dem Schaden die Treffer-Animation nach Richtung), `Tools/check_combat.py` (Teil „Richtung“)
+- Modify: `Tools/archiv-altes-ash/add_combat.mjs` (`CheckBlocking` setzt vor dem Schaden die Treffer-Animation nach Richtung), `Tools/archiv-altes-ash/check_combat.py` (Teil „Richtung“)
 
 **Interfaces:**
 - Consumes: `AshAngleTo` (Task 3), Zeilen `Ash_HitReact_{F,B,L,R}` (Task 5), ESRPG `HitReactionAnims` (Map Haltung → Tabellenzeile), aktuelle Haltung (`Stance`).
@@ -353,8 +353,8 @@ dazu `ToggleLockOn` (frei ↔ `FindTarget`), `TickLockOn(DeltaSeconds)` (Ziel pr
 ### Task 8: Abschluss – alle Prüfungen, Handtest, Doku
 
 **Files:**
-- Modify: `docs/reference/esrpg-lehren.md`, `docs/analysis/2026-10-01-offene-punkte.md` (Abschnitt D), `docs/tests/week-08-checkliste.md` (neu, Teil 7a), Testseite (neue Seite „Ash Testlauf Kampf 7a“ mit Abhak-Datenbank wie „Ash Testlauf Nachtrag“), `Tools/export_tables.py`-Lauf
+- Modify: `docs/reference/esrpg-lehren.md`, `docs/analysis/2026-10-01-offene-punkte.md` (Abschnitt D), `docs/tests/week-08-checkliste.md` (neu, Teil 7a), Testseite (neue Seite „Ash Testlauf Kampf 7a“ mit Abhak-Datenbank wie „Ash Testlauf Nachtrag“), `Tools/archiv-altes-ash/export_tables.py`-Lauf
 
 - [ ] **Step 1: Alle Prüfungen** – `check_server_rpc.py`, `check_combat.py`, `check_combat_anims.py`, `check_survival.py`, `check_first_person.py`, `check_campfire_damage.py`, `check_weather_control.py` → alle `PASSED`.
 - [ ] **Step 2: Handtest-Punkte** (Testkarte, Puppen + echte Banditen gibt es erst in 7b): Ausweichen in 4 Richtungen sieht gut aus; Treffer während der Rolle tun nichts; Block von vorn hält, von hinten nicht; Parieren im ersten Moment lässt die Puppe zucken; Ausdauer begrenzt Schlagketten (ca. 6 Schläge) und erholt sich nach 1 s; Lock-on mit mittlerer Maustaste, Kamera bleibt beim Ziel, Lebensbalken nur dort; Schadenszahlen aus, im Menü einschaltbar; **Ich-Sicht-Kampf ansehen → Entscheidung A5** (automatische Schulter-Sicht im Kampf ja/nein).
-- [ ] **Step 3: Tabellen exportieren, Doku, Commit** – `Tools/export_tables.py`, Commit „Paket 7a abgeschlossen: Prüfungen, Handtest-Punkte“.
+- [ ] **Step 3: Tabellen exportieren, Doku, Commit** – `Tools/archiv-altes-ash/export_tables.py`, Commit „Paket 7a abgeschlossen: Prüfungen, Handtest-Punkte“.

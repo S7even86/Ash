@@ -1,6 +1,6 @@
 # Asset-Leiter Stufe 1, Symbole: trägt für jede getauschte Zeile (ash_meshes.csv, building_meshes_plan.py) das gerenderte Symbol
 # /Game/Ash/UI/Icons/T_AshIcon_<Zeile> in DT_Items.Icon und bei Bauobjekten in DT_BuildingObjects.Icon ein (nur, wenn das
-# Symbol existiert). Vorher Tools/render_icons.py. Table aus apply_slice.py: unberührte Zeilen müssen gleich bleiben.
+# Symbol existiert). Vorher Tools/archiv-altes-ash/render_icons.py. Table aus apply_slice.py: unberührte Zeilen müssen gleich bleiben.
 # Aufruf im laufenden Editor (kein Play): ue_remote.py "G:/Game/Tools/ash_tables/apply_icons.py [--dry]"
 import os
 import re
@@ -9,7 +9,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, "apply_slice.py"), encoding="utf-8").read()
 exec(src.split("items_src = read_source")[0].replace("HERE = os.path.dirname(os.path.abspath(__file__))", f"HERE = {HERE!r}"))
-exec(open("G:/Game/Tools/building_meshes_plan.py", encoding="utf-8").read())
+exec(open("G:/Game/Tools/archiv-altes-ash/building_meshes_plan.py", encoding="utf-8").read())
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():
     raise RuntimeError("ASH apply_icons: Play läuft")
 dry = "--dry" in sys.argv
@@ -68,4 +68,4 @@ for t in (items, buildings, bps):
             w.writerows([t.before[k] for k in keys])
         print(f"ASH Sicherung {path}")
         t.commit()
-print("ASH apply_icons fertig – danach Tools/export_tables.py und Tools/check_icons.py")
+print("ASH apply_icons fertig – danach Tools/archiv-altes-ash/export_tables.py und Tools/archiv-altes-ash/check_icons.py")

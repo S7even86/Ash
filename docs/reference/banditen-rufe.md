@@ -66,7 +66,7 @@ mitbenutzen, später ein zweites Paket suchen.
 
 ## 2. Wann Banditen rufen – Vorschlag
 
-**Wie Banditen heute wahrnehmen** (`Tools/add_bandit.mjs`): Sehen/Hören macht die ESRPG-Wahrnehmung. Sie setzt **Ziel und
+**Wie Banditen heute wahrnehmen** (`Tools/archiv-altes-ash/add_bandit.mjs`): Sehen/Hören macht die ESRPG-Wahrnehmung. Sie setzt **Ziel und
 Bedrohung**, und der Bandit kämpft sofort. Eigene Zustände gibt es nur für Kampfdinge (Ansturm, Taumeln, Flucht, Platz im Ring
 um das Ziel). Einen Zustand „misstrauisch/Wache“ gibt es **noch nicht** – der steht als Punkt 2 in
 `docs/archiv/vor-umps/analysis/2026-10-11-ki-verbesserung-ideen.md` (Wache → misstrauisch → Suche → Kampf → Rückzug); dort ist auch die

@@ -9,7 +9,7 @@ Stand 03.10.2026, Session „Fragen“. Wunsch von S7even: „prüfe auch alles 
 **Geprüft wurden:**
 - die exportierten Tabellen (`Tools/ash_tables/*.json`)
 - die Bau-Skripte in `Tools/`
-- das Tal über die neue, nur lesende Prüfung `Tools/check_valley_basics.py`
+- das Tal über die neue, nur lesende Prüfung `Tools/archiv-altes-ash/check_valley_basics.py`
 
 **Bewertung:**
 - **✓** passt
@@ -103,4 +103,4 @@ Erst messen (`stat unit`, `stat gpu` im Dorf und am Waldrand), dann löschen. Ve
 4. **Paket 8:** W2, R4, E4.
 5. **Leistung (§7):** erst messen, dann Demo-Reste aufräumen.
 
-Prüfung erneut ausführen: `ue_remote.py "G:/Game/Tools/check_valley_basics.py" --project Ash`. Sie ist nur lesend; PASSED braucht Respawn-Punkte und einen Navigationsbereich, die übrigen Zeilen sind Hinweise.
+Prüfung erneut ausführen: `ue_remote.py "G:/Game/Tools/archiv-altes-ash/check_valley_basics.py" --project Ash`. Sie ist nur lesend; PASSED braucht Respawn-Punkte und einen Navigationsbereich, die übrigen Zeilen sind Hinweise.

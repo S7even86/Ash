@@ -1,5 +1,5 @@
 # Bautabelle: neu gebaute Lagerfeuer sind BP_AshCampfire (Kind von BP_Building_Campfire mit Feuerschaden, 03.10.2026,
-# Tools/setup_ash_campfire.py). Nur die Spalte „Class“ der Zeile Building_Campfire ändert sich (wie beim Bett, apply_paket6.py).
+# Tools/archiv-altes-ash/setup_ash_campfire.py). Nur die Spalte „Class“ der Zeile Building_Campfire ändert sich (wie beim Bett, apply_paket6.py).
 # Über CSV; vor dem Speichern wird geprüft, dass alle anderen Zeilen unverändert sind. Änderung → docs/esrpg-changes.md.
 # Aufruf: Tools/ue_remote.py G:/Game/Tools/ash_tables/apply_campfire.py   (Editor offen, kein Play)
 import csv

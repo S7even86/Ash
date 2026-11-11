@@ -97,7 +97,7 @@ for n, p in FEST.items():
 unreal.BlueprintEditorLibrary.compile_blueprint(bp)
 eal.save_loaded_asset(bp, only_if_is_dirty=False)
 print(f"{TAG} AC_AshKleidung: {len(rs)} Zeilen eingespielt; Abgleich", "gleich" if all(ist(k) == v for k, v in soll.items()) else "ABWEICHUNG")
-puppe = unreal.load_asset("/Game/Ash/Items/AC_AshPuppe")   # 31.10.: die Kleiderpuppe zeigt dieselbe Kleidung (Tools/setup_kleiderpuppe.py)
+puppe = unreal.load_asset("/Game/Ash/Items/AC_AshPuppe")   # 31.10.: die Kleiderpuppe zeigt dieselbe Kleidung (Tools/archiv-altes-ash/setup_kleiderpuppe.py)
 if puppe:
     p_cdo = unreal.get_default_object(puppe.generated_class())
     for n in ("Zeilen", "Modelle", "Masken", "Materialien", "Weiss"):

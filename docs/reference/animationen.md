@@ -1,7 +1,7 @@
 # Animationen – Zuordnung alt → neu (Namensordnung 20.10.2026)
 
 Schema `A_Ash_<Bereich>_<Aktion>_<Zusatz>` (englisch wie die Sockel). Bereiche: Bow (Essential, Zielen/Spannen/Schuss/Kombo/Nahkampf), BowMove (Archer, Bewegung mit Bogen), BowMocap (Mocap-Bow-Reste), Fist, Tool, Enemy, Base. Zusätze `_Crouch`, `_Upper` (Oberkörper-Kopie, vorher `_Oben`), `_Aim`, `_Edit` (bearbeitete Kopie neben dem Original). Blend Spaces `BS_Ash_…`, Zielversätze `AO_Ash_…`, Montagen `AM_Ash_…`. Grundbewegung (MH/AS_*, GASP_MH, Retargeted = Motion Matching) behält die Quellnamen.
-Werkzeuge: `Tools/anim_ordnung.py` (Plan aus dem Inventar), `anim_ordnung_editor.py` (Umbenennen/Archiv/Umleitungen im Editor), `anim_namen_ersetzen.py` (Skripte und Docs), `Tools/anim_namen.json` (alt → neu, von den Skripten nachgeschlagen).
+Werkzeuge: `Tools/archiv-altes-ash/anim_ordnung.py` (Plan aus dem Inventar), `anim_ordnung_editor.py` (Umbenennen/Archiv/Umleitungen im Editor), `anim_namen_ersetzen.py` (Skripte und Docs), `Tools/archiv-altes-ash/anim_namen.json` (alt → neu, von den Skripten nachgeschlagen).
 Verlaufsdokumente (docs/superpowers, docs/analysis, docs/tests) tragen weiter die alten Namen – diese Tabelle übersetzt.
 
 ## Umbenannt

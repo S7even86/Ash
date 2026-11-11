@@ -126,7 +126,7 @@ git commit -m "Gegenstands-BPs Task 1: Vorab-Test (Fackel, Werkbank) – Ergebni
 **Files:**
 - Create: `Tools/item_bps_plan.py`
 - Create: `Tools/setup_item_bps.py`
-- Create: `Tools/check_item_bps.py`
+- Create: `Tools/archiv-altes-ash/check_item_bps.py`
 
 **Interfaces:**
 - Consumes: Entscheidungen aus `docs/analysis/2026-10-09-gegenstands-bps-vorabtest.md`.
@@ -169,7 +169,7 @@ PREVIEW_FROM_TABLE = False   # laut Vorab-Test (Task 1): True = Aufstell-Vorscha
 ```python
 # Prüfung Gegenstands-BPs (Plan 2026-10-08). Teil 1 ohne Play: jede Zeile aus item_bps_plan zeigt auf den Ash-BP, Modell-Spalten
 # leer (bzw. laut Vorab-Test als Vorschau-Quelle gleich dem BP-Modell), Versatz neutral; der BP hat ein Modell.
-# Teil 2 (Play, 2 Spieler): siehe unten. Aufruf: Tools/run_check.sh Tools/check_item_bps.py ASH-ITEMBPCHECK
+# Teil 2 (Play, 2 Spieler): siehe unten. Aufruf: Tools/run_check.sh Tools/archiv-altes-ash/check_item_bps.py ASH-ITEMBPCHECK
 import csv, io, unreal
 TAG = "ASH-ITEMBPCHECK"
 exec(open("G:/Game/Tools/item_bps_plan.py", encoding="utf-8").read())
@@ -221,7 +221,7 @@ print(f"{TAG} Teil 1: {len(HAND)} Hand-Gegenstände, {len(STATIONS)} Stationen g
 
 - [ ] **Step 3: Teil 1 laufen lassen – muss scheitern**
 
-Run: `"G:/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py G:/Game/Tools/check_item_bps.py --timeout 120`
+Run: `"G:/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py G:/Game/Tools/archiv-altes-ash/check_item_bps.py --timeout 120`
 Expected: `ASH-ITEMBPCHECK FEHLER Torch: BP fehlt /Game/Ash/Items/Torch/BP_AshTorch`
 
 - [ ] **Step 4: Einricht-Skript schreiben**
@@ -397,11 +397,11 @@ def check_hand(name, p):
                 err(f"Torch: Flamme {fire[0].get_world_location().z if fire else None:.1f} statt Spitze {top:.1f} ({w.get_name()})")
 ```
 
-Steuerung des Ablaufs (Play starten, je Gegenstand `EQUIP(name)` zweimal mit 2 s Abstand, `check_hand` nach 1,5 s, Urteil `PASSED`/`FAILED`) nach dem Muster von `Tools/check_building_meshes.py` Teil 2 (Slate-Tick-Callback, `editor_request_begin_play`, Urteil ins Log mit Tag).
+Steuerung des Ablaufs (Play starten, je Gegenstand `EQUIP(name)` zweimal mit 2 s Abstand, `check_hand` nach 1,5 s, Urteil `PASSED`/`FAILED`) nach dem Muster von `Tools/archiv-altes-ash/check_building_meshes.py` Teil 2 (Slate-Tick-Callback, `editor_request_begin_play`, Urteil ins Log mit Tag).
 
 - [ ] **Step 8: Play-Prüfung laufen lassen**
 
-Run: `Tools/run_check.sh Tools/check_item_bps.py ASH-ITEMBPCHECK`
+Run: `Tools/run_check.sh Tools/archiv-altes-ash/check_item_bps.py ASH-ITEMBPCHECK`
 Expected: `ASH-ITEMBPCHECK PASSED` (Fackel in Server- und Client-Welt mit `SM_AshTorch_Burning_001`, Flamme ≤ 8 cm von der Spitze).
 
 - [ ] **Step 9: Doku + Commit**
@@ -409,7 +409,7 @@ Expected: `ASH-ITEMBPCHECK PASSED` (Fackel in Server- und Client-Welt mit `SM_As
 `docs/reference/esrpg-lehren.md`: Zeile „2026-10-09 | DT_UsableItems | `Ash_U_Weapon_Torch`: UsableItemClass → `BP_AshTorch`, StaticMesh leer, RelativeTransform neutral; Modell/Flamme/Licht im BP | Gegenstands-BPs Task 2 (Flamme an der Spitze)“.
 
 ```bash
-git add Tools/item_bps_plan.py Tools/setup_item_bps.py Tools/check_item_bps.py docs/reference/esrpg-lehren.md Ash/Content/Ash/Items/Torch/BP_AshTorch.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.uasset Tools/ash_tables/backup/DT_UsableItems_ItemBPs_*.csv
+git add Tools/item_bps_plan.py Tools/setup_item_bps.py Tools/archiv-altes-ash/check_item_bps.py docs/reference/esrpg-lehren.md Ash/Content/Ash/Items/Torch/BP_AshTorch.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.uasset Tools/ash_tables/backup/DT_UsableItems_ItemBPs_*.csv
 git commit -m "Gegenstands-BPs Task 2: BP_AshTorch (Flamme an der Spitze, Licht), Einricht- und Prüfskript"
 ```
 
@@ -420,7 +420,7 @@ git commit -m "Gegenstands-BPs Task 2: BP_AshTorch (Flamme an der Spitze, Licht)
 **Files:**
 - Modify: `Tools/item_bps_plan.py` (STATIONS füllen)
 - Modify: `Tools/setup_item_bps.py` (Stationen-Zweig)
-- Modify: `Tools/check_item_bps.py` (Teil 1 + 2 für Stationen)
+- Modify: `Tools/archiv-altes-ash/check_item_bps.py` (Teil 1 + 2 für Stationen)
 - Modify (Asset): `BP_AshWorkbench`, `BP_AshChest`, `BP_AshFlag`, `BP_AshWallTorch`, `BP_AshBed`, `BP_AshCampfire`, `BP_AshBedroll` in `Ash/Content/Ash/Items/`; `DT_BuildingObjects`
 
 **Interfaces:**
@@ -430,7 +430,7 @@ git commit -m "Gegenstands-BPs Task 2: BP_AshTorch (Flamme an der Spitze, Licht)
 - [ ] **Step 1: STATIONS in der Plan-Datei**
 
 ```python
-exec(open("G:/Game/Tools/building_meshes_plan.py", encoding="utf-8").read())   # liefert PLAN (Startwerte Block B)
+exec(open("G:/Game/Tools/archiv-altes-ash/building_meshes_plan.py", encoding="utf-8").read())   # liefert PLAN (Startwerte Block B)
 
 
 def _station(row, bp):
@@ -518,15 +518,15 @@ Laut Vorab-Test: setzt ESRPG beim Aufstellen das Modell aus der (jetzt leeren) S
 
 An `check_item_bps.py` anhängen – Muster `check_building_meshes.py` Teil 2: je Station einen Actor mit `BuildingObjectHandle` + `Built` nahe der Figur erzeugen; nach 1,5 s in Server- und Client-Welt: sichtbares `StaticMesh` = BP-Modell (kein `/EasySurvivalRPG/`), Skelett leer. Vorschau: über den Aufstell-Weg aus dem Vorab-Test (c) die Vorschau der Werkbank erzeugen und prüfen, dass ihr Modell = BP-Modell ist.
 
-Run: `Tools/run_check.sh Tools/check_item_bps.py ASH-ITEMBPCHECK` → `PASSED`.
-Danach auch `Tools/run_check.sh Tools/check_building_meshes.py ASH-BUILDMESHCHECK` – Erwartungen dort für die 7 Zeilen an „Modell aus dem BP, Spalte leer/Vorschau“ anpassen, bis `PASSED`.
+Run: `Tools/run_check.sh Tools/archiv-altes-ash/check_item_bps.py ASH-ITEMBPCHECK` → `PASSED`.
+Danach auch `Tools/run_check.sh Tools/archiv-altes-ash/check_building_meshes.py ASH-BUILDMESHCHECK` – Erwartungen dort für die 7 Zeilen an „Modell aus dem BP, Spalte leer/Vorschau“ anpassen, bis `PASSED`.
 
 - [ ] **Step 7: Doku + Commit**
 
 `docs/reference/esrpg-lehren.md`: eine Zeile „DT_BuildingObjects: 7 Zeilen StaticMesh leer (bzw. Vorschau-Quelle), CorrectMeshTransform neutral; Modell/Versatz im Ash-BP“.
 
 ```bash
-git add Tools/item_bps_plan.py Tools/setup_item_bps.py Tools/check_item_bps.py Tools/check_building_meshes.py docs/reference/esrpg-lehren.md Ash/Content/Ash/Items/BP_Ash*.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.uasset Tools/ash_tables/backup/DT_BuildingObjects_ItemBPs_*.csv
+git add Tools/item_bps_plan.py Tools/setup_item_bps.py Tools/archiv-altes-ash/check_item_bps.py Tools/archiv-altes-ash/check_building_meshes.py docs/reference/esrpg-lehren.md Ash/Content/Ash/Items/BP_Ash*.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.uasset Tools/ash_tables/backup/DT_BuildingObjects_ItemBPs_*.csv
 git commit -m "Gegenstands-BPs Task 3: 7 Stationen tragen Modell und Versatz im BP"
 ```
 
@@ -586,7 +586,7 @@ Falls der Vorab-Test „überschreiben“ ergab: in jedem neuen BP dieselbe Funk
 - [ ] **Step 5: Teil 1 grün, Teil 2 (Play) grün**
 
 Teil 2 rüstet jeden Gegenstand **zweimal** aus (Review Focus 3) und misst in Server- und Client-Welt.
-Run: `Tools/run_check.sh Tools/check_item_bps.py ASH-ITEMBPCHECK` → `PASSED`.
+Run: `Tools/run_check.sh Tools/archiv-altes-ash/check_item_bps.py ASH-ITEMBPCHECK` → `PASSED`.
 Griffhaltung (Messer 13 cm, Beil/Hacke 90°) ist aus `ash_meshes.csv` übernommen; Abweichungen sieht S7even im Handtest (Task 6) und stellt sie im BP nach.
 
 - [ ] **Step 6: Doku + Commit**
@@ -606,8 +606,8 @@ git commit -m "Gegenstands-BPs Task 4: 11 Hand-Gegenstände mit eigenem BP"
 - Modify: `Tools/ash_tables/apply_meshes.py`
 - Modify: `Tools/ash_tables/apply_building_meshes.py`
 - Delete: `Tools/setup_hand_classes.py` (ersetzt durch `setup_item_bps.py`)
-- Modify: `Tools/render_icons.py`, `Tools/check_icons.py`
-- Modify: `Tools/ash_tables/ash_meshes.csv` (Kopfkommentar), `Tools/building_meshes_plan.py` (Kopfkommentar)
+- Modify: `Tools/archiv-altes-ash/render_icons.py`, `Tools/archiv-altes-ash/check_icons.py`
+- Modify: `Tools/ash_tables/ash_meshes.csv` (Kopfkommentar), `Tools/archiv-altes-ash/building_meshes_plan.py` (Kopfkommentar)
 
 **Interfaces:**
 - Consumes: `HAND`, `STATIONS` aus `item_bps_plan.py`.
@@ -654,7 +654,7 @@ In `ash_meshes.csv` (erste Kommentarzeile im Begleittext von `apply_meshes.py`) 
 
 ```bash
 git rm Tools/setup_hand_classes.py
-git add Tools/ash_tables/apply_meshes.py Tools/ash_tables/apply_building_meshes.py Tools/render_icons.py Tools/check_icons.py Tools/building_meshes_plan.py
+git add Tools/ash_tables/apply_meshes.py Tools/ash_tables/apply_building_meshes.py Tools/archiv-altes-ash/render_icons.py Tools/archiv-altes-ash/check_icons.py Tools/archiv-altes-ash/building_meshes_plan.py
 git commit -m "Gegenstands-BPs Task 5: Werkzeuge lesen Modelle aus dem BP, setup_hand_classes ersetzt"
 ```
 
@@ -663,7 +663,7 @@ git commit -m "Gegenstands-BPs Task 5: Werkzeuge lesen Modelle aus dem BP, setup
 ### Task 6: Platzierte Stationen, Gesamtprüfung, Handtest, Doku
 
 **Files:**
-- Modify: `Tools/check_item_bps.py` (Teil 3: platzierte Stationen)
+- Modify: `Tools/archiv-altes-ash/check_item_bps.py` (Teil 3: platzierte Stationen)
 - Modify (Karten, nur falls nötig): `Ash/Content/Ash/World/Maps/L_AshValley.umap`, `Ash/Content/Ash/Dev/Maps/L_AshTests.umap`
 - Modify: `docs/anleitungen/editor-einstellungen.md`
 - Delete (falls Vorab-Test „kann weg“ und keine Referenzen): `Ash/Content/Ash/Items/AC_AshShowStaticMesh.uasset`
@@ -682,11 +682,11 @@ for mp in ("/Game/Ash/Dev/Maps/L_AshTests", "/Game/Ash/World/Maps/L_AshValley"):
                     err(f"{mp.split('/')[-1]} {a.get_actor_label()}: altes Modell {c.static_mesh.get_name()}")
 ```
 
-Vor dem Kartenwechsel auf ungespeicherte Karten prüfen (Muster `check_building_meshes.py`). Bei Treffern: den Actor löschen und neu aus der Klasse an gleicher Stelle und Drehung setzen (Muster `Tools/swap_placed_buildings.py`), damit keine Karten-Überschreibung des Modells bleibt; Karte speichern. Welt-Partition im Tal: Actors über die geladenen Zellen; vorher mit S7even klären, ob das Tal gespeichert werden darf (ungespeicherte Arbeit von S7even!).
+Vor dem Kartenwechsel auf ungespeicherte Karten prüfen (Muster `check_building_meshes.py`). Bei Treffern: den Actor löschen und neu aus der Klasse an gleicher Stelle und Drehung setzen (Muster `Tools/archiv-altes-ash/swap_placed_buildings.py`), damit keine Karten-Überschreibung des Modells bleibt; Karte speichern. Welt-Partition im Tal: Actors über die geladenen Zellen; vorher mit S7even klären, ob das Tal gespeichert werden darf (ungespeicherte Arbeit von S7even!).
 
 - [ ] **Step 2: Gesamtprüfung**
 
-Run nacheinander (höchstens 3 Play-Läufe mit 2 Spielern): `check_item_bps.py`, `check_building_meshes.py`, `check_icons.py`, `apply_meshes.py --check`, `Tools/check_crafting.py` (Werkbank/Reparatur-Knopf), `Tools/check_combat.py`.
+Run nacheinander (höchstens 3 Play-Läufe mit 2 Spielern): `check_item_bps.py`, `check_building_meshes.py`, `check_icons.py`, `apply_meshes.py --check`, `Tools/archiv-altes-ash/check_crafting.py` (Werkbank/Reparatur-Knopf), `Tools/archiv-altes-ash/check_combat.py`.
 Expected: alle `PASSED`.
 
 - [ ] **Step 3: Handtest-Seite**
@@ -705,7 +705,7 @@ Testseite als Artifact (Muster `artifact-page-lessons`: Bilder als data-URI, Urt
 - [ ] **Step 5: Abschluss-Commit**
 
 ```bash
-git add Tools/check_item_bps.py docs/anleitungen/editor-einstellungen.md
+git add Tools/archiv-altes-ash/check_item_bps.py docs/anleitungen/editor-einstellungen.md
 git commit -m "Gegenstands-BPs Task 6: platzierte Stationen geprüft, Gesamtprüfung, Anleitung"
 ```
 

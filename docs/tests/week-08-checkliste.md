@@ -36,9 +36,9 @@ Angreifers (Banditen folgen in 7b). Tasten: linke Alt = Ausweichen, Mausrad-Klic
 
 | Prüfung | Inhalt | Ergebnis |
 |---|---|---|
-| `Tools/check_combat.py` | Kampfwerte, Testpuppen, Schadenszahlen-Standard; Ausdauer-Pause 1 s; Block vorn/hinten, Block-Kosten, Parieren (Puppe zuckt), Block bricht ohne Ausdauer, Treffer ohne Angreifer bzw. von Nicht-Figuren nicht blockbar, Mitspieler pariert auf dem Server, kein Parieren durch Antippen (Sperre); Lock-on (Ziel, Kamera folgt – Ziel nicht bei 0° und Neigung bleibt frei (Fund 03.10.), Balken nur am Ziel, Ziel stirbt → nächstes, > 30 m frei, Balken 5 s nach Treffer); Rolle (−20, Kamera springt nicht mit der Figur (Fund 03.10.), 0,3 s unverwundbar, Abklingzeit, ohne Ausdauer keine, Mitspieler über Server-Befehl, Tod während der Rolle bleibt unverwundbar-tot); Treffer-Animation nach Richtung (4) | PASSED |
+| `Tools/archiv-altes-ash/check_combat.py` | Kampfwerte, Testpuppen, Schadenszahlen-Standard; Ausdauer-Pause 1 s; Block vorn/hinten, Block-Kosten, Parieren (Puppe zuckt), Block bricht ohne Ausdauer, Treffer ohne Angreifer bzw. von Nicht-Figuren nicht blockbar, Mitspieler pariert auf dem Server, kein Parieren durch Antippen (Sperre); Lock-on (Ziel, Kamera folgt – Ziel nicht bei 0° und Neigung bleibt frei (Fund 03.10.), Balken nur am Ziel, Ziel stirbt → nächstes, > 30 m frei, Balken 5 s nach Treffer); Rolle (−20, Kamera springt nicht mit der Figur (Fund 03.10.), 0,3 s unverwundbar, Abklingzeit, ohne Ausdauer keine, Mitspieler über Server-Befehl, Tod während der Rolle bleibt unverwundbar-tot); Treffer-Animation nach Richtung (4) | PASSED |
 | `Tools/check_combat_anims.py` | Rolle und Treffer-Animationen auf dem MetaHuman-Skelett mit Root Motion, Tabellenzeilen | PASSED |
-| `Tools/check_server_rpc.py` | Werkzeug-Prüfung für Server-Befehle (nur mit Probe, siehe Ledger Task 1) | PASSED (04.10., mit Probe) |
+| `Tools/archiv-altes-ash/check_server_rpc.py` | Werkzeug-Prüfung für Server-Befehle (nur mit Probe, siehe Ledger Task 1) | PASSED (04.10., mit Probe) |
 
 ## Befunde
 
@@ -46,7 +46,7 @@ Angreifers (Banditen folgen in 7b). Tasten: linke Alt = Ausweichen, Mausrad-Klic
 - **„Fixieren klappt nicht, Kamera ruckelt“** – Ursache: die Blueprint-DSL hat `Pawn|GetControlRotation :self <Figur>` als
   `GetControlRotation(Figur.LastHitBy)` gebaut (Umwandlung Figur → Controller über die Variable „letzter Angreifer“). Ohne
   Angreifer leer → Drehung (0,0,0), die Kamera wurde jedes Bild Richtung 0° und Neigung 0 gezogen. Behoben in
-  `Tools/add_lockon.mjs` (Drehung vom Controller lesen). Die alte Prüfung sah es nicht, weil Puppe A genau bei 0° stand.
+  `Tools/archiv-altes-ash/add_lockon.mjs` (Drehung vom Controller lesen). Die alte Prüfung sah es nicht, weil Puppe A genau bei 0° stand.
 - **„Beim Rollen bugt manchmal die Kamera“** – Ursache: die Rolle dreht die Figur über einen Zeitgeber, also nachdem der
   Kamera-Arm im Bild schon gerechnet hat; der Arm erbte die Figur-Drehung → ein Bild lang 90° (Seite) bzw. 180° (hinten)
   verdreht, nur im Host-Fenster („manchmal“ = nur Rollen zur Seite/nach hinten). Behoben: Kamera-Arm mit absoluter Drehung
@@ -124,5 +124,5 @@ Geht: b1–b5, g1, g3, g6, g7, g8, g9, i1, iu1, k1, k5, k8, l4, t1–t4, ws2, ng
 - Werkzeuge in der Hand: Beil, Hacke, Schaufel, Hammer in Ordnung. Messer hielt er wie einen Stein → Werkzeug-Haltung mit 13 cm Griffversatz; Feinarbeit an Haltungen und Messer-Schlag-Animation kommt im Animations-Kapitel. Scharfer Stein = Artisan-Steinbrocken (0,8-fach).
 - Werkbank/Truhe waren im Spiel unsichtbar (ESRPG blendet nach dem Bauen das Standmodell aus) → Bauteil AC_AshShowStaticMesh, behoben.
 - Bauteile ließen sich nicht setzen → Landschaft der Testkarte hatte „Generate Overlap Events“ aus (wie im Tal am 06.10.), Fix gesetzt, Karte gespeichert. Danach alle neun Bauobjekte gesetzt: Lagerfeuer, Werkbank, Truhe, Flagge, Stehfackel auf dem Boden; Bett, Tür, Fenster, Wandfackel auf Fundament, Rahmen und Wand (ESRPG-Bauplan jetzt in Kiste 8). Entscheidung: Bett bleibt „nur auf gebautem Boden“.
-- Seitrolle „Loslassen sieht noch schlechter aus, springt zurück, bricht ab“: Messung (`Tools/check_dodge_release.py`, Host/Mitspieler, halten/loslassen/ohne Eingabe) zeigte: die Rolle endete immer nach 0,6 s, unabhängig von der Taste – die Ausblendzeit 0,4 s vom 04.10. („etwas länger“) begann 0,4 s vor dem Ende und schnitt die Rolle ab. Jetzt Ausblend-Auslöser 0,1 s vor dem Ende, 0,3 s weich ins Stehen: Rolle läuft 0,9 s durch, kein Rücksprung (max 6 cm). Nachtest im Spiel offen.
+- Seitrolle „Loslassen sieht noch schlechter aus, springt zurück, bricht ab“: Messung (`Tools/archiv-altes-ash/check_dodge_release.py`, Host/Mitspieler, halten/loslassen/ohne Eingabe) zeigte: die Rolle endete immer nach 0,6 s, unabhängig von der Taste – die Ausblendzeit 0,4 s vom 04.10. („etwas länger“) begann 0,4 s vor dem Ende und schnitt die Rolle ab. Jetzt Ausblend-Auslöser 0,1 s vor dem Ende, 0,3 s weich ins Stehen: Rolle läuft 0,9 s durch, kein Rücksprung (max 6 cm). Nachtest im Spiel offen.
 - **Offen (S7even 07.10.):** Abstand mit Lock-on verändert sich bei der Seitrolle trotzdem (die automatische Prüfung misst 300 → 302 cm, der Handtest sieht etwas anderes – vermutlich Kamera-/Mausdrehung während der Rolle oder der Bogen ist zu flach). Nicht behoben; mit der Rolle im Animations-Kapitel oder der Kampf-Nacharbeit ansehen, dann je Bild messen wie in `check_dodge_release.py`.

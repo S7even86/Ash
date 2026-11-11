@@ -1,6 +1,6 @@
 # Blender (Hintergrund): Werksteine für die Steinmetzbank (Kapitel 16, S7even 29.10.: „in guter Quali“).
 # Zwei Blöcke mit gebrochenen Kanten und ein Splitter-Häufchen: SM_AshMason_Roh (bossiert, stark uneben, Werkstück auf der Bank),
-# SM_AshMason_Glatt (fertig behauen, leicht uneben, gestapelt neben der Bank), SM_AshMason_Splitter (Abschlag unter der Bank). Material setzt Tools/build_steinmetzbank.py in Ash
+# SM_AshMason_Glatt (fertig behauen, leicht uneben, gestapelt neben der Bank), SM_AshMason_Splitter (Abschlag unter der Bank). Material setzt Tools/archiv-altes-ash/build_steinmetzbank.py in Ash
 # (Brushify-Granit MI_Stone_02, S7even 29.10.). UV als Würfel-Projektion, 1 Kachel = 1 m. Pivot unten Mitte. Export: Tools/blender/out/SM_AshMason_*.fbx
 # Aufruf: "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python Tools/blender/make_steinbloecke.py
 import math

@@ -1,5 +1,5 @@
 # Leere Testkarte H:\ASH: setzt Himmel/Wetter (Ultra Dynamic Sky), das Meer ringsum (Oceanology), den Fluss (Riverology) und
-# den PlayerStart. Noch keine Stationen. Muster: Tools/wasser_plugins.py (V2, 29.10.) und Tools/setup_uds_sky.py.
+# den PlayerStart. Noch keine Stationen. Muster: Tools/archiv-altes-ash/wasser_plugins.py (V2, 29.10.) und Tools/archiv-altes-ash/setup_uds_sky.py.
 # Wiederholbar (ersetzt die eigenen Actors). Speichert die Karte. Vorher n2_landschaft.py.
 # Aufruf: ue_remote.py G:/Game/Tools/testkarte_neu/n3_welt.py --timeout 180
 import unreal, sys

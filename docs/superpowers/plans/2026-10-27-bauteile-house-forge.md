@@ -6,7 +6,7 @@
 
 **Architektur:** Weg A. Das ESRPG-Bausystem bleibt die Grundlage. Je **Form** gibt es eine Ash-Kindklasse `BP_AshBuild_<Teil>` (63 Stück) mit Baukollision, Stützpunkten und Andockpunkten. Das Modell je Stufe steht in der Tabellenzeile `DT_BuildingObjects`, denn ESRPG tauscht beim Aufwerten nur Zeile und Modell, nie die Klasse. Alle Werte stehen in **einer** Quelldatei `Tools/hausteile_plan.py`. Die vorhandenen Werkzeuge schreiben daraus Tabellen, Rezepte und Klassen.
 
-**Technik:** Unreal 5.8, Editor-Python über `Tools/ue_remote.py` (Engine-Python), Lager-Skripte ohne Fenster über `UnrealEditor-Cmd.exe -run=pythonscript`, Blueprint-DSL nur zum Lesen (`Tools/dump_bp_dsl.mjs`), Git Bash, Play-Prüfungen über `Tools/run_check.sh`.
+**Technik:** Unreal 5.8, Editor-Python über `Tools/ue_remote.py` (Engine-Python), Lager-Skripte ohne Fenster über `UnrealEditor-Cmd.exe -run=pythonscript`, Blueprint-DSL nur zum Lesen (`Tools/archiv-altes-ash/dump_bp_dsl.mjs`), Git Bash, Play-Prüfungen über `Tools/run_check.sh`.
 
 **Entwurf:** [2026-10-27-bauteile-house-forge-design.md](../../archiv/vor-umps/superpowers/specs/2026-10-27-bauteile-house-forge-design.md). Bindend sind auch die Nachträge unten unter „Abweichungen vom Entwurf“.
 
@@ -41,7 +41,7 @@ Der Spieler baut ein Haus aus House-Forge-Teilen in drei Stufen. Es sieht gebaut
 - Nur Primitiv, Holz und Stein. Metall, Misc, Fertighäuser und `Viking_Village_Props` (außer den 18 Dateien aus dem Essen-Umzug) bleiben im Lager.
 - Ablage: Modelle unter `Content/Vendor/HouseForge_01/` (gleiche Pfade wie im Lager), Klassen unter `Content/Ash/Systems/Building/`. Sonst nichts in `Ash/Content` ohne Frage an S7even.
 - Raster 300 cm wie ESRPG (`GridFoundationOffset 300`, Wandhöhe 300). Die House-Forge-Modelle werden per CorrectMeshTransform ins Raster gesetzt, nicht skaliert, außer Aufgabe 1 zeigt ein anderes Raster.
-- Kosten: Wand der Stufe × Faktor (ganz 1, halb ½, klein ¼, doppelt/lang 2, doppelte/lange Geländer ½), aufgerundet (`math.ceil`), jede Zutat mindestens 1. Primitiv-Wand 4 `Ash_Stick`, 6 `Ash_Straw`, 2 `Component_Fiber`. Holz nach `wood_cost`, Stein nach `stone_cost` (Formeln aus `Tools/build_items_plan.py:74-91`, Basis = 4 Holz × Faktor).
+- Kosten: Wand der Stufe × Faktor (ganz 1, halb ½, klein ¼, doppelt/lang 2, doppelte/lange Geländer ½), aufgerundet (`math.ceil`), jede Zutat mindestens 1. Primitiv-Wand 4 `Ash_Stick`, 6 `Ash_Straw`, 2 `Component_Fiber`. Holz nach `wood_cost`, Stein nach `stone_cost` (Formeln aus `Tools/archiv-altes-ash/build_items_plan.py:74-91`, Basis = 4 Holz × Faktor).
 - Gewicht: Rohstoffgewicht × 3,0 / 2,06 (Holzwand = 3,0 kg), auf 0,1 kg gerundet. Stapel 20.
 - Haltbarkeit: Holz = heutiger ESRPG-Wert des Bautyps, Stein = heutiger ESRPG-Stein-Wert, Primitiv = Holz ÷ 2.
 - Herstellort: Primitiv Liste `Character` (Start, Beruf Holz 1, 2 Erfahrung), Holz Liste `Workbench` (Start, Beruf Holz 1, 2 Erfahrung), Stein Liste `Workbench` (Beruf Holz 2, 10 Erfahrung). Gruppen g04 und g06 in `ash_recipe_extra.csv` wie heute.
@@ -49,7 +49,7 @@ Der Spieler baut ein Haus aus House-Forge-Teilen in drei Stufen. Es sieht gebaut
 - Vor jedem `apply_*`-Skript: keine ungespeicherten Tabellen (`get_dirty_content_packages()` ohne `DT_*`). Sonst stoppen, denn `Table.revert` lädt bei Fehlern per `reload_packages` neu.
 - `L_AshTests` nie speichern. `build_testgelaende.py` und `place_test_kisten.py` nie laufen lassen. Prüf-Actors tragen den Tag `AshPruefHaus` und werden nach dem Lauf entfernt.
 - Play-Prüfungen in Gruppen von höchstens 3 Läufen, Grafikspeicher vorher mit `nvidia-smi` prüfen (unter 12 GB belegt), nie bei ausgeschaltetem Bildschirm.
-- `Tools/build_recipe_info.py` erst laufen lassen, wenn `--pruefen` Exit 0 gibt (Aufgabe 0).
+- `Tools/archiv-altes-ash/build_recipe_info.py` erst laufen lassen, wenn `--pruefen` Exit 0 gibt (Aufgabe 0).
 - Git: auf `phase0-fundament`, vor jedem Commit `git fetch` und `git reflog -3`. Nur eigene Dateien. Kein `git stash`. Tag `vor-bauteile` vor Aufgabe 1.
 - Texte Deutsch, Englisch über `Tools/sprache/woerterbuch.csv`. Fenster-Texte nur über `Tools/ash_tables/ash_ui_strings.csv`.
 
@@ -99,10 +99,10 @@ Vier Gegenleser (Fakten, Regeln, Entwurfstreue, Machbarkeit) mit je einem Skepti
 
 **Aufgabe 6**
 - **N6:** `PARTS`/`STONE` aus `build_items_plan.py` erst hier entfernen, im selben Commit wie die Umstellung von `gen_build_items.py`, `apply_build_items.py`, `check_build_items.py` (sonst ist die Prüfrunde dazwischen rot). `KG` dort um `Ash_Stick` 0.2 und `Component_IronIngot` 1.0 ergänzen.
-- Vor `gen_build_items.py`: `ue_remote.py G:/Game/Tools/export_tables.py`, danach `git status --porcelain Tools/ash_tables/DT_*` muss leer sein. Sonst gehört der Unterschied einem anderen Chat: fragen.
+- Vor `gen_build_items.py`: `ue_remote.py G:/Game/Tools/archiv-altes-ash/export_tables.py`, danach `git status --porcelain Tools/ash_tables/DT_*` muss leer sein. Sonst gehört der Unterschied einem anderen Chat: fragen.
 - Stein-Rezepte in `ash_recipe_extra.csv` **mit** `List Workbench` (ohne Liste macht `build_recipe_info.py` daraus Fest). In `DT_CraftingLists` stehen sie trotzdem nicht, weil `apply_crafting_lists` nur Start-Rezepte einträgt.
 - In `ONE` auf Raus: `Character_Door`, `Character_Window`, `Workbench_Reinforced_Door`, `Ash_Recipe_Build_RoofWall`, `Ash_Recipe_Build_TopRoof`, `Ash_Recipe_Build_Stone_RoofWall`, `Ash_Recipe_Build_Stone_TopRoof`. Test-Kiste: `Ash_Build_RoofWall`, `Building_Door`, `Building_Window` raus, die 131 Teile rein, Stationen und Möbel bleiben.
-- Sperrliste: nur Zeilen an `disabled_items.csv` anhängen. **`build_disable_payloads.mjs` nicht starten** (überschreibt die Liste, baut MCP-Payloads). Geprüft wird mit `node Tools/check_disabled.mjs` nach `export_tables.py`.
+- Sperrliste: nur Zeilen an `disabled_items.csv` anhängen. **`build_disable_payloads.mjs` nicht starten** (überschreibt die Liste, baut MCP-Payloads). Geprüft wird mit `node Tools/archiv-altes-ash/check_disabled.mjs` nach `export_tables.py`.
 - `apply_hausteile.py`: `Table` wie `apply_items.py:9-12` laden (nur bis `items_src = read_source`, nie die ganze `apply_slice.py`). Bauzeilen: `Handle` = eigene Zeile. Aufwertzeilen `Ash_Upgrade_*`: `ID` = eigene Zeile, Name/Beschreibung/Symbol vom Ziel-Gegenstand. Rückgabewert von `save_loaded_asset` prüfen.
 - Fenster-Gruppen: `ONLYFN=EnsureFrames,GroupOf,RegroupRecipes MSYS_NO_PATHCONV=1 node Tools/add_windows.mjs hud` (nicht `craft2`, das überspringt GroupOf. `RegroupRecipes` muss mit, weil die Gruppenzahl beim Schreiben fest eingetragen wird). Danach die drei Funktionen mit `read_graph_dsl` gegenlesen und nur `WBP_AshHUD`/`ST_Ash_UI` speichern. `check_windows.py` ist eine Play-Prüfung: `bash Tools/run_check.sh Tools/check_windows.py ASH-WINDOWS`.
 - `woerterbuch.csv` hat drei Spalten: `quelle,en,de` → `name(de),name(en),name(de)` über `csv.writer`.
@@ -126,12 +126,12 @@ Vier Gegenleser (Fakten, Regeln, Entwurfstreue, Machbarkeit) mit je einem Skepti
 ### Aufgabe 0: Vorbereitung ohne Editor
 
 **Dateien:**
-- Ändern: `Tools/ash_tables/ash_recipe_extra.csv` (nur anhängen), `Tools/build_recipe_info.py` (Wörterbuch `ONE`, nur ergänzen)
+- Ändern: `Tools/ash_tables/ash_recipe_extra.csv` (nur anhängen), `Tools/archiv-altes-ash/build_recipe_info.py` (Wörterbuch `ONE`, nur ergänzen)
 
 - [ ] **Schritt 1: Rezept-Info mit der Quelle abgleichen**
 
 ```bash
-cd /g/Game && git fetch && python Tools/build_recipe_info.py --pruefen; echo "Exit $?"
+cd /g/Game && git fetch && python Tools/archiv-altes-ash/build_recipe_info.py --pruefen; echo "Exit $?"
 ```
 
 Heute (27.10.) Exit 1. Die Unterschiede kommen aus Handänderungen anderer Chats (Commits ba70ecb74 Essen, d3fb60e2a Kleidung): `Ash_Recipe_CookedEgg`, `Ash_Recipe_Linen_Feet`, `_Gut`, `_Meister`, `Ash_Recipe_Leather_Feet`, Freischaltung `Usable_CookedFish_3/4` = Raus. Diese Zeilen in `ash_recipe_extra.csv` (Row, Group, List) bzw. `ONE` so eintragen, dass das Werkzeug **genau die heutigen Werte** erzeugt. Keine fremde Zeile im Wert ändern.
@@ -139,14 +139,14 @@ Heute (27.10.) Exit 1. Die Unterschiede kommen aus Handänderungen anderer Chats
 - [ ] **Schritt 2: Prüfen**
 
 ```bash
-python Tools/build_recipe_info.py --pruefen; echo "Exit $?"   # erwartet: Exit 0
-python Tools/check_recipe_info.py                              # erwartet: höchstens die 6 alten Fehler, keine neuen
+python Tools/archiv-altes-ash/build_recipe_info.py --pruefen; echo "Exit $?"   # erwartet: Exit 0
+python Tools/archiv-altes-ash/check_recipe_info.py                              # erwartet: höchstens die 6 alten Fehler, keine neuen
 ```
 
 - [ ] **Schritt 3: Commit**
 
 ```bash
-git fetch && git reflog -3 && git add Tools/ash_tables/ash_recipe_extra.csv Tools/build_recipe_info.py
+git fetch && git reflog -3 && git add Tools/ash_tables/ash_recipe_extra.csv Tools/archiv-altes-ash/build_recipe_info.py
 git commit -m "Rezept-Info: Handzeilen aus Essen und Kleidung in die Quelle übernommen (Werte unverändert), --pruefen wieder 0"
 git tag vor-bauteile
 ```
@@ -156,7 +156,7 @@ git tag vor-bauteile
 ### Aufgabe 1: Vorab-Prüfung (Maße, Raster, Graphen, fünf Proben)
 
 **Dateien:**
-- Neu: `Tools/lager_bauteile_masse.py` (bleibt, wiederholbar)
+- Neu: `Tools/archiv-altes-ash/lager_bauteile_masse.py` (bleibt, wiederholbar)
 - Neu und am Ende gelöscht: `Tools/spike_hausteile.py` (Wegwerf)
 - Neu: `docs/analysis/2026-10-28-bauteile-vorabpruefung.md` (Datum des Laufs)
 - Neu: `.superpowers/sdd/2026-10-28-bauteile/graphs/*.dsl` (nur gelesen)
@@ -166,10 +166,10 @@ git tag vor-bauteile
 
 - [x] **Schritt 1: Maße und Fertighäuser im Lager auslesen** (erledigt am 28.10. in der Planung, Lager zu, ohne Fenster)
 
-`Tools/lager_bauteile_masse.py` setzt die 13 Fertighäuser (Blueprints) in die Welt des Commandlets, liest Lage, Drehung und Skalierung jedes Teils und die Maße aller 131 Modelle. Gespeichert wird nichts. Ausgabe `G:/AshLager/AshLager/Saved/bauteile_masse.json`. Erneut laufen lassen nur, wenn sich das Paket ändert:
+`Tools/archiv-altes-ash/lager_bauteile_masse.py` setzt die 13 Fertighäuser (Blueprints) in die Welt des Commandlets, liest Lage, Drehung und Skalierung jedes Teils und die Maße aller 131 Modelle. Gespeichert wird nichts. Ausgabe `G:/AshLager/AshLager/Saved/bauteile_masse.json`. Erneut laufen lassen nur, wenn sich das Paket ändert:
 
 ```bash
-MSYS2_ARG_CONV_EXCL="*" "/g/Unreal Engine/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "G:/AshLager/AshLager/AshLager.uproject" -run=pythonscript -script="G:/Game/Tools/lager_bauteile_masse.py" -unattended -nullrhi 2>&1 | grep -a "ASH-MASSE"
+MSYS2_ARG_CONV_EXCL="*" "/g/Unreal Engine/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "G:/AshLager/AshLager/AshLager.uproject" -run=pythonscript -script="G:/Game/Tools/archiv-altes-ash/lager_bauteile_masse.py" -unattended -nullrhi 2>&1 | grep -a "ASH-MASSE"
 ```
 
 Ergebnis 28.10.: `ASH-MASSE 131 Modelle, 13 Häuser, 1866 Teile`. Befunde, (a) und (b):
@@ -190,10 +190,10 @@ export MSYS_NO_PATHCONV=1
 D=.superpowers/sdd/2026-10-28-bauteile/graphs; mkdir -p $D
 B=/Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects
 for bp in Base/BP_Building_BaseObject Modular/BP_Building_Wall Modular/BP_Building_Roof Modular/BP_Building_Stairs Modular/BP_Building_Fence Modular/BP_Building_Ceiling Modular/BP_Building_Ramp Modular/BP_Building_DoorFrame Modular/BP_Building_WindowFrame Placeable/BP_Building_Door Placeable/BP_Building_Window; do
-  node Tools/dump_bp_dsl.mjs $D/$(basename $bp).dsl $B/$bp
+  node Tools/archiv-altes-ash/dump_bp_dsl.mjs $D/$(basename $bp).dsl $B/$bp
 done
-node Tools/dump_bp_dsl.mjs $D/BP_BuildingComponent.dsl /Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent
-node Tools/dump_bp_dsl.mjs $D/BP_GameInstance.dsl /Game/EasySurvivalRPG/Blueprints/Game/GameInstance/BP_GameInstance
+node Tools/archiv-altes-ash/dump_bp_dsl.mjs $D/BP_BuildingComponent.dsl /Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent
+node Tools/archiv-altes-ash/dump_bp_dsl.mjs $D/BP_GameInstance.dsl /Game/EasySurvivalRPG/Blueprints/Game/GameInstance/BP_GameInstance
 ```
 
 Danach **nichts speichern**. Gelesene ESRPG-Pakete sind schmutzig und bleiben so.
@@ -208,7 +208,7 @@ Danach **nichts speichern**. Gelesene ESRPG-Pakete sind schmutzig und bleiben so
 
 - [ ] **Schritt 5: Proben im Play (ein Skript, fünf Teile, je Lauf ein Teil)**
 
-`Tools/spike_hausteile.py` (Wegwerf), Muster `Tools/check_build_refund.py` (Spawn vor dem Play, Slate-Takt, Server-Welt per `get_game_mode`) und `Tools/check_figur_koop.py` (zwei Spieler, `PIE_ListenServer`, Rückstellung). Teil über `sys.argv[1]`. Es arbeitet mit den **heutigen** ESRPG-Holz- und Steinzeilen, braucht also noch keine House-Forge-Teile.
+`Tools/spike_hausteile.py` (Wegwerf), Muster `Tools/archiv-altes-ash/check_build_refund.py` (Spawn vor dem Play, Slate-Takt, Server-Welt per `get_game_mode`) und `Tools/archiv-altes-ash/check_figur_koop.py` (zwei Spieler, `PIE_ListenServer`, Rückstellung). Teil über `sys.argv[1]`. Es arbeitet mit den **heutigen** ESRPG-Holz- und Steinzeilen, braucht also noch keine House-Forge-Teile.
 
 - **(f) `aufwerten_koop`** (2 Spieler): Vor dem Play eine Holzwand `Building_Modular_Wall` (Built=True, Tag `AshPruefSpike`) setzen. Im Play in der Server-Welt `BP_BuildingComponent.TryUpgrade(wand)` am Server-Controller rufen (Name laut (c), sonst `CompleteUpgrade` an der Wand). Nach 3 s in der Gast-Welt das `StaticMesh` derselben Wand lesen. Erwartet: `SM_Stone_Wall_001`.
 - **(g) `vorschau_gast`** (2 Spieler): In der Gast-Welt an der Bau-Komponente des Gast-Controllers die Vorschau für `Building_Modular_Stone_Wall` starten (`StartBuildObject`, Eingänge laut (c)). Danach das Modell des Vorschau-Actors (`Built=False`) lesen. Erwartet: Stein-Modell. Kommt das Klassen-Modell, wird Aufgabe 4 Schritt 6 nötig.
@@ -226,13 +226,13 @@ bash Tools/run_check.sh "Tools/spike_hausteile.py aufwerten_koop" ASH-SPIKEHAUS
 
 Im Editor an einer Probe-Kopie im Speicher (nicht speichern): Lassen sich `SocketName` (Name) und `SnapSettings` (Map Name → `STR_SnapSettings`) am Standardobjekt einer Kindklasse von `BP_Building_Wall` per `set_editor_property` setzen? Wenn nicht: Ausweg in der Analyse festhalten. Der Ausweg ist, die Andockpunkte unter den vorhandenen Namen zu führen und die neuen Arten über Komponenten-Tags zu lösen, Aufgabe 4 übernimmt dann diesen Weg.
 
-- [ ] **Schritt 7: (m) Rezept-Info noch sauber?** `python Tools/build_recipe_info.py --pruefen` → Exit 0. Sonst Aufgabe 0 Schritt 1 wiederholen.
+- [ ] **Schritt 7: (m) Rezept-Info noch sauber?** `python Tools/archiv-altes-ash/build_recipe_info.py --pruefen` → Exit 0. Sonst Aufgabe 0 Schritt 1 wiederholen.
 
 - [ ] **Schritt 8: Wegwerf-Skript löschen, Analyse und Abzüge committen**
 
 ```bash
 rm Tools/spike_hausteile.py
-git fetch && git reflog -3 && git add Tools/lager_bauteile_masse.py docs/analysis/2026-10-28-bauteile-vorabpruefung.md .superpowers/sdd/2026-10-28-bauteile/
+git fetch && git reflog -3 && git add Tools/archiv-altes-ash/lager_bauteile_masse.py docs/analysis/2026-10-28-bauteile-vorabpruefung.md .superpowers/sdd/2026-10-28-bauteile/
 git commit -m "Bauteile Aufgabe 1: Vorab-Prüfung (Maße, Raster der Fertighäuser, Graphen, Proben Aufwerten im Koop, Gast-Vorschau, Bauen per Python, Trümmer, Kiste)"
 ```
 
@@ -243,15 +243,15 @@ git commit -m "Bauteile Aufgabe 1: Vorab-Prüfung (Maße, Raster der Fertighäus
 ### Aufgabe 2: Umzug Lager → Ash
 
 **Dateien:**
-- Neu: `Tools/lager_hausteile_kopie.sh`
-- Ändern: `Tools/check_vendor_migration.py:8-9` (`UltraDynamicSky` in `KNOWN_TOP`), optional Unterordner-Argument
+- Neu: `Tools/archiv-altes-ash/lager_hausteile_kopie.sh`
+- Ändern: `Tools/archiv-altes-ash/check_vendor_migration.py:8-9` (`UltraDynamicSky` in `KNOWN_TOP`), optional Unterordner-Argument
 - Ändern: `docs/reference/lager-lizenzen.md` (Zeile HouseForge_01), `docs/reference/vendor-migrationen.md` (neue Zeile)
 
 - [ ] **Schritt 1: Ash und Lager zu?** Ash nur nach Absprache schließen (ClaudeSlot, andere Chats per Nachricht). Ungespeichertes prüfen, dann `unreal.SystemLibrary.quit_editor()`.
 
 - [ ] **Schritt 2: Kopierskript (überschreibt nie)**
 
-`Tools/lager_hausteile_kopie.sh`:
+`Tools/archiv-altes-ash/lager_hausteile_kopie.sh`:
 
 ```bash
 #!/usr/bin/env bash
@@ -268,20 +268,20 @@ find "$A" -path "*/Viking_Village_Props" -prune -o -name "*.uasset" -print | wc 
 ```
 
 ```bash
-bash Tools/lager_hausteile_kopie.sh   # erwartet: 188 (Leser Lager-Umzug: ganze Ordner ohne Metal = 188 Dateien)
+bash Tools/archiv-altes-ash/lager_hausteile_kopie.sh   # erwartet: 188 (Leser Lager-Umzug: ganze Ordner ohne Metal = 188 Dateien)
 ```
 
 - [ ] **Schritt 3: Materialien prüfen (Ash zu, ohne Fenster)**
 
 ```bash
-MSYS2_ARG_CONV_EXCL="*" "/g/Unreal Engine/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "G:/Game/Ash/Ash.uproject" -run=pythonscript -script="G:/Game/Tools/scan_broken_mis.py HouseForge_01" -unattended -nullrhi 2>&1 | grep -a "ASH-MISCAN"
+MSYS2_ARG_CONV_EXCL="*" "/g/Unreal Engine/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe" "G:/Game/Ash/Ash.uproject" -run=pythonscript -script="G:/Game/Tools/archiv-altes-ash/scan_broken_mis.py HouseForge_01" -unattended -nullrhi 2>&1 | grep -a "ASH-MISCAN"
 ```
 
 Erwartet: in den Bauteil-Materialien 0 leere Textur-Plätze.
 
 - [ ] **Schritt 4: Ash öffnen, Abhängigkeiten prüfen**
 
-In `Tools/check_vendor_migration.py` `"UltraDynamicSky"` zu `KNOWN_TOP` (Z. 8-9) hinzufügen. Unterordner-Argument ergänzen, damit nicht 131 Nanite-Modelle auf einmal geladen werden:
+In `Tools/archiv-altes-ash/check_vendor_migration.py` `"UltraDynamicSky"` zu `KNOWN_TOP` (Z. 8-9) hinzufügen. Unterordner-Argument ergänzen, damit nicht 131 Nanite-Modelle auf einmal geladen werden:
 
 ```python
 SUB = sys.argv[2] if len(sys.argv) > 2 else ""   # Kapitel Bauen: nur /Game/Vendor/<Pack>/<SUB> laden (Speicher)
@@ -290,7 +290,7 @@ SUB = sys.argv[2] if len(sys.argv) > 2 else ""   # Kapitel Bauen: nur /Game/Vend
 und den Pfad der Asset-Liste auf `f"/Game/Vendor/{PACK}/{SUB}"` setzen. Dann je Ordner:
 
 ```bash
-for s in Meshes/Primitive Meshes/Wood Meshes/Stone; do "/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py "G:/Game/Tools/check_vendor_migration.py HouseForge_01 $s" --project Ash --timeout 60; done
+for s in Meshes/Primitive Meshes/Wood Meshes/Stone; do "/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/check_vendor_migration.py HouseForge_01 $s" --project Ash --timeout 60; done
 ```
 
 Erwartet je Lauf `ASH-MIGCHECK PASSED`. Zwischen den Läufen den Grafikspeicher prüfen.
@@ -304,7 +304,7 @@ Ein Kontrollbild von Holzwand, Stein-Wand und Primitiv-Dach in Ash (wie `sichtun
 `lager-lizenzen.md`: Zeile HouseForge_01 um „27./28.10. Primitiv/Holz/Stein nach Ash (188 Dateien, Kapitel Bauen)“ ergänzen. `vendor-migrationen.md`: neue Zeile mit Weg (robocopy ohne Überschreiben) und Prüfergebnis.
 
 ```bash
-git fetch && git reflog -3 && git add Tools/lager_hausteile_kopie.sh Tools/check_vendor_migration.py docs/reference/lager-lizenzen.md docs/reference/vendor-migrationen.md
+git fetch && git reflog -3 && git add Tools/archiv-altes-ash/lager_hausteile_kopie.sh Tools/archiv-altes-ash/check_vendor_migration.py docs/reference/lager-lizenzen.md docs/reference/vendor-migrationen.md
 git commit -m "Bauteile Aufgabe 2: House Forge Primitiv/Holz/Stein nach Ash (188 Dateien, Vendor), Prüfung je Ordner PASSED"
 ```
 
@@ -312,7 +312,7 @@ git commit -m "Bauteile Aufgabe 2: House Forge Primitiv/Holz/Stein nach Ash (188
 
 ### Aufgabe 3: Quelldatei `Tools/hausteile_plan.py` (ohne Editor) – **erledigt 28.10. in der Planung**
 
-**Dateien:** Neu `Tools/hausteile_plan.py` (Selbstprüfung `python Tools/hausteile_plan.py --pruefen` → `ASH-HAUSPLAN PASSED`). `Tools/build_items_plan.py` bleibt in dieser Aufgabe unverändert (Nachtrag N6).
+**Dateien:** Neu `Tools/hausteile_plan.py` (Selbstprüfung `python Tools/hausteile_plan.py --pruefen` → `ASH-HAUSPLAN PASSED`). `Tools/archiv-altes-ash/build_items_plan.py` bleibt in dieser Aufgabe unverändert (Nachtrag N6).
 
 **Schnittstellen (Liefert, alle späteren Aufgaben nutzen genau diese Namen):**
 - `STUFEN = ("Prim", "Holz", "Stein")`
@@ -356,7 +356,7 @@ Selbstprüfung erweitern: jede Form mit `dock` hat mindestens eine Zielform, die
 
 - [ ] **Schritt 2: Prüfung `klassen` zuerst schreiben**
 
-`Tools/check_hausteile.py` (Kopf mit Aufrufzeile, Muster `Tools/check_item_bps.py:15-52`), Teil `klassen` (ohne Play):
+`Tools/check_hausteile.py` (Kopf mit Aufrufzeile, Muster `Tools/archiv-altes-ash/check_item_bps.py:15-52`), Teil `klassen` (ohne Play):
 - jede Klasse `klasse(form)` existiert, Elternklasse = `ESRPG + ELTERN[eltern]`
 - Standardwert `SocketName` = `dock` (bei `None`: unverändert)
 - Komponenten über `SubobjectDataSubsystem`: `BuildCollision` (Lage und Ausdehnung ±0,6 laut `KOLLISION`), Stützpunkte laut `STUETZE`, Andockpunkte laut `ANDOCK` (Lage ±0,6, Gier ±0,5°, Tags)
@@ -373,7 +373,7 @@ Erwartet jetzt: FAILED (63 Klassen fehlen).
 
 - [ ] **Schritt 3: `Tools/setup_hausteile.py`**
 
-Muster `Tools/setup_building_meshes.py:43-80` (Kindklasse über `BlueprintFactory`, geerbte Komponenten über `get_object_for_blueprint`, Abbruch, wenn der Outer nicht das Kind ist) und `Tools/baum_setup.py:215,457` (neue Komponente über `add_new_subobject` und `rename_subobject`). Tags über `set_editor_property("component_tags", [...])` (`Tools/setup_water.py:127`). Je Form:
+Muster `Tools/archiv-altes-ash/setup_building_meshes.py:43-80` (Kindklasse über `BlueprintFactory`, geerbte Komponenten über `get_object_for_blueprint`, Abbruch, wenn der Outer nicht das Kind ist) und `Tools/archiv-altes-ash/baum_setup.py:215,457` (neue Komponente über `add_new_subobject` und `rename_subobject`). Tags über `set_editor_property("component_tags", [...])` (`Tools/archiv-altes-ash/setup_water.py:127`). Je Form:
 1. Klasse anlegen, falls sie fehlt (`/Game/Ash/Systems/Building/`, Name `BP_AshBuild_<Teil>`).
 2. Geerbte Komponenten im Kind anpassen: `StaticMesh` (Modell), `BuildCollision`, `SupportChecker*`, geerbte Andockpunkte (Lage, Drehung).
 3. Fehlende Andockpunkte als `SceneComponent` anlegen (Name `<Dock><n>`), Tags setzen.
@@ -406,7 +406,7 @@ git commit -m "Bauteile Aufgabe 4: 63 Klassen BP_AshBuild_<Teil> mit Andockpunkt
 ### Aufgabe 5: Symbole für 131 Gegenstände
 
 **Dateien:**
-- Keine neuen Werkzeuge: `Tools/render_icons.py` (rendert Modelle ohne Tabellenzeile als `Zeile=/Game/Pfad`)
+- Keine neuen Werkzeuge: `Tools/archiv-altes-ash/render_icons.py` (rendert Modelle ohne Tabellenzeile als `Zeile=/Game/Pfad`)
 
 - [ ] **Schritt 1: Aufrufliste erzeugen** (ohne Editor)
 
@@ -417,7 +417,7 @@ python -c "exec(open('Tools/hausteile_plan.py').read()); print(','.join(f'{gegen
 - [ ] **Schritt 2: Rendern in Stücken zu 30** (`L_AshTests` offen, nicht speichern; Grafikspeicher prüfen)
 
 ```bash
-"/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py "G:/Game/Tools/render_icons.py <30 Einträge aus der Liste>" --project Ash --timeout 900
+"/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/render_icons.py <30 Einträge aus der Liste>" --project Ash --timeout 900
 ```
 
 Erwartet: `/Game/Ash/UI/Icons/T_AshIcon_<Gegenstand>` je Teil, PNG in `Ash/Saved/Icons/`.
@@ -436,7 +436,7 @@ git commit -m "Bauteile Aufgabe 5: 131 Symbole der House-Forge-Bauteile"
 ### Aufgabe 6: Tabellen, Rezepte, Rückgabe, Sperrliste, Test-Kiste, Fenster-Gruppen, Englisch
 
 **Dateien:**
-- Ändern: `Tools/gen_build_items.py` (Schleifen über `hausteile_plan.teile()` statt `PARTS`/`STONE`), `Tools/ash_tables/apply_build_items.py` (dasselbe), `Tools/check_build_items.py` (dasselbe; Holz nur in `Workbench`), `Tools/check_build_refund.py` (Fälle aus `hausteile_plan`)
+- Ändern: `Tools/gen_build_items.py` (Schleifen über `hausteile_plan.teile()` statt `PARTS`/`STONE`), `Tools/ash_tables/apply_build_items.py` (dasselbe), `Tools/archiv-altes-ash/check_build_items.py` (dasselbe; Holz nur in `Workbench`), `Tools/archiv-altes-ash/check_build_refund.py` (Fälle aus `hausteile_plan`)
 - Neu: `Tools/ash_tables/apply_hausteile.py` (neue `DT_BuildingObjects`-Zeilen, Aufwertkosten-Zeilen in `DT_Blueprints`)
 - Ändern (nur anhängen): `Tools/ash_tables/ash_recipe_extra.csv`, `Tools/disabled_items.csv`, `Tools/ash_tables/ash_ui_strings.csv` (`grp_stairs`, `grp_small`), `Tools/sprache/woerterbuch.csv`
 - Ändern: `Tools/add_windows.mjs` (`GROUPS` Z. 1401, `GroupOf` Z. 2699)
@@ -446,7 +446,7 @@ git commit -m "Bauteile Aufgabe 5: 131 Symbole der House-Forge-Bauteile"
 - Verbraucht: alles aus Aufgabe 3, Klassen aus Aufgabe 4, Symbole aus Aufgabe 5
 - Liefert: je Teil Gegenstand, Bauzeile, Rezept, Aufwertkosten-Zeile; Rückgabe-Listen in `BP_BuildingComponent`
 
-- [ ] **Schritt 1: Prüfung `tabelle` zuerst schreiben** (`check_hausteile.py`, ohne Play, Muster `Tools/check_build_items.py:16-77`). Je `(form, stufe)`:
+- [ ] **Schritt 1: Prüfung `tabelle` zuerst schreiben** (`check_hausteile.py`, ohne Play, Muster `Tools/archiv-altes-ash/check_build_items.py:16-77`). Je `(form, stufe)`:
 - Gegenstand `gegenstand()` mit Tag `EasyRPG.Items.Building`, Handle Building → `bauzeile()`, `MaxStack` 20, `Weight` = `gewicht()` ±0,05, Symbol `T_AshIcon_<Gegenstand>`, Name = `name(form, stufe)`
 - Bauzeile mit `Class` = `klasse()`, `StaticMesh` = `modell()`, `CorrectMeshTransform` = `korrektur()` (nicht neutral), `MaxDurability` = `haltbarkeit()`, `DestructibleClass` laut Vorab (i), `BuildingBlueprint` leer, `Handles` Pickup → Gegenstand, `UpgradeObject` = `bauzeile(*naechste())` bzw. leer, `UpgradeBlueprint` = `aufwertzeile()` mit `RequiredItems` = `aufwertkosten()`
 - Rezept `rezept()` mit Ergebnis = Gegenstand, Kosten = `kosten()`, in Liste `liste(stufe)` (Primitiv nur `Character`, Holz und Stein nur `Workbench`; Stein nur über Beruf, also in keiner Liste)
@@ -464,12 +464,12 @@ Erwartet jetzt: FAILED.
 Nur über das vorhandene `rewrite()` (fremde Zeilen bleiben Byte für Byte). Das Bauplan-Rezept bleibt `Raus`. `ash_recipe_info.csv` schreibt danach nur noch `build_recipe_info.py`.
 
 ```bash
-python Tools/gen_build_items.py && python Tools/build_recipe_info.py && python Tools/build_recipe_info.py --pruefen && git diff --stat Tools/ash_tables/
+python Tools/gen_build_items.py && python Tools/archiv-altes-ash/build_recipe_info.py && python Tools/archiv-altes-ash/build_recipe_info.py --pruefen && git diff --stat Tools/ash_tables/
 ```
 
 Erwartet: nur Bauteil-Zeilen geändert oder neu, keine fremde Zeile.
 
-- [ ] **Schritt 3: Sperrliste** `Tools/disabled_items.csv`: je `GESPERRT` eine Zeile `RowName,Kapitel Bauen 27.10.: ersetzt durch House-Forge-Teile`. Danach das vorhandene Sperrlisten-Werkzeug (`node Tools/build_disable_payloads.mjs`, Prüfung `node Tools/check_disabled.mjs`; Aufrufzeile aus dem Kopf der Skripte, wie im Essen-Umzug Aufgabe 4).
+- [ ] **Schritt 3: Sperrliste** `Tools/disabled_items.csv`: je `GESPERRT` eine Zeile `RowName,Kapitel Bauen 27.10.: ersetzt durch House-Forge-Teile`. Danach das vorhandene Sperrlisten-Werkzeug (`node Tools/archiv-altes-ash/build_disable_payloads.mjs`, Prüfung `node Tools/archiv-altes-ash/check_disabled.mjs`; Aufrufzeile aus dem Kopf der Skripte, wie im Essen-Umzug Aufgabe 4).
 
 - [ ] **Schritt 4: `Tools/ash_tables/apply_hausteile.py`** (Editor offen, kein Play, keine ungespeicherten Tabellen):
 - `Table`-Klasse per `exec` aus `apply_slice.py`
@@ -497,9 +497,9 @@ export_tables.py                                   -> Tools/ash_tables/DT_*.csv/
 
 ```bash
 "/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py "G:/Game/Tools/check_hausteile.py tabelle" --project Ash --timeout 300
-bash Tools/run_check.sh Tools/check_build_items.py ASH-BUILDITEMSCHECK
-python Tools/check_recipe_info.py
-node Tools/check_disabled.mjs
+bash Tools/run_check.sh Tools/archiv-altes-ash/check_build_items.py ASH-BUILDITEMSCHECK
+python Tools/archiv-altes-ash/check_recipe_info.py
+node Tools/archiv-altes-ash/check_disabled.mjs
 ```
 
 Erwartet: alle PASSED, `check_recipe_info` ohne neue Fehler.
@@ -537,7 +537,7 @@ Erwartet: `Tools/sprache/offen.csv` ohne Bauteil-Namen. Editor-Neustart macht S7
 - [ ] **Schritt 9: Commit** (Tabellen-Binärdateien nur, wenn keine fremden ungespeicherten Änderungen darin; sonst S7even fragen, Lehre Kleidung)
 
 ```bash
-git fetch && git reflog -3 && git add Tools/gen_build_items.py Tools/ash_tables/apply_build_items.py Tools/ash_tables/apply_hausteile.py Tools/check_build_items.py Tools/check_build_refund.py Tools/check_hausteile.py Tools/ash_tables/*.csv Tools/ash_tables/*.json Tools/disabled_items.csv Tools/add_windows.mjs Tools/sprache/woerterbuch.csv Ash/Content/EasySurvivalRPG/Blueprints/DataTables/ Ash/Content/Ash/UI/
+git fetch && git reflog -3 && git add Tools/gen_build_items.py Tools/ash_tables/apply_build_items.py Tools/ash_tables/apply_hausteile.py Tools/archiv-altes-ash/check_build_items.py Tools/archiv-altes-ash/check_build_refund.py Tools/check_hausteile.py Tools/ash_tables/*.csv Tools/ash_tables/*.json Tools/disabled_items.csv Tools/add_windows.mjs Tools/sprache/woerterbuch.csv Ash/Content/EasySurvivalRPG/Blueprints/DataTables/ Ash/Content/Ash/UI/
 git commit -m "Bauteile Aufgabe 6: 131 Gegenstände, Bauzeilen, Rezepte (Primitiv aus der Hand, Holz/Stein Werkbank), Aufwerten Primitiv->Holz->Stein, Rückgabe, Sperrliste, Fenster-Gruppen Treppen/Kleinteile, Englisch; tabelle PASSED"
 ```
 
@@ -545,10 +545,10 @@ git commit -m "Bauteile Aufgabe 6: 131 Gegenstände, Bauzeilen, Rezepte (Primiti
 
 ### Aufgabe 7: `check_build_refund.py` und die alten Prüfungen nachziehen
 
-**Dateien:** Ändern `Tools/check_build_refund.py:19-21`, `Tools/check_building_meshes.py` (nur falls es modulare Zeilen prüft; heute nicht)
+**Dateien:** Ändern `Tools/archiv-altes-ash/check_build_refund.py:19-21`, `Tools/archiv-altes-ash/check_building_meshes.py` (nur falls es modulare Zeilen prüft; heute nicht)
 
 - [ ] **Schritt 1:** `CASES` aus `hausteile_plan` bauen: je Stufe Wand und Fundament mit `klasse()` statt der ESRPG-Klasse, Erwartung = `kosten()`.
-- [ ] **Schritt 2:** `bash Tools/run_check.sh Tools/check_build_refund.py ASH-BUILDREFUNDCHECK` → PASSED.
+- [ ] **Schritt 2:** `bash Tools/run_check.sh Tools/archiv-altes-ash/check_build_refund.py ASH-BUILDREFUNDCHECK` → PASSED.
 - [ ] **Schritt 3: Commit** `git commit -m "Bauteile Aufgabe 7: Rückgabe-Prüfung auf House-Forge-Klassen und alle drei Stufen"`
 
 ---
@@ -557,7 +557,7 @@ git commit -m "Bauteile Aufgabe 6: 131 Gegenstände, Bauzeilen, Rezepte (Primiti
 
 **Dateien:** Ändern `Tools/check_hausteile.py` (fünf Play-Teile)
 
-Gemeinsam: Muster `Tools/check_build_refund.py` (Spawn vor dem Play mit `BuildingObjectHandle`, `Built=True`, Tag `AshPruefHaus`; Slate-Takt in try/except; Spielzeit als Uhr wie `check_valley_save.py:239-247`). Raum Bauen auf `L_AshTests` (x 2000–6800, y 1300–3900, Rampe bei 5600/2600 meiden). Karte nie speichern, Actors am Ende entfernen.
+Gemeinsam: Muster `Tools/archiv-altes-ash/check_build_refund.py` (Spawn vor dem Play mit `BuildingObjectHandle`, `Built=True`, Tag `AshPruefHaus`; Slate-Takt in try/except; Spielzeit als Uhr wie `check_valley_save.py:239-247`). Raum Bauen auf `L_AshTests` (x 2000–6800, y 1300–3900, Rampe bei 5600/2600 meiden). Karte nie speichern, Actors am Ende entfernen.
 
 - [ ] **Schritt 1: Teil `setzen`** (1 Spieler): Drei Musterhäuser nebeneinander, dazu ein gemischtes:
   - je Stufe 2×1 Fundamente, vier Wände (davon ein Türrahmen mit Tür, eine Fensterwand mit Fenster oder Läden), Decke, Dach mit Dachende, Dachecke und Überstand, Pfeiler, Randleiste, Treppe mit Geländer

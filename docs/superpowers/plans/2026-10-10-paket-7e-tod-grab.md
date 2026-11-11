@@ -48,9 +48,9 @@
 - Höchstens **3 Play-Läufe mit 2 Spielern je Editor-Sitzung**, Lumen während der Prüfung aus. Prüfteile mit 1 Spieler, 2 Spieler nur für `boden`, `eigenbeschuss`, `netz` und die Vorab-Messung. Keine Play-Ketten bei ausgeschaltetem Bildschirm (Gedächtnis „Keine Nacht-Play-Ketten“).
 - Vor **jedem** Skriptlauf prüfen, dass kein Play läuft (`LevelEditorSubsystem.is_in_play_in_editor()`; jedes Skript bricht sonst ab) – Absturz 09.10.
 - Netz-Regeln: Actor-Tags kommen beim Mitspieler nicht an → keine Tags als Datenquelle. Anzeigen, die der Server auslöst, laufen als replizierter Wert mit Serverzeit (`GetServerWorldTimeSeconds`), die das Widget selbst liest; kein Funktionsaufruf auf einem einzelnen Rechner. Aus Python aufgerufene Server-/Multicast-Befehle kommen nie an → Prüfungen lösen Netzwege über Blueprint-Timer aus (`DebugHoldRevive`).
-- Vorhandene Widgets unter `/Game/Ash/UI/Windows/` (`WBP_AshDeathScreen`, `WBP_AshDeathMenu`, `WBP_AshDowned`, `WBP_AshMapView`) und `BFL_AshUI.GetCompassMarkers` werden nur **angebunden** (Funktionen neu geschrieben), nie neu gebaut. Nacharbeit an Interface-Funktionen nur über `Tools/add_tod_grab.mjs anzeige` (kein voller Lauf von `add_hud.mjs`/`add_windows.mjs`/`add_windows2.mjs`, `Tools/README-ui-skripte.md`).
+- Vorhandene Widgets unter `/Game/Ash/UI/Windows/` (`WBP_AshDeathScreen`, `WBP_AshDeathMenu`, `WBP_AshDowned`, `WBP_AshMapView`) und `BFL_AshUI.GetCompassMarkers` werden nur **angebunden** (Funktionen neu geschrieben), nie neu gebaut. Nacharbeit an Interface-Funktionen nur über `Tools/add_tod_grab.mjs anzeige` (kein voller Lauf von `add_hud.mjs`/`add_windows.mjs`/`add_windows2.mjs`, `Tools/archiv-altes-ash/README-ui-skripte.md`).
 - Keine sichtbaren ESRPG-Modelle (Grab bekommt ein eigenes Modell). Gegner nur nahe Spielern (die Prüfungen nutzen keine neuen Spawner).
-- DSL-Regeln (aus 7a): eigene Funktionen mit Rückgabe erst per `(bind x (CallFunction|…))`; eine Verzweigung ist die letzte Anweisung ihres Blocks; **nie einen Graphen mit `Parent:`-Knoten per DSL schreiben** – Überschreibungen sind vollständige Kopien des ESRPG-Originals ohne Eltern-Aufruf, mit Kopfkommentar „Kopie ESRPG … Stand V5 10.10.2026, bei Update abgleichen“; Ereignis-Graphen nie per DSL neu schreiben (Ereignis + Funktionsaufruf per `add_event`/`create_node`, Muster `wireInteract` in `Tools/add_paket6.mjs`). Werte aus reinen Knoten, die nach einem Setzen noch einmal gebraucht werden, über eine Variable führen (reine Knoten werden beim Gebrauch neu ausgewertet).
+- DSL-Regeln (aus 7a): eigene Funktionen mit Rückgabe erst per `(bind x (CallFunction|…))`; eine Verzweigung ist die letzte Anweisung ihres Blocks; **nie einen Graphen mit `Parent:`-Knoten per DSL schreiben** – Überschreibungen sind vollständige Kopien des ESRPG-Originals ohne Eltern-Aufruf, mit Kopfkommentar „Kopie ESRPG … Stand V5 10.10.2026, bei Update abgleichen“; Ereignis-Graphen nie per DSL neu schreiben (Ereignis + Funktionsaufruf per `add_event`/`create_node`, Muster `wireInteract` in `Tools/archiv-altes-ash/add_paket6.mjs`). Werte aus reinen Knoten, die nach einem Setzen noch einmal gebraucht werden, über eine Variable führen (reine Knoten werden beim Gebrauch neu ausgewertet).
 - Kein Kompilieren und keine Klassen-Standardwerte während Play; nie `set_editor_property` an Play-Actors (im Play nur `call_method`/Lesen); keine gebundene unreal-Funktion in einer Python-Variable halten; `unreal.Rotator` nur mit Schlüsselwörtern; Pfade in Python mit Vorwärts-Schrägstrichen; Heredocs ohne Doppel-Backslashes.
 - Neue Assets nur in vorhandenen, in Plan Teil 1 genannten Ordnern: `/Game/Ash/Core/BP_AshPlayerState`, `/Game/Ash/Items/BP_AshGrave`, `/Game/Ash/Systems/Combat/AC_AshDowned`. Keine CSV oder Notizen im Content-Ordner.
 - Texte nur als neue Zeilen in `Tools/ash_tables/ash_ui_strings.csv`, Import über `Tools/setup_ui_style.py` (nimmt die ganze Tabelle).
@@ -79,7 +79,7 @@
 - [ ] **Step 1: ESRPG-Graphen lesen (MCP, nur lesen)**
 
 Skill `unreal-engine-skills-for-claude-code:unreal-mcp` laden. Mit `.superpowers/sdd/2026-10-08-eigene-gegenstands-bps/dump_graphs.mjs` (Abzüge nach `.superpowers/sdd/2026-10-10-paket-7e-tod-grab/graphs/`) lesen und in eigenen Worten festhalten:
-- (a) `BP_AshGameMode` (`/Game/Ash/Core/BP_AshGameMode`): Klassen-Standardwerte `PlayerStateClass`, `PlayerControllerClass` (Python: `unreal.get_default_object(...).get_editor_property("player_state_class")`). Suche in `/Game/EasySurvivalRPG` nach Casts auf diese PlayerState-Klasse (`Tools/find_refs.mjs`). Entscheidung: `BP_AshPlayerState` als Kind dieser Klasse (erwartet) – oder, falls die Klasse `PlayerState` aus der Engine ist, als Kind von `/Script/Engine.PlayerState`.
+- (a) `BP_AshGameMode` (`/Game/Ash/Core/BP_AshGameMode`): Klassen-Standardwerte `PlayerStateClass`, `PlayerControllerClass` (Python: `unreal.get_default_object(...).get_editor_property("player_state_class")`). Suche in `/Game/EasySurvivalRPG` nach Casts auf diese PlayerState-Klasse (`Tools/archiv-altes-ash/find_refs.mjs`). Entscheidung: `BP_AshPlayerState` als Kind dieser Klasse (erwartet) – oder, falls die Klasse `PlayerState` aus der Engine ist, als Kind von `/Script/Engine.PlayerState`.
 - (b) `/Game/EasySurvivalRPG/Blueprints/Components/BP_PlayerManagerComponent`: `RespawnPlayerCharacter_Server`, `SpawnPlayerCharacter_Server`, `Death_Server`, `Death_Client`: Reihenfolge Spawn → Possess → `AddRespawnItems_BPI`; läuft `AddRespawnItems_BPI` nur beim Wiedereinstieg (nicht beim ersten Spawn); ist beim Aufruf `GetPlayerState` der neuen Figur schon gesetzt. Entscheidung: `AfterRespawnDelay` 0,0 (gesetzt) oder 0,2 s.
 - (c) Überschreibbarkeit in `BP_AshPlayerCharacter`: `BlueprintTools.list_overridable_functions` (oder Versuch `add_function_graph` mit geerbtem Namen in einer **ungespeicherten** Kopie `/Game/Ash/Dev/Spike/BP_SpikeChar`, Kind von `BP_AshPlayerCharacter`, danach löschen) für `ChangeHealth`, `MakeDeathLoot`, `AddRespawnItems_BPI`, `TryInteract`, `CheckCanInteract_BPI`, `GetInteractionText_BPI`.
 - (d) `/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Containers/Base/BP_LootContainer`: Name des Modell-Bauteils, Name des Behälter-Bauteils; zerstört es sich selbst, wenn es leer ist (wo); welcher Dispatcher am Behälter-Bauteil feuert bei Inhaltsänderung (erwartet `OnContainerUpdated` o. ä.); was `DestroyTime` startet; darf jeder Spieler öffnen. Typ der lokalen Variablen `LocalItems` in `BP_Character_Player.MakeDeathLoot` (erwartet Array von `STR_ItemData`) und Parametertyp von `AddRealItemsToContainer`.
@@ -91,7 +91,7 @@ Skill `unreal-engine-skills-for-claude-code:unreal-mcp` laden. Mit `.superpowers
 
 - [ ] **Step 2: Messung im Play (1 Lauf, 2 Spieler)**
 
-`Tools/spike_tod_grab.py` (Muster `Tools/check_tod_zweimal.py`: Karte prüfen, Slate-Tick, `PlayNumberOfClients` 2 setzen und zurück):
+`Tools/spike_tod_grab.py` (Muster `Tools/archiv-altes-ash/check_tod_zweimal.py`: Karte prüfen, Slate-Tick, `PlayNumberOfClients` 2 setzen und zurück):
 
 ```python
 # WEGWERF-PROBE Paket 7e (Plan 2026-10-10 Task 1). Misst: Eigenbeschuss heute, Kamerastrahl auf schlafende Figur, Release-Werte
@@ -592,7 +592,7 @@ Expected: `ASH-TODSETUP fertig: ['grab'], gespeichert ['BP_AshPlayerState', 'BP_
 
 - [ ] **Step 4: Logik `add_tod_grab.mjs` (Schritt `grab`)**
 
-Kopf (MCP-Verbindung, `call`, `writeFn`, `ensureVars`, `compile`) **wörtlich aus `Tools/add_combat.mjs` Z. 6–68** übernehmen (Präfix `ASH-TODGRAB` statt `ASH-COMBAT`), dazu `wireEvent` aus `Tools/add_paket6.mjs` (`wireInteract`, Z. 826–837; dort `TryInteract_BPI` durch den Ereignisnamen-Parameter ersetzen). Dann:
+Kopf (MCP-Verbindung, `call`, `writeFn`, `ensureVars`, `compile`) **wörtlich aus `Tools/archiv-altes-ash/add_combat.mjs` Z. 6–68** übernehmen (Präfix `ASH-TODGRAB` statt `ASH-COMBAT`), dazu `wireEvent` aus `Tools/archiv-altes-ash/add_paket6.mjs` (`wireInteract`, Z. 826–837; dort `TryInteract_BPI` durch den Ereignisnamen-Parameter ersetzen). Dann:
 
 ```js
 // Paket 7e Tod, Grab, Wiederbeleben (Plan docs/superpowers/plans/2026-10-10-paket-7e-tod-grab.md): Blueprint-Logik per DSL.
@@ -705,7 +705,7 @@ Expected: `ASH-TODGRAB BP_AshPlayerCharacter kompiliert`, keine Warnung „Paren
 - [ ] **Step 5: Prüfung laufen lassen – muss bestehen**
 
 Run: `bash Tools/run_check.sh "Tools/check_tod_grab.py grab" ASH-TODGRAB`
-Expected: alle Zeilen `ok`, `ASH-TODGRAB PASSED`. Danach Gegenprobe ESRPG-Tod unverändert: `bash Tools/run_check.sh Tools/check_tod_zweimal.py ASH-TOD2` → `ASH-TOD2 PASSED`.
+Expected: alle Zeilen `ok`, `ASH-TODGRAB PASSED`. Danach Gegenprobe ESRPG-Tod unverändert: `bash Tools/run_check.sh Tools/archiv-altes-ash/check_tod_zweimal.py ASH-TOD2` → `ASH-TOD2 PASSED`.
 
 - [ ] **Step 6: Commit**
 
@@ -722,7 +722,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 **Files:**
 - Modify: `Tools/setup_tod_grab.py` (Teil `aufwachen`), `Tools/add_tod_grab.mjs` (Schritt `aufwachen`), `Tools/check_tod_grab.py` (Teil `aufwachen`)
-- Modify: `Tools/add_paket6.mjs` (nur Kommentar über `StartSleep`: „ACHTUNG: Tools/add_tod_grab.mjs aufwachen schreibt StartSleep neu – nach einem Lauf dieses Skripts add_tod_grab.mjs aufwachen wieder ausführen“)
+- Modify: `Tools/archiv-altes-ash/add_paket6.mjs` (nur Kommentar über `StartSleep`: „ACHTUNG: Tools/add_tod_grab.mjs aufwachen schreibt StartSleep neu – nach einem Lauf dieses Skripts add_tod_grab.mjs aufwachen wieder ausführen“)
 - Modify (Editor): `BP_AshPlayerState`, `BP_AshPlayerCharacter`, `/Game/Ash/Systems/Survival/AC_AshFatigue` (`StartSleep`)
 
 **Interfaces:**
@@ -837,7 +837,7 @@ if (STEPS.includes("aufwachen")) {
     (Variables|Default|SetAshWakeKind 0)))`);
   await compile(PS);
 
-  // AC_AshFatigue.StartSleep (Original: Tools/add_paket6.mjs) + Aufwachpunkt merken
+  // AC_AshFatigue.StartSleep (Original: Tools/archiv-altes-ash/add_paket6.mjs) + Aufwachpunkt merken
   await writeFn(FATIGUE, "StartSleep", [["Bed", { class: "/Script/Engine.Actor" }], ["Quality", "float"]], `(fn StartSleep (Bed Quality)
   (Variables|Default|SetSleepQuality Quality)
   (Variables|Default|SetSleepBed Bed)
@@ -880,7 +880,7 @@ if (STEPS.includes("aufwachen")) {
 }
 ```
 
-In `Tools/add_paket6.mjs` über `writeFn(FATIGUE, "StartSleep"…` den ACHTUNG-Kommentar einfügen. Schritte von `add_tod_grab.mjs` laufen immer in der Reihenfolge `grab aufwachen boden eigenbeschuss anzeige` (spätere Schritte schreiben `NoteDeath`, `AshAfterRespawn` und `ChangeHealth` der früheren vollständig neu).
+In `Tools/archiv-altes-ash/add_paket6.mjs` über `writeFn(FATIGUE, "StartSleep"…` den ACHTUNG-Kommentar einfügen. Schritte von `add_tod_grab.mjs` laufen immer in der Reihenfolge `grab aufwachen boden eigenbeschuss anzeige` (spätere Schritte schreiben `NoteDeath`, `AshAfterRespawn` und `ChangeHealth` der früheren vollständig neu).
 
 Run: `MSYS_NO_PATHCONV=1 node Tools/add_tod_grab.mjs grab aufwachen`, danach `setup_tod_grab.py aufwachen` (speichert).
 
@@ -888,12 +888,12 @@ Run: `MSYS_NO_PATHCONV=1 node Tools/add_tod_grab.mjs grab aufwachen`, danach `se
 
 Run: `bash Tools/run_check.sh "Tools/check_tod_grab.py aufwachen" ASH-TODGRAB` → `PASSED`
 Run: `bash Tools/run_check.sh "Tools/check_tod_grab.py grab" ASH-TODGRAB` → `PASSED`
-Run (Schlafen unverändert): `bash Tools/run_check.sh Tools/check_sleep_fade.py ASH-SLEEPFADE` (Tag laut Skriptkopf) → `PASSED`
+Run (Schlafen unverändert): `bash Tools/run_check.sh Tools/archiv-altes-ash/check_sleep_fade.py ASH-SLEEPFADE` (Tag laut Skriptkopf) → `PASSED`
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add Tools/setup_tod_grab.py Tools/add_tod_grab.mjs Tools/check_tod_grab.py Tools/add_paket6.mjs Ash/Content/Ash/Core/BP_AshPlayerState.uasset Ash/Content/Ash/Characters/Player/BP_AshPlayerCharacter.uasset Ash/Content/Ash/Systems/Survival/AC_AshFatigue.uasset
+git add Tools/setup_tod_grab.py Tools/add_tod_grab.mjs Tools/check_tod_grab.py Tools/archiv-altes-ash/add_paket6.mjs Ash/Content/Ash/Core/BP_AshPlayerState.uasset Ash/Content/Ash/Characters/Player/BP_AshPlayerCharacter.uasset Ash/Content/Ash/Systems/Survival/AC_AshFatigue.uasset
 git commit -m "Paket 7e Task 3: Aufwachen am zuletzt benutzten Bett/Schlafrolle, sonst am Startpunkt (AshWakeKind/AshWakeLocation repliziert am PlayerState); check_tod_grab aufwachen PASSED
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
@@ -1247,9 +1247,9 @@ Run: `setup_tod_grab.py boden` (Köpfe inkl. `AshStartClientTick`), `MSYS_NO_PAT
 - [ ] **Step 4: Prüfungen – müssen bestehen**
 
 Run: `bash Tools/run_check.sh "Tools/check_tod_grab.py boden" ASH-TODGRAB` (Lauf 1 von 3 mit 2 Spielern) → `PASSED`
-Run (allein sofort Tod, Todesbildschirm unverändert): `bash Tools/run_check.sh Tools/check_tod_zweimal.py ASH-TOD2` → `PASSED`
+Run (allein sofort Tod, Todesbildschirm unverändert): `bash Tools/run_check.sh Tools/archiv-altes-ash/check_tod_zweimal.py ASH-TOD2` → `PASSED`
 Run: `bash Tools/run_check.sh "Tools/check_tod_grab.py grab" ASH-TODGRAB` → `PASSED`
-Run (Kampf-Weg über ChangeHealth): `bash Tools/run_check.sh Tools/check_combat.py ASH-COMBATCHECK` (Tag laut Skriptkopf) → `PASSED`
+Run (Kampf-Weg über ChangeHealth): `bash Tools/run_check.sh Tools/archiv-altes-ash/check_combat.py ASH-COMBATCHECK` (Tag laut Skriptkopf) → `PASSED`
 
 Dabei die Release-Werte der E-Taste im Ledger notieren (Vorabtest offen gelassen): ein echter E-Druck im Handtest zeigt, ob auch ohne `ClientTick` ein Ping kommt – für die Logik egal.
 
@@ -1318,7 +1318,7 @@ if (STEPS.includes("eigenbeschuss")) {
   ; Kopie ESRPG BP_Character_Base.ChangeHealth (Stand V5, 10.10.2026), bei ESRPG-Update abgleichen.
   ; Ash 7e: bei 0 Leben AshHealthZero statt Death (Koop: am Boden); Schaden von einem anderen Spieler zählt nicht (Spec: kein
   ; Eigenbeschuss). ponytail: Treffer-Zucken und Haltbarkeitsverlust der Ausrüstung bleiben (laufen vor ChangeHealth); bei Bedarf
-  ; in CheckBlocking (Tools/add_combat.mjs) abfangen.
+  ; in CheckBlocking (Tools/archiv-altes-ash/add_combat.mjs) abfangen.
   (bind friendly (and (< Value 0.0)
                       (and (Utilities|ClassIsChildOf (Utilities|GetClass InstigatedBy) "/Script/Engine.PlayerController")
                            (Utilities|Operators|NotEqual(!=) InstigatedBy (Pawn|GetController)))))
@@ -1360,7 +1360,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 **Files:**
 - Modify: `Tools/add_tod_grab.mjs` (Schritt `anzeige`), `Tools/check_tod_grab.py` (Teil `anzeige`), `Tools/ash_tables/ash_ui_strings.csv`
 - Modify (nur Kommentare „ACHTUNG: ab Paket 7e schreibt Tools/add_tod_grab.mjs anzeige diese Funktion neu – nach einem Lauf hier add_tod_grab.mjs anzeige wiederholen“): `Tools/add_windows2.mjs` (über `WBP_AshDowned`.`Watch` und `WBP_AshDeathScreen`.`Begin`/`Step`/`Cleanup`/`AddBlend`), `Tools/add_hud.mjs` (über `GetCompassMarkers`), `Tools/add_windows.mjs` (über `WBP_AshMapView` Grab-Teil von `Refresh`)
-- Modify: `Tools/README-ui-skripte.md` (Zeile „7 Tod/Grab (7e)“)
+- Modify: `Tools/archiv-altes-ash/README-ui-skripte.md` (Zeile „7 Tod/Grab (7e)“)
 - Modify (Editor): `WBP_AshDowned`, `WBP_AshDeathScreen`, `BFL_AshUI`, `WBP_AshMapView`
 
 **Interfaces:**
@@ -1446,7 +1446,7 @@ Run: `… ue_remote.py G:/Game/Tools/setup_ui_style.py --project Ash --timeout 3
 
 - [ ] **Step 3: Logik (`add_tod_grab.mjs` Schritt `anzeige`)**
 
-Die Hilfen `STYLE`, `V`, `SETTEXT`, `TXT`, `FMT`, `STR`, `ST`, `VISIF`, `CLAMP01`, `INT_S`, `MAX`, `FINDCOMP` und die Widget-Funktionsschreiber **wörtlich aus `Tools/add_windows2.mjs` (Z. 1–120)** übernehmen; `MARKER`/`MARK`, `VALID` und `CAT` aus `Tools/add_hud.mjs` (Z. 820–850). Neu im Kopf von `add_tod_grab.mjs` (Muster `Tools/add_message_expire.mjs` Z. 25–40, `Tools/add_sleep_fade.mjs` Z. 13):
+Die Hilfen `STYLE`, `V`, `SETTEXT`, `TXT`, `FMT`, `STR`, `ST`, `VISIF`, `CLAMP01`, `INT_S`, `MAX`, `FINDCOMP` und die Widget-Funktionsschreiber **wörtlich aus `Tools/add_windows2.mjs` (Z. 1–120)** übernehmen; `MARKER`/`MARK`, `VALID` und `CAT` aus `Tools/add_hud.mjs` (Z. 820–850). Neu im Kopf von `add_tod_grab.mjs` (Muster `Tools/archiv-altes-ash/add_message_expire.mjs` Z. 25–40, `Tools/archiv-altes-ash/add_sleep_fade.mjs` Z. 13):
 
 ```js
 const UMG = "UMGToolSet.UMGToolSet";
@@ -1589,7 +1589,7 @@ if (STEPS.includes("anzeige")) {
 
 `MAP_REFRESH_FN`, `DEATH_BEGIN_FN`, `DEATH_STEP_FN` sind die **vollständigen** Funktionstexte aus `add_windows.mjs`/`add_windows2.mjs` mit genau den in den Kommentaren genannten Ersetzungen (in `add_tod_grab.mjs` als Konstanten ausgeschrieben; dieselbe Ersetzung in der Quelldatei nachziehen, damit beide gleich sind). `FMT2(key, a, b)` = `FMT` mit zwei Platzhaltern (Muster `FMT` in `add_windows2.mjs`). In `Begin` entfällt `(bind pc (Game|AddComponentbyClass …PostProcessComponent…))` samt `PP`-Zweig nicht (Cleanup ruft `AddBlend 0` – bleibt gültig); nur `AddBlend` wechselt das Ziel.
 
-`Tools/README-ui-skripte.md`, Tabelle, neue Zeile nach 6:
+`Tools/archiv-altes-ash/README-ui-skripte.md`, Tabelle, neue Zeile nach 6:
 `| 7 Tod/Grab (Paket 7e) | setup_tod_grab.py | add_tod_grab.mjs anzeige (schreibt WBP_AshDowned.Watch, WBP_AshDeathScreen.Begin/Step/AddBlend/AshWakeTexts, BFL_AshUI.GetCompassMarkers/GetMyGrave, WBP_AshMapView.Refresh neu) | run_check.sh "Tools/check_tod_grab.py anzeige" ASH-TODGRAB |` und unter „Regeln“: „Nach einem vollen Lauf der Folge 2–6 immer `add_tod_grab.mjs anzeige` wiederholen.“
 
 Run: `MSYS_NO_PATHCONV=1 node Tools/add_tod_grab.mjs anzeige`; danach speichern: `setup_tod_grab.py anzeige` mit Teil
@@ -1605,12 +1605,12 @@ if "anzeige" in PARTS:
 Run: `bash Tools/run_check.sh "Tools/check_tod_grab.py anzeige" ASH-TODGRAB` → `PASSED`
 Run: `bash Tools/run_check.sh Tools/check_windows2.py ASH-WINDOWS2` → `PASSED` (Am-Boden „ohne Zustand nie sichtbar“ bleibt grün, weil `Watch` ohne `bDowned` versteckt)
 Run: `bash Tools/run_check.sh Tools/check_hud.py ASH-HUD` und `bash Tools/run_check.sh Tools/check_windows.py ASH-WINDOWS` → `PASSED`
-Run: `bash Tools/run_check.sh Tools/check_tod_zweimal.py ASH-TOD2` → `PASSED`
+Run: `bash Tools/run_check.sh Tools/archiv-altes-ash/check_tod_zweimal.py ASH-TOD2` → `PASSED`
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add Tools/add_tod_grab.mjs Tools/setup_tod_grab.py Tools/check_tod_grab.py Tools/ash_tables/ash_ui_strings.csv Tools/add_windows2.mjs Tools/add_hud.mjs Tools/add_windows.mjs Tools/README-ui-skripte.md Ash/Content/Ash/UI/Windows/WBP_AshDowned.uasset Ash/Content/Ash/UI/Windows/WBP_AshDeathScreen.uasset Ash/Content/Ash/UI/Windows/WBP_AshMapView.uasset Ash/Content/Ash/Core/BFL_AshUI.uasset Ash/Content/Ash/Core/Localization/ST_Ash_UI.uasset
+git add Tools/add_tod_grab.mjs Tools/setup_tod_grab.py Tools/check_tod_grab.py Tools/ash_tables/ash_ui_strings.csv Tools/add_windows2.mjs Tools/add_hud.mjs Tools/add_windows.mjs Tools/archiv-altes-ash/README-ui-skripte.md Ash/Content/Ash/UI/Windows/WBP_AshDowned.uasset Ash/Content/Ash/UI/Windows/WBP_AshDeathScreen.uasset Ash/Content/Ash/UI/Windows/WBP_AshMapView.uasset Ash/Content/Ash/Core/BFL_AshUI.uasset Ash/Content/Ash/Core/Localization/ST_Ash_UI.uasset
 git commit -m "Paket 7e Task 6: Anzeigen lesen replizierte Werte – Am-Boden aus AC_AshDowned (Serverzeit), Grab-Marke aus BP_AshPlayerState statt Actor-Tags, Todesbildschirm nennt den echten Aufwachpunkt, Entsättigung an der Kamera; check_tod_grab anzeige PASSED
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
@@ -1623,7 +1623,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 **Files:**
 - Modify: `Tools/check_tod_grab.py` (Teil `netz`)
 - Modify: `docs/reference/esrpg-lehren.md` §7 „Tod“, `docs/anleitungen/editor-einstellungen.md`
-- Modify: Abnahme-Seite (Artifact `JymP8Q1RJRocW6vEQ9q8et`, Builder `Tools/build_abnahme.py`) – neuer Block „Tod, Grab, Wiederbeleben“
+- Modify: Abnahme-Seite (Artifact `JymP8Q1RJRocW6vEQ9q8et`, Builder `Tools/archiv-altes-ash/build_abnahme.py`) – neuer Block „Tod, Grab, Wiederbeleben“
 
 **Interfaces:**
 - Consumes: alles aus Task 2–6.
@@ -1698,7 +1698,7 @@ Expected: alle `PASSED`.
 
 - [ ] **Step 3: Handtest-Block auf der Abnahme-Seite**
 
-In `Tools/build_abnahme.py` Block „Tod, Grab, Wiederbeleben“ mit Urteils-Knöpfen je Punkt (Muster der vorhandenen Blöcke; Bilder als data-URI):
+In `Tools/archiv-altes-ash/build_abnahme.py` Block „Tod, Grab, Wiederbeleben“ mit Urteils-Knöpfen je Punkt (Muster der vorhandenen Blöcke; Bilder als data-URI):
 1. Allein sterben (Kampfecke, Bandit): Todesbildschirm, „GEFALLEN“, Bild entsättigt, Aufwachen nach 13 s ohne Klick.
 2. Grab am Todesort: Jutesack sichtbar, Fenster „Grab“ zeigt Inventar + Schnellleiste, „Alles nehmen“, danach verschwindet der Sack und die Marke.
 3. Ausrüstung (Leinenhemd) nach dem Tod noch angezogen.
@@ -1707,7 +1707,7 @@ In `Tools/build_abnahme.py` Block „Tod, Grab, Wiederbeleben“ mit Urteils-Kn�
 6. Zu zweit: Schwerthieb auf den Freund → kein Schaden.
 7. Zu zweit: zweimal sterben ohne Grab zu leeren → zwei Säcke, Marke auf dem neueren; Freund öffnet dein Grab.
 8. Annahmen 1–10 aus dem Kopf dieses Plans: je „passt / ändern“.
-Dann `python Tools/build_abnahme.py` und die Seite neu veröffentlichen (gleiche Adresse), Link an S7even.
+Dann `python Tools/archiv-altes-ash/build_abnahme.py` und die Seite neu veröffentlichen (gleiche Adresse), Link an S7even.
 
 - [ ] **Step 4: Doku**
 
@@ -1717,7 +1717,7 @@ Dann `python Tools/build_abnahme.py` und die Seite neu veröffentlichen (gleiche
 - [ ] **Step 5: Abschluss-Commit**
 
 ```bash
-git add Tools/check_tod_grab.py Tools/build_abnahme.py docs/reference/esrpg-lehren.md docs/anleitungen/editor-einstellungen.md .superpowers/sdd/2026-10-10-paket-7e-tod-grab/progress.md
+git add Tools/check_tod_grab.py Tools/archiv-altes-ash/build_abnahme.py docs/reference/esrpg-lehren.md docs/anleitungen/editor-einstellungen.md .superpowers/sdd/2026-10-10-paket-7e-tod-grab/progress.md
 git commit -m "Paket 7e Task 7: Netzprüfung 300 m (Grab-Marke beim Gast), Gesamtprüfung, Handtest-Block, Doku
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"

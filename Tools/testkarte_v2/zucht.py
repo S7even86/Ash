@@ -1,5 +1,5 @@
 # Testkarte V2 (Tier-Kapitel, Regel „Testkarte mitziehen“; seit 02.11. ein Stall, S7even: der Holzstall): ein Stall auf der östlichen Tierwiese, Gehege 39 × 60 m am Ende der Oststraße, je Art ein Paar, Trog, Zaunring und Tor, Schild und Prüfpunkt V2_zucht_P.
-# Die Spielregel lässt höchstens 40 m von der Stallmitte bis zum Zaun zu (MissGehege in Tools/add_wolf.mjs): Ecke hier 35,8 m. Zaunfelder sind 3 m lang, darum 39 statt 40 m.
+# Die Spielregel lässt höchstens 40 m von der Stallmitte bis zum Zaun zu (MissGehege in Tools/archiv-altes-ash/add_wolf.mjs): Ecke hier 35,8 m. Zaunfelder sind 3 m lang, darum 39 statt 40 m.
 # Vor dem Tor steht zusätzlich ein Trog außerhalb (V2_Trog_Aussen) als Gegenprobe. Dazu eine Kiste mit Futter, Stall, Zäunen, Tor und Trögen zum eigenen Bauen.
 # Ersetzt beim erneuten Lauf nur Ordner V2/Neu/Zucht und räumt Sammelgut aus V2/Neu/Rohstoffe aus der Gehegefläche. Aufruf im Editor: Tools/ue_remote.py G:/Game/Tools/testkarte_v2/zucht.py   → Log ASH-ZUCHTKARTE
 import unreal

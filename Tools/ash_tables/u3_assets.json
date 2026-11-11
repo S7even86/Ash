@@ -2240,7 +2240,7 @@
   "Tool_Mallet": [
    "/Game/EasySurvivalRPG/Blueprints/PhysicalMaterials/PM_Wood"
   ],
-  "Tool_MetalHatchet": [
+  "Tool_StoneHatchet": [
    "/Game/EasySurvivalRPG/Blueprints/PhysicalMaterials/PM_Rock"
   ],
   "Usable_Bookofknowledge": [

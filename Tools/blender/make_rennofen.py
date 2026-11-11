@@ -1,7 +1,7 @@
 # Blender (Hintergrund): Schacht des Schmelzofens als Rennofen für Ash (Kapitel 16, S7even 29.10.: „wir tauschen beides aus“, Esse gestrichen).
 # Hoher Lehmschacht, 175 cm, unten 92 cm breit, oben 52 cm, leicht beulig; oben offen (Gicht, Ø 32 cm, 55 cm tief), vorn (−Y) ein Bogen
 # zum Abstechen der Schlacke (32 breit, Scheitel 40 hoch), seitlich (+X) das Düsenloch mit schräg nach unten zeigendem Tonrohr für den Blasebalg.
-# Steinsockel, Schlacke und Holzkohle setzt Tools/build_rennofen.py in Ash aus fertigen Modellen (wie beim Köhlermeiler).
+# Steinsockel, Schlacke und Holzkohle setzt Tools/archiv-altes-ash/build_rennofen.py in Ash aus fertigen Modellen (wie beim Köhlermeiler).
 # Pivot unten Mitte. Materialslots: M_Lehm, M_Russ (Innenseiten der Öffnungen). UVs: Würfelprojektion, 1 Kachel = 100 cm.
 # Export: Tools/blender/out/SM_AshFurnace_Schacht.fbx (Meter, +Z oben). In Ash liegt −Y auf +Y: build_rennofen.py dreht um 180°.
 # Aufruf: "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python Tools/blender/make_rennofen.py

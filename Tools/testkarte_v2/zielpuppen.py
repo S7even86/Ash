@@ -1,4 +1,4 @@
-# Testkarte V2 (29.10., Regel „Testkarte mitziehen“): Zielattrappen BP_AshTrainingDummy (Tools/setup_trainingdummy.py, add_trainingdummy.mjs).
+# Testkarte V2 (29.10., Regel „Testkarte mitziehen“): Zielattrappen BP_AshTrainingDummy (Tools/archiv-altes-ash/setup_trainingdummy.py, add_trainingdummy.mjs).
 # Schießbahn (S7even 29.10.: „tausche die selbstgebauten Zielscheiben gegen die Puppen aus, wieder unterschiedliche Längen und einen
 # Startpunkt, dass man weiß, wo 0 m ist“): Startbalken quer über die Bahn bei x −40 m mit Schild „0 m · Start“, Puppen bei 5, 10, 15, 20,
 # 25 und 30 m in drei versetzten Spuren (keine verdeckt die nächste), Blick zum Schützen, je ein Entfernungsschild; die alten Scheiben

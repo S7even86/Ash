@@ -11,8 +11,8 @@ GASP-Weiche) → Ausgang. In der Jess-Schicht greift ESRPGs Haltungs-Schicht nur
 und Zielen. Volle Paket-Aktionen laufen im Kanal `StateSlot` (in der Jess-Schicht vor der Haltungs-Schicht), die Rolle im
 `DefaultSlot` des Paket-ABP, Treffer-Reaktionen in `AshOberkoerper`.
 
-**Tech Stack:** UE 5.8 Editor-Python (`Tools/bewegung_setup.py`), Unreal MCP/DSL (`Tools/bewegung_abp.mjs`), Play-Prüfungen
-`Tools/run_check.sh` + `Tools/check_gasp_bewegung.py`.
+**Tech Stack:** UE 5.8 Editor-Python (`Tools/bewegung_setup.py`), Unreal MCP/DSL (`Tools/archiv-altes-ash/bewegung_abp.mjs`), Play-Prüfungen
+`Tools/run_check.sh` + `Tools/archiv-altes-ash/check_gasp_bewegung.py`.
 
 **Spec:** [2026-10-12-ash-figur-animation-design.md](../../archiv/vor-umps/superpowers/specs/2026-10-12-ash-figur-animation-design.md)
 
@@ -36,7 +36,7 @@ und Zielen. Volle Paket-Aktionen laufen im Kanal `StateSlot` (in der Jess-Schich
 
 ### Task 1: Jess-Schicht `ABP_AshJessSchicht`
 
-**Files:** Modify `Tools/bewegung_abp.mjs` (Teil `schicht`), `Tools/bewegung_setup.py` (Teil `schicht_kopie`)
+**Files:** Modify `Tools/archiv-altes-ash/bewegung_abp.mjs` (Teil `schicht`), `Tools/bewegung_setup.py` (Teil `schicht_kopie`)
 
 **Interfaces:** Produces `/Game/Ash/Characters/Animations/Bewegung/ABP_AshJessSchicht` mit Input Pose als Quelle von `GASPPose`;
 `AshFindPuppet` setzt `AshUseStanceLayer = IsMontagePlaying und AshHaltung == 3`, `AshHaltung` wie bisher.
@@ -50,7 +50,7 @@ und Zielen. Volle Paket-Aktionen laufen im Kanal `StateSlot` (in der Jess-Schich
 
 ### Task 2: Haupt-ABP `ABP_AshFigur`
 
-**Files:** `Tools/bewegung_setup.py` (Teile `figur_kopie`, `figur_pruefen`), `Tools/bewegung_abp.mjs` (Teil `figur`)
+**Files:** `Tools/bewegung_setup.py` (Teile `figur_kopie`, `figur_pruefen`), `Tools/archiv-altes-ash/bewegung_abp.mjs` (Teil `figur`)
 
 **Interfaces:** Consumes `ABP_AshJessSchicht`. Produces `Bewegung/ABP_AshFigur`: Kette Paket → `AshOberkoerper`-Kanal
 (LayeredBoneBlend ab `spine_01`, Raumdrehung im Modell-Raum) → Linked Anim Graph Jess-Schicht (Tag `AshJessSchicht`, Eingang
@@ -64,7 +64,7 @@ verbunden) → Ausgang. `AshUpdate` liest `AshHaltung` aus der Jess-Schicht (`Ge
 
 ### Task 3: Figur umschalten, Prüfungen nachziehen
 
-**Files:** `Tools/bewegung_setup.py` (Teil `umschalten`), `Tools/check_gasp_bewegung.py`
+**Files:** `Tools/bewegung_setup.py` (Teil `umschalten`), `Tools/archiv-altes-ash/check_gasp_bewegung.py`
 
 - [ ] Step 1: `check_gasp_bewegung.py`: `BEW`-Prüfung in `setup()` erwartet Körper-ABP `ABP_AshFigur_C` und verknüpfte
   `ABP_AshJessSchicht` (Tag `AshJessSchicht`); Werte (`AshHaltung`, `AshHasItem`, `Stance`, `IsSwimming`) über Hilfsfunktion
@@ -75,7 +75,7 @@ verbunden) → Ausgang. `AshUpdate` liest `AshHaltung` aus der Jess-Schicht (`Ge
 
 ### Task 4: Aktionen auf Paket-Animationen
 
-**Files:** `Tools/bewegung_setup.py` (Teile `aktionen`, `aktionen_pruefen`, `marken`), `Tools/check_gasp_bewegung.py` (Teil `kombo_bew`, `treffer_bew`)
+**Files:** `Tools/bewegung_setup.py` (Teile `aktionen`, `aktionen_pruefen`, `marken`), `Tools/archiv-altes-ash/check_gasp_bewegung.py` (Teil `kombo_bew`, `treffer_bew`)
 
 Zuordnung (Zeile → Animation `MH/<Name>_MH`, Kanal):
 `Attack_Common_A1–3` → `AS_BH_Attack_01–03_Seq`, `Attack_Sword_A1–3` + `Attack_Torch_A1` → `AS_1H_Attack_01–03_Seq`,

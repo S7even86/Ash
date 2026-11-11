@@ -1,6 +1,6 @@
 # Blender (Hintergrund): Kuppel des Köhlermeilers für Ash (Kapitel 16, S7even 29.10.: Konzeptblatt „Perspektive/Vorne/Oben/Seite“, Lehmkuppel).
 # Nur die Lehmkuppel, 260 cm breit, 120 cm hoch, leicht beulig, mit Bogenöffnung vorn (−Y, 48 breit, Scheitel 76 hoch, 50 tief),
-# vier Zuglöchern am Fuß (16 × 18 cm) und Rauchloch oben (kein Erdring: dessen Seitenflächen wurden in Ash schwarz). Die Steine setzt Tools/build_koehlermeiler.py in Ash
+# vier Zuglöchern am Fuß (16 × 18 cm) und Rauchloch oben (kein Erdring: dessen Seitenflächen wurden in Ash schwarz). Die Steine setzt Tools/archiv-altes-ash/build_koehlermeiler.py in Ash
 # aus fertigen Steinmodellen (S7even 29.10.: Steine aus einfachen Kugeln wirkten zu grob).
 # Pivot unten Mitte, Vorderseite -Y. Materialslots: M_Lehm, M_Russ (Innenseiten der Öffnungen).
 # UVs: Würfelprojektion, 1 Kachel = 100 cm. Export: Tools/blender/out/SM_AshCharcoalKiln_Kuppel.fbx (Meter, +Z oben).

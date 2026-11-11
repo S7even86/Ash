@@ -173,4 +173,4 @@ if changed_usables:
     usables.commit()
 if changed_items:
     items.commit()
-print("ASH apply_meshes fertig – danach: Tools/export_tables.py, Handtest Griff/Drehung, Prüfung --check")
+print("ASH apply_meshes fertig – danach: Tools/archiv-altes-ash/export_tables.py, Handtest Griff/Drehung, Prüfung --check")

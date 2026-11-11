@@ -4,7 +4,7 @@
 
 **Goal:** Das Wetter kommt nicht mehr frei gewürfelt, sondern in Abfolgen je Jahreszeit und Tageszeit, mit neuem Zustand „bewölkt“, Regen in Stärken (Niesel- bis Starkregen), neuem Wurf nach dem Durchschlafen und einem 60-Minuten-Spieltag.
 
-**Architecture:** Alles im vorhandenen `BP_AshWeatherManager` (Server-autoritativ, repliziert). Die Tabellen sind flache Float-Listen am Manager (Blueprints kennen keine 2D-Listen): Übergänge `[Jahreszeit][von][nach]`, Tageszeit-Faktoren `[Zeitabschnitt][nach]`. Neue/umgeschriebene Funktionen kommen aus einem eigenen Bau-Skript `Tools/add_weather_control.mjs` (überschreibt einige Funktionen älterer Skripte – dort mit ACHTUNG-Hinweis, wie schon bei `add_sleep_fade.mjs`); Stellwerte in den vorhandenen `setup_*.py`-Skripten.
+**Architecture:** Alles im vorhandenen `BP_AshWeatherManager` (Server-autoritativ, repliziert). Die Tabellen sind flache Float-Listen am Manager (Blueprints kennen keine 2D-Listen): Übergänge `[Jahreszeit][von][nach]`, Tageszeit-Faktoren `[Zeitabschnitt][nach]`. Neue/umgeschriebene Funktionen kommen aus einem eigenen Bau-Skript `Tools/archiv-altes-ash/add_weather_control.mjs` (überschreibt einige Funktionen älterer Skripte – dort mit ACHTUNG-Hinweis, wie schon bei `add_sleep_fade.mjs`); Stellwerte in den vorhandenen `setup_*.py`-Skripten.
 
 **Tech Stack:** Unreal Engine 5.8.3, Blueprint-DSL über Epic Unreal MCP (`write_graph_dsl`), Engine-Python über `Tools/ue_remote.py`, Prüfungen mit `Tools/run_check.sh`.
 
@@ -36,11 +36,11 @@
 
 **Files:**
 - Modify: `Tools/ash_tables/DT_AshGameplayTags.csv` (Zeile `Ash.Weather.Overcast`)
-- Modify: `Tools/setup_paket6.py:62-79` (Listen auf 4 Einträge, `DayLengthMinutes` 60)
-- Modify: `Tools/setup_fog.py` (`WeatherGroundFog` 4 Einträge)
-- Modify: `Tools/setup_weather_fx.py` (`WeatherPrecip` 4 Einträge)
-- Create: `Tools/setup_weather_control.py` (neue Variablen-Werte: Übergänge, Tageszeit-Faktoren, Regenstärke; speichert den Manager)
-- Create: `Tools/check_weather_control.py` (Prüfung, wächst in Aufgabe 2–4)
+- Modify: `Tools/archiv-altes-ash/setup_paket6.py:62-79` (Listen auf 4 Einträge, `DayLengthMinutes` 60)
+- Modify: `Tools/archiv-altes-ash/setup_fog.py` (`WeatherGroundFog` 4 Einträge)
+- Modify: `Tools/archiv-altes-ash/setup_weather_fx.py` (`WeatherPrecip` 4 Einträge)
+- Create: `Tools/archiv-altes-ash/setup_weather_control.py` (neue Variablen-Werte: Übergänge, Tageszeit-Faktoren, Regenstärke; speichert den Manager)
+- Create: `Tools/archiv-altes-ash/check_weather_control.py` (Prüfung, wächst in Aufgabe 2–4)
 
 **Interfaces:**
 - Produces (Manager-Variablen, Kategorie `Ash|Tuning`): `WeatherTransitions: float[]` (Länge 4 Jahreszeiten × N × N, Index `(s*N + von)*N + nach`), `WeatherTimeFactors: float[]` (4 Abschnitte × N, Index `abschnitt*N + nach`; Abschnitte 0 Nacht, 1 Morgen, 2 Tag, 3 Abend), `MorningStartHour=5`, `DayStartHour=10`, `EveningStartHour=17` (Nacht ab `NightStartHour`=22), `RainStrengthMin=0.2`, `RainStrengthMax=1.0`, `DrizzleBelow=0.4`, `HeavyAbove=0.75`, `DrizzleName="Nieselregen"`, `HeavyName="Starkregen"`; Zustand `PrecipStrength: float` (repliziert, Standard 1,0).
@@ -48,11 +48,11 @@
 
 - [ ] **Step 1: Prüfung schreiben (Teil „Daten“)**
 
-`Tools/check_weather_control.py` – läuft ohne Play, liest den Manager-Standard:
+`Tools/archiv-altes-ash/check_weather_control.py` – läuft ohne Play, liest den Manager-Standard:
 
 ```python
 # Prüfung Wetter Schritt 1 (03.10.2026, Plan docs/superpowers/plans/2026-10-03-wetter-schritt-1.md).
-# Aufruf: Tools/run_check.sh Tools/check_weather_control.py ASH-WCTRLCHECK   (Editor offen, kein Play)
+# Aufruf: Tools/run_check.sh Tools/archiv-altes-ash/check_weather_control.py ASH-WCTRLCHECK   (Editor offen, kein Play)
 import unreal
 
 TAG = "ASH-WCTRLCHECK"
@@ -108,7 +108,7 @@ print(f"{TAG} {'PASSED' if not errs else 'FAILED'} ({len(errs)} Fehler)")
 
 - [ ] **Step 2: Prüfung laufen lassen – muss scheitern**
 
-Run: `Tools/run_check.sh Tools/check_weather_control.py ASH-WCTRLCHECK`
+Run: `Tools/run_check.sh Tools/archiv-altes-ash/check_weather_control.py ASH-WCTRLCHECK`
 Expected: `FAILED` mit „Zustände [... 3 Einträge]“, „Variable WeatherTransitions fehlt“, „DayLengthMinutes 40.0“.
 
 - [ ] **Step 3: Tag und Listen ergänzen**
@@ -119,7 +119,7 @@ Expected: `FAILED` mit „Zustände [... 3 Einträge]“, „Variable WeatherTra
 Ash.Weather.Overcast,Ash.Weather.Overcast,"Wetter: bewölkt (Temperatur −2, Wetter Schritt 1)"
 ```
 
-`Tools/setup_paket6.py` – im Block `BP_AshWeatherManager`:
+`Tools/archiv-altes-ash/setup_paket6.py` – im Block `BP_AshWeatherManager`:
 
 ```python
         "DayLengthMinutes": 60.0,      # ein Spieltag in Minuten Echtzeit (03.10.: 40 → 60, Fragerunde Wetter B2)
@@ -134,15 +134,15 @@ Ash.Weather.Overcast,Ash.Weather.Overcast,"Wetter: bewölkt (Temperatur −2, We
         "WeatherNames": ["klar", "Nebel", "Regen", "bewölkt"],
 ```
 
-`Tools/setup_fog.py`: `"WeatherGroundFog": [0.0, 1.0, 0.1, 0.0],` · `Tools/setup_weather_fx.py`: `"WeatherPrecip": [0.0, 0.0, 1.0, 0.0],`
+`Tools/archiv-altes-ash/setup_fog.py`: `"WeatherGroundFog": [0.0, 1.0, 0.1, 0.0],` · `Tools/archiv-altes-ash/setup_weather_fx.py`: `"WeatherPrecip": [0.0, 0.0, 1.0, 0.0],`
 
-- [ ] **Step 4: `Tools/setup_weather_control.py` schreiben**
+- [ ] **Step 4: `Tools/archiv-altes-ash/setup_weather_control.py` schreiben**
 
 ```python
 # Wetter Schritt 1 (03.10.2026): Stellwerte für Abfolgen je Jahreszeit, Tageszeit-Faktoren und Regenstärke am
-# BP_AshWeatherManager. Variablen legt Tools/add_weather_control.mjs an – erst das, dann dieses Skript.
+# BP_AshWeatherManager. Variablen legt Tools/archiv-altes-ash/add_weather_control.mjs an – erst das, dann dieses Skript.
 # Plätze der Zustände: 0 klar, 1 Nebel, 2 Regen, 3 bewölkt. Werte sind Gewichte (müssen nicht 1 ergeben).
-# Aufruf: Tools/ue_remote.py G:/Game/Tools/setup_weather_control.py --timeout 120   (Editor offen, kein Play)
+# Aufruf: Tools/ue_remote.py G:/Game/Tools/archiv-altes-ash/setup_weather_control.py --timeout 120   (Editor offen, kein Play)
 import unreal
 
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -184,7 +184,7 @@ for k, v in VALUES.items():
     except Exception:
         missing.append(k)
 if missing:
-    raise RuntimeError(f"ASH-WCTRL: Variablen fehlen {missing} – erst MSYS_NO_PATHCONV=1 node Tools/add_weather_control.mjs")
+    raise RuntimeError(f"ASH-WCTRL: Variablen fehlen {missing} – erst MSYS_NO_PATHCONV=1 node Tools/archiv-altes-ash/add_weather_control.mjs")
 unreal.BlueprintEditorLibrary.compile_blueprint(bp)
 bp.modify()
 print("ASH-WCTRL gespeichert", unreal.EditorAssetLibrary.save_loaded_asset(bp, only_if_is_dirty=False))
@@ -192,23 +192,23 @@ print("ASH-WCTRL gespeichert", unreal.EditorAssetLibrary.save_loaded_asset(bp, o
 
 - [ ] **Step 5: Ausführen** (Variablen legt Task 2 an – deshalb hier erst Tag + Listen; `setup_weather_control.py` folgt in Task 2 Step 4)
 
-Run: `Tools/ue_remote.py G:/Game/Tools/create_ash_tags.py` · `Tools/ue_remote.py G:/Game/Tools/setup_paket6.py --timeout 300` · `Tools/ue_remote.py G:/Game/Tools/setup_fog.py` · `Tools/ue_remote.py G:/Game/Tools/setup_weather_fx.py`
+Run: `Tools/ue_remote.py G:/Game/Tools/archiv-altes-ash/create_ash_tags.py` · `Tools/ue_remote.py G:/Game/Tools/archiv-altes-ash/setup_paket6.py --timeout 300` · `Tools/ue_remote.py G:/Game/Tools/archiv-altes-ash/setup_fog.py` · `Tools/ue_remote.py G:/Game/Tools/archiv-altes-ash/setup_weather_fx.py`
 Expected: Tag `Ash.Weather.Overcast` vorhanden; Prüfung meldet jetzt nur noch fehlende neue Variablen.
 Hinweis: `setup_paket6.py` berührt Karten-Actors (Himmels-Treiber) – danach `get_dirty_map_packages()` prüfen und gleiche Werte speichern (Lehre 02.10.).
 
 - [ ] **Step 6: Commit** (Prüfung noch rot wegen fehlender Variablen – Task 2 macht sie grün)
 
 ```bash
-git add Tools/ash_tables/DT_AshGameplayTags.csv Tools/setup_paket6.py Tools/setup_fog.py Tools/setup_weather_fx.py Tools/setup_weather_control.py Tools/check_weather_control.py Ash/Content/Ash/Core/DT_AshGameplayTags.uasset Ash/Content/Ash/Systems/Weather
+git add Tools/ash_tables/DT_AshGameplayTags.csv Tools/archiv-altes-ash/setup_paket6.py Tools/archiv-altes-ash/setup_fog.py Tools/archiv-altes-ash/setup_weather_fx.py Tools/archiv-altes-ash/setup_weather_control.py Tools/archiv-altes-ash/check_weather_control.py Ash/Content/Ash/Core/DT_AshGameplayTags.uasset Ash/Content/Ash/Systems/Weather
 git commit -m "Wetter Schritt 1: Zustand bewoelkt, Listen auf 4, Spieltag 60 Min, Tabellen-Werte"
 ```
 
 ### Task 2: Abfolgen – Übergänge je Jahreszeit und Tageszeit
 
 **Files:**
-- Create: `Tools/add_weather_control.mjs` (Variablen + Funktionen `TimeBucket`, `TransitionWeight`, `PickNextWeather`)
-- Modify: `Tools/add_paket6.mjs` (ACHTUNG-Hinweis bei `PickNextWeather`)
-- Modify: `Tools/check_weather_control.py` (Teil „Abfolgen“ in Play)
+- Create: `Tools/archiv-altes-ash/add_weather_control.mjs` (Variablen + Funktionen `TimeBucket`, `TransitionWeight`, `PickNextWeather`)
+- Modify: `Tools/archiv-altes-ash/add_paket6.mjs` (ACHTUNG-Hinweis bei `PickNextWeather`)
+- Modify: `Tools/archiv-altes-ash/check_weather_control.py` (Teil „Abfolgen“ in Play)
 
 **Interfaces:**
 - Consumes: Variablen aus Task 1.
@@ -305,19 +305,19 @@ else:
 
 - [ ] **Step 2: Prüfung laufen lassen – muss scheitern**
 
-Run: `Tools/run_check.sh Tools/check_weather_control.py ASH-WCTRLCHECK`
+Run: `Tools/run_check.sh Tools/archiv-altes-ash/check_weather_control.py ASH-WCTRLCHECK`
 Expected: `FAILED` – Variablen fehlen (Daten-Teil), Play startet nicht.
 
-- [ ] **Step 3: `Tools/add_weather_control.mjs` schreiben**
+- [ ] **Step 3: `Tools/archiv-altes-ash/add_weather_control.mjs` schreiben**
 
-Kopf und Hilfsfunktionen (`rpc`, `call`, `graphNames`, `ensureFn`, `writeFn`, `ensureVars`, `compile`) wörtlich aus `Tools/add_paket6.mjs` Zeilen 1–100 übernehmen (gleiche Session-Logik). Dann:
+Kopf und Hilfsfunktionen (`rpc`, `call`, `graphNames`, `ensureFn`, `writeFn`, `ensureVars`, `compile`) wörtlich aus `Tools/archiv-altes-ash/add_paket6.mjs` Zeilen 1–100 übernehmen (gleiche Session-Logik). Dann:
 
 ```js
 // Wetter Schritt 1 (03.10.2026, Plan docs/superpowers/plans/2026-10-03-wetter-schritt-1.md): Abfolgen je Jahreszeit und
 // Tageszeit, Regenstärke, Neuwurf nach dem Schlafen. Überschreibt Funktionen aus add_paket6.mjs (PickNextWeather,
 // SetWeather, GetTemperatureModifier, GetFormattedVariables_BPI, LoadData_BPI), add_fog.mjs (UpdateVisuals),
 // add_weather_fx.mjs (GetClockText) und add_sleep_fade.mjs (FinishSkipNight) – nach einem erneuten Lauf jener Skripte
-// dieses wieder ausführen. Ablauf: dieses Skript → Tools/setup_weather_control.py → Tools/check_weather_control.py.
+// dieses wieder ausführen. Ablauf: dieses Skript → Tools/archiv-altes-ash/setup_weather_control.py → Tools/check_weather_control.py.
 const MANAGER = "/Game/Ash/Systems/Weather/BP_AshWeatherManager.BP_AshWeatherManager";
 const T = n => `(Variables|Ash|Tuning|Get${n})`;
 const V = n => `(Variables|Default|Get${n})`;
@@ -370,37 +370,37 @@ await compile(MANAGER);
 console.log("ASH-WCTRL Abfolgen geschrieben");
 ```
 
-In `Tools/add_paket6.mjs` über `writeFn(MANAGER, "PickNextWeather", ...)` einfügen:
-`// ACHTUNG: Tools/add_weather_control.mjs schreibt PickNextWeather (Abfolgen je Jahreszeit/Tageszeit) neu – nach einem erneuten Lauf dieses Skripts add_weather_control.mjs wieder ausführen.`
+In `Tools/archiv-altes-ash/add_paket6.mjs` über `writeFn(MANAGER, "PickNextWeather", ...)` einfügen:
+`// ACHTUNG: Tools/archiv-altes-ash/add_weather_control.mjs schreibt PickNextWeather (Abfolgen je Jahreszeit/Tageszeit) neu – nach einem erneuten Lauf dieses Skripts add_weather_control.mjs wieder ausführen.`
 
 - [ ] **Step 4: Ausführen**
 
-Run: `MSYS_NO_PATHCONV=1 node Tools/add_weather_control.mjs` · `Tools/ue_remote.py G:/Game/Tools/setup_weather_control.py --timeout 120`
+Run: `MSYS_NO_PATHCONV=1 node Tools/archiv-altes-ash/add_weather_control.mjs` · `Tools/ue_remote.py G:/Game/Tools/archiv-altes-ash/setup_weather_control.py --timeout 120`
 Expected: „ASH-WCTRL Abfolgen geschrieben“, „ASH-WCTRL gespeichert True“.
 
 - [ ] **Step 5: Prüfung grün**
 
-Run: `Tools/run_check.sh Tools/check_weather_control.py ASH-WCTRLCHECK`
+Run: `Tools/run_check.sh Tools/archiv-altes-ash/check_weather_control.py ASH-WCTRLCHECK`
 Expected: `PASSED`; Ausgabe z. B. „von klar: {'Clear': ~150, 'Fog': ~15, 'Overcast': ~135}“, „Nebel aus klar: 7 Uhr ~40×, 13 Uhr ~8×“.
 
 - [ ] **Step 6: Rückfall-Prüfungen**
 
-Run: `Tools/run_check.sh Tools/check_weather.py ASH-WEATHERCHECK` · `Tools/run_check.sh Tools/check_fog.py ASH-FOGCHECK` · `Tools/run_check.sh Tools/check_weather_fx.py ASH-WFXCHECK`
+Run: `Tools/run_check.sh Tools/archiv-altes-ash/check_weather.py ASH-WEATHERCHECK` · `Tools/run_check.sh Tools/archiv-altes-ash/check_fog.py ASH-FOGCHECK` · `Tools/run_check.sh Tools/archiv-altes-ash/check_weather_fx.py ASH-WFXCHECK`
 Expected: alle `PASSED` (Uhr-Prüfung liest `DayLengthMinutes`, gilt also für 60).
 
 - [ ] **Step 7: Commit**
 
 ```bash
-git add Tools/add_weather_control.mjs Tools/add_paket6.mjs Tools/check_weather_control.py Ash/Content/Ash/Systems/Weather/BP_AshWeatherManager.uasset
+git add Tools/archiv-altes-ash/add_weather_control.mjs Tools/archiv-altes-ash/add_paket6.mjs Tools/archiv-altes-ash/check_weather_control.py Ash/Content/Ash/Systems/Weather/BP_AshWeatherManager.uasset
 git commit -m "Wetter Schritt 1: Abfolgen je Jahreszeit und Tageszeit (PickNextWeather)"
 ```
 
 ### Task 3: Regenstärke 0–1
 
 **Files:**
-- Modify: `Tools/add_weather_control.mjs` (Funktionen `RollPrecipStrength`, `GetPrecipFactor`, `SetRainStrength`; neu geschrieben: `PickNextWeather`-Schluss, `SetWeather`, `GetTemperatureModifier`, `UpdateVisuals`, `GetClockText`, `GetFormattedVariables_BPI`, `LoadData_BPI`)
-- Modify: `Tools/add_fog.mjs`, `Tools/add_weather_fx.mjs`, `Tools/add_paket6.mjs` (ACHTUNG-Hinweise an den überschriebenen Funktionen)
-- Modify: `Tools/check_weather_control.py` (Teil „Regenstärke“)
+- Modify: `Tools/archiv-altes-ash/add_weather_control.mjs` (Funktionen `RollPrecipStrength`, `GetPrecipFactor`, `SetRainStrength`; neu geschrieben: `PickNextWeather`-Schluss, `SetWeather`, `GetTemperatureModifier`, `UpdateVisuals`, `GetClockText`, `GetFormattedVariables_BPI`, `LoadData_BPI`)
+- Modify: `Tools/archiv-altes-ash/add_fog.mjs`, `Tools/archiv-altes-ash/add_weather_fx.mjs`, `Tools/archiv-altes-ash/add_paket6.mjs` (ACHTUNG-Hinweise an den überschriebenen Funktionen)
+- Modify: `Tools/archiv-altes-ash/check_weather_control.py` (Teil „Regenstärke“)
 
 **Interfaces:**
 - Consumes: `PickNextWeather` (Task 2), `PrecipStrength`, `RainStrengthMin/Max`, `DrizzleBelow`, `HeavyAbove`, `DrizzleName`, `HeavyName`.
@@ -461,7 +461,7 @@ def strength_visible():
 
 - [ ] **Step 2: Prüfung laufen lassen – muss scheitern**
 
-Run: `Tools/run_check.sh Tools/check_weather_control.py ASH-WCTRLCHECK`
+Run: `Tools/run_check.sh Tools/archiv-altes-ash/check_weather_control.py ASH-WCTRLCHECK`
 Expected: `FAILED` – „Regenstärke nicht zufällig …“, „SetRainStrength“ unbekannt, Anzeige ohne „Nieselregen“.
 
 - [ ] **Step 3: Funktionen in `add_weather_control.mjs` ergänzen**
@@ -506,10 +506,10 @@ await writeFn(MANAGER, "GetTemperatureModifier", [["Modifier", "float", "out"]],
              (select night ${T("NightTempMod")} 0.0))))`);
 ```
 
-`UpdateVisuals`: den Code aus `Tools/add_fog.mjs:184-210` wörtlich übernehmen und nur die zwei Niederschlags-Ziele ändern:
+`UpdateVisuals`: den Code aus `Tools/archiv-altes-ash/add_fog.mjs:184-210` wörtlich übernehmen und nur die zwei Niederschlags-Ziele ändern:
 `:Target (select snowing 0.0 (CallFunction|GetPrecipFactor))` (Regen) und `:Target (select snowing (CallFunction|GetPrecipFactor) 0.0)` (Schnee).
 
-`GetClockText`: den Code aus `Tools/add_weather_fx.mjs:214-226` übernehmen; `WNAME` wird:
+`GetClockText`: den Code aus `Tools/archiv-altes-ash/add_weather_fx.mjs:214-226` übernehmen; `WNAME` wird:
 
 ```js
 const RAINNAME = `(select (< ${V("PrecipStrength")} ${T("DrizzleBelow")}) ${T("DrizzleName")}
@@ -518,7 +518,7 @@ const RAINNAME = `(select (< ${V("PrecipStrength")} ${T("DrizzleBelow")}) ${T("D
 const WNAME = `(select snowing ${T("SnowName")} (select (> ${PRECIP} 0.0) ${RAINNAME} ${BASENAME}))`;
 ```
 
-`GetFormattedVariables_BPI` / `LoadData_BPI`: Code aus `Tools/add_paket6.mjs:385-414` übernehmen, je eine Zeile ergänzen:
+`GetFormattedVariables_BPI` / `LoadData_BPI`: Code aus `Tools/archiv-altes-ash/add_paket6.mjs:385-414` übernehmen, je eine Zeile ergänzen:
 `(Utilities|Array|Add (Variables|Default|GetSaveVars) (SaveLibrary|Conversions|Float|FormatFloatVariabletoString "PrecipStrength" ${V("PrecipStrength")}))` und beim Laden
 `(bind (okStrength strength) (SaveLibrary|Conversions|Float|GetFormattedVariableFloatValue vars "PrecipStrength"))` · `(Variables|Default|SetPrecipStrength (select okStrength strength 1.0))`.
 
@@ -526,7 +526,7 @@ ACHTUNG-Hinweise in `add_fog.mjs` (über `UpdateVisuals`), `add_weather_fx.mjs` 
 
 - [ ] **Step 4: Ausführen und Prüfung grün**
 
-Run: `MSYS_NO_PATHCONV=1 node Tools/add_weather_control.mjs` · `Tools/ue_remote.py G:/Game/Tools/setup_weather_control.py` · `Tools/run_check.sh Tools/check_weather_control.py ASH-WCTRLCHECK`
+Run: `MSYS_NO_PATHCONV=1 node Tools/archiv-altes-ash/add_weather_control.mjs` · `Tools/ue_remote.py G:/Game/Tools/archiv-altes-ash/setup_weather_control.py` · `Tools/run_check.sh Tools/archiv-altes-ash/check_weather_control.py ASH-WCTRLCHECK`
 Expected: `PASSED`; „Regenstärken: ~45 Würfe, min ~0.2 max ~1.0“, beide Fenster „… – Nieselregen“.
 
 - [ ] **Step 5: Rückfall-Prüfungen** – `check_weather.py`, `check_weather_fx.py`, `check_fog.py`, `check_survival.py` (Feuer im Regen), `check_camp_fire.py` → alle `PASSED`.
@@ -534,16 +534,16 @@ Expected: `PASSED`; „Regenstärken: ~45 Würfe, min ~0.2 max ~1.0“, beide Fe
 - [ ] **Step 6: Commit**
 
 ```bash
-git add Tools/add_weather_control.mjs Tools/add_fog.mjs Tools/add_weather_fx.mjs Tools/add_paket6.mjs Tools/check_weather_control.py Ash/Content/Ash/Systems/Weather/BP_AshWeatherManager.uasset
+git add Tools/archiv-altes-ash/add_weather_control.mjs Tools/archiv-altes-ash/add_fog.mjs Tools/archiv-altes-ash/add_weather_fx.mjs Tools/archiv-altes-ash/add_paket6.mjs Tools/archiv-altes-ash/check_weather_control.py Ash/Content/Ash/Systems/Weather/BP_AshWeatherManager.uasset
 git commit -m "Wetter Schritt 1: Regenstaerke (Niesel- bis Starkregen), Anzeige, Temperatur, Speichern"
 ```
 
 ### Task 4: Neues Wetter nach dem Durchschlafen
 
 **Files:**
-- Modify: `Tools/add_weather_control.mjs` (`FinishSkipNight` der GameState neu, mit Wetter-Wurf)
-- Modify: `Tools/add_sleep_fade.mjs` (ACHTUNG-Hinweis bei `FinishSkipNight`)
-- Modify: `Tools/check_weather_control.py` (Teil „Schlafen“)
+- Modify: `Tools/archiv-altes-ash/add_weather_control.mjs` (`FinishSkipNight` der GameState neu, mit Wetter-Wurf)
+- Modify: `Tools/archiv-altes-ash/add_sleep_fade.mjs` (ACHTUNG-Hinweis bei `FinishSkipNight`)
+- Modify: `Tools/archiv-altes-ash/check_weather_control.py` (Teil „Schlafen“)
 
 **Interfaces:**
 - Consumes: `PickNextWeather` (Task 2/3), `SkipToMorning`, `WakePlayer` (bestehend).
@@ -595,17 +595,17 @@ await writeFn(GAMESTATE, "FinishSkipNight", [], `(fn FinishSkipNight ()
 await compile(GAMESTATE);
 ```
 
-ACHTUNG-Hinweis in `Tools/add_sleep_fade.mjs` über `writeFn(GAMESTATE, "FinishSkipNight", ...)`.
+ACHTUNG-Hinweis in `Tools/archiv-altes-ash/add_sleep_fade.mjs` über `writeFn(GAMESTATE, "FinishSkipNight", ...)`.
 
 - [ ] **Step 4: Ausführen, Prüfung grün**
 
-Run: `MSYS_NO_PATHCONV=1 node Tools/add_weather_control.mjs` · Speichern GameState (`Tools/setup_sleep_fade.py` speichert ihn mit) · `Tools/run_check.sh Tools/check_weather_control.py ASH-WCTRLCHECK`
-Expected: `PASSED`. Rückfall: `Tools/run_check.sh Tools/check_survival.py ASH-SURVIVALCHECK` (Schlafen) `PASSED`.
+Run: `MSYS_NO_PATHCONV=1 node Tools/archiv-altes-ash/add_weather_control.mjs` · Speichern GameState (`Tools/archiv-altes-ash/setup_sleep_fade.py` speichert ihn mit) · `Tools/run_check.sh Tools/archiv-altes-ash/check_weather_control.py ASH-WCTRLCHECK`
+Expected: `PASSED`. Rückfall: `Tools/run_check.sh Tools/archiv-altes-ash/check_survival.py ASH-SURVIVALCHECK` (Schlafen) `PASSED`.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add Tools/add_weather_control.mjs Tools/add_sleep_fade.mjs Tools/check_weather_control.py Ash/Content/Ash/Core/BP_AshGameState.uasset
+git add Tools/archiv-altes-ash/add_weather_control.mjs Tools/archiv-altes-ash/add_sleep_fade.mjs Tools/archiv-altes-ash/check_weather_control.py Ash/Content/Ash/Core/BP_AshGameState.uasset
 git commit -m "Wetter Schritt 1: nach dem Durchschlafen neues Wetter"
 ```
 
@@ -613,7 +613,7 @@ git commit -m "Wetter Schritt 1: nach dem Durchschlafen neues Wetter"
 
 **Files:**
 - Modify: `docs/analysis/2026-10-01-offene-punkte.md`, `docs/tests/week-06-checkliste.md` (Prüfungs-Tabelle + Handtest-Punkte), Testseite „Ash Testlauf Nachtrag“ (neue Gruppe „Wetter Schritt 1“)
-- Run: `Tools/export_tables.py`
+- Run: `Tools/archiv-altes-ash/export_tables.py`
 
 - [ ] **Step 1: Alle Prüfungen**
 
@@ -625,7 +625,7 @@ Expected: alle `PASSED`.
 - [ ] **Step 3: Tabellen exportieren, Doku, Commit**
 
 ```bash
-"/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py G:/Game/Tools/export_tables.py
+"/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py G:/Game/Tools/archiv-altes-ash/export_tables.py
 git add Tools/ash_tables docs/analysis/2026-10-01-offene-punkte.md docs/tests/week-06-checkliste.md
 git commit -m "Wetter Schritt 1 abgeschlossen: Pruefungen, Handtest-Punkte, Tabellen-Export"
 ```

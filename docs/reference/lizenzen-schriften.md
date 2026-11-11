@@ -1,6 +1,6 @@
 # Schrift-Lizenzen (Interface „Hexer-Grundriss“)
 
-Stand: 07.10.2026 · erzeugt von `Tools/fetch_ui_fonts.py` (nicht von Hand ändern, Skript neu laufen lassen) · Bezug: Plan Paket 13 Task 1, HUD-Vorgabe §3
+Stand: 07.10.2026 · erzeugt von `Tools/archiv-altes-ash/fetch_ui_fonts.py` (nicht von Hand ändern, Skript neu laufen lassen) · Bezug: Plan Paket 13 Task 1, HUD-Vorgabe §3
 
 Der Editor importiert genau diese vier statischen Dateien (eine je Schnitt):
 

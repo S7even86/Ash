@@ -20,13 +20,13 @@ Narben, Tätowierungen, Sommersprossen, Alter und Schmutz als Stufen im Figur-Fe
 - Prüfung: `check_figur.py rpc` – Zwei-Spieler-Play (Listen Server + Client), Client ändert Wahl, Server-Figur folgt (Abgleich über `Wahl` am Server-Actor). Commit.
 
 ### Aufgabe 1 – Material `M_AshFaceBaked` mit Ash-Schicht
-1. `Tools/figur_material.py` (Muster `kleidung_setup.py` Aufgabe 2): Kopie von Epics `M_skin_unified_baked` nach `Figur/Material/M_AshFaceBaked`; Break/Make-Material-Attributes-Kette; Parameter: Texturen `AshFreckles`, `AshTattoo`, `AshScar`, `AshDirt` (TC_Masks, Standard schwarz = aus), Skalare `AshFrecklesStrength`, `AshTattooStrength`, `AshScarStrength`, `AshDirtStrength`, `AshAgeWrinkles` (0–1), Vektor `AshTattooColor`. Wirkungen wie im Entwurf (Lerp auf BaseColor, Rauheit, Normal-Zumischung der Falten-Deltas).
+1. `Tools/archiv-altes-ash/figur_material.py` (Muster `kleidung_setup.py` Aufgabe 2): Kopie von Epics `M_skin_unified_baked` nach `Figur/Material/M_AshFaceBaked`; Break/Make-Material-Attributes-Kette; Parameter: Texturen `AshFreckles`, `AshTattoo`, `AshScar`, `AshDirt` (TC_Masks, Standard schwarz = aus), Skalare `AshFrecklesStrength`, `AshTattooStrength`, `AshScarStrength`, `AshDirtStrength`, `AshAgeWrinkles` (0–1), Vektor `AshTattooColor`. Wirkungen wie im Entwurf (Lerp auf BaseColor, Rauheit, Normal-Zumischung der Falten-Deltas).
 2. Je Kopf eine Instanz `MI_AshFace_K<n>` (Kind von `M_AshFaceBaked`, Texturen vom Kopf-Bake `T_Head_LOD1_*` + Falten `T_Face_Normal_Animated_WM1–3`); `Anwenden` setzt sie auf `head_LOD1/3/57` statt Epics `MI_Face_Skin_Baked_LOD1` (Hautton-Multiplikator bleibt).
 3. Körper: `M_AshSkinBaked` bekommt `AshDirt` + `AshDirtStrength` (gleiche Knoten, Körper-UV 1002).
 - Prüfung: `figur_material.py --check` (Parameter vorhanden, Instanzen kompilieren), Bildprobe im Play mit `AshDirtStrength 1` auf Gesicht und Körper. Commit.
 
 ### Aufgabe 2 – Masken-Bilder
-1. `Tools/figur_masken.py` (PIL, ohne Editor): aus Epics `T_region_face_*`/`T_region_noises` (vorher per `export_geometry`? nein: Texturen per `unreal.TextureExporterTGA` exportieren, Teil `export`) Schmutz-Masken `T_AshDirt_Face`, `T_AshDirt_Body`; Narben `T_AshScar_Braue`, `_Wange`, `_Lippe` (R = Farbe, G = Normalstörung); Tätowierungen `T_AshTattoo_Stirn`, `_Wange`, `_Hals` (RGBA). 2048², Graustufen/RGBA, Import als TC_Masks, kein sRGB (Teil `import`).
+1. `Tools/archiv-altes-ash/figur_masken.py` (PIL, ohne Editor): aus Epics `T_region_face_*`/`T_region_noises` (vorher per `export_geometry`? nein: Texturen per `unreal.TextureExporterTGA` exportieren, Teil `export`) Schmutz-Masken `T_AshDirt_Face`, `T_AshDirt_Body`; Narben `T_AshScar_Braue`, `_Wange`, `_Lippe` (R = Farbe, G = Normalstörung); Tätowierungen `T_AshTattoo_Stirn`, `_Wange`, `_Hals` (RGBA). 2048², Graustufen/RGBA, Import als TC_Masks, kein sRGB (Teil `import`).
 2. Sommersprossen: Epics `T_Freckles_001` (Leicht) und `T_Freckles_003` (Stark) direkt referenzieren (Plugin-Pfad in der Tabelle).
 - Prüfung: Bildbogen Gesicht mit jeder Maske einzeln bei Stärke 1. Commit (Masken im Figur-Ordner).
 

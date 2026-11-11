@@ -13,7 +13,7 @@ Eine neue Hauptkarte nach dem Taldesign vom 03.10. (Flusstal Variante A), gebaut
 | Name | Neue Karte `/Game/Ash/World/Maps/L_AshValley` (World Partition). Alte Karte → `/Game/Ash/Dev/Maps/L_AshValley_MGE` (Archiv, Dev wird nicht ausgeliefert). `EditorStartupMap`/`GameDefaultMap` bleiben unverändert gültig |
 | Übernahme | System kopieren (Himmel/Wetter `BP_AshDVS` + `BP_AshSkyDriver_DVS`, Spielmodus `BP_AshGameMode` in den World Settings, Nachbearbeitung, Wind, Navigation, RVT-Volumen – auf 2 km angepasst). Startbereich-Ressourcen und Banditenlager **neu** an den Plan-Plätzen. Testkisten/Kadaver nicht |
 | Fluss | Optik sofort (Water-Plugin `WaterBodyRiver` entlang der Rinne); Schwimmen/Tauchen/Trinken aus dem Wasser-Plan (`docs/archiv/vor-umps/superpowers/plans/2026-10-03-flusstal-wasser-material.md`, andere Sitzung) später |
-| Material | Brushify `MI_Landscape_2041`; zusätzlich Layer **Acker** und **Feldweg** und Wetter-Funktion `MF_SnowandRain` (`Tools/setup_weather_ground.py`), zuerst im Lager getestet |
+| Material | Brushify `MI_Landscape_2041`; zusätzlich Layer **Acker** und **Feldweg** und Wetter-Funktion `MF_SnowandRain` (`Tools/archiv-altes-ash/setup_weather_ground.py`), zuerst im Lager getestet |
 | Gefahr | Fluss = Grenze: Osten (Dorf, Höfe, Felder, Südostwald) tagsüber ruhig; Westen = Wildnis (Banditen, Kreaturen, Siedlung, Ruine). **Nachts streifen Wölfe aus dem Südostwald bis an die Höfe** |
 | Start | Kurz vor dem Dorf an der Straße (ca. 350 m), Blick auf Wassermühle und Dorf; anfangs Ruhe |
 
@@ -36,12 +36,12 @@ Koordinaten in UE-Metern, Landschaft zentriert auf (0, 0): **+X = Norden, +Y = O
 | 12 | Teich | −71 | −482 | Westwald |
 | – | Südostwald (Wölfe) | −650 | 643 | Wald |
 
-- **Fluss:** S-Kurve von Nord nach Süd, ca. 10–15 m breit, Rinne ca. 2,5 m tief; Eintritt Nord bei Y ≈ −143, Austritt Süd bei Y ≈ 304. Kontrollpunkte im Skript (`Tools/make_valley_heightmap.py`).
+- **Fluss:** S-Kurve von Nord nach Süd, ca. 10–15 m breit, Rinne ca. 2,5 m tief; Eintritt Nord bei Y ≈ −143, Austritt Süd bei Y ≈ 304. Kontrollpunkte im Skript (`Tools/archiv-altes-ash/make_valley_heightmap.py`).
 - **Straße:** von Süden (Rand, Y ≈ 857) nach Norden zum Dorf, östlich am Fluss vorbei; Pfad von der Brücke nach Westen zu den Feldern West; Pfad vom Steg zum Banditenlager.
 - **Höhen (Vorschlag):** Talboden ≈ 0 m, Hänge zum Rand, Berge 150–300 m. Spielbereich: X −950 … 836, Y −821 … 829.
 
 ## 4. Aufteilung
-**Claude (Skripte, ohne Massen-Laden im offenen Editor – Lehre vom Absturz 04.10.):** Heightmap + Vorschaubild; alte Karte archivieren, neue anlegen (Landschaft per Python, sonst Import-Anleitung für S7even); Systeme übernehmen + Blocking Volumes; Fluss-Optik; Startbereich; Banditenlager (Brushify-Palisade/-Zelte, `Tools/build_bandit_camp.py` angepasst, TargetPoints `Bandit_Nah_1..3`, `Bandit_Bogen_1..2`, `Bandit_Anfuehrer`); Material-Erweiterung (Lager zuerst).
+**Claude (Skripte, ohne Massen-Laden im offenen Editor – Lehre vom Absturz 04.10.):** Heightmap + Vorschaubild; alte Karte archivieren, neue anlegen (Landschaft per Python, sonst Import-Anleitung für S7even); Systeme übernehmen + Blocking Volumes; Fluss-Optik; Startbereich; Banditenlager (Brushify-Palisade/-Zelte, `Tools/archiv-altes-ash/build_bandit_camp.py` angepasst, TargetPoints `Bandit_Nah_1..3`, `Bandit_Bogen_1..2`, `Bandit_Anfuehrer`); Material-Erweiterung (Lager zuerst).
 
 **S7even (Hand, mit Fragen von Claude):** Gelände nachformen, Felder/Wege malen, Dorf aus Medieval Houses Vol 2 inkl. Brücke/Steg, Höfe, Wind- und Wassermühle, Wälder (Brushify Kiefer/Fichte, MAE-Eiche), Siedlung, Kreaturenlager, Ruine ausgestalten.
 

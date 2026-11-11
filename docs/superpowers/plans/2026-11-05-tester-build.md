@@ -27,7 +27,7 @@ Ein Windows-Paket aus `H:\ASH`, das S7even und ein Freund über Steam zusammen s
 
 **Alter Build 843948b87** (03.11., `G:\Game`):
 - `Ash.uproject`: `OnlineSubsystemSteam`, `SteamSockets`, `AdvancedSessions` an. Plugin Advanced Sessions (MIT, mordentral, Stand 30e88a9) nur der Teil AdvancedSessions, ohne AdvancedSteamSessions.
-- ESRPG-`BP_GameInstance` erbte von `AdvancedFriendsGameInstance` (`Tools/koop_einladung.py`), `BP_AshGameInstance` trat bei `OnSessionInviteAccepted` bei (`Tools/koop_einladung.mjs`).
+- ESRPG-`BP_GameInstance` erbte von `AdvancedFriendsGameInstance` (`Tools/archiv-altes-ash/koop_einladung.py`), `BP_AshGameInstance` trat bei `OnSessionInviteAccepted` bei (`Tools/archiv-altes-ash/koop_einladung.mjs`).
 - `DefaultEngine.ini`: Netztreiber SteamSockets, Steam als Plattform, Test-ID 480 (Abschnitte stehen in t3). `DefaultGame.ini`: Development, Kartenliste Menü + Testkarte, Englisch und Deutsch.
 - Befehl aus `H:/AshBuild/neu_packen.log`: `BuildCookRun … -clientconfig=Development -build -cook -iterate -stage -pak -iostore -compressed -prereqs -archive`. Kochen mit `-iterate` 3 Minuten, gesamt etwa 6 Minuten, Paket 11,1 GB, Zip `Ash0.2.zip` 11 GB, Speicherspitze 7 GB.
 - Kein `steam_appid.txt` im Paket. Die Engine schreibt sie in Development selbst aus `SteamDevAppId` (belegt: `SteamSharedModule.cpp`, nur außerhalb von Shipping).
@@ -88,7 +88,7 @@ Ein Windows-Paket aus `H:\ASH`, das S7even und ein Freund über Steam zusammen s
   [/Script/SteamSockets.SteamSocketsNetDriver]
   NetConnectionClassName=/Script/SteamSockets.SteamSocketsNetConnection
   ```
-- `BP_AshGameInstance` auf `AdvancedFriendsGameInstance` umhängen und `OnSessionInviteAccepted` → Beitreten einbauen. Vorlage `Tools/koop_einladung.py` und `.mjs`, Ziel jetzt UMPS-Klasse statt ESRPG. Sicherung vorher.
+- `BP_AshGameInstance` auf `AdvancedFriendsGameInstance` umhängen und `OnSessionInviteAccepted` → Beitreten einbauen. Vorlage `Tools/archiv-altes-ash/koop_einladung.py` und `.mjs`, Ziel jetzt UMPS-Klasse statt ESRPG. Sicherung vorher.
 - `BPC_LobbyComponent`: Beim Erstellen „Use LAN“ aus, „Use Presence“ an (Vermutung, im Editor prüfen). Host-Weg muss `?listen` öffnen (Lehre 03.11.: ohne Ladebildschirm blieb der Host im Menü).
 - `steam_appid.txt`: In Development schreibt die Engine sie beim Start selbst neben `Ash/Binaries/Win64/`. Nur bei Shipping von Hand anlegen, Inhalt `480`.
 - Advanced Steam Sessions erst, wenn Freundesliste oder Steam-Bilder gebraucht werden (Frage 4). Quelle: gleicher Stand von mordentral, nicht `UMSP_SteamPack_V5` (5.4).

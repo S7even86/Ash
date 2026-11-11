@@ -11,8 +11,8 @@ entscheidet) + eigenes Geschoss `BP_AshPfeil`; eine Weiche vor den ESRPG-Eingabe
 `Bow_MocapAnimPack` (umgerechnet nach `MH/Bogen`), Einbau in `ABP_AshFigur` über die Bogen-Weiche vom 13.10. Inventar, Haltbarkeit,
 Schaden, Status-Effekte, Fertigkeiten und Halterung bleiben die vorhandenen Systeme.
 
-**Tech Stack:** UE 5.8 Python (`Tools/bogen_setup.py` neu, `Tools/bewegung_setup.py`, `Tools/ue_remote.py`), Blueprint-DSL über MCP
-(`Tools/add_bogen.mjs` neu, `Tools/bewegung_abp.mjs`, `Tools/ash_rpc.mjs`), Blender 5.2 (`Tools/blender/bogen_rig.py` neu), Prüfungen
+**Tech Stack:** UE 5.8 Python (`Tools/archiv-altes-ash/bogen_setup.py` neu, `Tools/bewegung_setup.py`, `Tools/ue_remote.py`), Blueprint-DSL über MCP
+(`Tools/archiv-altes-ash/add_bogen.mjs` neu, `Tools/archiv-altes-ash/bewegung_abp.mjs`, `Tools/ash_rpc.mjs`), Blender 5.2 (`Tools/blender/bogen_rig.py` neu), Prüfungen
 `Tools/check_bogen.py` (neu) über `Tools/run_check.sh`, Tabellen `Tools/ash_tables/*.csv`.
 
 **Spec:** `docs/archiv/vor-umps/superpowers/specs/2026-10-17-bogen-kapitel-design.md` (Entscheidungstabelle 1–15 geht diesem Plan vor).
@@ -24,13 +24,13 @@ Schaden, Status-Effekte, Fertigkeiten und Halterung bleiben die vorhandenen Syst
 - Banditen behalten ESRPG-Bogen und `BP_AshArrowProjectile`; ESRPG-Bogen nicht löschen. Jede ESRPG-Änderung: Sicherung nach
   `Ash/Saved/VendorBackup/2026-10-17/` + Eintrag in `docs/reference/esrpg-lehren.md`.
 - Vor jedem Editor-Skript: kein Play (PIE-Check), Ash-Editor offen nur wenn der Schritt es sagt; DSL kompiliert nur → danach immer
-  `ue_remote.py "G:/Game/Tools/bogen_setup.py speichern"`. `TRASH_AC_AshCameraMode`-Meldungen sind harmlos. `AshGASPMove` nie per DSL
+  `ue_remote.py "G:/Game/Tools/archiv-altes-ash/bogen_setup.py speichern"`. `TRASH_AC_AshCameraMode`-Meldungen sind harmlos. `AshGASPMove` nie per DSL
   neu schreiben. Kein `reload_packages`, kein `git stash`, vor jedem Löschen `git ls-files`.
 - Play-Prüfungen: Bildschirm an, je Runde höchstens 5 Play-Läufe pro Sitzung, höchstens 3 Läufe mit 2 Spielern je Sitzung, Lumen aus,
   `L_AshTests` in Prüfungen nie speichern, kein Play bei offenem Lager.
 - Git: nur eigene Dateien einchecken (fremde Änderungen u. a. an `BP_AshPlayerCharacter_F`, `L_AshTests.umap`, ESRPG-Figuren liegen
   im Arbeitsbaum); vor Task 1 `git fetch`, Tag `vor-bogen-kapitel`; nach jedem Handtest Tag `bogen-r<N>`. Nichts pushen, kein PR.
-- Stellknöpfe stehen als Konstanten oben in `Tools/bogen_setup.py` (Abschnitt `WERTE`) und werden von dort in `AC_AshBogen` geschrieben.
+- Stellknöpfe stehen als Konstanten oben in `Tools/archiv-altes-ash/bogen_setup.py` (Abschnitt `WERTE`) und werden von dort in `AC_AshBogen` geschrieben.
 - Mit Bogen in der Hand dreht die Figur **immer** zur Kamera (Entscheidung 4).
 - Anleitung `docs/anleitungen/editor-einstellungen.md` neuer Abschnitt §45 „Bogen“ (wo was einstellen) wächst mit jeder Runde;
   `docs/reference/bogen-dateien.md` aktuell halten.
@@ -58,7 +58,7 @@ Schaden, Status-Effekte, Fertigkeiten und Halterung bleiben die vorhandenen Syst
 
 ### Task 1: Vorab-Prüfung (nur lesen und messen, nichts speichern)
 
-**Files:** Create `Tools/bogen_vorab.py` (Wegwerf-Probe, Editor offen, kein Play), `Tools/bogen_fakten.py` (Konstanten, von allen
+**Files:** Create `Tools/archiv-altes-ash/bogen_vorab.py` (Wegwerf-Probe, Editor offen, kein Play), `Tools/archiv-altes-ash/bogen_fakten.py` (Konstanten, von allen
 Bogen-Skripten per `exec` gelesen), `docs/analysis/2026-10-17-bogen-vorabtest.md`.
 
 **Produces (`bogen_fakten.py`):** `ESRPG_LINKS` / `ESRPG_RECHTS` (Funktionsnamen, die ESRPG mit Bogen in der Hand bei Links-/Rechtsklick
@@ -70,7 +70,7 @@ doppelte XP), `KOPF_KNOCHEN` (MetaHuman + Wolf), `STATUS_KLASSE` (ESRPG-Status-E
 `TASTE_R` / `MAUSRAD` (heutige Belegung), `KAMPF_ROLLEN` (wie `AC_AshKampf` Rollen/Zeilen wählt), `WURZEL` (Wurzelweg je neuer
 Bogen-Animation aus Runde 2: Melee, Dodge, Hit, Death, Stun, Turn).
 
-- [ ] Probe schreiben: liest die Graphen (`read_graph_dsl` über `Tools/ash_dsl_read.mjs`) von `BP_Character_Player`
+- [ ] Probe schreiben: liest die Graphen (`read_graph_dsl` über `Tools/archiv-altes-ash/ash_dsl_read.mjs`) von `BP_Character_Player`
   (`ItemMainInteraction`, `ItemSubInteraction`, `TryChargeInteraction`, `CheckChargeRelease`), `BP_UsableItem_Bow`, `BP_Projectile_Arrow`,
   `BP_AshArrowProjectile`, `AC_AshKampf`, `AC_AshSkills`, Input-Mappings (R, Mausrad), DT_AshSkillPerks-Aufbau (ein oder mehrere Vorteile je
   Stufe); misst Wurzelweg der Runde-2-Originale im Vendor-Ordner.
@@ -83,9 +83,9 @@ Bogen-Animation aus Runde 2: Melee, Dodge, Hit, Death, Stun, Turn).
 
 ### Task 2: `AC_AshBogen` – Gerüst, Weiche, Zustand, Replikation
 
-**Files:** Create `Tools/add_bogen.mjs` (Schritte `bauteil`, `weiche`, `haltung`), `Tools/bogen_setup.py` (Teile `werte`, `speichern`),
-`Tools/check_bogen.py` (Teil `haltung`); Modify `Tools/setup_combat_components.py` (Eintrag `AC_AshBogen`, Bauteil „AshBogen“ an
-`BP_AshPlayerCharacter`), `Tools/bewegung_abp.mjs` (Schritt `schicht_haltung`: Haltung 4 aus `AC_AshBogen.HatBogen` statt Namensprüfung),
+**Files:** Create `Tools/archiv-altes-ash/add_bogen.mjs` (Schritte `bauteil`, `weiche`, `haltung`), `Tools/archiv-altes-ash/bogen_setup.py` (Teile `werte`, `speichern`),
+`Tools/check_bogen.py` (Teil `haltung`); Modify `Tools/archiv-altes-ash/setup_combat_components.py` (Eintrag `AC_AshBogen`, Bauteil „AshBogen“ an
+`BP_AshPlayerCharacter`), `Tools/archiv-altes-ash/bewegung_abp.mjs` (Schritt `schicht_haltung`: Haltung 4 aus `AC_AshBogen.HatBogen` statt Namensprüfung),
 `docs/reference/esrpg-lehren.md`.
 
 **Produces:** `AC_AshBogen` (`/Game/Ash/Systems/Combat/AC_AshBogen`) mit repliziert `Zustand` (Byte: 0 aus, 1 bereit, 2 zielen,
@@ -140,7 +140,7 @@ Modify `Tools/ash_rpc.mjs` (Server-Ereignis `ServerBogenSchuss(Gier, Neigung, Sp
 
 ### Task 4: Bewegung gesenkt / zielen / geduckt
 
-**Files:** Modify `Tools/bewegung_abp.mjs` (Schritte `bogen_abp`, `bogen_knoten`: Beine gesenkt nach `BEINE`, Zielen geduckt mit
+**Files:** Modify `Tools/archiv-altes-ash/bewegung_abp.mjs` (Schritte `bogen_abp`, `bogen_knoten`: Beine gesenkt nach `BEINE`, Zielen geduckt mit
 `AO_AshBogen_Cr`), `add_bogen.mjs` Schritt `bewegung` (ersetzt `AshBogenDrehen`: Drehung immer zur Kamera, Tempo gesenkt = ESRPG
 `RunSpeed`, Zielen = `AshBogenTempo` 200), `check_bogen.py` (Teile `tempo`, `duck`, `zustaende`), `check_gasp_bewegung.py`
 (`bogen_*_bew` auf neuen Weg, `halter_werkzeug_bew` Bogen-Teil auf `Bow_*_TakeUp`).
@@ -182,8 +182,8 @@ Modify `Tools/ash_rpc.mjs` (Server-Ereignis `ServerBogenSchuss(Gier, Neigung, Sp
 
 ### Task 7: Bogen-Schlag (Kombo)
 
-**Files:** Modify `Tools/kampf_setup.py` (Teil `werte`: Rollen-Satz Bogen `Attack_Bow_L1..L5` → `Bow_Melee01_MH`, `Bow_Melee02..05_Light_MH`,
-Schaden-Faktor 0,4, Rückstoß Faust-L1-Wert), `Tools/add_kampf.mjs` (Schritt `bogen`: Rollen-Satz nach `KAMPF_ROLLEN` wählbar, wenn
+**Files:** Modify `Tools/archiv-altes-ash/kampf_setup.py` (Teil `werte`: Rollen-Satz Bogen `Attack_Bow_L1..L5` → `Bow_Melee01_MH`, `Bow_Melee02..05_Light_MH`,
+Schaden-Faktor 0,4, Rückstoß Faust-L1-Wert), `Tools/archiv-altes-ash/add_kampf.mjs` (Schritt `bogen`: Rollen-Satz nach `KAMPF_ROLLEN` wählbar, wenn
 `AC_AshBogen.HatBogen`), `add_bogen.mjs` (Linksklick in Zustand 1 → `AC_AshKampf`-Schlag, Zustand 5 bis Kombo-Ende),
 `bewegung_setup.py marken` (TraceDamage/ContinueAttack auf die neuen Zeilen), `check_bogen.py` (Teil `schlag`).
 

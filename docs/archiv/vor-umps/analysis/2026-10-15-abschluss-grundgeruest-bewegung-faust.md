@@ -25,7 +25,7 @@ Umfasst die Kapitel **Grundbewegung (GASP-Mischform, 13.–14.10.)**, **waffenlo
 - **Schwimmen** nur mit Easy Swim (gekauft): Oberfläche, Tauchen, hoch/runter; Strg hält unten; ruhiges Auftauchen.
 - **Ich-Sicht** wieder in Ordnung.
 
-**Prüfungen** (`Tools/check_gasp_bewegung.py <teil>` über `Tools/run_check.sh`), zuletzt alle PASSED, u. a.: `schwimmen_bew`,
+**Prüfungen** (`Tools/archiv-altes-ash/check_gasp_bewegung.py <teil>` über `Tools/run_check.sh`), zuletzt alle PASSED, u. a.: `schwimmen_bew`,
 `tauchen_bew`, `wasser_neu_bew`, `kopf_bew`, `handlung_bew`, `sitzen_bew`, `sitzen_lauf_bew`, `souls_bew`, `faust_drehen_bew`,
 `kombo_lenken_bew`, `gegner_richtung_bew`, `standfest_bew`, `blut_bew`, `stimme_bew`, `nachhol_bew`, `blockbruch_bew`,
 `faust_kombo_bew`, `kamera_stoss_bew`; dazu `check_first_person`.

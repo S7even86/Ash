@@ -6,7 +6,7 @@
 
 **Architecture:** Paket ins Ash-Vendor, eigener Umrechner aufs MetaHuman-Skelett, Mischräume per Python, neue Haltung 4 in `AshFindPuppet` + Weiche in `ABP_AshFigur` (DSL `bewegung_abp.mjs`), Drehung/Eingabe in `BP_AshPlayerCharacter`/ESRPG, Zieh-Animationen in `AC_AshHolster`.
 
-**Tech Stack:** UE 5.8 Python (`Tools/bewegung_setup.py`), Blueprint-DSL über MCP (`Tools/bewegung_abp.mjs`, `Tools/add_holster.mjs`), Prüfungen `Tools/check_gasp_bewegung.py` über `Tools/run_check.sh`.
+**Tech Stack:** UE 5.8 Python (`Tools/bewegung_setup.py`), Blueprint-DSL über MCP (`Tools/archiv-altes-ash/bewegung_abp.mjs`, `Tools/archiv-altes-ash/add_holster.mjs`), Prüfungen `Tools/archiv-altes-ash/check_gasp_bewegung.py` über `Tools/run_check.sh`.
 
 **Spec:** `docs/archiv/vor-umps/superpowers/specs/2026-10-13-bogen-animationen-design.md`
 
@@ -53,7 +53,7 @@
 
 ### Task 3: Haltung 4 + Weiche im ABP
 
-**Files:** `Tools/bewegung_abp.mjs` (Schritte `bogen_haltung`, `bogen_abp`), `Tools/check_gasp_bewegung.py` (`bogen_haltung_bew`, `bogen_lauf_bew`)
+**Files:** `Tools/archiv-altes-ash/bewegung_abp.mjs` (Schritte `bogen_haltung`, `bogen_abp`), `Tools/archiv-altes-ash/check_gasp_bewegung.py` (`bogen_haltung_bew`, `bogen_lauf_bew`)
 
 - [ ] RED: `bogen_haltung_bew` FAILED (Bogen → Haltung 3).
 - [ ] `bogen_haltung`: `AshFindPuppet` → 4 für Klassen der vier Ash-Bögen.
@@ -63,7 +63,7 @@
 
 ### Task 4: Drehung zur Kamera
 
-**Files:** `Tools/bewegung_abp.mjs` (Schritt `bogen_drehen`), `check_gasp_bewegung.py` (`bogen_dreh_bew`)
+**Files:** `Tools/archiv-altes-ash/bewegung_abp.mjs` (Schritt `bogen_drehen`), `check_gasp_bewegung.py` (`bogen_dreh_bew`)
 
 - [ ] RED: `bogen_dreh_bew` FAILED (Figur folgt der Kamera nicht).
 - [ ] `bogen_drehen`: `BP_AshPlayerCharacter.AshBogenDrehen` aus `AshKomboLenken`; Haltung 4 ∧ ¬Sprint → `OrientRotationToMovement` aus, `UseControllerDesiredRotation` an, `RotationRate` Gier Stellknopf 540; sonst gemerkte Werte zurück.
@@ -90,7 +90,7 @@
 
 ### Task 7: Ziehen/Wegstecken vom Rücken
 
-**Files:** `Tools/bewegung_setup.py` (`ART`, `ZIEH_ANIMS`, `halterung_daten`), `Tools/add_holster.mjs`, `check_gasp_bewegung.py` (`zieh_serie_bew` Bogen)
+**Files:** `Tools/bewegung_setup.py` (`ART`, `ZIEH_ANIMS`, `halterung_daten`), `Tools/archiv-altes-ash/add_holster.mjs`, `check_gasp_bewegung.py` (`zieh_serie_bew` Bogen)
 
 - [ ] Filmstreifen Take/Hide Up/Down (Lager-Karte) → Wahl festhalten.
 - [ ] RED: `halterung_pruefen` meldet Bogen-Art ≠ 4.

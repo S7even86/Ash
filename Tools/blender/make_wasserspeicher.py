@@ -1,6 +1,6 @@
 # Blender (Hintergrund): Regenhaut des Wasserspeichers für Ash (Kapitel 16, S7even 29.10.: Stationen bekommen eigene Modelle).
 # Eine Lederhaut, an vier Pfosten gespannt (Ecken in Ash-Koordinaten: hinten ±80/+70 auf 198 cm, vorn ±80/−50 auf 158 cm), hängt zur
-# Ablaufstelle über dem Fass (0/−8, etwa 118 cm) durch; leichte Falten, 0,6 cm dick. Das Gestell setzt Tools/build_wasserspeicher.py
+# Ablaufstelle über dem Fass (0/−8, etwa 118 cm) durch; leichte Falten, 0,6 cm dick. Das Gestell setzt Tools/archiv-altes-ash/build_wasserspeicher.py
 # in Ash. Die Punkte stehen hier in Ash-Koordinaten; beim Anlegen wird y gespiegelt, weil Blender −Y in Ash auf +Y landet.
 # Pivot = Ursprung (Fuß der Station). Materialslot: M_Leder (UV: x/y in Metern). Export: Tools/blender/out/SM_AshWaterStorage_Haut.fbx
 # Aufruf: "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python Tools/blender/make_wasserspeicher.py

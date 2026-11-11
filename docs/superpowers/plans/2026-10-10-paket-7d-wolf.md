@@ -8,7 +8,7 @@
 
 **Tech Stack:** UE 5.8, ESRPG V5, Editor-Python über `Tools/ue_remote.py`, Unreal MCP (Blueprint-DSL, AnimGraph-Knoten per `create_node`), Git Bash.
 
-**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 (Fragerunde Kampf: Wölfe nachts im Rudel 2–3, kreisen ein, fliehen verletzt) und §4.4; Plan Teil 1 `docs/archiv/vor-umps/superpowers/plans/2026-09-28-ash-slice-v2-teil1.md` Task 7 „7d“; Entwurf `docs/archiv/vor-umps/analysis/2026-10-09-kern-schleife-entwuerfe.md` „Paket 7d“; Antworten S7even `docs/archiv/vor-umps/analysis/2026-10-10-fragerunde-kernschleife-antworten.md` (bindend). Vorbilder: `Tools/add_bandit.mjs`, `Tools/add_bandit_camp.mjs`, `Tools/check_bandits.py`, `Tools/check_bandit_camp.py`, `Tools/setup_carcass.py`.
+**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 (Fragerunde Kampf: Wölfe nachts im Rudel 2–3, kreisen ein, fliehen verletzt) und §4.4; Plan Teil 1 `docs/archiv/vor-umps/superpowers/plans/2026-09-28-ash-slice-v2-teil1.md` Task 7 „7d“; Entwurf `docs/archiv/vor-umps/analysis/2026-10-09-kern-schleife-entwuerfe.md` „Paket 7d“; Antworten S7even `docs/archiv/vor-umps/analysis/2026-10-10-fragerunde-kernschleife-antworten.md` (bindend). Vorbilder: `Tools/archiv-altes-ash/add_bandit.mjs`, `Tools/archiv-altes-ash/add_bandit_camp.mjs`, `Tools/archiv-altes-ash/check_bandits.py`, `Tools/archiv-altes-ash/check_bandit_camp.py`, `Tools/archiv-altes-ash/setup_carcass.py`.
 
 **Ausführung und Umfang:** ein Bauer (superpowers:executing-plans) mit frischem Prüfer am Ende, oder subagent-driven; 8 Tasks, geschätzt **13–17 Stunden** in drei bis vier Sitzungen (Entwurf schätzte 8–12 h; mehr, weil Wölfe nun auch Banditen und Tiere angreifen und zwei Reviere aufs Testgelände kommen). Start nach Abschluss von 7c (Reihenfolge S7even 10.10.). Ledger: `.superpowers/sdd/2026-10-10-paket-7d-wolf/progress.md`.
 
@@ -43,7 +43,7 @@
 - **Keine sichtbaren ESRPG-Modelle:** Wolf ohne Jess-Teile, Kadaver ohne ESRPG-Sack.
 - **Gegner nur nahe Spielern** (Projektregel 05.10.): Wölfe entstehen nur, wenn ein Spieler näher als `ActivateRadius` ist, und werden entfernt, wenn alle weiter als `DeactivateRadius` weg sind; der Zustand liegt im Revier.
 - Editor offen, **kein Play** bei Einricht-Skripten und beim Kompilieren; vor **jedem** Skript `is_in_play_in_editor()` prüfen (Absturz 09.10.). Nie `set_editor_property` auf Play-Actors (im Play nur lesen oder BP-Funktionen per `call_method`). Keine Play-Ketten bei ausgeschaltetem Bildschirm (Bluescreen 10.10.).
-- Skripte: `"/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py "G:/Game/Tools/<skript> [Args]" --project Ash --timeout 300` (in den Befehlen unten kurz `"$PY"`; je Git-Bash-Sitzung einmal `PY="/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe"` setzen); Prüfungen: `bash Tools/run_check.sh "Tools/check_wolf.py <teil>" ASH-WOLFCHECK`. MCP-Skripte: `MSYS_NO_PATHCONV=1 node Tools/add_wolf.mjs <abschnitt>`; nach jedem `write_graph_dsl` den Graphen mit `.superpowers/sdd/2026-10-08-eigene-gegenstands-bps/dump_graphs.mjs` abziehen und lesen (Lehre 7b: der DSL nimmt bei mehrdeutigen Namen die falsche Klasse).
+- Skripte: `"/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py "G:/Game/Tools/<skript> [Args]" --project Ash --timeout 300` (in den Befehlen unten kurz `"$PY"`; je Git-Bash-Sitzung einmal `PY="/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe"` setzen); Prüfungen: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_wolf.py <teil>" ASH-WOLFCHECK`. MCP-Skripte: `MSYS_NO_PATHCONV=1 node Tools/archiv-altes-ash/add_wolf.mjs <abschnitt>`; nach jedem `write_graph_dsl` den Graphen mit `.superpowers/sdd/2026-10-08-eigene-gegenstands-bps/dump_graphs.mjs` abziehen und lesen (Lehre 7b: der DSL nimmt bei mehrdeutigen Namen die falsche Klasse).
 - `unreal.Rotator` immer mit Schlüsselwörtern; Pfade in Python mit Vorwärts-Schrägstrichen; lange Python-Dateien mit dem Write-Werkzeug, nicht per Heredoc.
 - Geerbte Bauteile nur über `SubobjectDataBlueprintFunctionLibrary.get_object_for_blueprint(data, child_bp)` ändern, Outer muss die Kindklasse (bzw. deren Standardobjekt) sein – nie die ESRPG-Vorlage.
 - ESRPG-Eingriffe (`E_Faction`, `DT_Relationships`, `DT_LootLists`) vorher nach `Ash/Saved/VendorBackup/<JJJJ-MM-TT>/` sichern und als Zeile in `docs/reference/esrpg-lehren.md` protokollieren. Tabellen nie über MCP-`DataTableTools`.
@@ -64,7 +64,7 @@
 ### Task 1: Vorab-Prüfung (nur lesen)
 
 **Files:**
-- Create: `Tools/probe_wolf.py` (bleibt als Nachschlage-Werkzeug, ändert nichts)
+- Create: `Tools/archiv-altes-ash/probe_wolf.py` (bleibt als Nachschlage-Werkzeug, ändert nichts)
 - Create: `docs/analysis/2026-10-10-paket-7d-wolf-vorabpruefung.md`
 
 **Interfaces:**
@@ -76,7 +76,7 @@
 # Paket 7d Task 1 (Plan docs/superpowers/plans/2026-10-10-paket-7d-wolf.md): Vorab-Prüfung Wolf, NUR LESEN – ändert und
 # speichert nichts. Gibt V1 (Wolf-Modell/Animationen), V2 (Bauteile der ESRPG-Grundfigur), V3 (Kadaver), V6 (Fraktionen),
 # V7 (Testgelände) aus; V2-Variablen/Graphen, V4 und V5 kommen per MCP (Step 2).
-# Aufruf: ue_remote.py "G:/Game/Tools/probe_wolf.py" --project Ash --timeout 120   (Editor offen, kein Play)
+# Aufruf: ue_remote.py "G:/Game/Tools/archiv-altes-ash/probe_wolf.py" --project Ash --timeout 120   (Editor offen, kein Play)
 import json
 import unreal
 
@@ -167,7 +167,7 @@ Skill `unreal-engine-skills-for-claude-code:unreal-mcp` laden. Mit `BlueprintToo
 
 - [ ] **Step 3: Probe laufen lassen**
 
-Run: `"/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py "G:/Game/Tools/probe_wolf.py" --project Ash --timeout 120`
+Run: `"/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/probe_wolf.py" --project Ash --timeout 120`
 Expected: Zeilen `ASH-WOLFPROBE V1 …` bis `V7 …`, am Ende `ASH-WOLFPROBE fertig`; `git status` zeigt keine geänderten `.uasset`/`.umap` durch das Skript.
 
 - [ ] **Step 4: Ergebnis aufschreiben**
@@ -183,7 +183,7 @@ Expected: Zeilen `ASH-WOLFPROBE V1 …` bis `V7 …`, am Ende `ASH-WOLFPROBE fer
 - [ ] **Step 5: Commit**
 
 ```bash
-git add Tools/probe_wolf.py docs/analysis/2026-10-10-paket-7d-wolf-vorabpruefung.md
+git add Tools/archiv-altes-ash/probe_wolf.py docs/analysis/2026-10-10-paket-7d-wolf-vorabpruefung.md
 git commit -m "Paket 7d Task 1: Vorab-Prüfung Wolf (Modell, ESRPG-Grundfigur, Kadaver, Knoten-Kennungen, Testgelände)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
@@ -194,9 +194,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 2: Fraktion „Wolf“, Werte, Kadaver-Beute (Tabellen)
 
 **Files:**
-- Create: `Tools/setup_wolf_data.py`
-- Create: `Tools/check_wolf.py` (Gerüst + Teil `daten`; wächst mit den Tasks)
-- Modify: `Tools/setup_bandits.py` (Zeile `Ash_Wolf` in `ROWS`)
+- Create: `Tools/archiv-altes-ash/setup_wolf_data.py`
+- Create: `Tools/archiv-altes-ash/check_wolf.py` (Gerüst + Teil `daten`; wächst mit den Tasks)
+- Modify: `Tools/archiv-altes-ash/setup_bandits.py` (Zeile `Ash_Wolf` in `ROWS`)
 - Modify: `Tools/ash_tables/ash_loot_slice.csv` (Zeile `Ash_Wolf_Carcass`)
 - Modify (Editor): `E_Faction` (+ Wert `Wolf`), `DT_Relationships`, `/Game/Ash/Characters/Enemies/DT_AshEnemyAttributes`, `DT_LootLists`
 - Modify: `docs/reference/esrpg-lehren.md`
@@ -206,11 +206,11 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 - [ ] **Step 1: Prüfgerüst mit Teil `daten` schreiben**
 
-`Tools/check_wolf.py`:
+`Tools/archiv-altes-ash/check_wolf.py`:
 
 ```python
 """Prüfung Paket 7d Wolf (Plan docs/superpowers/plans/2026-10-10-paket-7d-wolf.md). Ein Teil je Aufruf; Play-Teile laufen je in
-einer eigenen Play-Sitzung (Muster check_bandits.py, Sammellauf Tools/check_wolf_all.sh). Prüf-Uhr = Spielzeit des Servers.
+einer eigenen Play-Sitzung (Muster check_bandits.py, Sammellauf Tools/archiv-altes-ash/check_wolf_all.sh). Prüf-Uhr = Spielzeit des Servers.
   daten      ohne Play: Fraktion, Beziehungen, Leben, Kadaver-Beute                                         (Task 2)
   aussehen   Wolf-Modell, ABP, keine Jess-Teile, Leben 80, läuft                                             (Task 3)
   ziele      greift Bandit, Schwein, Spieler an, nie Rudel-Mitglieder; Bandit wehrt sich; Ziel tot -> nächstes (Task 4)
@@ -220,8 +220,8 @@ einer eigenen Play-Sitzung (Muster check_bandits.py, Sammellauf Tools/check_wolf
   kadaver    Tod im Biss -> kein Nachschaden; Todes-Pose; genau ein Kadaver mit Wolf-Modell und Beute-Zeile     (Task 6)
   revier     Nacht, Nähe, Rudelgröße, Schlafen, Überlebende, 2-Tage-Regel, Morgen, Jagd, Morgen im Kampf       (Task 7)
   koop       zwei Spieler: Mitspieler wird gejagt und sieht Biss, Treffer, Tod, Kadaver                       (Task 8)
-Aufruf: Tools/run_check.sh "Tools/check_wolf.py <teil>" ASH-WOLFCHECK   (L_AshTests offen, kein Play; koop: Play auf 2 Spieler)
-        daten ohne Play: <Engine-Python> Tools/ue_remote.py "G:/Game/Tools/check_wolf.py daten" --project Ash --timeout 120"""
+Aufruf: Tools/run_check.sh "Tools/archiv-altes-ash/check_wolf.py <teil>" ASH-WOLFCHECK   (L_AshTests offen, kein Play; koop: Play auf 2 Spieler)
+        daten ohne Play: <Engine-Python> Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/check_wolf.py daten" --project Ash --timeout 120"""
 import csv
 import io
 import json
@@ -441,7 +441,7 @@ else:
 
 - [ ] **Step 2: Teil `daten` laufen lassen – muss scheitern**
 
-Run: `"/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py "G:/Game/Tools/check_wolf.py daten" --project Ash --timeout 120`
+Run: `"/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/check_wolf.py daten" --project Ash --timeout 120`
 Expected: `ASH-WOLFCHECK FEHLER DT_Relationships: Zeile Wolf fehlt`, `… Ash_Wolf …`, `… Beute Ash_Wolf_Carcass ohne …` (dazu `E_Faction ohne Wert Wolf`, falls das Enum aufzählbar ist), am Ende `ASH-WOLFCHECK FAILED`.
 
 - [ ] **Step 3: Sichern, Enum-Wert anlegen**
@@ -454,7 +454,7 @@ cp Ash/Content/EasySurvivalRPG/Blueprints/Enumerations/E_Faction.uasset Ash/Cont
 
 - [ ] **Step 4: Einricht-Skript schreiben**
 
-`Tools/setup_wolf_data.py`:
+`Tools/archiv-altes-ash/setup_wolf_data.py`:
 
 ```python
 # Paket 7d Task 2 (Plan docs/superpowers/plans/2026-10-10-paket-7d-wolf.md): Fraktion Wolf in DT_Relationships.
@@ -462,7 +462,7 @@ cp Ash/Content/EasySurvivalRPG/Blueprints/Enumerations/E_Faction.uasset Ash/Cont
 # Banditen, Kleintiere, Hühner, Schweine (S7even 10.10.: „alle drei – Spieler, Banditen und andere Tiere“). Wolf zusätzlich
 # als Feind bei Player, Human, Bandit (Annahme 2: Banditen/Dorfbewohner wehren sich auf Sicht). ESRPG-Eingriff ->
 # docs/reference/esrpg-lehren.md, Sicherung Ash/Saved/VendorBackup/<Datum>. Mehrfach ausführbar.
-# Aufruf: ue_remote.py "G:/Game/Tools/setup_wolf_data.py" --project Ash --timeout 120   (kein Play)
+# Aufruf: ue_remote.py "G:/Game/Tools/archiv-altes-ash/setup_wolf_data.py" --project Ash --timeout 120   (kein Play)
 import json
 import unreal
 
@@ -499,7 +499,7 @@ print(TAG, "Wolf", back["Wolf"], "Bandit-Feinde", back["Bandit"]["EnemyFactions"
 
 - [ ] **Step 5: Werte- und Beutezeile eintragen**
 
-In `Tools/setup_bandits.py` im Dict `ROWS` (Zeile mit `"Ash_BanditTraining"`) **eine** Zeile ergänzen, damit ein späterer Lauf die Wolfszeile nicht löscht (das Skript füllt die Tabelle immer komplett):
+In `Tools/archiv-altes-ash/setup_bandits.py` im Dict `ROWS` (Zeile mit `"Ash_BanditTraining"`) **eine** Zeile ergänzen, damit ein späterer Lauf die Wolfszeile nicht löscht (das Skript füllt die Tabelle immer komplett):
 
 ```python
         "Ash_BanditTraining": {"MaxHealth": 5000, "Damage": -14},
@@ -518,8 +518,8 @@ Ash_Wolf_Carcass,Usable_RawMeat:1:2-3;Ash_Fur:1:1-2;Ash_Bone:1:2-3;Ash_Sinew:1:1
 
 ```bash
 PY="/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe"
-"$PY" Tools/ue_remote.py "G:/Game/Tools/setup_wolf_data.py" --project Ash --timeout 120
-"$PY" Tools/ue_remote.py "G:/Game/Tools/setup_bandits.py" --project Ash --timeout 300
+"$PY" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/setup_wolf_data.py" --project Ash --timeout 120
+"$PY" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/setup_bandits.py" --project Ash --timeout 300
 "$PY" Tools/ue_remote.py "G:/Game/Tools/ash_tables/apply_loot.py Ash_Wolf_Carcass" --project Ash --timeout 120
 ```
 Expected: `ASH-WOLFDATA … Wolf {… 'FriendlyFactions': ['Wolf'] …}`, `ASH-BANDITSETUP Tabelle gefüllt True [… 'Ash_Wolf']`, `apply_loot` meldet eine geänderte Zeile und keine fremde.
@@ -527,19 +527,19 @@ Expected: `ASH-WOLFDATA … Wolf {… 'FriendlyFactions': ['Wolf'] …}`, `ASH-B
 - [ ] **Step 7: Teil `daten` – muss bestehen**
 
 Run: wie Step 2. Expected: `ASH-WOLFCHECK PASSED (0 Fehler)`.
-Danach kurz `bash Tools/run_check.sh "Tools/check_bandits.py werte" ASH-BANDITCHECK` (ein Spieler): Banditen-Werte unverändert → `PASSED`.
+Danach kurz `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_bandits.py werte" ASH-BANDITCHECK` (ein Spieler): Banditen-Werte unverändert → `PASSED`.
 
 - [ ] **Step 8: Protokoll und Commit**
 
 In `docs/reference/esrpg-lehren.md` eine Zeile:
 
 ```
-| <Datum> | E_Faction, DT_Relationships, DT_LootLists | `E_Faction` + Wert `Wolf` (angehängt, Index 7; Editor-Oberfläche). `DT_Relationships` + Zeile `Wolf` (Freund Wolf, Feind Player/Human/Bandit/SmallAnimals/Chickens/Pigs); `Player`, `Human`, `Bandit` + Feind `Wolf`. `DT_LootLists` + `Ash_Wolf_Carcass` (Quelle `ash_loot_slice.csv`). `Tools/setup_wolf_data.py`, `apply_loot.py` | Paket 7d Task 2: Wölfe greifen Spieler, Banditen und Tiere an; Kadaver-Beute. Sicherung `Ash/Saved/VendorBackup/<Datum>` |
+| <Datum> | E_Faction, DT_Relationships, DT_LootLists | `E_Faction` + Wert `Wolf` (angehängt, Index 7; Editor-Oberfläche). `DT_Relationships` + Zeile `Wolf` (Freund Wolf, Feind Player/Human/Bandit/SmallAnimals/Chickens/Pigs); `Player`, `Human`, `Bandit` + Feind `Wolf`. `DT_LootLists` + `Ash_Wolf_Carcass` (Quelle `ash_loot_slice.csv`). `Tools/archiv-altes-ash/setup_wolf_data.py`, `apply_loot.py` | Paket 7d Task 2: Wölfe greifen Spieler, Banditen und Tiere an; Kadaver-Beute. Sicherung `Ash/Saved/VendorBackup/<Datum>` |
 ```
 Folgespeicherungen (wie 03.10.: `BP_Character_Base`, `STR_SpawnSettings` … nur neu gespeichert) ebenfalls als Zeile, falls der Editor sie anbietet.
 
 ```bash
-git add Tools/check_wolf.py Tools/setup_wolf_data.py Tools/setup_bandits.py Tools/ash_tables/ash_loot_slice.csv docs/reference/esrpg-lehren.md Ash/Content/EasySurvivalRPG/Blueprints/Enumerations/E_Faction.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Relationships.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.uasset Ash/Content/Ash/Characters/Enemies/DT_AshEnemyAttributes.uasset
+git add Tools/archiv-altes-ash/check_wolf.py Tools/archiv-altes-ash/setup_wolf_data.py Tools/archiv-altes-ash/setup_bandits.py Tools/ash_tables/ash_loot_slice.csv docs/reference/esrpg-lehren.md Ash/Content/EasySurvivalRPG/Blueprints/Enumerations/E_Faction.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Relationships.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.uasset Ash/Content/Ash/Characters/Enemies/DT_AshEnemyAttributes.uasset
 git commit -m "Paket 7d Task 2: Fraktion Wolf (Feind von Spieler, Banditen, Tieren), Wolf 80 Leben, Kadaver-Beute Fleisch/Fell/Knochen/Sehne; check_wolf daten PASSED
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
@@ -551,13 +551,13 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 3: Wolf-Figur, Animations-Blueprint, Wolfsfeld
 
 **Files:**
-- Create: `Tools/create_wolf.py`
-- Create: `Tools/add_wolf.mjs` (Abschnitt `figur`; wächst mit Task 4–7)
-- Create: `Tools/setup_wolf_anim.py`
+- Create: `Tools/archiv-altes-ash/create_wolf.py`
+- Create: `Tools/archiv-altes-ash/add_wolf.mjs` (Abschnitt `figur`; wächst mit Task 4–7)
+- Create: `Tools/archiv-altes-ash/setup_wolf_anim.py`
 - Create: `Tools/place_wolfsrevier.py`
 - Create (Editor): `/Game/Ash/Characters/Enemies/BP_AshEnemy_Wolf`, `/Game/Ash/Characters/Enemies/ABP_AshWolf`, `/Game/Ash/Systems/Combat/AC_AshWolf`
 - Modify (Editor): `/Game/Ash/Core/BFL_AshWorld` (+ `DebugSpawn`), Karte `L_AshTests` (Ordner `Wolfsrevier`, ungespeichert bis zur Rücksprache)
-- Modify: `Tools/check_wolf.py` (Teil `aussehen`)
+- Modify: `Tools/archiv-altes-ash/check_wolf.py` (Teil `aussehen`)
 
 **Interfaces:**
 - Consumes: Task 1 V1/V2/V4/V5 (Namen, Maße), Task 2 (`Wolf`, `Ash_Wolf`).
@@ -615,22 +615,22 @@ PARTS["aussehen"] = [(6.0, a_spawn), (7.0, a_check), (11.0, a_walk), (11.5, None
 
 - [ ] **Step 2: Teil `aussehen` laufen lassen – muss scheitern**
 
-Run: `"$PY" Tools/ue_remote.py "G:/Game/Tools/check_wolf.py aussehen" --project Ash --timeout 60` (direkt, nicht über `run_check.sh` – der Abbruch kommt vor dem Play, run_check würde 5 Minuten auf ein Urteil warten)
+Run: `"$PY" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/check_wolf.py aussehen" --project Ash --timeout 60` (direkt, nicht über `run_check.sh` – der Abbruch kommt vor dem Play, run_check würde 5 Minuten auf ein Urteil warten)
 Expected: `RuntimeError: Asset fehlt: /Game/Ash/Characters/Enemies/BP_AshEnemy_Wolf` – das erwartete Rot.
 
-- [ ] **Step 3: Assets anlegen – `Tools/create_wolf.py`**
+- [ ] **Step 3: Assets anlegen – `Tools/archiv-altes-ash/create_wolf.py`**
 
 Die Namen in `BASE_VALUES`, `JESS_PARTS`, `CAPSULE`, `MESH_Z`, `MESH_YAW` laut Vorab-Prüfung V1/V2 eintragen (die Werte unten sind die Vorgaben, falls V1/V2 sie bestätigen).
 
 ```python
 # Paket 7d Task 3 (Plan docs/superpowers/plans/2026-10-10-paket-7d-wolf.md): Wolf-Figur und Animations-Blueprint.
-#   /Game/Ash/Systems/Combat/AC_AshWolf               Bauteil (Logik: Tools/add_wolf.mjs)
+#   /Game/Ash/Systems/Combat/AC_AshWolf               Bauteil (Logik: Tools/archiv-altes-ash/add_wolf.mjs)
 #   /Game/Ash/Characters/Enemies/ABP_AshWolf         Animations-Blueprint auf SK_Wolf_Skeleton (Graph: add_wolf.mjs figur,
 #                                                     Sequenzen: setup_wolf_anim.py)
 #   /Game/Ash/Characters/Enemies/BP_AshEnemy_Wolf    Kind von ESRPG BP_Character_Base (Rezept ESRPG-Tier-Video,
 #     esrpg-community-wissen §1.6): Hauptmodell SK_Wolf + ABP_AshWolf, Jess-Teile leer, Fraktion Wolf, KI Detour-Controller,
 #     Werte laut Vorab-Prüfung V2 (docs/analysis/2026-10-10-paket-7d-wolf-vorabpruefung.md).
-# Mehrfach ausführbar (setzt Werte jedes Mal neu). Aufruf: ue_remote.py "G:/Game/Tools/create_wolf.py" --project Ash --timeout 300
+# Mehrfach ausführbar (setzt Werte jedes Mal neu). Aufruf: ue_remote.py "G:/Game/Tools/archiv-altes-ash/create_wolf.py" --project Ash --timeout 300
 import unreal
 
 TAG = "ASH-WOLF"
@@ -755,9 +755,9 @@ except Exception as e:
     print(TAG, "Ash-Variablen noch nicht da (erst add_wolf.mjs figur):", e)
 ```
 
-- [ ] **Step 4: Logik und Graphen – `Tools/add_wolf.mjs` (Abschnitt `figur`)**
+- [ ] **Step 4: Logik und Graphen – `Tools/archiv-altes-ash/add_wolf.mjs` (Abschnitt `figur`)**
 
-Kopf: die Zeilen 28–89 aus `Tools/add_bandit.mjs` wörtlich übernehmen (`url`, `BT`, `rpc`, Sitzungsaufbau, `call`, `graphNames`, `short`, `writeFn`, `compile`, `ensureVars`, `ensureFn`), im Text `ASH-BANDIT` durch `ASH-WOLF` ersetzen; dazu die Zeilen 38–41 aus `Tools/add_fp_holdpose.mjs` (`info`, `pin`, `idx`, `link`). Darunter:
+Kopf: die Zeilen 28–89 aus `Tools/archiv-altes-ash/add_bandit.mjs` wörtlich übernehmen (`url`, `BT`, `rpc`, Sitzungsaufbau, `call`, `graphNames`, `short`, `writeFn`, `compile`, `ensureVars`, `ensureFn`), im Text `ASH-BANDIT` durch `ASH-WOLF` ersetzen; dazu die Zeilen 38–41 aus `Tools/archiv-altes-ash/add_fp_holdpose.mjs` (`info`, `pin`, `idx`, `link`). Darunter:
 
 ```js
 // Paket 7d (Plan docs/superpowers/plans/2026-10-10-paket-7d-wolf.md): Logik des Wolfs. Abschnitte (Argument):
@@ -766,7 +766,7 @@ Kopf: die Zeilen 28–89 aus `Tools/add_bandit.mjs` wörtlich übernehmen (`url`
 //   kampf   (Task 4) Biss, Treffer-Richtung, Ziel nachtragen          rudel   (Task 5) Einkreisen, Flucht
 //   kadaver (Task 6) Tod -> Kadaver                                    revier  (Task 7) BP_AshWolfDen
 // Netz: Biss/Treffer/Tod setzt der Server als replizierte Serverzeit an der Figur; ABP_AshWolf liest sie auf jedem Rechner selbst.
-// Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_wolf.mjs <abschnitt|alle>   (Editor offen, kein Play)
+// Aufruf: MSYS_NO_PATHCONV=1 node Tools/archiv-altes-ash/add_wolf.mjs <abschnitt|alle>   (Editor offen, kein Play)
 const EN = "/Game/Ash/Characters/Enemies";
 const WOLF = `${EN}/BP_AshEnemy_Wolf.BP_AshEnemy_Wolf`;
 const WOLF_C = `${EN}/BP_AshEnemy_Wolf.BP_AshEnemy_Wolf_C`;
@@ -886,7 +886,7 @@ async function figur() {
 
   // --- BFL_AshWorld.DebugSpawn (nur Prüfskripte)
   await writeFn(BFL, "DebugSpawn", [["Which", "int"], ["Location", VEC], ["Spawned", { class: "/Script/Engine.Actor" }, "out"]], `(fn DebugSpawn (Which Location)
-  ; NUR für Prüfskripte (Tools/check_wolf.py): Wolf (0), Banditen-Nahkämpfer (1) oder ESRPG-Schwein (2) im laufenden Spiel
+  ; NUR für Prüfskripte (Tools/archiv-altes-ash/check_wolf.py): Wolf (0), Banditen-Nahkämpfer (1) oder ESRPG-Schwein (2) im laufenden Spiel
   ; erzeugen, mit KI-Controller. Im Spiel ruft das niemand auf.
   (bind tf (Math|Transform|MakeTransform :Location Location))
   (if (== Which 1)
@@ -928,13 +928,13 @@ await beginPlay();
 console.log("ASH-WOLF fertig");
 ```
 
-- [ ] **Step 5: Sequenzen ins AnimGraph – `Tools/setup_wolf_anim.py`**
+- [ ] **Step 5: Sequenzen ins AnimGraph – `Tools/archiv-altes-ash/setup_wolf_anim.py`**
 
 ```python
 # Paket 7d Task 3: Sequenzen und Einstellungen der Knoten im AnimGraph von ABP_AshWolf (Knoten legt add_wolf.mjs figur an).
 # Sequenz-Knoten nach Höhe sortiert: Stehen, Gehen, Rennen (Schleife), Tod (keine Schleife, hält das letzte Bild).
 # „Blend Poses by bool“ startet den Tod beim Umschalten von vorn. Mehrfach ausführbar.
-# Aufruf: ue_remote.py "G:/Game/Tools/setup_wolf_anim.py" --project Ash --timeout 120   (kein Play)
+# Aufruf: ue_remote.py "G:/Game/Tools/archiv-altes-ash/setup_wolf_anim.py" --project Ash --timeout 120   (kein Play)
 import unreal
 
 TAG = "ASH-WOLFANIM"
@@ -1049,10 +1049,10 @@ print(f"{TAG} NICHT gespeichert – offene Karten: {[p.get_name() for p in unrea
 
 ```bash
 PY="/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe"
-"$PY" Tools/ue_remote.py "G:/Game/Tools/create_wolf.py" --project Ash --timeout 300
-MSYS_NO_PATHCONV=1 node Tools/add_wolf.mjs figur
-"$PY" Tools/ue_remote.py "G:/Game/Tools/create_wolf.py" --project Ash --timeout 300     # zweiter Lauf: Ash-Werte
-"$PY" Tools/ue_remote.py "G:/Game/Tools/setup_wolf_anim.py" --project Ash --timeout 120
+"$PY" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/create_wolf.py" --project Ash --timeout 300
+MSYS_NO_PATHCONV=1 node Tools/archiv-altes-ash/add_wolf.mjs figur
+"$PY" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/create_wolf.py" --project Ash --timeout 300     # zweiter Lauf: Ash-Werte
+"$PY" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/setup_wolf_anim.py" --project Ash --timeout 120
 "$PY" Tools/ue_remote.py "G:/Game/Tools/place_wolfsrevier.py" --project Ash --timeout 120
 node .superpowers/sdd/2026-10-08-eigene-gegenstands-bps/dump_graphs.mjs   # Abzüge von AC_AshWolf, ABP_AshWolf, BFL_AshWorld lesen
 ```
@@ -1066,13 +1066,13 @@ S7even fragen: „Das Wolfsfeld (Ordner Wolfsrevier, nördlich der Kampfecke) st
 
 - [ ] **Step 9: Teil `aussehen` – muss bestehen**
 
-Run: `bash Tools/run_check.sh "Tools/check_wolf.py aussehen" ASH-WOLFCHECK` (Play auf 1 Spieler)
+Run: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_wolf.py aussehen" ASH-WOLFCHECK` (Play auf 1 Spieler)
 Expected: `ASH-WOLFCHECK aussehen: Laufen-Anteil bis …` (≥ 0,3) und `ASH-WOLFCHECK PASSED (0 Fehler)`. Ein Kontrollbild (`HighResShot 1` im Play) vom Wolf auf dem Feld in den Ledger: steht er auf dem Boden, Kopf in Laufrichtung?
 
 - [ ] **Step 10: Commit**
 
 ```bash
-git add Tools/create_wolf.py Tools/add_wolf.mjs Tools/setup_wolf_anim.py Tools/place_wolfsrevier.py Tools/check_wolf.py Ash/Content/Ash/Characters/Enemies/BP_AshEnemy_Wolf.uasset Ash/Content/Ash/Characters/Enemies/ABP_AshWolf.uasset Ash/Content/Ash/Systems/Combat/AC_AshWolf.uasset Ash/Content/Ash/Core/BFL_AshWorld.uasset
+git add Tools/archiv-altes-ash/create_wolf.py Tools/archiv-altes-ash/add_wolf.mjs Tools/archiv-altes-ash/setup_wolf_anim.py Tools/place_wolfsrevier.py Tools/archiv-altes-ash/check_wolf.py Ash/Content/Ash/Characters/Enemies/BP_AshEnemy_Wolf.uasset Ash/Content/Ash/Characters/Enemies/ABP_AshWolf.uasset Ash/Content/Ash/Systems/Combat/AC_AshWolf.uasset Ash/Content/Ash/Core/BFL_AshWorld.uasset
 git commit -m "Paket 7d Task 3: Wolf-Figur (SK_Wolf, ABP mit Gehen/Rennen/Tod, ohne Jess), Leben 80, Wolfsfeld auf dem Testgelände, DebugSpawn für Prüfungen; check_wolf aussehen PASSED
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
@@ -1084,8 +1084,8 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 4: Ziele, Biss, Treffer-Reaktion
 
 **Files:**
-- Modify: `Tools/add_wolf.mjs` (Abschnitt `kampf`)
-- Modify: `Tools/check_wolf.py` (Teile `ziele`, `biss`)
+- Modify: `Tools/archiv-altes-ash/add_wolf.mjs` (Abschnitt `kampf`)
+- Modify: `Tools/archiv-altes-ash/check_wolf.py` (Teile `ziele`, `biss`)
 
 **Interfaces:**
 - Consumes: Task 3 (`BP_AshEnemy_Wolf`, Zeitwerte, `AC_AshWolf`, `DebugSpawn`), Task 2 (Fraktion).
@@ -1222,7 +1222,7 @@ PARTS["biss"] = [(6.0, b_start), (20.0, b_check), (20.5, side(-1)), (21.0, hit_c
 
 - [ ] **Step 2: Laufen lassen – müssen scheitern**
 
-Run: `bash Tools/run_check.sh "Tools/check_wolf.py ziele" ASH-WOLFCHECK` und `bash Tools/run_check.sh "Tools/check_wolf.py biss" ASH-WOLFCHECK`
+Run: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_wolf.py ziele" ASH-WOLFCHECK` und `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_wolf.py biss" ASH-WOLFCHECK`
 Expected: `ziele` – `FEHLER Bandit nicht gebissen`; `biss` – `FEHLER nur 0 Bisse in 14 s`, `AshBiteStart nie gesetzt`, `Treffer-Reaktion fehlt`; beide `FAILED`.
 
 - [ ] **Step 3: Abschnitt `kampf` in `add_wolf.mjs`**
@@ -1341,7 +1341,7 @@ async function kampf() {
 }
 ```
 
-Standardwerte setzen: in `Tools/create_wolf.py` am Ende anfügen (läuft bei jedem Lauf, überspringt fehlende Variablen):
+Standardwerte setzen: in `Tools/archiv-altes-ash/create_wolf.py` am Ende anfügen (läuft bei jedem Lauf, überspringt fehlende Variablen):
 
 ```python
 # AC_AshWolf-Werte (Task 4–6; fehlende Variablen gibt es erst nach dem jeweiligen add_wolf.mjs-Abschnitt)
@@ -1360,8 +1360,8 @@ unreal.EditorAssetLibrary.save_loaded_asset(unreal.load_asset(COMP), only_if_is_
 - [ ] **Step 4: Ausführen**
 
 ```bash
-MSYS_NO_PATHCONV=1 node Tools/add_wolf.mjs kampf
-"$PY" Tools/ue_remote.py "G:/Game/Tools/create_wolf.py" --project Ash --timeout 300
+MSYS_NO_PATHCONV=1 node Tools/archiv-altes-ash/add_wolf.mjs kampf
+"$PY" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/create_wolf.py" --project Ash --timeout 300
 node .superpowers/sdd/2026-10-08-eigene-gegenstands-bps/dump_graphs.mjs
 ```
 Expected: `ASH-WOLF fertig`; im Abzug von `AC_AshWolf:EventGraph` Takte `ApplyStats`, `RefreshTarget`, `BiteTick`; `CheckBlocking` ruft `ACAshWolf|AllowHitReaction` (nicht `ACAshBandit`).
@@ -1369,12 +1369,12 @@ Expected: `ASH-WOLF fertig`; im Abzug von `AC_AshWolf:EventGraph` Takte `ApplySt
 - [ ] **Step 5: Teile `ziele` und `biss` – müssen bestehen**
 
 Run: wie Step 2. Expected: beide `ASH-WOLFCHECK PASSED (0 Fehler)`; `biss` zeigt 3–5 Bisse à 12–28.
-Danach Banditen-Gegenprobe (Fraktion geändert): `bash Tools/run_check.sh "Tools/check_bandits.py alarm" ASH-BANDITCHECK` → `PASSED`.
+Danach Banditen-Gegenprobe (Fraktion geändert): `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_bandits.py alarm" ASH-BANDITCHECK` → `PASSED`.
 
 - [ ] **Step 6: Commit**
 
 ```bash
-git add Tools/add_wolf.mjs Tools/create_wolf.py Tools/check_wolf.py Ash/Content/Ash/Characters/Enemies/BP_AshEnemy_Wolf.uasset Ash/Content/Ash/Systems/Combat/AC_AshWolf.uasset
+git add Tools/archiv-altes-ash/add_wolf.mjs Tools/archiv-altes-ash/create_wolf.py Tools/archiv-altes-ash/check_wolf.py Ash/Content/Ash/Characters/Enemies/BP_AshEnemy_Wolf.uasset Ash/Content/Ash/Systems/Combat/AC_AshWolf.uasset
 git commit -m "Paket 7d Task 4: Wolf beißt Spieler, Banditen und Tiere (20 Schaden, 3 s je Wolf, 0,8 s im Rudel), Treffer-Reaktion nach Richtung, repliziert über Serverzeit; check_wolf ziele/biss PASSED
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
@@ -1385,8 +1385,8 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 5: Einkreisen und Flucht
 
 **Files:**
-- Modify: `Tools/add_wolf.mjs` (Abschnitt `rudel`)
-- Modify: `Tools/check_wolf.py` (Teile `einkreisen`, `flucht`)
+- Modify: `Tools/archiv-altes-ash/add_wolf.mjs` (Abschnitt `rudel`)
+- Modify: `Tools/archiv-altes-ash/check_wolf.py` (Teile `einkreisen`, `flucht`)
 
 **Interfaces:**
 - Consumes: Task 4 (`BiteTick`, `Fleeing`, `AshBiteStart`).
@@ -1476,7 +1476,7 @@ PARTS["flucht"] = [(6.0, f_start), (10.0, f_wound), (16.0, f_check), (16.5, None
 
 - [ ] **Step 2: Laufen lassen – müssen scheitern**
 
-Run: `bash Tools/run_check.sh "Tools/check_wolf.py einkreisen" ASH-WOLFCHECK`, `bash Tools/run_check.sh "Tools/check_wolf.py flucht" ASH-WOLFCHECK`
+Run: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_wolf.py einkreisen" ASH-WOLFCHECK`, `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_wolf.py flucht" ASH-WOLFCHECK`
 Expected: `einkreisen` – `Wölfe stehen zu dicht nebeneinander` (ESRPG-Nahkampf läuft alle auf einen Punkt) oder `zwei Rudel-Bisse …` fehlt nicht, aber Winkel rot; `flucht` – `Wolf flieht nicht`. Beide `FAILED`.
 
 - [ ] **Step 3: Abschnitt `rudel` in `add_wolf.mjs`**
@@ -1583,21 +1583,21 @@ async function rudel() {
 - [ ] **Step 4: Ausführen**
 
 ```bash
-MSYS_NO_PATHCONV=1 node Tools/add_wolf.mjs rudel
-"$PY" Tools/ue_remote.py "G:/Game/Tools/create_wolf.py" --project Ash --timeout 300
+MSYS_NO_PATHCONV=1 node Tools/archiv-altes-ash/add_wolf.mjs rudel
+"$PY" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/create_wolf.py" --project Ash --timeout 300
 node .superpowers/sdd/2026-10-08-eigene-gegenstands-bps/dump_graphs.mjs
 ```
 Expected: `ASH-WOLF fertig`; im BeginPlay-Abzug zusätzlich `RingTick`, `FleeTick`.
 
 - [ ] **Step 5: Teile `einkreisen`, `flucht` und Gegenprobe `biss` – müssen bestehen**
 
-Run: wie Step 2, dazu `bash Tools/run_check.sh "Tools/check_wolf.py biss" ASH-WOLFCHECK`.
+Run: wie Step 2, dazu `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_wolf.py biss" ASH-WOLFCHECK`.
 Expected: alle drei `PASSED`. Schwankt `einkreisen` an der 50°-Grenze (wie 7b „verteilen“), zwei weitere Läufe; 2 von 3 grün → Ruling im Ledger mit den Messwerten, Handtest-Punkt w7d-2 entscheidet.
 
 - [ ] **Step 6: Commit**
 
 ```bash
-git add Tools/add_wolf.mjs Tools/create_wolf.py Tools/check_wolf.py Ash/Content/Ash/Systems/Combat/AC_AshWolf.uasset
+git add Tools/archiv-altes-ash/add_wolf.mjs Tools/archiv-altes-ash/create_wolf.py Tools/archiv-altes-ash/check_wolf.py Ash/Content/Ash/Systems/Combat/AC_AshWolf.uasset
 git commit -m "Paket 7d Task 5: Rudel kreist das Ziel ein (Ring 1,7 m, dreht langsam), Bisse abwechselnd; Flucht unter 25 % Leben; check_wolf einkreisen/flucht/biss PASSED
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
@@ -1609,9 +1609,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 **Files:**
 - Create (Editor): `/Game/Ash/Items/BP_AshCarcass_Wolf`
-- Create: `Tools/create_wolf_carcass.py`
-- Modify: `Tools/add_wolf.mjs` (Abschnitt `kadaver`)
-- Modify: `Tools/check_wolf.py` (Teil `kadaver`)
+- Create: `Tools/archiv-altes-ash/create_wolf_carcass.py`
+- Modify: `Tools/archiv-altes-ash/add_wolf.mjs` (Abschnitt `kadaver`)
+- Modify: `Tools/archiv-altes-ash/check_wolf.py` (Teil `kadaver`)
 
 **Interfaces:**
 - Consumes: Task 2 (`Ash_Wolf_Carcass`), Task 3 (`AshDeathStart`, ABP-Todespose), Task 1 V3 (Name des Sack-Bauteils).
@@ -1677,16 +1677,16 @@ PARTS["kadaver"] = [(6.0, kd_start), (14.0, kd_check1), (17.0, kd_check2), (17.5
 
 - [ ] **Step 2: Laufen lassen – muss scheitern**
 
-Run: `bash Tools/run_check.sh "Tools/check_wolf.py kadaver" ASH-WOLFCHECK`
+Run: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_wolf.py kadaver" ASH-WOLFCHECK`
 Expected: `FAILED Ausnahme … Asset fehlt: /Game/Ash/Items/BP_AshCarcass_Wolf` bzw. `FEHLER keine Todes-Pose`, `toter Wolf ist noch da`.
 
-- [ ] **Step 3: Kadaver-BP – `Tools/create_wolf_carcass.py`**
+- [ ] **Step 3: Kadaver-BP – `Tools/archiv-altes-ash/create_wolf_carcass.py`**
 
 ```python
 # Paket 7d Task 6: /Game/Ash/Items/BP_AshCarcass_Wolf (Kind von BP_AshCarcass, Paket 5): toter Wolf statt ESRPG-Sack.
 #   AshWolfBody: SK_Wolf, Einzel-Animation ANIM_Wolf_Death auf dem letzten Bild (jeder Rechner zeigt dieselbe Pose, ohne Logik);
 #   Sack-Bauteil (Name laut Vorab-Prüfung V3) unsichtbar; Beute Ash_Wolf_Carcass. Messer-Pflicht, Zerlegen, 30 min erbt er.
-# Mehrfach ausführbar. Aufruf: ue_remote.py "G:/Game/Tools/create_wolf_carcass.py" --project Ash --timeout 120   (kein Play)
+# Mehrfach ausführbar. Aufruf: ue_remote.py "G:/Game/Tools/archiv-altes-ash/create_wolf_carcass.py" --project Ash --timeout 120   (kein Play)
 import unreal
 
 TAG = "ASH-WOLFCARC"
@@ -1795,21 +1795,21 @@ async function kadaver() {
 - [ ] **Step 5: Ausführen**
 
 ```bash
-"$PY" Tools/ue_remote.py "G:/Game/Tools/create_wolf_carcass.py" --project Ash --timeout 120
-MSYS_NO_PATHCONV=1 node Tools/add_wolf.mjs kadaver
-"$PY" Tools/ue_remote.py "G:/Game/Tools/create_wolf.py" --project Ash --timeout 300     # CarcassDelay setzen
+"$PY" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/create_wolf_carcass.py" --project Ash --timeout 120
+MSYS_NO_PATHCONV=1 node Tools/archiv-altes-ash/add_wolf.mjs kadaver
+"$PY" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/create_wolf.py" --project Ash --timeout 300     # CarcassDelay setzen
 node .superpowers/sdd/2026-10-08-eigene-gegenstands-bps/dump_graphs.mjs
 ```
 Expected: `ASH-WOLFCARC gespeichert True Bauteile [… 'AshWolfBody' …]`, `ASH-WOLF fertig`; BeginPlay-Abzug enthält `DeathTick`.
 
 - [ ] **Step 6: Teil `kadaver` – muss bestehen; Gegenprobe**
 
-Run: `bash Tools/run_check.sh "Tools/check_wolf.py kadaver" ASH-WOLFCHECK` → `PASSED`. Dazu `ziele` erneut (tote Banditen/Schweine dürfen keinen Wolfs-Kadaver erzeugen; der Wolf-Kadaver entsteht nur am Wolf) → `PASSED`. Ein Kontrollbild des Kadavers (`HighResShot 1`) in den Ledger: liegt der Wolf auf dem Boden, keine Sack-Reste?
+Run: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_wolf.py kadaver" ASH-WOLFCHECK` → `PASSED`. Dazu `ziele` erneut (tote Banditen/Schweine dürfen keinen Wolfs-Kadaver erzeugen; der Wolf-Kadaver entsteht nur am Wolf) → `PASSED`. Ein Kontrollbild des Kadavers (`HighResShot 1`) in den Ledger: liegt der Wolf auf dem Boden, keine Sack-Reste?
 
 - [ ] **Step 7: Commit**
 
 ```bash
-git add Tools/create_wolf_carcass.py Tools/add_wolf.mjs Tools/create_wolf.py Tools/check_wolf.py Ash/Content/Ash/Items/BP_AshCarcass_Wolf.uasset Ash/Content/Ash/Characters/Enemies/BP_AshEnemy_Wolf.uasset Ash/Content/Ash/Systems/Combat/AC_AshWolf.uasset
+git add Tools/archiv-altes-ash/create_wolf_carcass.py Tools/archiv-altes-ash/add_wolf.mjs Tools/archiv-altes-ash/create_wolf.py Tools/archiv-altes-ash/check_wolf.py Ash/Content/Ash/Items/BP_AshCarcass_Wolf.uasset Ash/Content/Ash/Characters/Enemies/BP_AshEnemy_Wolf.uasset Ash/Content/Ash/Systems/Combat/AC_AshWolf.uasset
 git commit -m "Paket 7d Task 6: Wolf stirbt mit Todes-Animation und wird zum Kadaver (toter Wolf statt Sack, Fleisch/Fell/Knochen/Sehne, Messer nötig); kein Biss nach dem Tod; check_wolf kadaver PASSED
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
@@ -1821,9 +1821,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 **Files:**
 - Create (Editor): `/Game/Ash/Systems/Combat/BP_AshWolfDen`
-- Modify: `Tools/create_wolf.py` (Revier-Asset und Standardwerte)
-- Modify: `Tools/add_wolf.mjs` (Abschnitt `revier`)
-- Modify: `Tools/check_wolf.py` (Teil `revier`)
+- Modify: `Tools/archiv-altes-ash/create_wolf.py` (Revier-Asset und Standardwerte)
+- Modify: `Tools/archiv-altes-ash/add_wolf.mjs` (Abschnitt `revier`)
+- Modify: `Tools/archiv-altes-ash/check_wolf.py` (Teil `revier`)
 - Modify (Editor): `L_AshTests` (Reviere über `place_wolfsrevier.py`, Speichern nur nach Rücksprache)
 
 **Interfaces:**
@@ -1978,10 +1978,10 @@ PARTS["revier"] = [(6.0, r_start), (12.0, r_day_near), (17.0, r_night), (24.0, r
 
 - [ ] **Step 2: Laufen lassen – muss scheitern**
 
-Run: `bash Tools/run_check.sh "Tools/check_wolf.py revier" ASH-WOLFCHECK`
+Run: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_wolf.py revier" ASH-WOLFCHECK`
 Expected: `FAILED Ausnahme … Asset fehlt: /Game/Ash/Systems/Combat/BP_AshWolfDen`.
 
-- [ ] **Step 3: Revier-Asset – in `Tools/create_wolf.py` ergänzen**
+- [ ] **Step 3: Revier-Asset – in `Tools/archiv-altes-ash/create_wolf.py` ergänzen**
 
 Am Ende anfügen:
 
@@ -2173,9 +2173,9 @@ async function revier() {
 - [ ] **Step 5: Ausführen und Reviere setzen**
 
 ```bash
-"$PY" Tools/ue_remote.py "G:/Game/Tools/create_wolf.py" --project Ash --timeout 300       # legt BP_AshWolfDen an
-MSYS_NO_PATHCONV=1 node Tools/add_wolf.mjs revier
-"$PY" Tools/ue_remote.py "G:/Game/Tools/create_wolf.py" --project Ash --timeout 300       # Standardwerte des Reviers
+"$PY" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/create_wolf.py" --project Ash --timeout 300       # legt BP_AshWolfDen an
+MSYS_NO_PATHCONV=1 node Tools/archiv-altes-ash/add_wolf.mjs revier
+"$PY" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/create_wolf.py" --project Ash --timeout 300       # Standardwerte des Reviers
 "$PY" Tools/ue_remote.py "G:/Game/Tools/place_wolfsrevier.py" --project Ash --timeout 120  # Feld + zwei Reviere
 node .superpowers/sdd/2026-10-08-eigene-gegenstands-bps/dump_graphs.mjs
 ```
@@ -2183,13 +2183,13 @@ Expected: `ASH-WOLFSREVIER Reviere gesetzt: Wolfsrevier_Feld, Wolfsrevier_Raum`,
 
 - [ ] **Step 6: Teil `revier` – muss bestehen; Gegenproben**
 
-Run: `bash Tools/run_check.sh "Tools/check_wolf.py revier" ASH-WOLFCHECK` → `PASSED`, Zustandszeilen im Ledger.
+Run: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_wolf.py revier" ASH-WOLFCHECK` → `PASSED`, Zustandszeilen im Ledger.
 Gegenproben: `biss` und `kadaver` erneut (Revier ist tagsüber ruhend und darf Prüf-Wölfe außerhalb `DenRadius` nicht anfassen) → `PASSED`.
 
 - [ ] **Step 7: Commit**
 
 ```bash
-git add Tools/add_wolf.mjs Tools/create_wolf.py Tools/check_wolf.py Tools/place_wolfsrevier.py Ash/Content/Ash/Systems/Combat/BP_AshWolfDen.uasset
+git add Tools/archiv-altes-ash/add_wolf.mjs Tools/archiv-altes-ash/create_wolf.py Tools/archiv-altes-ash/check_wolf.py Tools/place_wolfsrevier.py Ash/Content/Ash/Systems/Combat/BP_AshWolfDen.uasset
 git commit -m "Paket 7d Task 7: Wolfsrevier – Rudel 2–3 nur nachts und nur nahe Spielern, jagt den nächsten Spieler, schläft fern/am Morgen (nicht mitten im Kampf), neu nach 2 Spieltagen; check_wolf revier PASSED
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
@@ -2201,8 +2201,8 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 8: Koop-Abschluss, Sammellauf, Handtest
 
 **Files:**
-- Create: `Tools/check_wolf_all.sh`
-- Modify: `Tools/check_wolf.py` (Teil `koop`)
+- Create: `Tools/archiv-altes-ash/check_wolf_all.sh`
+- Modify: `Tools/archiv-altes-ash/check_wolf.py` (Teil `koop`)
 - Modify: `docs/tests/2026-10-09-abnahme-punkte.json` (Gruppe „Wolf (7d)“), `docs/tests/seiten/ash-abnahme.html`, `docs/tests/2026-10-09-abnahme.md` (erzeugt)
 - Modify: `docs/analysis/2026-10-08-gesamtueberblick-roadmap.md` (Zeile 7d), Ledger
 
@@ -2303,24 +2303,24 @@ def k_dead():
 PARTS["koop"] = [(6.0, k_start), (16.0, k_hunt), (26.0, k_bite), (27.0, k_hit), (31.0, k_dead), (31.5, None)]
 ```
 
-- [ ] **Step 2: Sammellauf-Skript `Tools/check_wolf_all.sh`**
+- [ ] **Step 2: Sammellauf-Skript `Tools/archiv-altes-ash/check_wolf_all.sh`**
 
 ```bash
 #!/usr/bin/env bash
-# Paket 7d: alle Ein-Spieler-Teile von Tools/check_wolf.py, jeder in eigener Play-Sitzung (frischer Zustand), dazu `daten` ohne Play.
-# Teil koop läuft getrennt mit 2 Spielern:  Tools/run_check.sh "Tools/check_wolf.py koop" ASH-WOLFCHECK
-# Aufruf (Git Bash, Repo-Wurzel): Tools/check_wolf_all.sh   – Exit 0 nur, wenn alle Teile PASSED
+# Paket 7d: alle Ein-Spieler-Teile von Tools/archiv-altes-ash/check_wolf.py, jeder in eigener Play-Sitzung (frischer Zustand), dazu `daten` ohne Play.
+# Teil koop läuft getrennt mit 2 Spielern:  Tools/run_check.sh "Tools/archiv-altes-ash/check_wolf.py koop" ASH-WOLFCHECK
+# Aufruf (Git Bash, Repo-Wurzel): Tools/archiv-altes-ash/check_wolf_all.sh   – Exit 0 nur, wenn alle Teile PASSED
 ini="G:/Game/Ash/Saved/Config/WindowsEditor/EditorPerProjectUserSettings.ini"
 if grep -q "^PlayNumberOfClients=2" "$ini"; then
   echo "ASH-WOLFCHECK ABBRUCH: Play steht auf 2 Spieler – für den Sammellauf auf 1 stellen (Editor > Play > Number of Players)"; exit 2
 fi
 py="/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe"
 fail=0
-out=$("$py" G:/Game/Tools/ue_remote.py "G:/Game/Tools/check_wolf.py daten" --project Ash --timeout 120 2>&1 | grep -a "ASH-WOLFCHECK")
+out=$("$py" G:/Game/Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/check_wolf.py daten" --project Ash --timeout 120 2>&1 | grep -a "ASH-WOLFCHECK")
 echo "== daten: $(echo "$out" | tail -1)"
 echo "$out" | grep -q "ASH-WOLFCHECK PASSED" || fail=1
 for part in aussehen ziele biss einkreisen flucht kadaver revier; do
-  out=$(Tools/run_check.sh "Tools/check_wolf.py $part" ASH-WOLFCHECK "FEHLER" 2>&1 | tail -6)
+  out=$(Tools/run_check.sh "Tools/archiv-altes-ash/check_wolf.py $part" ASH-WOLFCHECK "FEHLER" 2>&1 | tail -6)
   verdict=$(echo "$out" | grep -a "ASH-WOLFCHECK \(PASSED\|FAILED\)" | tail -1)
   echo "== $part: ${verdict:-KEIN URTEIL}"
   echo "$out" | grep -a "FEHLER" | sed 's/^/   /'
@@ -2332,14 +2332,14 @@ exit $fail
 
 - [ ] **Step 3: Sammellauf und Gegenproben (1 Spieler)**
 
-Run: `bash Tools/check_wolf_all.sh`
+Run: `bash Tools/archiv-altes-ash/check_wolf_all.sh`
 Expected: `ASH-WOLFCHECK ALLE TEILE PASSED`.
-Gegenproben Banditen (Fraktions-Änderung) mit 1 Spieler: `bash Tools/run_check.sh "Tools/check_bandits.py ki" ASH-BANDITCHECK`, `… werte …`, `… alarm …` → je `PASSED`.
+Gegenproben Banditen (Fraktions-Änderung) mit 1 Spieler: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_bandits.py ki" ASH-BANDITCHECK`, `… werte …`, `… alarm …` → je `PASSED`.
 
 - [ ] **Step 4: Zwei-Spieler-Lauf (zählt gegen die 3 je Sitzung)**
 
 S7even bitten, Play auf 2 Spieler zu stellen (oder Einstellung per Editor-Oberfläche), dann:
-Run: `bash Tools/run_check.sh "Tools/check_wolf.py koop" ASH-WOLFCHECK`
+Run: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_wolf.py koop" ASH-WOLFCHECK`
 Expected: `ASH-WOLFCHECK PASSED (0 Fehler)`. Bei Rot: Ursache im Ledger, Fix, höchstens noch ein Lauf in dieser Sitzung.
 
 - [ ] **Step 5: Handtest-Punkte auf die Abnahme-Seite**
@@ -2361,7 +2361,7 @@ An `docs/tests/2026-10-09-abnahme-punkte.json` (Liste) anhängen, je Eintrag `{"
 
 Dann:
 ```bash
-python Tools/build_abnahme.py docs/tests/2026-10-09-abnahme-punkte.json
+python Tools/archiv-altes-ash/build_abnahme.py docs/tests/2026-10-09-abnahme-punkte.json
 ```
 und die Seite per Artifact-Werkzeug auf dieselbe Adresse neu veröffentlichen (`https://claude.ai/artifact/JymP8Q1RJRocW6vEQ9q8et`, vorher `action: "read"`, damit vorhandene Stände erhalten bleiben). S7even den Link mit dem Hinweis „Gruppe Wolf (7d), Testgelände Wolfsfeld nördlich der Kampfecke“ geben.
 
@@ -2370,7 +2370,7 @@ und die Seite per Artifact-Werkzeug auf dieselbe Adresse neu veröffentlichen (`
 Roadmap `docs/analysis/2026-10-08-gesamtueberblick-roadmap.md` §1: Zeile „Paket 7c/7d/7e“ → 7d „gebaut, Handtest offen“. Ledger mit allen Rulings und Messwerten.
 
 ```bash
-git add Tools/check_wolf.py Tools/check_wolf_all.sh docs/tests/2026-10-09-abnahme-punkte.json docs/tests/seiten/ash-abnahme.html docs/tests/2026-10-09-abnahme.md docs/analysis/2026-10-08-gesamtueberblick-roadmap.md .superpowers/sdd/2026-10-10-paket-7d-wolf/progress.md
+git add Tools/archiv-altes-ash/check_wolf.py Tools/archiv-altes-ash/check_wolf_all.sh docs/tests/2026-10-09-abnahme-punkte.json docs/tests/seiten/ash-abnahme.html docs/tests/2026-10-09-abnahme.md docs/analysis/2026-10-08-gesamtueberblick-roadmap.md .superpowers/sdd/2026-10-10-paket-7d-wolf/progress.md
 git commit -m "Paket 7d Task 8: Koop-Prüfung Wolf (Mitspieler gejagt, Biss/Treffer/Tod/Kadaver kommen an), Sammellauf check_wolf_all, Handtest-Punkte w7d-1..10 auf der Abnahme-Seite
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"

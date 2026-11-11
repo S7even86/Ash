@@ -35,7 +35,7 @@ im Repo. Offen (unten).
 
 ## Offen – für den Morgen mit dir (Bildschirm an)
 
-1. **Koop mit 2 Fenstern:** Prüfteil `Tools/run_check.sh "Tools/check_gasp_bewegung.py koop_figur" ASH-GASPBEW` ist geschrieben,
+1. **Koop mit 2 Fenstern:** Prüfteil `Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py koop_figur" ASH-GASPBEW` ist geschrieben,
    noch nicht gelaufen. Dazu die alten Zwei-Fenster-Prüfungen `check_dodge_release.py`, `check_fp_holdpose.py`.
    Risiko laut Review: Ich-Sicht/Anvisieren sind lokale Zustände – beim Mitspieler könnte die Drehung kurz abweichen, und seine Kopie
    bekommt keine Beschleunigung (Gleiten?).

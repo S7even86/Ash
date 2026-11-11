@@ -6,12 +6,12 @@ Mandat S7even 00:30: „arbeite das alles ab, ich will gute Ergebnisse sehen.“
 
 | Was | Wo | Prüfung |
 |---|---|---|
-| **Asset-Leiter Block B:** Lagerfeuer (Medieval Campfire), Werkbank (Potting Bench 1,4-fach, `BP_AshWorkbench`), Truhe (MGE Holztruhe, `BP_AshChest`, Deckel fest), Flagge (Fantasy Flag02 0,35-fach, `BP_AshFlag`, heißt „Flagge“), Tür (Medieval Houses, Versatz berechnet), Wandfackel (Fantasy Torch02, `BP_AshWallTorch`) | `Tools/building_meshes_plan.py`, `setup_building_meshes.py`, `ash_tables/apply_building_meshes.py` | `check_building_meshes.py` PASSED (9 Objekte im Play mit neuem Modell) |
+| **Asset-Leiter Block B:** Lagerfeuer (Medieval Campfire), Werkbank (Potting Bench 1,4-fach, `BP_AshWorkbench`), Truhe (MGE Holztruhe, `BP_AshChest`, Deckel fest), Flagge (Fantasy Flag02 0,35-fach, `BP_AshFlag`, heißt „Flagge“), Tür (Medieval Houses, Versatz berechnet), Wandfackel (Fantasy Torch02, `BP_AshWallTorch`) | `Tools/archiv-altes-ash/building_meshes_plan.py`, `setup_building_meshes.py`, `ash_tables/apply_building_meshes.py` | `check_building_meshes.py` PASSED (9 Objekte im Play mit neuem Modell) |
 | **Block B7:** Bett, Fenster, Stehfackel = ESRPG-Form als Ash-Kopie mit dunklem Holz `MI_Ash_Holz_Dunkel` (Brushify `MI_Wood_Brown`, Physik `PM_Wood`) | `/Game/Ash/Items/Meshes/SM_Ash*`, `/Game/Ash/Items/Materials/` | dito |
-| **Physik-Materialien** auf 17 Hersteller-Materialien der neuen Modelle (Stein/Erz/Eisen/Lagerfeuer `PM_Rock`, Holz/Bank/Tür/Fackel/Flagge `PM_Wood`) | `Tools/fix_vendor_physmats.py` (nach Neu-Import wiederholen) | `--check` PASSED |
-| **38 Inventar-Symbole** für alle getauschten Modelle (256 px, UI-Gruppe), Kontaktbogen `docs/reference/galerie-basics/symbole_0710.png` | `Tools/render_icons.py`, `ash_tables/apply_icons.py`, `/Game/Ash/UI/Icons/` | `check_icons.py` PASSED |
-| **k7** Teleport beim Loslassen in der Seitrolle: Bewegungseingabe während der Rolle aus (0,95 s) | `AC_AshDodge.LockMoveInput` (`Tools/add_dodge.mjs`) | `check_combat` PASSED |
-| **ng7b / g7** Flucht rückwärts: Bandit schaut jetzt in Laufrichtung (Wahrnehmung aus, Ziel gelöscht, Fokuspunkt = Etappenziel) | `AC_AshBandit.FleeTick` (`Tools/add_bandit.mjs`) | `check_bandits flucht` Blick −1,00 → 1,00; Gesamtlauf 19/19 |
+| **Physik-Materialien** auf 17 Hersteller-Materialien der neuen Modelle (Stein/Erz/Eisen/Lagerfeuer `PM_Rock`, Holz/Bank/Tür/Fackel/Flagge `PM_Wood`) | `Tools/archiv-altes-ash/fix_vendor_physmats.py` (nach Neu-Import wiederholen) | `--check` PASSED |
+| **38 Inventar-Symbole** für alle getauschten Modelle (256 px, UI-Gruppe), Kontaktbogen `docs/reference/galerie-basics/symbole_0710.png` | `Tools/archiv-altes-ash/render_icons.py`, `ash_tables/apply_icons.py`, `/Game/Ash/UI/Icons/` | `check_icons.py` PASSED |
+| **k7** Teleport beim Loslassen in der Seitrolle: Bewegungseingabe während der Rolle aus (0,95 s) | `AC_AshDodge.LockMoveInput` (`Tools/archiv-altes-ash/add_dodge.mjs`) | `check_combat` PASSED |
+| **ng7b / g7** Flucht rückwärts: Bandit schaut jetzt in Laufrichtung (Wahrnehmung aus, Ziel gelöscht, Fokuspunkt = Etappenziel) | `AC_AshBandit.FleeTick` (`Tools/archiv-altes-ash/add_bandit.mjs`) | `check_bandits flucht` Blick −1,00 → 1,00; Gesamtlauf 19/19 |
 | **nr1 / ws3** Regen: Kasten 85 → 110 m (sichtbar bis ca. 55 m), Rate = Stärke^1,5 × 60000 (Starkregen doppelt dicht) | `NS_AshRain`, `BP_AshSkyDriver` | `check_weather_assets`, `check_weather_fx` PASSED |
 | **c9** Ziel aus den ersten 0,1 s landet im Blackboard (`RefreshTarget`); **c10** 37 Prüfskripte messen in Spielzeit | `add_bandit.mjs`, `Tools/check_*.py` | `check_bandits werte`, `check_survival` PASSED |
 
@@ -55,7 +55,7 @@ Mandat S7even 00:30: „arbeite das alles ab, ich will gute Ergebnisse sehen.“
 
 1. Rollensperre nur, wenn der Server die Rolle annimmt (lebt, Ausdauer, Boden, kein Wasser, nicht überladen, kein Schlag vor dem Treffer-Moment, Abklingzeit) – sonst stand die Figur 0,95 s still.
 2. Sperre lädt bei verketteten Rollen neu (sonst kam k7 beim schnellen Rollen zurück).
-3. Vorplatzierte Werkbank der Testkarte (ESRPG-Elternklasse) gegen `BP_AshWorkbench` getauscht (`Tools/swap_placed_buildings.py`), **Karte nicht gespeichert** – bitte mit e4 zusammen speichern. Im Tal steht `Start_Werkbank` noch in der Elternklasse: Skript dort laufen lassen, wenn das Tal geladen ist.
+3. Vorplatzierte Werkbank der Testkarte (ESRPG-Elternklasse) gegen `BP_AshWorkbench` getauscht (`Tools/archiv-altes-ash/swap_placed_buildings.py`), **Karte nicht gespeichert** – bitte mit e4 zusammen speichern. Im Tal steht `Start_Werkbank` noch in der Elternklasse: Skript dort laufen lassen, wenn das Tal geladen ist.
 4. Rezeptliste: 35 Rezepte zeigen jetzt die neuen Symbole, das Flaggen-Rezept heißt „Flagge“.
 5. `ash_items_slice.csv` hätte Messer und Kupfererz beim nächsten `apply_slice`/`apply_items` still auf ESRPG-Modelle zurückgesetzt – `item_row` behält jetzt Modell, Handles und Symbol getauschter Zeilen; `apply_meshes.py --check` prüft das.
 6. `check_water.py` fehlte beim Umstellen auf die Spielzeit-Uhr – nachgerüstet, Becken-Prüfung grün.

@@ -1,5 +1,5 @@
-# Vergleichsbilder Glasflasche (02.11., S7even „erst vergleichen“): Alchemist-Flasche aus den Tisch-Exporten (Tools/lager_alchemytisch_export.py)
-# und, falls schon exportiert, die acht Wikinger-Flaschen (Tools/lager_flaschen_export.py). Gleicher Hintergrund, gleiches Licht, je Flasche ein Bild.
+# Vergleichsbilder Glasflasche (02.11., S7even „erst vergleichen“): Alchemist-Flasche aus den Tisch-Exporten (Tools/archiv-altes-ash/lager_alchemytisch_export.py)
+# und, falls schon exportiert, die acht Wikinger-Flaschen (Tools/archiv-altes-ash/lager_flaschen_export.py). Gleicher Hintergrund, gleiches Licht, je Flasche ein Bild.
 # Einfache Farben statt Paket-Materialien; die Wikinger-Flaschen tragen ihre echte Farbtextur. Ergebnis: Tools/blender/out/flaschen/*.jpg (Cycles, CPU).
 # Aufruf: "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python Tools/blender/render_flaschen.py
 import glob

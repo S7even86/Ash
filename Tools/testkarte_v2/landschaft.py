@@ -1,6 +1,6 @@
 # Testkarte V2: formt und bemalt die Brushify-Landschaft, die S7even am 28.10. von Hand angelegt hat (MI_Landscape_2041).
 #  Höhe: flach auf 0, dazu der Badeteich als runde Mulde (Ufer flach auslaufend, Mitte 5,5 m tief); seit 29.10. Flussbett im
-#  Südstreifen und Strand/Küste am Ostrand (Wasser-Plugins, Tools/wasser_plugins.py setzt Fluss, Meer und Schwimm-Volumen); seit 29.10.
+#  Südstreifen und Strand/Küste am Ostrand (Wasser-Plugins, Tools/archiv-altes-ash/wasser_plugins.py setzt Fluss, Meer und Schwimm-Volumen); seit 29.10.
 #  nachmittags sanfte Hügel am West- und Nordrand und ein flacher Rücken südlich des Flusses (S7even „Rand und Horizont“, huegel_h),
 #  Waldboden (Forest) unter dem Waldrand (Bäume: waldrand.py).
 #  Schichten: Grass überall, Desert für Arena und Schießbahn, Forest fürs Waldstück, Mud für Straßen und Gassen, Bauernhof,

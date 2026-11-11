@@ -6,7 +6,7 @@ Datum: 2026-09-29 · Status: **entschieden** · Bezug: Spec v2 §4.2 „Weltzust
 Die sichtbare Erholung des Tals nach der Siegel-Reparatur soll über Runtime Data Layers laufen (`DL_Valley_Corrupted` aus, `DL_Valley_Healthy` an). Bleibt ein zur Laufzeit umgeschalteter Data Layer über ESRPG-Speichern/-Laden erhalten?
 
 ## Vorgehen
-- Testkarte `/Game/Ash/Spike/Demo_WP` (lokal, nicht im Repo), Skripte `Tools/spike_b_setup.py` und `Tools/spike_b_toggle.py`.
+- Testkarte `/Game/Ash/Spike/Demo_WP` (lokal, nicht im Repo), Skripte `Tools/archiv-altes-ash/spike_b_setup.py` und `Tools/archiv-altes-ash/spike_b_toggle.py`.
 - Data Layer Asset `DL_SpikeCorrupted` (Typ Runtime), Instanz in der Karte mit Anfangszustand **Unloaded**, 3 Würfel zugeordnet.
 - PIE (1 Spieler, S7even): Zustand gelesen, per `wp.Runtime.SetDataLayerRuntimeState Activated DL_SpikeCorrupted` (Server) eingeschaltet, mit ESRPG gespeichert (Pos1 → Save), PIE beendet, neu gestartet, geladen (Pos1 → Load → Yes).
 

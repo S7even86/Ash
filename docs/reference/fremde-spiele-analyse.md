@@ -186,7 +186,7 @@ Plan in [2026-10-06-ash-slice-v2-teil2.md](../superpowers/plans/2026-10-06-ash-s
 - **Wunschliste:**
   - Alle Waffenklassen, jede mit vollem Satz: unbewaffnet, Messer, Einhandschwert, Axt, Speer, Zweihänder, Bogen, Werkzeuge.
   - Die gesamte Bewegung überarbeiten (Start, Stopp, Drehen, Hang, Sprung, Rolle, Schwimmen, Klettern). Ob die Epic-Bewegungs-Animationen (GASP) passen, entscheidet ein Probelauf. Die ESRPG-Kopplungen (Schritte, Sprint-Ausdauer, Zielen, Haltungen) müssen bleiben.
-- **Quelle:** Quaternius Universal Animation Library 1+2 (CC0) liegt im Lager unter `/Game/Vendor/QuaterniusUAL` (4×43 Animationen, ein gemeinsames Skelett, 30 Bilder pro Sekunde; Werkzeuge `Tools/lager_import_ual.py` und `lager_check_ual.py`). **Es fehlen** Speer, Zweihänder und Axt-Kampf.
+- **Quelle:** Quaternius Universal Animation Library 1+2 (CC0) liegt im Lager unter `/Game/Vendor/QuaterniusUAL` (4×43 Animationen, ein gemeinsames Skelett, 30 Bilder pro Sekunde; Werkzeuge `Tools/archiv-altes-ash/lager_import_ual.py` und `lager_check_ual.py`). **Es fehlen** Speer, Zweihänder und Axt-Kampf.
 - Für die Video-Messung in §4 passen die Quaternius-Schwert-Kombos als „Ash vorher“-Szene.
 
 ### 5.3 Lizenzierte Vorlagen für Kampf und Systeme (Cosmos)

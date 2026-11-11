@@ -1,7 +1,7 @@
 # Spielt die Ash-Zeilen für Paket 6 in ESRPG-Tabellen ein: Status-Effekte "Unterkühlt", "Frierend", "Erschöpft";
 # das Bett (DT_BuildingObjects, Zeile Building_Bed) bekommt die Klasse BP_AshBed (Schlafen überspringt die Nacht).
 # Aufruf im laufenden Editor: <Engine-Python> Tools/ue_remote.py G:/Game/Tools/ash_tables/apply_paket6.py
-# Vorher Tools/setup_paket6.py (legt die Effekt-Klasse BP_AshStatusEffect_Cold an).
+# Vorher Tools/archiv-altes-ash/setup_paket6.py (legt die Effekt-Klasse BP_AshStatusEffect_Cold an).
 #
 # Über CSV, nicht über die MCP-DataTableTools (die überschreiben bei Tabellen mit Spalte "Name" alle Anzeigenamen).
 # Vor dem Speichern wird geprüft, dass jede bestehende Zeile unverändert ist; sonst wird die Tabelle von der Platte neu
@@ -23,7 +23,7 @@ if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor
 BED_CLASS = "/Script/Engine.BlueprintGeneratedClass'/Game/Ash/Items/BP_AshBed.BP_AshBed_C'"
 for needed in ("/Game/Ash/Systems/Survival/BP_AshStatusEffect_Cold", "/Game/Ash/Items/BP_AshBed"):
     if not unreal.EditorAssetLibrary.does_asset_exist(needed):
-        raise RuntimeError(f"ASH-P6: {needed} fehlt – erst Tools/setup_paket6.py")
+        raise RuntimeError(f"ASH-P6: {needed} fehlt – erst Tools/archiv-altes-ash/setup_paket6.py")
 
 
 def text(key, value):

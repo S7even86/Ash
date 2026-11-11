@@ -26,7 +26,7 @@ auf `L_AshTests` (738a5cf2b, 2e7c00baa, e0a50c092 Prüfungen PASSED).
 **Pflanzen-Rohstoffe (17.10.)** – Bedarf und Einbauplan (7758f98ed), Lager-Sichtungskarte `L_Sichtung_9_Pflanzen` mit 293 Modellen
 (bf1a43e97, 932c21363), Auswahl-Seite mit S7evens Nummern, Entscheidungen (dc79e29d9 … e9202de03).
 Teil 1 ohne Editor (2a2706e2f): Harz, Eisenhut, 3 Beeren, 3 Pilze, Flachs, Hanf, Pflanzenschnur in den Tabellen, Beute, 3 Rezepte,
-Bauskript `Tools/pflanzen_setup.py`. Teil 2 im Editor (15caee11c, 1c874e3a1): 4 Pakete aus dem Lager, Tabellen eingespielt,
+Bauskript `Tools/archiv-altes-ash/pflanzen_setup.py`. Teil 2 im Editor (15caee11c, 1c874e3a1): 4 Pakete aus dem Lager, Tabellen eingespielt,
 23 Sammelpflanzen gebaut (Prüfung PASSED), Testreihe im Wald. Rezept-Quelle nachgetragen (fdcadd883).
 
 ## Entscheidungen von S7even
@@ -51,7 +51,7 @@ Bauskript `Tools/pflanzen_setup.py`. Teil 2 im Editor (15caee11c, 1c874e3a1): 4 
 - **Bau-Skalierung** (`build_scale3d`) wirkt nicht bei jedem Modell (DzenGame-Pilze blieben 72 cm, auch nach Neubau). Sicher: Eckpunkte
   über die Mesh-Beschreibung verkleinern, neu bauen, Kollision neu anlegen.
 - **Wiesenblumen-Materialien** (PN Meadow Flowers) haben den Farb-Parameter `Tint`.
-- **Rezept-Info ist eine erzeugte Datei:** `ash_recipe_info.csv` kommt aus `Tools/build_recipe_info.py`; neue Rezepte gehören in
+- **Rezept-Info ist eine erzeugte Datei:** `ash_recipe_info.csv` kommt aus `Tools/archiv-altes-ash/build_recipe_info.py`; neue Rezepte gehören in
   `ash_recipe_extra.csv`. Das Werkzeug ist derzeit nicht im Gleichstand (würde 30 Bauteil-Rezepte streichen) → nicht laufen lassen.
 - **Lager → Ash:** ganzes Paket im Lager mit `lager_sort_pack.py` nach Vendor, `scan_broken_mis.py`, Lager mit `quit_editor` schließen,
   `robocopy` nach Ash. Einzelne Modelle eines Pakets, das schon unter Vendor liegt: Abhängigkeiten auflisten und genau diese Dateien kopieren.

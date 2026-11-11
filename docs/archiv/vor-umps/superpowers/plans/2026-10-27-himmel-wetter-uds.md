@@ -61,13 +61,13 @@ Weltraum-Ebene mit Planeten und Nebeln, Fahrzeugfenster und Scheibenwischer, San
 ## Aufgaben
 
 ### 0. Probe und Messung
-- Schritte: Kopie der Testkarte `L_AshTests_V2` als `L_AshTests_UDS` anlegen. DVS und `BP_AshSkyDriver` dort ausblenden, `Ultra_Dynamic_Sky` und `Ultra_Dynamic_Weather` setzen, Projekt-Einstellungen nach den Hinweisen des Pakets prüfen (Konfigurations-Manager). Mit `Tools/probe_perf.py` messen: klar, bewölkt, Nebel, Regen, Gewitter, je „niedrig“ und „hoch“, einmal mit DVS auf der Originalkarte zum Vergleich.
+- Schritte: Kopie der Testkarte `L_AshTests_V2` als `L_AshTests_UDS` anlegen. DVS und `BP_AshSkyDriver` dort ausblenden, `Ultra_Dynamic_Sky` und `Ultra_Dynamic_Weather` setzen, Projekt-Einstellungen nach den Hinweisen des Pakets prüfen (Konfigurations-Manager). Mit `Tools/archiv-altes-ash/probe_perf.py` messen: klar, bewölkt, Nebel, Regen, Gewitter, je „niedrig“ und „hoch“, einmal mit DVS auf der Originalkarte zum Vergleich.
 - Prüfung: Messwerte als Tabelle im Bericht. Vier Tageszeiten als Bilder, Wahl nach Bildern (H10). Zwei Fenster im Koop starten ohne Fehler.
 - Commit: Probekarte und Messbericht `docs/analysis/2026-…-uds-probe.md`.
 
 ### 1. Treiber vom Wettermanager zu UDS
 - Schritte: Neuer `BP_AshSkyDriver_UDS` neben den alten Treibern. Er liest vom Wettermanager `TimeOfDay`, `DayLengthMinutes`, `Season`, `WeatherState` und `PrecipStrength` und setzt in UDS die Uhrzeit, in UDW die passende Wetter-Vorlage mit Übergangsdauer und die Jahreszeit. Beim Schlafen mit Zeitsprung schaltet er sofort um, ohne Übergang. Im Paket bleiben aus: eigene Zeit-Animation, Zufallswetter, Zeit-Replikation.
-- Prüfung: `Tools/check_weather_uds.py`: Uhrzeit, Wetterwechsel, Schlafen und Laden eines Spielstands setzen UDS richtig. Zweites Fenster im Koop zeigt dasselbe Wetter.
+- Prüfung: `Tools/archiv-altes-ash/check_weather_uds.py`: Uhrzeit, Wetterwechsel, Schlafen und Laden eines Spielstands setzen UDS richtig. Zweites Fenster im Koop zeigt dasselbe Wetter.
 - Commit: Treiber, Prüfskript, Anleitung § „Himmel und Wetter (UDS)“.
 
 ### 2. Himmel und Licht (Reihenfolge Z10, Schritt 1)

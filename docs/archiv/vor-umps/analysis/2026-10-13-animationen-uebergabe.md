@@ -7,9 +7,9 @@ Alles liegt auf `phase0-fundament`, nichts gepusht. Letzter Commit dieses Chats:
 
 1. **Halterungen** (Waffen am Körper): `AC_AshHolster`, Gegenstands-Sockel `AshHalter_L_/R_/Ruecken_<Name>` (48) am Körpermodell, Werkzeuge
    mit dem Stiel nach oben (`KOPF_OBEN = False`), Haltung kippen im Ducken/Sitzen. Anleitung `docs/anleitungen/editor-einstellungen.md` §41/§42.
-2. **Testgelände:** Waffen-Tische Hüfte/Rücken (`Tools/place_waffen_tisch.py`), Bogen-Tisch.
-3. **Zieh-Animationen gesucht:** 52 Kandidaten aus 9 Paketen im Lager vermessen (`Tools/lager_zieh_vermessen.py`), Sichtungskarte
-   `Lager: /Game/Sichtung/L_Sichtung_Ziehen` (Filmstreifen + Schleifen-Figur, `Tools/lager_zieh_karte.py`), Übersicht-Seite
+2. **Testgelände:** Waffen-Tische Hüfte/Rücken (`Tools/archiv-altes-ash/place_waffen_tisch.py`), Bogen-Tisch.
+3. **Zieh-Animationen gesucht:** 52 Kandidaten aus 9 Paketen im Lager vermessen (`Tools/archiv-altes-ash/lager_zieh_vermessen.py`), Sichtungskarte
+   `Lager: /Game/Sichtung/L_Sichtung_Ziehen` (Filmstreifen + Schleifen-Figur, `Tools/archiv-altes-ash/lager_zieh_karte.py`), Übersicht-Seite
    https://claude.ai/artifact/CwSbpr4qKtq6J2myrvTQb7, Quellen `docs/reference/zieh-animationen-quellen.md`. **Noch nicht ausgewählt/eingebaut.**
    Beste Quer-Zieher linke Hüfte: Essential Sword & Shield `SSH_Sword_Unsheathe_Hip` (Nr. 26), Kubold SnS `Sword_Equip` (03).
 4. **Bogen-Satz** (Plan `docs/superpowers/plans/2026-10-13-bogen-animationen.md`, Entwurf `…/specs/2026-10-13-bogen-animationen-design.md`,

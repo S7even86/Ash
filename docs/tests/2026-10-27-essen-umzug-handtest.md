@@ -27,7 +27,7 @@ Urteile: passt / falsch / später. **Ergebnis 28.10. (S7even):** 17 passt, G2 fa
 | D6 | Beet | Größe der reifen Pflanzen neben der Figur | Passt zum Beet und zur Figur. Bekannt: Mais B ist 3,6 m hoch – bitte sagen, ob zu groß || passt (S7even 28.10.) |
 | E1 | Zwei Fenster (Standalone, 2 Spieler) | Ein Spieler sät und erntet, der zweite sieht zu | Der zweite Spieler sieht dieselben Wachstumsstufen und das Geerntet-Modell || später (S7even 28.10.) |
 | F1 | Angelsteg am Badeteich, Hof 8 Wasser | Ein paar Mal angeln | Nur Fisch 1 und Fisch 2 || später (S7even 28.10.) |
-| F2 | Beliebig | Prüfung `node Tools/check_disabled.mjs` (macht Claude) | DISABLED CHECK PASSED: kein Inselkram, kein Fisch 3/4 mehr über Rezepte, Beute oder Händler | passt (27.10., Claude) |
+| F2 | Beliebig | Prüfung `node Tools/archiv-altes-ash/check_disabled.mjs` (macht Claude) | DISABLED CHECK PASSED: kein Inselkram, kein Fisch 3/4 mehr über Rezepte, Beute oder Händler | passt (27.10., Claude) |
 | G1 | Hof 7 Essen, Ecke „Kochen und Anbau“ | Die drei Beete ansehen, im Editor und im Spiel | Holzrahmen mit brauner Erde, keine bunten Felder, keine Erdspitzen; Editor und Spiel gleich || passt (S7even 28.10.) |
 | G2 | Beet | Samen aus der Kiste säen, gießen (Kanne an Wasser füllen) | Erde beim Gießen dunkler und glänzend; reif nach etwa 5 min || falsch: Halte-Pose (Idle) mit der Gießkanne in der Hand etwas verdreht, beim Gießen normal (S7even 28.10.) |
 | G3 | Beet | Dünger ins Beet legen (E am Beet) | Dunklere Erdschicht blendet ein, Wachstum etwa 20-mal schneller (3 min lang) || passt (S7even 28.10.) |

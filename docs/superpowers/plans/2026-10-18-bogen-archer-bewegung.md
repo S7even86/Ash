@@ -10,7 +10,7 @@ Umsetzung des Entwurfs `docs/superpowers/specs/2026-10-18-bogen-archer-bewegung-
 - Ash offen, kein Play.
 - Pakete `Vendor/ArcherAnimsetPro` und `Vendor/ArcherySystem` liegen in Ash (seit 18.10.).
 - Vor dem Bau der Tag `vor-bogen-archer`.
-- Werkzeuge: `Tools/bogen_setup.py` (neue Teile `archer_*`), `Tools/add_bogen.mjs`, `Tools/check_bogen.py`.
+- Werkzeuge: `Tools/archiv-altes-ash/bogen_setup.py` (neue Teile `archer_*`), `Tools/archiv-altes-ash/add_bogen.mjs`, `Tools/check_bogen.py`.
 
 ## Aufgaben
 

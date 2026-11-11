@@ -1,7 +1,7 @@
 # Sichtungs-Karten: entfernte Animationen
 
 Nicht auf die Sichtungs-Karten `/Game/Sichtung/L_Sichtung_1…4` gestellt. **Die Dateien selbst liegen weiter im Lager**; gelöscht
-wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/sichtung_karte.py` (Filter beim Aufbau).
+wird nur mit S7evens ausdrücklichem Ja. Erzeugt von `Tools/archiv-altes-ash/sichtung_karte.py` (Filter beim Aufbau).
 
 ## Paket weg (S7even) (216)
 

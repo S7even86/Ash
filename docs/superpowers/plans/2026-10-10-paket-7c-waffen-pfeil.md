@@ -4,7 +4,7 @@
 
 **Goal:** Schwert, Kampfaxt, Holzspeer und Bogen mit Pfeil sind herstellbar, nutzen sich ab, lassen sich an der Werkbank reparieren und fallen bei Banditen als Beute; Pfeile stecken nach dem Schuss, lassen sich aufsammeln, ein Teil bricht.
 
-**Architecture:** Schwert und Kampfaxt werden Gegenstands-BPs nach dem Muster aus Schritt D (`Tools/item_bps_plan.py` → `setup_item_bps.py`, Prüfung `check_item_bps.py`); die Kampfaxt ist die umgewidmete ESRPG-Zeile `Weapon_Metal_Axe` (Rezept, Qualitätsstufen und Bauplan gibt es schon) mit eigenen Werten aus `ash_weapons.csv`. Der Pfeil bekommt ein eigenes Geschoss-Kind `BP_AshArrowProjectile`, das beim Aufprall auf dem Server entscheidet: brechen (kurz sichtbare Bruchstücke `BP_AshArrowBroken`) oder als aufsammelbarer Gegenstand `BP_AshArrowItem` stecken bleiben. Banditen-Beute läuft über ESRPGs `LootHandle` mit eigenen Zeilen in `DT_LootLists`. Eine Prüfdatei `Tools/check_weapons.py` (Tag `ASH-WEAPONCHECK`) wächst mit jedem Task.
+**Architecture:** Schwert und Kampfaxt werden Gegenstands-BPs nach dem Muster aus Schritt D (`Tools/item_bps_plan.py` → `setup_item_bps.py`, Prüfung `check_item_bps.py`); die Kampfaxt ist die umgewidmete ESRPG-Zeile `Weapon_Metal_Axe` (Rezept, Qualitätsstufen und Bauplan gibt es schon) mit eigenen Werten aus `ash_weapons.csv`. Der Pfeil bekommt ein eigenes Geschoss-Kind `BP_AshArrowProjectile`, das beim Aufprall auf dem Server entscheidet: brechen (kurz sichtbare Bruchstücke `BP_AshArrowBroken`) oder als aufsammelbarer Gegenstand `BP_AshArrowItem` stecken bleiben. Banditen-Beute läuft über ESRPGs `LootHandle` mit eigenen Zeilen in `DT_LootLists`. Eine Prüfdatei `Tools/archiv-altes-ash/check_weapons.py` (Tag `ASH-WEAPONCHECK`) wächst mit jedem Task.
 
 **Tech Stack:** Unreal 5.8 Editor-Python über `Tools/ue_remote.py` (Engine-Python), Unreal MCP Blueprint-DSL (`Tools/add_*.mjs`-Muster), Git Bash, Tabellen-Werkzeuge unter `Tools/ash_tables/`.
 
@@ -70,12 +70,12 @@
 
 **Files:**
 - Create: `Tools/spike_7c.py` (Wegwerf, wird am Ende des Tasks gelöscht)
-- Create: `Tools/weapons_7c_werte.py` (bleibt – Messwerte und Aufrufe für alle späteren Tasks)
+- Create: `Tools/archiv-altes-ash/weapons_7c_werte.py` (bleibt – Messwerte und Aufrufe für alle späteren Tasks)
 - Create: `docs/analysis/waffen-7c-vorabtest.md`
 - Create (Abzüge, nur lesen): `.superpowers/sdd/2026-10-08-eigene-gegenstands-bps/graphs/BP_Projectile_*`, `BP_Item__*`, `BP_LootContainer__*`, `BP_UsableItem_Bow__*`
 
 **Interfaces:**
-- Produces: `Tools/weapons_7c_werte.py` mit genau diesen Namen (Tasks 2–7 lesen sie per `exec`):
+- Produces: `Tools/archiv-altes-ash/weapons_7c_werte.py` mit genau diesen Namen (Tasks 2–7 lesen sie per `exec`):
   - `SWORD = dict(mesh=str, rot="R P Y", offset="X Y Z", scale=float)` – Griff des Schwerts für `ash_meshes.csv`
   - `AXE = dict(mesh=str, rot=str, offset=str, scale=float, stance="Polearm" | "Sword")`
   - `ARROW = dict(mesh=str, broken=[str, str], rot=dict(roll=, pitch=, yaw=), length=float)` – `rot` dreht das Modell so, dass die Spitze auf +X zeigt wie ESRPG `SM_Arrow_Projectile`
@@ -173,7 +173,7 @@ Expected: je Modell eine Größenzeile, Animationszeilen, vier `LootHandle`-Zeil
 
 - [ ] **Step 3: Probe im Play (1 Spieler, Tabellen nur im Speicher)**
 
-Anhängen an `Tools/spike_7c.py` hinter `if "--play" in sys.argv:` (Aufruf dann `Tools/run_check.sh "Tools/spike_7c.py --play" ASH-SPIKE7C`). Ablauf im Slate-Tick-Muster von `Tools/check_item_bps.py` Teil 2 (Spielerzahl auf 1 stellen und zurücksetzen):
+Anhängen an `Tools/spike_7c.py` hinter `if "--play" in sys.argv:` (Aufruf dann `Tools/run_check.sh "Tools/spike_7c.py --play" ASH-SPIKE7C`). Ablauf im Slate-Tick-Muster von `Tools/archiv-altes-ash/check_item_bps.py` Teil 2 (Spielerzahl auf 1 stellen und zurücksetzen):
 1. Vorher im Speicher: in `DT_Items` Zeile `Weapon_Metal_Axe` `WoodcuttingDamage` und `MiningDamage` auf 0 (Muster `edit()` aus Plan 2026-10-08 Task 1); eine Prüfwand (Würfel `/Engine/BasicShapes/Cube`, 0,5 × 4 × 3 m, Kollision `BlockAll`, Tag `AshSpike7c`) an eine freie Stelle im Kampf-Raum in die Editor-Welt setzen. Stelle: im Editor die Kampf-Raum-Wände (Labels) und `Kampf_*`-Figuren ausgeben und eine Fläche 12 × 4 m ohne Figuren wählen.
 2. Play. Host: `Weapon_Bow`, 10 `Ammo_Arrow`, `Weapon_Sword`, `Weapon_Metal_Axe`, `Tool_MetalHatchet` geben (`AshWater.DebugGiveItem`), Bogen in die Schnellleiste und wählen (Muster `to_hotbar`/`select` aus `check_item_bps.py`), Spieler 8 m vor die Wand, Blick auf die Wand (`pc.set_control_rotation`).
 3. Spannen/Loslassen mit den Kandidaten aus Step 1 ausprobieren, bis ein Pfeil fliegt; die funktionierende Folge notieren (Host) und dasselbe für einen Client-Weg (Funktion, die im Client-Fenster den Server-Befehl schickt) aus den Graphen ableiten – Messung im Zwei-Spieler-Lauf erst in Task 4.
@@ -181,7 +181,7 @@ Anhängen an `Tools/spike_7c.py` hinter `if "--play" in sys.argv:` (Aufruf dann 
 5. Schwert wählen, `TraceDealDamage_Server(Start, End)` auf dem Host-Pawn von 1,2 m vor `Kampf_Puppe_A` auf die Puppe: Leben der Puppe vorher/nachher, Haltbarkeit des Schwerts in der Schnellleiste (`GetItem(slot).export_text()`, Feld `Durability=`) vorher/nachher.
 6. Prüfbaum: vor dem Play einen `BP_AshTree_Oak` (`/Game/Ash/Items/Resources/`) an `SPOT_TREE` in die Editor-Welt setzen (wie die Prüfwand, danach löschen – Foliage-Bäume haben kein Label). Je ein Hieb mit `Weapon_Metal_Axe` (Holzschaden 0 im Speicher) und `Tool_MetalHatchet`; Leben des Baums (Eigenschaft im Baum-BP suchen → `tree_health`) vorher/nachher. Ergibt die Axt trotz 0 einen Abzug, ist das der Grundwert des Spielers → `BASE_WOODCUTTING`.7. Ende: Play beenden, Prüfwand löschen, Tabelle ungespeichert neu laden (Muster `spike_item_bps_reset.py`), `git status` zeigt `DT_Items` **nicht** geändert.
 
-- [ ] **Step 4: `Tools/weapons_7c_werte.py` schreiben**
+- [ ] **Step 4: `Tools/archiv-altes-ash/weapons_7c_werte.py` schreiben**
 
 Gerüst – die gemessenen Werte und die in Step 3 gefundenen Aufrufe einsetzen; `swing` und `health` sind aus den Graphen bekannt:
 
@@ -254,7 +254,7 @@ def take_all(pawn, container_actor):
 
 Am Ende des Tasks darf **kein** `NotImplementedError`, keine Stelle `Vector(0.0, 0.0, …)` und kein leerer `LANDING_FN` mehr in der Datei stehen. Prüfung:
 
-Run: `grep -n "NotImplementedError\|Vector(0.0,\|LANDING_FN = \"\"" Tools/weapons_7c_werte.py`
+Run: `grep -n "NotImplementedError\|Vector(0.0,\|LANDING_FN = \"\"" Tools/archiv-altes-ash/weapons_7c_werte.py`
 Expected: keine Ausgabe.
 
 - [ ] **Step 5: Ergebnis aufschreiben**
@@ -269,7 +269,7 @@ Expected: keine Ausgabe.
 
 ```bash
 rm Tools/spike_7c.py
-git add Tools/weapons_7c_werte.py docs/analysis/waffen-7c-vorabtest.md .superpowers/sdd/2026-10-08-eigene-gegenstands-bps/graphs
+git add Tools/archiv-altes-ash/weapons_7c_werte.py docs/analysis/waffen-7c-vorabtest.md .superpowers/sdd/2026-10-08-eigene-gegenstands-bps/graphs
 git commit -m "Paket 7c Task 1: Vorab-Prüfung Waffen und Pfeil – Messwerte, Aufrufe, Entscheidungen"
 ```
 
@@ -285,7 +285,7 @@ git commit -m "Paket 7c Task 1: Vorab-Prüfung Waffen und Pfeil – Messwerte, A
 - Modify (Tabellen): `DT_Items`, `DT_UsableItems`
 
 **Interfaces:**
-- Consumes: `SWORD`, `AXE` aus `Tools/weapons_7c_werte.py`; `_hand`, `setup_item_bps.py`, `check_item_bps.py` (Schritt D).
+- Consumes: `SWORD`, `AXE` aus `Tools/archiv-altes-ash/weapons_7c_werte.py`; `_hand`, `setup_item_bps.py`, `check_item_bps.py` (Schritt D).
 - Produces: `HAND["Sword"]` (BP `/Game/Ash/Items/Sword/BP_AshSword`, Zeilen `Ash_U_Weapon_Sword`, `_Gut`, `_Meister`), `HAND["BattleAxe"]` (BP `/Game/Ash/Items/BattleAxe/BP_AshBattleAxe`, Zeilen `Ash_U_Weapon_Metal_Axe`, `_Gut`, `_Meister`). Banditen mit `Weapon_Sword` (Nahkämpfer, Anführer) halten damit `BP_AshSword`.
 
 - [ ] **Step 1: Prüfung zuerst – HAND ergänzen, Teil 1 muss scheitern**
@@ -299,12 +299,12 @@ In `Tools/item_bps_plan.py` nach `"WoodenSpear": …`:
     "BattleAxe": _hand("BattleAxe", "Weapon_Metal_Axe"),
 ```
 
-Run: `"/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py "G:/Game/Tools/check_item_bps.py --table" --project Ash --timeout 120`
+Run: `"/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/check_item_bps.py --table" --project Ash --timeout 120`
 Expected: Abbruch mit `KeyError: 'Weapon_Sword'` (noch keine Zeile in `ash_meshes.csv`) – das ist das erwartete Rot.
 
 - [ ] **Step 2: Zeilen in `ash_meshes.csv`**
 
-Werte aus `Tools/weapons_7c_werte.py` (`SWORD`, `AXE`) eintragen; Spalten `row,drop,usable,src_usable,rot,offset,scale,stance,note,cls`:
+Werte aus `Tools/archiv-altes-ash/weapons_7c_werte.py` (`SWORD`, `AXE`) eintragen; Spalten `row,drop,usable,src_usable,rot,offset,scale,stance,note,cls`:
 
 ```csv
 Weapon_Sword,<SWORD.mesh>,<SWORD.mesh>,Weapon_Sword,<SWORD.rot>,<SWORD.offset>,<SWORD.scale>,,Paket 7c Schwert (Free Fantasy Weapon Sample Pack); Griff im BP_AshSword,
@@ -344,7 +344,7 @@ Expected: `ASH-ITEMBPCHECK PASSED (nur Teil 1 + 3)`; `ASH-MESHCHECK PASSED (0 Fe
 
 - [ ] **Step 6: Symbole**
 
-Run: `… Tools/ue_remote.py "G:/Game/Tools/render_icons.py Weapon_Sword,Weapon_Sword_Gut,Weapon_Sword_Meister,Weapon_Metal_Axe,Weapon_Metal_Axe_Gut,Weapon_Metal_Axe_Meister" --project Ash --timeout 900`, danach `… apply_icons.py`, dann `bash Tools/run_check.sh Tools/check_icons.py ASH-ICONCHECK`.
+Run: `… Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/render_icons.py Weapon_Sword,Weapon_Sword_Gut,Weapon_Sword_Meister,Weapon_Metal_Axe,Weapon_Metal_Axe_Gut,Weapon_Metal_Axe_Meister" --project Ash --timeout 900`, danach `… apply_icons.py`, dann `bash Tools/run_check.sh Tools/archiv-altes-ash/check_icons.py ASH-ICONCHECK`.
 Expected: 6 Symbole importiert; `ASH-ICONCHECK PASSED`.
 
 - [ ] **Step 7: Doku + Commit**
@@ -367,7 +367,7 @@ git commit -m "Paket 7c Task 2: Schwert und Kampfaxt als Gegenstands-BPs (BP_Ash
 - Create: `Tools/ash_tables/ash_weapons.csv`
 - Create: `Tools/ash_tables/apply_weapons.py`
 - Modify: `Tools/ash_tables/apply_quality.py` (optionale Rezept-Auswahl als Argument)
-- Create: `Tools/check_weapons.py` (Gerüst, Teile `tabelle` und `nahkampf`)
+- Create: `Tools/archiv-altes-ash/check_weapons.py` (Gerüst, Teile `tabelle` und `nahkampf`)
 - Modify (Tabelle): `DT_Items` (`Weapon_Metal_Axe`, `_Gut`, `_Meister`)
 
 **Interfaces:**
@@ -376,11 +376,11 @@ git commit -m "Paket 7c Task 2: Schwert und Kampfaxt als Gegenstands-BPs (BP_Ash
 
 - [ ] **Step 1: Prüfgerüst und Teil `tabelle` schreiben**
 
-`Tools/check_weapons.py`:
+`Tools/archiv-altes-ash/check_weapons.py`:
 
 ```python
 # Prüfung Paket 7c Waffen und Pfeil (Plan docs/superpowers/plans/2026-10-10-paket-7c-waffen-pfeil.md). Wächst mit den Tasks.
-# Aufruf: Tools/run_check.sh "Tools/check_weapons.py <Teil>" ASH-WEAPONCHECK   (Editor offen, L_AshTests geladen, kein Play)
+# Aufruf: Tools/run_check.sh "Tools/archiv-altes-ash/check_weapons.py <Teil>" ASH-WEAPONCHECK   (Editor offen, L_AshTests geladen, kein Play)
 #   tabelle  (ohne Play): Kampfaxt-Werte in allen drei Stufen (Schaden 24/28,8/33,6, Holz-/Erzschaden 0), Speer ohne Wurf-Fähigkeit,
 #            Rezepte und Freischalt-Stufen der fünf Waffen-Rezepte
 #   nahkampf (1 Spieler): Schwert und Kampfaxt treffen die Puppe, Kampfaxt mehr; je Treffer sinkt die Haltbarkeit; Kampfaxt am Baum
@@ -399,7 +399,7 @@ if les.is_in_play_in_editor():
 if not ues.get_editor_world().get_path_name().startswith(MAP):
     raise RuntimeError(f"{TAG}: L_AshTests nicht geladen – Karte nicht aus dem Skript wechseln (ungespeicherte Arbeit von S7even)")
 exec(open("G:/Game/Tools/item_bps_plan.py", encoding="utf-8").read())
-exec(open("G:/Game/Tools/weapons_7c_werte.py", encoding="utf-8").read())
+exec(open("G:/Game/Tools/archiv-altes-ash/weapons_7c_werte.py", encoding="utf-8").read())
 st = {"t": 0.0, "i": 0, "errs": [], "m": {}}
 PARTS = {}          # Teilname -> [(Sekunde nach Play-Start, Funktion | None = Ende)], jeder Task trägt seinen Teil ein
 
@@ -492,7 +492,7 @@ else:
 
 - [ ] **Step 2: Teil `tabelle` laufen lassen – muss scheitern**
 
-Run: `… Tools/ue_remote.py "G:/Game/Tools/check_weapons.py tabelle" --project Ash --timeout 120`
+Run: `… Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/check_weapons.py tabelle" --project Ash --timeout 120`
 Expected: `FEHLER Weapon_Metal_Axe: Schaden 50.0 statt 24.0` und `… Holz-/Erzschaden 25.0/5.0 – Kampfaxt darf nicht fällen` (ebenso `_Gut`/`_Meister`), `FAILED Teil tabelle`.
 
 - [ ] **Step 3: `ash_weapons.csv` + `apply_weapons.py` + Auswahl in `apply_quality.py`**
@@ -734,7 +734,7 @@ Hinweis: Der Hieb zielt auf die Actor-Mitte; liegt die Baum-Kollision tiefer (St
 
 - [ ] **Step 6: Teil `nahkampf` laufen lassen**
 
-Run: `bash Tools/run_check.sh "Tools/check_weapons.py nahkampf" ASH-WEAPONCHECK`
+Run: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_weapons.py nahkampf" ASH-WEAPONCHECK`
 Expected: `ASH-WEAPONCHECK PASSED Teil nahkampf (0 Fehler)` mit Ausgabe „Schaden je Hieb: Schwert ≈ x, Kampfaxt ≈ x·24/18“. Rot-Gegenprobe: vor Step 3 hätte die Axt den Baum beschädigt (im Vorab-Test mit 25 Holzschaden gemessen – im Ledger festhalten).
 
 - [ ] **Step 7: Doku + Commit**
@@ -742,7 +742,7 @@ Expected: `ASH-WEAPONCHECK PASSED Teil nahkampf (0 Fehler)` mit Ausgabe „Schad
 `docs/reference/esrpg-lehren.md`: „DT_Items Weapon_Metal_Axe(+Stufen): Schaden 24, Holz-/Erzschaden 0 (Kampfaxt) – ash_weapons.csv/apply_weapons.py“.
 
 ```bash
-git add Tools/ash_tables/ash_weapons.csv Tools/ash_tables/apply_weapons.py Tools/ash_tables/apply_quality.py Tools/check_weapons.py docs/reference/esrpg-lehren.md \
+git add Tools/ash_tables/ash_weapons.csv Tools/ash_tables/apply_weapons.py Tools/ash_tables/apply_quality.py Tools/archiv-altes-ash/check_weapons.py docs/reference/esrpg-lehren.md \
   Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Items.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.uasset \
   Tools/ash_tables/backup/DT_Items_Weapons_*.csv
 git commit -m "Paket 7c Task 3: Kampfaxt-Werte (Schaden 24, fällt keine Bäume), Prüfung tabelle + nahkampf"
@@ -753,10 +753,10 @@ git commit -m "Paket 7c Task 3: Kampfaxt-Werte (Schaden 24, fällt keine Bäume)
 ### Task 4: Pfeil – Modell, steckt, lässt sich aufsammeln, ein Teil bricht
 
 **Files:**
-- Create: `Tools/setup_arrow.py` (legt die drei BPs an, setzt Modelle, `DT_Projectiles`-Zeile, Sehnen-Pfeil)
-- Create: `Tools/add_arrow.mjs` (Logik in den BPs, MCP-DSL)
+- Create: `Tools/archiv-altes-ash/setup_arrow.py` (legt die drei BPs an, setzt Modelle, `DT_Projectiles`-Zeile, Sehnen-Pfeil)
+- Create: `Tools/archiv-altes-ash/add_arrow.mjs` (Logik in den BPs, MCP-DSL)
 - Modify: `Tools/ash_tables/ash_meshes.csv` (Zeile `Ammo_Arrow`: Modell am Boden)
-- Modify: `Tools/check_weapons.py` (Teil `pfeil`, Prüfwand in `PREPARE`)
+- Modify: `Tools/archiv-altes-ash/check_weapons.py` (Teil `pfeil`, Prüfwand in `PREPARE`)
 - Create (Assets): `/Game/Ash/Items/Arrow/BP_AshArrowProjectile` (Kind von `BP_Projectile_Arrow`), `/Game/Ash/Items/Arrow/BP_AshArrowItem` (Kind von `BP_Item`), `/Game/Ash/Items/Arrow/BP_AshArrowBroken` (Kind von `Actor`); Symbol `T_AshIcon_Ammo_Arrow`
 - Modify (Tabellen): `DT_Projectiles` (`Ammo_Bow_Arrow`), `DT_Items` (`Ammo_Arrow`)
 
@@ -910,22 +910,22 @@ und `PARTS["pfeil"] = PFEIL`. `DebugDropItem(Zeile, Menge)` gibt es noch nicht a
 
 - [ ] **Step 2: Teil `pfeil` laufen lassen – muss scheitern**
 
-Run: `bash Tools/run_check.sh "Tools/check_weapons.py pfeil" ASH-WEAPONCHECK`
+Run: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_weapons.py pfeil" ASH-WEAPONCHECK`
 Expected: `FEHLER 0 steckende + 0 gebrochene Pfeile, erwartet zusammen 20` (es gibt die Klassen noch nicht → Ausnahme „load_asset … None“ zählt ebenso als Rot), `FAILED Teil pfeil`.
 
-- [ ] **Step 3: BPs und Tabellen – `Tools/setup_arrow.py`**
+- [ ] **Step 3: BPs und Tabellen – `Tools/archiv-altes-ash/setup_arrow.py`**
 
 ```python
 # Paket 7c Task 4: Pfeil. Legt in /Game/Ash/Items/Arrow drei BPs an (fehlende nur), setzt Modelle und die Geschoss-Zeile.
-#   BP_AshArrowProjectile – Kind von ESRPG BP_Projectile_Arrow; Logik (Bruch oder Stecken) aus Tools/add_arrow.mjs
+#   BP_AshArrowProjectile – Kind von ESRPG BP_Projectile_Arrow; Logik (Bruch oder Stecken) aus Tools/archiv-altes-ash/add_arrow.mjs
 #   BP_AshArrowItem       – Kind von ESRPG BP_Item; steckender, aufsammelbarer Pfeil (Physik aus, wenn AshStuck)
 #   BP_AshArrowBroken     – Bruchstück (nur Anblick), repliziert, 30 s Lebensdauer
 # DT_Projectiles.Ammo_Bow_Arrow: Klasse = BP_AshArrowProjectile, Modell im Flug = ARROW.mesh (Sicherung, übrige Zeilen geprüft).
 # Sehnen-Pfeil (NOCK aus dem Vorab-Test): Modell des Bauteils im Kind-BP auf ARROW.mesh.
-# Aufruf: ue_remote.py G:/Game/Tools/setup_arrow.py --timeout 300   (Editor offen, kein Play)
+# Aufruf: ue_remote.py G:/Game/Tools/archiv-altes-ash/setup_arrow.py --timeout 300   (Editor offen, kein Play)
 import unreal
 TAG = "ASH-ARROW"
-exec(open("G:/Game/Tools/weapons_7c_werte.py", encoding="utf-8").read())
+exec(open("G:/Game/Tools/archiv-altes-ash/weapons_7c_werte.py", encoding="utf-8").read())
 src = open("G:/Game/Tools/setup_item_bps.py", encoding="utf-8").read()
 exec(src.split("ut_changes = {}")[0])            # Helfer: make_bp, comps_of, own, set_rows, STAMP, eal, sds, sdl (und Play-Prüfung)
 E = "/Game/EasySurvivalRPG/Blueprints/InteractionObjects"
@@ -980,11 +980,11 @@ Ammo_Arrow,<ARROW.mesh>,,,0 0 0,0 0 0,1,,Paket 7c Pfeil am Boden (Brushify); im 
 Run: `… setup_arrow.py`, `… apply_meshes.py`, `… "render_icons.py Ammo_Arrow"`, `… apply_icons.py`
 Expected: drei BPs gespeichert, `DT_Projectiles: 1 Zeilen gesetzt`, `Ammo_Arrow: ['StaticMeshes']`, Symbol importiert.
 
-- [ ] **Step 4: Logik – `Tools/add_arrow.mjs` (MCP-DSL)**
+- [ ] **Step 4: Logik – `Tools/archiv-altes-ash/add_arrow.mjs` (MCP-DSL)**
 
-Kopf, `rpc`/`call`/`compile` wie `Tools/add_bandit.mjs` Zeilen 1–60 übernehmen. Inhalt (Knotennamen vor dem Schreiben mit `search`/`find_nodes` bestätigen, Skill `unreal-mcp`, Gedächtnis „Unreal MCP how-to“: englische Editor-Oberfläche):
+Kopf, `rpc`/`call`/`compile` wie `Tools/archiv-altes-ash/add_bandit.mjs` Zeilen 1–60 übernehmen. Inhalt (Knotennamen vor dem Schreiben mit `search`/`find_nodes` bestätigen, Skill `unreal-mcp`, Gedächtnis „Unreal MCP how-to“: englische Editor-Oberfläche):
 
-1. Variablen anlegen: `BP_AshArrowProjectile.BreakChanceWorld` (float 0.25), `BreakChanceCharacter` (float 0.5); `BP_AshArrowItem.AshStuck` (bool, Replicated mit RepNotify, Instance Editable, Expose on Spawn), `StuckLifetime` (float 600); `AC_AshWater` bekommt `DebugDropItem(Row: Name, Amount: int)` (nur Prüfungen; Server: ESRPG-Weg „aus dem Inventar fallen lassen“, Muster `DebugGiveItem` in `Tools/add_water.mjs`).
+1. Variablen anlegen: `BP_AshArrowProjectile.BreakChanceWorld` (float 0.25), `BreakChanceCharacter` (float 0.5); `BP_AshArrowItem.AshStuck` (bool, Replicated mit RepNotify, Instance Editable, Expose on Spawn), `StuckLifetime` (float 600); `AC_AshWater` bekommt `DebugDropItem(Row: Name, Amount: int)` (nur Prüfungen; Server: ESRPG-Weg „aus dem Inventar fallen lassen“, Muster `DebugGiveItem` in `Tools/archiv-altes-ash/add_water.mjs`).
 2. `BP_AshArrowProjectile.AshArrowLanded(Hit)`:
 
 ```lisp
@@ -1026,12 +1026,12 @@ Der neu erzeugte `BP_AshArrowItem` braucht die Gegenstands-Daten von `BP_Item` (
 (ESRPG-`BeginPlay` des `BP_Item` bleibt über den Eltern-Aufruf erhalten; das Modell kommt wie bei jedem Gegenstand aus `DT_Items` „Drop“ = neues Pfeil-Modell.)
 5. Alle drei kompilieren mit `warnings_as_errors: false`, Fehlerliste leer; speichern.
 
-Run: `MSYS_NO_PATHCONV=1 node Tools/add_arrow.mjs`
+Run: `MSYS_NO_PATHCONV=1 node Tools/archiv-altes-ash/add_arrow.mjs`
 Expected: `kompiliert` für `BP_AshArrowProjectile`, `BP_AshArrowItem`, `BP_AshArrowBroken`, `AC_AshWater`, keine Fehler.
 
 - [ ] **Step 5: Teil `pfeil` grün, Banditen-Pfeile unverändert**
 
-Run: `bash Tools/run_check.sh "Tools/check_weapons.py pfeil" ASH-WEAPONCHECK`, dann `bash Tools/run_check.sh "Tools/check_bandits.py pfeile" ASH-BANDITCHECK`, dann `… check_item_bps.py --table` (Bogen-Skelett-Regel).
+Run: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_weapons.py pfeil" ASH-WEAPONCHECK`, dann `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_bandits.py pfeile" ASH-BANDITCHECK`, dann `… check_item_bps.py --table` (Bogen-Skelett-Regel).
 Expected: `ASH-WEAPONCHECK PASSED Teil pfeil`, `ASH-BANDITCHECK PASSED`, `ASH-ITEMBPCHECK PASSED (nur Teil 1 + 3)`.
 
 - [ ] **Step 6: Doku + Commit**
@@ -1039,7 +1039,7 @@ Expected: `ASH-WEAPONCHECK PASSED Teil pfeil`, `ASH-BANDITCHECK PASSED`, `ASH-IT
 `docs/reference/esrpg-lehren.md`: „DT_Projectiles Ammo_Bow_Arrow: Klasse BP_AshArrowProjectile, Modell <Pfeil>“; „DT_Items Ammo_Arrow: Drop-Modell, Symbol“; ggf. Sehnen-Pfeil.
 
 ```bash
-git add Tools/setup_arrow.py Tools/add_arrow.mjs Tools/check_weapons.py Tools/ash_tables/ash_meshes.csv docs/reference/esrpg-lehren.md \
+git add Tools/archiv-altes-ash/setup_arrow.py Tools/archiv-altes-ash/add_arrow.mjs Tools/archiv-altes-ash/check_weapons.py Tools/ash_tables/ash_meshes.csv docs/reference/esrpg-lehren.md \
   Ash/Content/Ash/Items/Arrow Ash/Content/Ash/Systems/Water/AC_AshWater.uasset Ash/Content/Ash/UI/Icons/T_AshIcon_Ammo_Arrow.uasset \
   Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Items.uasset \
   Tools/ash_tables/backup/DT_Projectiles_ItemBPs_*.csv Tools/ash_tables/backup/DT_Items_Meshes_*.csv
@@ -1053,7 +1053,7 @@ git commit -m "Paket 7c Task 4: Pfeil steckt und lässt sich aufsammeln, 25 % br
 ### Task 5: Herstellen, Haltbarkeit und Reparatur an der Werkbank
 
 **Files:**
-- Modify: `Tools/check_weapons.py` (Teil `werkbank`)
+- Modify: `Tools/archiv-altes-ash/check_weapons.py` (Teil `werkbank`)
 - Modify (nur falls rot und die Ursache in Daten liegt): `Tools/ash_tables/ash_recipe_info.csv`, `Tools/ash_tables/apply_crafting_lists.py`-Eingaben
 
 **Interfaces:**
@@ -1153,17 +1153,17 @@ WERKBANK += [(t, None)]
 PARTS["werkbank"] = WERKBANK
 ```
 
-Kann `DebugGiveToStation` keine negative Menge (Fach leeren): stattdessen je Fall eine frische Werkbank-Reihenfolge – das Fach vor jedem Fall über den Prüfbefehl `DebugClearStation` leeren, der in `Tools/add_crafting.mjs` Abschnitt Prüfbefehle angelegt wird (Server: `ClearContainer` des Werkbank-Fachs). Herstellzeiten: Schwert 6 s, Kampfaxt 12 s (`RequiredTime`) → 14 s Wartezeit reicht.
+Kann `DebugGiveToStation` keine negative Menge (Fach leeren): stattdessen je Fall eine frische Werkbank-Reihenfolge – das Fach vor jedem Fall über den Prüfbefehl `DebugClearStation` leeren, der in `Tools/archiv-altes-ash/add_crafting.mjs` Abschnitt Prüfbefehle angelegt wird (Server: `ClearContainer` des Werkbank-Fachs). Herstellzeiten: Schwert 6 s, Kampfaxt 12 s (`RequiredTime`) → 14 s Wartezeit reicht.
 
 - [ ] **Step 2: Teil `werkbank` laufen lassen**
 
-Run: `bash Tools/run_check.sh "Tools/check_weapons.py werkbank" ASH-WEAPONCHECK`
+Run: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_weapons.py werkbank" ASH-WEAPONCHECK`
 Expected: `PASSED Teil werkbank`. Rot ist hier kein Muss (Herstellen und Reparatur gibt es seit Crafting Stufe 1) – fällt ein Fall rot aus, ist das der eigentliche Befund dieses Tasks: Ursache in `docs/analysis/waffen-7c-vorabtest.md` (Abschnitt „Nachträge“) notieren und beheben (z. B. Rezept fehlt in der Reparatur-Suche, Kampfaxt-Rezept wird nicht gefunden, weil die Zeile `Weapon_Metal_Axe` heißt wie das Ergebnis). Erst grün weiter.
 
 - [ ] **Step 3: Commit**
 
 ```bash
-git add Tools/check_weapons.py
+git add Tools/archiv-altes-ash/check_weapons.py
 git commit -m "Paket 7c Task 5: Prüfung Herstellen und Reparatur der Waffen an der Werkbank"
 ```
 
@@ -1175,9 +1175,9 @@ git commit -m "Paket 7c Task 5: Prüfung Herstellen und Reparatur der Waffen an 
 
 **Files:**
 - Modify: `Tools/ash_tables/ash_loot_slice.csv` (3 Zeilen), `Tools/ash_tables/apply_loot.py` (optionale Haltbarkeit je Eintrag)
-- Modify: `Tools/setup_bandits.py` (Beute-Zeile je Rolle)
+- Modify: `Tools/archiv-altes-ash/setup_bandits.py` (Beute-Zeile je Rolle)
 - Modify (Assets): `BP_AshEnemy_Bandit_Melee/_Archer/_Leader` (`LootHandle`); ESRPG `BP_LootContainer` (nur wenn `SACK_MESH` gesetzt)
-- Modify: `Tools/check_weapons.py` (Teil `beute`)
+- Modify: `Tools/archiv-altes-ash/check_weapons.py` (Teil `beute`)
 
 **Interfaces:**
 - Consumes: `SACK_MESH`, `LOOT_COMPONENT`, `take_all` aus `weapons_7c_werte.py`; Testfiguren `Kampf_Bandit_A` (Nahkämpfer), `Kampf_Bandit_Bogen`, `Kampf_Bandit_Chef` auf `L_AshTests`; Helfer `hit` aus `check_bandits.py` (hier kopiert).
@@ -1261,7 +1261,7 @@ PARTS["beute"] = [(8.0, bt_kill), (12.0, bt_check), (12.5, None)]
 
 (Haltbarkeits-Bereiche = 20–60 % der vollen Haltbarkeit: Schwert 115 → 23–69, Bogen 150 → 30–90, Kampfaxt 180 → 36–108.)
 
-Run: `bash Tools/run_check.sh "Tools/check_weapons.py beute" ASH-WEAPONCHECK`
+Run: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_weapons.py beute" ASH-WEAPONCHECK`
 Expected: FEHLER „fremde Beute …“ oder „keine Münzen“ (heute ESRPG-Liste bzw. keine) – `FAILED Teil beute`.
 
 - [ ] **Step 2: Beute-Listen**
@@ -1302,7 +1302,7 @@ In der Rollen-Tabelle `ROLES` je Rolle `"loot": "Ash_Bandit_Melee" | "Ash_Bandit
 
 (`rc` = Klassen-Standardobjekt der Rolle wie bei `AshBanditMeshAsset`.) Die Testfiguren auf `L_AshTests` erben den Wert, solange die Karte ihn nicht überschreibt – `check_weapons.py beute` merkt es; dann die Überschreibung im Editor zurücksetzen lassen (S7even fragen, Karte nicht aus dem Skript speichern).
 
-Run: `… Tools/ue_remote.py G:/Game/Tools/setup_bandits.py --project Ash --timeout 300`
+Run: `… Tools/ue_remote.py G:/Game/Tools/archiv-altes-ash/setup_bandits.py --project Ash --timeout 300`
 Expected: Ausgabezeilen je Rolle wie bisher, keine Fehler.
 
 - [ ] **Step 4: Beutebehälter-Modell (nur wenn `SACK_MESH` gesetzt)**
@@ -1311,7 +1311,7 @@ Sicherung `Ash/Saved/VendorBackup/waffen-7c/BP_LootContainer.uasset` (Datei kopi
 
 ```python
 import unreal
-exec(open("G:/Game/Tools/weapons_7c_werte.py", encoding="utf-8").read())
+exec(open("G:/Game/Tools/archiv-altes-ash/weapons_7c_werte.py", encoding="utf-8").read())
 bp = unreal.load_asset("/Game/EasySurvivalRPG/Blueprints/InteractionObjects/Containers/Base/BP_LootContainer")
 sds = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem); sdl = unreal.SubobjectDataBlueprintFunctionLibrary
 for h in sds.k2_gather_subobject_data_for_blueprint(bp):
@@ -1328,7 +1328,7 @@ Zeile in `docs/reference/esrpg-lehren.md` mit Sicherung und Rückweg.
 
 - [ ] **Step 5: Teil `beute` grün**
 
-Run: `bash Tools/run_check.sh "Tools/check_weapons.py beute" ASH-WEAPONCHECK`, danach `bash Tools/run_check.sh Tools/check_bandits.py ASH-BANDITCHECK` (die Banditen-Prüfung tötet ebenfalls Figuren – sie muss mit Beute weiter grün sein).
+Run: `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_weapons.py beute" ASH-WEAPONCHECK`, danach `bash Tools/run_check.sh Tools/archiv-altes-ash/check_bandits.py ASH-BANDITCHECK` (die Banditen-Prüfung tötet ebenfalls Figuren – sie muss mit Beute weiter grün sein).
 Expected: `ASH-WEAPONCHECK PASSED Teil beute`, `ASH-BANDITCHECK PASSED`.
 
 - [ ] **Step 6: Doku + Commit**
@@ -1336,7 +1336,7 @@ Expected: `ASH-WEAPONCHECK PASSED Teil beute`, `ASH-BANDITCHECK PASSED`.
 `docs/reference/esrpg-lehren.md`: „DT_LootLists: Ash_Bandit_Melee/Archer/Leader (beschädigte Waffen) – apply_loot.py mit Haltbarkeit“; ggf. `BP_LootContainer`.
 
 ```bash
-git add Tools/ash_tables/ash_loot_slice.csv Tools/ash_tables/apply_loot.py Tools/setup_bandits.py Tools/check_weapons.py docs/reference/esrpg-lehren.md \
+git add Tools/ash_tables/ash_loot_slice.csv Tools/ash_tables/apply_loot.py Tools/archiv-altes-ash/setup_bandits.py Tools/archiv-altes-ash/check_weapons.py docs/reference/esrpg-lehren.md \
   Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.uasset Ash/Content/Ash/Characters/Enemies/BP_AshEnemy_Bandit_*.uasset
 git commit -m "Paket 7c Task 6: Banditen-Beute je Rolle (Münzen, beschädigte Waffen, Pfeile)"
 ```
@@ -1348,9 +1348,9 @@ git commit -m "Paket 7c Task 6: Banditen-Beute je Rolle (Münzen, beschädigte W
 ### Task 7: Koop-Prüfung, Gesamtprüfung, Handtest, Doku
 
 **Files:**
-- Modify: `Tools/check_weapons.py` (Teil `koop`, 2 Spieler)
+- Modify: `Tools/archiv-altes-ash/check_weapons.py` (Teil `koop`, 2 Spieler)
 - Modify: `docs/anleitungen/editor-einstellungen.md` (Abschnitt Waffen und Pfeil)
-- Modify: `Tools/build_abnahme.py` (Block „Waffen 7c“ auf der Abnahme-Seite) bzw. deren Eingabedatei
+- Modify: `Tools/archiv-altes-ash/build_abnahme.py` (Block „Waffen 7c“ auf der Abnahme-Seite) bzw. deren Eingabedatei
 - Modify: `Tools/ash_tables/ash_loot_slice.csv` (`Ash_Debug_Metall`: Kampfaxt dazu, für den Handtest)
 - Create: `.superpowers/sdd/2026-10-10-paket-7c-waffen-pfeil/progress.md` (Ledger, wird ab Task 1 geführt)
 
@@ -1455,15 +1455,15 @@ PARTS["koop"] = KOOP
 
 Run nacheinander (Bildschirm an):
 1. `… check_weapons.py tabelle` (ohne Play)
-2. `bash Tools/run_check.sh "Tools/check_weapons.py nahkampf" ASH-WEAPONCHECK`, `… pfeil`, `… werkbank`, `… beute` (je 1 Spieler)
-3. `bash Tools/run_check.sh "Tools/check_weapons.py koop" ASH-WEAPONCHECK` (**2 Spieler, Lauf 1**)
-4. `bash Tools/run_check.sh Tools/check_item_bps.py ASH-ITEMBPCHECK` (**2 Spieler, Lauf 2**: 13 Hand-Gegenstände inkl. Schwert und Kampfaxt, je zweimal ausgerüstet, Server und Mitspieler)
-5. `bash Tools/run_check.sh "Tools/check_bandits.py pfeile" ASH-BANDITCHECK`, `bash Tools/run_check.sh "Tools/check_crafting.py reparatur" ASH-CRAFTCHECK`, `bash Tools/run_check.sh Tools/check_combat.py ASH-COMBATCHECK`, `bash Tools/run_check.sh Tools/check_icons.py ASH-ICONCHECK`, `… apply_meshes.py --check`, `python Tools/check_recipe_info.py`
+2. `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_weapons.py nahkampf" ASH-WEAPONCHECK`, `… pfeil`, `… werkbank`, `… beute` (je 1 Spieler)
+3. `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_weapons.py koop" ASH-WEAPONCHECK` (**2 Spieler, Lauf 1**)
+4. `bash Tools/run_check.sh Tools/archiv-altes-ash/check_item_bps.py ASH-ITEMBPCHECK` (**2 Spieler, Lauf 2**: 13 Hand-Gegenstände inkl. Schwert und Kampfaxt, je zweimal ausgerüstet, Server und Mitspieler)
+5. `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_bandits.py pfeile" ASH-BANDITCHECK`, `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_crafting.py reparatur" ASH-CRAFTCHECK`, `bash Tools/run_check.sh Tools/archiv-altes-ash/check_combat.py ASH-COMBATCHECK`, `bash Tools/run_check.sh Tools/archiv-altes-ash/check_icons.py ASH-ICONCHECK`, `… apply_meshes.py --check`, `python Tools/archiv-altes-ash/check_recipe_info.py`
 Expected: alle `PASSED`. Lauf 3 mit zwei Spielern bleibt als Reserve für eine Nachprüfung.
 
 - [ ] **Step 3: Handtest-Seite**
 
-Block „Waffen 7c“ auf der vorhandenen Abnahme-Seite (https://claude.ai/artifact/JymP8Q1RJRocW6vEQ9q8et, Bauer `Tools/build_abnahme.py`, Sammlung `punkte`; Muster Gegenstands-BPs Task 6). Punkte (je mit Urteils-Knöpfen):
+Block „Waffen 7c“ auf der vorhandenen Abnahme-Seite (https://claude.ai/artifact/JymP8Q1RJRocW6vEQ9q8et, Bauer `Tools/archiv-altes-ash/build_abnahme.py`, Sammlung `punkte`; Muster Gegenstands-BPs Task 6). Punkte (je mit Urteils-Knöpfen):
 1. Schwert in der Hand (Ich- und Schulter-Sicht), Griff und Größe ok? – Annahme 4
 2. Kampfaxt in der Hand, Haltung (Polearm/Sword) ok, Modell ok? – Annahme 3
 3. Kampfaxt am Baum: kein Fällen; Eisenbeil fällt weiter
@@ -1490,7 +1490,7 @@ Handtest-Material: `Ash_Debug_Metall` in `ash_loot_slice.csv` um `Weapon_Metal_A
 - [ ] **Step 5: Abschluss-Commit**
 
 ```bash
-git add Tools/check_weapons.py Tools/build_abnahme.py docs/anleitungen/editor-einstellungen.md Tools/ash_tables/ash_loot_slice.csv \
+git add Tools/archiv-altes-ash/check_weapons.py Tools/archiv-altes-ash/build_abnahme.py docs/anleitungen/editor-einstellungen.md Tools/ash_tables/ash_loot_slice.csv \
   Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.uasset .superpowers/sdd/2026-10-10-paket-7c-waffen-pfeil/progress.md
 git commit -m "Paket 7c Task 7: Koop-Prüfung, Gesamtprüfung grün, Handtest-Block, Anleitung Waffen und Pfeil"
 ```

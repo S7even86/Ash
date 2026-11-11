@@ -9,7 +9,7 @@
 - **Jeder Rechner:** spielt die Zieh-/Wegsteck-Animation selbst als Montage im Kanal `UpperBody` mit eigener Rate. Er blendet die Modelle an Halterung und Hand nach festen Griff-Zeiten um und führt die rechte Hand an Hüft-Halterungen per Zwei-Knochen-IK.
 - **Zustandsmaschine:** Die Zieh-Zustände der Paket-Zustandsmaschine laufen nur noch blitzschnell (Rate 50), damit nichts doppelt spielt.
 
-**Tech Stack:** UE 5.8 Blueprints über MCP-DSL (`Tools/add_holster.mjs`, Muster `Tools/add_dodge.mjs`), Editor-Python (`Tools/bewegung_setup.py` Teile `halterung_*`), Play-Prüfungen `Tools/check_gasp_bewegung.py` Teile `halter_*_bew` über `Tools/run_check.sh`.
+**Tech Stack:** UE 5.8 Blueprints über MCP-DSL (`Tools/archiv-altes-ash/add_holster.mjs`, Muster `Tools/archiv-altes-ash/add_dodge.mjs`), Editor-Python (`Tools/bewegung_setup.py` Teile `halterung_*`), Play-Prüfungen `Tools/archiv-altes-ash/check_gasp_bewegung.py` Teile `halter_*_bew` über `Tools/run_check.sh`.
 
 **Spec:** `docs/superpowers/specs/2026-10-13-halterungen-design.md` (freigegeben 13.10.)
 
@@ -64,8 +64,8 @@
 ### Task 1: Komponente anlegen + Zieh-Daten
 
 **Files:**
-- Modify: `Tools/setup_combat_components.py` (Liste um `AC_AshHolster`)
-- Create: `Tools/add_holster.mjs` (Schritt `vars`)
+- Modify: `Tools/archiv-altes-ash/setup_combat_components.py` (Liste um `AC_AshHolster`)
+- Create: `Tools/archiv-altes-ash/add_holster.mjs` (Schritt `vars`)
 - Modify: `Tools/bewegung_setup.py` (Teile `halterung_daten`, `halterung_pruefen`)
 
 **Interfaces:**
@@ -92,9 +92,9 @@
 ### Task 2: Belegung auf dem Server + Abgleich mit der Schnellleiste
 
 **Files:**
-- Modify: `Tools/add_holster.mjs` (Schritt `server`)
-- Modify: `Tools/setup_combat_components.py` (Bauteil `AshHolster` an `BP_AshPlayerCharacter`)
-- Test: `Tools/check_gasp_bewegung.py` Teil `halter_belegung_bew`
+- Modify: `Tools/archiv-altes-ash/add_holster.mjs` (Schritt `server`)
+- Modify: `Tools/archiv-altes-ash/setup_combat_components.py` (Bauteil `AshHolster` an `BP_AshPlayerCharacter`)
+- Test: `Tools/archiv-altes-ash/check_gasp_bewegung.py` Teil `halter_belegung_bew`
 
 **Interfaces:**
 - Consumes: `ArtNamen`/`ArtWerte` (Task 1).
@@ -130,9 +130,9 @@ Regeln in `ServerTakt`, beim Wechsel des Hand-Gegenstands (Klassenname anders al
 ### Task 3: Anzeige, Zieh-Montagen, Griff-Moment (jeder Rechner)
 
 **Files:**
-- Modify: `Tools/add_holster.mjs` (Schritt `anzeige`)
+- Modify: `Tools/archiv-altes-ash/add_holster.mjs` (Schritt `anzeige`)
 - Modify: `Tools/bewegung_setup.py` (`ziehen_oben`: Zustands-Rate 50 statt `ZIEH_RATE`)
-- Modify: `Tools/check_gasp_bewegung.py` (Hilfe `zieh_aktiv(ai)`: Zieh-Montage ODER Marke; 4 Stellen umstellen; Teile `halter_ziehen_bew`, `halter_wechsel_bew`, `halter_werkzeug_bew`, `halter_doppelt_bew`)
+- Modify: `Tools/archiv-altes-ash/check_gasp_bewegung.py` (Hilfe `zieh_aktiv(ai)`: Zieh-Montage ODER Marke; 4 Stellen umstellen; Teile `halter_ziehen_bew`, `halter_wechsel_bew`, `halter_werkzeug_bew`, `halter_doppelt_bew`)
 
 **Interfaces:**
 - Consumes: übertragene Werte aus Task 2, Zieh-Daten aus Task 1.
@@ -168,8 +168,8 @@ Ablauf `Takt` (jeder Rechner, nach `ServerTakt`):
 ### Task 4: Hand-Ziel an der Hüfte (Zwei-Knochen-IK)
 
 **Files:**
-- Modify: `Tools/bewegung_abp.mjs` (Schritt `halter_ik`: oberste AnimGraph-Ebene vor `Root`: Lokal→Komponente → Two Bone IK `hand_r` (Ziel Welt, Alpha) → Komponente→Lokal; Variablen `AshIKZiel`, `AshIKAlpha` im ABP)
-- Modify: `Tools/add_holster.mjs` (`Takt` setzt die beiden ABP-Werte)
+- Modify: `Tools/archiv-altes-ash/bewegung_abp.mjs` (Schritt `halter_ik`: oberste AnimGraph-Ebene vor `Root`: Lokal→Komponente → Two Bone IK `hand_r` (Ziel Welt, Alpha) → Komponente→Lokal; Variablen `AshIKZiel`, `AshIKAlpha` im ABP)
+- Modify: `Tools/archiv-altes-ash/add_holster.mjs` (`Takt` setzt die beiden ABP-Werte)
 - Test: Teil `halter_rechts_bew`
 
 **Interfaces:**
@@ -190,7 +190,7 @@ Ablauf `Takt` (jeder Rechner, nach `ServerTakt`):
 - Modify: `Tools/setup_menus.py` (Feld `AshShowHolster` bool true; Texte `set_holster`/`set_holster_help`)
 - Modify: `Tools/add_menus.mjs` (SET `set_holster`, Seite Spiel)
 - Modify: `Tools/check_menus.py` (Schlüsselliste Spiel)
-- Modify: `Tools/add_holster.mjs` (jede Sekunde lokal `GetAshValue("set_holster")` lesen → `Zeigen`)
+- Modify: `Tools/archiv-altes-ash/add_holster.mjs` (jede Sekunde lokal `GetAshValue("set_holster")` lesen → `Zeigen`)
 - Test: `halter_einstellung_bew`
 
 - [ ] Schritt 1: Test: `SetAshValue set_holster 0` → Platz-Modelle unsichtbar, Zieh-Montage läuft weiter; danach 1 → sichtbar.

@@ -43,7 +43,7 @@ Community-Anleitung ICVR „Animation Retargeting in UE: From Mixamo to Metahuma
 - Epics MetaHuman-Vorlage-Animationen (`/MetaHumanCharacter/Optional/Animation/TemplateAnimations`) mit `RTG_MH_IKRig` als Grundlage für die
   Grundbewegungen prüfen (falls installiert).
 
-## Ergebnis Vergleich 14.10. (Chat „Grundbewegungen“, `Tools/umrechner_vergleich.py`)
+## Ergebnis Vergleich 14.10. (Chat „Grundbewegungen“, `Tools/archiv-altes-ash/umrechner_vergleich.py`)
 
 GASP-Läufe (UEFN) → MetaHuman, gemessen ohne Root Lock: Gleiten des Standfußes (cm/s, 0 = klebt), Wurzeltempo.
 

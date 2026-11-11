@@ -67,8 +67,8 @@ und `Ash_Herb_Aconite` (Gegenstand, Sammelobjekt wie Schafgarbe, seltene Foliage
 **Schritt 5 – Foliage und Testbereich:** je Sammelobjekt ein Foliage-Typ (Muster `setup_foliage_resources.py`), einige im Bereich „Wald“ malen;
 Play-Prüfungen sammeln/verderben/nachwachsen (eine Prüfung je Sammelart).
 
-**Technik:** alles über das vorhandene ESRPG-Sammel-System (`BP_Collectable_*`, Muster `BP_AshCollectable_Herb_*`, `Tools/create_resources.py`,
-`Tools/setup_foliage_resources.py`), Beute in `ash_loot_slice.csv`, Gegenstände in `ash_items_slice.csv`, Änderungen an ESRPG-Tabellen in
+**Technik:** alles über das vorhandene ESRPG-Sammel-System (`BP_Collectable_*`, Muster `BP_AshCollectable_Herb_*`, `Tools/archiv-altes-ash/create_resources.py`,
+`Tools/archiv-altes-ash/setup_foliage_resources.py`), Beute in `ash_loot_slice.csv`, Gegenstände in `ash_items_slice.csv`, Änderungen an ESRPG-Tabellen in
 `docs/reference/esrpg-lehren.md`. Keine Megaplants im Slice.
 
 **Waffen-Chat, Nachtrag 17.10. morgens:** Editor ist frei. Gewünscht zusätzlich (nicht fest): eine **Pflanzenfaser als Ersatz-Bogensehne** (heute nur `Ash_Sinew` vom Wolf) – Vorschlag: gedrehte Schnur aus Brennnessel- oder Flachsfaser an der Werkbank; Eschenholz für Bögen/Schäfte passt zur Holzgruppe Eschenholz (Baum kommt später). Nicht anfassen: Bogen-Assets (AC_AshBogen, AC_AshKampf, AC_AshDodge, BP_AshPfeil*, BP_AshPlayerCharacter, ABP_AshFigur, Bogen-Zeilen in DT_AshAnimations_Player, Bewegung/MH/Bogen), seine Skripte und Prüfflächen (um x≈600/y≈−900 und x≈5100–5750/y≈−1400…−600); L_AshTests nie aus Skripten speichern (ungespeicherte Änderungen von S7even).
@@ -131,7 +131,7 @@ im Paket als „Ferns_Nettles“ verteilt, liegt nur im Lager (`/Game/Vendor/Med
 blauen/roten Blumen, Flachs/Hanf/Schnur das Faser-Symbol; Boden-Modelle von der ESRPG-Vorlage. Fliegenpilz-Gift beim Essen und Gift-Wirkung
 gibt es noch nicht (kein Gift-Zustand in ESRPG) → mit den Tränken. Farn bleibt Deko (kein Sammelobjekt).
 
-**Bauskript für den Editor:** `Tools/pflanzen_setup.py` (noch nie gelaufen) legt je Pflanze Ernte-Blueprint, Tausch-Teil und Foliage-Typ an,
+**Bauskript für den Editor:** `Tools/archiv-altes-ash/pflanzen_setup.py` (noch nie gelaufen) legt je Pflanze Ernte-Blueprint, Tausch-Teil und Foliage-Typ an,
 23 Einträge: Schafgarbe/Brennnessel/Moos je 2 Modelle (die heutigen bekommen das gewählte Modell), Eisenhut 2 (violett eingefärbte Kopien),
 Heidelbeere, Himbeere, 3 Pilze (verkleinerte Kopien, ca. 13–20 cm), Flachs 2 (mit abgeerntetem Modell), Hanf 4, Reisig-Busch, Faser-Gras C
 (Weizengras), Schilf D/E (Riesenschilf); `pruefen` liest alles gegen. Heidelbeere/Himbeere nehmen Variante 08 wie die Brombeere – im Editor ansehen.

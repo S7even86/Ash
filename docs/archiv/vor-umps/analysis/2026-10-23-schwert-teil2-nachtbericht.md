@@ -7,7 +7,7 @@ Plan: [2026-10-23-schwert-teil2.md](../../../superpowers/plans/2026-10-23-schwer
 - **Paket nach Ash:** 9CG Sword Animation Pack im Lager nach `/Game/Vendor/SwordAnimations9CG`, dann nach Ash (1253 Dateien, Prüfung ohne
   Fehler bis auf zwei Demo-Hinweise). Essential Sword & Shield (für das Ziehen) ebenfalls nach Ash (447, PASSED). Vendor ist git-ignoriert.
 - **21 Clips auf den MetaHuman** (`Characters/Animations/Kampf/Schwert/A_Ash_Sword_*`, Umrechner `RTG_AshManny_To_MH` wie beim Essential-Bogen),
-  Werkzeug `Tools/schwert_kampf.py` (04d185cba).
+  Werkzeug `Tools/archiv-altes-ash/schwert_kampf.py` (04d185cba).
 - **Kampf über `AC_AshKampf`** wie Faust und Bogen: Rollen 19–25 (W1–W4 Kombo 05, WH schwerer Schlag, WLauf, WKonter), Zeilen `Faust_W*`
   mit Oberkörper-Fassungen fürs Laufen, Treffer-Marken auf dem Schwung-Moment, Wurzelweg gestaucht (leicht ≤ 1 m, schwer 1,2 m, Lauf 3,3 m),
   Faktor/Ausdauer, Block-Treffer-Zeile für die Haltung SWORD (04d185cba).

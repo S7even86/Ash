@@ -1,4 +1,4 @@
-# Vorschau des gedeckten Demo-Tischs (Medieval Alchemist) aus den fensterlos exportierten Teilen (Tools/lager_alchemytisch_export.py):
+# Vorschau des gedeckten Demo-Tischs (Medieval Alchemist) aus den fensterlos exportierten Teilen (Tools/archiv-altes-ash/lager_alchemytisch_export.py):
 # FBX je Modell aus Tools/blender/out/alchemy_parts/, Instanzen aus Ash/Saved/lager_alchemytisch_parts.json, einfache Farben nach
 # Materialnamen (keine Paket-Texturen). Ergebnis: Tools/blender/out/SM_AshAlchemyTable_001_vorschau.png (Cycles, CPU).
 # Aufruf: "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python Tools/blender/render_alchemytable.py

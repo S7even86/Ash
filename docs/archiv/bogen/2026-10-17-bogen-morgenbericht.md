@@ -35,7 +35,7 @@ signed out“). Abhilfe: in Claude Code `/login` ausführen. Mein eigenes Projek
 Nach der Korrekturrunde (Commit 95d329075) alle grün:
 - `Tools/check_bogen.py`: kern, pfeile, bewegung, duck, schlag, ausweichen, treffer, drehen, tod, extras, ohne, gefuehl, kopf, material
   (wackelig: 1 von 3 Läufen rot, siehe Kleinigkeiten), zeitlupe, stecken_gegner, stecken_bruch, faktor.
-- `Tools/check_gasp_bewegung.py`: faust_kombo_bew, bogen_ziel_bew, bogen_haltung_bew, bogen_dreh_bew, tod_bogen_bew.
+- `Tools/archiv-altes-ash/check_gasp_bewegung.py`: faust_kombo_bew, bogen_ziel_bew, bogen_haltung_bew, bogen_dreh_bew, tod_bogen_bew.
 - Vor der Korrekturrunde grün, danach nicht erneut gelaufen: Zwei-Spieler koop_r1 und koop_zeitlupe (Tagesgrenze 3 Zwei-Spieler-Läufe
   erreicht), halter_werkzeug_bew (Halterungen nicht berührt).
 - Commits der Nacht: Runde 3 = 7e7d8d16d, Korrekturrunde = 95d329075 (nichts gepusht).

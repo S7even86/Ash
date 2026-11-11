@@ -1,6 +1,6 @@
 # Fensterläden und Stall-Türen mit E – Entwurf
 
-Stand 02.11.2026, Chat „Bauen“. Gebaut auf Platz 23 der [Reihenfolge](../../archiv/vor-umps/analysis/2026-11-01-reihenfolge-chats.md), im Spiel mit zwei Spielern geprüft (`Tools/check_laden.py`), Handtest offen. Abschnitt „Im Editor geklärt“ steht am Schluss.
+Stand 02.11.2026, Chat „Bauen“. Gebaut auf Platz 23 der [Reihenfolge](../../archiv/vor-umps/analysis/2026-11-01-reihenfolge-chats.md), im Spiel mit zwei Spielern geprüft (`Tools/archiv-altes-ash/check_laden.py`), Handtest offen. Abschnitt „Im Editor geklärt“ steht am Schluss.
 
 ## Ziel
 
@@ -36,7 +36,7 @@ Der Rechner des Spielers sucht das Ziel mit einem Kamerastrahl auf Kanal Visibil
 
 Die Tür hat diese Schnittstelle: `TryInteract_BPI` ruft bei `Release` `TryOpenCloseDoor`, das ruft `OpenDoor` oder `CloseDoor` im Türrahmen. `DoorIsOpened` wird übertragen, eine Zeitleiste dreht `DoorAxis`.
 
-Übernommen wird: Der Server schaltet, nur bei `Release` wie die Tür, der Hinweis folgt dem Zustand, dazu die Töne `SC_Door_Open` und `SC_Door_Close` über den vorhandenen Multicast der Grundklasse. `esrpg-intern.md` widerspricht sich zu `Release` (Zeile 90 und 214). Gemessen kommt je Druck ein Signal (`Tools/add_water.mjs`), es gilt also Zeile 90.
+Übernommen wird: Der Server schaltet, nur bei `Release` wie die Tür, der Hinweis folgt dem Zustand, dazu die Töne `SC_Door_Open` und `SC_Door_Close` über den vorhandenen Multicast der Grundklasse. `esrpg-intern.md` widerspricht sich zu `Release` (Zeile 90 und 214). Gemessen kommt je Druck ein Signal (`Tools/archiv-altes-ash/add_water.mjs`), es gilt also Zeile 90.
 
 Drei Dinge gehen nicht wie bei der Tür:
 
@@ -59,11 +59,11 @@ Drei Dinge gehen nicht wie bei der Tür:
 
 - `AshZielTeil(PlayerController)` schießt denselben Strahl wie ESRPG und liest den Merker `Beweg<n>` der getroffenen Komponente, sonst −1.
 - `TryInteract_BPI`: bei `Release` und einem Teil dieses Teil schalten, bei einer Doppeltür beide Flügel, sonst `OpenContainer_BPI` wie bisher. Das ersetzt die Logik des Elternteils, Vorbilder sind `BP_AshGrindstone` (eigenes E ohne Eltern-Aufruf) und der Abzug von `BP_LootContainer` (dieselbe eine Zeile).
-- `GetInteractionText_BPI`: für ein Teil „Öffnen“ oder „Schließen“, sonst der Text des Stall-Fensters. Ohne Eltern-Aufruf, den legt das Werkzeug bei Schnittstellen-Funktionen nicht an (`Tools/baum_setup.py`).
+- `GetInteractionText_BPI`: für ein Teil „Öffnen“ oder „Schließen“, sonst der Text des Stall-Fensters. Ohne Eltern-Aufruf, den legt das Werkzeug bei Schnittstellen-Funktionen nicht an (`Tools/archiv-altes-ash/baum_setup.py`).
 
 So trifft E auch den offenen Flügel und wirkt von innen, Hammer und Waffen bleiben unberührt, und Ash/Content bekommt keine neue Datei. Die Flügel haben Kollision: Eine zu Tür hält den Spieler jetzt auf.
 
-Was zusammen schaltet (Nummern aus `Tools/stall_beweglich.json`):
+Was zusammen schaltet (Nummern aus `Tools/archiv-altes-ash/stall_beweglich.json`):
 
 | Teil | Nummern | Schaltet |
 |---|---|---|
@@ -88,12 +88,12 @@ Ersatzweg, falls der Nachrichten-Knoten nicht geht oder der Gast das falsche Tei
 - Der Takt läuft nur auf dem Server und nur beim Schwenken. Heute läuft er dauernd auf jedem Rechner. Bei den Läden ginge das nicht, weil ihr Modell schon samt Lage repliziert (`Tools/setup_hausteile.py`) und zwei Rechner dieselbe Lage schrieben.
 - `Stand`, `Zu` und `WegIst` werden übertragen, der Gast dreht die Teile über `OnRep_Stand` selbst. So stimmt auch ein Gast, der später beitritt oder aus 150 m zurückkommt: Die übertragene Lage des Modells allein kam beim neu angelegten Laden nicht an (02.11. gemessen). Die zehn Stall-Teile replizieren darum nicht einzeln. Preis: Der Gast sieht das Schwenken in Schritten.
 - Der Zu-Winkel wird beim ersten Schalten gelesen statt in `BeginPlay`, weil die Bauzeile das Modell später setzen kann.
-- Eigenes Skript `Tools/add_laden.mjs`. `TuerStart` und `TuerTakt` sind aus `Tools/add_wolf.mjs` dorthin umgezogen, die Automatik kommt also nicht zurück. Der Abschnitt `gehege` schreibt aber weiter `AC_AshZucht.Anzeige` neu: Liefe er noch einmal, wären die Daten des Stall-Fensters weg.
+- Eigenes Skript `Tools/add_laden.mjs`. `TuerStart` und `TuerTakt` sind aus `Tools/archiv-altes-ash/add_wolf.mjs` dorthin umgezogen, die Automatik kommt also nicht zurück. Der Abschnitt `gehege` schreibt aber weiter `AC_AshZucht.Anzeige` neu: Liefe er noch einmal, wären die Daten des Stall-Fensters weg.
 
 ### Prüfung und Testkarte
 
-- Neu `Tools/check_laden.py`, Teile `bau`, `karte`, `weg`, mit zwei Spielern und echter Taste im Gast-Fenster: Strahl von beiden Seiten trifft den Griff, E öffnet und schließt, Wand und Nachbarteile bleiben setzbar. Gast geht über 150 m weg und zurück; das ist derselbe Weg wie ein späterer Beitritt, den Beitritt selbst prüft nur der Handtest. Stroh-Fenster offen aufwerten, danach E. Beide Fenster-Stufen schwenken nach außen, je ein Bild.
-- `Tools/check_laden.py`, Teil `stall`, mit zwei Spielern: E schaltet jeden Laden einzeln und jede Doppeltür, auch die oberen Läden vom Boden aus, E auf die offene Tür schließt, E von innen öffnet, E daneben öffnet das Stall-Fenster, ohne E bleibt bei 1 m Abstand alles zu. Gegenprobe: Das Tor wird aus 4 m kein Ziel. Die Stallwand trägt keinen Merker `AshWeit` und nimmt denselben Zweig.
+- Neu `Tools/archiv-altes-ash/check_laden.py`, Teile `bau`, `karte`, `weg`, mit zwei Spielern und echter Taste im Gast-Fenster: Strahl von beiden Seiten trifft den Griff, E öffnet und schließt, Wand und Nachbarteile bleiben setzbar. Gast geht über 150 m weg und zurück; das ist derselbe Weg wie ein späterer Beitritt, den Beitritt selbst prüft nur der Handtest. Stroh-Fenster offen aufwerten, danach E. Beide Fenster-Stufen schwenken nach außen, je ein Bild.
+- `Tools/archiv-altes-ash/check_laden.py`, Teil `stall`, mit zwei Spielern: E schaltet jeden Laden einzeln und jede Doppeltür, auch die oberen Läden vom Boden aus, E auf die offene Tür schließt, E von innen öffnet, E daneben öffnet das Stall-Fenster, ohne E bleibt bei 1 m Abstand alles zu. Gegenprobe: Das Tor wird aus 4 m kein Ziel. Die Stallwand trägt keinen Merker `AshWeit` und nimmt denselben Zweig.
 - Umstellen, weil sie die Automatik voraussetzen: `check_stall_holz.py`, `check_stall_rueckgabe.py`, `check_gehege_bau.py` Teil `durch`.
 - `L_AshTests_V2`: im Hof Bauen je Stufe eine Fensterwand mit Läden, Schild und Prüfpunkt dazu. Die Ställe `V2_Zucht` (Prüfpunkte `V2_zucht_P`) erben die Änderung.
 - Handtests samt Seiten: Tiere Punkt 16 (dort steht „näher als 4 m“). Bauteile Punkt 6: Ein offener Laden sperrt den zweiten an der kleinen Holz-Fensterwand nicht mehr, das bleibt so. Die Vorbereitung dort auf `L_AshTests_V2` ändern, falls Platz 22 das nicht erledigt.
@@ -117,6 +117,6 @@ An S7even ist keine Frage offen. Winkel und Richtung beurteilt S7even im Handtes
 - Der Server wählt für den Gast dasselbe Teil: Steht die Figur still, stimmen Kamera und Treffer auf beiden Rechnern überein, gemessen auch am kleinen Rückfenster (38 × 81 cm).
 - Stroh-Fenster: schwenkt zur Seite wie eine Tür, die Öffnung ist danach frei. Bleibt so, bis der Handtest etwas anderes sagt.
 - Winkel 100 Grad, Richtung nach Wand +y. Der Griff umfasst das ganze Modell (Stroh und Stein), Maße aus den Modellen statt aus der Baukollision.
-- Schnittstelle eintragen: Das Klick-Skript `Tools/add_schnittstelle.mjs` hat alle 5 Klassen geschafft, keine Handarbeit nötig. Klassen ohne eigene Funktionen zeigt der Editor erst als Daten-Blueprint, das Skript öffnet dann den vollen Editor.
+- Schnittstelle eintragen: Das Klick-Skript `Tools/archiv-altes-ash/add_schnittstelle.mjs` hat alle 5 Klassen geschafft, keine Handarbeit nötig. Klassen ohne eigene Funktionen zeigt der Editor erst als Daten-Blueprint, das Skript öffnet dann den vollen Editor.
 - Die übertragene Lage des Modells kommt bei einem neu angelegten Laden nicht an (Gast 150 m weg und zurück, gemessen). Darum `OnRep_Stand`, siehe „Schwenken und Koop“.
-- Die Taste im Gast-Fenster kam ohne Benutzer am Rechner nicht an (`Tools/pie_taste.ps1`, Vordergrund-Sperre von Windows) und Alt im schon aktiven Fenster schluckte die nächste Taste. Behoben, die Prüfung wartet zudem auf den Zustand statt auf feste Zeiten.
+- Die Taste im Gast-Fenster kam ohne Benutzer am Rechner nicht an (`Tools/archiv-altes-ash/pie_taste.ps1`, Vordergrund-Sperre von Windows) und Alt im schon aktiven Fenster schluckte die nächste Taste. Behoben, die Prüfung wartet zudem auf den Zustand statt auf feste Zeiten.

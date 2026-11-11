@@ -11,7 +11,7 @@ Mit der Sprungtaste setzt die Figur vor einem Hindernis flüssig darüber (Hürd
 - Antworten von S7even auf die fünf offenen Fragen des Entwurfs; mindestens Frage 1 (Weg) und 5 (Lizenz-Beleg). Ohne Beleg bleibt alles im Lager.
 - Kein zweiter Editor: Lager-Editor nur, wenn Ash geschlossen ist; Ash-Editor nur, wenn kein anderer Chat baut (Bluescreen-Gefahr).
 - Platz auf G: rund 3 GB (heute 73 GB frei).
-- Vorhandene Werkzeuge: `Tools/bewegung_setup.py` (`gasp_umrechner`, `gasp_umrechnen`, `bogen_umrechner`), `Tools/create_retarget.py`, `Tools/retarget_anims.py`, `Tools/lager_ressourcen_karte.py`, `Tools/testkarte_v2/`, Prüfskript-Muster `Tools/check_gasp_bewegung.py`.
+- Vorhandene Werkzeuge: `Tools/bewegung_setup.py` (`gasp_umrechner`, `gasp_umrechnen`, `bogen_umrechner`), `Tools/archiv-altes-ash/create_retarget.py`, `Tools/archiv-altes-ash/retarget_anims.py`, `Tools/lager_ressourcen_karte.py`, `Tools/testkarte_v2/`, Prüfskript-Muster `Tools/archiv-altes-ash/check_gasp_bewegung.py`.
 - Bewegungsplan §9 (`2026-10-15-bewegung-runde-b.md`) bleibt die Grundlage für die Logik; dieser Plan ersetzt dort die Animationsquelle (AGLS statt 14 GASP-Clips).
 
 ## Aufgaben

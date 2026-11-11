@@ -11,8 +11,8 @@ die S7even ersetzen will. Gehört zum **Bogen-Kapitel**.
 Originalgröße mit blauem Schild (Nummer, Modellname, Paket). Bitte wie bei den anderen Karten **Nummern nennen** (gut / weg / Frage).
 
 Bau: `Tools/lager_ressourcen_karte.py bogen` (Lager geschlossen, ohne Grafik, 2 Minuten); Liste der Modelle in
-`Tools/ressourcen_sichtung_packs.json` unter `bogen`; Messwerte in `G:/AshLager/AshLager/Saved/ressourcen_bogen.json`.
-Kontrollbilder: auf Wunsch von S7even weggelassen („mir reicht die Map“); die Skripte `Tools/sichtung_bogen_bilder.py` (Editor-Ansicht + HighResShot, 3 Modelle je Bild) und `Tools/sichtung_bogen_bilder_zusammen.py` bleiben für später.
+`Tools/archiv-altes-ash/ressourcen_sichtung_packs.json` unter `bogen`; Messwerte in `G:/AshLager/AshLager/Saved/ressourcen_bogen.json`.
+Kontrollbilder: auf Wunsch von S7even weggelassen („mir reicht die Map“); die Skripte `Tools/archiv-altes-ash/sichtung_bogen_bilder.py` (Editor-Ansicht + HighResShot, 3 Modelle je Bild) und `Tools/archiv-altes-ash/sichtung_bogen_bilder_zusammen.py` bleiben für später.
 
 Neu ins Lager geholt (Herkunft in `docs/reference/lager-lizenzen.md`, Nachtrag 19.10.): **GanzSe Free Weapons** (Fab, aus dem
 Launcher-Zwischenspeicher) und die **UMSP-Köcher, Holzbogen und Pfeile** (16 Dateien aus `E:\Unreal Projekte Clean\UMSP`).

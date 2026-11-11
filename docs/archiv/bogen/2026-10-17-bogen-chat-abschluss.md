@@ -9,7 +9,7 @@ mit Kosten stehen im Ledger `.superpowers/sdd/2026-10-17-bogen-kapitel/progress.
 | Commit | Was |
 |---|---|
 | 9ecea4741 | Bewegung mit Bogen voll aus dem Mocap-Paket, keine Mischungen; Tempo wie die Füße der Mocap-Läufe; Sprung und Leerlauf als ganzer Körper |
-| cd786c87d | Prüfwerkzeug `Tools/dsl_isvalid_pruefen.py` für die IsValid-Falle; ein echter Fehler gefunden (Schleichangriff auf kämpfende Banditen) |
+| cd786c87d | Prüfwerkzeug `Tools/archiv-altes-ash/dsl_isvalid_pruefen.py` für die IsValid-Falle; ein echter Fehler gefunden (Schleichangriff auf kämpfende Banditen) |
 | cfd691757 | Bogen biegt sich (Skelett-Bögen, Blender-Gerüst `Tools/blender/bogen_rig.py`, `ABP_AshBogenBiegen`); der schwarze zweite Bogen weg |
 | 260a4bfb3 | Ohne Zielen „Patrouille aktiv“ (Bogen tief vor dem Körper), Figur dreht in Laufrichtung, keine Bogen-Dreh-Schritte mehr |
 | 672530fc2 | Bogen-Kombo mit zwei harten Schlägen am Ende; Treffer von vorn in drei Varianten |
@@ -22,7 +22,7 @@ Dazu aus einer eigenen Sitzung: d61fb4ab0 – `build_recipe_info.py` erzeugt die
 einen Prüfmodus `--pruefen`.
 
 Neue Prüfungen in `Tools/check_bogen.py`: `patrouille`, `schlag_kombo`, `treffer_vorn`, `ellbogen`, `koecher` (Rücken),
-`koecher_art`; Bildhilfen `haltung_bild`, `arm_bild`, `ellbogen_bild`. In `Tools/check_crafting.py`: `bogen_schnur`.
+`koecher_art`; Bildhilfen `haltung_bild`, `arm_bild`, `ellbogen_bild`. In `Tools/archiv-altes-ash/check_crafting.py`: `bogen_schnur`.
 
 ## Entscheidungen von S7even
 

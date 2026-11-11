@@ -1,7 +1,7 @@
 # Himmel-Kapitel – Vorbereitung (09.10.2026, Abend)
 
 Auftrag S7even 09.10.: Himmel-Kapitel vorbereiten (nur Text, kein Editor). Grundlage: Abnahme-Notizen zum Sonnenuntergang,
-`Tools/setup_dvs*.py`, `Tools/add_dvs_driver.mjs`, Fab-Bibliothek (`docs/fab-library/fab_library_2026-10-06.csv`), Wetter-Fragerunde
+`Tools/setup_dvs*.py`, `Tools/archiv-altes-ash/add_dvs_driver.mjs`, Fab-Bibliothek (`docs/fab-library/fab_library_2026-10-06.csv`), Wetter-Fragerunde
 (`2026-10-02-fragenkatalog-wetter.md`). Nichts gebaut.
 
 ## 1. Was du bisher gesagt hast

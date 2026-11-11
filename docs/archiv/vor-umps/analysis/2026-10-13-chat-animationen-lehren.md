@@ -60,7 +60,7 @@ Was dort steht, gilt vor diesem Bericht.
 | Menüpfad „Animation“ genannt | S7even suchte vergeblich | Menüpfade nur geprüft nennen. Richtig ist **Data**. |
 | Prüfungen nachts erst nach dem Bau laufen lassen | Für eine Aufgabe kein „rot“ gesehen | Erst rot, dann bauen. |
 | Schnelles Schleichen über schnellere Blend-Space-Proben | Rutschen schlimmer; „190 cm/s“ war ein Messfehler | Die Rutsch-Messung taugt bei der normalen Ducken-Animation nicht; S7evens Auge entscheidet. |
-| `Utilities|IsValid` in einer `if`-Bedingung | Rest der Funktion verschluckt | `GetObjectName(x) != "None"` (später Prüfwerkzeug `Tools/dsl_isvalid_pruefen.py`). |
+| `Utilities|IsValid` in einer `if`-Bedingung | Rest der Funktion verschluckt | `GetObjectName(x) != "None"` (später Prüfwerkzeug `Tools/archiv-altes-ash/dsl_isvalid_pruefen.py`). |
 | `python3` in Git Bash | Hing | Engine-Python nehmen, lange Patches mit dem Write-Werkzeug. |
 
 ## Offen

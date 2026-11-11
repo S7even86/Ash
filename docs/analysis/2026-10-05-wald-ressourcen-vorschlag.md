@@ -1,7 +1,7 @@
 # Brushify-Tal: Vorschlag Wald und Ressourcen (05.10.2026 abends)
 
 Auftrag S7even: Vorschlag als Karte, **noch nichts setzen** – die Ressourcen bestimmt S7even, danach kommen die Fernmodelle (HLOD).
-Berechnet mit `Tools/plan_valley_nature.py` aus dem Original-Gelände (8-m-Raster), Fluss/Seen und den Orten (Start, Banditenlager,
+Berechnet mit `Tools/archiv-altes-ash/plan_valley_nature.py` aus dem Original-Gelände (8-m-Raster), Fluss/Seen und den Orten (Start, Banditenlager,
 Ruine). Norden oben, Osten rechts; weiß = Start, rot = Banditenlager, gelb = Ruine, blau = Wasser.
 
 ## Wald (`docs/tests/bilder/brushify_tal_wald_vorschlag.png`)

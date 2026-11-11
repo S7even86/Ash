@@ -24,8 +24,8 @@ Alles ist auf `phase0-fundament` committet, **nichts gepusht**, kein Tag gesetzt
 - **Gesamtreview** über alle 17 Interface-Commits: keine kritischen, sechs wichtige Befunde, alle entweder behoben oder unten geparkt
   (`.superpowers/sdd/2026-10-07-ash-interface-paket13/final-review.md`, mit Vertragstabelle für die Pakete 7e/8/9/10/12 und drei
   Prüfungen für den Freundes-Test).
-- **Werkzeuge neu:** `Tools/README-ui-skripte.md` (Reihenfolge der Skripte, ONLYFN-Regel), `Tools/editor_restart.sh`,
-  Play-Schloss in `run_check.sh`/`ui_shot.py`, `Tools/build_interface_testpage.py`, `Tools/unlazy_check_paket13.mjs`.
+- **Werkzeuge neu:** `Tools/archiv-altes-ash/README-ui-skripte.md` (Reihenfolge der Skripte, ONLYFN-Regel), `Tools/editor_restart.sh`,
+  Play-Schloss in `run_check.sh`/`ui_shot.py`, `Tools/build_interface_testpage.py`, `Tools/archiv-altes-ash/unlazy_check_paket13.mjs`.
 - **Nicht gefahren:** `check_menus.py --karte` (Start über `L_AshMainMenu`): der Kartenwechsel hätte bei ungespeicherten Paketen den „Save Content“-Dialog geöffnet und den Editor unbeaufsichtigt blockiert – siehe „Morgen zuerst“.
 - **Editor:** lief die ganze Nacht ohne Absturz (ein Editor, bis 12 GB Grafikspeicher, drei Bauer gleichzeitig). Vier HUD-Siegel-/
   Menü-Texturen und alle Blueprints sind gespeichert; `DefaultEngine.ini` (Spielinstanz `BP_AshGameInstance`, Startkarte

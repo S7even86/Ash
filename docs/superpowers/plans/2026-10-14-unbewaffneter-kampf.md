@@ -8,7 +8,7 @@
 
 **Architecture:** `AC_AshKampf` (ActorComponent an `BP_AshPlayerCharacter`, Muster `AC_AshDodge`) führt eine Kombo-Zustandsmaschine im Tick (Schlag-Zeit, Weiter-Fenster, Puffer, Abbruch-Punkt) und spielt Schläge über ESRPGs Server-/Multicast-Weg (`FindInteractionPlayData` → `TryPlayMontageorAnimation`, Zeilen in `DT_AshAnimations_Player`). Treffer bleiben ESRPGs `BP_Notify_TraceDamage`; Blocken/Parade nutzen das vorhandene Ash-`CheckBlocking`/`AshStagger`; Konter = Schadens-Faktor, den der getroffene Bandit in `CalculateTakenDamage` vom Angreifer liest. Kampfhaltung = Oberkörper-Schicht im `ABP_AshFigur`.
 
-**Tech Stack:** UE 5.8 Blueprints über Blueprint-DSL (`Tools/*.mjs`, MCP), Python im Editor (`ue_remote.py`), Run-on-Server per `Tools/ash_rpc.mjs`, Play-Prüfungen `Tools/check_gasp_bewegung.py` + `Tools/run_check.sh`.
+**Tech Stack:** UE 5.8 Blueprints über Blueprint-DSL (`Tools/*.mjs`, MCP), Python im Editor (`ue_remote.py`), Run-on-Server per `Tools/ash_rpc.mjs`, Play-Prüfungen `Tools/archiv-altes-ash/check_gasp_bewegung.py` + `Tools/run_check.sh`.
 
 **Spec:** [docs/archiv/vor-umps/superpowers/specs/2026-10-14-unbewaffneter-kampf-design.md](../../archiv/vor-umps/superpowers/specs/2026-10-14-unbewaffneter-kampf-design.md)
 
@@ -20,7 +20,7 @@
 - Server entscheidet (Ausdauer, Kombo-Schritt, Parade, Konter); Montagen über ESRPGs Multicast-Weg.
 - Tauchen (`Dive` auf `LeftControl`) muss weiter funktionieren.
 - Kein Griff/Wurf, kein Aufladen, kein „Wumms“ (eigenes Kapitel).
-- Bau-Regeln aus der Grundbewegung: `ABP_AshFigur` nur über `Tools/abp_bauen.sh` (speichert nur bei Erfolg); `BP_AshPlayerCharacter` erst **nach** ABP-Schritten kompilieren (veralteter Kamera-Baustein); vor jedem Skript kein Play; Play-Prüfungen nur mit Bildschirm an, wenige je Sitzung.
+- Bau-Regeln aus der Grundbewegung: `ABP_AshFigur` nur über `Tools/archiv-altes-ash/abp_bauen.sh` (speichert nur bei Erfolg); `BP_AshPlayerCharacter` erst **nach** ABP-Schritten kompilieren (veralteter Kamera-Baustein); vor jedem Skript kein Play; Play-Prüfungen nur mit Bildschirm an, wenige je Sitzung.
 
 ## Review Focus
 
@@ -34,20 +34,20 @@
 
 ### Task 0: Funde der Grundbewegungs-Prüfung beheben
 
-**Files:** Modify `Tools/bewegung_abp.mjs` (gasp_abp: S/V-Schalter, Blendzeit-Schleife, StartNeu/StoppNeu), `Tools/abp_bauen.sh`, `Tools/bewegung_setup.py` (kamera_haltungen-Standard), `Tools/check_gasp_bewegung.py` (gstart_bew, gstehen_bew, neu gseitstart_bew).
+**Files:** Modify `Tools/archiv-altes-ash/bewegung_abp.mjs` (gasp_abp: S/V-Schalter, Blendzeit-Schleife, StartNeu/StoppNeu), `Tools/archiv-altes-ash/abp_bauen.sh`, `Tools/bewegung_setup.py` (kamera_haltungen-Standard), `Tools/archiv-altes-ash/check_gasp_bewegung.py` (gstart_bew, gstehen_bew, neu gseitstart_bew).
 
 - [ ] **Step 1: Prüfungen zuerst.** `gseitstart_bew`: Ich-Sicht (`fp(True)`), ohne Waffe, Y (gehen), aus dem Stand rückwärts (`st["zug"]=180`) → `AshGASPStart` bleibt in 1 s nie true; loslassen → `AshGASPStopp` nie true. `gstart_bew` ergänzen: 0,5 s nach Start-Ende ist `AshGASPS{Wahl}` noch true (Kette bleibt auf der gewählten Animation). `gstehen_bew` ergänzen: zweite Unterbrechung erzwingen (`g_erzwingen` nach Ende der ersten) → andere Nummer als die erste. Laufen lassen → FAILED.
 - [ ] **Step 2: Fix 1** – in der Update-DSL `SetAshGASPS{k}` = `(== (GetAshGASPStartWahl) k)` und `SetAshGASPV{k}` = `(== (GetAshGASPPivotWahl) k)` ohne `Start`/`Pivot`-Kopplung (Wahl behält ihren Wert).
 - [ ] **Step 3: Fix 2** – die Blendzeit-/Neustart-Schleife am Ende von `gasp_abp` nur noch für Weichen mit Schalter `GetAshGASP`, `GetAshGASPSteht`, `GetAshGASPP1..P6` (Regex `/GetAshGASP(Steht|P[1-6])?$/`); danach S/V-Ketten-Weichen auf 0,0, Start/Stopp/StoppLauf/StoppSprint 0,2, Pivot 0,15 zurücksetzen (Schritt `gasp_blendzeiten`, setzt Pins + `Node.blendTime` wie in gasp_abp).
 - [ ] **Step 4: Fix 3** – `StartNeu` (Geh-Start) und `StoppNeu` zusätzlich `(== (GetAshGASPRotationMode :self ash) 0)`.
 - [ ] **Step 5: Kleinkram** – `abp_bauen.sh`: Ausgabe von `compile_blueprint` auf „error“ prüfen → nicht speichern; `kamera_haltungen`-Standard auf `30 330 8 55` (abgenommen 14.10.).
-- [ ] **Step 6:** `Tools/abp_bauen.sh gasp_abp`, `gasp_blendzeiten`; Prüfungen `gseitstart_bew`, `gstart_bew`, `gstehen_bew`, `gwende_bew`, `gstopp_bew` → PASSED. **Commit** „Grundbewegung: Funde der Abschlussprüfung behoben“.
+- [ ] **Step 6:** `Tools/archiv-altes-ash/abp_bauen.sh gasp_abp`, `gasp_blendzeiten`; Prüfungen `gseitstart_bew`, `gstart_bew`, `gstehen_bew`, `gwende_bew`, `gstopp_bew` → PASSED. **Commit** „Grundbewegung: Funde der Abschlussprüfung behoben“.
 
 ### Task 1: Animationen umrechnen, Zeilen, Marken
 
-**Voraussetzung:** S7even hat auf `/Game/Sichtung/L_Sichtung_Faust` Nummern gewählt für: L1–L4, H0–H3, Lauf, Konter, Block-Schleife, Block-Treffer, Kampfhaltung (Schleife). Eintrag in `Tools/kampf_auswahl.txt` (`Rolle = Nr`).
+**Voraussetzung:** S7even hat auf `/Game/Sichtung/L_Sichtung_Faust` Nummern gewählt für: L1–L4, H0–H3, Lauf, Konter, Block-Schleife, Block-Treffer, Kampfhaltung (Schleife). Eintrag in `Tools/archiv-altes-ash/kampf_auswahl.txt` (`Rolle = Nr`).
 
-**Files:** Create `Tools/kampf_setup.py` (Teile `umzug`, `umrechnen`, `zeilen`, `marken`, `pruefen`); Modify `DT_AshAnimations_Player` (neue Zeilen).
+**Files:** Create `Tools/archiv-altes-ash/kampf_setup.py` (Teile `umzug`, `umrechnen`, `zeilen`, `marken`, `pruefen`); Modify `DT_AshAnimations_Player` (neue Zeilen).
 
 **Interfaces – Produces:** Animationen `/Game/Ash/Characters/Animations/Kampf/Faust/<Rolle>_MH`; Zeilen `Faust_L1..L4`, `Faust_H0..H3`, `Faust_Lauf`, `Faust_Konter`, `Faust_BlockTreffer` in `DT_AshAnimations_Player` (Kanal `DefaultSlot`, Montage aus Animation wie die `AKTIONEN`-Zeilen in `bewegung_setup.py`); Schleifen `Faust_Block_MH`, `Faust_Haltung_MH` (für das ABP, keine Zeile).
 
@@ -60,7 +60,7 @@
 
 ### Task 2: `AC_AshKampf` + leichte Kombo + Lauf-Angriff (Strg-Ducken weg)
 
-**Files:** Create `Tools/add_kampf.mjs` (Schritte `bauteil`, `funktionen`, `eingabe`), Modify `Tools/setup_combat_components.py` (Bauteil `AshKampf` anhängen), `Ash/Config/DefaultInput.ini` (Zeile `Crouch=LeftControl` weg, über `unreal.InputSettings.remove_action_mapping` + `save_key_mappings`), `Tools/check_gasp_bewegung.py` (`kombo_bew`).
+**Files:** Create `Tools/archiv-altes-ash/add_kampf.mjs` (Schritte `bauteil`, `funktionen`, `eingabe`), Modify `Tools/archiv-altes-ash/setup_combat_components.py` (Bauteil `AshKampf` anhängen), `Ash/Config/DefaultInput.ini` (Zeile `Crouch=LeftControl` weg, über `unreal.InputSettings.remove_action_mapping` + `save_key_mappings`), `Tools/archiv-altes-ash/check_gasp_bewegung.py` (`kombo_bew`).
 
 **Interfaces – Produces:** Bauteil `AshKampf` (Klasse `/Game/Ash/Systems/Combat/AC_AshKampf`) mit
 - Variablen (Standardwerte per Python): `KampfZeilen` Map<Name,Name> Rolle→Zeile; `WeiterVon`, `WeiterBis`, `Abbruch`, `Faktor`, `Ausdauer` je Map<Name,float> (Rolle → Wert); `Schlag` (Name, aktuelle Rolle, `None` = frei), `SchlagZeit` (float), `Puffer` (Name, gemerkte nächste Rolle), `AshSchadenFaktor` (float, repliziert, 1,0).
@@ -92,7 +92,7 @@ Werte (Stellknöpfe, Startwerte): Weiter-Fenster = letzte 45 % der Schlag-Länge
 
 ### Task 3: Schwere Schläge (Rechts)
 
-**Files:** Modify `Tools/check_gasp_bewegung.py` (`kschwer_bew`); Werte in `AC_AshKampf` (Task 2 hat die Logik schon).
+**Files:** Modify `Tools/archiv-altes-ash/check_gasp_bewegung.py` (`kschwer_bew`); Werte in `AC_AshKampf` (Task 2 hat die Logik schon).
 
 - [ ] **Step 1: `kschwer_bew`**: Schwer aus dem Stand → `H0`; Leicht, Leicht, Schwer → `L1,L2,H2`; Leicht, Schwer, Leicht → `L1,H1,L1`; Sprint + Schwer → `H0`; Ausdauer nach H0 um 15 gesunken; Schaden am Test-Banditen (`AshDebugSpawner`-Muster) nach H0 ≈ 1,8 × nach L1. → FAILED (Faktor wirkt noch nicht).
 - [ ] **Step 2: Schadens-Faktor** – `BP_AshEnemy_Bandit_Base.CalculateTakenDamage` überschreiben: Ergebnis × `AshKampf.AshSchadenFaktor` des Angreifers (Instigator → Pawn → Bauteil `AshKampf`, fehlt es: × 1). Ash-BP, kein ESRPG-Eingriff.
@@ -100,25 +100,25 @@ Werte (Stellknöpfe, Startwerte): Weiter-Fenster = letzte 45 % der Schlag-Länge
 
 ### Task 4: Blocken (Strg) + Parade + Konter
 
-**Files:** Modify `Tools/add_kampf.mjs` (Schritt `block`), `Tools/add_combat.mjs`-Logik nur lesen/aufrufen (`CheckBlocking`, `AshStagger`, `AshSetBlockingMode`), `Tools/bewegung_abp.mjs` (Schritt `kampf_block_abp`), `Tools/check_gasp_bewegung.py` (`kblock_bew`).
+**Files:** Modify `Tools/archiv-altes-ash/add_kampf.mjs` (Schritt `block`), `Tools/archiv-altes-ash/add_combat.mjs`-Logik nur lesen/aufrufen (`CheckBlocking`, `AshStagger`, `AshSetBlockingMode`), `Tools/archiv-altes-ash/bewegung_abp.mjs` (Schritt `kampf_block_abp`), `Tools/archiv-altes-ash/check_gasp_bewegung.py` (`kblock_bew`).
 
 **Interfaces – Consumes:** `SetBlockingMode(bool)`, Ash-`CheckBlocking` (Parade-Fenster 0,2 s, Kegel 120°, `AshStagger` → Bandit 1,5 s betäubt), `BlockStaminaCost` 10. **Produces:** `AC_AshKampf.KonterBis` (float, Spielzeit), `AshKampf.Blockt` (bool, repliziert), ABP-Variable `AshKampfBlock`.
 
 - [ ] **Step 1: `kblock_bew`**: Strg halten (`LeftControl`-Taste per `SetBlockingMode`-Weg der Taste) → `Blockt` true; Bandit schlägt (vorhandener Test-Banditen-Angriff) → Gesundheit unverändert, Ausdauer −10; Strg genau vor dem Treffer → Parade: Bandit betäubt, `KonterBis` > jetzt; Leicht im Fenster → Rolle `Konter`, Schaden ≈ 2 × L1; Strg im Wasserbecken (`into_water`) → taucht, `Blockt` false. → FAILED.
 - [ ] **Step 2:** `LeftControl`-Tastenknoten (`Input|KeyboardEvents|LeftControl`, **Consume Input aus**, sonst stirbt `Dive`) → nicht schwimmend und Haltung 0: gedrückt `SetBlockingMode true`, losgelassen `false`; `Blockt` setzen; Kampfhaltung an.
 - [ ] **Step 3:** In `AshStagger` (Ash) zusätzlich `AshKampf.KonterBis = Spielzeit + 1,0`; `NaechsteRolle` gibt bei offenem Fenster `Konter`.
-- [ ] **Step 4:** ABP: Block-Schleife `Faust_Block_MH` als Oberkörper-Schicht (ab `spine_01`, Muster `gasp_beine`) solange `AshKampfBlock`; Block-Treffer über Zeile `Faust_BlockTreffer` (in `HitBlocked`-Weg: Zeile für Haltung 0 setzen). `Tools/abp_bauen.sh kampf_block_abp`.
+- [ ] **Step 4:** ABP: Block-Schleife `Faust_Block_MH` als Oberkörper-Schicht (ab `spine_01`, Muster `gasp_beine`) solange `AshKampfBlock`; Block-Treffer über Zeile `Faust_BlockTreffer` (in `HitBlocked`-Weg: Zeile für Haltung 0 setzen). `Tools/archiv-altes-ash/abp_bauen.sh kampf_block_abp`.
 - [ ] **Step 5:** `kblock_bew`, `kombo_bew`, `wasser_neu_bew` → PASSED. **Commit** → **Handtest**.
 
 ### Task 5: Kampfhaltung (R)
 
-**Files:** Modify `Tools/add_kampf.mjs` (Schritt `haltung`), `Tools/bewegung_abp.mjs` (Schritt `kampf_haltung_abp`; R-Weg aus Schritt `r_halten`), `Tools/check_gasp_bewegung.py` (`khaltung_bew`).
+**Files:** Modify `Tools/archiv-altes-ash/add_kampf.mjs` (Schritt `haltung`), `Tools/archiv-altes-ash/bewegung_abp.mjs` (Schritt `kampf_haltung_abp`; R-Weg aus Schritt `r_halten`), `Tools/archiv-altes-ash/check_gasp_bewegung.py` (`khaltung_bew`).
 
 **Interfaces – Produces:** `AC_AshKampf.Haltung` (bool, repliziert), `HaltungBis` (Spielzeit), `HaltungDauer` 8,0; ABP-Variable `AshKampfHaltung` + `AshKampfHaltungAlpha` (FInterpTo 8).
 
 - [ ] **Step 1: `khaltung_bew`**: R antippen (ESRPG `Reload` gedrückt/losgelassen < 0,5 s) ohne Waffe → `Haltung` true; nochmal → false; Leicht → true, nach 8,5 s ohne Kampf → false; Strg → true; R **halten** mit Waffe steckt weiter weg (`wechsel_bew`-Muster); Waffe ziehen in Kampfhaltung → `Haltung` false; Waffe ziehen mitten in L2 → `Schlag` = None (Kombo endet), Waffen-Angriff danach normal. → FAILED.
 - [ ] **Step 2:** R antippen: im ESRPG-`Inputs`-Weg aus `r_halten` beim Loslassen, solange der 0,5-s-Zeitgeber noch läuft und Haltung 0 → `AshKampf.HaltungUmschalten` (Server-Weg). Auto-Start in `Starte`/Block; Ende im `KampfTick` (`Spielzeit > HaltungBis`) und bei Haltung ≠ 0.
-- [ ] **Step 3:** ABP: Oberkörper-Schicht `Faust_Haltung_MH` mit Gewicht `AshKampfHaltungAlpha` (nach der Waffen-Schicht, Muster `gasp_beine`), Unterbrechungen im Stand aus, solange Kampfhaltung. `Tools/abp_bauen.sh kampf_haltung_abp`.
+- [ ] **Step 3:** ABP: Oberkörper-Schicht `Faust_Haltung_MH` mit Gewicht `AshKampfHaltungAlpha` (nach der Waffen-Schicht, Muster `gasp_beine`), Unterbrechungen im Stand aus, solange Kampfhaltung. `Tools/archiv-altes-ash/abp_bauen.sh kampf_haltung_abp`.
 - [ ] **Step 4:** `khaltung_bew`, `gstehen_bew`, `wechsel_bew` → PASSED. **Commit** → **Handtest**.
 
 ### Task 6: Koop + Abschluss

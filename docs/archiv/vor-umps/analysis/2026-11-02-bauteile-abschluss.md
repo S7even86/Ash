@@ -13,9 +13,9 @@ Der Teil Bauteile ist gebaut, alle Prüfungen sind grün. Offen ist der Handtest
 - Gegenlese 02.11.: d55ad974a (siehe unten).
 - Löschen 02.11. nach Ja von S7even: `BP_AshBuild_RoofEnd_L2`, `_R2` und sechs Symbole von der Platte; danach `klassen`, `tabelle`, `check_build_items`, `hausteile_plan.py --pruefen` PASSED, 61 Klassen wie im Plan.
 - Handtest Bauteile 02.11., Urteile von S7even zu den Punkten 2, 3, 5:
-  - Punkt 2: Treppe rastet an der Decke nach unten ein (je Seite ein Feld davor, oben bündig, auch am Dreieck) und am unteren Ende jeder Treppe, in allen Treppenformen. Andockpunkte der Treppen folgen dem Hammer. Neu `Tools/setup_treppe_decke.py`.
+  - Punkt 2: Treppe rastet an der Decke nach unten ein (je Seite ein Feld davor, oben bündig, auch am Dreieck) und am unteren Ende jeder Treppe, in allen Treppenformen. Andockpunkte der Treppen folgen dem Hammer. Neu `Tools/archiv-altes-ash/setup_treppe_decke.py`.
   - Punkt 3: Weidezaun Stein, Weidetor Stein, Zaunpfosten Stein standen auf Holz 1 in der Liste der Steinmetzbank, jetzt Holz 2 wie der übrige Steinbau. Zaunpfosten Holz und Stein zeigen den Pfeiler.
-  - Punkt 5: Tür öffnet nach innen wie in den Fertighäusern, Mausrad und Hammer (auf Tür oder Rahmen) drehen sie samt Rahmen. Neu `Tools/setup_tuer_drehen.py`.
+  - Punkt 5: Tür öffnet nach innen wie in den Fertighäusern, Mausrad und Hammer (auf Tür oder Rahmen) drehen sie samt Rahmen. Neu `Tools/archiv-altes-ash/setup_tuer_drehen.py`.
 - Handtest Bauteile 03.11. (Auftrag über den Koordinator, Commit „Handtest Bauteile 03.11.: …“). Ursache je Punkt:
   - Punkt 2: Treppen hatten oben keinen Andockpunkt, darum rastete keine zweite darauf. Neu oben an jeder Treppe, 3 cm höher als bündig (sonst halten sich zwei Treppen gegenseitig). Am Übergang blieb mit der 41°-Lauframpe ein Absatz von 37 cm, jetzt 44,5° und 2 cm.
   - Punkt 4: Die Dachecke außen hatte keine Punkte für den Überstand, und ESRPG zählt ein Dach (auch die Ecke) nicht als Halter. Neu zwei Punkte unter den Traufen, Halt über `AshUeberstandHalt`. Das Dreiecksdach drehte am Dach nicht mit dem Mausrad (ESRPG dreht dort nicht), jetzt in 90-Grad-Schritten.
@@ -109,7 +109,7 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
 - Beim Schreiben der Treppenwahl scheiterte die Blueprint-Sprache, die leere Überschreibung landete mit dem nächsten Speichern kurz in `BP_AshBuild_Ceiling`. Vor dem ersten Lauf behoben.
 - Meine erste Fassung fing das gegenseitige Halten nur in einer Richtung ab (eigene Funktion an der Decke) und war grün, weil die Prüfung nur diese Richtung testete: Fundament weg hätte stehende Treppe und Decke schweben lassen. Eine unabhängige Gegenlese fand es, ersetzt durch die 3 cm, Prüfung ergänzt. Dieselbe Gegenlese fand: alte Fuß-Punkte nach dem Hammer, Hammer auf den Rahmen versetzte die Decke, eine Prüfbedingung, die immer wahr war, ungetestetes Dreieck. Alle behoben.
 - Auch der Commit 35882fb0f hatte noch Kreise (gerade Treppe über zwei Geschosse, Decke an hängender Treppe), und ich hatte `setzen` und `zielen` als „nach dem letzten Umbau“ eingetragen, ohne sie zu wiederholen. Beides fand die zweite Gegenlese, beides behoben. Der Koordinator hatte da schon „Editor frei“ bekommen.
-- Der Erzeuger `add_hud.mjs` schreibt die alte Schnellleiste zurück. Das ist nicht behoben, aber jetzt am Skript und in `Tools/README-ui-skripte.md` vermerkt.
+- Der Erzeuger `add_hud.mjs` schreibt die alte Schnellleiste zurück. Das ist nicht behoben, aber jetzt am Skript und in `Tools/archiv-altes-ash/README-ui-skripte.md` vermerkt.
 - `check_hud.py` drückte seit dem 19.10. die falsche Licht-Taste (F statt T); berichtigt.
 
 ## Offen
@@ -122,5 +122,5 @@ Ein volles Haus kostet also rund 1 ms je Bild. Die Zielmarke 60 verfehlt schon d
   - Nach dem Laden folgt eine untere Treppe dem Hammer auf die obere nicht, sie fällt erst bei einer späteren Prüfung.
   - Wird eine offene Tür entfernt, bleibt der Rahmen offen: Die Vorschau der neuen Tür zeigt sie zu, gesetzt steht sie offen.
 - Nebenfunde außerhalb des Auftrags, nicht angefasst: Hammer auf eine Wand versetzt Decke und Dach um 300 cm (schon vor dieser Änderung). Das Türschloss sitzt 30 cm neben der Angel statt an der Griffseite, seit dem House-Forge-Umbau (`DoorLockSocket`). `Ash_Recipe_Trog` zeigt das Vorrat-Symbol, `ash_items_slice.csv` führt für Trog und Stall ebenfalls den Vorrat.
-- Weidetor Holz und Stein haben eigene Symbole (S7even: Ja), `Tools/render_weidetor_symbole.py`.
+- Weidetor Holz und Stein haben eigene Symbole (S7even: Ja), `Tools/archiv-altes-ash/render_weidetor_symbole.py`.
 - Kapitel 17 Flagge, Speichern, Koop-Laden (Plan 10.10.) ist noch nicht begonnen.

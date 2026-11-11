@@ -78,7 +78,7 @@ Isolation (Kälteschutz) bleibt in den Tabellen stehen, wirkt aber erst mit dem 
 
 ### 8. Prüfung und Abnahme
 
-- Play-Prüfung `Tools/check_kleidung.py`: Stück aus der Test-Kiste anlegen → Bauteil trägt das Modell, Masken-Parameter gesetzt, Bruche aus bei Hose; ablegen → leer, Maske weiß; Koop: Gast sieht die Kleidung des Hosts und umgekehrt. Bildserie aller acht Stücke in Steh- und Lauf-Haltung (`Ash/Saved/KleidungSichtung/`), auch Ich-Sicht (Blick auf Arme und Füße).
+- Play-Prüfung `Tools/archiv-altes-ash/check_kleidung.py`: Stück aus der Test-Kiste anlegen → Bauteil trägt das Modell, Masken-Parameter gesetzt, Bruche aus bei Hose; ablegen → leer, Maske weiß; Koop: Gast sieht die Kleidung des Hosts und umgekehrt. Bildserie aller acht Stücke in Steh- und Lauf-Haltung (`Ash/Saved/KleidungSichtung/`), auch Ich-Sicht (Blick auf Arme und Füße).
 - Handtest-Seite mit Urteils-Knöpfen (passt / falsch / später) und Bildern, Liste in `docs/tests/<Datum>-kleidung-handtest.md` (Datum des Handtests). Punkte: jedes Stück einzeln, Kombinationen, Durchstoßen bei Kampf und Bogen, Koop, Ich-Sicht, Unterkleidung-Farbe.
 - Anleitung: neuer § „Kleidung“ in `docs/anleitungen/editor-einstellungen.md` (Bauteile, Tabelle, Maske malen, neues Stück hinzufügen).
 

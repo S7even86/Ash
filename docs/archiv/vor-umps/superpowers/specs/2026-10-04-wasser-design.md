@@ -45,7 +45,7 @@ Ein Blueprint kann nicht von `APhysicsVolume` erben (`ABrush` ist `NotBlueprinta
 
 ### 5.2 Physics Volume (nativ)
 - `bWaterVolume = true`, alle mit gleicher Priority, Label `AshWater_<Typ>_<Nr>_PV`, Tag `AshWater`.
-- Erzeugung nur im Editor per `spawn_actor_from_class(unreal.PhysicsVolume)` plus Actor-Scale (Muster `Tools/setup_new_valley_basics.py:42-45`), nie zur Laufzeit.
+- Erzeugung nur im Editor per `spawn_actor_from_class(unreal.PhysicsVolume)` plus Actor-Scale (Muster `Tools/archiv-altes-ash/setup_new_valley_basics.py:42-45`), nie zur Laufzeit.
 - `is_spatially_loaded = False`, damit ein stehender Charakter nicht in ein nachgeladenes Volume gerät.
 
 ### 5.3 `AC_AshWater` (Spieler-Komponente)
@@ -56,9 +56,9 @@ Hängt an `BP_AshPlayerCharacter` wie `AC_AshTemperature` und `AC_AshFatigue`. R
 - **Schnittstelle zu `AC_AshTemperature`:** liefert `GetWetness()` und, solange der Spieler in einer Wasser-Box ist, `GetWaterTemperature()`.
 
 ### 5.4 Werkzeug und Prüfung
-- `Tools/build_water_volumes.py`: liest die sichtbare Fluss-Spline (`get_water_spline()`, `get_river_width_at_spline_input_key`; Muster `Tools/place_reeds.py:110-116`, `Tools/setup_valley_river.py`), setzt Paare. Neu ausführbar: entfernt alte Paare mit Tag `AshWater` und Typ Fluss, setzt neue.
-- `Tools/check_water_volumes.py`: prüft ohne Play (siehe 8.1).
-- `Tools/check_water.py`: prüft im Spiel (siehe 8.2).
+- `Tools/archiv-altes-ash/build_water_volumes.py`: liest die sichtbare Fluss-Spline (`get_water_spline()`, `get_river_width_at_spline_input_key`; Muster `Tools/archiv-altes-ash/place_reeds.py:110-116`, `Tools/archiv-altes-ash/setup_valley_river.py`), setzt Paare. Neu ausführbar: entfernt alte Paare mit Tag `AshWater` und Typ Fluss, setzt neue.
+- `Tools/archiv-altes-ash/check_water_volumes.py`: prüft ohne Play (siehe 8.1).
+- `Tools/archiv-altes-ash/check_water.py`: prüft im Spiel (siehe 8.2).
 
 ## 6. Geometrie am Fluss
 

@@ -23,7 +23,7 @@ Beute und Futter laufen weiter über die ESRPG-Tabellen, nur mit den Ash-Entsche
 
 ## Was wohin kommt
 
-Legende Lager-Paket: **in Ash** = Paket liegt schon unter `Ash/Content/Vendor/`, nur prüfen; **migrieren** = per `Tools/lager_migrate.py` holen;
+Legende Lager-Paket: **in Ash** = Paket liegt schon unter `Ash/Content/Vendor/`, nur prüfen; **migrieren** = per `Tools/archiv-altes-ash/lager_migrate.py` holen;
 **Eigenbau** = in diesem Chat in Blender gebaut, liegt im Lager unter `/Game/Eigenbau/Essen`, Quellen in `G:/AshLager/Quellen/`, Skripte in `Tools/`.
 
 ### Essen (ESRPG-Tabelle `DT_Items`, Spalte StaticMeshes „Drop“)
@@ -53,7 +53,7 @@ Legende Lager-Paket: **in Ash** = Paket liegt schon unter `Ash/Content/Vendor/`,
 
 **Hinweis Kohl:** Ultimate Farming hat auch einen fertigen Kohl-Gegenstand `SM_Cabbage` (52 cm, müsste auf 20 cm). Er fehlte auf der Karte, weil der
 Filter der Reihe „Ernte und Lasten“ alle Namen auf a–f ohne Groß-/Kleinschreibung aussortiert hat (`ohne`-Muster in
-`Tools/ressourcen_sichtung_packs.json`). Betroffen sind auch `SM_Garlic`, `SM_Lettuce`, `SM_Grape`, `SM_Rice`, `SM_Tea`, `SM_Sugarcane`. Abgenommen ist 753.
+`Tools/archiv-altes-ash/ressourcen_sichtung_packs.json`). Betroffen sind auch `SM_Garlic`, `SM_Lettuce`, `SM_Grape`, `SM_Rice`, `SM_Tea`, `SM_Sugarcane`. Abgenommen ist 753.
 Die anderen werden erst gebraucht, wenn neue Pflanzen dazukommen.
 
 ### Feldpflanzen (ESRPG `BP_Building_Plant_*`: drei Wachstumsstufen + bei Paprika „gepflückt“)
@@ -107,14 +107,14 @@ Die Stationen sind nur aufgelistet. Ihr Modelltausch folgt dem Muster „Gegenst
 ## Aufgaben
 
 ### Aufgabe 1 – Lager vorbereiten (ohne Ash) – ✅ erledigt 27.10. abends
-**Stand:** Scavengers, Ship und Viking im Lager als ganze Pakete nach `/Game/Vendor/` einsortiert (nicht nur Teilordner – Regel vom 04.10.), Eigenbauten mit `Tools/lager_essen_umziehen.py` nach `/Game/Ash/Items/Food/<Gegenstand>/` mit Ash-Namen, Abhängigkeiten mit `Tools/lager_essen_deps.py`. Einzelheiten in `docs/reference/vendor-migrationen.md` (Eintrag Essen-Umzug).
-Schritte: Eigenbau-Assets im Lager auf die Zielpfade aus Frage b verschieben (Editor-Move, damit die Migration die Pfade mitnimmt); `Tools/lager_deps.py`
+**Stand:** Scavengers, Ship und Viking im Lager als ganze Pakete nach `/Game/Vendor/` einsortiert (nicht nur Teilordner – Regel vom 04.10.), Eigenbauten mit `Tools/archiv-altes-ash/lager_essen_umziehen.py` nach `/Game/Ash/Items/Food/<Gegenstand>/` mit Ash-Namen, Abhängigkeiten mit `Tools/archiv-altes-ash/lager_essen_deps.py`. Einzelheiten in `docs/reference/vendor-migrationen.md` (Eintrag Essen-Umzug).
+Schritte: Eigenbau-Assets im Lager auf die Zielpfade aus Frage b verschieben (Editor-Move, damit die Migration die Pfade mitnimmt); `Tools/archiv-altes-ash/lager_deps.py`
 für `HouseForge_01` (FishnMeat, FoodBag_01a), `Ship` (Food), bei Ja zu Frage a auch `ScavengersLootPack` (Food, Health), dazu die Eigenbau-Ordner.
 Prüfung: Abhängigkeitslisten zeigen nur Pakete, die in Ash schon liegen oder mitwandern. Commit: nur Unterlagen.
 
 ### Aufgabe 2 – Migration nach Ash – ✅ erledigt 27.10. abends
-**Stand:** Anders als geplant per Datei-Kopie (`Tools/lager_essen_kopie.py`, 101 Dateien, nichts überschrieben); Ash blieb offen. `check_vendor_migration`: alles lädt, keine fehlenden Verweise.
-Schritte: `Tools/lager_migrate.py` je Teilordner; danach mit offenem Ash `Tools/check_vendor_migration.py`; Zeilen in `docs/reference/vendor-migrationen.md`
+**Stand:** Anders als geplant per Datei-Kopie (`Tools/archiv-altes-ash/lager_essen_kopie.py`, 101 Dateien, nichts überschrieben); Ash blieb offen. `check_vendor_migration`: alles lädt, keine fehlenden Verweise.
+Schritte: `Tools/archiv-altes-ash/lager_migrate.py` je Teilordner; danach mit offenem Ash `Tools/archiv-altes-ash/check_vendor_migration.py`; Zeilen in `docs/reference/vendor-migrationen.md`
 und Herkunft in `docs/reference/lager-lizenzen.md`.
 Prüfung: PASSED je Paket; die Modelle öffnen sich in Ash mit Material. Commit: die migrierten Assets + Unterlagen.
 
@@ -133,7 +133,7 @@ Schritte: `Campfire_CookedEgg` in `DT_Blueprints` und der Campfire-Liste in `DT_
 Prüfung: Am Lagerfeuer Fleisch, Fisch 1/2 und Ei braten; angeln gibt nur Fisch 1/2. Commit.
 
 ### Aufgabe 5 – Feldpflanzen – ✅ eingespielt 27.10. nachts (ohne Spiel-Ansicht)
-**Stand:** `Tools/essen_pflanzen.py` setzt Stage1/2/3/CollectedMesh in den fünf Pflanzen-BPs und die Vorschau in DT_BuildingObjects (Tabelle oben). ESRPG-Ablauf (gelesen in BP_Building_Plant_Base): Ernte setzt IsCollected, dann CheckRespawn – mit CanRespawn wächst die Pflanze nach RespawnTime neu (nur Paprika, 150 s), sonst verschwindet sie nach 1 s. Das Geerntet-Modell bleibt also nur bei nachwachsenden Pflanzen stehen. Mais und Kürbis wachsen seit 27.10. wie die Paprika nach 150 s nach (S7even). **Stand 28.10.:** Größe passt (Handtest D6), Koop später (E1).
+**Stand:** `Tools/archiv-altes-ash/essen_pflanzen.py` setzt Stage1/2/3/CollectedMesh in den fünf Pflanzen-BPs und die Vorschau in DT_BuildingObjects (Tabelle oben). ESRPG-Ablauf (gelesen in BP_Building_Plant_Base): Ernte setzt IsCollected, dann CheckRespawn – mit CanRespawn wächst die Pflanze nach RespawnTime neu (nur Paprika, 150 s), sonst verschwindet sie nach 1 s. Das Geerntet-Modell bleibt also nur bei nachwachsenden Pflanzen stehen. Mais und Kürbis wachsen seit 27.10. wie die Paprika nach 150 s nach (S7even). **Stand 28.10.:** Größe passt (Handtest D6), Koop später (E1).
 Schritte: Stufen-Modelle in `BP_Building_Plant_Corn/Beet/Pumpkin/Pepper/Cabbage` laut Tabelle oben (Skript, keine Handarbeit; vorher Stand der BPs per `git show` sichern);
 Kürbis-Stufen 1/2 über Skalierung.
 Prüfung: je Pflanze säen, wachsen lassen (Testzeit verkürzen), ernten; Koop: zweiter Spieler sieht dieselbe Stufe. Commit.
@@ -186,7 +186,7 @@ Lager-Karte Essen: neue Reihen nur hinten anhängen (Nummern bleiben). Vendor-Ä
 10. Echtes Beet mit allen fünf Pflanzen, die nach Play-Start schnell reifen (z. B. MaxGrowthTime je Instanz kürzen, falls einstellbar; sonst eigene Test-Kinder der Pflanzen-BPs).
 
 **D · Prüfen und aufräumen**
-11. Prüfskript `Tools/check_essen.py`: je Essenszeile eigenes Bodenmodell + Symbol, Rezepte, Beute, Sperrliste (`check_disabled.mjs`), Pflanzen-Kollision „Complex as Simple“,
+11. Prüfskript `Tools/archiv-altes-ash/check_essen.py`: je Essenszeile eigenes Bodenmodell + Symbol, Rezepte, Beute, Sperrliste (`check_disabled.mjs`), Pflanzen-Kollision „Complex as Simple“,
     wilde Feldfrüchte (`pflanzen_setup.py pruefen`).
 12. Leistung der Pflanzen fürs Tal: Dreiecke, Nanite, Ausblend-Abstände der `FT_AshCollectable_Crop_*`; Ergebnis in die Anleitung §57.
 13. Lizenzen Food Pack 01 und Food and Feast gegen den Fab-Export (`docs/fab-library/`) prüfen, `lager-lizenzen.md` nachtragen.

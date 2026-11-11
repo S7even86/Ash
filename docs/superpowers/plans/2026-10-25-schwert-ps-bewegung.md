@@ -15,7 +15,7 @@ Das Ausweichen bleibt wie heute in Ash (S7even wählte „Bewegung komplett + Ko
 Wegstecken bleiben ebenfalls.
 
 Vorbild zum Anfassen: im Lager `CombatMasterAnimBundle/Map/DemoMap_PowerfulSword` → Play (Anleitung §52.2, Bauskript
-`Tools/lager_hs_spieler.py PS`, Handtest https://claude.ai/artifact/VqZKUd14nHAbKVMwGsPkLF Punkte 11–16).
+`Tools/archiv-altes-ash/lager_hs_spieler.py PS`, Handtest https://claude.ai/artifact/VqZKUd14nHAbKVMwGsPkLF Punkte 11–16).
 
 ## Voraussetzungen
 
@@ -27,9 +27,9 @@ Vorbild zum Anfassen: im Lager `CombatMasterAnimBundle/Map/DemoMap_PowerfulSword
    - Im Lager headless nach `/Game/Vendor/CombatMasterAnimBundle` sortieren, dafür den Lager-Editor schließen (`lager_sort_pack.py`).
    - Danach per `robocopy` nach `Ash/Content/Vendor/CombatMasterAnimBundle` kopieren und `check_vendor_migration.py` laufen lassen.
    - Achtung: Die Lager-Figuren (`/Game/BCD_Spieler/HS1|HS2|PS`) zeigen auf die alten Pfade. Nach dem Sortieren in
-     `Tools/lager_hs_spieler.py` die Konstante `CM` anpassen und die Figuren mit Play prüfen.
+     `Tools/archiv-altes-ash/lager_hs_spieler.py` die Konstante `CM` anpassen und die Figuren mit Play prüfen.
 3. **9CG-Sprint ist schon in Ash:** Er liegt umgerechnet als `/Game/Ash/Characters/Animations/Kampf/Schwert/A_Ash_Sword_Run_Fast_Combat_Loop_RM`
-   (heutiger Spiel-Satz, `HEUTE["Sprint"]` in `Tools/anim_testsaetze.py`).
+   (heutiger Spiel-Satz, `HEUTE["Sprint"]` in `Tools/archiv-altes-ash/anim_testsaetze.py`).
 
 ## Befunde aus dem Lager (25.10.)
 
@@ -56,7 +56,7 @@ Sprung oder ein Ausweichen hat Powerful Sword nicht.
   sauberen DSS3-Laufen, das ist die Mess-Untergrenze), der linke gleitet mit über 100 cm/s. Bei Rate 1,05 ist es umgekehrt.
   Keine einzelne Rate passt für beide Füße.
 - **Wurzelweg passt nicht zu den Füßen:** Gemessen am Fuß relativ zum Becken, im Clip: vorwärts Wurzel 352, Füße ~240 cm/s; schräg
-  Wurzel ~500, Füße ~370. Das Messverfahren `fuss_tempo` in `Tools/lager_hs_spieler.py` ergab beim sauberen DSS3-Lauf 97 %,
+  Wurzel ~500, Füße ~370. Das Messverfahren `fuss_tempo` in `Tools/archiv-altes-ash/lager_hs_spieler.py` ergab beim sauberen DSS3-Lauf 97 %,
   ist also brauchbar.
 - **Ausprobiert und von S7even verworfen:** Laufen 300 mit Raten als Mittel aus Wurzel- und Fuß-Tempo („das Joggen ist so komisch“).
   Ebenfalls verworfen: normal Gehen und mit Umschalt Rennen („rückgängig“).
@@ -66,7 +66,7 @@ Sprung oder ein Ausweichen hat Powerful Sword nicht.
 
 ### Werte der Lager-Figur, die S7even gefallen
 
-Quelle: `Tools/lager_hs_spieler.py`, Teile `vorbereiten` und `feinschliff`.
+Quelle: `Tools/archiv-altes-ash/lager_hs_spieler.py`, Teile `vorbereiten` und `feinschliff`.
 
 | Was | Wert |
 |---|---|
@@ -85,7 +85,7 @@ auf sofort stellen.
 
 ### Ash heute (Stand 24.10.)
 
-- **Schwert-Satz:** `HEUTE` in `Tools/anim_testsaetze.py`, gebaut von `Tools/schwert_kampf.py`. Stehen und Bewegung kommen aus
+- **Schwert-Satz:** `HEUTE` in `Tools/archiv-altes-ash/anim_testsaetze.py`, gebaut von `Tools/archiv-altes-ash/schwert_kampf.py`. Stehen und Bewegung kommen aus
   BCD V3 (`BS_Ash_Sword_Combat`, Schalter `AshSchwertBeine` in `ABP_AshFigur`), der Sprint aus 9CG, die Hiebe aus BCD (Rollen 19–27 in
   `AC_AshKampf`: W1–W4, WH, WLauf, WKonter, WH2, WH3).
 - **Tempi:** `TEMPO = Gehen 206 / Joggen 515 / Sprint 721` (ESRPG-Einstellungen RunSpeed/SprintSpeed).

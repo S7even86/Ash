@@ -1,7 +1,7 @@
 # Ressourcen-Sichtung: Nummern auf den Lager-Karten (16.10.2026, zweite Runde)
 
 Karten im Lager: `/Game/Sichtung/L_Sichtung_7_Holz` und `/Game/Sichtung/L_Sichtung_8_Stein` (gebaut mit `Tools/lager_ressourcen_karte.py`,
-Pack-Liste `Tools/ressourcen_sichtung_packs.json`, diese Liste aus `Tools/ressourcen_sichtung_liste.py`). Neue Packs stehen hinten (Name beginnt mit NEU),
+Pack-Liste `Tools/archiv-altes-ash/ressourcen_sichtung_packs.json`, diese Liste aus `Tools/archiv-altes-ash/ressourcen_sichtung_liste.py`). Neue Packs stehen hinten (Name beginnt mit NEU),
 die alten Nummern sind gleich geblieben.
 
 **Spalten (alles im Lager gemessen):** Nanite-Dr. = echtes Nanite-Netz; LOD0-Dr. = Ersatzmodell bzw. Modell ohne Nanite; Mat. = Material-Plätze

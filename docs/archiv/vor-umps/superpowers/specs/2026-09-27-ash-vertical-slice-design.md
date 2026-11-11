@@ -86,7 +86,7 @@ Inventar/Hotbar/Ausrüstung · Crafting mit Werkbank, Warteschlange, Haltbarkeit
 
 ### 4.5 Datenfluss
 - Alle Inhalte in DataTables/StringTables: `DT_Items`, `DT_CraftingLists`, `DT_Skills`, `DT_Abilities`, `DT_Dialogues`, `DT_Quests` (ESRPG-Schemata), neu `DT_AshTemperature`, `DT_AshBuildingMaterials`.
-- Quelle im Repo: `Tools/ash_tables/*.csv` und `*.json` (Export per `Tools/export_tables.py`), Änderungen per Python bzw. MCP `DataTableTools.set_rows` (Claude). Änderungen im Editor werden zurück exportiert, bevor committet wird. Diese Dateien liegen bewusst nicht unter `Content/`, weil der Editor dort jede CSV zum Import als DataTable anbietet.
+- Quelle im Repo: `Tools/ash_tables/*.csv` und `*.json` (Export per `Tools/archiv-altes-ash/export_tables.py`), Änderungen per Python bzw. MCP `DataTableTools.set_rows` (Claude). Änderungen im Editor werden zurück exportiert, bevor committet wird. Diese Dateien liegen bewusst nicht unter `Content/`, weil der Editor dort jede CSV zum Import als DataTable anbietet.
 - Texte: StringTables `ST_Ash_*` mit Spalten `de` (führend) und `en`.
 
 ### 4.6 Fehlerbehandlung und Logging

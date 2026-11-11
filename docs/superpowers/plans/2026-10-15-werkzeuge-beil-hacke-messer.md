@@ -11,7 +11,7 @@ per Weiche vor ESRPGs `TryToolInteraction` (nur Haltung `Tool`) und spielt Zeile
 `FindInteractionPlayData` → `TryPlayMontageorAnimation`.
 
 **Tech Stack:** UE 5.8 Blueprints über Blueprint-DSL (`Tools/*.mjs`, MCP), Python im Editor (`Tools/ue_remote.py`), Play-Prüfungen
-`Tools/check_gasp_bewegung.py <teil>` über `Tools/run_check.sh`.
+`Tools/archiv-altes-ash/check_gasp_bewegung.py <teil>` über `Tools/run_check.sh`.
 
 **Spec:** [docs/archiv/vor-umps/superpowers/specs/2026-10-15-werkzeuge-beil-hacke-messer-design.md](../../archiv/vor-umps/superpowers/specs/2026-10-15-werkzeuge-beil-hacke-messer-design.md),
 Entscheidungen [docs/archiv/vor-umps/analysis/2026-10-15-kapitel-werkzeuge.md](../../archiv/vor-umps/analysis/2026-10-15-kapitel-werkzeuge.md).
@@ -25,7 +25,7 @@ Entscheidungen [docs/archiv/vor-umps/analysis/2026-10-15-kapitel-werkzeuge.md](.
 - Gilt nur für Haltung `Tool` (E_Stance 2); Bogen, Waffen, Faust, Schaufel/Feldhacke (`Shovel`), Scharfer Stein (`Stone`) unverändert.
 - Ausdauer pro Hieb = heutiger ESRPG-Wert; Hieb ins Leere kostet ihn auch.
 - Schwimmen/Tauchen: kein Hieb, kein Häuten; im flachen Wasser stehend erlaubt.
-- Bau-Regeln: vor jedem Skript prüfen, dass kein Play läuft (`les.is_in_play_in_editor()`); `ABP_AshFigur` nur über `Tools/abp_bauen.sh`; `BP_AshPlayerCharacter` erst nach ABP-Schritten kompilieren; Play-Prüfungen nur mit Bildschirm an, ≤ 3 Zwei-Spieler-Läufe je Sitzung; kein `git stash`, kein `reload_packages`; Sammelfunktionen (`AshGASPMove` u. ä.) vor Speichern gegenlesen.
+- Bau-Regeln: vor jedem Skript prüfen, dass kein Play läuft (`les.is_in_play_in_editor()`); `ABP_AshFigur` nur über `Tools/archiv-altes-ash/abp_bauen.sh`; `BP_AshPlayerCharacter` erst nach ABP-Schritten kompilieren; Play-Prüfungen nur mit Bildschirm an, ≤ 3 Zwei-Spieler-Läufe je Sitzung; kein `git stash`, kein `reload_packages`; Sammelfunktionen (`AshGASPMove` u. ä.) vor Speichern gegenlesen.
 - Commits nur auf `phase0-fundament`, nur eigene Dateien (fremde Änderungen im Arbeitsbaum nicht mitnehmen).
 
 ## Review Focus
@@ -40,16 +40,16 @@ Entscheidungen [docs/archiv/vor-umps/analysis/2026-10-15-kapitel-werkzeuge.md](.
 
 ### Task 0: Messung – rechnet ESRPG Werkzeug-Marken an Rohstoffen ab?
 
-**Files:** Create `Tools/werkzeug_setup.py` (Teile `messen`, später weitere); Modify `Tools/check_gasp_bewegung.py` (Teil `werkzeug_mess_bew`).
+**Files:** Create `Tools/archiv-altes-ash/werkzeug_setup.py` (Teile `messen`, später weitere); Modify `Tools/archiv-altes-ash/check_gasp_bewegung.py` (Teil `werkzeug_mess_bew`).
 
 - [ ] **Step 1:** In `check_gasp_bewegung.py` Teil `werkzeug_mess_bew`: Steinbeil ausrüsten (`equip("Tool_StoneHatchet")`), vor den Test-Baum im Raum „Ernte“ von `L_AshTests` stellen (Lage per `unreal.GameplayStatics.get_all_actors_of_class` + Klassenname `BP_AshTree`), einen Hieb über die heutige Zeile auslösen (`swing`/`swing_release`), Holz im Inventar und Baum-Leben vorher/nachher loggen.
 - [ ] **Step 2:** Zweite Runde: Montage einer Paket-Kopie mit nur `BP_Notify_TraceDamage` (temporäre Kopie `AS_1H_Attack_01_Seq_Mess_MH`, per `werkzeug_setup.py messen`) direkt über `TryPlayMontageorAnimation` spielen; erwarten: Baum-Leben sinkt um `WoodcuttingDamage` des Steinbeils (15), Holz kommt ins Inventar.
-- [ ] **Step 3:** `Tools/run_check.sh "Tools/check_gasp_bewegung.py werkzeug_mess_bew" ASH-GASPBEW` → Ergebnis in die Kapitel-Datei (Abschnitt „Bau“). Wenn Runde 2 keinen Ertrag bringt: Hieb-Weg über ESRPGs `CheckToolHitAnimation` beibehalten und Tasks 2–4 auf „Zeilen tauschen statt Weiche“ umstellen (S7even fragen, bevor weitergebaut wird). Temporäre Kopie löschen (`werkzeug_setup.py messen --aufraeumen`).
+- [ ] **Step 3:** `Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py werkzeug_mess_bew" ASH-GASPBEW` → Ergebnis in die Kapitel-Datei (Abschnitt „Bau“). Wenn Runde 2 keinen Ertrag bringt: Hieb-Weg über ESRPGs `CheckToolHitAnimation` beibehalten und Tasks 2–4 auf „Zeilen tauschen statt Weiche“ umstellen (S7even fragen, bevor weitergebaut wird). Temporäre Kopie löschen (`werkzeug_setup.py messen --aufraeumen`).
 - [ ] **Step 4: Commit** „Werkzeuge Task 0: Messung Ertrag über Treffer-Marke“.
 
 ### Task 1: Werkzeuge weg von der Halterung
 
-**Files:** Modify `Tools/bewegung_setup.py:1335-1339` (ART-Schleife), `:1420-1421` (`halterung_pruefen`); Modify `Tools/check_gasp_bewegung.py` (`halter_belegung_bew` :3576, `halter_werkzeug_bew` :3700, `halter_doppelt_bew` :3705, `halter_bild_bew` :3749, `halter_rechts_bew` :4176).
+**Files:** Modify `Tools/bewegung_setup.py:1335-1339` (ART-Schleife), `:1420-1421` (`halterung_pruefen`); Modify `Tools/archiv-altes-ash/check_gasp_bewegung.py` (`halter_belegung_bew` :3576, `halter_werkzeug_bew` :3700, `halter_doppelt_bew` :3705, `halter_bild_bew` :3749, `halter_rechts_bew` :4176).
 
 - [ ] **Step 1: Prüfung zuerst** – `halterung_pruefen` erwartet `BP_AshStoneHatchet_C`, `BP_AshSteelHoe_C`, `BP_AshIronKnife_C` **nicht** in `ART` (0); neuer Teil `werkzeug_halter_bew`: Steinbeil ausrüsten, wechseln auf Schwert und zurück → kein Mesh an `AshHalter_*`-Sockeln mit Beil-Mesh. Läuft → FAILED.
 - [ ] **Step 2:** ART-Schleife: Einträge überspringen, deren Plan-Zeile (`item_bps_plan.HAND[k]` Zeilenname) mit `Tool_` oder `Ash_Knife` beginnt:
@@ -63,7 +63,7 @@ Entscheidungen [docs/archiv/vor-umps/analysis/2026-10-15-kapitel-werkzeuge.md](.
 
 ### Task 2: Zeilen, Kopien, Marken
 
-**Files:** Modify `Tools/werkzeug_setup.py` (Teile `kopien`, `zeilen`, `marken`, `pruefen`); Modify `DT_AshAnimations_Player` (Sicherung `Tools/ash_tables/backup/DT_AshAnimations_Player_vor_werkzeug.csv`).
+**Files:** Modify `Tools/archiv-altes-ash/werkzeug_setup.py` (Teile `kopien`, `zeilen`, `marken`, `pruefen`); Modify `DT_AshAnimations_Player` (Sicherung `Tools/ash_tables/backup/DT_AshAnimations_Player_vor_werkzeug.csv`).
 
 **Interfaces – Produces:** Zeilen `Werkzeug_Beil_Hoch1/Hoch2/Tief/Geduckt`, `Werkzeug_Beil_Halten_Start/Loop/End`, `Werkzeug_Hacke_Hoch1/Hoch2/Tief/Geduckt`, `Werkzeug_Hacke_Halten_Loop/End`, `Werkzeug_Messer_Stich/Geduckt`, `Haeuten`, `Haeuten_Geduckt` (Kanal `DefaultSlot`, Montage aus Animation, BlendIn 0,1, BlendOut 0,25); Kopien `/Game/Ash/Characters/Animations/Werkzeug/<Original>_<Beil|Hacke|Messer>_MH`.
 
@@ -76,7 +76,7 @@ Entscheidungen [docs/archiv/vor-umps/analysis/2026-10-15-kapitel-werkzeuge.md](.
 
 ### Task 3: `AC_AshWerkzeug` – Klick, Kombo, Höhe, geduckt, Sprint, Wasser
 
-**Files:** Create `/Game/Ash/Systems/Combat/AC_AshWerkzeug` über neues `Tools/add_werkzeug.mjs` (Schritte `bauteil`, `eingabe`, `hoehe`); Modify `BP_AshPlayerCharacter` (Bauteil anhängen, Weiche in `ItemMainInteraction` vor `TryToolInteraction`); Modify `Tools/check_gasp_bewegung.py` (Teile `werkzeug_hieb_bew`, `werkzeug_hoehe_bew`, `werkzeug_fremd_bew`, `werkzeug_gegner_bew`).
+**Files:** Create `/Game/Ash/Systems/Combat/AC_AshWerkzeug` über neues `Tools/archiv-altes-ash/add_werkzeug.mjs` (Schritte `bauteil`, `eingabe`, `hoehe`); Modify `BP_AshPlayerCharacter` (Bauteil anhängen, Weiche in `ItemMainInteraction` vor `TryToolInteraction`); Modify `Tools/archiv-altes-ash/check_gasp_bewegung.py` (Teile `werkzeug_hieb_bew`, `werkzeug_hoehe_bew`, `werkzeug_fremd_bew`, `werkzeug_gegner_bew`).
 
 **Interfaces – Consumes:** Zeilen aus Task 2. **Produces:** `AC_AshWerkzeug.Hieb()` (Client → `ServerHieb(Zeile: Name)`), Variablen `Art` (0 keins, 1 Beil, 2 Hacke, 3 Messer, aus Item-Tags `EasyRPG.Items.Tool.Hatchet`/`Tool.Pickaxe`/`Ash.Tool.Knife`), `KomboSchritt` (int), `LetzterHieb` (Spielzeit), `HackeHaltezeit` (8.0).
 
@@ -94,18 +94,18 @@ Entscheidungen [docs/archiv/vor-umps/analysis/2026-10-15-kapitel-werkzeuge.md](.
 
 ### Task 4: Halten-Schleifen + Spitzhacken-Haltezeit + Wechsel
 
-**Files:** Modify `Tools/add_werkzeug.mjs` (Schritte `halten`, `haltung`); Modify `Tools/bewegung_abp.mjs` (Oberkörper `2H_Idle` bei `AshWerkzeugHaltung`), `Tools/abp_bauen.sh`-Schritt; Modify `Tools/check_gasp_bewegung.py` (`werkzeug_halten_bew`, `werkzeug_wechsel_bew`, `hacke_haltung_bew`).
+**Files:** Modify `Tools/archiv-altes-ash/add_werkzeug.mjs` (Schritte `halten`, `haltung`); Modify `Tools/archiv-altes-ash/bewegung_abp.mjs` (Oberkörper `2H_Idle` bei `AshWerkzeugHaltung`), `Tools/archiv-altes-ash/abp_bauen.sh`-Schritt; Modify `Tools/archiv-altes-ash/check_gasp_bewegung.py` (`werkzeug_halten_bew`, `werkzeug_wechsel_bew`, `hacke_haltung_bew`).
 
 **Interfaces – Produces:** `AC_AshWerkzeug.Halten(bool)`, `HaeltGedrueckt` (repliziert), `AshWerkzeugHaltung` (bool im ABP, true für Hacke bis Haltezeit/Loslaufen).
 
 - [ ] **Step 1: Prüfungen zuerst.** `werkzeug_halten_bew`: Beil, Taste 4 s halten vor Baum → `_Halten_Start`, dann `_Loop` (≥ 2 Treffer), Loslassen → `_End`; Hacke halten → `Mining_Loop`, Loslassen → `_Halten_End`; Ausdauer während des Haltens auf 0 → Schleife endet. `werkzeug_wechsel_bew`: in der Schleife Schnellleiste auf Schwert → Schleife endet, kein Hieb mit Schwert. `hacke_haltung_bew`: nach Hacken-Hieb `AshWerkzeugHaltung` true, nach 8,5 s false; erneuter Hieb + Loslaufen (W 0,5 s) → false.
 - [ ] **Step 2: `halten`** – Drücken startet 0,25-s-Zeitgeber; Loslassen davor = Klick-Hieb (Task 3), danach = Halten-Schleife: Start (Beil) → Loop als Montage-Abschnitt mit Wiederholung, je Zyklus Ausdauer-Prüfung; Loslassen/keine Ausdauer/Wechsel/Ausweichen → End-Zeile.
-- [ ] **Step 3: `haltung`** – `AshWerkzeugHaltung` im ABP (Oberkörper-Blend `AS_2H_Idle_Seq_MH` bei Art 2), gesetzt nach Hacken-Hieb, aus nach `HackeHaltezeit` oder Geschwindigkeit > 50. Bau über `Tools/abp_bauen.sh werkzeug_haltung`, danach erst `BP_AshPlayerCharacter` kompilieren.
+- [ ] **Step 3: `haltung`** – `AshWerkzeugHaltung` im ABP (Oberkörper-Blend `AS_2H_Idle_Seq_MH` bei Art 2), gesetzt nach Hacken-Hieb, aus nach `HackeHaltezeit` oder Geschwindigkeit > 50. Bau über `Tools/archiv-altes-ash/abp_bauen.sh werkzeug_haltung`, danach erst `BP_AshPlayerCharacter` kompilieren.
 - [ ] **Step 4:** Drei Prüfungen → PASSED. **Commit** „Werkzeuge Task 4: Halten-Schleifen, Hacken-Haltung“.
 
 ### Task 5: Treffer-Rückmeldung, Ich-Sicht
 
-**Files:** Modify `Tools/add_werkzeug.mjs` (Schritt `rueckmeldung`), `Tools/kamera_stoss.py` (Faktor `WerkzeugStoss` 0,6), `Tools/stimmen_setup.py` (Werkzeug-Hiebe nehmen die Faust-Liste, Chance 0,3); Modify `Tools/check_gasp_bewegung.py` (`werkzeug_fx_bew`).
+**Files:** Modify `Tools/archiv-altes-ash/add_werkzeug.mjs` (Schritt `rueckmeldung`), `Tools/archiv-altes-ash/kamera_stoss.py` (Faktor `WerkzeugStoss` 0,6), `Tools/archiv-altes-ash/stimmen_setup.py` (Werkzeug-Hiebe nehmen die Faust-Liste, Chance 0,3); Modify `Tools/archiv-altes-ash/check_gasp_bewegung.py` (`werkzeug_fx_bew`).
 
 - [ ] **Step 1: Prüfung zuerst.** `werkzeug_fx_bew`: Beil am Baum → Ton `Impact_Wood` gespielt, Kamera-Stoß aktiv, Effekt-Actor/Niagara am Trefferpunkt; Beil am Stein → Funken-Effekt + `Impact_Rock`; Hacke am Baum → `Impact_Wood`; Bandit → Blut + Klinge-auf-Fleisch; Ich-Sicht (`fp(True)`) → Kamera-Drehung folgt dem Schwung (Muster Faust Ich-Sicht-Prüfung).
 - [ ] **Step 2:** `rueckmeldung` – am Treffer (Haken nach `TraceDealDamage_Server`): Rohstoff → `DT_Items`-Sounds `Impact_Wood`/`Impact_Rock` + ESRPG-Treffer-Effekt am Trefferpunkt + `BP_AshTrefferStoss` × `WerkzeugStoss`; fremd Beil/Messer auf Stein → Funken (Faust-Funken aus §43.13); Figur → vorhandener `AshTrefferFXSpielen` + Richtungs-Reaktion + kleiner Rückstoß (Faktor leichter Faustschlag).
@@ -114,7 +114,7 @@ Entscheidungen [docs/archiv/vor-umps/analysis/2026-10-15-kapitel-werkzeuge.md](.
 
 ### Task 6: In die Hand nehmen / weglegen
 
-**Files:** Modify `Tools/add_werkzeug.mjs` (Schritt `ziehen`); Modify `Tools/check_gasp_bewegung.py` (`werkzeug_ziehen_bew`).
+**Files:** Modify `Tools/archiv-altes-ash/add_werkzeug.mjs` (Schritt `ziehen`); Modify `Tools/archiv-altes-ash/check_gasp_bewegung.py` (`werkzeug_ziehen_bew`).
 
 - [ ] **Step 1: Prüfung zuerst.** Beil wählen → Montage `AS_Equip_BH-To-1H_Seq_MH` spielt (geduckt: `Equip_Crouch_BH-To-1H`), Mesh erst ab der Greif-Marke sichtbar; weglegen → `Unequip_1H-To-BH`; Messer wählen → keine Montage, Mesh sofort. Trage-Haltung: mit Beil, Hacke und Messer stehen/gehen/joggen → `AshHaltung` = 1 und Oberkörper aus dem Paket-Einhand-Satz (`AS_1H_Idle/Walk/Jog`), nicht ESRPG-Arme.
 - [ ] **Step 2:** `ziehen` – bei Hand-Wechsel (Server erkennt über `UsableItem.ItemHandle`, Muster `AC_AshHolster`) für Art 1/2 Montage + Mesh-Sichtbarkeit an Greif-Zeit (Muster `ZiehGriff`), Art 3 nichts.
@@ -122,7 +122,7 @@ Entscheidungen [docs/archiv/vor-umps/analysis/2026-10-15-kapitel-werkzeuge.md](.
 
 ### Task 7: Häuten per E
 
-**Files:** Modify `Tools/setup_carcass.py` (Inventar statt Hand), neues `Tools/add_haeuten.mjs` (BP_AshCarcass + `AC_AshWerkzeug.Haeuten`); Modify `Tools/check_gasp_bewegung.py` (`haeuten_bew`).
+**Files:** Modify `Tools/archiv-altes-ash/setup_carcass.py` (Inventar statt Hand), neues `Tools/add_haeuten.mjs` (BP_AshCarcass + `AC_AshWerkzeug.Haeuten`); Modify `Tools/archiv-altes-ash/check_gasp_bewegung.py` (`haeuten_bew`).
 
 **Interfaces – Produces:** `AC_AshWerkzeug.ServerHaeuten(Kadaver: Actor)`, `HaeutenLaeuft` (repliziert).
 

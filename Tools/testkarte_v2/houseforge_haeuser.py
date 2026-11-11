@@ -1,5 +1,5 @@
 # Testkarte V2: Häuser aus den House-Forge-Fertighäusern (S7even 29.10.: „das Dorf aus dem House-Forge-Pack bauen, aber ohne Metall“).
-# Liest die vermessenen Fertighäuser (Lager, Tools/lager_bauteile_masse.py → AshLager/Saved/bauteile_masse.json), ersetzt
+# Liest die vermessenen Fertighäuser (Lager, Tools/archiv-altes-ash/lager_bauteile_masse.py → AshLager/Saved/bauteile_masse.json), ersetzt
 # Metall-Beschläge (Reinforced) durch Holz, dreht jedes Haus so, dass die Tür zum Hoftor zeigt, setzt es mit der Rückseite an den
 # Hofrand und schreibt die fertigen Weltlagen nach houseforge_haeuser.json (liest rohbau.py). Trägt die neuen Umrisse
 # (x, y, b, h) in umzug.json › grundriss ein, damit landschaft.py dort das Gras wegnimmt.

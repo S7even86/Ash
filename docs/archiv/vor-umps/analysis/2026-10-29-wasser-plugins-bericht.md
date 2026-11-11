@@ -8,37 +8,37 @@ Handtest: [Liste](../../../tests/2026-10-29-wasser-plugins-handtest.md), Seite m
 
 - **Einbau** (e83e81d74): Beide Plugins sind Code-Plugins mit fertigen 5.8-DLLs. Sie liegen deshalb nicht im Lager, sondern im Engine-Plugin-Ordner `G:/Unreal Engine/UE_5.8/Engine/Plugins/Marketplace/` (`Riverolo81465b9d4659V11`, `Oceanoloaa8f47f50db8V11`) und sind in `Ash.uproject` eingeschaltet. Nicht im Repo. Herkunft in `reference/lager-lizenzen.md` (❓, vor dem Release klären).
 - **Testkarte V2, Landschaft** (c36c1922b, e83e81d74): `Tools/testkarte_v2/landschaft.py` formt ein Flussbett im Südstreifen (S-Kurve um y 138 m, Bett −3 m, Wasserspiegel −0,5 m) und einen Strand am Ostrand (ab x 160 m weich bis −8 m). Süd- und Nordrand fallen ab x 144 m ins Meer ab. Sand am Strand, Schlamm im Bett, kein Gras unter Wasser. Dorf und Teich sind gemessen unverändert.
-- **Sichtbares Wasser** `Tools/wasser_plugins.py`:
+- **Sichtbares Wasser** `Tools/archiv-altes-ash/wasser_plugins.py`:
   - `Ash_Fluss`: Riverology, 315 m, 30 Flächenstücke. Unterwasser-Nebel klar und grünlich statt trüb oliv, Distanzfeld-Masken aus.
   - `Ash_Meer`: Oceanology, begrenzt, Fläche x 144–3216 m. Unterwasser-Box an der Küste, Wellen „Light Breeze“.
   - `Ash_Badeteich`: Oceanology-See, 44 m. Die alte ESRPG-Fläche ist ausgeblendet.
-- **Spielregeln** `Tools/build_water_volumes.py`:
+- **Spielregeln** `Tools/archiv-altes-ash/build_water_volumes.py`:
   - 35 Paare aus Schwimm-Volumen und Wasserfläche entlang des Riverology-Flusses.
   - Ein Paar über dem Meer (1,6 × 1,6 km, Typ Meer).
   - Ein unsichtbarer Meeresboden `AshWater_Meer_Boden` auf −8 m, damit hinter der Landschaft niemand ins Leere fällt.
-- **AC_AshWater** (`Tools/add_water.mjs`, neu mit `--only` für einzelne Funktionen):
+- **AC_AshWater** (`Tools/archiv-altes-ash/add_water.mjs`, neu mit `--only` für einzelne Funktionen):
   - Meerwasser macht durstiger: −10 Durst und die Meldung „Salzwasser – davon wirst du nur durstiger.“
   - Füllen mit Meerwasser geht nicht: „Meerwasser taugt nicht für deine Behälter.“
   - Bei Plugin-Wasser zeigt das Plugin sein Unterwasser-Bild, unser Bild bleibt aus, der Unterwasser-Ton läuft weiter. Das steuert `bPluginUnderwater` an `BP_AshWaterVolume`.
-- **Prüfungen** `Tools/check_water.py`:
+- **Prüfungen** `Tools/archiv-altes-ash/check_water.py`:
   - `v2_fluss`: schwimmen, tauchen, Plugin-Bild, nass, watend trinken +25, Trinkschlauch füllen.
   - `v2_meer`: Meeresboden, schwimmen, tauchen, Salzwasser −10, nicht füllbar.
   - `v2_see`: schwimmen, tauchen, Plugin-Bild, Gegenprobe ohne Kennzeichen zeigt das eigene Bild.
   - `v2_koop`: Der Mitspieler schwimmt im Meer und trinkt Salzwasser, Server und sein Fenster stimmen überein.
   - Alle **PASSED**.
-- **Strömung im Fluss** (29.10. abends): `BP_AshWaterVolume.FlowInput` (Anteil der Schwimm-Eingabe, Vorgabe je Wassertyp in `Tools/water_presets.py`, Fluss 0,35, sonst 0). `AC_AshWater.RiverCurrent` (aus `EntryBrake`, jedes Bild, nur beim steuernden Spieler) gibt beim Schwimmen über so einer Fläche eine Bewegungs-Eingabe in Blickrichtung der Fläche dazu, also flussabwärts. Ohne Taste treibt man 0,5 m/s, gegen den Strom kommt man langsamer voran. Prüfung `v2_stroemung`: Fluss 0,52 m/s, Badeteich 0, Mitspieler 0,53 m/s, Server und sein Fenster 3 cm auseinander, **PASSED**. Schild und Prüfpunkt am Nordufer: `Tools/testkarte_v2/fluss.py`.
-- **Wasser-Töne** (29.10. abends): Der Riverology-Fluss rauscht schon selbst (sein Ton wandert am Ufer mit). Oceanology schaltet sein Wellen-Bauteil nie ein, deshalb `Tools/wasser_toene.py`: drei Brandungs-Quellen an der gemessenen Uferlinie (Tonhöhe 0,96/1,0/1,04 gegen Überlagerung) und eine am Badeteich, Label `AshTon_*`. Schwimm-Platschen: `AC_AshWater.WaterFx` (aus `EntryBrake`, jedes Bild auf jedem Rechner, nur Ton) spielt an der Oberfläche alle 0,9 s den Riverology-Platscher, schneller geschwommen öfter, ab 0,8 m/s (Treiben in der Strömung bleibt still), getaucht nicht. Den Platscher beim Hineinfallen spielt weiter ESRPG (ab 3 m/s). Prüfung `v2_ton` **PASSED**.
-- **Wasser-Feinschliff (30.10. nachts, S7even „Ja mach das alles“)**, alles in `Tools/add_water.mjs` (Abschnitt 5 und neu 8), Werte in `Tools/setup_water.py`:
+- **Strömung im Fluss** (29.10. abends): `BP_AshWaterVolume.FlowInput` (Anteil der Schwimm-Eingabe, Vorgabe je Wassertyp in `Tools/archiv-altes-ash/water_presets.py`, Fluss 0,35, sonst 0). `AC_AshWater.RiverCurrent` (aus `EntryBrake`, jedes Bild, nur beim steuernden Spieler) gibt beim Schwimmen über so einer Fläche eine Bewegungs-Eingabe in Blickrichtung der Fläche dazu, also flussabwärts. Ohne Taste treibt man 0,5 m/s, gegen den Strom kommt man langsamer voran. Prüfung `v2_stroemung`: Fluss 0,52 m/s, Badeteich 0, Mitspieler 0,53 m/s, Server und sein Fenster 3 cm auseinander, **PASSED**. Schild und Prüfpunkt am Nordufer: `Tools/testkarte_v2/fluss.py`.
+- **Wasser-Töne** (29.10. abends): Der Riverology-Fluss rauscht schon selbst (sein Ton wandert am Ufer mit). Oceanology schaltet sein Wellen-Bauteil nie ein, deshalb `Tools/archiv-altes-ash/wasser_toene.py`: drei Brandungs-Quellen an der gemessenen Uferlinie (Tonhöhe 0,96/1,0/1,04 gegen Überlagerung) und eine am Badeteich, Label `AshTon_*`. Schwimm-Platschen: `AC_AshWater.WaterFx` (aus `EntryBrake`, jedes Bild auf jedem Rechner, nur Ton) spielt an der Oberfläche alle 0,9 s den Riverology-Platscher, schneller geschwommen öfter, ab 0,8 m/s (Treiben in der Strömung bleibt still), getaucht nicht. Den Platscher beim Hineinfallen spielt weiter ESRPG (ab 3 m/s). Prüfung `v2_ton` **PASSED**.
+- **Wasser-Feinschliff (30.10. nachts, S7even „Ja mach das alles“)**, alles in `Tools/archiv-altes-ash/add_water.mjs` (Abschnitt 5 und neu 8), Werte in `Tools/archiv-altes-ash/setup_water.py`:
   - **Auf den Wellen treiben** (`AC_AshWater.WaveBob`/`GetWaveOffset`): Beim steuernden Spieler folgt der Körper (und mit ihm die Kamera an den Augen) weich der Oceanology-Wellenhöhe, bis 1,2 m unter dem Spiegel, höchstens ±40 cm. Nur das Bild; Kapsel, Schwimmen und Netz bleiben unberührt. Welches Gewässer Wellen gibt, sagt `BP_AshWaterVolume.WaveSource` (Meer = `Ash_Meer`). Meer gemessen ±25 cm, Teich ±5 cm.
   - **Spritzer und Blasen** (`EntrySplash`, `WaterFx`, `DiveBubbles`): Sprung ins Wasser ab 3 m/s Easy Swim `P_BigSplash`, Schwimmzüge `P_SmallSplash` im Takt des Platschens, getaucht Oceanology-Kopfblasen `NS_Head_Bubbles`. Auf jedem Rechner. Die Easy-Swim-Effekte kamen aus dem Lager an denselben Pfad (`Vendor/EasySwim/WaterVisuals/EpicContent`, 9 MB, nur Engine-Verweise).
   - **Waten**: Die ESRPG-Schritte erkennen Wasser über unsere Wasserflächen schon selbst und spielen Wasserschritte – nichts zu bauen, nur geprüft.
   - **Nasse Haut** (`WetLook`): MetaHuman-Haut (Körper `M_AshSkinBaked`, Gesicht `M_AshFaceBaked`) mit der Nässe glatter und glänzender (Rauheit × 0,15, Glanz × 2,5 bei 100 %), trocknet mit der Nässe zurück, auf jedem Rechner.
   - **Gegenstände treiben** (neues Bauteil `AC_AshFloat` an ESRPG `BP_Item`, Eintrag `docs/reference/esrpg-lehren.md`): Auftrieb nach Eintauchtiefe, gedämpft, im Fluss mit der Strömung (0,35 m/s), im Meer mit den Wellen. Riverologys eigener Auftrieb ist am Fluss aus (`Enable Buoyancy`), er trieb mit 4 m/s.
-  - **Ufer** (`Tools/wasser_ufer.py`): Oceanology-Manager `Ash_OceanManager` über der Landschaft, die Landschaft trägt die Oceanology-Höhentextur. Beim Spielstart bekommen Meer und See die Höhenaufnahme: im Flachen ruhige Wellen, Schaum über Distanzfelder. Bei der leichten Brise (Beaufort 2) bleibt es ruhig; Brandung zeigt sich ab starkem Wind (Probe Beaufort 6).
+  - **Ufer** (`Tools/archiv-altes-ash/wasser_ufer.py`): Oceanology-Manager `Ash_OceanManager` über der Landschaft, die Landschaft trägt die Oceanology-Höhentextur. Beim Spielstart bekommen Meer und See die Höhenaufnahme: im Flachen ruhige Wellen, Schaum über Distanzfelder. Bei der leichten Brise (Beaufort 2) bleibt es ruhig; Brandung zeigt sich ab starkem Wind (Probe Beaufort 6).
   - **Testkarte**: Schild und Prüfpunkt am Strand (`Tools/testkarte_v2/meer.py`, `V2_wasser_Meer_Wellen_P`).
   - **Prüfungen** (alle PASSED): `v2_welle`, `v2_fx`, `v2_nass`, `v2_treiben`, `v2_ufer`, `v2_leistung`; dazu erneut `v2_fluss`, `v2_meer`, `v2_see`, `v2_koop`, `v2_stroemung`, `v2_ton`, `aufheben`, `check_item_sync`.
   - **Leistung** (`v2_leistung`, Blick vom Strand über Meer und Dorf): alle Gewässer zusammen unter 1 ms je Bild, im Rauschen. Nichts zu verkleinern.
-- **Bilder**: `Tools/wasser_plugins_bilder.py` (Editor-Kamera) und `Tools/wasser_plugins_spielbilder.py` (aus dem Spiel, unter Wasser).
+- **Bilder**: `Tools/archiv-altes-ash/wasser_plugins_bilder.py` (Editor-Kamera) und `Tools/archiv-altes-ash/wasser_plugins_spielbilder.py` (aus dem Spiel, unter Wasser).
 
 ## Entscheidungen
 
@@ -73,7 +73,7 @@ Handtest: [Liste](../../../tests/2026-10-29-wasser-plugins-handtest.md), Seite m
 - Kante unter Wasser im Badeteich (S7even, 29.10.): Das Lichtflecken-Decal des Oceanology-Sees (19 m) war kleiner als der Teich (40 m), dahinter zeichnete noch das alte ESRPG-Decal (ein Decal ist kein Primitive und blieb beim Ausblenden an). Behoben: Decal und Nebel-Würfel des Sees auf die Unterwasser-Box (44 m) gezogen, ESRPG-Decal aus.
 - Meer ohne Oceanology-Unterwasserbild im Spiel: Oceanology schaltet die Unterwasser-Box des Meeres ohne Kollision. Der begrenzte Postprozess prüft „Kamera in der Box“ über die Physik und findet ohne Kollision nichts (Engine `UPostProcessComponent::EncompassesPoint`). Beim See ist die Kollision an, deshalb ging es dort. Behoben: Box „nur Abfrage“, alle Kanäle ignoriert (`wasser_plugins.py`), `AshWater_Meer` zeigt jetzt das Plugin-Bild (`build_water_volumes.py`, `check_water.py`). Gefunden per Spiel-Probe: begrenzt kein Bild, unbegrenzt Bild, kleine Box kein Bild, mit Kollision Bild.
 - Dunkler Fluss, harte Mündung: Riverology-`Surface_Light.Absorption` ist eine Sichtweite je Farbkanal (größer = klarer, nicht stärker schluckend). Von (200, 250, 180) auf (150, 420, 380): klar und blaugrün wie das flache Meer.
-- 30.10.: Die Spieler-Anzahl für Play stand auf 1 (vermutlich nach `Tools/shots_uds.py`); Koop-Prüfungen schlugen mit „kein Mitspieler“ fehl. `check_water.py` stellt für Koop-Teile jetzt selbst auf 2 und danach zurück.
+- 30.10.: Die Spieler-Anzahl für Play stand auf 1 (vermutlich nach `Tools/archiv-altes-ash/shots_uds.py`); Koop-Prüfungen schlugen mit „kein Mitspieler“ fehl. `check_water.py` stellt für Koop-Teile jetzt selbst auf 2 und danach zurück.
 - 30.10.: Der kleine Spritzer war mit halber Größe kaum sichtbar, jetzt volle Größe. Der Nässe-Glanz war mit Rauheit × 0,4 kaum zu sehen, jetzt × 0,15.
 - Der erste Lauf von `build_water_volumes.py` brach an der noch nicht instanz-bearbeitbaren Variable ab. `setup_water.py` führt sie jetzt in `INSTANCE_EDITABLE`.
 

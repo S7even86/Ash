@@ -31,7 +31,7 @@
 
 ### Task 1: Navigation auf der Testkarte + KI-Grundprüfung
 
-**Files:** Create `Tools/setup_test_navmesh.py`, `Tools/check_bandits.py` (wächst mit den Tasks). Modify Karte `L_AshTests` (NavMeshBoundsVolume über den Testboden).
+**Files:** Create `Tools/setup_test_navmesh.py`, `Tools/archiv-altes-ash/check_bandits.py` (wächst mit den Tasks). Modify Karte `L_AshTests` (NavMeshBoundsVolume über den Testboden).
 
 - [ ] Prüfung zuerst: `check_bandits.py` Teil „KI läuft“ – Testpuppe A bekommt ihren KI-Controller (`spawn_default_controller`), wird vom Spieler getroffen → läuft binnen 3 s mindestens 100 cm auf den Spieler zu. Erwartet heute: FAILED (kein Navigationsnetz).
 - [ ] `setup_test_navmesh.py`: NavMeshBoundsVolume über den Testboden (Größe aus den Grenzen der Boden-Actors), Karte speichern.
@@ -39,7 +39,7 @@
 
 ### Task 2: Fraktion „Banditen“
 
-**Files:** Modify `E_Faction` (+ `Bandit`), `DT_Relationships` (Zeile Bandit), ESRPG-Eingriff → `docs/reference/esrpg-lehren.md`. Create `Tools/setup_bandit_faction.py`.
+**Files:** Modify `E_Faction` (+ `Bandit`), `DT_Relationships` (Zeile Bandit), ESRPG-Eingriff → `docs/reference/esrpg-lehren.md`. Create `Tools/archiv-altes-ash/setup_bandit_faction.py`.
 
 - [ ] Prüfung: zwei Banditen-Puppen (Fraktion Bandit) neben dem Spieler – Spieler in Sicht → Ziel = Spieler; Bandit A trifft Bandit B versehentlich → B greift A **nicht** an.
 - [ ] `E_Faction` um `Bandit` erweitern. Python kann User-Enums nicht ändern → Editor-Oberfläche über das SlateInspector-Werkzeug (Muster `Tools/ash_rpc.mjs`). Rückfall, falls das scheitert: Fraktion `Undead` mit eigener Beziehungszeile (Ruling im Ledger).
@@ -47,7 +47,7 @@
 
 ### Task 3: Banditen-Figur (Aussehen)
 
-**Files:** Create `/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base` (Kind von `BP_Character_Human_Melee`), `ABP_AshBandit_Retarget` (Ziel-Skelett `UE4_Mannequin_Skeleton`, Knoten `RetargetPoseFromMesh`), `IK_UE4Mannequin_FP`, `RTG_Jess_To_FP`; `Tools/setup_bandit_visuals.py`, `Tools/add_bandit.mjs`.
+**Files:** Create `/Game/Ash/Characters/Enemies/BP_AshEnemy_Bandit_Base` (Kind von `BP_Character_Human_Melee`), `ABP_AshBandit_Retarget` (Ziel-Skelett `UE4_Mannequin_Skeleton`, Knoten `RetargetPoseFromMesh`), `IK_UE4Mannequin_FP`, `RTG_Jess_To_FP`; `Tools/archiv-altes-ash/setup_bandit_visuals.py`, `Tools/archiv-altes-ash/add_bandit.mjs`.
 
 - [ ] Prüfung: Bandit im Spiel – Jess-Teile unsichtbar, Fantasy-Modell sichtbar, Hand des Fantasy-Modells ≤ 15 cm von der Jess-Hand während Laufen und Angriff (Pose kommt an); Mitspieler-Fenster gleich.
 - [ ] IK-Rig für das Fantasy-Skelett (Ketten wie `IK_UE4Mannequin_CCA`), Retargeter von `IK_Jess` (Einstellungen wie `RTG_Jess_To_MH`).
@@ -56,7 +56,7 @@
 
 ### Task 4: Nahkämpfer, Bogenschütze, Anführer (Werte und Verhalten)
 
-**Files:** Create `BP_AshEnemy_Bandit_Melee`, `_Archer` (Kind von `BP_Character_Human_Archer`-Logik über eigenen Bogen-Baum), `_Leader`; `BT_AshSub_Combat_Bandit_Melee` (Kopie, Verteilen ums Ziel), `BT_AshSub_Combat_Bandit_Bow` (Kopie, 10–20 m); Werte in `Tools/setup_bandits.py`.
+**Files:** Create `BP_AshEnemy_Bandit_Melee`, `_Archer` (Kind von `BP_Character_Human_Archer`-Logik über eigenen Bogen-Baum), `_Leader`; `BT_AshSub_Combat_Bandit_Melee` (Kopie, Verteilen ums Ziel), `BT_AshSub_Combat_Bandit_Bow` (Kopie, 10–20 m); Werte in `Tools/archiv-altes-ash/setup_bandits.py`.
 
 - [ ] Prüfung: Leben 120/120/250, Schaden 30/30/40 (Treffer auf den Spieler); Bogenschütze hält 10–20 m (Abstand nach 5 s); drei Nahkämpfer stehen nicht auf einem Punkt (Winkelabstand ums Ziel ≥ 60°).
 - [ ] Startausrüstung über `StartingEquipmentHandle`/feste Waffe statt Zufall.
@@ -83,4 +83,4 @@
 ### Task 8: Handtest-Seite und Abschluss 7b
 
 - [ ] Seite „Ash Testlauf Kampf 7b“ (gleiche Machart wie 7a, db-Fähigkeit), dazu die Koop-Punkte aus Abgleich Teil 2 (E1, E2, U5, U6, W1, F2), k8/t4 aus 7a.
-- [ ] Alle Prüfungen grün, `Tools/export_tables.py`, Commit; Ledger.
+- [ ] Alle Prüfungen grün, `Tools/archiv-altes-ash/export_tables.py`, Commit; Ledger.

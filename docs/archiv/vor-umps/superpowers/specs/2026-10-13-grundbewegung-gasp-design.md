@@ -13,7 +13,7 @@ S7even: „Animation Grundbewegung Crimson Desert like“. Was heute stört: **D
 
 | Thema | Entscheidung | Grundlage |
 |---|---|---|
-| Quelle | **komplett GASP** (Epic Game Animation Sample 5.8, männliche Aufnahmen `M_Neutral_*`) | Vergleich von 5 Paketen im Lager `/Game/Sichtung/Bewegung_Vergleich` (`Tools/lager_bs_vergleich.py`) |
+| Quelle | **komplett GASP** (Epic Game Animation Sample 5.8, männliche Aufnahmen `M_Neutral_*`) | Vergleich von 5 Paketen im Lager `/Game/Sichtung/Bewegung_Vergleich` (`Tools/archiv-altes-ash/lager_bs_vergleich.py`) |
 | Austausch | einzelne Animationen dürfen aus anderen Paketen kommen, aber nur **ganze Gangarten** (alle Richtungen eines Tempos) | Rennen aus Movement Animset Pro / Open World Locomotion getestet und abgelehnt: Übergang zu GASP-Gehen/Sprinten passte nicht |
 | Stehen | **GASP Neutral** `M_Neutral_Stand_Idle_Loop` + 6 Unterbrechungen `M_Neutral_Stand_Idle_Break_v01–v06` | wie schon 11.10. gewählt |
 | Bewegen | GASP Gehen / Rennen / Sprinten | Lager-Test `BS_Vergleich_GASP_Bewegung` |

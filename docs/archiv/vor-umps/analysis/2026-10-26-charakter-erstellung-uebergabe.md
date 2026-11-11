@@ -27,7 +27,7 @@ Entwürfe: [Teil 1/2](../superpowers/specs/2026-10-25-charakter-erstellung-desig
 3. Offen danach: Fab-Motive für Tätowierungen, Koop mit zwei Rechnern von Hand, Push.
 
 ## Regeln aus diesem Chat (stehen auch in Anleitung §55 und im Gedächtnis)
-- Nach Handgriffen von S7even an einem Blueprint erst `Tools/editor_neustart.sh`, dann Werkzeuge. Sonst können die Werkzeuge keine Knoten
+- Nach Handgriffen von S7even an einem Blueprint erst `Tools/archiv-altes-ash/editor_neustart.sh`, dann Werkzeuge. Sonst können die Werkzeuge keine Knoten
   anlegen, `writeFn` leert die Funktion, und das Neustart-Skript speichert den kaputten Stand (26.10.: Ereignisgraph und Abgleich verloren).
 - Python-Aufrufe von Ereignissen laufen im Editor örtlich; Server-Aufrufe nur über Blueprint-Logik prüfen (`check_figur_koop.py`).
 - Bauteile brauchen „Component Replicates“ (`setup_figur.py replikation`).

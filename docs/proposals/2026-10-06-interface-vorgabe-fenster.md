@@ -206,7 +206,7 @@ Die Flaggen-Regel aus der Land-Claim-Entscheidung bleibt: Bauen
 nur im Umkreis einer eigenen Flagge, Bettrolle und Lagerfeuer ausgenommen.
 
 ESRPG: `UI_MalletMenu` als Kind (Hammer); Setz-Hinweis neu (`WBP_AshPlaceHint`, liest den Platzierungszustand von
-`BP_BuildingComponent`); Rückgabe-Liste aus dem Umbau des Chats „Tests“ (07.10., `Tools/check_build_refund.py`);
+`BP_BuildingComponent`); Rückgabe-Liste aus dem Umbau des Chats „Tests“ (07.10., `Tools/archiv-altes-ash/check_build_refund.py`);
 `UI_BuildingMenu` und `UI_BuildingMenuSegment` bleiben ungenutzt.
 
 ## 11. Kiste und Beute (Vorschlag 13)

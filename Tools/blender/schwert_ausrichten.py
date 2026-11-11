@@ -2,7 +2,7 @@
 # (source/SwordCollection.fbx) und sword_08.zip (Sword_08.fbx) aus dem Download-Ordner, Texturen umbenannt in Ash/Saved/SchwertQuellen/.
 # Aufruf: blender -b --factory-startup -P Tools/blender/schwert_ausrichten.py -- <fbx> <aus.fbx> <name> <laenge_cm>
 #   Sword_08.fbx -> Tools/blender/out/SM_AshSteelSword.fbx 112.5;  SwordCollection.fbx -> Tools/blender/out/SM_AshWoodSword.fbx 113.6
-# Danach: ue_remote.py "G:/Game/Tools/import_schwerter.py"
+# Danach: ue_remote.py "G:/Game/Tools/archiv-altes-ash/import_schwerter.py"
 # Richtet ein Schwert aus wie das heutige Ash-Schwert (Weapon_Pack SM_Sword): Klinge nach -Z, Griff nach +Z, Parierstange entlang X,
 # flache Seite zeigt nach Y; Drehpunkt in der Griffmitte (zwischen Parierstange und Knauf-Ende); Gesamtlänge = <laenge_cm>.
 import bpy, sys, numpy as np

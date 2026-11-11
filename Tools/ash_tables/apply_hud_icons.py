@@ -1,6 +1,6 @@
 # Interface Task 3 (Paket 13): eigene Zustands-Symbole in ESRPG DT_StatusEffects – nur die Spalte Icon der drei Ash-Zeilen
 # Ash_Cold -> T_AshIcon_UI_Kalt, Ash_Freezing -> T_AshIcon_UI_Erfrierend, Ash_Exhausted -> T_AshIcon_UI_Erschoepft (Symbole aus
-# Task 1, Tools/render_ui_brushes.py; Anzeige im HUD als runde Zustands-Symbole rechts neben den Statuskreisen).
+# Task 1, Tools/archiv-altes-ash/render_ui_brushes.py; Anzeige im HUD als runde Zustands-Symbole rechts neben den Statuskreisen).
 # Über CSV, nicht über die MCP-Tabellenwerkzeuge (die überschreiben bei Tabellen mit Spalte "Name" die Anzeigenamen). Vor dem
 # Speichern wird geprüft, dass alle anderen Zeilen und Spalten unverändert sind; sonst wird nichts gespeichert.
 # Sicherung der Tabelle als CSV: Ash/Saved/VendorBackup/2026-10-07-hud/DT_StatusEffects.csv (nur beim ersten Lauf).

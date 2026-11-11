@@ -23,7 +23,7 @@
    (headless, Ash geschlossen, wie am 04.10. beim Umzug `L_AshValley_Neu2` → `L_AshValley`).
 3. **Umwandeln:** `Fantasy` mit `WorldPartitionConvertCommandlet` in eine World-Partition-Karte umwandeln und als
    `/Game/Ash/World/Maps/L_AshValley` ablegen (Ausgabe des Commandlets per RenameDuplicate an den Zielpfad). Die Quellkarte `Fantasy` bleibt unverändert.
-4. **Systeme einbauen** (neues Skript `Tools/setup_brushify_valley.py`, Editor offen, mehrfach ausführbar, Ordner `Ash/System`, `Ash/Start`):
+4. **Systeme einbauen** (neues Skript `Tools/archiv-altes-ash/setup_brushify_valley.py`, Editor offen, mehrfach ausführbar, Ordner `Ash/System`, `Ash/Start`):
    - Himmel und Wetter wie im alten Tal: `BP_AshDVS` + `BP_AshSkyDriver_DVS` (Einstellungen aus `L_AshValley_Alt` übernommen), Wind, falls dort vorhanden.
    - Demo-Licht, das mit DVS kollidiert, entfernen: DirectionalLight, SkyLight, ExponentialHeightFog. Den **Demo-PostProcessVolume behalten**
      (er trägt den Look). Unsere alte Nachbearbeitung wird nur übernommen, wenn der Bildvergleich sie braucht.

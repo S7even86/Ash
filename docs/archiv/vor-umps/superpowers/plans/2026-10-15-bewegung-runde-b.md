@@ -12,7 +12,7 @@ GASP-Hochziehen („Mantle“) der fehlende Ausstieg aus dem Wasser werden kann.
 
 ## Regeln für alle fünf Punkte (aus Erinnerungen und Anleitung)
 
-- `ABP_AshFigur` nur über `Tools/abp_bauen.sh <schritt>` bauen (speichert nur bei Erfolg). `BP_AshPlayerCharacter` erst **nach** den
+- `ABP_AshFigur` nur über `Tools/archiv-altes-ash/abp_bauen.sh <schritt>` bauen (speichert nur bei Erfolg). `BP_AshPlayerCharacter` erst **nach** den
   ABP-Schritten kompilieren. Sonst entsteht `TRASH_AC_AshCameraMode` und die nächsten ABP-Schritte scheitern bis zum Editor-Neustart.
 - Vor jedem Skript prüfen, dass kein Play läuft. Play-Prüfungen nur bei eingeschaltetem Bildschirm, in kleinen Häppchen (keine Nachtketten).
 - Umrechnen immer mit dem **automatischen Standard-Umrechner** (Muster `bewegung_setup.py gasp_umrechner` / `kampf_setup.py umrechner`).
@@ -34,7 +34,7 @@ den man gerade anvisiert. Das ist nur Optik, der Körper bleibt, wie er ist.
 - Blick-Versatz (Aim Offset) in `Bewegung/ABP_AshJessSchicht` (`AimOffsetStateMachine`). Der Oberkörper folgt dort schon der Kamera.
 - `bewegung_setup.py kopf` misst, wie weit der Kopf gegenüber `spine_05` schwenkt. Bisher dient das nur der Umrechnungs-Prüfung,
   lässt sich aber für die Prüfung weiterverwenden.
-- Ein Ziel per Blickrichtung zu finden kennt `Tools/add_lockon.mjs` schon (`FindLookatRotation`).
+- Ein Ziel per Blickrichtung zu finden kennt `Tools/archiv-altes-ash/add_lockon.mjs` schon (`FindLookatRotation`).
 - **Fehlt noch:** jede Blick-Logik. In `ABP_AshFigur` und `ABP_AshJessSchicht` gibt es keinen Look-At-Knoten.
 
 **Quelle:** keine Animation nötig. Es reicht der Look-At-Knoten der Engine im AnimGraph. GASP bringt zwar `CR_AdjustToPOI` mit
@@ -44,12 +44,12 @@ den man gerade anvisiert. Das ist nur Optik, der Körper bleibt, wie er ist.
 1. `ABP_AshFigur`: Variablen für Blickziel (Ort) und Blick-Stärke (0–1). In `AshUpdate` etwa 5-mal je Sekunde das nächste Ziel im
    Umkreis von rund 5 m vor der Figur suchen (Kegel ±100°), dazu ein weiches Ein- und Ausblenden.
 2. AnimGraph ganz hinten (nach dem Linked Anim Graph `AshJessSchicht`): Look-At-Knoten auf `head`, eventuell geteilt mit `neck_01`,
-   mit Winkelgrenze. Neuer Schritt in `Tools/bewegung_abp.mjs`, gebaut über `abp_bauen.sh`.
+   mit Winkelgrenze. Neuer Schritt in `Tools/archiv-altes-ash/bewegung_abp.mjs`, gebaut über `abp_bauen.sh`.
 3. Abschalten in diesen Fällen: Ich-Sicht beim eigenen Spieler (die Kamera sitzt am Kopf), Montagen im `StateSlot`/`DefaultSlot`,
    Angriff, Rolle, Schwimmen, Sitzen, Tod, Bogen zielen.
 4. Später, ohne Pflicht: dieselbe Schicht für die Banditen (eigene ABPs) und die Augen des MetaHuman-Gesichts. Beides fehlt noch.
 
-**Prüfung:** neuer Teil `kopf_bew` in `Tools/check_gasp_bewegung.py`. Ein Test-Bandit ohne KI (wie `Kampf_Bandit_A`) steht 3 m entfernt
+**Prüfung:** neuer Teil `kopf_bew` in `Tools/archiv-altes-ash/check_gasp_bewegung.py`. Ein Test-Bandit ohne KI (wie `Kampf_Bandit_A`) steht 3 m entfernt
 links vorn. Gemessen wird die Kopf-Gier gegenüber `spine_05` (Rechnung wie Teil `kopf`): mindestens 20° zum Ziel, unter 5° ohne Ziel,
 0° in der Ich-Sicht.
 
@@ -71,7 +71,7 @@ wenn es einen ganzen Satz gibt). Bei Kälte zittert sie und wärmt sich die Hän
 
 **Was es schon gibt**
 - `Ash/Systems/Survival/AC_AshTemperature`: `BodyTemperature` (RepNotify), `TemperatureState` (repliziert), Schwellen `ColdBelow` und
-  `FreezingBelow`, zum Testen `ForceBodyTemperature`. Gebaut von `Tools/add_paket6.mjs` Abschnitt 4.
+  `FreezingBelow`, zum Testen `ForceBodyTemperature`. Gebaut von `Tools/archiv-altes-ash/add_paket6.mjs` Abschnitt 4.
 - `AC_AshFatigue`: `Fatigue` (RepNotify), `ExhaustedAbove`, `AddFatigue` (Abschnitt 5).
 - Ausdauer und Leben liefert ESRPG (`BP_AttributesComponent`). `State|ChangeEnergy` wird schon in `add_water.mjs` benutzt.
 - Atem-Töne `breath_tired` und `breath_exhausted` aus Human Vocalizations, das schon lizenziert und für die Stimme benutzt wird.
@@ -119,7 +119,7 @@ ein sichtbarer Einstieg und Ausstieg. Den Ausstieg hat bisher kein Paket.
 
 **Was es schon gibt**
 - Wasser-Spielablauf komplett: `AC_AshWater` (Ausdauer, Luft 45 s, Nässe, Kälte, `EntryMaxSinkSpeed`), `BP_AshWaterVolume` + `_PV`,
-  gebaut über `Tools/setup_water.py` → `Tools/add_water.mjs` → `setup_water.py`.
+  gebaut über `Tools/archiv-altes-ash/setup_water.py` → `Tools/archiv-altes-ash/add_water.mjs` → `setup_water.py`.
 - Heutige Animation: die alte ESRPG-Zustands-Maschine (Zustand `Swimming`) in `ABP_AshJessSchicht`, mit `A_Jess_Swim_*_MH` und
   `BS_Jess_IdleSwim_MH` unter `Characters/Animations/Retargeted`. Weiche über `IsSwimming` (`docs/reference/gasp-einbau.md`).
 - Sichtungskarte im Lager `L_Sichtung_5_Schwimmen`, Nummern S1–S50 (`docs/reference/schwimm-sichtung.md`).

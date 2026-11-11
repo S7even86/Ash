@@ -33,7 +33,7 @@ und Verderben hat S7even am 28.10. bestätigt.
 | Verdorbene Beeren und Pilze (`Ash_*_Spoiled`) | `ChangeState_SpoiledBanana` | −10 Leben, −15 % Hunger, −15 % Durst | – |
 
 Die Fleisch-, Paprika- und Beeren-Zeilen sind aus den Wirkungstexten der Blueprints abgelesen. Gegen die Standardwerte der Blueprints ist das
-noch nicht geprüft; `Tools/check_essen.py` prüft von diesen Werten nur das Verderben der sieben Fleisch- und Fischzeilen, keine Nährwerte.
+noch nicht geprüft; `Tools/archiv-altes-ash/check_essen.py` prüft von diesen Werten nur das Verderben der sieben Fleisch- und Fischzeilen, keine Nährwerte.
 
 **Entschieden (S7even 28.10.): Die Werte bleiben, wie sie sind.** Sie erfüllen die Regel aus dem Plan schon: Roh schadet, gebraten ist am besten,
 verbrannt schadet etwas, verdorben macht krank. Gemüse gibt weniger Hunger, dafür einen kleinen Vorteil im Kampf. Verbranntes Fleisch bleibt
@@ -59,7 +59,7 @@ Kisten und Keller können das Verderben bremsen: Spalte `DecayFactor` je Behält
 ## Tränke (seit 28.10.2026, S7even: drei Stufen in drei Farben)
 
 Rot heilt, Blau gibt Ausdauer, Grün (Kräuter) heilt, stärkt und stillt den Durst. Stufe 2 wirkt doppelt, Stufe 3 dreifach so stark wie Stufe 1.
-Modelle aus „Medieval Alchemist“ (`Ash/Items/Potions/<Trank>/`), gebaut mit `Tools/traenke_bauen.py`; Wirkungen mit `Tools/traenke_wirkung.py`.
+Modelle aus „Medieval Alchemist“ (`Ash/Items/Potions/<Trank>/`), gebaut mit `Tools/archiv-altes-ash/traenke_bauen.py`; Wirkungen mit `Tools/archiv-altes-ash/traenke_wirkung.py`.
 
 | Stufe, Modell | Rot (Leben) | Blau (Ausdauer) | Grün (Kräuter) |
 |---|---|---|---|

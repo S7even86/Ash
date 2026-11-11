@@ -52,7 +52,7 @@ Stand: **gebaut, Handtest offen.** Alles in `H:\ASH`, gepusht nach `s7games/Ash`
 - Keinen festen PNG-Exporter vorgeben. HDR-Symbole gehen über `export_texture2d` heraus.
 - Gesetzte Kisten verlieren „Random Loot Spawn Count“ beim Neuaufbau. Deshalb eine Kind-Klasse (`BP_AshTestKit`).
 - Die UMPS-Figur hat keinen eigenen Oberkörper unter der Kleidung. Ein leeres Rüstungsmodell blendet Oberkörper und Arme aus.
-- Wenn der MCP in Claude Code getrennt ist, gehen Graphen und Widgets über `Tools/mcp_call.mjs` (Werkzeugsätze `editor_toolset.toolsets.blueprint.BlueprintTools` und `UMGToolSet.UMGToolSet`).
+- Wenn der MCP in Claude Code getrennt ist, gehen Graphen und Widgets über `Tools/archiv-altes-ash/mcp_call.mjs` (Werkzeugsätze `editor_toolset.toolsets.blueprint.BlueprintTools` und `UMGToolSet.UMGToolSet`).
 
 **Handtest:** Alle U3a-Punkte bestanden (S7even 05.11.).
 

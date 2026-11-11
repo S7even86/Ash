@@ -47,7 +47,7 @@ Körper (abschaltbar).
 7. **Einstellung:** Wert in den Ash-Einstellungen (`BP_AshSettingsSave` / `BFL_AshSettings`) + Schalter im Einstellungsfenster;
    die Komponente blendet ihre Modelle danach aus.
 
-## Prüfungen (je erst rot, dann grün; `Tools/check_gasp_bewegung.py`)
+## Prüfungen (je erst rot, dann grün; `Tools/archiv-altes-ash/check_gasp_bewegung.py`)
 
 - Ziehen aus leeren Händen: Hand erreicht die Halterung, die Waffe ist bis zum Griff-Moment an der Hüfte, danach in der Hand.
 - Wechsel Schwert → Speer: Schwert hängt danach an der linken Hüfte, Speer kam vom Rücken, Dauer ca. 1,2 s.

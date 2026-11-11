@@ -1,4 +1,4 @@
-# Bilder der Glasflaschen-Kandidaten ohne Vorschaubild (02.11.), aus den Exporten von Tools/lager_flaschen_kandidaten_export.py. Echte Farbtextur, Glas nur bei durchscheinendem Material.
+# Bilder der Glasflaschen-Kandidaten ohne Vorschaubild (02.11.), aus den Exporten von Tools/archiv-altes-ash/lager_flaschen_kandidaten_export.py. Echte Farbtextur, Glas nur bei durchscheinendem Material.
 # Ergebnis: Tools/blender/out/flaschen_kandidaten/bilder/<id>.jpg (Cycles, CPU).
 # Aufruf: "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python Tools/blender/render_flaschen_kandidaten.py
 import json

@@ -37,10 +37,10 @@
 
 | Datei | Aufgabe |
 |---|---|
-| `Tools/gasp_setup.py` (neu, aus `gasp_spike_rtg.py`/`gasp_spike_char.py` gekürzt) | Puppe + Umrechner für die echte Figur anlegen, wiederholbar |
-| `Tools/gasp_bewegung.mjs` (neu, aus `gasp_spike.mjs`) | DSL-Schritte: `gehirn` (GASP-ABP liest die Figur), `abp` (Kopie umbauen), `drehung` (Souls-Regel), `schritte` (Fußschritt-Brücke) |
-| `Tools/gasp_vendor_patch.py` (neu) | Wiederholbare Anpassungen an `Vendor/GASP` (Enum umbenennen) |
-| `Tools/check_gasp_bewegung.py` (neu, aus `check_gasp_spike.py`) | Play-Prüfung mit Teilen `laufen`, `lenken`, `haltung`, `kampf`, `wasser`, `koop`, `tod` |
+| `Tools/archiv-altes-ash/gasp_setup.py` (neu, aus `gasp_spike_rtg.py`/`gasp_spike_char.py` gekürzt) | Puppe + Umrechner für die echte Figur anlegen, wiederholbar |
+| `Tools/archiv-altes-ash/gasp_bewegung.mjs` (neu, aus `gasp_spike.mjs`) | DSL-Schritte: `gehirn` (GASP-ABP liest die Figur), `abp` (Kopie umbauen), `drehung` (Souls-Regel), `schritte` (Fußschritt-Brücke) |
+| `Tools/archiv-altes-ash/gasp_vendor_patch.py` (neu) | Wiederholbare Anpassungen an `Vendor/GASP` (Enum umbenennen) |
+| `Tools/archiv-altes-ash/check_gasp_bewegung.py` (neu, aus `check_gasp_spike.py`) | Play-Prüfung mit Teilen `laufen`, `lenken`, `haltung`, `kampf`, `wasser`, `koop`, `tod` |
 | `Ash/Ash.uproject`, `Ash/Config/DefaultEngine.ini` | 10 GASP-Plugins, GASP-Konsolenvariablen (Stand Zweig `spike-gasp`) |
 | `docs/reference/gasp-einbau.md` (neu) | Wie `Vendor/GASP` wiederhergestellt und gepatcht wird; Aufbau der Mischform |
 | `/Game/Ash/Characters/Animations/GASP/ABP_AshPlayer_MH` | Kopie `ABP_Jess_MH` mit GASP-Grundbewegung |
@@ -55,17 +55,17 @@ Die Probe (`/Game/Ash/Dev/Spike/GASP`, Zweig `spike-gasp`) bleibt als Vorlage li
 
 **Files:**
 - Modify: `Ash/Ash.uproject`, `Ash/Config/DefaultEngine.ini`
-- Create: `Tools/gasp_vendor_patch.py`, `Tools/gasp_bewegung.mjs` (Schritt `gehirn`), `docs/reference/gasp-einbau.md`
-- Test: `Tools/check_gasp_bewegung.py` (Teil `grundlage`)
+- Create: `Tools/archiv-altes-ash/gasp_vendor_patch.py`, `Tools/archiv-altes-ash/gasp_bewegung.mjs` (Schritt `gehirn`), `docs/reference/gasp-einbau.md`
+- Test: `Tools/archiv-altes-ash/check_gasp_bewegung.py` (Teil `grundlage`)
 
 **Interfaces:**
 - Produces: GASP-Enum heißt `E_GASPStance` (Pfad `/Game/Vendor/GASP/Blueprints/Data/E_GASPStance` – genauer Pfad aus Schritt 2 übernehmen); `gasp_bewegung.mjs gehirn` setzt `Update_PropertiesFromCharacter` in `SandboxCharacter_CMC_ABP`; Konsolenvariablen wie Zweig `spike-gasp`.
 
 - [ ] **Schritt 1: Plugins und Konsolenvariablen übernehmen.** `git show spike-gasp:Ash/Config/DefaultEngine.ini > Ash/Config/DefaultEngine.ini`; in `Ash/Ash.uproject` die 10 Plugins aus `git show spike-gasp:Ash/Ash.uproject` ergänzen, S7evens `ElectronicNodes` behalten (Merge-Skript wie am 11.10.: Plugin-Liste der Zweig-Fassung + fehlende Einträge der Arbeitskopie). Prüfen: `git diff Ash/Ash.uproject` zeigt nur die 10 neuen Einträge.
-- [ ] **Schritt 2: Enum-Namensgleichheit lösen.** `Tools/gasp_vendor_patch.py` (Editor offen, kein Play):
+- [ ] **Schritt 2: Enum-Namensgleichheit lösen.** `Tools/archiv-altes-ash/gasp_vendor_patch.py` (Editor offen, kein Play):
 
 ```python
-"""Wiederholbare Anpassungen an Vendor/GASP (git-ignoriert). Aufruf: ue_remote.py "G:/Game/Tools/gasp_vendor_patch.py" --project Ash"""
+"""Wiederholbare Anpassungen an Vendor/GASP (git-ignoriert). Aufruf: ue_remote.py "G:/Game/Tools/archiv-altes-ash/gasp_vendor_patch.py" --project Ash"""
 import unreal
 
 TAG = "ASH-GASPPATCH"
@@ -91,18 +91,18 @@ else:
 
 Ausführen, dann Redirectors unter `/Game/Vendor/GASP` per Content Browser „Fix Up Redirectors“-Äquivalent beseitigen: `unreal.AssetToolsHelpers.get_asset_tools().fixup_referencers([...])` auf alle `ObjectRedirector` im Ordner. Erwartet: Log `ASH-GASPPATCH … -> …/E_GASPStance`.
 
-- [ ] **Schritt 3: Gehirn-Schritt übernehmen.** `Tools/gasp_bewegung.mjs` aus `git show spike-gasp:Tools/gasp_spike.mjs` anlegen (Kopf mit `rpc`/`call`/`info`/`pin`/`idx`/`link` unverändert), nur Schritt `gehirn` behalten und darin
+- [ ] **Schritt 3: Gehirn-Schritt übernehmen.** `Tools/archiv-altes-ash/gasp_bewegung.mjs` aus `git show spike-gasp:Tools/gasp_spike.mjs` anlegen (Kopf mit `rpc`/`call`/`info`/`pin`/`idx`/`link` unverändert), nur Schritt `gehirn` behalten und darin
   - Stance direkt setzen statt fest `"NewEnumerator0"`: `(Utilities|Enum|BytetoEnumE_GASPStance (select (Pawn|Components|CharacterMovement|IsCrouching :self cmc) 1 0))`
   - RotationMode aus der Figur lesen: `(Utilities|Enum|BytetoEnumE_RotationMode (Variables|Default|GetAshGASPRotationMode ...))` – die Variable `AshGASPRotationMode` (Byte, 0 Laufrichtung / 1 Strafe / 2 Zielen) legt Task 4 an der Figur an; bis dahin `0` lassen und den Schritt in Task 4 erneut ausführen.
   Danach den Hand-Select-Knoten aus `ducken()` der Probe **nicht** übernehmen (durch die Umbenennung überflüssig).
 - [ ] **Schritt 4: Mover/AnimMixer prüfen.** In `Ash.uproject` `Mover` und `MovieSceneAnimMixer` probeweise `"Enabled": false`, Editor neu starten, `compile_blueprint` auf `SandboxCharacter_CMC_ABP` (warnings_as_errors false). Kompiliert er ohne Fehler → aus lassen; sonst wieder an und in `gasp-einbau.md` vermerken, welche Knoten sie brauchen.
-- [ ] **Schritt 5: Prüfung.** `Tools/check_gasp_bewegung.py` aus `Tools/check_gasp_spike.py` (Stand Zweig `spike-gasp`, Commit `ebe253b02`) anlegen; `TAG = "ASH-GASPBEW"`; Teil `grundlage` = Teil `laufen` der Probe mit `BP_AshSpike_GASPChar`. Lauf: `Tools/run_check.sh "Tools/check_gasp_bewegung.py grundlage" ASH-GASPBEW`. Erwartet: `PASSED`, Ducken Becken ≥ 15 cm tiefer (jetzt über GASPs echte Stance).
-- [ ] **Schritt 6: Doku + Commit.** `docs/reference/gasp-einbau.md`: Herkunft (Fab GASP 5.8, Kopie `G:/UnrealProjects/GASP_Umzug`), Umzug (`gasp_move_vendor.py` headless in der Kopie, dann Ordner nach `Ash/Content/Vendor/GASP`), Patches in Reihenfolge (`gasp_vendor_patch.py`, `gasp_bewegung.mjs gehirn`), Plugins, Konsolenvariablen. Commit: `git add Ash/Ash.uproject Ash/Config/DefaultEngine.ini Tools/gasp_vendor_patch.py Tools/gasp_bewegung.mjs Tools/check_gasp_bewegung.py docs/reference/gasp-einbau.md` – ohne S7evens ElectronicNodes-Zeile nur, wenn er sie nicht mit committen will (vorher fragen).
+- [ ] **Schritt 5: Prüfung.** `Tools/archiv-altes-ash/check_gasp_bewegung.py` aus `Tools/check_gasp_spike.py` (Stand Zweig `spike-gasp`, Commit `ebe253b02`) anlegen; `TAG = "ASH-GASPBEW"`; Teil `grundlage` = Teil `laufen` der Probe mit `BP_AshSpike_GASPChar`. Lauf: `Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py grundlage" ASH-GASPBEW`. Erwartet: `PASSED`, Ducken Becken ≥ 15 cm tiefer (jetzt über GASPs echte Stance).
+- [ ] **Schritt 6: Doku + Commit.** `docs/reference/gasp-einbau.md`: Herkunft (Fab GASP 5.8, Kopie `G:/UnrealProjects/GASP_Umzug`), Umzug (`gasp_move_vendor.py` headless in der Kopie, dann Ordner nach `Ash/Content/Vendor/GASP`), Patches in Reihenfolge (`gasp_vendor_patch.py`, `gasp_bewegung.mjs gehirn`), Plugins, Konsolenvariablen. Commit: `git add Ash/Ash.uproject Ash/Config/DefaultEngine.ini Tools/archiv-altes-ash/gasp_vendor_patch.py Tools/archiv-altes-ash/gasp_bewegung.mjs Tools/archiv-altes-ash/check_gasp_bewegung.py docs/reference/gasp-einbau.md` – ohne S7evens ElectronicNodes-Zeile nur, wenn er sie nicht mit committen will (vorher fragen).
 
 ### Task 2: Puppe und Umrechner im Ash-Ordner
 
 **Files:**
-- Create: `Tools/gasp_setup.py`
+- Create: `Tools/archiv-altes-ash/gasp_setup.py`
 - Create (Editor): `/Game/Ash/Characters/Animations/GASP/RTG_AshUEFN_To_MH`, `/Game/Ash/Characters/Animations/GASP/IK_AshUEFN`
 - Test: `check_gasp_bewegung.py` Teil `grundlage` (Stand-Messung)
 
@@ -110,10 +110,10 @@ Ausführen, dann Redirectors unter `/Game/Vendor/GASP` per Content Browser „Fi
 - Consumes: Probe-Dateien `/Game/Ash/Dev/Spike/GASP/RTG_AshSpike_UEFN_To_MH`, `IK_AshSpike_UEFN`
 - Produces: `GASP_DIR = "/Game/Ash/Characters/Animations/GASP"`, `RTG = f"{GASP_DIR}/RTG_AshUEFN_To_MH"`; Puppen-Modell `/Game/Vendor/GASP/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin`, Puppen-ABP `/Game/Vendor/GASP/Blueprints/SandboxCharacter_CMC_ABP`.
 
-- [ ] **Schritt 1:** `Tools/gasp_setup.py` Abschnitt `umrechner`:
+- [ ] **Schritt 1:** `Tools/archiv-altes-ash/gasp_setup.py` Abschnitt `umrechner`:
 
 ```python
-"""Echte GASP-Mischform: Umrechner + Puppe an BP_AshPlayerCharacter. Aufruf: ue_remote.py "G:/Game/Tools/gasp_setup.py umrechner|puppe" --project Ash"""
+"""Echte GASP-Mischform: Umrechner + Puppe an BP_AshPlayerCharacter. Aufruf: ue_remote.py "G:/Game/Tools/archiv-altes-ash/gasp_setup.py umrechner|puppe" --project Ash"""
 import sys
 import unreal
 
@@ -138,13 +138,13 @@ if step == "umrechner":
 
 - [ ] **Schritt 2:** Ausführen. Erwartet: `ASH-GASPSETUP Umrechner … Quelle-Rig IK_AshUEFN`.
 - [ ] **Schritt 3:** Probe-Körper-ABP vorübergehend auf den neuen Umrechner zeigen lassen (`gasp_spike_abp.py`-Muster: `IKRetargeterAsset` im RetargetPoseFromMesh-Knoten ersetzen) und `check_gasp_bewegung.py grundlage` laufen lassen. Erwartet: Becken im Stand 91 ± 2 cm, Fußballen ≥ −2 cm (wie Probe: 91,4 / +0,4). Danach zurückstellen.
-- [ ] **Schritt 4: Commit** `Tools/gasp_setup.py` (Assets unter `/Game/Ash/Characters/...` mit `git add Ash/Content/Ash/Characters/Animations/GASP`).
+- [ ] **Schritt 4: Commit** `Tools/archiv-altes-ash/gasp_setup.py` (Assets unter `/Game/Ash/Characters/...` mit `git add Ash/Content/Ash/Characters/Animations/GASP`).
 
 ### Task 3: `ABP_AshPlayer_MH` – Kopie mit GASP-Grundbewegung
 
 **Files:**
 - Create (Editor): `/Game/Ash/Characters/Animations/GASP/ABP_AshPlayer_MH`
-- Modify: `Tools/gasp_bewegung.mjs` (Schritt `abp`)
+- Modify: `Tools/archiv-altes-ash/gasp_bewegung.mjs` (Schritt `abp`)
 - Test: `check_gasp_bewegung.py` Teile `haltung`, `kampf`, `wasser`
 
 **Interfaces:**
@@ -170,7 +170,7 @@ Bekannter Aufbau von `ABP_Jess_MH` (gelesen 11.10.): AnimGraph → `MainStateMac
 
 **Files:**
 - Modify (Editor): `/Game/Ash/Characters/Player/BP_AshPlayerCharacter`
-- Modify: `Tools/gasp_setup.py` (Abschnitt `puppe`), `Tools/gasp_bewegung.mjs` (Schritte `drehung`, `gehirn` erneut)
+- Modify: `Tools/archiv-altes-ash/gasp_setup.py` (Abschnitt `puppe`), `Tools/archiv-altes-ash/gasp_bewegung.mjs` (Schritte `drehung`, `gehirn` erneut)
 - Test: `check_gasp_bewegung.py` Teile `laufen`, `lenken`, `souls`
 
 **Interfaces:**
@@ -205,7 +205,7 @@ Bekannter Aufbau von `ABP_Jess_MH` (gelesen 11.10.): AnimGraph → `MainStateMac
 
 **Files:**
 - Modify (Editor): GASP-Eltern-Marke `BP_AnimNotify_FoleyEvent` (Vendor, per Skript), ggf. `BP_AshPlayerCharacter`
-- Modify: `Tools/gasp_bewegung.mjs` (Schritt `schritte`), `docs/reference/gasp-einbau.md`
+- Modify: `Tools/archiv-altes-ash/gasp_bewegung.mjs` (Schritt `schritte`), `docs/reference/gasp-einbau.md`
 - Test: `check_gasp_bewegung.py` Teil `schritte`
 
 **Interfaces:**

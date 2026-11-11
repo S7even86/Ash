@@ -2,7 +2,7 @@
 
 > **Abgeschlossen 09.10.2026:** über die Abnahme-Seite (Block 3) abgenommen, Tag `week-09` (inkl. Mischen von Werkbank-Fach + Inventar). Haken unten nicht nachgetragen.
 
-Klick-Seite: „Ash Testlauf Crafting“ (Quelle `docs/tests/seiten/ash-testlauf-crafting.html`, gebaut mit `Tools/build_crafting_testpage.py`). Karte L_AshTests, Play mit 2 Spielern als Listen Server. Neu am Knopf „Reparieren“: Kosten-Meldung und nur noch das Werkbank-Fach (cf28, cf29).
+Klick-Seite: „Ash Testlauf Crafting“ (Quelle `docs/tests/seiten/ash-testlauf-crafting.html`, gebaut mit `Tools/archiv-altes-ash/build_crafting_testpage.py`). Karte L_AshTests, Play mit 2 Spielern als Listen Server. Neu am Knopf „Reparieren“: Kosten-Meldung und nur noch das Werkbank-Fach (cf28, cf29).
 
 ## Rezepte und Berufe (Figur und Werkbank)
 
@@ -47,4 +47,4 @@ Klick-Seite: „Ash Testlauf Crafting“ (Quelle `docs/tests/seiten/ash-testlauf
 
 ## Automatische Prüfungen
 
-`Tools/check_crafting_all.sh` (alle Teile von `Tools/check_crafting.py`), `Tools/check_inhalte.py alle`, `Tools/check_crafting_lists.py`, `Tools/check_quality.py`, `python Tools/check_recipe_info.py`; Wasser-Behälter in `Tools/check_water_all.sh` (behaelter, schlauch_leck, brunnen_knopf, brunnen_knopf_host, krug, benutzen).
+`Tools/archiv-altes-ash/check_crafting_all.sh` (alle Teile von `Tools/archiv-altes-ash/check_crafting.py`), `Tools/archiv-altes-ash/check_inhalte.py alle`, `Tools/archiv-altes-ash/check_crafting_lists.py`, `Tools/archiv-altes-ash/check_quality.py`, `python Tools/archiv-altes-ash/check_recipe_info.py`; Wasser-Behälter in `Tools/archiv-altes-ash/check_water_all.sh` (behaelter, schlauch_leck, brunnen_knopf, brunnen_knopf_host, krug, benutzen).

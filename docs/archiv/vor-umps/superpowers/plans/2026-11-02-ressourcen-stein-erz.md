@@ -15,7 +15,7 @@ Koop- und speicherfest, Testkarte V2 und Handtest-Seite laufen mit.
 ## Voraussetzungen
 
 - Editor frei (kein Play, kein anderer Bau-Chat im Editor), englische Editor-Oberfläche für die Blueprint-DSL.
-- Muster lesen: `Tools/add_baum.mjs`, `Tools/baum_setup.py` (Teile `lesen`, `werte`, `speichern`), `Tools/check_gasp_bewegung.py`
+- Muster lesen: `Tools/archiv-altes-ash/add_baum.mjs`, `Tools/archiv-altes-ash/baum_setup.py` (Teile `lesen`, `werte`, `speichern`), `Tools/archiv-altes-ash/check_gasp_bewegung.py`
   (Teile `baum_mess_bew`, `werkzeug_fx_bew`), `docs/reference/esrpg-lehren.md` (Aufbau des Nachschlagewerks).
 - ESRPG-Fragen zuerst in `docs/reference/esrpg-lehren.md` (Minen Z. 321–322, 1375, 2122) und `esrpg-intern.md` (Z. 24–25, 128, 144).
 - Nicht anfassen: `BP_AshPlayerCharacter` (Haken `AshWerkzeugErz` bleibt), ESRPG-Ordner, `AC_AshWerkzeug` (nur lesen).
@@ -38,7 +38,7 @@ Schritte:
 3. Prüfteil `stein_mess_bew` in `check_gasp_bewegung.py` (Muster `baum_mess_bew`): Steinspitzhacke (`Tool_StonePickaxe`) ausrüsten,
    vor den V2-Stein „Stein 1“ im Rohstoffhof stellen (`wz_vor`), 10 Hiebe, je Hieb loggen: `Durability`, `DestructedStage1–4`,
    neue Beute-Actors im Umkreis 4 m, Stein-Gegenstände im Inventar. Zusätzlich dieselbe Reihe einmal mit tiefem Hieb (Blick nach unten).
-4. Lauf `Tools/run_check.sh "Tools/check_gasp_bewegung.py stein_mess_bew" ASH-GASPCHECK` (Bildschirm an, ein Spieler). Ergebnis
+4. Lauf `Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py stein_mess_bew" ASH-GASPCHECK` (Bildschirm an, ein Spieler). Ergebnis
    gegen die vier Hypothesen des Entwurfs §3.1 halten:
    - Haltbarkeit sinkt, Beute kommt, Modell bleibt → Hypothese 1 (Bauart): weiter mit Schritt 5.
    - Haltbarkeit bleibt 120, keine Beute → Hypothese 2 (Treffer): `AshWerkzeugTrace`-Strahl und ESRPG-Kasten gegen den abgesenkten
@@ -55,7 +55,7 @@ Prüfung: `stein_mess_bew` erneut: nach 8 Hieben `DestructedStage4` wahr, Kern u
 `check_valley_resources.py`-Logik auf V2 übertragen (`hit_rock`: 3 × `HitMine` 40). Koop-Kurzprüfung: Gast sieht Stufe und Verschwinden
 (zwei Spieler, ein Lauf). **Hand S7even:** Handtest-Seite Punkt „Stein-Stufen“ und „Stein weg“ (Aufgabe 6 legt sie an; bis dahin Play).
 
-Commit: `Tools/stein_setup.py`, `Tools/add_stein.mjs`, `Tools/check_gasp_bewegung.py`, `docs/reference/esrpg-mine.md`,
+Commit: `Tools/stein_setup.py`, `Tools/add_stein.mjs`, `Tools/archiv-altes-ash/check_gasp_bewegung.py`, `docs/reference/esrpg-mine.md`,
 `BP_AshMine_Base.uasset`, die vier `BP_AshMine_*.uasset` (vorher `git status`, fremde Binärdateien nicht mitnehmen).
 
 ### Aufgabe 2: Stufen-Modelle und Erz-Aussehen (3–4 h, Ja S7even: Fragen 1–4 des Entwurfs)
@@ -106,13 +106,13 @@ Prüfung: Prüfteile `stein_nachwachsen_bew` (Zeit vorspulen über die Tageslän
 (abbauen, speichern, laden: gleiche Stufe), `stein_koop_bew` (Gast baut ab, Gastgeber sieht Stufe; Gast tritt nach Abbau bei).
 Höchstens drei Zwei-Spieler-Läufe je Sitzung.
 
-Commit: `Tools/add_stein.mjs`, `Tools/stein_setup.py`, `Tools/check_gasp_bewegung.py`, `BP_AshMine_Base.uasset`.
+Commit: `Tools/add_stein.mjs`, `Tools/stein_setup.py`, `Tools/archiv-altes-ash/check_gasp_bewegung.py`, `BP_AshMine_Base.uasset`.
 
 ### Aufgabe 5: Kadaver – Fell weg, Beute je Messer, Verrotten (3–4 h, Ja S7even: Frage 5)
 
 Schritte:
 1. Antwort 5 eintragen. Basisklasse der Kadaver lesen (`/Game/Ash/Items/Animals`, `BP_AshCarcass_*`; `docs/archiv/vor-umps/analysis/2026-10-30-tiere-einbau-bericht.md`),
-   `HaeutenFertig` in `AC_AshWerkzeug`/`BP_AshPlayerCharacter` nur lesen (`Tools/setup_haeuten.py`, `add_werkzeug.mjs` Z. 570–625).
+   `HaeutenFertig` in `AC_AshWerkzeug`/`BP_AshPlayerCharacter` nur lesen (`Tools/archiv-altes-ash/setup_haeuten.py`, `add_werkzeug.mjs` Z. 570–625).
 2. Neues Skript `Tools/kadaver_setup.py` + `add_stein.mjs` Schritt `kadaver`: am Kadaver repliziertes Bool `Gehaeutet` → `OnRep` tauscht
    Material (Fell-Maske aus) oder Modell (je Tier eine Zeile `KADAVER_MODELLE`, anfangs Material-Weg für alle, Modell nur wo vorhanden);
    Beute je Messer-Stufe: Faktor-Tabelle (Stein 1,0 / Kupfer 1,25 / Eisen 1,5 / Stahl 2,0, einstellbar) auf die Mengen der Beuteliste,
@@ -122,7 +122,7 @@ Schritte:
 Prüfung: Prüfteil `kadaver_bew`: Wolf töten (Muster `check_wolf.py`), häuten mit Steinmesser und mit Eisenmesser, Beute-Mengen vergleichen,
 Fell weg auf Gastgeber und Gast, Kadaver nach vorgespulter Zeit weg. Ein Zwei-Spieler-Lauf.
 
-Commit: `Tools/kadaver_setup.py`, `Tools/add_stein.mjs`, `Tools/check_gasp_bewegung.py`, Kadaver-Basisklasse, Beute-CSV.
+Commit: `Tools/kadaver_setup.py`, `Tools/add_stein.mjs`, `Tools/archiv-altes-ash/check_gasp_bewegung.py`, Kadaver-Basisklasse, Beute-CSV.
 
 ### Aufgabe 6: Testkarte V2, Handtest-Seite, Anleitung, Abschluss (1,5 h, Hand S7even)
 
@@ -147,7 +147,7 @@ Commit: `rohstoffe_streuen.py`, Handtest-Liste und -Seite, Anleitung, Kapitel-Be
 ### Aufgabe 7 (nur wenn Zeit bleibt, sonst Tal-Neubau): Foliage-Variante
 
 `FT_AshMine_*` + `BP_AshInstanced_Mine_*` (Kind von `BP_InstancedComponent_Base`, Spawn → `BP_AshMine_*`), Muster
-`Tools/setup_foliage_resources.py`/`BP_AshInstanced_*` der Pflanzen; Tausch beim Treffer, Rückgabe wie beim Baum (`SpawnedFromInstance`).
+`Tools/archiv-altes-ash/setup_foliage_resources.py`/`BP_AshInstanced_*` der Pflanzen; Tausch beim Treffer, Rückgabe wie beim Baum (`SpawnedFromInstance`).
 Prüfung wie `baum_koop_bew`. Etwa 2 h. Nicht auf V2 nötig.
 
 ## Abschluss

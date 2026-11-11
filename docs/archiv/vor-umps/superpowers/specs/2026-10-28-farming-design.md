@@ -122,7 +122,7 @@ Alle fünf gibt es auch wild als Sammelpflanze (Muster `BP_AshCollectable_Crop_*
 
 ### Prüfung
 
-- `Tools/check_farming.py` mit Schritten je Teil: Tabellen, Klassen, Wachstum mit Zeitraffer, Welken und Tod, Nachwachsen, Speichern und Laden, Komposter, Kanne füllen, Koop (Host und Gast, Muster `check_figur_koop.py`).
+- `Tools/archiv-altes-ash/check_farming.py` mit Schritten je Teil: Tabellen, Klassen, Wachstum mit Zeitraffer, Welken und Tod, Nachwachsen, Speichern und Laden, Komposter, Kanne füllen, Koop (Host und Gast, Muster `check_figur_koop.py`).
 - **Zeitraffer für Tests:** ein Konsolenbefehl, der die Anbau-Zeiten um den Faktor 60 kürzt, nur im Editor.
 - **Teststand:** Ecke „Kochen und Anbau“ auf `L_AshTests`, oder der Anbau-Raum der Testkarte V2, falls die bis dahin steht.
 - **Handtest:** je Teil eine Seite mit Urteils-Knöpfen.

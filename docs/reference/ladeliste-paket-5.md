@@ -29,7 +29,7 @@ Stand 2026-09-29. Für Plan v2 Teil 1, Task 5 (Ressourcen, Zerlegen, Rezepte, Kl
 
 1. **Epic Games Launcher** → *Unreal Engine* → *Bibliothek* → Reiter *Fab-Bibliothek* → Paket suchen.
 2. **Add to Project**: Bei 5.8 ✓ erscheint `Ash` direkt. Bei älterer Version (5.3/5.4/5.7): Häkchen **„Show all projects“** setzen, `Ash` wählen, Versionswarnung mit *Add* bestätigen (reine Content-Pakete funktionieren in 5.8; der Editor speichert sie beim ersten Speichern neu). Ist *Add to Project* ausgegraut: *Create Project* mit 5.8 in `G:\Game\Spike\Import58` und mir Bescheid sagen.
-3. Das Paket landet unter `Ash/Content/<Paketordner>/`. **Nicht selbst verschieben.** Claude verschiebt es per `Tools/move_content.py`-Aufruf nach `/Game/Vendor/<Paketordner>/` und trägt den `[CoreRedirects]`-Eintrag in `DefaultEngine.ini` ein (gleiches Verfahren wie beim Quixel-Umzug), dann `.gitignore`-Muster `Ash/Content/Vendor/<Paketordner>/` (Fab-Inhalte werden nicht versioniert).
+3. Das Paket landet unter `Ash/Content/<Paketordner>/`. **Nicht selbst verschieben.** Claude verschiebt es per `Tools/archiv-altes-ash/move_content.py`-Aufruf nach `/Game/Vendor/<Paketordner>/` und trägt den `[CoreRedirects]`-Eintrag in `DefaultEngine.ini` ein (gleiches Verfahren wie beim Quixel-Umzug), dann `.gitignore`-Muster `Ash/Content/Vendor/<Paketordner>/` (Fab-Inhalte werden nicht versioniert).
 4. Claude prüft im Log „Failed to load“, setzt Nanite/LODs/4K-Cap wie in der Tabelle (Python über `ue_remote.py`, Editor offen) und trägt Paket + Version in `docs/reference/asset-inventory.md` §9 ein.
 5. Erst danach entstehen die Kind-Blueprints aus Task 5 (`BP_AshTree_Oak`, `BP_AshMine_Copper`, `BP_AshCollectable_*`, `BP_AshBedroll`) mit Verweisen auf `/Game/Vendor/...`.
 
@@ -66,6 +66,6 @@ Offen für die ausführende Sitzung (Task 5, Schritt 0):
 
 ## 6. Stand 2026-09-30, später: Umzug nach `Vendor/` erledigt
 
-- Alle 8 Ordner liegen unter `Ash/Content/Vendor/<Ordner>/` (Datei-Umzug bei geschlossenem Editor, 8 `[CoreRedirects]`-Zeilen in `DefaultEngine.ini`, wie beim MGE-Umzug; kein Editor-Rename nötig, weil noch nichts im Projekt auf die Pakete verwies). Prüfung `Tools/check_vendor_packs.py`: **VENDOR CHECK PASSED** (Asset-Zahlen je Paket, nichts mehr unter den alten Pfaden, Stichprobe Blueprints + Meshes lädt mit Materialien). Food Pack hat 347 Assets (die 348. Datei ist ein leerer Hersteller-Redirector).
+- Alle 8 Ordner liegen unter `Ash/Content/Vendor/<Ordner>/` (Datei-Umzug bei geschlossenem Editor, 8 `[CoreRedirects]`-Zeilen in `DefaultEngine.ini`, wie beim MGE-Umzug; kein Editor-Rename nötig, weil noch nichts im Projekt auf die Pakete verwies). Prüfung `Tools/archiv-altes-ash/check_vendor_packs.py`: **VENDOR CHECK PASSED** (Asset-Zahlen je Paket, nichts mehr unter den alten Pfaden, Stichprobe Blueprints + Meshes lädt mit Materialien). Food Pack hat 347 Assets (die 348. Datei ist ein leerer Hersteller-Redirector).
 - Erledigt aus §5: Punkt 1 (Umzug), Punkt 6 (Inventar, Abschnitt „Fab-Pakete im Projekt“). `Ash/MAEOakForest.png` ist per `.gitignore` ausgeblendet (Löschen: S7even).
 - Weiter offen: Punkt 2/3 (Textur-Obergrenzen, Nanite/LODs, Kollision – jeweils beim ersten Einsatz eines Meshes), Mesh-Tausch in den Ernte-Blueprints (Eiche, Beeren), Icons, Schlafrolle, Spitzhacke.

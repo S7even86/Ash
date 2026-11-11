@@ -45,7 +45,7 @@ Schaden eines Pfeils = Bogen-`Damage` × Spannung (Anteil 0–1 der Spannzeit) �
 | Ash_Bow_Legend (legendärer Bogen) | 60 / 3,5 / 500 | DT_Items, `ash_items_slice.csv` | Bogen-Leiter 19.10. | mehr als doppelter Holzbogen |
 | Weapon_Crossbow / _002 | 50 / 3 / 150 · 35 / 2,5 / 125 | DT_Items | ESRPG | Armbrust im Rezeptbuch (ash_quality), nicht im Slice entschieden |
 | Spannzeit / Kraft / Pfeiltempo je Bogen | 1,0 s / 1,0 / 7000 (alle drei Bögen) | `ash_boegen.csv` → Bogen-BP-Standardwerte | Bogen-Kapitel 17.–19.10. | Gedächtnis nennt Tempo 5500 in `AC_AshBogen.BogenTempo` (§47) – nachmessen |
-| Pfeil-Faktor je Pfeilart | Holz 0,67 · Feuerstein 1,0 · Eisen 1,5 · Stahl 2,0 | `Tools/setup_arrow.py` `ARROW_FACTORS` → Pfeil-BP `ArrowNames/ArrowFactors` | Werkzeug-Leiter 11.10. | Verhältnis 8 / 12 / 18 / 24 |
+| Pfeil-Faktor je Pfeilart | Holz 0,67 · Feuerstein 1,0 · Eisen 1,5 · Stahl 2,0 | `Tools/archiv-altes-ash/setup_arrow.py` `ARROW_FACTORS` → Pfeil-BP `ArrowNames/ArrowFactors` | Werkzeug-Leiter 11.10. | Verhältnis 8 / 12 / 18 / 24 |
 | Pfeil-Streuung `MinDamageMultiplier/MaxDamageMultiplier` | Bogen-BP, wird je Schuss mit Spannung × Kraft × Pfeil-Faktor multipliziert | `BP_AshPfeil` (ESRPG `BP_Projectile_Base`) | `add_bogen.mjs` AshAbschiessen, `add_arrow.mjs` | Grundwerte nur im Blueprint, Prüfung `check_bogen.py` setzt sie auf 1,0/1,0 und rechnet Eisen = 1,5 × voll gespannt |
 | Kopftreffer | × 2 (ESRPG `CriticalDamageMultiplier`), Knochen `head` bei Bandit und Wolf | ESRPG `BP_Projectile_Base` `CriticalBoneNames` | `bogen_fakten.py` | `check_bogen.py` erwartet Kopf = 2 × Rumpf; der Bogen-Wert CriticalDamage 2,5/3,5 steht daneben – welcher gilt, ist nicht belegt (Abschnitt 11) |
 | Bogen-Haltbarkeit je Schuss | −1 | `add_bogen.mjs` (`TryToChangeItemDurability −1`) | Bogen-Kapitel | `weapons_7c_werte.py` DUR_PER_SHOT |
@@ -72,7 +72,7 @@ Leben der Rohstoffe (ESRPG `MaxDurability` am Rohstoff-Blueprint, kein Tabellenw
 
 | Rohstoff | Leben | Quelle | gesetzt von | Bemerkung |
 |---|---|---|---|---|
-| Bäume (Ash-Baum-BPs) | jung 5 · mittel 10 · groß 15 Steinbeil-Hiebe × Holzschaden des Steinbeils (15) = 75 / 150 / 225 | `Tools/baum_setup.py` HIEBE, liest WoodcuttingDamage aus DT_Items | Ressourcen-Kapitel 16.10. | Kommentar im Skript: „Kapitel Schaden stimmt ab“; Anleitung §Bäume |
+| Bäume (Ash-Baum-BPs) | jung 5 · mittel 10 · groß 15 Steinbeil-Hiebe × Holzschaden des Steinbeils (15) = 75 / 150 / 225 | `Tools/archiv-altes-ash/baum_setup.py` HIEBE, liest WoodcuttingDamage aus DT_Items | Ressourcen-Kapitel 16.10. | Kommentar im Skript: „Kapitel Schaden stimmt ab“; Anleitung §Bäume |
 | Baum-Stücke (liegender Stamm) | 40 je Stück, jung 2 · mittel 3 · groß 4 Stücke | `baum_setup.py` ZERLEGEN_VORGABEN, STUECKE | 16.10. | |
 | Ältere Baum-BPs (Brushify-Kiefer/Fichte 100, Eiche/Buche 150) | 100 / 150 | `add_brushify_trees.py`, `create_resources.py` | 04.10. | von `baum_setup.py werte` überschrieben, sobald es lief; Doppelquelle |
 | Fallender Baum trifft Figur | 25 % ihrer Max-Gesundheit, ohne Block und Widerstand | `baum_setup.py` FALL_VORGABEN `FallSchadenAnteil` → Baum-BP | 16.10. | Umwerfen mit Kraft 600 |
@@ -84,14 +84,14 @@ Leben der Rohstoffe (ESRPG `MaxDurability` am Rohstoff-Blueprint, kein Tabellenw
 
 | Figur | Leben | Grundschaden | Angriff | Quelle | gesetzt von | Bemerkung |
 |---|---|---|---|---|---|---|
-| Ash_Bandit (Nahkämpfer) | 90 | 0 + Waffe (Weapon_Sword 18) | Schwerthieb ca. 18 | `Tools/setup_bandits.py` ROWS → `DT_AshEnemyAttributes` | Paket 7b, Handtest 04.10. („Stufe 1 ohne Rüstung zu hart“) | 4 Schwerthiebe des Spielers à ca. 23 |
+| Ash_Bandit (Nahkämpfer) | 90 | 0 + Waffe (Weapon_Sword 18) | Schwerthieb ca. 18 | `Tools/archiv-altes-ash/setup_bandits.py` ROWS → `DT_AshEnemyAttributes` | Paket 7b, Handtest 04.10. („Stufe 1 ohne Rüstung zu hart“) | 4 Schwerthiebe des Spielers à ca. 23 |
 | Ash_BanditArcher | 70 | 5 | Bogen 25 × Spannung, gemessen 19–44 | `setup_bandits.py` | 04.10. | |
 | Ash_BanditLeader | 180 | 7 | Schwert; Ansturm `ChargeDamage` 30 | `setup_bandits.py`, Ansturm in `AC_AshBandit` | 04.10. (Ansturm 40 → 30) | Ansturm alle 8 s, 0,6 s Ausholen |
 | Ash_BanditTraining | 5000 | −14 (Schwert 18 − 14 ≈ 4) | | `setup_bandits.py` | 04.10. | Übungs-Angreifer |
 | Banditen-Flucht / Betäubung | unter 25 % Leben; einmal 4 s wehrlos unter 25 % | `AC_AshBandit` `FleeBelowHealth` 0,25, Schwelle 0,25 fest im DSL | `setup_bandits.py`, `add_bandit.mjs` | 7b, 01.11. | zweiter Wert nur im Blueprint-Code |
 | Block-Bruch der Banditen | 3 Treffer innerhalb je 3 s | `add_combat.mjs` / Anleitung §43 | Kampf-Kapitel | nur im Blueprint |
 | Ash_Wolf (Paket 7d, `BP_AshWolf`) | 80 | 0 | Biss 20 (`AC_AshWolf.BiteDamage`), Reichweite 190, alle 3 s | `setup_bandits.py` (Leben), `create_wolf.py` AW_VALUES (Biss) | 10.10. | Flucht unter 25 % |
-| Tiere (`BP_AshAnimal_*`, 30.10.) | Leben / Biss: WolfEinzel 120/25 · Alphawolf 300/40 · Bär 400/50 · Barghest 300/40 · Ripper 180/30 · Krokodil 250/35 · Viper 20/15 · Skorpion 20/12 · Wildschwein 150/25 · Wildsau 120/20 · Hirsch 140/25 · Stier 300/35 · Eber 150/22 · Ziegenbock 90/18 · Hahn 15/3 · Fluchttiere (Hirschkuh 90, Hase 15, Fuchs 35, Huhn 12, Schwein 100, Kuh 200, Schaf 70, Ziege 70, Ratte 5, Frosch 3, Krabbe 8, Krake 15, Krähe 6, Gans 15) ohne Biss | `Tools/create_tiere.py` TIERE → `DT_AshEnemyAttributes` (Leben) und `BiteDamage` am Bauteil | Tier-Kapitel 30.10. | Tabelle nur im Skript-Kopf |
+| Tiere (`BP_AshAnimal_*`, 30.10.) | Leben / Biss: WolfEinzel 120/25 · Alphawolf 300/40 · Bär 400/50 · Barghest 300/40 · Ripper 180/30 · Krokodil 250/35 · Viper 20/15 · Skorpion 20/12 · Wildschwein 150/25 · Wildsau 120/20 · Hirsch 140/25 · Stier 300/35 · Eber 150/22 · Ziegenbock 90/18 · Hahn 15/3 · Fluchttiere (Hirschkuh 90, Hase 15, Fuchs 35, Huhn 12, Schwein 100, Kuh 200, Schaf 70, Ziege 70, Ratte 5, Frosch 3, Krabbe 8, Krake 15, Krähe 6, Gans 15) ohne Biss | `Tools/archiv-altes-ash/create_tiere.py` TIERE → `DT_AshEnemyAttributes` (Leben) und `BiteDamage` am Bauteil | Tier-Kapitel 30.10. | Tabelle nur im Skript-Kopf |
 | ESRPG-Presets (Character_Base 100 Leben / Damage 10 / Armor 0 / Krit 5 % × 1,5; Undead 100 / 10 / Armor 2, +50 Leben je Extra-Stufe; Hen/Rooster 60, Pig 80, Piglet 40, Small 10) | | `DT_AttributesPresets.csv` | ESRPG | Vorlage für `DT_AshEnemyAttributes`; ESRPG-Tiere laufen noch bis zum Umbau |
 | Testpuppe (`BP_AshTrainingDummy`) | nie kaputt, zählt Treffer | `add_trainingdummy.mjs` | 13.10. | Kampf_Puppe_A hatte 129 Leben (`weapons_7c_werte.py`) |
 
@@ -151,7 +151,7 @@ Leben der Rohstoffe (ESRPG `MaxDurability` am Rohstoff-Blueprint, kein Tabellenw
 
 | Art | Wert | Quelle | gesetzt von | Bemerkung |
 |---|---|---|---|---|
-| Lagerfeuer (BP_AshCampfire, Kugel 65 cm) | 10 je Sekunde, Takt 0,5 s, nur Spieler, Schadensart Feuer | `Tools/setup_ash_campfire.py` VALUES → Bauteil-Standardwerte | 03.10. (S7even: „direkt im BP vom Lagerfeuer“) | Prüfung `check_campfire_damage.py`; Feuer-Widerstand gäbe es als Kennwert (`Resistance.Fire`), nutzt niemand |
+| Lagerfeuer (BP_AshCampfire, Kugel 65 cm) | 10 je Sekunde, Takt 0,5 s, nur Spieler, Schadensart Feuer | `Tools/archiv-altes-ash/setup_ash_campfire.py` VALUES → Bauteil-Standardwerte | 03.10. (S7even: „direkt im BP vom Lagerfeuer“) | Prüfung `check_campfire_damage.py`; Feuer-Widerstand gäbe es als Kennwert (`Resistance.Fire`), nutzt niemand |
 | Fallender Baum | 25 % Max-Leben | Abschnitt 3 | 16.10. | |
 | Sturz des Spielers | ESRPG `CheckFallingDamage` (Höhe, Schwelle) | `BP_Character_Player`, überschrieben | ESRPG | Zahlen nur im Blueprint, nicht erfasst |
 | Ertrinken | Luft wird verbraucht, bei 0 Leben abgezogen; Effekt `Effect_UnderwaterBreathing` +2,5 Luft/s | ESRPG `CheckOxygen`, `DT_StatusEffects` | ESRPG | Höhe nur im Blueprint |
@@ -165,8 +165,8 @@ Ash multipliziert den ESRPG-Grundschaden je Schlag-Rolle (`AC_AshKampf.AshSchade
 
 | Rolle | Faktor | Quelle | gesetzt von |
 |---|---|---|---|
-| Faust leicht L / schwer H / Lauf / Konter / Bogen-Schlag B / B4, B5 / Schuss S | 1,0 / 1,8 / 1,3 / 2,0 / 0,4 / 0,8 / 1,0 | `Tools/kampf_setup.py` FAKTOR → `AC_AshKampf.Faktor[]` | Kampf-Kapitel 13.–17.10., Anleitung §43 Tabelle |
-| Schwert W / WH (schwer) / WLauf / WKonter | 1,0 / 2,0 / 1,3 / 1,5 | `Tools/schwert_kampf.py` FAKTOR | Schwert Teil 2, 23.10. |
+| Faust leicht L / schwer H / Lauf / Konter / Bogen-Schlag B / B4, B5 / Schuss S | 1,0 / 1,8 / 1,3 / 2,0 / 0,4 / 0,8 / 1,0 | `Tools/archiv-altes-ash/kampf_setup.py` FAKTOR → `AC_AshKampf.Faktor[]` | Kampf-Kapitel 13.–17.10., Anleitung §43 Tabelle |
+| Schwert W / WH (schwer) / WLauf / WKonter | 1,0 / 2,0 / 1,3 / 1,5 | `Tools/archiv-altes-ash/schwert_kampf.py` FAKTOR | Schwert Teil 2, 23.10. |
 | Schwert Aufladen | × (1 + 1,0 × Anteil), höchstens 1,5 s | `schwert_kampf.py` LADE_BONUS, LADE_MAX | 23.10. |
 | Starker Schuss (Wucht) | Faktor 1,01 als Kennzeichen für Rückstoß, kein Schadensplus | `add_bogen.mjs` | Bogen Runde 3 |
 | Parade | Angreifer taumelt, kein Schaden; Block fängt 100 % (ESRPG) | `add_combat.mjs` CheckBlocking | Kampf-Kapitel |

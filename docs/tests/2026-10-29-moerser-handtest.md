@@ -1,6 +1,6 @@
 # Handtest Mörser (Kapitel 16, 29.10.)
 
-Der Mörser hat ein eigenes Modell (S7even 29.10. „Passt so“, ohne Beiwerk am Boden): Granitschale mit Holzstößel auf einem Hackklotz aus einem aufgestellten Brushify-Stamm (`Tools/blender/make_moerser.py`, `Tools/build_moerser.py`). `BP_AshMortar` = Kind des ESRPG-Mörsers (`Tools/setup_moerser.py`), Rezeptliste „Mortar“ unverändert geerbt, ESRPG-Stößel-Animation aus, Stößel als eigenes Bauteil (bewegt sich noch nicht). `Building_Mortar` baut jetzt `BP_AshMortar`, neues Symbol. Rezepte, Kosten und Freischaltung unverändert (von Anfang an, aus der Hand).
+Der Mörser hat ein eigenes Modell (S7even 29.10. „Passt so“, ohne Beiwerk am Boden): Granitschale mit Holzstößel auf einem Hackklotz aus einem aufgestellten Brushify-Stamm (`Tools/blender/make_moerser.py`, `Tools/archiv-altes-ash/build_moerser.py`). `BP_AshMortar` = Kind des ESRPG-Mörsers (`Tools/archiv-altes-ash/setup_moerser.py`), Rezeptliste „Mortar“ unverändert geerbt, ESRPG-Stößel-Animation aus, Stößel als eigenes Bauteil (bewegt sich noch nicht). `Building_Mortar` baut jetzt `BP_AshMortar`, neues Symbol. Rezepte, Kosten und Freischaltung unverändert (von Anfang an, aus der Hand).
 
 Ort: Testkarte `L_AshTests_V2`, Hof „Herstellen“, `Ash_Test_Moerser` (auf `BP_AshMortar` getauscht); Moos und Leinen aus den Kisten im Hof.
 

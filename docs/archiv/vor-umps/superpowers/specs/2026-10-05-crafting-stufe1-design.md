@@ -119,7 +119,7 @@ Die Gegenstände bleiben in den Tabellen. Schusswaffen und Sprengstoff (g29) ble
 
 ## 5. Prüfung
 
-Automatische Prüfungen wie beim Wasser (`Tools/check_crafting.py`, Testkarte, 2 Spieler):
+Automatische Prüfungen wie beim Wasser (`Tools/archiv-altes-ash/check_crafting.py`, Testkarte, 2 Spieler):
 Start-Rezepte sichtbar, gesperrte unsichtbar · Rezept lernen (Beruf, Bauplan) macht es sichtbar, nur bei diesem Spieler · Auftrag
 an der Station läuft ohne Fenster fertig · Berufs-Erfahrung beim Starter, auch mit geschlossenem Fenster · Stufenaufstieg lehrt
 Rezepte · gute und meisterhafte Gegenstände haben die höheren Werte · Reparatur kostet nach Regel und stellt Haltbarkeit her ·

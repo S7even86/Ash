@@ -3,7 +3,7 @@
 Chat „Schwert-Steuerung PS“. S7even nach dem Spielen der Lager-Figur `BP_PS_Player`: „genau so soll sich mein char in ash steuern wenn
 er ein schwert in der hand hat“, dazu „Bewegungen komplett, sowie die beiden combos“. Plan: [2026-10-25-schwert-ps-bewegung](../../../superpowers/plans/2026-10-25-schwert-ps-bewegung.md).
 Interaktive Prüfseite mit Urteils-Knöpfen: https://claude.ai/artifact/FFHQHMJHmWpU9H897FymR9 (Urteile im Seitenspeicher, Sammlung `bewertung`)
-Anleitung §50 (Abschnitt „Teil 4“), Bauskripte `Tools/schwert_kampf.py`, `Tools/add_kampf.mjs schwert_steuer`.
+Anleitung §50 (Abschnitt „Teil 4“), Bauskripte `Tools/archiv-altes-ash/schwert_kampf.py`, `Tools/archiv-altes-ash/add_kampf.mjs schwert_steuer`.
 
 Ort für alle Punkte: L_AshTests_V2, Schwert (Eisen) vom Schwert-Tisch in Hof 2 Waffen in der Schnellleiste, Testpuppe in Hof 3 Kampf. Vergleich: im Lager `DemoMap_PowerfulSword` (Anleitung §52.2).
 Play-Prüfungen 25.10. PASSED: schwert_ps_bew (neu), schwert_lauf_bew, schwert_sprint_bew, schwert_griff_bew, schwert_kampf_bew,

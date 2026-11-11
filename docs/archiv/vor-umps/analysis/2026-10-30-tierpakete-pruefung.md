@@ -1,7 +1,7 @@
 # Prüfung aller Tier-Pakete nach Animation, Optik, Vielfalt und KI
 
 S7even 30.10.: Alle Pakete genau prüfen, von dort aus arbeiten wir uns hoch.
-Grundlage: `Tools/tierpakete_pruefen.py` (Daten in `AshLager/Saved/tierpakete_pruefung.json`), 48 Vergleichsbilder von der Karte `L_Sichtung_18_Tiere` (`Tools/tierpakete_bilder.py`).
+Grundlage: `Tools/archiv-altes-ash/tierpakete_pruefen.py` (Daten in `AshLager/Saved/tierpakete_pruefung.json`), 48 Vergleichsbilder von der Karte `L_Sichtung_18_Tiere` (`Tools/archiv-altes-ash/tierpakete_bilder.py`).
 
 ## Grenzen der Prüfung
 - Die Bilder zeigen die Tiere nur im Stand. Wie flüssig die Animationen laufen, ist nicht beurteilt.

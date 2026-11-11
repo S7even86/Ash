@@ -1,7 +1,7 @@
 # Blender (Hintergrund): Bienenkorb (Strohkorb) für Ash (Kapitel 16, S7even 29.10.: Strohkorb statt Farm-Kasten, „diesmal in guter Quali“).
 # Glockenform aus 15 übereinander liegenden Strohwülsten (je ein leicht ovaler Ring, 1,6 cm dick, Mitten 2,9 cm übereinander), Fuß 40 cm,
 # Höhe 44 cm; zwischen den Wülsten versetzte, schräge Weidenbänder (schmale flache Streifen, etwa alle 11 cm). Unten vorn (−Y) das Flugloch als Lücke im untersten
-# Wulst; innen eine dunkle Schale, damit man durch das Flugloch nicht ins Leere sieht. Ständer, Material und Bienen setzt Tools/build_bienenkorb.py in Ash.
+# Wulst; innen eine dunkle Schale, damit man durch das Flugloch nicht ins Leere sieht. Ständer, Material und Bienen setzt Tools/archiv-altes-ash/build_bienenkorb.py in Ash.
 # Pivot unten Mitte, Vorderseite -Y. Materialslots: M_Stroh (UV: u entlang des Wulstes, 1 Kachel = 20 cm; v einmal um den Wulst),
 # M_Band (Weidenbänder), M_Dunkel (Innenschale). Export: Tools/blender/out/SM_AshBeeSkep_Korb.fbx (Meter, +Z oben).
 # Aufruf: "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python Tools/blender/make_bienenkorb.py [-- --preview]

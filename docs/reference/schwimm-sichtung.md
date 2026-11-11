@@ -6,7 +6,7 @@ Gefunden über die Dateinamen (Swim, Tread, Dive, Underwater, Paddle, Stroke, Dr
 Free100Animations und Simple Survival – dort keine Schwimm-Animationen).
 **Neu 15.10. abends:** Easy Swim (gekauft, 24 Animationen) dazu; Suche jetzt auch im Ordnernamen (`Swimming/`) und nach „Wade“ (Waten) → 5 vorher übersehene: `EnterWater_Fall` ×2, `Anim_WadeIdle/WadeWalk/WadeWalk1`. **Nummern dadurch neu** – S7evens Wahl von vorher: S3 → **S27**, S39 → **S68**, S35 → **S64** (liegt im Ordner `Underwater` = Unterwasser-Sprint).
 Absichtlich nicht auf der Karte: Fische (Animal_pack_ultra), `Anim_Swim_Root` (Fantasy, Doppelte), Easy-Swim-Beispielfigur (MM_*, Posen-Hilfen, `Anim_Idle`). Pakete mit ❓ = Lizenz noch offen.
-Bau: `Tools/sichtung_karte.py schwimmen` (Lager-Editor offen); Index `AshLager/Saved/sichtung_schwimmen.json`.
+Bau: `Tools/archiv-altes-ash/sichtung_karte.py schwimmen` (Lager-Editor offen); Index `AshLager/Saved/sichtung_schwimmen.json`.
 
 | Nr. | Paket | Reihe | Animation |
 |---|---|---|---|

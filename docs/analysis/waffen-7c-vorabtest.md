@@ -2,7 +2,7 @@
 
 Plan `docs/superpowers/plans/2026-10-10-paket-7c-waffen-pfeil.md` Task 1. Nur gelesen und gemessen (Play mit 1 Spieler auf dem
 Übungsplatz von `L_AshTests`, Prüfwand und Prüfbaum nur für die Dauer der Messung gesetzt), nichts gespeichert. Werte und Aufrufe für
-die späteren Tasks: `Tools/weapons_7c_werte.py`.
+die späteren Tasks: `Tools/archiv-altes-ash/weapons_7c_werte.py`.
 
 ## Ergebnisse
 

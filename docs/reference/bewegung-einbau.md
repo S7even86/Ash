@@ -100,10 +100,10 @@ Ich-Sicht-Kette. Die Souls-Drehung (`AshGASPMove`) bleibt, ohne Puppen-Reihenfol
   - Prüfen: `vendor_pruefen`, `probe`, `alles_pruefen`, `abp_pruefen`, `tempo pruefen`
   - Bauen: `umrechner`, `alles`, `aufraeumen`, `ducken`, `tag`, `puppe_raus`, `schritte`, `tempo setzen`
   - Messen: `messen <Namen>`, `fusshub <Namen>`, Stellknopf `koerperhoehe [z]`
-- `Tools/bewegung_abp.mjs` (Blueprint-DSL):
+- `Tools/archiv-altes-ash/bewegung_abp.mjs` (Blueprint-DSL):
   - Bau-Reihenfolge `haltung_var`, `bewegung`, `ducken_weiche`, `fussik_aus`, `haltung`, `einbau`, `reihenfolge_raus`
   - Hilfen `lesen`, `typen`, `dsl`, `wege`, `suche`
-- Play-Prüfungen: `Tools/run_check.sh "Tools/check_gasp_bewegung.py <teil>_bew" ASH-GASPBEW` mit den Teilen `stehen`, `ducken`,
+- Play-Prüfungen: `Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py <teil>_bew" ASH-GASPBEW` mit den Teilen `stehen`, `ducken`,
   `laufen`, `haltung` (Bogen), `kampf`, `wasser_neu`, `souls`, `tod`, `schritte`. `koop_bew` braucht 2 Fenster und Bildschirm an.
 
 ## Lehren
@@ -135,8 +135,8 @@ Ich-Sicht-Kette. Die Souls-Drehung (`AshGASPMove`) bleibt, ohne Puppen-Reihenfol
 
 ## Waffen-Halterungen (13.10.; Plan `docs/superpowers/plans/2026-10-13-halterungen.md`, Entwurf `…/specs/2026-10-13-halterungen-design.md`)
 
-- **`AC_AshHolster`** (Bauteil `AshHolster`, `Tools/add_holster.mjs` Schritte `vars server anzeige einstellung ereignisse`, Daten
-  `Tools/bewegung_setup.py halterung_daten`, IK `Tools/bewegung_abp.mjs halter_ik` + `bewegung_setup.py halter_ik`).
+- **`AC_AshHolster`** (Bauteil `AshHolster`, `Tools/archiv-altes-ash/add_holster.mjs` Schritte `vars server anzeige einstellung ereignisse`, Daten
+  `Tools/bewegung_setup.py halterung_daten`, IK `Tools/archiv-altes-ash/bewegung_abp.mjs halter_ik` + `bewegung_setup.py halter_ik`).
 - **Server (`ServerTakt`):** Wechsel an der Gegenstands-Zeile (`UsableItem.ItemHandle`) erkennen – der ESRPG-Verweis auf den
   Hand-Akteur bleibt nach dem Wegstecken stehen. `Belegen`: erst Platz der neuen Waffe frei (`NeuVon`), dann alte einhängen
   (Hüfte links, bisherige links → rechts; Rücken eine; Fackel nie). `HandMerken`: Modell + Lage zum Knochen des Anhänge-Sockels.

@@ -12,7 +12,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, "apply_slice.py"), encoding="utf-8").read()
 exec(src.split("items_src = read_source")[0].replace("HERE = os.path.dirname(os.path.abspath(__file__))", f"HERE = {HERE!r}"))
-exec(open("G:/Game/Tools/building_meshes_plan.py", encoding="utf-8").read())   # mesh_ref, class_ref, transform_text
+exec(open("G:/Game/Tools/archiv-altes-ash/building_meshes_plan.py", encoding="utf-8").read())   # mesh_ref, class_ref, transform_text
 exec(open("G:/Game/Tools/hausteile_plan.py", encoding="utf-8").read())
 TAG = "ASH apply_hausteile"
 if unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor():

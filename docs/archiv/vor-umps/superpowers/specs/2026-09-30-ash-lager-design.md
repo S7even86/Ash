@@ -40,10 +40,10 @@ Anlass:
 3. **Einsortieren (Claude per Skript, sonst Nutzer), erst vor der Migration:** Die Wurzelordner des Packs im Lager-Editor nach `/Game/Vendor/<Pack>/` verschieben (Editor-Move, keine Dateikopie), danach „Fix Up Redirectors“ und Speichern. Keine `[CoreRedirects]` im Lager. Ordner ohne eindeutigen Pack-Namen im Lager (`Geometry`, `Lighting`, `Mannequin`, `MSPresets`, `Project`, `Rocks`, `SampleMap`, `StarterContent`, `ThirdPerson`, `ThirdPersonBP`, lose Dateien direkt in `/Game/`) werden erst zugeordnet, wenn ein zu migrierendes Asset davon abhängt. Das zeigt die Abhängigkeitsliste aus Schritt 4.
 4. **Aussuchen (gemeinsam):** Die benötigten Assets festlegen. Beim Wolf sind das Skeletal Mesh, Skelett, Physics Asset, Animationen und Materialien. Claude listet die Abhängigkeiten per Skript auf. Alles, was außerhalb von `/Game/Vendor/<Pack>/` liegt, wird vor dem Migrieren geklärt.
 5. **Migrieren (Ash geschlossen):** Ausgewählte Assets → Migrate → Ziel `G:\Game\Ash\Content`. Abhängigkeiten kommen automatisch mit.
-6. **Prüfen (Claude):** `Tools/check_vendor_migration.py` in Ash (§6).
+6. **Prüfen (Claude):** `Tools/archiv-altes-ash/check_vendor_migration.py` in Ash (§6).
 7. **Eintragen (Claude):** eine Zeile in `docs/reference/vendor-migrationen.md` (§7).
 
-## 6. Prüfskript `Tools/check_vendor_migration.py`
+## 6. Prüfskript `Tools/archiv-altes-ash/check_vendor_migration.py`
 
 Läuft im Ash-Editor, Parameter = Pack-Ordner. Ausgabe endet mit `MIGRATION CHECK PASSED` oder `MIGRATION CHECK FAILED`.
 

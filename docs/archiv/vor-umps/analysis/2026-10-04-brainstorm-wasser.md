@@ -21,8 +21,8 @@ Bausteine (Volume, Schwimm-Ausdauer, Trinken/Füllen, Nässe, Angelplätze), Sta
 
 ## Gutachten Ansatz C (Prüf-Agent, 04.10.): FREIGABE MIT AUFLAGEN
 1. **Ein Blueprint kann nicht von PhysicsVolume erben** (`ABrush` ist NotBlueprintable, Projekt hat kein C++-Modul; auch ESRPG nutzt ein natives PhysicsVolume). Varianten: **C1** natives PhysicsVolume + Daten als Tags; **C2** `BP_AshWaterVolume` als Actor-BP mit Box (Daten, Trinken, Wasserfläche) plus je ein natives PhysicsVolume, vom Werkzeug gepaart und vom Prüfskript 1:1 erzwungen. Entscheidung S7even offen.
-2. Volumes nur im Editor per `spawn_actor_from_class(unreal.PhysicsVolume)` + Scale erzeugen (Muster `Tools/setup_new_valley_basics.py:42-45`), nicht zur Laufzeit.
-3. Flusslinie aus der sichtbaren Spline lesen (`get_water_spline()`, `get_river_width_at_spline_input_key`; Muster `Tools/place_reeds.py:110-116`, `setup_valley_river.py`), nicht aus `river_points.json` (bis 6 m Abweichung).
+2. Volumes nur im Editor per `spawn_actor_from_class(unreal.PhysicsVolume)` + Scale erzeugen (Muster `Tools/archiv-altes-ash/setup_new_valley_basics.py:42-45`), nicht zur Laufzeit.
+3. Flusslinie aus der sichtbaren Spline lesen (`get_water_spline()`, `get_river_width_at_spline_input_key`; Muster `Tools/archiv-altes-ash/place_reeds.py:110-116`, `setup_valley_river.py`), nicht aus `river_points.json` (bis 6 m Abweichung).
 4. Geometrie: Segmente ≤ 20 m, ≥ 3 m Überlappung, Breite ≤ sichtbare Wasserbreite (20 m), Boxen ums Gefälle neigen, gleiche Priority; Lücken schalten auf Falling. Schwimmen beginnt bei ca. 0,9 m Wassertiefe (Kapselmitte im Volume).
 5. ESRPG braucht zusätzlich eine **Fläche vom Objekttyp „Water“** (Sauerstoff/BreathPoint-Trace, Splash, Wasser-Schritte); das Volume allein liefert nur Schwimmen. Teich `Ash_Teich` ist schon `BP_WaterPlane`, am Fluss fehlt die Fläche. Unterwasser-Optik = eigenes PostProcessVolume.
 6. World Partition: `is_spatially_loaded=False`. Fluss 2.923 m → ca. 150 Volumes bei 20 m. Kosten gering, Volumes replizieren nicht.

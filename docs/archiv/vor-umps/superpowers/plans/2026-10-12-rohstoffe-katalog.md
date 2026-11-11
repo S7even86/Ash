@@ -10,7 +10,7 @@ Stoff/Tuch, Harz/Pech, Federn, Salz, Sand/Kalk, Münzen. (Kupfer, Stahl, Fell, L
 ## Schritte
 1. **Kandidaten sammeln** (ohne Editor): `Tools/rohstoffe/suche.py` – Dateinamen in Ash+Lager (12 806 Meshes), Titel der Fab-Bibliothek (704 Pakete),
    Quixel/Megascans-Pakete. Ergebnis `Tools/rohstoffe/treffer.json`. Die Treffer sind verrauscht (z. B. „ore“ in „store“) → von Hand je Gegenstand auf 6–10 prüfen.
-2. **Bilder rendern** (Editor, kein Play, kein Speichern): `Tools/capture_candidates.py` auf eigener Bühne außerhalb der Karte, je Kandidat ein Bild
+2. **Bilder rendern** (Editor, kein Play, kein Speichern): `Tools/archiv-altes-ash/capture_candidates.py` auf eigener Bühne außerhalb der Karte, je Kandidat ein Bild
    in fester Belichtung. Ash-Kandidaten im offenen Ash-Editor; Lager-Kandidaten im Lager-Editor (nur einer der beiden Editoren gleichzeitig,
    Speicherlage!). Fab-Pakete ohne Mesh im Projekt: Galeriebild des Pakets aus der Fab-Bibliothek (Vorschau-URL).
 3. **Kontaktbögen** je Gegenstand (Nummern, Paket, Lizenz); ich sichte und wähle die besten 3–5.

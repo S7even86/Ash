@@ -161,7 +161,7 @@ Inventar/Hotbar/Ausrüstung (Gewicht + Slots, kein Volumen) · Crafting mit Stat
 
 ### 4.5 Datenfluss
 - ESRPG-Tabellen (`DT_Items`, `DT_Blueprints`, `DT_CraftingLists`, `DT_Skills`, `DT_Abilities`, `DT_Dialogues`, `DT_DialogueReplies`, `DT_Quests`, `DT_SpawnSettings`, `DT_StanceCameraSettings`, `DT_Attributes`) + neue `DT_Ash*` (`Temperature`, `Weather`, `CombatTuning`, `Skills`, `ItemExt`, `GameplayTags`). Primary Data Assets für wenige, reiche Objekte: `DA_AshRegion`, `DA_AshSeal`, `DA_AshRace`, `DA_AshGeneral`.
-- Quelle im Repo: `Tools/ash_tables/*.csv|json` (Export `Tools/export_tables.py`, Import per Python/MCP `DataTableTools.set_rows`); vor jedem Commit zurück exportieren.
+- Quelle im Repo: `Tools/ash_tables/*.csv|json` (Export `Tools/archiv-altes-ash/export_tables.py`, Import per Python/MCP `DataTableTools.set_rows`); vor jedem Commit zurück exportieren.
 - Gameplay-Tags: `Ash.Region.*`, `Ash.Seal.*`, `Ash.Skill.*`, `Ash.Faction.*`, `Ash.Story.*`, `Ash.Weather.*`, `Ash.Creature.*`.
 
 ### 4.6 Fehlerbehandlung und Logging

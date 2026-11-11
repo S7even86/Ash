@@ -17,8 +17,8 @@
   Tod/Grab, Bauen/Speichern, Reihenfolge).
 - Bauplan-Entwurf ESRPG ablösen Stufe 1+2: `docs/archiv/vor-umps/superpowers/plans/2026-10-10-esrpg-abloesen-stufe1-2.md`.
 - Wochen-Checklisten 6/7/8/9/13 und die Fassung-2-Warteschlange mit Abschluss-Vermerk.
-- Prüfrunden-Werkzeuge: `Tools/pruefrunde.sh` (alle Testgelände-Prüfungen, Fortsetzen mit `AB=`), `Tools/pruefrunde_kurz.py`
-  (Zusammenfassung), `Tools/editor_neustart.ps1`, `Tools/load_testgelaende.py`, `Tools/anzeige_wach.ps1`.
+- Prüfrunden-Werkzeuge: `Tools/archiv-altes-ash/pruefrunde.sh` (alle Testgelände-Prüfungen, Fortsetzen mit `AB=`), `Tools/archiv-altes-ash/pruefrunde_kurz.py`
+  (Zusammenfassung), `Tools/archiv-altes-ash/editor_neustart.ps1`, `Tools/load_testgelaende.py`, `Tools/archiv-altes-ash/anzeige_wach.ps1`.
 - Neue Prüfungen (noch nicht gelaufen): `check_hammer_klick.py` (Hammer-Menü per Klick), `check_kiste_folge.py` (Kiste nach Werkbank,
   Lagerfeuer, Herstellen von Hand, Ring).
 

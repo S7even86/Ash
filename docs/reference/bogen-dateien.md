@@ -45,11 +45,11 @@ Ordner **`Content/Ash/Characters/Animations/Bewegung/`**
 
 - **`Content/Ash/Systems/Combat/AC_AshBogen`** – Bogen-Logik des Spielers (Zustand, Spannen, Schuss, Abbruch), Bauteil „AshBogen“ an
   `BP_AshPlayerCharacter`. Haken in der Figur: `AshBogenSpannen` (vor `TryChargeInteraction`), `AshBogenOhnePreset` (vor
-  `FindStanceInteractionsPreset`); `AshBogenDrehen` (Drehung + Tempo) liegt jetzt in `Tools/add_bogen.mjs` (Schritt `drehen`).
+  `FindStanceInteractionsPreset`); `AshBogenDrehen` (Drehung + Tempo) liegt jetzt in `Tools/archiv-altes-ash/add_bogen.mjs` (Schritt `drehen`).
 - **`Content/Ash/Items/Arrow/BP_AshPfeil`** – Pfeil des Spielers (Kind von `BP_AshArrowProjectile`), Funktion `AshAbschiessen`.
 - Montagen-Zeilen `Ash_Bogen_Spannen`, `Ash_Bogen_Schuss_St`, `Ash_Bogen_Schuss_Cr` mit den markenfreien Kopien
   `A_Ash_BowMocap_Draw`, `A_Ash_BowMocap_Shoot` (und `A_Ash_BowMocap_Shoot_Crouch`).
-- `ABP_AshFigur`: Bein-Weichen (Variable `AshBogenBeine`), geduckt zielen mit `AO_Ash_BowMocap_Crouch`, `AshBogenUpdate` in `Tools/add_bogen.mjs` (Schritt `abp`).
+- `ABP_AshFigur`: Bein-Weichen (Variable `AshBogenBeine`), geduckt zielen mit `AO_Ash_BowMocap_Crouch`, `AshBogenUpdate` in `Tools/archiv-altes-ash/add_bogen.mjs` (Schritt `abp`).
 - **72 weitere Kopien** in `MH/Bogen` für Runde 2 (`bogen_setup.py umrechnen2`): `Bow_Melee01`, `Bow_Melee02..05_Light/_Hard`,
   `Bow_St/Cr_Dodge_B/L/R`, `Bow_St_Hit_Ligjt_*`, `Bow_St_Hit_Hard_*`, `Bow_Cr_Hit_*`, `Bow_St/Cr_Death_*`, `Bow_St/Cr_Stun_*`,
   `Bow_St/Cr_Idle_Turn90L/90R/180`, `Bow_St/Cr_Turn_Linear_90L/R`, `Bow_St_Jump_Idle/Walk/Run`, `Bow_St_to_Cr`, `Bow_Cr_to_St`,

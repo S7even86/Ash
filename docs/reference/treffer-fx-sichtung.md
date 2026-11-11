@@ -1,8 +1,8 @@
 # Treffer-Effekte – Vergleichskarte (15.10.)
 
 Karte im **Lager**: `/Game/Sichtung/L_Sichtung_6_TrefferFX`. Viewport auf **Echtzeit** (Strg+R), dann
-`Tools/sichtung_fx_wiederholen.py` starten (Claude) – alle Effekte spielen alle 2 s neu. Je Paket ein Feld, Reihen nach Material.
-Wähle per Nummer (z. B. „T3 für Blut, T41 für Stein“). Bau: `Tools/sichtung_treffer_fx.py`.
+`Tools/archiv-altes-ash/sichtung_fx_wiederholen.py` starten (Claude) – alle Effekte spielen alle 2 s neu. Je Paket ein Feld, Reihen nach Material.
+Wähle per Nummer (z. B. „T3 für Blut, T41 für Stein“). Bau: `Tools/archiv-altes-ash/sichtung_treffer_fx.py`.
 
 | Nr. | Paket | Reihe | Effekt |
 |---|---|---|---|

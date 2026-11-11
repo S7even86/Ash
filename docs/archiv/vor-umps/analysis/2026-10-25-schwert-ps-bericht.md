@@ -6,7 +6,7 @@ Handtest: [tests/2026-10-25-schwert-ps-handtest.md](../tests/2026-10-25-schwert-
 ## Gebaut
 - **Aufgabe 1 (Paket):** schon erledigt vom Chat „Kampfsteuerung Nahkampf“ (Commit d23b6681e): Combat Master liegt im Lager und in Ash unter
   `Vendor/CombatMasterAnimBundle`, Migrationsprüfung grün. Offen: die Lager-Figuren HS1/HS2/PS mit Play prüfen (Lager war zu).
-- **Aufgabe 2 (Test-Figur):** Satz 19 „Powerful Sword“ in `Tools/anim_testsaetze.py` (Tempo fest 150/350/750, Schritt ungestaucht).
+- **Aufgabe 2 (Test-Figur):** Satz 19 „Powerful Sword“ in `Tools/archiv-altes-ash/anim_testsaetze.py` (Tempo fest 150/350/750, Schritt ungestaucht).
   Der Satz nutzt jetzt den Spiel-Bewegungsraum, BCD V3 (Satz 1) bekommt einen eigenen. `add_animtest.mjs figur`: `SatzSetzen` setzt
   das Satz-Tempo auch in `AshSchwertTempo*`.
 - **Aufgabe 3 (Steuergefühl):** neue Funktion `BP_AshPlayerCharacter.AshSchwertSteuer` (`add_kampf.mjs schwert_steuer`), Aufruf am Ende

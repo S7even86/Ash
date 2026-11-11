@@ -104,7 +104,7 @@ Neue Stationen sind Kinder von `BP_Crafting_Master` mit eigener Tabelle `DT_Craf
 | Gegenstands-Klassen mit `AshMesh` an Kindklassen | `Tools/setup_item_bps.py` (`SubobjectDataSubsystem.add_new_subobject`) | Eltern auf UMPS-Klassen |
 | Hausteil-Klassen, Modell, Kollision, Andockpunkte | `Tools/setup_hausteile.py`, Prüfung `Tools/check_hausteile.py` | `ELTERN`, `KLASSEN` in `hausteile_plan.py` auf UMPS-Teile |
 | Hausteil-Gegenstände, Rezepte, Rückgabe-Daten | `Tools/gen_build_items.py` | Ausgabe auf UMPS-Felder |
-| Abhängigkeiten ohne Editor, Umzug, Prüfung | `Tools/lager_deps_offline.py`, `Tools/lager_migrate.py`, `Tools/check_vendor_migration.py` | Ziel `H:/ASH` |
+| Abhängigkeiten ohne Editor, Umzug, Prüfung | `Tools/archiv-altes-ash/lager_deps_offline.py`, `Tools/archiv-altes-ash/lager_migrate.py`, `Tools/archiv-altes-ash/check_vendor_migration.py` | Ziel `H:/ASH` |
 | Umfang und Liste | `Tools/ash_tables/u3_umfang.py` | – |
 
 Neu ist nur `umrechnen.py`. Es liest die Ash-Tabellen und schreibt die Ash-Zeilen für `DT_ItemData` und die Rezept-Tabellen. Die Umbenennung alt → neu steht als Liste darin, die Selbstprüfung arbeitet mit `assert` (`--pruefen`).

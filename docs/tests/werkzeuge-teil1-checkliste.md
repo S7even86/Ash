@@ -1,6 +1,6 @@
 # Testlauf Werkzeuge Teil 1 – Beil, Spitzhacke, Messer
 
-Klick-Seite: „Ash Testlauf Werkzeuge“ (Quelle `docs/tests/seiten/ash-testlauf-werkzeuge.html`, gebaut mit `Tools/build_werkzeug_testpage.py`). Karte L_AshTests_V2.
+Klick-Seite: „Ash Testlauf Werkzeuge“ (Quelle `docs/tests/seiten/ash-testlauf-werkzeuge.html`, gebaut mit `Tools/archiv-altes-ash/build_werkzeug_testpage.py`). Karte L_AshTests_V2.
 
 ## Griff und Tragen (alle Stufen Stein bis Stahl)
 
@@ -61,4 +61,4 @@ Klick-Seite: „Ash Testlauf Werkzeuge“ (Quelle `docs/tests/seiten/ash-testlau
 
 ## Automatische Prüfungen (alle PASSED 16.10.)
 
-`Tools/check_gasp_bewegung.py` Teile werkzeug_mess_bew, werkzeug_hieb_bew, werkzeug_hoehe_bew, werkzeug_fremd_bew, werkzeug_gegner_bew, werkzeug_halten_bew, hacke_halten_bew, werkzeug_wechsel_bew, hacke_haltung_bew, werkzeug_fx_bew, werkzeug_ziehen_bew, haeuten_bew, messer_stich_bew; Rückfall faust_kombo_bew, kombo_bew, halter_belegung_bew, halter_doppelt_bew, halter_rechts_bew; `Tools/werkzeug_setup.py pruefen`, `Tools/bewegung_setup.py halterung_pruefen`.
+`Tools/archiv-altes-ash/check_gasp_bewegung.py` Teile werkzeug_mess_bew, werkzeug_hieb_bew, werkzeug_hoehe_bew, werkzeug_fremd_bew, werkzeug_gegner_bew, werkzeug_halten_bew, hacke_halten_bew, werkzeug_wechsel_bew, hacke_haltung_bew, werkzeug_fx_bew, werkzeug_ziehen_bew, haeuten_bew, messer_stich_bew; Rückfall faust_kombo_bew, kombo_bew, halter_belegung_bew, halter_doppelt_bew, halter_rechts_bew; `Tools/archiv-altes-ash/werkzeug_setup.py pruefen`, `Tools/bewegung_setup.py halterung_pruefen`.

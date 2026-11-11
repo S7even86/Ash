@@ -1,6 +1,6 @@
 # Leistung – Messung im Testgelände (09.10.2026, Abend)
 
-Auftrag S7even: „versuche leistungstechnisch zu optimieren“. Gemessen mit `Tools/probe_perf.py` (Play im Editor auf L_AshTests,
+Auftrag S7even: „versuche leistungstechnisch zu optimieren“. Gemessen mit `Tools/archiv-altes-ash/probe_perf.py` (Play im Editor auf L_AshTests,
 Editor im Vordergrund, ohne Bildbremse: `t.MaxFPS 0`, `r.VSync 0`; 10 s nach 8 s Einschwingen; Bildzeit aus der Spielzeit je Bild).
 Editor-Fenster 3440 × 1392 (Ultrabreit), RTX 5080. Versuche über `Ash/Saved/probe_perf_cmds.txt` (eine Zeile, `;` getrennt); jeder
 Lauf setzt vorher alle Versuchswerte zurück.

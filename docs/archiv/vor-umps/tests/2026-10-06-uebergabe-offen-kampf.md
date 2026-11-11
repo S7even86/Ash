@@ -27,7 +27,7 @@ Von P6 an das Fenster „Offen“. Alles ist lokal committet, **nichts gepusht**
 
 ## Kleinigkeiten, ohne S7even machbar (Ash-Editor nötig)
 
-- ESRPG-Rennen: Wird ein Ziel in den ersten 0,1 s nach dem Controller-Start gesetzt, fehlt es im Blackboard. Der Bandit läuft dann mit, greift aber nie an. Abhilfe in `Tools/add_bandit.mjs`: nach `RunAI` das Ziel erneut ins Blackboard schreiben. Im Spiel selten.
+- ESRPG-Rennen: Wird ein Ziel in den ersten 0,1 s nach dem Controller-Start gesetzt, fehlt es im Blackboard. Der Bandit läuft dann mit, greift aber nie an. Abhilfe in `Tools/archiv-altes-ash/add_bandit.mjs`: nach `RunAI` das Ziel erneut ins Blackboard schreiben. Im Spiel selten.
 - Weitere Prüfskripte (`Tools/check_*.py`) auf die Spielzeit-Uhr umstellen, wie in `check_bandits.py` und `check_combat.py` (`tick`: `GetTimeSeconds` des Servers statt Slate-dt). Bei 3–15 Bildern/s messen sie sonst falsch.
 - Aufgeschoben aus der Durchsicht: Ansturm-Treffer ohne Sichtprüfung; `StopAnimMontage` beim Fliehen nur auf dem Server; Übungs-Angreifer flieht nach ca. 3750 Schaden.
 
@@ -42,7 +42,7 @@ Von P6 an das Fenster „Offen“. Alles ist lokal committet, **nichts gepusht**
   - `check_first_person.py` ASH-FPCHECK
   - `check_uebungsplatz.py` ASH-UEBUNGCHECK
 - Logik neu einspielen, jeweils Skript, dann Setup:
-  - `node Tools/add_bandit.mjs` + `Tools/setup_bandits.py`
+  - `node Tools/archiv-altes-ash/add_bandit.mjs` + `Tools/archiv-altes-ash/setup_bandits.py`
   - `add_dodge.mjs` / `add_lockon.mjs` + `setup_combat.py`
   - `add_fp_holdpose.mjs` + `setup_fp_holdpose.py`
   - Aufrufe mit `MSYS_NO_PATHCONV=1`; Python über `Tools/ue_remote.py`.

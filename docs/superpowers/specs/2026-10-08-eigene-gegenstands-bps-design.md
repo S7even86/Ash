@@ -5,7 +5,7 @@
 **Grundlagen:** Entscheidung `docs/decisions/0009-esrpg-abbau.md` (ESRPG eingefroren), Vorbild S7evens altes Projekt
 `G:/UE_Share/AS_Studios_Survival/AS_Studios_Survival_5_2` (Ultimate Survival Pack: je Gegenstand ein eigener BP, Tabelle zeigt
 nur auf die Klasse), Erfahrung Bogen 07.10. (`Tools/setup_hand_classes.py`), Asset-Leiter Stufe 1 (`Tools/ash_tables/ash_meshes.csv`,
-`Tools/building_meshes_plan.py`).
+`Tools/archiv-altes-ash/building_meshes_plan.py`).
 
 ## 1. Ziel
 
@@ -84,7 +84,7 @@ alternativ erlaubt, die Modell-Spalte zu befüllen, wenn sie nur die Vorschau sp
 
 ## 7. Werkzeuge
 
-- Modell-Spalten in `Tools/ash_tables/ash_meshes.csv` und `Tools/building_meshes_plan.py` werden für die 19 Gegenstände stillgelegt
+- Modell-Spalten in `Tools/ash_tables/ash_meshes.csv` und `Tools/archiv-altes-ash/building_meshes_plan.py` werden für die 19 Gegenstände stillgelegt
   (Bodenmodell `drop` in `ash_meshes.csv` bleibt).
 - `apply_meshes.py`, `apply_building_meshes.py`, `setup_hand_classes.py` schreiben nichts mehr in diese BPs.
 - `render_icons.py`, `check_icons.py`, `check_building_meshes.py` holen das Modell aus dem BP.

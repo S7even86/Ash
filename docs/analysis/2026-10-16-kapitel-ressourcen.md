@@ -37,7 +37,7 @@ Beim Start des Kapitels: erst diese Datei, dann Fragen an S7even einzeln (Ablauf
 - Übersicht mit Kurzurteilen, Launcher-Liste, Lücken: `docs/archiv/vor-umps/analysis/2026-10-16-ressourcen-sichtung.md`
 - Nummern + Nanite/LOD/Dreiecke: `docs/reference/ressourcen-sichtung-karten.md`
 - Recherche: `docs/reference/ressourcen-sichtung-fab.md` (Fab/Cosmos), `docs/reference/ressourcen-sichtung-platte.md` (Platten/Lager)
-- Bau-Werkzeug: `Tools/lager_ressourcen_karte.py <holz|stein>` + `Tools/ressourcen_sichtung_packs.json` (Lager geschlossen, ohne Grafik)
+- Bau-Werkzeug: `Tools/lager_ressourcen_karte.py <holz|stein>` + `Tools/archiv-altes-ash/ressourcen_sichtung_packs.json` (Lager geschlossen, ohne Grafik)
 
 **S7even zu tun:** Nummern nennen (gut/weg/Frage); Launcher-Pakete holen (Old Mine, African Slate Quarry, Nordic Coast, Iceland, European
 Black Alder, Black Cherry Broken Trunks, Norway Maple, Chopped Wood, Dead Pine) – danach Reihen ergänzen.
@@ -104,7 +104,7 @@ Foliage-Typen auf die neuen Modelle stellen (Tal-Neubau), eigene Buchen-Beutezei
 
 **Offene Frage an S7even (Handtest 5.3):** Reste (Holz/Äste am Boden) verrotten heute nach 1800 s = 30 **echten** Minuten; die Vorgabe sagt
 **Entschieden (S7even 16.10. abends): 30 echte Minuten** (so gebaut, `VerrottReste` 1800 s). Wert:
-`VerrottReste` in `Tools/baum_setup.py` (`NACHWACHS_VORGABEN`), dann `werte` + `speichern`.
+`VerrottReste` in `Tools/archiv-altes-ash/baum_setup.py` (`NACHWACHS_VORGABEN`), dann `werte` + `speichern`.
 
 **Als Nächstes:** Teil **Stein/Erz** (Spitzhacke: Staub, Funken bei Erz, Risse/Zerfallen; Sichtung Stein/Erz §3), danach Teil **Kadaver**
 (Fell weg nach dem Häuten, Verrotten).

@@ -52,7 +52,7 @@ Behälter füllen (Trinkschlauch 3, Tonkrug 5, Glasflasche 8 Schlucke; Crafting 
 
 ## Automatische Prüfungen (Claude, 04.10.)
 
-Aufruf aller Teile: `Tools/check_water_all.sh` · einzeln: `Tools/run_check.sh "Tools/check_water.py <Teil>" ASH-WATERCHECK`
+Aufruf aller Teile: `Tools/archiv-altes-ash/check_water_all.sh` · einzeln: `Tools/run_check.sh "Tools/archiv-altes-ash/check_water.py <Teil>" ASH-WATERCHECK`
 
 | Teil | Inhalt | Ergebnis |
 |---|---|---|
@@ -71,7 +71,7 @@ Aufruf aller Teile: `Tools/check_water_all.sh` · einzeln: `Tools/run_check.sh "
 | `sprung` | Sprung aus 4 m: Kopf taucht höchstens 80 cm ein (gemessen 38 cm, vorher 138 cm) | PASSED |
 | `unterwasser` | Kamera unter Wasser: Bild-Effekt und Ton an, Farbe/Sichtweite von der Wasserfläche, je Spielfenster getrennt | PASSED |
 | `tal_naht`, `tal_ufer`, `tal_koop`, `tal_fluss`, `tal_luft`, `tal_teich` | Fluss: Nähte zwischen den 147 Abschnitten, Ufer, Mitspieler, ganzer Fluss, Luft, Teich (Waten) | PASSED |
-| `Tools/check_water_volumes.py` | jedes Paar (Volume + Fläche) liegt deckungsgleich am Wasserspiegel | PASSED |
+| `Tools/archiv-altes-ash/check_water_volumes.py` | jedes Paar (Volume + Fläche) liegt deckungsgleich am Wasserspiegel | PASSED |
 | Regression | `check_temperature.py`, `check_survival.py`, `check_combat.py` | PASSED |
 
 ## Bewusst offen

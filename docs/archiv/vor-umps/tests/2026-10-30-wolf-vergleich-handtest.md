@@ -1,6 +1,6 @@
 # Handtest: Wolf-Vergleich
 
-Karte im Lager: `/Game/Sichtung/L_Sichtung_19_Wolf` (Bau `Tools/wolf_vergleich.py`). Seite mit Bildern und Urteilen: `tests/seiten/wolf-vergleich-handtest.html`.
+Karte im Lager: `/Game/Sichtung/L_Sichtung_19_Wolf` (Bau `Tools/archiv-altes-ash/wolf_vergleich.py`). Seite mit Bildern und Urteilen: `tests/seiten/wolf-vergleich-handtest.html`.
 Wölfe in den Spalten: AnimX ohne Fell, AnimX mit Fell, Forest / Animal Variety (der Wolf in Ash), ROG Creatures. Urteile: passt / falsch / später.
 
 Bei allen Punkten: Karte öffnen, mit Alt+S simulieren, in der genannten Reihe die vier Wölfe vergleichen.

@@ -13,8 +13,8 @@ Paket-ABP wird zu `ABP_AshBewegung` (liest die Ash-Figur statt der Demo-Figur, p
 ESRPG-Montagen (Angriff, Block, Ausweichen), Tod, Blick-Versatz und Ich-Sicht bleiben im Körper-ABP unverändert.
 
 **Tech Stack:** UE 5.8 Editor-Python (`Tools/ue_remote.py`), Unreal MCP/Blueprint-DSL (`http://127.0.0.1:8000/mcp`, Muster
-`Tools/gasp_bewegung.mjs`), IK Retargeter (`IKRetargetBatchOperation.duplicate_and_retarget`, Muster `Tools/create_retarget.py` /
-`Tools/retarget_anims.py`), Play-Prüfungen `Tools/run_check.sh` + `Tools/check_gasp_bewegung.py`.
+`Tools/archiv-altes-ash/gasp_bewegung.mjs`), IK Retargeter (`IKRetargetBatchOperation.duplicate_and_retarget`, Muster `Tools/archiv-altes-ash/create_retarget.py` /
+`Tools/archiv-altes-ash/retarget_anims.py`), Play-Prüfungen `Tools/run_check.sh` + `Tools/archiv-altes-ash/check_gasp_bewegung.py`.
 
 **Spec:** Kein eigenes Spec-Dokument. Grundlage sind die Entscheidungen von S7even vom 12.10. (Chat Animationen):
 Paketwahl in `docs/reference/fab-bewegungspakete-2026-10-12.md`, Kurswechsel in `docs/analysis/2026-10-11-animations-kapitel-stand.md` §8,
@@ -52,8 +52,8 @@ Demo-Karte „fühlt sich gut an, Kamera gut“, Weg 2 „unabhängiger, kein zw
 |---|---|
 | Lager `/Game/Vendor/SimpleSurvivalAnimationPack` → Ash `Content/Vendor/SimpleSurvivalAnimationPack` | Original (Task 1) |
 | Create `Tools/bewegung_setup.py` | Teile `vendor_pruefen`, `umrechner`, `probe`, `alles`, `ducken`, `schritte`, `tempo` (Python, Ash) |
-| Create `Tools/bewegung_abp.mjs` | Teile `bewegung` (EventGraph `ABP_AshBewegung`), `ducken_weiche`, `einbau` (Körper-ABP), `puppe_raus` (DSL) |
-| Modify `Tools/check_gasp_bewegung.py` | Teile `*_bew` (ohne Puppe), neuer Teil `ducken_bew` |
+| Create `Tools/archiv-altes-ash/bewegung_abp.mjs` | Teile `bewegung` (EventGraph `ABP_AshBewegung`), `ducken_weiche`, `einbau` (Körper-ABP), `puppe_raus` (DSL) |
+| Modify `Tools/archiv-altes-ash/check_gasp_bewegung.py` | Teile `*_bew` (ohne Puppe), neuer Teil `ducken_bew` |
 | Create `docs/reference/bewegung-einbau.md` | Aufbau, Wiederherstellung, Grenzen (ersetzt `gasp-einbau.md` als Ist-Stand) |
 | Ash `/Game/Ash/Characters/Animations/Bewegung/` | `IK_AshManny`, `RTG_AshManny_To_MH`, `ABP_AshBewegung`, `BS_AshDucken_BH/1H/2H` |
 | Ash `/Game/Ash/Characters/Animations/Bewegung/MH/` | 681 Sequenzen + 15 Blend Spaces + `ABP_SimpleSurvivalAnim_MH` (umgerechnet) |
@@ -349,7 +349,7 @@ git add Tools/bewegung_setup.py Ash/Content/Ash/Characters/Animations/Bewegung &
 
 ### Task 4: `ABP_AshBewegung` – Paket-Logik liest die Ash-Figur, plus Ducken
 
-**Files:** Modify `Tools/bewegung_setup.py` (Teile `ducken`, `abp_pruefen`), Create `Tools/bewegung_abp.mjs` (Teile `bewegung`, `ducken_weiche`)
+**Files:** Modify `Tools/bewegung_setup.py` (Teile `ducken`, `abp_pruefen`), Create `Tools/archiv-altes-ash/bewegung_abp.mjs` (Teile `bewegung`, `ducken_weiche`)
 
 **Interfaces:**
 - Consumes: `MH/ABP_SimpleSurvivalAnim_MH`, `MH/AS_*_Crouch*_MH`.
@@ -429,7 +429,7 @@ if PART == "ducken":
 ```
 Run → Expected: drei Zeilen mit je 19 Proben.
 
-- [ ] **Step 4: EventGraph umschreiben (DSL, Teil `bewegung` in `Tools/bewegung_abp.mjs`)**
+- [ ] **Step 4: EventGraph umschreiben (DSL, Teil `bewegung` in `Tools/archiv-altes-ash/bewegung_abp.mjs`)**
 
 Kopf von `bewegung_abp.mjs` = Kopf von `gasp_bewegung.mjs` (Zeilen 1–23: `rpc`, `call`, `info`, `pin`, `idx`, `link`).
 ```js
@@ -489,7 +489,7 @@ Blend-Zeiten per Python `export_text`/`import_text` (Muster `gasp_abp_props.py`)
 - [ ] **Step 6: Prüfung erneut**
 
 ```bash
-node Tools/bewegung_abp.mjs bewegung && node Tools/bewegung_abp.mjs ducken_weiche
+node Tools/archiv-altes-ash/bewegung_abp.mjs bewegung && node Tools/archiv-altes-ash/bewegung_abp.mjs ducken_weiche
 python Tools/ue_remote.py "G:/Game/Tools/bewegung_setup.py abp_pruefen" --project Ash --timeout 120
 ```
 Expected: `abp_pruefen OK`, Kompilier-Protokoll ohne Fehler.
@@ -497,14 +497,14 @@ Expected: `abp_pruefen OK`, Kompilier-Protokoll ohne Fehler.
 - [ ] **Step 7: Commit**
 
 ```bash
-git add Tools/bewegung_setup.py Tools/bewegung_abp.mjs Ash/Content/Ash/Characters/Animations/Bewegung && git commit -m "Eigene Bewegung Task 4: ABP_AshBewegung liest die Ash-Figur, Ducken"
+git add Tools/bewegung_setup.py Tools/archiv-altes-ash/bewegung_abp.mjs Ash/Content/Ash/Characters/Animations/Bewegung && git commit -m "Eigene Bewegung Task 4: ABP_AshBewegung liest die Ash-Figur, Ducken"
 ```
 
 ---
 
 ### Task 5: Einbau in den Körper, GASP-Puppe raus
 
-**Files:** Modify `Tools/bewegung_abp.mjs` (Teile `haltung`, `einbau`, `puppe_raus`), `Tools/check_gasp_bewegung.py`,
+**Files:** Modify `Tools/archiv-altes-ash/bewegung_abp.mjs` (Teile `haltung`, `einbau`, `puppe_raus`), `Tools/archiv-altes-ash/check_gasp_bewegung.py`,
 Ash `ABP_AshPlayer_MH`, `BP_AshPlayerCharacter`
 
 **Interfaces:**
@@ -542,7 +542,7 @@ if PART == "haltung_bew":   # Bogen: ESRPG-Arme, Beine Paket (Review Focus 1)
 ```
 Die übrigen Teile (`kampf`, `wasser_neu`, `souls`, `schritte`, `tod`, `koop`, `laufen`) bekommen `_bew` dazu: in den bestehenden
 `if PART in (...)`/`==`-Zeilen jeweils `"<teil>_bew"` ergänzen.
-Run: `Tools/run_check.sh "Tools/check_gasp_bewegung.py ducken_bew" ASH-GASPBEW` → Expected: FAILED (`GASP-Puppe noch an der Figur`).
+Run: `Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py ducken_bew" ASH-GASPBEW` → Expected: FAILED (`GASP-Puppe noch an der Figur`).
 
 - [ ] **Step 2: Haltungs-Werte lesen**
 
@@ -587,16 +587,16 @@ ungenutzt stehen (Ruling: Löschen erst beim GASP-Abbau). Kompilieren beider BPs
 - [ ] **Step 6: Prüfungen** (≤5 am Stück bei Monitor aus)
 
 ```bash
-Tools/run_check.sh "Tools/check_gasp_bewegung.py ducken_bew" ASH-GASPBEW
-Tools/run_check.sh "Tools/check_gasp_bewegung.py laufen_bew" ASH-GASPBEW
-Tools/run_check.sh "Tools/check_gasp_bewegung.py haltung_bew" ASH-GASPBEW
-Tools/run_check.sh "Tools/check_gasp_bewegung.py kampf_bew" ASH-GASPBEW
-Tools/run_check.sh "Tools/check_gasp_bewegung.py wasser_neu_bew" ASH-GASPBEW
+Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py ducken_bew" ASH-GASPBEW
+Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py laufen_bew" ASH-GASPBEW
+Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py haltung_bew" ASH-GASPBEW
+Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py kampf_bew" ASH-GASPBEW
+Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py wasser_neu_bew" ASH-GASPBEW
 ```
 dann
 ```bash
-Tools/run_check.sh "Tools/check_gasp_bewegung.py souls_bew" ASH-GASPBEW
-Tools/run_check.sh "Tools/check_gasp_bewegung.py tod_bew" ASH-GASPBEW
+Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py souls_bew" ASH-GASPBEW
+Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py tod_bew" ASH-GASPBEW
 ```
 Expected: alle PASSED; `ducken_bew` Becken ≥15 cm tiefer; `laufen_bew` Fußhöhe schwingt ≥5 cm, Gier ~90°. `koop_bew` nur mit
 Monitor an (2 Fenster).
@@ -604,7 +604,7 @@ Monitor an (2 Fenster).
 - [ ] **Step 7: Commit**
 
 ```bash
-git add Tools/bewegung_abp.mjs Tools/check_gasp_bewegung.py Ash/Content/Ash/Characters && git commit -m "Eigene Bewegung Task 5: Körper nutzt ABP_AshBewegung, GASP-Puppe entfernt"
+git add Tools/archiv-altes-ash/bewegung_abp.mjs Tools/archiv-altes-ash/check_gasp_bewegung.py Ash/Content/Ash/Characters && git commit -m "Eigene Bewegung Task 5: Körper nutzt ABP_AshBewegung, GASP-Puppe entfernt"
 ```
 
 ---
@@ -616,7 +616,7 @@ git add Tools/bewegung_abp.mjs Tools/check_gasp_bewegung.py Ash/Content/Ash/Char
 **Interfaces:** Consumes: `MH/AS_*_{Walk,Jog,Run,Crouch,Crouch_Slow}_*_Seq_MH`; ESRPG-Marke
 `/Game/EasySurvivalRPG/Blueprints/AnimNotifyes/BP_Notify_Footstep` (Felder `FootSocket`, `FootstepType`, `PlaySounds`, `SpawnEffects`).
 
-- [ ] **Step 1: Prüfung zuerst**: `Tools/run_check.sh "Tools/check_gasp_bewegung.py schritte_bew" ASH-GASPBEW` → Expected: FAILED
+- [ ] **Step 1: Prüfung zuerst**: `Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py schritte_bew" ASH-GASPBEW` → Expected: FAILED
   (`keine Fußschritte`), weil die Paket-Animationen keine Marken haben.
 - [ ] **Step 2: Teil `schritte`**: Werte `FootSocket` links/rechts aus einer Jess-Animation lesen
   (`Retargeted/A_Jess_Walk_Fwd_MH` o. ä., erste zwei `BP_Notify_Footstep`-Marken). Für jede Sequenz: Fußballen-Höhe `ball_l`/`ball_r`
@@ -643,7 +643,7 @@ Drehrate 500, Sprung 700, Luftsteuerung 0,35, Schwerkraft 1,75; Kamera-Arm 300, 
   1500, Bremsen 2000, Reibung 8, Sprung 700, Luftsteuerung 0,35, Schwerkraft 1,75. Kamera: `DefaultCameraLength` 300,
   `DefaultCameraOffset` (0,0,0), `DefaultCameraLag` aus. Drehrate bleibt 540 aus `AshGASPMove` (nahe an 500).
 - [ ] **Step 3**: `tempo pruefen` → PASSED; `python Tools/ue_remote.py "G:/Game/Tools/check_first_person.py"` (Ich-Sicht-Wechsel nutzt
-  die Standardwerte) → PASSED; `Tools/run_check.sh "Tools/check_gasp_bewegung.py laufen_bew" ASH-GASPBEW` → PASSED.
+  die Standardwerte) → PASSED; `Tools/run_check.sh "Tools/archiv-altes-ash/check_gasp_bewegung.py laufen_bew" ASH-GASPBEW` → PASSED.
 - [ ] **Step 4: Commit** `Eigene Bewegung Task 7: Tempo und Kamera wie Demo-Karte`
 
 **Risiko für den Review:** Wolf (Paket 7d) jagt mit seiner Geschwindigkeit; Rennen 800 kann ihm davonlaufen → im Handtest prüfen,

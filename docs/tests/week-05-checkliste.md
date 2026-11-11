@@ -65,11 +65,11 @@ Beim Schließen des Editors immer **„Don't Save“** wählen (einige ESRPG-Blu
 ## Befunde (29.09.)
 
 1. **Tal zum Testen unübersichtlich** (S7even) → eigene Testkarte `/Game/Ash/Dev/Maps/L_AshTests` mit allen Objekten in Reihen und Schildern (`Tools/create_test_map.py`).
-2. **Lagerfeuer unsichtbar** → ESRPG-Bauteile holen Modell und Werte aus `DT_BuildingObjects` über `BuildingObjectHandle`; beim Aufstellen im Editor fehlte die Zeile (Werkbank/Mörser hatten zufällig ein Ersatzmodell). Behoben auf der Testkarte und im Tal (`Tools/fix_placed_buildings.py`).
+2. **Lagerfeuer unsichtbar** → ESRPG-Bauteile holen Modell und Werte aus `DT_BuildingObjects` über `BuildingObjectHandle`; beim Aufstellen im Editor fehlte die Zeile (Werkbank/Mörser hatten zufällig ein Ersatzmodell). Behoben auf der Testkarte und im Tal (`Tools/archiv-altes-ash/fix_placed_buildings.py`).
 3. **Lagerfeuer: kein Herstellen-Knopf** → kein Fehler: ESRPG schaltet Herstellen am Lagerfeuer nur frei, solange es brennt (`OnTurnedOn → SetCraftingEnabled`). Anleitung ergänzt.
 4. **Isolation nicht im Charakterfenster** → das ESRPG-Fenster zeigt eine feste Attributliste; der Tooltip zeigt Ausrüstungswerte allgemein (mit Namen aus `DT_Attributes`). Summe aller Teile: Anzeige in Paket 6 (Temperatur-HUD).
 5. **Schlafrolle nicht setzbar** → vom ESRPG-Bett geerbt: `PlacedOnLandscape = False` (Bett nur auf Fundament). `BP_AshBedroll` jetzt im Gelände und auf Fundamenten setzbar.
 6. **Schlafrolle clippt ins Gelände** → flacher Teppich 3,8 × 2,2 m lag immer waagerecht. Bau-Zeile `Ash_Bedroll`: mit dem Gelände neigen (`RotateByNormal`), 3 cm höher, auf ca. 1 × 2 m verkleinert. S7even: „passt“.
-7. **Holz fiel durch Steinböden (Woche 2)** → `Tools/fix_vendor_collision.py`: 237 MGE-Meshes auf Complex-as-Simple. Messung `Tools/check_floor_collision.py`: einfache Kollision (wie Physik) trifft 19 von 20 geprüften Bodenplatten; die eine ohne Treffer liegt in 4,3 m Höhe schräg verbaut.
+7. **Holz fiel durch Steinböden (Woche 2)** → `Tools/archiv-altes-ash/fix_vendor_collision.py`: 237 MGE-Meshes auf Complex-as-Simple. Messung `Tools/archiv-altes-ash/check_floor_collision.py`: einfache Kollision (wie Physik) trifft 19 von 20 geprüften Bodenplatten; die eine ohne Treffer liegt in 4,3 m Höhe schräg verbaut.
 
 Alle 30 Punkte bestanden. Beim direkten Play bekommen jetzt beide Spieler die Fackel (Startausrüstung `Ash_Start` an allen Figuren).

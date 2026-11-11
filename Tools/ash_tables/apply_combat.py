@@ -1,7 +1,7 @@
 # Paket 7a (Kampf), Ausdauer: Im Attribut-Satz des Spielers (DT_AttributesPresets, Zeile Character_Player_Base) die
 # Erholung EasyRPG.Attributes.Base.EnergyRegeneration von 1 auf 0. Grund: ESRPG hat zwei Erholungen – diese (Base.UpdateStates)
 # läuft immer, nur BaseEnergyRestoration am Spieler pausiert nach einem Verbrauch. Mit beiden wäre die Spec-Pause von 1 s
-# wirkungslos. Die Erholung übernimmt BaseEnergyRestoration (Tools/setup_combat.py). KI-Sätze bleiben unverändert.
+# wirkungslos. Die Erholung übernimmt BaseEnergyRestoration (Tools/archiv-altes-ash/setup_combat.py). KI-Sätze bleiben unverändert.
 # Über CSV; vor dem Speichern wird geprüft, dass alle anderen Zeilen unverändert sind. Änderung → docs/esrpg-changes.md.
 # Aufruf: Tools/ue_remote.py G:/Game/Tools/ash_tables/apply_combat.py   (Editor offen, kein Play)
 import csv

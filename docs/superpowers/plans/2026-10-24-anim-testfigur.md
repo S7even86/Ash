@@ -20,7 +20,7 @@ je ein Satz pro Paket und dazu mehrere gemischte Sätze.
   einer eigenen Tabelle `DT_AshAnimTest` mit Zeilennamen der Form `<Satz>_<Rolle>`, nicht in DT_AshAnimations_Player.
   Je Satz gibt es einen Bewegungsraum `BS_AnimTest_<Satz>`.
 - **Test-Figur.** `BP_AshAnimTestFigur` ist ein Kind von BP_AshPlayerCharacter. Sie hält alle Sätze als flache Listen.
-  Das Werkzeug `Tools/anim_testsaetze.py` schreibt diese Listen. Beim Wechsel kopiert die Figur die Werte ihres Satzes
+  Das Werkzeug `Tools/archiv-altes-ash/anim_testsaetze.py` schreibt diese Listen. Beim Wechsel kopiert die Figur die Werte ihres Satzes
   in ihr eigenes AC_AshKampf: Zeilen, ZeilenOben, WeiterVon, WeiterBis, Abbruch, Block- und Haltungs-Schleife. Ebenso
   in ihr eigenes AC_AshHolster: Zieh- und Wegsteck-Clip mit Griffzeit. Außerdem setzt sie den Bewegungsraum in der
   Animations-Logik und den Versatz des Schwerts in der Hand.
@@ -36,9 +36,9 @@ greift die Hand deshalb ins Leere.
 ## Aufgaben
 1. Pakete umziehen: Kubold SnS, Quaternius, Open World Locomotion, Flexible Combat (ganz), Free Anims Mix,
    jeweils per robocopy ohne Karten. Prüfung: `check_vendor_migration`. Eintrag in vendor-migrationen.md und lager-lizenzen.md.
-2. Rollen je Paket wählen: Liste in `Tools/anim_testsaetze.py` (SAETZE), Mischungen ebenda.
+2. Rollen je Paket wählen: Liste in `Tools/archiv-altes-ash/anim_testsaetze.py` (SAETZE), Mischungen ebenda.
 3. Umrechnen, Tabelle, Marken, Bewegungsraum und Werte je Satz: `anim_testsaetze.py bauen`. Prüfung: `anim_testsaetze.py pruefen`.
-4. Test-Figur, Tasten und Anzeige bauen (`Tools/add_animtest.mjs`), dazu die Variable in der Animations-Logik.
+4. Test-Figur, Tasten und Anzeige bauen (`Tools/archiv-altes-ash/add_animtest.mjs`), dazu die Variable in der Animations-Logik.
 5. Test-Ecke auf L_AshTests mit Schild und Startpunkt.
 6. Im Spiel prüfen: Bildserie je Satz (Stehen, Laufen, Hieb).
 7. Unterlagen: Anleitung §51, STAND, Handtest-Liste.

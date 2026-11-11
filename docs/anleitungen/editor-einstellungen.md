@@ -68,7 +68,7 @@ Wasserfläche im Level anklicken (im Testbecken: `AshWater_Test`), im Details-Fe
 | `UnderwaterVisibility` | Sichtweite in Metern. In dieser Entfernung ist fast nichts mehr zu erkennen, bei einem Drittel davon schon gut die Hälfte. Kleiner = trüber. | 10 (von dir gesetzt) |
 | `UnderwaterDarkPerMeter` | Abdunkeln je Meter Tauchtiefe der Kamera. 0,1 = in 3 m Tiefe 30 % dunkler. 0 = kein Abdunkeln. | 0,12 |
 
-**Vorgabe im Werkzeug:** Startwerte je Wassertyp stehen in `Tools/water_presets.py`.
+**Vorgabe im Werkzeug:** Startwerte je Wassertyp stehen in `Tools/archiv-altes-ash/water_presets.py`.
 
 | Wassertyp | Farbe (R / G / B) | Sichtweite | Abdunkeln je m |
 |---|---|---|---|
@@ -91,7 +91,7 @@ Nach dem Ändern **Compile** und **Save**. (Am Bauteil „AshWater“ in der Spi
 | `UnderwaterMaxDark` | Obergrenze fürs Abdunkeln in großer Tiefe. 0,8 = nie dunkler als 20 % Helligkeit. | 0,8 |
 | `UnderwaterSurfaceMargin` | Ab wie vielen cm **über** dem glatten Wasserspiegel der Effekt schon einsetzt. Gleicht die Wellen der sichtbaren Fläche aus: Siehst du knapp unter der Oberfläche kurz ungefärbt ins Wasser, Wert erhöhen; setzt der Effekt schon über Wasser ein, Wert senken. Alternativ die Wellen kleiner stellen (`Wave_Height` im Oberflächen-Material, Abschnitt 2). | 25 |
 
-**Vorgabe im Werkzeug:** `Tools/setup_water.py` (Abschnitt `DEFAULTS`) setzt diese drei Werte bei jedem Lauf zurück.
+**Vorgabe im Werkzeug:** `Tools/archiv-altes-ash/setup_water.py` (Abschnitt `DEFAULTS`) setzt diese drei Werte bei jedem Lauf zurück.
 
 Der dumpfe Ton unter Wasser ist das Bauteil **AshUnderwaterSound** in `BP_AshPlayerCharacter` (Content › Ash › Characters › Player; links in der Bauteil-Liste anklicken, Lautstärke: `Volume Multiplier`).
 
@@ -115,7 +115,7 @@ Gilt für einfache Wasserflächen nach ESRPG-Muster (Testbecken: Actor `AshWater
 Fertige ESRPG-Varianten: `MI_Water`, `MI_Water_Aqua`, `MI_Water_Cave`.
 
 - Oberflächenfarbe und Unterwasser-Farbe (Abschnitt 1) sind getrennt – für ein stimmiges Bild beide ähnlich einstellen.
-- **Testbecken:** Seit du es am 05.10. von Hand umgebaut hast, baut Claude es nicht mehr neu auf (das Aufbau-Skript ist gelöscht). Auf `L_AshTests_V2` liegt es in Hof 8 Wasser. Kleine Nachstellungen macht `Tools/adjust_water_test.py`, ohne Material oder Lage anzufassen.
+- **Testbecken:** Seit du es am 05.10. von Hand umgebaut hast, baut Claude es nicht mehr neu auf (das Aufbau-Skript ist gelöscht). Auf `L_AshTests_V2` liegt es in Hof 8 Wasser. Kleine Nachstellungen macht `Tools/archiv-altes-ash/adjust_water_test.py`, ohne Material oder Lage anzufassen.
 - Seen auf der Brushify-Karte (Brushify-Wassermaterial) und der Fluss (Water-Plugin) haben andere Regler; der Abschnitt
   wird ergänzt, sobald dort Wasser steht.
 
@@ -124,15 +124,15 @@ Fertige ESRPG-Varianten: `MI_Water`, `MI_Water_Aqua`, `MI_Water_Cave`.
 | Was | Wo | Regler | Wert |
 |---|---|---|---|
 | Eintauchtiefe beim Sprung | `AC_AshWater` › Class Defaults › Ash › Tuning | `EntryMaxSinkSpeed` – höchste Sinkgeschwindigkeit beim Eintauchen in cm/s. Größer = tieferes Eintauchen. | 150 |
-| Schwimmlage (Höhe der Figur im Wasser) | Wert `SWIM_SINK` in `Tools/adjust_water_test.py` (Testbecken, ohne Neuaufbau) und `Tools/build_water_volumes.py` (Fluss/Teich, Neuaufbau) | cm, die das unsichtbare Schwimm-Volume unter dem Wasserspiegel endet. Größer = Figur liegt tiefer. Von Hand: `AshWater_Test_PV` in der Höhe verschieben (Oberkante = Spiegel minus Wert). | 12 |
-| Luft beim Tauchen | nur über Claude: `DIVE_AIR_SECONDS` in `Tools/setup_water.py` | Sekunden bis die Luft leer ist | 45 |
+| Schwimmlage (Höhe der Figur im Wasser) | Wert `SWIM_SINK` in `Tools/archiv-altes-ash/adjust_water_test.py` (Testbecken, ohne Neuaufbau) und `Tools/archiv-altes-ash/build_water_volumes.py` (Fluss/Teich, Neuaufbau) | cm, die das unsichtbare Schwimm-Volume unter dem Wasserspiegel endet. Größer = Figur liegt tiefer. Von Hand: `AshWater_Test_PV` in der Höhe verschieben (Oberkante = Spiegel minus Wert). | 12 |
+| Luft beim Tauchen | nur über Claude: `DIVE_AIR_SECONDS` in `Tools/archiv-altes-ash/setup_water.py` | Sekunden bis die Luft leer ist | 45 |
 | Ausdauer beim Schwimmen | `AC_AshWater` › Class Defaults › Ash › Tuning | `SwimStaminaPerSecond` (normal; 1,25 = rund 80 s Schwimmen), `FastSwimStaminaPerSecond` (schnell, mit Shift) | 1,25 / 6 |
 | Trinken | ebenda | `DrinkThirst` (Durst je Schluck), `DrinkSeconds` (Sperre danach), `HoldToFill` (E halten bis Krug füllen) | 25 / 2 s / 0,5 s |
 | Nässe und Trocknen | ebenda | `WadeWetnessMax` (Nässe beim Waten), `DrySeconds` (trocken an der Luft), `DrySecondsAtFire` (am Feuer) | 50 / 360 s / 60 s |
 
 **Zum Testen:** im Spiel Konsole `ke * SetSeasonIndex 3` stellt den Winter ein (0 Frühling, 1 Sommer, 2 Herbst, 3 Winter; Wasser im Winter 3 °C).
 
-**Vorgabe im Werkzeug:** Alle Werte in `AC_AshWater` setzt `Tools/setup_water.py` bei jedem Lauf zurück – Wunschwerte bitte Claude nennen.
+**Vorgabe im Werkzeug:** Alle Werte in `AC_AshWater` setzt `Tools/archiv-altes-ash/setup_water.py` bei jedem Lauf zurück – Wunschwerte bitte Claude nennen.
 
 ## 4. Testbecken und Test-Kisten (Karte L_AshTests_V2)
 
@@ -164,7 +164,7 @@ Häuser und Lager erscheinen erst, wenn ein Bereich geladen ist.
 | Nordmarke | Deine Würfel `Cube2..4` (das „N“) stehen am Nordrand, 300 m hoch. | – |
 | Sonnenbahn | Blueprint `BP_AshDVS` (Content › Ash › Systems › Weather) › Class Defaults › `NorthOffset`. Dreht die ganze Sonnenbahn um so viele Grad. Gilt für alle Karten. | −49,02 (Aufgang Osten, mittags Süden, Untergang Westen) |
 
-Prüfung: `Tools/check_sun_path.py` (Claude).
+Prüfung: `Tools/archiv-altes-ash/check_sun_path.py` (Claude).
 
 ## 7. Markierungen für Claude (Notes)
 
@@ -173,7 +173,7 @@ So zeigst du Claude, wo etwas hin soll:
 1. **Place Actors** › Suchfeld `Note` › an die Stelle ziehen.
 2. Umbenennen (F2), z. B. `POI_Banditenlager`, `POI_Fluss_Ende`, `POI_See1`.
 3. In den Details im Feld **Text** beschreiben, was dort hin soll (optional, hilft aber).
-4. Speichern (Strg+S) und Claude Bescheid sagen. Claude liest alle Notes mit `Tools/read_map_notes.py` aus.
+4. Speichern (Strg+S) und Claude Bescheid sagen. Claude liest alle Notes mit `Tools/archiv-altes-ash/read_map_notes.py` aus.
 
 Flächen oder Wege: mehrere Notes (`POI_Feld_Ecke1` … oder `POI_Fluss_1`, `_2` …).
 
@@ -201,19 +201,19 @@ graben ihr Bett selbst in die Landschaft (eigene Landschafts-Ebene „Water“).
 Die Uferlinie sind die weißen Punkte (geschlossener Ring).
 
 **Wenn Wasser im Spiel als Wand neben dem Ufer steht:** Das Gelände hat eine Änderung nicht übernommen. Claude rechnet dann die
-Landschaft neu und speichert sie (Teil von `Tools/build_valley_water.py`).
+Landschaft neu und speichert sie (Teil von `Tools/archiv-altes-ash/build_valley_water.py`).
 
 **Bett gräbt sich nach Punkt-Änderung nicht neu?** Das Water-Plugin rechnet nur neu, wenn sich am Fluss eine Eigenschaft ändert.
 Abhilfe: Details › Terrain › `Affects Landscape` einmal aus- und wieder einschalten.
 
-**Nur einen Abschnitt tiefer legen** (ohne Neubau, Seen bleiben wie sie sind): `Tools/lower_river_section.py <von_m> <bis_m> <Meter>`
+**Nur einen Abschnitt tiefer legen** (ohne Neubau, Seen bleiben wie sie sind): `Tools/archiv-altes-ash/lower_river_section.py <von_m> <bis_m> <Meter>`
 senkt die Fluss-Punkte in diesem Abschnitt (Meter entlang des Flusses), gräbt das Bett neu und speichert nur, was es geändert hat.
 Mit `0` Metern gräbt es nur neu. 05.10. nachts: 520–660 m um 1,2 m, 639 m um weitere 1,0 m (Damm-Hinweise).
 **Damm-Hinweis** der Prüfung `check_valley_river.py` = Land 6–15 m neben dem Ufer liegt tiefer als der Spiegel, der Fluss läuft
 dort wie auf einem Wall. Kein Fehler (keine Wasserwand), nur Optik; heute noch 4 Stellen mit 0,4–1,0 m bei 490–680 m und am
 Ostufer von See 1.
 
-**Vorgabe im Werkzeug:** `Tools/build_valley_water.py` baut Fluss und Seen komplett neu (Verlauf aus deinen Notes, Gefälle,
+**Vorgabe im Werkzeug:** `Tools/archiv-altes-ash/build_valley_water.py` baut Fluss und Seen komplett neu (Verlauf aus deinen Notes, Gefälle,
 Breite 12 → 20 m, Tiefe 1,4 → 2,4 m, Seen aus den Mulden im Gelände). Von Hand gezogene Punkte gehen dabei verloren –
 Änderungen am Verlauf besser per Notes beschreiben. Danach immer Schwimmbereiche (Abschnitt 9) und Kartenbild (Abschnitt 11)
 neu bauen lassen.
@@ -224,7 +224,7 @@ Unsichtbare Bereiche `AshWater_Fluss_###` (382 Stück, an Kurven und Stromschnel
 (10-m-Streifen) im Outliner › Ash/Wasser. Je Bereich: Fläche (Trinken, Unterwasser-Bild, Wassertyp) und `…_PV` (Schwimmen).
 
 - Unterwasser-Aussehen je Bereich wie in Abschnitt 1 (`UnderwaterTint` …). Flüsse haben Typ „Fluss“, Seen Typ „See“.
-- **Vorgabe im Werkzeug:** `Tools/build_water_volumes.py /Game/Ash/World/Maps/L_AshValley` setzt alle neu, sobald sich Fluss
+- **Vorgabe im Werkzeug:** `Tools/archiv-altes-ash/build_water_volumes.py /Game/Ash/World/Maps/L_AshValley` setzt alle neu, sobald sich Fluss
   oder Seen ändern (sonst passen sie nicht mehr). Prüfungen: `check_water_volumes.py`, `check_valley_swim.py`.
 - **Speichern der Werkzeuge:** Claudes Werkzeuge speichern nur, was sie selbst geändert haben. Deine ungespeicherten Änderungen
   bleiben offen – die speicherst du selbst (Strg+Umschalt+S).
@@ -256,10 +256,10 @@ Der **Verwalter** `Ash_Banditenlager_Verwalter` (Ash/Banditenlager/Verwalter) st
   Von dieser Seite erscheinen Banditen erst ~40 m vor dem Spieler. Größer stellen kostet Bildrate am Start (273 m entfernt).
 
 **Wo die Banditen stehen:** Ziel-Punkte (Target Point) `Bandit_Nah_1..7`, `Bandit_Bogen_1..4`, `Bandit_Anfuehrer` in den
-Unterordnern „Banditen“. Verschieben oder neue mit diesen Namensanfängen anlegen, dann Claude `Tools/place_bandit_camp.py`
+Unterordnern „Banditen“. Verschieben oder neue mit diesen Namensanfängen anlegen, dann Claude `Tools/archiv-altes-ash/place_bandit_camp.py`
 laufen lassen (übernimmt die Punkte in den Verwalter). Prüfung: `check_bandit_camp.py`.
 
-**Vorgabe im Werkzeug:** `Tools/build_valley_pois.py banditenlager,banditendorf,ruine` baut Lager und Ruine komplett neu (deine
+**Vorgabe im Werkzeug:** `Tools/archiv-altes-ash/build_valley_pois.py banditenlager,banditendorf,ruine` baut Lager und Ruine komplett neu (deine
 Handarbeit in diesen Ordnern ginge verloren) – nur auf ausdrücklichen Wunsch.
 
 ## 11. Karte und Minikarte
@@ -269,7 +269,7 @@ Die Karte zeigt nicht die echte Welt, sondern ein Foto des Tals von oben.
 - `Ash_Karte_Tal` (Ash/System, Kartenvolumen über das ganze Tal): `MapEnabledInVolume` / `MinimapEnabledInVolume` schalten Karte
   bzw. Minikarte in diesem Bereich an oder aus. `MapSprite` zeigt auf das Kartenbild.
 - `Ash_Kartenbild_Tal` (Ash/System) ist das Kartenbild. Es liegt flach 60 m unter dem Gelände (für Spieler unsichtbar) – nicht verschieben.
-- **Nach Änderungen an Gelände, Wasser oder großen Bauten:** Claude `Tools/build_valley_minimap.py` laufen lassen (fotografiert
+- **Nach Änderungen an Gelände, Wasser oder großen Bauten:** Claude `Tools/archiv-altes-ash/build_valley_minimap.py` laufen lassen (fotografiert
   das Tal neu, 12:30 Uhr, ohne Nebel). Prüfung: `check_valley_minimap.py`.
 
 ## 12. Licht, Belichtung, Nebel im Tal
@@ -284,7 +284,7 @@ Die Karte zeigt nicht die echte Welt, sondern ein Foto des Tals von oben.
 | Boden- und Morgennebel | `Ash_SkyDriver` › Ash › Tuning: `GroundFogDensity` (bei Nebel-Wetter), `MorningFogDensity` (morgens 5–11:30 Uhr, nicht jeden Tag), `MorningStart`/`MorningEnd` | Dichte der Nebelschicht am Boden | 0,8 / 0,25 / 5 / 11,5 |
 | Verbindung Himmel ↔ Nebel | `Ash_Sky_DVS` › `Custom Height Fog` muss auf `Ash_Hoehennebel` zeigen. Fehlt der Verweis, bleibt der Morgennebel vom Spielstart den ganzen Tag stehen (milchiges Bild). | – | Ash_Hoehennebel |
 
-**Vorgabe im Werkzeug:** `Tools/tune_brushify_atmosphere.py` setzt Nebelfarben und Belichtung.
+**Vorgabe im Werkzeug:** `Tools/archiv-altes-ash/tune_brushify_atmosphere.py` setzt Nebelfarben und Belichtung.
 
 ## 13. Streaming (was um den Spieler geladen wird)
 
@@ -294,7 +294,7 @@ Bisher lädt das Tal immer die ganze Karte. Einschalten geht nur von Hand:
 2. **Runtime Settings › Grids › Index 0 › Loading Range** = `50000` (500 m um jeden Spieler).
 3. Speichern.
 
-**Wichtig (geprüft 06.10. nachts, `Tools/check_valley_streaming.py`):** Der Haken „Enable Streaming“ ist an, aber das Testspiel
+**Wichtig (geprüft 06.10. nachts, `Tools/archiv-altes-ash/check_valley_streaming.py`):** Der Haken „Enable Streaming“ ist an, aber das Testspiel
 läuft als **Listen-Server** (der Host ist zugleich Server, auch mit 1 Spieler) – und ein Server lädt ohne **Server-Streaming** immer
 die ganze Karte. Mit Server-Streaming (nur für die Prüfung per Konsole `wp.Runtime.EnableServerStreaming 2` und
 `wp.Runtime.EnableServerStreamingOut 1`) lädt der Start 2.819 statt 4.111 Objekte, nichts weiter als 700 m, und am anderen Ende
@@ -306,7 +306,7 @@ ihren Stand verlieren. Bildrate mit 1 Spieler kaum anders (Start 59 → 60 fps);
 Immer geladen bleiben (Details › **Is Spatially Loaded** = aus): Landschaft (4 Teile), Fluss und Seen, Hintergrundberge, Himmel,
 Nebel, Schwimmbereiche, Lager-Verwalter, Kartenvolumen und -bild, Startpunkte. Soll ein neues Objekt von weitem sichtbar
 bleiben: dort den Haken bei `Is Spatially Loaded` entfernen. Fernmodelle (HLOD) kommen, wenn die Ressourcen feststehen.
-Werkzeug: `Tools/prepare_valley_streaming.py`.
+Werkzeug: `Tools/archiv-altes-ash/prepare_valley_streaming.py`.
 
 ## 14. Testen: Spielerzahl und Bildrate
 
@@ -328,17 +328,17 @@ Werkzeug: `Tools/prepare_valley_streaming.py`.
   | `check_valley_save.py` | Speichern/Laden: richtige Banditen-Zahl, Uhrzeit, nichts doppelt |
   | `check_valley_respawn.py` | Tod im Fluss und im Lager: Wiedereinstieg am Start, Lager schläft danach |
   | `check_valley_minimap.py`, `check_sun_path.py` | Kartenbild, Sonne geht im Osten auf |
-- **Wohin die Bildzeit geht (gemessen 05.10. nachts, 1 Spieler, Start, 13 Uhr, `Tools/profile_valley_frame.py` = Unreals
+- **Wohin die Bildzeit geht (gemessen 05.10. nachts, 1 Spieler, Start, 13 Uhr, `Tools/archiv-altes-ash/profile_valley_frame.py` = Unreals
   CSV-Profiler, Datei `Ash/Saved/Profiling/CSV/`):** Bild 18,5 ms (52 fps); Zeichen-Thread 18,5 ms (davon 9 ms Sichtbarkeit von
   130.000 Objekt-Instanzen), Grafikkarte 15,9 ms, Spiellogik 12 ms (davon 5,4 ms Oberfläche – im Editor zählt dessen eigene
   Oberfläche mit). Gegenproben (`brush_bench.py <Name> 13 <Befehl>`): halbe Auflösung 64 fps, ohne Hardware-Raytracing 53,
   ohne virtuelle Schatten ~57, ohne Volumennebel 51 – keine einzelne Grafik-Einstellung ist der Bremsklotz.
 - **Größter Einzelposten war die ESRPG-Kartenkamera** (`BP_MapRenderActor` › `MapSceneCapture`, rendert jedes Bild für die
   Minikarte). Seit 05.10. nachts zeichnet sie ohne Schatten/Lumen/Spiegelungen/Nachbearbeitung: 52 → 59 fps. Wieder einschalten:
-  Blueprint öffnen › Komponente `MapSceneCapture` › Details › Show Flags. Messen: `Tools/check_capture_cost.py`.
+  Blueprint öffnen › Komponente `MapSceneCapture` › Details › Show Flags. Messen: `Tools/archiv-altes-ash/check_capture_cost.py`.
 - **Nächste Hebel:** Streaming (Abschnitt 13) und Fernmodelle (HLOD) senken die 130.000 Instanzen; im fertigen Spiel fällt die
   Editor-Oberfläche weg.
-- **Testgelände (gemessen 09.10. abends, 1 Spieler, `Tools/probe_perf.py`):** 63 Bilder/s, die Grafikkarte begrenzt über die
+- **Testgelände (gemessen 09.10. abends, 1 Spieler, `Tools/archiv-altes-ash/probe_perf.py`):** 63 Bilder/s, die Grafikkarte begrenzt über die
   Bildfläche. Selbst ausprobieren im Spiel mit `~` (gilt bis Play endet):
 
   | Befehl | Wirkung | gemessen |
@@ -389,7 +389,7 @@ Das Fach rechts im Werkbank-Fenster ist unser eigenes Fenster-Bauteil **`Content
 | Wie viel die Reparatur kostet | `Content/Ash/Systems/Crafting/AC_AshProfessions` › Class Defaults › **Ash › Tuning › Repair Share** (0,5) | Anteil der Rezept-Zutaten für den fehlenden Haltbarkeits-Anteil; die Meldung nennt die Kosten, z. B. „Steinbeil repariert (2 Wood, 1 Sharp Stone, 1 Leinen).“ |
 
 Wichtig: Nach Änderungen im Widget **Compile** und **Save**, aber nicht während Play.
-Baut Claude das Fenster neu (`Tools/add_crafting.mjs`), setzt das Skript Titel, Knopf-Text, Breite und Abstand wieder auf
+Baut Claude das Fenster neu (`Tools/archiv-altes-ash/add_crafting.mjs`), setzt das Skript Titel, Knopf-Text, Breite und Abstand wieder auf
 die Werte oben – eigene Änderungen daran bitte Claude sagen, dann trägt es sie im Skript ein.
 
 
@@ -499,7 +499,7 @@ Bedrohungsradius (300) stehen im Angst-Baum. Für Wölfe, Hirsche, Plünderer je
 
 **Hammer-Menü (seit 10.10.):** Rechtsklick mit dem Hammer öffnet das Menü und lässt es offen, ein zweiter Rechtsklick schließt es
 (vorher nur offen, solange die Taste gehalten wurde). Geändert in ESRPG `BP_PlayerManagerComponent` (`TryHotbarSlotSubInteraction_Server`,
-`TryOpenMalletMenu_Client`) durch `Tools/fix_mallet_toggle.mjs`; zurück zum Halten: Sicherung aus `Ash/Saved/VendorBackup/2026-10-10-hammer/`
+`TryOpenMalletMenu_Client`) durch `Tools/archiv-altes-ash/fix_mallet_toggle.mjs`; zurück zum Halten: Sicherung aus `Ash/Saved/VendorBackup/2026-10-10-hammer/`
 zurückkopieren (Editor zu).
 
 ## 22. Crafting-Station einstellen
@@ -599,7 +599,7 @@ Eine neue Stufe schaltet Rezepte frei (Meldung im Spiel). Herstellen gibt nur Be
 | Was | Wo | Hinweis |
 |---|---|---|
 | Erfahrung bis zur nächsten Stufe | `Content/Ash/Systems/Crafting/AC_AshProfessions` › Class Defaults › **Level Thresholds** | Stufe 1 bis 5: 0, 100, 300, 700, 1500. Stufe 2 nach etwa 20 einfachen Aufträgen |
-| Erfahrung je Rezept, welcher Beruf, ab welcher Stufe, Start/Beruf/Fund | Claude sagen → `Tools/ash_tables/ash_recipe_info.csv` (gebaut von `Tools/build_recipe_info.py`) → `Tools/setup_crafting.py` | Start-Rezept 5, Beruf-Rezept 10 × Leiter-Stufe; gut × 1,5, meisterhaft × 2. Nicht in den Class Defaults von Hand ändern, das Skript überschreibt sie |
+| Erfahrung je Rezept, welcher Beruf, ab welcher Stufe, Start/Beruf/Fund | Claude sagen → `Tools/ash_tables/ash_recipe_info.csv` (gebaut von `Tools/archiv-altes-ash/build_recipe_info.py`) → `Tools/setup_crafting.py` | Start-Rezept 5, Beruf-Rezept 10 × Leiter-Stufe; gut × 1,5, meisterhaft × 2. Nicht in den Class Defaults von Hand ändern, das Skript überschreibt sie |
 | Wer die Erfahrung an einer Station bekommt | fest: wer den Auftrag gestartet hat (auch bei geschlossenem Fenster); beim Lagerfeuer/Ofen ohne Start-Knopf, wer das Fenster zuletzt offen hatte | |
 | Nachlernen | fest: 2 s und 10 s nach dem Erscheinen der Figur (Spielstart, Laden, Wiederbeleben) lernt jeder Spieler alle Rezepte bis zu seiner Stufe nach; ein Sprung über mehrere Stufen lernt alle dazwischen | heilt alte Spielstände, wenn Claude Rezepte einer Stufe ändert |
 
@@ -614,7 +614,7 @@ Berufsstufe herstellen, „meisterhaft“ nur mit einem gefundenen Bauplan.
 **Zum Testen:** im Spiel Konsole `ke * AshTestBeruf Holz 2` setzt den eigenen Beruf sofort auf eine Stufe und lernt alle
 Rezepte bis dahin (Berufe `Holz`, `Leder`, `Schmieden`; Stufe 1–5). Im Koop im Fenster des Gastgebers eingeben. Danach steht
 z. B. „Stein-Beil (gut)“ im Herstellen-Fenster. Zurücksetzen geht damit nicht (eine niedrigere Stufe vergisst keine Rezepte) –
-dafür Play neu starten. Prüfung: `Tools/run_check.sh Tools/check_test_beruf.py ASH-BERUFCHECK`.
+dafür Play neu starten. Prüfung: `Tools/run_check.sh Tools/archiv-altes-ash/check_test_beruf.py ASH-BERUFCHECK`.
 
 Welche Gegenstände Qualitätsstufen haben: `Tools/ash_tables/ash_quality.csv` (30 Werkzeuge, Waffen, Kleidung). Die Faktoren stehen in
 `Tools/ash_tables/apply_quality.py` (LEVELS); nach einer Änderung lässt Claude `apply_quality.py` laufen, dann entstehen alle
@@ -624,17 +624,17 @@ Qualitätszeilen neu. Reparatur an der Werkbank: Abschnitt 16.
 jeder Spieler sieht seine eigenen Werte, sie frischen sich alle 0,5 s auf. Sie öffnet nur ohne offenes ESRPG-Fenster (dort kommen
 Tasten der Figur nicht an). Fenster: `Content/Ash/UI/WBP_AshProfessions` (Designer: Titel `Title`, Namen `TxtName0–2`, Balken `Bar0–2`,
 Breite `PanelSize` › Width Override, Abstand zum Rand `Panel` › Slot › Offsets Left). Andere Taste: in `BP_AshPlayerCharacter` im
-Event Graph den Knoten „B“ durch eine andere Taste ersetzen (Claude sagen, damit `Tools/add_crafting.mjs` Abschnitt 7 mitzieht).
+Event Graph den Knoten „B“ durch eine andere Taste ersetzen (Claude sagen, damit `Tools/archiv-altes-ash/add_crafting.mjs` Abschnitt 7 mitzieht).
 
 
 ## 28. ESRPG-Voraussetzungen im Tal (geprüft 06.10., `Tools/check_valley_esrpg_setup.py`)
 
 | Punkt | Wo | Stand |
 |---|---|---|
-| **Bauen** | jeder Landschafts-Teil (`Landscape`, 4× `LandscapeStreamingProxy`) › Details: Actor **Tags** + `IsLandscape`, Collision › **Generate Overlap Events** an | **seit 06.10. gesetzt** (`Tools/fix_valley_landscape_build.py`, Prüfung `check_valley_build.py`); Testkarte `L_AshTests_V2` (`--map /Game/Ash/Dev/Maps/L_AshTests_V2`, Prüfung `check_building_meshes.py`). Neue Landschafts-Teile und neue Karten brauchen beides wieder – ohne Überlappungs-Ereignisse ist jedes Bauteil rot. Bett nur auf gebautem Boden (PlacedOnLandscape aus, ESRPG-Vorgabe). Ein Fundament wirklich setzen = Handtest |
+| **Bauen** | jeder Landschafts-Teil (`Landscape`, 4× `LandscapeStreamingProxy`) › Details: Actor **Tags** + `IsLandscape`, Collision › **Generate Overlap Events** an | **seit 06.10. gesetzt** (`Tools/archiv-altes-ash/fix_valley_landscape_build.py`, Prüfung `check_valley_build.py`); Testkarte `L_AshTests_V2` (`--map /Game/Ash/Dev/Maps/L_AshTests_V2`, Prüfung `check_building_meshes.py`). Neue Landschafts-Teile und neue Karten brauchen beides wieder – ohne Überlappungs-Ereignisse ist jedes Bauteil rot. Bett nur auf gebautem Boden (PlacedOnLandscape aus, ESRPG-Vorgabe). Ein Fundament wirklich setzen = Handtest |
 | Bauverbot | Actor `BP_BlockBuildingZone` (ESRPG) bzw. Trigger mit Tag `BlockBuildingZone` | noch keine (z. B. um Lager, Ruine) |
 | Fällbare Bäume / Sammelpflanzen | `FT_AshTree_*`, `FT_AshCollectable_*` | ok (nur-Server-Spawn an, nicht versteckbar, Bäume wie ESRPG `BlockAll`, Pflanzen `StaticFoliage`) |
-| Schritt-/Treffergeräusche | Landschafts-Ebenen (Grass, Forest, Mud, Snow …) › Layer Info › **Phys Material** mit Oberfläche Grass/Sand/Rock/Wood | seit 06.10.: Gras/Wald → `PM_Grass`, Wüste/Matsch/Pfützen/Schnee → `PM_Sand`; ungemalte (automatisch gefärbte) Flächen über das **Default Phys Material** jedes Landschafts-Teils → `PM_Grass` (`Tools/fix_valley_physmats.py`, Prüfung `check_valley_surfaces.py`: 120 Gras, 3 Sand von 123). Felsen/Klippen sind Meshes mit eigenem Material |
+| Schritt-/Treffergeräusche | Landschafts-Ebenen (Grass, Forest, Mud, Snow …) › Layer Info › **Phys Material** mit Oberfläche Grass/Sand/Rock/Wood | seit 06.10.: Gras/Wald → `PM_Grass`, Wüste/Matsch/Pfützen/Schnee → `PM_Sand`; ungemalte (automatisch gefärbte) Flächen über das **Default Phys Material** jedes Landschafts-Teils → `PM_Grass` (`Tools/archiv-altes-ash/fix_valley_physmats.py`, Prüfung `check_valley_surfaces.py`: 120 Gras, 3 Sand von 123). Felsen/Klippen sind Meshes mit eigenem Material |
 | Wasser für ESRPG | Fluss/Seen › Collision › Antwort auf `WaterTrace` | Fluss/Seen selbst ignorieren es – richtig so: die AshWater-Bereiche setzen beim Spielstart Objekttyp Water und antworten auf `WaterTrace` (geprüft 06.10.: Strahl trifft an Fluss und See 2). Fluss/Seen zusätzlich antworten lassen = jede Wasserfläche doppelt |
 
 ## 29. Schriften und UI-Pinsel (Interface)
@@ -655,7 +655,7 @@ Seit 07.10. (Interface Task 1). Alles liegt unter `Content/Ash/UI/Style` bzw. `C
 | Balken, Ringe, Karte | `M_AshBar` (`Fill`, `Color`, `Glow`), `M_AshRing` (`Fill`, `Color`, `Critical`), `M_AshMapParchment` (`MapRT`, `Parchment`) | Werte über Material-Instanzen; das Aussehen der Karte wird in Task 4 abgestimmt |
 | Testfenster | `Content/Ash/UI/Windows/WBP_AshStyleProbe` | im Designer ESRPG-Optik; in Play nach dem Knopf „Restyle“ Ash-Optik |
 
-**Pinsel neu zeichnen:** Claude ändert `Tools/render_ui_brushes.py` und lässt es laufen (schreibt nach `G:/AshLager/UI`), danach
+**Pinsel neu zeichnen:** Claude ändert `Tools/archiv-altes-ash/render_ui_brushes.py` und lässt es laufen (schreibt nach `G:/AshLager/UI`), danach
 `setup_ui_style.py`: es importiert jede PNG neu, die neuer ist als ihr Asset. Von Hand geht es auch: im Content Browser Rechtsklick
 auf die Textur › **Reimport**. Danach müssen in der Textur stehen: Texture Group **UI**, **sRGB** an, Mip Gen Settings
 **NoMipmaps**, Compression **UserInterface2D** (setzt das Skript selbst; `check_ui_style.py` prüft es).
@@ -716,7 +716,7 @@ Die alte Karte `L_AshTests` ist am 01.11. gelöscht. Die Testkarte ist `L_AshTes
 
 - Aufgehobenes ist weg, bis Play neu startet – jeder Start setzt die Karte zurück.
 - Beispiel: Tisch `Ash_Test_Tisch_Beispiel` (Fackel, Stein-Beil, Messer, Bogen, Stein-Spitzhacke). Auf `L_AshTests_V2` steht er nicht. Neu
-  aufstellen: `Tools/place_test_tisch.py` (setzt ihn an die alte Stelle x 7 m / y 30 m und speichert die Karte); Prüfung im Spiel: `Tools/run_check.sh Tools/check_test_tisch.py ASH-TISCHCHECK`.
+  aufstellen: `Tools/archiv-altes-ash/place_test_tisch.py` (setzt ihn an die alte Stelle x 7 m / y 30 m und speichert die Karte); Prüfung im Spiel: `Tools/run_check.sh Tools/archiv-altes-ash/check_test_tisch.py ASH-TISCHCHECK`.
 - Hinweis für Skripte: Die Höhe eines Gegenstands nach dem Modell messen, nicht nach den Actor-Grenzen – `BP_Item` hat eine
   unsichtbare Interaktionskugel von etwa 1,3 m.
 
@@ -773,7 +773,7 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   `RelativeTransform` bleiben leer bzw. neutral.
 - **Modell am Boden (fallengelassen):** `DT_Items` › `StaticMeshes` › Eintrag „Drop“.
 - **Neuer Gegenstand mit eigenem Blueprint:** Claude Bescheid geben. Er trägt ihn in `Tools/item_bps_plan.py` ein und legt ihn mit
-  `Tools/setup_item_bps.py <Name>` an. Prüfen kann man das mit `Tools/check_item_bps.py`.
+  `Tools/setup_item_bps.py <Name>` an. Prüfen kann man das mit `Tools/archiv-altes-ash/check_item_bps.py`.
 
 ## 35. Waffen und Pfeil: wo stelle ich was ein? (Paket 7c, 10.10.)
 
@@ -792,27 +792,27 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   `BreakChanceWorld` (Wand/Boden/Baum, 0,10), `BreakChanceCharacter` (Figur, 0,25), `StuckLifetime` (steckende Pfeile, 600 s).
   Bruchstücke: `BP_AshArrowBroken` → Class Defaults → *Initial Life Span* (30 s).
 - **Pfeil-Modell:** `/Game/Ash/Items/Arrow/SM_AshArrow` (gedrehte Kopie des Brushify-Pfeils, Spitze nach vorn). Im Flug:
-  `DT_Projectiles` Zeile `Ammo_Bow_Arrow` (setzt `Tools/setup_arrow.py`), am Boden: `ash_meshes.csv` Zeile `Ammo_Arrow`, auf der Sehne:
+  `DT_Projectiles` Zeile `Ammo_Bow_Arrow` (setzt `Tools/archiv-altes-ash/setup_arrow.py`), am Boden: `ash_meshes.csv` Zeile `Ammo_Arrow`, auf der Sehne:
   `BP_AshBow` Bauteil **Arrow**. Neues Modell: Claude `make_arrow_meshes.py --force` laufen lassen.
 - **Pfeil auf der Sehne ausrichten:** `/Game/Ash/Items/BP_AshBow` öffnen → links **Components** → **Arrow** → rechts **Details → Transform**:
   Location (X = entlang des Pfeils), Rotation, Scale (z. B. X 0,9 = kürzer); Vorschau im Reiter **Viewport**, dann Compile + Save.
   Ziel: hinteres Ende an der Sehne, Schaft auf der Bogenhand. Claudes Skripte setzen dort nur das Modell, Lage/Drehung bleiben deine.
 - **Banditen-Beute:** `Tools/ash_tables/ash_loot_slice.csv`, Format `Zeile:Chance:Min-Max[:Haltbarkeit von-bis]` (z. B.
-  `Weapon_Sword:0.3:1-1:23-69` = 30 %, beschädigt 23–69), dann `apply_loot.py`. Welche Liste eine Rolle nutzt: `Tools/setup_bandits.py`
+  `Weapon_Sword:0.3:1-1:23-69` = 30 %, beschädigt 23–69), dann `apply_loot.py`. Welche Liste eine Rolle nutzt: `Tools/archiv-altes-ash/setup_bandits.py`
   (`ROLES[…]["loot"]`). Beutesack-Modell: ESRPG `BP_LootContainer`, Bauteil **Mesh** (Jutesack).
 - **Reparatur-Kosten:** Werkbank-Regel aus Crafting Stufe 1: je Zutat aufgerundet Rezept-Menge × 0,5 × fehlender Anteil der Haltbarkeit
   (`AC_AshProfessions` → `RepairShare`).
 
 ## 36. Wolf: wo stelle ich was ein? (Paket 7d, 10.10.)
 
-- **Leben:** `/Game/Ash/Characters/Enemies/DT_AshEnemyAttributes`, Zeile `Ash_Wolf` (`MaxHealth` 80; setzt `Tools/setup_bandits.py`).
+- **Leben:** `/Game/Ash/Characters/Enemies/DT_AshEnemyAttributes`, Zeile `Ash_Wolf` (`MaxHealth` 80; setzt `Tools/archiv-altes-ash/setup_bandits.py`).
 - **Laufen, Abstände:** Blueprint `/Game/Ash/Characters/Enemies/BP_AshEnemy_Wolf` → Class Defaults: `WalkSpeed` 200, `RunSpeed` 500,
   `AggressionDistance` (ab hier greift er an, 30 m), `ChasingDistance` (so weit verfolgt er, 40 m), `CanAttack` muss an sein.
-  Claude setzt sie mit `Tools/create_wolf.py` (Liste `BASE_VALUES`) – dort ändern, sonst überschreibt der nächste Lauf deine Werte.
+  Claude setzt sie mit `Tools/archiv-altes-ash/create_wolf.py` (Liste `BASE_VALUES`) – dort ändern, sonst überschreibt der nächste Lauf deine Werte.
 - **Biss, Rudel, Flucht, Kadaver:** Bauteil `/Game/Ash/Systems/Combat/AC_AshWolf` → Class Defaults, Kategorie *Ash|Wolf*:
   `BiteDamage` 20, `BiteCooldown` 3 s (je Wolf), `PackBiteGap` 0,8 s (zwischen zwei Wölfen), `BiteRange` 190 cm, `BiteHitDelay` 0,35 s
   (Zeit zum Blocken/Rollen), `HitReactCooldown` 1,5 s, `RingRadius` 170 cm und `RingSpin` 12 °/s (Einkreisen), `FleeBelowHealth` 0,25,
-  `CarcassDelay` 2,17 s. Dauerhaft: `Tools/create_wolf.py` (Liste `AW_VALUES`).
+  `CarcassDelay` 2,17 s. Dauerhaft: `Tools/archiv-altes-ash/create_wolf.py` (Liste `AW_VALUES`).
 - **Revier (wie viele, wann, wo):** auf der Karte das Revier-Objekt anklicken (`BP_AshWolfDen`, auf dem Testgelände `Wolfsrevier_Feld`
   und `Wolfsrevier_Raum`) → Details, Kategorie *Ash|Wolf*: `PackMin`/`PackMax` (Rudelgröße), `PackSpots` (Startplätze relativ zum
   Revier; so viele Plätze, so viele Wölfe höchstens), `ActiveFromHour`/`ActiveToHour` (21–5), `ActivateRadius` 45 m (Spieler so nah →
@@ -822,8 +822,8 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   beim Wolfsfeld. Das Aufstell-Skript ist gelöscht, Änderungen direkt auf der Karte.
 - **Beute im Kadaver:** `Tools/ash_tables/ash_loot_slice.csv`, Zeile `Ash_Wolf_Carcass`, dann `apply_loot.py`.
 - **Aussehen:** Modell und Animationen aus dem Animal Variety Pack (`/Game/Vendor/AnimalVarietyPack/Wolf`); Animations-Blueprint
-  `ABP_AshWolf`. Nach Änderungen an der Logik baut Claude ihn mit `Tools/add_wolf.mjs figur` neu – danach immer
-  `Tools/setup_wolf_anim.py` (sonst laufen Stehen/Gehen/Rennen nicht mehr in Schleife).
+  `ABP_AshWolf`. Nach Änderungen an der Logik baut Claude ihn mit `Tools/archiv-altes-ash/add_wolf.mjs figur` neu – danach immer
+  `Tools/archiv-altes-ash/setup_wolf_anim.py` (sonst laufen Stehen/Gehen/Rennen nicht mehr in Schleife).
 - **Wer mit wem kämpft:** ESRPG-Tabelle `DT_Relationships`, Zeile `Wolf` (Freund Wolf; Feind Spieler, Menschen, Banditen, Tiere).
 
 ## 37. Tod und Grab: wo stelle ich was ein? (Paket 7e, 10.10.)
@@ -863,7 +863,7 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
 - Aufbau: je Paket ein großes Schild, dahinter Reihen nach Pose in fester Reihenfolge (1 Stehen, 2 Gehen/Laufen, 3 Sprinten …
   17 Tod, 18 Sonstiges; leere Reihen fehlen). Jede Figur hat ein Schild mit **Nummer** und Name – Nummer an Claude nennen.
 - Die Sichtungs-Seite (Artifact „Ash Animations-Sichtung“) zeigt zu jedem Platz die passenden Kandidaten mit derselben Nummer.
-- Karten neu bauen / Pakete herunternehmen macht Claude per Skript (`Tools/sichtung_karte.py`, `sichtung_karten_pruefen.py`);
+- Karten neu bauen / Pakete herunternehmen macht Claude per Skript (`Tools/archiv-altes-ash/sichtung_karte.py`, `sichtung_karten_pruefen.py`);
   Figuren von Hand löschen geht auch – danach kurz Bescheid geben, damit Liste und Seite nachgezogen werden.
 - **Schwert-Karte** `L_Sichtung_11_Schwert` (23.10.): alle Schwert-Animationen aller Lager-Pakete, 1433 Figuren mit Nummern
   **W1–W1437** – 9CG W1–418, Essential Sword & Shield W419–797, Flexible Combat W798–849, kleine Pakete W850–887 (Free 100, Free Anims Mix,
@@ -872,16 +872,16 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   7 Sprinten, 8 Start/Stopp, 9 Drehen, 10 Geduckt, 11 Leichte Angriffe/Kombos, 12 Schwere Angriffe/Aufladen, 13 Lauf-/Sprung-/Luftangriffe,
   14 Block, 15 Bewegen im Block, 16 Parade/Konter, 17 Hinrichtung/Schleich-Angriff, 18 Opfer, 19 Ausweichen/Rolle, 20 Springen/Fallen/
   Klettern, 21 Treffer/Niederschlag/Aufstehen, 22 Tod, 23 Blickrichtung, 24 Gesten/Benutzen. Doppelte fehlen (9CG nur UE5-Skelett ohne
-  Root-Motion-Kopien, Kubold nur In-Place). Neu bauen: `ue_remote.py "G:/Game/Tools/sichtung_karte.py schwert" --project AshLager`
+  Root-Motion-Kopien, Kubold nur In-Place). Neu bauen: `ue_remote.py "G:/Game/Tools/archiv-altes-ash/sichtung_karte.py schwert" --project AshLager`
   (ändert die W-Nummern), nur zählen: `… schwert probe`. Index: `AshLager/Saved/sichtung_schwert.json`.
   Achtung: Auf der Karte vom 23.10. stehen Quaternius W870–874 (`StandardSword_Regular_*`) noch unter Stehen, es sind Hiebe;
   das Werkzeug sortiert sie inzwischen richtig, ein Neubau verschiebt aber die W-Nummern im Quaternius-Feld.
 - **Auswahl-Karte Stehen mit Schwert** `L_Sichtung_Schwert_Stehen` (23.10.): die 17 Kandidaten der Seite „Stehen mit Schwert“
-  nebeneinander, alle zur Kamera gedreht, Nummer blau darüber. Bauen mit `Tools/lager_auswahl_karte.py <liste.json> <Kartenname>`
-  (JSON-Liste [[Kürzel, Animations-Pfad], …]); Bilder dazu mit `Tools/lager_pose_bilder.py <liste.json> <Ordner>`.
+  nebeneinander, alle zur Kamera gedreht, Nummer blau darüber. Bauen mit `Tools/archiv-altes-ash/lager_auswahl_karte.py <liste.json> <Kartenname>`
+  (JSON-Liste [[Kürzel, Animations-Pfad], …]); Bilder dazu mit `Tools/archiv-altes-ash/lager_pose_bilder.py <liste.json> <Ordner>`.
 
 
-- **Dorf-Karte** `L_Sichtung_17_Dorf` (29.10.): 467 Häuser, Mauern, Zäune, Tore, Türme, Mühlen, Brücken, Brunnen und Laternen aus 20 Lager-Paketen, je Paket eine Reihe mit Nummern, auch Blueprint-Häuser. Bau: `Tools/lager_ressourcen_karte.py dorf` (Paketliste `Tools/ressourcen_sichtung_packs.json` › `dorf`), Liste mit Größen in `G:/AshLager/AshLager/Saved/ressourcen_dorf.json`. Die House-Forge-Prefabs stehen außerhalb der Bodenplatte.
+- **Dorf-Karte** `L_Sichtung_17_Dorf` (29.10.): 467 Häuser, Mauern, Zäune, Tore, Türme, Mühlen, Brücken, Brunnen und Laternen aus 20 Lager-Paketen, je Paket eine Reihe mit Nummern, auch Blueprint-Häuser. Bau: `Tools/lager_ressourcen_karte.py dorf` (Paketliste `Tools/archiv-altes-ash/ressourcen_sichtung_packs.json` › `dorf`), Liste mit Größen in `G:/AshLager/AshLager/Saved/ressourcen_dorf.json`. Die House-Forge-Prefabs stehen außerhalb der Bodenplatte.
 
 ## 40. Bewegung: wo stelle ich was ein? (eigene Bewegung, 12.10.)
 
@@ -899,7 +899,7 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   Nachlauf), `AimingCameraSettings` beim Zielen; Höhe des Kamera-Arms = Position des Bauteils SpringArmComponent (Z 60).
 - **Welche Haltung ein Gegenstand bekommt:** in `ABP_AshPlayer_MH` die Funktion `AshFindPuppet`. Einhändig: Schwert, Werkzeug, Stein,
   Fackel. Zweihändig: Speer, Zweihänder, Stangenwaffe. Alles andere: Beine aus dem Paket, Arme wie bei ESRPG. Ändern am besten per
-  Werkzeug (`Tools/bewegung_abp.mjs haltung`, Listen `ONE`/`TWO`).
+  Werkzeug (`Tools/archiv-altes-ash/bewegung_abp.mjs haltung`, Listen `ONE`/`TWO`).
 - **Animationen tauschen:** die Blend Spaces in `/Game/Ash/Characters/Animations/Bewegung/MH` (Gehen, Joggen, Rennen) und
   `Bewegung/BS_Ash_Base_Crouch_BH/1H/2H` (Ducken) öffnen und Animationen hineinziehen. Achsen: Richtung −180…180 Grad, Tempo 0…800.
 - **Füße zu hoch oder zu tief:** Stellknopf `Tools/bewegung_setup.py koerperhoehe <z>` (Körper-Mesh, Standard −97).
@@ -914,7 +914,7 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
 - **Ziehen/Wegstecken-Tempo:** `ZIEH_RATE` in `bewegung_setup.py` (1,2), dann `bewegung_setup.py ziehen_oben`.
 - **Fackel nur im Lichtplatz:** `BP_AshPlayerCharacter` → Komponente `HotbarContainer` → `Container Slot Settings` (10 Einträge:
   Platz 1–9 „Restriction Disabled Items“ = Weapon_Torch, Lichtplatz „Restriction Enabled Items“ = Weapon_Torch). Neu setzen mit
-  `Tools/hotbar_lichtplatz.py` (Liste `LICHT`, z. B. später die Laterne dazu).
+  `Tools/archiv-altes-ash/hotbar_lichtplatz.py` (Liste `LICHT`, z. B. später die Laterne dazu).
 - **Ich-Sicht-Kamera:** Zeile `Player_FirstPerson` in ESRPGs `DT_StanceCameraSettings` muss Länge 0 haben (X 2, Lag 100). Der Teil
   `bewegung_setup.py kamera_haltungen` (alle Haltungen 30/330/8/55) lässt sie seit 15.10. aus – am 14.10. hatte er sie mit überschrieben,
   die Ich-Sicht ging nicht mehr (S7even 15.10.). Prüfung `Tools/check_first_person.py`.
@@ -926,8 +926,8 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
   „Sitzen geht nicht mehr“) – Animation tauschen: `bewegung_setup.py` SITZ_ANIMS, dann `sitzen_abp` (setzt beide).
   Die Weichen Hocke/Schleife/Ende und der Rückweg zur Bewegung wechseln **ohne Überblendung** (`sitzen_blend`) – die vier
   Animationen teilen sich eine Zeit, eine Überblendung zeigte kurz den Stand (S7even 15.10.). Prüfung `sitzen_verlauf_bew`.
-- **Hinrichtungen/Schleichangriff:** Wehrlos-Grenze 25 % und Dauer 4 s stehen in `Tools/add_bandit.mjs` (`WehrlosPruefen`), Abstände
-  (100/90/80 cm), Suchweite 1,7 m und Blickwinkel in `Tools/bewegung_abp.mjs` Schritt `hinrichtung`; Animationen tauschen: Spieler über
+- **Hinrichtungen/Schleichangriff:** Wehrlos-Grenze 25 % und Dauer 4 s stehen in `Tools/archiv-altes-ash/add_bandit.mjs` (`WehrlosPruefen`), Abstände
+  (100/90/80 cm), Suchweite 1,7 m und Blickwinkel in `Tools/archiv-altes-ash/bewegung_abp.mjs` Schritt `hinrichtung`; Animationen tauschen: Spieler über
   `AKTIONEN` (Zeilen `Attack_<Waffe>_ExecVorn/_ExecHinten/_Schleich`), Gegner in `bewegung_setup.py` `GEGNER_ZEILEN` → `bandit_zeilen`.
 
 
@@ -1184,7 +1184,7 @@ Ohne Waffe in der Hand (leeres Schnellleisten-Fach):
 
 Ordner im Content Browser: **`/Game/Ash/Characters/Animations/Kampf/Faust`**. Seit 25.10. kommen Schläge, Tritte, Lauf-Schlag, Konter und
 Kampfhaltung aus **Combat Master Hand-to-Hand** (S7even: „wechsele die animation im nahkampfmodus zu den neuen aus dem handtohand“; Zuordnung in
-`Tools/kampf_auswahl.txt`). Nur Block und Block-Treffer sind noch aus dem Fight Animations Pack, Hand-to-Hand hat keinen Block. Die alten
+`Tools/archiv-altes-ash/kampf_auswahl.txt`). Nur Block und Block-Treffer sind noch aus dem Fight Animations Pack, Hand-to-Hand hat keinen Block. Die alten
 Fight-Animations-Clips `A_Ash_Fist_Light_*`, `Heavy_*`, `Run`, `Counter`, `Idle` liegen noch im Ordner, werden aber nicht mehr gespielt.
 
 | Schlag | Datei | Paket-Clip | Länge | Treffer (Schadens-Marker) | Rolle bricht ab ab |
@@ -1234,7 +1234,7 @@ Was du dabei wissen musst:
   *ATTACKING* = greift an, *UPPER_BODY* = Oberkörper beschäftigt) und `BP_NotifyState_BlockUsedSlot` (kein Waffenwechsel im Schlag).
   Sie liegen mehrfach da (5× ATTACKING, 2× UPPER_BODY, 4× Slot-Sperre), weil schon die ESRPG-Schwert-Vorlage sie mehrfach hatte.
   Das schadet nicht (alle decken denselben Zeitraum ab). Aufräumen kommt später; bis dahin lieber nichts davon löschen.
-- **Claudes Skript schreibt die Spur `AshKampf` neu**, wenn `Tools/kampf_setup.py marken` läuft. Dann ist dein verschobener Marker wieder am
+- **Claudes Skript schreibt die Spur `AshKampf` neu**, wenn `Tools/archiv-altes-ash/kampf_setup.py marken` läuft. Dann ist dein verschobener Marker wieder am
   alten Platz. Sag Claude nach dem Verschieben kurz Bescheid („L1 Treffer auf 0,30 s“), dann übernimmt er die Zeit ins Skript.
 - **Geräusche und Effekte** (Schnaufen, Schlag-Geräusch, Staub) in eine eigene Spur legen, z. B. „S7even“ (§42.4, Punkt 6). Die fasst kein
   Skript an.
@@ -1263,10 +1263,10 @@ Was du dabei wissen musst:
 4. Ändern, dann **Compile** und **Save**.
 5. Mit Play ausprobieren.
 
-**Achtung:** `Tools/kampf_setup.py werte` setzt alle Listen neu (aus den Animationslängen). Hast du Werte von Hand geändert, sag Claude
+**Achtung:** `Tools/archiv-altes-ash/kampf_setup.py werte` setzt alle Listen neu (aus den Animationslängen). Hast du Werte von Hand geändert, sag Claude
 Bescheid, damit er sie ins Skript übernimmt.
 
-**Tempo aller Schläge und Tritte (S7even 14.10.: 80 %):** `Tools/kampf_setup.py` → `SCHLAG_RATE = 0.8`, dann `zeilen` und `werte` laufen
+**Tempo aller Schläge und Tritte (S7even 14.10.: 80 %):** `Tools/archiv-altes-ash/kampf_setup.py` → `SCHLAG_RATE = 0.8`, dann `zeilen` und `werte` laufen
 lassen (die Kombo-Fenster und der Abbruch-Punkt rechnen sich mit). Einzelne Schläge: `InPlayRate` in der Zeile (43.4), danach `werte`.
 
 ### 43.4 Animation eines Schlags austauschen oder schneller machen
@@ -1279,12 +1279,12 @@ lassen (die Kombo-Fenster und der Abbruch-Punkt rechnen sich mit). Einzelne Schl
 3. Speichern.
 
 **Schritt nach vorn (S7even 14.10.: „echter Schritt, gekürzt“):** Im Stand machen die Schläge einen echten Schritt (Root Motion an),
-auf etwa 30 cm (leichte Schläge, Konter), 70 cm (Tritte) und 330 cm (Lauf-Schlag im Sprint, verlängert 14.10. für mehr Wucht – im Spiel gemessen 3,45 m) gebracht. Die Weiten stehen in `Tools/kampf_setup.py`
+auf etwa 30 cm (leichte Schläge, Konter), 70 cm (Tritte) und 330 cm (Lauf-Schlag im Sprint, verlängert 14.10. für mehr Wucht – im Spiel gemessen 3,45 m) gebracht. Die Weiten stehen in `Tools/archiv-altes-ash/kampf_setup.py`
 (`SCHRITT_CM`); `werte` staucht oder streckt den Wurzelweg der Animation darauf. Im Laufen spielen die leichten Schläge die Oberkörper-Kopien
 `<Datei>_Oben` (ohne Root Motion, Kanal *UpperBody*).
 
 Eine neue Animation muss erst auf den MetaHuman umgerechnet sein (§42.6) und braucht ihren Schadens-Marker (43.2). Ändert sich die Länge
-oder das Tempo, passen die Zeiten aus 43.3 (Weiter-Fenster, Abbruch) nicht mehr. Dann `Tools/kampf_setup.py werte` laufen lassen bzw.
+oder das Tempo, passen die Zeiten aus 43.3 (Weiter-Fenster, Abbruch) nicht mehr. Dann `Tools/archiv-altes-ash/kampf_setup.py werte` laufen lassen bzw.
 Claude Bescheid sagen.
 
 ### 43.5 Blocken, Parade, Konter: wo stelle ich was ein?
@@ -1309,7 +1309,7 @@ Gut zu wissen:
 
 Stand 14.10. abends: alle drei Ereignisse (`ServerBlockAn`, `ServerBlockAus`, `ServerHaltung`) hat Claude gesetzt. Seit 15.10. gehören
 auch `ServerModusRolle` und `ServerModusSchritt` in `AC_AshDodge` dazu (Alt tippen/halten) – nach einem vollen Lauf von
-`Tools/add_dodge.mjs` (ohne `--only`) alle Server-Ereignisse dort neu auf *Run on Server* stellen. Falls du eines von Hand
+`Tools/archiv-altes-ash/add_dodge.mjs` (ohne `--only`) alle Server-Ereignisse dort neu auf *Run on Server* stellen. Falls du eines von Hand
 prüfen oder neu setzen musst (z. B. nachdem ein Skript das Bauteil neu gebaut hat), so geht es. Tipp, wenn du den Knoten nicht findest:
 im Blueprint **Ctrl+F**, Namen eintippen, in der Ergebnisliste doppelklicken – der Knoten wird angesprungen.
 1. Im Content Browser **`/Game/Ash/Systems/Combat/AC_AshKampf`** doppelt anklicken.
@@ -1341,13 +1341,13 @@ Ohne das Häkchen geht Blocken als Gastgeber trotzdem; nur ein Mitspieler im Koo
 | Dreh-Schritte (Animation, Ein-/Ausblenden) | Zeilen `Faust_Drehen_L45`, `_R45`, `_L90`, `_R90`, `_180` in `DT_AshAnimations_Player` | sofort ein, 0,1 s aus |
 
 Die Proben im Bewegungssatz laufen bei Tempo 206 (Gehen) und 515 (Joggen), passend zur Figur; neu bauen mit
-`Tools/kampf_setup.py bewegung_umrechnen` und `bewegung_bs` (überschreibt Änderungen am Bewegungssatz).
+`Tools/archiv-altes-ash/kampf_setup.py bewegung_umrechnen` und `bewegung_bs` (überschreibt Änderungen am Bewegungssatz).
 
 ### 43.8 Kampf-Stand-Animation (Idle in der Kampfhaltung) anpassen
 
 Die Stand-Animation der Kampfhaltung ist **`A_Ash_Fist_Idle_Upright`** (Ordner `/Game/Ash/Characters/Animations/Kampf/Faust`): eine Kopie
 von `A_Ash_Fist_Idle` mit 10° aufrechterem Rücken (S7even 14.10., Rate 0,8 aus dem Original übernommen). Neu rechnen mit anderem
-Winkel: `Tools/kampf_setup.py idle_aufrecht -15` (negativ = aufrechter; der Hals gleicht 80 % aus, damit der Blick vorn bleibt). Sie steckt im
+Winkel: `Tools/archiv-altes-ash/kampf_setup.py idle_aufrecht -15` (negativ = aufrechter; der Hals gleicht 80 % aus, damit der Blick vorn bleibt). Sie steckt im
 Bewegungssatz **`BS_Ash_Fist_Combat`** als **unterste Reihe** (Speed 0): fünf Punkte nebeneinander (Direction −180, −90, 0, 90, 180), alle
 mit derselben Animation – so steht die Figur in jeder Richtung gleich.
 
@@ -1378,8 +1378,8 @@ Die Animation muss schon auf den MetaHuman umgerechnet sein (Name endet auf `_MH
 
 Das Original bleibt so unverändert, und du kannst jederzeit zurück.
 
-**Achtung:** `Tools/kampf_setup.py bewegung_bs` baut den Bewegungssatz neu und setzt wieder `A_Ash_Fist_Idle` ein. Hast du etwas
-getauscht, sag Claude Bescheid – dann trägt er deine Animation ins Skript ein (`Haltung` in `Tools/kampf_auswahl.txt`).
+**Achtung:** `Tools/archiv-altes-ash/kampf_setup.py bewegung_bs` baut den Bewegungssatz neu und setzt wieder `A_Ash_Fist_Idle` ein. Hast du etwas
+getauscht, sag Claude Bescheid – dann trägt er deine Animation ins Skript ein (`Haltung` in `Tools/archiv-altes-ash/kampf_auswahl.txt`).
 
 ### 43.9 Rollen in 8 Richtungen (linke Alt-Taste, 14.10.)
 
@@ -1401,7 +1401,7 @@ Seit 14.10. hat jede Richtung ihre eigene Roll-Animation (Survival Pack). Die Fi
   oben). Die `…_Ash_MH`-Animationen sind Kopien der Pack-Animationen mit 1,5-fachem Weg (4,5 m statt 3 m, wie die alte Rolle).
 - **Animation tauschen:** in der Tabellen-Zeile das Feld *Anim* auf eine andere Animation stellen. Die neue Animation muss **in die
   Richtung der Zeile rollen** und die Figur nicht drehen, sonst rollt sie schief. Root Motion muss an sein.
-- **Weg ändern:** Claude sagen „Rolle X m“ – er rechnet die Kopien neu (`Tools/kampf_setup.py rollen`, Wert `ROLL_WEITE`) und
+- **Weg ändern:** Claude sagen „Rolle X m“ – er rechnet die Kopien neu (`Tools/archiv-altes-ash/kampf_setup.py rollen`, Wert `ROLL_WEITE`) und
   stellt `AC_AshDodge` → `DodgeRollDistance` auf denselben Weg (jetzt 451 cm).
 - **Bogen um den Gegner:** Steht ein Gegner vor dir (≤ 6 m, `DodgeOrbitRange`), rollen links/rechts im Bogen um ihn herum statt
   weg. Dafür braucht `DodgeRollDistance` den echten Rollweg – stimmt er nicht, rollt die Figur vom Gegner weg.
@@ -1422,7 +1422,7 @@ statt der Kombo der Lauf-Angriff. Der Stand ist davon getrennt:
 - **Tempo nur in der Bewegung:** Zeile `Faust_L1_Oben` (usw.) → *InPlayRate*. `Faust_L1` bleibt wie es ist.
 - **Neue Animation nur für die Bewegung** (z. B. nach *Bake Animation Sequence*): nur in der `_Oben`-Zeile das Feld *Anim* auf die
   neue Datei stellen. Root Motion in der neuen Datei aus, *Force Root Lock* an – sonst schiebt der Schlag die laufende Figur.
-- Danach Claude Bescheid sagen: `Tools/kampf_setup.py` legt die `_Oben`-Kopien nur an, wenn sie fehlen – damit deine Änderung
+- Danach Claude Bescheid sagen: `Tools/archiv-altes-ash/kampf_setup.py` legt die `_Oben`-Kopien nur an, wenn sie fehlen – damit deine Änderung
   nie überschrieben wird, trägt er sie ins Skript ein.
 
 ### 43.11 Kamera-Stoß beim Treffer (14.10.)
@@ -1436,7 +1436,7 @@ Konter 20 cm; hin und zurück in 0,28 s.
   - *Loc Oscillation → X → Amplitude* = Schub nach vorn in cm (10),
   - *Rot Oscillation → Pitch → Amplitude* = Nicken in Grad (−0,6).
   - **Frequency nicht von Hand ändern** – sie muss zur Dauer passen (π ÷ Dauer, jetzt 11,2). Lieber Claude die neue Dauer
-    nennen: `Tools/kamera_stoss.py` stellt alles passend ein.
+    nennen: `Tools/archiv-altes-ash/kamera_stoss.py` stellt alles passend ein.
 - **Ausschalten zum Vergleich:** *Loc Oscillation → X → Amplitude* und *Pitch → Amplitude* auf 0.
 - Abgespielt wird er in `BP_AshPlayerCharacter` → Funktion `AshSchadenMal` (bei jedem Treffer auf eine Figur, Server → nur
   dein Bildschirm).
@@ -1457,8 +1457,8 @@ Tritte 72 cm, Konter 80 cm (S7even 15.10.).
   Wirkt nur beim **Gastgeber** (der Server rechnet die Treffer) – im Koop schaltet ein Gast damit nichts um.
   Im Blueprint: *AshWummsAn*.
 - Technik: `BFL_AshWorld.AshRueckstoss` (aus dem Treffer-Haken *CheckBlocking* von Bandit und Wolf) → `AC_AshKampf.RueckstossStarten`
-  schiebt das Ziel selbst (ein Physik-Stoß wurde von ESRPGs Treffer-Reaktion sofort gelöscht). Bau: `Tools/add_kampf.mjs rueckstoss`,
-  Werte: `Tools/rueckstoss_setup.py`.
+  schiebt das Ziel selbst (ein Physik-Stoß wurde von ESRPGs Treffer-Reaktion sofort gelöscht). Bau: `Tools/archiv-altes-ash/add_kampf.mjs rueckstoss`,
+  Werte: `Tools/archiv-altes-ash/rueckstoss_setup.py`.
 
 ### 43.13 Treffer-Effekte: Blut und Funken (15.10.)
 
@@ -1474,7 +1474,7 @@ Blut = T1 `P_Blood_Splat_Cone`, Funken = T9 `P_Sparks_E` (beide Realistic Starte
 - **Funken liefen endlos** (S7even 15.10.: „ein Funken, der nicht mehr wegging“): im Pack steht bei `P_Sparks_E` *Emitter Loops* = 0
   (= endlos). Geändert: Effekt öffnen → Modul *Required* → *Emitter Loops* **1**, *Emitter Duration* **0,3** s. Der Vendor-Ordner
   liegt nicht in Git – nach neuem Kopieren aus dem Lager wieder einstellen. Ein neuer Effekt muss ebenfalls endlich laufen.
-- Bau: `Tools/add_kampf.mjs trefferfx` (danach `rueckstoss`), Ereignis **AshTrefferFX** = *Multicast* (`Tools/ash_rpc.mjs … --multicast`).
+- Bau: `Tools/archiv-altes-ash/add_kampf.mjs trefferfx` (danach `rueckstoss`), Ereignis **AshTrefferFX** = *Multicast* (`Tools/ash_rpc.mjs … --multicast`).
 - Beim Block zusätzlich ein **Klingen-Klirren** (zufällig eins von drei aus *Realistic Sword Sound Effects*, `Vendor/RealisticSwordSoundEffects`).
 - Bäume, Steine, Erz: weiter ESRPGs eigene Effekte.
 
@@ -1482,12 +1482,12 @@ Blut = T1 `P_Blood_Splat_Cone`, Funken = T9 `P_Sparks_E` (beide Realistic Starte
 
 - **Treffer-Ton** wählt ESRPG nach getroffener Oberfläche: mit Gegenstand aus `DT_Items` (Spalte *Sounds*, `Impact_Flesh/Rock/Wood/Grass`),
   mit leeren Händen aus `BP_AshPlayerCharacter` → *HandsImpactSounds* (Fleisch = GASP-Faustschlag, Stein = Knochen auf Stein;
-  `Tools/treffer_toene.py`). Wolf und Bandit sind am ganzen Körper *PM_Flesh* (vorher nur die Kapsel – Wolf-Treffer klangen nach Holz).
+  `Tools/archiv-altes-ash/treffer_toene.py`). Wolf und Bandit sind am ganzen Körper *PM_Flesh* (vorher nur die Kapsel – Wolf-Treffer klangen nach Holz).
 - **Schritte**: `BP_Notify_Footstep` in den Lauf-Animationen → `DT_FootstepPresets` (Gangart × Untergrund: Gras, Sand, Stein, Holz,
   Wasser). **Metall** gibt es dort nicht – dafür braucht es Metall-Schritt-Töne (Kauf) und einen neuen Untergrund-Typ.
-- **Landen**: Marke *Land* (Spur `AshLanden`) in den sechs `AS_*_Land_*`-Animationen (`Tools/lande_schritte.py`) – Ton je Untergrund aus
+- **Landen**: Marke *Land* (Spur `AshLanden`) in den sechs `AS_*_Land_*`-Animationen (`Tools/archiv-altes-ash/lande_schritte.py`) – Ton je Untergrund aus
   `Audio/Sounds/Footsteps/Land/…`.
-- **Blut-Decals** matter: `Vendor/BloodDecals/Materials/MI_Blood_*` → *Roughness_Mul* 2,5 (`Tools/treffer_material.py`, nach neuem Laden
+- **Blut-Decals** matter: `Vendor/BloodDecals/Materials/MI_Blood_*` → *Roughness_Mul* 2,5 (`Tools/archiv-altes-ash/treffer_material.py`, nach neuem Laden
   des Pakets wiederholen).
 
 ### 43.15 Block-Bruch (15.10.)
@@ -1497,7 +1497,7 @@ Blut = T1 `P_Blood_Splat_Cone`, Funken = T9 `P_Sparks_E` (beide Realistic Starte
   der Treffer geht durch, und **AshBlockBruch** Sekunden (0,8, `BP_AshPlayerCharacter` → *Ash|Combat*) lässt sich nicht blocken.
 - **Banditen:** Treffer gegen ihren Block werden gezählt (leicht 1, schwer = Schadens-Faktor); ab **3 Treffern, die jeweils höchstens 3 s auseinanderliegen,** bricht die
   Deckung – der Bandit taumelt AshBlockBruch Sekunden, und dieser Treffer geht durch. (Zähler `AC_AshBandit.BlockTreffer`.)
-- Bau: `Tools/add_kampf.mjs blockbruch`, dann `rueckstoss`; Prüfung `check_gasp_bewegung.py blockbruch_bew`.
+- Bau: `Tools/archiv-altes-ash/add_kampf.mjs blockbruch`, dann `rueckstoss`; Prüfung `check_gasp_bewegung.py blockbruch_bew`.
 
 ### 43.16 Ausweichen: Alt tippen = Schritt, halten = Rolle (15.10.)
 
@@ -1507,7 +1507,7 @@ Bogen um den Gegner. Ausweichen hält die Kampfhaltung wach. Die Rolle startet e
 
 - Werte: `AC_AshDodge` → *Class Defaults* → **AltHaltenSek** (0,2 = Grenze Tippen/Halten), **SchrittKosten** (10), **SchrittSekunden** (0,45 – dann ist der Weg fertig, die Animation blendet aus und die Figur reagiert sofort wieder), **SchrittAnims**
   (Zeilen `Ash_Kampf_Schritt_F/B/L/R/FL/FR/BL/BR` in `DT_AshAnimations_Player`, Tempo 1,4).
-- Weg/Tempo ändern: Claude sagen – `Tools/kampf_setup.py schritte_kampf` (SCHRITT_WEITE 0,6 = 150 cm, SCHRITT_TEMPO 1,4).
+- Weg/Tempo ändern: Claude sagen – `Tools/archiv-altes-ash/kampf_setup.py schritte_kampf` (SCHRITT_WEITE 0,6 = 150 cm, SCHRITT_TEMPO 1,4).
 - **Schlag bricht den Schritt ab** (S7even 15.10.: „Schlag kommt zu spät“): ab **SchrittSchlagAb** (0,2 s, `AC_AshDodge`) nach Beginn
   des Ausweichschritts; früher geklickt = gemerkt, Schlag bei 0,2 s. Das Tempo des Schritts zählt dabei nicht als Sprint/Laufen
   (kein Superman-Punch, kein Oberkörper-Schlag). Die Rolle bricht ein Schlag nicht ab.
@@ -1523,7 +1523,7 @@ Bogen um den Gegner. Ausweichen hält die Kampfhaltung wach. Die Rolle startet e
 Banditen zucken je nach Schlagseite anders: vorn, hinten, links, rechts (Survival-Pack „Hurt Light“, auf das Jess-Skelett der
 Banditen umgerechnet). **Jeder Treffer** löst eine Reaktion aus; nach **3 Reaktionen**, die höchstens **2 s** auseinander liegen,
 ist der Bandit **2 s standfest** (keine Reaktion, er kann zurückschlagen – S7even 15.10., vorher feste Abklingzeit 2,5 s).
-Werte: `AC_AshBandit` → *StandfestNach* / *StandfestFenster* / *StandfestSekunden* (Kategorie Ash|Combat) bzw. `Tools/rueckstoss_setup.py`;
+Werte: `AC_AshBandit` → *StandfestNach* / *StandfestFenster* / *StandfestSekunden* (Kategorie Ash|Combat) bzw. `Tools/archiv-altes-ash/rueckstoss_setup.py`;
 Bau `add_kampf.mjs standfest`, Prüfung `standfest_bew`.
 
 - Ganzer Körper mit Wurzelbewegung (Kanal *DefaultSlot*): der Bandit stolpert in Schlagrichtung. Im Oberkörper-Kanal
@@ -1537,7 +1537,7 @@ Bau `add_kampf.mjs standfest`, Prüfung `standfest_bew`.
   Teil `treffer_weg`) **plus** Rückstoß (Jab 20 cm, Tritt 72 cm). Der Rückstoß schiebt seit 15.10.
   schrittweise (`AC_AshKampf.RueckstossTick`, *Add Actor World Offset*) – vorher setzte er eine feste Position und schluckte das Stolpern.
 - **Stehende Test-Banditen** (ohne KI, z. B. Kampf_Bandit_A) stolpern auch: *Character Movement → Run Physics with No Controller*
-  an `BP_AshEnemy_Bandit_Base` und Kindern (`Tools/bandit_ohne_ki.py`). Kämpfende Banditen drehen sich zu dir – von hinten/seitlich
+  an `BP_AshEnemy_Bandit_Base` und Kindern (`Tools/archiv-altes-ash/bandit_ohne_ki.py`). Kämpfende Banditen drehen sich zu dir – von hinten/seitlich
   triffst du sie vor allem im Koop oder nach einem Ausweichschritt.
 
 ### 43.18 Blutlache und Bluttropfen (15.10.)
@@ -1553,23 +1553,23 @@ Rechner für sich; gestartet wird es beim ersten Nahkampf-Treffer (nur Pfeil-Tre
   `MI_AshBlutlache`, `MI_AshBluttropfen`.
 - **Einstellen** (Material-Instanz öffnen): *UVStart*/*UVGroesse* = Ausschnitt der Textur, *RandHaerte* = wie weich der Rand
   (kleiner = weicher), *SteilAb* = ab welcher Neigung nichts mehr erscheint (0,7 ≈ 45°), *Opacity_Mul*, *Roughness_Mul*, *Tint*.
-- Größe/Zeiten: `Tools/add_kampf.mjs` Schritt `blut` (Funktionen BlutLacheStarten/BlutWachsen/BlutTropfen in Bandit-Basis und Wolf).
+- Größe/Zeiten: `Tools/archiv-altes-ash/add_kampf.mjs` Schritt `blut` (Funktionen BlutLacheStarten/BlutWachsen/BlutTropfen in Bandit-Basis und Wolf).
   Nach einem Neulauf von `trefferfx` immer `blut` wiederholen (der Start hängt vorn in AshTrefferFXSpielen).
-- Bau: `Tools/blutlache_setup.py`, `node Tools/add_kampf.mjs blut`; Prüfung `blut_bew` (mit Kontrollbild).
+- Bau: `Tools/archiv-altes-ash/blutlache_setup.py`, `node Tools/archiv-altes-ash/add_kampf.mjs blut`; Prüfung `blut_bew` (mit Kontrollbild).
 
 ### 43.19 Schwung-Töne und Stimme (15.10., Liste A4)
 
 - **Luftzug:** jede Faust-/Tritt-Animation hat auf der Spur **AshTon** eine *Play Sound*-Marke kurz vor dem Schwung-Moment
   (Realistic Sword Sound Effects `Sword_Swoosh` 1–6, leiser und höher als beim Schwert; Tritte/schwere Schläge etwas lauter).
   Ändern: Animation unter `Characters/Animations/Kampf/Faust` öffnen → Marke auf Spur AshTon anklicken → *Sound*, *Volume/Pitch
-  Multiplier*. Neu setzen: `Tools/kampf_setup.py schwung` (Werte im Teil: SCHWUNG_LAUT, SCHWUNG_HOEHE, SCHWUNG_VOR).
+  Multiplier*. Neu setzen: `Tools/archiv-altes-ash/kampf_setup.py schwung` (Werte im Teil: SCHWUNG_LAUT, SCHWUNG_HOEHE, SCHWUNG_VOR).
 - **Stimme** (Human Vocalizations): je Figur drei Listen **AshStimmeAnstrengung / AshStimmeSchmerz / AshStimmeTod** (Kategorie
   *Ash|Stimme*, Klassen-Standardwerte). Spieler = Mann C, Spielerin = Frau A, Nahkampf-Bandit = Mann A, Bogen = Mann B, Anführer =
-  Mann D. Tauschen: `Tools/stimmen_setup.py` (FIGUREN/MUSTER) oder die Listen im Blueprint von Hand füllen.
+  Mann D. Tauschen: `Tools/archiv-altes-ash/stimmen_setup.py` (FIGUREN/MUSTER) oder die Listen im Blueprint von Hand füllen.
 - Wann: Spieler – schwerer Schlag/Tritt immer, leichter Schlag in 30 % ein Anstrengungslaut; Schmerz, wenn das Leben um ≥ 3 fällt
   (höchstens alle 0,8 s); Todesschrei. Banditen – Anstrengung bei 50 % ihrer eigenen Angriffe (`AshStimmeTick` im Tick), Schmerz bei
   60 % der nicht geblockten Treffer, Todesschrei. Alles auf jedem Rechner.
-- Bau: `node Tools/add_kampf.mjs stimme`, danach `trefferfx` und `blut`; Prüfung `stimme_bew` (Spieler).
+- Bau: `node Tools/archiv-altes-ash/add_kampf.mjs stimme`, danach `trefferfx` und `blut`; Prüfung `stimme_bew` (Spieler).
 - **Pfeile** (und andere Verursacher, z. B. Bandit trifft Wolf) lösen seit 15.10. auch Blut/Funken, Schmerzlaut, Blutspur und das
   Richtungs-Zucken aus – Rückstoß und Block-Zählen bleiben beim Faust-/Waffen-Schaden des Spielers.
 - Noch nicht: Wachen-Rufe (`Vendor/Wary_NPC_Guards_Male`, Auswahl in `docs/reference/banditen-rufe.md`, wartet auf S7evens Entscheidung).
@@ -1601,9 +1601,9 @@ auf das MetaHuman umgerechnet nach `Characters/Animations/Bewegung/MH/AS_*_MH` (
 - **Am Ufer keine Bewegung** (S7even 15.10.): `AS_FillContainer_MH` hat *Enable Root Motion* an (Weg 0) – die Animation führt, WASD wirkt
   nicht, solange sie läuft; dazu ist die Drehung gesperrt (*IsBlockRotation*, `AC_AshWater.UferTrinkenAnim/UferFuellenAnim`,
   frei nach 3,8 s = Animationslänge ÷ Tempo – bei anderer Animation/Tempo `UFER_DAUER` in add_kampf.mjs anpassen). Flasche/Essen bleiben im Gehen möglich.
-- **Kein Gleiten beim Losgehen** (S7even 19.10.): Ganzkörper-Aufheben nur im Stand (unter 60 cm/s); `AshAufheben` setzt an der Figur **AshAufhebenBis** (jetzt + 2,5 s), bis dahin bricht `BP_AshPlayerCharacter.AshAufhebenLos` (aus `AshKomboLenken`, jedes Bild) das Aufheben ab, sobald die Figur läuft (Kanal DefaultSlot, 0,2 s). Im Laufen: keine Aufheben-Animation. Bau: `node Tools/add_kampf.mjs aufheben`, `node Tools/bewegung_abp.mjs aufheben_los`; Prüfung `check_gasp_bewegung.py aufheben_lauf_bew`.
+- **Kein Gleiten beim Losgehen** (S7even 19.10.): Ganzkörper-Aufheben nur im Stand (unter 60 cm/s); `AshAufheben` setzt an der Figur **AshAufhebenBis** (jetzt + 2,5 s), bis dahin bricht `BP_AshPlayerCharacter.AshAufhebenLos` (aus `AshKomboLenken`, jedes Bild) das Aufheben ab, sobald die Figur läuft (Kanal DefaultSlot, 0,2 s). Im Laufen: keine Aufheben-Animation. Bau: `node Tools/archiv-altes-ash/add_kampf.mjs aufheben`, `node Tools/archiv-altes-ash/bewegung_abp.mjs aufheben_los`; Prüfung `check_gasp_bewegung.py aufheben_lauf_bew`.
 - Noch nicht: eigene Ufer-Trink-Bewegung (kein passendes Paket – beides nutzt Füllen), Truhe/Feuer/Werkbank/Tür (später).
-- Bau: `bewegung_setup.py free100`, `handlungen`; `node Tools/add_kampf.mjs handlungen`. Prüfung `check_gasp_bewegung.py handlung_bew`.
+- Bau: `bewegung_setup.py free100`, `handlungen`; `node Tools/archiv-altes-ash/add_kampf.mjs handlungen`. Prüfung `check_gasp_bewegung.py handlung_bew`.
 
 ### 44.2 Kopf schaut hin (15.10.)
 
@@ -1617,7 +1617,7 @@ vor allem bei vielen Gegnern“): **halbe Stärke** (`KOPF_STAERKE` 0,5 in beweg
 - **Grenze/Achse:** `ABP_AshFigur` → AnimGraph ganz hinten, Knoten **Look At** (Knochen `head`, Achse Y, *Look at Clamp* 60°,
   *Interpolation Time* 0,2) – oder `Tools/bewegung_setup.py` KOPF_GRENZE (40), Teil `kopf_blick`.
 - **Suche/Umkreis:** Funktionen `AshBlickUpdate` (Einblenden, 5× je s suchen), `AshBlickWesen` (Kegel ±100°), `AshBlickDing`
-  in `ABP_AshFigur` (`Tools/bewegung_abp.mjs kopf_blick`).
+  in `ABP_AshFigur` (`Tools/archiv-altes-ash/bewegung_abp.mjs kopf_blick`).
 - Prüfung `check_gasp_bewegung.py kopf_bew` (Schulter-Sicht, Bandit 3 m links vorn → Kopf −19°, ohne Ziel 1°).
 
 
@@ -1631,7 +1631,7 @@ S7even 15.10.: **nur Easy Swim** (Alid0n, gekauft), keine Schwimm-Animationen au
   `BS_SwimLocked_MH`, `BS_Swim_MH`, `BS_VerticalSwim_MH`): `Tools/bewegung_setup.py easyswim` (darf erneut laufen, rechnet nur Fehlendes).
 - **Weiche:** `ABP_AshFigur` → AnimGraph, **hinter** der Jess-Schicht (die alte Jess-Schwimm-Zustandsmaschine läuft noch, wird aber
   überdeckt): `AshSchwimmAn` ? (`AshSchwimmTief` ? (`AshSchwimmSenkrecht` ? BS_VerticalSwim : BS_Swim) : BS_SwimLocked) : bisher.
-  Überblendzeit 0,3 s an allen drei Weichen. Bauen: `node Tools/bewegung_abp.mjs schwimmen`.
+  Überblendzeit 0,3 s an allen drei Weichen. Bauen: `node Tools/archiv-altes-ash/bewegung_abp.mjs schwimmen`.
 - **Werte** (Funktion `AshSchwimmUpdate`, jedes Bild nach `AshBlickUpdate`, jeder Rechner selbst):
   - *An* = schwimmt + lebt + **keine Montage** (Tod im Wasser `AM_Jess_Swim_Death_MH` und Handlungen bleiben sichtbar).
   - *Tief* = Strahl vom Kopf (+15 cm) nach oben trifft eine Wasserfläche (Kanal WaterTrace) = Kopf mindestens 15 cm unter Wasser.
@@ -1639,7 +1639,7 @@ S7even 15.10.: **nur Easy Swim** (Alid0n, gekauft), keine Schwimm-Animationen au
   - *Senkrecht* = steigt/sinkt steil (|Steiggeschwindigkeit| > 60 % des Tempos, ab 60 cm/s); *Winkel* = Steigwinkel + 77
     (0 = senkrecht runter, 77 = geradeaus, 154 = senkrecht hoch).
 - **Feinstellen:** Raster-Proben im Blend-Space-Editor der drei `BS_*_MH` (nach Python-Änderungen Editor öffnen/speichern, sonst
-  wirkt es nicht); Schwellen in `Tools/bewegung_abp.mjs` Schritt `schwimmen`.
+  wirkt es nicht); Schwellen in `Tools/archiv-altes-ash/bewegung_abp.mjs` Schritt `schwimmen`.
 - **Prüfung:** `check_gasp_bewegung.py schwimmen_bew` (Treiben, vorwärts, unter Wasser, Land) und `wasser_neu_bew`.
 - **Auftrieb/Aufsteigen (S7even 15.10. „Auftrieb sehr stark“):** Auftrieb der Figur bleibt **1,5** (er bestimmt auch die Schwimmhöhe:
   eingetaucht = 1/Auftrieb; 1,1 und 1,25 ließen den Kopf unter Wasser). Gebremst wird über die **Reibung der Schwimm-Volumen**
@@ -1666,7 +1666,7 @@ Das Werkzeug `Tools/ash_rpc.mjs` schaffte es am 14.10. nicht (veralteter Kamera-
 
 ## 45. Werkzeuge: Beil, Spitzhacke, Messer – wo stelle ich was ein? (Werkzeug-Kapitel, 16.10.)
 
-Entscheidungen: `docs/archiv/vor-umps/analysis/2026-10-15-kapitel-werkzeuge.md`; Bau: `Tools/add_werkzeug.mjs`, `Tools/werkzeug_setup.py`, `Tools/setup_haeuten.py`.
+Entscheidungen: `docs/archiv/vor-umps/analysis/2026-10-15-kapitel-werkzeuge.md`; Bau: `Tools/archiv-altes-ash/add_werkzeug.mjs`, `Tools/archiv-altes-ash/werkzeug_setup.py`, `Tools/archiv-altes-ash/setup_haeuten.py`.
 Alle Animationen kommen aus dem Simple Survival Pack, jede Zeile hat eine **eigene Kopie** in `Content/Ash/Characters/Animations/Werkzeug`.
 
 ### 45.1 Welche Animation bei welchem Hieb
@@ -1710,7 +1710,7 @@ Getragen wird mit dem Einhand-Satz des Pakets (wie die Einhand-Waffen).
 
 ### 45.4 Griff in der Hand (selbst einstellen, 16.10.)
 
-Alle Beile und Spitzhacken haben seit 16.10. gleich lange Stiele (83 cm, `Tools/werkzeug_stiele.py`, Modelle `Items/<Werkzeug>/SM_Ash<Werkzeug>_Handle`).
+Alle Beile und Spitzhacken haben seit 16.10. gleich lange Stiele (83 cm, `Tools/archiv-altes-ash/werkzeug_stiele.py`, Modelle `Items/<Werkzeug>/SM_Ash<Werkzeug>_Handle`).
 Darum gibt es am Körper `MetaHumans/MH_Ash_M/Body/SKM_MH_Ash_M_BodyMesh` (Knochen `hand_r`) nur vier Griff-Sockel: **`AshGrip_Hatchet`**,
 **`AshGrip_Hatchet_Hold`** (beidhändiges Hacken), **`AshGrip_Pickaxe`**, **`AshGrip_Pickaxe_Hold`** (Abbau-Schleife); jedes Messer hat seinen
 eigenen **`AshGrip_Knife (Kupfer/Eisen/Stahl) bzw. AshGrip_StoneKnife`**. So stellst du einen ein:
@@ -1728,7 +1728,7 @@ eigenen **`AshGrip_Knife (Kupfer/Eisen/Stahl) bzw. AshGrip_StoneKnife`**. So ste
 **`AshLeftHand_Pickaxe`** (Spitzhacke: Hiebe und Zweihand-Haltung, Animation `AS_2H_Idle_Seq_MH`), **`AshLeftHand_Pickaxe_Hold`** (Abbau-Schleife)
 und **`AshLeftHand_Hatchet_Hold`** (Hack-Schleife). Das einhändige Beil hat keinen. Den Sockel verschiebst du dorthin, wo das linke Handgelenk
 sitzen soll; die Drehung der Hand kommt weiter aus der Animation. In der Vorschau des Animations-Editors wirkt die IK nicht, also danach
-im Spiel ansehen. Danach `Tools/griff_sockel.py uebernehmen`. Startlagen neu messen: `griff_sockel.py links --neu`.
+im Spiel ansehen. Danach `Tools/archiv-altes-ash/griff_sockel.py uebernehmen`. Startlagen neu messen: `griff_sockel.py links --neu`.
 
 ### 45.5 Treffer-Rückmeldung
 
@@ -1740,8 +1740,8 @@ im Spiel ansehen. Danach `Tools/griff_sockel.py uebernehmen`. Startlagen neu mes
 
 ## 46. Bäume fällen – wo was einstellen (Kapitel Ressourcen, Teil Holz, 16.10.)
 
-Vorgabe: `docs/archiv/vor-umps/superpowers/specs/2026-10-16-baeume-faellen-design.md`; Bau: `Tools/baum_setup.py`, `Tools/add_baum.mjs`; wie ESRPGs
-Baum innen arbeitet: `docs/reference/esrpg-lehren.md`. Prüfungen: Teile `baum_*_bew` in `Tools/check_gasp_bewegung.py`.
+Vorgabe: `docs/archiv/vor-umps/superpowers/specs/2026-10-16-baeume-faellen-design.md`; Bau: `Tools/archiv-altes-ash/baum_setup.py`, `Tools/archiv-altes-ash/add_baum.mjs`; wie ESRPGs
+Baum innen arbeitet: `docs/reference/esrpg-lehren.md`. Prüfungen: Teile `baum_*_bew` in `Tools/archiv-altes-ash/check_gasp_bewegung.py`.
 
 **So ist es aufgebaut:** Alle fällbaren Bäume sind Kinder von **`Content/Ash/Items/Resources/BP_AshTree_Base`** (selbst ein Kind von
 ESRPGs `BP_Tree_Base`). Jede Baumart und -größe hat einen eigenen Baum-BP (`BP_AshTree_Oak`, `_Oak_b` … `_f`, `BP_AshTree_Spruce`,
@@ -1758,7 +1758,7 @@ die Zahl, dann kommt sie ins Skript. Nur **`RespawnTage`** bleibt so, wie du ihn
 
 | Wert | Wo | Bedeutung | Standard |
 |---|---|---|---|
-| `MaxDurability` (ESRPG) | je Baum-BP | Leben des stehenden Baums. `werte` rechnet es aus der Baumhöhe: unter 10 m **jung** = 5 Steinbeil-Hiebe, unter 20 m **mittel** = 10, darüber **groß** = 15 (Hiebe × Holzschaden des Steinbeils 15). Hiebe und Größengrenzen stehen in `Tools/baum_setup.py`: `HIEBE` (5/10/15) und `JUNG_BIS`/`MITTEL_BIS` (1000/2000 cm) – andere Zahlen Claude nennen | 75 / 150 / 225 |
+| `MaxDurability` (ESRPG) | je Baum-BP | Leben des stehenden Baums. `werte` rechnet es aus der Baumhöhe: unter 10 m **jung** = 5 Steinbeil-Hiebe, unter 20 m **mittel** = 10, darüber **groß** = 15 (Hiebe × Holzschaden des Steinbeils 15). Hiebe und Größengrenzen stehen in `Tools/archiv-altes-ash/baum_setup.py`: `HIEBE` (5/10/15) und `JUNG_BIS`/`MITTEL_BIS` (1000/2000 cm) – andere Zahlen Claude nennen | 75 / 150 / 225 |
 | Holzschaden je Beil | Tabelle `DT_Items`, Zeile des Beils → `WoodcuttingDamage` | Schaden je Hieb; besseres Beil = weniger Hiebe | Steinbeil 15 |
 | `KerbeStufen` | Ash\|Baum | in so vielen Stufen wird die Kerbe im Stamm tiefer (die letzte Stufe = Knarzen) | 4 |
 | `KerbeHoehe` | Ash\|Baum | Höhe der Kerbe über dem Stammfuß | 60 cm |
@@ -1785,7 +1785,7 @@ Der Baum kippt immer vom Spieler weg, der den letzten Hieb setzt.
 
 | Wert | Wo | Bedeutung | Standard |
 |---|---|---|---|
-| `Stuecke` | Ash\|Baum | in so viele Stücke wird der liegende Stamm gehackt. **Nicht von Hand:** `werte` setzt sie nach der Baumgröße wie das Leben (Modellhöhe unter 10 m jung, unter 20 m mittel, sonst groß). Ändern: `Tools/baum_setup.py` → `STUECKE`, dann `werte` + `speichern` | jung 2, mittel 3, groß 4 |
+| `Stuecke` | Ash\|Baum | in so viele Stücke wird der liegende Stamm gehackt. **Nicht von Hand:** `werte` setzt sie nach der Baumgröße wie das Leben (Modellhöhe unter 10 m jung, unter 20 m mittel, sonst groß). Ändern: `Tools/archiv-altes-ash/baum_setup.py` → `STUECKE`, dann `werte` + `speichern` | jung 2, mittel 3, groß 4 |
 | `StueckHaltbarkeit` | Ash\|Baum | Leben je Stück | 40 |
 | `GrundHolzschaden` | Ash\|Baum | Vergleichswert für „besseres Beil = mehr Holz“: Faktor = Schaden des Hiebs ÷ diesem Wert (1 bis 2). Mit der Wahrscheinlichkeit Faktor − 1 fällt die Stück-Beute ein zweites Mal. Steinbeil ≈ 1 (selten doppelt), Stahlbeil = 2 (immer doppelt) | 15 (Holzschaden Steinbeil) |
 | `StueckLootHandle` | Ash\|Baum | Beute-Zeile je fertigem Stück (setzt `werte`: Zeile `…_Hit` → `…_Stueck`) | z. B. `Ash_Tree_Oak_Stueck` |
@@ -1808,10 +1808,10 @@ einem eigenen Material und zeigt weiter ihren eigenen Stamm.
 |---|---|---|---|
 | `StammLiegendMesh` | Ash\|Baum, je Baum-BP | Stamm-Modell des liegenden Stamms (leer = Baum-Modell ohne Krone wie bisher). **Nicht von Hand:** `werte` setzt es aus der Tabelle `LOGS` | je Art |
 | `StammLiegendTeile` | Ash\|Baum, je Baum-BP | Lage, Drehung, Größe jedes Stücks. **Nicht von Hand:** `werte` rechnet sie | je Baum |
-| `LOGS` | `Tools/baum_setup.py` | Stamm-Modell je Art (Anfang des Baum-BP-Namens → Modell); nur für Arten, deren Äste am Rinden-Material hängen | Tabelle unten |
-| `LOG_UEBERLAPP` | `Tools/baum_setup.py` | so weit greifen die Stücke an jedem Ende ineinander (keine Fuge) | 0,04 (4 %) |
-| `LOG_VERJUENGUNG` | `Tools/baum_setup.py` | so viel dünner ist das letzte Stück als der Fuß; die Dicke am Fuß ist `StammRadius` (= Kapsel) | 0,35 (35 %) |
-| `LOG_STRECK_MAX` | `Tools/baum_setup.py` | ein Stück darf höchstens so viel länger sein als das Stamm-Modell, sonst kommt ein Stück dazu | 1,15 |
+| `LOGS` | `Tools/archiv-altes-ash/baum_setup.py` | Stamm-Modell je Art (Anfang des Baum-BP-Namens → Modell); nur für Arten, deren Äste am Rinden-Material hängen | Tabelle unten |
+| `LOG_UEBERLAPP` | `Tools/archiv-altes-ash/baum_setup.py` | so weit greifen die Stücke an jedem Ende ineinander (keine Fuge) | 0,04 (4 %) |
+| `LOG_VERJUENGUNG` | `Tools/archiv-altes-ash/baum_setup.py` | so viel dünner ist das letzte Stück als der Fuß; die Dicke am Fuß ist `StammRadius` (= Kapsel) | 0,35 (35 %) |
+| `LOG_STRECK_MAX` | `Tools/archiv-altes-ash/baum_setup.py` | ein Stück darf höchstens so viel länger sein als das Stamm-Modell, sonst kommt ein Stück dazu | 1,15 |
 
 | Art (Baum-BP beginnt mit) | Stamm-Modell (`LOGS`) | Stücke je Baum |
 |---|---|---|
@@ -1825,7 +1825,7 @@ Gewählt von S7even am 17.10. nach dem Vergleichsbild (`.superpowers/sdd/2026-10
 waren: `SM_MossyLog` (Wurzelteller, lange Zweige), `SM_Mossy_Log_a` (krumm, Lücken), `SM_FallenFirTree`/`SM_FallenPineTree` (ganze
 umgestürzte Bäume mit Gabeln und Wurzeln).
 
-Ändern: Zahlen bzw. Tabelle in `Tools/baum_setup.py`, dann bei Claude `baum_setup.py werte` + `speichern`. Wie dick ein Stamm-Modell wirklich ist,
+Ändern: Zahlen bzw. Tabelle in `Tools/archiv-altes-ash/baum_setup.py`, dann bei Claude `baum_setup.py werte` + `speichern`. Wie dick ein Stamm-Modell wirklich ist,
 misst `werte` selbst in der Mitte des Modells (Wurzelteller und Moos an den Enden zählen nicht).
 
 ### 46.4 Nachwachsen und Verrotten
@@ -1838,7 +1838,7 @@ misst `werte` selbst in der Mitte des Modells (Wurzelteller und Moos an den Ende
 | `SetzlingMesh` | Ash\|Baum | Modell des Setzlings (leer = großer Baum, ganz klein) | je Art |
 | `NachwachsAbstand` | Ash\|Baum | nur wenn kein Spieler näher ist, wächst etwas nach | 6000 cm |
 | `BauAbstand` | Ash\|Baum | nur wenn kein Bauteil näher steht | 800 cm |
-| `VerrottReste` | Ash\|Baum | Holz und Äste am Boden verschwinden nach so vielen Sekunden **echter Zeit** ohne Spieler in der Nähe. **Entschieden 16.10.: 30 echte Minuten** (Handtest 5.3; frühere Frage: Die Vorgabe sagt „≈ 30 Spielminuten“, das wären bei 60 Minuten je Spieltag nur 75 s. Ändern: Zahl in `Tools/baum_setup.py` → `NACHWACHS_VORGABEN` → `VerrottReste` (Sekunden), dann `werte` + `speichern` – oder die Zahl Claude nennen) | 1800 s (30 Minuten) |
+| `VerrottReste` | Ash\|Baum | Holz und Äste am Boden verschwinden nach so vielen Sekunden **echter Zeit** ohne Spieler in der Nähe. **Entschieden 16.10.: 30 echte Minuten** (Handtest 5.3; frühere Frage: Die Vorgabe sagt „≈ 30 Spielminuten“, das wären bei 60 Minuten je Spieltag nur 75 s. Ändern: Zahl in `Tools/archiv-altes-ash/baum_setup.py` → `NACHWACHS_VORGABEN` → `VerrottReste` (Sekunden), dann `werte` + `speichern` – oder die Zahl Claude nennen) | 1800 s (30 Minuten) |
 | `VerrottStamm` | Ash\|Baum | ein angefangener liegender Stamm verschwindet nach **1 Spieltag** (rechnet `werte` aus der Tageslänge) | 3600 s |
 | `PruefTakt` | Ash\|Baum | so oft prüft der Baum Spielernähe und Verrotten | 30 s |
 
@@ -1857,9 +1857,9 @@ Nachwachsen und Verrotten nicht mehr.
 | Buche | `BP_AshTree_Beech_01` … `_04` | `SM_EuropeanBeech_Forest_05…08_PP` (25 / 15 / 14 / 8 m) | `SM_OldStump` | `SM_EuropeanBeech_Sapling_01/02_PP` |
 | Kiefer, Tanne | `BP_AshTree_Pine_*`, `_Fir_*` | Brushify (unverändert) | `SM_BrokenTreeStump` | – (kleiner Baum) |
 
-Die Zuordnung steht im Skript (`MODELLE` in `Tools/baum_setup.py`). Die grünen Fichten-Kopien haben je ein eigenes Blatt-Material
+Die Zuordnung steht im Skript (`MODELLE` in `Tools/archiv-altes-ash/baum_setup.py`). Die grünen Fichten-Kopien haben je ein eigenes Blatt-Material
 `Content/Ash/World/Regions/Valley/MI_Ash_Fichte_Blatt…` (Wert *Leaf Tint*, alle gleicher Grünton wie `MI_Ash_Fichte_Blatt`); die neuen halben
-und jungen Fichten legt `Tools/setup_foliage_resources.py baeume` an (Modell-Kopie, Blatt-Material, Baum-BP als Kopie von `BP_AshTree_Spruce`
+und jungen Fichten legt `Tools/archiv-altes-ash/setup_foliage_resources.py baeume` an (Modell-Kopie, Blatt-Material, Baum-BP als Kopie von `BP_AshTree_Spruce`
 mit Weichholz-Beute). Die Buchen-Texturen sind auf 4K begrenzt: Einstellung *Max Texture Size*
 4096 (vorher 8192) an diesen sechs Texturen in `Content/Vendor/EuropeanBeech/Textures/`:
 `Decoration/T_EuropeanBeech_Decoration_Albedo`, `Tileable/T_EuropeanBeech_Tileable_Albedo`, `Trunk/Trunk_02/T_EuropeanBeechTrunk_02_Albedo`,
@@ -1875,7 +1875,7 @@ wieder (z. B. nach neuem Herunterladen des Packs). Die 8K-Quelle bleibt; zurück
 3. Beute: in `ash_loot_slice.csv` die Zeilen `Ash_Tree_<Art>_Hit` (leer), `_Destruct` (leer), `_DestructTop` (Äste), `_FullDestruct` und
    `_Stueck` (Holz je Stück) anlegen, `apply_loot.py` laufen lassen, im BP `HitLootHandle`/`DestructLootHandle`/`DestructTopLootHandle`/
    `FullDestructLootHandle` auf die neuen Zeilen stellen. `StueckLootHandle` setzt `werte` selbst.
-4. Für den Wald: Foliage-Typ und Tausch-Teil über `Tools/setup_foliage_resources.py` anlegen (`FT_AshTree_<Art>` + `BP_AshInstanced_<Art>`,
+4. Für den Wald: Foliage-Typ und Tausch-Teil über `Tools/archiv-altes-ash/setup_foliage_resources.py` anlegen (`FT_AshTree_<Art>` + `BP_AshInstanced_<Art>`,
    gleiches Modell wie `DefaultMesh`; Eintrag in `PLAN` im Skript, dann Teil `baeume`). Dichte, Wind und Ausblenden setzt der Teil selbst (§46.7).
 5. Liegen die Äste der neuen Art auf demselben Material wie der Stamm (Probe: Claude schaut die Material-Plätze an), in `LOGS` in
    `baum_setup.py` ein Stamm-Modell für sie eintragen (§46.3a) – sonst bleiben am liegenden Stamm kahle Äste.
@@ -1912,7 +1912,7 @@ Hinweis zum Ausblenden: Die Baum-Materialien haben keinen Ausblend-Knoten (*PerI
 Die Wind-Grenze 15 m steht zusätzlich an den Bauteilen `StaticMesh`, `Stamm` und `StammLog` jedes Baum-BP (Bauteil anklicken → Suchwort wie oben),
 damit ein ausgetauschter Baum genauso aussieht wie die gemalte Instanz. Der Teil `wind` erwartet alle drei Bauteile; fehlt `StammLog` an einem
 Baum-BP, bricht er ab → vorher `baum_setup.py liegend_basis` laufen lassen.
-**Ändern:** Zahlen oben im Skript `Tools/setup_foliage_resources.py` (`DICHTE_BASIS`, `DICHTE_ANTEIL`, `WIND_BIS_CM`, `JUNG_AUSBLENDEN_CM`),
+**Ändern:** Zahlen oben im Skript `Tools/archiv-altes-ash/setup_foliage_resources.py` (`DICHTE_BASIS`, `DICHTE_ANTEIL`, `WIND_BIS_CM`, `JUNG_AUSBLENDEN_CM`),
 dann bei Claude Teil `baeume` laufen lassen (nur Wind/Dichte/Ausblenden neu setzen: Teil `wind`) – oder im Foliage-Typ von Hand (dann beim nächsten Lauf wieder überschrieben).
 Schon gemalte Bäume auf einer Karte übernehmen Modell und Einstellungen, wenn die Karte geöffnet wird; danach die Karte speichern.
 Die Schatten-Reichweite der Sonne ist keine Baum-Einstellung (gilt für alle Schatten) und kommt später als Grafik-Qualitätsstufe.
@@ -1958,7 +1958,7 @@ hat eine eigene Farbe: **Weichholz hell, Eschenholz mittel, Hartholz dunkel**. D
 | Eschenholz (`Ash_Wood_Ash`) | `SM_AshHolz_Esche` (Scheit 03) | `Materials/MI_AshHolz_Esche` |
 
 **Farbe ändern:** Material-Instanz doppelklicken → Wert **_Color** (Faktor auf das Kirschholz-Bild: über 1 heller, unter 1 dunkler; heute Weich
-1,5/1,35/1,0, Hart 0,5/0,42/0,36, Esche 1,05/0,97/0,82) – oder die Zahlen in `Tools/holzteile_setup.py` (`HOLZ_BODEN`) ändern und Teil `holz_boden` laufen lassen.
+1,5/1,35/1,0, Hart 0,5/0,42/0,36, Esche 1,05/0,97/0,82) – oder die Zahlen in `Tools/archiv-altes-ash/holzteile_setup.py` (`HOLZ_BODEN`) ändern und Teil `holz_boden` laufen lassen.
 **Welches Modell am Boden liegt** steht in der ESRPG-Tabelle `DT_Items`, Spalte *Static Meshes*, Eintrag **„Drop“**. Quelle der Werte:
 `Tools/ash_tables/ash_meshes.csv` (Spalte `drop`), einspielen mit `apply_meshes.py --nur-drop`.
 Die Scheite stammen aus dem Lager-Paket „Black Cherry Firewood Pieces 01“ (jetzt `Content/Vendor/B3D/…`, nicht in Git).
@@ -1987,7 +1987,7 @@ von dort). Zum Malen: `FT_AshDeadwood_<Name>` (ohne Wind, **Density** 0,1 = dün
 | **Verrott Reste** / **Verrott Stamm** | Holz am Boden / angefangener Stamm verschwinden nach so vielen Sekunden ohne Spieler | 1800 / 3600 |
 | **Stueck Loot Handle** | Beute je Stück | `Ash_Deadwood_Stueck` |
 
-**Ändern:** Zahlen in `Tools/holzteile_setup.py` (`STUECKE_AB_CM`, `TOTHOLZ_LEBEN`; die übrigen übernimmt es von `BP_AshTree_Base`), dann bei Claude
+**Ändern:** Zahlen in `Tools/archiv-altes-ash/holzteile_setup.py` (`STUECKE_AB_CM`, `TOTHOLZ_LEBEN`; die übrigen übernimmt es von `BP_AshTree_Base`), dann bei Claude
 `holzteile_setup.py totholz_werte` + `speichern` – auch nach jeder Änderung der Tageslänge. Beute: `ash_loot_slice.csv` Zeile `Ash_Deadwood_Stueck`.
 **Neues Totholz-Modell:** Modell muss entlang seiner X-Achse liegen (das Skript prüft es); Eintrag in `TOTHOLZ` (`holzteile_setup.py`) und in
 `TOTHOLZ` (`setup_foliage_resources.py`), dann `totholz_basis`, `totholz_werte`, `setup_foliage_resources.py holz`, `speichern`.
@@ -1999,8 +1999,8 @@ Totholz und Äste, alles mit blauen Schildern. Der Mischwald als Foliage war nur
 ## 47. Bogen – wo stelle ich was ein? (Bogen-Kapitel, ab 17.10.)
 
 Vorgabe: `docs/archiv/vor-umps/superpowers/specs/2026-10-17-bogen-kapitel-design.md`; Plan `docs/superpowers/plans/2026-10-17-bogen-kapitel.md`.
-Bau: `Tools/add_bogen.mjs` (Logik), `Tools/bogen_setup.py` (Werte, Kopien, Zeilen, Speichern), Fakten aus der Vorab-Prüfung
-`Tools/bogen_fakten.py`. Prüfungen: `Tools/check_bogen.py` (Teile `kern`, `pfeile`, `bewegung`, …).
+Bau: `Tools/archiv-altes-ash/add_bogen.mjs` (Logik), `Tools/archiv-altes-ash/bogen_setup.py` (Werte, Kopien, Zeilen, Speichern), Fakten aus der Vorab-Prüfung
+`Tools/archiv-altes-ash/bogen_fakten.py`. Prüfungen: `Tools/check_bogen.py` (Teile `kern`, `pfeile`, `bewegung`, …).
 
 **So ist es aufgebaut:** Der Spieler-Bogen läuft über das Bauteil **`Content/Ash/Systems/Combat/AC_AshBogen`** an der Figur
 (Bauteil „AshBogen“). Das Easy Survival RPG spannt und schießt für den Spieler nicht mehr: In `BP_AshPlayerCharacter` sitzen zwei Haken –
@@ -2016,8 +2016,8 @@ Mana-Sicht ist. Belegung ändern: Project Settings → Input → Action Mappings
 
 | Was | Wo | Hinweis |
 |---|---|---|
-| Spannzeit, Kraft, Pfeil-Tempo je Bogen | `Tools/ash_tables/ash_boegen.csv` → Claude: `bogen_setup.py werte` | alle drei Bögen 1,0 s / 1,0 / 12000; Schaden kommt aus dem Bogen selbst (`DT_Items` EquipmentAttributes, Holzbogen 25, Hartholzbogen 28, legendär 60). Langbogen 19.10. abends gelöscht (`Tools/bogen_leiter.py langbogen`) |
-| ab wann ein Schuss zählt, Tempo bei wenig Spannung | `Tools/bogen_setup.py` oben, `MIN_SPANN` 0,25, `TEMPO_MIN` 0,35 | Pfeil-Tempo = Bogen-Tempo × (0,35 + 0,65 × Spannung) |
+| Spannzeit, Kraft, Pfeil-Tempo je Bogen | `Tools/ash_tables/ash_boegen.csv` → Claude: `bogen_setup.py werte` | alle drei Bögen 1,0 s / 1,0 / 12000; Schaden kommt aus dem Bogen selbst (`DT_Items` EquipmentAttributes, Holzbogen 25, Hartholzbogen 28, legendär 60). Langbogen 19.10. abends gelöscht (`Tools/archiv-altes-ash/bogen_leiter.py langbogen`) |
+| ab wann ein Schuss zählt, Tempo bei wenig Spannung | `Tools/archiv-altes-ash/bogen_setup.py` oben, `MIN_SPANN` 0,25, `TEMPO_MIN` 0,35 | Pfeil-Tempo = Bogen-Tempo × (0,35 + 0,65 × Spannung) |
 | dieselben Werte im Editor | `AC_AshBogen` → Class Defaults → Kategorie **Ash|Bogen** | `bogen_setup.py werte` schreibt sie bei jedem Lauf neu |
 | Bewegung mit Bogen (gesenkt) | `ABP_AshFigur`: gesenkt aufrecht spielt **`BS_Ash_BowMocap_Patrol`** („Patrouille aktiv“: Stand `Bow_Patrol_Act_Idle01`, Gehen `Bow_Patrol_Act_Walk`, Laufen `Bow_Patrol_Run`), geduckt `BS_Ash_BowMocap_Crouch`; beim Zielen sind die Beine `BS_Ash_BowMocap_Stand` ← `bogen_setup.py mocap` + `patrouille_abp` | S7even 17.10. nachmittags: Bogen tief vor dem Körper statt hochgehalten. Das Paket hat „Patrouille aktiv“ nur vorwärts – deshalb dreht die Figur ohne Zielen in Laufrichtung. Voll aus dem Mocap-Paket, keine Oberkörper-Schicht |
 | Tempo mit Bogen (Mocap-Tempo) | `BP_AshPlayerCharacter` → **AshBogenTempoSt / AshBogenTempoCr** (je 0°/45°/90°/135°/180°), **AshBogenTempoPatrouille** (208), **AshBogenSprintTempo**, **AshBogenZielAnteil** (0,72) ← `bogen_setup.py mocap` | gemessen am Fuß-Tempo der Mocap-Läufe (gesenkt `Bow_Patrol_Run` ~208; beim Zielen und geduckt je Richtung: stehend vorwärts ~206, seitwärts ~172, rückwärts ~172 cm/s; geduckt ~192–287; Sprint ~560). Mit Bogen in der Hand stellt `AshBogenDrehen` die Easy-Survival-RPG-Werte RunSpeed/CrouchSpeed/SprintSpeed darauf und beim Weglegen zurück |
@@ -2030,7 +2030,7 @@ Mana-Sicht ist. Belegung ändern: Project Settings → Input → Action Mappings
 
 | Was | Wo | Hinweis |
 |---|---|---|
-| Bogen-Schlag (Linksklick ohne Zielen) | `AC_AshKampf` Rollen 11–15 = B1–B5; Werte in `Tools/kampf_setup.py`: `SCHLAG_RATE_BOGEN` 1,3, `WEITER_AB_BOGEN` 0,40, `ABBRUCH_AB_BOGEN` 0,45, `FAKTOR["B"]` 0,4 (B4/B5 0,8), `AUSDAUER["B"]` 6 (B4/B5 10), `SCHRITT_CM["B"]` 40 → Claude: `kampf_setup.py zeilen marken werte` | Kombo aus fünf Klicks: `Bow_Melee01`, `Bow_Melee02/03_Light`, dann hart `Bow_Melee04/05_Hard` (S7even 17.10. nachmittags); Zeilen heißen `Faust_B1..B5` (Muster des Faustkampfs) |
+| Bogen-Schlag (Linksklick ohne Zielen) | `AC_AshKampf` Rollen 11–15 = B1–B5; Werte in `Tools/archiv-altes-ash/kampf_setup.py`: `SCHLAG_RATE_BOGEN` 1,3, `WEITER_AB_BOGEN` 0,40, `ABBRUCH_AB_BOGEN` 0,45, `FAKTOR["B"]` 0,4 (B4/B5 0,8), `AUSDAUER["B"]` 6 (B4/B5 10), `SCHRITT_CM["B"]` 40 → Claude: `kampf_setup.py zeilen marken werte` | Kombo aus fünf Klicks: `Bow_Melee01`, `Bow_Melee02/03_Light`, dann hart `Bow_Melee04/05_Hard` (S7even 17.10. nachmittags); Zeilen heißen `Faust_B1..B5` (Muster des Faustkampfs) |
 | Ausweichen mit Bogen | `AC_AshDodge` → **BogenAnims / BogenAnimsCr**; Weg/Zeitfenster `AUSWEICH_WEG` (150/120 cm), `AUSWEICH_FENSTER` in `bogen_setup.py` → `bogen_setup.py ausweichen` | hinten/links/rechts Bogen-Kopien mit eingerechnetem Wurzelweg, vorn normale Rolle |
 | Treffer mit Bogen | `BP_AshPlayerCharacter` → **BogenTreffer / BogenTrefferCr** (Reihenfolge vorn, hinten, links, rechts), **BogenTrefferVorn** (Zufalls-Varianten von vorn: `Bow_St_Hit_Ligjt_F`, `Bow_MeleeHit06`, `Bow_MeleeHit08`) → `bogen_setup.py treffer` | Funktion `AshSetHitReaction`; die großen Taumler `Bow_MeleeHit02/03/04/09` (80–125 cm zurück) sind umgerechnet, aber noch nicht eingebaut |
 | Tod mit Bogen | `BP_AshPlayerCharacter` → **BogenTod / BogenTodCr**, **AshTodNormal**; Fallrichtung `TOD_FALL` in `bogen_setup.py` | `AshHealthZero` setzt vor dem Tod ESRPGs `DeathDefaultAnim` |
@@ -2098,7 +2098,7 @@ Treffer, Tod, Leerlauf, Spann- und Schuss-Animation, Ziehen/Wegstecken. Sprint (
 | Pfeil sinkt früher/später (21.10.) | `AC_AshBogen` → Class Defaults → **Ash › Bogen** → **PfeilSchwerkraft** (Vielfaches von 980 cm/s², 1,0 = normal; größer = sinkt früher). Der Pfeil bekommt den Wert beim Abschuss als ProjectileGravityScale; ist PfeilFlachBis > 0, rechnet der Ausgleich damit. Skript `add_bogen.mjs schwerkraft`. |
 | Pfeilweite / Pfeiltempo (je Bogen, 21.10.) | **Im Editor selbst:** `Content/Ash/Systems/Combat/AC_AshBogen` öffnen → Class Defaults → Kategorie **Ash › Bogen** → **BogenTempo** (drei Werte in der Reihenfolge Holz, Hartholz, Legende; cm/s bei voll gespanntem Bogen, seit 21.10. abends 7000 („droppt zu früh“ bei 5500); Hüftschuss-Kombo = Wert × (0,35 + 0,65 × 0,6); mehr = weiter und flacher), speichern, Play neu starten. Endwerte Claude sagen, sonst setzt `bogen_setup.py werte` sie aus `Tools/ash_tables/ash_boegen.csv` Spalte **pfeil_tempo** zurück. Daneben **BogenKraft** (Schaden-Faktor) und **BogenSpannzeit** aus derselben Tabelle. |
 | Pfeil seitlich neben dem Holz (je Bogen) | **Im Editor selbst:** `Content/Ash/Systems/Combat/AC_AshBogen` öffnen → Class Defaults → Kategorie **Ash › Bogen** → **PfeilSeite** (drei Werte in der Reihenfolge Holz, Hartholz, Legende; cm nach rechts in Blickrichtung, größer = weiter rechts vom Holz), speichern, Play neu starten; Claude die Endwerte sagen, damit sie in die Tabelle kommen (sonst setzt `bogen_setup.py werte` sie zurück). Tabelle: `Tools/ash_tables/ash_boegen.csv` Spalte **pfeil_seite** (cm nach rechts in Blickrichtung ab dem Auflage-Sockel; +1 = Achse ~1 cm weiter rechts vom Holz; seit 20.10. Holz 7,5 / Hartholz 3 / Legende 8,5, Achse dann ~2 / 2,5 / 5,5 cm neben der Bogenmitte, Kontrolle `check_bogen.py pfeil_mass <Bogen>`; alt: halbe Bogendicke + halber Pfeil; Holz 2 / Hartholz 3 / Legende 6) → `bogen_setup.py werte` → `AC_AshBogen` → **PfeilSeite** (Liste je Bogen-Index); Spalte **klasse** → **BogenKlassen** (Klassenname des Gegenstands in der Hand, damit `BgBogenIndex` den Bogen schon beim Zielen kennt) | S7even 19.10. abends: „Pfeilspitze bei Legend/Hartholz passt nicht“ – die Achse lief bei allen Bögen mitten durchs Holz (`check_bogen.py pfeil_mass <Bogen>` misst Achse gegen Bogen-Längsachse und gegen PfeilSeite, Bilder `Bild_Pfeil_<Bogen>_*`); `AshBogenPfeil` schiebt die Achse um PfeilSeite nach links (−Y der Blickdrehung Finger → Auflage). Liegt der Pfeil auf der falschen Seite: Vorzeichen in `bewegung_abp.mjs bogen_pfeil` (`(* -1.0 seite)`) |
-| Bogen-Leiter: Stufe, Beruf, Zutaten je Bogen | Freischaltung: `Tools/build_recipe_info.py` Abschnitt ONE (`Weapon_Bow` Start, `Ash_Recipe_HunterBow` Stufe 2 / Holz 2) → `python Tools/build_recipe_info.py` → Claude: `apply_crafting_lists.py` (Start-Listen) + `setup_crafting.py` (Berufe); Zutaten: `Tools/ash_tables/ash_recipes_slice.csv` (Weapon_Bow 1 Weichholz + 1 Pflanzenschnur, HunterBow 2 Hartholz + 1 Sehne) → `bogen_leiter.py rezepte` (schreibt auch gut ×1,5 / meisterhaft ×2) | S7even 19.10. abends: Holzbogen von Anfang an, Hartholzbogen Stufe 2; legendärer Bogen Tier 3 mit besonderen Materialien, noch ohne Rezept |
+| Bogen-Leiter: Stufe, Beruf, Zutaten je Bogen | Freischaltung: `Tools/archiv-altes-ash/build_recipe_info.py` Abschnitt ONE (`Weapon_Bow` Start, `Ash_Recipe_HunterBow` Stufe 2 / Holz 2) → `python Tools/archiv-altes-ash/build_recipe_info.py` → Claude: `apply_crafting_lists.py` (Start-Listen) + `setup_crafting.py` (Berufe); Zutaten: `Tools/ash_tables/ash_recipes_slice.csv` (Weapon_Bow 1 Weichholz + 1 Pflanzenschnur, HunterBow 2 Hartholz + 1 Sehne) → `bogen_leiter.py rezepte` (schreibt auch gut ×1,5 / meisterhaft ×2) | S7even 19.10. abends: Holzbogen von Anfang an, Hartholzbogen Stufe 2; legendärer Bogen Tier 3 mit besonderen Materialien, noch ohne Rezept |
 | Nachladen nach dem Schuss (Zeiten) | `AC_AshBogen` → **NachladenAb** (0,6 s nach dem Schuss startet Reload_Back), **NachladenPfeilAb** (0,5 s später Pfeil wieder da), **NachladenDauer** (0,8 s: dann Ziel-Schleife bzw. Senken) ← `bogen_setup.py essential_werte` | NachladenAb + NachladenDauer muss ≤ 0,6 + 0,8 (Clip-Ende minus Ausblendung) bleiben, sonst zeigt der Oberkörper 0,1–0,2 s die Grundhaltung und kippt (S7even 19.10. spät, Video). Prüfung `check_bogen.py nachladen_diag`. Beim Nachladen ist der Zielversatz aus (**AshBogenNachladen** im ABP) |
 | Pfeil ziehen nach dem Bogen-Ziehen | `AC_AshBogen` → **ErstladenAb** (1,6 s nach dem Bogen-in-die-Hand, = Länge des Zieh-Clips Equip_Quick; der Zieh-Clip ist keine Montage, darum feste Zeit) ← `bogen_setup.py essential_werte`; Logik in `BgTick` (`add_bogen.mjs erstladen`): **LadenNoetig** beim Bogen-in-die-Hand, dann Nachlade-Clip (Zeiten wie nach dem Schuss), vorher kein Pfeil, kein Spannen, keine Schuss-Kombo | S7even 19.10. spät. Abschalten: Schritt `erstladen` nicht mehr laufen lassen bzw. `schusskombo` neu (schreibt BgTick/BgPfeilRuhe/BgEingabe ohne LadenNoetig). Prüfung `check_bogen.py erstladen` |
 | Bogen dicker/dünner | `Tools/blender/bogen_dicker.py <ein.fbx> <aus.fbx> <Faktor>` (Querschnitt um die Mitte des Körpers, Spitzen und Sehne bleiben) → festes Modell neu einspielen (Material behalten), `bogen_rig.py` → `bogen_setup.py bogen_import neu <Bogen>` → `bogen_griff.py sehne`, `check_bogen.py sehne_alle` | 19.10.: legendärer Bogen 1,25 (7,0 → 8,7 cm dick) |
@@ -2130,7 +2130,7 @@ Zeile `set_render` in `Tools/add_menus.mjs`, Texte `opt_r*` in `Tools/setup_menu
   sonst würde auch die Editor-Oberfläche die Sprache wechseln (sie muss Englisch bleiben). Spieltexte im Editor-Play in einer Sprache
   ansehen: Edit → Editor Preferences → General → Region & Language → **Preview Game Language**.
 - Ohne diese Einstellung zeigt das Editor-Play immer Englisch: Die Engine lädt beim Play-Start die Grundsprache neu, `culture=de` davor wirkt nicht. Prüfläufe mit
-  deutschen Texten: direkt vor der Prüfung `ue_remote.py "G:/Game/Tools/pruefung_deutsch.py" --project Ash`, das schaltet nur für diesen einen Lauf um und danach alles zurück.
+  deutschen Texten: direkt vor der Prüfung `ue_remote.py "G:/Game/Tools/archiv-altes-ash/pruefung_deutsch.py" --project Ash`, das schaltet nur für diesen einen Lauf um und danach alles zurück.
 - Woher die Texte kommen: Unreal-Lokalisierung, Ziel „Game“ (Grundsprache Englisch, dazu Deutsch). Dateien in
   `Ash/Content/Localization/Game/{en,de}/` (`Game.po` = Übersetzungen als Text, `Game.locres` = was das Spiel liest).
 - Neue oder geänderte Texte übernehmen (ohne Editor-Fenster, Git Bash im Repo):
@@ -2158,14 +2158,14 @@ Eisen-/Stahl-Rezepte brauchen dazu die Berufsstufe: Konsole (Taste ^) `ke * AshT
 - Zutaten der Kiste: Zeile `Ash_Debug_Werkbereich` in `Tools/ash_tables/ash_loot_slice.csv` (Form `Gegenstand:1:Menge-Menge`), danach
   `Tools/ue_remote.py "G:/Game/Tools/ash_tables/apply_loot.py Ash_Debug_Werkbereich"`.
 - Plätze und Orte: Stationen direkt auf der Karte im Editor verschieben, danach speichern. Das Aufstell-Skript ist gelöscht.
-- Prüfung (Play, 1 Spieler): `Tools/run_check.sh Tools/check_werkbereich.py ASH-WBCHECK` – Kiste voll, jede Station öffnet mit der richtigen
+- Prüfung (Play, 1 Spieler): `Tools/run_check.sh Tools/archiv-altes-ash/check_werkbereich.py ASH-WBCHECK` – Kiste voll, jede Station öffnet mit der richtigen
   Liste, je Station ein Rezept hergestellt.
 
 ## 50. Schwert-Kampf – wo stelle ich was ein? (Schwert-Kapitel Teil 2, 23.10.)
 
 Das Schwert kämpft seit 23.10. über denselben Baustein wie die Faust (`AC_AshKampf`, §43). Animationen aus dem 9CG Sword Animation
 Pack (`/Game/Vendor/SwordAnimations9CG`), umgerechnet nach `Characters/Animations/Kampf/Schwert` (`A_Ash_Sword_*`).
-Skript für alles hier: `Tools/schwert_kampf.py` (Teile `umrechnen`, `zeilen`, `marken`, `schwung`, `werte`, `ziehen`, `pruefen`).
+Skript für alles hier: `Tools/archiv-altes-ash/schwert_kampf.py` (Teile `umrechnen`, `zeilen`, `marken`, `schwung`, `werte`, `ziehen`, `pruefen`).
 
 **Tasten mit Schwert in der Hand (seit 23.10. abends, Teil 3 – Clips aus BCD CoolSword V3):** Linksklick leichte Kombo, Rechtsklick schwere Kombo (dreimal = WH → WH2 → WH3; **Aufladen durch Halten seit 24.10. aus** – S7even „wieder weg“, Schalter `LADE_AN` in `schwert_kampf.py`, dann `werte`), Strg halten Block (Parade = kurz vor dem Treffer blocken, danach Linksklick = Konter), im Sprint Linksklick = Lauf-Angriff. Hinrichtung/Schleich wie bisher (ESRPG-Weg).
 Treffer blocken, danach Linksklick = Konter), im Sprint Linksklick = Lauf-Angriff. Hinrichtung/Schleich wie bisher (ESRPG-Weg).
@@ -2181,10 +2181,10 @@ Treffer blocken, danach Linksklick = Konter), im Sprint Linksklick = Lauf-Angrif
 | Block-Schleife / Kampfhaltung | `AC_AshKampf` → Ash › Kampf → `BlockAnimSchwert` / `HaltungAnimSchwert` | `A_Ash_Sword_Block_Loop` (9CG, hängende Deckung) / `A_Ash_Sword_Anim_CS3_Idle` (BCD; Rolle `Stehen`) |
 | Ziehen / Wegstecken (linke Hüfte, im Stand) | `AC_AshHolster` → `ZiehAnims` Index 12 / 13 | `A_Ash_Sword_Sword1h_Equip` / `A_Ash_Sword_Sword1h_Holster` (Kubold Sword Animset Pro seit 24.10.; Griff 0,20 / Loslassen 0,72 s – `ZIEH` in `schwert_kampf.py ziehen` und `ZIEH_GRIFF_FEST` in `bewegung_setup.py`; Kubold hält das Schwert wie BCD, das 9CG-Ziehen passte nicht zum BCD-Griff) |
 
-Andere Kombo nehmen: in `Tools/schwert_kampf.py` oben im Wörterbuch `A` die Quell-Namen tauschen (z. B. `Combo_Attack_03_01`), dann
+Andere Kombo nehmen: in `Tools/archiv-altes-ash/schwert_kampf.py` oben im Wörterbuch `A` die Quell-Namen tauschen (z. B. `Combo_Attack_03_01`), dann
 `umrechnen`, `zeilen`, `marken`, `zeilen`, `schwung`, `werte`, `pruefen` laufen lassen.
 
-Quelle wechseln: Wörterbuch `A` in `Tools/schwert_kampf.py` (BCD-Namen `Anim_CS3_*` erkennt `ist_bcd`); danach `umrechnen`, `zeilen`, `marken`, `zeilen`, `schwung`, `werte`, `griffbcd`, `bewegung`, `pruefen`. Griff in der Hand = BCD-Sockel `S_SwordV3_R` (Teil `griffbcd`, vorige Lagen `Tools/ash_tables/backup/schwert_sockel_vor_bcd.json`).
+Quelle wechseln: Wörterbuch `A` in `Tools/archiv-altes-ash/schwert_kampf.py` (BCD-Namen `Anim_CS3_*` erkennt `ist_bcd`); danach `umrechnen`, `zeilen`, `marken`, `zeilen`, `schwung`, `werte`, `griffbcd`, `bewegung`, `pruefen`. Griff in der Hand = BCD-Sockel `S_SwordV3_R` (Teil `griffbcd`, vorige Lagen `Tools/ash_tables/backup/schwert_sockel_vor_bcd.json`).
 
 ### 50.2 Stellknöpfe
 | Was | Wo | Wert |
@@ -2199,21 +2199,21 @@ Quelle wechseln: Wörterbuch `A` in `Tools/schwert_kampf.py` (BCD-Namen `Anim_CS
 | Parade-Fenster | wie Faust: `BP_AshPlayerCharacter` → `ParryWindow` (§43.5) | 0,2 s |
 | Aufladen (Rechtsklick halten, **seit 24.10. aus**: `LADE_AN = False`) | `LADE_AN`, `LADE_MAX`, `LADE_BONUS` in `schwert_kampf.py` (dann `werte`) – landet in `AC_AshKampf.LadeMax`/`LadeBonus`, Haltepunkt je Rolle `LadePunkt[23/26/27]` = Scheitel des Ausholens | 1,5 s · Schaden × (1 + 1,0 × Anteil) |
 
-**Achtung:** `Tools/kampf_setup.py werte` schreibt die Felder von `AC_AshKampf` nur bis Rolle 18 – danach `schwert_kampf.py werte` wiederholen.
-Nach einem Neubau von `AC_AshKampf` mit `Tools/add_kampf.mjs` zuletzt `bogen_schuss schwert schwert2 schwert3 schwert4 schwert5` laufen lassen, danach `fix_mallet_toggle.mjs` und `schwert_kampf.py werte`.
+**Achtung:** `Tools/archiv-altes-ash/kampf_setup.py werte` schreibt die Felder von `AC_AshKampf` nur bis Rolle 18 – danach `schwert_kampf.py werte` wiederholen.
+Nach einem Neubau von `AC_AshKampf` mit `Tools/archiv-altes-ash/add_kampf.mjs` zuletzt `bogen_schuss schwert schwert2 schwert3 schwert4 schwert5` laufen lassen, danach `fix_mallet_toggle.mjs` und `schwert_kampf.py werte`.
 **Kampfbewegung mit Schwert (seit 23.10. mittags; seit 24.10. BCD V3 Gehen/Joggen, Sprint vorwärts = 9CG `Run_Fast_Combat`, Rolle `Sprint` in `schwert_kampf.py`, Wahl auf der Seite „Schwert Joggen“):** Mit gezogenem Schwert kommt der ganze Körper beim Stehen, Gehen, Laufen, Seitwärts- und
 Rückwärtslaufen (auch im Block) aus `BS_Ash_Sword_Combat` (`Characters/Animations/Kampf/Schwert`, 9CG `Walk_Combat`/`Run_Combat` in 8 Richtungen,
 Stand `Idle_Combat`, Sprint vorwärts `Run_Fast_Combat`). Proben-Tempo: Gehen 206, Joggen 515, Sprint 721 – im Mischraum-Fenster die Punkte
 verschieben oder `BEW_GANG`/`BEW_SPRINT` in `schwert_kampf.py` ändern und Teil `bewegung` laufen lassen. Schalter `AshSchwertBeine` in
 `ABP_AshFigur` (Funktion `AshSchwertUpdate`: Schwert in der Hand, nicht geduckt, am Boden, nicht im Wasser), gebaut mit
-`node Tools/bewegung_abp.mjs schwert_beine`. Geduckt bleibt das GASP-Schleichen. Play-Prüfung: `check_gasp_bewegung.py schwert_lauf_bew`.
+`node Tools/archiv-altes-ash/bewegung_abp.mjs schwert_beine`. Geduckt bleibt das GASP-Schleichen. Play-Prüfung: `check_gasp_bewegung.py schwert_lauf_bew`.
 **Griff der 9CG-Clips (24.10. abends, S7even: „repariere den Griff von Sprint und Block“):** 9CG hält das Schwert anders als der
 heutige BCD-Hand-Sockel: 32° steiler, je nach Schwert 10–11 cm versetzt. Deshalb tragen die 9CG-Clips der Figur die Animationskurve
 `AshGriff9CG` = 1. Das sind Sprint `Run_Fast_Combat_Loop_RM`, `Block_Loop`, `Block_Hit`, `Block_Hit_Break` und `Parry_R`.
 `AC_AshKampf.GriffKurve` läuft jedes Bild über `ArmOptik` und versetzt das Schwert in der Hand um Kurve × Korrektur des Sockels.
 Die Werte stehen in `Griff9Namen`/`Griff9Korr`, Grundlage ist die Sicherung `Tools/ash_tables/backup/schwert_sockel_vor_bcd.json`.
 Die Kurve blendet mit der Animation über, deshalb gibt es keinen Sprung (Block an: 0 → 1 in 0,15 s, Sprint: mit dem Tempo).
-Bau: `node Tools/add_kampf.mjs griff9cg`, dann `node Tools/add_kampf.mjs schwert4 --only ArmOptik`, dann
+Bau: `node Tools/archiv-altes-ash/add_kampf.mjs griff9cg`, dann `node Tools/archiv-altes-ash/add_kampf.mjs schwert4 --only ArmOptik`, dann
 `schwert_kampf.py griffkurve`. Kommt eine 9CG-Rolle neu dazu, trägst du sie in `GRIFF9_ROLLEN` ein. Prüfung:
 `check_gasp_bewegung.py schwert_griff_bew` misst Stehen, Block, Joggen, den Übergang und den Sprint, mit Bildern.
 **Steh-Haltung aufgerichtet (24.10. abends, S7even: „die idle sieht aus als hat der typ einen riesen bauch“):** Der BCD-Steh-Clip lehnt den
@@ -2246,8 +2246,8 @@ hat“. Seitdem gilt mit gezogenem Schwert (Plan `docs/superpowers/plans/2026-10
 Lauf-Angriff (BCD D01), Konter (BCD D02), Block/Parade (9CG), Ziehen/Wegstecken (Kubold) und Ausweichen bleiben. Ohne Schwert gelten die
 alten Werte (515 cm/s, Anfahren 800, Bremsen 2000, Drehung in Laufrichtung): `AshSchwertSteuer` merkt sich Bremsreibung und Sprint-Tempo
 und setzt sie beim Wegstecken zurück. Reihenfolge beim Neubau: `schwert_kampf.py umrechnen, zeilen, marken, zeilen, schwung, werte, griffps,
-griffkurve, bewegung, pruefen`, dann `node Tools/add_kampf.mjs schwert5 --only NaechsteRolle`, `node Tools/add_kampf.mjs schwert_steuer`,
-`node Tools/bewegung_abp.mjs kombo_lenken`. Achtung: `griffbcd` und `aufrichten` gehen vom Steh-Clip aus und passen seit Teil 4 nicht mehr
+griffkurve, bewegung, pruefen`, dann `node Tools/archiv-altes-ash/add_kampf.mjs schwert5 --only NaechsteRolle`, `node Tools/archiv-altes-ash/add_kampf.mjs schwert_steuer`,
+`node Tools/archiv-altes-ash/bewegung_abp.mjs kombo_lenken`. Achtung: `griffbcd` und `aufrichten` gehen vom Steh-Clip aus und passen seit Teil 4 nicht mehr
 ohne Weiteres. Zurück zu BCD: Wörterbuch `A` und `BEW_*` (Kommentare nennen die alten Werte), Tabellen-Sicherung
 `Tools/ash_tables/backup/DT_AshAnimations_Player_vor_ps.csv`. Test-Figur: Satz 19 „Powerful Sword“ nutzt den Spiel-Bewegungsraum,
 Satz 1 BCD V3 hat seit 25.10. einen eigenen (`SATZ_SPIEL` in `anim_testsaetze.py`); `SatzSetzen` trägt das Satz-Tempo auch in
@@ -2264,7 +2264,7 @@ Schnellleiste. **Bild auf** = nächster Satz, **Bild ab** = voriger. Name und ge
 Tasten im Satz wie im Spiel: Linksklick = leichte Kombo, Rechtsklick = schwere Kombo, Strg = Block (Parade),
 Sprint + Linksklick = Lauf-Angriff. Die Figur gilt bis zum Ende der Play-Sitzung, danach startest du wieder normal.
 
-**Die 18 Sätze** (Liste `SAETZE` in `Tools/anim_testsaetze.py`):
+**Die 18 Sätze** (Liste `SAETZE` in `Tools/archiv-altes-ash/anim_testsaetze.py`):
 1 BCD V3 (heute im Spiel), 2 BCD V2, 3 BCD erste Fassung, 4 Kubold Sword, 5 Kubold SnS, 6 9CG, 7 Essential Sword & Shield,
 8 Simple Survival, 9 Flexible Combat (Axt-und-Schild-Satz), 10 Quaternius, 11–18 Mischungen (BCD-Hiebe mit Kubold-,
 9CG- oder Simple-Survival-Bewegung, Kubold-Hiebe mit BCD-Bewegung, SnS-Hiebe mit Kubold-Bewegung, V2-Hiebe mit V3-Bewegung,
@@ -2279,7 +2279,7 @@ Kubold leicht + BCD schwer, kleine Pakete). Fehlt einem Paket eine Rolle, kommt 
   Figur ändert sich also nichts. `GriffTick` versetzt das Schwert in der Hand um `SatzGriff` (nur beim 9CG-Satz,
   9CG-Griff aus `Tools/ash_tables/backup/schwert_sockel_vor_bcd.json`).
 - Tor `BP_AshAnimTestTor` (Instanz `Ash_Test_AnimTest_Tor` in L_AshTests_V2, Hof 2 Waffen): setzt die Figurenwahl der Spielinstanz auf die
-  Test-Figur und lädt L_AshTests_V2 neu (Prüfung `Tools/check_anim_tor.py`). Startausrüstung der Test-Figur: Zeile `Ash_AnimTest` in DT_StartingEquipment (Schwert).
+  Test-Figur und lädt L_AshTests_V2 neu (Prüfung `Tools/archiv-altes-ash/check_anim_tor.py`). Startausrüstung der Test-Figur: Zeile `Ash_AnimTest` in DT_StartingEquipment (Schwert).
 
 **Nachtrag 24.10. nachmittags (S7even: „Beine und Oberkörper bewegen sich anders“, zwei unabhängige Prüfer):**
 - Ursache war die Oberkörper-Haltungs-Schleife (AshKampf, Kanal Shooting): Sie spielte mit Schwert immer den Steh-Clip, auch beim
@@ -2307,16 +2307,16 @@ Stellen und richtet nur auf, was zurücklehnt:
 (oberer Rücken −9° → 0°). Die Originale liegen in `/Game/Ash/Dev/AnimTest/Sicherung/<Clip>_original`, jeder Lauf rechnet von dort aus.
 `aufrichten_messen` misst nur. Bilder: `check_gasp_bewegung.py animtest_stand_bild_bew 1,6,8,10` (echtes Profil je Satz).
 
-**Satz ändern oder neu:** In `Tools/anim_testsaetze.py` die Rollen in `SAETZE` ändern (Form `Paket:Clipname`, Paket-Kürzel in
+**Satz ändern oder neu:** In `Tools/archiv-altes-ash/anim_testsaetze.py` die Rollen in `SAETZE` ändern (Form `Paket:Clipname`, Paket-Kürzel in
 `PAKETE`), dann ohne Play: `anim_testsaetze.py liste` (prüft die Namen), `umrechnen`, `bauen`, `pruefen`.
-Neubau von Grund auf: `anim_testsaetze.py anlegen` → `node Tools/add_animtest.mjs figur` → `node Tools/add_animtest.mjs abp` →
+Neubau von Grund auf: `anim_testsaetze.py anlegen` → `node Tools/archiv-altes-ash/add_animtest.mjs figur` → `node Tools/archiv-altes-ash/add_animtest.mjs abp` →
 `anim_testsaetze.py abp_pin` (blendet den Eingang „Blend Space“ am Schwert-Abspieler ein)
 → Editor neu starten (erst dann ist der Eingang da) → `add_animtest.mjs abp_link` → `anim_testsaetze.py abp` (Standardwert!)
 → `bauen` → `anim_testsaetze.py tor` → `add_animtest.mjs tor` → `anim_testsaetze.py tor_setzen`.
 Play-Prüfungen: `check_gasp_bewegung.py animtest_bew` (Satz-Wechsel, Hieb, Griff), `animtest_tor_bew` (Tor),
 `animtest_bild_bew` (je Satz ein Stand- und ein Hieb-Bild).
 
-**Gewinner übernehmen:** die Rollen des Satzes in `A` von `Tools/schwert_kampf.py` eintragen und dessen Teile laufen lassen
+**Gewinner übernehmen:** die Rollen des Satzes in `A` von `Tools/archiv-altes-ash/schwert_kampf.py` eintragen und dessen Teile laufen lassen
 (§50).
 
 ## 52. Lager: BCD-Mannequin spielbar machen (24.10.)
@@ -2427,7 +2427,7 @@ Die Figur heißt `ThirdPersonBP/Blueprints/BP_BCD_Player`, der Spielmodus `BP_BC
 - Die Montagen liegen in `/Game/BCD_Spieler`. Sie nutzen die Fassungen mit Wurzelweg, die Figur macht also echte Schritte.
 - Kubold- und 9CG-Clips laufen am BCD-Skelett, weil ihre UE4-Skelette dort unter **Compatible Skeletons** eingetragen sind
   (Skelett `SK_Mannequin_Skeleton_CS3` → Details).
-- Bauskripte: `Tools/lager_bcd_spieler.py` (Teile montagen, werte, inplace) und `Tools/lager_bcd_spieler.mjs` (figur, abp). Der Lager-Editor
+- Bauskripte: `Tools/archiv-altes-ash/lager_bcd_spieler.py` (Teile montagen, werte, inplace) und `Tools/archiv-altes-ash/lager_bcd_spieler.mjs` (figur, abp). Der Lager-Editor
   hat dieselben Blueprint-Werkzeuge wie Ash, nur auf Port 8001.
 - Die Vorlage `ThirdPersonCharacter` enthielt einen UE4-VR-Knoten (`InputAction ResetVR` → „Reset Orientation and Position“). Er ließ
   das Kompilieren scheitern, und damit kam keine Taste an. Am 24.10. wurde er gelöscht.
@@ -2470,7 +2470,7 @@ Animationen aus dem neuen Paket. Gebaut als Kopien der BCD-Figur; Tasten und Kom
   hängt es an `S_SwordV3_R`, den es am Paket-Modell nicht gibt. Python kann weder den Sockel einer Komponente noch Name oder Knochen
   eines Modell-Sockels setzen.
 - Die Schaukarte V1 nutzt ein `SM_Sword`, das im Paket fehlt. Deshalb trägt auch V1 das `SM_CombatSword`.
-- Bauskripte: `Tools/lager_hs_spieler.py <1|2> vorbereiten | abp | figur | karte` und `Tools/lager_hs_spieler.mjs <1|2>` (Construction Script).
+- Bauskripte: `Tools/archiv-altes-ash/lager_hs_spieler.py <1|2> vorbereiten | abp | figur | karte` und `Tools/archiv-altes-ash/lager_hs_spieler.mjs <1|2>` (Construction Script).
 - Spieltest 25.10. (Skript, beide Figuren): Hieb 1 → 2, Laufen 400, Ausweichen zurück 193 cm (V1) / 217 cm (V2), Sprint 600, Sprung
   steigt und fällt. Mit Katana-Evade (V2): 292 cm zurück. Nach dem Zurückstellen auf DSS3-Laufen nicht neu im Spiel getestet (gleiche Werte wie beim ersten Test). Ob das Schwert richtig in der Hand sitzt, ist nur im Handtest zu sehen.
 - Bekannt, auch bei der BCD-Figur: Beim ersten Hieb meldet das Protokoll „Accessed None … GetCurrentActiveMontage“. Das ist harmlos,
@@ -2524,7 +2524,7 @@ Entwurf `docs/archiv/vor-umps/superpowers/specs/2026-10-25-kleidung-design.md`, 
   Masked). Drei Textur-Parameter **AshMask_Body / AshMask_Legs / AshMask_Feet**: schwarz = Haut weg. Die Masken liegen als
   `T_AshClothMask_<Bereich>` im Kleidungs-Ordner (Forearms, UpperArms, Torso, Thighs, Calves, Feet, dazu Kombinationen TorsoUpperArms,
   TorsoArms, Legs; White = nichts weg). Sie kommen aus Blender nach Knochen-Bereichen: `blender -b -P Tools/blender/kleidung_masken.py --
-  <Körper-FBX> <Ausgabeordner>`, dann `ue_remote.py "G:/Game/Tools/kleidung_setup.py masken_import"`. Kombinationen rechnet man mit PIL
+  <Körper-FBX> <Ausgabeordner>`, dann `ue_remote.py "G:/Game/Tools/archiv-altes-ash/kleidung_setup.py masken_import"`. Kombinationen rechnet man mit PIL
   (Multiplikation) zusammen, siehe Plan-Stand.
 - **Unterkleidung**: Bauteil `MH_Outfit` trägt seit 27.10. `SK_AshBruche_Knie_MH`: die Cultist-Stoffhose `caster_pants_02` (MetaHuman-Maß)
   in Blender unter dem Knie geschnitten, an das MetaHuman-Skelett gebunden und mit den Skin-Gewichten der Haut versehen (Paket-Skelett und
@@ -2534,7 +2534,7 @@ Entwurf `docs/archiv/vor-umps/superpowers/specs/2026-10-25-kleidung-design.md`, 
   schaltet `AC_AshKleidung` Platz 0 auf `M_AshUnsichtbar`; ohne Hose liegt die Maske `T_AshClothMask_Knee` (Becken, Oberschenkel, Bauch
   z 49 bis vorn 110 / seitlich 111,5 / hinten 113 der Ruhelage, je 1 cm unter der Bundkante) auf `AshMask_Legs`. Ungenutzt daneben: `SK_AshBruche` (Epic-Umbau), `MI_AshBruche_Cultist`.
 - **Hautfarbe ohne gemalte Unterwäsche**: `MI_Body_Baked` → „Basecolor Baked“ = `T_AshBody_BC` (Kopie von `T_Body_BC`, Unterwäsche mit
-  Hautfarbe übermalt: `kleidung_setup.py haut_export` → `python Tools/kleidung_haut_unterwaesche.py` → `kleidung_setup.py haut_import`).
+  Hautfarbe übermalt: `kleidung_setup.py haut_export` → `python Tools/archiv-altes-ash/kleidung_haut_unterwaesche.py` → `kleidung_setup.py haut_import`).
   Das Epic-Original bleibt unangetastet. Die Bereichsmasken bleiben für richtige Kleidung und Rüstung.
 - **Körper nicht in der Strahlverfolgung**: `CharacterMesh0` in beiden Spieler-BPs hat `Visible in Ray Tracing` aus (`kleidung_setup.py
   koerper_rt`). Sonst nimmt Lumens Hardware-Strahlverfolgung per Maske ausgeblendete Haut als festen Körper und Kleidung direkt davor
@@ -2549,7 +2549,7 @@ Entwurf `docs/archiv/vor-umps/superpowers/specs/2026-10-25-kleidung-design.md`, 
    `apply_loot.py Ash_Debug_Kleidung`, `apply_crafting_lists.py`.
 3. Zeile in `ash_kleidung.csv`: Platz, Modell, Maske (welche Körperbereiche das Stück bedeckt), eigene Materialinstanz, falls Farbe abweicht.
 4. `apply_kleidung.py`, dann `--check`.
-5. Play-Prüfung `ue_remote.py "G:/Game/Tools/check_kleidung.py alle" --project Ash` (Ergebnis in `Ash/Saved/Logs/Ash.log`, Zeile
+5. Play-Prüfung `ue_remote.py "G:/Game/Tools/archiv-altes-ash/check_kleidung.py alle" --project Ash` (Ergebnis in `Ash/Saved/Logs/Ash.log`, Zeile
    `ASH-KLEIDUNGCHECK PASSED alle`). Falle: direkt nach neuen DT_Items-Zeilen kennt der erste Play-Lauf die Zeile noch nicht – zweiter Lauf.
 6. Bild im Spiel (Vorlage `scratchpad/play_bild.py` im Plan-Stand) und Eintrag in STAND.
 
@@ -2584,7 +2584,7 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
    „MetaHuman … assembled“ meldet. Speichern (Strg+Shift+S).
 6. Creator schließen, nächsten Kopf.
 
-**Danach (Claude):** `Tools/figur_bindungen.py` baut je Kopf die Groom-Bindungen, `apply_figur.py` spielt die Köpfe in die Listen ein,
+**Danach (Claude):** `Tools/archiv-altes-ash/figur_bindungen.py` baut je Kopf die Groom-Bindungen, `apply_figur.py` spielt die Köpfe in die Listen ein,
 `check_player_hair.py` prüft, dass auf keiner Stufe gebackene Frisur sichtbar ist. Die Gesichts-Meshes liegen unter
 `/Game/MetaHumans/MH_Ash_M_K<n>/Face/SKM_MH_Ash_M_K<n>_FaceMesh`; in `ash_figur_teile.csv` steht je Kopf eine Zeile `Kopf_K<n>`.
 
@@ -2594,40 +2594,40 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
   `ash_figur_farben.csv` (Hautton p1 Rot/p2 Helligkeit als Multiplikator „Basecolor Global Multiply Post-Bake“; Haarfarbe p1 = `hairMelanin`, p2 = `hairRedness` von Epics `M_hair_v4`, dieselben Werte gehen auf Ombre/Highlights/Region; Augen p1 = „Iris Primary Color Hue“ auf den eigenen Instanzen `Player/Figur/MI_AshEye_L/R` (Epics gebackene Augen ignorieren Hue; Skala: 0,05 Blau, 0,2 Graublau, 0,4 Grün, 0,6 Bernstein, 0,8 Braun), p2 = „Iris Primary Color Value“), `ash_figur_grooms.csv` und
   `ash_figur_bindungen.csv` (von `figur_grooms_build.py` geschrieben). Einspielen: `ue_remote.py "Tools/ash_tables/apply_figur.py"`, prüfen `--check`.
 - **Neue Frisur/Bart/Brauen:** Zeile in `ash_figur_teile.csv` (Plugin-Groom `/MetaHumanCharacter/Optional/Grooms/GroomAssets/…`), dann je Kopf
-  `ue_remote.py "Tools/figur_grooms_build.py K1 Haar_Neu" --timeout 900` (Creator-Build ≈ 2 min, Editor-Speicher beachten), dann `apply_figur.py`.
+  `ue_remote.py "Tools/archiv-altes-ash/figur_grooms_build.py K1 Haar_Neu" --timeout 900` (Creator-Build ≈ 2 min, Editor-Speicher beachten), dann `apply_figur.py`.
 - **Neuer Kopf (DNA-Weg, 26.10.):** Im Creator bringt eine Vorlage ihren **Körper** mit, der Hals des gebackenen Gesichts passt dann nicht an den
   gemeinsamen Körper (Absatz/Kragen an der Schulter). Deshalb: Vorlagen-Kopie `Koepfe/MH_Ash_M_K<n>_alt` (Gesicht im Creator wählen: Remove Rig →
-  Presets → Create Full Rig → speichern), dann `ue_remote.py "Tools/figur_kopf_dna.py K<n>_alt K<n>"` (exportiert die Kopf-DNA, legt K<n> als Kopie von K1
+  Presets → Create Full Rig → speichern), dann `ue_remote.py "Tools/archiv-altes-ash/figur_kopf_dna.py K<n>_alt K<n>"` (exportiert die Kopf-DNA, legt K<n> als Kopie von K1
   an, importiert nur die Gesichtsform, riggt automatisch). Prüfmaß: `SKM_…_FaceMesh` Halsansatz (Bounds unten) = 146,79 wie K1. Danach wie bisher:
   `figur_koepfe.py K<n>` (Optimized/High, ohne Haar; schreibt die Wimpern-Zeile „Kopf_K<n>+Wimpern“ in Bindungs- und Groom-Tabelle), Zeile `Kopf_K<n>` in die Teile-Tabelle,
   alle Grooms per `figur_grooms_build.py K<n>` (15 Builds ≈ 22 min). **Höchstens ~15 Creator-Builds je Editor-Sitzung**, danach Editor neu starten: bei Build 28 war am 26.10.
   der Grafik- und virtuelle Speicher voll (Absturz). Vorher Opera/Lager-Editor schließen. Der Schnurrbart der Standardfigur bleibt K1-gebunden und wird bei jeder Wahl abgeschaltet.
-- **Standardfigur:** `Tools/figur_standard_kahl.py` (K1-Gesicht, Grooms aus `MH_Ash_M/Grooms` mit Bindungen `Std_*_K1`).
+- **Standardfigur:** `Tools/archiv-altes-ash/figur_standard_kahl.py` (K1-Gesicht, Grooms aus `MH_Ash_M/Grooms` mit Bindungen `Std_*_K1`).
 - **Fenster:** `Tools/add_figur_menu.mjs alles` (Elemente, Bauteil-Helfer, Funktionen) + `setup_figur.py speichern_menu`; Bühne in der
   Menü-Karte `setup_figur.py buehne` (FigurPlatz, CamFigur, Lichter). Kamera-Stellungen stehen in `FigurGesicht` (Ganz −420/−110/10 FOV 50, Gesicht −150/−16/84 FOV 30; Kopfknochen z ≈ 72); feste Belichtung EV100 0,5 über `BelichtungFigur` in der Menü-Karte.
 - **Übergabe ins Spiel:** keine eigene Replikation. Das Fenster schreibt die Wahl in ESRPGs `UI_MainMenu.HairTypeIndex/HairColorIndex/PantsColorIndex/SkinColorIndex`
   (je zwei Felder: Index·100+Index), ESRPG trägt sie in die Spielerdaten, repliziert und speichert sie; `AC_AshFigur.Abgleich` liest sie alle 0,5 s.
   Die vier ESRPG-Listen an `BP_AshPlayerCharacter` haben 800 Einträge (`figur_esrpg_listen.py`), sonst verwirft ESRPG die Indizes.
 - **Prüfungen:** `bash Tools/run_check.sh "Tools/check_figur.py <standard|teile|unbekannt|ich_sicht|datei|respawn>" ASH-FIGURCHECK`,
-  `bash Tools/run_check.sh Tools/check_figur_menu.py ASH-FIGURMENU` (lädt die Menü-Karte, danach zurück), `check_player_hair.py`.
+  `bash Tools/run_check.sh Tools/archiv-altes-ash/check_figur_menu.py ASH-FIGURMENU` (lädt die Menü-Karte, danach zurück), `check_player_hair.py`.
 - **Server-Ereignis von Hand (Teil 2, 26.10.):** Werkzeuge und DSL können kein Custom Event mit typisierten Pins oder Server-Flag anlegen. Einmalig im
   Editor: `AC_AshFigur` öffnen (Content Browser `/Game/Ash/Characters/Player/Figur/`, Doppelklick) → Reiter *Event Graph* → Rechtsklick auf freie
   Fläche → *Add Custom Event…* → Name `ServerSetzeFigur` → Knoten anklicken, rechts im *Details*-Fenster: unter *Inputs* mit **+** zwei Eingänge:
   `NeueWahl` Typ **Name**, Container auf **Array** (Symbol neben dem Typ), und `NeuerName` Typ **String**; unter *Graph*: **Replicates = Run on Server**,
   **Reliable** anhaken. Oben *Compile*, dann *Save*. Den Knotenkörper leer lassen, den füllt `add_figur.mjs rpc`. **Danach Blueprint-Fenster
-  schließen und den Editor neu starten (`Tools/editor_neustart.sh`), erst dann die Werkzeuge laufen lassen:** nach einem Handgriff mit Speichern
+  schließen und den Editor neu starten (`Tools/archiv-altes-ash/editor_neustart.sh`), erst dann die Werkzeuge laufen lassen:** nach einem Handgriff mit Speichern
   halten die Werkzeuge das alte Objekt, können keine Knoten mehr anlegen und leeren dabei die Funktion, die sie neu schreiben wollten (26.10.,
   Ereignisgraph und Abgleich verloren, Datei aus dem Commit geholt). Außerdem muss das Bauteil replizieren (Class Defaults → *Component
   Replicates*, `setup_figur.py replikation`), sonst kommen weder Wahl noch Server-Aufruf beim anderen an. Koop-Prüfung: `check_figur_koop.py`.
 - **Teil 2, Auflagen (26.10.):** Gesichtsmaterial `Figur/Material/M_AshFaceBaked` (Kopie von Epics `M_skin_unified_baked`, Ash-Schicht nach Break/Make:
   Masken `AshFreckles/AshTattoo/AshScar/AshDirt` + Stärken, `AshTattooColor`, `AshAge`), je Kopf `MI_AshFace_K<n>` (Spalte `material` in der Teile-Tabelle);
-  Körper `M_AshSkinBaked` hat `AshDirt`. Masken: `Tools/figur_masken.py export` (Epics Regionen/Rauschen/Sommersprossen als PNG), `Tools/figur_masken_bauen.py`
+  Körper `M_AshSkinBaked` hat `AshDirt`. Masken: `Tools/archiv-altes-ash/figur_masken.py export` (Epics Regionen/Rauschen/Sommersprossen als PNG), `Tools/archiv-altes-ash/figur_masken_bauen.py`
   (PIL; feste UV-Lagen, Epics Regionsbilder haben weiße Eckmarken), `figur_masken.py import` nach `Figur/Masken` (TC_Masks). Material bauen:
-  `Tools/figur_material.py gesicht|koepfe|koerper|check`. Zeilen Narbe/Tätowierung/Sommersprossen/Alter/Schmutz = Teile-Tabelle (`asset` = Maske,
+  `Tools/archiv-altes-ash/figur_material.py gesicht|koepfe|koerper|check`. Zeilen Narbe/Tätowierung/Sommersprossen/Alter/Schmutz = Teile-Tabelle (`asset` = Maske,
   `staerke`); `Anwenden` setzt Texturen über die dynamischen Instanzen (`SetzeMaske`), weil es `SetTextureParameterValueOnMaterials` am Mesh nicht gibt.
   Alter: Haar-Melanin/Rötung aller Schichten mit Stufe³ Richtung 0,12/0 (halbe Werte wirken blond), Haut `AshAge` + „Micro Skin Normal Strength“.
   Die Geschlechts-Zeile heißt im Fenster `FRowG` (Zeile 8 ist Narbe).
-- **Texte des Figur-Fensters:** `python Tools/figur_texte.py` schreibt `fig_*` (Beschriftungen, Knöpfe) und `figv_<row>` (alle Teile-/Farben-Zeilen, name_de/name_en)
+- **Texte des Figur-Fensters:** `python Tools/archiv-altes-ash/figur_texte.py` schreibt `fig_*` (Beschriftungen, Knöpfe) und `figv_<row>` (alle Teile-/Farben-Zeilen, name_de/name_en)
   nach `ash_ui_strings.csv`; dann `setup_ui_style.py`, `lokalisierung.sh sammeln`, `po_fuellen.py`, `lokalisierung.sh uebersetzen`. Neue Zeile in der
   Teile-/Farben-Tabelle = figur_texte.py erneut laufen lassen, sonst zeigt das Fenster „MISSING STRING TABLE ENTRY“.
 - **DSL-Lehren:** Funktionen mit Ablauf-Pin immer `bind`en, nie inline; eine positionale Rückgabe-Liste; `MakeArray` nur ein Pin (Clear+Add);
@@ -2643,23 +2643,23 @@ Vorlage per Skript hat den Editor am 25.10. abstürzen lassen (Speicher).
   - `FogScale` (Wetter-Nebel → 0–10, Standard 100)
   - `FogBase` (Dunst bei klarem Wetter, Standard 0,5)
 
-  Werte setzt `Tools/setup_uds_driver.py`.
+  Werte setzt `Tools/archiv-altes-ash/setup_uds_driver.py`.
 - **Nicht in UDS umstellen:** „Animate Time of Day“ und die „Manual Override“-Haken an Ultra Dynamic Weather. Beides stellt der Treiber beim Start selbst ein.
-- **Prüfen:** `Tools/run_check.sh Tools/check_weather_uds.py ASH-UDSCHECK` (Host und Mitspieler). Bildzeit je Wetter: `Tools/probe_uds.py`.
-- **Echte Sonne (27.10.):** Ultra Dynamic Sky läuft mit „Simulate Real Sun/Moon/Stars“ (51° N, 10° O, Zeitzone +1, Sommerzeit an). Werte setzt `Tools/setup_uds_sky.py`. Das Datum je Jahreszeit stellt der Treiber ein (`SeasonMonth` 4/7/10/1, `SeasonDay` 15).
+- **Prüfen:** `Tools/run_check.sh Tools/archiv-altes-ash/check_weather_uds.py ASH-UDSCHECK` (Host und Mitspieler). Bildzeit je Wetter: `Tools/archiv-altes-ash/probe_uds.py`.
+- **Echte Sonne (27.10.):** Ultra Dynamic Sky läuft mit „Simulate Real Sun/Moon/Stars“ (51° N, 10° O, Zeitzone +1, Sommerzeit an). Werte setzt `Tools/archiv-altes-ash/setup_uds_sky.py`. Das Datum je Jahreszeit stellt der Treiber ein (`SeasonMonth` 4/7/10/1, `SeasonDay` 15).
 - **Tag und Nacht im Wettermanager:** `BP_AshWeatherManager` → Ash|Tuning:
   - `SeasonSunrise` / `SeasonSunset` (Frühling, Sommer, Herbst, Winter; Herbst 7,69 / 18,5)
   - `NightAfterSunset` / `NightBeforeSunrise` (Dämmerung, 0,6 h)
   - `MorningLength` / `EveningLead` (Tagesabschnitte für den Wetterwechsel)
   - `SleepAfterSunset` (Schlafen ab 1 h nach Sonnenuntergang)
 
-  Aufwachen ist bei Sonnenaufgang. Ändert sich Breite oder Datum, die Sonnenzeiten neu berechnen (Formel im Kommentar von `Tools/setup_sun_times.py`) und beide Stellen gleich halten.
-- **Bilder:** `Tools/run_check.sh Tools/shots_uds.py ASH-UDSSHOTS` → `Ash/Saved/UdsShots`.
+  Aufwachen ist bei Sonnenaufgang. Ändert sich Breite oder Datum, die Sonnenzeiten neu berechnen (Formel im Kommentar von `Tools/archiv-altes-ash/setup_sun_times.py`) und beide Stellen gleich halten.
+- **Bilder:** `Tools/run_check.sh Tools/archiv-altes-ash/shots_uds.py ASH-UDSSHOTS` → `Ash/Saved/UdsShots`.
 - **Lange Dämmerung:** `BP_AshWeatherManager` → `TwilightSlowdown` (Uhr in der Dämmerung langsamer, 1,35) und `TwilightSunSide` (wie weit die Dämmerung in den Tag reicht, 0,5 h).
 - **Polarlicht:** `BP_AshSkyDriver_UDS` → `AuroraChance` (0,125 ≈ jede zwölfte Nacht), `AuroraStrength`, `AuroraMaxOvercast`. An Ultra Dynamic Sky muss „Use Auroras“ an sein. Stand 27.10.: Der Wert kommt an, das Polarlicht ist aber noch nicht zu sehen.
-- **Wolken und Nebel:** immer Stufe „hoch“ (Volumenwolken, Volumennebel; S7even 27.10.: keine eigene Einstellung). Auf einer neuen Karte mit `Tools/set_uds_quality.py` stellen.
+- **Wolken und Nebel:** immer Stufe „hoch“ (Volumenwolken, Volumennebel; S7even 27.10.: keine eigene Einstellung). Auf einer neuen Karte mit `Tools/archiv-altes-ash/set_uds_quality.py` stellen.
 - **Morgennebel:** `BP_AshSkyDriver_UDS` → `MorningFogUDS` (Stärke auf dem UDS-Nebel 0–10, 5) und `MorningFogRainCut`. Zeitfenster und Häufigkeit erbt er vom Grund-Treiber (`MorningStart`, `MorningFullFrom`, `MorningFullTo`, `MorningEnd`, `MorningChance`, `MorningSeason` in `BP_AshSkyDriver`).
-- **Nebelbank am Boden:** Ultra Dynamic Sky → „Render Ground Fog (Fog Above Distance Fields)“ an, „Ground Fog Extinction (Foggy)“ 3,5 (Dichte der Bank bei vollem Nebel), „Foggy Height Fog Falloff“ 0,03. **„Ground Fog Extinction (Manual)“ muss 0 bleiben:** Weil der Treiber den Nebel von Hand vorgibt, läge die Bank sonst immer da. Werte setzt `Tools/setup_uds_sky.py`.
+- **Nebelbank am Boden:** Ultra Dynamic Sky → „Render Ground Fog (Fog Above Distance Fields)“ an, „Ground Fog Extinction (Foggy)“ 3,5 (Dichte der Bank bei vollem Nebel), „Foggy Height Fog Falloff“ 0,03. **„Ground Fog Extinction (Manual)“ muss 0 bleiben:** Weil der Treiber den Nebel von Hand vorgibt, läge die Bank sonst immer da. Werte setzt `Tools/archiv-altes-ash/setup_uds_sky.py`.
 - **Abendnebel:** `BP_AshSkyDriver_UDS` → `EveningFogUDS` (Stärke, 4), `EveningFogChance` (0,4 × Jahreszeit-Faktor `MorningSeason`), `EveningFogRise`, `EveningFogEnd`, `EveningFogFade` (Stunden ab Sonnenuntergang).
 - **Ferne Gewitterzellen** (Ultra Dynamic Weather → „Enable Radial Storm Spawning“) bleiben aus. Sie ziehen auf den Spieler zu, und jeder Rechner würfelt eigene (Probe 27.10.).
 
@@ -2675,16 +2675,16 @@ Ort: `L_AshTests_V2`, Hof 7 Essen. Im Outliner Ordner
   Vergleichen, sie wachsen nicht. Rübe und Kohl haben kein Geerntet-Modell („verschwindet“).
 - **Kochen und Anbau** (28.10., Ostseite des Bereichs): Lagerfeuer, Kiste „Zutaten, Samen, Dünger, Beete“ (Beute-Zeile `Ash_Debug_Essen` in `Tools/ash_tables/ash_loot_slice.csv`, nach jedem Play-Start wieder voll) und drei leere Beete klein/mittel/groß. Säen: Samen in die Hand, auf das Beet zielen. Pflanzen wachsen 5 min; mit Dünger 20-mal schneller (3 min lang). Vorab pflanzen geht im Editor nicht (ESRPG gibt Wachstum und Beet-Verweis nur im Blueprint frei).
 
-Ändern: direkt auf der Karte im Editor, danach speichern. `Tools/place_essen_bereich.py` bricht ab, es läuft nur noch auf einer Karte, die es nicht mehr gibt.
+Ändern: direkt auf der Karte im Editor, danach speichern. `Tools/archiv-altes-ash/place_essen_bereich.py` bricht ab, es läuft nur noch auf einer Karte, die es nicht mehr gibt.
 Die rote Linie über jedem Gegenstand ist die Bodensuche von ESRPG `BP_Item` im Editor.
 
-**Wilde Feldfrüchte** (Mais, Rübe, Kürbis, Paprika, Kohl) sind Sammelpflanzen wie Flachs und Hanf: `Tools/pflanzen_setup.py` (Einträge `Crop_*`;
+**Wilde Feldfrüchte** (Mais, Rübe, Kürbis, Paprika, Kohl) sind Sammelpflanzen wie Flachs und Hanf: `Tools/archiv-altes-ash/pflanzen_setup.py` (Einträge `Crop_*`;
 `bauen Crop_Corn,…` baut nur diese), Beute `Ash_Wild_*` in `Tools/ash_tables/ash_loot_slice.csv` (wie ESRPG-Wildmais: 1–2 bzw. 2–4 Stück, 33 % Samen).
 Fürs Tal: Foliage-Typen `FT_AshCollectable_Crop_*` in `Ash/Items/Resources` mit dem Foliage-Werkzeug malen; beim Spielen werden sie zu Sammelpflanzen.
 
 **Leistung der Feldpflanzen fürs Tal** (gemessen 28.10.): alle Ultimate-Farming-Pflanzen sind Nanite, ein LOD, 540–990 Eckpunkte, 1–3 Materialien. Foliage-Typen ohne Schatten, Ausblenden Mais/Kürbis 80–100 m, Rübe/Paprika/Kohl 60–80 m, Dichte 15. Das ist günstig; mehr sparen nur kleinere Ausblend-Abstände (Foliage-Typ öffnen → Cull Distance). Größe der Modelle: Mais 3,6 m hoch, Kürbis 2,8 m breit, Kohl 2 m breit, Rübe 1,1 m, Paprika 0,6 m.
 
-**Abstand wilde Tiere (02.11.):** `BFL_AshWorld` → Funktion `AshFernAbstand` (100 m, Erscheinen beim 0,8-fachen = 80 m), oder Wert in `Tools/setup_fern_abstand.py` ändern und das Skript laufen lassen. Herden und Reviere übernehmen ihn beim Start, die Radien an einzelnen Herden wirken nicht mehr. Banditenlager: eigene Werte am Lager.
+**Abstand wilde Tiere (02.11.):** `BFL_AshWorld` → Funktion `AshFernAbstand` (100 m, Erscheinen beim 0,8-fachen = 80 m), oder Wert in `Tools/archiv-altes-ash/setup_fern_abstand.py` ändern und das Skript laufen lassen. Herden und Reviere übernehmen ihn beim Start, die Radien an einzelnen Herden wirken nicht mehr. Banditenlager: eigene Werte am Lager.
 
 ## 58. Bauteile House Forge – wo stelle ich was ein? (Kapitel 6 Bauen, 28.10.)
 
@@ -2704,34 +2704,34 @@ Alle 125 Bauteile (Stroh/Primitiv 47, Holz 39, Stein 39) kommen aus **einer** Qu
 | Strohbüschel auch auf der Landschaft | `PlacedOnLandscape` an der Klasse, setzt `Tools/setup_hausteile.py` für alle Bodenobjekte der Bauteile | ESRPG erlaubt Bodenobjekte sonst nur auf gebautem Boden |
 | Name im Setz-Hinweis | Spalte `Name` der Bauzeile in `DT_BuildingObjects` | `WBP_AshPlaceHint.Refresh` (`Tools/add_windows2.mjs`) |
 | Läden und Fenster mit E: Winkel und Griff | `LADEN` in `Tools/hausteile_plan.py` → `setup_hausteile.py <form>`; oder direkt am Bauteil `AshLaden` (Standardwert `Weg`, Grad nach außen) und `AshGriff` der Klasse | `AshGriff` ist die unsichtbare Kiste für den E-Strahl (Visibility und Kamera: Die Schulterkamera stoppt davor, sonst träfe mit dem Rücken zur Wand jeder Strahl den Laden). `Spiegeln` kehrt den Winkel um, wenn das Modell um 180 Grad korrigiert ist (Stroh-Fenster) |
-| Schnittstelle einer neuen Laden-Klasse | `Tools/add_schnittstelle.mjs BPI_InteractionObject <Pfad>` oder von Hand: Blueprint öffnen, Class Settings, Implemented Interfaces, Add | Python kann sie nicht eintragen; `setup_hausteile.py` legt sie beim Neuanlegen nicht an, `check_hausteile.py klassen` meldet es. Danach `Tools/add_laden.mjs laden` |
+| Schnittstelle einer neuen Laden-Klasse | `Tools/archiv-altes-ash/add_schnittstelle.mjs BPI_InteractionObject <Pfad>` oder von Hand: Blueprint öffnen, Class Settings, Implemented Interfaces, Add | Python kann sie nicht eintragen; `setup_hausteile.py` legt sie beim Neuanlegen nicht an, `check_hausteile.py klassen` meldet es. Danach `Tools/add_laden.mjs laden` |
 | Stall: Türen und Läden | `AC_AshStallTuer` (Bauteil `AshTueren` in `BP_AshStall`), `Weg` je Teil in der Reihenfolge `Beweg0..9` | Doppeltüren 6/7 und 8/9 schalten zusammen (`AshStallE`). Obere Läden tragen den Merker `AshWeit`: E reicht dort 6 m (`BP_InteractionComponent.AshReichweite`), sonst 3 m |
 | Treppe außen am Fundament | `ANDOCK` in `Tools/hausteile_plan.py`: `AshStairsSocket` (Treppe) und `AshStairsHalfSocket` (halbe Treppe) am Fundament (Mitte + je Seite ein Feld davor), am Dreieck-Fundament (je Seite ein Feld davor, keine Mitte) und an der Decke (Mitte) | außen oben bündig mit der Fundament-Oberkante (ganze Treppe 300, halbe 150 unter der Mitte), Rest steckt im Boden; ESRPG nimmt den Punkt, der dem Zielpunkt am nächsten liegt: auf die Seitenfläche zielen = außen, auf die Oberseite = innen; doppelte und lange Treppe nur innen (ESRPG-`StairsSocket`) |
-| Treppe nach unten (02.11.) | `ANDOCK` in `Tools/hausteile_plan.py`: `AshStairsSocket`, `AshStairsHalfSocket`, `StairsSocket` an `ceiling`, `ceilingtri` (je Seite ein Feld davor) und am unteren Ende von `stairs`, `stairshalf`, `stairsdouble`, `stairslong`; danach `setup_hausteile.py <form>` | Auf der Decke zählt der waagerechte Abstand zur Mitte doppelt (`Tools/setup_treppe_decke.py`, überschreibt `GetNearestSocketTransform`): ab rund 70 cm von der Mitte hängt die Treppe an der Seite, davor steht sie auf der Decke. Allein die Lage entscheidet über die Stütze, darum zwei Sperren gegen Kreise nach einem Abriss: Hängepunkte an der Decke 3 cm tiefer (−143 statt −140), Fußpunkte an der Treppe 3 cm höher (−297 statt −300), und eine Treppe trägt eine Decke nur, wenn sie selbst auf einem Fundament oder einer Deckenmitte steht (`AshTreppeSteht` in `Tools/setup_decke_stuetze.py`). Nachrechnen ohne Editor: alle Bauten aus wenigen Teilen auf Kreise prüfen, Prüfung im Spiel `treppe2`. Treppen lesen ihre Andockpunkte frisch aus den Bauteilen (`GetSocketTransforms`), sie folgen also dem Hammer |
-| Tür: Seite und Drehen (02.11.) | `KORREKTUR` und `VERSCHIEBEN` für `doorway`, `doorwayarc`; `drehen` für `door`, `doorarc` in `Tools/hausteile_plan.py`; Logik `Tools/setup_tuer_drehen.py` | Alle Wandsockel zeigen mit +y nach außen, die Rahmen-Korrektur dreht das Modell darum um 180 Grad: Die Tür öffnet nach innen wie in den Fertighäusern. Seit 03.11. bleibt der Rahmen stehen: Mausrad (Vorschau), Setzen von hinten und Hammer auf die Tür stellen nur die Tür auf die andere Seite. Dazu die Variable `AshGedreht` (RepNotify) im ESRPG-Rahmen `BP_Building_DoorFrame`, `OnRep_AshGedreht` legt `DoorAxis` auf die andere Seite der Öffnung und dreht `DoorSocket` um 180 Grad. Die Seite liest die Tür beim Anhängen (auch nach dem Laden) aus ihrer gespeicherten Lage. Hammer auf den Rahmen dreht weiter den Rahmen, angehängte Teile (Wand darauf) bleiben stehen. `DoorAxis` setzt die Zeitleiste fest auf 180 bis 80, darum dreht `DoorSocket` die Tür zurück. Nach Änderung auch `apply_hausteile.py` (Spalte CorrectMeshTransform) |
+| Treppe nach unten (02.11.) | `ANDOCK` in `Tools/hausteile_plan.py`: `AshStairsSocket`, `AshStairsHalfSocket`, `StairsSocket` an `ceiling`, `ceilingtri` (je Seite ein Feld davor) und am unteren Ende von `stairs`, `stairshalf`, `stairsdouble`, `stairslong`; danach `setup_hausteile.py <form>` | Auf der Decke zählt der waagerechte Abstand zur Mitte doppelt (`Tools/archiv-altes-ash/setup_treppe_decke.py`, überschreibt `GetNearestSocketTransform`): ab rund 70 cm von der Mitte hängt die Treppe an der Seite, davor steht sie auf der Decke. Allein die Lage entscheidet über die Stütze, darum zwei Sperren gegen Kreise nach einem Abriss: Hängepunkte an der Decke 3 cm tiefer (−143 statt −140), Fußpunkte an der Treppe 3 cm höher (−297 statt −300), und eine Treppe trägt eine Decke nur, wenn sie selbst auf einem Fundament oder einer Deckenmitte steht (`AshTreppeSteht` in `Tools/setup_decke_stuetze.py`). Nachrechnen ohne Editor: alle Bauten aus wenigen Teilen auf Kreise prüfen, Prüfung im Spiel `treppe2`. Treppen lesen ihre Andockpunkte frisch aus den Bauteilen (`GetSocketTransforms`), sie folgen also dem Hammer |
+| Tür: Seite und Drehen (02.11.) | `KORREKTUR` und `VERSCHIEBEN` für `doorway`, `doorwayarc`; `drehen` für `door`, `doorarc` in `Tools/hausteile_plan.py`; Logik `Tools/archiv-altes-ash/setup_tuer_drehen.py` | Alle Wandsockel zeigen mit +y nach außen, die Rahmen-Korrektur dreht das Modell darum um 180 Grad: Die Tür öffnet nach innen wie in den Fertighäusern. Seit 03.11. bleibt der Rahmen stehen: Mausrad (Vorschau), Setzen von hinten und Hammer auf die Tür stellen nur die Tür auf die andere Seite. Dazu die Variable `AshGedreht` (RepNotify) im ESRPG-Rahmen `BP_Building_DoorFrame`, `OnRep_AshGedreht` legt `DoorAxis` auf die andere Seite der Öffnung und dreht `DoorSocket` um 180 Grad. Die Seite liest die Tür beim Anhängen (auch nach dem Laden) aus ihrer gespeicherten Lage. Hammer auf den Rahmen dreht weiter den Rahmen, angehängte Teile (Wand darauf) bleiben stehen. `DoorAxis` setzt die Zeitleiste fest auf 180 bis 80, darum dreht `DoorSocket` die Tür zurück. Nach Änderung auch `apply_hausteile.py` (Spalte CorrectMeshTransform) |
 | Treppe begehbar | `LAUFRAMPE` in `Tools/hausteile_plan.py` → Bauteil `AshLauframpe1` in `BP_AshBuild_Stairs` | House-Forge-Kollision der ganzen Treppe ist 45°, die Figur läuft nur bis 44,8° (`BP_AshPlayerCharacter` → Character Movement → Walkable Floor Angle); Modell ignoriert Pawn, unsichtbare Kiste mit knapp 44,5° trägt die Figur (seit 03.11., am Übergang zwischen zwei Treppen bleibt so kein Absatz). Halbe, doppelte, lange Treppe sind flacher |
 | Neue Andockpunkte (03.11.) | `ANDOCK` in `Tools/hausteile_plan.py` → `setup_hausteile.py <form>` | Treppe oben an jeder Treppe (3 cm höher als bündig), Kopfband an vier Pfeilerseiten (je 1 cm versetzt, sonst gewinnt immer die erste), Dachüberstand unter beiden Traufen der Dachecke außen, Wand unter jeder Wand (3 cm tiefer), Rampe an beiden Wandseiten oben, an allen Seiten von Decke und Dreieck-Decke und oben an jeder Rampe. Die 3 cm brechen Kreise: Zwei Teile halten sich sonst gegenseitig. `setup_hausteile` legt Punkte an, entfernt aber keine: Wird eine Liste kürzer, die übrigen Bauteile (`<Dock><n>`) von Hand löschen |
 | Pfosten und Balken (03.11.) | `FORMEN` `pillar01`, `beam1/2/3`, `KORREKTUR`, `BALKEN_LAENGE` in `Tools/hausteile_plan.py` | Balken = Pfeiler-Modell gestaucht, Ursprung am Fuß, Länge nach +z; waagrecht = Andockpunkt mit Neigung −90 (5. Wert). Je Kind-Andockart ein Punkt am Ende und einer darunter (3 cm Luft), am Pfeilerkopf vier waagrechte Richtungen (5 cm versetzt). Kopf-Richtungen nur am Pfeiler, keine Fuß-Punkte (03.11. abends gestrichen). Balken auch an Fundament-/Decken-Ecken (Punkte wie der Pfeiler), an Wänden (Enden oben, Oberkante, Stütze an der Fläche an Enden und Mitte). `setup_hausteile.py` entfernt überzählige eigene Andockpunkte `<Dock><n>`. Prüffelder (`KOLLISION`): Pfeiler 150–255 cm, Balken 30 cm nach dem Fuß bis 45 cm vor dem Ende, sonst träfe ein liegendes Teil den Gegenpfosten. Modell reicht 5 cm über beide Enden (Stöße ohne Fuge), Punkte bleiben auf ganzen Metern. Kopfbänder, Pfeiler Variante 2 und 3-m-Balken seit 03.11. gestrichen (Klassen liegen noch auf der Platte). Prüfung `check_hausteile.py pfosten <Stufe>` |
-| Platz im Gelände (03.11.) | `Tools/setup_dach_andock.py` `AshPlatzGelaende` (Wandfamilie, Pfeiler, Balken) | ESRPG sperrt Gelände im Prüffeld; jetzt grün, wenn außer Gelände nichts sperrt. Fundament sperrt die Wand weiter; Balken ignorieren Fundamente (Bautyp in `ignoriert`) |
+| Platz im Gelände (03.11.) | `Tools/archiv-altes-ash/setup_dach_andock.py` `AshPlatzGelaende` (Wandfamilie, Pfeiler, Balken) | ESRPG sperrt Gelände im Prüffeld; jetzt grün, wenn außer Gelände nichts sperrt. Fundament sperrt die Wand weiter; Balken ignorieren Fundamente (Bautyp in `ignoriert`) |
 | Rampen auf der Fläche, halbe Rampe (03.11.) | `ANDOCK` `RampSocket`/`AshRampHalfSocket` an Fundament, Decke, Wand, Rampen; `AshRampeDrehen` (Mausrad in der Mitte des Halters) | Halbe Rampe hat eine eigene Andockart; am Fundament stehen die vier ESRPG-Kantenpunkte vorn in der Liste (geerbte Bauteile `RampSocket1`–`4`) |
 | Kisten: Beuteliste nach dem Laden (03.11.) | `Tools/setup_kiste_beuteliste.py` → ESRPG `BP_Container_Base` (`GetFormattedVariables_BPI`, `LoadData_BPI`) | Die Zeile der Beuteliste wird als `AshLootRow` mitgespeichert. Nötig, weil ESRPG beim Laden jeden Actor ohne eigene negative SaveID neu erzeugt; die Testkarte hat keinen `BP_LevelUpdater`, das Tal einen ohne Init |
-| Halt an Dachecke und für Rampen in der Luft (03.11.) | `Tools/setup_dach_andock.py` | Überstand und Rampen: `CheckSupport` bleibt der ESRPG-Ablauf, danach `AshUeberstandHalt`: gestützt auch an einem bekannten Punkt eines Nachbarn (Lage auf 2 cm, Liste aus `ANDOCK`). ESRPG-Rampen verlangen sonst Bodenkontakt. Dreiecksdach: `GetSnapTransform` + `AshDreieckDrehen`, am Dach dreht das Mausrad in 90-Grad-Schritten |
+| Halt an Dachecke und für Rampen in der Luft (03.11.) | `Tools/archiv-altes-ash/setup_dach_andock.py` | Überstand und Rampen: `CheckSupport` bleibt der ESRPG-Ablauf, danach `AshUeberstandHalt`: gestützt auch an einem bekannten Punkt eines Nachbarn (Lage auf 2 cm, Liste aus `ANDOCK`). ESRPG-Rampen verlangen sonst Bodenkontakt. Dreiecksdach: `GetSnapTransform` + `AshDreieckDrehen`, am Dach dreht das Mausrad in 90-Grad-Schritten |
 | Decke als Balkon (Stützbereich) | `DECKE_STUETZBEREICH` in `Tools/hausteile_plan.py` (610 cm Mitte zu Mitte = geradeaus 2 Felder, schräg 1) → `Tools/setup_decke_stuetze.py` (Funktionen `CheckSupport`, `AshNichtDeckenHalter`, `AshImStuetzBereich`, `RemoveAttachedObjects` in `BP_AshBuild_Ceiling`) | gestützt = Wand, Pfeiler oder Treppe darunter, sonst drei Nachbardecken (ESRPG), sonst höchstens 2 Felder von einer Decke mit eigenem Halter; Abriss nimmt freie Decken mit. Dreieck-Decken behalten die ESRPG-Regel |
 | Decke an Pfeiler und Treppe | `ANDOCK` `CeilingSocket` an `pillar01/02` (vier Felder um die Spitze), `stairs`, `stairsdouble`, `stairslong` (Felder rund ums obere Geschoss) | Pfeiler und Treppe zählen als Halter |
-| Dach die Schräge hinauf/hinunter | `ANDOCK` `RoofSocket` an `roof`/`roofv2` → `Tools/setup_hausteile.py`, Stützregel `Tools/setup_dach_stuetze.py` | Dach darunter hält immer, Dach darüber nur mit eigener Wand |
+| Dach die Schräge hinauf/hinunter | `ANDOCK` `RoofSocket` an `roof`/`roofv2` → `Tools/setup_hausteile.py`, Stützregel `Tools/archiv-altes-ash/setup_dach_stuetze.py` | Dach darunter hält immer, Dach darüber nur mit eigener Wand |
 | Bauvorschau: Deckkraft Grün/Rot | `DECKKRAFT` in `Tools/setup_bauvorschau.py` (Parameter `Opacity` in `MI_Can_Build`, `MI_Cant_Build`) | 0,35 = Modell gut sichtbar |
 | Bauvorschau vor Haaren | `MM_Build_T` → Details → Translucency Pass = Before DOF (`Tools/setup_bauvorschau.py`) | After DOF malt über die Haare der Figur |
 | Test-Kisten Bauteile (`L_AshTests_V2`, Hof 6 Bauen) | Inhalt `Tools/gen_build_items.py` (`kiste()`), Aufstellen direkt auf der Karte | je Stufe alle Teile: Boden/Wände/Dach 20, Rest 10; „Stationen“ = Werkbank, Lagerfeuer, Schmelzofen …; ESRPG füllt eine Kiste erst beim ersten Öffnen |
 
-**Neues Teil oder Wert ändern:** 1. `Tools/hausteile_plan.py` ändern, `python Tools/hausteile_plan.py --pruefen`. 2. Klassen: `ue_remote.py "G:/Game/Tools/setup_hausteile.py [form]"`, Prüfung `check_hausteile.py klassen`. 3. Symbol: `render_icons.py "<Gegenstand>=<Modellpfad>"`. 4. `python Tools/gen_build_items.py` und `python Tools/build_recipe_info.py` (vorher `export_tables.py` im Editor). 5. Einspielen: `apply_items.py <Zeilen>` → `apply_hausteile.py` → `apply_recipes.py <Rezepte>` → `apply_crafting_lists.py` → `setup_crafting.py` → `apply_loot.py Ash_Debug_Bauteile,Ash_Debug_Bauteile_Prim,Ash_Debug_Bauteile_Holz,Ash_Debug_Bauteile_Stein` → `apply_build_items.py` → `setup_build_refund.py` → `export_tables.py`. 6. Prüfen: `check_hausteile.py tabelle`, `check_hausteile.py kisten` (Play), `check_build_items.py`, `check_recipe_info.py`, `node Tools/check_disabled.mjs`.
+**Neues Teil oder Wert ändern:** 1. `Tools/hausteile_plan.py` ändern, `python Tools/hausteile_plan.py --pruefen`. 2. Klassen: `ue_remote.py "G:/Game/Tools/setup_hausteile.py [form]"`, Prüfung `check_hausteile.py klassen`. 3. Symbol: `render_icons.py "<Gegenstand>=<Modellpfad>"`. 4. `python Tools/gen_build_items.py` und `python Tools/archiv-altes-ash/build_recipe_info.py` (vorher `export_tables.py` im Editor). 5. Einspielen: `apply_items.py <Zeilen>` → `apply_hausteile.py` → `apply_recipes.py <Rezepte>` → `apply_crafting_lists.py` → `setup_crafting.py` → `apply_loot.py Ash_Debug_Bauteile,Ash_Debug_Bauteile_Prim,Ash_Debug_Bauteile_Holz,Ash_Debug_Bauteile_Stein` → `apply_build_items.py` → `setup_build_refund.py` → `export_tables.py`. 6. Prüfen: `check_hausteile.py tabelle`, `check_hausteile.py kisten` (Play), `check_build_items.py`, `check_recipe_info.py`, `node Tools/archiv-altes-ash/check_disabled.mjs`.
 
 **Form streichen (02.11., Dachende Variante 2):** Zeilen aus `Tools/hausteile_plan.py` nehmen, `--pruefen`. Listen leeren (`apply_streichen.py <csv>`, Muster `ash_dachv2_streichen.csv`), Tabellenzeilen löschen (Muster `Tools/ash_tables/dachende_v2_weg.py`), Zeilen aus den `ash_*`-Quellen nehmen, `export_tables.py`. Erst danach `gen_build_items.py` (holt sonst gelöschte Zeilen aus dem alten Export zurück; schreibt in `ash_items_slice.csv` je Teil ein Komma mehr, dieses Rauschen nicht committen), `build_recipe_info.py`, `build_crafting_list.py`, `setup_build_refund.py`, `setup_crafting.py` (Berufe-Bauteil `AC_AshProfessions`, sonst lernt der Spieler die gestrichenen Rezepte weiter). Prüfen wie oben. Klassen und Symbole bleiben auf der Platte, Löschen nur nach Ja von S7even: Verweise mit `get_referencers` prüfen, dann ohne Play `EditorAssetLibrary.delete_asset` (läuft der Editor seit vor dem Streichen, sind die Pakete noch geladen; 02.11. rund 5 s je Symbol, 25 s je Klasse), danach `git rm` für den Index.
 
 **Play-Prüfungen, je ein kurzer Lauf** (`bash Tools/run_check.sh "Tools/check_hausteile.py <Teil>" ASH-HAUSTEILE`): `treppe Prim|Holz|Stein` (Decke und Treppe nach unten, Zielen, Abriss), `tuer Prim|Holz|Stein [bogen] [koop]` (öffnet nach innen, Mausrad, Hammer, gedreht setzen, Rahmen bleibt), `andock Prim|Holz|Stein` (neue Andockpunkte 03.11.), `kistenladen` (Kisten behalten nach Speichern und Laden Liste und Inhalt), `nachtest Prim|Holz|Stein` (zweiter Nachtest 03.11., echtes Setzen), `pfosten Prim|Holz|Stein` (jeder Andockpunkt der Pfosten und Balken), `steinbank [leer]` (Stein-Weideteile ab Holz 2, Kontrollbild), `kette Prim|Holz|Stein` (Fundament, Wand, Decke, Dach, je Andockart ein Teil, Abriss, Rückgabe), `formen Prim|Holz|Stein 1/2` und `2/2` (jede Form an ihrem Punkt, der Halter findet sie), `aufwerten`, `rueckgabe`, `koop`, `koopbau`, `laden`, `leistung Holz|Stein`, dazu `setzen`, `decke`, `zielen`, `einrasten`, `leiste`, `kisten`.
 
-**Fallen:** `setup_crafting.py` speichert betroffene Blueprints mit, auch fremde ungespeicherte (28.10.: `BP_AshPlayerCharacter`) – vorher die Liste ungespeicherter Pakete prüfen. Teile, die beim Abriss mitfallen, geben seit 28.10. ihre Rohstoffe zurück wie beim Zerstören – an den Spieler, der abgerissen hat (auch bei Abreißen ohne Zerstören; Einsturz durch Schaden gibt nichts): `BP_Building_BaseObject.AshEinsturzErstatten` am Anfang von `CompleteRemove`, `Tools/setup_einsturz_erstattung.py`, nach `add_build_refund.mjs` erneut laufen lassen. Alte Spielstände laden ihre Bauteile mit den alten ESRPG-Klassen. House-Forge-Wände sind bis 47 cm dick und ragen bis 62 cm unter ihr Feld; das geerbte ESRPG-Prüffeld (130 × 5 × 130) traf deshalb die Nachbarwand (28.10. Handtest, Prüfung `check_hausteile.py setzen` „über Eck/auf der Wand/doppelt“).
+**Fallen:** `setup_crafting.py` speichert betroffene Blueprints mit, auch fremde ungespeicherte (28.10.: `BP_AshPlayerCharacter`) – vorher die Liste ungespeicherter Pakete prüfen. Teile, die beim Abriss mitfallen, geben seit 28.10. ihre Rohstoffe zurück wie beim Zerstören – an den Spieler, der abgerissen hat (auch bei Abreißen ohne Zerstören; Einsturz durch Schaden gibt nichts): `BP_Building_BaseObject.AshEinsturzErstatten` am Anfang von `CompleteRemove`, `Tools/archiv-altes-ash/setup_einsturz_erstattung.py`, nach `add_build_refund.mjs` erneut laufen lassen. Alte Spielstände laden ihre Bauteile mit den alten ESRPG-Klassen. House-Forge-Wände sind bis 47 cm dick und ragen bis 62 cm unter ihr Feld; das geerbte ESRPG-Prüffeld (130 × 5 × 130) traf deshalb die Nachbarwand (28.10. Handtest, Prüfung `check_hausteile.py setzen` „über Eck/auf der Wand/doppelt“).
 
-**Abstand der Bauvorschau großer Bauten (02.11.):** Werte in `Tools/setup_bau_abstand.py`: `GROSS` (700 cm Radius, ab da gilt die Regel), `RAND` (250 cm zusätzlich zum Radius), `REICHWEITE` (3000 cm Blickstrahl). Ändern und das Skript im Editor neu laufen lassen, Prüfung `Tools/check_bau_abstand.py`.
+**Abstand der Bauvorschau großer Bauten (02.11.):** Werte in `Tools/archiv-altes-ash/setup_bau_abstand.py`: `GROSS` (700 cm Radius, ab da gilt die Regel), `RAND` (250 cm zusätzlich zum Radius), `REICHWEITE` (3000 cm Blickstrahl). Ändern und das Skript im Editor neu laufen lassen, Prüfung `Tools/archiv-altes-ash/check_bau_abstand.py`.
 
 ## 59. Kleidung aus dem Lager übernehmen – welcher Weg für welches Paket? (28.10.)
 
@@ -2790,8 +2790,8 @@ Beide Plugins liegen im Engine-Plugin-Ordner (`Engine/Plugins/Marketplace`) und 
 
 | Was | Wo |
 |---|---|
-| Fluss, Meer, Badeteich-See auf V2 neu setzen | `Tools/wasser_plugins.py` (wiederholbar, ersetzt `Ash_Fluss`, `Ash_Meer`, `Ash_Badeteich`) |
-| Schwimm- und Trink-Volumen dazu | `Tools/build_water_volumes.py /Game/Ash/Dev/Maps/L_AshTests_V2` (nach jeder Änderung an Fluss oder Meer) |
+| Fluss, Meer, Badeteich-See auf V2 neu setzen | `Tools/archiv-altes-ash/wasser_plugins.py` (wiederholbar, ersetzt `Ash_Fluss`, `Ash_Meer`, `Ash_Badeteich`) |
+| Schwimm- und Trink-Volumen dazu | `Tools/archiv-altes-ash/build_water_volumes.py /Game/Ash/Dev/Maps/L_AshTests_V2` (nach jeder Änderung an Fluss oder Meer) |
 | Flussbett und Strand in der Landschaft | `Tools/testkarte_v2/landschaft.py` (Konstanten `KUESTE_*`, `fluss_y`, `fluss_h`) |
 | Fluss-Breite | Spline-Punkte von `Ash_Fluss`, Maßstab Y × 1,024 m |
 | Fluss-Aussehen unter Wasser (Nebel, Farbe) | `Ash_Fluss` › Details › **Underwater** (Fog, Fog Scatter Color, Fog Ambient Color) |
@@ -2801,14 +2801,14 @@ Beide Plugins liegen im Engine-Plugin-Ordner (`Engine/Plugins/Marketplace`) und 
 | Unterwasser-Bereich des Meeres oder Sees | Bauteil `UnderwaterBoxVolume` (Lage und Größe bleiben erhalten, solange Infinity aus ist) |
 | Unterwasser-Bild: Plugin oder eigenes | Wasserfläche `BP_AshWaterVolume` › **bPluginUnderwater** (an = Bild vom Plugin, aus = eigenes nach Wassertyp) |
 | Salzwasser-Durst | `AC_AshWater` › Class Defaults › **SaltThirst** (−10) |
-| Strömung im Fluss (Schwimmer und Gegenstände) | Wasserfläche `BP_AshWaterVolume` › **FlowInput** (Fluss 0,35 aus `Tools/water_presets.py`) |
+| Strömung im Fluss (Schwimmer und Gegenstände) | Wasserfläche `BP_AshWaterVolume` › **FlowInput** (Fluss 0,35 aus `Tools/archiv-altes-ash/water_presets.py`) |
 | Auf den Wellen treiben (nur Bild, eigener Spieler) | `AC_AshWater` › **WaveBobMax** (40 cm), **WaveBobMaxDepth** (120 cm), **WaveBobSpeed** (6); welches Gewässer Wellen gibt: Wasserfläche › **WaveSource** (Meer = `Ash_Meer`) |
 | Spritzer, Tauchblasen | `AC_AshWater` › **EntrySplashSpeed** (300 cm/s), **EntryFxScale**, **StrokeFxScale**, **BubbleDepth** (10 cm); Effekte Easy Swim `P_BigSplash`/`P_SmallSplash`, Blasen Oceanology `NS_Head_Bubbles` |
 | Nasse Haut | `AC_AshWater` › **WetSkinRoughness** (0,15), **WetSkinSpecular** (2,5) bei 100 % Nässe |
 | Gegenstände treiben | `/Game/Ash/Systems/Water/AC_AshFloat` › **FloatBuoyancy**, **FloatDepth**, **FloatDrag**, **FloatFlowGain**, **FlowSpeed**; Riverology-Auftrieb am Fluss bleibt aus (`Ash_Fluss` › **Enable Buoyancy**) |
-| Ufer (ruhige Wellen im Flachen, Schaum bei Wind) | Actor `Ash_OceanManager` (Ordner Ash/Wasser), neu setzen mit `Tools/wasser_ufer.py`; Schaum: `Ash_Meer` › Foam › **DistanceFields** |
-| Wasser-Töne | `Tools/wasser_toene.py` (AmbientSounds `AshTon_*`) |
-| Prüfungen | `Tools/run_check.sh "Tools/check_water.py v2_fluss" ASH-WATERCHECK` (ebenso `v2_meer`, `v2_see`, `v2_koop`, `v2_stroemung`, `v2_ton`, `v2_welle`, `v2_fx`, `v2_nass`, `v2_treiben`, `v2_ufer`, `v2_leistung`) |
+| Ufer (ruhige Wellen im Flachen, Schaum bei Wind) | Actor `Ash_OceanManager` (Ordner Ash/Wasser), neu setzen mit `Tools/archiv-altes-ash/wasser_ufer.py`; Schaum: `Ash_Meer` › Foam › **DistanceFields** |
+| Wasser-Töne | `Tools/archiv-altes-ash/wasser_toene.py` (AmbientSounds `AshTon_*`) |
+| Prüfungen | `Tools/run_check.sh "Tools/archiv-altes-ash/check_water.py v2_fluss" ASH-WATERCHECK` (ebenso `v2_meer`, `v2_see`, `v2_koop`, `v2_stroemung`, `v2_ton`, `v2_welle`, `v2_fx`, `v2_nass`, `v2_treiben`, `v2_ufer`, `v2_leistung`) |
 
 Infinity am Meer immer aus lassen: Ein unendliches Meer läge auch im Teich und im Flussbett.
 

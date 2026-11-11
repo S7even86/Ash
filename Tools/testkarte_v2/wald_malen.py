@@ -1,6 +1,6 @@
 # Testkarte V2 (S7even 01.11., „Wald malen“; Handtest Bäume fällen 6.1 und 6.6): kleiner Mischwald als fällbare Foliage im Hof „rohstoffe“,
 # auf der freien L-Fläche westlich der Baumreihe. Eiche und Buche im 10-m-Raster, Fichten im 5-m-Raster dazwischen, dazu Äste und Totholz
-# als Foliage (Muster: teil_wald in Tools/holzteile_setup.py). Schild und Prüfpunkt am Nordrand. Fester Zufallswert.
+# als Foliage (Muster: teil_wald in Tools/archiv-altes-ash/holzteile_setup.py). Schild und Prüfpunkt am Nordrand. Fester Zufallswert.
 # Schild und Punkt ersetzt ein neuer Lauf (Ordner V2/Neu/Rohstoffe_Wald); bei der Foliage füllt er nur Lücken (Äste und Totholz nur beim ersten Mal).
 # ponytail: Instanzen werden nicht per Skript entfernt (Foliage-Verwaltung bliebe sonst ungleich); ändern von Hand im Foliage-Modus.
 # Aufruf im Editor: Tools/ue_remote.py G:/Game/Tools/testkarte_v2/wald_malen.py   → Log ASH-NEU

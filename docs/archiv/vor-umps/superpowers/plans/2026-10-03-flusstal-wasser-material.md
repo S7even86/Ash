@@ -20,7 +20,7 @@
 - **Zwei Wasser-Varianten (Entscheidung S7even 04.10.):** Fließgewässer (Fluss, Bach) mit dem Engine-Water-Plugin (`WaterBodyRiver` am Spline). Stehende Gewässer (See, Teich, Tümpel, später Moor) als einfache Wasserfläche nach ESRPG-Muster (`BP_WaterPlane` + eigenes Material). Schwimmen und Trinken sind bei beiden gleich: Wasser-Volumen (`PhysicsVolume`, `bWaterVolume`) plus `BP_AshDrinkZone` mit `WaterType`. Optik bei Bedarf über die Fab-Shader „Water Materials“ (tharlevfx, im Besitz, Download nötig). Zusatz zu Task 3: zweiter Prüfkörper „See“ als Wasserfläche auf `L_AshTerrain`; `check_water.py` prüft Schwimmen und Trinken an beiden Varianten.
 - **Material für See/Teich (Fund 04.10.):** Brushify (gekauft, Projekt `G:UnrealProjectsBrushify`, gemeinsamer Ordner `Brushify/Materials/Water/Ocean`): `M_Ocean` ist durchscheinend, mit Tiefen-Ausblendung, Uferschaum (`EdgeFoam`, `Foam_Distance`), bewegten Normalen (`Motion_4WayChaos_Normal`) und `WaterColor`; die Instanz `MI_Forest_Inst` ist die Waldsee-Variante. Für stehende Gewässer passend (keine Fließrichtung nötig), über das Lager holen. Nicht verwenden: die Brushify-Kopien auf F: (Tropical 4.26) und I: (Smart Brush System, RAR), Lizenz unbelegt. Ersatz ohne Kauf: `StarterContent/M_Water_Lake` (Epic). Unter Wasser braucht die Wasserfläche ein eigenes Unterwasser-PostProcess-Volumen (das Water-Plugin bringt das selbst mit).
 - **Tauchen (Entscheidung S7even 04.10.):** **45 s Luft** (einstellbar in der Tuning-Tabelle, z. B. `DT_AshCombatTuning`/Spielwerte, Name `DiveAirSeconds`). Luftleiste nur, wenn der **Kopf** unter Wasser ist (Atempunkt am Kopf, Thread 1448964319214829648). Danach Schaden je Sekunde, schnelles Auffüllen beim Auftauchen. Unterwasser-Sicht je `WaterType` (Fluss klar, See grünlich trüb, Moor später fast blind). Schwimmen/Tauchen macht nass und kühlt über `AC_AshTemperature`. P1: Unterwasser-Ressourcen, Höhlen/Ruinen, Trank/Fertigkeit für längeres Tauchen.
-- Neues Landschaftsmaterial muss `MF_SnowandRain` bekommen (Tool `Tools/setup_weather_ground.py`, Liste `MATERIALS`), sonst bleibt es bei Regen/Schnee trocken.
+- Neues Landschaftsmaterial muss `MF_SnowandRain` bekommen (Tool `Tools/archiv-altes-ash/setup_weather_ground.py`, Liste `MATERIALS`), sonst bleibt es bei Regen/Schnee trocken.
 - Vor dem Bearbeiten von Vendor-Dateien sichern (`Ash\Saved\VendorBackup\<Datum>\`). Vendor liegt nicht in git.
 - Ablageort neuer Assets: `Ash/Environment/Materials/Landscape` für Material (von S7even bestätigt). Für alle weiteren neuen Ordner im Content **vorher bei S7even per Klick nachfragen**, keine CSV/Notizen in Content.
 - `L_AshValley` wird erst nach OK von S7even angefasst; Tests laufen auf eigener Testkarte.
@@ -52,7 +52,7 @@
 - **Kulturland:** MGE `3D_Plants\WheatGrassA/B` mit `F_*`, PCG `PFS_WheatField`, `PFS_GrassField`; Karren: MGE `WoodenWheelbarrow`, `WoodenWheelA/B`, Lager `Ship\Medieval_Carts\SM_Medieval_Cart_02/03`; Fässer/Kisten/Eimer: MGE `WoodenBarrel*`, `WoodenBox`, `OldWoodenBucket*`; Windmühle: MGE `SM_WindmillWings`, `BP_Windmill_Blades`; Vogelscheuche `SK_Scarecrow`.
 - **Fehlt auf der Platte (nur Fab-Besitz, Download nötig):** Schilf/Rohrkolben/Ufer-Pflanzen (`Megascans: Aquatic`, `Megaplants: Common Bulrush`, `Megaplants: Dry Common Reed`), Scheune/Mühle (`Countryside: Windmills & Barns`, `Watermills / Nature Environment`), Wasser-Shader (`Water Materials` von tharlevfx), Heuballen (kein gutes Mesh; Notlösung `UltimateFarming\SM_Load_of_Wheat` aus dem Lager). Seerosen und Trittsteine gibt es nirgends fertig.
 - **Material:** `M_Landscape_Master`-Layer: Dirt, Fields, ForestGround, Grass, HeavyMud, Mud, PlowedSoil, StonyGround (+ Hilfslayer FoliageMask, Wetness); LayerInfos unter `/Game/Vendor/MedievalGameEnvironment/Environment/LayerInfo/`. Tal hat echte Landscape; `L_AshTests` hat **keine** (Boden ist Mesh `Ash_Test_Boden`).
-- **Wetter-Tool:** `Tools/setup_weather_ground.py` ist idempotent; Doku „8 Master“ ist veraltet, das Skript führt 11.
+- **Wetter-Tool:** `Tools/archiv-altes-ash/setup_weather_ground.py` ist idempotent; Doku „8 Master“ ist veraltet, das Skript führt 11.
 
 ## Dateistruktur
 
@@ -65,9 +65,9 @@
 | `Ash/World/Water/` (Ordner vorher bestätigen) | `BP_AshDrinkZone`, `BP_AshWaterSwimVolume`, Wasser-Materialinstanzen |
 | `Ash/World/Props/Bridges/` (Ordner vorher bestätigen) | `BP_AshBridge_Wood`, `BP_AshFootbridge` |
 | `Tools/build_auto_landscape.py` | Material anlegen und verdrahten |
-| `Tools/setup_water.py` | WaterZone/WaterBody/Volumes/Drink-Zones auf Testkarte |
+| `Tools/archiv-altes-ash/setup_water.py` | WaterZone/WaterBody/Volumes/Drink-Zones auf Testkarte |
 | `Tools/add_water_interaction.mjs` | Blueprint-DSL für `BP_AshDrinkZone` und Flaschen-Füllen |
-| `Tools/check_landscape_auto.py`, `check_water.py`, `check_bridges.py` | Prüfungen (Muster: `Tools/check_camp_fire.py`) |
+| `Tools/check_landscape_auto.py`, `check_water.py`, `check_bridges.py` | Prüfungen (Muster: `Tools/archiv-altes-ash/check_camp_fire.py`) |
 | `docs/tests/bilder/` | Vergleichsbilder, `docs/tests/week-07-wasser-checkliste.md` Handtest |
 
 ---
@@ -95,7 +95,7 @@
 
 - [ ] **Schritt 1:** Neue leere Karte `L_AshTerrain` in `Ash/Dev/Maps` (Ordner bestätigt in Task 0), Landscape 1009×1009 Quads (63×63 Components, 1×1) per Python (`unreal.LandscapeProxy`/Landscape-Mode) erzeugen. **Wenn Python-Erzeugung fehlschlägt:** S7even legt per Landscape-Mode > Manage > New an (2 Minuten), danach läuft das Skript weiter.
 - [ ] **Schritt 2:** Heightmap-Seed schreiben: Sinus-Hügel (Amplitude 6 m), Hang (Rampe 0→25 m auf 80 m Breite), Flussrinne 2,5 m tief, 10 m breit in S-Kurve.
-- [ ] **Schritt 3:** Tag `IsLandscape` auf den Proxy setzen (Muster `Tools/fix_landscape_overlap.py`).
+- [ ] **Schritt 3:** Tag `IsLandscape` auf den Proxy setzen (Muster `Tools/archiv-altes-ash/fix_landscape_overlap.py`).
 - [ ] **Schritt 4:** Test: `python Tools/ue_remote.py G:/Game/Tools/create_terrain_test.py --timeout 120`, danach Karte laden und prüfen, dass Landscape-Actor existiert.
 - [ ] **Schritt 5:** Commit `Testlandschaft L_AshTerrain angelegt`.
 
@@ -116,7 +116,7 @@ Regeln des `Auto`-Layers (Brushify-Prinzip, mit eigenen Nodes):
 - [ ] **Schritt 2:** Backup: `M_Landscape_Master` nach `Ash\Saved\VendorBackup\2026-10-03\` kopieren (nur Sicherung, Original bleibt unverändert).
 - [ ] **Schritt 3:** `build_auto_landscape.py`: `M_Landscape_Master` duplizieren nach `Ash/Environment/Materials/Landscape/M_AshLandscape_Auto`, neuen Layer-Eingang `Auto` im `LandscapeLayerBlend` anlegen (Blend-Typ wie die übrigen), Auto-Zweig aus den Knoten oben aufbauen (`VertexNormalWS`, `ArcCosine`, `SmoothStep`/`Lerp`, `WorldPosition`, `Noise`, `BlendMaterialAttributes`, Layer-Funktionen `ML_Grass`, `ML_StonyGround`, `ML_Mud`, `ML_Dirt` wiederverwenden), `recompile`.
 - [ ] **Schritt 4:** `Auto_LayerInfo` anlegen (Weight-Blended), Instanz `MI_AshLandscape_Valley` mit Defaults anlegen.
-- [ ] **Schritt 5:** Wetter: `M_AshLandscape_Auto` in die Liste `MATERIALS` in `Tools/setup_weather_ground.py` eintragen (die Kopie enthält die Funktion evtl. schon; das Tool ist idempotent und meldet „schon drin“). Aufruf `python Tools/ue_remote.py G:/Game/Tools/setup_weather_ground.py --timeout 30` bei offenem Editor ohne Play.
+- [ ] **Schritt 5:** Wetter: `M_AshLandscape_Auto` in die Liste `MATERIALS` in `Tools/archiv-altes-ash/setup_weather_ground.py` eintragen (die Kopie enthält die Funktion evtl. schon; das Tool ist idempotent und meldet „schon drin“). Aufruf `python Tools/ue_remote.py G:/Game/Tools/archiv-altes-ash/setup_weather_ground.py --timeout 30` bei offenem Editor ohne Play.
 - [ ] **Schritt 6:** Material auf die Landscape in `L_AshTerrain` setzen, `Auto` voll füllen (Fill-Layer), Screenshot Draufsicht und Hang nach `docs/tests/bilder/auto_material_01.png`.
 - [ ] **Schritt 7:** Lauf `Tools/run_check.sh check_landscape_auto.py AUTO1`, Erwartung PASSED. Zusätzlich prüfen: Landscape-Pixel am Hang ≈ Fels, in der Rinne ≈ Kies/Schlamm, auf der Ebene ≈ Gras.
 - [ ] **Schritt 8:** Commit `Auto-Landschaftsmaterial M_AshLandscape_Auto (MGE-Layer + Layer Auto nach Neigung/Hoehe)`.
@@ -129,19 +129,19 @@ Regeln des `Auto`-Layers (Brushify-Prinzip, mit eigenen Nodes):
 
 ### Task 3: Spike Wasserkörper (Entscheidung A oder B)
 
-**Files:** Create `Tools/setup_water.py`; Modify Karte `L_AshTerrain`.
+**Files:** Create `Tools/archiv-altes-ash/setup_water.py`; Modify Karte `L_AshTerrain`.
 
 **Interfaces:** Produces: `WaterZone` und ein `WaterBodyRiver` entlang der Rinne, Splinepunkte mit Breite 10 m, Tiefe 2,5 m; Entscheidung A = Water-Plugin-Körper trägt auch das Schwimm-Volume, B = Water-Plugin nur Optik, separates `PhysicsVolume`.
 
 - [ ] **Schritt 1:** WaterZone-Actor auf `L_AshTerrain`, Bounds über das Testgebiet.
 - [ ] **Schritt 2:** `WaterBodyRiver` mit Spline entlang der Rinne, `WaterMaterial` = `/Water/Materials/WaterSurface/Water_Material_River_Inst`. Option „affect landscape“ **aus** (Rinne ist schon geformt).
-- [ ] **Schritt 3:** Test per PIE (2 Spieler wie bisher): Spieler läuft in den Fluss. Erwartung A: Movement-Mode wechselt auf `Swimming`, `IsSwimming` an. Prüfung über `Tools/check_water.py` Teil „Schwimmen“ (liest `BP_Character_Player.IsSwimming` nach 3 s im Wasser).
+- [ ] **Schritt 3:** Test per PIE (2 Spieler wie bisher): Spieler läuft in den Fluss. Erwartung A: Movement-Mode wechselt auf `Swimming`, `IsSwimming` an. Prüfung über `Tools/archiv-altes-ash/check_water.py` Teil „Schwimmen“ (liest `BP_Character_Player.IsSwimming` nach 3 s im Wasser).
 - [ ] **Schritt 4:** Falls Schritt 3 fehlschlägt (ESRPG-Kollisionskanal `Water` vs. WaterBody-Kollision): Variante B bauen: `PhysicsVolume` mit `bWaterVolume=true`, Form folgt der Rinne (mehrere Boxen entlang der Spline), Oberkante auf Wasserspiegel; Schwimm-Splash über `BP_WaterPlane`-Kanal `WaterTrace` kompatibel halten.
 - [ ] **Schritt 6:** Entscheidung und Ursache in `docs/analysis/2026-10-03-wasser-spike.md` festhalten, Commit `Wasser-Spike: Variante <A|B>`.
 
 ### Task 4: Funktionen Schwimmen, Tauchen, Sauerstoff, Unterwasser
 
-**Files:** Modify `Tools/setup_water.py`; Create `Tools/check_water.py`.
+**Files:** Modify `Tools/archiv-altes-ash/setup_water.py`; Create `Tools/archiv-altes-ash/check_water.py`.
 
 - [ ] **Schritt 1 (Test zuerst):** `check_water.py` Teile: (a) Schwimmen beginnt ab Brusttiefe: Spieler an Uferkante = Walking, 1,3 m Wassertiefe = Swimming; (b) Tauchen (`Dive` aus-lösen) senkt Sauerstoff, `Oxygen` fällt unter `MaxOxygen`; (c) nach Sauerstoff 0 Schaden/`Death_Swimming` nach definierter Zeit; (d) Auftauchen regeneriert; (e) Ausweichrolle im Wasser gesperrt (besteht aus Commit `27049d6b`, nur Regression). Lauf, Erwartung FAIL bis Wasser steht.
 - [ ] **Schritt 2:** Unterwasser-Postprocess: `PI_LocalFog_UnderWater` über Volume am Wasserkörper, wenn Kamera unter Oberfläche (Muster Demo_Singleplayer); Ambiente `SC_Underwater_Loop`.
@@ -151,13 +151,13 @@ Regeln des `Auto`-Layers (Brushify-Prinzip, mit eigenen Nodes):
 
 ### Task 5: Trinken am Fluss und Flasche füllen
 
-**Files:** Create `Ash/World/Water/BP_AshDrinkZone`, `Tools/add_water_interaction.mjs`; Modify `Tools/check_water.py`.
+**Files:** Create `Ash/World/Water/BP_AshDrinkZone`, `Tools/add_water_interaction.mjs`; Modify `Tools/archiv-altes-ash/check_water.py`.
 
 **Interfaces:** Produces: Actor `BP_AshDrinkZone` (Box-Kollision `Visibility=Block`, `BPI_InteractionObject`): `TryInteract` → Server → `ChangeThirst_BPI(+25)` und Trinken-Animation `A_Jess_Drink_MH` + `SC_Drink_001`; zweite Aktion „Flasche füllen“ wandelt ein leeres Gefäß im Inventar in `Usable_WaterJar` um (vor Bau prüfen: Item-IDs in `DT_Items`/`DT_CraftingLists`, Rezept `Well_WaterJar` als Muster).
 
 - [ ] **Schritt 1 (Test zuerst):** `check_water.py` Teil „Trinken“: Durst auf 20 setzen (`ke * ForceThirst`-Äquivalent, vorher prüfen welcher Konsolenhelfer existiert, sonst im Check per RPC), Interaktion auslösen, Erwartung Durst +25 auf **Server und Client**; Teil „Flasche“: leeres Gefäß → `Usable_WaterJar`. FAIL bis gebaut.
 - [ ] **Schritt 2:** `add_water_interaction.mjs` baut `BP_AshDrinkZone` per Blueprint-DSL (englische Editor-Oberfläche nötig). Ereignis läuft über `ServerDrink`, Serverseite ändert Durst.
-- [ ] **Schritt 3:** Drink-Zonen entlang des Ufers der Testkarte platzieren (Tool `Tools/setup_water.py`), eine an der Brücke, eine am Steg.
+- [ ] **Schritt 3:** Drink-Zonen entlang des Ufers der Testkarte platzieren (Tool `Tools/archiv-altes-ash/setup_water.py`), eine an der Brücke, eine am Steg.
 - [ ] **Schritt 4:** Hinweis-Text „Trinken (E)“ im ESRPG-Interaktionssystem (Muster `BP_Well`).
 - [ ] **Schritt 5:** Lauf bis PASSED, Commit `Trinken am Gewaesser und Flasche fuellen`.
 
@@ -175,7 +175,7 @@ Regeln des `Auto`-Layers (Brushify-Prinzip, mit eigenen Nodes):
 
 - [ ] **Schritt 1 (Test zuerst):** `check_bridges.py`: pro Brücke (a) Kollision begehbar: Linetrace von oben trifft das Deck, (b) ein NavMesh-Punkt liegt auf dem Deck und ein Pfad zwischen beiden Ufern existiert (Navigation für die Banditen), (c) Wasser unter der Brücke (Brücke überspannt Flussbreite plus 1 m je Seite). FAIL bis gebaut.
 - [ ] **Schritt 2:** Holzbrücke am Dorf: `SM_Wood_Structure_Bridge_1` (Nanite) in `BP_AshBridge_Wood`, komplexe Kollision als einfache Kollision verwenden, Geländer-Kollision prüfen; Pfosten aus MGE `WoodenPost`.
-- [ ] **Schritt 3:** Steg: `FantasyBundle\Meshes\SM_WoodenPier01` über `Tools/lager_migrate.py` ins Projekt holen (vorher Lizenz in `docs/reference/lager-lizenzen.md` nachlesen und Ordner bestätigen lassen); Fallback ohne Migration: MGE-`OldWoodenBoards` als Planken auf Pfosten.
+- [ ] **Schritt 3:** Steg: `FantasyBundle\Meshes\SM_WoodenPier01` über `Tools/archiv-altes-ash/lager_migrate.py` ins Projekt holen (vorher Lizenz in `docs/reference/lager-lizenzen.md` nachlesen und Ordner bestätigen lassen); Fallback ohne Migration: MGE-`OldWoodenBoards` als Planken auf Pfosten.
 - [ ] **Schritt 4:** Trittsteine: 6–8 Flusssteine (`SM_Medium_Rock_*` aus ModularLostRuinKit, Nanite) im flachen Teil, Oberkante 15 cm über Wasser, Abstand 70 cm; Kollision begehbar prüfen.
 - [ ] **Schritt 5:** Navigation: Nav-Modifier und Neuberechnung des Navmesh (Navmesh existiert nur auf `L_AshTests`; auf der Terrain-Karte `NavMeshBoundsVolume` anlegen).
 - [ ] **Schritt 6:** Lauf bis PASSED, Commit `Bruecke, Steg und Trittsteine am Fluss`.
@@ -200,7 +200,7 @@ Regeln des `Auto`-Layers (Brushify-Prinzip, mit eigenen Nodes):
 - [ ] **Schritt 2:** Backup der Tal-Landscape-Proxys (`__ExternalActors__\Ash\World\Maps\L_AshValley`, 155 Proxys) und `MI_Landscape_Master`-Zuweisung notieren.
 - [ ] **Schritt 3:** `MI_AshLandscape_Valley` auf die 9 Proxys mit `MI_Landscape_Master` zuweisen, LayerInfo `Auto` an jedem Proxy ergänzen und `Auto` über das Tal füllen, danach Wege/Acker neu malen.
 - [ ] **Schritt 4:** Fluss, Drink-Zonen, Brücke, Steg und Trittsteine vom Test in das Tal übernehmen (Wasserspiegel `WaterLevelZ` messen und im Material setzen).
-- [ ] **Schritt 5:** `Tools/check_valley_basics.py` laufen lassen (Hinweisstufe „Wasser zum Schwimmen“ soll jetzt kein Hinweis mehr sein), Weltpartitions-Speichern prüfen.
+- [ ] **Schritt 5:** `Tools/archiv-altes-ash/check_valley_basics.py` laufen lassen (Hinweisstufe „Wasser zum Schwimmen“ soll jetzt kein Hinweis mehr sein), Weltpartitions-Speichern prüfen.
 - [ ] **Schritt 6:** Commit `Tal: Fluss, Auto-Material, Bruecke`.
 
 ### Task 10: Dokumentation und Handtest

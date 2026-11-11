@@ -1,5 +1,5 @@
 # Kapitel 15 Farming (Plan docs/superpowers/plans/2026-10-28-farming.md, Aufgaben 4 und 6): hängt die Farming-Zeilen der Bau-Tabelle
-# auf die Ash-Klassen (Tools/farming_klassen.py) um, setzt die Gießkanne auf 20 Güsse und nimmt sie in die Wasserbehälter von
+# auf die Ash-Klassen (Tools/archiv-altes-ash/farming_klassen.py) um, setzt die Gießkanne auf 20 Güsse und nimmt sie in die Wasserbehälter von
 # AC_AshWater auf (E halten am Wasser füllt sie). Alle übrigen Spalten und Zeilen bleiben; Sicherung backup/DT_*_Farming_<Zeit>.csv.
 # Aufruf im laufenden Editor: ue_remote.py "G:/Game/Tools/ash_tables/apply_farming.py [--dry]"
 import os

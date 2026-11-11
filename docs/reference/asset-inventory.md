@@ -267,7 +267,7 @@ Lizenztypen laut Fab: **Personal / Professional / UE Marketplace License** = kom
 
 ### Fab-Pakete im Projekt (Stand 30.09., `Ash/Content/Vendor/`, nicht versioniert)
 
-Wiederherstellung: im Epic Launcher bzw. Fab-Fenster „Add to Project“ → Ordner aus dem Content-Wurzelordner nach `Content/Vendor/<Ordner>/` schieben (Editor zu); die `[CoreRedirects]` in `Ash/Config/DefaultEngine.ini` biegen die alten Pfade um. Prüfung: `Tools/check_vendor_packs.py` („VENDOR CHECK PASSED“). Danach `Tools/fix_vendor_collision.py` (MGE) erneut ausführen.
+Wiederherstellung: im Epic Launcher bzw. Fab-Fenster „Add to Project“ → Ordner aus dem Content-Wurzelordner nach `Content/Vendor/<Ordner>/` schieben (Editor zu); die `[CoreRedirects]` in `Ash/Config/DefaultEngine.ini` biegen die alten Pfade um. Prüfung: `Tools/archiv-altes-ash/check_vendor_packs.py` („VENDOR CHECK PASSED“). Danach `Tools/archiv-altes-ash/fix_vendor_collision.py` (MGE) erneut ausführen.
 
 | Paket (Fab) | Ordner unter `Vendor/` | Fab-Version | Assets | Größe | Lizenz |
 |---|---|---|---|---|---|

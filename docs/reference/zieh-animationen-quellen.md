@@ -1,7 +1,7 @@
 # Zieh- und Wegsteck-Animationen: Quellen (13.10., Chat Animationen)
 
 Anlass: Bildserie `check_gasp_bewegung.py zieh_serie_bew` zeigte, dass `AS_Equip_BH-To-1H` (Simple Survival) hinter den rechten Rücken
-greift statt quer zur linken Hüfte. Vermessung im Lager: `Tools/lager_zieh_vermessen.py` (Ergebnis `Ash/Saved/lager_zieh.txt`).
+greift statt quer zur linken Hüfte. Vermessung im Lager: `Tools/archiv-altes-ash/lager_zieh_vermessen.py` (Ergebnis `Ash/Saved/lager_zieh.txt`).
 Bögen ausgenommen (eigener Satz aus Bow_MocapAnimPack am Kapitelende).
 
 ## Gemessen im Lager (rechte Hand, Mitte der Bewegung)

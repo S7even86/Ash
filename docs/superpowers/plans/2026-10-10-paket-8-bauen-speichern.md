@@ -12,7 +12,7 @@
 
 **Ausführung:** Ein Bauer (executing-plans), am Ende ein frischer Prüfer für den ganzen Zweig. Schätzung **22–26 Stunden in vier Sitzungen** (Sitzung 1: Task 1–3, Sitzung 2: Task 4–6, Sitzung 3: Task 7–8, Sitzung 4: Task 9 mit S7even). Start erst nach Paket 7e und auf Zuruf.
 
-**Was S7even entschieden hat (10.10.):** Im Flaggen-Gebiet dürfen **alle Mitspieler der Sitzung** bauen. **25 m Umkreis, drei Flaggen je Spieler.** Schlafrolle und Lagerfeuer überall, **im Dorf gar nicht bauen**. Speichern nur am Bett, an der Schlafrolle oder im Dorf (Spec §4.2; Autospeichern bleibt laut Spec §4.2 wie eingestellt). Trennt Koop-Laden die Verbindung: im Slice **Hinweis „bitte neu beitreten“**, automatisch neu beitreten erst später (Paket 14). **Bauteile leicht: Wand 3 kg.** Bauteile sind seit 07.10. Gegenstände (Werkbank herstellen, aus dem Inventar setzen; `Tools/build_items_plan.py`). Flagge = ESRPG-Totem als `BP_AshFlag`.
+**Was S7even entschieden hat (10.10.):** Im Flaggen-Gebiet dürfen **alle Mitspieler der Sitzung** bauen. **25 m Umkreis, drei Flaggen je Spieler.** Schlafrolle und Lagerfeuer überall, **im Dorf gar nicht bauen**. Speichern nur am Bett, an der Schlafrolle oder im Dorf (Spec §4.2; Autospeichern bleibt laut Spec §4.2 wie eingestellt). Trennt Koop-Laden die Verbindung: im Slice **Hinweis „bitte neu beitreten“**, automatisch neu beitreten erst später (Paket 14). **Bauteile leicht: Wand 3 kg.** Bauteile sind seit 07.10. Gegenstände (Werkbank herstellen, aus dem Inventar setzen; `Tools/archiv-altes-ash/build_items_plan.py`). Flagge = ESRPG-Totem als `BP_AshFlag`.
 
 **Annahmen (Bestätigung offen) – vor dem Start mit S7even durchgehen:**
 1. **Testgelände mit Speichern starten** (S7even: „verstehe ich nicht“). Neu erklärt: ESRPG speichert nur, wenn das Spiel über das Hauptmenü gestartet wurde; „Neues Spiel“ führt heute ins Tal. Darum bekommt das Hauptmenü einen Knopf **„Testgelände“**, den es **nur im Editor** gibt. Er startet eine eigene Welt auf `L_AshTests` (wie „Welt eröffnen“, Mitspieler können über „Koop beitreten“ dazukommen); Speichern und Laden funktionieren dort wie im echten Spiel. Empfehlung aus dem Entwurf (a).
@@ -50,7 +50,7 @@ Weichen die Namen ab, stehen die echten Namen in den Konstanten `RESPAWN_VAR`, `
 - Vorhandene Widgets unter `/Game/Ash/UI/Windows/` und `/Game/Ash/UI/Menus/` nur anbinden, nicht neu bauen. Texte nur über `Tools/ash_tables/ash_ui_strings.csv` → `ST_Ash_UI`.
 - Keine sichtbaren ESRPG-Modelle; Gegner nur nahe Spielern (hier nicht berührt).
 - **Editor:** vor jedem Skript `LevelEditorSubsystem.is_in_play_in_editor()` prüfen (S7even könnte noch spielen); kein Kompilieren während Play; nie `set_editor_property` auf Play-Actors (dort nur Funktionen aufrufen); nie `reload_packages` auf Blueprint-Pakete; von `read_graph_dsl` schmutzig gelesene ESRPG-Pakete ungespeichert lassen.
-- **DSL-Regeln** (Kopf `Tools/add_paket6.mjs`): eine Verzweigung (`if`, Cast, `IsValid`) ist die letzte Anweisung ihres Blocks; Graphen mit Eltern-Aufruf nie per DSL neu schreiben (Ereignis-Graphen nur per `create_node` + `connect_pins` ergänzen); eigene Funktionen mit Rückgabe erst per `(bind x (CallFunction|…))` ausführen; Editor-Oberfläche Englisch.
+- **DSL-Regeln** (Kopf `Tools/archiv-altes-ash/add_paket6.mjs`): eine Verzweigung (`if`, Cast, `IsValid`) ist die letzte Anweisung ihres Blocks; Graphen mit Eltern-Aufruf nie per DSL neu schreiben (Ereignis-Graphen nur per `create_node` + `connect_pins` ergänzen); eigene Funktionen mit Rückgabe erst per `(bind x (CallFunction|…))` ausführen; Editor-Oberfläche Englisch.
 - **ESRPG-Assets** nur mit Zeile in `docs/reference/esrpg-lehren.md`; Tabellen nur über CSV mit Sicherung (`Tools/ash_tables/backup/`), nie MCP-`DataTableTools`.
 - Python-Pfade mit Vorwärts-Schrägstrichen; `unreal.Rotator` nur mit Schlüsselwörtern.
 - Interface-Skripte: nur gezielt neu laufen lassen (`node Tools/add_windows2.mjs WBP_AshPlaceHint`, `ONLYFN=… node Tools/add_menus.mjs`, `node Tools/add_hud.mjs bfl`); nach jedem Lauf die zugehörige Prüfung (`check_windows2.py`, `check_menus.py`, `check_hud.py`).
@@ -89,9 +89,9 @@ echo "# SDD ledger — plan: docs/superpowers/plans/2026-10-10-paket-8-bauen-spe
 ```bash
 export MSYS_NO_PATHCONV=1
 D=.superpowers/sdd/2026-10-10-paket-8/graphs
-node Tools/dump_bp_dsl.mjs $D/BP_BuildingComponent.dsl /Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent
-node Tools/dump_bp_dsl.mjs $D/BP_Building_BaseObject.dsl /Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Base/BP_Building_BaseObject
-node Tools/dump_bp_dsl.mjs $D/BP_GameInstance.dsl /Game/EasySurvivalRPG/Blueprints/Game/GameInstance/BP_GameInstance
+node Tools/archiv-altes-ash/dump_bp_dsl.mjs $D/BP_BuildingComponent.dsl /Game/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent
+node Tools/archiv-altes-ash/dump_bp_dsl.mjs $D/BP_Building_BaseObject.dsl /Game/EasySurvivalRPG/Blueprints/InteractionObjects/BuildingObjects/Base/BP_Building_BaseObject
+node Tools/archiv-altes-ash/dump_bp_dsl.mjs $D/BP_GameInstance.dsl /Game/EasySurvivalRPG/Blueprints/Game/GameInstance/BP_GameInstance
 ```
 
 Für Totem, Bett, Sperrzone, Lade-Fenster, Spawnpunkt erst den Pfad suchen (`unreal.AssetRegistryHelpers.get_asset_registry().get_assets_by_class` bzw. Content-Browser-Suche nach `BP_Building_Totem`, `BP_Building_Bed`, `BP_BlockBuildingZone`, `UI_LoadGameMenu`, `BP_SpawnPoint`, `BPI_Ownership`), dann ebenso abziehen. Danach **nichts speichern** (gelesene ESRPG-Pakete sind schmutzig – so lassen).
@@ -100,7 +100,7 @@ Für Totem, Bett, Sperrzone, Lade-Fenster, Spawnpunkt erst den Pfad suchen (`unr
 
 - **(a) Bau-Vorschau:** Wird `UpdateBuildingPosition` während der Platzierung in jedem Takt gerufen (Kette `UpdateProcess`)? Ist der Abzug gleich dem vom 08.10. (`.superpowers/sdd/2026-10-08-eigene-gegenstands-bps/graphs/BP_BuildingComponent__UpdateBuildingPosition.dsl`) und `FinishBuild` gleich `…__FinishBuild.dsl`? Was macht `SetCanBeBuilt(bool)` (Material, Variable)? Läuft `UpdateBuildingPosition` nur beim besitzenden Spieler?
 - **(b) Besitz der Flagge:** Funktionen von `BPI_Ownership`; wo `BP_Building_Totem` den Besitzer ablegt (Variable, Typ, Inhalt – Spielername/PlayerID?), wo er gesetzt wird (`CompleteBuild`?), ob ESRPG ihn speichert (`STR_SaveData_Level.Ownerships`). Was `CheckClaim(PlayerController)` am Bauobjekt prüft: sperrt ein fremdes Totem in seiner Nähe das Bauen für Mitspieler (Radius?) → Name der Funktion, die `BP_AshFlag` überschreiben muss, damit **alle** Spieler der Sitzung dort bauen, abreißen, reparieren dürfen; der DSL-Ausdruck, mit dem man aus einer Flagge den Besitzer-Schlüssel liest (`FLAG_OWNER_EXPR`).
-- **(c) Startkarte:** Liest `StartNewGame_BPI` die Name-Variablen `SingleplayerStartLevel`/`MultiplayerStartLevel` zur Laufzeit (Typ Name laut `Tools/set_start_level.py`)? Wie öffnet `LoadGame_BPI`/`ContinueGame_BPI` die Karte (OpenLevel mit `listen`, ServerTravel?) und was macht es mit `IsMultiplayer`?
+- **(c) Startkarte:** Liest `StartNewGame_BPI` die Name-Variablen `SingleplayerStartLevel`/`MultiplayerStartLevel` zur Laufzeit (Typ Name laut `Tools/archiv-altes-ash/set_start_level.py`)? Wie öffnet `LoadGame_BPI`/`ContinueGame_BPI` die Karte (OpenLevel mit `listen`, ServerTravel?) und was macht es mit `IsMultiplayer`?
 - **(d) Lade-Knopf:** Pfad von `UI_LoadGameMenu`, Graph und Knoten, der `LoadGame_BPI` ruft, und was am Eingang `IsMultiplayer` hängt. Gibt es `/Game/Ash/UI/Menus/WBP_AshSaveList` schon (Plan „ESRPG ablösen“ Stufe 1)? → **Weg A** (ESRPG-Knopf verdrahten) oder **Weg B** (eigene Speicherliste).
 - **(e) Meldung „Issue in the LoadData_BPI … BP_SpawnPoint_C“:** In welchem Fall gibt `BP_SpawnPoint.LoadData_BPI` `false` zurück; geht dabei etwas verloren (Gegner doppelt, Spawner leer)?
 - **(f) Spielerschlüssel:** Ein- und Ausgänge von `GetPlayerID_BPI` an `BP_Character_Player`; DSL-Ausdruck dafür (`PLAYER_ID_EXPR`).
@@ -114,7 +114,7 @@ Für Totem, Bett, Sperrzone, Lade-Fenster, Spawnpunkt erst den Pfad suchen (`unr
 
 - [ ] **Step 4: Probe-Skript (Wegwerf) – zwei Läufe mit zwei Spielern**
 
-`Tools/spike_paket8.py` (Muster Slate-Tick wie `Tools/check_build_refund.py`, Spielerzahl wie `Tools/check_kiste_folge.py` Z. 15–16 auf 2 stellen und am Ende zurück), Modus über erste Zeile von `Ash/Saved/spike_paket8.txt`:
+`Tools/spike_paket8.py` (Muster Slate-Tick wie `Tools/archiv-altes-ash/check_build_refund.py`, Spielerzahl wie `Tools/archiv-altes-ash/check_kiste_folge.py` Z. 15–16 auf 2 stellen und am Ende zurück), Modus über erste Zeile von `Ash/Saved/spike_paket8.txt`:
 
 ```python
 # WEGWERF-PROBE Paket 8 (Plan 2026-10-10 Task 1). Speichert nichts im Projekt (nur einen Prüf-Spielstand AshPruefKoop).
@@ -163,9 +163,9 @@ git commit -m "Paket 8 Task 1: Vorab-Prüfung (Bau-Vorschau, Flaggen-Besitz, Sta
 ### Task 2: Bauteile leicht (Wand 3 kg)
 
 **Files:**
-- Modify: `Tools/build_items_plan.py` (neue Funktion `part_weight`, am Dateiende)
+- Modify: `Tools/archiv-altes-ash/build_items_plan.py` (neue Funktion `part_weight`, am Dateiende)
 - Modify: `Tools/gen_build_items.py:51`, `Tools/gen_build_items.py:74`
-- Modify: `Tools/check_build_items.py:37` (+ Gewicht der Steinteile)
+- Modify: `Tools/archiv-altes-ash/check_build_items.py:37` (+ Gewicht der Steinteile)
 - Modify: `Tools/ash_tables/ash_items_slice.csv` (über `gen_build_items.py`), `DT_Items` (über `apply_items.py`)
 
 **Interfaces:**
@@ -173,14 +173,14 @@ git commit -m "Paket 8 Task 1: Vorab-Prüfung (Bau-Vorschau, Flaggen-Besitz, Sta
 
 - [ ] **Step 1: Prüfung zuerst ändern**
 
-In `Tools/check_build_items.py` Zeile 37 `weight(wood_cost(c))` durch `part_weight(wood_cost(c))` ersetzen, und in der Stein-Schleife direkt nach der Zeile `errs.append(f"{i}: fehlt oder setzt nicht {r}"); continue`:
+In `Tools/archiv-altes-ash/check_build_items.py` Zeile 37 `weight(wood_cost(c))` durch `part_weight(wood_cost(c))` ersetzen, und in der Stein-Schleife direkt nach der Zeile `errs.append(f"{i}: fehlt oder setzt nicht {r}"); continue`:
 
 ```python
     if abs(float(it[i]["Weight"]) - part_weight(stone_cost(PARTS[part][4]))) > 0.01:
         errs.append(f"{i}: Gewicht {it[i]['Weight']} statt {part_weight(stone_cost(PARTS[part][4]))}")
 ```
 
-Und am Ende von `Tools/build_items_plan.py`:
+Und am Ende von `Tools/archiv-altes-ash/build_items_plan.py`:
 
 ```python
 # Paket 8 (S7even 10.10.: „leicht, Wand 3 kg – man trägt eine Hütte auf einmal“): Gewicht eines Hausteils = Gewicht seiner
@@ -194,7 +194,7 @@ def part_weight(cost):
 
 - [ ] **Step 2: Prüfung laufen lassen – muss scheitern**
 
-Run: `bash Tools/run_check.sh Tools/check_build_items.py ASH-BUILDITEMSCHECK`
+Run: `bash Tools/run_check.sh Tools/archiv-altes-ash/check_build_items.py ASH-BUILDITEMSCHECK`
 Expected: `FAILED`, u. a. `Ash_Build_Wall: Stapel 20 / Gewicht 2.06` und `Ash_Build_Stone_Wall: Gewicht 3.05 statt 4.4`.
 
 - [ ] **Step 3: Gewicht im Generator umstellen und einspielen**
@@ -210,14 +210,14 @@ Erwartete Werte (Stichprobe): Holzwand 3,0 kg, Holzfundament 6,0 kg, Strohdach 4
 
 - [ ] **Step 4: Prüfung grün**
 
-Run: `bash Tools/run_check.sh Tools/check_build_items.py ASH-BUILDITEMSCHECK` → `PASSED`.
+Run: `bash Tools/run_check.sh Tools/archiv-altes-ash/check_build_items.py ASH-BUILDITEMSCHECK` → `PASSED`.
 
 - [ ] **Step 5: Doku + Commit**
 
-`docs/reference/esrpg-lehren.md`: „| <Tag des Baus> | DT_Items | 30 Hausteile `Ash_Build_*`: Gewicht = Rohstoffgewicht × (3 kg / Gewicht der Holzwand), Holzwand 3 kg (S7even 10.10. „leicht“); Quelle `Tools/build_items_plan.py` `part_weight`, `gen_build_items.py`, `apply_items.py`; Sicherung `backup/DT_Items_*` | Paket 8 |“
+`docs/reference/esrpg-lehren.md`: „| <Tag des Baus> | DT_Items | 30 Hausteile `Ash_Build_*`: Gewicht = Rohstoffgewicht × (3 kg / Gewicht der Holzwand), Holzwand 3 kg (S7even 10.10. „leicht“); Quelle `Tools/archiv-altes-ash/build_items_plan.py` `part_weight`, `gen_build_items.py`, `apply_items.py`; Sicherung `backup/DT_Items_*` | Paket 8 |“
 
 ```bash
-git add Tools/build_items_plan.py Tools/gen_build_items.py Tools/check_build_items.py Tools/ash_tables/ash_items_slice.csv docs/reference/esrpg-lehren.md Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Items.uasset Tools/ash_tables/backup/DT_Items_*.csv
+git add Tools/archiv-altes-ash/build_items_plan.py Tools/gen_build_items.py Tools/archiv-altes-ash/check_build_items.py Tools/ash_tables/ash_items_slice.csv docs/reference/esrpg-lehren.md Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Items.uasset Tools/ash_tables/backup/DT_Items_*.csv
 git commit -m "Paket 8 Task 2: Hausteile leicht – Holzwand 3 kg, alle Teile im selben Verhältnis"
 ```
 
@@ -241,7 +241,7 @@ git commit -m "Paket 8 Task 2: Hausteile leicht – Holzwand 3 kg, alle Teile im
 
 - [ ] **Step 1: Prüfung schreiben (Modus `regel`)**
 
-`Tools/check_paket8.py` – Gerüst (Kopf, `err`, `worlds`, Slate-Tick, Aufräumen) wie `Tools/check_build_refund.py`; Modus aus `sys.argv` oder `Ash/Saved/check_paket8_args.json` wie `check_menus.py`; 1 Spieler (Spielerzahl wie `check_kiste_folge.py` setzen und zurückstellen); Lumen aus/an wie `check_menus.py`.
+`Tools/check_paket8.py` – Gerüst (Kopf, `err`, `worlds`, Slate-Tick, Aufräumen) wie `Tools/archiv-altes-ash/check_build_refund.py`; Modus aus `sys.argv` oder `Ash/Saved/check_paket8_args.json` wie `check_menus.py`; 1 Spieler (Spielerzahl wie `check_kiste_folge.py` setzen und zurückstellen); Lumen aus/an wie `check_menus.py`.
 
 ```python
 # Prüfung Paket 8 (Plan docs/superpowers/plans/2026-10-10-paket-8-bauen-speichern.md). Urteil: ASH-P8 PASSED / FAILED (<Modus>).
@@ -397,7 +397,7 @@ Run: `"/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.e
 
 - [ ] **Step 4: Logik schreiben (`add_paket8.mjs`, Schritt `regel`)**
 
-Kopf: MCP-Verbindung, `call`, `graphNames`, `writeFn`, `ensureFn`, `ensureVars`, `compile` **wörtlich aus `Tools/add_paket6.mjs` Z. 13–110** übernehmen (Präfix der Meldungen `ASH-P8`), dann:
+Kopf: MCP-Verbindung, `call`, `graphNames`, `writeFn`, `ensureFn`, `ensureVars`, `compile` **wörtlich aus `Tools/archiv-altes-ash/add_paket6.mjs` Z. 13–110** übernehmen (Präfix der Meldungen `ASH-P8`), dann:
 
 ```js
 // Paket 8 (Plan docs/superpowers/plans/2026-10-10-paket-8-bauen-speichern.md): Flaggen-Regel, Sperrzone, Speicher-Sperre,
@@ -542,7 +542,7 @@ Bibliothek:
 
 `ST`/`FMT` wie in `Tools/add_windows2.mjs` Z. 38–49 definieren (String-Tabelle `/Game/Ash/Core/Localization/ST_Ash_UI.ST_Ash_UI`). Die Zahl 3 in `ReasonText` ist absichtlich fest (Texte hängen nicht am GameState, damit die Bibliothek auch auf Karten ohne Ash-GameState läuft); ändert S7even `FlagsPerPlayer`, die Zahl hier mitziehen.
 
-ESRPG-Komponente (wie `Tools/add_build_refund.mjs`: ESRPG-Funktion aus dem Abzug neu schreiben, nur Ash-Zeilen ergänzt). Vorher Sicherung: `cp Ash/Content/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent.uasset Tools/ash_tables/backup/BP_BuildingComponent_Paket8_$(date +%Y%m%d_%H%M%S).uasset`.
+ESRPG-Komponente (wie `Tools/archiv-altes-ash/add_build_refund.mjs`: ESRPG-Funktion aus dem Abzug neu schreiben, nur Ash-Zeilen ergänzt). Vorher Sicherung: `cp Ash/Content/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent.uasset Tools/ash_tables/backup/BP_BuildingComponent_Paket8_$(date +%Y%m%d_%H%M%S).uasset`.
 
 ```js
   const have = await call("list_variables", { blueprint: { refPath: BC } });
@@ -596,7 +596,7 @@ Run: `MSYS_NO_PATHCONV=1 node Tools/add_paket8.mjs regel`, danach `… setup_pak
 - [ ] **Step 5: Prüfung grün**
 
 Run: `bash Tools/run_check.sh "Tools/check_paket8.py regel" ASH-P8` → `ASH-P8 PASSED (regel)`.
-Zusätzlich unverändert grün: `bash Tools/run_check.sh Tools/check_build_refund.py ASH-BUILDREFUNDCHECK` (die Prüf-Teile dort werden im Editor gesetzt, nicht gebaut – bleibt unberührt) und `bash Tools/run_check.sh Tools/check_item_bps.py ASH-ITEMBPCHECK`.
+Zusätzlich unverändert grün: `bash Tools/run_check.sh Tools/archiv-altes-ash/check_build_refund.py ASH-BUILDREFUNDCHECK` (die Prüf-Teile dort werden im Editor gesetzt, nicht gebaut – bleibt unberührt) und `bash Tools/run_check.sh Tools/archiv-altes-ash/check_item_bps.py ASH-ITEMBPCHECK`.
 
 - [ ] **Step 6: Doku + Commit**
 
@@ -1379,7 +1379,7 @@ Start: Weg laut docs/analysis/2026-10-10-paket8-vorabpruefung.md (h):
 `docs/anleitungen/editor-einstellungen.md`, neuer Abschnitt „Bauen, Flagge, Speichern: wo stelle ich was ein?“:
 - Flaggen-Umkreis, Flaggen je Spieler, Teile ohne Flagge, Speicher-Umkreis am Bett: `/Game/Ash/Core/BP_AshGameState` → Class Defaults → Kategorie **Ash|Tuning** (`FlagRadius` in cm, `FlagsPerPlayer`, `FreeBuildRows`, `SaveRadius`). Zahl im Text „Höchstens 3 Flaggen“ steht in `BFL_AshBuild.ReasonText` – mitändern.
 - Dorf-Sperrzone setzen: `/Game/Ash/Systems/Building/BP_AshNoBuildZone` in die Karte ziehen, Größe am Kasten-Bauteil (Box Extent, nicht Skalierung), Haken `AllowSave` = hier darf gespeichert werden.
-- Gewicht der Hausteile: `Tools/build_items_plan.py` `WALL_KG`, dann `gen_build_items.py` + `apply_items.py`.
+- Gewicht der Hausteile: `Tools/archiv-altes-ash/build_items_plan.py` `WALL_KG`, dann `gen_build_items.py` + `apply_items.py`.
 - Testgelände mit Speichern: Play auf `L_AshMainMenu` → „Testgelände“ (nur im Editor).
 
 - [ ] **Step 4: Spielschleifen-Test mit S7even**

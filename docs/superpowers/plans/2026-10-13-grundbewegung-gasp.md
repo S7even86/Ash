@@ -76,14 +76,14 @@ if PART == "gasp_pruefen":
 - [ ] **Step 2: laufen lassen → FAILED** (`ue_remote.py "G:/Game/Tools/bewegung_setup.py gasp_pruefen" --project Ash`, erwartet „fehlt …“).
 - [ ] **Step 3: Teil `gasp_umrechner`** – Muster Teil `bogen_umrechner` (Zeile ~1673): `RTG_AshUEFN_To_MH` laden, Metacarpal-Ketten auf Quelle `None`, `Neck`←`Neck`, `Head`←`Head` (falls UEFN-Rig nur eine Kopf-Kette hat: Kette `Neck` im `IK_AshUEFN` auf `neck_01` anlegen wie `IK_AshManny`), speichern, Zuordnung drucken.
 - [ ] **Step 4: Teil `gasp_umrechnen`** – `duplicate_and_retarget` wie `retarget()`, aber Quelle `SKM_UEFN_Mannequin` (`/Game/Vendor/GASP/Characters/UEFN_Mannequin/Meshes/`), Umrechner `RTG_AshUEFN_To_MH`, Ziel `GMH`, Suffix `_MH`, `overwrite=True` (nie löschen – hängt Ash). Danach Root Lock für alle Nicht-Steh-Animationen, Fußschritt-Marken: Teil `schritte` auf `GMH` laufen lassen (Pfad als Argument ergänzen; KINDS um `_Sprint_`→3 erweitern).
-- [ ] **Step 5: Teil `gasp_bs`** – Blend Spaces wie `Tools/lager_bs_vergleich.py` (Proben: Stehen bei −180/−90/0/90/180 mit Tempo 0; je Gangart 8 Richtungen + B bei −180; Sprint F/FL/FR; Schleichen schnell = dieselben 8+1 Crouch-Proben bei 325 mit `rate_scale` 1,4). Danach `open_editor_for_assets` → speichern → `close_all_editors_for_asset` (Raster-Falle).
+- [ ] **Step 5: Teil `gasp_bs`** – Blend Spaces wie `Tools/archiv-altes-ash/lager_bs_vergleich.py` (Proben: Stehen bei −180/−90/0/90/180 mit Tempo 0; je Gangart 8 Richtungen + B bei −180; Sprint F/FL/FR; Schleichen schnell = dieselben 8+1 Crouch-Proben bei 325 mit `rate_scale` 1,4). Danach `open_editor_for_assets` → speichern → `close_all_editors_for_asset` (Raster-Falle).
 - [ ] **Step 6: `gasp_pruefen` → OK.** Zusätzlich `bewegung_setup.py kopf M_Neutral_Run_Loop_F_MH` (Kopf dreht nicht doppelt) und Fingerbild wie `bogen_kette_bew`.
 - [ ] **Step 7: Commit** `git add Tools/bewegung_setup.py Ash/Content/Ash/Characters/Animations/Bewegung/GASP_MH Ash/Content/Ash/Characters/Animations/Bewegung/BS_AshGASP_* Ash/Content/Ash/Characters/Animations/GASP` → „Grundbewegung Task 1: GASP auf MetaHuman umgerechnet + Blend Spaces“.
 
 ### Task 2: Stehen (Grundhaltung + Unterbrechungen)
 
 **Files:**
-- Modify: `Tools/bewegung_abp.mjs` (neuer Schritt `gasp_abp`), `Tools/bewegung_setup.py` (Teil `gasp_zufall`), `Tools/check_gasp_bewegung.py` (Teil `gstehen_bew`)
+- Modify: `Tools/archiv-altes-ash/bewegung_abp.mjs` (neuer Schritt `gasp_abp`), `Tools/bewegung_setup.py` (Teil `gasp_zufall`), `Tools/archiv-altes-ash/check_gasp_bewegung.py` (Teil `gstehen_bew`)
 - Modify (Asset): `ABP_AshFigur`
 
 **Interfaces:**
@@ -98,7 +98,7 @@ if PART == "gasp_pruefen":
   (bind js <Cast ABP_AshJessSchicht wie in bogen_abp>)
   (Variables|Default|SetAshGASP (and (== (Class|ABPAshJessSchicht|GetAshHaltung :self js) 0) (not (Variables|Default|GetIsInAir))))
   (Variables|Default|SetAshGASPSteht (< (Variables|Default|GetGroundSpeed(Length)) 5.0))
-  (Variables|Default|SetAshGASPIchSicht <ESRPG-Ich-Sicht-Wert; Name vorher mit `node Tools/bewegung_abp.mjs lesen` aus ABP_AshJessSchicht holen>))
+  (Variables|Default|SetAshGASPIchSicht <ESRPG-Ich-Sicht-Wert; Name vorher mit `node Tools/archiv-altes-ash/bewegung_abp.mjs lesen` aus ABP_AshJessSchicht holen>))
 ```
 
 - [ ] **Step 3: `gasp_zufall`** (Python) – Einträge des `RandomSequencePlayer` setzen: Grundhaltung `chance_to_play` 1,0, `min/max_loop_play_count` so dass 8–15 s (Schleifenlänge messen, aufrunden), 6 Unterbrechungen je Chance 1/6, 1 Durchlauf, `blend_in` 0,25; `shuffle_mode` an (keine Wiederholung). Werte als Konstanten oben im Teil. Falls die Einträge per Python nicht setzbar sind: eigener Zähler in `AshGASPUpdate` (Zeit seit Stillstand, Zufallszeit 8–15 s, Index ≠ letzter) + `Play`-Knoten mit `Sequence`-Pin – im Ledger notieren.
@@ -107,7 +107,7 @@ if PART == "gasp_pruefen":
 
 ### Task 3: Bewegen + Tempo (ohne Gegenstand)
 
-**Files:** Modify `Tools/bewegung_setup.py` (Teil `tempo`: Werte), `Tools/check_gasp_bewegung.py` (Teil `glaufen_bew`), ESRPG-Schrittart-Grenzen falls im Fußschritt-Bauteil fest.
+**Files:** Modify `Tools/bewegung_setup.py` (Teil `tempo`: Werte), `Tools/archiv-altes-ash/check_gasp_bewegung.py` (Teil `glaufen_bew`), ESRPG-Schrittart-Grenzen falls im Fußschritt-Bauteil fest.
 
 **Interfaces:** Consumes `BS_AshGASP_Bewegung`, `AshGASP`. Produces Tempo-Werte an `BP_AshPlayerCharacter`.
 
@@ -118,7 +118,7 @@ if PART == "gasp_pruefen":
 
 ### Task 4: Beine GASP mit Einhand/Zweihand
 
-**Files:** Modify `Tools/bewegung_abp.mjs` (`gasp_beine`), `Tools/check_gasp_bewegung.py` (`gbeine_bew`).
+**Files:** Modify `Tools/archiv-altes-ash/bewegung_abp.mjs` (`gasp_beine`), `Tools/archiv-altes-ash/check_gasp_bewegung.py` (`gbeine_bew`).
 
 **Interfaces:** Consumes GASP-Zweig aus Task 2. Produces `AshGASP` wahr auch bei Haltung 1/2 (Beine), Oberkörper ab `spine_01` aus dem bisherigen Eingang.
 
@@ -128,7 +128,7 @@ if PART == "gasp_pruefen":
 
 ### Task 5: Schleichen langsam + schnell
 
-**Files:** Modify `Tools/bewegung_abp.mjs` (`gasp_schleichen`), `BP_AshPlayerCharacter` (geduckt + Sprint-Taste = schnell), `Tools/check_gasp_bewegung.py` (`gschleich_bew`).
+**Files:** Modify `Tools/archiv-altes-ash/bewegung_abp.mjs` (`gasp_schleichen`), `BP_AshPlayerCharacter` (geduckt + Sprint-Taste = schnell), `Tools/archiv-altes-ash/check_gasp_bewegung.py` (`gschleich_bew`).
 
 - [ ] **Step 1: `gschleich_bew`**: ducken, laufen → Tempo 232 ±5; ducken + Sprint halten → 325 ±5, bleibt geduckt; Standfuß < 25 %; Steh-Pose geduckt = `M_Neutral_Crouch_Idle_Loop_MH`. → FAILED.
 - [ ] **Step 2:** im GASP-Zweig `BlendPosesbybool` (`AshIsCrouching`) mit `BlendspacePlayer'BS_AshGASP_Schleichen'`; `max_walk_speed_crouched` 232, im Figur-Tick: geduckt und Sprint gedrückt → 325, sonst 232 (repliziert über die Bewegungskomponente, kein eigenes RPC nötig, falls ESRPG Sprint schon repliziert – sonst `ash_rpc.mjs`-Muster).
@@ -136,7 +136,7 @@ if PART == "gasp_pruefen":
 
 ### Task 6: Kamera-Test-Schalter
 
-**Files:** Modify `BP_AshPlayerCharacter` (Tasten F5/F6/F7, Variablen), `Tools/bewegung_abp.mjs` (`kamera_schalter`), `docs/anleitungen/editor-einstellungen.md` (wo die Werte stehen).
+**Files:** Modify `BP_AshPlayerCharacter` (Tasten F5/F6/F7, Variablen), `Tools/archiv-altes-ash/bewegung_abp.mjs` (`kamera_schalter`), `docs/anleitungen/editor-einstellungen.md` (wo die Werte stehen).
 
 - [ ] **Step 1:** Variablen (Instanz-editierbar, Kategorie „Ash Kamera Test“): `AshKamNachziehen` bool, `AshKamLag` 8,0; `AshKamSprint` bool, `AshKamSprintFOV` 6,0, `AshKamSprintArm` 40,0; `AshKamSchulter` bool, `AshKamArmPlus` 60,0, `AshKamSeite` 45,0.
 - [ ] **Step 2:** Tasten F5/F6/F7 schalten je bool + `PrintString` „Nachziehen: AN/AUS“ (2 s). Tick: Werte weich (Interp 6) auf Kamera-Arm/Kamera; nur Schulter-Sicht.
@@ -144,7 +144,7 @@ if PART == "gasp_pruefen":
 
 ### Task 7: Stufe 2 – Drehen auf der Stelle
 
-**Files:** Modify `Tools/bewegung_setup.py` (`gasp_umrechnen` um `M_Neutral_Stand_Turn_*` + `M_Neutral_Crouch_Idle_Turn_*` erweitern), `Tools/bewegung_abp.mjs` (`gasp_drehen`), `check_gasp_bewegung.py` (`gdrehen_bew`).
+**Files:** Modify `Tools/bewegung_setup.py` (`gasp_umrechnen` um `M_Neutral_Stand_Turn_*` + `M_Neutral_Crouch_Idle_Turn_*` erweitern), `Tools/archiv-altes-ash/bewegung_abp.mjs` (`gasp_drehen`), `check_gasp_bewegung.py` (`gdrehen_bew`).
 
 - [ ] **Step 1: `gdrehen_bew`**: Figur steht, Ziel-Blickrichtung um 90°/180° ändern (Zielen bzw. Anlauf-Richtung hinter sich) → passende Dreh-Animation aktiv, Figur endet in Zielrichtung ±10°, Füße gleiten nicht (Standfuß < 15 cm Weg). → FAILED.
 - [ ] **Step 2:** In `AshGASPUpdate`: Gier-Abstand Figur ↔ Ziel; > 60° im Stand → Montage der passenden Drehung (45/90/135/180 L/R, geduckt eigene) im `DefaultSlot`, Figur-Drehung per Wurzelbewegung der Montage (Montagen dürfen Wurzelbewegung, siehe bewegung-einbau „Wurzelbewegung nur aus Montagen“). Server startet, Mehrspieler über die vorhandene Montage-Replikation von ESRPG.

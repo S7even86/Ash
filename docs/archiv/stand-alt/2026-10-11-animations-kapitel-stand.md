@@ -18,12 +18,12 @@ Bericht: [2026-10-11-gasp-probe-bericht.md](2026-10-11-gasp-probe-bericht.md). Z
 
 - Seite **Ash Animationen**: https://claude.ai/artifact/UGmH2MZuwK89GPKGnaNrEF (Benutzt / Quellen / Was fehlt / Bogen / Fragen).
 - 1065 Animationen erreichen Ash heute (Spieler 449, davon 201 in Nutzung; Banditen auf Jess 468; Tiere 64; Untote 39; Wolf 8).
-- Werkzeuge: `Tools/anim_inventory.py` (headless), `anim_inventory_sort.py`, `build_anim_overview.py`.
+- Werkzeuge: `Tools/archiv-altes-ash/anim_inventory.py` (headless), `anim_inventory_sort.py`, `build_anim_overview.py`.
 - Entscheidungen S7even: **Schusswaffen fallen ganz weg** (auch ESRPG-Reste), **Gießkanne bleibt** (Farming).
 
 ## 3. Neue Pakete im Lager (11.10.)
 
-Lizenzen: [lager-lizenzen.md](../reference/lager-lizenzen.md) „Nachtrag 11.10.2026“. Einsortiert headless (`Tools/lager_sort_many.py`), neu gespeichert, Material-Scan sauber.
+Lizenzen: [lager-lizenzen.md](../reference/lager-lizenzen.md) „Nachtrag 11.10.2026“. Einsortiert headless (`Tools/archiv-altes-ash/lager_sort_many.py`), neu gespeichert, Material-Scan sauber.
 
 | Paket (Vendor/…) | Quelle | Animationen | Lizenz |
 |---|---|---|---|
@@ -43,7 +43,7 @@ Nicht übernommen: Adventure Game Animset (Dateien verschlüsselt/unlesbar, Kopi
 
 ## 4. Sichtung
 
-- **Karten im Lager** (`/Game/Sichtung/`), gebaut von `Tools/sichtung_karte.py`, Index `AshLager/Saved/sichtung_karte.json` (Nummer → Paket/Pose/Name/Pfad):
+- **Karten im Lager** (`/Game/Sichtung/`), gebaut von `Tools/archiv-altes-ash/sichtung_karte.py`, Index `AshLager/Saved/sichtung_karte.json` (Nummer → Paket/Pose/Name/Pfad):
 
   | Karte | Figuren |
   |---|---|
@@ -51,9 +51,9 @@ Nicht übernommen: Adventure Game Animset (Dateien verschlüsselt/unlesbar, Kopi
   | L_Sichtung_2_Kampf | 1804 |
   | L_Sichtung_3_Bewegung | 1277 |
   | L_Sichtung_4_Tiere | 330 |
-  | L_Sichtung_5_Rest (`Tools/sichtung_karte_rest.py`) | 1199 Einträge, 1047 Figuren: Pakete weg 216, Schusswaffen 127, Doppelte 146, Mischräume 244, Montagen 134, kleine Pakete 233, Hilfsdateien 97, ohne Modell 2 |
+  | L_Sichtung_5_Rest (`Tools/archiv-altes-ash/sichtung_karte_rest.py`) | 1199 Einträge, 1047 Figuren: Pakete weg 216, Schusswaffen 127, Doppelte 146, Mischräume 244, Montagen 134, kleine Pakete 233, Hilfsdateien 97, ohne Modell 2 |
 
-  Pakete alphabetisch, Reihen immer in derselben Reihenfolge (1 Stehen … 17 Tod, 18 Sonstiges), leere Reihen weg. Kontrolle `Tools/sichtung_karten_pruefen.py`: 0 Fehler.
+  Pakete alphabetisch, Reihen immer in derselben Reihenfolge (1 Stehen … 17 Tod, 18 Sonstiges), leere Reihen weg. Kontrolle `Tools/archiv-altes-ash/sichtung_karten_pruefen.py`: 0 Fehler.
 - **Von den Karten genommen** (Dateien bleiben im Lager): [animations-sichtung-entfernt.md](../reference/animations-sichtung-entfernt.md) – Pakete weg (S7even: Motifect Magic/Locomotion, Free Crawl, Character Emotes, Bitpart) 216, Schusswaffen 127, Doppelte nach Namen 146.
 - **Inhalts-Doppelte:** Vorschlag (655, vor allem „InPlace“-Kopien in Archer Animset Pro) liegt in `sichtung_karte.json` → `doppelt_vorschlag`, **nicht angewendet** (S7even filtert selbst). Lehre: Fingerabdruck braucht Wurzel + Wirbelsäule, sonst Falschtreffer.
 - **Sichtungsseite** mit 189 Plätzen je Haltung und Kartennummern: https://claude.ai/artifact/Nu47JhNtveDTYKsKt3tAzb (Urteile im Seiten-Speicher, Sammlungen `urteile`, `topf`). Bisher: Schwert · Stehen → Fantasy Characters „Warrior Idle“.
@@ -78,7 +78,7 @@ Vor dem Bewegen die GASP-Frage klären (GASP bringt einen ganzen Satz Gehen/Jogg
 
 **Schritt 1 – Stehen** (entschieden): nur Grundhaltung ohne Gegenstand (Gegenstands-Haltungen später bei den Waffen-/Werkzeug-Sätzen);
 eine Haupt-Haltung, nach ein paar Sekunden Stillstand gelegentlich eine Variation; Stil ruhig, leicht wachsam.
-Auswahl in zwei Runden: (1) Lager-Karte `/Game/Sichtung/L_Sichtung_Stehen` (`Tools/sichtung_auswahl.py`, gleiche Nummern wie
+Auswahl in zwei Runden: (1) Lager-Karte `/Game/Sichtung/L_Sichtung_Stehen` (`Tools/archiv-altes-ash/sichtung_auswahl.py`, gleiche Nummern wie
 die großen Karten): 21 Haupt-Haltungen + 13 Variationen, S7even nennt Favoriten; (2) nur Favoriten auf den MetaHuman umrechnen,
 neben der heutigen Ash-Haltung zeigen, endgültig wählen.
 
@@ -149,7 +149,7 @@ Chat „Offen“, Handtests 07.10. / `week-08-checkliste.md`):
 | Kampf flüssiger (Übergänge, Blenden, Kombo-Fluss, Trefferpausen) | Vormerkung 5 | teils (Ausblenden 0,5 s, Eingabe merken grün); Rest **D** (Wumms zuerst) |
 | Messer- und Stein-Haltung in der Hand | Offen, Handtest 07.10. | offen → C (Haltung 3 / ESRPG-Arme ersetzen) |
 | Eigene Messer-Hieb-Animation | Offen | offen → C/D (Paket hat keine eigene Messer-Reihe; 1H-Angriffe prüfen) |
-| Seitrolle mit Lock-on verändert den Abstand | Offen, Kampf-Seite Gruppe 5 „nok“ | offen → C (Messung `Tools/check_dodge_release.py`) |
+| Seitrolle mit Lock-on verändert den Abstand | Offen, Kampf-Seite Gruppe 5 „nok“ | offen → C (Messung `Tools/archiv-altes-ash/check_dodge_release.py`) |
 | Banditen-Ausholen mit Ton/Animation | Offen (g5) | offen → D |
 | Bogensehne bewegt sich nicht | Offen | offen → C (Bogen aus Paketen) |
 | Rollen-Feinschliff (Ausblenden/Länge) | Offen + Schlussprüfung Handtest 2/3 | Handtest; Prüfung misst Rolle + Gehen zusammen |

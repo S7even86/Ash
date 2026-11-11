@@ -4,7 +4,7 @@
 
 **Goal:** Die Brushify-Fantasy-Demokarte wird unverändert (außer Licht-Tausch) als World-Partition-Karte `/Game/Ash/World/Maps/L_AshValley` spielbar. Das alte Tal liegt als `/Game/Ash/Dev/Maps/L_AshValley_Alt` im Archiv.
 
-**Architecture:** Lager-Karte per Datei-Kopie nach Ash, altes Tal per WorldPartitionRenameDuplicateBuilder archivieren, Demo per WorldPartitionConvertCommandlet umwandeln und an den Zielpfad umbenennen. Danach ein Editor-Skript (`Tools/setup_brushify_valley.py`), das die Systeme aus dem alten Tal per Zwischenablage überträgt (DVS-Himmel, Himmelstreiber, Nebel, Wind) und Spielmodus, Startpunkte, Navigation, Karte und Quest-Steuerung setzt. Alte Tal-Skripte werden vorher auf `L_AshValley_Alt` umgebogen.
+**Architecture:** Lager-Karte per Datei-Kopie nach Ash, altes Tal per WorldPartitionRenameDuplicateBuilder archivieren, Demo per WorldPartitionConvertCommandlet umwandeln und an den Zielpfad umbenennen. Danach ein Editor-Skript (`Tools/archiv-altes-ash/setup_brushify_valley.py`), das die Systeme aus dem alten Tal per Zwischenablage überträgt (DVS-Himmel, Himmelstreiber, Nebel, Wind) und Spielmodus, Startpunkte, Navigation, Karte und Quest-Steuerung setzt. Alte Tal-Skripte werden vorher auf `L_AshValley_Alt` umgebogen.
 
 **Tech Stack:** UE 5.8 Editor-Python (`Tools/ue_remote.py`), Commandlets (`UnrealEditor-Cmd.exe`, Git Bash mit `MSYS_NO_PATHCONV=1`), robocopy, PIE-Prüfungen über `Tools/run_check.sh`.
 
@@ -70,11 +70,11 @@ cp "G:/AshLager/AshLager/Content/Vendor/Brushify/Maps/Fantasy/MaterialOverrides/
 ### Task 2: Altes Tal archivieren und alte Skripte umbiegen
 
 **Files:**
-- Modify (Pfad-Konstante `/Game/Ash/World/Maps/L_AshValley` → `/Game/Ash/Dev/Maps/L_AshValley_Alt`): `Tools/build_bandit_camp.py Tools/build_water_volumes.py Tools/check_bandit_camp.py Tools/check_camp_fire.py Tools/check_floor_collision.py Tools/check_river_pie.py Tools/check_valley_rain.py Tools/check_valley_resources.py Tools/check_valley_trees.py Tools/check_water.py Tools/check_water_volumes.py Tools/convert_valley_foliage.py Tools/dress_valley_brushify.py Tools/fix_landscape_overlap.py Tools/fix_placed_buildings.py Tools/place_bandit_camp.py Tools/place_camp_fire.py Tools/place_foliage_test.py Tools/place_grass_tufts.py Tools/place_paket5.py Tools/place_reeds.py Tools/place_resources.py Tools/place_test_chests.py Tools/place_valley_resources.py Tools/place_valley_roads.py Tools/plant_valley_forests.py Tools/populate_new_valley.py Tools/realistic_resources.py Tools/recreate_valley.py Tools/scatter_valley_ground.py Tools/set_herb_mesh.py Tools/setup_maps_dvs.py Tools/setup_new_valley_basics.py Tools/setup_valley.py Tools/setup_valley_paket6.py Tools/setup_valley_river.py Tools/swap_campfires.py Tools/spike_fp_look.py Tools/spike_weather_look.py`
+- Modify (Pfad-Konstante `/Game/Ash/World/Maps/L_AshValley` → `/Game/Ash/Dev/Maps/L_AshValley_Alt`): `Tools/archiv-altes-ash/build_bandit_camp.py Tools/archiv-altes-ash/build_water_volumes.py Tools/archiv-altes-ash/check_bandit_camp.py Tools/archiv-altes-ash/check_camp_fire.py Tools/archiv-altes-ash/check_floor_collision.py Tools/archiv-altes-ash/check_river_pie.py Tools/archiv-altes-ash/check_valley_rain.py Tools/archiv-altes-ash/check_valley_resources.py Tools/archiv-altes-ash/check_valley_trees.py Tools/archiv-altes-ash/check_water.py Tools/archiv-altes-ash/check_water_volumes.py Tools/archiv-altes-ash/convert_valley_foliage.py Tools/archiv-altes-ash/dress_valley_brushify.py Tools/archiv-altes-ash/fix_landscape_overlap.py Tools/archiv-altes-ash/fix_placed_buildings.py Tools/archiv-altes-ash/place_bandit_camp.py Tools/archiv-altes-ash/place_camp_fire.py Tools/archiv-altes-ash/place_foliage_test.py Tools/archiv-altes-ash/place_grass_tufts.py Tools/archiv-altes-ash/place_paket5.py Tools/archiv-altes-ash/place_reeds.py Tools/archiv-altes-ash/place_resources.py Tools/archiv-altes-ash/place_test_chests.py Tools/archiv-altes-ash/place_valley_resources.py Tools/archiv-altes-ash/place_valley_roads.py Tools/archiv-altes-ash/plant_valley_forests.py Tools/archiv-altes-ash/populate_new_valley.py Tools/archiv-altes-ash/realistic_resources.py Tools/archiv-altes-ash/recreate_valley.py Tools/archiv-altes-ash/scatter_valley_ground.py Tools/archiv-altes-ash/set_herb_mesh.py Tools/setup_maps_dvs.py Tools/archiv-altes-ash/setup_new_valley_basics.py Tools/archiv-altes-ash/setup_valley.py Tools/archiv-altes-ash/setup_valley_paket6.py Tools/archiv-altes-ash/setup_valley_river.py Tools/swap_campfires.py Tools/archiv-altes-ash/spike_fp_look.py Tools/archiv-altes-ash/spike_weather_look.py`
 - Unverändert (zeigen auf die neue Karte): `check_valley_basics.py check_valley_sky.py set_start_level.py move_maps.py copy_valley.py wp_count.py`
 - Commandlet: WorldPartitionRenameDuplicateBuilder
 
-- [ ] **Step 1: Test vorher** – `grep -c "Maps/L_AshValley_Alt" Tools/place_valley_resources.py` → 0.
+- [ ] **Step 1: Test vorher** – `grep -c "Maps/L_AshValley_Alt" Tools/archiv-altes-ash/place_valley_resources.py` → 0.
 - [ ] **Step 2: Archivieren (Ash geschlossen)**
 
 ```bash
@@ -92,20 +92,20 @@ grep -l "World/Maps/L_AshValley\b" <Liste oben>   # Erwartet: keine Ausgabe
 ```
 Danach in `set_herb_mesh.py`, `place_reeds.py`, `place_grass_tufts.py`, `dress_valley_brushify.py` die Prüfung `startswith(MAP + ".")` bzw. den festen Text prüfen: `grep -n "L_AshValley" <Datei>` – jede Zeile muss `L_AshValley_Alt` enthalten.
 
-- [ ] **Step 4: Test nachher** – `python -c "import ast,sys;[ast.parse(open(f,encoding='utf-8').read()) for f in sys.argv[1:]]" <Liste oben>` ohne Fehler; `grep -c "Maps/L_AshValley_Alt" Tools/place_valley_resources.py` ≥ 1; `grep -c "L_AshValley_Alt" Tools/build_water_volumes.py` ≥ 1.
+- [ ] **Step 4: Test nachher** – `python -c "import ast,sys;[ast.parse(open(f,encoding='utf-8').read()) for f in sys.argv[1:]]" <Liste oben>` ohne Fehler; `grep -c "Maps/L_AshValley_Alt" Tools/archiv-altes-ash/place_valley_resources.py` ≥ 1; `grep -c "L_AshValley_Alt" Tools/archiv-altes-ash/build_water_volumes.py` ≥ 1.
 - [ ] **Step 5: Commit** – `git add -A Ash/Content/__ExternalActors__/Ash Ash/Content/Ash/Dev/Maps Ash/Content/Ash/World/Maps <Liste oben>`; Nachricht „Altes Tal archiviert (L_AshValley_Alt), Tal-Skripte zeigen aufs Archiv“.
 
 ### Task 3: Brushify-Karte umwandeln und als L_AshValley ablegen
 
 **Files:**
-- Create: `Tools/count_map_content.py` (headless Zählung je Klasse + Foliage-Instanzen)
+- Create: `Tools/archiv-altes-ash/count_map_content.py` (headless Zählung je Klasse + Foliage-Instanzen)
 - Commandlets: WorldPartitionConvertCommandlet, WorldPartitionRenameDuplicateBuilder
 
 - [ ] **Step 1: Zähl-Skript schreiben**
 
 ```python
 """Zählt eine Karte headless: Actors je Klasse, Foliage-Instanzen, World Partition ja/nein (04.10., Brushify-Tal-Umwandlung).
-Aufruf: UnrealEditor-Cmd.exe <uproject> -run=pythonscript -script="G:/Game/Tools/count_map_content.py <Karte> <json-Ausgabe>" -unattended -nullrhi"""
+Aufruf: UnrealEditor-Cmd.exe <uproject> -run=pythonscript -script="G:/Game/Tools/archiv-altes-ash/count_map_content.py <Karte> <json-Ausgabe>" -unattended -nullrhi"""
 import collections, json, sys, unreal
 path, out = sys.argv[1], sys.argv[2]
 unreal.EditorLoadingAndSavingUtils.load_map(path)
@@ -126,7 +126,7 @@ unreal.log_warning(f"ASH-COUNT {path}: WP {bool(descs)}, Actors {sum(c.values())
 - [ ] **Step 2: Vorher zählen (Quelle)**
 
 ```bash
-"$E" G:/Game/Ash/Ash.uproject -run=pythonscript -script="G:/Game/Tools/count_map_content.py /Game/Vendor/Brushify/Maps/Fantasy/Fantasy G:/Game/Ash/Saved/Valley/count_fantasy.json" -unattended -nosplash -nullrhi > "$TEMP/c1.log" 2>&1; grep -a "ASH-COUNT" "$TEMP/c1.log" | grep -v LogInit
+"$E" G:/Game/Ash/Ash.uproject -run=pythonscript -script="G:/Game/Tools/archiv-altes-ash/count_map_content.py /Game/Vendor/Brushify/Maps/Fantasy/Fantasy G:/Game/Ash/Saved/Valley/count_fantasy.json" -unattended -nosplash -nullrhi > "$TEMP/c1.log" 2>&1; grep -a "ASH-COUNT" "$TEMP/c1.log" | grep -v LogInit
 ```
 Erwartet: `WP False, Actors 3387, Foliage 87383`.
 
@@ -148,7 +148,7 @@ ls G:/Game/Ash/Content/Ash/World/Maps/L_AshValley.umap; ls G:/Game/Ash/Content/_
 - [ ] **Step 5: Nachher zählen und vergleichen**
 
 ```bash
-"$E" G:/Game/Ash/Ash.uproject -run=pythonscript -script="G:/Game/Tools/count_map_content.py /Game/Ash/World/Maps/L_AshValley G:/Game/Ash/Saved/Valley/count_neu.json" -unattended -nosplash -nullrhi > "$TEMP/c2.log" 2>&1
+"$E" G:/Game/Ash/Ash.uproject -run=pythonscript -script="G:/Game/Tools/archiv-altes-ash/count_map_content.py /Game/Ash/World/Maps/L_AshValley G:/Game/Ash/Saved/Valley/count_neu.json" -unattended -nosplash -nullrhi > "$TEMP/c2.log" 2>&1
 python - <<'EOF'
 import json
 a=json.load(open("G:/Game/Ash/Saved/Valley/count_fantasy.json")); b=json.load(open("G:/Game/Ash/Saved/Valley/count_neu.json"))
@@ -158,20 +158,20 @@ EOF
 ```
 Erwartet: `WP True`, Foliage gleich, Abweichungen nur bei WP-Verwaltungsklassen (z. B. `WorldDataLayers`, `WorldPartitionMiniMap`, `InstancedFoliageActor`-Anzahl je Zelle, `LandscapeStreamingProxy` statt Teilen von `Landscape`). Jede andere Abweichung: stoppen und klären.
 
-- [ ] **Step 6: Commit** – `git add Tools/count_map_content.py Ash/Content/Ash/World/Maps/L_AshValley.umap Ash/Content/__ExternalActors__/Ash/World/Maps/L_AshValley Ash/Content/__ExternalObjects__/Ash/World/Maps/L_AshValley`; Nachricht „Brushify-Fantasy-Karte als L_AshValley (World Partition)“.
+- [ ] **Step 6: Commit** – `git add Tools/archiv-altes-ash/count_map_content.py Ash/Content/Ash/World/Maps/L_AshValley.umap Ash/Content/__ExternalActors__/Ash/World/Maps/L_AshValley Ash/Content/__ExternalObjects__/Ash/World/Maps/L_AshValley`; Nachricht „Brushify-Fantasy-Karte als L_AshValley (World Partition)“.
 
 ### Task 4: Systeme einbauen (spielbar)
 
 **Files:**
-- Create: `Tools/setup_brushify_valley.py`
-- Create: `Tools/check_brushify_valley.py` (PIE: Start auf Boden, ein Licht, ein Nebel, Wetter/Sonne, Bildrate)
-- Test: `Tools/check_valley_basics.py`, `Tools/check_valley_sky.py` (Standardpfad = neue Karte)
+- Create: `Tools/archiv-altes-ash/setup_brushify_valley.py`
+- Create: `Tools/archiv-altes-ash/check_brushify_valley.py` (PIE: Start auf Boden, ein Licht, ein Nebel, Wetter/Sonne, Bildrate)
+- Test: `Tools/archiv-altes-ash/check_valley_basics.py`, `Tools/archiv-altes-ash/check_valley_sky.py` (Standardpfad = neue Karte)
 
 **Interfaces:**
 - Consumes: Karte `/Game/Ash/World/Maps/L_AshValley` (Task 3), Archiv `/Game/Ash/Dev/Maps/L_AshValley_Alt` (Task 2).
 - Produces: Actors mit Labels `PlayerStart_Ash_1/2` (Ordner `Ash/Start`), `Ash_Navigation_Tal`, `Ash_Karte_Tal`, `Ash_LevelUpdater` (Ordner `Ash/System`), Himmel-Actors aus dem Archiv (Ordner `Ash/System/Himmel`).
 
-- [ ] **Step 1: Prüfung zuerst schreiben** – `Tools/check_brushify_valley.py` (Muster wie `check_valley_resources.py`, Slate-Post-Tick, Schritte 8 s/10 s/12 s):
+- [ ] **Step 1: Prüfung zuerst schreiben** – `Tools/archiv-altes-ash/check_brushify_valley.py` (Muster wie `check_valley_resources.py`, Slate-Post-Tick, Schritte 8 s/10 s/12 s):
 
 ```python
 """Prüfung Brushify-Tal Schritt 1 (Spec 2026-10-04-brushify-tal-design.md). Play:
@@ -179,7 +179,7 @@ Erwartet: `WP True`, Foliage gleich, Abweichungen nur bei WP-Verwaltungsklassen 
 2. Genau 1 DirectionalLight-Komponente aktiv (DVS-Sonne), genau 1 ExponentialHeightFog, Wettermanager und BP_AshSkyDriver_DVS vorhanden.
 3. Uhr 12 -> Sonne über dem Horizont, Uhr 0 -> darunter (SetTimeOfDay am Wettermanager).
 4. Bildrate am Start >= 35 fps (Mittel über 4 s).
-Aufruf: Tools/run_check.sh Tools/check_brushify_valley.py ASH-BRUSHCHECK   (L_AshValley offen, kein Play)"""
+Aufruf: Tools/run_check.sh Tools/archiv-altes-ash/check_brushify_valley.py ASH-BRUSHCHECK   (L_AshValley offen, kein Play)"""
 import unreal
 TAG = "ASH-BRUSHCHECK"
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
@@ -252,9 +252,9 @@ les.editor_request_begin_play()
 h = unreal.register_slate_post_tick_callback(tick)
 ```
 
-- [ ] **Step 2: Prüfung laufen lassen, muss fehlschlagen** (Ash offen, L_AshValley geladen): `bash Tools/run_check.sh Tools/check_brushify_valley.py ASH-BRUSHCHECK` → Erwartet `FAILED` (kein Wettermanager/Himmelstreiber, 1 Demo-Sonne ohne DVS). Vorher 3 Vergleichsbilder der Demo mittags: `Tools/capture_view.py` an Start, Dorfmitte, Hang (Koordinaten aus dem Demo-PlayerStart ± 60 m), Namen `Brush_Vorher_*`.
+- [ ] **Step 2: Prüfung laufen lassen, muss fehlschlagen** (Ash offen, L_AshValley geladen): `bash Tools/run_check.sh Tools/archiv-altes-ash/check_brushify_valley.py ASH-BRUSHCHECK` → Erwartet `FAILED` (kein Wettermanager/Himmelstreiber, 1 Demo-Sonne ohne DVS). Vorher 3 Vergleichsbilder der Demo mittags: `Tools/archiv-altes-ash/capture_view.py` an Start, Dorfmitte, Hang (Koordinaten aus dem Demo-PlayerStart ± 60 m), Namen `Brush_Vorher_*`.
 
-- [ ] **Step 3: Setup-Skript schreiben** – `Tools/setup_brushify_valley.py`:
+- [ ] **Step 3: Setup-Skript schreiben** – `Tools/archiv-altes-ash/setup_brushify_valley.py`:
 
 ```python
 """Brushify-Tal spielbar machen (Spec 2026-10-04-brushify-tal-design.md §Ablauf 4). Editor offen, kein Play, mehrfach ausführbar.
@@ -262,7 +262,7 @@ h = unreal.register_slate_post_tick_callback(tick)
 2. L_AshValley (Brushify) laden, Demo-DirectionalLight/SkyLight/ExponentialHeightFog löschen, alte Ash-Kopien (Ordner Ash/System/Himmel) löschen, einfügen.
 3. Spielmodus BP_AshGameMode, PlayerStart_Ash_1/2 am Demo-PlayerStart (3 m links/rechts, gleicher Blick, nicht räumlich geladen),
    NavMeshBoundsVolume über die Landschaft, BP_MapSelectionVolume, BP_LevelUpdater. Speichern.
-Aufruf: ue_remote.py "G:/Game/Tools/setup_brushify_valley.py" --project Ash --timeout 900"""
+Aufruf: ue_remote.py "G:/Game/Tools/archiv-altes-ash/setup_brushify_valley.py" --project Ash --timeout 900"""
 import math
 import unreal
 TAG = "ASH-BRUSHSETUP"
@@ -333,17 +333,17 @@ print(f"{TAG} Spielmodus {ws.get_editor_property('default_game_mode').get_name()
       f"Navigation {e.x*2/M:.0f} x {e.y*2/M:.0f} m; gespeichert {unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, False)}")
 ```
 
-- [ ] **Step 4: Setup laufen lassen** – `python Tools/ue_remote.py "G:/Game/Tools/setup_brushify_valley.py" --project Ash --timeout 900 | grep ASH-BRUSHSETUP` → Erwartet: Demo-Licht entfernt `[DirectionalLight, SkyLight, ExponentialHeightFog]`, 4 Himmel-Actors eingefügt, Spielmodus `BP_AshGameMode_C`.
-- [ ] **Step 5: Prüfungen grün** – `bash Tools/run_check.sh Tools/check_brushify_valley.py ASH-BRUSHCHECK` → PASSED; `python Tools/ue_remote.py "G:/Game/Tools/check_valley_basics.py" --project Ash | grep ASH-VALLEYBASICS` → PASSED; `bash Tools/run_check.sh "Tools/check_valley_sky.py" ASH-VALLEYCHECK` → PASSED (MGE-Teil entfällt laut Skript automatisch).
+- [ ] **Step 4: Setup laufen lassen** – `python Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/setup_brushify_valley.py" --project Ash --timeout 900 | grep ASH-BRUSHSETUP` → Erwartet: Demo-Licht entfernt `[DirectionalLight, SkyLight, ExponentialHeightFog]`, 4 Himmel-Actors eingefügt, Spielmodus `BP_AshGameMode_C`.
+- [ ] **Step 5: Prüfungen grün** – `bash Tools/run_check.sh Tools/archiv-altes-ash/check_brushify_valley.py ASH-BRUSHCHECK` → PASSED; `python Tools/ue_remote.py "G:/Game/Tools/archiv-altes-ash/check_valley_basics.py" --project Ash | grep ASH-VALLEYBASICS` → PASSED; `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_valley_sky.py" ASH-VALLEYCHECK` → PASSED (MGE-Teil entfällt laut Skript automatisch).
 - [ ] **Step 6: Bildvergleich** – dieselben 3 Ansichten mittags bei klarem Wetter (`Brush_Nachher_*`), nebeneinander mit `Brush_Vorher_*`. Wenn der Look deutlich abweicht (viel heller/dunkler, Nebel zu dicht): DVS-Sonnenstärke/Nebeldichte am eingefügten `BP_AshDVS` angleichen (Werte im Skript ergänzen, erneut laufen lassen) – Ziel: gleicher Eindruck wie Demo.
-- [ ] **Step 7: Commit** – `git add Tools/setup_brushify_valley.py Tools/check_brushify_valley.py Ash/Content/__ExternalActors__/Ash/World/Maps/L_AshValley Ash/Content/Ash/World/Maps/L_AshValley.umap`; Nachricht „Brushify-Tal spielbar: DVS-Himmel, Spielmodus, Startpunkte, Navigation“.
+- [ ] **Step 7: Commit** – `git add Tools/archiv-altes-ash/setup_brushify_valley.py Tools/archiv-altes-ash/check_brushify_valley.py Ash/Content/__ExternalActors__/Ash/World/Maps/L_AshValley Ash/Content/Ash/World/Maps/L_AshValley.umap`; Nachricht „Brushify-Tal spielbar: DVS-Himmel, Spielmodus, Startpunkte, Navigation“.
 
 ### Task 5: Archiv-Regression und Startkarte
 
 **Files:** keine neuen
 
 - [ ] **Step 1:** `grep -n "L_AshValley" Ash/Config/DefaultEngine.ini` → alle drei Einträge zeigen auf `/Game/Ash/World/Maps/L_AshValley.L_AshValley` (keine Änderung).
-- [ ] **Step 2:** `bash Tools/run_check.sh "Tools/check_valley_resources.py" ASH-RESCHECK` (lädt jetzt das Archiv) → PASSED.
+- [ ] **Step 2:** `bash Tools/run_check.sh "Tools/archiv-altes-ash/check_valley_resources.py" ASH-RESCHECK` (lädt jetzt das Archiv) → PASSED.
 - [ ] **Step 3:** Editor auf L_AshValley zurück laden (S7evens Startzustand).
 
 ### Task 6: Abschluss

@@ -1,6 +1,6 @@
 # Bogen-Kapitel – Vorab-Prüfung (Task 1, 17.10.2026 nachts)
 
-Plan `docs/superpowers/plans/2026-10-17-bogen-kapitel.md`, Werte in `Tools/bogen_fakten.py`, Probe `Tools/bogen_vorab.py`.
+Plan `docs/superpowers/plans/2026-10-17-bogen-kapitel.md`, Werte in `Tools/archiv-altes-ash/bogen_fakten.py`, Probe `Tools/archiv-altes-ash/bogen_vorab.py`.
 Nur gelesen und gemessen, nichts gespeichert.
 
 ## Wie der alte Bogen läuft

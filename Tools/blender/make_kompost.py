@@ -1,6 +1,6 @@
 # Blender (Hintergrund): Komposthaufen für den Komposter (Kapitel 16, S7even 29.10.: Stationen bekommen eigene Modelle).
 # Erdhügel für den Lattenkasten (innen 96 × 76 cm): Seiten bei 30 cm Höhe senkrecht (verdeckt die Kastenwand), oben gewölbt bis 92 cm,
-# klumpig. Den Kasten aus Balken und das Material (Ash-Beeterde MI_AshCropPlot_Soil) setzt Tools/build_kompost.py in Ash.
+# klumpig. Den Kasten aus Balken und das Material (Ash-Beeterde MI_AshCropPlot_Soil) setzt Tools/archiv-altes-ash/build_kompost.py in Ash.
 # Pivot unten Mitte. Materialslot: M_Erde (UV: Würfelprojektion, 1 Kachel = 1 m). Export: Tools/blender/out/SM_AshCompost_Haufen.fbx
 # Aufruf: "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b --factory-startup --python Tools/blender/make_kompost.py
 import math
