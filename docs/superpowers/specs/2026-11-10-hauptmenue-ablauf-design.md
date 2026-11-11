@@ -54,7 +54,7 @@ Hauptmenü                  (unten rechts: der gewählte Charakter)
 | Backups | Spielstände-Seite | zehn automatische, benannte golden; „World only“ und „World and character“ |
 | Join Co-op | gebaute Koop-Seite (`WBP_AshCoop`, `WBP_AshWorldRow`) | Reise-Regel je Zeile; rechts, was mitkommt und was zurückbleibt |
 | Characters | Spielstände-Seite | Liste der Charakter-Dateien; rechts Figur, Können, Ausrüstung |
-| Appearance | gebautes Fenster `WBP_AshCharacterPick`, Fenster im Goldrahmen rechts | eigene Karte nur für den Editor, Figur allein links der Mitte im Licht; Namensfeld statt Steam-Name (falls entschieden); Aufruf aus Characters statt aus dem Lager |
+| Appearance | gebautes Fenster `WBP_AshCharacterPick`, Fenster im Goldrahmen rechts | eigener Platz auf der Lager-Karte, Figur allein links der Mitte; Namensfeld statt Steam-Name (falls entschieden); Aufruf aus Characters statt aus dem Lager |
 | Lager | gebautes Lager | Eintrag Appearance entfällt |
 
 Bauweise: Abschnitte in `Tools/u4b_menue.py` bzw. Folgeskript nach dem Muster von `Tools/u5_u6_05_fenster.py`, Bausteine `WBP_AshWindowFrame`, `WBP_AshMenuItem`, Hilfsfunktionen `knopf`, `wert_zeile`, `rahmen_um`. Neue Seiten mit der mittigen 16:9-Fläche (`Mitte169`), ohne Tasten-Kästchen, Texte über `ST_AshUI`.
@@ -71,7 +71,8 @@ Vorschlag, noch nicht bestätigt: Das Lager erscheint nur, wenn die Welt für an
 Stehen auch in `docs/STAND.md` unter „Fragen für morgens“.
 - Editor-Karte: **entschieden von S7even 11.11.:** Feuerstelle, ein kleines Haus aus dem House-Forge-Paket, ein paar Bäume, „bisschen Kulisse halt“. Die Figur steht allein davor.
 - Lager: **entschieden von S7even 11.11.:** Kulisse schön gestalten, die Figuren stehen im Halbkreis um das Feuer, Tageslicht, ein Haus aus dem House-Forge-Paket.
-- Lichtstimmung der Editor-Karte: von S7even nicht genannt. Annahme: dasselbe Tageslicht wie im Lager, damit beide Szenen zusammenpassen.
+- **Eine Karte, zwei Plätze (entschieden von S7even 11.11.):** Lager und Editor liegen auf derselben Karte `L_AshLobby`. Der Editor-Platz ist eine eigene Ecke neben dem Feuer mit einem Standplatz für eine Figur und eigener Kamera; keine zweite Karten-Datei, kein Laden zwischen Characters, Appearance und Lager.
+- **Licht über Ultra Dynamic Sky (Hinweis S7even 11.11.):** Der Himmel wird einmal auf der Karte gesetzt, mit fester Uhrzeit (vorerst früher Nachmittag), und gilt für beide Plätze. Die Lager-Karte nutzt den Himmel heute noch nicht (in der Kartendatei kein Verweis, dafür vier feste Lichter; nicht im Editor geprüft).
 - Jeder Charakter hat einen frei wählbaren Namen, vorbelegt mit dem Steam-Namen.
 - Delete gibt es, mit Rückfrage. Die Datei wird beiseitegelegt (`CHAR_<Id>_DELETED`), nicht gelöscht.
 - Reise-Regel ist nach dem Anlegen fest. „Who may join“ bleibt änderbar.

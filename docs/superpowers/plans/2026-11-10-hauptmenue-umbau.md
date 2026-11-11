@@ -51,7 +51,6 @@ Das Hauptmenü bekommt die Struktur Continue · Worlds · Join Co-op · Characte
 - Der Editor ist frei (U5 abgenommen oder pausiert).
 - S7even hat die neuen Dateien in `H:\ASH\Content` freigegeben:
   - `/Game/Ash/UI/Menus/WBP_AshWorlds`, `WBP_AshNewWorld`, `WBP_AshBackups`, `WBP_AshCharacters`, `WBP_AshCharacterRow`, `WBP_AshBackupRow`
-  - `/Game/Ash/World/Maps/L_AshCharakter` (eigene Karte für den Editor)
 - Für echte Daten: Speicher-Umbau Aufgabe 2 (Charakter-Datei), 6 (Reise-Stufe) und 8 (Sicherungen). Ohne sie laufen die Seiten mit Platzhalter-Daten.
 - Git-Tag in `H:\ASH`: `vor-hauptmenue-umbau`.
 
@@ -120,17 +119,18 @@ Das Hauptmenü bekommt die Struktur Continue · Worlds · Join Co-op · Characte
 - [ ] **Schritt 1:** `WBP_AshCharacters` und `WBP_AshCharacterRow` als Kopien von Worlds und der Zeile. Links „Characters“, rechts „Character“.
 - [ ] **Schritt 2:** Zeile: Name, darunter „Last in <Welt> · N h played“, Marke „Level N“.
 - [ ] **Schritt 3:** Rechts: Bild der Figur allein vor schönem Hintergrund, Name groß, Zeile darunter, drei Wertzeilen (Skills, Carries, Last world). Knöpfe Delete, Appearance, Back, Hauptknopf „Choose“. Links unten „New Character“.
-- [ ] **Schritt 4:** Das Bild: eine Aufnahme der Figur auf der Editor-Karte aus Aufgabe 8 (SceneCapture auf ein RenderTarget, beim Wählen der Zeile neu). Bis Aufgabe 8 fertig ist, ein festes Platzhalter-Bild.
+- [ ] **Schritt 4:** Das Bild: eine Aufnahme der Figur am Editor-Platz aus Aufgabe 8 (SceneCapture auf ein RenderTarget, beim Wählen der Zeile neu). Bis Aufgabe 8 fertig ist, ein festes Platzhalter-Bild.
 - [ ] **Schritt 5:** Choose setzt `AshCurrentCharacter` und geht zurück ins Hauptmenü. Delete öffnet die Rückfrage und legt die Datei als `CHAR_<Id>_DELETED` beiseite.
 - [ ] **Prüfung:** `hm_pruefung.py characters`: Bild bei 1280 und 1920. Nach Choose steht der Name unten rechts im Hauptmenü und in der Unterzeile von Continue. Nach Delete fehlt der Charakter in der Liste, die Datei `CHAR_<Id>_DELETED` liegt vor und ist byte-gleich mit der alten.
 - [ ] **Commit:** `H:\ASH` „Hauptmenü 7: Seite Characters“.
 
-### Aufgabe 8: Appearance auf eigener Karte
-- [ ] **Schritt 1:** Karte `L_AshCharakter` anlegen: klein, ohne World Partition. Kulisse (S7even 11.11.): eine Feuerstelle, dahinter ein kleines Haus aus House-Forge-Teilen, ein paar Bäume. Schlicht halten, die Figur ist die Hauptsache; Haus und Bäume stehen im Hintergrund und sind durch die Tiefenschärfe weich. Ein fester Platz für die Figur, ein Hauptlicht von vorn links (EV100 0,9 wie im alten Editor), Hintergrund dunkel und unscharf (Tiefenschärfe der Kamera).
+### Aufgabe 8: Appearance am eigenen Platz der Lager-Karte
+> Entschieden S7even 11.11.: eine Karte, zwei Plätze. Aufgabe 9a (Lager-Szene mit Himmel und Kulisse) wird **vor** dieser Aufgabe gebaut, weil der Editor-Platz in derselben Kulisse steht.
+- [ ] **Schritt 1:** Auf `L_AshLobby` einen Editor-Platz anlegen: eine Ecke ein paar Meter neben dem Feuer, mit der Kulisse aus Aufgabe 9a im Rücken (Haus und Bäume, durch die Tiefenschärfe weich). Vom Editor-Platz aus sind die Lager-Plätze nicht im Bild, und umgekehrt. Keine zweite Karten-Datei. Ein fester Platz für die Figur, ein Hauptlicht von vorn links (EV100 0,9 wie im alten Editor), Hintergrund dunkel und unscharf (Tiefenschärfe der Kamera).
 - [ ] **Schritt 2:** Kamera-Werte aus dem alten Editor: ganze Figur Abstand 420 cm, FOV 50, Figur links der Bildmitte; Gesicht 150 cm, FOV 30. Fahrt 0,6 s.
 - [ ] **Schritt 3:** Auf der Karte steht ein `BP_LobbyPod` oder eine eigene Figur mit `AC_AshFigur`. `WBP_AshCharacterPick` nimmt diese Figur statt des Pods im Lager (Funktion `FensterPod`/`FensterFigur` in `u5_u6_05_fenster.py` bekommt eine zweite Quelle).
 - [ ] **Schritt 4:** Fenster rechts in den Goldrahmen (`rahmen_um`), Titel „Appearance“. Unter dem Titel das Namensfeld (EditableText, höchstens 20 Zeichen, vorbelegt mit dem Steam-Namen), sofern S7even den eigenen Namen bestätigt.
-- [ ] **Schritt 5:** Wechsel: „New Character“ und „Appearance“ in Characters laden die Karte `L_AshCharakter` mit dem Fenster. Done schreibt Aussehen und Namen in die Charakter-Datei und geht zurück nach Characters. Back verwirft mit Rückfrage.
+- [ ] **Schritt 5:** Wechsel: „New Character“ und „Appearance“ in Characters fahren die Kamera auf den Editor-Platz und öffnen das Fenster, ohne Laden. Kommt man aus dem Hauptmenü (nicht aus dem Lager), wird `L_AshLobby` dafür einmal geladen. Done schreibt Aussehen und Namen in die Charakter-Datei und geht zurück nach Characters. Back verwirft mit Rückfrage.
 - [ ] **Schritt 6:** Im Lager den Eintrag Appearance aus dem Band nehmen (`u5_u6_05b_lager_eintrag.py` rückwärts: Eintrag ausblenden, nicht löschen).
 - [ ] **Prüfung:** `hm_pruefung.py aussehen`: Bild der ganzen Figur und des Gesichts bei 1920. Im Bild steht genau eine Figur. ‹ › am Kopf ändert die Figur sichtbar (zwei Bilder, verschieden). Nach Done enthält die Charakter-Datei den neuen Code und Namen. Das Lager hat fünf Einträge.
 - [ ] **Commit:** `H:\ASH` „Hauptmenü 8: Appearance auf eigener Karte“.
@@ -144,9 +144,9 @@ Das Hauptmenü bekommt die Struktur Continue · Worlds · Join Co-op · Characte
 
 ### Aufgabe 9a: Lager-Szene (S7even 11.11.)
 - [ ] **Schritt 1:** Bestand lesen: Karte `L_AshLobby`, Plätze der `BP_LobbyPod`, Feuer, Licht, Kamera. Vorher-Bild bei 1920.
-- [ ] **Schritt 2:** Kulisse: ein Haus aus House-Forge-Teilen im Hintergrund, ein paar Bäume, die Feuerstelle im Vordergrund. Dieselben Teile und derselbe Stil wie auf der Editor-Karte aus Aufgabe 8, damit beide Szenen zusammenpassen. Nur Teile mit Quelle im Projekt (House Forge unter `/Game/Ash/Buildings/`), Herkunft steht schon in `docs/reference/lager-lizenzen.md`.
+- [ ] **Schritt 2:** Kulisse: ein Haus aus House-Forge-Teilen im Hintergrund, ein paar Bäume, die Feuerstelle im Vordergrund. Der Editor-Platz aus Aufgabe 8 steht in derselben Kulisse. Nur Teile mit Quelle im Projekt (House Forge unter `/Game/Ash/Buildings/`), Herkunft steht schon in `docs/reference/lager-lizenzen.md`.
 - [ ] **Schritt 3:** Die vier Figuren-Plätze im Halbkreis um das Feuer, zur Kamera offen, alle Figuren zum Feuer gedreht. Namen und Schilder („ready“) bleiben über den Köpfen lesbar und überdecken sich nicht.
-- [ ] **Schritt 4:** Tageslicht statt Abendstimmung. Das Feuer brennt weiter, wirkt aber nur noch als Farbtupfer. Belichtung so, dass Gesichter und Kleidung klar zu sehen sind (kein Gegenlicht auf die Figuren).
+- [ ] **Schritt 4:** Licht über Ultra Dynamic Sky (`/Game/UltraDynamicSky/Blueprints/Ultra_Dynamic_Sky`, wie auf `L_AshTests`): den Himmel auf die Karte setzen, feste Uhrzeit früher Nachmittag, Zeit läuft nicht. Die vier festen Lichter der Karte vorher lesen und nur die ersetzen, die Sonne und Himmel nachbilden; nichts löschen, ausblenden und auf die Löschliste. Der Himmel gilt für Lager und Editor-Platz. Das Feuer brennt weiter, wirkt aber nur noch als Farbtupfer. Belichtung so, dass Gesichter und Kleidung klar zu sehen sind (kein Gegenlicht auf die Figuren).
 - [ ] **Schritt 5:** Kamera so, dass das Band links (620 breit) keine Figur verdeckt.
 - [ ] **Prüfung:** `hm_pruefung.py lager`: Bilder mit einem, zwei und vier Spielern bei 1280 und 1920. Keine Figur liegt hinter dem Band, kein Schild überdeckt ein anderes, alle Figuren stehen auf dem Boden (Füße nicht in der Luft, nicht im Feuer). Nahbild von vorn je Figur.
 - [ ] **Commit:** `H:\ASH` „Hauptmenü 9a: Lager-Szene mit Haus, Halbkreis und Tageslicht“.
