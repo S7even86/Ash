@@ -62,7 +62,13 @@ try:
         ps.set_editor_property("play_number_of_clients", 1)
 except Exception as e:  # noqa: BLE001
     print(f"{TAG} Hinweis: PlayNumberOfClients nicht gesetzt ({str(e)[:80]})")
-unreal.EditorLoadingAndSavingUtils.load_map(MAP)
+# Karten-Regel (S7even 11.11.): geladene Karte nie neu laden; ist eine Karte ungespeichert, Abbruch (L_AshLobby baut S7even selbst)
+_cur = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_path_name().split(".")[0]
+_dirty = [str(x) for x in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
+if _dirty:
+    raise RuntimeError(f"{TAG}: Karte ungespeichert {_dirty}, kein Laden, kein Play")
+if _cur != MAP:
+    unreal.EditorLoadingAndSavingUtils.load_map(MAP)
 LOBBYMENU = unreal.load_asset("/Game/Ash/UI/Lobby/W_LobbyMenu").generated_class()
 st = {"t": 0.0, "i": 0, "ts": 0.0, "fehler": [], "gestartet": False}
 
@@ -291,6 +297,15 @@ def schritt(w, s):
         for i, pod in enumerate(pods[:s["n"]]):
             pod.call_method("Load Pod", (namen[i], f"T{i}", i % 2 == 0, None))
         print(f"{TAG} pods {len(pods)} gefunden, {min(len(pods), s['n'])} belegt")
+        return True
+    if op == "podinfo":   # je Lager-Platz: Skelett-Bauteile mit Mesh, Sichtbarkeit und Gier (Körper-Prüfung)
+        pc = unreal.load_asset("/Game/Ash/Core/BP_LobbyPod").generated_class()
+        for pod in sorted(unreal.GameplayStatics.get_all_actors_of_class(w, pc), key=lambda a: a.get_name()):
+            teile = []
+            for c in pod.get_components_by_class(unreal.SkeletalMeshComponent):
+                m = c.get_editor_property("skeletal_mesh_asset") if hasattr(c, "get_editor_property") else None
+                teile.append(f"{c.get_name()}={m.get_name() if m else None}{'' if c.is_visible() else '(unsichtbar)'}")
+            print(f"{TAG} podinfo {pod.get_name()} yaw={pod.get_actor_rotation().yaw:.0f} " + "; ".join(teile))
         return True
     if op == "ende":
         st["ende"] = True
