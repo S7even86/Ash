@@ -89,7 +89,8 @@ def editor_laeuft():
 
 
 def skript_laeuft():
-    cmd = ("(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match "
+    # $_.ProcessId -ne $PID: die Abfrage selbst enthält das Suchmuster und darf sich nicht mitzählen
+    cmd = ("@(Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match "
            "'ue_remote\\.py|run_check' }).Count")
     try:
         aus = subprocess.run(["powershell", "-NoProfile", "-Command", cmd],
