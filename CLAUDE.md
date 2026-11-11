@@ -47,6 +47,7 @@ Ash: Koop-Survival-RPG, Unreal Engine 5.8, Branch `phase0-fundament`. Wo welche 
 - Gesperrt in `.claude/settings.json` (S7even 11.11.): `git push --force` (auch `--force-with-lease`), `git reset --hard`, `git clean` und das Bearbeiten von `.uasset`/`.umap` mit den Datei-Werkzeugen. Nicht umgehen; braucht es eines davon, S7even fragen.
 - Nie einen Pull Request nach `main` anlegen, solange es keinen Auftrag dafür gibt.
 - Windows-Pfade in Bash-Heredocs gehen kaputt. Schrägstriche `/` verwenden oder das Write-Werkzeug.
+- Die Ash-Wache (`Tools/hooks/ash_wache.py`, Protokoll `H:/ASH/Saved/ash_wache.log`) setzt Editorsperre, Play-Warten, Git- und Löschregeln durch. Sperren nicht umgehen. Die Editorsperre `H:/ASH/Saved/ash_editor.lock` löscht nur ihr Besitzer-Chat oder S7even.
 
 ## Inhalte
 - Bevor etwas in `Ash/Content` abgelegt wird, S7even fragen. Dort keine CSV-Dateien und keine Notizen.

@@ -58,8 +58,11 @@ def ohne_text(befehl):
     return re.sub(r"\"[^\"]*\"|'[^']*'", '""', ohne_heredoc(befehl))
 
 
+SHELLS = ("Bash", "PowerShell")
+
+
 def editor_zugriff(tool, eingabe):
-    if tool == "Bash":
+    if tool in SHELLS:
         return bool(EDITOR_BEFEHL.search(eingabe.get("command", "")))
     return tool.startswith(MCP) and tool[len(MCP):] not in MCP_FREI
 
@@ -183,7 +186,7 @@ def editor_regel(sid, cwd, jetzt):
 
 def gefahr(tool, eingabe, cwd):
     """Regeln ohne Editorzustand. Rückgabe (art, grund) oder None; art 'sperren' oder 'fragen'."""
-    if tool == "Bash":
+    if tool in SHELLS:
         befehl = eingabe.get("command", "")
         ohne = ohne_text(befehl)
         for rx, grund in IMMER_SPERREN:

@@ -62,6 +62,15 @@ def test_editor_zugriff():
     assert w.editor_zugriff("mcp__unreal-mcp__call_tool", {})
     assert not w.editor_zugriff("mcp__unreal-mcp__list_toolsets", {})
     assert not w.editor_zugriff("Write", {"file_path": "x"})
+    assert w.editor_zugriff("PowerShell", {"command": "& G:/Game/Tools/pie_taste.ps1 E; python G:/Game/Tools/ue_remote.py x.py"})
+
+
+def test_powershell():
+    ps = {"hook_event_name": "PreToolUse", "session_id": "A", "cwd": str(TMP), "tool_name": "PowerShell",
+          "tool_input": {"command": "git stash"}}
+    assert art(ps) == "sperren"
+    ps["tool_input"] = {"command": "Remove-Item H:/ASH/Content/Maps/L_X.umap"}
+    assert art(ps) == "fragen"
 
 
 def test_gefahr():

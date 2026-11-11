@@ -23,5 +23,30 @@
       "Edit(**/*.uasset)",
       "Edit(**/*.umap)"
     ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Write|Edit|mcp__unreal-mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"G:/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe\" -I G:/Game/Tools/hooks/ash_wache.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"G:/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe\" -I G:/Game/Tools/hooks/ash_wache.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
   }
 }
