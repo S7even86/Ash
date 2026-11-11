@@ -15,7 +15,7 @@
 - `ash_leiste.py` ändert weder Projekt noch Editorsperre noch Wache-Protokoll. Es schreibt nur in `H:/ASH/Saved/ash_leiste/` (Zwischenstand, Vorschauen).
 - Jeder der vier Teile meldet seinen Fehler einzeln als `{"fehler": "..."}`; die anderen Teile bleiben gültig. Exit-Code immer 0.
 - Log: Gruppenschlüssel = Art + Kategorie + Text mit Zahlen und `0x…` → `#`; 40 Gruppen je Liste, neueste zuerst; Beispieltext höchstens 200 Zeichen.
-- Zwischenstand gilt nur für dieselbe Logdatei: gleiche Datei und gleiche erste 256 Bytes (die erste Logzeile enthält die Öffnungszeit). Sonst Neubeginn. Nur ganze Zeilen werden gezählt.
+- Zwischenstand gilt nur für dieselbe Logdatei: gleiche Datei und gleiche erste Zeile (höchstens 256 Bytes; sie enthält die Öffnungszeit des Logs). Sonst Neubeginn. Nur ganze Zeilen werden gezählt.
 - Bilder: 6 neueste PNG unter `H:/ASH/Saved/Screenshots`, Vorschau 320 Pixel breit, JPEG; SVG-Text höchstens 131072 Zeichen, sonst keine Vorschau.
 - Leiste: Aktualisierung alle 20 s; Öffnen mit `/ash`, beim Chat-Start nur auf `desktop` automatisch.
 - Uhrzeiten mit `uhr` aus `band.ts` (Ortszeit mit Sommerzeit).
@@ -133,7 +133,7 @@ def test_offen():
                         "- **Ash-Wache Live-Test (11.11.):** neuen Chat öffnen\n- ohne Fettdruck " + "y" * 100 + "\n"
                         "## Fragen für morgens\n\n## Fertig\n- **Alt:** z\n", encoding="utf-8")
     assert al.offen_teil() == {"abschnitte": [
-        {"name": "Wartet auf S7even", "punkte": ["Ash-Wache Live-Test (11.11.)", "ohne Fettdruck " + "y" * 66]},
+        {"name": "Wartet auf S7even", "punkte": ["Ash-Wache Live-Test (11.11.)", "ohne Fettdruck " + "y" * 65]},
         {"name": "Fragen für morgens", "punkte": []}]}
 
 
@@ -254,7 +254,7 @@ def log_teil():
     if log is None:
         return {"fehler": "kein Ash.log gefunden"}
     with open(log, "rb") as f:
-        anfang = f.read(256).decode("utf-8", "replace")
+        anfang = f.readline(256).decode("utf-8", "replace")  # erste Zeile: enthält die Öffnungszeit des Logs
     groesse = log.stat().st_size
     stand_datei = ABLAGE / "log_stand.json"
     try:
