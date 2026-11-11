@@ -10,7 +10,7 @@ S7even bleibt bei der Claude-App (PC und Handy) und lässt sie in sechs Teilproj
 
 | Teil | Was | Stand |
 | --- | --- | --- |
-| 1 | Ash-Wache (`Tools/hooks/ash_wache.py`, Hooks in `.claude/settings.json`) | gebaut, **Probebetrieb** (nur Protokoll `H:/ASH/Saved/ash_wache.log`), Selbsttest 13 Gruppen |
+| 1 | Ash-Wache (`Tools/hooks/ash_wache.py`, Hooks in `.claude/settings.json`) | gebaut, **Probebetrieb** (nur Protokoll `H:/ASH/Saved/ash_wache.log`), Selbsttest 12 Gruppen |
 | 2 | Ash-Band über dem Eingabefeld (Mod `Tools/mods/ash-band`) | gebaut, installiert |
 | 3 | Ash-Seitenleiste `/ash` (Log, Wache, Offen, Bilder; `Tools/hooks/ash_leiste.py`) | gebaut, installiert, Bilder bestätigt |
 | 4 | Reiter „Chats“ (Herzschläge `H:/ASH/Saved/ash_chats/`) und PC-Meldungen | gebaut, installiert (`ash-band@ash` 0.3.1); Meldungen erreichen das Handy **nicht** |
