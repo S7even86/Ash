@@ -16,4 +16,5 @@ call('set_pin_value',{pin:pid(gc,'EGPD_Input',1),value:'/Game/Ash/Core/Component
 con(gc,0,cast,1);
 con(cast,0,fn,0); con(cast,2,fn,1);
 if (nach!=='-') { con(fn,0,N(nach),+nachPin); con(cast,1,N(nach),+nachPin); }
+if (process.argv[10]) call('set_pin_value',{pin:pid(fn,'EGPD_Input',2),value:process.argv[10]});
 console.log('eingehaengt', fname, [own,gc,cast,fn].map(s=>s.split('.').pop()).join(' '));

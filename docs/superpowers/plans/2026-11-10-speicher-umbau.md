@@ -227,12 +227,16 @@ Offen: Schritt 6 (Meldung in `ST_AshUI`): Der Versuch, die Tabelle per Python zu
 ### Aufgabe 9: Pause nur allein
 Unabhängig vom Schalter und vom Rest. Laut Entwurf startet das Spiel immer als Listen-Server, auch allein.
 
-- [ ] **Schritt 1:** Lesen, was `BPC_SharedActions.TogglePauseMenu` heute tut (pausiert es das Spiel oder öffnet es nur das Menü?). Nur lesen.
-- [ ] **Schritt 2:** Eigene Funktion `PauseErlaubt() → Wahrheitswert` am `SurvivalGamemode`: wahr, wenn genau ein Spieler verbunden ist.
-- [ ] **Schritt 3:** Hinter dem Öffnen des Pausenmenüs einen Aufruf einhängen: Ist `PauseErlaubt` wahr, `SetGamePaused(true)`; beim Schließen immer `SetGamePaused(false)`.
-- [ ] **Schritt 4:** Am `SurvivalGamemode` das Ereignis für einen neuen Spieler (`OnPostLogin`) anlegen: `SetGamePaused(false)`. Das Pausenmenü des Hosts bleibt offen, das Spiel läuft weiter.
-- [ ] **Prüfung (Skript):** `ash_charakter_pruefung.py pause`: allein, Pausenmenü auf: Die Spielzeit steht (zwei Messungen im Abstand von 2 s sind gleich). Zweiter Spieler tritt bei: Die Spielzeit läuft wieder, das Menü ist noch offen. Mit zwei Spielern Menü auf: Die Spielzeit läuft.
-- [ ] **Commit:** `H:\ASH` „Speicher-Umbau 9: Pause nur allein“.
+- [x] **Schritt 1:** Lesen, was `BPC_SharedActions.TogglePauseMenu` heute tut (pausiert es das Spiel oder öffnet es nur das Menü?). Nur lesen.
+- [x] **Schritt 2:** Eigene Funktion `PauseErlaubt() → Wahrheitswert` am `SurvivalGamemode`: wahr, wenn genau ein Spieler verbunden ist.
+- [x] **Schritt 3:** Hinter dem Öffnen des Pausenmenüs einen Aufruf einhängen: Ist `PauseErlaubt` wahr, `SetGamePaused(true)`; beim Schließen immer `SetGamePaused(false)`.
+- [x] **Schritt 4:** Am `SurvivalGamemode` das Ereignis für einen neuen Spieler (`OnPostLogin`) anlegen: `SetGamePaused(false)`. Das Pausenmenü des Hosts bleibt offen, das Spiel läuft weiter.
+- [x] **Prüfung (Skript):** `ash_charakter_pruefung.py pause`: allein, Pausenmenü auf: Die Spielzeit steht (zwei Messungen im Abstand von 2 s sind gleich). Zweiter Spieler tritt bei: Die Spielzeit läuft wieder, das Menü ist noch offen. Mit zwei Spielern Menü auf: Die Spielzeit läuft.
+- [x] **Commit:** `H:\ASH` „Speicher-Umbau 9: Pause nur allein“.
+
+> **Aufgabe 9 gebaut und geprüft (11.11. abends), H:\ASH `c27cc11`.** Lesebefund: `TogglePauseMenu` öffnete nur das Menü (Eingabe aus, Maus an), pausierte das Spiel nicht. Teile: `SurvivalGamemode.PauseErlaubt()` (genau ein Spieler-Controller) und Ereignis `OnPostLogin` → `SetGamePaused(false)`; `AC_AshCharakterClient.PauseUmschalten(Offen)` (auf: nur pausieren, wenn `PauseErlaubt`; zu: immer `SetGamePaused(false)`; auf Gast-PCs ohne GameMode passiert nichts); je ein Aufruf in `BPC_SharedActions.TogglePauseMenu` hinter dem Einblenden (`Forward`) und dem Ausblenden (`Reverse`). Unabhängig vom Schalter.
+> - Prüfung `Tools/speicher_umbau/pause.py` (lauf1.sh, Schalter aus, zweiter Spieler über `create_player` im selben Play, Testordner `SaveGames_probe_pause8`): 16 von 16 OK (Ash.log 15:5x UTC): ohne Menü läuft die Zeit; allein mit Menü pausiert, Spielzeit identisch nach 2 s; zweiter Spieler tritt bei → Spiel läuft, Menü bleibt offen, Zeit läuft; Menü zu, mit zwei Spielern wieder auf → nicht pausiert, Zeit läuft. Dazu Weiche im Pausenmenü: Auswahl 8 öffnet das Hilfe-Fenster, Auswahl 10 die Frage „Spiel beenden“ (Modus 2). Spielstände danach 14 von 14 gleich.
+> - Nicht geprüft: echter Beitritt über Netz und Steam (lokaler zweiter Spieler statt Verbindung), Menü-Bild.
 
 ### Aufgabe 10: Testkarte, Handtest, Einschalten
 - [ ] **Schritt 1:** Testkarte `L_AshTests`: im passenden Hof ein blaues Schild „Speichern“ mit Prüfpunkt, daneben eine Kiste mit einem Schwert und 20 Holz für den Reise-Test. `Tools/testkarte_v2/umzug.json` nachziehen.
