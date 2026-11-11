@@ -23,7 +23,17 @@ KS = f"""(fn KoerperSichern ()
         (if (not (Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName (Components|SkeletalMesh|GetSkeletalMeshAsset (Class|BPLobbyPod|GetTorso :self _asbp_lobby_pod))) "None"))
           (Class|BPLobbyPod|ApplyArmor :self _asbp_lobby_pod :Armor (Utilities|Struct|MakeSPlayerArmor)))
         (bind ziel (Math|Rotator|FindLookatRotation (Transformation|GetActorLocation :self _asbp_lobby_pod) (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))))
-        (Transformation|SetActorRotation :self _asbp_lobby_pod :NewRotation (Math|Rotator|MakeRotator 0.0 0.0 (+ (.yaw ziel) {YAW_OFFSET})))))))"""
+        (Transformation|SetActorRotation :self _asbp_lobby_pod :NewRotation (Math|Rotator|MakeRotator 0.0 0.0 (+ (.yaw ziel) {YAW_OFFSET})))
+        ; Schild: Charaktername statt Steam-Name (BFL_AshMenuDaten.AnzeigeName; Schalter aus = unveraendert), nur einmal je Name
+        (bind pn (Utilities|String|ToString(Text) (Class|BPLobbyPod|GetPlayerName :self _asbp_lobby_pod)))
+        (if (Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName (Class|BPLobbyPod|GetPlayerOwner :self _asbp_lobby_pod)) "None")
+          (Utilities|Casting|CastToPlayerController :Object (Pawn|GetController (Class|BPLobbyPod|GetPlayerOwner :self _asbp_lobby_pod))
+            (:then
+              (bind an (Class|BFLAshMenuDaten|AnzeigeName pn _asplayer_controller))
+              (if (and (not (Utilities|String|EqualExactly(String) an pn)) (not (Utilities|String|EqualExactly(String) an (Variables|Default|GetNameGesetzt))))
+                (Variables|Default|SetNameGesetzt an)
+                (Class|BPLobbyPod|LoadPlayerWidgetInformation _asbp_lobby_pod (Utilities|Text|ToText(String) an) (Class|BPLobbyPod|GetPlayerUniqueID :self _asbp_lobby_pod))))
+            (:CastFailed)))))))"""
 
 
 def eg_hat_haken(b):
@@ -32,6 +42,7 @@ def eg_hat_haken(b):
 
 if ABSCHNITT == "bauen":
     b = unreal.load_asset(AC)
+    bt_dsl.ensure_vars(b, [("NameGesetzt", "string", {})])
     muss = ("MakeSPlayerArmor", "FindLookAtRotation", "SetActorRotation", "ApplyArmor")
     dsl = bt_dsl.write_fn(b, "KoerperSichern", [], KS, muss=muss)
     print(TAG, "Funktion geschrieben", len(dsl))
