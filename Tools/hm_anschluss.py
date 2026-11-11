@@ -453,3 +453,32 @@ if ABSCHNITT_HM == "as_n_bfl":
 
 if ABSCHNITT_HM == "as_aus":   # DSL-Variable in eine Datei schreiben: as_aus <Variable> <Datei>
     open(ARG_HM[1], "w", encoding="utf-8").write(globals()[ARG_HM[0]])
+
+
+if ABSCHNITT_HM == "as_aufrufer":   # BFL-GetPlayerName-Aufrufe: gebundene Variable und alle Zeilen, die sie nutzen: as_aufrufer <Pfad> ...
+    import re as _re
+    for pf in ARG_HM:
+        bp_ = unreal.load_asset(pf)
+        for gn, g in bt_dsl.graphs(bp_).items():
+            z_ = str(BT.read_graph_dsl(g)).splitlines()
+            for n_, z in enumerate(z_):
+                if "GetPlayerName" in z and "OnRep" not in z and "Non-Editable|GetPlayerName" not in z:
+                    m_ = _re.search(r"\(bind (\S+) ", z)
+                    v_ = m_.group(1) if m_ else None
+                    print(TAG, "###", pf.rsplit("/", 1)[1], gn, "Z", n_, z.strip()[:400])
+                    if v_:
+                        for k_, y in enumerate(z_):
+                            if k_ != n_ and _re.search(r"[\s(]" + _re.escape(v_) + r"[\s)]", y):
+                                print(TAG, "   >", y.strip()[:420])
+
+
+if ABSCHNITT_HM == "as_aufrufer2":   # Knoten mit GetPlayerName: volle Infos (Typ, Klasse): as_aufrufer2 <Pfad> ...
+    for pf in ARG_HM:
+        bp_ = unreal.load_asset(pf)
+        for gn, g in bt_dsl.graphs(bp_).items():
+            try:
+                for i in BT.get_node_infos(BT.find_nodes(g, "")):
+                    if "GetPlayerName" in str(i.type_id):
+                        print(TAG, "###", pf.rsplit("/", 1)[1], gn, str(i)[:600].replace("\n", " "))
+            except Exception as e:  # noqa: BLE001
+                pass

@@ -8,7 +8,10 @@ VD2 = "Variables|Default|"
 EDF_C = "/Game/Ash/Characters/Player/Figur/BP_AshEditorFigur.BP_AshEditorFigur_C"
 ACC2 = "/Game/Ash/Core/Components/AC_AshCharakterClient.AC_AshCharakterClient_C"
 OPT2 = "(Class|BPIGameInstance|BPIGameInstanceGetLocalSaveObject(Message) (Game|GetGameInstance))"
-NAME_PLATZ, NAME_KAM_GANZ, NAME_KAM_GESICHT = "StaticMeshActor_15", "CameraActor_0", "CameraActor_2"   # Objektnamen auf L_AshLobby (Marke_Editor_Platz, Kamera_Editor_Ganz, Kamera_Editor_Gesicht)
+# Gefunden werden Kameras und Marke über die Anzeigenamen (Label) auf L_AshLobby; die alten Objektnamen gelten als Rückfall (im gepackten Spiel gibt es keine Label, dort ist der Anzeigename der Objektname)
+LABEL_PLATZ, LABEL_KAM_GANZ, LABEL_KAM_GESICHT = "Marke_Editor_Platz", "Kamera_Editor_Ganz", "Kamera_Editor_Gesicht"
+NAME_PLATZ, NAME_KAM_GANZ, NAME_KAM_GESICHT = "StaticMeshActor_15", "CameraActor_0", "CameraActor_2"
+HEISST = lambda x, lab, alt: f'(or (Utilities|String|EqualExactly(String) (Utilities|GetDisplayName {x}) "{lab}") (Utilities|String|EqualExactly(String) (Utilities|GetObjectName {x}) "{alt}"))'  # noqa: E731
 OK2 = lambda x: f'(Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName {x}) "None")'  # noqa: E731
 PC0 = "(Game|GetPlayerController 0)"
 STK = lambda expr: f'(Utilities|Text|MakeTextfromStringTable(Advanced) :TableId "{ST_ID}" :Key {expr})'  # noqa: E731
@@ -23,17 +26,23 @@ ED_OEFFNEN = f"""(fn HmOeffnen (Modus Erst)
   ({VD2}SetErsterStart Erst))"""
 
 ED_POD = f"""(fn FensterPod ()
-  ; Editor-Platz der Karte: Kameras und Marke über ihre Objektnamen, eigene Figur BP_AshEditorFigur auf der Marke (Blick zur Kamera), Aussehen und Standard-Kleidung wie CLIENTLoadPod im Lager
+  ; Editor-Platz der Karte: Kameras und Marke über Anzeigenamen (Rückfall Objektnamen), eigene Figur BP_AshEditorFigur auf der Marke (Blick zur Kamera), Aussehen und Standard-Kleidung wie CLIENTLoadPod im Lager
   (bind kams (Actor|GetAllActorsOfClass "/Script/Engine.CameraActor"))
   (for k kams
-    (if (Utilities|String|EqualExactly(String) (Utilities|GetObjectName k) "{NAME_KAM_GANZ}")
+    (if {HEISST("k", LABEL_KAM_GANZ, NAME_KAM_GANZ)}
       ({VD2}SetKameraGanz k))
-    (if (Utilities|String|EqualExactly(String) (Utilities|GetObjectName k) "{NAME_KAM_GESICHT}")
+    (if {HEISST("k", LABEL_KAM_GESICHT, NAME_KAM_GESICHT)}
       ({VD2}SetKameraGesicht k)))
   (bind marken (Actor|GetAllActorsOfClass "/Script/Engine.StaticMeshActor"))
   (for m marken
-    (if (Utilities|String|EqualExactly(String) (Utilities|GetObjectName m) "{NAME_PLATZ}")
+    (if {HEISST("m", LABEL_PLATZ, NAME_PLATZ)}
       ({VD2}SetPlatz m)))
+  (if (not {OK2(f"({VD2}GetPlatz)")})
+    (Development|PrintString "Aussehen: Akteur {LABEL_PLATZ} nicht auf der Karte gefunden, Editor-Platz faellt aus"))
+  (if (not {OK2(f"({VD2}GetKameraGanz)")})
+    (Development|PrintString "Aussehen: Akteur {LABEL_KAM_GANZ} nicht auf der Karte gefunden, Editor-Platz faellt aus"))
+  (if (not {OK2(f"({VD2}GetKameraGesicht)")})
+    (Development|PrintString "Aussehen: Akteur {LABEL_KAM_GESICHT} nicht auf der Karte gefunden, Gesichts-Kamera faellt aus"))
   (if (and {OK2(f"({VD2}GetPlatz)")} {OK2(f"({VD2}GetKameraGanz)")})
     (bind ort (Transformation|GetActorLocation ({VD2}GetPlatz)))
     (bind blick (Math|Rotator|FindLookatRotation ort (Transformation|GetActorLocation ({VD2}GetKameraGanz))))
@@ -172,6 +181,27 @@ ED_NAME_SETZEN = f"""(fn HmNameSetzen ()
     (bind nm (select (== ({VD2}GetModus) 1) "" q))
     (Widget|SetText(TextBox) ({VPK}NameFeld) (Utilities|Text|ToText(String) (select (Utilities|String|IsEmpty nm) (Class|BFLOnlineSystem|GetPlayerName :Controller {PC0}) nm)))
     (Utilities|Time|SetTimerbyFunctionName self "HmNameKappen" 0.1 true)))"""
+
+# Lager ein-/ausblenden: Bänder und Pod-Schilder; Invite-Kästchen nur an freien Plätzen (Sichtbarkeit folgt der Belegung, egal von wo das Lager wieder eingeblendet wird)
+ED_LAGER = f"""(fn FensterLager (An)
+  ; Lager-Band, „ESC Back“ (W_LobbyMenu.BackWidget) und die Pod-Schilder (Invite Widget, Player Info) während des Creators ausblenden; Invite nur an freien, Player Info nur an belegten Plätzen
+  (bind lager (Widget|GetAllWidgetsOfClass "/Game/Ash/UI/Menus/WBP_AshLager.WBP_AshLager_C"))
+  (for l lager
+    (Widget|SetVisibility l (select An {VIS2("SelfHitTestInvisible")} {VIS2("Collapsed")})))
+  (if {OK2(f"({VD2}GetLobby)")}
+    (Widget|SetVisibility (Class|WLobbyMenu|GetBackWidget :self ({VD2}GetLobby)) (select An {VIS2("SelfHitTestInvisible")} {VIS2("Collapsed")})))
+  (bind pods (Actor|GetAllActorsOfClass "/Game/Ash/Core/BP_LobbyPod.BP_LobbyPod_C"))
+  (for p pods
+    (Rendering|SetVisibility (Class|BPLobbyPod|GetInviteWidget :self p) (and An (not (Class|BPLobbyPod|GetIsOccupied :self p))) false)
+    (Rendering|SetVisibility (Class|BPLobbyPod|GetPlayerInfo :self p) (and An (Class|BPLobbyPod|GetIsOccupied :self p)) false)))"""
+
+if ABSCHNITT_HM == "ed_lager":   # nur FensterLager und FensterPod neu schreiben (Punkt 2 und 3 der Nacht 11.11.)
+    b = unreal.load_asset(P_PK)
+    bt_dsl.write_fn(b, "FensterLager", [("An", "bool")], ED_LAGER, muss=("GetIsOccupied", "InviteWidget", "BackWidget"))
+    bt_dsl.write_fn(b, "FensterPod", [], ED_POD, muss=("GetAllActorsOfClass", "SetPod", "GetDisplayName", "PrintString", "SpawnActor", "ApplyCustomization", "LoadPlayerData", "OccupiePod", "MakeTransform"))
+    meine.append(P_PK)
+    print(TAG, "Pick", kompilieren(P_PK))
+    speichern()
 
 if ABSCHNITT_HM in ("ed_vars", "ed_alles"):
     b = unreal.load_asset(P_PK)
