@@ -70,4 +70,27 @@ if FALL == "worlds":
     for (x, y, b, h), (x2, y2, b2, h2), breite in zip(l, r, (1280, 1920, 2560, 3440)):
         pruef(f"Breite {breite}: linker Rahmen endet vor dem rechten", x + b < x2, f"links endet {x + b:.0f}, rechts beginnt {x2:.0f}")
 
+def play_zeilen():
+    """HM-PLAY-Zeilen des letzten Laufs aus Ash.log (ab dem letzten 'HM-PLAY gestartet')."""
+    z = [x for x in open("H:/ASH/Saved/Logs/Ash.log", encoding="utf-8", errors="ignore") if "HM-PLAY" in x or "Blueprint Runtime Error" in x]
+    i = max((k for k, x in enumerate(z) if "HM-PLAY gestartet" in x), default=0)
+    return [x.split("LogPython: ")[-1].strip() for x in z[i:]]
+
+
+if FALL == "neuewelt":
+    z = play_zeilen()
+    felder = lambda name: [x.split(" = ", 1)[1] if " = " in x else "" for x in z if x.startswith(f"HM-PLAY {name} =")]
+    f = felder("Fehler")
+    pruef("leerer Name: Fehler E; vergebener Name: D; frischer Name: leer", f[:3] == ["E", "D", ""], str(f[:3]))
+    r = felder("Reise")
+    pruef("‹ › wechselt im Kreis (1 > 2 > 1 > 0), Standard 1", r[:4] == ["1", "2", "1", "0"], str(r[:4]))
+    pruef("Welt-Datei enthält die gewählte Stufe (0)", any("slot SAVE_" in x and "Reise=0" in x and "SAV_ServerData_C" in x for x in z))
+    pruef("nach Anlegen steht die Welt in Worlds (Recs)", any(x.startswith("HM-PLAY Recs") and "Mistral Vale" in x for x in z))
+    pruef("Seite schließt nach Anlegen", any("SecondaryMenu: ['WBP_AshWorlds_C']" in x for x in z[-12:]))
+    pruef("kein Blueprint-Laufzeitfehler", not [x for x in z if "Blueprint Runtime Error" in x], str([x for x in z if "Blueprint Runtime Error" in x][:2]))
+    for n in ("neuewelt_leer_1920", "neuewelt_dup_1920", "neuewelt_alles_1920", "neuewelt_wer_1920", "neuewelt_nach_1920", "neuewelt_1280"):
+        import os
+        pruef(f"Bild {n}", os.path.exists(f"H:/ASH/Saved/qa/hm/{n}.png"))
+
+
 print(TAG, "Fall", FALL, "ERGEBNIS", sum(ergebnis), "von", len(ergebnis))

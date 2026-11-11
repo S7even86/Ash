@@ -109,6 +109,22 @@ def schritt(w, s):
         ws[0].call_method("HmTest", args=("~".join(s["werte"]),))
         print(f"{TAG} Datensätze gesetzt: {len(s['werte'])}")
         return True
+    if op == "settext":   # Text eines EditableTextBox der Seite setzen: cls, name, text
+        ws = widgets(w, klasse(s["cls"]))
+        if ws:
+            ws[0].get_editor_property(s["name"]).set_text(unreal.Text(s["text"]))
+        print(f"{TAG} settext {s['name']} = {s['text']}")
+        return True
+    if op == "saves":   # alle Spielstände im SaveGames-Ordner: Name und AshReiseStufe
+        d = "H:/ASH/Saved/SaveGames"
+        for f in sorted(os.listdir(d)):
+            if f.endswith(".sav"):
+                o = unreal.GameplayStatics.load_game_from_slot(f[:-4], 0)
+                try:
+                    print(f"{TAG} slot {f[:-4]} Reise={o.get_editor_property('AshReiseStufe')} Klasse={o.get_class().get_name()}")
+                except Exception as e:  # noqa: BLE001
+                    print(f"{TAG} slot {f[:-4]} ? {str(e)[:60]}")
+        return True
     if op == "vis":   # Sichtbarkeit eines benannten Widgets der Seite ausgeben
         ws = widgets(w, klasse(s["cls"]))
         print(f"{TAG} vis {s['name']} = {ws[0].get_editor_property(s['name']).get_editor_property('visibility') if ws else None}")

@@ -339,11 +339,67 @@ W_FRAGE_JA = f"""(fn HmJa ()
   (Widget|SetVisibility ({VWR}Rueckfrage) "Collapsed"))"""
 
 
+NWC = f"{MENUS}/WBP_AshNewWorld.WBP_AshNewWorld_C"
+SAVSD_W = "/Game/Ash/Core/Save/SAV_ServerData.SAV_ServerData_C"
+UHR = lambda f: (f'(Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Float|Truncate {f})) (Utilities|String|Append ":" '
+                 f'(Utilities|String|Append (select (< (Math|Float|Truncate (* (- {f} (Math|Float|Truncate {f})) 60.0)) 10) "0" "") '
+                 f'(Utilities|String|ToString(Integer) (Math|Float|Truncate (* (- {f} (Math|Float|Truncate {f})) 60.0))))))')
+# Daten: echte Spielstände (Schlüssel;Name;Tag;Uhr;zuletzt;Wer;Reise;zurückgelassen;Sicherung), gibt es keine, die Platzhalter
+def JOIN(teile):   # Zeichenketten-Ausdrücke mit ; verbinden
+    acc = teile[-1]
+    for t_ in reversed(teile[:-1]):
+        acc = f'(Utilities|String|Append {t_} (Utilities|String|Append ";" {acc}))'
+    return acc
+
+
+_SV = "_assav_server_data"
+_TAG = f"(Class|SAVServerData|GetAshTag :self {_SV})"
+W_REC = JOIN(["k", "(Utilities|String|ToString(Name) sn)",
+              f"(Utilities|String|ToString(Integer) (select (< {_TAG} 1) 1 {_TAG}))",
+              UHR(f"(Class|SAVServerData|GetAshUhrzeit :self {_SV})"),
+              "(Utilities|String|ToString(Text) (Utilities|Text|AsDateTime(fromUTC) lp))",
+              '"1"', f"(Utilities|String|ToString(Integer) (Class|SAVServerData|GetAshReiseStufe :self {_SV}))", '""', '"—"'])
+W_DATEN = f"""(fn HmDaten ()
+  (Utilities|Array|Clear (Variables|Default|GetRecs))
+  (bind saves {GETSAVES_HM})
+  (for k (Utilities|Map|Keys saves)
+    (if (SaveGame|DoesSaveGameExist k 0)
+      (bind (d gef) (Utilities|Map|Find saves k))
+      (bind (sn lp ct lv) (Utilities|Struct|BreakSSaveSelectorData d))
+      (bind so (SaveGame|LoadGamefromSlot k 0))
+      (Utilities|Casting|CastToSAV_ServerData :Object so
+        (:then
+          (Utilities|Array|Add (Variables|Default|GetRecs) {W_REC}))
+        (:CastFailed))))
+  (if (== (Utilities|Array|Length (Variables|Default|GetRecs)) 0)
+    (Variables|Default|SetRecs {SPLIT(f"({BFL}Welten)", "~")})))"""
+W_NEU_AUF = f"""(fn HmNeuAuf ()
+  (bind w (UserInterface|CreateWidget "{NWC}" (Widget|GetOwningPlayer)))
+  (Variables|Default|SetUnter w)
+  (Variables|Default|SetUeberdeckt true)
+  (Widget|SetRenderOpacity self 0.0)
+  (bind sl (Widget|AddChildtoOverlay (Class|WLobbyMenu|GetSecondaryMenu :self (Variables|Default|GetLobby)) w))
+  (Layout|OverlaySlot|SetHorizontalAlignment sl "HAlign_Fill")
+  (Layout|OverlaySlot|SetVerticalAlignment sl "VAlign_Fill"))"""
+W_EINST_AUF = f"""(fn HmEinstAuf ()
+  ; Welt-Einstellungen: New World im Änderungs-Modus für die gewählte Welt
+  (if (> (Utilities|Array|Length (Variables|Default|GetRecs)) 0)
+    (bind rec (Utilities|Array|Get(acopy) (Variables|Default|GetRecs) (Variables|Default|GetAuswahl)))
+    (bind w (UserInterface|CreateWidget "{NWC}" (Widget|GetOwningPlayer)))
+    (Class|WBPAshNewWorld|HmModus :self w :NeuKey {FELD("rec", 0)} :NeuName {FELD("rec", 1)} :NeuReise {ganz(FELD("rec", 6))} :NeuWer {ganz(FELD("rec", 5))})
+    (Variables|Default|SetUnter w)
+    (Variables|Default|SetUeberdeckt true)
+    (Widget|SetRenderOpacity self 0.0)
+    (bind sl (Widget|AddChildtoOverlay (Class|WLobbyMenu|GetSecondaryMenu :self (Variables|Default|GetLobby)) w))
+    (Layout|OverlaySlot|SetHorizontalAlignment sl "HAlign_Fill")
+    (Layout|OverlaySlot|SetVerticalAlignment sl "VAlign_Fill")))"""
+
+
 def worlds_knoepfe():
     return {"KnopfEnter": ("KlickEnter", "(CallFunction|HmAktion)"), "KnopfZurueck": ("KlickZurueck", "(CallFunction|HmZurueck)"),
             "KnopfSicherungen": ("KlickSicherungen", '(Development|PrintString "Hauptmenue: Backups folgen (Aufgabe 5)")'),
-            "KnopfEinst": ("KlickEinst", '(Development|PrintString "Hauptmenue: Welt-Einstellungen folgen (Aufgabe 4)")'),
-            "KnopfNeu": ("KlickNeu", '(Development|PrintString "Hauptmenue: New World folgt (Aufgabe 4)")')}
+            "KnopfEinst": ("KlickEinst", "(CallFunction|HmEinstAuf)"),
+            "KnopfNeu": ("KlickNeu", "(CallFunction|HmNeuAuf)")}
 
 
 if ABSCHNITT_HM == "worlds_designer":
@@ -353,8 +409,8 @@ if ABSCHNITT_HM == "worlds_designer":
     speichern()
 
 if ABSCHNITT_HM == "worlds_logik":
-    st_ = listen_logik(P_WORLDS, SROWC, "WBPAshSaveRow", f"({BFL}Welten)", worlds_knoepfe(), [("HmJa", [], W_FRAGE_JA)],
-                       W_AKTION, "(Widget|RemovefromParent self)", W_DETAIL, nur=ARG_HM or None, setzen="SetzenRec")
+    st_ = listen_logik(P_WORLDS, SROWC, "WBPAshSaveRow", f"({BFL}Welten)", worlds_knoepfe(), [("HmJa", [], W_FRAGE_JA), ("HmNeuAuf", [], W_NEU_AUF), ("HmEinstAuf", [], W_EINST_AUF)],
+                       W_AKTION, "(Widget|RemovefromParent self)", W_DETAIL, nur=ARG_HM or None, setzen="SetzenRec", daten_code=W_DATEN)
     print(TAG, "Logik", st_)
     speichern()
 
@@ -595,3 +651,11 @@ if ABSCHNITT_HM == "korr_zeile2":   # Goldrand nur bei gewählter Zeile (eingekl
     meine.append(P_SROW)
     print(TAG, kompilieren(P_SROW))
     speichern()
+
+
+if ABSCHNITT_HM == "var_lesen":   # Variablen eines Blueprints: <voller Pfad>
+    for p_ in ARG_HM:
+        print(TAG, p_, list(BT.list_variables(unreal.load_asset(p_))))
+
+
+exec(open("G:/Game/Tools/hm_neuewelt.py", encoding="utf-8").read())   # Aufgabe 4: New World

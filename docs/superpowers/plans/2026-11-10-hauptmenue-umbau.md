@@ -91,12 +91,13 @@ Das Hauptmenü bekommt die Struktur Continue · Worlds · Join Co-op · Characte
 - [x] **Commit:** `H:\ASH` „Hauptmenü 3: Band mit sechs Einträgen“. Dazu Korrektur Worlds-Zeile: der Goldrand blieb bei Deckkraft 0 sichtbar (Rundkasten-Rand folgt der Deckkraft nicht) → `GrundWahl` ist eingeklappt, wenn nicht gewählt; nicht gewählt weißer Rand 8 %.
 
 ### Aufgabe 4: New World (Muster Einstellungen)
-- [ ] **Schritt 1:** `WBP_AshNewWorld`: zwei Rahmen in `Mitte169`. Links „New World“ mit drei Zeilen: Weltname (Eingabefeld), „Guests may bring“ und „Who may join“ als `WBP_AshSettingRow` mit ‹ Wert ›.
-- [ ] **Schritt 2:** Rechts die Erklärung zur gewählten Zeile wie in `WBP_AshSettings`: gewählter Wert groß (28), ein Satz Zusatzinfo, darunter die anderen Werte als Wertzeilen. Knöpfe Back und Hauptknopf „Create“.
-- [ ] **Schritt 3:** Vorgaben: „Gear and skills“ und „Friends“. Create legt die Welt an wie heute „Neues Spiel“ (`M_NEU`) und schreibt die beiden Werte in den Welt-Stand (`AshReiseStufe` aus dem Speicher-Umbau, „Who may join“ in die Sitzungs-Einstellung).
-- [ ] **Schritt 4:** Leerer oder doppelter Weltname: Create ist gedimmt, unter dem Feld steht der Grund.
-- [ ] **Prüfung:** `hm_pruefung.py neuewelt`: Bild bei 1280 und 1920. ‹ › wechselt die drei Stufen im Kreis, die Erklärung rechts wechselt mit. Mit leerem Namen ist Create gedimmt. Nach Create steht die Welt in Worlds, die Welt-Datei enthält die gewählte Stufe.
-- [ ] **Commit:** `H:\ASH` „Hauptmenü 4: Seite New World“.
+- [x] **Schritt 1:** `WBP_AshNewWorld`: zwei Rahmen in `Mitte169`. Links „New World“ mit drei Zeilen: Weltname (Eingabefeld), „Guests may bring“ und „Who may join“ als `WBP_AshSettingRow` mit ‹ Wert ›.
+- [x] **Schritt 2:** Rechts die Erklärung zur gewählten Zeile wie in `WBP_AshSettings`: gewählter Wert groß (28), ein Satz Zusatzinfo, darunter die anderen Werte als Wertzeilen. Knöpfe Back und Hauptknopf „Create“.
+- [x] **Schritt 3:** Vorgaben: „Gear and skills“ und „Friends“. Create legt die Welt an wie heute „Neues Spiel“ (`M_NEU`) und schreibt die Reise-Stufe in `SAV_ServerData.AshReiseStufe`. **Offen: „Who may join“ hat noch kein Feld im Welt-Stand und wird deshalb beim Anlegen nicht gespeichert (Worlds zeigt bis dahin „Friends“); kommt mit Aufgabe 6, wenn die Sitzungs-Einstellung feststeht.** Create bleibt in der Menü-Ebene: die Seite schließt, Worlds baut die Liste neu (Daten jetzt aus den echten Spielständen, ohne Spielstand die Platzhalter).
+- [x] **Schritt 4:** Leerer oder doppelter Weltname: Create ist gedimmt, unter dem Feld steht der Grund.
+- [x] **Prüfung:** `hm_pruefung.py neuewelt`: Bild bei 1280 und 1920. ‹ › wechselt die drei Stufen im Kreis, die Erklärung rechts wechselt mit. Mit leerem Namen ist Create gedimmt. Nach Create steht die Welt in Worlds, die Welt-Datei enthält die gewählte Stufe.
+- [x] **Commit:** `H:\ASH` „Hauptmenü 4: Seite New World“.
+ Beleg 11.11.: `hm_pruefung.py neuewelt` 12 von 12 (Bilder `neuewelt_*` in `H:/ASH/Saved/qa/hm/`, Fehler E/D, ‹ › im Kreis, Welt-Datei Reise=0, Welt erscheint in Worlds). Settings in Worlds öffnet dieselbe Seite im Änderungs-Modus (Titel „World settings“, Knopf „Save“, Name gesperrt); nur Aufruf gebaut, Speichern nicht im Play geprüft.
 
 ### Aufgabe 5: Backups
 - [ ] **Schritt 1:** `WBP_AshBackups` und `WBP_AshBackupRow` als Kopien von `WBP_AshWorlds` und `WBP_AshSaveRow`. Links „Backups“, rechts „Restore“.

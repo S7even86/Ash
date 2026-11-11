@@ -210,13 +210,14 @@ def listen_seite(bp, links, rechts, neu_knopf, wert_namen, knoepfe, leer_key, bi
     print(TAG, "Variablen neu gesetzt:", variablen(bp, namen))
     variable(bp, "Auswahl", "int")
     b = unreal.load_asset(bp)
-    bt_dsl.ensure_vars(b, [("Recs", "string", {"container": "ARRAY"}), ("Lobby", unreal.load_asset(LOBBY).generated_class(), {})])
+    bt_dsl.ensure_vars(b, [("Recs", "string", {"container": "ARRAY"}), ("Lobby", unreal.load_asset(LOBBY).generated_class(), {}),
+                           ("Ueberdeckt", "bool", {}), ("Unter", unreal.UserWidget.static_class(), {})])
     meine.append(bp)
     return b
 
 
 # ---------- gemeinsame Logik der Listen-Seiten (Vorlagen nach S_ZEIGEN, S_SCHRITT, S_KEY, S_MAUS aus u4b_menue.py) ----------
-def listen_logik(bp, rowc, rown, daten, knopf_events, extra_funktionen, aktion, back_code, detail_code, nur=None, setzen="HmSetzen"):
+def listen_logik(bp, rowc, rown, daten, knopf_events, extra_funktionen, aktion, back_code, detail_code, nur=None, setzen="HmSetzen", daten_code=None):
     """Schreibt HmFuellen, HmZeigen, HmSchritt, HmDetail, HmAktion, OnKeyDown, OnMouseButtonDown und den EventGraph.
     daten = DSL-Ausdruck mit den Datensätzen (Zeichenkette, ~-getrennt); rowc = Klassenpfad der Zeile (_C), rown = Klassenname ohne Unterstrich
     (WBPAshSaveRow); knopf_events = {Knopfname: (Ereignisname, DSL-Code)}; extra_funktionen = [(Name, Parameter, Code)];
@@ -225,6 +226,7 @@ def listen_logik(bp, rowc, rown, daten, knopf_events, extra_funktionen, aktion, 
     cls = bp.rsplit("/", 1)[1]
     b = unreal.load_asset(bp)
     R = "(Variables|Default|GetRecs)"
+    bt_dsl.ensure_vars(b, [("Ueberdeckt", "bool", {}), ("Unter", unreal.UserWidget.static_class(), {})])
     for gn_alt in ("EventGraph", "OnKeyDown", "OnMouseButtonDown"):   # kaputte Reste mit Verweisen auf fehlende Funktionen blockieren sonst jedes Kompilieren
         if gn_alt in bt_dsl.graphs(b):
             leeren(bt_dsl.graphs(b)[gn_alt])
@@ -237,8 +239,15 @@ def listen_logik(bp, rowc, rown, daten, knopf_events, extra_funktionen, aktion, 
     (bind row (UserInterface|CreateWidget "{rowc}" (Widget|GetOwningPlayer)))
     (Class|{rown}|{setzen} :self row :NeuRec (Utilities|Array|Get(acopy) {R} i))
     (Widget|Panel|AddChild liste row)))"""),
-        "HmDaten": ([], f"""(fn HmDaten ()
+        "HmDaten": ([], daten_code or f"""(fn HmDaten ()
   (Variables|Default|SetRecs {SPLIT(daten, "~")}))"""),
+        "HmNeuLaden": ([], """(fn HmNeuLaden ()
+  ; nach einer Unterseite (New World, …): wieder sichtbar, Daten neu holen, Liste neu bauen
+  (Widget|SetRenderOpacity self 1.0)
+  (CallFunction|HmDaten)
+  (CallFunction|HmFuellen)
+  (Variables|Default|SetAuswahl 0)
+  (CallFunction|HmZeigen))"""),
         "HmTest": ([("S", "string")], f"""(fn HmTest (S)
   ; nur für Prüfungen: Datensätze (mit ~ getrennt) setzen und die Liste neu bauen
   (Variables|Default|SetRecs {SPLIT("S", "~")})
@@ -335,7 +344,11 @@ def listen_logik(bp, rowc, rown, daten, knopf_events, extra_funktionen, aktion, 
   (Widget|SetKeyboardFocus self))
 
 (event UserInterface|EventTick (MyGeometry InDeltaTime)
-  (if (not (Widget|HasAnyUserFocusedDescendants self))
+  (if (Variables|Default|GetUeberdeckt)
+    (if (Utilities|String|EqualExactly(String) (Utilities|GetObjectName (Widget|GetParent (Variables|Default|GetUnter))) "None")
+      (Variables|Default|SetUeberdeckt false)
+      (CallFunction|HmNeuLaden)))
+  (if (and (not (Variables|Default|GetUeberdeckt)) (not (Widget|HasAnyUserFocusedDescendants self)))
     (Widget|SetKeyboardFocus self)))"""
     eg = BT.get_graph(b, "EventGraph")
     leeren(eg)
