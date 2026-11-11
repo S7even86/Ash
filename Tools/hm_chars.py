@@ -88,14 +88,14 @@ CH_DETAIL = f"""(fn HmDetail ()
   (if (== n 0)
     (Widget|SetVisibility ({VCH}Leer) "HitTestInvisible")
     (Widget|SetVisibility ({VCH}DetailDaten) "Hidden")
-    (Widget|SetVisibility ({VCH}KnopfWaehlen) "Collapsed")
+    {GESPERRT(VCH, "KnopfWaehlen")}
     (Widget|SetVisibility ({VCH}KnopfLoeschen) "Collapsed")
     (Widget|SetVisibility ({VCH}KnopfAussehen) "Collapsed")
     (Widget|SetVisibility ({VCH}KnopfNeu) "Visible")
     (else
       (Widget|SetVisibility ({VCH}Leer) "Collapsed")
       (Widget|SetVisibility ({VCH}DetailDaten) "SelfHitTestInvisible")
-      (Widget|SetVisibility ({VCH}KnopfWaehlen) "Visible")
+      {FREI(VCH, "KnopfWaehlen")}
       (Widget|SetVisibility ({VCH}KnopfLoeschen) "Visible")
       (Widget|SetVisibility ({VCH}KnopfAussehen) "Visible")
       (bind rec (Utilities|Array|Get(acopy) (Variables|Default|GetRecs) (Variables|Default|GetAuswahl)))

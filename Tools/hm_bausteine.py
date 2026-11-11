@@ -21,6 +21,17 @@ def AUS(s):   # Zeichenkette -> Text
     return f"(Utilities|Text|ToText(String) {s})"
 
 
+def GESPERRT(V, btn):
+    """DSL: Hauptknopf gesperrt = sichtbar, aber gedimmt, Beschriftung hell (nie ein leerer dunkler Kasten)."""
+    return (f'(Widget|SetVisibility ({V}{btn}) "Visible")' + chr(10) + f'(Widget|SetIsEnabled ({V}{btn}) false)' + chr(10) + f'(Widget|SetRenderOpacity ({V}{btn}) 0.5)' + chr(10) +
+            f'(Class|Text|SetColorandOpacity :self ({V}{btn}Text) :ColorAndOpacity (Utilities|Struct|MakeSlateColor :SpecifiedColor "{lc("#FFFFFF")}" :ColorUseRule "UseColor_Specified"))')
+
+
+def FREI(V, btn):
+    return (f'(Widget|SetVisibility ({V}{btn}) "Visible")' + chr(10) + f'(Widget|SetIsEnabled ({V}{btn}) true)' + chr(10) + f'(Widget|SetRenderOpacity ({V}{btn}) 1.0)' + chr(10) +
+            f'(Class|Text|SetColorandOpacity :self ({V}{btn}Text) :ColorAndOpacity (Utilities|Struct|MakeSlateColor :SpecifiedColor "{lc(G_HAUPT[4])}" :ColorUseRule "UseColor_Specified"))')
+
+
 def hknopf(bp, name, parent, key, haupt=False):
     """Knopf der neuen Seiten: nur Klicken (kein Tasten-Kästchen), Größe nach Plan, nicht fokussierbar."""
     k = knopf(bp, name, parent, "", None, haupt)

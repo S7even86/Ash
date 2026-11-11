@@ -38,10 +38,11 @@ CP_TESTWAHL = f"""(fn HmTestWahl (Satz)
 
 CP_DETAIL = f"""(fn HmDetail ()
   ; rechtes Fenster „Join“ aus der gewählten Zeile; Reise-Regel 0 alles, 1 Ausrüstung und Können, 2 nur Welt-Charaktere
+  (CallFunction|HmPruefeWahl)
   (if (Utilities|String|IsEmpty (Variables|Default|GetHmRec))
     (Widget|SetVisibility ({VCP}JLeer) "HitTestInvisible")
     (Widget|SetVisibility ({VCP}JDaten) "Collapsed")
-    (Widget|SetVisibility ({VCP}KnopfStart) "Collapsed")
+    {GESPERRT(VCP, "KnopfStart")}
     (else
       (bind rec (Variables|Default|GetHmRec))
       (bind regel {ganz(FELD("rec", 4))})
@@ -49,7 +50,7 @@ CP_DETAIL = f"""(fn HmDetail ()
       (bind bleibt ({BFL}Kuerzen :Liste {FELD("bt", 0)}))
       (Widget|SetVisibility ({VCP}JLeer) "Collapsed")
       (Widget|SetVisibility ({VCP}JDaten) "SelfHitTestInvisible")
-      (Widget|SetVisibility ({VCP}KnopfStart) "Visible")
+      {FREI(VCP, "KnopfStart")}
       (Widget|SetText(Text) ({VCP}JName) {AUS(FELD("rec", 0))})
       (if (Utilities|String|EqualExactly(String) {FELD("rec", 5)} "i")
         (Widget|SetText(Text) ({VCP}JZeile) {FMT("hm.c.row_inv", FELD("rec", 1), FELD("rec", 2), FELD("rec", 3))})
@@ -108,6 +109,17 @@ CP_GEHE = f"""(fn HmGehe ()
       {_durch("lw", _BEI.format(rec=_rec("r")))}
       {_durch("le", _BEI.format(rec=_rec("r")))})))"""
 
+_GLEICH = "(if (Utilities|String|EqualExactly(String) {rec} (Variables|Default|GetHmRec)) (Variables|Default|SetHmGef true))"
+CP_PRUEFE = f"""(fn HmPruefeWahl ()
+  ; die gewählte Welt muss noch in einer der Listen stehen (die Suche baut sie neu), sonst gilt nichts als gewählt
+  (Variables|Default|SetHmGef false)
+  (bind lw ({VCP}Welten))
+  (bind le ({VCP}Einladungen))
+  {_durch("lw", _GLEICH.format(rec=_rec("r")))}
+  {_durch("le", _GLEICH.format(rec=_rec("r")))}
+  (if (not (Variables|Default|GetHmGef))
+    (Variables|Default|SetHmRec "")))"""
+
 CP_NEIN = f"""(fn HmNein ()
   (Widget|SetVisibility ({VCP}Rueckfrage) "Collapsed"))"""
 
@@ -163,11 +175,12 @@ CP_MAUS = f"""(fn OnMouseButtonDown (MyGeometry MouseEvent)
               (CallFunction|HmWaehle)))))
       {H})))"""
 
-CP_FN = {"HmWaehle": ([], CP_WAEHLE), "HmZustaende": ([], CP_ZUSTAENDE), "HmTestWahl": ([("Satz", "string")], CP_TESTWAHL), "HmDetail": ([], CP_DETAIL), "HmBeitreten": ([], CP_BEITRETEN), "HmGehe": ([], CP_GEHE), "HmNein": ([], CP_NEIN),
+CP_FN = {"HmPruefeWahl": ([], CP_PRUEFE), "HmWaehle": ([], CP_WAEHLE), "HmZustaende": ([], CP_ZUSTAENDE), "HmTestWahl": ([("Satz", "string")], CP_TESTWAHL), "HmDetail": ([], CP_DETAIL), "HmBeitreten": ([], CP_BEITRETEN), "HmGehe": ([], CP_GEHE), "HmNein": ([], CP_NEIN),
          "HmTest": ([("S", "string")], CP_TEST)}
 
 if ABSCHNITT_HM == "coop_logik":
     b = unreal.load_asset(P_CP)
+    bt_dsl.ensure_vars(b, [("HmGef", "bool", {})])
     for name, (params, code) in CP_FN.items():
         bt_dsl.ensure_fn(b, name, params)
     BT.compile_blueprint(b, True)

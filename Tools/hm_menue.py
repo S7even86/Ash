@@ -293,13 +293,13 @@ W_DETAIL = f"""(fn HmDetail ()
   (if (== n 0)
     (Widget|SetVisibility ({VWR}Leer) "HitTestInvisible")
     (Widget|SetVisibility ({VWR}DetailDaten) "Hidden")
-    (Widget|SetVisibility ({VWR}KnopfEnter) "Collapsed")
+    {GESPERRT(VWR, "KnopfEnter")}
     (Widget|SetVisibility ({VWR}KnopfSicherungen) "Collapsed")
     (Widget|SetVisibility ({VWR}KnopfEinst) "Collapsed")
     (else
       (Widget|SetVisibility ({VWR}Leer) "Collapsed")
       (Widget|SetVisibility ({VWR}DetailDaten) "SelfHitTestInvisible")
-      (Widget|SetVisibility ({VWR}KnopfEnter) "Visible")
+      {FREI(VWR, "KnopfEnter")}
       (Widget|SetVisibility ({VWR}KnopfSicherungen) "Visible")
       (Widget|SetVisibility ({VWR}KnopfEinst) "Visible")
       (bind rec (Utilities|Array|Get(acopy) (Variables|Default|GetRecs) (Variables|Default|GetAuswahl)))

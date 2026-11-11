@@ -20,11 +20,11 @@ BK_DETAIL = f"""(fn HmDetail ()
   (if (== n 0)
     (Widget|SetVisibility ({VBK}Leer) "HitTestInvisible")
     (Widget|SetVisibility ({VBK}DetailDaten) "Hidden")
-    (Widget|SetVisibility ({VBK}KnopfRestore) "Collapsed")
+    {GESPERRT(VBK, "KnopfRestore")}
     (else
       (Widget|SetVisibility ({VBK}Leer) "Collapsed")
       (Widget|SetVisibility ({VBK}DetailDaten) "SelfHitTestInvisible")
-      (Widget|SetVisibility ({VBK}KnopfRestore) "Visible")
+      {FREI(VBK, "KnopfRestore")}
       (bind rec (Utilities|Array|Get(acopy) (Variables|Default|GetRecs) (Variables|Default|GetAuswahl)))
       (Widget|SetText(Text) ({VBK}DName) {AUS(FELD("rec", 1))})
       (Widget|SetText(Text) ({VBK}DZeile) {FMT("hm.b.line", FELD("rec", 2), FELD("rec", 3), FELD("rec", 4))})

@@ -2612,3 +2612,4 @@ hm.c.pick,Pick a world on the left to see what comes with you.,"Wähle links ein
 hm.c.stays_none,Nothing stays behind,Nichts bleibt zurück
 hm.c.stays_label,Stays behind,Bleibt zurück
 hm.c.bring_none,Nothing,Nichts
+hm.nw.name_desc,Shown in your world list and to everyone who joins.,"Steht in deiner Weltliste und bei allen, die beitreten."

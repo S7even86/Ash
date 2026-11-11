@@ -37,12 +37,10 @@ NW_FN = {
   (Widget|SetText(Text) ({VN}Z2Wert) {opt_text(WER_K, WGET)})
   (if (Utilities|String|IsEmpty (Variables|Default|GetFehler))
     (Widget|SetVisibility ({VN}Grund) "Collapsed")
-    (Widget|SetIsEnabled ({VN}KnopfAnlegen) true)
-    (Widget|SetRenderOpacity ({VN}KnopfAnlegen) 1.0)
+    {FREI(VN, "KnopfAnlegen")}
     (else
       (Widget|SetVisibility ({VN}Grund) "HitTestInvisible")
-      (Widget|SetIsEnabled ({VN}KnopfAnlegen) false)
-      (Widget|SetRenderOpacity ({VN}KnopfAnlegen) 0.4)
+      {GESPERRT(VN, "KnopfAnlegen")}
       (if (Utilities|String|EqualExactly(String) (Variables|Default|GetFehler) "D")
         (Widget|SetText(Text) ({VN}Grund) {FMT("hm.nw.err_dup")})
         (else
@@ -52,11 +50,8 @@ NW_FN = {
   (bind a (Variables|Default|GetAuswahl))
   (if (== a 0)
     {NW_TITEL(FMT("hm.nw.name"))}
-    (if (Utilities|String|IsEmpty {NW_NAME})
-      (Widget|SetText(Text) ({VN}DGross) {FMT("hm.nw.hint")})
-      (else
-        (Widget|SetText(Text) ({VN}DGross) (Widget|GetText(TextBox) ({VN}Eingabe)))))
-    (Widget|SetText(Text) ({VN}DText) {FMT("hm.nw.hint")})
+    (Widget|SetText(Text) ({VN}DGross) {FMT("hm.nw.name")})
+    (Widget|SetText(Text) ({VN}DText) {FMT("hm.nw.name_desc")})
     (Widget|SetVisibility ({VN}DAnders) "Collapsed")
     (Widget|SetVisibility ({VN}WAZeile) "Collapsed")
     (Widget|SetVisibility ({VN}WBZeile) "Collapsed")
@@ -209,7 +204,7 @@ NW_EG = f"""(event Custom|KlickAnlegen
 if ABSCHNITT_HM == "neuewelt_logik":
     b = unreal.load_asset(P_NW)
     for gn_alt in ("EventGraph", "OnKeyDown", "OnMouseButtonDown", "HmErkunden"):
-        if gn_alt in bt_dsl.graphs(b):
+        if gn_alt in bt_dsl.graphs(b) and (not ARG_HM or gn_alt == "HmErkunden"):
             if gn_alt == "HmErkunden":
                 BT.remove_function_graph(b, gn_alt)
             else:
