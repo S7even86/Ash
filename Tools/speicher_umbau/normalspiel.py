@@ -58,6 +58,11 @@ def takt(dt):
         cdo.set_editor_property("AshCharakterDateiAn", False, unreal.PropertyAccessChangeNotifyMode.NEVER)
 h = unreal.register_slate_post_tick_callback(takt)
 cdo.set_editor_property("AshCharakterDateiAn", MODUS == "an", unreal.PropertyAccessChangeNotifyMode.NEVER)
-les.load_level("/Game/Ash/World/Maps/L_AshTests")
+# Karten-Regel (S7even 11.11.): ungespeicherte Karte nie ueberladen; geladene Karte nicht neu laden
+_d = [str(x) for x in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
+if _d:
+    raise RuntimeError("PROBE FEHL: Karte ungespeichert %s, kein Kartenwechsel" % _d)
+if unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_path_name().split(".")[0] != "/Game/Ash/World/Maps/L_AshTests":
+    les.load_level("/Game/Ash/World/Maps/L_AshTests")
 les.editor_request_begin_play()
 print("PROBE gestartet", MODUS)
