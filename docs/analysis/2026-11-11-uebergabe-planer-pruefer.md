@@ -65,6 +65,8 @@ Danach offen:
 - Handtest als Artifact-Seite mit Urteils-Knöpfen, dann Handtest durch S7even, dann Schalter an.
 - Löschliste freigeben lassen (97 Testordner `H:/ASH/Saved/SaveGames_*`, Probe-Skripte, Temp-DSL, Test-Helfer, alte Kulisse am alten Lager-Ort). Nichts ohne Ja löschen.
 
+Nachtrag alter Überwacher-Chat, 12.11. nachts (letzter Eintrag): Fertig und am Bild geprüft: „Invite a friend“ nur an freien Plätzen (H:\ASH `d420636`), Editor-Platz über Anzeigenamen gefunden (im gepackten Spiel nur Rückfall auf Objektnamen, besser Tags). ACHTUNG: Ein Sonnet-Helfer des alten Chats arbeitet noch im Editor (Charaktername über die replizierte Variable `PlayerName` der `BPC_PlayerComponent` statt `GetPlayerName`; Testkarte `L_AshTests` mit Fenster-Prüfung; Anzeige „Eyes Brown“ im Aussehen-Fenster). Bis sein Stand in der Kurz-Übergabe steht, keinen zweiten Bauer in den Editor. Sein Ergebnis ist ungeprüft. Offen für S7even: zwei „Invite a friend“-Kästchen überlappen rechts (Plätze stehen von der Kamera aus hintereinander).
+
 ## Offene Fragen an S7even (eine pro Runde)
 - Bewegungs-Mischung (GASP 5.8 + Action Adventure Movement + Ash-Kampf): „passt“?
 - Fünf Fragen im Entwurf `docs/superpowers/specs/2026-11-11-schaden-umps-design.md`.
