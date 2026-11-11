@@ -111,6 +111,7 @@ Das Hauptmenü bekommt die Struktur Continue · Worlds · Join Co-op · Characte
 ### Aufgabe 6: Join Co-op
 - [ ] **Schritt 1:** In `WBP_AshWorldRow` rechts die Reise-Regel der Welt als Marke (Zusatzinfo-Größe, golden bei „Everything“ und „World characters only“). Die Regel kommt aus den Sitzungs-Einstellungen, die der Host beim Start setzt.
 - [ ] **Schritt 2:** In `WBP_AshCoop` das rechte Fenster „Join“: Name groß, Zeile darunter, drei Wertzeilen („Guests may bring“, „You bring“, „Stays in <Welt>“). Bei der strengen Regel stattdessen ein Satz „You start with a new character in this world.“ oder „Your character in this world: Level N“.
+- [ ] **Schritt 2a: Warnung (S7even 11.11., wichtig).** Bleiben Vorräte zurück, öffnet „Join as <Charakter>“ zuerst die Rückfrage (`FrageRahmen`): „<Liste> will not come with you. They stay in <Welt>. Store them in a chest first if you want them safe.“ mit „Join anyway“ und „Back“. Die Liste nennt die Gegenstände mit Menge, bei mehr als vier Arten die ersten vier und „and N more“. Text über `ST_AshUI` mit deutscher Fassung.
 - [ ] **Schritt 3:** Hauptknopf „Join as <Charakter>“. Der Teil „Eröffnen“ der Koop-Seite entfällt, weil Worlds ihn ersetzt: ausblenden, nicht löschen.
 - [ ] **Schritt 4:** Größen-Regel auf die Zeilen der Koop-Seite. `WBP_AshCoop` in `Mitte169`, falls noch nicht.
 - [ ] **Prüfung:** `hm_pruefung.py coop`: Bild bei 1280 und 1920. Zwei Spieler im Editor-Play: Die Zeile der Host-Welt zeigt dessen Regel. Bei der strengen Regel steht rechts der Ersatz-Satz. Ohne Freund online steht der Leer-Satz.

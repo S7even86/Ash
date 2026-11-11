@@ -76,7 +76,7 @@ Alle Punkte sind von S7even beantwortet.
 - Jeder Charakter hat einen frei wählbaren Namen, vorbelegt mit dem Steam-Namen.
 - Delete gibt es, mit Rückfrage. Die Datei wird beiseitegelegt (`CHAR_<Id>_DELETED`), nicht gelöscht.
 - Die Reise-Regel einer Welt ist später änderbar, ebenso „Who may join“ (S7even wählt „jederzeit änderbar“, abweichend vom Vorschlag). Beides in den Welt-Einstellungen. Bekannte Folge: Ein Host kann die Regel kurz lockern, um Sachen hereinzuholen.
-- Vor dem Beitritt kommt eine Rückfrage, wenn etwas zurückbleibt („20 Wood, 6 Bread stay in Ashen Vale. Join?“). Bleibt nichts zurück, kommt keine.
+- **Warnung vor dem Beitritt (S7even 11.11., „wichtig“):** Bleibt etwas zurück, kommt eine Rückfrage, die klar sagt, dass die Ressourcen nicht mitkommen, und rät, sie vorher abzulegen: „20 Wood and 6 Bread will not come with you. They stay in Ashen Vale. Store them in a chest first if you want them safe.“ Knöpfe „Join anyway“ und „Back“. Bleibt nichts zurück, kommt keine Rückfrage. Dieselbe Warnung steht als Zusatzinfo rechts im Fenster. Zur Technik: Die Vorräte werden nicht gelöscht, sie bleiben im Rucksack des Charakters in jener Welt; für den Spieler sind sie aber weg, solange er woanders spielt.
 - Vorgewählt ist beim Anlegen einer Welt immer die mittlere Regel „Ausrüstung und Können“ (S7even 11.11.: „nimm 2“).
 - Sicherungen holen immer Welt und Charakter zusammen zurück. „World only“ entfällt (S7even 11.11., ändert die Entscheidung vom 10.11.), damit nichts verdoppelt wird.
 - Lager nur bei offener Welt.
