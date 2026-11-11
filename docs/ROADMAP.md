@@ -39,7 +39,7 @@ Begründungen, Abhängigkeiten, Aufwand: [Entwurf Roadmap spielbar](superpowers/
 |---|---|---|
 | U4b Menüs | gebaut (09.11., Prüfung 52/52); **Handtest offen** (22 Punkte) | [Bericht](analysis/2026-11-08-u4b-bericht.md) |
 | U5 Figur (MetaHuman) | läuft seit 09.11.; Überwacher-Chat am 11.11. beendet. Abgenommen: Ich-Sicht, Creator-Kern, Aussehen speichern/laden. Offen: übrige Kleidung, Koop-Haare, Mängelliste, Handtest | [Abschluss](analysis/2026-11-11-u5-ueberwacher-abschluss.md), [Plan](superpowers/plans/2026-11-05-u5-figur.md) |
-| Speicher-Umbau | Charakter und Welt getrennt speichern; Bau-Chat bei Aufgabe 3 (Einparken) | [Entwurf](superpowers/specs/2026-11-10-charakter-welt-trennung-design.md), [Plan](superpowers/plans/2026-11-10-speicher-umbau.md) |
+| Speicher-Umbau und Hauptmenü | Charakter und Welt getrennt speichern: Aufgaben 1 bis 9 und Texte gebaut (11.11.), offen: Fehler im Normalspiel (Spieler lädt nicht), Einschalten, Handtest. Hauptmenü „nach Absicht“: Band, Worlds, New World, Backups, Join Co-op gebaut (11.11.), offen: Characters, Lager, Editor-Platz, Anschluss an den Speicher ([Plan Hauptmenü](superpowers/plans/2026-11-10-hauptmenue-umbau.md), [Plan Anschluss](superpowers/plans/2026-11-11-menue-speicher-anschluss.md)) | [Entwurf](superpowers/specs/2026-11-10-charakter-welt-trennung-design.md), [Plan](superpowers/plans/2026-11-10-speicher-umbau.md) |
 
 Zum Speicher-Umbau: mehrere Charaktere je Spieler, erst Charakter, dann Welt; Welt auf Host oder später Server; Quests getrennt in Welt und persönlich; 10 Sicherungen je Welt und Charakter (Vorbild Enshrouded). Betrifft Charakterwahl, Weltwahl und das UMPS-Speichern. Reihenfolge entschieden: MetaHuman, Charakter-Editor, Speicher-Umbau, Hauptmenü.
 
