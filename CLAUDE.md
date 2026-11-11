@@ -36,6 +36,7 @@ Ash: Koop-Survival-RPG, Unreal Engine 5.8, Branch `phase0-fundament`. Wo welche 
 ## Nachtbetrieb (23–8 Uhr, S7even 09.11.)
 - Nachts wird durchgearbeitet. Kein Arbeitsgang endet mit einer Frage oder einem Warten auf S7even.
 - Fragen nicht stellen: nach Vorlage oder vorsichtigstem Weg entscheiden, weiterarbeiten, Frage in `docs/STAND.md` unter „Fragen für morgens“ eintragen. Löschen, Pushen, PR und Ausgaben bleiben gesperrt, bis S7even ja sagt; dann an der nächsten Aufgabe weiter.
+- Jede Frage unter „Fragen für morgens“ endet mit `[Chat: <Wert von $CLAUDE_CODE_HOST_SESSION_ID>]` (in Bash `echo $CLAUDE_CODE_HOST_SESSION_ID`). S7even beantwortet sie auf der [Morgen-Seite](https://claude.ai/artifact/SU93kG7wec45xoyLthXAgH), die Antwort kommt als Nachricht in diesen Chat.
 - Editor abgestürzt oder hängt: `Tools/nachtwache_editor.ps1` starten, warten, bis er antwortet, weitermachen. Vorher Fenster mit der 3D-Figur (Rucksack, Feuer) schließen, bevor ein Werkzeug darauf zugreift.
 - Ist ein Chat zu lang, schreibt er die Übergabe, und der Überwacher startet den neuen Chat nachts selbst (`start_session`). Ausnahme von der Regel „S7even startet neue Chats selbst“, nur nachts.
 - Die geplante Aufgabe „Nachtwache“ weckt alle 20 Minuten stillstehende Chats und prüft den Editor. Wer geweckt wird, macht ohne Rückfrage weiter.
