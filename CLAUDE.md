@@ -51,7 +51,7 @@ Ash: Koop-Survival-RPG, Unreal Engine 5.8, Branch `phase0-fundament`. Wo welche 
 - Stil wie Crimson Desert: wuchtiger Kampf, glaubwürdige Welt, filmisch, wenig UI. Gemeint ist der Stil, nicht der Umfang.
 - Gegner und NPCs erscheinen nur in Spielernähe und verschwinden, wenn die Spieler weit weg sind.
 - Assets von Fab oder der Festplatte dürfen ohne Kaufnachweis genutzt werden. Die Herkunft trotzdem in `docs/reference/lager-lizenzen.md` eintragen.
-- ESRPG-Fragen: zuerst `docs/reference/esrpg-lehren.md`, dann `esrpg-intern.md`, erst danach die Blueprints. Die Doku nie wörtlich zitieren.
+- ESRPG-Fragen: zuerst `docs/reference/esrpg-lehren.md`, dann die Blueprints (die übrige ESRPG-Doku ist gelöscht).
 - Anleitungen, wo man was einstellt, gehören laufend in `docs/anleitungen/editor-einstellungen.md`.
 
 Weitere Einzelheiten und Vorfälle stehen in den Gedächtnisdateien `feedback-*.md`.
