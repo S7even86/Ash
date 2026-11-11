@@ -26,6 +26,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 - **`ROADMAP.md` – Ziel, Kapitel-Reihenfolge mit Stand, Phasen bis zum Slice und danach**
 - `superpowers/specs/2026-11-11-schutz-hooks-design.md` – Ash-Wache: Schutz-Hooks und Editorsperre (Entwurf; Teilprojekt 1 von 6 der App-Anpassung), Plan `superpowers/plans/2026-11-11-schutz-hooks.md`, Skript `Tools/hooks/ash_wache.py`, Selbsttest `Tools/hooks/test_ash_wache.py`
 - `superpowers/specs/2026-11-11-ash-band-design.md` – Ash-Band über dem Eingabefeld (Editor, Play, Sperre, Wache, Abo; Teilprojekt 2), Plan `superpowers/plans/2026-11-11-ash-band.md`, Mod `Tools/mods/ash-band/`, Plugin-Quelle `Tools/mods/.claude-plugin/marketplace.json`, Lesemodus `ash_wache.py --zustand`
+- `superpowers/specs/2026-11-11-ash-leiste-design.md` – Ash-Seitenleiste (Log, Wache, Offen, Bilder; Teilprojekt 3), Plan `superpowers/plans/2026-11-11-ash-leiste.md`, Lesewerkzeug `Tools/hooks/ash_leiste.py`, Vorschaubilder `Tools/hooks/ash_vorschau.ps1`, Zwischenstand und Vorschauen in `H:/ASH/Saved/ash_leiste/`
 - `superpowers/specs/2026-11-05-roadmap-spielbar-umps-design.md` – Weg zum spielbaren Stand auf UMPS (Meilensteine M0–M2, Abhängigkeiten, Wege mit Für und Wider)
 - `anleitungen/editor-einstellungen.md` – Editor-Anleitung (groß, über die §-Nummern lesen)
 - `reference/lager-lizenzen.md` – Herkunft und Lizenz jedes übernommenen Pakets
