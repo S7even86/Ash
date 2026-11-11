@@ -55,6 +55,7 @@ Altes Ash (`G:\Game`, ESRPG-Gerüst) bleibt bis M2 der Rückfall, dort wird nich
 Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage hier ein: Datum, Chat, Frage, gewählter Weg (CLAUDE.md „Nachtbetrieb“). Morgens beantwortet S7even die Fragen auf der [Morgen-Seite](https://claude.ai/artifact/SU93kG7wec45xoyLthXAgH), dann kommen sie mit Antwort ins [Archiv](archiv/fragen-antworten.md). Erledigte Meldungen und Nachträge der Nächte vom 09. bis 11.11. stehen im [Archiv](archiv/stand-fertig.md) unter „Aus STAND übernommen (11.11.2026, Straffung)“.
 
 **Allgemein**
+- Roadmap (11.11., Aufräum-Chat): Bekommt jedes kleine Kapitel einen eigenen Handtest oder eine Gruppe einen gemeinsamen? Vorläufig: Regel 0010 gilt, je Kapitel ein Handtest. [Chat: local_53e15ca3-089d-4eb7-b102-21f6cd7f3f3b]
 
 **U5 Figur (Nacht 09./10.11., Überwacher U5), je mit vorläufigem Weg**
 - 20 Ash-Kleidungsstücke ohne MetaHuman-Modell (Liste im U5-Plan unter u5): auf das nächste Ash-Set zeigen? Vorläufig ja.
