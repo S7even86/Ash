@@ -93,3 +93,7 @@ Keine.
 **STOPP:** Beim Play-Lauf zur Prüfung von (e) (17:31 UTC) hängt der Editor (`Responding=False`, Log endet nach „StartPIE floating: ok“, CrashReportClientEditor läuft, kein Absturzordner, nach über 10 Minuten unverändert). Vorherige Läufe am selben Tag liefen. Ursache unbekannt (Lager-Änderung oder Grafik wie am Vormittag 15:56). Nicht umgangen, Editor nicht beendet. Wer weitermacht: Editor prüfen/neu starten (nachts `Tools/nachtwache_editor.ps1`), dann `aus_lager` mit `lager_5_eintraege`-Lauf prüfen, sonst `WBP_AshLager.uasset` per `git diff`/Rückgriff auf HEAD verwerfen. `ash_pie.lock` ist entfernt, Spielstände per Prüfsumme zurück.
 **Warnung:** Ohne `BP_AshEditorFigur` (8a, b, d) führt nach (e) kein Weg mehr zum Aussehen-Fenster.
 **Nicht begonnen:** Aufgabe 9, Anschluss-Plan (Menü-Teil), Aufgabe 10.
+
+
+## Nachtrag 6 (11.11. abends, Bau-Chat 5)
+**Punkt 2 fertig:** Editor lief wieder (Start 17:46 UTC). Lager-Band auf sechs Einträge, Appearance sichtbar (neuer Abschnitt `hm_menue.py aus_lager6` in `hm_aussehen.py`, kehrt `aus_lager` um). Play-Lauf lief ohne Hänger, Prüfsummen 0, Bild `lager_5_eintraege_1920.png` (sechs Einträge, Appearance gewählt). Der frühere Hänger war also nicht reproduzierbar (Ursache weiter unbekannt). H:\ASH: Commit „Lager-Band wieder sechs Einträge“.

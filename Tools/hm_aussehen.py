@@ -129,3 +129,53 @@ if ABSCHNITT_HM == "aus_lager":   # (e) Eintrag Appearance im Lager-Band ausblen
         raise RuntimeError(f"{TAG}: Kompilierfehler {fehler} – NICHT gespeichert")
     meine.append(bp)
     speichern()
+
+
+if ABSCHNITT_HM == "aus_lager6":   # Lager-Band wieder auf sechs Einträge mit sichtbarem Appearance (Überwacher 11.11.: bleibt sichtbar, bis die Editor-Figur frei ist); wie u5_u6_05b, plus L5 sichtbar
+    PICK_C = "/Game/Ash/UI/Lobby/WBP_AshCharacterPick.WBP_AshCharacterPick_C"
+    bp = P_LAGER
+    b = unreal.load_asset(bp)
+    l4, l5 = w_(bp, "L4"), w_(bp, "L5")
+    l4.set_editor_property("Label", unreal.TextLibrary.text_from_string_table("/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI", "fig.appearance"))
+    l4.set_editor_property("TasteZeichen", unreal.Text(""))
+    l5.set_editor_property("Label", unreal.Text("Back"))
+    l5.set_editor_property("TasteZeichen", unreal.Text(""))
+    slot(l4, pad=(0, 0, 0, 8), h="LEFT")
+    slot(l5, pad=(0, 0, 0, 30), h="LEFT")
+    vis(l5, "VISIBLE")
+    zeigen = L_ZEIGEN.replace("(range 5)", "(range 6)")
+    schritt = L_SCHRITT.replace("(select (< roh 0) 4 (select (> roh 4) 0 roh))", "(select (< roh 0) 5 (select (> roh 5) 0 roh))") \
+                       .replace("(select (< roh2 0) 4 (select (> roh2 4) 0 roh2))", "(select (< roh2 0) 5 (select (> roh2 5) 0 roh2))")
+    assert "5 (select (> roh 5)" in schritt and "5 (select (> roh2 5)" in schritt
+    alt4 = """    (:4
+      (if (Variables|Default|GetIstHost)
+        (Widget|RemovefromParent self)"""
+    assert alt4 in L_BEST
+    best = L_BEST.replace(alt4, f"""    (:4
+      (bind w (UserInterface|CreateWidget "{PICK_C}" (Widget|GetOwningPlayer)))
+      (bind sl (Widget|AddChildtoOverlay (Class|WLobbyMenu|GetSecondaryMenu :self (Variables|Default|GetLobby)) w))
+      (Layout|OverlaySlot|SetHorizontalAlignment sl "HAlign_Fill")
+      (Layout|OverlaySlot|SetVerticalAlignment sl "VAlign_Fill"))
+    (:5
+      (if (Variables|Default|GetIstHost)
+        (Widget|RemovefromParent self)""")
+    key = L_KEY.replace("(:Back (Variables|Default|SetAuswahl 4) (CallFunction|Bestaetigen)", "(:Back (Variables|Default|SetAuswahl 5) (CallFunction|Bestaetigen)")
+    assert "SetAuswahl 5" in key
+    eg_code = L_EG.replace("(range 5)", "(range 6)")
+    for de, en in (("nur der Host", "host only"), ("noch nicht bereit", "not ready yet"), ("du bist bereit", "you are ready"),
+                   ("Lager des Gastgebers", "Host's camp"), ("Eigene Welt", "Own world"), ("Aufbruch in ", "Setting out in ")):
+        eg_code = eg_code.replace(f'"{de}"', f'"{en}"')
+    assert eg_code.count("(range 6)") == 2
+    leeren(BT.get_graph(b, "EventGraph"))
+    for gn, code in (("Zeigen", zeigen), ("Schritt", schritt), ("Bestaetigen", best), ("OnKeyDown", key)):
+        schreiben(graph_neu(b, gn, []), code)
+    BT.compile_blueprint(b, True)
+    schreiben(BT.get_graph(b, "EventGraph"), eg_code)
+    print(TAG, kompilieren(bp))
+    _, n0 = bt_dsl.compile_errors(b.get_name())
+    BT.compile_blueprint(b, True)
+    fehler, _ = bt_dsl.compile_errors(b.get_name(), n0)
+    if fehler:
+        raise RuntimeError(f"{TAG}: Kompilierfehler {fehler} – NICHT gespeichert")
+    meine.append(bp)
+    speichern()
