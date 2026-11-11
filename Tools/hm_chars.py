@@ -83,6 +83,10 @@ def _wert(widget, i):   # Wertzeile: Feld i des Satzes oder Strich
             f"        (else\n          (Widget|SetText(Text) ({VCH}{widget}) {AUS(FELD('rec', i))})))")
 
 
+def _DIMM(btn):   # Appearance und New Character öffnen das Aussehen-Fenster erst, wenn die Editor-Figur freigegeben ist: sichtbar, aber gedimmt und gesperrt
+    return (f'(Widget|SetVisibility ({VCH}{btn}) "Visible")' + chr(10) + f'      (Widget|SetIsEnabled ({VCH}{btn}) false)' + chr(10) + f'      (Widget|SetRenderOpacity ({VCH}{btn}) 0.5)')
+
+
 CH_DETAIL = f"""(fn HmDetail ()
   (bind n (Utilities|Array|Length (Variables|Default|GetRecs)))
   (if (== n 0)
@@ -91,13 +95,14 @@ CH_DETAIL = f"""(fn HmDetail ()
     {GESPERRT(VCH, "KnopfWaehlen")}
     (Widget|SetVisibility ({VCH}KnopfLoeschen) "Collapsed")
     (Widget|SetVisibility ({VCH}KnopfAussehen) "Collapsed")
-    (Widget|SetVisibility ({VCH}KnopfNeu) "Visible")
+    {_DIMM("KnopfNeu")}
     (else
       (Widget|SetVisibility ({VCH}Leer) "Collapsed")
       (Widget|SetVisibility ({VCH}DetailDaten) "SelfHitTestInvisible")
       {FREI(VCH, "KnopfWaehlen")}
       (Widget|SetVisibility ({VCH}KnopfLoeschen) "Visible")
-      (Widget|SetVisibility ({VCH}KnopfAussehen) "Visible")
+      {_DIMM("KnopfAussehen")}
+      {_DIMM("KnopfNeu")}
       (bind rec (Utilities|Array|Get(acopy) (Variables|Default|GetRecs) (Variables|Default|GetAuswahl)))
       (Widget|SetText(Text) ({VCH}DName) {AUS(FELD("rec", 1))})
       (if (Utilities|String|IsEmpty {FELD("rec", 3)})
@@ -112,8 +117,14 @@ _OPT_LOK = "(Class|BPIGameInstance|BPIGameInstanceGetLocalSaveObject(Message) (G
 _REC_ECHT = JOIN(["(Utilities|String|ToString(Text) k)", "(Utilities|String|ToString(Text) nm)", "lvl", '""', '""', '""', '""'])
 _REC_OHNE = JOIN(["(Utilities|String|ToString(Text) k)", "(Utilities|String|ToString(Text) nm)", '"1"', '""', '""', '""', '""'])
 _PLATZ = f'(Utilities|String|Append "CHAR_" (Utilities|String|Append (Utilities|String|ToString(Text) k) (select {PACKED} "" "_Host")))'
+def _rec_ech(welt):
+    return JOIN(["(Utilities|String|ToString(Text) k)", "(Utilities|String|ToString(Text) nm)", "(Utilities|String|ToString(Integer) lvl)", STD, welt, '""', '""'])
+
+
+STD = '(select (> sz 0.0) (Utilities|String|ToString(Integer) (Math|Float|Truncate (/ sz 3600.0))) "")'
 CH_ECHT = f"""(fn HmEcht ()
   ; echte Charaktere: Namen aus AshCharacters der Optionen-Datei, Stufe aus der Charakter-Datei (Platzname wie AC_AshCharakterClient.CharakterPlatzName)
+  (bind saves {GETSAVES_HM})
   (bind lok (SaveGame|LoadGamefromSlot :SlotName "{OPT_SLOT}" :UserIndex 0))
   (Utilities|Casting|CastToSAV_Options :Object lok
     (:then
@@ -124,7 +135,14 @@ CH_ECHT = f"""(fn HmEcht ()
         (Utilities|Casting|CastToSAV_AshCharacter :Object cf
           (:then
             (bind (inv arm lvl) (Utilities|Struct|BreakSPlayerSave (Class|SAVAshCharacter|GetPlayerData :self _assav_ash_character)))
-            (Utilities|Array|Add (Variables|Default|GetRecs) {_REC_ECHT.replace("lvl", "(Utilities|String|ToString(Integer) lvl)")}))
+            (bind sz (Class|SAVAshCharacter|GetSpielzeit :self _assav_ash_character))
+            (bind lws (Utilities|String|ToString(Text) (Class|SAVAshCharacter|GetLetzteWelt :self _assav_ash_character)))
+            (bind (d2 gef2) (Utilities|Map|Find saves lws))
+            (if gef2
+              (bind (sn2 lp2 ct2 lv2) (Utilities|Struct|BreakSSaveSelectorData d2))
+              (Utilities|Array|Add (Variables|Default|GetRecs) {_rec_ech("(Utilities|String|ToString(Name) sn2)")})
+              (else
+                (Utilities|Array|Add (Variables|Default|GetRecs) {_rec_ech('""')}))))
           (:CastFailed
             (Utilities|Array|Add (Variables|Default|GetRecs) {_REC_OHNE})))))
     (:CastFailed)))"""
@@ -136,11 +154,15 @@ CH_DATEN = f"""(fn HmDaten ()
     (Variables|Default|SetRecs {SPLIT(f"({BFL}Charaktere)", "~")})))"""
 
 # Choose: aktueller Charakter in die Optionen (im Speicher und in die Datei), Hauptmenü zeigt Namen und Continue-Zeile neu, Seite schließt
+ACC_CH = "/Game/Ash/Core/Components/AC_AshCharakterClient.AC_AshCharakterClient_C"
 CH_AKTION = f"""(fn HmAktion ()
   (if (> (Utilities|Array|Length (Variables|Default|GetRecs)) 0)
     (bind rec (Utilities|Array|Get(acopy) (Variables|Default|GetRecs) (Variables|Default|GetAuswahl)))
     (Class|SAVOptions|SetAshCurrentCharacter :self {_OPT_LOK} :AshCurrentCharacter {AUS(FELD("rec", 0))})
     (Class|BPIGameInstance|BPIGameInstanceRequestLocalSave(Message) (Game|GetGameInstance))
+    (bind ac (Actor|GetComponentbyClass :self (Game|GetPlayerController 0) :ComponentClass "{ACC_CH}"))
+    (if (Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName ac) "None")
+      (Class|ACAshCharakterClient|AussehenHolen :self ac))
     (Class|WBPAshMainMenu|HmAktualisieren :self (Class|WLobbyMenu|GetAshMain :self (Variables|Default|GetLobby)))
     (Widget|RemovefromParent self)))"""
 CH_FRAGE = f"""(fn HmLoeschenFrage ()
@@ -185,6 +207,18 @@ CH_TESTOPT = f"""(fn HmTestOptionen (Id Name)
   (CallFunction|HmNeuLaden))"""
 
 
+CH_TESTCHAR = f"""(fn HmTestChar (Id Name Welt Sek)
+  ; nur für Prüfungen: Charakter-Datei mit Name, letzter Welt und Spielzeit schreiben (Platzname wie im Spiel)
+  (bind so (SaveGame|CreateSaveGameObject "/Game/Ash/Core/Save/SAV_AshCharacter.SAV_AshCharacter_C"))
+  (Utilities|Casting|CastToSAV_AshCharacter :Object so
+    (:then
+      (Class|SAVAshCharacter|SetCharacterName :self _assav_ash_character :CharacterName (Utilities|Text|ToText(String) Name))
+      (Class|SAVAshCharacter|SetLetzteWelt :self _assav_ash_character :LetzteWelt (Utilities|Text|ToText(String) Welt))
+      (Class|SAVAshCharacter|SetSpielzeit :self _assav_ash_character :Spielzeit Sek)
+      (SaveGame|SaveGametoSlot :SaveGameObject _assav_ash_character :SlotName (Utilities|String|Append "CHAR_" (Utilities|String|Append Id (select {PACKED} "" "_Host"))) :UserIndex 0))
+    (:CastFailed)))"""
+
+
 def ch_knoepfe():
     return {"KnopfWaehlen": ("KlickWaehlen", "(CallFunction|HmAktion)"), "KnopfZurueck": ("KlickZurueck", "(CallFunction|HmZurueck)"),
             "KnopfLoeschen": ("KlickLoeschen", "(CallFunction|HmLoeschenFrage)"), "KnopfAussehen": ("KlickAussehen", "(CallFunction|HmAussehen)"),
@@ -196,7 +230,8 @@ if ABSCHNITT_HM == "chars_logik":
     if not nur:
         print(TAG, "Zeile", zeilen_logik(P_CHROW, CH_ROW_SETZEN))
     extra = [("HmJa", [], CH_JA), ("HmEcht", [], CH_ECHT), ("HmLoeschen", [("Id", "string")], CH_LOESCHEN), ("HmLoeschenFrage", [], CH_FRAGE),
-             ("HmNeu", [], CH_NEU), ("HmAussehen", [], CH_AUSSEHEN), ("HmTestOptionen", [("Id", "string"), ("Name", "string")], CH_TESTOPT)]
+             ("HmNeu", [], CH_NEU), ("HmAussehen", [], CH_AUSSEHEN), ("HmTestOptionen", [("Id", "string"), ("Name", "string")], CH_TESTOPT),
+             ("HmTestChar", [("Id", "string"), ("Name", "string"), ("Welt", "string"), ("Sek", "float")], CH_TESTCHAR)]
     st_ = listen_logik(P_CH, CHROWC, "WBPAshCharacterRow", "", ch_knoepfe(), extra, CH_AKTION, "(Widget|RemovefromParent self)", CH_DETAIL,
                        nur=nur, setzen="HmSetzen", daten_code=CH_DATEN)
     print(TAG, "Logik", st_)

@@ -139,7 +139,7 @@ def schritt(w, s):
             if f.endswith(".sav"):
                 o = unreal.GameplayStatics.load_game_from_slot(f[:-4], 0)
                 try:
-                    print(f"{TAG} slot {f[:-4]} Reise={o.get_editor_property('AshReiseStufe')} Klasse={o.get_class().get_name()}")
+                    print(f"{TAG} slot {f[:-4]} Reise={o.get_editor_property('AshReiseStufe')} Wer={o.get_editor_property('AshWerDarf')} Klasse={o.get_class().get_name()}")
                 except Exception as e:  # noqa: BLE001
                     print(f"{TAG} slot {f[:-4]} ? {str(e)[:60]}")
         return True
@@ -198,6 +198,17 @@ def schritt(w, s):
                     print(f"{TAG} rect {f} = {cdo.call_method('ScreenRect', (w, wd))}")
                 except Exception as e:  # noqa: BLE001
                     print(f"{TAG} rect {f} = ? {str(e)[:80]}")
+        return True
+    if op == "testchar":   # Charakter-Datei über HmTestChar der Seite Characters schreiben; Welt = erster Welt-Spielstand im Ordner: id, name, sek
+        d = "H:/ASH/Saved/SaveGames"
+        welten = [f[:-4] for f in sorted(os.listdir(d)) if f.startswith("SAVE_") and f.endswith(".sav") and f[:-4] not in ("SAVE_Customization", "SAVE_LocalData")]
+        ws = widgets(w, klasse(s["cls"]))
+        if not ws or not welten:
+            st["fehler"].append(f"testchar: Seite {bool(ws)} Welten {welten}")
+            return True
+        ws[0].call_method("HmTestChar", args=(s["id"], s["name"], welten[0], float(s["sek"])))
+        ws[0].call_method("HmTestOptionen", args=(s["id"], s["name"]))
+        print(f"{TAG} testchar {s['id']} {s['name']} Welt={welten[0]}")
         return True
     if op == "anzahl":   # Zahl der Widgets einer Klasse (und Sichtbarkeit des ersten): cls
         ws = widgets(w, klasse(s["cls"]))
