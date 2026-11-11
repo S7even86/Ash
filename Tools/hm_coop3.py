@@ -129,3 +129,44 @@ if ABSCHNITT_HM == "coop_texte":
     meine.append(P_CP)
     print(TAG, "Status", kompilieren(P_CP))
     speichern()
+
+
+# ---------- Anschluss-Plan Aufgabe 3: „Bleibt zurück“ aus der echten Charakter-Datei über BFL_AshReise.BleibtZurueck ----------
+BFL_PLATZ = ("BeitrittPlatzhalter", [("Regel", "int"), ("Satz", "string", "out")], """(fn BeitrittPlatzhalter (Regel)
+  ; ohne echten Charakter: Platzhalter wie bisher
+  (if (== Regel 1)
+    (return "20 Wood, 6 Bread;Ashen Vale")
+    (else
+      (return ";Ashen Vale"))))""")
+_PL = '(bind pl (CallFunction|BeitrittPlatzhalter :Regel Regel))\n      (return pl)'
+BFL_BEITRITT2 = ("Beitritt", [("Regel", "int"), ("Satz", "string", "out")], f"""(fn Beitritt (Regel)
+  ; Satz „Liste;Welt“: was bei dieser Reise-Regel im Beutel des gewählten Charakters zurückbleibt (BFL_AshReise) und die Welt, in der es liegt
+  (bind lok (SaveGame|LoadGamefromSlot :SlotName "SAVE_LocalData" :UserIndex 0))
+  (Utilities|Casting|CastToSAV_Options :Object lok
+    (:then
+      (bind cur (Utilities|String|ToString(Text) (Class|SAVOptions|GetAshCurrentCharacter :self _assav_options)))
+      (if (Utilities|String|IsEmpty cur)
+        {_PL}
+        (else
+          (bind cf (SaveGame|LoadGamefromSlot :SlotName (Utilities|String|Append "CHAR_" (Utilities|String|Append cur (select (Development|IsPackagedforDistribution) "" "_Host"))) :UserIndex 0))
+          (Utilities|Casting|CastToSAV_AshCharacter :Object cf
+            (:then
+              (bind liste (Class|BFLAshReise|BleibtZurueck :PlayerData (Class|SAVAshCharacter|GetPlayerData :self _assav_ash_character) :Stufe Regel))
+              (bind welt (Utilities|String|ToString(Text) (Class|SAVAshCharacter|GetLetzteWelt :self _assav_ash_character)))
+              (return (Utilities|String|Append (Utilities|String|JoinStringArray liste ", ") (Utilities|String|Append ";" (select (Utilities|String|IsEmpty welt) "—" welt)))))
+            (:CastFailed
+              {_PL})))))
+    (:CastFailed
+      {_PL})))""")
+
+if ABSCHNITT_HM == "anschl_beitritt":
+    b = bfl_holen()
+    for name, params, code in (BFL_PLATZ, BFL_BEITRITT2):
+        try:
+            bt_dsl.ensure_fn(b, name, params)
+            bt_dsl.write_fn(b, name, params, code)
+            print(TAG, "Funktion", name, "ok")
+        except Exception as e:  # noqa: BLE001
+            print(TAG, "FEHLER", name, str(e)[:1200])
+    print(TAG, "Status", kompilieren(P_BFLD))
+    speichern()
