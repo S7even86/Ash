@@ -14,6 +14,12 @@ Stand: 11.11.2026, 22:50. Für einen frischen Chat. Der alte Überwacher-Chat (1
 - Prüfen nur am Beleg: ein Bild je Punkt, `git log`, Prüfzahl. Keine langen Dateien in den Planer-Chat lesen.
 - Neue Chats lassen sich nur in einem von S7even ausgelösten Arbeitsgang starten; Helfer über das Agent-Werkzeug gehen immer.
 
+## Kontext klein halten (S7even 11.11.)
+- Der Chat wird bei etwa 40 % Füllstand zusammengefasst, spätestens bei 60 %. Über 60 % wird kein neuer Auftrag begonnen.
+- Damit dabei nichts verloren geht: Nach jedem Helfer-Bericht trägt der Planer den Stand in diese Datei ein (Abschnitt „Stand“), committet, und sagt S7even in einer Zeile, wenn Zusammenfassen dran ist. S7even löst es mit `/compact` aus (der Planer kann das nicht selbst und sieht den Füllstand nicht genau; S7even sieht ihn in der App).
+- Füllt sich der Chat zu schnell (zweimal Zusammenfassen innerhalb eines Kapitels), oder beginnt ein neues Kapitel: neuer Planer/Prüfer und neuer Bauer mit dieser Datei als Start. Ein Kapitel = ein Planer-Chat.
+- Helfer-Berichte kurz verlangen (höchstens 25 Zeilen), je Punkt ein Bild ansehen, keine langen Dateien in den Planer-Chat lesen.
+
 ## Wo was steht
 - Entwürfe: `docs/superpowers/specs/2026-11-10-charakter-welt-trennung-design.md`, `…/2026-11-10-hauptmenue-ablauf-design.md`
 - Pläne: `docs/superpowers/plans/2026-11-10-speicher-umbau.md`, `…/2026-11-10-hauptmenue-umbau.md`, `…/2026-11-11-menue-speicher-anschluss.md` (mit Löschliste)
