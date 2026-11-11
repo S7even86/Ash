@@ -59,6 +59,7 @@ Offen, nächster Bauer:
 6. Kameras und Marke am Editor-Platz werden über Objektnamen gefunden (`CameraActor_0`, `CameraActor_2`, `StaticMeshActor_15` in `Tools/hm_editor2.py`): bricht, wenn S7even sie in der Karte ersetzt. Besser über Tags finden.
 
 Danach offen:
+- Hals und Kopf des MetaHuman (S7even 12.11.): Sitz der Naht prüfen, vor allem in Bewegung (Stand, Gehen, Laufen, Drehen, Kopf-Blick, Ich-Sicht, Lager-/Editor-Figur). Beleg: Nahbilder vorn und seitlich aus Play während der Bewegung, mehrere Zeitpunkte. Erst nach dem laufenden Bauer.
 - „Carries“ mit Waffen (Halter-Daten haben keine Gegenstands-Kennung; anderer Weg nötig).
 - Welt eines Freundes gilt immer als nicht erreichbar (keine Sitzungssuche).
 - Zwei-Fenster-Test ohne Steam (Anschluss Aufgabe 6).
