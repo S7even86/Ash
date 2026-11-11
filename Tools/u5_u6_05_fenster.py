@@ -340,6 +340,7 @@ EG = f"""(event UserInterface|EventConstruct
     ({VD}SetCode (Class|ACAshFigur|GetAshFigurCode :self {AC})))
   (Widget|SetText(Text) ({VP}SpielerName) (Utilities|Text|ToText(String) (Class|BPLobbyPod|GetPlayerName :self {POD})))
   (CallFunction|FensterAnwenden)
+  (CallFunction|HmNameSetzen)   ; Hauptmenü Aufgabe 8: Namensfeld füllen (Funktion in hm_aussehen.py, vorher anlegen)
   (CallFunction|FensterReiter :Index 0)
   (CallFunction|FensterGesicht :An false)
   (CallFunction|FensterLager :An false)
