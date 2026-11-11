@@ -88,18 +88,7 @@
    "stand": "offen"
   }
  ],
- "entscheiden": [
-  {
-   "id": "2026-11-10-1415-1",
-   "text": "M0-Einträge unter „Läuft gerade“ (M0 Koop spielbar, M0 Prüfpunkte später, Koop über Steam)",
-   "grund": "Du hast „streichen“ mit der Notiz „später“ gewählt. Unklar: jetzt streichen oder erst später? Bis dahin bleiben sie in STAND."
-  },
-  {
-   "id": "2026-11-11-1400-1",
-   "text": "Gedächtnisdateien esrpg-abbau, esrpg-docs, esrpg-discord-tutorials, esrpg-community-wissen und die Zeile ESRPG im Gedächtnis-Index",
-   "grund": "Die ESRPG-Unterlagen sind gelöscht, die Lehren stehen in docs/reference/esrpg-lehren.md; die Gedächtnisdateien verweisen ins Leere. Löschen oder zu einem Verweis auf die Lehren-Datei kürzen?"
-  }
- ],
+ "entscheiden": [],
  "handtests": [
   {
    "name": "U4b Menüs (22 Punkte)",
@@ -132,6 +121,7 @@
   }
  ],
  "geaendert": [
+  "Antworten umgesetzt: M0-Punkte (M0 Koop spielbar, M0 Prüfpunkte, Koop über Steam) aus STAND gestrichen, Text im Archiv; Gedächtnisdateien zu ESRPG erledigt.",
   "ESRPG aufgeräumt: Unterlagen, fünf Skripte und Spike/ESRPG gelöscht, Erfahrungen und Fallen in docs/reference/esrpg-lehren.md gesichert; Gedächtnisdateien dazu gekürzt.",
   "Tools: 704 Skripte des alten Ash nach Tools/archiv-altes-ash verschoben, Verweise nachgezogen (Liste: docs/analysis/2026-11-11-tools-sortierung.md).",
   "docs: 157 überholte Berichte, Handtest-Listen und Prüfseiten (vor 04.11.) nach archiv/vor-umps verschoben; 41 ungenutzte Entwurfsbilder gelöscht (tests/bilder von 160 auf 95 MB), 6 Brushify-Tal-Bilder bleiben.",

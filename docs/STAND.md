@@ -26,9 +26,6 @@ Altes Ash (`G:\Game`, ESRPG-Gerüst) bleibt bis M2 der Rückfall, dort wird nich
 - **Fackel und Werkzeuge später gemeinsam ansehen (S7even 09.11.):** doppelte Paket-Fackel-Rezepte (Static Torch Stick, zweite Wall Torch; F11) bleiben vorerst drin; dann Rezepte, Namen und Animationen aller Werkzeuge zusammen prüfen.
 - **Übersetzen und Kisten eigene Runden (S7even 09.11.):** Gekürzt am 09.11.2026, [Einzelheiten](archiv/stand-fertig.md).
 - **Ich-Sicht ohne Kopfschatten (S7even 09.11.):** Kopf (und Haar) werfen in der Ich-Sicht keinen Schatten, vermutlich weil der Kopf auf Größe 0 steht. Gehört zur Charakter-Prüfung MetaHuman: [U5-Plan Aufgabe u4](superpowers/plans/2026-11-05-u5-figur.md) (Owner No See + Cast Hidden Shadow statt Größe 0).
-- **M0 „Koop spielbar“ ohne Packen (05.11. abends, H:\ASH 2ce6e7e–63d3e13, nicht gepusht), [Bericht](analysis/2026-11-05-m0-bericht.md):** Gekürzt am 09.11.2026, [Bericht](analysis/2026-11-05-m0-bericht.md).
-- **M0, Prüfpunkte später (S7even 06.11.):** [U3a-Handtest-Seite](https://claude.ai/artifact/22Tg94VDrmgcqcqSWRz7QT) Gekürzt am 09.11.2026, [Einzelheiten](archiv/stand-fertig.md).
-- **Koop über Steam eingebaut (05.11. nachts, H:\ASH 97c3254, ungeprüft mit echtem Steam):** AdvancedSteamSessions dazu, Spielinstanz nimmt Steam-Einladungen an, Lobby legt als Wirt eine Sitzung an, Plus-Knopf öffnet die Einladung; im Spiel ohne Steam geprüft. Test braucht gepacktes Spiel und Freund; Server-Liste fehlt. [Bericht](analysis/2026-11-05-m0-bericht.md).
 
 ## Wartet auf S7even
 - **Bewegungs-Sichtung (09.11., Loop fertig):** Urteile und Wahl der Mischung auf der [Vergleichsseite](https://claude.ai/artifact/Qu6bJNNSh2acf1u83bb31E); dazu Kaufnachweise (ACF Ultimate, AGLS v2, Action Adventure Movement, GASP_MP). Nichts nach H:\ASH übernommen. [Bericht](analysis/2026-11-09-bewegung-metahuman-vergleich.md). Gekürzt am 11.11.2026, [Einzelheiten](archiv/stand-fertig.md).

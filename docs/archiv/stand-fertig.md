@@ -118,3 +118,8 @@ Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage 
 - **U3a-Fix nach Handtest p3/p5 (05.11. nachmittags, H:\ASH e3264ca, 0ea92f9, gepusht):** [Vergleichsseite UMPS gegen Ash](https://claude.ai/artifact/X3nra3wCHsEGUZz4CtH96X) Gekürzt am 09.11.2026, [Bericht](analysis/2026-11-05-u3a-rohstoffe-vergleich.md).
 - **U3a-Plätze auf der neuen `L_AshTests` (05.11. nachmittags, H:\ASH 832dadf, gepusht):** Gekürzt am 09.11.2026, [Einzelheiten](archiv/stand-fertig.md).
 - **U3a-Fix Kleidung (05.11. nachts, H:\ASH 8ae1b2c, gepusht):** Anziehen von Ash-Kleidung blendete Oberkörper und Arme aus (leeres Rüstungsmodell, Hosen und Handschuhe am Platz Brust). Bis U5 tragen Oberteile `SK_*_Torso_01`, Hosen `SK_*_Bottom_01` (Platz Legs), Handschuhe Platz Vest ohne Modell. Nachtest p14 auf der Handtest-Seite offen.
+
+## Aus STAND gestrichen (S7even 11.11.2026, M0-Punkte)
+- **M0 „Koop spielbar“ ohne Packen (05.11. abends, H:\ASH 2ce6e7e–63d3e13, nicht gepusht), [Bericht](analysis/2026-11-05-m0-bericht.md):** Gekürzt am 09.11.2026, [Bericht](analysis/2026-11-05-m0-bericht.md).
+- **M0, Prüfpunkte später (S7even 06.11.):** [U3a-Handtest-Seite](https://claude.ai/artifact/22Tg94VDrmgcqcqSWRz7QT) Gekürzt am 09.11.2026, [Einzelheiten](archiv/stand-fertig.md).
+- **Koop über Steam eingebaut (05.11. nachts, H:\ASH 97c3254, ungeprüft mit echtem Steam):** AdvancedSteamSessions dazu, Spielinstanz nimmt Steam-Einladungen an, Lobby legt als Wirt eine Sitzung an, Plus-Knopf öffnet die Einladung; im Spiel ohne Steam geprüft. Test braucht gepacktes Spiel und Freund; Server-Liste fehlt. [Bericht](analysis/2026-11-05-m0-bericht.md).
