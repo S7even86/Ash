@@ -68,7 +68,7 @@ Vorschlag, noch nicht bestätigt: Das Lager erscheint nur, wenn die Welt für an
 - Dedicated Server, Steam Cloud.
 
 ## Entscheidungen (S7even 11.11., Fragen-Seite https://claude.ai/artifact/4YqaDicuyzv3TvueF4yeo2)
-Alle Punkte sind von S7even beantwortet, außer der vorgewählten Reise-Regel (dort unten vermerkt).
+Alle Punkte sind von S7even beantwortet.
 - Editor-Karte: **entschieden von S7even 11.11.:** Feuerstelle, ein kleines Haus aus dem House-Forge-Paket, ein paar Bäume, „bisschen Kulisse halt“. Die Figur steht allein davor.
 - Lager: **entschieden von S7even 11.11.:** Kulisse schön gestalten, die Figuren stehen im Halbkreis um das Feuer, Tageslicht, ein Haus aus dem House-Forge-Paket.
 - **Eine Karte, zwei Plätze (entschieden von S7even 11.11.):** Lager und Editor liegen auf derselben Karte `L_AshLobby`. Der Editor-Platz ist eine eigene Ecke neben dem Feuer mit einem Standplatz für eine Figur und eigener Kamera; keine zweite Karten-Datei, kein Laden zwischen Characters, Appearance und Lager.
@@ -77,7 +77,7 @@ Alle Punkte sind von S7even beantwortet, außer der vorgewählten Reise-Regel (d
 - Delete gibt es, mit Rückfrage. Die Datei wird beiseitegelegt (`CHAR_<Id>_DELETED`), nicht gelöscht.
 - Die Reise-Regel einer Welt ist später änderbar, ebenso „Who may join“ (S7even wählt „jederzeit änderbar“, abweichend vom Vorschlag). Beides in den Welt-Einstellungen. Bekannte Folge: Ein Host kann die Regel kurz lockern, um Sachen hereinzuholen.
 - Vor dem Beitritt kommt eine Rückfrage, wenn etwas zurückbleibt („20 Wood, 6 Bread stay in Ashen Vale. Join?“). Bleibt nichts zurück, kommt keine.
-- Vorgewählte Reise-Regel: noch offen. S7even hat „bei Nobody alles reist“ getippt und dazu „versteh ich nicht ganz“ geschrieben. Bis zur Klärung gilt die mittlere Regel.
+- Vorgewählt ist beim Anlegen einer Welt immer die mittlere Regel „Ausrüstung und Können“ (S7even 11.11.: „nimm 2“).
 - Sicherungen holen immer Welt und Charakter zusammen zurück. „World only“ entfällt (S7even 11.11., ändert die Entscheidung vom 10.11.), damit nichts verdoppelt wird.
 - Lager nur bei offener Welt.
 - Band: Continue, Worlds, Join Co-op, Characters, Configuration, Quit.

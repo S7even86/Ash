@@ -71,8 +71,6 @@ Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage 
 - Schilder: „14 Character“ (Hof-Raster) und „Press V“ stehen hinter der Figur und erscheinen spiegelverkehrt: versetzen oder Kamera-Hintergrund ändern? Ganzkörperbilder `u5_*_ganz.png` gleichen den Vorn-Bildern: `PlayNumberOfClients` auf 1 setzen (Editor geschlossen) und `u5_u5_check.py` wiederholen?
 - Löschfragen für den Schluss (nichts gelöscht): `Koepfe/Tmp/Unpacked` (69 tote Verweise), Probe-Kopie `BFL_Ash_Probe` in `/Game/Ash/Dev/U5`, Oskar und Epic-Standardkleidung laut U5-Plan.
 
-**Hauptmenü (Prüf-Chat):** Elf der zwölf Nachtfragen hat S7even am 11.11. beantwortet (Kulisse, Lager, [Fragen-Seite](https://claude.ai/artifact/4YqaDicuyzv3TvueF4yeo2)); die Antworten stehen im [Entwurf Hauptmenü](superpowers/specs/2026-11-10-hauptmenue-ablauf-design.md) unter „Entscheidungen“. Offen ist eine:
-1. Welche Reise-Regel ist beim Anlegen einer Welt vorgewählt? S7even hat „bei Nobody lieber alles reist“ getippt, aber dazu geschrieben „versteh ich nicht ganz“. Wird noch einmal einfacher gefragt; bis dahin gilt die mittlere Regel als Vorgabe.
 
 ## Fertig (kurz, neueste oben)
 - **BPC_ServerSaveSystem zurückgeholt (11.11.):** versehentlich gespeicherte Test-Funktion `AshSchluessel` entfernt, Datei mit Freigabe von S7even aus Git zurückgeholt (Editor zu).
