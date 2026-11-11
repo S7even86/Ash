@@ -114,3 +114,7 @@ HM_TEXTE = [
     # Lager
     ("hm.cp.not_ready", "not ready yet", "noch nicht bereit"),
 ]
+HM_TEXTE += [
+    ("hm.b.today", "Today {0}", "Heute {0}"),
+    ("hm.b.yesterday", "Yesterday {0}", "Gestern {0}"),
+]

@@ -2614,3 +2614,5 @@ hm.c.stays_label,Stays behind,Bleibt zurück
 hm.c.bring_none,Nothing,Nichts
 hm.nw.name_desc,Shown in your world list and to everyone who joins.,"Steht in deiner Weltliste und bei allen, die beitreten."
 hm.c.no_worlds,No open world found.,Keine offene Welt gefunden.
+hm.b.today,Today {0},Heute {0}
+hm.b.yesterday,Yesterday {0},Gestern {0}

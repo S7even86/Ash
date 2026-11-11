@@ -189,4 +189,20 @@ if FALL == "zurueck":   # Aufgabe 9 Schritt 3: Zurück geht überall genau eine 
     pruef("kein Blueprint-Laufzeitfehler", not [x for x in z if "Blueprint Runtime Error" in x], str([x for x in z if "Blueprint Runtime Error" in x][:2]))
 
 
+if FALL == "backups_echt":   # Anschluss 4: Liste aus dem Verzeichnis der Welt-Datei (Plan: mk4 in H:/ASH/Saved/qa/hm, Lauf über hm_play.sh)
+    import os
+    z = play_zeilen()
+    voll = chr(10).join(z)
+    recs = [x for x in z if x.startswith("HM-PLAY Recs = [\"B1;")]
+    pruef("Liste zeigt drei echte Sicherungen, neueste zuerst (B1, B2, N1)", len(recs) == 1 and recs[0].index("B1;") < recs[0].index("B2;") < recs[0].index("N1;"), str(recs)[:200])
+    pruef("Zeitpunkt als Today/Yesterday, benannte mit Namen", "Today " in recs[0] and "Yesterday " in recs[0] and "N1;Before the ruin;" in recs[0], "")
+    pruef("Tag je Sicherung aus ihrem eigenen Stand (5, 4, 3)", all(t in recs[0] for t in ("Back Test;5;", "Back Test;4;", "Back Test;3;")))
+    pruef("benannt = 1, automatisch = 0", ";0;" in recs[0] and "Before the ruin;Back Test;3;9:30;1;" in recs[0])
+    pruef("Zeile 1 im Detail: Welt · Tag, Verlust nach Uhrzeit", "DZeile = Back Test · Day 5, 9:30" in voll and "WVerlust = Everything after " in voll)
+    pruef("zweite und dritte Zeile wählbar", "DName = Yesterday " in voll and "DName = Before the ruin" in voll)
+    pruef("vor dem Anlegen: leere Liste", "HM-PLAY Recs = []" in voll)
+    pruef("kein Blueprint-Laufzeitfehler", not [x for x in z if "Blueprint Runtime Error" in x], str([x for x in z if "Blueprint Runtime Error" in x][:2]))
+    pruef("Bild backups_echt_1920", os.path.exists("H:/ASH/Saved/qa/hm/backups_echt_1920.png"))
+
+
 print(TAG, "Fall", FALL, "ERGEBNIS", sum(ergebnis), "von", len(ergebnis))

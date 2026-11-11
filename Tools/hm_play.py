@@ -210,6 +210,28 @@ def schritt(w, s):
         ws[0].call_method("HmTestOptionen", args=(s["id"], s["name"]))
         print(f"{TAG} testchar {s['id']} {s['name']} Welt={welten[0]}")
         return True
+    if op == "testsich":   # drei Sicherungen der ersten Welt anlegen (HmTestSich der Seite Backups) und die Liste neu laden
+        import time as _t
+        d = "H:/ASH/Saved/SaveGames"
+        welten = [f[:-4] for f in sorted(os.listdir(d)) if f.startswith("SAVE_") and f.endswith(".sav") and "_" not in f[5:] and f[:-4] not in ("SAVE_Customization", "SAVE_LocalData")]
+        ws = widgets(w, klasse(s["cls"]))
+        if not ws or not welten:
+            st["fehler"].append(f"testsich: Seite {bool(ws)} Welten {welten}")
+            return True
+        n = int(_t.time())
+        for k, off, nm, tag in (("B1", 3600, "", 5), ("B2", 86400 + 3600, "", 4), ("N1", 3 * 86400, "Before the ruin", 3)):
+            ws[0].call_method("HmTestSich", args=(welten[0], k, str(n - off), nm, tag))
+        ws[0].call_method("HmNeuLaden")
+        print(f"{TAG} testsich Welt={welten[0]}")
+        return True
+    if op == "weltdateien":   # md5 der ersten Welt-Datei und aller Dateien <Welt>_*
+        import hashlib
+        d = "H:/ASH/Saved/SaveGames"
+        welten = [f[:-4] for f in sorted(os.listdir(d)) if f.startswith("SAVE_") and f.endswith(".sav") and "_" not in f[5:] and f[:-4] not in ("SAVE_Customization", "SAVE_LocalData")]
+        for f in sorted(os.listdir(d)):
+            if welten and f[:-4].startswith(welten[0]):
+                print(f"{TAG} weltdatei {f[len(welten[0]):-4] or 'WELT'} = {hashlib.md5(open(d + '/' + f, 'rb').read()).hexdigest()}")
+        return True
     if op == "anzahl":   # Zahl der Widgets einer Klasse (und Sichtbarkeit des ersten): cls
         ws = widgets(w, klasse(s["cls"]))
         print(f"{TAG} anzahl {s['cls'].rsplit('/', 1)[1]} = {len(ws)} vis={ws[0].get_editor_property('visibility') if ws else None}")
