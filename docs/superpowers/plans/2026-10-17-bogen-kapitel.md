@@ -22,7 +22,7 @@ Schaden, Status-Effekte, Fertigkeiten und Halterung bleiben die vorhandenen Syst
 - Animationen nur aus `Vendor/Bow_MocapAnimPack`; Kopien `/Game/Ash/Characters/Animations/Bewegung/MH/Bogen/*_MH`; Spieler-Montagen
   nur über `DT_AshAnimations_Player`. Neue Animationen: Wurzelweg messen (Gedächtnis „Root Lock prüfen“).
 - Banditen behalten ESRPG-Bogen und `BP_AshArrowProjectile`; ESRPG-Bogen nicht löschen. Jede ESRPG-Änderung: Sicherung nach
-  `Ash/Saved/VendorBackup/2026-10-17/` + Eintrag in `docs/archiv/esrpg/esrpg-changes.md`.
+  `Ash/Saved/VendorBackup/2026-10-17/` + Eintrag in `docs/reference/esrpg-lehren.md`.
 - Vor jedem Editor-Skript: kein Play (PIE-Check), Ash-Editor offen nur wenn der Schritt es sagt; DSL kompiliert nur → danach immer
   `ue_remote.py "G:/Game/Tools/bogen_setup.py speichern"`. `TRASH_AC_AshCameraMode`-Meldungen sind harmlos. `AshGASPMove` nie per DSL
   neu schreiben. Kein `reload_packages`, kein `git stash`, vor jedem Löschen `git ls-files`.
@@ -86,7 +86,7 @@ Bogen-Animation aus Runde 2: Melee, Dodge, Hit, Death, Stun, Turn).
 **Files:** Create `Tools/add_bogen.mjs` (Schritte `bauteil`, `weiche`, `haltung`), `Tools/bogen_setup.py` (Teile `werte`, `speichern`),
 `Tools/check_bogen.py` (Teil `haltung`); Modify `Tools/setup_combat_components.py` (Eintrag `AC_AshBogen`, Bauteil „AshBogen“ an
 `BP_AshPlayerCharacter`), `Tools/bewegung_abp.mjs` (Schritt `schicht_haltung`: Haltung 4 aus `AC_AshBogen.HatBogen` statt Namensprüfung),
-`docs/archiv/esrpg/esrpg-changes.md`.
+`docs/reference/esrpg-lehren.md`.
 
 **Produces:** `AC_AshBogen` (`/Game/Ash/Systems/Combat/AC_AshBogen`) mit repliziert `Zustand` (Byte: 0 aus, 1 bereit, 2 zielen,
 3 spannen, 4 gespannt, 5 Schlag), `SpannAnteil` (float 0–1), `ZielGier`/`ZielNeigung` (float), `PfeilArt` (Name, Item-Zeile),
@@ -101,7 +101,7 @@ Bogen-Animation aus Runde 2: Melee, Dodge, Hit, Death, Stun, Turn).
 - [ ] `bauteil`: Variablen + Replikation + `HatBogen` (Hand-Gegenstand ist einer der vier Bögen laut CSV) + Tick: setzt `Zustand` 0/1 und
   bei lokalem Besitzer `ZielGier`/`ZielNeigung` aus `GetBaseAimRotation` relativ zum Körper (Server-Aufruf nur bei Änderung > 0,5°).
 - [ ] `weiche` (Muster `vorschalten()` aus `add_werkzeug.mjs`): vor `ESRPG_LINKS`/`ESRPG_RECHTS` → `HatBogen` ? `AshBogenEingabe` :
-  ESRPG wie bisher. Sicherung + `archiv/esrpg/esrpg-changes.md`.
+  ESRPG wie bisher. Sicherung + `reference/esrpg-lehren.md`.
 - [ ] `haltung`: `AshFindPuppet` nimmt `HatBogen`; die drei „bow“-Namensprüfungen (`AshFindPuppet`, `AshBogenDrehen`, `AshBogenUpdate`)
   entfallen.
 - [ ] `bogen_setup.py werte` + `speichern`; GREEN: `haltung` PASSED; alte `bogen_haltung_bew` noch grün.
@@ -368,6 +368,6 @@ melden); Zielmarke `NS_AshRegenMarke` (Niagara, eigener Effekt nach Vorbild); `b
 
 ### Task 23: Handtest 5 + Abschluss
 
-- [ ] Handtest-Liste Runde 5 + Anleitung §45.7; `docs/reference/bogen-dateien.md` final; `docs/archiv/esrpg/esrpg-changes.md` vollständig; Commit.
+- [ ] Handtest-Liste Runde 5 + Anleitung §45.7; `docs/reference/bogen-dateien.md` final; `docs/reference/esrpg-lehren.md` vollständig; Commit.
 - [ ] Gesamt-Review des Kapitels (frischer Prüfer, Diff `vor-bogen-kapitel..HEAD`, Plan + Vorgabe); Befunde fixen.
 - [ ] **STOPP S7even: Handtest 5.** `git tag bogen-r5`; Abschlussbericht `docs/analysis/<JJJJ-MM-TT>-bogen-abschluss.md` mit dem Datum des Abschluss-Tages.

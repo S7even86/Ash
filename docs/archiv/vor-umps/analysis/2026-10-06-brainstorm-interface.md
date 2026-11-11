@@ -14,7 +14,7 @@ Grundlagen:
 - `docs/archiv/vor-umps/analysis/2026-10-05-brainstorm-crafting.md` Nr. 22: Berufe-Aufstieg als Meldung + eigene kleine Übersicht per Taste
 - `docs/superpowers/plans/2026-10-06-ash-slice-v2-teil2.md` Paket 13 Task 6: HUD-Optik nur über Kind-Widgets/Materialien,
   keine Logik-Änderung; Hauptmenü-Kind; geplante Fenster `WBP_AshSkillsWindow`, `WBP_AshVote`
-- `docs/archiv/esrpg/esrpg-intern.md` (Aufbau `UI_HUD`, Balken `UI_CharacterState`), `docs/archiv/esrpg/esrpg-v4-doku.md` 2.3
+- `docs/reference/esrpg-lehren.md` (Aufbau `UI_HUD`, Balken `UI_CharacterState`), `docs/reference/esrpg-lehren.md` 2.3
 
 ---
 

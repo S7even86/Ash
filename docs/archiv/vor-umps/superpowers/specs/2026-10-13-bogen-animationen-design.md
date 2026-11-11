@@ -44,7 +44,7 @@ Aufheben, Drehen auf der Stelle, Übergangs-Animationen (zuerst weiches Überble
    nicht zur Laufrichtung, sondern weich zur Steuer-Gier (`OrientRotationToMovement` aus, `UseControllerDesiredRotation` an, Drehtempo
    Stellknopf); sonst die alten Werte zurück (beim ersten Bild gemerkt).
 5. **Zielen halten + Kamera.** ESRPG-Eingabe: Loslassen der rechten Taste schaltet Zielen aus, wenn es an ist (Änderung in
-   `docs/archiv/esrpg/esrpg-changes.md`). Schulterkamera über ESRPGs Zielkamera-Werte der Bogen-Haltung (`AimingCameraOffset/Length`, Stellknöpfe).
+   `docs/reference/esrpg-lehren.md`). Schulterkamera über ESRPGs Zielkamera-Werte der Bogen-Haltung (`AimingCameraOffset/Length`, Stellknöpfe).
 6. **Schießen.** Die Schuss-Zeile(n) des Bogens in `DT_AshAnimations_Player` zeigen auf `Bow_St/Cr_Shoot_Light_MH`; voll geladen
    (Lade-Anteil ≥ Stellknopf 0,8) → `_Hard`. Pfeil-Abschuss bleibt ESRPG (Zeitpunkt = Marke an der Loslass-Stelle, gemessen an der
    schnellsten Öffnung der Hände).

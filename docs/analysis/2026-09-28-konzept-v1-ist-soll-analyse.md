@@ -195,7 +195,7 @@ Aufwand in Arbeitswochen à 10 h (grob). Risiko: niedrig / mittel / hoch. Empfeh
 - Soll: keine Klassen, kein Gesamtlevel; Fortschritt über Fähigkeiten, Nutzung, Training, Bücher, Lehrer, Ausrüstung, Wissen.
 - Vorschlag (konsistentes Modell ohne Charakterlevel): **Fertigkeitsstufen.** Jede Fertigkeit (V1: Nahkampf, Bogen, Überleben, Handwerk; V1-Hauptspiel dazu Schmieden, Heilkunde, Schleichen) hat eigene Erfahrung und Stufe 1–10. Erfahrung kommt aus Nutzung (Treffer mit Waffentyp, gefertigtes Rezept über die vorhandene Spalte `Experience`, gesammelte Ressourcen, Behandlungen) und aus Büchern/Lehrern (die vorhandene `BP_Ability_AddExperience_Book` bekommt einen Fertigkeits-Tag). Jede Stufe schaltet Vorteile in dieser Fertigkeit frei (ESRPG-Skills, gefiltert nach Fertigkeit, `RequiredCharacterLevel` → `RequiredSkillLevel`). Keine freien Skillpunkte. Charakterwerte Strength/Agility/… werden ausgeblendet oder aus Fertigkeiten abgeleitet. Das Level-Attribut bleibt intern auf 1 und wird nicht angezeigt.
 - Nötig: Spike (1 Tag), ob die Level-Sperre in `BP_AbilitySystemComponent`/`UI_SkillTree` sauber ersetzbar ist; sonst eigene `AC_AshSkills` + eigenes Skill-UI.
-- Bewertung: spielerisch die einzige Variante, die V1 §11 und §49.4 erfüllt; technisch der eine Punkt, an dem ESRPG-Kern angefasst wird → **Änderungs-Log `docs/archiv/esrpg/esrpg-changes.md`** führen (Upgrade-Sicherheit).
+- Bewertung: spielerisch die einzige Variante, die V1 §11 und §49.4 erfüllt; technisch der eine Punkt, an dem ESRPG-Kern angefasst wird → **Änderungs-Log `docs/reference/esrpg-lehren.md`** führen (Upgrade-Sicherheit).
 
 **C.2 Witcher-Action-Kampf (27.09.) vs. Soulslike**
 - Ist: ESRPG-Kombos/Blocken; Spec: „Action-Kampf mit Dodge/Block, Werte zählen“.
@@ -261,7 +261,7 @@ Aufwand in Arbeitswochen à 10 h (grob). Risiko: niedrig / mittel / hoch. Empfeh
 ## D. Technische Zielarchitektur (UE 5.8, Blueprint)
 
 Grundsätze: ESRPG bleibt unter `Content/EasySurvivalRPG` möglichst unberührt; Erweiterungen als Kind-Blueprints, neue
-Komponenten und Tabellenzeilen unter `Content/Ash/`; jede Änderung an ESRPG-Kern in `docs/archiv/esrpg/esrpg-changes.md`.
+Komponenten und Tabellenzeilen unter `Content/Ash/`; jede Änderung an ESRPG-Kern in `docs/reference/esrpg-lehren.md`.
 Alle Spielregeln server-autoritativ, Zustand repliziert, Speichern über `BPI_SaveData` (nicht räumlich geladen, DEC1).
 
 | System | Zielarchitektur |
@@ -415,7 +415,7 @@ weitere spielbare Völker (MetaHuman-basiert) → Dedicated Server → Enhanced 
 7. **Claude:** Spike „Dialog-Bedingungen“ (½ Tag): `STR_DialogueReply`/`BP_Dialogue_Base` lesen; Entscheidung ESRPG erweitern oder Dialogue Tree.
 8. **Nutzer:** ESRPG-Version prüfen (Fab-Bibliothek: gibt es eine 5.8-Fassung?) und ggf. Update-Weg mit Claude planen, bevor C.1 umgesetzt wird.
 9. **Claude:** Task 7 MetaHuman, dann Task 8 First Person (wie im Plan, unverändert gültig).
-10. **Claude:** `docs/archiv/esrpg/esrpg-changes.md` anlegen und ab der ersten Kern-Änderung führen.
+10. **Claude:** `docs/reference/esrpg-lehren.md` anlegen und ab der ersten Kern-Änderung führen.
 
 ---
 

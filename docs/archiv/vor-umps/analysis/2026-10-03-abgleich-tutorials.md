@@ -1,6 +1,6 @@
 # Abgleich: Tutorial-Wissen gegen das, was in Ash schon gebaut ist (03.10.2026)
 
-Quelle: [esrpg-community-wissen.md](../../../archiv/esrpg/esrpg-community-wissen.md) (Discord-Tutorials und Videos, ausgewertet von der
+Quelle: [esrpg-community-wissen.md](../../../reference/esrpg-lehren.md) (Discord-Tutorials und Videos, ausgewertet von der
 Session „Fragen“) gegen den Stand nach Paket 7a. Wunsch S7even: „Vergleiche sie auch mit dem vorhandenen nach Verbesserungen
 und Logik“.
 

@@ -27,7 +27,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 - `superpowers/specs/2026-11-05-roadmap-spielbar-umps-design.md` – Weg zum spielbaren Stand auf UMPS (Meilensteine M0–M2, Abhängigkeiten, Wege mit Für und Wider)
 - `anleitungen/editor-einstellungen.md` – Editor-Anleitung (groß, über die §-Nummern lesen)
 - `reference/lager-lizenzen.md` – Herkunft und Lizenz jedes übernommenen Pakets
-- `reference/esrpg-lehren.md` – Erfahrungen, Fehler und Gelerntes aus der ESRPG-Zeit (die alten ESRPG-Unterlagen liegen in `archiv/esrpg/`)
+- `reference/esrpg-lehren.md` – Erfahrungen, Fehler und Gelerntes aus der ESRPG-Zeit (die alten ESRPG-Unterlagen sind gelöscht)
 - `reference/mesh-quellen.md` (+ `-fab`, `-platte`, `-web`) – woher Modelle kommen
 - `reference/tier-pakete.md` – alle Tier-Pakete mit Ort, Format, Animationen und Lizenz
 - `reference/musik-quellen.md` – alle Musik-Quellen mit Ort, Laufzeit und Lizenz
@@ -44,7 +44,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 - `tests/2026-10-29-lagerfeuer-kochtopf-handtest.md` – Lagerfeuer mit Kochtopf (Kapitel 16), Seite `tests/seiten/lagerfeuer-kochtopf-handtest.html`
 - `tests/2026-10-29-schneiderbank-handtest.md` – Schneiderbank (Kapitel 16), Seite `tests/seiten/schneiderbank-handtest.html`
 - `reference/asset-inventory.md` – wo Vorlagen und Assets auf den Platten liegen
-- `archiv/esrpg/esrpg-changes.md` – Änderungen an der ESRPG-Vorlage (abgelöst, nur Nachschlagen)
+- `reference/esrpg-lehren.md` – Änderungen an der ESRPG-Vorlage (abgelöst, nur Nachschlagen)
 - `anleitungen/setup-checkliste.md` – Einrichtung eines Rechners
 
 ## Themen → Datei
@@ -83,7 +83,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 | Wasser | `archiv/vor-umps/superpowers/specs/2026-10-04-wasser-design.md`, `superpowers/plans/2026-10-04-wasser.md`, `tests/week-07-wasser-checkliste.md`, Plugins Riverology/Oceanology: `archiv/vor-umps/analysis/2026-10-29-wasser-plugins-bericht.md`, `tests/2026-10-29-wasser-plugins-handtest.md`, Anleitung §61 |
 | Himmel und Wetter | `archiv/vor-umps/superpowers/plans/2026-10-27-himmel-wetter-uds.md` (Ultra Dynamic Sky, Plan 27.10.), Fragerunden `archiv/vor-umps/analysis/2026-10-02-fragenkatalog-wetter.md` und `archiv/vor-umps/analysis/2026-10-10-fragerunde-wetter-antworten.md`, alter Stand `superpowers/plans/2026-10-03-wetter-schritt-1.md` |
 | Interface | `proposals/2026-10-06-interface-vorgabe-hud.md` (seit 05.11. §1a Lebensanzeige und Schnellleiste für U4a), `proposals/2026-10-06-interface-vorgabe-fenster.md`, Fassungen je Fenster `proposals/2026-10-08-interface-fassung2/` (seit 05.11. mit den UMPS-Fassungen für Inventar, Herstellen, Kiste, Karte, Handel, Menüs), Bauschritte `superpowers/plans/2026-11-05-u4a-schritte.md` und `…-u4b-schritte.md`, U4a in A3 nachziehen `superpowers/plans/2026-11-08-u4a-fenster-a3.md` (Skript `Tools/u4a_a3.py`, Liste aller Widgets `Tools/ash_tables/u4_alle_fenster.csv`, Liste aller Texte EN/DE `Tools/ash_tables/u4_texte.csv` aus `Tools/ash_tables/u4_texte_bauen.py`, Übersetzungen in `Tools/ash_tables/u4_uebersetzung.csv`, Graph-Texte für L2 in `Tools/ash_tables/u4_graph_texte.csv`, String-Tabelle ST_AshUI in `Tools/ash_tables/ash_st_texte.csv` mit `ash_st_texte_ersatz.csv`), U4a: Anbindung `reference/umps-fenster-anbindung.md`, Vorlagenbilder `tests/bilder/interface/vorgabe-u4a/`, Bericht `analysis/2026-11-06-u4a-bericht.md`, Handtest `tests/2026-11-06-u4a-handtest.md` (Seite `tests/seiten/ash-u4a-handtest.html`), U4b: Skript `Tools/u4b_menue.py`, Bericht `analysis/2026-11-08-u4b-bericht.md`, Löschliste `analysis/2026-11-08-u4b-loeschliste.md`, Handtest `tests/2026-11-08-u4b-handtest.md`, Fensterprüfung `Tools/ash_fenster_pruefung.py`, Testkarte `Tools/ash_tables/u4a_testkarte.py`, Prüfung Texte und Schrift `analysis/2026-10-28-text-schrift-pruefung.md` (Übersetzungslücken, Schreibfehler, Reste der ESRPG-Schrift; behoben), Handtest `archiv/vor-umps/tests/2026-10-28-text-schrift-handtest.md` (Seite `tests/seiten/text-schrift-handtest.html`), Prüfung `Tools/check_schrift.py` |
-| Noch sichtbare ESRPG-Low-Poly-Modelle | `archiv/esrpg/esrpg-lowpoly-liste.md` (21.10., aus `Tools/lowpoly_liste.py`: Blueprints, Rezept-/Beute-Gegenstände, Testkarte) |
+| Noch sichtbare ESRPG-Low-Poly-Modelle | `reference/esrpg-lehren.md` (21.10., aus `Tools/lowpoly_liste.py`: Blueprints, Rezept-/Beute-Gegenstände, Testkarte) |
 | Fremde Spiele, Stil | `reference/fremde-spiele-analyse.md`, `archiv/vor-umps/analysis/2026-10-13-cd-videoanalyse.md` |
 | YouTube-Videos auswerten und nachbauen | Skill `.claude/skills/video-analyse/SKILL.md`, Skript `aufbereiten.py` im selben Ordner |
 | Symbole Beeren, Pilze, Harz, Kräuter: Nachwahl | Seite `tests/seiten/symbole-auswahl.html` (`Tools/build_symbole_auswahl.py`), Entwürfe `Tools/blender/symbole_entwuerfe.py` |

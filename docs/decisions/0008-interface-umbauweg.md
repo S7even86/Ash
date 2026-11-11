@@ -1,6 +1,6 @@
 # Entscheidung 0008: Umbauweg der ESRPG-Fenster (Interface Paket 13)
 
-Datum: 2026-10-07 · Status: **entschieden: Weg A (Kind-Klasse + Umbau zur Laufzeit) für alle 20 ESRPG-Widgets der Vorgaben, B nirgends** · Bezug: Plan Paket 13 „Grundsatz: Wie ESRPG-Fenster die Ash-Anordnung bekommen“, Task 2 (Spike), Vorgaben HUD/Fenster/Menüs, `docs/archiv/esrpg/esrpg-intern.md` §6
+Datum: 2026-10-07 · Status: **entschieden: Weg A (Kind-Klasse + Umbau zur Laufzeit) für alle 20 ESRPG-Widgets der Vorgaben, B nirgends** · Bezug: Plan Paket 13 „Grundsatz: Wie ESRPG-Fenster die Ash-Anordnung bekommen“, Task 2 (Spike), Vorgaben HUD/Fenster/Menüs, `docs/reference/esrpg-lehren.md` §6
 
 ## Frage
 Bekommen die ESRPG-Fenster ihre Ash-Anordnung und -Optik über eine Kind-Klasse von `UI_HUD`, die die geerbten Bauteile zur Laufzeit verschiebt, umfärbt und in Ash-Rahmen hängt (A) – oder müssen einzelne Widgets als Ash-Kopie umgebaut werden (B, Abgleich bei jedem ESRPG-Update)? Prüfstein: die Probe am Inventar, die Tasten bei offenem Fenster, der Mitspieler, und zwei Fälle, die A sprengen könnten (Rasterspalten, Umhängen in einen Rahmen).
@@ -66,7 +66,7 @@ Kein Fall verlangt eine Kopie: Anordnung, Ausblenden, Umfärben, Umhängen in Ra
 - Task 4 baut `WBP_AshWindowFrame` (NamedSlot), setzt `Frames`, hängt die Fenster in `SetWindow` in ihre Rahmen, setzt die Anordnung nach jedem Öffnen neu (wegen ESRPG-`SetSize`), stellt das Inventar auf 5 Spalten oder kleinere Fächer und füllt `NextTab`. `Frames` ist heute `Map<E_AshWindow, UserWidget>`; Task 4 darf den Werttyp auf `WBP_AshWindowFrame` verengen.
 - Task 5 belegt `Bauen` (Hammer-Menü) und `Herstellen` (Stationen) im Wächter und ersetzt `OpenSkills` durch das Öffnen von `WBP_AshSkillsWindow` (Taste K; heute HUD-Meldung „Fertigkeiten kommen mit Paket 9“).
 - ESRPG-Update: nur die Designer-Namen in `esrpg-intern.md` §6 und die Tabelle `ENTRY` (`Tools/add_ui_style.mjs`) abgleichen; `BFL_AshUI` kompiliert nicht mehr, wenn eine Einstiegs-Variable fehlt.
-- Kein ESRPG-Asset geändert (`docs/archiv/esrpg/esrpg-changes.md` ohne neue Zeile); geändert wurde nur unser `BP_AshGameMode.HUDClass`.
+- Kein ESRPG-Asset geändert (`docs/reference/esrpg-lehren.md` ohne neue Zeile); geändert wurde nur unser `BP_AshGameMode.HUDClass`.
 
 ## Kosten bei Irrtum
 Gering: fällt später ein Fenster doch an A, lässt sich genau dieses eine als Kopie (B) nachziehen, ohne die übrigen zu berühren – `WBP_AshHUD` greift nur über Variablen und Canvas-Slots zu.

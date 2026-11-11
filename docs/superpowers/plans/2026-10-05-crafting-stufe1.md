@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - Sprache: Deutsch, einfache Wörter, echte Umlaute. Meldungen im Spiel auf Deutsch.
-- ESRPG-Dateien nur ändern, wenn es keinen Weg über eigene Kindklassen, eigene Bauteile oder Tabellenzeilen gibt; jede Änderung in `docs/archiv/esrpg/esrpg-changes.md` eintragen.
+- ESRPG-Dateien nur ändern, wenn es keinen Weg über eigene Kindklassen, eigene Bauteile oder Tabellenzeilen gibt; jede Änderung in `docs/reference/esrpg-lehren.md` eintragen.
 - „Raus“ heißt immer: nur aus `DT_CraftingLists` nehmen. Gegenstände und Rezeptzeilen bleiben in den Tabellen.
 - Tabellen nie von Hand ändern: Quelle sind Dateien in `Tools/ash_tables/`, eingespielt mit einem `apply_*.py`, das alle übrigen Zeilen unverändert lässt (Muster `apply_loot.py`).
 - Nichts in `Content` anlegen, ohne dass der Ort hier steht: Bauteile und Widgets unter `/Game/Ash/Systems/Crafting/`, Tabellen unter `/Game/Ash/Systems/Crafting/Data/`, neue Gegenstände wie bisher über die Slice-Dateien.
@@ -149,7 +149,7 @@
 - [ ] `Tools/check_crafting_all.sh` mit allen Teilen grün, Regressionen (`check_water_all.sh`, `check_survival.py`, `check_combat.py`).
 - [ ] Handtest-Seite „Ash Testlauf Crafting“ (zum Anklicken) und `docs/tests/week-09-crafting-checkliste.md`.
 - [ ] `docs/anleitungen/editor-einstellungen.md`: Abschnitte Berufe (Schwellen, Erfahrung), Qualität (Faktoren), Reparatur (Kostenregel), Behälter (Schlucke, Leck-Zeit), Rezepte einsortieren (Gruppen-Datei).
-- [ ] `docs/analysis/2026-10-01-offene-punkte.md`, `docs/archiv/esrpg/esrpg-changes.md`, Projektgedächtnis.
+- [ ] `docs/analysis/2026-10-01-offene-punkte.md`, `docs/reference/esrpg-lehren.md`, Projektgedächtnis.
 - [ ] Abschluss-Durchsicht durch einen frischen Prüfer über den ganzen Zweig, Befunde nach Wirkung einstufen, wichtige in einem Durchgang beheben.
 - [ ] Bericht an S7even mit allen Rulings und zurückgestellten Kleinigkeiten.
 

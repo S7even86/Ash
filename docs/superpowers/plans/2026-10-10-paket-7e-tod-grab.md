@@ -1622,7 +1622,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 **Files:**
 - Modify: `Tools/check_tod_grab.py` (Teil `netz`)
-- Modify: `docs/archiv/esrpg/esrpg-intern.md` §7 „Tod“, `docs/anleitungen/editor-einstellungen.md`
+- Modify: `docs/reference/esrpg-lehren.md` §7 „Tod“, `docs/anleitungen/editor-einstellungen.md`
 - Modify: Abnahme-Seite (Artifact `JymP8Q1RJRocW6vEQ9q8et`, Builder `Tools/build_abnahme.py`) – neuer Block „Tod, Grab, Wiederbeleben“
 
 **Interfaces:**
@@ -1711,13 +1711,13 @@ Dann `python Tools/build_abnahme.py` und die Seite neu veröffentlichen (gleiche
 
 - [ ] **Step 4: Doku**
 
-- `docs/archiv/esrpg/esrpg-intern.md` §7, Absatz „Tod“ ergänzen: Ash überschreibt `ChangeHealth`, `MakeDeathLoot`, `AddRespawnItems_BPI`, `TryInteract`, `CheckCanInteract_BPI`, `GetInteractionText_BPI` in `BP_AshPlayerCharacter` (Kopien Stand V5 10.10.2026, bei ESRPG-Update abgleichen, `Tools/add_tod_grab.mjs`); Ablauf Tod → am Boden/Grab → Wiedereinstieg → `AshAfterRespawn`; Werte am PlayerState.
+- `docs/reference/esrpg-lehren.md` §7, Absatz „Tod“ ergänzen: Ash überschreibt `ChangeHealth`, `MakeDeathLoot`, `AddRespawnItems_BPI`, `TryInteract`, `CheckCanInteract_BPI`, `GetInteractionText_BPI` in `BP_AshPlayerCharacter` (Kopien Stand V5 10.10.2026, bei ESRPG-Update abgleichen, `Tools/add_tod_grab.mjs`); Ablauf Tod → am Boden/Grab → Wiedereinstieg → `AshAfterRespawn`; Werte am PlayerState.
 - `docs/anleitungen/editor-einstellungen.md`, neuer Abschnitt „Tod und Grab: wo stelle ich was ein?“: Zeit am Boden, Halten-Dauer, Leben beim Aufstehen, Reichweite → `/Game/Ash/Systems/Combat/AC_AshDowned` (Kategorie „Ash|Tuning“ in den Klassen-Standardwerten); Grab-Modell und Name → `/Game/Ash/Items/BP_AshGrave` (Bauteil-Modell, `ContainerName`, `DestroyTime`); Grundausstattung nach dem Aufwachen → ESRPG `RespawnEquipmentHandle` an der Spielfigur; Texte → `Tools/ash_tables/ash_ui_strings.csv`.
 
 - [ ] **Step 5: Abschluss-Commit**
 
 ```bash
-git add Tools/check_tod_grab.py Tools/build_abnahme.py docs/archiv/esrpg/esrpg-intern.md docs/anleitungen/editor-einstellungen.md .superpowers/sdd/2026-10-10-paket-7e-tod-grab/progress.md
+git add Tools/check_tod_grab.py Tools/build_abnahme.py docs/reference/esrpg-lehren.md docs/anleitungen/editor-einstellungen.md .superpowers/sdd/2026-10-10-paket-7e-tod-grab/progress.md
 git commit -m "Paket 7e Task 7: Netzprüfung 300 m (Grab-Marke beim Gast), Gesamtprüfung, Handtest-Block, Doku
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"

@@ -13,7 +13,7 @@ Gibt es eine neuere ESRPG-Fassung für Unreal 5.8, die die bekannten 5.8-Brüche
   |---|---|
   | UE 5.0 | 9.118 |
   | UE 5.3 | 4 |
-  | UE 5.8 | 10 (von uns geänderte Tabellen/Widgets, siehe `docs/archiv/esrpg/esrpg-changes.md`) |
+  | UE 5.8 | 10 (von uns geänderte Tabellen/Widgets, siehe `docs/reference/esrpg-lehren.md`) |
 
   → Unser ESRPG ist die **5.0-Fassung**, die Unreal 5.8 beim Laden umwandelt.
 - **Bekannte Brüche unter 5.8** (Logs 27.–28.09.): AI-Controller referenzieren `PawnActionsComponent` (Klasse existiert in 5.8 nicht mehr), `/Engine/EngineMeshes/Humanoid` fehlt. Beides betrifft KI/Gegner (Paket 7), nicht die bisherigen Pakete.
@@ -24,14 +24,14 @@ Epic/Fab liefert pro Engine-Version eine eigens gespeicherte Fassung. Die 5.8-Fa
 ## Vergleich mit dem frischen 5.8-Download (29.09.)
 S7even hatte die Fab-Fassung für 5.8 am 27.09. sauber geladen: `E:\Unreal Projekte Clean\EasySurvivalRPGV5` (`EngineAssociation 5.8`).
 - **Engine-Kennung dort:** 9.140 × UE 5.0, 4 × UE 5.3, 2 × UE 5.6 (`Demo_Menu`) – der Hersteller hat für 5.8 **nichts neu gespeichert**.
-- **Datei-Vergleich** (MD5 aller 4.576 Dateien unter `Content/EasySurvivalRPG`): keine Datei fehlt, keine ist zusätzlich; **nur 5 Dateien unterscheiden sich** – genau unsere Änderungen `DT_CraftingLists`, `DT_LootLists`, `DT_StartingEquipment`, `DT_Skills`, `UI_SkillTree` (alle in `docs/archiv/esrpg/esrpg-changes.md`; das Protokoll ist vollständig).
+- **Datei-Vergleich** (MD5 aller 4.576 Dateien unter `Content/EasySurvivalRPG`): keine Datei fehlt, keine ist zusätzlich; **nur 5 Dateien unterscheiden sich** – genau unsere Änderungen `DT_CraftingLists`, `DT_LootLists`, `DT_StartingEquipment`, `DT_Skills`, `UI_SkillTree` (alle in `docs/reference/esrpg-lehren.md`; das Protokoll ist vollständig).
 - **Bekannte Brüche auch im 5.8-Download:** `PawnActionsComponent` in `BP_AIController_Base`, `BP_AIController_Detour`, `BP_AIController_SmallAnimal`; `/Engine/EngineMeshes/Humanoid` in `SK_Jess_Skeleton`, `SK_Undead_Skeleton` (vermutlich nur Vorschau-Mesh).
 
 ## Entscheidung
 1. **Keine Migration** – es gibt keine neuere oder reparierte Fassung.
-2. **Paket 7 (Kampf/KI):** die drei AI-Controller prüfen und den toten `PawnActionsComponent`-Verweis entfernen bzw. Ash-Kindklassen der Controller anlegen (Spec §7, Plan B); Eintrag in `docs/archiv/esrpg/esrpg-changes.md`.
+2. **Paket 7 (Kampf/KI):** die drei AI-Controller prüfen und den toten `PawnActionsComponent`-Verweis entfernen bzw. Ash-Kindklassen der Controller anlegen (Spec §7, Plan B); Eintrag in `docs/reference/esrpg-lehren.md`.
 3. Den `Humanoid`-Verweis der Skelette nur beheben, falls er stört (Vorschau im Skelett-Editor); im Spiel ohne Wirkung.
-4. `E:\Unreal Projekte Clean\EasySurvivalRPGV5` bleibt als unveränderte Referenz liegen (Vergleichsbasis für `docs/archiv/esrpg/esrpg-changes.md`).
+4. `E:\Unreal Projekte Clean\EasySurvivalRPGV5` bleibt als unveränderte Referenz liegen (Vergleichsbasis für `docs/reference/esrpg-lehren.md`).
 
 ## Kosten bei Irrtum
-Gering: Paket 7 kann in beiden Fällen weitergehen; eine spätere Migration bleibt möglich, solange `docs/archiv/esrpg/esrpg-changes.md` vollständig geführt wird.
+Gering: Paket 7 kann in beiden Fällen weitergehen; eine spätere Migration bleibt möglich, solange `docs/reference/esrpg-lehren.md` vollständig geführt wird.

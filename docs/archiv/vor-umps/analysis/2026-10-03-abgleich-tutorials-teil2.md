@@ -3,7 +3,7 @@
 Stand 03.10.2026, Session „Fragen“. Wunsch von S7even: „prüfe auch alles bisher erledigte nach Verbesserungen aus den Videos, Ziel Leistung, Stabilität, Qualität und Funktion, übergib es direkt“.
 
 **Grundlagen:**
-- Quelle ist [esrpg-community-wissen.md](../../../archiv/esrpg/esrpg-community-wissen.md).
+- Quelle ist [esrpg-community-wissen.md](../../../reference/esrpg-lehren.md).
 - Teil 1 ([2026-10-03-abgleich-tutorials.md](2026-10-03-abgleich-tutorials.md)) deckt Paket 7a, die Banditen-Planung und Teile der Welt ab. Teil 2 wiederholt das nicht.
 
 **Geprüft wurden:**
@@ -47,7 +47,7 @@ Ergebnis von `check_valley_basics.py` (Asset-Registry, ohne die Karte zu laden):
 | U2 | Wirkungszeitpunkt über `ItemUsed` in der Animation, Haltung über Stance-Tag (`VuRNn_Ma7sc`, `elPo7i5c-M8`) | `Ash_Bandage` hat den Tag `Stance.Drink`, das Mesh `SM_Bottle_001` und die Ability `HerbalDrink`: **Der Verband wird getrunken** und sieht aus wie eine Flasche | 💡 Qualität | Eigene Haltung oder eine passende vorhandene (z. B. `Stance.Food` als Notlösung). Später eine Verbands-Animation (Quaternius UAL prüfen) und ein Stoff-Mesh. |
 | U3 | Neuer Brennstoff braucht den Fuel-Tag (`1411294439766360155`) | `Ash_Wood_Oak` trägt `EasyRPG.Items.Fuel.Wood` | ✓ | – |
 | U4 | Respawn nur an Actors mit `BPI_RespawnPoint` **und Besitz** (esrpg-intern §7) | `BP_AshBedroll` überschreibt `TryInteract_BPI` leer: **kein Besitz, also nie Wiedereinstiegspunkt** (bewusst, Paket 5). Der Plan für 7e sagt aber: „Respawn am zuletzt benutzten eigenen Bett/Schlafrolle“ | ⚠ Widerspruch | Im 7e-Plan entscheiden: Die Schlafrolle bekommt beim Schlafen Besitz und Respawn-Recht (Plan) oder bleibt ohne (Paket-5-Stand). **Vor 7e mit S7even klären.** |
-| U5 | Drag&Drop-Duplizierung im Inventar (`1354313697304248362`, Fix blueprintue `4ye6vihm`) | ungeprüft | ⚠ Stabilität | Handtest als Client: Stapel teilen (Shift), zwischen Inventar und Kiste ziehen, Mengen zählen. Bei Duplikaten den Fix übernehmen (Eintrag in `archiv/esrpg/esrpg-changes.md`). |
+| U5 | Drag&Drop-Duplizierung im Inventar (`1354313697304248362`, Fix blueprintue `4ye6vihm`) | ungeprüft | ⚠ Stabilität | Handtest als Client: Stapel teilen (Shift), zwischen Inventar und Kiste ziehen, Mengen zählen. Bei Duplikaten den Fix übernehmen (Eintrag in `reference/esrpg-lehren.md`). |
 | U6 | Kisten des Hosts zeigen beim Client entnommene Items als Geister (`1295776499579752499`) | Kleidungskiste und Banditenkisten sind Kisten des Hosts | ⚠ | Handtest: Der Client nimmt aus der Kleidungskiste, danach sehen beide Fenster in die Kiste. |
 | U7 | Leere Flasche nach Verbrauch: im Koop bekommt sie sonst der Host (`1067957655924117525`) | kein Ash-Item gibt beim Verbrauch etwas zurück | ✓ | Regel merken, falls ein Trinkgefäß kommt |
 | U8 | Platzhalter-Optik | Fell, Leinen, Wolle und Leder teilen sich `SM_Cloth_001`, Knochen nutzt `SM_StoneItem_001` | 💡 | bekannt (Platzhalter), beim nächsten Lager-Durchgang ersetzen |

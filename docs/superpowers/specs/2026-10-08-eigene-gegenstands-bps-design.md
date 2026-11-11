@@ -115,6 +115,6 @@ alternativ erlaubt, die Modell-Spalte zu befüllen, wenn sie nur die Vorschau sp
 
 ## 11. Doku
 
-- `docs/archiv/esrpg/esrpg-changes.md`: Einträge für die geänderten Zeilen in `DT_UsableItems` und `DT_BuildingObjects`.
+- `docs/reference/esrpg-lehren.md`: Einträge für die geänderten Zeilen in `DT_UsableItems` und `DT_BuildingObjects`.
 - `docs/anleitungen/editor-einstellungen.md`: Abschnitt „Gegenstand ändern: wo stelle ich was ein?“ (Modell, Griff, Flamme, Licht
   im BP; Werte in der Tabelle).

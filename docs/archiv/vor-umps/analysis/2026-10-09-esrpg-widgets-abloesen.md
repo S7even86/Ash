@@ -55,7 +55,7 @@ anfassen. Jede Stufe endet mit grünen `check_windows`/`check_menus` und einem H
 **Löschen gehört zum selben Plan (S7even 09.10.):** Nach jeder Stufe 1–5 läuft `Tools/list_esrpg_unused.py` neu; was die Stufe
 freigemacht hat (z. B. nach Stufe 2 `UI_CraftingList`/`UI_CraftingQueue`, nach Stufe 5 die ESRPG-UI-Ordner), wird als nächste
 Löschrunde mit demselben Ablauf wie Runde 1 entfernt (Git-Tag vorher, Editor-Löschen mit Verweis-Prüfung, Kompilieren, Prüfungen,
-Eintrag in `docs/archiv/esrpg/esrpg-changes.md`). Gelöscht wird jeweils erst nach S7evens Ja.
+Eintrag in `docs/reference/esrpg-lehren.md`). Gelöscht wird jeweils erst nach S7evens Ja.
 
 **Zwischenschritt (10.10., gebaut):** Für Widgets, die ESRPG dynamisch erzeugt (Tooltips, Rückfrage, Spielstände, Ladebildschirm,
 Pausemenü-Teile), sind die ESRPG-Vorlagen selbst fest auf Ash-Optik umgestellt (`Tools/restyle_esrpg_templates.mjs`). Das beseitigt

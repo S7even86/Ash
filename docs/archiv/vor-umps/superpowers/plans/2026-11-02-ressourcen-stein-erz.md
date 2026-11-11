@@ -16,8 +16,8 @@ Koop- und speicherfest, Testkarte V2 und Handtest-Seite laufen mit.
 
 - Editor frei (kein Play, kein anderer Bau-Chat im Editor), englische Editor-Oberfläche für die Blueprint-DSL.
 - Muster lesen: `Tools/add_baum.mjs`, `Tools/baum_setup.py` (Teile `lesen`, `werte`, `speichern`), `Tools/check_gasp_bewegung.py`
-  (Teile `baum_mess_bew`, `werkzeug_fx_bew`), `docs/archiv/esrpg/esrpg-baum.md` (Aufbau des Nachschlagewerks).
-- ESRPG-Fragen zuerst in `docs/archiv/esrpg/esrpg-v4-doku.md` (Minen Z. 321–322, 1375, 2122) und `esrpg-intern.md` (Z. 24–25, 128, 144).
+  (Teile `baum_mess_bew`, `werkzeug_fx_bew`), `docs/reference/esrpg-lehren.md` (Aufbau des Nachschlagewerks).
+- ESRPG-Fragen zuerst in `docs/reference/esrpg-lehren.md` (Minen Z. 321–322, 1375, 2122) und `esrpg-intern.md` (Z. 24–25, 128, 144).
 - Nicht anfassen: `BP_AshPlayerCharacter` (Haken `AshWerkzeugErz` bleibt), ESRPG-Ordner, `AC_AshWerkzeug` (nur lesen).
 - Ordner für Neues (vor Aufgabe 1 bestätigen, **Ja S7even**): `BP_AshMine_Base` in `/Game/Ash/Items/Resources/`, Effekte/Decals in
   `/Game/Ash/Items/Resources/Stein/`.

@@ -11,7 +11,7 @@ Was dort steht, gilt vor diesem Bericht.
   - Plan `docs/superpowers/plans/2026-10-13-halterungen.md`, Commits `9b44863c4` bis `dcc362f6e`.
   - Mittags umgebaut auf feste Sockel am Körper (`aeaca94fc`) und dann auf **einen Sockel je Waffe und Seite**, 49 Stück `AshHalter_L_/R_/Ruecken_<Name>` (`8306eb7f7`). Das Modell hängt ohne Versatz daran, die Vorschau im Skelett-Editor entspricht dem Spiel.
   - Anleitung §41 (Feinjustierung, fester Ablauf für neue Waffen).
-- **Geduckt sprinten:** Die Sprint-Taste beendet das Ducken nicht mehr (ESRPG-Eingriff, in `docs/archiv/esrpg/esrpg-changes.md`). Geduckt mit Sprint-Taste = 326 cm/s, kostet Ausdauer (`9cb267352`).
+- **Geduckt sprinten:** Die Sprint-Taste beendet das Ducken nicht mehr (ESRPG-Eingriff, in `docs/reference/esrpg-lehren.md`). Geduckt mit Sprint-Taste = 326 cm/s, kostet Ausdauer (`9cb267352`).
 - **Hinrichtungen:** Der Todesstoß liegt weit über dem Restleben, damit Rüstung ihn nicht abfängt. Das Opfer wird nur noch bei Hinrichtung und Schleichangriff gemerkt (`7d87ac196`).
 - **Schlussprüfungen** der Handtests 2 und 3 und des Halterungs-Baus durch frische Prüfer, Review-Korrekturen (`dcc362f6e`). Nachtbericht `docs/archiv/vor-umps/analysis/2026-10-13-nachtbericht-animationen.md`.
 - **Neue Prüfungen:** `halter_*_bew`, `kombo_frueh_bew` (Eingabe merken, grün, nichts zu bauen), `rolle_schlag_bew`, `hinrichtung_werkzeug_bew`, `duck_sprint_bew`, `schleich_schnell_bew`, `halter_bild_bew`.

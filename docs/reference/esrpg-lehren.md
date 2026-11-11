@@ -143,7 +143,7 @@ Zweck: Erfahrungen, Fehler und Muster aus dem alten Ash (ESRPG-Gerüst, 09.2026 
 - **Ordner je Gegenstand** (`Items/<Gegenstand>/…`), Verschieben mit `rename_asset` (speichert Verweisende selbst, keine Umleitungen); Ordnerumzug nur mit Skript + Prüfung, danach `Intermediate/CachedAssetRegistry` bei Zweifel löschen.
 - **Fertige Pakete in Ruhe lassen:** Ersatz erst, wenn der Ersatz da ist (Replace References, dann ungenutzte Assets listen, dann löschen auf eigenem Zweig mit Tests).
 - **Lizenz:** Herkunft jedes Fremd-Assets sofort in `docs/reference/lager-lizenzen.md` eintragen (Fab/Quixel/CC-BY mit Namensnennung); Pakete ohne Kaufnachweis kennzeichnen. Personal-Lizenz-Modelle in eine Release-Liste (nicht ins ausgelieferte Spiel). Sketchfab-CC-BY nur mit Namensnennung.
-- **Fremde Pakete mit eigenen Skripten verändert:** jede Änderung mit Rückweg dokumentieren (`archiv/esrpg/esrpg-changes.md`-Muster: Datum, Asset, Änderung, Grund, Sicherung). Das Muster gilt für UMPS weiter.
+- **Fremde Pakete mit eigenen Skripten verändert:** jede Änderung mit Rückweg dokumentieren (`esrpg-changes.md` (gelöscht)-Muster: Datum, Asset, Änderung, Grund, Sicherung). Das Muster gilt für UMPS weiter.
 - **Fehlende Fremd-Plugins/Daten:** MetaHuman Creator braucht die Launcher-Option „MetaHuman Creator Core Data“, sonst fehlt das Toolset; Vorlagen-Köpfe nie nebenbei im Arbeits-Editor laden (Speicher, Absturz).
 
 ## 10. Prozess

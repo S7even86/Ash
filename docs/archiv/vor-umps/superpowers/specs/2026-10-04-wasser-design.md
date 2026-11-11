@@ -77,7 +77,7 @@ Alle Werte sind Startwerte für den Handtest und liegen als Variablen in `AC_Ash
 - Bedingung: Spieler steht oder watet (nicht `IsSwimming`), Blick auf die Wasserfläche, Abstand höchstens 2 m, `bDrinkable`.
 - **Trinken:** Animation `A_Jess_Drink_MH`, Ton `SC_Drink_001`, Dauer 2 s, Durst +25 von 100 (`ChangeThirst_BPI`), beliebig wiederholbar.
 - **Krug füllen:** nur wenn `Component_Jar` im Inventar. Eine Aktion = ein Krug, 2 s, entfernt 1 `Component_Jar`, gibt 1 `Usable_WaterJar`.
-- **Krug zurück:** Trinken aus `Usable_WaterJar` gibt 1 `Component_Jar` zurück. Änderung an `BP_Ability_ChangeState_WaterJar` oder der Item-Zeile, Eintrag in `docs/archiv/esrpg/esrpg-changes.md`.
+- **Krug zurück:** Trinken aus `Usable_WaterJar` gibt 1 `Component_Jar` zurück. Änderung an `BP_Ability_ChangeState_WaterJar` oder der Item-Zeile, Eintrag in `docs/reference/esrpg-lehren.md`.
 - Ist das Inventar voll, schlägt Füllen mit Hinweistext fehl und der leere Krug bleibt.
 
 ### 7.2 Nässe
@@ -160,5 +160,5 @@ Nicht ausgeführt geprüft (Editor war gesperrt): Python-Name von `bWaterVolume`
 - Vor jedem Schreiben in `L_AshValley`: Meldung an „Mapbau“ und „P6“, Schreibsperren beachten.
 - Ändert Mapbau den Fluss: `build_water_volumes.py` neu, danach `check_water_volumes.py`.
 - Blueprint-Arbeit braucht die englische Editor-Oberfläche.
-- Änderungen an ESRPG-Assets kommen in `docs/archiv/esrpg/esrpg-changes.md`.
+- Änderungen an ESRPG-Assets kommen in `docs/reference/esrpg-lehren.md`.
 - Nässe, Temperatur und Müdigkeit je Spieler werden gemeinsam in Paket 8 gespeichert.

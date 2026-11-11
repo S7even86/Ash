@@ -29,7 +29,7 @@ Lässt sich die ESRPG-Level-Sperre sauber umgehen, sodass Vorteile an **Fertigke
 3. **Freischalten automatisch:** Erreicht eine Fertigkeit die Stufe, ruft `AC_AshSkills` `TryToLearnCharacterSkill_BPI` auf, kein Klick und keine Punkte nötig. Der ESRPG-Server prüft trotzdem die Anforderung.
 4. **Charakterlevel** bleibt intern 1 und unsichtbar; ESRPG-Erfahrungsquellen (z. B. `DT_Blueprints.Experience`) werden in Paket 9 auf Fertigkeits-Erfahrung umgeleitet.
 5. **Oberfläche:** eigenes `WBP_AshSkillTree` unter `Ash/Systems/Skills/` (Reiter pro Fertigkeit, nutzt ESRPGs `UI_SkillSlot` weiter). `UI_SkillTree` bleibt unverändert und wird nicht mehr angezeigt.
-6. Tags `Ash.Skill.*` kommen über eine eigene Tag-Tabelle `DT_AshGameplayTags` (in `GameplayTagTableList` eingetragen), keine Änderung an ESRPG-Tabellen außer den neuen `DT_Skills`-Zeilen (Eintrag in `docs/archiv/esrpg/esrpg-changes.md`).
+6. Tags `Ash.Skill.*` kommen über eine eigene Tag-Tabelle `DT_AshGameplayTags` (in `GameplayTagTableList` eingetragen), keine Änderung an ESRPG-Tabellen außer den neuen `DT_Skills`-Zeilen (Eintrag in `docs/reference/esrpg-lehren.md`).
 
 Variante B (eigenes Fertigkeits-UI und eigene Vorteils-Logik) ist damit nicht nötig.
 

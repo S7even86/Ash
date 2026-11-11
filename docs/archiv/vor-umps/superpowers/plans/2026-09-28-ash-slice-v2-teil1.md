@@ -4,7 +4,7 @@
 
 **Goal:** Aus dem heutigen Stand (Woche 1 fertig, `L_AshValley` angelegt) wird ein 20-Minuten-Koop-Spielkreis im Tal: MetaHuman-Spieler mit First Person, Sammeln/Herstellen, Tag/Nacht/Wetter mit Temperatur und Müdigkeit, Soulslike-Kampf gegen Banditen und Wölfe, Bauen, Speichern/Laden im Koop – die Basis für Siegel, Fertigkeiten und Questkette in Teil 2.
 
-**Architecture:** Reines Blueprint-Projekt auf ESRPG-V5-Basis. Neue Logik liegt unter `Content/Ash/` nach der Struktur der Spec §3.1 (Systems/…, Characters/…, Items/, World/); ESRPG wird über Kind-Blueprints, neue Komponenten und Tabellenzeilen erweitert, jede Änderung an ESRPG-Assets steht in `docs/archiv/esrpg/esrpg-changes.md`. Claude arbeitet über Epics Unreal MCP (Blueprint-DSL, DataTable-, Asset-, Editor-Werkzeuge) und Python Remote Execution; S7even übernimmt Editor-Arbeit mit Klicks oder Augen (Fab-Migration, Level-Gestaltung, MetaHuman-Creator, Spielen).
+**Architecture:** Reines Blueprint-Projekt auf ESRPG-V5-Basis. Neue Logik liegt unter `Content/Ash/` nach der Struktur der Spec §3.1 (Systems/…, Characters/…, Items/, World/); ESRPG wird über Kind-Blueprints, neue Komponenten und Tabellenzeilen erweitert, jede Änderung an ESRPG-Assets steht in `docs/reference/esrpg-lehren.md`. Claude arbeitet über Epics Unreal MCP (Blueprint-DSL, DataTable-, Asset-, Editor-Werkzeuge) und Python Remote Execution; S7even übernimmt Editor-Arbeit mit Klicks oder Augen (Fab-Migration, Level-Gestaltung, MetaHuman-Creator, Spielen).
 
 **Tech Stack:** Unreal Engine 5.8.3 (Blueprints, World Partition, Data Layers, Niagara, OnlineSubsystemSteam), Epic Unreal MCP + All Toolsets, Python 3.11 (Engine-Python, `Tools/ue_remote.py`), Git + Git LFS, GitHub `S7even86/Ash`.
 
@@ -16,7 +16,7 @@
 - Projekt `G:\Game\Ash\Ash.uproject`. Neue Inhalte nur unter `Content/Ash/` nach Spec §3.1: `Core/`, `Systems/<System>/`, `Characters/{Player,MetaHumans,Enemies,NPCs,Animations}/`, `Items/`, `World/{Maps,Regions}/`, `UI/`, `Shared/`, `Dev/`. Fremdes nach `Content/Vendor/<Paket>/`; `Content/EasySurvivalRPG/` bleibt, wo es ist; `Content/MetaHumans/` bleibt im Wurzel. Keine Nicht-Asset-Dateien unter `Content/` (CSV/JSON/Notizen → `Tools/` oder `docs/`).
 - Blueprints, kein C++ (keine Build Tools). Kein GAS, keine Modular Game Features. C++ nur nach Entscheidung in `docs/decisions/`.
 - Präfixe: `BP_Ash*`, `AC_Ash*`, `BPI_Ash*`, `BFL_Ash*`, `DT_Ash*`, `DA_Ash*`, `ST_Ash_*`, `L_Ash*`, `WBP_Ash*`, `FT_Ash*`, `ANS_Ash*`, `NS_Ash*`. Log-Kategorie `LogAsh`, Präfix `Ash:`.
-- ESRPG-Kern unverändert, wo möglich; **jede Änderung an einem Asset unter `Content/EasySurvivalRPG/` wird in `docs/archiv/esrpg/esrpg-changes.md` eingetragen** (Asset, Was, Warum, Datum).
+- ESRPG-Kern unverändert, wo möglich; **jede Änderung an einem Asset unter `Content/EasySurvivalRPG/` wird in `docs/reference/esrpg-lehren.md` eingetragen** (Asset, Was, Warum, Datum).
 - Assets: nur Fab-Bibliothek (`docs/fab-library/owned-titles_2026-09-28.csv`, 532 Titel); Pakete unterhalb 5.8 über ein Zwischenprojekt der freigegebenen Version migrieren. Unsichere Lizenzen (❓/⚠️) nur als Platzhalter, im Inventar geführt, vor Release ersetzt.
 - Tabellen: Quelle `Tools/ash_tables/*.csv|json`; Änderungen per `DataTableTools.set_rows`/Python; **vor jedem Commit `Tools/export_tables.py` laufen lassen**.
 - Koop-Regel: 4 Spieler im Slice, Auslegung für 8; ein Arbeitspaket ist erst fertig, wenn es mit Host und Client (PIE, 2 Spieler, Listen Server) lief.
@@ -53,13 +53,13 @@ Diese Fälle deckt keine Aufgabe von allein ab; jede Zeile bekommt ihren Test in
 ### Task 1: Task 6 abschließen – Content-Umzug, Bereinigungen, Tal spielbereit, `week-02`
 
 **Files:**
-- Create: `G:\Game\Tools\move_content.py`, `G:\Game\Tools\set_spatial_loading.py`, `G:\Game\docs\archiv/esrpg/esrpg-changes.md`, `G:\Game\docs\tests\week-02-checkliste.md`, ggf. `G:\Game\docs\decisions\0003-vendor-ordner.md`
+- Create: `G:\Game\Tools\move_content.py`, `G:\Game\Tools\set_spatial_loading.py`, `G:\Game\docs\reference/esrpg-lehren.md`, `G:\Game\docs\tests\week-02-checkliste.md`, ggf. `G:\Game\docs\decisions\0003-vendor-ordner.md`
 - Modify: `G:\Game\Tools\setup_valley.py`, `G:\Game\.gitignore`, `G:\Game\README.md`, `G:\Game\Ash\Config\DefaultEngine.ini`, `Tools/ash_tables/DT_Skills.*`, `Tools/ash_tables/DT_CraftingLists.*`, `Tools/ash_tables/DT_LootLists.*`, `Tools/ash_tables/DT_TradeLists.*`
 - Delete: `G:\Game\Ash\Content\Ash\Spike\Demo_WP.ini`
 
 **Interfaces:**
 - Consumes: `L_AshValley` (6.061 Actor-Deskriptoren, 2 PlayerStarts), `Tools/setup_valley.py`, `Tools/export_tables.py`, `Tools/check_disabled.mjs`.
-- Produces: Karte `/Game/Ash/World/Maps/L_AshValley` (Standard-, Editor- und Server-Karte) mit `BP_GameMode_Game`, PlayerStarts auf dem Dorfplatz, ESRPG-Ressourcen; Quixel unter `/Game/Vendor/MedievalGameEnvironment/…` (oder Rückfall dokumentiert); `docs/archiv/esrpg/esrpg-changes.md` als laufendes Protokoll; Tag `week-02`.
+- Produces: Karte `/Game/Ash/World/Maps/L_AshValley` (Standard-, Editor- und Server-Karte) mit `BP_GameMode_Game`, PlayerStarts auf dem Dorfplatz, ESRPG-Ressourcen; Quixel unter `/Game/Vendor/MedievalGameEnvironment/…` (oder Rückfall dokumentiert); `docs/reference/esrpg-lehren.md` als laufendes Protokoll; Tag `week-02`.
 
 - [ ] **Schritt 1: Stand sichern** (Claude) — `git status` sauber? sonst commit „WIP vor Content-Umzug“. Editor geschlossen. `Demo_WP.ini` löschen (`rm Ash/Content/Ash/Spike/Demo_WP.ini`).
 
@@ -87,7 +87,7 @@ Erwartet: 14 Zeilen `ok= True`. Dauer: einige Minuten (17 GB werden nicht kopier
 
 - [ ] **Schritt 3: Verweise und Config prüfen** (Review-Focus 1 + 2; Claude) — `DefaultEngine.ini`: `EditorStartupMap`, `GameDefaultMap`, `ServerDefaultMap` alle auf `/Game/Ash/World/Maps/L_AshValley`. Dann `Tools/wp_count.py` mit `MAP = "/Game/Ash/World/Maps/L_AshValley"`: erwartet `6061` (+ 2 PlayerStarts = 6063 Dateien in `__ExternalActors__/Ash/World/Maps/L_AshValley`). `EditorAppToolset.StartPIE` → `LogsToolset`: Zeile `LoadMap /Game/Ash/World/Maps/L_AshValley`, keine `Failed to load`, keine `LogRedirectors`-Fehler; `CaptureViewport` zeigt das Dorf. `StopPIE`.
 
-- [ ] **Schritt 4: `.gitignore`, README, esrpg-changes** (Claude) — In `.gitignore` die 13 MGE-Muster von `Ash/Content/<Ordner>/` auf `Ash/Content/Vendor/MedievalGameEnvironment/<Ordner>/` ändern, `__ExternalActors__/Maps/` → `__ExternalActors__/Vendor/MedievalGameEnvironment/Maps/` (gleich für `__ExternalObjects__`). README-Abschnitt „MGE wiederherstellen“: `robocopy "I:\MedievalGameEnvironment\Content" "G:\Game\Ash\Content\Vendor\MedievalGameEnvironment" /E /XO` und Hinweis, dass danach einmal `Tools/move_content.py` **nicht** nötig ist (Zielpfad direkt). `docs/archiv/esrpg/esrpg-changes.md` anlegen:
+- [ ] **Schritt 4: `.gitignore`, README, esrpg-changes** (Claude) — In `.gitignore` die 13 MGE-Muster von `Ash/Content/<Ordner>/` auf `Ash/Content/Vendor/MedievalGameEnvironment/<Ordner>/` ändern, `__ExternalActors__/Maps/` → `__ExternalActors__/Vendor/MedievalGameEnvironment/Maps/` (gleich für `__ExternalObjects__`). README-Abschnitt „MGE wiederherstellen“: `robocopy "I:\MedievalGameEnvironment\Content" "G:\Game\Ash\Content\Vendor\MedievalGameEnvironment" /E /XO` und Hinweis, dass danach einmal `Tools/move_content.py` **nicht** nötig ist (Zielpfad direkt). `docs/reference/esrpg-lehren.md` anlegen:
 
 ```markdown
 # Änderungen an ESRPG-Assets (Content/EasySurvivalRPG)
@@ -98,7 +98,7 @@ Erwartet: 14 Zeilen `ok= True`. Dauer: einige Minuten (17 GB werden nicht kopier
 
 `git status`: die Umbenennung von `__ExternalActors__/Ash/Maps/…` → `…/Ash/World/Maps/…` erscheint als Rename (LFS-Pointer unverändert).
 
-- [ ] **Schritt 5: Bereinigungen in Tabellen** (Claude, MCP) — `DataTableTools.remove_rows` auf `DT_Skills`: Zeilen `Firearms`, `Blunderbuss` (Namen vorher mit `list_rows` bestätigen). `Teleportation`: in `Tools/ash_tables/DT_Items.json` den Zeilennamen suchen (`grep -i teleport Tools/ash_tables/*.json`), dann mit `Tools/find_refs.mjs` alle Vorkommen in `DT_CraftingLists`, `DT_LootLists`, `DT_TradeLists` finden und per `set_rows` entfernen (Muster wie `Tools/build_disable_payloads.mjs`); `DT_Items` bleibt. `Tools/disabled_items.csv` um die Zeile `Usable_Teleportation,magie` (tatsächlicher Name) ergänzen; `node Tools/check_disabled.mjs` → `DISABLED CHECK PASSED`. `Tools/export_tables.py` laufen lassen. Einträge in `docs/archiv/esrpg/esrpg-changes.md`.
+- [ ] **Schritt 5: Bereinigungen in Tabellen** (Claude, MCP) — `DataTableTools.remove_rows` auf `DT_Skills`: Zeilen `Firearms`, `Blunderbuss` (Namen vorher mit `list_rows` bestätigen). `Teleportation`: in `Tools/ash_tables/DT_Items.json` den Zeilennamen suchen (`grep -i teleport Tools/ash_tables/*.json`), dann mit `Tools/find_refs.mjs` alle Vorkommen in `DT_CraftingLists`, `DT_LootLists`, `DT_TradeLists` finden und per `set_rows` entfernen (Muster wie `Tools/build_disable_payloads.mjs`); `DT_Items` bleibt. `Tools/disabled_items.csv` um die Zeile `Usable_Teleportation,magie` (tatsächlicher Name) ergänzen; `node Tools/check_disabled.mjs` → `DISABLED CHECK PASSED`. `Tools/export_tables.py` laufen lassen. Einträge in `docs/reference/esrpg-lehren.md`.
 
 - [ ] **Schritt 6: VSM einschalten und messen** (Claude + S7even) — `DefaultEngine.ini`: `r.Shadow.Virtual.Enable=1`. S7even startet PIE auf `L_AshValley`, Konsole `stat fps`, 30 s auf dem Dorfplatz stehen und einmal drehen: FPS-Wert vorher (VSM aus, aus Schritt 3) und nachher notieren in `docs/tests/week-02-checkliste.md`. Bleibt ≥ 60 → VSM bleibt an; sonst zurück auf 0 und Notiz in der Checkliste.
 
@@ -141,7 +141,7 @@ Erwartet: `n` = Anzahl der platzierten ESRPG-Actors (Regel 1 aus DEC1). Pfad von
 cd /g/Game && git add -A Ash/Content/Ash Ash/Content/__ExternalActors__/Ash Ash/Config Tools docs .gitignore README.md && git commit -q -m "Ash: Content-Struktur (World/Maps, Vendor), Bereinigungen, L_AshValley spielbereit, VSM" && git tag -a week-02 -m "Woche 2: Tal-Karte spielbereit" && git push origin phase0-fundament week-02
 ```
 
-**Abnahme:** Checkliste Woche 2 komplett; Karte unter `/Game/Ash/World/Maps/`; Quixel unter `Vendor/` oder Entscheidung 0003; `check_disabled.mjs` grün; `docs/archiv/esrpg/esrpg-changes.md` vorhanden.
+**Abnahme:** Checkliste Woche 2 komplett; Karte unter `/Game/Ash/World/Maps/`; Quixel unter `Vendor/` oder Entscheidung 0003; `check_disabled.mjs` grün; `docs/reference/esrpg-lehren.md` vorhanden.
 
 ---
 
@@ -152,7 +152,7 @@ cd /g/Game && git add -A Ash/Content/Ash Ash/Content/__ExternalActors__/Ash Ash/
 **Files:**
 - Create (Editor): `/Game/Ash/Characters/MetaHumans/{MH_Ash_M, MH_Ash_F}`, `/Game/Ash/Characters/Player/BP_AshPlayerCharacter`, `/Game/Ash/Characters/Animations/{IK_Jess, RTG_Jess_To_MH, ABP_Jess_MH, Retargeted/…}`, `/Game/Ash/Characters/Animations/DT_AshAnimations_Player`
 - Create: `G:\Game\Tools\retarget_anims.py`, `G:\Game\docs\tests\week-03-checkliste.md`, ggf. `G:\Game\docs\decisions\0004-charakter.md`
-- Modify: `G:\Game\Ash\Ash.uproject` (Plugins), `BP_GameInstance` Default-Werte (ESRPG → Eintrag in `docs/archiv/esrpg/esrpg-changes.md`)
+- Modify: `G:\Game\Ash\Ash.uproject` (Plugins), `BP_GameInstance` Default-Werte (ESRPG → Eintrag in `docs/reference/esrpg-lehren.md`)
 
 **Interfaces:**
 - Consumes: `BP_Character_Player_Survivor`, `ABP_Jess`, `SK_Jess_Skeleton` (UE4-Knochennamen), `DT_Animations_Player` (132 Zeilen), Sockets `socket_weapon_r, socket_backpack, hand_r_magic, hand_l_magic, hand_r_torch` (Befunde Plan 27.09., Task 7).
@@ -165,7 +165,7 @@ cd /g/Game && git add -A Ash/Content/Ash Ash/Content/__ExternalActors__/Ash Ash/
 - [ ] **Schritt 3: IK Rig Jess** (Claude, Python) — `IKRigDefinition` `/Game/Ash/Characters/Animations/IK_Jess`, Vorschau-Mesh `SK_Jess_Body_001`, `apply_auto_generated_retarget_definition()`, `apply_auto_fbik()`. Prüfen: `get_retarget_chains()` enthält Spine, Neck, Head, LeftArm, RightArm, LeftLeg, RightLeg, Finger.
 - [ ] **Schritt 4: Retargeter** (Claude, Python) — `IKRetargeter` `RTG_Jess_To_MH`: Quelle `IK_Jess`, Ziel `/MetaHumanCharacter/Animation/Retargeting/RTG_MH_IKRig` bzw. auto-generiertes Rig des MetaHuman-Körpers; `add_default_ops()`, `auto_map_chains()`, `auto_align_all_bones()` (Jess in A-Pose). Sichtprüfung durch S7even (Arme, Finger, Füße).
 - [ ] **Schritt 5: Batch-Retarget** (Claude, Python `Tools/retarget_anims.py`) — Quellen = alle Anim-Assets, die `ABP_Jess` oder `DT_Animations_Player` referenzieren (`AssetTools.get_dependencies`); `IKRetargetBatchOperation.duplicate_and_retarget(assets, source_mesh, target_mesh, retargeter, suffix="_MH", folder="/Game/Ash/Characters/Animations/Retargeted")`; `ABP_Jess` → `ABP_Jess_MH`. `DT_AshAnimations_Player` = Kopie von `DT_Animations_Player` mit `_MH`-Pfaden (CSV aus `Tools/ash_tables`, Python-Ersetzung, `DataTableTools.import_file`). Prüfen: Anzahl retargeteter Assets = Anzahl Quellen; `ABP_Jess_MH` kompiliert.
-- [ ] **Schritt 6: `BP_AshPlayerCharacter`** (Claude, MCP) — `BlueprintTools.create("/Game/Ash/Characters/Player", "BP_AshPlayerCharacter", parent "BP_Character_Player_Survivor")`; Leader-`Mesh` = MetaHuman-Körper mit `ABP_Jess_MH`; Jess-Folge-Meshes leeren; MetaHuman-Gesicht/Haare als Folge-Meshes (Leader Pose); Sockets aus der Befundliste am MetaHuman-Körper (`SkeletalMeshTools.add_socket`); Animationstabelle auf `DT_AshAnimations_Player` (Variable per `list_variables` ermitteln). `BP_GameInstance.PlayerCharacterClass(es)` → `BP_AshPlayerCharacter` (Default-Wert; Eintrag in `docs/archiv/esrpg/esrpg-changes.md`). `compile_blueprint(warnings_as_errors=true)`.
+- [ ] **Schritt 6: `BP_AshPlayerCharacter`** (Claude, MCP) — `BlueprintTools.create("/Game/Ash/Characters/Player", "BP_AshPlayerCharacter", parent "BP_Character_Player_Survivor")`; Leader-`Mesh` = MetaHuman-Körper mit `ABP_Jess_MH`; Jess-Folge-Meshes leeren; MetaHuman-Gesicht/Haare als Folge-Meshes (Leader Pose); Sockets aus der Befundliste am MetaHuman-Körper (`SkeletalMeshTools.add_socket`); Animationstabelle auf `DT_AshAnimations_Player` (Variable per `list_variables` ermitteln). `BP_GameInstance.PlayerCharacterClass(es)` → `BP_AshPlayerCharacter` (Default-Wert; Eintrag in `docs/reference/esrpg-lehren.md`). `compile_blueprint(warnings_as_errors=true)`.
 - [ ] **Schritt 7: Test** (S7even, Claude prüft Log/FPS) — `docs/tests/week-03-checkliste.md`: Gehen, Sprinten, Springen, Schlagen, Baum fällen, Bauen, Fackel in der Hand ohne T-Pose; 2 Spieler sehen einander korrekt; `stat fps` ≥ 60 mit beiden MetaHumans im Bild.
 - [ ] **Schritt 8: Commit** — Assets unter `Ash/Content/Ash/Characters`, `Tools/retarget_anims.py`, Checkliste; Tag erst nach Task 3.
 
@@ -179,7 +179,7 @@ cd /g/Game && git add -A Ash/Content/Ash Ash/Content/__ExternalActors__/Ash Ash/
 
 **Files:**
 - Create (Editor): `/Game/Ash/Systems/Camera/AC_AshCameraMode`
-- Modify: `G:\Game\Ash\Config\DefaultInput.ini`, `DT_StanceCameraSettings` (neue Zeile, ESRPG → `archiv/esrpg/esrpg-changes.md`), `BP_AshPlayerCharacter` (Override `SetAimingCamera`, Input-Event), `BP_GameSave_Settings` (Bool `AshFirstPerson`, ESRPG → `archiv/esrpg/esrpg-changes.md`), `docs/tests/week-03-checkliste.md`
+- Modify: `G:\Game\Ash\Config\DefaultInput.ini`, `DT_StanceCameraSettings` (neue Zeile, ESRPG → `reference/esrpg-lehren.md`), `BP_AshPlayerCharacter` (Override `SetAimingCamera`, Input-Event), `BP_GameSave_Settings` (Bool `AshFirstPerson`, ESRPG → `reference/esrpg-lehren.md`), `docs/tests/week-03-checkliste.md`
 
 **Interfaces:**
 - Produces: `AC_AshCameraMode` mit `bFirstPerson (bool, lokal, nicht repliziert)`, `ToggleCameraMode()`, Dispatcher `OnCameraModeChanged(bFirstPerson)`.
@@ -210,7 +210,7 @@ cd /g/Game && git add -A Ash/Content/Ash Ash/Content/__ExternalActors__/Ash Ash/
 - [ ] **Spike A: Fertigkeiten ohne Level** (Claude) — Fragen: Wo prüft ESRPG `RequiredCharacterLevel` und `RequiredSkillPoints`? Woher kommen Skillpunkte? Vorgehen: `AssetTools.find_assets name:"SkillTree"` und `"AbilitySystem"`; `list_functions`/`read_graph_dsl` auf `UI_SkillTree`, `UI_SkillSlot`, `BP_AbilitySystemComponent`, `BP_Ability_AddExperience`; Testzeile `Ash_TestSkill` in `DT_Skills` mit `RequiredCharacterLevel 0`, `RequiredSkillPoints 0` → im PIE freischaltbar? Ergebnis in `0002-fertigkeiten.md`: **Variante A** (ESRPG-Skilltree bleibt; `AC_AshSkills` liefert Stufen, Sperre per Override auf `RequiredSkillLevel`) oder **Variante B** (eigenes `WBP_AshSkills`, ESRPG-Skilltree ungenutzt). Testzeile danach entfernen.
 - [ ] **Spike B: Runtime-Data-Layer + Speichern** (Claude, auf `/Game/Ash/Dev/Spike/Demo_WP`) — Data Layer Asset `DL_SpikeCorrupted` (Runtime), 3 StaticMesh-Actors zuordnen, Initial State `Unloaded`; Level-Blueprint: Taste K → `SetDataLayerRuntimeState(Activated)`; ESRPG speichern, Neustart, laden: Ist der Layer nach dem Laden wieder aus (erwartet, weil ESRPG ihn nicht kennt) → dann muss der Weltzustand den Layer-Zustand beim Laden wiederherstellen (Teil 2). Ergebnis in `0005-data-layers.md` mit dem gemessenen Verhalten.
 - [ ] **Spike C: Dialog-Bedingungen** (Claude) — `DataTableTools.get_schema DT_DialogueReplies` und `read_graph_dsl BP_Dialogue_Base` (Antwort-Filterung): Gibt es Felder wie `RequiredQuest`, `RequiredItem`, `Condition`? Ergebnis in `0006-dialog-bedingungen.md`: **ESRPG erweitern** (neue Spalte `AshCondition` + Prüfung in einer Kind-Klasse `BP_AshDialogue_Base`) oder **Defender Dialogue System** (Fab 5.8 ✅) mit Begründung.
-- [ ] **Spike D: ESRPG-Fassung** (S7even 10 min, Claude) — S7even öffnet im Epic-Launcher/Fab die Bibliothek → „Easy Survival RPG V5“ → Version für 5.8 und Datum notieren. Claude vergleicht mit `Tools/ash_tables`-Export (Zeilenzahlen) und dem Projekt (`DefaultEngine.ini` Kommentar-Version, falls vorhanden). Ergebnis in `0007-esrpg-version.md`: neuer Stand ja/nein; wenn ja: Migrationsweg (frische 5.8-Kopie → unsere Änderungen aus `archiv/esrpg/esrpg-changes.md` erneut anwenden) und Zeitpunkt (vor Task 7).
+- [ ] **Spike D: ESRPG-Fassung** (S7even 10 min, Claude) — S7even öffnet im Epic-Launcher/Fab die Bibliothek → „Easy Survival RPG V5“ → Version für 5.8 und Datum notieren. Claude vergleicht mit `Tools/ash_tables`-Export (Zeilenzahlen) und dem Projekt (`DefaultEngine.ini` Kommentar-Version, falls vorhanden). Ergebnis in `0007-esrpg-version.md`: neuer Stand ja/nein; wenn ja: Migrationsweg (frische 5.8-Kopie → unsere Änderungen aus `reference/esrpg-lehren.md` erneut anwenden) und Zeitpunkt (vor Task 7).
 - [ ] **Commit** — nur `docs/decisions/*`; Spike-Assets bleiben lokal.
 
 **Abnahme:** vier Entscheidungsdokumente mit Frage, Vorgehen, Messung, Entscheidung, Kosten bei Irrtum.
@@ -223,14 +223,14 @@ cd /g/Game && git add -A Ash/Content/Ash Ash/Content/__ExternalActors__/Ash Ash/
 
 **Files:**
 - Create (Editor): `/Game/Ash/Items/Resources/{BP_AshTree_Spruce, BP_AshTree_Oak, BP_AshMine_Copper, BP_AshCollectable_Herb_{Yarrow,Nettle,Moss}, BP_AshCollectable_Berry}` (Kinder von `BP_Tree_Base`, `BP_Mine_Iron`, `BP_Collectable_*`), `/Game/Ash/Items/BP_AshCarcass` (Kind von `BP_LootContainer`), `/Game/Ash/Items/DT_AshItemExt` (Struct `S_AshItemExt`), `/Game/Ash/Items/BP_AshBedroll` (Bauteil), Icons unter `/Game/Ash/Items/Icons/`
-- Modify: `DT_Items`, `DT_Blueprints`, `DT_CraftingLists`, `DT_LootLists`, `DT_StartingEquipment`, `DT_BuildingObjects`, `DT_BuildingLists` (alle ESRPG → `archiv/esrpg/esrpg-changes.md`; Quelle `Tools/ash_tables/`)
+- Modify: `DT_Items`, `DT_Blueprints`, `DT_CraftingLists`, `DT_LootLists`, `DT_StartingEquipment`, `DT_BuildingObjects`, `DT_BuildingLists` (alle ESRPG → `reference/esrpg-lehren.md`; Quelle `Tools/ash_tables/`)
 - Create: `Tools/ash_tables/ash_items_slice.csv` (Quelle der neuen Zeilen), `docs/tests/week-05-checkliste.md`
 
 **Interfaces:**
 - Consumes: Stationen `Workbench`, `Campfire`, `Mortar` (Zeilen in `DT_CraftingLists`); ESRPG-Ernte-Logik (`BP_Tree_Base`, `BP_Mine_*`, Loot-Listen `Tree_Hit`, `Tree_Destruct`, `Mine_DestructStage_*`).
 - Produces: Item-Zeilen `Ash_*` (Holz Fichte/Eiche, Kupfererz, 3 Kräuter, Beeren, Fell, Fleisch, Sehne, Knochen, Leinen, Wolle, Leder, Verband, Kräutertrank, Fackel, Schlafrolle, Kleidung `Ash_Cloth_{Linen,Wool,Leather}_{Body,Legs}`), Rezepte `Ash_Recipe_*` (~25), `DT_AshItemExt` mit `Insulation` pro Kleidungszeile (Leinen 5, Wolle 15, Leder 10 je Teil), `BP_AshCarcass` mit `RequiredToolTag = Ash.Tool.Knife`, `BP_AshBedroll` mit `BedQuality = 0.3` (Bett 1.0), `Item_AshBedroll` (Gewicht 8).
 
-- [ ] **Schritt 1: Tabellen-Quelle** (Claude) — `Tools/ash_tables/ash_items_slice.csv` nach ESRPG-Schema (`get_schema DT_Items`) mit den Zeilen oben (Gewicht, Stapel, Kategorie, Icon-Pfad, `CanDecay` bei Fleisch/Beeren, `MaxDurability` bei Werkzeugen/Kleidung). Rezepte in `DT_Blueprints` (`RequiredTime` 3–10 s, `Experience` 5–20 → später Handwerk) und Zuordnung in `DT_CraftingLists` (Workbench/Campfire/Mortar/Character). `DT_StartingEquipment`: Zeile `Ash_Start` = nur Fackel. Import per `DataTableTools.add_rows`/`set_rows`; Export; Einträge in `archiv/esrpg/esrpg-changes.md`.
+- [ ] **Schritt 1: Tabellen-Quelle** (Claude) — `Tools/ash_tables/ash_items_slice.csv` nach ESRPG-Schema (`get_schema DT_Items`) mit den Zeilen oben (Gewicht, Stapel, Kategorie, Icon-Pfad, `CanDecay` bei Fleisch/Beeren, `MaxDurability` bei Werkzeugen/Kleidung). Rezepte in `DT_Blueprints` (`RequiredTime` 3–10 s, `Experience` 5–20 → später Handwerk) und Zuordnung in `DT_CraftingLists` (Workbench/Campfire/Mortar/Character). `DT_StartingEquipment`: Zeile `Ash_Start` = nur Fackel. Import per `DataTableTools.add_rows`/`set_rows`; Export; Einträge in `reference/esrpg-lehren.md`.
 - [ ] **Schritt 2: Ressourcen-Blueprints** (Claude, MCP) — Kinder anlegen, Meshes zuweisen (Fichte/Eiche: Megascans Trees bzw. MGE-Fichte; Kupfer: `BP_Mine_Iron`-Mesh mit Kupfer-Material; Kräuter/Beeren: Megascans-Pflanzen), Loot-Listen `Ash_Tree_Spruce_Hit/Destruct`, `Ash_Mine_Copper_*`, `Ash_Herb_*` in `DT_LootLists`. S7even ersetzt danach die Palmen-Platzhalter aus Task 1 im Tal durch die neuen Bäume und setzt 20 Kräuter/Beeren (Claude zählt mit `get_all_level_actors`, setzt `is_spatially_loaded=false` mit `Tools/set_spatial_loading.py`).
 - [ ] **Schritt 3: Zerlegen** (Claude, DSL) — `BP_AshCarcass`: Variable `RequiredToolTag (GameplayTag)`; Interaktions-Funktion von `BP_LootContainer` per `list_functions` ermitteln (die, die `UI_LootContainer` öffnet) und in der Kindklasse überschreiben: hat der Spieler ein ausgerüstetes Item mit Tag `Ash.Tool.Knife` (Hotbar/Equipment per `BP_EquipmentComponent`-Funktion) → Eltern-Aufruf, sonst Meldung `Ash: Messer nötig` (ESRPG-Notify-Widget, Funktion per `find_node_types "Notification"`). Tiere (Paket 7) spawnen beim Tod `BP_AshCarcass` statt des Standard-Loot-Bags – Hook wird in Task 7 gesetzt; hier reicht ein Test-Spawn in `L_AshTests`.
 - [ ] **Schritt 4: Kleidung mit Isolation** (Claude) — `S_AshItemExt {Insulation: float, HeatResist: float}`; `DT_AshItemExt` (RowName = Item-Zeile) mit den Werten oben; `BFL_AshItems.GetInsulation(Character) → float` summiert über alle Equipment-Slots (Slots per `BP_EquipmentComponent` `list_functions` lesen). Wird in Task 6 konsumiert.
@@ -248,7 +248,7 @@ cd /g/Game && git add -A Ash/Content/Ash Ash/Content/__ExternalActors__/Ash Ash/
 
 **Files:**
 - Create (Editor): `/Game/Ash/Core/BP_AshGameState` (Kind von `BP_GameState_Base`), `/Game/Ash/Systems/Weather/{BP_AshWeatherManager, DT_AshWeather, E_AshWeatherState, E_AshSeason}`, `/Game/Ash/Systems/Survival/{AC_AshTemperature, BPI_AshHeatSource, BFL_AshTemperature, DT_AshTemperature, AC_AshFatigue, BP_AshStatusEffect_Cold, BP_AshStatusEffect_Freezing, BP_AshStatusEffect_Exhausted}`, `/Game/Ash/Items/BP_AshCampfire` (Kind von `BP_Building_Campfire`), `/Game/Ash/UI/WBP_AshThermometer`, `/Game/Ash/Dev/Tests/{L_AshTests, FT_AshTemperature, FT_AshWeather}`
-- Modify: `BP_AshPlayerCharacter` (Komponenten anhängen), `BP_GameMode_Game` GameState-Klasse → `BP_AshGameState` (ESRPG-Default-Wert → `archiv/esrpg/esrpg-changes.md`; Alternative: Kind `BP_AshGameMode` in `Core/` und `GlobalDefaultGameMode` umstellen – bevorzugt, kein ESRPG-Eingriff), `DT_Attributes` (Zeile `Fatigue` → `archiv/esrpg/esrpg-changes.md`), `DT_BuildingObjects` (Lagerfeuer-Zeile auf `BP_AshCampfire`)
+- Modify: `BP_AshPlayerCharacter` (Komponenten anhängen), `BP_GameMode_Game` GameState-Klasse → `BP_AshGameState` (ESRPG-Default-Wert → `reference/esrpg-lehren.md`; Alternative: Kind `BP_AshGameMode` in `Core/` und `GlobalDefaultGameMode` umstellen – bevorzugt, kein ESRPG-Eingriff), `DT_Attributes` (Zeile `Fatigue` → `reference/esrpg-lehren.md`), `DT_BuildingObjects` (Lagerfeuer-Zeile auf `BP_AshCampfire`)
 - Create: `docs/tests/week-06-checkliste.md`
 
 **Interfaces:**
@@ -283,7 +283,7 @@ cd /g/Game && git add -A Ash/Content/Ash Ash/Content/__ExternalActors__/Ash Ash/
 
 **Files (Überblick, Details in den Teilplänen):**
 - Create (Editor): `/Game/Ash/Systems/Combat/{AC_AshDodge, AC_AshLockOn, AC_AshHitReact, AC_AshDowned, ANS_AshParryWindow, DT_AshCombatTuning, BFL_AshCombat, BP_AshStatusEffect_Staggered, AM_AshDodge_{F,B,L,R}, AM_AshHitReact_{F,B,L,R}}`, `/Game/Ash/UI/{WBP_AshTargetHealth, WBP_AshDowned}`, `/Game/Ash/Items/Weapons/{BP_AshWeapon_Sword, _Axe, _Spear, _Bow}` + Tabellenzeilen, `/Game/Ash/Characters/Enemies/{BP_AshEnemy_Bandit_Melee, _Archer, _Leader, BP_AshEnemy_Wolf}` + KI-Teile (`BT_AshBandit`, `BTT_AshFlee`, `EQS_AshSurround` o. ä.), `/Game/Ash/World/Regions/BP_AshSpawnPoint` (Kind von `BP_SpawnPoint`)
-- Modify: `BP_AshPlayerCharacter` (Inputs Ausweichen/Lock-on/Wiederbeleben, Komponenten, Schadens-Eingang, Tod-Override), `DefaultInput.ini` (`AshDodge` = Left Alt, `AshLockOn` = mittlere Maustaste), `DT_Attributes`/`DT_AttributesPresets` (`Ash_Bandit*`, `Ash_Wolf`), `DT_Relationships` (`Ash_Bandits`, `Ash_Wildlife`, Spieler untereinander kein Schaden), `DT_SpawnSettings`, `DT_LootLists`, `DT_Blueprints` (Reparatur, Waffen-Rezepte), ESRPG-Grafik-/Spieleinstellungen (Schalter Schadenszahlen) – ESRPG-Eingriffe → `archiv/esrpg/esrpg-changes.md`
+- Modify: `BP_AshPlayerCharacter` (Inputs Ausweichen/Lock-on/Wiederbeleben, Komponenten, Schadens-Eingang, Tod-Override), `DefaultInput.ini` (`AshDodge` = Left Alt, `AshLockOn` = mittlere Maustaste), `DT_Attributes`/`DT_AttributesPresets` (`Ash_Bandit*`, `Ash_Wolf`), `DT_Relationships` (`Ash_Bandits`, `Ash_Wildlife`, Spieler untereinander kein Schaden), `DT_SpawnSettings`, `DT_LootLists`, `DT_Blueprints` (Reparatur, Waffen-Rezepte), ESRPG-Grafik-/Spieleinstellungen (Schalter Schadenszahlen) – ESRPG-Eingriffe → `reference/esrpg-lehren.md`
 - Create: Prüfskripte `Tools/check_combat_*.py`, `docs/tests/week-08-checkliste.md`
 
 **Interfaces (Kern):**
@@ -303,7 +303,7 @@ cd /g/Game && git add -A Ash/Content/Ash Ash/Content/__ExternalActors__/Ash Ash/
 - [ ] **7d Wolf** (Claude) — `BP_AshEnemy_Wolf` (Animal Variety Pack, schon in Ash), Fraktion `Ash_Wildlife`, Rudel 2–3 nachts (`ActiveFromHour 21`, `ActiveToHour 5`), Einkreisen, Flucht verletzt; Tod → `BP_AshCarcass` (Task 5).
 - [ ] **7e Tod, Grab, Wiederbeleben** (Claude, DSL) — Grab-Regel (Tod-/Drop-Funktion in `BP_AshPlayerCharacter` überschreiben), Respawn am zuletzt benutzten Bett/Schlafrolle, `AC_AshDowned` + `WBP_AshDowned` (Koop), kein Eigenbeschuss (Fraktion/Schadens-Eingang).
 - [ ] **7f Test im Spiel** (S7even) — `docs/tests/week-08-checkliste.md`: alle Punkte aus 7a–7e; Bandit und Spieler sterben nach 5–6 Treffern; Banditenlager zu zweit schaffbar; Wölfe nur nachts; im Koop keine Doppelgänger/Teleports; alle `check_combat_*` grün.
-- [ ] **7g Commit und Tag `week-08`** (Export vorher; Einträge in `archiv/esrpg/esrpg-changes.md`).
+- [ ] **7g Commit und Tag `week-08`** (Export vorher; Einträge in `reference/esrpg-lehren.md`).
 
 **Abnahme:** Checkliste Woche 8 komplett; alle Kampf-Prüfungen grün.
 
@@ -315,7 +315,7 @@ cd /g/Game && git add -A Ash/Content/Ash Ash/Content/__ExternalActors__/Ash Ash/
 
 **Files:**
 - Create (Editor): `/Game/Ash/Items/Building/{SM_Ash_Wood_*}` (Duplikate der ESRPG-Holz-Meshes mit Megascans-Materialien) oder Material-Instanzen `MI_Ash_Wood_*` unter `/Game/Ash/Shared/Materials/`, Bauteil-Zeilen `Ash_Wood_{Foundation,Wall,Door,Roof,Stairs,Fence}` in `DT_BuildingObjects`/`DT_BuildingLists`, `BP_AshBlockZone_Village` (Instanz von `BP_BlockBuildingZone_Box` in der Karte), `/Game/Ash/Core/BFL_AshSave` (`CanSaveHere(Character) → bool`)
-- Modify: `BP_AshPlayerCharacter` (Speicher-Sperre), ESRPG `UI_PauseMenu`/`UI_SaveGameMenu`-Aufruf und Koop-Laden (`LoadGame_BPI IsMultiplayer`) – **Eingriffe in ESRPG-Widgets nur über `archiv/esrpg/esrpg-changes.md`**, bevorzugt Kind-Widgets `WBP_AshPauseMenu` mit Umbiegen der HUD-Referenz in `BP_AshPlayerCharacter`
+- Modify: `BP_AshPlayerCharacter` (Speicher-Sperre), ESRPG `UI_PauseMenu`/`UI_SaveGameMenu`-Aufruf und Koop-Laden (`LoadGame_BPI IsMultiplayer`) – **Eingriffe in ESRPG-Widgets nur über `reference/esrpg-lehren.md`**, bevorzugt Kind-Widgets `WBP_AshPauseMenu` mit Umbiegen der HUD-Referenz in `BP_AshPlayerCharacter`
 - Create: `docs/tests/slice-loop-checkliste.md`
 
 **Interfaces:**

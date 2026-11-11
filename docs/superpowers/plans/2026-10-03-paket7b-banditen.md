@@ -4,11 +4,11 @@
 
 **Goal:** Ein Banditenlager im Tal mit 3 Nahkämpfern, 2 Bogenschützen und 1 Anführer, die Spieler angreifen, sich nicht gegenseitig bekämpfen, verletzt fliehen, das Lager gemeinsam verteidigen und nach `CampRespawnDays` neu besetzt werden – Aussehen aus dem Fantasy Characters Pack.
 
-**Architecture:** Banditen sind Kinder der ESRPG-Menschen (`BP_Character_Human_Melee`/`_Archer`) – alle ESRPG-KI, Angriffe, Schaden, Tod und Loot bleiben. Das ESRPG-Modell (Jess) läuft unsichtbar weiter; darüber sitzt das Fantasy-Modell, das die Pose zur Laufzeit übernimmt (`RetargetPoseFromMesh`, Retargeter Jess → UE4-Mannequin). Eigenes Verhalten (Flucht, Abklingzeit, Ansturm, Lager) steckt in einem Bauteil `AC_AshBandit` und eigenen Behavior-Tree-Kopien; ESRPG-Dateien bleiben unverändert (Ausnahmen nur über `archiv/esrpg/esrpg-changes.md`).
+**Architecture:** Banditen sind Kinder der ESRPG-Menschen (`BP_Character_Human_Melee`/`_Archer`) – alle ESRPG-KI, Angriffe, Schaden, Tod und Loot bleiben. Das ESRPG-Modell (Jess) läuft unsichtbar weiter; darüber sitzt das Fantasy-Modell, das die Pose zur Laufzeit übernimmt (`RetargetPoseFromMesh`, Retargeter Jess → UE4-Mannequin). Eigenes Verhalten (Flucht, Abklingzeit, Ansturm, Lager) steckt in einem Bauteil `AC_AshBandit` und eigenen Behavior-Tree-Kopien; ESRPG-Dateien bleiben unverändert (Ausnahmen nur über `reference/esrpg-lehren.md`).
 
 **Tech Stack:** UE 5.8.3, ESRPG V5, Epic Unreal MCP (Blueprint-DSL), Python im Editor, IK Retargeter.
 
-**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 (Fragerunde Kampf B1–B5), Plan `docs/archiv/vor-umps/superpowers/plans/2026-09-28-ash-slice-v2-teil1.md` Task 7b. Grundlagen: `docs/archiv/esrpg/esrpg-intern.md` §8 (KI, gelesen 03.10.), `docs/archiv/esrpg/esrpg-community-wissen.md` §1.5, `docs/archiv/vor-umps/analysis/2026-10-03-abgleich-tutorials.md` (+ Teil 2).
+**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 (Fragerunde Kampf B1–B5), Plan `docs/archiv/vor-umps/superpowers/plans/2026-09-28-ash-slice-v2-teil1.md` Task 7b. Grundlagen: `docs/reference/esrpg-lehren.md` §8 (KI, gelesen 03.10.), `docs/reference/esrpg-lehren.md` §1.5, `docs/archiv/vor-umps/analysis/2026-10-03-abgleich-tutorials.md` (+ Teil 2).
 
 ## Global Constraints
 
@@ -39,7 +39,7 @@
 
 ### Task 2: Fraktion „Banditen“
 
-**Files:** Modify `E_Faction` (+ `Bandit`), `DT_Relationships` (Zeile Bandit), ESRPG-Eingriff → `docs/archiv/esrpg/esrpg-changes.md`. Create `Tools/setup_bandit_faction.py`.
+**Files:** Modify `E_Faction` (+ `Bandit`), `DT_Relationships` (Zeile Bandit), ESRPG-Eingriff → `docs/reference/esrpg-lehren.md`. Create `Tools/setup_bandit_faction.py`.
 
 - [ ] Prüfung: zwei Banditen-Puppen (Fraktion Bandit) neben dem Spieler – Spieler in Sicht → Ziel = Spieler; Bandit A trifft Bandit B versehentlich → B greift A **nicht** an.
 - [ ] `E_Faction` um `Bandit` erweitern. Python kann User-Enums nicht ändern → Editor-Oberfläche über das SlateInspector-Werkzeug (Muster `Tools/ash_rpc.mjs`). Rückfall, falls das scheitert: Fraktion `Undead` mit eigener Beziehungszeile (Ruling im Ledger).

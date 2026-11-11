@@ -8,14 +8,14 @@
 
 **Tech Stack:** UE 5.8.3, ESRPG V5, Blueprint-DSL über Epics Unreal MCP (`write_graph_dsl`, `add_function_graph`, `create_node`/`connect_pins`), Engine-Python über `Tools/ue_remote.py`, Prüfungen in Play mit 2 Fenstern (Listen Server) über `Tools/run_check.sh`.
 
-**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 „Kampf“ + Absatz „Fragerunde Kampf 03./04.10.“; Gliederung in `docs/archiv/vor-umps/superpowers/plans/2026-09-28-ash-slice-v2-teil1.md` Task 7 (7a). ESRPG-Befunde: `C:/Users/s7eve/AppData/Local/Temp/claude/G--Game/e414c90e-4408-497b-9d1a-8efd11624ab7/scratchpad/esrpg_combat_research.md` (Recherche 04.10.; in Task 1 nach `docs/archiv/esrpg/esrpg-intern.md` §7 übernehmen, der Scratchpad ist flüchtig).
+**Spec:** `docs/superpowers/specs/2026-09-28-ash-slice-v2-design.md` §4.2 „Kampf“ + Absatz „Fragerunde Kampf 03./04.10.“; Gliederung in `docs/archiv/vor-umps/superpowers/plans/2026-09-28-ash-slice-v2-teil1.md` Task 7 (7a). ESRPG-Befunde: `C:/Users/s7eve/AppData/Local/Temp/claude/G--Game/e414c90e-4408-497b-9d1a-8efd11624ab7/scratchpad/esrpg_combat_research.md` (Recherche 04.10.; in Task 1 nach `docs/reference/esrpg-lehren.md` §7 übernehmen, der Scratchpad ist flüchtig).
 
 ## Global Constraints
 
 - Engine 5.8.3, Editor-Sprache Englisch (sonst leere DSL). Kein C++.
 - Kein Kompilieren und keine Klassen-Standardwerte während Play; jedes Skript prüft `is_in_play_in_editor()`.
 - Nie `set_editor_property` an Play-Actors (Lehre 29.09.); in Play nur Funktionen aufrufen (`set_actor_location`, `call_method`, …).
-- ESRPG-Blueprints und -Tabellen nicht ändern, wo ein Kind reicht; jeder ESRPG-Eingriff → `docs/archiv/esrpg/esrpg-changes.md` + Sicherung. Nach dem Lesen von ESRPG-BPs „Don't Save“.
+- ESRPG-Blueprints und -Tabellen nicht ändern, wo ein Kind reicht; jeder ESRPG-Eingriff → `docs/reference/esrpg-lehren.md` + Sicherung. Nach dem Lesen von ESRPG-BPs „Don't Save“.
 - DSL-Regeln: eigene Funktionen mit Rückgabe erst per `(bind x (CallFunction|…))`; eine Verzweigung ist die letzte Anweisung ihres Blocks; nie einen Graphen mit `Parent:`-Knoten per DSL schreiben; Override = `add_function_graph` mit dem geerbten Namen.
 - BP-Bibliotheksfunktionen aus Python: versteckter Welt-Parameter steht je nach Kompilier-Stand vorn oder hinten → beide Reihenfolgen versuchen (wie `check_lumen_option.py`).
 - `EditorAssetLibrary` antwortet während Play nicht → Klassen/Assets vor `editor_request_begin_play()` laden und merken.
@@ -42,7 +42,7 @@ Der Blueprint-DSL kann keine „Run on Server“-Ereignisse anlegen. Ausweichen 
 
 **Files:**
 - Create: `Tools/spike_server_rpc.py`, `Tools/check_server_rpc.py`
-- Modify: `docs/archiv/esrpg/esrpg-intern.md` (neuer Abschnitt „7. Kampf“ aus dem Recherche-Bericht)
+- Modify: `docs/reference/esrpg-lehren.md` (neuer Abschnitt „7. Kampf“ aus dem Recherche-Bericht)
 
 **Interfaces:**
 - Produces: Hilfsfunktion `make_server_event(bp_path, event_name)` in `Tools/ash_rpc.py` (für Task 6) – setzt `FUNC_Net | FUNC_NetServer | FUNC_NetReliable` am `K2Node_CustomEvent` und kompiliert. Ergebnis im Ledger: „RPC per Python möglich: ja/nein“.
@@ -129,8 +129,8 @@ print("ASH-RPC nachher", n.get_editor_property("function_flags"))
 Falls `K2Node_CustomEvent` in Python nicht erreichbar ist oder `function_flags` nicht schreibbar: **Rückfall** = ESRPG-Weg über die vorhandenen Server-Befehle (`TryInteract(Server)` → `TryInteract_BPI` mit eigener Interaktions-Zeile) – im Ledger als Ruling festhalten, Task 6 nutzt dann diesen Weg.
 
 - [ ] **Step 4: Prüfung grün** – Expected: `ASH-RPCCHECK PASSED`, Zähler 1. Danach Probe-Variable/Event/Funktion wieder entfernen (`remove_variable`, `delete_node`, `remove_function_graph`), `Tools/ash_rpc.py` mit `make_server_event()` aus dem Spike behalten.
-- [ ] **Step 5: ESRPG-Befunde sichern** – Recherche-Bericht als `docs/archiv/esrpg/esrpg-intern.md` §7 „Kampf“ (Schadensweg, Block, Angriff, Ausdauer, Treffer-Reaktion, Lebensbalken/Schadenszahlen, Tod/Respawn) – nur Fakten mit Funktionsnamen.
-- [ ] **Step 6: Commit** – `git add Tools/spike_server_rpc.py Tools/ash_rpc.py Tools/check_server_rpc.py docs/archiv/esrpg/esrpg-intern.md Ash/Content/Ash/Characters/Player/BP_AshPlayerCharacter.uasset` · `git commit -m "Paket 7a Task 1: Server-Befehl per Python (Spike), ESRPG-Kampf-Befunde"`
+- [ ] **Step 5: ESRPG-Befunde sichern** – Recherche-Bericht als `docs/reference/esrpg-lehren.md` §7 „Kampf“ (Schadensweg, Block, Angriff, Ausdauer, Treffer-Reaktion, Lebensbalken/Schadenszahlen, Tod/Respawn) – nur Fakten mit Funktionsnamen.
+- [ ] **Step 6: Commit** – `git add Tools/spike_server_rpc.py Tools/ash_rpc.py Tools/check_server_rpc.py docs/reference/esrpg-lehren.md Ash/Content/Ash/Characters/Player/BP_AshPlayerCharacter.uasset` · `git commit -m "Paket 7a Task 1: Server-Befehl per Python (Spike), ESRPG-Kampf-Befunde"`
 
 ---
 
@@ -146,7 +146,7 @@ Falls `K2Node_CustomEvent` in Python nicht erreichbar ist oder `function_flags` 
 
 - [ ] **Step 1: Prüfung schreiben** – `Tools/check_combat.py` Teil „Daten“ (ohne Play): Variablen da und Werte wie oben; `AttackEnergyConsumption` Betrag 15; `BlockEnergyRestorationTime` 1.0; auf `L_AshTests` zwei Actors mit Tag `AshKampfPuppe`, ohne KI-Besitz; Teil „Ausdauer“ (Play): Host-Figur `ChangeEnergy(-15, False)` (Vorzeichen wie ESRPG), Energie merken; nach 0,7 s **nicht** gestiegen (Pause 1 s), nach 2,5 s gestiegen. Grundgerüst (Welten, `tick`, `STEPS`) wie `Tools/check_weather_control.py`.
 - [ ] **Step 2: Laufen lassen – scheitert** (Variablen fehlen). Expected: `FAILED`.
-- [ ] **Step 3: Bauen** – `add_combat.mjs` (`ensureVars` wie `Tools/add_weather_control.mjs`), dann `setup_combat.py`: CDO lesen (`AttackEnergyConsumption`, `BlockEnergyRestorationTime`, `BaseEnergyRestoration`, Attribut `EnergyRegeneration` des Spieler-Presets in `DT_Attributes`), Werte setzen, Speichern. **Falls `EnergyRegeneration` > 0:** diese zweite, nie pausierte Regeneration (`BP_Character_Base.UpdateStates`) macht die 1-s-Pause wirkungslos → im Ash-Spieler-Preset auf 0 und `BaseEnergyRestoration` um denselben Wert erhöhen (Ruling + `archiv/esrpg/esrpg-changes.md`, falls ESRPG-Tabelle). Schadenszahlen: Standard der Spieleinstellung `ShowFloatingText` (in `BP_GameSave_Settings`/`BP_GameInstance`, Befund §6) auf `false`; prüfen, dass das ESRPG-Einstellungsmenü den Schalter zeigt (Zeile vorhanden → nichts weiter; sonst Zeile wie `WBP_AshLumenOption` ergänzen). `place_combat_dummies.py` setzt Puppen + Testpunkt (Höhe per Linien-Abfrage auf den Boden).
+- [ ] **Step 3: Bauen** – `add_combat.mjs` (`ensureVars` wie `Tools/add_weather_control.mjs`), dann `setup_combat.py`: CDO lesen (`AttackEnergyConsumption`, `BlockEnergyRestorationTime`, `BaseEnergyRestoration`, Attribut `EnergyRegeneration` des Spieler-Presets in `DT_Attributes`), Werte setzen, Speichern. **Falls `EnergyRegeneration` > 0:** diese zweite, nie pausierte Regeneration (`BP_Character_Base.UpdateStates`) macht die 1-s-Pause wirkungslos → im Ash-Spieler-Preset auf 0 und `BaseEnergyRestoration` um denselben Wert erhöhen (Ruling + `reference/esrpg-lehren.md`, falls ESRPG-Tabelle). Schadenszahlen: Standard der Spieleinstellung `ShowFloatingText` (in `BP_GameSave_Settings`/`BP_GameInstance`, Befund §6) auf `false`; prüfen, dass das ESRPG-Einstellungsmenü den Schalter zeigt (Zeile vorhanden → nichts weiter; sonst Zeile wie `WBP_AshLumenOption` ergänzen). `place_combat_dummies.py` setzt Puppen + Testpunkt (Höhe per Linien-Abfrage auf den Boden).
 - [ ] **Step 4: Prüfung grün** – Expected: `ASH-COMBATCHECK PASSED`.
 - [ ] **Step 5: Rückfall** – `check_survival.py`, `check_first_person.py` → `PASSED`.
 - [ ] **Step 6: Commit** – Skripte, `BP_AshPlayerCharacter`, Einstellungs-Asset, Karten-Actors der Testkarte (nur neue Puppen/Testpunkt).
@@ -353,7 +353,7 @@ dazu `ToggleLockOn` (frei ↔ `FindTarget`), `TickLockOn(DeltaSeconds)` (Ziel pr
 ### Task 8: Abschluss – alle Prüfungen, Handtest, Doku
 
 **Files:**
-- Modify: `docs/archiv/esrpg/esrpg-changes.md`, `docs/analysis/2026-10-01-offene-punkte.md` (Abschnitt D), `docs/tests/week-08-checkliste.md` (neu, Teil 7a), Testseite (neue Seite „Ash Testlauf Kampf 7a“ mit Abhak-Datenbank wie „Ash Testlauf Nachtrag“), `Tools/export_tables.py`-Lauf
+- Modify: `docs/reference/esrpg-lehren.md`, `docs/analysis/2026-10-01-offene-punkte.md` (Abschnitt D), `docs/tests/week-08-checkliste.md` (neu, Teil 7a), Testseite (neue Seite „Ash Testlauf Kampf 7a“ mit Abhak-Datenbank wie „Ash Testlauf Nachtrag“), `Tools/export_tables.py`-Lauf
 
 - [ ] **Step 1: Alle Prüfungen** – `check_server_rpc.py`, `check_combat.py`, `check_combat_anims.py`, `check_survival.py`, `check_first_person.py`, `check_campfire_damage.py`, `check_weather_control.py` → alle `PASSED`.
 - [ ] **Step 2: Handtest-Punkte** (Testkarte, Puppen + echte Banditen gibt es erst in 7b): Ausweichen in 4 Richtungen sieht gut aus; Treffer während der Rolle tun nichts; Block von vorn hält, von hinten nicht; Parieren im ersten Moment lässt die Puppe zucken; Ausdauer begrenzt Schlagketten (ca. 6 Schläge) und erholt sich nach 1 s; Lock-on mit mittlerer Maustaste, Kamera bleibt beim Ziel, Lebensbalken nur dort; Schadenszahlen aus, im Menü einschaltbar; **Ich-Sicht-Kampf ansehen → Entscheidung A5** (automatische Schulter-Sicht im Kampf ja/nein).

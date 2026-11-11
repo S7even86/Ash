@@ -1,6 +1,6 @@
 # Entscheidung 0009: ESRPG eingefroren, Ersetztes wird schrittweise gelöscht
 
-Datum: 2026-10-08 · Status: **entschieden (S7even): keine ESRPG-Updates mehr; ersetzte ESRPG-Inhalte werden in Runden gelöscht** · Bezug: 0007 (ESRPG-Fassung), 0008 (Interface-Umbauweg), `docs/archiv/esrpg/esrpg-changes.md`
+Datum: 2026-10-08 · Status: **entschieden (S7even): keine ESRPG-Updates mehr; ersetzte ESRPG-Inhalte werden in Runden gelöscht** · Bezug: 0007 (ESRPG-Fassung), 0008 (Interface-Umbauweg), `docs/reference/esrpg-lehren.md`
 
 ## Frage
 Wie entfernen wir nach und nach die ESRPG-Inhalte, die wir selbst neu gemacht haben?
@@ -13,7 +13,7 @@ Wie entfernen wir nach und nach die ESRPG-Inhalte, die wir selbst neu gemacht ha
 1. Ersetztes ESRPG-Asset per **Replace References** (Content Browser) auf das Ash-Asset umhängen.
 2. Skript listet ESRPG-Assets ohne Verweise (Asset Registry); S7even sieht die Liste durch.
 3. Löschen auf eigenem Zweig, danach Prüfskripte, Testkarte, kurzer Zwei-Spieler-Test. Git ist die Sicherung.
-4. Eintrag in `docs/archiv/esrpg/esrpg-changes.md` (gelöscht, ersetzt durch).
+4. Eintrag in `docs/reference/esrpg-lehren.md` (gelöscht, ersetzt durch).
 
 ## Reihenfolge
 1. Demo-Karten (`Demo_*`, `Overview_Animations`) – halten fast alles am Leben; ohne Kochliste im Projekt würden sie sonst mit ins Spiel gepackt.

@@ -31,4 +31,4 @@ mit den eigenen Figuren/Gegenständen/Widgets. Runde 1 (Demo-Karten + was nur si
 2. Löschen über den Editor (Content Browser bzw. `EditorAssetLibrary.delete_asset` mit Verweis-Prüfung), Karten zuerst, dann die Liste
    neu erzeugen (was nur die Karten brauchten, wird dann erst „unbenutzt“).
 3. `Tools/compile_all_ash.py` (0 Fehler) + Prüfungen check_windows, check_menus, check_crafting, check_water (Auswahl).
-4. Commit, Eintrag in `docs/archiv/esrpg/esrpg-changes.md`.
+4. Commit, Eintrag in `docs/reference/esrpg-lehren.md`.

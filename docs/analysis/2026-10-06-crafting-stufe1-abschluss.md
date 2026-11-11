@@ -42,7 +42,7 @@ Strohdach sieht aus wie das ESRPG-Holzdach. Stroh hat das Palmblatt-Bild. Trinks
 - apply_quality/apply_plans/apply_slice/apply_loot ohne Play-Sperre
 - setup_crafting kennt nur 2 Listen je Rezept
 - Lernen zeigt ESRPG-Meldungen „New blueprint: …“ (englisch, je Liste) statt einer deutschen Sammelmeldung
-- docs/archiv/esrpg/esrpg-changes.md ohne Zeilen für Task 3 (Listen), Task 7/8 (Bauplan- und Qualitäts-Gegenstände)
+- docs/reference/esrpg-lehren.md ohne Zeilen für Task 3 (Listen), Task 7/8 (Bauplan- und Qualitäts-Gegenstände)
 - Schmieden-Erfahrung am echten Ofen nicht automatisch geprüft
 - Baupläne über den echten Benutzen-Weg (Animation) nicht geprüft
 - station_xp/abbrechen nur mit einem Starter

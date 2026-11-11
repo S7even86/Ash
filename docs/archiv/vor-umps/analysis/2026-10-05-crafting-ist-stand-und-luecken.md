@@ -18,8 +18,8 @@ Nur gelesen, nichts geändert. Der Editor wurde nicht benutzt.
 | `ash_loot_slice.csv` | 05.10. 10:55 | **neuer als der Export:** `Ash_Bush`, `Ash_GrassTuft`, `Ash_Reed`, `Ash_Debug_Wasser` fehlen im Export |
 | `ash_recipes_slice.csv`, `ash_building_slice.csv` | 29.09. | deckungsgleich mit dem Export |
 | `docs/reference/crafting-stationen-rezepte.md` (29.09.) | geprüft | Alle 11 Listen stimmten am 05.10. noch Zeile für Zeile. **Nachtrag 06.10.:** nach Crafting Task 3/10 neu gebaut (`Tools/build_crafting_list.py`, Commit 19172319b) |
-| `docs/archiv/esrpg/esrpg-intern.md` | 30.09. | enthält **nichts** zum Crafting-Bauteil selbst (nur Lagerfeuer-Brennstoff) |
-| `docs/archiv/esrpg/esrpg-community-wissen.md` §7 | 03.10. | Tutorial-Wissen zu Tabellen und Fähigkeiten |
+| `docs/reference/esrpg-lehren.md` | 30.09. | enthält **nichts** zum Crafting-Bauteil selbst (nur Lagerfeuer-Brennstoff) |
+| `docs/reference/esrpg-lehren.md` §7 | 03.10. | Tutorial-Wissen zu Tabellen und Fähigkeiten |
 | `docs/decisions/0002-fertigkeiten.md` | 29.09. | Wie Erfahrung, Level und Fertigkeiten in ESRPG zusammenhängen (aus Graphen gelesen) |
 | `docs/archiv/vor-umps/analysis/2026-10-04-weltobjekte-inventar.md` | 04.10. | Was im Tal steht |
 | Konzept V1, Spec v2 §4.8, Fragerunde Kampf D1, Roadmap 02.10. | – | Soll-Seite |
@@ -67,7 +67,7 @@ Es gibt **kein Feld** für: Stufe/Level, Fertigkeit, Station, benötigtes Werkze
 | Unsere 14 Rezepte erscheinen an Figur, Werkbank, Lagerfeuer und Mörser und lassen sich herstellen | Handtest Paket 5, abgenommen (Tag `week-05`) |
 | Lagerfeuer: Holz brennt 20 s, Laub 5 s je Zyklus. Anzünden über Knopf „Ignite“ | `esrpg-intern.md` |
 | Hammer-Symbol am Gegenstand = Haltbarkeit aufgebraucht | Community-Wissen (Bug-Thread) |
-| Krug am Fluss füllen und trinken funktioniert außerhalb der Rezeptlisten (`AC_AshWater`) | Wasser-Plan 04.10., `archiv/esrpg/esrpg-changes.md` |
+| Krug am Fluss füllen und trinken funktioniert außerhalb der Rezeptlisten (`AC_AshWater`) | Wasser-Plan 04.10., `reference/esrpg-lehren.md` |
 
 ### 1.3 Nur angenommen (nicht belegt)
 

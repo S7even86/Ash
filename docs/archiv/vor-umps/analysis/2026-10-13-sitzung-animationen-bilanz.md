@@ -14,7 +14,7 @@ Chat „Bogen-Kapitel“ (17.10., Weg C, eigener Bogen) weitergebaut; dortiger S
 | Zieh-Animationen gesucht | 52 Kandidaten aus 9 Paketen ins Lager, vermessen, Sichtungskarte + Übersichtsseite | `ac11581f1`, `2a1fc9bc3`, `743d2a5d4`, `880e1127c`, `Tools/lager_zieh_vermessen.py`, `Tools/lager_zieh_karte.py`, `docs/reference/zieh-animationen-quellen.md` |
 | Bogen-Satz | Paket nach Ash, Umrechner, 82 Animationen, Mischräume, Haltung 4, Drehung, Tempo, Zielen, Schuss, Ziehen/Wegstecken, Prüfungen | `e5be37af0` … `791d5ccbd`, Plan `docs/superpowers/plans/2026-10-13-bogen-animationen.md` |
 | Bogen-Korrekturen | DefaultSlot im Bogen-Zweig, Luft/Drehsperren/Tempo, Finger (Mittelhand), Root Lock, Pfeil an die Hände, Zoom nur rechte Taste | `ddb9d32a5`, `569e71dce`, `8d78f9fbe`, `35d59fac2` |
-| ESRPG | `UpdateCamera`: Zielkamera nur noch über ShouldAiming | `35d59fac2`, `docs/archiv/esrpg/esrpg-changes.md` |
+| ESRPG | `UpdateCamera`: Zielkamera nur noch über ShouldAiming | `35d59fac2`, `docs/reference/esrpg-lehren.md` |
 | Lager | Free100Animations eingelagert, 22 Doppel gelöscht | `b150b19a0` |
 | Doku | Bogen-Dateiliste, Umrechner-Vergleich, Übergabe, Lizenz-Abschnitt „vor Release klären“ | `docs/reference/bogen-dateien.md`, `umrechner-vergleich.md`, `lager-lizenzen.md` |
 

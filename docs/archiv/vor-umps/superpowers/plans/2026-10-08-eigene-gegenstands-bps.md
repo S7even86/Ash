@@ -23,7 +23,7 @@
 - Keine gebundene unreal-Funktion in einer Python-Variable halten (Absturz beim nächsten Play).
 - Höchstens 3 Play-Läufe mit 2 Spielern je Sitzung, Lumen aus.
 - Pfade in Python mit Vorwärts-Schrägstrichen.
-- Jede Tabellenänderung als Zeile in `docs/archiv/esrpg/esrpg-changes.md`.
+- Jede Tabellenänderung als Zeile in `docs/reference/esrpg-lehren.md`.
 - Ein Chat baut (Absprache mit Chat „Asset-Wechsel“); Git-Tag `vor-item-bps` + Zweig `item-bps` vor Task 1.
 
 ## Review Focus
@@ -406,10 +406,10 @@ Expected: `ASH-ITEMBPCHECK PASSED` (Fackel in Server- und Client-Welt mit `SM_As
 
 - [ ] **Step 9: Doku + Commit**
 
-`docs/archiv/esrpg/esrpg-changes.md`: Zeile „2026-10-09 | DT_UsableItems | `Ash_U_Weapon_Torch`: UsableItemClass → `BP_AshTorch`, StaticMesh leer, RelativeTransform neutral; Modell/Flamme/Licht im BP | Gegenstands-BPs Task 2 (Flamme an der Spitze)“.
+`docs/reference/esrpg-lehren.md`: Zeile „2026-10-09 | DT_UsableItems | `Ash_U_Weapon_Torch`: UsableItemClass → `BP_AshTorch`, StaticMesh leer, RelativeTransform neutral; Modell/Flamme/Licht im BP | Gegenstands-BPs Task 2 (Flamme an der Spitze)“.
 
 ```bash
-git add Tools/item_bps_plan.py Tools/setup_item_bps.py Tools/check_item_bps.py docs/archiv/esrpg/esrpg-changes.md Ash/Content/Ash/Items/Torch/BP_AshTorch.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.uasset Tools/ash_tables/backup/DT_UsableItems_ItemBPs_*.csv
+git add Tools/item_bps_plan.py Tools/setup_item_bps.py Tools/check_item_bps.py docs/reference/esrpg-lehren.md Ash/Content/Ash/Items/Torch/BP_AshTorch.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.uasset Tools/ash_tables/backup/DT_UsableItems_ItemBPs_*.csv
 git commit -m "Gegenstands-BPs Task 2: BP_AshTorch (Flamme an der Spitze, Licht), Einricht- und Prüfskript"
 ```
 
@@ -523,10 +523,10 @@ Danach auch `Tools/run_check.sh Tools/check_building_meshes.py ASH-BUILDMESHCHEC
 
 - [ ] **Step 7: Doku + Commit**
 
-`docs/archiv/esrpg/esrpg-changes.md`: eine Zeile „DT_BuildingObjects: 7 Zeilen StaticMesh leer (bzw. Vorschau-Quelle), CorrectMeshTransform neutral; Modell/Versatz im Ash-BP“.
+`docs/reference/esrpg-lehren.md`: eine Zeile „DT_BuildingObjects: 7 Zeilen StaticMesh leer (bzw. Vorschau-Quelle), CorrectMeshTransform neutral; Modell/Versatz im Ash-BP“.
 
 ```bash
-git add Tools/item_bps_plan.py Tools/setup_item_bps.py Tools/check_item_bps.py Tools/check_building_meshes.py docs/archiv/esrpg/esrpg-changes.md Ash/Content/Ash/Items/BP_Ash*.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.uasset Tools/ash_tables/backup/DT_BuildingObjects_ItemBPs_*.csv
+git add Tools/item_bps_plan.py Tools/setup_item_bps.py Tools/check_item_bps.py Tools/check_building_meshes.py docs/reference/esrpg-lehren.md Ash/Content/Ash/Items/BP_Ash*.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_BuildingObjects.uasset Tools/ash_tables/backup/DT_BuildingObjects_ItemBPs_*.csv
 git commit -m "Gegenstands-BPs Task 3: 7 Stationen tragen Modell und Versatz im BP"
 ```
 
@@ -591,10 +591,10 @@ Griffhaltung (Messer 13 cm, Beil/Hacke 90°) ist aus `ash_meshes.csv` übernomme
 
 - [ ] **Step 6: Doku + Commit**
 
-`docs/archiv/esrpg/esrpg-changes.md`: Zeile „DT_UsableItems: Ash_U_*-Zeilen der 11 Gegenstände → Ash-BPs, Modell leer, Versatz neutral“.
+`docs/reference/esrpg-lehren.md`: Zeile „DT_UsableItems: Ash_U_*-Zeilen der 11 Gegenstände → Ash-BPs, Modell leer, Versatz neutral“.
 
 ```bash
-git add Tools/item_bps_plan.py docs/archiv/esrpg/esrpg-changes.md Ash/Content/Ash/Items Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.uasset Tools/ash_tables/backup/DT_UsableItems_ItemBPs_*.csv
+git add Tools/item_bps_plan.py docs/reference/esrpg-lehren.md Ash/Content/Ash/Items Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.uasset Tools/ash_tables/backup/DT_UsableItems_ItemBPs_*.csv
 git commit -m "Gegenstands-BPs Task 4: 11 Hand-Gegenstände mit eigenem BP"
 ```
 

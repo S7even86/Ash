@@ -69,7 +69,7 @@ Play-Prüfungen sammeln/verderben/nachwachsen (eine Prüfung je Sammelart).
 
 **Technik:** alles über das vorhandene ESRPG-Sammel-System (`BP_Collectable_*`, Muster `BP_AshCollectable_Herb_*`, `Tools/create_resources.py`,
 `Tools/setup_foliage_resources.py`), Beute in `ash_loot_slice.csv`, Gegenstände in `ash_items_slice.csv`, Änderungen an ESRPG-Tabellen in
-`docs/archiv/esrpg/esrpg-changes.md`. Keine Megaplants im Slice.
+`docs/reference/esrpg-lehren.md`. Keine Megaplants im Slice.
 
 **Waffen-Chat, Nachtrag 17.10. morgens:** Editor ist frei. Gewünscht zusätzlich (nicht fest): eine **Pflanzenfaser als Ersatz-Bogensehne** (heute nur `Ash_Sinew` vom Wolf) – Vorschlag: gedrehte Schnur aus Brennnessel- oder Flachsfaser an der Werkbank; Eschenholz für Bögen/Schäfte passt zur Holzgruppe Eschenholz (Baum kommt später). Nicht anfassen: Bogen-Assets (AC_AshBogen, AC_AshKampf, AC_AshDodge, BP_AshPfeil*, BP_AshPlayerCharacter, ABP_AshFigur, Bogen-Zeilen in DT_AshAnimations_Player, Bewegung/MH/Bogen), seine Skripte und Prüfflächen (um x≈600/y≈−900 und x≈5100–5750/y≈−1400…−600); L_AshTests nie aus Skripten speichern (ungespeicherte Änderungen von S7even).
 
@@ -119,7 +119,7 @@ im Paket als „Ferns_Nettles“ verteilt, liegt nur im Lager (`/Game/Vendor/Med
 
 ## 8. Einbau Teil 1 – ohne Editor (17.10., S7even: „Ja, aber ohne Editor“)
 
-**Eingetragen, noch nicht eingespielt** (die Tabellen kommen erst mit den apply-Skripten im Editor in die ESRPG-Datentabellen; dann auch `docs/archiv/esrpg/esrpg-changes.md`):
+**Eingetragen, noch nicht eingespielt** (die Tabellen kommen erst mit den apply-Skripten im Editor in die ESRPG-Datentabellen; dann auch `docs/reference/esrpg-lehren.md`):
 
 | Tabelle | Neu / geändert |
 |---|---|
@@ -138,14 +138,14 @@ Heidelbeere, Himbeere, 3 Pilze (verkleinerte Kopien, ca. 13–20 cm), Flachs 2 (
 
 **Reihenfolge im Editor (Teil 2, braucht Absprache mit dem Waffen-Chat):**
 1. Ash schließen, im Lager `lager_deps.py`/`lager_migrate.py` für PN_MeadowFlowers, Mushrooms, PN_giantReed und Medieval_Environment-Pflanzen (nur die Brennnessel) → Ash `/Game/Vendor/`, Herkunft in `lager-lizenzen.md`.
-2. Ash öffnen: `apply_items.py` (die 12 neuen Zeilen + `Ash_Berries`), `apply_loot.py`, `apply_recipes.py` (3 Rezepte), `apply_crafting_lists.py`; `docs/archiv/esrpg/esrpg-changes.md` nachtragen.
+2. Ash öffnen: `apply_items.py` (die 12 neuen Zeilen + `Ash_Berries`), `apply_loot.py`, `apply_recipes.py` (3 Rezepte), `apply_crafting_lists.py`; `docs/reference/esrpg-lehren.md` nachtragen.
 3. `pflanzen_setup.py bauen`, dann `pruefen`; Eisenhut-Farbe ansehen.
 4. Im Bereich „Wald“ von `L_AshTests` je Pflanze ein paar malen (S7even speichert die Karte), Play-Prüfung sammeln/essen/verderben/nachwachsen, Harz beim Fichtefällen.
 
 ## 9. Einbau Teil 2 – im Editor (17.10. abends, S7even: „kannst“)
 
 - **Lager → Ash:** Pilze, Riesenschilf und Wiesenblumen als ganze Pakete nach `Vendor/` (Ablauf in `docs/reference/vendor-migrationen.md`), Brennnessel als 10 Einzeldateien. Herkunft in `lager-lizenzen.md`.
-- **Tabellen eingespielt:** `apply_items.py` (12 neu + Brombeeren), `apply_loot.py` (10 neu, 3 geändert, Werte zurückgelesen), `apply_recipes.py` (3), `apply_crafting_lists.py` (Werkbank 54 → 57, sonst nichts geändert); Einträge in `docs/archiv/esrpg/esrpg-changes.md`.
+- **Tabellen eingespielt:** `apply_items.py` (12 neu + Brombeeren), `apply_loot.py` (10 neu, 3 geändert, Werte zurückgelesen), `apply_recipes.py` (3), `apply_crafting_lists.py` (Werkbank 54 → 57, sonst nichts geändert); Einträge in `docs/reference/esrpg-lehren.md`.
 - **`pflanzen_setup.py bauen`:** 23/23 Sammelpflanzen, `pruefen` PASSED. Eisenhut: die Wiesenblumen-Materialien haben den Parameter `Tint` → violett. **Lehre Pilze:** die Bau-Skalierung (wie bei den Büschen) griff bei den Pilz-Modellen nicht, sie blieben 72–78 cm → Eckpunkte direkt verkleinert und Kollision als Kiste neu (jetzt 12–19 cm); das Skript macht es jetzt gleich so.
 - **Testreihe:** `pflanzen_setup.py testreihe` setzt die 23 Pflanzen mit blauen Schildern vor den Wald auf `L_AshTests` (x −4700 … −1950, y 1750). Karte nicht gespeichert – S7even speichert.
 - **Nicht gemacht:** keine Play-Prüfung (Sammeln läuft über dieselbe ESRPG-Klasse wie die bisherigen Kräuter, nur andere Werte) → Handtest `docs/archiv/vor-umps/tests/2026-10-17-pflanzen-handtest.md`. Foliage-Typen sind angelegt, aber nirgends gemalt. Eigene Symbole und Boden-Modelle (Schritt 4) offen. Farn bleibt Deko.

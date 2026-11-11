@@ -34,7 +34,7 @@ Stand: Entwurf zum Abstimmen. Gegenstück zur Crafting-Leiter (`2026-10-05-craft
 
 
 
-**Was die ESRPG-Doku für die Umsetzung festlegt** (nachgelesen 06.10. in `docs/archiv/esrpg/esrpg-v4-doku.md` §3.2.5–3.2.7, §3.3, §3.4 und `esrpg-v5-doku.md` §3.2.5, §3.4; eigene Worte):
+**Was die ESRPG-Doku für die Umsetzung festlegt** (nachgelesen 06.10. in `docs/reference/esrpg-lehren.md` §3.2.5–3.2.7, §3.3, §3.4 und `esrpg-v5-doku.md` §3.2.5, §3.4; eigene Worte):
 
 
 

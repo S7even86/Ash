@@ -28,4 +28,4 @@ Auftrag S7even 04.10.: „Wir brauchen bessere Steine-Ressourcen. Such mal in Fa
 
 Stückweiser Abbau-Fortschritt (Felsen bröckeln in 4–6 Schritten) bauen wir selbst auf ESRPG (`HitMine`/`DestructMineStage`). Das gilt unabhängig vom Kauf.
 
-**Vor jedem Kauf:** Lizenz für kommerzielle Nutzung prüfen, UE-5.8-Kompatibilität prüfen (Projekt erst in AshLager testen), danach in `docs/archiv/esrpg/esrpg-changes.md` und im Asset-Verzeichnis eintragen.
+**Vor jedem Kauf:** Lizenz für kommerzielle Nutzung prüfen, UE-5.8-Kompatibilität prüfen (Projekt erst in AshLager testen), danach in `docs/reference/esrpg-lehren.md` und im Asset-Verzeichnis eintragen.

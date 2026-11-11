@@ -6,7 +6,7 @@ Hier steht, wo das Spiel gerade steht und was offen ist. Es ist die **einzige** 
 - Jeder Chat trägt am Ende ein, was fertig wurde, was neu offen ist und was auf S7even wartet. Kurz: eine Zeile pro Punkt, dazu ein Verweis.
 - Erledigtes von „Offen“ nach „Fertig“ verschieben, nicht doppelt führen. Unter „Fertig“ bleiben nur die letzten 14 Tage, aufgeräumt wird beim Abschluss jedes Kapitels.
 - Arbeitsweise seit 17.10. ([Entscheidung 0010](decisions/0010-arbeitsweise-kapitel.md)): Kapitel zuerst, ein Kapitel baut im Editor, eins bereitet ohne Editor vor, kein neues Bau-Kapitel ohne Handtest des vorigen, ein Chat pro Kapitel. Neue Ideen kommen nach `brainstorming/`, nicht hierher.
-- Letzte Pflege: 11.11.2026 (ESRPG-Unterlagen nach `archiv/esrpg/` mit Lehren-Datei, lange Einträge gekürzt, Speicher-Umbau-Frage 1 und Datei-Rückholung nachgetragen).
+- Letzte Pflege: 11.11.2026 (ESRPG-Unterlagen (archiv/esrpg inzwischen gelöscht) mit Lehren-Datei, lange Einträge gekürzt, Speicher-Umbau-Frage 1 und Datei-Rückholung nachgetragen).
 
 ## Kapitel
 

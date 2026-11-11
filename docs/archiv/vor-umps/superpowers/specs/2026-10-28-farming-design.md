@@ -53,7 +53,7 @@ Anbau ist im normalen Spiel vollständig spielbar, also ohne Test-Kiste: Beet ba
 | Gießkanne füllen (Fähigkeit oder Interaktion am Spieler) | Mit der Kanne in der Hand am Wasser die Taste „Benutzen“ drücken, dann ist sie voll. Wasser heißt: Fluss, See, Brunnen, Wasserspeicher. |
 | Beruf `Landwirtschaft` in `AC_AshProfessions` | vierter Beruf mit Stufen 1–5. Erfahrung durch Säen, Gießen, Ernten. Stufen schalten Rezepte frei und geben Ertrags-Boni. |
 | Fünf neue Sorten | Weizen, Flachs, Karotte, Zwiebel, Knoblauch: Samen, Pflanze, Frucht, Beute, wilde Sammelpflanze, Symbole |
-| Tabellen | `DT_BuildingObjects` zeigt auf die Ash-Klassen. Dazu Rezepte, Beute und Werkbank-Liste, Eintrag in `archiv/esrpg/esrpg-changes.md`. |
+| Tabellen | `DT_BuildingObjects` zeigt auf die Ash-Klassen. Dazu Rezepte, Beute und Werkbank-Liste, Eintrag in `reference/esrpg-lehren.md`. |
 
 ### Werte (Vorschlag, nach dem Handtest einstellbar)
 
