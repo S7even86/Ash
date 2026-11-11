@@ -3,6 +3,11 @@
 Stand 10.11.2026, abends. Plan: [Speicher-Umbau](../superpowers/plans/2026-11-10-speicher-umbau.md). Entwurf: [Charakter und Welt getrennt speichern](../superpowers/specs/2026-11-10-charakter-welt-trennung-design.md).
 
 
+## Nachtrag 11.11. abends (dritter Bau-Chat): Aufgabe 6 fertig
+- **Aufgabe 6:** gebaut und geprüft, H:\ASH `62c75ba`, 13 von 13 Prüfpunkten (`stufen.py`). Reisende Arten von S7even bestätigt (Pfeile und Munition bleiben in der Welt). **Nächste Aufgabe: 7 (Aussehen je Charakter).**
+- **Fallen:** (1) `Eintragen` hat die Parameter in der Reihenfolge `CharacterId, SaveNr, PlayerUID, PlayerData` (für `call_method`). (2) Python-Feldname in `S_PlayerSave` mit Leerzeichen: `"Respawn Building"`. (3) Struct-Make in der DSL geht mit den vollen Pin-Namen samt GUID als Schlüsselwort. (4) Setter fremder Variablen mit Leerzeichen im Pin-Namen: Wert zuerst, Ziel danach (`SetInventorySize 30 ch`). (5) `Utilities|LoadClassAsset_Blocking` gibt es in Funktionen nicht, `Game|SpawnActorfromClass :Class "<Pfad>_C"` nehmen. (6) Ein anderer Chat (Hauptmenü) arbeitete trotz Editorsperre im Editor und startete Play; vor jedem eigenen Start `ash_pie.lock` und das Logende prüfen.
+- **Löschliste neu:** `SaveGames_probe_lauf21`.
+
 ## Nachtrag 11.11. später Nachmittag (dritter Bau-Chat): Aufgabe 5 fertig
 - **Aufgabe 5:** gebaut und geprüft, H:\ASH `01a3438`, Einzelheiten im Plan („Aufgabe 5 gebaut und geprüft“). Wichtigster Fund: `AC_AshCharakterClient` replizierte nicht („Component Replicates“ aus), jetzt an.
 - **Nächste Aufgabe: 6.** Schritt 1 ist ein Haltepunkt: reisende Arten lesen, als Abschnitt „Reisende Arten“ in den Plan, S7even zeigen, erst dann weiterbauen.

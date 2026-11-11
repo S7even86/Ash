@@ -185,6 +185,15 @@ Offen: Schritt 6 (Meldung in `ST_AshUI`): Der Versuch, die Tabelle per Python zu
   | Rückkehr, Bett in der alten Welt gesetzt | Figur erscheint am Bett |
 - [ ] **Commit:** `H:\ASH` „Speicher-Umbau 6: Reise-Stufen, Zusammenführen, Beitritts-Prüfung“.
 
+> **Aufgabe 6 gebaut und geprüft (11.11. abends), H:\ASH `62c75ba`.** Teile in `BPC_AshCharakterServer`:
+> - `ReistMit(ItemID)`: Regel aus „Reisende Arten“ über `GetItemDatafromID` und `EnumtoString` der Art. Bauteile in `Range Weapon` werden über ihre Namen ausgenommen (`Building Data` taugt nicht als Merkmal: auch `Wood` trägt dort einen Geist der Truhe).
+> - `Bereinigen(PlayerData)`: unbekannte ID raus, Menge über `Maximum Stack` gekürzt, je Eingriff eine Log-Zeile. `ErsterFreier()`. Hilfsvariablen `ArbInv`, `UeberInv`, `Ziel`, `BeutelUid`, `BeutelWarte`.
+> - `Zusammenfuehren(...)`: Welt-Eintrag und gleiche Nummer → Welt unverändert. Sonst Stufe, Werte, Rüstung, Halter, Fertigkeiten, Begleiter aus der Datei; weltgebundene Felder (`RespawnPoint`, `RespawnBuilding`, `Questlog`, `CompletedQuests`, `CurrentMissionData`, `TeamMembers`) immer aus dem Welt-Eintrag (ohne Welt-Eintrag leer). Stufe 1: nicht reisende Gegenstände aus der Datei raus, die der Welt an ihren alten Platz, sonst erster freier, sonst `UeberInv`.
+> - `BeutelAblegen` (Zeitgeber 0,5 s, frühestens nach 3 s, höchstens 30 s): `BP_StorageStash` an der Figur, Inhalt aus `UeberInv`, Log „Your pack was full. …“ (Anzeige mit `ST_AshUI` in Aufgabe 10).
+> - `Eintragen`: Stufe 2 → nichts (keine Zuordnung, damit auch kein Rückweg in die Datei). Sonst `Bereinigen`, `Zusammenfuehren`, `SetPlayerSave`, bei Überzähligem Beutel. Der Übergang aus Aufgabe 5 ist damit ersetzt. `SAV_ServerData.AshReiseStufe` (Vorgabe 1).
+> - Prüfung `Tools/speicher_umbau/stufen.py` (ein Spieler auf L_AshTests, Testordner `SaveGames_probe_lauf21`), 13 von 13 OK (Ash.log 13:41:18 bis 13:41:26 UTC): neue Welt Stufe 0 (Schwert, Beil, 20 Holz) und Stufe 1 (Schwert, Beil); Rückkehr Stufe 1 mit neuem Bogen (Schwert, Beil, Bogen, 20 Holz, Holz am alten Platz); voller Rucksack (24 Schwerter, 20 Holz überzählig); gleiche Nummer (Welt unverändert); Stufe 0 bei verschiedener Nummer (Datei); Bett aus der Welt und leer in neuer Welt; `Bereinigen` mit `Ash_GibtEsNicht` x3 und Holz x9999 (zwei Log-Zeilen, Holz auf 100); echter `Eintragen`-Aufruf mit vollem Rucksack gegen Welt-Eintrag mit Holz: „SaveNr differs, Datei 99 Welt 3“, Beutel erscheint, Eintrag 24 Schwerter. Spielstände danach 14 von 14 gleich.
+> - Nicht geprüft: Inhalt des Beutels (nur, dass er erscheint); Stufe 2 und Stufenwahl im Play (der Wert lässt sich aus Python nicht in die Welt-Datei setzen, Hauptmenü-Auswahl folgt dort); Figur am Bett im Spiel (nur das Feld geprüft). Gast-Fälle laufen über dieselbe Funktion.
+
 ### Aufgabe 7: Aussehen je Charakter
 - [ ] **Schritt 1:** Heute liegt das Aussehen in `SAV_Customization`, eine Datei je PC (`AC_AshFigur.FigurSpeichern` und `FigurLaden`, `BPC_LobbyComponent` „Save Customization“). Bei eingeschaltetem Schalter schreiben und lesen diese Stellen zusätzlich `CustomizationData` und `AshFigurCode` in `SAV_AshCharacter`.
 - [ ] **Schritt 2:** Beim Wechsel des aktuellen Charakters (`AshCurrentCharacter` gesetzt) kopiert `AC_AshCharakterClient` das Aussehen aus der Charakter-Datei nach `SAV_Customization`. So bleibt der UMPS-Weg unverändert, und er zeigt immer das Aussehen des gewählten Charakters.
@@ -268,7 +277,7 @@ Englisch ist die Quelle, Deutsch die Übersetzung. Im Blueprint steht bis Aufgab
 
 Weitere Zeilen kommen mit Aufgabe 4 („This character is already in this world.“, „Your pack was full. The rest lies in a bag at your feet.“ aus Aufgabe 6, „Charakter-Datei ohne Kopf“ nicht).
 
-## Reisende Arten (Aufgabe 6 Schritt 1, Vorschlag 11.11., wartet auf S7even)
+## Reisende Arten (Aufgabe 6 Schritt 1, Vorschlag 11.11., von S7even bestätigt 11.11.: Pfeile und Munition bleiben in der Welt)
 Gelesen aus `DT_ItemData` (589 Zeilen) und `E_ItemType`. Arten in der Tabelle: Other 365, Armor 94, Food 62, Range Weapon 32, Melee Weapon 30, Range Weapon Attachment 6. Eine Quest-Art oder -Spalte gibt es nicht.
 - **Reist mit (Stufe 1):** Art `Melee Weapon` (Schwerter, Messer, Keulen, Hacken, Schaufeln, Wurfklinge), `Armor` (Rüstung und Kleidung), `Range Weapon Attachment`, `Range Weapon` (Bögen, Armbrüste, Speere, Äxte, Spitzhacken, Angeln, Fackel in der Hand). Dazu aus `Other` die Werkzeuge mit Halteklasse: `Ash_Hammer_Copper`, `Ash_Hammer_Iron`, `Ash_Hammer_Steel`, `Ash_Mallet`.
 - **Ausnahmen, bleiben in der Welt:** In `Range Weapon` stehen auch Bauteile (`StaticTorch`, `WallTorch`, `StorageChest`, `LargeStorageChest`, erkennbar an gesetzten `Building Data`) und der Verbrauchsgegenstand `Molotov`.

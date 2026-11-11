@@ -1,0 +1,7 @@
+(fn ErsterFreier ()
+  (bind arr (Variables|Default|GetArbInv))
+  (for i (range (Utilities|Array|Length arr))
+    (bind (iid amt) (Utilities|Struct|BreakSInventoryItem (Utilities|Array|Get(acopy) arr i)))
+    (if (Utilities|String|EqualExactly(String) (Utilities|String|ToString(Name) iid) "None")
+      (return i)))
+  (return -1))
