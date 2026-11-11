@@ -64,4 +64,4 @@ S7even sieht in der Ash-Leiste auf einen Blick, welche Chats arbeiten, auf ihn w
 
 ## Offene Fragen
 
-- Erreicht `$.ui.notify` das Handy? Klärt die Probemeldung.
+- Erreicht `$.ui.notify` das Handy? Probemeldung 11.11.: **nein**, am Handy kam nichts an. Meldungen bleiben vorerst am PC. Offener Punkt „Meldung ans Handy“: möglicher Weg über die Push-Funktion, die Claude selbst in einem Chat aufrufen kann (nicht aus dem Mod).
