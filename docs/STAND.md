@@ -22,6 +22,7 @@ Altes Ash (`G:\Game`, ESRPG-Gerüst) bleibt bis M2 der Rückfall, dort wird nich
 - **Oberfläche: Stil-Runde 1 (08.11. nachts, ohne Editor):** [Ash Oberfläche Stil](https://claude.ai/artifact/YPdLRi5Ldsz6RvJ85RyWkF) Gekürzt am 09.11.2026, [Einzelheiten](archiv/stand-fertig.md). S7even 10.11.: bleibt.
 
 ## Geparkt (nicht eilig)
+- **Zieltabelle für den Balance-Check (S7even 11.11.: erst im Feintuning):** Zielbereiche je Stufe (Schaden, Haltbarkeit, Rüstung) in `Tools/ash_tables`, damit `/balance-check` Ausreißer und Fortschrittskurve beurteilen kann; bis dahin meldet er dort „NOT ASSESSED“ ([Bericht](analysis/2026-11-11-balance-check-kampf.md)).
 - **Fackel und Werkzeuge später gemeinsam ansehen (S7even 09.11.):** doppelte Paket-Fackel-Rezepte (Static Torch Stick, zweite Wall Torch; F11) bleiben vorerst drin; dann Rezepte, Namen und Animationen aller Werkzeuge zusammen prüfen.
 - **Übersetzen und Kisten eigene Runden (S7even 09.11.):** Gekürzt am 09.11.2026, [Einzelheiten](archiv/stand-fertig.md).
 - **Ich-Sicht ohne Kopfschatten (S7even 09.11.):** Kopf (und Haar) werfen in der Ich-Sicht keinen Schatten, vermutlich weil der Kopf auf Größe 0 steht. Gehört zur Charakter-Prüfung MetaHuman: [U5-Plan Aufgabe u4](superpowers/plans/2026-11-05-u5-figur.md) (Owner No See + Cast Hidden Shadow statt Größe 0).
