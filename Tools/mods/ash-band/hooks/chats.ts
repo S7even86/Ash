@@ -16,7 +16,9 @@ const STIL: Record<Lage, Partial<Zeile>> = {
 const kurz = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s)
 
 export function titelAus(text: string): string {
-  const zeile = text.trim().split(/\r?\n/)[0].trim()
+  // Systemhinweise und Befehlsblöcke (<system-reminder>…</system-reminder> u. ä.) sind kein Auftrag
+  const ohneBloecke = text.replace(/<([a-z-]+)[^>]*>[\s\S]*?<\/\1>/g, '').replace(/<\/?[a-z-]+[^>]*>/g, '')
+  const zeile = ohneBloecke.trim().split(/\r?\n/)[0].trim()
   return zeile ? kurz(zeile, 60) : 'neuer Chat'
 }
 

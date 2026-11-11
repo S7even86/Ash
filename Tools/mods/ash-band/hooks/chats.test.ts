@@ -13,6 +13,9 @@ const h = (chat: string, zustand: Herzschlag['zustand'], aktualisiertVor: number
 assert.equal(titelAus('  Baue eine neue Axt\nmit Details'), 'Baue eine neue Axt')
 assert.equal(titelAus('x'.repeat(80)), `${'x'.repeat(59)}…`)
 assert.equal(titelAus('   '), 'neuer Chat')
+assert.equal(titelAus('<system-reminder>\nHinweis\n</system-reminder>\n\nBaue eine Axt'), 'Baue eine Axt')
+assert.equal(titelAus('<system-reminder>nur Hinweis</system-reminder>'), 'neuer Chat')
+assert.equal(titelAus('<command-name>/ash</command-name>'), 'neuer Chat')
 assert.equal(nachRunde('Fertig. Soll ich weitermachen?  '), 'wartet')
 assert.equal(nachRunde('Fertig.'), 'fertig')
 assert.equal(nacht(Date.parse('2026-11-11T22:30:00Z')), true)   // 23:30 Ortszeit
