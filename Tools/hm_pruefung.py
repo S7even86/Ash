@@ -147,4 +147,33 @@ if FALL == "coop":
         pruef(f"Bild {n}", os.path.exists(f"H:/ASH/Saved/qa/hm/{n}.png"))
 
 
+if FALL == "characters":
+    import os, re
+    z = play_zeilen()
+    voll = chr(10).join(z)
+    P = "/Game/Ash/UI/Menus/WBP_AshCharacters"
+    namen = baum_namen(P)
+    pruef("keine Widgets mit 'Taste' im Namen", not [n for n in namen if "Taste" in n])
+    pruef("Seite Characters öffnet aus dem Hauptmenü", "SecondaryMenu: ['WBP_AshCharacters_C']" in voll)
+    pruef("echter Charakter aus der Optionen-Datei steht in der Liste", bool(re.search(r"Recs = .*Testa", voll)) and "DName = Testa" in voll)
+    pruef("Hauptmenü nennt vor Choose den gewählten echten Charakter", "Spielername = Testa" in voll)
+    pruef("Zeile und Einzelheiten (Platzhalter Runa)", all(t in voll for t in ("DName = Runa", "DZeile = Level 7 · 14 h played", "WKoennen = Melee 4 · Survival 3 · Crafting 2", "WTraegt = Iron Sword, Hunter Bow, Leather Armor", "WWelt = Ashen Vale")))
+    pruef("zweite Zeile wählbar (Halvar)", "DName = Halvar" in voll)
+    pruef("langer Name wird gesetzt", "DName = Averyveryverylongcharactername Thirty" in voll)
+    pruef("leere Liste: Satz, Choose weg", "Leer = No character yet." in voll and "vis Leer = <SlateVisibility.HIT_TEST_INVISIBLE: 3>" in voll and "vis KnopfWaehlen = <SlateVisibility.COLLAPSED: 1>" in voll)
+    pruef("nach Choose: Name unten rechts und Unterzeile von Continue nennen Halvar", "Spielername = Halvar" in voll and "E0.ZusatzText = Halvar · Ashen Vale · Day 12, 9:35" in voll)
+    i = voll.find("Halvar · Ashen Vale")
+    pruef("Seite schließt nach Choose", "SecondaryMenu: []" in voll[voll.find("HmAktion"):i if i > 0 else None])
+    pruef("Delete fragt mit dem Namen", "FrageText = Delete Testa? The file is set aside, not erased." in voll)
+    md = re.findall(r"datei (\S+) = (\S+)", voll)
+    vorher = [x.split("md5=")[1].strip() for x in open("H:/ASH/Saved/Logs/Ash.log", encoding="utf-8", errors="ignore") if "vorher char CHAR_T1_Host md5=" in x][-1:]
+    ok_nein = len(md) >= 4 and md[0][1] != "fehlt" and md[1][1] == "fehlt"
+    pruef("Nein lässt die Datei liegen (keine _DELETED)", ok_nein, str(md[:2]))
+    pruef("Ja: Original weg, CHAR_<Id>_DELETED da und byte-gleich (md5)", len(md) >= 4 and md[2][1] == "fehlt" and md[3][1] != "fehlt" and (not vorher or md[3][1] == vorher[0]), str(md[2:4]) + str(vorher))
+    pruef("nach Delete fehlt Testa in der Liste", not re.findall(r"Recs = .*Testa", chr(10).join(z[max(k for k, x in enumerate(z) if "datei CHAR_T1_Host =" in x):])))
+    pruef("kein Blueprint-Laufzeitfehler", not [x for x in z if "Blueprint Runtime Error" in x], str([x for x in z if "Blueprint Runtime Error" in x][:2]))
+    for n in ("characters_echt_1920", "characters_1920", "characters_zwei_1920", "characters_lang_1280", "characters_leer_1920", "characters_nach_choose_1920", "characters_frage_1920"):
+        pruef(f"Bild {n}", os.path.exists(f"H:/ASH/Saved/qa/hm/{n}.png"))
+
+
 print(TAG, "Fall", FALL, "ERGEBNIS", sum(ergebnis), "von", len(ergebnis))

@@ -11,7 +11,10 @@
 #   {"op": "rect", "cls": "...", "felder": ["ListeRahmen", "DetailRahmen"]}   Bildschirmlage der Widgets (ScreenRect) ausgeben
 #   {"op": "klassen", "cls": "<Hauptmenü-Schnittstelle>"}        Klassen der Widgets im Sekundärmenü des Lobby-Menüs ausgeben
 #   {"op": "vis", "cls": "...", "name": "Rueckfrage"}        Sichtbarkeit eines Widgets der Seite ausgeben
+#   {"op": "dateien", "slots": ["CHAR_T1_Host"]}                 Prüfsumme (md5) oder „fehlt“ je Spielstand-Datei ausgeben
 #   {"op": "ende"}                                               Play beenden (wird sonst am Planende angehängt)
+# Plan-Schlüssel "vorher": Dateien vor dem Start anlegen: {"art": "char", "slot": "CHAR_T1_Host", "id": "T1", "name": "Testa"} (Charakter-Datei) und
+#   (Optionen: im Spiel über die Test-Funktion HmTestOptionen der Seite Characters)
 # Aufruf: Tools/hm_play.sh (sichert die Spielstände, legt ash_pie.lock an, ruft dies über ue_remote auf, räumt auf).
 import json
 import os
@@ -27,6 +30,20 @@ les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 if les.is_in_play_in_editor():
     raise RuntimeError(f"{TAG}: Play läuft schon")
 os.makedirs(QA, exist_ok=True)
+
+
+def vorbereiten():
+    import hashlib
+    ac = unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Components/AC_AshCharakterClient.AC_AshCharakterClient_C"))
+    ps = unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Save/SAV_AshCharacter.SAV_AshCharacter_C")).get_editor_property("PlayerData")
+    for v in PLAN.get("vorher", []):
+        if v["art"] == "char":   # Charakter-Datei über die Test-Hilfsfunktion des Speicher-Umbaus (Eigenschaften der Datei sind aus Python nicht setzbar)
+            ac.call_method("TestDateiSchreiben", (v["slot"], v["id"], v["name"], ps))
+            f = f"H:/ASH/Saved/SaveGames/{v['slot']}.sav"
+            print(f"{TAG} vorher char {v['slot']} md5={hashlib.md5(open(f, 'rb').read()).hexdigest() if os.path.exists(f) else 'fehlt'}")
+
+
+vorbereiten()
 for p in PLAN.get("bps", []):                       # kompilieren, sonst hält ein modaler Dialog den Editor an
     b = unreal.load_asset(p)
     unreal.BlueprintEditorLibrary.compile_blueprint(b)
@@ -124,6 +141,12 @@ def schritt(w, s):
                     print(f"{TAG} slot {f[:-4]} Reise={o.get_editor_property('AshReiseStufe')} Klasse={o.get_class().get_name()}")
                 except Exception as e:  # noqa: BLE001
                     print(f"{TAG} slot {f[:-4]} ? {str(e)[:60]}")
+        return True
+    if op == "dateien":
+        import hashlib
+        for sl in s["slots"]:
+            f = f"H:/ASH/Saved/SaveGames/{sl}.sav"
+            print(f"{TAG} datei {sl} = {hashlib.md5(open(f, 'rb').read()).hexdigest() if os.path.exists(f) else 'fehlt'}")
         return True
     if op == "vis":   # Sichtbarkeit eines benannten Widgets der Seite ausgeben
         ws = widgets(w, klasse(s["cls"]))

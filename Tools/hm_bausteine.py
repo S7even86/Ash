@@ -228,7 +228,7 @@ def listen_logik(bp, rowc, rown, daten, knopf_events, extra_funktionen, aktion, 
     R = "(Variables|Default|GetRecs)"
     bt_dsl.ensure_vars(b, [("Ueberdeckt", "bool", {}), ("Unter", unreal.UserWidget.static_class(), {})])
     for gn_alt in ("EventGraph", "OnKeyDown", "OnMouseButtonDown"):   # kaputte Reste mit Verweisen auf fehlende Funktionen blockieren sonst jedes Kompilieren
-        if gn_alt in bt_dsl.graphs(b):
+        if not nur and gn_alt in bt_dsl.graphs(b):   # mit nur=… bleiben die Ereignisse stehen (sie werden dann nicht neu geschrieben, 11.11.)
             leeren(bt_dsl.graphs(b)[gn_alt])
     BT.compile_blueprint(b, True)
     fn = {

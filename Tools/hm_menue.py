@@ -674,3 +674,5 @@ exec(open("G:/Game/Tools/hm_backups.py", encoding="utf-8").read())   # Aufgabe 5
 
 
 exec(open("G:/Game/Tools/hm_coop.py", encoding="utf-8").read())   # Aufgabe 6: Join Co-op
+
+exec(open("G:/Game/Tools/hm_chars.py", encoding="utf-8").read())   # Aufgabe 7: Characters
