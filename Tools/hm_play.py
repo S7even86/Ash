@@ -9,6 +9,7 @@
 #   {"op": "text", "cls": "...", "felder": ["DName", "DZeile"]}  Texte der benannten Widgets ausgeben
 #   {"op": "var", "cls": "...", "name": "Auswahl"}               Eigenschaft ausgeben
 #   {"op": "rect", "cls": "...", "felder": ["ListeRahmen", "DetailRahmen"]}   Bildschirmlage der Widgets (ScreenRect) ausgeben
+#   {"op": "anzahl", "cls": "..."}                               Zahl der Widgets dieser Klasse ausgeben
 #   {"op": "klassen", "cls": "<Hauptmenü-Schnittstelle>"}        Klassen der Widgets im Sekundärmenü des Lobby-Menüs ausgeben
 #   {"op": "vis", "cls": "...", "name": "Rueckfrage"}        Sichtbarkeit eines Widgets der Seite ausgeben
 #   {"op": "dateien", "slots": ["CHAR_T1_Host"]}                 Prüfsumme (md5) oder „fehlt“ je Spielstand-Datei ausgeben
@@ -197,6 +198,10 @@ def schritt(w, s):
                     print(f"{TAG} rect {f} = {cdo.call_method('ScreenRect', (w, wd))}")
                 except Exception as e:  # noqa: BLE001
                     print(f"{TAG} rect {f} = ? {str(e)[:80]}")
+        return True
+    if op == "anzahl":   # Zahl der Widgets einer Klasse (und Sichtbarkeit des ersten): cls
+        ws = widgets(w, klasse(s["cls"]))
+        print(f"{TAG} anzahl {s['cls'].rsplit('/', 1)[1]} = {len(ws)} vis={ws[0].get_editor_property('visibility') if ws else None}")
         return True
     if op == "klassen":
         lob = widgets(w, LOBBYMENU)

@@ -176,4 +176,17 @@ if FALL == "characters":
         pruef(f"Bild {n}", os.path.exists(f"H:/ASH/Saved/qa/hm/{n}.png"))
 
 
+if FALL == "zurueck":   # Aufgabe 9 Schritt 3: Zurück geht überall genau eine Ebene zurück (Plan plan_zurueck.json, Lauf über hm_play.sh)
+    z = play_zeilen()
+    sek = [x.split("SecondaryMenu: ", 1)[1] for x in z if "SecondaryMenu: " in x]
+    pruef("Worlds -> Neue Welt -> zurück -> Worlds -> Backups -> zurück -> Worlds -> zurück -> leer", sek[:6] == ["['WBP_AshWorlds_C']", "['WBP_AshWorlds_C', 'WBP_AshNewWorld_C']", "['WBP_AshWorlds_C']", "['WBP_AshWorlds_C', 'WBP_AshBackups_C']", "['WBP_AshWorlds_C']", "[]"], str(sek[:6]))
+    pruef("Characters: Rückfrage zu, Seite bleibt; dann Seite zu", sek[6:9] == ["['WBP_AshCharacters_C']", "['WBP_AshCharacters_C']", "[]"], str(sek[6:9]))
+    v = [x.split("Rueckfrage = ", 1)[1] for x in z if "vis Rueckfrage" in x]
+    pruef("Rückfrage erst sichtbar, nach Zurück zu", len(v) == 2 and "VISIBLE" in v[0] and "COLLAPSED" in v[1], str(v))
+    pruef("Join Co-op: eine Ebene, dann leer", sek[9:11] == ["['WBP_AshCoop_C']", "[]"], str(sek[9:11]))
+    a_ = [x.split("anzahl ", 1)[1] for x in z if "anzahl " in x]
+    pruef("Lager: Zurück entfernt das Lager, Hauptmenü ist wieder sichtbar", len(a_) == 4 and a_[0].startswith("WBP_AshLager = 1") and a_[1].startswith("WBP_AshMainMenu = 1 vis=<SlateVisibility.COLLAPSED") and a_[2].startswith("WBP_AshLager = 0") and "SELF_HIT_TEST_INVISIBLE" in a_[3], str(a_))
+    pruef("kein Blueprint-Laufzeitfehler", not [x for x in z if "Blueprint Runtime Error" in x], str([x for x in z if "Blueprint Runtime Error" in x][:2]))
+
+
 print(TAG, "Fall", FALL, "ERGEBNIS", sum(ergebnis), "von", len(ergebnis))

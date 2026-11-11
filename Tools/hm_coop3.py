@@ -170,3 +170,28 @@ if ABSCHNITT_HM == "anschl_beitritt":
             print(TAG, "FEHLER", name, str(e)[:1200])
     print(TAG, "Status", kompilieren(P_BFLD))
     speichern()
+
+
+# ---------- Aufgabe 9 Schritt 3: Zurück der Koop-Seite als eigene Funktion (Rückfrage zu, sonst Seite zu), von Esc genutzt ----------
+CP_ZURUECK = f"""(fn HmZurueck ()
+  (if (Widget|IsVisible ({VCP}Rueckfrage))
+    (CallFunction|HmNein)
+    (else
+      (Widget|RemovefromParent self))))"""
+if ABSCHNITT_HM == "coop_zurueck":
+    b = unreal.load_asset(P_CP)
+    bt_dsl.ensure_fn(b, "HmZurueck", [])
+    BT.compile_blueprint(b, True)
+    bt_dsl.write_fn(b, "HmZurueck", [], CP_ZURUECK, muss=("HmNein", "RemoveFromParent"))
+    BT.compile_blueprint(b, True)
+    neu_key = CP_KEY.replace("""(:Back
+              (if (Widget|IsVisible ({VCP}Rueckfrage))
+                (CallFunction|HmNein)
+                (else
+                  (Widget|RemovefromParent self)))
+              {H})""".replace("{VCP}", VCP).replace("{H}", H), "(:Back (CallFunction|HmZurueck) " + H + ")")
+    assert neu_key != CP_KEY
+    schreiben(graph_neu(b, "OnKeyDown"), neu_key)
+    meine.append(P_CP)
+    print(TAG, "Status", kompilieren(P_CP))
+    speichern()

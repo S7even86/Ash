@@ -357,7 +357,7 @@ W_REC = JOIN(["k", "(Utilities|String|ToString(Name) sn)",
               f"(Utilities|String|ToString(Integer) (select (< {_TAG} 1) 1 {_TAG}))",
               UHR(f"(Class|SAVServerData|GetAshUhrzeit :self {_SV})"),
               "(Utilities|String|ToString(Text) (Utilities|Text|AsDateTime(fromUTC) lp))",
-              '"1"', f"(Utilities|String|ToString(Integer) (Class|SAVServerData|GetAshReiseStufe :self {_SV}))", '""', '"—"'])
+              f"(Utilities|String|ToString(Integer) (Class|SAVServerData|GetAshWerDarf :self {_SV}))", f"(Utilities|String|ToString(Integer) (Class|SAVServerData|GetAshReiseStufe :self {_SV}))", '""', '"—"'])
 W_DATEN = f"""(fn HmDaten ()
   (Utilities|Array|Clear (Variables|Default|GetRecs))
   (bind saves {GETSAVES_HM})

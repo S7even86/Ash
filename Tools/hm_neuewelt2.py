@@ -123,6 +123,7 @@ NW_FN = {
       (Utilities|Casting|CastToSAV_ServerData :Object so
         (:then
           (Class|SAVServerData|SetAshReiseStufe :self _assav_server_data :AshReiseStufe {RGET})
+          (Class|SAVServerData|SetAshWerDarf :self _assav_server_data :AshWerDarf {WGET})
           (SaveGame|SaveGametoSlot _assav_server_data (Variables|Default|GetNeuId) 0)
           (CallFunction|HmFertig))
         (:CastFailed))
@@ -131,6 +132,7 @@ NW_FN = {
         (Utilities|Casting|CastToSAV_ServerData :Object so2
           (:then
             (Class|SAVServerData|SetAshReiseStufe :self _assav_server_data :AshReiseStufe {RGET})
+            (Class|SAVServerData|SetAshWerDarf :self _assav_server_data :AshWerDarf {WGET})
             (SaveGame|SaveGametoSlot _assav_server_data (Variables|Default|GetSchluessel) 0)
             (CallFunction|HmFertig))
           (:CastFailed))))))"""),
