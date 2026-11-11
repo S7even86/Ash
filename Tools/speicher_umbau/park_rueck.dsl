@@ -1,0 +1,10 @@
+(fn ParkRueck (Welt Suffix)
+  (bind sbk (Utilities|Casting|CastToSAV_ServerData :Object (SaveGame|LoadGameFromSlot :SlotName (Utilities|String|Append (Utilities|String|Append Welt "_") Suffix)))
+    (:then
+      (for pid (Class|SAVServerData|GetAshGeparktIds :self sbk)
+        (bind pslot (Utilities|String|Append (Utilities|String|Append Welt "_PARK_") pid))
+        (bind pbk (Utilities|String|Append (Utilities|String|Append pslot "_") Suffix))
+        (if (SaveGame|DoesSaveGameExist :SlotName pbk)
+          (bind pobj (SaveGame|LoadGameFromSlot :SlotName pbk))
+          (SaveGame|SaveGameToSlot :SaveGameObject pobj :SlotName pslot))))
+    (:CastFailed)))

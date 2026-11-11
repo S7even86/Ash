@@ -1,0 +1,8 @@
+(fn SicherungZurueckholen (Welt Suffix)
+  (bind bkslot (Utilities|String|Append (Utilities|String|Append Welt "_") Suffix))
+  (if (not (SaveGame|DoesSaveGameExist :SlotName bkslot))
+    (return false))
+  (CallFunction|ParkRueck :self self :Welt Welt :Suffix Suffix)
+  (CallFunction|CharRueck :self self :Suffix Suffix)
+  (CallFunction|WeltRueck :self self :Welt Welt :Suffix Suffix)
+  (return true))

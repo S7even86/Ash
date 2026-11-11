@@ -1,0 +1,47 @@
+(fn SicherungAnlegen (Name)
+  (bind gi (Utilities|Casting|CastToBP_AshGameInstance :Object (Game|GetGameInstance))
+    (:then
+      (if (not (Class|BPAshGameInstance|GetAshCharakterDateiAn :self gi))
+        (return ""))
+      (bind welt (Class|BPAshGameInstance|BPIGameInstanceGetServerSaveName :self gi))
+      (bind gm (Utilities|Casting|CastToSurvivalGamemode :Object (Game|GetGameMode))
+        (:then
+          (bind sv (Class|SurvivalGamemode|BPIServerSaveSystemGetServerSave :self gm))
+          (bind n (Class|SAVServerData|GetAshSicherungNext :self sv))
+          (bind z (+ (Class|SAVServerData|GetAshSicherungNZ :self sv) 1))
+          (if (Utilities|String|IsEmpty :InString Name)
+            (Variables|Default|SetArbSuffix :ArbSuffix (Utilities|String|Append "B" (Utilities|String|ToString(Integer) n)))
+            (Class|SAVServerData|SetAshSicherungNext :self sv :AshSicherungNext (Math|Integer|%(Integer) (+ n 1) 10))
+            (else
+              (Variables|Default|SetArbSuffix :ArbSuffix (Utilities|String|Append "N" (Utilities|String|ToString(Integer) z)))
+              (Class|SAVServerData|SetAshSicherungNZ :self sv :AshSicherungNZ z)))
+          (bind tm (Variables|Default|GetUidZuChar))
+          (bind (cid cf) (Utilities|Map|Find :TargetMap tm :Key "demo"))
+          (bind nm (Class|SAVServerData|GetAshCharSaveNr :self sv))
+          (bind (nr nf) (Utilities|Map|Find :TargetMap nm :Key cid))
+          (bind zeit (Utilities|String|ToString(Integer64) (Math|DateTime|ToUnixTimestamp (Math|DateTime|UTCNow))))
+          (bind eintrag (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append (Utilities|String|Append (Variables|Default|GetArbSuffix) "|") zeit) "|") Name) "|") (Utilities|String|ToString(Integer) nr)) "|") cid))
+          (bind dir (Class|SAVServerData|GetAshSicherungen :self sv))
+          (Utilities|Map|Add dir (Variables|Default|GetArbSuffix) eintrag)
+          (Class|SAVServerData|SetAshSicherungen :self sv :AshSicherungen dir)
+          (SaveGame|SaveGameToSlot :SaveGameObject sv :SlotName (Utilities|String|Append (Utilities|String|Append welt "_") (Variables|Default|GetArbSuffix)))
+          (for pid (Class|SAVServerData|GetAshGeparktIds :self sv)
+            (bind pslot (Utilities|String|Append (Utilities|String|Append welt "_PARK_") pid))
+            (if (SaveGame|DoesSaveGameExist :SlotName pslot)
+              (SaveGame|SaveGameToSlot :SaveGameObject (SaveGame|LoadGameFromSlot :SlotName pslot) :SlotName (Utilities|String|Append (Utilities|String|Append pslot "_") (Variables|Default|GetArbSuffix))))) 
+          (bind alle (Actor|GetAllActorsOfClass :ActorClass "/Script/Engine.PlayerController"))
+          (for pc alle
+            (bind pcc (Utilities|Casting|CastToPlayerController :Object pc)
+              (:then
+                (bind comp (Actor|GetComponentbyClass :self pcc :ComponentClass "/Game/Ash/Core/Components/AC_AshCharakterClient.AC_AshCharakterClient_C"))
+                (bind ac (Utilities|Casting|CastToAC_AshCharakterClient :Object comp)
+                  (:then
+                    (Class|ACAshCharakterClient|SicherungAusloesen :self ac :Suffix (Variables|Default|GetArbSuffix)))
+                  (:CastFailed)))
+              (:CastFailed)))
+          (Development|PrintString :InString (Utilities|String|Append "Sicherung angelegt: " (Variables|Default|GetArbSuffix)))
+          (return (Variables|Default|GetArbSuffix)))
+        (:CastFailed
+          (return ""))))
+    (:CastFailed
+      (return ""))))
