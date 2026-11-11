@@ -232,3 +232,36 @@ if ABSCHNITT == "pruefe":
         t = a.get_actor_transform() if a else None
         print(TAG, "Ist", l, None if t is None else f"({t.translation.x:.0f},{t.translation.y:.0f},{t.translation.z:.0f}) yaw {t.rotation.rotator().yaw:.1f} pitch {t.rotation.rotator().pitch:.1f}")
     print(TAG, "dirty", [str(p) for p in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()], [str(p) for p in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()][:10])
+
+
+if ABSCHNITT == "umfeld":   # Actors im Umkreis des Feuers mit Ausdehnung (Plätze frei von Felsen/Stapeln/Rucksack finden)
+    karte_laden()
+    for a in unreal.EditorLevelLibrary.get_all_level_actors():
+        p = a.get_actor_location()
+        d = math.hypot(p.x - FEUER[0], p.y - FEUER[1])
+        if d < 1100 and a.get_class().get_name() not in ("TextRenderActor", "LandscapeStreamingProxy", "Landscape") and not a.get_actor_label().startswith(("Marke_", "Text_")):
+            o, e = a.get_actor_bounds(False)
+            hid = a.is_hidden_ed() if hasattr(a, "is_hidden_ed") else "?"
+            print(TAG, "U", f"{d:.0f}", a.get_class().get_name(), "|", a.get_actor_label(), f"({p.x:.0f},{p.y:.0f},{p.z:.0f}) ext({e.x:.0f},{e.y:.0f},{e.z:.0f}) hidden {hid}")
+    lc = vorhanden("CameraActor").get_actor_transform()
+    print(TAG, "LagerKamera", lc.translation, lc.rotation.rotator())
+
+
+HALBKREIS = ((135, 300.0), (100, 340.0), (60, 300.0), (0, 300.0))   # Winkel ab +X um das Feuer, Radius; Kamera-Seite, frei von Fels, Stapel, Rucksack (Suche mit Sichtstrahlen, 11.11.)
+
+if ABSCHNITT == "halbkreis":   # nur die vier Plätze (Pods) samt Marken versetzen, Kulisse unberührt
+    karte_laden()
+    pods = sorted([a for a in unreal.EditorLevelLibrary.get_all_level_actors() if a.get_class().get_name() == "BP_LobbyPod_C"], key=lambda a: a.get_actor_location().x)
+    assert len(pods) == 4
+    cam = vorhanden("CameraActor").get_actor_location().to_tuple()[:2]
+    # linke Platzmarke zuerst: nach Bildlage von links nach rechts (Winkel absteigend)
+    for i, (pod, (w, r)) in enumerate(zip(pods, HALBKREIS)):
+        x, y = FEUER[0] + r * math.cos(math.radians(w)), FEUER[1] + r * math.sin(math.radians(w))
+        z = min(v for v in (boden(x, y), boden(x + 40, y), boden(x - 40, y), boden(x, y + 40), boden(x, y - 40)) if v is not None) - 1.0
+        blick = yaw_nach((x, y), FEUER)
+        pod.modify()
+        pod.set_actor_location_and_rotation(unreal.Vector(x, y, z), unreal.Rotator(roll=0, pitch=0, yaw=blick + 180.0), False, False)
+        scheibe(f"Marke_Lager_Platz{i + 1}", (x, y, z + 3.0))
+        text_marke(f"Text_Lager_Platz{i + 1}", (x, y, z + 230.0), f"LAGER-PLATZ {i + 1}", yaw_nach((x, y), cam))
+        print(TAG, f"Platz {i + 1}: {pod.get_actor_label()} -> ({x:.0f},{y:.0f},{z:.0f}) Blick {blick:.0f}")
+    print(TAG, "Karte gespeichert:", unreal.EditorLoadingAndSavingUtils.save_current_level())
