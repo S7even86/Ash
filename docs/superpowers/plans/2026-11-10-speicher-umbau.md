@@ -186,7 +186,8 @@ Offen: Schritt 6 (Meldung in `ST_AshUI`): Der Versuch, die Tabelle per Python zu
 - [ ] **Schritt 1:** Funktion `SicherungAnlegen(Name)` in `BPC_AshCharakterServer`: schreibt den Welt-Stand unter `<Welt>_B<n>` und den Charakter des Hosts unter `CHAR_<Id>_B<n>`, `n` läuft von 0 bis 9 im Kreis. Ein Verzeichnis (`AshSicherungen`: Liste aus Nummer, Zeit, Name, Speichernummer) liegt als Variable in `SAV_ServerData`. Benannte Sicherungen (Name nicht leer) bekommen eigene Plätze `_N<Zähler>` und werden nie überschrieben.
 - [ ] **Schritt 2:** Selbsttätig: eine Sicherung beim Laden der Welt und danach alle 10 Minuten Spielzeit.
 - [ ] **Schritt 3:** Gäste sichern ihren Charakter auf dieselbe Weise selbst (`AC_AshCharakterClient`, Plätze `CHAR_<Id>_B<n>`), ausgelöst durch dieselbe Nummer vom Host.
-- [ ] **Schritt 4:** Funktion `SicherungZurueckholen(n, MitCharakter)`: kopiert die Plätze zurück. Aufruf aus dem Hauptmenü kommt in Schritt 4 der Reihenfolge; hier nur die Funktion und der Knopf „Create backup“ im Pausenmenü (`WBP_AshPauseMenu`).
+- [ ] **Entscheidung S7even 11.11.: Zurückholen immer Welt und Charakter zusammen, „Nur Welt“ entfällt.** Der Parameter `MitCharakter` fällt weg.
+- [ ] **Schritt 4:** Funktion `SicherungZurueckholen(n)`: kopiert die Plätze zurück. Aufruf aus dem Hauptmenü kommt in Schritt 4 der Reihenfolge; hier nur die Funktion und der Knopf „Create backup“ im Pausenmenü (`WBP_AshPauseMenu`).
 - [ ] **Prüfung (Skript):** `ash_charakter_pruefung.py sicherung`: zwölf Sicherungen auslösen, es gibt genau zehn Plätze `_B0` bis `_B9`, die ältesten zwei sind überschrieben. Eine benannte Sicherung übersteht weitere zwölf. Nach `SicherungZurueckholen(3, wahr)` sind Welt-Datei und Charakter-Datei byte-gleich mit Platz 3.
 - [ ] **Commit:** `H:\ASH` „Speicher-Umbau 8: zehn Sicherungen im Wechsel, benannte Sicherung“.
 

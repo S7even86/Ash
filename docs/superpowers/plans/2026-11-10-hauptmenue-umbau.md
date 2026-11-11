@@ -3,7 +3,7 @@
 Stand: 10.11.2026 nachts. Status: Plan, nichts gebaut. Entwurf dazu: [Hauptmenü: Ablauf und Struktur](../specs/2026-11-10-hauptmenue-ablauf-design.md), Bilder: [Ash Hauptmenü Ablauf](https://claude.ai/artifact/EtP9YwMNVjNA4UZmRDVn6V) (Fassung 6). Wer baut, liest beide.
 
 > Für Bau-Chats: Aufgabe für Aufgabe abarbeiten, Kästchen abhaken. Skill `superpowers:executing-plans` oder `superpowers:subagent-driven-development`.
-> Geschrieben im Nachtbetrieb. Der Entwurf enthält vorläufige Entscheidungen, die S7even morgens bestätigt oder ändert (`docs/STAND.md`, „Fragen für morgens“). Vor Baubeginn dort nachsehen.
+> Entscheidungen von S7even am 11.11. (Fragen-Seite), die über den Text der Aufgaben hinaus gelten: (1) Die Reise-Regel ist später änderbar: Der Knopf Settings in Worlds öffnet die Seite New World im Änderungs-Modus, mit beiden Zeilen. (2) Join Co-op zeigt vor dem Beitritt eine Rückfrage, wenn etwas zurückbleibt (Aufgabe 6, im kleinen Rückfrage-Fenster). (3) Backups hat nur einen Weg zurück, Welt und Charakter zusammen (Aufgabe 5). (4) Eigener Charaktername, Delete mit Beiseitelegen, Lager nur bei offener Welt, Reihenfolge im Band und das Nachziehen der gebauten Menüs sind bestätigt. Offen ist nur die vorgewählte Reise-Regel; bis dahin gilt die mittlere.
 
 ## Ziel
 Das Hauptmenü bekommt die Struktur Continue · Worlds · Join Co-op · Characters · Configuration · Quit. Die neuen Seiten sehen aus wie die gebauten Menüs und sind aus denselben Bausteinen gebaut.
@@ -102,7 +102,8 @@ Das Hauptmenü bekommt die Struktur Continue · Worlds · Join Co-op · Characte
 - [ ] **Schritt 1:** `WBP_AshBackups` und `WBP_AshBackupRow` als Kopien von `WBP_AshWorlds` und `WBP_AshSaveRow`. Links „Backups“, rechts „Restore“.
 - [ ] **Schritt 2:** Zeile: Zeitpunkt als Name, darunter Welt und Spieltag, Marke „Automatic“ oder golden „Named“.
 - [ ] **Schritt 3:** Rechts: Bild, Zeitpunkt groß, zwei Wertzeilen („<Charakter> in this backup“, „Lost in this world“). Knöpfe Back, „World only“, Hauptknopf „World and character“.
-- [ ] **Schritt 4:** Beide Knöpfe öffnen die Rückfrage (`FrageRahmen`, 440 breit). Der Text nennt, was verloren geht; bei „World only“ zusätzlich, dass der Charakter behält, was die Welt zurückbekommt.
+- [ ] **Entscheidung S7even 11.11.: „World only“ entfällt.** Es gibt rechts nur Back und den Hauptknopf „Restore“; in Schritt 3, 4 und 5 und in der Prüfung gilt nur dieser eine Weg, der Aufruf ist `SicherungZurueckholen(n)` mit Welt und Charakter.
+- [ ] **Schritt 4:** Der Knopf öffnet die Rückfrage (`FrageRahmen`, 440 breit). Der Text nennt, was verloren geht; bei „World only“ zusätzlich, dass der Charakter behält, was die Welt zurückbekommt.
 - [ ] **Schritt 5:** Aufruf `SicherungZurueckholen(n, MitCharakter)` aus dem Speicher-Umbau, bis dahin Platzhalter mit Log-Zeile.
 - [ ] **Prüfung:** `hm_pruefung.py backups`: Bild bei 1280 und 1920. Benannte Sicherung ist golden markiert. Ohne Sicherung steht der Leer-Satz. „World only“ zeigt die Rückfrage mit dem Zusatz, Nein schließt sie ohne Aufruf.
 - [ ] **Commit:** `H:\ASH` „Hauptmenü 5: Seite Backups“.

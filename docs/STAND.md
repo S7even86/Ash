@@ -71,19 +71,8 @@ Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage 
 - Schilder: „14 Character“ (Hof-Raster) und „Press V“ stehen hinter der Figur und erscheinen spiegelverkehrt: versetzen oder Kamera-Hintergrund ändern? Ganzkörperbilder `u5_*_ganz.png` gleichen den Vorn-Bildern: `PlayNumberOfClients` auf 1 setzen (Editor geschlossen) und `u5_u5_check.py` wiederholen?
 - Löschfragen für den Schluss (nichts gelöscht): `Koepfe/Tmp/Unpacked` (69 tote Verweise), Probe-Kopie `BFL_Ash_Probe` in `/Game/Ash/Dev/U5`, Oskar und Epic-Standardkleidung laut U5-Plan.
 
-**Hauptmenü und Speicher-Umbau (Nacht 10.11., Prüf-Chat), je mit vorläufigem Weg; Einzelheiten im [Entwurf Hauptmenü](superpowers/specs/2026-11-10-hauptmenue-ablauf-design.md)**
-1. Kulisse der eigenen Karte für den Charakter-Editor? Vorläufig: Feuerstelle bei Nacht.
-2. Lager „kann man schön machen“: was genau (Kulisse, Licht, Aufstellung, Feuer)? Vorläufig: nichts geändert.
-3. Frei wählbarer Charaktername, vorbelegt mit dem Steam-Namen? Vorläufig ja.
-4. Delete in Characters mit Rückfrage; Datei wird als `CHAR_<Id>_DELETED` beiseitegelegt? Vorläufig ja.
-5. Reise-Regel einer Welt nach dem Anlegen fest, „Who may join“ änderbar? Vorläufig ja.
-6. Rückfrage beim Beitritt, wenn Vorräte zurückbleiben? Vorläufig nein, Anzeige rechts genügt.
-7. Mittlere Reise-Stufe immer vorgewählt, auch bei „Nobody“? Vorläufig ja.
-8. „World only“ beim Zurückholen als Nebenknopf, Rückfrage nennt das Verdoppeln? Vorläufig ja.
-9. Lager nur bei offener Welt; Solo-Welt und Beitritt in laufende Welt direkt ins Spiel? Vorläufig ja.
-10. Reihenfolge im Band: Continue, Worlds, Join Co-op, Characters, Configuration, Quit? Vorläufig ja.
-11. Continue bei Welt eines Freundes, der nicht online ist: grau mit Grund, darunter die letzte eigene Welt? Vorläufig ja.
-12. Gebaute Menüs auf kleinere Nebentexte nachziehen, als eigener Schritt nach den neuen Seiten? Vorläufig ja.
+**Hauptmenü (Prüf-Chat):** Elf der zwölf Nachtfragen hat S7even am 11.11. beantwortet (Kulisse, Lager, [Fragen-Seite](https://claude.ai/artifact/4YqaDicuyzv3TvueF4yeo2)); die Antworten stehen im [Entwurf Hauptmenü](superpowers/specs/2026-11-10-hauptmenue-ablauf-design.md) unter „Entscheidungen“. Offen ist eine:
+1. Welche Reise-Regel ist beim Anlegen einer Welt vorgewählt? S7even hat „bei Nobody lieber alles reist“ getippt, aber dazu geschrieben „versteh ich nicht ganz“. Wird noch einmal einfacher gefragt; bis dahin gilt die mittlere Regel als Vorgabe.
 
 ## Fertig (kurz, neueste oben)
 - **BPC_ServerSaveSystem zurückgeholt (11.11.):** versehentlich gespeicherte Test-Funktion `AshSchluessel` entfernt, Datei mit Freigabe von S7even aus Git zurückgeholt (Editor zu).

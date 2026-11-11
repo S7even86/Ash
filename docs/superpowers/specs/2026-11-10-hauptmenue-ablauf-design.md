@@ -67,18 +67,18 @@ Vorschlag, noch nicht bestätigt: Das Lager erscheint nur, wenn die Welt für an
 - Pausenmenü im Spiel, außer dem Knopf „Create backup“ (Speicher-Umbau, Aufgabe 8).
 - Dedicated Server, Steam Cloud.
 
-## Vorläufige Entscheidungen (10.11. nachts, Nachtbetrieb, bis S7even morgens antwortet)
-Stehen auch in `docs/STAND.md` unter „Fragen für morgens“.
+## Entscheidungen (S7even 11.11., Fragen-Seite https://claude.ai/artifact/4YqaDicuyzv3TvueF4yeo2)
+Alle Punkte sind von S7even beantwortet, außer der vorgewählten Reise-Regel (dort unten vermerkt).
 - Editor-Karte: **entschieden von S7even 11.11.:** Feuerstelle, ein kleines Haus aus dem House-Forge-Paket, ein paar Bäume, „bisschen Kulisse halt“. Die Figur steht allein davor.
 - Lager: **entschieden von S7even 11.11.:** Kulisse schön gestalten, die Figuren stehen im Halbkreis um das Feuer, Tageslicht, ein Haus aus dem House-Forge-Paket.
 - **Eine Karte, zwei Plätze (entschieden von S7even 11.11.):** Lager und Editor liegen auf derselben Karte `L_AshLobby`. Der Editor-Platz ist eine eigene Ecke neben dem Feuer mit einem Standplatz für eine Figur und eigener Kamera; keine zweite Karten-Datei, kein Laden zwischen Characters, Appearance und Lager.
 - **Licht über Ultra Dynamic Sky (Hinweis S7even 11.11.):** Der Himmel wird einmal auf der Karte gesetzt, mit fester Uhrzeit (vorerst früher Nachmittag), und gilt für beide Plätze. Die Lager-Karte nutzt den Himmel heute noch nicht (in der Kartendatei kein Verweis, dafür vier feste Lichter; nicht im Editor geprüft).
 - Jeder Charakter hat einen frei wählbaren Namen, vorbelegt mit dem Steam-Namen.
 - Delete gibt es, mit Rückfrage. Die Datei wird beiseitegelegt (`CHAR_<Id>_DELETED`), nicht gelöscht.
-- Reise-Regel ist nach dem Anlegen fest. „Who may join“ bleibt änderbar.
-- Keine zusätzliche Rückfrage vor dem Beitritt.
-- Mittlere Reise-Stufe ist immer vorgewählt.
-- „World only“ bleibt als Nebenknopf, die Rückfrage nennt das Verdoppeln.
+- Die Reise-Regel einer Welt ist später änderbar, ebenso „Who may join“ (S7even wählt „jederzeit änderbar“, abweichend vom Vorschlag). Beides in den Welt-Einstellungen. Bekannte Folge: Ein Host kann die Regel kurz lockern, um Sachen hereinzuholen.
+- Vor dem Beitritt kommt eine Rückfrage, wenn etwas zurückbleibt („20 Wood, 6 Bread stay in Ashen Vale. Join?“). Bleibt nichts zurück, kommt keine.
+- Vorgewählte Reise-Regel: noch offen. S7even hat „bei Nobody alles reist“ getippt und dazu „versteh ich nicht ganz“ geschrieben. Bis zur Klärung gilt die mittlere Regel.
+- Sicherungen holen immer Welt und Charakter zusammen zurück. „World only“ entfällt (S7even 11.11., ändert die Entscheidung vom 10.11.), damit nichts verdoppelt wird.
 - Lager nur bei offener Welt.
 - Band: Continue, Worlds, Join Co-op, Characters, Configuration, Quit.
 - Continue bei nicht erreichbarer Freundes-Welt: grau mit Grund, darunter die letzte eigene Welt.
