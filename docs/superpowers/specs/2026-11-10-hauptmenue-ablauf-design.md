@@ -69,7 +69,7 @@ Vorschlag, noch nicht bestätigt: Das Lager erscheint nur, wenn die Welt für an
 
 ## Vorläufige Entscheidungen (10.11. nachts, Nachtbetrieb, bis S7even morgens antwortet)
 Stehen auch in `docs/STAND.md` unter „Fragen für morgens“.
-- Editor-Karte: Feuerstelle bei Nacht, Figur im Feuerschein.
+- Editor-Karte: **entschieden von S7even 11.11.:** Feuerstelle, ein kleines Haus aus dem House-Forge-Paket, ein paar Bäume, „bisschen Kulisse halt“. Die Figur steht allein davor.
 - Lager: unverändert, bis geklärt ist, was „schön machen“ meint.
 - Jeder Charakter hat einen frei wählbaren Namen, vorbelegt mit dem Steam-Namen.
 - Delete gibt es, mit Rückfrage. Die Datei wird beiseitegelegt (`CHAR_<Id>_DELETED`), nicht gelöscht.

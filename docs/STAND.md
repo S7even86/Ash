@@ -89,7 +89,7 @@ Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage 
   9. Löschfragen für den Schluss (nichts gelöscht): Altlast `Koepfe/Tmp/Unpacked` (69 tote Verweise), Probe-Kopie `BFL_Ash_Probe` in `/Game/Ash/Dev/U5`, Oskar und Epic-Standardkleidung laut U5-Plan.
 
 - **10.11. nachts, Prüf-Chat (Hauptmenü und Speicher-Umbau), je mit vorläufigem Weg; Einzelheiten im [Entwurf Hauptmenü](superpowers/specs/2026-11-10-hauptmenue-ablauf-design.md):**
-  1. Welche Kulisse hat die eigene Karte für den Charakter-Editor? Vorläufig: Feuerstelle bei Nacht, Figur im Feuerschein.
+  1. Welche Kulisse hat die eigene Karte für den Charakter-Editor? **Beantwortet S7even 11.11.:** Feuerstelle, kleines Haus aus dem House-Forge-Paket, ein paar Bäume, etwas Kulisse.
   2. Lager „kann man schön machen“: Was genau (Kulisse, Licht, Aufstellung, Feuer)? Vorläufig: nichts geändert, wartet auf die Antwort.
   3. Bekommt jeder Charakter einen frei wählbaren Namen? Vorläufig: ja, vorbelegt mit dem Steam-Namen.
   4. Delete in Characters anbieten? Vorläufig: ja, mit Rückfrage; die Datei wird nicht gelöscht, sondern als `CHAR_<Id>_DELETED` beiseitegelegt.

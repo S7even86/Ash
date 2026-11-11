@@ -126,7 +126,7 @@ Das Hauptmenü bekommt die Struktur Continue · Worlds · Join Co-op · Characte
 - [ ] **Commit:** `H:\ASH` „Hauptmenü 7: Seite Characters“.
 
 ### Aufgabe 8: Appearance auf eigener Karte
-- [ ] **Schritt 1:** Karte `L_AshCharakter` anlegen: klein, ohne World Partition. Kulisse nach S7evens Antwort (vorläufig Feuerstelle bei Nacht). Ein fester Platz für die Figur, ein Hauptlicht von vorn links (EV100 0,9 wie im alten Editor), Hintergrund dunkel und unscharf (Tiefenschärfe der Kamera).
+- [ ] **Schritt 1:** Karte `L_AshCharakter` anlegen: klein, ohne World Partition. Kulisse (S7even 11.11.): eine Feuerstelle, dahinter ein kleines Haus aus House-Forge-Teilen, ein paar Bäume. Schlicht halten, die Figur ist die Hauptsache; Haus und Bäume stehen im Hintergrund und sind durch die Tiefenschärfe weich. Ein fester Platz für die Figur, ein Hauptlicht von vorn links (EV100 0,9 wie im alten Editor), Hintergrund dunkel und unscharf (Tiefenschärfe der Kamera).
 - [ ] **Schritt 2:** Kamera-Werte aus dem alten Editor: ganze Figur Abstand 420 cm, FOV 50, Figur links der Bildmitte; Gesicht 150 cm, FOV 30. Fahrt 0,6 s.
 - [ ] **Schritt 3:** Auf der Karte steht ein `BP_LobbyPod` oder eine eigene Figur mit `AC_AshFigur`. `WBP_AshCharacterPick` nimmt diese Figur statt des Pods im Lager (Funktion `FensterPod`/`FensterFigur` in `u5_u6_05_fenster.py` bekommt eine zweite Quelle).
 - [ ] **Schritt 4:** Fenster rechts in den Goldrahmen (`rahmen_um`), Titel „Appearance“. Unter dem Titel das Namensfeld (EditableText, höchstens 20 Zeichen, vorbelegt mit dem Steam-Namen), sofern S7even den eigenen Namen bestätigt.
