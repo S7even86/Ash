@@ -48,6 +48,8 @@ Seit 23 Uhr dazu, am Bild geprüft:
 - `BP_AshEditorFigur` und Aussehen-Fenster aus Characters → Appearance, New Character, erstem Start und Lager (`3217008`, Bilder `ed1_*` bis `ed4_*`). Die Figur wird beim Öffnen erzeugt und beim Schließen zerstört (Kind von `BP_LobbyPod`).
 - Kurz-Übergabe für Bauer geschrieben, Handtest-Liste jetzt 34 Punkte.
 
+12.11. 0 Uhr am Bild geprüft (H:\ASH `d420636`, G:\Game `283dc55b2`, Bild `ed5_lager_zurueck_1920.png`): Punkt 2 (Invite nur frei, Player Info nur belegt) und Punkt 6 (Anzeigenamen, Rückfall Objektname) abgenommen. Nebenbefund: zwei Invite-Kästchen rechts überdecken sich (Pod-Plätze auf der Karte zu dicht, Sache von S7evens Entwurf).
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
