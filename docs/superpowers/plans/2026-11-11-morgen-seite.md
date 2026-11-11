@@ -183,7 +183,7 @@ AUTOSAVES = Path(os.environ.get("ASH_MORGEN_AUTOSAVES", "H:/ASH/Saved/Autosaves"
 CHATS = Path(os.environ.get("ASH_MORGEN_CHATS", "H:/ASH/Saved/ash_chats"))
 ABSCHNITT = "## Fragen für morgens"
 CHAT = re.compile(r"\s*\[Chat: (local_[0-9A-Za-z-]+)\]")
-VORLAEUFIG = re.compile(r"[Vv]orläufig:?\s*([^.]*\.?)")
+VORLAEUFIG = re.compile(r"[Vv]orläufig\b:?\s*([^.]*\.?)")  # \b: nicht „vorläufigen“
 GRUPPE = re.compile(r"^\*\*(.+?)\*\*$")
 NEUSTART = re.compile(r"PackageRestoreData_nachtwache_(\d{8})_(\d{6})\.json$")
 
