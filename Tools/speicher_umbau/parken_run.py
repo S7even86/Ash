@@ -39,6 +39,6 @@ def takt(dt):
     if st["phase"] == 10 and not les.is_in_play_in_editor():
         unreal.unregister_slate_post_tick_callback(h); print("PROBE done")
 h = unreal.register_slate_post_tick_callback(takt)
-les.load_level("/Game/Ash/World/Maps/L_AshTests")
+import sys; sys.path.insert(0, "G:/Game/Tools/speicher_umbau"); import karten_sperre; karten_sperre.lade(les, "/Game/Ash/World/Maps/L_AshTests")
 les.editor_request_begin_play()
 print("PROBE started")

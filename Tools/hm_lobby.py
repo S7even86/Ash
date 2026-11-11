@@ -138,3 +138,62 @@ if AB == "lb_anpassen":
     c = L.vorhanden("CameraActor").get_actor_location()
     L.text_marke("Text_Lager_Kamera", (c.x, c.y, c.z + 60.0), "LAGER-KAMERA (FOV 45)", 0.0, 30.0)
     print(TAG, "angepasst, ungespeichert")
+
+
+if AB == "lb_feuer":
+    L.karte_laden()
+    f = feuer_neu()
+    for a in alle():
+        n = (a.get_actor_label() + a.get_class().get_name()).lower()
+        if any(k in n for k in ("fire", "smoke", "spark", "ember", "glut", "niagara", "emitter", "flame", "glow")):
+            p = a.get_actor_location()
+            print(TAG, "F", a.get_class().get_name(), a.get_actor_label(), f"({p.x:.0f},{p.y:.0f},{p.z:.0f})", "Abstand neu", round(math.hypot(p.x - f[0], p.y - f[1])), "alt", round(math.hypot(p.x - FEUER_ALT[0], p.y - FEUER_ALT[1])))
+            for c in a.get_components_by_class(unreal.SceneComponent):
+                q = c.get_world_location()
+                print(TAG, "   Komp", c.get_name(), c.get_class().get_name(), f"({q.x:.0f},{q.y:.0f},{q.z:.0f})")
+    # alles im Umkreis 250 um das alte Feuer
+    for a in alle():
+        p = a.get_actor_location()
+        if math.hypot(p.x - FEUER_ALT[0], p.y - FEUER_ALT[1]) < 250:
+            print(TAG, "alt-nah", a.get_class().get_name(), a.get_actor_label(), f"({p.x:.0f},{p.y:.0f},{p.z:.0f})")
+
+
+if AB == "lb_unschaerfe":
+    L.karte_laden()
+    cam = L.vorhanden("CameraActor").get_component_by_class(unreal.CameraComponent)
+    ps = cam.get_editor_property("post_process_settings")
+    print(TAG, "Cam PP-Gewicht", cam.get_editor_property("post_process_blend_weight"))
+    for k in ("override_depth_of_field_fstop", "depth_of_field_fstop", "override_depth_of_field_focal_distance", "depth_of_field_focal_distance", "override_depth_of_field_sensor_width", "depth_of_field_sensor_width",
+              "override_depth_of_field_min_fstop", "depth_of_field_min_fstop", "override_motion_blur_amount", "motion_blur_amount", "override_motion_blur_max", "motion_blur_max", "override_scene_fringe_intensity", "scene_fringe_intensity",
+              "override_vignette_intensity", "vignette_intensity", "override_bloom_intensity", "bloom_intensity", "override_film_grain_intensity", "film_grain_intensity", "override_sharpen", "sharpen", "override_auto_exposure_method", "override_depth_of_field_depth_blur_radius", "depth_of_field_depth_blur_radius"):
+        try:
+            print(TAG, "Cam", k, ps.get_editor_property(k))
+        except Exception as e:  # noqa: BLE001
+            print(TAG, "Cam", k, "?")
+    for a in alle():
+        if a.get_class().get_name() == "PostProcessVolume":
+            s = a.get_editor_property("settings")
+            print(TAG, "PPV", a.get_actor_label(), "unbound", a.get_editor_property("unbound"), "prio", a.get_editor_property("priority"), "gewicht", a.get_editor_property("blend_weight"), "aktiv", a.get_editor_property("enabled"))
+            for k in ("override_depth_of_field_fstop", "depth_of_field_fstop", "override_depth_of_field_focal_distance", "depth_of_field_focal_distance", "override_motion_blur_amount", "motion_blur_amount", "override_motion_blur_max", "motion_blur_max",
+                      "override_scene_fringe_intensity", "scene_fringe_intensity", "override_vignette_intensity", "vignette_intensity", "override_film_grain_intensity", "film_grain_intensity", "override_sharpen", "sharpen", "override_bloom_intensity", "bloom_intensity",
+                      "override_depth_of_field_depth_blur_radius", "depth_of_field_depth_blur_radius", "override_depth_of_field_sensor_width", "depth_of_field_sensor_width"):
+                try:
+                    print(TAG, "  PPV", k, s.get_editor_property(k))
+                except Exception as e:  # noqa: BLE001
+                    pass
+
+
+if AB == "lb_scharf":   # Lager-Kamera scharf: Tiefenunschaerfe des Volumes (Fokus 500) und Farbsaum an der Kamera uebersteuern; Flamme auf das Holz
+    L.karte_laden()
+    cc = L.vorhanden("CameraActor").get_component_by_class(unreal.CameraComponent)
+    cc.modify()
+    ps = cc.get_editor_property("post_process_settings")
+    for k, v in (("depth_of_field_fstop", 22.0), ("depth_of_field_focal_distance", 1400.0), ("depth_of_field_depth_blur_radius", 0.0), ("scene_fringe_intensity", 0.0)):
+        ps.set_editor_property("override_" + k, True)
+        ps.set_editor_property(k, v)
+    cc.set_editor_property("post_process_settings", ps)
+    a = L.vorhanden("P_Fire")
+    a.modify()
+    p = a.get_actor_location()
+    a.set_actor_location(unreal.Vector(p.x, p.y, feuer_neu()[2] + 3.0), False, False)
+    print(TAG, "scharf, P_Fire z", a.get_actor_location().z)

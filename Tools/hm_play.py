@@ -314,6 +314,20 @@ def schritt(w, s):
                 teile.append(f"{c.get_name()}={m.get_name() if m else None}{'' if c.is_visible() else '(unsichtbar)'}")
             print(f"{TAG} podinfo {pod.get_name()} yaw={pod.get_actor_rotation().yaw:.0f} " + "; ".join(teile))
         return True
+    if op == "animinfo":   # je Lager-Platz und je Skelett-Bauteil: Animationsart, Anim-Klasse, laufende Anim-Instanz, Bone-Zahl; zusätzlich die Spielerfigur (erster Spieler)
+        pc = unreal.load_asset("/Game/Ash/Core/BP_LobbyPod").generated_class()
+        akt = list(sorted(unreal.GameplayStatics.get_all_actors_of_class(w, pc), key=lambda a: a.get_name()))
+        pawn = unreal.GameplayStatics.get_player_pawn(w, 0)
+        if pawn:
+            akt.append(pawn)
+        for a in akt:
+            for c in a.get_components_by_class(unreal.SkeletalMeshComponent):
+                try:
+                    ai = c.get_anim_instance()
+                    print(f"{TAG} animinfo {a.get_name()} {c.get_name()} mode={c.get_editor_property('animation_mode')} cls={c.get_editor_property('anim_class')} inst={ai.get_class().get_name() if ai else None} mesh={(c.get_editor_property('skeletal_mesh_asset') or unreal.Object).get_name() if c.get_editor_property('skeletal_mesh_asset') else None} lead={c.get_editor_property('leader_pose_component')}")
+                except Exception as e:  # noqa: BLE001
+                    print(f"{TAG} animinfo {a.get_name()} {c.get_name()} ? {str(e)[:80]}")
+        return True
     if op == "ende":
         st["ende"] = True
         return True

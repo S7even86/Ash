@@ -31,6 +31,6 @@ def takt(dt):
         unreal.unregister_slate_post_tick_callback(h); print("PROBE done")
 h = unreal.register_slate_post_tick_callback(takt)
 cdo.set_editor_property("AshCharakterDateiAn", True, unreal.PropertyAccessChangeNotifyMode.NEVER)
-les.load_level("/Game/Ash/World/Maps/L_AshTests")
+import sys; sys.path.insert(0, "G:/Game/Tools/speicher_umbau"); import karten_sperre; karten_sperre.lade(les, "/Game/Ash/World/Maps/L_AshTests")
 les.editor_request_begin_play()
 print("PROBE gestartet")
