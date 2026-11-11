@@ -1,0 +1,10 @@
+(fn TestDateiSchreiben (Slot CharacterId CharacterName PlayerData)
+  (bind obj (SaveGame|CreateSaveGameObject :SaveGameClass "/Game/Ash/Core/Save/SAV_AshCharacter.SAV_AshCharacter_C"))
+  (bind chr (Utilities|Casting|CastToSAV_AshCharacter :Object obj)
+    (:then
+      (Class|SAVAshCharacter|SetCharacterId :self chr :CharacterId CharacterId)
+      (Class|SAVAshCharacter|SetCharacterName :self chr :CharacterName CharacterName)
+      (Class|SAVAshCharacter|SetSaveNr :self chr :SaveNr 0)
+      (Class|SAVAshCharacter|SetPlayerData :self chr :PlayerData PlayerData)
+      (SaveGame|SaveGametoSlot :SaveGameObject chr :SlotName Slot :UserIndex 0))
+    (:CastFailed)))

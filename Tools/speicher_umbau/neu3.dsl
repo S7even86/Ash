@@ -6,7 +6,7 @@
       (Class|SAVAshCharacter|SetCharacterId :self chr :CharacterId idText)
       (Class|SAVAshCharacter|SetCharacterName :self chr :CharacterName Name)
       (Class|SAVAshCharacter|SetSaveNr :self chr :SaveNr 0)
-      (SaveGame|SaveGametoSlot :SaveGameObject chr :SlotName (Utilities|String|Append "CHAR_" (Utilities|String|ToString(Text) idText)) :UserIndex 0)
+      (SaveGame|SaveGametoSlot :SaveGameObject chr :SlotName (CallFunction|CharakterPlatzName :self self :CharacterId idText) :UserIndex 0)
       (CallFunction|CharakterEintragen :self self :CharacterId idText :CharacterName Name)
       (return idText))
     (:CastFailed

@@ -1,0 +1,10 @@
+(fn CharakterPlatzName (CharacterId)
+  (bind text (Utilities|String|ToString(Text) CharacterId))
+  (bind basis (Utilities|String|Append "CHAR_" text))
+  (if (Development|IsPackagedforDistribution)
+    (return basis))
+  (bind own (Components|GetOwner))
+  (if (Networking|HasAuthority own)
+    (return (Utilities|String|Append basis "_Host"))
+    (else
+      (return (Utilities|String|Append basis "_Gast")))))

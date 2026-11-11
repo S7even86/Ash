@@ -1,0 +1,21 @@
+// Verdrahtet das Warte-Tor (nach gatebau.mjs). Argumente: Graph, Ereignis-Knoten, Event-then-Pin, Folgeknoten, Folge-exec-Pin, Funktionsname, own gc cast gate br tm (Knotennamen)
+import {execFileSync} from 'child_process';
+const T='editor_toolset.toolsets.blueprint.BlueprintTools';
+const call=(tool,args)=>{const o=execFileSync('node',['Tools/speicher_umbau/mcp_call.mjs',T,tool,JSON.stringify(args)],{maxBuffer:1e8,env:{...process.env,MCP_MAX:'200000'}}).toString();const j=JSON.parse(o);const t=j.content?.[0]?.text;if(j.isError)throw new Error(t);return t?JSON.parse(t).returnValue:null;};
+const [,, graph, ev, evThen, nxt, nxtExec, fname, own, gc, cast, gate, br, tm] = process.argv;
+const N=n=>graph+'.'+n;
+const pid=(n,d,i)=>({direction:d,index_id:i,node:{refPath:N(n)}});
+const con=(a,ai,b,bi)=>{call('connect_pins',{output_pin:pid(a,'EGPD_Output',ai),input_pin:pid(b,'EGPD_Input',bi)});};
+call('break_pins',{output_pin:pid(ev,'EGPD_Output',+evThen),input_pin:pid(nxt,'EGPD_Input',+nxtExec)});
+con(ev,+evThen,cast,0);
+con(own,0,gc,0);
+call('set_pin_value',{pin:pid(gc,'EGPD_Input',1),value:'/Game/Ash/Core/Components/AC_AshCharakterClient.AC_AshCharakterClient_C'});
+con(gc,0,cast,1);
+con(cast,0,gate,0); con(cast,2,gate,1);
+con(cast,1,nxt,+nxtExec);
+con(gate,0,br,0); con(gate,1,br,1);
+con(br,0,nxt,+nxtExec);
+con(br,1,tm,0);
+call('set_pin_value',{pin:pid(tm,'EGPD_Input',2),value:fname});
+call('set_pin_value',{pin:pid(tm,'EGPD_Input',3),value:'0.1'});
+console.log('verdrahtet');
