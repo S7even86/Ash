@@ -23,17 +23,10 @@ POSE = chr(10).join(
     for t in ("Torso", "Bottom", "Feet", "Head", "Backpack", "Vest", "Mask"))
 
 KS = f"""(fn KoerperSichern ()
-  ; nur am Lager-Platz: belegt -> ganzer Koerper (ohne Rumpf: ApplyArmor mit leerer Ruestung = Standard-Kleidung) und Blick zur Kamera (nur Gier)
+  ; nur am Lager-Platz: belegt -> Blick zur Kamera (nur Gier) und Schild-Name. Koerper/Haltung kommen wie im Spiel aus LoadPlayerData + ApplyCustomization (BPC_LobbyComponent.CLIENTLoadPod); kein Nachbau mehr (12.11.)
   (Utilities|Casting|CastToBP_LobbyPod :Object (Components|GetOwner)
     (:then
       (if (Class|BPLobbyPod|GetIsOccupied :self _asbp_lobby_pod)
-        (if (not (Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName (Components|SkeletalMesh|GetSkeletalMeshAsset (Class|BPLobbyPod|GetTorso :self _asbp_lobby_pod))) "None"))
-          (Class|BPLobbyPod|ApplyArmor :self _asbp_lobby_pod :Armor (Utilities|Struct|MakeSPlayerArmor))
-          ; ohne Spielerdaten steht im Anim-Blueprint Is Male auf Standard (falsche Haltung, Kopf eingezogen): Standard-Figur ist maennlich
-          (Utilities|Casting|CastToABP_LobbyCharacter :Object (Components|SkeletalMesh|GetAnimInstance :self (Class|BPLobbyPod|GetCharacterMesh :self _asbp_lobby_pod))
-            (:then (Class|ABPLobbyCharacter|SetIsMale true _asabp_lobby_character))
-            (:CastFailed)))
-{POSE}
         (bind ziel (Math|Rotator|FindLookatRotation (Transformation|GetActorLocation :self _asbp_lobby_pod) (Camera|GetCameraLocation (Game|GetPlayerCameraManager 0))))
         (Transformation|SetActorRotation :self _asbp_lobby_pod :NewRotation (Math|Rotator|MakeRotator 0.0 0.0 (+ (.yaw ziel) {YAW_OFFSET})))
         ; Schild: Charaktername statt Steam-Name (BFL_AshMenuDaten.AnzeigeName; Schalter aus = unveraendert), nur einmal je Name
@@ -55,7 +48,7 @@ def eg_hat_haken(b):
 if ABSCHNITT == "bauen":
     b = unreal.load_asset(AC)
     bt_dsl.ensure_vars(b, [("NameGesetzt", "string", {})])
-    muss = ("MakeSPlayerArmor", "FindLookAtRotation", "SetActorRotation", "ApplyArmor", "SetLeaderPoseComponent", "SetIsMale")
+    muss = ("FindLookAtRotation", "SetActorRotation")
     dsl = bt_dsl.write_fn(b, "KoerperSichern", [], KS, muss=muss)
     print(TAG, "Funktion geschrieben", len(dsl))
     if not eg_hat_haken(b):

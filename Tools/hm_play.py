@@ -296,6 +296,9 @@ def schritt(w, s):
         namen = s.get("namen", ["Runa", "Halvar", "Mika Langername", "Ingrid"])
         for i, pod in enumerate(pods[:s["n"]]):
             pod.call_method("Load Pod", (namen[i], f"T{i}", i % 2 == 0, None))
+            if s.get("echt", True):   # wie BPC_LobbyComponent.CLIENTLoadPod: danach LoadPlayerData (Standard-Spielerdaten) und ApplyCustomization (Standard-Aussehen)
+                pod.call_method("Load Player Data", (unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Save/SAV_AshCharacter.SAV_AshCharacter_C")).get_editor_property("PlayerData"),))
+                pod.call_method("Apply Customization", (unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Save/SAV_Customization.SAV_Customization_C")).get_editor_property("Customization Data"),))
         print(f"{TAG} pods {len(pods)} gefunden, {min(len(pods), s['n'])} belegt")
         return True
     if op == "zeige":   # Widget einer Klasse erzeugen und einblenden (Bildpruefung eigener Fenster in der Lager-Karte): cls
