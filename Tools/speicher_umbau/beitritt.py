@@ -12,6 +12,12 @@ def takt(dt):
         for w in unreal.EditorLevelLibrary.get_pie_worlds(False):
             gm = unreal.GameplayStatics.get_game_mode(w)
             print("PROBE world", w.get_name(), "gm", gm.get_class().get_name() if gm else None, "pcs", len(unreal.GameplayStatics.get_all_actors_of_class(w, unreal.PlayerController)))
+            for pc in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.PlayerController):
+                try:
+                    inv = pc.get_component_by_class(unreal.load_class(None, "/Game/Ash/Core/Components/BPC_PlayerInventoryComponent.BPC_PlayerInventoryComponent_C"))
+                    print("PROBE live", w.get_name(), pc.get_name(), [(str(i.get_editor_property("ID")), i.get_editor_property("Amount")) for i in inv.get_editor_property("Inventory") if str(i.get_editor_property("ID")) not in ("None", "")])
+                except Exception as e:
+                    print("PROBE live fehler", e)
             if gm and gm.get_class().get_name() == "SurvivalGamemode_C":
                 s = gm.call_method("BPI_ServerSaveSystem_GetServerSave")
                 print("PROBE uid", {str(k): str(v) for k, v in s.get_editor_property("AshUidZuChar").items()})
