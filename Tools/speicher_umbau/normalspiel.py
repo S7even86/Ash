@@ -29,6 +29,9 @@ def schritt(dt):
             pruef("Figur hat Koerper-Mesh", body.get_editor_property("skeletal_mesh_asset") is not None, True)
         except Exception as e:
             print("PROBE Koerper nicht lesbar", e)
+        if MODUS == "an":
+            fg = pawn.get_component_by_class(unreal.load_class(None, "/Game/Ash/Characters/Player/Figur/AC_AshFigur.AC_AshFigur_C"))
+            pruef("an: Charaktername an der Figur", str(fg.get_editor_property("CharakterName")), "Player")
         subprocess.Popen(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "G:/Game/Tools/pie_fenster_bild.ps1", "H:/ASH/Saved/qa/normalspiel_%s.png" % MODUS])
         st["t1"] = st["t"]; st["i"] = 1
     elif st["i"] == 1 and st["t"] - st["t1"] > 4.0:

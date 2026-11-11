@@ -1,0 +1,12 @@
+---,Item ID,Amount,Buy Price
+Apple,"Ash_Apple","4","6"
+Bread,"Ash_Bread","4","24"
+Carrot,"Ash_Carrot","4","6"
+CarrotSeeds,"Ash_Seeds_Carrot","4","6"
+Bandage,"Ash_Bandage","2","11"
+Cloth,"Ash_Fiber","4","6"
+Wood,"Ash_Wood","3","9"
+Stone,"Ash_Stone","3","9"
+WoodenPlank,"Ash_Plank","3","11"
+Axe,"Ash_Hatchet_Stone","1","36"
+Arrow,"Ash_Arrow_Wood","5","2"

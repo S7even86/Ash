@@ -1,0 +1,176 @@
+{
+ "brushify_science": {
+  "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Jars/S_ScienceJar",
+  "materialien": [
+   {
+    "slot": "clay_003",
+    "material": "MI_ScienceJar",
+    "art": "<BlendMode.BLEND_OPAQUE: 0>",
+    "texturen": [
+     "T_Clay_01_D"
+    ]
+   }
+  ]
+ },
+ "brushify_specimen": {
+  "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Jars/S_SpecimenJar",
+  "materialien": [
+   {
+    "slot": "Material_001",
+    "material": "MI_SpecimenJar",
+    "art": "<BlendMode.BLEND_OPAQUE: 0>",
+    "texturen": [
+     "T_Clay_01_D"
+    ]
+   },
+   {
+    "slot": "Lid",
+    "material": "MI_SpecimenJar_Lid",
+    "art": "<BlendMode.BLEND_OPAQUE: 0>",
+    "texturen": [
+     "T_Wood_04_D"
+    ]
+   }
+  ]
+ },
+ "brushify_wein": {
+  "pfad": "/Game/Vendor/Brushify/DesignPacks/Fantasy/Props/Jars/S_WineBottle",
+  "materialien": [
+   {
+    "slot": "Pot",
+    "material": "MI_WineBottle",
+    "art": "<BlendMode.BLEND_OPAQUE: 0>",
+    "texturen": [
+     "T_Clay_01_D"
+    ]
+   },
+   {
+    "slot": "Lid",
+    "material": "MI_WineBottleLid",
+    "art": "<BlendMode.BLEND_OPAQUE: 0>",
+    "texturen": [
+     "T_Wood_04_D"
+    ]
+   }
+  ]
+ },
+ "pirat": {
+  "pfad": "/Game/Vendor/Ship/Pirate/Meshes/SM_Pirate_Bottle_00",
+  "materialien": [
+   {
+    "slot": "M_Glass",
+    "material": "MI_Bottle",
+    "art": "<BlendMode.BLEND_TRANSLUCENT: 2>",
+    "texturen": []
+   }
+  ]
+ },
+ "stadt_1": {
+  "pfad": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_Bottle_1",
+  "materialien": [
+   {
+    "slot": "Clay",
+    "material": "MI_Bottle_1",
+    "art": "<BlendMode.BLEND_OPAQUE: 0>",
+    "texturen": [
+     "T_Bottle_Clay_BaseColor"
+    ]
+   }
+  ]
+ },
+ "stadt_2": {
+  "pfad": "/Game/Vendor/Modular_MedievalTown_WI/Meshes/Props/SM_Bottle_2",
+  "materialien": [
+   {
+    "slot": "Clay",
+    "material": "MI_Bottle_2",
+    "art": "<BlendMode.BLEND_OPAQUE: 0>",
+    "texturen": [
+     "T_Bottle_Clay_2_BaseColor"
+    ]
+   }
+  ]
+ },
+ "storage_1": {
+  "pfad": "/Game/Vendor/MedievalPropsS01/StaticMeshs/SM_Bottle01",
+  "materialien": [
+   {
+    "slot": "Material_01",
+    "material": "MI_Bottle01",
+    "art": "<BlendMode.BLEND_OPAQUE: 0>",
+    "texturen": [
+     "T_Bottle01_A",
+     "T_Bottle01_D"
+    ]
+   }
+  ]
+ },
+ "storage_2": {
+  "pfad": "/Game/Vendor/MedievalPropsS01/StaticMeshs/SM_Bottle02",
+  "materialien": [
+   {
+    "slot": "Material_01",
+    "material": "MI_Bottle01",
+    "art": "<BlendMode.BLEND_OPAQUE: 0>",
+    "texturen": [
+     "T_Bottle01_A",
+     "T_Bottle01_D"
+    ]
+   }
+  ]
+ },
+ "storage_3": {
+  "pfad": "/Game/Vendor/MedievalPropsS01/StaticMeshs/SM_Bottle03",
+  "materialien": [
+   {
+    "slot": "Material_01",
+    "material": "MI_Bottle01",
+    "art": "<BlendMode.BLEND_OPAQUE: 0>",
+    "texturen": [
+     "T_Bottle01_A",
+     "T_Bottle01_D"
+    ]
+   }
+  ]
+ },
+ "storage_4": {
+  "pfad": "/Game/Vendor/MedievalPropsS01/StaticMeshs/SM_Bottle04",
+  "materialien": [
+   {
+    "slot": "Material_01",
+    "material": "MI_Bottle01",
+    "art": "<BlendMode.BLEND_OPAQUE: 0>",
+    "texturen": [
+     "T_Bottle01_A",
+     "T_Bottle01_D"
+    ]
+   }
+  ]
+ },
+ "taverne_01": {
+  "pfad": "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Meshes/SM_Bottle_01",
+  "materialien": [
+   {
+    "slot": "MI_Bottle_01",
+    "material": "MI_Bottle_01",
+    "art": "<BlendMode.BLEND_OPAQUE: 0>",
+    "texturen": [
+     "T_Bottle_01_BC"
+    ]
+   }
+  ]
+ },
+ "taverne_02": {
+  "pfad": "/Game/Vendor/Dungeon/Medieval_Tavern_Props/Meshes/SM_Bottle_02",
+  "materialien": [
+   {
+    "slot": "MI_Bottle_02",
+    "material": "MI_Bottle_02",
+    "art": "<BlendMode.BLEND_OPAQUE: 0>",
+    "texturen": [
+     "T_Bottle_02_BC"
+    ]
+   }
+  ]
+ }
+}
