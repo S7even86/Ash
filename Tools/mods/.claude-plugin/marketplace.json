@@ -1,0 +1,11 @@
+{
+  "name": "ash",
+  "owner": { "name": "S7even" },
+  "plugins": [
+    {
+      "name": "ash-band",
+      "source": "./ash-band",
+      "description": "Ash-Band: Editor, Play, Editorsperre, Ash-Wache und Abo über dem Eingabefeld"
+    }
+  ]
+}
