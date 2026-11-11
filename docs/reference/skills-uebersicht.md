@@ -9,6 +9,7 @@ Stand 11.11.2026. Ein Skill ist eine feste Anleitung in `.claude/skills/<name>/S
 | neue-waffe-werkzeug | Fester Ablauf für jede neue Waffe und jedes Werkzeug: Fragerunde, Gegenstands-Blueprint, Halter-Sockel, Animationen, Kampf-Schritte, Handtest, Eintrag in STAND.md | Sobald eine Waffe oder ein Werkzeug neu kommt, umgebaut oder auf Kampf-Niveau gebracht wird |
 | unterlagen-ablage | Wo welche Unterlage liegt, wie sie heißt und gegliedert ist; Routine am Chat-Ende (STAND.md, Gedächtnis, Landkarte) | Vor jedem Entwurf, Plan, Bericht, jeder Übergabe oder Handtest-Liste und am Ende jedes Chats |
 | projekt-aktualisieren | Großer Abgleich von STAND.md und ROADMAP.md mit Commits, Prüfseiten und Fristen, danach aufräumen und Übersichtsseite neu veröffentlichen | Auf Zuruf „Projekt aktualisieren“, „Stand abgleichen“, „aufräumen“ |
+| skill-finden | Sucht für eine Aufgabe den besten Skill oder Agenten und liefert die fertige Aufrufzeile | Auf „welcher Skill passt“, „gibt es einen Skill für …“ oder /skill-finden |
 | qa-pruefteam | Prüf-Team mit drei getrennten Prüfern (Fehler und Ausnutzen, Gleichgewicht, Bedienung), Beratungsrunde, sofortige Behebung, Bericht und Handtest-Seite | Auf „Prüf-Team“, „QA“, „Spiel prüfen“, „Balancing prüfen“ oder /qa-pruefteam |
 | video-analyse | YouTube-Video über Untertitel und Einzelbilder mit Zeitstempeln auswerten und das Gezeigte in Ash umsetzen | Sobald ein Video-Link kommt oder etwas „wie im Video“ gebaut werden soll |
 
