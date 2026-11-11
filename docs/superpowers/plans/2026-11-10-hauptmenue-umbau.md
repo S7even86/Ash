@@ -100,14 +100,15 @@ Das Hauptmenü bekommt die Struktur Continue · Worlds · Join Co-op · Characte
  Beleg 11.11.: `hm_pruefung.py neuewelt` 12 von 12 (Bilder `neuewelt_*` in `H:/ASH/Saved/qa/hm/`, Fehler E/D, ‹ › im Kreis, Welt-Datei Reise=0, Welt erscheint in Worlds). Settings in Worlds öffnet dieselbe Seite im Änderungs-Modus (Titel „World settings“, Knopf „Save“, Name gesperrt); nur Aufruf gebaut, Speichern nicht im Play geprüft.
 
 ### Aufgabe 5: Backups
-- [ ] **Schritt 1:** `WBP_AshBackups` und `WBP_AshBackupRow` als Kopien von `WBP_AshWorlds` und `WBP_AshSaveRow`. Links „Backups“, rechts „Restore“.
-- [ ] **Schritt 2:** Zeile: Zeitpunkt als Name, darunter Welt und Spieltag, Marke „Automatic“ oder golden „Named“.
-- [ ] **Schritt 3:** Rechts: Bild, Zeitpunkt groß, zwei Wertzeilen („<Charakter> in this backup“, „Lost in this world“). Knöpfe Back, „World only“, Hauptknopf „World and character“.
-- [ ] **Entscheidung S7even 11.11.: „World only“ entfällt.** Es gibt rechts nur Back und den Hauptknopf „Restore“; in Schritt 3, 4 und 5 und in der Prüfung gilt nur dieser eine Weg, der Aufruf ist `SicherungZurueckholen(n)` mit Welt und Charakter.
-- [ ] **Schritt 4:** Der Knopf öffnet die Rückfrage (`FrageRahmen`, 440 breit). Der Text nennt, was verloren geht; bei „World only“ zusätzlich, dass der Charakter behält, was die Welt zurückbekommt.
-- [ ] **Schritt 5:** Aufruf `SicherungZurueckholen(n, MitCharakter)` aus dem Speicher-Umbau, bis dahin Platzhalter mit Log-Zeile.
-- [ ] **Prüfung:** `hm_pruefung.py backups`: Bild bei 1280 und 1920. Benannte Sicherung ist golden markiert. Ohne Sicherung steht der Leer-Satz. „World only“ zeigt die Rückfrage mit dem Zusatz, Nein schließt sie ohne Aufruf.
-- [ ] **Commit:** `H:\ASH` „Hauptmenü 5: Seite Backups“.
+- [x] **Schritt 1:** `WBP_AshBackups` und `WBP_AshBackupRow` als Kopien von `WBP_AshWorlds` und `WBP_AshSaveRow`. Links „Backups“, rechts „Restore“.
+- [x] **Schritt 2:** Zeile: Zeitpunkt als Name, darunter Welt und Spieltag, Marke „Automatic“ oder golden „Named“.
+- [x] **Schritt 3:** Rechts: Bild, Zeitpunkt groß, zwei Wertzeilen („<Charakter> in this backup“, „Lost in this world“). Knöpfe Back, „World only“, Hauptknopf „World and character“.
+- [x] **Entscheidung S7even 11.11.: „World only“ entfällt.** Es gibt rechts nur Back und den Hauptknopf „Restore“; in Schritt 3, 4 und 5 und in der Prüfung gilt nur dieser eine Weg, der Aufruf ist `SicherungZurueckholen(n)` mit Welt und Charakter.
+- [x] **Schritt 4:** Der Knopf öffnet die Rückfrage (`FrageRahmen`, 440 breit). Der Text nennt, was verloren geht; bei „World only“ zusätzlich, dass der Charakter behält, was die Welt zurückbekommt.
+- [x] **Schritt 5:** Aufruf `SicherungZurueckholen(n, MitCharakter)` aus dem Speicher-Umbau, bis dahin Platzhalter mit Log-Zeile.
+- [x] **Prüfung:** `hm_pruefung.py backups`: Bild bei 1280 und 1920. Benannte Sicherung ist golden markiert. Ohne Sicherung steht der Leer-Satz. „World only“ zeigt die Rückfrage mit dem Zusatz, Nein schließt sie ohne Aufruf.
+- [x] **Commit:** `H:\ASH` „Hauptmenü 5: Seite Backups“.
+ Beleg 11.11.: `hm_pruefung.py backups` 12 von 12 (Bilder `backups_*` in `H:/ASH/Saved/qa/hm/`). **Teil: Die Liste zeigt noch die Platzhalter-Sicherungen** (`BFL_AshMenuDaten.Sicherungen`); die echten Sicherungen liegen im Welt-Stand (`SAV_ServerData.AshSicherungen`, Einträge `Kürzel|Unix-Zeit|Name|Nr|CharId`) und werden nach Aufgabe 10 angeschlossen. „Ja“ ruft `AC_AshCharakterClient.SicherungZurueckholen(Welt, Kürzel)` am Spieler-Controller auf, wenn die Welt-Datei existiert; bei Platzhalter-Welten nur eine Log-Zeile. Das echte Zurückholen ist im Menü nicht geprüft (Speicher-Chat hat es in Aufgabe 8 geprüft). Nur „World and character“, wie entschieden.
 
 ### Aufgabe 6: Join Co-op
 - [ ] **Schritt 1:** In `WBP_AshWorldRow` rechts die Reise-Regel der Welt als Marke (Zusatzinfo-Größe, golden bei „Everything“ und „World characters only“). Die Regel kommt aus den Sitzungs-Einstellungen, die der Host beim Start setzt.

@@ -381,6 +381,17 @@ W_NEU_AUF = f"""(fn HmNeuAuf ()
   (bind sl (Widget|AddChildtoOverlay (Class|WLobbyMenu|GetSecondaryMenu :self (Variables|Default|GetLobby)) w))
   (Layout|OverlaySlot|SetHorizontalAlignment sl "HAlign_Fill")
   (Layout|OverlaySlot|SetVerticalAlignment sl "VAlign_Fill"))"""
+W_SICH_AUF = f"""(fn HmSicherungenAuf ()
+  (if (> (Utilities|Array|Length (Variables|Default|GetRecs)) 0)
+    (bind rec (Utilities|Array|Get(acopy) (Variables|Default|GetRecs) (Variables|Default|GetAuswahl)))
+    (bind w (UserInterface|CreateWidget "{MENUS}/WBP_AshBackups.WBP_AshBackups_C" (Widget|GetOwningPlayer)))
+    (Class|WBPAshBackups|HmWelt :self w :NeuKey {FELD("rec", 0)} :NeuName {FELD("rec", 1)})
+    (Variables|Default|SetUnter w)
+    (Variables|Default|SetUeberdeckt true)
+    (Widget|SetRenderOpacity self 0.0)
+    (bind sl (Widget|AddChildtoOverlay (Class|WLobbyMenu|GetSecondaryMenu :self (Variables|Default|GetLobby)) w))
+    (Layout|OverlaySlot|SetHorizontalAlignment sl "HAlign_Fill")
+    (Layout|OverlaySlot|SetVerticalAlignment sl "VAlign_Fill")))"""
 W_EINST_AUF = f"""(fn HmEinstAuf ()
   ; Welt-Einstellungen: New World im Änderungs-Modus für die gewählte Welt
   (if (> (Utilities|Array|Length (Variables|Default|GetRecs)) 0)
@@ -397,7 +408,7 @@ W_EINST_AUF = f"""(fn HmEinstAuf ()
 
 def worlds_knoepfe():
     return {"KnopfEnter": ("KlickEnter", "(CallFunction|HmAktion)"), "KnopfZurueck": ("KlickZurueck", "(CallFunction|HmZurueck)"),
-            "KnopfSicherungen": ("KlickSicherungen", '(Development|PrintString "Hauptmenue: Backups folgen (Aufgabe 5)")'),
+            "KnopfSicherungen": ("KlickSicherungen", "(CallFunction|HmSicherungenAuf)"),
             "KnopfEinst": ("KlickEinst", "(CallFunction|HmEinstAuf)"),
             "KnopfNeu": ("KlickNeu", "(CallFunction|HmNeuAuf)")}
 
@@ -409,7 +420,7 @@ if ABSCHNITT_HM == "worlds_designer":
     speichern()
 
 if ABSCHNITT_HM == "worlds_logik":
-    st_ = listen_logik(P_WORLDS, SROWC, "WBPAshSaveRow", f"({BFL}Welten)", worlds_knoepfe(), [("HmJa", [], W_FRAGE_JA), ("HmNeuAuf", [], W_NEU_AUF), ("HmEinstAuf", [], W_EINST_AUF)],
+    st_ = listen_logik(P_WORLDS, SROWC, "WBPAshSaveRow", f"({BFL}Welten)", worlds_knoepfe(), [("HmJa", [], W_FRAGE_JA), ("HmNeuAuf", [], W_NEU_AUF), ("HmEinstAuf", [], W_EINST_AUF), ("HmSicherungenAuf", [], W_SICH_AUF)],
                        W_AKTION, "(Widget|RemovefromParent self)", W_DETAIL, nur=ARG_HM or None, setzen="SetzenRec", daten_code=W_DATEN)
     print(TAG, "Logik", st_)
     speichern()
@@ -659,3 +670,5 @@ if ABSCHNITT_HM == "var_lesen":   # Variablen eines Blueprints: <voller Pfad>
 
 
 exec(open("G:/Game/Tools/hm_neuewelt.py", encoding="utf-8").read())   # Aufgabe 4: New World
+
+exec(open("G:/Game/Tools/hm_backups.py", encoding="utf-8").read())   # Aufgabe 5: Backups

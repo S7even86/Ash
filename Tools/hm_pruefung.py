@@ -70,11 +70,21 @@ if FALL == "worlds":
     for (x, y, b, h), (x2, y2, b2, h2), breite in zip(l, r, (1280, 1920, 2560, 3440)):
         pruef(f"Breite {breite}: linker Rahmen endet vor dem rechten", x + b < x2, f"links endet {x + b:.0f}, rechts beginnt {x2:.0f}")
 
+def _log_ab_start():
+    zz = open("H:/ASH/Saved/Logs/Ash.log", encoding="utf-8", errors="ignore").read().splitlines()
+    i = max((k for k, x in enumerate(zz) if "HM-PLAY gestartet" in x), default=0)
+    zz = zz[i:]
+    j = next((k for k, x in enumerate(zz) if "HM-PLAY PASSED" in x or "HM-PLAY FAILED" in x), len(zz) - 1)
+    return zz[:j + 1]
+
+
 def play_zeilen():
     """HM-PLAY-Zeilen des letzten Laufs aus Ash.log (ab dem letzten 'HM-PLAY gestartet')."""
     z = [x for x in open("H:/ASH/Saved/Logs/Ash.log", encoding="utf-8", errors="ignore") if "HM-PLAY" in x or "Blueprint Runtime Error" in x]
     i = max((k for k, x in enumerate(z) if "HM-PLAY gestartet" in x), default=0)
-    return [x.split("LogPython: ")[-1].strip() for x in z[i:]]
+    z = z[i:]
+    j = next((k for k, x in enumerate(z) if "HM-PLAY PASSED" in x or "HM-PLAY FAILED" in x), len(z) - 1)
+    return [x.split("LogPython: ")[-1].strip() for x in z[:j + 1]]
 
 
 if FALL == "neuewelt":
@@ -90,6 +100,21 @@ if FALL == "neuewelt":
     pruef("kein Blueprint-Laufzeitfehler", not [x for x in z if "Blueprint Runtime Error" in x], str([x for x in z if "Blueprint Runtime Error" in x][:2]))
     for n in ("neuewelt_leer_1920", "neuewelt_dup_1920", "neuewelt_alles_1920", "neuewelt_wer_1920", "neuewelt_nach_1920", "neuewelt_1280"):
         import os
+        pruef(f"Bild {n}", os.path.exists(f"H:/ASH/Saved/qa/hm/{n}.png"))
+
+
+if FALL == "backups":
+    import os
+    z = play_zeilen()
+    voll = chr(10).join(z)
+    pruef("Seite Backups öffnet aus Worlds", "SecondaryMenu: ['WBP_AshWorlds_C', 'WBP_AshBackups_C']" in voll)
+    pruef("Zeile 1: Zeitpunkt, Welt · Tag, Charakter in der Sicherung, Verlust", all(t in voll for t in ("DName = Today 15:40", "DZeile = Ashen Vale · Day 12, 9:35", "WCharLabel = Runa in this backup", "WVerlust = Everything after 15:40")))
+    pruef("benannte Sicherung wählbar (Before the ruin)", "DName = Before the ruin" in voll)
+    pruef("Rückfrage nennt Charakter und Verlust", "FrageText = World and Runa go back to this backup. Everything after 18:20 is lost." in voll)
+    pruef("Nein schließt die Rückfrage ohne Aufruf", "vis Rueckfrage = <SlateVisibility.COLLAPSED: 1>" in voll and "SicherungZurueckholen" not in voll)
+    pruef("Ja ruft nichts bei Platzhalter-Welt (Log) und schließt die Seite", any("Platzhalter-Sicherung, nichts zurueckgeholt B0" in x for x in _log_ab_start()) and any("SecondaryMenu: ['WBP_AshWorlds_C']" in x for x in z[-4:]))
+    pruef("kein Blueprint-Laufzeitfehler", not [x for x in z if "Blueprint Runtime Error" in x])
+    for n in ("backups_1920", "backups_1280", "backups_named_1920", "backups_frage_1920", "backups_leer_1920"):
         pruef(f"Bild {n}", os.path.exists(f"H:/ASH/Saved/qa/hm/{n}.png"))
 
 
