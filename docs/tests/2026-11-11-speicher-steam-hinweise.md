@@ -1,0 +1,14 @@
+# Speicher-Umbau: Hinweise für den Steam-Test (Aufgabe 10 Schritt 2)
+
+Stand 11.11.2026. Für S7even: Das sind die Punkte, die im Editor-Play nicht zu prüfen waren. Entscheidung 11.11.: Es gibt keinen zweiten Rechner; der Test läuft mit zwei eigenständigen Spiel-Fenstern auf einem PC (`UnrealEditor.exe Ash.uproject -game` zweimal, Host als Listen-Server, Gast per `open 127.0.0.1`, `-nosteam`). Punkt 1 und alles, was an der Steam-Kennung hängt, bleibt damit eine bekannte Lücke; die übrigen Punkte prüfen echte getrennte Prozesse und das Netz. Vorher den Schalter `AshCharakterDateiAn` noch **nicht** umlegen; zum Test in `BP_AshGameInstance` einmal auf an stellen, danach zurück (Schalter an erst nach dem Handtest).
+
+1. **Gast-Kennung (Lücke, bleibt ungeprüft):** Im Editor-Play und im Test mit zwei Fenstern ist die Kennung des Gasts ein Ersatzname (`Alpha-…`); ob sie über Steam stabil die Steam-Kennung ist, lässt sich ohne zweites Konto nicht prüfen.
+2. **Gast als Absturz-Fall:** Gast spielt, Gast-Prozess hart beenden (Task-Manager), neu beitreten. Der Rucksack ist derselbe. Dazu den Fall „SaveNr differs“ im Log, wenn die Welt-Datei älter ist als die Charakter-Datei des Gasts.
+3. **Voller Rucksack beim Netzaufruf:** Gast mit allen 24 Plätzen belegt tritt bei (bisher gemessen: 12 von 24). Verbindung hält, Rucksack kommt komplett an.
+4. **Rückweg beim Gast:** Gast hebt etwas auf, Welt speichert, die Gast-Datei auf seinem PC hat eine höhere Nummer (`SaveNr`) und dieselbe wie `AshCharSaveNr` im Welt-Stand.
+5. **Sicherungen beim Gast:** Nach „Create backup“ (oder nach 10 Minuten) liegt auch auf dem PC des Gasts die Datei `CHAR_<Id>_<Kürzel>`. Im Editor-Play ist nur der Host geprüft.
+6. **Pause:** Allein im Spiel: Pausenmenü auf → Spiel steht. Zweiter Spieler tritt über das Netz bei, während das Menü offen ist → Spiel läuft weiter, Menü bleibt offen. Mit zwei Spielern pausiert das Menü nie.
+7. **Aussehen:** Der Gast sieht beim Beitritt sein eigenes Aussehen (aus seiner Charakter-Datei), und beim Wechsel des Charakters im Hauptmenü zeigt die Figur den gewählten. Die Reihenfolge „Lobby lädt Aussehen“ gegen `AussehenHolen` ist nur im echten Menü-Ablauf prüfbar.
+8. **Texte:** Meldungen und der Pausen-Eintrag „Create backup“ in Englisch und Deutsch (`-game -culture=en` und `-culture=de`). Die deutschen Texte brauchen den Lauf von `po_fuellen.py` und Compile im Localization Dashboard.
+9. **Abgelehnter Gast (doppelte Charakter-Id):** Gast mit kopierter Charakter-Datei wird getrennt; ob er danach eine Meldung sieht, ist noch nicht gebaut (heute nur Log-Zeile „Charakter schon in dieser Welt“).
+10. **Bett:** Gast kehrt in eine alte Welt zurück, in der er ein Bett gesetzt hat; nach dem Tod erscheint er am Bett. (Geprüft ist nur, dass das Bett beim Zusammenführen im Welt-Eintrag bleibt.)

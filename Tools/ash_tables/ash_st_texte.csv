@@ -2600,3 +2600,8 @@ hm.ch.unnamed,New character,Neuer Charakter
 hm.ap.name,Name,Name
 hm.ap.name_hint,Character name,Name des Charakters
 hm.cp.not_ready,not ready yet,noch nicht bereit
+speicher.char_unreadable,Character file could not be read. It was left untouched.,Charakter-Datei konnte nicht gelesen werden. Sie blieb unverändert.
+speicher.char_duplicate,This character is already in this world.,Dieser Charakter ist schon in dieser Welt.
+speicher.pack_full,Your pack was full. The rest lies in a bag at your feet.,Dein Rucksack war voll. Der Rest liegt in einem Beutel zu deinen Füßen.
+pause.backup,Create backup,Sicherung anlegen
+pause.backup_saved,saved · {0},gesichert · {0}
