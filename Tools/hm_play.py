@@ -142,6 +142,21 @@ def schritt(w, s):
                 except Exception as e:  # noqa: BLE001
                     print(f"{TAG} slot {f[:-4]} ? {str(e)[:60]}")
         return True
+    if op == "ansicht":   # Ansichtsziel und Kameralage des ersten Spielers
+        cm = unreal.GameplayStatics.get_player_camera_manager(w, 0)
+        vt = None
+        for pfad in ("get_view_target", "view_target"):
+            if hasattr(cm, pfad):
+                vt = getattr(cm, pfad)
+                vt = vt() if callable(vt) else vt
+                break
+        if vt is None:
+            print(f"{TAG} ansicht dir: {[n for n in dir(cm) if 'view' in n.lower() or 'target' in n.lower()]}")
+        elif not isinstance(vt, unreal.Actor):
+            vt = getattr(vt, "target", None)
+        l, r = cm.get_camera_location(), cm.get_camera_rotation()
+        print(f"{TAG} ansicht Ziel={vt.get_name() if vt else None} ({vt.get_class().get_name() if vt else ''}) Ort=({l.x:.0f},{l.y:.0f},{l.z:.0f}) yaw={r.yaw:.0f} pitch={r.pitch:.0f} fov={cm.get_fov_angle():.1f}")
+        return True
     if op == "dateien":
         import hashlib
         for sl in s["slots"]:

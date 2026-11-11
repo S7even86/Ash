@@ -2864,3 +2864,24 @@ Nur nötig, weil die Werkzeuge Ereignisse keine Parameter geben. Danach prüft C
 **Prüfung:** Claude liest die Ereignisse danach aus und meldet Name, Parameter, Typen und die Flags.
 
 **Offen:** Aufgabe 5 nennt im Plan kein Ereignis, nur Variablen. Die dritte Ereignis-Anlage aus dem Plan ist deshalb unklar; bitte S7even klären, bevor sie gemacht wird.
+
+## 64. Lager-Karte `L_AshLobby` – wo steht was, was darf ich verschieben? (Hauptmenü-Umbau 9a, 11.11.)
+Der Bau-Chat hat nur das Gerüst gebaut. Haus, Bäume, Feuerstelle und alles Schmückende setzt du von Hand. Alles, was der Bau-Chat angelegt hat, liegt im Outliner im Ordner **`Lager-Geruest`** und ist **nur im Editor sichtbar** (im Spiel ausgeblendet, „Hidden in Game“).
+
+**Karte öffnen:** Content Browser → `Ash/World/Maps/L_AshLobby` doppelklicken.
+
+| Was | Name im Outliner | Wo | Darfst du |
+|---|---|---|---|
+| Vier Lager-Plätze (Figuren) | `BP_LobbyPod2`, `3`, `4`, `5` (nicht umbenennen, das Spiel sucht sie nach der Klasse) | Halbkreis um das Feuer, 3,3 m Abstand, südlich vom Feuer, offen nach Norden (zur Kamera) | verschieben und drehen. Die Figur schaut **gegen** den Pfeil des Pods (Pfeil zeigt nach hinten). Füße auf den Boden, Namensschilder dürfen sich nicht überdecken |
+| Markierungen der Plätze | `Marke_Lager_Platz1` … `4` (goldene Scheibe) und `Text_Lager_Platz1` … `4` | unter und über den Pods | mitverschieben oder liegen lassen |
+| Lager-Kamera | `CameraActor` (Sichtfeld 40) | etwa 16 m nördlich vom Feuer, Blick nach Süden, so gedreht, dass der Halbkreis **rechts vom linken Band** steht | verschieben. Rechtsklick auf die Kamera → „Pilot“ lässt dich durch sie schauen. Das Band links verdeckt die linke Bildhälfte bis etwa ein Drittel der Breite |
+| Zweite, unbenutzte Kamera | `CameraActor2` | alter Platz | liegen lassen (wird nicht gebraucht) |
+| Editor-Platz (Aussehen) | `Marke_Editor_Platz`, `Text_Editor_Platz` | etwa 7,6 m östlich vom Feuer. Die Figur schaut nach Westen zur Kamera, Feuer und Lager liegen hinter der Kamera | Platz und Kameras **zusammen** verschieben. Hinter der Figur (Osten) soll deine Kulisse stehen (Haus, Bäume) |
+| Editor-Kameras | `Kamera_Editor_Ganz` (Sichtfeld 50, 4,2 m Abstand, Figur links der Mitte), `Kamera_Editor_Gesicht` (Sichtfeld 30, 1,5 m Abstand) | westlich vom Editor-Platz | feinschieben, Abstand und Sichtfeld lieber lassen (stammen aus dem alten Editor) |
+| Himmel | `Himmel (Ultra Dynamic Sky)` | irgendwo, die Lage spielt keine Rolle | Uhrzeit: im Details-Fenster **Time of Day** (1400 = 14:00 Uhr, früher Nachmittag), **Animate Time of Day** bleibt aus |
+| Ausgeblendete alte Lichter | `Light Source2` (Sonne), `SkyLight`, `BP_Sky_Sphere_Modulated` (alter Himmel), `VolumetricCloud` | stehen noch auf der Karte | **nicht löschen**, sie sind nur ausgeblendet (Details → „Actor Hidden In Game“). Sie kommen auf die Löschliste |
+| Feuer und seine Lichter | `SM_Real_Campfire`, `P_Fire`, `PointLight`, `SpotLight`, `SpotLight2` | am Feuer | bleiben, das Feuer wirkt nur als Farbtupfer |
+
+**Wenn du fertig bist:** im Chat „Lager fertig“ sagen. Dann richtet der Bau-Chat Kameras und Belichtung nach (Gesichter und Kleidung klar zu sehen, kein Gegenlicht auf die Figuren), stellt den Editor-Platz mit der Figur ein und macht die Bilder bei 1280 und 1920.
+
+**Gelernt (Bau-Chat):** Änderungen an vorhandenen Actors per Skript speichern nur, wenn vorher `actor.modify()` aufgerufen wurde; sonst gilt die Karte als unverändert und `save_current_level()` schreibt nichts. Ein Strahl von oben trifft auch die Mausfläche der Pods (Kollisionsbox) und liefert eine falsche Bodenhöhe: Pods vorher übergehen. In Unreal heißt Yaw plus „nach rechts drehen“.

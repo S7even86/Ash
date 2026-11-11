@@ -48,3 +48,24 @@ Keine.
 - **Aufgabe 6 (Vorarbeit, nichts gebaut):** `WBP_AshCoop` hat keine Zeilen-Auswahl (jede `WBP_AshWorldRow` hat ihren eigenen Beitreten-Knopf, Klick = `JoinToSession(Ergebnis)`), das rechte Fenster ist „Eröffnen“ (`EigeneRahmen`). Für „Join“ rechts braucht es eine Auswahl (Zeilen-Klick merken), ein Detail-Widget im rechten Rahmen und eine Rückfrage (Muster `FrageRahmen` aus `listen_seite`). Die Reise-Regel soll als Sitzungs-Eigenschaft `AshReise` beim Start der Sitzung gesetzt und in der Zeile über `EigenschaftW(Sitzung, "AshReise")` gelesen werden (die Zeile baut ihren Text in `Setzen`; ein Aufruf in `EventConstruct` reicht, ohne `Setzen` neu zu schreiben). Ohne zweiten Spieler ist nur die Warn-Rückfrage mit festem Text prüfbar.
 
 **Empfehlung:** frischer Chat ab Aufgabe 6 (dieser Chat ist lang).
+
+
+## Nachtrag 2 (11.11., Bau-Chat 3, nach Aufgabe 7 und Gerüst 9a)
+**Stand:** Aufgabe 6 (Join Co-op, `hm_pruefung.py coop` 19/19), 7 (Characters, `characters` 22/22) fertig bzw. mit benannten Resten, 9a-Gerüst steht und hält. H:\ASH `a838992`, `b05f9fd` (+ Karte `L_AshLobby`, Commit „Gerüst“); G:\Game `2b85c193d`, `5068a390b`.
+**Offen, in dieser Reihenfolge:** S7even dekoriert `L_AshLobby` (§ 64 in `docs/anleitungen/editor-einstellungen.md`), sagt „Lager fertig“ → Belichtung, Kameras, Bilder, Prüfung `lager`, Commit 9a; dann 8 (Appearance auf dem Editor-Platz), 9, 10.
+
+**Neue Skripte:** `hm_coop.py`, `hm_coop2.py`, `hm_coop3.py` (Aufgabe 6; Abschnitte `coop_bfl`, `coop_zeile`, `coop_seite`, `coop_logik`, `coop_events`, `coop_korr`, `coop_host`, `coop_code`), `hm_chars.py` (Aufgabe 7), `hm_lager.py` (9a: `lesen`, `info`, `geruest`, `pruefe`). `hm_play.py` kann jetzt Dateien vor dem Start anlegen (`vorher`), Prüfsummen lesen (`dateien`) und die Ansicht des Spielers ausgeben (`ansicht`).
+
+**Entscheidungen und Fallen (neu):**
+- **Reise-Stufen** zählten im Menü anders als im Speicher-Umbau. Jetzt überall 0 alles, 1 Ausrüstung und Können (Voreinstellung), 2 nur Welt-Charaktere.
+- **`listen_logik(nur=…)` leerte EventGraph, OnKeyDown und OnMouseButtonDown, ohne sie neu zu schreiben.** Behoben (nur noch ohne `nur`). Wer ältere Läufe mit `nur` gemacht hat: Seite per Vollauf neu schreiben (Worlds und Characters waren betroffen und sind repariert). Außerdem lässt der Schreiber eine Funktion **leer**, wenn sie eine noch fehlende Funktion aufruft: Reihenfolge der Abschnitte beachten, Inhalt prüfen (`chars_logik` tut es).
+- **Vollauf speichert nicht von selbst:** `listen_logik` hängt die Seite nicht an `meine`; danach `hm_menue.py speichere <Name>` (neu).
+- **Koop-Seite:** Die alten Knöpfe „Spielstand wählen“ und „Freunde einladen“ sind jetzt „Back“ und „Join anyway“ der Rückfrage (Widget-Namen `KnopfStand`, `KnopfEinladen` blieben, Ereignisse zeigen auf `HmNein`, `HmGehe`); „Join as“ ist `KnopfStart`. Dadurch kein Eingriff in den EventGraph außer drei umgehängten Aufrufen und `JoinToSession` → `HmCodeGefunden` (Code-Beitritt läuft über dieselbe Warnung). Host: Worlds-Enter ruft `HmSitzungStart` an der Koop-Seite, `LagerAuf` schreibt `AshReise` in die Sitzung.
+- **Characters:** gewählter Charakter kommt aus `SAVE_LocalData` (`AshCurrentCharacter`, Name über `AshCharacters`); `BFL_AshMenuDaten.AktuellerCharakter` liest die Datei, `ContinueZeile` nimmt den Namen. Choose schreibt in das Spielinstanz-Objekt und speichert (`HmAktualisieren` am Hauptmenü). Delete: `CHAR_<Id>[_Host]_DELETED` zuerst schreiben, dann das Original entfernen (md5 gleich geprüft). Ohne echte Charaktere zeigen die Seiten die Platzhalter Runa und Halvar.
+- **SaveGame-Eigenschaften** sind aus Python nicht setzbar: Testdateien über `AC_AshCharakterClient.TestDateiSchreiben`, Optionen im Spiel über `HmTestOptionen` der Seite Characters.
+- **Karten-Skripte:** vor Änderungen an vorhandenen Actors `actor.modify()`, sonst speichert `save_current_level()` nichts (und `hm_play.py` lädt die Karte neu und verwirft die Änderung). Bodenstrahl: Pods übergehen (ihre Mausfläche trifft den Strahl). Unreal-Yaw plus = nach rechts.
+- Die Lager-Kamera ist `CameraActor` (Sichtfeld 40); `CameraActor2` ist unbenutzt.
+
+**Löschliste für S7even (Ende):** `WBP_AshSaveWindow`, ausgeblendeter Teil „Eröffnen“ in `WBP_AshCoop` (Weltname, Passwort, Code-Anzeige, Zeilen), ausgeblendeter Lager-Eintrag Appearance (nach Aufgabe 8), die ausgeblendeten Lichter und der alte Himmel auf `L_AshLobby` (`Light Source2`, `SkyLight`, `BP_Sky_Sphere_Modulated`, `VolumetricCloud`), die vielen Ordner `H:\ASH\Saved\SaveGames_hm_lauf_*` (Reste der Prüfläufe, nur Testdateien).
+
+**Nicht belegt / Teil:** Join Co-op ohne zweiten Rechner und ohne Steam (feste Testsätze, `Setzen(Sitzung)` nie mit echter Sitzung gelaufen); Hoch/Runter wählt in der Koop-Liste nichts (nur Maus); Characters: Bild ist Platzhalter, New Character und Appearance folgen mit 8; Spielstunden/Welt/Können/Trägt echter Charaktere stehen als „—“.
