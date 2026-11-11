@@ -30,9 +30,19 @@ export type Leiste = {
   bilder: Fehlbar<{ liste: { name: string; zeit: string; pfad: string; vorschau: Vorschau | null }[] }>
 }
 export type LeisteAntwort = Leiste | { fehler: string }
-export type Reiter = 'log' | 'wache' | 'offen' | 'bilder'
+export type Reiter = 'chats' | 'log' | 'wache' | 'offen' | 'bilder'
 export type Zeile = { text: string; farbe?: 'success' | 'warning' | 'error'; titel?: boolean; leise?: boolean }
 export type BildEintrag = { kopf: string; svg: string | null; breite: number; hoehe: number }
+
+export type Herzschlag = {
+  chat: string
+  ordner: string
+  titel: string
+  zustand: 'arbeitet' | 'wartet' | 'fertig' | 'beendet'
+  seit: string
+  letzte: string
+  aktualisiert: string
+}
 
 declare module 'claude-code' {
   interface PluginState {
@@ -42,6 +52,7 @@ declare module 'claude-code' {
       leiste: LeisteAntwort | null
       reiter: Reiter
       nurFehler: boolean
+      chats: Herzschlag[] | null
     }
   }
 }

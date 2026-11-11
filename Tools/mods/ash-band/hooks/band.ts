@@ -10,13 +10,22 @@ function letzterSonntag(jahr: number, monat: number): number {
   return d.getTime()
 }
 
+function versatzMs(t: number): number {
+  const jahr = new Date(t).getUTCFullYear()
+  const sommer = t >= letzterSonntag(jahr, 2) && t < letzterSonntag(jahr, 9)
+  return (sommer ? 2 : 1) * 3600_000
+}
+
 /** ISO-Zeit (UTC) als Ortszeit Europe/Berlin „HH:MM“, Sommerzeit nach EU-Regel. */
 export function uhr(iso: string): string {
   const t = Date.parse(iso)
-  const jahr = new Date(t).getUTCFullYear()
-  const sommer = t >= letzterSonntag(jahr, 2) && t < letzterSonntag(jahr, 9)
-  const d = new Date(t + (sommer ? 2 : 1) * 3600_000)
+  const d = new Date(t + versatzMs(t))
   return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`
+}
+
+/** Stunde in Ortszeit Europe/Berlin für einen Zeitpunkt in Millisekunden. */
+export function ortsStunde(t: number): number {
+  return new Date(t + versatzMs(t)).getUTCHours()
 }
 
 const ok = (z: Zustand | null): z is ZustandOk => z !== null && !('fehler' in z)
