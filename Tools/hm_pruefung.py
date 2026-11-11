@@ -37,4 +37,37 @@ if FALL == "basis":
     t2 = cdo.call_method("Fmt", (W, "hm.c.warn", "20 Wood, 6 Bread", "Ashen Vale", "", ""))
     pruef("Fmt ersetzt {0} und {1}", "20 Wood, 6 Bread will not come" in str(t2) and "stay in Ashen Vale" in str(t2), str(t2)[:90])
 
+def baum_namen(bp):
+    unreal.load_asset(bp)
+    name = bp.rsplit("/", 1)[1]
+    wt = unreal.find_object(None, f"{bp}.{name}:WidgetTree")
+    return [w.get_name() for w in unreal.ObjectIterator(unreal.Widget) if w.get_outer() == wt]
+
+
+def rects_aus_log(links, rechts, n=4):
+    """Die letzten n Paare 'HM-PLAY rect <links>' / '<rechts>' aus Ash.log: (x, y, b, h) je Rahmen."""
+    import re
+    muster = re.compile(r"HM-PLAY rect (\w+) = .*?x: ([\d.-]+), y: ([\d.-]+).*?x: ([\d.-]+), y: ([\d.-]+)")
+    out = {links: [], rechts: []}
+    for z in open("H:/ASH/Saved/Logs/Ash.log", encoding="utf-8", errors="ignore"):
+        m = muster.search(z)
+        if m and m.group(1) in out:
+            out[m.group(1)].append(tuple(float(m.group(i)) for i in (2, 3, 4, 5)))
+    return out[links][-n:], out[rechts][-n:]
+
+
+if FALL == "worlds":
+    P = "/Game/Ash/UI/Menus/WBP_AshWorlds"
+    namen = baum_namen(P)
+    pruef("keine Widgets mit 'Taste' im Namen", not [n for n in namen if "Taste" in n], str([n for n in namen if "Taste" in n]))
+    pruef("Rahmen in der 16:9-Mitte", "Mitte169" in namen and "ListeRahmen" in namen and "DetailRahmen" in namen)
+    pruef("keine Reiter (Ring, Q/E, Speichern-Grund)", not [n for n in namen if n in ("Ring", "RingQ", "RingE", "SpeichernGrund", "ReiterLaden")])
+    for b in ("KnopfEnter", "KnopfZurueck", "KnopfSicherungen", "KnopfEinst", "KnopfNeu"):
+        btn = unreal.find_object(None, f"{P}.WBP_AshWorlds:WidgetTree.{b}")
+        pruef(f"{b} nicht fokussierbar", btn is not None and not btn.get_editor_property("is_focusable"))
+    l, r = rects_aus_log("ListeRahmen", "DetailRahmen", 4)
+    pruef("Rahmen-Lagen aus den vier Bildgrößen gelesen", len(l) == 4 and len(r) == 4, f"{len(l)}/{len(r)}")
+    for (x, y, b, h), (x2, y2, b2, h2), breite in zip(l, r, (1280, 1920, 2560, 3440)):
+        pruef(f"Breite {breite}: linker Rahmen endet vor dem rechten", x + b < x2, f"links endet {x + b:.0f}, rechts beginnt {x2:.0f}")
+
 print(TAG, "Fall", FALL, "ERGEBNIS", sum(ergebnis), "von", len(ergebnis))

@@ -1,0 +1,193 @@
+# Play-Prüfung für die Hauptmenü-Seiten: lädt L_AshLobby, startet Play (1 Fenster), führt die Schritte aus der Plan-Datei aus und beendet Play.
+# Plan-Datei: H:/ASH/Saved/qa/hm/plan.json  = {"bps": ["/Game/Ash/UI/Menus/WBP_AshWorlds", …], "schritte": [ … ]}
+# Schritte (Wartezeit ist in Sekunden Spielzeit):
+#   {"op": "wait", "s": 2}                                      warten
+#   {"op": "main", "fn": "WorldsAuf", "args": [..]}              Funktion am Hauptmenü (W_LobbyMenu.AshMain) rufen
+#   {"op": "seite", "cls": "/Game/Ash/UI/Menus/WBP_AshWorlds", "fn": "Schritt", "args": [1]}     Funktion an der obersten Seite dieser Klasse rufen
+#   {"op": "size", "v": "1920x1080"}                            Play-Fenster umstellen (danach ~3 s warten)
+#   {"op": "shot", "name": "worlds_1920"}                        Bild nach H:/ASH/Saved/qa/hm/<name>.png
+#   {"op": "text", "cls": "...", "felder": ["DName", "DZeile"]}  Texte der benannten Widgets ausgeben
+#   {"op": "var", "cls": "...", "name": "Auswahl"}               Eigenschaft ausgeben
+#   {"op": "rect", "cls": "...", "felder": ["ListeRahmen", "DetailRahmen"]}   Bildschirmlage der Widgets (ScreenRect) ausgeben
+#   {"op": "klassen", "cls": "<Hauptmenü-Schnittstelle>"}        Klassen der Widgets im Sekundärmenü des Lobby-Menüs ausgeben
+#   {"op": "ende"}                                               Play beenden (wird sonst am Planende angehängt)
+# Aufruf: Tools/hm_play.sh (sichert die Spielstände, legt ash_pie.lock an, ruft dies über ue_remote auf, räumt auf).
+import json
+import os
+import subprocess
+import time
+import unreal
+
+TAG = "HM-PLAY"
+QA = "H:/ASH/Saved/qa/hm"
+PLAN = json.load(open(f"{QA}/plan.json", encoding="utf-8"))
+MAP = PLAN.get("map", "/Game/Ash/World/Maps/L_AshLobby")
+les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+if les.is_in_play_in_editor():
+    raise RuntimeError(f"{TAG}: Play läuft schon")
+os.makedirs(QA, exist_ok=True)
+for p in PLAN.get("bps", []):                       # kompilieren, sonst hält ein modaler Dialog den Editor an
+    b = unreal.load_asset(p)
+    unreal.BlueprintEditorLibrary.compile_blueprint(b)
+    if "ERROR" in str(b.get_editor_property("status")).upper():
+        raise RuntimeError(f"{TAG}: {p} kompiliert nicht – kein Play")
+try:
+    ps = unreal.get_default_object(unreal.LevelEditorPlaySettings)
+    if ps.get_editor_property("play_number_of_clients") != 1:
+        ps.set_editor_property("play_number_of_clients", 1)
+except Exception as e:  # noqa: BLE001
+    print(f"{TAG} Hinweis: PlayNumberOfClients nicht gesetzt ({str(e)[:80]})")
+unreal.EditorLoadingAndSavingUtils.load_map(MAP)
+LOBBYMENU = unreal.load_asset("/Game/Ash/UI/Lobby/W_LobbyMenu").generated_class()
+st = {"t": 0.0, "i": 0, "ts": 0.0, "fehler": [], "gestartet": False}
+
+
+def welt():
+    ws = [x for x in unreal.EditorLevelLibrary.get_pie_worlds(False) if x.get_name().startswith("L_Ash")]
+    return ws[-1] if ws else None
+
+
+def widgets(w, cls):
+    return [x for x in unreal.WidgetLibrary.get_all_widgets_of_class(w, cls, False) if x.is_in_viewport() or x.get_parent() is not None]
+
+
+def klasse(pfad):
+    return unreal.load_asset(pfad).generated_class()
+
+
+def schuss(name):
+    ziel = f"{QA}/{name}.png"
+    subprocess.Popen(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-File", "G:/Game/Tools/pie_fenster_bild.ps1", ziel, "NetMode"],
+                     stdout=open(f"{QA}/{name}.txt", "w"), stderr=subprocess.STDOUT, creationflags=0x08000000)
+    print(f"{TAG} Bild {name} angestoßen -> {ziel}")
+
+
+def groesse(v):
+    b, h = v.split("x")
+    subprocess.Popen(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-ExecutionPolicy", "Bypass", "-File", "G:/Game/Tools/pie_fenster_groesse.ps1", b, h, "NetMode"],
+                     creationflags=0x08000000)
+    print(f"{TAG} Fenstergröße {v} angestoßen")
+
+
+def schritt(w, s):
+    op = s["op"]
+    if op == "wait":
+        return True if st["t"] - st["ts"] >= s["s"] else None
+    if op == "main":
+        lob = widgets(w, LOBBYMENU)
+        if not lob:
+            return None
+        am = lob[0].get_editor_property("AshMain")
+        r = am.call_method(s["fn"], args=tuple(s.get("args", [])))
+        print(f"{TAG} Hauptmenü.{s['fn']} -> {r}")
+        return True
+    if op == "seite":
+        ws = widgets(w, klasse(s["cls"]))
+        if not ws:
+            st["fehler"].append(f"keine Seite {s['cls']} für {s['fn']}")
+            return True
+        r = ws[0].call_method(s["fn"], args=tuple(s.get("args", [])))
+        print(f"{TAG} {s['cls'].rsplit('/', 1)[1]}.{s['fn']} -> {r}")
+        return True
+    if op == "size":
+        groesse(s["v"])
+        return True
+    if op == "fenster":
+        subprocess.Popen(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command",
+                          "& 'G:/Game/Tools/hm_fenster.ps1'"],
+                         stdout=open(f"{QA}/fenster.txt", "w"), stderr=subprocess.STDOUT, creationflags=0x08000000)
+        return True
+    if op == "shot":
+        schuss(s["name"])
+        return True
+    if op == "recs":   # Datensätze der Seite setzen (Test mit langen Namen, leerer Liste) und neu aufbauen
+        ws = widgets(w, klasse(s["cls"]))
+        if not ws:
+            st["fehler"].append(f"keine Seite {s['cls']} für recs")
+            return True
+        ws[0].call_method("HmTest", args=("~".join(s["werte"]),))
+        print(f"{TAG} Datensätze gesetzt: {len(s['werte'])}")
+        return True
+    if op in ("text", "var", "rect"):
+        ws = widgets(w, klasse(s["cls"]))
+        if not ws:
+            st["fehler"].append(f"keine Seite {s['cls']} für {op}")
+            return True
+        seite = ws[0]
+        if op == "var":
+            print(f"{TAG} {s['name']} = {seite.get_editor_property(s['name'])}")
+        elif op == "text":
+            for f in s["felder"]:
+                try:
+                    o = seite
+                    for teil in f.split("."):
+                        o = o.get_editor_property(teil)
+                    print(f"{TAG} {f} = {o.get_text()}")
+                except Exception as e:  # noqa: BLE001
+                    print(f"{TAG} {f} = ? {str(e)[:60]}")
+        else:
+            cdo = unreal.get_default_object(unreal.load_asset("/Game/Ash/UI/Menus/BFL_AshMenuDaten").generated_class())
+            for f in s["felder"]:
+                try:
+                    wd = seite.get_editor_property(f)
+                    print(f"{TAG} rect {f} = {cdo.call_method('ScreenRect', (w, wd))}")
+                except Exception as e:  # noqa: BLE001
+                    print(f"{TAG} rect {f} = ? {str(e)[:80]}")
+        return True
+    if op == "klassen":
+        lob = widgets(w, LOBBYMENU)
+        sek = lob[0].get_editor_property("SecondaryMenu") if lob else None
+        print(f"{TAG} SecondaryMenu: {[c.get_class().get_name() for c in sek.get_all_children()] if sek else None}")
+        return True
+    if op == "ende":
+        st["ende"] = True
+        return True
+    raise RuntimeError(f"unbekannter Schritt {op}")
+
+
+def tick(dt):
+    try:
+        innen(dt)
+    except Exception as e:  # noqa: BLE001
+        print(f"{TAG} FAILED: Fehler im Prüf-Tick: {e.__class__.__name__}: {e}")
+        unreal.unregister_slate_post_tick_callback(h)
+        if les.is_in_play_in_editor():
+            les.editor_request_end_play()
+
+
+def innen(dt):
+    st["t"] += dt
+    if st.get("fertig"):
+        if not les.is_in_play_in_editor():
+            unreal.unregister_slate_post_tick_callback(h)
+        return
+    w = welt()
+    if w is None:
+        if st["t"] > 60:
+            raise RuntimeError("keine Play-Welt nach 60 s")
+        return
+    if not st["gestartet"]:
+        if not widgets(w, LOBBYMENU):
+            if st["t"] > 60:
+                raise RuntimeError("Hauptmenü nach 60 s nicht da")
+            return
+        st["gestartet"], st["ts"] = True, st["t"]
+        print(f"{TAG} Hauptmenü steht nach {st['t']:.1f} s")
+    if st.get("ende") or st["i"] >= len(PLAN["schritte"]):
+        print(f"{TAG} " + ("PASSED" if not st["fehler"] else "FAILED: " + " | ".join(st["fehler"])))
+        st["fertig"] = True
+        les.editor_request_end_play()
+        return
+    s = PLAN["schritte"][st["i"]]
+    if schritt(w, s):
+        st["i"] += 1
+        st["ts"] = st["t"]
+
+
+subprocess.Popen(["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command",
+                  "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.Cursor]::Position = New-Object System.Drawing.Point(5, 5)"],
+                 creationflags=0x08000000)
+r = unreal.ToolsetRegistry.execute_tool("EditorToolset.EditorAppToolset", "StartPIE", json.dumps({"options": {"playMode": "PlayMode_InEditorFloating", "warmupSeconds": 2}}))
+print(f"{TAG} StartPIE floating: {str(r.error) or 'ok'}")
+h = unreal.register_slate_post_tick_callback(tick)
+print(f"{TAG} gestartet")

@@ -71,23 +71,23 @@ Das Hauptmenü bekommt die Struktur Continue · Worlds · Join Co-op · Characte
 - [x] **Commit:** `H:\ASH` und `G:\Game` „Hauptmenü 1: Bau-Skript, Texte, Menü-Daten“.
 
 ### Aufgabe 2: Worlds (aus der Spielstände-Seite)
-- [ ] **Schritt 1:** `WBP_AshSaveWindow` nach `WBP_AshWorlds` duplizieren, `WBP_AshSaveRow` bleibt die Zeile. Das Original bleibt unverändert, bis Aufgabe 3 das Band umstellt.
-- [ ] **Schritt 2:** Reiter-Ring (`Ring`, Kästchen Q und E, `SpeichernGrund`) aus der Kopie nehmen. Beide Rahmen in `Mitte169` ziehen.
-- [ ] **Schritt 3:** Rechts: Fenstertitel „Enter“, Bild, Name (Größe 28), Zeile darunter, drei Wertzeilen (`wert_zeile`): „Guests may bring“, „<Charakter> left here“, „Last backup“. Knöpfe: Backups, Settings, Back, Hauptknopf „Enter as <Charakter>“.
-- [ ] **Schritt 4:** Links unten ein Knopf „New World“. Leer-Satz „No world yet.“
-- [ ] **Schritt 5:** Marke rechts in der Zeile: „Solo“, „Friends“ oder „Everyone“ aus „Who may join“.
-- [ ] **Schritt 6:** Größen-Regel anwenden: Info-Zeile, Marke, Zeile unter dem Namen und Wertzeilen auf die Zusatzinfo-Werte.
-- [ ] **Schritt 7:** Enter: wie heute Laden (`CreateModifySave`, `SetServerSaveName`, `StartGame`). Ist „Who may join“ nicht „Nobody“, geht es ins Lager, sonst direkt in die Welt.
-- [ ] **Prüfung:** `hm_pruefung.py worlds`: Bilder bei 1280, 1920, 2560 und 3440 Breite. In jedem Bild liegt der rechte Rand des linken Rahmens links vom linken Rand des rechten (Lage über `BFL_AshUI.ScreenRect`). Ein Weltname mit 30 Zeichen bleibt in der Zeile. Mit leerer Liste steht der Leer-Satz da. Kein Widget mit „Taste“ im Namen ist sichtbar.
-- [ ] **Commit:** `H:\ASH` „Hauptmenü 2: Seite Worlds“.
-
+- [x] **Schritt 1:** `WBP_AshSaveWindow` nach `WBP_AshWorlds` duplizieren, `WBP_AshSaveRow` bleibt die Zeile. Das Original bleibt unverändert, bis Aufgabe 3 das Band umstellt.
+- [x] **Schritt 2:** Reiter-Ring (`Ring`, Kästchen Q und E, `SpeichernGrund`) aus der Kopie nehmen. Beide Rahmen in `Mitte169` ziehen.
+- [x] **Schritt 3:** Rechts: Fenstertitel „Enter“, Bild, Name (Größe 28), Zeile darunter, drei Wertzeilen (`wert_zeile`): „Guests may bring“, „<Charakter> left here“, „Last backup“. Knöpfe: Backups, Settings, Back, Hauptknopf „Enter as <Charakter>“.
+- [x] **Schritt 4:** Links unten ein Knopf „New World“. Leer-Satz „No world yet.“
+- [x] **Schritt 5:** Marke rechts in der Zeile: „Solo“, „Friends“ oder „Everyone“ aus „Who may join“.
+- [x] **Schritt 6:** Größen-Regel anwenden: Info-Zeile, Marke, Zeile unter dem Namen und Wertzeilen auf die Zusatzinfo-Werte.
+- [~] **Schritt 7:** Enter: wie heute Laden (`CreateModifySave`, `SetServerSaveName`, `StartGame`). Ist „Who may join“ nicht „Nobody“, geht es ins Lager, sonst direkt in die Welt. Teil: Enter lädt echte Spielstände, Lager-Weg über Koop-Muster (WBP_AshLager); Platzhalter-Welten tun nichts. Aufgabe 9 prüft den Start.
+- [x] **Prüfung:** `hm_pruefung.py worlds`: Bilder bei 1280, 1920, 2560 und 3440 Breite. In jedem Bild liegt der rechte Rand des linken Rahmens links vom linken Rand des rechten (Lage über `BFL_AshUI.ScreenRect`). Ein Weltname mit 30 Zeichen bleibt in der Zeile. Mit leerer Liste steht der Leer-Satz da. Kein Widget mit „Taste“ im Namen ist sichtbar.
+- [x] **Commit:** `H:\ASH` „Hauptmenü 2: Seite Worlds“.
+ Beleg 11.11.: `hm_pruefung.py worlds` 13 von 13 (Bilder 1280/1920/2560/3440, lange Namen, leere Liste in `H:/ASH/Saved/qa/hm/`).
 ### Aufgabe 3: Band und Continue
-- [ ] **Schritt 1:** `EINTRAEGE` in `WBP_AshMainMenu` auf sechs neue Schlüssel: `hm.continue`, `hm.worlds`, `hm.coop`, `hm.characters`, `hm.config`, `hm.quit`. Der `switch` in `Bestaetigen`: 0 Weiterspielen, 1 `WBP_AshWorlds` öffnen, 2 Koop-Seite wie bisher, 3 `WBP_AshCharacters` öffnen, 4 Einstellungen, 5 Rückfrage Beenden.
-- [ ] **Schritt 2:** Unterzeile von Continue: „<Charakter> · <Welt> · Day N, HH:MM“ aus `BFL_AshMenuDaten`. Ohne Stand ist der Eintrag gedimmt wie heute.
-- [ ] **Schritt 3:** Unten rechts (`Unten`): statt des Steam-Namens der Name des gewählten Charakters, das Steam-Bild bleibt.
-- [ ] **Schritt 4:** Größen-Regel: Untertitel, Unterzeile und Versionszeile auf Zusatzinfo-Werte.
-- [ ] **Schritt 5:** Continue bei nicht erreichbarer Freundes-Welt: gedimmt, Unterzeile „<Host> is offline“, und der Klick führt nach Worlds.
-- [ ] **Prüfung:** `hm_pruefung.py band`: Bild bei 1280 und 1920. Sechs Einträge, der längste („Configuration“) endet vor der Band-Linie. Klick auf jeden Eintrag öffnet die richtige Seite (Klasse des obersten Widgets im SecondaryMenu). Die Unterzeile nennt den Charakter.
+- [x] **Schritt 1:** `EINTRAEGE` in `WBP_AshMainMenu` auf sechs neue Schlüssel: `hm.continue`, `hm.worlds`, `hm.coop`, `hm.characters`, `hm.config`, `hm.quit`. Der `switch` in `Bestaetigen`: 0 Weiterspielen, 1 `WBP_AshWorlds` öffnen, 2 Koop-Seite wie bisher, 3 `WBP_AshCharacters` öffnen, 4 Einstellungen, 5 Rückfrage Beenden.
+- [x] **Schritt 2:** Unterzeile von Continue: „<Charakter> · <Welt> · Day N, HH:MM“ aus `BFL_AshMenuDaten`. Ohne Stand ist der Eintrag gedimmt wie heute.
+- [x] **Schritt 3:** Unten rechts (`Unten`): statt des Steam-Namens der Name des gewählten Charakters, das Steam-Bild bleibt.
+- [x] **Schritt 4:** Größen-Regel: Untertitel, Unterzeile und Versionszeile auf Zusatzinfo-Werte.
+- [~] **Schritt 5:** Continue bei nicht erreichbarer Freundes-Welt: gedimmt, Unterzeile „<Host> is offline“, und der Klick führt nach Worlds. Teil: Unterzeile/Dimmen über `ContinueZeile` gebaut, nicht im Play geprüft.
+- [~] **Prüfung:** `hm_pruefung.py band`: Bild bei 1280 und 1920. Sechs Einträge, der längste („Configuration“) endet vor der Band-Linie. Klick auf jeden Eintrag öffnet die richtige Seite (Klasse des obersten Widgets im SecondaryMenu). Die Unterzeile nennt den Charakter. Teil: Bild 1920 mit sechs Einträgen und Charakter-Unterzeile ok; Klick-Prüfung auf alle Einträge offen (Characters-Seite fehlt noch).
 - [ ] **Commit:** `H:\ASH` „Hauptmenü 3: Band mit sechs Einträgen“.
 
 ### Aufgabe 4: New World (Muster Einstellungen)
