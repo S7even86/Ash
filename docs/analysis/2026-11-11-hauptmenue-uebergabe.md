@@ -29,3 +29,22 @@ Neues Hauptmenü nach [Plan](../superpowers/plans/2026-11-10-hauptmenue-umbau.md
 
 ## Offene Fragen an S7even
 Keine.
+
+
+## Nachtrag (11.11., nach Aufgabe 5, Bau-Chat 2)
+**Stand:** Aufgabe 3 fertig (Korrekturen Continue/Goldlinie/Zeilenrand, Klick je Eintrag im Play geprüft), Aufgabe 4 (`WBP_AshNewWorld`, Prüfung `hm_pruefung.py neuewelt` 12/12) und 5 (`WBP_AshBackups`, `WBP_AshBackupRow`, `hm_pruefung.py backups` 12/12) fertig. H:\ASH: `ecafe4f`, `deef621`, `aecfa7d`; G:\Game: `b3b3e18`, `38638b4`, `3bcaf21`.
+
+**Offen, in dieser Reihenfolge:** Aufgabe 6 Join Co-op, 7 Characters, 9a Lager-Gerüst (dann halten, S7even dekoriert), 8, 9, 10.
+
+**Neue Bausteine und Fallen (für den nächsten Chat):**
+- `Tools/hm_frei.sh` prüft vor jedem Skript, ob im Editor Play läuft (aus dem Log); `hm_play.sh <timeout> <zeilen> <wartesekunden>`: dritter Wert wartet auf die Sperre des anderen Chats (420 reicht).
+- Neue Play-Schritte in `hm_play.py`: `vis`, `zeilen`, `settext`, `saves`. Prüf-Fälle lesen die HM-PLAY-Zeilen des letzten Laufs (`play_zeilen()` in `hm_pruefung.py`), also je Fall unmittelbar nach dem passenden Lauf prüfen.
+- **Rundkasten-Rand folgt `RenderOpacity` nicht:** Ein Image mit ROUNDED_BOX und Rand zeigt den Rand auch bei Deckkraft 0. Darum wird `GrundWahl` in den Listen-Zeilen eingeklappt, wenn nicht gewählt (`row_zustand_code`, `row_tick_code` in `hm_bausteine.py`).
+- **Cast in der DSL:** Das Ergebnis ist nur unter dem Pin-Namen erreichbar (`_assav_server_data`, `_aswbp_…`), nicht unter einem selbst gewählten `bind`-Namen; Cast ohne `bind` als Anweisung schreiben, innerhalb `(:then …)` den Pin-Namen benutzen. `Widget|SetText(TextBox)` für EditableTextBox. `
+` in Python-Heredocs wird zum echten Zeilenumbruch: `chr(10)` nehmen oder die Datei mit dem Write-Werkzeug schreiben.
+- **Unterseiten:** Listen-Seiten (Worlds, Backups, …) bekommen `Unter`/`Ueberdeckt`; wer eine Unterseite öffnet, setzt die Seite auf `RenderOpacity 0` und `Ueberdeckt`, der Tick holt sie zurück und ruft `HmNeuLaden`. Sonst schimmert die Seite unter der neuen durch und beide kämpfen um den Tastaturfokus.
+- Worlds-Daten (`HmDaten`) kommen jetzt aus den echten Spielständen (Schlüssel, Name, `AshTag`, `AshUhrzeit`, `AshReiseStufe`), ohne Spielstand aus `BFL_AshMenuDaten.Welten()` (Platzhalter).
+- **Bekannte Lücken:** „Who may join“ hat in der Welt-Datei kein Feld (wird beim Anlegen nicht gespeichert, Worlds zeigt „Friends“). Backups zeigt Platzhalter-Sicherungen; echte Liste = `SAV_ServerData.AshSicherungen` (Map, Einträge `Kürzel|Unix-Zeit|Name|Nr|CharId`), Zurückholen ruft `AC_AshCharakterClient.SicherungZurueckholen(Welt, Kürzel)` (im Menü nicht geprüft). Settings in Worlds öffnet New World im Änderungs-Modus, Speichern nicht im Play geprüft.
+- **Aufgabe 6 (Vorarbeit, nichts gebaut):** `WBP_AshCoop` hat keine Zeilen-Auswahl (jede `WBP_AshWorldRow` hat ihren eigenen Beitreten-Knopf, Klick = `JoinToSession(Ergebnis)`), das rechte Fenster ist „Eröffnen“ (`EigeneRahmen`). Für „Join“ rechts braucht es eine Auswahl (Zeilen-Klick merken), ein Detail-Widget im rechten Rahmen und eine Rückfrage (Muster `FrageRahmen` aus `listen_seite`). Die Reise-Regel soll als Sitzungs-Eigenschaft `AshReise` beim Start der Sitzung gesetzt und in der Zeile über `EigenschaftW(Sitzung, "AshReise")` gelesen werden (die Zeile baut ihren Text in `Setzen`; ein Aufruf in `EventConstruct` reicht, ohne `Setzen` neu zu schreiben). Ohne zweiten Spieler ist nur die Warn-Rückfrage mit festem Text prüfbar.
+
+**Empfehlung:** frischer Chat ab Aufgabe 6 (dieser Chat ist lang).
