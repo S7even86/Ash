@@ -1,6 +1,6 @@
 {
   "name": "ash-band",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Ash-Band: Editor, Play, Editorsperre, Ash-Wache und Abo über dem Eingabefeld",
   "types": "./types/index.d.ts"
 }
