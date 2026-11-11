@@ -58,6 +58,14 @@ Urteile je Punkt: **passt / falsch / später**. Aus bleibt das alte Verhalten, d
 | 26 | Join Co-op mit Steam | Offene Welt eines Freundes in der Liste. | Zeile zeigt Namen und Regel des Hosts; Klick fragt vor dem Beitritt. | nicht prüfbar ohne zweiten Rechner |
 | 27 | Continue Fremdwelt | Letzte Welt war die eines Freundes. | Continue ist gedimmt „<Name> is offline“, Klick führt nach Worlds. | nicht prüfbar ohne zweiten Rechner |
 
+| 28 | Lobby-Kulisse und Feuer | Spiel starten, Worlds, Welt mit Lager öffnen. | Lager bei Feuer, Flamme brennt auf dem Holz, Bild scharf (keine Tiefenunschärfe), Kamera schaut auf die vier Plätze. | offen |
+| 29 | Figuren im Lager | Lager mit mehreren Spielern. | Jede Figur steht aufrecht, ganz, schaut zur Kamera, Füße am Boden, Schilder überdecken sich nicht. | offen (im Test mit vier Figuren belegt) |
+| 30 | Aussehen aus Characters | Characters → Appearance. | Kamera fährt zum Editor-Platz, Figur ganz und scharf von vorn, Face/Full, ‹ › ändert die Figur, Back (mit Rückfrage) und Done führen zurück nach Characters. | offen |
+| 31 | New Character | Characters → New Character, Namen tippen, Done. | Neuer Charakter steht in der Liste und ist gewählt; Back lässt den alten gewählt. | offen |
+| 32 | Aussehen aus dem Lager | Lager → Appearance. | Gleiche Ansicht, Back/Done führen ins Lager-Band zurück. | offen |
+| 33 | Erster Start | Ohne Charakter (Schalter AshCharakterDateiAn an), Hauptmenü → Worlds. | Zuerst das Aussehen-Fenster, nach Done öffnet Worlds. | offen (Schalter bleibt aus bis nach dem Handtest) |
+| 34 | Charaktername im Spiel | Schalter an, Lager/Team-Liste. | Charaktername statt Steam-Name. | nicht gebaut (Paket-Stellen offen) |
+
 ## Offen vor dem Test
 - Testkarte `L_AshTests`: blaues Schild „Speichern“ mit Prüfpunkt und Kiste mit Sword und 20 Wood sind noch nicht gebaut (Anschluss-Plan Aufgabe 6 Schritt 4). Bis dahin Sword und 20 Wood anders in den Rucksack legen.
 - Kaputte Charakter-Datei (Punkt 9 des alten Entwurfs) nur im gepackten Spiel testen, im Editor Absturzgefahr.

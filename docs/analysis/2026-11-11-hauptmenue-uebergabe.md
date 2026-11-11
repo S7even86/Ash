@@ -137,3 +137,10 @@ Keine.
 - Punkt 7: `Tools/speicher_umbau/karten_sperre.py` (`lade`), alle zehn Skripte rufen es (Syntaxprüfung ok, nicht im Lauf).
 **Hinweis:** `Prüfsummen-Vergleich` meldet bei `SAVE_LocalData.sav` FAILED, weil `SaveGames_vorher.md5` älter ist als S7evens letzter Stand; die Dateien werden nur beiseite- und zurückgeschoben (unverändert).
 **Nicht begonnen:** 3 (BP_AshEditorFigur), 4 (GetPlayerName), 5 (Größen-Regel), 6 (Testkarte), 8 (Handtest/Pläne/STAND).
+
+
+## Nachtrag 11 (11.11. nachts, Bau-Helfer 2)
+**1 Lager-Figuren fertig:** Ursache: Der Test rief nur `Load Pod`; das Spiel ruft in `BPC_LobbyComponent.CLIENTLoadPod` zusätzlich `LoadPlayerData` und `ApplyCustomization` (setzt Anim-Klasse, Geschlecht, Körper). `hm_play.py` Schritt `pods` ruft jetzt alle drei (`echt`); `AC_AshFigur.KoerperSichern` ohne den Nachbau (nur Blick zur Kamera und Schild-Name). Bild `lager_vier_aufrecht_1920.png`. H:\ASH `1dd8725`, G:\Game `ed9b291ef`.
+**2 Editor-Figur fertig:** siehe Plan Aufgabe 8. Zugänge: Characters (Appearance, New Character; Seite wird nach rechts aus dem Bild geschoben, nicht versteckt, sonst läuft ihr Tick nicht), Lager-Band, erster Start (`WBP_AshMainMenu.Bestaetigen` prüft `HmCharakterNoetig`: Schalter an und kein Charakter). New Character leert bis Done `AshCurrentCharacter` (damit `AussehenSichern` keine fremde Datei beschreibt), Done ruft `CharakterNeu`. Bekannt: Nach Schließen des Fensters im Lager erscheinen die „Invite a friend“-Kästchen wieder auch an belegten Plätzen (alte Funktion `FensterLager`). Karte: nur die zwei Kameras geändert und gespeichert; die Karte war vorher ungespeichert (PlayerStart z +10 gegenüber der Sicherung), wurde mitgespeichert.
+**3 nicht gebaut:** `GetPlayerUniqueID` nutzt `PlayerState.GetPlayerName` (Engine), nicht `BFL_OnlineSystem.GetPlayerName`: davon unberührt. Aufrufer von `BFL.GetPlayerName` nicht auf Schlüsselnutzung geprüft (BPC_AshWeltDaten, BPC_LobbyComponent, BPC_MissionComponent, BPC_PlayerComponent, BP_PlayerController, W_*): offen.
+**4, 5 nicht begonnen** (Größen-Regel übrige Menüs, Testkarte). 6: Handtest 28–34, Plan-Kästchen, STAND ergänzt.
