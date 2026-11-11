@@ -5,7 +5,7 @@ Stand: 10.11.2026. Status: Entwurf, wird nach dem Bau geprüft.
 ## Vorher einstellen
 
 - Schalter `AshCharakterDateiAn` in `BP_AshGameInstance` auf an. Aus heißt altes Verhalten, dann gilt dieser Test nicht.
-- Zwei Rechner mit Steam oder zwei Steam-Konten. Die Punkte mit Gast brauchen beide.
+- Kein zweiter Rechner (S7even 11.11.): Die Punkte mit Gast laufen auf einem Rechner mit zwei eigenständigen Spiel-Fenstern ohne Steam (siehe Plan Speicher-Umbau, Aufgabe 10). Wo unten „Zwei Rechner“ steht, sind die zwei Fenster gemeint. Punkte, die wirklich zwei Rechner oder zwei Steam-Konten brauchen (7 kopierte Datei auf anderem Rechner, 12 und 13 Welt-Weitergabe), bleiben offen.
 - Spielstände vorher sichern. Originale nicht anfassen.
 - Testkarte `L_AshTests`: blaues Schild „Speichern“ und Kiste mit Sword und 20 Wood. Laut Plan sind beide erst anzulegen (Aufgabe 10, Schritt 1). Den Hof nennt der Plan nicht.
 - Weltwahl und Charakterwahl fehlen noch. Punkte, die sie brauchen, sind mit „geht erst nach dem Hauptmenü-Umbau“ markiert.
