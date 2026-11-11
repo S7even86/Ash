@@ -24,7 +24,8 @@ Der Prüfer behandelt alles Gebaute wie seinen eigenen Code. Er nimmt nichts ab,
 
 ## Kontext klein halten (S7even 11.11.)
 - Der Chat wird bei etwa 40 % Füllstand zusammengefasst, spätestens bei 60 %. Über 60 % wird kein neuer Auftrag begonnen.
-- Damit dabei nichts verloren geht: Nach jedem Helfer-Bericht trägt der Planer den Stand in diese Datei ein (Abschnitt „Stand“), committet, und sagt S7even in einer Zeile, wenn Zusammenfassen dran ist. S7even löst es mit `/compact` aus (der Planer kann das nicht selbst und sieht den Füllstand nicht genau; S7even sieht ihn in der App).
+- Das geschieht von selbst: `.claude/settings.json` setzt `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` auf 50 (gilt für neue Chats und Helfer). Ob die Desktop-App die Einstellung übernimmt, ist nicht dokumentiert: im ersten neuen Chat am Kontext-Kasten prüfen, ob bei etwa der Hälfte zusammengefasst wird. Greift sie nicht, sagt der Planer in einer Zeile Bescheid und S7even tippt `/compact` (das Modell selbst hat dafür kein Werkzeug).
+- Damit dabei nichts verloren geht: Nach jedem Helfer-Bericht trägt der Planer den Stand in diese Datei ein (Abschnitt „Stand“) und committet.
 - Füllt sich der Chat zu schnell (zweimal Zusammenfassen innerhalb eines Kapitels), oder beginnt ein neues Kapitel: neuer Planer/Prüfer und neuer Bauer mit dieser Datei als Start. Ein Kapitel = ein Planer-Chat.
 - Helfer-Berichte kurz verlangen (höchstens 25 Zeilen), je Punkt ein Bild ansehen, keine langen Dateien in den Planer-Chat lesen.
 
@@ -42,12 +43,18 @@ Fertig und geprüft:
 - Lobby `L_AshLobby`: Entwurf von S7even gesichert (`de0537e`), Kamera, Plätze, Feuer, Editor-Platz angepasst (`eeaf0c6`, `de4f3b8`), Bild scharf (Kamera übersteuert `PostProcessVolume2`).
 - Normalspiel-Probe: Schalter aus 4/4, an 5/5.
 
-Läuft beim letzten Helfer (Ergebnis im letzten Nachtrag der Hauptmenü-Übergabe und in der Kurz-Übergabe nachlesen, dann am Bild prüfen):
-1. Lager-Figuren ohne Spielerdaten stehen verformt (Bild `lager_haltung_1920.png`); Soll: derselbe Weg wie mit Daten (`LoadPlayerData` mit Standard-Daten).
-2. `BP_AshEditorFigur` (S7even hat JA gesagt) und Aussehen-Fenster aus Characters, New Character, erstem Start, Lager.
-3. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName` (nur wenn kein Speicher-Schlüssel den Namen nutzt).
+Seit 23 Uhr dazu, am Bild geprüft:
+- Lager-Figuren: Ursache war der Test (rief nur `Load Pod`, das Spiel ruft dazu `LoadPlayerData` und `ApplyCustomization`). Test nachgezogen, Flicken aus `KoerperSichern` entfernt (dreht nur noch zur Kamera, setzt Schild-Namen). Bild `lager_vier_aufrecht_1920.png`, H:\ASH `1dd8725`.
+- `BP_AshEditorFigur` und Aussehen-Fenster aus Characters → Appearance, New Character, erstem Start und Lager (`3217008`, Bilder `ed1_*` bis `ed4_*`). Die Figur wird beim Öffnen erzeugt und beim Schließen zerstört (Kind von `BP_LobbyPod`).
+- Kurz-Übergabe für Bauer geschrieben, Handtest-Liste jetzt 34 Punkte.
+
+Offen, nächster Bauer:
+1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
+2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
+3. Aussehen-Fenster: ohne `SAVE_Customization` zeigt es „Eyes Brown“ bei blauen Augen (Anzeige aus den echten Werten lesen); Figur trägt Standard-Unterwäsche statt der Rüstung des Charakters.
 4. Größen-Regel der übrigen Menüs, Bild vom Pausenmenü.
 5. Testkarte `L_AshTests`: Fenster-Prüfung 52/52, Schild „Speichern“, Kiste.
+6. Kameras und Marke am Editor-Platz werden über Objektnamen gefunden (`CameraActor_0`, `CameraActor_2`, `StaticMeshActor_15` in `Tools/hm_editor2.py`): bricht, wenn S7even sie in der Karte ersetzt. Besser über Tags finden.
 
 Danach offen:
 - „Carries“ mit Waffen (Halter-Daten haben keine Gegenstands-Kennung; anderer Weg nötig).
