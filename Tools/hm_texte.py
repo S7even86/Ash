@@ -118,3 +118,14 @@ HM_TEXTE += [
     ("hm.b.today", "Today {0}", "Heute {0}"),
     ("hm.b.yesterday", "Yesterday {0}", "Gestern {0}"),
 ]
+HM_TEXTE += [
+    ("hm.w.nobackup", "No backup yet.", "Noch keine Sicherung."),
+    ("hm.ch.noskills", "No skills yet.", "Noch kein Können."),
+    ("hm.ch.nogear", "Nothing worn or carried.", "Nichts am Körper."),
+]
+HM_TEXTE += [
+    ("hm.ch.skills_line", "Survivor {0} · Agility {1} · Power {2}", "Überleben {0} · Gewandtheit {1} · Kraft {2}"),
+]
+HM_TEXTE += [
+    ("hm.ch.noworld", "Not played yet.", "Noch nicht gespielt."),
+]

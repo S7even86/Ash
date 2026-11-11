@@ -13,8 +13,9 @@
 #   {"op": "klassen", "cls": "<Hauptmenü-Schnittstelle>"}        Klassen der Widgets im Sekundärmenü des Lobby-Menüs ausgeben
 #   {"op": "vis", "cls": "...", "name": "Rueckfrage"}        Sichtbarkeit eines Widgets der Seite ausgeben
 #   {"op": "dateien", "slots": ["CHAR_T1_Host"]}                 Prüfsumme (md5) oder „fehlt“ je Spielstand-Datei ausgeben
+#   {"op": "optionen", "felder": ["AshLetzteWelt"]}                 Felder von SAVE_LocalData ausgeben
 #   {"op": "ende"}                                               Play beenden (wird sonst am Planende angehängt)
-# Plan-Schlüssel "vorher": Dateien vor dem Start anlegen: {"art": "char", "slot": "CHAR_T1_Host", "id": "T1", "name": "Testa"} (Charakter-Datei) und
+# Plan-Schlüssel "vorher": Dateien vor dem Start anlegen ({"art": "kopie", "von": "<Ordner>", "dateien": ["x.sav"]} kopiert aus einem früheren Lauf): {"art": "char", "slot": "CHAR_T1_Host", "id": "T1", "name": "Testa"} (Charakter-Datei) und
 #   (Optionen: im Spiel über die Test-Funktion HmTestOptionen der Seite Characters)
 # Aufruf: Tools/hm_play.sh (sichert die Spielstände, legt ash_pie.lock an, ruft dies über ue_remote auf, räumt auf).
 import json
@@ -38,6 +39,11 @@ def vorbereiten():
     ac = unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Components/AC_AshCharakterClient.AC_AshCharakterClient_C"))
     ps = unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Save/SAV_AshCharacter.SAV_AshCharacter_C")).get_editor_property("PlayerData")
     for v in PLAN.get("vorher", []):
+        if v["art"] == "kopie":   # Dateien aus einem früheren Testlauf-Ordner in den frischen SaveGames-Ordner kopieren: von, dateien
+            import shutil
+            for f in v["dateien"]:
+                shutil.copy(f"{v['von']}/{f}", f"H:/ASH/Saved/SaveGames/{f}")
+            print(f"{TAG} vorher kopie {v['dateien']}")
         if v["art"] == "char":   # Charakter-Datei über die Test-Hilfsfunktion des Speicher-Umbaus (Eigenschaften der Datei sind aus Python nicht setzbar)
             ac.call_method("TestDateiSchreiben", (v["slot"], v["id"], v["name"], ps))
             f = f"H:/ASH/Saved/SaveGames/{v['slot']}.sav"
@@ -157,6 +163,43 @@ def schritt(w, s):
             vt = getattr(vt, "target", None)
         l, r = cm.get_camera_location(), cm.get_camera_rotation()
         print(f"{TAG} ansicht Ziel={vt.get_name() if vt else None} ({vt.get_class().get_name() if vt else ''}) Ort=({l.x:.0f},{l.y:.0f},{l.z:.0f}) yaw={r.yaw:.0f} pitch={r.pitch:.0f} fov={cm.get_fov_angle():.1f}")
+        return True
+    if op == "optionen":   # Felder von SAVE_LocalData ausgeben: felder (Namen der Eigenschaften)
+        o = unreal.GameplayStatics.load_game_from_slot("SAVE_LocalData", 0)
+        for f in s["felder"]:
+            try:
+                print(f"{TAG} optionen {f} = {o.get_editor_property(f)}")
+            except Exception as e:  # noqa: BLE001
+                print(f"{TAG} optionen {f} = ? {str(e)[:60]}")
+        return True
+    if op == "rucksack":   # Charakter-/Park-Datei mit Rucksack schreiben (TestDateiSchreiben): slot ("<Welt>" wird durch die erste Welt-Datei ersetzt), id, name, items {Platz: [ID, Menge]}, optional armor {"Head Armor": ID}, power (Stufe)
+        d = "H:/ASH/Saved/SaveGames"
+        welten = [f[:-4] for f in sorted(os.listdir(d)) if f.startswith("SAVE_") and f.endswith(".sav") and "_" not in f[5:] and f[:-4] not in ("SAVE_Customization", "SAVE_LocalData")]
+        ds = unreal.GameplayStatics.load_game_from_slot("DefaultServerSave", 0)
+        basis = [v for k, v in ds.get_editor_property("Players Save").items()][0]
+        vorlage = list(basis.get_editor_property("Inventory"))[0]
+        inv = []
+        for i in range(24):
+            it = vorlage.copy()
+            iid, amt = s["items"].get(str(i), ["None", 0])
+            it.set_editor_property("ID", iid)
+            it.set_editor_property("Amount", amt)
+            inv.append(it)
+        ps_ = basis.copy()
+        ps_.set_editor_property("Inventory", inv)
+        if s.get("armor"):
+            arm_ = ps_.get_editor_property("Armor")
+            for k_, v_ in s["armor"].items():
+                arm_.set_editor_property(k_, v_)
+            ps_.set_editor_property("Armor", arm_)
+        if s.get("power"):
+            sd_ = ps_.get_editor_property("Power Skill Data")
+            sd_.set_editor_property("Level", int(s["power"]))
+            ps_.set_editor_property("Power Skill Data", sd_)
+        ac = unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Components/AC_AshCharakterClient.AC_AshCharakterClient_C"))
+        slot_ = s["slot"].replace("<Welt>", welten[0])
+        ac.call_method("TestDateiSchreiben", (slot_, s["id"], s["name"], ps_))
+        print(f"{TAG} rucksack {slot_} geschrieben")
         return True
     if op == "dateien":
         import hashlib

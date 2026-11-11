@@ -104,3 +104,12 @@ Keine.
 **Offen:** Aufgabe 9 Schritt 1 (erster Start, wartet auf Editor-Figur), Anschluss 2 „Können/Trägt“, 3 Schritt 1 („Zuletzt gesichert“, „Hier zurückgelassen“), 5 Schritt 2 und 3, Aufgabe 10 ganz (nicht begonnen, siehe Bericht), Prüfung `ash_fenster_pruefung.py` nicht gelaufen.
 **Neue Skript-Abschnitte:** `hm_menue.py` `coop_zurueck`, `bk_bfl`, `bk_daten`, `bk_testsich`, `coop_zeile_stufe`, `aus_lager6`; `hm_lager.py` `umfeld`, `halbkreis`; `hm_play.py` Schritte `anzahl`, `testchar`, `testsich`, `weltdateien`. Test-Helfer (Löschliste): `HmTestChar` (Characters), `HmTestSich` (Backups), Dateien `Tools/hm_probe_*.py`.
 **Lehre:** `python` ohne Pfad im Git Bash hängt (Store-Stub), auch als `python - ... || true`: immer den Engine-Python oder das Edit-Werkzeug nehmen. Zusatz-Figuren im Lager-Test sind nur Köpfe, das täuscht bei der Beurteilung von Verdeckung.
+
+
+## Nachtrag 8 (11.11. abends, Bau-Chat 6: Anschluss Punkte 1 bis 3)
+**Fertig mit Beleg (H:\ASH `57db900`, `fc13d90`, `ff4197f`, `BFL AnzeigeName` Commit danach):**
+- Continue: `SAV_Options.AshLetzteWelt`/`AshLetzteWeltHost`; Enter (Worlds `HmAktion`) und Join (`HmGehe`) rufen `HmMerken`; `HmInfo` am Hauptmenue nimmt die Welt aus den Optionen. Play: "Runa · Solo Start · Day 1, 0:00"; Host gesetzt: "Mara is offline", Klick fuehrt nach Worlds. Bilder `continue_eigene_1920.png`, `continue_fremd_1920.png`. Nicht pruefbar: echte Erreichbarkeit (Freundes-Welten gelten immer als nicht erreichbar).
+- Worlds: "<Charakter> left here" (Park-Platz, sonst Welt-Eintrag) und "Last backup"; Leer-Saetze "nothing" / "No backup yet." Play: "Testa left here: 20 Wood, 6 Bread", "Today 18:54". Bild `worlds_links_1920_ok.png`.
+- Characters: Skills ("Survivor 1 · Agility 1 · Power 4") und Carries ("Sword, Stone Hatchet"), Leer-Saetze. Bild `characters_werte_1920.png`.
+- Neue Skript-Datei `Tools/hm_anschluss.py` (Abschnitte `as_*`). Falle: Lesen und Zurueckschreiben fertiger DSL scheitert bei `|BPI_`-Aufrufen und Break/Make: Funktionen immer aus dem Generator neu schreiben (`W_AKTION`, `CP_GEHE`), nie aus `read_graph_dsl`. BFL-Aufrufe in BFL brauchen `0` vorn und muessen vor `return` gebunden werden.
+**Offen:** Punkt 4 (Hook in `BFL_OnlineSystem.GetPlayerName`: drei Return-Knoten, mit `AnzeigeName(Standard, Controller)` knotengenau umhaengen; Helfer sind gebaut), 5 bis 8, Lager-Mangel (nur Kopf, Rueckenansicht). Keine Karte geaendert, `get_dirty_map_packages` leer, `L_AshLobby` unveraendert.
