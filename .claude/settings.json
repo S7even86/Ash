@@ -32,7 +32,7 @@
           {
             "type": "command",
             "command": "\"G:/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe\" -I G:/Game/Tools/hooks/ash_wache.py",
-            "timeout": 15
+            "timeout": 20
           }
         ]
       }
@@ -43,7 +43,7 @@
           {
             "type": "command",
             "command": "\"G:/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe\" -I G:/Game/Tools/hooks/ash_wache.py",
-            "timeout": 15
+            "timeout": 20
           }
         ]
       }

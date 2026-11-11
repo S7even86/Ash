@@ -1,6 +1,6 @@
 """Selbsttest der Ash-Wache. Aufruf: <Engine-Python> -I Tools/hooks/test_ash_wache.py
 Arbeitet nur mit Testpfaden in einem Temp-Ordner, nie mit dem echten Log oder der echten Sperre."""
-import json, os, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -198,6 +198,77 @@ def test_log_wahl():
     (w.LOGDIR / "Ash_2.log").write_text(PIE_START + "\n", encoding="utf-8")
     assert art(bash(REMOTE, sid="A"), TAG + timedelta(minutes=1)) == "sperren"
     (w.LOGDIR / "Ash_2.log").unlink()
+
+
+def test_befunde():
+    frisch()
+    # Python-Schalter vor ue_remote.py
+    assert w.editor_zugriff("Bash", {"command": '"G:/py/python.exe" -I G:/Game/Tools/ue_remote.py x.py'})
+    assert w.editor_zugriff("Bash", {"command": "python -u -X utf8 Tools/ue_remote.py x.py"})
+    # Suchen und Commit-Texte lösen nichts aus
+    assert art(bash("grep -rn reload_packages Tools/")) is None
+    assert art(bash('git commit -m "kein reload_packages mehr"')) is None
+    assert art(bash("rg delete_asset Tools/"), NACHT) is None
+    # weitere Git-Formen
+    assert art(bash("git checkout HEAD -- Tools/x")) == "sperren"
+    assert art(bash("git checkout main -- docs/")) == "sperren"
+    assert art(bash("git restore .")) == "sperren"
+    assert art(bash("git restore --staged docs/x.md")) is None
+    assert art(bash("git -C G:/Game stash")) == "sperren"
+    assert art(bash("git -c core.x=y reset --hard")) == "sperren"
+    assert art(bash("git checkout -b neu")) is None
+    # Ordner in Content löschen
+    assert art(bash("rm -rf G:/Game/Ash/Content/Ash/Dev/Drall_Test")) == "fragen"
+    assert art(bash("Remove-Item -Recurse H:\\ASH\\Content\\Ash\\Dev")) == "fragen"
+    # Code in MCP-Argumenten
+    e = mcp("execute_python")
+    e["tool_input"]["arguments"] = {"code": "unreal.EditorLoadingAndSavingUtils.reload_packages([])"}
+    assert art(e) == "sperren"
+
+
+def test_sperre_robust():
+    # kaputte, ältere Sperrdatei wird ersetzt
+    frisch()
+    w.SPERRE.write_text("", encoding="utf-8")
+    os.utime(w.SPERRE, (time.time() - 60, time.time() - 60))
+    assert art(bash(REMOTE, sid="A")) is None
+    assert json.loads(w.SPERRE.read_text(encoding="utf-8"))["chat"] == "A"
+
+    # Übernahme-Wettlauf: während B prüft, holt C die verwaiste Sperre -> B gesperrt, C behält sie
+    def c_kommt_zuvor():
+        w.SPERRE.write_text(json.dumps({"chat": "C", "ordner": "x", "geholt": TAG.isoformat(),
+                                        "zuletzt": (TAG + timedelta(minutes=60)).isoformat()}), encoding="utf-8")
+        return False
+    w.skript_laeuft = c_kommt_zuvor
+    assert art(bash(REMOTE, sid="B"), TAG + timedelta(minutes=60)) == "sperren"
+    w.skript_laeuft = lambda: False
+    assert json.loads(w.SPERRE.read_text(encoding="utf-8"))["chat"] == "C"
+
+    # paralleler Aufruf desselben Chats legt die Sperre zwischen Lesen und Schreiben an
+    frisch()
+    echt = w.play_status
+
+    def a_parallel():
+        w.SPERRE.write_text(json.dumps({"chat": "A", "ordner": "x", "geholt": TAG.isoformat(),
+                                        "zuletzt": TAG.isoformat()}), encoding="utf-8")
+        return False, None
+    w.play_status = a_parallel
+    assert art(bash(REMOTE, sid="A")) is None
+    w.play_status = echt
+
+
+def test_play_lang():
+    # AshStandalone-Log ist neuer, zählt aber nicht
+    frisch()
+    log_schreiben(PIE_START)
+    os.utime(w.LOGDIR / "Ash.log", (1, 1))
+    (w.LOGDIR / "AshStandalone.log").write_text("nichts\n", encoding="utf-8")
+    assert art(bash(REMOTE, sid="A"), TAG + timedelta(minutes=1)) == "sperren"
+    (w.LOGDIR / "AshStandalone.log").unlink()
+    # lange Play-Sitzung: Startzeile liegt mehr als 2 MB vor dem Ende
+    frisch()
+    log_schreiben(PIE_START, *(["[2026.11.11-12.01.00:000][  5]LogTemp: viel Text " + "x" * 100] * 25000))
+    assert art(bash(REMOTE, sid="A"), TAG + timedelta(minutes=1)) == "sperren"
 
 
 if __name__ == "__main__":

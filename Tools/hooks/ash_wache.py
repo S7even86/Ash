@@ -2,7 +2,7 @@
 Entwurf: docs/superpowers/specs/2026-11-11-schutz-hooks-design.md
 Liest das Hook-Ereignis von stdin und entscheidet: sperren, fragen oder durchlassen.
 Aufruf (aus .claude/settings.json): <Engine-Python> -I G:/Game/Tools/hooks/ash_wache.py"""
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -16,22 +16,26 @@ MCP = "mcp__unreal-mcp__"
 MCP_FREI = {"list_toolsets", "describe_toolset"}
 # Editorzugriff nur, wenn das Skript ausgeführt wird (Befehlsanfang, nach ; & |, nach python/bash/-File), nicht beim Lesen.
 EDITOR_BEFEHL = re.compile(
-    r"(^|[;&|]\s*|python\S*\"?\s+|bash\s+|-File\s+)\S*"
+    r"(^|[;&|]\s*|python\S*\"?\s+(-\w+\s+(\w+\s+)?)*|bash\s+(-\w+\s+)*|-File\s+)\S*"
     r"(ue_remote\.py|run_check\w*\.sh|run_look\.sh|run_fp_look\.sh|pruefrunde\w*\.(sh|py)|pie_\w+\.ps1|confirm_pie_dialog\.ps1)",
     re.M)
 
+GIT = r"\bgit\b(?:\s+-[Cc]\s+\S+|\s+--\S+)*\s+"  # git mit Vorab-Schaltern wie -C <ordner> oder -c x=y
+CHECKOUT_GRUND = "kein git checkout/restore auf Dateien oder Ordner, dort liegen fremde Änderungen (CLAUDE.md, Git)"
 IMMER_SPERREN = [
-    (re.compile(r"\bgit\s+stash\b(?!\s+(list|show)\b)"), "kein git stash (CLAUDE.md, Git)"),
-    (re.compile(r"\bgit\s+reset\b[^|;&]*--hard"), "kein git reset --hard (CLAUDE.md, Git)"),
-    (re.compile(r"\bgit\s+checkout\s+(--\s|\.(\s|$))"), "kein git checkout auf Dateien oder Ordner, dort liegen fremde Änderungen (CLAUDE.md, Git)"),
-    (re.compile(r"\bgit\s+clean\b"), "kein git clean, er löscht unversionierte Dateien"),
+    (re.compile(GIT + r"stash\b(?!\s+(list|show)\b)"), "kein git stash (CLAUDE.md, Git)"),
+    (re.compile(GIT + r"reset\b[^|;&\n]*--hard"), "kein git reset --hard (CLAUDE.md, Git)"),
+    (re.compile(GIT + r"checkout\b[^|;&\n]*\s--(\s|$)"), CHECKOUT_GRUND),
+    (re.compile(GIT + r"checkout\s+\.(\s|$)"), CHECKOUT_GRUND),
+    (re.compile(GIT + r"restore\b(?![^|;&\n]*--staged)"), CHECKOUT_GRUND),
+    (re.compile(GIT + r"clean\b"), "kein git clean, er löscht unversionierte Dateien"),
 ]
 GIT_FRAGEN = [
-    (re.compile(r"\bgit\s+push\b"), "Push nur nach Ja von S7even"),
+    (re.compile(GIT + r"push\b"), "Push nur nach Ja von S7even"),
     (re.compile(r"\bgh\s+pr\s+create\b"), "Pull Request nur nach Ja von S7even"),
-    (re.compile(r"\bgit\s+rm\b"), "Löschen nur nach Ja von S7even"),
+    (re.compile(GIT + r"rm\b"), "Löschen nur nach Ja von S7even"),
 ]
-ASSET_LOESCHEN = re.compile(r"\b(rm|del|Remove-Item)\b[^|;&\n]*\.(uasset|umap)\b", re.I)
+ASSET_LOESCHEN = re.compile(r"\b(rm|del|rmdir|Remove-Item)\b[^|;&\n]*(\.(uasset|umap)\b|[/\\]Content[/\\])", re.I)
 SKRIPT_LOESCHT = re.compile(r"delete_asset|delete_directory|delete_loaded_asset")
 SKRIPT_RELOAD = re.compile(r"reload_packages")
 CONTENT = re.compile(r"^(g:/game/ash/content|h:/ash/content)/", re.I)
@@ -97,14 +101,15 @@ def skript_laeuft():
            "'ue_remote\\.py|run_check' }).Count")
     try:
         aus = subprocess.run(["powershell", "-NoProfile", "-Command", cmd],
-                             capture_output=True, text=True, timeout=10).stdout.strip()
+                             capture_output=True, text=True, timeout=6).stdout.strip()
         return aus not in ("", "0")
     except Exception:
         return True  # im Zweifel Sperre nicht übernehmen
 
 
 def aktives_log():
-    kandidaten = [p for p in LOGDIR.glob("Ash*.log") if "-backup-" not in p.name]
+    """Ash.log, oder Ash_2.log, wenn der Editor Ash.log beim Start nicht bekam (nie AshStandalone*.log)."""
+    kandidaten = [p for p in (LOGDIR / "Ash.log", LOGDIR / "Ash_2.log") if p.exists()]
     return max(kandidaten, key=lambda p: p.stat().st_mtime, default=None)
 
 
@@ -113,15 +118,19 @@ def play_status():
     log = aktives_log()
     if log is None:
         return False, None
-    with open(log, "rb") as f:
-        f.seek(max(0, log.stat().st_size - 2_000_000))
-        zeilen = f.read().decode("utf-8", "replace").splitlines()
-    start = ende = None
-    for i, zeile in enumerate(zeilen):
-        if PIE_START in zeile:
-            start = i
-        elif PIE_ENDE in zeile:
-            ende = i
+    groesse = log.stat().st_size
+    for ab in (max(0, groesse - 2_000_000), 0):  # erst die letzten 2 MB, ohne Treffer die ganze Datei
+        with open(log, "rb") as f:
+            f.seek(ab)
+            zeilen = f.read().decode("utf-8", "replace").splitlines()
+        start = ende = None
+        for i, zeile in enumerate(zeilen):
+            if PIE_START in zeile:
+                start = i
+            elif PIE_ENDE in zeile:
+                ende = i
+        if start is not None or ende is not None or ab == 0:
+            break
     if start is None or (ende is not None and ende > start) or not editor_laeuft():
         return False, None
     m = LOGZEIT.match(zeilen[start])
@@ -147,6 +156,35 @@ def schreibe_sperre(daten, neu):
         os.replace(tmp, SPERRE)
 
 
+def sperre_kaputt():
+    """Sperrdatei da, aber kein gültiges JSON und älter als 10 s (abgebrochener Hook)."""
+    try:
+        return SPERRE.exists() and lies_sperre() is None and time.time() - SPERRE.stat().st_mtime > 10
+    except OSError:
+        return False
+
+
+def beiseite(gelesen, sid):
+    """Verwaiste Sperre atomar beiseiteschieben. True nur, wenn genau die gelesene Sperre entfernt wurde."""
+    alt = SPERRE.with_name(f"ash_editor.alt.{sid[:8]}")
+    try:
+        os.replace(SPERRE, alt)
+    except FileNotFoundError:
+        return False
+    try:
+        inhalt = json.loads(alt.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        inhalt = None
+    if inhalt != gelesen:  # ein anderer Chat war schneller: seine Sperre zurücklegen
+        try:
+            os.rename(alt, SPERRE)
+        except OSError:
+            alt.unlink(missing_ok=True)
+        return False
+    alt.unlink(missing_ok=True)
+    return True
+
+
 def uhr(iso_oder_zeit):
     t = datetime.fromisoformat(iso_oder_zeit) if isinstance(iso_oder_zeit, str) else iso_oder_zeit
     return t.astimezone().strftime("%H:%M")
@@ -154,12 +192,16 @@ def uhr(iso_oder_zeit):
 
 def editor_regel(sid, cwd, jetzt):
     """Play- und Sperrprüfung für einen Editorzugriff; holt oder erneuert die Sperre."""
+    if sperre_kaputt():
+        protokoll(jetzt, sid, "SPERRE KAPUTT", "unlesbare Sperrdatei entfernt", "")
+        SPERRE.unlink(missing_ok=True)
     sperre = lies_sperre()
     eigen = sperre is not None and sperre.get("chat") == sid
     if sperre and not eigen:
         if jetzt - datetime.fromisoformat(sperre["zuletzt"]) >= VERWAIST and not skript_laeuft():
+            if not beiseite(sperre, sid):
+                return "sperren", "Ein anderer Chat hat den Editor gerade übernommen. Nur ohne Editor vorbereiten"
             protokoll(jetzt, sid, "SPERRE ÜBERNOMMEN", f"verwaist von {sperre['chat'][:8]}", "")
-            SPERRE.unlink(missing_ok=True)
             sperre = None
         else:
             return "sperren", (f"Editor gehört Chat {sperre['chat'][:8]} seit {uhr(sperre['geholt'])} Uhr."
@@ -178,6 +220,9 @@ def editor_regel(sid, cwd, jetzt):
     try:
         schreibe_sperre(daten, neu=not eigen)
     except FileExistsError:
+        neu = lies_sperre()
+        if neu and neu.get("chat") == sid:  # paralleler Aufruf desselben Chats war schneller
+            return None
         return "sperren", "Ein anderer Chat hat den Editor gerade übernommen. Nur ohne Editor vorbereiten"
     if not eigen:
         protokoll(jetzt, sid, "SPERRE GEHOLT", "", cwd or "")
@@ -192,7 +237,8 @@ def gefahr(tool, eingabe, cwd):
         for rx, grund in IMMER_SPERREN:
             if rx.search(ohne):
                 return "sperren", grund
-        text = befehl + "\n" + (skripte(befehl, cwd) if editor_zugriff(tool, eingabe) else "")
+        # reload_packages/delete_asset wirken nur im Editor: nur bei echtem Editorzugriff prüfen (nicht bei grep, Commit-Texten)
+        text = befehl + "\n" + skripte(befehl, cwd) if editor_zugriff(tool, eingabe) else ""
         if SKRIPT_RELOAD.search(text):
             return "sperren", "kein reload_packages, lieber S7even den Editor neu starten lassen (CLAUDE.md, Editor)"
         for rx, grund in GIT_FRAGEN:
@@ -206,8 +252,12 @@ def gefahr(tool, eingabe, cwd):
             if pfad.lower().endswith((".csv", ".md", ".txt")):
                 return "sperren", "keine CSV-Dateien und Notizen in Ash/Content (CLAUDE.md, Inhalte)"
             return "fragen", "vor Ablage in Ash/Content S7even fragen (CLAUDE.md, Inhalte)"
-    elif tool == MCP + "call_tool" and "delete" in str(eingabe.get("tool_name", "")).lower():
-        return "fragen", "Assets löschen nur nach Ja von S7even"
+    elif tool == MCP + "call_tool":
+        text = json.dumps(eingabe)  # auch Code in den Argumenten prüfen
+        if SKRIPT_RELOAD.search(text):
+            return "sperren", "kein reload_packages, lieber S7even den Editor neu starten lassen (CLAUDE.md, Editor)"
+        if "delete" in str(eingabe.get("tool_name", "")).lower() or SKRIPT_LOESCHT.search(text):
+            return "fragen", "Assets löschen nur nach Ja von S7even"
     return None
 
 
