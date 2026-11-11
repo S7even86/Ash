@@ -190,6 +190,51 @@ def uhr(iso_oder_zeit):
     return t.astimezone().strftime("%H:%M")
 
 
+def play_gehoert(sperre, start):
+    """Gehört das laufende Play dem Chat mit der Sperre? Start höchstens 2 Minuten nach dessen letztem Zugriff ohne Play."""
+    ohne_play = datetime.fromisoformat(sperre["ohne_play"]) if sperre and sperre.get("ohne_play") else None
+    return bool(ohne_play and start and timedelta(0) <= start - ohne_play <= EIGENES_PLAY)
+
+
+MELDUNG = re.compile(r"^(WÜRDE )?(SPERREN|FRAGEN)$")
+
+
+def letzte_meldung():
+    """Letzte Sperre oder Rückfrage der Wache (auch Probe-Treffer) aus dem Protokoll, sonst None."""
+    try:
+        zeilen = PROTOKOLL.read_text(encoding="utf-8").splitlines()[-500:]
+    except OSError:
+        return None
+    for zeile in reversed(zeilen):
+        teile = zeile.split("\t")
+        if len(teile) >= 4 and MELDUNG.match(teile[2]):
+            zeit = datetime.strptime(teile[0], "%Y-%m-%d %H:%M:%SZ").replace(tzinfo=timezone.utc)
+            return {"zeit": zeit.isoformat(), "chat": teile[1], "was": teile[2], "grund": teile[3]}
+    return None
+
+
+def zustand(jetzt):
+    """Lesemodus für Anzeigen: ändert nichts (keine Sperre, kein Protokoll)."""
+    sperre = lies_sperre()
+    laeuft, start = play_status()
+    eigen = laeuft and play_gehoert(sperre, start)
+    return {
+        "editor": editor_laeuft(),
+        "play": {"laeuft": laeuft, "seit": start.isoformat() if laeuft and start else None,
+                 "von": ("chat" if eigen else "S7even") if laeuft else None,
+                 "chat": sperre["chat"] if eigen else None},
+        "sperre": {k: sperre.get(k) for k in ("chat", "geholt", "zuletzt")} if sperre else None,
+        "wache": {"modus": modus(), "nacht": nacht(jetzt), "letzte": letzte_meldung()},
+    }
+
+
+def zustand_json(jetzt):
+    try:
+        return json.dumps(zustand(jetzt))
+    except Exception as fehler:
+        return json.dumps({"fehler": f"{type(fehler).__name__}: {fehler}"})
+
+
 def editor_regel(sid, cwd, jetzt):
     """Play- und Sperrprüfung für einen Editorzugriff; holt oder erneuert die Sperre."""
     if sperre_kaputt():
@@ -208,8 +253,7 @@ def editor_regel(sid, cwd, jetzt):
                                " Nur ohne Editor vorbereiten (Entscheidung 0010)")
     laeuft, start = play_status()
     if laeuft:
-        ohne_play = datetime.fromisoformat(sperre["ohne_play"]) if eigen and sperre.get("ohne_play") else None
-        if not (ohne_play and start and timedelta(0) <= start - ohne_play <= EIGENES_PLAY):
+        if not (eigen and play_gehoert(sperre, start)):
             seit = uhr(start) if start else "?"
             return "sperren", (f"Play läuft seit {seit} Uhr und wurde nicht von diesem Chat gestartet."
                                " Warten, bis Play beendet ist (CLAUDE.md, Editor und Play)")
@@ -303,6 +347,9 @@ def modus():
 
 def main():
     jetzt = datetime.now(timezone.utc)
+    if "--zustand" in sys.argv:
+        print(zustand_json(jetzt))
+        return 0
     try:
         ereignis = json.loads(sys.stdin.buffer.read().decode("utf-8") or "{}")
         ergebnis = entscheide(ereignis, jetzt)

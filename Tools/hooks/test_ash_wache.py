@@ -271,6 +271,48 @@ def test_play_lang():
     assert art(bash(REMOTE, sid="A"), TAG + timedelta(minutes=1)) == "sperren"
 
 
+def test_zustand():
+    # S7even spielt, keine Sperre, kein Protokoll
+    frisch()
+    w.PROTOKOLL.unlink(missing_ok=True)
+    log_schreiben(PIE_START)
+    z = w.zustand(TAG + timedelta(minutes=1))
+    assert z["editor"] is True and z["sperre"] is None
+    assert z["play"] == {"laeuft": True, "seit": "2026-11-11T12:00:30+00:00", "von": "S7even", "chat": None}
+    assert z["wache"]["letzte"] is None and z["wache"]["nacht"] is False
+    assert not w.SPERRE.exists() and not w.PROTOKOLL.exists()   # Lesemodus ändert nichts
+    # Chat A startet Play selbst
+    frisch()
+    assert art(bash(REMOTE, sid="A"), TAG) is None
+    log_schreiben(PIE_START)
+    vorher = w.SPERRE.read_text(encoding="utf-8")
+    zeilen = w.PROTOKOLL.read_text(encoding="utf-8")
+    z = w.zustand(TAG + timedelta(minutes=1))
+    assert z["play"]["von"] == "chat" and z["play"]["chat"] == "A"
+    assert z["sperre"]["chat"] == "A" and set(z["sperre"]) == {"chat", "geholt", "zuletzt"}
+    assert w.SPERRE.read_text(encoding="utf-8") == vorher
+    assert w.PROTOKOLL.read_text(encoding="utf-8") == zeilen
+    # letzte Meldung: Sperrwechsel zählen nicht, Probe-Treffer schon
+    w.protokoll(TAG, "B", "WÜRDE SPERREN", "kein git stash (CLAUDE.md, Git)", "git stash")
+    w.protokoll(TAG + timedelta(minutes=2), "B", "SPERRE GEHOLT", "", "G:/Game")
+    letzte = w.zustand(TAG)["wache"]["letzte"]
+    assert letzte == {"zeit": "2026-11-11T12:00:00+00:00", "chat": "B", "was": "WÜRDE SPERREN",
+                      "grund": "kein git stash (CLAUDE.md, Git)"}
+    # kein Play: von und chat leer
+    log_schreiben(PIE_START, PIE_ENDE)
+    assert w.zustand(TAG)["play"] == {"laeuft": False, "seit": None, "von": None, "chat": None}
+    # Fehler wird als JSON gemeldet
+    echt = w.editor_laeuft
+    w.editor_laeuft = lambda: 1 / 0
+    assert "fehler" in json.loads(w.zustand_json(TAG))
+    w.editor_laeuft = echt
+    # Kommandozeile
+    env = dict(os.environ, ASH_WACHE_LOGDIR=str(w.LOGDIR), ASH_WACHE_SPERRE=str(w.SPERRE),
+               ASH_WACHE_PROTOKOLL=str(w.PROTOKOLL))
+    r = subprocess.run([sys.executable, "-I", str(Path(w.__file__)), "--zustand"], capture_output=True, env=env, timeout=60)
+    assert r.returncode == 0 and "wache" in json.loads(r.stdout.decode("utf-8"))
+
+
 if __name__ == "__main__":
     tests = [f for n, f in sorted(globals().items()) if n.startswith("test_")]
     for t in tests:
