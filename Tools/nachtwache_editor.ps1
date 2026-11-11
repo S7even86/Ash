@@ -30,6 +30,12 @@ if ($p.Responding) {
   Remove-Item $merk -ErrorAction SilentlyContinue
   "WACHE OK (laeuft seit " + $p.StartTime.ToString("HH:mm") + ")"; exit
 }
+# Fenster antwortet nicht, aber Ash.log schreibt noch: ein Skript läuft (Bauer im Editor), kein Hänger (12.11.)
+$log = Get-Item "H:\ASH\Saved\Logs\Ash.log" -ErrorAction SilentlyContinue
+if ($log -and ((Get-Date) - $log.LastWriteTime).TotalMinutes -lt 20) {
+  Remove-Item $merk -ErrorAction SilentlyContinue
+  "WACHE BESCHAEFTIGT (Fenster antwortet nicht, Ash.log schreibt noch)"; exit
+}
 if (-not (Test-Path $merk)) {
   Set-Content $merk (Get-Date -Format o)
   "WACHE HAENGT (erstes Mal, naechste Runde Neustart)"; exit
