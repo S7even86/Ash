@@ -84,6 +84,7 @@ HM_TEXTE = [
     ("hm.c.empty", "No friend is online.", "Kein Freund ist online."),
     ("hm.c.host_line", "Host {0} · Day {1}", "Gastgeber {0} · Tag {1}"),
     ("hm.c.title", "Join a World", "Welt beitreten"),
+    ("hm.c.no_worlds", "No open world found.", "Keine offene Welt gefunden."),
     ("hm.nw.name_desc", "Shown in your world list and to everyone who joins.", "Steht in deiner Weltliste und bei allen, die beitreten."),
     ("hm.c.row_line", "Host {0} · {1} of {2} players", "Gastgeber {0} · {1} von {2} Spielern"),
     ("hm.c.row_inv", "Invitation from {0} · {1} of {2} players", "Einladung von {0} · {1} von {2} Spielern"),

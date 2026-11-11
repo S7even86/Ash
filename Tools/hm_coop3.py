@@ -81,3 +81,51 @@ if ABSCHNITT_HM == "coop_code":
     meine.append(P_CP)
     print(TAG, "Status", kompilieren(P_CP))
     speichern()
+
+
+# ---------- Mangel 3: feste deutsche Koop-Meldungen im EventGraph auf ST_AshUI (knotengenau, ohne Tasten-Hinweis) ----------
+TEXT_PINS = {   # Knoten (Name) -> Schlüssel für den Eingang InText
+    "K2Node_CallFunction_133": "coop.searching_for_open_worlds", "K2Node_CallFunction_142": "coop.search_unavailable_steam_not_connected",
+    "K2Node_CallFunction_144": "coop.loading_friends", "K2Node_CallFunction_153": "coop.steam_not_connected_your_friends",
+    "K2Node_CallFunction_154": "coop.searching", "K2Node_CallFunction_166": "coop.no_world_found_with_this",
+    "K2Node_CallFunction_167": "coop.search_unavailable_steam_not_connected"}
+LIT_KEYS = {"Keine offene Welt gefunden. Mit R neu suchen.": "hm.c.no_worlds", "Offene Welten ohne Passwort. Volle Welten sind gedimmt.": "coop.open_worlds_without_a_password",
+            "Keine Steam-Freunde gefunden.": "coop.no_steam_friends_found", "Freunde, die Ash spielen, stehen oben. Offline gedimmt.": "coop.friends_playing_ash_are_at"}
+
+if ABSCHNITT_HM == "coop_texte":
+    import re as _re
+    kk = lambda s_: _re.sub(r"\(0x[0-9A-Fa-f]+\)", "", str(s_))
+    b = unreal.load_asset(P_CP)
+    eg = BT.get_graph(b, "EventGraph")
+    ns = BT.find_nodes(eg, "")
+    infos = BT.get_node_infos(ns)
+    for n, i in zip(ns, infos):
+        key = TEXT_PINS.get(n.get_name())
+        if key and str(i.type_id).endswith("SetText(Text)"):
+            p_ = next(p for p in i.input_pins if str(p.name) == "InText")
+            BT.set_pin_value(p_.pin_id, f'LOCTABLE("{ST_ID}", "{key}")')
+            print(TAG, n.get_name(), "->", key)
+    for n, i in zip(ns, infos):   # MakeLiteralString -> Text aus der Tabelle -> ToString(Text)
+        if str(i.type_id) != "Utilities|String|MakeLiteralString":
+            continue
+        wert = str(next(p for p in i.input_pins).value)
+        key = LIT_KEYS.get(wert)
+        if not key:
+            continue
+        ziel = [c for p in i.output_pins for c in p.connected_pins]
+        mk = BT.get_node_infos([BT.create_node(eg, "Utilities|Text|MakeTextfromStringTable(Advanced)", unreal.IntPoint(0, 3200))])[0]
+        ts = BT.get_node_infos([BT.create_node(eg, "Utilities|String|ToString(Text)", unreal.IntPoint(300, 3200))])[0]
+        mp = {str(p.name): p for p in mk.input_pins}
+        BT.set_pin_value(mp["TableId"].pin_id, ST_ID)
+        BT.set_pin_value(mp["Key"].pin_id, key)
+        mo = next(p for p in mk.output_pins)
+        BT.connect_pins(mo.pin_id, next(p for p in ts.input_pins if str(p.name) not in ("execute",)).pin_id)
+        so = next(p for p in ts.output_pins)
+        for c in ziel:
+            BT.break_pins(next(p for p in i.output_pins).pin_id, c)
+            BT.connect_pins(so.pin_id, c)
+        BT.delete_node(n)
+        print(TAG, "Literal ersetzt:", wert[:40], "->", key)
+    meine.append(P_CP)
+    print(TAG, "Status", kompilieren(P_CP))
+    speichern()
