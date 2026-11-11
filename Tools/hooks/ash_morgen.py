@@ -153,7 +153,7 @@ def uebernehmen(antworten, jetzt):
         s, e, g = b
         f = frage_aus(zeilen, s, e, g)
         if a["wahl"] == "bestaetigt":
-            antwort = "bestätigt (vorläufiger Weg)" + (f": {a['text']}" if a.get("text") else "")
+            antwort = ("bestätigt (vorläufiger Weg)" if f["vorlaeufig"] else "bestätigt") + (f": {a['text']}" if a.get("text") else "")
         else:
             antwort = f"anders: {a.get('text', '')}"
         weg.update(range(s, e))

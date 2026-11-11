@@ -85,6 +85,13 @@ def test_bericht():
     assert "fehler" in b["log"]                    # kein Ash.log: nur dieser Teil meldet fehler
 
 
+def test_ohne_vorlaeufig():
+    am.STAND.write_bytes(STAND.encode("utf-8"))
+    f = am.sammeln(JETZT)["fragen"]
+    r = am.uebernehmen([{"id": f[2]["id"], "wahl": "bestaetigt", "text": ""}], JETZT)
+    assert r[0]["antwort"] == "bestätigt"      # kein vorläufiger Weg: nur „bestätigt“
+
+
 def test_main():
     am.STAND.write_bytes(STAND.encode("utf-8"))
     env = dict(os.environ, ASH_MORGEN_REPO=str(TMP), ASH_MORGEN_STAND=str(am.STAND), ASH_MORGEN_ARCHIV=str(am.ARCHIV),

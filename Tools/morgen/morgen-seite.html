@@ -99,13 +99,15 @@ function frageZeichnen(f) {
   const karte = el('div', { class: 'frage' }, el('p', {}, f.text), f.vorlaeufig ? el('p', { class: 'weg' }, 'Vorläufig: ' + f.vorlaeufig) : null)
   if (a) {
     const was = a.wahl === 'bestaetigt' ? 'bestätigt' : a.wahl === 'anders' ? 'anders: ' + a.text : 'später'
-    const stand = a.uebernommen ? (a.hinweis ? 'nicht übernommen (' + a.hinweis + ')' : 'übernommen') : 'beantwortet, wird übernommen'
+    const stand = a.uebernommen ? (a.hinweis ? 'nicht übernommen (' + a.hinweis + ')' : 'übernommen')
+      : a.wahl === 'spaeter' ? (a.hinweis || 'bleibt offen') : 'beantwortet, wird übernommen'
     karte.append(el('p', { class: 'status ' + (a.uebernommen && !a.hinweis ? 'ok' : 'warn') }, `${was} · ${stand}`))
   }
   if (db && !(a && a.uebernommen)) {
+    // Ohne vorläufigen Weg gibt es nichts zu bestätigen: nur eine eigene Antwort oder später
     karte.append(el('div', { class: 'knoepfe' },
-      el('button', { class: 'haupt', onclick: () => antworten_(f.id, 'bestaetigt', '') }, 'Bestätigen'),
-      el('button', { onclick: () => { offen = offen === f.id ? null : f.id; zeichnen() } }, 'Anders'),
+      f.vorlaeufig ? el('button', { class: 'haupt', onclick: () => antworten_(f.id, 'bestaetigt', '') }, 'Bestätigen') : null,
+      el('button', { class: f.vorlaeufig ? '' : 'haupt', onclick: () => { offen = offen === f.id ? null : f.id; zeichnen() } }, f.vorlaeufig ? 'Anders' : 'Antworten'),
       el('button', { onclick: () => antworten_(f.id, 'spaeter', '') }, 'Später')))
     if (offen === f.id) {
       const feld = el('textarea', { id: 'antwort-' + f.id, placeholder: 'Deine Antwort …' })
