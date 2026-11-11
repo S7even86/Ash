@@ -29,6 +29,14 @@ Die neuen Menü-Seiten zeigen echte Charaktere, Welten und Sicherungen und löse
 - Hauptmenü-Umbau Aufgabe 1 bis 7 sind gebaut (Seiten vorhanden).
 - Git-Tag in `H:\ASH`: `vor-anschluss`.
 
+## Aufteilung auf die zwei Bau-Chats (damit sich niemand in die Dateien greift)
+| Wer | Dateien | Schritte dieses Plans |
+|---|---|---|
+| Speicher-Chat | `BFL_AshReise`, `BPC_AshCharakterServer`, `AC_AshCharakterClient`, `SAV_AshCharacter`, `SAV_ServerData`, `SAV_Options`, `AC_AshFigur`, Sitzungs-Anmeldung des Hosts | Aufgabe 1 ganz · Aufgabe 2 Schritt 2 · Aufgabe 3 Schritt 2 (Variable `AshWerDarf` und Start der Sitzung) und Schritt 3 (Host-Seite) · Aufgabe 5 Schritt 1 · Aufgabe 6 Schritt 1 bis 3 |
+| Menü-Chat | `BFL_AshMenuDaten`, alle `WBP_Ash…`-Seiten, `WBP_AshWorldRow`, Lager-Band, `Tools/hm_*.py` | Aufgabe 2 Schritt 1, 3, 4 · Aufgabe 3 Schritt 1, 2 (Seite schreibt die Werte), 3 (Lese-Seite), 4, 5 · Aufgabe 4 · Aufgabe 5 Schritt 2 und 3 · Aufgabe 6 Schritt 4 · Aufgabe 7 |
+
+Der Speicher-Chat liefert zuerst. Er schreibt die genauen Namen und Parameter seiner neuen Funktionen und Variablen in den Abschnitt „Schnittstelle“ am Ende dieses Plans; der Menü-Chat baut nur gegen das, was dort steht.
+
 ## Aufgaben
 
 ### Aufgabe 1: Reise-Regel an eine Stelle
@@ -90,3 +98,12 @@ Das Kapitel ist fertig, wenn S7even den Handtest gemacht hat. Bis dahin gilt „
 - Das Ersetzen des Host-Schlüssels `demo` in den Bau-Rechten (offen, Quelle von `GetPlayerID` ungelesen).
 - Das Dekorieren von Lager und Editor-Platz (macht S7even).
 - Die Trennung der Quests in Welt-Quest und persönlich.
+
+## Schnittstelle (füllt der Speicher-Chat)
+Schon gebaut (aus dem Speicher-Plan): `AC_AshCharakterClient.CharakterNeu(Name) → CharacterId`, `CharakterLaden()`, `CharakterSchreiben(PlayerData, SaveNr)`, `CharakterAnmelden()`, `AussehenSichern()`, `AussehenHolen()`, `SicherungenLesen(Welt) → Einträge`, `SicherungZurueckholen(Welt, Kürzel) → Ok`; `SAV_Options.AshCharacters` (Map Id → Name), `AshCurrentCharacter`; `SAV_ServerData.AshReiseStufe`, `AshUidZuChar`, `AshGeparktIds`, `AshSicherungen` (Map Kürzel → `Kürzel\|Unix-Zeit\|Name\|Speichernummer\|Charakter-Id`); Park-Platz `<Welt>_PARK_<Id>`.
+
+Neu aus diesem Plan (Namen und Parameter hier eintragen, sobald gebaut):
+- `BFL_AshReise.ReistMit`, `BleibtZurueck`:
+- `SAV_AshCharacter.LetzteWelt`, `Spielzeit`:
+- `SAV_ServerData.AshWerDarf` und Sitzungs-Einstellungen (Schlüsselnamen):
+- `AC_AshFigur.CharakterName`:
