@@ -203,6 +203,14 @@ def schritt(w, s):
         sek = lob[0].get_editor_property("SecondaryMenu") if lob else None
         print(f"{TAG} SecondaryMenu: {[c.get_class().get_name() for c in sek.get_all_children()] if sek else None}")
         return True
+    if op == "pods":   # Lager-Plätze mit n Testspielern belegen (LoadPod am BP_LobbyPod): n, optional namen, bereit
+        pc = unreal.load_asset("/Game/Ash/Core/BP_LobbyPod").generated_class()
+        pods = sorted(unreal.GameplayStatics.get_all_actors_of_class(w, pc), key=lambda a: a.get_name())
+        namen = s.get("namen", ["Runa", "Halvar", "Mika Langername", "Ingrid"])
+        for i, pod in enumerate(pods[:s["n"]]):
+            pod.call_method("Load Pod", (namen[i], f"T{i}", i % 2 == 0, None))
+        print(f"{TAG} pods {len(pods)} gefunden, {min(len(pods), s['n'])} belegt")
+        return True
     if op == "ende":
         st["ende"] = True
         return True
