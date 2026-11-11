@@ -147,7 +147,7 @@ if ABSCHNITT_HM == "st":
 # ---------- Aufgabe 1 Schritt 3: BFL_AshMenuDaten (Platzhalter-Daten, später Aufrufe in den Speicher-Umbau) ----------
 # Datensätze sind Zeichenketten mit „;“. Ersetzen später nur die Funktionskörper, nicht die Aufrufer.
 REC_CHAR = "Id;Name;Stufe;Stunden;LetzteWelt;Koennen;Traegt"
-REC_WELT = "Key;Name;Tag;Uhr;Zuletzt;Regel(0 Niemand,1 Freunde,2 Alle);Reise(0 nur Welt,1 Ausruestung,2 Alles);Zurueck;Sicherung"
+REC_WELT = "Key;Name;Tag;Uhr;Zuletzt;Regel(0 Niemand,1 Freunde,2 Alle);Reise(0 Alles,1 Ausruestung,2 nur Welt);Zurueck;Sicherung"
 REC_SICH = "N;Zeit;Welt;Tag;Uhr;Art(0 auto,1 benannt);Charakter;Verlust"
 CHARS = ["Runa;Runa;7;14;Ashen Vale;Melee 4 · Survival 3 · Crafting 2;Iron Sword, Hunter Bow, Leather Armor",
          "Halvar;Halvar;2;3;Greywater;Melee 1 · Survival 1;Wooden Club"]
@@ -253,7 +253,7 @@ LAGER_C = "/Game/Ash/UI/Menus/WBP_AshLager.WBP_AshLager_C"
 
 
 def reise_text(i):   # Reise-Stufe 0/1/2 -> Text aus der Tabelle
-    return (f'(Utilities|Text|MakeTextfromStringTable(Advanced) :TableId {TABLE} :Key (select (== {i} 0) "hm.travel.world" (select (== {i} 1) "hm.travel.gear" "hm.travel.all")))')
+    return (f'(Utilities|Text|MakeTextfromStringTable(Advanced) :TableId {TABLE} :Key (select (== {i} 0) "hm.travel.all" (select (== {i} 1) "hm.travel.gear" "hm.travel.world")))')
 
 
 def ganz(s):   # Zeichenkette -> ganze Zahl
@@ -329,9 +329,8 @@ W_AKTION = f"""(fn HmAktion ()
         (Class|WLobbyMenu|StartGame :self (Variables|Default|GetLobby) :Level lv)
         (Widget|RemovefromParent self)
         (else
-          (Class|BPIGameInstance|BPIGameInstanceRequestLocalSave(Message) (Game|GetGameInstance))
-          (bind w (UserInterface|CreateWidget "{LAGER_C}" (Widget|GetOwningPlayer)))
-          (UserInterface|Viewport|AddtoViewport w 20)
+          (bind c (UserInterface|CreateWidget "{MENUS}/WBP_AshCoop.WBP_AshCoop_C" (Widget|GetOwningPlayer)))
+          (Class|WBPAshCoop|HmSitzungStart :self c :Name {FELD("rec", 1)} :Reise {ganz(FELD("rec", 6))} :Wer {ganz(FELD("rec", 5))})
           (Widget|RemovefromParent self)))
       (else
         (Development|PrintString (Utilities|String|Append "Hauptmenue: Platzhalter-Welt " key))))))"""
@@ -672,3 +671,6 @@ if ABSCHNITT_HM == "var_lesen":   # Variablen eines Blueprints: <voller Pfad>
 exec(open("G:/Game/Tools/hm_neuewelt.py", encoding="utf-8").read())   # Aufgabe 4: New World
 
 exec(open("G:/Game/Tools/hm_backups.py", encoding="utf-8").read())   # Aufgabe 5: Backups
+
+
+exec(open("G:/Game/Tools/hm_coop.py", encoding="utf-8").read())   # Aufgabe 6: Join Co-op

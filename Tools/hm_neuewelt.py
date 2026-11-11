@@ -2,7 +2,7 @@
 # Wird von hm_menue.py per exec geladen (teilt dessen Globals). Abschnitte: neuewelt_designer | neuewelt_erkunden | neuewelt_logik
 P_NW = f"{MENUS}/WBP_AshNewWorld"
 VN = "Variables|WBP_AshNewWorld|Get"
-REISE_K = ["hm.travel.world", "hm.travel.gear", "hm.travel.all"]
+REISE_K = ["hm.travel.all", "hm.travel.gear", "hm.travel.world"]   # Stufe wie im Speicher-Umbau: 0 alles reist, 1 Ausrüstung und Können, 2 nur Welt-Charaktere (korrigiert 11.11.)
 WER_K = ["hm.who.nobody", "hm.who.friends", "hm.who.everyone"]
 
 

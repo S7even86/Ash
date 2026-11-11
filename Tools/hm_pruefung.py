@@ -118,4 +118,33 @@ if FALL == "backups":
         pruef(f"Bild {n}", os.path.exists(f"H:/ASH/Saved/qa/hm/{n}.png"))
 
 
+if FALL == "coop":
+    import os
+    z = play_zeilen()
+    voll = chr(10).join(z)
+    P = "/Game/Ash/UI/Menus/WBP_AshCoop"
+    unreal.load_asset(P)
+    pruef("Seite Join Co-op öffnet", "SecondaryMenu: ['WBP_AshCoop_C']" in voll)
+    ohne = []
+    for n in baum_namen(P):
+        if n.endswith("Taste") or n in ("ReiterQ", "ReiterE"):
+            w = unreal.find_object(None, f"{P}.WBP_AshCoop:WidgetTree.{n}")
+            if w is not None and "COLLAPSED" not in str(w.get_editor_property("visibility")).upper():
+                ohne.append(n)
+    pruef("kein Tasten-Kästchen sichtbar", not ohne, str(ohne))
+    pruef("Regel je Zeile im rechten Fenster: Ausrüstung / Alles", "JW1 = Gear and skills" in voll and "JW1 = Everything" in voll)
+    pruef("Ausrüstung: Mitbringen, Bleibt, Knopf nennt den Charakter", all(t in voll for t in ("JW2 = Your gear, level and skills", "JW3Label = Stays in Ashen Vale", "JW3 = 20 Wood, 6 Bread", "KnopfStartText = Join as Runa")))
+    warn = "20 Wood, 6 Bread will not come with you. They stay in Ashen Vale. Store them in a chest first if you want them safe."
+    pruef("Warnung: rechts als Zusatzinfo und als Rückfrage mit demselben Text", f"JWarn = {warn}" in voll and f"FrageText = {warn}" in voll and "vis Rueckfrage = <SlateVisibility.VISIBLE: 0>" in voll)
+    pruef("Back in der Rückfrage schließt ohne Beitritt, Join anyway tritt bei", any("Test-Beitritt zu Kaldur's Reach" in x for x in _log_ab_start()) and voll.count("vis Rueckfrage = <SlateVisibility.COLLAPSED: 1>") >= 3)
+    pruef("strenge Regel: Ersatz-Satz, bei Stufe der Welt-Charakter, kein Dialog", "JSatz = You start with a new character in this world." in voll and "JSatz = Your character in this world: Level 3" in voll and "vis JW2Zeile = <SlateVisibility.COLLAPSED: 1>" in voll)
+    pruef("Alles reist: nichts bleibt zurück, keine Warnung", "JW3 = Nothing stays behind" in voll and "vis JWarn = <SlateVisibility.COLLAPSED: 1>" in voll)
+    pruef("Einladung zeigt den Absender", "JZeile = Invitation from Lena · 3 of 4 players" in voll)
+    pruef("leere Liste: Satz zur Auswahl steht da", "JLeer = Pick a world on the left" in voll and "vis JLeer = <SlateVisibility.HIT_TEST_INVISIBLE: 3>" in voll)
+    pruef("langer Name bleibt im Fenster (Zeile und Detail gesetzt)", "JName = Averyveryverylongworldname Thirty Chars" in voll)
+    pruef("kein Blueprint-Laufzeitfehler", not [x for x in z if "Blueprint Runtime Error" in x], str([x for x in z if "Blueprint Runtime Error" in x][:2]))
+    for n in ("coop_1920", "coop_gear_1920", "coop_frage_1920", "coop_welt_1920", "coop_alles_1920", "coop_lang_1280", "coop_leer_1920"):
+        pruef(f"Bild {n}", os.path.exists(f"H:/ASH/Saved/qa/hm/{n}.png"))
+
+
 print(TAG, "Fall", FALL, "ERGEBNIS", sum(ergebnis), "von", len(ergebnis))

@@ -83,6 +83,13 @@ HM_TEXTE = [
     ("hm.c.more", "and {0} more", "und {0} weitere"),
     ("hm.c.empty", "No friend is online.", "Kein Freund ist online."),
     ("hm.c.host_line", "Host {0} · Day {1}", "Gastgeber {0} · Tag {1}"),
+    ("hm.c.title", "Join a World", "Welt beitreten"),
+    ("hm.c.row_line", "Host {0} · {1} of {2} players", "Gastgeber {0} · {1} von {2} Spielern"),
+    ("hm.c.row_inv", "Invitation from {0} · {1} of {2} players", "Einladung von {0} · {1} von {2} Spielern"),
+    ("hm.c.pick", "Pick a world on the left to see what comes with you.", "Wähle links eine Welt, dann siehst du, was mitkommt."),
+    ("hm.c.stays_none", "Nothing stays behind", "Nichts bleibt zurück"),
+    ("hm.c.stays_label", "Stays behind", "Bleibt zurück"),
+    ("hm.c.bring_none", "Nothing", "Nichts"),
     # Characters
     ("hm.ch.one", "Character", "Charakter"),
     ("hm.ch.new", "New Character", "Neuer Charakter"),

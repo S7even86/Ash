@@ -1,0 +1,83 @@
+# Aufgabe 6, Teil 3: Korrekturen nach der Bildprüfung und Host-Seite (Reise-Regel in der Sitzung). Von hm_coop.py per exec geladen.
+# Abschnitte: coop_korr | coop_host
+if ABSCHNITT_HM == "coop_korr":
+    bp = P_CP
+    for n in ("TafelWelten", "TafelFreunde", "TafelCode"):   # Listen füllen die Breite des Rahmens (waren links ausgerichtet, Zeilen nur 80 % breit)
+        w_(bp, n).slot.set_editor_property("horizontal_alignment", unreal.HorizontalAlignment.H_ALIGN_FILL)
+    w_(bp, "JName").set_editor_property("wrapping_policy", unreal.TextWrappingPolicy.ALLOW_PER_CHARACTER_WRAPPING)   # ein langes Wort ohne Leerzeichen bricht um
+    text(w_(bp, "KnopfEinladenText"), "", hfont(G_KNOPF), lin(G_KNOPF[4]), upper=True)   # „Join anyway“: heller Text (der alte Knopf ist nicht golden)
+    w_(bp, "KnopfEinladenText").set_editor_property("text", st("hm.c.anyway"))
+    meine.append(bp)
+    print(TAG, "Seite", kompilieren(bp))
+    speichern()
+
+
+# ---------- Host: Reise-Regel und „Wer darf beitreten“ in die Sitzung (Worlds -> Enter -> Lager) ----------
+# Der Sitzungs-Code liegt in WBP_AshCoop (LagerAuf, SitzungAendern). Worlds ruft HmSitzungStart; LagerAuf nimmt die Regel (AshReise) als Sitzungs-Eigenschaft auf.
+CP_START = """(fn HmSitzungStart (Name Reise Wer)
+  ; Host startet eine offene Welt: Name, Reise-Regel und Wer-darf in die Sitzung, danach das Lager (LagerAuf)
+  (Variables|Default|SetHmReise Reise)
+  (Variables|Default|SetHmWer Wer)
+  (Widget|SetText(TextBox) (Variables|WBP_AshCoop|GetWeltname) (Utilities|Text|ToText(String) Name))
+  (CallFunction|LagerAuf))"""
+_REISE_ZEILE = '(Utilities|Array|Add (Variables|Default|GetExtra) (Online|AdvancedSessions|SessionInfo|Literals|MakeLiteralSessionPropertyString "AshReise" (Utilities|String|ToString(Integer) (Variables|Default|GetHmReise))))'
+_PW_ZEILE = '(Utilities|Array|Add (Variables|Default|GetExtra) (Online|AdvancedSessions|SessionInfo|Literals|MakeLiteralSessionPropertyString "AshPasswort" pw))'
+CP_LAGER = (C_LAGER.replace(_PW_ZEILE, _PW_ZEILE + chr(10) + "  " + _REISE_ZEILE)
+            .replace("(Variables|Default|SetFreundeNur (and ff (== fr 1)))", "(Variables|Default|SetFreundeNur (== (Variables|Default|GetHmWer) 1))"))
+assert _REISE_ZEILE in CP_LAGER and "GetHmWer" in CP_LAGER, "C_LAGER passt nicht mehr"
+
+if ABSCHNITT_HM == "coop_host":
+    b = unreal.load_asset(P_CP)
+    bt_dsl.ensure_vars(b, [("HmReise", "int", {}), ("HmWer", "int", {})])
+    bt_dsl.ensure_fn(b, "HmSitzungStart", [("Name", "string"), ("Reise", "int"), ("Wer", "int")])
+    BT.compile_blueprint(b, True)
+    bt_dsl.write_fn(b, "HmSitzungStart", [("Name", "string"), ("Reise", "int"), ("Wer", "int")], CP_START, muss=("LagerAuf",))
+    dsl = bt_dsl.write_fn(b, "LagerAuf", [], CP_LAGER, muss=("AshReise", "GetHmWer", "AshCode", "SitzungAendern", "WBP_AshLager"))
+    meine.append(P_CP)
+    print(TAG, "Coop", kompilieren(P_CP))
+    bw = unreal.load_asset(P_WORLDS)
+    bt_dsl.write_fn(bw, "HmAktion", [], W_AKTION, muss=("HmSitzungStart", "CreateModifySave"))
+    meine.append(P_WORLDS)
+    print(TAG, "Worlds", kompilieren(P_WORLDS))
+    speichern()
+
+
+# ---------- Code-Beitritt läuft über dieselbe Warnung ----------
+# CodeSuchen (EventGraph) rief JoinToSession direkt. Der Aufruf wird durch HmCodeGefunden(Sitzung) ersetzt: eine Zeile für die gefundene Sitzung anlegen,
+# rechts auswählen; beigetreten wird mit dem Hauptknopf (und bei Bedarf nach der Rückfrage).
+CP_CODE = f"""(fn HmCodeGefunden (Sitzung)
+  (bind row (UserInterface|CreateWidget "{WRC}" (Widget|GetOwningPlayer)))
+  (Class|WBPAshWorldRow|Setzen :self row :Neu Sitzung)
+  (Widget|Panel|AddChild ({VCP}Welten) row)
+  (Variables|Default|SetHmRec (Class|WBPAshWorldRow|GetRec :self row))
+  (CallFunction|HmZustaende))"""
+
+if ABSCHNITT_HM == "coop_code":
+    b = unreal.load_asset(P_CP)
+    sess = unreal.find_object(None, "/Script/OnlineSubsystemUtils.BlueprintSessionResult")
+    assert sess is not None, "BlueprintSessionResult nicht gefunden"
+    bt_dsl.ensure_fn(b, "HmCodeGefunden", [("Sitzung", sess)])
+    BT.compile_blueprint(b, True)
+    print(bt_dsl.write_fn(b, "HmCodeGefunden", [("Sitzung", sess)], CP_CODE, muss=("Setzen",))[:200])
+    eg = BT.get_graph(b, "EventGraph")
+    alt = _knoten(eg, "|JointoSession")
+    if not alt:
+        print(TAG, "JoinToSession-Aufruf nicht mehr da (schon umgehängt?)")
+    for n, info in alt:
+        pins = {str(p.name): p for p in info.input_pins}
+        neuk = BT.get_node_infos([BT.create_node(eg, "CallFunction|HmCodeGefunden", unreal.IntPoint(0, 2400))])[0]
+        nein = {str(p.name): p for p in neuk.input_pins}
+        for alt_name, neu_name in (("execute", "execute"), ("Session to Join", "Sitzung")):
+            for c in list(pins[alt_name].connected_pins):
+                BT.break_pins(c, pins[alt_name].pin_id)
+                BT.connect_pins(c, nein[neu_name].pin_id)
+        # der alte Aufruf und sein Lobby-Bauteil-Knoten (nur dafür da) fallen weg
+        selfq = [str(c) for c in pins["self"].connected_pins]
+        BT.delete_node(n)
+        for m, mi in _knoten(eg, "|GetLobbyComponent"):
+            if any(str(p.pin_id) in selfq or str(p.pin_id).split("(0x")[0] in [q.split("(0x")[0] for q in selfq] for p in mi.output_pins):
+                BT.delete_node(m)
+        print(TAG, "JoinToSession ersetzt durch HmCodeGefunden")
+    meine.append(P_CP)
+    print(TAG, "Status", kompilieren(P_CP))
+    speichern()

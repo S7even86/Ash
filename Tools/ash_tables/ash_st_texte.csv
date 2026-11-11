@@ -2605,3 +2605,10 @@ speicher.char_duplicate,This character is already in this world.,Dieser Charakte
 speicher.pack_full,Your pack was full. The rest lies in a bag at your feet.,Dein Rucksack war voll. Der Rest liegt in einem Beutel zu deinen Füßen.
 pause.backup,Create backup,Sicherung anlegen
 pause.backup_saved,saved · {0},gesichert · {0}
+hm.c.title,Join a World,Welt beitreten
+hm.c.row_line,Host {0} · {1} of {2} players,Gastgeber {0} · {1} von {2} Spielern
+hm.c.row_inv,Invitation from {0} · {1} of {2} players,Einladung von {0} · {1} von {2} Spielern
+hm.c.pick,Pick a world on the left to see what comes with you.,"Wähle links eine Welt, dann siehst du, was mitkommt."
+hm.c.stays_none,Nothing stays behind,Nichts bleibt zurück
+hm.c.stays_label,Stays behind,Bleibt zurück
+hm.c.bring_none,Nothing,Nichts
