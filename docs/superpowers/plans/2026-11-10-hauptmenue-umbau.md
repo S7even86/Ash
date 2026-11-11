@@ -142,6 +142,15 @@ Das Hauptmenü bekommt die Struktur Continue · Worlds · Join Co-op · Characte
 - [ ] **Prüfung:** `hm_pruefung.py start`: Ohne Charakter-Datei öffnet Worlds das Aussehen-Fenster, nach Done ist Worlds offen. Solo-Welt: nach Enter läuft das Spiel, das Lager-Widget war nie sichtbar. Von jeder der sieben Seiten führt Esc in höchstens drei Schritten ins Hauptmenü, nie auf einen leeren Bildschirm.
 - [ ] **Commit:** `H:\ASH` „Hauptmenü 9: erster Start, Lager-Regel, Zurück“.
 
+### Aufgabe 9a: Lager-Szene (S7even 11.11.)
+- [ ] **Schritt 1:** Bestand lesen: Karte `L_AshLobby`, Plätze der `BP_LobbyPod`, Feuer, Licht, Kamera. Vorher-Bild bei 1920.
+- [ ] **Schritt 2:** Kulisse: ein Haus aus House-Forge-Teilen im Hintergrund, ein paar Bäume, die Feuerstelle im Vordergrund. Dieselben Teile und derselbe Stil wie auf der Editor-Karte aus Aufgabe 8, damit beide Szenen zusammenpassen. Nur Teile mit Quelle im Projekt (House Forge unter `/Game/Ash/Buildings/`), Herkunft steht schon in `docs/reference/lager-lizenzen.md`.
+- [ ] **Schritt 3:** Die vier Figuren-Plätze im Halbkreis um das Feuer, zur Kamera offen, alle Figuren zum Feuer gedreht. Namen und Schilder („ready“) bleiben über den Köpfen lesbar und überdecken sich nicht.
+- [ ] **Schritt 4:** Tageslicht statt Abendstimmung. Das Feuer brennt weiter, wirkt aber nur noch als Farbtupfer. Belichtung so, dass Gesichter und Kleidung klar zu sehen sind (kein Gegenlicht auf die Figuren).
+- [ ] **Schritt 5:** Kamera so, dass das Band links (620 breit) keine Figur verdeckt.
+- [ ] **Prüfung:** `hm_pruefung.py lager`: Bilder mit einem, zwei und vier Spielern bei 1280 und 1920. Keine Figur liegt hinter dem Band, kein Schild überdeckt ein anderes, alle Figuren stehen auf dem Boden (Füße nicht in der Luft, nicht im Feuer). Nahbild von vorn je Figur.
+- [ ] **Commit:** `H:\ASH` „Hauptmenü 9a: Lager-Szene mit Haus, Halbkreis und Tageslicht“.
+
 ### Aufgabe 10: Gebaute Menüs nachziehen, Handtest
 - [ ] **Schritt 1:** Größen-Regel auf die schon gebauten Menüs: Lager-Band (Unterzeile „not ready yet“, Kopfzeile), Pausenmenü, Einstellungen (Erklärtext rechts), Rückfragen. Je Menü ein Bild vorher und nachher.
 - [ ] **Schritt 2:** `Tools/ash_fenster_pruefung.py` laufen lassen: weiter 52 von 52.
@@ -157,6 +166,5 @@ Das Hauptmenü bekommt die Struktur Continue · Worlds · Join Co-op · Characte
 
 ## Was dieser Plan nicht baut
 - Die Speicher-Logik selbst ([Plan Speicher-Umbau](2026-11-10-speicher-umbau.md)).
-- Das Lager „schön machen“: wartet auf S7evens Antwort, was gemeint ist.
 - Die Frau als Figur, Barbier im Spiel.
 - Controller-Bedienung über das hinaus, was die gebauten Menüs heute können.

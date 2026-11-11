@@ -90,7 +90,7 @@ Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage 
 
 - **10.11. nachts, Prüf-Chat (Hauptmenü und Speicher-Umbau), je mit vorläufigem Weg; Einzelheiten im [Entwurf Hauptmenü](superpowers/specs/2026-11-10-hauptmenue-ablauf-design.md):**
   1. Welche Kulisse hat die eigene Karte für den Charakter-Editor? **Beantwortet S7even 11.11.:** Feuerstelle, kleines Haus aus dem House-Forge-Paket, ein paar Bäume, etwas Kulisse.
-  2. Lager „kann man schön machen“: Was genau (Kulisse, Licht, Aufstellung, Feuer)? Vorläufig: nichts geändert, wartet auf die Antwort.
+  2. Lager „kann man schön machen“: Was genau? **Beantwortet S7even 11.11.:** Kulisse, Figuren im Halbkreis, Tageslicht, ein Haus aus dem House-Forge-Paket (Plan Hauptmenü, Aufgabe 9a).
   3. Bekommt jeder Charakter einen frei wählbaren Namen? Vorläufig: ja, vorbelegt mit dem Steam-Namen.
   4. Delete in Characters anbieten? Vorläufig: ja, mit Rückfrage; die Datei wird nicht gelöscht, sondern als `CHAR_<Id>_DELETED` beiseitegelegt.
   5. Reise-Regel einer Welt später änderbar? Vorläufig: nein, fest nach dem Anlegen; „Who may join“ bleibt änderbar.
