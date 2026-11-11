@@ -545,3 +545,53 @@ if ABSCHNITT_HM == "dsl_pruefen":   # Fremd-Klassenaufrufe in den eigenen Graphe
                     if not erlaubt:
                         print(TAG, "VERDACHT", bn, gn, m.group(0))
         print(TAG, "geprüft", bn)
+
+
+# =====================================================================================================================
+# Korrekturen 11.11. (Prüfung der Bilder band_1920 / worlds_1920): Continue hell bei Stand, Zeilenrand nicht gewählt
+# =====================================================================================================================
+M_HMINFO2 = f"""(fn HmInfo ()
+  ; Unterzeile von Continue aus den Menü-Daten. Leer = kein Stand: Eintrag grau, Satz sagt das. Sonst hell und beim ersten Öffnen gewählt.
+  (bind z (Class|BFLAshMenuDaten|ContinueZeile))
+  (if (Utilities|String|IsEmpty z)
+    (Variables|Default|SetHatStand false)
+    (Variables|Default|SetOffline false)
+    (if (== (Variables|Default|GetAuswahl) 0)
+      (Variables|Default|SetAuswahl 1))
+    (Class|WBPAshMenuItem|ZusatzSetzen :self ({VM}E0) :Neu {FMT("hm.continue_none")})
+    (else
+      (if (not (Variables|Default|GetHatStand))
+        (Variables|Default|SetHatStand true)
+        (Variables|Default|SetAuswahl 0))
+      (Variables|Default|SetOffline (not (Utilities|String|EqualExactly(String) {FELD("z", 4)} "")))
+      (if (Variables|Default|GetOffline)
+        (Class|WBPAshMenuItem|ZusatzSetzen :self ({VM}E0) :Neu {FMT("hm.offline", FELD("z", 4))})
+        (else
+          (Class|WBPAshMenuItem|ZusatzSetzen :self ({VM}E0) :Neu {FMT("hm.continue_sub", FELD("z", 0), FELD("z", 1), FELD("z", 2), FELD("z", 3))}))))))"""
+
+if ABSCHNITT_HM == "korr_band":
+    b = unreal.load_asset(P_MAIN)
+    bt_dsl.write_fn(b, "HmInfo", [], M_HMINFO2, muss=("ZusatzSetzen",))
+    meine.append(P_MAIN)
+    print(TAG, "Main", kompilieren(P_MAIN))
+    speichern()
+
+if ABSCHNITT_HM == "korr_zeile":   # nicht gewählte Zeile: dünner heller Rand (weiß 8 %), gewählt bleibt Goldrand
+    for bp_ in (P_SROW,):
+        n = w_(bp_, "GrundNormal")
+        image(n, brush(draw="ROUNDED_BOX", tint=lin("#121216", 0.5), outline=(1, lin("#FFFFFF", 0.08))))
+        meine.append(bp_)
+        print(TAG, bp_, kompilieren(bp_))
+    speichern()
+
+if ABSCHNITT_HM == "korr_zeile2":   # Goldrand nur bei gewählter Zeile (eingeklappt, wenn nicht gewählt); Rand der Normal-Zeile weiß 8 %
+    b = unreal.load_asset(P_SROW)
+    image(w_(P_SROW, "GrundNormal"), brush(draw="ROUNDED_BOX", tint=lin("#121216", 0.5), outline=(1, lin("#FFFFFF", 0.08))))
+    bt_dsl.write_fn(b, "HmZustand", [("Wahl", "bool")], row_zustand_code().replace("(Variables|Default|GetGrundWahlRef)", "(Variables|WBP_AshSaveRow|GetGrundWahl)"))
+    eg = BT.get_graph(b, "EventGraph")
+    leeren(eg)
+    schreiben(eg, row_tick_code("WBP_AshSaveRow"))
+    vis(w_(P_SROW, "GrundWahl"), "COLLAPSED")
+    meine.append(P_SROW)
+    print(TAG, kompilieren(P_SROW))
+    speichern()

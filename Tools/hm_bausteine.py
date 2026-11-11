@@ -99,19 +99,34 @@ def zeilen_widget(bp, marke=True):
     return unreal.load_asset(bp)
 
 
+def row_zustand_code():
+    """HmZustand: Gewählt setzen; der Goldrand (GrundWahl) ist sonst eingeklappt, weil ein Rundkasten-Rand die Deckkraft 0 nicht mitmacht."""
+    return """(fn HmZustand (Wahl)
+  (Variables|Default|SetGewaehlt Wahl)
+  (if Wahl
+    (Widget|SetVisibility (Variables|Default|GetGrundWahlRef) "HitTestInvisible")))"""
+
+
+def row_tick_code(cls):
+    return f"""(event UserInterface|EventTick (MyGeometry InDeltaTime)
+  (bind ziel (select (Variables|Default|GetGewaehlt) 1.0 0.0))
+  (if (!= (Variables|Default|GetAlpha) ziel)
+    (Variables|Default|SetAlpha (Math|Interpolation|FInterptoConstant (Variables|Default|GetAlpha) ziel InDeltaTime 6.666667))
+    (Widget|SetRenderOpacity (Variables|{cls}|GetGrundWahl) (Variables|Default|GetAlpha))
+    (if (<= (Variables|Default|GetAlpha) 0.0)
+      (Widget|SetVisibility (Variables|{cls}|GetGrundWahl) "Collapsed"))))"""
+
+
 def zeilen_logik(bp, setzen_code):
     """Zustand + Setzen(NeuRec) + Tick-Übergang; setzen_code = DSL-Text der Funktion Setzen."""
     cls = bp.rsplit("/", 1)[1]
     b = unreal.load_asset(bp)
-    bt_dsl.write_fn(b, "HmZustand", [("Wahl", "bool")], "(fn HmZustand (Wahl)\n  (Variables|Default|SetGewaehlt Wahl))")
+    bt_dsl.write_fn(b, "HmZustand", [("Wahl", "bool")], row_zustand_code().replace("(Variables|Default|GetGrundWahlRef)", f"(Variables|{cls}|GetGrundWahl)"))
     bt_dsl.write_fn(b, "HmSetzen", [("NeuRec", "string")], setzen_code)
     eg = BT.get_graph(b, "EventGraph")
     leeren(eg)
-    schreiben(eg, f"""(event UserInterface|EventTick (MyGeometry InDeltaTime)
-  (bind ziel (select (Variables|Default|GetGewaehlt) 1.0 0.0))
-  (if (!= (Variables|Default|GetAlpha) ziel)
-    (Variables|Default|SetAlpha (Math|Interpolation|FInterptoConstant (Variables|Default|GetAlpha) ziel InDeltaTime 6.666667))
-    (Widget|SetRenderOpacity (Variables|{cls}|GetGrundWahl) (Variables|Default|GetAlpha))))""")
+    schreiben(eg, row_tick_code(cls))
+    vis(w_(bp, "GrundWahl"), "COLLAPSED")
     meine.append(bp)
     return kompilieren(bp)
 

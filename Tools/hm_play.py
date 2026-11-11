@@ -10,6 +10,7 @@
 #   {"op": "var", "cls": "...", "name": "Auswahl"}               Eigenschaft ausgeben
 #   {"op": "rect", "cls": "...", "felder": ["ListeRahmen", "DetailRahmen"]}   Bildschirmlage der Widgets (ScreenRect) ausgeben
 #   {"op": "klassen", "cls": "<Hauptmenü-Schnittstelle>"}        Klassen der Widgets im Sekundärmenü des Lobby-Menüs ausgeben
+#   {"op": "vis", "cls": "...", "name": "Rueckfrage"}        Sichtbarkeit eines Widgets der Seite ausgeben
 #   {"op": "ende"}                                               Play beenden (wird sonst am Planende angehängt)
 # Aufruf: Tools/hm_play.sh (sichert die Spielstände, legt ash_pie.lock an, ruft dies über ue_remote auf, räumt auf).
 import json
@@ -107,6 +108,15 @@ def schritt(w, s):
             return True
         ws[0].call_method("HmTest", args=("~".join(s["werte"]),))
         print(f"{TAG} Datensätze gesetzt: {len(s['werte'])}")
+        return True
+    if op == "vis":   # Sichtbarkeit eines benannten Widgets der Seite ausgeben
+        ws = widgets(w, klasse(s["cls"]))
+        print(f"{TAG} vis {s['name']} = {ws[0].get_editor_property(s['name']).get_editor_property('visibility') if ws else None}")
+        return True
+    if op == "zeilen":   # je Zeile der Liste: Alpha, Gewaehlt, Deckkraft von GrundWahl
+        ws = widgets(w, klasse(s["cls"]))
+        for k in (ws[0].get_editor_property("Liste").get_all_children() if ws else []):
+            print(f"{TAG} zeile Alpha={k.get_editor_property('Alpha')} Gewaehlt={k.get_editor_property('Gewaehlt')} Wahl-Deckkraft={k.get_editor_property('GrundWahl').get_editor_property('render_opacity')}")
         return True
     if op in ("text", "var", "rect"):
         ws = widgets(w, klasse(s["cls"]))
