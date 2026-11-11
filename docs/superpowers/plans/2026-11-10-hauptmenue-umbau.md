@@ -64,11 +64,11 @@ Das Hauptmenü bekommt die Struktur Continue · Worlds · Join Co-op · Characte
 ## Aufgaben
 
 ### Aufgabe 1: Basis
-- [ ] **Schritt 1:** `Tools/hm_menue.py` anlegen: Kopf wie `u5_u6_05_fenster.py` (`sys.argv` umlegen, `exec` von `u4b_menue.py`), darunter die Größen-Konstanten aus „Feste Vorgaben“ und die Helfer `st(key)` und `mitte169(bp)` (SizeBox plus Overlay nach `u4a_a3_u10.py` `einst_fix`).
-- [ ] **Schritt 2:** Texte sammeln: alle englischen und deutschen Texte der Bild-Seite als Schlüssel `hm.*` in `ash_st_texte.csv` eintragen (Band-Einträge, Fenstertitel, Knöpfe, Wertzeilen-Labels, Leer-Sätze, Rückfragen). Einspielen, Zeilenzahl vorher und nachher vergleichen.
-- [ ] **Schritt 3:** `BFL_AshMenuDaten` mit Platzhalter-Daten anlegen: zwei Charaktere, zwei Welten, vier Sicherungen, wie auf der Bild-Seite.
-- [ ] **Prüfung:** `hm_pruefung.py basis`: Alle `hm.*`-Schlüssel sind in `ST_AshUI`, keine alte Zeile fehlt, `BFL_AshMenuDaten.Welten()` liefert zwei Einträge.
-- [ ] **Commit:** `H:\ASH` und `G:\Game` „Hauptmenü 1: Bau-Skript, Texte, Menü-Daten“.
+- [x] **Schritt 1:** `Tools/hm_menue.py` anlegen: Kopf wie `u5_u6_05_fenster.py` (`sys.argv` umlegen, `exec` von `u4b_menue.py`), darunter die Größen-Konstanten aus „Feste Vorgaben“ und die Helfer `st(key)` und `mitte169(bp)` (SizeBox plus Overlay nach `u4a_a3_u10.py` `einst_fix`). (Texte in `Tools/hm_texte.py`, Bau-Skript `Tools/hm_menue.py`, Aufruf mit Wiederholung über `Tools/hm_ue.sh`.)
+- [x] **Schritt 2:** Texte sammeln: alle englischen und deutschen Texte der Bild-Seite als Schlüssel `hm.*` in `ash_st_texte.csv` eintragen (Band-Einträge, Fenstertitel, Knöpfe, Wertzeilen-Labels, Leer-Sätze, Rückfragen). Einspielen, Zeilenzahl vorher und nachher vergleichen.
+- [x] **Schritt 3:** `BFL_AshMenuDaten` mit Platzhalter-Daten anlegen: zwei Charaktere, zwei Welten, vier Sicherungen, wie auf der Bild-Seite. Datensätze sind Zeichenketten (Felder mit `;`, Datensätze mit `~`), weil die DSL Rückgabe-Listen nicht schreibt.
+- [x] **Prüfung:** `hm_pruefung.py basis`: Alle `hm.*`-Schlüssel sind in `ST_AshUI`, keine alte Zeile fehlt, `BFL_AshMenuDaten.Welten()` liefert zwei Einträge. Beleg 11.11.: `hm_pruefung.py basis` 9 von 9; ST_AshUI 2413 → 2504 Einträge (+91 `hm.*`, CSV = Tabelle).
+- [x] **Commit:** `H:\ASH` und `G:\Game` „Hauptmenü 1: Bau-Skript, Texte, Menü-Daten“.
 
 ### Aufgabe 2: Worlds (aus der Spielstände-Seite)
 - [ ] **Schritt 1:** `WBP_AshSaveWindow` nach `WBP_AshWorlds` duplizieren, `WBP_AshSaveRow` bleibt die Zeile. Das Original bleibt unverändert, bis Aufgabe 3 das Band umstellt.
