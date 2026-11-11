@@ -3,6 +3,13 @@
 Stand 10.11.2026, abends. Plan: [Speicher-Umbau](../superpowers/plans/2026-11-10-speicher-umbau.md). Entwurf: [Charakter und Welt getrennt speichern](../superpowers/specs/2026-11-10-charakter-welt-trennung-design.md).
 
 
+## Nachtrag 11.11. später Nachmittag (dritter Bau-Chat): Aufgabe 5 fertig
+- **Aufgabe 5:** gebaut und geprüft, H:\ASH `01a3438`, Einzelheiten im Plan („Aufgabe 5 gebaut und geprüft“). Wichtigster Fund: `AC_AshCharakterClient` replizierte nicht („Component Replicates“ aus), jetzt an.
+- **Nächste Aufgabe: 6.** Schritt 1 ist ein Haltepunkt: reisende Arten lesen, als Abschnitt „Reisende Arten“ in den Plan, S7even zeigen, erst dann weiterbauen.
+- **Neue Hilfsmittel:** `einhaengen.mjs` (Aufruf einer `BPC_AshCharakterServer`-Funktion zwischen zwei exec-Pins), `rueckweg.py` (Modus 1 = Rückweg, 2 = Absturz-Fall nach Zurücklegen der `.nr1`-Kopien), `save_aufg5.py`, `stop_takt.py` (entfernt hängende Tick-Rückrufe über `gc`, beendet Play).
+- **Fallen:** (1) SaveGame-Map-Variablen sind aus Python nicht setzbar, Einträge über `gm.call_method("BPI_ServerSaveSystem_SetPlayerSave", …)`. (2) Ein Fehler im Tick-Rückruf wiederholt sich jeden Frame; Prüfskripte mit try/except und Abmelden. (3) Gast-Kennung im Editor-Play wechselt je Lauf.
+- **Löschliste neu:** `SaveGames_probe_lauf17` bis `lauf20`.
+
 ## Nachtrag 11.11. nachmittags (Folge-Bau-Chat): Aufgabe 3 sauber, Aufgabe 4 fertig
 - **Aufgabe 3:** Fehler behoben (`FremdBelegt`, H:\ASH `25bcc69`), Prüfung `parken_cases2.py` 21 von 21 OK. **Aufgabe 4:** gebaut und im Zwei-Spieler-Play geprüft, H:\ASH `937002a`, Einzelheiten im Plan („Aufgabe 4 gebaut und geprüft“). Plan/STAND committet (G:\Game `8d38db103`).
 - **Nächste Aufgabe: 5 (Rückweg).** Hilfsmittel: `Tools/speicher_umbau/mcp_call.mjs` (Kopie, das Original liegt im Archiv), `dsl_write.sh <Funktion> <dsl>` (BPC_AshCharakterServer), `gatebau.mjs`/`gatewire.mjs`/`pins.mjs` (Knoten anlegen, verdrahten, Pins ansehen), `beitritt_setup.sh verschieden|gleich`, `beitritt.py`, `beitritt_ende.sh <Name>` (Zwei-Spieler-Lauf mit Test-Charakter-Dateien, Schalter wird nur im Speicher auf an gesetzt und danach zurück, Spielstände beiseite und zurück), `save_aufg4.py` (speichert alle vier Pakete).
