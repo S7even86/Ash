@@ -195,3 +195,17 @@ if ABSCHNITT_HM == "coop_zurueck":
     meine.append(P_CP)
     print(TAG, "Status", kompilieren(P_CP))
     speichern()
+
+
+# ---------- Anschluss 3 Schritt 3 (Lese-Seite): die Zeile liest die Reise-Regel aus der Sitzungs-Einstellung AshStufe (Speicher-Chat), sonst AshReise (eigene) ----------
+_ALT_REISE = '(bind reise (CallFunction|EigenschaftW :Sitzung Neu :Schluessel "AshReise"))'
+ROW_SESSION2 = ROW_SESSION.replace(_ALT_REISE, '''(bind reise0 (CallFunction|EigenschaftW :Sitzung Neu :Schluessel "AshStufe"))
+  (bind reise1 (CallFunction|EigenschaftW :Sitzung Neu :Schluessel "AshReise"))
+  (bind reise (select (Utilities|String|IsEmpty reise0) reise1 reise0))''')
+assert ROW_SESSION2 != ROW_SESSION
+if ABSCHNITT_HM == "coop_zeile_stufe":
+    b = unreal.load_asset(P_WR)
+    dsl = bt_dsl.write_fn(b, "Setzen", [], ROW_SESSION2, muss=("HmKoopSetzen", "GetCurrentPlayers", "AshStufe"))
+    meine.append(P_WR)
+    print(TAG, "Setzen", len(dsl.splitlines()), "Zeilen", kompilieren(P_WR))
+    speichern()
