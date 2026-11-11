@@ -161,7 +161,7 @@ geschrieben wurde (Änderungszeit) – `apply_loot.py` meldete am 27.10. einmal 
 committen; in CSV/JSON-Exporten nur eigene Zeilen (HEAD + eigene Zeilen, fremde stehen oft nur nicht im alten Export). Keine Play-Prüfketten
 (Bluescreen-Gefahr bei ausgeschaltetem Bildschirm), höchstens einzelne kurze Proben. `L_AshTests` ist eine Datei für alle Objekte:
 vor dem Speichern prüfen, ob dort fremde ungespeicherte Änderungen liegen (dann nicht speichern, in STAND notieren).
-Lager-Karte Essen: neue Reihen nur hinten anhängen (Nummern bleiben). Vendor-Änderungen (git-ignoriert) in esrpg-changes.md und im Skript festhalten.
+Lager-Karte Essen: neue Reihen nur hinten anhängen (Nummern bleiben). Vendor-Änderungen (git-ignoriert) in archiv/esrpg/esrpg-changes.md und im Skript festhalten.
 
 **A · Modelle und Symbole**
 1. Zu große Bodenmodelle auf echte Größe: Mais 52 cm (→ etwa 22), Kürbis 59 (→ etwa 35), Maisschrot-Sack 59 (→ etwa 40), gekochtes Ei 30 (→ etwa 13),

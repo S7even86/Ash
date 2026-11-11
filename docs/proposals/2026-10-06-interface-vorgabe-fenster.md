@@ -311,7 +311,7 @@ keine Attribute, keine Regler, keine Völkerwahl (Slice: nur Menschen). ESRPG: d
 sondern der Bereich `CustomizeCharacterBorder` in `UI_MainMenu` (Attribute, Kosmetik, Klasse); `WBP_AshMainMenu` blendet
 Attribute und Jess-Kosmetik aus und zeigt nur die Klassenwahl als zwei Kacheln. Presets entweder als zwei Einträge in
 `BP_GameInstance.PlayerCharacterClasses` (Kind `BP_AshPlayerCharacter_F` mit `MH_Ash_F`) oder als Mesh-Index per RepNotify;
-Entscheidung im Bauplan Paket 13, Eintrag in esrpg-changes.md. Laden und Speichern nutzen die ESRPG-Fenster als Kinder im
+Entscheidung im Bauplan Paket 13, Eintrag in archiv/esrpg/esrpg-changes.md. Laden und Speichern nutzen die ESRPG-Fenster als Kinder im
 Band-Stil (Liste der Stände mit Datum, Tag, Welt; kein eigener Entwurf nötig). Beenden fragt einmal nach (Kasten mittig,
 zwei Knöpfe).
 
@@ -365,7 +365,7 @@ anwenden) und wird dabei in `BP_AshSettingsSave` (Slot „AshSettings“) geschr
 `AshFovFP`, `AshFovTP`, `AshCompass`, `AshNumbers`, `AshTextSize`, `AshSubtitles`, `AshHints`, `AshAutosaveMin`,
 `AshLanguage`, `AshDamageNumbers`, `AshWeatherFx`, `AshScreenDrops`); `BP_AshGameState.ApplyLocalSettings` (heute beim Start
 nur Lumen) wendet beim Start alle Felder an. ESRPG-Werte (Grafik, Ton, Steuerung) bleiben in `BP_GameSave_Settings`;
-`AshFirstPerson` bleibt dort (Paket 3, esrpg-changes.md), ein Umzug in den Ash-Slot ist optional in Paket 13. Dieselbe
+`AshFirstPerson` bleibt dort (Paket 3, archiv/esrpg/esrpg-changes.md), ein Umzug in den Ash-Slot ist optional in Paket 13. Dieselbe
 Seite läuft im Hauptmenü und in der Pause.
 
 ESRPG: `UI_GameSettings` als Rahmen (Kind), `UI_GraphicSettings`, `UI_AudioSettings`, `UI_InputSettings` als Kinder mit
@@ -397,7 +397,7 @@ Knopf Zurück. Verlässt ein Gast, bekommt der Host die HUD-Meldung „Mara hat 
 HUD verschwindet, in der Pause steht der Platz auf „Platz frei“ (§16). ESRPG: `BP_GameInstance` hat heute keinen
 `NetworkError`/`TravelError`-Handler (DefaultEngine.ini zeigt direkt auf die ESRPG-Klasse); ein Kind `BP_AshGameInstance`
 überschreibt beide Ereignisse, merkt sich den Grund und lässt `WBP_AshMainMenu` den Kasten beim Öffnen zeigen
-(Eintrag in esrpg-changes.md).
+(Eintrag in archiv/esrpg/esrpg-changes.md).
 
 ESRPG: `UI_SessionsMenu` und `UI_Session` als Kinder für Sitzungssuche und Beitritt; **offen (siehe §20):** die
 Steam-Freundesliste mit Spielstatus braucht Blueprint-Knoten, die das Standard-Online-Subsystem nicht liefert (Lösung:
@@ -447,7 +447,7 @@ Quest-Task; Browser über `Launch URL`.
 9. Figurwahl (§15): Klassenliste oder Mesh-Index und die Klassenübergabe des Gastes (§18) im Bauplan Paket 13 bzw. im Koop-Spike festlegen. → Plan Paket 13 Task 6: zwei Klassen (`BP_AshPlayerCharacter`, `BP_AshPlayerCharacter_F`); die Übergabe des Gastes wird dort gemessen.
 10. Ladebildschirm (ESRPG `UI_LoadingScreen`) und Chat (`UI_Chat`): nur Stil-Pass, kein eigener Entwurf. → erledigt 08.10. (Task 6): `WBP_AshLoadingScreen` (Kind `UI_LoadingScreen`) zeigt je Ladevorgang eines der drei Ladebilder (Wald, Archiv, Gebirge) und einen Tipp aus `ST_Ash_UI`, Stil-Pass per `BFL_AshUI.RestyleUserWidget`; angebunden über `BP_AshGameInstance.AddLoadingScreen`. `UI_Chat`: kein Umbau.
 11. ~~Plan Teil 2 Task 5 nachziehen: `DT_Quests` gibt es in ESRPG nicht, dort `DT_AshQuestInfo` eintragen (§3).~~ erledigt 07.10.
-12. `BP_AshGameInstance` als Kind der ESRPG-GameInstance für Verbindungsfehler (§18) in esrpg-changes.md aufnehmen. → Plan Paket 13 Task 6 Schritt 2 und 7. erledigt 08.10.: `BP_AshGameInstance` (Kind `BP_GameInstance`) mit `NetworkError`/`TravelError` → `LastNetError` → Kasten im Hauptmenü; Eintrag (DefaultEngine.ini) in `docs/esrpg-changes.md`.
+12. `BP_AshGameInstance` als Kind der ESRPG-GameInstance für Verbindungsfehler (§18) in archiv/esrpg/esrpg-changes.md aufnehmen. → Plan Paket 13 Task 6 Schritt 2 und 7. erledigt 08.10.: `BP_AshGameInstance` (Kind `BP_GameInstance`) mit `NetworkError`/`TravelError` → `LastNetError` → Kasten im Hauptmenü; Eintrag (DefaultEngine.ini) in `docs/archiv/esrpg/esrpg-changes.md`.
 13. Koop: Questliste und Tagebuch je Spieler oder gruppenweit synchron (Plan Teil 2 Task 5, §3).
 14. Abstimm-Taste für Mitspieler (§8) mit der Gesamt-Tastenbelegung festlegen; bis dahin nur Knöpfe.
 15. ~~Bauen (§10): Bau-Fenster ganz weg oder schlank?~~ entschieden 07.10.: kein Bau-Fenster, Setzen wie in ARK, Bauteile farblich abgesetzt.

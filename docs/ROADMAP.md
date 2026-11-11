@@ -128,6 +128,7 @@ Ziel des ganzen Spiels: eine Hauptstory von etwa 40 bis 70 Stunden, dazu Sandbox
 
 ## Letzte Pflege
 
+- 11.11.2026: Aufräumen: ESRPG-Unterlagen nach `archiv/esrpg/`, Lehren in `reference/esrpg-lehren.md`; STAND gekürzt, U5-Abschluss und Speicher-Umbau-Stand nachgetragen.
 - 10.11.2026: U5-Stand nachgetragen, Bewegungs-Entscheidung (GASP als Grundart) bei Kapitel 10, Charakter-Welt-Trennung als neues Thema vermerkt; STAND entschlackt (12 lange Einträge in U5-Plan, Bewegungs-Sichtung, Archiv); Abgleich-Skript zählt jetzt auch Commits des Pflegetags.
 - 09.11.2026 abends (S7even): Reihenfolge geändert – nach der Probe der harten Teile zuerst U5 Figur (MetaHuman) und Schaden/Nahkampf mit GASP (jetzt 9 und 10), danach Bauen und Welt.
 - 09.11.2026: Kapitel 7 (Fenster im Stil A3) fertig, Handtest bestanden; U4b wartet auf Handtest; nach S7even zwei eigene Runden vor Kapitel 8 möglich: Kisten (drei Truhen aus dem alten Ash) und Übersetzung; STAND gekürzt (33 lange Einträge in Berichte/Archiv).

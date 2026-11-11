@@ -14,7 +14,7 @@
 - Kein Treffer-Stocken; Rückstoß/Wegstoßen des Gegners 0,3–0,5 s; Kamera zieht 0,2–0,6 s weich mit; Gegner weichen in ~0,3 s aus und der Spieler setzt sofort nach.
 
 ## Global Constraints
-- Nur `Content/Ash/`; ESRPG-Eingriffe nur mit Eintrag in `docs/esrpg-changes.md` (hier: keiner geplant – Treffer-Ereignis liegt schon in `BP_AshPlayerCharacter`/`AC_AshBandit`).
+- Nur `Content/Ash/`; ESRPG-Eingriffe nur mit Eintrag in `docs/archiv/esrpg/esrpg-changes.md` (hier: keiner geplant – Treffer-Ereignis liegt schon in `BP_AshPlayerCharacter`/`AC_AshBandit`).
 - Server-autoritativ: Rückstoß und Taumeln auf dem Server (Bewegung repliziert von allein); Kamera-Schub, Ton und Partikel lokal beim Verursacher bzw. per Multicast für Zuschauer.
 - Prüfungen in PIE mit 2 Spielern, Bildschirm an, höchstens 3 Play-Läufe je Sitzung (Regel 10.10.); vor jedem Skript prüfen, dass niemand im Play ist.
 - Ein Commit pro Task, lokal; Push nur nach Ja von S7even.

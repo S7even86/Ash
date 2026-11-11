@@ -37,7 +37,7 @@ Entscheidungen, die ich ohne dich getroffen habe (alle mit Begründung im Ledger
 
 1. **Kein eigener Git-Worktree** – der Editor hängt an G:\Game\Ash; Arbeit im geteilten Checkout, Commit je Task.
 2. **Weg A für alle ESRPG-Fenster** (Entscheidung 0008): Kind-Klassen plus Umbau zur Laufzeit; kein ESRPG-Asset wurde geändert –
-   selbst `MainMenuLevel` und `PlayerCharacterClasses` sitzen in der Kind-Klasse `BP_AshGameInstance` (nur die Config-Zeile steht in `docs/esrpg-changes.md`).
+   selbst `MainMenuLevel` und `PlayerCharacterClasses` sitzen in der Kind-Klasse `BP_AshGameInstance` (nur die Config-Zeile steht in `docs/archiv/esrpg/esrpg-changes.md`).
 3. **Play-Regeln nach zwei Abstürzen:** höchstens 3 Play-Starts zu 2 Spielern je Editor-Sitzung und Task (Task 6 bekam einen vierten),
    Lumen während Prüfungen aus, nur ein Editor, keine Python-Geometrie-Aufrufe auf Welt-Widgets.
 4. **Kompass-Quellen über Actor-Tags** (`AshFlag`, `AshGrave`/`AshGraveOf:<Name>`, `AshQuestTarget`) – Paket 7e/8/12 setzen nur die

@@ -36,7 +36,7 @@ ersten Abbau nicht.“ (`docs/STAND.md`, Vorgemerkte Einzelpunkte Nr. 7).
 dazu die Musterreihe im Rohstoffhof (Schilder „Stein 1“, „Stein 2“, „Eisen“; Kupfer hat dort kein Schild).
 
 **Werkzeuge:** Treffer laufen über ESRPGs `TraceDealDamage_Server` (Box vor der Figur, Reichweite = Attribut `AttackRange` 150 der
-Werkzeuge; `docs/reference/esrpg-intern.md` Z. 128), beim tiefen Hieb über Ashs eigene Marke `AN_AshToolTrace` →
+Werkzeuge; `docs/archiv/esrpg/esrpg-intern.md` Z. 128), beim tiefen Hieb über Ashs eigene Marke `AN_AshToolTrace` →
 `AshWerkzeugTrace` (`Tools/add_werkzeug.mjs` Z. 459–467). Der Schaden kommt aus `GetMiningDamage` = Attribut
 `EasyRPG.Attributes.Base.MiningDamage` des Gegenstands (`Tools/ash_tables/DT_Items.csv`, Spalte `EquipmentAttributes`):
 Steinspitzhacke 15, Kupferspitzhacke 20, Steinbeil 5. Der Ash-Haken `AshWerkzeugErz` (Kamera-Stoß, Funken bei falschem Werkzeug)

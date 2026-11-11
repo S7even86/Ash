@@ -21,7 +21,7 @@ Erst nur geprüft (Commit 9421d2d39). Danach behoben (S7even 28.10.: „Erst Sch
   über Wolf, Testpuppen, Tieren und Mitspieler, Stall-Anzeige, Emote-Menü, Fackel-Schalter, Codeschloss, Hammer-Menü-Mitte, Chat,
   Warteschlange, Tooltip-Werte, Koop-Sitzungszeilen, Dialog). Neu: Schrift-Variablen (`UI_Button.TextFont`, `UI_Value.NameTextFont`/
   `ValueTextFont`) im Klassen-Standard und an 55 eingebauten Knöpfen in 23 Fenstern (Pausemenü, Speichern, Laden, Rückfrage, Stationen,
-  Tagebuch …), Filter `--nur`. 40 Vorlagen gesichert unter `Ash/Saved/VendorBackup/2026-10-28-vorlagen/`, Liste in `docs/esrpg-changes.md`.
+  Tagebuch …), Filter `--nur`. 40 Vorlagen gesichert unter `Ash/Saved/VendorBackup/2026-10-28-vorlagen/`, Liste in `docs/archiv/esrpg/esrpg-changes.md`.
 - **Prüfung** `Tools/check_schrift.py` (ASH-SCHRIFT): zählt alle Textfelder der Play-Welt, legt jede umgestellte Vorlage an, trifft die
   Testpuppe A, öffnet Pausemenü › Speichern und die Beenden-Rückfrage – **PASSED** (Testgelände, 1 Spieler). Gegenprobe
   `check_windows.py` (Entwicklungslauf): Inventar 0 von 146, Tagebuch 0 von 51 Textfeldern in alter Schrift, Tooltip nach 0,11 s in Ash-Schrift.

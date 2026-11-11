@@ -47,7 +47,7 @@
 - **Netz-Regeln:** Actor-Tags kommen beim Mitspieler nicht an – Logik und Prüfungen erkennen Pfeile, Bruchstücke und Waffen über ihre **Klasse** bzw. replizierte Variablen, nie über Tags. Was der Server auslöst, wird als replizierter Wert geführt (hier: `AshStuck` am Pfeil-Gegenstand mit RepNotify). Vorhandene Widgets unter `/Game/Ash/UI/Windows/` werden nur angebunden, nicht neu gebaut (7c braucht keins).
 - **Keine sichtbaren ESRPG-Modelle**: Schwert, Kampfaxt, Pfeil im Flug, am Boden, auf der Sehne, Bruchstücke, Beutebehälter.
 - **Gegner nur nahe Spielern spawnen**: 7c spawnt keine Gegner; Prüfungen nutzen die platzierten Testfiguren `Kampf_Bandit_*` (Tag `AshKampfBandit`) und `Kampf_Puppe_*` (Tag `AshKampfPuppe`).
-- Tabellen **nur über CSV** (`export_data_table_to_csv_string` → ändern → `fill_data_table_from_csv_string`), vorher Sicherung nach `Tools/ash_tables/backup/`, danach alle anderen Zeilen unverändert prüfen (Helfer `Table` aus `apply_slice.py` bzw. `set_rows` aus `setup_item_bps.py`). Nie MCP-`DataTableTools`. Jede Tabellen- oder ESRPG-Asset-Änderung als Zeile in `docs/esrpg-changes.md` (ESRPG-Assets mit Sicherung unter `Ash/Saved/VendorBackup/waffen-7c/`).
+- Tabellen **nur über CSV** (`export_data_table_to_csv_string` → ändern → `fill_data_table_from_csv_string`), vorher Sicherung nach `Tools/ash_tables/backup/`, danach alle anderen Zeilen unverändert prüfen (Helfer `Table` aus `apply_slice.py` bzw. `set_rows` aus `setup_item_bps.py`). Nie MCP-`DataTableTools`. Jede Tabellen- oder ESRPG-Asset-Änderung als Zeile in `docs/archiv/esrpg/esrpg-changes.md` (ESRPG-Assets mit Sicherung unter `Ash/Saved/VendorBackup/waffen-7c/`).
 - Geerbte Bauteile nur über `SubobjectDataBlueprintFunctionLibrary.get_object_for_blueprint(data, child_bp)` ändern, Outer muss die Kindklasse sein (sonst Abbruch).
 - **Vor jedem Editor-Skript prüfen, dass kein Play läuft** (`LevelEditorSubsystem.is_in_play_in_editor()`); Wiederherstellungsdateien nicht wegschieben.
 - In Play-Prüfungen an Play-Actors nur `call_method` auf Funktionen/Server-Befehle und `set_actor_location`/`set_control_rotation` – **kein `set_editor_property` auf Play-Actors**.
@@ -349,10 +349,10 @@ Expected: 6 Symbole importiert; `ASH-ICONCHECK PASSED`.
 
 - [ ] **Step 7: Doku + Commit**
 
-`docs/esrpg-changes.md`: „<Baudatum JJJJ-MM-TT> | DT_Items, DT_UsableItems | Weapon_Sword(+_Gut/_Meister), Weapon_Metal_Axe(+…): Modelle Weapon_Pack, Hand-Zeilen Ash_U_* → BP_AshSword / BP_AshBattleAxe, Symbole T_AshIcon_* | Paket 7c Task 2“.
+`docs/archiv/esrpg/esrpg-changes.md`: „<Baudatum JJJJ-MM-TT> | DT_Items, DT_UsableItems | Weapon_Sword(+_Gut/_Meister), Weapon_Metal_Axe(+…): Modelle Weapon_Pack, Hand-Zeilen Ash_U_* → BP_AshSword / BP_AshBattleAxe, Symbole T_AshIcon_* | Paket 7c Task 2“.
 
 ```bash
-git add Tools/ash_tables/ash_meshes.csv Tools/ash_tables/apply_meshes.py Tools/item_bps_plan.py docs/esrpg-changes.md \
+git add Tools/ash_tables/ash_meshes.csv Tools/ash_tables/apply_meshes.py Tools/item_bps_plan.py docs/archiv/esrpg/esrpg-changes.md \
   Ash/Content/Ash/Items/Sword Ash/Content/Ash/Items/BattleAxe Ash/Content/Ash/UI/Icons/T_AshIcon_Weapon_Sword* Ash/Content/Ash/UI/Icons/T_AshIcon_Weapon_Metal_Axe* \
   Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Items.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_UsableItems.uasset \
   Tools/ash_tables/backup/DT_Items_Meshes_*.csv Tools/ash_tables/backup/DT_UsableItems_*.csv
@@ -739,10 +739,10 @@ Expected: `ASH-WEAPONCHECK PASSED Teil nahkampf (0 Fehler)` mit Ausgabe „Schad
 
 - [ ] **Step 7: Doku + Commit**
 
-`docs/esrpg-changes.md`: „DT_Items Weapon_Metal_Axe(+Stufen): Schaden 24, Holz-/Erzschaden 0 (Kampfaxt) – ash_weapons.csv/apply_weapons.py“.
+`docs/archiv/esrpg/esrpg-changes.md`: „DT_Items Weapon_Metal_Axe(+Stufen): Schaden 24, Holz-/Erzschaden 0 (Kampfaxt) – ash_weapons.csv/apply_weapons.py“.
 
 ```bash
-git add Tools/ash_tables/ash_weapons.csv Tools/ash_tables/apply_weapons.py Tools/ash_tables/apply_quality.py Tools/check_weapons.py docs/esrpg-changes.md \
+git add Tools/ash_tables/ash_weapons.csv Tools/ash_tables/apply_weapons.py Tools/ash_tables/apply_quality.py Tools/check_weapons.py docs/archiv/esrpg/esrpg-changes.md \
   Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Items.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Blueprints.uasset \
   Tools/ash_tables/backup/DT_Items_Weapons_*.csv
 git commit -m "Paket 7c Task 3: Kampfaxt-Werte (Schaden 24, fällt keine Bäume), Prüfung tabelle + nahkampf"
@@ -1036,10 +1036,10 @@ Expected: `ASH-WEAPONCHECK PASSED Teil pfeil`, `ASH-BANDITCHECK PASSED`, `ASH-IT
 
 - [ ] **Step 6: Doku + Commit**
 
-`docs/esrpg-changes.md`: „DT_Projectiles Ammo_Bow_Arrow: Klasse BP_AshArrowProjectile, Modell <Pfeil>“; „DT_Items Ammo_Arrow: Drop-Modell, Symbol“; ggf. Sehnen-Pfeil.
+`docs/archiv/esrpg/esrpg-changes.md`: „DT_Projectiles Ammo_Bow_Arrow: Klasse BP_AshArrowProjectile, Modell <Pfeil>“; „DT_Items Ammo_Arrow: Drop-Modell, Symbol“; ggf. Sehnen-Pfeil.
 
 ```bash
-git add Tools/setup_arrow.py Tools/add_arrow.mjs Tools/check_weapons.py Tools/ash_tables/ash_meshes.csv docs/esrpg-changes.md \
+git add Tools/setup_arrow.py Tools/add_arrow.mjs Tools/check_weapons.py Tools/ash_tables/ash_meshes.csv docs/archiv/esrpg/esrpg-changes.md \
   Ash/Content/Ash/Items/Arrow Ash/Content/Ash/Systems/Water/AC_AshWater.uasset Ash/Content/Ash/UI/Icons/T_AshIcon_Ammo_Arrow.uasset \
   Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Projectiles.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Items.uasset \
   Tools/ash_tables/backup/DT_Projectiles_ItemBPs_*.csv Tools/ash_tables/backup/DT_Items_Meshes_*.csv
@@ -1167,7 +1167,7 @@ git add Tools/check_weapons.py
 git commit -m "Paket 7c Task 5: Prüfung Herstellen und Reparatur der Waffen an der Werkbank"
 ```
 
-(plus geänderte Daten/Assets, falls Step 2 eine Korrektur brauchte, mit Zeile in `docs/esrpg-changes.md`.)
+(plus geänderte Daten/Assets, falls Step 2 eine Korrektur brauchte, mit Zeile in `docs/archiv/esrpg/esrpg-changes.md`.)
 
 ---
 
@@ -1324,7 +1324,7 @@ unreal.EditorAssetLibrary.save_loaded_asset(bp, only_if_is_dirty=False)
 print("ASH-LOOTSACK", SACK_MESH)
 ```
 
-Zeile in `docs/esrpg-changes.md` mit Sicherung und Rückweg.
+Zeile in `docs/archiv/esrpg/esrpg-changes.md` mit Sicherung und Rückweg.
 
 - [ ] **Step 5: Teil `beute` grün**
 
@@ -1333,10 +1333,10 @@ Expected: `ASH-WEAPONCHECK PASSED Teil beute`, `ASH-BANDITCHECK PASSED`.
 
 - [ ] **Step 6: Doku + Commit**
 
-`docs/esrpg-changes.md`: „DT_LootLists: Ash_Bandit_Melee/Archer/Leader (beschädigte Waffen) – apply_loot.py mit Haltbarkeit“; ggf. `BP_LootContainer`.
+`docs/archiv/esrpg/esrpg-changes.md`: „DT_LootLists: Ash_Bandit_Melee/Archer/Leader (beschädigte Waffen) – apply_loot.py mit Haltbarkeit“; ggf. `BP_LootContainer`.
 
 ```bash
-git add Tools/ash_tables/ash_loot_slice.csv Tools/ash_tables/apply_loot.py Tools/setup_bandits.py Tools/check_weapons.py docs/esrpg-changes.md \
+git add Tools/ash_tables/ash_loot_slice.csv Tools/ash_tables/apply_loot.py Tools/setup_bandits.py Tools/check_weapons.py docs/archiv/esrpg/esrpg-changes.md \
   Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.uasset Ash/Content/Ash/Characters/Enemies/BP_AshEnemy_Bandit_*.uasset
 git commit -m "Paket 7c Task 6: Banditen-Beute je Rolle (Münzen, beschädigte Waffen, Pfeile)"
 ```

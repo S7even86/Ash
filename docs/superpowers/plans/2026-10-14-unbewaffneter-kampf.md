@@ -86,7 +86,7 @@ Werte (Stellknöpfe, Startwerte): Weiter-Fenster = letzte 45 % der Schlag-Länge
 
 `NaechsteRolle`: frei → schwer ? `H0` : (Sprint ? `Lauf` : `L1`); `L1/Lauf`→`L2`/`H1`; `L2`→`L3`/`H2`; `L3`→`L4`/`H3`; `L4`/`Hn`/`Konter`→ `L1`/`H0`. `Leicht()` mit offenem Konter-Fenster → `Konter`.
 - [ ] **Step 2b: Abbruch-Punkt** – `AC_AshDodge.TryDodge` fragt vorher `AshKampf.DarfAbbrechen()` (`Schlag` = None oder `SchlagZeit` ≥ `Abbruch[Schlag]`); sonst Ausweichen merken und beim Erreichen des Abbruch-Punkts im `KampfTick` auslösen; beim Ausweichen `Ende()`.
-- [ ] **Step 3: Eingabe ohne Waffe** – Linksklick heute: `HotbarMainAction` → ESRPG `ItemMainInteraction` → `TryAttack`. In `ItemMainInteraction` (ESRPG `BP_Character_Player`) am Anfang: Haltung 0 → `AshKampf.Leicht` und zurück (ein Eingriff, in `docs/esrpg-changes.md`). Rechts (`HotbarSubAction` → `ItemSubInteraction`) genauso → `AshKampf.Schwer`. Waffen unverändert.
+- [ ] **Step 3: Eingabe ohne Waffe** – Linksklick heute: `HotbarMainAction` → ESRPG `ItemMainInteraction` → `TryAttack`. In `ItemMainInteraction` (ESRPG `BP_Character_Player`) am Anfang: Haltung 0 → `AshKampf.Leicht` und zurück (ein Eingriff, in `docs/archiv/esrpg/esrpg-changes.md`). Rechts (`HotbarSubAction` → `ItemSubInteraction`) genauso → `AshKampf.Schwer`. Waffen unverändert.
 - [ ] **Step 4:** `Crouch=LeftControl` aus `DefaultInput.ini` entfernen (`Dive=LeftControl` bleibt). `ash_rpc.mjs … AshKampf ServerSchlag`. Figur-BP zuletzt kompilieren/speichern.
 - [ ] **Step 5:** `kombo_bew`, `kampf_bew` (Waffen unverändert), `ducken_bew` (C) → PASSED. **Commit** → **Handtest**.
 
@@ -124,4 +124,4 @@ Werte (Stellknöpfe, Startwerte): Weiter-Fenster = letzte 45 % der Schlag-Länge
 ### Task 6: Koop + Abschluss
 
 - [ ] **Step 1:** Voraussetzung: S7even hat `AshServerGehen`/`AshServerJoggen` auf Run on Server gestellt (Anleitung „Geh-Taste Y“). `koop_bew` erweitern: Gast schlägt L1–L3, blockt, Kampfhaltung → Host sieht Montagen/Block-Schicht/Haltung; Gast geht (Y) ohne Zurückspringen. Bildschirm an, 1 Lauf.
-- [ ] **Step 2:** `docs/reference/kampf-einbau.md` (Aufbau, Werte, Stellknöpfe, Werkzeuge), `docs/anleitungen/editor-einstellungen.md` (wo die Kampf-Werte stehen), `docs/esrpg-changes.md` (ItemMainInteraction/ItemSubInteraction-Weiche). **Commit**, Abschluss-Prüfung durch frischen Prüfer.
+- [ ] **Step 2:** `docs/reference/kampf-einbau.md` (Aufbau, Werte, Stellknöpfe, Werkzeuge), `docs/anleitungen/editor-einstellungen.md` (wo die Kampf-Werte stehen), `docs/archiv/esrpg/esrpg-changes.md` (ItemMainInteraction/ItemSubInteraction-Weiche). **Commit**, Abschluss-Prüfung durch frischen Prüfer.

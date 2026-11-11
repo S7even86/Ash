@@ -72,7 +72,7 @@
 
 ### Task 5: Zielen halten + Schulterkamera
 
-**Files:** ESRPG Eingabe (Sicherung `Ash/Saved/VendorBackup/2026-10-13`), `docs/esrpg-changes.md`, `check_gasp_bewegung.py` (`bogen_ziel_bew`)
+**Files:** ESRPG Eingabe (Sicherung `Ash/Saved/VendorBackup/2026-10-13`), `docs/archiv/esrpg/esrpg-changes.md`, `check_gasp_bewegung.py` (`bogen_ziel_bew`)
 
 - [ ] RED: `bogen_ziel_bew` FAILED (Loslassen lässt Zielen an).
 - [ ] Loslassen der rechten Taste: wenn `IsAiming` → Neben-Aktion noch einmal (aus); Zielkamera-Werte der Bogen-Haltung (Abstand/Versatz Stellknöpfe, Start 180 cm, Versatz rechts 60, hoch 10).

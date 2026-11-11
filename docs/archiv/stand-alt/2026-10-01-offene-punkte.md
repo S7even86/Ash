@@ -100,7 +100,7 @@ Gesammelt vor dem PC-Neustart. Reihenfolge: zuerst, was du entscheiden oder test
 ## G. Wasser (Stand 04.10.)
 
 - **Gebaut und automatisch geprüft:** schwimmen, tauchen, trinken, Krug füllen, Nässe, Kälte im Wasser, Schwimm-Ausdauer, Tod. Handtest: `docs/tests/week-07-wasser-checkliste.md`.
-- **Angeln zurückgestellt** (Vorgabe S7even 04.10.): erst ein Spike auf dem Testbecken (Schwimmer ist ein Projektil mit eigener Wasser-Erkennung, siehe `docs/reference/esrpg-intern.md` „Angeln“), dann 2 Plätze am Fluss + 2 am Teich.
+- **Angeln zurückgestellt** (Vorgabe S7even 04.10.): erst ein Spike auf dem Testbecken (Schwimmer ist ein Projektil mit eigener Wasser-Erkennung, siehe `docs/archiv/esrpg/esrpg-intern.md` „Angeln“), dann 2 Plätze am Fluss + 2 am Teich.
 - **Nässe speichern** → Paket 8 (Speichern). **Regen macht nass** → Wetter Schritt 4.
 - **Teich ist nur 0,5 m tief** (Waten). Soll man dort schwimmen, muss Mapbau die Mulde tiefer graben, danach `Tools/build_water_volumes.py` neu.
 - **Nachbesserung 05.10. (Wünsche S7even):** Unterwasser-Bild an der Kamera (Material `M_AshUnderwater` + Sammlung `MPC_AshUnderwater` unter `Ash/Systems/Water`, Ton `SC_Underwater_Loop`), Farbe/Sichtweite/Abdunkeln je Wasserfläche (`UnderwaterTint`, `UnderwaterVisibility`, `UnderwaterDarkPerMeter`; Vorgaben je Wassertyp in `Tools/water_presets.py`), Sprung ins Wasser bremst auf 1,5 m/s (`EntryMaxSinkSpeed`), Schwimmlage 20 cm tiefer (`SWIM_SINK` in den Bau-Werkzeugen), 45 s Luft. Das Unterwasser-Material des Water-Plugins wurde geprüft und verworfen (läuft ohne Plugin-Gewässer nicht brauchbar).

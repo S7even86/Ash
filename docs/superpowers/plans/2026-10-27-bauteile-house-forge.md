@@ -45,7 +45,7 @@ Der Spieler baut ein Haus aus House-Forge-Teilen in drei Stufen. Es sieht gebaut
 - Gewicht: Rohstoffgewicht × 3,0 / 2,06 (Holzwand = 3,0 kg), auf 0,1 kg gerundet. Stapel 20.
 - Haltbarkeit: Holz = heutiger ESRPG-Wert des Bautyps, Stein = heutiger ESRPG-Stein-Wert, Primitiv = Holz ÷ 2.
 - Herstellort: Primitiv Liste `Character` (Start, Beruf Holz 1, 2 Erfahrung), Holz Liste `Workbench` (Start, Beruf Holz 1, 2 Erfahrung), Stein Liste `Workbench` (Beruf Holz 2, 10 Erfahrung). Gruppen g04 und g06 in `ash_recipe_extra.csv` wie heute.
-- ESRPG-Assets nur mit Sicherung in `Ash/Saved/VendorBackup/<Datum>/` und Zeile in `docs/esrpg-changes.md`. Tabellen nur über CSV-Werkzeuge mit Sicherung in `Tools/ash_tables/backup/`, nie über MCP-`DataTableTools`.
+- ESRPG-Assets nur mit Sicherung in `Ash/Saved/VendorBackup/<Datum>/` und Zeile in `docs/archiv/esrpg/esrpg-changes.md`. Tabellen nur über CSV-Werkzeuge mit Sicherung in `Tools/ash_tables/backup/`, nie über MCP-`DataTableTools`.
 - Vor jedem `apply_*`-Skript: keine ungespeicherten Tabellen (`get_dirty_content_packages()` ohne `DT_*`). Sonst stoppen, denn `Table.revert` lädt bei Fehlern per `reload_packages` neu.
 - `L_AshTests` nie speichern. `build_testgelaende.py` und `place_test_kisten.py` nie laufen lassen. Prüf-Actors tragen den Tag `AshPruefHaus` und werden nach dem Lauf entfernt.
 - Play-Prüfungen in Gruppen von höchstens 3 Läufen, Grafikspeicher vorher mit `nvidia-smi` prüfen (unter 12 GB belegt), nie bei ausgeschaltetem Bildschirm.
@@ -71,7 +71,7 @@ Vier Gegenleser (Fakten, Regeln, Entwurfstreue, Machbarkeit) mit je einem Skepti
 - **N1 Slot und Karte:** Die Slot-Zeile in `Ash/Saved/ClaudeSlot.txt` nach jedem Skript bzw. jeder Play-Gruppe wieder löschen. Einen Wechsel auf `L_AshTests` im Slot und per Nachricht an den Wetter-Chat ansagen. Außerhalb von `run_check.sh` die Karte nur mit `ue_remote.py G:/Game/Tools/load_testgelaende.py` öffnen, nie mit `load_level`. Meldet es „ungespeichert“: nicht laden, fragen.
 - **N2 Commits:** nie Ordner und nie Muster wie `Tools/ash_tables/*.csv` vormerken. Vorher `git fetch && git reflog -3 && git diff --cached --name-only`, die letzte Ausgabe muss leer sein. Eigene Dateien einzeln nennen. Geteilte Textdateien mit fremden Zeilen (`ash_ui_strings.csv`, `ash_loot_slice.csv`, STAND/ROADMAP/README) nur mit den eigenen Zeilen vormerken (HEAD-Fassung plus eigene Zeilen über `git hash-object -w` und `git update-index --cacheinfo`, Lehre feedback-git-scope). Binärdateien mit fremden, nicht committeten Änderungen (`BP_BuildingComponent.uasset`, `DT_LootLists.uasset`, `L_AshTests.umap`) nicht ohne Ja von S7even.
 - **N3 Speichern prüfen:** Nach jedem Tabellen- oder Bauplan-Skript `get_dirty_content_packages()` und die Änderungszeit der `.uasset` prüfen (`Table.commit` meldet „gespeichert“, auch wenn das Speichern scheiterte). Eigene Pakete einzeln nachspeichern (`save_asset(pfad, only_if_is_dirty=False)`), nie alle.
-- **N4 ESRPG-Änderungen:** jede mit Sicherung in `Ash/Saved/VendorBackup/<Datum>/` und Zeile in `docs/esrpg-changes.md` (Tabellen und `BP_BuildingComponent` eingeschlossen). Die Datei kommt mit in den Commit der Aufgabe.
+- **N4 ESRPG-Änderungen:** jede mit Sicherung in `Ash/Saved/VendorBackup/<Datum>/` und Zeile in `docs/archiv/esrpg/esrpg-changes.md` (Tabellen und `BP_BuildingComponent` eingeschlossen). Die Datei kommt mit in den Commit der Aufgabe.
 - **N5 Speicher:** `DT_BuildingObjects` verweist hart auf alle Modelle. Ab Aufgabe 6 lädt jeder Tabellen-Zugriff alle 131. Vor Aufgabe 6 Schritt 5: Ash frisch gestartet, Lager zu. Nach jedem Stück den Arbeitsspeicher (`Get-Process UnrealEditor`) und `nvidia-smi` festhalten. Über 24 GB RAM oder 12 GB Grafikspeicher: abbrechen, S7even fragen.
 
 **Aufgabe 0**
@@ -95,7 +95,7 @@ Vier Gegenleser (Fakten, Regeln, Entwurfstreue, Machbarkeit) mit je einem Skepti
 - Passt eine Eltern-Überschreibung nicht (Dachecke, Überstand, Dachende, Pfeiler, Kopfband, Randleiste, Treppengeländer): neue Elternklasse ohne diese Überschreibung (`ELTERN["Base"] = "Base/BP_Building_BaseObject"`, eigene Baukollision) und `halt=<alter Eltern-Schlüssel>`. Dann `--pruefen`, Wechsel im Bericht nennen.
 - Strohbüschel: Box `PickBox` ohne Tag `BuildComponent` (blockt Visibility, ignoriert Pawn), damit der Hammer sie trifft.
 - Fensterläden zusammenfügen nur nach Frage an S7even und mit genanntem Ablageort (Vorschlag `/Game/Ash/Systems/Building/Meshes/`). Danach `FORMEN`, `MESH` und die Zählungen anpassen.
-- Aufgabe 4 Schritt 6 (Gast-Vorschau) nur, wenn (g) es zeigt. Vorher mit `find_nodes` prüfen, ob die Ash-Knoten schon da sind. Nach `connect_pins` mit `read_graph_dsl` gegenlesen, kompilieren, dann speichern. `BP_Building_BaseObject.uasset` und `docs/esrpg-changes.md` in den Commit.
+- Aufgabe 4 Schritt 6 (Gast-Vorschau) nur, wenn (g) es zeigt. Vorher mit `find_nodes` prüfen, ob die Ash-Knoten schon da sind. Nach `connect_pins` mit `read_graph_dsl` gegenlesen, kompilieren, dann speichern. `BP_Building_BaseObject.uasset` und `docs/archiv/esrpg/esrpg-changes.md` in den Commit.
 
 **Aufgabe 6**
 - **N6:** `PARTS`/`STONE` aus `build_items_plan.py` erst hier entfernen, im selben Commit wie die Umstellung von `gen_build_items.py`, `apply_build_items.py`, `check_build_items.py` (sonst ist die Prüfrunde dazwischen rot). `KG` dort um `Ash_Stick` 0.2 und `Component_IronIngot` 1.0 ergänzen.
@@ -392,7 +392,7 @@ Vor dem Lauf: `is_in_play_in_editor()` → abbrechen. Ausgabe `ASH-HAUSKLASSEN <
 
 - [ ] **Schritt 6 (nur wenn Vorab (g) „Klassen-Modell beim Gast“): Gast-Vorschau richtig**
 
-Die Vorschau entsteht nur örtlich. Das Modell aus der Tabelle setzt nur der Server. Lösung in ESRPG `BP_Building_BaseObject`, Ereignis `BeginPlay`, Zweig „nicht gebaut“: per `create_node` und `connect_pins` (kein Neuschreiben des Graphen) das Modell der Zeile `BuildingObjectHandle` setzen. Gleiche Bedingung wie `UpdateBuildingVariables` (Spalte `StaticMesh` gültig), dazu `CorrectMeshTransform`. Vorher Sicherung nach `Ash/Saved/VendorBackup/<Datum>/`, Zeile in `docs/esrpg-changes.md`, nach DSL speichern.
+Die Vorschau entsteht nur örtlich. Das Modell aus der Tabelle setzt nur der Server. Lösung in ESRPG `BP_Building_BaseObject`, Ereignis `BeginPlay`, Zweig „nicht gebaut“: per `create_node` und `connect_pins` (kein Neuschreiben des Graphen) das Modell der Zeile `BuildingObjectHandle` setzen. Gleiche Bedingung wie `UpdateBuildingVariables` (Spalte `StaticMesh` gültig), dazu `CorrectMeshTransform`. Vorher Sicherung nach `Ash/Saved/VendorBackup/<Datum>/`, Zeile in `docs/archiv/esrpg/esrpg-changes.md`, nach DSL speichern.
 
 - [ ] **Schritt 7: Commit** (Klassen sind `.uasset` im Repo, `git ls-files` prüfen)
 

@@ -395,7 +395,7 @@ die Werte oben – eigene Änderungen daran bitte Claude sagen, dann trägt es s
 
 ---
 
-*Abschnitte 17 bis 24 stammen aus der ESRPG-Dokumentation (Zusammenfassung in `docs/reference/esrpg-v4-doku.md` und
+*Abschnitte 17 bis 24 stammen aus der ESRPG-Dokumentation (Zusammenfassung in `docs/archiv/esrpg/esrpg-v4-doku.md` und
 `esrpg-v5-doku.md`). Sie sagen, wo ESRPG etwas erwartet. Was davon im Projekt schon so steht, ist noch nicht überall
 nachgeprüft; steht bei einem Punkt „prüfen“, kann Claude das per Skript tun.*
 
@@ -1741,7 +1741,7 @@ im Spiel ansehen. Danach `Tools/griff_sockel.py uebernehmen`. Startlagen neu mes
 ## 46. Bäume fällen – wo was einstellen (Kapitel Ressourcen, Teil Holz, 16.10.)
 
 Vorgabe: `docs/archiv/vor-umps/superpowers/specs/2026-10-16-baeume-faellen-design.md`; Bau: `Tools/baum_setup.py`, `Tools/add_baum.mjs`; wie ESRPGs
-Baum innen arbeitet: `docs/reference/esrpg-baum.md`. Prüfungen: Teile `baum_*_bew` in `Tools/check_gasp_bewegung.py`.
+Baum innen arbeitet: `docs/archiv/esrpg/esrpg-baum.md`. Prüfungen: Teile `baum_*_bew` in `Tools/check_gasp_bewegung.py`.
 
 **So ist es aufgebaut:** Alle fällbaren Bäume sind Kinder von **`Content/Ash/Items/Resources/BP_AshTree_Base`** (selbst ein Kind von
 ESRPGs `BP_Tree_Base`). Jede Baumart und -größe hat einen eigenen Baum-BP (`BP_AshTree_Oak`, `_Oak_b` … `_f`, `BP_AshTree_Spruce`,

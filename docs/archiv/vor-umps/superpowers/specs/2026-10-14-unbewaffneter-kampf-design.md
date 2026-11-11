@@ -58,7 +58,7 @@ schnellste Hand/schnellster Fuß).
 - **Parade:** Treffer innerhalb 0,2 s nach Drücken von Strg → kein Schaden, keine Ausdauer; Angreifer spielt seine schwere
   Treffer-Reaktion (~1 s taumeln, Gegner kann in der Zeit nicht angreifen); Konter-Fenster 1 s.
 - Dafür **ein** Eingriff in ESRPGs Schadens-Annahme der Spielfigur (vor dem Abzug: `AC_AshKampf` fragen „Parade aktiv?“), eingetragen in
-  `docs/esrpg-changes.md`. Server entscheidet.
+  `docs/archiv/esrpg/esrpg-changes.md`. Server entscheidet.
 - Wölfe: Parade fängt ab, ohne Taumeln (keine passende Animation).
 
 ## 7. Kampfhaltung

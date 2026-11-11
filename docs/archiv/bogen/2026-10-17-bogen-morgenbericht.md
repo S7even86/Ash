@@ -116,6 +116,6 @@ Nach der Korrekturrunde (Commit 95d329075) alle grün:
 - steckende Pfeile replizieren mit Standard-Takt – NetUpdateFrequency/Ruhezustand senken, falls viele Gegner Pfeile tragen
 - Fokus-Ton wird nur bei eigener Steuerung zurückgenommen – Besitzwechsel im 1,5-s-Fenster lässt ihn bis EndPlay an
 - check_bogen schreibt Prüfwerte auf Standardwerte (ZeitlupeFaktor, Bruch, Streuung); bricht ein Lauf vor restore() ab, könnte ein späteres speichern sie sichern (try/finally oder speichern ruft werte)
-- docs/esrpg-changes.md ohne Eintrag für die neuen Überschreibungen TryChargeInteraction und FindStanceInteractionsPreset
+- docs/archiv/esrpg/esrpg-changes.md ohne Eintrag für die neuen Überschreibungen TryChargeInteraction und FindStanceInteractionsPreset
 - editor-einstellungen.md Zeile ~1970 sagt noch „links ohne Zielen tut nichts“ (Stand Runde 1)
 - check_bogen material ist wackelig – Steinwand 1 von 3 Läufen ohne Pfeil im 400-cm-Umkreis (Fehlschuss nach dem Versetzen oder weit abgeprallt); Fehlermeldung zeigt jetzt die Lage der Pfeile

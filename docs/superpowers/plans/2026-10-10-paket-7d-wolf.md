@@ -46,7 +46,7 @@
 - Skripte: `"/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe" Tools/ue_remote.py "G:/Game/Tools/<skript> [Args]" --project Ash --timeout 300` (in den Befehlen unten kurz `"$PY"`; je Git-Bash-Sitzung einmal `PY="/g/Unreal Engine/UE_5.8/Engine/Binaries/ThirdParty/Python3/Win64/python.exe"` setzen); Prüfungen: `bash Tools/run_check.sh "Tools/check_wolf.py <teil>" ASH-WOLFCHECK`. MCP-Skripte: `MSYS_NO_PATHCONV=1 node Tools/add_wolf.mjs <abschnitt>`; nach jedem `write_graph_dsl` den Graphen mit `.superpowers/sdd/2026-10-08-eigene-gegenstands-bps/dump_graphs.mjs` abziehen und lesen (Lehre 7b: der DSL nimmt bei mehrdeutigen Namen die falsche Klasse).
 - `unreal.Rotator` immer mit Schlüsselwörtern; Pfade in Python mit Vorwärts-Schrägstrichen; lange Python-Dateien mit dem Write-Werkzeug, nicht per Heredoc.
 - Geerbte Bauteile nur über `SubobjectDataBlueprintFunctionLibrary.get_object_for_blueprint(data, child_bp)` ändern, Outer muss die Kindklasse (bzw. deren Standardobjekt) sein – nie die ESRPG-Vorlage.
-- ESRPG-Eingriffe (`E_Faction`, `DT_Relationships`, `DT_LootLists`) vorher nach `Ash/Saved/VendorBackup/<JJJJ-MM-TT>/` sichern und als Zeile in `docs/esrpg-changes.md` protokollieren. Tabellen nie über MCP-`DataTableTools`.
+- ESRPG-Eingriffe (`E_Faction`, `DT_Relationships`, `DT_LootLists`) vorher nach `Ash/Saved/VendorBackup/<JJJJ-MM-TT>/` sichern und als Zeile in `docs/archiv/esrpg/esrpg-changes.md` protokollieren. Tabellen nie über MCP-`DataTableTools`.
 - Neue Assets nur in den vereinbarten Ordnern: `/Game/Ash/Characters/Enemies/` (Figur, ABP), `/Game/Ash/Systems/Combat/` (Bauteil, Revier), `/Game/Ash/Items/` (Kadaver, neben `BP_AshCarcass`).
 - `L_AshTests` **nie ohne Rücksprache speichern** (S7even baut dort von Hand); Prüfungen laufen auch mit ungespeichertem Editor-Stand (Play kopiert ihn).
 - Vor Task 1: `git fetch`, Reflog ansehen (andere Sitzungen schieben in `G:\Game`), Tag `vor-7d`, Zweig `paket-7d-wolf`. Commits auf Deutsch, je Task einer.
@@ -199,7 +199,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Modify: `Tools/setup_bandits.py` (Zeile `Ash_Wolf` in `ROWS`)
 - Modify: `Tools/ash_tables/ash_loot_slice.csv` (Zeile `Ash_Wolf_Carcass`)
 - Modify (Editor): `E_Faction` (+ Wert `Wolf`), `DT_Relationships`, `/Game/Ash/Characters/Enemies/DT_AshEnemyAttributes`, `DT_LootLists`
-- Modify: `docs/esrpg-changes.md`
+- Modify: `docs/archiv/esrpg/esrpg-changes.md`
 
 **Interfaces:**
 - Produces: `E_Faction` Wert `Wolf` (Python-Name `WOLF`); `DT_Relationships` Zeile `Wolf` (Freund Wolf; Feind Player, Human, Bandit, SmallAnimals, Chickens, Pigs) und `Wolf` als Feind in `Player`, `Human`, `Bandit`; `DT_AshEnemyAttributes` Zeile `Ash_Wolf` (MaxHealth 80, Damage 0); `DT_LootLists` Zeile `Ash_Wolf_Carcass`. `check_wolf.py` mit `PARTS`-Verzeichnis und Hilfsfunktionen, die Task 3–8 benutzen (siehe Code).
@@ -461,7 +461,7 @@ cp Ash/Content/EasySurvivalRPG/Blueprints/Enumerations/E_Faction.uasset Ash/Cont
 # Voraussetzung: E_Faction hat den Wert „Wolf“ (Editor-Oberfläche, Step 3). Zeile Wolf: Freund Wolf; Feind Spieler, Menschen,
 # Banditen, Kleintiere, Hühner, Schweine (S7even 10.10.: „alle drei – Spieler, Banditen und andere Tiere“). Wolf zusätzlich
 # als Feind bei Player, Human, Bandit (Annahme 2: Banditen/Dorfbewohner wehren sich auf Sicht). ESRPG-Eingriff ->
-# docs/esrpg-changes.md, Sicherung Ash/Saved/VendorBackup/<Datum>. Mehrfach ausführbar.
+# docs/archiv/esrpg/esrpg-changes.md, Sicherung Ash/Saved/VendorBackup/<Datum>. Mehrfach ausführbar.
 # Aufruf: ue_remote.py "G:/Game/Tools/setup_wolf_data.py" --project Ash --timeout 120   (kein Play)
 import json
 import unreal
@@ -531,7 +531,7 @@ Danach kurz `bash Tools/run_check.sh "Tools/check_bandits.py werte" ASH-BANDITCH
 
 - [ ] **Step 8: Protokoll und Commit**
 
-In `docs/esrpg-changes.md` eine Zeile:
+In `docs/archiv/esrpg/esrpg-changes.md` eine Zeile:
 
 ```
 | <Datum> | E_Faction, DT_Relationships, DT_LootLists | `E_Faction` + Wert `Wolf` (angehängt, Index 7; Editor-Oberfläche). `DT_Relationships` + Zeile `Wolf` (Freund Wolf, Feind Player/Human/Bandit/SmallAnimals/Chickens/Pigs); `Player`, `Human`, `Bandit` + Feind `Wolf`. `DT_LootLists` + `Ash_Wolf_Carcass` (Quelle `ash_loot_slice.csv`). `Tools/setup_wolf_data.py`, `apply_loot.py` | Paket 7d Task 2: Wölfe greifen Spieler, Banditen und Tiere an; Kadaver-Beute. Sicherung `Ash/Saved/VendorBackup/<Datum>` |
@@ -539,7 +539,7 @@ In `docs/esrpg-changes.md` eine Zeile:
 Folgespeicherungen (wie 03.10.: `BP_Character_Base`, `STR_SpawnSettings` … nur neu gespeichert) ebenfalls als Zeile, falls der Editor sie anbietet.
 
 ```bash
-git add Tools/check_wolf.py Tools/setup_wolf_data.py Tools/setup_bandits.py Tools/ash_tables/ash_loot_slice.csv docs/esrpg-changes.md Ash/Content/EasySurvivalRPG/Blueprints/Enumerations/E_Faction.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Relationships.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.uasset Ash/Content/Ash/Characters/Enemies/DT_AshEnemyAttributes.uasset
+git add Tools/check_wolf.py Tools/setup_wolf_data.py Tools/setup_bandits.py Tools/ash_tables/ash_loot_slice.csv docs/archiv/esrpg/esrpg-changes.md Ash/Content/EasySurvivalRPG/Blueprints/Enumerations/E_Faction.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Relationships.uasset Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_LootLists.uasset Ash/Content/Ash/Characters/Enemies/DT_AshEnemyAttributes.uasset
 git commit -m "Paket 7d Task 2: Fraktion Wolf (Feind von Spieler, Banditen, Tieren), Wolf 80 Leben, Kadaver-Beute Fleisch/Fell/Knochen/Sehne; check_wolf daten PASSED
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"

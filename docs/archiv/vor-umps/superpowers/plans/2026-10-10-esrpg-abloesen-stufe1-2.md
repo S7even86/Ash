@@ -65,7 +65,7 @@ Sitzungen sind bereits Ash-Widgets (`WBP_AshSettings`, `WBP_AshSessions`). Stufe
 
 - Löschrunde: `Tools/list_esrpg_unused.py` neu; `UI_LoadGameMenu`, `UI_SaveGameMenu`, `UI_CraftingList`, `UI_CraftingQueue` und
   was nur sie brauchen, nach S7evens Ja löschen (Ablauf wie Runde 1).
-- `docs/esrpg-changes.md` und Editor-Anleitung §30/§33 ergänzen.
+- `docs/archiv/esrpg/esrpg-changes.md` und Editor-Anleitung §30/§33 ergänzen.
 
 ## Risiken
 

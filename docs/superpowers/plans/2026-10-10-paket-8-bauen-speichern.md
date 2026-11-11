@@ -51,7 +51,7 @@ Weichen die Namen ab, stehen die echten Namen in den Konstanten `RESPAWN_VAR`, `
 - Keine sichtbaren ESRPG-Modelle; Gegner nur nahe Spielern (hier nicht berührt).
 - **Editor:** vor jedem Skript `LevelEditorSubsystem.is_in_play_in_editor()` prüfen (S7even könnte noch spielen); kein Kompilieren während Play; nie `set_editor_property` auf Play-Actors (dort nur Funktionen aufrufen); nie `reload_packages` auf Blueprint-Pakete; von `read_graph_dsl` schmutzig gelesene ESRPG-Pakete ungespeichert lassen.
 - **DSL-Regeln** (Kopf `Tools/add_paket6.mjs`): eine Verzweigung (`if`, Cast, `IsValid`) ist die letzte Anweisung ihres Blocks; Graphen mit Eltern-Aufruf nie per DSL neu schreiben (Ereignis-Graphen nur per `create_node` + `connect_pins` ergänzen); eigene Funktionen mit Rückgabe erst per `(bind x (CallFunction|…))` ausführen; Editor-Oberfläche Englisch.
-- **ESRPG-Assets** nur mit Zeile in `docs/esrpg-changes.md`; Tabellen nur über CSV mit Sicherung (`Tools/ash_tables/backup/`), nie MCP-`DataTableTools`.
+- **ESRPG-Assets** nur mit Zeile in `docs/archiv/esrpg/esrpg-changes.md`; Tabellen nur über CSV mit Sicherung (`Tools/ash_tables/backup/`), nie MCP-`DataTableTools`.
 - Python-Pfade mit Vorwärts-Schrägstrichen; `unreal.Rotator` nur mit Schlüsselwörtern.
 - Interface-Skripte: nur gezielt neu laufen lassen (`node Tools/add_windows2.mjs WBP_AshPlaceHint`, `ONLYFN=… node Tools/add_menus.mjs`, `node Tools/add_hud.mjs bfl`); nach jedem Lauf die zugehörige Prüfung (`check_windows2.py`, `check_menus.py`, `check_hud.py`).
 - Git: Zweig `paket-8` vom aktuellen Stand, Tag `vor-paket-8` vor Task 1; vor jedem Commit `git fetch` (andere Chats committen mit); Ledger `.superpowers/sdd/2026-10-10-paket-8/progress.md`.
@@ -214,10 +214,10 @@ Run: `bash Tools/run_check.sh Tools/check_build_items.py ASH-BUILDITEMSCHECK` �
 
 - [ ] **Step 5: Doku + Commit**
 
-`docs/esrpg-changes.md`: „| <Tag des Baus> | DT_Items | 30 Hausteile `Ash_Build_*`: Gewicht = Rohstoffgewicht × (3 kg / Gewicht der Holzwand), Holzwand 3 kg (S7even 10.10. „leicht“); Quelle `Tools/build_items_plan.py` `part_weight`, `gen_build_items.py`, `apply_items.py`; Sicherung `backup/DT_Items_*` | Paket 8 |“
+`docs/archiv/esrpg/esrpg-changes.md`: „| <Tag des Baus> | DT_Items | 30 Hausteile `Ash_Build_*`: Gewicht = Rohstoffgewicht × (3 kg / Gewicht der Holzwand), Holzwand 3 kg (S7even 10.10. „leicht“); Quelle `Tools/build_items_plan.py` `part_weight`, `gen_build_items.py`, `apply_items.py`; Sicherung `backup/DT_Items_*` | Paket 8 |“
 
 ```bash
-git add Tools/build_items_plan.py Tools/gen_build_items.py Tools/check_build_items.py Tools/ash_tables/ash_items_slice.csv docs/esrpg-changes.md Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Items.uasset Tools/ash_tables/backup/DT_Items_*.csv
+git add Tools/build_items_plan.py Tools/gen_build_items.py Tools/check_build_items.py Tools/ash_tables/ash_items_slice.csv docs/archiv/esrpg/esrpg-changes.md Ash/Content/EasySurvivalRPG/Blueprints/DataTables/DT_Items.uasset Tools/ash_tables/backup/DT_Items_*.csv
 git commit -m "Paket 8 Task 2: Hausteile leicht – Holzwand 3 kg, alle Teile im selben Verhältnis"
 ```
 
@@ -403,7 +403,7 @@ Kopf: MCP-Verbindung, `call`, `graphNames`, `writeFn`, `ensureFn`, `ensureVars`,
 // Paket 8 (Plan docs/superpowers/plans/2026-10-10-paket-8-bauen-speichern.md): Flaggen-Regel, Sperrzone, Speicher-Sperre,
 // Werte je Spieler, Koop-Laden – Blueprint-Logik per Unreal-MCP-DSL. Editor offen, kein Play, Oberfläche Englisch.
 // Aufruf: MSYS_NO_PATHCONV=1 node Tools/add_paket8.mjs [regel] [zone] [kompass] [speichern] [werte] [koop]  (ohne Angabe alle)
-// Danach setup_paket8.py (Standardwerte, Speichern). ESRPG-Änderungen (BP_BuildingComponent) stehen in docs/esrpg-changes.md.
+// Danach setup_paket8.py (Standardwerte, Speichern). ESRPG-Änderungen (BP_BuildingComponent) stehen in docs/archiv/esrpg/esrpg-changes.md.
 const STEPS = process.argv.slice(2);
 const step = s => !STEPS.length || STEPS.includes(s);
 const GS = "/Game/Ash/Core/BP_AshGameState.BP_AshGameState";
@@ -600,10 +600,10 @@ Zusätzlich unverändert grün: `bash Tools/run_check.sh Tools/check_build_refun
 
 - [ ] **Step 6: Doku + Commit**
 
-`docs/esrpg-changes.md`: „| <Tag des Baus> | BP_BuildingComponent | Paket 8 Flaggen-Regel: neue Variable `AshBuildReason`, neue Funktion `AshUpdateBuildStatus` (ESRPG-Prüfung + `BFL_AshBuild.CanBuildHere`, sperrt die Vorschau); `UpdateBuildingPosition` ruft sie statt `UpdateBuildStatus`; `FinishBuild` baut nur mit `CanBuildHere`, Meldung mit Grund, danach `NotifyFlagsChanged`. Quelle `Tools/add_paket8.mjs regel`, Sicherung `backup/BP_BuildingComponent_Paket8_*.uasset` | Bauen nur mit Flagge (S7even 10.10.) |“
+`docs/archiv/esrpg/esrpg-changes.md`: „| <Tag des Baus> | BP_BuildingComponent | Paket 8 Flaggen-Regel: neue Variable `AshBuildReason`, neue Funktion `AshUpdateBuildStatus` (ESRPG-Prüfung + `BFL_AshBuild.CanBuildHere`, sperrt die Vorschau); `UpdateBuildingPosition` ruft sie statt `UpdateBuildStatus`; `FinishBuild` baut nur mit `CanBuildHere`, Meldung mit Grund, danach `NotifyFlagsChanged`. Quelle `Tools/add_paket8.mjs regel`, Sicherung `backup/BP_BuildingComponent_Paket8_*.uasset` | Bauen nur mit Flagge (S7even 10.10.) |“
 
 ```bash
-git add Tools/setup_paket8.py Tools/add_paket8.mjs Tools/check_paket8.py docs/esrpg-changes.md Ash/Content/Ash/Systems/Building/BFL_AshBuild.uasset Ash/Content/Ash/Core/BP_AshGameState.uasset Ash/Content/Ash/Items/BP_AshFlag.uasset Ash/Content/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent.uasset Tools/ash_tables/backup/BP_BuildingComponent_Paket8_*.uasset
+git add Tools/setup_paket8.py Tools/add_paket8.mjs Tools/check_paket8.py docs/archiv/esrpg/esrpg-changes.md Ash/Content/Ash/Systems/Building/BFL_AshBuild.uasset Ash/Content/Ash/Core/BP_AshGameState.uasset Ash/Content/Ash/Items/BP_AshFlag.uasset Ash/Content/EasySurvivalRPG/Blueprints/Components/BP_BuildingComponent.uasset Tools/ash_tables/backup/BP_BuildingComponent_Paket8_*.uasset
 git commit -m "Paket 8 Task 3: Bauen nur im 25-m-Umkreis einer Flagge, drei Flaggen je Spieler, Schlafrolle/Lagerfeuer überall"
 ```
 
@@ -1300,7 +1300,7 @@ if (step("koop")) {
 }
 ```
 
-(`info`, `idx`, `pin` wie in Task 3 oben im Skript als gemeinsame Helfer definieren; Pin- und Knotennamen aus `get_node_infos` laut Vorab (d) bestätigen.) `docs/esrpg-changes.md`: „| <Tag des Baus> | UI_LoadGameMenu | Paket 8 Koop-Laden: Eingang `IsMultiplayer` von `LoadGame_BPI` hängt an `IsMultiplayer_BPI` der GameInstance (vorher fest false → Gäste flogen raus); Quelle `Tools/add_paket8.mjs koop`, Sicherung `backup/UI_LoadGameMenu_Paket8_*.uasset` | Spec §4.2 Koop-Laden |“
+(`info`, `idx`, `pin` wie in Task 3 oben im Skript als gemeinsame Helfer definieren; Pin- und Knotennamen aus `get_node_infos` laut Vorab (d) bestätigen.) `docs/archiv/esrpg/esrpg-changes.md`: „| <Tag des Baus> | UI_LoadGameMenu | Paket 8 Koop-Laden: Eingang `IsMultiplayer` von `LoadGame_BPI` hängt an `IsMultiplayer_BPI` der GameInstance (vorher fest false → Gäste flogen raus); Quelle `Tools/add_paket8.mjs koop`, Sicherung `backup/UI_LoadGameMenu_Paket8_*.uasset` | Spec §4.2 Koop-Laden |“
 **Weg B** (`WBP_AshSaveList` gebaut): in `add_menus.mjs` Schritt `saves`, Funktion `Confirm`, beim Laden `:IsMultiplayer (Interfaces|BPIGameInstance|Game|IsMultiplayerBPI(Message) :self ${GI})` statt `false`; keine ESRPG-Änderung.
 
 Pausemenü (`add_menus.mjs`, Pause-`EventOnInitialized`, Zeile `ITEM("Load", …)`):
@@ -1324,7 +1324,7 @@ Handprobe Wiederbeitritt (nur „Hinweis“, gleicher Lauf oder S7even in Task 9
 - [ ] **Step 5: Commit**
 
 ```bash
-git add Tools/add_paket8.mjs Tools/check_paket8.py Tools/add_menus.mjs Tools/setup_paket8.py Tools/ash_tables/ash_ui_strings.csv docs/esrpg-changes.md Ash/Content/Ash/UI/Menus Ash/Content/Ash/Core/Localization/ST_Ash_UI.uasset
+git add Tools/add_paket8.mjs Tools/check_paket8.py Tools/add_menus.mjs Tools/setup_paket8.py Tools/ash_tables/ash_ui_strings.csv docs/archiv/esrpg/esrpg-changes.md Ash/Content/Ash/UI/Menus Ash/Content/Ash/Core/Localization/ST_Ash_UI.uasset
 # Weg A zusätzlich: Ash/Content/EasySurvivalRPG/Blueprints/UserInterface/Menus/UI_LoadGameMenu.uasset Tools/ash_tables/backup/UI_LoadGameMenu_Paket8_*.uasset
 git commit -m "Paket 8 Task 8: Koop-Laden übergibt die Sitzung, Pausemenü sagt, was mit den Gästen passiert"
 ```

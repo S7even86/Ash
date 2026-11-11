@@ -50,7 +50,7 @@ Zielen per Umschalten, schwere Bogen-Schläge (`Bow_Melee0x_Hard`), Ausdauer-Kos
 Erfahrung (Fernkampf), Status-Effekte, Halterung/Ziehen (`AC_AshHolster`, Art 4).
 
 **Weiche:** Bogen in der Hand → rechte/linke Taste (und beim Zielen Mausrad/R) an `AC_AshBogen`, sonst ESRPG wie bisher (Muster der
-Werkzeug-Weiche). Eintrag in `docs/esrpg-changes.md`. Haltung 4 kommt aus `AC_AshBogen` statt aus der Namensprüfung „bow“ (die
+Werkzeug-Weiche). Eintrag in `docs/archiv/esrpg/esrpg-changes.md`. Haltung 4 kommt aus `AC_AshBogen` statt aus der Namensprüfung „bow“ (die
 dreifache Namensprüfung entfällt). Der ESRPG-Bogen bleibt im Projekt, gelöscht wird er erst mit dem Banditen-Umbau (ESRPG-Abbau 0009).
 
 ## Runde 1 – Kern und Fehler

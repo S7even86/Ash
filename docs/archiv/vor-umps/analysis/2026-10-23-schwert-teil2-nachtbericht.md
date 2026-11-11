@@ -12,7 +12,7 @@ Plan: [2026-10-23-schwert-teil2.md](../../../superpowers/plans/2026-10-23-schwer
   mit Oberkörper-Fassungen fürs Laufen, Treffer-Marken auf dem Schwung-Moment, Wurzelweg gestaucht (leicht ≤ 1 m, schwer 1,2 m, Lauf 3,3 m),
   Faktor/Ausdauer, Block-Treffer-Zeile für die Haltung SWORD (04d185cba).
 - **Eingaben mit Schwert:** Linksklick → `AshFaustAngriff` → leichte Kombo (außer Hinrichtung/Schleich), Rechtsklick → schwerer Schlag
-  (ESRPG-Funktion `TryHotbarSlotSubInteraction_Server`, esrpg-changes.md), Strg → Block wie Faust (04d185cba).
+  (ESRPG-Funktion `TryHotbarSlotSubInteraction_Server`, archiv/esrpg/esrpg-changes.md), Strg → Block wie Faust (04d185cba).
 - **Kampfhaltungs-Tick** bricht Schwert-Block und -Kombo nicht mehr ab; Block-Optik mit Schwert = 9CG-Block-Schleife im Kanal UpperBody
   (6b09d5bad). Schwert-Konter startet auch aus dem gehaltenen Block (e297243fb).
 - **Ziehen/Wegstecken** an der linken Hüfte im Stand mit Kandidat 26 (ESS `SSH_Sword_Unsheathe/Sheathe_Hip`), Halter-Index 12/13, betrifft nur

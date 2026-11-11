@@ -99,7 +99,7 @@ Im Koop liegt man vorher 30 Sekunden am Boden und kann von einem Mitspieler aufg
 - Grab-Regel: Inventar + Schnellleiste ins Grab, Ausrüstung bleibt (Spec §4.2 „Tod“, Fragerunde Kampf).
 - Am Boden 30 s, Wiederbeleben durch 3 s Halten, steht mit 25 % Leben auf; allein sofort Tod; kein Schaden unter Mitspielern
   (Spec §4.2, Werte in `DT_AshCombatTuning`).
-- ESRPG legt heute alles ins Grab, auch die Ausrüstung, und weckt am ersten eigenen Bett, sonst am Startpunkt (`docs/reference/esrpg-intern.md`
+- ESRPG legt heute alles ins Grab, auch die Ausrüstung, und weckt am ersten eigenen Bett, sonst am Startpunkt (`docs/archiv/esrpg/esrpg-intern.md`
   §7 „Tod“). Die Tod-Funktion wird im Ash-Spieler überschrieben.
 
 **Seitdem geändert:**
