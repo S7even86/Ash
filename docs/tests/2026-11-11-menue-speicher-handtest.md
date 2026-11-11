@@ -1,5 +1,7 @@
 # Handtest Menü und Speicher (gemeinsame Liste)
 
+Interaktive Seite (Urteile werden gespeichert): https://claude.ai/artifact/SgTFrrkkXQ5sgTzCgcfkUp
+
 Stand: 11.11.2026. Status: Entwurf, wartet auf S7evens Handtest. Quellen: [Speicher-Handtest](2026-11-10-speicher-umbau-handtest.md), Menü-Seiten laut [Hauptmenü-Übergabe](../analysis/2026-11-11-hauptmenue-uebergabe.md), [Anschluss-Plan](../superpowers/plans/2026-11-11-menue-speicher-anschluss.md). Ein Rechner, kein Steam im Editor.
 
 ## Ganz oben: Schalter für den Test einschalten
