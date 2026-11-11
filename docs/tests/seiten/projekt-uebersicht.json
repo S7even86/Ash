@@ -132,10 +132,11 @@
   }
  ],
  "geaendert": [
-  "ESRPG aufgeräumt: Handbücher und Nachschlagewerke gelöscht, Erfahrungen und Fallen in docs/reference/esrpg-lehren.md gesichert; fünf ESRPG-Skripte und Spike/ESRPG gelöscht (deine Freigabe).",
-  "Tools: 704 Skripte des alten Ash nach Tools/archiv-altes-ash verschoben, Verweise in Unterlagen und Skripten nachgezogen (Liste: docs/analysis/2026-11-11-tools-sortierung.md).",
-  "STAND: vier lange Einträge gekürzt, BPC_ServerSaveSystem-Rückholung und Speicher-Umbau-Frage 1 nachgetragen; ROADMAP und Landkarte angeglichen.",
-  "Antworten umgesetzt: U4b-Doppelung, Stil-Runde 1 „bleibt“ (in STAND vermerkt); Kapitel 8 „bleibt“ (ROADMAP unverändert); M0-Punkt: streichen mit Notiz „später“ ist unklar, neu gefragt.",
-  "Prüfseiten nicht einzeln gelesen, bitte selbst prüfen. Der Speicher-Umbau-Eintrag in STAND ist noch zu lang, der Bau-Chat schreibt dort gerade."
+  "ESRPG aufgeräumt: Unterlagen, fünf Skripte und Spike/ESRPG gelöscht, Erfahrungen und Fallen in docs/reference/esrpg-lehren.md gesichert; Gedächtnisdateien dazu gekürzt.",
+  "Tools: 704 Skripte des alten Ash nach Tools/archiv-altes-ash verschoben, Verweise nachgezogen (Liste: docs/analysis/2026-11-11-tools-sortierung.md).",
+  "docs: 157 überholte Berichte, Handtest-Listen und Prüfseiten (vor 04.11.) nach archiv/vor-umps verschoben; 41 ungenutzte Entwurfsbilder gelöscht (tests/bilder von 160 auf 95 MB), 6 Brushify-Tal-Bilder bleiben.",
+  "ROADMAP neu gegliedert (Fertig / Läuft / Als Nächstes); STAND von 142 auf 98 Zeilen gestrafft, Behebungslisten und Nachtmeldungen im Archiv.",
+  "Frage neu: Folge-Chat „Einparken plus Prüfung“ vermutlich hinfällig (Aufgabe 3 fertig), bitte bestätigen.",
+  "Prüfseiten nicht einzeln gelesen, bitte selbst prüfen. Die Einträge Studio-Paket, Speicher-Umbau und U5 in STAND sind noch länger als 400 Zeichen, die Chats dazu schreiben dort gerade."
  ]
 }
