@@ -91,6 +91,8 @@ Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast,
 
 12.11. Vorschau festgemacht und Kleidung: RT-Größe 1024x2048 per RtGroesse in BP_CharacterView (RT liegt in gitignoriertem BaseAssets; H:/ASH a8e4fe5, G:/Game a036996da; im Play 1024x2048 belegt). Kleidungstest: Leinenhemd/-hose erscheinen sofort in der Vorschau; Leinenschuhe fehlten an Spielfigur und Vorschau (DT_ItemData Ash_Cloth_Linen_Feet ohne Armor Mesh) → behoben (H:/ASH b37beb3, G:/Game 0099e5dab; ed22_12_schuhe am Bild ok, 52/52). Offen: Ablegen per Klick ungeprüft (Enum aus Python nicht übergebbar); übrige Ash_Cloth-Zeilen (Wolle, Leder, Leinenhaube, Kette, Paladin, Schurke, Bürger) ohne MetaHuman-Modell bzw. Armor Mesh, Modelle in Tools/ash_tables/ash_kleidung.csv.
 
+12.11. Lager eigenes Aussehen: BPC_LobbyComponent.FigurEigene wendet SAV_Customization.AshFigurCode auf den Haupt-Pod an (Ende CLIENTSetupMainPod; H:/ASH 96fe031, G:/Game fc342dab6; ed23_a_nah anderer Code am Bild ok, ed23_b Standard, 52/52). Offen: Mitspieler-Pods zeigen Standard – Code braucht neuen Server-RPC, Replikations-Flags an Custom Events per Werkzeug nicht setzbar, S_PlayerCustomization ohne Code-Feld.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
