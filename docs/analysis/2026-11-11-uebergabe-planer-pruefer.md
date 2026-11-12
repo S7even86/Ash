@@ -111,6 +111,8 @@ Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast,
 
 12.11. spät Nacharbeit (H:/ASH 571a70d, G:/Game 448817a49, 52/52, ed29_drei und ed36_drei PASSED): Vorschau-Make-Knoten Override aus (Haar nicht mehr körnig, aber dünner/heller, Brauen schwach, ed36_kopf_vergleich – S7even ansehen); Lager merkt zu schnellen Code (FigurMerk) und sendet nach 0,55 s nach, FigurSendenAn immer; FigurWartendAnwenden liest vor der Schleife (nur Code-Lesung belegt); BuzzCut-Sprung: ApplyArmorMeshes → LoadPlayerCustomization (Paket-Weg) setzte Vorlage-Frisur, jetzt AshFigurNachziehen → FigurLaden danach (6 Läufe ohne Sprung). Offen: AC_AshFigur im Editor nur durch entfernte Spur-Knoten dirty, nicht speichern; Lager-Aussehen-Fenster wählt Frisur weiter über Paket-Weg.
 
+12.11. 23 Uhr: Gast-Aussehen zum Server gebaut (S7evens Hand-Ereignis SERVERFigurCode; FigurServerSetzen mit Prüfung, FigurAnServer nach FigurLaden und FigurSpeichern; H:/ASH 5f24465, G:/Game b1a0c7997). Zwei Spieler echt (RPC, Prüfung, Replikation, Anzeige; Auslöser FigurAnwenden/Speichern per Python im eigenen Fenster): Host sieht Gast mit Code B, Gast sieht Host mit A (ed37_* am Bild ok, Langhaar auch auf 10 m), 52/52. Offen: Test auf zwei Rechnern, Reliable-Häkchen nicht auslesbar.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
