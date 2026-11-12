@@ -95,6 +95,8 @@ Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast,
 
 12.11. Kleidung: 33 Ash_Cloth-Zeilen in DT_ItemData mit MetaHuman-Modell aus ash_kleidung.csv (H:/ASH da7e198, G:/Game 5c1c9b1e5); Wolle, Leder, Kette, Paladin, Schurke, Bürger in der Vorschau am Bild vollständig (ed24_*_inv), 52/52. Offen: Durchstechen in Bewegung, Haarsträhne vor Lederkapuze, orange Fleck auf Schurkenkapuze, zweite Schurken-Reihe ungeprüft, Ablegen per Klick ungeprüft. Mitspieler-Lager: S7even legt SERVERFigurCode/CLIENTFigurCode von Hand an (Anleitung 65).
 
+12.11. Mitspieler im Lager: SERVERFigurCode/CLIENTFigurCode (S7even von Hand) verbunden, FigurVerteilen/FigurSendenAn/FigurPodAnwenden (H:/ASH 95cb488, G:/Game 1e2399f1a). Zwei Spieler im Editor-Play: beide Fenster zeigen beide Pods richtig (ed25_montage am Bild ok), auch Spätbeitritt; 52/52. Offen: Aussehen-Änderung im Lager wird nicht neu geschickt; Warnung „index -1 BindGroomAsset“ aus AC_AshFigur.FigurAnwenden (Code A wirkt fast kahl – prüfen); Reliable nicht auslesbar; Handtest mit echtem Netz.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
