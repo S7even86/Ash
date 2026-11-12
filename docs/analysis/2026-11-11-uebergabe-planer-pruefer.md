@@ -85,6 +85,8 @@ Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast,
 
 12.11. Haare: Spielfigur und Lager-Pod zeigen Bürstenschnitt, Brauen und Bart klar (AC_AshFigur: GroomMaterialFrei räumt Überschreib-Materialien, FigurStandard setzt Code [0] ohne Spielstand; H:\ASH 134415f, 2be540e; G:\Game 3b07ff41f; ed18_nachher_vorn/lager am Bild ok, 52/52). Offen: Inventar-Vorschau (SceneCapture) zeichnet keine Haar-Strähnen, Kopf kahl und Bild dunkel (ed18_nachher_inventar_kopf).
 
+12.11. Inventar-Haar: Vorschau zeigt Haar, Brauen, Bart (BP_CharacterView GroomLodFrei: LODBias -7, Aufnahme wählte Cards-LOD ohne Cards; PointLight auch Kanal 1, 6000; H:\ASH b06ed63, G:\Game 1c770e931; ed19_inventar am Bild, 52/52). Offen: Haar/Bart in der Vorschau goldgelb und körnig statt schwarz, Haut orange (warmes Licht 255/205/124). Dirty-Markierung der drei Groom-Pakete im Editor: nicht speichern. Überbleibsel SaveGames_hm_lauf_144507 auf Löschliste.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
