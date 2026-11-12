@@ -107,6 +107,8 @@ Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast,
 
 12.11. Haar auf Entfernung behoben: AC_AshFigur.FigurHaarLod (LODBias -6 für Hair/Beard/Brows/Lashes, am Ende FigurAnwenden; H:/ASH 4d52d40, G:/Game 5798074cb). ed32_vergleich_abstand am Bild: vorher ab 6 m kahl, nachher bis 20 m Haar und Bart. Kosten 0,6 ms GPU je Figur, 1,46 ms bei 4 Lager-Figuren. 52/52. Invite-Kästchen an belegten Plätzen schon richtig; Überlappung Pod 3/4 kommt von der Pod-Lage auf L_AshLobby (S7even, Anleitung 64).
 
+12.11. abends Gegenprüfung (unabhängig): Koop im Spiel nicht bereit, A6-Beleg Host→Gast war nachgestellt; Bericht und STAND berichtigt (04febeab7). Nacharbeit AC_AshFigur (H:/ASH 2c6ac56, G:/Game a9599ba97, 52/52): Fremde ohne Code → FigurStandard + FigurHaarLod nach FigurVerbinden (ed35_host_sieht_gast_10m echt, ohne Nachstellen: Gast mit Haar); OnRep überspringt eigene Figur; Groom/Bindung nur bei Änderung; FigurHaarLod alle Gruppen (Hair_L_Straight, Hair_S_PulledBack haben 2); Make-Knoten hatte alle Override-Haken an (Strähnen bis 30× zu dick) → aus. Offen: gleicher Make-Fehler in BP_CharacterView.GroomLodEins; Gast-Figur sprang in 2 von 3 Läufen bei 1,3 s auf BuzzCut_K1 (Ursache unklar); Haar-Ausfall beim Start nur am Graph belegt.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
