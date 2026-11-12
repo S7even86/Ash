@@ -11,14 +11,18 @@ dem Programmcode. Es wurden keine Werkzeuge zum Zerlegen von Programmen gestarte
 - Gebaut ist nichts. Für Ash neu wären vor allem: Krit mit Chance und Multiplikator getrennt,
   eingehender Schaden mit eigener Reduktion, Blocken als Prozent-Abzug, Super-Rüstung bei schweren
   Angriffen, Trefferform getrennt vom Waffenmodell, benannter Ablehnungsgrund bei verworfenem Schaden.
+- Sechs Vorschläge für Kapitel 8 stehen im Entwurf „Schaden an einer Stelle“ §5
+  (`docs/superpowers/specs/2026-11-02-schaden-eine-stelle-design.md`, Commit 5662fa986), noch nicht
+  entschieden.
+- Sechs kleine Kampf-Ideen stehen in `docs/STAND.md` unter „Geparkt“ (Commit 33678e1c4).
 - §2 (Regeln) und die Einleitung sind gekürzt: Gesetzesangaben, „ist verboten“ beim Kopierschutz,
   der Satz „Nie Code, Blueprints oder Assets übernehmen.“ und der Punkt „Erlaubt und genutzt“
   fehlen. S7even hat am 12.11. entschieden, die Datei so zu lassen und zu verwenden.
 
 ## Was der nächste Chat zuerst tut
-Nichts Eiliges. Wenn ein Kampf-Kapitel ansteht: §3.2a lesen und gegen den Balance-Bericht vom
-11.11. (`docs/analysis/2026-11-11-balance-check-kampf.md`) abgleichen, welche Punkte ins Kapitel
-gehören.
+Nichts Eiliges. Der Bau-Chat für Kapitel 8 legt S7even die Vorschläge aus §5 des Entwurfs
+zusammen mit den offenen Fragen 1 und 2 vor. Das Schwert-Kapitel nimmt Super-Rüstung und
+„Treffer nur im Animations-Fenster“ mit.
 
 ## Regeln
 - `fremde-spiele-analyse.md` nicht ändern, auch §2 nicht wiederherstellen (S7even 12.11.).
