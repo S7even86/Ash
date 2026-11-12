@@ -387,6 +387,53 @@ def schritt(w, s):
                             wte = "?"
                         print(f"{TAG} augen   {c.get_name()}[{i}] {m.get_name()} ({m.get_class().get_name()}) hue/value={wte}")
         return True
+    if op == "teile":   # alle Bauteile eines Ziels ("lager" Pod Nr. pod, "editor") mit Klasse, Eltern, Sichtbarkeit, Mesh/Groom, Leader, Materialien (nur lesen)
+        if s["ziel"] == "editor":
+            zc = unreal.load_asset("/Game/Ash/Characters/Player/Figur/BP_AshEditorFigur").generated_class()
+        else:
+            zc = unreal.load_asset("/Game/Ash/Core/BP_LobbyPod").generated_class()
+        zl = sorted(unreal.GameplayStatics.get_all_actors_of_class(w, zc), key=lambda a: a.get_name())
+        z = zl[s.get("pod", 0)] if zl and s["ziel"] != "editor" else (zl[-1] if zl else None)
+        if z is None:
+            st["fehler"].append("teile: kein Ziel")
+            return True
+        print(f"{TAG} teile {s['ziel']} {z.get_name()}")
+        for c in z.get_components_by_class(unreal.SceneComponent):
+            par = c.get_attach_parent()
+            zeile = f"{c.get_name()} [{c.get_class().get_name()}] eltern={par.get_name() if par else None} sichtbar={c.is_visible()} rel={c.relative_location.x:.1f},{c.relative_location.y:.1f},{c.relative_location.z:.1f} s={c.relative_scale3d.x:.2f}"
+            if isinstance(c, unreal.SkinnedMeshComponent):
+                m = c.get_editor_property("skinned_asset") if hasattr(c, "skinned_asset") else c.get_editor_property("skeletal_mesh_asset")
+                ld = c.get_editor_property("leader_pose_component")
+                zeile += f" mesh={m.get_path_name() if m else None} leader={ld.get_name() if ld else None} mats=" + ",".join((x.get_name() if x else "-") for x in c.get_materials())
+            if isinstance(c, unreal.GroomComponent):
+                ga, gb = c.get_editor_property("groom_asset"), c.get_editor_property("binding_asset")
+                zeile += f" groom={ga.get_name() if ga else None} bind={gb.get_name() if gb else None}"
+            print(f"{TAG} teile   {zeile}")
+            if isinstance(c, unreal.SkinnedMeshComponent) and s.get("masken"):
+                for i, m in enumerate(c.get_materials()):
+                    if m is None:
+                        continue
+                    pr = []
+                    for pn in s["masken"]:
+                        try:
+                            t = m.get_texture_parameter_value(pn)
+                            pr.append(f"{pn}={t.get_name() if t else None}")
+                        except Exception:  # noqa: BLE001
+                            pr.append(f"{pn}=?")
+                    print(f"{TAG} teile     [{i}] {m.get_name()} parent={m.get_editor_property('parent').get_path_name() if hasattr(m, 'get_editor_property') and m.get_class().get_name().startswith('MaterialInstance') else '-'} " + " ".join(pr))
+        return True
+    if op == "sicht":   # Bauteil (Name) eines Ziels ein-/ausblenden (Fehlersuche am Hals): ziel, pod, teil, v
+        if s["ziel"] == "editor":
+            zc = unreal.load_asset("/Game/Ash/Characters/Player/Figur/BP_AshEditorFigur").generated_class()
+        else:
+            zc = unreal.load_asset("/Game/Ash/Core/BP_LobbyPod").generated_class()
+        zl = sorted(unreal.GameplayStatics.get_all_actors_of_class(w, zc), key=lambda a: a.get_name())
+        z = zl[s.get("pod", 0)] if zl and s["ziel"] != "editor" else (zl[-1] if zl else None)
+        for c in z.get_components_by_class(unreal.SceneComponent):
+            if s["teil"] in c.get_name():
+                c.set_visibility(bool(s["v"]), False)
+                print(f"{TAG} sicht {c.get_name()} = {bool(s['v'])}")
+        return True
     if op == "hals":   # Kamera-Nahbild vom Halsansatz: ziel "editor" (BP_AshEditorFigur) oder "lager" (pod = Nummer, nach Name sortiert), winkel 0 = von vorn, 90 = seitlich, dist (cm, 55), bone (neck_01), fov (40), dz (-4)
         import math
         if s["ziel"] == "editor":
