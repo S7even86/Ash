@@ -486,6 +486,12 @@ def schritt(w, s):
         unreal.GameplayStatics.get_player_controller(w, 0).set_view_target_with_blend(kam, 0.0)
         print(f"{TAG} hals {s['ziel']} {z.get_name()} {bone}=({hals.x:.0f},{hals.y:.0f},{hals.z:.0f}) winkel={s.get('winkel', 0)} kamera=({pos.x:.0f},{pos.y:.0f},{pos.z:.0f})")
         return True
+    if op == "py":   # ed32: freier Code im Play-Abbild (w, st, unreal)
+        try:
+            exec(s["code"], {"w": w, "st": st, "unreal": unreal, "print": lambda *a: print(TAG, "py", *a)})
+        except Exception as e:  # noqa: BLE001
+            print(f"{TAG} py FEHLER {e.__class__.__name__}: {str(e)[:300]}")
+        return True
     if op == "ende":
         st["ende"] = True
         return True
