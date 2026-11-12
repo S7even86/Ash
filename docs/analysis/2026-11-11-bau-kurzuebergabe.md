@@ -25,7 +25,7 @@
 - Fertig: Lager-Figuren aufrecht (H:\ASH `1dd8725`, G:\Game `ed9b291ef`); Aufgabe 8 Aussehen am Editor-Platz mit `BP_AshEditorFigur`, Zugänge Characters, Lager, erster Start (H:\ASH `3217008`, G:\Game `e73517c11`); Handtest 28–34, Pläne, STAND (G:\Game, Commit „Hauptmenü Nachtrag 11“).
 - Nacht 11.11. (H:\ASH `d420636`): Lager-Kästchen folgen der Belegung (Invite nur frei, Player Info nur belegt, `FensterLager`, Bilder `ed5_lager_*`); Editor-Platz über Anzeigenamen (`hm_editor2.py`, Abschnitt `ed_lager`).
 - Charaktername im Spiel (12.11.): `BPC_PlayerComponent.SetData` nutzt `BFL_AshMenuDaten.AnzeigeName` (H:\ASH `dddb1d7`), PlayerName ist nur Anzeige, Schlüssel = UniqueID. Gast-Name nur, wenn Figur schon da (sonst Steam); Play-Beleg offen. Rüstungs-Testdaten in hm_play.py behoben (Nachtrag 13).
-- Aussehen-Fenster 12.11.: Spielerdaten aus CHAR-Datei + Standard-Code gebaut (H:ASH `42db756`, G:Game `2c74baafc`), Play-Beleg `ed6_*` offen (Karte L_AshTests ungespeichert), Nachtrag 12.
+- Aussehen-Fenster 12.11.: Spielerdaten aus CHAR-Datei gebaut (H:ASH `42db756`, G:Game `2c74baafc`); Standard-Code zurückgenommen (Nachtrag 14, FensterStandardCode entfernt); Anzeige "Eyes Brown" bei leerem Code offen; Play-Beleg `ed6_*` offen (Karte L_AshTests ungespeichert).
 - Offen: Größen-Regel übrige Menüs mit Bild vorher/nachher und Pausenmenü-Bild; Testkarte `L_AshTests` (Schild Speichern, Kiste) und `ash_fenster_pruefung.py` 52/52; `hm_pruefung.py aussehen`; Invite-Kästchen kehren nach dem Aussehen-Fenster im Lager an belegten Plätzen zurück (`FensterLager(true)`); Schalter `AshCharakterDateiAn` bleibt aus bis nach dem Handtest; Dekorieren der Lobby macht S7even.
 
 ## 4 Belegbilder (`H:/ASH/Saved/qa/hm/`)

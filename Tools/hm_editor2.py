@@ -87,19 +87,8 @@ ED_FIGUR = f"""(fn FensterFigur ()
       (bind cs3 (Utilities|Casting|CastToSAV_Customization :Object (SaveGame|LoadGameFromSlot slot)))
       (bind code (Class|SAVCustomization|GetAshFigurCode :self cs3))
       (if (> (Utilities|Array|Length code) 0)
-        (Class|ACAshFigur|FigurAnwenden :self {ACV} :Code code)
-        (else
-          (CallFunction|FensterStandardCode)))
-      (else
-        (CallFunction|FensterStandardCode))))
+        (Class|ACAshFigur|FigurAnwenden :self {ACV} :Code code))))
   (return))"""
-
-ED_STDCODE = f"""(fn FensterStandardCode ()
-  ; kein gespeicherter Code: festen Standard (alle 18 Felder auf Eintrag 0) anwenden; die Anzeige (CodeFeld liefert ohne Code 0) zeigt dann dasselbe wie die Figur
-  (Utilities|Array|Clear ({VD2}GetCode))
-  (for i (range 18)
-    (Utilities|Array|Add ({VD2}GetCode) 0))
-  (Class|ACAshFigur|FigurAnwenden :self {ACV} :Code ({VD2}GetCode)))"""
 
 VIS2 = lambda v: f'(Utilities|Enum|LiteralenumESlateVisibility "{v}")'  # noqa: E731
 ED_MENUE = f"""(fn HmMenue (An)
@@ -222,11 +211,12 @@ if ABSCHNITT_HM == "ed_dump":
     if g is not None:
         BT.remove_function_graph(b, "ProbeX") if hasattr(BT, "remove_function_graph") else print(TAG, "ProbeX bleibt")
 
-if ABSCHNITT_HM == "ed_figur":   # nur FensterStandardCode, FensterFigur und FensterPod (Nacht 12.11., Aussehen-Fenster: Spielerdaten des Charakters, Standard-Code)
+if ABSCHNITT_HM == "ed_figur":   # nur FensterFigur und FensterPod (FensterStandardCode 12.11. entfernt) (Nacht 12.11., Aussehen-Fenster: Spielerdaten des Charakters, Standard-Code)
     b = unreal.load_asset(P_PK)
-    bt_dsl.write_fn(b, "FensterStandardCode", [], ED_STDCODE, muss=("FigurAnwenden", "Clear"))
-    bt_dsl.write_fn(b, "FensterFigur", [], ED_FIGUR, muss=("FigurVerbinden", "GetAshFigurCode", "FigurAnwenden", "FensterStandardCode"))
+    bt_dsl.write_fn(b, "FensterFigur", [], ED_FIGUR, muss=("FigurVerbinden", "GetAshFigurCode", "FigurAnwenden"))
     bt_dsl.write_fn(b, "FensterPod", [], ED_POD, muss=("SpawnActor", "ApplyCustomization", "LoadPlayerData", "OccupiePod", "MakeTransform", "GetPlayerData", "GetAshCharakterDateiAn"))
+    if "FensterStandardCode" in bt_dsl.graphs(b):
+        BT.remove_function_graph(b, "FensterStandardCode")
     meine.append(P_PK)
     print(TAG, "Pick", kompilieren(P_PK))
     speichern()
@@ -262,8 +252,7 @@ if ABSCHNITT_HM in ("ed_pick", "ed_alles"):
             bt_dsl.write_fn(b, name, [("Neu", "string")], code, muss=muss)
         else:
             bt_dsl.write_fn(b, name, [], code, muss=muss)
-    bt_dsl.write_fn(b, "FensterStandardCode", [], ED_STDCODE, muss=("FigurAnwenden", "Clear"))
-    bt_dsl.write_fn(b, "FensterFigur", [], ED_FIGUR, muss=("FigurVerbinden", "GetAshFigurCode", "FigurAnwenden", "FensterStandardCode"))
+    bt_dsl.write_fn(b, "FensterFigur", [], ED_FIGUR, muss=("FigurVerbinden", "GetAshFigurCode", "FigurAnwenden"))
     bt_dsl.write_fn(b, "FensterPod", [], ED_POD, muss=("SpawnActor", "ApplyCustomization", "LoadPlayerData", "OccupiePod", "MakeTransform", "GetPlayerData"))
     for name, code, muss in (("FensterGesicht", ED_GESICHT, ("SetViewTargetWithBlend", "GetKameraGesicht")), ("FensterSchliessen", ED_SCHLIESSEN, ("DestroyActor", "FensterLager")),
                              ("FensterVerwerfen", ED_VERWERFEN, ("HmNeuEnde",)), ("FensterFertig", ED_FERTIG, ("HmSichern", "HmErsterStartWeiter"))):
