@@ -89,6 +89,8 @@ Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast,
 
 12.11. Vorschau-Farbe: Haar/Brauen/Bart dunkel, Haut natürlich (BP_CharacterView GroomMaterialAusFigur übernimmt die MIDs der Spielfigur; Licht 255/245/230, 3000; RT_CharacterView 1024x2048; H:/ASH 64951ff, G:/Game 6b6b166e0; ed20_inventar_kopf am Bild ok, 52/52). Offen: RT-Größe nur lokal (Content/Ash/Shared/BaseAssets/ steht in .gitignore), kleiner rötlicher Punkt am Scheitel, Bart leicht gesprenkelt.
 
+12.11. Vorschau festgemacht und Kleidung: RT-Größe 1024x2048 per RtGroesse in BP_CharacterView (RT liegt in gitignoriertem BaseAssets; H:/ASH a8e4fe5, G:/Game a036996da; im Play 1024x2048 belegt). Kleidungstest: Leinenhemd/-hose erscheinen sofort in der Vorschau; Leinenschuhe fehlten an Spielfigur und Vorschau (DT_ItemData Ash_Cloth_Linen_Feet ohne Armor Mesh) → behoben (H:/ASH b37beb3, G:/Game 0099e5dab; ed22_12_schuhe am Bild ok, 52/52). Offen: Ablegen per Klick ungeprüft (Enum aus Python nicht übergebbar); übrige Ash_Cloth-Zeilen (Wolle, Leder, Leinenhaube, Kette, Paladin, Schurke, Bürger) ohne MetaHuman-Modell bzw. Armor Mesh, Modelle in Tools/ash_tables/ash_kleidung.csv.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
