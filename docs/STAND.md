@@ -55,6 +55,7 @@ Altes Ash (`G:\Game`, ESRPG-Gerüst) bleibt bis M2 der Rückfall, dort wird nich
 Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage hier ein: Datum, Chat, Frage, gewählter Weg (CLAUDE.md „Nachtbetrieb“). Morgens beantwortet S7even die Fragen auf der [Morgen-Seite](https://claude.ai/artifact/SU93kG7wec45xoyLthXAgH), dann kommen sie mit Antwort ins [Archiv](archiv/fragen-antworten.md). Erledigte Meldungen und Nachträge der Nächte vom 09. bis 11.11. stehen im [Archiv](archiv/stand-fertig.md) unter „Aus STAND übernommen (11.11.2026, Straffung)“.
 
 **Allgemein**
+- 12.11. 1 Uhr, Planer/Prüfer: Ein Lese-Scan blockiert den Editor seit etwa 23:20 (Fenster antwortet nicht, Scan läuft langsam weiter). Mein Editor-Neustart (Stop-Process) wurde von der Rechte-Prüfung abgelehnt. Soll der Planer nachts den Editor beenden dürfen (Freigabe für PowerShell `Stop-Process UnrealEditor` in den Einstellungen)? Vorläufig: Scan zu Ende laufen lassen, Bauer wartet. [Chat: local_e1d5b203-b423-42bd-8ae9-682e37cb458a]
 
 **U5 Figur (Nacht 09./10.11., Überwacher U5), je mit vorläufigem Weg**
 - 20 Ash-Kleidungsstücke ohne MetaHuman-Modell (Liste im U5-Plan unter u5): auf das nächste Ash-Set zeigen? Vorläufig ja.
