@@ -45,6 +45,10 @@ def vorbereiten():
             a.set_editor_property(re.sub(r"(?<=[a-z])(?=[A-Z])", " ", k), wert)
         ps.set_editor_property("armor", a)
         print(f"{TAG} vorher ruestung {a.export_text()[:300]}")
+    if PLAN.get("metahuman"):   # Plan-Schlüssel "metahuman": true: Testdatei-Aussehen = Standard-MetaHuman-Satz der Lobby (K1, GenderType Metahuman) statt Paket-Vorgabe Male (nur Testdateien, CDO im Speicher)
+        lc = unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Components/BPC_LobbyComponent.BPC_LobbyComponent_C"))
+        unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Save/SAV_AshCharacter.SAV_AshCharacter_C")).set_editor_property("CustomizationData", lc.get_editor_property("Player Customization Data"))
+        print(f"{TAG} vorher metahuman: Aussehen aus BPC_LobbyComponent")
     for v in PLAN.get("vorher", []):
         if v["art"] == "kopie":   # Dateien aus einem früheren Testlauf-Ordner in den frischen SaveGames-Ordner kopieren: von, dateien
             import shutil
@@ -219,6 +223,11 @@ def schritt(w, s):
         for sl in s["slots"]:
             f = f"H:/ASH/Saved/SaveGames/{sl}.sav"
             print(f"{TAG} datei {sl} = {hashlib.md5(open(f, 'rb').read()).hexdigest() if os.path.exists(f) else 'fehlt'}")
+        return True
+    if op == "lobvis":   # Sichtbarkeit von Hauptmenü und Szene des Lobby-Menüs (AshMain, AshSzene) ausgeben
+        lob = widgets(w, LOBBYMENU)
+        if lob:
+            print(f"{TAG} lobvis Main={lob[0].get_editor_property('AshMain').get_editor_property('visibility')} Szene={lob[0].get_editor_property('AshSzene').get_editor_property('visibility')}")
         return True
     if op == "vis":   # Sichtbarkeit eines benannten Widgets der Seite ausgeben
         ws = widgets(w, klasse(s["cls"]))
