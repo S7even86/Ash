@@ -17,7 +17,9 @@ in Ash eigene Lösungen zu bauen.
 
 - Kauf = Nutzungsrecht. Erlaubt: das Programm **beim Spielen beobachten,
   untersuchen, testen**, um Ideen zu verstehen .
-- Code zurückübersetzen nur für Schnittstellen (§ 69e) → für Ideen-Suche nicht.
+- Berichte und Funde, die S7even in den Chat schickt, darf Claude verwerten, auch wenn sie auf
+  Dekompilierung beruhen (Freigabe S7even 12.11.; ersetzt die alte Zeile „Code zurückübersetzen
+  nur für Schnittstellen“). Code-Funde werden als Bauprinzipien für Ash übernommen, nicht abgeschrieben.
 - **Kopierschutz/Verschlüsselung umgehen ** .
   Gilt auch für verschlüsselte Datenarchive.
 - Online-Spiele mit Anti-Cheat (NetEase, BattlEye): **nie** Werkzeuge an das laufende Spiel
