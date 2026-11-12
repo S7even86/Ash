@@ -113,6 +113,8 @@ Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast,
 
 12.11. 23 Uhr: Gast-Aussehen zum Server gebaut (S7evens Hand-Ereignis SERVERFigurCode; FigurServerSetzen mit Prüfung, FigurAnServer nach FigurLaden und FigurSpeichern; H:/ASH 5f24465, G:/Game b1a0c7997). Zwei Spieler echt (RPC, Prüfung, Replikation, Anzeige; Auslöser FigurAnwenden/Speichern per Python im eigenen Fenster): Host sieht Gast mit Code B, Gast sieht Host mit A (ed37_* am Bild ok, Langhaar auch auf 10 m), 52/52. Offen: Test auf zwei Rechnern, Reliable-Häkchen nicht auslesbar.
 
+12.11. 23:50: Gemeldet von S7even: In der Ich-Sicht sind die Wimpern sichtbar und der Kopfschatten passt nicht; im Charakter-Creator geht Random nicht. Nicht belegt, weil der Editor ungespeicherte Arbeit von S7even enthält (L_AshLobby, BP_AshGameInstance). Vorbereitet: Tools/ed38_spiel.py/.sh, ed38_plan.json, ed38_dirty.py. Verdacht Wimpern: AshHeadForOwner läuft nur in ThirdPersonCharacter (Set ViewMode, Update Customization); FigurAnwenden/FigurHaarLod setzen Wimpern danach neu → Fix-Vorschlag: AshHeadForOwner(true) am Ende von FigurAnwenden für die lokale Figur. Verdacht Random: FigurZufall nutzt AnzahlVon(Art); sind TeileArt/FarbenArt auf der Creator-Figur leer, ist der Bereich (0,-1).
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
