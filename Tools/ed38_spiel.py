@@ -88,6 +88,15 @@ def kam_tick(w):
     k.get_component_by_class(unreal.CameraComponent).set_editor_property("field_of_view", float(c.get("fov", 35)))
 
 
+def fpv(c):
+    for n in ("First Person View", "FirstPersonView", "first_person_view", "bFirstPersonView"):
+        try:
+            return c.get_editor_property(n)
+        except Exception:  # noqa: BLE001
+            pass
+    return [n for n in dir(c) if "person" in n.lower() or "view" in n.lower()]
+
+
 def schritt(w, s):
     op = s["op"]
     pawn, pc = pawn_pc(w)
@@ -190,9 +199,28 @@ def schritt(w, s):
         return True
     if op == "kopf":   # ED38: Kopfteile (Gesicht, Groom-Bauteile): owner_no_see, cast_hidden_shadow, sichtbar, Groom-Asset
         for c in pawn.get_components_by_class(unreal.PrimitiveComponent):
-            if isinstance(c, unreal.GroomComponent) or (isinstance(c, unreal.SkeletalMeshComponent) and "Face" in c.get_name()):
+            if isinstance(c, unreal.GroomComponent) or (isinstance(c, unreal.SkeletalMeshComponent) and c.get_name() != "BodyMesh" and c.get_name() != "Mesh"):
                 ga = c.get_editor_property("groom_asset") if isinstance(c, unreal.GroomComponent) else None
                 print(f"{TAG} kopf[{s.get('tag','')}] {c.get_name()} ownerNoSee={c.get_editor_property('owner_no_see')} hiddenShadow={c.get_editor_property('cast_hidden_shadow')} visible={c.is_visible()} hidden_in_game={c.get_editor_property('hidden_in_game')} groom={ga.get_name() if ga else None}")
+        return True
+    if op == "fp":   # ED38: Ich-Sicht-Schalter der Spielerkomponente und Kopfteil-Namen mit Flag
+        pcmp = pawn.get_editor_property("BP_PlayerComponent")
+        fl = [c.get_name() + ("*" if c.get_editor_property("owner_no_see") else "") for c in pawn.get_components_by_class(unreal.GroomComponent)]
+        print(f"{TAG} fp t={st['t']:.1f} FirstPersonView={fpv(pcmp)} locally={pawn.is_locally_controlled()} grooms={fl}")
+        return True
+    if op == "kopfflags":   # ED38: nur Laufzeit - Kopfteile (Gesicht, Grooms) auf owner_no_see/cast_hidden_shadow = v setzen (Vorher-Zustand nachstellen)
+        for c in pawn.get_components_by_class(unreal.PrimitiveComponent):
+            if isinstance(c, unreal.GroomComponent) or c.get_name() == "NODE_AddSkeletalMeshComponent-3":
+                c.set_editor_property("owner_no_see", bool(s["v"]))
+                c.set_editor_property("cast_hidden_shadow", bool(s["v"]))
+        print(f"{TAG} kopfflags {s['v']}")
+        return True
+    if op == "ruf":   # ED38: Blueprint-Funktion der Figur aufrufen (nur Laufzeit), z. B. AshHeadForOwner(true)
+        try:
+            r = pawn.call_method(s["fn"], args=tuple(s.get("args", [])))
+            print(f"{TAG} ruf {s['fn']} ok {r}")
+        except Exception as e:  # noqa: BLE001
+            print(f"{TAG} ruf {s['fn']} FEHLER {str(e)[:200]}")
         return True
     if op == "fremd":   # Fremd-Ansicht: OwnerNoSee an allen Bauteilen der Spielfigur aus (nur Laufzeit), damit die Zusatzkamera Kopf/Gesicht wie ein anderer Spieler sieht
         n = 0
