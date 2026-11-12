@@ -2885,3 +2885,21 @@ Der Bau-Chat hat nur das Gerüst gebaut. Haus, Bäume, Feuerstelle und alles Sch
 **Wenn du fertig bist:** im Chat „Lager fertig“ sagen. Dann richtet der Bau-Chat Kameras und Belichtung nach (Gesichter und Kleidung klar zu sehen, kein Gegenlicht auf die Figuren), stellt den Editor-Platz mit der Figur ein und macht die Bilder bei 1280 und 1920.
 
 **Gelernt (Bau-Chat):** Änderungen an vorhandenen Actors per Skript speichern nur, wenn vorher `actor.modify()` aufgerufen wurde; sonst gilt die Karte als unverändert und `save_current_level()` schreibt nichts. Ein Strahl von oben trifft auch die Mausfläche der Pods (Kollisionsbox) und liefert eine falsche Bodenhöhe: Pods vorher übergehen. In Unreal heißt Yaw plus „nach rechts drehen“.
+
+## 65. Lager: Netzereignisse für das Aussehen der Mitspieler von Hand anlegen (12.11.)
+Warum von Hand: Werkzeuge können bei Ereignissen „Replicates“ nicht setzen. Ohne diese zwei Ereignisse zeigen die Lager-Plätze der Mitspieler nur die Standardfigur. Der eigene Platz geht schon.
+
+**Blueprint öffnen:** Content Browser → `BPC_LobbyComponent` doppelklicken → Reiter EventGraph.
+
+**A. Ereignis `SERVERFigurCode`**
+1. Rechtsklick in eine freie Fläche → „Add Custom Event“ → Name `SERVERFigurCode`, Enter.
+2. Knoten anklicken. Details → „Inputs“ → **+**. Name `Code`. Typ **Integer**. Rechts neben dem Typ auf das Symbol klicken und **Array** wählen.
+3. Bei „Replicates“ **Run on Server** wählen, „Reliable“ anhaken.
+
+**B. Ereignis `CLIENTFigurCode`**
+1. Rechtsklick → „Add Custom Event“ → Name `CLIENTFigurCode`.
+2. **+** → Name `Player Unique ID`, Typ **String**.
+3. **+** → Name `Code`, Typ **Integer**, als **Array**.
+4. „Replicates“: **Run on owning Client**, „Reliable“ anhaken.
+
+**Zum Schluss:** Kompilieren (Compile), speichern (Strg+S). Die Knoten dürfen leer bleiben. Claude verbindet sie danach so wie die vorhandenen `SERVERUpdateCustomization` und `CLIENTUpdateCustomization` und prüft das mit zwei Spielern.
