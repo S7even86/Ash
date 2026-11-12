@@ -94,7 +94,7 @@ STEPS = [
     ("K", "P"), ("C", "P schließt das Pausenmenü", 'not sicht("/Game/Ash/UI/Mission/W_PauseMenu")'),
     ("K", "C"), ("C", "Spieltaste C (Ducken) kommt an", 'pawn.get_editor_property("character_movement").is_crouching()'),
     ("K", "C"),
-    ("P", 'goto("AshT_9_Truhe_Voll", 130, -25)'), ("K", "E"), ("C", "Kiste öffnet mit E", "offen() and lay() == 2"),
+    ("P", 'goto("AshT_9_Truhe_Voll", 100, -35)'), ("K", "E"), ("C", "Kiste öffnet mit E", "offen() and lay() == 2"),
     ("K", "Q"), ("C", "Q blättert an der Kiste nicht", "offen() and lay() == 2"),
     ("K", "Shift+G"), ("C", "Shift+G lagert alles ein", "'Ash_Wood' not in items()"),
     ("K", "T"), ("C", "T nimmt alles", "'Ash_Wood' in items()"),
