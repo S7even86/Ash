@@ -225,6 +225,39 @@ def schritt(w, pawn, s):
                     z += f" mesh={m.get_path_name().split('/')[-1] if m else None} leader={ld.get_name() if ld else None}"
                 print(f"{TAG} akteur   {z}")
         return True
+    if op == "groom":   # Haar-Bauteile: Asset, Bindung, Sichtbarkeit, Haarfarb-Werte (ed18)
+        for a in ([pawn] + list(unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor)) if s.get("alle") else [pawn]):
+            if s.get("nur") and s["nur"] not in a.get_class().get_name():
+                continue
+            for c in a.get_components_by_class(unreal.GroomComponent):
+                for k_, v_ in s.get("setze", {}).items():   # Eigenschaft an allen Grooms des Ziels setzen (ed18, nur im Play-Abbild)
+                    c.set_editor_property(k_, v_)
+                try:
+                    ga = c.get_editor_property("groom_asset"); bi = c.get_editor_property("binding_asset")
+                    z = f"{a.get_name()}/{c.get_name()} groom={ga.get_name() if ga else None} bind={bi.get_name() if bi else None} sichtbar={c.is_visible()} hidden={c.get_editor_property('hidden_in_game')} ownerNoSee={c.get_editor_property('owner_no_see')} eltern={c.get_attach_parent().get_name() if c.get_attach_parent() else None}"
+                    for pn in ("hairMelanin", "hairRedness", "RegionMelanin"):
+                        for mi in range(c.get_num_materials()):
+                            m = c.get_material(mi)
+                            if m and mi == 0:
+                                z += f" {pn}={m.get_scalar_parameter_value(pn) if hasattr(m, 'get_scalar_parameter_value') else '?'}"
+                    try:
+                        z += f" ASSET={ga.get_path_name().split('.')[0] if ga else None} assetmats={[ (g.get_editor_property('material').get_name() if g.get_editor_property('material') else None) for g in ga.get_editor_property('hair_groups_materials')]}"
+                    except Exception as e:  # noqa: BLE001
+                        z += f" assetmats? {str(e)[:60]}"
+                    z += f" mats={[ (c.get_material(i).get_name() if c.get_material(i) else None) for i in range(c.get_num_materials())]}"
+                    print(f"{TAG} groom {z}")
+                except Exception as e:  # noqa: BLE001
+                    print(f"{TAG} groom {c.get_name()} ? {str(e)[:100]}")
+        return True
+    if op == "capture":   # SceneCapture2D der Inventar-Vorschau: Eigenschaften lesen/setzen (ed18): setze {name: wert-text}
+        for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor):
+            if "CharacterView" not in a.get_class().get_name():
+                continue
+            for c in a.get_components_by_class(unreal.SceneCaptureComponent2D):
+                for k_, v_ in s.get("setze", {}).items():
+                    c.set_editor_property(k_, getattr(unreal.SceneCaptureSource, v_) if k_ == "capture_source" else v_)
+                print(f"{TAG} capture src={c.get_editor_property('capture_source')} everyframe={c.get_editor_property('capture_every_frame')} fov={c.get_editor_property('fov_angle')} showflags={[ (str(x.get_editor_property('show_flag_name')), x.get_editor_property('enabled')) for x in c.get_editor_property('show_flag_settings') if str(x.get_editor_property('show_flag_name')) in ('HairStrands','SkeletalMeshes','Lighting','PostProcessing','Translucency','Tonemapper','ToneCurve','Bloom','ScreenSpaceReflections','GlobalIllumination','Lumen','Grooms')]} lodscale={c.get_editor_property('lod_distance_factor') if hasattr(c,'lod_distance_factor') else '?'}")
+        return True
     if op == "ende":
         st["ende"] = True
         return True
