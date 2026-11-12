@@ -105,6 +105,8 @@ Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast,
 
 12.11. Prüf-Team Bedienung behoben (H:/ASH 0a116fb, G:/Game 1d30f5acf, 52/52, ed31_nach_* am Bild ok): C4 NECK/RING ausgeblendet, C5 Meldung „Backpack“ aus ST_AshUI + dunkler Hintergrund, C2 Lager-Hilfstexte 14, C8 „Nothing nearby“. A7/A8/A9 im Play nicht nachweisbar, nichts geändert (G:/Game 3b0e1643c). Neuer Fund ed31_lager_kopf: Lager-Figur aus normaler Entfernung kahl (Groom-LOD ab Entfernung = Cards ohne Cards, wie in der Vorschau) – trifft vermutlich alle Figuren im Spiel. Invite-Kästchen überlappen. Offen: DE-Texte noch nicht in locres (Tools/sprache/lokalisierung.sh), „Rucksack voll …“ fest deutsch.
 
+12.11. Haar auf Entfernung behoben: AC_AshFigur.FigurHaarLod (LODBias -6 für Hair/Beard/Brows/Lashes, am Ende FigurAnwenden; H:/ASH 4d52d40, G:/Game 5798074cb). ed32_vergleich_abstand am Bild: vorher ab 6 m kahl, nachher bis 20 m Haar und Bart. Kosten 0,6 ms GPU je Figur, 1,46 ms bei 4 Lager-Figuren. 52/52. Invite-Kästchen an belegten Plätzen schon richtig; Überlappung Pod 3/4 kommt von der Pod-Lage auf L_AshLobby (S7even, Anleitung 64).
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
