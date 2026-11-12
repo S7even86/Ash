@@ -77,6 +77,8 @@ Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast,
 
 12.11. 12 Uhr: Spielfigur in Bewegung (L_AshTests, Tools/hm_bewegung.py/.sh, hm_bew_plaene.py; G:\Game 675742fa8, 454848c71, ae17c6062; Bilder ed12_spiel_*): Hals/Kopf in dritter Person bei Stand, Gehen, Laufen, Drehen, Blick nahtlos – abgenommen. Offen: (1) ~~AshHeadForOwner Accessed None~~ behoben 12.11. (IsValid-Wache AshOwnerNoSee, H:\ASH 1bd072d, G:\Game 7b4a5d6fd; letzter Lauf 0 Accessed None, Bilder ed13_*); (2) Ich-Sicht ohne sichtbaren Körper beim Blick nach unten: S7even 12.11. „so lassen“; (3) Haar der Spielfigur wirkt fast kahl (Kurzhaar, wie im Lager); (4) Setzen von max_walk_speed per Python ließ Gesicht/Haar verschwinden (Prüf-Artefakt oder echter Fehler beim Sprint, ungeprüft).
 
+12.11. nachmittags: Testkarte L_AshTests Platz „Save“ im Hof 14 (H:\ASH a3d3602, G:\Game 457b0e069), am Bild ok. Fenster-Prüfung jetzt 45/52 (vorher 52/52): P schließt das Pausenmenü nicht mehr, sechs Folgefehler (C, Kiste E/Q/Shift+G/Tab, Werkbank E). Wurzel offen, Rückschritt – nach der Inventar-Vorschau beheben. Inventar-Vorschau BP_CharacterView zeigt UE5-Paketfigur (S7even 12.11.: „mach das“) → Bauer läuft.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
