@@ -81,6 +81,8 @@ Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast,
 
 12.11. P-Taste: Fenster-Prüfung wieder 52/52 (H:\ASH 2f65245: P-Knoten in BP_PlayerController „Execute When Paused“, nötig seit Pause-Umbau c27cc11; G:\Game 59ff97347: Prüfskript Kisten-Blick 100/-35). Offen Handtest: Kiste aus 130 cm schräg (Ich-Sicht) anwählbar? Inventar-Vorschau bei Direkt-Play schon MetaHuman; ohne Spielstand (Fenster-Prüfung) Paketfigur → Bauer an Ersatz-Figur.
 
+12.11. Ersatz-Figur: Wurzel war der alte Prüf-Spielstand saves_v2 (SAVE_Customization vom 05.11., GenderType Male). BPC_PlayerComponent.LoadCustomizationData gibt bei Male jetzt die MetaHuman-Vorgabe zurück (H:\ASH e687cc3, G:\Game 5efe2041c); Female unverändert (Frau-Entwurf offen). Am Bild ed16_d: MetaHuman mit Hemd, keine Schulterteile; Fenster-Prüfung 52/52. Offen klein: roter Paket-Text „METAHUMAN Character does not apply clothing…“ unter der Inventar-Vorschau, Kopf oben abgeschnitten, Haar wirkt kahl.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
