@@ -329,12 +329,12 @@ def s_a2(ws):
         lc(ws[0]).call_method("FigurVerteilen", args=(CODE_A,))
         st["a2"], st["a2t"] = 3, st["t"]
     elif st["a2"] == 3 and st["t"] - st["a2t"] > 2:
-        z = log_neu("FIGURCODE verworfen", st["log_a2"])
+        z = [x for x in log_neu("FIGURCODE", st["log_a2"]) if "verworfen" in x or "zu schnell" in x]   # ed36: zu schneller Code wird nachgesendet statt verworfen
         for x in z:
             print(f"{TAG} LOG {x}")
         chk("A2 zu lang verworfen", any("zu lang" in x for x in z))
         chk("A2 Wert unter 0 verworfen", any("unter 0" in x and "Wert" in x for x in z))
-        chk("A2 zweiter Aufruf unter 0,5 s verworfen", any("zu schnell" in x for x in z))
+        chk("A2 zweiter Aufruf unter 0,5 s nicht angenommen (wird nachgesendet)", any("zu schnell" in x for x in z))
         chk("A2 genau drei Verstoesse", len(z) == 3, f"n={len(z)}")
         return True
     return False
