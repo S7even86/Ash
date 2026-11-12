@@ -48,7 +48,7 @@ def vorbereiten():
     if PLAN.get("metahuman"):   # Plan-Schlüssel "metahuman": true: Testdatei-Aussehen = Standard-MetaHuman-Satz der Lobby (K1, GenderType Metahuman) statt Paket-Vorgabe Male (nur Testdateien, CDO im Speicher)
         lc = unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Components/BPC_LobbyComponent.BPC_LobbyComponent_C"))
         unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Save/SAV_AshCharacter.SAV_AshCharacter_C")).set_editor_property("CustomizationData", lc.get_editor_property("Player Customization Data"))
-        print(f"{TAG} vorher metahuman: Aussehen aus BPC_LobbyComponent")
+        print(f"{TAG} vorher metahuman: Aussehen aus BPC_LobbyComponent, GenderType={unreal.get_default_object(unreal.load_class(None, '/Game/Ash/Core/Save/SAV_AshCharacter.SAV_AshCharacter_C')).get_editor_property('CustomizationData').export_text()[:160]}")
     for v in PLAN.get("vorher", []):
         if v["art"] == "kopie":   # Dateien aus einem früheren Testlauf-Ordner in den frischen SaveGames-Ordner kopieren: von, dateien
             import shutil
@@ -313,8 +313,21 @@ def schritt(w, s):
         for i, pod in enumerate(pods[:s["n"]]):
             pod.call_method("Load Pod", (namen[i], f"T{i}", i % 2 == 0, None))
             if s.get("echt", True):   # wie BPC_LobbyComponent.CLIENTLoadPod: danach LoadPlayerData (Standard-Spielerdaten) und ApplyCustomization (Standard-Aussehen)
-                pod.call_method("Load Player Data", (unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Save/SAV_AshCharacter.SAV_AshCharacter_C")).get_editor_property("PlayerData"),))
-                pod.call_method("Apply Customization", (unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Save/SAV_Customization.SAV_Customization_C")).get_editor_property("Customization Data"),))
+                pd_ = unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Save/SAV_AshCharacter.SAV_AshCharacter_C")).get_editor_property("PlayerData")
+                if PLAN.get("ruestung") and s.get("hemd"):   # Option hemd: Ausrüstung aus dem Plan-Schlüssel ruestung auch im Lager (sonst nur in den Charakter-Dateien)
+                    import re
+                    a_ = pd_.get_editor_property("armor")
+                    for k_, w_ in PLAN["ruestung"].items():
+                        a_.set_editor_property(re.sub(r"(?<=[a-z])(?=[A-Z])", " ", k_), w_)
+                    pd_.set_editor_property("armor", a_)
+                cd_ = (unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Components/BPC_LobbyComponent.BPC_LobbyComponent_C")).get_editor_property("Player Customization Data") if s.get("mh")
+                       else unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Save/SAV_Customization.SAV_Customization_C")).get_editor_property("Customization Data"))   # Option mh: MetaHuman-Satz der Lobby statt Paket-Vorgabe Male
+                if s.get("hemd"):   # Option hemd: erst Aussehen (setzt das Geschlecht), dann Spielerdaten, damit die Ausrüstung das richtige Mesh bekommt (wie im Aussehen-Fenster)
+                    pod.call_method("Apply Customization", (cd_,))
+                    pod.call_method("Load Player Data", (pd_,))
+                else:
+                    pod.call_method("Load Player Data", (pd_,))
+                    pod.call_method("Apply Customization", (cd_,))
         print(f"{TAG} pods {len(pods)} gefunden, {min(len(pods), s['n'])} belegt")
         return True
     if op == "zeige":   # Widget einer Klasse erzeugen und einblenden (Bildpruefung eigener Fenster in der Lager-Karte): cls
@@ -351,6 +364,66 @@ def schritt(w, s):
         cdo_ = unreal.get_default_object(unreal.load_asset("/Game/Ash/Core/BP_AshGameInstance").generated_class())
         cdo_.set_editor_property("AshCharakterDateiAn", bool(s["v"]), unreal.PropertyAccessChangeNotifyMode.NEVER)
         print(f"{TAG} schalter = {cdo_.get_editor_property('AshCharakterDateiAn')}")
+        return True
+    if op == "augen":   # je Lager-Platz mit Figur-Bauteil: AshFigurCode und Iris-Werte der Gesichts-Materialien ausgeben (nur lesen)
+        pc = unreal.load_asset("/Game/Ash/Core/BP_LobbyPod").generated_class()
+        acc = unreal.load_asset("/Game/Ash/Characters/Player/Figur/AC_AshFigur").generated_class()
+        for pod in sorted(unreal.GameplayStatics.get_all_actors_of_class(w, pc), key=lambda a: a.get_name()):
+            ac_ = pod.get_component_by_class(acc)
+            print(f"{TAG} augen {pod.get_name()} code={list(ac_.get_editor_property('AshFigurCode')) if ac_ else 'kein AC'}")
+            for c in pod.get_components_by_class(unreal.SkeletalMeshComponent):
+                for i, m in enumerate(c.get_materials()):
+                    if m and "eye" in m.get_name().lower():
+                        try:
+                            wte = [m.get_scalar_parameter_value(n) for n in ("Iris Primary Color Hue", "Iris Primary Color Value")]
+                        except Exception:  # noqa: BLE001
+                            wte = "?"
+                        print(f"{TAG} augen   {c.get_name()}[{i}] {m.get_name()} ({m.get_class().get_name()}) hue/value={wte}")
+        return True
+    if op == "hals":   # Kamera-Nahbild vom Halsansatz: ziel "editor" (BP_AshEditorFigur) oder "lager" (pod = Nummer, nach Name sortiert), winkel 0 = von vorn, 90 = seitlich, dist (cm, 55), bone (neck_01), fov (40), dz (-4)
+        import math
+        if s["ziel"] == "editor":
+            ac_ = unreal.load_asset("/Game/Ash/Characters/Player/Figur/BP_AshEditorFigur").generated_class()
+            ziele = unreal.GameplayStatics.get_all_actors_of_class(w, ac_)
+        else:
+            pc_ = unreal.load_asset("/Game/Ash/Core/BP_LobbyPod").generated_class()
+            ziele = sorted(unreal.GameplayStatics.get_all_actors_of_class(w, pc_), key=lambda a: a.get_name())
+        if not ziele:
+            st["fehler"].append(f"hals: kein Ziel {s['ziel']}")
+            return True
+        z = ziele[s.get("pod", 0)] if s["ziel"] != "editor" else ziele[-1]
+        cm = unreal.GameplayStatics.get_player_camera_manager(w, 0)
+        if "ref" not in st:   # Blickrichtung der ersten Kamera merken (die Figur schaut zur Lobby-/Editor-Kamera)
+            st["ref"] = cm.get_camera_location()
+        bone = s.get("bone", "neck_01")
+        hals = None
+        for c in z.get_components_by_class(unreal.SkeletalMeshComponent):
+            if c.get_editor_property("skeletal_mesh_asset") is not None and c.get_bone_index(bone) >= 0:
+                hals = c.get_socket_location(bone)
+                break
+        if hals is None:
+            st["fehler"].append(f"hals: Knochen {bone} fehlt an {z.get_name()}")
+            return True
+        hals = unreal.Vector(hals.x, hals.y, hals.z + s.get("dz", -4))
+        dx, dy = st["ref"].x - hals.x, st["ref"].y - hals.y
+        n = math.hypot(dx, dy) or 1.0
+        dx, dy = dx / n, dy / n
+        a = math.radians(s.get("winkel", 0))
+        ex, ey = dx * math.cos(a) - dy * math.sin(a), dx * math.sin(a) + dy * math.cos(a)
+        d = s.get("dist", 55)
+        pos = unreal.Vector(hals.x + ex * d, hals.y + ey * d, hals.z + 3)
+        rot = unreal.MathLibrary.find_look_at_rotation(pos, hals)
+        if "halskam" not in st:
+            kams = unreal.GameplayStatics.get_all_actors_of_class(w, unreal.CameraActor)   # Spawnen ist aus Python im Play nicht frei: vorhandene Karten-Kamera (Gesicht, sonst irgendeine) im Play-Abbild verschieben
+            if not kams:
+                st["fehler"].append("hals: keine CameraActor in der Welt")
+                return True
+            st["halskam"] = ([k for k in kams if "Gesicht" in k.get_actor_label()] or kams)[0]
+        kam = st["halskam"]
+        kam.set_actor_location_and_rotation(pos, rot, False, True)
+        kam.get_component_by_class(unreal.CameraComponent).set_editor_property("field_of_view", float(s.get("fov", 40)))
+        unreal.GameplayStatics.get_player_controller(w, 0).set_view_target_with_blend(kam, 0.0)
+        print(f"{TAG} hals {s['ziel']} {z.get_name()} {bone}=({hals.x:.0f},{hals.y:.0f},{hals.z:.0f}) winkel={s.get('winkel', 0)} kamera=({pos.x:.0f},{pos.y:.0f},{pos.z:.0f})")
         return True
     if op == "ende":
         st["ende"] = True
