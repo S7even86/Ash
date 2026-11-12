@@ -76,7 +76,7 @@ except Exception as e:  # noqa: BLE001
 # Karten-Regel (S7even 11.11.): geladene Karte nie neu laden; ist eine Karte ungespeichert, Abbruch (L_AshLobby baut S7even selbst)
 _cur = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world().get_path_name().split(".")[0]
 _dirty = [str(x) for x in unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages()]
-if _dirty:
+if _dirty and not (PLAN.get("karte_dirty_ok") and _cur == MAP and all(MAP in d for d in _dirty)):   # Plan-Schluessel karte_dirty_ok: Karte nur durch Neuaufbau der Akteure nach Blueprint-Aenderung ungespeichert, Karte ist schon geladen (kein Laden, kein Speichern)
     raise RuntimeError(f"{TAG}: Karte ungespeichert {_dirty}, kein Laden, kein Play")
 if _cur != MAP:
     unreal.EditorLoadingAndSavingUtils.load_map(MAP)
@@ -329,6 +329,13 @@ def schritt(w, s):
                     pod.call_method("Load Player Data", (pd_,))
                     pod.call_method("Apply Customization", (cd_,))
         print(f"{TAG} pods {len(pods)} gefunden, {min(len(pods), s['n'])} belegt")
+        return True
+    if op == "paketpod":   # echter Lager-Weg: BPC_LobbyComponent.CLIENTLoadPod am ersten Spieler (Spielerdaten mit Plan-Schluessel ruestung, Aussehen = Paket-Vorgabe der Datei SAV_Customization, Male): name, id
+        lc_ = unreal.GameplayStatics.get_player_controller(w, 0).get_component_by_class(unreal.load_class(None, "/Game/Ash/Core/Components/BPC_LobbyComponent.BPC_LobbyComponent_C"))
+        pd_ = unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Save/SAV_AshCharacter.SAV_AshCharacter_C")).get_editor_property("PlayerData")
+        cd_ = unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Save/SAV_Customization.SAV_Customization_C")).get_editor_property("Customization Data")
+        lc_.call_method("CLIENT Load Pod", (s.get("name", "Testa"), s.get("id", "T9"), False, cd_, pd_, None))
+        print(f"{TAG} paketpod CLIENTLoadPod gerufen, Gender-Vorgabe der Datei: {cd_.export_text()[-60:]}")
         return True
     if op == "zeige":   # Widget einer Klasse erzeugen und einblenden (Bildpruefung eigener Fenster in der Lager-Karte): cls
         wc = klasse(s["cls"])
