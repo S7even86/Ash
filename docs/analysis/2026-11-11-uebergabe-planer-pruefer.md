@@ -83,6 +83,8 @@ Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast,
 
 12.11. Ersatz-Figur: Wurzel war der alte Prüf-Spielstand saves_v2 (SAVE_Customization vom 05.11., GenderType Male). BPC_PlayerComponent.LoadCustomizationData gibt bei Male jetzt die MetaHuman-Vorgabe zurück (H:\ASH e687cc3, G:\Game 5efe2041c); Female unverändert (Frau-Entwurf offen). Am Bild ed16_d: MetaHuman mit Hemd, keine Schulterteile; Fenster-Prüfung 52/52. Roter Paket-Text und Kopf-Ausschnitt behoben (W_ArmorPanel, H:\ASH 0cec920, G:\Game 2d7da2299; ed17_inventar am Bild ok, 52/52). Offen: Haar wirkt kahl.
 
+12.11. Haare: Spielfigur und Lager-Pod zeigen Bürstenschnitt, Brauen und Bart klar (AC_AshFigur: GroomMaterialFrei räumt Überschreib-Materialien, FigurStandard setzt Code [0] ohne Spielstand; H:\ASH 134415f, 2be540e; G:\Game 3b07ff41f; ed18_nachher_vorn/lager am Bild ok, 52/52). Offen: Inventar-Vorschau (SceneCapture) zeichnet keine Haar-Strähnen, Kopf kahl und Bild dunkel (ed18_nachher_inventar_kopf).
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
