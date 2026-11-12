@@ -56,6 +56,14 @@ Seit 23 Uhr dazu, am Bild geprüft:
 
 12.11. 2 Uhr: Aussehen-Fenster gebaut, Code geprüft, im Play NICHT belegt (H:\ASH `42db756`, G:\Game `2c74baafc`, `8e6b08854`). FensterPod lädt `CHAR_<Id>[_Host]` → LoadPlayerData; ohne Code wendet `FensterStandardCode` 18× Eintrag 0 an (Anzeige = Figur). Vorbehalt Prüfer: Ohne gespeicherten Code zeigt das Fenster jetzt Code 0, das Spiel aber weiter das Paket-Standardaussehen, bis „Done“ speichert. Play-Lauf brach ab: `L_AshTests` ungespeichert (Lese-Markierungen der Scans) → Editor muss ohne Speichern neu starten (Planer darf nicht: Rechte-Prüfung). Plan liegt fertig in `H:/ASH/Saved/qa/hm/plan.json`; Plan-Schlüssel `ruestung` in hm_play.py setzt die Felder noch nicht (Log: alle leer), vor dem Lauf beheben.
 
+12.11. 2:15 Gegenprüfung (unabhängiger Prüfer, vom Planer nachgeprüft):
+- HOCH, bestätigt: `FensterStandardCode` zurücknehmen. Construct ruft FensterAnwenden → `FigurSpeichern` (`u5_u6_05_fenster.py` F_ANWENDEN): Schon das Öffnen schreibt 18× 0 nach SAV_Customization, danach wendet FigurLaden ihn im Spiel an (Öffnen + Back ändert das Aussehen). Wurzel „Eyes Brown“ neu suchen: Was macht FigurAnwenden mit leerem Code (lässt es das Paket-Aussehen stehen oder setzt es 0)? Anzeige dann aus dem echten Zustand lesen, nichts speichern.
+- Mittel: FensterPod nimmt Spielerdaten aus CHAR_<Id>, Aussehen aber aus der gemeinsamen SAV_Customization (New Character trägt Gesicht des zuletzt gewählten). Prüfen, ob AussehenHolen beim Wählen immer läuft.
+- Mittel: Schalter aus/kein Charakter → Fenster zeigt Unterwäsche, Lager dieselbe Figur mit Ausrüstung. Bei Schalter aus den alten Weg des Lagers (Laufzeit-Spielerdaten) nehmen.
+- Niedrig: leere Id lädt `CHAR__Host` (DoesSaveGameExist fehlt); Anzeigenamen greifen im gepackten Spiel nicht (nur Objektname), besser Tags; feste 18.
+- Mittel, Koop: FensterLager zeigt Invite an jedem freien Platz, auch beim Gast; mit zwei Spielern prüfen.
+- `ruestung` in hm_play.py kaputt (FName leer = None, Regex greift nicht); Bauer behebt gerade.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
