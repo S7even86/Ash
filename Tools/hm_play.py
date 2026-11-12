@@ -408,6 +408,13 @@ def schritt(w, s):
             if isinstance(c, unreal.GroomComponent):
                 ga, gb = c.get_editor_property("groom_asset"), c.get_editor_property("binding_asset")
                 zeile += f" groom={ga.get_name() if ga else None} bind={gb.get_name() if gb else None}"
+                for m in c.get_materials():
+                    if m is None:
+                        continue
+                    try:
+                        zeile += f" | {m.get_name()} melanin={m.get_scalar_parameter_value('hairMelanin'):.2f} redness={m.get_scalar_parameter_value('hairRedness'):.2f}"
+                    except Exception:  # noqa: BLE001
+                        zeile += f" | {m.get_name()} (kein hairMelanin)"
             print(f"{TAG} teile   {zeile}")
             if isinstance(c, unreal.SkinnedMeshComponent) and s.get("masken"):
                 for i, m in enumerate(c.get_materials()):
