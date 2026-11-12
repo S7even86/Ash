@@ -62,6 +62,19 @@ Mit Play, als Ergänzung zu `check_trainingdummy.py`: eine Messreihe an der Test
 
 Geschätzter Aufwand: Schritt 1 eine Stunde, Schritte 2 und 3 vier bis sechs Stunden (zwölf Quellen, Tabellen-Import ist vorhanden), Schritt 4 je nach Antworten zwei bis vier Stunden, Messreihe und Handtest zwei Stunden. Zusammen 9 bis 13 Stunden, ein Bau-Chat mit zwei Abenden.
 
+### 5. Ergänzungen aus Crimson Desert (12.11., Vorschläge)
+
+Aus `docs/reference/fremde-spiele-analyse.md` §3.2a, abgeglichen mit dem Balance-Bericht vom 11.11. (`docs/analysis/2026-11-11-balance-check-kampf.md`). Noch nicht von S7even entschieden.
+
+1. **Rüstung als Prozent-Abzug auf eingehenden Schaden.** Löst „Leder = Kette = Platte“ (Befund 3) und stützt Option (a) bei Frage 1.
+2. **Krit als zwei Zeilen:** `spieler,*,KritChance` und `spieler,*,KritMultiplikator` (heute 5 % × 1,5 in der Vorlage). Nichts neu bauen, nur führen. Stützt Option (a) bei Frage 2.
+3. **Material-Bonus allgemein:** Bereich `waffe` bekommt je Zielmaterial einen Faktor (Axt gegen Holz, Hacke gegen Stein). Damit lässt sich Befund 1 lösen: Kampfschaden der Axt senken, Holzbonus behalten.
+4. **Schadenszahlen nur zum Testen** an der Testpuppe (`check_trainingdummy.py`), nie im Spiel. Passt zu „Lebensbalken und Schadenszahlen“ unten (Paket 14).
+5. **Benannter Ablehnungsgrund:** Wird Schaden verworfen, schreibt das Spiel eine Log-Zeile mit Grund (Ziel nicht schadbar, eigener Treffer, Rüstung 100 %). Hilft im Koop bei der Fehlersuche.
+6. **Erst prüfen, ob nur der Host rechnet.** Ob die ESRPG-Vorlage Schaden nur auf dem Server berechnet, ist nicht geprüft. Gehört zur Messreihe in Abschnitt 3.
+
+Nicht hier, sondern im Schwert-Kapitel: Super-Rüstung bei schwerer Kombo und Aufladen, Treffer nur im Animations-Fenster.
+
 ## Was nicht dazugehört
 
 - Ausdauer-Kosten je Schlag und Haltung „müde“ (Kapitel 7).

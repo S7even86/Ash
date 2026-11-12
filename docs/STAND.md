@@ -67,7 +67,7 @@ Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage 
 
 
 ## Fertig (kurz, neueste oben)
-- **Kampf-Lehren Schaden und Krit (12.11.):** 16 Bauprinzipien aus einem fremden Crimson-Desert-Bericht übernommen, ohne dessen Dekompilier-Funde weiterzuverfolgen. Nichts gebaut, [§3.2a](reference/fremde-spiele-analyse.md), [Übergabe](analysis/2026-11-12-uebergabe-kampf-lehren-crimson-desert.md). Datei bleibt laut S7even so, wie sie ist (§2 gekürzt).
+- **Kampf-Lehren Schaden und Krit (12.11.):** 16 Bauprinzipien aus einem fremden Crimson-Desert-Bericht übernommen, ohne dessen Dekompilier-Funde weiterzuverfolgen. Nichts gebaut, [§3.2a](reference/fremde-spiele-analyse.md), [Übergabe](analysis/2026-11-12-uebergabe-kampf-lehren-crimson-desert.md). Datei bleibt laut S7even so, wie sie ist (§2 gekürzt). Sechs Vorschläge für Kapitel 8 im [Entwurf §5](superpowers/specs/2026-11-02-schaden-eine-stelle-design.md).
 - **BPC_ServerSaveSystem zurückgeholt (11.11.):** versehentlich gespeicherte Test-Funktion `AshSchluessel` entfernt, Datei mit Freigabe von S7even aus Git zurückgeholt (Editor zu).
 - **Bewegungs-Sichtung für den MetaHuman (09.11., Loop, kein Bau in H:\ASH):** Runde 0 fertig, Befund `MH_Ash_M` fehlt in H:\ASH. Gekürzt am 11.11.2026, [Einzelheiten](analysis/2026-11-09-bewegung-metahuman-vergleich.md).
 - **U4a-Fenster in A3 (09.11., Leitung): fertig, Handtest bestanden** Gekürzt am 09.11.2026, [Bericht](analysis/2026-11-09-u4a-a3-bericht.md).
