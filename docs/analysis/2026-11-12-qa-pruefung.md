@@ -11,14 +11,14 @@ Alle H:\ASH-Commits sind im Play geprüft. Die Fenster-Prüfung stand nach jedem
 
 | Befund | Stufe | Behebung | H:\ASH | Beleg |
 |---|---|---|---|---|
-| A6 Fremde Figuren im Spiel ohne Aussehen | Kritisch | FigurLaden/FigurVerbinden für alle Figuren, Fremde wenden den replizierten Code an | a481f01 | ed28_nachher3_* |
+| A6 Fremde Figuren im Spiel ohne Aussehen | Kritisch | **Teil:** FigurLaden/FigurVerbinden für alle Figuren; Gast sieht Host echt, Host sieht Gast nur nachgestellt (Code per Python), Gast-Code erreicht den Server nicht | a481f01 | ed28_nachher3_gast_sieht_host |
 | A5 index -1 BindGroomAsset, altes Binding hängt | Mittel | Index abgesichert, bei -1 Binding leer | a481f01 | Log ohne neue Warnung |
 | A12 FigurAnwenden lief doppelt | Optimierung | InonRep um SetwithNotify | a481f01 | nur am Graph |
 | A13 Erstes Aussehen ging ohne Spielstand verloren | Mittel | FigurSpeichern legt SAVE_Customization an | a481f01 | ED28-SPEICHERN PASSED |
 | A1 Lager verliert Mitspieler-Codes (Delay 1.5) | Kritisch | Delay raus, Vormerkung FigurWartend | 26001fd | ed29_drei.sh 33/33, 3 Spieler |
 | A4 Freier Platz behält altes Aussehen | Mittel | RemovePod → FigurStandard, leerer Code sendet [0] | 26001fd | ed29_lauf_final.txt |
-| A15 Aussehen-Änderung im Lager kam nicht an | Mittel | Fenster schließen → FigurAktualisieren | 26001fd | ed29_a15_* |
-| A2 SERVERFigurCode ohne Prüfung | Mittel | Länge ≤ 18, Werte ≥ 0, höchstens alle 0,5 s | 26001fd | 3 Verstöße im Log verworfen |
+| A15 Aussehen-Änderung im Lager kam nicht an | Mittel | Fenster schließen → FigurAktualisieren | 26001fd | ed29_a15_* (per Timer ausgelöst, Klick ungespielt) |
+| A2 SERVERFigurCode ohne Prüfung | Mittel | Länge ≤ 18, Werte ≥ 0, höchstens alle 0,5 s | 26001fd | 3 Verstöße verworfen (direkt gerufen, ohne Netzweg) |
 | A3 Vergleich gegen self statt Owner | Optimierung | GetOwner | 26001fd | nur am Graph |
 | A10 nur ein ungültiger Pod je Aufruf entfernt | Mittel | Schleife über alle | 26001fd | beide Gäste weg, beide Plätze frei |
 | C4 NECK/RING-Plätze trotz Fassung 3 | Mittel | ausgeblendet (Hidden, Lage bleibt) | 0a116fb | ed31_nach_inventar |
@@ -67,6 +67,20 @@ Vor dem Prüf-Team am selben Tag behoben, im Bild abgenommen:
 - **Texte:** DE-Texte noch nicht in locres (`Tools/sprache/lokalisierung.sh`). „Rucksack voll …“ steht noch fest deutsch im Blueprint.
 - **Prüfsummen:** `speicher_umbau/SaveGames_vorher.md5` ist veraltet, die Play-Skripte melden deshalb FAILED.
 - **Log:** Seit 09:38 UTC Flut „TRASH_BPC_PlayerComponent“, vermutlich Kompilieren während Play. Verschwindet wohl nach einem Editor-Neustart.
+
+## Unabhängige Gegenprüfung (12.11. abends)
+Urteil: belastbar für Einzelspieler-Figur, Inventar-Vorschau und Lager im Editor-Play. Für Koop im Spiel nicht: Gäste erscheinen bei anderen mit Standard-Aussehen und ohne Haar-LOD.
+Neue oder geschärfte Punkte:
+1. Fremde Figuren ohne Code bekommen weder FigurStandard noch FigurHaarLod (ed34_ac 508, 411). Sie sind also ab etwa 6 m kahl.
+2. Die Rate-Sperre verwirft ohne Nachsenden. FigurSendenAn hängt am angenommenen Zweig (ed34_lc 175–187).
+3. FigurAnwenden setzt Groom und Bindung immer neu (ed34_ac 252–257). Das kann das Haar für ein Bild ausfallen lassen.
+4. FigurWartendAnwenden löscht mitten in der Schleife (ed34_lc 203–214).
+5. LODBias nur für Gruppe 0 gesetzt, Kosten nur im Lager gemessen. Der Bart wirkt nah voller als vorher.
+6. Reliable-Häkchen der Hand-Ereignisse nicht auslesbar.
+7. Die Test-Kiste in /Game/Ash/Dev/TestKit wurde ohne vorherige Frage angelegt. Die Frage steht jetzt in STAND.
+8. A10-Mehrfachfall nicht geprüft.
+9. Ablegen per Klick, Durchstechen in Bewegung und die zweite Schurken-Reihe sind ungeprüft.
+10. Gesicht und Haar weg nach max_walk_speed beim Sprint, ungeprüft.
 
 ## Anhang: Einzelberichte
 Die Einzelberichte von A (15 Befunde) und C (14 Befunde) und die Beratung sind in der Übergabe `2026-11-11-uebergabe-planer-pruefer.md` zusammengefasst. Die Befund-Nummern oben entsprechen den Prüferberichten.
