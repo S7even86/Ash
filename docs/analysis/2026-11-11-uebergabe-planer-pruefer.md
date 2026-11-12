@@ -101,6 +101,8 @@ Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast,
 
 12.11. Prüf-Team (Figur, Aussehen, Inventar, Kleidung, Lager): Prüfer A 15 Befunde, Prüfer C 14, Beratung erledigt. Behoben in AC_AshFigur (H:/ASH a481f01, G:/Game c79c37e66, 52/52): A6 Fremdfiguren bekommen Aussehen (FigurLaden/FigurVerbinden für alle; ed28_nachher3_* am Bild ok), A5 index -1 Binding, A12 Doppel-Anwenden, A13 erstes Aussehen speichern. Offen A6: Gast-Code kommt im Spiel nicht zum Server, braucht Hand-Ereignis SERVERFigurCode auf AC_AshFigur (Anleitung 66). C3 orange Brauen = Farbe Haarfarbe_Rot (ash_figur_farben.csv p2 0.9), Frage an S7even.
 
+12.11. Prüf-Team Lager behoben (H:/ASH 26001fd, G:/Game 05120fdaf): A1 Delay raus, Vormerkung FigurWartend; A4 freie Plätze FigurStandard, leerer Code sendet [0]; A15 Aussehen-Fenster schließen → FigurAktualisieren; A2 Prüfung Länge/Wert/Rate; A3 Vergleich GetOwner; A10 Schleife über ungültige Pods (Teil 1 war kein Fehler). Drei Spieler ed29_drei.sh PASSED 33 Punkte, ed29_a1_* am Bild ok, 52/52. Offen: Aussehen-Fenster per Klick ungespielt.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
