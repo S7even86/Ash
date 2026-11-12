@@ -66,6 +66,9 @@ Seit 23 Uhr dazu, am Bild geprüft:
 
 12.11. 2:30: Rüstungs-Testdaten in hm_play.py behoben (Probe ohne Play: Felder gefüllt). Charaktername: `BPC_PlayerComponent.SetData` setzt PlayerName über `BFL_AshMenuDaten.AnzeigeName` (Figur-Name repliziert, lokale Datei nur beim lokalen Spieler, sonst Steam) – Code geprüft, Schlüssel-Frage sauber (UniqueID ist Schlüssel). Play offen: Steht der Gast-Name schon bei SetData? Sonst Nachziehen per OnRep/Timer. H:\ASH `dddb1d7`, G:\Game `2a2602dd8`.
 
+12.11. 2:45: `FensterStandardCode` zurückgenommen (Diff geprüft; H:\ASH `a3aa19a`, G:\Game `598c2e0cf`). „Eyes Brown“: Anzeige und FigurAnwenden nutzen bei leerem Code beide Index 0; blaue Augen kommen vermutlich aus dem Paket-Aussehen (ApplyCustomization in FensterPod), das stehen bleibt – erst im Play entscheidbar.
+Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast, Hals/Kopf in Bewegung, Größen-Regel-Bilder) oder die Karte L_AshTests (Testkarte). Beides erst nach Editor-Neustart ohne Speichern (S7even morgens). Reihenfolge danach: 1) Play-Plan ed6 laufen lassen + Lager-Name, 2) Augen-Wurzel nach Bild, 3) Hals/Kopf, 4) Testkarte, 5) Größen-Regel, 6) Handtest-Seite um neue Punkte ergänzen.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
