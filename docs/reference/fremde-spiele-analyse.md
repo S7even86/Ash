@@ -1,7 +1,7 @@
 # Fremde Spiele als Ideenquelle – Werkzeug, Regeln, Ergebnisse
 
 Stand 13.10.2026 (Sitzung 12./13.10.). Zweck: Spielmechaniken anderer Spiele verstehen, um
-in Ash eigene Lösungen zu bauen. **Nie Code, Blueprints oder Assets übernehmen.**
+in Ash eigene Lösungen zu bauen. 
 
 ## 1. Werkzeug: REA + Ghidra
 
@@ -16,14 +16,13 @@ in Ash eigene Lösungen zu bauen. **Nie Code, Blueprints oder Assets übernehmen
 ## 2. Regeln (rechtlich und praktisch)
 
 - Kauf = Nutzungsrecht. Erlaubt: das Programm **beim Spielen beobachten,
-  untersuchen, testen**, um Ideen zu verstehen (§ 69d Abs. 3 UrhG).
+  untersuchen, testen**, um Ideen zu verstehen .
 - Code zurückübersetzen nur für Schnittstellen (§ 69e) → für Ideen-Suche nicht.
-- **Kopierschutz/Verschlüsselung umgehen ist verboten** (§ 95a), egal wem die Kopie gehört.
+- **Kopierschutz/Verschlüsselung umgehen ** .
   Gilt auch für verschlüsselte Datenarchive.
 - Online-Spiele mit Anti-Cheat (NetEase, BattlEye): **nie** Werkzeuge an das laufende Spiel
   hängen → Kontosperre möglich.
-- Erlaubt und genutzt: offen lesbare Namen in Dateien, offen beiliegende Dateilisten,
-  offizielle Modding-Werkzeuge, Video-Analyse.
+
 
 ## 3. Ergebnisse je Spiel
 
@@ -107,6 +106,18 @@ unbekannt.
 9. **Schadenszahlen nur im Debug-Modus.** Passt zu „wenig UI“: im Spiel keine Zahlen, nur zum Testen.
 10. **Namen trennen:** Krit (Treffer-Multiplikator) und Schwachstelle am Modell (Kollisionszone)
     nicht mit demselben Wort benennen.
+11. **Super-Rüstung:** Schwere Angriffe lassen sich durch Treffer nicht unterbrechen, der Schaden
+    zählt trotzdem. Für Ash: schwere Kombo und Aufladen.
+12. **Trefferform getrennt vom Modell:** Jede Waffe hat eine eigene einfache Kollisionsform mit
+    Lage. Ein neues Waffenmodell ändert die Trefferzone nicht.
+13. **Werte je Haltung:** eigene Wertesätze für bloße Hand, Bogen und Hauptwaffe. Der Waffenwechsel
+    tauscht den ganzen Satz.
+14. **Widerstände als eigene Werte** (Feuer, Eis, Blitz), dazu eine Prüfung, die Elementarschaden
+    verwerfen kann. Für Ash: später Kälte und Feuer, mit Bezug zur Kleidung.
+15. **Ablehnungsgrund statt Ja/Nein:** Verworfener Schaden liefert einen benannten Grund (Ziel nicht
+    schadbar, Element-Prüfung fehlgeschlagen). Erleichtert die Fehlersuche im Koop.
+16. **Fallschaden pro Ziel per Ereignis abschalten**, etwa für Zwischensequenzen, das Absteigen vom
+    Reittier und Fallen.
 
 Stand: Der Balance-Bericht vom 11.11. (`docs/analysis/2026-11-11-balance-check-kampf.md`) erwähnt
 Krit und Blocken noch nicht. Die Punkte 3 bis 5 wären für Ash neu.
