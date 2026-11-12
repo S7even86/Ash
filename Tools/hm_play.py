@@ -38,6 +38,15 @@ def vorbereiten():
     import hashlib
     ac = unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Components/AC_AshCharakterClient.AC_AshCharakterClient_C"))
     ps = unreal.get_default_object(unreal.load_class(None, "/Game/Ash/Core/Save/SAV_AshCharacter.SAV_AshCharacter_C")).get_editor_property("PlayerData")
+    if PLAN.get("ruestung"):   # Plan-Schlüssel "ruestung": {"ChestArmor": "Ash_Cloth_Linen_Body", ...} legt Ausrüstung in die Testdaten der Charakter-Dateien (nur Testdateien)
+        import re
+        a = ps.get_editor_property("armor")
+        t = a.export_text()
+        for k, wert in PLAN["ruestung"].items():
+            t = re.sub(rf'({k}_\d+_[0-9A-F]+)=""', lambda m, w=wert: m.group(1) + '="' + w + '"', t)
+        a.import_text(t)
+        ps.set_editor_property("armor", a)
+        print(f"{TAG} vorher ruestung {a.export_text()[:300]}")
     for v in PLAN.get("vorher", []):
         if v["art"] == "kopie":   # Dateien aus einem früheren Testlauf-Ordner in den frischen SaveGames-Ordner kopieren: von, dateien
             import shutil

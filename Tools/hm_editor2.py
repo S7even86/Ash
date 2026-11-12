@@ -50,7 +50,16 @@ ED_POD = f"""(fn FensterPod ()
     (bind pod (Utilities|Casting|CastToBP_LobbyPod :Object sp))
     ({VD2}SetPod pod)
     (Class|BPLobbyPod|OccupiePod pod true)
-    (Class|BPLobbyPod|LoadPlayerData pod (Utilities|Struct|MakeSPlayerSave))
+    (bind lok {OPT2})
+    (bind gi (Utilities|Casting|CastToBP_AshGameInstance :Object (Game|GetGameInstance)))
+    (bind cur (select (and (Class|BPAshGameInstance|GetAshCharakterDateiAn :self gi) (not (== ({VD2}GetModus) 1))) (Utilities|String|ToString(Text) (Class|SAVOptions|GetAshCurrentCharacter :self lok)) ""))
+    (bind platz {SLOT_AUS.format(id="cur")})
+    (bind cso (SaveGame|LoadGamefromSlot :SlotName platz :UserIndex 0))
+    (bind cc (Utilities|Casting|CastToSAV_AshCharacter :Object cso))
+    (if {OK2("cc")}
+      (Class|BPLobbyPod|LoadPlayerData pod (Class|SAVAshCharacter|GetPlayerData :self cc))
+      (else
+        (Class|BPLobbyPod|LoadPlayerData pod (Utilities|Struct|MakeSPlayerSave))))
     (bind slot (SavingSystem|GetCustomizationSaveSlotName))
     (if (SaveGame|DoesSaveGameExist slot)
       (bind cs (Utilities|Casting|CastToSAV_Customization :Object (SaveGame|LoadGameFromSlot slot)))
@@ -78,8 +87,19 @@ ED_FIGUR = f"""(fn FensterFigur ()
       (bind cs3 (Utilities|Casting|CastToSAV_Customization :Object (SaveGame|LoadGameFromSlot slot)))
       (bind code (Class|SAVCustomization|GetAshFigurCode :self cs3))
       (if (> (Utilities|Array|Length code) 0)
-        (Class|ACAshFigur|FigurAnwenden :self {ACV} :Code code))))
+        (Class|ACAshFigur|FigurAnwenden :self {ACV} :Code code)
+        (else
+          (CallFunction|FensterStandardCode)))
+      (else
+        (CallFunction|FensterStandardCode))))
   (return))"""
+
+ED_STDCODE = f"""(fn FensterStandardCode ()
+  ; kein gespeicherter Code: festen Standard (alle 18 Felder auf Eintrag 0) anwenden; die Anzeige (CodeFeld liefert ohne Code 0) zeigt dann dasselbe wie die Figur
+  (Utilities|Array|Clear ({VD2}GetCode))
+  (for i (range 18)
+    (Utilities|Array|Add ({VD2}GetCode) 0))
+  (Class|ACAshFigur|FigurAnwenden :self {ACV} :Code ({VD2}GetCode)))"""
 
 VIS2 = lambda v: f'(Utilities|Enum|LiteralenumESlateVisibility "{v}")'  # noqa: E731
 ED_MENUE = f"""(fn HmMenue (An)
@@ -195,6 +215,22 @@ ED_LAGER = f"""(fn FensterLager (An)
     (Rendering|SetVisibility (Class|BPLobbyPod|GetInviteWidget :self p) (and An (not (Class|BPLobbyPod|GetIsOccupied :self p))) false)
     (Rendering|SetVisibility (Class|BPLobbyPod|GetPlayerInfo :self p) (and An (Class|BPLobbyPod|GetIsOccupied :self p)) false)))"""
 
+if ABSCHNITT_HM == "ed_dump":
+    open("H:/ASH/Saved/qa/hm/_pod_dump.txt", "w", encoding="utf-8").write(ED_POD)
+    b = unreal.load_asset(P_PK)
+    g = bt_dsl.graphs(b).get("ProbeX")
+    if g is not None:
+        BT.remove_function_graph(b, "ProbeX") if hasattr(BT, "remove_function_graph") else print(TAG, "ProbeX bleibt")
+
+if ABSCHNITT_HM == "ed_figur":   # nur FensterStandardCode, FensterFigur und FensterPod (Nacht 12.11., Aussehen-Fenster: Spielerdaten des Charakters, Standard-Code)
+    b = unreal.load_asset(P_PK)
+    bt_dsl.write_fn(b, "FensterStandardCode", [], ED_STDCODE, muss=("FigurAnwenden", "Clear"))
+    bt_dsl.write_fn(b, "FensterFigur", [], ED_FIGUR, muss=("FigurVerbinden", "GetAshFigurCode", "FigurAnwenden", "FensterStandardCode"))
+    bt_dsl.write_fn(b, "FensterPod", [], ED_POD, muss=("SpawnActor", "ApplyCustomization", "LoadPlayerData", "OccupiePod", "MakeTransform", "GetPlayerData", "GetAshCharakterDateiAn"))
+    meine.append(P_PK)
+    print(TAG, "Pick", kompilieren(P_PK))
+    speichern()
+
 if ABSCHNITT_HM == "ed_lager":   # nur FensterLager und FensterPod neu schreiben (Punkt 2 und 3 der Nacht 11.11.)
     b = unreal.load_asset(P_PK)
     bt_dsl.write_fn(b, "FensterLager", [("An", "bool")], ED_LAGER, muss=("GetIsOccupied", "InviteWidget", "BackWidget"))
@@ -226,8 +262,9 @@ if ABSCHNITT_HM in ("ed_pick", "ed_alles"):
             bt_dsl.write_fn(b, name, [("Neu", "string")], code, muss=muss)
         else:
             bt_dsl.write_fn(b, name, [], code, muss=muss)
-    bt_dsl.write_fn(b, "FensterFigur", [], ED_FIGUR, muss=("FigurVerbinden", "GetAshFigurCode", "FigurAnwenden"))
-    bt_dsl.write_fn(b, "FensterPod", [], ED_POD, muss=("SpawnActor", "ApplyCustomization", "LoadPlayerData", "OccupiePod", "MakeTransform"))
+    bt_dsl.write_fn(b, "FensterStandardCode", [], ED_STDCODE, muss=("FigurAnwenden", "Clear"))
+    bt_dsl.write_fn(b, "FensterFigur", [], ED_FIGUR, muss=("FigurVerbinden", "GetAshFigurCode", "FigurAnwenden", "FensterStandardCode"))
+    bt_dsl.write_fn(b, "FensterPod", [], ED_POD, muss=("SpawnActor", "ApplyCustomization", "LoadPlayerData", "OccupiePod", "MakeTransform", "GetPlayerData"))
     for name, code, muss in (("FensterGesicht", ED_GESICHT, ("SetViewTargetWithBlend", "GetKameraGesicht")), ("FensterSchliessen", ED_SCHLIESSEN, ("DestroyActor", "FensterLager")),
                              ("FensterVerwerfen", ED_VERWERFEN, ("HmNeuEnde",)), ("FensterFertig", ED_FERTIG, ("HmSichern", "HmErsterStartWeiter"))):
         if name == "FensterGesicht":
