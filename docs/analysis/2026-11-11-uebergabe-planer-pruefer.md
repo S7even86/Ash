@@ -73,6 +73,8 @@ Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast,
 
 12.11. 10:15: „Eyes Brown“ behoben (H:\ASH `dfeb1f6`, G:\Game `3fb4ae86c`, `f81c19d8f`; Male-Figur zeigt „—“). Manny→Ash-Figur (S7even: „tausch Manny gegen die Ash-Figur“): Pod immer MetaHuman über `AshStandardData` (H:\ASH `c53f0a5`), Lager-Reihenfolge ApplyCustomization vor LoadPlayerData in CLIENTLoadPod und CLIENTSetupMainPod (`11012ee`); Leader bleibt Manny wie bei der Spielfigur. Am Bild: Hemd im Lager ok. NICHT abgenommen: großes Halsloch (Körper endet mit rundem Kragen-Rand, ed10_hals_*), Lager-Figuren kahl. Pod ignoriert jetzt Paket-Aussehensdaten (andere Spieler im Lager zeigen Standard). Bauer an Halsloch + Haaren.
 
+12.11. 11 Uhr, S7even: Ich-Sicht von UMPS bleibt (gefällt besser als die alte Ash-Ich-Sicht; ThirdPersonCharacter nutzt schon BPC_SPFP_PlayerComponent, kein AC_AshCameraMode). Figur bleibt beim Weg vom 09.11. (Laufzeit-Umrechnung wie UMPS/Oskar), keine alten _MH-Animationen holen. Halsloch kam vom Pod-Aufbau (Gesicht am Manny), nicht vom Weg.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
