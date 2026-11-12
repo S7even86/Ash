@@ -206,6 +206,44 @@ ED_LAGER = f"""(fn FensterLager (An)
     (Rendering|SetVisibility (Class|BPLobbyPod|GetInviteWidget :self p) (and An (not (Class|BPLobbyPod|GetIsOccupied :self p))) false)
     (Rendering|SetVisibility (Class|BPLobbyPod|GetPlayerInfo :self p) (and An (Class|BPLobbyPod|GetIsOccupied :self p)) false)))"""
 
+# Anzeige der Zeilen (FensterAnzeigen): Nur wenn die Figur den Ash-Satz wirklich trägt (Gesichts-Bauteil mit Augen-Slot eyeLeft_shader_shader, also MetaHuman),
+# steht der Name aus dem Code. Sonst (z. B. Paket-Figur Male, deren Augen FigurAnwenden nicht erreicht) zeigt die Zeile "—" statt eines Index-0-Namens
+# (12.11. "Eyes Brown" bei blauen Augen). Nichts wird gespeichert.
+_FELDER_AN = ["Kopf", "Hautton", "Haar", "Haarfarbe", "Bart", "Bartfarbe", "Brauen", "Augenfarbe", "Narbe", "Taetowierung", "Taetowierung2", "Taetowierung3",
+              "Tattoofarbe", "Tattoofarbe2", "Tattoofarbe3", "Sommersprossen", "Alter", "Schmutz"]
+_ART_AN = {"Bartfarbe": "Haarfarbe", "Taetowierung2": "Taetowierung", "Taetowierung3": "Taetowierung", "Tattoofarbe2": "Tattoofarbe", "Tattoofarbe3": "Tattoofarbe"}
+_FARB_AN = ("Hautton", "Haarfarbe", "Augenfarbe", "Tattoofarbe")
+_VP_AN = "Variables|WBP_AshCharacterPick|Get"
+
+
+def _zeile_an(i):
+    f = _FELDER_AN[i]
+    art = _ART_AN.get(f, f)
+    fn = "FarbZeileVon" if art in _FARB_AN else "TeilZeileVon"
+    return f'(Class|ACAshFigur|{fn} :self {ACV} :Art "{art}" :Index (Class|ACAshFigur|CodeFeld :self {ACV} :I {i}))'
+
+
+_ZEILEN_AN = " ".join(f'(Widget|SetText(Text) ({_VP_AN}FVal{i}) {STK("(Utilities|String|Append " + chr(34) + "figv." + chr(34) + " (Utilities|String|ToLower (Utilities|String|ToString(Name) " + _zeile_an(i) + ")))")})' for i in range(18))
+_STRICH_AN = " ".join(f'(Widget|SetText(Text) ({_VP_AN}FVal{i}) (Utilities|Text|ToText(String) "—"))' for i in range(18))
+_FACE_AN = f"(Class|ACAshFigur|GetFace :self {ACV})"
+ED_ANZEIGE = f"""(fn FensterAnzeigen ()
+  ; Namen je Zeile aus ST_AshUI (figv.<zeilenname klein>), nur wenn die Figur den Ash-Satz trägt; sonst "—"
+  (if {OK2(ACV)}
+    (if {OK2(_FACE_AN)}
+      (if (>= (Rendering|Material|GetMaterialIndex {_FACE_AN} "eyeLeft_shader_shader") 0)
+        {_ZEILEN_AN}
+        (else
+          {_STRICH_AN}))
+      (else
+        {_STRICH_AN}))))"""
+
+if ABSCHNITT_HM == "ed_anzeige":   # nur FensterAnzeigen neu schreiben
+    b = unreal.load_asset(P_PK)
+    bt_dsl.write_fn(b, "FensterAnzeigen", [], ED_ANZEIGE, muss=("GetMaterialIndex", "GetFace", "ToText"))
+    meine.append(P_PK)
+    print(TAG, "Pick", kompilieren(P_PK))
+    speichern()
+
 if ABSCHNITT_HM == "ed_dump":
     open("H:/ASH/Saved/qa/hm/_pod_dump.txt", "w", encoding="utf-8").write(ED_POD)
     b = unreal.load_asset(P_PK)
