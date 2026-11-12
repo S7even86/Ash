@@ -64,6 +64,8 @@ Seit 23 Uhr dazu, am Bild geprüft:
 - Mittel, Koop: FensterLager zeigt Invite an jedem freien Platz, auch beim Gast; mit zwei Spielern prüfen.
 - `ruestung` in hm_play.py kaputt (FName leer = None, Regex greift nicht); Bauer behebt gerade.
 
+12.11. 2:30: Rüstungs-Testdaten in hm_play.py behoben (Probe ohne Play: Felder gefüllt). Charaktername: `BPC_PlayerComponent.SetData` setzt PlayerName über `BFL_AshMenuDaten.AnzeigeName` (Figur-Name repliziert, lokale Datei nur beim lokalen Spieler, sonst Steam) – Code geprüft, Schlüssel-Frage sauber (UniqueID ist Schlüssel). Play offen: Steht der Gast-Name schon bei SetData? Sonst Nachziehen per OnRep/Timer. H:\ASH `dddb1d7`, G:\Game `2a2602dd8`.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
