@@ -15,7 +15,7 @@ in Ash eigene Lösungen zu bauen. **Nie Code, Blueprints oder Assets übernehmen
 
 ## 2. Regeln (rechtlich und praktisch)
 
-- Kauf = Nutzungsrecht, nicht der Code. Erlaubt: das Programm **beim Spielen beobachten,
+- Kauf = Nutzungsrecht. Erlaubt: das Programm **beim Spielen beobachten,
   untersuchen, testen**, um Ideen zu verstehen (§ 69d Abs. 3 UrhG).
 - Code zurückübersetzen nur für Schnittstellen (§ 69e) → für Ideen-Suche nicht.
 - **Kopierschutz/Verschlüsselung umgehen ist verboten** (§ 95a), egal wem die Kopie gehört.
@@ -27,11 +27,11 @@ in Ash eigene Lösungen zu bauen. **Nie Code, Blueprints oder Assets übernehmen
 
 ## 3. Ergebnisse je Spiel
 
-| Spiel | Engine | exe | Was ging |
-|---|---|---|---|
-| Crimson Desert | Pearl Abyss eigene | 408 MB, Kopierschutz (`.arch`, `.xcode`, 300 MB `.rodata`) | ~4 950 Klassennamen + 856 Aktionsnamen lesbar → Systemüberblick |
-| Where Winds Meet | NetEase (Messiah) | 60 MB, komplett verschlüsselt (Entropie 8,0), 0 Namen; 379 `.mpk`-Archive, Index nur Prüfnummern | nichts; Anti-Cheat |
-| ARK Survival Ascended | **Unreal Engine 5** | 233 MB, ungeschützt (aber Lizenz + BattlEye → nicht zurückübersetzen) | offene Dateiliste (494 000 Einträge) + **offizielles DevKit** |
+| Spiel                 | Engine              | exe                                                                                              | Was ging                                                        |
+| --------------------- | ------------------- | ------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| Crimson Desert        | Pearl Abyss eigene  | 408 MB,  (`.arch`, `.xcode`, 300 MB `.rodata`)                                                   | ~4 950 Klassennamen + 856 Aktionsnamen lesbar → Systemüberblick |
+| Where Winds Meet      | NetEase (Messiah)   | 60 MB, komplett verschlüsselt (Entropie 8,0), 0 Namen; 379 `.mpk`-Archive, Index nur Prüfnummern | nichts; Anti-Cheat                                              |
+| ARK Survival Ascended | **Unreal Engine 5** | 233 MB, ungeschützt (aber Lizenz + BattlEye → nicht zurückübersetzen)                            | offene Dateiliste (494 000 Einträge) + **offizielles DevKit**   |
 
 ### 3.1 Crimson Desert – alle Spielsysteme (aus Namen, nicht nachgeprüft)
 
@@ -81,15 +81,45 @@ in Ash eigene Lösungen zu bauen. **Nie Code, Blueprints oder Assets übernehmen
   400+ Bedingungs- und 150+ Effekt-Bausteine in Tabellen kombiniert. Entspricht Ashs Weg
   (Tabellenzeilen + Animations-Marken) → Grundaufbau in Ash ist richtig.
 
+### 3.2a Crimson Desert – Schadensweg und Krit (12.11.)
+
+Quelle: ein fremder Bericht, den S7even in den Chat kopiert hat. Er beruht auf Dekompilierung
+und verstößt damit gegen §2. Übernommen sind nur allgemeine Bauprinzipien. Seine offenen Punkte
+(Formel, Spielstand, Schutz) werden **nicht** weiterverfolgt. Die genaue Formel ist dort ohnehin
+unbekannt.
+
+1. **Der Server entscheidet über den Schaden.** Der Client meldet nur, dass er vermutlich getroffen
+   hat. Der Server rechnet und schickt das Ergebnis zurück. Für Ash: Treffer per Server-RPC melden,
+   gerechnet wird nur auf dem Host.
+2. **Die Animation löst den Treffer aus** (AnimNotify-Fenster), nicht der Tastendruck. In Ash
+   prüfen, ob das bei Schwert, Bogen und Werkzeugen überall so ist.
+3. **Schaden aus gestapelten Datenzeilen.** Jeder Zuschlag ist ein eigener Eintrag (gegen Bosse,
+   Kombo, Fähigkeit, Gegnerart), keine feste Rechnung im Code. Passt zu `Tools/ash_tables`.
+4. **Krit in zwei Werten:** Chance und Multiplikator getrennt, damit Ausrüstung und Stärkungen jeden
+   einzeln ändern können.
+5. **Zwei Richtungen:** ausgehender Schaden mit Boni, eingehender Schaden mit eigener Reduktion.
+   Blocken ist ein eigener Weg mit Prozent-Abzug. Ob Blocken vor oder nach Krit zählt, legt Ash
+   selbst fest.
+6. **Bonus nach Material** des Ziels. Für Ash: Axt gegen Holz, Hacke gegen Stein.
+7. **Treffer bricht Aktionen ab**, zum Beispiel Greifen oder Tragen.
+8. **Schaden an den Träger weiterreichen**, etwa vom Reittier anteilig an den Reiter. Erst nötig,
+   wenn Reittiere kommen.
+9. **Schadenszahlen nur im Debug-Modus.** Passt zu „wenig UI“: im Spiel keine Zahlen, nur zum Testen.
+10. **Namen trennen:** Krit (Treffer-Multiplikator) und Schwachstelle am Modell (Kollisionszone)
+    nicht mit demselben Wort benennen.
+
+Stand: Der Balance-Bericht vom 11.11. (`docs/analysis/2026-11-11-balance-check-kampf.md`) erwähnt
+Krit und Blocken noch nicht. Die Punkte 3 bis 5 wären für Ash neu.
+
 ### 3.3 Crimson Desert – weitere Systeme vs. Ash
 
-| System | Crimson Desert | Ash heute | Empfehlung |
-|---|---|---|---|
-| Nässe/Ertrinken | Nässe-Zustand, Trocknungs-Tempo, Ertrinken | weiter: Stufen, Trocknen nach Wärme, Kälte, Kleidung, 45 s Luft | nichts zu holen; später mit Feuer verknüpfen |
-| Schärfe + Haltbarkeit | Haltbarkeit (max, %-Abnahme, „kaputt“, NPC-Reparatur gegen Geld, „alles reparieren“, Ausbau erhöht Max) + Schärfe (eigene Leiste, Meldung, Fähigkeit) | nur Haltbarkeit (ESRPG), Reparatur an Werkbank | Schärfe als Schadensfaktor, sinkt pro Treffer, Wetzstein im Feld – **klein, gut fürs Kampfgefühl** |
-| Lernen durch Zusehen | Wissensbaum, Quellen (Zusehen, Meditation, Erinnerungen, Truhen, Noten), Zeit + Wiederholung („x von y“), Kochrezepte durch Zusehen, Vorwissen nötig | Fertigkeiten durch Benutzen, Berufe-Muster | Dorf-NPC 3× zusehen → Rezept; im Koop vom Mitspieler lernen |
-| Verbrechen mit Zeugen | Arten, Zeugen, Fahndung/Kopfgeld je Gebiet, Kopfgeldjäger, Gefängnis, gestohlene Ware, Tarnung | Gruppen-Ruf, 4 Dorf-NPCs | nach dem Slice; Mini: Diebstahl gesehen → Ruf der Gruppe sinkt |
-| Elemente/Feuer | Material je Objekt mit Phasen (brennen/frieren/schmelzen), Brennstoff, Feuer-Ausbreitung, Zonen, Widerstände | Fackel, Lagerfeuer, Holz/Stein-Bauteile | groß → später; Mini: Fackel entzündet „brennbar“ ohne Ausbreitung, Regen/Nässe löscht |
+| System                | Crimson Desert                                                                                                                                        | Ash heute                                                       | Empfehlung                                                                                         |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Nässe/Ertrinken       | Nässe-Zustand, Trocknungs-Tempo, Ertrinken                                                                                                            | weiter: Stufen, Trocknen nach Wärme, Kälte, Kleidung, 45 s Luft | nichts zu holen; später mit Feuer verknüpfen                                                       |
+| Schärfe + Haltbarkeit | Haltbarkeit (max, %-Abnahme, „kaputt“, NPC-Reparatur gegen Geld, „alles reparieren“, Ausbau erhöht Max) + Schärfe (eigene Leiste, Meldung, Fähigkeit) | nur Haltbarkeit (ESRPG), Reparatur an Werkbank                  | Schärfe als Schadensfaktor, sinkt pro Treffer, Wetzstein im Feld – **klein, gut fürs Kampfgefühl** |
+| Lernen durch Zusehen  | Wissensbaum, Quellen (Zusehen, Meditation, Erinnerungen, Truhen, Noten), Zeit + Wiederholung („x von y“), Kochrezepte durch Zusehen, Vorwissen nötig  | Fertigkeiten durch Benutzen, Berufe-Muster                      | Dorf-NPC 3× zusehen → Rezept; im Koop vom Mitspieler lernen                                        |
+| Verbrechen mit Zeugen | Arten, Zeugen, Fahndung/Kopfgeld je Gebiet, Kopfgeldjäger, Gefängnis, gestohlene Ware, Tarnung                                                        | Gruppen-Ruf, 4 Dorf-NPCs                                        | nach dem Slice; Mini: Diebstahl gesehen → Ruf der Gruppe sinkt                                     |
+| Elemente/Feuer        | Material je Objekt mit Phasen (brennen/frieren/schmelzen), Brennstoff, Feuer-Ausbreitung, Zonen, Widerstände                                          | Fackel, Lagerfeuer, Holz/Stein-Bauteile                         | groß → später; Mini: Fackel entzündet „brennbar“ ohne Ausbreitung, Regen/Nässe löscht              |
 
 Reihenfolge nach Nutzen: 1. Schärfe, 2. Lernen durch Zusehen, 3. Feuer, 4. Verbrechen.
 
