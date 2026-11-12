@@ -45,6 +45,10 @@ def komp(pawn, name):
         return pawn.get_controller()
     if not name:
         return pawn
+    pc = pawn.get_controller()
+    for c in (pc.get_components_by_class(unreal.ActorComponent) if pc else []):   # Komponenten des Controllers (z. B. BPC_PlayerInventoryComponent)
+        if c.get_class().get_name().startswith(name):
+            return c
     for c in pawn.get_components_by_class(unreal.ActorComponent):
         if c.get_name() == name or c.get_class().get_name().startswith(name):
             return c
@@ -159,6 +163,8 @@ def schritt(w, pawn, s):
                     print(f"{TAG} kopf {c.get_name()} ? {str(e)[:60]}")
         return True
     if op == "teile":
+        for h in pawn.get_attached_actors():
+            print(f"{TAG} teile angehaengt {h.get_name()} [{h.get_class().get_name()}] socket={h.get_attach_parent_socket_name()} eltern={h.get_attach_parent_component().get_name() if hasattr(h, 'get_attach_parent_component') else '?'}")
         for c in pawn.get_components_by_class(unreal.SceneComponent):
             par = c.get_attach_parent()
             z = f"{c.get_name()} [{c.get_class().get_name()}] eltern={par.get_name() if par else None} sichtbar={c.is_visible()}"
@@ -183,6 +189,41 @@ def schritt(w, pawn, s):
             ns = [n for n in dir(c) if not n.startswith("_") and s["wort"].lower() in n.lower()]
             if ns:
                 print(f"{TAG} suche {c.get_name()} [{c.get_class().get_name()}]: {ns}")
+        return True
+    if op == "taste":   # echte Taste im Play-Fenster (Slate PressKey), z. B. Tab = Inventar
+        r = unreal.ToolsetRegistry.execute_tool("SlateInspectorToolset.SlateInspectorToolset", "PressKey", json.dumps({"key": s["key"]}))
+        print(f"{TAG} taste {s['key']}: {str(r.error) or 'ok'}")
+        return True
+    if op == "geben":   # Gegenstand ins Inventar legen (Add Item or Drop)
+        c = komp(pawn, "BPC_PlayerInventoryComponent")
+        print(f"{TAG} geben {s['id']}: {c.call_method('Add Item or Drop', args=(s['id'], int(s.get('n', 1)), unreal.Vector(0, 0, 0))) if c else 'keine Komponente'}")
+        return True
+    if op == "tausch":   # Inventarplaetze tauschen (z. B. Gegenstand in die Schnellleiste)
+        c = komp(pawn, "BPC_PlayerInventoryComponent")
+        c.call_method("SERVER Swap Items", args=(int(s["von"]), c, int(s["nach"]), c))
+        print(f"{TAG} tausch {s['von']} -> {s['nach']}")
+        return True
+    if op == "inventar":
+        c = komp(pawn, "BPC_PlayerInventoryComponent")
+        import re
+        ids = [(i, re.search(r'ID_\w+="([^"]+)"', x.export_text())) for i, x in enumerate(c.get_editor_property("Inventory"))]
+        print(f"{TAG} inventar {[(i, m.group(1)) for i, m in ids if m]}")
+        return True
+    if op == "akteur":   # Bauteile aller Akteure, deren Klassenname das Stichwort enthaelt (z. B. BP_CharacterView)
+        for a in unreal.GameplayStatics.get_all_actors_of_class(w, unreal.Actor):
+            if s["wort"].lower() not in a.get_class().get_name().lower():
+                continue
+            print(f"{TAG} akteur {a.get_name()} [{a.get_class().get_name()}]")
+            for h in a.get_attached_actors():
+                print(f"{TAG} akteur   angehaengt {h.get_name()} [{h.get_class().get_name()}] an {h.get_attach_parent_actor().get_name() if h.get_attach_parent_actor() else None}/{h.get_attach_parent_socket_name()} ort={h.get_actor_location()}")
+            for c in a.get_components_by_class(unreal.SceneComponent):
+                par = c.get_attach_parent()
+                z = f"{c.get_name()} [{c.get_class().get_name()}] eltern={par.get_name() if par else None} sichtbar={c.is_visible()}"
+                if isinstance(c, unreal.SkinnedMeshComponent):
+                    m = c.get_editor_property("skeletal_mesh_asset")
+                    ld = c.get_editor_property("leader_pose_component") if hasattr(c, "leader_pose_component") else None
+                    z += f" mesh={m.get_path_name().split('/')[-1] if m else None} leader={ld.get_name() if ld else None}"
+                print(f"{TAG} akteur   {z}")
         return True
     if op == "ende":
         st["ende"] = True
