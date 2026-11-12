@@ -54,12 +54,8 @@ ED_POD = f"""(fn FensterPod ()
     (bind gi (Utilities|Casting|CastToBP_AshGameInstance :Object (Game|GetGameInstance)))
     (bind cur (select (and (Class|BPAshGameInstance|GetAshCharakterDateiAn :self gi) (not (== ({VD2}GetModus) 1))) (Utilities|String|ToString(Text) (Class|SAVOptions|GetAshCurrentCharacter :self lok)) ""))
     (bind platz {SLOT_AUS.format(id="cur")})
-    (bind cso (SaveGame|LoadGamefromSlot :SlotName platz :UserIndex 0))
-    (bind cc (Utilities|Casting|CastToSAV_AshCharacter :Object cso))
-    (if {OK2("cc")}
-      (Class|BPLobbyPod|LoadPlayerData pod (Class|SAVAshCharacter|GetPlayerData :self cc))
-      (else
-        (Class|BPLobbyPod|LoadPlayerData pod (Utilities|Struct|MakeSPlayerSave))))
+    ; Spielerdaten erst nach der Aussehen-Datei: ApplyArmor sucht das Kleidungs-Mesh nach dem Geschlecht des Pods (GenderType), und das setzt erst ApplyCustomization (sonst nur Standard-Unterwäsche)
+    ; Cast nur bei vorhandener Datei: ein fehlgeschlagener Cast hat keinen Ausgang, FensterPod bräche sonst ab (kein Menü-Ausblenden, kein HmNeuStart)
     (bind slot (SavingSystem|GetCustomizationSaveSlotName))
     (if (SaveGame|DoesSaveGameExist slot)
       (bind cs (Utilities|Casting|CastToSAV_Customization :Object (SaveGame|LoadGameFromSlot slot)))
@@ -67,6 +63,12 @@ ED_POD = f"""(fn FensterPod ()
       (else
         (bind cs2 (Utilities|Casting|CastToSAV_Customization :Object (SaveGame|CreateSaveGameObject "/Game/Ash/Core/Save/SAV_Customization.SAV_Customization_C")))
         (Class|BPLobbyPod|ApplyCustomization pod (Class|SAVCustomization|GetCustomizationData :self cs2))))
+    (if (and (not (Utilities|String|IsEmpty cur)) (SaveGame|DoesSaveGameExist platz))
+      (bind cso (SaveGame|LoadGamefromSlot :SlotName platz :UserIndex 0))
+      (bind cc (Utilities|Casting|CastToSAV_AshCharacter :Object cso))
+      (Class|BPLobbyPod|LoadPlayerData pod (Class|SAVAshCharacter|GetPlayerData :self cc))
+      (else
+        (Class|BPLobbyPod|LoadPlayerData pod (Utilities|Struct|MakeSPlayerSave))))
     (if (== ({VD2}GetModus) 1)
       (CallFunction|HmNeuStart)))
   (CallFunction|HmMenue :An true))"""
