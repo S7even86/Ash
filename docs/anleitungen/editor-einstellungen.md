@@ -2903,3 +2903,14 @@ Warum von Hand: Werkzeuge können bei Ereignissen „Replicates“ nicht setzen.
 4. „Replicates“: **Run on owning Client**, „Reliable“ anhaken.
 
 **Zum Schluss:** Kompilieren (Compile), speichern (Strg+S). Die Knoten dürfen leer bleiben. Claude verbindet sie danach so wie die vorhandenen `SERVERUpdateCustomization` und `CLIENTUpdateCustomization` und prüft das mit zwei Spielern.
+
+## 66. Spielfigur: Netzereignis für das Aussehen des Gasts von Hand anlegen (12.11.)
+Warum: Im Spiel (nicht im Lager) kommt das Aussehen eines Gasts sonst nicht beim Host an. Der Host sieht den Gast dann mit der Standardfigur.
+
+**Blueprint öffnen:** Content Browser → `AC_AshFigur` doppelklicken → Reiter EventGraph.
+1. Rechtsklick in eine freie Fläche → „Add Custom Event“ → Name `SERVERFigurCode`.
+2. Knoten anklicken. Details → „Inputs“ → **+**. Name `Code`, Typ **Integer**, mit dem kleinen Symbol neben dem Typ auf **Array** umstellen.
+3. Bei „Replicates“ **Run on Server** wählen, „Reliable“ anhaken.
+4. Compile, dann Strg+S. Kommt die Speicher-Abfrage, nur `AC_AshFigur` anhaken.
+
+Der Knoten darf leer bleiben. Claude verbindet ihn danach.

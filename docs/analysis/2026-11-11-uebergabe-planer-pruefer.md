@@ -99,6 +99,8 @@ Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast,
 
 12.11. Haar-Aussetzer Inventar behoben: Neuaufbau setzte Groom/Binding erneut (GroomUebernehmen nur bei Änderung, GroomLodOk; H:/ASH 0174be1, G:/Game 605b8e2ca; 207 Bilder ohne Aussetzer, 52/52). Füße: eben, Treppe, Schuhe an/aus, Vorschau ok (ed26_blatt_*); an Hängen stehen Füße waagrecht und tauchen ein (ed26_blatt_rampe_*) – Fuß-Ausgleich laut bewegung-einbau.md absichtlich überbrückt, Entscheidung S7even offen.
 
+12.11. Prüf-Team (Figur, Aussehen, Inventar, Kleidung, Lager): Prüfer A 15 Befunde, Prüfer C 14, Beratung erledigt. Behoben in AC_AshFigur (H:/ASH a481f01, G:/Game c79c37e66, 52/52): A6 Fremdfiguren bekommen Aussehen (FigurLaden/FigurVerbinden für alle; ed28_nachher3_* am Bild ok), A5 index -1 Binding, A12 Doppel-Anwenden, A13 erstes Aussehen speichern. Offen A6: Gast-Code kommt im Spiel nicht zum Server, braucht Hand-Ereignis SERVERFigurCode auf AC_AshFigur (Anleitung 66). C3 orange Brauen = Farbe Haarfarbe_Rot (ash_figur_farben.csv p2 0.9), Frage an S7even.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
