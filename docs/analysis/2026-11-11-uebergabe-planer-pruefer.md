@@ -79,6 +79,8 @@ Ab hier blockiert: Alles Weitere braucht Play (Aussehen ed6, Name im Lager/Gast,
 
 12.11. nachmittags: Testkarte L_AshTests Platz „Save“ im Hof 14 (H:\ASH a3d3602, G:\Game 457b0e069), am Bild ok. Fenster-Prüfung jetzt 45/52 (vorher 52/52): P schließt das Pausenmenü nicht mehr, sechs Folgefehler (C, Kiste E/Q/Shift+G/Tab, Werkbank E). Wurzel offen, Rückschritt – nach der Inventar-Vorschau beheben. Inventar-Vorschau BP_CharacterView zeigt UE5-Paketfigur (S7even 12.11.: „mach das“) → Bauer läuft.
 
+12.11. P-Taste: Fenster-Prüfung wieder 52/52 (H:\ASH 2f65245: P-Knoten in BP_PlayerController „Execute When Paused“, nötig seit Pause-Umbau c27cc11; G:\Game 59ff97347: Prüfskript Kisten-Blick 100/-35). Offen Handtest: Kiste aus 130 cm schräg (Ich-Sicht) anwählbar? Inventar-Vorschau bei Direkt-Play schon MetaHuman; ohne Spielstand (Fenster-Prüfung) Paketfigur → Bauer an Ersatz-Figur.
+
 Offen, nächster Bauer:
 1. Charaktername in den Paket-Fenstern über `BFL_OnlineSystem.GetPlayerName`. `GetPlayerUniqueID` nutzt ihn nicht (nimmt `PlayerState.GetPlayerName`). Noch zu belegen: ob die Aufrufer (`BPC_AshWeltDaten`, `BPC_LobbyComponent`, `BPC_MissionComponent`, `BPC_PlayerComponent`, `BP_PlayerController`) den Namen als Schlüssel brauchen.
 2. Lager: Nach Schließen des Aussehen-Fensters erscheinen „Invite a friend“-Kästchen auch an belegten Plätzen (`FensterLager(true)`).
