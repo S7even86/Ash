@@ -41,10 +41,8 @@ def vorbereiten():
     if PLAN.get("ruestung"):   # Plan-Schlüssel "ruestung": {"ChestArmor": "Ash_Cloth_Linen_Body", ...} legt Ausrüstung in die Testdaten der Charakter-Dateien (nur Testdateien)
         import re
         a = ps.get_editor_property("armor")
-        t = a.export_text()
-        for k, wert in PLAN["ruestung"].items():
-            t = re.sub(rf'({k}_\d+_[0-9A-F]+)=""', lambda m, w=wert: m.group(1) + '="' + w + '"', t)
-        a.import_text(t)
+        for k, wert in PLAN["ruestung"].items():   # Struct-Felder heißen "Chest Armor" (import_text wirkte nicht, Feld blieb leer)
+            a.set_editor_property(re.sub(r"(?<=[a-z])(?=[A-Z])", " ", k), wert)
         ps.set_editor_property("armor", a)
         print(f"{TAG} vorher ruestung {a.export_text()[:300]}")
     for v in PLAN.get("vorher", []):

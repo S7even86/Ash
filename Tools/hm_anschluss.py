@@ -482,3 +482,41 @@ if ABSCHNITT_HM == "as_aufrufer2":   # Knoten mit GetPlayerName: volle Infos (Ty
                         print(TAG, "###", pf.rsplit("/", 1)[1], gn, str(i)[:600].replace("\n", " "))
             except Exception as e:  # noqa: BLE001
                 pass
+
+
+# ---------- Charaktername im Spiel (Nacht 12.11.): BPC_PlayerComponent.SetData setzt PlayerInfo.PlayerName über BFL_AshMenuDaten.AnzeigeName ----------
+# Knotenchirurgie, kein Umschreiben des EventGraphs: GetPlayerName (Steam) -> Standard-Pin, Controller wie bisher, Ergebnis statt des Steam-Namens in den Setzen-Knoten.
+P_PC = "/Game/Ash/Core/Components/BPC_PlayerComponent"
+if ABSCHNITT_HM == "as_name_pc":
+    b = unreal.load_asset(P_PC)
+    unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets([b])
+    g = bt_dsl.graphs(b)["EventGraph"]
+    alle = BT.find_nodes(g, "")
+    infos = BT.get_node_infos(alle)
+    vorh = [k.get_name() for k, i in zip(alle, infos) if "AnzeigeName" in str(i.type_id) and "Figur" not in str(i.type_id)]
+    if vorh:
+        print(TAG, "schon umgebaut", vorh)
+    else:
+        by = {k.get_name(): i for k, i in zip(alle, infos)}
+        n60 = by["K2Node_CallFunction_60"]
+        assert "GetPlayerName" in str(n60.type_id)
+        pin = lambda i, nm, ausg: next(p for p in (i.output_pins if ausg else i.input_pins) if str(p.name) == nm)
+        ctrl_in, name_out = pin(n60, "Controller", False), pin(n60, "Name", True)
+        quelle = list(ctrl_in.connected_pins)[0]
+        ziele = list(name_out.connected_pins)
+        assert len(ziele) == 1 and "VariableSet" in str(ziele[0].node), ziele
+        ids = [t for t in typen(g, "AnzeigeName") if "Figur" not in t and "AshMenuDaten" in t]
+        print(TAG, "Typen", ids)
+        neu = BT.get_node_infos([BT.create_node(g, ids[0], unreal.IntPoint(1200, 400))])[0]
+        BT.break_pins(name_out.pin_id, ziele[0])
+        BT.connect_pins(quelle, pin(neu, "Controller", False).pin_id)
+        BT.connect_pins(name_out.pin_id, pin(neu, "Standard", False).pin_id)
+        BT.connect_pins(pin(neu, "Name", True).pin_id, ziele[0])
+    _, n0 = bt_dsl.compile_errors("BPC_PlayerComponent")
+    print(TAG, "Status", kompilieren(P_PC))
+    print(TAG, "Fehler", bt_dsl.compile_errors("BPC_PlayerComponent", n0)[0])
+    dsl = str(BT.read_graph_dsl(g)).splitlines()
+    print(TAG, "SetData-Zeilen:", [z.strip()[:300] for z in dsl if "AnzeigeName" in z])
+    meine.append(P_PC)
+    if "speichern" in ARG_HM:
+        speichern()
