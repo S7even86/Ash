@@ -167,6 +167,10 @@ def schritt(w, s):
         unreal.SystemLibrary.execute_console_command(w, s["text"], pc)
         print(f"{TAG} cmd {s['text']}")
         return True
+    if op == "taste":   # ED42: echter Tastendruck ins Play-Fenster (Vk, Standard V)
+        ps("G:/Game/Tools/ed42_taste.ps1", "-Vk", str(s.get("vk", 86)))
+        print(f"{TAG} taste {s.get('vk', 86)}")
+        return True
     if op == "sicht":
         for c in pawn.get_components_by_class(unreal.SceneComponent):
             if s["teil"] in c.get_name():
