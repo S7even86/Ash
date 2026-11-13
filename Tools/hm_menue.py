@@ -315,7 +315,7 @@ W_DETAIL = f"""(fn HmDetail ()
       (Widget|SetText(Text) ({VWR}KnopfEnterText) {FMT("hm.w.enter_as", CHAR)}))))"""
 
 GETSAVES_HM = "(Class|BPIGameInstance|BPIGameInstanceGetSaves(Message) (Game|GetGameInstance))"
-# Enter: wie heute Laden (CreateModifySave, SetServerSaveName, StartGame). Ist „Wer beitreten darf“ nicht Niemand, geht es ins Lager (Koop-Muster LagerAuf), sonst direkt in die Welt.
+# Enter: wie heute Laden (CreateModifySave, SetServerSaveName, StartGame). Ist „Wer beitreten darf“ nicht Niemand, geht es ins Lager (Koop-Muster LagerAuf), sonst direkt in die Welt: gleich servertravel (ed40: ohne StartGame, das lief über Zähler mit Tick-Ton, Ausblenden und 1 s Warten; die nahtlose Reise zeigt das Ladebild des Plugins sofort).
 W_AKTION = f"""(fn HmAktion ()
   (if (> (Utilities|Array|Length (Variables|Default|GetRecs)) 0)
     (bind rec (Utilities|Array|Get(acopy) (Variables|Default|GetRecs) (Variables|Default|GetAuswahl)))
@@ -326,7 +326,7 @@ W_AKTION = f"""(fn HmAktion ()
       (Class|BPIGameInstance|BPIGameInstanceCreateModifySave(Message) (Game|GetGameInstance) key (Utilities|Struct|MakeSSaveSelectorData sn (Math|DateTime|UTCNow) ct lv))
       (Class|BPIGameInstance|BPIGameInstanceSetServerSaveName(Message) (Game|GetGameInstance) key)
       (if (== {ganz(FELD("rec", 5))} 0)
-        (Class|WLobbyMenu|StartGame :self (Variables|Default|GetLobby) :Level lv)
+        (Development|ExecuteConsoleCommand (Utilities|String|Append "servertravel " (Utilities|String|Append lv "?listen")) (Game|GetPlayerController 0))
         (Widget|RemovefromParent self)
         (else
           (bind c (UserInterface|CreateWidget "{MENUS}/WBP_AshCoop.WBP_AshCoop_C" (Widget|GetOwningPlayer)))

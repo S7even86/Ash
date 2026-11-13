@@ -147,11 +147,9 @@ CH_ECHT = f"""(fn HmEcht ()
             (Utilities|Array|Add (Variables|Default|GetRecs) {_REC_OHNE})))))
     (:CastFailed)))"""
 CH_DATEN = f"""(fn HmDaten ()
-  ; echte Charaktere; gibt es keinen, die Platzhalter aus BFL_AshMenuDaten
+  ; echte Charaktere; gibt es keinen, bleibt die Liste leer (Satz „No character yet.“). Keine Platzhalter mehr (ed40: nach Delete des letzten Charakters tauchten Runa und Halvar auf)
   (Utilities|Array|Clear (Variables|Default|GetRecs))
-  (CallFunction|HmEcht)
-  (if (== (Utilities|Array|Length (Variables|Default|GetRecs)) 0)
-    (Variables|Default|SetRecs {SPLIT(f"({BFL}Charaktere)", "~")})))"""
+  (CallFunction|HmEcht))"""
 
 # Choose: aktueller Charakter in die Optionen (im Speicher und in die Datei), Hauptmenü zeigt Namen und Continue-Zeile neu, Seite schließt
 ACC_CH = "/Game/Ash/Core/Components/AC_AshCharakterClient.AC_AshCharakterClient_C"

@@ -116,7 +116,7 @@ if ABSCHNITT_HM == "as_schreiben":
     bt_dsl.write_fn(bw, "HmMerken", [("Welt", "string"), ("Host", "string")], AS_MERKEN, muss=("RequestLocalSave",))
     kompilieren(P_WORLDS)
     if "HmMerken" not in BT.read_graph_dsl(bt_dsl.graphs(bw)["HmAktion"]):
-        bt_dsl.write_fn(bw, "HmAktion", [], AS_AKTION, muss=("HmMerken", "StartGame", "SetServerSaveName", "CreateModifySave"))
+        bt_dsl.write_fn(bw, "HmAktion", [], AS_AKTION, muss=("HmMerken", "servertravel", "SetServerSaveName", "CreateModifySave"))
     print(TAG, "HmAktion enthaelt HmMerken:", "HmMerken" in BT.read_graph_dsl(bt_dsl.graphs(bw)["HmAktion"]))
     # Coop: HmGehe ruft vor dem Beitritt HmMerken(Weltname, Hostname) (Felder 0 und 1 des Satzes)
     bc = unreal.load_asset(P_CP)
