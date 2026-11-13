@@ -144,3 +144,56 @@ if ABSCHNITT_HM == "ed43_log":
     meine.extend([P_MAIN, P_WORLDS, P_CH])
     print(TAG, "Status", kompilieren(P_MAIN), kompilieren(P_WORLDS), kompilieren(P_CH))
     speichern()
+
+
+# ---------- 6) „zuletzt gespielt“ je Welt: Variable AshZuletzt (Text, Unix-Sekunden) an SAV_ServerData (kein Struct-Feld), vom Takt der Weltdaten im Spiel gesetzt, Weltliste danach sortiert ----------
+if ABSCHNITT_HM == "ed43_zuletzt":
+    sv_ = unreal.load_asset("/Game/Ash/Core/Save/SAV_ServerData")
+    bt_dsl.ensure_vars(sv_, [("AshZuletzt", "string", {})])
+    BT.set_variable_instance_editable(sv_, "AshZuletzt", True)   # wie AshWerDarf: Prüfskripte setzen es an Kopien der Spielstände
+    meine.append("/Game/Ash/Core/Save/SAV_ServerData")
+    bwd = unreal.load_asset("/Game/Ash/Core/Components/BPC_AshWeltDaten")
+    ZS = """(fn ZuletztSetzen ()
+  ; zuletzt gespielt: aktuelle Zeit (Unix-Sekunden, UTC) in den Spielstand der Welt; der Takt ruft das jede Sekunde im Spiel, das Speichern nimmt den letzten Wert mit
+  (bind gm (Utilities|Casting|CastToSurvivalGamemode :Object (Game|GetGameMode))
+    (:then
+      (bind sv (Class|SurvivalGamemode|BPIServerSaveSystemGetServerSave :self gm))
+      (Utilities|IsValid sv
+        (:"Is Valid"
+          (Class|SAVServerData|SetAshZuletzt :self sv :AshZuletzt (Utilities|String|ToString(Integer64) (Math|DateTime|ToUnixTimestamp (Math|DateTime|UTCNow))))))
+      )
+    (:CastFailed)))"""
+    bt_dsl.ensure_fn(bwd, "ZuletztSetzen", [])
+    bt_dsl.write_fn(bwd, "ZuletztSetzen", [], ZS, muss=("SetAshZuletzt", "ToUnixTimestamp"))
+    gt = bt_dsl.graphs(bwd)["Takt"]
+    if "ZuletztSetzen" not in str(BT.read_graph_dsl(gt)):
+        neu, dsl = bt_dsl.hook_after(gt, "SetAshSpielzeit", "CallFunction|ZuletztSetzen", (4200, 600))
+        print(TAG, "Takt Hook", "ZuletztSetzen" in dsl)
+    meine.append("/Game/Ash/Core/Components/BPC_AshWeltDaten")
+    bw = unreal.load_asset(P_WORLDS)
+    SORT = """(fn HmSortieren ()
+  ; neueste Welt zuerst: Zuletzt-Zeit (Unix-Sekunden, 10 Stellen, ohne Eintrag Nullen) vor den Satz, sortieren, umdrehen, Vorsatz wieder ab
+  (Utilities|Array|Clear (Variables|Default|GetRoh))
+  (for r (Variables|Default|GetRecs)
+    (bind so (SaveGame|LoadGamefromSlot :SlotName """ + FELD("r", 0) + """ :UserIndex 0))
+    (Utilities|Casting|CastToSAV_ServerData :Object so
+      (:then
+        (bind z (Class|SAVServerData|GetAshZuletzt :self _assav_server_data))
+        (Utilities|Array|Add (Variables|Default|GetRoh) (Utilities|String|Append (select (== (Utilities|String|Len z) 10) z "0000000000") (Utilities|String|Append "|" r))))
+      (:CastFailed
+        (Utilities|Array|Add (Variables|Default|GetRoh) (Utilities|String|Append "0000000000|" r)))))
+  (Utilities|Array|Sort|SortStringArray (Variables|Default|GetRoh))
+  (Utilities|Array|Clear (Variables|Default|GetRecs))
+  (bind n (Utilities|Array|Length (Variables|Default|GetRoh)))
+  (for i (range n)
+    (bind e (Utilities|Array|Get(acopy) (Variables|Default|GetRoh) (- (- n 1) i)))
+    (Utilities|Array|Add (Variables|Default|GetRecs) (Utilities|String|Mid e 11 (Utilities|String|Len e)))))"""
+    bt_dsl.ensure_fn(bw, "HmSortieren", [])
+    bt_dsl.write_fn(bw, "HmSortieren", [], SORT, muss=("GetAshZuletzt", "SortStringArray", "Mid"))
+    for gn in ("HmNeuLaden", "EventGraph"):
+        gg = bt_dsl.graphs(bw)[gn]
+        if "HmSortieren" not in str(BT.read_graph_dsl(gg)):
+            neu, dsl = bt_dsl.hook_after(gg, "HmDaten", "CallFunction|HmSortieren", (2600, 800))
+            print(TAG, "Worlds Hook", gn, "HmSortieren" in dsl)
+    meine.append(P_WORLDS)
+    print(TAG, "Status", kompilieren("/Game/Ash/Core/Save/SAV_ServerData"), kompilieren("/Game/Ash/Core/Components/BPC_AshWeltDaten"), kompilieren(P_WORLDS))
