@@ -129,3 +129,7 @@ HM_TEXTE += [
 HM_TEXTE += [
     ("hm.ch.noworld", "Not played yet.", "Noch nicht gespielt."),
 ]
+HM_TEXTE += [
+    ("fig.hide_clothing", "Hide clothing", "Kleidung ausblenden"),
+    ("fig.show_clothing", "Show clothing", "Kleidung einblenden"),
+]
