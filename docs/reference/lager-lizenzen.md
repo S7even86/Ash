@@ -567,3 +567,19 @@ Altes Lager `G:\AshLager` am 13.11. von S7even gelöscht; eigene Teile in `J:\La
 | UltraDynamicSky | Landschaft\Wetter\Ultra Dynamic Sky v9.7 5.5.zip | siehe Nachtrag 26.10. |
 | Plugins: VoxelPro, DynamicRealWater, Riverology_Plugin, Oceanology_Plugin, ForestTools | Landschaft\Gelände, Wasser, Werkzeuge (je Fassung 5.8) | Wasser siehe Nachtrag 29.10.; Rest ❓ |
 | Einzelteile/<Name> (BlackSmith, OldBed, BedLow, Sleepingbag, WaterBag, Flask, FirstAidMedKit, Palisade) | Requisiten\…, Umgebungen\Gebäude\palisade.glb (FBX/GLB) | ❓ (Sketchfab o. ä., Namensnennung prüfen) |
+
+### Anims-Lager `J:\Lager\AshLager_Anims` (13.11.)
+
+Kopiert mit `Tools/lager_einraeumen.py`, FBX/GLB-Pakete importiert mit `Tools/lager_import_anim_dateien.py`.
+
+| Lager-Ordner `/Game/…` | Quelle in `J:\Assets\Animationen` | Lizenz |
+|---|---|---|
+| BCD_Anims | Allgemein\BCD All Animations Bundle 5.2 | ❓ |
+| Characters, ThirdPerson, Input, LevelPrototyping | Allgemein\Free100Animations.zip | ❓ |
+| QuaterniusUAL (UAL1, UAL2, Mannequin_F) | Allgemein\Universal Animation Library [2][Standard].zip | ✅ CC0 (Quaternius) |
+| GASP_Animations (1879, auf SK_Mannequin) | Allgemein\animations.zip | ❓ (Epic Game Animation Sample, nur UE) |
+| Zombie_Pack, BossyEnemy, Demon_Anims, EnemyWarriorAnimPack, RPGCharacterAnims, Survival_RPG_Anim_Set | Figuren\… | ❓ |
+| UTA, Motifect_Locomotion | Fortbewegung\Ultimate Traversal Anims, motifect_locomotion_complete | ❓ |
+| CarInteractAnimations_VOL1 | Interaktion\Car Interact Animations VOL. 1 | ❓ |
+| Bow_MocapAnimPack, Brutal_axe_shield_Set, CombatMasterAnimBundle, EssentialSwordShieldAnimationPack, FPPMeleeAnimset, Motifect_Magic | Kampf\… | ❓ |
+| ResourceGatheringAnimationPack | Sammeln\Resource Gathering Animation Pack.7z | ❓ |

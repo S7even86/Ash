@@ -92,7 +92,15 @@ def pakete(kategorie):
         if not os.path.isdir(sp):
             continue
         for e in sorted(os.listdir(sp)):
-            yield os.path.join(sp, e)
+            p = os.path.join(sp, e)
+            # Ordner nur mit Zip darin (kein entpackter Inhalt): die Zips selbst nehmen
+            if os.path.isdir(p) and not any(f.lower().endswith((".uasset", ".umap"))
+                                            for _, _, fs in os.walk(p) for f in fs):
+                zips = [os.path.join(p, f) for f in sorted(os.listdir(p)) if f.lower().endswith(".zip")]
+                if zips:
+                    yield from zips
+                    continue
+            yield p
 
 
 def entpackte_quelle(p):
