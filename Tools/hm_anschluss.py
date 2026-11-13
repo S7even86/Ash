@@ -32,13 +32,14 @@ AS_BFL = {
     (:CastFailed
       (return ""))))"""),
     "ContinueTagUhr": ([("Key", "string"), ("TagUhr", "string", "out")], f"""(fn ContinueTagUhr (Key)
-  ; Tag;Uhr aus der Welt-Datei (Uhr als H:MM wie in der Worlds-Liste)
+  ; Tag;Uhr aus der Welt-Datei. AshUhrzeit steht als Stunde*100+Hundertstel (1901.20 = 19:00), wie UhrText in BPC_AshWeltDaten: Stunden = Wert/100, Minuten = Rest*60
   (bind _assav_server_data (Utilities|Casting|CastToSAV_ServerData (SaveGame|LoadGameFromSlot Key))
     (:then
       (bind tag (Class|SAVServerData|GetAshTag _assav_server_data))
       (bind u (Class|SAVServerData|GetAshUhrzeit _assav_server_data))
-      (bind m (Math|Float|Truncate (* (- u (Math|Float|Truncate u)) 60.0)))
-      (return {AP("(Utilities|String|ToString(Integer) (select (< tag 1) 1 tag))", '";"', "(Utilities|String|ToString(Integer) (Math|Float|Truncate u))", '":"', '(select (< m 10) "0" "")', "(Utilities|String|ToString(Integer) m)")}))
+      (bind h (Math|Float|Truncate (/ u 100.0)))
+      (bind m (Math|Float|Truncate (* (- (/ u 100.0) h) 60.0)))
+      (return {AP("(Utilities|String|ToString(Integer) (select (< tag 1) 1 tag))", '";"', "(Utilities|String|ToString(Integer) h)", '":"', '(select (< m 10) "0" "")', "(Utilities|String|ToString(Integer) m)")}))
     (:CastFailed
       (return "1;0:00"))))"""),
     "ContinueZeile": ([("Welt", "string"), ("Key", "string"), ("Satz", "string", "out")], f"""(fn ContinueZeile (Welt Key)
@@ -49,7 +50,7 @@ AS_BFL = {
     (if (Utilities|String|IsEmpty Key)
       (return {AP("c", '";;;;"')})
       (else
-        (bind td (CallFunction|ContinueTagUhr 0 Key))
+        (bind td (CallFunction|ContinueTagUhr Key))
         (return {AP("c", '";"', "Welt", '";"', "td", '";"')})))
     (else
       (bind lw (CallFunction|LetzteWelt 0))
