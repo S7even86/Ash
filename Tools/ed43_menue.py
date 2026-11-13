@@ -197,3 +197,23 @@ if ABSCHNITT_HM == "ed43_zuletzt":
             print(TAG, "Worlds Hook", gn, "HmSortieren" in dsl)
     meine.append(P_WORLDS)
     print(TAG, "Status", kompilieren("/Game/Ash/Core/Save/SAV_ServerData"), kompilieren("/Game/Ash/Core/Components/BPC_AshWeltDaten"), kompilieren(P_WORLDS))
+
+
+if ABSCHNITT_HM == "ed43_welt":   # Worlds: Knopf und „left here“-Zeile mit dem echten Namen (AktuellerCharakterEcht); ohne Charakter „Enter“ und keine Zeile
+    bw = unreal.load_asset(P_WORLDS)
+    ECHTW = f"({BFL}AktuellerCharakterEcht)"
+    HD = W_DETAIL.replace(CHAR, ECHTW).replace('"hm.w.enter_as"', f'(select (Utilities|String|IsEmpty {ECHTW}) "hm.w.enter" "hm.w.enter_as")')
+    assert HD != W_DETAIL and HD.endswith(")))))")
+    VW = lambda v: f'(Utilities|Enum|LiteralenumESlateVisibility "{v}")'
+    BLOCK = f"""
+      (if (Utilities|String|IsEmpty {ECHTW})
+        (Widget|SetVisibility ({VWR}WLinksLabel) {VW("Collapsed")})
+        (Widget|SetVisibility ({VWR}WLinks) {VW("Collapsed")})
+        (else
+          (Widget|SetVisibility ({VWR}WLinksLabel) {VW("SelfHitTestInvisible")})
+          (Widget|SetVisibility ({VWR}WLinks) {VW("SelfHitTestInvisible")})))"""
+    HD = HD[:-3] + BLOCK + ")))"
+    bt_dsl.write_fn(bw, "HmDetail", [], HD, muss=("AktuellerCharakterEcht", "hm.w.enter", "WLinksLabel", "KnopfEnterText"))
+    meine.append(P_WORLDS)
+    print(TAG, "Worlds", kompilieren(P_WORLDS))
+    speichern()
