@@ -8,7 +8,7 @@
 #   BFL_AshUI GetCompassMarkers/GetKeyHints, AC_AshTemperature.GetWarmth01
 #   BP_AshPlayerCharacter: Schnellleiste 10 Plätze (9 + Lichtplatz, Vorlage der geerbten HotbarContainer-Komponente)
 #   BP_AshEnemy_Bandit_Base: StateWidget-Klasse = WBP_AshWorldCharacterState (Vorlage der geerbten Widget-Komponente)
-#   Symbol T_AshIcon_UI_Fackel (Tools/render_ui_brushes.py -> G:/AshLager/UI/icons), neue Texte in ST_Ash_UI
+#   Symbol T_AshIcon_UI_Fackel (Tools/render_ui_brushes.py -> J:/Lager/_Sicherung/AshLager_alt/UI/icons), neue Texte in ST_Ash_UI
 #   (Tools/ash_tables/ash_ui_strings.csv), Eingabe-Actions Hotbar7/8/9 und AshLight für diese Editor-Sitzung (dauerhaft stehen sie
 #   in Ash/Config/DefaultInput.ini, wirken dort aber erst nach einem Editor-Neustart)
 # Ablauf (Editor offen, kein Play): dieses Skript -> MSYS_NO_PATHCONV=1 node Tools/add_hud.mjs (ruft am Ende dieses Skript erneut
@@ -29,7 +29,7 @@ tools = unreal.AssetToolsHelpers.get_asset_tools()
 CORE, UI, HUD = "/Game/Ash/Core", "/Game/Ash/UI", "/Game/Ash/UI/HUD"
 ICONS = "/Game/Ash/UI/Icons"
 CONTENT = "G:/Game/Ash/Content"
-LAGER = "G:/AshLager"
+LAGER = "J:/Lager/_Sicherung/AshLager_alt"
 ESRPG_UI = "/Game/EasySurvivalRPG/Blueprints/UserInterface"
 STR = "/Game/EasySurvivalRPG/Blueprints/Structures"
 SAVE = []          # geänderte eigene Assets (Pfade), werden am Ende gespeichert
@@ -125,7 +125,7 @@ def widget_bp(name, parent_path):
 
 
 def import_icon(name):
-    """Symbol aus G:/AshLager/UI/icons importieren (wie setup_ui_style.py: UI-Gruppe, sRGB, keine Mipmaps), wenn neu oder neuer"""
+    """Symbol aus J:/Lager/_Sicherung/AshLager_alt/UI/icons importieren (wie setup_ui_style.py: UI-Gruppe, sRGB, keine Mipmaps), wenn neu oder neuer"""
     src, path = f"{LAGER}/UI/icons/{name}.png", f"{ICONS}/{name}"
     uasset = CONTENT + path[len("/Game"):] + ".uasset"
     if not os.path.exists(src):

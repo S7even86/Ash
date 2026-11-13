@@ -2,13 +2,13 @@
 
 Aufruf: python -X utf8 Tools/hoerprobe.py [--nur "Paketname"] [--pruefen]
 Neues Paket: Zeile in PAKETE ergaenzen, Skript erneut starten.
-Ziel: G:/AshLager/Hoerprobe (index.html oeffnen). Vorhandene MP3s werden uebersprungen.
+Ziel: J:/Lager/_Sicherung/AshLager_alt/Hoerprobe (index.html oeffnen). Vorhandene MP3s werden uebersprungen.
 Die Seite bleibt lokal, weil die Musik Lizenzware ist.
 """
 import ctypes, html, json, os, re, struct, subprocess, sys
 
-LAGER = r"G:\AshLager\AshLager\Content"
-ZIEL = r"G:\AshLager\Hoerprobe"
+LAGER = r"J:/Lager/AshLager_Environment/Content"
+ZIEL = r"J:/Lager/_Sicherung/AshLager_alt/Hoerprobe"
 OODLE = (r"G:\Unreal Engine\UE_5.8\Engine\Binaries\DotNET\AutomationTool\AutomationScripts"
          r"\BuildGraph\net10.0\runtimes\win-x64\native\oo2core.dll")
 UEWAV_LIB = r"G:\Unreal Engine\UE_5.8\Engine\Source\Runtime\UEWavComp\Lib\uewav_w64.lib"

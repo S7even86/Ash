@@ -143,7 +143,7 @@ print(f"ASH-SCHNEIDER exportiert {OUT}: {d.x / CM:.1f} x {d.y / CM:.1f} x {d.z /
 
 ICON = "--icon" in sys.argv   # Inventar-Symbol 256 px, freigestellt (render_icons.py liefert auf L_AshTests_V2 nur Schwarz)
 if "--preview" in sys.argv or ICON:
-    T = "G:/AshLager/Import/2026-10-07/primal_hunter/"
+    T = "J:/Lager/_Sicherung/AshLager_alt/Import/2026-10-07/primal_hunter/"
 
     def img(p, data=False):
         i = bpy.data.images.load(p)

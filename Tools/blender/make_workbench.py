@@ -137,7 +137,7 @@ d = ob.dimensions
 print(f"ASH-WORKBENCH exportiert {OUT}: {d.x / CM:.1f} x {d.y / CM:.1f} x {d.z / CM:.1f} cm, {len(ob.data.polygons)} Flächen, Slots {[m.name for m in ob.data.materials]}")
 
 if "--preview" in sys.argv:
-    T = "G:/AshLager/Import/2026-10-07/primal_hunter/"
+    T = "J:/Lager/_Sicherung/AshLager_alt/Import/2026-10-07/primal_hunter/"
 
     def img(p, data=False):
         i = bpy.data.images.load(p)

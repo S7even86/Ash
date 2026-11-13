@@ -1,6 +1,6 @@
 # Vorschaubild Siegelkette (Cycles, CPU): Nahaufnahme der Platte + Gesamtansicht mit Schnur.
 import bpy, math
-D = "G:/Game/Tools/blender/out/siegel/"; T = "G:/AshLager/Import/2026-10-07/primal_hunter/"
+D = "G:/Game/Tools/blender/out/siegel/"; T = "J:/Lager/_Sicherung/AshLager_alt/Import/2026-10-07/primal_hunter/"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.fbx(filepath=D + "SM_AshSiegelkette_001.fbx")
 ob = [o for o in bpy.context.scene.objects if o.type == "MESH"][0]

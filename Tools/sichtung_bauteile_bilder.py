@@ -1,7 +1,7 @@
 """Bilder der Bauteil-Sichtungskarte L_Sichtung_14_Bauteile (Kapitel Bauen 27.10.): ein Bild je Form aus bauteile_formen.json
 (Tools/build_bauteile_sichtung.py formen), Kamera schräg von vorn-rechts und oben.
 Editor-Viewport + HighResShot 1280x720 im Takt (wie sichtung_kleidung_bilder.py; SceneCapture2D lieferte 19.10. schwarze Bilder).
-Bilder: G:/AshLager/AshLager/Saved/Screenshots/WindowsEditor/bt_<nr>.png
+Bilder: J:/Lager/AshLager_Environment/Saved/Screenshots/WindowsEditor/bt_<nr>.png
 Aufruf im offenen Lager (kein Play, Editor vorn): python Tools/ue_remote.py "G:/Game/Tools/sichtung_bauteile_bilder.py" --project AshLager"""
 import builtins
 import json
@@ -10,7 +10,7 @@ import math
 import unreal
 
 MAP = "/Game/Sichtung/L_Sichtung_14_Bauteile"
-FORMEN = "G:/AshLager/AshLager/Saved/bauteile_formen.json"
+FORMEN = "J:/Lager/AshLager_Environment/Saved/bauteile_formen.json"
 TAKT, NEIGUNG, DREHUNG = 1.0, 30.0, 35.0   # Blick von +y, um DREHUNG Grad nach +x geschwenkt, NEIGUNG Grad von oben
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 ues = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem)

@@ -1,7 +1,7 @@
 # Kapitel Bauen 27.10.: Bildbogen der House-Forge-Bauteile (Lager-Karte /Game/Sichtung/L_Sichtung_14_Bauteile, Tools/lager_ressourcen_karte.py
 # bauteile). S7even 27.10.: „es reicht, wenn wir die unterschiedlichen Teile nur für ein Material durchgehen“ -> ein Bild je Form: Holz,
 # dazu Formen, die es nur bei Primitiv oder Stein gibt. Urteile je Form in der Sammlung `urteil_formen` (Schlüssel = Form).
-#   python Tools/build_bauteile_sichtung.py formen   -> G:/AshLager/AshLager/Saved/bauteile_formen.json (liest Tools/sichtung_bauteile_bilder.py)
+#   python Tools/build_bauteile_sichtung.py formen   -> J:/Lager/AshLager_Environment/Saved/bauteile_formen.json (liest Tools/sichtung_bauteile_bilder.py)
 #   python Tools/build_bauteile_sichtung.py seite    -> docs/tests/seiten/bauteile-sichtung.html (Fotos bt_<nr>.png)
 import base64
 import html
@@ -11,9 +11,9 @@ import os
 import re
 import sys
 
-INDEX = "G:/AshLager/AshLager/Saved/ressourcen_bauteile.json"
-FORMEN = "G:/AshLager/AshLager/Saved/bauteile_formen.json"
-FOTOS = "G:/AshLager/AshLager/Saved/Screenshots/WindowsEditor"
+INDEX = "J:/Lager/AshLager_Environment/Saved/ressourcen_bauteile.json"
+FORMEN = "J:/Lager/AshLager_Environment/Saved/bauteile_formen.json"
+FOTOS = "J:/Lager/AshLager_Environment/Saved/Screenshots/WindowsEditor"
 ZIEL = "G:/Game/docs/tests/seiten/bauteile-sichtung.html"
 STUFEN = ["Holz", "Primitiv", "Stein"]   # Vorrang fürs Bild
 DEUTSCH = [(r"Stairs ?Railings", "Treppengeländer"), (r"Roof ?Corner", "Dachecke"), (r"Roof ?End", "Dachende"), (r"Roof ?Overhang", "Dachüberstand"),

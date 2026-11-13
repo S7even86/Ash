@@ -1,6 +1,6 @@
 # Kleidung 27.10.: Prüfseite „Kleidung Lager-Sichtung“ zur neuen Karte /Game/Sichtung/L_Sichtung_12_Kleidung – alle Kleidungs- und
 # Rüstungsteile aus dem Lager (Fab, Platte), sortiert nach Paket, Stück und Material, dazu Vorschlags-Kombinationen.
-# Quellen: G:/AshLager/AshLager/Saved/kleidung_karte.json (lager_kleidung_karte.py), Fotos Saved/Screenshots/WindowsEditor/kl_<nr>.png und
+# Quellen: J:/Lager/AshLager_Environment/Saved/kleidung_karte.json (lager_kleidung_karte.py), Fotos Saved/Screenshots/WindowsEditor/kl_<nr>.png und
 # kombi_<n>.png (sichtung_kleidung_bilder.py). Urteile je Teil in der Sammlung `urteil_teile` (Schlüssel = Modellname), je Kombination in
 # `urteil_kombi`. Ausgabe: docs/tests/seiten/kleidung-lager-sichtung.html. Aufruf: python Tools/build_kleidung_lager_sichtung.py
 import base64
@@ -12,8 +12,8 @@ import re
 
 from PIL import Image
 
-INDEX = "G:/AshLager/AshLager/Saved/kleidung_karte.json"
-FOTOS = "G:/AshLager/AshLager/Saved/Screenshots/WindowsEditor"
+INDEX = "J:/Lager/AshLager_Environment/Saved/kleidung_karte.json"
+FOTOS = "J:/Lager/AshLager_Environment/Saved/Screenshots/WindowsEditor"
 ZIEL = "G:/Game/docs/tests/seiten/kleidung-lager-sichtung.html"
 STUECKE = ["Kopf", "Umhang", "Schultern", "Brust", "Robe", "Arme", "Hände", "Gürtel & Zubehör", "Hose", "Beinschutz", "Füße", "Komplett", "Sonstiges"]
 MATS = ["Stoff", "Wolle", "Leder", "Fell", "Knochen", "Kette", "Platte", "Gemischt"]

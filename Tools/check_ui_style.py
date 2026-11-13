@@ -22,7 +22,7 @@ eal = unreal.EditorAssetLibrary
 STYLE, BRUSHES, ICONS, CORE = "/Game/Ash/UI/Style", "/Game/Ash/UI/Style/Brushes", "/Game/Ash/UI/Icons", "/Game/Ash/Core"
 PROBE = "/Game/Ash/UI/Windows/WBP_AshStyleProbe"
 ST_ID = CORE + "/Localization/ST_Ash_UI.ST_Ash_UI"
-LAGER = "G:/AshLager/UI"
+LAGER = "J:/Lager/_Sicherung/AshLager_alt/UI"
 errs = []
 
 

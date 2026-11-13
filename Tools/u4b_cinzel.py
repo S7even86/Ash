@@ -1,11 +1,11 @@
 # U4b: Titelschrift Cinzel (S7even 08.11.) nach /Game/Ash/UI/Style, Muster wie Oswald in setup_ui_style.py.
-# Quelle G:/AshLager/Fonts/Cinzel (feste Schnitte aus google/fonts ofl/cinzel, OFL 1.1). Speichert nur die eigenen Assets.
+# Quelle J:/Lager/_Sicherung/AshLager_alt/Fonts/Cinzel (feste Schnitte aus google/fonts ofl/cinzel, OFL 1.1). Speichert nur die eigenen Assets.
 # Aufruf: ue_remote.py G:/Game/Tools/u4b_cinzel.py --project Ash --timeout 300   (kein Play)
 import unreal
 
 TAG = "Ash cinzel:"
 STYLE = "/Game/Ash/UI/Style"
-LAGER = "G:/AshLager/Fonts/Cinzel"
+LAGER = "J:/Lager/_Sicherung/AshLager_alt/Fonts/Cinzel"
 FACES = {"FF_AshCinzel_400": "Cinzel-Regular.ttf", "FF_AshCinzel_500": "Cinzel-Medium.ttf", "FF_AshCinzel_600": "Cinzel-SemiBold.ttf"}
 FONT = "F_AshCinzel"
 EINTRAEGE = [("Regular", "FF_AshCinzel_400"), ("Medium", "FF_AshCinzel_500"), ("SemiBold", "FF_AshCinzel_600")]

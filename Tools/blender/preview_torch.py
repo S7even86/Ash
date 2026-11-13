@@ -1,6 +1,6 @@
 # Vorschaubild: neue Fackel links, brennende (verkohlter Stoff + Glut) rechts – Cycles, CPU.
 import bpy
-T = "G:/AshLager/Import/2026-10-07/primal_hunter/"; O = "G:/Game/Tools/blender/out/tex/"
+T = "J:/Lager/_Sicherung/AshLager_alt/Import/2026-10-07/primal_hunter/"; O = "G:/Game/Tools/blender/out/tex/"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 def img(p, data=False):
     i = bpy.data.images.load(p); i.colorspace_settings.name = "Non-Color" if data else "sRGB"; return i

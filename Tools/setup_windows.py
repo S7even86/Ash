@@ -6,7 +6,7 @@
 #   WBP_AshHUD                      Variablen und Funktionen der Fensterebene, Tastentabelle (Enter/R/F/C in Fenstern)
 #   BFL_AshUI.StyleSlot             Platz-Tönung für Bauteile (Holz/Stein)
 #   MI_AshMapParchment              Pergament-Karte (M_AshMapParchment, MapRT = ESRPG RT_Map)
-#   T_AshUI_Silhouette              Figur im Inventar (Tools/render_ui_brushes.py -> G:/AshLager/UI/brushes)
+#   T_AshUI_Silhouette              Figur im Inventar (Tools/render_ui_brushes.py -> J:/Lager/_Sicherung/AshLager_alt/UI/brushes)
 #   ST_Ash_UI                       neue Texte aus Tools/ash_tables/ash_ui_strings.csv
 # Ablauf (Editor offen, kein Play): dieses Skript -> MSYS_NO_PATHCONV=1 node Tools/add_windows.mjs (ruft am Ende dieses Skript
 # erneut zum Speichern). Mehrfach ausführbar: vorhandene Assets, Variablen und Funktionen bleiben, es wird nur ergänzt.
@@ -130,8 +130,8 @@ if have != {r["Key"]: r["de"] for r in rows}:
     touched(ST_PATH)
 
 # ---------- 2) Pinsel Silhouette, Symbole der Nacharbeit und Pergament-Karte ----------
-IMPORTS = [("G:/AshLager/UI/brushes", f"{STYLE}/Brushes", "T_AshUI_Silhouette")] + [
-    ("G:/AshLager/UI/icons", "/Game/Ash/UI/Icons", f"T_AshIcon_UI_{n}") for n in ("Kat_Werkzeug", "Kat_Bauteile", "Suche", "Person", "Halskette", "Ring")]
+IMPORTS = [("J:/Lager/_Sicherung/AshLager_alt/UI/brushes", f"{STYLE}/Brushes", "T_AshUI_Silhouette")] + [
+    ("J:/Lager/_Sicherung/AshLager_alt/UI/icons", "/Game/Ash/UI/Icons", f"T_AshIcon_UI_{n}") for n in ("Kat_Werkzeug", "Kat_Bauteile", "Suche", "Person", "Halskette", "Ring")]
 for src_dir, folder, name in IMPORTS:
     src, dst = f"{src_dir}/{name}.png", f"{folder}/{name}"
     if not os.path.exists(src):

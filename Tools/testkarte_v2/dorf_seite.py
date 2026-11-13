@@ -1,13 +1,13 @@
 # Testkarte V2: Handy-Seite aller Modelle der Lager-Sichtungskarte L_Sichtung_17_Dorf, je Paket ein aufklappbarer Abschnitt,
 # je Modell Bild, Nummer, Name, Größe und Urteil (passt / vielleicht / nein, Speicher „wahl“, Schlüssel d_<nr>).
-# Quelle: G:/AshLager/AshLager/Saved/ressourcen_dorf.json (Tools/lager_ressourcen_karte.py dorf) und die Bilder dorf_<nr>.png
+# Quelle: J:/Lager/AshLager_Environment/Saved/ressourcen_dorf.json (Tools/lager_ressourcen_karte.py dorf) und die Bilder dorf_<nr>.png
 # (Tools/archiv-altes-ash/sichtung_dorf_bilder.py). Vorlage: modelle_vorlage.html.
 # Aufruf: python Tools/testkarte_v2/dorf_seite.py   → docs/tests/seiten/testkarte-v2-dorf-modelle.html
 import json, base64, io, html, pathlib, collections
 from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-LISTE = json.loads(pathlib.Path("G:/AshLager/AshLager/Saved/ressourcen_dorf.json").read_text(encoding="utf-8"))
-BILDER = pathlib.Path("G:/AshLager/AshLager/Saved/Screenshots/WindowsEditor")
+LISTE = json.loads(pathlib.Path("J:/Lager/AshLager_Environment/Saved/ressourcen_dorf.json").read_text(encoding="utf-8"))
+BILDER = pathlib.Path("J:/Lager/AshLager_Environment/Saved/Screenshots/WindowsEditor")
 e = html.escape
 def bild(nr):
     f = BILDER / f"dorf_{nr:03d}.png"

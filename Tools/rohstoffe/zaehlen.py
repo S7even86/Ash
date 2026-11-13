@@ -1,5 +1,5 @@
 import os,collections
-roots=['G:/AshLager/AshLager/Content','G:/Game/Ash/Content']
+roots=['J:/Lager/AshLager_Environment/Content','G:/Game/Ash/Content']
 c=collections.Counter()
 for r in roots:
     for dp,dn,fn in os.walk(r):

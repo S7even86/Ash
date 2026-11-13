@@ -1,12 +1,12 @@
-# Aufruf: python -X utf8 Tools/menue_klaenge.py   (Seite: G:/AshLager/Hoerprobe/Menue/index.html, bleibt lokal: Lizenzware)
-# Menü-Klänge ohne Editor aus .uasset lesen (Funktionen aus Tools/hoerprobe.py), gleich laut als MP3 nach G:/AshLager/Hoerprobe/Menue,
+# Aufruf: python -X utf8 Tools/menue_klaenge.py   (Seite: J:/Lager/_Sicherung/AshLager_alt/Hoerprobe/Menue/index.html, bleibt lokal: Lizenzware)
+# Menü-Klänge ohne Editor aus .uasset lesen (Funktionen aus Tools/hoerprobe.py), gleich laut als MP3 nach J:/Lager/_Sicherung/AshLager_alt/Hoerprobe/Menue,
 # Katalog katalog.json (Quelle, Name, Dauer, Rauschverdacht). Vorhandene MP3s werden übersprungen.
 import json, os, re, subprocess
 src = open("G:/Game/Tools/hoerprobe.py", encoding="utf-8").read()
 exec(compile(src[:src.index("\ndef sicher(")], "hoerprobe", "exec"))
 
-ZIEL_M = r"G:\AshLager\Hoerprobe\Menue"
-L = r"G:\AshLager\AshLager\Content"
+ZIEL_M = r"J:/Lager/_Sicherung/AshLager_alt/Hoerprobe/Menue"
+L = r"J:/Lager/AshLager_Environment/Content"
 E = r"G:\Game\Ash\Content\EasySurvivalRPG\Audio\Sounds"
 V = r"C:\ProgramData\Epic\EpicGamesLauncher\VaultCache"
 MENUE = re.compile(r"click|klick|button|ui_|menu|hover|select|tab|page|book|paper|parchment|scroll|map|coin|money|gold|cash|purchase|buy|sell|"

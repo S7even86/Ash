@@ -6,7 +6,7 @@
 # Aufruf: python Tools/testkarte_v2/houseforge_haeuser.py
 import json, math, pathlib
 HIER = pathlib.Path(__file__).parent
-MASSE = json.loads(pathlib.Path("G:/AshLager/AshLager/Saved/bauteile_masse.json").read_text(encoding="utf-8"))
+MASSE = json.loads(pathlib.Path("J:/Lager/AshLager_Environment/Saved/bauteile_masse.json").read_text(encoding="utf-8"))
 UMZUG = HIER / "umzug.json"
 gr = json.loads(UMZUG.read_text(encoding="utf-8")); G = gr["grundriss"]
 # Haus → Fertighaus (Metall-Häuser nicht)

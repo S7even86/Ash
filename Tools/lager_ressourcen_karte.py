@@ -1,6 +1,6 @@
 # AshLager: Sichtungskarten für Rohstoffe (S7even 16.10.): /Game/Sichtung/L_Sichtung_7_Holz und L_Sichtung_8_Stein.
 # Je Pack eine Reihe (blaues Schild mit Pack-Namen), die Modelle in Originalgröße nebeneinander, jedes mit Nummer; Leistungs-Werte je Modell
-# (Nanite an/aus, LOD-Stufen, Dreiecke LOD0, Höhe) in G:/AshLager/AshLager/Saved/ressourcen_<gruppe>.json für die Sichtungsliste.
+# (Nanite an/aus, LOD-Stufen, Dreiecke LOD0, Höhe) in J:/Lager/AshLager_Environment/Saved/ressourcen_<gruppe>.json für die Sichtungsliste.
 # Pack-Liste: Tools/ressourcen_sichtung_packs.json  {"holz": [{"pack": "Anzeige", "ordner": ["/Game/..."], "muster": "regex", "max": 60}], "stein": [...]}
 # Aufruf (Lager geschlossen):  UnrealEditor-Cmd.exe <AshLager.uproject> -run=pythonscript
 #   -script="G:/Game/Tools/lager_ressourcen_karte.py holz" -unattended -nullrhi
@@ -188,5 +188,5 @@ floor = eas.spawn_actor_from_class(unreal.StaticMeshActor, V(breite / 2, y / 2, 
 floor.static_mesh_component.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Plane"))
 floor.set_actor_scale3d(V(breite / 100 + 20, y / 100 + 20, 1))
 les.save_current_level()
-json.dump(index, open(f"G:/AshLager/AshLager/Saved/ressourcen_{GRUPPE}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(index, open(f"J:/Lager/AshLager_Environment/Saved/ressourcen_{GRUPPE}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 unreal.log_warning(f"ASH-RES {MAP}: {nr} Modelle aus {len(PACKS)} Packs")

@@ -1,7 +1,7 @@
-# Aufruf: python -X utf8 Tools/menue_klaenge_seite.py  (nach Tools/menue_klaenge.py). Schreibt G:/AshLager/Hoerprobe/Menue/index.html
+# Aufruf: python -X utf8 Tools/menue_klaenge_seite.py  (nach Tools/menue_klaenge.py). Schreibt J:/Lager/_Sicherung/AshLager_alt/Hoerprobe/Menue/index.html
 # mit eingebettetem Katalog (file:// darf keine JSON-Datei nachladen). Auswahl bleibt im Browser, „Auswahl kopieren“ gibt den Text für den Chat.
 import json
-Z = "G:/AshLager/Hoerprobe/Menue"
+Z = "J:/Lager/_Sicherung/AshLager_alt/Hoerprobe/Menue"
 kat = json.load(open(f"{Z}/katalog.json", encoding="utf-8"))
 REIHE = ["Altes Ash (UI)", "Altes Ash (Behälter)", "Altes Ash (Handlungen)", "Ash-Grundpaket", "Free Game Sounds", "Holzkiste",
          "UI Menus: Fantasy RPG", "UI Menus: Minimal Modern", "Medieval Game Environment", "RPG Fantasy SFX", "Ultimate Survival Pack (Fab-Cache)",

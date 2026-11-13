@@ -1,7 +1,7 @@
 # Kandidaten-Liste für capture_candidates.py aus den Meshes in Ash (Token-Treffer statt Teilstrings)
 import json, os, re, collections, sys
 SIDE = sys.argv[1] if len(sys.argv) > 1 else "Ash"
-ROOT = {"Ash": "G:/Game/Ash/Content", "Lager": "G:/AshLager/AshLager/Content"}[SIDE]
+ROOT = {"Ash": "G:/Game/Ash/Content", "Lager": "J:/Lager/AshLager_Environment/Content"}[SIDE]
 TOK = {
  "Holz": r"log|logs|firewood|trunk|stump|timber|woodpile",
  "Brett": r"plank|planks|board|boards|lumber",

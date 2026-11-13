@@ -6,7 +6,7 @@
 #   3) dieses Skript erneut (Speichern nach der Blueprint-Arbeit)
 # Aufruf: "<Engine-Python>" Tools/ue_remote.py G:/Game/Tools/setup_ui_style.py --project Ash --timeout 300
 #
-# Quellen: Schriften G:/AshLager/Fonts/<Familie>/*.ttf (Tools/fetch_ui_fonts.py), Pinsel und Symbole G:/AshLager/UI/{brushes,icons}
+# Quellen: Schriften J:/Lager/_Sicherung/AshLager_alt/Fonts/<Familie>/*.ttf (Tools/fetch_ui_fonts.py), Pinsel und Symbole J:/Lager/_Sicherung/AshLager_alt/UI/{brushes,icons}
 # (Tools/render_ui_brushes.py, 9-Slice-Ränder in brushes/margins.json, 2×-Pixel), Tabellen-Saat Tools/ash_tables/ash_ui_style.csv,
 # ash_places.csv, ash_ui_strings.csv (Key,de,en – die String Table bekommt de).
 # Wege, die in 5.8 funktionieren (für spätere Tasks):
@@ -33,7 +33,7 @@ eal = unreal.EditorAssetLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 mel = unreal.MaterialEditingLibrary
 
-LAGER = "G:/AshLager"
+LAGER = "J:/Lager/_Sicherung/AshLager_alt"
 SRC_TABLES = "G:/Game/Tools/ash_tables"
 CONTENT = "G:/Game/Ash/Content"
 STYLE = "/Game/Ash/UI/Style"

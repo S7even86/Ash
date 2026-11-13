@@ -1,7 +1,7 @@
 """Kontrollbilder der Kleidungs-Sichtungskarte L_Sichtung_12_Kleidung (neu 27.10.: alle 650+ Teile, sortiert nach Paket/Stück/Material).
 Je Teil ein Bild (Kamera schräg von vorn +y, Nummern-Schild mit im Bild), je Vorschlags-Kombination ein Bild, je Paket ein Überblick von oben.
-Grundlage: G:/AshLager/AshLager/Saved/kleidung_karte.json (Tools/lager_kleidung_karte.py). Editor-Viewport + HighResShot 1280x720 im Takt.
-Bilder: G:/AshLager/AshLager/Saved/Screenshots/WindowsEditor/kl_<nr>.png, kombi_<n>.png, paket_<n>.png.
+Grundlage: J:/Lager/AshLager_Environment/Saved/kleidung_karte.json (Tools/lager_kleidung_karte.py). Editor-Viewport + HighResShot 1280x720 im Takt.
+Bilder: J:/Lager/AshLager_Environment/Saved/Screenshots/WindowsEditor/kl_<nr>.png, kombi_<n>.png, paket_<n>.png.
 Aufruf im offenen Lager (kein Play): python Tools/ue_remote.py "G:/Game/Tools/sichtung_kleidung_bilder.py [ab_nr]" --project AshLager
 Lehre 19.10.: SceneCapture2D lieferte schwarze Bilder – Editor-Viewport mit Auto-Belichtung ist der sichere Weg; Editor muss vorn sein."""
 import builtins
@@ -12,7 +12,7 @@ import sys
 import unreal
 
 MAP = "/Game/Sichtung/L_Sichtung_12_Kleidung"
-INDEX = "G:/AshLager/AshLager/Saved/kleidung_karte.json"
+INDEX = "J:/Lager/AshLager_Environment/Saved/kleidung_karte.json"
 FOV, TAKT, NEIGUNG = 60.0, 1.0, 25.0
 AB = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 0
 les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)

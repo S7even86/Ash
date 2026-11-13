@@ -18,7 +18,7 @@ ITEMS = {  # Gegenstand: (Suchbegriffe Dateiname (Regex), Suchbegriffe Paket-Tit
  "Sand/Kalk":      (r"sand|lime|chalk|gravel", r"sand|gravel|chalk|lime|beach"),
  "Münzen":         (r"coin|gold|silver|currency|money", r"coin|treasure|gold|currency|money"),
 }
-roots = {"Ash":"G:/Game/Ash/Content", "Lager":"G:/AshLager/AshLager/Content"}
+roots = {"Ash":"G:/Game/Ash/Content", "Lager":"J:/Lager/AshLager_Environment/Content"}
 skip = re.compile(r"/(Developers|Collections|__External|Geometry|StarterContent|EasySurvivalRPG|Sichtung|Sketchfab)/|_Inst|_Mat|MI_|M_|T_|Textures|/Materials")
 idx = collections.defaultdict(list)
 files=[]
