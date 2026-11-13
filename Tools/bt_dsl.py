@@ -45,7 +45,9 @@ def ensure_fn(bp, name, params=()):
 
 def compile_errors(bp_name, vorher=0):
     """Kompilierfehler-Zeilen des Blueprints im Editor-Log, ab Index vorher."""
-    with open(LOG, encoding="utf-8", errors="ignore") as h:
+    import glob, os
+    neu = max(glob.glob(os.path.dirname(LOG) + "/Ash*.log"), key=os.path.getmtime)   # Ash.log oder Ash_2.log (zweiter Editor), je nachdem welches juenger ist
+    with open(neu, encoding="utf-8", errors="ignore") as h:
         zeilen = [z.strip()[:240] for z in h if "LogBlueprint: Error" in z and bp_name in z]
     return zeilen[vorher:], len(zeilen)
 
