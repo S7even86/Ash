@@ -1,0 +1,11 @@
+(fn AshSitzungExtras (Basis WerDarf)
+  (if (== WerDarf 3)
+    (bind texte (Class|SAVOptions|GetAshTexte (Class|BPIGameInstance|BPIGameInstanceGetLocalSaveObject(Message) (Game|GetGameInstance))))
+    (bind (code gef) (Utilities|Map|Find texte "coop_code"))
+    (bind a1 (Online|AdvancedSessions|SessionInfo|AddOrModifyExtraSettings Basis (Utilities|Array|MakeArray (Online|AdvancedSessions|SessionInfo|Literals|MakeLiteralSessionPropertyString "AshVerborgen" "1"))))
+    (bind a2 (Online|AdvancedSessions|SessionInfo|AddOrModifyExtraSettings a1 (Utilities|Array|MakeArray (Online|AdvancedSessions|SessionInfo|Literals|MakeLiteralSessionPropertyString "AshCode" code))))
+    (Development|PrintString (Utilities|String|Append "[AshSitzung] Eigenschaften " (Utilities|String|ToString(Integer) (Utilities|Array|Length a2))) false)
+    (return a2)
+    (else
+      (Development|PrintString (Utilities|String|Append "[AshSitzung] Eigenschaften " (Utilities|String|ToString(Integer) (Utilities|Array|Length Basis))) false)
+      (return Basis))))
