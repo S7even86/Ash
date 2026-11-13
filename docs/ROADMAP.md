@@ -90,6 +90,7 @@ Nach Spielgefühl gegliedert, jedes Kapitel etwa ein halber bis ein Bautag und m
 - **M2 Gleichstand:** gepacktes Spiel, erster Koop über Steam, rund 31–37 Bautage nach Start von M0
 
 Eigene Runden nach Wunsch von S7even, vor Schaden/Nahkampf möglich: Kisten (drei Truhen aus dem alten Ash) und Übersetzung.
+- **Übersetzung Deutsch nachziehen** (S7even 14.11., später): Game.locres ist vom 09.11., fast alle neueren Menütexte bleiben auf Deutsch englisch. Ablauf: Gather, `Tools/po_fuellen.py`, Import, Compile; danach deutsche Bögen aller Fenster prüfen (Werkzeuge `Tools/ed57_*`/`ed58_run.py`) und fest eingetippte Texte finden, die nicht über ST_AshUI laufen.
 
 ### Was aus den alten ESRPG-Kapiteln 1–17 wird
 
