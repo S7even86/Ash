@@ -141,3 +141,8 @@ HM_TEXTE += [
     ("hm.w.line2", "Day {0} · {2} · played {1}", "Tag {0} · {2} · gespielt {1}"),
     ("hm.w.playtime", "Playtime", "Spielzeit"),
 ]
+
+HM_TEXTE += [
+    ("hm.w.max", "You can keep up to {0} worlds. Delete one first.", "Du kannst höchstens {0} Welten behalten. Lösche zuerst eine."),
+    ("hm.ch.max", "You can keep up to {0} characters. Delete one first.", "Du kannst höchstens {0} Charaktere behalten. Lösche zuerst einen."),
+]
