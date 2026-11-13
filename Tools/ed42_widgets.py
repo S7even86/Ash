@@ -65,8 +65,16 @@ if ABSCHNITT_HM == "ed42_hide":   # C: Knopf „Hide clothing“ im Aussehen-Fen
     knopf_schein(bp, "KnopfKleidung")
     for n in ("KnopfKleidung", "KnopfKleidungText"):
         reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(bp)), widget=ref(f"{bp_pfad(bp)}:WidgetTree.{n}"), bIsVariable=True)
+
+if ABSCHNITT_HM in ("ed42_hide", "ed43_hide"):   # Funktionen; ed43: Standard-Unterhose (SK_AshBruche_Knie_MH) bleibt immer sichtbar
+    bp = "/Game/Ash/UI/Lobby/WBP_AshCharacterPick"
+    unreal.load_asset(bp)
     b = unreal.load_asset(bp)
-    bt_dsl.ensure_vars(b, [("KleidungAus", "bool", {})])
+    bt_dsl.ensure_vars(b, [("KleidungAus", "bool", {}), ("HoseMerk", "bool", {}), ("HoseSkin", unreal.SkeletalMesh.static_class(), {}), ("HoseAltMat", unreal.MaterialInterface.static_class(), {}),
+                           ("BrucheSkin", unreal.SkeletalMesh.static_class(), {}), ("BrucheMat", unreal.MaterialInterface.static_class(), {})])
+    cdo_ = unreal.get_default_object(b.generated_class())   # Standard-Unterhose: Defaults der Variablen (kein neues Asset)
+    cdo_.set_editor_property("BrucheSkin", unreal.load_asset("/Game/Ash/Characters/Player/Kleidung/SK_AshBruche_Knie_MH"))
+    cdo_.set_editor_property("BrucheMat", unreal.load_asset("/Game/Ash/Characters/Player/Kleidung/MI_AshBruche_Leinen"))
     POD = "(Variables|Default|GetPod)"
     VP = "Variables|WBP_AshCharacterPick|Get"
     TEILE = ("Torso", "Bottom", "Feet", "Vest", "Backpack", "Mask")
@@ -78,10 +86,27 @@ if ABSCHNITT_HM == "ed42_hide":   # C: Knopf „Hide clothing“ im Aussehen-Fen
     bt_dsl.write_fn(b, "KleidungGetragen", (("Teil", unreal.SkinnedMeshComponent.static_class(), "in"), ("Ja", "bool", "out")),
                     """(fn KleidungGetragen (Teil)
   (if (Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName Teil) "None")
-    (return (Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName (Components|SkinnedMesh|GetSkinnedAsset Teil)) "None"))
+    (return (and (Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName (Components|SkinnedMesh|GetSkinnedAsset Teil)) "None") (Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName (Components|SkinnedMesh|GetSkinnedAsset Teil)) "SK_AshBruche_Knie_MH")))
     (else
       (return false))))""", muss=("GetSkinnedAsset",))
-    teile = "\n".join(f"      (CallFunction|KleidungTeil :Teil (Class|BPLobbyPod|Get{t} {POD}) :Aus Aus)" for t in TEILE)
+    bt_dsl.write_fn(b, "KleidungHose", (("Aus", "bool", "in"),), f"""(fn KleidungHose (Aus)
+  (bind bt (Class|BPLobbyPod|GetBottom {POD}))
+  (Utilities|IsValid bt
+    (:"Is Valid"
+      (if Aus
+        (if (Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName (Components|SkinnedMesh|GetSkinnedAsset bt)) "SK_AshBruche_Knie_MH")
+          (Variables|Default|SetHoseSkin (Utilities|Casting|CastToSkeletalMesh :Object (Components|SkinnedMesh|GetSkinnedAsset bt)))
+          (Variables|Default|SetHoseAltMat (Rendering|Material|GetMaterial bt 0))
+          (Variables|Default|SetHoseMerk true)
+          (Components|SkeletalMesh|SetSkeletalMeshAsset bt (Variables|Default|GetBrucheSkin))
+          (Rendering|Material|SetMaterial bt 0 (Variables|Default|GetBrucheMat))
+          (Rendering|SetVisibility bt true false))
+        (else
+          (if (Variables|Default|GetHoseMerk)
+            (Components|SkeletalMesh|SetSkeletalMeshAsset bt (Variables|Default|GetHoseSkin))
+            (Rendering|Material|SetMaterial bt 0 (Variables|Default|GetHoseAltMat))
+            (Variables|Default|SetHoseMerk false)))))))""", muss=("GetBrucheSkin", "SetHoseMerk"))
+    teile = "\n".join(f"      (CallFunction|KleidungTeil :Teil (Class|BPLobbyPod|Get{t} {POD}) :Aus Aus)" for t in TEILE if t != "Bottom") + "\n      (CallFunction|KleidungHose :Aus Aus)"
     bt_dsl.write_fn(b, "FensterKleidung", (("Aus", "bool", "in"),), f"""(fn FensterKleidung (Aus)
   ({'Variables|Default|'}SetKleidungAus Aus)
   (Widget|SetText(Text) ({VP}KnopfKleidungText) (select Aus {STK('"fig.show_clothing"')} {STK('"fig.hide_clothing"')}))
@@ -91,7 +116,7 @@ if ABSCHNITT_HM == "ed42_hide":   # C: Knopf „Hide clothing“ im Aussehen-Fen
     bt_dsl.write_fn(b, "HmKleidungPruefen", (), f"""(fn HmKleidungPruefen ()
   (if (Utilities|String|NotEqualExactly(String) (Utilities|GetObjectName {POD}) "None")
 {binds}
-    (if (or (or (or (or (or a0 a1) a2) a3) a4) a5)
+    (if (or (or (or (or (or (or a0 a1) a2) a3) a4) a5) (Variables|Default|GetHoseMerk))
       (Widget|SetVisibility ({VP}KnopfKleidung) "Visible")
       (else
         (Widget|SetVisibility ({VP}KnopfKleidung) "Collapsed")))
