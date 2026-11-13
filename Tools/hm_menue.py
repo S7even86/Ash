@@ -340,9 +340,11 @@ W_FRAGE_JA = f"""(fn HmJa ()
 
 NWC = f"{MENUS}/WBP_AshNewWorld.WBP_AshNewWorld_C"
 SAVSD_W = "/Game/Ash/Core/Save/SAV_ServerData.SAV_ServerData_C"
-UHR = lambda f: (f'(Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Float|Truncate {f})) (Utilities|String|Append ":" '
+# AshUhrzeit steht als Stunde*100 (1901.20 = 19:00): erst durch 100, dann Stunden und Minuten (ed43, vorher wurde der Rohwert als Stunden gezeigt)
+_UHR0 = lambda f: (f'(Utilities|String|Append (Utilities|String|ToString(Integer) (Math|Float|Truncate {f})) (Utilities|String|Append ":" '
                  f'(Utilities|String|Append (select (< (Math|Float|Truncate (* (- {f} (Math|Float|Truncate {f})) 60.0)) 10) "0" "") '
                  f'(Utilities|String|ToString(Integer) (Math|Float|Truncate (* (- {f} (Math|Float|Truncate {f})) 60.0))))))')
+UHR = lambda f: _UHR0(f"(/ {f} 100.0)")
 # Daten: echte Spielstände (Schlüssel;Name;Tag;Uhr;zuletzt;Wer;Reise;zurückgelassen;Sicherung), gibt es keine, die Platzhalter
 def JOIN(teile):   # Zeichenketten-Ausdrücke mit ; verbinden
     acc = teile[-1]

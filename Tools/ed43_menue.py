@@ -217,3 +217,13 @@ if ABSCHNITT_HM == "ed43_welt":   # Worlds: Knopf und „left here“-Zeile mit 
     meine.append(P_WORLDS)
     print(TAG, "Worlds", kompilieren(P_WORLDS))
     speichern()
+
+
+if ABSCHNITT_HM == "ed43_uhr":   # Uhrzeit in Worlds-Liste/-Detail (HmDaten) und Backups (HmEintrag): Rohwert/100 (siehe UHR in hm_menue.py)
+    bw = unreal.load_asset(P_WORLDS)
+    bt_dsl.write_fn(bw, "HmDaten", [], AS_W_DATEN, muss=("HmLetzte", "Links", "GetAshReiseStufe", " 100.0)"))
+    bk = unreal.load_asset(P_BK)
+    bt_dsl.write_fn(bk, "HmEintrag", [("Zeile", "string")], BK_EINTRAG, muss=("SicherungText", "Insert"))
+    meine.extend([P_WORLDS, P_BK])
+    print(TAG, "Status", kompilieren(P_WORLDS), kompilieren(P_BK))
+    speichern()
