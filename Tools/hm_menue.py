@@ -679,3 +679,4 @@ exec(open("G:/Game/Tools/hm_chars.py", encoding="utf-8").read())   # Aufgabe 7: 
 exec(open("G:/Game/Tools/hm_aussehen.py", encoding="utf-8").read())   # Aufgabe 8: Appearance
 exec(open("G:/Game/Tools/hm_editor2.py", encoding="utf-8").read())   # Aufgabe 8: Editor-Platz (BP_AshEditorFigur)
 exec(open("G:/Game/Tools/hm_anschluss.py", encoding="utf-8").read())   # Anschluss-Plan, Menue-Teil 2
+exec(open("G:/Game/Tools/ed42_widgets.py", encoding="utf-8").read())   # ED42: Lager-Titel, Hide clothing
