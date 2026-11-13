@@ -137,3 +137,7 @@ HM_TEXTE += [
     ("hm.no_char", "Choose a character first.", "Wähle zuerst einen Charakter."),
     ("hm.continue_sub_nochar", "{1} · Day {2}, {3}", "{1} · Tag {2}, {3}"),
 ]
+HM_TEXTE += [
+    ("hm.w.line2", "Day {0} · {2} · played {1}", "Tag {0} · {2} · gespielt {1}"),
+    ("hm.w.playtime", "Playtime", "Spielzeit"),
+]
