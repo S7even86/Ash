@@ -75,3 +75,72 @@ if ABSCHNITT_HM == "ed43_restore":   # ContinueZeile aus der Quelle zurueckschre
     b = bfl_holen()
     bt_dsl.write_fn(b, "ContinueZeile", AS_BFL["ContinueZeile"][0], AS_CONT.replace("(CallFunction|ContinueTagUhr 0 Key)", "(CallFunction|ContinueTagUhr Key)"), muss=("AktuellerCharakter", "ContinueTagUhr", "LetzteHost"))
     print(TAG, "BFL", kompilieren(P_BFLD))
+
+
+# ---------- 5) Log-Zeilen: Menüwechsel [AshMenu] Go to <Seite>, Startschritte [AshStart] <Schritt> (nur Log, keine Bildschirm-Ausgabe) ----------
+def _log_knoten(g, text, pos):
+    neu = BT.get_node_infos([BT.create_node(g, "Development|PrintString", unreal.IntPoint(*pos))])[0]
+    for p in neu.input_pins:
+        n = str(p.name)
+        if n == "InString":
+            BT.set_pin_value(p.pin_id, text)
+        elif n == "bPrintToScreen":
+            BT.set_pin_value(p.pin_id, "false")
+    return neu
+
+
+def log_vorn(bp, fn, text):
+    """Log-Zeile ganz vorn in die Funktion (hinter den Eingang), einmal."""
+    g = bt_dsl.graphs(bp)[fn]
+    if text in str(BT.read_graph_dsl(g)):
+        return "schon da"
+    alle = BT.find_nodes(g, "")
+    ein = [k for k in alle if "FunctionEntry" in k.get_name()]
+    info = BT.get_node_infos(ein)[0]
+    then = next(p for p in info.output_pins if str(p.name) == "then")
+    ziele = list(then.connected_pins)
+    neu = _log_knoten(g, text, (300, -300))
+    exe = next(p for p in neu.input_pins if str(p.name) in ("execute", "exec"))
+    neu_then = next(p for p in neu.output_pins if str(p.name) == "then")
+    for z_ in ziele:
+        BT.break_pins(then.pin_id, z_)
+    BT.connect_pins(then.pin_id, exe.pin_id)
+    for z_ in ziele:
+        BT.connect_pins(neu_then.pin_id, z_)
+    return "gesetzt"
+
+
+def log_nach(bp, fn, such, text):
+    """Log-Zeile hinter den eindeutigen Knoten `such` der Funktion, einmal."""
+    g = bt_dsl.graphs(bp)[fn]
+    if text in str(BT.read_graph_dsl(g)):
+        return "schon da"
+    bt_dsl.hook_after(g, such, "Development|PrintString")
+    # der neue Knoten ist der letzte PrintString ohne Text: Text nachtragen
+    for k in BT.find_nodes(g, ""):
+        i = BT.get_node_infos([k])[0]
+        if str(i.type_id).endswith("Development|PrintString"):
+            p = next(p for p in i.input_pins if str(p.name) == "InString")
+            if not str(p.value) or "Hello" in str(p.value):
+                BT.set_pin_value(p.pin_id, text)
+                bs = next((p for p in i.input_pins if str(p.name) == "bPrintToScreen"), None)
+                if bs is not None:
+                    BT.set_pin_value(bs.pin_id, "false")
+    return "gesetzt"
+
+
+if ABSCHNITT_HM == "ed43_log":
+    bm, bw, bc = (unreal.load_asset(x) for x in (P_MAIN, P_WORLDS, P_CH))
+    for fn, text in (("WorldsAuf", "Worlds"), ("CharactersAuf", "Characters"), ("KoopAuf", "Join Co-op"), ("EinstellungenAuf", "Configuration"),
+                     ("HmErsterStartAuf", "Appearance (first start)")):
+        print(TAG, "Main", fn, log_vorn(bm, fn, f"[AshMenu] Go to {text}"))
+    print(TAG, "Main Weiterspielen", log_vorn(bm, "Weiterspielen", "[AshStart] Continue: last world"))
+    for fn, text in (("HmNeuAuf", "New World"), ("HmSicherungenAuf", "Backups"), ("HmEinstAuf", "World settings")):
+        print(TAG, "Worlds", fn, log_vorn(bw, fn, f"[AshMenu] Go to {text}"))
+    print(TAG, "Worlds HmAktion SetServerSaveName", log_nach(bw, "HmAktion", "SetServerSaveName", "[AshStart] World chosen, save name set"))
+    print(TAG, "Worlds HmAktion servertravel", log_nach(bw, "HmAktion", "ExecuteConsoleCommand", "[AshStart] servertravel issued"))
+    for fn, text in (("HmNeu", "New Character"), ("HmAussehen", "Appearance")):
+        print(TAG, "Characters", fn, log_vorn(bc, fn, f"[AshMenu] Go to {text}"))
+    meine.extend([P_MAIN, P_WORLDS, P_CH])
+    print(TAG, "Status", kompilieren(P_MAIN), kompilieren(P_WORLDS), kompilieren(P_CH))
+    speichern()
