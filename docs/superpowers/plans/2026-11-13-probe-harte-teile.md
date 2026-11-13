@@ -26,7 +26,7 @@ Der Kleidungs-Teil der alten Probe ist erledigt: U5 hat Kleidung am MetaHuman (3
 - **Commit:** nur die Liste in G:\Game.
 
 ### Aufgabe 2: Clips umziehen (2 h)
-- **Schritte:** Aus dem alten Projekt nur die nötigen Clips: leichte Kombo A1–A3, schwere Kombo WH–WH3, Block halten, Parade, Taumeln (Treffer-Reaktion). Ganze Quellordner per Migrate, Sicherung nach `H:/ASH_Sicherung/Vendor/`, Liste in `u3_assets.py` ergänzen. Montagen `AM_Ash_Sword_*` mit Marken „KomboFenster“ und „Treffer“, auf `MH_Ash_M` (bzw. Träger-Skelett der Figur) umgerechnet, Root Motion auf `root`. Herkunft in `docs/reference/lager-lizenzen.md`.
+- **Schritte:** Aus dem alten Projekt nur die nötigen Clips. Quelle ist die zuletzt gewählte Schwert-Steuerung (S7even 25.10., Powerful Sword, [Plan](2026-10-25-schwert-ps-bewegung.md) Abschnitt „Clips“): leicht `Anim_PS_Combo_A1`–`A3_RM`, schwer `Anim_PS_Combo_C1`–`C3_RM`, Treffer klein/mittel als Taumeln, aus `Ash/Content/Vendor/CombatMasterAnimBundle/…/PowerfulSwordAnims/RM` (UE4-Mannequin, eigenes Skelett, also auf den MetaHuman umrechnen). Block und Parade aus `Vendor/SwordAnimations9CG` (Griff-Kurve `AshGriff9CG`, Anleitung §50). Kein Kaufnachweis für Combat Master, laut CLAUDE.md erlaubt, Herkunft steht schon in `lager-lizenzen.md` (Nachtrag 25.10.). Ganze Quellordner per Migrate, Sicherung nach `H:/ASH_Sicherung/Vendor/`, Liste in `u3_assets.py` ergänzen. Montagen `AM_Ash_Sword_*` mit Marken „KomboFenster“ und „Treffer“, auf `MH_Ash_M` (bzw. Träger-Skelett der Figur) umgerechnet, Root Motion auf `root`. Herkunft in `docs/reference/lager-lizenzen.md`.
 - **Prüfung:** je Montage ein Vorschaubild im Montage-Editor am MetaHuman, Hände am Griff (Nahbild). Keine Paketnamen in neuen Asset-Namen.
 - **Commit:** Clips getrennt vom Blueprint (`s7games/Ash`).
 
@@ -61,4 +61,4 @@ Der Kleidungs-Teil der alten Probe ist erledigt: U5 hat Kleidung am MetaHuman (3
 ## Offene Fragen (nachts nicht gestellt, vorläufige Antwort)
 1. Darf die Probe starten, solange U4b- und U5-Handtest offen sind? Vorläufig: nein (Regel 0010).
 2. Ausdauer für Block: UMPS-Ausdauer nehmen? Vorläufig: ja, keine eigene.
-3. Clips: CoolSword (BCD) für Hiebe wie im alten Bau, oder Powerful Sword (25.10. zuletzt gebaut)? Vorläufig: der zuletzt abgenommene Stand des alten Projekts, der Bauer liest ihn in Aufgabe 1 aus `AC_AshKampf` ab.
+3. Clips: Powerful Sword (Wahl S7even 25.10., Handtest FFHQHMJHmWpU9H897FymR9 damals offen) statt BCD CoolSword? Vorläufig: Powerful Sword, Kombo je drei Schläge (A4/C4 erst in g11).
