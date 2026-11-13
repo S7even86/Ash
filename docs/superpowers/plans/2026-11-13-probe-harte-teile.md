@@ -17,6 +17,17 @@ Der Kleidungs-Teil der alten Probe ist erledigt: U5 hat Kleidung am MetaHuman (3
 - Fallen aus dem alten Bau: jede Angriffszeile braucht ihre eigene Animation; Montage anhalten nur mit Pause/Fortsetzen; `StopAllMontages` beendet die Kampfhaltung; MetaHuman vorn = +Y, rechts = −X; Clips auf `root` umrechnen (Gedächtnis „MetaHuman-Umrechnung“).
 - Ausführen nur ein Sonnet-Bauer; der Planer prüft mit Bildern und Commits.
 
+## Vorgaben aus der Vorarbeit (in jede Aufgabe mitnehmen)
+Quellen: [Schaden-Entwurf §5](../specs/2026-11-02-schaden-eine-stelle-design.md), [Bauprinzipien §3.2a](../../reference/fremde-spiele-analyse.md), [Balance-Check](../../analysis/2026-11-11-balance-check-kampf.md), Gedächtnis kampf-wumms, no-shield-in-slice, kampf-geruest-frage.
+- **Nur der Host rechnet Schaden.** Der Client meldet den Treffer per Server-RPC (Prinzip 1, Vorschlag 6). In Aufgabe 1 prüfen, ob der UMPS-Schadensweg das schon so macht.
+- **Treffer nur aus der Animation** (Marke „Treffer“ als Fenster), nie vom Tastendruck (Prinzip 2).
+- **Benannter Ablehnungsgrund:** verworfener Schaden schreibt `AshKampf Abgelehnt <Grund>` ins Log (Vorschlag 5).
+- **Schadenszahlen nur zum Testen**, im Spiel keine Zahlen (Vorschlag 4, wenig UI).
+- **Super-Rüstung:** die schwere Kombo wird durch Treffer nicht unterbrochen, Schaden zählt trotzdem (Prinzip 11).
+- **Kein Trefferstopp** als Hauptmittel; Wucht kommt aus Reaktion, Kamera, Ton (Messung Crimson Desert 13.10.). Die alten abgenommenen Werte (Rückstoß 20/52/72/80 cm, Taumeln 0,6 s) gelten erst in g13.
+- **Kein Schild**, nur Schwert. Jeder Baustein muss im Koop replizieren.
+- Balance-Befunde (Axt/Stahlschwert Meister über der Ahnenklinge, Rüstung gleich) sind **nicht** Teil der Probe, sie gehören zu „Schaden an einer Stelle“.
+
 ## Aufgaben
 
 ### Aufgabe 1: Nur lesen (2 h)
