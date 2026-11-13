@@ -157,3 +157,9 @@ HM_TEXTE += [
     ("hm.landing.title", "ASH", "ASH"),
     ("hm.landing.continue", "Click to continue", "Klicke, um fortzufahren"),
 ]
+
+HM_TEXTE += [
+    ("hm.version.title", "Game version", "Spielversion"),
+    ("hm.version.mismatch", "This world runs a different version of the game. Update both games to the same version.",
+     "Diese Welt läuft mit einer anderen Spielversion. Aktualisiert beide Spiele auf dieselbe Version."),
+]
