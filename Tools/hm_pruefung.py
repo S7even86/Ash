@@ -161,7 +161,10 @@ if FALL == "characters":
     pruef("zweite Zeile wählbar (Halvar)", "DName = Halvar" in voll)
     pruef("langer Name wird gesetzt", "DName = Averyveryverylongcharactername Thirty" in voll)
     pruef("leere Liste: Satz, Choose gedimmt", "Leer = No character yet." in voll and "vis Leer = <SlateVisibility.HIT_TEST_INVISIBLE: 3>" in voll and "vis KnopfWaehlen = <SlateVisibility.VISIBLE: 0>" in voll)
-    pruef("nach Choose: Name unten rechts und Unterzeile von Continue nennen Halvar", "Spielername = Halvar" in voll and "E0.ZusatzText = Halvar · Ashen Vale · Day 12, 9:35" in voll)
+    sp = [x.split("Spielername =", 1)[1].strip() for x in z if "Spielername =" in x]
+    zt = [x.split("E0.ZusatzText =", 1)[1].strip() for x in z if "E0.ZusatzText =" in x]
+    pruef("vor jedem Charakter: Name unten rechts leer, Continue ohne Namen (kein Platzhalter Runa)", sp[:1] == [""] and zt[:1] == ["no saved game"] and "Runa ·" not in zt[0], str((sp[:1], zt[:1])))
+    pruef("nach Choose (echtes Verhalten, ed43): Name unten rechts Halvar, Continue nennt keinen alten Platzhalter-Satz (Testordner ohne Welt: no saved game)", sp[-1:] == ["Halvar"] and zt[-1:] == ["no saved game"], str((sp[-1:], zt[-1:])))
     i = voll.find("Halvar · Ashen Vale")
     pruef("Seite schließt nach Choose", "SecondaryMenu: []" in voll[voll.find("HmAktion"):i if i > 0 else None])
     pruef("Delete fragt mit dem Namen", "FrageText = Delete Testa? The file is set aside, not erased." in voll)
