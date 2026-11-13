@@ -526,3 +526,44 @@ Bericht: `docs/analysis/2026-11-09-bewegung-metahuman-vergleich.md`. Keines dies
 | AGLS v2.0.0 (`Downloads\AGLS v2 5.8`) | Advanced Game Locomotion System v2 / Jakub W. (Patreon) | ❓ Patreon-Bedingungen je Stufe; Nachweis bei S7even | Download-Ordner |
 | Action-Adventure Movement System 2.0.17 (`E:\Testprojekte\ActionAdventureMovement`) | Travisty Games (Fab, Doku travistygames.com) | ❓ nicht im Fab-Export vom 28.09.; Kaufnachweis bei S7even | Projekt in `E:\Testprojekte` |
 | Claude-Code-Game-Studios (22 Skills, 12 Agenten, 27 Rollen im Lager, Hilfsdateien in `.claude/`, Unreal-5.8-Referenz in `docs/reference/unreal-5.8/`) | Donchitos (GitHub), ZIP vom 04.11. | ✅ MIT, Lizenztext `.claude/docs/LICENSE-game-studios.txt`; geändert: Skills nur per Befehl, bei Agenten `memory` und `skills` entfernt | 11.11., ohne Hooks, Regeln, settings.json |
+
+## Nachtrag 13.11.2026 (Lagerordnung: `J:\Lager\AshLager_Environment`, Quelle `J:\Assets`)
+
+Altes Lager `G:\AshLager` am 13.11. von S7even gelöscht; eigene Teile in `J:\Lager\_Sicherung\AshLager_alt`. Lizenzstand der Pakete wie in den Abschnitten oben, wo sie schon vorkommen; sonst ❓ (Regel „Lizenz am Schluss“, vor Release gegen Fab-Bibliothek prüfen). Zuordnung Quelle → Lager-Ordner: `J:\Lager\einraeumen_environment.log`, Werkzeug `Tools/lager_einraeumen.py`.
+
+| Lager-Ordner `/Game/…` | Quelle in `J:\Assets` | Lizenz |
+|---|---|---|
+| HouseForge_01 | Umgebungen\Gebäude\House Forge Modular House Building Kit 5.8.zip | ✅ (Kapitel 6) |
+| MV_MedievalVillage | Umgebungen\Gebäude\Medieval Village Pack 4.27.zip | ❓ |
+| MedievalWatchtowersPlatforms | Umgebungen\Gebäude\Medieval Watchtowers and Platforms - v1 5.0.zip | ❓ |
+| Medieval_Env | Umgebungen\Gebäude\Modular Medieval Environment 5.1.zip | ❓ |
+| BanditCamp | Umgebungen\Gebäude\Modular Medieval Village (… Bandit village, Town) 5.3.zip | ❓ |
+| MedievalFantasyVillage | Umgebungen\Gebäude\Modular Medieval Village (… Town, Villa) 5.4.zip | ❓ |
+| Town | Umgebungen\Gebäude\Modular Town (…) 5.4.zip | ❓ |
+| Viking_Village | Umgebungen\Gebäude\Modular Viking Village (…) 5.1.zip | ❓ |
+| DG_medieval_VK | Umgebungen\Gebäude\Modular medieval asset pack | ❌ (siehe Tabelle oben) |
+| Village_houses_modular_pack | Umgebungen\Gebäude\Village Houses Modular Pack (Update 1) | ❌ Link „Game-asset.info“ im Ordner |
+| City_Buildings | Umgebungen\Gebäude\City buildings 4.26.rar | ❓ |
+| Lordenfel | Umgebungen\Szenen\Lordenfel Castles Dungeons RPG pack 4.26.zip | ❓ |
+| OldAlchemist | Umgebungen\Szenen\Medieval Alchemist 4.27 | ❓ |
+| Medieval_Warzone | Umgebungen\Szenen\Medieval Warzone Environment 5.2.zip | ❓ |
+| Foliage_Sets | Umgebungen\Vegetation\Foliage VOL.7 - Ash Trees 5.1.zip | ❓ |
+| MWCommon, MWMeadowForest | Umgebungen\Vegetation\MW Meadow Forest Trees Biome 5.2.zip | ❓ |
+| Nettle1, NaniteReedVol1, Nanite_Trees | Umgebungen\Vegetation\NANITE NETTLE / NANITE REED 5.3, Nanite Trees 5.4 | ❓ |
+| BlacksmithCollection | Requisiten\Handwerk\Blacksmith Props … 5.0.zip | ❓ |
+| YI_BanditCamp, MedievalPropsS01 | Requisiten\Lagerung\Medieval Props Vol. 2 - Tents 5.4, Medieval Storage Props v.01 4.17 | ❓ |
+| ROG_Medieval_Beds | Requisiten\Möbel\ROG Modular Medieval Beds 4.27.zip | ❓ |
+| MedievalVOL6 | Requisiten\Nahrung\Medieval - VOL 6 - Food and Feast 4.27 | ❓ |
+| Military_Weapon_Pack, First_Aid_Health_Kit | Requisiten\Sonstiges\PickUp | ❓ |
+| ScavengersLootPack | Requisiten\Sonstiges\Scavengers Loot Pack … | ❌ (siehe Tabelle oben) |
+| Torches | Requisiten\Sonstiges\Ultimate Torches package 4.27.zip | ❓ |
+| Bags_Backpack_Survival_Kit | Requisiten\Überleben\Bags Backpack & Survival Kit 4.27 | ❓ |
+| CraftingStations | Requisiten\Überleben\Survival Crafting Stations 4.27.zip | ❓ |
+| SurvivalGear | Requisiten\Überleben\Survival Gear | ❓ |
+| Survival_Items_Pack | Requisiten\Überleben\Survival Items Pack | ❌ (siehe Tabelle oben) |
+| SenseiTerrain, Examples | Landschaft\Gelände\…_SenseiTerrainEA.zip | ❓ |
+| Brushify | Landschaft\Gelände\Brushify Mega Pack 5.0 | ✅ (Nachtrag 04.10.) |
+| EasyFog, EasyRain, EasySnow, InfinityWeather | Landschaft\Wetter\… | ❓ |
+| UltraDynamicSky | Landschaft\Wetter\Ultra Dynamic Sky v9.7 5.5.zip | siehe Nachtrag 26.10. |
+| Plugins: VoxelPro, DynamicRealWater, Riverology_Plugin, Oceanology_Plugin, ForestTools | Landschaft\Gelände, Wasser, Werkzeuge (je Fassung 5.8) | Wasser siehe Nachtrag 29.10.; Rest ❓ |
+| Einzelteile/<Name> (BlackSmith, OldBed, BedLow, Sleepingbag, WaterBag, Flask, FirstAidMedKit, Palisade) | Requisiten\…, Umgebungen\Gebäude\palisade.glb (FBX/GLB) | ❓ (Sketchfab o. ä., Namensnennung prüfen) |
