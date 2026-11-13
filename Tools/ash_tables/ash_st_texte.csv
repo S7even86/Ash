@@ -2630,3 +2630,6 @@ hm.w.line2,Day {0} · {2} · played {1},Tag {0} · {2} · gespielt {1}
 hm.w.playtime,Playtime,Spielzeit
 hm.w.max,You can keep up to {0} worlds. Delete one first.,Du kannst höchstens {0} Welten behalten. Lösche zuerst eine.
 hm.ch.max,You can keep up to {0} characters. Delete one first.,Du kannst höchstens {0} Charaktere behalten. Lösche zuerst einen.
+hm.who.code,Code,Code
+hm.who.code_desc,Hidden from Open Worlds. Join only with the world's code.,Nicht in den Offenen Welten. Beitritt nur mit dem Code der Welt.
+hm.mark.code,Code,Code
