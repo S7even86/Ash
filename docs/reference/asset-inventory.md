@@ -3,6 +3,8 @@
 > Stand: 2026-09-27 · erstellt per Read-only-Scan (nichts wurde verändert)
 > Zweck: Überblick, welche vorhandenen Vorlagen, Assets und Projekte für **Game** (realistisches UE-5.8-Koop-Survival-RPG, Dark High Fantasy) nutzbar sind.
 
+> **Neu 12.11.:** Die Paket-Sammlung liegt jetzt sortiert in `J:\Assets` (deutsche Hauptordner). Katalog dazu: `docs/reference/asset-katalog-j/` (zuerst `Asset-Paketkatalog.html`). Große Suchdateien (Dateinamenindex 30 MB, Bauteile im Detail, Suchkarte, JSON-Protokolle) liegen nur in `C:\Users\s7eve\Documents\Codex\2026-11-12\ich\outputs`. Pfade weiter unten können veraltet sein.
+
 ## ⚠️ Lizenz-Hinweis (vor jeder kommerziellen Nutzung prüfen)
 
 Für den Steam-Verkauf muss **jedes** Asset über das eigene Konto lizenziert sein (Fab / Epic Marketplace / Hersteller).

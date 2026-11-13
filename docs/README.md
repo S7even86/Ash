@@ -49,6 +49,7 @@ Zuerst hier nachsehen, dann gezielt einzelne Dateien öffnen. Große Dateien nur
 - `archiv/vor-umps/tests/2026-10-29-lagerfeuer-kochtopf-handtest.md` – Lagerfeuer mit Kochtopf (Kapitel 16), Seite `archiv/vor-umps/tests/seiten/lagerfeuer-kochtopf-handtest.html`
 - `archiv/vor-umps/tests/2026-10-29-schneiderbank-handtest.md` – Schneiderbank (Kapitel 16), Seite `archiv/vor-umps/tests/seiten/schneiderbank-handtest.html`
 - `reference/asset-inventory.md` – wo Vorlagen und Assets auf den Platten liegen
+- `reference/asset-katalog-j/` – Katalog der Sammlung `J:\Assets` (12.11.): `Asset-Paketkatalog.html` zum Suchen, Gesamtübersicht, Inhaltskatalog, Fab-Angaben, Sortierberichte
 - `reference/esrpg-lehren.md` – Änderungen an der ESRPG-Vorlage (abgelöst, nur Nachschlagen)
 - `anleitungen/setup-checkliste.md` – Einrichtung eines Rechners
 
