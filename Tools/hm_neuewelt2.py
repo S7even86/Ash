@@ -6,6 +6,20 @@ NW_TITEL = lambda text_: f"(Widget|SetText(Text) (Class|WBPAshWindowFrame|GetTit
 NW_NAME = f"(Utilities|String|ToString(Text) (Widget|GetText(TextBox) ({VN}Eingabe)))"
 RGET = "(Variables|Default|GetReise)"
 WGET = "(Variables|Default|GetWer)"
+# Sichtbarkeit je Welt (ED54): vier Stufen. Werte 0 Nobody, 1 Friends, 2 Everyone, 3 Code; Anzeige-Reihenfolge Nobody, Friends, Code, Everyone
+WER_K4 = ["hm.who.nobody", "hm.who.friends", "hm.who.everyone", "hm.who.code"]   # nach Wert
+SW = lambda e: f"(select (== {e} 3) 2 (select (== {e} 2) 3 {e}))"   # Wert <-> Platz (2 und 3 vertauscht, gilt in beide Richtungen)
+
+
+def wer_text(v, suffix=""):
+    k = [x + suffix for x in WER_K4]
+    return (f'(Utilities|Text|MakeTextfromStringTable(Advanced) :TableId {TABLE} :Key '
+            f'(select (== {v} 0) "{k[0]}" (select (== {v} 1) "{k[1]}" (select (== {v} 2) "{k[2]}" "{k[3]}"))))')
+
+
+def wer_nach(off):
+    """Wert der Stufe, die off Plaetze hinter der gewaehlten liegt (off 1 oder 3)."""
+    return f"{SW('(Math|Integer|%(Integer) (+ ' + SW(WGET) + ' ' + str(off) + ') 4)')}"
 
 
 def nw_zeile_vis(i):
@@ -13,6 +27,20 @@ def nw_zeile_vis(i):
     (Widget|SetVisibility ({VN}Z{i}Wahl) "HitTestInvisible")
     (else
       (Widget|SetVisibility ({VN}Z{i}Wahl) "Collapsed")))'''
+
+
+def nw_anders_block_wer():
+    return f'''(bind wa {wer_nach(1)})
+      (bind wb {wer_nach(3)})
+      (Widget|SetText(Text) ({VN}DGross) {wer_text(WGET)})
+      (Widget|SetText(Text) ({VN}DText) {wer_text(WGET, "_desc")})
+      (Widget|SetVisibility ({VN}DAnders) "HitTestInvisible")
+      (Widget|SetVisibility ({VN}WAZeile) "HitTestInvisible")
+      (Widget|SetVisibility ({VN}WBZeile) "HitTestInvisible")
+      (Widget|SetText(Text) ({VN}WALabel) {wer_text("wa")})
+      (Widget|SetText(Text) ({VN}WA) {wer_text("wa", "_desc")})
+      (Widget|SetText(Text) ({VN}WBLabel) {wer_text("wb")})
+      (Widget|SetText(Text) ({VN}WB) {wer_text("wb", "_desc")})'''
 
 
 def nw_anders_block(keys, cur):
@@ -34,7 +62,7 @@ NW_FN = {
   {nw_zeile_vis(1)}
   {nw_zeile_vis(2)}
   (Widget|SetText(Text) ({VN}Z1Wert) {opt_text(REISE_K, RGET)})
-  (Widget|SetText(Text) ({VN}Z2Wert) {opt_text(WER_K, WGET)})
+  (Widget|SetText(Text) ({VN}Z2Wert) {wer_text(WGET)})
   (if (Utilities|String|IsEmpty (Variables|Default|GetFehler))
     (Widget|SetVisibility ({VN}Grund) "Collapsed")
     {FREI(VN, "KnopfAnlegen")}
@@ -60,7 +88,7 @@ NW_FN = {
       {nw_anders_block(REISE_K, RGET)}
       (else
         {NW_TITEL(FMT("hm.nw.who"))}
-        {nw_anders_block(WER_K, WGET)}))))"""),
+        {nw_anders_block_wer()}))))"""),
     "HmPruefen": ([], f"""(fn HmPruefen ()
   ; Name prüfen: leer oder schon vergeben -> Fehler (E / D), Anlegen gedimmt. Im Änderungs-Modus gibt es nichts zu prüfen.
   (bind n {NW_NAME})
@@ -98,7 +126,7 @@ NW_FN = {
   (if (== Zeile 1)
     (Variables|Default|SetReise (Math|Integer|%(Integer) (+ (+ {RGET} Delta) 3) 3))
     (elif (== Zeile 2)
-      (Variables|Default|SetWer (Math|Integer|%(Integer) (+ (+ {WGET} Delta) 3) 3))))
+      (Variables|Default|SetWer {SW("(Math|Integer|%(Integer) (+ (+ " + SW(WGET) + " Delta) 4) 4)")})))
   (CallFunction|HmZeigen))"""),
     # Änderungs-Modus: Schlüssel, Name und Reise-Regel der Welt setzen, bevor die Seite erscheint (Titel, Knopf, Eingabe gesperrt)
     "HmModus": ([("NeuKey", "string"), ("NeuName", "string"), ("NeuReise", "int"), ("NeuWer", "int")], f"""(fn HmModus (NeuKey NeuName NeuReise NeuWer)
