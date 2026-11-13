@@ -578,7 +578,7 @@ Kopiert mit `Tools/lager_einraeumen.py`, FBX/GLB-Pakete importiert mit `Tools/la
 | Characters, ThirdPerson, Input, LevelPrototyping | Allgemein\Free100Animations.zip | ❓ |
 | QuaterniusUAL (UAL1, UAL2, Mannequin_F) | Allgemein\Universal Animation Library [2][Standard].zip | ✅ CC0 (Quaternius) |
 | GASP_Animations (1879, auf SK_Mannequin) | Allgemein\animations.zip | ❓ (Epic Game Animation Sample, nur UE) |
-| Zombie_Pack, BossyEnemy, Demon_Anims, EnemyWarriorAnimPack, RPGCharacterAnims, Survival_RPG_Anim_Set | Figuren\… | ❓ |
+| Zombie_Pack, BossyEnemy, Demon_Anims, EnemyWarriorAnimPack, RPGCharacterAnims, Survival_RPG_Anim_Set | Figuren\… | ❓; RPGCharacterAnims enthält 22 unlesbare Dateien mit „bilibili“/„nanami“ im Namen (Weitergabe-Kennung, Herkunft prüfen) |
 | UTA, Motifect_Locomotion | Fortbewegung\Ultimate Traversal Anims, motifect_locomotion_complete | ❓ |
 | CarInteractAnimations_VOL1 | Interaktion\Car Interact Animations VOL. 1 | ❓ |
 | Bow_MocapAnimPack, Brutal_axe_shield_Set, CombatMasterAnimBundle, EssentialSwordShieldAnimationPack, FPPMeleeAnimset, Motifect_Magic | Kampf\… | ❓ |

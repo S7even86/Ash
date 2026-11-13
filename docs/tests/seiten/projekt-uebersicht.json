@@ -1,5 +1,5 @@
 {
- "datum": "2026-11-11",
+ "datum": "2026-11-13",
  "aktuell": "U5 Figur: Überwacher-Chat am 11.11. beendet. Abgenommen sind Blick nach unten, Aussehen speichern/laden im Einzelspieler und das Band bei 1280×720; offen Kleidung, Creator-Bild, Koop, 2560×1440 und Deutsch. Der Speicher-Umbau (Charakter und Welt getrennt) läuft im Bau-Chat bei Aufgabe 3 (Einparken, Prüfung auf L_AshTests). U4b Menüs wartet auf den Handtest.",
  "kapitel": [
   {
@@ -226,6 +226,8 @@
   }
  ],
  "geaendert": [
+  "Lagerordnung 13.11.: altes G:/AshLager gelöscht (Eigenes gesichert in J:/Lager/_Sicherung/AshLager_alt); zwei neue UE-5.8-Lager J:/Lager/AshLager_Anims (21 Pakete, 6752 Animationen, gesichtet: Skelette, Längen, Wurzelbewegung) und J:/Lager/AshLager_Environment (39 Pakete, 5 Plugins, 8 Einzelteile). Quelle J:/Assets.",
+  "Tools auf die neuen Lager-Pfade umgestellt (22 Skripte); Lizenzliste lager-lizenzen.md um beide Lager ergänzt.",
   "Roadmap: kommende Punkte in 30 kleine Kapitel nach Spielgefühl gegliedert (Kämpfen, Bewegen, Bauen, Welt, Tiefe, Tester-Build); jedes Kapitel bekommt einen eigenen Handtest (S7even 11.11.).",
   "Antworten umgesetzt: M0-Punkte (M0 Koop spielbar, M0 Prüfpunkte, Koop über Steam) aus STAND gestrichen, Text im Archiv; Gedächtnisdateien zu ESRPG erledigt.",
   "ESRPG aufgeräumt: Unterlagen, fünf Skripte und Spike/ESRPG gelöscht, Erfahrungen und Fallen in docs/reference/esrpg-lehren.md gesichert; Gedächtnisdateien dazu gekürzt.",

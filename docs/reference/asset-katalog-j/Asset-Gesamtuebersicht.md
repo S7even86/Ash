@@ -1302,6 +1302,35 @@ Stand: 12. November 2026. Diese Karte erfasst alle direkt in den Kategorien und 
 - Archiv: 5 Verzeichniseinträge; Dateitypen: .zip: 5
 - Beispiele: `Rocket_5.3.zip`; `Rocket_5.4.zip`; `Rocket_5.0.zip`; `Rocket_5.1.zip`; `Rocket_5.2.zip`
 
+## Sichtung in Unreal: Anims-Lager (13.11.2026)
+
+Alle Animationspakete liegen in `J:\Lager\AshLager_Anims` (UE 5.8) und wurden dort über die Asset-Registry gezählt (`Tools/lager_anim_bestand.py`, Daten `J:\Lager\AshLager_Anims\Saved\anim_bestand.json`). Wurzelbewegung = Anims mit eingeschalteter Root Motion. Skelett: UE4_Mannequin = altes UE4-Skelett (umrechnen), SK_Mannequin = UE5-Manny.
+
+| Lager-Ordner | Quelle | Anims | Minuten | Wurzelbew. | Montagen / Blend Spaces | Skelett der Anims | Hinweis |
+|---|---|---:|---:|---:|---|---|---|
+| BCD_Anims | gleichnamig | 562 | 13.6 | 0 | 0 / 0 | SK_Mannequin_Skeleton_SwordV2 (91), SK_Mannequin_Skeleton_KatanaV3 (80), SK_Mannequin_Skeleton_CS3 (76), SK_Mannequin_Skeleton_KatanaV2 (74) |  |
+| BossyEnemy | gleichnamig | 37 | 3.3 | 0 | 0 / 0 | SK_Mannequin_UE4_WithWeapon_Skeleton (37) |  |
+| Bow_MocapAnimPack | gleichnamig | 236 | 5.6 | 0 | 0 / 0 | Bow_Mannequin_A_Skeleton (236) |  |
+| Brutal_axe_shield_Set | gleichnamig | 107 | 2.0 | 32 | 0 / 2 | UE4_Mannequin_Skeleton (107) |  |
+| CarInteractAnimations_VOL1 | gleichnamig | 26 | 0.4 | 1 | 0 / 0 | UE4_Mannequin_Skeleton (26) |  |
+| Characters | Free100Animations | 97 | 2.5 | 62 | 1 / 1 | SK_Mannequin (97) |  |
+| CombatMasterAnimBundle | gleichnamig | 502 | 12.1 | 0 | 0 / 0 | SK_Mannequin_Skeleton_DSAS (74), SK_Mannequin_Skeleton_WSS2 (72), SK_Mannequin_Skeleton_K2 (63), SK_Mannequin_Skeleton_DK (53) |  |
+| Demon_Anims | gleichnamig | 162 | 4.3 | 27 | 0 / 0 | UE4_Mannequin_Skeleton (162) |  |
+| EnemyWarriorAnimPack | gleichnamig | 36 | 1.4 | 0 | 0 / 0 | SK_Mannequin_UE4_WithWeapon_Skeleton (36) |  |
+| EssentialSwordShieldAnimationPack | gleichnamig | 379 | 7.8 | 123 | 0 / 36 | UE4_Mannequin_Skeleton (379) |  |
+| FPPMeleeAnimset | gleichnamig | 367 | 13.3 | 0 | 0 / 0 | UE4_Mannequin_Skeleton (367) |  |
+| GASP_Animations | animations.zip (GASP) | 1879 | 124.6 | 0 | 0 / 0 | SK_Mannequin (1879) |  |
+| Motifect_Locomotion | motifect_locomotion | 45 | 4.7 | 0 | 0 / 0 | army_crawl_Skeleton (45) | eigenes Skelett, S7even 11.10.: weg |
+| Motifect_Magic | motifect_fantasy_and_magic | 40 | 4.3 | 0 | 0 / 0 | absorb_energy_Skeleton (40) | eigenes Skelett, S7even 11.10.: weg |
+| QuaterniusUAL | Universal Animation Library 1+2 | 172 | 4.6 | 0 | 0 / 0 | UAL1_Standard_RM_Skeleton (172) | inkl. Mannequin_F (nur Figur) |
+| RPGCharacterAnims | gleichnamig | 997 | 18.2 | 0 | 0 / 0 | UE4_Mannequin_Skeleton (997) | 22 Dateien unlesbar (Namen mit „bilibili“/„nanami“, Weitergabe-Kennung) |
+| ResourceGatheringAnimationPack | gleichnamig | 29 | 0.7 | 0 | 0 / 0 | UE4_Mannequin_Skeleton (29) |  |
+| Survival_RPG_Anim_Set | gleichnamig | 304 | 13.2 | 0 | 0 / 0 | SK_Mannequin (304) |  |
+| ThirdPerson | Free100Animations | 105 | 9.7 | 0 | 0 / 0 | SK_Mannequin (105) |  |
+| UTA | gleichnamig | 565 | 13.1 | 22 | 0 / 0 | UE4_Mannequin_Skeleton (561), Skeleton_Door (2), Cabinet_SkelMesh_Skeleton (1), Skeleton_HeavyGate (1) | 4 Anims auf Tür-/Schrank-/Tor-Skeletten |
+| Zombie_Pack | gleichnamig | 105 | 5.2 | 0 | 0 / 1 | UE4_Mannequin_Skeleton (105) |  |
+| **Summe** | | **6752** | **264.6** | | | | |
+
 ## Grenzen der Prüfung
 
 Archivlisten zeigen Namen und Dateitypen. Sie beweisen weder Funktionsfähigkeit noch die genaue Engine-Kompatibilität. Entpackte Paketordner sind zusammengefasst; Unterpakete können mehrere eigenständige Produkte enthalten. Einzelne Archive innerhalb dieser Ordner sind im ergänzenden Archivkatalog erfasst. Nicht lesbare Archive: 0.
