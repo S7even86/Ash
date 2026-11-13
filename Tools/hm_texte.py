@@ -152,3 +152,8 @@ HM_TEXTE += [
     ("hm.who.code_desc", "Hidden from Open Worlds. Join only with the world's code.", "Nicht in den Offenen Welten. Beitritt nur mit dem Code der Welt."),
     ("hm.mark.code", "Code", "Code"),
 ]
+
+HM_TEXTE += [
+    ("hm.landing.title", "ASH", "ASH"),
+    ("hm.landing.continue", "Click to continue", "Klicke, um fortzufahren"),
+]
