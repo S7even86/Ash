@@ -257,7 +257,6 @@ Ash_Club_BoneArm,Bone Arm,Melee Weapon,ohne Quelle,,Art Melee Weapon | Halten BP
 Ash_Club_BoneLeg,Bone Leg,Melee Weapon,ohne Quelle,,Art Melee Weapon | Halten BP_HoldableMeleeWeapon_Sword
 Ash_Club_Huge,Huge Club,Melee Weapon,ok,Rezept Player,Art Melee Weapon | Halten BP_HoldableMeleeWeapon_Sword
 Ash_Club_Wood,Wooden Club,Melee Weapon,ok,Rezept Player,Art Melee Weapon | Halten BP_HoldableMeleeWeapon_Sword
-Ash_Coins,Coins,Other,weder Quelle noch Nutzen,,
 Ash_Copper_Ingot,Copper Ingot,Other,ohne Quelle,Rezept Anvil (Zutat fehlt: Ash_Copper_Lump),Zutat Anvil | Zutat Player | Zutat Repair | Zutat Workbench
 Ash_Copper_Lump,Copper Lump,Other,ohne Quelle,Rezept Furnace (Zutat fehlt: Ash_Ore_Copper),Zutat Anvil | Zutat Workbench
 Ash_Corn,Corn,Food,"Quelle erst mit g2,g8",geplant g2 | geplant g8,Art Food | Halten BP_AshEdible_Corn | Zutat Mortar
@@ -338,9 +337,9 @@ Ash_GlassBottle,Glass Bottle,Food,ok,Spawner Common | Spawner Food,Art Food | Ha
 Ash_Gold_Ingot,Gold Ingot,Other,weder Quelle noch Nutzen,,
 Ash_Gold_Plate,Gold Plate,Other,weder Quelle noch Nutzen,,
 Ash_Hammer_Bone,Bone Hammer,Melee Weapon,ohne Quelle,Rezept Player (Zutat fehlt: Ash_Bone),Art Melee Weapon | Halten BP_HoldableMeleeWeapon_Sword
-Ash_Hammer_Copper,Copper Hammer,Other,ohne Quelle,Rezept Anvil (Zutat fehlt: Ash_Copper_Ingot),Halten BP_Holdable_BuildingPlan
-Ash_Hammer_Iron,Iron Hammer,Other,ohne Quelle,"Rezept Anvil (Zutat fehlt: Ash_Handle_Oak,Ash_Iron_Ingot)",Halten BP_Holdable_BuildingPlan
-Ash_Hammer_Steel,Steel Hammer,Other,ohne Quelle,"Rezept Anvil (Zutat fehlt: Ash_Handle_Ash,Ash_Steel_Ingot)",Halten BP_Holdable_BuildingPlan
+Ash_Hammer_Copper,Copper Hammer,Other,ohne Quelle,Rezept Anvil (Zutat fehlt: Ash_Copper_Ingot),BP BPC_AshCharakterServer | Halten BP_Holdable_BuildingPlan
+Ash_Hammer_Iron,Iron Hammer,Other,ohne Quelle,"Rezept Anvil (Zutat fehlt: Ash_Handle_Oak,Ash_Iron_Ingot)",BP BPC_AshCharakterServer | Halten BP_Holdable_BuildingPlan
+Ash_Hammer_Steel,Steel Hammer,Other,ohne Quelle,"Rezept Anvil (Zutat fehlt: Ash_Handle_Ash,Ash_Steel_Ingot)",BP BPC_AshCharakterServer | Halten BP_Holdable_BuildingPlan
 Ash_Handle_Ash,Ash Handle,Other,ohne Quelle,Rezept Player (Zutat fehlt: Ash_Wood_Ash) | Rezept Workbench (Zutat fehlt: Ash_Wood_Ash),Zutat Anvil
 Ash_Handle_Oak,Oak Handle,Other,ohne Quelle,Rezept Player (Zutat fehlt: Ash_Wood_Oak) | Rezept Workbench (Zutat fehlt: Ash_Wood_Oak),Zutat Anvil
 Ash_Handle_Wood,Wooden Handle,Other,ok,Rezept Player,Zutat Anvil
@@ -374,7 +373,7 @@ Ash_Knife_Steel,Steel Knife,Melee Weapon,ohne Quelle,"Rezept Anvil (Zutat fehlt:
 Ash_Leather,Leather,Other,"Quelle erst mit g1,g8",Rezept TanningRack (Zutat fehlt: Ash_Fur) | geplant g1 | geplant g8,Zutat Anvil | Zutat TailorBench
 Ash_Linen,Linen,Other,ok,Rezept Player,Zutat Mortar | Zutat Player | Zutat Repair | Zutat TailorBench | Zutat Workbench
 Ash_Lockpick,Lockpick,Other,weder Quelle noch Nutzen,,
-Ash_Mallet,Mallet,Other,ok,Rezept Player,Halten BP_Holdable_BuildingPlan
+Ash_Mallet,Mallet,Other,ok,Rezept Player,BP BPC_AshCharakterServer | Halten BP_Holdable_BuildingPlan
 Ash_Meat_Burned,Burned Meat,Food,prüfen (nur BP-Hinweis oder geplant),"Welt-BP BP_Rafinery_Campfire,BP_Rafinery_Furnace","Art Food | BP BP_Rafinery_Campfire,BP_Rafinery_Furnace | Halten BP_AshEdible_Meat_Burned"
 Ash_Meat_Cooked,Cooked Meat,Food,prüfen (nur BP-Hinweis oder geplant),"Welt-BP BPC_ItemRefinery,BP_Rafinery_Campfire,BP_Rafinery_Furnace","Art Food | BP BPC_ItemRefinery,BP_Rafinery_Campfire,BP_Rafinery_Furnace | Halten BP_AshEdible_Meat_Cooked"
 Ash_Meat_Raw,Raw Meat,Food,prüfen (nur BP-Hinweis oder geplant),"Welt-BP BPC_ItemRefinery,BP_Animal_Boar,BP_Animal_Chicken | geplant g1 | geplant g8","Art Food | BP BPC_ItemRefinery,BP_Animal_Boar,BP_Animal_Chicken | Halten BP_AshEdible_Meat_Raw | Zutat CookingPot"
@@ -469,12 +468,12 @@ Cap,Cloth Cap,Armor,ohne Quelle,,Art Armor
 Carpet,Carpet,Other,ok,Rezept Workbench,Halten BP_Holdable_Building
 Carrot,Carrot,Food,prüfen (nur BP-Hinweis oder geplant),Welt-BP BP_Harvestable_Carrot,Art Food | BP BP_Harvestable_Carrot | Halten BP_Holdable_Edible_Food_Carrot
 CarrotSeeds,Carrot Seeds,Other,ohne Quelle,,Halten BP_Holdable_Building
-Cash,Cash,Other,prüfen (nur BP-Hinweis oder geplant),"Welt-BP BP_AI_HumanRanged,BP_Rafinery_Campfire,BP_Rafinery_Furnace","BP BPC_PlayerInventoryComponent,BP_AI_HumanRanged,BP_Rafinery_Campfire"
+Cash,Coins,Other,prüfen (nur BP-Hinweis oder geplant),"Welt-BP BP_AI_HumanRanged,BP_Rafinery_Campfire,BP_Rafinery_Furnace","BP BPC_PlayerInventoryComponent,BP_AI_HumanRanged,BP_Rafinery_Campfire"
 ChickenCoop,Chicken Coop,Other,ok,Rezept Building,Halten BP_Holdable_Building
 ChocolateBar,Chocolate Bar,Food,ohne Quelle,,Art Food | Halten BP_Holdable_Edible_Food_ChocolateBar
 Cloth,Cloth,Other,ohne Quelle,,BP BP_Recycler
 ClothShirt,Cloth Shirt,Armor,ohne Quelle,,Art Armor
-Codelock,Codelock,Other,ok,Rezept Player,"BP BP_BigChest,BP_Chest,BP_Ghost_Codelock | Halten BP_Holdable_Building"
+Codelock,Codelock,Other,ohne Quelle,,"BP BP_BigChest,BP_Chest,BP_Ghost_Codelock | Halten BP_Holdable_Building"
 CookedChickenMeat,Cooked Chicken Meat,Food,ohne Quelle,,Art Food | Halten BP_Holdable_Edible_Food_CookedChicken
 CookedFish,Cooked Blue Fish,Food,ohne Quelle,,Art Food | Halten BP_Holdable_Edible_Food_CookedFish
 CookedPork,Cooked Pork,Food,ohne Quelle,,Art Food | Halten BP_Holdable_Edible_Food_CookedPork
@@ -502,7 +501,7 @@ Hoodie,Hoodie,Armor,ohne Quelle,,Art Armor
 Jeans,Jeans,Armor,ohne Quelle,,Art Armor
 Knife,Knife,Melee Weapon,ohne Quelle,,Art Melee Weapon | BP BP_Recycler | Halten BP_Holdable_MeleeWeapon_Knife
 LargeBackpack,Large Backpack,Armor,ohne Quelle,,Art Armor
-LargeStorageChest,Large Storage Chest,Range Weapon,ohne Quelle,,Art Range Weapon | Halten BP_Holdable_Building
+LargeStorageChest,Large Storage Chest,Range Weapon,ohne Quelle,,Art Range Weapon | BP BPC_AshCharakterServer | Halten BP_Holdable_Building
 Leather,Leather,Other,weder Quelle noch Nutzen,,
 Lockpick,Lockpick,Other,ohne Quelle,,"BP BPC_MinigameLock,BPC_SharedActions,BP_Recycler"
 M4,M4,Range Weapon,prüfen (nur BP-Hinweis oder geplant),Welt-BP BP_AI_HumanRanged,"Art Range Weapon | BP BP_AI_HumanRanged,BP_Recycler | Halten BP_Holdable_RangeWeapon_Rifle_M4"
@@ -511,10 +510,10 @@ Machette,Machette,Range Weapon,Quelle erst mit g1,geplant g1,"Art Range Weapon |
 Magazine_PistolExtended,Pistol Extended Magazine,Other,weder Quelle noch Nutzen,,
 Magazine_RifleExtended,Extended Rifle Magazine,Other,weder Quelle noch Nutzen,,
 Magazine_SniperExtended,Sniper Rifle Extended Magazine,Other,weder Quelle noch Nutzen,,
-MetalScrap,Scrap Metal,Other,ok,"Spawner Common | Spawner LootBox | Spawner ToolBox | Welt-BP BP_Environmental_Barrel,BP_Environmental_RoadSign_01,BP_Environmental_RoadSign_02","BP BP_Environmental_Barrel,BP_Environmental_RoadSign_01,BP_Environmental_RoadSign_02 | Zutat Building | Zutat Player | Zutat Workbench"
+MetalScrap,Scrap Metal,Other,ok,"Spawner Common | Spawner LootBox | Spawner ToolBox | Welt-BP BP_Environmental_Barrel,BP_Environmental_RoadSign_01,BP_Environmental_RoadSign_02","BP BP_Environmental_Barrel,BP_Environmental_RoadSign_01,BP_Environmental_RoadSign_02 | Zutat Building | Zutat Workbench"
 MilitaryBoots,Military Boots,Armor,ohne Quelle,,Art Armor
 MilitaryShirt,Military Top,Armor,ohne Quelle,,Art Armor
-Molotov,Molotov,Range Weapon,ohne Quelle,,Art Range Weapon | BP BP_Recycler | Halten BP_Holdable_Molotov
+Molotov,Molotov,Range Weapon,ohne Quelle,,"Art Range Weapon | BP BPC_AshCharakterServer,BP_Recycler | Halten BP_Holdable_Molotov"
 Nails,Nails,Other,ok,Spawner Common | Spawner LootBox,BP BP_Recycler | Zutat Building | Zutat Workbench
 NightVision,Night Vission,Armor,ohne Quelle,,Art Armor | BP BP_Recycler
 Parachute,Parachute,Armor,ohne Quelle,,Art Armor
@@ -547,7 +546,7 @@ Soda,Soda,Food,ohne Quelle,,Art Food | Halten BP_Holdable_Edible_Food_Soda
 Spear,Spear,Range Weapon,ohne Quelle,,"Art Range Weapon | BP BP_Recycler,BP_Throwable_Spear | Halten BP_Holdable_Spear"
 Stairs,Stairs,Other,ok,Rezept Building,Halten BP_Holdable_Building
 StairsCurved,Curved Stairs,Other,ok,Rezept Building,Halten BP_Holdable_Building
-StaticTorch,Static Torch Stick,Range Weapon,ok,Rezept Building,Art Range Weapon | Halten BP_Holdable_Building
+StaticTorch,Static Torch Stick,Range Weapon,ok,Rezept Building,Art Range Weapon | BP BPC_AshCharakterServer | Halten BP_Holdable_Building
 Stone,Stone,Other,weder Quelle noch Nutzen,,
 StoneDoorFrame,Stone Door Frame,Other,ok,Rezept Building,Halten BP_Holdable_Building
 StoneFloor,Stone Floor,Other,ok,Rezept Building,Halten BP_Holdable_Building
@@ -562,14 +561,14 @@ StoneStairsCurved,Curved Stone Stairs,Other,ok,Rezept Building,Halten BP_Holdabl
 StoneWall,Stone Wall,Other,ok,Rezept Building,Halten BP_Holdable_Building
 StoneWallEdge,Stone Wall Edge,Other,ok,Rezept Building,Halten BP_Holdable_Building
 StoneWindowFrame,Stone Window Frame,Other,ok,Rezept Building,Halten BP_Holdable_Building
-StorageChest,Storage Chest,Range Weapon,ok,Rezept Building,Art Range Weapon | Halten BP_Holdable_Building
+StorageChest,Storage Chest,Range Weapon,ok,Rezept Building,Art Range Weapon | BP BPC_AshCharakterServer | Halten BP_Holdable_Building
 Sweater,Sweater,Armor,ohne Quelle,,Art Armor
 Sword,Sword,Melee Weapon,ohne Quelle,,Art Melee Weapon | BP BP_Recycler | Halten BP_HoldableMeleeWeapon_Sword
 Tire,Spare Tire,Other,ohne Quelle,,"BP BP_Holdable_TireRepair,BP_Recycler"
 Torch,Torch,Range Weapon,ohne Quelle,,"Art Range Weapon | BP BPC_PlayerInventoryComponent,BP_Recycler | Halten BP_Holdable_MeeleWeapon_Torch"
 Turret,Sentry,Other,ohne Quelle,,Halten BP_Holdable_Building
 WallEdge,Wooden Wall Edge,Other,ok,Rezept Building,Halten BP_Holdable_Building
-WallTorch,Wall Torch,Range Weapon,ok,Rezept Building,Art Range Weapon | Halten BP_Holdable_Building
+WallTorch,Wall Torch,Range Weapon,ok,Rezept Building,Art Range Weapon | BP BPC_AshCharakterServer | Halten BP_Holdable_Building
 WaterBottle,WaterBottle,Food,ohne Quelle,,Art Food | Halten BP_Holdable_Edible_Food_WaterBottle
 Wheat,Wheat,Other,prüfen (nur BP-Hinweis oder geplant),Welt-BP BP_Harvestable_Wheat,BP BP_Harvestable_Wheat
 WheatSeeds,Wheat Seeds,Other,ohne Quelle,,Halten BP_Holdable_Building
