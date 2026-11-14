@@ -854,7 +854,7 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
 
 ## 39. Animationen sichten: Karten im Lager (Animations-Kapitel, 11.10.)
 
-- **Neu seit 14.11.: Anims-Lager `J:\Lager\AshLager_Anims`.** Unter `Content/Sichtung` liegen neun kleine Karten `L_Sicht_Anim_…`
+- **Neu seit 14.11.: Anims-Lager `J:\Lager\AshLager_Anims`.** Urteile je Nummer auf der Seite [Animations-Urteil](https://claude.ai/artifact/W2rK88mVEqgvybtYTqDskT). Unter `Content/Sichtung` liegen neun kleine Karten `L_Sicht_Anim_…`
   (höchstens rund 40 Figuren je Karte, damit sie schnell laden): `1_springen`, `2_ausweichen`, `3_klettern`, `4_leiter_schwimmen`,
   `5_benutzen`, `6_arbeiten`, `7_treffer_tod`, `8_zustaende_sitzen` (Kandidaten je Lücke der Bedarfsliste
   `docs/analysis/2026-11-10-animationen-bestand-bedarf.md`) und `figuren` (je Paket die mitgelieferten Figuren mit einer Idle-Animation).
