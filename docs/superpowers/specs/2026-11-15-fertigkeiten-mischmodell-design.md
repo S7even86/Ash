@@ -64,6 +64,7 @@ Folge: **Der UMPS-Baum wird der Kampfbaum.** Die Berufe sind ein kleiner eigener
 | `Agility` | Ranged / Fernkampf | Pfeiltreffer, Kopftreffer, Erlegen auf Entfernung |
 | `Survivor` | vorerst nicht gezeigt | – |
 
+- **Töten gibt Erfahrung (S7even 15.11.)**, und zwar mehr als einzelne Treffer. Sie geht an den Zweig der Waffe, mit der der tödliche Treffer fiel, und richtet sich nach der Stärke des Gegners (Spalte `kill_xp` je Gegner und Tier in `ash_berufe_xp.csv` bzw. einer Kampf-Tabelle). Ein erlegtes Tier gibt zusätzlich Jäger-Erfahrung. Im Koop bekommen alle, die in den letzten Sekunden getroffen haben, die volle Tötungs-Erfahrung, damit niemand um den letzten Treffer kämpft. UMPS vergibt bei Tötungen heute schon Erfahrung an die Gesamtstufe (`BPC_AI_DataComponent` → `Add Experience`). Dort wird stattdessen der Kampfzweig angesprochen.
 - Jeder Aufstieg gibt einen Punkt im eigenen Zweig (UMPS-Vorgabe). Wer nie den Bogen nimmt, bekommt keine Fernkampf-Punkte.
 - **Bauart wie Enshrouded, eigene Inhalte:** meist ein Rang, wenige zwei oder drei, Kosten 1 je Rang, ein Vorgänger. Boni etwa +5 bis +15 %, dazu Fähigkeiten, die man spürt.
 - **Umfang im Slice:** 4 bis 5 Fähigkeiten je Zweig. Fähigkeiten für Systeme, die noch fehlen (Parade), kommen erst mit diesen Kapiteln.
