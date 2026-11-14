@@ -1,0 +1,25 @@
+# ed68 Punkt 2: Aufloesungsliste aus fester Liste gaengiger Groessen (bis Monitorgroesse), da GetSupportedFullscreenResolutions
+# auf dem 3440x1440-Monitor nur Treiber-Sondermodi liefert (kein 1920x1080, kein 2560x1440).
+exec(open("G:/Game/Tools/ed64_lib.py", encoding="utf-8").read())
+kein_play()
+bp = unreal.load_asset("/Game/Ash/UI/Menus/WBP_AshSettingRow")
+CODE = '''(fn AufloesungWerte (K W)
+  (if (not (Utilities|String|EqualExactly(String) K "aufloesung"))
+    (return W)
+    (else
+      (bind _gus (Settings|GetGameUserSettings))
+      (bind _desk (Settings|GetDesktopResolution _gus))
+      (bind (_dx _dy) (Utilities|Struct|BreakIntPoint _desk))
+      (bind _cur (Settings|GetScreenResolution _gus))
+      (bind (_cx _cy) (Utilities|Struct|BreakIntPoint _cur))
+      (Utilities|Array|Clear (Variables|Default|GetWerte))
+      (for _s (Utilities|String|ParseIntoArray "1280x720|1366x768|1600x900|1920x1080|1920x1200|2560x1080|2560x1440|2560x1600|3440x1440|3840x1600|3840x2160" "|" false)
+        (bind _p (Utilities|String|ParseIntoArray _s "x" false))
+        (if (and (<= (Utilities|String|StringToInteger (Utilities|Array|Get(acopy) _p 0)) _dx) (<= (Utilities|String|StringToInteger (Utilities|Array|Get(acopy) _p 1)) _dy))
+          (Utilities|Array|AddUnique (Variables|Default|GetWerte) _s)))
+      (Utilities|Array|AddUnique (Variables|Default|GetWerte) (Utilities|String|Append (Utilities|String|ToString(Integer) _cx) (Utilities|String|Append "x" (Utilities|String|ToString(Integer) _cy))))
+      (Utilities|Array|AddUnique (Variables|Default|GetWerte) (Utilities|String|Append (Utilities|String|ToString(Integer) _dx) (Utilities|String|Append "x" (Utilities|String|ToString(Integer) _dy))))
+      (return (Utilities|String|JoinStringArray (Variables|Default|GetWerte) "|")))))'''
+schreibe(bp, "AufloesungWerte", CODE, params=(("K", "string", "in"), ("W", "string", "in"), ("Liste", "string", "out")), muss=("GetDesktopResolution", "AddUnique"))
+BT.compile_blueprint(bp)
+print(str(BT.read_graph_dsl(bt_dsl.graphs(bp)["AufloesungWerte"]))[:3000])
