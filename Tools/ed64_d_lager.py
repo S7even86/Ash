@@ -1,0 +1,16 @@
+# ed64 Befund 2: WBP_AshLager.Bestaetigen (Host): Set out ruft StartGewaehlt (gesetzter Slot aus Worlds) statt Weiterspielen (setzt Slot neu).
+exec(open("G:/Game/Tools/ed64_lib.py", encoding="utf-8").read())
+kein_play()
+bp = unreal.load_asset("/Game/Ash/UI/Menus/WBP_AshLager")
+BT.compile_blueprint(bp)
+print("VOR", zaehle(bp)["Bestaetigen"])
+g = bt_dsl.graphs(bp)["Bestaetigen"]
+neu = ersetze_aufruf(g, "Weiterspielen", "Class|WBPAshMainMenu|StartGewaehlt")
+_, n0 = bt_dsl.compile_errors("WBP_AshLager")
+BT.compile_blueprint(bp)
+f, _ = bt_dsl.compile_errors("WBP_AshLager", n0)
+print("FEHLER", f)
+print("NACH", zaehle(bp)["Bestaetigen"])
+d = str(BT.read_graph_dsl(g))
+i = d.find("StartGewaehlt")
+print(d[max(0, i - 300): i + 200])

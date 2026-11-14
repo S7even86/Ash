@@ -2665,3 +2665,10 @@ src:Volume of all sounds. Takes effect after Apply.,Volume of all sounds. Takes 
 "src:Wind, animals, water and other sounds of the world. Takes effect after Apply.","Wind, animals, water and other sounds of the world. Takes effect after Apply.","Wind, Tiere, Wasser und andere Klänge der Welt. Wirkt nach Apply."
 "src:Compass at the top edge with camp, players and objectives. Takes effect after Apply.","Compass at the top edge with camp, players and objectives. Takes effect after Apply.","Kompass am oberen Rand mit Lager, Mitspielern und Zielen. Wirkt nach Apply."
 src:Shows values like 86 / 100 next to health and stamina. Takes effect after Apply.,Shows values like 86 / 100 next to health and stamina. Takes effect after Apply.,Zeigt Werte wie 86 / 100 neben Leben und Ausdauer. Wirkt nach Apply.
+hm.w.running,This world is running.,Diese Welt läuft gerade.
+hm.w.del_ask,"Delete the world ""{0}""? Its saves are set aside, not erased.","Welt „{0}“ löschen? Die Spielstände werden beiseitegelegt, nicht gelöscht."
+hm.w.max_short,At most {0} worlds.,Höchstens {0} Welten.
+hm.ch.max_short,At most {0} characters.,Höchstens {0} Charaktere.
+hm.ch.name_empty,Give the character a name.,Gib dem Charakter einen Namen.
+hm.cs.other_version,Other game version,Andere Spielversion
+src:Stone Garage Frame,Stone Garage Frame,Stone Garage Frame
