@@ -4149,19 +4149,19 @@ STEUER_TASTEN = [("Laufen", "W A S D"), ("Springen", "Leertaste"), ("Sprinten", 
                  ("Pause", "P"), ("Nahbereichs-Chat", "L")]
 CCBY = [   # nur, was in H:\ASH liegt (Content/Vendor/Sketchfab, geprüft 08.11.); Lager-Inhalte kommen dazu, sobald sie umziehen
         ("Bow & Arrow", "Froggreen"), ("Cool Bow", "Incg5764"), ("Medieval water Bag", "Sizu"), ("Primal hunter", "minghau")]
-SOFORT = " Wirkt sofort."
+SOFORT = " Wirkt nach Apply."   # ed62 14.11.: Änderungen gelten erst nach dem Knopf Apply (Übernehmen)
 EINST_N = [
     (0, "#", "Anzeige im Spiel", "", 0, ""),
-] + [e for e in EINST if e[0] == 0 and e[1] in ("hud", "lebensanzeige", "kompass", "zahlen", "schaden", "textgroesse")] + [
+] + [e[:5] + (e[5].replace(FOLGT, SOFORT),) for e in EINST if e[0] == 0 and e[1] in ("kompass", "zahlen")] + [   # ed62: hud, lebensanzeige, schaden, textgroesse ohne Gegenstück im HUD, bis zum HUD-Umbau aus der Liste
     (0, "#", "Kamera", "", 0, ""),
     (0, "cf:NewEnumerator11", "Sichtfeld Ich-Sicht", FOV, 4, "Wie weit du in der Ich-Sicht siehst, in Grad." + SOFORT),
     (0, "cf:NewEnumerator12", "Sichtfeld Dritte Person", FOV, 4, "Wie weit die Kamera hinter der Figur sieht, in Grad." + SOFORT),
     (0, "#", "Spiel", "", 0, ""),
     (0, "u:NewEnumerator11", "Untertitel", "An|Aus", 0, "Untertitel für Stimmen und Gespräche."),
-] + [e for e in EINST if e[0] == 0 and e[1] in ("hinweise", "autosave")] + [
+] + [
     (0, "s:sprache", "Sprache", "English|Deutsch", 0, "Sprache der Oberfläche." + SOFORT),   # Leitung 09.11.: Englisch Quelle, Deutsch Übersetzung
     (1, "#", "Bildschirm", "", 0, ""),
-] + [e for e in EINST if e[0] == 1 and e[1] != "#"] + [
+] + [e[:5] + (e[5].replace(" Wirkt sofort.", SOFORT),) for e in EINST if e[0] == 1 and e[1] != "#"] + [
     (1, "#", "Oberfläche", "", 0, ""),
     (1, "u:NewEnumerator0", "Minikarte", "An|Aus", 0, "Kleine Karte am Bildschirmrand."),
     (1, "u:NewEnumerator1", "Chat", "An|Aus", 0, "Textchat im Spiel."),
@@ -4182,9 +4182,6 @@ EINST_N = [
     (4, "cs:NewEnumerator1", "Empfindlichkeit beim Zielen", EMPF, 4, "Wie schnell sich die Kamera beim Zielen dreht." + SOFORT),
     (4, "#", "Tasten", "", 0, ""),
 ] + [(4, "@", n, "", 0, t) for n, t in STEUER_TASTEN] + [
-    (5, "#", "Lesbarkeit", "", 0, ""),
-    (5, "textgroesse", "Textgröße", "Klein|Mittel|Groß", 1, "Gleiche Einstellung wie unter Spiel." + FOLGT),
-    (5, "untertitelgroesse", "Untertitelgröße", "Klein|Mittel|Groß", 1, "Größe der Untertitel." + FOLGT),
     (5, "#", "Bewegung", "", 0, ""),
     (5, "k:wackeln", "Kamerawackeln", "An|Aus", 0, "Wackeln der Kamera bei Treffern, Sprüngen und Landungen." + SOFORT),
     (6, "#", "Ash", "", 0, ""),
@@ -4222,6 +4219,11 @@ def sonder_lesen():
     for e, an in (("NewEnumerator11", True), ("NewEnumerator0", True), ("NewEnumerator1", True), ("NewEnumerator9", False)):
         zweige.append((f'"u:{e}"', f'(bind (v{e}u f{e}u) (Utilities|Map|Find {UI_MAP} "{e}"))\n        (return (select f{e}u (select v{e}u {0 if an else 1} {1 if an else 0}) -1))'))
     zweige.append(('"s:sprache"', '(bind kult (Utilities|Internationalization|GetCurrentCulture))\n        (return (select (Utilities|String|StartsWith kult "de") 1 0))'))
+    # ed62 14.11.: Bildschirm-Zeilen zeigen beim Öffnen den echten Wert aus GameUserSettings (vorher nur den gespeicherten Index)
+    zweige.append(('"fenster"', f'(bind gusf {GUS})\n        (switch Utilities|FlowControl|Switch|SwitchonEWindowMode (Settings|GetFullscreenMode :self gusf)\n          (:Fullscreen (return 0))\n          (:Windowed (return 1))\n          (:WindowedFullscreen (return 2)))'))
+    zweige.append(('"aufloesung"', f'(bind gusa {GUS})\n        (bind (rx ry) (Utilities|Struct|BreakIntPoint (Settings|GetScreenResolution :self gusa)))\n        (return (Utilities|Array|FindItem (Variables|Default|GetWerte) (Utilities|String|Append (Utilities|String|Append (Utilities|String|ToString(Integer) rx) "x") (Utilities|String|ToString(Integer) ry))))'))
+    zweige.append(('"vsync"', f'(bind gusv {GUS})\n        (return (select (Settings|IsVSyncEnabled :self gusv) 1 0))'))
+    zweige.append(('"bildrate"', f'(bind gusb {GUS})\n        (bind fl (Settings|GetFrameRateLimit :self gusb))\n        (return (select (<= fl 0.0) 4 (Utilities|Array|FindItem (Variables|Default|GetWerte) (Utilities|String|ToString(Integer) (Math|Float|Round fl)))))'))
     code = "(fn SonderLesen (Key)\n"
     tiefe = 0
     for i, (k, body) in enumerate(zweige):
@@ -4239,8 +4241,8 @@ def sonder_schreiben():
         z.append((f'"g:{k}"', f"(Settings|Set{k}Quality {GUS} i)\n        (Settings|ApplySettings {GUS} false)\n        (Settings|SaveSettings {GUS})"))
     z.append(('"l:lumen"', '(Development|ExecuteConsoleCommand (select (== i 0) "r.DynamicGlobalIlluminationMethod 1" "r.DynamicGlobalIlluminationMethod 0") (Game|GetPlayerController 0))\n        (Development|ExecuteConsoleCommand (select (== i 0) "r.ReflectionMethod 1" "r.ReflectionMethod 2") (Game|GetPlayerController 0))'))
     for e, sc in SOUND.items():
-        z.append((f'"c%:{e}"', f'(Utilities|Map|Add {CTRL_MAP} "{e}" (* i 0.05))\n        (bind (g{e} gf{e}) (Utilities|Map|Find {CTRL_MAP} "NewEnumerator9"))\n        (Audio|SetSoundMixClassOverride {MIX} {sc_pfad(sc)} (* (* i 0.05) (select gf{e} g{e} 1.0)) 1.0 0.0)'))
-    z.append(('"c%:NewEnumerator9"', f'(Utilities|Map|Add {CTRL_MAP} "NewEnumerator9" (* i 0.05))\n        (CallFunction|TonAlle)'))
+        z.append((f'"c%:{e}"', f'(Audio|PushSoundMixModifier {MIX})\n        (Utilities|Map|Add {CTRL_MAP} "{e}" (* i 0.05))\n        (bind (g{e} gf{e}) (Utilities|Map|Find {CTRL_MAP} "NewEnumerator9"))\n        (Audio|SetSoundMixClassOverride {MIX} {sc_pfad(sc)} (* (* i 0.05) (select gf{e} g{e} 1.0)) 1.0 0.0)'))
+    z.append(('"c%:NewEnumerator9"', f'(Audio|PushSoundMixModifier {MIX})\n        (Utilities|Map|Add {CTRL_MAP} "NewEnumerator9" (* i 0.05))\n        (CallFunction|TonAlle)'))
     for e in ("NewEnumerator0", "NewEnumerator1"):
         z.append((f'"cs:{e}"', f'(Utilities|Map|Add {CTRL_MAP} "{e}" (* (+ i 1) 0.1))'))
     for e in ("NewEnumerator11", "NewEnumerator12"):
@@ -4260,6 +4262,7 @@ def sonder_schreiben():
 
 
 R_TONALLE = f"""(fn TonAlle ()
+  (Audio|PushSoundMixModifier {MIX})
   (bind (g gf) (Utilities|Map|Find {CTRL_MAP} "NewEnumerator9"))
   (bind gesamt (select gf g 1.0))
 """ + "".join(f"""  (bind (v{e} f{e}) (Utilities|Map|Find {CTRL_MAP} "{e}"))
@@ -8277,4 +8280,238 @@ if ABSCHNITT == "sprache_einstellungen":
     meine.append(P_SET)
     kompilieren(P_SET)
     print(TAG, "Einstellungen englisch;", len(fehlt), "deutsche Texte ohne Englisch:", ascii(sorted(fehlt)[:20]))
+    speichern()
+
+
+# ===================== ed62 (14.11.): Knopf Apply in den Einstellungen, wirkungslose Zeilen anschließen =====================
+# Plan docs/superpowers/plans/2026-11-14-einstellungen-uebernehmen.md. Änderung in der Zeile merkt sich nur (Settings.Offen), Apply schreibt über Row.Uebernehmen.
+# Reihenfolge: ed62_vor (Knopf, Variablen, leere Funktionen) -> ed62_zeile (Row) -> ed62_fenster (Settings, Zeilenliste) -> ed62_start (Komponente am Controller)
+ED62_ST = "/Game/Ash/UI/Localization/ST_AshUI.ST_AshUI"
+ED62_VR = "Variables|WBP_AshSettingRow|Get"
+ED62_VS = "Variables|WBP_AshSettings|Get"   # VS wird weiter oben im Skript später umbelegt (W_Shop)
+ED62_ENTFALLEN = ("hud", "lebensanzeige", "schaden", "textgroesse", "untertitelgroesse", "hinweise", "autosave")   # kein Gegenstück im HUD / kein Leser: bis zum HUD-Umbau aus der Liste
+if ABSCHNITT.startswith("ed62"):
+    import bt_dsl   # liegt in Tools (ue_remote setzt den Pfad)
+    bs_ = unreal.load_asset(P_SET)
+    br_ = unreal.load_asset(P_SROW)
+
+if ABSCHNITT == "ed62_vor":
+    meine.extend([P_SET, P_SROW])
+    kn = knopf(P_SET, "KnopfUebernehmen", "Knoepfe", "Apply", "", True)
+    slot(kn, pad=(8, 0, 0, 0))
+    reg("ToggleWidgetAsVariable", widgetBlueprint=ref(bp_pfad(P_SET)), widget=ref(f"{bp_pfad(P_SET)}:WidgetTree.KnopfUebernehmen"), bIsVariable=True)
+    kn.set_editor_property("is_enabled", False)
+    kn.set_editor_property("render_opacity", 0.45)
+    w_(P_SET, "KnopfUebernehmenText").set_editor_property("text", unreal.TextLibrary.text_from_string_table(ED62_ST.split(".")[0], "settings.apply"))
+    bt_dsl.ensure_vars(bs_, [("Offen", "int", {"container": "MAP"})])
+    bt_dsl.ensure_vars(br_, [("Owner", bs_.generated_class()), ("Geladen", "int")])
+    bt_dsl.ensure_fn(bs_, "OffenEintragen", [("Key", "string"), ("Idx", "int"), ("Ist", "int")])
+    bt_dsl.ensure_fn(bs_, "OffenIndex", [("Key", "string"), ("Idx", "int", "out")])
+    bt_dsl.ensure_fn(bs_, "AllesUebernehmen", [])
+    bt_dsl.ensure_fn(br_, "OwnerSetzen", [("O", bs_.generated_class())])
+    bt_dsl.ensure_fn(br_, "Faerben", [])
+    bt_dsl.ensure_fn(br_, "VermerkenZ", [])
+    bt_dsl.ensure_fn(br_, "OffenLesen", [("Idx", "int", "out")])
+    bt_dsl.ensure_fn(br_, "Anwenden", [("Idx", "int")])
+    kompilieren(P_SROW)
+    kompilieren(P_SET)
+    speichern()
+
+ED62_FAERBEN = f"""(fn Faerben ()
+  (bind o (CallFunction|OffenLesen))
+  (if (>= o 0)
+    (Class|Text|SetColorandOpacity :self ({ED62_VR}WertText) :ColorAndOpacity "{sc('#F0CF7A')}")
+    (else
+      (Class|Text|SetColorandOpacity :self ({ED62_VR}WertText) :ColorAndOpacity "{sc('#ECE4D2')}"))))"""
+ED62_OFFENLESEN = f"""(fn OffenLesen ()
+  (bind o (Variables|Default|GetOwner))
+  (Utilities|IsValid o
+    (:"Is Valid"
+      (bind r (Class|WBPAshSettings|OffenIndex :self o :Key (Variables|Default|GetKey)))
+      (return r))
+    (:"Is Not Valid"
+      (return -1))))"""
+ED62_VERMERKEN = """(fn VermerkenZ ()
+  (bind o (Variables|Default|GetOwner))
+  (Utilities|IsValid o
+    (:"Is Valid"
+      (Class|WBPAshSettings|OffenEintragen :self o :Key (Variables|Default|GetKey) :Idx (Variables|Default|GetIndex) :Ist (Variables|Default|GetGeladen))
+      (CallFunction|Faerben))
+    (:"Is Not Valid"
+      (CallFunction|Uebernehmen))))"""
+ED62_AENDERN = """(fn Aendern (Schritt)
+  (bind n (Utilities|Array|Length (Variables|Default|GetWerte)))
+  (CallFunction|AshTonKlickK)
+  (if (and (> n 1) (not (Utilities|String|EqualExactly(String) (Variables|Default|GetKey) "#")))
+    (bind roh (+ (Variables|Default|GetIndex) Schritt))
+    (Variables|Default|SetIndex (select (< roh 0) (- n 1) (select (>= roh n) 0 roh)))
+    (CallFunction|Anzeigen)
+    (CallFunction|VermerkenZ)))"""
+ED62_SETZEN = _ersetze(R_SETZEN_L, """(Variables|Default|SetIndex (select (>= sonder 0) sonder (select gef gespeichert NeuStd)))
+          (CallFunction|Anzeigen)""", """(bind real (select (>= sonder 0) sonder (select gef gespeichert NeuStd)))
+          (Variables|Default|SetGeladen real)
+          (bind off (CallFunction|OffenLesen))
+          (Variables|Default|SetIndex (select (>= off 0) off real))
+          (CallFunction|Anzeigen)
+          (CallFunction|Faerben)""")
+
+
+def ed62_schreiben(bp, name, params, code, muss=()):
+    """Funktion neu schreiben mit echten Fehlern (schreiben() wirft; bt_dsl.write_fn schluckt Schreibfehler still), Kompilierfehler zählen, Knoten prüfen."""
+    g = bt_dsl.ensure_fn(bp, name, params)
+    leeren(g)
+    _, n0 = bt_dsl.compile_errors(bp.get_name())
+    schreiben(g, code)
+    BT.compile_blueprint(bp)
+    fehler, _ = bt_dsl.compile_errors(bp.get_name(), n0)
+    n = len(BT.find_nodes(g, ""))
+    print(TAG, "ed62", name, "Knoten", n, "Kompilierfehler", len(fehler))
+    if fehler or n < max(2, code.count("(") // 6):
+        raise RuntimeError(f"ed62 {name}: Knoten {n}, Fehler {fehler[:3]} - NICHT speichern")
+
+
+if ABSCHNITT == "ed62_zeile":
+    meine.append(P_SROW)
+    ed62_schreiben(br_, "OwnerSetzen", [("O", bs_.generated_class())], "(fn OwnerSetzen (O)\n  (Variables|Default|SetOwner O))")
+    ed62_schreiben(br_, "OffenLesen", [("Idx", "int", "out")], ED62_OFFENLESEN)
+    ed62_schreiben(br_, "Faerben", [], ED62_FAERBEN)
+    ed62_schreiben(br_, "VermerkenZ", [], ED62_VERMERKEN)
+    ed62_schreiben(br_, "Anwenden", [("Idx", "int")], "(fn Anwenden (Idx)\n  (Variables|Default|SetIndex Idx)\n  (CallFunction|Uebernehmen))")
+    ed62_schreiben(br_, "Aendern", [("Schritt", "int")], ED62_AENDERN)
+    ed62_schreiben(br_, "Setzen", [("NeuKey", "string"), ("NeuLabel", "string"), ("NeuWerte", "string"), ("NeuStd", "int"), ("NeuText", "string")], ED62_SETZEN)
+    ed62_schreiben(br_, "SonderLesen", [("Key", "string"), ("Index", "int", "out")], sonder_lesen())
+    ed62_schreiben(br_, "SonderSchreiben", [("Key", "string"), ("i", "int"), ("Wert", "string")], sonder_schreiben())
+    ed62_schreiben(br_, "TonAlle", [], R_TONALLE)
+    kompilieren(P_SROW)
+    speichern()
+
+ED62_OFFENEINTRAGEN = f"""(fn OffenEintragen (Key Idx Ist)
+  (if (== Idx Ist)
+    (Utilities|Map|Remove (Variables|Default|GetOffen) Key)
+    (else
+      (Utilities|Map|Add (Variables|Default|GetOffen) Key Idx)))
+  (bind an (> (Utilities|Array|Length (Utilities|Map|Keys (Variables|Default|GetOffen))) 0))
+  (Widget|SetIsEnabled ({ED62_VS}KnopfUebernehmen) an)
+  (Widget|SetRenderOpacity ({ED62_VS}KnopfUebernehmen) (select an 1.0 0.45)))"""
+ED62_OFFENINDEX = """(fn OffenIndex (Key)
+  (bind (v f) (Utilities|Map|Find (Variables|Default|GetOffen) Key))
+  (return (select f v -1)))"""
+ED62_ALLES = f"""(fn AllesUebernehmen ()
+  (for k (Utilities|Map|Keys (Variables|Default|GetOffen))
+    (bind (idx gef) (Utilities|Map|Find (Variables|Default|GetOffen) k))
+    (for j (range (Utilities|Array|Length (Variables|Default|GetDKey)))
+      (if (Utilities|String|EqualExactly(String) (Utilities|Array|Get(acopy) (Variables|Default|GetDKey) j) k)
+        (bind row (UserInterface|CreateWidget {S_ROWC} (Widget|GetOwningPlayer)))
+        (Class|WBPAshSettingRow|Setzen :self row :NeuKey k :NeuLabel (Utilities|Array|Get(acopy) (Variables|Default|GetDLabel) j) :NeuWerte (Utilities|Array|Get(acopy) (Variables|Default|GetDWerte) j) :NeuStd (Utilities|Array|Get(acopy) (Variables|Default|GetDStd) j) :NeuText (Utilities|Array|Get(acopy) (Variables|Default|GetDText) j))
+        (Class|WBPAshSettingRow|Anwenden :self row :Idx idx))))
+  (Utilities|Map|Clear (Variables|Default|GetOffen))
+  (Widget|SetIsEnabled ({ED62_VS}KnopfUebernehmen) false)
+  (Widget|SetRenderOpacity ({ED62_VS}KnopfUebernehmen) 0.45)
+  (CallFunction|ReiterZeigen :Nr (Variables|Default|GetTab)))"""
+ED62_STANDARD = f"""(fn Standard ()
+  (for i (range (Widget|Panel|GetChildrenCount ({ED62_VS}Seite)))
+    (bind r (CallFunction|ZeileAt :Nr i))
+    (Utilities|IsValid r
+      (:"Is Valid"
+        (if (> (Utilities|Array|Length (Class|WBPAshSettingRow|GetWerte :self r)) 0)
+          (Class|WBPAshSettingRow|SetIndex :self r :Index (Class|WBPAshSettingRow|GetStd :self r))
+          (Class|WBPAshSettingRow|Anzeigen :self r)
+          (Class|WBPAshSettingRow|VermerkenZ :self r)))
+      (:"Is Not Valid")))
+  (CallFunction|Zeigen))"""
+ED62_ZEILEN = _ersetze(E_ZEILEN_N, "      (Class|WBPAshSettingRow|Setzen :self row :NeuKey",
+                       "      (Class|WBPAshSettingRow|OwnerSetzen :self row :O self)\n      (Class|WBPAshSettingRow|Setzen :self row :NeuKey")
+ED62_EG = _ersetze(_ersetze(E_EG_N,
+    "(event Custom|KlickZurueck", "(event Custom|KlickUebernehmen\n  (CallFunction|AllesUebernehmen))\n\n(event Custom|KlickZurueck"),
+    f"  (Button|Event|BindEventtoOnClicked :self ({ED62_VS}KnopfZurueck))\n", f"  (Button|Event|BindEventtoOnClicked :self ({ED62_VS}KnopfZurueck))\n  (Button|Event|BindEventtoOnClicked :self ({ED62_VS}KnopfUebernehmen))\n")
+
+if ABSCHNITT == "ed62_fenster":
+    meine.append(P_SET)
+    ed62_schreiben(bs_, "OffenEintragen", [("Key", "string"), ("Idx", "int"), ("Ist", "int")], ED62_OFFENEINTRAGEN)
+    ed62_schreiben(bs_, "OffenIndex", [("Key", "string"), ("Idx", "int", "out")], ED62_OFFENINDEX)
+    ed62_schreiben(bs_, "AllesUebernehmen", [], ED62_ALLES)
+    ed62_schreiben(bs_, "Standard", [], ED62_STANDARD)
+    ed62_schreiben(bs_, "ZeilenBauen", [("Nr", "int")], ED62_ZEILEN)
+    eg = BT.get_graph(bs_, "EventGraph")
+    leeren(eg)
+    try:
+        schreiben(eg, ED62_EG)
+    except RuntimeError as e:
+        if "Event Dispatcher pin is not connected" not in str(e):
+            raise
+    knopf_delegaten(eg, {"GetKnopfStandard": "KlickStandard", "GetKnopfZurueck": "KlickZurueck", "GetKnopfUebernehmen": "KlickUebernehmen"})
+    kompilieren(P_SET)
+    # Zeilenliste: Zeilen ohne Gegenstück entfernen, „Wirkt sofort“ -> „Wirkt nach Apply“ (Texte aus ST_AshUI über Tools/ed62_texte.py)
+    cdo = unreal.get_default_object(bs_.generated_class())
+    feld = ("DTab", "DKey", "DLabel", "DWerte", "DStd", "DText")
+    daten = [list(cdo.get_editor_property(n)) for n in feld]
+    zu = json.load(open("H:/ASH/Saved/qa/einstellungen/texte_map.json", encoding="utf-8"))
+    behalten = [i for i, k in enumerate(daten[1]) if k not in ED62_ENTFALLEN]
+    ok = []   # leere Gruppenköpfe (Kopf ohne folgende Zeile desselben Reiters) fallen mit weg
+    for pos, i in enumerate(behalten):
+        if daten[1][i] == "#":
+            nxt = behalten[pos + 1] if pos + 1 < len(behalten) else None
+            if nxt is None or daten[0][nxt] != daten[0][i] or daten[1][nxt] == "#":
+                continue
+        ok.append(i)
+    print(TAG, "ed62 Zeilen vorher", len(daten[1]), "nachher", len(ok), "entfallen", [daten[1][i] for i in range(len(daten[1])) if i not in ok and daten[1][i] != "#"])
+    for n, d in zip(feld, daten):
+        neu = [d[i] for i in ok]
+        if n == "DText":
+            neu = [t.replace(" Saved; takes effect in game with the HUD rework.", "") for t in neu]   # Kompass, Zahlen: jetzt angeschlossen
+            neu = [zu.get(t, t) for t in neu]
+        cdo.set_editor_property(n, neu)
+    kompilieren(P_SET)
+    speichern()
+
+
+ED62_HUDE = f"""(fn HudE ()
+  (bind (kp kpf) (Utilities|Map|Find {ASHW} "kompass"))
+  (bind (za zaf) (Utilities|Map|Find {ASHW} "zahlen"))
+  (bind huds (Widget|GetAllWidgetsOfClass "/Game/Ash/UI/W_HUD.W_HUD_C"))
+  (if (> (Utilities|Array|Length huds) 0)
+    (bind hud (Utilities|Array|Get(acopy) huds 0))
+    (if (and kpf (== kp 1))
+      (Widget|SetVisibility (Class|WHUD|GetCompassImage :self hud) "Collapsed")
+      (else
+        (Widget|SetVisibility (Class|WHUD|GetCompassImage :self hud) "Visible"))))
+  (if (> (Utilities|Array|Length huds) 0)
+    (bind hud2 (Utilities|Array|Get(acopy) huds 0))
+    (bind ps (Class|WHUD|GetW_PlayerStats :self hud2))
+    (if (and zaf (== za 1))
+      (Widget|SetRenderOpacity (Class|WPlayerStats|GetAshLifeNum :self ps) 0.0)
+      (else
+        (Widget|SetRenderOpacity (Class|WPlayerStats|GetAshLifeNum :self ps) 1.0)))))"""
+
+if ABSCHNITT == "ed62_start":   # Komponente am Controller: Kompass/Zahlen aus den Einstellungen (jede Sekunde, mit dem Takt von WackelnE), Lautstärke-Mix aktiv schalten
+    bc_ = unreal.load_asset(P_EINSTK)
+    meine.append(P_EINSTK)
+    for gn in ("HudE",):
+        bt_dsl.ensure_fn(bc_, gn, [])
+    BT.compile_blueprint(bc_, False)
+    unreal.load_asset("/Game/Ash/UI/W_HUD")
+    unreal.load_asset("/Game/Ash/UI/W_PlayerStats")
+    ed62_schreiben(bc_, "HudE", [], ED62_HUDE)
+    ed62_schreiben(bc_, "TonAlleE", [], R_TONALLE.replace("(fn TonAlle ()", "(fn TonAlleE ()"))
+    ed62_schreiben(bc_, "WackelnE", [], K_WACKELN.replace("(fn WackelnE ()\n", "(fn WackelnE ()\n  (CallFunction|HudE)\n"))
+    kompilieren(P_EINSTK)
+    speichern()
+
+
+if ABSCHNITT == "ed62_knopf":   # Apply im Stil von „Standardwerte“ (Rand), nicht fokussierbar wie die anderen Knöpfe (sonst schluckt der Fokus-Wechsel in Tick den Klick); lesbar auch gesperrt
+    meine.append(P_SET)
+    kn = w_(P_SET, "KnopfUebernehmen")
+    st = knopf_stil(False)
+    st.set_editor_property("hovered", st.get_editor_property("normal"))
+    st.set_editor_property("pressed", st.get_editor_property("normal"))
+    kn.set_editor_property("widget_style", st)
+    kn.set_editor_property("is_focusable", False)
+    ref_t = w_(P_SET, "KnopfStandardText")
+    t = w_(P_SET, "KnopfUebernehmenText")
+    t.set_editor_property("font", ref_t.get_editor_property("font"))
+    t.set_editor_property("color_and_opacity", ref_t.get_editor_property("color_and_opacity"))
+    for e in baum(P_SET):
+        if e[0] == "KnopfUebernehmenInhalt":
+            slot(w_(P_SET, e[0]), pad=(11, 7, 11, 7), h="CENTER", v="CENTER")
+    kompilieren(P_SET)
     speichern()

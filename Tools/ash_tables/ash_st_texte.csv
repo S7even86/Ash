@@ -2637,3 +2637,31 @@ hm.landing.title,ASH,ASH
 hm.landing.continue,Click to continue,"Klicke, um fortzufahren"
 hm.version.title,Game version,Spielversion
 hm.version.mismatch,This world runs a different version of the game. Update both games to the same version.,Diese Welt läuft mit einer anderen Spielversion. Aktualisiert beide Spiele auf dieselbe Version.
+settings.apply,Apply,Übernehmen
+src:Accuracy of light on surfaces. Takes effect after Apply.,Accuracy of light on surfaces. Takes effect after Apply.,Genauigkeit von Licht auf Oberflächen. Wirkt nach Apply.
+"src:Blows, footsteps, tools. Takes effect after Apply.","Blows, footsteps, tools. Takes effect after Apply.","Schläge, Schritte, Werkzeuge. Wirkt nach Apply."
+"src:Camera shake on hits, jumps and landings. Takes effect after Apply.","Camera shake on hits, jumps and landings. Takes effect after Apply.","Wackeln der Kamera bei Treffern, Sprüngen und Landungen. Wirkt nach Apply."
+src:Density and range of grass and bushes. Takes effect after Apply.,Density and range of grass and bushes. Takes effect after Apply.,Dichte und Reichweite von Gras und Büschen. Wirkt nach Apply.
+"src:Field of view behind the character, in degrees. Takes effect after Apply.","Field of view behind the character, in degrees. Takes effect after Apply.","Wie weit die Kamera hinter der Figur sieht, in Grad. Wirkt nach Apply."
+"src:Field of view in first person, in degrees. Takes effect after Apply.","Field of view in first person, in degrees. Takes effect after Apply.","Wie weit du in der Ich-Sicht siehst, in Grad. Wirkt nach Apply."
+"src:Fire, sparks, dust and other particles. Takes effect after Apply.","Fire, sparks, dust and other particles. Takes effect after Apply.","Feuer, Funken, Staub und andere Teilchen. Wirkt nach Apply."
+"src:Fullscreen, window or borderless window at screen size. Takes effect after Apply.","Fullscreen, window or borderless window at screen size. Takes effect after Apply.","Vollbild, eigenes Fenster oder randloses Fenster in Bildschirmgröße. Wirkt nach Apply."
+src:Game resolution in pixels. Takes effect after Apply.,Game resolution in pixels. Takes effect after Apply.,Bildpunkte des Spiels. Wirkt nach Apply.
+src:How far objects and shadows are drawn in the distance. Takes effect after Apply.,How far objects and shadows are drawn in the distance. Takes effect after Apply.,Wie weit Dinge und Schatten in der Ferne gezeichnet werden. Wirkt nach Apply.
+src:How fast the camera turns while aiming. Takes effect after Apply.,How fast the camera turns while aiming. Takes effect after Apply.,Wie schnell sich die Kamera beim Zielen dreht. Wirkt nach Apply.
+src:How fast the camera turns with the mouse. Takes effect after Apply.,How fast the camera turns with the mouse. Takes effect after Apply.,Wie schnell sich die Kamera mit der Maus dreht. Wirkt nach Apply.
+"src:Image effects such as blur, bloom and colour grading. Takes effect after Apply.","Image effects such as blur, bloom and colour grading. Takes effect after Apply.","Bildeffekte wie Unschärfe, Leuchten und Farbstimmung. Wirkt nach Apply."
+src:Interface language. Takes effect after Apply.,Interface language. Takes effect after Apply.,Sprache der Oberfläche. Wirkt nach Apply.
+src:Light bouncing off walls and floor. Off saves a lot of performance; interiors get darker. Takes effect after Apply.,Light bouncing off walls and floor. Off saves a lot of performance; interiors get darker. Takes effect after Apply.,"Licht, das von Wänden und Boden zurückstrahlt. Aus spart viel Leistung, Innenräume werden dunkler. Wirkt nach Apply."
+src:Matches the frame rate to the display and prevents tearing. Takes effect after Apply.,Matches the frame rate to the display and prevents tearing. Takes effect after Apply.,Gleicht die Bildrate an den Bildschirm an und verhindert Risse im Bild. Wirkt nach Apply.
+src:Maximum frames per second. Takes effect after Apply.,Maximum frames per second. Takes effect after Apply.,Höchstzahl der Bilder je Sekunde. Wirkt nach Apply.
+src:Music volume. Takes effect after Apply.,Music volume. Takes effect after Apply.,Lautstärke der Musik. Wirkt nach Apply.
+src:Sharpness and range of shadows. Takes effect after Apply.,Sharpness and range of shadows. Takes effect after Apply.,Schärfe und Reichweite der Schatten. Wirkt nach Apply.
+src:Smooths jagged edges. Takes effect after Apply.,Smooths jagged edges. Takes effect after Apply.,Glättet treppige Kanten. Wirkt nach Apply.
+src:Spoken lines. Takes effect after Apply.,Spoken lines. Takes effect after Apply.,Gesprochene Texte. Wirkt nach Apply.
+src:Surface sharpness. Higher needs more video memory. Takes effect after Apply.,Surface sharpness. Higher needs more video memory. Takes effect after Apply.,Schärfe der Oberflächen. Höher braucht mehr Grafikspeicher. Wirkt nach Apply.
+src:Voices of players near you. Takes effect after Apply.,Voices of players near you. Takes effect after Apply.,Sprache der Mitspieler in deiner Nähe. Wirkt nach Apply.
+src:Volume of all sounds. Takes effect after Apply.,Volume of all sounds. Takes effect after Apply.,Lautstärke aller Klänge. Wirkt nach Apply.
+"src:Wind, animals, water and other sounds of the world. Takes effect after Apply.","Wind, animals, water and other sounds of the world. Takes effect after Apply.","Wind, Tiere, Wasser und andere Klänge der Welt. Wirkt nach Apply."
+"src:Compass at the top edge with camp, players and objectives. Takes effect after Apply.","Compass at the top edge with camp, players and objectives. Takes effect after Apply.","Kompass am oberen Rand mit Lager, Mitspielern und Zielen. Wirkt nach Apply."
+src:Shows values like 86 / 100 next to health and stamina. Takes effect after Apply.,Shows values like 86 / 100 next to health and stamina. Takes effect after Apply.,Zeigt Werte wie 86 / 100 neben Leben und Ausdauer. Wirkt nach Apply.
