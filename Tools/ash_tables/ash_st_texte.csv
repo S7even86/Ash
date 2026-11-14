@@ -2591,9 +2591,9 @@ hm.ch.skills,Skills,Können
 hm.ch.carries,Carries,Trägt
 hm.ch.lastworld,Last world,Letzte Welt
 hm.ch.empty,No character yet.,Noch kein Charakter.
-hm.ch.last,Last in {0} · {1} h played,Zuletzt in {0} · {1} h gespielt
+hm.ch.last,Last in {0} · {1} played,Zuletzt in {0} · {1} gespielt
 hm.ch.level,Level {0},Stufe {0}
-hm.ch.level_played,Level {0} · {1} h played,Stufe {0} · {1} h gespielt
+hm.ch.level_played,Level {0} · {1} played,Stufe {0} · {1} gespielt
 hm.ch.del_title,Delete,Löschen
 hm.ch.del_ask,"Delete {0}? The file is set aside, not erased.","{0} löschen? Die Datei wird beiseitegelegt, nicht gelöscht."
 hm.ch.unnamed,New character,Neuer Charakter
@@ -2679,3 +2679,7 @@ save.health,Health,Leben
 set.tab_display,Display,Anzeige
 src:UI scale,UI scale,UI-Größe
 "src:Size of menus, HUD and text. Takes effect after Apply.","Size of menus, HUD and text. Takes effect after Apply.","Größe von Menüs, HUD und Schrift. Wirkt nach Übernehmen."
+hm.nw.default,New World {0},Neue Welt {0}
+hm.nw.default_id,New World {id},Neue Welt {id}
+hm.b.title,Backups · {0},Sicherungen · {0}
+hm.b.empty_info,"Backups are copies of this world and your character at one moment. Make one from the pause menu while you play (Create backup). It appears here, and you can bring it back later.","Sicherungen sind Kopien dieser Welt und deines Charakters zu einem Zeitpunkt. Lege eine im Pausenmenü an, während du spielst (Sicherung anlegen). Sie erscheint hier, und du kannst sie später zurückholen."
