@@ -1,0 +1,15 @@
+# ed65 Befund 6: Links() zaehlt gleiche Gegenstaende zusammen (hoechstens 4 Arten + "and N more").
+exec(open("G:/Game/Tools/ed64_lib.py", encoding="utf-8").read())
+kein_play()
+bp = unreal.load_asset("/Game/Ash/UI/Menus/BFL_AshMenuDaten")
+BT.compile_blueprint(bp)
+CODE = '''(fn Links (Key Stufe)
+  (bind _id (CallFunction|AktuellerId 0))
+  (bind _liste (CallFunction|LinksPark Key _id Stufe))
+  (bind _liste_1 (CallFunction|LinksWelt Key _id Stufe))
+  (bind _roh (select (not (Utilities|String|EqualExactly(String) _liste "?")) _liste (select (not (Utilities|String|EqualExactly(String) _liste_1 "?")) _liste_1 "")))
+  (bind _z (CallFunction|Zusammen :Liste _roh :Max 4))
+  (return _z))'''
+print(zaehle(bp)["Links"])
+schreibe(bp, "Links", CODE, params=(("Text", "string", "out"),), muss=("Zusammen", "LinksPark", "LinksWelt"))
+BT.compile_blueprint(bp)
