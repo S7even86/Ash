@@ -20,7 +20,7 @@ SZENEN = {
 }
 PICK = "/Game/Ash/UI/Lobby/WBP_AshCharacterPick"
 for nm, fn in (("aussehen_full", "FensterFigur"), ("aussehen_face", "FensterGesicht")):
-    arg = "(False,)" if nm.endswith("full") else "(True,)"
+    arg = "()" if nm.endswith("full") else "(True,)"
     SZENEN[nm] = ("E.zu(w); E.main(w).call_method('CharactersAuf'); import time; time.sleep(2); E.seite(w,'WBP_AshCharacters').call_method('HmAussehen'); time.sleep(4)",
                   f"E.seite(w,PICK).call_method({fn!r}, {arg})".replace("PICK", repr(PICK)))
 SZENEN["meldung"] = ("E.zu(w); E.main(w).call_method('WorldsAuf')", "", "E.seite(w,'WBP_AshWorlds').call_method('HmKeinChar')")
