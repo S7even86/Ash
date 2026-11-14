@@ -1,0 +1,50 @@
+{
+ "_info": "Auswahl für die Animations-Sichtungskarten im Anims-Lager (14.11.). Je Karte Reihen; 'nr' = Zeile der Bedarfsliste docs/analysis/2026-11-10-animationen-bestand-bedarf.md; 'muster' = Regex auf den Asset-Pfad (re.search), nur AnimSequence. Höchstens rund 40 Figuren je Karte (S7even: sonst lädt es zu langsam).",
+ "1_springen": {"titel": "Springen, Fallen, Landen", "reihen": [
+  {"nr": 3, "name": "GASP", "muster": "GASP_Animations/Jump/(.*/)?M_Neutral_Jump_(F_Start_(Stand|Run|Cliff)_Lfoot|F_Land_(Stand_Heavy|Run_Light|Roll|Stumble)_Lfoot|Loop_Fall)$"},
+  {"nr": 3, "name": "Free100", "muster": "/Characters/.*/MM_(Jump|Land|Fall_Loop)$"},
+  {"nr": 3, "name": "Survival RPG", "muster": "Survival_RPG_Anim_Set/.*/anim_(Jump|Land|Falling)_\\d+$"},
+  {"nr": 3, "name": "Quaternius", "muster": "QuaterniusUAL/UAL1/UAL1_StandardJump_(Start|Loop|Land)$"}]},
+ "2_ausweichen": {"titel": "Ausweichen, Rollen, Rutschen", "reihen": [
+  {"nr": 8, "name": "Survival RPG", "muster": "Survival_RPG_Anim_Set/.*/anim_(Roll|Flip)_\\d+$"},
+  {"nr": 8, "name": "Essential Sword Shield", "muster": "EssentialSwordShieldAnimationPack/.*/SSH_(Dodge_01_(L|R|FL|BL)|Roll_(F|L|R|BL))_Seq$"},
+  {"nr": 8, "name": "Quaternius", "muster": "QuaterniusUAL/UAL1/UAL1_StandardRoll$"},
+  {"nr": 9, "name": "GASP", "muster": "GASP_Animations/Slide/(.*/)?M_Neutral_Slide_(FootOut|KneesOut)_(Into_Lfoot|Loop|Out_Idle_Stand)$"},
+  {"nr": 9, "name": "Quaternius, UTA", "muster": "(QuaterniusUAL/UAL2/.*Slide_(Start|Loop|Exit)$|UTA/AnimSeq/Traversal_Slide/.*Sitting_(Start|Loop|End)$)"}]},
+ "3_klettern": {"titel": "Klettern, Hochziehen, Kante", "reihen": [
+  {"nr": 4, "name": "GASP", "muster": "GASP_Animations/Traversal/.*/M_Neutral_Traversal_((Mantle|Vault)_1_0_(stand|run)_F_Lfoot|Hurdle_1_0_(stand_F_V2|run_F)_Lfoot|Climb_Start_2_5_(stand|run)_F_Lfoot|Catch_Mantle_med_stand|Catch_Cliff_high_stand)$"},
+  {"nr": 4, "name": "Survival RPG", "muster": "Survival_RPG_Anim_Set/.*/anim_(Hanging|Ledge)_"},
+  {"nr": 4, "name": "RPG Character", "muster": "RPGCharacterAnims/.*/Climbing-Ledge/"},
+  {"nr": 4, "name": "Quaternius", "muster": "QuaterniusUAL/UAL2/.*ClimbUp_1m$"}]},
+ "4_leiter_schwimmen": {"titel": "Leiter, Schwimmen, Tauchen", "reihen": [
+  {"nr": 5, "name": "Survival RPG", "muster": "Survival_RPG_Anim_Set/.*/anim_Ladder_Style_\\d+$"},
+  {"nr": 5, "name": "RPG Character", "muster": "RPGCharacterAnims/.*/Climbing-Ladder/"},
+  {"nr": 5, "name": "UTA", "muster": "UTA/AnimSeq/Traversal_Ladder/.*Climb_"},
+  {"nr": 6, "name": "Survival RPG", "muster": "Survival_RPG_Anim_Set/.*/anim_Swim_\\d+$"},
+  {"nr": 6, "name": "RPG Character", "muster": "RPGCharacterAnims/.*/Swimming/"},
+  {"nr": 6, "name": "Quaternius", "muster": "QuaterniusUAL/UAL1/UAL1_StandardSwim_"}]},
+ "5_benutzen": {"titel": "Benutzen, Aufheben, Ernten, Trinken", "reihen": [
+  {"nr": 10, "name": "Free100", "muster": "ThirdPerson/.*/AS_(PickUpGroundObject|OpenChest|OpenDoor|PickObjectFromShelf|PlaceObjectOnTable|SearchDrawer|PullLever|Inspect|LiftHeavyBox)$"},
+  {"nr": 10, "name": "Free100 Ernten", "muster": "ThirdPerson/.*/AS_(GatherPlants|PickBerries|HarvestGroundItem|HarvestCrop)$"},
+  {"nr": 10, "name": "Resource Gathering, RPG", "muster": "(ResourceGatheringAnimationPack/.*/Pickup(StandingRight|CrouchedGround|CrouchedRight)$|RPGCharacterAnims/.*Unarmed-Pickup_Anim$)"},
+  {"nr": 10, "name": "Quaternius", "muster": "QuaterniusUAL/UAL[12]/.*(StandardInteract|PickUp_Table|Chest_Open|Farm_Harvest)$"},
+  {"nr": 12, "name": "Trinken", "muster": "(ThirdPerson/.*/AS_(Drink|FillContainer|Eat)$|Survival_RPG_Anim_Set/.*/anim_Sit_Drink$|RPGCharacterAnims/.*Relax-Drink1_Anim$|QuaterniusUAL/UAL2/.*Consume$)"}]},
+ "6_arbeiten": {"titel": "Werkbank, Stationen, Bauen, Werkzeuge, Angeln", "reihen": [
+  {"nr": 14, "name": "Free100 Stationen", "muster": "ThirdPerson/.*/AS_(CraftWorkbench|CookStirringPot|CookChoppingFood|AlchemistGrindIngredients|AlchemistMixPotion|MixPotion|SharpenTool|SharpenBlade|RepairTool|HeatingMetal|StartCampfire)$"},
+  {"nr": 15, "name": "Free100 Bauen", "muster": "ThirdPerson/.*/AS_(BuildStructure|BlacksmithHammer)$"},
+  {"nr": 16, "name": "Free100 Holz, Stein, Feld", "muster": "ThirdPerson/.*/AS_(ChopTree|MineRock|MinerSwingingPicaxe|LumberjackSawingWood|DigWithShovel|FarmerUsingHoe|PlantCrop|CarryLogs|CarryHeavySack)$"},
+  {"nr": 16, "name": "Quaternius", "muster": "QuaterniusUAL/UAL2/.*(Fixing_Kneeling|TreeChopping_Loop)$"},
+  {"nr": 19, "name": "Angeln", "muster": "(Survival_RPG_Anim_Set/.*/anim_Fishing_|ThirdPerson/.*/AS_Fisherman)"}]},
+ "7_treffer_tod": {"titel": "Treffer, Taumeln, Tod, Aufstehen", "reihen": [
+  {"nr": 27, "name": "Free100", "muster": "/Characters/.*/MM_HitReact_"},
+  {"nr": 27, "name": "Essential Sword Shield", "muster": "EssentialSwordShieldAnimationPack/.*/SSH_(Hurt_(Light_[FBLR]|Heavy)|Stun_End|Guard_Break_Stun)_Seq$"},
+  {"nr": 27, "name": "Quaternius", "muster": "QuaterniusUAL/UAL[12]/.*(Hit_Chest|Hit_Head|Hit_Knockback)$"},
+  {"nr": 28, "name": "Free100", "muster": "/Characters/.*/MM_Death_"},
+  {"nr": 28, "name": "GASP, Survival RPG", "muster": "(GASP_Animations/Ragdoll/(.*/)?M_ragdoll_(getup_stand_[FB]|getup_crouch_F|poses_OnGround)$|Survival_RPG_Anim_Set/.*/anim_(Get_Up|DeadBody)$)"},
+  {"nr": 28, "name": "Essential, RPG, Quaternius", "muster": "(EssentialSwordShieldAnimationPack/.*/SSH_Die_0[12]_Seq$|RPGCharacterAnims/.*Unarmed-Death1_Anim$|QuaterniusUAL/UAL[12]/.*(Death01|LayToIdle)$)"}]},
+ "8_zustaende_sitzen": {"titel": "Verletzt, müde, kalt, Sitzen, Schlafen", "reihen": [
+  {"nr": 30, "name": "Free100, Survival RPG, GASP", "muster": "(ThirdPerson/.*/AS_(ExhaustedRest|ExhaustedCaster|WarmHands)$|Survival_RPG_Anim_Set/.*/anim_Bleeding$|GASP_Animations/Ragdoll/.*poses_injured$)"},
+  {"nr": 30, "name": "RPG Character", "muster": "RPGCharacterAnims/.*(Unarmed-(Idle|Walk)-Injured|Relax-Walk-Limp2?)_Anim$"},
+  {"nr": 31, "name": "Sitzen", "muster": "(GASP_Animations/Interactions/Bench/.*(idle_loop|into_F_Lfoot|into_L_090_Lfoot|out_to_stand)$|ThirdPerson/.*/AS_SittingOnBench$|Survival_RPG_Anim_Set/.*/anim_CampFire_\\d+$|QuaterniusUAL/UAL1/.*Sitting_(Enter|Idle_Loop|Exit)$)"},
+  {"nr": 31, "name": "RPG Character Liegen, Schlafen", "muster": "RPGCharacterAnims/.*Relax-(Lay[dD]own-(LayDown|Sleep|Getup)|Sit-(Sitdown|Idle|Standup))_Anim$"}]}
+}

@@ -854,6 +854,16 @@ Tabellen enthalten nur noch Daten. Was du im Blueprint änderst, sehen beide Spi
 
 ## 39. Animationen sichten: Karten im Lager (Animations-Kapitel, 11.10.)
 
+- **Neu seit 14.11.: Anims-Lager `J:\Lager\AshLager_Anims`.** Unter `Content/Sichtung` liegen neun kleine Karten `L_Sicht_Anim_…`
+  (höchstens rund 40 Figuren je Karte, damit sie schnell laden): `1_springen`, `2_ausweichen`, `3_klettern`, `4_leiter_schwimmen`,
+  `5_benutzen`, `6_arbeiten`, `7_treffer_tod`, `8_zustaende_sitzen` (Kandidaten je Lücke der Bedarfsliste
+  `docs/analysis/2026-11-10-animationen-bestand-bedarf.md`) und `figuren` (je Paket die mitgelieferten Figuren mit einer Idle-Animation).
+  Öffnen: Lager starten, Doppelklick auf die Karte. Vorne steht ein großes Schild mit dem Kartentitel, jede Reihe ist eine Lücke (Schild links),
+  jede Figur hat ein blaues Schild mit **Nummer** (z. B. `3.07`), Name, Paket, Länge und „umrechnen“, wenn das Skelett nicht der UE5-Manny ist.
+  Die Figuren bewegen sich erst mit **Alt + S** (Simulieren, **Esc** beendet). Fliegen: rechte Maustaste + **W/A/S/D**.
+  Nummern an Claude nennen. Neu bauen: `Tools/lager_anim_sichtung.py <karte>` (Auswahl in `Tools/anim_sichtung_kandidaten.json`),
+  Liste aller Figuren: `J:\Lager\AshLager_Anims\Saved\anim_sichtung.json`. Die alten Karten unten zeigen auf das gelöschte alte Lager.
+
 - Im **Lager** (nicht Ash) liegen unter `Content/Sichtung` fünf Karten: `L_Sichtung_1_GASP`, `_2_Kampf`, `_3_Bewegung`, `_4_Tiere` und
   `_5_Rest` (alles, was nicht auf 1–4 steht: aussortierte Pakete, Schusswaffen, Doppelte, Mischräume, Montagen, kleine Pakete,
   Hilfsdateien – sortiert nach Grund → Paket → Pose; ohne Modell nur Schild).
