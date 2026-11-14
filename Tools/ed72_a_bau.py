@@ -1,0 +1,21 @@
+# ed72 Auftrag 1: UiGroesseE ruft nach dem Setzen von ApplicationScale einen Slate-Gesamt-Invalidate aus (CVar Slate.AllowPerUserHitTesting wiederholt Wert 1).
+exec(open("G:/Game/Tools/ed64_lib.py", encoding="utf-8").read())
+kein_play()
+bc = unreal.load_asset("/Game/Ash/Core/Components/BPC_AshEinstellungen")
+ASHW = "(Class|SAVOptions|GetAshWerte (|BPI_GameInstance_GetLocalSaveObject (Game|GetGameInstance)))"
+CODE = f'''(fn UiGroesseE ()
+  (bind (v f) (Utilities|Map|Find {ASHW} "ui:groesse"))
+  (bind nutzer (* (+ 15 (select f v 5)) 0.05))
+  (bind (vx vy) (Math|Vector2D|BreakVector2D (Viewport|GetViewportSize)))
+  (bind s (Math|Float|Min(Float) (/ vx 1920.0) (/ vy 1080.0)))
+  (bind basis (select (> s 1.0) (/ (+ 1.0 (* 0.3 (- s 1.0))) s) 1.0))
+  (bind ziel (* nutzer basis))
+  (bind dd (- ziel (Variables|Default|GetUiLetzte)))
+  (if (or (> dd 0.001) (< dd -0.001))
+    (Variables|Default|SetUiLetzte ziel)
+    (Development|PrintString (Utilities|String|Append "ED72 UiGroesse ziel " (Utilities|String|ToString(Float) ziel)))
+    (Development|ExecuteConsoleCommand (Utilities|String|Append "Set UserInterfaceSettings ApplicationScale " (Utilities|String|ToString(Float) ziel)) (Game|GetPlayerController 0))
+    (Development|ExecuteConsoleCommand "Slate.AllowPerUserHitTesting 1" (Game|GetPlayerController 0))))'''
+schreibe(bc, "UiGroesseE", CODE, params=(), muss=("UserInterfaceSettings", "GetViewportSize", "Slate.AllowPerUserHitTesting"))
+BT.compile_blueprint(bc)
+print(str(BT.read_graph_dsl(bt_dsl.graphs(bc)["UiGroesseE"]))[-700:])
