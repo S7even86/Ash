@@ -79,6 +79,33 @@ Spalte „Prüfen“: so im Play ansehen (UMPS-Stand, Figur Manny oder MetaHuman
 | 34 | Reiten, Fahrzeug | Passagier-Pose | – | nicht im Slice | – | – |
 | 35 | Schusswaffen, Zombies, Gleiten | rund 45 Dateien | – | **nicht nötig** → Löschfrage am Schluss | – | – |
 
+## Kandidaten aus dem Anims-Lager (14.11.)
+
+Quelle: `J:\Lager\AshLager_Anims` (ersetzt das alte Lager und die Sichtungskarten unter `/Game/Sichtung`), Namensliste `J:\Lager\AshLager_Anims\Saved\anim_namen.json` aus `Tools/lager_anim_bestand.py`. **Nur nach Namen ausgesucht, nichts angesehen.** Ordner wie in der Tabelle der [Asset-Gesamtübersicht](../reference/asset-katalog-j/Asset-Gesamtuebersicht.md#sichtung-in-unreal-anims-lager-13112026). Erste Wahl = Skelett `SK_Mannequin` (UE5-Manny wie UMPS, läuft ohne Umrechnung; MetaHuman über die Laufzeit-Umrechnung). Ausweichen = altes UE4-Skelett oder eigenes Skelett, muss erst umgerechnet werden.
+
+| Nr | Lücke | Erste Wahl (ohne Umrechnung) | Ausweichen (umrechnen) |
+|---|---|---|---|
+| 3 | Springen, Landen | `GASP_Animations/Jump` (145, Absprung und Landung je Tempo); `Characters/Jump`: `MM_Jump`, `MM_Land`, `MM_Fall_Loop`; `Survival_RPG_Anim_Set`: `anim_Jump_01–11`, `anim_Land_01–04`, `anim_Falling_01–05` | Quaternius `Jump_Start/Loop/Land` |
+| 4 | Klettern, Hochziehen, Kante | `GASP_Animations/Traversal` (Mantle 12, Hurdle 20, Vault 6, Climb 12, Catch 28); Survival_RPG `anim_Hanging_*`, `anim_Ledge_*` (an Kante hängen, seitlich hangeln) | UTA (564: Zaun, Wand, Kante, Tür), RPGCharacterAnims `Climbing-Ledge`, Quaternius `ClimbUp_1m` |
+| 5 | Leiter Ein-/Ausstieg | Survival_RPG `anim_Ladder_Style_01–06` | RPGCharacterAnims `Climbing-Ladder` (Ein/Aus oben und unten, 11), UTA `Traversal_Ladder` (`Climb_End_toPlatform`, Herunterrutschen) |
+| 6 | Tauchen, Auftauchen | Survival_RPG `anim_Swim_01–04` | RPGCharacterAnims `Swimming` (`Ascend`, `Descend`, `TreadWater`, 8) |
+| 8 | Ausweichen | Survival_RPG `anim_Roll_01–04`, `anim_Flip_01–05` | EssentialSwordShield Ausweichen (34), RPGCharacterAnims Rollen (64) |
+| 9 | Rutschen | `GASP_Animations/Slide` (40) | UTA Hang-Rutschen 45° (sitzend), Quaternius `Slide_*` |
+| 10 | Benutzen, Aufheben | `ThirdPerson` (Free100): `PickUpGroundObject`, `OpenChest`, `OpenDoor`, `PickObjectFromShelf`, `PlaceObjectOnTable`, `SearchDrawer`, `PullLever`, `Inspect`; Ernten: `GatherPlants`, `PickBerries`, `HarvestGroundItem`, `HarvestCrop` | ResourceGathering `Pickup*` stehend/geduckt, links/rechts (13, kurz); Quaternius `Interact`, `PickUp_Table`, `Chest_Open` |
+| 12 | Trinken, Schöpfen | ThirdPerson `Drink`, `FillContainer` (Flasche füllen); Survival_RPG `anim_Sit_Drink` | RPGCharacterAnims `Relax-Drink1` |
+| 14 | Werkbank, Stationen | ThirdPerson `CraftWorkbench`, `CookStirringPot` (Kochtopf), `CookChoppingFood`, `AlchemistGrindIngredients` + `AlchemistMixPotion` (Alchemie), `SharpenTool`, `RepairTool`, `HeatingMetal`, `StartCampfire`, `WarmHands` | Quaternius `Fixing_Kneeling` |
+| 15 | Bauen (Hammer) | ThirdPerson `BuildStructure`, `BlacksmithHammer` | – |
+| 16, 17 | Holz, Stein (Gegenprobe zu Ash) | ThirdPerson `ChopTree`, `MineRock`, `MinerSwingingPicaxe`, `LumberjackSawingWood`, `DigWithShovel` | Quaternius `TreeChopping_Loop` |
+| 19 | Angeln | Survival_RPG `anim_Fishing_Start/Throw_01/02/Idle/Pick`; ThirdPerson `FishermanCastingLine`, `FishermanPullingLine` | – |
+| 22 | Speer | – | RPGCharacterAnims `2Hand_Spear`, BCD_Anims Speer (eigenes Skelett) |
+| 27 | Spieler-Treffer | `Characters/HitReact` (8: vorn leicht/mittel/schwer, hinten) | EssentialSwordShield `Hurt_Light_F/B/L/R`, `Hurt_Heavy`, `Hurt_Air` (mit Wurzelbewegung); CombatMaster (46) |
+| 28 | Tod, Aufstehen | `Characters/Death` (6: vorn, hinten, links, rechts); `GASP_Animations/Ragdoll` (33); Survival_RPG `anim_Get_Up`, `anim_DeadBody` | RPGCharacterAnims `Death1` je Waffe; Quaternius `Death01`, `LayToIdle` |
+| 29 | Taumeln | – | EssentialSwordShield, RPGCharacterAnims (Namen mit „stagger“/„stun“) |
+| 30 | Verletzt, müde, kalt | müde: ThirdPerson `ExhaustedRest`; kalt: ThirdPerson `WarmHands`; verletzt: Survival_RPG `anim_Bleeding`, GASP `M_ragdoll_poses_injured` | verletzt: RPGCharacterAnims `Idle-Injured`/`Walk-Injured` je Waffe, `Relax-Walk-Limp` (Hinken) |
+| 31 | Sitzen, Schlafen | Sitzen: `GASP_Animations/Interactions/Bench` (Hinsetzen aus 5 Richtungen, Aufstehen zu Stand/Gehen/Laufen), ThirdPerson `SittingOnBench`, Survival_RPG `anim_CampFire_01–06` (Name, vermutlich am Feuer) | Schlafen nur hier: RPGCharacterAnims `Relax-Laydown-LayDown`, `LayDown-Sleep`, `LayDown-Getup`, `Sit-Sitdown/Idle/Standup`; Quaternius `Sitting_Enter/Idle/Exit` |
+
+**Befund:** Die Free100-Sätze (`ThirdPerson`, `Characters`) und `Survival_RPG_Anim_Set` decken fast alle harten Lücken ohne Umrechnung ab. Nur Schlafen, Speer und Taumeln gibt es bloß auf dem UE4-Skelett. Nächster Schritt: eine kleine Sichtungskarte im Anims-Lager mit genau diesen Kandidaten (Nummer und blaues Schild je Figur), dann eine Urteilsseite mit nehmen / vielleicht / nein.
+
 ## Was zuerst
 
 1. **UMPS-Stand im Play ansehen** (Punkte 1–13, 17, 19, 25, 32): reicht für den Anfang alles außer Springen (3) und Benutzen (10).
