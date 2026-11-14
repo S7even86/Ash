@@ -2930,3 +2930,9 @@ Der Knoten darf leer bleiben. Claude verbindet ihn danach.
 **Grundwert:** 100 % sieht bei 1920x1080 aus wie früher; ab größeren Auflösungen wird das UI automatisch etwas kleiner gerechnet (bei 2560x1440 1,1 statt 1,33).
 **Im Editor ändern:** Wert- oder Zeilenliste: `WBP_AshSettings` → Class Defaults → Arrays `DKey`/`DWerte` (Eintrag `ui:groesse`). Rechenweg (Kurve 1080p/1440p): `BPC_AshEinstellungen` → Funktion `UiGroesseE` (Faktor 0.3 = Anteil, den ScaleToFit über 1080p hinaus noch wachsen darf).
 **Nicht ändern:** `UIScaleRule=ScaleToFit` in DefaultEngine.ini (sonst brechen schmale Formate); Werte über 110 % sprengen das Einstellungsfenster bei 1080p.
+
+## 68. Tageszeit: Im Spiel ist es dunkel, wie bekomme ich wieder Tag? (13.11.)
+- **Ursache:** Der Spielstand speichert die Uhrzeit und stellt sie beim Laden wieder ein. Auf der Testkarte `L_AshTests` läuft die Uhr nicht weiter (am Himmel ist „Animate Time of Day“ aus, ein Wettermanager liegt dort nicht). Wer abends gespeichert hat, lädt immer wieder Abend.
+- **Für eine neue Welt:** Outliner → `Ultra_Dynamic_Sky` → Details → „Time of Day“ (0 bis 2400, 1200 ist Mittag) → Karte speichern.
+- **Für einen bestehenden Spielstand:** Play starten, Spielstand laden, dann am Himmel der Play-Welt „Time of Day“ auf 1200 setzen (per Python `set_editor_property("Time of Day", 1200.0)` an `Ultra_Dynamic_Sky_C`, bei zwei Spielern in jeder Play-Welt) und im Spiel speichern.
+- **Karten mit Wettermanager:** Dort führt `BP_WeatherManager` die Uhr, Variable „Current Time“ (0 bis 2400), Schalter „Animate Day/Night Cycle“.
