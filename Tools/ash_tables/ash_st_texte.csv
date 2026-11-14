@@ -2677,3 +2677,5 @@ pause.main_lost,Last saved {0} – progress since then is lost.,Zuletzt gesicher
 save.only_bed,Save only in a bed or in the village,Speichern nur im Bett oder im Dorf
 save.health,Health,Leben
 set.tab_display,Display,Anzeige
+src:UI scale,UI scale,UI-Größe
+"src:Size of menus, HUD and text. Takes effect after Apply.","Size of menus, HUD and text. Takes effect after Apply.","Größe von Menüs, HUD und Schrift. Wirkt nach Übernehmen."

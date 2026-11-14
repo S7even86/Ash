@@ -2914,3 +2914,9 @@ Warum: Im Spiel (nicht im Lager) kommt das Aussehen eines Gasts sonst nicht beim
 4. Compile, dann Strg+S. Kommt die Speicher-Abfrage, nur `AC_AshFigur` anhaken.
 
 Der Knoten darf leer bleiben. Claude verbindet ihn danach.
+
+## 67. UI-Größe einstellen (14.11., ed69)
+**Im Spiel:** Pause (Esc) → Einstellungen → Reiter Anzeige → Zeile „UI-Größe“ (EN: „UI scale“) → Pfeile links/rechts, 75 bis 110 % in 5er-Schritten, Standard 100 % → Übernehmen. Gespeichert; beim Spielstart wird der Wert angewendet. Offene Fenster ziehen erst beim nächsten Öffnen nach.
+**Grundwert:** 100 % sieht bei 1920x1080 aus wie früher; ab größeren Auflösungen wird das UI automatisch etwas kleiner gerechnet (bei 2560x1440 1,1 statt 1,33).
+**Im Editor ändern:** Wert- oder Zeilenliste: `WBP_AshSettings` → Class Defaults → Arrays `DKey`/`DWerte` (Eintrag `ui:groesse`). Rechenweg (Kurve 1080p/1440p): `BPC_AshEinstellungen` → Funktion `UiGroesseE` (Faktor 0.3 = Anteil, den ScaleToFit über 1080p hinaus noch wachsen darf).
+**Nicht ändern:** `UIScaleRule=ScaleToFit` in DefaultEngine.ini (sonst brechen schmale Formate); Werte über 110 % sprengen das Einstellungsfenster bei 1080p.
