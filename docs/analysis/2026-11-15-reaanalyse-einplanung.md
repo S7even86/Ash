@@ -82,10 +82,32 @@ Grundlage: [Ablesung](2026-11-15-enshrouded-im-spiel-abgelesen.md) (Fähigkeitsb
 | 51 | **Grafikmenü mit Live-Bild** (Menü links, Spiel rechts) | U4b Menüs | Lohnt eine Nachbesserung? |
 | 52 | **Erfahrung auch aus Abbauen** (in Enshrouded „Bergbau-Erfahrung“) | S4 | Ash hat entschieden: Berufe geben keine Spieler-Erfahrung. Nur als Regler in Nr. 36 vormerken |
 
+## Aus der Voxel-Bau-Analyse (15.11.)
+
+Grundlage: `G:\ReaAnalyse\ENSHROUDED_VOXEL_BAU_ANALYSE.md` (Enshrouded-Build 1287369; Belege sind Namen aus der EXE und Log-Zeilen, kein Spielbild). Ash baut mit UMPS-Bauteilen statt Voxeln (Entscheidung 0011). Übernommen werden daher nur Regeln und Abläufe, nicht die Technik.
+
+### Direkt einbauen
+
+| Nr | Idee | Kapitel | So |
+|---|---|---|---|
+| 53 | **Bauen mit Ergebnis und Grund**: jeder Bauversuch gibt Ok oder einen Grund zurück (keine Bauzone, Sperrzone, Material fehlt, nicht angebunden, Grenze erreicht); der Grund steht kurz an der Vorschau | Bauen (Kapitel 6 Nachbesserung) | ein Enum wie die Ergebnis-Codes von `UnlockSkill` (Plan Aufgabe 5); ein Prüfweg auf dem Server statt Prüfungen an mehreren Stellen |
+| 54 | **Sperrzonen** um Siegel, Ruinen und Quest-Orte; Bauzone und Sperrzonen beim Bauen sichtbar | Bauen, S5 Siegel, S6 Ruine | ergänzt die Fahne zum Bauen: Volumen-Actor `Ash_Sperrzone`, die Fahnen-Prüfung fragt ihn mit ab |
+| 55 | **Vorschau in drei Farben**: gültig, ungültig, Mitspieler baut hier | Bauen, Koop | dritte Farbe nur im Koop; hängt an Nr. 53 |
+| 56 | **Grenzen je Basis** (Bauteile, Lichter, Stationen) mit Anzeige „x / y“ im Bau-Fenster | Bauen, Leistung | Zahlen erst nach einer Messung mit `/perf-profile` festlegen; schützt Bildrate und Koop |
+
+### Genauer ansehen
+
+| Nr | Idee | Kapitel | Frage |
+|---|---|---|---|
+| 57 | **Anbindung**: ein Bauteil muss an Bestehendes oder den Boden anschließen, freie Inseln werden abgelehnt | Bauen | Was prüft UMPS heute schon beim Einrasten? Nur ergänzen, was fehlt |
+| 58 | **Gebäude als Bauplan speichern und setzen** | Tiefe: Baupläne und gelernte Rezepte | Will Ash das im Slice? Hängt an Nr. 11 (Baupläne reisen mit dem Charakter) |
+| 59 | **Gelände formen** mit festen Formen (Scheibe, Zylinder, 45°-Rampe), Abtragen, Auffüllen und Ebnen, mit einem Vorrat je Werkzeug | Bauen, Welt (ergänzt Nr. 45) | Unreal-Landschaften lassen sich im Spiel nicht formen; nur mit einem Voxel-Plugin. Lohnt das den Aufwand? |
+| 60 | **Bau-Kamera in der Basis** (frei fliegend oder von oben) | Bauen | Passt zu Ash mit Ich-Sicht und wenig UI? |
+
 ## Schon gebaut (13.11., nichts mehr zu tun)
 
 Die Spielstand- und Menü-Ideen aus Enshrouded hat der Planer-Chat am 13.11. umgesetzt (STAND, „Enshrouded-Punkte“): Kopf-Datei je Welt und Charakter für schnelle Listen, Speicher-Sperre beim Beenden, sicheres Speichern über einen Neben-Slot, Meldung bei falscher Spielversion, Höchstzahl 10 Welten und 5 Charaktere, Sichtbarkeit je Welt, Startbild vor dem Hauptmenü. Dazu aus dem Speicher-Umbau: Charakter getrennt von der Welt, 10 Sicherungen im Wechsel.
 
 ## Nicht übernommen
 
-Enshrouded-Inhalte (Namen, Zahlen, Klassen), Zahlen je Eigenschafts-Stufe (nicht sauber lesbar), Punktebaum mit Zurücknehmen, Impact-Bytecode und alle Datei- und Archivformate, Prüfsumme im Spielstand (S7even 10.11. dagegen), Crimson-Desert-Formel und Technikteil.
+Enshrouded-Inhalte (Namen, Zahlen, Klassen), Zahlen je Eigenschafts-Stufe (nicht sauber lesbar), Punktebaum mit Zurücknehmen, Impact-Bytecode und alle Datei- und Archivformate, Prüfsumme im Spielstand (S7even 10.11. dagegen), Crimson-Desert-Zahlen und Technikteil (die Rechenregel „Quellen zusammenzählen, Grenzen erst beim Lesen“ ist seit 15.11. übernommen, siehe [Prüfung](2026-11-15-crimson-desert-stat-modell-pruefung.md) und `Tools/ash_tables/ash_vorteile_rechner.py`). Aus der Voxel-Bau-Analyse: Voxel-Welt, eigene Mesher, SDF-Renderer, Chunk-Speicher und der Nachbauplan in sieben Phasen (über 20 Wochen); Unreal und UMPS decken das ab.
