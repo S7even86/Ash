@@ -2,6 +2,8 @@
 
 Auftrag S7even 10.11. (0:30): Erst die Animationen prüfen, die UMPS mitbringt. Dafür eine Liste: was haben wir, was brauchen wir, je Handlung (Springen, Ducken, Benutzen, Trinken, Werkbank …). Ohne Editor gelesen aus `H:\ASH\Content\Ash\Shared\BaseAssets\Animations` (Dateinamen und Klassen) und `G:\Game\Ash\Content\Ash\Characters\Animations` (Ash-eigene, noch nicht in H:\ASH). Gehört zur [Bewegungs-Sichtung](2026-11-09-bewegung-metahuman-vergleich.md).
 
+**Handtest-Seite** mit Urteil je Punkt (UMPS reicht / Ash-Satz / Fehlt / Später, Sammlung `anim_bedarf`): <https://claude.ai/artifact/1ZthZ17MaaTD5SQDZ767gc> · Datei [`tests/seiten/2026-11-10-animationen-handtest.html`](../tests/seiten/2026-11-10-animationen-handtest.html).
+
 ## Bestand
 
 **UMPS in H:\ASH (Spielfigur `ThirdPersonCharacter`, `ABP_Human`, Skelett UE5-Manny):** 195 Sequenzen, 58 Montagen, 13 Blendspaces in drei Ordnern. `UE5_Manny` (171 Dateien) ist die Spielfigur, `UE4_Manny` (69) sind Doppel für Gegner und Zombies, `Metahuman/Face` (26) sind Gesichts-Clips für Dialoge. Für uns zählt nur `UE5_Manny`.

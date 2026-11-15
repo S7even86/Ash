@@ -170,6 +170,13 @@ Die Schulen folgen dem Slice-Entwurf (Elementar, Heil/Schutz, Natur). Die Zauber
 5. Erwachen und Mana: S5 sieht Erwachen und Heilung schon im Slice vor, S7even will Mana erst ab der Spielmitte. Vorläufig: Der Bereich Weben öffnet beim Erwachen, egal wann es in der Geschichte liegt. Ob das Erwachen im Slice bleibt oder in die Spielmitte rückt, entscheidet S7even.
 6. Neu ordnen: einmal kostenlos beim Erwachen, sonst nur über einen seltenen Gegenstand (vorläufig)?
 
+## Entschieden (S7even 15.11.)
+
+- Ein Fähigkeitspunkt je Spielerstufe.
+- Höchststufe im Slice: 15.
+- Sechs Berufe: Holzfäller, Bergmann, Jäger, Zimmermann, Schneider, Schmied.
+- Berufs-Handlungen geben nur Berufs-Erfahrung, keine Erfahrung für die Spielerstufe (die kommt aus Quests und Töten).
+
 ## Aus STAND übernommen (15.11.2026)
 
 - 15.11. nachts, S4 nach Zusammenfassung von S7even (Berufe durch Tun; Quests und Töten geben Erfahrung für die Spielerstufe; jede Stufe gibt Fähigkeitspunkte wie bei Enshrouded; Vorbereitung ohne Editor): UMPS-Gesamtstufe = Spielerstufe, UMPS-Baum = Fähigkeitsbaum mit drei Bereichen (Nahkampf, Fernkampf, Durchhalten) und einem gemeinsamen Punkte-Topf. (1) Ein Punkt je Stufe (vorläufig) oder zwei? (2) Höchststufe im Slice 15 (vorläufig)? (3) Sechs Berufe (Holzfäller, Bergmann, Jäger, Zimmermann, Schneider, Schmied; vorläufig) oder nur die drei Herstell-Berufe vom 08.10.? (4) Berufs-Handlungen geben keine normale Erfahrung (vorläufig, Vorlage 08.10.)? [Entwurf](superpowers/specs/2026-11-15-fertigkeiten-mischmodell-design.md) [Chat: local_122dd5e7-5183-4dc6-ac07-bdb7fe00aba2]

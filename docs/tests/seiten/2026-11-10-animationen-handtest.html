@@ -1,0 +1,367 @@
+<title>Animationen Handtest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap">
+<style>
+:root{--bg:#f3eee6;--fg:#231c16;--mute:#6c5f55;--card:#fffaf3;--line:#dbcfbe;--gold:#86661c;--gold-bg:#efe2c2;--gruen:#2f6b3a;--blau:#2f5b8a;--rot:#9a3b2e;--grau:#6c6c6c;--chip:#e8dfcf}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#16120e;--fg:#eee5d7;--mute:#a39789;--card:#201a15;--line:#3a3029;--gold:#d3ae57;--gold-bg:#3a2f17;--gruen:#6fbf7a;--blau:#7fa9d8;--rot:#e07a69;--grau:#9a9a9a;--chip:#2c2520;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16120e;--fg:#eee5d7;--mute:#a39789;--card:#201a15;--line:#3a3029;--gold:#d3ae57;--gold-bg:#3a2f17;--gruen:#6fbf7a;--blau:#7fa9d8;--rot:#e07a69;--grau:#9a9a9a;--chip:#2c2520;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 Georgia,serif;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:980px;margin:0 auto}
+h1{font-family:Cinzel,Georgia,serif;font-size:clamp(26px,4vw,36px);margin:0 0 4px;text-wrap:balance}
+h2{font-family:Cinzel,Georgia,serif;font-size:21px;margin:36px 0 10px;border-bottom:2px solid var(--gold);padding-bottom:4px}
+h3{margin:0;font-size:17px;flex:1;min-width:0}
+.eyebrow,.status{font:12px/1.4 system-ui,sans-serif;color:var(--mute)}.eyebrow{letter-spacing:.06em;text-transform:uppercase}
+.lead{color:var(--mute);max-width:68ch}
+.zaehler{display:flex;gap:14px;flex-wrap:wrap;font-family:system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin-top:12px}
+.zaehler b{color:var(--gold)}
+.karten{display:grid;gap:12px}
+.karte{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:12px 14px}
+.karte.hart{border-left-color:var(--rot)}
+.karte.u-umps{border-color:var(--gruen)}.karte.u-ash{border-color:var(--blau)}.karte.u-fehlt{border-color:var(--rot)}.karte.u-spaeter{opacity:.7}
+.kopf{display:flex;gap:10px;align-items:center}
+.nr{font:700 13px system-ui,sans-serif;background:var(--chip);border-radius:6px;padding:2px 8px}
+.marke{font:600 11px system-ui,sans-serif;color:var(--rot);border:1px solid var(--rot);border-radius:999px;padding:1px 8px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:8px 0;font-size:14px}
+dt{color:var(--mute);font:12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding-top:3px}dd{margin:0;overflow-wrap:anywhere}
+code{font:12px ui-monospace,monospace;background:var(--chip);padding:1px 4px;border-radius:4px}
+.sogeht{margin:6px 0;padding:6px 10px;background:var(--gold-bg);border-radius:8px;font-size:14px}
+.knopfe{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+button{font:600 14px system-ui,sans-serif;padding:7px 13px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
+button:hover{background:var(--gold-bg)}button.leise{font-weight:500;font-size:13px;padding:5px 11px}
+button.aktiv[data-u="umps"]{background:var(--gruen);border-color:var(--gruen);color:#fff}
+button.aktiv[data-u="ash"]{background:var(--blau);border-color:var(--blau);color:#fff}
+button.aktiv[data-u="fehlt"]{background:var(--rot);border-color:var(--rot);color:#fff}
+button.aktiv[data-u="spaeter"]{background:var(--grau);border-color:var(--grau);color:#fff}
+textarea{width:100%;box-sizing:border-box;font:14px Georgia,serif;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+footer{margin-top:36px;color:var(--mute);font-size:13px}
+</style>
+<main>
+<div class="eyebrow">Ash · H:\ASH · Animationen · 10.11.2026</div>
+<h1>Animationen Handtest</h1>
+<p class="lead">35 Handlungen der Spielfigur. Erst im Play ansehen, was UMPS heute abspielt, dann je Punkt urteilen: <strong>UMPS reicht</strong>, <strong>Ash-Satz nehmen</strong> (Schwert, Faust, Bogen, Werkzeug aus dem alten Ash), <strong>Fehlt, ersetzen</strong> (Quelle steht dabei) oder <strong>Später</strong>. Rot markiert: Lücken, für die UMPS heute nichts hat. Start: H:\ASH, Testkarte <code>L_AshTests_V2</code>, Play als Listen Server; MetaHuman oder Manny, je nachdem was u3 gerade zeigt.</p>
+<div class="zaehler"><span>UMPS reicht <b id="z-umps">0</b></span><span>Ash-Satz <b id="z-ash">0</b></span><span>Fehlt <b id="z-fehlt">0</b></span><span>Später <b id="z-spaeter">0</b></span><span>Offen <b id="z-offen">35</b></span><span class="status" id="speicherstand">Speicher: verbinde …</span></div>
+<section><h2>Bewegung</h2><div class="karten"><article class="karte" id="p-1">
+  <div class="kopf"><span class="nr">1</span><h3>Stehen, Gehen, Laufen, Sprinten</h3></div>
+  <dl><dt>UMPS hat</dt><dd>ja, Blendspaces 8 Richtungen</dd><dt>Ash hat</dt><dd>– (GASP nur in alt-Ash)</dd>
+  <dt>Fehlt</dt><dd>Starts, Stopps, Drehungen, Lehnen, Atmen im Stand</dd><dt>Quelle</dt><dd>GASP (Grundart)</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Testkarte Lauffeld: anlaufen, stoppen, 180° drehen</p>
+  <div class="knopfe"><button type="button" data-k="1" data-u="umps">UMPS reicht</button><button type="button" data-k="1" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="1" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="1" data-u="spaeter">Später</button><span class="status" id="st-1"></span></div>
+  <textarea id="n-1" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="1">Notiz speichern</button></div>
+</article><article class="karte" id="p-2">
+  <div class="kopf"><span class="nr">2</span><h3>Ducken, Schleichen</h3></div>
+  <dl><dt>UMPS hat</dt><dd>ja, Idle + 8 Richtungen</dd><dt>Ash hat</dt><dd>Werkzeug geduckt (Axt, Spitzhacke, Messer, Häuten)</dd>
+  <dt>Fehlt</dt><dd>Übergang Stehen→Ducken nur als Exit</dd><dt>Quelle</dt><dd>GASP 478</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Ducken an, laufen, aufstehen</p>
+  <div class="knopfe"><button type="button" data-k="2" data-u="umps">UMPS reicht</button><button type="button" data-k="2" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="2" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="2" data-u="spaeter">Später</button><span class="status" id="st-2"></span></div>
+  <textarea id="n-2" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="2">Notiz speichern</button></div>
+</article><article class="karte hart" id="p-3">
+  <div class="kopf"><span class="nr">3</span><h3>Springen, Fallen, Landen</h3><span class="marke">Lücke</span></div>
+  <dl><dt>UMPS hat</dt><dd>nur Fall-Loop</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd><strong>Absprung, Landung, harte Landung, Landerolle</strong></dd><dt>Quelle</dt><dd>GASP</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> von Kiste, Mauer, Klippe springen</p>
+  <div class="knopfe"><button type="button" data-k="3" data-u="umps">UMPS reicht</button><button type="button" data-k="3" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="3" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="3" data-u="spaeter">Später</button><span class="status" id="st-3"></span></div>
+  <textarea id="n-3" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="3">Notiz speichern</button></div>
+</article><article class="karte" id="p-4">
+  <div class="kopf"><span class="nr">4</span><h3>Klettern, Hochziehen (Mantle)</h3></div>
+  <dl><dt>UMPS hat</dt><dd>1 m, 2 m Mantle-Bauteil</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd>freies Hängen, Kanten, Vault/Hurdle</dd><dt>Quelle</dt><dd>GASP Traversal, AAMS Klettern</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> an Hausteil 1 m und 2 m hochziehen</p>
+  <div class="knopfe"><button type="button" data-k="4" data-u="umps">UMPS reicht</button><button type="button" data-k="4" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="4" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="4" data-u="spaeter">Später</button><span class="status" id="st-4"></span></div>
+  <textarea id="n-4" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="4">Notiz speichern</button></div>
+</article><article class="karte" id="p-5">
+  <div class="kopf"><span class="nr">5</span><h3>Leiter</h3></div>
+  <dl><dt>UMPS hat</dt><dd>ja (hoch, runter, Blendspace)</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd>Ein- und Ausstieg oben</dd><dt>Quelle</dt><dd>AAMS 14</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> UMPS-Leiter auf Testkarte</p>
+  <div class="knopfe"><button type="button" data-k="5" data-u="umps">UMPS reicht</button><button type="button" data-k="5" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="5" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="5" data-u="spaeter">Später</button><span class="status" id="st-5"></span></div>
+  <textarea id="n-5" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="5">Notiz speichern</button></div>
+</article><article class="karte" id="p-6">
+  <div class="kopf"><span class="nr">6</span><h3>Schwimmen, Tauchen</h3></div>
+  <dl><dt>UMPS hat</dt><dd>ja, auch Ich-Sicht</dd><dt>Ash hat</dt><dd>Easy Swim (Lager, nur Clips)</dd>
+  <dt>Fehlt</dt><dd>Tauchen, Auftauchen, Ufer-Ausstieg</dd><dt>Quelle</dt><dd>AAMS 21 oder Easy Swim</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Testkarte Wasserbecken</p>
+  <div class="knopfe"><button type="button" data-k="6" data-u="umps">UMPS reicht</button><button type="button" data-k="6" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="6" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="6" data-u="spaeter">Später</button><span class="status" id="st-6"></span></div>
+  <textarea id="n-6" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="6">Notiz speichern</button></div>
+</article><article class="karte" id="p-7">
+  <div class="kopf"><span class="nr">7</span><h3>Liegen</h3></div>
+  <dl><dt>UMPS hat</dt><dd>ja</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd>Übergänge</dd><dt>Quelle</dt><dd>– (reicht)</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Liegen-Taste</p>
+  <div class="knopfe"><button type="button" data-k="7" data-u="umps">UMPS reicht</button><button type="button" data-k="7" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="7" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="7" data-u="spaeter">Später</button><span class="status" id="st-7"></span></div>
+  <textarea id="n-7" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="7">Notiz speichern</button></div>
+</article><article class="karte" id="p-8">
+  <div class="kopf"><span class="nr">8</span><h3>Rollen, Ausweichen</h3></div>
+  <dl><dt>UMPS hat</dt><dd>1 Rolle</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd>Richtungs-Ausweichen, Sprung zur Seite</dd><dt>Quelle</dt><dd>AAMS 8, ACF 14</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> rollen vorwärts/seitwärts</p>
+  <div class="knopfe"><button type="button" data-k="8" data-u="umps">UMPS reicht</button><button type="button" data-k="8" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="8" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="8" data-u="spaeter">Später</button><span class="status" id="st-8"></span></div>
+  <textarea id="n-8" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="8">Notiz speichern</button></div>
+</article><article class="karte" id="p-9">
+  <div class="kopf"><span class="nr">9</span><h3>Rutschen, Gleiten</h3></div>
+  <dl><dt>UMPS hat</dt><dd>Pose + Gleit-Loop</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd>Rutsch-Clips; Gleiten nicht im Slice</dd><dt>Quelle</dt><dd>GASP 40</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Hang hinunter</p>
+  <div class="knopfe"><button type="button" data-k="9" data-u="umps">UMPS reicht</button><button type="button" data-k="9" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="9" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="9" data-u="spaeter">Später</button><span class="status" id="st-9"></span></div>
+  <textarea id="n-9" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="9">Notiz speichern</button></div>
+</article></div></section><section><h2>Benutzen und Überleben</h2><div class="karten"><article class="karte hart" id="p-10">
+  <div class="kopf"><span class="nr">10</span><h3>Benutzen, Aufheben, Tür, Kiste, Pflanze ernten</h3><span class="marke">Lücke</span></div>
+  <dl><dt>UMPS hat</dt><dd><strong>keine</strong> (UMPS spielt nichts ab)</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd><strong>Bücken/Greifen, Türgriff, Kiste öffnen, Pflücken</strong></dd><dt>Quelle</dt><dd>GASP Interaktionen (40), Lager</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Kiste, Tür, Beere, Pilz</p>
+  <div class="knopfe"><button type="button" data-k="10" data-u="umps">UMPS reicht</button><button type="button" data-k="10" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="10" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="10" data-u="spaeter">Später</button><span class="status" id="st-10"></span></div>
+  <textarea id="n-10" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="10">Notiz speichern</button></div>
+</article><article class="karte" id="p-11">
+  <div class="kopf"><span class="nr">11</span><h3>Essen</h3></div>
+  <dl><dt>UMPS hat</dt><dd>ja (<code>AM_Eating</code>)</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd>Sitzen beim Essen nicht nötig</dd><dt>Quelle</dt><dd>– (reicht)</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Essen aus Schnellleiste</p>
+  <div class="knopfe"><button type="button" data-k="11" data-u="umps">UMPS reicht</button><button type="button" data-k="11" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="11" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="11" data-u="spaeter">Später</button><span class="status" id="st-11"></span></div>
+  <textarea id="n-11" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="11">Notiz speichern</button></div>
+</article><article class="karte hart" id="p-12">
+  <div class="kopf"><span class="nr">12</span><h3>Trinken (Flasche, Fluss)</h3><span class="marke">Lücke</span></div>
+  <dl><dt>UMPS hat</dt><dd><strong>nein</strong>, nur Essen</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd><strong>Trinken aus Flasche, Schöpfen am Wasser</strong></dd><dt>Quelle</dt><dd>Lager / Quaternius, sonst Eating als Behelf</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Feldflasche, am Ufer</p>
+  <div class="knopfe"><button type="button" data-k="12" data-u="umps">UMPS reicht</button><button type="button" data-k="12" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="12" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="12" data-u="spaeter">Später</button><span class="status" id="st-12"></span></div>
+  <textarea id="n-12" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="12">Notiz speichern</button></div>
+</article><article class="karte" id="p-13">
+  <div class="kopf"><span class="nr">13</span><h3>Heilen, Verbinden</h3></div>
+  <dl><dt>UMPS hat</dt><dd>ja (<code>AM_Healing</code>)</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd>–</dd><dt>Quelle</dt><dd>–</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Verband</p>
+  <div class="knopfe"><button type="button" data-k="13" data-u="umps">UMPS reicht</button><button type="button" data-k="13" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="13" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="13" data-u="spaeter">Später</button><span class="status" id="st-13"></span></div>
+  <textarea id="n-13" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="13">Notiz speichern</button></div>
+</article><article class="karte hart" id="p-14">
+  <div class="kopf"><span class="nr">14</span><h3>Werkbank, Herstellen (an Station)</h3><span class="marke">Lücke</span></div>
+  <dl><dt>UMPS hat</dt><dd><strong>keine</strong> (nur Fenster)</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd>Hämmern/Werkeln-Loop an Werkbank, Schneiderbank, Alchemie, Kochtopf</dd><dt>Quelle</dt><dd>Lager (Quaternius CC0 hat Werkeln), GASP Smart Objects</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> an jeder Station Herstellen starten</p>
+  <div class="knopfe"><button type="button" data-k="14" data-u="umps">UMPS reicht</button><button type="button" data-k="14" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="14" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="14" data-u="spaeter">Später</button><span class="status" id="st-14"></span></div>
+  <textarea id="n-14" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="14">Notiz speichern</button></div>
+</article><article class="karte" id="p-15">
+  <div class="kopf"><span class="nr">15</span><h3>Bauen (Hammer)</h3></div>
+  <dl><dt>UMPS hat</dt><dd>nur Pose</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd>Hammer-Schlag beim Setzen und Reparieren</dd><dt>Quelle</dt><dd>UMPS-Pickaxe als Behelf, Lager</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Bauteil setzen, reparieren</p>
+  <div class="knopfe"><button type="button" data-k="15" data-u="umps">UMPS reicht</button><button type="button" data-k="15" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="15" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="15" data-u="spaeter">Später</button><span class="status" id="st-15"></span></div>
+  <textarea id="n-15" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="15">Notiz speichern</button></div>
+</article><article class="karte" id="p-16">
+  <div class="kopf"><span class="nr">16</span><h3>Holz hacken (Axt)</h3></div>
+  <dl><dt>UMPS hat</dt><dd>nein (Axt-Halter nutzt Spitzhacke?)</dd><dt>Ash hat</dt><dd>ja, 5 Clips + Hold</dd>
+  <dt>Fehlt</dt><dd>Prüfen, welche Montage <code>DA_HoldableAnimSettings_MeleeAxe</code> spielt</dd><dt>Quelle</dt><dd>Ash Werkzeug-Satz</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Baum fällen</p>
+  <div class="knopfe"><button type="button" data-k="16" data-u="umps">UMPS reicht</button><button type="button" data-k="16" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="16" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="16" data-u="spaeter">Später</button><span class="status" id="st-16"></span></div>
+  <textarea id="n-16" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="16">Notiz speichern</button></div>
+</article><article class="karte" id="p-17">
+  <div class="kopf"><span class="nr">17</span><h3>Stein, Erz (Spitzhacke)</h3></div>
+  <dl><dt>UMPS hat</dt><dd>ja, leicht + schwer</dd><dt>Ash hat</dt><dd>ja, 5 Clips</dd>
+  <dt>Fehlt</dt><dd>–</dd><dt>Quelle</dt><dd>Ash oder UMPS, Gefühl entscheidet</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Stein abbauen</p>
+  <div class="knopfe"><button type="button" data-k="17" data-u="umps">UMPS reicht</button><button type="button" data-k="17" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="17" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="17" data-u="spaeter">Später</button><span class="status" id="st-17"></span></div>
+  <textarea id="n-17" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="17">Notiz speichern</button></div>
+</article><article class="karte" id="p-18">
+  <div class="kopf"><span class="nr">18</span><h3>Messer, Häuten</h3></div>
+  <dl><dt>UMPS hat</dt><dd>Messer-Angriff 2</dd><dt>Ash hat</dt><dd>Stab, geduckt, Häuten 2</dd>
+  <dt>Fehlt</dt><dd>–</dd><dt>Quelle</dt><dd>Ash</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Tier häuten</p>
+  <div class="knopfe"><button type="button" data-k="18" data-u="umps">UMPS reicht</button><button type="button" data-k="18" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="18" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="18" data-u="spaeter">Später</button><span class="status" id="st-18"></span></div>
+  <textarea id="n-18" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="18">Notiz speichern</button></div>
+</article><article class="karte" id="p-19">
+  <div class="kopf"><span class="nr">19</span><h3>Angeln</h3></div>
+  <dl><dt>UMPS hat</dt><dd>Idle, Bewegung</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd>Wurf, Anbiss, Einholen</dd><dt>Quelle</dt><dd>Lager</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Angel am Teich</p>
+  <div class="knopfe"><button type="button" data-k="19" data-u="umps">UMPS reicht</button><button type="button" data-k="19" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="19" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="19" data-u="spaeter">Später</button><span class="status" id="st-19"></span></div>
+  <textarea id="n-19" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="19">Notiz speichern</button></div>
+</article></div></section><section><h2>Kampf</h2><div class="karten"><article class="karte" id="p-20">
+  <div class="kopf"><span class="nr">20</span><h3>Schwert: Angriffe, Kombos, schwer, Aufladen</h3></div>
+  <dl><dt>UMPS hat</dt><dd>5 Angriffe + schwer, Pose</dd><dt>Ash hat</dt><dd>125 (Kombos, Bewegung, Treffer)</dd>
+  <dt>Fehlt</dt><dd>–</dd><dt>Quelle</dt><dd><strong>Ash</strong> (Kombo-System)</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Schwert-Kombo an Puppe</p>
+  <div class="knopfe"><button type="button" data-k="20" data-u="umps">UMPS reicht</button><button type="button" data-k="20" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="20" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="20" data-u="spaeter">Später</button><span class="status" id="st-20"></span></div>
+  <textarea id="n-20" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="20">Notiz speichern</button></div>
+</article><article class="karte" id="p-21">
+  <div class="kopf"><span class="nr">21</span><h3>Faust</h3></div>
+  <dl><dt>UMPS hat</dt><dd>2 Schläge + Idle</dd><dt>Ash hat</dt><dd>56 (Kombos, Block, Konter)</dd>
+  <dt>Fehlt</dt><dd>–</dd><dt>Quelle</dt><dd><strong>Ash</strong></dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Faustkampf</p>
+  <div class="knopfe"><button type="button" data-k="21" data-u="umps">UMPS reicht</button><button type="button" data-k="21" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="21" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="21" data-u="spaeter">Später</button><span class="status" id="st-21"></span></div>
+  <textarea id="n-21" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="21">Notiz speichern</button></div>
+</article><article class="karte" id="p-22">
+  <div class="kopf"><span class="nr">22</span><h3>Speer</h3></div>
+  <dl><dt>UMPS hat</dt><dd>1 Angriff, Wurf-Zielen, Pose</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd>Kombos</dd><dt>Quelle</dt><dd>ACF-Clips</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Speer stechen, werfen</p>
+  <div class="knopfe"><button type="button" data-k="22" data-u="umps">UMPS reicht</button><button type="button" data-k="22" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="22" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="22" data-u="spaeter">Später</button><span class="status" id="st-22"></span></div>
+  <textarea id="n-22" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="22">Notiz speichern</button></div>
+</article><article class="karte" id="p-23">
+  <div class="kopf"><span class="nr">23</span><h3>Block, Parade</h3></div>
+  <dl><dt>UMPS hat</dt><dd>1 Block (Schwert/Schild)</dd><dt>Ash hat</dt><dd>Faust-Block</dd>
+  <dt>Fehlt</dt><dd>Schild nicht im Slice</dd><dt>Quelle</dt><dd>–</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Block halten</p>
+  <div class="knopfe"><button type="button" data-k="23" data-u="umps">UMPS reicht</button><button type="button" data-k="23" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="23" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="23" data-u="spaeter">Später</button><span class="status" id="st-23"></span></div>
+  <textarea id="n-23" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="23">Notiz speichern</button></div>
+</article><article class="karte" id="p-24">
+  <div class="kopf"><span class="nr">24</span><h3>Bogen</h3></div>
+  <dl><dt>UMPS hat</dt><dd>Stance, Reload, Posen</dd><dt>Ash hat</dt><dd>285 (Archer, Essential Bow, Bogen)</dd>
+  <dt>Fehlt</dt><dd>–</dd><dt>Quelle</dt><dd><strong>Ash</strong> (Essential Bow)</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Bogen spannen, schießen</p>
+  <div class="knopfe"><button type="button" data-k="24" data-u="umps">UMPS reicht</button><button type="button" data-k="24" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="24" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="24" data-u="spaeter">Später</button><span class="status" id="st-24"></span></div>
+  <textarea id="n-24" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="24">Notiz speichern</button></div>
+</article><article class="karte" id="p-25">
+  <div class="kopf"><span class="nr">25</span><h3>Wurf (Stein, Fackel)</h3></div>
+  <dl><dt>UMPS hat</dt><dd>ja</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd>–</dd><dt>Quelle</dt><dd>–</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Stein werfen</p>
+  <div class="knopfe"><button type="button" data-k="25" data-u="umps">UMPS reicht</button><button type="button" data-k="25" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="25" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="25" data-u="spaeter">Später</button><span class="status" id="st-25"></span></div>
+  <textarea id="n-25" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="25">Notiz speichern</button></div>
+</article><article class="karte" id="p-26">
+  <div class="kopf"><span class="nr">26</span><h3>Bewaffnet gehen/laufen (Waffe in Hand)</h3></div>
+  <dl><dt>UMPS hat</dt><dd>nur Posen auf Oberkörper</dd><dt>Ash hat</dt><dd>Schwert 16, Faust 16, Bogen</dd>
+  <dt>Fehlt</dt><dd>–</dd><dt>Quelle</dt><dd>Ash als Oberkörper-Schicht</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> mit Schwert laufen</p>
+  <div class="knopfe"><button type="button" data-k="26" data-u="umps">UMPS reicht</button><button type="button" data-k="26" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="26" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="26" data-u="spaeter">Später</button><span class="status" id="st-26"></span></div>
+  <textarea id="n-26" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="26">Notiz speichern</button></div>
+</article><article class="karte hart" id="p-27">
+  <div class="kopf"><span class="nr">27</span><h3>Treffer bekommen (Spieler)</h3><span class="marke">Lücke</span></div>
+  <dl><dt>UMPS hat</dt><dd><strong>nein</strong></dd><dt>Ash hat</dt><dd>nur Gegner (Jess)</dd>
+  <dt>Fehlt</dt><dd><strong>Spieler-Treffer vorn/hinten/seitlich</strong></dd><dt>Quelle</dt><dd>ACF, AGLS, Lager</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> von Wolf getroffen</p>
+  <div class="knopfe"><button type="button" data-k="27" data-u="umps">UMPS reicht</button><button type="button" data-k="27" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="27" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="27" data-u="spaeter">Später</button><span class="status" id="st-27"></span></div>
+  <textarea id="n-27" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="27">Notiz speichern</button></div>
+</article><article class="karte hart" id="p-28">
+  <div class="kopf"><span class="nr">28</span><h3>Tod, Aufstehen</h3><span class="marke">Lücke</span></div>
+  <dl><dt>UMPS hat</dt><dd><strong>nein</strong> (Ragdoll?)</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd><strong>Sterben, Wiedererwachen am Grab (Paket 7e)</strong></dd><dt>Quelle</dt><dd>GASP Ragdoll 57, Lager</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> sterben, laden</p>
+  <div class="knopfe"><button type="button" data-k="28" data-u="umps">UMPS reicht</button><button type="button" data-k="28" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="28" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="28" data-u="spaeter">Später</button><span class="status" id="st-28"></span></div>
+  <textarea id="n-28" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="28">Notiz speichern</button></div>
+</article><article class="karte" id="p-29">
+  <div class="kopf"><span class="nr">29</span><h3>Betäubt, Taumeln</h3></div>
+  <dl><dt>UMPS hat</dt><dd>nein</dd><dt>Ash hat</dt><dd>Gegner-Betäubung 3</dd>
+  <dt>Fehlt</dt><dd>Spieler-Taumeln</dd><dt>Quelle</dt><dd>ACF, AGLS</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> –</p>
+  <div class="knopfe"><button type="button" data-k="29" data-u="umps">UMPS reicht</button><button type="button" data-k="29" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="29" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="29" data-u="spaeter">Später</button><span class="status" id="st-29"></span></div>
+  <textarea id="n-29" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="29">Notiz speichern</button></div>
+</article></div></section><section><h2>Zustände, Ruhe, Sonstiges</h2><div class="karten"><article class="karte hart" id="p-30">
+  <div class="kopf"><span class="nr">30</span><h3>Zustandsposen verletzt, müde, kalt</h3><span class="marke">Lücke</span></div>
+  <dl><dt>UMPS hat</dt><dd><strong>nein</strong></dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd><strong>alle drei</strong></dd><dt>Quelle</dt><dd>AGLS verletzt 14; müde/kalt Lager oder selbst</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Kälte-Mechanik, Nacht</p>
+  <div class="knopfe"><button type="button" data-k="30" data-u="umps">UMPS reicht</button><button type="button" data-k="30" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="30" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="30" data-u="spaeter">Später</button><span class="status" id="st-30"></span></div>
+  <textarea id="n-30" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="30">Notiz speichern</button></div>
+</article><article class="karte hart" id="p-31">
+  <div class="kopf"><span class="nr">31</span><h3>Sitzen, Schlafen (Schlafrolle, Bett)</h3><span class="marke">Lücke</span></div>
+  <dl><dt>UMPS hat</dt><dd>nein</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd><strong>Hinsetzen, Hinlegen, Aufstehen</strong></dd><dt>Quelle</dt><dd>GASP Smart Objects, Lager</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Schlafrolle, Bett</p>
+  <div class="knopfe"><button type="button" data-k="31" data-u="umps">UMPS reicht</button><button type="button" data-k="31" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="31" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="31" data-u="spaeter">Später</button><span class="status" id="st-31"></span></div>
+  <textarea id="n-31" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="31">Notiz speichern</button></div>
+</article><article class="karte" id="p-32">
+  <div class="kopf"><span class="nr">32</span><h3>Gesten, Ergeben, Dialog</h3></div>
+  <dl><dt>UMPS hat</dt><dd>ja (Winken, Daumen, Ergeben, Dialog, Gesicht)</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd>–</dd><dt>Quelle</dt><dd>–</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Emote-Rad, Händler-Gespräch</p>
+  <div class="knopfe"><button type="button" data-k="32" data-u="umps">UMPS reicht</button><button type="button" data-k="32" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="32" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="32" data-u="spaeter">Später</button><span class="status" id="st-32"></span></div>
+  <textarea id="n-32" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="32">Notiz speichern</button></div>
+</article><article class="karte" id="p-33">
+  <div class="kopf"><span class="nr">33</span><h3>Ich-Sicht-Fassungen</h3></div>
+  <dl><dt>UMPS hat</dt><dd>Schwimmen, Gesten, Unarmed, Schusswaffen</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd>Ich-Sicht für Werkzeuge und Nahkampf (UMPS nutzt Arme-Modell)</dd><dt>Quelle</dt><dd>Entscheidung u4 (UMPS-Ich-Sicht bleibt vorerst)</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> Ich-Sicht an, hacken</p>
+  <div class="knopfe"><button type="button" data-k="33" data-u="umps">UMPS reicht</button><button type="button" data-k="33" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="33" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="33" data-u="spaeter">Später</button><span class="status" id="st-33"></span></div>
+  <textarea id="n-33" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="33">Notiz speichern</button></div>
+</article><article class="karte" id="p-34">
+  <div class="kopf"><span class="nr">34</span><h3>Reiten, Fahrzeug</h3></div>
+  <dl><dt>UMPS hat</dt><dd>Passagier-Pose</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd>nicht im Slice</dd><dt>Quelle</dt><dd>–</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> –</p>
+  <div class="knopfe"><button type="button" data-k="34" data-u="umps">UMPS reicht</button><button type="button" data-k="34" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="34" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="34" data-u="spaeter">Später</button><span class="status" id="st-34"></span></div>
+  <textarea id="n-34" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="34">Notiz speichern</button></div>
+</article><article class="karte hart" id="p-35">
+  <div class="kopf"><span class="nr">35</span><h3>Schusswaffen, Zombies, Gleiten</h3><span class="marke">Lücke</span></div>
+  <dl><dt>UMPS hat</dt><dd>rund 45 Dateien</dd><dt>Ash hat</dt><dd>–</dd>
+  <dt>Fehlt</dt><dd><strong>nicht nötig</strong> → Löschfrage am Schluss</dd><dt>Quelle</dt><dd>–</dd></dl>
+  <p class="sogeht"><strong>So geht's:</strong> –</p>
+  <div class="knopfe"><button type="button" data-k="35" data-u="umps">UMPS reicht</button><button type="button" data-k="35" data-u="ash">Ash-Satz nehmen</button><button type="button" data-k="35" data-u="fehlt">Fehlt, ersetzen</button><button type="button" data-k="35" data-u="spaeter">Später</button><span class="status" id="st-35"></span></div>
+  <textarea id="n-35" rows="2" placeholder="Notiz: was sieht falsch aus, welcher Clip …"></textarea>
+  <div class="knopfe"><button type="button" class="leise" data-notiz="35">Notiz speichern</button></div>
+</article></div></section>
+<footer>Grundlage: <code>docs/analysis/2026-11-10-animationen-bestand-bedarf.md</code> (UMPS-Bestand in H:\ASH, Ash-Bestand in G:\Game). Urteile in der Sammlung <code>anim_bedarf</code>.</footer>
+</main>
+<script>
+const SAMMLUNG = "anim_bedarf", URT = ["umps","ash","fehlt","spaeter"];
+const zustand = {}; let db = null;
+function jetzt(){ return new Date().toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"}); }
+function lokalLesen(){ try{ const t = localStorage.getItem(SAMMLUNG); if(t) Object.assign(zustand, JSON.parse(t)); }catch(e){} }
+function lokalSchreiben(){ try{ localStorage.setItem(SAMMLUNG, JSON.stringify(zustand)); }catch(e){} }
+function zeige(){
+  const z = {umps:0,ash:0,fehlt:0,spaeter:0};
+  document.querySelectorAll(".karte").forEach(k => {
+    const id = k.id.slice(2), d = zustand[id] || {};
+    k.querySelectorAll("button[data-u]").forEach(b => b.classList.toggle("aktiv", d.urteil === b.dataset.u));
+    URT.forEach(u => k.classList.toggle("u-"+u, d.urteil === u));
+    if (d.urteil in z) z[d.urteil]++;
+    const ta = document.getElementById("n-"+id);
+    if (document.activeElement !== ta && typeof d.notiz === "string") ta.value = d.notiz;
+    document.getElementById("st-"+id).textContent = d.zeit ? "gespeichert "+d.zeit : "";
+  });
+  const n = document.querySelectorAll(".karte").length;
+  URT.forEach(u => document.getElementById("z-"+u).textContent = z[u]);
+  document.getElementById("z-offen").textContent = n - URT.reduce((a,u)=>a+z[u],0);
+}
+async function speichere(id, urteil){
+  const alt = zustand[id] || {};
+  const neu = { punkt:+id, urteil: urteil === undefined ? (alt.urteil||null) : urteil, notiz: document.getElementById("n-"+id).value, zeit: jetzt() };
+  zustand[id] = neu; zeige();
+  const st = document.getElementById("st-"+id); st.textContent = "speichert …";
+  if (db){ try{ await db.doc(SAMMLUNG+"/"+id).set(neu); }catch(e){ st.textContent = "nicht gespeichert ("+(e.code||"Fehler")+")"; zustand[id] = alt; zeige(); return; } }
+  else lokalSchreiben();
+  st.textContent = "gespeichert "+neu.zeit;
+}
+document.querySelectorAll("button[data-u]").forEach(b => b.addEventListener("click", () => speichere(b.dataset.k, b.dataset.u)));
+document.querySelectorAll("button[data-notiz]").forEach(b => b.addEventListener("click", () => speichere(b.dataset.notiz)));
+lokalLesen(); zeige();
+const sp = document.getElementById("speicherstand");
+const timer = setTimeout(() => { if (!db) sp.textContent = "Speicher: nur in diesem Browser"; }, 10000);
+(window.claude && window.claude.use ? window.claude.use("db") : Promise.resolve(null)).then(d => {
+  clearTimeout(timer);
+  if (!d){ sp.textContent = "Speicher: nur in diesem Browser (nicht angemeldet)"; return; }
+  db = d; sp.textContent = "Speicher: verbunden";
+  db.collection(SAMMLUNG).onSnapshot(s => { s.docs.forEach(doc => { if (doc.exists) zustand[doc.id] = doc.data(); }); zeige(); }, e => { sp.textContent = "Speicher: Fehler "+e.code; });
+}).catch(() => { sp.textContent = "Speicher: nur in diesem Browser"; });
+</script>
