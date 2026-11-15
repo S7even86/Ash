@@ -1,0 +1,16 @@
+# pt8 Aufgabe 3: Warteschlangen-Kasten in W_Crafting hoch genug fuer die 76er-Kacheln (Kasten war 15 % Hoehe, Kopfzeile + Mindesthoehe 60 liessen keinen Platz, Kacheln wurden abgeschnitten)
+exec(open("G:/Game/Tools/ed64_lib.py", encoding="utf-8").read())
+kein_play()
+P = "/Game/Ash/UI/W_Crafting"
+bp = unreal.load_asset(P)
+box = w_(P, "AshCQueueBox"); sl = box.slot
+ld = sl.get_editor_property("layout_data")
+print("vorher", ld.anchors)
+ld.anchors = unreal.Anchors(minimum=unreal.Vector2D(0.2825, 0.668), maximum=unreal.Vector2D(0.7175, 0.878))
+sl.set_editor_property("layout_data", ld)
+w_(P, "AshCQueueBox_V").slot.set_editor_property("padding", unreal.Margin(22, 10, 22, 8))
+w_(P, "AshCQueueHead").slot.set_editor_property("padding", unreal.Margin(0, 0, 0, 4))
+sb = w_(P, "SizeBox_2"); sb.slot.set_editor_property("padding", unreal.Margin(0, 4, 0, 0)); sb.set_editor_property("min_desired_height", 0.0)
+print("nachher", box.slot.get_editor_property("layout_data").anchors)
+BT.compile_blueprint(bp)
+print(unreal.EditorAssetLibrary.save_asset(P, only_if_is_dirty=False))

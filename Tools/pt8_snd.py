@@ -1,0 +1,10 @@
+import unreal
+a=unreal.load_asset("/Game/Ash/Audio/UI/SFX_AshUI_Open")
+s=a.get_editor_property("concurrency_overrides")
+s.set_editor_property("max_count",1)
+s.set_editor_property("resolution_rule",unreal.MaxConcurrentResolutionRule.PREVENT_NEW)
+s.set_editor_property("retrigger_time",0.3)
+a.set_editor_property("concurrency_overrides",s)
+a.set_editor_property("override_concurrency",True)
+print(a.get_editor_property("override_concurrency"), a.get_editor_property("concurrency_overrides").get_editor_property("max_count"))
+print(unreal.EditorAssetLibrary.save_asset("/Game/Ash/Audio/UI/SFX_AshUI_Open",only_if_is_dirty=False))

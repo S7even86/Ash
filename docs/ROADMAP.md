@@ -37,7 +37,7 @@ Begründungen, Abhängigkeiten, Aufwand: [Entwurf Roadmap spielbar](superpowers/
 
 | Kapitel | Stand | Unterlagen |
 |---|---|---|
-| U4b Menüs | gebaut (09.11.), nach Profi-Prüfung nachgebessert (14.11., ed64–ed75, 52/52); Handtest: 9 Punkte für S7even, 13 für zwei Rechner | [Bericht](analysis/2026-11-08-u4b-bericht.md), [Übergabe 14.11.](analysis/2026-11-14-uebergabe-tests-offen.md) |
+| U4b Menüs | gebaut (09.11.), nach Profi-Prüfung nachgebessert (14.11., ed64–ed75, 52/52), Tests abgearbeitet und Fehler behoben (15.11., pt4–pt8); Handtest: 11 Punkte für S7even, 17 für zwei Rechner | [Bericht](analysis/2026-11-08-u4b-bericht.md), [Übergabe 14.11.](analysis/2026-11-14-uebergabe-tests-offen.md), [Tests 15.11.](analysis/2026-11-15-pruefung-tests-menue-figur.md) |
 | U5 Figur (MetaHuman) | läuft seit 09.11.; Überwacher-Chat am 11.11. beendet. Abgenommen: Ich-Sicht, Creator-Kern, Aussehen speichern/laden. Offen: übrige Kleidung, Koop-Haare, Mängelliste, Handtest | [Abschluss](analysis/2026-11-11-u5-ueberwacher-abschluss.md), [Plan](superpowers/plans/2026-11-05-u5-figur.md) |
 | Speicher-Umbau und Hauptmenü | Charakter und Welt getrennt speichern: Aufgaben 1 bis 9 und Texte gebaut (11.11.), offen: Fehler im Normalspiel (Spieler lädt nicht), Einschalten, Handtest. Hauptmenü „nach Absicht“: Band, Worlds, New World, Backups, Join Co-op gebaut (11.11.), offen: Characters, Lager, Editor-Platz, Anschluss an den Speicher ([Plan Hauptmenü](superpowers/plans/2026-11-10-hauptmenue-umbau.md), [Plan Anschluss](superpowers/plans/2026-11-11-menue-speicher-anschluss.md)) | [Entwurf](superpowers/specs/2026-11-10-charakter-welt-trennung-design.md), [Plan](superpowers/plans/2026-11-10-speicher-umbau.md) |
 
