@@ -35,6 +35,53 @@ Stand 15.11.2026. Grundlage: [Analyse](2026-11-14-reaanalyse-enshrouded-crimson-
 | 18 | **Gewicht und Traglast** | Tiefe nach M1 | UMPS hat `Update Weight`; prüfen, ob es greift und ob Ash Traglast will |
 | 19 | **Effekt-Bausteine** (182 Knotenarten aus Enshrouded) | bei Nr. 7 | nur als Prüfliste: Fehlt Ash ein Ereignis oder ein Filter? |
 
+## Aus der Ablesung im Spiel (15.11.)
+
+Grundlage: [Ablesung](2026-11-15-enshrouded-im-spiel-abgelesen.md) (Fähigkeitsbaum, Attribut-Blatt, Tutorial, Tagebuch, Karte, Schwierigkeit, Einstellungen). Auftrag S7even 15.11.: alles einplanen, was wir übernehmen können. Übernommen werden Regeln, Abläufe und Zahlen als Startwerte, nie Namen, Texte oder Symbole. Wo ein Punkt eine ältere Nummer ergänzt, steht sie dabei.
+
+### Direkt einbauen
+
+| Nr | Idee | Kapitel | So |
+|---|---|---|---|
+| 20 | **Werte aus dem Spiel statt aus den Daten** für den Fähigkeitsbaum | S4 | Plan-Aufgabe 3 nimmt Abschnitt 1 der Ablesung; Datenwerte nur, wo nichts abgelesen ist |
+| 21 | **Attribut-Blatt als Vorlage der Attributliste**: Grundlagen / Schaden / Schutz; Schaden je Waffenart, Schadensart und Element; Schutz als Rüstung (Zahl) und Widerstand (%) getrennt | S4 Plan-Aufgabe 2, Schaden an einer Stelle | Spalten in `ash_attribute.csv`; Charakter-Fenster bekommt „Alle Werte“ mit drei Reitern |
+| 22 | **Startwerte des Spielers**: Krit-Chance 5 %, Krit-Schaden +150 %, Schleichangriff +900 %, Hinrichtung +500 %, Regenerationspause 0,5 s, Wiederbeleben 6 s mit 10 % Leben | Schaden an einer Stelle (ergänzt Nr. 8, 14, 16) | erste Werte in `ash_schaden.csv`, Bereich `spieler`; danach `/balance-check` |
+| 23 | **Fähigkeitspunkte auch aus der Welt**: ein Punkt an jedem reparierten Siegel für alle Spieler in der Nähe, jeder Spieler nur einmal je Siegel | S5 Siegel (hängt an S4) | Liste der erhaltenen Siegel-IDs in der Charakter-Datei; koopfest, nicht farmbar |
+| 24 | **Erfahrungs-Maßstab**: erste Hauptquest = genau eine Stufe, Stufe 2 bei 1000 Erfahrung | S4, S7 Questkette | Startwert der Erfahrungskurve; Quest-Erfahrung in der Quest-Tabelle |
+| 25 | **Sammel-Sets**: Gegenstände eines Gebiets bilden Sets, ein volles Set gibt Erfahrung, manche schalten Rezepte frei; Unbekanntes zeigt Hinweise | S7 Journal (Erfahrung über S4) | Set-Tabelle `ash_sets.csv`; passt zur Sinn-Regel |
+| 26 | **Journal getrennt** in Weltfortschritt (Quests, Siegel, Bewohner, Basen, Werkstätten) und persönliches Wissen (Geschichten, Sets, Tutorial) | S7 Journal (ergänzt Nr. 11) | Welt-Teil aus dem Welt-Spielstand, persönlicher Teil aus der Charakter-Datei |
+| 27 | **Quest-Fenster**: verfolgte Quest oben, Haupt/Neben/Abgeschlossen, Belohnung (Gegenstand + Erfahrung), Ziel, Ort, „Auf Karte zeigen“, Schalter „wichtige Quests automatisch verfolgen“; Weltquests einmal je Welt | S7 | Aufbau übernehmen, Ash-Stil |
+| 28 | **Rezept zeigt die Quelle** jeder fehlenden Zutat („Bandit, Waldtal“) und lässt sich anpinnen | Tiefe: Baupläne und Rezepte; Nachbesserung Herstellen-Fenster | Spalte `Fundort` je Rohstoff; Anpinnen zeigt den Bedarf im HUD; passt zur Sinn-Regel |
+| 29 | **Tiere zähmen**: passender Futterköder, schleichend nähern, werfen, beim Fressen näher, streicheln, nach mehreren Malen tragen; Zuhause braucht Schlafplatz, Futter, Schutz; zwei glückliche Tiere und ein freier Platz ergeben Nachwuchs; ein Rückschlag kostet einen Teil des Fortschritts | Welt: Ställe; P1.3 Tierhaltung | ergänzt „Stall und Gehege“ (Anlocken, Trog); Vertrauen als Wert je Tier |
+| 30 | **Bewohner glücklich** mit Nahrung und geschütztem Bett (Dach und Wände) | P1.2 Kleine Siedlung | Bett-Prüfung (Dach, Wandanteil) einmal bauen, für Tiere aus Nr. 29 mitnutzen |
+| 31 | **Kälte als Vorrat**: Frostresistenz wird in Kälte abgezogen, Essen, warme Kleidung und Feuer füllen sie, bei 0 Unterkühlung mit Lebensverlust | S2 Zustände | ein Wert statt Sofortschaden; Kleidung trägt `Frostschutz` |
+| 32 | **Ausgeruht mit Bedingungen**: keine Gefahr, Wärme, Schutz (Dach), Komfort; die Dauer lädt beim Sitzen oder Schlafen | S2 Zustände (ergänzt Nr. 10) | Status-Fenster zeigt die vier Bedingungen als Häkchen |
+| 33 | **Nahrungsplätze**: drei Essens-Buffs gleichzeitig, Wirkung je Kategorie (Fleisch, Gemüse, Früchte) | S2 Zustände, Tiefe Kochen | Kategorie-Spalte in der Essens-Tabelle |
+| 34 | **Kletterflächen markiert**: nur bestimmte Wände sind kletterbar, Klettern kostet Ausdauer, bei 0 fällt man | S3 Klettern (ergänzt Nr. 9) | Kletter-Tag an Flächen statt „alles kletterbar“ |
+| 35 | **Status-Fenster**: Ausgeruht mit Bedingungen, Buffs, Nahrungsplätze, aktueller Zustand („Schutz“) | S2 Zustände, Charakter-Fenster | eigener Reiter im Charakter-Fenster |
+| 36 | **Welt-Regeln je Spielstand**: Voreinstellung (leicht bis hart) plus Einzelwerte, nur vor Sitzungsstart änderbar, Erklärfeld je Wert. Reiter Gegner (Schaden, Leben, Boss, Angriffsfrequenz, Menge, friedlich), Spieler (Leben, Ausdauer, **Erfahrung je Quelle**), Überleben (Hunger an/aus, Verhungern, Tag- und Nachtlänge, Beuteverlust beim Tod, Haltbarkeit, Wetter, Zähmungs-Rückschlag), Ressourcen (Wachstum, Herstellungstempo, Beutemenge, Abbauschaden) | P1.10 Schwierigkeitsgrade | Werte in der Welt-Kopfdatei; „Bearbeiten“ in der Weltliste |
+| 37 | **Karte**: Nebel, Legende „Menschen & Orte“, Marker-Filter, Zähler (Siegel, Bewohner), Wegpunkt setzen und finden, Schnellreise zum letzten Siegel | P1.9 Reisen und Karte (ergänzt Nr. 11) | Aufbau übernehmen |
+| 38 | **Aussichtspunkte**: Hinaufklettern deckt wichtige Orte auf der Karte auf und macht den Punkt zum Schnellreiseziel | P1.9, S3 Klettern | eigener Ort-Typ; belohnt Klettern |
+| 39 | **Einstellungen**: Stärke des Bildschirmschüttelns, Schadenszahlen an/aus (Ash: Standard aus), Helm verstecken, Textgröße, Spinnen verstecken, Stimme und Text getrennt einstellbar | U4b Menüs, Nachtrag | Zeilen in den Reitern Spiel und Barrierefreiheit; Schütteln wirkt auf den Kamerastoß aus „Taumeln“ |
+
+### Genauer ansehen
+
+| Nr | Idee | Kapitel | Offene Frage |
+|---|---|---|---|
+| 40 | **Attribute im Baum** (+1 Stärke usw.) und Fähigkeiten, die mit Attributen wachsen (Leben = 3 × Stärke) | S4 | Will Ash Attribute zusätzlich zu den Knoten? Bisher nicht im Entwurf |
+| 41 | **Knoten kosten 1–5 Punkte** statt immer 1 (Anzeige „0 / X“, vermutet) | S4 | erst mit einer Figur mit Punkten klären; Ash hat 1 Punkt je Rang entschieden |
+| 42 | **Betäubungsbalken und Überwältigen**: Treffer auf Blockende und Paraden füllen ihn, voll = Hinrichtung möglich | Kämpfen: Block und Parade, Hinrichtung | Passt zu „wuchtig wie Crimson Desert“; ersetzt oder ergänzt er die bisherige Hinrichtungs-Bedingung? |
+| 43 | **Fokus für Waffen-Spezialangriffe** (aufgebaut durch Treffer, eigene Taste) | Kämpfen: Feinschliff der Waffen | Will Ash Spezialangriffe je Waffe? |
+| 44 | **Tod**: alles außer der Aktionsleiste fällt in den Grabstein, Grab auf der Karte | Tod/Grab (gebaut) | Wie macht es Ash heute? Abgleich mit „Beuteverlust beim Tod“ in Nr. 36 |
+| 45 | **Gelände setzt sich außerhalb der Basis zurück** | Bauen, Welt | Hat Ash Gelände-Änderungen? Sonst gilt es nur fürs Nachwachsen |
+| 46 | **Haltbarkeit und Reparatur an der Werkbank**, Fähigkeiten geben Haltbarkeit zurück | Schaden an einer Stelle (Haltbarkeit) | Reparatur-Ort und -Kosten |
+| 47 | **Gießkanne**: Wachstumsstadium zeigen und begrenzen, passender Boden, Wasserbedarf | P1.3 Anbau | Anbau kommt erst nach den Jahreszeiten |
+| 48 | **Angeln** mit Ausdauer-Kampf gegen den Fisch | eigenes Werkzeug-Kapitel (Skill neue-waffe-werkzeug) | Will Ash Angeln im Slice? |
+| 49 | **Dietriche** für verschlossene Türen und Truhen | S6 Ruine | Schlösser in der Ruine? |
+| 50 | **Sitzungsarten** Offline / Freunde / Öffentlich mit Rolle beim Beitreten (Vollmitglied, Teilnehmer, Rechte) | Koop-Menü (U4b) | Hat die Lobby Rollen und Rechte? Abgleich |
+| 51 | **Grafikmenü mit Live-Bild** (Menü links, Spiel rechts) | U4b Menüs | Lohnt eine Nachbesserung? |
+| 52 | **Erfahrung auch aus Abbauen** (in Enshrouded „Bergbau-Erfahrung“) | S4 | Ash hat entschieden: Berufe geben keine Spieler-Erfahrung. Nur als Regler in Nr. 36 vormerken |
+
 ## Schon gebaut (13.11., nichts mehr zu tun)
 
 Die Spielstand- und Menü-Ideen aus Enshrouded hat der Planer-Chat am 13.11. umgesetzt (STAND, „Enshrouded-Punkte“): Kopf-Datei je Welt und Charakter für schnelle Listen, Speicher-Sperre beim Beenden, sicheres Speichern über einen Neben-Slot, Meldung bei falscher Spielversion, Höchstzahl 10 Welten und 5 Charaktere, Sichtbarkeit je Welt, Startbild vor dem Hauptmenü. Dazu aus dem Speicher-Umbau: Charakter getrennt von der Welt, 10 Sicherungen im Wechsel.
