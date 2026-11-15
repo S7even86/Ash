@@ -66,7 +66,6 @@ Altes Ash (`G:\Game`, ESRPG-Gerüst) bleibt bis M2 der Rückfall, dort wird nich
 Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage hier ein: Datum, Chat, Frage, gewählter Weg (CLAUDE.md „Nachtbetrieb“). Morgens beantwortet S7even die Fragen auf der [Morgen-Seite](https://claude.ai/artifact/SU93kG7wec45xoyLthXAgH), dann kommen sie mit Antwort ins [Archiv](archiv/fragen-antworten.md). Erledigte Meldungen und Nachträge der Nächte vom 09. bis 11.11. stehen im [Archiv](archiv/stand-fertig.md) unter „Aus STAND übernommen (11.11.2026, Straffung)“.
 
 **Allgemein**
-- 15.11. nachts, Fähigkeitsbaum S4 (genauer Vorschlag, vier Bereiche: Nahkampf, Fernkampf, Durchhalten, dazu Weben/Mana ab dem Erwachen): (a) S5 sieht Erwachen und Heilung schon im Slice vor, du willst Mana erst ab der Spielmitte. Vorläufig: Weben öffnet beim Erwachen, egal wann es liegt. Bleibt das Erwachen im Slice oder rückt es in die Spielmitte? (b) Neu ordnen einmal kostenlos beim Erwachen, sonst nur per seltenem Gegenstand (vorläufig ja)? Dazu weiter offen: Punkte je Stufe (1), Höchststufe Slice (15), sechs Berufe, keine normale Erfahrung durch Berufe. [Entwurf §4](superpowers/specs/2026-11-15-fertigkeiten-mischmodell-design.md) [Chat: local_122dd5e7-5183-4dc6-ac07-bdb7fe00aba2]
 - 13.11. abends, Lager-Chat: Neue Sichtungskarten für das Anims-Lager (6752 Animationen)? Gewählt: vorerst nicht bauen (große Karten, nachts Absturzgefahr). Bitte im Environment-Lager BlackSmith, FirstAidMedKit und OldBed ansehen (Texturen per Skript, nicht im Editor geprüft). [Chat: local_d16a6059-6397-43d7-9ceb-73c0f40aa115]
 
 **U5 Figur (Nacht 09./10.11., Überwacher U5), je mit vorläufigem Weg**
@@ -75,6 +74,7 @@ Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage 
 
 
 ## Fertig (kurz, neueste oben)
+- **S4 Fähigkeitsbaum für den Slice entschieden (15.11., ohne Editor):** Werte (Enshrouded-Endwert auf Ash-Ränge verteilt, +15 %-Grenze nur Allgemein), Henker bei Klinge, Fallensteller gesperrt sichtbar, Gefährte wirkt auch allein, Erwachen am Slice-Ende (Weben Tier I), 17 Punkte (Stufe + Boss + Erwachen), Neu ordnen einmal beim Erwachen. Plan nach Nachfrage-Antwort berichtigt (Kennungen nicht zuordenbar). Nächster Schritt: Plan Aufgaben 2–3 (Attributliste, Fähigkeiten-Tabelle). [Entwurf](superpowers/specs/2026-11-15-fertigkeiten-mischmodell-design.md) [Plan](superpowers/plans/2026-11-15-enshrouded-daten-uebernehmen.md) [Vorschau](https://claude.ai/artifact/Gyc9wmKBPTmkVB9hqx5af1)
 - **Alte Punkte geprüft (15.11., Projekt aktualisieren):** Aufträge Fragerunde 13.11., Fehler aus dem Test 13.11., fünf Einträge vom 10.11. (Lobby-Creator, Einzelspieler-Start, Kopf/Hals, Ich-Sicht-Schatten, Speichern) und drei alte Nachtfragen mit Beleg erledigt. [Einzelheiten](archiv/stand-fertig.md).
 - **Steinpilz mit eigenem Modell (15.11.):** `SM_AshPilz_Porcini_v1` statt Hallimasch, H:\ASH 6ac0769. [Bericht U4b](analysis/2026-11-08-u4b-bericht.md)
 - **Ensure „OriginMax“ und Matrix.h weg (15.11.):** DDC neu gebaut (H:\ASH e79757e), drei Play-Läufe am 15.11. ohne Ensure. [Bericht](analysis/2026-11-15-pruefung-tests-menue-figur.md)

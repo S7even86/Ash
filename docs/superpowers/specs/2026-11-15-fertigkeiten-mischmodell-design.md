@@ -1,6 +1,6 @@
 # Berufe durch Tun, Spielerstufe mit Fähigkeitspunkten (Entwurf)
 
-Stand: 15.11.2026, nachts, ohne Editor. Status: Richtung entschieden (S7even 15.11.: „so in etwa bauen wir das“, gern noch etwas mehr), Einzelheiten und Zahlen bleiben vorläufig; nichts gebaut. Bezug: Roadmap S4, Entscheidung 0002 (alter ESRPG-Weg, durch UMPS überholt), alte Berufe aus der ESRPG-Zeit (`archiv/vor-umps/proposals/2026-10-08-interface-fassung2/berufe.md`), Analyse `G:\ReaAnalyse\analyse.md` (Enshrouded-Fertigkeiten).
+Stand: 15.11.2026, nachts, ohne Editor. Status: **für den Slice entschieden** (S7even 15.11.: Richtung „so in etwa bauen wir das“; Nachmittag: Werte, Nahkampf, Fernkampf, Allgemein, Weben, Punkte und Neu-Ordnen, siehe „Entschieden“). Nichts gebaut; die Fähigkeiten-Tabelle (Plan Aufgabe 3) kann angelegt werden. Bezug: Roadmap S4, Entscheidung 0002 (alter ESRPG-Weg, durch UMPS überholt), alte Berufe aus der ESRPG-Zeit (`archiv/vor-umps/proposals/2026-10-08-interface-fassung2/berufe.md`), Analyse `G:\ReaAnalyse\analyse.md` (Enshrouded-Fertigkeiten).
 
 ## Ziel
 
@@ -82,7 +82,7 @@ Technisch ist das kein Umbau: `UnlockSkill` und `CanBeSkillUnlocked?` bekommen d
 **Regeln für den Baum:**
 - **Drei Ränge (Tiers) je Bereich**, freigeschaltet über die Spielerstufe: Tier I ab Stufe 1, Tier II ab Stufe 5, Tier III ab Stufe 10. Dazu braucht jeder Knoten seinen Vorgänger. UMPS führt je Zeile eine „Stufe“; vor dem Bau prüfen, ob sie die nötige Spielerstufe ist.
 - **Kosten 1 Punkt je Rang.** Die meisten Knoten haben einen Rang, Zahlen-Knoten bis zu drei.
-- **Werte:** Zahlen-Knoten +5 % je Rang (höchstens +15 %). Spürbare Knoten ändern, *wie* man spielt.
+- **Werte (S7even 15.11.):** Knoten mit Enshrouded-Vorbild (Zuordnung im [Plan](../plans/2026-11-15-enshrouded-daten-uebernehmen.md)) nehmen den **höchsten Prozentwert** des Enshrouded-Knotens als Endwert und verteilen ihn auf die Ash-Ränge, ganze Prozent, Rest in den letzten Rang (Scharfe Klinge 22 % → 7/7/8; Schwere Hand 18 % → 6/6/6; Jägergeduld 34 %). Absolute Enshrouded-Zahlen werden umgerechnet (Wert ÷ Enshrouded-Grundwert × Ash-Grundwert). Knoten ohne Vorbild: +5 % je Rang. Die Grenze **höchstens +15 %** gilt nur noch im Bereich Allgemein. Spürbare Knoten ändern, *wie* man spielt; ihre Zahl steht im Knotentext.
 - **Nicht alles erreichbar:** Im fertigen Spiel gibt es rund anderthalbmal so viele Ränge wie Punkte, man muss also wählen. Der Baum wächst mit jeder Region; der Slice zeigt nur Tier I und II.
 - **Zauber lernt man nicht mit Punkten.** Man findet sie an Siegeln, in Ruinen und durch Artefakte (Slice-Entwurf: „Zauberbuch, gefüllt nur durch Artefakte/Ruinen“). Der Baum verbessert, *wie* man webt. Das passt zur Vorgabe „Magie selten, aus dem Mana der Welt gewebt“.
 
@@ -90,7 +90,7 @@ Technisch ist das kein Umbau: `UnlockSkill` und `CanBeSkillUnlocked?` bekommen d
 
 | Bereich | Richtung (EN / DE) | Waffen und Stil | Tier I → II → III → Meister | Nebenzweig |
 |---|---|---|---|---|
-| Nahkampf | Blade / Klinge | Schwert, Parade, Konter | Scharfe Klinge (3) → Paradegespür → Konter → **Duellant** (perfekte Parade lässt taumeln und bremst) | Stahltakt (dritter Kombo-Hieb +10 %) |
+| Nahkampf | Blade / Klinge | Schwert, Parade, Konter | Scharfe Klinge (3) → Paradegespür → Konter → **Duellant** (perfekte Parade lässt taumeln und bremst) | Stahltakt (dritter Kombo-Hieb +10 %); Executioner / Henker (taumelnde Gegner 2 s länger hinrichtbar, Hinrichtung gibt 20 % Ausdauer zurück; S7even 15.11.) |
 | Nahkampf | Weight / Wucht | Hammer, Zweihand, Axt | Schwere Hand (3) → Fester Stand → Knochenbrecher (schwächt Rüstung 8 s) → **Erdbeben** (aufgeladener Schlag stößt alle im Umkreis um) | – |
 | Nahkampf | Twin Blades / Zwei Klingen | zwei Waffen, Tempo, Blutung | Flinke Hände (2) → Wirbel (Kombo +1 Hieb) → Aderlass (Blutung) → **Wirbelsturm** (Drehangriff) | Ausweichhieb |
 | Fernkampf | Hunter / Jäger | Bogen, Präzision, Schleichen | Ruhige Hand → Schwachstelle (3) → Jägergeduld (Schleichschuss +30 %) → **Herzsucher** (voller Kopftreffer durchschlägt Rüstung) | Adlerauge |
@@ -98,32 +98,34 @@ Technisch ist das kein Umbau: `UnlockSkill` und `CanBeSkillUnlocked?` bekommen d
 | Fernkampf | Trapper / Fallensteller | Wurfwaffen, Fallen | Wurfarm → Schlinge → Widerhaken (Blutung) → **Hinterhalt** (Ziel in der Falle +30 %) | – |
 | Allgemein | Endurance / Ausdauer | laufen, klettern, schwimmen | Langer Atem (2) → Sicherer Tritt → Weich fallen → **Unermüdlich** (einmal je Minute Ausdauer halb voll) | – |
 | Allgemein | Survival / Überleben | Hunger, Kälte, Wunden | Zäh (2) → Abgehärtet (2) → Dicke Haut (2) → **Letztes Aufbäumen** (einmal am Tag tödlichen Treffer überstehen) | – |
-| Allgemein | Companion / Gefährte | Koop, tragen, wiederbeleben | Lasttier (+10 % Traglast) → Feldarzt → Sammeln (Mitspieler erholen Ausdauer schneller) → **Bund** (Mitspieler in der Nähe −10 % Schaden) | – |
+| Allgemein | Companion / Gefährte | Koop, tragen, wiederbeleben; **jeder Knoten wirkt auch allein** (S7even 15.11.) | Lasttier (+10 % Traglast) → Feldarzt (2: allein Verbände 20 % schneller; Koop schneller wiederbeleben, Rang 2 mehr Leben danach) → Sammeln (allein +5 % Ausdauer-Erholung; Koop auch für Mitspieler in der Nähe) → **Bund** (allein −5 % erlittener Schaden; Koop Mitspieler in der Nähe −10 %) | – |
 | Weben | Elemental / Elementar | Feuer, Eis, Blitz | Entfachen → Frostbiss → Funkenbogen → **Unwetter** | – |
 | Weben | Nature / Natur | Region schonen, Tiere, Wurzeln | Sanftes Weben (2) → Grünkraft → Tiersprache → **Herzholz** (Wurzeln halten fest) | Leise Hand (weniger Aufmerksamkeit) |
 | Weben | Warding / Schutz | Heilung, Schild, Siegel | Heilkunst (2) → Schutzzeichen → Tiefer Brunnen (2) → **Siegelerbe** | – |
 
 **Mehr Knoten (S7even 15.11.: „gerne noch ein klein bisschen mehr“):**
-- **Nebenzweig für jede Richtung** (zwölf), gleich nach Tier I: Stahltakt, Schwung, Ausweichhieb, Adlerauge, Leichtfüßig (schneller gehen mit gespanntem Bogen), Köder (Fallen locken Tiere), Schwimmer, Feldverband, Geteiltes Feuer (Lagerfeuer wärmt Mitspieler weiter), Bündeln (Zauber länger halten), Leise Hand, Zuflucht (im Schutzkreis mehr Mana).
+- **Nebenzweig für jede Richtung** (zwölf, dazu Henker als zweiter bei Klinge), gleich nach Tier I: Stahltakt, Schwung, Ausweichhieb, Adlerauge, Leichtfüßig (schneller gehen mit gespanntem Bogen), Köder (Fallen locken Tiere), Schwimmer, Feldverband, Geteiltes Feuer (Lagerfeuer wärmt Mitspieler weiter), Bündeln (Zauber länger halten), Leise Hand, Zuflucht (im Schutzkreis mehr Mana).
 - **Brücken zwischen zwei Richtungen** eines Bereichs (acht), erreichbar ab Tier II einer der beiden: Waffenmeister (Waffenwechsel schneller, erster Hieb +10 %), Berserker (unter halbem Leben +10 % Schaden), Meisterschütze (bewegte Ziele leichter), Späher (Getroffene kurz durch Wände sichtbar), Wanderer (Hunger beim Laufen langsamer), Lagerkoch (Essen wirkt für die Gruppe länger), Grünfeuer (Feuerzauber verbrennen kein lebendes Land), Lebensblüte (wo du heilst, sprießen Kräuter).
 - **Brücken zwischen zwei Bereichen** (vier) an den Grenzlinien: Kampfreflexe (Nahkampf + Fernkampf: Ausweichen −10 % Ausdauer), Zauberschuss (Fernkampf + Weben: Pfeile tragen das Element), Kräuterweben (Weben + Allgemein: Heilzauber mit Kräutern statt Mana), Raufbold (Allgemein + Nahkampf: waffenlos stärker).
-- Zusammen rund 75 Knoten. Brücken zeigt die Vorschau als Sechsecke.
+- Zusammen rund 76 Knoten. Brücken zeigt die Vorschau als Sechsecke.
 - **Technik:** UMPS kennt nur einen Vorgänger. Brücken brauchen „Vorgänger A oder B“: ein zweites Feld in der Ash-Tabelle `ash_faehigkeiten.csv` und eine kleine Änderung in `CanBeSkillUnlocked?` (beim Bau prüfen, ob die Tabellenzeile das trägt, sonst in `AC_AshVorteile` prüfen).
 
-Die Wurzel jedes Bereichs ist kostenlos. Weben hat zusätzlich die Wurzel „Klare Sicht“ (Mana-Sicht), die mit dem Erwachen frei wird. Die Waffen-Richtungen setzen voraus, dass es die Waffe gibt: Zwei Klingen, Hammer und Wurfwaffen kommen erst mit ihren Waffen-Kapiteln (Skill `neue-waffe-werkzeug`); bis dahin bleiben diese Richtungen sichtbar, aber gesperrt mit dem Satz „Needs a weapon of this kind“.
+Die Wurzel jedes Bereichs ist kostenlos. Weben hat zusätzlich die Wurzel „Klare Sicht“ (Mana-Sicht), die mit dem Erwachen frei wird. Die Waffen-Richtungen setzen voraus, dass es die Waffe gibt: Zwei Klingen, Hammer und Wurfwaffen kommen erst mit ihren Waffen-Kapiteln (Skill `neue-waffe-werkzeug`); bis dahin bleiben diese Richtungen sichtbar, aber gesperrt mit dem Satz „Needs a weapon of this kind“ (für Fallensteller von S7even am 15.11. bestätigt).
 
 **Aussehen wie bei Enshrouded:** ein runder Baum. In der Mitte sitzt das Ash-Siegel, die vier Bereiche liegen als Viertel darum, jede Richtung ist ein Strahl nach außen, die Tiers sind Ringe. Gelernte Knoten leuchten in der Farbe des Bereichs, Meisterknoten sind Rauten. Weben ist bis zum Erwachen gedämpft und trägt ein Schloss. Vorschau: [Ash Fähigkeitsbaum](https://claude.ai/artifact/Gyc9wmKBPTmkVB9hqx5af1).
 
 Die Schulen folgen dem Slice-Entwurf (Elementar, Heil/Schutz, Natur). Die Zauberliste selbst ist nach V1 §48 noch offen.
 
-**Punkte-Haushalt im Slice:** Höchststufe 15, ein Punkt je Stufe ab Stufe 2, also 14 Punkte. Im Slice sind nur Tier I und II der Richtungen offen, deren Waffen es schon gibt (Klinge, Wucht mit Kampfaxt, Jäger, Salve, alle drei Allgemein-Richtungen): rund 20 Ränge für 14 Punkte. Wer sich festlegt, geht eine Richtung bis Tier II und hat Reste für eine zweite.
+**Punkte-Haushalt im Slice (S7even 15.11.):** Höchststufe 15, ein Punkt je Stufe ab Stufe 2 (14), dazu **wenige feste Fundpunkte**: Boss (General) +1, Erwachen +2. Zusammen **17 Punkte**, keine zufälligen Funde. Im Slice sind nur Tier I und II der Richtungen offen, deren Waffen es schon gibt (Klinge, Wucht mit Kampfaxt, Jäger, Salve, alle drei Allgemein-Richtungen): mit Nebenzweigen und Brücken rund 41 Ränge, dazu nach dem Erwachen Weben Tier I. Man muss also deutlich wählen: eine Richtung bis Tier II, eine zweite angefangen.
 
-**Neu ordnen (Respec):** im Slice nicht. Später einmal kostenlos beim Erwachen, weil der Spieler dann Punkte ins Weben umlegen will; danach nur über einen seltenen Gegenstand.
+**Weben im Slice (S7even 15.11.):** Das Erwachen ist der **Schluss des Slice**. Dann öffnet Weben, die Wurzel „Klare Sicht“ und Tier I (Entfachen, Sanftes Weben, Heilkunst, dazu die drei Nebenzweige) sind probierbar. Voraussetzung: S5 legt mindestens einen gefundenen Zauber je Schule in den Slice, sonst wirken die Knoten ins Leere.
+
+**Neu ordnen (Respec, S7even 15.11.):** einmal kostenlos beim Erwachen, weil der Spieler dann Punkte ins Weben umlegen will; danach volles Neu-Ordnen nur mit einem seltenen Fundstück. Im Slice also genau einmal, am Schluss. Kein teilweises Zurücknehmen.
 
 ### 5. Anzeige
 
 - **Wenig UI:** keine „+XP“-Einblendung bei jeder Handlung (UMPS zeigt sie heute in `AddExperience`). Beim Aufstieg kommt eine kurze Meldung: „Woodcutter 3“ bzw. „Level 4 – 1 point to spend“.
-- Der Reiter „Fähigkeiten“ (`W_SkillTree`, A3-Stil) zeigt den Baum mit den drei Bereichen. Die Berufe bekommen eine eigene Seite im Muster vom 08.10. (links die Liste mit Ring und Stufe, rechts die Karte mit „So bekommst du Erfahrung“ und „Das schaltest du frei“). Offener Punkt C9 aus U4b wird dort erledigt.
+- Der Reiter „Fähigkeiten“ (`W_SkillTree`, A3-Stil) zeigt den Baum mit den vier Bereichen. Die Berufe bekommen eine eigene Seite im Muster vom 08.10. (links die Liste mit Ring und Stufe, rechts die Karte mit „So bekommst du Erfahrung“ und „Das schaltest du frei“). Offener Punkt C9 aus U4b wird dort erledigt.
 
 ### 6. Vor dem Bau zu prüfen (aus der Abschrift, nicht im Editor gesehen)
 
@@ -162,20 +164,15 @@ Die Schulen folgen dem Slice-Entwurf (Elementar, Heil/Schutz, Natur). Die Zauber
 - Klassen und Enshrouded-Inhalte (Namen, Zahlen, Aufteilung).
 - Punkte für Berufe, Wahl innerhalb eines Berufs.
 - Zauber als Baum-Knoten: Zauber werden gefunden, der Baum verbessert nur das Weben.
-- Weben-Inhalte vor dem Erwachen-Kapitel: Die Tabelle wird in S4 angelegt und bleibt gesperrt; gefüllt und getestet wird sie mit Siegel und Mana.
+- Weben über Tier I hinaus: Die Tabelle wird in S4 ganz angelegt, im Slice sind nur Wurzel und Tier I offen; getestet wird mit Siegel und Mana (S5).
 - Kochen und Heilkunde als Berufe: später, wenn Kochen und Kräuter (S5) tiefer werden.
-- Zurücksetzen der Fähigkeitspunkte (Respec): im Slice nicht.
+- Teilweises Zurücknehmen einzelner Knoten; das Fundstück für späteres Neu-Ordnen (kommt mit der Beute-Liste).
 - Siedlungs-Bewohner mit Berufen (P1.2): eigenes Kapitel, nur der Name ist gleich.
 - Bau vor S4 (Regel 0010).
 
 ## Offene Fragen
 
-1. Punkte je Stufe: einer (UMPS-Vorgabe, vorläufig) oder zwei?
-2. Höchststufe der Spielerstufe im Slice: 15 (vorläufig)?
-3. Berufe-Liste: die sechs oben (vorläufig) oder nur die drei Herstell-Berufe vom 08.10.?
-4. Geben Berufs-Handlungen auch ein wenig normale Erfahrung? Vorläufig nein (Vorlage 08.10.).
-5. Erwachen und Mana: S5 sieht Erwachen und Heilung schon im Slice vor, S7even will Mana erst ab der Spielmitte. Vorläufig: Der Bereich Weben öffnet beim Erwachen, egal wann es in der Geschichte liegt. Ob das Erwachen im Slice bleibt oder in die Spielmitte rückt, entscheidet S7even.
-6. Neu ordnen: einmal kostenlos beim Erwachen, sonst nur über einen seltenen Gegenstand (vorläufig)?
+Für den Slice keine. Weiter offen außerhalb von S4: die Zauberliste (V1 §48, S5) und das Fundstück fürs spätere Neu-Ordnen.
 
 ## Entschieden (S7even 15.11.)
 
@@ -183,6 +180,13 @@ Die Schulen folgen dem Slice-Entwurf (Elementar, Heil/Schutz, Natur). Die Zauber
 - Höchststufe im Slice: 15.
 - Sechs Berufe: Holzfäller, Bergmann, Jäger, Zimmermann, Schneider, Schmied.
 - Berufs-Handlungen geben nur Berufs-Erfahrung, keine Erfahrung für die Spielerstufe (die kommt aus Quests und Töten).
+- Werte: Enshrouded-Endwert auf die Ash-Ränge verteilt, Grenze +15 % nur noch für Allgemein.
+- Nahkampf wie vorgeschlagen, dazu Nebenzweig Henker bei Klinge.
+- Fernkampf wie vorgeschlagen, Fallensteller sichtbar gesperrt bis zu Wurfwaffen und Fallen.
+- Gefährte: jeder Knoten wirkt auch allein, im Koop zusätzlich für Mitspieler.
+- Erwachen am Schluss des Slice; danach Weben Wurzel und Tier I probierbar.
+- Neu ordnen: einmal kostenlos beim Erwachen, sonst nur mit seltenem Fundstück.
+- Punkte: 1 je Stufe plus Boss +1 und Erwachen +2, 17 im Slice.
 
 ## Aus STAND übernommen (15.11.2026)
 

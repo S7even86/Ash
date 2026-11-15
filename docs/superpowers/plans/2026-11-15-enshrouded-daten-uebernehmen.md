@@ -12,7 +12,7 @@ Alles aus den Enshrouded-Daten, was wörtlich passt, unverändert übernehmen, s
 |---|---|---|
 | **Prozentwerte je Rang** (40 Prozent-Effekte, z. B. 18 %, 34 %, 12 %) | **ja** | Prozent ist maßstabsfrei, passt direkt auf Ash. |
 | **Absolute Werte** (z. B. +15, +20, +7) | nein, umrechnen | Hängen an Enshrouded-Maßstab (Lebenspunkte, Werkzeugschaden). Umrechnen: Wert ÷ Enshrouded-Grundwert × Ash-Grundwert. |
-| **Rang-Aufbau** (93 Knoten, 130 Ränge; je Knoten 1–3 Ränge, meist 1) | **ja** | Bestätigt unseren Entwurf (1 Punkt je Rang, Zahlen-Knoten bis 3 Ränge). |
+| **Rang-Aufbau** (93 Knoten, 129 Ränge; je Knoten 1–3 Ränge, meist 1) | **ja** | Bestätigt unseren Entwurf (1 Punkt je Rang, Zahlen-Knoten bis 3 Ränge). |
 | **Regel-Vertrag** Lernen / Zurücknehmen / Neu ordnen mit Ergebnis-Codes | **ja** | Aus den Daten abgeleitet, engine-neutral (Doku §8.2). |
 | **Zusammenrechnen** der Effekte (Prozent je Attribut summieren, Absolutes getrennt) | **ja** | Doku §8.3, genau das braucht `AC_AshVorteile`. |
 | **Attribut-Namen** (251 Grundnamen, z. B. `StaminaDepletionMod_Climb`, `Revive_Delay_Base`, `ToolDamageMod_Wood`) | **ja**, als Namensliste | Technische Bezeichner, keine Spieltexte. Zwei Tippfehler im Original (`Cahnge_…`, `Strenght_…`) berichtigen. |
@@ -24,13 +24,16 @@ Alles aus den Enshrouded-Daten, was wörtlich passt, unverändert übernehmen, s
 
 **Was wir bewusst nicht übernehmen:** Enshrouded-Namen, -Texte und -Symbole sowie die Knotenliste als Ganzes. Ash bekommt keinen Nachbau des Enshrouded-Baums, sondern übernimmt Zahlen und Regeln in den eigenen Baum.
 
-**Einschränkung:** Die Daten sagen, *welche Zahl* ein Knoten hat und *welches Attribut* (als Kennung) er ändert, aber nicht den Namen des Attributs. Die Bedeutung unten ist aus dem Knotennamen geschlossen und muss in Aufgabe 1 bestätigt werden.
+**Einschränkung (berichtigt nach der [Nachfrage-Antwort](../../analysis/2026-11-15-enshrouded-nachfrage-prompt.md), `G:/ReaAnalyse/nachfrage-antwort.md`, 15.11.):** Belegt ist nur *welche Zahl* ein Rang hat. Die Kennung im Feld `attributeGuid` bezeichnet **kein** einzelnes Attribut: 188 Einträge teilen sich 35 Kennungen, eine Kennung liegt auf sieben Perks mit ganz verschiedener Wirkung. Eine Zuordnung Kennung → Attributname gibt es in den Daten nicht. Daraus folgt:
+- Dass Sniper und Athlete dieselbe Kennung `9270071b` tragen, sagt nichts; beide Deutungen können stimmen.
+- Die Bedeutung jedes Knotens ist nur aus seinem Namen geschlossen. Die Spalte „Ash-Attribut“ ist **unsere eigene Festlegung**, die Namen aus `value_names.json` dienen nur als Namensvorlage.
+- Namen, Tooltips, Vorgänger, Kosten, Erfahrungskurve und Punkte je Stufe stehen nicht in den Daten (Teil A der Antwort komplett unbekannt). Belegt ist nur, dass es volles und teilweises Neu-Ordnen sowie Punkte aus Fundstücken gibt.
 
 ## Zuordnung Enshrouded-Knoten → Ash-Knoten
 
-Werte je Rang aus `skills_export.json` (belegt). Bedeutung und Attribut vermutet, bis Aufgabe 1 sie bestätigt.
+Werte je Rang aus `skills_export.json` (belegt). Bedeutung aus dem Knotennamen geschlossen, Attribut von Ash festgelegt (nicht aus den Daten ableitbar).
 
-| Enshrouded-Knoten | Werte je Rang | Bedeutung | Attribut (Namensliste) | Ash-Knoten |
+| Enshrouded-Knoten | Werte je Rang | Bedeutung (aus dem Namen) | Ash-Attribut (eigene Festlegung) | Ash-Knoten |
 |---|---|---|---|---|
 | Warrior/Brute | 18 % | Zweihand-Schaden | `WeaponCategoryDamageMod_TwoHand` | Wucht: Schwere Hand (3 × 6 %) |
 | Warrior/TitanEdge | 10 % / 16 | Großschwert | `WeaponCategoryDamageMod_GreatSword` | Wucht: Fester Stand |
@@ -68,7 +71,7 @@ Werte je Rang aus `skills_export.json` (belegt). Bedeutung und Attribut vermutet
 
 33 von rund 75 Ash-Knoten bekommen so echte Werte. Die übrigen behalten die Entwurfsregel (+5 % je Rang, höchstens +15 %). Die drei Generic-Berufsknoten werden in Ash keine Baumknoten, sondern Boni der Berufsstufen, weil Berufe durch Tun steigen.
 
-**Folge für den Entwurf:** Die Grenze „höchstens +15 %“ hält nicht überall (Brute 18 %, Slasher 22 %, Backstab 34 %). Vorschlag: Grenze nur für Allgemein-Knoten, Waffen-Knoten nehmen die Enshrouded-Werte.
+**Folge für den Entwurf (entschieden, S7even 15.11.):** Der höchste Prozentwert des Enshrouded-Knotens ist der Endwert und wird auf die Ash-Ränge verteilt (ganze Prozent, Rest in den letzten Rang). Die Grenze „höchstens +15 %“ gilt nur noch für Allgemein-Knoten.
 
 ## Voraussetzungen
 
@@ -77,9 +80,9 @@ Werte je Rang aus `skills_export.json` (belegt). Bedeutung und Attribut vermutet
 
 ## Aufgaben
 
-### 1. Bedeutung im Spiel bestätigen (ohne Editor)
-- Schritte: Enshrouded öffnen, Fähigkeitsbaum, die 33 Knoten der Tabelle ansehen. Stimmt der Wert im Tooltip mit der Zahl in der Tabelle überein, gilt die Bedeutung als bestätigt. Bilder in `docs/analysis/bilder/` nur für Abweichungen.
-- Prüfung: Spalte „bestätigt“ in der Tabelle oben ausgefüllt, Abweichungen korrigiert.
+### 1. Bedeutung bestätigen (ohne Editor) – Datenweg erledigt, Spielweg freiwillig
+- Datenweg (15.11.): ausgeschöpft, keine Kennung lässt sich einem Namen zuordnen (siehe Einschränkung). Die Bedeutungen bleiben Schlüsse aus dem Knotennamen.
+- Spielweg (freiwillig, nur wenn S7even Enshrouded öffnet): die 33 Knoten im Baum ansehen, Wert im Tooltip gegen die Tabelle halten, Abweichungen hier berichtigen. Blockiert Aufgabe 2 und 3 nicht.
 - Commit: `Plan Enshrouded-Daten: Bedeutungen im Spiel bestätigt`.
 
 ### 2. Attributliste anlegen (ohne Editor)
@@ -89,7 +92,7 @@ Werte je Rang aus `skills_export.json` (belegt). Bedeutung und Attribut vermutet
 
 ### 3. Fähigkeiten-Tabelle anlegen (ohne Editor)
 - Schritte: `Tools/ash_tables/ash_faehigkeiten.csv` mit Spalten `Id, Bereich, Richtung, Tier, Rang, Vorgaenger, Vorgaenger2, Attribut, Wert, Format, Quelle`. Alle Knoten der Vorschau. `Quelle` ist der Enshrouded-Knoten oder „eigen“. Prozentwerte 1:1, absolute Werte umgerechnet (Rechenweg in einer Zeile unter der Tabelle).
-- Prüfung: Prüfskript – jedes Attribut steht in `ash_attribute.csv`, jeder Vorgänger existiert, keine Schleifen, Summe der Slice-Ränge passt zum Punkte-Haushalt (14 Punkte, rund 20 Ränge). Danach `/balance-check Tools/ash_tables/ash_faehigkeiten.csv`.
+- Prüfung: Prüfskript – jedes Attribut steht in `ash_attribute.csv`, jeder Vorgänger existiert, keine Schleifen, Slice-Ränge gegen den Punkte-Haushalt (17 Punkte, rund 41 Ränge plus Weben Tier I) ausgeben. Danach `/balance-check Tools/ash_tables/ash_faehigkeiten.csv`.
 - Commit: `Fähigkeiten-Tabelle S4 mit Enshrouded-Werten`.
 
 ### 4. `AC_AshVorteile` bauen (Editor)
@@ -123,4 +126,4 @@ Werte je Rang aus `skills_export.json` (belegt). Bedeutung und Attribut vermutet
 
 ## Abschluss
 - STAND.md und Kapitel-Tabelle in der ROADMAP nachtragen.
-- Entwurf S4 Abschnitt 4: Wertegrenze nach Aufgabe 3 anpassen.
+- Entwurf S4 Abschnitt 4: Wertegrenze ist entschieden (15.11.), nach Aufgabe 3 nur gegenprüfen.
