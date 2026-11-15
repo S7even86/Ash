@@ -1,67 +1,69 @@
-Attribut,Format,Text_EN,Text_DE,Verbraucher
-MeleeDamageMod_Physical_Cut,Prozent,Melee cut damage,Nahkampf-Schnittschaden,Schadensrechnung Nahkampf
-MeleeDamageMod_Physical_Blunt,Prozent,Melee blunt damage,Nahkampf-Wuchtschaden,Schadensrechnung Nahkampf
-WeaponCategoryDamageMod_Throwable,Prozent,Throwing weapon damage,Wurfwaffen-Schaden,Schadensrechnung Wurfwaffen
-WeaponCategoryDamageMod_Unarmed,Prozent,Unarmed damage,Waffenlos-Schaden,Schadensrechnung waffenlos
-DamageModComboThird,Prozent,Third combo hit damage,Schaden des dritten Kombo-Hiebs,Kombo-System
-DamageModAfterWeaponSwap,Prozent,First hit after weapon swap,Erster Hieb nach Waffenwechsel,Waffenwechsel
-DamageModLowHealth,Prozent,Damage below half health,Schaden unter halbem Leben,Schadensrechnung
-DamageModHeadshot,Prozent,Headshot damage,Kopftreffer-Schaden,Schadensrechnung Fernkampf
-DamageModSneakAttack_Base,Prozent,Sneak attack damage,Schleichangriff-Schaden,Schadensrechnung Schleichen
-DamageModVsTrapped,Prozent,Damage against trapped enemies,Schaden gegen Gefangene,Fallen
-DamageMod_Fire_All,Prozent,Fire damage,Feuerschaden,Zauber
-DamageMod_Ice_All,Prozent,Ice damage,Eisschaden,Zauber
-SpellDamageMod,Prozent,Spell damage,Zauberschaden,Zauber
-SpellCostMod,Prozent,Spell mana cost,Manakosten der Zauber,Zauber
-BurnDurationMod,Prozent,Burn duration,Brenndauer,Zauber Feuer
-SlowEffectMod,Prozent,Slow strength,Stärke der Verlangsamung,Zauber Eis
-AttackSpeedMod,Prozent,Attack speed,Angriffstempo,Kombo-System
-ParryWindowMod,Prozent,Parry window,Paradefenster,Parade
-ExecutionWindowAdd,Absolut,Execution window (s),Hinrichtungsfenster (s),Hinrichtung
-StaminaOnExecution,Prozent,Stamina on execution,Ausdauer bei Hinrichtung,Hinrichtung
-AimSwayMod,Prozent,Aim sway,Wackeln beim Zielen,Bogen
-DrawTimeMod,Prozent,Draw time,Spannzeit,Bogen
-ArrowSaveChance,Prozent,Arrow recovery chance,Chance auf heilen Pfeil,Bogen
-ExtraArrowChance,Prozent,Extra arrow chance,Chance auf zweiten Pfeil,Bogen
-AimMoveSpeedMod,Prozent,Move speed while aiming,Gehtempo beim Spannen,Bogen
-ThrowRangeMod,Prozent,Throw range,Wurfweite,Wurfwaffen
-TrapHoldDurationMod,Prozent,Trap hold duration,Haltedauer der Fallen,Fallen
-StaminaDepletionMod_Sprint,Prozent,Sprint stamina cost,Ausdauer beim Sprinten,Ausdauer
-StaminaDepletionMod_Climb,Prozent,Climb stamina cost,Ausdauer beim Klettern,Ausdauer
-StaminaDepletionMod_SwimDive,Prozent,Swim and dive stamina cost,Ausdauer beim Schwimmen und Tauchen,Ausdauer
-StaminaDepletionMod_Dodge,Prozent,Dodge stamina cost,Ausdauer beim Ausweichen,Ausdauer
-StaminaRecharge,Prozent,Stamina regeneration,Ausdauer-Erholung,Ausdauer
-UnarmedStaminaCostMod,Prozent,Unarmed stamina cost,Ausdauer je waffenlosem Schlag,Ausdauer
-FallDamageMod,Prozent,Fall damage,Fallschaden,Bewegung
-HungerRateMod,Prozent,Hunger rate,Hunger-Zunahme,Überleben
-ThirstRateMod,Prozent,Thirst rate,Durst-Zunahme,Überleben
-HungerRateMod_Moving,Prozent,Hunger rate while walking,Hunger-Zunahme beim Laufen,Überleben
-ColdEffectMod,Prozent,Cold effect,Wirkung der Kälte,Überleben Kälte
-Armor_Physical_Mod,Prozent,Physical armor,Physische Rüstung,Schadensrechnung Schutz
-DamageTakenMod,Prozent,Damage taken,Erlittener Schaden,Schadensrechnung Schutz
-AllyDamageTakenMod,Prozent,Damage taken by nearby allies,Schaden der Mitspieler in der Nähe,Koop
-BandageHealMod,Prozent,Bandage healing,Heilung durch Verbände,Verbände
-BandageSpeedMod,Prozent,Bandage speed,Tempo beim Verbinden,Verbände
-Revive_Delay,Prozent,Revive time,Dauer des Wiederbelebens,Koop Wiederbeleben
-Revive_Healing_Percentage,Absolut,Health after revive (points of %),Leben nach Wiederbeleben (Prozentpunkte),Koop Wiederbeleben
-CarryWeightMod,Prozent,Carry weight,Traglast,Inventar
-FoodBuffDurationMod,Prozent,Food buff duration,Dauer der Essens-Wirkung,Essen
-Rested_MinDuration,Prozent,Rested duration,Dauer von Ausgeruht,Schlafen
-CampfireWarmthRangeMod,Prozent,Campfire warmth range,Wärme-Reichweite des Lagerfeuers,Lagerfeuer
-HealingMod_Multiplier,Prozent,Spell healing,Heilung durch Zauber,Zauber Heilung
-Mana_Recharge,Prozent,Mana regeneration,Mana-Erholung,Mana
-ManaRechargeInWardMod,Prozent,Mana regeneration in own ward,Mana-Erholung im eigenen Schutzkreis,Mana
-ManaRegionDrainMod,Prozent,Mana drawn from region,Mana-Entzug aus der Region,Mana Region
-AnimalAggroMod,Prozent,Animal aggression,Angriffslust der Tiere,Tiere
-SpellNoiseMod,Prozent,Spell attention,Aufmerksamkeit durch Zauber,Jagdtrupp
-ToolDamageMod_Wood,Prozent,Tool damage against wood,Werkzeugschaden gegen Holz,Berufe Holzfäller
-ToolDamageMod_Stone,Prozent,Tool damage against stone,Werkzeugschaden gegen Stein,Berufe Bergmann
-ToolDamageMod_Metal,Prozent,Tool damage against ore,Werkzeugschaden gegen Erz,Berufe Bergmann
-DamageSusceptibility_Physical,Prozent,Physical susceptibility,Anfälligkeit physisch,Schadensrechnung Schutz
-DamageSusceptibility_Cut,Prozent,Cut susceptibility,Anfälligkeit Schnitt,Schadensrechnung Schutz
-DamageSusceptibility_Blunt,Prozent,Blunt susceptibility,Anfälligkeit Wucht,Schadensrechnung Schutz
-DamageSusceptibility_Pierce,Prozent,Pierce susceptibility,Anfälligkeit Stich,Schadensrechnung Schutz
-DamageSusceptibility_Fire,Prozent,Fire susceptibility,Anfälligkeit Feuer,Schadensrechnung Schutz
-DamageSusceptibility_Ice,Prozent,Ice susceptibility,Anfälligkeit Eis,Schadensrechnung Schutz
-DamageSusceptibility_Lightning,Prozent,Lightning susceptibility,Anfälligkeit Blitz,Schadensrechnung Schutz
-DamageSusceptibility_Poison,Prozent,Poison susceptibility,Anfälligkeit Gift,Schadensrechnung Schutz
+Attribut,Format,Min,Max,Text_EN,Text_DE,Verbraucher
+MeleeDamageMod_Physical_Cut,Prozent,0,-,Melee cut damage,Nahkampf-Schnittschaden,Schadensrechnung Nahkampf
+MeleeDamageMod_Physical_Blunt,Prozent,0,-,Melee blunt damage,Nahkampf-Wuchtschaden,Schadensrechnung Nahkampf
+WeaponCategoryDamageMod_Throwable,Prozent,0,-,Throwing weapon damage,Wurfwaffen-Schaden,Schadensrechnung Wurfwaffen
+WeaponCategoryDamageMod_Unarmed,Prozent,0,-,Unarmed damage,Waffenlos-Schaden,Schadensrechnung waffenlos
+DamageModComboThird,Prozent,0,-,Third combo hit damage,Schaden des dritten Kombo-Hiebs,Kombo-System
+DamageModAfterWeaponSwap,Prozent,0,-,First hit after weapon swap,Erster Hieb nach Waffenwechsel,Waffenwechsel
+DamageModLowHealth,Prozent,0,-,Damage below half health,Schaden unter halbem Leben,Schadensrechnung
+DamageModHeadshot,Prozent,0,-,Headshot damage,Kopftreffer-Schaden,Schadensrechnung Fernkampf
+DamageModSneakAttack_Base,Prozent,0,-,Sneak attack damage,Schleichangriff-Schaden,Schadensrechnung Schleichen
+DamageModVsTrapped,Prozent,0,-,Damage against trapped enemies,Schaden gegen Gefangene,Fallen
+DamageMod_Fire_All,Prozent,0,-,Fire damage,Feuerschaden,Zauber
+DamageMod_Ice_All,Prozent,0,-,Ice damage,Eisschaden,Zauber
+SpellDamageMod,Prozent,0,-,Spell damage,Zauberschaden,Zauber
+SpellCostMod,Prozent,0,-,Spell mana cost,Manakosten der Zauber,Zauber
+BurnDurationMod,Prozent,0,-,Burn duration,Brenndauer,Zauber Feuer
+SlowEffectMod,Prozent,0,-,Slow strength,Stärke der Verlangsamung,Zauber Eis
+AttackSpeedMod,Prozent,0,-,Attack speed,Angriffstempo,Kombo-System
+ParryWindowMod,Prozent,0,-,Parry window,Paradefenster,Parade
+ExecutionWindowAdd,Absolut,0,-,Execution window (s),Hinrichtungsfenster (s),Hinrichtung
+StaminaOnExecution,Absolut,0,100,Stamina on execution,Ausdauer bei Hinrichtung,Hinrichtung
+AimSwayMod,Prozent,0,-,Aim sway,Wackeln beim Zielen,Bogen
+DrawTimeMod,Prozent,0,-,Draw time,Spannzeit,Bogen
+ArrowSaveChance,Absolut,0,100,Arrow recovery chance,Chance auf heilen Pfeil,Bogen
+ExtraArrowChance,Absolut,0,100,Extra arrow chance,Chance auf zweiten Pfeil,Bogen
+AimMoveSpeedMod,Prozent,0,-,Move speed while aiming,Gehtempo beim Spannen,Bogen
+ThrowRangeMod,Prozent,0,-,Throw range,Wurfweite,Wurfwaffen
+TrapHoldDurationMod,Prozent,0,-,Trap hold duration,Haltedauer der Fallen,Fallen
+StaminaDepletionMod_Sprint,Prozent,0,-,Sprint stamina cost,Ausdauer beim Sprinten,Ausdauer
+StaminaDepletionMod_Climb,Prozent,0,-,Climb stamina cost,Ausdauer beim Klettern,Ausdauer
+StaminaDepletionMod_SwimDive,Prozent,0,-,Swim and dive stamina cost,Ausdauer beim Schwimmen und Tauchen,Ausdauer
+StaminaDepletionMod_Dodge,Prozent,0,-,Dodge stamina cost,Ausdauer beim Ausweichen,Ausdauer
+StaminaRecharge,Prozent,0,-,Stamina regeneration,Ausdauer-Erholung,Ausdauer
+UnarmedStaminaCostMod,Prozent,0,-,Unarmed stamina cost,Ausdauer je waffenlosem Schlag,Ausdauer
+FallDamageMod,Prozent,0,-,Fall damage,Fallschaden,Bewegung
+HungerRateMod,Prozent,0,-,Hunger rate,Hunger-Zunahme,Überleben
+ThirstRateMod,Prozent,0,-,Thirst rate,Durst-Zunahme,Überleben
+HungerRateMod_Moving,Prozent,0,-,Hunger rate while walking,Hunger-Zunahme beim Laufen,Überleben
+ColdEffectMod,Prozent,0,-,Cold effect,Wirkung der Kälte,Überleben Kälte
+Armor_Physical_Mod,Prozent,0,-,Physical armor,Physische Rüstung,Schadensrechnung Schutz
+DamageTakenMod,Prozent,0,-,Damage taken,Erlittener Schaden,Schadensrechnung Schutz
+AllyDamageTakenMod,Prozent,0,-,Damage taken by nearby allies,Schaden der Mitspieler in der Nähe,Koop
+BandageHealMod,Prozent,0,-,Bandage healing,Heilung durch Verbände,Verbände
+BandageSpeedMod,Prozent,0,-,Bandage speed,Tempo beim Verbinden,Verbände
+Revive_Delay,Prozent,0,-,Revive time,Dauer des Wiederbelebens,Koop Wiederbeleben
+Revive_Healing_Percentage,Absolut,0,100,Health after revive (points of %),Leben nach Wiederbeleben (Prozentpunkte),Koop Wiederbeleben
+CarryWeightMod,Prozent,0,-,Carry weight,Traglast,Inventar
+FoodBuffDurationMod,Prozent,0,-,Food buff duration,Dauer der Essens-Wirkung,Essen
+Rested_MinDuration,Prozent,0,-,Rested duration,Dauer von Ausgeruht,Schlafen
+CampfireWarmthRangeMod,Prozent,0,-,Campfire warmth range,Wärme-Reichweite des Lagerfeuers,Lagerfeuer
+HealingMod_Multiplier,Prozent,0,-,Spell healing,Heilung durch Zauber,Zauber Heilung
+Mana_Recharge,Prozent,0,-,Mana regeneration,Mana-Erholung,Mana
+ManaRechargeInWardMod,Prozent,0,-,Mana regeneration in own ward,Mana-Erholung im eigenen Schutzkreis,Mana
+ManaRegionDrainMod,Prozent,0,-,Mana drawn from region,Mana-Entzug aus der Region,Mana Region
+AnimalAggroMod,Prozent,0,-,Animal aggression,Angriffslust der Tiere,Tiere
+SpellNoiseMod,Prozent,0,-,Spell attention,Aufmerksamkeit durch Zauber,Jagdtrupp
+ToolDamageMod_Wood,Prozent,0,-,Tool damage against wood,Werkzeugschaden gegen Holz,Berufe Holzfäller
+ToolDamageMod_Stone,Prozent,0,-,Tool damage against stone,Werkzeugschaden gegen Stein,Berufe Bergmann
+ToolDamageMod_Metal,Prozent,0,-,Tool damage against ore,Werkzeugschaden gegen Erz,Berufe Bergmann
+DamageSusceptibility_Physical,Prozent,0,-,Physical susceptibility,Anfälligkeit physisch,Schadensrechnung Schutz
+DamageSusceptibility_Cut,Prozent,0,-,Cut susceptibility,Anfälligkeit Schnitt,Schadensrechnung Schutz
+DamageSusceptibility_Blunt,Prozent,0,-,Blunt susceptibility,Anfälligkeit Wucht,Schadensrechnung Schutz
+DamageSusceptibility_Pierce,Prozent,0,-,Pierce susceptibility,Anfälligkeit Stich,Schadensrechnung Schutz
+DamageSusceptibility_Fire,Prozent,0,-,Fire susceptibility,Anfälligkeit Feuer,Schadensrechnung Schutz
+DamageSusceptibility_Ice,Prozent,0,-,Ice susceptibility,Anfälligkeit Eis,Schadensrechnung Schutz
+DamageSusceptibility_Lightning,Prozent,0,-,Lightning susceptibility,Anfälligkeit Blitz,Schadensrechnung Schutz
+DamageSusceptibility_Poison,Prozent,0,-,Poison susceptibility,Anfälligkeit Gift,Schadensrechnung Schutz
+CritChance_Adder,Absolut,0,75,Critical chance (points of %),Krit-Chance (Prozentpunkte),Schadensrechnung Krit
+CritDamageMod,Absolut,0,-,Critical damage (points of %),Krit-Schaden (Prozentpunkte),Schadensrechnung Krit

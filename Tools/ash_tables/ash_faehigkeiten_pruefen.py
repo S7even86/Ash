@@ -29,6 +29,11 @@ def main():
     for a in attr:
         if a["Format"] not in ("Prozent", "Absolut"):
             fehler.append(f"Attribut ohne gültiges Format: {a['Attribut']}")
+        lo, hi = a.get("Min") or "", a.get("Max") or ""
+        if not lo or not hi:
+            fehler.append(f"Attribut ohne Grenze (ohne Grenze heißt '-'): {a['Attribut']}")
+        elif lo != "-" and hi != "-" and float(lo) > float(hi):
+            fehler.append(f"Attribut Min > Max: {a['Attribut']}")
     attr_format = {a["Attribut"]: a["Format"] for a in attr}
 
     rows = lesen("ash_faehigkeiten.csv")

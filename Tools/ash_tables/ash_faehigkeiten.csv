@@ -8,7 +8,7 @@ Riposte,Melee,Blade,3,1,ParrySense,,,1,Schalter,eigen
 Duelist,Melee,Blade,4,1,Riposte,,,1,Schalter,eigen
 SteelRhythm,Melee,Blade,1,1,KeenEdge,,DamageModComboThird,10,Prozent,eigen (Knotentext)
 Executioner,Melee,Blade,1,1,KeenEdge,,ExecutionWindowAdd,2,Absolut,eigen (S7even 15.11.)
-Executioner,Melee,Blade,1,1,KeenEdge,,StaminaOnExecution,20,Prozent,eigen (S7even 15.11.)
+Executioner,Melee,Blade,1,1,KeenEdge,,StaminaOnExecution,20,Absolut,eigen (S7even 15.11.)
 HeavyHand,Melee,Weight,1,1,Root_Melee,,MeleeDamageMod_Physical_Blunt,3,Prozent,Enshrouded Rohling (Wucht +10 %) auf 3 Ränge
 HeavyHand,Melee,Weight,1,2,Root_Melee,,MeleeDamageMod_Physical_Blunt,3,Prozent,Enshrouded Rohling (Wucht +10 %) auf 3 Ränge
 HeavyHand,Melee,Weight,1,3,Root_Melee,,MeleeDamageMod_Physical_Blunt,4,Prozent,Enshrouded Rohling (Wucht +10 %) auf 3 Ränge
@@ -34,8 +34,8 @@ Heartseeker,Ranged,Hunter,4,1,HuntersPatience,,,1,Schalter,eigen
 EagleEye,Ranged,Hunter,1,1,SteadyAim,,,1,Schalter,Enshrouded Adlerauge (Bogen-Zoom)
 QuickDraw,Ranged,Volley,1,1,Root_Ranged,,DrawTimeMod,-5,Prozent,eigen (Knotentext)
 QuickDraw,Ranged,Volley,1,2,Root_Ranged,,DrawTimeMod,-5,Prozent,eigen (Knotentext)
-ArrowSaver,Ranged,Volley,2,1,QuickDraw,,ArrowSaveChance,25,Prozent,eigen (Knotentext)
-DoubleNock,Ranged,Volley,3,1,ArrowSaver,,ExtraArrowChance,15,Prozent,eigen (Knotentext)
+ArrowSaver,Ranged,Volley,2,1,QuickDraw,,ArrowSaveChance,25,Absolut,eigen (Knotentext)
+DoubleNock,Ranged,Volley,3,1,ArrowSaver,,ExtraArrowChance,15,Absolut,eigen (Knotentext)
 ArrowStorm,Ranged,Volley,4,1,DoubleNock,,,1,Schalter,eigen
 NimbleFeet,Ranged,Volley,1,1,QuickDraw,,AimMoveSpeedMod,5,Prozent,eigen (+5 %-Regel)
 ThrowingArm,Ranged,Trapper,1,1,Root_Ranged,,WeaponCategoryDamageMod_Throwable,10,Prozent,eigen (Knotentext)
