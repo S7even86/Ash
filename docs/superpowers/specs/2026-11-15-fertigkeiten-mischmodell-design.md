@@ -1,6 +1,6 @@
 # Berufe durch Tun, Spielerstufe mit Fähigkeitspunkten (Entwurf)
 
-Stand: 15.11.2026, nachts, ohne Editor. Status: Vorschlag für Kapitel S4, nichts gebaut. Bezug: Roadmap S4, Entscheidung 0002 (alter ESRPG-Weg, durch UMPS überholt), alte Berufe aus der ESRPG-Zeit (`archiv/vor-umps/proposals/2026-10-08-interface-fassung2/berufe.md`), Analyse `G:\ReaAnalyse\analyse.md` (Enshrouded-Fertigkeiten).
+Stand: 15.11.2026, nachts, ohne Editor. Status: Richtung entschieden (S7even 15.11.: „so in etwa bauen wir das“, gern noch etwas mehr), Einzelheiten und Zahlen bleiben vorläufig; nichts gebaut. Bezug: Roadmap S4, Entscheidung 0002 (alter ESRPG-Weg, durch UMPS überholt), alte Berufe aus der ESRPG-Zeit (`archiv/vor-umps/proposals/2026-10-08-interface-fassung2/berufe.md`), Analyse `G:\ReaAnalyse\analyse.md` (Enshrouded-Fertigkeiten).
 
 ## Ziel
 
@@ -102,6 +102,13 @@ Technisch ist das kein Umbau: `UnlockSkill` und `CanBeSkillUnlocked?` bekommen d
 | Weben | Elemental / Elementar | Feuer, Eis, Blitz | Entfachen → Frostbiss → Funkenbogen → **Unwetter** | – |
 | Weben | Nature / Natur | Region schonen, Tiere, Wurzeln | Sanftes Weben (2) → Grünkraft → Tiersprache → **Herzholz** (Wurzeln halten fest) | Leise Hand (weniger Aufmerksamkeit) |
 | Weben | Warding / Schutz | Heilung, Schild, Siegel | Heilkunst (2) → Schutzzeichen → Tiefer Brunnen (2) → **Siegelerbe** | – |
+
+**Mehr Knoten (S7even 15.11.: „gerne noch ein klein bisschen mehr“):**
+- **Nebenzweig für jede Richtung** (zwölf), gleich nach Tier I: Stahltakt, Schwung, Ausweichhieb, Adlerauge, Leichtfüßig (schneller gehen mit gespanntem Bogen), Köder (Fallen locken Tiere), Schwimmer, Feldverband, Geteiltes Feuer (Lagerfeuer wärmt Mitspieler weiter), Bündeln (Zauber länger halten), Leise Hand, Zuflucht (im Schutzkreis mehr Mana).
+- **Brücken zwischen zwei Richtungen** eines Bereichs (acht), erreichbar ab Tier II einer der beiden: Waffenmeister (Waffenwechsel schneller, erster Hieb +10 %), Berserker (unter halbem Leben +10 % Schaden), Meisterschütze (bewegte Ziele leichter), Späher (Getroffene kurz durch Wände sichtbar), Wanderer (Hunger beim Laufen langsamer), Lagerkoch (Essen wirkt für die Gruppe länger), Grünfeuer (Feuerzauber verbrennen kein lebendes Land), Lebensblüte (wo du heilst, sprießen Kräuter).
+- **Brücken zwischen zwei Bereichen** (vier) an den Grenzlinien: Kampfreflexe (Nahkampf + Fernkampf: Ausweichen −10 % Ausdauer), Zauberschuss (Fernkampf + Weben: Pfeile tragen das Element), Kräuterweben (Weben + Allgemein: Heilzauber mit Kräutern statt Mana), Raufbold (Allgemein + Nahkampf: waffenlos stärker).
+- Zusammen rund 75 Knoten. Brücken zeigt die Vorschau als Sechsecke.
+- **Technik:** UMPS kennt nur einen Vorgänger. Brücken brauchen „Vorgänger A oder B“: ein zweites Feld in der Ash-Tabelle `ash_faehigkeiten.csv` und eine kleine Änderung in `CanBeSkillUnlocked?` (beim Bau prüfen, ob die Tabellenzeile das trägt, sonst in `AC_AshVorteile` prüfen).
 
 Die Wurzel jedes Bereichs ist kostenlos. Weben hat zusätzlich die Wurzel „Klare Sicht“ (Mana-Sicht), die mit dem Erwachen frei wird. Die Waffen-Richtungen setzen voraus, dass es die Waffe gibt: Zwei Klingen, Hammer und Wurfwaffen kommen erst mit ihren Waffen-Kapiteln (Skill `neue-waffe-werkzeug`); bis dahin bleiben diese Richtungen sichtbar, aber gesperrt mit dem Satz „Needs a weapon of this kind“.
 
