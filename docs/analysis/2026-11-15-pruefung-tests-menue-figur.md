@@ -39,3 +39,25 @@ Test-Chat nach der [Übergabe 14.11.](2026-11-14-uebergabe-tests-offen.md). Opus
 ## Aus STAND übernommen (15.11.2026)
 
 - **Menüs und Figur, Tests (15.11. nachts, Test-Chat):** Alles selbst prüfbare geprüft, auch die nie beurteilten alten Seiten U4a, U4b, U5, QA 07.11. (Prüfer pt4–pt7, Bauer pt8, Belege H:/ASH/Saved/qa/pt4–pt8, Fenster 52/52, Spielstände byte-gleich). Behoben in H:\ASH: Steinpilz eigenes Modell (6ac0769), Herstellen-Namen „MISSING STRING TABLE ENTRY“ nach CSV-Rundlauf (a231f16), Herstellen bei vollem Rucksack legt ab statt zu vernichten + Reparatur-Meldung (943634b), Warteschlangen-Kacheln mit Einzelabbruch (31e4e82), Titel „Drop all“ (cc9d3ed), Klang Open einmal (4540e46). Offen: Ich-Sicht ohne Kopfschatten (bestätigt, gesperrte Datei), Grab unter Marker nicht nachstellbar. Für S7even: [Handtest](https://claude.ai/artifact/SgTFrrkkXQ5sgTzCgcfkUp) 11 Punkte (Schalter 14/33/50/53, Geschmack, Gehör), [zwei Rechner](https://claude.ai/artifact/Eh96RqLCb295iTJvdR4UnS) 17 Punkte. Alte Seiten U4a/U4b/U5/QA abgelöst. [Bericht](analysis/2026-11-15-pruefung-tests-menue-figur.md).
+
+## Bauliste aus der Fragerunde (15.11. tagsüber)
+
+Bauer b1–b4 (Sonnet) nacheinander im Editor, Opus nahm mit Bild, Commit und Fensterprüfung ab (jeweils 52/52, Spielstände byte-gleich). Belege `H:/ASH/Saved/qa/b1`–`b4`, `qa/ui75`.
+
+| Auftrag | Ergebnis | H:\ASH |
+|---|---|---|
+| Kopfschatten Ich-Sicht | Zwei Ursachen: ThirdPersonCharacter.AshOwnerNoSee und AC_AshFigur.FigurKopfOwner setzten Owner No See. Jetzt Hauptdurchgang aus + Cast Hidden Shadow, Haar in der Dritten Person sichtbar. Kein Tagbild mit Haarschatten (Welt nachts). | ded6f90, AC_AshFigur gespeichert, nicht committet |
+| Kamera am Boden in neuer Welt | Ausleger hing ohne Sockel, solange das Körper-Mesh fehlte; Update Customization ruft SetViewMode neu. | 03e5502 |
+| Sichtfeld 90 | Standard in SAV_Options 80 → 90; vorhandenes Profil bleibt 85 (im Menü stellbar). | 7f8b4fb |
+| Schalter `AshCharakterDateiAn` an | Klassen-Standard an. Handtest 14, 33, 50 bestanden; 53 per Oberfläche nicht auslösbar. | BP_AshGameInstance gespeichert, nicht committet |
+| Steam-Name → Charaktername | Inventar, Pausenmenü-Gruppe, Lager-Schild über `BFL_AshMenuDaten.AnzeigeName`. Mitspieler nicht im Koop belegt. | 5938a95, b2b5b50, BP_LobbyPod nicht committet |
+| Minikarte samt Einstellung weg | Zeile aus den Einstellungen, Widget im HUD eingeklappt (Missionen und Gegnerlager rufen es noch). | 0bbd66d |
+| Sicherung nur im Bett/Dorf, Zurückholen ohne Gäste | Vorhandene Regel `SpeicherOrtP`; Gäste-Sperre nur per Knoten gelesen. | 76ba958 |
+| Pause allein | War schon gebaut; Hinweis zeigt jetzt „Game paused“. | cf0579b |
+| `InventoryReference` nicht speichern | 32 Pfade → 0, Rucksack nach Laden gleich. | 9551a5d |
+| Steam-Sitzung erst beim Betreten | Erst beim Lager einer Welt; wartet fest 3 s statt Rückmeldung. | a5b8595 |
+| L_AshLobby „Get Lobby Component“ | Drei IsValid vor der Kette; Dauerfehler vorher nicht nachstellbar. | gespeichert, nicht committet |
+| Menü-Schriften größer | Größen stehen fest in 41 Widgets (kein zentraler Stil mehr); kleine Texte 1,35×. Pausenmenü (Gruppe 2×2, Band 640) und Lager (Band 680) danach angepasst. | d26090f, f813c89 |
+| Löschen | 31 ESRPG-Kleidungszeilen (35 ohne Quelle, 4 mit Blueprint-Verweis bleiben). `Koepfe/Tmp/Unpacked` gibt es nicht (`Koepfe/Unpacked` ist lebendig). `BFL_Ash_Probe` lässt sich im Editor nicht löschen (defekt). `MI_AshBruche`-Kopie in G:\Game\Ash: Löschen durch Sperrregel blockiert. | a07543d |
+
+**Gelernt:** Breite Suchläufe (alle Blueprints, alle Graphen eines großen Blueprints per DSL) blockierten den Editor 20–85 Min.; nur gezielt lesen. Bauer brechen Hintergrund-Läufe ab, um früh zu berichten: im Briefing „nicht vorzeitig berichten“. Freigaben von S7even nimmt ein Bauer nur wörtlich aus dem Chat an; Löschen von Daten deshalb selbst ausführen.
