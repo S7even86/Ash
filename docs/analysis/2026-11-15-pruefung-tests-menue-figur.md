@@ -5,7 +5,7 @@ Test-Chat nach der [Übergabe 14.11.](2026-11-14-uebergabe-tests-offen.md). Opus
 ## Gebaut (H:\ASH)
 - `6ac0769` Steinpilz wieder mit eigenem Modell `SM_AshPilz_Porcini_v1` (Grenzen geprüft, kein NaN mehr).
 - `a231f16` DT_ItemData: Spalte Name wieder auf Anzeigenamen. Ursache: Der CSV-Rundlauf für den Steinpilz (6ac0769) hatte 542 Namen auf die Zeilennamen zurückgesetzt, Herstellen zeigte „MISSING STRING TABLE ENTRY“.
-- pt8 (Commits siehe STAND): Herstellen mit vollem Rucksack legt das Ergebnis vor der Figur ab und meldet „Backpack full“ (vorher verloren, Zutaten weg; BPC_PlayerInventoryComponent.Craft Item). Warteschlange zeigt die Auftrags-Kacheln, Klick bricht einen Auftrag ab (W_Crafting). Reparatur ohne Material meldet den Grund (Repair Item). Rückfrage „Drop all“ hat den passenden Titel statt „DESTROY“ (W_Inventory). Menü-Klang „Open“ spielt einmal statt 3–5-mal je Öffnen (SFX_AshUI_Open, Begrenzung 1).
+- pt8 (`943634b` Inventar-Komponente, `31e4e82` W_Crafting, `cc9d3ed` W_Inventory, `4540e46` Klang; Fensterprüfung 52/52): Herstellen mit vollem Rucksack legt das Ergebnis vor der Figur ab und meldet „Backpack full“ (vorher verloren, Zutaten weg; BPC_PlayerInventoryComponent.Craft Item). Warteschlange zeigt die Auftrags-Kacheln, Klick bricht einen Auftrag ab (W_Crafting). Reparatur ohne Material meldet den Grund (Repair Item). Rückfrage „Drop all“ hat den passenden Titel statt „DESTROY“ (W_Inventory). Menü-Klang „Open“ spielt einmal statt 3–5-mal je Öffnen (SFX_AshUI_Open, Begrenzung 1).
 
 ## Geprüft und bestanden (ohne S7even)
 - Fehlersuche-Reste: Play-Start ohne Ensure `Matrix.h`/`OriginMax`, keine NaN-Grenzen, keine Meldungen zu W_PlayerStats, AshEyes, InventoryReference, Accessed None (drei Läufe).
