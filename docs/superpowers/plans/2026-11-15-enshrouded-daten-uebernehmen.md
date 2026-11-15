@@ -10,7 +10,7 @@ Alles aus den Enshrouded-Daten, was wörtlich passt, unverändert übernehmen, s
 
 | Was | 1:1? | Begründung |
 |---|---|---|
-| **Prozentwerte je Rang** (40 Prozent-Effekte, z. B. 18 %, 34 %, 12 %) | **ja** | Prozent ist maßstabsfrei, passt direkt auf Ash. |
+| **Prozentwerte je Rang** (40 Prozent-Effekte, z. B. 18 %, 34 %, 12 %) | **nein** (berichtigt 15.11.) | Im Spiel abgelesen: Die Tooltip-Werte weichen meist ab, mehrere Bedeutungen waren falsch. Es gelten die Werte aus dem Spiel, siehe [Ablesung](../../analysis/2026-11-15-enshrouded-im-spiel-abgelesen.md). |
 | **Absolute Werte** (z. B. +15, +20, +7) | nein, umrechnen | Hängen an Enshrouded-Maßstab (Lebenspunkte, Werkzeugschaden). Umrechnen: Wert ÷ Enshrouded-Grundwert × Ash-Grundwert. |
 | **Rang-Aufbau** (93 Knoten, 129 Ränge; je Knoten 1–3 Ränge, meist 1) | **ja** | Bestätigt unseren Entwurf (1 Punkt je Rang, Zahlen-Knoten bis 3 Ränge). |
 | **Regel-Vertrag** Lernen / Zurücknehmen / Neu ordnen mit Ergebnis-Codes | **ja** | Aus den Daten abgeleitet, engine-neutral (Doku §8.2). |
@@ -28,6 +28,8 @@ Alles aus den Enshrouded-Daten, was wörtlich passt, unverändert übernehmen, s
 - Dass Sniper und Athlete dieselbe Kennung `9270071b` tragen, sagt nichts; beide Deutungen können stimmen.
 - Die Bedeutung jedes Knotens ist nur aus seinem Namen geschlossen. Die Spalte „Ash-Attribut“ ist **unsere eigene Festlegung**, die Namen aus `value_names.json` dienen nur als Namensvorlage.
 - Namen, Tooltips, Vorgänger, Kosten, Erfahrungskurve und Punkte je Stufe stehen nicht in den Daten (Teil A der Antwort komplett unbekannt). Belegt ist nur, dass es volles und teilweises Neu-Ordnen sowie Punkte aus Fundstücken gibt.
+
+**Berichtigung nach Ablesen im Spiel (15.11.):** Die Tabelle unten beruht auf den Datenwerten. Im Spiel gelten andere Werte, und mehrere Bedeutungen sind falsch (z. B. Brute = Rohling, Wuchtschaden +10 %; Veteran = Krit-Chance +2 %; Athlete = Leben + 3 × Stärke; InnerFires = Miasma-Zeit +1 min; Mason = Steinmetz, Werkzeuge +10 % gegen Stein). Vor Aufgabe 3 die Spalten „Werte“ und „Bedeutung“ aus der [Ablesung](../../analysis/2026-11-15-enshrouded-im-spiel-abgelesen.md) Abschnitt 1 übernehmen. Aufgabe 1 ist damit für 23 von 33 Knoten erledigt.
 
 ## Zuordnung Enshrouded-Knoten → Ash-Knoten
 
