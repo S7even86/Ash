@@ -45,6 +45,8 @@ Zum Speicher-Umbau: mehrere Charaktere je Spieler, erst Charakter, dann Welt; We
 
 ### Als Nächstes
 
+Ideen aus der ReaAnalyse (Enshrouded, Crimson Desert) sind je Kapitel eingeplant; der Bau-Chat liest beim Start die [Einplanung](analysis/2026-11-15-reaanalyse-einplanung.md) (betrifft Schaden an einer Stelle, Block und Parade, Taumeln, S2, S3, S4, Tiefe nach M1, P1.5, P1.9).
+
 Nach Spielgefühl gegliedert, jedes Kapitel etwa ein halber bis ein Bautag und mit eigenem Handtest (S7even 11.11.) (Stunden aus den Plänen, noch nicht neu geschätzt). Reihenfolge der Gruppen: Kämpfen, Bewegen, Bauen, Welt, dann **M1**; danach Tiefe, Tester-Build, **M2**. Handtest je Kapitel nach Regel 0010; ob kleine Kapitel einen Handtest teilen dürfen, entscheidet S7even.
 
 **Kämpfen** ([Schaden](superpowers/specs/2026-11-02-schaden-eine-stelle-design.md), Aufgaben g11–g15 im [Plan U6](superpowers/plans/2026-11-05-u6-ash-eigenes.md), [Übergabe Probe](analysis/2026-11-08-uebergabe-probe-harte-teile.md))

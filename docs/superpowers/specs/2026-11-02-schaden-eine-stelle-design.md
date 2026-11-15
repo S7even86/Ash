@@ -75,6 +75,10 @@ Aus `docs/reference/fremde-spiele-analyse.md` §3.2a, abgeglichen mit dem Balanc
 
 Nicht hier, sondern im Schwert-Kapitel: Super-Rüstung bei schwerer Kombo und Aufladen, Treffer nur im Animations-Fenster.
 
+### 6. Ergänzungen aus der ReaAnalyse (15.11., Vorschläge)
+
+Aus der [Einplanung](../../analysis/2026-11-15-reaanalyse-einplanung.md), Punkte 2 bis 6 und 14: Werkzeugschaden je Stoff, Anfälligkeit des Ziels je Schadensart, Rüstungs-Durchschlag, Spalten `gruppe` und `stufe` je Gegner, Todesursache im Schadensweg, Krit in zwei Werten (genauer ansehen). Noch nicht von S7even entschieden.
+
 ## Was nicht dazugehört
 
 - Ausdauer-Kosten je Schlag und Haltung „müde“ (Kapitel 7).
