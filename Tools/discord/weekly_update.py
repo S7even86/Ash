@@ -14,8 +14,8 @@ Tools/discord/wochen-notiz.md (englisch) und wochen-notiz-de.md (deutsch):
 kurzer Text der Woche (S7even 08.11.: Text oben, Bereichsliste darunter).
 Wenn die Datei in den letzten 7 Tagen geändert wurde, steht ihr Inhalt oben.
 
-Aufruf:  python weekly_update.py            schickt
-         python weekly_update.py --dry-run  zeigt nur an
+Aufruf:  python weekly_update.py            zeigt nur den Entwurf an
+         python weekly_update.py --senden   schickt (nur nach Freigabe durch S7even, 15.11.)
 """
 import collections
 import json
@@ -84,7 +84,8 @@ def build(subjects, lang="en"):
 
     lines = ["**" + L["titel"].format(d=time.strftime(L["datum"])) + "**", ""]
     notiz = Path(__file__).with_name(L["notiz"])
-    if notiz.exists() and time.time() - notiz.stat().st_mtime < DAYS * 86400:
+    # 6 statt 7 Tage: sonst kommt die Notiz der Vorwoche beim nächsten Lauf nochmal (15.11.)
+    if notiz.exists() and time.time() - notiz.stat().st_mtime < (DAYS - 1) * 86400:
         lines += [notiz.read_text(encoding="utf-8").strip(), ""]
     if counts:
         lines.append(L["kopf"])
@@ -121,7 +122,7 @@ if __name__ == "__main__":
     if not subjects:
         sys.exit("Keine Commits diese Woche, nichts zu posten.")
     texte = {lang: build(subjects, lang) for lang in SPRACHEN}
-    if "--dry-run" in sys.argv:
-        print("\n\n".join(texte.values()))
-    else:
+    if "--senden" in sys.argv:
         print("Discord:", send(texte))
+    else:
+        print("\n\n".join(texte.values()))
