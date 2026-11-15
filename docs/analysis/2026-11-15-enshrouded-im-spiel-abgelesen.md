@@ -86,6 +86,44 @@ Kosten = Münzen-Zahl aus Abschnitt 2.
 - **Rucksack:** Raster mit 8 Plätzen je Reihe, Aktionsleiste mit 8 Plätzen plus zweite Leiste per ALT, rechts Gegenstand mit Stufe, Seltenheit und Kurztext.
 - **Startmenü und Sitzung:** Spielen → Sitzung starten / Beitreten / geteilte Abenteuer. 10 Weltplätze je Ablage (lokal, Steam, Abonnements), Sortierung nach letztem Spielen, Welt zeigt Flammenstufe, aktive Altäre, Schwierigkeit. Sitzungsmodus Offline (1 Spieler) / Freunde / Öffentlich (je 6 Spieler), mit Passwort, Text- und Sprachchat und der Rolle beim Beitreten (Vollmitglied oder Teilnehmer, mit Rechte-Symbolen).
 
+### 8. Mechaniken aus Tutorial, Tagebuch und Karte (zweite Runde, 15.11.)
+Von jedem Tutorial-Eintrag ist nur Seite 1 gelesen (Weiterblättern braucht die Tastatur).
+
+**Fortschritt und Fähigkeitspunkte**
+- Fähigkeitspunkte gibt es **durch Stufenaufstieg und durch das Zerstören von Miasmawurzeln** an den Elixierbrunnen. Eine Wurzel gibt **allen Spielern in der Nähe** einen Punkt, jedem Spieler aber nur einmal je Pflanze, auch wenn sie nachwächst. → Für Ash: Punkte auch aus der Welt (z. B. an Siegeln), koopfreundlich und nicht farmbar.
+- Elixierbrunnen liegen immer im Nebel und sind als Herausforderung gebaut.
+- Die erste Hauptquest gibt **1000 Erfahrung**, genau eine Stufe. Quests sind „Weltquests“, einmal je Welt abschließbar.
+- **Sets:** Gegenstände eines Gebiets bilden Sammlungen (z. B. Bausteine 15, rohe Lebensmittel 11, Gerichte 10). Ein volles Set gibt 50 Erfahrung, manche schalten Rezepte frei. Unentdeckte Gegenstände zeigen Hinweise, die man von NPCs oder Notizen bekommt. → Für Ash: Entdecken gibt Erfahrung, passt zur Sinn-Regel.
+- **Erbauer-Warten:** hinaufklettern, an der Flamme sprechen, dann erscheinen Elixierbrunnen und Refugien auf der Karte, und die Warte wird Schnellreisepunkt.
+- **Obelisken:** erzählen Geschichte und verraten Schreine (Funken für die Flamme) und Miasmawurzeln.
+
+**Welt und Überleben**
+- **Miasma:** tödlicher Nebel, wird zum Talende dichter. Die Passierstufe kommt von der Flamme, im Nebel tickt eine Zeit (Grundwert 5 min). Schätze im Nebel sind selten und wertvoll.
+- **Tod:** Wiederbelebung am letzten Leuchtfeuer oder an der Basis. Man verliert alles **außer der Aktionsleiste**, dazu entsteht ein Grabstein, der auf der Karte markiert ist.
+- **Klima:** Kälte zieht die Frostresistenz ab. Essen, warme Rüstung und Feuer erhöhen sie. Ist sie aufgebraucht, folgt Unterkühlung mit schnellem Lebensverlust.
+- **Ausgeruht:** sicher und warm sitzen oder schlafen. Die Buff-Dauer lädt sich beim Ausruhen auf.
+- **Kochen:** am Lagerfeuer oder an Kochstationen. Die Wirkung hängt von der Kategorie ab (Fleisch, Gemüse, Früchte), drei Nahrungsplätze.
+- **Haltbarkeit:** Waffen, Werkzeuge und Fackeln nutzen sich ab und werden an der Werkbank repariert.
+- **Dietriche:** öffnen verschlossene Türen und Truhen automatisch, aus Metallschrott.
+- **Landschaftsbau:** In der Basis mit dem Bauhammer bleibt alles. Außerhalb (Spitzhacke, Sprengstoff) setzt sich das Gelände **nach einiger Zeit zurück**.
+- **Basis:** Der Flammenaltar gründet sie und zeigt den Baubereich. Der Bereich wächst mit der Flamme.
+
+**Bewohner, Tiere, Pflanzen**
+- **Überlebende** befreit man aus Krypten mit dem Beschwörungsstab. Sie schalten Handwerk frei. Sie brauchen Nahrung und ein **geschütztes Bett** (Dach und genug Wände), um glücklich zu sein. Glückliche Bewohner sind für Flammen-Aufwertungen nötig.
+- **Tiere zähmen:** mit passendem Futterköder, schleichend nähern, Köder in Sichtweite werfen, beim Fressen näher, streicheln. Nach mehreren Malen trägt man das Tier nach Hause. Es braucht Schlafplatz, Futter und Schutz vor Raubtieren. Zwei glückliche Tiere und ein zusätzliches Bett ergeben Nachwuchs. → Passt direkt zu Ash Stall und Gehege.
+- **Gießkanne:** zeigt an Setzlingen das Wachstumsstadium (die Höchststufe ist einstellbar, z. B. damit Bäume klein bleiben), den passenden Boden (dort wächst es schneller) und den Wasserbedarf.
+- **Angeln:** Biss abwarten, schnell anschlagen, mit Links/Rechts gegen die Fischbewegung die Fisch-Ausdauer leeren, einholen, bevor die Schnur reißt.
+
+**Bewegung**
+- **Gleiter:** wird aus Miasma-Holz hergestellt, das von toten Bäumen im Nebel kommt. Leertaste in der Luft, verbraucht Ausdauer.
+- **Greifhaken:** an Ankerpunkten, verbraucht Ausdauer. Rezept an der Werkbank: 4 Metallschrott, 7 Garn, 10 Miasma-Sporen.
+- **Kletterwände:** nur Wände mit Eisengitter, Klettern kostet Ausdauer, bei 0 fällt man.
+
+**Bedienung (Vorlagen für Ash-Menüs)**
+- **Rezeptansicht:** Jede fehlende Zutat zeigt, **wo man sie findet** (z. B. „Brut-Gegner, Hochweiden-Miasma“). Rezepte lassen sich anpinnen. Bekannte Werkstätten lassen sich im Tagebuch aus der Ferne ansehen.
+- **Quests:** verfolgte Quest oben, Haupt- und Nebenquests, Belohnung mit Gegenstand und Erfahrung, Schwierigkeit, Ort, „Auf Karte anzeigen“, Schalter „Wichtige Quests automatisch verfolgen“.
+- **Karte:** Pergament mit Nebel, Legende „Menschen & Orte“, Marker-Filter. Links stehen Flammenstufe, aktive Altäre (0/2), Überlebende (0/11) und platzierte Wasserquellen (0/1). Dazu Schnellreise zum letzten Altar, Wegpunkt setzen und finden, Zoomen.
+
 ## Fehler
 - Tastatureingaben der Bildschirmsteuerung kommen im Spiel nicht an, auch nicht als Hardware-Codes. Mausklicks und Ziehen gehen. S7even hat den Baum selbst geöffnet.
 - Das Mausrad zum Zoomen wirkt nicht. Ziehen verschiebt die Ansicht.
