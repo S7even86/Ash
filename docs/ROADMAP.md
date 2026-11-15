@@ -47,27 +47,30 @@ Zum Speicher-Umbau: mehrere Charaktere je Spieler, erst Charakter, dann Welt; We
 
 Ideen aus der ReaAnalyse (Enshrouded, Crimson Desert) sind je Kapitel eingeplant; der Bau-Chat liest beim Start die [Einplanung](analysis/2026-11-15-reaanalyse-einplanung.md) (betrifft Schaden an einer Stelle, Block und Parade, Taumeln, S2, S3, S4, Tiefe nach M1, P1.5, P1.9).
 
+**Werte-Formeln (S7even 15.11., entschieden):** Jeder Wert kommt aus einer Formel mit Parametern ([Entwurf](superpowers/specs/2026-11-15-werte-formeln-design.md), Rechner `Tools/ash_tables/formeln_pruefung.py`). Schadensweg wie Crimson Desert, Krit 5 % / +150 %, Rüstung als Minderung in % (Leinen 10 bis Platte 55 %), Waffen und Gegner +18 % je Stufe, Gegner fest je Ort, Koop mit mehr Leben und mehr Gegnern, Erfahrung 1000 × (1 + 0,25 × (Stufe − 1)). Die Zuordnung aller Ideen 1–60 steht dort in Abschnitt 10 und unten an den Kapiteln.
+
 Nach Spielgefühl gegliedert, jedes Kapitel etwa ein halber bis ein Bautag und mit eigenem Handtest (S7even 11.11.) (Stunden aus den Plänen, noch nicht neu geschätzt). Reihenfolge der Gruppen: Kämpfen, Bewegen, Bauen, Welt, dann **M1**; danach Tiefe, Tester-Build, **M2**. Handtest je Kapitel nach Regel 0010; ob kleine Kapitel einen Handtest teilen dürfen, entscheidet S7even.
 
 **Kämpfen** ([Schaden](superpowers/specs/2026-11-02-schaden-eine-stelle-design.md), Aufgaben g11–g15 im [Plan U6](superpowers/plans/2026-11-05-u6-ash-eigenes.md), [Übergabe Probe](analysis/2026-11-08-uebergabe-probe-harte-teile.md))
 - Probe der harten Teile: Beleg, dass Ash-Nahkampf und Kleidung am MetaHuman auf UMPS laufen (höchstens 2 Bautage)
-- Schaden an einer Stelle: alle Schadens-, Rüstungs- und Haltbarkeitswerte aus einer Tabelle
-- Kombo-Fenster und schwere Kombo (8 h)
-- Block und Parade ohne Schild (6 h)
-- Taumeln mit Kamerastoß (5 h)
-- Lauf- und Schleich-Angriff (3 h)
-- Hinrichtung (6 h)
+- Schaden an einer Stelle: alle Schadens-, Rüstungs- und Haltbarkeitswerte aus einer Tabelle; dazu `AC_AshVorteile` (vorgezogen aus S4), Schadensweg, Waffenleiter, Rüstung in %, Krit, Gegner nach Stufe, Rang und Spielerzahl, Reparatur (Ideen 2–6, 21, 22, 46)
+- Kombo-Fenster und schwere Kombo (8 h); Kombo-Bonus als Boni-Quelle
+- Block und Parade ohne Schild (6 h); Ereignisse für Vorteile (7), unsichtbarer Wucht-Balken (42)
+- Taumeln mit Kamerastoß (5 h); Ausdauer-Formel, Pause nach Treffer (8)
+- Lauf- und Schleich-Angriff (3 h); Schleichangriff +900 %
+- Hinrichtung (6 h); bei vollem Wucht-Balken, +500 %
 - Feinschliff der Waffen (6 h)
 
 **Bewegen** ([Bewegungs-Sichtung](analysis/2026-11-09-bewegung-metahuman-vergleich.md), Empfehlung 9–12 Bautage mit dem Kampf)
 - GASP als Grundart: Gehen, Laufen, Springen am MetaHuman (S7even 10.11.)
-- Bewegungsarten tauschen: je Art die beste Quelle einsetzen (Klettern, Schwimmen)
+- Bewegungsarten tauschen: je Art die beste Quelle einsetzen (Klettern, Schwimmen); Ausdauer je Tätigkeit (9)
 
 **Bauen** ([Schritte](superpowers/plans/2026-11-05-u3b-bauen-schritte.md))
 - Hausteile anlegen: Häuser aus Ash-Teilen, Gruppe für Gruppe
 - Aufwerten der Bauteile
 - Rückgabe beim Abriss und Fahne als Land-Anspruch
 - Platzierbares: Betten, Stationen, Dekoration
+- Bauen mit Ergebnis und Grund, Sperrzonen, Vorschau in drei Farben, Grenzen je Basis, Anbindung (Ideen 53–57)
 - Testkarte und Handtest Bauen
 
 **Welt** ([Schritte](superpowers/plans/2026-11-05-u6a-schritte.md))
@@ -80,7 +83,8 @@ Nach Spielgefühl gegliedert, jedes Kapitel etwa ein halber bis ein Bautag und m
 **Tiefe nach M1** ([Plan U6](superpowers/plans/2026-11-05-u6-ash-eigenes.md))
 - Sonderformen: Dachschrägen, Ecken, übrige 61 Bauteile
 - Verderben (10 h)
-- Baupläne und gelernte Rezepte (10 h)
+- Baupläne und gelernte Rezepte (10 h); Kartennebel und Rezepte reisen mit dem Charakter, Rezepte ab Berufsstufe, Rezept zeigt Fundort (Ideen 11, 12, 28)
+- Traglast: über der Grenze langsamer, nie gesperrt (Idee 18)
 - Stationsstufen (4 h)
 - Weitere Pfeilarten (5 h)
 
@@ -89,9 +93,11 @@ Nach Spielgefühl gegliedert, jedes Kapitel etwa ein halber bis ein Bautag und m
 - Steam und Koop wie im alten Build (4 h)
 - Packen und Prüfen im Paket allein (6 h)
 - Koop mit dem Freund über Steam, Weitergabe an die Tester (3 h plus Termin)
+- Sitzungsrollen beim Beitreten zusammen mit „Rechte an Bauten“ (Idee 50)
 - **M2 Gleichstand:** gepacktes Spiel, erster Koop über Steam, rund 31–37 Bautage nach Start von M0
 
 Eigene Runden nach Wunsch von S7even, vor Schaden/Nahkampf möglich: Kisten (drei Truhen aus dem alten Ash) und Übersetzung.
+- **U4b Nachtrag Einstellungen** (Idee 39): Stärke des Bildschirmschüttelns, Schadenszahlen an/aus (Standard aus), Helm verstecken, Textgröße, Spinnen verstecken, Stimme und Text getrennt.
 - **Übersetzung Deutsch nachziehen** (S7even 14.11., später): Game.locres ist vom 09.11., fast alle neueren Menütexte bleiben auf Deutsch englisch. Ablauf: Gather, `Tools/po_fuellen.py`, Import, Compile; danach deutsche Bögen aller Fenster prüfen (Werkzeuge `Tools/ed57_*`/`ed58_run.py`) und fest eingetippte Texte finden, die nicht über ST_AshUI laufen.
 
 ### Was aus den alten ESRPG-Kapiteln 1–17 wird
@@ -107,13 +113,13 @@ Startet nach M2. Jedes Kapitel endet mit einem Handtest im Koop. Einzelheiten: [
 
 | Nr | Kapitel | Was danach geht |
 |---|---|---|
-| S1 | Gegner und Wildtiere | Banditen (drei Arten), Wolf, Bär, Hirsch jagen, fliehen, kämpfen; nur in Spielernähe |
-| S2 | Zustände | Kälte durch Kleidung, Wetter, Feuer; Ausdauer und Müdigkeit spürbar |
-| S3 | Klettern und Überspringen | über Zäune, Mauern, Felsen im Koop; baut auf GASP auf, kommt vor Ruine und Tal (S7even 08.11.) |
-| S4 | Fertigkeiten durch Nutzung | Berufe (Holzfäller, Bergmann, Jäger, Zimmermann, Schneider, Schmied) steigen beim Tun und schalten Ertrag und Rezepte frei; Quests und Töten heben die Spielerstufe, jede Stufe gibt Fähigkeitspunkte für den Baum (vier Bereiche mit je drei Richtungen: Nahkampf, Fernkampf, Allgemein, Weben/Mana ab dem Erwachen; [Vorschau](https://claude.ai/artifact/Gyc9wmKBPTmkVB9hqx5af1)) ([Entwurf](superpowers/specs/2026-11-15-fertigkeiten-mischmodell-design.md) 15.11., für den Slice entschieden; nächster Schritt Fähigkeiten-Tabelle ohne Editor) |
-| S5 | Weltzustand, Siegel, Mana | Siegel reparieren, Mana-Sicht nach dem Erwachen, Heilung als einziger Zauber |
-| S6 | Ruine und General | Ruine als eigener Bereich, Skelett-Wache, General als Boss mit zwei Phasen |
-| S7 | Questkette, Dialoge, Dorf | „Der verschwundene Auftraggeber“ in acht Schritten, vier Dorf-NPCs, Journal, Koop-Abstimmung |
+| S1 | Gegner und Wildtiere | Banditen (drei Arten), Wolf, Bär, Hirsch jagen, fliehen, kämpfen; nur in Spielernähe; feste Gegnerstufe je Ort, Koop-Anzahl ([Formeln](superpowers/specs/2026-11-15-werte-formeln-design.md) §5) |
+| S2 | Zustände | Kälte durch Kleidung, Wetter, Feuer; Ausdauer und Müdigkeit spürbar; Kälte als Vorrat, Nässe, Ausgeruht mit Bedingungen, drei Nahrungsplätze, Status-Fenster, Wiederbeleben, Leben-Erholung nur satt, Tod mit Rucksack im Grab (Ideen 10, 13, 16, 31–33, 35, 44; Formeln §4, §7) |
+| S3 | Klettern und Überspringen | über Zäune, Mauern, Felsen im Koop; baut auf GASP auf, kommt vor Ruine und Tal (S7even 08.11.); markierte Kletterflächen, Aussichtspunkte (Ideen 34, 38) |
+| S4 | Fertigkeiten durch Nutzung | Berufe (Holzfäller, Bergmann, Jäger, Zimmermann, Schneider, Schmied) steigen beim Tun und schalten Ertrag und Rezepte frei; Quests und Töten heben die Spielerstufe, jede Stufe gibt Fähigkeitspunkte für den Baum (vier Bereiche mit je drei Richtungen: Nahkampf, Fernkampf, Allgemein, Weben/Mana ab dem Erwachen; [Vorschau](https://claude.ai/artifact/Gyc9wmKBPTmkVB9hqx5af1)) ([Entwurf](superpowers/specs/2026-11-15-fertigkeiten-mischmodell-design.md) 15.11., für den Slice entschieden; nächster Schritt Fähigkeiten-Tabelle ohne Editor); Erfahrungsformeln, +3 % Leben und Ausdauer je Stufe, Berufe 100 × 3^(Stufe − 1) (Ideen 1, 20, 24; Formeln §6, §8) |
+| S5 | Weltzustand, Siegel, Mana | Siegel reparieren, Mana-Sicht nach dem Erwachen, Heilung als einziger Zauber; Fähigkeitspunkt am Siegel (Idee 23) |
+| S6 | Ruine und General | Ruine als eigener Bereich, Skelett-Wache, General als Boss mit zwei Phasen; Dietriche für eine verschlossene Truhe (Idee 49) |
+| S7 | Questkette, Dialoge, Dorf | „Der verschwundene Auftraggeber“ in acht Schritten, vier Dorf-NPCs, Journal, Koop-Abstimmung; Sammel-Sets, Journal Welt/persönlich, Quest-Fenster (Ideen 25–27) |
 | S8 | Tal, Wetter, Politur | Waldtal statt Tester-Karte, Himmel und Wetter neu, 60 Bilder/s, Abspann mit Lizenzen |
 | S9 | Freundes-Test | Fehler beheben, Tag `slice-01` |
 
@@ -129,19 +135,21 @@ Ziel: Hauptstory von etwa 40 bis 70 Stunden plus Sandbox, Steam, PC, allein voll
 
 | Nr | Kapitel | Was danach geht |
 |---|---|---|
-| P1.1 | Ordensruine als Sitz | eigene Basis mit Ausbaustufen |
-| P1.2 | Kleine Siedlung | Bewohner mit Berufen, Wachen, Bauhilfe |
-| P1.3 | Jahreszeiten | sichtbare Jahreszeiten, danach Anbau und Tierhaltung |
+| P1.1 | Ordensruine als Sitz | eigene Basis mit Ausbaustufen; Gebäude als Bauplan speichern (Idee 58) |
+| P1.2 | Kleine Siedlung | Bewohner mit Berufen, Wachen, Bauhilfe; glücklich mit Nahrung und geschütztem Bett (Idee 30) |
+| P1.3 | Jahreszeiten | sichtbare Jahreszeiten, danach Anbau und Tierhaltung; Tiere zähmen, Gießkanne (Ideen 29, 47) |
 | P1.4 | Ruf und Dialoge | Ruf bestimmt, was NPCs sagen und anbieten |
-| P1.5 | Ausrüstung in der Tiefe | Qualitätsstufen, Nebenhand, Kleidungsschichten, alle Stationen |
+| P1.5 | Ausrüstung in der Tiefe | Qualitätsstufen, Nebenhand, Kleidungsschichten, alle Stationen; Eigenschaften (gut 1, meisterhaft 2, zufällig aus kleiner Liste), Beute-Chance (Ideen 15, 17) |
 | P1.6 | Reittiere | reiten statt laufen |
 | P1.7 | Zweite Region | Hochland und Schnee, mit Verderbnis |
 | P1.8 | Weltreaktion | Bedrohungsstufe reagiert auf die Spieler |
-| P1.9 | Reisen und Karte | Kutsche als Schnellreise, Karte aufdecken |
-| P1.10 | Schwierigkeitsgrade | leicht bis schwer wählbar |
+| P1.9 | Reisen und Karte | Kutsche als Schnellreise, Karte aufdecken; Karte mit Nebel, Legende, Wegpunkt, Aussichtspunkte (Ideen 37, 38) |
+| P1.10 | Schwierigkeitsgrade | leicht bis schwer wählbar; Welt-Regeln je Spielstand als letzter Formel-Faktor (Idee 36, Formeln §9) |
 | P1.11 | Quests Kapitel 1 | weitere Generäle, der Verräter tritt auf |
 
 **Stufe P2: Ausbau:** weitere Regionen (Sumpf, Küste, Inseln, Unterwelt), Boote, Karren/Packtiere, Schleichen/Diebstahl/Recht, weitere Völker auf MetaHuman-Grundlage, dedizierte Server, Gamepad und Konsolen, Storymitte/Finale/mehrere Enden, Hardcore-Modus, Vertonung.
+
+**Nach dem Slice, ohne feste Stelle:** Fokus und Waffen-Spezialangriffe (Idee 43), Angeln als eigenes Werkzeug-Kapitel (Idee 48).
 
 **Begleitend, ohne feste Stelle:** Schild zum Schwert, Kirschholz, Halterungen auf drei Sockeln, vollständige englische Übersetzung. Kleinere Ideen: `brainstorming/`.
 
@@ -156,6 +164,7 @@ Ziel: Hauptstory von etwa 40 bis 70 Stunden plus Sandbox, Steam, PC, allein voll
 
 ## Letzte Pflege
 
+- 15.11.2026 abends: Werte-Formeln entschieden, alle Ideen 1–60 aus der ReaAnalyse den Kapiteln zugeordnet.
 - 15.11.2026: Stand auf 15.11. (Menüs, Figur, Speicher gebaut und selbst geprüft, Handtests offen); U5 und Speicher-Umbau nachgetragen; STAND gekürzt.
 - 11.11.2026: „Als Nächstes“ in kleine Kapitel geteilt und nach Spielgefühl gegliedert (Kämpfen, Bewegen, Bauen, Welt, Tiefe, Tester-Build); Roadmap neu gegliedert, Speicher-Umbau als eigene Zeile.
 - 10.11.2026: U5-Stand nachgetragen, Bewegungs-Entscheidung (GASP als Grundart), Charakter-Welt-Trennung als neues Thema.

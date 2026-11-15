@@ -79,6 +79,10 @@ Nicht hier, sondern im Schwert-Kapitel: Super-Rüstung bei schwerer Kombo und Au
 
 Aus der [Einplanung](../../analysis/2026-11-15-reaanalyse-einplanung.md), Punkte 2 bis 6 und 14: Werkzeugschaden je Stoff, Anfälligkeit des Ziels je Schadensart, Rüstungs-Durchschlag, Spalten `gruppe` und `stufe` je Gegner, Todesursache im Schadensweg, Krit in zwei Werten (genauer ansehen). Noch nicht von S7even entschieden.
 
+### 7. Entschieden am 15.11. (Werte-Formeln)
+
+Die Vorschläge aus §5 und §6 sowie offene Frage 1 (Rüstung je Stoff: Minderung in %, Leinen 10 bis Platte 55 %) und Frage 2 (Spieler-Grundwerte als Zeilen `spieler,*`) sind im [Entwurf Werte-Formeln](2026-11-15-werte-formeln-design.md) entschieden. Dieses Kapitel baut dazu `AC_AshVorteile` und übernimmt die Parameter aus `Tools/ash_tables/formeln_pruefung.py`.
+
 ## Was nicht dazugehört
 
 - Ausdauer-Kosten je Schlag und Haltung „müde“ (Kapitel 7).

@@ -4,6 +4,8 @@ Stand 15.11.2026. Grundlage: [Analyse](2026-11-14-reaanalyse-enshrouded-crimson-
 
 **Regel für die Bau-Chats:** Jeder Punkt wird erst in seinem Kapitel gebaut (Regel 0010). Der Chat dieses Kapitels liest diese Liste beim Start und nimmt die Punkte mit, die „direkt einbauen“ sind. Punkte „genauer ansehen“ bekommen dort zuerst eine kurze Prüfung und eine Frage an S7even.
 
+**Abends entschieden (15.11.):** Alle „genauer ansehen“-Punkte sind entschieden, und jede Idee hat ihr Kapitel; maßgeblich ist Abschnitt 10 im [Entwurf Werte-Formeln](../superpowers/specs/2026-11-15-werte-formeln-design.md), dort stehen auch die Formeln für die Werte.
+
 **1:1 aus den Daten (15.11.):** [Plan 1:1-Übernahme der Enshrouded-Daten](../superpowers/plans/2026-11-15-enshrouded-daten-uebernehmen.md) – Prozentwerte, Rang-Aufbau, Regel-Vertrag, Zusammenrechnen und Attribut-Namen; Zuordnung von 33 Enshrouded-Knoten zu Ash-Knoten.
 
 ## Direkt einbauen
