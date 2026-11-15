@@ -35,3 +35,7 @@ Test-Chat nach der [Übergabe 14.11.](2026-11-14-uebergabe-tests-offen.md). Opus
 ## Offen
 - Handtest-Seiten: [Menü und Figur](https://claude.ai/artifact/SgTFrrkkXQ5sgTzCgcfkUp) jetzt 11 Punkte (Schalter 4, Geschmack 5, Gehör 2), [zwei Rechner](https://claude.ai/artifact/Eh96RqLCb295iTJvdR4UnS) 17 Punkte (neu 110–113 aus U4a/U4b). Die alten Seiten U4a, U4b, U5 und QA 07.11. sind damit abgelöst.
 - Fragen in STAND unter „Fragen für morgens“.
+
+## Aus STAND übernommen (15.11.2026)
+
+- **Menüs und Figur, Tests (15.11. nachts, Test-Chat):** Alles selbst prüfbare geprüft, auch die nie beurteilten alten Seiten U4a, U4b, U5, QA 07.11. (Prüfer pt4–pt7, Bauer pt8, Belege H:/ASH/Saved/qa/pt4–pt8, Fenster 52/52, Spielstände byte-gleich). Behoben in H:\ASH: Steinpilz eigenes Modell (6ac0769), Herstellen-Namen „MISSING STRING TABLE ENTRY“ nach CSV-Rundlauf (a231f16), Herstellen bei vollem Rucksack legt ab statt zu vernichten + Reparatur-Meldung (943634b), Warteschlangen-Kacheln mit Einzelabbruch (31e4e82), Titel „Drop all“ (cc9d3ed), Klang Open einmal (4540e46). Offen: Ich-Sicht ohne Kopfschatten (bestätigt, gesperrte Datei), Grab unter Marker nicht nachstellbar. Für S7even: [Handtest](https://claude.ai/artifact/SgTFrrkkXQ5sgTzCgcfkUp) 11 Punkte (Schalter 14/33/50/53, Geschmack, Gehör), [zwei Rechner](https://claude.ai/artifact/Eh96RqLCb295iTJvdR4UnS) 17 Punkte. Alte Seiten U4a/U4b/U5/QA abgelöst. [Bericht](analysis/2026-11-15-pruefung-tests-menue-figur.md).

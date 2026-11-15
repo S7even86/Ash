@@ -116,3 +116,7 @@ Quelle: `J:\Lager\AshLager_Anims` (ersetzt das alte Lager und die Sichtungskarte
 ## Offen
 - Welche Montage `DA_HoldableAnimSettings_MeleeAxe` und `_BuildHammer` heute abspielen, steht nur im Editor (Datenasset lesen).
 - Lager-Clips (1879 FBX) sind nicht je Handlung sortiert; `docs/reference/animationen.md` und die Sichtungskarten helfen beim Suchen.
+
+## Aus STAND übernommen (15.11.2026)
+
+- **Animations-Kandidaten (14.11.):** Je Lücke der Bedarfsliste Kandidaten aus dem Anims-Lager herausgesucht, nur nach Namen ([Bedarfsliste, Abschnitt Kandidaten](analysis/2026-11-10-animationen-bestand-bedarf.md#kandidaten-aus-dem-anims-lager-1411)). Free100 und Survival_RPG decken fast alle harten Lücken ohne Umrechnung ab. Sichtungskarten gebaut: 8 Karten `L_Sicht_Anim_…` im Anims-Lager (250 Kandidaten, je 27–38 Figuren) und eine Figuren-Karte (24 Paket-Figuren), Anleitung §39, Liste `J:\Lager\AshLager_Anims\Saved\anim_sichtung.json`. Urteilsseite steht: [Animations-Urteil](https://claude.ai/artifact/W2rK88mVEqgvybtYTqDskT) (nehmen / vielleicht / nein je Nummer, Sammlung `urteile` in der Seiten-Datenbank). Offen: S7even sieht die Karten an (Alt + S) und urteilt auf der Seite; danach Gewähltes umrechnen und einbauen.

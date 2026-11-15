@@ -124,3 +124,7 @@ Vorschlag (Namen vorläufig, EN zuerst):
 2. Höchststufe der Spielerstufe im Slice: 15 (vorläufig)?
 3. Berufe-Liste: die sechs oben (vorläufig) oder nur die drei Herstell-Berufe vom 08.10.?
 4. Geben Berufs-Handlungen auch ein wenig normale Erfahrung? Vorläufig nein (Vorlage 08.10.).
+
+## Aus STAND übernommen (15.11.2026)
+
+- 15.11. nachts, S4 nach Zusammenfassung von S7even (Berufe durch Tun; Quests und Töten geben Erfahrung für die Spielerstufe; jede Stufe gibt Fähigkeitspunkte wie bei Enshrouded; Vorbereitung ohne Editor): UMPS-Gesamtstufe = Spielerstufe, UMPS-Baum = Fähigkeitsbaum mit drei Bereichen (Nahkampf, Fernkampf, Durchhalten) und einem gemeinsamen Punkte-Topf. (1) Ein Punkt je Stufe (vorläufig) oder zwei? (2) Höchststufe im Slice 15 (vorläufig)? (3) Sechs Berufe (Holzfäller, Bergmann, Jäger, Zimmermann, Schneider, Schmied; vorläufig) oder nur die drei Herstell-Berufe vom 08.10.? (4) Berufs-Handlungen geben keine normale Erfahrung (vorläufig, Vorlage 08.10.)? [Entwurf](superpowers/specs/2026-11-15-fertigkeiten-mischmodell-design.md) [Chat: local_122dd5e7-5183-4dc6-ac07-bdb7fe00aba2]

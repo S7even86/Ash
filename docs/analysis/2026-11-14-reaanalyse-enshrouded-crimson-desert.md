@@ -168,3 +168,7 @@ Für Ash: Die Qualitätsstufen „gut“ und „meisterhaft“ (Crafting Stufe 1
 ## Kurz
 
 Brauchbar sind drei Dinge: **Fertigkeits-Ränge als Datenzeilen mit Summe je Attribut** (für S4), **die Attribut-Liste als Prüfliste** für die Schadenstabelle (Werkzeug je Stoff, Anfälligkeit je Schadensart, Durchschlag, Regenerations-Pause, Nässe) und **Ereignisse für Parade, perfektes Ausweichen und Tod**. Beim Speichern ist Ash schon weiter als die Vorlage. Offen ist nur, ob die Weltliste die ganze Welt lädt, und die Sperre während des Speicherns. Alles andere ist fremde Engine-Technik ohne Nutzen für Unreal.
+
+## Aus STAND übernommen (15.11.2026)
+
+- **Ideen aus G:\ReaAnalyse (14./15.11., Enshrouded/Crimson Desert):** [Analyse](analysis/2026-11-14-reaanalyse-enshrouded-crimson-desert.md), **[Einplanung je Kapitel](analysis/2026-11-15-reaanalyse-einplanung.md)** (12 Punkte direkt einbauen, 7 genauer ansehen; die Spielstand-Punkte sind seit 13.11. gebaut). Für S4 (15.11.): Entwurf „Berufe durch Tun, Spielerstufe mit Fähigkeitspunkten“ ([Entwurf](superpowers/specs/2026-11-15-fertigkeiten-mischmodell-design.md)). Schaden-Entwurf §6 verweist auf die Punkte für „Schaden an einer Stelle“.

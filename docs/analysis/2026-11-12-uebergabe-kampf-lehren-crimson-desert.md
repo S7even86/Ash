@@ -30,3 +30,9 @@ zusammen mit den offenen Fragen 1 und 2 vor. Das Schwert-Kapitel nimmt Super-Rü
 
 ## Offene Fragen an S7even
 Keine.
+
+## Aus STAND übernommen (15.11.2026)
+
+- **Kampf-Ideen aus Crimson Desert (S7even 12.11.):** (1) Regler für die Stärke des Kamerastoßes in den Einstellungen. (2) Fallende Dinge wie gefällte Bäume verletzen erst ab einer Mindest-Wucht. (3) Tote Spieler im Koop nehmen beim Zusehen keinen Schaden und teilen keinen aus (bei Tod und Grab prüfen). (4) Kombo-Stufe als Schadensfaktor in `ash_schaden.csv`. (5) Pfeil trifft Ziel, Boden und Wasser mit eigener Wirkung (im Wasser Spritzer statt Pfeilbruch). (6) Treffer-Effekt und Klang je Material (Skill game-feel). [Übergabe](analysis/2026-11-12-uebergabe-kampf-lehren-crimson-desert.md).
+
+- **Kampf-Lehren Schaden und Krit (12.11.):** 16 Bauprinzipien aus einem fremden Crimson-Desert-Bericht übernommen, ohne dessen Dekompilier-Funde weiterzuverfolgen. Nichts gebaut, [§3.2a](reference/fremde-spiele-analyse.md), [Übergabe](analysis/2026-11-12-uebergabe-kampf-lehren-crimson-desert.md). Datei bleibt laut S7even so, wie sie ist (§2 gekürzt). Sechs Vorschläge für Kapitel 8 im [Entwurf §5](superpowers/specs/2026-11-02-schaden-eine-stelle-design.md).

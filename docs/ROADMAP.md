@@ -10,7 +10,7 @@ Etappe 2  Slice bauen      ──►  Freundes-Test (Tag slice-01)
 Etappe 3  Nach dem Slice   ──►  Hauptspiel Kapitel 1, Ausbau, Release auf Steam
 ```
 
-**Stand 11.11.:** M0 ist erreicht, Spiel-Fenster und Menüs stehen (Menü-Handtest offen). Jetzt läuft **U5 Figur** (MetaHuman, Charakter-Erstellung), parallel der **Speicher-Umbau** (Charakter und Welt getrennt). Danach Schaden und Nahkampf mit GASP, erst dann Bauen und Welt (S7even 09.11.).
+**Stand 15.11.:** M0 ist erreicht. Menüs (U4b), Figur (U5) und Speicher-Umbau samt Hauptmenü sind gebaut und von Claude selbst geprüft; es fehlen S7evens Handtests (11 Punkte, dazu 17 für zwei Rechner) und das Einschalten der getrennten Charakter-Datei. Danach Schaden und Nahkampf mit GASP, erst dann Bauen und Welt (S7even 09.11.).
 
 **Regel:** Ein Kapitel baut, kein neues ohne Handtest des vorigen ([Entscheidung 0010](decisions/0010-arbeitsweise-kapitel.md)).
 
@@ -38,8 +38,8 @@ Begründungen, Abhängigkeiten, Aufwand: [Entwurf Roadmap spielbar](superpowers/
 | Kapitel | Stand | Unterlagen |
 |---|---|---|
 | U4b Menüs | gebaut (09.11.), nach Profi-Prüfung nachgebessert (14.11., ed64–ed75, 52/52), Tests abgearbeitet und Fehler behoben (15.11., pt4–pt8); Handtest: 11 Punkte für S7even, 17 für zwei Rechner | [Bericht](analysis/2026-11-08-u4b-bericht.md), [Übergabe 14.11.](analysis/2026-11-14-uebergabe-tests-offen.md), [Tests 15.11.](analysis/2026-11-15-pruefung-tests-menue-figur.md) |
-| U5 Figur (MetaHuman) | läuft seit 09.11.; Überwacher-Chat am 11.11. beendet. Abgenommen: Ich-Sicht, Creator-Kern, Aussehen speichern/laden. Offen: übrige Kleidung, Koop-Haare, Mängelliste, Handtest | [Abschluss](analysis/2026-11-11-u5-ueberwacher-abschluss.md), [Plan](superpowers/plans/2026-11-05-u5-figur.md) |
-| Speicher-Umbau und Hauptmenü | Charakter und Welt getrennt speichern: Aufgaben 1 bis 9 und Texte gebaut (11.11.), offen: Fehler im Normalspiel (Spieler lädt nicht), Einschalten, Handtest. Hauptmenü „nach Absicht“: Band, Worlds, New World, Backups, Join Co-op gebaut (11.11.), offen: Characters, Lager, Editor-Platz, Anschluss an den Speicher ([Plan Hauptmenü](superpowers/plans/2026-11-10-hauptmenue-umbau.md), [Plan Anschluss](superpowers/plans/2026-11-11-menue-speicher-anschluss.md)) | [Entwurf](superpowers/specs/2026-11-10-charakter-welt-trennung-design.md), [Plan](superpowers/plans/2026-11-10-speicher-umbau.md) |
+| U5 Figur (MetaHuman) | gebaut (09.–14.11.), Bau-Chat am 14.11. beendet; Kleidung, Inventar-Vorschau und Lager-Figur nachgebessert, Lobby-Aussehen am 15.11. geprüft. Offen: Ich-Sicht ohne Kopfschatten (gesperrte Datei), Koop-Haare auf zwei Rechnern, Handtest | [Abschluss](analysis/2026-11-11-u5-ueberwacher-abschluss.md), [Plan](superpowers/plans/2026-11-05-u5-figur.md) |
+| Speicher-Umbau und Hauptmenü | Charakter und Welt getrennt speichern, Sicherungen, atomares Speichern, Kopf-Slot, Höchstzahl, Sichtbarkeit je Welt gebaut (10.–13.11.); Hauptmenü mit Worlds, Characters, Lager, Aussehen, Join Co-op, Landing gebaut (11.–14.11.). Offen: Schalter `AshCharakterDateiAn` einschalten (S7even), Handtest, zwei Rechner ([Plan Hauptmenü](superpowers/plans/2026-11-10-hauptmenue-umbau.md), [Plan Anschluss](superpowers/plans/2026-11-11-menue-speicher-anschluss.md)) | [Entwurf](superpowers/specs/2026-11-10-charakter-welt-trennung-design.md), [Plan](superpowers/plans/2026-11-10-speicher-umbau.md) |
 
 Zum Speicher-Umbau: mehrere Charaktere je Spieler, erst Charakter, dann Welt; Welt auf Host oder später Server; Quests getrennt in Welt und persönlich; 10 Sicherungen je Welt und Charakter (Vorbild Enshrouded). Betrifft Charakterwahl, Weltwahl und das UMPS-Speichern. Reihenfolge entschieden: MetaHuman, Charakter-Editor, Speicher-Umbau, Hauptmenü.
 
@@ -156,6 +156,6 @@ Ziel: Hauptstory von etwa 40 bis 70 Stunden plus Sandbox, Steam, PC, allein voll
 
 ## Letzte Pflege
 
+- 15.11.2026: Stand auf 15.11. (Menüs, Figur, Speicher gebaut und selbst geprüft, Handtests offen); U5 und Speicher-Umbau nachgetragen; STAND gekürzt.
 - 11.11.2026: „Als Nächstes“ in kleine Kapitel geteilt und nach Spielgefühl gegliedert (Kämpfen, Bewegen, Bauen, Welt, Tiefe, Tester-Build); Roadmap neu gegliedert, Speicher-Umbau als eigene Zeile.
 - 10.11.2026: U5-Stand nachgetragen, Bewegungs-Entscheidung (GASP als Grundart), Charakter-Welt-Trennung als neues Thema.
-- 09.11.2026 abends (S7even): Reihenfolge geändert, nach der Probe der harten Teile zuerst U5 und Schaden/Nahkampf mit GASP, dann Bauen und Welt.

@@ -99,3 +99,7 @@ Jeder Charakter liegt als eigene Datei beim Spieler, der UMPS-Welt-Stand bleibt.
 2. Zu Aufgabe 4: Der Beleg „Eintrag unter der Kennung des Spielers“ braucht einen Zwei-Client-Lauf im Play. Darf der Lauf mit eigenem Test-Spielstand laufen (Originale bleiben beiseite)?
 3. Ob der Host-Schlüssel `demo` in den Bau-Rechten ersetzt wird, bleibt offen, bis die Quelle von `GetPlayerID` gelesen ist.
 4. Die drei Bezeichnungen der Ereignisse aus Aufgabe 4 und 5 sind im Plan nicht eindeutig (nur `SERVERCharakterMelden` ist benannt).
+
+## Aus STAND übernommen (15.11.2026)
+
+- **Speicher-Umbau, Charakter und Welt getrennt (10.11., Bau-Chat):** Aufgaben 1 bis 6 gebaut und geprüft (5: Rückweg mit Speichernummer, H:ASH 01a3438, Client-Komponente replizierte vorher nicht, behoben; 6: Reise-Stufen und Zusammenführen, 13/13, H:ASH 62c75ba); 7: Aussehen je Charakter, H:ASH e65ace0, 10/10; 8: zehn Sicherungen + Knopf Create backup, H:ASH 32a1e96, 14/14; 9: Pause nur allein, H:ASH c27cc11, 16/16; 10-Texte in ST_AshUI, H:ASH 2e001ec; Nachbesserung Warte-Tor (e80783c), Anschluss-Plan Speicher-Teile 1, 2.2, 3.2/3.3, 5.1 gebaut (8462035); offen: Testkarte, Handtest, Schalter an, Bau-Rechte (Aufgabe 10), voller Rucksack und Steam-Kennung (Aufgabe 10). Offene Fragen: Steam Cloud, Rechte an Bauten, Dedicated Server. [Plan](superpowers/plans/2026-11-10-speicher-umbau.md), [Übergabe](analysis/2026-11-10-uebergabe-speicher-umbau.md).

@@ -1,6 +1,6 @@
 {
- "datum": "2026-11-13",
- "aktuell": "U5 Figur: Überwacher-Chat am 11.11. beendet. Abgenommen sind Blick nach unten, Aussehen speichern/laden im Einzelspieler und das Band bei 1280×720; offen Kleidung, Creator-Bild, Koop, 2560×1440 und Deutsch. Der Speicher-Umbau (Charakter und Welt getrennt) läuft im Bau-Chat bei Aufgabe 3 (Einparken, Prüfung auf L_AshTests). U4b Menüs wartet auf den Handtest.",
+ "datum": "2026-11-15",
+ "aktuell": "Menüs (U4b), Figur (U5) und Speicher-Umbau mit Hauptmenü sind gebaut und von Claude selbst geprüft (15.11., auch die alten Seiten U4a, U4b, U5, QA). Es fehlen deine Handtests (11 Punkte, 17 für zwei Rechner) und das Einschalten der getrennten Charakter-Datei. Danach Schaden und Nahkampf mit GASP.",
  "kapitel": [
   {
    "nr": "1",
@@ -196,45 +196,42 @@
  "entscheiden": [],
  "handtests": [
   {
-   "name": "U4b Menüs (22 Punkte)",
-   "url": "https://claude.ai/artifact/4PbY8G4N9MsVVBbjVWHzrf",
-   "stand": "offen"
+   "name": "Menü und Figur (11 Punkte: Schalter an, Geschmack, Gehör)",
+   "url": "https://claude.ai/artifact/SgTFrrkkXQ5sgTzCgcfkUp",
+   "stand": "offen, Rest nach Selbstprüfung 15.11."
   },
   {
-   "name": "U4a Spiel-Fenster, Punkte 23–48",
-   "url": "https://claude.ai/artifact/RX8K2QyLhPUvAp8MRy7r3Y",
-   "stand": "offen (Optik in „Fenster im Stil A3“ abgenommen)"
+   "name": "Zwei Rechner (17 Punkte)",
+   "url": "https://claude.ai/artifact/Eh96RqLCb295iTJvdR4UnS",
+   "stand": "wartet auf zweiten Rechner"
   },
   {
-   "name": "QA-Handtest 07.11.",
-   "url": "https://claude.ai/artifact/T754u6UYmdt8epmpcLthxJ",
-   "stand": "Behebungen laufen, Nachtest-Punkte offen"
+   "name": "Animations-Urteil (Sichtungskarten)",
+   "url": "https://claude.ai/artifact/W2rK88mVEqgvybtYTqDskT",
+   "stand": "wartet auf deine Urteile"
+  },
+  {
+   "name": "Animationen-Handtest (Bedarf 1–35)",
+   "url": "https://claude.ai/artifact/1ZthZ17MaaTD5SQDZ767gc",
+   "stand": "wartet auf deine Urteile"
   },
   {
    "name": "Bewegungs-Sichtung: Vergleichsseite",
    "url": "https://claude.ai/artifact/Qu6bJNNSh2acf1u83bb31E",
-   "stand": "wartet auf deine Urteile"
+   "stand": "Wahl der Mischung fehlt"
   },
   {
-   "name": "U3a-Handtest, M0-Prüfpunkte",
-   "url": "https://claude.ai/artifact/22Tg94VDrmgcqcqSWRz7QT",
-   "stand": "später"
-  },
-  {
-   "name": "U5 Figur: Kleidung, Creator-Bild, Koop, 2560×1440, Deutsch",
-   "stand": "nicht abgenommen, siehe Abschluss-Bericht U5"
+   "name": "UMPS-Ash-Vergleich",
+   "url": "https://claude.ai/artifact/X3nra3wCHsEGUZz4CtH96X",
+   "stand": "neun Urteile vom 11.11. noch nicht umgesetzt"
   }
  ],
  "geaendert": [
-  "Lagerordnung 13.11.: altes G:/AshLager gelöscht (Eigenes gesichert in J:/Lager/_Sicherung/AshLager_alt); zwei neue UE-5.8-Lager J:/Lager/AshLager_Anims (21 Pakete, 6752 Animationen, gesichtet: Skelette, Längen, Wurzelbewegung) und J:/Lager/AshLager_Environment (39 Pakete, 5 Plugins, 8 Einzelteile). Quelle J:/Assets.",
-  "Tools auf die neuen Lager-Pfade umgestellt (22 Skripte); Lizenzliste lager-lizenzen.md um beide Lager ergänzt.",
-  "Roadmap: kommende Punkte in 30 kleine Kapitel nach Spielgefühl gegliedert (Kämpfen, Bewegen, Bauen, Welt, Tiefe, Tester-Build); jedes Kapitel bekommt einen eigenen Handtest (S7even 11.11.).",
-  "Antworten umgesetzt: M0-Punkte (M0 Koop spielbar, M0 Prüfpunkte, Koop über Steam) aus STAND gestrichen, Text im Archiv; Gedächtnisdateien zu ESRPG erledigt.",
-  "ESRPG aufgeräumt: Unterlagen, fünf Skripte und Spike/ESRPG gelöscht, Erfahrungen und Fallen in docs/reference/esrpg-lehren.md gesichert; Gedächtnisdateien dazu gekürzt.",
-  "Tools: 704 Skripte des alten Ash nach Tools/archiv-altes-ash verschoben, Verweise nachgezogen (Liste: docs/analysis/2026-11-11-tools-sortierung.md).",
-  "docs: 157 überholte Berichte, Handtest-Listen und Prüfseiten (vor 04.11.) nach archiv/vor-umps verschoben; 41 ungenutzte Entwurfsbilder gelöscht (tests/bilder von 160 auf 95 MB), 6 Brushify-Tal-Bilder bleiben.",
-  "ROADMAP neu gegliedert (Fertig / Läuft / Als Nächstes); STAND von 142 auf 98 Zeilen gestrafft, Behebungslisten und Nachtmeldungen im Archiv.",
-  "Frage neu: Folge-Chat „Einparken plus Prüfung“ vermutlich hinfällig (Aufgabe 3 fertig), bitte bestätigen.",
-  "Prüfseiten nicht einzeln gelesen, bitte selbst prüfen. Die Einträge Studio-Paket, Speicher-Umbau und U5 in STAND sind noch länger als 400 Zeichen, die Chats dazu schreiben dort gerade."
+  "15.11.: Alle selbst prüfbaren Handtest-Punkte geprüft, auch nie beurteilte alte Seiten U4a, U4b, U5, QA 07.11.; diese sind durch die neue Seite abgelöst.",
+  "15.11.: Behoben in H:\\ASH: Steinpilz eigenes Modell, Herstellen-Namen, Herstellen bei vollem Rucksack, Warteschlange, Reparatur-Meldung, Drop-all-Titel, Klang Open.",
+  "15.11.: STAND gekürzt (lange Einträge in Kapitel-Berichte bzw. Archiv), erledigt: Pilz mit NaN-Grenze, Ensure OriginMax, Fehlersuche-Reste, U4a-Handtest, fünf alte Nachtfragen.",
+  "15.11.: Acht vermutlich überholte Punkte selbst geprüft und mit Beleg erledigt (Aufträge Fragerunde 13.11., Fehler aus dem Test 13.11., fünf Einträge vom 10.11., drei alte Nachtfragen); Hauptmenü-Umbau auf die zwei echten Reste gekürzt.",
+  "15.11.: Roadmap auf Stand 15.11., U5 und Speicher-Umbau nachgetragen.",
+  "14./15.11.: Entwurf S4 Fertigkeiten (Berufe durch Tun, Spielerstufe, Fähigkeitspunkte) und ReaAnalyse je Kapitel eingeplant."
  ]
 }
