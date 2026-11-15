@@ -74,7 +74,7 @@ Berufe kennt UMPS nicht, Rezepte lernen fehlt ebenfalls (Plan U6). Die Berufe we
 |---|---|---|---|
 | Melee / Nahkampf | `DT_AshSkills_Melee` (in UMPS `Power`) | Start | Hiebe, Parade, schwere Waffen, Hinrichtung |
 | Ranged / Fernkampf | `DT_AshSkills_Ranged` (`Agility`) | Start | Bogen, Zielen, Pfeile, Schleichschuss |
-| Endurance / Durchhalten | `DT_AshSkills_Endurance` (`Survivor`) | Start | Ausdauer, Hunger, Kälte, Fallschaden, Überleben im Koop |
+| General / Allgemein | `DT_AshSkills_General` (`Survivor`) | Start | Ausdauer, Überleben, Koop |
 | Weaving / Weben | `DT_AshSkills_Weaving` (neu) | Erwachen (Story-Flag) | wie man Welt-Mana webt: Vorrat, Schonung der Region, Aufmerksamkeit, Schulen |
 
 Technisch ist das kein Umbau: `UnlockSkill` und `CanBeSkillUnlocked?` bekommen die Tabelle als Eingang, eine vierte Tabelle ist nur eine weitere Tabelle. Mit dem gemeinsamen Punkte-Topf (Abschnitt 3) braucht sie keine eigenen Punkte. Die Sperre bis zum Erwachen ist eine Bedingung in der Wurzel-Zeile.
@@ -86,58 +86,30 @@ Technisch ist das kein Umbau: `UnlockSkill` und `CanBeSkillUnlocked?` bekommen d
 - **Nicht alles erreichbar:** Im fertigen Spiel gibt es rund anderthalbmal so viele Ränge wie Punkte, man muss also wählen. Der Baum wächst mit jeder Region; der Slice zeigt nur Tier I und II.
 - **Zauber lernt man nicht mit Punkten.** Man findet sie an Siegeln, in Ruinen und durch Artefakte (Slice-Entwurf: „Zauberbuch, gefüllt nur durch Artefakte/Ruinen“). Der Baum verbessert, *wie* man webt. Das passt zur Vorgabe „Magie selten, aus dem Mana der Welt gewebt“.
 
-**Nahkampf**
+**Richtungen (S7even 15.11.: jeder Bereich hat verschiedene Richtungen, zum Beispiel beim Nahkampf Schwert, zwei Waffen, Hammer).** Jeder Bereich hat drei Richtungen mit je einem Strang von Tier I bis zum Meisterknoten, einige mit einem Nebenzweig. Man kann eine Richtung ganz gehen oder mischen.
 
-| Tier | Fähigkeit (EN / DE) | Ränge | Vorgänger | Wirkung | Art | ab Kapitel |
-|---|---|---|---|---|---|---|
-| I | Strong Arm / Kräftiger Arm | 3 | – | +5 % Nahkampfschaden je Rang | Zahl | S4 |
-| I | Parry Sense / Paradegespür | 1 | – | Paradefenster etwas länger | spürbar | Block und Parade |
-| II | Heavy Hand / Schwere Hand | 2 | Kräftiger Arm | +5 % Zweihandschaden je Rang, schwerer Hieb kostet weniger Ausdauer | Zahl | S4 |
-| II | Firm Stance / Fester Stand | 1 | Kräftiger Arm | schwerer Hieb und Aufladen nicht unterbrechbar | spürbar | S4 |
-| II | Second Wind / Zweiter Atem | 1 | Paradegespür | perfekte Parade gibt Ausdauer zurück | Zahl | Block und Parade |
-| III | Riposte / Konter | 1 | Zweiter Atem | nach perfekter Parade ein schneller Gegenhieb | spürbar | Block und Parade |
-| III | Backstab / Rückenstich | 2 | Schwere Hand | +10 % Schaden von hinten je Rang | Zahl | nach dem Slice |
-| III | Executioner / Henker | 1 | Fester Stand | Hinrichtung schneller, gibt Ausdauer zurück | spürbar | Hinrichtung |
+| Bereich | Richtung (EN / DE) | Waffen und Stil | Tier I → II → III → Meister | Nebenzweig |
+|---|---|---|---|---|
+| Nahkampf | Blade / Klinge | Schwert, Parade, Konter | Scharfe Klinge (3) → Paradegespür → Konter → **Duellant** (perfekte Parade lässt taumeln und bremst) | Stahltakt (dritter Kombo-Hieb +10 %) |
+| Nahkampf | Weight / Wucht | Hammer, Zweihand, Axt | Schwere Hand (3) → Fester Stand → Knochenbrecher (schwächt Rüstung 8 s) → **Erdbeben** (aufgeladener Schlag stößt alle im Umkreis um) | – |
+| Nahkampf | Twin Blades / Zwei Klingen | zwei Waffen, Tempo, Blutung | Flinke Hände (2) → Wirbel (Kombo +1 Hieb) → Aderlass (Blutung) → **Wirbelsturm** (Drehangriff) | Ausweichhieb |
+| Fernkampf | Hunter / Jäger | Bogen, Präzision, Schleichen | Ruhige Hand → Schwachstelle (3) → Jägergeduld (Schleichschuss +30 %) → **Herzsucher** (voller Kopftreffer durchschlägt Rüstung) | Adlerauge |
+| Fernkampf | Volley / Salve | schnell schießen, Pfeile sparen | Schnelles Spannen (2) → Pfeile bergen → Doppelpfeil (15 %) → **Pfeilsturm** (kurz ohne Spannzeit, lange Pause) | – |
+| Fernkampf | Trapper / Fallensteller | Wurfwaffen, Fallen | Wurfarm → Schlinge → Widerhaken (Blutung) → **Hinterhalt** (Ziel in der Falle +30 %) | – |
+| Allgemein | Endurance / Ausdauer | laufen, klettern, schwimmen | Langer Atem (2) → Sicherer Tritt → Weich fallen → **Unermüdlich** (einmal je Minute Ausdauer halb voll) | – |
+| Allgemein | Survival / Überleben | Hunger, Kälte, Wunden | Zäh (2) → Abgehärtet (2) → Dicke Haut (2) → **Letztes Aufbäumen** (einmal am Tag tödlichen Treffer überstehen) | – |
+| Allgemein | Companion / Gefährte | Koop, tragen, wiederbeleben | Lasttier (+10 % Traglast) → Feldarzt → Sammeln (Mitspieler erholen Ausdauer schneller) → **Bund** (Mitspieler in der Nähe −10 % Schaden) | – |
+| Weben | Elemental / Elementar | Feuer, Eis, Blitz | Entfachen → Frostbiss → Funkenbogen → **Unwetter** | – |
+| Weben | Nature / Natur | Region schonen, Tiere, Wurzeln | Sanftes Weben (2) → Grünkraft → Tiersprache → **Herzholz** (Wurzeln halten fest) | Leise Hand (weniger Aufmerksamkeit) |
+| Weben | Warding / Schutz | Heilung, Schild, Siegel | Heilkunst (2) → Schutzzeichen → Tiefer Brunnen (2) → **Siegelerbe** | – |
 
-**Fernkampf**
+Die Wurzel jedes Bereichs ist kostenlos. Weben hat zusätzlich die Wurzel „Klare Sicht“ (Mana-Sicht), die mit dem Erwachen frei wird. Die Waffen-Richtungen setzen voraus, dass es die Waffe gibt: Zwei Klingen, Hammer und Wurfwaffen kommen erst mit ihren Waffen-Kapiteln (Skill `neue-waffe-werkzeug`); bis dahin bleiben diese Richtungen sichtbar, aber gesperrt mit dem Satz „Needs a weapon of this kind“.
 
-| Tier | Fähigkeit (EN / DE) | Ränge | Vorgänger | Wirkung | Art | ab Kapitel |
-|---|---|---|---|---|---|---|
-| I | Steady Aim / Ruhige Hand | 1 | – | weniger Wackeln beim Zielen | spürbar | S4 |
-| I | Quick Draw / Schnelles Spannen | 2 | – | −10 % Spannzeit je Rang | Zahl | S4 |
-| II | Eagle Eye / Adlerauge | 1 | Ruhige Hand | stärkerer Zoom beim vollen Spannen | spürbar | S4 |
-| II | Weak Spot / Schwachstelle | 3 | Ruhige Hand | +5 % auf Kopftreffer je Rang | Zahl | S4 |
-| II | Arrow Saver / Pfeile bergen | 1 | Schnelles Spannen | 25 % Chance, dass der Pfeil heil bleibt | Zahl | S4 |
-| III | Hunter's Patience / Jägergeduld | 1 | Schwachstelle | erster Schuss aus dem Schleichen +30 % | Zahl | Lauf- und Schleich-Angriff |
-| III | Air Shot / Luftschuss | 1 | Adlerauge | Zielen im Sprung bremst den Fall, kostet Ausdauer | spürbar | nach dem Slice |
-
-**Durchhalten**
-
-| Tier | Fähigkeit (EN / DE) | Ränge | Vorgänger | Wirkung | Art | ab Kapitel |
-|---|---|---|---|---|---|---|
-| I | Long Breath / Langer Atem | 2 | – | −5 % Ausdauer beim Sprinten je Rang | Zahl | S4 |
-| I | Hardy / Zäh | 2 | – | Hunger und Durst 5 % langsamer je Rang (UMPS-Wirkung) | Zahl | S4 |
-| II | Thick Skin / Dicke Haut | 2 | Langer Atem | −5 % erlittener Schaden je Rang (UMPS-Wirkung) | Zahl | S4 |
-| II | Soft Landing / Weich fallen | 1 | Langer Atem | weniger Fallschaden (UMPS-Wirkung) | Zahl | S4 |
-| II | Weathered / Abgehärtet | 2 | Zäh | Kälte wirkt 10 % langsamer je Rang | Zahl | S2 Zustände |
-| III | Field Medic / Feldarzt | 1 | Dicke Haut | Mitspieler schneller wiederbeleben | spürbar | Wiederbeleben (Einplanung Nr. 16) |
-| III | Last Stand / Letztes Aufbäumen | 1 | Dicke Haut | einmal je Tag einen tödlichen Treffer mit wenig Leben überstehen | spürbar | nach dem Slice |
-
-**Weben (ab dem Erwachen, Spielmitte)**
-
-| Tier | Fähigkeit (EN / DE) | Ränge | Vorgänger | Wirkung | Art |
-|---|---|---|---|---|---|
-| I | Clear Sight / Klare Sicht | 1 | – (Erwachen) | Mana-Sicht reicht weiter und kostet weniger Ausdauer | spürbar |
-| I | Gentle Weave / Sanftes Weben | 2 | – (Erwachen) | Zauber ziehen 10 % weniger Mana aus der Region je Rang | Zahl |
-| II | Deep Well / Tiefer Brunnen | 2 | Sanftes Weben | +10 % Mana-Vorrat je Rang | Zahl |
-| II | Quiet Hand / Leise Hand | 1 | Klare Sicht | Zauber wecken weniger Aufmerksamkeit (seltener ein Jagdtrupp) | spürbar |
-| II | Mending / Heilkunst | 2 | Sanftes Weben | Heilung stärker; Rang 2 heilt Mitspieler in der Nähe mit | Zahl / spürbar |
-| III | Elemental / Natural / Warding Affinity – Elementar-, Natur-, Schutz-Gespür | je 1 | Tiefer Brunnen | Zauber dieser Schule stärker und günstiger | Zahl |
-| III | Seal-Kin / Siegelerbe | 1 | Leise Hand | Siegel schneller reparieren, Visionen zeigen mehr | spürbar |
+**Aussehen wie bei Enshrouded:** ein runder Baum. In der Mitte sitzt das Ash-Siegel, die vier Bereiche liegen als Viertel darum, jede Richtung ist ein Strahl nach außen, die Tiers sind Ringe. Gelernte Knoten leuchten in der Farbe des Bereichs, Meisterknoten sind Rauten. Weben ist bis zum Erwachen gedämpft und trägt ein Schloss. Vorschau: [Ash Fähigkeitsbaum](https://claude.ai/artifact/Gyc9wmKBPTmkVB9hqx5af1).
 
 Die Schulen folgen dem Slice-Entwurf (Elementar, Heil/Schutz, Natur). Die Zauberliste selbst ist nach V1 §48 noch offen.
 
-**Punkte-Haushalt im Slice:** Höchststufe 15, ein Punkt je Stufe ab Stufe 2, also 14 Punkte. Tier I und II der drei offenen Bereiche haben zusammen 25 Ränge (Nahkampf 8, Fernkampf 8, Durchhalten 9). Wer sich festlegt, füllt einen Bereich ganz und einen zweiten zur Hälfte; wer streut, hat überall etwas.
+**Punkte-Haushalt im Slice:** Höchststufe 15, ein Punkt je Stufe ab Stufe 2, also 14 Punkte. Im Slice sind nur Tier I und II der Richtungen offen, deren Waffen es schon gibt (Klinge, Wucht mit Kampfaxt, Jäger, Salve, alle drei Allgemein-Richtungen): rund 20 Ränge für 14 Punkte. Wer sich festlegt, geht eine Richtung bis Tier II und hat Reste für eine zweite.
 
 **Neu ordnen (Respec):** im Slice nicht. Später einmal kostenlos beim Erwachen, weil der Spieler dann Punkte ins Weben umlegen will; danach nur über einen seltenen Gegenstand.
 
