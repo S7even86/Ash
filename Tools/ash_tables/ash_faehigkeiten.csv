@@ -1,0 +1,106 @@
+Id,Bereich,Richtung,Tier,Rang,Vorgaenger,Vorgaenger2,Attribut,Wert,Format,Quelle
+Root_Melee,Melee,,0,1,,,,1,Schalter,eigen (Wurzel kostenlos)
+KeenEdge,Melee,Blade,1,1,Root_Melee,,MeleeDamageMod_Physical_Cut,3,Prozent,Enshrouded Schlitzer (Schnitt +10 %) auf 3 Ränge
+KeenEdge,Melee,Blade,1,2,Root_Melee,,MeleeDamageMod_Physical_Cut,3,Prozent,Enshrouded Schlitzer (Schnitt +10 %) auf 3 Ränge
+KeenEdge,Melee,Blade,1,3,Root_Melee,,MeleeDamageMod_Physical_Cut,4,Prozent,Enshrouded Schlitzer (Schnitt +10 %) auf 3 Ränge
+ParrySense,Melee,Blade,2,1,KeenEdge,,ParryWindowMod,5,Prozent,eigen (+5 %-Regel)
+Riposte,Melee,Blade,3,1,ParrySense,,,1,Schalter,eigen
+Duelist,Melee,Blade,4,1,Riposte,,,1,Schalter,eigen
+SteelRhythm,Melee,Blade,1,1,KeenEdge,,DamageModComboThird,10,Prozent,eigen (Knotentext)
+Executioner,Melee,Blade,1,1,KeenEdge,,ExecutionWindowAdd,2,Absolut,eigen (S7even 15.11.)
+Executioner,Melee,Blade,1,1,KeenEdge,,StaminaOnExecution,20,Prozent,eigen (S7even 15.11.)
+HeavyHand,Melee,Weight,1,1,Root_Melee,,MeleeDamageMod_Physical_Blunt,3,Prozent,Enshrouded Rohling (Wucht +10 %) auf 3 Ränge
+HeavyHand,Melee,Weight,1,2,Root_Melee,,MeleeDamageMod_Physical_Blunt,3,Prozent,Enshrouded Rohling (Wucht +10 %) auf 3 Ränge
+HeavyHand,Melee,Weight,1,3,Root_Melee,,MeleeDamageMod_Physical_Blunt,4,Prozent,Enshrouded Rohling (Wucht +10 %) auf 3 Ränge
+FirmStance,Melee,Weight,2,1,HeavyHand,,,1,Schalter,eigen
+BoneBreaker,Melee,Weight,3,1,FirmStance,,,1,Schalter,eigen (Knotentext 8 s)
+Earthshaker,Melee,Weight,4,1,BoneBreaker,,,1,Schalter,eigen
+Momentum,Melee,Weight,1,1,HeavyHand,,,1,Schalter,eigen
+QuickHands,Melee,TwinBlades,1,1,Root_Melee,,AttackSpeedMod,5,Prozent,eigen (Knotentext)
+QuickHands,Melee,TwinBlades,1,2,Root_Melee,,AttackSpeedMod,5,Prozent,eigen (Knotentext)
+Flurry,Melee,TwinBlades,2,1,QuickHands,,,1,Schalter,eigen
+Bleed,Melee,TwinBlades,3,1,Flurry,,,1,Schalter,eigen
+Whirlwind,Melee,TwinBlades,4,1,Bleed,,,1,Schalter,eigen
+EvasiveStrike,Melee,TwinBlades,1,1,QuickHands,,,1,Schalter,eigen
+WeaponMaster,Melee,Blade+Weight,2,1,ParrySense,FirmStance,DamageModAfterWeaponSwap,10,Prozent,eigen (Knotentext)
+Berserker,Melee,Weight+TwinBlades,2,1,FirmStance,Flurry,DamageModLowHealth,10,Prozent,eigen (Knotentext)
+Root_Ranged,Ranged,,0,1,,,,1,Schalter,eigen (Wurzel kostenlos)
+SteadyAim,Ranged,Hunter,1,1,Root_Ranged,,AimSwayMod,-5,Prozent,eigen (+5 %-Regel)
+WeakSpot,Ranged,Hunter,2,1,SteadyAim,,DamageModHeadshot,5,Prozent,eigen (Knotentext)
+WeakSpot,Ranged,Hunter,2,2,SteadyAim,,DamageModHeadshot,5,Prozent,eigen (Knotentext)
+WeakSpot,Ranged,Hunter,2,3,SteadyAim,,DamageModHeadshot,5,Prozent,eigen (Knotentext)
+HuntersPatience,Ranged,Hunter,3,1,WeakSpot,,DamageModSneakAttack_Base,30,Prozent,eigen (Vorbild im Spiel nicht gefunden)
+Heartseeker,Ranged,Hunter,4,1,HuntersPatience,,,1,Schalter,eigen
+EagleEye,Ranged,Hunter,1,1,SteadyAim,,,1,Schalter,Enshrouded Adlerauge (Bogen-Zoom)
+QuickDraw,Ranged,Volley,1,1,Root_Ranged,,DrawTimeMod,-5,Prozent,eigen (Knotentext)
+QuickDraw,Ranged,Volley,1,2,Root_Ranged,,DrawTimeMod,-5,Prozent,eigen (Knotentext)
+ArrowSaver,Ranged,Volley,2,1,QuickDraw,,ArrowSaveChance,25,Prozent,eigen (Knotentext)
+DoubleNock,Ranged,Volley,3,1,ArrowSaver,,ExtraArrowChance,15,Prozent,eigen (Knotentext)
+ArrowStorm,Ranged,Volley,4,1,DoubleNock,,,1,Schalter,eigen
+NimbleFeet,Ranged,Volley,1,1,QuickDraw,,AimMoveSpeedMod,5,Prozent,eigen (+5 %-Regel)
+ThrowingArm,Ranged,Trapper,1,1,Root_Ranged,,WeaponCategoryDamageMod_Throwable,10,Prozent,eigen (Knotentext)
+ThrowingArm,Ranged,Trapper,1,1,Root_Ranged,,ThrowRangeMod,5,Prozent,eigen (+5 %-Regel)
+Snare,Ranged,Trapper,2,1,ThrowingArm,,TrapHoldDurationMod,5,Prozent,eigen (+5 %-Regel)
+Barbed,Ranged,Trapper,3,1,Snare,,,1,Schalter,eigen
+Ambush,Ranged,Trapper,4,1,Barbed,,DamageModVsTrapped,30,Prozent,eigen (Knotentext)
+Bait,Ranged,Trapper,1,1,ThrowingArm,,,1,Schalter,eigen
+Marksman,Ranged,Hunter+Volley,2,1,WeakSpot,ArrowSaver,,1,Schalter,eigen
+Scout,Ranged,Volley+Trapper,2,1,ArrowSaver,Snare,,1,Schalter,eigen
+Root_Weaving,Weaving,,0,1,,,,1,Schalter,eigen (öffnet beim Erwachen)
+Kindle,Weaving,Elemental,1,1,Root_Weaving,,DamageMod_Fire_All,10,Prozent,Enshrouded Brandstifter (Feuer +10 %)
+Kindle,Weaving,Elemental,1,1,Root_Weaving,,BurnDurationMod,5,Prozent,eigen (+5 %-Regel)
+Frostbite,Weaving,Elemental,2,1,Kindle,,DamageMod_Ice_All,10,Prozent,Enshrouded Eiskalt (Eis +10 %)
+Frostbite,Weaving,Elemental,2,1,Kindle,,SlowEffectMod,5,Prozent,eigen (+5 %-Regel)
+Arc,Weaving,Elemental,3,1,Frostbite,,,1,Schalter,eigen
+Tempest,Weaving,Elemental,4,1,Arc,,SpellDamageMod,5,Prozent,eigen (+5 %-Regel)
+Tempest,Weaving,Elemental,4,1,Arc,,SpellCostMod,-5,Prozent,eigen (+5 %-Regel)
+Focus,Weaving,Elemental,1,1,Kindle,,,1,Schalter,eigen
+GentleWeave,Weaving,Nature,1,1,Root_Weaving,,ManaRegionDrainMod,-5,Prozent,eigen (Knotentext)
+GentleWeave,Weaving,Nature,1,2,Root_Weaving,,ManaRegionDrainMod,-5,Prozent,eigen (Knotentext)
+Verdant,Weaving,Nature,2,1,GentleWeave,,,1,Schalter,eigen
+BeastTongue,Weaving,Nature,3,1,Verdant,,AnimalAggroMod,-5,Prozent,eigen (+5 %-Regel)
+Heartwood,Weaving,Nature,4,1,BeastTongue,,,1,Schalter,eigen
+QuietHand,Weaving,Nature,1,1,GentleWeave,,SpellNoiseMod,-5,Prozent,eigen (+5 %-Regel)
+Mending,Weaving,Warding,1,1,Root_Weaving,,HealingMod_Multiplier,7,Prozent,Enshrouded Heiler (Heilung +15 %) auf 2 Ränge
+Mending,Weaving,Warding,1,2,Root_Weaving,,HealingMod_Multiplier,8,Prozent,Enshrouded Heiler (Heilung +15 %) auf 2 Ränge
+Mending,Weaving,Warding,1,2,Root_Weaving,,,1,Schalter,eigen (Rang 2 heilt Mitspieler mit)
+Ward,Weaving,Warding,2,1,Mending,,,1,Schalter,eigen
+DeepWell,Weaving,Warding,3,1,Ward,,Mana_Recharge,50,Prozent,Enshrouded Mana-Ströme (+5 auf Grundwert 5 = +100 %) auf 2 Ränge
+DeepWell,Weaving,Warding,3,2,Ward,,Mana_Recharge,50,Prozent,Enshrouded Mana-Ströme (+5 auf Grundwert 5 = +100 %) auf 2 Ränge
+SealKin,Weaving,Warding,4,1,DeepWell,,,1,Schalter,eigen
+Sanctuary,Weaving,Warding,1,1,Mending,,ManaRechargeInWardMod,5,Prozent,eigen (+5 %-Regel)
+GreenFire,Weaving,Elemental+Nature,2,1,Frostbite,Verdant,,1,Schalter,eigen
+Lifebloom,Weaving,Nature+Warding,2,1,Verdant,Ward,,1,Schalter,eigen
+Root_General,General,,0,1,,,,1,Schalter,eigen (Wurzel kostenlos)
+LongBreath,General,Endurance,1,1,Root_General,,StaminaDepletionMod_Sprint,-5,Prozent,eigen (Knotentext; Enshrouded Läufer −5 % gesamt)
+LongBreath,General,Endurance,1,2,Root_General,,StaminaDepletionMod_Sprint,-5,Prozent,eigen (Knotentext; Enshrouded Läufer −5 % gesamt)
+SureFooting,General,Endurance,2,1,LongBreath,,StaminaDepletionMod_Climb,-15,Prozent,Enshrouded Spinnentier (Klettern −20 %) auf Grenze 15 gekappt
+SoftLanding,General,Endurance,3,1,SureFooting,,FallDamageMod,-5,Prozent,eigen (+5 %-Regel)
+Tireless,General,Endurance,4,1,SoftLanding,,,1,Schalter,eigen
+Swimmer,General,Endurance,1,1,LongBreath,,StaminaDepletionMod_SwimDive,-5,Prozent,eigen (+5 %-Regel)
+Hardy,General,Survival,1,1,Root_General,,HungerRateMod,-5,Prozent,eigen (Knotentext)
+Hardy,General,Survival,1,1,Root_General,,ThirstRateMod,-5,Prozent,eigen (Knotentext)
+Hardy,General,Survival,1,2,Root_General,,HungerRateMod,-5,Prozent,eigen (Knotentext)
+Hardy,General,Survival,1,2,Root_General,,ThirstRateMod,-5,Prozent,eigen (Knotentext)
+Weathered,General,Survival,2,1,Hardy,,ColdEffectMod,-5,Prozent,eigen (Knotentext)
+Weathered,General,Survival,2,2,Hardy,,ColdEffectMod,-5,Prozent,eigen (Knotentext)
+ThickSkin,General,Survival,3,1,Weathered,,Armor_Physical_Mod,2,Prozent,Enshrouded Schwere Platten (Rüstung +4 %) auf 2 Ränge
+ThickSkin,General,Survival,3,2,Weathered,,Armor_Physical_Mod,2,Prozent,Enshrouded Schwere Platten (Rüstung +4 %) auf 2 Ränge
+LastStand,General,Survival,4,1,ThickSkin,,,1,Schalter,eigen
+FieldDressing,General,Survival,1,1,Hardy,,BandageHealMod,5,Prozent,eigen (+5 %-Regel)
+PackMule,General,Companion,1,1,Root_General,,CarryWeightMod,10,Prozent,eigen (Knotentext)
+FieldMedic,General,Companion,2,1,PackMule,,BandageSpeedMod,20,Prozent,eigen (Knotentext)
+FieldMedic,General,Companion,2,1,PackMule,,Revive_Delay,-17,Prozent,Enshrouded Erlöser (−1 s auf Grundwert 6 s) umgerechnet
+FieldMedic,General,Companion,2,2,PackMule,,Revive_Healing_Percentage,8,Absolut,Enshrouded Neue Blüte (+8 % Leben)
+Rally,General,Companion,3,1,FieldMedic,,StaminaRecharge,5,Prozent,eigen (Knotentext)
+Bond,General,Companion,4,1,Rally,,DamageTakenMod,-5,Prozent,eigen (Knotentext)
+Bond,General,Companion,4,1,Rally,,AllyDamageTakenMod,-10,Prozent,eigen (Knotentext)
+SharedFire,General,Companion,1,1,PackMule,,CampfireWarmthRangeMod,5,Prozent,eigen (+5 %-Regel)
+Wanderer,General,Endurance+Survival,2,1,SureFooting,Weathered,HungerRateMod_Moving,-5,Prozent,eigen (+5 %-Regel)
+CampCook,General,Survival+Companion,2,1,Weathered,FieldMedic,FoodBuffDurationMod,5,Prozent,eigen (+5 %-Regel)
+CampCook,General,Survival+Companion,2,1,Weathered,FieldMedic,Rested_MinDuration,5,Prozent,eigen (+5 %-Regel)
+BattleReflexes,Cross,TwinBlades+Hunter,2,1,Flurry,WeakSpot,StaminaDepletionMod_Dodge,-10,Prozent,eigen (Knotentext)
+Spellshot,Cross,Trapper+Elemental,2,1,Snare,Frostbite,,1,Schalter,eigen
+HerbalWeave,Cross,Warding+Endurance,2,1,Ward,SureFooting,,1,Schalter,eigen
+Brawler,Cross,Companion+Blade,2,1,FieldMedic,ParrySense,WeaponCategoryDamageMod_Unarmed,15,Prozent,eigen (Knotentext)
+Brawler,Cross,Companion+Blade,2,1,FieldMedic,ParrySense,UnarmedStaminaCostMod,-5,Prozent,eigen (+5 %-Regel)
