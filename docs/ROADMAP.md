@@ -53,17 +53,17 @@ Nach Spielgefühl gegliedert, jedes Kapitel etwa ein halber bis ein Bautag und m
 
 **Kämpfen** ([Schaden](superpowers/specs/2026-11-02-schaden-eine-stelle-design.md), Aufgaben g11–g15 im [Plan U6](superpowers/plans/2026-11-05-u6-ash-eigenes.md), [Übergabe Probe](analysis/2026-11-08-uebergabe-probe-harte-teile.md))
 - Probe der harten Teile: Beleg, dass Ash-Nahkampf und Kleidung am MetaHuman auf UMPS laufen (höchstens 2 Bautage)
-- Schaden an einer Stelle: alle Schadens-, Rüstungs- und Haltbarkeitswerte aus einer Tabelle; dazu `AC_AshVorteile` (vorgezogen aus S4), Schadensweg, Waffenleiter, Rüstung in %, Krit, Gegner nach Stufe, Rang und Spielerzahl, Reparatur (Ideen 2–6, 21, 22, 46)
+- Schaden an einer Stelle: alle Schadens-, Rüstungs- und Haltbarkeitswerte aus einer Tabelle; dazu `AC_AshVorteile` (vorgezogen aus S4), Schadensweg, Waffenleiter, Rüstung in %, Krit, Gegner nach Stufe, Rang und Spielerzahl, Reparatur; Spieler-Werte: Leben und Ausdauer mit +3 % je Stufe, Ausdauer-Kosten, -Erholung und Pausen, Leben-Erholung nur satt (Ideen 2–6, 8, 9, 21, 22, 46)
 - Kombo-Fenster und schwere Kombo (8 h); Kombo-Bonus als Boni-Quelle
 - Block und Parade ohne Schild (6 h); Ereignisse für Vorteile (7), unsichtbarer Wucht-Balken (42)
-- Taumeln mit Kamerastoß (5 h); Ausdauer-Formel, Pause nach Treffer (8)
+- Taumeln mit Kamerastoß (5 h)
 - Lauf- und Schleich-Angriff (3 h); Schleichangriff +900 %
 - Hinrichtung (6 h); bei vollem Wucht-Balken, +500 %
 - Feinschliff der Waffen (6 h)
 
 **Bewegen** ([Bewegungs-Sichtung](analysis/2026-11-09-bewegung-metahuman-vergleich.md), Empfehlung 9–12 Bautage mit dem Kampf)
 - GASP als Grundart: Gehen, Laufen, Springen am MetaHuman (S7even 10.11.)
-- Bewegungsarten tauschen: je Art die beste Quelle einsetzen (Klettern, Schwimmen); Ausdauer je Tätigkeit (9)
+- Bewegungsarten tauschen: je Art die beste Quelle einsetzen (Klettern, Schwimmen); Ausdauer-Kosten kommen aus Kapitel Schaden
 
 **Bauen** ([Schritte](superpowers/plans/2026-11-05-u3b-bauen-schritte.md))
 - Hausteile anlegen: Häuser aus Ash-Teilen, Gruppe für Gruppe
@@ -114,9 +114,9 @@ Startet nach M2. Jedes Kapitel endet mit einem Handtest im Koop. Einzelheiten: [
 | Nr | Kapitel | Was danach geht |
 |---|---|---|
 | S1 | Gegner und Wildtiere | Banditen (drei Arten), Wolf, Bär, Hirsch jagen, fliehen, kämpfen; nur in Spielernähe; feste Gegnerstufe je Ort, Koop-Anzahl ([Formeln](superpowers/specs/2026-11-15-werte-formeln-design.md) §5) |
-| S2 | Zustände | Kälte durch Kleidung, Wetter, Feuer; Ausdauer und Müdigkeit spürbar; Kälte als Vorrat, Nässe, Ausgeruht mit Bedingungen, drei Nahrungsplätze, Status-Fenster, Wiederbeleben, Leben-Erholung nur satt, Tod mit Rucksack im Grab (Ideen 10, 13, 16, 31–33, 35, 44; Formeln §4, §7) |
+| S2 | Zustände | Kälte durch Kleidung, Wetter, Feuer; Ausdauer und Müdigkeit spürbar; Kälte als Vorrat, Nässe, Ausgeruht mit Bedingungen, drei Nahrungsplätze, Status-Fenster, Wiederbeleben, Tod mit Rucksack im Grab (Ideen 10, 13, 16, 31–33, 35, 44; Formeln §7) |
 | S3 | Klettern und Überspringen | über Zäune, Mauern, Felsen im Koop; baut auf GASP auf, kommt vor Ruine und Tal (S7even 08.11.); markierte Kletterflächen, Aussichtspunkte (Ideen 34, 38) |
-| S4 | Fertigkeiten durch Nutzung | Berufe (Holzfäller, Bergmann, Jäger, Zimmermann, Schneider, Schmied) steigen beim Tun und schalten Ertrag und Rezepte frei; Quests und Töten heben die Spielerstufe, jede Stufe gibt Fähigkeitspunkte für den Baum (vier Bereiche mit je drei Richtungen: Nahkampf, Fernkampf, Allgemein, Weben/Mana ab dem Erwachen; [Vorschau](https://claude.ai/artifact/Gyc9wmKBPTmkVB9hqx5af1)) ([Entwurf](superpowers/specs/2026-11-15-fertigkeiten-mischmodell-design.md) 15.11., für den Slice entschieden; nächster Schritt Fähigkeiten-Tabelle ohne Editor); Erfahrungsformeln, +3 % Leben und Ausdauer je Stufe, Berufe 100 × 3^(Stufe − 1) (Ideen 1, 20, 24; Formeln §6, §8) |
+| S4 | Fertigkeiten durch Nutzung | Berufe (Holzfäller, Bergmann, Jäger, Zimmermann, Schneider, Schmied) steigen beim Tun und schalten Ertrag und Rezepte frei; Quests und Töten heben die Spielerstufe, jede Stufe gibt Fähigkeitspunkte für den Baum (vier Bereiche mit je drei Richtungen: Nahkampf, Fernkampf, Allgemein, Weben/Mana ab dem Erwachen; [Vorschau](https://claude.ai/artifact/Gyc9wmKBPTmkVB9hqx5af1)) ([Entwurf](superpowers/specs/2026-11-15-fertigkeiten-mischmodell-design.md) 15.11., für den Slice entschieden; nächster Schritt Fähigkeiten-Tabelle ohne Editor); Erfahrungsformeln, Berufe 100 × 3^(Stufe − 1) (Ideen 1, 20, 24; Formeln §6, §8) |
 | S5 | Weltzustand, Siegel, Mana | Siegel reparieren, Mana-Sicht nach dem Erwachen, Heilung als einziger Zauber; Fähigkeitspunkt am Siegel (Idee 23) |
 | S6 | Ruine und General | Ruine als eigener Bereich, Skelett-Wache, General als Boss mit zwei Phasen; Dietriche für eine verschlossene Truhe (Idee 49) |
 | S7 | Questkette, Dialoge, Dorf | „Der verschwundene Auftraggeber“ in acht Schritten, vier Dorf-NPCs, Journal, Koop-Abstimmung; Sammel-Sets, Journal Welt/persönlich, Quest-Fenster (Ideen 25–27) |

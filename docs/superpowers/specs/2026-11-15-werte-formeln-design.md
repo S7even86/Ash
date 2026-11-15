@@ -22,7 +22,7 @@ Fragerunde 15.11. abends (eine Frage je Runde):
 - **Berufe:** im Slice Hauptberuf bis Stufe 3, nach dem Slice länger.
 - **Reparatur** kostet die halben Rohstoffe. **Kälte:** ohne warme Kleidung nach 2 Minuten unterkühlt.
 - Offene „genauer ansehen“-Ideen wie empfohlen eingeplant (Abschnitt 9).
-- **Reihenfolge:** `AC_AshVorteile` und die Kampf-Formeln kommen mit „Schaden an einer Stelle“, nicht erst mit S4.
+- **Reihenfolge:** `AC_AshVorteile` und die Kampf-Formeln kommen mit „Schaden an einer Stelle“, nicht erst mit S4. Nachgefragt: Auch die Spieler-Werte (Leben, Ausdauer mit Kosten, Erholung und Pausen, Leben-Erholung, +3 % je Stufe) kommen ins Kapitel Schaden; Erfahrung und Berufe bleiben S4, Kälte, Ausgeruht, Nahrung S2, Welt-Regel-Auswahl P1.10.
 
 Weiter gelten: Texte EN zuerst, wenig UI und keine Schadenszahlen im Spiel, Sinn-Regel, Server rechnet.
 
@@ -175,19 +175,19 @@ Dazu Einzelwerte 25–300 % (Erfahrung je Quelle, Hunger, Tag- und Nachtlänge, 
 
 | Kapitel | Ideen und Formeln |
 |---|---|
-| Kämpfen: Schaden an einer Stelle | `AC_AshVorteile` (vorgezogen aus S4), Schadensweg, Waffenleiter, Rüstung, Krit, Gegner nach Stufe/Rang/Koop, Reparatur; Ideen 2, 3, 4, 5, 6, 21, 22, 46 |
+| Kämpfen: Schaden an einer Stelle | `AC_AshVorteile` (vorgezogen aus S4), Schadensweg, Waffenleiter, Rüstung, Krit, Gegner nach Stufe/Rang/Koop, Reparatur; Spieler-Werte aus Abschnitt 4: Leben und Ausdauer mit Stufen-Wachstum, Ausdauer-Kosten, -Erholung und Pausen (Ideen 8, 9), Leben-Erholung nur satt (S7even 15.11.: „das kommt ins Kapitel Schaden“); Ideen 2, 3, 4, 5, 6, 21, 22, 46 |
 | Kämpfen: Kombo-Fenster | Kombo-Bonus als Boni-Quelle |
 | Kämpfen: Block und Parade | Ereignisse für Vorteile (7), Wucht-Balken (42), Block-Minderung |
-| Kämpfen: Taumeln mit Kamerastoß | Ausdauer-Formel, Pause nach Treffer (8) |
+| Kämpfen: Taumeln mit Kamerastoß | nutzt die Pause nach Treffer aus Kapitel Schaden |
 | Kämpfen: Schleich-Angriff, Hinrichtung | Sonder-Boni +900 % / +500 %, Hinrichtung bei vollem Wucht-Balken |
 | U4b Nachtrag | Einstellungen (39) |
-| Bewegen | Ausdauer je Tätigkeit (9) |
+| Bewegen | Klettern und Schwimmen ziehen die Ausdauer-Kosten aus Kapitel Schaden ab |
 | Bauen | 53, 54, 55, 56, 57 |
 | Tiefe nach M1 | 11, 12, 28, Traglast (18: über der Traglast langsamer, nie gesperrt) |
 | S1 Gegner | Gegnerstufen je Ort, Koop-Anzahl |
-| S2 Zustände | 10, 13, 16, 31, 32, 33, 35, Leben-Erholung, Tod (44) |
+| S2 Zustände | 10, 13, 16, 31, 32, 33, 35, Tod (44) |
 | S3 Klettern | 34, 38 |
-| S4 Fertigkeiten | 1, 20, 24, Erfahrungsformeln, Stufen-Wachstum, Berufe |
+| S4 Fertigkeiten | 1, 20, 24, Erfahrungsformeln, Berufe (die Stufe selbst liefert UMPS; das Wachstum +3 % ist schon im Kapitel Schaden angelegt) |
 | S5 Siegel | 23 |
 | S6 Ruine | Dietriche (49): eine verschlossene Truhe |
 | S7 Questkette | 25, 26, 27 |
