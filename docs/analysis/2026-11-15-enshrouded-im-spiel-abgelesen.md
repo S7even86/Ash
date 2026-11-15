@@ -124,6 +124,21 @@ Von jedem Tutorial-Eintrag ist nur Seite 1 gelesen (Weiterblättern braucht die 
 - **Quests:** verfolgte Quest oben, Haupt- und Nebenquests, Belohnung mit Gegenstand und Erfahrung, Schwierigkeit, Ort, „Auf Karte anzeigen“, Schalter „Wichtige Quests automatisch verfolgen“.
 - **Karte:** Pergament mit Nebel, Legende „Menschen & Orte“, Marker-Filter. Links stehen Flammenstufe, aktive Altäre (0/2), Überlebende (0/11) und platzierte Wasserquellen (0/1). Dazu Schnellreise zum letzten Altar, Wegpunkt setzen und finden, Zoomen.
 
+### 9. Pausenmenü, Schwierigkeit und Einstellungen (dritte Runde, 15.11.)
+**Pausenmenü (offline hält das Spiel an):** Zurück zum Spiel, Einstellungen, Schwierigkeitsgrad, Controller-Belegung, HUD ausblenden; dann Neuigkeiten, Fehler melden, Feedback, Discord, Add-Ons, Twitch Drops; zum Schluss Hauptmenü und Desktop.
+
+**Schwierigkeit:** vier Reiter, eine Voreinstellung (hier „Hart“). Sie lässt sich nur vor dem Start einer Sitzung ändern, in der Weltliste über „Bearbeiten“. Rechts erklärt ein Feld jede Einstellung.
+- **Gegner:** feindlicher Schaden 125 %, Boss-Schaden 100 %, feindliche Gesundheit 100 %, Boss-Leben 150 %, feindliche Ausdauer 100 %, Wahrnehmungsreichweite 100 %, friedliche Feinde aus, gleichzeitige Angriffe „Standard“, Angriffsfrequenz 150 %, Menge der Feinde „Mehr“.
+- **Spieler:** Gesundheit, Mana, Ausdauer, Frostbeständigkeit je 100 %, Tauchzeit 90 %, **Bergbau-Erfahrung 50 %, Quest- und Erkundungs-Erfahrung 100 %, Kampf-Erfahrung 50 %**. Erfahrung kommt also aus drei getrennt regelbaren Quellen, auch aus dem Abbauen. → Für Ash: dieselben drei Regler, falls Berufe doch Spieler-Erfahrung geben sollen.
+- **Überleben:** Hungermodus (Verhungern) aus, Zeit bis zum Verhungern 10 min, Zeit im Miasma 100 %, Flammenstufe zur Miasma-Entfernung 11, Beuteverlust beim Tod „Standard“, **Tag 30 min, Nacht 12 min**, Nahrungs-Buffs 90 %, Waffenhaltbarkeit an, raues Wetter „Normal“, Gleiter-Turbulenzen an, Folgen eines Zähmungs-Rückschlags „einen Teil des Fortschritts verlieren“, Angel-Schwierigkeit und Fluch-Chance „Standard“.
+- **Ressourcen:** Tempo der Produktionsstätten, Pflanzenwachstum, Kosten für Waffen-Aufwertungen, Bergbau-Schaden, Beutemenge je 100 %, Ausbeute beim Zerlegen von Aufwertungen 50 %.
+
+**Einstellungen:** Reiter Anzeige, Sound, Spiel, Tastatur & Maus, Controller, Barrierefreiheit, Rechtliches.
+- **Anzeige:** Das Menü belegt nur die linke Hälfte, rechts sieht man das Spiel und damit die Wirkung sofort. Fenstermodus, Auflösung, 3D-Renderauflösung, V-Sync, Schärfe, Bloom, Helligkeit; Qualität mit Voreinstellung, Anti-Aliasing (DLSS), Texturen, Schatten, Kontaktschatten, Punktlicht-Schatten, indirekte Beleuchtung.
+- **Spiel:** Sprache und Vertonungssprache getrennt, Kameraabstand, Sichtfeld (65), Aufladetempo für Aufwind, verstreute Beute automatisch aufheben, Gegenstände zuerst in den Rucksack, Notizen automatisch abspielen oder stoppen (in Kämpfen); Aktionsleiste: Verhalten der Tastenkürzel bei Verbrauchsgütern („verwenden“) und anderen („auswählen“); Kampf: Schadenszahlen, Schadenstexte, Zielerfassung beim Sprinten, Zielerfassung nach Tötung beenden, Freizielen mit Zauberstab; Aussehen: Helm und Handschuhe verstecken.
+- **Barrierefreiheit:** Textgröße, Stärke der Frost- und der Wenig-Leben-Vignette, Seltenheits-Symbole, **Spinnen verstecken**; Kamera: Bewegung bei Untätigkeit, dynamische Bewegungen reduzieren, Trägheit verringern, automatische Drehung (Maus und Controller getrennt), Kampfkamera-Hilfe, Stärke des Bildschirmschüttelns.
+→ Für Ash: Vorlage für Einstellungen und Welt-Regeln. „Spinnen verstecken“, die Schüttel-Stärke und die getrennte Vertonungssprache sind günstig und passen zu „wenig UI, filmisch“.
+
 ## Fehler
 - Tastatureingaben der Bildschirmsteuerung kommen im Spiel nicht an, auch nicht als Hardware-Codes. Mausklicks und Ziehen gehen. S7even hat den Baum selbst geöffnet.
 - Das Mausrad zum Zoomen wirkt nicht. Ziehen verschiebt die Ansicht.
