@@ -110,7 +110,7 @@ Startet nach M2. Jedes Kapitel endet mit einem Handtest im Koop. Einzelheiten: [
 | S1 | Gegner und Wildtiere | Banditen (drei Arten), Wolf, Bär, Hirsch jagen, fliehen, kämpfen; nur in Spielernähe |
 | S2 | Zustände | Kälte durch Kleidung, Wetter, Feuer; Ausdauer und Müdigkeit spürbar |
 | S3 | Klettern und Überspringen | über Zäune, Mauern, Felsen im Koop; baut auf GASP auf, kommt vor Ruine und Tal (S7even 08.11.) |
-| S4 | Fertigkeiten durch Nutzung | Berufe (Holzfäller, Bergmann, Jäger, Zimmermann, Schneider, Schmied) steigen beim Tun und schalten Ertrag und Rezepte frei; Quests und Töten heben die Spielerstufe, jede Stufe gibt Fähigkeitspunkte für den Baum (Nahkampf, Fernkampf, Durchhalten) ([Entwurf](superpowers/specs/2026-11-15-fertigkeiten-mischmodell-design.md) 15.11., Fragen offen) |
+| S4 | Fertigkeiten durch Nutzung | Berufe (Holzfäller, Bergmann, Jäger, Zimmermann, Schneider, Schmied) steigen beim Tun und schalten Ertrag und Rezepte frei; Quests und Töten heben die Spielerstufe, jede Stufe gibt Fähigkeitspunkte für den Baum (Nahkampf, Fernkampf, Durchhalten; Weben/Mana angelegt, öffnet erst beim Erwachen) ([Entwurf](superpowers/specs/2026-11-15-fertigkeiten-mischmodell-design.md) 15.11., Fragen offen) |
 | S5 | Weltzustand, Siegel, Mana | Siegel reparieren, Mana-Sicht nach dem Erwachen, Heilung als einziger Zauber |
 | S6 | Ruine und General | Ruine als eigener Bereich, Skelett-Wache, General als Boss mit zwei Phasen |
 | S7 | Questkette, Dialoge, Dorf | „Der verschwundene Auftraggeber“ in acht Schritten, vier Dorf-NPCs, Journal, Koop-Abstimmung |
