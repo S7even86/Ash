@@ -58,6 +58,7 @@ Bauer b1–b4 (Sonnet) nacheinander im Editor, Opus nahm mit Bild, Commit und Fe
 | Steam-Sitzung erst beim Betreten | Erst beim Lager einer Welt; wartet fest 3 s statt Rückmeldung. | a5b8595 |
 | L_AshLobby „Get Lobby Component“ | Drei IsValid vor der Kette; Dauerfehler vorher nicht nachstellbar. | gespeichert, nicht committet |
 | Menü-Schriften größer | Größen stehen fest in 41 Widgets (kein zentraler Stil mehr); kleine Texte 1,35×. Pausenmenü (Gruppe 2×2, Band 640) und Lager (Band 680) danach angepasst. | d26090f, f813c89 |
+| Nachbesserung (b5) | Steam-Update wartet auf den Erfolgs-Rückruf von CreateAdvancedSession (32 ms statt 3 s); „Divide by zero“ in BPC_AshEinstellungen.UiGroesseE (Viewport 0 beim Start) abgesichert. Fehlschlag-Zweig nicht ausgelöst. | 31963d4, 7ea9790 |
 | Löschen | 31 ESRPG-Kleidungszeilen (35 ohne Quelle, 4 mit Blueprint-Verweis bleiben). `Koepfe/Tmp/Unpacked` gibt es nicht (`Koepfe/Unpacked` ist lebendig). `BFL_Ash_Probe` lässt sich im Editor nicht löschen (defekt). `MI_AshBruche`-Kopie in G:\Game\Ash: Löschen durch Sperrregel blockiert. | a07543d |
 
 **Gelernt:** Breite Suchläufe (alle Blueprints, alle Graphen eines großen Blueprints per DSL) blockierten den Editor 20–85 Min.; nur gezielt lesen. Bauer brechen Hintergrund-Läufe ab, um früh zu berichten: im Briefing „nicht vorzeitig berichten“. Freigaben von S7even nimmt ein Bauer nur wörtlich aus dem Chat an; Löschen von Daten deshalb selbst ausführen.
