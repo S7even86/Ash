@@ -138,7 +138,7 @@ src:Click a ware to put it in the basket; click it in the basket to take it out.
 src:Click an order to cancel it,Click an order to cancel it,Klick auf einen Auftrag bricht ihn ab
 "src:Click fuel to add a piece, click food to put it on the fire. Click finished food to take it out.","Click fuel to add a piece, click food to put it on the fire. Click finished food to take it out.","Klick auf Brennstoff legt ein Stück nach, Klick auf Kochgut legt es ins Feuer. Fertiges nimmt ein Klick heraus."
 src:Click or drag a ware into the basket; drag it out to remove it. − and + change the amount.,Click or drag a ware into the basket; drag it out to remove it. − and + change the amount.,"Klick oder Ziehen legt eine Ware in den Korb, Ziehen aus dem Korb nimmt sie heraus. − und + ändern die Anzahl."
-src:Close,Close,Schliessen
+src:Close,Close,Schließen
 src:Close map,Close map,Karte schließen
 src:Cloth Bag,Cloth Bag,Stoffbeutel
 src:Co-op,Co-op,Koop
@@ -845,7 +845,7 @@ src:{0} min,{0} min,{0} min
 src:{0} · {1},{0} · {1},{0} · {1}
 src:{0} · {1} m,{0} · {1} m,{0} · {1} m
 src:{0}.{1}.{2} {3},{0}.{1}.{2} {3},{0}.{1}.{2} {3}
-src:Agility,Agility,Gewandtheit
+src:Agility,Agility,Geschick
 src:Power,Power,Kraft
 src:Quest,Quest,Quest
 src:Survivor,Survivor,Überleben
@@ -941,14 +941,14 @@ fire.done,Done,Fertig
 fire.fuel_left,Fuel · burns for {0}:{1},Brennstoff · brennt noch {0}:{1}
 fire.in_the_fire,In the fire,Im Feuer
 flt.all,All,Alle
-frame.agility,Agility,Gewandtheit
+frame.agility,Agility,Geschick
 frame.power,Power,Kraft
 frame.quest,Quest,Quest
 frame.survivor,Survivor,Überleben
 game.new_quest_quest_has_been,"New Quest - {quest}, has been added",Neue Quest: {quest}
 grp.tools,Tools,Werkzeuge
 help.buttons,Buttons,Knöpfe
-help.close,Close,Schliessen
+help.close,Close,Schließen
 help.combat,Combat,Kampf
 help.page,Page {0} of {1},Seite {0} von {1}
 help.repairing,Repairing,Reparieren
@@ -2619,7 +2619,7 @@ hm.b.yesterday,Yesterday {0},Gestern {0}
 hm.w.nobackup,No backup yet.,Noch keine Sicherung.
 hm.ch.noskills,No skills yet.,Noch kein Können.
 hm.ch.nogear,Nothing worn or carried.,Nichts am Körper.
-hm.ch.skills_line,Survivor {0} · Agility {1} · Power {2},Überleben {0} · Gewandtheit {1} · Kraft {2}
+hm.ch.skills_line,Survivor {0} · Agility {1} · Power {2},Überleben {0} · Geschick {1} · Kraft {2}
 hm.ch.noworld,Not played yet.,Noch nicht gespielt.
 inv.nearby_none,Nothing nearby,Nichts in der Nähe
 fig.hide_clothing,Hide clothing,Kleidung ausblenden
