@@ -51,7 +51,7 @@ Ideen aus der ReaAnalyse (Enshrouded, Crimson Desert) sind je Kapitel eingeplant
 
 Nach Spielgefühl gegliedert, jedes Kapitel etwa ein halber bis ein Bautag und mit eigenem Handtest (S7even 11.11.) (Stunden aus den Plänen, noch nicht neu geschätzt). Reihenfolge der Gruppen: Kämpfen, Bewegen, Bauen, Welt, dann **M1**; danach Tiefe, Tester-Build, **M2**. Handtest je Kapitel nach Regel 0010; ob kleine Kapitel einen Handtest teilen dürfen, entscheidet S7even.
 
-**Oberfläche** (eigenes Kapitel, S7even 15.11.; Platz in der Reihenfolge legt S7even fest): Schriftgrößen der Menüs neu festlegen (am 15.11. ×1,35, „schon fast zu groß“), „Text size“ auch für Menüs, Layout je Auflösung anhand der Bilderseite (1280×720 bis 3440×1440, Urteile von S7even), Rucksack-Fächerzahl passend zur Spaltenzahl, Controller in Menüs vor Steam Deck.
+**Oberfläche** (eigenes Kapitel, S7even 15.11.; Platz in der Reihenfolge legt S7even fest): Schriftgrößen der Menüs neu festlegen (am 15.11. ×1,35, „schon fast zu groß“), „Text size“ auch für Menüs, Layout je Auflösung anhand der Bilderseite (1280×720 bis 3440×1440, Urteile von S7even), Rucksack-Fächerzahl passend zur Spaltenzahl, Controller in Menüs vor Steam Deck. [Plan Feinschliff](superpowers/plans/2026-11-16-oberflaeche-feinschliff.md) (16.11., 8 Aufgaben aus der Bildschirm-Probe).
 
 **Kämpfen** ([Schaden](superpowers/specs/2026-11-02-schaden-eine-stelle-design.md), Aufgaben g11–g15 im [Plan U6](superpowers/plans/2026-11-05-u6-ash-eigenes.md), [Übergabe Probe](analysis/2026-11-08-uebergabe-probe-harte-teile.md))
 - Probe der harten Teile: Beleg, dass Ash-Nahkampf und Kleidung am MetaHuman auf UMPS laufen (höchstens 2 Bautage)
