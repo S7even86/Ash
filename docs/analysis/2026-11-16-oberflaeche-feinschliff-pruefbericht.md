@@ -96,7 +96,7 @@ Abnahme **mit Rest**. Die Kernmängel aus den Aufgaben 1–6 und 9 sind auf den 
 **Stand jetzt:** Alle Funde mit Schwere „hoch“ und „mittel“ aus diesem Bericht sind behoben. Ausnahme ist die Fensterbreite, die zum eigenen Kapitel gehört. Weiter offen sind die Punkte unter „Niedrig“ sowie:
 - „MATERIAL FEHLT“ ist kontrastarm.
 - Die englische Rückfrage „Repair all damaged items?“ ist fest eingebaut.
-- Bei 3440×1440 ist die Schrift klein (die Oberfläche skaliert nach der Höhe).
+- Kleine Beschriftungen wie KOPF, BRUST und Fußleiste sind bei jeder Auflösung klein. Bei 3440×1440 ist die Schrift nachgemessen sogar etwa 1,33-mal größer als bei 1920×1080, weil die Oberfläche nach der Höhe skaliert. Die frühere Meldung „bei 3440 klein“ war falsch.
 - Die Werte-Zeilen der Sicherungen brauchen bei 1280×720 die Bildlaufleiste.
 
 **Gelernt:**
