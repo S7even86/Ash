@@ -948,7 +948,7 @@ frame.survivor,Survivor,Überleben
 game.new_quest_quest_has_been,"New Quest - {quest}, has been added",Neue Quest: {quest}
 grp.tools,Tools,Werkzeuge
 help.buttons,Buttons,Knöpfe
-help.close,Close,Schließen
+help.close,Close,SCHLIESSEN
 help.combat,Combat,Kampf
 help.page,Page {0} of {1},Seite {0} von {1}
 help.repairing,Repairing,Reparieren
