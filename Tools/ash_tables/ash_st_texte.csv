@@ -2685,3 +2685,6 @@ hm.b.title,Backups · {0},Sicherungen · {0}
 hm.b.empty_info,"Backups are copies of this world and your character at one moment. Make one from the pause menu while you play (Create backup). It appears here, and you can bring it back later.","Sicherungen sind Kopien dieser Welt und deines Charakters zu einem Zeitpunkt. Lege eine im Pausenmenü an, während du spielst (Sicherung anlegen). Sie erscheint hier, und du kannst sie später zurückholen."
 hm.b.guests,Not possible while guests are in the session.,"Nicht möglich, solange Gäste in der Sitzung sind."
 pause.game_paused,Game paused,Spiel pausiert
+inv.split,Split,Teilen
+inv.drop_all_q,Drop all items?,Alle Gegenstände ablegen?
+inv.rmb,Right-click,Rechtsklick
