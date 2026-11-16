@@ -77,6 +77,7 @@ Aufteilung: Bauer f1 = 1, 2 (läuft). f2 = 3, 5, 6, 10 (Menüs). f3 = 4, 7, 9, 1
 ### 8. Bilder nachholen
 - Den Bilder-Lauf von Bauer 8 für alle acht Auflösungen wiederholen, auch die fehlenden (1280×800, 1920×1200, 2560×1440, 3440×1440, Rechtsklick-Menü, Rückfrage „Alle ablegen“).
 - Seite neu veröffentlichen (gleiche Adresse), Urteile bleiben erhalten.
+- Befund 16.11.: Die Rohbilder der großen Auflösungen (`qa/b8/shots/raw/*_3440x1440.png` usw.) zeigen den richtigen Inhalt, auch wenn das Fenster größer als der Bildschirm ist; es fehlte nur Zuschnitt und Liste. Nachholen ohne neuen Lauf: `python H:/ASH/Saved/qa/f6/zuschnitt.py <shots-Ordner> <Breite> <Höhe>` (an einer Kopie für 3440×1440 geprüft, 36 von 36). Nach den Umbauten f1–f4 trotzdem neu fahren.
 
 ## Abschluss
 
