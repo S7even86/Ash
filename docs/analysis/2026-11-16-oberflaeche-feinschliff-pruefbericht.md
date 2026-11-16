@@ -67,3 +67,38 @@ Abnahme **mit Rest**. Die Kernmängel aus den Aufgaben 1–6 und 9 sind auf den 
 ## Gelernt
 - **Fokus:** Das Hilfsskript bekam den Fokus nur deshalb nicht, weil es zu früh klickte, bevor das Fenster da war. Windows hat den Fensterwechsel nicht blockiert. Ein Titelleisten-Klick als zweiter Weg und eine echte Prüfung auf das Fenster machen den Lauf auch tagsüber stabil.
 - **Prüfer:** Drei Prüfer mit getrennten Aufgaben finden verschiedene Dinge. Die beiden englischen Reste hätte die Abnahme gegen den Plan allein übersehen.
+
+## Nachtrag: Behebung f7 und f8 (16.11. nachmittags)
+
+**Bauer f7** (H:\ASH, nicht gepusht):
+- Rechtsklick-Menü „TEILEN / ABLEGEN / ZERSTÖREN“ über die Text-Tabelle, alle drei in gleicher Schrift (38afc47, bb26aa2).
+- Rückfrage „Alle Gegenstände ablegen?“ (8db263d).
+- Fußleiste „Rechtsklick Menü“ statt „RMB“ (c7c1fd1).
+- Sicherungen in einer HorizontalBox (512a740).
+- Welten-Zeile „… ließ hier zurück“ bricht um (44a6a69).
+- Titel „WELT-EINSTELLUNGEN“ (4884e5f).
+- Gewicht „0,2 kg“ (d1cc334).
+- Übersetzung gesammelt, gefüllt und kompiliert (d67a291).
+- Text-Tabelle in G:\Game: 710c248bd.
+
+**Bauer f8:** behebt einen Rückschritt aus f7. Die Sicherungen waren bei jeder Auflösung zu schmal, weil in der SizeBox das Häkchen für die Breite fehlte (22e125e). Dazu:
+- Werkbank-Rezeptliste mit Untertitel-Schrift 14 statt 12, damit die Leerzeichen bei 1280×720 nicht verschwinden (64f90ec).
+- „ALLES REPARIEREN“ in derselben Skalierung wie die anderen Knöpfe (6b7c788).
+
+**Prüfung:**
+- Fensterprüfung nach f7 und nach f8 jeweils 52/52.
+- Bilder im eigenständigen Spiel auf Deutsch:
+  - nach f7: 1280×720, 1920×1080, 2560×1080, 3440×1440
+  - nach f8: 1280×720, 1920×1080, 3440×1440
+- Ein frischer Prüfer hat nach Rückschritten gesucht (`qa/f6/pruef4/bericht.md`) und den Sicherungen-Rückschritt gefunden.
+- Der Planer hat die Ergebnisse von f7 und f8 selbst am Bild bestätigt.
+
+**Stand jetzt:** Alle Funde mit Schwere „hoch“ und „mittel“ aus diesem Bericht sind behoben. Ausnahme ist die Fensterbreite, die zum eigenen Kapitel gehört. Weiter offen sind die Punkte unter „Niedrig“ sowie:
+- „MATERIAL FEHLT“ ist kontrastarm.
+- Die englische Rückfrage „Repair all damaged items?“ ist fest eingebaut.
+- Bei 3440×1440 ist die Schrift klein (die Oberfläche skaliert nach der Höhe).
+- Die Werte-Zeilen der Sicherungen brauchen bei 1280×720 die Bildlaufleiste.
+
+**Gelernt:**
+- In UMG wirkt eine SizeBox-Breite nur mit gesetztem Häkchen `bOverride_WidthOverride`. Ein Umbau ohne Bild in allen Seitenverhältnissen ist deshalb nicht fertig.
+- Im Editor-Play erscheinen die deutschen Spieltexte nicht. Deutsch prüft man nur im eigenständigen Spiel (Bilder-Lauf).
