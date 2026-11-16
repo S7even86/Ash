@@ -54,6 +54,26 @@ Reihenfolge nach Schwere. Je Aufgabe: Prüfung = Bild bei 1280×720 und 3440×14
 - Schritte: erst Notiz von S7even auslesen. Ohne Notiz: Mengenzeile in zwei Zeilen, Rezeptliste höher (Rucksack-Feld kürzer). Tasten an den Knöpfen bleiben (Entscheidung Herstellen U4a, Fassung 4).
 - Commit: „Oberfläche: Herstellen bei 1280×720“.
 
+### Funde der drei Prüfer (16.11. nachts, ohne Editor)
+
+Prüfer Layout 1280×720 (`ue-umg-specialist`, ux-review), Prüfer Skalierung (`ui-programmer`, game-ui-ux), Prüfer Texte (localize, consistency-check). Gemeinsame Ursache laut Layout-Prüfer: feste Pixelbreiten und absolute Positionen statt Fill-Slots, WrapBox, SizeBox; wechselnde Fensterbreiten zwischen den Reitern. Die Skalierung selbst passt (wächst linear mit der Höhe, 21:9 mittig, Schriften bei 1920/2560 nicht zu groß, aber ohne Reserve). Verworfen: „UIScaleRule=ScaleToFit ungültig“ (ist ein gültiger Wert).
+
+Ergänzungen zu Aufgaben 1–7:
+- Zu 1: Werkbank-Knopfreihe „Alles nehmen / Reparieren / Alles reparieren“ überlappt das Raster und ragt über den Rahmen (kritisch); Rucksack-Feld an der Werkbank nur 4 Spalten mit halber dritter Reihe. Kisten-Titel heißt „Lager“, richtig ist „Kiste“ (Lager = nur das Spielerlager).
+- Zu 2: Lager-Texte sind feste Literale („Back“, „not ready yet“, „Own world“, „Host's camp“, „host only“, „you are ready“, „Setting out in“); Schlüssel `hm.back`, `lobby.not_ready_yet`, `lobby.own_world` gibt es schon.
+- Zu 3: Hauptmenü- und Pausen-Band ohne Reserve („Koop beitreten“, „Sicherung anlegen“ fast an der Trennlinie); Untertitel als zweite Zeile im selben Eintrag, gleiche Abstände, Block „Gruppe · 1 von 4“ abtrennen.
+- Zu 6: letzte Listenzeile abgeschnitten.
+- Zu 7 (Gründe für „passt nicht“): Fensterränder springen beim Reiterwechsel (Herstellen 52–1229, Inventar 65–1215); Rahmen Rucksack und Warteschlange stoßen aneinander, Überschrift Warteschlange größer als die übrigen; gewähltes Rezept „Stock“ ist in der Liste nicht zu sehen und nicht markiert; ungleicher Leerraum (Liste unten, Raster, rechte Spalte); Mengenzeile gedrängt, „Material fehlt“ kaum lesbar (Kontrast).
+
+Neu:
+- 9. **Handel:** Knopf „Handel abschließen [Enter]“ ragt über den Rand, Text abgeschnitten (kritisch).
+- 10. **Welten-Liste und Einstellungen:** Hauptmenü scheint durch (stärker abdunkeln oder ausblenden), achte Zeile abgeschnitten, Knopfreihe eng.
+- 11. **Gemeinsame Fensterhülle** für Inventar, Herstellen, Station, Tagebuch, Fertigkeiten (gleiche Breite, Spalten per Fill). Kleiner: Inventar-Hinweiszeile bricht um, Tagebuch ohne Abstand zwischen den Feldern und leere Questliste, Fertigkeiten-Karten ungleich breit, Station links mit Leerraum, Aussehen-Knopfreihe am Rand, Rückfrage-Dialog zu schmal, Koop-Beitreten Liste abgeschnitten.
+- 12. **Schrift zu klein:** HUD-Questtext und Kompass (8–9 px bei 1080), Datumszeilen, Tasten-Kästchen im Inventar; Mindestgröße etwa 12 px, Kontrast.
+- 13. **Texte:** „Schließen“ (`help.close`, `src:Close`); „Geschick“ statt „Gewandtheit“ (`hm.ch.skills_line`, `frame.agility`); Gegenstandsnamen auf Charaktere und Welten laufen am Text-Schlüssel vorbei (zeigen englische Rohnamen); Weltname „My New Save 61194“ englisch; `Game.po` hinkt der Tabelle nach (108 fehlen, 173 weichen ab, z. B. Kiste/Truhe); Tippfehler „Night Vission“, „Medieval water Bag“; Begriffe festlegen: Kiste (nicht Truhe/Lager), Spielstand gegenüber Sicherung, Geschick, Quest.
+
+Aufteilung: Bauer f1 = 1, 2 (läuft). f2 = 3, 5, 6, 10 (Menüs). f3 = 4, 7, 9, 11, 12 (Spiel-Fenster). f4 = 13 (Texte, Sprache sammeln und kompilieren). f5 = Kamera nach dem Wiederbeleben (Übergabe Punkt 4). f6 = Bilder-Lauf (Aufgabe 8), danach Gegenprüfung durch neue Prüfer.
+
 ### 8. Bilder nachholen
 - Den Bilder-Lauf von Bauer 8 für alle acht Auflösungen wiederholen, auch die fehlenden (1280×800, 1920×1200, 2560×1440, 3440×1440, Rechtsklick-Menü, Rückfrage „Alle ablegen“).
 - Seite neu veröffentlichen (gleiche Adresse), Urteile bleiben erhalten.

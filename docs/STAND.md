@@ -70,6 +70,7 @@ Nachts (23–8 Uhr) fragt kein Chat, er entscheidet selbst und trägt die Frage 
 
 **Allgemein**
 - 16.11. nachts, Chat „Feinschliff“: Auftrag nur „Feinschliff.“ Gewählt: Kapitel Oberfläche, nur vorbereitet (Editor gehörte dem Test-Chat). [Plan](superpowers/plans/2026-11-16-oberflaeche-feinschliff.md) mit 8 Aufgaben (Kisten-Knöpfe überlappen bei jeder Auflösung, Lager „Welt-Einstellungen“ öffnet WBP_AshCoop statt New World, Pausenmenü, Karte, Hilfe, Sicherungen, Herstellen 1280×720, fehlende Bilder). Bauen, sobald der Editor frei ist? Und bei „Herstellen per Hand“ fehlt die Notiz zu „passt nicht“. [Chat: local_9f6f3c83-011a-467b-ba5c-eda766dfebb3]
+- 16.11. nachts, Chat „Feinschliff“ (Prüfer Texte): Gegenstandsnamen sind uneinheitlich (Herstellen deutsch „Steinbeil“, Charaktere/Welten englisch „Stone Hatchet“). Gewählt: überall übersetzt über die Text-Tabelle (Englisch Quelle, Deutsch Übersetzung). Dazu Begriffe gewählt: Gerät heißt „Kiste“ (nicht Truhe, nicht Lager), „Lager“ nur das Spielerlager, „Geschick“ statt „Gewandtheit“, „Quest“ bleibt. Passt das? [Chat: local_9f6f3c83-011a-467b-ba5c-eda766dfebb3]
 - 13.11. abends, Lager-Chat: Neue Sichtungskarten für das Anims-Lager (6752 Animationen)? Gewählt: vorerst nicht bauen (große Karten, nachts Absturzgefahr). Bitte im Environment-Lager BlackSmith, FirstAidMedKit und OldBed ansehen (Texturen per Skript, nicht im Editor geprüft). [Chat: local_d16a6059-6397-43d7-9ceb-73c0f40aa115]
 
 **U5 Figur (Nacht 09./10.11., Überwacher U5), je mit vorläufigem Weg**
